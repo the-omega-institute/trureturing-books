@@ -65,7 +65,7 @@
 第 1 款直接计算四元数解绕门步进、对无相邻 `1` 两态自动机与 $d$-波那契递推作归纳，并验证黄金线单射与黄金整数范数行列式；第 2 款维护移位相减循环不变式、页表深度归纳与四进制整数不等式；第 3 款比较对角与 `qubitX` 玻恩概率、展开复制地址定义并核验有限 $S_5$ 生成元表；第 4 款枚举面域扩张次、三阶对置换轨道与离散单点原像开性。完整证明由 Lean 内核核验。
 :::
 
-依托这些锚点，我们回答题记的核心本体追问：**若底层语法只有二元 `2` 与三维正交 `3`（`^3`），素数 $5, 7, 11, 13, \dots$ 究竟是什么？** 在商余算术（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.22](ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.md)）下，**素数并非预先撒在数轴上的随机砂砾，而是当既有的乘法网格遇上加法单位步进（`+1`）时，因除不尽而逐层析出的不可约正交新轴**（卡特兰猜想／米哈伊列斯库定理与康威 1987 年 `FRACTRAN` 乘法器属 **`文献结果`**，有限格点枚举与 `25` 步轨迹属 **`手工推导` / `NUM`**，将每个不可约余数空洞诠释为新竖起的正交坐标轴属 **`MODEL`**）：
+依托这些锚点，我们回答题记的核心本体追问：**若底层语法只有二元 `2` 与三维正交 `3`（`^3`），素数 $5, 7, 11, 13, \dots$ 究竟是什么？** 在商余算术（[§38.21](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)–[§38.22](ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.md)）下，**素数并非预先撒在数轴上的随机砂砾，而是当既有的乘法网格遇上加法单位步进（`+1`）时，因除不尽而逐层析出的不可约正交新轴**（卡特兰猜想／米哈伊列斯库定理与康威 1987 年的 `FRACTRAN` 语言与下文所引的六分数乘法表属 **`文献结果`**，有限格点枚举、`25` 步轨迹及其通用步数公式属 **`手工推导` / `NUM`**，将每个不可约余数空洞诠释为新竖起的正交坐标轴属 **`MODEL`**）：
 
 1. **仅靠 `{2, 3}` 织不出完整整数格：卡特兰唯一紧邻幂与毕达哥拉斯音差（`文献结果` + `手工推导` / `NUM`）**：
    只用 $2$ 与 $3$ 做乘法组合生成的全体正整数构成 **$3$-光滑幺半群**（即中国古乐律“三分损益法”与毕达哥拉斯音律网格）：
@@ -86,7 +86,7 @@
    （事实上直到首个空洞平方 $5^2 = 25$ 出现前，`2..24` 内一切与 $6$ 互素的余数 `[5, 7, 11, 13, 17, 19, 23]` 清一色全是素数。）一般地，每当对既有素数基 $\{p_1,\dots,p_k\}$ 迈出不可整除的加法步（如欧几里得构造 $M = p_1 p_2 \cdots p_k \pm 1$ 处处余 $\pm 1 \neq 0$），其素因子无法落入旧网格，只能在乘法自由交换幺半群 $(\mathbb{N}_+, \times) \cong \bigoplus_p \mathbb{N}\cdot\mathbf{e}_p$ 中垂直立起新的正交素数轴（`MODEL`，首颗新素数 $p = 5$ 对应 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)）。
 
 3. **康威六素数 `FRACTRAN` 乘法机恰好运转在 `{2, 3, 5} × {7, 11, 13}` 上（`文献结果` + `手工推导` / `NUM`）**：
-   考察康威（1987）的六分数通用乘法程序：
+   考察一张用康威的 `FRACTRAN` 语言写成的六分数通用乘法程序（本节所称“康威乘法机”指它所用的语言；康威 1987 年论文第 14–17 页由重复加法编译出的乘法器用的是另一张分数表，下面这张见于 C. Witthoft 的 R 软件包手册 *Rfractran: A 'FRACTRAN' Interpreter and Some Helper Functions*，CRAN，1.0.1 版，2023，[doi:10.32614/CRAN.package.Rfractran](https://doi.org/10.32614/CRAN.package.Rfractran)）：
 
    $$
    \Pi_{\mathrm{mul}} \;=\; \left[\,\frac{455}{33},\;\; \frac{11}{13},\;\; \frac{1}{11},\;\; \frac{3}{7},\;\; \frac{11}{2},\;\; \frac{1}{3}\,\right], \qquad \bigl(455 = 5 \cdot 7 \cdot 13,\;\; 33 = 3 \cdot 11\bigr). \tag{38.39.4}
@@ -97,6 +97,7 @@
    - 规则 `1/11` 清空循环标志（$943250 \to 85750$），随后三步 `3/7` 复原 $3^3$（$85750 \to 36750 \to 15750 \to 6750 = 2^1\cdot 3^3\cdot 5^3$）；
    - 第二轮完全对称的外循环消耗剩余 $2^1$ 并再添 $5^3$（$6750 \to 37125 \to \dots \to 421875 = 3^3\cdot 5^6$）；
    - 最后三步 `1/3` 剥除复原的 $3^3$（$421875 \to 140625 \to 46875 \to \mathbf{15625} = 5^6$），此时 $\{33, 13, 11, 7, 2, 3\}$ 全部除不尽 $5^6$，机器在**严格第 `25` 步**自然停机（`手工推导` / `NUM`，其单步唯一性与停机后不变性由 [`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 认证）！
+   - `25` 步是一条通用公式的实例：对一切整数 $a, b \ge 0$，从 $2^a 3^b$ 出发恰好经 $a(3b+2)+b$ 步停机于 $5^{ab}$（`手工推导`）。记 $x_p$ 为素数 $p$ 的指数。每消耗一个 $2$，先用 $1$ 步竖起标志 $11$；标志 $11$ 或 $13$ 在位时只有前三条分数会触发，每触发一次 $2x_3 + x_{11} + 2x_{13}$ 恰减 $1$，而 $1/11$ 要等 $x_3$ 耗尽才轮得到，所以恰好再用 $2b+1$ 步把 $3^b$ 抄进 $5$ 与 $7$ 并撤去标志；随后 $b$ 步 $3/7$ 把 $7^b$ 搬回 $3^b$。一轮共 $3b+2$ 步，$a$ 轮之后再用 $b$ 步清掉 $3^b$。同一论证适用于任何正整数初值：若初值还含 $5^c 7^d 11^e 13^f$，机器仍必停机，终值中 $5$ 的指数为 $c + a(b+d)$；当 $e + f \ge 1$ 时，开头多抄一趟，再加 $b$；与 $30030$ 互素的因子原样保留。步数 $a(3b+2)+b$ 属于这张分数表，而不属于乘法本身：把第二条 $11/13$ 换成 $385/39$，并在 $1/11$ 之后添上 $1/13$，标志便在 $11$ 与 $13$ 之间交替，每步都搬走一个 $3$，每轮只需 $2b+2$ 步，七条分数总共 $a(2b+2)+b$ 步。
 
 ::: {.viz src="u64-fractran-prime-zeckendorf-sandbox" preset="smooth-gaps" height="500"}
 交互式 `{2, 3}` 光滑格与互素于 $6$ 的余数空洞（`OMEGA//PRIME-ZECK64`）：直观对照 `1..16` 内 $9$ 枚光滑数、卡特兰间隙 $3^2 - 2^3 = 1$、毕达哥拉斯音差 $531441/524288$ 以及在 $\{2^a 3^b\}$ 之外析出的四处不可约空洞 `[5, 7, 11, 13]`（`NUM` / `MODEL`）。
@@ -190,7 +191,7 @@
 
 1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-u64-prime-zeckendorf-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-u64-prime-zeckendorf-fibonacci-divider-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`，注明其中 `lps_norm_five` 官方公理为空且四项声明在锁文件无官方记录）严格覆盖其各自陈述的定理结论；
 2. **零浮点精确位运算、整数与大整数推导（`手工推导` / `NUM`）**：`flipMicroX64` 对合、`swapMM64` 固定 `0x8040201008040201` 并互换第 `42 ↔ 21` 位、$3^2 - 2^3 = 1$ 与毕达哥拉斯音差 `531441/524288`、`2..16` 互素于 $6$ 的空洞 `[5, 7, 11, 13]`、康威六素数 `FRACTRAN` 经 `25` 步由 `108` 停机于 `15625`、`Klein64` 的 `21` 态齐肯多夫双射（`42 ↦ 20`）以及 `17 / 30 / 35` 位 `PrimeZeck64` 往返编码（含 $2^{88}3^{54}5^{33}$ 的 `76` 位精确量级，[@ex-ch38-u64-bitboard-fractran-prime-zeckendorf-audit]）均由正文直接有限算术证出；
-3. **外部文献归属（文献结果，未在本书形式化）**：`FORTRAN` 连续数组步幅与 `EQUIVALENCE` 视图源于 J. W. Backus 等人（*The FORTRAN Automatic Coding System*, 1957）；`FRACTRAN` 及其六素数乘法器由 J. H. Conway 提出（*"FRACTRAN: A Simple Universal Programming Language for Arithmetic"*, *Open Problems in Communication and Computation*, Springer, 1987）；卡特兰猜想（$3^2 - 2^3 = 1$ 唯一性）由 P. Mihăilescu 证成（*J. Reine Angew. Math.* 572, 2004）；齐肯多夫定理见 C. G. Lekkerkerker（1952）与 E. Zeckendorf（*Bull. Soc. Roy. Sci. Liège* 41, 1972）；`11` 自定界斐波那契普适编码源于 A. Apostolico & A. S. Fraenkel（*IEEE Trans. Inform. Theory* 33(2), 238–245, 1987），并见 A. S. Fraenkel & S. T. Klein（*Discrete Appl. Math.* 64, 1996）；`x86_64` `BMI2`/`GFNI` 与位矩阵转置技术见 Intel SDM 及 H. S. Warren（*Hacker's Delight*, 2nd ed., 2012）；
+3. **外部文献归属（文献结果，未在本书形式化）**：`FORTRAN` 连续数组步幅与 `EQUIVALENCE` 视图源于 J. W. Backus 等人（*The FORTRAN Automatic Coding System*, 1957）；`FRACTRAN` 由 J. H. Conway 提出（*"FRACTRAN: A Simple Universal Programming Language for Arithmetic"*, *Open Problems in Communication and Computation*, Springer, 1987）；卡特兰猜想（$3^2 - 2^3 = 1$ 唯一性）由 P. Mihăilescu 证成（*J. Reine Angew. Math.* 572, 2004）；齐肯多夫定理见 C. G. Lekkerkerker（1952）与 E. Zeckendorf（*Bull. Soc. Roy. Sci. Liège* 41, 1972）；`11` 自定界斐波那契普适编码源于 A. Apostolico & A. S. Fraenkel（*IEEE Trans. Inform. Theory* 33(2), 238–245, 1987），并见 A. S. Fraenkel & S. T. Klein（*Discrete Appl. Math.* 64, 1996）；`x86_64` `BMI2`/`GFNI` 与位矩阵转置技术见 Intel SDM 及 H. S. Warren（*Hacker's Delight*, 2nd ed., 2012）；
 4. **结构综合模型与开放前沿（`MODEL` / `OPEN`）**：整合 `FORTRAN` 步幅位棋盘、`{2,3}` 空洞生素数、`FRACTRAN` 与 `PrimeZeck64` 的五元架构 $\mathfrak{Z}_{64}$（[@def-ch38-u64-prime-zeckendorf-fractran-architecture]）严格属 **`MODEL`** 综合；真实芯片微架构吞吐实测与稀疏大素数间隙编码最优界保持红色 **`OPEN`**（[@prob-ch38-prime-zeck64-hardware-benchmarks-and-sparse-index-limits]）。
 :::
 

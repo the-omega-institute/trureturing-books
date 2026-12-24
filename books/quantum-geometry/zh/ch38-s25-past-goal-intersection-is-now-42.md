@@ -111,6 +111,8 @@ $$
    \mathbf{42} \;=\; \mathbf{2} \times \mathbf{3} \times \mathbf{7}, \qquad \min_{\substack{2 \le a \le b \le c \\ \frac{1}{a} + \frac{1}{b} + \frac{1}{c} < 1}}\left(1 - \frac{1}{a} - \frac{1}{b} - \frac{1}{c}\right) \;=\; 1 - \left(\frac{1}{2} + \frac{1}{3} + \frac{1}{7}\right) \;=\; \frac{42 - (21 + 14 + 6)}{42} \;=\; \mathbf{\frac{1}{42}}. \tag{38.25.4}
    $$
 
+   式 (38.25.4) 是一条对任意项数成立的定理的 $k = 3$ 情形。记西尔维斯特数列 $u_1 = 2,\ u_{j+1} = u_1 u_2 \cdots u_j + 1$，即 $2, 3, 7, 43, 1807, \dots$。对每个 $k \ge 1$，任取 $k$ 个单位分数（允许重复），只要其和小于 $1$，它与 $1$ 的缺口就不小于 $\frac{1}{u_1 u_2 \cdots u_k} = \frac{1}{u_{k+1} - 1}$，等号当且仅当各分母不计次序恰为 $u_1, u_2, \dots, u_k$ 时成立；于是 $k = 1, 2, 3, 4$ 的最小缺口依次为 $\frac{1}{2}, \frac{1}{6}, \frac{1}{42}, \frac{1}{1806}$（文献结果，未在本书形式化；D. R. Curtiss 1922, *Amer. Math. Monthly* **29**, 380–387, [doi:10.1080/00029890.1922.11986179](https://doi.org/10.1080/00029890.1922.11986179)，定理 I；简短证明见 K. Soundararajan 2005, [arXiv:math/0502247](https://arxiv.org/abs/math/0502247)）。证明对 $k$ 归纳：分母之积小于 $u_1 \cdots u_k$ 时，缺口是分母不超过该积的正分数，已大于 $\frac{1}{u_1 \cdots u_k}$；否则把分母从小到大排列，取乘积不小于数列对应尾段之积的最短尾段，逐项比较乘积可知这一段的倒数和不超过数列对应尾段的倒数和，其余较小的分母由归纳假设处理。
+
 ::: {.viz src="past-goal-intersection-now-42-sandbox" preset="prime-2-3-7-hurwitz-gap-one-fortysecond" height="500"}
 三大基石素数积 `42 = 2 × 3 × 7` 与有序单位分数最小正缺口 `1/42`（§38.25.2 `MODEL` 表征）：在有序正整数三元组 $2 \le a \le b \le c$ 的三维柱阵中，越过平直零缺口边界 $(3,3,3)$、$(2,4,4)$、$(2,3,6)$ 后，$(2, 3, 7)$ 以 $1 - (\frac{1}{2} + \frac{1}{3} + \frac{1}{7}) = \frac{1}{42}$ 唯一站上全局最小正缺口（严格低于邻近极值 $(2,3,8) \mapsto \frac{1}{24}$、$(2,4,5) \mapsto \frac{1}{20}$ 与 $(3,3,4) \mapsto \frac{1}{12}$）。
 :::

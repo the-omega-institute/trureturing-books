@@ -40,7 +40,7 @@ Even more remarkably, the kernel-verified **Signed Prime Ledger to Positive Rati
 **Orthogonal Prime-Winding Registers and $0 \cdot 1/2 \cdot 1$ Rational Fraction Gate (`prime-orthogonal-register-adder`).** The 3D stage unfolds $N = 2^3 \cdot 3^2 = 72$ into cyan orthogonal prime-winding pillars as the amber attention scan beam fires the single-fraction adder $\mathcal{P}_{\mathrm{add}} = (\frac{3}{2})$ across $72 \to 108 \to 162 \to 243 = 3^5$ in three remainder-free beats before halting idempotently at the magenta fractional tear $\frac{729}{2} \notin \mathbb{Z}$.
 :::
 
-Consider Conway's **6-fraction multiplier**:
+Consider a classic **6-fraction multiplier** written in Conway's language FRACTRAN (for the source of the list see [§38.39.2](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-2)):
 
 $$
 \mathcal{P}_{\mathrm{mul}} \;=\; \left(\frac{455}{33},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right) \;=\; \left(\frac{5\cdot 7\cdot 13}{3\cdot 11},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right).
