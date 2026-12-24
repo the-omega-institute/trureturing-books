@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 至 G.13 另收七节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)，G.12 服务于[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)，G.13 服务于[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)；它们不在上述五条 Lean 定理之列。
+G.7 至 G.14 另收八节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)，G.12 服务于[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)，G.13 服务于[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)，G.14 服务于[第 39.3 节](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -731,3 +731,130 @@ $$
 **零模标定。** 令 $\delta_n$ 在 $N\mid n$ 时为 $1$，其余为 $0$。由 $F\delta=N^{-1/2}\cdot1$ 与 $F1=N^{1/2}\delta$，序列 $\delta+\varepsilon N^{-1/2}\cdot1$ 是 $\varepsilon$ 特征向量。除 $N=1$、$\varepsilon=-1$ 外，它在 $0$ 处非零，标定 $w_0=1$ 后，$N\nmid n$ 的权都是 $\varepsilon/(\sqrt N+\varepsilon)$。标定后的解构成仿射空间，维数比特征空间少一。$\varepsilon=1$ 时，解唯一当且仅当 $N\le3$。$\varepsilon=-1$ 时，$N=1$ 无解，解唯一当且仅当 $2\le N\le5$。$\varepsilon=1$ 且 $N\ge4$ 时，上述特解全部为正，沿实特征向量作小扰动仍保持为正，因此只考虑非负权重也不能恢复唯一性。
 
 **推论。** 若 $w\ge0$ 且 $w\ne0$，则 $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$，故 $\varepsilon=1$，且每个 $w_j\le w_0$。$\lambda=1$ 时，$\varepsilon=1$ 的解恰为常数序列，$\varepsilon=-1$ 只有零解。趋于零的非零权重对任何 $\lambda$ 都不满足条件，因为解必有周期。最后，若 $w\ne0$ 满足 $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$，$c>0$，连用两次得 $\kappa^2=c^{1/2}$，所以这种倒置总可写成 $\lambda=c^{-1/2}$、$\varepsilon=\pm1$ 的上述形式。
+
+---
+
+## G.14 有误差的射线校准：失败概率与记录误差 {#sec-appendix-g-ray-calibration}
+
+本节证明 [@rem-ch39-luders-ray-calibration] 中三条带误差的结论：三条射线、两条射线各能把二维块控制到什么精度，以及记录概率的误差怎样累加。除注明的文献结果外，全部为 `手工推导`。
+
+**约定。** 设某个结果的效应恰为投影，其像空间 $H_P\subseteq H$ 是二维的，$e_1,e_2$ 是 $H_P$ 的正交归一基，$e_\pm=(e_1\pm e_2)/\sqrt2$。这一分支在 $H_P$ 上由等距映射 $V:H_P\to H\otimes E$ 给出，$\Phi(\rho)=\operatorname{Tr}_E V\rho V^\dagger$，输出可以离开 $H_P$。单位向量 $v\in H_P$ 的失败概率是
+
+$$
+D(v)=1-\langle v|\Phi(|v\rangle\langle v|)|v\rangle=\bigl\|\bigl((I-|v\rangle\langle v|)\otimes I\bigr)Vv\bigr\|^2 .
+$$
+
+下面 $0\le\delta\le1$，$s=\sqrt\delta$。
+
+**三条射线：$D(v)\le9\delta$。** 设 $D(e_1),D(e_2),D(e_+)\le\delta$，则块内每个单位向量 $v$ 都满足 $D(v)\le9\delta$。写 $Ve_j=e_1\otimes V_{1j}+e_2\otimes V_{2j}+l_j$，其中 $l_j\in H_P^\perp\otimes E$，再令 $g=(V_{21}-V_{12}+V_{22}-V_{11})/2$。$-g$ 是 $Ve_+$ 沿 $e_-$ 的分量，所以三次检验给出 $\|V_{21}\|^2+\|l_1\|^2\le\delta$、$\|V_{12}\|^2+\|l_2\|^2\le\delta$、$\|g\|^2\le\delta$。对 $v=\alpha e_1+\beta e_2$，$Vv$ 沿块内正交方向 $-\bar\beta e_1+\bar\alpha e_2$ 的分量是
+
+$$
+f=\alpha(\alpha-\beta)V_{21}+\beta(\alpha-\beta)V_{12}+2\alpha\beta\,g ,
+$$
+
+离开块的部分是 $\alpha l_1+\beta l_2$，$D(v)$ 是两者范数的平方和。对平面向量 $(\|f\|,\|\alpha l_1+\beta l_2\|)$ 用三角不等式，得
+
+$$
+\sqrt{D(v)}\le s\bigl[(|\alpha|+|\beta|)\max(1,|\alpha-\beta|)+2|\alpha\beta|\bigr].
+$$
+
+若 $|\alpha-\beta|\ge1$，由 $|\alpha-\beta|\le|\alpha|+|\beta|$ 知方括号不超过 $1+4|\alpha\beta|\le3$。否则它不超过 $\sqrt2+1<3$。两种情形都有 $D(v)\le9\delta$。
+
+常数 $9$ 不能再小。设 $\delta=\sin^2\theta\le1/4$，$\sigma_1,\sigma_2,\sigma_3$ 为泡利矩阵，取
+
+$$
+K_0=\cos\theta\,|e_+\rangle\langle e_+|+\cos3\theta\,|e_-\rangle\langle e_-|,\qquad
+K_1=\sin\theta\cos2\theta\,\sigma_2+2\mathrm{i}\sin\theta\cos^2\theta\,\sigma_3 .
+$$
+
+直接相乘得 $K_0^\dagger K_0+K_1^\dagger K_1=I$，$D(e_1)=D(e_2)=D(e_+)=\delta$，而 $D(e_-)=\sin^23\theta=\delta(3-4\delta)^2$。$\delta\to0$ 时它与 $9\delta$ 之比趋于 $1$。
+
+**泡利坐标。** 以下把 $V$ 写成 $Vv=v\otimes k+\sum_j\sigma_jv\otimes\kappa_j+Lv$，其中 $k,\kappa_j\in E$，$L$ 是离开块的部分。记 $T=\sum_j\|\kappa_j\|^2$，$L^\dagger L=\ell_0I+\sum_j\ell_j\sigma_j$，半正定性给出 $|\ell|\le\ell_0$。对实单位向量 $r$，令 $v_r$ 是布洛赫向量为 $r$ 的态，$(m,n,r)$ 是右手正交归一标架，$N=m+\mathrm{i}n$，并对 $u\in\mathbb C^3$ 写 $u\cdot\kappa=\sum_ju_j\kappa_j$。展开 $Vv_r$ 与 $V^\dagger V=I$ 得
+
+$$
+\begin{aligned}
+D(v_r)&=\|N\cdot\kappa\|^2+\ell_0+\ell\cdot r,\\
+D(v_r)+D(v_{-r})&=2\bigl(T+\ell_0-\|r\cdot\kappa\|^2\bigr),\\
+\|k\|^2+T+\ell_0&=1,\qquad 2\operatorname{Re}\langle k,\kappa_j\rangle=-w_j-\ell_j,
+\end{aligned}
+$$
+
+其中 $w_1=-2\operatorname{Im}\langle\kappa_2,\kappa_3\rangle$，$w_2,w_3$ 由下标轮换得到。特别地，$D(e_1)=\|\kappa_1+\mathrm{i}\kappa_2\|^2+\ell_0+\ell_3$，$D(e_2)=\|\kappa_1-\mathrm{i}\kappa_2\|^2+\ell_0-\ell_3$，$D(e_+)=\|\kappa_2+\mathrm{i}\kappa_3\|^2+\ell_0+\ell_1$。
+
+**四条射线：$D(v)\le4\delta$。** 再测 $e_-$，则
+
+$$
+D(v_r)+D(v_{-r})\le2(T+\ell_0)\le D(e_1)+D(e_2)+D(e_+)+D(e_-)\le4\delta .
+$$
+
+常数 $4$ 也不能再小：$K_0=(1-\delta)I-\delta\sigma_2$、$K_1=\sqrt{\delta(1-\delta)}\,(\sigma_1+\mathrm{i}\sigma_3)$ 在四条射线上的失败概率都是 $\delta$，在 $(e_1+\mathrm{i}e_2)/\sqrt2$ 上是 $4\delta(1-\delta)$。与此相近的文献结果是 van Dam 等人的引理 5：单量子比特信道若把两对对径纯态 $\pm u,\pm v$（$u\perp v$）各移动至多 $\varepsilon$（迹范数），则它与恒等信道之差的超算子范数不超过 $241\varepsilon$（`文献结果，未在本书形式化`）。
+
+**两条射线：误差从 $\delta$ 放大到 $\sqrt\delta$。** 只设 $D(e_1),D(e_+)\le\delta$，并令 $Y=\bigl(s+\sqrt{4s+3\delta}\bigr)/2$，则
+
+$$
+D(e_2)\le(2Y+s)^2+(3+2\sqrt2)\delta,\qquad
+D(v)\le\bigl((1+\sqrt2)Y+2s\bigr)^2+(4+2\sqrt2)\delta .
+$$
+
+$\delta\to0$ 时 $Y^2=\sqrt\delta\,(1+o(1))$，两个上界的首项是 $4\sqrt\delta$ 与 $(1+\sqrt2)^2\sqrt\delta$。证明如下。令 $g_1=\kappa_1+\mathrm{i}\kappa_2$，$g_2=\kappa_2+\mathrm{i}\kappa_3$，两者范数都不超过 $s$，且 $\kappa_1=g_1-\mathrm{i}\kappa_2$，$\kappa_3=\mathrm{i}\kappa_2-\mathrm{i}g_2$。把约束 $2\operatorname{Re}\langle k,\kappa_j\rangle=-w_j-\ell_j$ 的 $j=1,3$ 两式相加，代入后得
+
+$$
+2\|\kappa_2\|^2=\operatorname{Re}\langle k,g_1-\mathrm{i}g_2\rangle+\operatorname{Re}\langle\kappa_2,g_2\rangle-\operatorname{Im}\langle g_1,\kappa_2\rangle+\tfrac12(\ell_1+\ell_3).
+$$
+
+检验给出 $\ell_1,\ell_3\le\delta$，故 $\|\kappa_2\|^2\le s+s\|\kappa_2\|+\delta/2$，即 $\|\kappa_2\|\le Y$。对任意 $r$，
+
+$$
+N\cdot\kappa=N_1g_1-\mathrm{i}N_3g_2+(-\mathrm{i}N_1+N_2+\mathrm{i}N_3)\kappa_2,\qquad
+|-\mathrm{i}N_1+N_2+\mathrm{i}N_3|^2=2(1-r_1)(1-r_3)\le(1+\sqrt2)^2,
+$$
+
+且 $|N_1|,|N_3|\le1$，所以块内部分的范数不超过 $(1+\sqrt2)Y+2s$。对 $e_2$，这一部分是 $g_1-2\mathrm{i}\kappa_2$，范数不超过 $2Y+s$。离开块的部分由 $\|Le_1\|\le s$、$\|L(e_1+e_2)\|\le\sqrt2s$ 得 $\|Le_2\|\le(1+\sqrt2)s$，从而 $\|Lv\|^2\le\|Le_1\|^2+\|Le_2\|^2\le(4+2\sqrt2)\delta$。
+
+两个首项都能取到。设 $\delta\le1/2$，$K=\bigl(\sqrt{4+\delta}-3s\bigr)/2$，于是 $K^2+3Ks+2s^2=1$。取
+
+$$
+K_0=KI+s(\sigma_1+\sigma_3),\qquad K_1=\sqrt{Ks}\,(-\mathrm{i}\sigma_1+\sigma_2+\mathrm{i}\sigma_3).
+$$
+
+直接相乘得 $K_0^\dagger K_0+K_1^\dagger K_1=I$，$D(e_1)=D(e_+)=\delta$，$D(e_2)=4K\sqrt\delta+\delta$，并且在 $\cos\frac{3\pi}8e_1-\sin\frac{3\pi}8e_2$ 上 $D=(1+\sqrt2)^2K\sqrt\delta$，而 $K\to1$。
+
+**一次更新的迹距离。** 设三条射线 $e_1,e_2,e_+$ 的失败概率都不超过 $\delta$。对块内单位向量 $v$，令 $\tau$ 为 $\Phi(|v\rangle\langle v|)$ 与 $|v\rangle\langle v|$ 之差的迹范数的一半，则
+
+$$
+\tau\le3\sqrt\delta,\qquad \tau\le\sqrt{3\delta}+18\delta .
+$$
+
+第一式：把 $Vv$ 投影到 $v\otimes E$ 并归一化，得到的纯态与 $Vv$ 的迹距离是 $\sqrt{D(v)}$，对 $E$ 取偏迹不增加迹距离（$D(v)=1$ 时该式显然成立）。第二式：令 $M=\Phi(|v\rangle\langle v|)-|v\rangle\langle v|$，它的迹为零，$\langle v|M|v\rangle=-D$，在 $v^\perp$ 上半正定，所以至多有一个负特征值。记 $o$ 为 $Mv$ 在 $v^\perp$ 中的部分，则
+
+$$
+\tau=-\lambda_{\min}(M)\le\tfrac D2+\sqrt{\tfrac{D^2}4+\|o\|^2}\le D+\|o\| .
+$$
+
+写 $Vv=v\otimes A+R$，$R\in v^\perp\otimes E$，$\|R\|^2=D$，$A=k+a$，$a=r\cdot\kappa$，则 $o$ 由 $R$ 的 $E$ 分量与 $A$ 作内积得到。分三步估计。
+
+1. $D(e_1)+D(e_2)\le2\delta$ 即 $\|\kappa_1\|^2+\|\kappa_2\|^2+\ell_0\le\delta$。又 $\|\kappa_2+\mathrm{i}\kappa_3\|\le s$，故 $\|\kappa_3\|\le\|\kappa_2\|+s$，$T+\ell_0\le\delta+(2s)^2=5\delta$。
+2. $a$ 对 $\|o\|$ 的贡献不超过 $\|a\|\sqrt D$。由 $D\le2(T-\|a\|^2+\ell_0)\le2(5\delta-\|a\|^2)$ 得 $\|a\|\sqrt D\le\sqrt{25/2}\,\delta<3.54\,\delta$。
+3. 对 $k$ 的贡献，写 $\langle k,\kappa_j\rangle=\rho_j+\mathrm{i}t_j$，并令 $L_k$ 为 $L$ 的 $E$ 分量与 $k$ 作内积所得的算子，$L_k^\dagger L_k=\lambda_0I+\sum_j\lambda_j\sigma_j$，$|\lambda|\le\lambda_0$。对任意单位向量 $u$，柯西不等式给出 $|w\cdot u|\le T$，所以 $|\rho|\le(|w|+|\ell|)/2\le(T+\ell_0)/2\le5\delta/2$。因 $\|k\|\le1$，与 $k$ 作内积不增加检验中的失败振幅，于是 $t_1^2+t_2^2+\lambda_0\le\delta$，$t_2^2+t_3^2+\lambda_0+\lambda_1\le\bigl(s+\tfrac52\delta\bigr)^2$。两式相加，用 $|\lambda\cdot r-\lambda_1|\le2\lambda_0$ 与 $\lambda_0\le\delta$，得
+
+$$
+|t|^2-(t\cdot r)^2+\lambda_0+\lambda\cdot r\le2\delta+\bigl(s+\tfrac52\delta\bigr)^2\le\bigl(\sqrt{3\delta}+\tfrac52\delta\bigr)^2 .
+$$
+
+左边是 $k$ 的贡献去掉 $\rho$ 之后的范数平方，$\rho$ 的部分不超过 $5\delta/2$。所以 $k$ 的贡献不超过 $\sqrt{3\delta}+5\delta$。
+
+合计 $\tau\le9\delta+3.54\,\delta+\sqrt{3\delta}+5\delta<\sqrt{3\delta}+18\delta$。
+
+系数 $\sqrt3$ 不能再小。取与块正交的单位向量 $e_3\in H$，$H_s=s\bigl(|e_+\rangle\langle e_-|+|e_-\rangle\langle e_+|\bigr)-\mathrm{i}\sqrt2\,s\bigl(|e_3\rangle\langle e_-|-|e_-\rangle\langle e_3|\bigr)$，更新为酉变换 $e^{\mathrm{i}H_s}$。若 $\lambda,\lambda'$ 独立服从 $H_s$ 在态 $v$ 上的谱分布，则 $|\langle v|e^{\mathrm{i}H_s}|v\rangle|^2=\mathbb E\cos(\lambda-\lambda')\ge1-\operatorname{Var}_v(H_s)$，而 $H_s$ 在 $e_1,e_2,e_+$ 上的方差都是 $\delta$，三次检验都通过。另一方面 $H_se_-$ 与 $e_-$ 正交，$H_s^2e_-=3\delta e_-$，所以 $e_-$ 移动的迹距离是 $\sin\sqrt{3\delta}$（$\sqrt{3\delta}\le\pi/2$）。
+
+**$n$ 次测量的记录。** 设实际仪器与理想吕德斯仪器使用同一初态和同一组投影效应，每个结果块至多二维，二维块都满足上面的三射线条件，一维块的基态失败概率不超过 $\delta$。则任何 $n$ 次测量的记录事件，其概率差不超过
+
+$$
+(n-1)\min\bigl(3\sqrt\delta,\ \sqrt{3\delta}+18\delta\bigr).
+$$
+
+证明逐次把实际更新换成理想更新。给定此前的记录，状态先被投影到某个块上，是块内纯态的混合。由迹距离的联合凸性，换掉这一次更新时状态的迹距离至多改变上面的一次更新界（一维块为 $\sqrt\delta$）。其余步骤相同，迹距离不会再增大，而记录事件的概率差不超过迹距离。最后一次测量之后的更新不进入记录，所以只需换 $n-1$ 次。$\delta=10^{-5}$、$n=3$ 时上式等于 $0.01131\ldots$。
+
+对 $n$ 的线性增长也确实出现。在一个二维块上取更新 $U=e^{\mathrm{i}s(\sigma_1+\sigma_3)}$，三条射线上的方差都是 $\delta$。初态取 $(e_1+\mathrm{i}e_2)/\sqrt2$，重复同一测量 $n-1$ 次，再用区分两个末态的最佳投影作最后一次测量，概率差恰为 $\sin\bigl((n-1)\sqrt{2\delta}\bigr)$，只要 $(n-1)\sqrt{2\delta}\le\pi/2$。$n\ge3$ 时每次更新的最佳系数在 $\sqrt2$ 与 $\sqrt3$ 之间取什么值，本节没有确定。
+
+文献：van Dam, W., F. Magniez, M. Mosca, and M. Santha. 2007. “Self-Testing of Universal and Fault-Tolerant Sets of Quantum Gates.” *SIAM Journal on Computing* 37 (2): 611–629. [doi:10.1137/S0097539702404377](https://doi.org/10.1137/S0097539702404377)。引理 5 的编号与常数依预印本 [arXiv:quant-ph/9904108](https://arxiv.org/abs/quant-ph/9904108)。
