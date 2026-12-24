@@ -106,7 +106,7 @@ const stage = $('stage');
 const camera = {yaw: -.54, pitch: .36, zoom: 1};
 const sc = kit.solid(stage, {canvas: $('cv'), ...camera, radius: .4, wheel: false, onChange: () => paint()});
 const color = name => TRV.css('--tr-'+name) || TRV.palette[name];
-const paint = kit.painter(draw,[stage, $('plot')]);
+const paint = kit.painter(draw, [stage, $('plot'), $('stageTitle').parentElement, $('legend')]);
 const clock = kit.clock({range: $('lam'), label: $('tau'), play: $('play'),
   max: 1, step: .05, rate: .12, onChange: () => paint(), format: t => 't = ' + t.toFixed(2)});
 const cards = kit.cards($('presets'), {presets, noteEl: $('presetNote'), tour: $('tour'),
@@ -139,23 +139,48 @@ $('control').addEventListener('input', e => {
 });
 $('resetView').onclick = reset;
 $('rew').onclick = () => { clock.pause(); clock.set(0); };
-const drawer = $('drawer');
-TRV.drawer({drawer, open: $('infoBtn'), close: $('closeInfo')});
-$('infoBtn').addEventListener('click', () => clock.pause());
-// The shared drawer toggles hidden for Escape, backdrop and close-button actions.
-new MutationObserver(() => {
-  $('app').inert = !drawer.hidden;
-  if (drawer.hidden) $('infoBtn').focus();
-}).observe(drawer, {attributes:true, attributeFilter:['hidden']});
-drawer.addEventListener('keydown', e => {
-  if (e.key !== 'Tab') return;
-  const items = [...drawer.querySelectorAll('button:enabled, a[href]')].filter(el => el.getClientRects().length);
-  const first = items[0], last = items.at(-1);
-  if (e.target === (e.shiftKey ? first : last)) {
-    e.preventDefault();
-    (e.shiftKey ? last : first).focus();
-  }
+for (const group of $('evidence').querySelectorAll(':scope > .basis, :scope > h4')) {
+  $('drawerEvidence').append(group.cloneNode(true));
+}
+$('infoBtn').addEventListener('click', () => {
+  // A preset or control can change before the next animation frame.
+  paint.now();
+  const notes = [...$('evidence').querySelectorAll(':scope > .lean')].map(box => {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    return copy;
+  });
+  $('drawerNotes').replaceChildren(...notes);
 });
+TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+$('infoBtn').addEventListener('click', () => clock.pause());
+const drawerEl = $('drawer'), appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  appEl.inert = !drawerEl.hidden;
+  if (!drawerEl.hidden) {
+    appEl.setAttribute('aria-hidden', 'true');
+  } else {
+    appEl.removeAttribute('aria-hidden');
+    // The shell tries to focus the opener before the observer clears inert.
+    if (wasInert) $('infoBtn').focus();
+  }
+}
+new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+
+const drawerControls = 'a[href], button, input, select, textarea, [tabindex]';
+document.addEventListener('keydown', (ev) => {
+  if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const items = [...drawerEl.querySelectorAll(drawerControls)].filter(el =>
+    el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  const first = items[0], last = items.at(-1);
+  if (!items.length || !drawerEl.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? first : last)) {
+    ev.preventDefault();
+    (ev.shiftKey ? last : first)?.focus();
+  }
+}, true);
 
 function clocks(t) { return twins.map(c => ({...c, elapsed: t*c.rate})); }
 function core() { return cores[index===4 ? control : defaults[4]]; }
@@ -514,7 +539,7 @@ function describe(t) {
     $('legend').innerHTML = markup;
     $('legend').dataset.content = markup;
   }
-  const html = rows.map(([name,val],i) => '<div class="'+(i?'v':'key')+'"><dt>'+name+'</dt><dd>'+
+  const html = rows.map(([name,val],i) => '<div class="'+(i === 0 ? 'key' : (i === 1 ? 'c' : i === 2 ? 'm' : 'v') + (String(val).length > 14 ? ' wide' : ''))+'"><dt>'+name+'</dt><dd>'+
     (i ? val : '<b>'+val+'</b>')+'</dd></div>').join('');
   if ($('readouts').dataset.content!==html) {
     $('readouts').innerHTML = html;
