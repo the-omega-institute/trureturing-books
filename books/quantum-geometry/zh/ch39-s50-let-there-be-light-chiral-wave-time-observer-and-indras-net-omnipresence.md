@@ -54,7 +54,7 @@
 
    三轴轮换只是环的一个特例。取 $N$ 格的环，$S$ 为单向循环移位 $(S\mathbf v)_i=v_{i+1}$，仍令 $T(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus S\mathbf n)$。当 $N=2^m-1$ 时，$S$ 可逆且 $S^{2^m}=S$，故 $T^{4^m-1}=\mathrm{id}$（[`transition_pow_eq_one_of_isUnit`](lean:D5/S1/Recurrence/Periodic/SecondOrderCharTwoPeriod.transition_pow_eq_one_of_isUnit)），每个态至迟在 $4^m-1$ 拍后回到原处。对单比特初态，这就是最小周期：它恰为 $N(N+2)=4^m-1$（`手工推导`），$N=3$ 给出 $3\cdot5=15$，$N=7$ 给出 $63$。这时 $T$ 经一次 $\mathbb F_2$ 线性坐标变换，等同于两条互不相干的传送带：长度为 $N$ 与 $N+2$ 的偶重字，每拍各转一格。能这样拆开的 $N$ 也只有 $2^m-1$（`手工推导`）。两条带是换坐标后的图像，不是三轴原胞里的槽位。关键是在 $\mathbb F_2$ 上 $(x+1)^2\bigl((x^2+1)^N+x^N\bigr)=(x^N+1)(x^{N+2}+1)$ 当且仅当 $N+1$ 是 $2$ 的幂；完整证明见[附录 H.9](appendix-h.md#sec-appendix-h-9)。
 
-波自己走，至多 `15` 拍便回到原处。若每拍可以任选其一，推一步波，或把外层双帧绕某个中心 $a$ 转三分之一圈，从一个态出发能走到哪里？上面的 $63=3+15+45$ 会不会不只是周期的账，也是某种对称的账？
+三轴原胞里的波自己走，至多 `15` 拍便回到原处。若每拍可以任选其一，推一步波，或把外层双帧绕某个中心 $a$ 转三分之一圈，从一个态出发能走到哪里？上面的 $63=3+15+45$ 会不会不只是周期的账，也是某种对称的账？
 
 ::: {.remark #rem-ch39-rotation-and-shift-wave-groups title="一个三相旋转与一列手性波生成的群（手工推导）"}
 **手工推导。** 设环有 $N$ 格，$N\ge3$ 为奇数。把态 $(\mathbf p,\mathbf n)$ 的第 $k$ 格读作四进制数字 $p_k+2n_k$。以 $0$ 为中心的三相旋转是 $\mathcal R_{\omega,0}(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus\mathbf n)$，它在每格上作 $1\to2\to3\to1$。以 $a$ 为中心的旋转是 $\mathcal R_{\omega,a}(w)=a\oplus\mathcal R_{\omega,0}(w\oplus a)$；$N=3$、$a=42$ 时，它就是前文的 $\mathcal R_{\omega,42}$。记 $G_a$ 为 $\mathcal R_{\omega,a}$ 与波 $T$ 生成的群。

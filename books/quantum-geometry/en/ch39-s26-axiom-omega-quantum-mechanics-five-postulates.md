@@ -83,8 +83,8 @@ Could one fixed quantum channel succeed with certainty on every unknown input? T
 $$
 \begin{aligned}
 p_3 &= \frac{\operatorname{perm}(G)}{3!} = \frac14 + \frac{\lvert\mathbf{r}_1+\mathbf{r}_2+\mathbf{r}_3\rvert^2}{12}, \qquad
-p_4 = \frac{\operatorname{perm}(G)}{4!} = \frac{5}{16}\Bigl(1+\frac{S}{3}+\frac{T}{15}\Bigr), \\
-S &= \sum_{i<j}\mathbf{r}_i\cdot\mathbf{r}_j, \qquad
+p_4 = \frac{\operatorname{perm}(G)}{4!} = \frac{5}{16}\Bigl(1+\frac{Q}{3}+\frac{T}{15}\Bigr), \\
+Q &= \sum_{i<j}\mathbf{r}_i\cdot\mathbf{r}_j, \qquad
 T = (\mathbf{r}_1\cdot\mathbf{r}_2)(\mathbf{r}_3\cdot\mathbf{r}_4)+(\mathbf{r}_1\cdot\mathbf{r}_3)(\mathbf{r}_2\cdot\mathbf{r}_4)+(\mathbf{r}_1\cdot\mathbf{r}_4)(\mathbf{r}_2\cdot\mathbf{r}_3).
 \end{aligned}
 $$
