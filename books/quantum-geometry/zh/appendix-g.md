@@ -845,7 +845,7 @@ $$
 
 合计 $\tau\le9\delta+3.54\,\delta+\sqrt{3\delta}+5\delta<\sqrt{3\delta}+18\delta$。
 
-系数 $\sqrt3$ 不能再小。取 $e_3\in H$ 与块正交，$H_s=s\bigl(|e_+\rangle\langle e_-|+|e_-\rangle\langle e_+|\bigr)-\mathrm{i}\sqrt2\,s\bigl(|e_3\rangle\langle e_-|-|e_-\rangle\langle e_3|\bigr)$，更新为酉变换 $e^{\mathrm{i}H_s}$。若 $\lambda,\lambda'$ 独立服从 $H_s$ 在态 $v$ 上的谱分布，则 $|\langle v|e^{\mathrm{i}H_s}|v\rangle|^2=\mathbb E\cos(\lambda-\lambda')\ge1-\operatorname{Var}_v(H_s)$，而 $H_s$ 在 $e_1,e_2,e_+$ 上的方差都是 $\delta$，三次检验都通过。另一方面 $H_se_-$ 与 $e_-$ 正交，$H_s^2e_-=3\delta e_-$，所以 $e_-$ 移动的迹距离是 $\sin\sqrt{3\delta}$（$\sqrt{3\delta}\le\pi/2$）。
+系数 $\sqrt3$ 不能再小。取与块正交的单位向量 $e_3\in H$，$H_s=s\bigl(|e_+\rangle\langle e_-|+|e_-\rangle\langle e_+|\bigr)-\mathrm{i}\sqrt2\,s\bigl(|e_3\rangle\langle e_-|-|e_-\rangle\langle e_3|\bigr)$，更新为酉变换 $e^{\mathrm{i}H_s}$。若 $\lambda,\lambda'$ 独立服从 $H_s$ 在态 $v$ 上的谱分布，则 $|\langle v|e^{\mathrm{i}H_s}|v\rangle|^2=\mathbb E\cos(\lambda-\lambda')\ge1-\operatorname{Var}_v(H_s)$，而 $H_s$ 在 $e_1,e_2,e_+$ 上的方差都是 $\delta$，三次检验都通过。另一方面 $H_se_-$ 与 $e_-$ 正交，$H_s^2e_-=3\delta e_-$，所以 $e_-$ 移动的迹距离是 $\sin\sqrt{3\delta}$（$\sqrt{3\delta}\le\pi/2$）。
 
 **$n$ 次测量的记录。** 设实际仪器与理想吕德斯仪器使用同一初态和同一组投影效应，每个结果块至多二维，二维块都满足上面的三射线条件，一维块的基态失败概率不超过 $\delta$。则任何 $n$ 次测量的记录事件，其概率差不超过
 
