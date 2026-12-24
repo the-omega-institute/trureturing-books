@@ -135,12 +135,14 @@
    - **若把二元结构当成永恒全局本体（`isPermanentGlobalBinaryValid`）**：前七条边迫使 $f(0) = f(1) = \dots = f(7)$，代入喉道闭合条件 $f(7) = \neg f(0)$ 当场爆发 $f(0) = \neg f(0)$（即 `0 == 1`）的逻辑短路！穷举 $C_8$ 上全部 $2^8 = 256$ 种二元赋值掩码 `assignMask ∈ {0, …, 255}`，满足全局无矛盾连续性的永久二元赋值集合严格为空集 **`globalBinaries = []`（存活数 `= 0`）**——这恰是 [@thm-ch38-nested-klein-omega-axiom-free-anchors] 第 2 款 `sum_d0_loop` 的 $\mathbb{Z}_2$ 逆否体现：任何全局零上链势函数 $f$ 沿闭环的边差分和必为 $0 \in \mathbb{Z}_2$，绝不可能等于喉道扭转数 $1$；
    - **若将二元结构退回临时局部图卡定义（`isTemporaryLocalChartValid`）**：一旦撤去强行跨喉闭合的末边 $7 \to 0$，仅在未跨越喉道的可缩局部开图卡 $U_{\mathrm{local}} = \{0, \dots, 7\}$ 上检验连续性 $\forall i \in \{0,\dots,6\},\; f(i) = f(i+1)$，全部 $256$ 种候选中立刻精确涌现出 **`localBinaries = [0, 255]`（即全 `0` 掩码 `0x00` 与全 `1` 掩码 `0xFF`，存活数 `= 2`）** 两种自洽的临时二元定义！
 
+   两种结局出自同一条规则（`手工推导`）：设闭环有 $N\ge1$ 个节点，每条边或保持标签，或施行同一个没有不动点的对合（如逐位取反）；沿边走完一周，翻转两两抵消，起点标签能接回自身当且仅当翻转边的条数为偶数，故偶数时每个起点标签恰给出一种自洽的全局赋值，奇数时一种也没有，而撤去任意一条边后，每个起点标签总是恰给出一种自洽赋值。$C_8$ 只有一条翻转边，所以自洽的二元全局赋值为 $0$ 种，撤边后为 $2$ 种。[§38.31.2](#sec-ch38-31-2)的字则是另一个闭环：十个槽为节点，六比特字为标签，十条边全部逐位取反；十为偶数，所以自洽的全局赋值存在，它们正是 $\operatorname{kleinNestedZoom}$ 的不动字。这样的不动字恰由一个六比特种子与其补码交替铺成（[`fixed_word_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64/NestedKleinWord.NestedKleinWord.fixed_word_iff)，`LEAN ✓`）；种子就是最低槽，不同的种子给出不同的字，故恰有 $64$ 种（`手工推导`），$W_*$ 是种子为 $21$ 的那一种。
+
 ::: {.viz src="timeless-sphereless-nested-klein-sandbox" preset="twisted-cycle-w1-obstruction" height="500"}
 **互动三维实验（`OMEGA//NESTED-KLEIN` · $8$ 节点扭转克莱因环 $w_1 \neq 0$ 阻塞，`NUM` / `MODEL`）。** 点击环上任意节点翻转二元标签并切换“闭环 / 开图卡”：在含喉道扭转边的闭环上，全部 $256$ 种赋值冲突边数恒为奇数、全球存活数严格为 $0$；拆开喉道边退回局部开图卡，即刻涌现 $\{0, 255\}$ 两种自洽临时二元定义。
 :::
 
 2. **“用时架桥，过河即拆”的局部图卡协议（`MODEL` + `文献结果`）**：
-   正因为全局二元截面为空集而局部开集截面恰有二值，任何二元划分（`0 / 1`、球内／球外、过去／未来、除数／被除数、二进制实核／四进制相干壳、主体／客体）都只能作为**带有效作用域的局部坐标图卡定义**运作：在未跨越喉道的单帧局部窗口（如 $L_{\max} = 3$ 的局部比较域，契合 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 第 4 款 `target_factors_iff_continuous_partition` 与 `finite_record_pinching_idempotent` 的局部划分幂等读出）内临时立下二元切刀，可高效执行带余除法与布尔推理；一旦推演抵达图卡边界、准备穿过克莱因喉道进入下一层自相似嵌套，便须如[§38.30.3](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md#sec-ch38-30-3)消隐辅助变元 `X` 及维特根斯坦《逻辑哲学论》命题 `6.54`“登梯之后弃梯”那样主动注销临时二元标签，令系统以无二元的单侧本相平滑滑入下一层级。
+   正因为在翻转边为奇数条的闭环（如 $C_8$）上全局二元截面为空集，而撤去一边后的局部截面恰有二值，任何绕行这种闭环便会翻面的二元划分（`0 / 1`、球内／球外、过去／未来、除数／被除数、二进制实核／四进制相干壳、主体／客体）都只能作为**带有效作用域的局部坐标图卡定义**运作：在未跨越喉道的单帧局部窗口（如 $L_{\max} = 3$ 的局部比较域，契合 [@thm-ch38-nested-klein-cover-throat-recursion-pinching-anchors] 第 4 款 `target_factors_iff_continuous_partition` 与 `finite_record_pinching_idempotent` 的局部划分幂等读出）内临时立下二元切刀，可高效执行带余除法与布尔推理；一旦推演抵达图卡边界、准备穿过克莱因喉道进入下一层自相似嵌套，便须如[§38.30.3](ch38-s30-act-of-positing-x-klein-throat-generic-slot-and-conservative-bridge.md#sec-ch38-30-3)消隐辅助变元 `X` 及维特根斯坦《逻辑哲学论》命题 `6.54`“登梯之后弃梯”那样主动注销临时二元标签，令系统以无二元的单侧本相平滑滑入下一层级。
 
 | 临时立下的二元图卡定义切刀 | 局部开图卡内显影出的表观现象 | 沿单侧克莱因喉道／双覆叠绕行后的反转 | 撤除临时定义（过河拆桥）后还原的本体 |
 | :--- | :--- | :--- | :--- |
