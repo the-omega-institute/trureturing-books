@@ -375,7 +375,7 @@ The even and odd scores are each constant for widths from $R_\ast$ onward. If $R
 The full proof is checked by the Lean kernel.
 :::
 
-For the asymmetric margins above, every feasible sign satisfies $\sigma\cdot(3,1,1,1)\ge0$. At radius one, the signs with first coordinate positive and the other three arbitrary force $y_0\ge |y_1|+|y_2|+|y_3|=3$, which the radius-one box cannot meet. Thus $(p,R_\ast)=(1,3)$. For symmetric margins $L=U=(2,2,2,2)$ with the same $D=7$, every sign is feasible. The minimum dot product at $y$ is $-\sum_i|y_i|$, and its maximum on each odd box is $-4$, already at radius one. This gives $F_b=7b-4\lfloor b/2\rfloor$ and $(p,R_\ast)=(2,1)$. Both have growth rate $5$ with $k=4$ and $D=7$.
+For left margins $(1,1,1,1)$ and right margins $(4,2,2,2)$ at $D=7$, every feasible sign satisfies $\sigma\cdot(3,1,1,1)\ge0$. At radius one, the signs with first coordinate positive and the other three arbitrary force $y_0\ge |y_1|+|y_2|+|y_3|=3$, which the radius-one box cannot meet. Thus $(p,R_\ast)=(1,3)$. For symmetric margins $L=U=(2,2,2,2)$ with the same $D=7$, every sign is feasible. The minimum dot product at $y$ is $-\sum_i|y_i|$, and its maximum on each odd box is $-4$, already at radius one. This gives $F_b=7b-4\lfloor b/2\rfloor$ and $(p,R_\ast)=(2,1)$. The gains for their least steps are $5$ and $10$ ticks respectively. Both have growth rate $5$ with $k=4$ and $D=7$.
 
 The criterion uses the complementary pair. For the preceding $(3,2,2,2)$ right margins with all left margins one at $D=7$, opposite capacities sum to $13$, so no pair can have both capacities at least $7$. The finite shift certificate above still applies and gives step four.
 
