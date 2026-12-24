@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "980807b1ae21ca42f52f81191326f85027ca49d5",
-  "pinned_at": "2026-12-24T02:39:06Z",
+  "commit": "a53284bcfbe1796713bd87b116d5c4f85b72d1a4",
+  "pinned_at": "2026-12-24T04:04:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11961,6 +11961,19 @@
       "statement_id": "sha256:2443ba6fa1f9eee1d95f238c8a4f697c35d7340ac92aa2bedc4008c9940fa299",
       "line": 297,
       "signature": "theorem optimal_fill_shift_certificate {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OrderedFillProbe.ordered_fill_probe": {
+      "module": "D5/S3/Combinatorics/Polycubes/OrderedFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.OrderedFillProbe.ordered_fill_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:cf5d19b6e887f73d15499e3cfe058545c323d42c8b20d9c70c57dbe58770d6bd",
+      "line": 381,
+      "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -33361,7 +33374,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralDenominatorUpper.gaussian_density_error_upper",
       "kind": "theorem",
-      "statement_id": "sha256:f67c4d245c5647b472248a705b14350dec38c39e99bf94d2c3c5bd62090c54df",
+      "statement_id": "sha256:72d6c67e33c7f417075a6a6f70877af0452b814df45478b3d5776f23a1c97e69",
       "line": 492,
       "signature": "theorem gaussian_density_error_upper : ∃ C : ℝ, 0 < C ∧ ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d : ℕ), Y.PosSemidef ∧ Y.trace = 1 ∧ 0 < d ∧ d ≤ D ∧ Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex ∧ totalVariation (parameterTable 0) (densityReading Y) ≤ C / (D : ℝ)^2",
       "axioms": [
@@ -33374,7 +33387,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralDenominatorUpper.real_density_error_upper",
       "kind": "theorem",
-      "statement_id": "sha256:f67c4d245c5647b472248a705b14350dec38c39e99bf94d2c3c5bd62090c54df",
+      "statement_id": "sha256:72d6c67e33c7f417075a6a6f70877af0452b814df45478b3d5776f23a1c97e69",
       "line": 563,
       "signature": "theorem real_density_error_upper : ∃ C : ℝ, 0 < C ∧ ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ (Y : Matrix (CellLabel × (Fin 1 × Bool)) (CellLabel × (Fin 1 × Bool)) ℝ) (G : Matrix (CellLabel × (Fin 1 × Bool)) (CellLabel × (Fin 1 × Bool)) ℤ) (d : ℕ), Y.PosSemidef ∧ Y.trace = 1 ∧ 0 < d ∧ d ≤ D ∧ Y = (1 / (d : ℝ) : ℝ) • G.map (Int.cast : ℤ → ℝ) ∧ totalVariation (parameterTable 0) (realDensityReading Y) ≤ C / (D : ℝ)^2",
       "axioms": [
@@ -52641,6 +52654,42 @@
       "signature": "theorem eigenvalue_lt_of_pos (a : E) (hB : B.IsPositive) (hBa : B a ≠ 0) (hn : finrank ℂ E = n) (k : Fin n) {s t : ℝ} (hst : s < t) (hpos : 0 < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k) : ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (s : ℂ) = (s : ℂ)))).eigenvalues hn k < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.balanced_bit_flip": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.balanced_bit_flip",
+      "kind": "theorem",
+      "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
+      "line": 43,
+      "signature": "theorem balanced_bit_flip (shell environment : BitVec 3) (balanced : parity shell = parity environment) (before after : List (BitVec 9)) (u : BitVec 9) (i : Fin 9) : choose shell environment (before ++ (u ^^^ ((1 : BitVec 9) <<< i.val)) :: after) ≠ choose shell environment (before ++ u :: after)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.every_positive_depth_boundary_sensitivity": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.every_positive_depth_boundary_sensitivity",
+      "kind": "theorem",
+      "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
+      "line": 88,
+      "signature": "theorem every_positive_depth_boundary_sensitivity (n : Nat) : (∀ i : Fin 3, choose (5 ^^^ ((1 : BitVec 3) <<< i.val)) 5 (42 :: List.replicate n 0) ≠ choose 5 5 (42 :: List.replicate n 0)) ∧ (∀ i : Fin 3, choose 5 (5 ^^^ ((1 : BitVec 3) <<< i.val)) (43 :: List.replicate n 0) ≠ choose 5 5 (43 :: List.replicate n 0))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.unbalanced_independence": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.unbalanced_independence",
+      "kind": "theorem",
+      "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
+      "line": 52,
+      "signature": "theorem unbalanced_independence (shell environment : BitVec 3) (unbalanced : parity shell ≠ parity environment) (xs ys : List (BitVec 9)) : choose shell environment xs = choose shell environment ys",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]

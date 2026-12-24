@@ -512,6 +512,22 @@ The direction negative on the first axis and positive on all others, together wi
 
 A manual derivation gives the $L^1$ distance $\delta=1/(m-1)$ from the origin to the convex hull for this family. The functional with first coefficient $1$ and remaining coefficients $1/(m-1)$ gives a uniform lower bound of $1/(m-1)$ on feasible directions. For equality, mix the direction negative on the first axis with the mean of the $m$ directions positive on the first axis and on a single remaining axis, giving the former weight $(m-2)/(2(m-1))$. The mixture is $(1/(m-1),0,\ldots,0)$. This matches the limiting slope obtained from the finite formula. The four cases apply to these fixed margins in the wall-free whole-block model.
 
+Let $P(r)$ be the maximum, over the radius-$r$ parity grid, of the minimum dot product against feasible directions. An ordered subset of this grid contains a maximizing probe. For the ordered-probe theorem, use positive signs for source choices on the larger-margin side, with the right side chosen on ties. Order the bilateral axes by increasing absolute margin gap $w_i=|R_i-L_i|$, with any fixed order among ties. If the fine probe index is $t_i$, its score coordinate is $y_i=r-2t_i$ when $R_i\ge L_i$ and $y_i=2t_i-r$ otherwise.
+
+::: {.theorem #thm-ch38-cooperative-fill-ordered-probe lean="D5/S3/Combinatorics/Polycubes/OrderedFillProbe.ordered_fill_probe" title="A probe ordered by margin gap attains the exact fill score"}
+In the fixed wall-free model with whole source blocks, let $D\ge k$ be the nearest coarse distance, with $k$ bilateral axes, and suppose a feasible direction exists. At every natural radius $r$, a parity-grid probe attains $P(r)$ with centered score coordinates $0\le y_1\le\cdots\le y_k$. If $M$ is this probe's minimum dot product against the feasible directions, then some admissible set of whole source blocks inside the rectangle has nearest coarse distance exactly $D$ and fills the target at width $r+1$ by nonnegative integer tick $n$ exactly when $2(r+1)D+M\le 2n+kr$.
+:::
+
+::: {.proof}
+In the oriented coordinates, feasibility means that the dot product of the margin gaps and direction signs meets a fixed threshold. Reflecting a negative coordinate or exchanging an out-of-order pair preserves or increases the minimum dot product. If an exchange decreases a direction's dot product, moving its positive sign to the later axis, whose gap is at least as large, at the original probe keeps the direction feasible and matches the new dot product. Among optimal probes, maximize the sum of coordinates weighted by strictly increasing positive position weights. This rules out negative entries and inversions.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The restriction applies to reachable rectangles with or without complementary directions. Equal margin gaps allow distinct probe coordinates.
+
+For example, take $L=(1,3,0)$, $R=(3,1,4)$ and $D=9$. The first two axes are bilateral and each has gap two. The third has one-sided capacity four. The feasible bilateral direction must choose the larger margin on both axes, since choosing a smaller one lowers total capacity to at most eight. At radius one the aligned score probe $(1,1)$ gives $M=2$. The exact inequality at width two is $38\le 2n+2$, so the first full-coverage tick is 18.
+
 The exact parity formula illustrates the width dependence in one family. For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
