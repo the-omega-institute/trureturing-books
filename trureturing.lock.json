@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "69e7cfab792acccf30155e8e621d4787df09fc0c",
-  "pinned_at": "2026-12-24T10:15:00Z",
+  "commit": "1234f2070439376e86c130158aa5973d980bbf88",
+  "pinned_at": "2026-12-24T12:08:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1791,6 +1791,58 @@
         "propext"
       ]
     },
+    "D5/S3/Algebra/QuadraticAlgebraTorsion.exists_orderOf_iff": {
+      "module": "D5/S3/Algebra/QuadraticAlgebraTorsion",
+      "name": "D5.S3.Algebra.QuadraticAlgebraTorsion.exists_orderOf_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e8fa0dc2277d06fc6764f9f7629071b5b41e5efb4d6bad3075270af5cbc9d815",
+      "line": 312,
+      "signature": "theorem exists_orderOf_iff (a b : K) : ((∃ z : QuadraticAlgebra K a b, orderOf z = 4) ↔ ∃ s : K, s ≠ 0 ∧ s ^ 2 = -discr a b) ∧ ((∃ z : QuadraticAlgebra K a b, orderOf z = 3) ↔ ∃ s : K, s ≠ 0 ∧ s ^ 2 = -3 * discr a b) ∧ ((∃ z : QuadraticAlgebra K a b, orderOf z = 6) ↔ ∃ s : K, s ≠ 0 ∧ s ^ 2 = -3 * discr a b) ∧ ((∃ z : QuadraticAlgebra K a b, orderOf z = 2 ∧ z ≠ -1) ↔ ∃ s : K, s ≠ 0 ∧ s ^ 2 = discr a b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr": {
+      "module": "D5/S3/Algebra/QuadraticAlgebraTorsion",
+      "name": "D5.S3.Algebra.QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr",
+      "kind": "theorem",
+      "statement_id": "sha256:e8fa0dc2277d06fc6764f9f7629071b5b41e5efb4d6bad3075270af5cbc9d815",
+      "line": 372,
+      "signature": "theorem isOfFinOrder_iff_of_sq_eq_neg_discr {s : K} (hs : s ≠ 0) (hsq : s ^ 2 = -discr a b) (z : QuadraticAlgebra K a b) : IsOfFinOrder z ↔ z = 1 ∨ z = -1 ∨ z = ⟨-b / s, 2 / s⟩ ∨ z = -⟨-b / s, 2 / s⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr": {
+      "module": "D5/S3/Algebra/QuadraticAlgebraTorsion",
+      "name": "D5.S3.Algebra.QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr",
+      "kind": "theorem",
+      "statement_id": "sha256:e8fa0dc2277d06fc6764f9f7629071b5b41e5efb4d6bad3075270af5cbc9d815",
+      "line": 415,
+      "signature": "theorem isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr {s : K} (hs : s ≠ 0) (hsq : s ^ 2 = -3 * discr a b) (z : QuadraticAlgebra K a b) : IsOfFinOrder z ↔ z = 1 ∨ z = -1 ∨ ((trace z = 1 ∨ trace z = -1) ∧ (z.im = 3 / s ∨ z.im = -(3 / s)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/QuadraticAlgebraTorsion.orderOf_classification": {
+      "module": "D5/S3/Algebra/QuadraticAlgebraTorsion",
+      "name": "D5.S3.Algebra.QuadraticAlgebraTorsion.orderOf_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:e8fa0dc2277d06fc6764f9f7629071b5b41e5efb4d6bad3075270af5cbc9d815",
+      "line": 260,
+      "signature": "theorem orderOf_classification (z : QuadraticAlgebra R a b) : (orderOf z = 2 ↔ z = -1 ∨ (norm z = -1 ∧ trace z = 0)) ∧ (orderOf z = 3 ↔ norm z = 1 ∧ trace z = -1) ∧ (orderOf z = 4 ↔ norm z = 1 ∧ trace z = 0) ∧ (orderOf z = 6 ↔ norm z = 1 ∧ trace z = 1) ∧ (orderOf z = 0 ∨ orderOf z = 1 ∨ orderOf z = 2 ∨ orderOf z = 3 ∨ orderOf z = 4 ∨ orderOf z = 6)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff": {
       "module": "D5/S3/Algebra/QuadraticCayleyTorus",
       "name": "D5.S3.Algebra.QuadraticCayleyTorus.cayley_ker_eq_scalars_iff",
@@ -1947,6 +1999,123 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.distributivity": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.distributivity",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 277,
+      "signature": "theorem distributivity : (∀ I J K : Stream α, (∀ k, (I * J + I * K).lower k ≤ (I * (J + K)).lower k ∧ (I * (J + K)).upper k ≤ (I * J + I * K).upper k) ∧ Overlap (· ≤ ·) (I * (J + K)) (I * J + I * K)) ∧ ∀ I : Stream α, (∀ J K : Stream α, Ordered (· ≤ ·) J → Ordered (· ≤ ·) K → I * (J + K) = I * J + I * K) ↔ ∀ k, I.lower k = I.upper k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.explicit_moduli": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.explicit_moduli",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 642,
+      "signature": "theorem explicit_moduli {I J : Stream α} {μ ν : α → ℕ} (hI : Modulus μ I) (hJ : Modulus ν J) : Modulus (fun ε => max (μ (ε / 2)) (ν (ε / 2))) (I + J) ∧ ∀ A B, (∀ k, magnitude I k ≤ A) → (∀ k, magnitude J k ≤ B) → Modulus (fun ε => max (μ (ε / (2 * B))) (ν (ε / (2 * A)))) (I * J)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.magnitude_width_mul": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.magnitude_width_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 570,
+      "signature": "theorem magnitude_width_mul (I J : Stream α) (k : ℕ) : magnitude (I * J) k = magnitude I k * magnitude J k ∧ width (I * J) k = max (max (magnitude I k * |width J k|) (magnitude J k * |width I k|)) (magnitude I k * |width J k| + magnitude J k * |width I k| - |width I k| * |width J k|)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.order_not_removable": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.order_not_removable",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 420,
+      "signature": "theorem order_not_removable {x y : α} (hxy : x < y) : ∃ I : Stream α, I.lower 0 = y ∧ I.upper 0 = x ∧ Nested (· ≤ ·) I ∧ Keeps (· ≤ ·) I ∧ ¬ Nested (· ≤ ·) (const 1 * I) ∧ ¬ Keeps (· ≤ ·) (const 1 * I)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.overlap_congruence": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.overlap_congruence",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 176,
+      "signature": "theorem overlap_congruence : (∀ I J : Stream α, Overlap (· ≤ ·) (-I) (-J) ↔ Overlap (· ≤ ·) I J) ∧ ∀ I I' J J' : Stream α, Overlap (· ≤ ·) I I' → Overlap (· ≤ ·) J J' → Overlap (· ≤ ·) (I + J) (I' + J') ∧ Overlap (· ≤ ·) (I * J) (I' * J')",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.product_keeps_bounds": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.product_keeps_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 719,
+      "signature": "theorem product_keeps_bounds {I J : Stream α} (hI : Keeps (· ≤ ·) I) (oI : Ordered (· ≤ ·) I) (hJ : Keeps (· ≤ ·) J) (oJ : Ordered (· ≤ ·) J) : Keeps (· ≤ ·) (I * J)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.product_range": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.product_range",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 603,
+      "signature": "theorem product_range (I J : Stream α) (k : ℕ) : Icc ((I * J).lower k) ((I * J).upper k) = [[I.lower k, I.upper k]] * [[J.lower k, J.upper k]]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.ring_laws": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.ring_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 249,
+      "signature": "theorem ring_laws : (∀ I J : Stream α, I + J = J + I ∧ I * J = J * I ∧ -I * J = -(I * J)) ∧ (∀ I J K : Stream α, (I + J) + K = I + (J + K) ∧ (I * J) * K = I * (J * K)) ∧ ∀ I : Stream α, const 0 + I = I ∧ const 0 * I = const 0 ∧ (const 1 * I = I ↔ Ordered (· ≤ ·) I) ∧ (Overlap (· ≤ ·) (I + -I) (const 0) ↔ Ordered (· ≤ ·) I)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.structure_preserved": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.structure_preserved",
+      "kind": "theorem",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 391,
+      "signature": "theorem structure_preserved : (∀ I : Stream α, (Ordered (· ≤ ·) (-I) ↔ Ordered (· ≤ ·) I) ∧ (Nested (· ≤ ·) (-I) ↔ Nested (· ≤ ·) I) ∧ (Keeps (· ≤ ·) (-I) ↔ Keeps (· ≤ ·) I) ∧ (Nested (· ≤ ·) I → Ordered (· ≤ ·) I → Antitone (magnitude I))) ∧ ∀ I J : Stream α, (Ordered (· ≤ ·) I → Ordered (· ≤ ·) J → Ordered (· ≤ ·) (I + J)) ∧ (Nested (· ≤ ·) I → Nested (· ≤ ·) J → Nested (· ≤ ·) (I + J)) ∧ (Keeps (· ≤ ·) I → Keeps (· ≤ ·) J → Keeps (· ≤ ·) (I + J)) ∧ Ordered (· ≤ ·) (I * J) ∧ (Nested (· ≤ ·) I → Ordered (· ≤ ·) I → Nested (· ≤ ·) J → Ordered (· ≤ ·) J → Nested (· ≤ ·) (I * J))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real": {
       "module": "D5/S3/Analysis/IntervalStreams/CommonReal",
       "name": "D5.S3.Analysis.IntervalStreams.CommonReal.overlap_iff_common_real",
@@ -1967,6 +2136,32 @@
       "statement_id": "sha256:0b42da0bc6c290d34f10e05d9b835b0d3547474506fbd20706496e412054ad27",
       "line": 61,
       "signature": "theorem shrinking_tfae {J : Stream ℚ} (hJ : Keeps (· ≤ ·) J ∧ Ordered (· ≤ ·) J) : List.TFAE [ ∀ ε : ℚ, 0 < ε → ∃ m, J.upper m - J.lower m < ε, ∃! r : ℝ, LiesIn r J, ∀ I K : Stream ℚ, Nested (· ≤ ·) I ∧ Ordered (· ≤ ·) I → Nested (· ≤ ·) K ∧ Ordered (· ≤ ·) K → Overlap (· ≤ ·) I J → Overlap (· ≤ ·) J K → Overlap (· ≤ ·) I K]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Inverse.inverse_laws": {
+      "module": "D5/S3/Analysis/IntervalStreams/Inverse",
+      "name": "D5.S3.Analysis.IntervalStreams.Inverse.inverse_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:c2a1cf4a0cfe994de643da33fd036fdc2f01790f78f4097940e8e3b1326aac33",
+      "line": 122,
+      "signature": "theorem inverse_laws : (∀ I : Stream α, (Ordered (· ≤ ·) I → (Ordered (· ≤ ·) I⁻¹ ↔ ∀ k, ((0 < I.lower k ∧ 0 < I.upper k) ∨ (I.lower k < 0 ∧ I.upper k < 0)) ∨ (I.lower k = 0 ∧ I.upper k = 0))) ∧ (Overlap (· ≤ ·) (I * I⁻¹) (const 1) ↔ ∀ k, ¬ (I.lower k = 0 ∧ I.upper k = 0))) ∧ (∀ I J : Stream α, AvoidsZero I → AvoidsZero J → (Overlap (· ≤ ·) I⁻¹ J⁻¹ ↔ Overlap (· ≤ ·) I J)) ∧ ∀ I : Stream α, AvoidsZero I → (Ordered (· ≤ ·) I⁻¹ ↔ Ordered (· ≤ ·) I) ∧ (Nested (· ≤ ·) I⁻¹ ↔ Nested (· ≤ ·) I) ∧ (Keeps (· ≤ ·) I⁻¹ ↔ Keeps (· ≤ ·) I)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Inverse.inverse_modulus": {
+      "module": "D5/S3/Analysis/IntervalStreams/Inverse",
+      "name": "D5.S3.Analysis.IntervalStreams.Inverse.inverse_modulus",
+      "kind": "theorem",
+      "statement_id": "sha256:c2a1cf4a0cfe994de643da33fd036fdc2f01790f78f4097940e8e3b1326aac33",
+      "line": 169,
+      "signature": "theorem inverse_modulus {I : Stream α} {μ : α → ℕ} (hI : Modulus μ I) {δ : α} {N : ℕ} (hδ : 0 < δ) (hN : ∀ k, N ≤ k → δ ≤ |I.lower k| ∧ δ ≤ |I.upper k|) : Modulus (fun ε => max N (μ (δ ^ 2 * ε))) I⁻¹",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2012,6 +2207,32 @@
       "line": 232,
       "signature": "theorem transitive_middle_iff {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) : Omega.And (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Omega.And (Nested le I) (Ordered le I) → Omega.And (Nested le K) (Ordered le K) → Overlap le I J → Overlap le J K → Overlap le I K)) (Omega.Iff (∀ x y, Omega.Not (Omega.Not (le x y)) → le x y) (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Keeps le I → Keeps le K → Overlap le I J → Overlap le J K → Overlap le I K)))",
       "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/RealArithmetic.lies_in_operations": {
+      "module": "D5/S3/Analysis/IntervalStreams/RealArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RealArithmetic.lies_in_operations",
+      "kind": "theorem",
+      "statement_id": "sha256:086a29b681e83b7192ec701e8590adf9f500dd884df48eb89560187ffaef0e37",
+      "line": 77,
+      "signature": "theorem lies_in_operations : (∀ I J : Stream ℚ, Keeps (· ≤ ·) I → Ordered (· ≤ ·) I → Keeps (· ≤ ·) J → Ordered (· ≤ ·) J → ∀ z : ℝ, (LiesIn z (I * J) ↔ ∃ x y, LiesIn x I ∧ LiesIn y J ∧ x * y = z) ∧ (LiesIn z (I + J) ↔ ∃ x y, LiesIn x I ∧ LiesIn y J ∧ x + y = z)) ∧ ∀ (I : Stream ℚ) (z : ℝ), (LiesIn z (-I) ↔ LiesIn (-z) I) ∧ (AvoidsZero I → (LiesIn z I⁻¹ ↔ LiesIn z⁻¹ I))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RealArithmetic.regular_streams_are_reals": {
+      "module": "D5/S3/Analysis/IntervalStreams/RealArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RealArithmetic.regular_streams_are_reals",
+      "kind": "theorem",
+      "statement_id": "sha256:086a29b681e83b7192ec701e8590adf9f500dd884df48eb89560187ffaef0e37",
+      "line": 167,
+      "signature": "theorem regular_streams_are_reals : (∀ x : ℝ, ∃ I : Stream ℚ, Nested (· ≤ ·) I ∧ (∀ k, width I k = (1 / 2) ^ k) ∧ Regular I ∧ LiesIn x I) ∧ (∀ I : Stream ℚ, Regular I → ∃! x : ℝ, LiesIn x I) ∧ (∀ (I : Stream ℚ) (x : ℝ), Regular I → LiesIn x I → (Regular (-I) ∧ LiesIn (-x) (-I)) ∧ (x ≠ 0 ↔ ∃ N, ∀ k, N ≤ k → (0 < I.lower k ∧ 0 < I.upper k) ∨ (I.lower k < 0 ∧ I.upper k < 0)) ∧ (AvoidsZero I → Regular I⁻¹ ∧ LiesIn x⁻¹ I⁻¹)) ∧ ∀ (I J : Stream ℚ) (x y : ℝ), Regular I → Regular J → LiesIn x I → LiesIn y J → (Overlap (· ≤ ·) I J ↔ x = y) ∧ (Regular (I + J) ∧ LiesIn (x + y) (I + J)) ∧ (Regular (I * J) ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analysis/NormPreservingRationalStep.norm_eq_on_imaginary_axis_tfae": {
       "module": "D5/S3/Analysis/NormPreservingRationalStep",
@@ -12044,6 +12265,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/CommonSuffixFill.common_suffix_fill": {
+      "module": "D5/S3/Combinatorics/Polycubes/CommonSuffixFill",
+      "name": "D5.S3.Combinatorics.Polycubes.CommonSuffixFill.common_suffix_fill",
+      "kind": "theorem",
+      "statement_id": "sha256:26489b5bcef6eea06702dad6ee81094d506dc6f744bdc4d9a86c0553d4ab37d7",
+      "line": 873,
+      "signature": "theorem common_suffix_fill {d k : ℕ} {L R : Fin d → ℕ} (e : Fin k ≃ Axis L R) (he : Monotone (marginGap L R ∘ e)) (D : ℕ) (hA : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) : ∃ (n : ℕ) (m g : Fin n → ℕ) (b : (Σ j : Fin n, Fin (m j)) ≃ Fin k) (u : ℕ → ℕ), StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j i, marginGap L R (e (b ⟨j,i⟩)) = g j) ∧ let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier": {
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
@@ -12230,7 +12464,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/MultiGapFill",
       "name": "D5.S3.Combinatorics.Polycubes.MultiGapFill.multi_gap_fill",
       "kind": "theorem",
-      "statement_id": "sha256:6737fb28bdc33c503eaf198fe91eb6afefdf5b485aad4205803d2a279852e368",
+      "statement_id": "sha256:52b1aa5d89610e8a87680f73f6086d065e80517cbb832960d7a5a21add53c83c",
       "line": 662,
       "signature": "theorem multi_gap_fill {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ n : ℕ, ∃ m g : Fin n → ℕ, ∃ b : (Σ j, Fin (m j)) ≃ Fin k, StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j, Monotone fun i : Fin (m j) => b ⟨j, i⟩) ∧ (∀ j i, marginGap left right (e (b ⟨j, i⟩)) = g j) ∧ ((∏ j, (m j+1)) ≤ 2^k ∧ ((∃ j, 2 ≤ m j) → (∏ j, (m j+1)) < 2^k)) ∧ let H",
       "axioms": [
@@ -16354,6 +16588,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.absolute_point_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints",
+      "name": "D5.S3.Geometry.FiniteGeometry.PolarityAbsolutePoints.absolute_point_count",
+      "kind": "theorem",
+      "statement_id": "sha256:9121ea67f9ced603e1e151ceee44ce7a329d410d33e198fcff08f94ac4b2a0a9",
+      "line": 380,
+      "signature": "theorem absolute_point_count [Finite P] (φ : P → L) (hφ : ∀ p q, p ∈ φ q → q ∈ φ p) : (¬ IsSquare (order P L) → Nat.card {p // p ∈ φ p} = order P L + 1) ∧ ∀ s, order P L = s ^ 2 → ∃ k, Nat.card {p // p ∈ φ p} = s ^ 2 + 1 + 2 * k * s ∧ 2 * k + s ≤ s ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.correlation_absolute_point_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints",
+      "name": "D5.S3.Geometry.FiniteGeometry.PolarityAbsolutePoints.correlation_absolute_point_count",
+      "kind": "theorem",
+      "statement_id": "sha256:9121ea67f9ced603e1e151ceee44ce7a329d410d33e198fcff08f94ac4b2a0a9",
+      "line": 465,
+      "signature": "theorem correlation_absolute_point_count [Finite P] (φ ψ : P → L) (h : ∀ p q, p ∈ φ q → q ∈ ψ p) : (order P L : ℤ) ∣ ((Nat.card {p // p ∈ φ p} : ℤ) - 1) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
       "name": "D5.S3.Geometry.FiniteGeometry.SingerTracePlane.result",
@@ -16499,6 +16759,32 @@
       "statement_id": "sha256:49ed003505857ede252bdf1b1bca2669b65f9a49438f7b892c2d61a0252de100",
       "line": 54,
       "signature": "theorem self_polar_iff (b : Module.Basis ι ℝ E) (n : ι → E) (hb : ∀ i, ‖b i‖ = 1) (hn : ∀ i, ‖n i‖ = 1) (hz : ∀ i j, j ≠ i → ⟪n i, b j⟫_ℝ = 0) (hp : ∀ i, 0 < ⟪n i, b i⟫_ℝ) : polar (simplex n) = simplex n ↔ (∀ i, n i = b i) ∧ Orthonormal ℝ b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_orthocomplement_iff": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements",
+      "name": "D5.S3.Geometry.FiniteGeometry.SubspaceOrthocomplements.exists_orthocomplement_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0d5f8eb7f712826df017c9249258d537d3e61f38fcca70ba8dba6054eb95d8fd",
+      "line": 346,
+      "signature": "theorem exists_orthocomplement_iff : (∃ perp : Submodule K V → Submodule K V, Antitone perp ∧ Function.Involutive perp ∧ ∀ U, IsCompl U (perp U)) ↔ Module.rank K V ≤ 1 ∨ (Module.rank K V = 2 ∧ Odd (Nat.card K))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_self_orthogonal": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements",
+      "name": "D5.S3.Geometry.FiniteGeometry.SubspaceOrthocomplements.exists_self_orthogonal",
+      "kind": "theorem",
+      "statement_id": "sha256:0d5f8eb7f712826df017c9249258d537d3e61f38fcca70ba8dba6054eb95d8fd",
+      "line": 219,
+      "signature": "theorem exists_self_orthogonal (h3 : 2 < Module.rank K V) (perp inv : Submodule K V → Submodule K V) (hp : Antitone perp) (hi : Antitone inv) (hl : Function.LeftInverse inv perp) (hr : Function.RightInverse inv perp) : ∃ U : Submodule K V, finrank K U = 1 ∧ U ≤ perp U",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -27557,6 +27843,32 @@
       "statement_id": "sha256:8cf91b89930d91f8568f679ac7e8e0b89625cbcd7d2c617588522b445419ea4f",
       "line": 315,
       "signature": "theorem result : ¬ claim"
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.card_first_cohomology": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.card_first_cohomology",
+      "kind": "theorem",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 495,
+      "signature": "theorem card_first_cohomology [Fintype E] [DecidableEq F] [Finite F] [Finite V] [Finite G] (tail head : E → V) (S : Set F) : (∀ g : V → G, curlOff left right σ S (gradient tail head g) = 0) ↔ Nat.card ((curlOff left right σ S : (E → G) →+ _).ker ⧸ (gradient tail head : (V → G) →+ (E → G)).range.addSubgroupOf (curlOff left right σ S).ker) * Nat.card G ^ (Nat.card V + Nat.card {f // f ∉ S}) = Nat.card G ^ (Nat.card E + Nat.card (Quotient (linked tail head)) + Nat.card (OrientableComponent left right σ S)) * Nat.card {x : G // 2 • x = 0} ^ Nat.card (NonorientableComponent left right σ S)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.second_cohomology",
+      "kind": "theorem",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 465,
+      "signature": "theorem second_cohomology [Fintype E] [DecidableEq F] [Fintype F] (S : Set F) (ε : OrientableComponent left right σ S → F → ℤˣ) (hε : ∀ q, Orients left right σ q.1 (ε q)) : ∃ φ : ({f // f ∉ S} → G) ⧸ (curlOff left right σ S : (E → G) →+ _).range ≃+ (OrientableComponent left right σ S → G) × (NonorientableComponent left right σ S → G ⧸ (nsmulAddMonoidHom 2 : G →+ G).range), ∀ v : F → G, φ (QuotientAddGroup.mk fun f => v f) = (fun q => ∑ f with Quotient.mk (linked left right) f = q.1, ε q f • v f, fun q => QuotientAddGroup.mk (∑ f with Quotient.mk (linked left right) f = q.1, v f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact": {
       "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
