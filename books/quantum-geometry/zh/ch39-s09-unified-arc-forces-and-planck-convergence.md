@@ -735,7 +735,7 @@ Cao、Nissim 与 Sheffield 对有限区域内的 $\mathrm{U}(N)$ 矩形圈证明
 
    - **$\alpha_1 = \alpha_2$ 交点**：$b_1 - b_2 = \frac{109}{15} \approx 7.2667$，给出 $\mu_{12} \approx 1.01 \times 10^{13}\;\mathrm{GeV}$，交点处 $\alpha_{1,2}^{-1}(\mu_{12}) \approx 42.41$（$\alpha_{1,2} \approx 0.0236$，此时 $\alpha_3^{-1} \approx 36.81,\; \alpha_3 \approx 0.0272$）；
    - **$\alpha_1 = \alpha_3$ 交点**：$b_1 - b_3 = \frac{111}{10} = 11.1$，给出 $\mu_{13} \approx 2.41 \times 10^{14}\;\mathrm{GeV}$，交点处 $\alpha_{1,3}^{-1}(\mu_{13}) \approx 40.34$（$\alpha_{1,3} \approx 0.0248$，此时 $\alpha_2^{-1} \approx 44.00,\; \alpha_2 \approx 0.0227$，定出全能区最小三线逆耦合跨度 $\Delta\alpha^{-1} > 3.66$，精确差值约 $3.664$）；
-   - **$\alpha_2 = \alpha_3$ 交点**：$b_2 - b_3 = \frac{23}{6} \approx 3.8333$，给出 $\mu_{23} \approx 9.77 \times 10^{16}\;\mathrm{GeV}$，交点处 $\alpha_{2,3}^{-1}(\mu_{23}) \approx 47.03$（$\alpha_{2,3} \approx 0.0213$，此时 $\alpha_1^{-1} \approx 36.42,\; \alpha_1 \approx 0.0275$）；
+   - **$\alpha_2 = \alpha_3$ 交点**：$b_2 - b_3 = \frac{23}{6} \approx 3.8333$，给出 $\mu_{23} \approx 9.78 \times 10^{16}\;\mathrm{GeV}$，交点处 $\alpha_{2,3}^{-1}(\mu_{23}) \approx 47.03$（$\alpha_{2,3} \approx 0.0213$，此时 $\alpha_1^{-1} \approx 36.42,\; \alpha_1 \approx 0.0275$）；
    - **外推至单胞普朗克端点 $\mu = E_P \approx 1.22 \times 10^{19}\;\mathrm{GeV}$**：$(\alpha_1^{-1}, \alpha_2^{-1}, \alpha_3^{-1})(E_P) \approx (33.27, 49.46, 52.41)$，对应规范耦合三元组 $(\alpha_1, \alpha_2, \alpha_3)(E_P) \approx (0.0301, 0.0202, 0.0191)$ 聚拢在窄带 $\mathcal{O}(10^{-2})$ 内，而引力耦合恰好抵达单原胞满载基准 $\alpha_G(E_P) = 1.0000$（按 $E_P$ 的定义恒为 $1$，与规范耦合仍相差 $33\text{–}52$ 倍）！
 :::
 
