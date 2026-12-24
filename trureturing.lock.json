@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ab4b782481a0bf874f2dfba268b6824c082f3602",
-  "pinned_at": "2026-12-24T17:09:57Z",
+  "commit": "cbb061c5837e779c18d1b8f427a92c78b2c83a8b",
+  "pinned_at": "2026-12-24T20:46:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12520,11 +12520,24 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FourRowParityFill.four_group_rounding": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourRowParityFill",
+      "name": "D5.S3.Combinatorics.Polycubes.FourRowParityFill.four_group_rounding",
+      "kind": "theorem",
+      "statement_id": "sha256:9a5db620727c6f9cd323fa67f17f2b999ade7d011469e29efcc704866e27af4b",
+      "line": 723,
+      "signature": "theorem four_group_rounding {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 4) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores": {
       "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.compressed_rectangle_scores",
       "kind": "theorem",
-      "statement_id": "sha256:12583c3066101ec288621edd9d9d5e2d1a80d5f62cd0845460a5b2032b913149",
+      "statement_id": "sha256:a13d31df919cdd431216670044b2d162ad5154acd198917f078bedaa9ab16668",
       "line": 276,
       "signature": "theorem compressed_rectangle_scores {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (v : ℤ) : let T",
       "axioms": [
@@ -12537,7 +12550,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.rectangle_signed_group_rounding",
       "kind": "theorem",
-      "statement_id": "sha256:12583c3066101ec288621edd9d9d5e2d1a80d5f62cd0845460a5b2032b913149",
+      "statement_id": "sha256:a13d31df919cdd431216670044b2d162ad5154acd198917f078bedaa9ab16668",
       "line": 434,
       "signature": "theorem rectangle_signed_group_rounding {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) : let T",
       "axioms": [
