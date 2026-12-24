@@ -1,8 +1,8 @@
-# Idempotent Projections, the Eight-Element Boolean Kernel, and the Logic Pillar {#sec-om-appd-idempotent-logic}
+# Chapter 20 Idempotent Projections, the Eight-Element Boolean Kernel, and the Logic Pillar {#sec-om-appd-idempotent-logic}
 
-Classical set theory keeps two things apart: which points satisfy a condition, and how one point is sent to another. The first is a subset and the second a function, itself encoded as a set of ordered pairs. [Chapter 1](ch01-axiom-omega-and-cic.md#sec-ch01-bare-cic) approached this machinery from the other end, asking what the bare kernel still offers without choice, quotients, or propositional extensionality. This page supplies a finite model that can be enumerated in full. It has only 4096 operations, and for 125 of them a second application changes nothing. Each of those plays two roles at once: it is an assertion, and it carries the set of points satisfying that assertion.
+Classical set theory keeps two things apart: which points satisfy a condition, and how one point is sent to another. The first is a subset and the second a function, itself encoded as a set of ordered pairs. [Chapter 1](ch01-axiom-omega-and-cic.md#sec-ch01-bare-cic) approached this machinery from the other end, asking what the bare kernel still offers without choice, quotients, or propositional extensionality. This chapter supplies a finite model that can be enumerated in full. It has only 4096 operations, and for 125 of them a second application changes nothing. Each of those plays two roles at once: it is an assertion, and it carries the set of points satisfying that assertion.
 
-The carrier follows the conventions of the [Appendix D overview](appendix-d.md#sec-om-appd-carrier). Elements of the four-element field $\mathbb F_4$ are written $0,1,2,3$; addition $\oplus$ is bitwise XOR, and multiplication $\odot_4$ satisfies $2\odot_4 2=3$, $2\odot_4 3=1$, $3\odot_4 3=2$. A six-bit word $x\in\{0,\dots,63\}$ splits into three axes by its base-four digits, $x=(x_1,x_2,x_3)$, with numerical value $x_1+4x_2+16x_3$. A twelve-bit word $H=64a+b$ is written $(a,b)$, and it acts and composes axis by axis:
+The carrier follows the conventions of [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-carrier). Elements of the four-element field $\mathbb F_4$ are written $0,1,2,3$; addition $\oplus$ is bitwise XOR, and multiplication $\odot_4$ satisfies $2\odot_4 2=3$, $2\odot_4 3=1$, $3\odot_4 3=2$. A six-bit word $x\in\{0,\dots,63\}$ splits into three axes by its base-four digits, $x=(x_1,x_2,x_3)$, with numerical value $x_1+4x_2+16x_3$. A twelve-bit word $H=64a+b$ is written $(a,b)$, and it acts and composes axis by axis:
 
 $$
 \begin{aligned}
@@ -13,7 +13,7 @@ $$
 
 Thus $T_{H\star K}=T_H\circ T_K$, and the identity is $1344=(21,0)$ because $21=(1,1,1)$. We write $\mathcal M_{4096}$ for this closed monoid; its origin is explained in [§38.58 of the companion volume](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md).
 
-## Twice Is the Same as Once {#sec-om-appd-assertion-as-operation}
+## 20.1 Twice Is the Same as Once {#sec-om-appd-assertion-as-operation}
 
 Pressing a point down to the floor is an action. Press a point that already lies on the floor and it stays where it is. So the action alone is enough to recover the floor: it consists of exactly the points that do not move.
 
@@ -29,7 +29,7 @@ The right-hand side is a test and the left-hand side is a set. To check whether 
 Call $P\in\mathcal M_{4096}$ an **idempotent assertion** if $P\star P=P$. Its **image** is $\operatorname{im}P=\{T_P(x):0\le x\le63\}$, which is also the fixed-point set of $T_P$. For $P=(a,b)$, let $r(P)$ be the number of nonzero coordinates of $a$, called the **rank** of $P$. The set of all idempotent assertions is denoted $\mathcal E_{125}$.
 :::
 
-## One Axis: Five of the Sixteen Maps {#sec-om-appd-axis-idempotents}
+## 20.2 One Axis: Five of the Sixteen Maps {#sec-om-appd-axis-idempotents}
 
 The three axes do not interact, so begin with one. There are $4\times4=16$ single-axis maps $x\mapsto(a\odot_4 x)\oplus b$. The square of such a map is $(a\odot_4 a,\;(a\odot_4 b)\oplus b)$, so idempotence amounts to two conditions: $a\odot_4 a=a$ and $a\odot_4 b=0$. Running through the multipliers settles the matter.
 
@@ -44,7 +44,7 @@ The five idempotent maps match the two kinds of assertion one can make about an 
 
 The table uses only one fact: $a\odot_4 a=a$ forces $a=0$ or $a=1$. Every integral domain has this property, since $a(a-1)=0$ has no other solutions. The classification therefore owes nothing to the three axes or the twelve bits, and it is not confined to the four-element field. This one property is exactly the condition under which it holds.
 
-First widen the stage. Let $K$ be any ring with $1$, not necessarily commutative, and let $\mathcal I$ be an index set with one axis for each index. For $a,b\in K^{\mathcal I}$ the operation $P=(a,b)$ acts axis by axis as $T_P(x)=ax+b$, and composition is $(a,b)\star(c,d)=(ac,\;ad+b)$, so that again $T_{P\star Q}=T_P\circ T_Q$ ([`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)). Call $P$ an idempotent operation if $P\star P=P$, and call the elements of $K$ with $e^2=e$ **idempotent scalars**. The twelve-bit words of this page are the case $K=\mathbb F_4$ with three axes.
+First widen the stage. Let $K$ be any ring with $1$, not necessarily commutative, and let $\mathcal I$ be an index set with one axis for each index. For $a,b\in K^{\mathcal I}$ the operation $P=(a,b)$ acts axis by axis as $T_P(x)=ax+b$, and composition is $(a,b)\star(c,d)=(ac,\;ad+b)$, so that again $T_{P\star Q}=T_P\circ T_Q$ ([`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)). Call $P$ an idempotent operation if $P\star P=P$, and call the elements of $K$ with $e^2=e$ **idempotent scalars**. The twelve-bit words of this chapter are the case $K=\mathbb F_4$ with three axes.
 
 ::: {.theorem #thm-om-appd-idempotent-classification title="A Criterion for Idempotent Axiswise Affine Operations" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff"}
 1. $P=(a,b)$ satisfies $P\star P=P$ if and only if $a_i^2=a_i$ and $a_ib_i=0$ for every $i\in\mathcal I$.
@@ -76,7 +76,7 @@ $$
 
 Having only the idempotent scalars $0$ and $1$ is weaker than being an integral domain. The ring $\mathbb Z/4\mathbb Z$ has the zero divisor $2$, but the squares of $0,1,2,3$ are $0,1,0,1$, so only $0$ and $1$ equal their own squares and the axiswise classification still holds. It fails for $\mathbb Z/6\mathbb Z$. Over $\mathbb Z/6\mathbb Z$ take $a=3$ and $b=2$. Then $a^2=9=3$ and $ab=6=0$, so $x\mapsto3x+2$ is an idempotent map that neither keeps the axis nor collapses it to a point; its image is the pair $\{2,5\}$ (`manual derivation`).
 
-## Taking Four Words Apart {#sec-om-appd-four-words}
+## 20.3 Taking Four Words Apart {#sec-om-appd-four-words}
 
 ::: {.example #ex-om-appd-four-words title="Checking 42, 104, 1282, and 1344 Digit by Digit (Manual Derivation / NUM)"}
 First divide with remainder, $H=64a+b$, then write $a$ and $b$ as three base-four coordinates, lowest digit first.
@@ -104,7 +104,7 @@ $$
 
 Composition is not always “and,” however. Take the parallel planes $1280=(20,0)$ and $1282=(20,2)$, which assert $x_1=0$ and $x_1=2$ and share no point. Composition nevertheless gives $1280\star1282=1280$ and $1282\star1280=1282$: whichever operation runs last wins. To see when composition may be read as conjunction, we first need to know exactly how assertions correspond to sets of points.
 
-## An Assertion Is Determined by Its Image {#sec-om-appd-extension}
+## 20.4 An Assertion Is Determined by Its Image {#sec-om-appd-extension}
 
 The extension of an assertion is its image. Can two different twelve-bit words have the same extension? In ordinary linear algebra they could: a plane can be projected onto its horizontal axis vertically or along a $45^\circ$ line, with the same image but different operations. The axiswise structure removes that freedom, because the directions that get crushed can only be coordinate axes.
 
@@ -117,7 +117,7 @@ Let $K$ be a ring, and let $P$ and $Q$ be axiswise affine operations on $K^{\mat
 :::
 
 ::: {.proof}
-Part 1 is the floor argument that opened this page. Part 2 says that $Q$ already fixes every image point of $P$ exactly when doing $P$ and then $Q$ is the same as doing $P$ alone. In part 3 the pinned axes form $J$ and the pinned values are the $c_i$; if there is another idempotent scalar $e$, the operation equal to $(e,0)$ on every axis has an image that is neither the whole space nor obtainable by fixing some coordinates. The full proof is checked by the Lean kernel.
+Part 1 is the floor argument that opened this chapter. Part 2 says that $Q$ already fixes every image point of $P$ exactly when doing $P$ and then $Q$ is the same as doing $P$ alone. In part 3 the pinned axes form $J$ and the pinned values are the $c_i$; if there is another idempotent scalar $e$, the operation equal to $(e,0)$ on every axis has an image that is neither the whole space nor obtainable by fixing some coordinates. The full proof is checked by the Lean kernel.
 :::
 
 For $K=\mathbb F_4$ and three axes, the subsets in part 3 are the products $A_1\times A_2\times A_3$ in which each $A_i$ is either $\mathbb F_4$ or a singleton. Call them **axis-parallel affine subspaces**. There are $(1+4)^3=125$ of them, in bijection with the assertions in $\mathcal E_{125}$.
@@ -174,7 +174,7 @@ Whether or not a pair commutes, $P\star P=P$ and $P\star Q\star P=P\star Q$ alwa
 
 The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps (`manual derivation`: for $P=(a,b)$ and $Q=(a',b')$, $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$, and the first gives $ab'=aa'b'=0$ automatically). Two assertions with the same multiplier always meet this condition, as the parallel planes do. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
 
-## The Eight Assertions Through the Origin {#sec-om-appd-boolean-kernel}
+## 20.5 The Eight Assertions Through the Origin {#sec-om-appd-boolean-kernel}
 
 The simplest common point is the origin. Idempotent assertions passing through it have $b=0$, leaving three switches, one per axis, each set to keep or to crush. There are eight:
 
@@ -254,7 +254,7 @@ For example, $42,104,1282,1344$ all lie in $\mathcal B(42)$, where $104$ and $12
 
 This gives an accurate picture of classical logic inside the model. The $125$ assertions taken together do not form a Boolean algebra: the size of a finite Boolean algebra is a power of $2$, which $125$ is not, and, ordered by inclusion of images, these assertions have no least element. Fix a point, and the eight assertions passing through it obey the full Boolean calculus, with complements, distributivity, and $P\lor\neg P=1344$. $\mathcal B_8$ is the copy obtained by fixing the origin.
 
-## Four-Valued Axes and the Eight Fixed Points of $\kappa_6$ {#sec-om-appd-kappa-fixed-points}
+## 20.6 Four-Valued Axes and the Eight Fixed Points of $\kappa_6$ {#sec-om-appd-kappa-fixed-points}
 
 The negation above acts on the upper six bits, where each axis has just the switch positions $0$ and $1$. Each axis of the lower six bits has four states, with room for a finer negation. Write the two bits of an axis as $(g_i,p_i)$, with value $2g_i+p_i$, and let $\kappa_6$ act on each axis by
 
@@ -309,7 +309,7 @@ $$
 On the other hand, both bits of $(g,p)\sqcup(1-p,1-g)$ are $1$ exactly when “$g=1$ or $p=0$” and “$p=1$ or $g=0$” hold together, that is, when $g=p$; the solutions are `00` and `11`.
 :::
 
-All three axes of $42=(2,2,2)$ are `10`, and all three of $21=(1,1,1)$ are `01`. Both are fixed points; the other six words mix the two states. Choosing $42$ as the throat is a modeling convention of Appendix D, and $\kappa_6$ itself does not single out any of the eight.
+All three axes of $42=(2,2,2)$ are `10`, and all three of $21=(1,1,1)$ are `01`. Both are fixed points; the other six words mix the two states. Choosing $42$ as the throat is a modeling convention of Chapter 19, and $\kappa_6$ itself does not single out any of the eight.
 
 Why swap after flipping? Belnap's four-valued logic offers a natural reading. Record two things separately: $g=1$ means “someone has told us it is true,” and $p=1$ means “no one has told us it is false.” The four states then have names.
 
@@ -337,10 +337,10 @@ The equation $x\sqcup \kappa_6(x)=63$ requires every axis to be `00` or `11`, so
 
 On a single axis, consequence semantics is classical literature (`Literature`). Designate the “told true” states `10` and `11`, and require the conclusion to be designated whenever the premises are. This is the four-valued semantics of first-degree entailment; see J. M. Dunn (“Intuitive Semantics for First-Degree Entailments and ‘Coupled Trees’,” *Philos. Stud.* **29**, 149–168, 1976, [10.1007/BF00373152](https://doi.org/10.1007/BF00373152)) and N. D. Belnap Jr. (“A Useful Four-Valued Logic,” in *Modern Uses of Multiple-Valued Logic*, Reidel, 5–37, 1977, [10.1007/978-94-010-1161-7_2](https://doi.org/10.1007/978-94-010-1161-7_2)). A contradiction does not entail everything: when $A$ is `10`, both $A$ and $\neg A$ are designated, while another proposition $B$ may be `00`. Dropping `01` leaves the three-valued semantics of G. Priest's Logic of Paradox (“The Logic of Paradox,” *J. Philos. Logic* **8**(1), 219–241, 1979, [10.1007/BF00258428](https://doi.org/10.1007/BF00258428)).
 
-What is missing is a single system containing both negations. $\neg$ acts on projection switches in the upper six bits, $\kappa_6$ acts on states in the lower six, and their domains differ. Which consequence relation could respect the Boolean operations of $\mathcal B_8$, the composition $\star$, and the negation $\kappa_6$ all at once is listed among the [open problems of the overview](appendix-d.md#sec-om-appd-open).
+What is missing is a single system containing both negations. $\neg$ acts on projection switches in the upper six bits, $\kappa_6$ acts on states in the lower six, and their domains differ. Which consequence relation could respect the Boolean operations of $\mathcal B_8$, the composition $\star$, and the negation $\kappa_6$ all at once is listed among the [open problems of Chapter 19](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open).
 :::
 
-## Where the Model Stops {#sec-om-appd-logic-boundary}
+## 20.7 Where the Model Stops {#sec-om-appd-logic-boundary}
 
 $\mathbb F_4^3$ has far more lines and planes than the coordinate directions supply. There are $(64-1)/(4-1)=21$ lines through the origin, each with $16$ parallel translates, for $336$ lines in all; there are also $21$ planes through the origin, each with $4$ parallel translates, for $84$.
 
@@ -363,13 +363,13 @@ $$
 D\cap(X+Y)=D,\qquad (D\cap X)+(D\cap Y)=\{0\}.
 $$
 
-Once the oblique line is admitted, intersection and sum no longer distribute, and the Boolean calculus breaks down. Linear subspaces still form a modular lattice, but one with no orthocomplement, so the orthomodular structure of quantum logic does not carry over either; the reason is given in [D.7 of the overview](appendix-d.md#sec-om-appd-open) (`manual derivation`). The eight-element kernel obeys classical logic precisely because it uses only independent coordinate switches.
+Once the oblique line is admitted, intersection and sum no longer distribute, and the Boolean calculus breaks down. Linear subspaces still form a modular lattice, but one with no orthocomplement, so the orthomodular structure of quantum logic does not carry over either; the reason is given in [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open) (`manual derivation`). The eight-element kernel obeys classical logic precisely because it uses only independent coordinate switches.
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="Attribution and Layers of Evidence"}
-The theorem and proposition boxes on this page state what their linked frozen Lean declarations state. Those declarations are formulated over Mathlib and use no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`. The counterexamples, the absorption criterion, De Morgan's laws, and the lists outside the boxes are `manual derivation`; the finite cases can also be checked exhaustively as `NUM`. For logic as an algebraic calculus of classes, see G. Boole (*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)). The representation of Boolean algebras by fields of sets is due to M. H. Stone (“The Theory of Representations for Boolean Algebras,” *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)). That $\mathcal B_8$ is isomorphic to the power set of a three-element set is a direct finite computation and does not need Stone's theorem. The separation axiom, which restricts comprehension and so avoids Russell's paradox, is due to E. Zermelo (“Untersuchungen über die Grundlagen der Mengenlehre. I,” *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)).
+The theorem and proposition boxes in this chapter state what their linked frozen Lean declarations state. Those declarations are formulated over Mathlib and use no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`. The counterexamples, the absorption criterion, De Morgan's laws, and the lists outside the boxes are `manual derivation`; the finite cases can also be checked exhaustively as `NUM`. For logic as an algebraic calculus of classes, see G. Boole (*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)). The representation of Boolean algebras by fields of sets is due to M. H. Stone (“The Theory of Representations for Boolean Algebras,” *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)). That $\mathcal B_8$ is isomorphic to the power set of a three-element set is a direct finite computation and does not need Stone's theorem. The separation axiom, which restricts comprehension and so avoids Russell's paradox, is due to E. Zermelo (“Untersuchungen über die Grundlagen der Mengenlehre. I,” *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)).
 
-“Replacing set containers by idempotent operations” is a `MODEL` reading. Its mathematical content on this page is the bijection between $125$ axis-parallel subspaces and $125$ operations. It provides no representation of arbitrary subsets, power sets, or infinite sets of ZFC.
+“Replacing set containers by idempotent operations” is a `MODEL` reading. Its mathematical content in this chapter is the bijection between $125$ axis-parallel subspaces and $125$ operations. It provides no representation of arbitrary subsets, power sets, or infinite sets of ZFC.
 :::
 
-What the logic-and-sets pillar promises inside this finite model is therefore definite: axis-parallel assertions can be executed directly, equality of extensions can be decided word by word, and every chosen point carries its own eight-element classical logic. Realizing intersections and sums of oblique subspaces by composing words together with one uniform negation, a consequence relation compatible with both negations, and power objects on the side of the payload-carrying coalgebras all remain among the open problems of the [Appendix D overview](appendix-d.md#sec-om-appd-open). The next page puts a different algebra on the same twelve-bit codes and enters arithmetic through the [Chinese remainder ring modulo 2730](appendix-d-crt-2730-and-limb-streams.md).
+What the logic-and-sets pillar promises inside this finite model is therefore definite: axis-parallel assertions can be executed directly, equality of extensions can be decided word by word, and every chosen point carries its own eight-element classical logic. Realizing intersections and sums of oblique subspaces by composing words together with one uniform negation, a consequence relation compatible with both negations, and power objects on the side of the payload-carrying coalgebras all remain among the open problems of [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open). The next chapter puts a different algebra on the same twelve-bit codes and enters arithmetic through the [Chinese remainder ring modulo 2730](ch21-crt-2730-and-limb-streams.md).

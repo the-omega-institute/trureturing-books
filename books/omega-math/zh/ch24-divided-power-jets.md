@@ -1,14 +1,14 @@
-# 幂零射流环上的除幂导数 {#sec-om-appd-divided-power-jets}
+# 第二十四章 幂零射流环上的除幂导数 {#sec-om-appd-divided-power-jets}
 
-[第七章](ch07-second-order-jet-calculus.md)在有理数上建起了二阶幂零射流环 $\mathcal{J}_2(\mathbb{Q})=\mathbb{Q}[\eta]/(\eta^3)$：把 $x+\eta$ 代进函数，三个系数就是函数值、一阶导数和二阶导数的一半。那里的系数都是分数，“一半”随时可以取，非零的数也随时可以作分母。本页只问一件事：**把 $\mathbb{Q}$ 换成任意含幺交换环 $R$ 之后，哪些还成立，读出的第三个分量究竟是什么？**
+[第七章](ch07-second-order-jet-calculus.md)在有理数上建起了二阶幂零射流环 $\mathcal{J}_2(\mathbb{Q})=\mathbb{Q}[\eta]/(\eta^3)$：把 $x+\eta$ 代进函数，三个系数就是函数值、一阶导数和二阶导数的一半。那里的系数都是分数，“一半”随时可以取，非零的数也随时可以作分母。本章只问一件事：**把 $\mathbb{Q}$ 换成任意含幺交换环 $R$ 之后，哪些还成立，读出的第三个分量究竟是什么？**
 
 答案可以先用一个数记住。对 $P=x^4-3x^2+5x+7$，在 $x=2$ 处读出的三元组是 $(21,25,21)$，而 $P''(2)=42$。第三格里的 $21$ 从来没有经过“先算出 $42$，再除以 $2$”这一步，它直接从二项式系数里长出来。到了 $1+1=0$ 的环里，$P''$ 恒为零，除以 $2$ 没有意义，第三格却照样有读数。
 
-本页是[《量子计算的几何直觉》§38.59.2.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#sec-ch38-59-2-3) 中微积分一支的展开。那里把同一个环称作“三阶幂零”，说的是 $\eta$ 的三次方为零；第七章称作“二阶幂零射流环”，说的是保留到二阶系数。两种叫法指同一个 $R[\eta]/(\eta^3)$，本页沿用第七章的叫法。
+本章是[《量子计算的几何直觉》§38.59.2.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#sec-ch38-59-2-3) 中微积分一支的展开。那里把同一个环称作“三阶幂零”，说的是 $\eta$ 的三次方为零；第七章称作“二阶幂零射流环”，说的是保留到二阶系数。两种叫法指同一个 $R[\eta]/(\eta^3)$，本章沿用第七章的叫法。
 
-## 换掉系数环，先看哪里会断 {#sec-om-appd-jets-coefficients}
+## 24.1 换掉系数环，先看哪里会断 {#sec-om-appd-jets-coefficients}
 
-第七章的公式里有两处悄悄用到了 $\mathbb{Q}$ 是特征零的域。第一处是求逆的条件“$a_0\ne0$”：在 $\mathbb{Z}$ 里 $2\ne0$，却没有整数能与 $2$ 相乘得 $1$。第二处是把 $a_2$ 读作 $\frac12f''$：在 $\mathbb{F}_4=\{0,1,\omega,\omega+1\}$ 里（$\omega^2=\omega+1$，且 $1+1=0$），$\frac12$ 根本不存在。逐条对照如下（右列为本页要说明的结论）。
+第七章的公式里有两处悄悄用到了 $\mathbb{Q}$ 是特征零的域。第一处是求逆的条件“$a_0\ne0$”：在 $\mathbb{Z}$ 里 $2\ne0$，却没有整数能与 $2$ 相乘得 $1$。第二处是把 $a_2$ 读作 $\frac12f''$：在 $\mathbb{F}_4=\{0,1,\omega,\omega+1\}$ 里（$\omega^2=\omega+1$，且 $1+1=0$），$\frac12$ 根本不存在。逐条对照如下（右列为本章要说明的结论）。
 
 | 第七章在 $\mathbb{Q}$ 上的说法 | 在任意含幺交换环 $R$ 上 |
 | :--- | :--- |
@@ -55,7 +55,7 @@ $\pi$ 的核由 $c_0=c_1=c_2=0$ 的多项式组成，它们恰是 $T^3$ 的倍�
 
 以后把 $T$ 也写作 $\eta$，直接说 $\mathcal{J}_2(R)$ 就是 $R[\eta]/(\eta^3)$；取 $R=\mathbb{Q}$ 便回到 [@def-ch07-jet2-ring]，那里的有理系数 $\eta^3=0$ 有冻结声明 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)。环已经备好，接下来把 $x+\eta$ 代进去。
 
-## 手算一次：$x^4-3x^2+5x+7$ {#sec-om-appd-jets-quartic}
+## 24.2 手算一次：$x^4-3x^2+5x+7$ {#sec-om-appd-jets-quartic}
 
 先算 $x+\eta$ 的幂。每乘一次，$\eta^3$ 以上的项都落掉：
 
@@ -115,7 +115,7 @@ $$
 最后一列始终是第三分量的两倍。
 :::
 
-## 为什么是 $21$ 而不是 $42$ {#sec-om-appd-jets-taylor}
+## 24.3 为什么是 $21$ 而不是 $42$ {#sec-om-appd-jets-taylor}
 
 看 $\eta^2$ 前面的系数从哪里来。二项式展开给出
 
@@ -212,7 +212,7 @@ $$
 
 在交换环上把第一式两边乘以 $2$，得到 $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$，这是熟悉的二阶链式法则（手工推导）。[@thm-ch07-jet2-algebra-and-chain] 的第三款（[`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)）在有理系数上、内层射流的常数项为零且所用系数有限时，给出了同形的等式。
 
-## 特征 $2$：$P''$ 熄灭，$P^{[2]}$ 仍在 {#sec-om-appd-jets-char-two}
+## 24.4 特征 $2$：$P''$ 熄灭，$P^{[2]}$ 仍在 {#sec-om-appd-jets-char-two}
 
 第三种情形最极端的样子是 $2=0$。此时任何多项式都有 $P''=2P^{[2]}=0$，经典的二阶导数不再携带信息。最短的例子是 $P=X^2$：
 
@@ -249,7 +249,7 @@ $$
 
 有限域还提醒我们两件容易说过头的事（手工推导）。其一，射流读的是**多项式**，不是它在 $R$ 上的取值表。在 $\mathbb{F}_4$ 的四个点上 $X^4$ 与 $X$ 处处相等，射流却是 $(x,0,0)$ 与 $(x,1,0)$。其二，二阶截断也有看不见的东西：在特征 $2$ 中 $4=\binom42=0$，所以 $X^4$ 的射流是 $(x^4,0,0)$，与常数无异；要看见它，须把截断提高到 $\eta^4\neq0$：取 $n=4$，由 [@thm-om-appd-jet-taylor]，$\eta^4$ 的系数读出 $P^{[4]}=1$。
 
-## 分母：只求一次逆 {#sec-om-appd-jets-inverse}
+## 24.5 分母：只求一次逆 {#sec-om-appd-jets-inverse}
 
 多项式只需要加法和乘法。遇到分式，除法才第一次真正出现，而且全部集中在常数项上。
 
@@ -299,7 +299,7 @@ $$
 $\eta^2$ 项的两部分相消，$b^{-1}=(\omega+1)\bigl(1+(\omega+1)\eta\bigr)=(\omega+1,\,\omega,\,0)$。乘回去核对三格：$\omega(\omega+1)=1$；$\omega\cdot\omega+1\cdot(\omega+1)=0$；$\omega\cdot0+1\cdot\omega+(\omega+1)(\omega+1)=0$。
 :::
 
-## 数一数可逆射流 {#sec-om-appd-jets-units}
+## 24.6 数一数可逆射流 {#sec-om-appd-jets-units}
 
 可逆与否只看常数项，后两格完全自由。因此有限环上的可逆射流可以直接数出来。
 
@@ -321,18 +321,18 @@ $$
 理由如下。由 [@rem-om-appd-jet-inverse]，$(b_0,b_1,b_2)$ 可逆当且仅当 $b_0\in R^\times$，对 $b_1$ 与 $b_2$ 没有任何限制，这就是所述双射。$R$ 有限时，$b_0$ 有 $\lvert R^\times\rvert$ 种取法，$b_1$ 与 $b_2$ 各有 $\lvert R\rvert$ 种。$q$ 元域的非零元全部可逆，故 $\lvert R^\times\rvert=q-1$。
 :::
 
-取 $R=\mathbb{F}_4$，个数是 $3\cdot4^2=48$。$\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个正是常数项为零的那些。把其余 $48$ 个逐一代入 [@rem-om-appd-jet-inverse] 的公式再乘回去，每个都得到 $(1,0,0)$（`NUM`）。对[中国剩余环](appendix-d-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$，可逆元有 $576$ 个，所以可逆射流有 $576\cdot2730^2=4\,292\,870\,400$ 个（手工推导）。
+取 $R=\mathbb{F}_4$，个数是 $3\cdot4^2=48$。$\mathcal{J}_2(\mathbb{F}_4)$ 共有 $4^3=64$ 个射流，不可逆的 $16$ 个正是常数项为零的那些。把其余 $48$ 个逐一代入 [@rem-om-appd-jet-inverse] 的公式再乘回去，每个都得到 $(1,0,0)$（`NUM`）。对[中国剩余环](ch21-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$，可逆元有 $576$ 个，所以可逆射流有 $576\cdot2730^2=4\,292\,870\,400$ 个（手工推导）。
 
-## 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
+## 24.7 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="适用范围、可计算性与文献归属"}
-**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本页给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，它们建立在 Mathlib 之上，依赖标准三公理；二阶射流环与截断多项式环的同构、可逆判据、计数公式和有理式的读数是本页的手工推导。这是微积分中代数的那一部分，不是整个微积分。
+**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本章给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，它们建立在 Mathlib 之上，依赖标准三公理；二阶射流环与截断多项式环的同构、可逆判据、计数公式和有理式的读数是本章的手工推导。这是微积分中代数的那一部分，不是整个微积分。
 
-**没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本页推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[附录 D 总览](appendix-d.md#sec-om-appd-open)。
+**没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本章推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。
 
 **可计算性。** 代入读出与链式法则对任意交换半环成立，环结构与可逆判据对任意含幺交换环成立，计数公式只另外要求 $R$ 有限；它们都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
 
 **文献结果。** 不经除法定义的高阶导数，见 H. Hasse 与 F. K. Schmidt（*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)）。各阶除幂导数与普通导数的关系是 $k!\,P^{[k]}=P^{(k)}$。用幂零代数刻画邻近点归属 A. Weil（*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953），其在合成微分几何中的发展见 A. Kock（*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)）。
 :::
 
-回到开头的问题。换掉系数环以后，环的结构、代入读出和求逆都留了下来，只有两处措辞必须收紧：“非零”改为“可逆”，“二阶导数的一半”改为“二阶除幂导数”。第七章在 $\mathbb{Q}$ 上看到的，是这两对说法恰好重合的情形。
+回到开头的问题。换掉系数环以后，环的结构、代入读出和求逆都留了下来，只有两处措辞必须收紧：“非零”改为“可逆”，“二阶导数的一半”改为“二阶除幂导数”。第七章在 $\mathbb{Q}$ 上看到的，是这两对说法恰好重合的情形。五根支柱至此各有了一件见证；六卷与续编合起来的全景，见[终章](coda.md)。

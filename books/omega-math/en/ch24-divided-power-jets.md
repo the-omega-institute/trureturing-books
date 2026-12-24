@@ -1,14 +1,14 @@
-# Divided-Power Derivatives on the Nilpotent Jet Ring {#sec-om-appd-divided-power-jets}
+# Chapter 24 Divided-Power Derivatives on the Nilpotent Jet Ring {#sec-om-appd-divided-power-jets}
 
-[Chapter 7](ch07-second-order-jet-calculus.md) built the second-order nilpotent jet ring $\mathcal{J}_2(\mathbb{Q})=\mathbb{Q}[\eta]/(\eta^3)$ over the rationals: substitute $x+\eta$ into a function, and the three coefficients are its value, its first derivative and half its second derivative. The coefficients there are fractions, so a half is always available and any nonzero number may serve as a denominator. This page asks a single question: **once $\mathbb{Q}$ is replaced by an arbitrary commutative ring $R$ with identity, what survives, and what exactly is the third component?**
+[Chapter 7](ch07-second-order-jet-calculus.md) built the second-order nilpotent jet ring $\mathcal{J}_2(\mathbb{Q})=\mathbb{Q}[\eta]/(\eta^3)$ over the rationals: substitute $x+\eta$ into a function, and the three coefficients are its value, its first derivative and half its second derivative. The coefficients there are fractions, so a half is always available and any nonzero number may serve as a denominator. This chapter asks a single question: **once $\mathbb{Q}$ is replaced by an arbitrary commutative ring $R$ with identity, what survives, and what exactly is the third component?**
 
 One number captures the answer. For $P=x^4-3x^2+5x+7$ the triple read at $x=2$ is $(21,25,21)$, whereas $P''(2)=42$. The $21$ in the third slot is never obtained by first computing $42$ and then halving it; it comes straight out of the binomial coefficients. In a ring where $1+1=0$, the second derivative $P''$ vanishes identically and division by $2$ is meaningless, yet the third slot still reports something.
 
-This page develops the calculus strand of [*The Geometric Intuition of Quantum Computing*, §38.59.2.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#sec-ch38-59-2-3). That section calls the ring "third-order nilpotent" because the cube of $\eta$ is zero; Chapter 7 calls it the "second-order nilpotent jet ring" because coefficients are kept through order two. Both names refer to the same $R[\eta]/(\eta^3)$, and we keep the Chapter 7 name.
+This chapter develops the calculus strand of [*The Geometric Intuition of Quantum Computing*, §38.59.2.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#sec-ch38-59-2-3). That section calls the ring "third-order nilpotent" because the cube of $\eta$ is zero; Chapter 7 calls it the "second-order nilpotent jet ring" because coefficients are kept through order two. Both names refer to the same $R[\eta]/(\eta^3)$, and we keep the Chapter 7 name.
 
-## Changing the Coefficients: Where Does It Break? {#sec-om-appd-jets-coefficients}
+## 24.1 Changing the Coefficients: Where Does It Break? {#sec-om-appd-jets-coefficients}
 
-The formulas of Chapter 7 quietly use the fact that $\mathbb{Q}$ is a field of characteristic zero in two places. The first is the condition $a_0\ne0$ for inversion: in $\mathbb{Z}$ we have $2\ne0$, but no integer times $2$ gives $1$. The second is reading $a_2$ as $\frac12f''$: in $\mathbb{F}_4=\{0,1,\omega,\omega+1\}$, where $\omega^2=\omega+1$ and $1+1=0$, there is no $\frac12$ at all. The table compares the statements one by one; the right-hand column is what this page explains.
+The formulas of Chapter 7 quietly use the fact that $\mathbb{Q}$ is a field of characteristic zero in two places. The first is the condition $a_0\ne0$ for inversion: in $\mathbb{Z}$ we have $2\ne0$, but no integer times $2$ gives $1$. The second is reading $a_2$ as $\frac12f''$: in $\mathbb{F}_4=\{0,1,\omega,\omega+1\}$, where $\omega^2=\omega+1$ and $1+1=0$, there is no $\frac12$ at all. The table compares the statements one by one; the right-hand column is what this chapter explains.
 
 | Statement over $\mathbb{Q}$ in Chapter 7 | Over an arbitrary commutative ring $R$ |
 | :--- | :--- |
@@ -55,7 +55,7 @@ The kernel of $\pi$ consists of the polynomials with $c_0=c_1=c_2=0$, which are 
 
 From now on we write $\eta$ for $T$ as well and simply say that $\mathcal{J}_2(R)$ is $R[\eta]/(\eta^3)$; for $R=\mathbb{Q}$ this is [@def-ch07-jet2-ring], where the rational case of $\eta^3=0$ has the frozen declaration [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube). With the ring in place, we can substitute $x+\eta$.
 
-## One Computation by Hand: $x^4-3x^2+5x+7$ {#sec-om-appd-jets-quartic}
+## 24.2 One Computation by Hand: $x^4-3x^2+5x+7$ {#sec-om-appd-jets-quartic}
 
 Start with the powers of $x+\eta$. At each multiplication, everything from $\eta^3$ upward drops out:
 
@@ -115,7 +115,7 @@ Only integer additions and multiplications occur. Evaluated point by point for $
 The last column is always twice the third component.
 :::
 
-## Why $21$ and Not $42$ {#sec-om-appd-jets-taylor}
+## 24.3 Why $21$ and Not $42$ {#sec-om-appd-jets-taylor}
 
 Look at where the coefficient of $\eta^2$ comes from. The binomial expansion gives
 
@@ -212,7 +212,7 @@ $$
 
 Over a commutative ring, doubling both sides of the first line gives $(P\circ Q)''=P''(Q)\,(Q')^2+P'(Q)\,Q''$, the familiar second-order chain rule (manual derivation). Part 3 of [@thm-ch07-jet2-algebra-and-chain] ([`chain_rule`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule)) gives an equation of the same shape for rational coefficients, when the inner jet has zero constant term and the coefficients involved are finite.
 
-## Characteristic $2$: $P''$ Goes Dark, $P^{[2]}$ Does Not {#sec-om-appd-jets-char-two}
+## 24.4 Characteristic $2$: $P''$ Goes Dark, $P^{[2]}$ Does Not {#sec-om-appd-jets-char-two}
 
 The extreme form of the third case is $2=0$. Every polynomial then has $P''=2P^{[2]}=0$, and the classical second derivative carries no information. The shortest example is $P=X^2$:
 
@@ -249,7 +249,7 @@ No step divides by $2$, and no limit is available either: $\mathbb{F}_4$ has onl
 
 Finite fields also warn against two overstatements (manual derivation). First, a jet reads the **polynomial**, not its table of values on $R$. At all four points of $\mathbb{F}_4$ the polynomials $X^4$ and $X$ agree, yet their jets are $(x,0,0)$ and $(x,1,0)$. Second, truncation at order two has blind spots of its own: in characteristic $2$ we have $4=\binom42=0$, so the jet of $X^4$ is $(x^4,0,0)$, the same as that of a constant. To see $X^4$, the truncation must be raised so that $\eta^4\neq0$: for $n=4$, by [@thm-om-appd-jet-taylor], the coefficient of $\eta^4$ reads $P^{[4]}=1$.
 
-## Denominators: Invert Once {#sec-om-appd-jets-inverse}
+## 24.5 Denominators: Invert Once {#sec-om-appd-jets-inverse}
 
 Polynomials need only addition and multiplication. Division enters for the first time with fractions, and all of it is concentrated in the constant term.
 
@@ -299,7 +299,7 @@ $$
 The two parts of the $\eta^2$ term cancel, and $b^{-1}=(\omega+1)\bigl(1+(\omega+1)\eta\bigr)=(\omega+1,\,\omega,\,0)$. Multiplying back checks all three slots: $\omega(\omega+1)=1$; $\omega\cdot\omega+1\cdot(\omega+1)=0$; $\omega\cdot0+1\cdot\omega+(\omega+1)(\omega+1)=0$.
 :::
 
-## Counting Invertible Jets {#sec-om-appd-jets-units}
+## 24.6 Counting Invertible Jets {#sec-om-appd-jets-units}
 
 Invertibility depends only on the constant term, and the other two slots are completely free. Over a finite ring, the invertible jets can therefore be counted directly.
 
@@ -321,18 +321,18 @@ when $R$ is a field with $q$ elements, the number is $(q-1)q^2$.
 The argument runs as follows. By [@rem-om-appd-jet-inverse], $(b_0,b_1,b_2)$ is invertible if and only if $b_0\in R^\times$, with no restriction at all on $b_1$ and $b_2$; this is the stated bijection. When $R$ is finite, there are $\lvert R^\times\rvert$ choices for $b_0$ and $\lvert R\rvert$ choices for each of $b_1$ and $b_2$. In a field with $q$ elements every nonzero element is invertible, so $\lvert R^\times\rvert=q-1$.
 :::
 
-For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\mathcal{J}_2(\mathbb{F}_4)$, and the $16$ that are not invertible are exactly those with zero constant term. Putting each of the other $48$ into the formula of [@rem-om-appd-jet-inverse] and multiplying back gives $(1,0,0)$ every time (`NUM`). For the [Chinese remainder ring](appendix-d-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$, which has $576$ invertible elements, the number of invertible jets is $576\cdot2730^2=4\,292\,870\,400$ (manual derivation).
+For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\mathcal{J}_2(\mathbb{F}_4)$, and the $16$ that are not invertible are exactly those with zero constant term. Putting each of the other $48$ into the formula of [@rem-om-appd-jet-inverse] and multiplying back gives $(1,0,0)$ every time (`NUM`). For the [Chinese remainder ring](ch21-crt-2730-and-limb-streams.md) $\mathbb{Z}/2730$, which has $576$ invertible elements, the number of invertible jets is $576\cdot2730^2=4\,292\,870\,400$ (manual derivation).
 
-## Where This Algebra Stops {#sec-om-appd-jets-boundary}
+## 24.7 Where This Algebra Stops {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="Scope, computability and literature"}
-**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this page gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule], which build on Mathlib and depend on the three standard axioms. The isomorphism between second-order jets and truncated polynomials, the invertibility criterion, the counting formula and the readings of rational functions are manual derivations on this page. This is the algebraic part of calculus, not the whole of it.
+**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this chapter gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule], which build on Mathlib and depend on the three standard axioms. The isomorphism between second-order jets and truncated polynomials, the invertibility criterion, the counting formula and the readings of rational functions are manual derivations in this chapter. This is the algebraic part of calculus, not the whole of it.
 
-**What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. Integration, completeness and convergence of solutions of differential equations do not follow from this page. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to join formal jets to interval streams with error bounds in one closed calculus of derivatives, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. The [Appendix D overview](appendix-d.md#sec-om-appd-open) gives the reference and the precise statements.
+**What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. Integration, completeness and convergence of solutions of differential equations do not follow from this chapter. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to join formal jets to interval streams with error bounds in one closed calculus of derivatives, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open) gives the reference and the precise statements.
 
 **Computability.** The readout by substitution and the chain rule hold for every commutative semiring, the ring structure and the invertibility criterion hold for every commutative ring with identity, and the counting formula additionally requires only that $R$ be finite; none of them requires $R$ to be effectively presented. Only when a machine is to carry out the computation must sums and products in $R$ be computable; reading a fraction also requires computing $b_0^{-1}$, and checking a result requires deciding equality. These are conditions for execution, not mathematical hypotheses.
 
 **Literature results.** For higher derivatives defined without division, see H. Hasse and F. K. Schmidt (*Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten*, *J. Reine Angew. Math.* **177**, 215–237, 1937, [10.1515/crll.1937.177.215](https://doi.org/10.1515/crll.1937.177.215)). The divided-power derivatives are related to the ordinary ones by $k!\,P^{[k]}=P^{(k)}$. The description of infinitely near points by nilpotent algebras is due to A. Weil (*Théorie des points proches sur les variétés différentiables*, *Géométrie différentielle*, Colloques Internationaux du CNRS **52**, 111–117, Strasbourg, 1953), and its development in synthetic differential geometry is presented by A. Kock (*Synthetic Differential Geometry*, 2nd ed., Cambridge University Press, 2006, [10.1017/CBO9780511550812](https://doi.org/10.1017/CBO9780511550812)).
 :::
 
-Return to the opening question. After the coefficient ring is changed, the ring structure, the readout by substitution and the inverse formula all survive. Only two phrases need tightening: "nonzero" becomes "invertible," and "half the second derivative" becomes "the second divided-power derivative." What Chapter 7 sees over $\mathbb{Q}$ is the case in which the members of each pair coincide.
+Return to the opening question. After the coefficient ring is changed, the ring structure, the readout by substitution and the inverse formula all survive. Only two phrases need tightening: "nonzero" becomes "invertible," and "half the second derivative" becomes "the second divided-power derivative." What Chapter 7 sees over $\mathbb{Q}$ is the case in which the members of each pair coincide. Each of the five pillars now has its witness, and the [Coda](coda.md) surveys the six volumes together with the Continuation.
