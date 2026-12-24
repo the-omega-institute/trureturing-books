@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "826561a5fdcfbe689556bb1fef8c15c1dd3418da",
-  "pinned_at": "2026-12-24T11:30:39Z",
+  "commit": "41e3d7dd47bca71260f4dde47c8a71819a764182",
+  "pinned_at": "2026-12-24T12:12:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1993,6 +1993,19 @@
       "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
       "line": 265,
       "signature": "theorem sharp_remainder_bounds (N : ℕ) (L U : ℝ) : (∀ ρ ∈ Icc (0 : ℝ) 1, L * ρ ^ N ≤ normalizedProfile ρ - truncation N ρ ∧ normalizedProfile ρ - truncation N ρ ≤ U * ρ ^ N) ↔ L ≤ coefficient N ∧ 1 - truncation N 1 ≤ U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/HausdorffMomentInterval.measure_eq_of_moments_eq": {
+      "module": "D5/S3/Analysis/HausdorffMomentInterval",
+      "name": "D5.S3.Analysis.HausdorffMomentInterval.measure_eq_of_moments_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:05ef62e984afc8ccbadfd6a2050ef791a46b357cd05e5264abae668403245510",
+      "line": 263,
+      "signature": "theorem measure_eq_of_moments_eq [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hν : ∀ᵐ q ∂ν, q ∈ Set.Icc (-1 : ℝ) 1) (h : ∀ k : ℕ, ∫ q, q ^ k ∂μ = ∫ q, q ^ k ∂ν) : μ = ν",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -12430,7 +12443,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/MultiGapFill",
       "name": "D5.S3.Combinatorics.Polycubes.MultiGapFill.multi_gap_fill",
       "kind": "theorem",
-      "statement_id": "sha256:6737fb28bdc33c503eaf198fe91eb6afefdf5b485aad4205803d2a279852e368",
+      "statement_id": "sha256:52b1aa5d89610e8a87680f73f6086d065e80517cbb832960d7a5a21add53c83c",
       "line": 662,
       "signature": "theorem multi_gap_fill {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ n : ℕ, ∃ m g : Fin n → ℕ, ∃ b : (Σ j, Fin (m j)) ≃ Fin k, StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j, Monotone fun i : Fin (m j) => b ⟨j, i⟩) ∧ (∀ j i, marginGap left right (e (b ⟨j, i⟩)) = g j) ∧ ((∏ j, (m j+1)) ≤ 2^k ∧ ((∃ j, 2 ≤ m j) → (∏ j, (m j+1)) < 2^k)) ∧ let H",
       "axioms": [
@@ -32708,6 +32721,578 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.IsConsistentFamily.comp_perm": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.IsConsistentFamily.comp_perm",
+      "kind": "theorem",
+      "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
+      "line": 218,
+      "signature": "theorem IsConsistentFamily.comp_perm (hf : IsConsistentFamily f) (σ : Equiv.Perm (Fin N)) (x y : Fin N → unitary ℍ[ℝ]) : f N (x ∘ σ) (y ∘ σ) = f N x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.isConsistentFamily_exchangeableReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.isConsistentFamily_exchangeableReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
+      "line": 286,
+      "signature": "theorem isConsistentFamily_exchangeableReading_iff (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) : IsConsistentFamily (exchangeableReading μ) ↔ μ.real Set.univ = 1 ∧ ∫ q, q ∂μ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.isConsistentFamily_iff_exists_measure": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.isConsistentFamily_iff_exists_measure",
+      "kind": "theorem",
+      "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
+      "line": 434,
+      "signature": "theorem isConsistentFamily_iff_exists_measure (f : (N : ℕ) → (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ) : IsConsistentFamily f ↔ ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ (∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) ∧ ∫ q, q ∂μ = 0 ∧ ∀ ν : Measure ℝ, (∀ N, f N = exchangeableReading ν N) ↔ ν = μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.exists_marginalReading_rank_lt": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.exists_marginalReading_rank_lt",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 325,
+      "signature": "theorem exists_marginalReading_rank_lt (hN : 3 ≤ N) : ∃ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ ∧ (∀ x y, 0 ≤ κ x y) ∧ IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ} (17 + 2 * 4 ^ (N - 1)) ∧ ∀ f, IsConsistentFamily f → ∀ (r : ℕ) (φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)), (∀ x y, f N x y = ⟪φ x, φ y⟫_ℝ) → 17 + 2 * 4 ^ (N - 1) < r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.flipValue_two_bounds": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.flipValue_two_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 103,
+      "signature": "theorem flipValue_two_bounds (hf : IsConsistentFamily f) : 0 ≤ flipValue f 2 ∧ flipValue f 2 ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.member_eq_productReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.member_eq_productReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 114,
+      "signature": "theorem member_eq_productReading_iff (hf : IsConsistentFamily f) : f N = productReading N ↔ N ≤ 1 ∨ flipValue f 2 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.member_eq_tensorReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.member_eq_tensorReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 123,
+      "signature": "theorem member_eq_tensorReading_iff (hf : IsConsistentFamily f) : f N = tensorReading N ↔ N ≤ 1 ∨ flipValue f 2 = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.member_least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.member_least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 273,
+      "signature": "theorem member_least_feature_rank (hf : IsConsistentFamily f) (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, f N x y = ⟪φ x, φ y⟫_ℝ} (if flipValue f 2 = 1 then 1 + 4 ^ N else 5 ^ N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.member_least_rank_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.member_least_rank_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 355,
+      "signature": "theorem member_least_rank_iff (hf : IsConsistentFamily f) : (N ≤ 2 → ∀ x y, 0 ≤ f N x y) ∧ ((∀ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ → (∀ x y, 0 ≤ κ x y) → ∀ (r : ℕ) (φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)), (∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) → ∃ r' ≤ r, ∃ ψ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r'), ∀ x y, f N x y = ⟪ψ x, ψ y⟫_ℝ) ↔ N = 1 ∨ N = 2 ∧ flipValue f 2 = 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers.tfae_determined_by_two": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyMembers.tfae_determined_by_two",
+      "kind": "theorem",
+      "statement_id": "sha256:57a9241a16276ee00406d45b9b459a875f45e8a0f826a655c84ef5c43333915b",
+      "line": 228,
+      "signature": "theorem tfae_determined_by_two (hf : IsConsistentFamily f) : List.TFAE [ ∀ g, IsConsistentFamily g → g 2 = f 2 → g N = f N, ∀ g, IsConsistentFamily g → (∀ (M : ℕ) (x y : Fin M → unitary ℍ[ℝ]), 0 ≤ g M x y) → g 2 = f 2 → g N = f N, N ≤ 2 ∨ flipValue f 2 = 0 ∨ flipValue f 2 = 1]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers.exchangeableReading_least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:ffbd9cb4dfa7ca59035be8c119601de0fe0f0c75657ff7c3a813360bc92c13bf",
+      "line": 115,
+      "signature": "theorem exchangeableReading_least_feature_rank [IsProbabilityMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hm : ∫ q, q ∂μ = 0) (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, exchangeableReading μ N x y = ⟪φ x, φ y⟫_ℝ} (if μ (Set.Ioo (-1) 1) = 0 then 1 + 4 ^ N else 5 ^ N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers.exchangeableReading_twoPointLaw": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_twoPointLaw",
+      "kind": "theorem",
+      "statement_id": "sha256:ffbd9cb4dfa7ca59035be8c119601de0fe0f0c75657ff7c3a813360bc92c13bf",
+      "line": 234,
+      "signature": "theorem exchangeableReading_twoPointLaw (ε : ℝ≥0) (N : ℕ) : exchangeableReading (twoPointLaw ε) N = iteratedReading ε N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings.exchangeableReading_eq_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadings.exchangeableReading_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4b58375d41e34a6e04791d2e1c13d1ad63420f8f91770794e140339de28c7aae",
+      "line": 161,
+      "signature": "theorem exchangeableReading_eq_iff {ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hν : ∀ᵐ q ∂ν, q ∈ Set.Icc (-1 : ℝ) 1) : exchangeableReading μ N = exchangeableReading ν N ↔ ∀ m ≤ N, ∫ q, q ^ m ∂μ = ∫ q, q ^ m ∂ν",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings.exchangeableReading_nonneg_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadings.exchangeableReading_nonneg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4b58375d41e34a6e04791d2e1c13d1ad63420f8f91770794e140339de28c7aae",
+      "line": 179,
+      "signature": "theorem exchangeableReading_nonneg_iff [IsFiniteMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) : (∀ x y, 0 ≤ exchangeableReading μ N x y) ↔ ∀ m ≤ N, 0 ≤ ∫ q, q ^ m ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings.exchangeableReading_one_signFlip": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadings.exchangeableReading_one_signFlip",
+      "kind": "theorem",
+      "statement_id": "sha256:4b58375d41e34a6e04791d2e1c13d1ad63420f8f91770794e140339de28c7aae",
+      "line": 125,
+      "signature": "theorem exchangeableReading_one_signFlip (μ : Measure ℝ) (A : Finset (Fin N)) : exchangeableReading μ N 1 (signFlip A) = ∫ q, q ^ A.card ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading.forall_isMarginalReading_iteratedReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.IteratedTwoCellReading.forall_isMarginalReading_iteratedReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0445306ee882bf237211da015a1eba93a4f841e018ff1cc794005b3e4c8779a8",
+      "line": 274,
+      "signature": "theorem forall_isMarginalReading_iteratedReading_iff (ε : ℝ) : (∀ N, IsMarginalReading (iteratedReading ε N)) ↔ 0 ≤ ε ∧ ε ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading.isMarginalReading_iteratedReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.IteratedTwoCellReading.isMarginalReading_iteratedReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0445306ee882bf237211da015a1eba93a4f841e018ff1cc794005b3e4c8779a8",
+      "line": 205,
+      "signature": "theorem isMarginalReading_iteratedReading_iff (ε : ℝ) (N : ℕ) : IsMarginalReading (iteratedReading ε N) ↔ N ≤ 1 ∨ ε ≤ 1 ∧ ∑ j ∈ Finset.Ico 1 N, ((1 - ε) / 2) ^ j ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading.iteratedReading_comp_perm": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.IteratedTwoCellReading.iteratedReading_comp_perm",
+      "kind": "theorem",
+      "statement_id": "sha256:0445306ee882bf237211da015a1eba93a4f841e018ff1cc794005b3e4c8779a8",
+      "line": 57,
+      "signature": "theorem iteratedReading_comp_perm (ε : ℝ) (σ : Equiv.Perm (Fin N)) (x y : Fin N → unitary ℍ[ℝ]) : iteratedReading ε N (x ∘ σ) (y ∘ σ) = iteratedReading ε N x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading.iteratedReading_eq_div": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.IteratedTwoCellReading.iteratedReading_eq_div",
+      "kind": "theorem",
+      "statement_id": "sha256:0445306ee882bf237211da015a1eba93a4f841e018ff1cc794005b3e4c8779a8",
+      "line": 83,
+      "signature": "theorem iteratedReading_eq_div {ε : ℝ} (hε : ε ≠ -1) (x y : Fin N → unitary ℍ[ℝ]) : iteratedReading ε N x y = (ε + ∏ a, (quaternionModel.kappa (x a) (y a) - ε * (1 - quaternionModel.kappa (x a) (y a)))) / (1 + ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading.iteratedReading_eq_mixture": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/IteratedTwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.IteratedTwoCellReading.iteratedReading_eq_mixture",
+      "kind": "theorem",
+      "statement_id": "sha256:0445306ee882bf237211da015a1eba93a4f841e018ff1cc794005b3e4c8779a8",
+      "line": 121,
+      "signature": "theorem iteratedReading_eq_mixture (ε : ℝ) : iteratedReading ε N = mixture (iteratedWeight ε N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalComparison.exists_ternaryComparison_mixture_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalComparison",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalComparison.exists_ternaryComparison_mixture_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:afa11a6e861c8e80ee680be26cd9bba9327ab8dbb634df9a91f1dbd2e7708b81",
+      "line": 220,
+      "signature": "theorem exists_ternaryComparison_mixture_iff (c : Finset (Fin N) → ℝ) : (∃ C : TernaryComparison (Fin N → unitary ℍ[ℝ]), C.kappa = mixture c) ↔ (∀ S, 0 ≤ c S) ∧ (∀ A, 0 ≤ mixture c 1 (signFlip A)) ∧ ∀ A, mixture c 1 (signFlip A) = 1 ↔ A = ∅",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReading.IsMarginalReading.eq_sum_flip": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.eq_sum_flip",
+      "kind": "theorem",
+      "statement_id": "sha256:6fb100a11cd36ca80748f9ba485faf997e366962123ba30469ef93a9271a6ec6",
+      "line": 229,
+      "signature": "theorem IsMarginalReading.eq_sum_flip (hκ : IsMarginalReading κ) (x y : Fin N → unitary ℍ[ℝ]) : κ x y = ∑ A : Finset (Fin N), κ 1 (signFlip A) * ∏ a, if a ∈ A then 1 - quaternionModel.kappa (x a) (y a) else quaternionModel.kappa (x a) (y a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReading.IsMarginalReading.isLeast": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.isLeast",
+      "kind": "theorem",
+      "statement_id": "sha256:6fb100a11cd36ca80748f9ba485faf997e366962123ba30469ef93a9271a6ec6",
+      "line": 248,
+      "signature": "theorem IsMarginalReading.isLeast (hκ : IsMarginalReading κ) : IsLeast (Set.range fun p : (Fin N → unitary ℍ[ℝ]) × (Fin N → unitary ℍ[ℝ]) => κ p.1 p.2) (Finset.univ.inf' Finset.univ_nonempty fun A : Finset (Fin N) => κ 1 (signFlip A))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.gram_nonneg_mixture_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.gram_nonneg_mixture_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72c97c9d044556f7c1e76a02f52c71bf04d4b3350af722c86d68c53dd777a0",
+      "line": 192,
+      "signature": "theorem gram_nonneg_mixture_iff (c : Finset (Fin N) → ℝ) : (∀ (n : ℕ) (p : Fin n → Fin N → unitary ℍ[ℝ]) (c' : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, c' i * c' j * mixture c (p i) (p j)) ↔ ∀ S, 0 ≤ c S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.isMarginalReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.isMarginalReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72c97c9d044556f7c1e76a02f52c71bf04d4b3350af722c86d68c53dd777a0",
+      "line": 306,
+      "signature": "theorem isMarginalReading_iff (κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ) : IsMarginalReading κ ↔ ∃! c : Finset (Fin N) → ℝ, IsFairLaw c ∧ κ = mixture c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.mixture_one_flip": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.mixture_one_flip",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72c97c9d044556f7c1e76a02f52c71bf04d4b3350af722c86d68c53dd777a0",
+      "line": 106,
+      "signature": "theorem mixture_one_flip (c : Finset (Fin N) → ℝ) (A : Finset (Fin N)) : mixture c 1 (signFlip A) = ∑ S, c S * (-1) ^ (S ∩ A).card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.sum_flip_mixture": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.sum_flip_mixture",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72c97c9d044556f7c1e76a02f52c71bf04d4b3350af722c86d68c53dd777a0",
+      "line": 134,
+      "signature": "theorem sum_flip_mixture (c : Finset (Fin N) → ℝ) (T : Finset (Fin N)) : ∑ A : Finset (Fin N), ∑ B : Finset (Fin N), (-1) ^ (T ∩ A).card * (-1) ^ (T ∩ B).card * mixture c (signFlip A) (signFlip B) = 4 ^ N * c T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.sum_mixture_one_flip": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.sum_mixture_one_flip",
+      "kind": "theorem",
+      "statement_id": "sha256:3c72c97c9d044556f7c1e76a02f52c71bf04d4b3350af722c86d68c53dd777a0",
+      "line": 158,
+      "signature": "theorem sum_mixture_one_flip (c : Finset (Fin N) → ℝ) (T : Finset (Fin N)) : ∑ A : Finset (Fin N), (-1) ^ (T ∩ A).card * mixture c 1 (signFlip A) = 2 ^ N * c T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFeatureRank.least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingFeatureRank.least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:3ebb0585d1ad7adf29afc642f4318198a7625c96b9ebc15a77ea964cac38c6e2",
+      "line": 233,
+      "signature": "theorem least_feature_rank {c : Finset (Fin N) → ℝ} (hc : ∀ S, 0 ≤ c S) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, mixture c x y = ⟪φ x, φ y⟫_ℝ} (∑ S with 0 < c S, 4 ^ S.card)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank.exists_feature_fortyNine_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingMinimalRank.exists_feature_fortyNine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8662073321124199b9969f377b79158381a9af4e0c3e31d2438dfd478729d0c6",
+      "line": 271,
+      "signature": "theorem exists_feature_fortyNine_iff {κ : (Fin 3 → unitary ℍ[ℝ]) → (Fin 3 → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) : (∃ φ : (Fin 3 → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin 49), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) ↔ κ = fun x y => (1 + ⟪(x 0 : ℍ[ℝ]), (y 0 : ℍ[ℝ])⟫_ℝ * ⟪(x 1 : ℍ[ℝ]), (y 1 : ℍ[ℝ])⟫_ℝ + ⟪(x 0 : ℍ[ℝ]), (y 0 : ℍ[ℝ])⟫_ℝ * ⟪(x 2 : ℍ[ℝ]), (y 2 : ℍ[ℝ])⟫_ℝ + ⟪(x 1 : ℍ[ℝ]), (y 1 : ℍ[ℝ])⟫_ℝ * ⟪(x 2 : ℍ[ℝ]), (y 2 : ℍ[ℝ])⟫_ℝ) / 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank.exists_feature_seventeen_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingMinimalRank.exists_feature_seventeen_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8662073321124199b9969f377b79158381a9af4e0c3e31d2438dfd478729d0c6",
+      "line": 252,
+      "signature": "theorem exists_feature_seventeen_iff {κ : (Fin 2 → unitary ℍ[ℝ]) → (Fin 2 → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) : (∃ φ : (Fin 2 → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin 17), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) ↔ κ = tensorReading 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRange.IsMarginalReading.range_eq_Icc": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRange",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingRange.IsMarginalReading.range_eq_Icc",
+      "kind": "theorem",
+      "statement_id": "sha256:5be12921fcbb109acf4c7121bdbb73cffeb243ef011069b1662ff1b3f44123fc",
+      "line": 38,
+      "signature": "theorem IsMarginalReading.range_eq_Icc {N : ℕ} (hN : 1 ≤ N) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) : (Set.range fun p : (Fin N → unitary ℍ[ℝ]) × (Fin N → unitary ℍ[ℝ]) => κ p.1 p.2) = Set.Icc (Finset.univ.inf' Finset.univ_nonempty fun A : Finset (Fin N) => κ 1 (signFlip A)) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRankBound.eq_rank_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRankBound",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingRankBound.eq_rank_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:430e764ff0c467822cd840443fb66c4830c7429ad60302b3b5ca5101088cac2c",
+      "line": 292,
+      "signature": "theorem eq_rank_bound (hN : 1 ≤ N) {c : Finset (Fin N) → ℝ} (hc : IsFairLaw c) (hf : ∀ A, 0 ≤ mixture c 1 (signFlip A)) (heq : ∑ S with 0 < c S, 4 ^ S.card = 1 + 2 ^ (N - 1) * rankFactor N) : ∃ K : Finset (Finset (Fin N)), ∃ k, ∅ ∈ K ∧ (∀ S ∈ K, ∀ T ∈ K, S ∆ T ∈ K) ∧ c = codeLaw K ∧ K.card = 2 ^ k ∧ (N % 4 = 0 ∨ N % 4 = 1 → mixture c 1 (signFlip Finset.univ) = 0) ∧ ((N % 4 = 0 → N = 2 ^ k) ∧ (N % 4 = 1 → N + 3 = 2 ^ (k + 1)) ∧ (N % 4 = 2 → N + 2 = 2 ^ (k + 1)) ∧ (N % 4 = 3 → N + 1 = 2 ^ k)) ∧ ∀ S ∈ K, S ≠ ∅ → (N % 4 = 0 → 2 * (S.card : ℤ) = N + 1 - (-1) ^ S.card) ∧ (N % 4 = 1 → 2 * (S.card : ℤ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRankBound.rank_lower_bound_dim": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRankBound",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingRankBound.rank_lower_bound_dim",
+      "kind": "theorem",
+      "statement_id": "sha256:430e764ff0c467822cd840443fb66c4830c7429ad60302b3b5ca5101088cac2c",
+      "line": 453,
+      "signature": "theorem rank_lower_bound_dim (hN : 1 ≤ N) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 1 + 2 ^ (N - 1) * rankFactor N ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection.eq_zero_mul_signFlip_singleton": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSelection.eq_zero_mul_signFlip_singleton",
+      "kind": "theorem",
+      "statement_id": "sha256:66b491e60c500676c8b720aa49013d21085bde1f268273908474c8c06b1584cd",
+      "line": 98,
+      "signature": "theorem eq_zero_mul_signFlip_singleton {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (x : Fin N → unitary ℍ[ℝ]) (a : Fin N) : κ x (x * signFlip {a}) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection.isMarginalReading_productReading": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSelection.isMarginalReading_productReading",
+      "kind": "theorem",
+      "statement_id": "sha256:66b491e60c500676c8b720aa49013d21085bde1f268273908474c8c06b1584cd",
+      "line": 87,
+      "signature": "theorem isMarginalReading_productReading (N : ℕ) : IsMarginalReading (productReading N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection.tfae_zeroInheritance": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSelection.tfae_zeroInheritance",
+      "kind": "theorem",
+      "statement_id": "sha256:66b491e60c500676c8b720aa49013d21085bde1f268273908474c8c06b1584cd",
+      "line": 109,
+      "signature": "theorem tfae_zeroInheritance (hN : 1 ≤ N) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) : List.TFAE [ ∀ (a : Fin N) (x y : Fin N → unitary ℍ[ℝ]), quaternionModel.kappa (x a) (y a) = 0 → κ x y = 0, ∀ A : Finset (Fin N), 2 ≤ A.card → κ 1 (signFlip A) = 0, κ = productReading N]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection.tfae_zeroPartner": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSelection",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSelection.tfae_zeroPartner",
+      "kind": "theorem",
+      "statement_id": "sha256:66b491e60c500676c8b720aa49013d21085bde1f268273908474c8c06b1584cd",
+      "line": 147,
+      "signature": "theorem tfae_zeroPartner (hN : 1 ≤ N) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) : List.TFAE [ ∀ x y y' : Fin N → unitary ℍ[ℝ], κ x y = 0 → κ x y' = 0 → κ y y' = 1, ∀ y y' : Fin N → unitary ℍ[ℝ], κ 1 y = 0 → κ 1 y' = 0 → κ y y' = 1, ∃ a : Fin N, ∀ b : Fin N, κ (signFlip {a}) (signFlip {b}) = 1, κ = tensorReading N]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSimplexCodes.isLeast_feature_dim_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingSimplexCodes",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingSimplexCodes.isLeast_feature_dim_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cab0b945efe6ba913fd0f37ee9f2f507090706d8c2bf0f39a986ae95c0337fee",
+      "line": 367,
+      "signature": "theorem isLeast_feature_dim_iff : IsLeast {r : ℕ | ∃ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ ∧ (∀ x y, 0 ≤ κ x y) ∧ ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ} (1 + 2 ^ (N - 1) * rankFactor N) ↔ ∃ k, 2 ≤ k ∧ 2 ^ k ≤ N + 3 ∧ N ≤ 2 ^ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds.le_empty": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingWeightBounds.le_empty",
+      "kind": "theorem",
+      "statement_id": "sha256:7a0c52a577c7a597cd5c465150f782c72f7ccc1688405ef49000d5f7f0d473af",
+      "line": 51,
+      "signature": "theorem le_empty (hf : ∀ A, 0 ≤ mixture c 1 (signFlip A)) (S : Finset (Fin N)) : c S ≤ c ∅",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds.one_le_two_pow_mul_empty": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingWeightBounds.one_le_two_pow_mul_empty",
+      "kind": "theorem",
+      "statement_id": "sha256:7a0c52a577c7a597cd5c465150f782c72f7ccc1688405ef49000d5f7f0d473af",
+      "line": 84,
+      "signature": "theorem one_le_two_pow_mul_empty (h1 : ∑ S, c S = 1) (hf : ∀ A, 0 ≤ mixture c 1 (signFlip A)) : 1 ≤ 2 ^ N * c ∅ ∧ (2 ^ N * c ∅ = 1 ↔ ∀ S, c S = 1 / 2 ^ N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds.sum_eq_one": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingWeightBounds.sum_eq_one",
+      "kind": "theorem",
+      "statement_id": "sha256:7a0c52a577c7a597cd5c465150f782c72f7ccc1688405ef49000d5f7f0d473af",
+      "line": 77,
+      "signature": "theorem sum_eq_one (hc : IsFairLaw c) (a : Fin N) : ∑ S, c S = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds.sum_mul_card": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWeightBounds",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingWeightBounds.sum_mul_card",
+      "kind": "theorem",
+      "statement_id": "sha256:7a0c52a577c7a597cd5c465150f782c72f7ccc1688405ef49000d5f7f0d473af",
+      "line": 110,
+      "signature": "theorem sum_mul_card (hc : ∀ a, ∑ S with a ∈ S, c S = 1 / 2) : ∑ S, c S * S.card = N / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWindowGap.rank_add_gap_le_dim": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingWindowGap",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingWindowGap.rank_add_gap_le_dim",
+      "kind": "theorem",
+      "statement_id": "sha256:a7b7ad2b7b3dc357762a9ef09f7c9a26aae62eb4ffedaf5714d880c76981ccac",
+      "line": 291,
+      "signature": "theorem rank_add_gap_le_dim (hN : 1 ≤ N) (hwin : ¬ ∃ k, 2 ≤ k ∧ 2 ^ k ≤ N + 3 ∧ N ≤ 2 ^ k) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 1 + 2 ^ (N - 1) * rankFactor N + 4 ^ (N / 2 + 1) ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/QuaternionProductFeatureRank.least_feature_rank": {
       "module": "D5/S3/Quantum/AURICOmega/Products/QuaternionProductFeatureRank",
       "name": "D5.S3.Quantum.AURICOmega.Products.QuaternionProductFeatureRank.least_feature_rank",
@@ -32715,6 +33300,19 @@
       "statement_id": "sha256:feecee6fb6ca869decbc2919975606584855f700794c03835772dbdb1190839c",
       "line": 77,
       "signature": "theorem least_feature_rank (n : ℕ) : IsLeast {r : ℕ | ∃ φ : (Fin n → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, productReading n x y = ⟪φ x, φ y⟫_ℝ} (5^n)"
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TensorReadingCharacterization.tfae_tensorReading": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TensorReadingCharacterization",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TensorReadingCharacterization.tfae_tensorReading",
+      "kind": "theorem",
+      "statement_id": "sha256:c46f5ee20096b1fd4fe9a6817f662021fc6f0d3a950cf49a89621857b29edf03",
+      "line": 52,
+      "signature": "theorem tfae_tensorReading {N : ℕ} (hN : 1 ≤ N) (κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ) : List.TFAE [ (∀ g h x y : Fin N → unitary ℍ[ℝ], κ (g * x * h) (g * y * h) = κ x y) ∧ (∀ (a : Fin N) (v : unitary ℍ[ℝ]), κ 1 (Pi.mulSingle a v) = quaternionModel.kappa 1 v) ∧ ∀ (n : ℕ) (p : Fin n → Fin N → unitary ℍ[ℝ]) (c : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, c i * c j * (2 * κ (p i) (p j) - 1), IsMarginalReading κ ∧ 2 ^ N ≤ 2 * ∑ A : Finset (Fin N), κ 1 (signFlip A), κ = tensorReading N]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank.tensorReading_least_feature_rank": {
       "module": "D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank",
@@ -32827,6 +33425,19 @@
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
       "line": 140,
       "signature": "theorem reading_zero_set_of_pos {ε : ℝ} (hε : 0 < ε) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : {y | reading ε x y = 0} = {(x.1, -x.2), (-x.1, x.2)} ∧ ((x.1, -x.2) : unitary ℍ[ℝ] × unitary ℍ[ℝ]) ≠ (-x.1, x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingClassification.existsUnique_reading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingClassification",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReadingClassification.existsUnique_reading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4b57fbb8c5df62e5e5a2d6bcc46c3e026a1313fbeb8df1c041169a3987508842",
+      "line": 50,
+      "signature": "theorem existsUnique_reading_iff (κ : unitary ℍ[ℝ] × unitary ℍ[ℝ] → unitary ℍ[ℝ] × unitary ℍ[ℝ] → ℝ) : (∃! ε : ℝ, (-1 ≤ ε ∧ ε ≤ 1) ∧ κ = reading ε) ↔ (∀ g h x y : unitary ℍ[ℝ] × unitary ℍ[ℝ], κ (g * x * h) (g * y * h) = κ x y) ∧ (∀ (n : ℕ) (p : Fin n → unitary ℍ[ℝ] × unitary ℍ[ℝ]) (c : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, c i * c j * κ (p i) (p j)) ∧ (∀ v : unitary ℍ[ℝ], κ 1 (v, 1) = quaternionModel.kappa 1 v) ∧ ∀ v : unitary ℍ[ℝ], κ 1 (1, v) = quaternionModel.kappa 1 v",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
