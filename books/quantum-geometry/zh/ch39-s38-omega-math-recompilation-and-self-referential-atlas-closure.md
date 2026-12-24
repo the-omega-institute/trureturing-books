@@ -111,7 +111,7 @@ $$
 - **$p = 7$（测地智能与形式 OmegaMath 寄存器）**：建成法诺七场三元数网络（TFT）、Lean 4 零公理 OmegaMath 与整系数彼得—魏尔球面谱；
 - **$p = 11$（观察者自指闭环寄存器）**：收束记忆舒尔补时空分类、观察者即宇宙本体 $\mathfrak{O} \equiv \mathcal{U}_\Omega$ 与全书自指不动点闭环。
 
-在几何载体 $\mathbb{Q}^4$ 上，从秩 $1$ 的种子 `(1,0,0,0)` 起步，精确格拉姆—施密特正交化在里程碑 `M2, M3, M4` 依次激发三次严格为正的有理舒尔创新度 $\Delta\mathcal{I}_{\mathrm{Schur}} \in \bigl\{\frac{3}{4},\, \frac{2}{3},\, \frac{1}{2}\bigr\}$（累计几何创新 $\frac{23}{12}$），恰好跑满有限维可观测克雷洛夫链缺失秩上界 $4 - 1 = 3$（[`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound)）；自 `M5` 起四维有理基张满（$\Delta\mathcal{I}_{\mathrm{Schur}} = 0/1$），结构时间 $\tau$ 转由跨学科环路闭合 $\Delta b_1 = +1$ 持续推进。
+在几何载体 $\mathbb{Q}^4$ 上，从秩 $1$ 的种子 `(1,0,0,0)` 起步，精确格拉姆—施密特正交化在里程碑 `M2, M3, M4` 依次激发三次严格为正的有理舒尔创新度 $\Delta\mathcal{I}_{\mathrm{Schur}} \in \bigl\{\frac{3}{4},\, \frac{2}{3},\, \frac{1}{2}\bigr\}$（累计几何创新 $\frac{23}{12}$），恰好跑满有限维可观测克雷洛夫链缺失秩上界 $4 - 1 = 3$（[`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound)）；自 `M5` 起四维有理基张满（$\Delta\mathcal{I}_{\mathrm{Schur}} = 0/1$），结构时间 $\tau$ 的增量只来自跨学科环路闭合：每闭合一环 $\Delta b_1 = +1$，`M13` 与 `M15` 两次审计不添新环，$\tau$ 保持不变。
 
 ### 39.8.2.2 十二枚规范赫维茨晶核与 $5d^8$ 平面切片的跨界拓扑焊合 {#sec-ch39-8-2-2}
 
