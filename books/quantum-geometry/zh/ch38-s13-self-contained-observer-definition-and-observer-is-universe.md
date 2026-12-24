@@ -157,7 +157,7 @@ $$
 
 ---
 
-## 38.13.4 零公理可执行内核规约与四步归约核验 {#sec-ch38-13-4}
+## 38.13.4 零公理可执行内核规约与三拍四态归约核验 {#sec-ch38-13-4}
 
 承接 [§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md) 的零公理 OmegaMath 基座，观察者宇宙五元组可在**零外部导入**的构造性类型内核中直接实例化为纯有理、无外部参数的可执行状态机 `ObserverUniverse`：
 
@@ -202,7 +202,7 @@ $$
 ::: {.example #ex-ch38-observer-universe-decide-hand-audit title="定量核验：ObserverUniverse 四步零公理归约手算对账与树枝/成环贝蒂数甄别"}
 我们逐拍手算核验 [§38.13.4](#sec-ch38-13-4) 零公理可执行内核所执行的全部精确有理与整数运算：
 
-1. **四步内禀结晶手算轨迹（$u_0 \to u_1 \to u_2 \to u_3$）**：
+1. **三拍四态内禀结晶手算轨迹（$u_0 \to u_1 \to u_2 \to u_3$）**：
    - 创生初态 $u_0$：种子 $o = (1,0,0,0)$，内禀视界列表 $[(1,0,0,0), (1,1,0,0), (1,0,1,0)]$，正交基 $[e_0 = (1,0,0,0)]$（$\langle e_0, e_0\rangle = 1$），图谱边集 $E_{\mathrm{DAG}} = \emptyset$，$\tau = 0/1 = 0.0000$；
    - 第 1 拍 $u_1 = \Phi(u_0)$（游标 $k = 0$，扫描已知种子 $x = (1,0,0,0)$）：正交残差 $v_\perp = (1,0,0,0) - \frac{1}{1}(1,0,0,0) = (0,0,0,0) \implies \Delta_{\mathrm{geom}} = \mathbf{0}$，且 $x = o$ 故 $\Delta_{\mathrm{topo}} = \mathbf{0} \implies$ **$\tau(u_1) = 0/1 = 0.0000$**（同义反复零时间律）；
    - 第 2 拍 $u_2 = \Phi(u_1)$（游标 $k = 1$，扫描 $1/2$ 视界态 $h_1 = (1,1,0,0)$，$\langle v, v\rangle = 2$）：扣除 $e_0$ 得 $v_\perp = (0,1,0,0) =: e_1$（$\langle e_1, e_1\rangle = 1$），$\Delta_{\mathrm{geom}} = \frac{1}{2}$；三元闭合边 $((1,0,0,0), (1,0,0,0), (1,1,0,0) \mapsto (1,1,0,0))$ 首次并入图谱贡献原型边权重 $\Delta_{\mathrm{topo}} = \frac{1}{4} \implies \Delta\tau = \frac{1}{2} + \frac{1}{4} = \mathbf{\frac{3}{4}}$，**$\tau(u_2) = 3/4 = 0.7500$**；

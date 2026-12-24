@@ -157,7 +157,7 @@ Without any "external vacuum corridor," communication or shared theorem discover
 
 ---
 
-## 38.13.4 Zero-Axiom Executable Kernel Specification and Four-Step Reduction Audit {#sec-ch38-13-4}
+## 38.13.4 Zero-Axiom Executable Kernel Specification and Three-Beat, Four-State Reduction Audit {#sec-ch38-13-4}
 
 Building directly atop the zero-axiom OmegaMath foundation ([§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)), the observer-universe pentad instantiates in a **zero-import** constructive type kernel as a purely rational, zero-argument executable state machine `ObserverUniverse`:
 
@@ -202,7 +202,7 @@ Group 1 uses rank-five Gram embedding and the spinor Hopf map; Group 2 combines 
 ::: {.example #ex-ch38-observer-universe-decide-hand-audit title="Quantitative Audit: Hand Trace of ObserverUniverse Four-Step Reduction and Tree vs. Chord Betti Jumps"}
 We verify by hand every exact rational and integer step executed by the zero-axiom kernel in [§38.13.4](#sec-ch38-13-4):
 
-1. **Four-Step Endogenous Crystallization Trace ($u_0 \to u_1 \to u_2 \to u_3$)**:
+1. **Three-Beat, Four-State Endogenous Crystallization Trace ($u_0 \to u_1 \to u_2 \to u_3$)**:
    - Genesis $u_0$: seed $o = (1,0,0,0)$, internal horizon list $[(1,0,0,0), (1,1,0,0), (1,0,1,0)]$, orthogonal basis $[e_0 = (1,0,0,0)]$ ($\langle e_0, e_0\rangle = 1$), edge set $E_{\mathrm{DAG}} = \emptyset$, $\tau = 0/1 = 0.0000$;
    - Beat 1 $u_1 = \Phi(u_0)$ (cursor $k = 0$, re-scanning seed $x = (1,0,0,0)$): $v_\perp = (0,0,0,0) \implies \Delta_{\mathrm{geom}} = \mathbf{0}$, and $x = o$ gives $\Delta_{\mathrm{topo}} = \mathbf{0} \implies$ **$\tau(u_1) = 0/1 = 0.0000$** (zero-time tautology law);
    - Beat 2 $u_2 = \Phi(u_1)$ (cursor $k = 1$, scanning $h_1 = (1,1,0,0)$, $\langle v, v\rangle = 2$): $v_\perp = (0,1,0,0) =: e_1$ ($\langle e_1, e_1\rangle = 1$), $\Delta_{\mathrm{geom}} = \frac{1}{2}$, and new edge $((1,0,0,0), (1,0,0,0), (1,1,0,0) \mapsto (1,1,0,0))$ adds prototype DAG weight $\Delta_{\mathrm{topo}} = \frac{1}{4} \implies$ **$\tau(u_2) = 3/4 = 0.7500$**;
