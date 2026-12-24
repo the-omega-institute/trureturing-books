@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "11931c856fd6f4d8547664ca950b15968ecffbaf",
-  "pinned_at": "2026-12-24T15:28:06Z",
+  "commit": "40389618f003c3cfec801b006786124c0eb0a1fc",
+  "pinned_at": "2026-12-24T16:02:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12592,6 +12592,19 @@
       "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
       "line": 233,
       "signature": "theorem timing_criterion {w : ℕ} (hw : 0 < w) (left right : Fin d → ℕ) (D n : ℕ) (hD : (bilateralAxes left right).card ≤ D) : (∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ FullAfter left right w S n) ↔ ∀ t : Point d w, ∃ σ, feasible left right D σ ∧ w*D ≤ n + ∑ i ∈ bilateralAxes left right, probeValue σ t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs": {
+      "module": "D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill",
+      "name": "D5.S3.Combinatorics.Polycubes.OddClassBoundaryFill.odd_rectangle_cutoffs",
+      "kind": "theorem",
+      "statement_id": "sha256:3e3079180044b127eea073191f0ef6ad19037ba85b14c68bded6a282a870ed5f",
+      "line": 790,
+      "signature": "theorem odd_rectangle_cutoffs {d k : ℕ} (L R : Fin d → ℕ) (D h : ℕ) (e : Fin k ≃ Axis L R) (A B : Finset (Fin k)) (hAB : ¬ A ⊆ B) (hcard : (A \\ B).card ≤ (B \\ A).card) (hF : ∀ S, 2 * (D : ℤ) - baseCapacity L R ≤ 2 * (∑ i ∈ S, marginGap L R (e i)) - ∑ i, marginGap L R (e i) ↔ A ⊆ S ∨ B ⊆ S) : let r : ℤ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

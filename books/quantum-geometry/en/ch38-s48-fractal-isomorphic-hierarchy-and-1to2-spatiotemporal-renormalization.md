@@ -407,6 +407,35 @@ Put $a=x_0+x_1$. The first score gives $x_3+x_4+x_5+x_6+x_7=a+5$. The third requ
 
 The probe $y=(0,2,2,2,2,2,2,4,10,10)$ scores at least twelve on every feasible sign. The single-split probe $(0,0,0,0,0,0,4,6,10,10)$ scores at least ten. Both lower bounds follow by grouping the four gap-ten signs and the two gap-forty-two signs. The other axes have total gap weight 66, so every feasible set takes a gap-forty-two axis. With both heavy axes selected, the other positive axes must supply at least fourteen units of gap weight. In the first probe, selecting at most two units of probe coordinate from the other axes gives at most thirteen units of gap weight. With just one heavy axis selected, at most ten units of the other gap weights may be omitted, costing at most two of the other axes’ sixteen units of probe coordinate. In the second probe, a set with one heavy sign must take both gap-eleven signs, and both heavy signs alone supply enough score even with the other signs negative. Applying the exact timing inequality gives first tick 1144 at width eleven. Using only the restricted optimum would yield 1143.
 
+At a single gap-class boundary, axes with gaps below the cutoff take the lower aligned coordinate, and the others take the radius. At odd radii the lowest nonnegative level is one. When the feasible positive sets have exactly two inclusion-minimal members, the loss from this restriction can be computed exactly. Removing any axis from an inclusion-minimal feasible set makes it infeasible.[^cooperative-fill-minimal-winning]
+
+::: {.theorem #thm-ch38-cooperative-fill-odd-boundary lean="D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs" title="The odd-radius boundary criterion for two minimal feasible sets"}
+In the wall-free rectangular whole-block source model, suppose a positive set is feasible exactly when it contains $A$ or $B$, where $A$ and $B$ are incomparable by inclusion. Label them so that $|A\setminus B|\le |B\setminus A|$, and write $c=|A\cap B|$, $q=|B\setminus A|$ and $z=k-|A\cup B|$. This threshold family is reachable, $D>k$, and $|A\setminus B|=1$.
+
+At every positive odd radius $r$, the full-grid optimum $P(r)$ and the single-boundary optimum $V(r)$ are
+
+$$
+\begin{aligned}
+P(r)&=cr-z-\max\{q-r,(q-1)\bmod 2\},\\
+V(r)&=cr-z-\min\{q-1,|q-r|\}.
+\end{aligned}
+$$
+
+A single-boundary probe takes aligned coordinate $r$ on the axes whose gaps meet or exceed an integer cutoff, and one elsewhere, so equal gaps stay on the same side. Actual probes attain both optima, and $V(r)=P(r)$ exactly when $q\le 2$ or $r\le q+((q-1)\bmod 2)$.
+:::
+
+::: {.proof}
+If both exclusive parts had at least two axes, swapping one exclusive axis from each set would make both sets infeasible. This would require each swapped axis to have a strictly larger gap than the other, so the smaller part is a singleton. On a nonnegative aligned probe, the worst score is the common coordinate sum minus the sum outside both sets and minus the absolute difference of the two exclusive sums. The ranges and parity of those sums give the least full-grid penalty. An attaining probe sets the common axes to $r$, the exclusive singleton to the largest odd level at most both $r$ and $q$, and the other axes to one. A cutoff can set the common axes to $r$ and leave all others at one. When $q\ge 2$, the singleton has a strictly larger gap than each axis in the other exclusive part, so another cutoff raises it to $r$ as well. The remaining cutoffs cannot lower the penalty.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, take left and right margins $(1,1,1,1,1)$ and $(2,2,2,4,5)$ with $D=12$. The gaps are $(1,1,1,3,4)$ and the demand is $7$. A feasible set needs the gap-four axis, together with either the gap-three axis or all three gap-one axes. Thus $c=1,q=3,z=0$. Substitution gives both scores equal to three at radius three. At every odd radius from five onward, $P(r)=r$ and $V(r)=r-2$. At every odd radius from three onward, the probe $(1,1,1,3,r)$ attains the full-grid optimum.
+
+The two minimal sets give aligned sign vectors whose midpoint is one on the last axis and zero elsewhere. Since every feasible set contains that axis, the direction hull has minimum $L^1$ norm one. The suffix containing just that axis also has worst signed sum one. The example therefore has an optimal single boundary at every even radius, while the best single boundary loses two points at every odd radius of at least five.
+
+[^cooperative-fill-minimal-winning]: Josep Freixas, Xavier Molinero, Martin Olsen and Maria Serna, “The Complexity of Testing Properties of Simple Games,” §2, inclusion-minimal winning coalitions. [arXiv:0803.0404](https://arxiv.org/abs/0803.0404)
+
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
