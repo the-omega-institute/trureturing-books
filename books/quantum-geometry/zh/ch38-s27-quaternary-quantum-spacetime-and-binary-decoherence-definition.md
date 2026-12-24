@@ -48,6 +48,23 @@
 拖动琥珀圆环，沿莫顿曲线扫描 $4^3 = 64$ 格（§38.27.1 `NUM` / `MODEL`）。满足无分支判据 `((w ^ (w >> 1)) & 21) == 0` 的 8 个紫色角是二进制对角格，其余 56 个青色格是副对角相干桥。可用图下的“全屏打开”切换到折叠视图。
 :::
 
+为什么偏偏用受控非门来重标？如果各轴分开重标，别无选择。一个对合把 $\{0,3\}$ 搬到 $\{0,1\}$，也就把 $\{0,1\}$ 搬回 $\{0,3\}$；$0$ 是两者唯一的公共元素，只能不动，于是 $3$ 与 $1$ 对调，剩下的 $2$ 也不动，连线性都不必假设。如果允许各轴混在一起，能把对角格搬到 $G=0$ 这一行（即每轴数位都取 $0$ 或 $1$）的线性对合就多了起来（[§38.24.1](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md#sec-ch38-24-1)）。这时再要求它对各轴一视同仁，会不会又只剩受控非门？
+
+::: {.remark #rem-ch38-axis-symmetry-cnot title="轴的对称何时只留下受控非门（手工推导）"}
+设有 $n\ge1$ 根轴，标号写成 $(g,p)$，其中 $g,p\in\mathbb{F}_2^n$。这里的**重标**指 $(g,p)$ 的 $\mathbb{F}_2$-线性映射 $L$，它满足 $L^2=1$，并把对角格 $\{(g,g)\}$ 恰好搬到 $\{(0,p)\}$。受控非门 $(g,p)\mapsto(g\oplus p,\,p)$ 是其中一个。给定轴的一个置换群 $\Gamma$，让每个置换同时作用于 $g$ 与 $p$，只考虑与 $\Gamma$ 的每个元素都可交换的重标。
+
+1. **任意两轴同等看待**：设 $\Gamma$ 能把任意两根不同的轴（计次序）变到任意两根不同的轴，例如 $\Gamma$ 由全部置换组成。$n$ 为奇数时只剩受控非门。$n$ 为偶数时恰剩两个，另一个先作受控非门，再把所得的两个 $n$ 位字中含奇数个 $1$ 的逐位取反。
+2. **任意的群**：$\Gamma$ 把有序轴对 $(x,y)$（含 $x=y$）分成若干轨道。对每条轨道 $O$，记 $N_O$ 为在 $(x,y)\in O$ 处取 $1$、其余取 $0$ 的 $n\times n$ 矩阵。只剩受控非门，当且仅当在 $\mathbb{F}_2$ 上每个 $N_O$ 都满足 $N_O^2=N_O$，并且这些矩阵两两可交换。这时 $n$ 必为奇数，$\Gamma$ 也必能把任一根轴变到任一根轴。
+:::
+
+证明只需看对角格。由 $L^2=1$，$L$ 被 $(g,g)\mapsto(0,Bg)$ 完全确定，$B$ 可取任意可逆矩阵，受控非门对应 $B=I$；$L$ 与 $\Gamma$ 可交换，等价于 $B$ 与 $\Gamma$ 可交换。与第 1 款中的 $\Gamma$ 可交换的矩阵只有 $aI+bJ$，其中 $J$ 的元素全为 $1$，$J^2=nJ$。$n$ 为偶数时 $(I+J)^2=I$，多出一个可逆矩阵；$n$ 为奇数时 $I+J$ 把全 $1$ 向量变成零，不可逆。
+
+对任意的 $\Gamma$，与它可交换的矩阵正是若干个 $N_O$ 之和，它们组成一个有限环。第 2 款的判据来自一个已知事实：有限环中可逆元只有 $1$，当且仅当每个元素都等于自己的平方（`文献结果，未在本书形式化`；R. Coleman, 2013, *Some properties of finite rings*，命题 1.1 与定理 4.3，[arXiv:1302.3192](https://arxiv.org/abs/1302.3192)）。在 $\mathbb{F}_2$ 上，可交换的 $A,B$ 满足 $(A+B)^2=A^2+B^2$，所以只需检查各个 $N_O$。$J$ 也在这个环里，$J^2=nJ$ 便迫使 $n$ 为奇数。假如轴分成不止一条轨道，任取两条 $X\ne Y$，只在 $X\times Y$ 处取 $1$ 的矩阵也在环里，平方却是零。
+
+三根轴可以手算。六个置换给出两条轨道，矩阵是 $I$ 与 $K=J-I$；$K^2=K+2I$ 在 $\mathbb{F}_2$ 上等于 $K$，所以只剩受控非门。若只要求与三轴的循环移位可交换，轨道矩阵就成了 $I,C,C^2$，$C$ 是移位矩阵，而 $C^2\ne C$，于是剩下三个重标，$B$ 分别取 $I,C,C^2$：标号为 $3$ 的对角格分别搬到 $1$、$4$、$16$。七根轴时不必动用全部 $5040$ 个置换，把轴编号为 $0,\dots,6$，形如 $x\mapsto2^jx+m\pmod{7}$ 的 $21$ 个就够了。
+
+无论选哪个重标，挑出的对角格都一样：$L(g,p)$ 的第一分量是 $B^{-1}(g\oplus p)$，它为零当且仅当 $g=p$。对它们来说，选法只影响名字，而受控非门让 $(p,p)$ 保留名字 $p$。第 1 款不能省去线性：$n\ge2$ 时，另有与全部置换可交换的非线性对合，同样把对角格搬到 $G=0$ 这一行。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch38-structure-theorems/axis-symmetry-forces-cnot.md)
+
 ---
 
 ## 38.27.2 十四项通用冻结锚点与“二进制是四进制中的定义”：三重等价去相干切刀与除 2 商余律 {#sec-ch38-27-2}
@@ -108,7 +125,7 @@
    N_{\mathrm{radix}}(m) = 4^{3-m}\cdot 2^m \in \{\mathbf{64}, \mathbf{32}, \mathbf{16}, \mathbf{8}\}, \qquad \operatorname{Tr}\bigl(\boldsymbol{\rho}_{(m)}^2\bigr) = 2^{-m} \in \Bigl\{1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}\Bigr\}, \qquad S_\Omega(m) = 1 - 2^{-m} \in \Bigl\{0, \frac{1}{2}, \frac{3}{4}, \frac{7}{8}\Bigr\}, \tag{38.27.3}
    $$
 
-   其中三步增量熵产 $\Delta S_1 + \Delta S_2 + \Delta S_3 = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \mathbf{\frac{7}{8}}$ 逐轴累加满 `56 / 64` 副对角相干质量（且当空间轴施加 `3` 周期循环置换 $\sigma^3 = \mathrm{id}$ 时，满足 [`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 前提的诱导矩阵元置换 $\pi(G, P) = (\sigma G, \sigma P)$ 恰固定 `2` 个各向同性二进制极点 $\{0, 7\}$ 的平方 $2^2 = \mathbf{4}$ 枚四进制格 $\{\mathtt{000}_4, \mathtt{111}_4 = 21, \mathtt{222}_4 = 42, \mathtt{333}_4 = 63\}$）。
+   其中三步增量熵产 $\Delta S_1 + \Delta S_2 + \Delta S_3 = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \mathbf{\frac{7}{8}}$ 逐轴累加满 `56 / 64` 副对角相干质量。
 
    这条几何级数是一条一般规律的特例（`手工推导`）。设 $\boldsymbol{\rho}$ 是有限个有限维寄存器上的任意密度矩阵，总维数为 $D$；对轴集 $A$ 作计算基捏合 $\Phi_A$，$N_A$ 为这些轴的维数之积，$\Pi_a$ 为 $A$ 上读数 $a$ 的投影，$\boldsymbol{\rho}_a = \Pi_a\boldsymbol{\rho}\Pi_a$，$p_A(a) = \operatorname{Tr}\boldsymbol{\rho}_a$。则
 
@@ -117,6 +134,14 @@
    $$
 
    等式来自各块两两正交；每块是至多 $D/N_A$ 个非负特征值，和为 $p_A(a)$，两个不等式就是这些特征值平方和的柯西—施瓦茨下界与平凡上界，故右端取等当且仅当每个 $\boldsymbol{\rho}_a$ 的秩至多为 $1$。纯态总满足这一条件，所以纯态捏合后的纯度恰为两次独立的计算基读出在 $A$ 上结果相同的概率，它不小于 $1/N_A$，等号当且仅当 $p_A$ 均匀：均匀态给出 $2^{-m}$，而 GHZ 态任一非空轴集的读数只有两种等概结果，故恒为 $\frac{1}{2}$。又当 $A \subseteq B$ 时，$\Phi_B(\boldsymbol{\rho})$ 是 $\Phi_A(\boldsymbol{\rho})$ 的希尔伯特—施密特正交投影，所以对任意态，多捏合一轴都不会使纯度上升。
+
+   三根轴一起转一步，表里哪些格不动？让 $\sigma$ 循环置换三根轴，$\sigma^3 = \mathrm{id}$，则诱导的矩阵元置换 $\pi(G, P) = (\sigma G, \sigma P)$ 满足 [`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) 的前提。$\sigma$ 在八个标签中只固定两个各向同性二进制极点 $\{0, 7\}$，所以 $\pi$ 恰固定 $2^2 = \mathbf{4}$ 格 $\{\mathtt{000}_4, \mathtt{111}_4 = 21, \mathtt{222}_4 = 42, \mathtt{333}_4 = 63\}$，它们也是 GHZ 态密度矩阵仅有的四个非零格。这条平方律非要 $\pi^3 = 1$ 不可吗？不必，换成任何奇数次幂都行（`手工推导`）。设有限个标签的置换 $\sigma$ 与有序格的置换 $\pi$ 兼容，即 $\pi(i,j)$ 总是 $(\sigma i,\sigma j)$ 或 $(\sigma j,\sigma i)$。在两个不同标签组成的对 $\{i,j\}$ 中，设有 $r$ 对标签都不动、$(i,j)$ 与 $(j,i)$ 两格却互换，又有 $t$ 对标签互换、这两格却都不动。逐格核对即得
+
+   $$
+   \lvert\operatorname{Fix}(\pi)\rvert \;=\; \lvert\operatorname{Fix}(\sigma)\rvert^2 - 2r + 2t .
+   $$
+
+   算进 $r$ 的对使 $\pi$ 互换 $(i,j)$ 与 $(j,i)$，算进 $t$ 的对使 $\pi$ 互换 $(i,i)$ 与 $(j,j)$。因此只要 $\pi$ 不把任何两格互换，特别是只要有一个奇数 $k$ 使 $\pi^k = 1$，就有 $r = t = 0$，平方律成立。偶数次幂不行：在上面的旋转之后再互换 $21$ 与 $42$ 两格，$\pi$ 仍与同一个 $\sigma$ 兼容，却成了六阶，$r = 1$，只剩 $0$ 与 $63$ 两格不动。一般地，标签不少于两个时，条件 $\pi^N = 1$ 能保证平方律，当且仅当 $N$ 为奇数；$N$ 为偶数时，让标签全不动、只互换一对格 $(i,j)$ 与 $(j,i)$ 就是反例。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch38-structure-theorems/fixed-cell-square-rule.md)
 
 ::: {.viz src="quaternary-quantum-binary-decoherence-sandbox" preset="now42-antipode21-poles" height="500"}
 双极 `Now = 42 (222₄)` 与对径 `21 (111₄)` 满足 $42 \oplus 21 = 63$，也是 GHZ 态仅有的两座非零相干桥（§38.27.3 `NUM` / `MODEL`）。拖动琥珀圆环增大去相干强度 $\lambda$，两桥缩为原来的 $1-\lambda$ 倍，$\lambda = 1/2$ 时纯度为 $5/8$。用图下的“全屏打开”可比较逐轴捏合的两种结果。GHZ 态的两桥在第一轴捏合完成时就归零，纯度依次为 $1\to 1/2\to 1/2\to 1/2$。均匀相干态 $J_8/8$ 的非零格依次为 $64\to 32\to 16\to 8$，纯度为 $1\to 1/2\to 1/4\to 1/8$。

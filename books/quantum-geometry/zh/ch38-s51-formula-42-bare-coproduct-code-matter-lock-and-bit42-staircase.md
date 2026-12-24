@@ -132,9 +132,28 @@ $$
 这样的配对能保留多少输入端对称，也有确切的答案（`手工推导`）。令 $V = \mathbb{F}_2^n$（$n \ge 1$），门是函数 $g : V \to \mathbb{F}_2$，盒状态是 $\mathbb{F}_2^{2^n - 1}$ 的元素；子群 $T \le V$ 按 $(t\cdot g)(x) = g(x + t)$ 作用于门，即对一组输入端取反。问是否有从全体（盒状态，$\tau$）到全体门的双射 $e$，使每个 $t \in T$ 在微胞一侧只置换盒状态而不动 $\tau$，并且在 $\tau = 0$ 与 $\tau = 1$ 两层上是同一个置换，这个置换可以任意。
 
 - **只要求 $e$ 是集合双射时，这样的 $e$ 存在当且仅当 $T \ne V$。** 两层是同构的 $T$-集，故 $e$ 存在时，对每个 $S \le T$，以 $S$ 为稳定子的门轨道数 $N_S$ 是偶数；反之，若 $N_S$ 全为偶数，每类轨道各取一半作一层即可。$T = V$ 时取指数为 $2$ 的子群 $W$：在 $W$ 下不变的门有 $4$ 个，去掉两个常值门，余下两个恰成一条轨道，故 $N_W = 1$，不存在。$T \ne V$ 时，记 $[T:S] = 2^j$、$m = [V:T] \ge 2$，由子群格上的默比乌斯反演，稳定子恰为 $S$ 的门有 $\sum_{i=0}^{j}(-1)^i\,2^{i(i-1)/2}\binom{j}{i}_2\,2^{m2^{j-i}}$ 个；由 $i(i-1)/2 \ge i - 1$ 与 $m2^{j-i} \ge j - i + 2$，每项都被 $2^{j+1}$ 整除，故 $N_S$ 为偶数。
-- **若还要求 $e$ 在 $\mathbb{F}_2$ 上仿射（保持逐位运算的双射都如此），则只有 $T = 0$。** 此时 $w = e(b,1) + e(b,0)$ 与 $b$ 无关，$T$ 在门上的作用是线性的，故 $t\cdot w = e(t\cdot b,1) + e(t\cdot b,0) = w$；$\tau$ 作为门的函数是某个 $T$-不变的线性函数 $\lambda(g) = \sum_{x \in A} g(x)$ 加常数，且 $\lambda(w) = 1$。于是 $A$ 与 $w$ 的支集都是 $T$ 的陪集之并，$\lambda(w)$ 等于它们交集元素个数的奇偶；$T \ne 0$ 时这个数被 $\lvert T\rvert$ 整除，为偶数，矛盾。
+- **若还要求 $e$ 在 $\mathbb{F}_2$ 上仿射（保持逐位运算的双射都如此），则只有 $T = 0$。** 把 $T$ 换成真值表各行（即 $V$ 的元素）的任意一个置换群 $G$，也有判据：满足同样要求的仿射 $e$ 存在，当且仅当 $G$ 在 $V$ 上有一条元素个数为奇数的轨道。$T \ne 0$ 的每条轨道都有 $\lvert T\rvert$ 个元素，是偶数。必要性：$w = e(b,1) + e(b,0)$ 与 $b$ 无关，$G$ 在门上的作用是线性的，且在两层上是同一个置换，故 $w$ 在 $G$ 下不变；$\tau$ 作为门的函数是某个 $G$-不变的线性函数 $\lambda(g) = \sum_{x \in A} g(x)$ 加常数，且 $\lambda(w) = 1$。于是 $A$ 与 $w$ 的支集都是轨道之并，它们的交集有奇数个元素，其中必有一条奇轨道。充分性：取奇轨道 $O$ 与 $\lambda(g) = \sum_{x \in O} g(x)$，$g \mapsto (g + \lambda(g),\, \lambda(g))$ 把门一一对应到 $\ker\lambda \times \mathbb{F}_2$。用任一线性同构把 $\ker\lambda$ 认作盒状态的空间，这个对应的逆就是所求的 $e$。
 
 对两个输入（$n = 2$）说：两个输入端的取反不能同时译成 $8$ 个盒状态上与 $\tau$ 无关的置换；只译其中一个可以，但所用的双射必定不保持异或，相差一个常数也不行，式（38.51.5）因而做不到。若允许盒状态的置换随 $\tau$ 而变，则对每个 $n \ge 1$，都有保持异或的双射把全部输入端的取反同时译出，而且只要这样的 $e$ 仿射，$\tau$ 就必定是真值表各位之和 $\sum_{x\in V} g(x)$ 或它的取反：$\tau$ 作为门的函数仍是某个 $\sum_{x\in A} g(x)$ 加常数，$A$ 非空且须在全部平移下不变，只能是 $V$；反过来，把 $\sum_{x\in V} g(x)$ 补成一组线性坐标便得到这样的 $e$。两个输入时，这样的仿射 $e$ 因而总以 $\tau$ 把八种仿射门与其余八种门分开，两层的轨道大小为 $1,1,2,2,2$ 与 $4,4$；若只要求 $e$ 是集合双射，则大小合计为 $8$ 的任意几条轨道都可作 $\tau = 0$ 一层，共 $14$ 种取法。
+
+**把输出取反也译过来，$16!$ 个双射里还剩几个？** 上面没有管输出端。一个自然的要求是：门 $g$ 与它的输出取反 $1 + g$ 占同一个盒状态，只差 $\tau$。式（38.51.5）不是这样：NAND 在 $((1,1,1), 0)$，它的取反 AND 却在 $((0,0,0), 1)$。加上这条要求，输入取反便一种也留不下。例如只对第一个输入取反，XOR 变成 XNOR，而 XNOR 正是 XOR 的输出取反，$\tau$ 既不该变，又必须变。那么还能留下哪些对称？它们够不够挑出一个双射？
+
+::: {.remark #rem-ch38-gate-pairing-one-per-row title="输出取反只翻动 τ 时留得下的对称，以及每行唯一的双射（手工推导）"}
+**手工推导。** 仍设 $V = \mathbb{F}_2^n$（$n \ge 1$）。行的置换 $\rho$ 按 $(\rho g)(x) = g(\rho^{-1}x)$ 作用于门。对行的一个置换群 $G$，考虑 $G$ 所作用的集合 $Y$ 与从 $Y \times \mathbb{F}_2$ 到全体门的双射 $e$，要求 $\rho\,e(y, \tau) = e(\rho y, \tau)$（$\rho \in G$），并且 $1 + e(y, \tau) = e(y, \tau + 1)$。
+
+1. **哪些群留得下。** 这样的 $Y$ 与 $e$ 存在，当且仅当 $G$ 的每个元素在 $V$ 上都有一个长度为奇数的循环，不动的行算作长为 $1$ 的循环。可以取到 $e$，使 $\tau$ 作为门的函数保持 NAND，当且仅当 $G$ 固定某一行；这样的 $\tau$ 恰是 $g \mapsto g(a)$，其中 $a$ 是 $G$ 固定的行。留得下的群中元素最多的，恰是各行的稳定子，各有 $(2^n - 1)!$ 个元素。
+2. **选定一行，双射唯一。** 设 $n \ge 2$，$a \in V$，$G$ 由固定 $a$ 的全部仿射变换 $x \mapsto a + M(x + a)$（$M \in GL_n(\mathbb{F}_2)$）组成，$Y$ 是 $V \setminus \{0\}$ 上全体取值 $0, 1$ 的函数，$G$ 按 $y(z) \mapsto y(M^{-1}z)$ 作用。这时保持逐位异或的 $e$ 恰有两个，其中 $\tau$ 保持 NAND 的恰有一个，它的逆是
+
+   $$
+   e_a^{-1}(g) \;=\; \bigl((g(a + z) + g(a))_{z \ne 0},\; g(a)\bigr).
+   $$
+:::
+
+取 $n = 2$、$a = (1,1)$。固定这一行的仿射变换就是其余三行的全部六个置换，$e_a^{-1}(g) = \bigl((f_{00} + f_{11},\, f_{01} + f_{11},\, f_{10} + f_{11}),\, f_{11}\bigr)$。与式（38.51.5）相比，$\tau = 0$ 的八个门原位不动；$\tau = 1$ 时，编号为 $b$ 的盒状态不再配第 $8 + b$ 号门，改配第 $15 - b$ 号门。于是 AND 回到 NAND 的盒 $(1,1,1)$，XNOR 回到 XOR 的盒 $(0,1,1)$，八个盒状态正是八对“门与它的取反”。
+
+第 1 款的障碍只有一种：若 $\rho$ 的循环长全是偶数，沿每个循环交替写 $0, 1$，就得到满足 $\rho g = 1 + g$ 的门，两条要求相撞。若没有这样的门，门的 $G$-轨道便两两配成互为取反的对，每对任选一条放在 $\tau = 0$。在第 2 款里，对称性只许盒状态的第 $z$ 位用到 $g(a)$、$g(a + z)$ 与其余各行之和；同盒的又只能是 $g$ 与 $1 + g$，于是只剩 $g(a + z) + g(a)$。
+
+所以两个输入时，选定一行 $a$，把三个盒比特按 $z \ne 0$ 的固定次序认作其余三行 $a + z$，要求就在 $16!$ 个双射中恰好留下一个。四行给出四个双射，任意两个恰差一种输入取反（只取反第一个、只取反第二个或两个都取反）。盒比特的这种认法也是预先选定的，不是由三维空间推出的；若不固定，每一行就有六个双射。再添对称也免不了先选行：$4$ 行的 $30$ 个置换群中恰有 $15$ 个留得下，它们都固定某一行。式（38.51.5）走的是另一条路。它让四位都保持 NAND，而 $g \mathbin{\mathrm{NAND}} g = 1 + g$，输出取反就只能同时翻动四位，两种要求不可兼得。与第 1 款存在性部分相近的判据来自没有平局的表决规则，只涉及对称群在表决者上传递的情形，归于 J. R. Isbell，见 P. Cameron, D. Ellis & W. Raynaud（2019, *European J. Combin.* **81**, 242–255, *Smallest cyclically covering subspaces of $\mathbb{F}_q^n$, and lower bounds in Isbell's conjecture*, [doi:10.1016/j.ejc.2019.06.004](https://doi.org/10.1016/j.ejc.2019.06.004)，`文献结果`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch38-structure-theorems/truth-table-pairing-symmetries.md)
 
 3. **跨初等恒等式 $2^3 + 1 = 3^2$ 的 `42 = 18 + 24` 重组与对径半值 `21 = 9 + 12` 桥（`手工推导` / `NUM`）**：
    将式（38.51.1）首尾两项与中间两项成对组合，并代入初等恒等式 $2^3 + 1 = 3^2$（`NUM`；其中 Catalan 1844—Mihăilescu 2004 连续完全幂差唯一性定理仅作不参与有限算术推导的经典文献背景），立刻把 `42 = 101010₂` 与其按位取反对径伴侣 `21 = 010101₂ = 63 - 42` 连通：
@@ -226,18 +245,18 @@ $$
 ::: {.problem #prob-ch38-formula42-natural-isomorphism-and-isa title="16 = 16 上的等变保代数规范同构筛选、0x000003FFFFFFFFFF 零开销硬件余积标签译码与高阶幂塔 (2, ·³) 范式唯一性（OPEN）"}
 将 $\mathfrak{D}_{42}$ 从有限类型双射与前置位掩码推进至规范代数唯一性定理及 `OQR-64` 硅片综合时，三项数学与工程问题严格保持开放（`OPEN`）：
 
-1. **$\mathcal{T}_3(\mathbb{B})\times\mathbb{B}$ 与 $(\mathbb{B}\times\mathbb{B})\to\mathbb{B}$ 之间的规范等变代数同构对比集合基数双射**：在三维空间／穿喉克莱因微胞与 16 个二元布尔算子之间的 $16!$ 种集合双射中，寻找自然的群等变或布尔克隆（clone）公理以唯一选出保代数结构的规范同构仍待解决；
+1. **$\mathcal{T}_3(\mathbb{B})\times\mathbb{B}$ 与 $(\mathbb{B}\times\mathbb{B})\to\mathbb{B}$ 之间的规范等变代数同构对比集合基数双射**：选定真值表的一行 $a$，并按 $z \ne 0$ 的固定次序把三个盒比特认作其余三行 $a + z$，则已知四条要求在 $16!$ 种集合双射中恰好选出一个（[@rem-ch38-gate-pairing-one-per-row]）：输出取反只翻动 $\tau$；保持逐位异或；固定该行的六个行置换怎样排列其余三行，就怎样排列三个盒比特，且不动 $\tau$；$\tau$ 保持 NAND。四行共给出四个。仍待解决的是，三维空间／穿喉克莱因微胞自身的结构，或布尔克隆（clone）的自然公理，能否推出这四条要求与盒比特的认法，并决定取哪一行；
 2. **`OQR-64` 硅片中跨 `0x000003FFFFFFFFFF` 的零开销硬件余积标签译码**：设计在单级 `6-LUT` 门延迟预算内同时分发 `[0..15]`、`[16..31]`、`[32..39]`、`[40..41]` 四段非均匀位切片与虫洞位 `(1 << 42)` 的组合前置优先译码器，尚待硬件 RTL 时序收敛验证；
 3. **高阶超幂（tetration）与多字遗传 `(2, ·³)` 展开的合流范式唯一性**：当允许同时使用 $2^{2^2}$ 与 $2^3\times 2$ 的分化 `(2, ·³)` 展开推广至 `2730 = 0xAAA` 及十层虫洞脊 `0x0AAAAAAAAAAAAAAA` 等多级跨尺度常数时，其合流重写规则与范式唯一性定理仍属开放理论前沿。
 :::
 
 ::: {.remark #rem-ch38-formula42-epistemic-boundary title="遗传基-b 表示、十六种二元布尔真值函数与谢弗 NAND 完备性、迭代幂塔记号及连续完全幂文献归属与四层认识论封账"}
-本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A207](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-216`］；外部数理逻辑、开关代数、幂塔记号与数论文献归属第 3 款，等变保代数同构筛选、硅片余积标签译码与多字 `(2, ·³)` 范式唯一性保持第 4 款及 [@prob-ch38-formula42-natural-isomorphism-and-isa] 的 `OPEN` 状态）：
+本节严格履行全书四层认识论边界契约（对应原始命题总账 **[A207](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-216`］；外部数理逻辑、开关代数、幂塔记号与数论文献归属第 3 款，规范双射的选取要求、盒比特的认法与所选行的来由、硅片余积标签译码与多字 `(2, ·³)` 范式唯一性保持第 4 款及 [@prob-ch38-formula42-natural-isomorphism-and-isa] 的 `OPEN` 状态）：
 
 1. **机器验证结构基线参照（本版锁文件解析出的提交）**：并列引作全书结构基线参照的 [@thm-ch38-formula42-axiom-free-anchors] 之 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方声明公理列表全为 `[]`）与 [@thm-ch38-formula42-general-anchors] 之 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的数学定理； 地址、门与位前缀的形式化结论见 [@thm-ch38-formula42-address-round-trips]、[@thm-ch38-formula42-gate-round-trips] 与 [@thm-ch38-formula42-prefix-staircase]。
 2. **零浮点精确求值、余积双射、全局 $d = 3$ 唯一性与前置阶梯掩码（`LEAN ✓` / `NUM`）**：右结合求值 $2^3\times 2 + 2^{(2^2)} + 2^3 + 2 = 16 + 16 + 8 + 2 = 42$、`42 / 42` 互逆双射 $(\mathsf{encodeOntology}_{42}, \mathsf{decodeOntology}_{42})$、全体 $d \in \mathbb{N}$ 上 $2^d \times 2 = 2^{2^2}$ 的唯一解 $d = 3$、`16 / 16` 双射 $(\mathsf{kleinCellToLogicGate}, \mathsf{logicGateToKleinCell})$、借初等恒等式 $2^3 + 1 = 3^2$ 导出的 $42 = 18 + 24$ 与 $21 = 9 + 12$、以及 `ChairTile64` 四块不交前置层板并集 `0x000003FFFFFFFFFF` 满足 `0x000003FFFFFFFFFF + 1 = (1 << 42)` 与补集三分 `42 + (1 + 7 + 14) = 64`（[@ex-ch38-formula42-ten-channel-audit]）均由精确有限算术直接核实，其中双射、$d=3$ 的唯一性与掩码几何见 [`address_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips)、[`gate_round_trips`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.gate_round_trips) 与 [`prefix_staircase`](lean:D5/S3/Combinatorics/Polycubes/Formula42Address.prefix_staircase)；
 3. **外部遗传基-2、布尔功能完备性、迭代幂塔记号与连续完全幂文献归属（文献结果，未在本书形式化）**：纯遗传基-$b$ 范式展开归属 R. L. Goodstein（"On the restricted ordinal theorem", *J. Symbolic Logic* **9**(2), 33–41, 1944）；16 种双输入二元布尔真值算子中单一竖线联结词的功能完备性归属 H. M. Sheffer（"A set of five independent postulates for Boolean algebras, with application to logical constants", *Trans. Amer. Math. Soc.* **14**(4), 481–488, 1913，或非／谢弗竖线完备性；单一与非 `NAND` 公理化归约见 J. Nicod, *Proc. Cambridge Philos. Soc.* **19**, 32–41, 1917），16 种二元布尔算子的继电开关电路综合归属 C. E. Shannon（"A symbolic analysis of relay and switching circuits", *Trans. AIEE* **57**(12), 713–723, 1938），二值真值函数克隆格完整分类归属 E. L. Post（*The Two-Valued Iterative Systems of Mathematical Logic*, Princeton Univ. Press, 1941）；迭代幂右结合 $a^{b^c} = a^{(b^c)}$ 属标准数学约定，显式上箭号超幂塔记号 $a \uparrow (b \uparrow c)$ 由 D. E. Knuth（"Mathematics and computer science: Coping with finiteness", *Science* **194**(4271), 1235–1242, 1976）系统化；仅作不参与初等有限恒等式 $2^3 + 1 = 3^2$ 求值的经典唯一性背景，连续完全幂差唯一性 $x^a - y^b = 1$（$3^2 - 2^3 = 1$）归属 E. C. Catalan（*J. Reine Angew. Math.* **27**, 192, 1844）与 P. Mihăilescu（*J. Reine Angew. Math.* **572**, 167–195, 2004），手性三维非周期单砖 `Chair44` 归属 Tsiokos（2026，`arXiv:2609.19214v1`）；
-4. **裸 `(2, ·³)` 同像 `代码 == 物质` 综合诠释、前置阶梯读法与开放前沿（`MODEL` / `OPEN`）**：四元组模型 $\mathfrak{D}_{42}$（[@def-ch38-formula42-bare-coproduct-model]）、在 $d = 3$ 处将 $2^3 \times 2 = 2^{2^2}$ 诠释为 `Code == Matter` 同像容量锁合、以及将 `0x000003FFFFFFFFFF` 上的位置 `+ 1` 进位诠释为踏上 `(1 << 42)` 的结构前置阶梯均属 **`MODEL`**；在 $16!$ 双射中筛选规范等变代数同构、单周期硅片余积标签译码与多字 `(2, ·³)` 范式唯一性严格保持红色 **`OPEN`**（[@prob-ch38-formula42-natural-isomorphism-and-isa]）。
+4. **裸 `(2, ·³)` 同像 `代码 == 物质` 综合诠释、前置阶梯读法与开放前沿（`MODEL` / `OPEN`）**：四元组模型 $\mathfrak{D}_{42}$（[@def-ch38-formula42-bare-coproduct-model]）、在 $d = 3$ 处将 $2^3 \times 2 = 2^{2^2}$ 诠释为 `Code == Matter` 同像容量锁合、以及将 `0x000003FFFFFFFFFF` 上的位置 `+ 1` 进位诠释为踏上 `(1 << 42)` 的结构前置阶梯均属 **`MODEL`**；从微胞自身的结构推出规范双射的选取要求、盒比特的认法与所选的行、单周期硅片余积标签译码与多字 `(2, ·³)` 范式唯一性严格保持红色 **`OPEN`**（[@prob-ch38-formula42-natural-isomorphism-and-isa]）。
 :::
 
 ---

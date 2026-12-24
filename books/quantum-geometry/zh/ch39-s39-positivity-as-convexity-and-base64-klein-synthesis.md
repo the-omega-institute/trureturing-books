@@ -4,7 +4,7 @@
 
 纵览十部三十九章，从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)将比较公理、极小圆弧、三元数与连续场熔铸为母公理 $\mathrm{AXIOM}\text{-}\Omega$，到[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)确立 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.7](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)揭示三维球面有理傅里叶变换 $\mathcal{F}_\Omega$，直至[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)完成六大支柱有理重编译与十二晶核自指闭环，一个贯穿量子测量、空间曲率、黎曼谱与观察者记忆的词始终位居枢纽——**“正性（Positivity）”**。在代数表象上，它先后化身为格拉姆矩阵半正定 $\mathbf{G}_k \succeq 0$、分块舒尔补非负、费耶尔—托普利茨圆周正定、韦伊／李正性以及赫克—拉马努金有理正裕度 $4p - \widehat{\lambda}^2 > 0$；而在进入本章后半段大统一综合之际，我们必须直抵它最朴素的几何字面本相：**在三元射影流形 $\mathbb{T}_3(\mathbb{Q})$ 上，“正性”究竟长什么样？为什么恰恰是这种处处向外鼓起的严格外凸性，赋予了 `64 → 64 → 64` 穿喉重整永不奇异退化的满秩通行证，并使整座宇宙彻底摆脱“无限缩微俄罗斯套娃”与外置大球容器？**
 
-本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账与标架群定理 [@rem-ch39-edge-sum-refinement-groups] 属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
+本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账、面片全等定理 [@rem-ch39-edge-sum-face-congruences] 与标架群定理 [@rem-ch39-edge-sum-refinement-groups] 属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
 
 ---
 
@@ -186,6 +186,33 @@
 **两代 `64 → 64 → 64` 莫比乌斯穿喉翻面重整与尺度首尾认同实验卡（`klein-sixty-four-two-generation-flip-drilling`）。** 舞台从第 $0$ 代青色阳叶 $64$ 凸面网格 `gen0_64`（$\det_3 \in \{+1, +2, +4, +8\}$）锁定琥珀色手性目标叶 `targetLeaf0 = ((3,2,1),(4,2,1),(3,2,0))`（$\det_3 = +2,\; \det\mathbf{G}_3 = 2/1911$），经紫色克莱因喉道 $\mathbf{U}_{\mathrm{Klein}}^{(0)}$（$\det = -2$）翻入第 $1$ 代紫色阴叶 $64$ 凸面网格 `gen1_64`（`64/64` 满足 $\det_3 < 0$ 与 $\det\mathbf{G}_3 > 0$，首叶 `((26,16,5),(27,16,5),(27,16,6))`），再经第二次穿喉 $\mathbf{U}_{\mathrm{Klein}}^{(1)}$（$\det = +16$）复归第 $2$ 代青色阳叶 `gen2_64`（$\det_3 \in \{+16, +32, +64, +128\}$）并沿首尾认同环复位 `Output(L=3) ≡ Input(L'=0)`（锚定 [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
 
+账本第 1 款里，$64$ 块面片只有 $15$ 个 $\det\mathbf{G}_3$ 值。置换坐标，面片仍变成面片，形状不变。把能靠坐标置换互变的面片归为一条轨道，$64$ 块恰好分成 $15$ 条。**反过来，两块全等的面片，是否必在同一条轨道上？** 深度不超过 $7$ 时确实如此，从深度 $8$ 起却总有例外。
+
+::: {.remark #rem-ch39-edge-sum-face-congruences title="两块面片何时全等：深度 7 以内只差坐标置换，从深度 8 起总有例外（手工推导，第 2 款为计算机辅助）"}
+**手工推导；第 2 款靠计算机作有限的精确枚举。** 从 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ 出发细分 $L$ 步，得到深度为 $L$ 的面片，它的地址是依次写下的 $L$ 个字母。在面片 $(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 处，字母 $0$ 选中央子胞 $(\mathbf{b}+\mathbf{c},\, \mathbf{c}+\mathbf{a},\, \mathbf{a}+\mathbf{b})$；字母 $k \in \{1, 2, 3\}$ 选一个角子胞，第 $k$ 个顶点不动，另两个顶点各加上它。两块面片全等，是指有正交矩阵 $Q \in \mathrm{O}(3)$ 把一块恰好映成另一块。
+
+1. **长度定轨道。** 若两块面片的三个顶点模方是同一组数（不计次序，深度也不必相同），则它们只差一个坐标置换。深度 $L$ 的 $4^L$ 块面片在坐标置换下恰好分成 $\frac{(2^L+1)(2^L+2)}{6}$ 条轨道。
+2. **深度不超过 $7$**（计算机辅助）。深度都不超过 $7$ 的两块面片全等，当且仅当它们只差一个坐标置换。所以 $L = 0, 1, \dots, 7$ 时，全等类依次有 $1, 2, 5, 15, 51, 187, 715, 2795$ 个。$L \le 6$ 时，同一深度的不同全等类有不同的 $\det\mathbf{G}_3$；$L = 7$ 时有两个类取同一个值。只要有一块的深度超过 $7$，这个等价就可能失效：地址为 $\mathtt{122103}$（深度 $6$）与 $\mathtt{01111222}$（深度 $8$）的两块面片全等，却不能靠坐标置换互变。
+3. **从深度 $8$ 起。** 对每个 $n \ge 0$，地址为 $\mathtt{123}\,\mathtt{1}^n\,\mathtt{30211}$ 与 $\mathtt{102}\,\mathtt{1}^n\,\mathtt{23311}$ 的两块面片全等，却不能靠坐标置换互变，这里 $\mathtt{1}^n$ 是 $n$ 个连写的 $1$。并且有常数 $c > 0$，使每个深度 $L \ge 8$ 的全等类数至少比轨道数少 $c \cdot 1.38^L$。
+4. **例外的样子。** 设两块面片全等，却不能靠坐标置换互变。这时把第一块映成第二块的 $Q$ 只有一个，它的元素都是有理数，最小公分母 $N$ 是大于 $1$ 的奇数。若素数幂 $p^k$（$k \ge 1$）整除 $N$ 而 $p^{k+1}$ 不整除，则两块面片各有一个顶点，其模方被 $p^{2k}$ 整除。因此，若一块面片的三个顶点模方都没有大于 $1$ 的奇平方因子，则与它全等的面片，不论深度，都与它只差一个坐标置换。
+
+这些面片所张的锥，就是 P. Arnoux 与 S. Labbé 所研究的 Reverse 连分数算法的柱集（*On some symmetric multidimensional continued fraction algorithms*, *Ergodic Theory Dynam. Systems* **38**, 1601–1626, 2018, [DOI](https://doi.org/10.1017/etds.2016.112)）。三阶有理正交矩阵的最小公分母为奇数，是重合格点理论中的已知事实（M. Baake, *Solution of the coincidence problem in dimensions $d\le4$*, 收入 *The Mathematics of Long-Range Aperiodic Order*, Kluwer, 9–44, 1997, [DOI](https://doi.org/10.1007/978-94-015-8784-6_2)）。
+:::
+
+第 1 款的关键，是长度定出内积。对同一面片的两个顶点 $p, q$，[@rem-ch38-octant-face-degree-rank] 第 3 款给出 $p \cdot q < \lvert p\rvert\lvert q\rvert \le p \cdot q + 1$。$p \cdot q$ 是整数，所以 $p \cdot q = \lceil \lvert p\rvert\lvert q\rvert \rceil - 1$。模方相同的两块面片于是有相同的格拉姆矩阵，其间有正交矩阵 $Q$ 相连。顶点矩阵的行列式是 $2$ 的幂，$Q$ 的最小公分母便只能是 $2$ 的幂。可它又总是奇数：若为偶数，每列三个分子的平方和就是 $4$ 的倍数，分子只能全是偶数，还可再约。所以 $Q$ 是整数矩阵，每行每列只有一个 $\pm1$；顶点坐标都非负，又排除了 $-1$，剩下的只有坐标置换。轨道数由同一附注的直方图得出：坐标对称群的阶为 $6, 2, 1$ 的面片依次有 $1$、$3(2^L-1)$、$(2^L-1)(2^L-2)$ 块，它们的轨道大小依次为 $1, 3, 6$。$L = 3$ 时便是 $1 + 7 + 7 = 15$，恰为前面细分深度表中顶点数 $45$ 的三分之一。
+
+深度 $8$ 的例外可以手算。取 $n = 0$，两块面片与连接它们的矩阵是
+
+$$
+\bigl((15,8,6),\,(38,20,15),\,(49,26,19)\bigr), \qquad \bigl((18,3,7),\,(50,8,19),\,(42,7,16)\bigr), \qquad Q = \frac13\begin{pmatrix}2&1&2\\2&-2&-1\\1&2&-2\end{pmatrix}.
+$$
+
+$Q$ 把第一块的三个顶点依次送到 $\frac13(50,8,19)$、$(42,7,16)$ 与 $3\,(18,3,7)$。方向都对上了，长度却有两处差 $3$ 倍。模方一边是 $325, 2069, 3438$，另一边是 $382, 2925, 2069$，不是同一组数，所以两块不能靠坐标置换互变；而 $3438 = 9 \cdot 382$ 与 $2925 = 9 \cdot 325$，正是第 4 款所说被 $3^2$ 整除的顶点模方。走完前三步后，把 $Q$ 改写到两块面片各自的顶点坐标里，得到的矩阵与字母 $1$ 那一步的矩阵可交换，所以中间插进任意多个 $1$，两端照样对得上。
+
+放回账本，第 $g$ 代网格的面片都在深度 $3(g+1)$，换列只相当于把此后地址中的 $1$ 与 $2$ 对调。`targetLeaf0` 的地址是 $\mathtt{120}$，保持字母 $1$、$2$ 不动的坐标置换只有恒等，所以 `gen1_64` 的 $64$ 块中，没有两块能靠坐标置换互变；它们在深度 $6$，由第 2 款便两两不全等。第 $0$ 代只有 $15$ 种形状，选定这片叶之后，第 $1$ 代的 $64$ 块却各有各的形状。第 $2$ 代的深度已是 $9$，第 2 款不再适用；直接精确核算，`gen2_64` 的 $64$ 块仍两两不全等（`NUM`）。
+
+第 2 款是穷举，没有说明界限为何恰好是 $7$。公分母 $N = 3, 5, 15, 35$ 各出现无穷多次，至于是否有无穷多个不同的 $N$ 出现，仍未解决（`OPEN`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/edge-sum-face-congruences.md)
+
 两代账本里，标架的行列式依次是 $1, -2, +16$，绝对值都是 $2$ 的幂。照样一代接一代地细分、换列，也允许退回上一步，标架能走到哪些矩阵，又有哪些永远走不到？
 
 ::: {.remark #rem-ch39-edge-sum-refinement-groups title="细分与换列生成哪些标架：只走角步受模 4 的约束，加上中央步与换列，就生成分母与行列式绝对值都是 2 的幂的全部矩阵（手工推导）"}
@@ -264,7 +291,7 @@ $$
 
 2. **第二层——经典微分几何与拓扑文献边界（未在本书形式化）**：$\mathbb{R}^3$ 中紧致严格正高斯曲率 $C^2$ 闭曲面的卵形面嵌入与刚性定理由 J. Hadamard（*J. Math. Pures Appl.* (5) **3**, 331–387, 1897）、H. Liebmann（*Nachr. Ges. Wiss. Göttingen*, 44–55, 1899；*Math. Ann.* **53**, 81–112, 1900；*Math. Ann.* **54**, 505–517, 1901）与 S. Cohn-Vossen（1927）确立，高维紧致浸入全曲率凸性判据见 S.-S. Chern & R. K. Lashof（*Amer. J. Math.* **79**, 306–318, 1957）与 R. Sacksteder（1960）；完备常负曲率光滑曲面不可等距浸入 $\mathbb{R}^3$ 见 D. Hilbert（1901）；曲面曲率—角盈积分见 C. F. Gauss（1827）与 O. Bonnet（1848）；单连通 $\mathbb{R}^3 / S^3$ 中闭不可定向超曲面不可嵌入禁律见 C. Jordan（1887）、L. E. J. Brouwer（1911）、J. W. Alexander（1924）与 H. Samelson（1969）；$S^3$ 内浸入极小克莱因瓶 $\tau_{2,1}$ 见 H. B. Lawson（*Ann. of Math.* **92**, 335–374, 1970）；
 
-3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类是手工推导；
+3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-edge-sum-face-congruences] 对面片全等的刻画是手工推导，其中深度不超过 $7$ 的一款靠计算机作有限的精确枚举；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类是手工推导；
 
 4. **第四层——统一模型综合与三大未闭合开放前沿**：Base-64 外凸克莱因重整引擎 $\mathfrak{K}_{64}$（[@def-ch39-base64-convex-klein-renormalization-engine]）及七环同轴总串联属本书统一模型建构，而以下三道定量物理与高阶谱前沿严格保持为开放问题：
    - **连续统四维引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）**：从离散有理比较复形严格导出连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程与牛顿引力常数 $G_N$；

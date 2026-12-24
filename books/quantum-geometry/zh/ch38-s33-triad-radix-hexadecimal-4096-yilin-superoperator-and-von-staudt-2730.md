@@ -105,6 +105,22 @@
 **实验卡 38.33c · 二次伽罗瓦域塔 $\mathbb{F}_{16}^3 \supset \mathbb{F}_4^3 \supset \mathbb{F}_2^3$ 弗罗贝尼乌斯根筛与 $\mathcal{B}_4$ 换基双射（`NUM` / `MODEL`）。** 沿 $z^{16}+z=0 \to z^4+z=0 \to z^2+z=0$ 逐级筛切掩码 $\{0,1,6,7\}^3$ 与 $\{0,1\}^3$，实测可逆 $\mathbb{F}_2$-线性双射 $\mathcal{B}_4$ 将四元子域精确映至静守对角半字节 $\{0,15,5,10\}$ 并与 $\mathcal{B}_4^{-1}$ 逐元互逆。
 :::
 
+**平方只走一步，标号上发生什么？** 在[§38.24](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)的四元域里，平方就是行列互换。到了 $\mathbb{F}_{16}$，方程 $z^4 = z$ 筛出 $\mathbb{F}_4$，$\mathcal{B}_4$ 把它放在对角 $q_{\mathrm{out}} = q_{\mathrm{in}}$ 上，也就是行列互换时不动的标号上。那么 $z \mapsto z^4$ 本身是不是行列互换？若是，平方要走两步才换完一次，只走一步又是什么？这里有多少来自 $\mathcal{B}_4$ 这个选择？
+
+::: {.remark #rem-ch38-squaring-on-matrix-unit-labels title="平方在矩阵单位标号上的样子（手工推导）"}
+**手工推导。** 设 $h \ge 1$，$X = \mathbb{F}_2^h$，$K$ 是 $2^{2h}$ 元域。标号 $(a, b) \in X \times X$ 代表矩阵单位 $E_{ab}$，它只在第 $a$ 行第 $b$ 列为 $1$。$h = 2$ 时 $K = \mathbb{F}_{16}$，标号就是四位字 $(y_3, y_2, y_1, y_0)$，$a = q_{\mathrm{out}}$，$b = q_{\mathrm{in}}$。
+
+1. **何时只是比特换位。** 设 $B : K \to X \times X$ 是 $\mathbb{F}_2$-线性双射。存在 $2h$ 个比特位置的排列 $\pi$，使 $B(z^2) = \pi(B(z))$ 对一切 $z$ 成立，当且仅当 $B$ 把某组形如 $\beta, \beta^2, \beta^4, \dots, \beta^{2^{2h-1}}$ 的基（正规基）送到恰有一位是 $1$ 的那 $2h$ 个标号。这时 $\pi$ 总是一个 $2h$-循环。
+2. **十六元域。** 把 $\mathbb{F}_4$ 送到对角、把 $1$ 送到 $1111$ 的 $\mathbb{F}_2$-线性双射 $B$ 有 $192$ 个，其中恰有 $32$ 个把 $z \mapsto z^4$ 变成行列互换。对这 $32$ 个，存在唯一的比特排列 $\pi$ 与唯一的 $\varepsilon \in \{0, 1\}$，使 $B(z^2) = \pi(B(z)) \oplus \varepsilon\,(z + z^2 + z^4 + z^8)\cdot 1111$ 对一切 $z$ 成立。$\pi$ 是 $4$-循环，连做两次就是行列互换。$\varepsilon = 0$ 与 $\varepsilon = 1$ 各有 $16$ 个。
+3. **遇到矩阵乘法。** 对任意双射 $B : K \to X \times X$（不必线性），令线性映射 $T_B$ 把标号为 $B(z)$ 的矩阵单位送到标号为 $B(z^2)$ 的那个。存在 $B$ 使 $T_B$ 保持矩阵乘积或把乘积倒序，当且仅当 $h$ 是奇数。三根轴合在一起时，任何 $\mathbb{F}_2$-线性双射 $\mathbb{F}_{16}^3 \to X^3 \times X^3$（$h = 2$）也不能使逐轴平方保持乘积或把乘积倒序。
+:::
+
+$\mathcal{B}_4$ 是那 $32$ 个之一，$\varepsilon = 1$：平方先把四位循环左移一格，再在 $z + z^2 + z^4 + z^8 = b_3 = 1$ 时把四位全部取反。例如 $\zeta^3, \zeta^6, \zeta^{12}$ 的标号依次是 $1000, 1110, 0010$：$1000$ 左移得 $0001$，取反得 $1110$；两步合起来是行列互换 $(10, 00) \mapsto (00, 10)$。改用 $\mathcal{B}_4 \oplus (b_2 \oplus b_1)\cdot 1111$，取反就消失，平方成为纯粹的循环左移，而 $\mathbb{F}_4$ 的四个标号 $0, 15, 5, 10$ 一个不变。
+
+第 3 款说，$\mathbb{F}_{16}$ 的标号怎样选都不行，证明只要数不动点。保持乘积或把乘积倒序的 $T_B$，在标号上只能是 $(a, b) \mapsto (\tau a, \tau b)$ 或 $(\tau b, \tau a)$，其中 $\tau$ 是 $X$ 的置换。前一种的不动标号数是平方数，而 $z^2 = z$ 恰有两个解。后一种走两步是 $(\tau^2 a, \tau^2 b)$，而 $z^4 = z$ 恰有四个解，所以 $\tau^2$ 在 $X$ 的四个元素中恰固定两个，是一个对换。可是置换的平方总是偶置换，矛盾。
+
+所以把 $4096$ 个标号读作 $64 \times 64$ 矩阵的系数位置时，只要编码是线性的，逐轴平方就不与矩阵乘法相容；三轴上确有非线性的双射使它把乘积倒序。把域元认作矩阵单位仍属 `MODEL`。平方在正规基下成为循环移位是已知事实，见 J. K. Omura & J. L. Massey（1986, *Computational method and apparatus for finite field arithmetic*, [US Patent 4,587,627](https://patents.google.com/patent/US4587627)，`文献结果`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch38-structure-theorems/squaring-on-matrix-unit-labels.md)
+
 3. **《焦氏易林》$4096$ 之卦的十六进制代数本相（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    在《周易·系辞上》揲蓍成卦法（“四营而成易，十有八变而成卦”，`文献结果`）中，每一爻从来不止静阴、静阳二态，而是取 **$\{6\text{（老阴：}0\to 1\text{ 动变）},\; 8\text{（少阴：}0\to 0\text{ 静守）},\; 7\text{（少阳：}1\to 1\text{ 静守）},\; 9\text{（老阳：}1\to 0\text{ 动变）}\}$** 四象字母表（注：传统五十蓍草大衍揲法下单爻得 $\{6, 7, 8, 9\}$ 的先验概率分布为不均匀的 $\frac{1}{16}, \frac{5}{16}, \frac{7}{16}, \frac{3}{16}$，三钱法为 $\frac{1}{8}, \frac{3}{8}, \frac{3}{8}, \frac{1}{8}$，而其离散状态字母表基数严格等于 $4$）：
    - 只记录变易前的静态“本卦”，六爻取二元阴阳，共 $2^6 = 4^3 = \mathbf{64}$ 卦；

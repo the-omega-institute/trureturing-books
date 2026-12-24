@@ -182,25 +182,32 @@
 第 4 款利用旧点格拉姆型的平方分解，结合五点 $1, -1, \mathbf{i}, \mathbf{j}, \mathbf{k}$ 零组合迫使 $f$ 仿射，并在 $\mathbb{R}^5$ 实现下由柯西—施瓦茨不等式锁定 $a^2 + \lVert b\rVert^2 = 1$；第 5 款为其等号情形。第 1 款先由保读数得单射，若某点 $m \in M$ 的单点扩张满足 $\lVert b\rVert^2 < \frac{1}{2}$，则副本特征向量与其经 $m$ 的右平移分量差可构造九个两两正交的非零向量，与 $r \le 8$ 矛盾，由此迫使 $m$ 落在像中；第 2 款的反向则由模 $2$ 双层单位四元数构成特征秩至多 $9$ 的真子集反例给出。第 3 款借助平移副本的秩五单点扩张上界锁定 $a = \frac{1}{\sqrt{2}}$ 与 $\lVert b\rVert^2 = \frac{1}{2}$，从而同样证得满射。完整证明由 Lean 内核检查。
 :::
 
-除了保读数，定理第 1 款对副本还有两个要求：保持迁移，而且是整张 $S^3$ 的副本。只看读数的第 3 款又止于特征秩五。这些要求省得掉吗？特征秩五以上又有哪些比较结构？
+除了保读数，定理第 1 款对副本还有两个要求：保持迁移，而且是整张 $S^3$ 的副本。只看读数的第 3 款又止于特征秩五。这些要求省得掉吗？只有球面上的一小片够不够？特征秩五以上又有哪些比较结构，读数在那里还管得住迁移吗？
 
-::: {.remark #rem-ch39-comparison-rank-spectrum-and-round-spheres title="特征秩的谱，以及由一张圆球面认出整个模型"}
+::: {.remark #rem-ch39-comparison-rank-spectrum-and-round-spheres title="特征秩的谱，以及由一小片圆球面认出整个模型"}
 **手工推导。** 特征秩取精确值，也就是使读数可在 $\mathbb{R}^r$ 中实现的最小 $r$；$S^d$ 是 $\mathbb{R}^{d+1}$ 中的单位球面。
 
 1. **秩谱。** 设 $M$ 是非空、链连通的三元比较结构（[@def-ch39-ternary-comparison-structure]），特征秩 $n$ 有限。若 $[x, y, z] = [z, y, x]$ 对一切 $x, y, z$ 成立，则 $n$ 为奇数；若结构非交换，则 $n \in \{5, 7\}$ 或 $n \ge 9$。两类各自允许的值全都取得到，而且能由读数完备的同类结构取到。
-2. **圆球面的副本。** 设 $M$ 是特征秩至多八的任意三元比较结构，$d \ge 2$，映射 $j : S^d \to M$ 对一切 $x, y$ 满足 $\kappa(j(x), j(y)) = \frac{1 + \langle x, y\rangle}{2}$。则存在从单位四元数模型到 $M$、保持迁移与读数的双射；特别地，$M$ 的特征秩为五，且 $d \in \{2, 3\}$。若 $d = 3$，把 $S^3$ 认作 $\mathrm{Sp}(1)$，则 $j$ 本身是双射，并且恰有一种情形成立：$j([x, y, z]) = [j(x), j(y), j(z)]$ 对一切 $x, y, z$ 成立，或 $j([x, y, z]) = [j(z), j(y), j(x)]$ 对一切 $x, y, z$ 成立。
-3. **条件精确。** “每个保读数的映射 $\mathrm{Sp}(1) \to M$ 都是满射”对一切特征秩至多 $r$ 的 $M$ 成立，当且仅当 $r \le 8$。第 2 款中 $d \ge 2$ 不能去掉，特征秩为三的圆周就是反例；公理 $\kappa \ge 0$ 也不能去掉。
+2. **一小片圆球面。** 设 $M$ 是特征秩至多八的任意三元比较结构，$d \ge 2$，$A \subseteq S^d$ 含有一个非空开集，映射 $j : A \to M$ 对一切 $x, y \in A$ 满足 $\kappa(j(x), j(y)) = \frac{1 + \langle x, y\rangle}{2}$。则存在从单位四元数模型到 $M$、保持迁移与读数的双射；特别地，$M$ 的特征秩为五，且 $d \in \{2, 3\}$。若 $d = 3$，把 $S^3$ 认作 $\mathrm{Sp}(1)$，则 $j$ 恰有一种方式延拓成保读数的映射 $\mathrm{Sp}(1) \to M$，仍记作 $j$；它是双射，并且要么保持迁移，要么把迁移反过来，即 $j([x, y, z]) = [j(z), j(y), j(x)]$ 对一切 $x, y, z$ 成立。
+3. **任意特征秩。** 设 $M$ 是任意三元比较结构，特征秩可以无穷；映射 $j : \mathrm{Sp}(1) \to M$ 满足 $\kappa(j(x), j(y)) = \frac{1 + \langle x, y\rangle}{2}$。记 $\lambda = \kappa([j(\mathbf{i}), j(1), j(\mathbf{j})], j(\mathbf{k}))$。则 $\lambda \in [0, 1]$，对一切 $x, y, z, u \in \mathrm{Sp}(1)$ 有
 
-第 2 款不要求 $j$ 连续或保持迁移，也不要求 $M$ 链连通、读数完备或非交换。
+   $$
+   \kappa\bigl([j(x), j(y), j(z)],\, j(u)\bigr) = \lambda\,\frac{1 + \langle x\bar{y}z, u\rangle}{2} + (1 - \lambda)\,\frac{1 + \langle z\bar{y}x, u\rangle}{2}.
+   $$
+
+   $\lambda = 1$ 时 $j$ 保持迁移，$\lambda = 0$ 时 $j$ 把迁移反过来；$0 < \lambda < 1$ 时两者都不成立，$j$ 不是满射，$M$ 的特征秩至少为九。$[0, 1]$ 中每个 $\lambda$ 都会出现。
+4. **条件精确。** “每个保读数的映射 $\mathrm{Sp}(1) \to M$ 都是满射”对一切特征秩至多 $r$ 的 $M$ 成立，当且仅当 $r \le 8$。第 2 款中 $d \ge 2$ 不能去掉，特征秩为三的圆周就是反例；公理 $\kappa \ge 0$ 也不能去掉。
+
+第 2、3 款不要求 $j$ 连续或保持迁移，也不要求 $M$ 链连通、读数完备或非交换。
 :::
 
-秩谱是一笔小账。链连通、特征秩有限的结构补上读数的极限点，就成为紧连通群；读数是不可约特征标的正权和，每个表示所占的维数是该表示维数的平方（§39.1.3）。读数非负使平凡表示必在其中，占 $1$；其余一维表示成共轭对出现，每对占 $2$；二维表示自共轭时占 $4$，否则成对占 $8$；更高维的至少占 $9$。非交换要求有一个维数至少为二的表示，于是有 $1 + 4 = 5$、$1 + 4 + 2 = 7$、$1 + 4 + 4 = 9$、$1 + 9 = 10$，再逐对添一维表示就得到以后的每个数。六与八要在 $1 + 4$ 之外再补 $1$ 或 $3$，成对的表示补不出奇数。紧群的这些事实见 T. Bröcker 与 T. tom Dieck（*Representations of Compact Lie Groups*, Springer, 1985，DOI [10.1007/978-3-662-12918-0](https://doi.org/10.1007/978-3-662-12918-0)）。
+秩谱是一笔小账。链连通、特征秩有限的结构补上读数的极限点，就成为紧连通群；读数是不可约特征标的正权和，每个表示所占的维数是该表示维数的平方（§39.1.3）。读数非负使平凡表示必在其中，占 $1$；其余一维表示成共轭对出现，每对占 $2$；二维表示自共轭时占 $4$，否则成对占 $8$；更高维的至少占 $9$。非交换要求有一个维数至少为二的表示，于是有 $1 + 4 = 5$、$1 + 4 + 2 = 7$、$1 + 4 + 4 = 9$、$1 + 9 = 10$，再逐对添一维表示就得到以后的每个数。六与八要在 $1 + 4$ 之外再补 $1$ 或 $3$，成对的表示补不出奇数。紧群的这些事实见 T. Bröcker 与 T. tom Dieck（*Representations of Compact Lie Groups*, Springer, 1985，DOI [10.1007/978-3-662-12918-0](https://doi.org/10.1007/978-3-662-12918-0)）。第 1 款与整张球面情形的证明见[秩谱的完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/ternary-comparison-rank-spectrum.md)。
 
-第 2 款只用线性代数。副本在特征空间里是一张圆球面；用它的点作左平移，得到随点仿射变化的正交变换，其中真正被转动的子空间带有四元数作用，维数是四的倍数。读数非负又给出一个被一切平移固定的非零向量，所以总维数至多八时，被转动的部分恰为四维，球面上的点就生成一份完整的单位四元数模型。这份模型之外若还有一点，特征空间就得有 $1 + 4 + 4 = 9$ 个独立方向。正交变换的线性族如何带来这种四的倍数，见 A. Hurwitz（*Über die Komposition der quadratischen Formen von beliebig vielen Variablen*, *Nachr. Ges. Wiss. Göttingen*, 309–316, 1898；重印于 *Mathematische Werke*, 565–571, 1963，DOI [10.1007/978-3-0348-4160-3_39](https://doi.org/10.1007/978-3-0348-4160-3_39)）与 J. Radon（*Lineare Scharen orthogonaler Matrizen*, *Abh. Math. Sem. Univ. Hamburg* **1**, 1–14, 1922，DOI [10.1007/BF02940576](https://doi.org/10.1007/BF02940576)）。
+第 2、3 款的证明从左平移入手。副本在特征空间里是圆球面上的一片；用它的点作左平移，得到的变换随点仿射变化，而且都是正交的。正交性只是点坐标的二次等式，二次多项式若在球面的一小片上为零，就在整张球面上为零，所以一小片已经定下整张球面。真正被转动的子空间带有四元数作用，维数是四的倍数。读数非负又给出一个被一切平移固定的非零向量，所以总维数至多八时，被转动的部分恰为四维，球面上的点就生成一份完整的单位四元数模型。这份模型之外若还有一点，特征空间就得有 $1 + 4 + 4 = 9$ 个独立方向。正交变换的线性族如何带来这种四的倍数，见 A. Hurwitz（*Über die Komposition der quadratischen Formen von beliebig vielen Variablen*, *Nachr. Ges. Wiss. Göttingen*, 309–316, 1898；重印于 *Mathematische Werke*, 565–571, 1963，DOI [10.1007/978-3-0348-4160-3_39](https://doi.org/10.1007/978-3-0348-4160-3_39)）与 J. Radon（*Lineare Scharen orthogonaler Matrizen*, *Abh. Math. Sem. Univ. Hamburg* **1**, 1–14, 1922，DOI [10.1007/BF02940576](https://doi.org/10.1007/BF02940576)）。
 
-特征秩九的反例可以手算。在 $\mathrm{Sp}(1)^2$ 上取逐分量迁移与读数 $\frac{1}{2} + \frac{1}{4}\langle x_1, y_1\rangle + \frac{1}{4}\langle x_2, y_2\rangle$，映射 $j(x) = (x, \bar{x})$ 保读数。可是 $j([\mathbf{i}, 1, \mathbf{j}]) = j(\mathbf{k}) = (\mathbf{k}, -\mathbf{k})$，而 $[j(\mathbf{i}), j(1), j(\mathbf{j})] = (\mathbf{k}, \mathbf{k})$，$[j(\mathbf{j}), j(1), j(\mathbf{i})] = (-\mathbf{k}, -\mathbf{k})$。它既不保持迁移，也不把迁移反过来，像里还缺 $(1, -1)$。
+第 3 款不限特征秩，被转动的子空间于是可以分成两部分。用 $a$ 作左平移，指 $x \mapsto [a, j(1), x]$；先用 $j(\mathbf{j})$、再用 $j(\mathbf{i})$，在一部分上等于用 $j(\mathbf{k})$，在另一部分上等于用 $j(-\mathbf{k})$。把 $j(1)$ 在特征空间里的向量投到被转动的子空间，长度平方落在前一部分的份额就是 $\lambda$。$0 < \lambda < 1$ 的一个情形可以手算。在 $\mathrm{Sp}(1)^2$ 上取逐分量迁移与读数 $\frac{1}{2} + \frac{1}{4}\langle x_1, y_1\rangle + \frac{1}{4}\langle x_2, y_2\rangle$，映射 $j(x) = (x, \bar{x})$ 保读数。可是 $j([\mathbf{i}, 1, \mathbf{j}]) = j(\mathbf{k}) = (\mathbf{k}, -\mathbf{k})$，而 $[j(\mathbf{i}), j(1), j(\mathbf{j})] = (\mathbf{k}, \mathbf{k})$，$[j(\mathbf{j}), j(1), j(\mathbf{i})] = (-\mathbf{k}, -\mathbf{k})$。它既不保持迁移，也不把迁移反过来，像里还缺 $(1, -1)$。这里 $\lambda = \kappa((\mathbf{k}, \mathbf{k}), (\mathbf{k}, -\mathbf{k})) = \frac{1}{2} + \frac{1}{4} - \frac{1}{4} = \frac{1}{2}$，两种次序各占一半；把两个 $\frac{1}{4}$ 换成 $\frac{\lambda}{2}$ 与 $\frac{1 - \lambda}{2}$，就得到 $0$ 与 $1$ 之间的每个 $\lambda$。所以读数没有把副本上的迁移完全定下，只留下 $\lambda$ 这一个数的余地。
 
-第四重论证里的检验因此变轻：在特征秩至多八的比较结构中，只要有一族态的读数排成一张圆的二维球面，整个结构就是单位四元数模型，不必再核对迁移。结论到特征秩八为止：上面特征秩九的例子里，副本就不是整个结构。秩谱只管链连通的结构，对称群 $S_3$ 上就有特征秩为六的有限非交换结构；特征秩无穷的结构也不在其内。物理意义上的“没有之外”仍由本节的闭合公设承担（`MODEL`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/ternary-comparison-rank-spectrum.md)
+第四重论证里的检验因此变轻：在特征秩至多八的比较结构中，只要有一族态的读数排成圆的二维球面上的一小片，整个结构就是单位四元数模型，不必再核对迁移，也不必集齐整张球面。有限多个态则不够：$\pm 1, \pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}$ 与十六个 $\frac{1}{2}(\pm 1 \pm \mathbf{i} \pm \mathbf{j} \pm \mathbf{k})$ 自成一个只有二十四点的结构。若有限多个态的读数如同 $S^3$ 上足够多个处于一般位置的点，它们之间的迁移是否必须对某个 $\lambda$ 服从第 3 款的公式，还不知道（`OPEN`）。副本就是整个结构，这一结论到特征秩八为止：上面特征秩九的例子里就不是。秩谱则只管链连通、特征秩有限的结构，对称群 $S_3$ 上就有特征秩为六的有限非交换结构。物理意义上的“没有之外”仍由本节的闭合公设承担（`MODEL`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/round-sphere-patches-in-comparison-structures.md)
 
 ::: {.remark #rem-ch39-no-exterior-topology-literature-and-coda-harmony title="平行化球面、斯格明子拓扑孤子、希高德分解、惠施“大一/小一”文献及与终章《在所有的球之外》的双层和谐说明"}
 **文献归属与“本体无外 vs. 有限分辨率多面体近似与条件对角逃逸”层级辨析。**
@@ -242,7 +249,7 @@ $$
 
 **至大无外，至小无内——在本书的本体读法里，无源三元数极小圆弧体即是那颗自包含、无外部、观察自身的唯一宇宙；而从它的静态成场迈向动态未来，紧接着便要追问：“二元与关系如何织成场、两阶关系如何推演未来？”**
 
-站在第三十九章前四节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–§39.4）的高处回望：母公理连同载体条件给出单位四元数模型，量子力学五条公设在桥接条件下成为它的投影模型（[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)）。本节又看到，这张球面没有边界，也没有特权原点；比较步 $[B, A, B]$ 全程用不着外置 $C$ 点；一路向外的测地线在对跖内点重聚；同一载体在模型诠释下兼作场、波与粒子。在特征秩至多八的三元比较结构内，保迁移、保读数的单位四元数副本就是整个结构（[@thm-ch39-axiom-omega-quaternion-model-maximality]，`LEAN ✓`）；不看迁移，只要有一族态的读数排成一张圆的二维球面，整个结构就已经是单位四元数模型（[@rem-ch39-comparison-rank-spectrum-and-round-spheres]，`手工推导`）；更大范围的“无外”仍是极大闭合模型公设（`MODEL`）。
+站在第三十九章前四节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–§39.4）的高处回望：母公理连同载体条件给出单位四元数模型，量子力学五条公设在桥接条件下成为它的投影模型（[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)）。本节又看到，这张球面没有边界，也没有特权原点；比较步 $[B, A, B]$ 全程用不着外置 $C$ 点；一路向外的测地线在对跖内点重聚；同一载体在模型诠释下兼作场、波与粒子。在特征秩至多八的三元比较结构内，保迁移、保读数的单位四元数副本就是整个结构（[@thm-ch39-axiom-omega-quaternion-model-maximality]，`LEAN ✓`）；不看迁移，只要有一族态的读数排成圆的二维球面上的一小片，整个结构就已经是单位四元数模型（[@rem-ch39-comparison-rank-spectrum-and-round-spheres]，`手工推导`）；更大范围的“无外”仍是极大闭合模型公设（`MODEL`）。
 
 接下来，让我们在紧接其后的 [§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-dyad-relation-future-and-second-order-field) 揭开这枚无外三元数场的静态生成与动态因果机枢——并进而于 [§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 将时间因果与微分阶次收束进 `0 · 1/2 · 1` 纯有理因果射流母矩阵：**为什么两个不共线状态方向配上一阶正交关系直接闭合成三维三元数场（$2 + 1 = 3$），以及“过去态经一阶关系生现在、关系之关系推未来”如何在比安基反对称闭合与奥斯特罗格拉茨基非退化边界的映照下构成本书自足的二阶场动力学模型。**
 

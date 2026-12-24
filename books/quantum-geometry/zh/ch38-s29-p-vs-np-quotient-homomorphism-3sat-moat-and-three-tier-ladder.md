@@ -111,6 +111,10 @@
      $$P_{\mathrm{hit}}(6, 64) \;=\; \frac{133{,}988{,}401^2}{2^{54}} \;=\; \frac{17{,}952{,}891{,}602{,}536{,}801}{18{,}014{,}398{,}509{,}481{,}984} \;\in\; \Bigl(\frac{996}{1000},\, \frac{997}{1000}\Bigr)$$
      （$> 99.65\%$，$t = 7$ 严格回落）！在 `Klein64` 单原胞尺度 $n = 6$ 上，**未获目标地址输入的黑盒相位神谕格罗弗首峰查询数 `t* = 6`** 与**显式接收目标地址输入的树路由深度 `n = 6`** 恰好数值相等（**`6 = 6`**）；而跨入两代 $N = 64^2 = \mathbf{4096}$（$n = \mathbf{12}$ bits）时，已知地址树路由线性增至 **`12` 步**，未知地址的黑盒格罗弗在 $t = 12$ 次神谕查询时命中率却仅为 $P_{\mathrm{hit}}(12, 4096) < \frac{15}{100}$（$\approx 14.5\%$），须单调走满 **`t* = 50` 次相位神谕查询**（$t = 51$ 回落）方越过 $P_{\mathrm{hit}}(50, 4096) > \frac{9999}{10000}$——在黑盒神谕模型内为渐近 $\Omega(2^{n/2})$ 量子查询下界（Bennett, Bernstein, Brassard & Vazirani 1997，`文献结果`）提供了清晰的两点有限算术例证！先严格攀升、再严格回落并不限于这两个尺度：对每个整数 $N \ge 3$，首峰都在 $t^* = \lfloor\pi/(4\arcsin(1/\sqrt{N}))\rfloor$，且 $P_{\mathrm{hit}}(t^*, N) > 1 - \frac{1}{N}$（`手工推导`，见[§15.1](ch15-s01-grover-invariant-plane.md#sec-grover-invariant-plane)）。
 
+     **别的尺度上还会相等吗？** 在 $N=2^n$（$n\ge2$）中，首峰等于地址深度的只有 $n=6$ 这一处（`手工推导`）。$n=2,3,4,5$ 时首峰在第 $n-1$ 次查询，$n=6$ 时在第 $6$ 次，$n\ge7$ 时不早于第 $n+1$ 次，而且两者之差趋于无穷。例如 $32$ 个态的首峰是 $4$，还落后于深度 $5$；$128$ 个态的首峰是 $8$，已经越过深度 $7$。再放宽到一切整数 $N\ge3$，以 $N$ 片叶的二叉树的最小深度 $\lceil\log_2N\rceil$ 为准，相等恰好发生在 $59\le N\le64$、$80\le N\le104$ 与 $129\le N\le131$ 这 $34$ 个尺度上。
+
+     关键是算出首峰后移一次查询的门槛。对 $N\ge3$ 与 $k\ge1$，$t^*\ge k$ 当且仅当 $N>1/\sin^2\frac{\pi}{4k}$，右边夹在 $\frac{16k^2}{\pi^2}+\frac13$ 与 $\frac{16k^2}{\pi^2}+\frac25$ 之间。$k=6,7$ 时它约为 $58.70$ 与 $79.77$，所以首峰为 $6$ 的是 $N=59,\dots,79$。深度为 $6$ 的是 $N=33,\dots,64$，$64$ 正是其中最后一个。此后若只看 $N=2^n$，$n$ 每加 $1$，深度只加 $1$，首峰却约乘 $\sqrt2$，两者不再相遇。这个相等只比较两个整数，不比较两种方法的强弱，因为地址树收到了目标地址，搜索没有。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch38-structure-theorems/grover-first-peak-and-address-depth.md)
+
 ::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="classical-vs-grover-search" height="500"}
 经典盲扫、零根号整系数格罗弗振幅放大、$\mathrm{PostBQP}$ 与显式地址树对照（§38.29.3 `NUM` / `MODEL` 表征）：以精确 `BigInt` 递推在 $N = 64$ 与 $N = 4096$ 两档切换，对照经典第 `43` 次命中、黑盒相位神谕格罗弗首峰 $t^* = 6$（$P = 133988401^2 / 2^{54} > 99.65\%$，奇谐波 `13`）及 $N = 4096$ 处 $t = 12$（$< 15\%$）对比 $t^* = 50$（$> 99.99\%$）与已知地址树路由。
 :::
@@ -126,7 +130,7 @@
 | **整矩阵置换求和案例** | 整矩阵行列式 $\det(A)$（乘法同态与行消元不变，$\mathbb{Z}$ 求值属 $\mathrm{FP}$） | 整数积和式 $\operatorname{perm}(A)$（$\mathbb{Z}$ 上同态与行消元失效；$\{0,1\}\subset\mathbb{Z}$ 求值 $\#\mathrm{P}$-完全） | $\det(AB)=-10=(-2)(5)$ vs $\operatorname{perm}(AB)=130\neq 70$（Valiant 1979；Ryser 容斥按格雷码次序 $O(n2^n)$） |
 | **6-bit 约束案例** | `XOR-SAT` $\in \mathrm{P}$（`8` 解满足 $u\oplus v\oplus w$ 仿射闭合） | `32` 条互异三文字子句植入靶 `3-CNF`（单比特爬山护城河） | 唯一真解 **`42`（`32/32`）**；对径陷阱 **`21`（`30/32`）** 六邻全 **`29/32`** |
 | **证明系统有切压缩** | 扩展弗雷格 `EF` 设 `[X ↔ φ]`（$\Theta(m^3)$ 条扩展定义、多项式总证明规模 $\operatorname{poly}(m)$） | 无扩展变元归结（Resolution）被困原始变量子句 | 归结反证必指数爆炸 $2^{\Omega(m)}$（Cook–Reckhow 1979；Haken 1985） |
-| **黑盒查询 vs 地址路由** | $n=6$ 处黑盒相位神谕格罗弗首峰 `t*=6` 与已知地址路由 `n=6` 等值 | $n=12$（$N=4096$）已知地址 `12` 步 vs 黑盒格罗弗首峰 `t*=50` | $P_{\mathrm{hit}}(6,64)>\frac{996}{1000}$；$P_{\mathrm{hit}}(12,4096)<\frac{15}{100}$（BBBV 1997） |
+| **黑盒查询 vs 地址路由** | $n=6$ 处黑盒相位神谕格罗弗首峰 `t*=6` 与已知地址路由 `n=6` 等值（$N=2^n$ 中仅此一处） | $n=12$（$N=4096$）已知地址 `12` 步 vs 黑盒格罗弗首峰 `t*=50` | $P_{\mathrm{hit}}(6,64)>\frac{996}{1000}$；$P_{\mathrm{hit}}(12,4096)<\frac{15}{100}$（BBBV 1997） |
 
 ::: {.viz src="pnp-quotient-homomorphism-3sat-grover-sandbox" preset="p-vs-np-phase-diagram" height="500"}
 复杂性相变图谱与三元子句密度 $\alpha$ 车道（§38.29.3 `MODEL` / `OPEN` 表征）：并置 `2-SAT` / `XOR-SAT`（高斯商余）、`3-SAT` 临界相变开放区间 $\alpha_c \in [3.52, 4.4898]$（`OPEN`）、$\Phi_{32}$ 在 $\alpha = 16/3$ 的唯一解计数（随机期望 $7^{32}/2^{90} \approx 0.892$）与 $\#\mathrm{P}$ 积和式阶梯，清晰标界 `LEAN ✓` / `NUM` / `MODEL` / `OPEN` 分层。
