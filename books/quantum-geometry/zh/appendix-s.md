@@ -637,59 +637,65 @@ $$
 
 ## S.9 三维六邻域扩张中证书格数的线性上下界 {#sec-appendix-s-9}
 
-本节给出[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中上界 $W(T) \le C\,T$ 与下界 $W(T) \ge 12T - 17$（$T \ge 4$）的推导，末尾是二维的对照（均为 `手工推导`）。$\lvert x \rvert$ 记 $\mathbb{Z}^3$ 上的 $L^1$ 范数，$B_T(c)$ 记半径 $T$ 的闭球，$e_1, e_2, e_3$ 是坐标向量，$t^{+} = \max(t, 0)$。$D$ 是暗格集，可以是无限集，其余的格是亮格；不在任何 $B_T(z)$（$z \in D$）中的格叫**洞**。亮格 $v$ 可作证书中心，当且仅当 $B_T(v)$ 不含洞；这时以 $v$ 为中心的证书是 $D$ 的一个子集，它的各个半径 $T$ 球盖住 $B_T(v)$。上界要证的是：存在绝对常数 $C$，只要 $D$ 有证书中心，就有某个证书中心带着至多 $C\,T$ 格的证书。
+本节推导[§38.49.3](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-3)中的两个界：$T \ge 5$ 时 $W(T) \ge 12T - 15$，$T \ge 1$ 时 $W(T) \le 1660\,T$（均为 `手工推导`）；$T = 4$ 时的 $W(4) \ge 33$ 由逐格检验得到（`NUM`）。末尾是二维的对照（`手工推导`）。$\lvert x \rvert$ 记 $\mathbb{Z}^3$ 上的 $L^1$ 范数，$B_T(c)$ 记半径 $T$ 的闭球，$e_1, e_2, e_3$ 是坐标向量，$t^{+} = \max(t, 0)$。$D$ 是暗格集，可以是无限集，其余的格是亮格；不在任何 $B_T(z)$（$z \in D$）中的格叫**洞**。亮格 $v$ 可作证书中心，当且仅当 $B_T(v)$ 不含洞；这时以 $v$ 为中心的证书是 $D$ 的一个子集，它的各个半径 $T$ 球盖住 $B_T(v)$。上界要证的是：只要 $D$ 有证书中心，就有某个证书中心带着至多 $1660\,T$ 格的证书；$T \ge 35$ 时，$1407\,T + 8802$ 格已经够用。
 
 **贪心引理。** 设 $Q$ 是有限格集，每个 $q \in Q$ 指定了一个暗格 $z(q)$，$\lvert q - z(q) \rvert \le T$。把 $Q$ 分成若干类，每类排定一个次序；在每一类中按次序扫过，$q$ 若还没有被本类已选出的各格所指定的暗格的球盖住，就选出它。这样选出的各格所指定的暗格盖住 $Q$，并且同一类中先选出的 $q_i$ 与后选出的 $q_j$ 满足 $\lvert q_j - z(q_i) \rvert \ge T + 1$。所以只需把 $Q$ 分成个数有界的类，并证明每类中选出的格数为 $O(T)$。
 
 **靠近暗格的证书中心。** 若证书中心 $v$ 与某个暗格 $z$ 的距离为 $r$，$1 \le r \le T$，则它有至多 $96\,r\,(T+1) + 1$ 格的证书。$z$ 盖住满足 $\lvert u - v \rvert \le T - r$ 的全部格，剩下的格在 $r$ 个球面 $\lvert u - v \rvert = \rho$（$T - r < \rho \le T$）上，每个球面是 $8$ 个面片 $\{u : \sigma \cdot (u - v) = \rho,\ \sigma_k (u - v)_k \ge 0\}$（$\sigma \in \{\pm 1\}^3$）的并。取盖住一个面片的极小暗格族，其中每个暗格 $z'$ 都有面片上一个只由它盖住的格 $p$。记 $u = p - z'$，取两个坐标 $i, j$ 使 $\lvert u_i \rvert + \lvert u_j \rvert \ge 2\lvert u \rvert / 3$，把 $z'$ 分给面片内过 $p$、方向为 $\sigma_i e_i - \sigma_j e_j$ 的直线。沿这条直线，到 $z'$ 的距离在含 $p$ 的 $\lvert u_i \rvert + \lvert u_j \rvert + 1$ 个相继的格上不超过 $\lvert u \rvert$，两端之外每步增加 $2$，所以 $B_T(z')$ 在这条直线上盖住至少 $\lvert u_i \rvert + \lvert u_j \rvert + T - \lvert u \rvert \ge 2T/3$ 个相继的格。设分给同一条直线的格依次为 $p_1, p_2, \dots$：中间一个暗格的球含 $p_m$ 而不含 $p_{m-1}$ 与 $p_{m+1}$，故 $p_{m+1}$ 与 $p_{m-1}$ 至少相隔 $2T/3 + 1$ 步；五个就要跨过 $4T/3 + 2 > \rho$ 步，而面片上一条直线至多 $\rho + 1$ 格。所以每条直线至多分到 $4$ 个暗格；三个方向各至多 $\rho + 1$ 条直线，每个面片至多 $12(T+1)$ 个暗格，$r$ 个球面共至多 $96\,r\,(T+1)$ 个，再加上 $z$。
 
-**归约。** $T < 64$ 时，为 $B_T(v)$ 的每一格取一个盖住它的暗格，证书至多 $\lvert B_T(v) \rvert < 5500\,T$ 格。以下设 $T \ge 64$。若某个证书中心与 $D$ 的距离不超过 $2$，上一段给出至多 $192(T+1) + 1$ 格的证书。否则有
+**归约。** 为 $B_T(v)$ 的每一格取一个盖住它的暗格，证书至多有 $\lvert B_T(v) \rvert = (2T+1)(2T^2+2T+3)/3$ 格。$\lvert B_T \rvert / T$ 随 $T$ 递增，$T = 34$ 时等于 $54809/34 < 1613$，所以 $T \le 34$ 时上界成立。以下设 $T \ge 35$。若某个证书中心与 $D$ 的距离不超过 $2$，上一段给出至多 $192(T+1) + 1 < 1407\,T + 8802$ 格的证书。否则有
 
 （A）与某个暗格的距离不超过 $2$ 的亮格都不能作证书中心，即它的半径 $T$ 球内有洞。
 
-在（A）之下，下面证明每个证书中心都有 $O(T)$ 格的证书。任取证书中心 $v$，平移使 $v = 0$，记 $S = B_T(0)$，$S$ 不含洞。令 $\theta = T/16$，$L = \lfloor \theta \rfloor \ge 4$。把 $\mathbb{Z}^3$ 切成边长 $L$ 的立方盒，同一盒中两格的各坐标之差的绝对值小于 $\theta$。对每个 $q \in S$，取 $z(q)$ 为 $B_T(q)$ 中到 $q$ 的欧氏距离最小的一个暗格，记 $a = q - z(q)$；$\lvert z(q) \rvert \le 2T$，所以只涉及至多 $80^3$ 个盒。向量的一个坐标若绝对值不小于 $\theta$，称为大坐标。对 $Q = S$ 用贪心引理，类由下面各情形中的有限个标签与 $z(q)$ 所在的盒给出。以下 $q_i, q_j$ 是同一类中选出的两格，$z_i = z(q_i)$，$a_i = q_i - z_i$，$d = z_j - z_i$，于是 $q_j - z_i = a_j + d$。
+在（A）之下，下面证明每个证书中心都有至多 $1407\,T + 8802$ 格的证书。任取证书中心 $v$，平移使 $v = 0$，记 $S = B_T(0)$，$S$ 不含洞。对每个 $q \in S$，取 $z(q)$ 为 $B_T(q)$ 中到 $q$ 的欧氏距离最小的一个暗格，记 $a = q - z(q)$，$m_1 \ge m_2 \ge m_3$ 是 $\lvert a_1 \rvert, \lvert a_2 \rvert, \lvert a_3 \rvert$ 从大到小的排列。对 $Q = S$ 用贪心引理。以下 $q_i, q_j$ 是同一类中选出的两格，$z_i = z(q_i)$，$a_i = q_i - z_i$；在贪心之前为 $q$ 取定的符号、标签与洞都只依赖 $q$。
 
-**情形 I：$\lvert a \rvert \le T - \theta$。** 整个情形作为一类。$T + 1 \le \lvert q_j - z_i \rvert \le \lvert q_j - q_i \rvert + T - \theta$，故 $\lvert q_j - q_i \rvert > \theta$。边长 $\lfloor \theta/3 \rfloor + 1$ 的立方块的 $L^1$ 直径不超过 $\theta$，至多含一个选出的格，所以至多选出 $97^3$ 格。
+**会合点引理。** 对每个 $q$ 取一格 $g(q)$，它的每个坐标都介于 $q$ 与 $z(q)$ 的相应坐标之间。若以 $g$ 的值分类，每类按 $\lvert z - g \rvert$ 递增排序，则 $g$ 的每个值上至多选出一格。设 $q_i$ 先于 $q_j$，则 $\lvert q_j - z_i \rvert \le \lvert q_j - g \rvert + \lvert g - z_i \rvert \le \lvert q_j - g \rvert + \lvert g - z_j \rvert = \lvert a_j \rvert \le T$，与贪心引理矛盾。
 
-**情形 II：$\lvert a \rvert > T - \theta$，且 $a$ 至少有两个大坐标。** 类：一对大坐标 $k, l$，它们的符号 $s_k, s_l$，盒。次序：按 $s_k z_k + s_l z_l$ 递减。设 $q_i$ 先于 $q_j$，且第三个坐标 $m$ 上 $d_m = 0$。因 $\lvert d_k \rvert < \theta \le \lvert a_{jk} \rvert$，有 $\lvert a_{jk} + d_k \rvert = \lvert a_{jk} \rvert + s_k d_k$，对 $l$ 同理，于是 $\lvert q_j - z_i \rvert = \lvert a_j \rvert + s_k d_k + s_l d_l \le \lvert a_j \rvert \le T$，与贪心引理矛盾。所以同一类中选出的各格，$z$ 的第三个坐标互不相同，至多 $L$ 格。
+**三种类型。** $m_1 \ge T/2$ 且 $m_1 \ge m_2 + 2$ 的 $q$ 属于类型 III；其余的格中，$\lvert a \rvert < 5T/6$ 的属于类型 I，$\lvert a \rvert \ge 5T/6$ 的属于类型 II。
 
-**情形 III：$\lvert a \rvert > T - \theta$，且 $a$ 恰有一个大坐标。**（没有大坐标时 $\lvert a \rvert < 3\theta$，不可能。）由坐标置换与反射，设它是第三个坐标且为负：$a = (a', -c)$，$\lvert a_1 \rvert, \lvert a_2 \rvert < \theta$，$c > T - 3\theta$；六种对称的情形各自处理。记 $z = z(q)$。
+*类型 I：至多 $3375$ 格。* 整个类型作为一类。$T + 1 \le \lvert q_j - z_i \rvert \le \lvert q_j - q_i \rvert + \lvert a_i \rvert$ 给出 $\lvert q_j - q_i \rvert > T/6 + 1$，所以以选出的各格为中心、半径 $r = \lfloor T/12 \rfloor$ 的球两两不交，都含于 $B_{T+r}(0)$。记 $N = n + \tfrac{1}{2}$，则 $\lvert B_n \rvert = \tfrac{4}{3}N^3 + \tfrac{5}{3}N$，故个数不超过 $\lvert B_{T+r} \rvert / \lvert B_r \rvert \le \bigl(1 + T/(r + \tfrac{1}{2})\bigr)^3$。$T = 35$ 时 $r = 2$，这个数是 $15^3 = 3375$；$T \ge 36$ 时 $r \ge 3$，$T \le 12r + 11$，它小于 $14.43^3$。
 
-*五个洞。* 格 $z - e_3$ 与 $z \pm e_k - e_3$（$k = 1, 2$）都在 $B_T(q)$ 中：它们到 $q$ 的 $L^1$ 距离分别是 $\lvert a \rvert - 1$ 与至多 $\lvert a \rvert$。它们到 $q$ 的欧氏距离都小于 $z$ 的，因为平方距离的改变量至多是 $2\lvert a_k \rvert + 2 - 2c < 0$。由 $z$ 的取法，这五格都是亮格；它们与 $z$ 的距离不超过 $2$，由（A），各自的半径 $T$ 球内有一个洞 $g$。记 $b = g - z$，则 $\lvert b \rvert \ge T + 1$。对 $z - e_3$：$\lvert b + e_3 \rvert \le T$，故 $\lvert b \rvert = T + 1$ 且 $b_3 \le -1$。对 $z + s e_k - e_3$（$s = \pm 1$）：$\lvert b \rvert - \lvert b - s e_k + e_3 \rvert \ge 1$，左边是两项之和，第 $k$ 个坐标的一项在 $s b_k \ge 1$ 时为 $+1$、否则为 $-1$，第三个坐标的一项在 $b_3 \le -1$ 时为 $+1$、否则为 $-1$；所以两项都是 $+1$，即 $s b_k \ge 1$，$b_3 \le -1$，并且 $\lvert b \rvert = T + 1 + w$，$w \in \{0, 1\}$。对每个 $q$，为五个标签 $0$、$(k, s)$ 各取定这样一个洞；这些洞以及下面各情形中为 $q$ 取定的符号、标签与坐标，都在贪心之前取定，只依赖 $q$。$S$ 中没有洞。
+*类型 II，$m_3 \ge T/12$：至多 $4089$ 格。* 令 $M = \lceil T/12 \rceil$。每个坐标上 $q$ 与 $z(q)$ 至少相差 $M$，所以两者之间有 $M$ 的倍数，与 $q$ 的坐标相差至多 $M - 1$；取它为 $g$ 的坐标。于是 $\lvert g \rvert \le T + 3(M - 1) < 5T/4$，$\lvert g/M \rvert < 15$，$g$ 至多有 $\lvert B_{14} \rvert = 4089$ 个值。
 
-*次序与不等式（K）。* 除情形 III.2a 外，各类都按 $z_3$ 递增排序，这时同一类中选出的两格总满足
+*类型 II，$m_3 < T/12$：至多 $303\,T + 306$ 格。* 若 $m_1 < T/2$，则 $m_2 > 5T/6 - T/2 - T/12 = T/4$，$m_1 \ge (m_1 + m_2)/2 > 3T/8$；若 $m_1 \ge T/2$，则因 $q$ 不属于类型 III，$m_2 \ge m_1 - 1 \ge T/2 - 1 > 3T/8$。设 $m_1, m_2$ 在坐标 $k, l$ 上取到，$m$ 是第三个坐标；有序对 $(k, l)$ 有 $6$ 种，各自成一组。令 $M_1 = \lceil 3T/8 \rceil$，$M_2 = \lceil T/4 \rceil$，取 $g_k = i M_1$、$g_l = j M_2$ 分别介于 $q$ 与 $z(q)$ 的坐标之间，与 $q$ 的坐标分别相差至多 $M_1 - 1$、$M_2 - 1$，再取 $g_m = q_m$。$\lvert i \rvert \ge 1$ 时 $\lvert q_k \rvert \ge (\lvert i \rvert - 1)M_1 + 1$，对 $q_l$ 同理，所以 $\lvert g_m \rvert \le T - u_i - v_j$，其中 $\lvert i \rvert \le 1$、$= 2$、$= 3$ 时 $u_i = 0$、$3T/8$、$3T/4$，$\lvert j \rvert \le 1$、$= 2$、$= 3$、$= 4$ 时 $v_j = 0$、$T/4$、$T/2$、$3T/4$；更大的 $\lvert i \rvert$ 或 $\lvert j \rvert$ 不可能出现。满足 $u_i + v_j \le T$ 的 $(i, j)$ 列在下表中。
 
-$$
-\lvert d_3 \rvert \le \lvert d_1 \rvert + \lvert d_2 \rvert - 1. \tag{K}
-$$
+| $\lvert i \rvert$ | $i$ 的个数 | 每个 $i$ 对应的 $j$ 的个数 | $\sum_{j} (T - u_i - v_j)$ |
+| :--- | :--- | :--- | :--- |
+| $\le 1$ | $3$ | $9$ | $6T$ |
+| $2$ | $2$ | $7$ | $2.875\,T$ |
+| $3$ | $2$ | $5$ | $0.75\,T$ |
 
-设 $q_j$ 在后，则 $0 \le d_3 < \theta < c_j$，于是 $T + 1 \le \lvert q_j - z_i \rvert = \lvert a_j' + d' \rvert + c_j - d_3 \le T + \lvert d' \rvert - d_3$，其中 $d' = (d_1, d_2)$。特别地，同一类中选出的两格总有 $d' \ne 0$。
+共 $27 + 14 + 10 = 51$ 对，每对至多有 $2(T - u_i - v_j) + 1$ 个 $g_m$，合计 $2T(18 + 5.75 + 1.5) + 51 = 50.5\,T + 51$；六种有序对共 $303\,T + 306$。由会合点引理，类型 I 与 II 合起来至多选出 $303\,T + 7770$ 格。
 
-*三点论证。* 设 $\{l, m\} = \{1, 2\}$。若同一类中选出的格里，凡 $z_m$ 相同的两格都满足 $\lvert d_3 \rvert = \lvert d_l \rvert - 1$，则 $z_m$ 的每个值上至多选出两格：三格按 $z_l$ 排列，相邻间隔 $t, t' \ge 1$，两段高度差的绝对值是 $t - 1$ 与 $t' - 1$，它们的代数和的绝对值至多 $t + t' - 2$，而首尾两格要求它等于 $t + t' - 1$。这样的类至多选出 $2L$ 格。
+**类型 III 的准备。** 由坐标置换与反射，设 $a = (a', -c)$，$c \ge T/2$，$\lvert a_1 \rvert, \lvert a_2 \rvert \le c - 2$；六种对称的方向各自处理。记 $z = z(q) = (x, z_3)$，$x \in \mathbb{Z}^2$，$\lvert x \rvert = \lvert x_1 \rvert + \lvert x_2 \rvert$，$\rho = \max(\lvert x_1 \rvert, \lvert x_2 \rvert)$。
 
-**情形 III.1：某个标签的 $b$ 在前两个坐标中有大坐标。** 类：第一个这样的标签，$b$ 的大坐标的集合 $N$ 与这些坐标的符号 $s_k$，盒。洞 $g_i = z_i + b_i$ 不被 $z_j$ 盖住，所以 $\lvert b_i - d \rvert \ge T + 1 \ge \lvert b_i \rvert - 1$；对 $k \in N$ 有 $\lvert b_{ik} - d_k \rvert = \lvert b_{ik} \rvert - s_k d_k$，其余坐标上至多是 $\lvert b_{ik} \rvert + \lvert d_k \rvert$。交换 $i$ 与 $j$ 再做一次，得
-
-$$
-\Bigl\lvert \sum_{k \in N} s_k d_k \Bigr\rvert \le 1 + \sum_{k \notin N} \lvert d_k \rvert .
-$$
-
-取 $l \in N \cap \{1, 2\}$（两个都在 $N$ 中时取 $l = 1$），$m$ 为前两个坐标中的另一个。$d_m = 0$ 时，上式在 $3 \in N$ 时给出 $\lvert s_l d_l + s_3 d_3 \rvert \le 1$，在 $3 \notin N$ 时给出 $\lvert d_l \rvert \le 1 + \lvert d_3 \rvert$，两种情况下都有 $\lvert d_3 \rvert \ge \lvert d_l \rvert - 1$；与（K）合起来是 $\lvert d_3 \rvert = \lvert d_l \rvert - 1$。由三点论证，每类至多选出 $2L$ 格。
-
-**情形 III.2：五个标签的 $b$ 在前两个坐标中都没有大坐标。** 这时 $b = (b', -h)$，$\lvert b_1 \rvert, \lvert b_2 \rvert < \theta$，$h = T + 1 + w - \lvert b' \rvert > \theta$。同一盒中的两格，洞 $g_i$ 不被 $z_j$ 盖住；因 $h_i > \theta > \lvert d_3 \rvert$，这就是 $\lvert b_i' - d' \rvert + h_i + d_3 \ge T + 1$，也就是
+*次序。* 在按 $z_3$ 递增排序的类中，设 $q_i$ 先于 $q_j$，记 $d' = x_j - x_i$，$\delta = z_{j3} - z_{i3} \ge 0$。由贪心引理 $T + 1 \le \lvert q_j - z_i \rvert = \lvert a_j' + d' \rvert + \lvert \delta - c_j \rvert$；又 $\lvert a_j' \rvert \le T - c_j$，$c_j \ge T/2$。按 $\delta \le c_j$ 与 $\delta > c_j$ 分开，得到下面两式之一：
 
 $$
-d_3 \ge \lvert b_i' \rvert - \lvert b_i' - d' \rvert - w_i . \tag{M}
+\delta \le \lvert d' \rvert - 1, \tag{K}
 $$
 
-记 $z = (x, z_3)$，$x \in \mathbb{Z}^2$，$\lvert x \rvert = \lvert x_1 \rvert + \lvert x_2 \rvert$。按 $z_3$ 与 $\lvert x \rvert$ 的大小再分三种。
+$$
+\delta \ge 2c_j + 1 - \lvert d' \rvert \ge T + 1 - \lvert d' \rvert . \tag{J}
+$$
 
-*III.2a：$z_3 \le \lvert x \rvert$。* 类：满足 $\sigma_1 x_1 + \sigma_2 x_2 = \lvert x \rvert$ 的一组符号 $\sigma$（$x_k = 0$ 时取 $\sigma_k = +1$），盒。经前两个坐标的反射，设类中各格都有 $x_1, x_2 \ge 0$，于是 $z_3 \le x_1 + x_2$。对选出的 $q_j$，记 $p_j = (q_{j1}, q_{j2})$，
+*洞。* 设 $k \in \{1, 2\}$，$s = \pm 1$。格 $v = z + s e_k - e_3$ 满足 $\lvert q - v \rvert \le \lvert a \rvert \le T$，它到 $q$ 的平方欧氏距离比 $z$ 的至多多出 $2\lvert a_k \rvert + 2 - 2c < 0$，所以 $v$ 是亮格。它与 $z$ 的距离是 $2$，由（A），$B_T(v)$ 中有洞 $g$。记 $b = g - z$，则 $\lvert b \rvert \ge T + 1$ 而 $\lvert b - s e_k + e_3 \rvert \le T$。两者之差是两项之和，每项为 $\pm 1$，所以两项都是 $+1$，即 $s b_k \ge 1$，$b_3 \le -1$，并且 $\lvert b \rvert = T + 1 + w$，$w \in \{0, 1\}$。记 $b = (b', -h)$，$h \ge 1$。$S$ 中没有洞，故 $\lvert g \rvert \ge T + 1$。
+
+*高度的上界。* 对符号 $\varepsilon = (\varepsilon_1, \varepsilon_2)$ 记 $\varphi_\varepsilon(z) = z_3 + \varepsilon \cdot x - 2T$。因 $z_3 = q_3 + c$，$x = q' - a'$，其中 $q' = (q_1, q_2)$，对每个 $\varepsilon$ 有
+
+$$
+\varphi_\varepsilon(z) = q_3 + \varepsilon \cdot q' + c - \varepsilon \cdot a' - 2T \le \lvert q \rvert + \lvert a \rvert - 2T \le 0 , \tag{1}
+$$
+
+所以 $\lvert x \rvert + z_3 \le 2T$。下面按 $z_3$ 与 $\lvert x \rvert$ 的大小分三段。
+
+**低格：$z_3 \le \lvert x \rvert$，每个方向至多 $32\,T + 12$ 格。** 由 $q_3 + c = z_3 \le \lvert q' \rvert + \lvert a' \rvert \le (T - \lvert q_3 \rvert) + (T - c)$ 得 $q_3 + \lvert q_3 \rvert \le 2T - 2c \le T$，故 $q_3 \le T/2$。类：满足 $\sigma_1 x_1 + \sigma_2 x_2 = \lvert x \rvert$ 的一组符号 $\sigma$（$x_k = 0$ 时取 $\sigma_k = +1$），以及 $q_3$ 所在的区间 $[-T, -T/2]$、$(-T/2, 0]$ 或 $(0, T/2]$。经前两个坐标的反射，设类中各格都有 $x_1, x_2 \ge 0$。对选出的 $q_j$，记 $p_j = (q_{j1}, q_{j2})$，
 
 $$
 \Delta_j = T + q_{j3} - q_{j1} - q_{j2} \ge 0, \qquad \kappa_j = \tfrac{1}{2}(x_{j1} + x_{j2} - z_{j3}) \ge 0 .
 $$
 
-同一盒中 $z_{j3} \ge q_{i3}$，用 $\lvert t \rvert = 2t^{+} - t$ 展开得 $\lvert q_i - z_j \rvert = T + 2\bigl[\sum_k (x_{jk} - p_{ik})^{+} - \kappa_j - \Delta_i/2\bigr]$，所以
+同一类中 $z_{j3} \ge q_{j3} + T/2 \ge q_{i3}$，用 $\lvert t \rvert = 2t^{+} - t$ 展开得 $\lvert q_i - z_j \rvert = T + 2\bigl[\sum_k (x_{jk} - p_{ik})^{+} - \kappa_j - \Delta_i/2\bigr]$，所以
 
 $$
 z_j \text{ 盖住 } q_i \iff \sum_{k=1,2} (x_{jk} - p_{ik})^{+} \le \kappa_j + \Delta_i/2 . \tag{P}
@@ -701,29 +707,86 @@ $$
 \sum_k (x_{jk} - p_{ik})^{+} \le \sum_k (x_{jk} - y_{ik})^{+} + \sum_k (y_{ik} - p_{ik})^{+} \le \sum_k (x_{jk} - y_{jk})^{+} + \Delta_i/2 \le \kappa_j + \Delta_i/2 ,
 $$
 
-即 $z_j$ 盖住 $q_i$。本类按 $y_1 + y_2$ 递增排序：$q_j$ 先于 $q_i$ 时不能有 $y_j \le y_i$；而 $y_i \le y_j$ 会迫使 $y_i = y_j$，同样不可能。所以选出各格的 $y$ 两两不可比，第一个坐标互不相同。$y_{j1}$ 是半整数，介于 $p_{j1}$ 与 $x_{j1}$ 之间，落在一个长度小于 $3\theta$ 的区间里，所以每类至多选出 $6\theta + 1$ 格。
+即 $z_j$ 盖住 $q_i$。本类按 $y_1 + y_2$ 递增排序：$q_j$ 先于 $q_i$ 时不能有 $y_j \le y_i$；而 $y_i \le y_j$ 会迫使 $y_i = y_j$，同样不可能。所以选出各格的 $y$ 两两不可比，第一个坐标是互不相同的半整数。若 $p_1 < 0$，则因 $x_1 \ge 0$ 有 $\lvert p_1 \rvert \le \lvert a_1 \rvert \le T - c \le T/2$，故 $y_1 \ge -T/2$；另一方面 $y_1 \le p_1 + \Delta/2 = (T + q_3 + p_1 - p_2)/2 \le (2T + q_3 - \lvert q_3 \rvert)/2 = T - (-q_3)^{+}$。$q_3$ 的三个区间因此依次给出至多 $2T + 1$、$3T + 1$、$3T + 1$ 格，四组符号共 $32\,T + 12$ 格。
 
-*III.2b：$z_3 = \lvert x \rvert + 1$。* 类与反射同上，于是 $z_3 = x_1 + x_2 + 1$，$d_3 = d_1 + d_2$。若 $d_1 d_2 \ge 0$，则 $\lvert d_3 \rvert = \lvert d_1 \rvert + \lvert d_2 \rvert$，与（K）矛盾。所以选出各格的 $x_1$ 互不相同，每类至多 $L$ 格。
+**边界格：$z_3 = \lvert x \rvert + 1$，每个方向至多 $8\,T$ 格。** 类：同上的符号 $\sigma$，按 $z_3$ 递增排序；反射后设 $x_1, x_2 \ge 0$。由（1）$2\lvert x \rvert + 1 \le 2T$，故 $\lvert x \rvert \le T - 1$。若选出的两格逐坐标有 $x_i \le x_j$，则高度差 $\delta = \lvert d' \rvert$，（K）不成立，（J）给出 $\delta \ge (T+1)/2$。三格成链就要求高度差至少为 $T + 1 > T - 1$，不可能。所以链至多含两格，选出的格是两个反链的并；每个反链中 $x_1$ 互不相同，取值在 $[0, T-1]$ 中，每组符号至多 $2T$ 格。
 
-*III.2c：$z_3 \ge \lvert x \rvert + 2$。* 对符号 $\varepsilon = (\varepsilon_1, \varepsilon_2)$ 记 $\varphi_\varepsilon(z) = z_3 + \varepsilon \cdot x - 2T$。由 $q \in S$ 得 $q_3 + \varepsilon \cdot (x + a') \le T$，而 $q_3 = z_3 - c$，所以对每个 $\varepsilon$，
-
-$$
-\varphi_\varepsilon(z) \le c - \varepsilon \cdot a' - T \le \lvert a \rvert - T \le 0 . \tag{1}
-$$
-
-设 $g = z + b$ 是标签 $(k, s)$ 的洞。$\lvert g \rvert \ge T + 1$，故有符号 $(\varepsilon, \varepsilon_3)$ 使 $\varepsilon \cdot (x + b') + \varepsilon_3 (z_3 - h) \ge T + 1$。$\varepsilon_3 = -1$ 会给出 $z_3 \le \lvert x \rvert + 1$，已排除；所以 $\varepsilon_3 = +1$，代入 $h$ 得
+**高格：$z_3 \ge \lvert x \rvert + 2$。** 取 $k$ 使 $\lvert x_k \rvert = \rho$（相等时取 $k = 1$），$s = -\operatorname{sgn} x_k$（$x_k = 0$ 时取 $s = +1$），取定 $(k, s)$ 的洞 $g = z + b$。每个暗格只用这一个洞。$\lvert g \rvert \ge T + 1$，故有符号 $(\varepsilon, \varepsilon_3)$ 使 $\varepsilon \cdot (x + b') + \varepsilon_3 (z_3 - h) \ge T + 1$。$\varepsilon_3 = -1$ 会给出 $z_3 \le \lvert x \rvert + \lvert b \rvert - T - 1 \le \lvert x \rvert + 1$，已排除；所以 $\varepsilon_3 = +1$，代入 $h = T + 1 + w - \lvert b' \rvert$ 得
 
 $$
 \varphi_\varepsilon(z) \ge 2 + w - 2\beta, \qquad \beta = \sum_{m \in \{1,2\},\ \varepsilon_m b_m > 0} \lvert b_m \rvert . \tag{2}
 $$
 
-为四个洞各取定这样一个 $\varepsilon$。由（1）与（2），$\beta \ge 1$。
+取定这样一个 $\varepsilon$。由（1）与（2），$\beta \ge 1$。令 $R = \lfloor T/3 \rfloor$，分三种情形：（a）某个 $l \in \{1, 2\}$ 有 $\lvert b_l \rvert \ge R$；（b）不属于（a），且恰有一个 $l$ 使 $\varepsilon_l b_l > 0$；（c）不属于（a），且两个坐标都如此。
 
-先看有**好洞**的格：某个标签 $(k, s)$ 的洞取定的 $\varepsilon$ 满足 $\varepsilon_k = -s$；取第一个这样的标签。因 $s b_k \ge 1$，坐标 $k$ 不计入 $\beta$，所以对另一个坐标 $l$ 有 $\varepsilon_l b_l = \beta =: E \ge 1$。类：这个标签，$\varepsilon$，盒。设同一类中两格的 $x_k$ 相同，由（K）它们的 $x_l$ 不同，记 $z_i = z_j + (t\,\varepsilon_l e_l,\ \delta)$，$t \ge 1$，$\delta$ 是第三个坐标之差。对 $q_j$ 的这个洞用（M），得 $\delta \ge E_j - \lvert E_j - t \rvert - w_j = 2\min(t, E_j) - t - w_j$，于是 $\varphi_\varepsilon(z_i) = \varphi_\varepsilon(z_j) + \delta + t \ge \varphi_\varepsilon(z_j) + 2\min(t, E_j) - w_j$。若 $t \ge E_j$，由（2）得 $\varphi_\varepsilon(z_i) \ge 2$，与（1）矛盾。所以 $t < E_j$，$\delta \ge t - 1$，再由（K）得 $\delta = t - 1$。由三点论证，每类至多选出 $2L$ 格。
+**情形（a）与（b）：每个方向至多 $232\,T/3 + 40$ 格。** 类：（a）中取一个这样的 $l$，（b）中取那个 $l$，令 $\sigma = \operatorname{sgn} b_l$（在（b）中 $\sigma = \varepsilon_l$），以 $(l, \sigma)$ 为标签，共 $4$ 个；再按 $z_3 \le 2T/3$、$2T/3 < z_3 \le 4T/3$、$z_3 > 4T/3$ 分为三层。各类按 $z_3$ 递增排序。（a）与（b）的格可以混在同一类中，因为下面对两格的比较只用到其中一格 $q_j$ 的洞与符号，以及（1）对另一格成立。同一层中高度差不超过 $2T/3$，所以 $\lvert d' \rvert \le R$ 时（J）不成立，（K）给出 $\lvert \delta \rvert \le \lvert d' \rvert - 1$；特别地，选出的两格不会有相同的 $x$。
 
-再看**没有好洞**的格：四个标签 $(k, s)$ 的洞取定的 $\varepsilon$ 都满足 $\varepsilon_k = s$。记 $R$ 为这四个洞的 $\lvert b' \rvert$ 的最大值，$1 \le R < 2\theta$。由（2），四个 $\varepsilon$ 都满足 $\varepsilon \cdot x + z_3 \ge 2T + 2 - 2R$；由（1），$\lvert x \rvert + z_3 \le 2T$；所以 $\lvert x \rvert - \varepsilon \cdot x \le 2R - 2$。若 $x_k \ne 0$，取 $s = -\operatorname{sgn} x_k$ 的标签 $(k, s)$，它的 $\varepsilon$ 使 $\lvert x_k \rvert - \varepsilon_k x_k = 2\lvert x_k \rvert$，故 $\lvert x_k \rvert \le R - 1$：这样的格到竖直轴的距离以它自己的洞的尺度为界。类：满足 $2^\nu \le R < 2^{\nu+1}$ 的 $\nu$，取到 $R$ 的标签，这个洞的一个满足 $\lvert b_m \rvert \ge R/2$ 的坐标 $m$ 与 $b_m$ 的符号 $s$，盒。固定 $x$ 的另一个坐标（少于 $2^{\nu+2}$ 个值），把 $x_m$ 的少于 $2^{\nu+2}$ 个可能值切成至多 $9$ 段，每段是 $\lceil 2^{\nu-1} \rceil$ 个相继的整数。同一段中的两格，设 $z_i = z_j + (t\,s\,e_m,\ \delta)$，$1 \le t < 2^{\nu-1} \le \lvert b_{jm} \rvert$；对 $q_j$ 的取到 $R$ 的那个洞用（M）得 $\delta \ge t - w_j \ge t - 1$，再由（K）得 $\delta = t - 1$。由三点论证，每段至多选出 $2$ 格（$\nu = 0$ 时一段只有一个值，由（K）至多 $1$ 格）。所以每类至多 $72 \cdot 2^\nu$ 格；对 $\nu$ 求和是几何级数，$2^\nu \le R < 2\theta$，合计至多 $288\,\theta$ 格。
+*高度差恰为 $t - 1$。* 设同一类中选出的两格满足 $z_i = z_j + (t\sigma e_l,\ \delta)$，$1 \le t \le R$，则 $\lvert \delta \rvert = t - 1$。记 $E = \lvert b_{jl} \rvert$，$h$、$w$、$\varepsilon$ 也取 $q_j$ 的。$q_j$ 的洞不被 $z_i$ 盖住，即
 
-**合计。** 各情形的标签个数都是绝对常数，每一类（最后一种情形中是对 $\nu$ 求和后的每一族）选出 $O(T)$ 格。粗略地数：每个盒中情形 II 至多 $12L$ 格，情形 III 的六种对称情形各至多 $6090\,L$ 格，共至多 $80^3$ 个盒，再加情形 I 的 $97^3$ 格，得 $C < 2 \times 10^9$。这个常数未作优化。
+$$
+\lvert E - t \rvert - E + \lvert h + \delta \rvert - h \ge -w . \tag{M}
+$$
+
+在（a）中 $t \le R \le E$，（M）给出 $\lvert \delta \rvert \ge t - w \ge t - 1$。在（b）中 $\lvert b_1 \rvert, \lvert b_2 \rvert \le R - 1$，故 $h \ge T + 3 - 2R > R > \lvert \delta \rvert$，（M）成为 $\lvert E - t \rvert - E + \delta \ge -w$。$t \le E$ 时 $\delta \ge t - w \ge t - 1$；$t > E$ 时 $\delta \ge 2E - t - w$，而（2）中 $\beta = E$，于是 $\varphi_\varepsilon(z_i) = \varphi_\varepsilon(z_j) + t + \delta \ge (2 + w - 2E) + (2E - w) = 2$，与（1）矛盾。各种情形下都与（K）合成 $\lvert \delta \rvert = t - 1$。
+
+*每条线段上的个数。* 固定前两个坐标中 $l$ 以外的那个，得到一条直线。同一类在其上选出的三格，相邻间隔为 $t, t'$ 时不能有 $t + t' \le R$：两段高度差的绝对值是 $t - 1$ 与 $t' - 1$，代数和的绝对值至多 $t + t' - 2$，而首尾两格要求它等于 $t + t' - 1$。所以 $R + 1$ 个相继的格中至多选出两格，$L + 1$ 个相继的格中至多选出 $2\lfloor L/(R+1) \rfloor + 2$ 格；注意 $R + 1 \ge (T+1)/3$。
+
+*线段的长度。* 由对称看标签 $(1, +)$。若 $k = 1$，则 $s b_1 \ge 1$ 给出 $s = +1$，即 $x_1 \le 0$；若 $k = 2$，则 $\lvert x_1 \rvert < \lvert x_2 \rvert$。所以总有 $x_1 \le \lvert x_2 \rvert$。在 $\lvert x \rvert \le r$ 的一层里，直线 $x_2 = y$ 上 $x_1$ 介于 $-(r - \lvert y \rvert)$ 与 $\min(\lvert y \rvert,\ r - \lvert y \rvert)$ 之间，故 $L \le \min(r,\ 2(r - \lvert y \rvert))$。中间一层里 $\lvert x \rvert \le \min(z_3 - 2,\ 2T - z_3) \le T - 1$，外面两层里 $\lvert x \rvert \le 2T/3$，由此得下表。
+
+| 层 | 每条直线至多选出的格数 | 对 $y$ 求和 |
+| :--- | :--- | :--- |
+| 中间一层，$r = T - 1$ | $6$；$\lvert y \rvert > 2T/3$ 时 $4$；$\lvert y \rvert > 5T/6$ 时 $2$ | $2(2T - 1) + 2(5T/3 + 1) + 2(4T/3 + 1) = 10\,T + 2$ |
+| 外面两层，$r = 2T/3$ | $4$；$\lvert y \rvert > T/2$ 时 $2$ | 每层 $2(4T/3 + 1) + 2(T + 1) = 14\,T/3 + 4$ |
+
+每个标签合计 $58\,T/3 + 10$ 格，四个标签共 $232\,T/3 + 40$ 格。
+
+**情形（c）：每个方向至多 $200\,T/3 + 120$ 格。** 这时 $E_m = \varepsilon_m b_m$ 满足 $1 \le E_m \le R - 1$（$m = 1, 2$），$\beta = E_1 + E_2 = \lvert b' \rvert$，$h = T + 1 + w - \beta \ge T + 3 + w - 2R \ge R + 3$，并且 $\varepsilon_k = s$。取 $l_0$ 为 $E_m$ 较大的坐标（相等时取 $1$），$E = E_{l_0} \ge \beta/2$，$E' \le R - 1$ 是另一个。记 $f = 2T - \lvert x \rvert - z_3 \ge 0$，$l$ 是前两个坐标中 $k$ 以外的那个，
+
+$$
+\Psi = \begin{cases} 2\lvert x_k \rvert + f, & l_0 = k, \\ 2\lvert x_k \rvert + (\lvert x_l \rvert - \varepsilon_l x_l) + f, & l_0 = l . \end{cases}
+$$
+
+第二式就是 $-\varphi_\varepsilon(z)$，第一式不超过它。由（2），$2\rho \le \Psi \le 2\beta - 2 - w \le 4R - 6 < 4T/3$，特别地 $\rho < 2T/3$。类：$k$；$l_0$；$l_0 = k$ 时取 $s$，$l_0 = l$ 时取 $\varepsilon_l$；以及 $\Psi < 2T/3$（**浅**）或 $\Psi \ge 2T/3$（**深**）。各类按 $z_3$ 递增排序。同一类中 $\Psi$ 的两个值之差小于 $2T/3$。
+
+同一类中选出的两格不会有相同的 $x$：$d' = 0$ 时（K）要求 $\delta \le -1$，不可能；（J）给出高度差至少 $T + 1$，两格的 $\Psi$ 就相差至少 $T + 1$，而同一类中 $\Psi$ 的差小于 $2T/3$。
+
+*两格的比较。* 设同一类中选出的两格在 $l_0$ 以外的那个水平坐标上相同，$z_i = z_j + (t\sigma e_{l_0},\ \delta)$，$\sigma = \varepsilon_{l_0}$，$t \ge 1$。$l_0 = k$ 时沿 $\sigma = s$ 移动使 $\lvert x_k \rvert$ 减少 $t$；两种定义下都有 $\Psi_i = \Psi_j - t - \delta$。$q_j$ 的洞不被 $z_i$ 盖住，（M）在这里同样成立，其中 $E, h, w$ 取 $q_j$ 的。
+
+| 范围 | （M）与同类条件给出 | 结论 |
+| :--- | :--- | :--- |
+| $\delta \ge -h$，$t \le E$ | $\delta \ge t - w \ge 0$；（J）会给出 $\Psi_i \le \Psi_j - (T + 1)$，不可能，故（K）成立 | $\delta = t - 1$（**陡**），$\Psi_i = \Psi_j - (2t - 1)$ |
+| $\delta \ge -h$，$t > E$ | $t + \delta \ge 2E - w$，而 $4E \ge 2\beta \ge \Psi_j + 2 + w$ | $\Psi_i + 1 \le (\Psi_j + 1)/2$（**减半**） |
+| $\delta < -h$，$t \le E$ | $\Psi_i - \Psi_j = \lvert \delta \rvert - t \ge 2h - w > 2T/3$ | 不可能 |
+| $\delta < -h$，$t > E$ | $\lvert \delta \rvert - t \ge 2h + 2E - 2t - w$，左边小于 $2T/3$，而 $h + E = T + 1 + w - E' \ge 2T/3 + 2 + w$ | $t > T/3 + 1$ |
+
+所以在跨度不超过 $T/3 + 1$ 的线段上，沿 $\sigma$ 方向 $\Psi$ 严格递减，且只出现陡与减半两种关系。三格不能两两为陡，因为 $(t - 1) + (t' - 1) \ne t + t' - 1$。于是线段上相继的三格中，第三格的 $\Psi + 1$ 至多是第一格的一半。由此：
+
+- 深的类在这样一条线段上至多选出 $2$ 格，否则第三格的 $\Psi + 1 < (4T/3 + 1)/2 < 2T/3 + 1$；
+- 记 $A_0 = 2T/3 + 1$。浅的类若在这样一条线段上满足 $\Psi \ge \lambda$，则至多选出 $2 + 2 \cdot \#\{m \ge 1 : \lambda + 1 \le A_0/2^m\}$ 格。
+
+下面还用到 $\#\{y \in \mathbb{Z} : 2\lvert y \rvert + 1 \le A\} \le A$。
+
+*$l_0 = k$（标签 $(k, s)$，$4$ 个）。* 直线为 $x_l = y$，$\lvert y \rvert \le \lvert x_k \rvert$。深的类：$\lvert x_k \rvert$ 的范围 $[0, T/3]$ 与 $(T/3, 2T/3)$ 是两条线段，$\lvert y \rvert > T/3$ 时只用到后一条，合计至多 $2(4T/3 + 1) + 2(2T/3 + 1) = 4\,T + 4$ 格。浅的类：$2\lvert x_k \rvert \le \Psi < 2T/3$，只有一条线段，$\lambda = 2\lvert y \rvert$，合计至多 $2A_0 + 2A_0(\tfrac{1}{2} + \tfrac{1}{4} + \cdots) = 4A_0 = 8\,T/3 + 4$ 格。每个标签至多 $20\,T/3 + 8$ 格。
+
+*$l_0 = l$（标签 $(k, \varepsilon_l)$，$4$ 个）。* 直线为 $x_k = X$，$x_l \in [-\lvert X \rvert, \lvert X \rvert]$，$\lvert X \rvert < 2T/3$。$\lvert X \rvert$ 不超过 $T/6$、$T/3$、$T/2$、$2T/3$ 时，这 $2\lvert X \rvert + 1$ 格依次可分成 $1$、$2$、$3$、$4$ 条线段。深的类至多 $2\bigl[(4T/3 + 1) + (T + 2) + (2T/3 + 2) + (T/3 + 2)\bigr] = 20\,T/3 + 14$ 格。浅的类中 $\lvert X \rvert < T/3$，$\lambda = 2\lvert X \rvert$；$\lvert X \rvert > T/6$ 时有两条线段，这时 $\lambda + 1 > A_0/2$，每条至多 $2$ 格，合计至多 $4A_0 + 2(T/3 + 2) = 10\,T/3 + 8$ 格。每个标签至多 $10\,T + 22$ 格。
+
+八个标签共 $4(20\,T/3 + 8) + 4(10\,T + 22) = 200\,T/3 + 120$ 格。
+
+**合计。** 类型 III 的每个方向至多选出 $(32\,T + 12) + 8\,T + (232\,T/3 + 40) + (200\,T/3 + 120) = 184\,T + 172$ 格，六个方向共 $1104\,T + 1032$ 格；加上类型 I 与 II 的 $303\,T + 7770$ 格，$T \ge 35$ 时
+
+$$
+W(T) \le 1407\,T + 8802 .
+$$
+
+因 $8802/35 < 252$，右边小于 $1659\,T$；连同 $T \le 34$ 的情形，对每个 $T \ge 1$ 有 $W(T) \le 1660\,T$。这些常数未作优化。
+
+**极限上界 $\limsup_{T \to \infty} W(T)/T \le 1194$（`手工推导`）。** 固定 $0 < \mu < 1/12$，把类型 I 与 II 的分界 $5T/6$ 换成 $(1 - \mu)T$，把 $m_3$ 的分界 $T/12$ 换成 $\mu T$，类型 III 不变。类型 I 用半径 $\lfloor \mu T/2 \rfloor$ 的球，类型 II 中 $m_3 \ge \mu T$ 的部分用网格宽 $\lceil \mu T \rceil$，两处选出的格数都以只依赖 $\mu$ 的常数为界。其余的格有 $m_3 < \mu T$：$m_1 < T/2$ 时 $m_2 > (\tfrac{1}{2} - 2\mu)T$，否则 $m_2 \ge T/2 - 1$，所以 $m_1$ 与 $m_2$ 都不小于 $M = \lfloor (\tfrac{1}{2} - 2\mu)T \rfloor - 1$。两个坐标用同一网格宽 $M$，只需区分 $3$ 个无序对 $\{k, l\}$。记 $g_k = iM$，$g_l = jM$，则 $\lvert q_k \rvert \ge (\lvert i \rvert - 1)M + 1$（$i \ne 0$），对 $q_l$ 同理；因 $3(\tfrac{1}{2} - 2\mu) > 1$，$T$ 充分大时 $\lvert i \rvert, \lvert j \rvert \le 3$，并且
+
+$$
+\lvert g_m \rvert \le T - \bigl[(\lvert i \rvert - 1)^{+} + (\lvert j \rvert - 1)^{+}\bigr] M .
+$$
+
+方括号的值为 $0$ 的有 $9$ 对 $(i, j)$，为 $1$ 的有 $12$ 对，为 $2$ 的有 $16$ 对，更大的在 $T$ 充分大时不出现，所以每个无序对给出至多 $2T\bigl[9 + 12(\tfrac{1}{2} + 2\mu) + 16 \cdot 4\mu\bigr] + O(1) = (30 + 176\mu)T + O(1)$ 格，其中 $O(1)$ 以绝对常数为界。加上类型 III 的 $1104\,T + 1032$ 格，$\limsup W(T)/T \le 1194 + 528\mu$；靠近暗格的证书中心只需 $192\,T + 193$ 格，不影响这个界。令 $\mu \to 0$ 即得。
 
 **下界的构型。** 设 $T \ge 4$。本段把格写作 $(x, y, h)$，$\alpha, \beta, \gamma$ 记非负整数，“$\pm$”都加在 $y$ 上。暗格集 $D_T$ 由下表各格组成，共 $12T - 11$ 格，关于 $y \mapsto -y$ 对称。
 
@@ -731,68 +794,67 @@ $$
 | :--- | :--- | :--- |
 | $N$ | $(0, 0, -2)$ | $1$ |
 | 上环 | $(-\alpha, \pm\beta, T+1)$，$\alpha + \beta \in \{T-1,\ T-2\}$ | $4T - 4$ |
-| 侧环 | $(T+1, \pm\beta, \gamma)$，$\beta + \gamma = T-2$；或 $\beta + \gamma = T-1$ 且 $\beta, \gamma \ge 1$ | $4T - 7$ |
-| 下环 | $(-\alpha, \pm\beta, -T)$，$\alpha + \beta = T$ 且 $\beta \ge 2$；或 $\alpha + \beta = T-1$ 且 $\beta \ge 1$ | $4T - 4$ |
+| 侧环 | $(T+1, \pm\beta, \gamma)$，$\beta + \gamma = T-2$；或 $\beta + \gamma = T-1$ 且 $\beta \ge 1$ | $4T - 5$ |
+| 下环 | $(-\alpha, \pm\beta, -T)$，$\alpha + \beta = T$ 且 $\alpha \ge 1$、$\beta \ge 2$；或 $\alpha + \beta = T-1$ 且 $\beta \ge 1$ | $4T - 6$ |
 | $E$ | $(-(T-1), 0, T-1)$ | $1$ |
-| $G_{\pm}$ | $(1, \pm(2T-1), 0)$ | $2$ |
+| $G_{\pm}$ | $(0, \pm 2T, 0)$ | $2$ |
 
-下面证明：原点是 $D_T$ 唯一的证书中心，它的最小证书恰有 $12T - 17$ 格；于是 $T \ge 4$ 时 $W(T) \ge 12T - 17$。记 $S = B_T(0)$。由对称，下面出现的格都设 $y \ge 0$，暗格也只看 $y \ge 0$ 的：把 $y < 0$ 的暗格反射过来仍是暗格，它到 $y \ge 0$ 的格的距离不增大。
+下面证明：$T \ge 5$ 时，原点是 $D_T$ 唯一的证书中心，它的最小证书恰有 $12T - 15$ 格；于是 $T \ge 5$ 时 $W(T) \ge 12T - 15$（`手工推导`）。$T = 4$ 时逐格检验给出同一结论，最小证书有 $33$ 格，于是 $W(4) \ge 33$（`NUM`）。记 $S = B_T(0)$。由对称，下面出现的格都设 $y \ge 0$，暗格也只看 $y \ge 0$ 的：把 $y < 0$ 的暗格反射过来仍是暗格，它到 $y \ge 0$ 的格的距离不增大。
 
-*原点是证书中心。* 取 $u = (x, y, h) \in S$。$N$ 盖住 $h \le -1$ 的格与 $\lvert u \rvert \le T - 2$ 的格，剩下 $h \ge 0$、$\lvert u \rvert \in \{T-1, T\}$ 的格。$x \le 0$、$h \ge 1$ 时，在上环上取 $\alpha \ge -x$、$\beta \ge y$、$\alpha + \beta = \lvert u \rvert - 1$ 的格，它与 $u$ 相距 $T$。$x \le 0$、$h = 0$ 时，$(x, y, -T)$ 若在下环中，与 $u$ 相距 $T$；否则 $u$ 是 $(-T, 0, 0)$、$(-(T-1), 1, 0)$ 或 $(-(T-1), 0, 0)$，与 $E$ 的距离不超过 $T$。$x \ge 1$ 时，在侧环上取 $\beta \ge y$、$\gamma \ge h$、$\beta + \gamma = \lvert u \rvert - 1$ 的格，它与 $u$ 相距 $T$；取不到的只有 $(1, T-1, 0)$ 与 $(1, 0, T-1)$，分别与 $G_+$、$E$ 相距 $T$。
+*原点是证书中心。* 取 $u = (x, y, h) \in S$。$N$ 盖住 $h \le -1$ 的格与 $\lvert u \rvert \le T - 2$ 的格，剩下 $h \ge 0$、$\lvert u \rvert \in \{T-1, T\}$ 的格。$x \le 0$、$h \ge 1$ 时，在上环上取 $\alpha \ge -x$、$\beta \ge y$、$\alpha + \beta = \lvert u \rvert - 1$ 的格，它与 $u$ 相距 $T$。$x \le 0$、$h = 0$ 时，$(x, y, -T)$ 若在下环中，与 $u$ 相距 $T$；否则 $u$ 是 $(0, T, 0)$，与 $G_+$ 相距 $T$，或是 $(-T, 0, 0)$、$(-(T-1), 1, 0)$、$(-(T-1), 0, 0)$ 之一，与 $E$ 的距离不超过 $T$。$x \ge 1$ 时，在侧环上取 $\beta \ge y$、$\gamma \ge h$、$\beta + \gamma = \lvert u \rvert - 1$ 的格，它与 $u$ 相距 $T$；取不到的只有 $(1, 0, T-1)$，它与 $E$ 相距 $T$。
 
-*只由一个暗格盖住的格。* 下表的每个格 $p$ 都在 $S$ 中，右列的暗格与它相距不超过 $T$，其余暗格与它的距离都至少为 $T + 1$；各行给出的暗格互不相同，共 $12T - 17$ 个。
+*只由一个暗格盖住的格。* 下表的每个格 $p$ 都在 $S$ 中，右列的暗格与它相距不超过 $T$，其余暗格与它的距离都至少为 $T + 1$；各行给出的暗格互不相同，共 $12T - 15$ 个。
 
 | $p$ | 盖住它的唯一暗格 | 个数 |
 | :--- | :--- | :--- |
 | $(-\alpha, \pm\beta, 1)$，$\alpha + \beta \in \{T-1,\ T-2\}$，$\alpha \le T-3$ | $(-\alpha, \pm\beta, T+1)$ | $4T - 8$ |
-| $(1, \pm\beta, \gamma)$，$(\beta, \gamma)$ 取遍侧环的参数 | $(T+1, \pm\beta, \gamma)$ | $4T - 7$ |
-| $(-\alpha, \pm\beta, 0)$，$\alpha + \beta = T$ 且 $1 \le \alpha \le T-2$；或 $\alpha + \beta = T-1$ 且 $\alpha \le T-2$ | $(-\alpha, \pm\beta, -T)$ | $4T - 6$ |
-| $(0, 0, 0)$；$(-T, 0, 0)$；$(1, \pm(T-1), 0)$ | $N$；$E$；$G_{\pm}$ | $4$ |
+| $(1, \pm\beta, \gamma)$，$(\beta, \gamma)$ 取遍侧环的参数 | $(T+1, \pm\beta, \gamma)$ | $4T - 5$ |
+| $(-\alpha, \pm\beta, 0)$，$(\alpha, \beta)$ 取遍下环的参数 | $(-\alpha, \pm\beta, -T)$ | $4T - 6$ |
+| $(0, 0, 0)$；$(-T, 0, 0)$；$(0, \pm T, 0)$ | $N$；$E$；$G_{\pm}$ | $4$ |
 
-核对如下。前三行的 $p$ 与同一个环上别的暗格在环所在的坐标上已相差 $T$，其余坐标不全相同；$y < 0$ 的暗格反射过来若恰是右列那个暗格，它与 $p$ 的距离是 $T + 2\beta > T$。第一行的 $p = (-\alpha, \beta, 1)$：与 $N$ 相距 $\alpha + \beta + 3$，与 $E$ 相距 $2\beta + (T - 1 - \alpha - \beta) + T - 2$，与 $G_+$ 相距 $2T + 1 + \alpha - \beta$，与侧环在 $x$ 上、与下环在 $h$ 上至少相差 $T + 1$。第二行的 $p = (1, \beta, \gamma)$：与 $N$ 相距 $\beta + \gamma + 3$，与 $E$ 相距 $T + \beta + (T - 1 - \gamma)$，与 $G_+$ 相距 $2T - 1 - \beta + \gamma$，与上环的格至少相距 $1 + (T - 2 - \beta) + (T + 1 - \gamma)$，与下环的格至少相距 $1 + T + \gamma$。第三行的 $p = (-\alpha, \beta, 0)$：与 $N$ 相距 $\alpha + \beta + 2$，与 $E$ 相距 $2\beta + (T - 1 - \alpha - \beta) + T - 1$，与 $G_+$ 相距 $2T + \alpha - \beta$，与上环在 $h$ 上、与侧环在 $x$ 上至少相差 $T + 1$。在表中的参数范围内这些数都不小于 $T + 1$。末行：$N$ 以外的暗格范数都至少为 $2T - 2 > T$，所以原点只由 $N$ 盖住；$(-T, 0, 0)$ 与 $N$ 相距 $T + 2$，与下环的格 $(-\alpha, \beta, -T)$ 相距 $(T - \alpha) + \beta + T \ge T + 1$，与其余暗格在一个坐标上至少相差 $T + 1$；$(1, T-1, 0)$ 与 $N$ 相距 $T + 2$，与侧环的格 $(T+1, \beta, \gamma)$ 相距 $T + (T - 1 - \beta) + \gamma \ge T + 1$，与下环的格至少相距 $1 + T$，与 $E$、$G_-$ 相距 $3T - 2$，与上环在 $h$ 上相差 $T + 1$。
+核对如下。前三行的 $p$ 与同一个环上别的暗格在环所在的坐标上已相差 $T$，其余坐标不全相同；$y < 0$ 的暗格反射过来若恰是右列那个暗格，它与 $p$ 的距离是 $T + 2\beta > T$。第一行的 $p = (-\alpha, \beta, 1)$：与 $N$ 相距 $\alpha + \beta + 3$，与 $E$ 相距 $2\beta + (T - 1 - \alpha - \beta) + T - 2$，与 $G_+$ 相距 $2T + 1 + \alpha - \beta$，与侧环在 $x$ 上、与下环在 $h$ 上至少相差 $T + 1$。第二行的 $p = (1, \beta, \gamma)$：与 $N$ 相距 $\beta + \gamma + 3$，与 $E$ 相距 $T + \beta + (T - 1 - \gamma)$，与 $G_+$ 相距 $2T + 1 - \beta + \gamma$，与上环的格至少相距 $1 + (T - 2 - \beta) + (T + 1 - \gamma)$，与下环的格至少相距 $1 + T + \gamma$。第三行的 $p = (-\alpha, \beta, 0)$：与 $N$ 相距 $\alpha + \beta + 2$，与 $E$ 相距 $2\beta + (T - 1 - \alpha - \beta) + T - 1$，与 $G_+$ 相距 $2T + \alpha - \beta$，与上环在 $h$ 上、与侧环在 $x$ 上至少相差 $T + 1$。在表中的参数范围内这些数都不小于 $T + 1$。末行：$N$ 以外的暗格范数都至少为 $2T - 2 > T$，所以原点只由 $N$ 盖住；$(-T, 0, 0)$ 与 $N$ 相距 $T + 2$，与下环的格 $(-\alpha, \beta, -T)$ 相距 $(T - \alpha) + \beta + T \ge T + 1$，与 $G_+$ 相距 $3T$，与上环、侧环在一个坐标上至少相差 $T + 1$；$(0, T, 0)$ 与 $N$ 相距 $T + 2$，与下环的格相距 $\alpha + (T - \beta) + T$，在 $\alpha + \beta = T$ 时等于 $T + 2\alpha \ge T + 2$，在 $\alpha + \beta = T - 1$ 时等于 $T + 1 + 2\alpha$，与 $E$ 相距 $3T - 2$，与 $G_-$ 相距 $3T$，与上环在 $h$ 上、与侧环在 $x$ 上相差 $T + 1$。
 
-所以以原点为中心的证书必须含这 $12T - 17$ 个暗格。它们已经盖住 $S$：其余六个暗格是上环中 $\alpha \ge T - 2$ 的四格与下环的 $(0, \pm T, -T)$，前一段的覆盖里非用它们不可的格只有 $(0, T, 0)$，它与 $G_+$ 相距 $T$，以及 $(-(T-2), 0, 2)$、$(-(T-2), 1, 1)$、$(-(T-1), 0, 1)$、$(-(T-2), 0, 1)$，它们与 $E$ 的距离不超过 $T$；其余 $x \le 0$、$h \ge 1$ 的格可以在上环上取 $\alpha = -x$。
+所以以原点为中心的证书必须含这 $12T - 15$ 个暗格。它们已经盖住 $S$：其余四个暗格是上环中 $\alpha \ge T - 2$ 的格，前面的覆盖里非用它们不可的格只有 $(-(T-2), 0, 2)$、$(-(T-2), 1, 1)$、$(-(T-1), 0, 1)$、$(-(T-2), 0, 1)$，它们与 $E$ 的距离依次为 $T - 2$、$T$、$T - 2$、$T - 1$；其余 $x \le 0$、$h \ge 1$ 的格可以在上环上取 $\alpha = -x$。
 
-*洞。* 下表各格都是洞。核对时只看 $y \ge 0$ 的洞与 $y \ge 0$ 的暗格；洞与某一族暗格若在一个坐标上至少相差 $T + 1$，不再列出，其余的距离或它的下界列在表中，都不小于 $T + 1$。表中 $n = \alpha + \beta$ 是所比较的环上暗格的参数之和（上环 $n \le T - 1$，下环 $T - 1 \le n \le T$），$m = \beta + \gamma \in \{T-2,\ T-1\}$ 是侧环的，侧环上 $\beta \le T - 2$。
+*洞。* 下表各格都是洞。核对时只看 $y \ge 0$ 的洞与 $y \ge 0$ 的暗格；洞与某一族暗格若在一个坐标上至少相差 $T + 1$，不再列出，其余的距离或它的下界列在表中，都不小于 $T + 1$。表中 $n = \alpha + \beta$ 是所比较的环上暗格的参数之和（上环 $T - 2 \le n \le T - 1$，下环 $T - 1 \le n \le T$），$m = \beta + \gamma \in \{T-2,\ T-1\}$ 是侧环的。
 
 | 洞 | 到 $N$、$E$、$G_+$ | 到三个环 |
 | :--- | :--- | :--- |
 | $H_1$：$(-a, \pm(T-a), 1)$，$0 \le a \le T-2$ | $N$：$T+3$；$E$：$3T-3-2a$；$G_+$：$T+1+2a$ | 上环：$\ge T + (T - n)$ |
 | $H_2$：$(-a, \pm(T+1-a), 0)$，$1 \le a \le T+1$ | $N$：$T+3$；$E$：$\ge T+1$；$G_+$：$T-1+2a$ | 下环：$\ge T + (T+1-n)$ |
-| $H_3$：$(j, \pm(T-1), j)$，$1 \le j \le T$ | $N$：$T+1+2j$；$E$：$\ge 2T-1$；$G_+$：$T-1+2j$ | 上环：$\ge j + \lvert T+1-j \rvert$；侧环：$\ge (T+1-j) + \gamma + \lvert \gamma - j \rvert$ |
-| $H_4$：$(3, \pm(T+1-q), -q)$，$1 \le q \le T+1$ | $N$：$\ge T+2$；$G_+$：$T+2q$ | 侧环：$\ge 2T-1-\beta+\gamma$；下环：$\ge n+2$ |
+| $H_3$：$(j, \pm(T-1), j)$，$1 \le j \le T$ | $N$：$T+1+2j$；$E$：$\ge 3T-3$；$G_+$：$T+1+2j$ | 上环：$\ge j + \lvert T+1-j \rvert$；侧环：$\ge (T+1-j) + \gamma + \lvert \gamma - j \rvert$ |
+| $H_4$：$(3, \pm(T-q), -q)$，$3 \le q \le T$ | $N$：$T+1$；$G_+$：$T+3+2q$ | 侧环：$\ge m-2+2q$；下环：$\ge n+3$ |
+| $H_5$：$(3, \pm(T+1-q), -q)$，$3 \le q \le T+1$ | $N$：$T+2$；$G_+$：$T+2+2q$ | 侧环：$\ge m-3+2q$；下环：$\ge n+2$ |
 | $J_1 = (-T, 0, -1)$ | $N$：$T+1$；$E$：$T+1$ | 下环：$\ge T+2$ |
 | $J_2 = (-T, \pm 1, -1)$ | $N$：$T+2$；$E$：$T+2$ | 下环：$\ge T+1$ |
 | $J_3 = (-T, \pm(T-1), T)$ | $E$：$T+1$ | 上环：$2T-n$ |
-| $J_4 = (2, 0, T)$ | — | 上环：$n+3$；侧环：$\ge T+1$ |
-| $J_5 = (2, \pm(T-1), -1)$ | $N$：$T+2$；$G_+$：$T+2$ | 侧环：$\ge T+1$；下环：$\ge T+1$ |
-| $J_6 = (T+4, 0, 0)$ | $N$：$T+6$ | 侧环：$m+3$ |
-| $J_7 = (T, 0, -3)$ | $N$：$T+1$ | 侧环：$m+4$；下环：$\ge 2T-3$ |
-| $J_8 = (-1, 0, -T-3)$ | $N$：$T+2$ | 下环：$\ge n+2$ |
-| $J_9 = (0, 0, -T-3)$ | $N$：$T+1$ | 下环：$n+3$ |
-| $J_{10} = (0, 0, T+4)$ | $E$：$T+4$ | 上环：$n+3$ |
-| $J_{11} = (0, \pm 2T, T)$ | $G_+$：$T+2$ | 上环：$\ge T+2$ |
-| $J_{12} = (0, \pm(T-1), -2T-1)$ | — | — |
-| $J_{13} = (T, \pm 1, -3)$ | $N$：$T+2$ | 侧环：$\ge m+3$；下环：$\ge 2T-3$ |
-| $J_{14} = (-1, \pm(T+1), -1)$ | $N$：$T+3$；$G_+$：$T+1$ | 下环：$\ge T+1$ |
-| $J_{15} = (3, \pm 1, -(T-1))$ | $N$：$T+1$ | 侧环：$\ge 2T-3$；下环：$\ge n+3$ |
-| $J_{16} = (3, 0, -T)$ | $N$：$T+1$ | 侧环：$\ge 2T-2$；下环：$n+3$ |
+| $J_4 = (2, 0, T)$ | 不用列 | 上环：$n+3$；侧环：$\ge T+1$ |
+| $J_5 = (T+4, 0, 0)$ | $N$：$T+6$ | 侧环：$m+3$ |
+| $J_6 = (T, 0, -3)$ | $N$：$T+1$ | 侧环：$m+4$；下环：$2T-3+n$ |
+| $J_7 = (-1, 0, -T-3)$ | $N$：$T+2$ | 下环：$\ge n+2$ |
+| $J_8 = (0, 0, -T-3)$ | $N$：$T+1$ | 下环：$n+3$ |
+| $J_9 = (0, 0, T+4)$ | $E$：$T+4$ | 上环：$n+3$ |
+| $J_{10} = (0, \pm(T-1), -2T-1)$ | 不用列 | 不用列 |
+| $J_{11} = (T, \pm 1, -3)$ | $N$：$T+2$ | 侧环：$\ge m+3$；下环：$\ge 2T-4+n$ |
+| $J_{12} = (1, \pm T, -1)$ | $N$：$T+2$；$E$：$3T$；$G_+$：$T+2$ | 侧环：$\ge T+2$；下环：$\ge T+1$ |
 
-其中 $H_3$ 的两个下界用到上环上 $T - 1 - \beta \ge \alpha$ 与侧环上 $T - 1 - \beta \ge \gamma$；$J_1$、$J_2$ 的下界用到下环上 $\alpha + \beta = T$ 时 $\beta \ge 2$、$\alpha + \beta = T - 1$ 时 $\beta \ge 1$；$J_{14}$ 的下界用到 $(-1, T, -T)$ 不在下环中。
+其中 $H_3$ 的两个下界用到上环上 $T - 1 - \beta \ge \alpha$ 与侧环上 $T - 1 - \beta \ge \gamma$。$H_4$ 到侧环的距离是 $(T - 2) + \lvert \beta - T + q \rvert + \gamma + q$，$H_5$ 的是 $(T - 2) + \lvert \beta - T - 1 + q \rvert + \gamma + q$，由 $q \ge 3$ 分别至少为 $T + 2$ 与 $T + 1$。$J_1$、$J_2$ 的下界用到下环上 $\alpha + \beta = T$ 时 $\beta \ge 2$、$\alpha + \beta = T - 1$ 时 $\beta \ge 1$。$J_4$ 到侧环的距离是 $(T - 1) + \beta + (T - \gamma)$，$m = T - 1$ 时等于 $T + 2\beta$ 且 $\beta \ge 1$，$m = T - 2$ 时等于 $T + 1 + 2\beta$。$J_{12}$ 到下环的距离是 $(1 + \alpha) + (T - \beta) + (T - 1)$，$n = T$ 时等于 $T + 2\alpha$ 且 $\alpha \ge 1$，$n = T - 1$ 时等于 $T + 1 + 2\alpha$。
 
-*其余的亮格都不是证书中心。* $D_T \subset B_{2T}(0)$；$\lvert u \rvert > 2T$ 时，从 $u$ 沿一条坐标轴背离原点走 $T$ 步，得到范数大于 $3T$ 的格，它是洞。设 $u = (x, y, h) \ne 0$，$\lvert u \rvert \le 2T$，$y \ge 0$。下面证明 $u$ 是暗格，或者表中某个洞与它的距离不超过 $T$。反复用到：$c$ 在 $s$ 与 $t$ 之间时 $\lvert s - c \rvert + \lvert c - t \rvert = \lvert s - t \rvert$。
+*其余的亮格都不是证书中心（$T \ge 5$）。* $D_T \subset B_{2T}(0)$；$\lvert u \rvert > 2T$ 时，从 $u$ 沿一条坐标轴背离原点走 $T$ 步，得到范数大于 $3T$ 的格，它是洞。设 $u = (x, y, h) \ne 0$，$\lvert u \rvert \le 2T$，$y \ge 0$。下面证明 $u$ 是暗格，或者表中某个洞与它的距离不超过 $T$。反复用到：$c$ 在 $s$ 与 $t$ 之间时 $\lvert s - c \rvert + \lvert c - t \rvert = \lvert s - t \rvert$。
 
-（一）$x \le 0$。记 $\alpha = -x$，$n = \alpha + y$。在 $H_2$ 中取 $a$ 在 $\alpha$ 与 $T + 1 - y$ 之间，距离是 $\lvert T + 1 - n \rvert + \lvert h \rvert$：$n \ge T + 1$ 时它等于 $\lvert u \rvert - T - 1 < T$，$n \le T$ 时它不超过 $T$ 当且仅当 $\lvert h \rvert \le n - 1$。这样的 $a$ 取不到，只在 $\alpha = 0$、$y \ge T + 1$ 时：这时 $H_2$ 的 $a = 1$ 给出距离 $\lvert u \rvert + 1 - T$，$\lvert u \rvert \le 2T - 1$ 时够用；$\lvert u \rvert = 2T$ 时，$h \ge 1$ 用 $H_1$ 的 $a = 0$，$h \le -1$ 用 $J_{14}$，$h = 0$ 用 $J_{11}$，距离依次为 $T - 1$、$T - 1$、$T$。以下设 $n \le T$ 且 $\lvert h \rvert \ge n$，于是 $h \ne 0$。
+（一）$x \le 0$。记 $\alpha = -x$，$n = \alpha + y$。在 $H_2$ 中取 $a$ 在 $\alpha$ 与 $T + 1 - y$ 之间，距离是 $\lvert T + 1 - n \rvert + \lvert h \rvert$：$n \ge T + 1$ 时它等于 $\lvert u \rvert - T - 1 < T$，$n \le T$ 时它不超过 $T$ 当且仅当 $\lvert h \rvert \le n - 1$。这样的 $a$ 取不到，只在 $\alpha = 0$、$y \ge T + 1$ 时：这时 $H_2$ 的 $a = 1$ 给出距离 $\lvert u \rvert + 1 - T$，$\lvert u \rvert \le 2T - 1$ 时够用；$\lvert u \rvert = 2T$ 时，$h \ge 1$ 用 $H_1$ 的 $a = 0$，$h \le -1$ 用 $J_{12}$，距离依次为 $T - 1$ 与 $T$，$h = 0$ 则 $u = G_+$。以下设 $n \le T$ 且 $\lvert h \rvert \ge n$，于是 $h \ne 0$。
 
-$h \ge 1$、$\alpha \le T - 2$ 时：$H_1$ 的 $a = \alpha$ 给出距离 $(T - n) + (h - 1)$，$h \le n + 1$ 时够用。$h \ge n + 2$ 时，$J_4$ 的距离是 $n + 2 + \lvert T - h \rvert$，$h \le 2T - 2 - n$ 时够用；再剩 $n + h \in \{2T - 1,\ 2T\}$，$J_{10}$ 的距离 $n + \lvert T + 4 - h \rvert$ 在 $h \ge n + 4$ 时不超过 $T$；最后剩 $(n, h) = (T - 1, T + 1)$ 或 $(T - 2, T + 1)$，$u$ 在上环中。$h \ge 1$、$\alpha \ge T - 1$ 时：$(\alpha, y)$ 是 $(T - 1, 0)$、$(T - 1, 1)$ 或 $(T, 0)$，$n \le h \le 2T - n$；$h = T$ 时 $J_3$ 的距离不超过 $T$，否则 $u = E$，或 $u = (-(T-1), 0, T+1)$ 在上环中。
+$h \ge 1$、$\alpha \le T - 2$ 时：$H_1$ 的 $a = \alpha$ 给出距离 $(T - n) + (h - 1)$，$h \le n + 1$ 时够用。$h \ge n + 2$ 时，$J_4$ 的距离是 $n + 2 + \lvert T - h \rvert$，$h \le 2T - 2 - n$ 时够用；再剩 $n + h \in \{2T - 1,\ 2T\}$，$J_9$ 的距离 $n + \lvert T + 4 - h \rvert$ 在 $h \ge n + 4$ 时不超过 $T$；最后剩 $(n, h) = (T - 1, T + 1)$ 或 $(T - 2, T + 1)$，$u$ 在上环中。$h \ge 1$、$\alpha \ge T - 1$ 时：$(\alpha, y)$ 是 $(T - 1, 0)$、$(T - 1, 1)$ 或 $(T, 0)$，$n \le h \le 2T - n$；$h = T$ 时 $J_3$ 的距离不超过 $T$，否则 $u = E$，或 $u = (-(T-1), 0, T+1)$ 在上环中。
 
-$h = -\eta \le -1$ 时 $\eta \ge n$。$\eta \ge n + 3$ 时 $J_9$ 的距离 $n + \lvert T + 3 - \eta \rvert$ 不超过 $T$。$\eta = n + 2$ 时 $n \le T - 1$：$\alpha \ge 1$ 则 $J_8$ 的距离恰为 $T$；$\alpha = 0$ 则 $y = 0$ 是 $u = N$，$y = 1$ 是 $u = (0, 1, -3)$，与 $H_4$ 的 $q = T$ 相距 $T$，$y \ge 2$ 见下。$y = 0$ 时，$\eta = n$ 用 $J_2$，$\eta = n + 1$ 用 $J_1$，距离都是 $T$。$y = 1$ 时，$\eta = n$ 用 $J_2$，距离为 $T$；$\eta = n + 1$ 时 $n \le T - 1$，$n = T - 1$ 则 $u$ 在下环中，$n \le T - 2$ 则 $J_{15}$ 与它相距 $T$。$y \ge 2$、$n \le \eta \le n + 2$ 时：$H_4$ 的 $q = T + 1 - y$ 与 $u$ 相距 $(\alpha + 3) + \lvert T + 1 - y - \eta \rvert$，它不超过 $T$ 当且仅当 $\alpha - y + 4 \le \eta \le 2T - 2 - n$，左边因 $y \ge 2$ 成立；剩下 $n + \eta \in \{2T - 1,\ 2T\}$，即 $(n, \eta) = (T, T)$ 或 $(T - 1, T)$，这时 $u$ 在下环中，或 $(n, \eta) = (T - 1, T + 1)$，这时 $\alpha \ge 1$ 已由 $J_8$ 处理，$\alpha = 0$ 则 $u = (0, T - 1, -T - 1)$ 与 $J_{12}$ 相距 $T$。
+$h = -\eta \le -1$ 时 $\eta \ge n$。$\eta \ge n + 3$ 时 $J_8$ 的距离 $n + \lvert T + 3 - \eta \rvert$ 不超过 $T$。$\eta = n + 2$ 时 $n \le T - 1$：$\alpha \ge 1$ 则 $J_7$ 的距离恰为 $T$；$\alpha = 0$ 则 $y = 0$ 是 $u = N$，$y = 1$ 是 $u = (0, 1, -3)$，与 $H_4$ 的 $q = 3$ 相距 $T - 1$，$y \ge 2$ 见下。$y = 0$ 时，$\eta = n$ 用 $J_2$，$\eta = n + 1$ 用 $J_1$，距离都是 $T$。$y = 1$ 时，$\eta = n$ 用 $J_2$，距离为 $T$；$\eta = n + 1$ 时 $n \le T - 1$，$n = T - 1$ 则 $u = (-(T-2), 1, -T)$ 在下环中，$n \le T - 2$ 则 $H_4$ 的 $q = T - 1$ 与它相距 $(\alpha + 3) + (T - 1 - \eta) = T$。
 
-（二）$x \ge 1$、$h \ge 0$。$y \ge T$ 时 $x + h \le T$：$x \ge 2$ 用 $J_5$，距离为 $\lvert u \rvert - T$；$x = 1$、$h \ge 1$ 用 $H_3$ 的 $j = 1$，距离为 $\lvert u \rvert - T - 1$；$x = 1$、$h = 0$ 时同一格给出 $y - T + 2$，$y \le 2T - 2$ 时够用，$y = 2T - 1$ 是 $u = G_+$。$y \le T - 1$ 时：在 $H_3$ 中取 $j$ 在 $x$ 与 $h$ 之间（$x \ge 1$，且 $x$、$h$ 不都大于 $T$，取得到），距离是 $\lvert x - h \rvert + (T - 1 - y)$，$\lvert x - h \rvert \le y + 1$ 时够用。$h \ge x + y + 2$ 时 $J_4$ 的距离不超过 $T$（$h \le T$ 时它不超过 $x + y + T - h$，$h > T$ 时不超过 $\lvert u \rvert - T$）。$x \ge y + h + 3$ 时：$x \le T$ 则 $J_7$ 的距离 $T - x + y + h + 3$ 不超过 $T$；$x > T$ 则 $J_7$ 的距离是 $\lvert u \rvert - T + 3$，$\lvert u \rvert \le 2T - 3$ 时够用，$J_6$ 的距离在 $x \ge y + h + 4$ 时不超过 $T$，剩下 $x = y + h + 3$、$\lvert u \rvert = 2x - 3 \ge 2T - 2$，只能 $x = T + 1$、$y + h = T - 2$，$u$ 在侧环中。$x = y + h + 2$ 时 $x \le T + 1$：$y = 0$ 用 $J_4$，距离为 $T$；$y \ge 1$、$x \le T$ 用 $J_{13}$，距离为 $T$；$y \ge 1$、$x = T + 1$ 时 $y + h = T - 1$，$h \ge 1$ 则 $u$ 在侧环中，$h = 0$ 则 $u = (T + 1, T - 1, 0)$ 与 $J_5$ 相距 $T$。
+再设 $y \ge 2$、$n \le \eta \le n + 2$。在 $H_4$ 中取 $q$ 在 $T - y$ 与 $\eta$ 之间且 $3 \le q \le T$：$y \le T - 3$ 时取 $q = T - y$；$y \ge T - 2$ 时取 $q = 3$，这时 $\eta \ge n \ge T - 2 \ge 3$，用到 $T \ge 5$。距离是 $(\alpha + 3) + \lvert T - y - \eta \rvert$，它不超过 $T$ 当且仅当 $\alpha - y + 3 \le \eta \le 2T - 3 - n$，左边因 $\eta \ge \alpha + y$、$y \ge 2$ 成立；剩下 $n + \eta \ge 2T - 2$。$n + \eta = 2T - 2$ 时：$y \le T - 2$ 则 $H_5$ 的 $q = T + 1 - y$ 给出距离 $(\alpha + 3) + \lvert T + 1 - y - \eta \rvert$，它不超过 $T$ 当且仅当 $\alpha - y + 4 \le \eta \le 2T - 2 - n$，两边都成立；$y \ge T - 1$ 则由 $n \le \eta$ 得 $n = T - 1$，$u = (0, T - 1, -(T-1))$，与 $J_{12}$ 相距 $1 + 1 + (T - 2) = T$。$n + \eta \in \{2T - 1,\ 2T\}$ 时，$(n, \eta)$ 是 $(T, T)$、$(T - 1, T)$ 或 $(T - 1, T + 1)$：前两种情形 $u$ 在下环中，或 $u = (0, T, -T)$ 与 $J_{12}$ 相距 $T$；第三种情形 $\alpha \ge 1$ 已由 $J_7$ 处理，$\alpha = 0$ 则 $u = (0, T - 1, -T - 1)$ 与 $J_{10}$ 相距 $T$。
 
-（三）$x \ge 1$、$h = -\eta \le -1$。在 $H_4$ 中取 $q$ 在 $T + 1 - y$ 与 $\eta$ 之间（$T + 1 - y \le T + 1$ 而 $\eta \ge 1$，取得到），距离是 $\lvert x - 3 \rvert + \lvert T + 1 - y - \eta \rvert$。$x \ge 3$ 时它不超过 $T$ 当且仅当 $x \le y + \eta + 2$。$x \ge y + \eta + 3$ 时用 $J_7$：$x \le T$ 则距离不超过 $T - x + y + \eta + 1 < T$；$x > T$ 则距离是 $x - T + y + \lvert \eta - 3 \rvert$，$\eta \ge 2$ 时不超过 $\lvert u \rvert - T$，$\eta = 1$ 时等于 $x + y + 2 - T$，$x + y \le 2T - 2$ 时够用；剩下 $\eta = 1$、$x + y = 2T - 1$，这时 $x - y$ 是不小于 $4$ 的奇数，$x \ge y + 5$，$J_6$ 的距离不超过 $T$。$x = 2$ 时它不超过 $T$ 当且仅当 $2 \le y + \eta \le 2T$，只剩 $u = (2, 0, -1)$，与 $J_5$ 相距 $T - 1$。$x = 1$ 时它不超过 $T$ 当且仅当 $3 \le y + \eta \le 2T - 1$，只剩 $(1, 0, -1)$ 与 $(1, 1, -1)$，与 $J_5$ 相距 $T$ 与 $T - 1$，以及 $(1, 0, -2)$，与 $J_{16}$ 相距 $T$。
+（二）$x \ge 1$、$h \ge 0$。$y \ge T$ 时 $J_{12}$ 的距离是 $(x - 1) + (y - T) + (h + 1) = \lvert u \rvert - T \le T$。$y \le T - 1$ 时：在 $H_3$ 中取 $j$ 在 $x$ 与 $h$ 之间（$x \ge 1$，且 $x$、$h$ 不都大于 $T$，取得到），距离是 $\lvert x - h \rvert + (T - 1 - y)$，$\lvert x - h \rvert \le y + 1$ 时够用。$h \ge x + y + 2$ 时 $J_4$ 的距离不超过 $T$（$h \le T$ 时它不超过 $x + y + T - h$，$h > T$ 时不超过 $\lvert u \rvert - T$）。$x \ge y + h + 3$ 时：$x \le T$ 则 $J_6$ 的距离 $T - x + y + h + 3$ 不超过 $T$；$x > T$ 则 $J_6$ 的距离是 $\lvert u \rvert - T + 3$，$\lvert u \rvert \le 2T - 3$ 时够用，$J_5$ 的距离在 $x \ge y + h + 4$ 时不超过 $T$，剩下 $x = y + h + 3$、$\lvert u \rvert = 2x - 3 \ge 2T - 2$，只能 $x = T + 1$、$y + h = T - 2$，$u$ 在侧环中。$x = y + h + 2$ 时 $x \le T + 1$：$y = 0$ 用 $J_4$，$y \ge 1$、$x \le T$ 用 $J_{11}$，距离都是 $T$；$y \ge 1$、$x = T + 1$ 时 $y + h = T - 1$，$u$ 在侧环中。
 
-三种情形合起来，原点以外的亮格的球内都有洞。$T \ge 4$ 用在表中 $2T - 3 \ge T + 1$ 的几个下界上；$T = 3$ 时这个构型另有两个证书中心 $(0, \pm 1, -2)$，结论不成立（`NUM`）。
+（三）$x \ge 1$、$h = -\eta \le -1$。$y \ge T - 1$ 且 $\eta \le 2$ 时用 $J_{12}$：$y \ge T$ 时距离为 $\lvert u \rvert - T - 2 < T$，$y = T - 1$ 时距离为 $x + \eta - 1 \le T$。否则 $y \le T - 2$ 或 $\eta \ge 3$，在 $H_5$ 中可取 $q$ 在 $T + 1 - y$ 与 $\eta$ 之间且 $3 \le q \le T + 1$，距离是 $\lvert x - 3 \rvert + \lvert T + 1 - y - \eta \rvert$。$x \ge 3$ 时它不超过 $T$ 当且仅当 $x \le y + \eta + 2$。$x \ge y + \eta + 3$ 时用 $J_6$：$x \le T$ 则距离不超过 $T - x + y + \eta + 1 < T$；$x > T$ 则距离是 $x - T + y + \lvert \eta - 3 \rvert$，$\eta \ge 2$ 时不超过 $\lvert u \rvert - T$，$\eta = 1$ 时等于 $x + y + 2 - T$，$x + y \le 2T - 2$ 时够用；剩下 $\eta = 1$、$x + y = 2T - 1$，这时 $x - y$ 是不小于 $4$ 的奇数，$x \ge y + 5$，$J_5$ 的距离不超过 $T$。$x = 2$ 时它不超过 $T$ 当且仅当 $2 \le y + \eta \le 2T$，只剩 $u = (2, 0, -1)$，与 $J_6$ 相距 $T$。$x = 1$ 时它不超过 $T$ 当且仅当 $3 \le y + \eta \le 2T - 1$，只剩 $(1, 0, -1)$ 与 $(1, 1, -1)$，与 $J_{12}$ 相距 $T$ 与 $T - 1$，以及 $(1, 0, -2)$，与 $H_4$ 的 $q = T$ 相距 $T$。
+
+三种情形合起来，$T \ge 5$ 时原点以外的亮格的球内都有洞。对 $T = 4, \dots, 30$ 另作的逐格检验都得到同样的结果：原点是唯一的证书中心，最小证书恰有 $12T - 15$ 格（`NUM`）；其中 $T = 4$ 的情形只有这项检验。
 
 **二维的对照。** 在 $\mathbb{Z}^2$ 的四邻域扩张中，同样定义的最大值对每个 $T \ge 1$ 都恰为 $4$。
 
