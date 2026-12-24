@@ -31,8 +31,8 @@
    ],
    "lines": [
     [
-     "Classical integration slices a region ever finer, and a discrete Stokes formula still leaves a residue.",
-     "经典积分把区域越切越细，离散斯托克斯公式却仍留下截断余项。"
+     "Classical integration slices a region ever finer, and a grid quadrature rule still leaves a residue.",
+     "经典积分把区域越切越细，网格求积却仍留下截断余项。"
     ],
     [
      "This chapter keeps the grid coarse and asks which terms cancel exactly.",
