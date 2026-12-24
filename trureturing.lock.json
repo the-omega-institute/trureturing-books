@@ -27576,6 +27576,32 @@
       "line": 315,
       "signature": "theorem result : ¬ claim"
     },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.card_first_cohomology": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.card_first_cohomology",
+      "kind": "theorem",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 495,
+      "signature": "theorem card_first_cohomology [Fintype E] [DecidableEq F] [Finite F] [Finite V] [Finite G] (tail head : E → V) (S : Set F) : (∀ g : V → G, curlOff left right σ S (gradient tail head g) = 0) ↔ Nat.card ((curlOff left right σ S : (E → G) →+ _).ker ⧸ (gradient tail head : (V → G) →+ (E → G)).range.addSubgroupOf (curlOff left right σ S).ker) * Nat.card G ^ (Nat.card V + Nat.card {f // f ∉ S}) = Nat.card G ^ (Nat.card E + Nat.card (Quotient (linked tail head)) + Nat.card (OrientableComponent left right σ S)) * Nat.card {x : G // 2 • x = 0} ^ Nat.card (NonorientableComponent left right σ S)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.second_cohomology",
+      "kind": "theorem",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 465,
+      "signature": "theorem second_cohomology [Fintype E] [DecidableEq F] [Fintype F] (S : Set F) (ε : OrientableComponent left right σ S → F → ℤˣ) (hε : ∀ q, Orients left right σ q.1 (ε q)) : ∃ φ : ({f // f ∉ S} → G) ⧸ (curlOff left right σ S : (E → G) →+ _).range ≃+ (OrientableComponent left right σ S → G) × (NonorientableComponent left right σ S → G ⧸ (nsmulAddMonoidHom 2 : G →+ G).range), ∀ v : F → G, φ (QuotientAddGroup.mk fun f => v f) = (fun q => ∑ f with Quotient.mk (linked left right) f = q.1, ε q f • v f, fun q => QuotientAddGroup.mk (∑ f with Quotient.mk (linked left right) f = q.1, v f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact": {
       "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
       "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.bipyramid_exact",
