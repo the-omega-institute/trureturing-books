@@ -54,7 +54,7 @@ Let $\mathbf v\ne0$ be a sightline in a finite coordinate frame over $\mathbb Q$
 
 The longitudinal projector is $L=\mathbf v\mathbf v^\top/S$ and the screen projector is $P=I-L$. Both are symmetric and idempotent, and $LP=PL=0$. The image of $L$ and the kernel of $P$ both equal the line spanned by $\mathbf v$. In dimension $d$, $L$ has rank and trace $1$, and $P$ has rank and trace $d-1$. In particular, in three dimensions the screen projector has rank and trace $2$ for every sightline, including oblique directions with three nonzero screen vectors.
 
-The $i$th screen vector vanishes exactly when $\mathbf v$ is a nonzero multiple of $\mathbf e_i$. Along a principal axis, the other two unit axes retain their original vectors. The open half-space $\mathbf v\cdot\mathbf x>0$ contains one signed half-axis for each nonzero coordinate and zero for each zero coordinate.
+The $i$th screen vector vanishes exactly when $\mathbf v$ is a nonzero multiple of $\mathbf e_i$. Along a principal axis, every other unit axis retains its original vector. The open half-space $\mathbf v\cdot\mathbf x>0$ contains one signed half-axis for each nonzero coordinate and zero for each zero coordinate.
 :::
 
 ::: {.viz src="eight-fields-quaternary-circles-chair44-sandbox" preset="binary-one-point-two-lines-field"}
