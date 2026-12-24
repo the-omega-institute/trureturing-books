@@ -590,6 +590,20 @@ A clipped window takes a prefix minimum from its last block and, when the window
 
 [^running-minimum-literature]: Daniel Lemire. 2006. “Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element.” [arXiv:cs/0610046v5](https://arxiv.org/abs/cs/0610046v5).
 
+The outer maximization can require several two-level classes at once. Consider radius ten with ten bilateral axes, left margins all one, right margins $(3,3,11,11,11,11,12,12,43,43)$ and nearest distance 108. The demand is 98 in the positive-gap sum. Number the axes from zero.
+
+::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="One split class can miss the optimum"}
+Even among nonnegative ordered probes, requiring all but one equal-gap class to be constant can reduce the best score.
+:::
+
+In this example the full-grid maximum is 12 and the restricted maximum is 10. For a positive index set $J$, write its score on the halved coordinates $x_i=y_i/2$ as $S_J=2\sum_{i\in J}x_i-\sum_i x_i$. To score above ten on the original grid, the probe must have $S_J\ge6$ on each feasible set. Use the four sets
+$\{0,1,2,8,9\}$, $\{2,3,4,5,6,7,8\}$, $\{2,3,8,9\}$ and $\{0,1,2,3,4,6,7,8\}$.
+The first two scores sum to $2(x_2+x_8)$, and the first alone is at most $10-2x_2$, since the coordinates are nondecreasing and at most five. Thus $x_2$ is one or two. If it is two, equality in the first bound forces the initial eight coordinates to be two and the last two to be five. The third score is then two. So $x_2=1$, both last coordinates are five, and the first two scores are six.
+
+Put $a=x_0+x_1$. The first score gives $x_3+x_4+x_5+x_6+x_7=a+5$. The third requires $x_3\ge a$ and the fourth requires $x_5\le a$, so $x_3=x_4=x_5=a$. Then $x_6+x_7=5-2a$, and each is at least $a\ge1$. It follows that $a=1$, $(x_0,x_1)=(0,1)$ and $(x_6,x_7)=(1,2)$. Every score above ten therefore requires the two splits and is at most twelve.
+
+The probe $y=(0,2,2,2,2,2,2,4,10,10)$ scores at least twelve on every feasible sign. The single-split probe $(0,0,0,0,0,0,4,6,10,10)$ scores at least ten. Both lower bounds follow by grouping the four gap-ten signs and the two gap-forty-two signs. The other axes have total gap weight 66, so every feasible set takes a gap-forty-two axis. With both heavy axes selected, the other positive axes must supply at least fourteen units of gap weight. In the first probe, selecting at most two units of probe coordinate from the other axes gives at most thirteen units of gap weight. With just one heavy axis selected, at most ten units of the other gap weights may be omitted, costing at most two of the other axes’ sixteen units of probe coordinate. In the second probe, a set with one heavy sign must take both gap-eleven signs, and both heavy signs alone supply enough score even with the other signs negative. Applying the exact timing inequality gives first tick 1144 at width eleven. Using only the restricted optimum would yield 1143.
+
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
