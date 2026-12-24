@@ -349,6 +349,36 @@ Any verified affine tail recurrence can supply $q,K,c$ to the same computation. 
 
 With right margins $(3,2,2,2)$ and the same left margins and distance, the parity-family theorem gives $F_b=5b+2+\lfloor(b-1)/4\rfloor$. The least shift is $4$ with gain $21$, and the recurrence starts at width $1$.
 
+When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
+
+::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}
+Assume that a feasible direction and its complement are both feasible. The least attainable full tick $F_b$ satisfies
+
+$$
+2F_{r+1}=2(r+1)D-kr+P(r).
+$$
+
+At even radii $P(r)=0$. At odd radii $P(r)$ attains a largest value, first at the positive odd radius $R_\ast$, and keeps that value at every larger odd radius. The least shift $p$ is one exactly when there is an integer vector $y$ with all coordinates odd and $\sigma\cdot y\ge0$ for every $\sigma\in A$. Otherwise $p=2$. For positive integers $s,B$ and a nonnegative integer $a$,
+
+$$
+(\forall b\ge B,\ F_{b+s}=F_b+a)
+\quad\Longleftrightarrow\quad
+p\mid s\ \land\ R_\ast\le B\ \land\ 2a=(2D-k)s .
+$$
+:::
+
+::: {.proof}
+At a probe maximizing the minimum dot product, some feasible sign attains that minimum. Its bilateral savings are an integer and equal $(kr-P(r))/2$. The exact timing inequality therefore has an attainable integer endpoint. A complementary pair bounds every minimum dot product above by zero. The zero vector realizes this bound at even radii. The odd boxes are nested on the odd lattice, so their integer maxima increase to a largest value. It is zero exactly when an all-odd vector satisfies all the sign inequalities, since each such vector belongs to some odd box.
+
+The even and odd scores are each constant for widths from $R_\ast$ onward. If $R_\ast>1$, width $R_\ast-1$ still uses the preceding odd radius $R_\ast-2$. A shift of two crosses from that lower score to the largest odd score, so the recurrence fails there. The finite shift certificate gives the same first width for every admissible step. If the two tail scores agree, each width step increases the tick by the same amount. If they differ, each odd step switches between the two scores and cannot have constant gain for the entire tail.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For the asymmetric margins above, every feasible sign satisfies $\sigma\cdot(3,1,1,1)\ge0$. At radius one, the signs with first coordinate positive and the other three arbitrary force $y_0\ge |y_1|+|y_2|+|y_3|=3$, which the radius-one box cannot meet. Thus $(p,R_\ast)=(1,3)$. For symmetric margins $L=U=(2,2,2,2)$ with the same $D=7$, every sign is feasible. The minimum dot product at $y$ is $-\sum_i|y_i|$, and its maximum on each odd box is $-4$, already at radius one. This gives $F_b=7b-4\lfloor b/2\rfloor$ and $(p,R_\ast)=(2,1)$. Both have growth rate $5$ with $k=4$ and $D=7$.
+
+The criterion uses the complementary pair. For the preceding $(3,2,2,2)$ right margins with all left margins one at $D=7$, opposite capacities sum to $13$, so no pair can have both capacities at least $7$. The finite shift certificate above still applies and gives step four.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
