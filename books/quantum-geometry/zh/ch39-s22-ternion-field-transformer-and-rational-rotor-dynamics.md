@@ -159,7 +159,7 @@ $$
 5. **三步（一般非对易）最短旋子门的球面三角和乐**（[`shortest_gate_triangle_holonomy`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy)）：两两非对跖单位方向 $a, b, c$ 的三步标准最短旋子乘积精确等于 $(S_{abc}^2 + D_{abc}^2)^{-1/2}\bigl(S_{abc}I_2 - i D_{abc}(\mathbf{a}\cdot\boldsymbol{\sigma})\bigr)$，且赋予归一化起点 $+1$ 本征态 $\mathrm{U}(1)$ 返回相位 $\frac{S_{abc} - i D_{abc}}{\sqrt{S_{abc}^2 + D_{abc}^2}}$；
 6. **三宽桥图张量网络量子最大流受限于最小割**（[`QMaxFlow_le_QMinCut`](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowBound.QMaxFlow_le_QMinCut)）：跨桥图耦合通道的最大秩容量不超过最小割上界；
 7. **分块埃尔米特二次型的舒尔补变分最小元**（[`schur_quadratic_is_least`](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)）：固定厄米分块 $A = A^\dagger$、任意分块 $B$、严格正定内部块 $C \succ 0$ 与边界向量 $x$，对内部块向量 $y$ 求变分极小精确达到舒尔补二次型极小值 $x^\dagger(A - B C^{-1} B^\dagger)x$；
-8. **四维自旋因子三维有向叉乘的分类与泡利接口**（[`complete_consequences`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences)）：在 $E = \mathbb{R}\times\mathbb{R}^3$ 上，反对称与双线性旋量公理保证存在定向 $\varepsilon \in \{+1, -1\}$ 锁定三维带符号叉乘 $\varepsilon(a \times b)$ 及其泡利矩阵接口。
+8. **四维自旋因子三维有向叉乘的分类与泡利接口**（[`complete_consequences`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences)）：在 $E = \mathbb{R}\times\mathbb{R}^3$ 上，满足二点格拉姆半正定公理 P2 与相位平衡公理 PB（见 [@thm-appf-spin-factor-classification]，不预设双线性）的二元积 $D$ 存在定向 $\varepsilon \in \{+1, -1\}$，锁定为三维带符号叉乘 $D(a, b) = \operatorname{crossD}(\varepsilon, a, b)$ 及其泡利矩阵接口。
 :::
 
 ::: proof
