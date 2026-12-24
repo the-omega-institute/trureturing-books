@@ -515,3 +515,4 @@
   - [S.11 Proof of the Upper Bound for the Longest Transient of the Rule 134 Family](appendix-s-s11-rule-134-transient-upper-bound.md)
   - [S.12 Completeness of Window Propagation of Width 3](appendix-s-s12-width-three-propagation.md)
   - [S.13 Completeness of Window Propagation of Widths 4 to 6](appendix-s-s13-width-four-five-propagation.md)
+  - [S.14 Transients of Single-Bond Segments under Rule 94 and Lower Bounds for the Longest Transient](appendix-s-s14-rule-94-single-bond-segments.md)

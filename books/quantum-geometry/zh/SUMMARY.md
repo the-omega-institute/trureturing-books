@@ -515,3 +515,4 @@
   - [S.11 规则 134 族最长暂态上界的证明](appendix-s-s11-rule-134-transient-upper-bound.md)
   - [S.12 宽度 3 的窗口传播的完备性](appendix-s-s12-width-three-propagation.md)
   - [S.13 宽度 4 至 6 的窗口传播的完备性](appendix-s-s13-width-four-five-propagation.md)
+  - [S.14 规则 94 单键区段的暂态与最长暂态的下界](appendix-s-s14-rule-94-single-bond-segments.md)
