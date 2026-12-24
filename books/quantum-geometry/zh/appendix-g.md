@@ -12,7 +12,7 @@
 
 本附录以纯有限维矩阵手算与已冻结的五条 Lean 4 内核定理（验证边界见[附录 C](appendix-c.md)）逐一回答上述问题。这五个问题都出自已发表文献：问题 1 见 M. B. Hastings（*Quantum Inf. Comput.* **17**, 2017），问题 2 是 S. Dutta 与 Tushar 在 *A Phase-Space Geometric Measure of Magic in Qubit Systems* 中的猜想 5.6，问题 3 在严格正卦限内检验其猜想 5.5 的因式分解条款（[arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)），问题 4 是 H. Zhu、C. Mao 与 C. Yi 的 *Third moments of qudit Clifford orbits and 3-designs based on magic orbits*（[arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)）猜想 2 的逐点条款，问题 5 来自 A. F. Ducuara、C. E. Susa 与 P. Skrzypczyk（*Phys. Rev. A* **110**, 022435, 2024）。需要先行申明认识论边界：这五节串联的共同主线是**有限维代数与凸几何表征的可达边界与精确反例**，本书**不声称**二元编码汉明重、单双比特 Wigner $\ell^1$ 距离、奇素数维克利福德三阶矩与双比特三设置转向参数这五种量在资源论意义下互为充要条件。
 
-G.7 至 G.12 另收六节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)，G.12 服务于[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)；它们不在上述五条 Lean 定理之列。
+G.7 至 G.13 另收七节手工推导的技术证明，G.7、G.8 与 G.10 服务于[第 39.12 节](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)，G.9 服务于[第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)，G.11 服务于[第 38.18 节](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments)，G.12 服务于[第 39.17 节](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md)，G.13 服务于[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)；它们不在上述五条 Lean 定理之列。
 
 ---
 
@@ -688,3 +688,46 @@ $$
 目标态为最大纠缠态（$c_0=m$）时，问题归结到各向同性态。它的生成纠缠的上下界见 Rains 1999 引理 1，精确值见 Terhal 与 Vollbrecht 2000 定理 1（`文献结果，未在本书形式化`）。
 
 文献：Devetak, I., and A. Winter. 2005. “Distillation of Secret Key and Entanglement from Quantum States.” *Proceedings of the Royal Society A* 461: 207–235. [doi:10.1098/rspa.2004.1372](https://doi.org/10.1098/rspa.2004.1372)，所用为 [arXiv:quant-ph/0306078](https://arxiv.org/abs/quant-ph/0306078) 的定理 10 与定理 15。Rains, E. M. 1999. “Rigorous Treatment of Distillable Entanglement.” *Physical Review A* 60: 173–178. [doi:10.1103/PhysRevA.60.173](https://doi.org/10.1103/PhysRevA.60.173)。Terhal, B. M., and K. G. H. Vollbrecht. 2000. “Entanglement of Formation for Isotropic States.” *Physical Review Letters* 85: 2625–2628. [doi:10.1103/PhysRevLett.85.2625](https://doi.org/10.1103/PhysRevLett.85.2625)。
+
+## G.13 尺度倒置的中心与它选出的圆周模权 {#sec-appendix-g-scale-inversion}
+
+本节证明[第 39.2 节](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)关于倒置中心的结论（`手工推导`）。设 $w_n=w_{-n}\in\mathbb C$，且 $\sum_n\lvert w_n\rvert e^{-\pi tn^2}<\infty$ 对每个 $t>0$ 成立。记 $\Theta_w(t)=\sum_nw_ne^{-\pi tn^2}$，取 $\lambda>0$ 与 $\varepsilon=\pm1$，考虑条件
+
+$$
+\Theta_w(t)=\varepsilon(\lambda t)^{-1/2}\,\Theta_w\!\left(\frac1{\lambda^2t}\right)\qquad(t>0).
+$$
+
+偶性不可省去，因为奇序列的 $\Theta_w$ 恒为零。
+
+**分类。** 若 $\lambda$ 不是整数，则 $w=0$。若 $\lambda=N$ 是正整数，则条件成立当且仅当 $w$ 以 $N$ 为周期且
+
+$$
+w_j=\frac{\varepsilon}{\sqrt N}\sum_{k\bmod N}w_k\cos\frac{2\pi jk}N\qquad(j\in\mathbb Z).
+$$
+
+解空间的复维数在 $\varepsilon=1$ 时为 $\lfloor N/4\rfloor+1$，在 $\varepsilon=-1$ 时为 $\lfloor(N+2)/4\rfloor$。
+
+**平移一个周期。** 令
+
+$$
+U(t,x)=\frac{\varepsilon}{\sqrt{\lambda t}}\sum_nw_ne^{-\pi(x-n/\lambda)^2/t},\qquad
+V(t,x)=\sum_nw_ne^{-\pi tn^2}\cos(2\pi nx).
+$$
+
+在 $\operatorname{Re}t>0$、$x\in\mathbb C$ 的任一紧集上，两个级数的第 $n$ 项都不超过 $C\lvert w_n\rvert e^{-\pi\delta n^2}$，其中 $C,\delta>0$ 只依赖该紧集与 $\lambda$。因此两式全纯，可以逐项求导，并满足 $\partial_x^2u=4\pi\partial_tu$。条件就是 $U(t,0)=V(t,0)$。对 $t$ 逐次求导得到 $x=0$ 处全部偶数阶空间导数相等，奇数阶导数因 $w$ 为偶而为零，两式又都是 $x$ 的整函数，故 $U=V$。$V$ 对 $x$ 的周期为一，所以 $U(t,x+1)=U(t,x)$。
+
+两边乘 $\varepsilon\sqrt{\lambda t}$，再令 $t\downarrow0$。当 $t\le1$ 时各项不超过它在 $t=1$ 的绝对值，故可逐项取极限。左边只留下满足 $n=\lambda(x+1)$ 的项，右边只留下满足 $n=\lambda x$ 的项。取 $x=j/\lambda$，右边是 $w_j$。若 $\lambda$ 不是整数，则 $j+\lambda$ 不是整数，左边为零，故每个 $w_j=0$。若 $\lambda=N$，则得 $w_{j+N}=w_j$。
+
+**周期权重的判据。** 设 $w$ 为偶且以 $N$ 为周期，记 $\widehat w_m=\sum_{k\bmod N}w_k\cos(2\pi mk/N)$。对模 $N$ 的每个剩余类作泊松求和，得到
+
+$$
+\Theta_w(t)=\frac1{N\sqrt t}\sum_m\widehat w_m\,e^{-\pi m^2/(N^2t)}.
+$$
+
+令 $s=1/(N^2t)$，条件化为 $\sum_mc_me^{-\pi m^2s}=0$ 对所有 $s>0$ 成立，其中 $c_m=N^{-1/2}\widehat w_m-\varepsilon w_m$ 是有界偶序列。若 $c$ 不为零，取 $\lvert m\rvert$ 最小的非零 $c_m$，乘以 $e^{\pi m^2s}$ 并令 $s\to\infty$，即得矛盾。所以条件等价于全部 $c_m=0$，这就是分类中的等式。
+
+**维数。** 以 $N$ 为周期的偶序列构成 $\lfloor N/2\rfloor+1$ 维空间。映射 $F:w\mapsto N^{-1/2}\widehat w$ 在其上满足 $F^2=1$，它的迹是 $N^{-1/2}\operatorname{Re}\sum_{j\bmod N}e^{2\pi ij^2/N}$。由高斯和的取值，$N\equiv0,1,2,3\pmod4$ 时迹依次为 $1,1,0,0$。两个特征空间的维数之和与差由此确定，即得所述公式。
+
+**零模标定。** 令 $\delta_n$ 在 $N\mid n$ 时为 $1$，其余为 $0$。由 $F\delta=N^{-1/2}\cdot1$ 与 $F1=N^{1/2}\delta$，序列 $\delta+\varepsilon N^{-1/2}\cdot1$ 是 $\varepsilon$ 特征向量。除 $N=1$、$\varepsilon=-1$ 外，它在 $0$ 处非零，标定 $w_0=1$ 后，$N\nmid n$ 的权都是 $\varepsilon/(\sqrt N+\varepsilon)$。标定后的解构成仿射空间，维数比特征空间少一。$\varepsilon=1$ 时，解唯一当且仅当 $N\le3$。$\varepsilon=-1$ 时，$N=1$ 无解，解唯一当且仅当 $2\le N\le5$。$\varepsilon=1$ 且 $N\ge4$ 时，上述特解全部为正，沿实特征向量作小扰动仍保持为正，因此只考虑非负权重也不能恢复唯一性。
+
+**推论。** 若 $w\ge0$ 且 $w\ne0$，则 $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$，故 $\varepsilon=1$，且每个 $w_j\le w_0$。$\lambda=1$ 时，$\varepsilon=1$ 的解恰为常数序列，$\varepsilon=-1$ 只有零解。趋于零的非零权重对任何 $\lambda$ 都不满足条件，因为解必有周期。最后，若 $w\ne0$ 满足 $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$，$c>0$，连用两次得 $\kappa^2=c^{1/2}$，所以这种倒置总可写成 $\lambda=c^{-1/2}$、$\varepsilon=\pm1$ 的上述形式。

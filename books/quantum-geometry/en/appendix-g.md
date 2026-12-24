@@ -12,7 +12,7 @@ Once we step **beyond the boundary of the stabilizer polytope and local hidden-s
 
 This appendix answers all five questions through explicit finite-dimensional hand calculations paired with five frozen Lean 4 kernel-verified theorems (verification boundaries in [Appendix C](appendix-c.md)). All five come from the published literature: question 1 from M. B. Hastings (*Quantum Inf. Comput.* **17**, 2017); question 2 is Conjecture 5.6 in S. Dutta and Tushar, *A Phase-Space Geometric Measure of Magic in Qubit Systems*, and question 3 tests the factorization clause of their Conjecture 5.5 in the strictly positive octant ([arXiv:2603.20792v4](https://arxiv.org/abs/2603.20792v4)); question 4 is the pointwise clause of Conjecture 2 in H. Zhu, C. Mao, and C. Yi, *Third moments of qudit Clifford orbits and 3-designs based on magic orbits* ([arXiv:2410.13575v1](https://arxiv.org/abs/2410.13575v1)); question 5 comes from A. F. Ducuara, C. E. Susa, and P. Skrzypczyk (*Phys. Rev. A* **110**, 022435, 2024). At the outset, we state an explicit epistemic boundary: the unifying mathematical thread across Sections G.1–G.5 is **where finite algebraic and polyhedral characterizations close cleanly and where naive extrapolations break down on explicit counterexamples**; this book **does not claim** that binary Hamming code weight, single- and two-qubit Wigner $\ell^1$ distances, odd-prime Clifford third moments, and the three-setting steering parameter are mutually equivalent resource measures.
 
-Sections G.7–G.12 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md), G.11 serves [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments), and G.12 serves [Section 39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md). They are not among the five Lean theorems above.
+Sections G.7–G.13 add manually derived technical proofs: G.7, G.8, and G.10 serve [Section 39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md), G.9 serves [Section 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md), G.11 serves [Section 38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-sixth-moments), G.12 serves [Section 39.17](ch39-s47-falsifiable-physical-predictions-vs-continuum-qft-and-flat-lattice.md), and G.13 serves [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md). They are not among the five Lean theorems above.
 
 ---
 
@@ -688,3 +688,46 @@ The right-hand side is positive and non-decreasing in $\bar q$. If $\varepsilon<
 When the target is maximally entangled ($c_0=m$), the problem reduces to isotropic states. Bounds on their entanglement of formation are given in Rains 1999, Lemma 1, and the exact value in Terhal and Vollbrecht 2000, Theorem 1 (`Literature result, not formalized in this book`).
 
 References: Devetak, I., and A. Winter. 2005. “Distillation of Secret Key and Entanglement from Quantum States.” *Proceedings of the Royal Society A* 461: 207–235. [doi:10.1098/rspa.2004.1372](https://doi.org/10.1098/rspa.2004.1372); used here are Theorems 10 and 15 of [arXiv:quant-ph/0306078](https://arxiv.org/abs/quant-ph/0306078). Rains, E. M. 1999. “Rigorous Treatment of Distillable Entanglement.” *Physical Review A* 60: 173–178. [doi:10.1103/PhysRevA.60.173](https://doi.org/10.1103/PhysRevA.60.173). Terhal, B. M., and K. G. H. Vollbrecht. 2000. “Entanglement of Formation for Isotropic States.” *Physical Review Letters* 85: 2625–2628. [doi:10.1103/PhysRevLett.85.2625](https://doi.org/10.1103/PhysRevLett.85.2625).
+
+## G.13 The Center of Scale Inversion and the Circle-Mode Weights It Selects {#sec-appendix-g-scale-inversion}
+
+This section proves the statements of [Section 39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md) on the center of inversion (`manual derivation`). Let $w_n=w_{-n}\in\mathbb C$ with $\sum_n\lvert w_n\rvert e^{-\pi tn^2}<\infty$ for every $t>0$. Write $\Theta_w(t)=\sum_nw_ne^{-\pi tn^2}$, take $\lambda>0$ and $\varepsilon=\pm1$, and consider the condition
+
+$$
+\Theta_w(t)=\varepsilon(\lambda t)^{-1/2}\,\Theta_w\!\left(\frac1{\lambda^2t}\right)\qquad(t>0).
+$$
+
+Evenness cannot be dropped, because $\Theta_w$ vanishes identically for an odd sequence.
+
+**Classification.** If $\lambda$ is not an integer, then $w=0$. If $\lambda=N$ is a positive integer, the condition holds if and only if $w$ has period $N$ and
+
+$$
+w_j=\frac{\varepsilon}{\sqrt N}\sum_{k\bmod N}w_k\cos\frac{2\pi jk}N\qquad(j\in\mathbb Z).
+$$
+
+The complex dimension of the solution space is $\lfloor N/4\rfloor+1$ for $\varepsilon=1$ and $\lfloor(N+2)/4\rfloor$ for $\varepsilon=-1$.
+
+**Shifting by one period.** Put
+
+$$
+U(t,x)=\frac{\varepsilon}{\sqrt{\lambda t}}\sum_nw_ne^{-\pi(x-n/\lambda)^2/t},\qquad
+V(t,x)=\sum_nw_ne^{-\pi tn^2}\cos(2\pi nx).
+$$
+
+On any compact set with $\operatorname{Re}t>0$ and $x\in\mathbb C$, the $n$-th term of either series is at most $C\lvert w_n\rvert e^{-\pi\delta n^2}$, where $C,\delta>0$ depend only on the compact set and $\lambda$. Both functions are therefore holomorphic, may be differentiated term by term, and satisfy $\partial_x^2u=4\pi\partial_tu$. The condition says $U(t,0)=V(t,0)$. Successive $t$-derivatives make all even spatial derivatives at $x=0$ equal, the odd ones vanish because $w$ is even, and both functions are entire in $x$, so $U=V$. Since $V$ has period one in $x$, $U(t,x+1)=U(t,x)$.
+
+Multiply both sides by $\varepsilon\sqrt{\lambda t}$ and let $t\downarrow0$. For $t\le1$ each term is at most its absolute value at $t=1$, so the limit may be taken term by term. The left side keeps only the term with $n=\lambda(x+1)$, the right side only the term with $n=\lambda x$. Take $x=j/\lambda$, so that the right side is $w_j$. If $\lambda$ is not an integer, neither is $j+\lambda$, the left side is zero, and every $w_j=0$. If $\lambda=N$, the result is $w_{j+N}=w_j$.
+
+**The criterion for periodic weights.** Let $w$ be even with period $N$ and write $\widehat w_m=\sum_{k\bmod N}w_k\cos(2\pi mk/N)$. Poisson summation over each residue class modulo $N$ gives
+
+$$
+\Theta_w(t)=\frac1{N\sqrt t}\sum_m\widehat w_m\,e^{-\pi m^2/(N^2t)}.
+$$
+
+With $s=1/(N^2t)$ the condition becomes $\sum_mc_me^{-\pi m^2s}=0$ for all $s>0$, where $c_m=N^{-1/2}\widehat w_m-\varepsilon w_m$ is a bounded even sequence. If $c$ is not zero, take a nonzero $c_m$ with $\lvert m\rvert$ least, multiply by $e^{\pi m^2s}$ and let $s\to\infty$ to reach a contradiction. The condition is therefore equivalent to $c_m=0$ for all $m$, which is the equation in the classification.
+
+**Dimensions.** The even sequences of period $N$ form a space of dimension $\lfloor N/2\rfloor+1$. On it the map $F:w\mapsto N^{-1/2}\widehat w$ satisfies $F^2=1$, and its trace is $N^{-1/2}\operatorname{Re}\sum_{j\bmod N}e^{2\pi ij^2/N}$. By the values of the Gauss sum this trace is $1,1,0,0$ for $N\equiv0,1,2,3\pmod4$ respectively. The sum and the difference of the dimensions of the two eigenspaces are thus known, which gives the stated formulas.
+
+**Calibrating the zero mode.** Let $\delta_n$ be $1$ for $N\mid n$ and $0$ otherwise. Since $F\delta=N^{-1/2}\cdot1$ and $F1=N^{1/2}\delta$, the sequence $\delta+\varepsilon N^{-1/2}\cdot1$ is an eigenvector for $\varepsilon$. Except for $N=1$, $\varepsilon=-1$, it is nonzero at $0$, and after calibration $w_0=1$ every weight with $N\nmid n$ equals $\varepsilon/(\sqrt N+\varepsilon)$. The calibrated solutions form an affine space of dimension one less than the eigenspace. For $\varepsilon=1$ the solution is unique if and only if $N\le3$. For $\varepsilon=-1$ there is no solution at $N=1$, and the solution is unique if and only if $2\le N\le5$. For $\varepsilon=1$ and $N\ge4$ the particular solution above is strictly positive and stays so under small perturbations along real eigenvectors, so restricting to nonnegative weights does not restore uniqueness.
+
+**Consequences.** If $w\ge0$ and $w\ne0$, then $\lvert w_j\rvert\le N^{-1/2}\sum_{k\bmod N}w_k=\varepsilon w_0$, hence $\varepsilon=1$ and every $w_j\le w_0$. For $\lambda=1$ the solutions with $\varepsilon=1$ are exactly the constant sequences, and $\varepsilon=-1$ leaves only zero. Nonzero weights that tend to zero satisfy the condition for no $\lambda$, because solutions are periodic. Finally, if $w\ne0$ satisfies $\Theta_w(t)=\kappa t^{-1/2}\Theta_w(c/t)$ with $c>0$, applying the relation twice gives $\kappa^2=c^{1/2}$, so such an inversion always has the form above with $\lambda=c^{-1/2}$ and $\varepsilon=\pm1$.
