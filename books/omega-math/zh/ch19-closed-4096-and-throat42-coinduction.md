@@ -4,7 +4,7 @@
 >
 > ——《量子计算的几何直觉》[§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)
 
-六卷正文已经撤去实无穷、超越常数与隐藏公理，逻辑、算术、实数、拓扑与微积分也各在其中有了自己的章节。走完这一程，正好回头对照传统数学，问一句：剩下的东西有多大？续编的六章把这个问题问到底：能不能选定一个小到可以整个列在一张表里的载体，再配一条按需展开的流，让逻辑、算术、实数、拓扑与微积分各自在上面留下一件可以亲手核对的见证？
+六卷正文已经撤去实无穷、超越常数与隐藏公理，也为逻辑、算术、实数、拓扑与微积分各备下了可以承接的章节。走完这一程，正好回头对照传统数学，问一句：剩下的东西有多大？续编的六章把这个问题问到底：能不能选定一个小到可以整个列在一张表里的载体，再配一条按需展开的流，让逻辑、算术、实数、拓扑与微积分各自在上面留下一件可以亲手核对的见证？
 
 载体取自姊妹卷[《量子计算的几何直觉》§38.58](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md)与[§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)：一枚 12 位二进制字，全部只有 $2^{12}=4096$ 个取值。本章交代这枚字怎样运算、流怎样展开、五件见证如何分工，以及它们止步于何处；各支柱的结论与论证留给随后的五章。
 

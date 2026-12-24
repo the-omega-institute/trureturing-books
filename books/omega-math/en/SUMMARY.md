@@ -38,7 +38,7 @@
 - [Chapter 17 The Observer as Universe, Structural Time, and Static-Canvas Memory Splits](ch17-observer-universe-and-single-gradient.md)
 - [Chapter 18 Empty-Kernel Auditing, the One-Way Shadow Functor, and the Six-Volume Workbench](ch18-zero-axiom-kernel-and-shadow-bridge.md)
 
-# Continuation Rebuilding Traditional Mathematics on the Closed 4096
+# Continuation: Rebuilding Traditional Mathematics on the Closed 4096
 
 - [Chapter 19 Closed 4096 and Throat-42 Coinduction: Finite Witnesses for Five Pillars of Traditional Mathematics](ch19-closed-4096-and-throat42-coinduction.md)
 - [Chapter 20 Idempotent Projections, the Eight-Element Boolean Kernel, and the Logic Pillar](ch20-idempotent-projections-and-boolean-kernel.md)
