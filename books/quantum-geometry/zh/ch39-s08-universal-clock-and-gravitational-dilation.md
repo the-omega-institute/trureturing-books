@@ -46,7 +46,7 @@
 
      例如在基准节拍窗口 $N_{\mathrm{ticks}} = 20$ 下，可达最细停机精度下界恰为 $\varepsilon_{\mathrm{self,min}} = 1/20 = 0.0500$。
 
-做一次反事实推演，光速有限性的存在论意义便跃然纸上：**倘若光速无穷大（固定步幅 $\ell_P$ 下 $c \to \infty \iff \nu_0 \to \infty$）**，全宇宙无穷远处的往返双投影都将在零时间内瞬间闭合（$R_{\max} \to \infty,\; N_{\mathrm{ticks}} \to \infty$），停机精度下界当场坍缩至绝对零误差 $\varepsilon_{\mathrm{self,min}} \to 0$——而一旦 $\varepsilon_{\mathrm{self}} = 0$，容差窗口归零、无穷信息无从向未来正交折叠，奔涌的时间长河瞬间凝固为死寂的静态块（这一自指停机与时间折叠机制详见后文 [§36.10](ch39-s07-self-halting-precision-and-spectral-sorting.md#sec-ch39-self-halting-and-spectral-sorting)）。**正是有限的光速极限 $c$，替全宇宙受限观察者撑开了 $\varepsilon_{\mathrm{self}} > 0$ 的自由裁量护城河。**
+做一次反事实推演，光速有限性的存在论意义便跃然纸上：**倘若光速无穷大（固定步幅 $\ell_P$ 下 $c \to \infty \iff \nu_0 \to \infty$）**，全宇宙无穷远处的往返双投影都将在零时间内瞬间闭合（$R_{\max} \to \infty,\; N_{\mathrm{ticks}} \to \infty$），上述线性记录容量假设给出的停机精度下界当场坍缩至绝对零误差 $\varepsilon_{\mathrm{self,min}} \to 0$——而一旦 $\varepsilon_{\mathrm{self}} = 0$，容差窗口归零、无穷信息无从向未来正交折叠，奔涌的时间长河瞬间凝固为死寂的静态块（这一自指停机与时间折叠机制详见后文 [§36.10](ch39-s07-self-halting-precision-and-spectral-sorting.md#sec-ch39-self-halting-and-spectral-sorting)）。**在这一模型里，正是有限的光速极限 $c$，替全宇宙受限观察者撑开了 $\varepsilon_{\mathrm{self}} > 0$ 的自由裁量护城河。**
 
 ::: {.viz src="universal-clock-gravity-dilation-sandbox" preset="light-cone-precision-floor" height="500"}
 **雷达往返因果光锥与有限节拍精度下界实验卡（`light-cone-precision-floor`）。** 在普朗克比较晶格上将回波接收端的琥珀色时间窗手柄设在 $N_{\mathrm{ticks}} = \nu_0\Delta\tau = 20$ 拍：紫色零光锥 $c = \ell_P\nu_0$ 圈定雷达往返腰部半径 $R_{\max} = \frac{1}{2}c\Delta\tau = 10\,\ell_P$，锥内 $317$ 枚晶格内点完成青色往返双投影确认并锁定青色最细停机精度环 $\varepsilon_{\mathrm{self,min}} = 1/N_{\mathrm{ticks}} = 0.0500$，锥外品红格点因回波未达而保持未决（紫色零锥刚性与正交记录计数界对应 [@thm-ch39-null-cone-speed-limit-and-pythagorean-budget] 的内核已验证锚点，$c = \ell_P\nu_0$ 属于晶格模型诠释）。
@@ -146,7 +146,7 @@
 **史瓦西视界静态极限 $r \to r_s$ 满载锁定实验卡（`horizon-saturation-lock`）。** 在静态观察者渐近极限 $r \to r_s$（视界本身不存在静态参考系）处将琥珀色全息负载手柄推至饱和端 $\eta_{\mathrm{info}} = 1.000$（$\beta = 0$）：外圈紫色底层主频飞轮 $\nu_0 = 1.000$ 全速运转不息，$20$ 道品红视界纠缠弧占满全部 $20$ 个比较窗槽（$100\%$ 负载），使相对于远场坐标时的青色固有时帧率归零为 $d\tau/dt = 0.0000$（经 $10$ 拍主频叠起 $10$ 对 $0$ 枚青色帧圆币）。
 :::
 
-现在，我们将支撑本节光锥度规刚性、正交记录计数速度界、欧氏正交勾股分账与洛伦兹双曲保范律的五条已验证 Lean 4 内核声明汇编为本节的形式化锚点定理：
+现在，我们将支撑本节光锥度规刚性、正交记录计数界、拉格朗日—格拉姆勾股恒等式与洛伦兹双曲保范律的五条已验证 Lean 4 内核声明汇编为本节的形式化锚点定理：
 
 ::: {.theorem #thm-ch39-null-cone-speed-limit-and-pythagorean-budget title="零光锥度规刚性、富比尼—施图迪正交记录时长界与勾股—双曲恒等式" lean="D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null,D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound,D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound,D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity,D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation"}
 以下四项形式化结论均已在 Lean 4 内核中严格验证成立：
