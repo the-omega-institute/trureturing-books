@@ -359,6 +359,26 @@ $$
 
 [^complete-games-prefix-count]: Sascha Kurz 与 Nikolas Tautenhahn，《On Dedekind's Problem for Complete Simple Games》，§2。[arXiv:1001.3045](https://arxiv.org/html/1001.3045#S2)。
 
+同一容量阈值还可压缩计算[最优细格速率](#thm-ch38-cooperative-fill-convex-rate)所需的空间。令 $C$ 为满足 $0\le p_j\le m_j$ 和 $\sum_j g_jp_j\ge T$ 的整数计数向量 $p$ 的凸包。$C$ 中的点给出可行方向混合后的期望计数。
+
+::: {.theorem #thm-ch38-cooperative-fill-class-count-rate lean="D5/S3/Combinatorics/Polycubes/ClassCountFillRate.compressed_fill_rate" title="由间隙类计数确定的精确凸填充速率"}
+在可达且 $D\ge k$ 的无墙矩形整块源模型中，按对齐后的余量差对双侧轴分组，各类大小为 $m_j$。记块边长 $b$ 时可达到的最早满铺时刻为 $F_b$。下式的最小值可以达到，并且
+$$
+\lim_{b\to\infty}\frac{F_b}{b}
+=D-\frac{k}{2}+\frac{1}{2}\min_{q\in C}\sum_j|2q_j-m_j|.
+$$
+:::
+
+::: {.proof}
+对方向凸包中的点，先在各类内求和，所得总量为某个 $q\in C$ 的 $2q_j-m_j$。由三角不等式，这些总量的绝对值之和不超过原来的 $L^1$ 范数。反过来，用符号实现各个可行整数计数，把计数的凸组合提升到方向凸包，再对类内置换取平均。[^cooperative-fill-symmetry] 平均值仍在凸包中，第 $j$ 类内每个坐标均为 $(2q_j-m_j)/m_j$，所以类内的三角不等式取等。两个最小值相等。将类计数的最小值代入细格速率公式即得结论。
+
+完整证明由 Lean 内核检查。
+:::
+
+推导允许零间隙。没有双侧轴时，类计数的和为零。若唯一双侧轴的余量为 $1,3$ 且 $D=2$，则间隙为 $2$，需求为 $1$。唯一可行的整数计数为 $1$，所以 $C=\{1\}$，最小值为 $1$。若直接把容量不等式中的计数松弛为实数，则会纳入 $q=1/2$，给出零值。凸包公式确定极限速率。有限宽度的最优得分仍取决于探点网格。
+
+[^cooperative-fill-symmetry]: Stephen Boyd 与 Lieven Vandenberghe，*Convex Optimization*，Cambridge University Press，2004，习题 4.4。[作者公开版](https://web.stanford.edu/~boyd/cvxbook/)。
+
 外层最大化有时要求多个组同时采用两种坐标。取半径十、十根双侧轴，左边距全为一，右边距为 $(3,3,11,11,11,11,12,12,43,43)$，最近粗距离为 108。正符号所选的间隙之和至少为 98 才可行。轴从零编号。
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="只允许一个组分裂可能错过最优值"}

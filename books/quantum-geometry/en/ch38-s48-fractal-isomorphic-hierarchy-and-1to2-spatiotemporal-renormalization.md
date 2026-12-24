@@ -359,6 +359,26 @@ The common-witness test identifies when this derivation applies. For sizes $2,1$
 
 [^complete-games-prefix-count]: Sascha Kurz and Nikolas Tautenhahn, “On Dedekind's Problem for Complete Simple Games,” §2. [arXiv:1001.3045](https://arxiv.org/html/1001.3045#S2).
 
+The same capacity threshold also gives a smaller space in which to compute the [optimal fine-grid rate](#thm-ch38-cooperative-fill-convex-rate). Let $C$ be the convex hull of the integer count vectors $p$ satisfying $0\le p_j\le m_j$ and $\sum_j g_jp_j\ge T$. A point of $C$ records the expected counts of a mixture of feasible directions.
+
+::: {.theorem #thm-ch38-cooperative-fill-class-count-rate lean="D5/S3/Combinatorics/Polycubes/ClassCountFillRate.compressed_fill_rate" title="Exact convex fill rate from gap-class counts"}
+In the reachable wall-free rectangular whole-block model with $D\ge k$, group the bilateral axes by their aligned margin gaps. The class sizes are $m_j$. For the earliest attainable full-target tick $F_b$ at block width $b$, the minimum below is attained and
+$$
+\lim_{b\to\infty}\frac{F_b}{b}
+=D-\frac{k}{2}+\frac{1}{2}\min_{q\in C}\sum_j|2q_j-m_j|.
+$$
+:::
+
+::: {.proof}
+Summing the aligned coordinates of a direction-hull point within each class gives totals $2q_j-m_j$ for some $q\in C$. The triangle inequality bounds the sum of their absolute values by the original $L^1$ norm. Conversely, realize each feasible integer count by signs and lift a convex combination of counts to the direction hull. Average the lift over permutations within each class.[^cooperative-fill-symmetry] The average stays in the hull and has constant coordinate $(2q_j-m_j)/m_j$ within class $j$, so the triangle inequality is an equality there. The two minima agree. Substitute the class minimum into the fine-grid rate.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The argument includes zero gaps. If there are no bilateral axes, the class sum is zero. For one bilateral axis with margins $1,3$ and $D=2$, the gap is $2$ and the demand is $1$. The only feasible integer count is $1$, so $C=\{1\}$ and the minimum is $1$. Relaxing the capacity inequality directly to real counts would admit $q=1/2$ and give zero. The convex hull formula gives the limiting rate. The finite-width maximum still depends on the probe grid.
+
+[^cooperative-fill-symmetry]: Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, Exercise 4.4. [Author-hosted edition](https://web.stanford.edu/~boyd/cvxbook/).
+
 The outer maximization can require several two-level classes at once. Consider radius ten with ten bilateral axes, left margins all one, right margins $(3,3,11,11,11,11,12,12,43,43)$ and nearest distance 108. The demand is 98 in the positive-gap sum. Number the axes from zero.
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="One split class can miss the optimum"}
