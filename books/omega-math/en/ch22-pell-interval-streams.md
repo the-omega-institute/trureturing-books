@@ -1,10 +1,10 @@
-# Pell Nested-Interval Streams and Computable Reals {#sec-om-appd-pell-streams}
+# Chapter 22 Pell Nested-Interval Streams and Computable Reals {#sec-om-appd-pell-streams}
 
-[Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-qsqrt2-chsh) turned $\sqrt2$ into an algebraic rule, $\delta^2=2$, on ordered pairs $(p,q)$. Inversion, spinor closure and the Bell extremum were all settled by that rule, and nobody ever asked what $\delta$ is "equal to". This page answers the other half of the question. If someone insists on rational readings that keep getting sharper, what do we hand over?
+[Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-qsqrt2-chsh) turned $\sqrt2$ into an algebraic rule, $\delta^2=2$, on ordered pairs $(p,q)$. Inversion, spinor closure and the Bell extremum were all settled by that rule, and nobody ever asked what $\delta$ is "equal to". This chapter answers the other half of the question. If someone insists on rational readings that keep getting sharper, what do we hand over?
 
 The answer is a very small machine. Its memory holds two positive integers. Each step performs two integer additions (first $q'=p+q$, then $p'=q'+q$) and outputs a closed interval with rational endpoints that traps $\sqrt2$. The intervals shrink one inside another, and everything that guarantees this is an integer identity. We first run the machine for eight steps, then prove that it never goes wrong, and finally ask which real numbers machines of this kind can hold and which they cannot.
 
-## Eight Steps by Hand: A Number That Only Flips Between Plus and Minus One {#sec-om-appd-pell-eight-steps}
+## 22.1 Eight Steps by Hand: A Number That Only Flips Between Plus and Minus One {#sec-om-appd-pell-eight-steps}
 
 Start from $(p_0,q_0)=(1,1)$ and repeat
 
@@ -57,7 +57,7 @@ As a single signed formula this reads $p_k^2-Dq_k^2=(-1)^{k+1}c^{k+1}$. For $D=2
 
 The case starting from $(1,1)$ already says how close each convergent comes to the target. Dividing by $q_k^2$ gives $(p_k/q_k)^2-2=(-1)^{k+1}/q_k^2$. The square is below $2$ for even $k$ and above $2$ for odd $k$, and in both cases it differs from $2$ by exactly $1/q_k^2$. The real number $\sqrt2$ never enters; only squares of rationals are compared.
 
-## How Two Consecutive Steps Trap an Interval {#sec-om-appd-pell-interval-trap}
+## 22.2 How Two Consecutive Steps Trap an Interval {#sec-om-appd-pell-interval-trap}
 
 The width of an interval is the difference of two consecutive fractions, whose numerator over the common denominator is the cross product $p_{k+1}q_k-p_kq_{k+1}$. Substituting one step of the recurrence gives
 
@@ -96,6 +96,10 @@ $$
 $$
 
 The right-hand side is the weighted average of $p_k/q_k$ and $p_{k+1}/q_{k+1}$ with positive weights $q_k$ and $2q_{k+1}$, so it lies strictly between them. The new interval $I_{k+1}$ keeps the endpoint $p_{k+1}/q_{k+1}$ and replaces the other endpoint by this interior point. It is therefore strictly smaller.
+
+::: {.figure src="ch22-pell-nested-intervals"}
+**Consecutive steps trap intervals that sit one inside another.** The four rows are $I_0$ to $I_3$ from [@ex-om-appd-pell-first-eight], with their exact widths on the right. The thick blue segment in each row is the next interval, and slanted lines magnify it to fill the row below. Proportions within each row are true, and the total magnifications are $1,5,30,174$. Cyan fractions have square below $2$ and magenta fractions have square above $2$; the color changes each time $k$ grows by one. The dashed line marks the position of $\sqrt2$, and in every row it crosses the blue segment.
+:::
 
 ::: {.theorem #thm-om-appd-pell-nesting title="Any Single Stage Decides Whether the Whole Chain of Intervals Is Strictly Nested" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff"}
 Let $D,a,b$ be arbitrary natural numbers, let $p_k,q_k$ be given by the initial values and recurrence of [@thm-om-appd-pell-norm], and write $x_k=p_k/q_k$. Fractions are always compared by cross multiplication: $x_i<x_j$ means $p_iq_j<p_jq_i$. Then for each natural number $n$ the following three conditions are equivalent:
@@ -166,7 +170,7 @@ Each step moves only one endpoint. After two steps both ends have moved inward, 
 
 Within the rationals, these intervals end up trapping nothing at all. Suppose $r=m/n$ ($n\ge1$) belonged to every $I_k$. Then $r^2$ and $2$ would both lie between the squares of the endpoints of $I_k$. Both endpoints are at most $3/2$, so $\lvert r^2-2\rvert\le3/(2\cdot5^k)$, while $m^2\ne2n^2$ forces $\lvert r^2-2\rvert\ge1/n^2$. These are incompatible as soon as $2\cdot5^k>3n^2$ (`ARGUED`). Every fraction is expelled at a depth that can be computed in advance. So $\sqrt2$ is no rational number hiding somewhere; it is the reading delivered by this chain of contractions itself.
 
-## From One Machine to a Class of Machines {#sec-om-appd-stream-class}
+## 22.3 From One Machine to a Class of Machines {#sec-om-appd-stream-class}
 
 Three features of the Pell machine carry over unchanged: at every moment its state can be written down in finitely many bits, a program determines the next step, and the error has a bound written down in advance. Forget the particular recurrence, and what remains is a general interval stream.
 
@@ -184,7 +188,9 @@ Two streams $I$ and $J$ **meet at every level**, written $I\sim J$, if $I_k\cap 
 
 The two descriptions are indeed equivalent. Given a program that computes from $k$, take $S=\mathbb{N}$, $s_0=0$ and $\gamma(k)=(I_k,k+1)$; conversely, following the orbit for $k$ steps yields the $k$-th interval. Nesting and width are required only along the orbit from $s_0$, not at every state of $S$. The Pell machine takes $S=\mathbb{Z}_{>0}^2$ and $s_0=(1,1)$, with nesting supplied by [@thm-om-appd-pell-nesting] and the width by [@rem-om-appd-pell-nesting], so every condition holds. Started from $(1,100)$ instead, its very first interval $[1/100,\,201/101]$ would be wider than $1$.
 
-Each state can be written out in full, but the number of states must be unbounded. If $S$ had only finitely many elements, the orbit would eventually cycle, and the output intervals with it. A nested sequence that cycles no longer changes, and since its widths tend to zero, from some level on it is a single point $[r,r]$ with $r$ rational. Conversely, any rational $r$ needs just one state that always outputs $[r,r]$. Finite-state machines therefore deliver exactly the rational numbers (`ARGUED`). To trap $\sqrt2$, the two integers in the memory of the Pell machine have no choice but to keep growing.
+Each state can be written out in full, but the number of states must be unbounded. If $S$ has only $n$ elements, counting the initial state, the frozen declaration [`finite_orbit_and_readout_eventually_periodic`](lean:D5/S3/ObserverMemory/Prediction/FiniteOrbitPeriodBound.finite_orbit_and_readout_eventually_periodic) supplies $\mu\ge0$ and $p\ge1$ with $\mu+p\le n$ such that both the orbit and the output intervals have period $p$ from level $\mu$ on. It is built on Mathlib and permitted to use at most the three standard axioms. A nested sequence that cycles no longer changes, because $I_t\supseteq I_{t+1}\supseteq I_{t+p}=I_t$ for $t\ge\mu$. Since its widths tend to zero, from level $n-1$ on at the latest it is a single point $[r,r]$ with $r$ rational. Conversely, any rational $r$ needs just one state that always outputs $[r,r]$. Finite-state machines therefore deliver exactly the rational numbers (`ARGUED`). To trap $\sqrt2$, the two integers in the memory of the Pell machine have no choice but to keep growing.
+
+The level $n-1$ keeps an exact account of the number of states (`ARGUED`). Leaving widths aside, a nested sequence of rational intervals can be generated with $n$ states if and only if it is constant from level $n-1$ on. Necessity was just shown. Conversely, take the states $0,1,\dots,n-1$ and let state $j$ output $I_j$ and move to $\min(j+1,n-1)$. Hence for $n\ge2$ the bound cannot be lowered: put $I_k=[0,2^{-k}]$ for $k\le n-2$ and $[0,0]$ from then on. This is a legitimate interval stream generated with $n$ states, and it settles only at level $n-1$. Consequently, three properties of a nested sequence of intervals are equivalent: it can be generated with finitely many states, it is eventually constant, and it takes only finitely many distinct intervals. The last implies the second because one of finitely many intervals must occur infinitely often, and every level between two of its occurrences contains it and is contained in it, hence equals it. This is also a special case of the ascending chain condition, proved in a fixed revision of Mathlib as [`WellFoundedGT.monotone_chain_condition`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Order/OrderIsoNat.lean#L253), which this book does not count as Lean verification. The argument uses the fact that two intervals containing each other are equal. If endpoints are written as unreduced fractions and different spellings count as different endpoints, this fails: $[1/2,1/2]$ and $[2/4,2/4]$ contain each other, and alternating them still gives a nested sequence, one with only two spellings that nevertheless changes forever. An $n$-state machine then still ends up cycling, but "constant" weakens to "from level $n-1$ on, the intervals contain one another."
 
 The bound $2^{-k}$ is chosen only for uniformity. Whenever the widths of a computable sequence of nested rational intervals tend to zero, one can search, for each $m$, for the first $k\ge m$ whose width is at most $2^{-m}$. Comparing widths means comparing rationals, and the search must stop. Resampling along these values of $k$ satisfies the definition (`ARGUED`).
 
@@ -218,7 +224,7 @@ Let all endpoints be rational fractions, that is, integer numerators over positi
 The first two items only rearrange the definitions. For item 3, if $I$ and $K$ came apart at some level, the kept bounds would leave a gap between them from then on, and meeting at every level would force $J$, caught in the middle, to span that gap each time. The widths of $J$ would then be at least the length of the gap from some level on, contrary to the hypothesis. The full proof is checked by the Lean kernel.
 :::
 
-In item 3, $J$ need not be nested, and no rate of contraction is prescribed. The width bound $2^{-k}$ is just one way to satisfy the hypothesis: given $e>0$, take $m$ large enough that $2^{-m}<e$. Taken together, the three items make $\sim$ an equivalence relation on nested rational interval streams with ordered endpoints whose widths tend to zero, and the streams defined on this page are a special case (the combining step is `ARGUED`).
+In item 3, $J$ need not be nested, and no rate of contraction is prescribed. The width bound $2^{-k}$ is just one way to satisfy the hypothesis: given $e>0$, take $m$ large enough that $2^{-m}<e$. Taken together, the three items make $\sim$ an equivalence relation on nested rational interval streams with ordered endpoints whose widths tend to zero, and the streams defined in this chapter are a special case (the combining step is `ARGUED`).
 
 The demand on $J$ must hold at arbitrarily deep levels, and this cannot be waived. Take the constant streams $[0,0]$, $[0,1]$ and $[1,1]$. All three are nested, the first two meet, the last two meet, and yet the first and last do not. Being narrow once at the start is not enough either. Let $I$ be constantly $[0,0]$, let $J$ be $[0,0]$ and then constantly $[0,1]$, and let $K$ be $[0,1]$ and then constantly $[1,1]$. Then $I\sim J\sim K$, but $I$ and $K$ are apart at level $1$ (both examples are `ARGUED`). The demand on the outer two streams cannot simply be omitted either, and counterexamples are everywhere.
 
@@ -275,7 +281,7 @@ The strict versions of the declarations cited in these four theorems use only `O
 
 With this relation in hand, the "reading of a stream" can be used the way `Omega.FiniteRatio.Equivalent` is used for fractions: compute while carrying the equivalence along, with no need to construct a quotient type.
 
-## Introducing the Two Square Roots of Two {#sec-om-appd-stream-two-roots}
+## 22.4 Introducing the Two Square Roots of Two {#sec-om-appd-stream-two-roots}
 
 The algebraic $\delta$ satisfies $\delta^2=2$. We can now ask whether squaring the readings of the Pell machine gives $2$, and answer using rationals alone.
 
@@ -291,9 +297,9 @@ Level $0$ is $[1,\,9/4]$, whose width $5/4$ exceeds the $1$ allowed by the defin
 
 Chapter 12 laid down $\delta^2=2$ as a rule; here a chain of intervals computes the $2$. The index shift also previews the general case. Adding intervals adds their errors, and multiplying intervals scales the errors by the size of the endpoints, so every operation must first unfold its inputs a few levels deeper before it can deliver a valid output. Taking a reciprocal requires, in addition, evidence that some interval of the denominator stream excludes zero.
 
-## What the Model Can and Cannot Hold {#sec-om-appd-stream-boundary}
+## 22.5 What the Model Can and Cannot Hold {#sec-om-appd-stream-boundary}
 
-The boundary can now be drawn. At every step a pointed transition system outputs an interval and moves to its next state. With $O$ taken to be the closed rational intervals, this is precisely a coalgebra for the payload-carrying throat endofunctor $F_O(X)=O\times(\mathbf{1}\sqcup X_{42})$ of the [Appendix D overview](appendix-d.md): the state $s'$ in $\gamma(s)=(I,s')$ enters the throat branch, and the terminating branch is never taken. The program of the Pell machine has fixed length, and at step $k$ it needs only $O(k)$ bits to store $p_k$ and $q_k$, because $q_k<(1+\sqrt2)^{k+1}$.
+The boundary can now be drawn. At every step a pointed transition system outputs an interval and moves to its next state. With $O$ taken to be the closed rational intervals, this is precisely a coalgebra for the payload-carrying throat endofunctor $F_O(X)=O\times(\mathbf{1}\sqcup X_{42})$ of [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md): the state $s'$ in $\gamma(s)=(I,s')$ enters the throat branch, and the terminating branch is never taken. The program of the Pell machine has fixed length, and at step $k$ it needs only $O(k)$ bits to store $p_k$ and $q_k$, because $q_k<(1+\sqrt2)^{k+1}$.
 
 So far no real numbers have been used. If we are willing to use the classical reals in an outer layer, meeting at every level has a direct reading: the streams have all trapped the same number.
 
@@ -318,13 +324,13 @@ This theorem uses the classical reals. It belongs to the outer layer resting on 
 
 **Chaitin's constant $\Omega$ has no such stream (literature result).** $\Omega$ is the halting probability of a fixed universal prefix-free machine. It can be approximated from below: accumulating the weights of programs that have already halted gives a computable, nondecreasing sequence of rationals $\Omega_s\to\Omega$. What is missing is a matching computable sequence of upper bounds converging to $\Omega$. The intervals $[\Omega_s,1]$ are nested, but their widths do not tend to zero. If some computable interval stream trapped $\Omega$, then $\Omega$ would be a computable real, contradicting its algorithmic randomness.
 
-**Specker sequences have no recursive modulus of convergence (literature result).** Specker constructed computable, bounded, monotone sequences of rationals whose classical limits are not computable reals. The sequence $\Omega_s$ above is another instance. In the classical reals, monotonicity and boundedness suffice for a limit to exist, but they supply no program saying how far to go for a given accuracy. What is excluded is the limit, not the sequence, whose every term can be computed. The definition on this page demands a modulus and therefore does not accept a claim that a limit exists on the strength of monotonicity and boundedness alone.
+**Specker sequences have no recursive modulus of convergence (literature result).** Specker constructed computable, bounded, monotone sequences of rationals whose classical limits are not computable reals. The sequence $\Omega_s$ above is another instance. In the classical reals, monotonicity and boundedness suffice for a limit to exist, but they supply no program saying how far to go for a given accuracy. What is excluded is the limit, not the sequence, whose every term can be computed. The definition in this chapter demands a modulus and therefore does not accept a claim that a limit exists on the strength of monotonicity and boundedness alone.
 
 **Status of the reading (MODEL).** Reading a throat coalgebra as "a real number", or one unfolding as "one step of attention", is a constructive interpretation, not a consequence of the arguments above.
 :::
 
 The sources are as follows. For computable reals, and for the origin of undecidability results such as that of the halting problem, see A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem* (1936, *Proc. London Math. Soc.* (2) 42, 230–265, [10.1112/plms/s2-42.1.230](https://doi.org/10.1112/plms/s2-42.1.230)), and the subsequent *A Correction* (1938, same journal 43, 544–546, [10.1112/plms/s2-43.6.544](https://doi.org/10.1112/plms/s2-43.6.544)). For the halting probability $\Omega$ and its randomness, see G. J. Chaitin, *A Theory of Program Size Formally Identical to Information Theory* (1975, *J. ACM* 22(3), 329–340, [10.1145/321892.321894](https://doi.org/10.1145/321892.321894)). For bounded monotone sequences without computable limits, see E. Specker, *Nicht konstruktiv beweisbare Sätze der Analysis* (1949, *J. Symb. Logic* 14(3), 145–158, [10.2307/2267043](https://doi.org/10.2307/2267043)). For a systematic development of real analysis from rational approximations with moduli, see E. Bishop, *Foundations of Constructive Analysis* (McGraw-Hill, 1967).
 
-One task remains unfinished. Addition and multiplication of interval streams, and inversion given evidence of being bounded away from zero, are well understood mathematically; Bishop's book builds the arithmetic of the reals on sequences of rational approximations. What is missing is to write them as programs on interval streams inside `OmegaInit` and `OmegaMath`, and to prove that they respect $\sim$ and satisfy the field laws without any quotient axiom. This book marks that formalization `OPEN` and lists it as item 2 of [@prob-om-appd-open-frontiers] on the overview page; [@ex-om-appd-stream-square] is its smallest hand-worked sample.
+One task remains unfinished. Addition and multiplication of interval streams, and inversion given evidence of being bounded away from zero, are well understood mathematically; Bishop's book builds the arithmetic of the reals on sequences of rational approximations. What is missing is to write them as programs on interval streams inside `OmegaInit` and `OmegaMath`, and to prove that they respect $\sim$ and satisfy the field laws without any quotient axiom. This book marks that formalization `OPEN` and lists it as item 2 of [@prob-om-appd-open-frontiers] in Chapter 19; [@ex-om-appd-stream-square] is its smallest hand-worked sample.
 
 In retrospect, the two versions of $\sqrt2$ divide the work. When exact equality, inversion or an extremum is needed, use the ordered pairs of Chapter 12 and finish in one step. When the number must be compared with others, or an instrument needs a reading, start the Pell machine and unfold as many levels as the task requires. What joins them is a single norm equal to $-1$.

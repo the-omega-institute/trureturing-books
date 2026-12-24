@@ -27,7 +27,7 @@
 
 当每条射线都有唯一规范代表元时，比较两个规范整数元组即可判定它们是否代表同一射线。[第二章](ch02-homogeneous-projective-line.md)先在齐次整数对上说明这种做法，[第三章](ch03-canonical-ternion-manifold.md)再把它用到整四元组。底层库也可以保留未约分的代表元，直接用射线等价关系比较。
 
-同一想法也能用在命题上。若每个外延都只对应一个有限编码，判断两条断言的外延是否相同，便只需比较编码。[附录 D](appendix-d-idempotent-projections-and-boolean-kernel.md#sec-om-appd-extension)给出一个可以整个枚举的模型，其中断言就是满足 $P\star P=P$ 的操作，它的像就是满足该断言的点。模型共有 $125$ 条断言，不同的编码总有不同的外延。经过任一选定点的八条断言构成布尔代数，补元律 $P\lor\neg P=1$ 在其中成立，这里的 $1$ 是什么都不改动的恒等操作；全部 $125$ 条合起来则不构成布尔代数。这是有限组合事实，不涉及 CIC 对任意命题是否承认排中律。
+同一想法也能用在命题上。若每个外延都只对应一个有限编码，判断两条断言的外延是否相同，便只需比较编码。[第二十章](ch20-idempotent-projections-and-boolean-kernel.md#sec-om-appd-extension)给出一个可以整个枚举的模型，其中断言就是满足 $P\star P=P$ 的操作，它的像就是满足该断言的点。模型共有 $125$ 条断言，不同的编码总有不同的外延。经过任一选定点的八条断言构成布尔代数，补元律 $P\lor\neg P=1$ 在其中成立，这里的 $1$ 是什么都不改动的恒等操作；全部 $125$ 条合起来则不构成布尔代数。这是有限组合事实，不涉及 CIC 对任意命题是否承认排中律。
 
 ::: {.remark #rem-ch01-cic-hedberg-literature title="CIC 元理论、赫德伯格定理与三公理审计（ARGUED）"}
 本节关于类型论元理论的结论属经典逻辑文献结果：归纳构造演算由 T. Coquand 与 C. Paulin-Mohring（*COLOG-88*, LNCS **417**, 50–66, 1990）系统奠基；Lean 4 的编译器与验证内核架构见 L. de Moura 与 S. Ullrich（*CADE-28*, LNCS **12699**, 625–635, 2021）；Lean 元理论与标准三大公理 `{propext, Classical.choice, Quot.sound}` 的形式刻画见 M. Carneiro（*The Type Theory of Lean*, CMU 硕士论文, 2019）。此外，M. Hedberg（*J. Funct. Program.* **8**(4), 413–436, 1998）证明了著名的**赫德伯格定理**：任何拥有构造性 `DecidableEq` 的类型，无需附加任何公理即可自动满足相等证明唯一性（UIP）。在[第三章](ch03-canonical-ternion-manifold.md)把规范谓词捆绑为子类型 `CanonProjTernion` 时，谓词取值于 `Prop`，它的证明由内核的证明无关规则彼此定义相等。逐一比较四个整数便能判定子类型元素是否相等，不会借道 `propext` 或 `Quot.sound`。
@@ -607,28 +607,22 @@ $$
 
 第二，**没有实现的数据公理会卡住依赖它的计算**。若声明 `axiom n : Nat`，以 `n` 为被匹配项的 `match` 看不到构造子，内核的 $\iota$-归约便卡在此处，代码生成器也无从取得 `n` 的值。`Prop` 中的证明可以在编译时擦除。例如，下面的子类型值将 `42` 与公理给出的证明 `h` 配对，投影 `.val` 在内核归约和编译求值时都得到 `42`。
 
-```lean
-axiom n : Nat
-#reduce (match n with | 0 => 0 | Nat.succ k => k)
+| 公理声明 | 求值的项 | 结果 |
+| :--- | :--- | :--- |
+| `axiom n : Nat` | 对 $n$ 匹配：$0\mapsto 0$，$\operatorname{succ}k\mapsto k$ | `#reduce` 停在对 $n$ 的匹配处，得不到数值 |
+| `axiom h : 42 = 42` | $\langle 42,h\rangle:\{k:\mathbb N\mid k=42\}$ 的投影 `.val` | `#eval` 得到 $42$ |
 
-axiom h : 42 = 42
-#eval (⟨42, h⟩ : {k : Nat // k = 42}).val
-```
+可以把运算与逐条证书收在同一个结构里，使定理显式依赖传入的证书。下表的 `class OmegaSpace` 是一段教学接口示意，以类型 $M$ 为参数，列出法则 I 和法则 II 中的部分读数条件。记 $[x,y,z]$ 为 `triad x y z`，$\kappa(x,y)$ 为 `kappa x y`，各条件对 $M$ 中的全部点成立。
 
-可以把运算与逐条证书收在同一个结构里，使定理显式依赖传入的证书。下面的 `class OmegaSpace` 是一段教学接口示意，列出法则 I 和法则 II 中的部分读数条件。
-
-```lean
-class OmegaSpace (M : Type) where
-  triad       : M → M → M → M
-  kappa       : M → M → QRat
-  idemp_left  : ∀ x z, triad x x z = z
-  idemp_right : ∀ x z, triad x z z = x
-  assoc_triad : ∀ x y z u v, triad (triad x y z) u v = triad x y (triad z u v)
-  kappa_refl  : ∀ x, kappa x x = QRat.one
-  kappa_symm  : ∀ x y, kappa x y = kappa y x
-  kappa_inv_r : ∀ x y u v, kappa (triad x u v) (triad y u v) = kappa x y
-  kappa_inv_l : ∀ x y u v, kappa (triad u v x) (triad u v y) = kappa x y
-```
+| 字段 | 内容 |
+| :--- | :--- |
+| `triad` | 三元运算 $M\to M\to M\to M$ |
+| `kappa` | 有理读数 $M\to M\to$ `QRat` |
+| `idemp_left`、`idemp_right` | $[x,x,z]=z$，$[x,z,z]=x$ |
+| `assoc_triad` | $[[x,y,z],u,v]=[x,y,[z,u,v]]$ |
+| `kappa_refl`、`kappa_symm` | $\kappa(x,x)=1$（即 `QRat.one`），$\kappa(x,y)=\kappa(y,x)$ |
+| `kappa_inv_r` | $\kappa([x,u,v],[y,u,v])=\kappa(x,y)$ |
+| `kappa_inv_l` | $\kappa([u,v,x],[u,v,y])=\kappa(x,y)$ |
 
 这样的接口只承诺所列字段。取八元四元数群 $Q_8 = \{\pm 1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$，以 $[x,y,z]=xy^{-1}z$ 为迁移，令 $\kappa(x,y)=1$ 恒成立。群的恒等式给出消去与结合，常值读数满足其余读数字段，甚至让每个有限格拉姆二次型成为 $(\sum_i c_i)^2 \ge 0$，而 $\mathbf{i}\mathbf{j}\neq\mathbf{j}\mathbf{i}$。可是 $\kappa(1,-1)=1$，读数也无法触零。要得到完整模型，须逐项补证分离、非负、格拉姆半正定、触零和非交换性，并说明极小性相对于哪一类结构。
 

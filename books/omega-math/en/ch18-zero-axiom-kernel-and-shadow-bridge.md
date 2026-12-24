@@ -83,100 +83,53 @@ The diagram places empty-kernel replay of the strict library alongside the paire
 
 ## 18.2 Six-Volume Core Prototype and Honest Compiler Axiom Audit {#sec-om-ch18-six-volume-prototype-and-honest-audit}
 
-To display the algebraic skeleton spanning all six volumes on a single page, we present a compact, human-readable `OmegaMath.Core` prototype uniting `QProj1` (Vol I), `ProjTernion` and `detGram3` (Vols I–II), `Jet2` (Vol III), `SphericalFourier` (Vol IV), the normalized Hecke trace `heckeT5Chi1` (Vol V), and `omegaFractranStep?` (Vol VI) in one unified check `omega_math_grand_kernel_verified`:
+To display the algebraic skeleton spanning all six volumes on a single page, we present a compact, human-readable `OmegaMath.Core` prototype uniting `QProj1` (Vol I), `ProjTernion` and `detGram3` (Vols I–II), `Jet2` (Vol III), `SphericalFourier` (Vol IV), the normalized Hecke trace `heckeT5Chi1` (Vol V), and `omegaFractranStep?` (Vol VI) in one unified check `omega_math_grand_kernel_verified`.
 
-```lean
--- Human-readable prototype using standard Init.Rat to expose the six-volume skeleton;
--- see the Honest Compiler Audit remark below separating Init.Rat from true zero-axiom stacks!
-namespace OmegaMath.Core
+This is a readable teaching sketch. It uses the standard `Init.Rat` to expose the six-volume skeleton and is not itself a frozen declaration. The Honest Compiler Axiom Audit remark below separates the `Init.Rat` prototype from the true zero-axiom stacks. In the table, $\mathbb Q$ means `Rat`. All three data structures derive `Repr`, and `ProjTernion` also derives `DecidableEq`.
 
-/-- Vol I: Homogeneous projective line ℚP¹ (including the antipodal pole [1 : 0]) -/
-structure QProj1 where
-  p : Int
-  q : Int
-  deriving Repr
+| Volume | Object | Definition |
+| :--- | :--- | :--- |
+| Vol I: homogeneous projective line $\mathbb{QP}^1$ (including the antipodal pole $[1:0]$) | `QProj1`: integer pairs $(p,q)$ | Put $d=p^2+q^2$. If $d\ne0$, then $\kappa=q^2/d$ and $\mathrm{spread}=p^2/d$. If $d=0$, both are $0$ |
+| Vols I–II: raw integer quadruples and quaternion multiplication | `ProjTernion`: $(w,x,y,z)\in\mathbb Z^4$ | The product `qmul` follows the table, and `normSq` is $w^2+x^2+y^2+z^2$ |
+| Vol II: Bargmann–Gram $3\times3$ spherical triangle determinant | `detGram3`: $\mathbb Q^3\to\mathbb Q$ | $1+2c_{12}c_{23}c_{31}-c_{12}^2-c_{23}^2-c_{31}^2$ |
+| Vol III: second-order nilpotent jet ring $\mathbb Q[\eta]/(\eta^3)$ with exact two-term inverse | `Jet2`: $(j_0,j_1,j_2)\in\mathbb Q^3$ | $ab=(a_0b_0,\ a_0b_1+a_1b_0,\ a_0b_2+a_1b_1+a_2b_0)$. With $i_0=a_0^{-1}$, $u_1=a_1i_0$ and $u_2=a_2i_0$, $a^{-1}=(i_0,\ -i_0u_1,\ i_0(u_1^2-u_2))$. It is the inverse of $a$ when $a_0\ne0$; when $a_0=0$, the convention $0^{-1}=0$ gives the zero jet |
+| Vol IV: $\pi$-free spherical Chebyshev spin-shell characters and Catalan Haar moments | `chi1`, `chi2` and `haarMoment` in `SphericalFourier` | $\chi_1(\kappa)=4\kappa-1$, $\chi_2(\kappa)=16\kappa^2-12\kappa+1$, $m_0=1$, $m_{n+1}=m_n\cdot\frac{2n+1}{2(n+2)}$ |
+| Vol V: trace of the normalized Hecke operator $\widehat T_5/6$ on the $j=1$ shell | `heckeT5Chi1` | $\chi_1(\kappa=\frac15)=-\frac15$. The function of the same name in Chapter 15 is the six-term sum $\widehat T_5\chi_1$, with eigenvalue $-\frac25$ |
+| Vol VI: non-abelian $\Omega$-FRACTRAN exact divisibility gate | `omegaFractranStep?` (written $\mathrm{step}$ below) | Multiply the state $\psi$ on the right by the gate $g$, then test divisibility as shown after the table |
 
-def QProj1.kappa (x : QProj1) : Rat :=
-  let d : Int := x.p * x.p + x.q * x.q
-  if d = 0 then 0 else (x.q * x.q : Rat) / (d : Rat)
+The quaternion product and the divisibility gate are
 
-def QProj1.spread (x : QProj1) : Rat :=
-  let d : Int := x.p * x.p + x.q * x.q
-  if d = 0 then 0 else (x.p * x.p : Rat) / (d : Rat)
+$$
+\begin{aligned}
+(w,x,y,z)\cdot(w',x',y',z')=\bigl(&ww'-xx'-yy'-zz',\\
+&wx'+xw'+yz'-zy',\\
+&wy'-xz'+yw'+zx',\\
+&wz'+xy'-yx'+zw'\bigr).
+\end{aligned}
+$$
 
-/-- Vols I–II: Raw integer quadruples and quaternion multiplication -/
-structure ProjTernion where
-  w : Int
-  x : Int
-  y : Int
-  z : Int
-  deriving Repr, DecidableEq
+$$
+\mathrm{step}(\psi,g,d)=
+\begin{cases}
+\operatorname{some}(P/d), & d\ne0\ \text{and}\ d\ \text{divides every component of}\ P=\psi\cdot g,\\
+\operatorname{none}, & \text{otherwise}.
+\end{cases}
+$$
 
-def ProjTernion.qmul (a b : ProjTernion) : ProjTernion :=
-  ⟨a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
-   a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
-   a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
-   a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w⟩
+The proposition `omega_math_grand_kernel_verified` is the conjunction of the eight clauses below, where $\psi_{XY}=(1,2,2,4)$, $\psi_{YX}=(1,2,2,-4)$ and $g_Y=(1,0,-2,0)$. The subscript $2$ selects the $j_2$ component of the jet, and the audit table below gives the axiom closure.
 
-def ProjTernion.normSq (a : ProjTernion) : Int :=
-  a.w*a.w + a.x*a.x + a.y*a.y + a.z*a.z
+$$
+\begin{aligned}
+&\kappa(1,0)=0,\qquad \mathrm{spread}(1,0)=1,\qquad
+\mathrm{detGram3}\bigl(\tfrac12,\tfrac12,\tfrac12\bigr)=\tfrac12,\qquad
+\bigl((2,2,1)^{-1}\bigr)_2=\tfrac14,\\
+&\chi_1\bigl(\tfrac14\bigr)=0,\qquad \mathrm{heckeT5Chi1}=-\tfrac15,\\
+&\mathrm{step}(\psi_{XY},g_Y,5)=\operatorname{some}(1,2,0,0),\qquad
+\mathrm{step}(\psi_{YX},g_Y,5)=\operatorname{none}.
+\end{aligned}
+$$
 
-/-- Vol II: Bargmann–Gram 3×3 spherical triangle determinant -/
-def detGram3 (c12 c23 c31 : Rat) : Rat :=
-  1 + 2 * c12 * c23 * c31 - c12 * c12 - c23 * c23 - c31 * c31
-
-/-- Vol III: Second-order nilpotent jet ring ℚ[η]/(η³) with exact two-term inverse -/
-structure Jet2 where
-  j0 : Rat
-  j1 : Rat
-  j2 : Rat
-  deriving Repr
-
-def Jet2.mul (a b : Jet2) : Jet2 :=
-  ⟨a.j0*b.j0, a.j0*b.j1 + a.j1*b.j0, a.j0*b.j2 + a.j1*b.j1 + a.j2*b.j0⟩
-
-def Jet2.inv (a : Jet2) : Jet2 :=
-  let i0 := a.j0⁻¹
-  let u1 := a.j1 * i0
-  let u2 := a.j2 * i0
-  ⟨i0, -(i0 * u1), i0 * (u1 * u1 - u2)⟩
-
-/- Vol IV: Pi-free spherical Chebyshev spin-shell characters and Catalan Haar moments -/
-namespace SphericalFourier
-def chi1 (k : Rat) : Rat := 4 * k - 1
-def chi2 (k : Rat) : Rat := 16 * k * k - 12 * k + 1
-def haarMoment : Nat → Rat
-  | 0 => 1
-  | n + 1 => haarMoment n * (2 * n + 1) / (2 * (n + 2))
-end SphericalFourier
-
-/-- Vol V: trace χ₁(κ = 1/5) = -1/5 of the normalized Hecke operator T̂₅/6 on the j = 1 shell;
-    the function of the same name in Chapter 15 is the six-term sum T̂₅χ₁, with eigenvalue -2/5 -/
-def heckeT5Chi1 : Rat := SphericalFourier.chi1 (1 / 5)
-
-/-- Vol VI: Non-Abelian Ω-FRACTRAN exact divisibility gate -/
-def omegaFractranStep? (psi gate : ProjTernion) (d : Int) : Option ProjTernion :=
-  let prod := ProjTernion.qmul psi gate
-  if d ≠ 0 ∧ prod.w % d = 0 ∧ prod.x % d = 0 ∧ prod.y % d = 0 ∧ prod.z % d = 0 then
-    some ⟨prod.w / d, prod.x / d, prod.y / d, prod.z / d⟩
-  else none
-
-/-- Unified six-volume rational invariant check (readable prototype; see audit table below) -/
-def omega_math_grand_kernel_verified : Prop :=
-  let pole : QProj1 := ⟨1, 0⟩
-  let psiXY : ProjTernion := ⟨1, 2, 2, 4⟩
-  let psiYX : ProjTernion := ⟨1, 2, 2, -4⟩
-  let gateUnwindY : ProjTernion := ⟨1, 0, -2, 0⟩
-  pole.kappa = 0 ∧ pole.spread = 1 ∧
-  detGram3 (1 / 2) (1 / 2) (1 / 2) = 1 / 2 ∧
-  (Jet2.inv ⟨2, 2, 1⟩).j2 = 1 / 4 ∧
-  SphericalFourier.chi1 (1 / 4) = 0 ∧
-  heckeT5Chi1 = -(1 / 5) ∧
-  omegaFractranStep? psiXY gateUnwindY 5 = some ⟨1, 2, 0, 0⟩ ∧
-  omegaFractranStep? psiYX gateUnwindY 5 = none
-
-end OmegaMath.Core
-```
+Frozen theorems corresponding to several of these rows are stated separately on the strict backend, over `Omega.IntRatio` and integer quadruples: [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) for the two readings at the antipodal pole, [`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv) for jet inversion, [`haarKappaMoment_succ`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.haarKappaMoment_succ) for the Haar moment recurrence, [`heckeT5_chi1_eigenvalue`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_chi1_eigenvalue) for the six-term Hecke sum, and [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) for the gate that opens and the gate that blocks.
 
 ::: {.remark #rem-om-ch18-honest-compiler-audit title="Honest Compiler Axiom Audit: Init.Rat Prototype vs. True Zero-Axiom QRat and OmegaInit Stacks"}
 The `Init.Rat` teaching prototype, the executable `QRat` prototype, the strict libraries, the paired D5 consumers, and the real bridge each have their own verification evidence.

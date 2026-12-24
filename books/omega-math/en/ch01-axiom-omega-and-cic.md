@@ -27,7 +27,7 @@ A formal module belongs to the **zero-axiom bare CIC core** if the transitive ax
 
 When each ray has a unique canonical representative, comparing canonical integer tuples decides whether they represent the same ray. The underlying library can also keep unreduced representatives and compare them by ray equivalence. See [Chapter 2](ch02-homogeneous-projective-line.md) and [Chapter 3](ch03-canonical-ternion-manifold.md).
 
-The same idea works for propositions. If each extension corresponds to just one finite code, deciding whether two assertions have the same extension comes down to comparing codes. [Appendix D](appendix-d-idempotent-projections-and-boolean-kernel.md#sec-om-appd-extension) gives a model small enough to enumerate completely. Its assertions are the operations with $P\star P=P$, and the image of an operation is the set of points satisfying it. There are $125$ assertions, and different codes always have different extensions. The eight assertions passing through any chosen point form a Boolean algebra, where the complement law $P\lor\neg P=1$ holds, with $1$ the identity operation that changes nothing; the $125$ taken together do not. This is a finite combinatorial fact and says nothing about whether CIC admits excluded middle for arbitrary propositions.
+The same idea works for propositions. If each extension corresponds to just one finite code, deciding whether two assertions have the same extension comes down to comparing codes. [Chapter 20](ch20-idempotent-projections-and-boolean-kernel.md#sec-om-appd-extension) gives a model small enough to enumerate completely. Its assertions are the operations with $P\star P=P$, and the image of an operation is the set of points satisfying it. There are $125$ assertions, and different codes always have different extensions. The eight assertions passing through any chosen point form a Boolean algebra, where the complement law $P\lor\neg P=1$ holds, with $1$ the identity operation that changes nothing; the $125$ taken together do not. This is a finite combinatorial fact and says nothing about whether CIC admits excluded middle for arbitrary propositions.
 
 ::: {.remark #rem-ch01-cic-hedberg-literature title="CIC Metatheory, Hedberg's Theorem, and Three-Axiom Auditing (ARGUED)"}
 The metatheoretic facts cited here are established literature results: the Calculus of Inductive Constructions was formulated by T. Coquand and C. Paulin-Mohring (*COLOG-88*, LNCS **417**, 50–66, 1990); Lean 4's compiler and kernel architecture are documented by L. de Moura and S. Ullrich (*CADE-28*, LNCS **12699**, 625–635, 2021); and Lean's type theory together with its three standard classical axioms `{propext, Classical.choice, Quot.sound}` is analyzed by M. Carneiro (*The Type Theory of Lean*, CMU master's thesis, 2019). Moreover, M. Hedberg (*J. Funct. Program.* **8**(4), 413–436, 1998) proved **Hedberg's theorem**: any type with constructive `DecidableEq` satisfies uniqueness of identity proofs (UIP) without additional axioms. When [Chapter 3](ch03-canonical-ternion-manifold.md) bundles the canonical predicate into the subtype `CanonProjTernion`, the predicate takes values in `Prop`, and the kernel's proof irrelevance makes its proofs definitionally equal. Comparing the four integers then decides equality in the subtype without invoking `propext` or `Quot.sound`.
@@ -607,28 +607,22 @@ First, **a raw `axiom` provides zero guarantee of consistency and explodes to `F
 
 Second, **an axiom that supplies data without an implementation can block computation**. With `axiom n : Nat`, a `match` on `n` has no constructor to inspect, so the kernel's $\iota$-reduction gets stuck at that match and the code generator has no value for `n`. The compiler can erase proofs in `Prop`. The subtype value below pairs `42` with an axiomatic proof `h`. Its `.val` projection yields `42` under both kernel reduction and compiled evaluation.
 
-```lean
-axiom n : Nat
-#reduce (match n with | 0 => 0 | Nat.succ k => k)
+| Axiom declaration | Term evaluated | Result |
+| :--- | :--- | :--- |
+| `axiom n : Nat` | Match on $n$ with $0\mapsto 0$ and $\operatorname{succ}k\mapsto k$ | `#reduce` stops at the match on $n$ and yields no numeral |
+| `axiom h : 42 = 42` | The `.val` projection of $\langle 42,h\rangle:\{k:\mathbb N\mid k=42\}$ | `#eval` yields $42$ |
 
-axiom h : 42 = 42
-#eval (⟨42, h⟩ : {k : Nat // k = 42}).val
-```
+A structure can collect the operations and their individual certificates, so that each theorem depends explicitly on the certificates it takes as input. The schematic `class OmegaSpace` tabulated below takes a type $M$ as its parameter and illustrates Law I and some of the reading conditions in Law II. Write $[x,y,z]$ for `triad x y z` and $\kappa(x,y)$ for `kappa x y`. Each condition holds for all points of $M$.
 
-A structure can collect the operations and their individual certificates, so that each theorem depends explicitly on the certificates it takes as input. The schematic `class OmegaSpace` below illustrates Law I and some of the reading conditions in Law II.
-
-```lean
-class OmegaSpace (M : Type) where
-  triad       : M → M → M → M
-  kappa       : M → M → QRat
-  idemp_left  : ∀ x z, triad x x z = z
-  idemp_right : ∀ x z, triad x z z = x
-  assoc_triad : ∀ x y z u v, triad (triad x y z) u v = triad x y (triad z u v)
-  kappa_refl  : ∀ x, kappa x x = QRat.one
-  kappa_symm  : ∀ x y, kappa x y = kappa y x
-  kappa_inv_r : ∀ x y u v, kappa (triad x u v) (triad y u v) = kappa x y
-  kappa_inv_l : ∀ x y u v, kappa (triad u v x) (triad u v y) = kappa x y
-```
+| Field | Content |
+| :--- | :--- |
+| `triad` | Ternary operation $M\to M\to M\to M$ |
+| `kappa` | Rational reading $M\to M\to$ `QRat` |
+| `idemp_left`, `idemp_right` | $[x,x,z]=z$, $[x,z,z]=x$ |
+| `assoc_triad` | $[[x,y,z],u,v]=[x,y,[z,u,v]]$ |
+| `kappa_refl`, `kappa_symm` | $\kappa(x,x)=1$ (that is, `QRat.one`), $\kappa(x,y)=\kappa(y,x)$ |
+| `kappa_inv_r` | $\kappa([x,u,v],[y,u,v])=\kappa(x,y)$ |
+| `kappa_inv_l` | $\kappa([u,v,x],[u,v,y])=\kappa(x,y)$ |
 
 This interface guarantees exactly the fields it lists. Take the eight-element quaternion group $Q_8 = \{\pm 1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$ with transfer $[x,y,z]=xy^{-1}z$ and constant reading $\kappa(x,y)=1$. The group identities give cancellation and associativity. The constant reading meets the remaining fields and even gives the nonnegative Gram form $(\sum_i c_i)^2 \ge 0$, while $\mathbf{i}\mathbf{j}\neq\mathbf{j}\mathbf{i}$. Yet $\kappa(1,-1)=1$ and the reading cannot approach zero. A full model needs separate evidence for separation, nonnegativity, Gram positivity, zero-reaching, and noncommutativity, together with a specified class of structures for the minimality claim.
 

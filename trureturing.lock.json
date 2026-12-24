@@ -487,6 +487,14 @@
       "line": 110,
       "signature": "theorem matrix_charpoly_eq_of_spectral_power_sums_eq {K : Type*} [Field K] [CharZero K] {n : ℕ} (A B : Matrix (Fin n) (Fin n) K) (spectrumA spectrumB : Fin n → K) (hA : A.charpoly = ∏ i, (X - C (spectrumA i))) (hB : B.charpoly = ∏ i, (X - C (spectrumB i))) (hPower : ∀ k < n, ∑ i, spectrumA i ^ (k + 1) = ∑ i, spectrumB i ^ (k + 1)) : A.charpoly = B.charpoly"
     },
+    "D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.power_sums_determine_split_characteristic_polynomial": {
+      "module": "D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial",
+      "name": "D5.S0.Observation.NewtonPowerSumCharacteristicPolynomial.power_sums_determine_split_characteristic_polynomial",
+      "kind": "theorem",
+      "statement_id": "sha256:2b5444983a4e59a4afce1dee4c5d93a92168610159dde3f97dff398a4ed5a8a1",
+      "line": 35,
+      "signature": "theorem power_sums_determine_split_characteristic_polynomial {K : Type*} [Field K] [CharZero K] {n : ℕ} (x y : Fin n → K) (hPower : ∀ k < n, ∑ i, x i ^ (k + 1) = ∑ i, y i ^ (k + 1)) : (∏ i, (X - C (x i))) = ∏ i, (X - C (y i))"
+    },
     "D5/S0/Tower/Champions/GoldenPermanentSurvivors.golden_known_closed_preperiodic_carrier_subset": {
       "module": "D5/S0/Tower/Champions/GoldenPermanentSurvivors",
       "name": "D5.S0.Tower.Champions.GoldenPermanentSurvivors.golden_known_closed_preperiodic_carrier_subset",
@@ -28417,6 +28425,14 @@
         "propext"
       ]
     },
+    "D5/S3/ObserverMemory/Prediction/FiniteOrbitPeriodBound.finite_orbit_and_readout_eventually_periodic": {
+      "module": "D5/S3/ObserverMemory/Prediction/FiniteOrbitPeriodBound",
+      "name": "D5.S3.ObserverMemory.Prediction.FiniteOrbitPeriodBound.finite_orbit_and_readout_eventually_periodic",
+      "kind": "theorem",
+      "statement_id": "sha256:259d232d95c1ca485bdaeb0bf7eb8d9a839164d9e3964dab0743ddec9dc41953",
+      "line": 30,
+      "signature": "theorem finite_orbit_and_readout_eventually_periodic {Y O : Type*} [Fintype Y] (F : Y -> Y) (q : Y -> O) (initial : Y) : exists mu period : Nat, 0 < period /\\ mu + period <= Fintype.card Y /\\ forall t : Nat, mu <= t -> (F^[t + period]) initial = (F^[t]) initial /\\ q ((F^[t + period]) initial) = q ((F^[t]) initial)"
+    },
     "D5/S3/ObserverMemory/RefinementClosure/FiniteHorizonKernelRecurrence.finite_horizon_stabilizes_at_completionDepth": {
       "module": "D5/S3/ObserverMemory/RefinementClosure/FiniteHorizonKernelRecurrence",
       "name": "D5.S3.ObserverMemory.RefinementClosure.FiniteHorizonKernelRecurrence.finite_horizon_stabilizes_at_completionDepth",
@@ -55471,6 +55487,14 @@
       "statement_id": "sha256:154bf5eb20dafaf731874c5a333f66d46013e89637103c8b19f9b773f0bceace",
       "line": 24,
       "signature": "def IsNontrivialZero (rho : ℂ) : Prop"
+    },
+    "D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.rectangleIntegral'_mul_logDeriv": {
+      "module": "D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv",
+      "name": "Zeta23.Analytic.rectangleIntegral'_mul_logDeriv",
+      "kind": "theorem",
+      "statement_id": "sha256:64395daa1967107187af208ccd564c444f3c389cb93c4c2f8feb0052575c519c",
+      "line": 361,
+      "signature": "theorem rectangleIntegral'_mul_logDeriv {f g : ℂ → ℂ} {z w : ℂ} (hre : z.re ≤ w.re) (him : z.im ≤ w.im) (hf : AnalyticOnNhd ℂ f (Rectangle z w)) (hg : AnalyticOnNhd ℂ g (Rectangle z w)) (hborder : ∀ s ∈ RectangleBorder z w, f s ≠ 0) (Z : Finset ℂ) (hZ : ∀ s ∈ Rectangle z w, f s = 0 ↔ s ∈ Z) (hZsub : (Z : Set ℂ) ⊆ Rectangle z w) : RectangleIntegral' (fun s => g s * logDeriv f s) z w = ∑ ρ ∈ Z, (analyticOrderNatAt f ρ : ℂ) * g ρ"
     },
     "D5/S3/Weil/ZetaBridge/AlternatingZetaContinuation.alternating_partialSums_eta_atom_fails_at_one": {
       "module": "D5/S3/Weil/ZetaBridge/AlternatingZetaContinuation",

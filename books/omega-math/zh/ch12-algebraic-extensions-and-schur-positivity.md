@@ -127,7 +127,7 @@
 前两款在 `module` $+$ `prelude` 隔离环境中直接对有序对乘法 `(pr + cqs, ps + qr + bqs)` 与范数 $N(p, q) = p^2 + bpq - cq^2$ 展开验证：直接展开并利用有限有理环交换律与结合律得 $N(zw) \equiv N(z)N(w)$；当范数分子非零时，`z.inv` 的分母非零，直接代入 $z \cdot \bar{z} = (N(z), 0)$ 约去 $N(z)$ 得 $z \cdot z^{-1} \equiv 1$。后两款在 `QSqrt2`（$\delta^2 = 2$）中对 `u90` 直接核验模方 $\frac{\delta^2}{4} + \frac{\delta^2}{4} \equiv 1$ 与三次连续平方 $u_{90}^2 \equiv \mathbf{i}$、$u_{90}^4 \equiv -1$、$u_{90}^8 \equiv 1$，并对 `QSqrt2.bell` 展开平方得 $4\delta^2 \equiv 8$。完整证明由 Lean 内核检查。
 :::
 
-以上计算只用到 $\delta^2 = 2$，从未问过 $\delta$ 等于多少。若确实需要一个越来越准的有理读数，同一个范数也能供给。取 $1 + \delta$，其范数为 $-1$；它的逐次幂 $(1,1), (3,2), (7,5), (17,12), \dots$ 由第 1 款的乘性，范数在 $-1$ 与 $+1$ 之间交替，于是前后两个比值 $\frac{p}{q}$ 总是分居 $\sqrt{2}$ 两侧，以它们为端点的有理区间逐级收缩。[附录 D 的佩尔区间流](appendix-d-pell-interval-streams.md#sec-om-appd-pell-streams)从手算前八项讲起，论证这种收缩并写明每一级的精确宽度，并说明这类区间流能表示哪些实数。范数为 $-1$ 的元素在下一座扩张域里还会出现，那里它就是生成元 $\varphi$ 本身。
+以上计算只用到 $\delta^2 = 2$，从未问过 $\delta$ 等于多少。若确实需要一个越来越准的有理读数，同一个范数也能供给。取 $1 + \delta$，其范数为 $-1$；它的逐次幂 $(1,1), (3,2), (7,5), (17,12), \dots$ 由第 1 款的乘性，范数在 $-1$ 与 $+1$ 之间交替，于是前后两个比值 $\frac{p}{q}$ 总是分居 $\sqrt{2}$ 两侧，以它们为端点的有理区间逐级收缩。[第二十二章的佩尔区间流](ch22-pell-interval-streams.md#sec-om-appd-pell-streams)从手算前八项讲起，论证这种收缩并写明每一级的精确宽度，并说明这类区间流能表示哪些实数。范数为 $-1$ 的元素在下一座扩张域里还会出现，那里它就是生成元 $\varphi$ 本身。
 
 ### 12.2.2 QPhi（$b = 1, c = 1$）：斐波那契幂律、卡西尼范数与五角切比雪夫闭合 {#sec-ch12-qphi-fibonacci-pentagon}
 
@@ -360,4 +360,4 @@ $$
 **二次扩张域与有理舒尔谷地实验卡（`quadratic-ext-and-schur`）。** 交互切换 `QSqrt2` 与 `QPhi` 有序对代数：检验单位 $90^\circ$ 旋量八拍闭合 $u_{90}^8 = 1$ 与 CHSH 贝尔组合值平方 $S_{\mathrm{CHSH}}^2 = (2\delta)^2 = 8$（[@thm-ch12-zero-axiom-quadpoly-qsqrt2]），步进黄金斐波那契幂次与五角切比雪夫闭合 $T_5(\varphi/2) = -1$（[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]），并在分块二次型 $2x^2 + 2xy + \frac{3}{2}y^2$ 上沿内部变量 $y$ 拖动探针，实时锁定 $y^* = -\frac{2}{3}x$ 处的精确有理舒尔极小值 $S = \frac{4}{3}$（[@thm-ch12-zero-axiom-lagrange-schur]、[@ex-ch12-schur-worked]）。
 :::
 
-至此，第四卷“三维球面有理调和分析”圆满收官。从[第十章](ch10-peter-weyl-rational-spin-shells.md)的彼得—魏尔自旋壳与偶次切比雪夫多项式 $E_n(\kappa)$，到[第十一章](ch11-pi-free-haar-integration.md)彻底消去 $\pi$ 的阶乘哈尔积分与特征核正交归一，再到本章的零公理二次扩张域 `QuadPoly(b, c)` 与有理拉格朗日—舒尔正定证书，我们已经锻造齐全整套非阿贝尔球面谱分析的纯有理武器。在接下来的第五卷（[第十三章](ch13-computable-arithmetic-horizon.md)–[第十五章](ch15-rational-hecke-ramanujan-spectrum.md)）中，我们将把这套武器直指素数算术、赫维茨整四元数自由群 $F_3$ 与无复数赫克—拉马努金有理正定谱隙。
+至此，第四卷“三维球面有理调和分析”圆满收官。从[第十章](ch10-peter-weyl-rational-spin-shells.md)的彼得—魏尔自旋壳与偶次切比雪夫多项式 $E_n(\kappa)$，到[第十一章](ch11-pi-free-haar-integration.md)彻底消去 $\pi$ 的阶乘哈尔积分与特征核正交归一，再到本章的零公理二次扩张域 `QuadPoly(b, c)` 与有理拉格朗日—舒尔正定证书，我们已经锻造齐全整套非阿贝尔球面谱分析的纯有理武器。在接下来的第五卷（[第十三章](ch13-computable-arithmetic-horizon.md)–[第十五章](ch15-rational-hecke-ramanujan-spectrum.md)）中，我们将把这套武器直指素数算术、赫维茨整四元数自由群 $F_3$ 与无复数赫克—拉马努金有理半正定判据与模方 $5$ 谱隙。

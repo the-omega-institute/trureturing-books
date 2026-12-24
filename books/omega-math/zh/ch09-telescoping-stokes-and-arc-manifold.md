@@ -200,7 +200,7 @@ $$
 有限性只为计数界而设。单就“闭合等价于恰当”而言，只要 $V$ 非空，有限或无限都成立，也不需要选择公理（手工推导）：待证的是命题，可直接取一点作基点并代入 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)。$V$ 为空时，两侧都自动成立。
 :::
 
-锥同伦能够成立，靠的是基点可以接到任何顶点、棱和面之前：上链定义在全部有序顶点组上，$e(b,x)$ 与 $F(b,x,y)$ 处处有值。换成一张只含部分棱和面的曲面，这个条件就可能落空，无旋的边赋值也可能不再来自任何势。附录 D 在正八面体上用模 2 系数[把两种结局逐一数清](appendix-d-rational-circle-and-octahedral-cochains.md#sec-om-appd-octahedral-complex)：完整球壳上无旋必为梯度，删去一对对径面后恰好多出一个绕环筒的类。整体形状会这样留下痕迹，下一节便转向流形本身。
+锥同伦能够成立，靠的是基点可以接到任何顶点、棱和面之前：上链定义在全部有序顶点组上，$e(b,x)$ 与 $F(b,x,y)$ 处处有值。换成一张只含部分棱和面的曲面，这个条件就可能落空，无旋的边赋值也可能不再来自任何势。第二十三章在正八面体上用模 2 系数[把两种结局逐一数清](ch23-rational-circle-and-octahedral-cochains.md#sec-om-appd-octahedral-complex)：完整球壳上无旋必为梯度，删去一对对径面后恰好多出一个绕环筒的类。整体形状会这样留下痕迹，下一节便转向流形本身。
 
 ## 9.3 二阶吻合三元球流形 $\mathcal{M}_\Omega$ 与紧致螺线管编织 {#sec-ch09-osculating-manifold}
 

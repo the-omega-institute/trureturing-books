@@ -1,6 +1,6 @@
 # 附录 B 传统数学与 OMEGA MATH 对照词典与证据总账
 
-本附录为全书六卷提供四张速查总表：传统 ZFC $+$ 实分析符号到零公理有理体系 $\mathbf{Math}_\Omega$ 的逐项对照词典、全书六层认识论证据分层总账、三维交互实验室与全书静态图／演示文稿索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。逐模块源码清单、全部冻结声明链接与空内核重放步骤见 [附录 A](appendix-a.md)。
+本附录为六卷正文与续编提供四张速查总表：传统 ZFC $+$ 实分析符号到零公理有理体系 $\mathbf{Math}_\Omega$ 的逐项对照词典、全书六层认识论证据分层总账、三维交互实验室与全书静态图／演示文稿索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。六卷的严格库模块清单、核心 D5 定理的双端公理记录与空内核重放步骤见 [附录 A](appendix-a.md)；续编引用的冻结声明在各章原处链接。
 
 ## B.1 传统数学到 OMEGA MATH 符号与概念对照词典 {#sec-om-appb-dictionary}
 
@@ -25,8 +25,8 @@
 | 图灵纸带、可变字节数组与不可逆逻辑门 | 非阿贝尔 $\Omega$-FRACTRAN 四元数旋子精确整除闸门（配零公理 `Mat2` 凯莱—哈密顿与模 $5$ 秩一分裂） | [第 16 章](ch16-omega-fractran-and-nonabelian-stack.md) |
 | 外置实数时钟 $t \in \mathbb{R}$ 与刚性背景时空 | 自包含观察者内部有理结构时间 $\tau = \sum(\Delta\mathcal{I}_{\mathrm{Schur}} + \Delta b_1)$ 与静止画布记忆切分 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$（`MODEL`） | [第 17 章](ch17-observer-universe-and-single-gradient.md) |
 | 携带三大经典公理的 `noncomputable` `Mathlib.Real` | 所选严格库根 `OmegaInit`、`OmegaMath` 的导入闭包经空内核重放，传递公理依赖为空。该核心经单向阴影函子 $\Pi_{\mathbb{R}}$（`OmegaShadowBridge`）隔离对接经典分析 | [第 1 章](ch01-axiom-omega-and-cic.md)、[第 18 章](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
-| 命题逻辑、模 $n$ 算术与模 2 上同调的有限实例 | 有限码字 $\{0,\dots,4095\}$ 上的幂等字、模 $2730$ 五素数环与八面体上链（三者共用编码，运算各不相同） | [附录 D](appendix-d.md) |
-| 由戴德金分割或柯西商集取得的单个实数 | 带收敛模 $2^{-k}$ 的可计算有理嵌套区间流，以佩尔流夹住 $\sqrt2$ 为例；所得恰为可计算实数 | [附录 D](appendix-d.md#sec-om-appd-demarcation) |
+| 命题逻辑、模 $n$ 算术与模 2 上同调的有限实例 | 有限码字 $\{0,\dots,4095\}$ 上的幂等字、模 $2730$ 五素数环与八面体上链（三者共用编码，运算各不相同） | [第 20 章](ch20-idempotent-projections-and-boolean-kernel.md)、[第 21 章](ch21-crt-2730-and-limb-streams.md)、[第 23 章](ch23-rational-circle-and-octahedral-cochains.md) |
+| 由戴德金分割或柯西商集取得的单个实数 | 带收敛模 $2^{-k}$ 的可计算有理嵌套区间流，以佩尔流夹住 $\sqrt2$ 为例；所得恰为可计算实数 | [第 19 章](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-demarcation)、[第 22 章](ch22-pell-interval-streams.md) |
 
 ## B.2 六层认识论证据分层总账 {#sec-om-appb-epistemic-ledger}
 
@@ -941,7 +941,7 @@ $$
 
 ## B.3 交互三维实验室与全书视觉媒体索引 {#sec-om-appb-media-map}
 
-全书六卷与**交互三维实验室**、**定制语义静态图（序曲与各主章每章一幅）**以及**双语全书概览演示文稿 `overview`** 相配。下表先总览各座交互实验室与演示文稿的职责分工：
+六卷正文与**交互三维实验室**、**定制语义静态图（序曲与第 1–18 章每章一幅）**以及**双语六卷概览演示文稿 `overview`** 相配；续编各章以正文、算例与表格展开。下表先总览各座交互实验室与演示文稿的职责分工：
 
 | 媒体代号与目录标识 | 类型 | 核心主题与实验卡覆盖 | 对应章节入口 |
 | :--- | :--- | :--- | :--- |
@@ -949,9 +949,9 @@ $$
 | **`OMEGA//LAB`**（`omega-math-workbench`） | 三维交互实验室 | 巴格曼—格拉姆三角（`bargmann-gram-triad`）、二阶射流贴圆（`jet2-osculating-sphere`）、无 $\pi$ 哈尔积分与自旋壳（`pi-free-haar-peter-weyl`）、模方 $5$ 赫克谱与 $\Omega$-FRACTRAN 门（`hecke-p5-and-omega-fractran`） | [第 6 章](ch06-bargmann-gram-spherical-trigonometry.md)、[第 7 章](ch07-second-order-jet-calculus.md)、[第 11 章](ch11-pi-free-haar-integration.md)、[第 15 章](ch15-rational-hecke-ramanujan-spectrum.md)、[第 18 章](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
 | **`OMEGA//JET`**（`dfinite-algebraic-schur-lab`） | 三维交互实验室 | D-有限射流凯莱统一与马青包络、粗单纯形锥同伦上边缘、彼得—魏尔偶次切比雪夫自旋壳、零公理二次扩张与有理舒尔补 | [第 8 章](ch08-dfinite-jets-and-cayley-unification.md)、[第 9 章](ch09-telescoping-stokes-and-arc-manifold.md)、[第 10 章](ch10-peter-weyl-rational-spin-shells.md)、[第 12 章](ch12-algebraic-extensions-and-schur-positivity.md) |
 | **`OMEGA//ARC`**（`adelic-arithmetic-observer-lab`） | 三维交互实验室 | 欧几里得素数逃逸与有限连分数、阿代尔乘积归元与赫维茨自由群 $F_3$、标量 FRACTRAN 停机轨迹与 `Mat2` 凯莱—哈密顿、观察者静止画布记忆切分 | [第 13 章](ch13-computable-arithmetic-horizon.md)、[第 14 章](ch14-adelic-closure-and-hurwitz-primes.md)、[第 16 章](ch16-omega-fractran-and-nonabelian-stack.md)、[第 17 章](ch17-observer-universe-and-single-gradient.md) |
-| **`overview`**（`slides/overview`） | 双语演示文稿（`zh` / `en`） | 全书六卷全景汇报：三笔隐账、六卷有理骨架、零公理内核审计与单向阴影桥、认识论边界与阅读路线 | [终章](coda.md) |
+| **`overview`**（`slides/overview`） | 双语演示文稿（`zh` / `en`） | 六卷全景汇报：三笔隐账、六卷有理骨架、零公理内核审计与单向阴影桥、认识论边界与阅读路线 | [终章](coda.md) |
 
-下表逐章索引全书**定制语义静态图**（序曲与各主章每章一幅）及其配套交互实验室：
+下表逐章索引全书**定制语义静态图**（序曲与第 1–18 章每章一幅）及其配套交互实验室：
 
 | 序曲／章节 | 定制静态图核心图景（每章一幅） | 配套交互实验室／演示 |
 | :--- | :--- | :--- |
