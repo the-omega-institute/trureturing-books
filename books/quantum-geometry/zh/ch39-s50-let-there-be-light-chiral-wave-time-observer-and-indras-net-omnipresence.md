@@ -54,6 +54,38 @@
 
    三轴轮换只是环的一个特例。取 $N$ 格的环，$S$ 为单向循环移位 $(S\mathbf v)_i=v_{i+1}$，仍令 $T(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus S\mathbf n)$。当 $N=2^m-1$ 时，每个单比特初态的最小周期恰为 $N(N+2)=4^m-1$，$N=3$ 给出 $3\cdot5=15$，$N=7$ 给出 $63$。这时 $T$ 经一次 $\mathbb F_2$ 线性坐标变换，等同于两条互不相干的传送带：长度为 $N$ 与 $N+2$ 的偶重字，每拍各转一格。能这样拆开的 $N$ 也只有 $2^m-1$（`手工推导`）。两条带是换坐标后的图像，不是三轴原胞里的槽位。关键是在 $\mathbb F_2$ 上 $(x+1)^2\bigl((x^2+1)^N+x^N\bigr)=(x^N+1)(x^{N+2}+1)$ 当且仅当 $N+1$ 是 $2$ 的幂；完整证明见[附录 H.9](appendix-h.md#sec-appendix-h-9)。
 
+波自己走，至多 `15` 拍便回到原处。若每拍可以任选其一，推一步波，或把外层双帧绕某个中心 $a$ 转三分之一圈，从一个态出发能走到哪里？上面的 $63=3+15+45$ 会不会不只是周期的账，也是某种对称的账？
+
+::: {.remark #rem-ch39-rotation-and-shift-wave-groups title="一个三相旋转与一列手性波生成的群（手工推导）"}
+**手工推导。** 设环有 $N$ 格，$N\ge3$ 为奇数。把态 $(\mathbf p,\mathbf n)$ 的第 $k$ 格读作四进制数字 $p_k+2n_k$。以 $0$ 为中心的三相旋转是 $\mathcal R_{\omega,0}(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus\mathbf n)$，它在每格上作 $1\to2\to3\to1$。以 $a$ 为中心的旋转是 $\mathcal R_{\omega,a}(w)=a\oplus\mathcal R_{\omega,0}(w\oplus a)$；$N=3$、$a=42$ 时，它就是前文的 $\mathcal R_{\omega,42}$。记 $G_a$ 为 $\mathcal R_{\omega,a}$ 与波 $T$ 生成的群。
+
+在 $\mathbb F_2$ 上分解 $x^N+1$，所得不可约因子 $f$ 互不相同。记 $K_f=\mathbb F_2[x]/(f)$，$q_f$ 为它的元素个数；向量 $\mathbf v$ 在 $K_f$ 中的分量是 $v_f=\sum_k v_kx^{-k}$，两帧的分量合成 $K_f^2$ 的一点。把中心写成 $a=(\mathbf b,\mathbf c)$，则 $G_a$ 是各 $K_f^2$ 上的分量群的直积：
+
+1. **$f=x+1$**：若 $\mathbf b$、$\mathbf c$ 都有偶数个 $1$，分量是三阶循环群 $C_3$；否则是十二阶交错群 $A_4$。
+2. **其余的 $f$**：若 $b_f=c_f$，分量同构于 $\mathrm{SL}_2(K_f)$，即 $K_f$ 上行列式为 $1$ 的 $2\times2$ 矩阵的群，阶为 $q_f(q_f^2-1)$；若 $b_f\ne c_f$，还要添上 $K_f^2$ 的全部平移，阶再乘 $q_f^2$。
+3. **三轴原胞**：$N=3$ 时，$64$ 个中心只给出四种阶，$180$（$4$ 个中心，例如 $0$）、$720$（$12$ 个，例如 $42$）、$2880$（$12$ 个，例如 $5$）与 $11520$（$36$ 个，例如 $1$）。
+:::
+
+关键是一对剪切。先推一步波，再把以 $0$ 为中心的旋转倒回，净效果只是把 $\mathbf n\oplus S\mathbf n$ 加到 $\mathbf p$ 上；次序反过来，则是把 $\mathbf p\oplus S\mathbf p$ 加到 $\mathbf n$ 上。$f\ne x+1$ 时，$x$ 的各次幂张成整个 $K_f$，旋转与波由此在 $K_f^2$ 上生成 $\mathrm{SL}_2(K_f)$；只看一个这样的 $K_f$，这也属于 A. M. Macbeath 的经典结果（“Generators of the linear fractional groups”, *Number Theory*, Proc. Symp. Pure Math. **12**, 14–32, 1969，[doi:10.1090/pspum/012/0262379](https://doi.org/10.1090/pspum/012/0262379)，`文献结果`）。
+
+$N=3$ 时 $x^3+1=(x+1)(x^2+x+1)$，两个域是 $\mathbb F_2$ 与 $\mathbb F_4$。中心取 $0$，阶为 $3\cdot60=180$，群同构于 $\mathbb F_4$ 上全部可逆 $2\times2$ 矩阵的群 $\mathrm{GL}_2(4)$，轨道恰含 $1,3,15,45$ 个态。波自己把 $15$ 个横模态分成三条五拍环，把 $45$ 个耦合态分成三条十五拍环；添上旋转，每三条便连成一片。所以 $63=3+15+45$ 正是这个群的轨道分解。中心换成 $42$，阶为 $12\cdot60=720$，轨道只剩两条：$\{0,21,42,63\}$ 与其余 $60$ 个态。[§38.55](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md) 的学习规则也是这种旋转：把门表位与入射辐射位读作一个数字 $\hat y+2r_{\mathrm{in}}$，式（38.55.5）就是以真值 $y$ 为中心的三相旋转。
+
+上述结论只谈一个固定的中心。单个三轴原胞若逐拍更换中心，也走不出其中最大的群：两个中心的旋转只差一次平移，平移共 $64$ 个，线性部分又总在中心为 $0$ 的 $180$ 阶群里，所以至多得到 $64\cdot180=11520$ 个变换，而只用中心 $1$ 就已全部走到（`手工推导`）。许多原胞各带中心、彼此相接时会怎样，仍是开放问题（[@prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity]）。$N$ 为偶数时 $x^N+1$ 有重因子，上述分解不再适用；所附证明这时只处理两个中心，各格数字全为 $0$ 的与全为 $2$ 的。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbf3109c74996b21b2f95b14e3314dcc623ba62/experiments/quantum-geometry/ch39-structure-theorems/learning-gates-and-shift-coupled-groups.md)
+
+以上每一步波都把内字锁在 `42`。[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md) 的原胞每轴却有四档门。若门字也由你每拍任选，双帧态的哪些置换走得到？
+
+::: {.remark #rem-ch39-feistel-cell-groups title="每拍任选门字，费斯妥原胞走得到哪些置换（手工推导）"}
+**手工推导。** 设 $m\ge2$ 根轴排成环，下标模 $m$，态是 $2m$ 位双帧 $(\mathbf p,\mathbf n)$。每拍任选门字 $u=(u_0,\dots,u_{m-1})$，作 $(\mathbf p,\mathbf n)\mapsto(\mathbf n,\mathbf p\oplus\mathbf F(\mathbf n,u))$。照式（38.53.2），$u_k=0,1,2,3$ 时 $\mathbf F$ 的第 $k$ 位依次为 $0$、$1$、$n_{k+1}$、$1\oplus n_{k+1}n_{k+2}$。
+
+1. **只用门码 $0,1,2$**：$m$ 为奇数时，走得到的恰是 $\mathbb F_2^{2m}$ 的全部可逆仿射变换。$m$ 为偶数时，把 $2m$ 个坐标分成两半，一半是偶数号的 $p$ 与奇数号的 $n$，另一半是其余坐标；走得到的恰是线性部分保持或对调这两半所张子空间的可逆仿射变换。
+2. **加上门码 $3$**：对每个 $m\ge2$，走得到的恰是 $4^m$ 个态的全部偶置换。只用至多一轴非零的门字就够，其中含门码 $3$ 的只需 $(3,0,\dots,0)$ 一个。
+3. **门字也随状态演化**：取 $m=3$，按式（38.53.4）推进，通量恒为 $E=0$，每拍只任选改位 $\Delta$。这时 $4096$ 个态上走得到的恰是如下搭配：门字由 $u$ 变为 $\mathcal R_{\omega,42}^j(u)\oplus b$，$j\in\{0,1,2\}$ 与六位字 $b$ 任取；每个门字 $u$ 之下的 $64$ 个双帧态，又各按一个任取的偶置换移动。总数是 $(64!/2)^{64}\cdot192$。
+:::
+
+先走门字 $0$，再走门字 $u$，两次换帧抵消，净效果只是把 $\mathbf F(\mathbf p,u)$ 加到 $\mathbf n$ 上。于是三轴原胞里，$(1,0,0)$ 翻转 $n_0$，$(2,0,0)$ 把 $p_1$ 加到 $n_0$，$(3,0,0)$ 把 $1\oplus p_1p_2$ 加到 $n_0$，后者就是托佛利门再接一次翻转。例如从 $\mathbf p=(0,1,0)$、$\mathbf n=(0,0,0)$ 出发，走 $(0,0,0)$ 再走 $(2,0,0)$，只有 $n_0$ 变成 $1$。这类加法沿环接力：奇数环能把任意两个坐标连起来，偶数环始终隔着那两半。环本身并不要紧。也可以给每根轴各指定几根可抄的轴，从这根轴向它们画箭头，门码 $2$ 就从中任选一根来抄。这时门码 $0,1,2$ 能走遍全部可逆仿射变换，当且仅当沿箭头从任一轴都走得到任一轴，且各圈长的最大公约数为奇数。环上只有一个长为 $m$ 的圈，所以只看 $m$ 的奇偶。
+
+$m=3$ 时，可逆仿射变换有 $1290157424640$ 个，偶置换有 $64!/2\approx6.3\times10^{88}$ 个；$m=2$ 时，前三档门只走得到 $322560$ 个可逆仿射变换中的 $1152$ 个。使原胞越出仿射世界的恰是与非门，一根轴上有它就够。这里算的是任选门字时的可达范围；自主演化 $\Phi_{0,0}$ 只反复施行一个固定的置换，它怎样捕获和束缚脉冲，不由此决定。可逆轮函数能生成交错群，对另外几族映射早有先例，见 D. Coppersmith、E. Grossman（“Generators for certain alternating groups with applications to cryptography”, *SIAM J. Appl. Math.* **29**, 624–627, 1975，[doi:10.1137/0129051](https://doi.org/10.1137/0129051)）与 S. Even、O. Goldreich（“DES-like functions can generate the alternating group”, *IEEE Trans. Inf. Theory* **29**, 863–865, 1983，[doi:10.1109/TIT.1983.1056752](https://doi.org/10.1109/TIT.1983.1056752)）（`文献结果`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch39-structure-theorems/feistel-cell-groups.md)
+
 3. **$2 + 1 = 3$ 正交分解下沿传播射线 $\mathbf{k} = (0,0,1)$ 的互补四分圆弧 $(\mathbf{E}, \mathbf{B})$ 横波步进与恒定坡印廷能流（`手工推导` / `NUM` + `MODEL`）**：
    作为与 `15` 拍布尔状态空间波互补的独立离散矢量见证（二者若作直积同步推进则周期为 $\operatorname{lcm}(15,4) = 60$；从 `15` 环到 `4` 环的保相商投影并不存在：每拍进一相的映射走完 `15` 拍须回到原相，这要求 $4\mid15$，`手工推导`），沿任意选定传播射线轴 $\mathbf{k} = (0, 0, 1) \in \mathbb{Z}^3$，按[§29.14](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)与[§38.32](ch38-s32-binary-field-quaternary-circles-and-chair44-self-similar-body.md)的三维霍奇—正交 $2 + 1 = 3$ 分解（`2` 维横偏振平面加 `1` 维纵传播轴），极小圆弧 $90^\circ$ 四分周互感步进 $\mathcal{Q}_{\perp}(\mathbf{E}, \mathbf{B}) := (-\mathbf{B}, \mathbf{E})$（右手约定下绕 $+\mathbf{k}$ 作 $-90^\circ$ 横截面空间旋转；反向 $+90^\circ$ 步进 $(\mathbf{B}, -\mathbf{E})$ 同样保持正向能流，此处固定选定手性分支 $\mathcal{Q}_{\perp}$）从整基矢量 $\mathbf{E}_0 = (1, 0, 0),\; \mathbf{B}_0 = (0, 1, 0)$ 出发生成精确四相横波循环：
 
@@ -208,8 +240,8 @@ $$
 将单原胞纯二进制光波与六十四节点因陀罗网齐性模型 $\mathfrak{I}_{\mathrm{Light64}}$ 推向大尺度连续统电动力学与多体弯曲时空时，三项基础物理课题严格保持开放（`OPEN`）：
 
 1. **由 `15` 拍离散手性布尔晶格模向连续统 $U(1)$ 麦克斯韦波动方程与各向同性色散关系的重整极限**：如何在大规模耦合 `12-bit` 原胞阵列的粗粒化长波极限下，从特征 `2` 线性耦合算子 $T(\mathbf{p},\mathbf{n}) = (\mathbf{n}, \mathbf{p}\oplus S\mathbf{n})$（周期分解 `3 + 15 + 45 = 63`）与四相离散横波步进 $\mathcal{Q}_{\perp}$ 严格恢复具备连续 $\mathrm{SO}(3,1)$ 洛伦兹协变性与连续实振幅／$U(1)$ 偏振螺旋度的四维麦克斯韦方程组 $\partial_\mu F^{\mu\nu} = 0$，仍属开放问题；
-2. **自由零锥光程（$\Delta\tau^2 = 0$）耦合折叠入局部 `42` 喉腔形成类时驻波时钟（$\Delta\tau^2 > 0$）的辐射成质动力学阈值**：在多原胞可逆碰撞网络（[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)）中，定量刻画两束或多束跨胞自由传播脉冲在何种非线性门控（如模式 `3` 通用与非门 $u_6 = 63$）耦合阈值下自发捕获束缚为稳定局域驻波光钟并涌现可测康普顿质量标度，仍属开放问题；
-3. **多原胞各自携带动态演化局部中心 $a_i(t)$ 时的跨胞规范过渡联络与非阿贝尔和乐曲率**：当空间网格上相邻 `64` 态原胞不再共享静态全局参考点，而是各自随时间演化动态切换其局部注意中心图卡 $T_{a_i(t)}$ 时，如何由跨边异或过渡映射 $T_{a_j} \circ T_{a_i}^{-1}(w) = w \oplus (a_i \oplus a_j)$ 与门控相位进动 $\mathcal{R}_{\omega,a_i}$ 的非交换复合严格导出离散规范场强曲率与宏观有效作用量，仍属开放问题。
+2. **自由零锥光程（$\Delta\tau^2 = 0$）耦合折叠入局部 `42` 喉腔形成类时驻波时钟（$\Delta\tau^2 > 0$）的辐射成质动力学阈值**：在多原胞可逆碰撞网络（[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)）中，定量刻画两束或多束跨胞自由传播脉冲在何种非线性门控（如模式 `3` 通用与非门 $u_6 = 63$）耦合阈值下自发捕获束缚为稳定局域驻波光钟并涌现可测康普顿质量标度，仍属开放问题；单个原胞在代数上的界线已经清楚：每拍可任选门字时，缺了模式 `3` 就走不出仿射变换，一根轴上有它便可达全部偶置换（[@rem-ch39-feistel-cell-groups]），尚缺的是自主演化中的动力学阈值；
+3. **多原胞各自携带动态演化局部中心 $a_i(t)$ 时的跨胞规范过渡联络与非阿贝尔和乐曲率**：当空间网格上相邻 `64` 态原胞不再共享静态全局参考点，而是各自随时间演化动态切换其局部注意中心图卡 $T_{a_i(t)}$ 时，如何由跨边异或过渡映射 $T_{a_j} \circ T_{a_i}^{-1}(w) = w \oplus (a_i \oplus a_j)$ 与门控相位进动 $\mathcal{R}_{\omega,a_i}$ 的非交换复合严格导出离散规范场强曲率与宏观有效作用量，仍属开放问题。单个原胞这一步已有答案：中心逐拍任意更换，三相进动与手性波 $T$ 合起来也只生成一个 $11520$ 阶的仿射群（[@rem-ch39-rotation-and-shift-wave-groups]）；悬而未决的是相邻原胞之间的拼接。
 :::
 
 ---

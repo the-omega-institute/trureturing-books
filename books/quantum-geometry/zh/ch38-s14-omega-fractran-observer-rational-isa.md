@@ -129,6 +129,28 @@ $$
 **三维非阿贝尔 $\Omega\text{-FRACTRAN}$ 词序分辨器实验卡（`nonabelian-p5-lps-word-order-stack`）。** 在紫色三元球面 $S^3(1)$ 上一键翻转标量模方同为 25 的两个复合旋量态 $\mathbf{\Psi}_{XY} = (1,2,2,+4)$ 与 $\mathbf{\Psi}_{YX} = (1,2,2,-4)$：青色整除路径显示 $\mathbf{\Psi}_{XY}$ 依次触发 $\mathcal{Q}_1 \to \mathcal{Q}_2$ 两拍归位 $(1,0,0,0)$，而 $\mathbf{\Psi}_{YX}$ 在 $\mathcal{Q}_1$ 处撞出品红分数裂口 $(1, -6/5, 0, -8/5) \notin \mathbb{Z}^4$ 被自动拦下，改沿 $\mathcal{Q}_2 \to \mathcal{Q}_1$ 精准解锁后进先出因果栈。
 :::
 
+两拍就能解锁，看上去单颗素数给的只是一条栈。换成别的旋子表，仍只用一颗素数 $p$，机器究竟记着什么，又能跑多久才停？
+
+::: {.remark #rem-ch38-single-prime-stack-and-counter title="单颗素数的机器：一条栈加一个计数器（手工推导）"}
+取整格 $\Lambda = \mathcal{H}(\mathbb{Z})$ 与素数 $p$。表 $(q_1, \dots, q_k)$ 的每条规则都是分母为 $p$ 的幂的非零四元数，即 $p^s q_i \in \Lambda$ 对某个 $s \ge 0$ 成立，并且 $\lVert q_i\rVert^2 = p^{e_i}$，$e_i \in \mathbb{Z}$。从非零的 $\mathbf{\Psi} \in \Lambda$ 出发，每拍右乘第一条使乘积仍在 $\Lambda$ 中的规则，没有这样的规则就停机。记 $h(\mathbf{\Psi}) = v_p(\lVert\mathbf{\Psi}\rVert^2)$。
+
+1. **奇素数的状态。** 设 $p$ 为奇素数。对分母为 $p$ 的幂的非零四元数 $x$，令 $c(x)$ 为使 $p^{-c}x \in \Lambda$ 的最大整数 $c$。取定 $\mathbb{Z}_p$-代数同构 $\varphi : \Lambda \otimes \mathbb{Z}_p \cong M_2(\mathbb{Z}_p)$ 并延拓到 $\mathbb{Q}_p$。$\mathbb{Q}_p^2$ 中相差一个倍数的格算作同一个顶点，两个顶点有代表格满足 $pL \subsetneq L' \subsetneq L$ 时相邻，这就是每点有 $p+1$ 个邻居的布吕阿—蒂茨树（[§35.5](ch36-s04-padic-table-expansion.md)）。记 $v(x)$ 为行向量格 $\mathbb{Z}_p^2\varphi(x)$ 的顶点，$o = v(1)$，$g_q$ 为右乘 $\varphi(q)$ 在树上给出的自同构。则从 $o$ 到 $v(\mathbf{\Psi})$ 的路长为 $h(\mathbf{\Psi}) - 2c(\mathbf{\Psi})$，并且 $v(\mathbf{\Psi}q) = g_q\,v(\mathbf{\Psi})$，$c(\mathbf{\Psi}q) = c(\mathbf{\Psi}) + c(q) + \ell$，其中 $\ell$ 是从 $o$ 到 $v(\mathbf{\Psi})$ 与从 $o$ 到 $g_q^{-1}o$ 这两条路开头共有的边数。规则 $q$ 可用，当且仅当 $c(\mathbf{\Psi}) + c(q) + \ell \ge 0$。所以此后触发的规则序列只取决于 $v(\mathbf{\Psi})$ 与 $c(\mathbf{\Psi})$。
+2. **奇素数的停机时间。** 对每个奇素数 $p$，都有整数 $a_0, a_1, a_2$ 与 $r \in \{1, 2\}$，使 $a_0^2 + a_1^2 + a_2^2 = p^r$，$p \nmid a_0$，且 $a_1, a_2$ 不全为零。令 $\boldsymbol{\pi} = a_0 + a_1\mathbf{i} + a_2\mathbf{j}$。两条规则的表 $(\boldsymbol{\pi}^{-1}\overline{\boldsymbol{\pi}},\; \mathbf{k}\boldsymbol{\pi}^{-1})$ 从 $\boldsymbol{\pi}^X$（$X \in \mathbb{N}$）出发，恰好走 $X(X+3)/2$ 拍停机，而 $h(\boldsymbol{\pi}^X) = rX$。也没有哪个次数对所有的表都够用：对任何 $\gamma > 0$，都有一张只用 $p$、只含两条规则的表，它的停机拍数不受任何形如 $C(1+h)^\gamma$ 的界控制。
+3. **素数 $2$。** 设 $p = 2$。第 $i$ 条规则可用，当且仅当 $h(\mathbf{\Psi}) + e_i \ge 0$。若某个 $e_i \ge 0$，机器从任何状态出发都不停机；若各 $e_i$ 都为负，它从任何状态出发都在 $h(\mathbf{\Psi})$ 拍之内停机。
+:::
+
+从 $o$ 到 $v(\mathbf{\Psi})$ 的路就是栈：最后右乘的旋子在 $o$ 端，最先被读到。$c(\mathbf{\Psi})$ 是计数器，记着 $\mathbf{\Psi}$ 能被 $p$ 整除几次。第 2 款的表把栈倒进计数器，再倒回来。因为 $z\mathbf{k} = \mathbf{k}\bar{z}$ 对 $\mathbb{Q}(\boldsymbol{\pi})$ 中的 $z$ 成立，略去左边的可逆因子（$\mathbf{k}$ 的幂）后，状态总是 $\boldsymbol{\pi}^u\overline{\boldsymbol{\pi}}^w$，其中 $c = r\min(u, w)$，路长为 $r\lvert u - w\rvert$。第一条规则把 $(u, w)$ 变成 $(u-1, w+1)$；$u = 0$ 时轮到第二条，把 $(0, w)$ 变成 $(w-1, 0)$。于是含 $n$ 个因子的一轮用 $n+1$ 拍，总数是 $\sum_{n=1}^{X}(n+1)$。
+
+取 $p = 5$、$\boldsymbol{\pi} = 1 + 2\mathbf{i}$，表是 $\bigl(\frac{-3-4\mathbf{i}}{5},\; \frac{-2\mathbf{j}+\mathbf{k}}{5}\bigr)$。$X = 2$ 时五拍走完：
+
+$$
+-3+4\mathbf{i} \;\to\; 5 \;\to\; -3-4\mathbf{i} \;\to\; 2\mathbf{j}+\mathbf{k} \;\to\; -2\mathbf{j}+\mathbf{k} \;\to\; -1.
+$$
+
+第一拍之后状态是整数 $5$：栈已经空了，两枚旋子全记在 $c = 1$ 里。$X = 100$ 时 $h = 100$，要走 $5150$ 拍。
+
+所以单颗奇素数带的不只是栈。只有一条栈和有限多个内部状态的确定型自动机，若停机，拍数不超过起始栈高的常数倍；单靠栈达不到二次增长。上面的 $\mathcal{Q}_{p=5}$ 停得快，是因为两条规则的模方都是 $\frac{1}{5}$，每拍 $h$ 减 $1$。二次停机的运行在 $\mathbb{Z}^4$ 上逐拍相同，第 3 款却离不开 $\mathcal{H}(\mathbb{Z})$：只收整数坐标时，$\frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 的模方虽是 $1$，在状态 $1$ 处就用不上。只含素数 $2, 3$ 的康威程序，把 $2^a3^b$ 换成 $\boldsymbol{\pi}^a\overline{\boldsymbol{\pi}}^b$ 就能逐拍重演；单颗奇素数的机器是否通用、停机是否可判定，这里没有答案。树的基本事实见 J.-P. Serre（*Trees*, Springer, 1980，第 II 章 §1.1，[doi:10.1007/978-3-642-61856-7](https://doi.org/10.1007/978-3-642-61856-7)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch38-structure-theorems/single-prime-quaternion-fractran.md)
+
 ---
 
 ## 38.14.3 三代计算架构与观察者原生语言对比总表 {#sec-ch38-14-3}
@@ -140,7 +162,7 @@ $$
 | **状态物理载体** | 平直线性字节数组 $+$ 外置指针 PC / SP | 单一正整数 $N = \prod_p p^{v_p(N)} \in \mathbb{Z}_+$ | **四元整旋量 $\mathbf{\Psi} \in \mathbb{Z}^4$（或 $\mathcal{H}(\mathbb{Z})$，模方携素数、方向携球面相）** |
 | **基本程序指令** | 不可逆布尔门与显式内存跳转 | 有序标量正有理数表 $(\frac{a_1}{b_1}, \dots, \frac{a_k}{b_k}) \in \mathbb{Q}_{>0}^k$ | **有序有理三元旋子右分式表 $(\mathbf{A}_1\mathbf{B}_1^{-1}, \dots, \mathbf{A}_k\mathbf{B}_k^{-1})$** |
 | **激活与防幻觉门** | 无条件覆盖改写目标比特位 | 标量整除闭合 $N\cdot\frac{a_i}{b_i} \in \mathbb{Z}_+$ | **四元整格闭合 $\mathbf{\Psi}\cdot\mathbf{A}_i\mathbf{B}_i^{-1} \in \mathbb{Z}^4$（零分数裂口守卫）** |
-| **词序与句法树记忆** | 依赖外置调用栈寄存器 SP | 乘法可交换抹除历史（[`no_prime_history_reconstruction`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.no_prime_history_reconstruction)），需耗费标志素数绕行 | **素旋子非对易自锁（[`injective_iff_noncommuting`](lean:D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting)），奇素数 $p \equiv 1\pmod 4$ 原生带 $p+1$ 向因果栈** |
+| **词序与句法树记忆** | 依赖外置调用栈寄存器 SP | 乘法可交换抹除历史（[`no_prime_history_reconstruction`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.no_prime_history_reconstruction)），需耗费标志素数绕行 | **素旋子非对易自锁（[`injective_iff_noncommuting`](lean:D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting)），每颗奇素数 $p$ 原生带一条 $p+1$ 向因果栈与一个计数器**（[@rem-ch38-single-prime-stack-and-counter]） |
 | **观察者理论映射** | 人造外部开环状态机 | 观察者语言的一维径向模方账本（$\lVert\mathbf{\Psi}\rVert^2$，单凭它定不了停机与选支） | **观察者原生自指机器语言（注意力排序 $+$ 球面测地推理合一）** |
 
 ::: {.viz src="omega-fractran-observer-isa-sandbox" preset="three-paradigm-isa-and-zero-tear-audit" height="500"}

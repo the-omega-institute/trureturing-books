@@ -124,6 +124,29 @@ $$
 **笼卸尽，带相仍留下。** 时间轴将末那负载卸至零，品红笼消失，十二根银白与青色同频丝连向外围因陀罗网，紫色带相冠保留 46.96° 的几何相位读数；同频丝属 `MODEL`。
 :::
 
+一圈下来，十二站的相位大小约为 $45.58^\circ$，连续纬圈约为 $46.96^\circ$。绕同一条回路再走几圈，相位能不能恰好凑成整周？
+
+::: {.remark #rem-ch38-station-loop-closing-heights title="回路重复几圈能否闭合：由高度决定，余弦不动点处永不闭合（手工推导与文献结果）"}
+**手工推导；第 1 款的相位公式是文献结果，出处见 [@ex-ch39-surplus-stone-dottie-mobius-and-berry-audit] 第 4 条。** 在布洛赫球高度 $z = \cos\theta \in (-1, 1)$ 的纬圈上取 $N \ge 3$ 个等距站，依次走过各站再回到起点，相邻态内积的循环乘积记作 $\Pi_N$。因为 $0 < \lvert\Pi_N\rvert < 1$，可能复原的只有相位 $u = \Pi_N/\lvert\Pi_N\rvert$。若某个正整数 $q$ 使 $u^q = 1$，就说回路**能闭合**，最小的 $q$ 是所需圈数。连续纬圈的相位 $e^{-\mathrm{i}\pi(1 - z)}$ 用同样的说法；走向反过来只把相位换成共轭，圈数不变。
+
+1. $u = e^{\mathrm{i}A_N}$，其中 $A_N = \pi - N\arctan\bigl(z\tan\tfrac{\pi}{N}\bigr)$。站点回路能闭合，当且仅当
+
+   $$
+   z \;=\; \frac{\tan(r\pi)}{\tan(\pi/N)}, \qquad r \in \mathbb{Q},\quad \lvert r\rvert < \frac{1}{N}.
+   $$
+
+   $r$ 由 $z$ 唯一确定，圈数是 $\tfrac{1 - Nr}{2}$ 化成最简分数后的分母。对每个 $N$，能闭合的高度可数，并且在 $(-1, 1)$ 中稠密。
+2. 有理高度中，站点回路能闭合的只有 $z = 0$（两圈），以及 $N = 3$ 时的 $z = \pm\tfrac13$（四圈）。
+3. 连续纬圈能闭合，当且仅当 $z$ 是有理数，圈数是 $\tfrac{1 - z}{2}$ 化成最简分数后的分母。
+4. 若 $z$ 不属于任何一个由单位根生成的域 $\mathbb{Q}(e^{2\pi\mathrm{i}/n})$，则一切 $N \ge 3$ 的站点回路与连续纬圈都永不闭合。所有超越数都是如此，$z = \theta^*$ 与 $z = \cos 2\theta^* = 2(\theta^*)^2 - 1$ 即在其中；代数数中也有，例如 $z = 2^{-1/3}$。
+:::
+
+相邻两站的内积都是 $w = \tfrac{1+z}{2} + \tfrac{1-z}{2}e^{2\pi\mathrm{i}/N}$。转回半步得 $e^{-\mathrm{i}\pi/N}w = \cos\tfrac{\pi}{N} - \mathrm{i}z\sin\tfrac{\pi}{N}$，$N$ 步的辐角合起来就是 $A_N$。它是不是 $\pi$ 的有理倍数，只看反正切那一项，第 1 款由此而来。又因 $\mathrm{i}\tan x = (e^{2\mathrm{i}x} - 1)/(e^{2\mathrm{i}x} + 1)$，能闭合的 $z$ 都是单位根的有理式，便有第 4 款；$\theta^*$ 的超越性见 [@rem-banach-dottie-hairy-ball-literature] 第 2 条。$z$ 有理时，$e^{2\pi\mathrm{i}r}$ 必须已在 $\mathbb{Q}(e^{2\pi\mathrm{i}/N})$ 中，只剩 $r = 0$，或 $N$ 为奇数而 $r = \pm\tfrac{1}{2N}$；后者给出 $z = \pm\cos\tfrac{\pi}{N}/(1 + \cos\tfrac{\pi}{N})$，在 $N \ge 3$ 的奇数中只有 $N = 3$ 时有理。
+
+拿 $N = 3$、$z = \tfrac13$ 手算：$\tan\tfrac{\pi}{3} = \sqrt3$，$\arctan\tfrac{\sqrt3}{3} = \tfrac{\pi}{6}$，所以 $A_3 = \pi - 3\cdot\tfrac{\pi}{6} = \tfrac{\pi}{2}$，走四圈就回到 $1$。这三站正是内接正四面体一个面的三个顶点。$z = \tfrac12$ 则出人意料：连续纬圈四圈闭合，任何站数的回路却永不闭合，尽管站数增多时 $A_N$ 趋于 $\tfrac{\pi}{2}$，正是连续纬圈相位的大小。
+
+在 $\theta^*$ 处，上文的 $45.57887321^\circ$ 与 $46.96467602^\circ$ 因此走多少圈都凑不成整周。小数再精确也证明不了这一点，因为能闭合的高度可以离 $\theta^*$ 任意近；靠的是 $\theta^*$ 的超越性。只知道高度无理也不够：$N = 5$、$z = 1/\sqrt5$ 四圈就闭合。站点不等距时，这个判据不适用。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbf3109c74996b21b2f95b14e3314dcc623ba62/experiments/quantum-geometry/ch38-structure-theorems/station-loop-closing-heights.md)
+
 我们将支撑本节全部算术、分析、旋量拓扑、格拉姆舒尔消元与贝里—巴格曼和乐推演的十八条内核冻结定理统一汇总锁定如下：
 
 ::: {.theorem #thm-ch39-red-chamber-spinor-awakening-and-unity lean="D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant,D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective,D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint,D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities,D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary,D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.relativeComplexStructure_square,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Fourier/FinitePoisson.sum_annihilator_character,D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean,D5/S3/QuantumChannels/CoherenceMassBridge.pinching_eq_self_iff_offDiag_eq_zero,D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least,D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal,D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq,D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification,D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch,D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product,D5/S3/Quantum/Information/BargmannImaginaryMaximizers.Latitude.latitude_dot" title="长除余数、余弦不动点、正交复结构、双覆盖旋量提升、舒尔变分卸载与巴格曼—贝里回路和乐综合定理"}

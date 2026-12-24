@@ -79,7 +79,7 @@ $$
 下界取每个参与块恰有一个孔位，正 $x$ 与正 $y$ 邻接块中的孔位分别取 $(2w-1,0,0)$ 和 $(0,2w-1,w-1)$。由[局部实现判据](lean:D5/S3/ConceptDynamics/Sufficiency/NonlinearOctantLocality.realizes_iff)，精确实现要求某个输出体素能同时看到两个孔位。它们的 Manhattan 距离为 $5w-3$，故三角不等式给出 $2r\ge5w-3$。完整证明由 Lean 内核检查。
 :::
 
-在 $w=4$ 时，此有界立方体的全部 $2^{512}$ 个二元状态所需的最小半径为九。[达到下界的规则](lean:D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule) 在每个可行半径下均单调，保持全零与全一状态，并与带符号坐标置换对易。式 (38.49.2) 的四步膨胀以均匀填充态为输入。局部性定理适用于单个无墙的有界八块立方体。
+在 $w=4$ 时，此有界立方体的全部 $2^{512}$ 个二元状态所需的最小半径为九。[达到下界的规则](lean:D5/S3/ConceptDynamics/Sufficiency/WideOctantLocality.canonical_rule) 在每个可行半径下均单调，保持全零与全一状态，并与带符号坐标置换对易。式 (38.49.2) 的四步膨胀以均匀填充态为输入。局部性定理适用于单个无墙的有界八块立方体。下界只用到两个孔位，三维恰好够用。其他维数的最小半径见 [@rem-ch39-block-update-radius]：块宽为偶数时，两个孔位未必够用，部分维数也只有上下界。
 
 膨胀模型的每一步还保留原有占据体素。在任意状态的交换问题中，这进一步要求细更新具扩张性（extensivity），即对任意输入 $x$ 与体素 $p$，有 $x(p)\le T(x)(p)$。
 

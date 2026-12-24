@@ -45,6 +45,29 @@
 
      在式 (39.16.1) 中，子层级字 $w_{k-1} \in \mathrm{u64}$ 经 $\pi_{k-1\to k}(w_{k-1}) = \mathsf{Coarsen}_{\forall}(w_{k-1}) \in \mathbb{B}^8$ 浓缩为 `8`-bit 占据摘要 $W^{(k)}$，再经 $\mathsf{PDEP}_{42}(W^{(k)})$ 原位写入母层级字 $w_k \in \mathrm{u64}$ 的 `window42_8` 焦点窗（稀疏位集 `bits {42,43,46,47,58,59,62,63}`，与 $\mathsf{PEXT}_{42}(w_k) = W^{(k)}$ 严格一致）；因 $\mathsf{Coarsen}_{\forall}(\mathsf{Inflate}(W_8)) = W_8$ 在全部 $2^8 = \mathbf{256}$ 种窗口状态上逐态成立（`NUM`），在 $\mathsf{Coarsen}_{\forall}$ 约束下的相容 `u64` 状态塔 $(\mathcal{S}_k)_{k\in\mathbb{Z}}$ 之间的遗忘投影 $\Pi : \mathcal{S}_{k-1} \twoheadrightarrow \mathcal{S}_k$（$(w_m)_{m\ge k-1} \mapsto (w_m)_{m\ge k}$）步步皆为严格满射，从而双侧射影极限 $\Omega_\infty = \bigl\{(w_k)_{k\in\mathbb{Z}} \in \prod_{k\in\mathbb{Z}}\mathrm{u64} \;\big|\; \forall k\in\mathbb{Z},\; \mathsf{PEXT}_{42}(w_k) = \mathsf{Coarsen}_{\forall}(w_{k-1})\bigr\}$ 非空且类型良定（对八子砖全场细分 $(\mathrm{u64})^8 \xrightarrow{\mathsf{Coarsen}_{\forall}^{\times 8}} (\mathbb{B}^8)^8 \cong \mathrm{u64}$ 同样是满射，其中只有末步 $(\mathbb{B}^8)^8 \cong \mathrm{u64}$ 是同构）。
 
+射影极限非空，只说明这样的塔存在。一座塔里有多少可以自由选择，又有多少被邻层定死？换一种字母表、砖的大小或读出，答案会不会变？
+
+::: {.remark #rem-ch39-nested-tower-structure title="一座嵌套塔由什么决定（手工推导）"}
+设 $A$ 为有限非空的字母表，$I$ 为 $m\ge1$ 个元素的集合，取定 $i_0\in I$，并取任意映射 $q:A^I\to A$ 作**读出**。**砖**是映射 $w:I\times I\to A$。它的第 $i_0$ 行是**窗**，其余各行合为**躯体**，格 $(i_0,i_0)$ 是**窗角**。躯体共有 $N=\lvert A\rvert^{m(m-1)}$ 种。**塔**是一列砖 $(w_k)_{k\in\mathbb{Z}}$，每层的窗记下它下面一层各行的读出：
+
+$$
+w_{k+1}(i_0,j)=q\bigl(w_k(j,\cdot)\bigr)\qquad(k\in\mathbb{Z},\ j\in I).
+$$
+
+记 $b_k$ 为 $w_k$ 的躯体，$a_k$ 为它的窗角。对躯体 $b$ 与字母 $a$，取一行，在 $i_0$ 处填 $a$，在每个 $j\ne i_0$ 处填 $q(b(j,\cdot))$，把这一行的读出记作 $g_b(a)$。
+
+1. **任意读出**：躯体列 $(b_k)$ 可以任意指定。给定它以后，只剩窗角可选，而窗角服从 $a_{k+1}=g_{b_{k-1}}(a_k)$；凡满足这一递推的字母列都给出一座塔。每个躯体列上至少有一座塔，至多有 $\lvert A\rvert$ 座。对 $n\ge1$，每隔 $n$ 层重复的塔（$w_{k+n}=w_k$ 对一切 $k$ 成立）恰有 $\operatorname{tr}(M^n)$ 座，其中 $M_{a,a'}$ 是使 $g_b(a)=a'$ 的躯体 $b$ 的个数。
+2. **全称读出**：设 $A=\{0,1\}$，一行全为 $1$ 时 $q$ 取 $1$，否则取 $0$。各格全为 $1$ 的砖或躯体称为**满**。窗角 $a_k$ 为 $1$，当且仅当 $w_{k-2}$ 是满砖。若从某层往下躯体全满，则这个躯体列上恰有两座塔，它们只在窗角上不同；否则恰有一座。对每个 $n\ge1$，每隔 $n$ 层重复的塔恰有 $N^n+1$ 座。塔中能出现的连续 $L$ 层（$L\ge1$）恰有 $2^mN^L$ 种。
+:::
+
+理由在行里。下层的 $m$ 行中，$m-1$ 行属于躯体，读出直接写进上层的窗；剩下的一行就是下层的窗，读出写进上层的窗角。所以层间另外传递的只有一个字母，每上一层由 $g_b$ 改写一次。起点越深，能传到某一层的字母只减不增，却总有剩余，所以每个躯体列上有一座到 $\lvert A\rvert$ 座塔。全称读出下，满躯体的 $g_b$ 保持字母不变，其余躯体的 $g_b$ 恒为 $0$。窗角 $a_k$ 要为 $1$，从第 $k-2$ 层往下的躯体必须层层全满。重复的塔因此或者窗角全为 $0$，共 $N^n$ 座，或者每层都是满砖，只有一座。
+
+最小的例子取 $m=2$ 与全称读出：砖有躯体 $(x,y)$ 与窗 $(z,a)$ 两行，上一层的窗是 $(x\land y,\ z\land a)$，$N=4$。在各层都相同的塔里，躯体 $00$、$01$、$10$ 迫使 $z=a=0$；躯体 $11$ 给出 $z=1$，而 $a$ 取 $0$ 或 $1$ 都行。共 $3+2=5=N+1$ 座。
+
+本节的塔是第 2 条中 $m=8$ 的情形：第 $j$ 行是第 $j$ 卦限的八个体素，焦点窗是第 $7$ 行，窗角是 `bit 63`（体素 $(3,3,3)$），$N=2^{56}$。所以 `bit 63` 只记一件事：往下第二层是不是满砖 `0xFFFFFFFFFFFFFFFF`。其余 $63$ 位由本层与下一层的躯体决定，连续 $L$ 层恰有 $56L+8$ 个自由位。躯体层层全满时的两座塔，一座各层都是 `0xFFFFFFFFFFFFFFFF`，另一座各层都是 `0x7FFFFFFFFFFFFFFF`。把 $0$ 与 $1$ 对调，便得到存在读出的情形，满砖换成空砖。
+
+可见嵌套约束本身管得很少：每层 $56$ 位躯体完全自由，无穷深处至多传来一位。它也不含时间；一层随 $\mathsf{stepChair64}$ 怎样变化、与邻层是否合拍，要另看下面的式 (39.16.2)。用矩阵的迹数周期点是符号动力学的已知方法，见 R. Bowen 与 O. E. Lanford III（*Zeta functions of restrictions of the shift transformation*, *Proc. Sympos. Pure Math.* 14, 43–49, 1970，[doi:10.1090/pspum/014/9985](https://doi.org/10.1090/pspum/014/9985)，`文献结果`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch39-structure-theorems/nested-tile-towers.md)
+
 2. **`1 : 2` 时空重整化对易律与跨层级标度不变因果速率 $c_k \equiv 1$（`手工推导` / `NUM` + `MODEL` / `OPEN`）**：
    记 $\mathsf{stepChair64}(\mathrm{obs}, w) := \mathcal{F}_{\mathrm{obs}}(w)$ 为[§38.43.2](ch38-s43-chairtile64-parallel-field-execution-vs-turing-tape-pseudo-time.md#sec-ch38-43-2) 式 (38.43.3) 定义的含自保持六邻域边界保护并行扩张算子（真空无障碍情形取 $\mathrm{obs} = 0$）。在单枚 `[0,4)³` 原胞内，从原点种子 $w_0 = 1$（`bit 0 = (0,0,0)`）出发迭代 $\mathsf{stepChair64}(0, \cdot)$，`+X` 方向波前前沿坐标 $x_{\max}(t) := \max\{x_i : \operatorname{bit}(w_t, i) = 1\}$ 在抵达右边界前的每一拍 $t \in \{1, 2, 3\}$ 严格满足 $x_{\max}(t) = t$ 与单位速率比 $x_{\max}(t)/t = \mathbf{1}$（`NUM`）。当跨入母子双层级演化时，**严格限定于净母窗 $w_{\mathrm{parent}} = \mathsf{PDEP}_{42}(W_8)$（满足 $(w_{\mathrm{parent}} \mathbin{\&} \neg\mathrm{window42\_8}) = 0$）与均匀膨胀子砖 $w_{\mathrm{child}} = \mathsf{Inflate}(W_8)$ 成对配置**下，`[2,4)³` 窗口的单拍宏观演化（等价于 $\mathbb{B}^8$ 上一步超立方邻域扩张 $\mathsf{stepCube}_8(W_8)$）与 $w_{\mathrm{child}}$ 上的**两拍**微观演化逐位精确对易（[§38.48](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md)，在偶子格截面 $\mathsf{liftEven}/\mathsf{sampleEven}$ 上亦同步满足 `256 / 256` 对易）：
 
@@ -53,7 +76,7 @@
    c_k \;:=\; \frac{\Delta x_k}{\Delta t_k} \;=\; \frac{2^k\Delta x_0}{2^k\Delta t_0} \;=\; \frac{\Delta x_0 / 2^{-k}}{\Delta t_0 / 2^{-k}} \;\equiv\; \mathbf{1}. \tag{39.16.2}
    $$
 
-   式 (39.16.2) 之所以对全部 $2^8 = 256$ 对净母窗／膨胀子砖状态零漏报、零误报，是因为每个子卦限 $J = (a,b,c) \in \{0,1\}^3$ 的最外角体素 $(3a, 3b, 3c)$ 到任意膨胀子卦限 $\mathrm{Oct}(J')$ 的 $L^1$ 曼哈顿距离恒精确等于 $2\,d_{\mathrm{Hamming}}(J, J')$：两拍微观扩张（$L^1$ 半径 $\le 2$）当且仅当 $d_{\mathrm{Hamming}}(J, J') \le 1$ 时才能填满 $\mathrm{Oct}(J)$ 的全部 $8$ 格，从而自动滤除 $d_{\mathrm{Hamming}} \ge 2$ 的对角串扰。对任意卦限宽度 $\ell>0$ 与拍数 $n$，从若干满卦限出发，在边长 $2\ell$ 的砖内按六邻域扩张 $n$ 拍，卦限 $J$ 被填满当且仅当某个初始满卦限 $J'$ 满足 $\ell\,d_{\mathrm{Hamming}}(J,J')\le n$（[`coarsen_reached_iff`](lean:D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff)，`LEAN ✓`）；上面两拍的情形就是 $\ell=n=2$。此处须显式标明定义域边界：$\mathsf{Coarsen}_{\forall} : \mathrm{u64} \twoheadrightarrow \mathbb{B}^8$ 检查整砖全部八个 `[0,4)³` 子卦限，因此**不能**仅经由单枚抽取焦点字节 $\mathsf{PEXT}_{42}(w)$ 分解，且对一般非膨胀子缺陷字并不普遍保持 `1 : 2` 对易（例如 $w_{\mathrm{child}} = \mathtt{0x330032}$，第 $0$ 卦限缺 `bit 0`，初态 $\mathsf{Coarsen}_{\forall}(\mathtt{0x330032}) = \mathtt{0x00}$ 经 $\mathsf{stepCube}_8$ 仍为 $\mathtt{0x00}$，而两拍微观扩张补齐 `bit 0` 并填满共面邻卦限后给出 $\mathsf{Coarsen}_{\forall}(\mathsf{stepChair64}^2(0,\mathtt{0x330032})) = \mathtt{0x17} \neq \mathtt{0x00}$，`NUM`）。空间格距减半 $\Delta x_{k-1} = \frac{1}{2}\Delta x_k$ 与更新步长减半 $\Delta t_{k-1} = \frac{1}{2}\Delta t_k$ 同步进行，以它们为各层单位，坐标因果上限速率 $c_k \equiv 1$ 便在无穷嵌套层级 $k \in \mathbb{Z}$ 上由单位的选取直接成立（`手工推导`）；动力学内容全在对易律 (39.16.2) 本身，它在净母窗配膨胀子砖的 `256` 对状态上成立（`NUM`）。这两条前提不能沿塔层层相传：既是净母窗又是膨胀子砖的字只有 `0x0` 与 `window42_8`，后者的下一层是满砖，已不再是净母窗，所以每一层都满足两条前提的塔只有零塔（`手工推导` / `NUM`）。对一般相容塔，记 $S_k$ 为 $w_k$ 点亮的体素集，$v_J$ 为焦点窗第 $J$ 格，$d$ 为曼哈顿距离（到空集取 $\infty$），则等式 $\mathsf{PEXT}_{42}\bigl(\mathsf{stepChair64}^{t}(0, w_k)\bigr) = \mathsf{Coarsen}_{\forall}\bigl(\mathsf{stepChair64}^{2t}(0, w_{k-1})\bigr)$（母层走 $t$ 拍后的窗口读数等于子层走 $2t$ 拍后的八卦限摘要）对一切层级 $k$ 与一切 $t \ge 0$ 成立，当且仅当每一层、每个子卦限 $J$ 都有 $d(S_k, v_J) = \bigl\lceil \tfrac{1}{2}\max_{v\in\mathrm{Oct}(J)} d(S_{k-1}, v)\bigr\rceil$（`手工推导`）。每层都只点亮 `bit 15`（体素 $(3,3,0)$）的常塔满足它；只在一层点亮 `bit 41`（体素 $(1,2,2)$）、其余各层全空的塔虽然相容却不满足：母层一拍便点亮窗口第 $0$ 格，子层两拍仍为 `0x00`（`NUM`）。此外，单层 $\mathsf{stepChair64}(0, \cdot)$ 的离散波前为 $L^1$ 曼哈顿正八面体（$\lvert\Delta x\rvert + \lvert\Delta y\rvert + \lvert\Delta z\rvert \le \Delta t$），连续四维洛伦兹 $\mathrm{SO}(3,1)$ 各向同性光锥 $\Delta s^2 = -\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2$ 的涌现严格属于 `MODEL`／`OPEN`（见 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born]）。
+   式 (39.16.2) 之所以对全部 $2^8 = 256$ 对净母窗／膨胀子砖状态零漏报、零误报，是因为每个子卦限 $J = (a,b,c) \in \{0,1\}^3$ 的最外角体素 $(3a, 3b, 3c)$ 到任意膨胀子卦限 $\mathrm{Oct}(J')$ 的 $L^1$ 曼哈顿距离恒精确等于 $2\,d_{\mathrm{Hamming}}(J, J')$：两拍微观扩张（$L^1$ 半径 $\le 2$）当且仅当 $d_{\mathrm{Hamming}}(J, J') \le 1$ 时才能填满 $\mathrm{Oct}(J)$ 的全部 $8$ 格，从而自动滤除 $d_{\mathrm{Hamming}} \ge 2$ 的对角串扰。对任意卦限宽度 $\ell>0$ 与拍数 $n$，从若干满卦限出发，在边长 $2\ell$ 的砖内按六邻域扩张 $n$ 拍，卦限 $J$ 被填满当且仅当某个初始满卦限 $J'$ 满足 $\ell\,d_{\mathrm{Hamming}}(J,J')\le n$（[`coarsen_reached_iff`](lean:D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff)，`LEAN ✓`）；上面两拍的情形就是 $\ell=n=2$。此处须显式标明定义域边界：$\mathsf{Coarsen}_{\forall} : \mathrm{u64} \twoheadrightarrow \mathbb{B}^8$ 检查整砖全部八个 `[0,4)³` 子卦限，因此**不能**仅经由单枚抽取焦点字节 $\mathsf{PEXT}_{42}(w)$ 分解，且对一般非膨胀子缺陷字并不普遍保持 `1 : 2` 对易（例如 $w_{\mathrm{child}} = \mathtt{0x330032}$，第 $0$ 卦限缺 `bit 0`，初态 $\mathsf{Coarsen}_{\forall}(\mathtt{0x330032}) = \mathtt{0x00}$ 经 $\mathsf{stepCube}_8$ 仍为 $\mathtt{0x00}$，而两拍微观扩张补齐 `bit 0` 并填满共面邻卦限后给出 $\mathsf{Coarsen}_{\forall}(\mathsf{stepChair64}^2(0,\mathtt{0x330032})) = \mathtt{0x17} \neq \mathtt{0x00}$，`NUM`）。空间格距减半 $\Delta x_{k-1} = \frac{1}{2}\Delta x_k$ 与更新步长减半 $\Delta t_{k-1} = \frac{1}{2}\Delta t_k$ 同步进行，以它们为各层单位，坐标因果上限速率 $c_k \equiv 1$ 便在无穷嵌套层级 $k \in \mathbb{Z}$ 上由单位的选取直接成立（`手工推导`）；动力学内容全在对易律 (39.16.2) 本身，它在净母窗配膨胀子砖的 `256` 对状态上成立（`NUM`）。这两条前提不能沿塔层层相传：既是净母窗又是膨胀子砖的字只有 `0x0` 与 `window42_8`，后者的下一层是满砖，已不再是净母窗，所以每一层都满足两条前提的塔只有零塔（`手工推导` / `NUM`）。对一般相容塔，记 $S_k$ 为 $w_k$ 点亮的体素集，$v_J$ 为焦点窗第 $J$ 格，$d$ 为曼哈顿距离（到空集取 $\infty$）。固定一层 $k$，则等式 $\mathsf{PEXT}_{42}\bigl(\mathsf{stepChair64}^{t}(0, w_k)\bigr) = \mathsf{Coarsen}_{\forall}\bigl(\mathsf{stepChair64}^{2t}(0, w_{k-1})\bigr)$（母层走 $t$ 拍后的窗口读数等于子层走 $2t$ 拍后的八卦限摘要）对一切 $t \ge 0$ 成立，当且仅当每个子卦限 $J$ 都有 $d(S_k, v_J) = \bigl\lceil \tfrac{1}{2}\max_{v\in\mathrm{Oct}(J)} d(S_{k-1}, v)\bigr\rceil$（`手工推导`）。式 (39.16.2) 的 `256` 对状态都满足这个条件，所以它们对一切拍数 $t$ 都对易，不止 $t = 1$（`手工推导`）。每层都只点亮 `bit 15`（体素 $(3,3,0)$）的常塔在每一层都满足它；只在一层点亮 `bit 41`（体素 $(1,2,2)$）、其余各层全空的塔虽然相容却不满足：母层一拍便点亮窗口第 $0$ 格，子层两拍仍为 `0x00`（`NUM`）。此外，单层 $\mathsf{stepChair64}(0, \cdot)$ 的离散波前为 $L^1$ 曼哈顿正八面体（$\lvert\Delta x\rvert + \lvert\Delta y\rvert + \lvert\Delta z\rvert \le \Delta t$），连续四维洛伦兹 $\mathrm{SO}(3,1)$ 各向同性光锥 $\Delta s^2 = -\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2$ 的涌现严格属于 `MODEL`／`OPEN`（见 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born]）。
 
 ::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="discrete-tile-infinite-nesting-and-scale-invariant-c1" height="500"}
 青色标示母层 `ChairTile64` 波前（琥珀色箭头指在 `x = 3`，波速 `c = 1`），品红框出 `[2,4)³` 喉口窗口 `0xCC00CC0000000000`，紫色子层在尺度与步长同步减半后走两拍与母层一拍在 `256 / 256` 种窗口态上逐位一致（`NUM`）。
@@ -150,7 +173,33 @@ $$
 局部观测判据给出局部性与严格对易。公式中的正布尔测试均单调。对于任意输出体素和参与块，只需在可能跨越卦限边界的一个坐标上取该块内最近的值，即可在 Manhattan 距离二以内找到该块的体素。因此 $r\ge4$ 时每个可见部分均非空，全零输入输出全零，全一输入输出全一。带符号坐标置换保持距离、块划分及共面邻接关系，对公式中的各项作重排，故与同一规则对易。完整证明由 Lean 内核检查。
 :::
 
-这一结论填补单枚无障碍有限体素砖上任意状态的对易条件。式 (39.16.2) 的半径二扩张只需在配对状态的较小输入域上对易，半径四的构造则采用另一非线性更新规则，未推出已有扩张算子在两拍内实现该规则。跨砖传输与连续动力学极限仍属开放问题。
+半径四由两个孔位逼出来：半径三的球无法同时看到它们。换一个维数、换一种块宽，两个孔位还够用吗？
+
+::: {.remark #rem-ch39-block-update-radius title="任意维数与块宽下每格要看多远（手工推导；八维的值由计算机辅助）"}
+设 $d\ge2$、$n\ge1$。把立方体 $X=\{0,\ldots,2n-1\}^d$ 沿每根轴在 $n$ 处切开，得到 $2^d$ 个边长为 $n$ 的块，每块恰有 $d$ 个共面邻接块。各格全为 $1$ 的块称为满。要求 $\{0,1\}^X$ 上的一条更新规则对任意输入都做到：更新后一块为满，当且仅当更新前它自己或它的某个邻接块为满；并且每格的新值只取决于与它的 Manhattan 距离不超过 $r$ 的格，各格所用的规则可以不同。记 $r(n,d)$ 为能做到的最小 $r$，并令
+
+$$
+P=\left\lceil\frac{(d+2)(n-1)}{2}\right\rceil+1 .
+$$
+
+1. 总有 $r(n,d)\ge P$，等号成立当且仅当 $n$ 为奇数或 $d\in\{2,3,5\}$。
+2. 设 $n$ 为偶数，$d=2,3,4,5,6,7,8,9,12$，并依次取 $\delta=0,1,2,1,2,3,2,3,4$，则 $r(n,d)=\frac{(d+2)(n-1)+\delta}{2}+1$。其中 $d=8$ 的上界靠计算机穷举（计算机辅助）。
+3. 设 $n$ 为偶数，$d\ge3$，则
+
+$$
+\frac14\sqrt{d-3}\;\le\;r(n,d)-\frac{(d+2)(n-1)}{2}-1\;\le\;3\sqrt{d+1}+\frac12 .
+$$
+
+上界用到 J. Spencer 的定理（`文献结果`，出处见下文）。
+:::
+
+体素砖是 $n=2$、$d=3$ 的情形，那里 $P=4$；$d=3$ 而块宽任意时，就是 [@thm-ch38-wide-octant-voxel-radius]。由局部实现判据，问题化为摆孔位：在目标块与它的每个邻接块中各放一个孔位，$r(n,d)$ 是使目标块中总有一格能看到全部孔位的最小半径。两个孔位至多相距 $(d+2)(n-1)+2$，由三角不等式得到 $P$；无论怎样摆，两个孔位也逼不出比 $P$ 更大的半径。$n$ 为奇数时，目标块的中心格到每个孔位的距离都不超过 $P$。$n$ 为偶数时没有中心格，每个坐标离中心都差半个奇数。把孔位放在邻接块离目标块最远一面的角上，它就给这 $d$ 个偏差配上一组正负号，到该格的距离等于 $\frac{(d+2)(n-1)}{2}+1$ 加上这个带符号的和。符号由摆孔位的一方挑选。在第 2 条的各个维数里，总能挑得使目标块的每一格都至少有一个和不小于 $\delta/2$；更大的数就保证不了。
+
+取 $d=4$、$n=2$，这时 $P=4$。在目标块 $\{0,1\}^4$ 的四个邻接块中放孔位 $(3,0,1,0)$、$(1,3,0,1)$、$(0,0,3,0)$、$(0,1,0,3)$。对目标块中的格 $p$ 令 $s_k=2p_k-1$，$u=-s_1$，$v=s_2-s_3+s_4$，则四个距离依次为 $4+\frac{u+v}{2}$、$4+\frac{u-v}{2}$、$4-\frac{u-v}{2}$、$4-\frac{u+v}{2}$，最大的是 $4+\frac12(\lvert u\rvert+\lvert v\rvert)$。$u$ 与 $v$ 都是奇数，所以它至少是 $5$。其中任意两个孔位，却总有一格离二者都不超过 $4$。这里两个孔位不够，答案是 $r(2,4)=5$。
+
+所以 $4$ 不是三维独有的常数，而是公式的一个值。$n$ 为偶数时，$d=10,11,14$ 的值还可由已发表的覆盖码界得出，第一个未定的维数是 $13$（`OPEN`）。这些界见 G. Kéri 与 P. R. J. Östergård（*On the minimum size of binary codes with length 2R+4 and covering radius R*, *Des. Codes Cryptogr.* 48, 165–169, 2008，[doi:10.1007/s10623-007-9156-4](https://doi.org/10.1007/s10623-007-9156-4)）和 G. Kéri 的表（[*Tables for bounds on covering codes*](https://old.sztaki.hu/~keri/codes/index.htm)）。$d=8$ 的上界也可由 U. Blass 与 S. Litsyn（*The smallest covering code of length 8 and radius 2 has 12 words*, *Ars Combin.* 52, 309–318, 1999）推出，第 3 条的上界用到 J. Spencer（*Six standard deviations suffice*, *Trans. Amer. Math. Soc.* 289, 679–706, 1985，[doi:10.1090/S0002-9947-1985-0784009-0](https://doi.org/10.1090/S0002-9947-1985-0784009-0)）。这四处引用均为`文献结果`。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch39-structure-theorems/coarse-update-voxel-radius.md)
+
+回到 $4\times4\times4$ 的砖，半径四的两条定理给出单枚无障碍有限体素砖上任意状态的对易条件。式 (39.16.2) 的半径二扩张只需在配对状态的较小输入域上对易，半径四的构造则采用另一非线性更新规则，未推出已有扩张算子在两拍内实现该规则。跨砖传输与连续动力学极限仍属开放问题。
 
 ---
 
