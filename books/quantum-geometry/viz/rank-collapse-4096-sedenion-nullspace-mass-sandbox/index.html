@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OMEGA//RANK-4096 · 奇异秩坍缩</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -15,20 +18,21 @@
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1 class="logo">OMEGA<span>//</span>RANK-4096</h1>
-      <p class="tagline"><span class="zh">逐级降秩，查看哪些方向留下，哪些方向映到零。</span><span class="en">Step through each rank drop to see which directions survive and which map to zero.</span></p>
+      <h1 class="logo" data-text="OMEGA//RANK-4096">OMEGA<b>//</b>RANK-4096</h1>
+      <div class="tagline"><span class="zh">奇异秩坍缩 · <em>秩每降一维，核就多一个独立方向。</em></span><span class="en">Rank collapse · <em>Each drop in rank adds a direction to the kernel.</em></span></div>
     </div>
     <div class="status">
+      <span class="pill hot" id="lensPill">NUM</span>
       <span class="pill">§38.36 · A188</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
-        <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-  <aside class="col deck" aria-label="实验卡" data-aria-en="Experiments">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
-      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
       <div class="presets cards" id="presets">
         <button class="preset" type="button" data-preset="sedenion-42-zero-divisor-grid" aria-pressed="false">
           <span class="code">22 + 42 = 64</span><span class="cn zh">十六元数零因子</span><span class="cn en">Sedenion zero divisors</span>
@@ -46,7 +50,7 @@
           <span class="code">3 → 2 → 1 → 0</span><span class="cn zh">幂零射流与商余账本</span><span class="cn en">Nilpotent jets and the ledger</span>
         </button>
       </div>
-      <p id="presetNote" class="note"></p>
+      <p class="note" id="presetNote"></p>
     </section>
     <section class="panel sec">
       <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
@@ -56,10 +60,20 @@
       </div>
       <p class="note"><span class="zh">拖动舞台旋转。用 λ 滑尺步进，或按空格播放与暂停。</span><span class="en">Drag to orbit. Scrub λ to step, or press Space to play or pause.</span></p>
     </section>
+    <section class="panel sec" id="dyadPicker">
+      <h2><span class="zh">选取二元组</span><span class="en">Choose a dyad</span></h2>
+      <div class="inspect">
+        <label>i <select id="row" aria-label="低半部指标 i" data-aria-en="Low-half index i"></select></label>
+        <label>j <select id="column" aria-label="高半部指标 j" data-aria-en="High-half index j"></select></label>
+        <button class="chip" id="witness" type="button"><span class="zh">零积见证</span><span class="en">Zero-product witness</span></button>
+      </div>
+    </section>
   </aside>
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="-1">
       <canvas class="fill" id="cv" role="img" aria-label="可旋转的三维秩坍缩图" data-aria-en="Rotatable 3D rank collapse diagram"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
       <div class="hud-tr">
         <div class="chips" id="signChips" role="group" aria-label="二元组符号" data-aria-en="Dyad sign">
@@ -82,7 +96,6 @@
         </select>
       </div>
       <div class="hud-bl" id="legend"></div>
-      <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -90,65 +103,32 @@
       <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
     </div>
   </main>
-  <aside class="col side" aria-label="读数和依据" data-aria-en="Readouts and evidence">
-    <section class="panel sec" id="dyadPicker">
-      <h2><span class="zh">选取二元组</span><span class="en">Choose a dyad</span></h2>
-      <div class="inspect">
-        <label>i <select id="row" aria-label="低半部指标 i" data-aria-en="Low-half index i"></select></label>
-        <label>j <select id="column" aria-label="高半部指标 j" data-aria-en="High-half index j"></select></label>
-        <button class="chip" id="witness" type="button"><span class="zh">零积见证</span><span class="en">Zero-product witness</span></button>
-      </div>
-    </section>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
-      <h2><span class="zh">实时读数</span><span class="en">Live readouts</span><span class="aside">NUM</span></h2>
-      <dl class="audit-list" id="readouts"></dl>
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <section id="ledger" hidden>
+        <h3><span class="zh">秩–零度商余账本</span><span class="en">Rank–Nullity Quotient–Remainder Ledger</span></h3>
+        <p class="note">V / ker T ≅ im T · dim V = rank T + nullity T</p>
+        <p class="note">MODEL · 𝒰 = Q · D + R</p>
+        <p class="note"><span class="zh">域迹的像有 8′ 个态，每个纤维有 512 个态。商余模型把像赋予空间余部 R，把核赋予内部商部 Q。</span><span class="en">The trace image has 8′ states with 512 states per fiber. The quotient–remainder model assigns the image to the spatial remainder R and the kernel to the internal quotient Q.</span></p>
+      </section>
     </section>
-    <section class="panel sec" id="ledger" hidden>
-      <h2><span class="zh">秩–零度商余账本</span><span class="en">Rank–Nullity Quotient–Remainder Ledger</span></h2>
-      <p class="note">V / ker T ≅ im T · dim V = rank T + nullity T</p>
-      <p class="note">MODEL · 𝒰 = Q · D + R</p>
-      <p class="note"><span class="zh">域迹的像有 8′ 个态，每个纤维有 512 个态。商余模型把像赋予空间余部 R，把核赋予内部商部 Q。</span><span class="en">The trace image has 8′ states with 512 states per fiber. The quotient–remainder model assigns the image to the spatial remainder R and the kernel to the internal quotient Q.</span></p>
-      <div class="lean argued model"><span class="ok">MODEL</span><span><span class="zh">把 ker 解释为静质量 m₀、内禀自旋与引力曲率熵。</span><span class="en">The model interprets ker as rest mass m₀, intrinsic spin and gravitational curvature entropy.</span></span></div>
-      <div class="lean argued open"><span class="ok">OPEN</span><span><span class="zh">从 V₂(ℝ⁷) ≅ G₂/SU(2) 推导三代费米子质量谱。</span><span class="en">Deriving the three-generation fermion mass spectrum from V₂(ℝ⁷) ≅ G₂/SU(2).</span></span></div>
-    </section>
-    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">依据与开放问题</span><span class="en">Evidence and open questions</span></button>
-  </aside>
-  <footer class="rail">
-    <div class="transport">
-      <button class="tbtn" type="button" id="rew" aria-label="演示归零" data-aria-en="Rewind demo">⏮</button>
-      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
-    </div>
-    <div class="clock">
-      <span class="tau" id="tau">λ 0.00</span>
-      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度 λ" data-aria-en="Demo progress λ">
-    </div>
-    <div class="keys"><span class="zh">空格 播放/暂停 · ← → 步进</span><span class="en">Space play/pause · ← → step</span></div>
-  </footer>
-</div>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="sheet">
-    <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
-    <h2 id="drawerTitle"><span class="zh">§38.36 · 依据与开放问题</span><span class="en">§38.36 · Evidence and open questions</span></h2>
-    <p><span class="zh">本页是 §38.36 的交互演示，不是证明。Lean 声明仅支持正文列出的结论。</span><span class="en">This interactive demonstration accompanies §38.36 and is not a proof. Each Lean declaration supports its stated conclusion in the chapter.</span></p>
-    <p class="source-links">
-      <a class="zh" href="../../zh/ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.html">§38.36 正文</a>
-      <a class="en" href="../../en/ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.html">Read §38.36</a>
-      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A188 · 原命题</a>
-      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A188 · Original proposition</a>
-    </p>
-    <div class="basis">
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">手工推导与无浮点核算覆盖二元组、矩阵秩和迹纤维。</span><span class="en">Manual derivation and float-free computation cover the dyads, matrix ranks and trace fibers.</span></span></div>
-      <div class="lean argued"><span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span><span><span class="zh">Hurwitz 的赋范除代数分类、Moreno 的零因子流形、秩–零度定理以及刘维尔与乔伊表示。</span><span class="en">Hurwitz’s normed division algebra classification, Moreno’s zero-divisor manifolds, rank–nullity, and the Liouville and Choi representations.</span></span></div>
-      <div class="lean argued model"><span class="ok">MODEL</span><span><span class="zh">商余模型将像赋予空间余部，将核赋予静质量 m₀、内禀自旋与引力曲率熵。</span><span class="en">The quotient–remainder model assigns the image to the spatial remainder and the kernel to rest mass m₀, intrinsic spin and gravitational curvature entropy.</span></span></div>
-      <div class="lean argued open"><span class="ok">OPEN</span><span><span class="zh">从 V₂(ℝ⁷) ≅ G₂/SU(2) 推导三代质量谱，以及建立协变的连续希格斯与引力源对应。</span><span class="en">Derive the three-generation mass spectrum from V₂(ℝ⁷) ≅ G₂/SU(2) and establish a covariant continuum bridge to Higgs and gravitational sources.</span></span></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
-      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
+      <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">Hurwitz 的赋范除代数分类、Moreno 的零因子流形、秩–零度定理以及刘维尔与乔伊表示。</span><span class="en">Hurwitz’s normed division algebra classification, Moreno’s zero-divisor manifolds, rank–nullity, and the Liouville and Choi representations.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">商余模型将像赋予空间余部，将核赋予静质量 m₀、内禀自旋与引力曲率熵。</span><span class="en">The quotient–remainder model assigns the image to the spatial remainder and the kernel to rest mass m₀, intrinsic spin and gravitational curvature entropy.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">从 V₂(ℝ⁷) ≅ G₂/SU(2) 推导三代质量谱，以及建立协变的连续希格斯与引力源对应。</span><span class="en">Derive the three-generation mass spectrum from V₂(ℝ⁷) ≅ G₂/SU(2) and establish a covariant continuum bridge to Higgs and gravitational sources.</span></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
       <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></div>
       <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
       <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a></div>
@@ -163,7 +143,34 @@
       <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization" href="#" target="_blank" rel="noopener"><code>admMetric_congruence_factorization</code></a></div>
       <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a></div>
       <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_norm_mul" href="#" target="_blank" rel="noopener"><code>quadratic_norm_mul</code></a></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="演示归零" data-aria-en="Rewind demo">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
     </div>
+    <div class="clock">
+      <span class="tau" id="tau">λ 0.00</span>
+      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度 λ" data-aria-en="Demo progress λ">
+    </div>
+    <div class="keys"><span class="zh">空格 播放/暂停 · ← → 步进</span><span class="en">Space play/pause · ← → step</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§38.36 · 依据与开放问题</span><span class="en">§38.36 · Evidence and open questions</span></h2>
+      <button class="chip" id="closeInfo" type="button"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
+    </div>
+    <p class="lede"><span class="zh">本页是 §38.36 的交互演示，不是证明。Lean 声明仅支持正文列出的结论。</span><span class="en">This interactive demonstration accompanies §38.36 and is not a proof. Each Lean declaration supports its stated conclusion in the chapter.</span></p>
+    <p class="source-links">
+      <a class="zh" href="../../zh/ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.html">§38.36 正文</a>
+      <a class="en" href="../../en/ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.html">Read §38.36</a>
+      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A188 · 原命题</a>
+      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A188 · Original proposition</a>
+    </p>
+    <div id="drawerEvidence"></div>
   </div>
 </div>
 <script type="module" src="main.js"></script>
