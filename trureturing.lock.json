@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "270c378be5959e713702418b7afbf7fc597c5ee0",
-  "pinned_at": "2026-12-24T01:04:16Z",
+  "pinned_at": "2026-12-24T01:19:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1358,6 +1358,170 @@
       "line": 147,
       "signature": "theorem uniform_log_squared : ∃ C : ℝ, 0 < C ∧ ∀ s m : ℕ, |(signedWordSum (factor W s m) : ℝ)| ≤ C * (Real.log (m+2))^2"
     },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.act_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 49,
+      "signature": "theorem act_comp (P Q : ι → K × K) (x : ι → K) : act (comp P Q) x = act P (act Q x)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.card_idempotents_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 136,
+      "signature": "theorem card_idempotents_eq_iff [Fintype ι] [Nonempty ι] [Finite K] : Nat.card {P : ι → K × K // comp P P = P} = (1 + Nat.card K) ^ Fintype.card ι ↔ Nontrivial K ∧ ∀ e : K, IsIdempotentElem e → e = 0 ∨ e = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.card_idempotents_of_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 82,
+      "signature": "theorem card_idempotents_of_rank [Fintype ι] [Nontrivial K] (hK : ∀ e : K, IsIdempotentElem e → e = 0 ∨ e = 1) (r : ℕ) : Nat.card {P : ι → K × K // comp P P = P ∧ {i | (P i).1 = 1}.ncard = r} = (Fintype.card ι).choose r * Nat.card K ^ (Fintype.card ι - r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.central_idempotents_tfae": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.central_idempotents_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 252,
+      "signature": "theorem central_idempotents_tfae [Nonempty ι] : List.TFAE [ ∀ e : K, IsIdempotentElem e → ∀ x, Commute e x, Set.InjOn (fun P : ι → K × K => Set.range (act P)) {P | comp P P = P}, ∀ P Q : ι → K × K, comp P P = P → comp Q Q = Q → (Set.range (act P) ∩ Set.range (act Q)).Nonempty → comp P Q = comp Q P, ∀ P Q : ι → K × K, comp P P = P → comp Q Q = Q → comp (comp P Q) (comp P Q) = comp P Q, ∀ P Q : ι → K × K, comp P P = P → comp Q Q = Q → comp (comp P Q) P = comp P Q]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.commute_tfae": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.commute_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 214,
+      "signature": "theorem commute_tfae {P Q : ι → K × K} (hP : comp P P = P) (hQ : comp Q Q = Q) (hPQ : ∀ i, Commute (P i).1 (Q i).1) : List.TFAE [comp P Q = comp Q P, (Set.range (act P) ∩ Set.range (act Q)).Nonempty, Set.range (act (comp P Q)) = Set.range (act P) ∩ Set.range (act Q)]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.exists_idempotent_range_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.exists_idempotent_range_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 399,
+      "signature": "theorem exists_idempotent_range_iff (P : ι → K × K) : (∃ E : ι → K × K, comp E E = E ∧ Set.range (act E) = Set.range (act P)) ↔ ∀ i, ∃ x, (P i).1 * x * (P i).1 = (P i).1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.idempotent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 55,
+      "signature": "theorem idempotent_iff (P : ι → K × K) : comp P P = P ↔ ∀ i, IsIdempotentElem (P i).1 ∧ (P i).1 * (P i).2 = 0",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.keep_or_pin_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 61,
+      "signature": "theorem keep_or_pin_iff [Nonempty ι] : (∀ P : ι → K × K, comp P P = P ↔ ∀ i, P i = (1, 0) ∨ (P i).1 = 0) ↔ ∀ e : K, IsIdempotentElem e → e = 0 ∨ e = 1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.maximal_commuting_bijOn_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.maximal_commuting_bijOn_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 481,
+      "signature": "theorem maximal_commuting_bijOn_iff [Nonempty ι] [Finite {e : K // IsIdempotentElem e}] : Set.BijOn (fun c : ι → K => {P : ι → K × K | comp P P = P ∧ act P c = c}) Set.univ {C | Maximal (fun C : Set (ι → K × K) => (∀ P ∈ C, comp P P = P) ∧ ∀ P ∈ C, ∀ Q ∈ C, comp P Q = comp Q P) C} ↔ ∀ e : K, IsIdempotentElem e → ∀ x, Commute e x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.mem_range_act_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.mem_range_act_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 185,
+      "signature": "theorem mem_range_act_iff {P : ι → K × K} (hP : comp P P = P) (x : ι → K) : x ∈ Set.range (act P) ↔ act P x = x",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 350,
+      "signature": "theorem range_bijOn_axis_flats_iff [Nonempty ι] : Set.BijOn (fun P : ι → K × K => Set.range (act P)) {P | comp P P = P} {S | ∃ (J : Set ι) (c : ι → K), S = {x | ∀ i ∈ J, x i = c i}} ↔ ∀ e : K, IsIdempotentElem e → e = 0 ∨ e = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.range_subset_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.range_subset_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 202,
+      "signature": "theorem range_subset_iff (P : ι → K × K) {Q : ι → K × K} (hQ : comp Q Q = Q) : Set.range (act P) ⊆ Set.range (act Q) ↔ comp Q P = P",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.through_boolean": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.through_boolean",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 534,
+      "signature": "theorem through_boolean (c : ι → K) : Set.BijOn (through c) Set.univ {P | comp P P = P ∧ act P c = c} ∧ (∀ e f, through c (e ⊓ f) = comp (through c e) (through c f)) ∧ (∀ e, through c eᶜ = fun i => (1 - (through c e i).1, (through c e i).1 * c i)) ∧ (∀ e f, e ≤ f ↔ Set.range (act (through c e)) ⊆ Set.range (act (through c f))) ∧ (∀ e f, Set.range (act (through c (e ⊓ f))) = Set.range (act (through c e)) ∩ Set.range (act (through c f))) ∧ (∀ e f, Set.range (act (through c (e ⊔ f))) = Set.image2 (fun x y => x + y - c) (Set.range (act (through c e))) (Set.range (act (through c f))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Algebra/CayleyDicksonCrossHalfRank.leftSum_rank": {
       "module": "D5/S3/Algebra/CayleyDicksonCrossHalfRank",
       "name": "D5.S3.Algebra.CayleyDicksonCrossHalfRank.leftSum_rank",
@@ -1404,6 +1568,97 @@
       "statement_id": "sha256:bf89349ddb03ce7eddd5e9d2494040b2108b336239ff5c3f8f5c00e3617cce6a",
       "line": 980,
       "signature": "theorem sedenion_statistics : (∀ i j : Index 3, let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.aeval_add_increment",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 162,
+      "signature": "theorem aeval_add_increment (P : R[X]) (x : R) (k : Fin (n + 1)) : (aeval (algebraMap R (Jet R n) x + increment) P).coeff k = (hasseDeriv k P).eval x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_increment": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.aeval_increment",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 128,
+      "signature": "theorem aeval_increment (P : R[X]) (i : Fin (n + 1)) : (aeval (increment : Jet R n) P).coeff i = P.coeff i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_jet": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.aeval_jet",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 149,
+      "signature": "theorem aeval_jet (P : R[X]) (r : R) {d : Jet R n} (hd : d.coeff 0 = 0) (k : Fin (n + 1)) : (aeval (algebraMap R (Jet R n) r + d) P).coeff k = ∑ j ∈ range (k + 1), (hasseDeriv j P).eval r * (d ^ j).coeff k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.hasseDeriv_comp_eq_sum": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.hasseDeriv_comp_eq_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 171,
+      "signature": "theorem hasseDeriv_comp_eq_sum (P Q : R[X]) (k : ℕ) : hasseDeriv k (P.comp Q) = ∑ j ∈ range (k + 1), (hasseDeriv j P).comp Q * ((∑ i ∈ Icc 1 k, monomial i (hasseDeriv i Q) : R[X][X]) ^ j).coeff k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/DeMorganInvolutions.antitone_involutive_iff": {
+      "module": "D5/S3/Algebra/DeMorganInvolutions",
+      "name": "D5.S3.Algebra.DeMorganInvolutions.antitone_involutive_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7503f5a1e5efe222f0d008eaf7c032b0cc59fafe934a2c0b7e7c332bd12cdade",
+      "line": 30,
+      "signature": "theorem antitone_involutive_iff (κ : Set X → Set X) : Antitone κ ∧ Function.Involutive κ ↔ ∃ σ : X → X, Function.Involutive σ ∧ (∀ S, κ S = (σ ⁻¹' S)ᶜ) ∧ ∀ τ : X → X, (∀ S, κ S = (τ ⁻¹' S)ᶜ) → τ = σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/DeMorganInvolutions.card_fixed_sq_iff": {
+      "module": "D5/S3/Algebra/DeMorganInvolutions",
+      "name": "D5.S3.Algebra.DeMorganInvolutions.card_fixed_sq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7503f5a1e5efe222f0d008eaf7c032b0cc59fafe934a2c0b7e7c332bd12cdade",
+      "line": 168,
+      "signature": "theorem card_fixed_sq_iff [Finite X] {κ : Set X → Set X} (ha : Antitone κ) (hi : Function.Involutive κ) : Nat.card {S // κ S = S} ^ 2 = 2 ^ Nat.card X ↔ ∀ x, κ {x} ≠ {x}ᶜ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/DeMorganInvolutions.exists_fixed_iff": {
+      "module": "D5/S3/Algebra/DeMorganInvolutions",
+      "name": "D5.S3.Algebra.DeMorganInvolutions.exists_fixed_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7503f5a1e5efe222f0d008eaf7c032b0cc59fafe934a2c0b7e7c332bd12cdade",
+      "line": 160,
+      "signature": "theorem exists_fixed_iff {κ : Set X → Set X} (ha : Antitone κ) (hi : Function.Involutive κ) : (∃ S, κ S = S) ↔ ∀ x, κ {x} ≠ {x}ᶜ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7019,6 +7274,61 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.cross_determinant_alternates": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.cross_determinant_alternates",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 342,
+      "signature": "public theorem cross_determinant_alternates (n : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.denominator_product_upper_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 767,
+      "signature": "public theorem denominator_product_upper_bound (k : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.norm_alternates",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 331,
+      "signature": "public theorem norm_alternates (n : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.sharp_denominator_modulus",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 633,
+      "signature": "public theorem sharp_denominator_modulus (k : Nat) : let x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff": {
+      "module": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals",
+      "name": "D5.S3.Arith.DiophantineApproximation.QuadraticPowerIntervals.strict_nesting_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3f353b150b6b36ce639f52c5d9a3b1f5faa658b0c232eab4e282269d0f8c1925",
+      "line": 501,
+      "signature": "public theorem strict_nesting_iff (n : Nat) : let e",
+      "axioms": [
         "propext"
       ]
     },

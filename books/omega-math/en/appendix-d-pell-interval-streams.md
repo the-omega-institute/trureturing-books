@@ -35,25 +35,25 @@ The last two columns use consecutive steps to form the closed interval $I_k$ wit
 Three patterns stand out. The third column takes only the values $\pm1$ and flips at every step. Each interval keeps one endpoint of its predecessor and pushes the other inward. The denominator of each width is exactly the product of two consecutive values of $q$; for example, $11830=70\times169$.
 :::
 
-The flipping in the third column is no accident. In `QSqrt2` the norm is $N(p,q)=p^2-2q^2$, so $N(1+\delta)=1-2=-1$. Item 1 of [@thm-ch12-zero-axiom-quadpoly-qsqrt2] says that the norm respects multiplication, so one more factor of $1+\delta$ multiplies the norm by $-1$. Applied to the power formula above, this gives the reading $(-1)^{k+1}$ (the combining step is `ARGUED`). Written as an integer recurrence, a single expansion is enough, and the initial pair may be arbitrary.
+The flipping in the third column is no accident. In `QSqrt2` the norm is $N(p,q)=p^2-2q^2$, so $N(1+\delta)=1-2=-1$. Item 1 of [@thm-ch12-zero-axiom-quadpoly-qsqrt2] says that the norm respects multiplication, so one more factor of $1+\delta$ multiplies the norm by $-1$. Applied to the power formula above, this gives the reading $(-1)^{k+1}$ (the combining step is `ARGUED`).
 
-::: {.remark #rem-om-appd-pell-norm title="Signed Norm Identity for the Pell Recurrence (Argued)"}
-Let integer sequences satisfy $(p_{k+1},q_{k+1})=(p_k+2q_k,\;p_k+q_k)$ from an arbitrary initial pair $(p_0,q_0)$. Then for every natural number $k$,
+Nor is the flipping a privilege of $2$. Take natural numbers $D,a,b$, multiply repeatedly by $a+b\sqrt D$, and write $(a+b\sqrt D)^{k+1}=p_k+q_k\sqrt D$; the Pell machine is $D=2,\ a=b=1$. The multiplier has norm $a^2-Db^2$. When this is not positive, call it $-c$, that is, $a^2+c=Db^2$. Each step then multiplies the reading by $-c$, and for $c=1$ only the change of sign is left. The next few theorems are written entirely as equalities and inequalities between natural numbers, with no subtraction and no $\sqrt D$. The strict record of the cited declarations is `strict_omega.axioms: []`.
 
-$$
-p_k^2-2q_k^2\;=\;(-1)^k\,(p_0^2-2q_0^2).
-$$
-
-In particular, starting from $(1,1)$ gives $p_k^2-2q_k^2=(-1)^{k+1}$.
-
-The argument is by induction on $k$. At $k=0$ the two sides coincide. Suppose the identity holds for $k$. Substitute one step of the recurrence and expand:
+::: {.theorem #thm-om-appd-pell-norm title="Alternating Norm Identity for Successive Powers of a Quadratic Number" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates"}
+Let natural numbers $D,a,b,c$ satisfy $a^2+c=Db^2$, and let sequences of natural numbers be given by $(p_0,q_0)=(a,b)$ and $(p_{k+1},q_{k+1})=(ap_k+Dbq_k,\;bp_k+aq_k)$. Then for every natural number $n$,
 
 $$
-(p+2q)^2-2(p+q)^2\;=\;(p^2+4pq+4q^2)-(2p^2+4pq+2q^2)\;=\;-(p^2-2q^2).
+p_{2n}^2+c^{2n+1}\;=\;Dq_{2n}^2,\qquad
+Dq_{2n+1}^2+c^{2n+2}\;=\;p_{2n+1}^2.
 $$
 
-The reading therefore changes sign exactly once per step, and the identity holds for $k+1$. The initial pair $(1,1)$ has reading $1-2=-1$, which gives the special case. Only ring operations are used, so the integers may be replaced by any commutative ring.
 :::
+
+::: {.proof}
+Substitute one step of the recurrence into $p_{k+1}^2$ and $Dq_{k+1}^2$ and expand. Both contain the same cross term, and what remains differs by exactly $c$ times the previous gap between $p_k^2$ and $Dq_k^2$, with the order of the two reversed. Induction from $a^2+c=Db^2$ multiplies the gap by $c$ at each step while the two sides take turns being larger. The full proof is checked by the Lean kernel.
+:::
+
+As a single signed formula this reads $p_k^2-Dq_k^2=(-1)^{k+1}c^{k+1}$. For $D=2,\ a=b=c=1$ it is the third column of the table, $p_k^2-2q_k^2=(-1)^{k+1}$ (combining the two cases is `ARGUED`). The initial pair can be freed as well: from any integers $(p_0,q_0)$, the same expansion gives $p_k^2-2q_k^2=(-1)^k(p_0^2-2q_0^2)$ (`ARGUED`).
 
 The case starting from $(1,1)$ already says how close each convergent comes to the target. Dividing by $q_k^2$ gives $(p_k/q_k)^2-2=(-1)^{k+1}/q_k^2$. The square is below $2$ for even $k$ and above $2$ for odd $k$, and in both cases it differs from $2$ by exactly $1/q_k^2$. The real number $\sqrt2$ never enters; only squares of rationals are compared.
 
@@ -67,23 +67,29 @@ $$
 
 so the cross product is the norm reading with its sign reversed. Starting from $(1,1)$, it too takes only the values $\pm1$.
 
-::: {.remark #rem-om-appd-pell-cross-determinant title="Cross Determinant of Two Consecutive Steps (Argued)"}
-For the same recurrence, any integer initial pair and every natural number $k$,
+::: {.theorem #thm-om-appd-pell-cross-determinant title="Alternating Cross Determinant of Two Consecutive Steps" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.cross_determinant_alternates"}
+Let natural numbers $D,a,b,c$ satisfy $a^2+c=Db^2$, with $p_k,q_k$ as in [@thm-om-appd-pell-norm]. Then for every natural number $n$,
 
 $$
-p_{k+1}q_k-p_kq_{k+1}\;=\;-(p_k^2-2q_k^2)\;=\;(-1)^{k+1}(p_0^2-2q_0^2).
+\begin{aligned}
+p_{2n}q_{2n+1}+b\,c^{2n+1}&=p_{2n+1}q_{2n},\\
+p_{2n+2}q_{2n+1}+b\,c^{2n+2}&=p_{2n+1}q_{2n+2}.
+\end{aligned}
 $$
 
-In particular, starting from $(1,1)$ gives $p_{k+1}q_k-p_kq_{k+1}=(-1)^k$.
-
-The first equality is the one-step expansion above, and the second is [@rem-om-appd-pell-norm].
 :::
+
+::: {.proof}
+Under $a^2+c=Db^2$, both sequences satisfy the second-order recurrence $X_{k+2}=2aX_{k+1}+cX_k$. Substituted into the cross products, the two terms containing $2a$ cancel, leaving $c$ times the previous cross products with the two sides exchanged. Initially the two cross products differ by $bc$, and induction finishes the argument. The full proof is checked by the Lean kernel.
+:::
+
+As a single signed formula this reads $p_{k+1}q_k-p_kq_{k+1}=(-1)^k\,b\,c^{k+1}$ (combining the two cases is `ARGUED`). The Pell machine has $b=c=1$, and the right-hand side is $(-1)^k$.
 
 [Chapter 13](ch13-computable-arithmetic-horizon.md) has already told this story in another form. Applying the recurrence twice gives $p_{k+2}=2p_{k+1}+p_k$ and $q_{k+2}=2q_{k+1}+q_k$, the Euler–Wallis recurrence with every partial quotient equal to $2$. With the initial values $1/1$ and $3/2$, the fraction $p_k/q_k$ is the finite continued fraction $[1;2,\dots,2]$ containing $k$ copies of $2$. For a list of $k+2$ partial quotients, [@thm-ch13-cf-convergent-determinant] gives $(-1)^{k+2}=(-1)^k$, in agreement with the result above (the comparison step is `ARGUED`). One customarily writes $\sqrt2=[1;2,2,2,\dots]$. The theorem of Chapter 13 concerns finite prefixes only, and only finite prefixes are used here; the nested intervals below supply the meaning of the ellipsis.
 
 The classical layer offers an independent cross-check. The Pell numbers starting from $P_0=0,\ P_1=1$ and the companion Pell numbers starting from $Q_0=Q_1=1$ satisfy $P_{n+1}=P_n+Q_n$ and $Q_{n+1}=2P_n+Q_n$ ([`pell_companion_step`](lean:D5/S1/Recurrence/PellCompanionGcd.pell_companion_step)). This is the same machine, under the dictionary $p_k=Q_{k+1}$ and $q_k=P_{k+1}$. The frozen identity $P_{n+2}P_n-P_{n+1}^2=(-1)^{n+1}$ ([`silverPell_determinant`](lean:D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.silverPell_determinant)), taken at $n=k+1$, reads $q_{k+2}q_k-q_{k+1}^2=(-1)^k$. Substituting $q_{k+2}=p_{k+1}+q_{k+1}$ and $q_{k+1}=p_k+q_k$ on the left gives the same cross determinant (the renaming and the substitution are `ARGUED`).
 
-Besides the width, we need to know which way the intervals shrink. Write the second-order recurrence as
+Besides the cross determinant, we need to know which way the intervals shrink. Write the second-order recurrence as
 
 $$
 \frac{p_{k+2}}{q_{k+2}}\;=\;\frac{p_k+2p_{k+1}}{q_k+2q_{k+1}}.
@@ -91,26 +97,69 @@ $$
 
 The right-hand side is the weighted average of $p_k/q_k$ and $p_{k+1}/q_{k+1}$ with positive weights $q_k$ and $2q_{k+1}$, so it lies strictly between them. The new interval $I_{k+1}$ keeps the endpoint $p_{k+1}/q_{k+1}$ and replaces the other endpoint by this interior point. It is therefore strictly smaller.
 
-::: {.remark #rem-om-appd-pell-nesting title="Strict Nesting, Exact Width and Squeezed Squares for the Pell Intervals (Argued)"}
-Start from $(1,1)$, and write $x_k=p_k/q_k$ and $I_k=[\min(x_k,x_{k+1}),\,\max(x_k,x_{k+1})]$. For every natural number $k$:
+::: {.theorem #thm-om-appd-pell-nesting title="Any Single Stage Decides Whether the Whole Chain of Intervals Is Strictly Nested" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff"}
+Let $D,a,b$ be arbitrary natural numbers, let $p_k,q_k$ be given by the initial values and recurrence of [@thm-om-appd-pell-norm], and write $x_k=p_k/q_k$. Fractions are always compared by cross multiplication: $x_i<x_j$ means $p_iq_j<p_jq_i$. Then for each natural number $n$ the following three conditions are equivalent:
 
-1. **Strict nesting**: $x_{k+2}$ lies strictly between $x_k$ and $x_{k+1}$, hence $I_{k+1}\subsetneq I_k$;
-2. **Exact width and explicit modulus of convergence**:
+1. $x_{2n}<x_{2n+2}$;
+2. $q_{2n}$ and $q_{2n+1}$ are both positive, and
 
    $$
-   \max I_k-\min I_k\;=\;\frac{1}{q_kq_{k+1}}\;\le\;\frac{1}{2\cdot5^k}\;<\;2^{-k},
+   x_{2n}<x_{2n+2}<x_{2n+3}<x_{2n+1},\qquad
+   p_{2n}^2<Dq_{2n}^2,\qquad
+   Dq_{2n+1}^2<p_{2n+1}^2;
    $$
 
-   where $\le$ is an equality exactly at $k=0,1$, so among bounds of the form $1/(2c^k)$ the base $c=5$ is the largest possible;
-3. **Squeezed squares**: $(\min I_k)^2<2<(\max I_k)^2$.
+3. $a>0$ and $a^2<Db^2$.
+:::
 
-First, some size relations. By the recurrence and the initial pair, all $p_k,q_k$ are positive integers. We have $p_0=q_0$ and $p_{k+1}-q_{k+1}=q_k>0$, so $p_k\ge q_k$, with equality only at $k=0$. Hence $q_{k+1}=p_k+q_k\ge2q_k$, again with equality only at $k=0$.
+::: {.proof}
+From condition 3 to condition 2: now $c=Db^2-a^2$ and all denominators are positive, and $x_{k+2}$ is the weighted average of $x_{k+1}$ and $x_k$ with positive weights $2aq_{k+1}$ and $cq_k$. The left-right order of consecutive steps is settled by [@thm-om-appd-pell-cross-determinant], and the comparison of squares with $D$ by [@thm-om-appd-pell-norm]. Condition 2 contains condition 1. From condition 1 to condition 3: multiplying out two steps of the recurrence, $x_k<x_{k+2}$ forces $a,b>0$ and $p_k^2<Dq_k^2$, whereas $a^2\ge Db^2$ would give $p_k^2\ge Dq_k^2$ at every step by induction, a contradiction. The full proof is checked by the Lean kernel.
+:::
 
-Item 1: both weights in the weighted average above are positive, and [@rem-om-appd-pell-cross-determinant] shows $x_k\ne x_{k+1}$, so $x_{k+2}$ lies strictly between the two. The endpoints $x_{k+1}$ and $x_{k+2}$ of $I_{k+1}$ both belong to $I_k$, while the endpoint $x_k$ of $I_k$ does not belong to $I_{k+1}$.
+Condition 3 does not mention $n$, so if one stage holds, every stage holds. The Pell machine has $D=2,\ a=b=1$, and the condition is $1<2$. Read off the chain of inequalities at stage $n$: $I_{2n}=[x_{2n},x_{2n+1}]$, $I_{2n+1}=[x_{2n+2},x_{2n+1}]$ and $I_{2n+2}=[x_{2n+2},x_{2n+3}]$. Each strictly contains the next, every left endpoint has square below $2$, and every right endpoint has square above $2$. The same conclusion holds for any $D\ge2$ with $a=b=1$. When the condition fails, this strict squeeze fails with it. For example, $D=2,\ a=2,\ b=1$ gives $2,\ 3/2,\ 10/7,\dots$, all on the same side of $\sqrt2$.
 
-Item 2: over a common denominator, $x_{k+1}-x_k=(p_{k+1}q_k-p_kq_{k+1})/(q_kq_{k+1})=(-1)^k/(q_kq_{k+1})$, and the absolute value is the width. Moreover $q_{k+2}=2q_{k+1}+q_k\ge5q_k$, with equality only at $k=0$, so each step multiplies the product by at least five: $q_{k+1}q_{k+2}\ge5\,q_kq_{k+1}$. Induction from $q_0q_1=2$ gives $q_kq_{k+1}\ge2\cdot5^k$. At $k=0$ and $k=1$ the products are $2$ and $10$, which are equalities; every later step multiplies by strictly more than five, so equality never recurs. With a base larger than $5$, the bound at $k=1$ would fall below the actual width $1/10$.
+What remains is the speed of the contraction. The denominator of the width is $q_kq_{k+1}$, and it is caught between two geometric sequences.
 
-Item 3: by [@rem-om-appd-pell-norm], $x_k^2-2=(-1)^{k+1}/q_k^2$. Consecutive steps have opposite signs, so one of $x_k^2$ and $x_{k+1}^2$ is below $2$ and the other is above it. Both numbers are positive and squaring preserves their order, so the smaller endpoint has square below $2$ and the larger has square above $2$.
+::: {.theorem #thm-om-appd-pell-width-bounds title="Two-Sided Geometric Bounds for Products of Consecutive Denominators, with Equality Cases" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound"}
+Let natural numbers $D,a,b,c$ satisfy $a^2+c=Db^2$, with $q_k$ as in [@thm-om-appd-pell-norm]. Then for every natural number $k$:
+
+1. **Lower bound**:
+
+   $$
+   2ab^2\,(4a^2+c)^k\;\le\;q_kq_{k+1},
+   $$
+
+   with equality if and only if $k\le1$ or $a=0$ or $c=0$;
+2. **Upper bound**:
+
+   $$
+   q_{k+1}q_{k+2}\;\le\;2ab^2\,(4a^2+c)\,(4a^2+2c)^k,
+   $$
+
+   with equality if and only if $k\le1$ or $a=0$ or $c=0$.
+:::
+
+::: {.proof}
+From $q_{k+2}=2aq_{k+1}+cq_k$ and $q_{k+1}\ge2aq_k$ we get $q_{k+2}\ge(4a^2+c)q_k$, so each step multiplies the product by at least $4a^2+c$, and induction from $q_0q_1=2ab^2$ gives the lower bound. Expanding one step further, $q_{k+3}=(4a^2+c)q_{k+1}+c\cdot2aq_k\le(4a^2+2c)q_{k+1}$, and induction from $q_1q_2=2ab^2(4a^2+c)$ gives the upper bound. When $a$ and $c$ are both positive, $q_{k+1}=2aq_k$ holds only at $k=0$, which settles the equality cases. The full proof is checked by the Lean kernel.
+:::
+
+::: {.remark #rem-om-appd-pell-nesting title="Reading the Exact Width from the Product of Denominators (Argued)"}
+Let $a>0$, $a^2<Db^2$ and $c=Db^2-a^2$, and write $I_k=[\min(x_k,x_{k+1}),\,\max(x_k,x_{k+1})]$. Divide [@thm-om-appd-pell-cross-determinant] by $q_kq_{k+1}$ and insert item 1 of [@thm-om-appd-pell-width-bounds] to obtain
+
+$$
+\max I_k-\min I_k\;=\;\frac{b\,c^{k+1}}{q_kq_{k+1}}\;\le\;\frac{c}{2ab}\Bigl(\frac{c}{4a^2+c}\Bigr)^k,
+$$
+
+with equality exactly at $k=0,1$. The ratio on the right is less than $1$, so the widths tend to zero.
+
+The Pell machine has $D=2,\ a=b=c=1$. Then $q_kq_{k+1}\ge2\cdot5^k$ and $q_{k+1}q_{k+2}\le10\cdot6^k$, so
+
+$$
+\max I_k-\min I_k\;=\;\frac{1}{q_kq_{k+1}}\;\le\;\frac{1}{2\cdot5^k}\;<\;2^{-k}\quad(k\ge0),\qquad
+\frac{1}{10\cdot6^{k-1}}\;\le\;\frac{1}{q_kq_{k+1}}\quad(k\ge1).
+$$
+
+The upper bound is an equality at $k=0,1$ and the lower bound at $k=1,2$, so for bounds written in these two forms the base $5$ cannot be raised and the base $6$ cannot be lowered. The actual contraction factor settles between them: by $q_k=\bigl((1+\sqrt2)^{k+1}-(1-\sqrt2)^{k+1}\bigr)/(2\sqrt2)$, the reciprocal $q_{k+2}/q_k$ of the ratio of consecutive widths tends to $(1+\sqrt2)^2=3+2\sqrt2\approx5.83$.
 :::
 
 Each step moves only one endpoint. After two steps both ends have moved inward, so $I_{k+2}$ lies in the open interior of $I_k$.
@@ -133,7 +182,7 @@ The stream is **computable** if some program, halting on every input, computes $
 Two streams $I$ and $J$ **meet at every level**, written $I\sim J$, if $I_k\cap J_k\ne\varnothing$ for every $k$.
 :::
 
-The two descriptions are indeed equivalent. Given a program that computes from $k$, take $S=\mathbb{N}$, $s_0=0$ and $\gamma(k)=(I_k,k+1)$; conversely, following the orbit for $k$ steps yields the $k$-th interval. Nesting and width are required only along the orbit from $s_0$, not at every state of $S$. The Pell machine takes $S=\mathbb{Z}_{>0}^2$ and $s_0=(1,1)$, and [@rem-om-appd-pell-nesting] verifies every condition. Started from $(1,100)$ instead, its very first interval $[1/100,\,201/101]$ would be wider than $1$.
+The two descriptions are indeed equivalent. Given a program that computes from $k$, take $S=\mathbb{N}$, $s_0=0$ and $\gamma(k)=(I_k,k+1)$; conversely, following the orbit for $k$ steps yields the $k$-th interval. Nesting and width are required only along the orbit from $s_0$, not at every state of $S$. The Pell machine takes $S=\mathbb{Z}_{>0}^2$ and $s_0=(1,1)$, with nesting supplied by [@thm-om-appd-pell-nesting] and the width by [@rem-om-appd-pell-nesting], so every condition holds. Started from $(1,100)$ instead, its very first interval $[1/100,\,201/101]$ would be wider than $1$.
 
 Each state can be written out in full, but the number of states must be unbounded. If $S$ had only finitely many elements, the orbit would eventually cycle, and the output intervals with it. A nested sequence that cycles no longer changes, and since its widths tend to zero, from some level on it is a single point $[r,r]$ with $r$ rational. Conversely, any rational $r$ needs just one state that always outputs $[r,r]$. Finite-state machines therefore deliver exactly the rational numbers (`ARGUED`). To trap $\sqrt2$, the two integers in the memory of the Pell machine have no choice but to keep growing.
 
@@ -170,7 +219,7 @@ $$
 b_k^2-a_k^2\;=\;(b_k+a_k)(b_k-a_k)\;\le\;\frac{3}{2\cdot5^k}.
 $$
 
-Level $0$ is $[1,\,9/4]$, whose width $5/4$ exceeds the $1$ allowed by the definition. Shifting the index by one repairs this. Let $S_k=[a_{k+1}^2,\,b_{k+1}^2]$; its width is at most $\dfrac{3}{10\cdot5^k}\le2^{-k}$, so $S$ is a valid interval stream. Item 3 of [@rem-om-appd-pell-nesting] says that $2$ belongs to every $S_k$, so $S$ meets the constant stream $[2,2],[2,2],\dots$ at every level. For example, $S_0=[49/25,\,9/4]$ and $S_1=[49/25,\,289/144]$ both contain $2$.
+Level $0$ is $[1,\,9/4]$, whose width $5/4$ exceeds the $1$ allowed by the definition. Shifting the index by one repairs this. Let $S_k=[a_{k+1}^2,\,b_{k+1}^2]$; its width is at most $\dfrac{3}{10\cdot5^k}\le2^{-k}$, so $S$ is a valid interval stream. By [@thm-om-appd-pell-nesting], the left endpoint of every $I_k$ has square below $2$ and the right endpoint has square above $2$. Hence $2$ belongs to every $S_k$, and $S$ meets the constant stream $[2,2],[2,2],\dots$ at every level. For example, $S_0=[49/25,\,9/4]$ and $S_1=[49/25,\,289/144]$ both contain $2$.
 :::
 
 Chapter 12 laid down $\delta^2=2$ as a rule; here a chain of intervals computes the $2$. The index shift also previews the general case. Adding intervals adds their errors, and multiplying intervals scales the errors by the size of the endpoints, so every operation must first unfold its inputs a few levels deeper before it can deliver a valid output. Taking a reciprocal requires, in addition, evidence that some interval of the denominator stream excludes zero.
