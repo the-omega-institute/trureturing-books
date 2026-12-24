@@ -793,7 +793,7 @@ Both finite computations depend on programs that implement interval arithmetic c
 
 ## I.16 The Maximum Sum of the Two Dual Ledgers over Real Amplitudes {#sec-appendix-i-16}
 
-This section treats the maximum over real amplitudes of the sum of the two ledgers in [§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-19-3) of Chapter 38. Let $d = 2^n$, index the coordinates by $\mathbb{F}_2^n$, and let $H$ be the normalized Walsh matrix with entries $2^{-n/2}(-1)^{i\cdot j}$. For $x \in \mathbb{R}^d$ put $s = \sum_i x_i^2$ and $F = \sum_i x_i^4 + \sum_j (Hx)_j^4$. At $\eta = 1$ the readings of a real unit vector add up to $S_1 + S_2 = 2 - F$. Call four distinct points of $\mathbb{F}_2^n$ with $i + j + k + l = 0$ a plane, and let $E$ be the sum over all planes of the product of the four coordinates. Expanding $\sum_j (Hx)_j^4$ gives $dF = 3s^2 + (d - 2)\sum_i x_i^4 + 24E$.
+This section treats the maximum over real amplitudes of the sum of the two ledgers in [§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-19-3) of Chapter 38. Let $d = 2^n$, index the coordinates by $\mathbb{F}_2^n$, and let $H$ be the normalized Walsh matrix with entries $2^{-n/2}(-1)^{i\cdot j}$. For $x \in \mathbb{R}^d$ put $s = \sum_i x_i^2$ and $F = \sum_i x_i^4 + \sum_j (Hx)_j^4$. For a real unit vector $x$ at $\eta = 1$ the two readings are $S_1 = 1 - \sum_i x_i^4$ and $S_2 = 1 - \sum_j (Hx)_j^4$, so $S_1 + S_2 = 2 - F$. Call four distinct points of $\mathbb{F}_2^n$ with $i + j + k + l = 0$ a plane, and let $E$ be the sum over all planes of the product of the four coordinates. Expanding $\sum_j (Hx)_j^4$ gives $dF = 3s^2 + (d - 2)\sum_i x_i^4 + 24E$.
 
 **The maximum for three bits (`manual derivation`).** Take $n = 3$. Every point $i$ lies on seven planes. Let $L_i$ be the sum over these planes of the product of the other three coordinates, and for $a \ne 0$ let $M_{i,a}$ be the contribution of the three planes that also contain $i + a$. Put
 
@@ -801,13 +801,13 @@ $$
 T_i = \alpha x_i^3 + \beta x_i \sum_{a \ne 0} x_{i+a}^2 + L_i, \qquad U_{i,a} = x_i x_{i+a}^2 + (\sqrt{2} - 1) M_{i,a}, \qquad \alpha = \frac{9 + 4\sqrt{2}}{14}, \quad \beta = \frac{4\sqrt{2} - 5}{14}.
 $$
 
-and $\bar U_i = \frac{1}{7}\sum_{a \ne 0} U_{i,a}$. Then the following polynomial identity holds:
+Also put $\bar U_i = \frac{1}{7}\sum_{a \ne 0} U_{i,a}$. Then the following polynomial identity holds:
 
 $$
 s\left(8F - \frac{36 - 12\sqrt{2}}{7}\, s^2\right) = \frac{108 - 48\sqrt{2}}{7} \sum_i T_i^2 + (8\sqrt{2} - 4) \sum_i \sum_{a \ne 0} (U_{i,a} - \bar U_i)^2 .
 $$
 
-Checking it means comparing five coefficients. Both sides are unchanged when the indices undergo an invertible affine map and when $x_i$ is replaced by $(-1)^{u\cdot i}x_i$, so only monomials whose indices sum to zero occur. Affine maps carry any three distinct points to any other three, any plane with a marked point to any other, and any plane with a point outside it to any other. Hence there are only the five types of monomial in the table, where $\{i,j,k,l\}$ is a plane, $m$ lies outside it, and different letters denote different points.
+Checking it means comparing five coefficients. Both sides are unchanged when the indices undergo an invertible affine map and when $x_i$ is replaced by $(-1)^{u\cdot i}x_i$, so only monomials whose indices sum to zero occur. The eight points of $\mathbb{F}_2^3$ sum to zero and two distinct points do not, so six distinct points do not either. Affine maps carry any three distinct points to any other three, any plane with a marked point to any other, and any plane with a point outside it to any other. Hence there are only the five types of monomial in the table, where $\{i,j,k,l\}$ is a plane, $m$ lies outside it, and different letters denote different points.
 
 | Monomial | Left side | $\sum_i T_i^2$ | $\sum_i\sum_{a \ne 0}(U_{i,a} - \bar U_i)^2$ |
 | --- | --- | --- | --- |
