@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6b52abd02e7f06d9f12011c44d5fbb03607709b6",
-  "pinned_at": "2026-12-24T13:13:22Z",
+  "commit": "90d7174f1cb4b0967f4d200aa50d6265a2ff6e5d",
+  "pinned_at": "2026-12-24T13:57:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12299,6 +12299,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ClassCountFillRate.compressed_fill_rate": {
+      "module": "D5/S3/Combinatorics/Polycubes/ClassCountFillRate",
+      "name": "D5.S3.Combinatorics.Polycubes.ClassCountFillRate.compressed_fill_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:75196b5a538405bb71243e92c48c9fd3311753012fda72ba127ad238c8cc936f",
+      "line": 414,
+      "signature": "theorem compressed_fill_rate (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (ha : (feasibleVectors L R D).Nonempty) : ∃ (n : ℕ) (m g : Fin n → ℕ) (b : (Σ j : Fin n, Fin (m j)) ≃ Fin k), StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j i, marginGap L R (e (b ⟨j, i⟩)) = g j) ∧ let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/CommonSuffixFill.common_suffix_fill": {
       "module": "D5/S3/Combinatorics/Polycubes/CommonSuffixFill",
       "name": "D5.S3.Combinatorics.Polycubes.CommonSuffixFill.common_suffix_fill",
@@ -12602,7 +12615,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/OrderedFillProbe",
       "name": "D5.S3.Combinatorics.Polycubes.OrderedFillProbe.ordered_fill_probe",
       "kind": "theorem",
-      "statement_id": "sha256:2a9593de6e903391a60260ee3d4e720de0c0ce571adab0f707fb40511ed5cc31",
+      "statement_id": "sha256:911c3e2ccfce13100c69d6b8a69238a2d0fc4d566e7900a2bf0c6090b7b71b24",
       "line": 381,
       "signature": "theorem ordered_fill_probe (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D r : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ t : Axis left right → Fin (r+1), (∀ i, 0 ≤ alignedCoordinate t i) ∧ Monotone (alignedCoordinate t ∘ e) ∧ probeMin (signFamily left right D) hA t = gridLevel (signFamily left right D) hA r ∧ ∀ n, AttainableBy left right (r+1) D n ↔ (2 : ℤ)*(r+1)*D + probeMin (signFamily left right D) hA t ≤ 2*n+(bilateralAxes left right).card*(r : ℤ)",
       "axioms": [
