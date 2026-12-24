@@ -114,7 +114,7 @@ n_0(w) &\;=\; 30 \;-\; \operatorname{popcnt64}\!\Bigl(\bigl((p \mathbin{\vert} (
 \end{aligned} \tag{38.20.3}
 $$
 
-3. **模式 C（`PrimeSWAR64`：`4` 比特头 $+$ `6 × 10` 比特六素数 SWAR 整除通道 $= 64$ 比特）**：将 `[63:60]` 保留为共享 `4` 比特拓扑头，将低六十位 `[59:0]` 均分为 **$6$ 条 `10` 比特寄存器内并行（SWAR）通道**，一一映射 $L_{\max} = 3$ 连续六素数基 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（素数阶乘 $M_6 = 30{,}030$，锚定于 [`pnat_free_comm_monoid_on_primes`](lean:D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes) 与 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)）。第 $m \in \{0,\dots,5\}$ 条通道 `[10m+9 : 10m]` 以低九位 `[10m+8 : 10m]`（总值掩码 `PRIME_VALUE_MASK = 0x07FDFF7FDFF7FDFF`）存储无符号素指数 $e_m \in [0, 511]$，最高位 `10m+9`（比特位 `9, 19, 29, 39, 49, 59`，总守卫掩码 `PRIME_GUARD_MASK = 0x0802008020080200`）设为**`1` 比特借位隔离守卫位**。仅凭单枚 `u64` 字，它便能零误差精确编码高达 $30{,}030^{511} = (2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13)^{511} > 10^{2288}$（近 **$2{,}300$ 位十进制大整数**！）的平滑算术状态。更精妙的是，测试有理分式 $Q = A/B$ 的分母整除条件 $B \mid N \iff \forall m,\, e_m \ge d_m$ 可直接用指数比较判断（对照 [`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff) 与 [`fractran_positive`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_positive)）：先置位守卫掩码令每条通道抬升为 $512 + e_m \in [512, 1023]$，再减去 $d_m \in [0, 511]$ 得差值 $512 + e_m - d_m \in [1, 1023] > 0$——**借位永远不会穿透相邻素数通道**，且六个守卫位保持全 `1` 当且仅当六颗素数同步整除：
+3. **模式 C（`PrimeSWAR64`：`4` 比特头 $+$ `6 × 10` 比特六素数 SWAR 整除通道 $= 64$ 比特）**：将 `[63:60]` 保留为共享 `4` 比特拓扑头，将低六十位 `[59:0]` 均分为 **$6$ 条 `10` 比特寄存器内并行（SWAR）通道**，一一映射 $L_{\max} = 3$ 连续六素数基 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（素数阶乘 $M_6 = 30{,}030$，锚定于 [`pnat_free_comm_monoid_on_primes`](lean:D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes) 与 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)）。第 $m \in \{0,\dots,5\}$ 条通道 `[10m+9 : 10m]` 以低九位 `[10m+8 : 10m]`（总值掩码 `PRIME_VALUE_MASK = 0x07FDFF7FDFF7FDFF`）存储无符号素指数 $e_m \in [0, 511]$，最高位 `10m+9`（比特位 `9, 19, 29, 39, 49, 59`，总守卫掩码 `PRIME_GUARD_MASK = 0x0802008020080200`）设为**`1` 比特借位隔离守卫位**。仅凭单枚 `u64` 字，它便能零误差精确编码 $512^6 = 2^{54}$ 个平滑整数 $2^{e_0}3^{e_1}5^{e_2}7^{e_3}11^{e_4}13^{e_5}$（$0 \le e_m \le 511$），其中最大者为 $30{,}030^{511} = (2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13)^{511} > 10^{2288}$（近 **$2{,}300$ 位十进制大整数**！）。更精妙的是，测试有理分式 $Q = A/B$ 的分母整除条件 $B \mid N \iff \forall m,\, e_m \ge d_m$ 可直接用指数比较判断（对照 [`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff) 与 [`fractran_positive`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_positive)）：先置位守卫掩码令每条通道抬升为 $512 + e_m \in [512, 1023]$，再减去 $d_m \in [0, 511]$ 得差值 $512 + e_m - d_m \in [1, 1023] > 0$——**借位永远不会穿透相邻素数通道**，且六个守卫位保持全 `1` 当且仅当六颗素数同步整除：
 
 $$
 \begin{aligned}
@@ -126,7 +126,7 @@ $$
 
 （在单通道无上溢守卫 $e_m - d_m + a_m \le 511$ 下，加法和与 `0x0802008020080200` 按位与恒为零，同样可一拍复核）。
 
-4. **模式 D（`Spinor64`：`4 × i16 = 64` 比特免溢出齐次整旋量字）**：将四元齐次射影旋量 $[w : x : y : z] \in \mathbb{Z}^4 \setminus \{\mathbf{0}\}$（锚定于 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) 与 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）打包为四条有符号补码 `i16` 通道（`[63:48] w`、`[47:32] x`、`[31:16] y`、`[15:0] z`，取值 $[-32768, 32767]$）。由于任意两枚 `i16` 分量乘积的绝对值至多为 $(-32768)^2 = 2^{30} = 1{,}073{,}741{,}824$，内积 $\langle a, p\rangle$、模方 $\lVert a\rVert^2$ 以及 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 的任意四项双线性整分量都在有符号 `64` 位整数累加器（标量 `i64` 乘加或 `i16 → i64` 扩宽向量指令如 ARM SVE `SDOT Zda.D, Zn.H, Zm.H`）内保有 **`30` 个未用幅值比特（位 `[62:33]`，距上限 $2^{63}-1$ 留有近 $2^{31}$ 倍安全裕量）**，百分之百杜绝中间态整数溢出：
+4. **模式 D（`Spinor64`：`4 × i16 = 64` 比特免溢出齐次整旋量字）**：将四元齐次射影旋量 $[w : x : y : z] \in \mathbb{Z}^4 \setminus \{\mathbf{0}\}$（锚定于 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) 与 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）打包为四条有符号补码 `i16` 通道（`[63:48] w`、`[47:32] x`、`[31:16] y`、`[15:0] z`，取值 $[-32768, 32767]$）。由于任意两枚 `i16` 分量乘积的绝对值至多为 $(-32768)^2 = 2^{30} = 1{,}073{,}741{,}824$，内积 $\langle a, p\rangle$、模方 $\lVert a\rVert^2$ 以及 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 的任意四项双线性整分量都在有符号 `64` 位整数累加器（标量 `i64` 乘加或 `i16 → i64` 扩宽向量指令如 ARM SVE `SDOT Zda.D, Zn.H, Zm.H`）内保有 **`30` 个未用幅值比特（位 `[62:33]`，距上限 $2^{63}-1$ 留有近 $2^{31}$ 倍安全裕量）**，百分之百杜绝这些分量的整数溢出：
 
 $$
 \begin{aligned}
@@ -136,6 +136,8 @@ $$
 \end{aligned} \tag{38.20.5}
 $$
 
+保真读数 $\kappa = \langle a, p\rangle^2 / (\lVert a\rVert^2\lVert p\rVert^2)$ 的分子与分母则另需位宽：当 $a = p$ 且四个分量全为 $-32768$ 时两者都等于 $2^{64}$，须用 `128` 位乘积；分量限于 $[-32767, 32767]$ 时两者至多为 $(4\cdot 32767^2)^2 < 2^{64}$，无符号 `u64` 即可容纳（`手工推导`）。
+
 四种模式都使用 64 位整数。克莱因地址和素数账本各有自己的载荷位域，共用 `[63:60]` 的旋量叶奇偶与卦限头。实测延迟取决于处理器和生成的指令。
 
 我们将单枚 `u64` 寄存器的四种零冗余位域切分、核心十六进制掩码、字运算和编码不变量汇总于下表：
@@ -144,7 +146,7 @@ $$
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **模式 A：`OmegaMask64`** | `[63:56]` 第 $7$ 行（位 `63` 为 $\rho_{77}$） | `[55:0]` 第 $6\dots 0$ 行（共 $8\times 8$ 位） | 对角 `0x8040201008040201`；相干 `0x7FBFDFEFF7FBFDFE` | 掩码、置位计数和三次交换 | `64 = 56 + 8` 世界算符位板、幂等捏合与对合转置 |
 | **模式 B：`KleinAddr64`** | `[63]` 旋量奇偶；`[62:60]` 卦限号 | `[59:0]` $10 \times 6$ 位穿喉世代 $g_0\dots g_9$ | 头 `0xF000000000000000`；偶位 `0x0555555555555555` | 翻转头位、载荷移位和带掩码的置位计数 | $8\times 64^{10} = 2^{63}$ 凸面片、$720^\circ$ 闭环与四分深度 $4^{n_0}$ |
-| **模式 C：`PrimeSWAR64`** | `[63:60]` 共享拓扑头 | `[59:0]` $6 \times (1\text{ 守卫} + 9\text{ 指数})$ | 守卫 `0x0802008020080200`；数值 `0x07FDFF7FDFF7FDFF` | 守卫减法、比较和条件加法 | $\mathcal{P}_3 = \{2\dots 13\}$ 零串扰并行整除，态域达 $30{,}030^{511} > 10^{2288}$ |
+| **模式 C：`PrimeSWAR64`** | `[63:60]` 共享拓扑头 | `[59:0]` $6 \times (1\text{ 守卫} + 9\text{ 指数})$ | 守卫 `0x0802008020080200`；数值 `0x07FDFF7FDFF7FDFF` | 守卫减法、比较和条件加法 | $\mathcal{P}_3 = \{2\dots 13\}$ 零串扰并行整除，$2^{54}$ 个平滑整数，最大者 $30{,}030^{511} > 10^{2288}$ |
 | **模式 D：`Spinor64`** | `[63:48] w`、`[47:32] x`（`2×i16`） | `[31:16] y`、`[15:0] z`（`2×i16`） | 单通道 `0xFFFF`（有符号补码扩展至 `i64`） | 每个输出分量使用四个有符号通道乘积 | 齐次旋量 $[w:x:y:z]$ 免除零联络 $\overline{a}\cdot p$，部分和 $\le 2^{32} \ll 2^{63}-1$ |
 
 ---
@@ -235,7 +237,7 @@ $$
 
 2. **第二层——浮点标准与寄存器内并行位算法经典文献（`文献结果`，未在本书形式化）**：二进制双精度浮点编码与舍入规则源于 `IEEE Std 754-1985` 与 `IEEE Std 754-2019`；利用守卫位阻断通道间借位传播的寄存器内并行计算（SIMD Within A Register，`SWAR`）源于 R. J. Fisher & H. G. Dietz（*Languages and Compilers for Parallel Computing*, LNCS **1656**, 290–305, 1998）；无分支种群计数 `POPCNT`、位板掩码技巧与三步 $\Delta$-交换 $8 \times 8$ 位矩阵转置源于 D. E. Knuth（*The Art of Computer Programming*, Vol. 4A: *Combinatorial Algorithms, Part 1*, §7.1.3, Addison-Wesley, 2011）与 H. S. Warren Jr.（*Hacker's Delight*, 2nd ed., §5-1 & §7-3, Addison-Wesley, 2012）；有理数自动机 FRACTRAN 源于 J. H. Conway（1987），锥形精度替代浮点格式 `Posit` 源于 J. L. Gustafson & I. T. Yonemoto（*Supercomput. Front. Innov.* **4**(2), 71–86, 2017）；
 
-3. **第三层——逐比特整数与十六进制算术复核（`手工推导` / `NUM`）**：$2(2^{52}-1) = 2^{53}-2$ 无效 `NaN` 计数与 $2^{64}$ 全态划分、$30{,}030^{511} > 10^{2288}$ 态域下界及 [@ex-ch38-u64-bitboard-klein-primeswar-spinor-audit] 全部十六进制输入输出字均为零截断精确整数计算；
+3. **第三层——逐比特整数与十六进制算术复核（`手工推导` / `NUM`）**：$2(2^{52}-1) = 2^{53}-2$ 无效 `NaN` 计数与 $2^{64}$ 全态划分、最大平滑整数的下界 $30{,}030^{511} > 10^{2288}$及 [@ex-ch38-u64-bitboard-klein-primeswar-spinor-audit] 全部十六进制输入输出字均为零截断精确整数计算；
 
 4. **第四层——硬件同构模型与显式开放前沿（`MODEL` / `OPEN`）**：`Octarcon-64` 四模式原生 `u64` 寄存器架构 $\mathfrak{H}_{64}$（[@def-ch38-octarcon64-four-mode-u64-isa]）属本书 **`MODEL`** 体系结构综合；而从离散有理原胞严格导出大尺度连续四维爱因斯坦场方程（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界蒸发幺正性（[@prob-appendix-d-time-horizon]）及大规模序列工作负载在通用 CPU／加速器上的端到端吞吐实证基准（[@prob-ch39-tft-scale-and-seams]）仍保持红色 **`OPEN`**。
 :::
