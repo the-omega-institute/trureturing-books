@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ec9af3c36984fd8bdcb7772c8481cb7a976206c9",
-  "pinned_at": "2026-12-24T02:46:03Z",
+  "pinned_at": "2026-12-24T03:24:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11720,6 +11720,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset.explicit_family_profile": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryMarginOnset.explicit_family_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:be4fc166c47c3b5727f8e6c5893617f935e5b84f196189cda0988761e1233508",
+      "line": 245,
+      "signature": "theorem explicit_family_profile {m : ℕ} (hm : 0 < m) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ConvexFillRate.complementary_iff_origin": {
       "module": "D5/S3/Combinatorics/Polycubes/ConvexFillRate",
       "name": "D5.S3.Combinatorics.Polycubes.ConvexFillRate.complementary_iff_origin",
@@ -13625,6 +13638,19 @@
       "statement_id": "sha256:864bfa52de34e31a1cc1343d7bbb64749b522171957b97b933d5ed1820fc2acb",
       "line": 115,
       "signature": "theorem signed_prime_ledger_equiv_positive_rationals : Function.Bijective primeExponentEquivPositiveRational",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Factorization/PowerTwoDifferenceSquare.isSquare_two_pow_pow_sub_iff": {
+      "module": "D5/S3/Factorization/PowerTwoDifferenceSquare",
+      "name": "D5.S3.Factorization.PowerTwoDifferenceSquare.isSquare_two_pow_pow_sub_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d0061a250510791f9765ede84fda8ada41269be6ac2428b23083f8ca57e85d5e",
+      "line": 376,
+      "signature": "theorem isSquare_two_pow_pow_sub_iff (d L : ℕ) (hd : 1 ≤ d) : IsSquare ((2 ^ d : ℤ) ^ L - (2 ^ d - 1) ^ L) ↔ L ≤ 1 ∨ (d = 3 ∧ L = 3)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -41569,6 +41595,19 @@
       "statement_id": "sha256:01a0e7e8ac0de71132a6312437fa94eb65a1a80f8863ddcaa594cad61bb80991",
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
+    },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion.purity_modular_response_criterion": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseCriterion",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseCriterion.purity_modular_response_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:30bca335d8dce0d60a824edf250cb7d083ea3a2bf1d8b891df7030e95e04068b",
+      "line": 133,
+      "signature": "theorem purity_modular_response_criterion (m K : ι → ℝ) (hm : m ≠ 0) (hK : ∀ i, m i ≠ 0 → K i = -Real.log (population m i)) : ((∃ c : ℝ, ∀ v : ι → ℝ, modularResponse m K v = c * purityResponse m v) ↔ (occupiedValues m).encard ≤ 2) ∧ ((∀ v : ι → ℝ, purityResponse m v = 0 → modularResponse m K v = 0) ↔ (occupiedValues m).encard ≤ 2) ∧ (∀ x y : ℝ, x ≠ y → occupiedValues m = {x, y} → 0 < (Real.log x - Real.log y) / (2 * (x - y)) ∧ ∀ c : ℝ, (∀ v : ι → ℝ, modularResponse m K v = c * purityResponse m v) ↔ c = (Real.log x - Real.log y) / (2 * (x - y))) ∧ ((∀ v : ι → ℝ, purityResponse m v = 0) ↔ (occup",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
       "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
