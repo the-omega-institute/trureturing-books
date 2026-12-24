@@ -436,6 +436,54 @@ $$
 
 [^cooperative-fill-minimal-winning]: Josep Freixas、Xavier Molinero、Martin Olsen 与 Maria Serna，《The Complexity of Testing Properties of Simple Games》，§2 的包含极小获胜联盟表示。[arXiv:0803.0404](https://arxiv.org/abs/0803.0404)
 
+当极小可行集增多时，怎样减少需要同时选择的探点坐标？若两根轴在各个极小集中的归属完全相同，它们对每个极小集的得分都只通过坐标和起作用。这个分组也适用于更一般的覆盖族。
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-compression lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores" title="按可行集归属精确压缩探点"}
+在可达且 $D\ge k$ 的无墙矩形整块源模型中，任意编号双侧轴。取可行正轴集的有限子族 $\mathcal M$，使每个可行正轴集都包含 $\mathcal M$ 中至少一个集合。把归属相同的轴分为一组，用包含这组轴的集合所成的子族 $W\subseteq\mathcal M$ 标记该组，只保留实际出现的组。记组大小为 $n_W$，半径 $r$ 为任意自然数，$\varepsilon=r\bmod 2$。
+
+对任意整数 $v$，全网格最优得分 $P(r)\ge v$ 当且仅当存在一组共用的整数 $s_W$，满足
+
+$$
+n_W\varepsilon\le s_W\le n_Wr,\qquad s_W\equiv n_W\varepsilon\pmod 2,
+$$
+
+且对每个 $S\in\mathcal M$ 都有
+
+$$
+\sum_{W\,\ni\, S}s_W-\sum_{W\,\not\ni\, S}s_W\ge v.
+$$
+:::
+
+::: {.proof}
+有序最优探点的对齐坐标非负，故扩大正轴集只会提高或保持得分。对每组求和即可得到上述条件。反过来，先给组内每根轴分配 $\varepsilon$，再把 $(s_W-n_W\varepsilon)/2$ 个增量分配给这些轴，每根轴最多接受 $\lfloor r/2\rfloor$ 个。每个增量把坐标提高二。各组独立分配，再按轴的方向还原为原网格索引。
+
+完整证明由 Lean 内核检查。
+:::
+
+对所有行都取正号的组可直接取上端点，对所有行都取负号的组可取下端点。记其余实际出现的组数为 $\beta$，$m=|\mathcal M|$。保留这些端点，让其余组和在相同区间内取实数，最大化所有行的最低得分。
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-rounding lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.rectangle_signed_group_rounding" title="实数松弛的有限半径损失"}
+在上述条件下，实数最优值 $U(r)$ 可以达到，且
+
+$$
+0\le U(r)-P(r)\le
+\begin{cases}
+\min(\beta,1),&m=3,\\
+\min(\beta,m-1),&m\ne3.
+\end{cases}
+$$
+:::
+
+::: {.proof}
+把最低得分也作为一个变量，在最优点中选取极点。若严格位于区间内部的坐标数加一超过行数，就有非零扰动同时保持所有行与最低得分之差。沿两个相反方向作足够小的扰动，与极点性矛盾。最近取整使每个内部坐标的误差至多为一。三行时至多有两个内部坐标。若两个最近取整误差的绝对值之和超过一，两个坐标各有两个合法邻点。四种符号组合至少缺少一种，选取使缺失组合承受最大损失的角点，其余三行的损失都至多为一。
+
+完整证明由 Lean 内核检查。
+:::
+
+取左边距全为一、右边距 $(2,2,3,3)$、$D=8$、$r=3$。轴从零编号，需求为四，三个极小集为 $\{0,1,2\}$、$\{0,1,3\}$ 和 $\{2,3\}$。令 $s$ 为前两轴的坐标和，$y,z$ 为末两轴的坐标。三行得分是 $s+y-z$、$s+z-y$ 和 $y+z-s$。前两行的较小值至多为 $s$，第三行至多为 $6-s$。实数最优值为三，由 $(3,3,3)$ 达到。整数网格上 $s$ 为偶数，故最优值至多为二，而 $(2,3,3)$ 取等。三行的一分损失界因此可以达到。
+
+在固定矩形中，同一个全网格最优得分也决定满铺时间的边长修正。
+
 对任意固定的无墙粗粒矩形、目标块及可达的最近距离 $D\ge k$，整块源模型的有界边长修正都有最终周期。沿用凸包速率 $\rho=D-k/2+\delta/2$ 和最优首次满铺时刻 $F_b$。
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="边长修正的最终周期性"}

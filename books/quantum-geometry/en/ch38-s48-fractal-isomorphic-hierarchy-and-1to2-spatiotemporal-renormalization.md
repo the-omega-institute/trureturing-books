@@ -436,6 +436,54 @@ The two minimal sets give aligned sign vectors whose midpoint is one on the last
 
 [^cooperative-fill-minimal-winning]: Josep Freixas, Xavier Molinero, Martin Olsen and Maria Serna, “The Complexity of Testing Properties of Simple Games,” §2, inclusion-minimal winning coalitions. [arXiv:0803.0404](https://arxiv.org/abs/0803.0404)
 
+With more minimal feasible sets, which probe coordinates still need separate choices? If two axes belong to exactly the same minimal sets, every minimal-set score depends on them through their sum. The same grouping works for a more general covering family.
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-compression lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores" title="Exact compression by membership in feasible sets"}
+Take a reachable wall-free rectangular whole-block model with $D\ge k$ and any numbering of its bilateral axes. Let $\mathcal M$ be a finite subfamily of feasible positive sets such that each feasible positive set contains a member of $\mathcal M$. Group axes with the same memberships. Label a group by the subfamily $W\subseteq\mathcal M$ of sets containing its axes, and keep the occupied groups. Write $n_W$ for the group size and $\varepsilon=r\bmod 2$ for any natural radius $r$.
+
+For any integer $v$, the full-grid optimum $P(r)$ is at least $v$ if and only if one set of integer sums $s_W$ satisfies
+
+$$
+n_W\varepsilon\le s_W\le n_Wr,\qquad s_W\equiv n_W\varepsilon\pmod 2,
+$$
+
+and satisfies the following inequality for every $S\in\mathcal M$.
+
+$$
+\sum_{W\,\ni\, S}s_W-\sum_{W\,\not\ni\, S}s_W\ge v.
+$$
+:::
+
+::: {.proof}
+An ordered maximizing probe has nonnegative aligned coordinates. Enlarging a positive set can only increase its score. Sum within each group to obtain the aggregate inequalities. To lift the sums back, put $\varepsilon$ on each axis and distribute $(s_W-n_W\varepsilon)/2$ increments, with room for $\lfloor r/2\rfloor$ increments per axis. Each increment raises a coordinate by two. The groups are independent, and reflecting the coordinates as needed gives actual original-grid indices.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Set each group positive in all rows at its upper endpoint and each group negative in all rows at its lower endpoint. Let $\beta$ be the number of remaining occupied groups and $m=|\mathcal M|$. Keep those endpoints fixed, allow the remaining sums to vary over the same real intervals, and maximize the smallest row score.
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-rounding lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.rectangle_signed_group_rounding" title="Finite-radius loss of the real relaxation"}
+Under the stated hypotheses, the real optimum $U(r)$ is attained and
+
+$$
+0\le U(r)-P(r)\le
+\begin{cases}
+\min(\beta,1),&m=3,\\
+\min(\beta,m-1),&m\ne3.
+\end{cases}
+$$
+:::
+
+::: {.proof}
+Use the lowest score as an additional variable and take an optimal vertex. If the number of strictly interior coordinates plus one exceeded the row count, a nonzero perturbation would keep all differences between the row scores and the lowest score fixed. Small steps in both directions would contradict extremality. Nearest parity rounding moves each interior coordinate by at most one. With three rows there are at most two interior coordinates. If their nearest errors add to more than one, both coordinates have two legal neighbors. The rows miss at least one of the four sign pairs. Choose the corner that assigns the largest loss to the missing pair. Each actual row then loses at most one.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Take left margins all one, right margins $(2,2,3,3)$, $D=8$, and $r=3$. The demand is four. With axes numbered from zero, the minimal sets are $\{0,1,2\}$, $\{0,1,3\}$ and $\{2,3\}$. Let $s$ be the sum of the first two coordinates and $y,z$ the last two. The three scores are $s+y-z$, $s+z-y$ and $y+z-s$. The smaller of the first two is at most $s$, and the third is at most $6-s$. The real vector $(3,3,3)$ attains the maximum of three. On the integer grid $s$ is even, so the optimum is at most two. The vector $(2,3,3)$ attains two, realizing the unit loss for three rows.
+
+For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
+
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
