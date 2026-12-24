@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ab3a291232aedff020c0a78640cf06d5e6589ea7",
-  "pinned_at": "2026-12-24T09:34:39Z",
+  "commit": "69e7cfab792acccf30155e8e621d4787df09fc0c",
+  "pinned_at": "2026-12-24T10:15:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12160,6 +12160,19 @@
       "statement_id": "sha256:44bdf7879b7df2dafb42398f6094103c2edf9e97f882ec583289eabf742f4da6",
       "line": 233,
       "signature": "theorem timing_criterion {w : ℕ} (hw : 0 < w) (left right : Fin d → ℕ) (D n : ℕ) (hD : (bilateralAxes left right).card ≤ D) : (∃ S : Set (Offset d), (∀ s ∈ S, coarseBox left right s) ∧ Closest S D ∧ FullAfter left right w S n) ↔ ∀ t : Point d w, ∃ σ, feasible left right D σ ∧ w*D ≤ n + ∑ i ∈ bilateralAxes left right, probeValue σ t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result": {
+      "module": "D5/S3/Combinatorics/Polycubes/OneSplitFillProbe",
+      "name": "D5.S3.Combinatorics.Polycubes.OneSplitFillProbe.result",
+      "kind": "theorem",
+      "statement_id": "sha256:c16e092f2b2099554e302189fc6b5ae0ca47f7984baf5b265b684675809e5778",
+      "line": 216,
+      "signature": "theorem result : Not claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
