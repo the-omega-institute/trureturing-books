@@ -54,6 +54,10 @@
 交互三维视图（`OMEGA//BARE-2CUBED`）：直观检视 $\mathbb{F}_2^3$ 上无进位的纯布尔叉积 $\mathbf{a} \times_{\mathbb{F}_2} \mathbf{b}$，呈现基元循环闭合、自湮灭（$\mathbf{b}\times\mathbf{b} = \mathbf{0}$）、非结合性与特征 $2$ 对称边界；打开完整实验室可任选向量并查看全量 `8/8` 与 `512/512` 核算读数。
 :::
 
+恢复正负手性所需的带符号抬升，并不由连线唯一决定（`手工推导`）。若把它读作 $\mathbb{Z}^3$ 上模 $2$ 约化为 $\times_{\mathbb{F}_2}$ 的李括号，则全部抬升恰为 $[\mathbf{u},\mathbf{v}] = N(\mathbf{u}\times\mathbf{v})$，其中 $N$ 是模 $2$ 同余于单位阵的整对称矩阵：$N$ 定号时实李代数是 $\mathfrak{su}(2)$，不定号时是 $\mathfrak{sl}(2,\mathbb{R})$；再要求括号张成整个 $\mathbb{Z}^3$ 且三轴轮换 $X\to Y\to Z\to X$ 保持括号，就只剩 $\pm$ 通常叉积，两者只差手性。若把它读作用 $\pm 1$ 给四元素群 $\{1,X,Y,Z\}$（$XY=Z$）的乘法配号并保持结合律，则共有 $8$ 类，其中三轴轮换不变的只有符号可全部消去的平凡抬升与四元数群 $Q_8$，能嵌入 $\mathrm{SU}(2)$ 的也只有 $Q_8$：绕每根轴的半转提升后平方为 $-1$，这就是 $360^\circ$ 的负号。对整个加法群 $\mathbb{F}_2^3$ 作同样的抬升则有 $2^6 = 64$ 类，没有一类能嵌入 $\mathrm{SU}(2)$，能嵌入 $\mathrm{U}(2)$ 的恰有 $28$ 类，都同构于泡利群 $\langle\sigma_x,\sigma_y,\sigma_z\rangle$。
+
+理由有二。$\det N$ 为奇数，此时雅可比恒等式等价于 $N$ 对称；而提升元的平方给出 $\mathbb{F}_2$ 上的二次型，$\mathrm{SU}(2)$ 的二阶元只有 $-I$，所以嵌入 $\mathrm{SU}(2)$ 要求每个非零元素提升后平方为 $-1$，这在 $\mathbb{F}_2^2$ 上恰给出 $Q_8$，在 $\mathbb{F}_2^3$ 上则与换位符号的双线性矛盾。
+
 ---
 
 ## 38.38.2 十四项通用冻结锚点与零算术指数分配律 (A × B)³ ≅ A³ × B³：免乘免除重演全部三级结构与 42 / 512 / 2730 去魅 {#sec-ch38-38-2}
@@ -168,7 +172,7 @@ $$
 ::: {.problem #prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics title="从无符号特征 2 裸连线 2³ 唯一抬升出带符号非阿贝尔规范群、连续洛伦兹度规与动力学作用量的桥梁问题（OPEN）"}
 本节确立的裸二元—三维正交纯连线模型 $\mathfrak{W}_{\mathbf{2},\,(\cdot)^3}$（`MODEL`）诚实标明两项未决前沿开放问题（`OPEN`，并参见 [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 与 [@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding]）：
 
-1. **从特征 $2$ 无符号交错连线 $\mathbb{F}_2^3$ 唯一导出带符号定向（$+1 \neq -1$）与连续非阿贝尔规范群（$\mathrm{SU}(2)/\mathrm{SU}(3)$）的正则抬升律**：纯连线同构 $(A\times B)^3 \cong A^3 \times B^3$ 属于纯组合集合结构，尚未在不引入外部整系数或实复数相位前提下唯一决定 $360^\circ$ 单圈旋量负号（$-1$）与 $720^\circ$ 双圈归元（$+1$，参见[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)）、非阿贝尔群结构常数与耦合强度；
+1. **从特征 $2$ 无符号交错连线 $\mathbb{F}_2^3$ 唯一导出带符号定向（$+1 \neq -1$）与连续非阿贝尔规范群（$\mathrm{SU}(2)/\mathrm{SU}(3)$）的正则抬升律**：纯连线同构 $(A\times B)^3 \cong A^3 \times B^3$ 属于纯组合集合结构，连线本身不唯一决定抬升；要选出通常叉积或 $Q_8$，三轴轮换对称之外还须另加条件（分类见 [§38.38.1](#sec-ch38-38-1)）。尚未决定的是：这类附加条件能否在不引入外部整系数或实复数相位前提下由裸连线自身导出；为何整体群是 $360^\circ$ 单圈得负号（$-1$）、$720^\circ$ 双圈归元（$+1$，参见[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)）的 $\mathrm{SU}(2)$，而不是有同一李代数的 $\mathrm{SO}(3)$；$\mathrm{SU}(3)$ 的八维结构常数从何种更大的连线得到（三轴连线的李括号抬升只有三维）；以及手性与耦合强度由什么确定；
 2. **由有限步裸二元三维布线涌现连续四维洛伦兹流形度规与局域因果动力学拉格朗日量的极限机制**：如何从纯粹的 `Two × Ortho3` 无算术布线图册无自由参数过渡到连续广义相对论爱因斯坦场方程与量子场论路径积分权重，严格保持开放。
 :::
 
