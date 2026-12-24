@@ -156,6 +156,27 @@ $$
 **五素数寄存器 `{2, 3, 5, 7, 11}` 与 $\Omega$-FRACTRAN 十六阶不动点停机实验卡（`five-prime-omega-fractran-fixed-point`）。** 左侧淡化十二核球面旁，五座青色素指数方块塔随底部四道分式门弧 `[11/49, 7/25, 5/9, 3/4]` 从 $N_1 = 2^{17} = 131{,}072$ 逐阶传递琥珀跃迁方块，直至停靠于 `M16 → M16`（`↺`）幂等回放态：青色方块定格在 $2^1, 3^0, 5^0, 7^0, 11^1$（$N_{16} = 22 = 2 \cdot 11$），四道门弧全部化作青色虚线阻断弧 `49 ∤ 22, 25 ∤ 22, 9 ∤ 22, 4 ∤ 22`，读数同屏核验 $\Delta\mathcal{I} = 0,\; \Delta b_1 = 0,\; \Delta\tau = 0$、环路秩 $b_1 = 11$ 与结构时间 $\tau = 155/12$（素指数同构与收缩/编码不动点由 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)、[`finite_contracting_updates_stabilize`](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) 与 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point) 锁定）。
 :::
 
+十六个里程碑是按 $\frac{11}{49}$ 优先、$\frac{3}{4}$ 垫底的次序走出来的。换一种优先级，还会停在 $22$ 吗？$16$ 与 $22$ 这两个数又从哪里来？
+
+::: {.remark #rem-ch39-coprime-denominator-programs title="分母两两互素的分数程序：换次序不换结局（手工推导）"}
+设程序由有限多个既约正分数 $a_i/d_i$ 组成，$d_i \ge 2$。状态 $N$ 是正整数；$d_i \mid N$ 时第 $i$ 条规则可用，触发后 $N$ 变为 $Na_i/d_i$。一条运行每步任选一条可用的规则，直到没有规则可用而停机；康威的优先级只是其中一种选法。
+
+1. **判据。** 触发一条规则永远不会使另一条可用的规则失效，当且仅当各 $d_i$ 两两互素。若 $\gcd(d_i, d_j) > 1$，则在 $N = \operatorname{lcm}(d_i, d_j)$ 处触发第 $i$ 条，第 $j$ 条就失效。
+2. **结局唯一。** 设各 $d_i$ 两两互素。从任一 $N$ 出发，或者每条运行都不停机，或者每条运行都停机，而且步数、终值与每条规则的触发次数都与选法无关。
+3. **进位链。** 设 $p_0, \dots, p_k$ 是互不相同的素数，$k \ge 1$，$b \ge 2$，规则为 $p_{i+1}/p_i^{\,b}$（$0 \le i < k$）。从 $p_0^{\,n}$（$n \in \mathbb{N}$）出发，每条运行都停机，其中 $p_{i+1}/p_i^{\,b}$ 触发 $\lfloor n/b^{i+1}\rfloor$ 次。终值中，$p_i$（$i < k$）的指数是 $n$ 的 $b$ 进制第 $i$ 位数字（个位为第 $0$ 位），$p_k$ 的指数是 $\lfloor n/b^k\rfloor$。总步数等于 $\frac{n - s_b(n)}{b-1}$，当且仅当 $n < b^{k+1}$，这里 $s_b(n)$ 是 $n$ 的 $b$ 进制数字和。
+4. **停机可判定。** 分母两两互素时，程序从给定的 $N$ 出发是否停机是可判定的。所以停机问题不可判定的分数程序，必有两个分母含公共素数。
+:::
+
+$\mathcal{P}_\Omega$ 的分母 $49, 25, 9, 4$ 两两互素，它就是 $b = 2$、素数依次为 $2, 3, 5, 7, 11$ 的进位链：上图的五座方块塔是二进制计数器的五位，每道门是一次进位，低位两块换高位一块。$17 = 10001_2$，于是 $\frac{3}{4}, \frac{5}{9}, \frac{7}{25}, \frac{11}{49}$ 各触发 $8, 4, 2, 1$ 次，共 $17 - 2 = 15$ 步，连起点有 $16$ 个状态。终态指数 $(1, 0, 0, 0, 1)$ 就是 $17$ 的二进制数字，从低位读起，乘出来是 $2 \cdot 11 = 22$。按印出的次序走的这十五步与终值 $22$，另有冻结定理 [`p_omega_halts_at_22`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.p_omega_halts_at_22)（`LEAN ✓`）。
+
+换次序的效果，从 $2^6 = 64$ 出发就看得见：印出的次序走 $64 \to 48 \to 36 \to 20 \to 15$，倒过来的次序走 $64 \to 48 \to 36 \to 27 \to 15$，中间不同，却都用 $4$ 步停在 $15$。从 $2^{17}$ 出发，四道门的 $24$ 种次序全都给出相同的 `M1`–`M3` 与 `M14`–`M16`，而 `M4`–`M13` 的每个数值都会随次序改变（`NUM`）。优先级选的是中间的路，不是步数，也不是终点。
+
+理由很短。分母互素时，$d_i$ 的素数只有第 $i$ 条规则自己消耗，别的规则只会添加。拿一条停机的运行作标尺，设另一条运行中第 $i$ 条最先超过标尺里的触发次数。它在那一刻可用，而标尺的终态里 $d_i$ 的素数不会更少，所以它在终态也该可用，矛盾。于是每条运行都会停机，两条停机的运行互为标尺，触发次数就相同。
+
+判定停机，只需跟着任意一条运行走。程序只涉及有限多个素数，运行若不停机，迟早有一个状态是前面某个状态的倍数（迪克森引理）。这时中间那一段触发可以永远重复下去，由第 2 款，没有一条运行会停机。
+
+分母有公共素数时，优先级可以决定结局：[§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 的康威乘法器分母里有 $33, 11, 3$，它的 $720$ 种排列中只有 $3$ 种从 $36$ 走到 $625$（`NUM`）。结局相同也不等于规则可交换（[@rem-ch38-commuting-guarded-rules]）：在 $12$ 处，先试 $\frac{3}{4}$ 再试 $\frac{5}{9}$ 得 $5$，先试 $\frac{5}{9}$ 再试 $\frac{3}{4}$ 得 $9$。第 2 款是沙堆与筹码游戏的阿贝尔性质在分数程序上的写法，见 D. Dhar（Self-organized critical state of sandpile automaton models, *Phys. Rev. Lett.* **64**, 1613–1616, 1990，[DOI](https://doi.org/10.1103/PhysRevLett.64.1613)）与 B. Bond、L. Levine（Abelian networks I. Foundations and examples, *SIAM J. Discrete Math.* **30**, 856–874, 2016，[DOI](https://doi.org/10.1137/15M1030984)）；第 4 款的判定办法见 Bond 与 Levine 的续篇（Abelian networks II. Halting on all inputs, *Selecta Math.* **22**, 319–340, 2016，§7，[DOI](https://doi.org/10.1007/s00029-015-0192-z)）。各里程碑挂上哪个节点、哪条边，仍是图谱模型的约定，不由这条定理得出。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/36b0ee0ace9521151cc0a94adfa4b5c45c415374/experiments/quantum-geometry/ch38-structure-theorems/coprime-denominator-fractran.md)
+
 ---
 
 ## 39.8.3 形式化定义、十六项冻结定理、文献边界与十六阶定量对账 {#sec-ch39-8-3}

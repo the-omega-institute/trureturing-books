@@ -97,7 +97,7 @@ $$
 
 **单轴纤维在双侧门下闭合（手工推导）。** 如果先把单轴同读数的状态归在一类，还能让每道[原生双侧门](#sec-ch38-18-3)直接作用在等价类上吗？这里要求每道门把同类状态送到同类状态。取 $\mathbb F=\mathbb R$ 或 $\mathbb Q$，在载体 $G_{\mathbb F}=\{q\in\mathbb H(\mathbb F):\|q\|^2=1\}$ 上比较。每个轴 $a\in\{i,j,k\}$ 的单位旋子圆为 $T_a=G_{\mathbb F}\cap\operatorname{span}_{\mathbb F}(1,a)$，这三个圆生成子群 $K$。原生门 $q\mapsto u q\bar u$ 中，$u=(1+i+j+k)/2$。它循环三根轴，因此把 $i$ 轴读数的纤维 $qT_i$ 依次送到另外两族纤维。传递性迫使等价类包含 $qK$。反过来，门 $q\mapsto Lq\bar R$ 将两状态的相对旋子 $\bar q r$ 变为 $R\bar q r\bar R$。每个原生右因子 $R$ 带符号地循环坐标轴，因而保持 $K$。陪集 $qK$ 正好给出最小的等价类。
 
-在实单位四元数中，每个旋子都能写成 $i,j,i$ 三个轴圆因子的乘积，因此所有状态落在同一类。在有理单位四元数中，若轴圆的本原整数坐标满足 $A^2+B^2=C^2$，则 $3\mid C$ 会迫使 $3\mid A,B$。轴圆因子及其乘积的坐标分母都与 $3$ 互素，而单位旋子 $(1+2i+2j)/3$ 的分母为 $3$，所以它与 $1$ 属于不同类。由于有理轴圆在实轴圆中稠密，每个有理陪集仍在弦距下稠密，任何在这些等价类上取常值的连续度量空间值读出都只能取同一个值。[轴循环与分母见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)
+在实单位四元数中，每个旋子都能写成 $i,j,i$ 三个轴圆因子的乘积，因此所有状态落在同一类。在有理单位四元数中，若轴圆的本原整数坐标满足 $A^2+B^2=C^2$，则 $3\mid C$ 会迫使 $3\mid A,B$。轴圆因子及其乘积的坐标分母都与 $3$ 互素，而单位旋子 $(1+2i+2j)/3$ 的分母为 $3$，所以它与 $1$ 属于不同类。哪些有理旋子与 $1$ 同类，[@rem-ch38-rational-circle-spinor-group] 给出完整判据。由于有理轴圆在实轴圆中稠密，每个有理陪集仍在弦距下稠密，任何在这些等价类上取常值的连续度量空间值读出都只能取同一个值。[轴循环与分母见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)
 
 保留两根不平行的轴时，同读数只折叠 $q$ 与 $-q$，而每道双侧门都保留这一整体符号关系。这样的等价类仍能记录后续的姿态，也能检验给定极角下的方向分辨率。
 
@@ -408,7 +408,7 @@ $$
 
    必要性推广上面模 $3$ 的计算：素数 $p\equiv3\pmod4$ 时，$-1$ 不是模 $p$ 的平方，所以整数 $a,b$ 互素时 $p$ 不整除 $a^2+b^2$。几个这样的因子相乘，再约成本原代表，范数只会除去一个平方数，不会出现新的素因子。充分性对 $N(q)$ 的最大素因子 $p\equiv1\pmod4$ 归纳：在赫维茨整数中从 $q$ 的左侧剥下一个范数为 $p$ 的因子，再用满足 $a^2+b^2<p$ 的 $a+bi$ 与 $a+bj$ 把它移到坐标轴上，余下的只涉及更小的素数。第 3 款用到 $u=(1+i+j+k)/2$ 的共轭，它循环三根轴，由 $U_i$ 逼出 $U_j$ 与 $U_k$。第 2 款的分母公式是已知结果，见 M. Baake（*Solution of the Coincidence Problem in Dimensions $d\le4$*, in R. V. Moody (ed.), *The Mathematics of Long-Range Aperiodic Order*, Kluwer, 1997, pp. 9–44, Proposition 3.2, [doi:10.1007/978-94-015-8784-6_2](https://doi.org/10.1007/978-94-015-8784-6_2), [arXiv:math/0605222](https://arxiv.org/abs/math/0605222)）；这类转动的早期研究见 H. Grimmer（*Coincidence rotations for cubic lattices*, *Scripta Metallurgica* **7**, 1295–1300, 1973, [doi:10.1016/0036-9748(73)90079-3](https://doi.org/10.1016/0036-9748%2873%2990079-3)）。
 
-   这一分类属于射影载体 $P$。换成下文带符号的范数一载体，同样的判据只是必要条件：$w=(1+2i+2j+4k)/5$ 的本原代表范数为 $25$，故 $[w]\in\widetilde P$，而 $w$ 不是范数一的轴旋子之积。每个陪集在实转动中都稠密，所以这些读数只区分精确的有理输入，没有几何抗噪间隔。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/coordinate-axis-rotations.md)
+   这一分类属于射影载体 $P$。换成下文带符号的范数一载体，同样的判据只是必要条件：$w=(1+2i+2j+4k)/5$ 的本原代表范数为 $25$，故 $[w]\in\widetilde P$，而 $w$ 不是范数一的轴旋子之积。那里的充要条件见 [@rem-ch38-rational-circle-spinor-group]。每个陪集在实转动中都稠密，所以这些读数只区分精确的有理输入，没有几何抗噪间隔。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/coordinate-axis-rotations.md)
 
    <a id="ch38-native-three-adic-quotient"></a>
 
@@ -437,7 +437,26 @@ $$
 
    因而 $K_n$ 正规，三类确实按 $[x,y,z]\mapsto x-y+z$ 拼接。它也是有限载体上包含约化坐标纤维、并由全部原生门保持的最细关系：上述循环门强制合并每个 $qK_n$，而正规性保证该关系可行。给 $uK_n$ 编号为 $1\in C_3$，则原生门诱导 $x\mapsto x+[L]-[R]$。每枚卦及其逆元对应相反的非零类，而取逆把八枚卦配成四对，故两个非零类各有四枚卦。因此 $64$ 个标签中恰有 $32$ 个保持类号、$16$ 个加一、$16$ 个减一。
 
-   分母限制本身并不充分。$w=(1+2i+2j+4k)/5$ 的范数为 $1$，但 $w\bmod3=(2,1,1,2)\notin A_3$，所以 $w\notin K$；同时 $\chi_3([w])=\chi_3([1])=0$。这明确区分三类读数与前述二元特征。所有模 $3^n$ 条件也只刻画有限像，未给出有理群 $K$ 的全局分类。其三类在 $G_{(3)}$ 上的核为 $\rho_1^{-1}(A_3)$，不得据此把核等同于 $K$。坐标圆参数 $c_e(t)$ 随有理 $t$ 遍历实圆的稠密子集。任意实单位旋子 $q=a+bj$（$a,b\in\mathbb C_i$）可写成 $e^{i\alpha}(\cos\beta+j\sin\beta)e^{i\gamma}$：选 $\cos\beta=|a|$、$\sin\beta=|b|$，再配相位 $\alpha+\gamma$、$\alpha-\gamma$；当一项为零时，其相位任取。故三个实坐标圆的乘积覆盖实单位旋子，$K$ 在实单位球面 S³ 上稠密。三个类各自包含一个 $K$ 的陪集，因而也都稠密。这项精确算术观测同样没有正的几何抗噪间隔。[这些类能否承载完整有序输运](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-unification/zh/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md?plain=1#L16)还取决于所选群中的正规性。
+   分母限制本身并不充分。$w=(1+2i+2j+4k)/5$ 的范数为 $1$，但 $w\bmod3=(2,1,1,2)\notin A_3$，所以 $w\notin K$；同时 $\chi_3([w])=\chi_3([1])=0$。这明确区分三类读数与前述二元特征。
+
+   **那么 $K$ 究竟由哪些有理旋子组成？** 模 $3^n$ 的条件只刻画有限像，全部加在一起也不够。$(6+3i+2j)/7$ 模 $3$ 等于 $-j$，过得了每一级模 $3^n$ 的判据，可是坐标圆的分母从不含因子 $7$，所以它不在 $K$ 中。决定 $K$ 的是分母的素因子，再加上模 $8$、模 $3$、模 $7$ 的三张余数表。
+
+::: {.remark #rem-ch38-rational-circle-spinor-group title="有理坐标圆生成哪些单位旋子（手工推导，其中一步为计算机辅助）"}
+**手工推导，其中一步是计算机辅助的有限精确计算。** 沿用上文的 $G$、$T_e$、$K$ 与 $A_3$。以 $G_\ast$ 记 $G$ 中坐标分母的素因子都模 $4$ 余 $1$ 的旋子。这些分母与 $2,3,7$ 互素，坐标因而可以模 $8$、模 $3$、模 $7$ 约化。令 $A_8$ 为模 $8$ 的 $64$ 个余数：一个坐标是 $\pm1$，其余三个是 $0$ 或 $4$。令 $A_7$ 为模 $7$ 的 $48$ 个余数：一个坐标是 $\pm1$、其余为 $0$，或两个坐标是 $\pm2$、其余为 $0$，或四个坐标都是 $\pm3$，正负号各自任取。它们与 $A_3$ 一样，在四元数乘法下成群。
+
+1. $q\in K$ 当且仅当 $q\in G_\ast$，并且 $q\bmod8\in A_8$、$q\bmod3\in A_3$、$q\bmod7\in A_7$。
+2. $G$ 中的 $q,q'$ 属于同一个类 $qK$，当且仅当 $\bar q q'$ 满足第 1 款的全部条件。$G_\ast$ 恰好分成 $84=4\cdot3\cdot7$ 类。$G_\ast$ 模 $8$、模 $3$、模 $7$ 出现的余数依次有 $256$、$24$、$336$ 个，除以 $A_8,A_3,A_7$ 的阶 $64,8,48$ 就是这三个因子。三个群的每种陪集组合都出现。
+:::
+
+   三张表谁也替不了谁。$(1+6i+6j+36k)/37$ 只违反模 $8$ 的条件，$(11+4i+4j+4k)/13$ 只违反模 $3$ 的，$(3+4i+12j)/13$ 只违反模 $7$ 的。手算最后一枚：$13\equiv-1\pmod7$，余数是 $(4,3,2,0)$，有三个非零坐标，不在 $A_7$ 中。乘积 $\frac{3+4i}5\cdot\frac{3+4j}5=\frac{9+12i+12j+16k}{25}$ 则三关都过，余数依次为 $(1,4,4,0)$、$(0,0,0,1)$、$(4,3,3,4)$。
+
+   三张表都成群，相乘也不会给分母带来新的素因子，所以必要性只需看一个圆。在本原的 $a^2+b^2=c^2$ 中，$c$ 的素因子都模 $4$ 余 $1$，$a,b$ 里的偶数被 $4$ 整除，模 $8$ 的表由此而来。模 $7$ 时 $1$ 可以写成平方和 $1+0$ 或 $4+4$，后一种多出余数 $\pm2\pm2e$。因为 $3^2\equiv2\pmod7$，它们是 $(\pm1\pm e)/\sqrt2$ 的像，只生成立方体旋转的 $48$ 枚带符号旋子的像，这就是 $A_7$。
+
+   充分性的证明从 $q$ 的分母中由大到小逐个剥去素因子 $p\ge17$。模 $p^2$ 时四元数成为二阶矩阵，$q$ 的分子给出平面 $(\mathbb Z/p^2)^2$ 中的一个方向。坐标圆上总有分母恰为 $p$ 的元素，例如 $p=17$ 时的 $(15+8i)/17$，它的分子也给出一个方向。坐标圆上分母只含更小素数的元素相乘，已能把任一方向转到任一方向。用其中合适的一个乘积左乘分母为 $p$ 的那个元素，就得到与 $q$ 同向的 $y\in K$。于是 $y^{-1}q$ 的分母少一个因子 $p$，新添的素因子都小于 $p$。转动方向的那一步用到 $PSL_2(\mathbb F_p)$ 的子群分类（L. E. Dickson, *Linear Groups with an Exposition of the Galois Field Theory*, Teubner, 1901, Chapter XII；现代陈述见 B. Huppert, *Endliche Gruppen I*, Springer, 1967, Hauptsatz II.8.27, [doi:10.1007/978-3-642-64981-3](https://doi.org/10.1007/978-3-642-64981-3)）。最后分母里只剩 $5$ 与 $13$，由 $672$ 个点上的完整有限计算（计算机辅助）和一个六因子的显式乘积收尾。
+
+   所以上文的三类只是 $84$ 中的因子 $3$。在 $G_\ast$ 里，每一类还要被模 $8$ 与模 $7$ 的读数分成 $28$ 类。卦旋子的坐标含分母 $2$，门会把一些旋子送出 $G_\ast$，但第 2 款的判据在整个 $G$ 上成立，施门前后都能用。这个答案只属于带符号的范数一载体。$T_e$ 的元素恰好是 $z^2/N(z)$，其中 $z=a+be\ne0$，$a,b\in\mathbb Q$，所以 $K$ 的射影像由轴转动的平方生成。[@rem-ch38-coordinate-axis-rotation-classes] 允许轴转动本身，判据便只看范数的素因子，没有余数条件。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/36b0ee0ace9521151cc0a94adfa4b5c45c415374/experiments/quantum-geometry/ch38-structure-theorems/axis-tori-congruence-subgroup.md)
+
+   几何上，各个类 $qK$ 却挨得任意近。坐标圆参数 $c_e(t)$ 随有理 $t$ 遍历实圆的稠密子集。任意实单位旋子 $q=a+bj$（$a,b\in\mathbb C_i$）可写成 $e^{i\alpha}(\cos\beta+j\sin\beta)e^{i\gamma}$：选 $\cos\beta=|a|$、$\sin\beta=|b|$，再配相位 $\alpha+\gamma$、$\alpha-\gamma$；当一项为零时，其相位任取。故三个实坐标圆的乘积覆盖实单位旋子，$K$ 在实单位球面 S³ 上稠密，每个 $qK$ 因而也稠密。这项精确算术观测同样没有正的几何抗噪间隔。最后看拼接。[一组类能否承载完整有序输运](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-unification/zh/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md?plain=1#L16)，取决于所选群中的正规性。上文的三类能够拼接，$84$ 类合起来却不能：模 $7$ 的 $336$ 个范数一余数除去 $\pm1$ 后构成 $168$ 阶单群，$A_7$ 在其中不正规，$K$ 在 $G_\ast$ 中也就不正规。
 
    若实验者保留门的标签，还可用一次定向读数恢复两类算术权重。`ARGUED` 先选定并标定绕探针轴 $i$ 的制备旋转 $C$，以有理射线 $[a:b:0:0]$ 表示。$j,k$ 平面中的这组正余弦遍历有理单位圆，具体为 $c=(a^2-b^2)/(a^2+b^2)$、$s=2ab/(a^2+b^2)$。任取 64 门中的一枚已知门并重复施加。令 $R_L,R_R$ 为左右卦旋子的三维共轭作用。每三拍回到原姿态，拍数模 $3$ 余 $1,2$ 的两个方向分别是 $v_1=R_L C R_R^{-1}i$、$v_2=R_L^2 C R_R i$。例如在有限拍窗 $1\le n\le N$ 内，以 von Mangoldt 权 $\Lambda(n)$ 对有向读数求和，再扣除窗内 $3$ 的各次正整数幂的已知贡献。余数为 $1,2$ 的总权重 $U,V$ 给出净读数 $Z=Uv_1+Vv_2$。下文的误差界作用于这个三分量净读数。
 
