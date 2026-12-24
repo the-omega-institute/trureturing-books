@@ -759,7 +759,7 @@ Cao、Nissim 与 Sheffield 对有限区域内的 $\mathrm{U}(N)$ 矩形圈证明
 
 ## 33.8.5 扩展形式化基准参考：四维格点规范、BPST 瞬子与引力—规范角代数 {#sec-ch39-09-5}
 
-为保持正文主线聚焦，下文集中汇录补充本节四维格点规范理论、连续欧氏杨—米尔斯非微扰瞬子以及四维余维 $2$ 边角界面（corner）引力—规范统一约化的三组扩展 Lean 4 核验定理（所有定理的完整证明均由 Lean 内核检查；全耦合禁闭、连续统质量间隙与四维量子引力动力学仍归入开放问题 [@prob-ch39-four-dimensional-area-law-and-mass-gap] 与 [@prob-ch34-gravity-dynamics-and-coupling]）。
+为保持正文主线聚焦，下文集中汇录补充本节四维格点规范理论、连续欧氏杨—米尔斯非微扰瞬子以及四维余维 $2$ 边角界面（corner）引力—规范统一约化的三组扩展 Lean 4 核验定理（所有定理的完整证明均由 Lean 内核检查；全耦合禁闭、连续统质量间隙与四维量子引力动力学仍归入开放问题 [@prob-ch39-four-dimensional-area-law-and-mass-gap] 与 [@prob-ch34-gravity-dynamics-and-coupling]）。[@thm-ch39-yang-mills-bps-instanton-4d] 中可测有限作用量场的拓扑荷密度受 $\|F\|^2$ 逐点控制，故可积（手工推导）。
 
 ::: {.theorem #thm-ch39-lattice-reflection-positivity-and-strong-coupling-area-law title="四维威尔逊格点规范不变性、OS 反射正性、正转移算符与体积一致强耦合面积律" lean="D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_plaquette_gauge_invariant, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_seam_plaquette_gauge_invariant, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_action_gauge_invariant, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_action_reflection_invariant, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_physical_transfer_nonneg, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_os_norm, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_os_seminorm, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_os_pairing, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_os_cauchy_schwarz, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_strong_coupling_finite_bound, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_strong_coupling_geometric_finite_bound, D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_strong_coupling_area_bound"}
 设 $G$ 为配备双边不变概率 Haar 测度 $\mu$ 的紧规范群，$D$ 为 $d$ 维酉表示数据，在四维有限超立方开放盒子（具时间反射缝平面）上取威尔逊小方格作用量与耦合 $\beta \ge 0$：
@@ -780,7 +780,7 @@ Cao、Nissim 与 Sheffield 对有限区域内的 $\mathrm{U}(N)$ 矩形圈证明
    $$
    \|F\|^2 \;=\; \frac{1}{2}\|F \mp \star_4 F\|^2 \pm \langle F, \star_4 F\rangle, \qquad \bigl\lvert\langle F, \star_4 F\rangle\bigr\rvert \;\le\; \|F\|^2,
    $$
-   等号成立当且仅当 $\star_4 F = \pm F$。在全空间 $\mathbb{R}^4$ 上，对任意可测有限作用量场 $F$，有 $\bigl\lvert\int_{\mathbb{R}^4}\langle F,\star_4 F\rangle\bigr\rvert \le \int_{\mathbb{R}^4}\|F\|^2$（拓扑荷密度受 $\|F\|^2$ 逐点控制，故可积，手工推导）；对连续有限作用量场，取等号 $\int_{\mathbb{R}^4}\|F\|^2 = \int_{\mathbb{R}^4}\langle F,\star_4 F\rangle$ 当且仅当处处自对偶 $\forall x,\;\star_4 F(x) = F(x)$。
+   等号成立当且仅当 $\star_4 F = \pm F$。在全空间 $\mathbb{R}^4$ 上，对任意可测有限作用量场 $F$，有 $\bigl\lvert\int_{\mathbb{R}^4}\langle F,\star_4 F\rangle\bigr\rvert \le \int_{\mathbb{R}^4}\|F\|^2$；对连续有限作用量场，取等号 $\int_{\mathbb{R}^4}\|F\|^2 = \int_{\mathbb{R}^4}\langle F,\star_4 F\rangle$ 当且仅当处处自对偶 $\forall x,\;\star_4 F(x) = F(x)$。
 3. **四维杨—米尔斯能动张量恒无迹与自对偶/反自对偶零能动性**：经反对称张量表示 $F^a_{\mu\nu}$ 定义的四维欧氏能动张量 $T_{\mu\nu}(F) = \sum_a\bigl(\sum_\alpha F^a_{\mu\alpha} F^a_{\nu\alpha} - \frac{1}{4}\delta_{\mu\nu}\sum_{\alpha,\beta}(F^a_{\alpha\beta})^2\bigr)$ 对一切场强恒无迹 $\sum_\mu T_{\mu\mu}(F) = 0$，且只要 $\star_4 F = \pm F$ 则所有分量恒为零：$T_{\mu\nu}(F) \equiv 0$。
 4. **精确 $\mathrm{SU}(2)$ BPST 单瞬子的尺度不变作用量 $8\pi^2$ 与单位拓扑荷 $1$**：取自对偶 't Hooft 符号与 BPST 曲率剖面 $F_{\mathrm{BPST},\rho}(x) = \frac{4\rho^2}{(\|x\|^2+\rho^2)^2}\eta$，则对任意尺度 $\rho > 0$，该场处处严格自对偶、能动张量恒为零、迹归一作用量密度为 $\frac{48\rho^4}{(\|x\|^2+\rho^2)^4}$ 且在 $\mathbb{R}^4$ 上可积，积分精确满足
    $$
