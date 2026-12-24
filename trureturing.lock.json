@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0bf6a07cc067bdfdd71eb426d8c5c92fc9d77737",
-  "pinned_at": "2026-12-24T14:47:31Z",
+  "commit": "11931c856fd6f4d8547664ca950b15968ecffbaf",
+  "pinned_at": "2026-12-24T15:28:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12329,7 +12329,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
       "kind": "theorem",
-      "statement_id": "sha256:535115d2c24f52cf837c7c8f6a1029b4d55febc875dbac036933631d83ba7677",
+      "statement_id": "sha256:90de101714fc9e8b6cdd4cf152e4ae2d27ec25719b2578162a090aad5c47be7e",
       "line": 333,
       "signature": "theorem complementary_fill_shift_classifier {d : ℕ} (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hOpp : ∃ σ : Fin d → Bool, feasible left right D σ ∧ feasible left right D (fun i => !(σ i))) : let A",
       "axioms": [
@@ -12436,6 +12436,19 @@
       "statement_id": "sha256:9817a6f5fd5b05b64b81c243dcd451e5d44a5e44140db36ede2fd0f98df88bae",
       "line": 698,
       "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion": {
+      "module": "D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill",
+      "name": "D5.S3.Combinatorics.Polycubes.EvenClassBoundaryFill.class_boundary_even_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:bcf6c0cf236edb8de6f4af701e33c68beb0ad107bc36eed0f968b3df799481f5",
+      "line": 261,
+      "signature": "theorem class_boundary_even_criterion (e : Fin k ≃ Axis L R) (D : ℕ) (hk : (bilateralAxes L R).card ≤ D) (hne : (feasibleVectors L R D).Nonempty) : let hA",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
