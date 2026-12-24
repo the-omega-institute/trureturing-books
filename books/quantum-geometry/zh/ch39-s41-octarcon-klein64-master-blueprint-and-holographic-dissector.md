@@ -285,7 +285,7 @@ $$
 对五帧以内的周期，欠缺一个至多 $300000$ 的素数幂就足以认证所有早期端点。Morrill 与 Platt 已验证 $\ln\ln n\le30$ 的范围，而在更大的 $n$ 上，乘入这个素数所得的增长超过 Axler 上界的误差。一至三帧的 $M$ 本身只含这样的素数幂。四、五帧在一块恢复偏移时也可直接处理。若须三块才恢复，取 $M$ 的因子 $S_4=9680454209$ 或 $S_5=1693044841138414829$。把词切为两半，按相位对首半贡献的余数制表，后半查找能使 $x$ 或 $U-1$ 被 $S_h$ 整除的互补余数。两种周期均无匹配。这样一次有限的模运算就覆盖了所有前缀及任意多次补零。[整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-halves.py) · [Morrill–Platt，定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
 
 ::: {.theorem #thm-klein64-slot-symmetry title="坐标对称何时保持矩阵单位的乘法" lean="D5/S3/Geometry/UnitQuaternions/OctantAddressAction.chart_split,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mesh_coordinates_natural,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_parity,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.odd_subgroups,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_three_fixed_counts,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mirror_transpose,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.no_extension_of_transpose"}
-深度 $L\ge1$ 的一个八分球有 $4^L$ 个细面。设 $n=2^L$，把这些面双射到 $n$ 个对象之间的全部有向箭头。要求每个坐标置换都保持箭头复合或反转复合顺序。允许重选编号时，这件事恰在 $L$ 为偶数时可行。三级的 $64$ 个面至多能在同一编号下实现由一个坐标镜面生成的子群。如果还指定一个镜面必须恰好交换箭头端点，任一正深度都无法延拓到全部坐标置换。
+深度 $L\ge1$ 的一个八分球有 $4^L$ 个细面。设 $n=2^L$，把这些面双射到 $n$ 个对象之间的全部有向箭头。要求每个坐标置换都保持箭头复合或反转复合顺序。允许重选编号时，这件事恰在 $L$ 为偶数时可行。$L$ 为奇数时，同一编号至多能实现由一个坐标镜面生成的子群，三级的 $64$ 个面即属此例。如果还指定一个镜面必须恰好交换箭头端点，任一正深度都无法延拓到全部坐标置换。
 :::
 
 ::: {.proof #pf-klein64-slot-symmetry}
@@ -418,7 +418,7 @@ $$
 若五个比特各自发生独立退极化，误差取决于总自旋的分布。[含噪顶点的最优翻面](appendix-j-s06-depolarized-cube-antipode.md)
 
 ::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" lean="D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_most_three_tensor_zero D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_attains D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_least_five_exact D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport"}
-把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
+把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现任一反向球面等距，沿闭路展开八分体所得者也在其中，成功率相同。
 :::
 
 ::: {.proof #pf-klein64-cube-antipode}
