@@ -285,7 +285,30 @@ $$
 
 令 $\gamma\to\infty$，$q_\infty(\gamma)$ 增到 $129/3200$，正是星形与均匀律的混合值。证明用到：记 $x$ 为团顶点落在十二条射线上的比例，在 $\beta_c$ 处函数 $-\sum_rx_r\ln x_r+\tfrac{\beta_c}2\sum_rx_r^2$ 在概率单纯形上恰有十三个最大点，即均匀点与十二个某一坐标为 $11/12$ 的点。`CERT` 这一步用外向舍入的区间运算核验。取有理参数的四个成员有 $18$、$30$、$54$、$102$ 个顶点，它们在 $\mathbb Q(\sqrt{\Lambda_h})$ 中精确复现三张表，读数依次约为 $0.0393064$、$0.0396351$、$0.0399859$、$0.0401780$，都高于七点图。沿这列图 $b\to0$，所以从 $q\le91/2000-17b/60$ 出发，单靠 $b$ 的一致下界压不低上端。[开关族的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-switch-family.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/055b4c788f324ded6e7bede858ff9b611fcf7341/experiments/ch39-omega-research/replay/radial-cone-switch-certificate.py)
 
-有限图律的混合还能更高。`CERT` 记 $P_{\mathrm u}$ 为三端独立均匀律，$P_{\mathrm s}$ 为三臂都取 $(2,1,0)$ 的星的端点律，$P_{\mathrm t}$ 为三边都取 $(2,1,0)$ 的端点三角形的律。混合 $\tfrac{12}{25}P_{\mathrm u}+\tfrac7{16}P_{\mathrm s}+\tfrac{33}{400}P_{\mathrm t}$ 精确复现三张表，$q=41/1000$。它能否由单个有限图逼近仍未定：上面的开关在有序相把与团强连的顶点并成一点，并在一起的两个端点恒同射线，所以这种开关只切得出星，切不出端点彼此分开的三角形成分。`ARGUED` 每条锥边可写成 $(x,y,z)=(x+z-2y)(1,0,0)+z(1,1,1)+(y-z)(2,1,0)$，系数非负。按每条边取哪一项展开配分和，删去常数边，收缩 $(1,0,0)$ 边。于是任一有限图的未归一化端点律都是若干 $(2,1,0)$ 多重图端点律的非负组合，其中端点可能被收缩到一起；对律为线性的不等式只需在这类图上检查。考察不等式
+上文的团像一个开关：有序相里它把三个隐藏点并成一点，无序相里它不起作用。几个开关一起用，读数能超过 $129/3200$。`ARGUED` 每个端点 $t$ 经一条臂连到近端点 $t'$，$t'$ 与隐藏点 $h_t$ 之间连边 $(2,1,0)$。再放四个上文那样的团。第一个团与 $h_A,h_B,h_C$ 相连；另三个各对应一个端点 $t$，与 $t'$ 和另两个隐藏点相连。让团变大并在相变点附近调参，每个团给它的三个邻点的权趋于 $1+\omega$（三点同射线）与 $1$（其余情形）之比，$\omega>0$ 可以任取。记第一个团的 $\omega$ 为 $s$，另三个的都为 $p$。按开关是否打开展开，十六个相里近端点的律都是星。三对近端点的联合表相同，它的两个本征值与读数为
+
+$$
+\begin{aligned}
+\Lambda&=\frac{5s+55p+11sp+(7p^2+p^3)(1+s)}{Z},\qquad
+M=\frac{5s-45p-9sp+(3p^2+p^3)(1+s)}{Z},\\
+q&=\frac{750+6s}{Z},\qquad
+Z=18000+125s+375p+75sp+(15p^2+p^3)(1+s).
+\end{aligned}
+$$
+
+令 $\Lambda=1/25$、$M=1/100$ 并消去 $s$，$p$ 是 $288p^3-2255p^2+7625p-2250=0$ 的唯一实根，约为 $0.32503$，$s$ 约为 $213.426$，读数为
+
+$$
+q_{\mathrm s}=0.0403288278\ldots=\frac{129}{3200}+1.6327\ldots\times10^{-5}.
+$$
+
+有限图里先调到 $\Lambda=(1+\delta)/25$、$M=(1+\tfrac54\delta)/100$，$\delta>0$ 很小，再给端点的叶臂取本征值 $1/(5\sqrt\Lambda)$ 与 $1/(10\sqrt M)$。这条臂在锥内，三张表精确成立。团变大、$\delta\to0$ 时，读数趋于 $q_{\mathrm s}$，所以上确界至少是 $q_{\mathrm s}$。`CERT` 三个成员有 $20009$、$40009$、$80009$ 个顶点，叶臂以外的边权都是有限小数，三张表精确成立。读数用球算术包围，依次比 $129/3200$ 高 $5.49\times10^{-6}$、$1.02\times10^{-5}$、$1.28\times10^{-5}$ 以上。[四开关族的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/599e18652eee8221d7a2741813197330ae872b0f/experiments/ch39-omega-research/replay/radial-cone-four-switch-family.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/599e18652eee8221d7a2741813197330ae872b0f/experiments/ch39-omega-research/replay/radial-cone-four-switch-certificate.py)
+
+这类构造有上限。`ARGUED` 设每个端点只有一条边，是连到隐藏点的锥边，其余的边都形如 $(x,y,y)$，$y>0$；只用一个团的开关族就是这样。三条臂可以互不相同，三张表精确成立时仍有 $q<129/3200$，所以这一类的上确界恰为 $129/3200$，有限图都达不到。更一般地，设每个端点经一条锥叶臂挂在一个近端点上，或者自己就是近端点；近端点的边任取锥边，其余的边都形如 $(x,y,y)$。这时三张表精确成立就推出 $q\le407/10000$。上面两族图都在这一类里，团的个数、大小与彼此的耦合都不限。证明从不等式 $q\le\tfrac1{24}-\tfrac{17}{200}\bar\Lambda+\tfrac{73}{300}\bar M$ 出发，它在所有锥臂的星上成立，$\bar\Lambda$、$\bar M$ 是三对端点的平均。把近端点的边换成形如 $(x,y,y)$ 的边与 $(2,1,0)$ 边，再展开形如 $(x,y,y)$ 的边。只有含端点三角形的项违反这条不等式，FKG 不等式说明它们被只连一对端点的项抵消：满足格条件的测度下，两个减事件正相关，见 Fortuin、Kasteleyn 和 Ginibre，*Correlation inequalities on some partially ordered sets*，*Communications in Mathematical Physics* **22** (1971), 89–103，[DOI:10.1007/BF01651330](https://doi.org/10.1007/BF01651330)。[上界的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/599e18652eee8221d7a2741813197330ae872b0f/experiments/ch39-omega-research/replay/radial-cone-four-switch-family.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/599e18652eee8221d7a2741813197330ae872b0f/experiments/ch39-omega-research/replay/radial-cone-same-ray-core-bound-check.py)
+
+每个端点至多接一条 $y>z$ 的边时，$q_{\mathrm s}$ 几乎就是上确界。`ARGUED` 设其余的边都形如 $(x,y,y)$，三张表精确成立，则 $q<0.040329$。四开关族去掉叶臂、以近端点为端点，就在这一类里；只调团的参数，也能使三张表精确成立而读数任意接近 $q_{\mathrm s}$。所以这一类的上确界与 $q_{\mathrm s}$ 相差不到 $1.73\times10^{-7}$。证明只看六个点怎样连通：三个端点，以及它们的 $(2,1,0)$ 边的另一端。展开形如 $(x,y,y)$ 的边，这六点有 $203$ 种连通方式，端点律由它们的权决定。这些权满足十二态随机簇测度的三族相关不等式：两对点各自连通，正相关；给定 $i$、$k$ 不连通时，$i$ 连到 $j$ 与 $k$ 连到 $l$ 负相关，$i$ 连到 $j$ 与 $i$ 连到 $l$ 正相关。先把六点中的若干点并成一点，三族仍然成立。它们由簇权不小于一的随机簇测度的正相关性推出，见 Grimmett，[*The Random-Cluster Model*](https://doi.org/10.1007/978-3-540-32891-9)（Springer，2006，§3.2）。`CERT` 一个二次型把这些不等式与三张表合成 $q<0.040329$，它的 $20706$ 个系数用整数运算算出，全部为正。[证明](https://github.com/the-omega-institute/trureturing-experiments/blob/599e18652eee8221d7a2741813197330ae872b0f/experiments/ch39-omega-research/replay/radial-cone-four-switch-family.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/599e18652eee8221d7a2741813197330ae872b0f/experiments/ch39-omega-research/replay/radial-cone-six-mark-certificate.py)
+
+有限图律的混合还能更高。`CERT` 记 $P_{\mathrm u}$ 为三端独立均匀律，$P_{\mathrm s}$ 为三臂都取 $(2,1,0)$ 的星的端点律，$P_{\mathrm t}$ 为三边都取 $(2,1,0)$ 的端点三角形的律。混合 $\tfrac{12}{25}P_{\mathrm u}+\tfrac7{16}P_{\mathrm s}+\tfrac{33}{400}P_{\mathrm t}$ 精确复现三张表，$q=41/1000$。它能否由单个有限图逼近仍未定。上文有上界的三类图都不能逼近它。单个开关在有序相把与团强连的顶点并成一点，造不出三条边都只在这一相里出现的端点三角形。这要靠至少两组互不相交的并点同时打开，目前没有让它们同进同出的构造。`ARGUED` 每条锥边可写成 $(x,y,z)=(x+z-2y)(1,0,0)+z(1,1,1)+(y-z)(2,1,0)$，系数非负。按每条边取哪一项展开配分和，删去常数边，收缩 $(1,0,0)$ 边。于是任一有限图的未归一化端点律都是若干 $(2,1,0)$ 多重图端点律的非负组合，其中端点可能被收缩到一起；对律为线性的不等式只需在这类图上检查。考察不等式
 
 $$
 24p_1+32p_2+2p_3+6p_5\ \ge\ 84q+9p_6 .
@@ -339,7 +362,7 @@ $$
 代入上文 $p_5$ 与 $p_6$ 的表达式，左边等于 $12q-7/20$；所以它若对所有有限图成立，就给出 $q\ge7/240$，混合律的下确界也恰为 $7/240$。按 $T$ 展开，它说的是：恰有两端同陪集而这两端在 $T$ 中不连通的概率，加上上文 $b$ 的两倍，不超过 $2/3$。`CERT` 它在 $P_{\mathrm u}$、$P_{\mathrm m}$、$P_{\mathrm h}$ 上取等号，一个端点与另两个端点不在同一连通分支的图也都取等号。`NUM` 它在全部 $117649$ 个四点、边重数至多为六的 $(2,1,0)$ 多重图上成立，在全部 $1048576$ 个五点、重数至多为三的多重图，全部 $14348907$ 个六点、重数至多为二的多重图与全部 $2097152$ 个七点简单图上也成立。它没有证明，也不是上文三端约束的推论：那些约束的线性规划最小值是 $2/75$。[穷举程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f73f40afa533d950895d2d316cbac627b85102fc/experiments/ch39-omega-research/replay/radial-cone-lower-end-inequality-check.c)
 
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="固定三张端点表时的全图锐界"}
-在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？已知下确界落在 $[2/75,\,q_{\mathrm f}]$ 中，其中 $q_{\mathrm f}<q_\triangle-3.5\times10^{-6}$ 是上文六个隐藏点的扇形图的读数；上确界落在 $[129/3200,\,91/2000]$ 中：$129/3200$ 是上文开关族读数的极限，$2/75$ 与 $91/2000$ 来自三端约束，没有有限图取到它们。上确界是否大于 $129/3200$？上文的不等式若对所有有限图成立，会把上端压到 $41/1000$；它对至多九个顶点的图成立，对所有有限图是否成立未定；有限图读数能否逼近混合值 $41/1000$ 也未定。含一个隐藏点与三条端点边的四点图不能把读数降到三角值以下，两个隐藏点已经可以，见上文。下端的不等式 $p_1-3p_2+p_3+7q-p_5+p_6\ge0$ 是否对所有有限图成立？若成立，下确界至少是 $7/240$；有限图读数能否逼近混合值 $7/240$ 也未定。
+在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？已知下确界落在 $[2/75,\,q_{\mathrm f}]$ 中，其中 $q_{\mathrm f}<q_\triangle-3.5\times10^{-6}$ 是上文六个隐藏点的扇形图的读数；上确界落在 $[q_{\mathrm s},\,91/2000]$ 中：$q_{\mathrm s}=0.0403288\ldots>129/3200$ 是上文四开关族读数的极限，$2/75$ 与 $91/2000$ 来自三端约束，没有有限图取到它们。上确界是否大于 $q_{\mathrm s}$？上文的不等式若对所有有限图成立，会把上端压到 $41/1000$；它对至多九个顶点的图成立，对所有有限图是否成立未定。上文后两类图分别有 $q\le407/10000$ 与 $q<0.040329$，后者把 $q_{\mathrm s}$ 定为那一类的上确界，误差不到 $1.73\times10^{-7}$。要明显超过 $q_{\mathrm s}$，图里须有一个端点接至少两条 $y>z$ 的边，或有不碰端点的 $y>z$ 的边；这样的图能否做到、能否逼近混合值 $41/1000$ 也未定。含一个隐藏点与三条端点边的四点图不能把读数降到三角值以下，两个隐藏点已经可以，见上文。下端的不等式 $p_1-3p_2+p_3+7q-p_5+p_6\ge0$ 是否对所有有限图成立？若成立，下确界至少是 $7/240$；有限图读数能否逼近混合值 $7/240$ 也未定。
 :::
 
 ## 把正交事件接到平滑素数读数 {#ou-native-radial-three-terminal-prime-switch}
