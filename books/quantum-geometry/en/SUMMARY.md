@@ -479,6 +479,7 @@
   - [Quartic reconstruction from prescribed heat times](appendix-m-quartic-heat-times.md)
   - [Rational Heat Thresholds and Collisions Escaping to Infinity](appendix-m-rational-heat-thresholds.md)
   - [Heat Thresholds and Local Zero Multiplicity](appendix-m-heat-threshold-and-simplicity.md)
+  - [Kernels for the Truncated Explicit Formula: Optimal Constants for Narrow Kernels and Order $N\log N$ for Wide Kernels](appendix-m-explicit-truncation-kernels.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
   - [O.1 Cross-Cut $1^K$ Prohibition and Attainable Schmidt Ranks of Direct Encoders](ch39-s05-s07-cut-entanglement.md)

@@ -479,6 +479,7 @@
   - [指定热时间的四次多项式重构](appendix-m-quartic-heat-times.md)
   - [有理热阈值与逃向无穷的碰撞](appendix-m-rational-heat-thresholds.md)
   - [热流阈值与局部零点重数](appendix-m-heat-threshold-and-simplicity.md)
+  - [截断显式公式的核：窄核的最优常数与宽核的 $N\log N$ 阶](appendix-m-explicit-truncation-kernels.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)
   - [O.1 跨切口 $1^K$ 禁戒与直接编码器的可达施密特秩](ch39-s05-s07-cut-entanglement.md)
