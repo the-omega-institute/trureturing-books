@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$, and a finite enumeration of the contact weights gives the exact value $7/8$. This step is a computer-assisted proof. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$, and a finite enumeration of the contact weights gives the exact value $7/8$. This step is a computer-assisted proof. In dimensions twelve and thirteen the exact value is $11/12$, the same as in dimension eleven, by a manual derivation from a weight count and the estimate for even splits. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -347,3 +347,44 @@ In the third branch the selected shores cover all eleven labels. Repeating the e
 All three branches contradict $R>7/8$. Finite clouds therefore have radius at most $7/8$, and compactness extends the bound to bounded clouds. Padding the Sylvester cloud with zeros places it in dimension ten and gives the opposite inequality.
 
 Thus $J(\ell_1^d)=7/8$ for $d=7,8,9,10$. For $d=11$ a Hadamard matrix of order twelve attains the general bound $d/(d+1)$, and the constant rises to $11/12$. Substituting $q=7/8$ in the chordal extension lowers the edge residual bound for chordal reconstruction in dimension ten to $q/(1-q)=7$, the same as in dimensions eight and nine. This residual bound depends on the same computer-assisted proof as the exact value in dimension ten. The frozen bounds in dimension ten remain $25/28$ and $25/3$.
+
+## E.8.1.19.6 The exact values in dimensions twelve and thirteen {#sec-appe-l1-jung-twelve-thirteen}
+
+Pad the eleven-dimensional Hadamard cloud with zeros and the ratio of radius to diameter is still $11/12$. Can one or two extra coordinates raise it? In dimensions twelve and thirteen they cannot.
+
+**Exact values (`manual derivation`).** One has
+
+$$
+J(\ell_1^{11})=J(\ell_1^{12})=J(\ell_1^{13})=\frac{11}{12}.
+$$
+
+More generally, $J(\ell_1^{4k+1})\le1-\frac1{4k}$ for every integer $k\ge2$. If a Hadamard matrix of order $4k$ exists, then $J(\ell_1^{4k-1})=J(\ell_1^{4k})=J(\ell_1^{4k+1})=1-\frac1{4k}$.
+
+Dimension twelve only needs a count of labels. Suppose a finite cloud of diameter at most $1$ has radius $R>11/12$. The contact configuration of E.8.1.19.1 has at most thirteen labels, each of weight at most $1-R<1/12$. In every coordinate the positive and negative shores each have weight $1/2$, while any six labels have total weight below $1/2$, so each shore has at least seven labels. The two shores then have at least fourteen labels together, a contradiction. The same count gives $J(\ell_1^{2h})\le1-\frac1{2h}$ in every even dimension: if $R>1-\frac1{2h}$, each shore has at least $h+1$ labels, and the total exceeds the maximum $2h+1$.
+
+Dimension thirteen allows fourteen labels, so the count alone is no longer contradictory, but it forces every coordinate to split the labels exactly seven against seven. The estimate for even splits in E.8.1.19.1 now applies with $h=7$ and $d=13$. Here $c=1+48/13=61/13\le7$, hence
+
+$$
+R\le\frac{49}{49+61/13}=\frac{637}{698}<\frac{11}{12},
+$$
+
+contradicting $R>11/12$.
+
+The general case $d=4k+1$ works in the same way. Put $h=2k+1\ge5$, so that $d=2h-1$ and $1-\frac1{4k}=1-\frac1{2h-2}$. If $R>1-\frac1{2h-2}$, every label has weight below $\frac1{2h-2}$, so each shore has at least $h$ labels. There are at most $2h$ labels, so every coordinate splits them evenly. In the estimate for even splits $c=1+\frac{h^2-1}{2h-1}$, and
+
+$$
+h-c=\frac{(h-1)(h-2)}{2h-1}\ge0,\qquad
+(2h-3)c-h^2=\frac{2(h^2-5h+3)}{2h-1}>0,
+$$
+
+where the second inequality uses $h\ge5$. It is equivalent to $\frac{h^2}{h^2+c}<1-\frac1{2h-2}$, which contradicts the lower bound on $R$. Compactness extends the upper bound from finite to bounded clouds. The upper bounds in the lower dimensions follow by zero padding, because projecting the center back to the original coordinates does not increase distances. The reverse inequalities come from the cloud of a Hadamard matrix of order $4k$ and its zero paddings. For $k=3$ a Hadamard matrix of order $12$ exists, which gives the three equalities above. For $k=4$ the Sylvester matrix gives $J(\ell_1^{15})=J(\ell_1^{16})=J(\ell_1^{17})=15/16$.
+
+These results are known in the literature. According to Li's introduction, Dol'nikov proved the upper bound in even dimensions and the equality criterion through Hadamard matrices, which together give the equalities in dimensions $4k-1$ and $4k$. The upper bound and the equality in dimension $4k+1$ are due to Li, who also covers $k=1$, that is, dimension five. [Dol'nikov, 1987](https://doi.org/10.1007/BF01138311) · [Li, 2026, Theorem 1.1 and Corollary 1.2](https://arxiv.org/abs/2610.14055)
+
+Substituting $q=11/12$ in the chordal extension gives the edge residual bound $q/(1-q)=11$ for chordal reconstruction in dimensions eleven, twelve and thirteen. In dimension fourteen there can be fifteen labels, and neither argument suffices. The padded Hadamard cloud and [@thm-appe-l1-jung-even] give
+
+$$
+\frac{11}{12}\le J(\ell_1^{14})\le Q_{7,1/10}=\frac{130299}{140630}<0.92654,
+$$
+
+and whether $J(\ell_1^{14})$ equals $11/12$ is undetermined.
