@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "456f66000082a9bb07d459b91668bbd56544a6a2",
-  "pinned_at": "2026-12-25T18:35:31Z",
+  "commit": "dcd97c1957e25f86154b02ad1026024c00df6253",
+  "pinned_at": "2026-12-25T19:16:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12717,6 +12717,32 @@
       "statement_id": "sha256:d953e106cc0a5fe07554ba46174b285d2203f832e72669abf23d4050d253f763",
       "line": 543,
       "signature": "theorem family_exact_tick {m w : ℕ} (hm : 3 ≤ m) (hw : 0 < w) : (∃ S : Set (Offset (m+1)), (∀ s ∈ S, coarseBox (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) s) ∧ Closest S (2*m+1) ∧ FullAfter (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) w S (tickFormula m w)) ∧ ∀ n, (∃ S : Set (Offset (m+1)), (∀ s ∈ S, coarseBox (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) s) ∧ Closest S (2*m+1) ∧ FullAfter (fun _ => 1) (Fin.cons m (fun _ : Fin m => 2)) w S n) → tickFormula m w ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FillShiftOnsetSearch.rectangle_four_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/FillShiftOnsetSearch",
+      "name": "D5.S3.Combinatorics.Polycubes.FillShiftOnsetSearch.rectangle_four_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:76cd396d6c4b1fd55ec477703745afc6bcda49ace578f8ab7816f52379cef90b",
+      "line": 209,
+      "signature": "theorem rectangle_four_onset {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 4) (hsub : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) : let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FillShiftOnsetSearch.star_and_triple_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/FillShiftOnsetSearch",
+      "name": "D5.S3.Combinatorics.Polycubes.FillShiftOnsetSearch.star_and_triple_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:76cd396d6c4b1fd55ec477703745afc6bcda49ace578f8ab7816f52379cef90b",
+      "line": 274,
+      "signature": "theorem star_and_triple_onset : (onset (fun w => (tickFormula 3 w : ℤ)) 33 4 21).1 = 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
