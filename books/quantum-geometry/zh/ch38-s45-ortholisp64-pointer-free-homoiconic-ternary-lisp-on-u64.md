@@ -91,6 +91,27 @@
      * `OrthoLisp-64` 用根算子 `0xE`（`LET_POSIT`）实现有界顺序绑定。先在帧 `(e0,e1,e2)` 下对 `subX` 求值得到 `xBound`，再在 `(xBound,e1,e2)` 下对 `subY` 求值得到 `yBound`，最后返回帧 `(xBound,yBound,e2)` 下的 `subZ` 求值结果。绑定保留完整四位，局部帧随返回释放，无需堆分配。子树算子 `0xE` 表示 `ENV_X`，直接返回当前 `envX` 的四位值，忽略三个叶槽。
      * `0xF` 在根处表示 `META_EVAL`。先在当前帧中对 `subY` 求值得到完整四位值 `opData`。仅接受 `0`、`1`、`2`、`3`、`5`，由 `unquote` 依次映射到 `ID`、`XOR`、`AND`、`CROSS`、`EQ`。若接受，依次在同一帧下对 `subX`、`subZ` 求值，再应用分派出的值算子。动态 `ID` 也先对两个槽求值，然后取左值的低三位。其他数据码 `4`、`6`、`7`、`8..15` 均立即报错。子树算子 `0xF` 被求值时也报错。任一实际求值的操作数出错即停止并传播错误，忽略的槽不会引发错误。这两类拒绝及其传播覆盖全部求值错误。
 
+除 `ID` 外，上面列出了五个值算子：`XOR`、`AND`、`CROSS`、`COND`、`EQ`。它们够不够写出一切函数？其中有没有多余的？
+
+::: {.remark #rem-ch38-ortholisp64-complete-operators title="哪些算子足以写出三位值上的一切函数（手工推导）"}
+设 $A=\{0,\dots,7\}$，$n\ge 1$。从上述五个算子中选出一组，用变量、字面量 `0..7` 和组内算子写表达式，树的深度不限。
+
+1. **三位输入**：这组算子能写出每一个函数 $A^n\to A$，当且仅当它包含 $\{\mathtt{XOR},\mathtt{CROSS}\}$、$\{\mathtt{COND},\mathtt{CROSS}\}$、$\{\mathtt{COND},\mathtt{EQ}\}$、$\{\mathtt{XOR},\mathtt{AND},\mathtt{EQ}\}$ 之一。全部 $32$ 组中恰有 $17$ 组如此，与 $n$ 无关。
+2. **四位输入**：变量取 $0,\dots,15$ 时，这组算子能写出每一个函数 $\{0,\dots,15\}^n\to A$，当且仅当它满足第 1 款的条件并含有 `EQ`。
+
+再添上 `ID`，两款的答案都不变。
+:::
+
+先看 `XOR` 与 `CROSS` 为什么已经够了。把 $a\in A$ 看作 $\mathbb{F}_2^3$ 中的向量，分量 $a_1,a_2,a_3$ 是它从低到高的三个二进制数字；$\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ 即上文的 $\mathbf{e}_x,\mathbf{e}_y,\mathbf{e}_z$（$1,2,4$）。对 $j\ne k$ 有 $\mathbf{e}_k\times_{\mathbb{B}}(\mathbf{e}_j\times_{\mathbb{B}}a)=a_k\mathbf{e}_j$，所以两次叉积就能取出第 $k$ 个分量，放到第 $j$ 根轴上。例如 $4\times_{\mathbb{B}}(1\times_{\mathbb{B}}5)=4\times_{\mathbb{B}}2=1$：$5=101_2$ 的第三个分量是 $1$，搬到了第一根轴上；$3=011_2$ 的第三个分量是 $0$，同一式给出 $4\times_{\mathbb{B}}4=0$。把 $a$ 与 $b$ 的第 $k$ 个分量分别搬到另外两根轴上，再叉乘一次，就在第 $k$ 根轴上得到乘积 $a_kb_k$。用 `XOR` 合并三根轴上的结果，便是 `AND`；把 $a\oplus b\oplus 7$ 的三个分量连乘，便知 $a$ 与 $b$ 是否相等，由此得到 `EQ`。有了这两个，任何函数都可以逐个取值地写出，例如一元函数 $f(a)=\bigoplus_{c\in A}f(c)\mathbin{\&}\mathtt{EQ}(a,c)$。
+
+不够的 $15$ 组，每组都含在下面三组之一里，理由用一元函数 $f$ 就能看清。只用 `XOR`、`AND`、`COND`，各位互不相通，$f(a)$ 的最低位只取决于 $a$ 的最低位。只用 `XOR`、`EQ`，$f(a)\oplus f(a\oplus 7)$ 只能是 $0$ 或 $7$。只用 `AND`、`CROSS`、`EQ`，$f(0)$ 与 $f(a)$ 若不相等，必有一个是 $0$。
+
+因此在三位值上，单独去掉五个算子中的任何一个都不损失函数。例如 $\mathtt{COND}(a,b,c)=(a\mathbin{\&}(b\oplus c))\oplus c$，用 `XOR` 与 `AND` 就能写出。在四位输入上，唯有 `EQ` 不可少：别的值算子只读低三位，分不清 `0` 与 `8`。
+
+叉积的这种能力不限于 $\mathbb{F}_2$：对任何有限域 $\mathbb{F}_q$，$\mathbb{F}_q^3$ 上的加法、叉积与常数能写出每一个函数 $(\mathbb{F}_q^3)^n\to\mathbb{F}_q^3$（`手工推导`）。像这样带有群运算的有限代数，其运算与常数何时能写出一切函数，有一条一般判据，见 H. Werner（*Congruences on products of algebras and functionally complete algebras*, *Algebra Universalis* 4, 99–105, 1974，[doi:10.1007/BF02485711](https://doi.org/10.1007/BF02485711)；转述见 S. Burris 与 H. P. Sankappanavar, *A Course in Universal Algebra*, [2012 年网络版](https://www.math.uwaterloo.ca/~snburris/htdocs/UALG/univ-algebra2012.pdf), 定理 IV.11.12，`文献结果`）。
+
+定理说的是任意深度的树。一个字只有 $52$ 位用来写树，所以单字程序至多写出三个帧变量的 $2^{52}$ 个函数，而函数 $A^3\to A$ 共有 $8^{512}=2^{1536}$ 个，绝大多数要用不止一个字。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/36b0ee0ace9521151cc0a94adfa4b5c45c415374/experiments/quantum-geometry/ch38-structure-theorems/cross-product-functional-completeness.md)
+
 ---
 
 ## 38.45.3 四大零指针求值核验（`0x000307A201B2059C` 压缩、`META_EVAL` 动态造算子、$\mathbb{F}_2^3$ 非结合手性与 `let*` 架桥）及五维架构对照表 {#sec-ch38-45-3}
@@ -159,7 +180,7 @@ $\mathbb{F}_2^3$ 三维布尔叉积非结合括号手性（`OMEGA//ORTHOLISP-64`
 
 ## 38.45.4 无指针三维同像语言模型 $\mathfrak{L}_{\mathrm{Ortho64}}$、零浮点精确账本、超深宏展开开放课题与四层认识论封账 {#sec-ch38-45-4}
 
-我们将 `OrthoLisp-64` 的寄存器位域语法、单比特克莱因同像翻转与 `Posit[X]` 环境帧语义封装为正式模型定义，并完成本章压轴的四层认识论封账：
+我们将 `OrthoLisp-64` 的寄存器位域语法、单比特克莱因同像翻转与 `Posit[X]` 环境帧语义封装为正式模型定义，并完成本节的四层认识论封账：
 
 ::: {.definition #def-ch38-ortholisp64-homoiconic-register-language-model title="OrthoLisp-64 单寄存器无指针三维正交同像语言模型（MODEL）"}
 **`OrthoLisp-64`** 的设计用以下五元组表示（`MODEL`）。前四项给出单字模型的布局与求值原语，第五项记录拟议的多字布局。
@@ -189,7 +210,7 @@ $$
 :::
 
 ::: {.problem #prob-ch38-ortholisp64-macro-hygiene-and-deep-tree-spill title="任意深度高阶闭包跨 ChairTile64 数组溢出协议、卫生宏（Hygienic Macros）位级重命名算法与通用符号工作负载端到端吞吐基准（OPEN）"}
-将 `OrthoLisp-64` 扩展到多字时，首先要确定如何绑定和求值跨字操作数。这一问题与以下三项课题均属 `OPEN`。
+将 `OrthoLisp-64` 扩展到多字时，首先要确定如何绑定和求值跨字操作数。值算子不必增加：[@rem-ch38-ortholisp64-complete-operators] 表明，现有算子的表达式树已能写出三位值上的每一个函数，只是三变量函数的绝大多数装不进一个字。跨字操作数的绑定与求值，以及以下三项课题，均属 `OPEN`。
 
 1. **跨字逃逸高阶函数闭包的线性所有权管理**：当内层函数捕获的环境生命周期超出单枚 `u64` 顶部 `12-bit` 帧且跨越多块 `ChairTile64` 原胞逃逸时，如何在保持免追踪式 GC 的前提下结合线性类型／区域内存（Linear / Region Memory）静态回收跨字闭包仍待完整编译器实现；
 2. **位棋盘级卫生宏展开（Bit-Level Hygienic Macro Expansion）**：Scheme 式的编译期卫生宏在 `4-bit` 环境槽（仅 `envX, envY, envZ` 三个局部寄存器名）上如何自动完成 $\alpha$-重命名与跨层槽位寄存器分配而不引发变量捕获，尚需形式化宏展开器验证；

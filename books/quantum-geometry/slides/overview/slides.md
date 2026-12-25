@@ -718,11 +718,11 @@ section: "第十部 · 不二与归元"
 
 <p class="kicker">第十部 · 不二与归元（第 38–39 章）</p>
 <h2 class="t">观察者即宇宙本体 · <em>大一统母公理</em></h2>
-<p class="lead">第 38 章以全域无底座自指、因陀罗网、摩耶正交梦境与旋量双覆叠合拢能观与所观；第 39 章提出无源保正三元比较闭合母公理 <Tex t="\mathrm{AXIOM}\text{-}\Omega" />，在附录 E T1–T4 桥接假设下（MODEL）导出量子力学五大公设，并收束于自包含三元数拓扑粒子与“至大无外”四重闭合。</p>
+<p class="lead">第 38 章以全域无底座自指、因陀罗网、摩耶正交梦境与旋量双覆叠合拢能观与所观；第 39 章提出无源保正三元比较闭合母公理 <Tex t="\mathrm{AXIOM}\text{-}\Omega" />，借附录 E T1–T4 桥接假设把量子力学五条公设组织成投影模型（MODEL），并给出三元数“没有之外”的条件。</p>
 <div class="card mt">
   <ul class="plain">
     <li>第 38 章 观察者即宇宙本体：无底物自指域、因陀罗网、正交梦境与清明觉醒</li>
-    <li>第 39 章 大一统母公理（AXIOM-Ω）：无源三元比较闭合、量子五大公设与自包含无外三元数</li>
+    <li>第 39 章 无源三元比较闭合、量子投影与有理折叠模型：母公理 AXIOM-Ω、五条公设的投影模型与“没有之外”的条件</li>
   </ul>
 </div>
 
@@ -732,14 +732,14 @@ section: "第九部与第十部 · 定理"
 ---
 
 <div class="body">
-  <p class="kicker">定理36.15 · 定理38.7</p>
+  <p class="kicker">定理36.15 · 定理38.10</p>
   <h2 class="t">非正交的态<em>不能深拷贝</em>；平方双覆叠<em>没有连续截面</em></h2>
 <TheoremCard class="compact mt-s" label="定理36.15" title="禁通用深拷贝的内积判据（第 2 款）" gid="D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion" cite="thm-ch38-pointer-width-and-no-deep-copy">
 
 设 $U$ 是 $H \otimes H$ 上的复线性等距同构。若单位向量 $\psi, \phi$ 与同一个单位空白态满足 $U(\psi \otimes \mathrm{blank}) = \psi \otimes \psi$、$U(\phi \otimes \mathrm{blank}) = \phi \otimes \phi$，则 $\langle\phi, \psi\rangle = \langle\phi, \psi\rangle^2$，且 $\phi = \psi$ 或 $\langle\phi, \psi\rangle = 0$。
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="定理38.7" title="平方双覆叠无连续全局截面（第 1 款）" gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" cite="thm-ch39-double-cover-no-section-and-720-lift">
+<TheoremCard class="compact mt-s" label="定理38.10" title="平方双覆叠无连续全局截面（第 1 款）" gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" cite="thm-ch39-double-cover-no-section-and-720-lift">
 
 不存在连续映射 $s$ 把单位圆周映到单位圆周，使得对其上每个 $z$ 都有 $s(z)^2 = z$。
 

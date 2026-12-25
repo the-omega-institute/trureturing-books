@@ -66,7 +66,7 @@ $$
 
 ### 39.8.1.3 临界线谱磨光的无复数·无根号形态：赫克—拉马努金有理半正定二次型 {#sec-ch39-8-1-3}
 
-更具颠覆性的一步去近似重编译直指 [§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md) 的核心命题：**既然 OmegaMath 内核中既无复数域 $\mathbb{C}$，亦无超越对数 $\ln p$、圆周率 $\pi$ 与无理根号 $\sqrt{p}$，那么临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 的谱平衡条件在纯有理四元数算术内部究竟呈现为何种代数形态？**
+更具颠覆性的一步有理重编译直指 [§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md) 的核心命题：**既然 OmegaMath 内核中既无复数域 $\mathbb{C}$，亦无超越对数 $\ln p$、圆周率 $\pi$ 与无理根号 $\sqrt{p}$，那么临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 的谱平衡条件在纯有理四元数算术内部究竟呈现为何种代数形态？**
 
 答案直接落在整四元数环上的**赫克—拉马努金有理半正定二次型**之上。由经典雅可比四平方和定理，任一模 $4$ 余 $1$ 的奇素数 $p \equiv 1 \pmod 4$ 精确分解为 $p + 1$ 枚首项为正奇数、其余三项为偶数的本原整四元数生成元 $\{\boldsymbol{\pi}_{p,a}\}_{a=1}^{p+1} \subset \mathbb{Z}^4$，满足精确整数模方 $\lVert\boldsymbol{\pi}_{p,a}\rVert^2 = p$（例如在 $p = 5$ 时，$p + 1 = 6$ 枚生成元为 $(1, \pm 2, 0, 0), (1, 0, \pm 2, 0), (1, 0, 0, \pm 2)$，其相对 $p_0 = (1,0,0,0)$ 的齐次射线保真度恰为 $\kappa = \frac{1^2}{1 \times 5} = \frac{1}{5} = \frac{1}{p}$，伴随旋转矩阵系数分母亦为一次方 $\frac{1}{p}$）。这 $p + 1$ 枚素旋子在球面多项式谱壳 $\mathcal{V}_j = \operatorname{Sym}^{2j}(\mathbb{C}^2)$ 上生成自伴球面赫克求和算子 $\widehat{T}_p$：在单项式基的有理格拉姆内积 $G_{2j} = \operatorname{diag}\bigl(\binom{2j}{r}^{-1}\bigr)_{r=0}^{2j}$ 下，高斯整系数算子 $A_{2j} := p^j \widehat{T}_p$ 满足 $A_{2j}^* G_{2j} = G_{2j} A_{2j}$，且平方范数 $\langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathbb{Q}} = p^{-2j}\langle A_{2j} f, A_{2j} f\rangle_{\mathbb{Q}}$ 对**一切整数与半整数自旋** $j \in \frac{1}{2}\mathbb{N}$ 在有理实、虚坐标下均为纯粹有理二次型（半整数壳层上的单一 $\sqrt{p}$ 因子在平方后精确消去）。
 
@@ -156,14 +156,35 @@ $$
 **五素数寄存器 `{2, 3, 5, 7, 11}` 与 $\Omega$-FRACTRAN 十六阶不动点停机实验卡（`five-prime-omega-fractran-fixed-point`）。** 左侧淡化十二核球面旁，五座青色素指数方块塔随底部四道分式门弧 `[11/49, 7/25, 5/9, 3/4]` 从 $N_1 = 2^{17} = 131{,}072$ 逐阶传递琥珀跃迁方块，直至停靠于 `M16 → M16`（`↺`）幂等回放态：青色方块定格在 $2^1, 3^0, 5^0, 7^0, 11^1$（$N_{16} = 22 = 2 \cdot 11$），四道门弧全部化作青色虚线阻断弧 `49 ∤ 22, 25 ∤ 22, 9 ∤ 22, 4 ∤ 22`，读数同屏核验 $\Delta\mathcal{I} = 0,\; \Delta b_1 = 0,\; \Delta\tau = 0$、环路秩 $b_1 = 11$ 与结构时间 $\tau = 155/12$（素指数同构与收缩/编码不动点由 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)、[`finite_contracting_updates_stabilize`](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) 与 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point) 锁定）。
 :::
 
+十六个里程碑是按 $\frac{11}{49}$ 优先、$\frac{3}{4}$ 垫底的次序走出来的。换一种优先级，还会停在 $22$ 吗？$16$ 与 $22$ 这两个数又从哪里来？
+
+::: {.remark #rem-ch39-coprime-denominator-programs title="分母两两互素的分数程序：换次序不换结局（手工推导）"}
+设程序由有限多个既约正分数 $a_i/d_i$ 组成，$d_i \ge 2$。状态 $N$ 是正整数；$d_i \mid N$ 时第 $i$ 条规则可用，触发后 $N$ 变为 $Na_i/d_i$。一条运行每步任选一条可用的规则，直到没有规则可用而停机；康威的优先级只是其中一种选法。
+
+1. **判据。** 触发一条规则永远不会使另一条可用的规则失效，当且仅当各 $d_i$ 两两互素。若 $\gcd(d_i, d_j) > 1$，则在 $N = \operatorname{lcm}(d_i, d_j)$ 处触发第 $i$ 条，第 $j$ 条就失效。
+2. **结局唯一。** 设各 $d_i$ 两两互素。从任一 $N$ 出发，或者每条运行都不停机，或者每条运行都停机，而且步数、终值与每条规则的触发次数都与选法无关。
+3. **进位链。** 设 $p_0, \dots, p_k$ 是互不相同的素数，$k \ge 1$，$b \ge 2$，规则为 $p_{i+1}/p_i^{\,b}$（$0 \le i < k$）。从 $p_0^{\,n}$（$n \in \mathbb{N}$）出发，每条运行都停机，其中 $p_{i+1}/p_i^{\,b}$ 触发 $\lfloor n/b^{i+1}\rfloor$ 次。终值中，$p_i$（$i < k$）的指数是 $n$ 的 $b$ 进制第 $i$ 位数字（个位为第 $0$ 位），$p_k$ 的指数是 $\lfloor n/b^k\rfloor$。总步数等于 $\frac{n - s_b(n)}{b-1}$，当且仅当 $n < b^{k+1}$，这里 $s_b(n)$ 是 $n$ 的 $b$ 进制数字和。
+4. **停机可判定。** 分母两两互素时，程序从给定的 $N$ 出发是否停机是可判定的。所以停机问题不可判定的分数程序，必有两个分母含公共素数。
+:::
+
+$\mathcal{P}_\Omega$ 的分母 $49, 25, 9, 4$ 两两互素，它就是 $b = 2$、素数依次为 $2, 3, 5, 7, 11$ 的进位链：上图的五座方块塔是二进制计数器的五位，每道门是一次进位，低位两块换高位一块。$17 = 10001_2$，于是 $\frac{3}{4}, \frac{5}{9}, \frac{7}{25}, \frac{11}{49}$ 各触发 $8, 4, 2, 1$ 次，共 $17 - 2 = 15$ 步，连起点有 $16$ 个状态。终态指数 $(1, 0, 0, 0, 1)$ 就是 $17$ 的二进制数字，从低位读起，乘出来是 $2 \cdot 11 = 22$。按印出的次序走的这十五步与终值 $22$，另有冻结定理 [`p_omega_halts_at_22`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.p_omega_halts_at_22)（`LEAN ✓`）。
+
+换次序的效果，从 $2^6 = 64$ 出发就看得见：印出的次序走 $64 \to 48 \to 36 \to 20 \to 15$，倒过来的次序走 $64 \to 48 \to 36 \to 27 \to 15$，中间不同，却都用 $4$ 步停在 $15$。从 $2^{17}$ 出发，四道门的 $24$ 种次序全都给出相同的 `M1`–`M3` 与 `M14`–`M16`，而 `M4`–`M13` 的每个数值都会随次序改变（`NUM`）。优先级选的是中间的路，不是步数，也不是终点。
+
+理由很短。分母互素时，$d_i$ 的素数只有第 $i$ 条规则自己消耗，别的规则只会添加。拿一条停机的运行作标尺，设另一条运行中第 $i$ 条最先超过标尺里的触发次数。它在那一刻可用，而标尺的终态里 $d_i$ 的素数不会更少，所以它在终态也该可用，矛盾。于是每条运行都会停机，两条停机的运行互为标尺，触发次数就相同。
+
+判定停机，只需跟着任意一条运行走。程序只涉及有限多个素数，运行若不停机，迟早有一个状态是前面某个状态的倍数（迪克森引理）。这时中间那一段触发可以永远重复下去，由第 2 款，没有一条运行会停机。
+
+分母有公共素数时，优先级可以决定结局：[§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 的康威乘法器分母里有 $33, 11, 3$，它的 $720$ 种排列中只有 $3$ 种从 $36$ 走到 $625$（`NUM`）。结局相同也不等于规则可交换（[@rem-ch38-commuting-guarded-rules]）：在 $12$ 处，先试 $\frac{3}{4}$ 再试 $\frac{5}{9}$ 得 $5$，先试 $\frac{5}{9}$ 再试 $\frac{3}{4}$ 得 $9$。第 2 款是沙堆与筹码游戏的阿贝尔性质在分数程序上的写法，见 D. Dhar（Self-organized critical state of sandpile automaton models, *Phys. Rev. Lett.* **64**, 1613–1616, 1990，[DOI](https://doi.org/10.1103/PhysRevLett.64.1613)）与 B. Bond、L. Levine（Abelian networks I. Foundations and examples, *SIAM J. Discrete Math.* **30**, 856–874, 2016，[DOI](https://doi.org/10.1137/15M1030984)）；第 4 款的判定办法见 Bond 与 Levine 的续篇（Abelian networks II. Halting on all inputs, *Selecta Math.* **22**, 319–340, 2016，§7，[DOI](https://doi.org/10.1007/s00029-015-0192-z)）。各里程碑挂上哪个节点、哪条边，仍是图谱模型的约定，不由这条定理得出。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/36b0ee0ace9521151cc0a94adfa4b5c45c415374/experiments/quantum-geometry/ch38-structure-theorems/coprime-denominator-fractran.md)
+
 ---
 
 ## 39.8.3 形式化定义、十六项冻结定理、文献边界与十六阶定量对账 {#sec-ch39-8-3}
 
-我们将 OmegaMath 去近似重编译与全书自指结晶图谱模型、十六项冻结内核定理、外部文献与开放问题边界及精确有理核验账本正式汇总如下：
+我们将 OmegaMath 有理重编译与全书自指结晶图谱模型、十六项冻结内核定理、外部文献与开放问题边界及精确有理核验账本正式汇总如下：
 
-::: {.definition #def-ch39-omega-math-recompilation-and-atlas-closure title="OmegaMath 去近似算子重编译与自指理论图谱结晶闭环"}
-设规范齐次整数三元数载体由非零互素且首非零分量为正的四元整数组成，配齐次射线保真度核 $\kappa(p, q) = \frac{\langle p, q\rangle^2}{\lVert p\rVert^2\,\lVert q\rVert^2} \in \mathbb{Q} \cap [0, 1]$、失准度 $s = 1 - \kappa$ 与二阶幂零射流商环 $\mathbb{Q}[\eta]/(\eta^3)$。定义如下模型层面的**OmegaMath 去近似重编译与自指图谱结构**，由两层组成：
+::: {.definition #def-ch39-omega-math-recompilation-and-atlas-closure title="OmegaMath 有理算子重编译与自指理论图谱结晶闭环"}
+设规范齐次整数三元数载体由非零互素且首非零分量为正的四元整数组成，配齐次射线保真度核 $\kappa(p, q) = \frac{\langle p, q\rangle^2}{\lVert p\rVert^2\,\lVert q\rVert^2} \in \mathbb{Q} \cap [0, 1]$、失准度 $s = 1 - \kappa$ 与二阶幂零射流商环 $\mathbb{Q}[\eta]/(\eta^3)$。定义如下模型层面的**OmegaMath 有理重编译与自指图谱结构**，由两层组成：
 
 1. **对象层有理重编译映射**：将单步正矢作用量映射为 $2s \in \mathbb{Q} \cap [0, 2]$，模型自对偶中点锁相取为 $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$，记忆分类映射为 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$，$j = 2$ 平面四配位 $d^8$ 空穴映射为有理无迹四极张量 $\mathbf{Q}_{\mathrm{phys}}(5d^8) \in \mathbb{Q}^{3\times 3}$，并将奇素数 $p \equiv 1 \pmod 4$ 素旋子赫克和算子 $\widehat{T}_p$ 在非平凡整自旋多项式壳 $f\in\bigoplus_{j=1}^{\infty}(\mathcal{V}_j\otimes\mathcal{V}_j^*)$ 上的临界谱平衡写为有理二次型 $4p\langle f, f\rangle_{\mathbb{Q}} - \langle \widehat{T}_p f, \widehat{T}_p f\rangle_{\mathbb{Q}} \ge 0$；
 2. **元数学层图谱结晶轨迹**：以有限有向无环图 $\mathcal{G}_m = (V_m, E_m)$（顶点取自 $12$ 枚规范射影赫维茨单位元 $\mathcal{H}(\mathbb{Z})^\times / \{\pm 1\}$，边标有输运见证 $g = [o, a, b]$）配带号素指数寄存器 $N_m \in \mathbb{Q}_+$ 演化，每步结构时间增量定义为 $\Delta\tau_m := \Delta\mathcal{I}_{\mathrm{Schur}, m} + \Delta b_{1, m}$（其中 $\Delta\mathcal{I}_{\mathrm{Schur}, m} = \lVert v_{m,\perp}\rVert^2 / \lVert v_m\rVert^2 \in \mathbb{Q}_{\ge 0}$，$b_1 = \lvert E_m\rvert - \lvert V_m\rvert + c_m$）；当重写扫描不再改变 $(\mathcal{G}_m, N_m)$ 且满足 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0,\; \Delta\tau = 0$ 时，称图谱抵达**自指结晶不动点**。
@@ -179,7 +200,7 @@ $$
 :::
 
 ::: proof
-第 1 组由秩五格拉姆嵌入与单位四元数闭链连通非交换子群满射性、$\mathbb{H} \cong \mathbb{C}^2$ 辛旋量等距与秩一玻恩迹约化、双步切比雪夫归纳，以及 $z + \sin z$ 在闭单位圆盘上的压缩不动点解析逆 $g$（在 $\lvert w\rvert < \frac{7}{4}$ 上解析）与端点函数 $y \mapsto \sin g(y/2)$ 在半径 $\frac{13}{4} > \pi$ 的圆盘上的幂级数展开证得。第 2 组由正交归一基格拉姆核分解配伯恩赛德乘积满射定理（雅可比森稠密定理加舒尔引理）、加权迹配对非退化性、有向镖对合求和与欧拉维数计数，以及四面体上边缘四面分解配平均值抽屉原理给出。第 3 组由厄米分块配方法、正交幂等元交叉乘积归零、严格子空间链维数单调单射计数及自然数基数降链稳定引理导出。第 4 组由自然素指数账本的格罗滕迪克局部化泛性质、罗杰斯部分递归编码不动点包装、依值存在性见证提取，以及偶雅可比 $\theta$ 尾项指数衰减梅林积分拆分与留数消去完成。完整证明由 Lean 内核检查。
+第 1 组由秩五格拉姆嵌入与单位四元数闭链连通非交换子群满射性、$\mathbb{H} \cong \mathbb{C}^2$ 辛旋量等距与秩一玻恩迹约化、双步切比雪夫归纳，以及 $z + \sin z$ 在闭单位圆盘上的压缩不动点解析逆 $Z(w)$（在 $\lvert w\rvert < \frac{7}{4}$ 上解析）与端点函数 $y \mapsto \sin Z(y/2)$ 在半径 $\frac{13}{4} > \pi$ 的圆盘上的幂级数展开（系数就是第 1 组的 $a_n$）证得。第 2 组由正交归一基格拉姆核分解配伯恩赛德乘积满射定理（雅可比森稠密定理加舒尔引理）、加权迹配对非退化性、有向镖对合求和与欧拉维数计数，以及四面体上边缘四面分解配平均值抽屉原理给出。第 3 组由厄米分块配方法、正交幂等元交叉乘积归零、严格子空间链维数单调单射计数及自然数基数降链稳定引理导出。第 4 组由自然素指数账本的格罗滕迪克局部化泛性质、罗杰斯部分递归编码不动点包装、依值存在性见证提取，以及偶雅可比 $\theta$ 尾项指数衰减梅林积分拆分与留数消去完成。完整证明由 Lean 内核检查。
 :::
 
 ::: {.remark #rem-ch39-hecke-ramanujan-ligand-kleene-literature title="晶体场 d⁸ 分裂、拉马努金图赫克谱界、克林递归定理与 FRACTRAN 文献及开放问题边界"}
@@ -215,8 +236,8 @@ $$
 
 **渡河的平直竹筏在 `[a, c, c] = a` 中悄然化尽，球面上只留十二颗整数晶核咬合成环——语言与对象同构，证明与运行合一，理解宇宙的过程本身，就是宇宙在观察者内部完成的一次零公理有理结晶！**
 
-在下面的完整三维实验室中，依次巡览六大支柱去近似重编译、金 $5d^{10}/5d^8$ 四极切片、$p = 5$ 赫克—拉马努金有理半正定壳、十二晶核 Atlas 有向无环图结晶与五素数 $\Omega$-FRACTRAN 停机五张实验卡，亲手推动里程碑滑杆从 `M1` 走到 `M16`，目睹品红平直脚手架（$\pi, e, \varphi, \infty, \lim$）在 `M13` 尽数蒸发、五座素数塔在 `M16` 锁定于 $N_{16} = 22$ 与 $\tau = \frac{155}{12}$ 的零泄漏自指不动点：而在继续迈向本章后半段综合与全书[终章 在所有的球之外](coda.md)之前，让我们步入下一节 **[§39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)**，直抵贯穿全书的“正性”最朴素的几何字面本相——见证处处向外鼓起的圆弧严格外凸性如何化作 `64 → 64 → 64` 莫比乌斯穿喉翻面重整的满秩通行证，彻底终结无限缩微俄罗斯套娃并同轴咬合全书七环！
+在下面的完整三维实验室中，依次巡览六大支柱有理重编译、金 $5d^{10}/5d^8$ 四极切片、$p = 5$ 赫克—拉马努金有理半正定壳、十二晶核 Atlas 有向无环图结晶与五素数 $\Omega$-FRACTRAN 停机五张实验卡，亲手推动里程碑滑杆从 `M1` 走到 `M16`，目睹品红平直脚手架（$\pi, e, \varphi, \infty, \lim$）在 `M13` 尽数蒸发、五座素数塔在 `M16` 锁定于 $N_{16} = 22$ 与 $\tau = \frac{155}{12}$ 的零泄漏自指不动点：而在继续迈向本章后半段综合与全书[终章 在所有的球之外](coda.md)之前，让我们步入下一节 **[§39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)**，直抵贯穿全书的“正性”最朴素的几何字面本相——见证处处向外鼓起的圆弧严格外凸性如何化作 `64 → 64 → 64` 莫比乌斯穿喉翻面重整的满秩通行证，彻底终结无限缩微俄罗斯套娃并同轴咬合全书七环！
 
 ::: {.viz src="omega-math-recompilation-atlas-sandbox" height="620"}
-完整实验室：在“OmegaMath 零公理纯有理重编译透镜 · 射影三元数 / 有理数 / $4p$ 半正定核”与“经典平直过渡脚手架对照透镜 · $\pi \cdot e \cdot \cos \cdot \sqrt{\cdot} \cdot \lim$ 蒸发前阴影”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），依次巡览六大支柱去近似重编译、`Au⁺ (5d¹⁰)` 对比 `Au³⁺ (5d⁸)` 有理四极切片、$p = 5$ 素旋子赫克算子半正定界、十二晶核 Atlas DAG 结晶与 `[a, c, c] = a` 脚手架自擦除，以及五素数 `{2, 3, 5, 7, 11}` $\Omega$-FRACTRAN 十六阶不动点停机五张实验卡，支持点选六大支柱与调节去近似度 $\beta$、切换 $5d$ 轨道空穴与十二节点旋转平均、巡检 $j \in \{0, 1/2, 1, 3/2, 2\}$ 赫克裕度 $20 - \lambda^2$ 及拖动里程碑 `M1 … M16` 滑杆与幂等回放按钮，并在底部两条对照小图中随卡片同步追踪（左图：弧度尺对比 $\kappa = \cos^2\varphi$、四极三对角元、各自旋壳 $\lambda^2$ 对上界 $4p = 20$、图谱点边环计数或素指数总方块数；右图：十六站结构时间 $\tau_m$、环路秩 $b_1$ 与平直脚手架清零曲线）。十六条冻结 Lean 声明、经典文献、自指图谱模型对照、精确分数账本与高阶自守开放边界在依据栏与理论抽屉中严格分层列出。
+完整实验室：在“OmegaMath 零公理纯有理重编译透镜 · 射影三元数 / 有理数 / $4p$ 半正定核”与“经典平直过渡脚手架对照透镜 · $\pi \cdot e \cdot \cos \cdot \sqrt{\cdot} \cdot \lim$ 蒸发前阴影”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），依次巡览六大支柱有理重编译、`Au⁺ (5d¹⁰)` 对比 `Au³⁺ (5d⁸)` 有理四极切片、$p = 5$ 素旋子赫克算子半正定界、十二晶核 Atlas DAG 结晶与 `[a, c, c] = a` 脚手架自擦除，以及五素数 `{2, 3, 5, 7, 11}` $\Omega$-FRACTRAN 十六阶不动点停机五张实验卡，支持点选六大支柱与调节去近似度 $\beta$、切换 $5d$ 轨道空穴与十二节点旋转平均、巡检 $j \in \{0, 1/2, 1, 3/2, 2\}$ 赫克裕度 $20 - \lambda^2$ 及拖动里程碑 `M1 … M16` 滑杆与幂等回放按钮，并在底部两条对照小图中随卡片同步追踪（左图：弧度尺对比 $\kappa = \cos^2\varphi$、四极三对角元、各自旋壳 $\lambda^2$ 对上界 $4p = 20$、图谱点边环计数或素指数总方块数；右图：十六站结构时间 $\tau_m$、环路秩 $b_1$ 与平直脚手架清零曲线）。十六条冻结 Lean 声明、经典文献、自指图谱模型对照、精确分数账本与高阶自守开放边界在依据栏与理论抽屉中严格分层列出。
 :::

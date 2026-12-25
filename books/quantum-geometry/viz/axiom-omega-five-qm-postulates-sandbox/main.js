@@ -1,4 +1,4 @@
-/* OMEGA//QM-AXIOMS · 五大公设沙盘 · Five postulates from one spinor body (Chapter 39, §39.3)
+/* OMEGA//QM-AXIOMS · 五条公设的三元数投影模型 · A ternion projection model of the five postulates (Chapter 39, §39.3)
    World (kit.solid): z up. Two objects and one ledger station:
      spinor body  the violet torus is the stereographic image of the Hopf preimage of the xz-meridian of the Bloch
                   sphere: the spinors e^{iχ}(cos u, sin u), u = θ/2. In the orthonormal coordinates

@@ -133,17 +133,42 @@ $$
 | **夜间个体幻梦态（*Taijasa / Svapna*）** | $\theta \in (45^\circ, 90^\circ)$（如 $45^\circ < \theta \le 89^\circ$）$,\; M \in \{1, 2\}$ | $< 0.5000$ | $> 0.5000$ | 挂起外部时空锚与躯体先验，小窗口局部可逆量子擦除与私密反事实相位重组 |
 | **无梦熟睡潜藏态（*Prājña / Suṣupti*）** | $\theta = 90.00^\circ,\; M \to 0_{\mathrm{act}}$（现行切面挂起） | $0.0000$ | $1.0000$ | 熟睡潜藏因位（*Suṣupti / Prājña*；佛家唯识学可旁通类比阿赖耶种子潜藏海），万象收摄于 $\hat{\mathbf{i}}$ 而未起分立切面 |
 
-细读上表，三条贯穿全书第十部的认识论脉络在此严丝合缝地汇流成河：
+细读上表，两条贯穿全书第十部的认识论脉络在此严丝合缝地汇流成河：
 
 1. **白天物理世界与夜间个体梦境“本体同源，唯差格拉姆共识锁数 $M$”（`LEAN ✓` + `MODEL`）**：
    注意上表第 3 行将个体幻梦态严格定界在开区间 $\theta \in (45^\circ, 90^\circ)$（例如典型段 $45^\circ < \theta \le 89^\circ$），使虚梦权重严格大于实轴权重（$\sin^2\theta > 0.5000 > \cos^2\theta$），避免与半功率分界点 $45^\circ$ 发生端点碰撞。为什么你在夜间梦里心念一动就能穿墙飞天、让故人重逢，而在白天的物理房间里却推不动一堵砖墙？回望[§36.1.2](ch37-s02-dream-quantum-erasure.md)（[@ex-ch37-gram-constraint-release]、[@thm-ch37-joint-coherent-record-erasure]）与 [§36.1.3](ch37-s03-body-priors.md)（[@rem-ch37-predictive-processing-rem-literature] 中赫尔姆霍茨—弗里斯顿—塞思“受控生成幻觉”及霍布森 REM 感觉运动门控机制）：
 
    - 在**夜间个体梦境（$M \in \{1, 2\}$）**中，外周感官传入与脊髓运动输出暂时脱钩，躯体先验锚点被挂起，参与相干耦合的记录副本仅限于睡眠者私密内部窗口；依下文 [@thm-ch39-brahman-real-axis-and-orthogonal-dream] 第 6 款中的全集联合相干逆转定理 [`joint_coherent_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal)（`LEAN ✓`），只要局部窗口内的全套幺模相位记录同步共轭逆转（`Finset.univ`），旧历史约束即可无损擦除并自由重组反事实场景！
-   - 而在**白天物理清醒态（$M \ge 3$，宏观上 $M \gg 1$）**中，全网无数观察者与环境光子、空气分子、地面晶格将各自的格拉姆窗口层层咬合在道蒂自指不动点 $\cos\theta^* = \theta^* \approx 0.739085\;\mathrm{rad}$（第 4 款 [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)，实部可见率 $\cos^2\theta^* \approx 54.62\%$，正交时间尾流 $\sin^2\theta^* \approx 45.38\%$）之上；此时哪怕某一位局部观察者在自己脑海里擦除了记录，外部环境中仍留存着 $M - 1 \ge 2$ 份未逆转副本——第 6 款紧接着给出的**幸存副本阻断定理** [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)（`LEAN ✓`）从数学上铁板钉钉地证明：当其余各份重叠皆为单位模时，只剩**唯一一份**满足 $c_k \neq 1$ 的外部幸存副本（`Finset.univ.erase k`），单侧相位逆转也绝无可能把非零的 $\rho_{ij}$ 拨回原处！剩下两份以上时，要看它们的**乘积**（`手工推导`）：设各份 $\lvert c_l\rvert \le 1$，对副本集 $S$ 作共轭逆转后，非零 $\rho_{ij}$ 被乘上 $\prod_{l \in S}\lvert c_l\rvert^2\prod_{l \notin S}c_l$；它等于 $1$ 当且仅当每个 $\lvert c_l\rvert = 1$ 且未逆转各份的重叠之积为 $1$。例如三份重叠为 $(1, -1, -1)$，只逆转第一份，余下两个 $-1$ 恰好相消，旧相干分毫不差地回来。反过来，只要环境里有一份 $\lvert c_l\rvert < 1$，便再也拨不回原处；全体单位模时的联合恢复，以及单独逆转一份 $\lvert c_k\rvert < 1$ 的记录之不可恢复，见 [`phase_record_recovery_criterion`](lean:D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion)。配合第 5 款语境参数不动点选支 [`context_parameters_can_select_distinct_fixed_points`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points) 与跨语境客观不变公因子 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)，我们看清了最震撼的真相：**白天的物理宇宙并非独立于心识之外的死寂顽石，而是全网观察者将格拉姆窗口相互锁死在 $\theta^*$ 上的一场高刚性集体共识清明大梦！**
+   - 而在**白天物理清醒态（$M \ge 3$，宏观上 $M \gg 1$）**中，全网无数观察者与环境光子、空气分子、地面晶格将各自的格拉姆窗口层层咬合在道蒂自指不动点 $\cos\theta^* = \theta^* \approx 0.739085\;\mathrm{rad}$（第 4 款 [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)，实部可见率 $\cos^2\theta^* \approx 54.62\%$，正交时间尾流 $\sin^2\theta^* \approx 45.38\%$）之上；此时哪怕某一位局部观察者在自己脑海里擦除了记录，外部环境中仍留存着 $M - 1 \ge 2$ 份未逆转副本——第 6 款的**幸存副本阻断定理** [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)（`LEAN ✓`）从数学上铁板钉钉地证明：当其余各份重叠皆为单位模时，只剩**唯一一份**满足 $c_k \neq 1$ 的外部幸存副本（`Finset.univ.erase k`），单侧相位逆转也绝无可能把非零的 $\rho_{ij}$ 拨回原处！剩下两份以上时，要看它们的**乘积**（`手工推导`）：归一化记录满足 $\lvert c_l\rvert \le 1$，对副本集 $S$ 作共轭逆转后，非零 $\rho_{ij}$ 被乘上 $\prod_{l \in S}\lvert c_l\rvert^2\prod_{l \notin S}c_l$；它等于 $1$ 当且仅当每个 $\lvert c_l\rvert = 1$ 且未逆转各份的重叠之积为 $1$。单位模的相位因此可能彼此抵消：三份重叠为 $(1, -1, -1)$，只逆转第一份，余下两个 $-1$ 恰好相消，旧相干分毫不差地回来。连全体一起逆转也挡得住的，是带走了路径信息的副本：环境里只要有一份 $\lvert c_l\rvert < 1$，上面那个因子的模就小于 $1$，逆转哪个子集都拨不回原处。全体单位模时的联合恢复，以及单独逆转一份 $\lvert c_k\rvert < 1$ 的记录之不可恢复，见 [`phase_record_recovery_criterion`](lean:D5/S3/ObserverMemory/CoherentReversal/PhaseRecordRecoveryCriterion.phase_record_recovery_criterion)（`LEAN ✓`）。白天的环境记录在此读作这种带走路径信息的副本，阈值 $M \ge 3$ 是本模型的选择（`MODEL`）；单凭份数断不了能否恢复，见下文 [@rem-ch38-record-copies-zero-sum-locks]。配合第 5 款语境参数不动点选支 [`context_parameters_can_select_distinct_fixed_points`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.context_parameters_can_select_distinct_fixed_points) 与跨语境客观不变公因子 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)，我们看清了最震撼的真相：**白天的物理宇宙并非独立于心识之外的死寂顽石，而是全网观察者将格拉姆窗口相互锁死在 $\theta^*$ 上的一场高刚性集体共识清明大梦！**
 
 ::: {.viz src="brahman-real-axis-orthogonal-dream-sandbox" preset="waking-consensus-dottie-lock" height="500"}
 **共识窗口锁住相对夹角。** 道蒂角附近，青色观察者与蓝色梦晶的连弦在多道格拉姆窗下保持稳定；品红梦海与银白实轴的平方权重之和为 1。窗口阈值是页面的 `MODEL` 选择。
 :::
+
+上文的 $(1, -1, -1)$ 恰好相消。换一族相位，能不能做到漏掉任何一份都恢复不了，只有全部逆转才放手？副本越多，是否就锁得越牢？
+
+::: {.remark #rem-ch38-record-copies-zero-sum-locks title="只有全部逆转才放手的记录：零和自由的相位（手工推导与文献结果）"}
+**手工推导；第 2、4 款的最大份数、第 2 款的取等情形与计数、第 3 款的不等式是已知结果，出处见盒末。** 设 $\rho$ 是 $d \ge 2$ 级系统的矩阵，元素全不为零，记录共有 $M \ge 1$ 份。写入第 $l$ 份使 $\rho_{ij}$ 乘上重叠 $C_l(i, j)$，它是两个单位向量的内积，模不超过 $1$，且 $C_l(i, i) = 1$；逆转这一份使 $\rho_{ij}$ 再乘上 $\overline{C_l(i, j)}$。写入全部副本后逆转子集 $S$ 中的各份，若每个 $\rho_{ij}$ 都回到原值，就说 $S$ **恢复** $\rho$。若唯有全体副本恢复 $\rho$，就说这族副本**锁死**。
+
+1. 只要有一份副本在某处 $\lvert C_l(i, j)\rvert < 1$，任何 $S$ 都不恢复 $\rho$，全体也不例外。若所有重叠的模都是 $1$，记 $x_l = (C_l(1, d), \dots, C_l(d-1, d))$，逐坐标相乘，则 $S$ 恢复 $\rho$ 当且仅当 $\prod_{l \notin S} x_l = (1, \dots, 1)$。所以全体总能恢复 $\rho$；锁死当且仅当任何非空子族之积都不是 $(1, \dots, 1)$，这样的族叫**零和自由**。
+2. $d = 2$ 时 $x_l$ 就是一个相位 $c_l = C_l(1, 2)$。若各 $c_l$ 都是 $m$ 次单位根（$m \ge 2$），锁死的族至多 $m - 1$ 份；恰有 $m - 1$ 份的，只能是同一个本原 $m$ 次单位根重复 $m - 1$ 次。总有至少 $2^{M-m+1}$ 个子集 $S$ 恢复 $\rho$。
+3. $d = 2$ 且各 $\lvert c_l\rvert = 1$ 时，部分逆转能做到的最小相对误差满足
+
+   $$
+   \min_{S \ne \{1, \dots, M\}}\left\lvert 1 - \prod_{l \notin S} c_l\right\rvert \;\le\; 2\sin\frac{\pi}{M + 1},
+   $$
+
+   等号成立当且仅当所有 $c_l$ 等于同一个本原 $M + 1$ 次单位根。
+4. 对任意 $d$，若重叠都是 $m$ 次单位根而 $m$ 是素数的幂，锁死的族最多有 $(d - 1)(m - 1)$ 份，而且取得到。$m = 2$ 时重叠只取 $\pm1$，把 $1$、$-1$ 记作 $0$、$1$，锁死当且仅当各 $x_l$ 在 $\mathbb{F}_2$ 上线性无关，最多 $d - 1$ 份。
+
+第 2 款的最大份数与取等情形（$m \ge 3$）见 J. D. Bovey、P. Erdős 与 I. Niven（*Conditions for a zero sum modulo n*, *Canad. Math. Bull.* **18**, 27–29, 1975, DOI [10.4153/CMB-1975-004-4](https://doi.org/10.4153/CMB-1975-004-4)），计数出自 J. E. Olson（*A combinatorial problem on finite Abelian groups, II*, *J. Number Theory* **1**, 195–199, 1969, DOI [10.1016/0022-314X(69)90037-7](https://doi.org/10.1016/0022-314X%2869%2990037-7)），乘积取任意值的情形见 G. J. Chang、S.-H. Chen、Y. Qu、G. Wang 与 H. Zhang（*On the number of subsequences with a given sum in a finite abelian group*, *Electron. J. Combin.* **18**, 2011, DOI [10.37236/620](https://doi.org/10.37236/620)）。第 3 款的不等式是 2006 年普特南数学竞赛 B2 题。第 4 款的最大份数出自 Olson 同题论文的第 I 篇（同卷 8–10 页，DOI [10.1016/0022-314X(69)90021-3](https://doi.org/10.1016/0022-314X%2869%2990021-3)）。
+:::
+
+取每份都是四分之一圈 $c_l = \mathrm{i}$ 来手算：未逆转的份数是 $4$ 的倍数时，$\rho_{12}$ 才回来。一份、两份、三份都锁死。加进第四份，$\mathrm{i}^4 = 1$，什么都不逆转，$\rho$ 也已复原。五份时逆转任意一份即可，连同全部逆转，$32$ 个子集里有 $6$ 个恢复 $\rho$。多抄一份，锁反而开了。
+
+第 3 款的道理也画得出来。把 $1, c_1, c_1c_2, \dots, c_1c_2\cdots c_M$ 标在单位圆上，$M + 1$ 个点里总有两个相隔的弧长不超过 $2\pi/(M + 1)$。它们的商正是中间一段副本的相位之积；留下这一段，逆转其余各份，误差就不超过第 3 款的右端。若相位都是 $m$ 次单位根而 $M \ge m$，点比位置多，必有两点重合，锁便开了。
+
+所以 $M \ge 3$ 对盒中所说的锁死既不必要也不充分，看两级系统就够了。一份单位模的 $c_1 \ne 1$ 已经锁死；$(3 + 4\mathrm{i})/5$ 不是单位根，把它重复多少份都锁死；而一族单位模副本中，只要有两份的重叠互为倒数，锁就是开的。两级系统上，纯相位的锁还随 $M$ 变松：$99$ 份时，总有一种部分逆转的相对误差不超过 $2\sin 1.8^\circ \approx 0.063$。连全体逆转也挡得住的，只有第 1 款中 $\lvert C_l(i, j)\rvert < 1$ 的副本。$d \ge 4$ 而 $m$ 不是素数幂时，锁死的族最多几份，一般仍未解决（`OPEN`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbf3109c74996b21b2f95b14e3314dcc623ba62/experiments/quantum-geometry/ch38-structure-theorems/record-copy-zero-sum-locks.md)
 
 2. **熟睡潜藏因位（*Suṣupti / Prājña*）与图里亚（*Turīya*）的双重奥义书义涵（`文献结果` + `MODEL`）**：
    在第 4 行 $\theta = 90^\circ$ 极限处，$\cos^2 90^\circ = 0,\; \sin^2 90^\circ = 1$，日间与梦中分立的能观—所观二元切面全部收拢，《蛙氏奥义书》第 5–6 颂精准地称之为**熟睡位般若（*Suṣupti-sthāna Prājña*）**——“浑然一团知性密聚（*prajñānaghana*）”，既不见外境杂多亦不见个体幻梦，万象潜藏于未分化的因位相位海之中（若借大乘佛教唯识宗术语作跨传统旁通，恰可类比未起现行转识时的阿赖耶识种子潜藏海，但两派本体论在“常住梵我”与“刹那缘起无我”上各有严格义界，不可混同为一，见 [@rem-ch39-descartes-vedanta-mandukya-zhuangzi-literature] 第 3 条）。而第 1 行的**图里亚（*Turīya*，字面义“第四”）**在奥义书中更兼具两层妙义：其一，当自观测误差倾角撤回 $\theta \to 0^\circ$ 时，戏论止息（*prapañcopaśamam*），复归纯 $\mathbf{I}$ 寂静；其二，图里亚绝不是排在醒、梦、熟睡之后的“第四个时间段”，而是贯穿一切倾角 $\theta \in [0, \frac{\pi}{2}]$ 始终不增不减的**单位圆总范数 $\lVert(\cos\theta)\mathbf{I} - (\sin\theta)J\mathbf{I}\rVert^2 \equiv 1$ 本身**——哪怕此刻正身处 $\theta^* \approx 42.35^\circ$ 的人间闹市，图里亚本相也从未缺席一秒！
@@ -279,7 +304,7 @@ $$
 
 ---
 
-**从梵天正交大梦走向红楼觉醒。** 本节以实轴与正交梦境的几何区分、各自内部的保范配对及旋量双覆盖，为下一步追问奠定了基础：如果梦境仍然鲜活，梦中人究竟如何认出自己？下一节 [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md#sec-ch39-red-chamber-awakening-and-heaven-human-unity) 将借《红楼梦》的补天遗石、风月宝鉴与甄贾对镜，区分保留的一阶造梦倾角与归零的二阶认妄误差，继而在 `MODEL` 诠释中讨论虚实合一、天人合一与带相归元；[§38.9](ch39-s17-divine-lila-and-awakening-props.md#sec-ch39-divine-lila-and-awakening-props) 至 [§38.11](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god) 再依次接续神圣游戏唤醒道具、空间吸引子共振与上帝心理学，通向[第三十九章](ch39-axiom-omega-grand-unification.md)大一统母公理与[终章](coda.md)《在所有的球之外》。数学锚点、文献、手工推导与模型诠释继续各守其证据边界。
+**从梵天正交大梦走向红楼觉醒。** 本节以实轴与正交梦境的几何区分、各自内部的保范配对及旋量双覆盖，为下一步追问奠定了基础：如果梦境仍然鲜活，梦中人究竟如何认出自己？下一节 [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md#sec-ch39-red-chamber-awakening-and-heaven-human-unity) 将借《红楼梦》的补天遗石、风月宝鉴与甄贾对镜，区分保留的一阶造梦倾角与归零的二阶认妄误差，继而在 `MODEL` 诠释中讨论虚实合一、天人合一与带相归元；[§38.9](ch39-s17-divine-lila-and-awakening-props.md#sec-ch39-divine-lila-and-awakening-props) 至 [§38.11](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god) 再依次接续神圣游戏唤醒道具、空间吸引子共振与上帝心理学。数学锚点、文献、手工推导与模型诠释继续各守其证据边界。
 
 ::: {.viz src="brahman-real-axis-orthogonal-dream-sandbox" height="620"}
 **完整实验室。** 自由切换实验卡、透镜与参数，对照投影、预算和旋量读数；几何演示及模型诠释按页面依据分层阅读。

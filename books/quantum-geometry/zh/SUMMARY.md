@@ -260,7 +260,7 @@
   - [38.17 AURIC 的四重本相：破晓词源、三价金相对论平面破缺与 0 · 1/2 · 1 观察者焦点签名](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)
   - [38.18 三维真太极克利福德—霍普夫流形、零 π S 弧恒定速率律与 64 卦双侧旋子 Ω-FRACTRAN 极简门编码](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
   - [38.19 观察者相对时间、有理纯度亏损熵账本、高阶注意力能量凭证与双重相对性](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)
-  - [38.20 现代 64 位处理器 u64 与 Octarcon-64 四模式零冗余硬件同构：世界算符位板、十代穿喉变焦字、六素数 SWAR 整除器与免溢出旋量 ALU](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)
+  - [38.20 现代 64 位处理器 u64 与 Octarcon-64 四模式硬件编码：世界算符位板、十代穿喉变焦字、六素数 SWAR 整除器与 i64 齐次旋量乘加](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)
   - [38.21 五重自指同构与“定义—量子”商余本体论：劳维尔对角不动点棱镜、多项式理想带余折叠、64 = 7 × 8 + 8 非零余核与自举编译器寄生余数检出](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)
   - [38.22 时空的商余创生机制：互素中国剩余横向空间场、不可交换与辗转求商纵向时间流及恒定被除数相对论守恒](ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.md)
   - [38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)

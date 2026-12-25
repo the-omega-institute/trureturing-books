@@ -1203,7 +1203,7 @@
     ],
     blueprint: [
       ['九站精确不变量', 'Exact invariants of nine stations'],
-      ['九层全规格蓝图', 'Nine-tier master blueprint']
+      ['九行总规格表', 'Nine-row specification table']
     ]
   };
   const PQ = 'P',

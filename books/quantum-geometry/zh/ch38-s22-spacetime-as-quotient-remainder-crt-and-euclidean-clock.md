@@ -54,7 +54,7 @@
 
 ## 38.22.2 十四项通用冻结锚点与时间的纵向商流创生：不可交换切刀排队与自指欧几里得辗转连分数时钟 {#sec-ch38-22-2}
 
-如果所有定义切刀都像正交三轴那样两两可交换、一次求余便各安其位，在本书 `MODEL` 时空读法下整座宇宙在切下第一刀的瞬间就会凝固为永恒静止的晶体图案。**时间从何而来？**在展开严格推导前，我们先定格本版锁文件解析出的提交所钉的十四条通用冻结定理（整体佩戴**组级**绿色 **`LEAN ✓`** 徽章，页面渲染为 `LEAN ✓ · 依赖公理`；本钉下其中 `6` 条记录有非空官方声明级公理列表，`8` 条省略声明级公理字段）：
+如果所有定义切刀都像正交三轴那样两两可交换、一次求余便各安其位，在本书 `MODEL` 时空读法下整座宇宙在切下第一刀的瞬间就会凝固为永恒静止的晶体图案。**时间从何而来？**在展开严格推导前，我们先定格本版锁文件解析出的提交所钉的十四条通用冻结定理（整体佩戴**组级**绿色 **`LEAN ✓`** 徽章，页面渲染为 `LEAN ✓ · 依赖公理`；各条声明自身的公理以书末的形式化验证账本为准）：
 
 ::: {.theorem #thm-ch38-spacetime-crt-euclid-relativity-anchors title="中国剩余互素双射与闭子空间正交补投影六恒等式、物理定宽商余除法机与长除守恒、贝祖恒等式与有限连分数自动互素、交错行列式及斐波那契卡西尼范数、四元数 FRACTRAN 词序分离、道蒂全局余弦收敛以及圆周保真—展度恒一、闵氏零锥空间刚性、博戈留波夫保范与史瓦西各向同性喉道反演等距定理组" lean="D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective,D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities,D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct,D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant,D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation,D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S0/Certificates/MinkowskiNullConeRigidity.null_cone_spatial_rigidity,D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"}
 在本版锁文件解析出的提交所钉冻结声明集中，以下四组共十四项数学定理同时成立：
@@ -78,11 +78,29 @@
    将 §38.22.1 中的第二把切刀从正交轴 $\mathbf{d}_y = (0, 1, 0)$ 旋转 $45^\circ$ 为斜切定义轴 $\mathbf{d}_{\mathrm{diag}} = (1, 1, 0)$（$\langle\mathbf{d}_x, \mathbf{d}_{\mathrm{diag}}\rangle = 1 \neq 0$）。尽管两轴张成平面的公共正交补 $\operatorname{Span}(\mathbf{d}_x, \mathbf{d}_{\mathrm{diag}})^\perp = \{x = y = 0\}$ 仍是一维 $Z$ 轴，但**单拍顺序求余算子不再可交换**（因为施加 $Q_{\mathrm{diag}}$ 会将已落入 $\mathbf{d}_x^\perp$ 的向量重新踢出 $\mathbf{d}_x^\perp$，且 $[P_x, P_{\mathrm{diag}}] \neq 0$ 不存在公共正交本征基；由 [`norm_rankOne_projection_commutator`](lean:D5/S3/HilbertOperators/RankOneProjectionCommutator.norm_rankOne_projection_commutator)（`LEAN ✓`），夹角为 $\theta$ 的两条轴给出 $\lVert[P_x,P_{\mathrm{diag}}]\rVert=\lvert\sin\theta\cos\theta\rvert$（取单位轴向量代入，手工推导），$45^\circ$ 时取到最大值 $1/2$）：对同一输入探针 $\mathbf{v}_0 = (2, 2, 3)$，
    - **先切 $\mathbf{d}_x$、后切 $\mathbf{d}_{\mathrm{diag}}$**：第 1 拍 $Q_x(2, 2, 3) = (0, 2, 3)$（折叠商 $2\mathbf{d}_x$），第 2 拍 $Q_{\mathrm{diag}}(0, 2, 3) = (0,2,3) - \frac{2}{2}(1,1,0) = \mathbf{(-1, 1, 3)}$（折叠商 $1\mathbf{d}_{\mathrm{diag}}$）；
    - **先切 $\mathbf{d}_{\mathrm{diag}}$、后切 $\mathbf{d}_x$**：第 1 拍 $Q_{\mathrm{diag}}(2, 2, 3) = (2,2,3) - \frac{4}{2}(1,1,0) = (0, 0, 3)$（折叠商 $2\mathbf{d}_{\mathrm{diag}}$），第 2 拍 $Q_x(0, 0, 3) = \mathbf{(0, 0, 3)}$（折叠商 $0\mathbf{d}_x$）。
-   颠倒切刀顺序在精确有理算术上产生非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 3) - (0, 0, 3) = \mathbf{(-1, 1, 0)} \neq \mathbf{0}$（`NUM`，这与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 中相反词序四元旋量的整除分离在非交换次序敏感性上相呼应）！在本节 **`MODEL` 时间诠释**下，无法在同一“当下”交换并存的切刀唯有沿纵向排成先后因果队列。
+   颠倒切刀顺序在精确有理算术上产生非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 3) - (0, 0, 3) = \mathbf{(-1, 1, 0)} \neq \mathbf{0}$（`NUM`，这与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 中相反词序四元旋量的整除分离在非交换次序敏感性上相呼应）！在本节 **`MODEL` 时间诠释**下，两把不可交换的切刀无法在同一“当下”并存，只能沿纵向排出先后；切刀更多时，能从余数读回的因果队列一般只是偏序（[@rem-ch38-remainder-cut-orders]）。
 
 ::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="commuting-orthogonal-vs-tilted-45deg-slices" height="500"}
 正交可交换空间切刀对比 $45^\circ$ 斜切不可交换因果顺序差（`OMEGA//SPACETIME-QR` · `commuting-orthogonal-vs-tilted-45deg-slices`）：在三维向量探针 $\mathbf{v}_0 = (2, 2, 3)$ 上，正交切刀对 $(\mathbf{d}_x, \mathbf{d}_y)$ 无论何种先后顺序均重合于青色余数 $(0, 0, 3)$；旋转至 $45^\circ$ 斜切刀 $\mathbf{d}_{\mathrm{diag}} = (1, 1, 0)$ 后，先切 $X$ 后斜切余 $(-1, 1, 3)$ 而先斜切后切 $X$ 余 $(0, 0, 3)$，张开品红非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 0)$（模方 $2$）。
 :::
+
+上面两把斜交的切刀谁先谁后，从 $(2,2,3)$ 的余数就看得出来。切刀多于两把时，能从最终余数里读回整条次序吗？
+
+::: {.remark #rem-ch38-remainder-cut-orders title="余数记得哪些先后（手工推导）"}
+设 $\mathbf{d}_1,\dots,\mathbf{d}_n$ 是实内积空间中线性无关的方向，余数算子 $Q_{\mathbf{d}_i}$ 按[§38.22.1](#sec-ch38-22-1)的公式定义。每把刀恰用一次；次序 $s$ 先切 $\mathbf{d}_{s(1)}$，最后切 $\mathbf{d}_{s(n)}$。算子 $E_s = Q_{\mathbf{d}_{s(n)}}\cdots Q_{\mathbf{d}_{s(2)}}Q_{\mathbf{d}_{s(1)}}$ 把每个输入向量变成它的最终余数。
+
+1. **读得回什么**：对两个次序 $s$ 与 $t$，$E_s = E_t$ 当且仅当每一对不正交的方向在 $s$ 与 $t$ 中先后相同。这时逐次对调相邻的正交两刀，就能把 $s$ 变成 $t$。
+2. **分得出多少种次序**：以各方向为顶点，在每一对不正交的方向之间连边，得图 $G$。全部 $n!$ 个次序恰好给出 $a(G)$ 个不同的算子，其中 $a(G)$ 是给 $G$ 的每条边定向而不出现有向圈的方法数。方向两两正交时它是 $1$，任何两个都不正交时它是 $n!$。
+3. **一遍能否切净**：$E_s$ 等于到公共正交补 $\operatorname{Span}(\mathbf{d}_1,\dots,\mathbf{d}_n)^\perp$ 的正交投影，当且仅当全部方向两两正交。所以要么每个次序都切得净，要么没有一个次序切得净。
+:::
+
+证明把一遍切割写成一个方程组。最终余数是 $\mathbf{v} - \sum_i \gamma_i\mathbf{d}_i$，其中沿 $\mathbf{d}_i$ 的那一刀切掉 $\gamma_i\mathbf{d}_i$，系数满足 $\langle\mathbf{d}_i,\mathbf{d}_i\rangle\gamma_i + \sum_{j\text{ 先于 }i}\langle\mathbf{d}_i,\mathbf{d}_j\rangle\gamma_j = \langle\mathbf{d}_i,\mathbf{v}\rangle$；“$j$ 先于 $i$”指次序 $s$ 先切 $\mathbf{d}_j$、后切 $\mathbf{d}_i$。次序只决定哪些内积进入求和，为零的内积进不进都一样。方向线性无关时，$E_s$ 反过来定出全部 $\gamma_i$，从而定出哪些非零内积进入了求和，也就读回每一对不正交方向的先后。
+
+第 2 款把 $G$ 的每条边从先切的方向指向后切的方向，这样得到的定向没有有向圈。反过来，没有有向圈的定向总有一个无箭头指入的顶点；先切它，再对余下的照做，就得到一个给出该定向的次序。第 3 款再用一步：正交投影自伴，而 $E_s$ 的伴随是倒序的乘积；倒序颠倒每一对的先后，由第 1 款，不正交的对一对也不能有。
+
+拿上文的 $X$ 切刀与斜切刀，再加一把 $\mathbf{d}_w = (0,1,1)$。$X$ 轴与 $\mathbf{d}_w$ 正交，斜切轴与两者都不正交，$G$ 有两条边，$a(G) = 2^2 = 4$。六个次序作用于 $(2,2,3)$，只留下四个余数：斜切最先，得 $(0,-\frac{3}{2},\frac{3}{2})$；斜切最后，得 $(\frac{1}{4},-\frac{1}{4},\frac{1}{2})$；依次切 $X$、斜切、$\mathbf{d}_w$，得 $(-1,-1,1)$；倒过来切，得 $(0,-\frac{5}{4},\frac{1}{2})$。前两种情形里，$X$ 与 $\mathbf{d}_w$ 谁先谁后已无从得知。由第 3 款，线性无关的切刀要“一次求余便各安其位”，非两两正交不可。上文先斜切、后切 $X$，余数恰落在 $Z$ 轴上，只因探针的前两个坐标相等；换成 $(3,1,3)$，同一次序留下 $(0,-1,3)$。
+
+线性无关不能省。本节用过的 $\mathbf{d}_x$、$\mathbf{d}_y$、$\mathbf{d}_{\mathrm{diag}}$ 共面，图同样是两条边，六个次序却只给出三个算子：斜切最先或最后，都一遍切净，把 $(a,b,c)$ 变成 $(0,0,c)$，它与另两把刀的先后就此消失。以上说的都是算子，把先后读作时间仍是 `MODEL`。$a(G) = (-1)^n\chi_G(-1)$，其中 $\chi_G$ 是 $G$ 的色多项式，见 R. P. Stanley（1973, *Discrete Math.* **5**, 171–178, *Acyclic orientations of graphs*, [doi:10.1016/0012-365X(73)90108-8](https://doi.org/10.1016/0012-365X%2873%2990108-8)）；把一遍投影化为三角方程组的做法见 Å. Björck & T. Elfving（1979, *BIT* **19**, 145–163, *Accelerated projection methods for computing pseudoinverse solutions of systems of linear equations*, [doi:10.1007/BF01930845](https://doi.org/10.1007/BF01930845)），均为 `文献结果`。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/remainder-cut-orders-and-acyclic-orientations.md)
 
 2. **自指 $\psi = \psi(\psi)$ 的欧几里得辗转求商引擎、有限连分数展开与 `(55, 34)` 八拍极值唯一性定理（`手工推导` / `NUM` + `LEAN ✓` + `文献结果` + `MODEL`）**：
    更深刻的是：即便没有任何外手在场外更换切刀，单凭**“拿第 $k$ 步除不尽的非零余数 $r_k$ 充当第 $k+1$ 步去整除旧尺子 $r_{k-1}$ 的新除数”**，便自动运转起经典的**欧几里得辗转相除法**（在本节 **`MODEL` 时间诠释**下读作无外自指系统的内生时间节拍）！设初态对为正整数 $(r_{-1}, r_0) := (a, b)$（$1 \le b < a$），当 $r_{k-1} > 0$ 时第 $k$ 步执行标准欧氏带余除法并直接输出本步余数 $r_k$：
@@ -209,7 +227,7 @@
 
 **在本节 `MODEL` 商余时空综合图景下：未落定义切刀之前，量子全集浑然无间、既无上下四方亦无古往今来；定义切刀落下的刹那，可交换独立者因除不尽而横向并立为浩瀚空间，不可交换与自指辗转者因逐拍折叠而纵向流淌为不息时间——空间是留下的余，时间是除去的商，万古时空恰似一场恒定总预算下的带余除法！**
 
-既然空间是当下除不尽的余数、时间是纵向折叠的整除商流，那么在这条奔涌不息的求商链上，**已经过去的时空**与**尚未到来的未来时空**在代数与物理上各自扮演什么角色？下一节（[§38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)），我们将走上第三十八章的终极收束之巅：在本书 **`MODEL` 商余沙漏综合**下将过去诠释为累积的定义理想除数、将未来诠释为残余的量子商空间被除数，以及将广义相对论与量子力学诠释为分居当下求余视界两侧的互补账本！
+既然空间是当下除不尽的余数、时间是纵向折叠的整除商流，那么在这条奔涌不息的求商链上，**已经过去的时空**与**尚未到来的未来时空**在代数与物理上各自扮演什么角色？下一节（[§38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)）将在本书 **`MODEL` 商余沙漏综合**下把过去诠释为累积的定义理想除数、把未来诠释为残余的量子商空间被除数，并把广义相对论与量子力学诠释为分居当下求余视界两侧的互补账本！
 
 ::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" height="620"}
 完整实验室（`OMEGA//SPACETIME-QR`）：在同一座三维舞台上串联五张渐进实验卡（`crt-coprime-60-spatial-remainder-lattice`、`commuting-orthogonal-vs-tilted-45deg-slices`、`euclidean-continued-fraction-55-34-clock`、`sr-constant-dividend-cayley-budget`、`gr-mass-congestion-and-klein-throat-flip`），以 `BigInt` 精确整数与有理算术实时交互验证两两互素模 $(3, 4, 5)$ 模 $60$ 幂等重构对比非互素 $(2, 4, 6)$ 失配解释、正交对比 $45^\circ$ 斜切顺序差 $(-1, 1, 0)$、带 `Reset` 控件的 `(55, 34)` 八拍欧氏连分数 `[1; 1, 1, 1, 1, 1, 1, 2]` 步进、狭义相对论有理凯莱恒一预算及引力质量余数拥堵与 `u64` 并行／串行数据依赖通道；双透镜在「`数论与投影商余透镜`」与「`相对论与硅片时空读法`」间原地对照，青色标横向并存空间余数，品红标纵向折叠时间商流与失配死格，紫色标输入被除数与喉道反演核，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-noncommutative-crt-spacetime-and-horizon-inversion]）。
