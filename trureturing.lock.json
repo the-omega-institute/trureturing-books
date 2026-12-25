@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5a31db95829f2c4e0199ca980250d8f8840b86fb",
-  "pinned_at": "2026-12-25T10:10:09Z",
+  "commit": "dac7298b7187c139bdb595a6ba9a790199c7024a",
+  "pinned_at": "2026-12-25T11:33:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13782,6 +13782,19 @@
       "statement_id": "sha256:54fbe84e633a6079f45ef103bf95a7e5fc6d8971612eefcde6b1ec5950155c7b",
       "line": 73,
       "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement.twice_agreement_card": {
+      "module": "D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement",
+      "name": "D5.S3.ConceptDynamics.Prediction.ParityToggleAgreement.twice_agreement_card",
+      "kind": "theorem",
+      "statement_id": "sha256:51aa5935c9269eb1c5e3f2e755eb9b6126a12baec0b9e7b8ee6f2300a991752d",
+      "line": 17,
+      "signature": "theorem twice_agreement_card {Assignment : Type} [Fintype Assignment] (toggle : Assignment → Assignment) (involutive : Function.Involutive toggle) (predict target : Assignment → Bool) (preserves : ∀ x, predict (toggle x) = predict x) (reverses : ∀ x, target (toggle x) ≠ target x) : 2 * (Finset.univ.filter (fun x => predict x = target x)).card = Fintype.card Assignment",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35957,6 +35970,19 @@
       "line": 98,
       "signature": "theorem two_probe_reconstruct (f : Affine) : ⟨addCell (eval f (1, 1, 1)) (eval f (0, 0, 0)), eval f (0, 0, 0)⟩ = f",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts.xor_chart_as_affine": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffineCharts.xor_chart_as_affine",
+      "kind": "theorem",
+      "statement_id": "sha256:dfe5bf688f7bf0f9ad048a631b665cc04edb98ce6ad958599c88a281880b595f",
+      "line": 47,
+      "signature": "theorem xor_chart_as_affine (s w : BitVec 6) : let code : Fin 4096",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
