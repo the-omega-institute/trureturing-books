@@ -443,7 +443,7 @@ For $d=6$ take seven strands with $r=(3,4,5,4,4,4,3)$, twenty-seven steps per pe
 
     python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
 
-With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_6$ is still $15/8$, while $\kappa_5$ is strictly below $15/8$ by [@rem-appe-l1-five-dimensional-gap].
+With equal radii and equal speeds the construction reduces to the path powers above. The constant $\kappa_5$ is strictly below $15/8$ by [@rem-appe-l1-five-dimensional-gap]. The upper bound for $\kappa_6$ is still $15/8$, and whether $\kappa_6<15/8$ is undetermined; strands of different speeds cannot give a lower bound above $23/15$ for $d=6$, see [@rem-appe-l1-six-dimensional-strands].
 
 **Hand derivation.** For $d=5$ this upper bound is not attained on any single finite chordal graph: for every finite chordal graph $G$ there is a $C_G<15/8$ such that every admissible gain on $G$ with values in $\ell_1^5$ has a potential whose residual on every directed edge is at most $C_G$. This step treats one fixed graph; a bound that is uniform over all graphs is given in [@rem-appe-l1-five-dimensional-gap].
 
@@ -463,7 +463,7 @@ $$
 
 On the $\varepsilon$ with $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ this forces $Z_D(\varepsilon)=-1$, so $D\ne0$ and all these $\varepsilon$ agree on every nonzero coordinate of $D$. But if $s_j$ and $s_l$ differ in $h\ge3$ coordinates, these $\varepsilon$ have no coordinate in common. Assume $s_j=\mathbf 1$; the condition says that the sum of the signs on the differing coordinates exceeds the absolute value of the sum on the others. With all differing coordinates equal to $1$ the others are free. After one differing coordinate is changed to $-1$ the sum is $h-2$, and the condition still holds when the others have sum $0$ for $h=3$, or are arbitrary for $h=4$; for $h=5$ there are no others. So $s_j$ and $s_l$ differ in at most two coordinates, $\langle s_j,s_l\rangle\ge1$, and therefore $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$, a contradiction.
 
-The argument gives no gap that is uniform in the graph and no explicit value of $C_G$. [@rem-appe-l1-five-dimensional-gap] turns the equality conditions used here into quantitative estimates and obtains a uniform gap for chordal graphs of any length; no such argument has been made for $d=6$. The [full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md) also gives the optimal lower bound $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$ for the combined deficit of two edges of one triangle that enter the same vertex with directions differing in $h$ coordinates; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py) checks all $32\times32$ pairs of sign vectors in rational arithmetic. Run it from the root of the experiments repository:
+The argument gives no gap that is uniform in the graph and no explicit value of $C_G$. [@rem-appe-l1-five-dimensional-gap] turns the equality conditions used here into quantitative estimates and obtains a uniform gap for chordal graphs of any length; whether there is a uniform gap for $d=6$ is undetermined, see [@rem-appe-l1-six-dimensional-strands]. The [full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md) also gives the optimal lower bound $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$ for the combined deficit of two edges of one triangle that enter the same vertex with directions differing in $h$ coordinates; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py) checks all $32\times32$ pairs of sign vectors in rational arithmetic. Run it from the root of the experiments repository:
 
     python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
 :::
@@ -623,7 +623,62 @@ $$
 c_0\le\frac{35}{23}\Bigl(1+\frac{23}8B\Bigr)\le\frac{35}{23}+\frac{175}8S .
 $$
 
-To exceed $35/23$ by a fixed amount, the label mass created and destroyed along the way must therefore have a positive lower bound that does not depend on the length of the graph. The constant $10^{-16}$ is explicit but not optimized. The exact value of $\kappa_5$ is still unknown, and no such argument has been made for $d=6$.
+To exceed $35/23$ by a fixed amount, the label mass created and destroyed along the way must therefore have a positive lower bound that does not depend on the length of the graph. The constant $10^{-16}$ is explicit but not optimized. The exact value of $\kappa_5$ is still unknown. For the case $d=6$ see [@rem-appe-l1-six-dimensional-strands].
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
+::: {.remark #rem-appe-l1-six-dimensional-strands title="The $\ell_1$ Endpoint in Dimension Six: Directions of Equality and the Strand Limit $23/15$"}
+Keep $\kappa_6$ from [@rem-appe-lp-radius-insertion-projection-gap] and write $\lambda=\lambda(\ell_1^6)=A_6=15/8$. At present $23/15\le\kappa_6\le15/8$ is known, and whether $\kappa_6<15/8$ is undetermined. This remark records the parts of the argument in [@rem-appe-l1-five-dimensional-gap] that carry over to dimension six. Steps one and two give the directions of equality and the condition under which two of them are compatible at one vertex. Step three shows that the limit of the strands of different speeds for $d=6$ is exactly $23/15$, and that
+
+$$
+c_0\le\frac{23}{15}+\frac{1587}{40}S .
+$$
+
+Here $c_0$ is the optimal residual of any admissible gain with values in $\ell_1^6$ on a finite chordal graph, and $S$ is defined as at the end of [@rem-appe-l1-five-dimensional-gap], with $\Sigma_5$ replaced by $\Sigma_6$. Steps one and two are a manual derivation. Step three is a computer-assisted proof: the finite table it uses was verified in exact rational arithmetic by two programs that share no code, and the rest of its reasoning is a manual derivation.
+
+**Step one, the directions of equality.** For $h\in[-1,1]^6$ arrange the $|h_i|$ in increasing order as $\mu_1\le\dots\le\mu_6$. Then
+
+$$
+M_6(h)\le\frac32+\frac38\mu_2 .
+$$
+
+The function $M_6$ is convex and even in each coordinate, hence nondecreasing in the absolute value of each coordinate, so $M_6(h)\le M_6(1,1,1,1,\mu_2,\mu_1)$. Put $S_4=\varepsilon_1+\dots+\varepsilon_4$; then $\mathbb E|S_4|=\tfrac32$. When $S_4\ne0$ we have $|S_4|\ge2\ge\mu_1+\mu_2$, and the average over $\varepsilon_5,\varepsilon_6$ is $|S_4|$. When $S_4=0$, which has probability $6/16$, the average is $\max(\mu_1,\mu_2)=\mu_2$. This is the stated bound, and equality holds when four coordinates are $\pm1$. Therefore $M_6(h)=15/8$ exactly when at least five coordinates are $\pm1$, that is, when $h$ lies in the union $\mathcal S$ of the $6\cdot2^5=192$ edges of the cube $[-1,1]^6$. Quantitatively, the $\ell_\infty$ distance from $h$ to $\mathcal S$ is at most $1-\mu_2\le\tfrac83\bigl(\tfrac{15}8-M_6(h)\bigr)$. When $h$ is interior to an edge of the cube, $Z_h$ vanishes nowhere, and its sign is the sign of the part of the sum that comes from the five fixed coordinates. When $h$ is a corner, that is, $h\in\Sigma_6$, $Z_h$ vanishes at $20$ of the $64$ points $\varepsilon$.
+
+**Step two, directions of equality at one vertex.** Let $v,x,x'$ be pairwise adjacent, let $\varphi$ be nonzero on the edges $v\to x$ and $v\to x'$, let the deficits $\lambda-\mathbb E[Z_{\hat\varphi_e}r_\varepsilon(e)]$ of both edges be zero, and let their directions $\hat\varphi_e$ be $h$ and $h'$. By step one, $h,h'\in\mathcal S$, and $r_\varepsilon(v\to x)=\operatorname{sgn}Z_h(\varepsilon)$ wherever $Z_h\ne0$; the same holds for $h'$. Adding along the triangle gives $r_\varepsilon(x\to x')=r_\varepsilon(v\to x')-r_\varepsilon(v\to x)+Z_D(\varepsilon)$ with $\|D\|_1\le1$. Let $P$ be the set of $\varepsilon$ with $Z_h(\varepsilon)>0>Z_{h'}(\varepsilon)$. On $P$ we must have $Z_D(\varepsilon)=1$, so either $P$ is empty or some coordinate is constant on $P$. Call $h$ and $h'$ compatible when this condition holds.
+
+Among the coordinates fixed at $\pm1$ in both $h$ and $h'$, let $q$ be the number where the signs differ. Exchanging $h$ and $h'$ turns $P$ into $-P$, and sign changes only transform $P$. So we may assume that all fixed coordinates of $h$ equal $1$ and that, if exactly one of the two is a corner, it is $h$. Let $b$ be the sum of $\varepsilon$ over these $q$ coordinates and $a$ its sum over the other coordinates fixed in both. If $h'$ is free at $j$ and $h_j=1$, put $u=\varepsilon_j$; if $h$ is free at $i$ and $h'_i=\pm1$, put $w=h'_i\varepsilon_i$. The numbers $t,t'\in(-1,1)$ are the values of the free coordinates of $h,h'$.
+
+| Case | Condition for $P$ | $\langle h,h'\rangle$ | Compatible exactly when |
+|---|---|---|---|
+| both corners | $a+b>0>a-b$ | $6-2q$ | $q\le3$ |
+| same free coordinate | $a+b>0>a-b$ | $5-2q+tt'$ | $q\le2$ |
+| only $h$ a corner | $u+a+b>0>a-b$ | $5-2q+t'$ | $q\le2$ |
+| free coordinates $i\ne j$ | $u+a+b>0>w+a-b$ | $4-2q\pm t+t'$ | $q\le1$ |
+
+First let $q$ be at most the number in the table. Suppose that $q\ge1$ and that some $\varepsilon\in P$ has $b\le q-2$. In the first case this forces $b=1$ and $a=0$, but $a+b$ is even. In the second case $b\le0$, which contradicts $b>|a|$. In the third case $a<b\le0$ and $a+b$ is odd, so $u+a+b\le2b\le0$. In the fourth case $b=-1$ and $a$ is odd and positive, so $w+a-b>0$. All of these are impossible, so every coordinate with opposite signs equals $1$ on $P$. For $q=0$ the set $P$ is empty in the first three cases, and the fourth case forces $a=0$, $u=1$, $w=-1$.
+
+Now let $q$ be larger. Take $b=q$ and $|a|\le1$. The conditions hold for both values of $u$ and of $w$, so $u$, $w$, every coordinate with equal signs and the common free coordinate take both values, and the coordinates with opposite signs take the value $1$. Next set any one coordinate with opposite signs to $-1$, so that $b=q-2$. In the first two cases take $|a|\le1$. In the third case take $u=1$ and $a=0,1,0$ for $q=3,4,5$ respectively. In the fourth case take $u=1$, $w=-1$ and $a=0,-1,0$ for $q=2,3,4$ respectively. The conditions hold each time, so no coordinate is constant on $P$.
+
+Hence compatible directions satisfy $\langle h,h'\rangle\ge0$, with equality only when $h,h'\in\Sigma_6$ differ in exactly three coordinates. Since $\|h\|_2^2\ge5$, the outgoing edges at the first vertex that carries a nonzero $\varphi$ cannot all attain equality; otherwise $0=\|\sum_jm_jh_j\|_2^2\ge5\sum_jm_j^2>0$. For a fixed finite chordal graph $G$, the bound $\tfrac{15}8(1-2/|V|)$ of [@rem-appe-l1-low-dimensional-no-gap] is already strictly below $15/8$; what is obtained here is a local condition that does not depend on the size of the graph.
+
+**Step three, the limit of the strands and a general inequality.** For a minimal zero-sum subset $Z$ of $\Sigma_6$ with normalized coefficients $\alpha_s$, let $\tau(Z)$ be the least constant $C$ for which there are $f_{st}=-f_{ts}\in\mathbb R^6$ with $\sum_tf_{st}=\alpha_ss$ and $\sum_t\|f_{st}\|_\infty\le C\alpha_s$ for every $s\in Z$. By linear programming duality, $\tau(Z)$ is also the largest value of $\sum_s\alpha_s\langle s,x_s\rangle$ subject to $\|x_s-x_t\|_1\le\rho_s+\rho_t$, $\rho_s\ge0$ and $\sum_s\alpha_s\rho_s=1$. Under permutations and sign changes of the coordinates, the minimal zero-sum subsets form $55$ orbits; those with $2,4,5,6,7$ vectors number $1,3,2,12,37$ respectively. When the zero-sum coefficients are written as coprime positive integers, their sum is at most $18$, so every normalized coefficient is at least $1/18$. The largest value of $\tau(Z)$ is $23/15$, attained by exactly two orbits. Two programs that share no code each enumerated all orbits and, for every orbit, verified in rational arithmetic one family $f_{st}$ and one family $x_s,\rho_s$ that give the same value, so all $55$ constants are exact.
+
+The layer-cake decomposition and the grouping in step five of [@rem-appe-l1-five-dimensional-gap], and the summation in step six, also hold for $\Sigma_6$; one only replaces $35/23$ by $23/15$ and the bound $10$ on the sum of the coefficients by $18$. For strands of different speeds this gives
+
+$$
+-\sum_a\langle F_a,x_a\rangle\le\frac{23}{15}\sum_ar_a\|F_a\|_\infty .
+$$
+
+So for every choice of points, speeds and flow, the limit of the ratio as $T\to\infty$ is at most $23/15$, and the limit for the seven strands in [@rem-appe-lp-radius-insertion-projection-gap] is exactly this value.
+
+For a general admissible gain, the label mass that disappears along the way and the label mass that is created each amount to $S/2$. Every group is eventually dissolved, and each unit of mass that disappears dissolves groups of total weight at most $18$. So the total weight of all groups satisfies $B\le18\cdot\tfrac S2=9S$, and
+
+$$
+c_0\le\frac{23}{15}\Bigl(1+\frac{23}8B\Bigr)\le\frac{23}{15}+\frac{1587}{40}S .
+$$
+
+Therefore, if $\kappa_6=15/8$, then along every sequence of admissible gains whose optimal residuals tend to $15/8$ the lower limit of $S$ is at least $\tfrac{41}{4761}$; excluding this would prove $\kappa_6<15/8$. For $d=5$, steps two to four of [@rem-appe-l1-five-dimensional-gap] use the conditions of near equality to show that $S$ is small. These steps do not carry over to $d=6$ as they stand, for two reasons. First, labels can differ in three coordinates. The vector $s=\mathbf 1$ is orthogonal to the vector $s'$ obtained by reversing the first three coordinates. With $D=e_1$, and with the values of $r_\varepsilon$ on the two edges chosen equal wherever $Z_s$ or $Z_{s'}$ vanishes, $|r_\varepsilon(x\to x')|\le1$ holds everywhere, so the constraints of one triangle do not exclude this pair of labels. The tables (a) to (e) would have to be redone over $\Sigma_6$, together with the directions interior to the edges of the cube and the unconstrained values at the zeros of the corners; this is not done here. Second, the layer-cake decomposition of a direction $h$ interior to an edge of the cube splits its mass between the two endpoints in the proportions $(1+t)/2$ and $(1-t)/2$, while for $r_\varepsilon=\operatorname{sgn}Z_h$ the deficit is zero for every $t$. So the deficits of the single edges alone do not control $S$; the conservation at the vertices is needed as well.
 
 None of the derivations above is formalized, and none is counted as Lean-verified.
 :::

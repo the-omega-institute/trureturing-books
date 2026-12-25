@@ -443,7 +443,7 @@ $d=6$ 时取七条链，$r=(3,4,5,4,4,4,3)$，每个周期二十七步，初值 
 
     python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
 
-半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_6$ 的上界仍是 $15/8$；$\kappa_5$ 严格小于 $15/8$，见 [@rem-appe-l1-five-dimensional-gap]。
+半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_5$ 严格小于 $15/8$，见 [@rem-appe-l1-five-dimensional-gap]。$\kappa_6$ 的上界仍是 $15/8$，$\kappa_6<15/8$ 是否成立尚未确定；不同速度的链在 $d=6$ 时给不出大于 $23/15$ 的下界，见 [@rem-appe-l1-six-dimensional-strands]。
 
 **手工推导。** $d=5$ 时，这个上界在任何一张有限弦图上都取不到：对每张有限弦图 $G$，存在 $C_G<15/8$，使 $G$ 上每个取值于 $\ell_1^5$ 的容许增益都有每条有向边残差至多为 $C_G$ 的势。这一步只处理固定的图，对所有图一致的界见 [@rem-appe-l1-five-dimensional-gap]。
 
@@ -463,7 +463,7 @@ $$
 
 在 $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ 的那些 $\varepsilon$ 上，这迫使 $Z_D(\varepsilon)=-1$，于是 $D\ne0$，且这些 $\varepsilon$ 在 $D$ 的每个非零坐标上都相同。但若 $s_j$ 与 $s_l$ 在 $h\ge3$ 个坐标上不同，这些 $\varepsilon$ 没有一个公共的坐标。不妨设 $s_j=\mathbf 1$，条件就是相异坐标上的符号和大于其余坐标上符号和的绝对值。相异坐标全取 $1$ 时，其余坐标可以任取；把一个相异坐标改为 $-1$ 后和为 $h-2$，其余坐标取成和为 $0$（$h=3$）或任取（$h=4$），条件仍然成立；$h=5$ 时没有其余坐标。所以 $s_j$ 与 $s_l$ 至多在两个坐标上不同，$\langle s_j,s_l\rangle\ge1$，从而 $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$，矛盾。
 
-这个论证不给出与图无关的间隙，也不给出 $C_G$ 的显式值。[@rem-appe-l1-five-dimensional-gap] 把这里的取等条件改成定量估计，对任意长的弦图得到一致的间隙；$d=6$ 没有做这样的论证。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md)还给出同一三角形中进入同一顶点的两条边在方向相差 $h$ 个坐标时亏量之和的最优下界 $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py)用有理数核对全部 $32\times32$ 对符号向量，在实验仓库根目录运行：
+这个论证不给出与图无关的间隙，也不给出 $C_G$ 的显式值。[@rem-appe-l1-five-dimensional-gap] 把这里的取等条件改成定量估计，对任意长的弦图得到一致的间隙；$d=6$ 时是否有一致的间隙尚未确定，见 [@rem-appe-l1-six-dimensional-strands]。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md)还给出同一三角形中进入同一顶点的两条边在方向相差 $h$ 个坐标时亏量之和的最优下界 $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py)用有理数核对全部 $32\times32$ 对符号向量，在实验仓库根目录运行：
 
     python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
 :::
@@ -623,7 +623,62 @@ $$
 c_0\le\frac{35}{23}\Bigl(1+\frac{23}8B\Bigr)\le\frac{35}{23}+\frac{175}8S .
 $$
 
-因此要使下界超过 $35/23$ 一个固定的量，沿途产生与消失的标签质量必须有与图的长度无关的正下界。常数 $10^{-16}$ 只求显式，没有优化；$\kappa_5$ 的确切值仍未知，$d=6$ 也没有做这样的论证。
+因此要使下界超过 $35/23$ 一个固定的量，沿途产生与消失的标签质量必须有与图的长度无关的正下界。常数 $10^{-16}$ 只求显式，没有优化；$\kappa_5$ 的确切值仍未知。$d=6$ 的情形见 [@rem-appe-l1-six-dimensional-strands]。
+
+以上推导均未形式化，不计入 Lean 验证。
+:::
+
+::: {.remark #rem-appe-l1-six-dimensional-strands title="六维的 $\ell_1$ 端点：取等的方向与链构造的极限 $23/15$"}
+沿用 [@rem-appe-lp-radius-insertion-projection-gap] 的 $\kappa_6$，记 $\lambda=\lambda(\ell_1^6)=A_6=15/8$。目前知道 $23/15\le\kappa_6\le15/8$，$\kappa_6<15/8$ 是否成立尚未确定。本条备注把 [@rem-appe-l1-five-dimensional-gap] 的论证中能够搬到六维的部分写出来：第一、二步给出取等的方向以及它们在同一顶点处的相容条件；第三步说明不同速度的链在 $d=6$ 时的极限恰为 $23/15$，并给出
+
+$$
+c_0\le\frac{23}{15}+\frac{1587}{40}S .
+$$
+
+这里 $c_0$ 是有限弦图上取值于 $\ell_1^6$ 的任一容许增益的最优残差，$S$ 照 [@rem-appe-l1-five-dimensional-gap] 末段定义，只是把 $\Sigma_5$ 换成 $\Sigma_6$。第一、二步是手工推导。第三步是计算机辅助的证明：它用到的有限核对表由两个不共用代码的程序以精确有理数验证，其余推理为手工推导。
+
+**第一步，取等的方向。** 对 $h\in[-1,1]^6$，把 $|h_i|$ 从小到大排成 $\mu_1\le\dots\le\mu_6$，则
+
+$$
+M_6(h)\le\frac32+\frac38\mu_2 .
+$$
+
+$M_6$ 对每个坐标是凸的偶函数，因而随各坐标的绝对值不减，所以 $M_6(h)\le M_6(1,1,1,1,\mu_2,\mu_1)$。记 $S_4=\varepsilon_1+\dots+\varepsilon_4$，则 $\mathbb E|S_4|=\tfrac32$。$S_4\ne0$ 时 $|S_4|\ge2\ge\mu_1+\mu_2$，对 $\varepsilon_5,\varepsilon_6$ 平均得 $|S_4|$；$S_4=0$ 的概率为 $6/16$，此时平均为 $\max(\mu_1,\mu_2)=\mu_2$。这就是所写的界，并且四个坐标为 $\pm1$ 时取等。因此 $M_6(h)=15/8$ 当且仅当至少五个坐标为 $\pm1$，也就是 $h$ 落在立方体 $[-1,1]^6$ 的 $6\cdot2^5=192$ 条棱的并 $\mathcal S$ 上。定量地，$h$ 到 $\mathcal S$ 的 $\ell_\infty$ 距离至多为 $1-\mu_2\le\tfrac83\bigl(\tfrac{15}8-M_6(h)\bigr)$。$h$ 在棱的内部时，$Z_h$ 处处非零，符号等于五个固定坐标那部分和的符号。$h$ 是顶点，即 $h\in\Sigma_6$ 时，$Z_h$ 在 $64$ 个 $\varepsilon$ 中的 $20$ 个上为零。
+
+**第二步，同一顶点处的取等方向。** 设 $v,x,x'$ 两两相邻，边 $v\to x$ 与 $v\to x'$ 的 $\varphi$ 都不为零，亏量 $\lambda-\mathbb E[Z_{\hat\varphi_e}r_\varepsilon(e)]$ 都为零，方向 $\hat\varphi_e$ 分别为 $h,h'$。由第一步，$h,h'\in\mathcal S$，并且在 $Z_h\ne0$ 处 $r_\varepsilon(v\to x)=\operatorname{sgn}Z_h(\varepsilon)$，$h'$ 亦然。沿三角形相加，$r_\varepsilon(x\to x')=r_\varepsilon(v\to x')-r_\varepsilon(v\to x)+Z_D(\varepsilon)$，其中 $\|D\|_1\le1$。记 $P$ 为满足 $Z_h(\varepsilon)>0>Z_{h'}(\varepsilon)$ 的 $\varepsilon$ 之集。在 $P$ 上必有 $Z_D(\varepsilon)=1$，所以 $P$ 或者为空，或者有一个坐标在 $P$ 上取常值。称这个条件为相容。
+
+在 $h$ 与 $h'$ 都固定为 $\pm1$ 的坐标中，设有 $q$ 个异号。交换 $h,h'$ 使 $P$ 变成 $-P$，变号只是变换 $P$，所以可设 $h$ 的固定坐标都是 $1$，并且两者恰有一个是顶点时 $h$ 是顶点。记 $b$ 为 $\varepsilon$ 在这 $q$ 个坐标上的和，$a$ 为在其余共同固定坐标上的和。$h'$ 的自由坐标是 $j$ 而 $h_j=1$ 时，记 $u=\varepsilon_j$；$h$ 的自由坐标是 $i$ 而 $h'_i=\pm1$ 时，记 $w=h'_i\varepsilon_i$。$t,t'\in(-1,1)$ 表示 $h,h'$ 的自由坐标的值。
+
+| 情形 | $P$ 的条件 | $\langle h,h'\rangle$ | 相容当且仅当 |
+|---|---|---|---|
+| 两者都是顶点 | $a+b>0>a-b$ | $6-2q$ | $q\le3$ |
+| 自由坐标相同 | $a+b>0>a-b$ | $5-2q+tt'$ | $q\le2$ |
+| 只有 $h$ 是顶点 | $u+a+b>0>a-b$ | $5-2q+t'$ | $q\le2$ |
+| 自由坐标 $i\ne j$ | $u+a+b>0>w+a-b$ | $4-2q\pm t+t'$ | $q\le1$ |
+
+先看 $q$ 不超过表中的数时。若 $q\ge1$ 且 $P$ 中有 $\varepsilon$ 使 $b\le q-2$，则：情形一有 $b=1$、$a=0$，但 $a+b$ 是偶数；情形二有 $b\le0$，与 $b>|a|$ 矛盾；情形三有 $a<b\le0$，且 $a+b$ 是奇数，故 $u+a+b\le2b\le0$；情形四有 $b=-1$，$a$ 是奇数且 $a>0$，故 $w+a-b>0$。都不可能，所以 $P$ 中异号坐标全为 $1$。$q=0$ 时前三种情形 $P$ 为空，情形四迫使 $a=0$、$u=1$、$w=-1$。
+
+再看 $q$ 更大时。取 $b=q$ 与 $|a|\le1$，条件对 $u$、$w$ 的两个值都成立，所以 $u$、$w$、各同号坐标以及共同的自由坐标都取到两个值，异号坐标取到 $1$。再让任意一个异号坐标为 $-1$，即 $b=q-2$：情形一、二取 $|a|\le1$；情形三取 $u=1$，$q=3,4,5$ 时 $a$ 依次为 $0,1,0$；情形四取 $u=1$、$w=-1$，$q=2,3,4$ 时 $a$ 依次为 $0,-1,0$。条件都成立，所以没有坐标在 $P$ 上取常值。
+
+于是相容的两个方向满足 $\langle h,h'\rangle\ge0$，等号只在 $h,h'\in\Sigma_6$ 恰有三个坐标异号时成立。由 $\|h\|_2^2\ge5$，在第一个带有非零 $\varphi$ 的顶点处，出边不能都取等，否则 $0=\|\sum_jm_jh_j\|_2^2\ge5\sum_jm_j^2>0$。对固定的有限弦图 $G$，[@rem-appe-l1-low-dimensional-no-gap] 的界 $\tfrac{15}8(1-2/|V|)$ 已经严格小于 $15/8$；这里得到的是与图的大小无关的局部条件。
+
+**第三步，链构造的极限与一般不等式。** 对 $\Sigma_6$ 的极小零和子集 $Z$ 及其归一化系数 $\alpha_s$，记 $\tau(Z)$ 为满足下述条件的最小常数 $C$：有 $f_{st}=-f_{ts}\in\mathbb R^6$，使 $\sum_tf_{st}=\alpha_ss$ 且 $\sum_t\|f_{st}\|_\infty\le C\alpha_s$ 对每个 $s\in Z$ 成立。由线性规划对偶，$\tau(Z)$ 也是 $\sum_s\alpha_s\langle s,x_s\rangle$ 在 $\|x_s-x_t\|_1\le\rho_s+\rho_t$、$\rho_s\ge0$、$\sum_s\alpha_s\rho_s=1$ 下的最大值。在坐标置换与变号下，极小零和子集共有 $55$ 个轨道，含 $2,4,5,6,7$ 个向量的依次有 $1,3,2,12,37$ 个。零和系数取成互素正整数时，系数和至多为 $18$，所以归一化后每个系数至少为 $1/18$。$\tau(Z)$ 的最大值是 $23/15$，恰由两个轨道取到。两个不共用代码的程序分别枚举了全部轨道，并对每个轨道以有理数核验了一组 $f_{st}$ 和一组 $x_s,\rho_s$，两者给出同一个值，所以 $55$ 个常数都是精确值。
+
+[@rem-appe-l1-five-dimensional-gap] 第五步的分层分解与分组、第六步的求和对 $\Sigma_6$ 同样成立，只需把 $35/23$ 换成 $23/15$，把系数和的上界 $10$ 换成 $18$。对不同速度的链得到
+
+$$
+-\sum_a\langle F_a,x_a\rangle\le\frac{23}{15}\sum_ar_a\|F_a\|_\infty .
+$$
+
+所以无论怎样选取点、速度与流，$T\to\infty$ 时的比值都不超过 $23/15$，而 [@rem-appe-lp-radius-insertion-projection-gap] 中七条链的极限恰好是这个值。
+
+对一般的容许增益，沿途消失与产生的标签质量各为 $S/2$。每组最终都解散，每消失一单位质量至多解散总权重为 $18$ 的组，所以全部组的总权重 $B\le18\cdot\tfrac S2=9S$，从而
+
+$$
+c_0\le\frac{23}{15}\Bigl(1+\frac{23}8B\Bigr)\le\frac{23}{15}+\frac{1587}{40}S .
+$$
+
+因此，若 $\kappa_6=15/8$，则对最优残差趋于 $15/8$ 的任何一列容许增益，$S$ 的下极限至少为 $\tfrac{41}{4761}$；排除这种情形就证明了 $\kappa_6<15/8$。$d=5$ 时，[@rem-appe-l1-five-dimensional-gap] 的第二至四步用几乎取等的条件证明 $S$ 很小。这几步在 $d=6$ 时不能照搬，原因有两个。其一，标签可以相差三个坐标：$s=\mathbf 1$ 与反转前三个坐标所得的 $s'$ 正交，取 $D=e_1$，并在 $Z_s$ 或 $Z_{s'}$ 为零处令两条边的 $r_\varepsilon$ 相等，则 $|r_\varepsilon(x\to x')|\le1$ 处处成立，一个三角形的约束不排除这样一对标签。(甲) 至 (戊) 的核对表须在 $\Sigma_6$ 上连同棱内部的方向以及顶点处不受约束的零点值重做，这里没有做。其二，棱内部的方向 $h$ 在分层分解中按 $(1+t)/2$ 与 $(1-t)/2$ 分给两个端点，而 $r_\varepsilon=\operatorname{sgn}Z_h$ 时亏量对每个 $t$ 都是零，所以单看各边的亏量不能控制 $S$，还须用到顶点处的守恒。
 
 以上推导均未形式化，不计入 Lean 验证。
 :::
