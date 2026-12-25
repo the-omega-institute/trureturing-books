@@ -676,6 +676,10 @@ The full proof is checked by the Lean kernel.
 
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
+**Least width shift of the sharp rectangle.** Keep the left margins all one, the right margins $(2,2,2,3,4)$ and the nearest coarse Manhattan distance ten. Let $F_b$ be the earliest tick at which an admissible whole-block source family fills the entire target of width $b$ in the wall-free model. Then $F_{b+6}=F_b+47$ for every positive integer width $b$. More generally, for positive integers $q,K$ and an integer $c$, the equality $F_{b+q}=F_b+c$ holds for every $b\ge K$ exactly when $6\mid q$ and $6c=47q$.
+
+The [least-tick grid identity](lean:D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.least_tick_grid_identity) gives $2F_b=15r+20+P(r)$ at radius $r=b-1$. The [exact grid score](lean:D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum.original_rectangle_optima) increases by four when $r$ increases by six. Thus $2F_b$ increases by $94$, even when the starting width is one. For another recurrence, start at $b\ge K$. Six $q$-shifts and $q$ six-shifts reach the same width, so their gains satisfy $6c=47q$. Coprimality forces $6\mid q$. Conversely, iteration gives the required gain for every multiple of six from width one. This is the comparison used by the [affine shift certificate](lean:D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.affine_shift_certificate).
+
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="Eventual periodic width correction"}
