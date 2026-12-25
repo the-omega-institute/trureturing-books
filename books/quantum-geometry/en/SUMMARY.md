@@ -523,3 +523,4 @@
   - [S.15 Gliders, Walls and Predecessor Criteria for the Rule 62 Family](appendix-s-s15-rule-62-gliders-and-walls.md)
   - [S.16 A Predecessor Criterion for Every Number of Steps: the Rule 6 Family](appendix-s-s16-rule-6-demand-scan.md)
   - [S.17 The Rule 134 Family: Two-Sided Bounds, Word Automata and Covering Obstructions](appendix-s-s17-rule-134-bounds-and-word-automata.md)
+  - [S.18 A Predecessor Criterion for Every Number of Steps: the Rule 74 Family](appendix-s-s18-rule-74-chain-deletion.md)
