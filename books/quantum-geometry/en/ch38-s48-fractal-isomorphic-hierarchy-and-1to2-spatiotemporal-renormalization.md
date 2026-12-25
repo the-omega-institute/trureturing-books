@@ -550,6 +550,14 @@ With left margins all one, right margins $(3,2,2,2)$ and $D=7$, the minimal sets
 
 To see the effect of multiplicity, take left margins all one, right margins $(7,3,3,4,4)$ and $D=14$. The four minimal sets are $\{0,1,2\}$, $\{0,3\}$, $\{0,4\}$ and $\{1,2,3,4\}$. Axes one and two form a single group. The reduced rows are the same star, now with multiplicities $(1,2,1,1)$. At radius five the real optimum is still $5/2$. The sum of the multiplicities is odd while $\lfloor 5/2\rfloor=2$ is even, so the grid optimum is one and the loss is $3/2$.
 
+::: {.theorem #thm-ch38-cooperative-fill-four-row-equality lean="D5/S3/Combinatorics/Polycubes/FourRowParityEquality.four_row_parity_equality" title="The midpoint condition at two-unit loss"}
+Consider four affine scores with coefficients $\pm 1$ and arbitrary real offsets on a finite box. The endpoints of each interval are integers of the same parity, and each grid coordinate must have that parity. Let $(x,t)$ be an extreme point of the set given by $x$ in the real box and $t$ at most every row score. If every grid vector has a row score at most $t-2$, exactly two coordinates of $x$ lie off the grid. Each is the midpoint of adjacent grid values. All four rows score $t$ at $x$, and their signs on the two midpoint coordinates realize all four sign pairs.
+:::
+
+For a rectangle with four covering sets and $D\ge k$, use the mixed-group aggregates as coordinates and include the unanimous endpoint contributions in the offsets. The exact score compression extends every legal mixed vector to the original grid with the same minimum row score. This minimum is at most $P(r)$, so every extreme optimum with $U(r)-P(r)=2$ satisfies the theorem.
+
+The midpoint condition tests the corners obtained by keeping the other coordinates fixed. For a signed-box example, use the even grid of $[0,2]^3$ and the scores $a+b+c-2$, $a-b+c$, $-a+b+c$ and $-a-b-c+2$. The first and fourth scores sum to zero, giving a real upper bound of zero. All four rows are tight at $(1,1,0)$, and their equality equations on the face $c=0$ determine that vertex. The adjacent grid corners on this face have minimum score $-2$. The grid vector $(0,0,2)$ has minimum score zero and attains the real bound.
+
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.

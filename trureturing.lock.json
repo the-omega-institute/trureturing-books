@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1b2df0919cecb0d346dcf8ae41e4f156a3ff6c46",
-  "pinned_at": "2026-12-25T00:10:10Z",
+  "commit": "2390a7c0dd5bfb32259d119064e817279cfcd389",
+  "pinned_at": "2026-12-25T02:16:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12527,6 +12527,19 @@
       "statement_id": "sha256:50159dac06c02b5bb8b53bd6eb1a459fb8dec23cff5f63be60f930406f20c67f",
       "line": 680,
       "signature": "theorem rectangle_four_patterns {d k : ℕ} (L₀ R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L₀ R) (M : Finset (Finset (Fin k))) (hm : M.card = 4) (hb : (mixed M).card ≤ 4) (hanti : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FourRowParityEquality.four_row_parity_equality": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourRowParityEquality",
+      "name": "D5.S3.Combinatorics.Polycubes.FourRowParityEquality.four_row_parity_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:80f0524f96d6a8f57244c4bc31d183ab95a742895a2a1daf947d2524c50ac389",
+      "line": 339,
+      "signature": "theorem four_row_parity_equality (l u : ι → ℤ) (a : Fin 4 → ι → ℝ) (c : Fin 4 → ℝ) (hp : ∀ i, (u i - l i) % 2 = 0) (ha : ∀ j i, a j i = 1 ∨ a j i = -1) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) a c).extremePoints ℝ) (hloss : ∀ z : ι → ℤ, (∀ i, parityOK (l i) (u i) (z i)) → ∃ j, c j + ∑ i, a j i * (z i : ℝ) ≤ x none - 2) : ∃ i k : ι, i ≠ k ∧ (∀ q, (¬ ∃ z : ℤ, parityOK (l q) (u q) z ∧ (z : ℝ) = x (some q)) ↔ q = i ∨ q = k) ∧ (∀ q, q = i ∨ q = k → ∃ w : ℤ, parityOK (l q) (u q) w ∧ parityOK (l q) (u q) (w + 2) ∧ x (some q) = (w : ℝ) + 1) ∧ (∀ j, c j + ∑ q, a j q * x ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -29385,7 +29398,7 @@
       "module": "D5/S3/QuadraticForms/LegendreThreeSquares",
       "name": "D5.S3.QuadraticForms.LegendreThreeSquares.rational_ternary_iff",
       "kind": "theorem",
-      "statement_id": "sha256:e0658b84da7d390504c4cbb56726c54d4609178a0d4fec24ae86f9ad1731ec92",
+      "statement_id": "sha256:70c658c58cb424a7815f6eb7d1c69abd5373be64df8671259756d38aa946fcf1",
       "line": 763,
       "signature": "theorem rational_ternary_iff (n : ℕ) : (∃ x y z : ℚ, x^2+y^2+z^2=n) ↔ ¬ ∃ a b : ℕ, n=4^a*(8*b+7)",
       "axioms": [
