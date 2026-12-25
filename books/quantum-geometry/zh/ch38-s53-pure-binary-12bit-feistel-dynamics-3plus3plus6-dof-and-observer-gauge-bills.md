@@ -52,6 +52,8 @@ $$
 \end{aligned} \tag{38.53.4}
 $$
 
+[单胞更新的两条逆律](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.cell_roundtrip)适用于任意给定的六位控制相位置换，正逆两步使用相同的外场 $E$ 和改位掩码 $\Delta$。逆步先用相位置换的逆恢复控制字，再从归档帧重算布尔力，并以异或恢复上一帧。式（38.53.4）取相位置换为 $\mathcal R_{42}$。
+
 看清式（38.53.4）的精妙之处：倒推历史时，我们先用 $\mathcal{R}_{42}^2(u'_6) \oplus \Delta$ 原样恢复 $u_6$，再从 $p'_3$ 直接读回 $n_3$，随后**正向重算同一次** $\mathbf{F}_3(n_3, u_6)$ 并与 $n'_3 \oplus E$ 异或对消即可精确还原 $p_3$——全程**根本不需要对非线性门 $\mathbf{F}_3$ 求逆**！全集穷举核验证实：对全部 $(E, \Delta) \in \{0,\dots,7\}\times\{0,\dots,63\}$ 共 `512` 组参数配全部 `4096` 个初态（总计 **`2,097,152 / 2,097,152`** 次映射），哪怕 $u_6 = 63$ 三轴挂满多对一的与非门，$\Phi_{E,\Delta}$ 恒为 **`4096 ↔ 4096` 严格双射**（$\Phi_{E,\Delta}^{-1}(\Phi_{E,\Delta}(h)) = h$）！在自由演化特例（$E = 0, \Delta = 0$）下，若当拍 $u_6 = 0$，因 $\mathbf{F}_3(n_3, 0) = 0$，**单步空间轨迹**严格服从零力蛙跳惯性 $(p'_3, n'_3) = (n_3, p_3)$（例如 $\iota_{3,3,6}(5,5,0) = 45$ 在第 `1` 拍保持空间静止对 $(p'_3, n'_3) = (5,5)$，同时内态 $u_6$ 绕 `42` 进动为 $0 \to 21 \to 63 \to 0$ 以在后续拍唤醒自激振荡）；而在虫洞基态 $\iota_{3,3,6}(0,0,42) = \mathbf{2688}$ 处，更构成全 `12-bit` 精确驻点 $\Phi_{0,0}(2688) = 2688$（`NUM`）。若每拍可以任选门字，$(p_3, n_3)$ 的 `64` 个态之间哪些置换走得到，完整答案见[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)（[@rem-ch39-feistel-cell-groups]）。
 
 ::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="feistel-leapfrog-4096-bijection-and-four-gates" height="500"}
@@ -88,6 +90,8 @@ $$
 \mathcal{G}_{\mathrm{self}}(H, E) &\;:=\; \bigl\{\Phi_{E,\,\Delta}(H) \colon \Delta \in \{0,\dots,63\}\bigr\}, \qquad \bigl\lvert\mathcal{G}_{\mathrm{self}}(H, E)\bigr\rvert \;=\; 2^6 \;=\; \mathbf{64} \quad \bigl(K\text{ 层嵌套喉道：}2^{6K} = 64^K\bigr).
 \end{aligned} \tag{38.53.5}
 $$
+
+[权限计数](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.permission_counts)给出完整胞态的 4096 个取值，只固定任一公开帧时均有 512 个取值。固定旧胞态和外场后，下一拍的两个公开帧随之确定，改变改位掩码恰好遍历新控制字的 64 个取值。固定旧世界和首拍混合器输入后，若 $K$ 个格点可独立下达指令，则局部后继集合的乘积有 $64^K$。
 
 这三级位段的单拍改写权限、候选状态收缩与物理职责精确汇总于下表（`NUM` + `MODEL`）：
 
@@ -131,6 +135,8 @@ $$
    \end{aligned} \tag{38.53.7}
    $$
 
+   给定旧胞态和两个外场，令次拍掩码为零，此时[到达每个第二拍目标的首拍掩码数](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.nextTarget_fiber_card)是三个逐轴模式数的乘积。每个轴有一个匹配目标的常值模式，并计入符合目标的投影或与非模式。每个目标都可达，不同掩码可以给出同一观测目标。
+
 ::: {.viz src="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox" preset="gauge-invisibility-tick1-and-8way-fanout-tick2" height="500"}
 第二拍的八个方向：全部 64 种私有双射改位在第一拍对外部轨迹完全规范隐身（64 → 1 锁定同一步进），却在第二拍由新电路接管转向并覆盖全部 8 个三维空间卦限——行内展示从手性初态 2712 出发第 1 拍全落 (3, 5)、第 2 拍呈四比十二手性偏置分布（打开完整实验室可切换至对称前驱态 2714 检视第 1 拍全落 (3, 7)、第 2 拍每卦限各 8 条轨道的 8 : 1 均匀各向同性扇出）。
 :::
@@ -163,6 +169,8 @@ $$
    \bigl\lvert\bigl\{\mathcal{E}_{\mathrm{erase}}(u) \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert \;=\; \bigl\lvert\bigl\{2\lfloor u / 2 \rfloor \colon u \in \{0,\dots,63\}\bigr\}\bigr\rvert &\;=\; \mathbf{32} \qquad (\text{单比特清零：}32\text{ 对 }2:1\text{ 碰撞；均匀 }64\text{ 态输入损失 }1\text{ bit 香农熵，已知低位 }0\text{ 损失 }0).
    \end{aligned} \tag{38.53.8}
    $$
+
+   清除最低位会把每对相邻字映到其中的偶数字，[每个输出恰有两个原像](lean:D5/S3/Entropy/Forgetting/LowBitResetEntropy.reset_carrier_and_fibers)。在六位均匀分布下，[香农熵恰好减少一比特](lean:D5/S3/Entropy/Forgetting/LowBitResetEntropy.uniform_reset_shannon_bit)。在任意概率分布下，[熵保持当且仅当每对中至多一个字有正概率](lean:D5/S3/Entropy/Forgetting/LowBitResetEntropy.reset_preserves_entropy_iff)。
 
    再划清文献热力学与本书模型的边界：在与温度为 $T$ 的平衡热浴耦合时，擦除 `1` 比特香农熵受兰道尔—贝内特平衡热耗散下界 $k_{\mathrm{B}} T \ln 2$ 约束［Landauer 1961; Bennett 1973］（`文献结果`）；而在本书全局时间可逆（`4096 ↔ 4096` 双射）的非擦除虫洞喉道 `42` 动力学中，将该守恒比特诠释为经喉道 `42` 路由转存至子视界或外部环境边界自由度（$E / n'_3$，且受第八章确立的有限热库未饱和条件约束），则属于 **`MODEL`** 理论综合！
 
@@ -235,7 +243,7 @@ $$
 :::
 
 ::: {.remark #rem-ch38-feistel-dynamics-dof-epistemic-boundary title="韦尔莱蛙跳积分、费斯妥可逆轮密码网络、托佛利—弗雷德金可逆逻辑与二阶元胞自动机、外尔—杨—米尔斯局部规范对称、兰道尔—贝内特可逆热力学及谢弗—冯·诺依曼自修改自动机文献归属与三层认识论封账"}
-本节对应原始命题总账 **[A211](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-220`），正文不包含任何形式化证明声明或计算机程序代码清单，严格按以下三层认识论边界封账：
+本节对应原始命题总账 **[A211](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-220`），上文引用的 Lean 声明给出逆律、权限及目标计数和熵结论。本节其余内容按以下三层认识论边界封账：
 
 1. **零浮点精确有限整数与布尔算术核验（`手工推导` / `NUM`）**：$\iota_{3,3,6}$ 的 `4096` 态双射、四档 `2-bit` 自载门 $\mathbf{F}_3$、`42` 作为 $\mathcal{R}_{42}$ 在 `64` 态中的唯一不动点（$1 + 3\times 21 = 64$）、全部 `2,097,152 / 2,097,152` 次 $\Phi_{E,\Delta}$ 无损可逆往返、单步空间蛙跳惯性 $(5,5)$ 与驻点 `2688`、`4096 → 512 → 64` 权限收缩（以及单原胞外层当前位置相机 $\mathbf{n}$ 与双壳异或投影 $\mathbf{n}_{\mathrm{out}}\oplus\mathbf{n}_{\mathrm{in}}$ 共享均匀 `512 : 1` 纤维）、见证 `2712 / 2714` 的当拍 `64 → 1` 隐身与次拍 `[4,4,4,4,12,12,12,12]` 及 `[8,8,8,8,8,8,8,8]` 全 `8 / 8` 卦限扇出、双射 `u ⊕ Δ` 复合 $\mathcal{R}_{42}$ 的 `64` 个无碰撞输出（`0` 碰撞）对比单比特清零 $2\lfloor u/2\rfloor$ 的 `32` 个输出与 `32` 对 `2 : 1` 碰撞（均匀 `64` 态输入下损失 `1` 比特香农熵、已知低位为 `0` 时损失 `0` 熵），以及基准预算 $B = 14$ 下的 `[14,7,4,3,2,2,2]` 固有时帧率谱（[@ex-ch38-feistel-dynamics-dof-ten-channel-audit]），全部由精确有限整数与布尔算术核实；
 2. **外部二阶蛙跳、费斯妥网络、可逆逻辑与元胞自动机、局部规范对称、兰道尔擦除及通用自修改自动机文献归属（`文献结果`）**：二阶时间可逆位置蛙跳积分归属 L. Verlet（*Phys. Rev.* **159**(1), 98–103, 1967）；无需对非线性轮函数求逆即可借异或构造全局双射的分组轮结构归属 H. Feistel（*Sci. Am.* **228**(5), 15–23, 1973；US Patent 3,798,359, 1974）；可逆布尔逻辑门及由二阶时间差分把任意不可逆局部规则嵌入严格可逆演化的二阶可逆元胞自动机归属 T. Toffoli（*ICALP '80*, LNCS **85**, 632–644, 1980）与 E. Fredkin、T. Toffoli（*Int. J. Theor. Phys.* **21**(3–4), 219–253, 1982）；对瞬时外部局域坐标不可见却通过联络支配后续平行移动的局部内部规范对称原理归属 H. Weyl（*Z. Phys.* **56**, 330–352, 1929）与 C. N. Yang、R. L. Mills（*Phys. Rev.* **96**(1), 191–195, 1954）；与温度为 $T$ 的平衡热库耦合时擦除 `1` 比特香农熵面临的 $k_{\mathrm{B}}T\ln 2$ 平衡热耗散下界及逻辑双射可逆计算对该下界的规避归属 R. Landauer（*IBM J. Res. Dev.* **5**(3), 183–191, 1961）与 C. H. Bennett（*IBM J. Res. Dev.* **17**(6), 525–532, 1973）；与非门单算子布尔功能完备性与存储程序自修改／自繁殖自动机依次归属 H. M. Sheffer（*Trans. Amer. Math. Soc.* **14**(4), 481–488, 1913）与 J. von Neumann（*First Draft of a Report on the EDVAC*, 1945；*Theory of Self-Reproducing Automata*, Univ. Illinois Press, 1966）；

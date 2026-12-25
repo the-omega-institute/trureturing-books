@@ -282,6 +282,22 @@ $$
 加入恒等算子后，生成的群元素仍为实矩阵。实矩阵在 $\mathrm{SU}(64)$ 中构成闭集，而 $D$ 有非实元素。完整证明由 Lean 内核检查。
 :::
 
+::: {.theorem #thm-ch38-affine-walsh-image-dimension lean="D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.affineMonoidAlgebraHom_dimensions" title="仿射算子表示的像与核维数"}
+在任意特征零域 $K$ 上，把每枚编码的仿射映射送到其计算基算子，并线性延拓至幺半群代数 $K[\mathcal{M}_{4096}]$。所得代数同态的像维数为 $2{,}197$，核维数为 $1{,}899$。
+:::
+
+::: {.proof}
+在沃尔什坐标中，只有当输入的非零坐标都属于输出的非零坐标时，相应矩阵项才可以非零。像包含此条件允许的全部矩阵单位。单轴上，零输出允许一个输入，每个非零输出允许四个输入。三轴共有 $(1+3\cdot4)^3=2{,}197$ 个矩阵单位。由秩—零度定理，核维数为 $4{,}096-2{,}197=1{,}899$。[沃尔什支撑判据](lean:D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.mem_affineCoefficients_iff_walsh_support)
+:::
+
+在同一特征零域上，经沃尔什变换得到的单轴算子像是完整的 $1+3$ 分块下三角代数。在计算基中，三轴张量等价把右结合的纯张量送到三个算子的有序克罗内克积。[单轴代数](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisWalshAlgebra.axisForwardWalshImage_iff_lowerBlock) · [张量作用](lean:D5/S3/Quantum/Algebra/AffineWalsh/TensorFactors.affineTensorAlgebraEquiv_tmul)
+
+::: {.theorem #thm-ch38-affine-walsh-unitary-factors lean="D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.affine_unitary_factorization" title="按沃尔什支撑分解幺正算子"}
+在 64 个原胞状态上，复矩阵 $M$ 属于仿射算子像且满足 $M^\dagger M=I$，当且仅当它经过沃尔什变换并按零坐标模式重排后，等于一族扇区幺正矩阵拼成的分块对角矩阵。该矩阵族唯一。
+:::
+
+每个零沃尔什坐标为所在扇区提供一个指标，每个非零坐标提供三个指标。因此，仿射算子像中的幺正群同构于 $\mathrm{U}(1)\times\mathrm{U}(3)^3\times\mathrm{U}(9)^3\times\mathrm{U}(27)$。[扇区维数](lean:D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.walsh_sector_cardinality) · [幺正群同构](lean:D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.affineUnitarySectorMulEquiv)
+
 **有理系数能给出什么、不能给出什么（`手工推导`，另用文献结果）。** 记 $\mathcal{A}_{\mathbb{Q}}$ 为全体 $\widehat{T}_H$ 的有理线性组合。归一化 Walsh 基是有理的标准正交基；把支撑相同的基向量归为一块，得 `8` 块，维数为 $1,3,3,3,9,9,9,27$。$\mathcal{A}_{\mathbb{Q}}$ 中的正交矩阵，其逆即转置也在 $\mathcal{A}_{\mathbb{Q}}$ 中，支撑条件两向同时成立，所以
 
 $$

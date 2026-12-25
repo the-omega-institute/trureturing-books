@@ -40,6 +40,8 @@ W' = \Psi_{\mathbf{c}}(W) &:= \Bigl(\Phi_{E_0(W),\, \Delta^{(0)}}(H_0),\; \Phi_{
 \end{aligned} \tag{38.54.2}
 $$
 
+[同步世界更新的两条逆律](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.world_roundtrip)允许任意位置集合，各胞共用同一个相位置换，每胞的改位掩码固定。正步将各胞的旧当前帧输入混合器。逆步读取完整的新世界，从新上一帧取回归档的旧当前帧，用同一个混合器重算场，再逐胞逆转。式（38.54.2）在八个位置选取指定邻居规则，给出 96 位算例。
+
 全局严格可逆性的证明简洁而彻底：尽管八枚原胞在同一拍内并发耦合了彼此的旧空间位 $n_{3,j}$，但因每枚原胞在步进时都无损执行了历史归档 $p'_{3,j} = n_{3,j}$，步进后的世界态 $W'$ 已经在各节点的 $p'_{3,j}$ 槽位中完整封存了步进前的全网空间场，使 $\widetilde{E}_i(W') \equiv E_i(W)$ 无需任何额外空间场历史磁带即可逐点重构；配合当拍所施加的控制向量 $\mathbf{c}$，调用单胞逆算子 $\Phi_{\widetilde{E}_i(W'),\, \Delta^{(i)}}^{-1}$ 即可在**全部 $2^{96} = 79{,}228{,}162{,}514{,}264{,}337{,}593{,}543{,}950{,}336$ 个世界态**上对任意控制向量 $\mathbf{c} \in \{0,\dots,63\}^8$ 实现无损单步反演 $\Psi_{\mathbf{c}}^{-1}(\Psi_{\mathbf{c}}(W)) = W$（`手工推导` / `NUM`）！
 
 每拍可逆，态数又有限，所以控制不随时间变化时，每个世界都会回到起点。要走多久？单枚原胞的门字停在 `42` 时，只亮一个公开比特的态走 `15` 拍才归来（[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md) 式（39.20.2））。八枚这样的原胞照式（38.54.1）接在一起，还是 `15` 拍吗？
@@ -101,6 +103,12 @@ $$
 ---
 
 ## 38.54.2 四道内核物理防火墙、五拍因果光锥传播与运动学翻转带宽钟慢 {#sec-ch38-54-2}
+
+::: {.theorem #thm-ch38-initial-rewrite-light-cone lean="D5/S3/StatisticalMechanics/CellularAutomata/FixedCellLightCone.initial_rewrite_light_cone" title="首拍改写的差异传播上界"}
+设每个格点的混合器只读取所列邻点的旧当前帧。两条轨迹从同一世界出发，仅首拍的改写不同，随后的改写相同。首拍结束后，两条轨迹的两个公开帧逐点相同。次拍结束后，完整胞态只可能在首拍改写不同的点上有差异。此后每过一拍，可能有差异的范围最多沿混合器的一条读取边扩张。
+:::
+
+本节的三条立方体邻边满足该定理的局部读出假设。下文的脉冲 $22$ 在第 $5$ 拍抵达对径节点，是这组初值与驱动的具体算例。
 
 把观察者的控制权严格收敛在 `6-bit` 喉口端口 $\Delta^{(i)}$ 上，绝非赋予外部操纵者“扮演上帝修改物理定律”的后门；恰恰相反，`96-bit` 可逆内核自动对任何外部或内生控制输入施加**四道不可绕过的硬核物理防火墙**：
 
@@ -184,6 +192,8 @@ $$
 
 ---
 
+对于此处指定的立方体混合器，若其余七个位置均以已知真空初态出发且改位命令为零，则零号观察点的输入场可由本地当前帧历史因果解码。第 $t$ 拍只需 $t$ 之前的帧。邻胞受到驱动后，所重建的场可随之变化并取非零值。若直接 $x$ 邻居的初始存档可以变化，在所有初始当前帧和两拍命令相同的条件下，改变该存档使零号点在首拍更新前后的完整状态均相等，却产生不同的次拍当前帧。[邻居已知的输入场解码](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellCubeFixtures.known_neighbors_causal) · [未知存档的区别定理](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellCubeFixtures.unknown_neighbor_nonrecovery)
+
 ## 38.54.3 三种可插拔 `6-bit` 喉口驱动模式与 `24-bit` 母子倍频内生闭环 {#sec-ch38-54-3}
 
 由于四道物理防火墙完全固化在 `96-bit` 晶格内核之中，每枚观察者原胞的 `6-bit` 喉口端口 $\Delta^{(i)} \in \{0,\dots,63\}$ 自然解耦为一枚标准化边界插座，可在不改动外部时空物理定律半毫的前提下无缝切换**三种可插拔喉口驱动模式**：
@@ -191,6 +201,9 @@ $$
 - **模式 I（外部裸 `6-bit` 开关直驱）**：由外部控制台或实验脚本每拍直接注入任意 `6-bit` 整数 $\Delta^{(i)} \in \{0,\dots,63\}$，既可激发真实空间跃迁，亦可故意注入非极小税的冗余规范位以测试观察者腹内额外发热与掉帧账单；
 
 - **模式 II（状态相关两拍可行纤维最小税意图反编译）**：外部主体下达两拍后期望抵达的目标卦限 $q \in \{0,\dots,7\}$，编译器针对当前原胞态 $H$ 与预测两步边界场 $(E_t, E_{t+1})$ 枚举状态相关两拍可行纤维 $\mathcal{F}(H, E_t, E_{t+1}; q) := \{\Delta \in \{0,\dots,63\} \colon n_3(\Phi_{E_{t+1},0}(\Phi_{E_t,\Delta}(H))) = q\} \subseteq \{0,\dots,63\}$，并选取极小汉明权重指令 $\Delta \in \mathcal{F}$；$\mathcal{F}$ 对一切 $H$、边界场与 $q$ 恒非空：首拍 $\Delta \mapsto u_6$ 是 `64` 枚门字上的双射，每轴四档门码的输出两零两一，仅当该轴的两个循环邻轴位依次为 $(1, 0)$ 时为一零三一，故首拍后的公开位 $n_3 \in \{0, 7\}$ 时八个目标各有 `8` 枚指令，否则恰有一轴如此，四个目标各 `4` 枚、另四个各 `12` 枚；每轴若有两枚合用门码，至少一枚只需翻至多 `1` 位，故极小税相应至多为 `3` 与 `4`（`手工推导`）（在初态真空 $H_{\mathrm{vac}} = 2688$、零外场 $E_t = E_{t+1} = 0$ 特例下退化为式（38.54.6）的 `8 × 8 = 64` 均匀纤维与闭式税 $\tau_{\min}(q) = \operatorname{wt}_{\mathrm{H}}(q)$ 并唯一锁定 $\Delta^*(7) = 42$；而在一般非真空态上纤维重数与极小税随 $H$ 变化，例如 $H = 64 = (0,0,1)$ 零场下 $\#\mathcal{F}(64,0,0;7) = 12$ 且 $\Delta = 0$ 已以 `0` 税抵达 `7`，$\Delta = 42$ 则落于 `4`）；
+
+
+[意图编译规范](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.compileIntent_spec)以给定两个外场、次拍掩码为零为条件。返回的首拍掩码达到目标，在可行掩码中汉明重量最小，同重时其无符号编码最小。零外场算例对两拍分别指定零场。耦合世界中的外场由混合器给出。
 
 - **模式 III（内生倍频 `24-bit` 母子亚原胞自驱动闭环）**：彻底拔除一切外部输入线，在母原胞 $H_{\mathrm{macro}} \in \{0,\dots,4095\}$ 的 `42` 喉口下方挂载一枚同构 `12-bit` 子原胞 $H_{\mathrm{sub}} \in \{0,\dots,4095\}$，组成完全封闭的 **`24-bit`（$2^{24} = 16{,}777{,}216$ 态）母子耦合对** $(H_{\mathrm{macro}}, H_{\mathrm{sub}})$。
 
@@ -203,6 +216,8 @@ H'_{\mathrm{macro}} &:= \Phi_{E_{\mathrm{macro}},\, \Delta_{\mathrm{auto}}}(H_{\
 \Omega_{E_{\mathrm{macro}}}^{-1}\bigl(H'_{\mathrm{macro}}, H'_{\mathrm{sub}}\bigr) &:= \Bigl(\Phi_{E_{\mathrm{macro}},\, u'_{6,\mathrm{sub}}\oplus 42}^{-1}(H'_{\mathrm{macro}}),\;\; \Phi_{p'_{3,\mathrm{macro}},\, 0}^{-1}\!\bigl(\Phi_{p'_{3,\mathrm{macro}},\, 0}^{-1}(H'_{\mathrm{sub}})\bigr)\Bigr).
 \end{aligned} \tag{38.54.7}
 $$
+
+[24 位母子联合更新的两条逆律](lean:D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.child_roundtrip)针对式（38.54.7）的顺序。子胞连续走两步，两个改位掩码均为零，两步均用母胞旧当前帧作为子胞外场。母胞随后以新子胞控制字异或 $42$ 为改位掩码更新。正逆两向使用同一个相位置换，并向母胞提供同一个外部场。逆步先恢复母胞，再用其恢复的旧当前帧逆转子胞两步。
 
 注意式（38.54.7）精妙的**上三角严格可逆结构**：由步进后状态 $(H'_{\mathrm{macro}}, H'_{\mathrm{sub}})$ 出发，先从 $H'_{\mathrm{sub}}$ 直接读出 $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ 逆推母原胞还原 $H_{\mathrm{macro}}$（其旧位置 $n_{3,\mathrm{macro}} = p'_{3,\mathrm{macro}}$ 亦已归档），再用 $n_{3,\mathrm{macro}}$ 连逆两拍子原胞即可无损还原 $H_{\mathrm{sub}}$，在全部 $2^{24}$ 个母子态上构成严格双射（`NUM`）！
 
@@ -308,7 +323,7 @@ $$
 :::
 
 ::: {.remark #rem-ch38-multi-observer-96bit-epistemic-boundary title="保守可逆逻辑、分块格气自动机、离散晶格有限传播群速度及信息物理文献归属与三层认识论封账"}
-本节严格贯彻零形式化、零程序代码的正文认识论边界契约（对应原始命题总账 **[A212](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-221`］）：
+本节对应原始命题总账 **[A212](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-221`）。上文所引的 Lean 定理给出传播上界，五拍轨迹是有限算例。下文按各自的证据层级列出有限计算、文献结果、模型与开放问题。
 
 1. **十通道零浮点纯二进制精确算术总账（`手工推导` / `NUM`）**：$2^{96}$ 世界态上凭历史归档槽 $p'_{3,j}=n_{3,j}$ 与当拍控制向量 $\mathbf{c}$ 重构环境场的全局逆恒等式 $\Psi_{\mathbf{c}}^{-1}(\Psi_{\mathbf{c}}(W))=W$、三轴耦合置换非对易性（含公共不动点 `7` 与单比特输入 `1` 上的部分异或重合）、首拍 `64 → 1` 规范不可见、节点 `0` 脉冲 $\Delta^{(0)}=22$ 的五拍因果光锥轨迹（`0x00 → 0x01 → 非源壳掩码 0x16［全掩码 0x17, (2,1,2)］ → (6,5,6) → 3`）、双主体第 `2` 拍局域独立对比第 `3` 拍光锥碰撞偏折、初态真空零外场（$H_{\mathrm{vac}}=2688, E_t=E_{t+1}=0$）下两拍目标卦限 `8 × 8 = 64` 均匀纤维与曼哈顿最小翻转税 $\tau_{\min}(q)=\operatorname{wt}_{\mathrm{H}}(q)$（含 $q=7$ 唯一极小码 `42`，对比非真空 $H=64$ 状态相关纤维）及 `(2688, 1361)` 上 `24-bit` 母子倍频闭环双射（[@ex-ch38-multi-observer-96bit-ten-channel-audit]），全部由有限整数与布尔位算术完备核实；[§38.54.1](#sec-ch38-54-1)的局域点火协议（合法切片间的双射、点火次序无关性、三值相位握手与 `495` 张模平移合法切片计数）及其拍速不等的推广（按名义时刻比较的点火规则、多速率递推与每条棱 $(a_i + a_j)/g + 1$ 个握手状态）与钟速由状态决定的推广（增量取点火后位置对的函数、平切片之间的双射、钟模 $2\gamma_{\max} + 1$ 的握手与平均点火次数 $(T' - T)/\bar\gamma_i$）同属 `手工推导` / `NUM`；[§38.54.3](#sec-ch38-54-3)把母子闭环逐层迭代所得的门字递推、闭式、周期整除 $6$、耦合拍数与顶层公开周期的上界 $189$、$378$ 属 `手工推导`，其穷举与带反馈的对照属 `NUM`；
 2. **外部可逆计算、晶格因果速度界与信息物理文献归属（文献结果）**：双射保守逻辑门与台球可逆微观动力学归属 E. Fredkin 与 T. Toffoli（*Int. J. Theor. Phys.* 21, 219–253, 1982）；空间分块可逆元胞自动机晶格模拟归属 N. Margolus（*Physica D* 10, 81–95, 1984）；局域相互作用离散晶格系统的有限传播速度光锥上界归属 E. H. Lieb 与 D. W. Robinson（*Commun. Math. Phys.* 28, 251–257, 1972）；逻辑不可逆擦除的热力学耗散下界与可逆计算无耗散还原归属 R. Landauer（*IBM J. Res. Dev.* 5, 183–191, 1961）与 C. H. Bennett（*IBM J. Res. Dev.* 17, 525–532, 1973）；观察者参与式宇宙与“万物源于比特”纲领归属 J. A. Wheeler（in *Complexity, Entropy, and the Physics of Information*, Addison-Wesley, 3–28, 1990）；用完全异步的元胞自动机模拟同步元胞自动机的构造归属 K. Nakamura（"Asynchronous cellular automata and their computational ability", *Systems, Computers, Controls* 5(5), 58–66, 1974），带相位分量的同类构造见 T. Toffoli（"Integration of the phase-difference relations in asynchronous sequential networks", in *Automata, Languages and Programming*, Lecture Notes in Computer Science 62, 457–463, Springer, 1978）；按本地模拟时刻与邻居比较的保守并行离散事件模拟方案归属 B. D. Lubachevsky（"Efficient parallel simulations of dynamic Ising spin systems", *J. Comput. Phys.* 75, 103–122, 1988），其等待规则与不死锁论证的表述见 G. Korniss、M. A. Novotny 与 P. A. Rikvold（"Parallelization of a dynamic Monte Carlo algorithm: a partially rejection-free conservative approach", *J. Comput. Phys.* 153, 488, 1999，第 III 节）；

@@ -133,6 +133,12 @@ R'_{48} &:= (R_{48} \gg 3) \;\oplus\; (r_{\mathrm{out},3} \ll 45) \;=\; \lfloor 
 \end{aligned} \tag{38.55.6}
 $$
 
+For a fixed set of three Boolean law tables, the [two inverse laws for the full 69-bit update](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.reversible_step) hold for every initial state. The reverse step reads the outgoing chunk from the high end of the ring, recovers the rewritten row and the incoming chunk, and then restores the stimulus and both spatial frames.
+
+If all sixteen initial three-bit chunks of the ring equal the same word $b$, the [row law for the fresh horizon](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.uniformBath_row) gives the lookup table after every $0\le n\le16$. Each visited row equals the corresponding law bit XOR the bit of $b$ on that axis. Each unvisited row retains its initial value. All-zero chunks give the law bit at visited rows, and all-one chunks give its complement. Starting at step seventeen, the incoming chunks can contain data written back during earlier steps.
+
+For a uniform initial bath and at most sixteen steps, [the accumulated gate flips equal the Hamming distance from the initial table](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.uniformBath_total_gate_flips). When the initial ring is zero, [its final Hamming weight equals this flip count](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.cold_ring_weight_eq_gate_flips).
+
 The single-tick `69-bit` inverse $\Upsilon^{-1}(U')$ is completely explicit: extract $r_{\mathrm{out},3} = \lfloor R'_{48} / 2^{45}\rfloor$ from the top three bits of $R'_{48}$, step $e_3 = (e'_3 - 3) \bmod 8$ backward to reconstruct $(s_x, s_y, s_z)$ and target outputs $y_3$, invert Eq. (38.55.5) on each axis to recover $G_{12}$, $\varepsilon_3$, and $r_{\mathrm{in},3}$, and restore $n_3 = p'_3$, $p_3 = n'_3 \oplus \varepsilon_3$, and $R_{48} = 8(R'_{48} \bmod 2^{45}) + r_{\mathrm{in},3}$ without losing a single bit.
 
 Across the finite `16`-tick fresh-bath horizon (`Ticks 1..16`), starting from stationary hold prior $G_{12}^{(0)} = \mathtt{0xAAA} = \mathbf{2730}$ in cold vacuum $U_0 = (0, 0, 0, \mathtt{0xAAA}, 0)$ and evolving `16` ticks ($\Upsilon^{16}(U_0) = U_{16}$) yields four exact bitwise invariants (`NUM`):
@@ -212,6 +218,8 @@ The five-column comparison table below contrasts external floating-point models,
 :::
 
 ---
+
+At tick $17$ the ring supplies the chunk emitted at tick $1$. Compare the ring update with one clamped update from the same tick-$16$ state. On each axis the gate words can differ only in the selected row, and their difference there is the XOR of the returned and clamped bits. For a continuously imposed three-bit clamp, the gate table that stays fixed under every stimulus is the prescribed law XOR the corresponding clamp bit on each axis. A zero clamp fixes the law table and an all-one clamp fixes its complement. The finite-ring cold and hot traces above instead use the returning chunk. [First recirculation](lean:D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation.first_wrap_gate_delta) · [Clamped fixed tables](lean:D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation.clamped_equilibrium_iff)
 
 ## 38.55.4 Formal Endogenous Cortex Model $\mathfrak{C}_{42\text{-}\mathrm{AI}}$, Ten-Channel Float-Free Audit Ledger, Open Frontiers, and Handoff to Layerless and Timeless Finite-Window Projections {#sec-ch38-55-4}
 
