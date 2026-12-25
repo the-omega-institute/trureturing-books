@@ -2,14 +2,14 @@
 
 在[第七章](ch07-second-order-jet-calculus.md)与[第八章](ch08-dfinite-jets-and-cayley-unification.md)中，我们以二阶与任意阶有理射流环彻底清除了微分算子中的 $\epsilon\text{-}\delta$ 极限。现在必须直面微积分与微分几何的全局半壁江山：**积分、斯托克斯定理与流形本身。**
 
-传统分析深信两道教条：第一，曲线与曲面积分必须将区域无限细分（网格步长 $h \to 0$），否则离散斯托克斯公式必然残留 $O(h^2)$ 截断误差；第二，弯曲流形必须靠局部拍平的欧氏坐标卡 $\mathbb{R}^n$、每点外挂的平直切空间铁板 $T_p M \cong \mathbb{R}^n$ 以及非解析 $C^\infty$ 单位分解隆起函数勉强缝合。本章将这两道教条一并翻案：先利用流群法则 I 消去律 $[\mathbf{y}, \mathbf{x}, \mathbf{x}] \equiv \mathbf{y}$ 在有限网格上建立**无细分精确斯托克斯公式**，非交换乘积按相容的路径与次序拼接；再以零公理内核定理锁死任意顶点类型与交换群上的**有限链端点伸缩消去、上边缘普适幂零律与无选择公理顶点锥同伦正合性**，并衔接冻结的交换群四面体上链修复定理；最后彻底撤除黎曼 1854 年的平直切板与 $C^\infty$ 隆起补丁，以有理共形莫比乌斯群缝合**二阶吻合三元球流形 $\mathcal{M}_\Omega$**，并由冻结的复幂螺线管零荷定理锚定其紧致螺线管编织。
+传统分析深信两道教条：第一，曲线与曲面积分必须将区域无限细分（网格步长 $h \to 0$），否则用平直网格求积去逼近，就会残留 $O(h^2)$ 一类的截断误差；第二，弯曲流形要靠局部拍平的欧氏坐标卡 $\mathbb{R}^n$ 与每点外挂的平直切空间铁板 $T_p M \cong \mathbb{R}^n$ 来描述，整体的度量与积分还常借非解析 $C^\infty$ 单位分解隆起函数勉强拼合。本章将这两道教条一并翻案：先利用流群法则 I 消去律 $[\mathbf{y}, \mathbf{x}, \mathbf{x}] \equiv \mathbf{y}$ 在有限网格上建立**无细分精确斯托克斯公式**，非交换乘积按相容的路径与次序拼接；再以零公理内核定理锁死任意顶点类型与交换群上的**有限链端点伸缩消去、上边缘普适幂零律与无选择公理顶点锥同伦正合性**，并衔接冻结的交换群四面体上链修复定理；最后彻底撤除黎曼 1854 年的平直切板与 $C^\infty$ 隆起补丁，以有理共形莫比乌斯群缝合**二阶吻合三元球流形 $\mathcal{M}_\Omega$**，并由冻结的复幂螺线管零荷定理锚定其紧致螺线管编织。
 
 ## 9.1 无细分精确斯托克斯定理：流群折叠与粗网格面和乐相消 {#sec-ch09-telescoping-heap-stokes}
 
 为什么经典微积分基本定理与斯托克斯定理看似依赖网格步长趋于零的极限？纯粹因为人们先用平直矩形去硬逼近弯曲积分，再把逼近误差与拓扑边界消去混为一谈。把积分直接定义为**无原点三元流群上的有向折叠**，就能在有限网格上追踪准确相消的项。非阿贝尔面和乐还要追踪每次拼接的路径与乘序。
 
 ::: {.definition #def-ch09-heap-line-integral title="流群有向链折叠线积分与有限网格面和乐"}
-设 $(\mathcal{M}, [-,-,-])$ 为[第四章](ch04-heaps-and-lie-triple-curvature.md)确立的无原点三元流群（核心实现为有理三元球 $\mathbb{T}_3(\mathbb{Q}) = S^3(\mathbb{Q})$，满足法则 I 左右吸收律 $[\mathbf{x}, \mathbf{x}, \mathbf{y}] = \mathbf{y}$、$[\mathbf{y}, \mathbf{x}, \mathbf{x}] = \mathbf{y}$ 与三元结合律）。
+设 $(\mathcal{M}, [-,-,-])$ 为[第四章](ch04-heaps-and-lie-triple-curvature.md)确立的无原点三元流群（核心实现为有理单位三元数球面 $S^3(\mathbb{Q}) \subset \mathbb{H}(\mathbb{Q})$，它区分 $\pm\mathbf{x}$，不同于按射线计点的 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$；满足法则 I 左右吸收律 $[\mathbf{x}, \mathbf{x}, \mathbf{y}] = \mathbf{y}$、$[\mathbf{y}, \mathbf{x}, \mathbf{x}] = \mathbf{y}$ 与三元结合律）。
 
 1. **精确流群线积分**：对任意有限有向顶点链 $\Gamma = (\mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_n)$，归纳定义沿 $\Gamma$ 的**流群折叠线积分**为
 
@@ -81,7 +81,7 @@ $$
 \end{aligned}
 $$
 
-（若将 $V$ 取作有限有序完全单纯形 $K_n = \{0, 1, \dots, n-1\}$ 并限制在严格递增 $(j+1)$-元组上的交错上链，则一般阶 $(\delta_j \omega)(v_0, \dots, v_{j+1}) = \sum_{i=0}^{j+1}(-1)^i \omega(v_0, \dots, \widehat{v_i}, \dots, v_{j+1})$ 满足 $\delta_{j+1} \circ \delta_j = 0$，高阶情形为手工推导。）在任意顶点类型 $V$ 与任意加法交换群 $A$ 上，有限链伸缩消去、闭合回路归零以及零阶至二阶的普适上边缘幂零律均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
+（若将 $V$ 取作有限有序完全单纯形 $K_n = \{0, 1, \dots, n-1\}$ 并限制在严格递增 $(j+1)$-元组上的交错上链，则一般阶 $(\delta_j \omega)(v_0, \dots, v_{j+1}) = \sum_{i=0}^{j+1}(-1)^i \omega(v_0, \dots, \widehat{v_i}, \dots, v_{j+1})$ 满足 $\delta_{j+1} \circ \delta_j = 0$。它的链版本已经冻结：有限线序顶点集上任意单纯复形的整系数边界，在每一阶 $p$ 都满足 $\partial_p \circ \partial_{p+1} = 0$（[`orderedBoundary_squared`](lean:D5/S3/Geometry/SimplicialPersistence/OrderedChains.orderedBoundary_squared)）；对它取 $\operatorname{Hom}(-, A)$ 即得高阶上链情形，这一步为手工推导。）在任意顶点类型 $V$ 与任意加法交换群 $A$ 上，有限链伸缩消去、闭合回路归零以及零阶至二阶的普适上边缘幂零律均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
 
 ::: {.theorem #thm-ch09-chain-telescope-and-nilpotency title="有限顶点链端点伸缩消去、闭环归零与上边缘普适幂零律" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
 设 $V$ 为任意顶点类型（`V : Sort u`），$A$ 为配备加法交换群结构 $G$ 且满足群律 `G.Laws` 的类型。对任意端点 $v_{\mathrm{first}}, v_{\mathrm{last}} \in V$，以 $\operatorname{VertexChain}(V, v_{\mathrm{first}}, v_{\mathrm{last}})$ 记从 $v_{\mathrm{first}}$ 至 $v_{\mathrm{last}}$ 的有限有向顶点链，以 $\operatorname{sum}_G(\gamma, e)$ 记 $1$-上链 $e$ 沿链 $\gamma$ 各有向边之和（空链之和为 $0$）。则以下四条零公理等式严格成立：
@@ -159,10 +159,10 @@ $$
 
 回到有限有序完全单纯形 $K_n = \{0, \dots, n-1\}$（$n \ge 4$）上的交错有理上链空间 $C^j(K_n; \mathbb{Q})$，由 [@thm-ch09-cone-homotopy-exactness] 的二阶拆分 $F = \delta_1(H_2 0\, F) + H_3 0\,(\delta_2 F)$ 还可直接读出精确秩与零第二贝蒂数（手工推导）：限制到含顶点 $0$ 的三角形诱导同构 $\ker\delta_2 = \operatorname{im}\delta_1 \cong \mathbb{Q}^{\binom{n-1}{2}}$，故 $\operatorname{rank}\delta_1 = \binom{n-1}{2}$、$\operatorname{rank}\delta_2 = \binom{n-1}{3}$ 且 $\beta_2(K_n) = 0$。
 
-下图直观并置了这两套无细分代数骨架：左侧标出四顶点双面元粗网格的反向共边与第二面的锚定路径 $0	o1$，右侧展示由显式基点 $b$ 发起的顶点锥同伦算子 $e = H_2 b\, F$ 如何将任意闭 $2$-上链（$\delta_2 F = 0$）无选择公理地拉回为边势 $1$-上链。
+下图直观并置了这两套无细分代数骨架：左侧标出四顶点双面元粗网格的反向共边与第二面的锚定路径 $0\to1$，右侧展示由显式基点 $b$ 发起的顶点锥同伦算子 $e = H_2 b\, F$ 如何将任意闭 $2$-上链（$\delta_2 F = 0$）无选择公理地拉回为边势 $1$-上链。
 
 ::: {.figure src="ch09-coarse-stokes-cone"}
-**粗网格内边伸缩相消与无选择公理顶点锥同伦。** 左侧呈现四顶点双面元圆盘（[@ex-ch09-coarse-two-plaquette-stokes]）上的内部对角线 $(1,3)$ 与锚定边 $0	o1$。以该边锚定第二面，按 $\mathbf{W}_1\widetilde{\mathbf{W}}_2$ 相乘，逆元相邻消去，得到青色外边界的和乐；右侧呈现以显式基点 $b$ 为锥顶的单纯形锥同伦算子 $e(x, y) = (H_2 b\, F)(x, y) = F(b, x, y)$（[@def-ch09-cone-homotopy]），直观展现闭 $2$-上链经 $\delta_1(H_2 b\, F) = F$ 构造性还原为精确边势（[@thm-ch09-cone-homotopy-exactness]）。
+**粗网格内边伸缩相消与无选择公理顶点锥同伦。** 左侧呈现四顶点双面元圆盘（[@ex-ch09-coarse-two-plaquette-stokes]）上的内部对角线 $(1,3)$ 与锚定边 $0\to1$。以该边锚定第二面，按 $\mathbf{W}_1\widetilde{\mathbf{W}}_2$ 相乘，逆元相邻消去，得到青色外边界的和乐；右侧呈现以显式基点 $b$ 为锥顶的单纯形锥同伦算子 $e(x, y) = (H_2 b\, F)(x, y) = F(b, x, y)$（[@def-ch09-cone-homotopy]），直观展现闭 $2$-上链经 $\delta_1(H_2 b\, F) = F$ 构造性还原为精确边势（[@thm-ch09-cone-homotopy-exactness]）。
 :::
 
 而在不预先指定基点 $b$、仅假定有限非空顶点集 `[Fintype V]`、`[Nonempty V]` 的一般情形下，上述正合性判据及其面向**非闭合上链**的定量缺陷计数双侧界，已由所钉内核的另一条冻结定理严格验证：
@@ -195,32 +195,36 @@ $$
 :::
 
 ::: {.remark #rem-ch09-choice-free-boundary title="显式基点零公理正合性与抽象有限集定量修复的公理边界"}
-请对照本节两条内核认证定理的公理边界：[@thm-ch09-cone-homotopy-exactness] 接收显式基点 $b \in V$ 作为输入，对**任意**顶点类型 $V$（无须有限性，亦无须 `[Nonempty V]`）均以空公理闭包认证锥同伦恒等式与二阶正合性，完全免除 `Classical.choice`；而 [@thm-ch09-simplex-cochain-repair] 则在未指定基点的抽象 `[Fintype V]`、`[Nonempty V]` 上借 `Classical.choice` 挑出最优参考锚点 $r \in V$，将结论推进至非闭合 $2$-上链的定量近似修复双侧界。
+请对照本节两条内核认证定理的公理边界：[@thm-ch09-cone-homotopy-exactness] 接收显式基点 $b \in V$ 作为输入，对**任意**顶点类型 $V$（无须有限性，非空性已由 $b$ 给出）均以空公理闭包认证锥同伦恒等式与二阶正合性，完全免除 `Classical.choice`；而 [@thm-ch09-simplex-cochain-repair] 则在未指定基点的抽象 `[Fintype V]`、`[Nonempty V]` 上，由有限非空集上的函数必取到最小值而得到最优参考锚点 $r \in V$，将结论推进至非闭合 $2$-上链的定量近似修复双侧界。后者的公理记录为 `[propext, Classical.choice, Quot.sound]`：在其源码中，三个计数定义借经典逻辑判定 $A$ 中两个元素是否相等，第 4 款又用 `Classical.choice` 取了一枚任意锚点。
+
+有限性只为计数界而设。单就“闭合等价于恰当”而言，只要 $V$ 非空，有限或无限都成立，也不需要选择公理（手工推导）：待证的是命题，可直接取一点作基点并代入 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)。$V$ 为空时，两侧都自动成立。
 :::
+
+锥同伦能够成立，靠的是基点可以接到任何顶点、棱和面之前：上链定义在全部有序顶点组上，$e(b,x)$ 与 $F(b,x,y)$ 处处有值。换成一张只含部分棱和面的曲面，这个条件就可能落空，无旋的边赋值也可能不再来自任何势。第二十三章在正八面体上用模 2 系数[把两种结局逐一数清](ch23-rational-circle-and-octahedral-cochains.md#sec-om-appd-octahedral-complex)：完整球壳上无旋必为梯度，删去一对对径面后恰好多出一个绕环筒的类。整体形状会这样留下痕迹，下一节便转向流形本身。
 
 ## 9.3 二阶吻合三元球流形 $\mathcal{M}_\Omega$ 与紧致螺线管编织 {#sec-ch09-osculating-manifold}
 
 当微分与积分都归位到有理圆弧之后，我们终于可以直指 1854 年以来现代微分几何最深层的基底假设：**为什么经典黎曼流形看似光滑，实则在构造层面处处隐含着切板鳞片与非解析死区？**
 
-传统黎曼流形 $(M, g)$ 在每一点 $p \in M$ 外挂一块曲率恒为零的一阶平直切空间铁板 $T_p M \cong \mathbb{R}^n$，再借 $C^\infty$ 单位分解隆起函数（典型如柯西平坦函数 $\beta(u) = e^{-1/u^2}\mathbf{1}_{u \neq 0}$，在 $u = 0$ 处各阶导数全为零却在远处任意隆起）将局部坐标卡粘成整体（文献结果）。这套“先压平、再打补丁”的工艺在两个方向上付出了高昂代价：其一，一阶平直面片抹去二阶矢高，迫使跨点比较依赖坐标卡相关的克里斯托费尔联络补丁 $\Gamma^k_{ij}$，甚至在细密多面体网格上也会引爆法向高频震荡——例如高 $H = 1$、半径 $R = 1$ 的圆柱内接施瓦茨灯笼（H. A. Schwarz，1880；文献结果）取 $m = n^2$ 时径向距离趋于 $0$，面积比却飙升至伪极限 $\sqrt{1 + \pi^4/4} \approx 5.0351$，而外切单位球面的正十二面体 $12$ 块平直切板将总亏角 $20 \times 36^\circ = 720^\circ = 4\pi$ 锁死在离散棱角上；其二，$C^\infty$ 隆起函数切断了“一弧定全圆”的解析刚性。
+传统黎曼流形 $(M, g)$ 在每一点 $p \in M$ 外挂一块曲率恒为零的一阶平直切空间铁板 $T_p M \cong \mathbb{R}^n$，坐标卡由转移映射粘合，整体的度量与积分则常借 $C^\infty$ 单位分解由局部拼出（文献结果）。所用隆起函数典型如 $\psi(u) = \beta(1 - u^2)$，它由柯西式平坦函数 $\beta(v) = e^{-1/v}\mathbf{1}_{v > 0}$ 造出：$\beta$ 在 $v = 0$ 处各阶导数全为零，在 $v > 0$ 时却恒为正，因而不是实解析的。这套“先压平、再打补丁”的工艺在两个方向上付出了高昂代价：其一，一阶平直面片抹去二阶矢高，迫使跨点比较依赖坐标卡相关的克里斯托费尔联络补丁 $\Gamma^k_{ij}$，甚至在细密多面体网格上也会引爆法向高频震荡——例如高 $H = 1$、半径 $R = 1$ 的圆柱内接施瓦茨灯笼（H. A. Schwarz，1880；文献结果）取 $m = n^2$ 时径向距离趋于 $0$，面积比却飙升至伪极限 $\sqrt{1 + \pi^4/4} \approx 5.0351$，而外切单位球面的正十二面体 $12$ 块平直切板将总亏角 $20 \times 36^\circ = 720^\circ = 4\pi$ 锁死在离散棱角上；其二，$C^\infty$ 隆起函数切断了“一弧定全圆”的解析刚性。
 
 在 $\mathrm{AXIOM}\text{-}\Omega$ 之下，我们以**二阶吻合三元球流形 $\mathcal{M}_\Omega$** 彻底重构流形底座：
 
 ::: {.definition #def-ch09-osculating-manifold title="二阶吻合三元球流形与有理共形莫比乌斯缝合模型"}
 定义**二阶吻合三元球流形** $\mathcal{M}_\Omega$（`MODEL`）由以下三层几何结构耦合而成：
 
-1. **局部二阶吻合三元球基底**：废除一阶零曲率切板 $T_p M \cong \mathbb{R}^n$，在每一点 $p$ 处改配原生具备正曲率（沿两正交切向满足二阶主曲率配平 $\frac{1}{2} + \frac{1}{2} = 1$）的有理三元球冠 $\mathbb{T}_3^{(p)}(\mathbb{Q}) \cong S^3(\mathbb{Q})$；
+1. **局部二阶吻合三元球基底**：废除一阶零曲率切板 $T_p M \cong \mathbb{R}^n$，在每一点 $p$ 处改配原生具备正曲率（沿两正交切向满足二阶主曲率配平 $\frac{1}{2} + \frac{1}{2} = 1$）的有理三元球冠 $\mathbb{T}_3^{(p)}(\mathbb{Q}) \cong S^3(\mathbb{Q})$（带上标 $(p)$ 的记号专指这种单位球面的副本，其度量可按下文的曲率 $K$ 缩放）；
 2. **有理共形莫比乌斯群无隆起缝合**：废除 $C^\infty$ 单位分解隆起函数，重叠吻合球冠之间通过四元数有理分式线性变换——即**有理共形莫比乌斯群** $\mathrm{PSL}_2(\mathbb{H}, \mathbb{Q})$
 
    $$
    \mathbf{q} \;\longmapsto\; (\mathbf{a}\mathbf{q} + \mathbf{b})(\mathbf{c}\mathbf{q} + \mathbf{d})^{-1} \qquad \bigl(\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{d} \in \mathbb{H}(\mathbb{Q})\bigr)
    $$
 
-   保持球面、角度与实解析刚性地无缝拼接；在任意常曲率（各向同性）片区上，局部吻合球 $\mathbb{T}_3^{(p)}$ 与底层空间完全重合，原生流群平行输运自动贴合测地大圆，**相对克里斯托费尔联络补丁恒等归零（$\Gamma^k_{ij} \equiv 0$）**；
-3. **极大圆周纤维上的紧致螺线管编织**：沿三元球内单连通基底所承载的极大圆周纤维 $S^1 \subset \mathbb{T}_3$（因 $\pi_1(S^3) = 0$，多匝覆盖严格作用于极大圆周纤维而非整只 $S^3$），将不同整数分频尺度的相容幂提升编织为紧致连通的一维叶向实解析螺线管层叠 $\mathcal{S}_{\mathbb{A}} = \lim_{\longleftarrow\,(N,\,\mid)} S^1_{(N)}$。
+   保持球面、角度与实解析刚性地无缝拼接；在截面曲率为正常数 $K$ 的三维（各向同性）片区上，把局部吻合球 $\mathbb{T}_3^{(p)}$ 的实球面取成半径 $1/\sqrt{K}$，它便与底层空间局部等距，原生流群平行输运自动贴合测地大圆，**相对克里斯托费尔联络补丁（吻合球与底层空间的列维—奇维塔联络之差）恒等归零（$\Delta\Gamma^k_{ij} \equiv 0$）**；常曲率 $K \le 0$ 的片区不与任何球面局部等距，须把吻合球换成欧氏或双曲模型；
+3. **极大圆周纤维上的紧致螺线管编织**：沿三元球内单连通基底所承载的极大圆周纤维 $S^1 \subset S^3$（因 $\pi_1(S^3) = 0$，多匝覆盖严格作用于极大圆周纤维而非整只 $S^3$），将不同整数分频尺度的相容幂提升编织为紧致连通的一维叶向实解析螺线管层叠 $\mathcal{S}_{\mathbb{A}} = \lim_{\longleftarrow\,(N,\,\mid)} S^1_{(N)}$。
 :::
 
-正是这条紧致螺线管纤维，将微分几何的圆弧流形与第五卷的阿代尔算术无缝焊接起来。在所钉内核中，以下冻结定理精确刻画了何时一束跨尺度的复幂线程严丝合缝地锁在紧致单位模螺线管之上，而不发生径向发散或坍缩：
+正是这条紧致螺线管纤维，将微分几何的圆弧流形与第五卷的阿代尔算术无缝焊接起来。在所钉内核中，以下冻结定理精确刻画了何时一束跨尺度的复幂线程严丝合缝地锁在紧致单位模螺线管之上，而没有任何径向偏离：
 
 ::: {.theorem #thm-ch09-solenoid-zero-charge title="复幂螺线管线程零对数荷与全域单位模充要判据" lean="D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff"}
 设 $z$ 为一条相容非零复幂线程（`ComplexPowerThread`），即对每个正整数层级 $m \in \mathbb{N}_+$ 指定非零复坐标 $z_m \in \mathbb{C} \setminus \{0\}$，且对一切 $m, n \in \mathbb{N}_+$ 满足幂相容律 $z_{mn}^n = z_m$。定义其阿基米德对数荷为 $\operatorname{logarithmicCharge}(z) := \ln\lVert z_1\rVert$。则
@@ -234,7 +238,7 @@ $$
 由幂相容律取 $m = 1$ 得 $z_n^n = z_1$，取模与实对数即得层级对数荷守恒律 $n \ln\lVert z_n\rVert = \ln(\lVert z_n\rVert^n) = \ln\lVert z_n^n\rVert = \ln\lVert z_1\rVert = \operatorname{logarithmicCharge}(z)$。若对数荷为零，因 $n > 0$ 立得 $\ln\lVert z_n\rVert = 0$；再由各层坐标严格非零（$\lVert z_n\rVert > 0$）排除 Lean 全函数对数的零点分支 $\ln 0 = 0$，推出对一切 $n \in \mathbb{N}_+$ 恒有 $\lVert z_n\rVert = 1$。反向直接取 $m = 1$ 得 $\ln 1 = 0$。完整证明由 Lean 内核检查。
 :::
 
-[@thm-ch09-solenoid-zero-charge] 构成了 $\mathcal{M}_\Omega$ 中紧致螺线管编织的严格锚点：任何非零对数荷都会触发径向因子 $\exp(q/m)$ 的发散膨胀或坍缩，唯有零对数荷截面把无穷多整数分频层级同时锁死在单位圆周 $\lVert z_m\rVert \equiv 1$ 上，构成紧致无边界的普适螺线管相位纤维。
+[@thm-ch09-solenoid-zero-charge] 构成了 $\mathcal{M}_\Omega$ 中紧致螺线管编织的严格锚点：由层级守恒律 $m\ln\lVert z_m\rVert = q$（[`logarithmic_charge_conservation`](lean:D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmic_charge_conservation)），荷为 $q$ 的线程在第 $m$ 层的模长恰为径向因子 $\exp(q/m)$。$q > 0$ 时每一层都在单位圆外，$q < 0$ 时每一层都在圆内；$m \to \infty$ 时模长趋于 $1$，却没有一层落在圆上。荷可以取遍一切实数（[`logarithmicCharge_surjective`](lean:D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_surjective)），唯有零对数荷截面把无穷多整数分频层级同时锁死在单位圆周 $\lVert z_m\rVert \equiv 1$ 上，构成紧致无边界的普适螺线管相位纤维。以加法坐标写出的普适螺线管，其紧致性与连通性均已冻结（[`instCompactSpace`](lean:D5/S1/Dynamics/UniversalSolenoidCompact.instCompactSpace)、[`instConnectedSpace`](lean:D5/S1/Dynamics/UniversalSolenoid.instConnectedSpace)）。
 
 ::: {.remark #rem-ch09-anisotropic-obstruction-boundary title="常曲率片区零联络与一般各向异性流形的曲率边界"}
 **文献结果与精确几何边界。** 为严守数学诚实，须明确区分常曲率与一般各向异性流形。在维数 $n \ge 3$ 的一般黎曼流形上，代数曲率张量正交分解为标量曲率部 $R_{\mathrm{Scal}}$、无迹里奇张量部 $R_{\mathring{\mathrm{Ric}}}$ 与外尔共形潮汐张量 $W$（I. M. Singer 与 J. A. Thorpe，1969；A. L. Besse，*Einstein Manifolds*，1987；文献结果），从而单只截面曲率为 $K$ 的常曲率吻合球满足精确残差公式（手工推导）：
@@ -243,7 +247,7 @@ $$
 \lVert R - R^{(K)}\rVert^2 \;=\; \lVert W\rVert^2 \;+\; \frac{4}{n - 2}\lVert\mathring{\mathrm{Ric}}\rVert^2 \;+\; \frac{2}{n(n - 1)}\bigl(\mathrm{Scal} - n(n - 1)K\bigr)^2.
 $$
 
-因此，单只常曲率吻合球 $\mathbb{T}_3^{(p)}$ 在最优标量曲率 $K_* = \frac{\mathrm{Scal}}{n(n-1)}$ 处完全吸收全部各向同性二阶曲率（并在常曲率片区上令相对克里斯托费尔联络补丁恒为零）；而在真正各向异性的潮汐流形上，不可约残差 $\lVert W\rVert^2 + \frac{4}{n-2}\lVert\mathring{\mathrm{Ric}}\rVert^2 > 0$ 则如实留在相邻吻合球之间的莫比乌斯过渡上闭链之中。
+因此，单只常曲率吻合球 $\mathbb{T}_3^{(p)}$ 在最优截面曲率 $K_* = \frac{\mathrm{Scal}}{n(n-1)}$ 处（$K_* \le 0$ 时相应换成欧氏或双曲模型）完全吸收全部各向同性二阶曲率（并在常曲率片区上令相对克里斯托费尔联络补丁恒为零）；而在真正各向异性的潮汐流形上，不可约残差 $\lVert W\rVert^2 + \frac{4}{n-2}\lVert\mathring{\mathrm{Ric}}\rVert^2 > 0$ 不能由任何单只常曲率模型吸收。固定的莫比乌斯过渡也容不下其中的外尔部分：以莫比乌斯变换为转移映射的流形带有局部平坦的共形结构，与之相容的度量恒有 $W = 0$（手工推导；$n = 3$ 时 $W$ 本就恒为零，残差只剩无迹里奇项）。要容纳 $W \ne 0$，须改用带曲率的共形联络。
 :::
 
 ## 9.4 第三卷全景对照与迈向第四卷球面调和分析 {#sec-ch09-volume3-synthesis}
@@ -253,21 +257,21 @@ $$
 | 核心主题 | 传统经典微积分与黎曼流形 | 第三卷无极限有理微积分与 $\mathcal{M}_\Omega$ | 消除的根本顽疾 |
 | :--- | :--- | :--- | :--- |
 | **一阶与二阶导数** | 柯西 $\epsilon\text{-}\delta$ 极限 $\lim_{h \to 0}$ 与割线差商 | 二阶幂零射流环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$ 两项闭式逆 | 根除 $0/0$ 幽灵与有限割线偏差 |
-| **离散球面演化** | 左端点伊藤 / 显式欧拉切步（$\alpha = 0$） | 对称中点凯莱步（$\alpha = \frac{1}{2}$）与前后半拍保真守恒 | 消除切线外漂与链式法则破缺 |
+| **离散球面演化** | 左端点伊藤 / 显式欧拉切步（$\alpha = 0$） | 对称中点凯莱步（$\alpha = \frac{1}{2}$）与前后半拍保真守恒 | 消除切线外漂，并使二次及以下多项式观测量的有限步链式法则精确（三次起一般有余项） |
 | **超越函数与 $\pi$** | 无穷收敛级数与先验实常数 $\pi, e$ | 任意阶 D-有限射流 $J_N(\mathbb{Q})$、凯莱统一与无 $\pi$ 马青包络 | 以有理递推与按需有理区间取代超越数 |
-| **积分与斯托克斯** | $h \to 0$ 细网格黎曼和与 $O(h^2)$ 离散余项 | 流群伸缩折叠、相容路径与乘序下的面和乐、无选择公理锥同伦 | 精确的有限边界消去 |
+| **积分与斯托克斯** | $h \to 0$ 细网格黎曼和与 $O(h^2)$ 一类求积余项 | 流群伸缩折叠、相容路径与乘序下的面和乐、无选择公理锥同伦 | 精确的有限边界消去 |
 | **流形基底与粘合** | 一阶平直切板 $T_p M \cong \mathbb{R}^n$ 与 $C^\infty$ 隆起补丁 | 二阶吻合三元球 $\mathbb{T}_3^{(p)}(\mathbb{Q})$、莫比乌斯缝合与零荷螺线管 | 消除常曲率联络补丁与非解析死区 |
 
 下面的短片沿本章主线，用几个可以手算的例子把这张表中“积分与斯托克斯”与“流形基底”两行演示一遍。
 
 ::: {.film src="exact-on-a-coarse-grid"}
-**粗网格上，积分只剩边界（2 分 49 秒）。** 片中先以流群法则 I $[\mathbf{y},\mathbf{x},\mathbf{x}]=\mathbf{y}$ 沿五点链逐点折叠，积分塌缩为终点（紫色，手工推导）；交换群中的伸缩相消“各步之和等于终点减起点”标绿色 LEAN ✓（[@thm-ch09-chain-telescope-and-nilpotency]），屏幕上的 $-4+7-5+3=1=6-5$ 为计算。随后在四顶点双面元圆盘上放整数边值：两面环流 $9$ 与 $0$，紫色对角线正反各走一次而相消，琥珀色外缘环流仍为 $9$（青色 `NUM`，一般交换情形为手工推导）。换成 [@ex-ch09-coarse-two-plaquette-stokes] 的有理单位四元数后，$\mathbf{W}_1\widetilde{\mathbf{W}}_2=\bigl(\frac{31}{250},-\frac{17}{250},\frac{7}{10},\frac{7}{10}\bigr)=\operatorname{Hol}(\partial\Sigma)$，颠倒乘序或改沿琥珀色虚线 $0\to3\to1$ 锚定则结果改变，$\mathbf{j}$ 变为 $-\mathbf{j}$（精确计算；剥壳恒等式为手工推导）。锥同伦一幕以琥珀色基点 $b$ 为锥顶，绿色标签给出 $\delta_2\circ\delta_1=0$、拆分 $F=\delta_1(H_2 b\,F)+H_3 b\,(\delta_2 F)$ 与闭即恰当的显式见证 $H_2 b\,F$（[@thm-ch09-chain-telescope-and-nilpotency]、[@thm-ch09-cone-homotopy-exactness]），四顶点算例 $10=9+1$ 为屏幕计算。最后，吻合三元球冠与莫比乌斯缝合按模型示意（紫色，[@def-ch09-osculating-manifold]）；螺线管线程的零对数荷判据标绿色（[@thm-ch09-solenoid-zero-charge]），品红色一行 $\lvert z_1\rvert=2$ 的线程漂离单位圆为屏幕计算；全片以第三卷对照表收尾。
+**粗网格上，积分只剩边界（2 分 49 秒）。** 片中先以流群法则 I $[\mathbf{y},\mathbf{x},\mathbf{x}]=\mathbf{y}$ 沿五点链逐点折叠，积分塌缩为终点（紫色，手工推导）；交换群中的伸缩相消“各步之和等于终点减起点”标绿色 LEAN ✓（[@thm-ch09-chain-telescope-and-nilpotency]），屏幕上的 $-4+7-5+3=1=6-5$ 为计算。随后在四顶点双面元圆盘上放整数边值：两面环流 $9$ 与 $0$，紫色对角线正反各走一次而相消，琥珀色外缘环流仍为 $9$（青色 `NUM`，一般交换情形为手工推导）。换成 [@ex-ch09-coarse-two-plaquette-stokes] 的有理单位四元数后，$\mathbf{W}_1\widetilde{\mathbf{W}}_2=\bigl(\frac{31}{250},-\frac{17}{250},\frac{7}{10},\frac{7}{10}\bigr)=\operatorname{Hol}(\partial\Sigma)$，颠倒乘序或改沿琥珀色虚线 $0\to3\to1$ 锚定则结果改变，$\mathbf{j}$ 变为 $-\mathbf{j}$（精确计算；剥壳恒等式为手工推导）。锥同伦一幕以琥珀色基点 $b$ 为锥顶，绿色标签给出 $\delta_2\circ\delta_1=0$、拆分 $F=\delta_1(H_2 b\,F)+H_3 b\,(\delta_2 F)$ 与闭即恰当的显式见证 $H_2 b\,F$（[@thm-ch09-chain-telescope-and-nilpotency]、[@thm-ch09-cone-homotopy-exactness]），四顶点算例 $10=9+1$ 为屏幕计算。最后，吻合三元球冠与莫比乌斯缝合按模型示意（紫色，[@def-ch09-osculating-manifold]）；螺线管线程的零对数荷判据标绿色（[@thm-ch09-solenoid-zero-charge]），品红色一行 $\lvert z_1\rvert=2$ 的线程每一层模长 $2^{1/m}$ 都大于 $1$，逐层靠近单位圆却从不落在圆上，为屏幕计算；全片以第三卷对照表收尾。
 :::
 
 在下面的交互实验卡中，读者可以在粗粒度单纯形网格上亲手检验双面元的加法环流相消，并在读数中对照非交换和乐对锚定路径和乘序的依赖，切换显式锥顶基点 `base` 与任意 $2$-上链赋值 $F$，实时构造无选择公理边势 `e = H2(base, F)` 并逐面核对同伦分解 $\delta_1(H_2 b\, F) + H_3 b\,(\delta_2 F) = F$（[@thm-ch09-chain-telescope-and-nilpotency]、[@thm-ch09-cone-homotopy-exactness]）。
 
 ::: {.viz src="dfinite-algebraic-schur-lab" preset="simplicial-stokes-cone" height="520"}
-**无细分粗网格斯托克斯与单纯形锥同伦实验卡（`simplicial-stokes-cone`）。** 擦去紫色共边，观察两面的整数环流之和等于外边界环流。读数另比较双面元的四元数因子在换路或逆序后的乘积（[@ex-ch09-coarse-two-plaquette-stokes]）。切换显式锥顶基点 `base` 实时生成构造性原势 `e = H2(base, F)`，对照闭 $2$-上链（$\delta_2 F = 0$）时的精确还原 $\delta_1 e = F$ 与非闭情形下的四面体缺陷项 $H_3 b\,(\delta_2 F)$（[@thm-ch09-cone-homotopy-exactness]）。
+**无细分粗网格斯托克斯与单纯形锥同伦实验卡（`simplicial-stokes-cone`）。** 卡片先显示顶点锥；点“双面元”换到两块三角形，再擦去紫色共边，观察两面的整数环流之和等于外边界环流。读数另比较双面元的四元数因子在换路或逆序后的乘积（[@ex-ch09-coarse-two-plaquette-stokes]）。切换显式锥顶基点 `base` 实时生成构造性原势 `e = H2(base, F)`，对照闭 $2$-上链（$\delta_2 F = 0$）时的精确还原 $\delta_1 e = F$ 与非闭情形下的四面体缺陷项 $H_3 b\,(\delta_2 F)$（[@thm-ch09-cone-homotopy-exactness]）。
 :::
 
-既然微积分的局部导数、任意阶射流、粗网格积分与吻合球流形均已在有理三元球 $\mathbb{T}_3(\mathbb{Q}) \cong S^3(\mathbb{Q})$ 上全面落成，下一个自然而必然的问题随之浮现：**经典紧致实三维球面上的傅里叶谱如何分壳？其中哪些谱读数能用有理多项式和有限阶乘比精确算出？** 这正是第四卷（[第十章](ch10-peter-weyl-rational-spin-shells.md)至[第十二章](ch12-algebraic-extensions-and-schur-positivity.md)）将要展开的壮阔图景——彼得—魏尔有理自旋壳、无 $\pi$ 阶乘哈尔积分与零公理舒尔正定性。
+既然微积分的局部导数、任意阶射流、粗网格积分与吻合球流形均已在有理单位三元数球面 $S^3(\mathbb{Q})$ 上全面落成，下一个自然而必然的问题随之浮现：**经典紧致实三维球面上的傅里叶谱如何分壳？其中哪些谱读数能用有理多项式和有限阶乘比精确算出？** 这正是第四卷（[第十章](ch10-peter-weyl-rational-spin-shells.md)至[第十二章](ch12-algebraic-extensions-and-schur-positivity.md)）将要展开的壮阔图景——彼得—魏尔有理自旋壳、无 $\pi$ 阶乘哈尔积分与零公理舒尔正定性。

@@ -1,0 +1,120 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .chip { text-transform: none; }
+.preset, dl.ro dt, .sheet, .lean, .strip .head { overflow-wrap: anywhere; }
+.col > .panel { flex: none; }
+#stage { container-type: size; isolation: isolate; }
+.hud-tl, .hud-tr, .hud-bl { z-index: 3; }
+.hud-tl .big { color: var(--sigma); }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+dl.ro dd { white-space: pre-line; }
+dl.ro .key dd { color: var(--cyan); font-size: 16px; }
+.basis { display: grid; gap: 6px; }
+.lean[data-featured] { display: grid; gap: 3px; }
+.lean a { min-width: 0; }
+.lean .ok { flex: none; }
+.lean[data-axiom-free] .ok, .lean[data-featured] .ok { white-space: normal; }
+.sheet .row button { flex: none; }
+@container (max-width: 520px) {
+  .hud-tl .big { letter-spacing: 0.04em; }
+  .hud-bl { gap: 2px 8px; }
+}
+
+.lane-caption {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: 70%;
+  transform: translate(-50%, -50%);
+  padding: 3px 7px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  border-left: 2px solid var(--cyan);
+  pointer-events: none;
+  text-align: center;
+  font: 600 12px/1.25 var(--font-data);
+}
+#laneB { border-color: var(--cyan); }
+.fabric .stage .tag.backed { font: 600 11px/1.25 var(--font-data); text-transform: none; letter-spacing: 0; background: var(--panel-solid); color: var(--ink); }
+:root[data-thumb-mode] .lane-caption { visibility: hidden; }
+#kleinRing {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--violet);
+  cursor: pointer;
+}
+#kleinRing:hover, #kleinRing[aria-pressed="true"] { border-bottom-color: var(--amber); }
+#lutHandle {
+  position: absolute;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 6px var(--amber);
+  pointer-events: none;
+}
+.formula-rail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  min-height: 43px;
+  gap: 4px 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--panel-edge);
+  background: var(--panel);
+}
+.equation { min-width: 0; flex: 1 0 min(100%, 200px); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+.stage-result {
+  font: 600 11px/1.5 var(--font-data);
+  color: var(--cyan);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-left: 2px solid currentColor;
+  padding-inline-start: 6px;
+}
+.stage-result[data-mismatch="true"] { color: var(--magenta); }
+#lutComparison { color: var(--ink); border-color: var(--line-hot); }
+.input-row {
+  margin-block: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  color: var(--ink);
+  font-size: 12px;
+}
+.input-row select, .input-row input {
+  max-width: 100%;
+  min-height: 32px;
+  background: var(--stage-bg);
+  border: 1px solid var(--line-hot);
+  border-radius: 0;
+  padding: 2px 5px;
+  font: 500 11px var(--font-data);
+}
+.input-row select { flex: 1 1 auto; }
+.choices { display: flex; flex-wrap: wrap; gap: 4px; }
+#addressBits .chip { flex: 1 0 26%; }
+#laneC { border-color: var(--violet); }
+#details { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 8px; }
+#details dt { color: var(--dim); font-size: 11px; }
+#details dd { margin: 0; font: 12px/1.5 var(--font-data); white-space: pre-line; overflow-wrap: anywhere; }
+.stage .formula-rail { position: absolute; z-index: 3; left: 14px; right: 14px; pointer-events: none; }
+#lutAddress { width: 100%; }
+#inspectBtn { display: none; }
+@media (max-width: 740px) {
+  [data-embed]:not([data-figure]) #inspectBtn { display: inline-block; }
+}
+@container (max-width: 520px) {
+  .lane-caption { font-size: 10px; padding: 2px 3px; }
+  .stage .formula-rail { padding: 3px; gap: 2px; }
+}

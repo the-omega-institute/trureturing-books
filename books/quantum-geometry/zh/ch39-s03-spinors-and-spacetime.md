@@ -14,7 +14,7 @@
 **文献结果，未在本书形式化。** 将实四维时空矢量与自旋双矢量还原为旋量双线性自配对并满足模方锁定关系的经典几何代数理论属外部物理数学文献，未作为独立定理包含在本书锁定的 `trureturing@dev` 声明集中：
 
 1. **旋量作为空间旋转与光锥的本原平方根（É. Cartan, *Leçons sur la théorie des spineurs*, Hermann, 1938；R. Penrose & W. Rindler, *Spinors and Space-Time*, Vol. 1, Cambridge Univ. Press, 1984）**：嘉当最早在几何上阐明旋量是各向同性零平面的线性表示，无法还原为普通张量；彭罗斯在二旋量演算与扭量/自旋网络纲领中进一步指出，两分量外尔旋量 $\kappa^A$ 的厄米外积 $\kappa^A \bar{\kappa}^{A'}$ 直接生成未来零光锥矢量与零旗（null flag）方向，使洛伦兹光锥因果结构得以由复旋量代数内生重构，而非预设光滑流形背景；
-2. **赫斯滕斯实流形时空代数双线性观测量与菲尔兹恒等式（M. Fierz, *Z. Phys.* **104**, 553–565, 1937；D. Hestenes, *Space-Time Algebra*, 1966；*J. Math. Phys.* **14**, 893–905, 1973）**：在实克利福德时空代数 $\mathcal{Cl}_{1,3}$ 中，偶子代数旋量写作典范分解 $\psi = \sqrt{\rho}\,e^{\frac{1}{2}\mathbf{I}\beta}\,R$（其中 $\rho \ge 0$ 为标量密度，$R\tilde{R} = 1$ 为洛伦兹旋子，$\tilde{\psi}$ 为反序共轭）。旋量无法被单向直接观测，一切物理时空张量均由 $\psi$ 与 $\tilde{\psi}$ 夹持参考基片双线性生成——一维类时狄拉克流矢量为 $\mathbf{J} = \psi\gamma_0\tilde{\psi}$，二维自旋/电磁规范双矢量平面为 $\mathbf{S} = \psi\mathbf{I}_{12}\tilde{\psi}$（$\mathbf{I}_{12} = \gamma_2\gamma_1$）；在手征混合角 $\beta = 0$（以及三维欧氏偶子代数约化）下，二者严格服从无自由参数的菲尔兹模方锁定恒等式：
+2. **赫斯滕斯实流形时空代数双线性观测量与菲尔兹恒等式（M. Fierz, *Z. Phys.* **104**, 553–565, 1937；D. Hestenes, *Space-Time Algebra*, 1966；*J. Math. Phys.* **14**, 893–905, 1973）**：在实克利福德时空代数 $\mathcal{Cl}_{1,3}$ 中，满足 $\psi\tilde{\psi} \neq 0$ 的偶子代数旋量写作典范分解 $\psi = \sqrt{\rho}\,e^{\frac{1}{2}\mathbf{I}\beta}\,R$（其中 $\rho > 0$ 为标量密度，$R\tilde{R} = 1$ 为洛伦兹旋子，$\tilde{\psi}$ 为反序共轭）。旋量无法被单向直接观测，一切物理时空张量均由 $\psi$ 与 $\tilde{\psi}$ 夹持参考基片双线性生成——一维类时狄拉克流矢量为 $\mathbf{J} = \psi\gamma_0\tilde{\psi}$，二维自旋/电磁规范双矢量平面为 $\mathbf{S} = \psi\mathbf{I}_{12}\tilde{\psi}$（$\mathbf{I}_{12} = \gamma_2\gamma_1$）；由于 $\psi\tilde{\psi} = \tilde{\psi}\psi = \rho\,e^{\mathbf{I}\beta}$，且赝标量 $\mathbf{I}$ 与 $\gamma_0$ 反交换、与偶元交换，$\mathbf{J}^2 = \psi\gamma_0(\tilde{\psi}\psi)\gamma_0\tilde{\psi} = \rho\,e^{-\mathbf{I}\beta}\,\psi\tilde{\psi} = \rho^2$ 对每个手征混合角 $\beta$ 都成立，而 $\mathbf{S}^2 = \psi\mathbf{I}_{12}(\tilde{\psi}\psi)\mathbf{I}_{12}\tilde{\psi} = -(\psi\tilde{\psi})^2 = -\rho^2 e^{2\mathbf{I}\beta}$，所以当且仅当 $\beta$ 是 $\pi$ 的整数倍时（$\beta = 0$ 即是一例，三维欧氏偶子代数约化恒属此例），二者严格服从无自由参数的菲尔兹模方锁定恒等式（`手工推导`）：
 
    $$
    \mathbf{J}^2 \;=\; -\mathbf{S}^2 \;=\; \rho^2.
@@ -60,7 +60,7 @@ $$
    \mathbf{J}^2 \;=\; -\mathbf{S}^2 \;=\; \rho^2.
    $$
 
-4. **$360^\circ$ 旋量反号与 $720^\circ$ 完整复原**：令物理倾角走满一整圈 $\vartheta = 2\pi$（$360^\circ$），双线性欧氏读出已回到初始方向 $\mathbf{J}(2\pi) = \rho\mathbf{e}_3,\; \mathbf{S}(2\pi) = \rho\mathbf{e}_1\mathbf{e}_2$，但底层旋量自身却翻到了对跖负叶 $\psi(2\pi) = \sqrt{\rho}\cos\pi = -\psi(0)$！唯有再走第二圈至 $\vartheta = 4\pi$（$720^\circ$），才有 $\psi(4\pi) = \sqrt{\rho}\cos 2\pi = +\psi(0)$。
+4. **$360^\circ$ 旋量反号与 $720^\circ$ 完整复原**：令物理倾角走满一整圈 $\vartheta = 2\pi$（$360^\circ$），双线性欧氏读出已回到初始方向 $\mathbf{J}(2\pi) = \rho\mathbf{e}_3,\; \mathbf{S}(2\pi) = \rho\mathbf{e}_1\mathbf{e}_2$，但底层旋量自身却翻到了对跖负叶 $\psi(2\pi) = \sqrt{\rho}\cos\pi = -\psi(0)$！唯有再走第二圈至 $\vartheta = 4\pi$（$720^\circ$），才有 $\psi(4\pi) = \sqrt{\rho}\cos 2\pi = +\psi(0)$。这里的正负两叶对应完整标架 $\psi\mathbf{e}_k\tilde{\psi}$（$k=1,2,3$）：当 $\rho>0$ 时，标架把旋量定到只差一个正负号（`手工推导`，理由见本款末）。单看 $\mathbf{J}$ 与 $\mathbf{S}$ 则余地更大：$\mathbf{S}=\mathbf{e}_1\mathbf{e}_2\mathbf{e}_3\,\mathbf{J}$ 已由 $\mathbf{J}$ 决定，而当 $\rho>0$ 时，与 $\psi$ 给出同一 $\mathbf{J}$ 的旋量恰好是一整圈 $\psi(\cos\alpha+\sin\alpha\,\mathbf{e}_1\mathbf{e}_2)$，$-\psi$ 只是其中 $\alpha=\pi$ 的那一点（`手工推导`）。理由是：若偶元 $\psi'$ 与 $\psi$ 给出同一 $\mathbf{J}$，由 $\mathbf{J}^2=\rho^2$ 知两者的 $\rho$ 相同，故 $a=\psi^{-1}\psi'$ 是满足 $a\tilde{a}=1$ 的偶元，且 $a\mathbf{e}_3\tilde{a}=\mathbf{e}_3$，即 $a$ 与 $\mathbf{e}_3$ 交换；$\mathbf{e}_1\mathbf{e}_2$ 与 $\mathbf{e}_3$ 交换，$\mathbf{e}_2\mathbf{e}_3$、$\mathbf{e}_3\mathbf{e}_1$ 与 $\mathbf{e}_3$ 反交换，所以 $a$ 只能是 $\cos\alpha+\sin\alpha\,\mathbf{e}_1\mathbf{e}_2$，而每个这样的 $a$ 都保持 $\mathbf{J}$ 不变。若整副标架相同，$a$ 还须与 $\mathbf{e}_1$ 交换，而 $\mathbf{e}_1\mathbf{e}_2$ 与 $\mathbf{e}_1$ 反交换，于是 $a=\pm1$。
 :::
 
 ::: {.viz src="self-sustaining-spinor-flow" preset="turn360" height="500"}
@@ -69,7 +69,7 @@ $$
 
 怎样在仪器上读出这个负号？在理想的两臂干涉仪中，让未极化的自旋以相等振幅走两条路，校准相对动力学相位，使两臂都沿直路时有一个输出端全暗。现在让一臂改走[同钟的球面正交折路](ch34-s04-infinitesimal-trihedron.md)，两臂沿同一测地线返回。用 $\phi$ 记换入折路后相对于双直路基准增加的两臂标量动力学相位差。两只钟相等时，这个相位仍可改变。换入折路后需在保留几何旋量输运的同时，独立校准至 $\phi=0\pmod{2\pi}$。第一枚正黎曼零点的高度 $\gamma_1$ 给出每圈球面角超 $E=2\arctan(1/(4\gamma_1^2))$。从零面积连续选择相对旋量的符号，走完 $n$ 圈时，其两个本征相位为 $\pm nE/2$。合束时，未极化自旋的两个本征通道等权，暗端概率为 $P_-=(1-\cos\phi\cos(nE/2))/2$。两臂若共用同一对有符号的[双侧卦门](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)，相对旋量只作共轭，这个概率保持不变。
 
-第 $2498089$ 圈，两路的实验室用时和固有时逐圈相等，折路累积转角仅比 $1990\pi$ 多约 $1.27\times10^{-7}$ 弧度。双轴标架几乎回到原姿态。在上述相位校准下，由于 $1990\pi$ 含有奇数个整转，相对旋量接近 $-I$，原先的暗端现在以超过 $0.999999$ 的概率响应。若两臂的相对符号逐次等概率随机翻转，同一端口的平均概率为 $1/2$。辨认这次换号需要保留两条路径之间的相位参考。[模型推导与首达圈数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7274458408)
+第 $2498089$ 圈，两路的实验室用时和固有时逐圈相等，折路累积转角仅比 $1990\pi$ 多约 $1.27\times10^{-7}$ 弧度。双轴标架几乎回到原姿态。在上述相位校准下，由于 $1990\pi$ 含有奇数个整转，相对旋量接近 $-I$，原先的暗端现在以超过 $0.999999$ 的概率响应。若两臂的相对符号逐次等概率随机翻转，同一端口的平均概率为 $1/2$。辨认这次换号需要保留两条路径之间的相位参考。$E/(2\pi)$ 的一个连分数渐近分数是 $995/2498089$，所以更早的任何一圈都不能使折路累积转角离整转更近（`手工推导` / `NUM`）。
 
 [@ex-ch39-even-clifford-spinor-bilinear-fierz] 第 4 步揭示的“外部表象走一圈（$360^\circ$）、本体旋量翻一面（$+1 \mapsto -1$）、走满两圈（$720^\circ$）方才归家”，绝非某种坐标选取的人为瑕疵！在 `trureturing` 的概念拓扑模块中，圆周平方双覆叠映射 $\operatorname{square}(z) = z^2$ 上的两条严格内核定理彻底封死了“把旋量双叶全局一刀切成互不相干的主体叶与客体叶”的任何企图：
 

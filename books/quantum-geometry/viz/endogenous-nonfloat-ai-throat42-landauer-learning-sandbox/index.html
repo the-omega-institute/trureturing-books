@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//ENDOGENOUS-AI-42 · Throat 42 learning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//ENDOGENOUS-AI-42 · 喉口 42 学习</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure as embed=1 with a preset.
+    const url = new URL(location.href);
+    if (url.searchParams.get('embed') === 'figure') {
+      url.searchParams.set('embed', '1');
+      if (!url.searchParams.has('preset')) url.searchParams.set('preset', 'exogenous-float-vs-endogenous-throat42-rest-mass');
+      history.replaceState(history.state, '', url);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="endogenous-nonfloat-ai-throat42-landauer-learning-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//ENDOGENOUS-AI-42">OMEGA<b>//</b>ENDOGENOUS-AI-42</h1>
+      <div class="tagline"><span class="zh">内生非浮点 AI 喉口 42 兰道尔学习 · <em>喉口 42 用可逆的整数运算学会更新。</em></span><span class="en">Endogenous non-float AI throat 42 Landauer learning · <em>Throat 42 learns through reversible integer updates.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.55</span><span class="pill">A213</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="exogenous-float-vs-endogenous-throat42-rest-mass" aria-pressed="false"><span class="code"><kbd>1</kbd> · FLOAT / THROAT</span><span class="cn zh">浮点外置与喉口参数静质量</span><span class="cn en">Exogenous float vs throat rest mass</span></button>
+        <button class="preset" type="button" data-preset="sixteen-tick-reversible-surprise-learning-0xaaa-to-0xe76" aria-pressed="false"><span class="code"><kbd>2</kbd> · 16 TICKS · 6 BITS</span><span class="cn zh">十六拍可逆惊奇学习</span><span class="cn en">Sixteen-tick reversible learning</span></button>
+        <button class="preset" type="button" data-preset="subfractal-6lut-sequence-cortex-system1-vs-system2" aria-pressed="false"><span class="code"><kbd>3</kbd> · 6-LUT · PARITY</span><span class="cn zh">6-LUT 子喉口序列皮层</span><span class="cn en">6-LUT subfractal cortex</span></button>
+        <button class="preset" type="button" data-preset="thermal-death-radiation-bath-learning-blockade" aria-pressed="false"><span class="code"><kbd>4</kbd> · RAD48 · HOT BATH</span><span class="cn zh">热寂辐射浴学习封锁</span><span class="cn en">Thermal-death learning blockade</span></button>
+        <button class="preset" type="button" data-preset="nonfloat-lgn-6lut-ternary-isomorphism-inspector" aria-pressed="false"><span class="code"><kbd>5</kbd> · 12 × 64 BIT · 96 B</span><span class="cn zh">非浮点三值同构检视</span><span class="cn en">Non-float ternary isomorphism</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <div id="controls">
+        <label for="tick"><span id="controlName"></span><output id="tickOut" for="tick"></output></label>
+        <input id="tick" type="range" min="0" max="16" step="1" value="0">
+      </div>
+      <div id="inspectorInputs" hidden>
+        <label><span class="zh">帧</span><span class="en">Frame</span> <select id="slice"></select></label>
+        <label>u₆ <select id="throat"></select></label>
+        <label><span class="zh">门</span><span class="en">Gate</span> <select id="axis"><option>X</option><option>Y</option><option>Z</option></select></label>
+        <select id="gateCode" aria-label="门表编码" data-aria-en="Gate code"></select>
+      </div>
+    </section>
+  </aside>
+  <main class="center">
+    <div id="stage" class="stage" data-thumb tabindex="0" role="region"
+      aria-label="喉口 42 可逆学习舞台" data-aria-en="Throat 42 reversible learning stage"
+      aria-keyshortcuts="a d w s + - r" aria-describedby="stageCaption stageResult">
+      <canvas class="fill" id="cv" aria-hidden="true"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="实验对照" data-aria-en="Comparisons">
+        <div id="loadChoices" class="choices">
+          <button class="chip" type="button" data-tick="0"><span class="zh">外置</span><span class="en">External</span> · 0</button>
+          <button class="chip" type="button" data-tick="1"><span class="zh">内生</span><span class="en">Internal</span> · 1</button>
+          <button class="chip" type="button" data-tick="3"><span class="zh">内生</span><span class="en">Internal</span> · 3</button>
+        </div>
+        <div id="learnChoices" class="choices" hidden>
+          <button class="chip" type="button" data-tick="6">T6</button>
+          <button class="chip" type="button" data-tick="16">T16</button>
+          <button class="chip" type="button" data-tick="17">T17</button>
+          <button class="chip" type="button" id="inverse" aria-label="核对第 16 拍逆演至初态" data-aria-en="Check 16 inverse steps from tick 16 to tick 0">T16 → T0</button>
+        </div>
+        <div id="systemChoices" class="choices" hidden>
+          <button class="chip" type="button" data-system="1">S1 · <span class="zh">1 门</span><span class="en">1 gate</span></button>
+          <button class="chip" type="button" data-system="2">S2 · <span class="zh">3 门</span><span class="en">3 gates</span></button>
+          <button class="chip" type="button" data-system="3">6-LUT</button>
+        </div>
+        <div id="bathChoices" class="choices" hidden>
+          <button class="chip" type="button" data-mode="hot" data-tick="4"><span class="zh">热</span><span class="en">Hot</span> 4</button>
+          <button class="chip" type="button" data-mode="hot" data-tick="16"><span class="zh">热</span><span class="en">Hot</span> 16</button>
+          <button class="chip" type="button" data-mode="hot" data-tick="17"><span class="zh">热</span><span class="en">Hot</span> 17</button>
+          <button class="chip" type="button" data-mode="clamp" data-tick="17">rᵢₙ=1</button>
+          <button class="chip" type="button" data-mode="cold" data-tick="17"><span class="zh">冷</span><span class="en">Cold</span> 17</button>
+        </div>
+        <div id="inspectorChoices" class="choices" hidden>
+          <div id="pairs" role="group" aria-label="三值权重" data-aria-en="Ternary weight"></div>
+        </div>
+      </div>
+      <div class="hud-bl"><span id="stageResult"></span><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" type="button" aria-label="拖动当前参数" data-aria-en="Drag current parameter" role="slider" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip"><section class="panel"><div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div><canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas></section></div>
+  </main>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note"><span class="zh">打开理论接口，查看当前步骤的寄存器与计算细节。</span><span class="en">Open the theory interface for register values and calculations at this step.</span></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐轴正逆核对</span><span class="en">Single-axis round trips</span> <output id="auditAxis"></output>. <span class="zh">第 16 拍冷环 R₄₈ = 0x140CA，置位权重为 6。逆演 16 拍复原 69/69 位。第 17 拍冷环回流使 0xE76 变为 0xE66。外部钳位则保持错误行。</span><span class="en">At tick 16 the cold ring stores R₄₈ = 0x140CA with Hamming weight 6. Sixteen inverse steps recover 69/69 bits. At tick 17 the cold ring changes 0xE76 to 0xE66. An external clamp pins wrong rows.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">喉口几何、参数静质量和认知钟慢属于模型。把 R₄₈ 中的比特置换解释为兰道尔热耗散，是模型假设。引入可刷新的低熵辐射汇是可能的物理扩展。</span><span class="en">The model assigns geometry, rest mass and cognitive dilation to the throat. It interprets displaced bits in R₄₈ as Landauer heat dissipation. A refreshed low-entropy sink is a possible physical extension.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">文献依据。IEEE 754-2019 浮点加法可因舍入失去结合性。离散网络的来源包括 Aleksander 与 Morton（1990）的查找表网络、Petersen 等（2022）的逻辑门网络和 Ma 等（2024）的 1.58 比特三值权重。双系统认知见 Kahneman（2011），主动推理见 Friston（2010）。Landauer（1961）给出与热库等温耦合时擦除一个均匀随机比特的热下界 kBT ln 2。Bennett（1973）通过保存历史、复制结果和反算清空可逆计算的工作区。</span>
+        <span class="en">Rounding can break associativity in IEEE 754-2019 addition. The discrete architectures draw on lookup networks from Aleksander and Morton (1990), logic gates from Petersen et al. (2022) and 1.58-bit ternary weights from Ma et al. (2024). Kahneman (2011) describes two cognitive systems and Friston (2010) discusses active inference. Landauer (1961) gives a lower bound of kBT ln 2 for heat released to a reservoir during isothermal erasure of one unbiased bit. Bennett (1973) retains history, copies the result and uncomputes to clear reversible workspace.</span>
+      </span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">十亿比特级散热通道如何定标？多个智能体如何竞争共享辐射浴？第一人称感受质如何产生？</span><span class="en">How do radiators scale to a billion bits? How do agents compete for a shared radiation bath? How do first-person qualia arise?</span></span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button id="resetView" class="tbtn" type="button" aria-label="复位视角" data-aria-en="Reset view">⌖</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="timeline" type="range" min="0" max="16" step="1" aria-label="时间轴" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+    <span hidden id="timeHelp"><span class="zh">左右键步进，空格键播放或暂停。</span><span class="en">Left and right step through time. Space plays or pauses the clock.</span></span>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">喉口 42 的计算账本</span><span class="en">The throat 42 calculation ledger</span></h2><button class="chip" id="close" type="button"><span class="zh">关闭</span><span class="en">Close</span></button></div>
+    <p class="lede"><span class="zh">这幅图不是证明。它把 §38.55 的可逆整数账本画成一个可拖动的模型。</span><span class="en">This figure is not a proof. It renders the reversible integer ledger of §38.55 as a draggable model.</span></p>
+    <p><span class="zh">每拍环境加 3，模 8。三轴分别读取位对 (0,1)、(0,2)、(1,2)。惊奇位与入射位异或得到出射位，用它翻转对应表行。倒行时先用出射位还原旧表，再重算惊奇，恢复入射位。辐射环十六拍转一圈。</span><span class="en">The environment advances by 3 modulo 8. The axes read bit pairs (0,1), (0,2) and (1,2). XOR surprise with the incoming bit to get the outgoing bit. It toggles the addressed row. To rewind, undo that toggle and recompute surprise to recover the input. The ring takes sixteen ticks per lap.</span></p>
+    <p><span class="zh">热浴从 0xFFFFFFFFFFFF 开始。G₁₂ 在第 4 拍达到 0x189 = ¬0xE76，第 4 至 16 拍（含第 8 拍）保持不变。第 17 拍回流后变为 0x199。</span><span class="en">With the hot ring initialized to 0xFFFFFFFFFFFF, G₁₂ reaches 0x189 = ¬0xE76 at tick 4 and holds through tick 16, including tick 8. At tick 17 the first packet returns and G₁₂ changes to 0x199.</span></p>
+    <p><span class="zh">前 16 行两张表一致。四位奇偶只看低四位，六位奇偶要用全部六位。</span><span class="en">Both tables agree on the first 16 rows. Four-bit parity uses the low four bits. Six-bit parity uses all six.</span></p>
+    <p><code>π₄ · 0x6996699669966996 · 0…15 · 16/16</code><br><code>π₆ · 0x6996966996696996 · 0…63 · 64/64</code></p>
+    <p><span class="zh">双层示例权重。第一层取各帧的奇偶；第 1 至 5 号门再异或相邻位 j−1 与 j 的与值。第二层第 k 个输出取除 k 外五个隐位的奇偶。每个二位模式在 R₄₂ 下按 0 → 1 → 3 → 0 轮转，2 不动。保留 x₃₆ 后，反算为 R₄₂²(u′) ⊕ Δ₆。</span><span class="en">Example weights for the two layers. Layer 1 takes frame parity. For j = 1…5 it also XORs in the AND of bits j−1 and j. Output k takes the parity of the five hidden bits other than k. R₄₂ cycles each two-bit mode through 0 → 1 → 3 → 0 and fixes 2. Retaining x₃₆ gives the inverse R₄₂²(u′) ⊕ Δ₆.</span></p>
+    <p><span class="zh">每轴门表四行异或为 0 当且仅当它是仿射表。三值权重 w = b₊ − b₋，剔除 (1,1)。</span><span class="en">A gate is affine exactly when the XOR of its four rows is zero. Ternary weight w = b₊ − b₋ excludes (1,1).</span></p>
+    <div class="drawer-evidence"></div>
+    <dl class="ro" id="details"></dl>
+    <footer class="refs">
+      <span class="zh">正文 <a href="../../zh/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html" target="_top">§38.55</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A213</a></span>
+      <span class="en">Section <a href="../../en/ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.html" target="_top">§38.55</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A213</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

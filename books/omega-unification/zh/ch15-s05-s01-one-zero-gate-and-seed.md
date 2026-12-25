@@ -580,8 +580,8 @@ $$
 
 $$
 \begin{aligned}
-R_{\rm alt}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
-R_{\rm adapt,alt}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
+R_{\mathrm{alt}}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
+R_{\mathrm{adapt,alt}}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
 \end{aligned}
 $$
 
@@ -807,7 +807,7 @@ $$
 事实上，交替两轴词任意停留的无噪声固定预算为
 
 $$
-\boxed{R_{\rm mid,alt}(C;0,0)=
+\boxed{R_{\mathrm{mid,alt}}(C;0,0)=
 \begin{cases}
 3,&k=3,\ L_2\text{ 为偶数},\\
 \lceil(k+1)/2\rceil,&\text{其余非空情形}.
@@ -822,7 +822,7 @@ $$
 
 奇数 $N\ge7$ 时，从较大色盘块的端部删去一个顶点，对剩余偶数圆序用刚才的匹配，随后把该点接回一个颜色不同的旧顶点。任意圆弧割限制到旧圆上仍为非平凡圆弧割，或它的一侧仅含新点；前者由旧匹配检测，后者由新边检测，总共 $\lceil N/2\rceil$ 读。$N=3$ 用两边生成树。$N=5$ 的色盘大小为 $3,2$ 时同样删端点，化为平衡的四顶点情形；大小为 $4,1$ 时，把交替四点置于 $0,1,2,3$，取边 $(0,3),(1,2),(2,4)$。它们均异色，连通分量为 $\{0,3\}$ 与 $\{1,2,4\}$，两者都不是圆弧，故没有圆弧割被漏过。这覆盖全部奇数边界；单点度数下界在非例外情形达到等号。
 
-自适应且只有标记擦除时，上一节的单增量比较仍是非恒等相对类，因而都能由这里的中点读出。相同阈值二分搜索与先擦除 $f$ 次的下界给出 $R_{\rm mid,adapt,alt}(C;0,f)=\lceil\log_2(k+1)\rceil+f$。
+自适应且只有标记擦除时，上一节的单增量比较仍是非恒等相对类，因而都能由这里的中点读出。相同阈值二分搜索与先擦除 $f$ 次的下界给出 $R_{\mathrm{mid,adapt,alt}}(C;0,f)=\lceil\log_2(k+1)\rceil+f$。
 
 ### TFT 有序目标的精确两倍成本
 

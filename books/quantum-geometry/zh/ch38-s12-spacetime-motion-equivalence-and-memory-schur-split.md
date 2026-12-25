@@ -8,7 +8,7 @@
 
 ## 38.12.1 本体层的绝对等效：圆弧无标签，运动只有一种 {#sec-ch38-12-1}
 
-撤去观察者外挂的局部坐标卡后，在 $\mathrm{AXIOM}\text{-}\Omega$ 与 $\mathbf{Math}_\Omega$ 的本体层面上（由已获形式化核验的无常数三元比较向单位四元数球面的保结构双射 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv)、弦距保真核 [`kappa_eq_one_sub_dist_sq`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.kappa_eq_one_sub_dist_sq) 与定基流群逆乘分解 [`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul) 锚定），宇宙的每一次主频节拍 $\nu_0$ 只执行唯一一种几何操作——状态沿紧致三元球面跨出一段有理保真度为 $\kappa \in \mathbb{Q} \cap [0, 1]$（弦距失准度 $s = 1 - \kappa \in \mathbb{Q} \cap [0, 1]$）的极小圆弧 $\Gamma$：
+撤去观察者外挂的局部坐标卡后，在 $\mathrm{AXIOM}\text{-}\Omega$ 与 $\mathbf{Math}_\Omega$ 的本体层面上（由已获形式化核验的无常数三元比较向单位四元数球面的保结构双射 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv)、弦距保真核 [`kappa_eq_one_sub_dist_sq`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.kappa_eq_one_sub_dist_sq) 与定基流群逆乘分解 [`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul) 锚定；该双射所到的球面上读数取遍 $[0, 1]$ 中的实数，每拍取有理值是本节模型的约定，有理单位四元数对迁移封闭且两两读数有理，便是一例，`手工推导`），宇宙的每一次主频节拍 $\nu_0$ 只执行唯一一种几何操作——状态沿紧致三元球面跨出一段有理保真度为 $\kappa \in \mathbb{Q} \cap [0, 1]$（弦距失准度 $s = 1 - \kappa \in \mathbb{Q} \cap [0, 1]$）的极小圆弧 $\Gamma$：
 
 1. **算子层面的完全同一**：无论是观察者口中的“同一颗粒子在原位置从上一拍延续到下一拍”，还是“同一瞬间从此处比对到彼处”，底层调用的代数原语分毫不差，全都是无源普吕弗—贝尔流群迁移 $[x, y, z]$、流群反射幂次律 [`reflectionSeq_eq_pow`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow)、平移不变保真核 [`kappa_reflectionSeq_add`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.kappa_reflectionSeq_add) 与切比雪夫整系数递推 [`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)，并在 $\{0, 1/2, 1\}$ 纯有理因果射流阶梯（[§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 的物理模型）与时间双圆弧闭合原初时空体 $\mathcal{B}_\Omega$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md#sec-ch30-dual-arc-time-and-causal-diamond-envelope)）上一步闭合；
 2. **比较主频预算的绝对等权**：在三元流形 $\mathbb{T}_3$ 自身看来，客观迁移圆弧 $\Gamma$ 上既没有刻着“秒”，也没有刻着“米”——在时间中驻留刷新一拍与在空间中横跨寻址一步，消耗的是完全等量的归一化普适比较主频预算 $\mathbf{1}$（对接 [§33.2](ch34-s14-lorentz-and-standard-model-octave.md) 与 [§39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md) 的等钟主频模型读法）。
@@ -72,7 +72,7 @@ $$
 **正定勾股预算移项生出闵可夫斯基减号实验卡（`minkowski-minus-from-pythagorean-budget`）。** 同台对照三元球面上的正定加号总账 $\Delta\tau^2 + \Delta x^2 = \Delta t^2$ 与观察者求余移项后的闵氏双曲轨迹 $\cosh^2 r - \sinh^2 r = 1$（有理参数 $u = 1/2$ 时给出精确分数 $\gamma = 5/3$、$\gamma v = 4/3$，$(5/3)^2 - (4/3)^2 = 9/9 = 1$），并可拨动视界负载滑杆观察 $\eta_{\mathrm{load}} = 1/2$ 分水岭与 $\eta_{\mathrm{load}} \to 1$ 的 $90^\circ$ 归档翻转（配已形式化的零光锥刚性与博戈留波夫双曲守恒锚点）。
 :::
 
-进一步审视**双观察者同时性错位与引力视界翻转**（模型对照经典相对论边界）：携带着不同运动状态的观察者 $A$ 与 $B$，在本书模型中对应三元流形上相差一枚有理凯莱旋子 $\mathbf{R}(\boldsymbol{\sigma}_{AB}) \in \mathrm{SO}(3, \mathbb{Q})$ 的两套记忆子空间 $\mathcal{W}_A$ 与 $\mathcal{W}_B = \mathbf{R}(\boldsymbol{\sigma}_{AB})\mathcal{W}_A$。对宇宙中完全相同的两起事件圆弧 $\Gamma$，落入 $\mathcal{W}_A^\perp$ 正交盲区的分量被 $A$ 归类为“同时并存的纯空间距离”（$\kappa_{\mathrm{time}}^{(A)} = 0,\; \kappa_{\mathrm{space}}^{(A)} = 1$），而同一段圆弧斜切入 $\mathcal{W}_B$ 的记忆槽内，立即被 $B$ 归类为“先后演化的时间历史”（$\kappa_{\mathrm{time}}^{(B)} > 0$）。注意数学精度边界：在共享节拍圆 $\Delta\tau^2 + \Delta x^2 = \Delta t^2$（爱泼斯坦时空图）上旋转记忆切面是紧致正交变换，而物理惯性系之间的亚光速洛伦兹助推 $\mathrm{SO}^+(1,3)$（$u \in [0, 1),\; \lvert v\rvert < 1$）是严格保持不定间隔符号 $\operatorname{sgn}(\Delta t^2 - \Delta x^2)$ 不变的非紧双曲变换（对类空间隔产生同时性相对性 $\Delta t_B \neq 0$，但不会将类空间隔翻转为类时因果序；紧致模型中完整的 $90^\circ$ 空时互换 $\sigma = 1$ 则对应超出亚光速 $\mathrm{SO}^+(1,3)$ 的光锥／视界极限 $u \to 1$）；同样地，在史瓦西外度规 $ds^2 = -(1 - r_s/r)dt^2 + (1 - r_s/r)^{-1}dr^2 + r^2 d\Omega^2$ 中，全息负载比 $\eta_{\mathrm{load}}(r) := \frac{r_s}{r}$ 在 $r = 2r_s$ 处跨过 $1/2$ 半载分水岭（$\kappa_{\mathrm{time}} = \kappa_{\mathrm{space}} = \frac{1}{2}$），并在视界 $r = r_s$（$\eta_{\mathrm{load}} = 1$）处达到满载饱和，越过视界进入 $r < r_s$ 后渐近平直时间基灵矢量 $\partial_t$ 转为类空、径向向内递减方向转为类时（克鲁斯卡尔—塞凯赖什延拓消除 $r = r_s$ 坐标奇点但保留内部因果锥倾倒，属经典广义相对论文献结果；从离散记忆窗完整导出 $3+1$ 维爱因斯坦场方程与视界幺正性仍属未决开放问题：[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
+进一步审视**双观察者同时性错位与引力视界翻转**（模型对照经典相对论边界）：携带着不同运动状态的观察者 $A$ 与 $B$，在本书模型中对应三元流形上相差一枚有理凯莱旋子 $\mathbf{R}(\boldsymbol{\sigma}_{AB}) \in \mathrm{SO}(3, \mathbb{Q})$ 的两套记忆子空间 $\mathcal{W}_A$ 与 $\mathcal{W}_B = \mathbf{R}(\boldsymbol{\sigma}_{AB})\mathcal{W}_A$。对宇宙中完全相同的两起事件圆弧 $\Gamma$，落入 $\mathcal{W}_A^\perp$ 正交盲区的分量被 $A$ 归类为“同时并存的纯空间距离”（$\kappa_{\mathrm{time}}^{(A)} = 0,\; \kappa_{\mathrm{space}}^{(A)} = 1$），而同一段圆弧斜切入 $\mathcal{W}_B$ 的记忆槽内，立即被 $B$ 归类为“先后演化的时间历史”（$\kappa_{\mathrm{time}}^{(B)} > 0$）。设 $\mathcal{W}_A$ 非零且不充满全空间，$U$ 的列是它的标准正交基，$\sigma_{\min}$ 表示最小奇异值：在所有被 $A$ 全读作空间的单位矢 $\psi \perp \mathcal{W}_A$ 中，$\kappa_{\mathrm{time}}^{(B)}$ 的最大值是 $1 - \sigma_{\min}(U^\top \mathbf{R} U)^2$，即两扇窗之间最大主角的 $\sin^2$（`手工推导`：两个投影之积与它的伴随范数相等，所以这个最大值也是 $\mathcal{W}_B$ 中的单位矢 $\mathbf{R} U z$ 落在 $\mathcal{W}_A^\perp$ 内的最大份额，即 $1 - \lVert U^\top \mathbf{R} U z\rVert^2$ 对 $\lVert z\rVert = 1$ 的最大值；主角余弦与正弦的奇异值公式为`文献结果，未在本书形式化`，Å. Björck & G. H. Golub, *Numerical Methods for Computing Angles Between Linear Subspaces*, *Math. Comp.* **27**, 579–594, 1973，定理 1 与式 (13)，[doi:10.1090/S0025-5718-1973-0348991-3](https://doi.org/10.1090/S0025-5718-1973-0348991-3)）。因此，有某个 $\psi$ 从 $A$ 的全空间翻成 $B$ 的全时间，当且仅当 $U^\top \mathbf{R} U$ 奇异；每个与 $\mathcal{W}_A$ 正交的单位矢都被 $B$ 读出时间，当且仅当 $\mathcal{W}_A + \mathcal{W}_B$ 充满全空间。两扇窗都是一维时，最大值就是两根记忆轴夹角的 $\sin^2$，[§38.12.5](#ex-ch38-rational-spacetime-memory-audit) 算例中的 $\frac{16}{25}$ 恰好达到它，而同样两扇窗下的 $\psi = (0, 0, 1)^\top$ 在两人眼中都只是空间。注意数学精度边界：在共享节拍圆 $\Delta\tau^2 + \Delta x^2 = \Delta t^2$（爱泼斯坦时空图）上旋转记忆切面是紧致正交变换，而物理惯性系之间的亚光速洛伦兹助推 $\mathrm{SO}^+(1,3)$（$u \in [0, 1),\; \lvert v\rvert < 1$）是严格保持不定间隔符号 $\operatorname{sgn}(\Delta t^2 - \Delta x^2)$ 不变的非紧双曲变换（对类空间隔产生同时性相对性 $\Delta t_B \neq 0$，但不会将类空间隔翻转为类时因果序；紧致模型中完整的 $90^\circ$ 空时互换 $\sigma = 1$ 则对应超出亚光速 $\mathrm{SO}^+(1,3)$ 的光锥／视界极限 $u \to 1$）；同样地，在史瓦西外度规 $ds^2 = -(1 - r_s/r)dt^2 + (1 - r_s/r)^{-1}dr^2 + r^2 d\Omega^2$ 中，全息负载比 $\eta_{\mathrm{load}}(r) := \frac{r_s}{r}$ 在 $r = 2r_s$ 处跨过 $1/2$ 半载分水岭（$\kappa_{\mathrm{time}} = \kappa_{\mathrm{space}} = \frac{1}{2}$），并在视界 $r = r_s$（$\eta_{\mathrm{load}} = 1$）处达到满载饱和，越过视界进入 $r < r_s$ 后渐近平直时间基灵矢量 $\partial_t$ 转为类空、径向向内递减方向转为类时（克鲁斯卡尔—塞凯赖什延拓消除 $r = r_s$ 坐标奇点但保留内部因果锥倾倒，属经典广义相对论文献结果；从离散记忆窗完整导出 $3+1$ 维爱因斯坦场方程与视界幺正性仍属未决开放问题：[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 
 ::: {.viz src="spacetime-memory-schur-split-sandbox" preset="dual-observer-simultaneity-rotor-tilt" height="540"}
 **双观察者有理旋子记忆错位与同时性相对性实验卡（`dual-observer-simultaneity-rotor-tilt`）。** 在同一段固定不动的三元宇宙圆弧 $\Gamma$ 上并置观察者 $A$ 与观察者 $B$ 的两片记忆切面 $\mathcal{W}_A$ 与 $\mathcal{W}_B = \mathbf{R}(\boldsymbol{\sigma}_{AB})\mathcal{W}_A$：当舞台绕 $\mathbf{i}$ 轴的有理旋子取 $\sigma = 1$ 正交半转 $(1, 1, 0, 0)$（$90^\circ$）时，$A$ 将 $\Gamma$ 100% 分类为“同时存在的纯空间距离”（$\kappa_{\mathrm{time}}^A = 0,\; \kappa_{\mathrm{space}}^A = 1$），而 $B$ 将同一段 $\Gamma$ 100% 分类为“先后发生的时间历史”（$\kappa_{\mathrm{time}}^B = 1,\; \kappa_{\mathrm{space}}^B = 0$）。
@@ -87,12 +87,21 @@ $$
 | 记忆窗口容量 $M$ | 对应物理 / 认知系统（观察者模型） | 时间份额 $\kappa_{\mathrm{time}}$ | 空间份额 $\kappa_{\mathrm{space}}$ | 记忆分类下的时空体验 |
 | :--- | :--- | :---: | :---: | :--- |
 | **$M = 0$（零记忆极限）** | **光子 / 无质量纯规范零模** | **$0$**（固有时冻结 $\Delta\tau = 0$） | **$1$**（光速满载 $v = 1$） | **纯空间无时间**：无任何 $0$ 阶过去寄存器（$\mathcal{W}_0 = \{0\}$），出发与抵达缩为永恒当下 |
-| **$1 \le M < M_\Omega$（有限记忆）** | **有质量粒子 / 生命体 / 有限观察者** | **$\kappa \in (0, 1) \cap \mathbb{Q}$** | **$1 - \kappa \in (0, 1) \cap \mathbb{Q}$** | **时空二元分立**：窗内留存化作固有时流逝，窗外正交溢出与遗忘凝结为广延空间 |
+| **$1 \le M < M_\Omega$（有限记忆）** | **有质量粒子 / 生命体 / 有限观察者** | **$\kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 仅当 $\psi \perp \mathcal{W}_M$） | **$1 - \kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 仅当 $\psi \in \mathcal{W}_M$） | **时空二元分立**：窗内留存化作固有时流逝，窗外正交溢出与遗忘凝结为广延空间 |
 | **$M = M_\Omega$（全载体记忆）** | **自包含三元场本体（无外宇宙）** | **$1$**（全内禀相位重排） | **$0$**（零窗外“他处”） | **纯内景无外部空间**：$\mathcal{W}_{M_\Omega}^\perp = \{0\}$，万物皆在内部核与视界之中，外部空间归零 |
 
 ::: {.viz src="spacetime-memory-schur-split-sandbox" preset="memory-capacity-three-regime-phase" height="540"}
 **记忆容量 $M$ 三态相变与静质量自刷新税实验卡（`memory-capacity-three-regime-phase`）。** 在 $M_\Omega = 8$ 维有理正交模态载体上连续拨动观察者记忆槽位容量 $M \in \{0, 1, \dots, 8\}$：$M = 0$ 时固有时归零（光子纯空间极限 $\kappa_{\mathrm{time}} = 0, \kappa_{\mathrm{space}} = 1$），$1 \le M \le 7$ 时窗内 $0$ 阶自循环结与窗外空间溢出并存，推满至 $M = 8 = M_\Omega$ 时外部空间彻底归零（$\kappa_{\mathrm{time}} = 1, \kappa_{\mathrm{space}} = 0$）。
 :::
+
+窗的维数 $M$ 一旦严格介于 $0$ 与载体维数 $d$ 之间，能读到哪些份额便与 $M$ 无关（`手工推导`）。设 $\psi \in \mathbb{Q}^d$ 非零，$N = \langle\psi, \psi\rangle$，$1 \le M \le d - 1$，$\kappa \in [0, 1] \cap \mathbb{Q}$。存在 $M$ 维有理子空间 $\mathcal{W}$ 使 $\kappa_{\mathrm{mem}}(\psi \mid \mathcal{W}) = \kappa$，当且仅当有 $z \in \mathbb{Q}^d$ 满足 $\langle z, \psi\rangle = 0$ 与 $\langle z, z\rangle = \kappa(1 - \kappa)N$。必要性取 $z = P_{\mathcal{W}}\psi - \kappa\psi$；反之当 $0 < \kappa < 1$ 时令 $w = \kappa\psi + z$，则 $\langle w, \psi\rangle = \langle w, w\rangle = \kappa N$，把 $\mathbb{Q}w$ 与 $\{\psi, w\}^\perp$ 中任一 $M - 1$ 维有理子空间相加即可。端点 $\kappa = 0$ 与 $1$ 分别对应 $\mathcal{W} \perp \psi$ 与 $\psi \in \mathcal{W}$。逐维写开便是：
+
+- $d = 2$：$\kappa(1 - \kappa)$ 是有理数的平方；
+- $d = 3$：取任一非零有理 $z_0 \perp \psi$，方程 $\kappa(1 - \kappa)\langle z_0, z_0\rangle = x^2 + N y^2$ 有有理解；
+- $d = 4$：$\kappa(1 - \kappa)$ 是三个有理数的平方和，即写 $\kappa = a/b$ 时整数 $a(b - a)$ 不形如 $4^k(8m + 7)$，与 $\psi$ 无关（$\psi^\perp$ 正是全体纯四元数右乘 $\psi$，长度平方乘以 $N$）；
+- $d \ge 5$：没有限制，因为 $\psi^\perp$ 上至少四元的正定有理二次型表示一切正有理数。实验卡的八维载体因此对每个 $1 \le M \le 7$ 与每个有理态都能读到 $[0, 1] \cap \mathbb{Q}$ 的全部份额。
+
+四维的限制最值得记住：既约分数 $a/b$ 只要 $8 \mid b$，就有 $a(b - a) \equiv -a^2 \equiv 7 \pmod 8$，任何有理窗都读不到它。所以 $\mathbb{Q}^4$ 上的二进份额恰为 $0, \tfrac14, \tfrac12, \tfrac34, 1$，且对每个非零 $\psi$ 与每个 $1 \le M \le 3$ 五个都出现；[§38.12.6](#sec-ch38-12-memory-window-composition) 中 $1/8$ 所遇的三平方障碍就是它的一例。窗须为有理子空间，实子空间没有这一限制。$M = 1$ 的情形问的是有理向量能张成哪些夹角，以 $\kappa = \cos^2\theta$ 对照 $\kappa(1 - \kappa) = \kappa^2\tan^2\theta$，各维格点夹角的全体由 M. Beeson 定出（*Triangles with vertices on lattice points*, Amer. Math. Monthly 99, 243–252, 1992，此处据 Yamamoto 的转述），固定一个向量的情形见 K. Yamamoto, *On exceptionality of dimension three in terms of lattice angles*, Int. J. Number Theory 21, 113–132 (2025), [arXiv:2304.02299](https://arxiv.org/abs/2304.02299)，定理 1.3、命题 2.3 与引理 2.4（`文献结果，未在本书形式化`）。
 
 审视上表与三态相变实验卡，并结合内核冻结的**富比尼—施图迪正交记录翻转最短时间下界** [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound)（在能量速度界前提 $\theta_{\mathrm{FS}}(a, m_i) \le E\tau/\hbar$ 与 $E > 0,\; \hbar > 0$ 下，从单位初态 $a$ 区分正交单位记录对 $m_0 \perp m_1$ 必耗费 $\tau \ge \frac{\pi\hbar}{4E}$）、**幸存环境副本阻断局域相干逆转定理** [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)（在有限副本集上其余副本 $l \neq k$ 满足单位模重叠 $\overline{o_l(i,j)}\,o_l(i,j) = 1$ 而幸存副本 $k$ 满足 $o_k(i,j) \neq 1$ 时阻断恢复 $\rho_{ij} \neq 0$）与**可观测克雷洛夫子空间一旦单步稳定即永久稳定定理** [`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)，三条贯通物理学与序列架构的推论水落石出：
 
@@ -161,6 +170,16 @@ $$
 把窗内和窗外接到两盏相同的灯，读出亮度，再拿掉灯的标签。实平面上，记忆窗的轴向为 $\alpha$，输入的方位为 $\phi$，较暗的灯给出 $m_\alpha(\phi)=\min\{\cos^2(\phi-\alpha),\sin^2(\phi-\alpha)\}$。转动输入 $90^\circ$ 只会交换两灯。即使转动 $45^\circ$，也有两扇不同的窗在两次观察中都给出相同结果。例如轴向分别取 $-\pi/16$ 和 $\pi/16$，在 $\phi=0$ 和 $\phi=\pi/4$ 都无法辨别它们。改在 $\phi=\pi/8$ 复测，这对窗给出的较小份额分别为 $\sin^2(3\pi/16)$ 和 $\sin^2(\pi/16)$。
 
 对平面的暗灯读数，这个 $22.5^\circ$ 间隔使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。
+
+探针再多也有上限（`手工推导`）。事先固定 $n$ 个探针角 $\phi_1, \dots, \phi_n$，把它们在长 $\pi/4$ 的圆周 $\mathbb{R}/\tfrac{\pi}{4}\mathbb{Z}$ 上标出，记最长空弧的长度为 $G$（全部重合时 $G = \pi/4$）。对一切窗对，最大读数差与窗距 $s$ 之比的下确界恰为
+
+$$
+C \;=\; \sin\Bigl(\frac{\pi}{4} - G\Bigr) \;\le\; \sin\frac{(n-1)\pi}{4n},
+$$
+
+取等当且仅当各探针在该圆周上是 $n$ 个等距的不同点。最佳间隔于是为 $45^\circ/n$：两次 $22.5^\circ$，得 $\sin(\pi/8)$；三次 $15^\circ$，得 $1/2$。这个常数随 $n$ 严格递增趋于 $\sqrt2/2$，有限次探测永远达不到。两次读数能分开一切窗对，当且仅当两角之差不是 $45^\circ$ 的整数倍。
+
+证明只看一对窗。设两窗轴向相差 $0 < h \le \pi/4$、中点为 $c$，令 $x = \phi - c$，由 $m_\alpha(\phi) = \tfrac12\bigl(1 - \lvert\cos2(\phi - \alpha)\rvert\bigr)$ 得读数差为 $\min\{\sin h\,\lvert\sin2x\rvert,\ \cos h\,\lvert\cos2x\rvert\}$。因 $\cos h \ge \sin h$，它至少是 $\sin h\,\sin(2\operatorname{dist}(x, \tfrac{\pi}{4}\mathbb{Z}))$，$h = \pi/4$ 时取等。余下只需选 $c$，使它到最远探针的距离最小：这段最小距离是 $\tfrac12(\tfrac{\pi}{4} - G)$，在最长空弧中点的对径点取到，而 $G \ge \pi/(4n)$。把探针转 $45^\circ$，只是让相距 $45^\circ$ 的最难窗对互换读数，所以对最坏情形毫无增益。若各读数误差至多为 $\varepsilon$ 且 $C > 0$，与数据相容的两窗满足 $s \le 2\varepsilon/C$。以 $\phi = \omega t$ 驱动时，最优的 $n$ 次读数至少历时 $(n-1)\pi/(4n\omega)$，上面的 $\pi/(8\gamma_1)$ 即 $n = 2$ 的情形。把窗轴写成双倍角的单位向量，$C$ 就是平面实相位恢复限于单位信号、以最大读数差计量时的下利普希茨常数；平方和度量下的稳定性与等距框架见 Y. Xia, Z. Xu & Z. Xu, *Stability in Phase Retrieval: Characterizing Condition Numbers and the Optimal Vector Set*, [arXiv:2404.07515](https://arxiv.org/abs/2404.07515)（`文献结果，未在本书形式化`）。
 
 **保留安装标签的三臂实验（模型分析与手工推导）。** 沿[八分球](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-2)从 $e_1$ 直达 $e_3$ 或经 $e_2$ 折行。连同径向一起输运，向量 $(x,y,z)$ 分别变为 $(-z,y,x)$ 和 $(-y,-z,x)$。两路的记忆份额均为 $x^2$，横向两坐标的平方恰好交换。在静态球面与时间的直积度规中，设一段边的光行时间为 $b$，折行以 $3c/5$ 匀速走两段，直达先等待 $9b/4$ 再以 $12c/13$ 走一段。两路到达时间同为 $10b/3$，钟上固有时间同为 $8b/3$。
 
@@ -240,7 +259,7 @@ $$
 C_p(h)=\frac{1}{2A}\int_0^h [F(m+r/2)-F(m-r/2)]\,dr.
 $$
 
-在最大速差时刻的两侧，速率包络迫使累计钟差至少变化 $2C_p(h)$。若 $T\ge4h/A$，可用三个交替的三角速差脉冲与共同斜坡，使最大钟差等于 $C_p(h)$，同时保持两路等长、同终钟且起止速率均为 $p$。两条候选若都在累计误差 $\eta$ 内拟合同一记录，须满足 $C_p(h)\le2\eta$。当 $p=0$ 时，$C_0(h)=h^3/(8A)+O(h^5/A)$。固定 $p>0$ 时，首项为 $ph^2/(4A\sqrt{1-p^2})$。因此允许静止会把最坏速率反演的误差阶从平方根变成立方根。这个读数条件也适用于 [§29.5.1 的两条正交路径](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1) 所用的超静态圆球时钟。
+在最大速差时刻的两侧，速率包络迫使累计钟差至少变化 $2C_p(h)$。若 $T\ge4h/A$，可用三个交替的三角速差脉冲与共同斜坡，使最大钟差等于 $C_p(h)$，同时保持两路等长、同终钟且起止速率均为 $p$：主脉冲高 $h$、中心速率 $m$，两侧脉冲各高 $h/\sqrt2$，中心速率从 $m$ 上移 $\delta$ 以配平钟差。$F^{\prime}$ 递增且凸，故可取 $0\le\delta\le\tfrac12(1-\tfrac1{\sqrt2})h$ 而速率不越过 $p+h$，全程用时 $[(2+\sqrt2)h+4\delta]/A\le4h/A$，余下时间以速率 $p$ 同行。两条候选若都在累计误差 $\eta$ 内拟合同一记录，须满足 $C_p(h)\le2\eta$。当 $p=0$ 时，$C_0(h)=h^3/(8A)+O(h^5/A)$。固定 $p>0$ 时，首项为 $ph^2/(4A\sqrt{1-p^2})$。因此允许静止会把最坏速率反演的误差阶从平方根变成立方根。这个读数条件也适用于 [§29.5.1 的两条正交路径](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1) 所用的超静态圆球时钟。
 
 ### 原生双侧门下的有理制备 {#sec-ch38-12-memory-native-overlap}
 
@@ -289,13 +308,29 @@ $$
 R=\begin{pmatrix}A&B\\B^\top&B^\top A^+ B\end{pmatrix}.
 $$
 
-令 $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$，则 $R=VV^\top$。由 $BB^\top=A(I-A)$，$V^\top V$ 是到 $\operatorname{ran}A$ 的投影，故 $R$ 幂等。实数辅助空间最小维数是缺陷矩阵秩。讨论有理实现时，在 $K\oplus L$ 中固定标准正交坐标，假设 $A$ 的元素有理，并要求 $R$ 在这些坐标中的元素有理。由有理满秩分解得 $A^+$ 也有理，此时最小辅助维数等于有理 Gram 因子的最少列数。有理 $LDL^\top$ 分解将缺陷矩阵化为正有理主元。对正整数 $a,b$ 所给的主元 $a/b$，把 $ab$ 写成四个整数平方之和，再除以 $b^2$，每个主元至多用四列，故有理最小维数至多是实数最小维数的四倍。$A=1/8$ 时四倍达到：此时 $A(I-A)=7/64$，可用 $(2,1,1,1)/8$ 的四个有理平方表示；若能用三个平方表示，清除分母并逐次约掉四的因子后，会得到模八为七的三个整数平方和，这是不可能的。先投影到 $e_1$，再投影到有理射线 $(1,2,1,1,1)$，即在首坐标射线得到 $1/8$ 的能量（参见 [§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)）。
+令 $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$，则 $R=VV^\top$。由 $BB^\top=A(I-A)$，$V^\top V$ 是到 $\operatorname{ran}A$ 的投影，故 $R$ 幂等。实数辅助空间最小维数是缺陷矩阵秩。讨论有理实现时，在 $K\oplus L$ 中固定标准正交坐标，假设 $A$ 的元素有理，并要求 $R$ 在这些坐标中的元素有理。由有理满秩分解得 $A^+$ 也有理，此时最小辅助维数等于有理 Gram 因子的最少列数。有理 $LDL^\top$ 分解将缺陷矩阵化为正有理主元。对正整数 $a,b$ 所给的主元 $a/b$，把 $ab$ 写成四个整数平方之和，再除以 $b^2$，每个主元至多用四列，故有理最小维数至多是实数最小维数的四倍。$A=1/8$ 时四倍达到：此时 $A(I-A)=7/64$，可用 $(2,1,1,1)/8$ 的四个有理平方表示；若能用三个平方表示，乘以 $8^2$ 后 $7$ 就是三个有理平方之和，而三个有理平方之和能表示的自然数恰是不具有 $4^a(8b+7)$ 形式的那些（[`rational_ternary_iff`](lean:D5/S3/QuadraticForms/LegendreThreeSquares.rational_ternary_iff)，`LEAN ✓`），这是不可能的。先投影到 $e_1$，再投影到有理射线 $(1,2,1,1,1)$，即在首坐标射线得到 $1/8$ 的能量（参见 [§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)）。
+
+::: {.theorem #thm-ch38-window-compression-gram title="投影压缩与缺陷矩阵的 Gram 因子" lean="D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.compression_gram_iff D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.real_projection_dimension"}
+设 $A$ 是线性有序域上以有限集合 $I$ 编号的对称矩阵。对任一有限辅助指标集 $J$，在 $I$ 与 $J$ 的不交和上存在以 $A$ 为 $I\times I$ 块的对称幂等矩阵，当且仅当存在 $I\times J$ 矩阵 $B$ 使 $BB^\top=A(1-A)$。在实数域上，若正半定序下 $0\le A\le 1$，则辅助维数为 $n$ 的扩张存在，当且仅当 $\operatorname{rank}(A(1-A))\le n$。
+:::
+
+::: {.proof}
+幂等条件的左上块给出 Gram 因子。反过来，利用对称压缩的反身广义逆补全其余矩阵块。在实数域上，谱分解构造的 Gram 因子所用的列数等于正半定缺陷矩阵的秩。完整证明由 Lean 内核检查。
+:::
 
 ### 有理辅助维数的准确最坏上界 {#sec-ch38-12-rational-memory-overhead}
 
 手工推导表明，记 $r=\operatorname{rank}(A(I-A))>0$，最小有理辅助维数至多为 $r+3$，且每个正秩都可达到这个上界。在缺陷的有理 $LDL^\top$ 分解中，设正对角部分为 $r$ 阶矩阵 $H$。二次型 $\langle1\rangle^{r+3}\oplus(-H)$ 的签名为 $(r+3,r)$。Meyer 定理保证维数至少五的不定有理二次型有非零有理各向同性向量。每去掉一个有理双曲平面，剩余签名为 $(r+3-j,r-j)$，最后一次之前恰为 $(4,1)$。这 $r$ 条两两正交的各向同性方向张成一个子空间。它到负分量的投影是单射，因为正分量没有非零各向同性向量。因此该子空间是有理线性映射 $J$ 的图，满足 $J^\top J=H$，进而给出列数至多 $r+3$ 的缺陷有理 Gram 因子。
 
 取 $r$ 阶 $A=\operatorname{diag}(1/2,\ldots,1/2,1/8)$，则缺陷为 $\operatorname{diag}(1/4,\ldots,1/4,7/64)$。任一 Gram 因子的前 $r-1$ 行乘二后是两两正交的有理单位向量。有理 Householder 反射把它们依次送到前 $r-1$ 个坐标轴，保持长度与内积。由 $7/64$ 的三平方障碍，最后一行在其余坐标中至少需要四维，故任何有理因子至少有 $r+3$ 列。该 $A$ 由双窗块直和产生。对各 $1/2$ 块先作坐标投影，再投影到 $(1,1)$。末块的第二个投影取射线 $(1,2,1,1,1)$。
+
+::: {.theorem #thm-ch38-window-rational-sharp-family title="有理对角矩阵族的精确辅助维数" lean="D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.sharp_projection_dimension"}
+对任意 $m,n\in\mathbb N$，设 $A$ 是 $(m+1)\times(m+1)$ 有理对角矩阵，前 $m$ 个对角元素是 $1/2$，末项是 $1/8$。存在以 $A$ 为左上块、辅助维数为 $n$ 的有理对称幂等矩阵，当且仅当 $m+4\le n$。
+:::
+
+::: {.proof}
+投影判据将问题化为对角缺陷矩阵的 Gram 分解。前 $m$ 行缩放为单位向量后，可用有理反射把它们送到坐标向量。末行还需四个坐标，因为 $7/64$ 可以写成四个有理平方之和，却无法写成三个有理平方之和。完整证明由 Lean 内核检查。
+:::
 
 ### 原生门字的最小深度与均匀转移谱 {#sec-ch38-12-memory-native-uniform-gate-walk}
 

@@ -8,7 +8,7 @@ The previous two chapters carried purely rational harmonic analysis to unexpecte
 2. **Quantum nonlocality extrema**: The Tsirelson quantum ceiling of the Clauser–Horne–Shimony–Holt (CHSH) Bell inequality equals $2\sqrt{2}$.
 3. **Pentagonal symmetry and golden Chebyshev closure**: Pentagonal and icosahedral spinor cycles hinge on $\cos(\pi/5) = \varphi/2$, a root of the irreducible quadratic $4x^2 - 2x - 1 = 0$.
 
-Classical analysis reacts to any of these three thresholds by dumping the entire calculation into the real continuum $\mathbb{R}$, built from Cauchy equivalence classes and the axiom of choice. This chapter executes the surgical alternative of `OmegaMath`: **never swallow an uncountable continuum merely to adjoin a single square root**. Constructing degree-2 algebraic extensions `QuadPoly(b, c)` (realized over integral parameters as `RatQuadPoly b c`) directly as ordered pairs of finite rationals—and pairing them with rational Lagrange–Gram identities and block Schur complement positivity—captures both algebraic extrema and operator positivity with zero limits and zero numerical eigenvalue approximations. The full zero-axiom core—norm multiplicativity, exact inversion, `QSqrt2` and `QPhi` extrema, pentagonal Chebyshev closure, and rational Lagrange–Gram and Schur completion—is proved in D5 on the strict backend (`strict_omega.axioms: []`).
+Classical analysis reacts to any of these three thresholds by dumping the entire calculation into the real continuum $\mathbb{R}$, developed in Mathlib through Cauchy quotients and classical choice. This chapter executes the surgical alternative of `OmegaMath`: **never swallow an uncountable continuum merely to adjoin a single square root**. Constructing degree-2 algebraic extensions `QuadPoly(b, c)` (realized over integral parameters as `RatQuadPoly b c`) directly as ordered pairs of finite rationals—and pairing them with rational Lagrange–Gram identities and block Schur complement positivity—captures both algebraic extrema and operator positivity with zero limits and zero numerical eigenvalue approximations. The full zero-axiom core—norm multiplicativity, exact inversion, the `QSqrt2` spinor closure and squared Bell value, the `QPhi` Fibonacci power and norm laws, pentagonal Chebyshev closure, and rational Lagrange–Gram and Schur completion—is proved in D5 on the strict backend (`strict_omega.axioms: []`).
 
 ---
 
@@ -37,7 +37,7 @@ Fix rational parameters $b, c \in \mathbb{Q}$. Define the quadratic quotient alg
    N(p, q) \;:=\; p^2 + b p q - c q^2 \;\in\; \mathbb{Q}.
    $$
 
-   Whenever $N(p, q) \neq 0$, the exact multiplicative inverse is given in four rational operations by
+   Whenever $N(p, q) \neq 0$, the exact multiplicative inverse takes four further rational operations once $N(p, q)$ is known (negation not counted):
 
    $$
    (p, q)^{-1} \;=\; \left(\frac{p + bq}{N(p, q)},\; \frac{-q}{N(p, q)}\right).
@@ -45,7 +45,7 @@ Fix rational parameters $b, c \in \mathbb{Q}$. Define the quadratic quotient alg
 
 :::
 
-Every field law of this construction follows by direct polynomial expansion on pairs, with zero axioms and zero limits:
+The core field laws of this construction follow by direct rational algebra on pairs, with no limits (the three items below are a manual derivation; for integral parameters, norm multiplicativity and inversion are proved on the strict backend in [@thm-ch12-zero-axiom-quadpoly-qsqrt2]):
 
 - **Conjugate-product identity**: Expanding $(p, q)\cdot\overline{(p, q)}$ gives $\alpha$-coefficient $-pq + q(p + bq) - bq^2 = 0$ and constant term $p(p + bq) - cq^2 = N(p, q)$, so $(p, q)\cdot\overline{(p, q)} = (N(p, q), 0)$; dividing by $N(p, q)$ immediately verifies $(p, q)\cdot(p, q)^{-1} = (1, 0)$.
 - **Galois automorphism and norm multiplicativity**: Direct pair expansion verifies $\overline{x \cdot y} = \bar{x}\cdot\bar{y}$, yielding the **universal norm multiplicativity law**
@@ -86,17 +86,19 @@ Setting $b = 0$ and $c = 2$ (relation $\delta^2 = 2$, discriminant $\Delta = 8$,
    A_0 = Z, \qquad A_1 = X, \qquad B_0 = \frac{\delta}{2}(Z + X), \qquad B_1 = \frac{\delta}{2}(Z - X).
    $$
 
-   Using $Z^2 = X^2 = I$, $ZX + XZ = 0$, and $\delta^2 = 2$ verifies $B_0^2 = B_1^2 = \frac{\delta^2}{4}(2I) = I$. The four bipartite correlators equal $\langle A_0 \otimes B_0\rangle = \langle A_0 \otimes B_1\rangle = \langle A_1 \otimes B_0\rangle = +\frac{\delta}{2}$ and $\langle A_1 \otimes B_1\rangle = -\frac{\delta}{2}$, locking the Bell combination identically to
+   Using $Z^2 = X^2 = I$, $ZX + XZ = 0$, and $\delta^2 = 2$ verifies $B_0^2 = B_1^2 = \frac{\delta^2}{4}(2I) = I$. The four bipartite correlators equal $\langle A_0 \otimes B_0\rangle = \langle A_0 \otimes B_1\rangle = \langle A_1 \otimes B_0\rangle = +\frac{\delta}{2}$ and $\langle A_1 \otimes B_1\rangle = -\frac{\delta}{2}$, locking the Bell combination identically to (manual derivation)
 
    $$
    S_{\mathrm{CHSH}} \;=\; \langle A_0 \otimes B_0\rangle + \langle A_0 \otimes B_1\rangle + \langle A_1 \otimes B_0\rangle - \langle A_1 \otimes B_1\rangle \;=\; 2\delta, \qquad S_{\mathrm{CHSH}}^2 \;=\; 4\delta^2 \;=\; 8.
    $$
 
-   In the operator shadow, any CHSH operator $C = A_0\otimes(B_0 + B_1) + A_1\otimes(B_0 - B_1)$ built from self-adjoint unitaries obeys Landau's identity $C^2 = 4I - [A_0, A_1]\otimes[B_0, B_1]$, forcing $\lVert C\rVert^2 \le 8$; the `QSqrt2` construction saturates this bound exactly.
+   In the operator shadow, any CHSH operator $C = A_0\otimes(B_0 + B_1) + A_1\otimes(B_0 - B_1)$ built from self-adjoint unitaries obeys Landau's identity $C^2 = 4I - [A_0, A_1]\otimes[B_0, B_1]$ (by direct expansion; the case of finite-dimensional matrices is proved in [`landau_identity`](lean:D5/S3/QuantumBounds/LandauIdentity.landau_identity)). Each commutator has norm at most $2$, forcing $\lVert C\rVert^2 \le 8$ (manual derivation); the `QSqrt2` construction saturates this bound exactly.
 
-Norm multiplicativity and exact inversion for general integral-parameter quadratic algebras `RatQuadPoly b c`, together with the `QSqrt2` unit $90^\circ$ spinor closure and squared CHSH bound, are proved in D5 on the strict backend (`strict_omega.axioms: []`):
+   The ceiling itself is also a frozen theorem. Give Alice two settings $x\in\{0,1\}$ and Bob $d\ge 2$ settings $y\in\{0,\dots,d-1\}$, and put $\omega=e^{2\pi i/d}$. For local unitary matrices $A_x,B_y$ of any finite dimension and any density matrix $\rho$, [`bell_value_le`](lean:D5/S3/QuantumBounds/PeritoTsirelson.bell_value_le) proves $\operatorname{Re}\Tr\bigl(\rho\sum_{x,y}\omega^{xy}A_x\otimes B_y\bigr)\le 2/\sin(\pi/(2d))$, with local dimensions independent of $d$. Setting $d = 2$ (a manual derivation) gives $\operatorname{Re}\Tr(\rho C) \le 2\sqrt{2}$. For the four fixed observables above, [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) proves that $2\sqrt{2}$ is the maximum of $\operatorname{Re}\Tr(\rho C)$ over all two-qubit density matrices, and its proof attains the maximum at the Bell state $\lvert\Phi^+\rangle$. These three declarations are built on the real and complex numbers of Mathlib. They belong to the classical shadow and are not among the zero-axiom results of this chapter.
 
-::: {.theorem #thm-ch12-zero-axiom-quadpoly-qsqrt2 title="Quadratic Norm Multiplicativity, Exact Inversion, and QSqrt2 Spinor and Bell Extrema" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_norm_mul D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_mul_inv D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"}
+Norm multiplicativity and exact inversion for general integral-parameter quadratic algebras `RatQuadPoly b c`, together with the `QSqrt2` unit $90^\circ$ spinor closure and the identity $(\delta + \delta)^2 = 8$ (the square of the Bell value $2\delta$ computed by hand above), are proved in D5 on the strict backend (`strict_omega.axioms: []`):
+
+::: {.theorem #thm-ch12-zero-axiom-quadpoly-qsqrt2 title="Quadratic Norm Multiplicativity, Exact Inversion, and QSqrt2 Spinor and Squared Bell Value" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_norm_mul D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.quadratic_mul_inv D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"}
 The cited D5 declarations record `strict_omega.axioms: []`. The following four theorems hold:
 
 1. **Universal quadratic norm multiplicativity** (`quadratic_norm_mul`): for all integers `b c : Omega.Int` and all elements `z w : RatQuadPoly b c`, under `Omega.FiniteRatio.Equivalent`,
@@ -113,7 +115,7 @@ The cited D5 declarations record `strict_omega.axioms: []`. The following four t
 
 3. **Unit $90^\circ$ spinor normalization and eight-beat closure** (`sqrt_two_spinor`): in `QSqrt2`, the right-angle spinor `u90` simultaneously satisfies $\operatorname{normSq}(u_{90}) \equiv 1$ (under `QSqrt2.scalarRing.eqv`) and $u_{90}^8 \equiv 1$ (under `QSqrt2.spinorRing.eqv`).
 
-4. **Squared CHSH Bell value** (`sqrt_two_bell`): in `QSqrt2`, the Bell combination `QSqrt2.bell` satisfies under `QSqrt2.scalarRing.eqv`
+4. **Squared Bell value** (`sqrt_two_bell`): in `QSqrt2`, the element `QSqrt2.bell`, defined as $\delta + \delta$, satisfies under `QSqrt2.scalarRing.eqv`
 
    $$
    \mathrm{bell}^2 \;\equiv\; 8.
@@ -124,6 +126,8 @@ The cited D5 declarations record `strict_omega.axioms: []`. The following four t
 ::: {.proof}
 The first two items are proved inside `module` + `prelude` files directly from ordered-pair multiplication `(pr + cqs, ps + qr + bqs)` and the norm $N(p, q) = p^2 + bpq - cq^2$: direct ring expansion in `rationalRing` yields $N(zw) \equiv N(z)N(w)$, and when the norm numerator is nonzero, the inverse `z.inv` divides the conjugate pair by $N(z)$ so $z \cdot z^{-1} \equiv 1$ under `QuadPoly.Equivalent`. The last two items evaluate directly in `QSqrt2` ($\delta^2 = 2$), checking $\operatorname{normSq}(u_{90}) = \frac{\delta^2}{4} + \frac{\delta^2}{4} \equiv 1$ and repeated squaring $u_{90}^2 \equiv \mathbf{i}$, $u_{90}^4 \equiv -1$, $u_{90}^8 \equiv 1$, together with $\mathrm{bell}^2 \equiv 4\delta^2 \equiv 8$. The full proof is checked by the Lean kernel.
 :::
+
+Every calculation above uses only $\delta^2 = 2$ and never asks what $\delta$ is equal to. When an ever sharper rational reading really is needed, the same norm supplies it. Start from $1 + \delta$, whose norm is $-1$. By the multiplicativity in item 1, its successive powers $(1,1), (3,2), (7,5), (17,12), \dots$ have norms alternating between $-1$ and $+1$, so consecutive ratios $\frac{p}{q}$ always fall on opposite sides of $\sqrt{2}$, and the rational intervals they bound shrink at every step. [The Pell interval stream in Chapter 22](ch22-pell-interval-streams.md#sec-om-appd-pell-streams) begins with the first eight terms by hand, proves this contraction, gives the exact width at every level, and explains which real numbers such streams can represent. An element of norm $-1$ returns in the next extension field, where it is the generator $\varphi$ itself.
 
 ### 12.2.2 QPhi ($b = 1, c = 1$): Fibonacci Power Law, Cassini Norm, and Pentagonal Chebyshev Closure {#sec-ch12-qphi-fibonacci-pentagon}
 
@@ -143,7 +147,7 @@ Setting $b = 1$ and $c = 1$ (relation $\varphi^2 = \varphi + 1$, discriminant $\
    N(\varphi^n) \;=\; N(\varphi)^n \;=\; (-1)^n \quad \Longrightarrow \quad F_{n-1}^2 + F_{n-1}F_n - F_n^2 \;=\; F_{n+1}F_{n-1} - F_n^2 \;=\; (-1)^n.
    $$
 
-3. **Trigonometry-free pentagonal Chebyshev closure**: Bypassing $\cos(\pi/5)$ and $\cos(2\pi/5)$ completely, factor the fifth first-kind Chebyshev polynomial $T_5(x) = 16x^5 - 20x^3 + 5x$:
+3. **Trigonometry-free pentagonal Chebyshev closure**: Bypassing $\cos(\pi/5)$ and $\cos(2\pi/5)$ completely, factor the fifth first-kind Chebyshev polynomial $T_5(x) = 16x^5 - 20x^3 + 5x$ (manual derivation):
 
    $$
    T_5(x) + 1 \;=\; (x + 1)(4x^2 - 2x - 1)^2, \qquad T_5(x) - 1 \;=\; (x - 1)(4x^2 + 2x - 1)^2.
@@ -151,7 +155,7 @@ Setting $b = 1$ and $c = 1$ (relation $\varphi^2 = \varphi + 1$, discriminant $\
 
    In `QPhi`, testing $x_1 := \frac{\varphi}{2}$ gives $4(\frac{\varphi}{2})^2 - 2(\frac{\varphi}{2}) - 1 = \varphi^2 - \varphi - 1 = 0$, immediately forcing $T_5(\varphi/2) = -1$, and hence $T_{10}(\varphi/2) = 2 T_5(\varphi/2)^2 - 1 = 1$. Likewise, testing $x_2 := \frac{\varphi - 1}{2}$ gives $4(\frac{\varphi - 1}{2})^2 + 2(\frac{\varphi - 1}{2}) - 1 = (\varphi^2 - 2\varphi + 1) + (\varphi - 1) - 1 = \varphi^2 - \varphi - 1 = 0$, proving $T_5\bigl(\frac{\varphi - 1}{2}\bigr) = 1$ with zero trigonometry.
 
-All three golden laws are proved in D5 on the strict backend (`strict_omega.axioms: []`) across `OmegaQuadraticAndSchur` and `OmegaChebyshevHecke`:
+The power law, the power norm law, and the three Chebyshev values among these golden laws are proved in D5 on the strict backend (`strict_omega.axioms: []`) across `OmegaQuadraticAndSchur` and `OmegaChebyshevHecke`:
 
 ::: {.theorem #thm-ch12-zero-axiom-qphi-fibonacci-pentagon title="Golden Field QPhi Fibonacci Powers, Norm Law, and Pentagonal Chebyshev Closure" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.phi_fibonacci D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.phi_power_norm D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.pentagonal_chebyshev"}
 The cited D5 declarations record `strict_omega.axioms: []`. In the golden quadratic extension `QPhi` ($b = 1, c = 1$, relation $\varphi^2 = \varphi + 1$), the following three theorems hold:
@@ -177,7 +181,7 @@ The cited D5 declarations record `strict_omega.axioms: []`. In the golden quadra
 :::
 
 ::: {.proof}
-Item 1 proceeds by induction on $n \in \mathbb{N}$: the base case reads $\varphi^1 = (0, 1) = (F_0, F_1)$, and multiplying $\varphi^{n+1} \equiv F_n + F_{n+1}\varphi$ by $\varphi$ using $\varphi^2 = \varphi + 1$ yields $F_{n+1} + (F_n + F_{n+1})\varphi = F_{n+1} + F_{n+2}\varphi$. Item 2 follows by induction from $N(\varphi^0) = 1$ and $N(\varphi) = -1$ via norm multiplicativity in [@thm-ch12-zero-axiom-quadpoly-qsqrt2]. Item 3 evaluates the first-kind Chebyshev recurrence directly in `QPhi.scalarRing` using $\varphi^2 = \varphi + 1$ and index doubling $T_{10}(x) = 2 T_5(x)^2 - 1$, certifying all three pentagonal identities with zero trigonometry. The full proof is checked by the Lean kernel.
+Item 1 proceeds by induction on $n \in \mathbb{N}$: the base case reads $\varphi^1 = (0, 1) = (F_0, F_1)$, and multiplying $\varphi^{n+1} \equiv F_n + F_{n+1}\varphi$ by $\varphi$ using $\varphi^2 = \varphi + 1$ yields $F_{n+1} + (F_n + F_{n+1})\varphi = F_{n+1} + F_{n+2}\varphi$. Item 2 follows by induction from $N(\varphi^0) = 1$ and $N(\varphi) = -1$ via norm multiplicativity in [@thm-ch12-zero-axiom-quadpoly-qsqrt2]. Item 3 evaluates the first-kind Chebyshev recurrence directly in `QPhi.scalarRing` using $\varphi^2 = \varphi + 1$, stepping term by term to the fifth and tenth entries and certifying all three pentagonal identities with zero trigonometry. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.example #ex-ch12-quadpoly-ledger title="Term-by-Term Pair Arithmetic Ledger for QSqrt2 and QPhi"}
@@ -190,7 +194,7 @@ Both fields reduce to crisp hand-checkable pair operations:
   T_0(x_1) = 1, \quad T_1(x_1) = \frac{\varphi}{2}, \quad T_2(x_1) = \frac{\varphi - 1}{2}, \quad T_3(x_1) = \frac{1 - \varphi}{2}, \quad T_4(x_1) = -\frac{\varphi}{2}, \quad T_5(x_1) = -1,
   $$
 
-  closing seamlessly back to $T_{10}(\varphi/2) = 1$ on the tenth beat.
+  where every value is a pair of rational coordinates, closing seamlessly back to $T_{10}(\varphi/2) = 1$ on the tenth beat.
 :::
 
 ---
@@ -205,7 +209,7 @@ $$
 a x^2 + 2 b x y + c y^2 \;=\; \left(a - \frac{b^2}{c}\right)x^2 \;+\; c\!\left(y + \frac{b}{c}x\right)^2.
 $$
 
-This single line accomplishes two decisive tasks at once. First, it displays the quadratic form as a weighted sum of two squares, reducing **positive semidefiniteness to two rational inequalities $c > 0$ and $S := a - b^2/c \ge 0$** without ever solving a characteristic polynomial. Second, because $c > 0$ and the squared term is nonnegative, minimizing over the internal variable $y$ for any fixed boundary value $x$ attains its unique global minimum at $y^* = -\frac{b}{c}x$, where the value equals the Schur complement form $S x^2 = (a - b^2/c)x^2$.
+This single line accomplishes two decisive tasks at once. First, it displays the quadratic form as a weighted sum of two squares, so **given $c > 0$, the form is positive semidefinite if and only if the rational inequality $S := a - b^2/c \ge 0$ holds, and positive definite if and only if $S > 0$** (manual derivation), without ever solving a characteristic polynomial. (When $c = 0$, it is positive semidefinite if and only if $b = 0$ and $a \ge 0$.) Second, because $c > 0$ and the squared term is nonnegative, minimizing over the internal variable $y$ for any fixed boundary value $x$ attains its unique global minimum at $y^* = -\frac{b}{c}x$, where the value equals the Schur complement form $S x^2 = (a - b^2/c)x^2$.
 
 This entire rational positivity and minimization engine—spanning the Lagrange–Gram identity and Cauchy–Schwarz inequality for arbitrary finite rational coordinate sequences, nonzero-pivot scalar Schur completion, and positive-pivot global minimization—is proved directly over `Omega.FiniteRatio` in D5 on the strict backend (`strict_omega.axioms: []`):
 
@@ -257,7 +261,7 @@ $$
 Expand $(u_i v_j - u_j v_i)^2 = u_i^2 v_j^2 + u_j^2 v_i^2 - 2 u_i v_i u_j v_j$ inside the double sum over $s \times s$. Swapping summation indices gives $\sum_{i,j} u_j^2 v_i^2 = \sum_{i,j} u_i^2 v_j^2$, so the double sum equals $2(\sum_i u_i^2)(\sum_j v_j^2) - 2(\sum_i u_i v_i)^2$; dividing by $2$ completes the identity. The full proof is checked by the Lean kernel.
 :::
 
-The arbitrary finite-dimensional matrix generalization of two-variable square completion is the block Schur minimum theorem—which will also govern observer memory-window splitting in [Chapter 18](ch18-zero-axiom-kernel-and-shadow-bridge.md). Splitting a state vector into an external boundary block $x$ and an internal block $y$, whenever the internal block $C$ is positive definite, minimizing over all internal choices $y$ collapses exactly onto the boundary Schur complement $S = A - B C^{-1} B^{\mathsf{H}}$.
+The arbitrary finite-dimensional matrix generalization of two-variable square completion is the block Schur minimum theorem. The same structure governs the rational Schur innovation and the observer memory-window split in [Chapter 17](ch17-observer-universe-and-single-gradient.md), where the squared norm left after subtracting an orthogonal projection is exactly the result of minimizing over the subspace projected onto (manual derivation). Splitting a state vector into an external boundary block $x$ and an internal block $y$, whenever the internal block $C$ is positive definite, minimizing over all internal choices $y$ collapses exactly onto the boundary Schur complement $S = A - B C^{-1} B^{\mathsf{H}}$.
 
 ::: {.theorem #thm-ch12-schur-minimum title="Block Schur Complement Quadratic Form as Exact Minimum" lean="D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least"}
 Let $m, n$ be finite index types, $A \in M_m(\mathbb{C})$ a Hermitian matrix, $B \in M_{m \times n}(\mathbb{C})$ any complex matrix, and $C \in M_n(\mathbb{C})$ a positive definite matrix. Set $S := A - B C^{-1} B^{\mathsf{H}}$. Then for every boundary vector $x \in \mathbb{C}^m$, the Schur complement value $x^* S x$ is the exact least element (`IsLeast`—attained in the range and bounding every element from below) of the set of values
@@ -266,7 +270,7 @@ $$
 \left\{\, \begin{pmatrix} x \\ y \end{pmatrix}^* \begin{pmatrix} A & B \\ B^{\mathsf{H}} & C \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \;\Bigg|\; y \in \mathbb{C}^n \,\right\}
 $$
 
-as $y$ ranges over $\mathbb{C}^n$, attained at $y^* = -C^{-1} B^{\mathsf{H}} x$.
+as $y$ ranges over $\mathbb{C}^n$.
 :::
 
 ::: {.proof}
@@ -278,6 +282,8 @@ $$
 
 Evaluating at $y^* = -C^{-1} B^{\mathsf{H}} x$ annihilates the second term, showing $x^* S x$ lies in the range; for every $y \in \mathbb{C}^n$, positivity of $C$ guarantees the second term is nonnegative, bounding all values below by $x^* S x$. The full proof is checked by the Lean kernel.
 :::
+
+The minimizer is also unique (manual derivation): since $C$ is positive definite, the remainder vanishes only when $C^{-1} B^{\mathsf{H}} x + y = 0$, so the minimum is attained at the single point $y^* = -C^{-1} B^{\mathsf{H}} x$.
 
 ::: {.example #ex-ch12-schur-worked title="Worked Rational Block Schur Elimination: $A = 2,\; B = 1,\; C = 3/2$"}
 Consider the symmetric rational block matrix $K = \begin{pmatrix} A & B \\ B^\top & C \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 3/2 \end{pmatrix}$ with positive internal block $C = \frac{3}{2} > 0$. Pure rational arithmetic performs exact elimination:
@@ -297,10 +303,10 @@ Consider the symmetric rational block matrix $K = \begin{pmatrix} A & B \\ B^\to
 3. **Determinant and positivity verification**: $\det K = AC - B^2 = 2 \cdot \frac{3}{2} - 1^2 = 2 = \frac{3}{2} \cdot \frac{4}{3} = C \cdot S > 0$. Both positivity and the exact minimum are certified in pure fractions without ever touching the irrational eigenvalues $\lambda_{\pm} = \frac{7 \pm \sqrt{17}}{4}$.
 :::
 
-The figure below pairs both zero-axiom rational tools on a single plate: the left panel maps the Fibonacci power progression, alternating Galois norm $N(\varphi^n) = (-1)^n$, and pentagonal Chebyshev closure $T_5(\varphi/2) = -1$ inside `QPhi`; the right panel charts the parabolic valley of $2x^2 + 2xy + \frac{3}{2}y^2$ over the internal variable $y$, pinning its exact rational Schur complement minimum $S = \frac{4}{3}$ at $y^* = -\frac{2}{3}x$.
+The figure below pairs both zero-axiom rational tools on a single plate: the left panel traces the Fibonacci powers $\varphi^1$ through $\varphi^7$ on the coefficient lattice of `QPhi` and records the pentagonal Chebyshev closure $T_5(\varphi/2) = -1$; the right panel sets $x = 1$ and charts the parabolic valley of $2x^2 + 2xy + \frac{3}{2}y^2$ over the internal variable $y$, pinning its exact rational Schur complement minimum $S = \frac{4}{3}$ at $y^* = -\frac{2}{3}x$.
 
 ::: {.figure src="ch12-quadext-schur-valley"}
-**Quadratic extension `QPhi` and the rational Schur complement valley.** The left panel displays the ordered-pair Fibonacci powers $\varphi^{n+1} = F_n + F_{n+1}\varphi$, alternating Cassini norms $N(\varphi^n) = (-1)^n$, and trigonometry-free pentagonal closure $T_5(\varphi/2) = -1$ inside `QPhi` ([@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], [@ex-ch12-quadpoly-ledger]). The right panel plots the parabolic cross-section over $y$ for the worked block matrix $A = 2,\; B = 1,\; C = \frac{3}{2}$, pinpointing the unique elimination point $y^* = -\frac{2}{3}x$ and the exact rational Schur valley floor $S = \frac{4}{3}$ ([@thm-ch12-zero-axiom-lagrange-schur], [@ex-ch12-schur-worked]).
+**Quadratic extension `QPhi` and the rational Schur complement valley.** The left panel joins $\varphi^1$ through $\varphi^7$ by a cyan path on the coefficient lattice $(p, q)$ of `QPhi`, and states below it the Fibonacci power law $\varphi^n = F_{n-1} + F_n\varphi$ and the trigonometry-free pentagonal closure $T_5(\varphi/2) = -1$ ([@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], [@ex-ch12-quadpoly-ledger]). The right panel plots the parabolic cross-section over $y$ for the worked block matrix $A = 2,\; B = 1,\; C = \frac{3}{2}$ at $x = 1$, pinpointing the unique elimination point $y^* = -\frac{2}{3}x$ and the exact rational Schur valley floor $S = \frac{4}{3}$ ([@thm-ch12-zero-axiom-lagrange-schur], [@ex-ch12-schur-worked]).
 :::
 
 ---
@@ -339,7 +345,7 @@ For every finitely supported coefficient tuple $c$, bilinearity gives $\bigl\lVe
 :::
 
 ::: {.remark #rem-ch12-rational-sos-vs-real-shadow title="Rational Positivity on the Strict Backend and the Hilbert Shadow"}
-Observe the exact architectural division across all seven frozen theorem groups in this chapter. Among the frozen D5 results using `OmegaInit` and `OmegaMath` (`strict_omega.axioms: []`), [@thm-ch12-zero-axiom-quadpoly-qsqrt2], [@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], and [@thm-ch12-zero-axiom-lagrange-schur] establish quadratic norm multiplicativity, exact inversion, the `QSqrt2` and `QPhi` spinor/Bell/Fibonacci/pentagonal Chebyshev identities, the rational Lagrange–Gram identity, Cauchy–Schwarz, and scalar Schur minimization directly in finite pair and `Omega.FiniteRatio` arithmetic with no real completeness and no eigenvalues. On the classical real and complex shadow layer, [@thm-ch12-lagrange-gram] and [@thm-ch12-schur-minimum] provide the parallel real-sum and arbitrary finite-dimensional complex block-matrix versions. If a rational certificate establishes positivity of a bounded operator $Q$ on a complex Hilbert space, [@thm-ch12-gram-realizability] yields $Q=O^\dagger O$. In a real inner product space, [@thm-ch12-gram-isometry-extension] gives a unique global linear isometry extending a specified permutation of a spanning family that preserves every pairwise Gram inner product.
+Observe the exact architectural division across all seven frozen theorem groups in this chapter. Among the frozen D5 results using `OmegaInit` and `OmegaMath` (`strict_omega.axioms: []`), [@thm-ch12-zero-axiom-quadpoly-qsqrt2], [@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], and [@thm-ch12-zero-axiom-lagrange-schur] establish quadratic norm multiplicativity, exact inversion, the `QSqrt2` and `QPhi` spinor/squared-Bell/Fibonacci/pentagonal Chebyshev identities, the rational Lagrange–Gram identity, Cauchy–Schwarz, and scalar Schur minimization directly in finite pair and `Omega.FiniteRatio` arithmetic with no real completeness and no eigenvalues. On the classical real and complex shadow layer, [@thm-ch12-lagrange-gram] and [@thm-ch12-schur-minimum] provide the parallel real-sum and arbitrary finite-dimensional complex block-matrix versions. If a rational certificate establishes positivity of a bounded operator $Q$ on a complex Hilbert space, [@thm-ch12-gram-realizability] yields $Q=O^\dagger O$. In a real inner product space, [@thm-ch12-gram-isometry-extension] gives a unique global linear isometry extending a specified permutation of a spanning family that preserves every pairwise Gram inner product.
 :::
 
 A hand calculation shows what each hypothesis does. In $\mathbb{R}^2$, $e_1,2e_2$ span the plane and have positive definite Gram matrix $\operatorname{diag}(1,4)$. Swapping them sends a vector of norm $1$ to a vector of norm $2$, so no isometry extends the swap. For the family consisting of $e_1$ alone, the identity permutation preserves its inner product, but both the identity and reflection across the $e_1$-axis extend it. Uniqueness can fail when the family does not span.
@@ -348,10 +354,10 @@ A hand calculation shows what each hypothesis does. In $\mathbb{R}^2$, $e_1,2e_2
 **One rule, $\alpha^2 = b\alpha + c$, turns a square root into a pair of fractions, and sums of squares turn positivity into a hand-checkable certificate (2 min 44 s).** A cyan pair $(p, q)$ reads as $p + q\alpha$, and multiplying pairs only expands and applies the amber rule; the conjugate $(p + bq, -q)$ cancels the $\alpha$-part and leaves the norm $N = p^2 + bpq - cq^2$, and in `QSqrt2` the inverse $(1, 1)^{-1} = (-1, 1)$ is checked by hand. On the spinor plane the unit spinor $u = \frac{\delta}{2}(1 + \mathbf{i})$ turns $45^\circ$ per beat, $u^2 = \mathbf{i}$, $u^4 = -1$, $u^8 = 1$, while the small adjoint dial turns through $720^\circ$; the `QPhi` ladder lists $\varphi^n = (F_{n-1}, F_n)$ up to $\varphi^{12} = (89, 144)$ with norms alternating $-1$, $+1$; and the Chebyshev recurrence run at $\varphi/2$ lands $T_5 = -1$ and $T_{10} = 1$ on the corners of a regular decagon (violet PICTURE tag: the points are placed using $\varphi \approx 1.618$ only). The pairs $(1, 2), (3, 1), (2, 5)$ then give a Gram determinant $420 - 225 = 195$ equal to the sum of the squares of the magenta signed areas $-5, 1, 13$, and two hand counterexamples, $e_1, 2e_2$ and $e_1$ alone, show what each hypothesis of isometry extension does. The green tags refer, in order, to the exact inversion and eight-beat closure of [@thm-ch12-zero-axiom-quadpoly-qsqrt2], the power norm law and pentagonal Chebyshev closure of [@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], the rational Lagrange–Gram identity of [@thm-ch12-zero-axiom-lagrange-schur], and, on the classical real shadow, [@thm-ch12-gram-isometry-extension]; every number under the cyan NUM tag is exact arithmetic done on screen, not a proof.
 :::
 
-In the interactive laboratory card below, explore the three algebraic constructions of this chapter in one place: step the unit $90^\circ$ spinor in `QSqrt2` around its eight-beat cycle $u_{90}^8 = 1$ and verify the floating-point-free CHSH Tsirelson square $S_{\mathrm{CHSH}}^2 = 8$ ([@thm-ch12-zero-axiom-quadpoly-qsqrt2]); advance Fibonacci powers $\varphi^{n+1} = F_n + F_{n+1}\varphi$ and the decagonal Chebyshev orbit in `QPhi` to watch $T_5(\varphi/2) = -1$ close without trigonometry ([@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]); and slide the internal variable $y$ along the rational Schur valley to confirm that the exact floor $S = \frac{4}{3}$ is attained uniquely at $y^* = -\frac{2}{3}x$ ([@thm-ch12-zero-axiom-lagrange-schur], [@thm-ch12-schur-minimum]).
+In the interactive laboratory card below, explore the three algebraic constructions of this chapter in one place: step the unit $90^\circ$ spinor in `QSqrt2` around its eight-beat cycle $u_{90}^8 = 1$ and verify the floating-point-free squared CHSH Bell value $S_{\mathrm{CHSH}}^2 = (2\delta)^2 = 8$ ([@thm-ch12-zero-axiom-quadpoly-qsqrt2]); advance Fibonacci powers $\varphi^{n+1} = F_n + F_{n+1}\varphi$ and the decagonal Chebyshev orbit in `QPhi` to watch $T_5(\varphi/2) = -1$ close without trigonometry ([@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]); and slide the internal variable $y$ along the rational Schur valley to confirm that the exact floor $S = \frac{4}{3}$ is attained at $y^* = -\frac{2}{3}x$ ([@thm-ch12-zero-axiom-lagrange-schur], [@thm-ch12-schur-minimum]).
 
 ::: {.viz src="dfinite-algebraic-schur-lab" preset="quadratic-ext-and-schur" height="520"}
-**Quadratic extensions and rational Schur valley card (`quadratic-ext-and-schur`).** Switch between the `QSqrt2` and `QPhi` ordered-pair fields to step through the eight-beat right-angle spinor $u_{90}^8 = 1$ and exact CHSH ceiling $S_{\mathrm{CHSH}}^2 = 8$ ([@thm-ch12-zero-axiom-quadpoly-qsqrt2]), trace Fibonacci powers alongside the pentagonal Chebyshev closure $T_5(\varphi/2) = -1$ ([@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]), and drag the internal probe $y$ along $2x^2 + 2xy + \frac{3}{2}y^2$ to lock onto the exact rational Schur valley floor $S = \frac{4}{3}$ at $y^* = -\frac{2}{3}x$ ([@thm-ch12-zero-axiom-lagrange-schur], [@ex-ch12-schur-worked]).
+**Quadratic extensions and rational Schur valley card (`quadratic-ext-and-schur`).** Switch between the `QSqrt2` and `QPhi` ordered-pair fields to step through the eight-beat right-angle spinor $u_{90}^8 = 1$ and squared CHSH Bell value $S_{\mathrm{CHSH}}^2 = (2\delta)^2 = 8$ ([@thm-ch12-zero-axiom-quadpoly-qsqrt2]), trace Fibonacci powers alongside the pentagonal Chebyshev closure $T_5(\varphi/2) = -1$ ([@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]), and drag the internal probe $y$ along $2x^2 + 2xy + \frac{3}{2}y^2$ to lock onto the exact rational Schur valley floor $S = \frac{4}{3}$ at $y^* = -\frac{2}{3}x$ ([@thm-ch12-zero-axiom-lagrange-schur], [@ex-ch12-schur-worked]).
 :::
 
-Volume IV—rational harmonic analysis on the three-sphere—now stands complete. From the Peter–Weyl spin shells and even-degree Chebyshev kernels $E_n(\kappa)$ of [Chapter 10](ch10-peter-weyl-rational-spin-shells.md), through the $\pi$-free factorial Haar expectation and zero-error character orthonormality of [Chapter 11](ch11-pi-free-haar-integration.md), to the zero-axiom quadratic extensions `QuadPoly(b, c)` and rational Lagrange–Schur positivity certificates of this chapter, the full toolkit of non-abelian rational spectral theory is forged. Volume V ([Chapter 13](ch13-computable-arithmetic-horizon.md)–[Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md)) now turns this toolkit directly onto prime arithmetic, the Hurwitz quaternion free group $F_3$, and the complex-free Hecke–Ramanujan rational spectral gap.
+Volume IV—rational harmonic analysis on the three-sphere—now stands complete. From the Peter–Weyl spin shells and even-degree Chebyshev kernels $E_n(\kappa)$ of [Chapter 10](ch10-peter-weyl-rational-spin-shells.md), through the $\pi$-free factorial Haar expectation and zero-error character orthonormality of [Chapter 11](ch11-pi-free-haar-integration.md), to the zero-axiom quadratic extensions `QuadPoly(b, c)` and rational Lagrange–Schur positivity certificates of this chapter, the full toolkit of non-abelian rational spectral theory is forged. Volume V ([Chapter 13](ch13-computable-arithmetic-horizon.md)–[Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md)) now turns this toolkit directly onto prime arithmetic, the Hurwitz quaternion free group $F_3$, and the complex-free Hecke–Ramanujan rational positive-semidefinite criterion with the norm-$5$ spectral gap.

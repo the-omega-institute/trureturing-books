@@ -64,19 +64,21 @@ $$
 
 原本在（30.13.1）中无界爆炸的模长失真 $\mathcal{E} = r^2$，此刻在（30.13.2）中被直接收编进有理分母 $D(\mathbf{u}) := 1 + r^2 \ge 1$：局部原点 $\mathbf{u} = \mathbf{0}$ 映为极点 $(1, 0, 0, 0)$；自对偶腰球 $r = 1$（对应 [@thm-ch30-f64-omega-axiom-free-anchors] 第 1 款 $\kappa^* = \frac{1}{2}$ 且一阶射流斜率幅值达极值 $\lvert -\frac{1}{2}\rvert = \frac{1}{2}$）映至赤道腰面 $w = 0$；而当 $r \to \infty$ 时，$\Phi(\mathbf{u})$ 平滑收敛至对径喉道极点 $(-1, 0, 0, 0)$。
 
-2. **第二步：克莱因八卦限对径折叠与 `1` 比特穿腰极性旗**。在实射影三维流形 $\mathbb{RP}^3 \cong S^3 / \{\pm 1\}$ 的对径全同律 $\mathbf{q} \equiv -\mathbf{q}$（[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)）下，四维球面的 $2^4 = 16$ 个坐标符号卦限先缩并为 $2^4 / 2 = 8$ 个克莱因对径符号槽，继而由逐分量取绝对值投影 $\Pi_{\mathcal{E}}(w, x, y, z) := (\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert)$ 连同一枚记录是否越过赤道腰面（$w < 0 \iff \lVert\mathbf{u}\rVert^2 > 1$）的 **`1` 比特穿腰极性旗** $\sigma_{\mathrm{waist}}(\mathbf{u}) := \mathbf{1}_{[w < 0]} \in \mathbb{Z}_2$（`beyondWaist`），一举折入单枚固定正卦限原胞 $\mathcal{E}_{1/8}$（`Octarcon`，[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)）：
+2. **第二步，读取穿腰标志，再折叠坐标**。在（30.13.2）给出的代表元 $\mathbf q=\Phi(\mathbf u)=(w,x,y,z)$ 上，先记下 $\sigma_{\mathrm{waist}}(\mathbf u)=\mathbf 1_{[w<0]}$（`beyondWaist`）。这位标志在 $\lVert\mathbf u\rVert^2>1$ 时为 $1$，在腰面上为 $0$。再取 $\Pi_{\mathcal E}(\mathbf q)=(\lvert w\rvert,\lvert x\rvert,\lvert y\rvert,\lvert z\rvert)$，得到 [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 的正卦限读数。去掉坐标为零的点后，$S^3$ 的 $16$ 个开卦限在 [§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) 的射影等价 $\mathbf q\sim-\mathbf q$ 下配成 $8$ 对。两代表元的绝对值读数相同，但只要 $w\ne0$，标志就相反。例如 $(1/2,0,0)$ 与 $(-2,0,0)$ 的像分别是 $(3/5,4/5,0,0)$ 及其反点。若只留下射影点，就无法判定原来的标志。
 
 $$
 \mathcal{F}_{\mathrm{oct}}(\mathbf{u}) \;:=\; \bigl(\Pi_{\mathcal{E}}(\Phi(\mathbf{u})),\; \sigma_{\mathrm{waist}}(\mathbf{u})\bigr) \;=\; \bigl((\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert),\; \mathbf{1}_{[\lVert\mathbf{u}\rVert^2 > 1]}\bigr) \;\in\; \mathcal{E}_{1/8} \times \mathbb{Z}_2. \tag{30.13.3}
 $$
 
-由于球极反演满足 $\Phi(\mathbf{u} / \lVert\mathbf{u}\rVert^2) = (-w, x, y, z)$，任意腰外宏观远点与腰内微观倒数点精确共享同一枚 $\mathcal{E}_{1/8}$ 原胞地址！例如宏观坐标 $\mathbf{u}_{\mathrm{macro}} = (8, 0, 0)$ 与微观坐标 $\mathbf{u}_{\mathrm{micro}} = (\frac{1}{8}, 0, 0)$ 严丝合缝地落在**同一个八分球格点**上，仅凭 `1` 比特穿腰极性旗彼此区分：
+在量化之前，两个输入的 $\mathcal F_{\mathrm{oct}}$ 读数相同，当且仅当它们的三个坐标逐一取绝对值后相同。事实上，标志和 $\lvert w\rvert$ 给出 $w$，而 $1+w=2/(1+\lVert\mathbf u\rVert^2)>0$，故 $(\lvert x\rvert,\lvert y\rvert,\lvert z\rvert)/(1+w)$ 恢复三个输入坐标的绝对值。反向直接代入（30.13.2）即可。若有 $k$ 个非零坐标，就有 $2^k$ 个输入共享这份读数。
+
+对 $\mathbf u\ne\mathbf 0$，球极反演满足 $\Phi(\mathbf{u} / \lVert\mathbf{u}\rVert^2) = (-w, x, y, z)$，任意腰外宏观远点与腰内微观倒数点精确共享同一枚 $\mathcal{E}_{1/8}$ 原胞地址！例如宏观坐标 $\mathbf{u}_{\mathrm{macro}} = (8, 0, 0)$ 与微观坐标 $\mathbf{u}_{\mathrm{micro}} = (\frac{1}{8}, 0, 0)$ 严丝合缝地落在**同一个八分球格点**上，仅凭 `1` 比特穿腰极性旗彼此区分：
 
 $$
 \Phi(8, 0, 0) = \Bigl(-\frac{63}{65},\; \frac{16}{65},\; 0,\; 0\Bigr)\;(\sigma_{\mathrm{waist}} = 1), \qquad \Phi\Bigl(\frac{1}{8}, 0, 0\Bigr) = \Bigl(+\frac{63}{65},\; \frac{16}{65},\; 0,\; 0\Bigr)\;(\sigma_{\mathrm{waist}} = 0) \quad\Longrightarrow\quad \Pi_{\mathcal{E}} = \Bigl(\frac{63}{65},\; \frac{16}{65},\; 0,\; 0\Bigr).
 $$
 
-3. **第三步：闭式雅可比阻尼折叠弦度规 $d_{\mathbb{F}}^2$ 与 $\frac{1}{8}$ 喉道吸收锁**。将 $S^3$ 单位球面上欧氏弦距平方的四分之一沿 $\Phi$ 拉回 $\mathbb{Q}^3$，记 $A := \lVert\mathbf{u}\rVert^2, B := \lVert\mathbf{v}\rVert^2$，展开分子 $(1+A)(1+B) - [(1-A)(1-B) + 4\langle\mathbf{u},\mathbf{v}\rangle] \equiv 2(A + B - 2\langle\mathbf{u},\mathbf{v}\rangle) = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立得双端径向雅可比阻尼闭合式；再沿用模型在第三层选定的名义尺度 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$（[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）施行八分格量化 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr)$：
+3. **第三步，计算带符号代表元间的弦距，再单独量化绝对值**。将 $S^3$ 单位球面上欧氏弦距平方的四分之一沿 $\Phi$ 拉回 $\mathbb{Q}^3$，记 $A := \lVert\mathbf{u}\rVert^2, B := \lVert\mathbf{v}\rVert^2$，展开分子 $(1+A)(1+B) - [(1-A)(1-B) + 4\langle\mathbf{u},\mathbf{v}\rangle] \equiv 2(A + B - 2\langle\mathbf{u},\mathbf{v}\rangle) = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，即得（30.13.4）。仅凭折叠读数无法复算这个量。例如 $\mathbf u=(1/2,0,0)$ 与 $\mathbf v=(-1/2,0,0)$ 的读数完全相同，却有 $d_{\mathbb F}^2(\mathbf u,\mathbf v)=16/25$，而 $d_{\mathbb F}^2(\mathbf u,\mathbf u)=0$。量化时沿用模型在第三层选定的名义尺度 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$（[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）施行八分格量化 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr)$：
 
 $$
 \begin{aligned}
@@ -85,13 +87,13 @@ d_{\mathbb{F}}^2(\mathbf{u}_r, \mathbf{v}_r) &\;=\; \frac{\delta^2 r^2}{(1 + r^2
 \end{aligned} \tag{30.13.4}
 $$
 
-对比（30.13.1）与（30.13.4）：分子虽然保留了平直差方 $\delta^2 r^2$，双端分母 $(1 + r^2)(1 + (1+\delta^2)r^2)$ 却以 $r^4$ 雅可比权重将其彻底反转！一切未被观察者聚焦的遥远背景（对轴向坐标自 $r \ge 16$ 起满足 $8\cdot\frac{2r}{1+r^2} \le \frac{256}{257} < 1$）悉数被静默折入终末喉道吸收槽 `(7, 0, 0, 0)`，误差再也不会随距离失控外溢。
+比较（30.13.1）与（30.13.4），固定非零 $\delta$ 时，分子随 $r^2$ 增长，分母随 $r^4$ 增长。取 $r\ge16$，有 $\lvert w\rvert\ge255/257$，其余三个分量的绝对值各自至多为 $2r/(1+r^2)\le32/257<1/8$。因此所有方向都落入同一槽 `(7, 0, 0, 0)`。这是精确算术下的量化结果，有限字长求值时仍需检查中间量能否表示。
 
 ---
 
 ## 30.13.2 射影对径闭合、共形反演弦律与动态中央凹变焦及素旋子缠绕游标 {#sec-ch30-13-2}
 
-把无界远场压缩进单枚固定 $64$ 胞原胞之后，紧接着必须回答两个关键动力学问题：第一，无穷远喉道极点在有理算术中是否会遭遇除零奇点，为何必须保留双卡分母或 `1` 比特穿腰极性旗而不能只用单张连续实解码器？第二，既然未聚焦远场被折入同一枚喉道槽 `(7, 0, 0, 0)`，当观察者把注意力转向远处目标或推进多圈跨尺度位移时，如何在不扩充 $64$ 胞硬件的前提下恢复局部高分辨率？我们先将本版锁文件解析出的提交下十三条通用冻结定理汇入第二座定理框，统一佩戴绿色 **`LEAN ✓`** 徽章：
+这里有两个问题。双卡分母的下界和有理圆壳的解码不连续性各适用于什么读数？若远处两点已落入同一槽 `(7, 0, 0, 0)`，手中还要保留什么，才能重定心并分辨两点？先列出本版锁文件所指提交中的十三条通用冻结声明，统一标为绿色 **`LEAN ✓`**。
 
 ::: {.theorem #thm-ch30-f64-cayley-conformal-inversion-anchors title="有理射影圆对径无除零闭合、双卡 MRP 半界与闭球锁定、四维共形反演弦律与特殊共形重聚焦、各向同性史瓦西喉道对合、四分深度整数界及单卡解码不连续定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_sum_one,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half,D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq,D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry,D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound,D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous"}
 在冻结库的射影圆闭合、双卡修正罗德里格斯参数（MRP）、四维洛伦兹共形群、ADM 各向同性史瓦西几何、算术视界四分深度与包裹陀螺单校准壳模块中，以下五组十三项定理严格成立：
@@ -123,17 +125,17 @@ $$
 第 5 款对四分深度递推步数归纳导出 $4^{N+1}$ 严格上界，并利用稠密有理圆周绕数跳变证明任何单值实右逆在每处有理壳读数邻域内必撕裂至少一侧极限。完整证明由 Lean 内核检查。
 :::
 
-[@thm-ch30-f64-cayley-conformal-inversion-anchors] 为 $\mathbb{F}_{64}$ 提供了严丝合缝的拓扑与共形护栏：第 5 款 `inverse_discontinuous` 从数学上宣判任何企图只靠单张实坐标卡连续解码闭合圆壳的做法必然处处撕裂，这正是 $\mathbb{F}_{64}$ 引入双卡半界（第 2 款）与 `1` 比特穿腰极性旗 $\sigma_{\mathrm{waist}}$ 的根本原因；而第 3 款的反演弦差律 $\eta(I(x)-I(y)) = \frac{\eta(x-y)}{\eta(x)\eta(y)}$ 与特殊共形重聚焦 $K_b(x) = I(I(x)+b)$，则直接赋予固定 $64$ 胞硬件**两套互补的动态分辨率引擎**（`MODEL` + `手工推导`）：
+[@thm-ch30-f64-cayley-conformal-inversion-anchors] 第 5 款的 `inverse_discontinuous` 只涉及从有理圆壳的校准读数 `measured` 恢复 `horizontal` 的精确解码器。第 2 款则保证旋量乘积的两个归一化分母至少有一个不小于 $1/2$。两者都没有给出从折叠读数连续恢复原输入的方法。穿腰标志的作用可直接从（30.13.2）读出。下面分别考察输入重定心与旋子迭代（`MODEL` 与 `手工推导`）。
 
-1. **中央凹注意力重聚焦变焦（Foveal attention recentering zoom）**：当观察者将注意力焦点移至目标坐标 $\mathbf{u}_{\mathrm{focus}} \in \mathbb{Q}^3$，输入空间施行零硬件重分配的仿射重定心 $\mathbf{u} \mapsto \mathbf{u}' := \mathbf{u} - \mathbf{u}_{\mathrm{focus}}$（在球面上对应特殊共形重聚焦 $K_b$ 或[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)的 `64 → 64` 克莱因逆喉道标架 $\mathbf{U}_{\mathrm{throat}}^{-1}$），把分子平移不变量与分母动态压缩精准解耦：
+1. **中央凹注意力重聚焦变焦**。保留原输入或重新观测，选定焦点 $\mathbf u_{\mathrm{focus}}\in\mathbb Q^3$，先平移 $\mathbf u'=\mathbf u-\mathbf u_{\mathrm{focus}}$，再计算 $\Phi(\mathbf u')$ 与量化槽。只保留旧槽时，重合的两点无法靠同一个槽变换分开。第 3 款的四维特殊共形变换 $K_b$ 和 [§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md) 的逆喉道标架 $\mathbf U_{\mathrm{throat}}^{-1}$ 在此仅作对照。输入平移保持差向量，改变（30.13.4）的分母。
 
 $$
 d_{\mathbb{F},\,\mathbf{u}_{\mathrm{focus}}}^2(\mathbf{u}, \mathbf{v}) \;:=\; d_{\mathbb{F}}^2(\mathbf{u} - \mathbf{u}_{\mathrm{focus}},\, \mathbf{v} - \mathbf{u}_{\mathrm{focus}}) \;=\; \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{\bigl(1 + \lVert\mathbf{u} - \mathbf{u}_{\mathrm{focus}}\rVert^2\bigr)\bigl(1 + \lVert\mathbf{v} - \mathbf{u}_{\mathrm{focus}}\rVert^2\bigr)}. \tag{30.13.5}
 $$
 
-考察远处间距为 $1$ 的双星 $\mathbf{a} = (1000, 0, 0)$ 与 $\mathbf{b} = (1001, 0, 0)$：未聚焦时（$\mathbf{u}_{\mathrm{focus}} = \mathbf{0}$），二者共陷终末喉道槽 `(7, 0, 0, 0)`，折叠弦距仅 $d_{\mathbb{F}}^2(\mathbf{a}, \mathbf{b}) = \frac{1}{1{,}000{,}001 \times 1{,}002{,}002} \approx 9.98 \times 10^{-13} \ll \frac{1}{8}$；一旦焦点锁定 $\mathbf{u}_{\mathrm{focus}} = \mathbf{a}$，主星 $\mathbf{a}' = \mathbf{0}$ 归位极槽 `(7, 0, 0, 0)`（`beyondWaist = false`），伴星 $\mathbf{b}' = (1, 0, 0)$ 瞬间弹上雅可比灵敏度最高的 `[1:1]` 自对偶赤道腰环（$\kappa^* = \frac{1}{2}$，八分槽 `(0, 7, 0, 0)`），弦距跃升至 $d_{\mathbb{F}}^2(\mathbf{0}, (1, 0, 0)) = \frac{1}{2} > \frac{1}{8}$，而旧原点 $\mathbf{0}$ 则退化为 $(-1000, 0, 0)$ 滑入对侧穿腰喉道槽 `(7, 0, 0, 0)`（`beyondWaist = true`）！这一机制横跨三条独立脉络彼此印证：生物视觉的**视网膜中央凹**（仅在约 $2^\circ$ 黄斑中心密集排布高敏视锥细胞、周边视野粗粒汇集并靠眼跳重定心）、J. L. Gustafson（2017）提出的射影实圆锥形精度数制 **`Posit`**（`文献结果`，将比特密度集中于 $\pm 1$ 赤道腰区并以单点无穷远 `NaR` 闭合射影圆，而 $\mathbb{F}_{64}$ 将其推广至三维正卦限加克莱因极性位与动态中央凹平移），以及天体全息与史瓦西咽喉反演 $I_M(r) = \frac{M^2}{4r}$（跨 $r = \frac{M}{2}$ 对调渐近远场与内部咽喉）。
+考察远处间距为 $1$ 的双星 $\mathbf{a} = (1000, 0, 0)$ 与 $\mathbf{b} = (1001, 0, 0)$：未聚焦时（$\mathbf{u}_{\mathrm{focus}} = \mathbf{0}$），二者共陷终末喉道槽 `(7, 0, 0, 0)`，由原输入计算得 $d_{\mathbb{F}}^2(\mathbf{a}, \mathbf{b}) = \frac{1}{1{,}000{,}001 \times 1{,}002{,}002} \approx 9.98 \times 10^{-13} \ll \frac{1}{8}$；一旦焦点锁定 $\mathbf{u}_{\mathrm{focus}} = \mathbf{a}$，主星 $\mathbf{a}' = \mathbf{0}$ 归位极槽 `(7, 0, 0, 0)`（`beyondWaist = false`），伴星 $\mathbf{b}' = (1, 0, 0)$ 瞬间弹上`[1:1]` 自对偶赤道腰环（$\kappa^* = \frac{1}{2}$，八分槽 `(0, 7, 0, 0)`），平方半弦长增至 $d_{\mathbb{F}}^2(\mathbf{0}, (1, 0, 0)) = \frac{1}{2} > \frac{1}{8}$，而旧原点 $\mathbf{0}$ 则退化为 $(-1000, 0, 0)$ 滑入对侧穿腰喉道槽 `(7, 0, 0, 0)`（`beyondWaist = true`）！可将这一机制与三种现象作类比：生物视觉的**视网膜中央凹**（仅在约 $2^\circ$ 黄斑中心密集排布高敏视锥细胞、周边视野粗粒汇集并靠眼跳重定心）、J. L. Gustafson（2017）提出的射影实圆锥形精度数制 **`Posit`**（`文献结果`，将比特密度集中于 $\pm 1$ 赤道腰区并以单点无穷远 `NaR` 闭合射影圆，而 $\mathbb{F}_{64}$ 将其推广至三维正卦限加克莱因极性位与动态中央凹平移），以及天体全息与史瓦西咽喉反演 $I_M(r) = \frac{M^2}{4r}$（跨 $r = \frac{M}{2}$ 对调渐近远场与内部咽喉）。
 
-2. **素旋子无消去缠绕游标（Prime-rotor winding vernier）**：若像平直三维环面 $\mathbb{T}^3 = \mathbb{R}^3 / \mathbb{Z}^3$ 那样强行取模折叠 $\mathbf{x} \bmod 1$，虽消除了无穷远溢出，却会付出灾难性的**周期混叠代价**——$\mathbf{x} + \mathbf{n} \equiv \mathbf{x}$（$\forall \mathbf{n} \in \mathbb{Z}^3$），令距离 $1000.25$ 与 $0.25$ 彻底混同。反之，在 $\mathbb{F}_{64}$ 中调用 [@thm-ch30-f64-omega-axiom-free-anchors] 第 2、3 款锁定的 $p = 5$ 赫维茨生成元（模方 $5$、$\kappa = \frac{1}{5}$）及其诱发的毕达哥拉斯有理素旋子 $\mathbf{r}_5 = \frac{1}{5}[3 : 4 : 0 : 0]$：由于模 $5$ 秩一分裂矩阵仅在紧邻共轭逆步处乘积归零（`mod_five_product_zero`），任意 $k$ 步无紧邻互逆消去的宏观推进都会在固定有界原胞 $\mathcal{E}_{1/8}$ 内部刻下既约分母 $5^k$ 的非周期球面游标偏移，永不发生平直环面的整数周期重合混叠：
+2. **素旋子缠绕游标**。平直环面上，按整数平移取商使 $1000.25$ 与 $0.25$ 重合。对照 [@thm-ch30-f64-omega-axiom-free-anchors] 第 2、3 款的模 $5$ 计算，单独考察旋子 $\mathbf r_5=(3,4,0,0)/5$ 的正整数次幂。在前两个分量构成的复平面上，$(3+4i)^2=-7+24i\equiv3+4i\pmod 5$。归纳可知 $(3+4i)^k$ 的两个系数都不能被 $5$ 整除。因此即便分别取绝对值，既约分母 $5^k$ 仍能区分不同的 $k\ge1$。这一步需要精确有理数。量化后只有至多 $8^4$ 个四元槽，连同标志也无法区分全部步数。式（30.13.6）的箭头只显示绝对值。
 
 $$
 \mathbf{r}_5^1 = \frac{(3,4,0,0)}{5} \mapsto \Bigl(\frac{3}{5},\frac{4}{5},0,0\Bigr),\quad \mathbf{r}_5^2 = \frac{(-7,24,0,0)}{25} \mapsto \Bigl(\frac{7}{25},\frac{24}{25},0,0\Bigr),\quad \mathbf{r}_5^3 = \frac{(-117,44,0,0)}{125} \mapsto \Bigl(\frac{117}{125},\frac{44}{125},0,0\Bigr) \in \mathcal{E}_{1/8}. \tag{30.13.6}
@@ -145,9 +147,9 @@ $$
 | :--- | :--- | :--- | :--- |
 | **空间载体与无穷远拓扑** | 无界仿射切空间，指数溢出坠入 `±Inf`/`NaN` | 三维商立方环面，无无穷远极点 | 固定八分球配极性位 $\mathcal{E}_{1/8} \times \mathbb{Z}_2$，`[p:0] -> (-1,0)` |
 | **远场角向误差标度（$r \to \infty$）** | 杠杆平方发散 $\Delta_{\mathbb{L}}^2 = \delta^2 r^2 \to \infty$，$\operatorname{ULP} \propto r\epsilon_{\mathrm{mach}}$ | 局部网格均匀，但彻底抹除全局径向尺度 $r$ | 雅可比阻尼反转 $d_{\mathbb{F}}^2 \sim \frac{\delta^2}{1+\delta^2}r^{-2} \to 0$，喉道 $\frac{1}{8}$ 吸收 |
-| **宏观—微观全局区分能力** | 靠有限阶码硬撑，越界即下溢归零或上溢爆炸 | **灾难性周期混叠** $\mathbf{x} + \mathbf{n} \equiv \mathbf{x}$（$\mathbf{n}\in\mathbb{Z}^3$） | 宏微对偶 $\mathbf{u} \leftrightarrow \mathbf{u}/\lVert\mathbf{u}\rVert^2$ 借 `1` 比特极性旗与 $5^k$ 游标分离 |
-| **单卡解码连续性与奇点** | 单仿射卡在射影视界处断裂发散 | 每逢整数胞壁 $x_i \in \mathbb{Z}$ 发生锯齿跳变 | 双卡半界 $\ge \frac{1}{2}$ 配克莱因极性位规避 `inverse_discontinuous` |
-| **动态注意力重聚焦机制** | 需全局重分配高位字长或重设浮点偏置 | 平移仅改相位，局部网格分辨率恒定不变 | 零重分配 `64 -> 64` 中央凹平移将目标弹上 $\kappa^* = \frac{1}{2}$ 腰环 |
+| **宏观—微观全局区分能力** | 靠有限阶码硬撑，越界即下溢归零或上溢爆炸 | **灾难性周期混叠** $\mathbf{x} + \mathbf{n} \equiv \mathbf{x}$（$\mathbf{n}\in\mathbb{Z}^3$） | 当 $r>0$ 且 $r\ne1$ 时，标志区分 $\mathbf u$ 与 $\mathbf u/r^2$ |
+| **单卡解码连续性与奇点** | 单仿射卡在射影视界处断裂发散 | 每逢整数胞壁 $x_i \in \mathbb{Z}$ 发生锯齿跳变 | 旋量乘积至少有一个归一化分母 $\ge1/2$。折叠后仍丢失方向符号 |
+| **动态注意力重聚焦机制** | 需全局重分配高位字长或重设浮点偏置 | 平移仅改相位，局部网格分辨率恒定不变 | 平移把焦点移至原点，距焦点为 $1$ 的点落在腰面 |
 
 ---
 
@@ -160,23 +162,23 @@ $$
 
 1. **无界有理切输入域 $\mathbb{Q}^3$**：承载相对于当前观察者焦点原点的任意三维有理相对位移 $\mathbf{u} = (u_x, u_y, u_z) \in \mathbb{Q}^3$ 及其切模长失真泛函 $\mathcal{E}(\mathbf{u}) := \lVert\mathbf{u}\rVert^2 \in \mathbb{Q}_{\ge 0}$；
 
-2. **无根号凯莱球极折叠算子 $\Phi$**：按 $\Phi(\mathbf{u}) = \bigl(\frac{1-\mathcal{E}(\mathbf{u})}{1+\mathcal{E}(\mathbf{u})}, \frac{2\mathbf{u}}{1+\mathcal{E}(\mathbf{u})}\bigr) \in S^3(\mathbb{Q})$ 将 $\mathbb{Q}^3$ 精确保模长（$\lVert\Phi(\mathbf{u})\rVert^2 \equiv 1$）映入三维有理球面，并以射影对径槽 $[p:0] \mapsto (-1, 0, 0, 0)$ 无除零封闭无穷远喉道；
+2. **无根号凯莱球极映射 $\Phi$**。式（30.13.2）将 $\mathbb Q^3$ 双射到 $S^3(\mathbb Q)\setminus\{(-1,0,0,0)\}$。像点的模长恒为 $1$。将 $w\ne -1$ 的球面点代入逆式 $\mathbf u=(x,y,z)/(1+w)$，由 $x^2+y^2+z^2=1-w^2$ 即可验算。沿一条坐标轴延拓到无穷远时，齐次圆参数 $[p:0]$（$p\ne0$）补上遗漏的极点。
 
-3. **克莱因八卦限对径折叠与穿腰极性对 $\mathcal{E}_{1/8} \times \mathbb{Z}_2$**：模去射影对径全同 $\mathbf{q} \equiv -\mathbf{q}$ 后，以 $\mathcal{F}_{\mathrm{oct}}(\mathbf{u}) = \bigl((\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert),\, \mathbf{1}_{[w < 0]}\bigr)$ 将八个符号卦限与跨赤道腰环（$r = 1 \iff \kappa^* = \frac{1}{2}$）的宏微对偶态折入单枚正卦限原胞 $\mathcal{E}_{1/8}$；
+3. **卦限读数与穿腰标志 $\mathcal E_{1/8}\times\mathbb Z_2$**。用 $\Phi(\mathbf u)$ 的首分量读取 $\mathbf 1_{[w<0]}$，再按（30.13.3）将标志与四个绝对值配对。射影点确定四个绝对值。对整个球面，只有赤道 $w=0$ 上的两个代表元给出相同标志 $0$。若已知输入有限，极点类 $[1:0:0:0]$ 也确定标志为 $0$，因为只有 $\Phi(\mathbf 0)=(1,0,0,0)$ 可取。
 
-4. **雅可比阻尼折叠弦度规 $d_{\mathbb{F}}^2$**：赋予任意两点有界有理弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q} \cap [0, 1]$；
+4. **平方半弦长 $d_{\mathbb F}^2$**。对两个带符号代表元计算 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q} \cap [0, 1]$。
 
-5. **固定 $\frac{1}{8}$ 八分格量化器 $\mathrm{quantizeOctant}_8$ 与动态变焦接口**：将每个正卦限分量按孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 量化至整数八分槽 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr) \in \{0,\dots,7\}^4$，配合中央凹重定心 $\mathbf{u} \mapsto \mathbf{u} - \mathbf{u}_{\mathrm{focus}}$ 与 $p = 5$ 素旋子缠绕游标 $\mathbf{r}_5 = \frac{1}{5}[3:4:0:0]$ 实现固定 $64$ 胞硬件上的无界多尺度表征。 这里的归中是输入图卡上的平移。比较 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 在单位四元数上使用的左乘 $\overline a p$。
+5. **固定 $\frac{1}{8}$ 八分格量化器 $\mathrm{quantizeOctant}_8$ 与动态变焦接口**：将每个正卦限分量按孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 量化至整数八分槽 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr) \in \{0,\dots,7\}^4$，配合中央凹重定心 $\mathbf{u} \mapsto \mathbf{u} - \mathbf{u}_{\mathrm{focus}}$ 与 $p = 5$ 素旋子缠绕游标 $\mathbf{r}_5 = \frac{1}{5}[3:4:0:0]$。重定心使用原输入，游标保留精确分母。比较 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 在单位四元数上使用的左乘 $\overline a p$。
 :::
 
 我们将 $\mathbb{F}_{64}$ 五元部件的代数映射、内核锚点与物理分辨率职责汇总于下表：
 
-| $\mathbb{F}_{64}$ 五元部件 | 精确有理映射与不变量 | 支撑内核定理锚点 | 固定分辨率物理职责（`MODEL`） |
+| $\mathbb{F}_{64}$ 五元部件 | 精确有理映射与不变量 | 相关定理（适用范围见上文） | 固定分辨率物理职责（`MODEL`） |
 | :--- | :--- | :--- | :--- |
 | **切输入域 $\mathbb{Q}^3$** | $\mathbf{u} \in \mathbb{Q}^3$，失真泛函 $\mathcal{E}(\mathbf{u}) = \lVert\mathbf{u}\rVert^2$ | [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) | 提供相对当前注意焦点的无界有理切偏移输入 |
 | **凯莱球极折叠 $\Phi$** | $\bigl(\frac{1-\mathcal{E}}{1+\mathcal{E}}, \frac{2\mathbf{u}}{1+\mathcal{E}}\bigr)$，$\lVert\Phi(\mathbf{u})\rVert^2 \equiv 1$ | [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) | 化发散模方 $r^2$ 为分母 $1+r^2$，无除零闭合喉道 |
-| **克莱因极性原胞 $\mathcal{E}_{1/8}\times\mathbb{Z}_2$** | $(\lvert w\rvert,\lvert x\rvert,\lvert y\rvert,\lvert z\rvert)$ 配 `beyondWaist` 位 | [`dual_chart_denom_ge_half`](lean:D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half)、[`inverse_discontinuous`](lean:D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous) | 八卦限折一，分离 $\mathbf{u} \leftrightarrow \mathbf{u}/\lVert\mathbf{u}\rVert^2$ 并规避单卡撕裂 |
-| **雅可比阻尼度规 $d_{\mathbb{F}}^2$** | $\frac{\lVert\mathbf{u}-\mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q}\cap [0,1]$ | [`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) | 以 $O(r^{-2})$ 阻尼反转远场角向杠杆发散 |
+| **克莱因极性原胞 $\mathcal{E}_{1/8}\times\mathbb{Z}_2$** | $(\lvert w\rvert,\lvert x\rvert,\lvert y\rvert,\lvert z\rvert)$ 配 `beyondWaist` 位 | [`dual_chart_denom_ge_half`](lean:D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half)、[`inverse_discontinuous`](lean:D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous) | 标志区分腰内与腰外，三个空间分量的符号仍未知 |
+| **平方半弦长 $d_{\mathbb{F}}^2$** | $\frac{\lVert\mathbf{u}-\mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q}\cap [0,1]$ | [`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) | 以 $O(r^{-2})$ 阻尼反转远场角向杠杆发散 |
 | **八分格量化与变焦游标** | $\min(7,\lfloor 8a_i\rfloor)$，$\mathbf{u}-\mathbf{u}_{\mathrm{focus}}$，$\mathbf{r}_5 = \frac{1}{5}[3:4:0:0]$ | [`sct_explicit_formula`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula)、[`mod_five_product_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero) | 远场喉道 `(7,0,0,0)` 吸收、中央凹腰环放大与 $5^k$ 游标 |
 
 下面在纯有理算术下逐笔复核折叠分辨率空间 $\mathbb{F}_{64}$ 的全部五组定量基准（`手工推导` / `NUM`）：
@@ -207,7 +209,7 @@ $$
    \Delta_{\mathbb{L}}^2\bigl((16,0,0), (1000,0,0)\bigr) = 984^2 = \mathbf{968{,}256} \quad\text{对比}\quad d_{\mathbb{F}}^2\bigl((16,0,0), (1000,0,0)\bigr) = \frac{968{,}256}{257 \times 1{,}000{,}001} = \mathbf{\frac{968{,}256}{257{,}000{,}257}} < \frac{1}{8}.
    $$
 
-5. **遥远双星中央凹重聚焦（`star1 = (1000, 0, 0)`，`star2 = (1001, 0, 0)`）**：聚焦前两星皆陷于喉道槽 **`(7, 0, 0, 0)`**；将焦点移至 $\mathbf{u}_{\mathrm{focus}} = (1000, 0, 0)$ 后，相对坐标化为 $\mathbf{0}$（槽 `(7, 0, 0, 0)`）与 $(1, 0, 0)$（赤道腰槽 `(0, 7, 0, 0)`），分辨率瞬时放大逾五千亿倍：
+5. **遥远双星中央凹重聚焦（`star1 = (1000, 0, 0)`，`star2 = (1001, 0, 0)`）**：聚焦前两星皆陷于喉道槽 **`(7, 0, 0, 0)`**；将焦点移至 $\mathbf{u}_{\mathrm{focus}} = (1000, 0, 0)$ 后，相对坐标化为 $\mathbf{0}$（槽 `(7, 0, 0, 0)`）与 $(1, 0, 0)$（赤道腰槽 `(0, 7, 0, 0)`），平方半弦长增大逾五千亿倍：
 
    $$
    d_{\mathbb{F}}^2\bigl((1000,0,0), (1001,0,0)\bigr) = \frac{1}{1{,}000{,}001 \times 1{,}002{,}002} = \mathbf{\frac{1}{1{,}002{,}003{,}002{,}002}} \ll \frac{1}{8} \quad\xrightarrow{\;\mathbf{u}_{\mathrm{focus}} = (1000,0,0)\;}\quad d_{\mathbb{F}}^2\bigl(\mathbf{0}, (1,0,0)\bigr) = \mathbf{\frac{1}{2}} > \frac{1}{8}.
@@ -219,7 +221,7 @@ $$
 | **远场角向杠杆** | $(r,0,0)$ 对比 $(r,\frac{r}{2},0)$，$r=1,4,16$ | $\frac{1}{4} \to 4 \to 64$ | $\mathbf{\frac{1}{18} \to \frac{4}{357} \to \frac{64}{82{,}497}}$ | 全程 $< \frac{1}{8}$，随 $r$ 单调反比坍缩 |
 | **宏微倒数同址** | $(8,0,0)$ 对比 $(\frac{1}{8},0,0)$ | $\frac{3969}{64}$ | $\frac{3969}{4225}$ | 同落 $(\frac{63}{65},\frac{16}{65},0,0)$，`beyondWaist`: `true`/`false` |
 | **远场喉道吸收** | $(16,0,0)$ 对比 $(1000,0,0)$ | $968{,}256$ | $\mathbf{\frac{968{,}256}{257{,}000{,}257}} < \frac{1}{8}$ | 双双吸收入终末喉道槽 **`(7, 0, 0, 0)`** |
-| **双星中央凹变焦** | $(1000,0,0), (1001,0,0)$ 聚焦前后 | $1 \to 1$ | $\mathbf{\frac{1}{1{,}002{,}003{,}002{,}002} \to \frac{1}{2}}$ | 聚焦前共槽 `(7,0,0,0)` $\to$ 聚焦后弹上 `[1:1]` 腰槽 |
+| **双星中央凹变焦** | $(1000,0,0), (1001,0,0)$ 聚焦前后 | $1 \to 1$ | $\mathbf{\frac{1}{1{,}002{,}003{,}002{,}002} \to \frac{1}{2}}$ | 聚焦后主星到原点，伴星到腰面 |
 :::
 
 ::: {.remark #rem-ch30-f64-epistemic-boundary title="凯莱—克莱因折叠分辨率空间 F_64 的经典文献脉络与四层认识论审计（文献结果 / OPEN）"}

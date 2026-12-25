@@ -1,0 +1,63 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .hud-tr .chip { text-transform: none; }
+.preset .code, .preset .cn, .lean, .sheet { overflow-wrap: anywhere; }
+dl.ro .v dd { color: var(--violet); }
+dl.ro dd { white-space: pre-line; }
+.lens-toggle .chip[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: var(--glow-amber);
+}
+
+#stage { container-type: inline-size; }
+@media (min-width: 1081px) {
+  :root:not([data-embed], [data-shot], [data-thumb-mode]) #stage {
+    min-height: max(380px, var(--hud-min-height, 0px), var(--plot-min-height, 0px));
+  }
+}
+.hud-tl .big { color: var(--sigma); letter-spacing: 0.04em; }
+.hud-tr .chip { letter-spacing: 0; }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+.hud-tr select.chip { max-width: 100%; background: var(--panel-solid); }
+.stage:has(select:not([hidden])) .hud-tl { max-width: calc(100% - 175px); }
+.hud-bl { flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.35; }
+#stageFact { color: var(--cyan); font: 600 12px/1.35 var(--font-data); }
+#ledger { margin-block: 12px; }
+summary { cursor: pointer; color: var(--cyan); }
+#stageFact mark { background: var(--amber); color: var(--on-accent); padding: 0 3px; }
+
+#scrubHandle {
+  position: absolute;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: var(--glow-amber);
+  touch-action: none;
+  cursor: ew-resize;
+}
+.stage.still .handle, [data-thumb-mode] .handle, [data-shot] .handle { display: none; }
+
+[data-shot] .lab .strip { display: none; }
+#phases { display: flex; flex-wrap: wrap; gap: 3px 12px; }
+#phases .current { color: var(--amber); }
+
+.basis { display: grid; gap: 6px; }
+.lean a { min-width: 0; }
+.lean[data-axiom-free] { border-left-color: var(--tr-axiom-free); }
+.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
+#evidence [data-axiom-free] .ok { white-space: normal; flex: 0 0 10ch; }
+.source-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+@container (max-width: 560px) {
+  .hud-tl { left: 14px; max-width: calc(100% - 28px); line-height: 1.3; }
+  .hud-tr { right: 14px; gap: 3px; }
+  .hud-tr .chip { padding: 3px 5px; }
+  .hud-tl .sub, .hud-bl { font-size: 10.5px; }
+  .hud-bl { left: 14px; right: 14px; gap: 2px 9px; }
+}

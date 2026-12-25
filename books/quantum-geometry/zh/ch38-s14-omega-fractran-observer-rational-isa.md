@@ -32,7 +32,7 @@ $$
 
 更精妙的是，内核冻结的**带符号素数账本与正有理数乘法群同构定理** [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与**素数账本正负分解及非负可实现判据** [`prime_ledger_direction_and_groupification`](lean:D5/S3/Factorization/Embeddings/PrimeLedgerGroupification.prime_ledger_direction_and_groupification)（配物理整除商余机正确性定理 [`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)）证明：每一枚正有理数指令 $f_i = \frac{a_i}{b_i} \in \mathbb{Q}_{>0}$ 唯一对应一条有限支集带符号素数更新向量 $\Delta\mathbf{r}_i = \mathbf{r}(a_i) - \mathbf{r}(b_i) \in \mathbb{Z}^{(\mathbb{P})}$，且更新后状态落回自然数素数账本 $\mathbb{N}^{(\mathbb{P})}$ **当且仅当**对一切素数 $p$ 均有 $v_p(N) + \Delta\mathbf{r}_i(p) \ge 0$。在 [§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 的 $\{0, 1/2, 1\}$ 纯有理因果模型下，单条分数指令 $\frac{a_i}{b_i}$ 天然封装了完整的三阶因果闭环：
 
-1. **分母 $b_i$（$0$ 阶过去前提锚）**：整除守卫 $b_i \mid N \iff \forall p,\, v_p(N) \ge v_p(b_i)$ 检验观察者既有结构核中是否已真实具备分母要求的全部过去绕数；
+1. **分母 $b_i$（$0$ 阶过去前提锚）**：先把分数约为最简形式，取 $b_i>0$。此时 $Na_i/b_i$ 为整数的充要条件是 $b_i \mid N$。由素因数分解，$b_i \mid N \iff \forall p,\, v_p(N) \ge v_p(b_i)$。这个守卫检验观察者既有结构核中是否已真实具备分母要求的全部过去绕数；
 2. **有理比 $\frac{a_i}{b_i}$ 与排位次序（$1/2$ 阶现在关系桥与注意力焦点）**：分子与分母之比给出跨素数通道的一阶转换联络，而分数表从左至右的全序优先级 $(f_1 \succ f_2 \succ \dots \succ f_k)$ 字面上就是**观察者的注意力焦点排序**——排在最前的匹配规则优先截获当拍比较主频；
 3. **纯整数闭合 $N' \in \mathbb{Z}_+$（$1 \mapsto 0'$ 未来结晶即新输入与防幻觉守卫）**：凡令 $N \cdot \frac{a_i}{b_i} \notin \mathbb{Z}$ 的规则意味着素数闭合环出现未缝合的**分数撕裂口**（非零余数），自动机一律静默跳过，从硬件底层杜绝了未证妄断与近似幻觉；一旦某条规则零余数整除闭合，产出的新整数 $N'$ 无需任何外部写回端口，当场咽回自身成为下一拍的 $0$ 阶输入 $N$，直至全表无规则可触发时自然达成幂等停机（呼应内核验证的记录捏合幂等律 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）。
 
@@ -40,7 +40,7 @@ $$
 **正交素数绕数寄存器与 $0 \cdot 1/2 \cdot 1$ 有理分数门实验卡（`prime-orthogonal-register-adder`）。** 三维舞台将正整数 $N = 2^3 \cdot 3^2 = 72$ 展开为青色正交素数绕数晶柱，琥珀色注意力扫描光束锁定单分数加法器 $\mathcal{P}_{\mathrm{add}} = (\frac{3}{2})$，经 $72 \to 108 \to 162 \to 243 = 3^5$ 三拍零余数整除闭合后因 $2 \nmid 243$（品红分数裂口 $\frac{729}{2} \notin \mathbb{Z}$）原地幂等停机。
 :::
 
-考察康威仅用 **6 枚正有理数**写成的经典乘法器程序：
+考察用康威的 FRACTRAN 语言、仅以 **6 枚正有理数**写成的一个经典乘法器程序（分数表的出处见 [§38.39.2](ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.md#sec-ch38-39-2)）：
 
 $$
 \mathcal{P}_{\mathrm{mul}} \;=\; \left(\frac{455}{33},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right) \;=\; \left(\frac{5\cdot 7\cdot 13}{3\cdot 11},\; \frac{11}{13},\; \frac{1}{11},\; \frac{3}{7},\; \frac{11}{2},\; \frac{1}{3}\right).
@@ -62,7 +62,7 @@ $$
 
 从最简单的单一种子 $N_0 = 2^1 = 2$ 出发、零外部输入地反复自乘，$\mathcal{P}_{\mathrm{prime}}$ 依次在第 **19 拍**结晶出 $2^2 = 4$、第 **69 拍**结晶出 $2^3 = 8$、第 **281 拍**结晶出 $2^5 = 32$、第 **710 拍**结晶出 $2^7 = 128$、第 **2,375 拍**结晶出 $2^{11} = 2048$……所有跳出的纯二次幂指数恰好毫无遗漏地枚举出全体素数谱 $\mathbb{P} = \{2, 3, 5, 7, 11, \dots\}$！
 
-同时，因为“状态 $N$”与“程序指令 $\frac{a_i}{b_i}$”同属有理数域（同像代码即数据，锚定于内核验证的克林递归自指不动点定理 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point)），当观察者在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 的定理有向无环图 $\mathcal{K}_0$ 中证出一条跨越 $m$ 步确定性分支的**宏引理**时，只要这 $m$ 步前缀乘积沿途的累计最小无裂口前件为 $B_{\mathrm{guard}} = \operatorname{lcm}_{1 \le r \le m}\,\operatorname{den}\!\bigl(\prod_{s=1}^r \frac{a_{i_s}}{b_{i_s}}\bigr)$ 且各中间态 $N_{r-1}$ 不触发更高优先级规则（$\forall r,\,\forall j < i_r,\, b_j \nmid N_{r-1}$），观察者便可将连乘积约分编译为一条带前置守卫的**宏引理捷径规则**（手算可见：若单靠裸乘积约分 $\prod_{r=1}^m \frac{a_{i_r}}{b_{i_r}} = \frac{A_{\mathrm{net}}}{B_{\mathrm{net}}}$，中间被**先除后乘**抵消的催化素数——如 $\frac{17}{91}\cdot\frac{78}{85} = \frac{6}{35}$ 中的素数 $13$——仍须保留在触发守卫 $B_{\mathrm{guard}} = 455 = 35\cdot 13$ 中以防中途分数撕裂；在观察者计算模型中，引理编译由此将原本需要数十乃至数百拍迂回搜索的多步证明链坍缩为一步测地直达！）。
+同时，因为“状态 $N$”与“程序指令 $\frac{a_i}{b_i}$”同属有理数域（同像代码即数据，锚定于内核验证的克林递归自指不动点定理 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point)），当观察者在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 的结构核 $\mathcal{K}_0$ 中证出一条跨越 $m$ 步确定性分支的**宏引理**时，只要这 $m$ 步前缀乘积沿途的累计最小无裂口前件为 $B_{\mathrm{guard}} = \operatorname{lcm}_{1 \le r \le m}\,\operatorname{den}\!\bigl(\prod_{s=1}^r \frac{a_{i_s}}{b_{i_s}}\bigr)$ 且各中间态 $N_{r-1}$ 不触发更高优先级规则（$\forall r,\,\forall j < i_r,\, b_j \nmid N_{r-1}$），观察者便可将连乘积约分编译为一条带前置守卫的**宏引理捷径**（手算可见：若单靠裸乘积约分 $\prod_{r=1}^m \frac{a_{i_r}}{b_{i_r}} = \frac{A_{\mathrm{net}}}{B_{\mathrm{net}}}$，中间被**先除后乘**抵消的催化素数——如 $\frac{17}{91}\cdot\frac{78}{85} = \frac{6}{35}$ 中的素数 $13$——仍须保留在触发守卫 $B_{\mathrm{guard}} = 455 = 35\cdot 13$ 中以防中途分数撕裂；在观察者计算模型中，引理编译由此将原本需要数十乃至数百拍迂回搜索的多步证明链坍缩为一步测地直达！）。这条捷径是关于原程序的一条**引理**，不是分数表里的一枚新分数（`手工推导`）：写进表中，$\frac{6}{35}$ 自带的守卫只剩分母 $35$，若插在表头，它在 $N=35$ 就触发并给出 $6$，而原程序从 $35$ 走到 $5$，再到 $275$，随后在 $275$ 与 $325$ 之间循环，永远到不了 $6$。原程序接连触发 $\frac{17}{91}$ 与 $\frac{78}{85}$，当且仅当 $455\mid N$ 且 $91^2\nmid N$；若 $455\mid N$ 且 $91^2\mid N$，首条分数会连发两次。在从 $N_0=2$ 出发的轨道上，前十三条分数都不增加标志素数 $11,13,17,19,23,29$ 的总个数（按重数计），六种标志素数又各自是前面某条分数的分母，末条 $\frac{55}{1}$ 便只在一颗都没有时才触发，所以每个状态至多含一颗标志素数，且只含一次，那里单凭 $455\mid N$ 便已足够。
 
 ::: {.viz src="omega-fractran-observer-isa-sandbox" preset="primegame-self-crystallization-and-lemma-shortcut" height="500"}
 **康威 14 分数 PRIMEGAME 内禀素数结晶与宏引理测地压缩实验卡（`primegame-self-crystallization-and-lemma-shortcut`）。** 从单一种子 $N_0 = 2$ 出发追踪第 19、69、281、710 拍依次涌现的纯二次幂素数阶梯 $2^2, 2^3, 2^5, 2^7$，并对照逐拍原始步进与带精确前件守卫的宏引理捷径一步跃迁。
@@ -81,7 +81,7 @@ $$
 1. **素数字词占据下降充要判据与历史不可重构定理（[`order_descent_criterion`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.order_descent_criterion)、[`no_prime_history_reconstruction`](lean:D5/S3/Factorization/Combinatorics/PrimeWordOccupationDescent.no_prime_history_reconstruction)）**：按素数字词依次执行的状态更新能穿过可交换素数多重集（即标量整数 $N = \prod p^{v_p}$ 的素因数重数表）分解，**当且仅当**所有素数更新算子两两可交换；且不存在任何映射能从可交换素数多重集无损还原出原始有序素数序列！
 2. **双字编码单射等价于非交换定理（[`injective_iff_noncommuting`](lean:D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting)）**：将布尔序列逐位替换为字母表上两个有限字 $a, b$ 的拼接映射保持无损单射（零历史混淆），**当且仅当**两生成字互不交换 $a b \neq b a$！
 
-换言之，标量有理数乘法满足交换律 $\frac{a}{b}\cdot\frac{c}{d} = \frac{c}{d}\cdot\frac{a}{b}$，单一正整数 $N$ 只能记住每根素数轴转了多少圈，却天生对**先转哪根轴、后转哪根轴的非对易因果词序**彻底失明！一旦我们将状态载体从一维正整数 $\mathbb{Z}_+$ 升维至三元数四元整晶格——利普希茨整四元数环 $\mathcal{L}(\mathbb{Z}) := \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}] \cong \mathbb{Z}^4$ 或包含半整顶点的极大赫维茨整环 $\mathcal{H}(\mathbb{Z}) := \mathcal{L}(\mathbb{Z}) \cup (\mathbb{Z}+\frac{1}{2})^4$（锚定于内核验证的单位四元数同构 [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) 与非交换性定理 [`quaternionModel_noncommutative`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_noncommutative)），并将指令表升级为有序的**有理三元旋子右分式表**
+换言之，标量有理数乘法满足交换律 $\frac{a}{b}\cdot\frac{c}{d} = \frac{c}{d}\cdot\frac{a}{b}$，单一正整数 $N$ 只能记住每根素数轴转了多少圈，却天生对**先转哪根轴、后转哪根轴的非对易因果词序**彻底失明！一旦我们将状态载体从一维正整数 $\mathbb{Z}_+$ 升维至三元数四元整晶格——利普希茨整四元数环 $\mathcal{L}(\mathbb{Z}) := \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k}] \cong \mathbb{Z}^4$ 或包含半整顶点的极大赫维茨整环 $\mathcal{H}(\mathbb{Z}) := \mathcal{L}(\mathbb{Z}) \cup (\mathbb{Z}+\frac{1}{2})^4$（两者都不交换：$(1+\mathbf{i})(1+\mathbf{j}) = 1+\mathbf{i}+\mathbf{j}+\mathbf{k}$ 与反序的 $1+\mathbf{i}+\mathbf{j}-\mathbf{k}$ 连射线都不同，见 [`phalf_qhalf_noncommutative`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative)；实单位四元数模型的非交换性另见 [`quaternionModel_noncommutative`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_noncommutative)），并将指令表升级为有序的**有理三元旋子右分式表**
 
 $$
 \mathcal{Q} \;=\; \Bigl(\mathbf{A}_1\mathbf{B}_1^{-1},\; \mathbf{A}_2\mathbf{B}_2^{-1},\; \dots,\; \mathbf{A}_k\mathbf{B}_k^{-1}\Bigr) \in \bigl(\mathbb{H}(\mathbb{Q})^\times\bigr)^k, \qquad \mathbf{B}_i^{-1} = \frac{\overline{\mathbf{B}_i}}{\lVert\mathbf{B}_i\rVert^2},
@@ -91,18 +91,18 @@ $$
 
 ### 38.14.2.2 精确算例核验：单颗素数 $p = 5$ 的拉马努金素旋子原生自带非对易因果栈 {#sec-ch38-14-2-2}
 
-根据雅可比四平方和定理与鲁博茨基—菲利普斯—萨纳克（Lubotzky–Phillips–Sarnak, LPS 1988）构造（经典文献结果见 [@rem-ch38-conway-fractran-hurwitz-lps-literature]：由艾希勒 1954 年与德利涅 1974 年证明的权 $2$ 尖形式拉马努金—彼得松界无条件锁死最优谱间隙 $\lvert\lambda\rvert \le 2\sqrt{p}$），奇素数 $p \equiv 1 \pmod 4$ 在整四元数晶格 $\mathbb{Z}^4$ 中满足主同余条件 $a > 0,\; a \equiv 1 \pmod 2,\; 2 \mid b,c,d$ 的本原整解恰有 **$p + 1$ 枚互不对易的本原素旋子**！以 $p = 5$ 为例，手算可列出全部 $5 + 1 = 6$ 枚整素旋子：
+根据雅可比四平方和定理与鲁博茨基—菲利普斯—萨纳克（Lubotzky–Phillips–Sarnak, LPS 1988）构造（经典文献结果见 [@rem-ch38-conway-fractran-hurwitz-lps-literature]：由艾希勒 1954 年与德利涅 1974 年证明的权 $2$ 尖形式拉马努金—彼得松界无条件锁死最优谱间隙 $\lvert\lambda\rvert \le 2\sqrt{p}$），奇素数 $p \equiv 1 \pmod 4$ 在整四元数晶格 $\mathbb{Z}^4$ 中满足主同余条件 $a > 0,\; a \equiv 1 \pmod 2,\; 2 \mid b,c,d$ 且平方范数为 $p$ 的本原整解恰有 **$p + 1$ 枚**。以 $p = 5$ 为例，手算可列出全部 $5 + 1 = 6$ 枚整素旋子：
 
 $$
 \boldsymbol{\pi}_{5,\pm x} = (1, \pm 2, 0, 0), \qquad \boldsymbol{\pi}_{5,\pm y} = (1, 0, \pm 2, 0), \qquad \boldsymbol{\pi}_{5,\pm z} = (1, 0, 0, \pm 2),
 $$
 
-每枚素旋子的标量模方均为精确素数 $\lVert\boldsymbol{\pi}\rVert^2 = 1^2 + (\pm 2)^2 = \mathbf{5}$（射影射线保真重叠 $\kappa_{\mathrm{proj}}(\mathbf{1}, \boldsymbol{\pi}) := \frac{\langle \mathbf{1}, \boldsymbol{\pi}\rangle^2}{\lVert\boldsymbol{\pi}\rVert^2} = \frac{1}{5}$）。现在考察按**相反时间顺序**复合而成的两个观察者状态：
+同一条轴的正负两枚旋子对易。例如 $(1+2\mathbf{i})(1-2\mathbf{i})=(1-2\mathbf{i})(1+2\mathbf{i})=5$。垂直轴上的旋子可以不对易，见下方的有序乘积。每枚素旋子的标量模方均为精确素数 $\lVert\boldsymbol{\pi}\rVert^2 = 1^2 + (\pm 2)^2 = \mathbf{5}$（射影射线保真重叠 $\kappa_{\mathrm{proj}}(\mathbf{1}, \boldsymbol{\pi}) := \frac{\langle \mathbf{1}, \boldsymbol{\pi}\rangle^2}{\lVert\boldsymbol{\pi}\rVert^2} = \frac{1}{5}$）。现在考察按**相反时间顺序**复合而成的两个观察者状态：
 
 - **状态甲（先 $+x$ 后 $+y$）**：$\mathbf{\Psi}_{XY} = (1 + 2\mathbf{i})(1 + 2\mathbf{j}) = 1 + 2\mathbf{i} + 2\mathbf{j} + 4\mathbf{k} \equiv (1, 2, 2, +4) \in \mathbb{Z}^4$；
 - **状态乙（先 $+y$ 后 $+x$）**：$\mathbf{\Psi}_{YX} = (1 + 2\mathbf{j})(1 + 2\mathbf{i}) = 1 + 2\mathbf{i} + 2\mathbf{j} - 4\mathbf{k} \equiv (1, 2, 2, -4) \in \mathbb{Z}^4$。
 
-注意两者的标量模方完全相等：$\lVert\mathbf{\Psi}_{XY}\rVert^2 = \lVert\mathbf{\Psi}_{YX}\rVert^2 = 1 + 4 + 4 + 16 = \mathbf{25 = 5^2}$——在经典标量 FRACTRAN 眼中，它们坍缩成同一个数字 $25$，彻底无法分辨先后历史！但在 $\Omega\text{-FRACTRAN}$ 中，仅给出一张两指令有理旋子程序表
+注意两者的标量模方完全相等：$\lVert\mathbf{\Psi}_{XY}\rVert^2 = \lVert\mathbf{\Psi}_{YX}\rVert^2 = 1 + 4 + 4 + 16 = \mathbf{25 = 5^2}$——在经典标量 FRACTRAN 眼中，它们坍缩成同一个数字 $25$，彻底无法分辨先后历史！但退卷 $+y$ 的分数门 $(1-2\mathbf{j})/5$ 能把 $\mathbf{\Psi}_{XY}$ 一拍送到 $(1,2,0,0)$，作用于 $\mathbf{\Psi}_{YX}$ 却不落在 $\mathbb{Z}^4$ 中（模方相等与这一分离见 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)，`LEAN ✓`；下面其余各拍为手工推导）。在 $\Omega\text{-FRACTRAN}$ 中，仅给出一张两指令有理旋子程序表
 
 $$
 \mathcal{Q}_{p=5} \;=\; \left(\mathcal{Q}_1 = \boldsymbol{\pi}_{5,+y}^{-1} = \frac{1 - 2\mathbf{j}}{5},\quad \mathcal{Q}_2 = \boldsymbol{\pi}_{5,+x}^{-1} = \frac{1 - 2\mathbf{i}}{5}\right),
@@ -170,11 +170,11 @@ $$
 :::
 
 ::: proof
-第 1 组由算术基本定理在有限支集整数函数与正有理数乘法群之间的群同态互逆性及正负部拆分给出；第 2 组由既约分数素幂唯一分解、无穷位与有限位范数抵消、素数幂唯一性及欧几里得互素余一构造证得；第 3 组由鸽笼原理抽泵矛盾与欧几里得带余除法循环不变量给出；第 4 组由两元素字交换测试、自由幺半群精细长度归纳、秩五格拉姆四元数嵌入、通用部分递归对角自应用及正交幂等投影求和证得。完整证明由 Lean 内核检查。
+第 1 组由算术基本定理在有限支集整数函数与正有理数乘法群之间的群同态互逆性及正负部拆分给出；第 2 组由既约分数素幂唯一分解、无穷位与有限位范数抵消、素数幂唯一性及欧几里得互素余一构造证得；第 3 组由鸽笼原理抽泵矛盾与欧几里得带余除法循环不变量给出；第 4 组由两元素字交换测试、自由幺半群上对两字总长的强归纳、秩五格拉姆四元数嵌入、通用部分递归对角自应用及正交幂等投影求和证得。完整证明由 Lean 内核检查。
 :::
 
 ::: {.remark #rem-ch38-conway-fractran-hurwitz-lps-literature title="康威 FRACTRAN 图灵完备性、明斯基双计数器、赫维茨四元整数唯一分解与 LPS 拉马努金扩展图文献边界"}
-**文献结果，未在本书形式化。** 标量有理数语言 FRACTRAN、PRIMEGAME 14 分数素数生成器及其通过模拟双计数器机器确立的图灵完备性由 J. H. Conway（“FRACTRAN: A Simple Universal Programming Language for Arithmetic,” in *Open Problems in Communication and Computation*, ed. T. M. Cover & B. Gopinath, Springer, 1987, pp. 4–26；双计数器通用性见 M. L. Minsky, *Ann. of Math.* **74**, 437–455, 1961）给出。正整数 $n \ge 1$ 的四平方和表法数 $r_4(n) = 8\sum_{4\nmid d\mid n} d$ 源于 C. G. J. Jacobi（1829），极大四元整环 $\mathcal{H}(\mathbb{Z}) = \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k},\frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}]$ 在 $24$ 个单位元意义下的欧几里得带余除法与素元分解定理源于 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896；注意利普希茨子环 $\mathbb{Z}^4$ 本身非主理想整环，但奇素数 $p \equiv 1 \pmod 4$ 在主同余规范 $a > 0,\, a \equiv 1\pmod 2,\, 2\mid b,c,d$ 下唯一析出 $p + 1$ 枚整素旋子）。将该 $p + 1$ 枚素旋子模异素数 $q \neq p$ 约化入有限射影商群 $\mathrm{PSL}(2,\mathbb{F}_q)/\mathrm{PGL}(2,\mathbb{F}_q)$ 所生成的有限 $(p + 1)$-正则凯莱图 $X^{p,q}$ 具有最优非平凡特征值界 $\lvert\lambda\rvert \le 2\sqrt{p}$（LPS 拉马努金扩展图），由 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）借助权 $2$ 尖形式拉马努金—彼得松界（M. Eichler, 1954；一般权见 P. Deligne, *Publ. Math. IHÉS* **43**, 273–307, 1974）无条件证明，不依赖尚未解决的高阶自守广义黎曼猜想。
+**文献结果，未在本书形式化。** 标量有理数语言 FRACTRAN、PRIMEGAME 14 分数素数生成器及其通过模拟双计数器机器确立的图灵完备性由 J. H. Conway（“FRACTRAN: A Simple Universal Programming Language for Arithmetic,” in *Open Problems in Communication and Computation*, ed. T. M. Cover & B. Gopinath, Springer, 1987, pp. 4–26；双计数器通用性见 M. L. Minsky, *Ann. of Math.* **74**, 437–455, 1961）给出。正整数 $n \ge 1$ 的四平方和表法数 $r_4(n) = 8\sum_{4\nmid d\mid n} d$ 源于 C. G. J. Jacobi（1829），极大四元整环 $\mathcal{H}(\mathbb{Z}) = \mathbb{Z}[\mathbf{i},\mathbf{j},\mathbf{k},\frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}]$ 在 $24$ 个单位元意义下的欧几里得带余除法与素元分解定理源于 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896；注意利普希茨子环 $\mathbb{Z}^4$ 本身非主理想整环，但奇素数 $p \equiv 1 \pmod 4$ 在主同余规范 $a > 0,\, a \equiv 1\pmod 2,\, 2\mid b,c,d$ 下唯一析出 $p + 1$ 枚整素旋子）。将该 $p + 1$ 枚素旋子模另一枚满足 $q \equiv 1 \pmod 4$ 的素数 $q \neq p$ 约化入有限射影商群 $\mathrm{PSL}(2,\mathbb{F}_q)/\mathrm{PGL}(2,\mathbb{F}_q)$ 所生成的有限 $(p + 1)$-正则凯莱图 $X^{p,q}$ 具有最优非平凡特征值界 $\lvert\lambda\rvert \le 2\sqrt{p}$（LPS 拉马努金扩展图），由 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）借助权 $2$ 尖形式拉马努金—彼得松界（M. Eichler, 1954；一般权见 P. Deligne, *Publ. Math. IHÉS* **43**, 273–307, 1974）无条件证明，不依赖尚未解决的高阶自守广义黎曼猜想。
 :::
 
 ::: {.example #ex-ch38-fractran-multiplier-primegame-and-p5-audit title="定量核验：加法器 3 拍、康威乘法器 18 拍、PRIMEGAME 素数阶梯与 p = 5 非阿贝尔旋子 2 拍对账"}

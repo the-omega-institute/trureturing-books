@@ -120,7 +120,7 @@
 
 ### 三条四元数指令实现均衡 Cayley 时钟 {#balanced-cayley-quaternion-clock}
 
-给定正整数 \(M,N\) 和有理总角 \(\theta=a/b\)（\(b>0\)），三条有序指令同时生成均衡刻度并将 Cayley 因子乘入旋子。程序采用[四元数 Ω-FRACTRAN](../../omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md) 的首个可用闸门语义。在整四元数的高斯整数平面内，当 \(p\) 整除 \(XA\) 的两个坐标时，指令 \((A,p)\) 把 \(X\) 变为 \(XA/p\)。
+给定正整数 \(M,N\) 和有理总角 \(\theta=a/b\)（\(b>0\)），三条有序指令同时生成均衡刻度并将 Cayley 因子乘入旋子。程序采用[四元数 Ω-FRACTRAN](https://books.trureturing.org/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.html) 的首个可用闸门语义。在整四元数的高斯整数平面内，当 \(p\) 整除 \(XA\) 的两个坐标时，指令 \((A,p)\) 把 \(X\) 变为 \(XA/p\)。
 
 写 \(M=Nq+r\)，其中 \(0\le r<N\)。对刻度数 \(k\in\{q,q+1\}\)，把 \((2bM,ak)\) 约为互素整数对 \((x_k,y_k)\)，其中 \(x_k>0\)。若两者皆为奇数，令 \(h_k=2\)，其余情形令 \(h_k=1\)。定义
 \[

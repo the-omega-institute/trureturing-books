@@ -637,8 +637,8 @@ $$
 令 $P_X(\gamma)$ 为带内正零点纵坐标的归一化逐重预解式权重，与 $1/(X+\gamma^2)$ 成正比。下文对零点的每个求和均计重数。记 $\theta_\gamma(X)=\arcsin m_\gamma(X)$，其中 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$。若 $\lambda>0$，且整数序列 $B_T/D_T^2\to\lambda$，则 $B_T$ 副本实际态与各反射态的平方重叠之和，在对实际抽样和尺度取平均后具有如下极限。
 $$
  \begin{aligned}
- &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ {\rm in\ band}}P_X(\gamma)
- \sum_{\gamma'\ {\rm in\ band}}
+ &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ \text{in band}}P_X(\gamma)
+ \sum_{\gamma'\ \text{in band}}
  \cos^{2B_T}\!\left(\frac{\theta_\gamma(X)+\theta_{\gamma'}(X)}2\right)\,dX\\
  &\hspace{1.6em}\longrightarrow
  \frac{\sqrt{\pi/\lambda}}{C_J}

@@ -496,7 +496,7 @@ $\|g\|_\infty$ 的对应估计中，两个幂次为 $r^{-1/2}$ 和 $r^{3/2}$。�
 全局椭圆性给出各模态的 $B_m\ge c m^2$。对 $f_m=e^{-h^2B_m}\psi_m$ 取 $r=h$，用 $B_m$、$|m|B_m$ 及 $|m|^3$ 在热像上的谱估计。相位导数只添加 $|m||\kappa'||g|$。因此每个模态的法向或经度导数振幅一致有界于 $C h^{-3/2}\|\psi_m\|_2$。由 Parseval，
 
 $$
- \operatorname*{ess\,sup}_{u\ {\rm 在较小赤道带}}
+ \operatorname*{ess\,sup}_{u\ \text{在较小赤道带}}
        \|\nabla e^{-h^2B}\psi(u,\cdot)\|_{L^2_\varphi}
         \le C h^{-3/2}\|\psi\|_2 .
 $$

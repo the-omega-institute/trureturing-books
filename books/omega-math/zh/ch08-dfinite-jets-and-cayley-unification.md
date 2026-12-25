@@ -2,9 +2,9 @@
 
 [第七章](ch07-second-order-jet-calculus.md)证明了在二阶幂零射流商环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$ 中，任意有理函数的状态、联络与曲率都可以通过有限步有理四则运算精确读出，无需半步 $\epsilon\text{-}\delta$ 极限。然而，数学与物理中遍布指数、正弦、余弦与反正切等经典“超越函数”，传统教科书往往以此作为不得不引入实数连续统 $\mathbb{R}$、无穷级数与超越常数 $\pi, e$ 的终极理由。
 
-本章将这一成见彻底翻转。循着斯坦利（R. P. Stanley，1980）的 D-有限（differentiably finite）幂级数代数框架，我们把二阶射流推广至任意截断阶 $N \in \mathbb{N}$ 的有限有理多项式商环 $J_N(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^{N+1})$ 与统一有理系数流 `JetSeq`：本章在原点构造的指数、正弦、余弦与反正切射流，在任意截断阶 $N$ 下，都是由纯有理线性微分递推唯一锁定的有限多项式，其普适莱布尼茨律、指数加法律与求逆律、毕达哥拉斯恒等式以及反正切微分方程均已由零公理内核定理认证。更令人惊叹的是，我们在 `OmegaInit` 与 `OmegaMath` 零公理内核中进一步认证了**有理凯莱圆的单位模与耦合微分方程唯一性、普适形式复合链式法则以及对一切截断阶 $N$ 成立的凯莱—三角代数大一统**，并认证了一条全程不出现 $\pi$ 或反三角函数的**纯有理马青切线链**，再以交替双边包络按需把有理区间宽度收窄至 $1.57 \times 10^{-25}$ 以下。
+本章将这一成见彻底翻转。循着斯坦利（R. P. Stanley，1980）的 D-有限（differentiably finite）幂级数代数框架，我们把二阶射流推广至任意截断阶 $N \in \mathbb{N}$ 的有限有理多项式商环 $J_N(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^{N+1})$ 与统一有理系数流 `JetSeq`：本章在原点构造的指数、正弦、余弦与反正切射流，在任意截断阶 $N$ 下，都是由初值与纯有理线性微分递推唯一锁定的有限多项式，其普适莱布尼茨律、指数加法律与求逆律、毕达哥拉斯恒等式以及反正切微分方程均已由零公理内核定理认证。更令人惊叹的是，我们在 `OmegaInit` 与 `OmegaMath` 零公理内核中进一步认证了**有理凯莱圆的单位模与耦合微分方程唯一性、普适形式复合链式法则以及对一切截断阶 $N$ 成立的凯莱—三角代数大一统**，并认证了一条全程不出现 $\pi$ 或反三角函数的**纯有理马青切线链**，再以交替双边包络按需把有理区间宽度收窄至 $1.57 \times 10^{-25}$ 以下。
 
-## 8.1 任意阶 D-有限微分射流环与四大基本代数律 {#sec-ch08-dfinite-jet-ring}
+## 8.1 任意阶 D-有限微分射流环与基本代数律 {#sec-ch08-dfinite-jet-ring}
 
 要让射流留在有理域，微分方程和所选展开点的初值都得给出有理数据。设 $f$ 满足 $m$ 阶线性方程 $\sum_{j=0}^m p_j(x)f^{(j)}(x)=0$，其中 $p_j\in\mathbb{Q}[x]$。在有理普通点 $a$（即 $p_m(a)\ne0$），整条泰勒系数流有理，当且仅当 $f(a),f'(a),\ldots,f^{(m-1)}(a)$ 都有理。这可直接手推：将方程微分 $n$ 次，在 $a$ 处解出最高阶项 $p_m(a)f^{(m+n)}(a)$，其余项仅含较低阶导数、有理多项式导数与整数二项式系数。逐阶递推后除以 $k!$ 即得有理泰勒系数 $f^{(k)}(a)/k!$。这些系数可直接装进截断多项式商环。
 
@@ -17,7 +17,7 @@ $$
 J_N(\mathbb{Q}) \;:=\; \mathbb{Q}[\eta]/(\eta^{N+1}) \;=\; \left\{\,\sum_{k=0}^{N} c_k \eta^k \;\middle|\; c_k \in \mathbb{Q}\,\right\}, \qquad \eta^{N+1} \equiv 0.
 $$
 
-定义纯代数形式导数算子 $D : J_N(\mathbb{Q}) \to J_{N-1}(\mathbb{Q})$（记作 $f \mapsto f'$）为 $D\!\left(\sum_{k=0}^N c_k \eta^k\right) := \sum_{k=1}^N k c_k \eta^{k-1}$（$N = 0$ 时取零映射）。在零公理 `OmegaMath` 中，将所有截断阶统一表示为有理系数流 `JetSeq := ℕ → IntRatio`，系数流等价 `Equivalent` 指对一切 $k \in \mathbb{N}$ 成立 $f_k \equiv g_k$，而截断至 $N$ 阶等价 `EquivalentAt N` 指对一切 $k \le N$ 成立 $f_k \equiv g_k$（即在 $J_N(\mathbb{Q})$ 中同余）；乘法取柯西卷积 $(f \cdot g)_k = \sum_{i=0}^k f_i g_{k-i}$，形式导数取 $(Df)_k = (k+1) f_{k+1}$。四枚标准 D-有限射流生成元由其各阶有理系数唯一确定：
+定义纯代数形式导数算子 $D : J_N(\mathbb{Q}) \to J_{N-1}(\mathbb{Q})$（记作 $f \mapsto f'$）为 $D\!\left(\sum_{k=0}^N c_k \eta^k\right) := \sum_{k=1}^N k c_k \eta^{k-1}$（$N = 0$ 时取零映射）。在零公理 `OmegaMath` 中，将所有截断阶统一表示为有理系数流 `JetSeq := ℕ → IntRatio`，系数流等价 `Equivalent` 指对一切 $k \in \mathbb{N}$ 成立 $f_k \equiv g_k$，而截断至 $N$ 阶等价 `EquivalentAt N` 指对一切 $k \le N$ 成立 $f_k \equiv g_k$（对各系数皆有限的流，即在 $J_N(\mathbb{Q})$ 中同余）；乘法取柯西卷积 $(f \cdot g)_k = \sum_{i=0}^k f_i g_{k-i}$，形式导数取 $(Df)_k = (k+1) f_{k+1}$。四枚标准 D-有限射流生成元由其各阶有理系数唯一确定：
 
 $$
 \begin{aligned}
@@ -34,7 +34,7 @@ $$
 无需引入任何实收敛半径或解析延拓，上述有理系数流的全部核心微积分定律——涵盖任意截断阶 $N$ 的莱布尼茨律、指数加法律与求逆律、三角微分律、毕达哥拉斯恒等式以及反正切微分方程——均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
 
 ::: {.theorem #thm-ch08-dfinite-calculus-laws title="任意阶 D-有限有理射流的普适微积分基本定律" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.deriv_mul_equivAt D5/S3/Quantum/AURICOmega/OmegaJetCalculus.deriv_exp D5/S3/Quantum/AURICOmega/OmegaJetCalculus.deriv_cos D5/S3/Quantum/AURICOmega/OmegaJetCalculus.deriv_sin D5/S3/Quantum/AURICOmega/OmegaJetCalculus.exp_add D5/S3/Quantum/AURICOmega/OmegaJetCalculus.exp_inverse D5/S3/Quantum/AURICOmega/OmegaJetCalculus.cos_sq_add_sin_sq D5/S3/Quantum/AURICOmega/OmegaJetCalculus.atan_ode"}
-在零公理有理系数流载体 `Omega.JetSeq`（记 `oneAddEtaSq` 为 $1 + \eta^2$）上，以下六组恒等式全部以空公理闭包严格成立：
+在零公理有理系数流载体 `Omega.JetSeq`（记 `oneAddEtaSq` 为 $1 + \eta^2$）上，以下五组恒等式全部以空公理闭包严格成立：
 
 1. **任意截断阶莱布尼茨律**（[`deriv_mul_equivAt`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.deriv_mul_equivAt)）：对一切 $N \in \mathbb{N}$ 及一切 $f, g \in \mathrm{JetSeq}$，截至 $N$ 阶（含）系数逐项等价：
 
@@ -164,7 +164,7 @@ $$
 再证凯莱—三角大一统。令内层流为 $g := 2\,\mathrm{Atan}$，其各项有限且常数项 $g_0 \equiv 0$；由 [@thm-ch08-dfinite-calculus-laws] 的反正切微分方程乘以 $2$ 得 $(1 + \eta^2)\cdot Dg \equiv 2$。对任意系数有限的外层流 $f$ 应用前述链式法则并与 $1 + \eta^2$ 相乘，立得 $(1 + \eta^2)\cdot D(\mathrm{compose}\;f\;g) \equiv 2\cdot\mathrm{compose}\;(Df)\;g$。分别取 $f = \mathrm{Cos}$ 与 $f = \mathrm{Sin}$，代入 $D(\mathrm{Cos}) \equiv -\mathrm{Sin}$、$D(\mathrm{Sin}) \equiv \mathrm{Cos}$ 以及常数项 $(\mathrm{compose}\;\mathrm{Cos}\;g)_0 \equiv 1$、$(\mathrm{compose}\;\mathrm{Sin}\;g)_0 \equiv 0$，恰满足 [@thm-ch08-cayley-ode-uniqueness] 所需的全部初值与耦合微分方程假设；调用唯一性定理 `cayley_unique_at` 即对任意 $N \in \mathbb{N}$ 同时证毕两式。完整证明由 Lean 内核检查。
 :::
 
-这一零公理恒等式在 $J_N(\mathbb{Q})$ 中写作 $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ 与 $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$，彻底颠倒了传统认知：**不是有理凯莱映射在“近似”超越三角函数，而是无穷级数三角函数在绕了一大圈之后，不过是在低效地重新展开本就一步闭式的有理凯莱分数！** 下面的算例展示了求值后的坐标误差。
+这一零公理恒等式在 $J_N(\mathbb{Q})$ 中写作 $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ 与 $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$，彻底颠倒了传统认知：**不是有理凯莱映射在“近似”超越三角函数，而是无穷级数三角函数在与反正切级数复合、绕了一大圈之后，不过是在低效地重新展开本就一步闭式的有理凯莱分数！**（这是本章对上述复合恒等式的解读。）下面的算例展示了求值后的坐标误差。除另引定理处外，本节各例以及其间“公分母预算”一段的结论均为手工推导与整数穷举（`NUM`），不计入 Lean 验证。
 
 ::: {.example #ex-ch08-midpoint-tolerance-jumps title="四元数中点的共用分母何时下降，何时出现并列"}
 取 [@ex-ch07-midpoint-drift-audit] 的中点 $P=(11+6U)/25$，其中 $U=3i+2j+k$ 且 $U^2=-14$。选取两个不同的有理单位四元数 $z,w$，使 $zw=wz=P^2$，并使两者在 $1,i,j,k$ 基底中的每个坐标与 $P$ 相差至多 $\epsilon$。记 $L$ 为能同时消去两因子全部坐标分母的最小正整数。
@@ -193,15 +193,15 @@ $$
 
 相对于目标 $P^2=(41+840i)/841$，乘积的最小最大坐标误差是 $1/841$。唯一达到此值的无序因子对是 $z=(5+5i)/7$ 与 $w=(11+10i)/15$。乘积为 $1/21+i$，有号坐标误差为 $(-20/17661,1/841)$，模长平方偏差 $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ 为 $1/441$。
 
-可用整数验算端点。把因子写成 $(a+bi)/d$，其中 $1\le d\le28$、$\gcd(a,b,d)=1$，并令 $493d\le725a\le557d$、$468d\le725b\le532d$。用分母 $D=df$ 写两因子的乘积为 $(X+Yi)/D$。若虚部误差至多为 $1/841$，则 $0\le D-Y\le2D/841<2$，因为 $D\le784$。51 个因子组成的无序对中，有 29 对满足 $D-Y=0$，另有 15 对满足 $D-Y=1$ 且 $2D\ge841$。其中只有上述因子对还满足实部条件 $\lvert841X-41D\rvert\le D$。它的虚部误差恰为 $1/841$，故任何更小的容差都无法达到。[精确算术复算](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243255979)
+可用整数验算端点。把因子写成 $(a+bi)/d$，其中 $1\le d\le28$、$\gcd(a,b,d)=1$，并令 $493d\le725a\le557d$、$468d\le725b\le532d$。用分母 $D=df$ 写两因子的乘积为 $(X+Yi)/D$。若虚部误差至多为 $1/841$，则 $0\le D-Y\le2D/841<2$，因为 $D\le784$。51 个因子组成的无序对中，有 29 对满足 $D-Y=0$，另有 15 对满足 $D-Y=1$ 且 $2D\ge841$。其中只有上述因子对还满足实部条件 $\lvert841X-41D\rvert\le D$。它的虚部误差恰为 $1/841$，故任何更小的容差都无法达到。
 
 若两步共用同一个因子，则 $z^2$ 的最小最大坐标误差增至 $E=1851/142129$，仅由 $z=(19+18i)/26$ 达到。平方为 $(37+684i)/676$，有号坐标误差为 $(3401/568516,1851/142129)$，模长平方偏差为 $12249/456976$。
 
-平方的实部为 $(a+b)(a-b)/d^2$。若实部误差至多为 $E$，该实部为正且至多为 $8780/142129$。由 $a+b\ge961d/725$ 与 $d\le28$ 可知 $a-b=1$、$d\ge22$。在剩余分母内，只有 $(16+15i)/22$ 和 $(19+18i)/26$ 的平方满足虚部容差，其中只有后者也满足实部容差，其虚部误差恰为 $E$。[精确算术复算](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243405631)
+平方的实部为 $(a+b)(a-b)/d^2$。若实部误差至多为 $E$，该实部为正且至多为 $8780/142129$。由 $a+b\ge961d/725$ 与 $d\le28$ 可知 $a-b=1$、$d\ge22$。在剩余分母内，只有 $(16+15i)/22$ 和 $(19+18i)/26$ 的平方满足虚部容差，其中只有后者也满足实部容差，其虚部误差恰为 $E$。
 
 若允许两个因子不同，但要求一个正整数 $d\le28$ 能同时消去四个坐标的分母，则最小误差为 $5158/613089$。唯一达到此值的无序因子对是 $(19+19i)/27$ 与 $(20+18i)/27$，其四个坐标的最小公分母为 $27$。乘积为 $(38+722i)/729$，有号坐标误差为 $(2069/613089,-5158/613089)$。因此，共用分母的最小误差严格介于各自选分母与共用因子时的最小误差之间。
 
-取最小公分母 $d$，把两因子写成 $(a+bi)/d$ 与 $(c+ei)/d$，要求 $\gcd(a,b,c,e,d)=1$。分子 $a,c$ 和 $b,e$ 分别落在上面给出的实部和虚部区间内。令 $X=ac-be$、$Y=ae+bc$。将乘积误差的分母消去，误差至多为 $5158/613089$ 等价于 $729|841X-41d^2|$ 与 $729|841Y-840d^2|$ 均至多为 $5158d^2$。逐一验算 $133$ 个无序因子对，虚部不等式留下 $20$ 对，其中只有上面给出的因子对满足实部不等式，其虚部误差的绝对值恰好达到容差。[精确算术复算](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243647573)
+取最小公分母 $d$，把两因子写成 $(a+bi)/d$ 与 $(c+ei)/d$，要求 $\gcd(a,b,c,e,d)=1$。分子 $a,c$ 和 $b,e$ 分别落在上面给出的实部和虚部区间内。令 $X=ac-be$、$Y=ae+bc$。将乘积误差的分母消去，误差至多为 $5158/613089$ 等价于 $729|841X-41d^2|$ 与 $729|841Y-840d^2|$ 均至多为 $5158d^2$。逐一验算 $133$ 个无序因子对，虚部不等式留下 $20$ 对，其中只有上面给出的因子对满足实部不等式，其虚部误差的绝对值恰好达到容差。
 :::
 
 ::: {.example #ex-ch08-cayley-jet-denominator title="达到射流截断精度的最小公分母"}
@@ -256,7 +256,7 @@ $$
 
 此时 $q\ge3$，且 $B/h<((q+2)^2+1)/2$。若 $p/k\le1/q$ 且 $p\ge2$，则 $k\ge pq$，从而 $D\ge2(q^2+1)>((q+2)^2+1)/2$。若 $p=1$ 且 $k$ 为偶数，则 $k\ge q+1$，同样有 $D\ge(q+1)^2+1>((q+2)^2+1)/2$。若 $p=1$ 且 $k$ 为奇数，预算直接给出 $k\le q$。故 $1/q$ 是最小的可行参数，其误差即为 $E_B$。
 
-再把截断误差用作容差。令 $t=b/(h+a)$，则 $0<t<1$ 且 $C(t)=P$。截断有限和 $J_N(t)=1+2\sum_{j=1}^N(it)^j$ 满足 $J_N(t)-P=-2(it)^{N+1}(1+it)/(1+t^2)$，因此 $N\ge2$ 时最大坐标误差为 $\varepsilon_N=2t^{N+1}/(1+t^2)$。要让两个因子都落在这一容差内，只需取满足
+再把截断误差用作容差。令 $t=b/(h+a)$，则 $0<t<1$ 且 $C(t)=P$。截断有限和 $J_N(t)=1+2\sum_{j=1}^N(it)^j$ 满足 $J_N(t)-P=-2(it)^{N+1}(1+it)/(1+t^2)$，因此对一切 $N\ge0$，最大坐标误差为 $\varepsilon_N=2t^{N+1}/(1+t^2)$。要让两个因子都落在这一容差内，只需取满足
 
 $$
 h\varepsilon_N(q^2+1)\ge 2(m+Mq)
@@ -268,7 +268,7 @@ $$
 :::
 
 ::: {.example #ex-ch08-cayley-half-truncation title="有理点 $\eta = 1/2$ 映射到 $(3/5, 4/5)$ 的五档截断误差表"}
-取 $\eta = \frac{1}{2}$。未截断的零公理有理凯莱映射（[@thm-ch08-cayley-circle-unit]，取 $p = 1, q = 2$）仅需两次乘法即一步命中精确毕达哥拉斯有理点 $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$，误差恒为 $0/1$。若改将 $J_N(\mathbb{Q})$ 中次数至多 $N$ 的规范多项式代表元 $U_N(\eta)$、$V_N(\eta)$ 在非零点 $\eta = \frac{1}{2}$ 处求值（注意非零点求值不下沉至商环），则截断余项在 $N = 2, 4, 6, 8, 12$ 处呈现精确的等比交错分数（手工推导）：
+取 $\eta = \frac{1}{2}$。未截断的零公理有理凯莱映射（[@thm-ch08-cayley-circle-unit]，取 $p = 1, q = 2$）一步命中精确毕达哥拉斯有理点 $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$，误差恒为 $0/1$。若改将 $J_N(\mathbb{Q})$ 中次数至多 $N$ 的规范多项式代表元 $U_N(\eta)$、$V_N(\eta)$ 在非零点 $\eta = \frac{1}{2}$ 处求值（注意非零点求值不下沉至商环），则截断余项在 $N = 2, 4, 6, 8, 12$ 处呈现精确的等比交错分数（手工推导）：
 
 | 截断阶 $N$ | 规范多项式值 $U_N(\frac{1}{2})$ | 精确余弦误差 $U_N(\frac{1}{2}) - \frac{3}{5}$ | 规范多项式值 $V_N(\frac{1}{2})$ | 精确正弦误差 $V_N(\frac{1}{2}) - \frac{4}{5}$ |
 | :---: | :---: | :---: | :---: | :---: |
@@ -342,7 +342,7 @@ $$
 
 严格单调性给出最小误差及其唯一的无序因子对。
 
-这套“纯有理形式幂级数系数 $\to$ 经典实分析阴影”的双向结构，也同样照亮了经典自指超越方程 $\cos\theta = \theta$（道蒂不动点 $\theta^* \approx 0.739085$）与有理中点之间的精确桥梁。在所钉内核中，经典实分析层面的冻结定理揭示：哪怕是超越数 $\theta^*$，其全部展开系数依然诞生于纯有理形式幂级数环 $\mathbb{Q}[[X]]$ 的形式复合逆：
+这套“纯有理形式幂级数系数 $\to$ 经典实分析阴影”的双向结构，也同样照亮了经典自指超越方程 $\cos\theta = \theta$ 的道蒂不动点 $\theta^* \approx 0.739085$。这个数是超越数（文献结果，未在本书形式化）：由林德曼—魏尔斯特拉斯定理，非零代数数的余弦必为超越数，故 $\theta^*$ 若为代数数便与 $\cos\theta^*=\theta^*$ 矛盾。在所钉内核中，经典实分析层面的冻结定理揭示：哪怕是超越数 $\theta^*$，其全部展开系数依然诞生于纯有理形式幂级数环 $\mathbb{Q}[[X]]$ 的形式复合逆：
 
 ::: {.theorem #thm-ch08-dottie-rational-inverse-endpoint title="道蒂余弦不动点的有理形式复合逆级数端点收敛定理" lean="D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
 在有理形式幂级数环 $\mathbb{Q}[[X]]$ 中，定义奇次反正弦形式幂级数 $\mathrm{arcsine} = \sum_{n=0}^{\infty} \alpha_n X^n$，其中偶次项 $\alpha_{2k} = 0$、奇次项 $\alpha_{2k+1} = \binom{2k}{k} / \bigl(4^k (2k+1)\bigr)$，并置正向级数 $\mathrm{forward} := 2X + 2\,\mathrm{arcsine} \in \mathbb{Q}[[X]]$ 及其形式复合逆 $\mathrm{inverse} \in \mathbb{Q}[[X]]$（满足 $\mathrm{forward}(\mathrm{inverse}(X)) = X$）。则存在唯一正实数 $\theta \in (0, 1)$ 满足 $\cos\theta = \theta$（对一切 $t > 0$ 且 $\cos t = t$ 必有 $t = \theta$），且纯有理系数级数在 $\pi$ 处绝对可和并收敛于 $\theta$：
@@ -356,7 +356,7 @@ $$
 将复平面映射 $z \mapsto z + \sin z$ 借收缩迭代 $z \mapsto (w + z - \sin z)/2$ 在开盘 $\lvert w\rvert < \frac{7}{4}$ 上唯一求逆，证明复合函数 $y \mapsto \sin(\mathrm{selectedInverse}(y/2))$ 在闭盘 $\lvert y\rvert \le \frac{13}{4}$ 上全纯且在实轴上取实值；借幂级数复合逆唯一性将其泰勒系数逐项等同于有理形式逆级数 $\mathrm{inverse}$ 的系数；最后因 $\pi < \frac{13}{4}$ 落于收敛圆盘内部，在 $y = \pi$ 处求值即得绝对可和性并满足 $\cos\theta = \theta$ 及在 $(0, \infty)$ 上的唯一性。完整证明由 Lean 内核检查。
 :::
 
-请注意 [@thm-ch08-cayley-circle-unit] 与 [@thm-ch08-dottie-rational-inverse-endpoint] 的认识论分层：前者驻留在零公理 `OmegaMath` 内核中，连 $\pi$ 与 $\mathbb{R}$ 都从未提及；后者则架起通往经典实分析阴影层的严格桥梁——它说明在经典弧度坐标下被迫陷入超越数 $\theta^*$ 的自指方程，在系数的底层基因上依然是 $\mathbb{Q}[[X]]$ 的有理对象，而一旦回到本书原生的有理保真度坐标 $\kappa \in [0, 1]$，自对偶不动点便直接还原为线性有理方程 $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$。
+请注意 [@thm-ch08-cayley-circle-unit] 与 [@thm-ch08-dottie-rational-inverse-endpoint] 的认识论分层：前者驻留在零公理 `OmegaMath` 内核中，连 $\pi$ 与 $\mathbb{R}$ 都从未提及；后者则架起通往经典实分析阴影层的严格桥梁——它说明在经典弧度坐标下被迫陷入超越数 $\theta^*$ 的自指方程，在系数的底层基因上依然是 $\mathbb{Q}[[X]]$ 的有理对象。换到本书原生的保真度坐标 $\kappa \in [0, 1]$（$\cos\theta = 2\kappa - 1$），这个点落在 $\kappa = \frac{1 + \theta^*}{2} \approx 0.869543$，仍是超越数。对合 $\kappa \mapsto 1 - \kappa$ 的自对偶不动点则是另一个点：它由线性有理方程 $\kappa = 1 - \kappa \iff \kappa^* = \frac{1}{2}$ 给出，对应 $\cos\theta = 0$（手工推导）。
 
 
 ::: {.example #ex-ch08-quaternion-commuting-denominator title="四元数中点在对易条件下的最小公共分母"}
@@ -381,7 +381,7 @@ $R=1$ 会使两因子相同，$R=-1$ 会超出容差。其余有理点由 $\lver
 
 在这些条件下，平方模偏差 $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ 的最小值为 $1/419904$，唯一达到它的无序因子对为 $(18+17i)/24$ 和 $(19+18i)/27$。乘积为 $(36+647i)/648$，其两个坐标的有号误差分别为 $103/15138$ 和 $-193/544968$。
 
-可用整数算术复核。将因子写成 $(a+bi)/d$，取 $1\le d\le28$、$\gcd(a,b,d)=1$，分子范围由 $493d\le725a\le557d$ 与 $468d\le725b\le532d$ 给出。对于因子 $(a+bi)/d$ 与 $(c+ei)/f$，偏差的分子为 $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$，分母为 $(df)^2$。若偏差为正且至多为 $1/648^2$，则 $648\le df\le784$，所以该整数必为 $1$。在满足这一分母范围的十一组无序分母对中，仅上述因子对给出整数 $1$。平方模恰为 $1$ 的七组无序因子对中，六组乘积为 $i$，一组为 $(36+323i)/325$。两种乘积的最大坐标误差分别为 $41/841$ 和 $16951/273325$。因此，保持因子的约束时，乘积容差放宽到 $41/841$ 才首次允许平方模恰为 $1$。 [精确算术复核](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
+可用整数算术复核。将因子写成 $(a+bi)/d$，取 $1\le d\le28$、$\gcd(a,b,d)=1$，分子范围由 $493d\le725a\le557d$ 与 $468d\le725b\le532d$ 给出。对于因子 $(a+bi)/d$ 与 $(c+ei)/f$，偏差的分子为 $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$，分母为 $(df)^2$。若偏差为正且至多为 $1/648^2$，则 $648\le df\le784$，所以该整数必为 $1$。在满足这一分母范围的十一组无序分母对中，仅上述因子对给出整数 $1$。平方模恰为 $1$ 的七组无序因子对中，六组乘积为 $i$，一组为 $(36+323i)/325$。两种乘积的最大坐标误差分别为 $41/841$ 和 $16951/273325$。因此，保持因子的约束时，乘积容差放宽到 $41/841$ 才首次允许平方模恰为 $1$。
 :::
 
 ::: {.example #ex-ch08-quaternion-truncation-denominator title="四元数中点的三、四阶截断容差与最小公共分母"}
@@ -440,7 +440,7 @@ $$
 C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bigr\}.
 $$
 
-令 $x,y$ 逐一遍历 $[-1180,1180]$ 内的整数。对每一对取值，取 $C(V)\le17434$ 的四项限制给出的 $u$ 区间之交集。只保留满足上述奇数平方和范围及 $40C(V)\le D$ 的整数点。仅余 $(518,146,1051)$ 与 $(517,144,1052)$，其最大误差分别为 $17428/17428025$ 和 $1162/1162275$。两点恰在各自的误差阈值进入容许集合，故表中区间的左右端点可直接由比较得到。 [严格端点、完整整数枚举与唯一有序对](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
+令 $x,y$ 逐一遍历 $[-1180,1180]$ 内的整数。对每一对取值，取 $C(V)\le17434$ 的四项限制给出的 $u$ 区间之交集。只保留满足上述奇数平方和范围及 $40C(V)\le D$ 的整数点。仅余 $(518,146,1051)$ 与 $(517,144,1052)$，其最大误差分别为 $17428/17428025$ 和 $1162/1162275$。两点恰在各自的误差阈值进入容许集合，故表中区间的左右端点可直接由比较得到。
 :::
 
 ## 8.3 纯有理马青切线链与无 $\pi$ 交替双边包络 {#sec-ch08-machin-brackets}
@@ -507,7 +507,7 @@ $$
 :::
 
 ::: {.example #ex-ch08-machin-width-table title="无 $\pi$ 马青有理包络宽度 $W_M$ 的七档精确收缩表"}
-在首阶 $M = 1$ 处，纯分数算术直接给出精确闭区间 $[L_1, U_1] = \bigl[\frac{281476}{89625},\; \frac{651864872}{204778785}\bigr]$（端点四舍五入至六位小数为 $3.140597$ 与 $3.183264$），精确有理宽度为 $W_1 = \frac{218431204}{5119469625} \approx 4.266676 \times 10^{-2}$。随截断阶 $M$ 递增，精确宽度 $W_M$ 按每步约 $25^{-1}$ 的几何倍率急剧收窄，至 $M = 17$ 时已收紧至 $1.57 \times 10^{-25}$ 量级（手工推导与精确有理算术核验）：
+在首阶 $M = 1$ 处，纯分数算术直接给出精确闭区间 $[L_1, U_1] = \bigl[\frac{281476}{89625},\; \frac{651864872}{204778785}\bigr]$（端点四舍五入至六位小数为 $3.140597$ 与 $3.183264$），精确有理宽度为 $W_1 = \frac{218431204}{5119469625} \approx 4.266676 \times 10^{-2}$。随截断阶 $M$ 递增，精确宽度 $W_M$ 每步缩小逾 $25$ 倍（比值 $W_{M+1}/W_M$ 恒小于 $\frac{1}{25}$ 且趋于 $\frac{1}{25}$），至 $M = 17$ 时已收紧至 $1.57 \times 10^{-25}$ 量级（手工推导与精确有理算术核验）：
 
 | 阶数 $M$ | $5$-主项分母 $5^{2M+1}(2M+1)$ | 精确包络宽度 $W_M$（七位有效数字） | 等效十进制锁定精度 |
 | :---: | :---: | :---: | :---: |
@@ -530,7 +530,7 @@ $$
 **从一行有理系数到马青切线链：任意阶射流不借 $\pi$ 讲清三角函数与圆周率（2 分 52 秒）。** 片中先把 $N$ 阶射流画成一行 $N + 1$ 个有理系数，求导即把每个系数左移一格并乘以原来的次数；指数、余弦、正弦与反正切四行系数逐格列出，余弦平方加正弦平方在 $0$ 至 $12$ 阶逐格算得 $1, 0, 0, \dots$（青色 NUM，屏幕计算），绿色 LEAN ✓ 只给每一阶都成立的毕达哥拉斯恒等式（[@thm-ch08-dfinite-calculus-laws]）。随后单位圆上的品红色弦把 $t = \frac{1}{2}$ 送到琥珀色点 $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$（[@thm-ch08-cayley-circle-unit]）；余弦行与两倍反正切行复合后，阶乘与奇数分母相消只剩 $\pm 2$，与 CayleyCos 逐格相等（[@thm-ch08-cayley-composition-unification]），“级数只是在重新展开分式”以紫色框标为本章解读。$\eta = \frac{1}{2}$ 处的截断误差表与公比 $-\frac{1}{4}$（[@ex-ch08-cayley-half-truncation]）、无 $\pi$ 包络的端点与逐阶宽度柱状图（[@ex-ch08-machin-width-table]）均为屏幕上的精确重算；马青切线链 $\frac{1}{5} \mapsto \frac{5}{12} \mapsto \frac{120}{119} \mapsto \frac{28561}{28561} = 1$ 带绿色 LEAN ✓（[@thm-ch08-machin-rational-chain]）；只有在经典阴影中才把嵌套区间的交点称作 $\pi$，标为紫色论证。
 :::
 
-在下面的交互实验卡中，读者可以亲自步进调节截断阶 $N = 2, 4, \dots, 12$ 与马青包络阶数 $M$：在 $\eta = \frac{1}{2}$ 处实时对比一步精确命中的有理凯莱点 $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ 与规范多项式 $U_N(\frac{1}{2})$、$V_N(\frac{1}{2})$ 逐档收敛至 $\bigl(+\frac{1}{10240}, -\frac{1}{5120}\bigr)$ 的分数余项，同时沿着纯有理马青切线链 $\frac{1}{5} \mapsto \frac{5}{12} \mapsto \frac{120}{119} \mapsto \frac{28561}{28561} = 1$ 观测无 $\pi$ 包络宽度 $W_M$ 按每步约 $25^{-1}$ 的倍率向零收窄。
+在下面的交互实验卡中，读者可以亲自步进调节截断阶 $N = 2, 4, \dots, 12$ 与马青包络阶数 $M$：在 $\eta = \frac{1}{2}$ 处实时对比一步精确命中的有理凯莱点 $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ 与规范多项式 $U_N(\frac{1}{2})$、$V_N(\frac{1}{2})$ 逐档收敛至 $\bigl(+\frac{1}{10240}, -\frac{1}{5120}\bigr)$ 的分数余项，同时沿着纯有理马青切线链 $\frac{1}{5} \mapsto \frac{5}{12} \mapsto \frac{120}{119} \mapsto \frac{28561}{28561} = 1$ 观测无 $\pi$ 包络宽度 $W_M$ 以每步逾 $25$ 倍的幅度向零收窄。
 
 ::: {.viz src="dfinite-algebraic-schur-lab" preset="dfinite-cayley-machin" height="520"}
 **D-有限凯莱统一与无 $\pi$ 马青包络实验卡（`dfinite-cayley-machin`）。** 步进切换截断阶 $N = 2 \dots 12$，在有理点 $\eta = \frac{1}{2} \mapsto \bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ 处实时对照一步闭式凯莱有理点与 $J_N(\mathbb{Q})$ 截断多项式的精确分数误差（[@thm-ch08-dfinite-calculus-laws]、[@thm-ch08-cayley-ode-uniqueness]、[@thm-ch08-cayley-composition-unification]），并递增马青阶数 $M$ 追踪有理切线链（[@thm-ch08-machin-rational-chain]）与嵌套区间 $[L_M, U_M]$ 宽度 $W_M$ 的收缩过程。

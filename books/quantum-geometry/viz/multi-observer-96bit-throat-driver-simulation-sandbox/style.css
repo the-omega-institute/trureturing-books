@@ -1,0 +1,113 @@
+/* Use grayscale text compositing for the lab and the modal's scrolling content. */
+.app.lab, .drawer :is(.sheet, .row, #drawerEvidence) > * { will-change: opacity; }
+/* Composite amber glyphs separately from their dark backing to avoid green fringes. */
+.pill.hot, .tour .what b, .clock .tau, #position { position: relative; will-change: opacity; }
+:is(.pill.hot, .tour .what b, .clock .tau, #position)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--tr-void-deep); will-change: opacity;
+}
+.presets.cards .preset[aria-pressed="true"] {
+  background: var(--tr-void-deep); box-shadow: inset 0 0 0 1px var(--amber);
+}
+.preset[aria-pressed="true"] > span { will-change: opacity; }
+.clock .tau { text-shadow: none; }
+/* Keep a solid dark edge between the rotated thumbs and their tracks. */
+#app input[type=range]::-webkit-slider-thumb { background: var(--tr-void-deep); box-shadow: 0 0 0 2px var(--tr-void-deep); }
+#app input[type=range]::-moz-range-thumb { background: var(--tr-void-deep); box-shadow: 0 0 0 2px var(--tr-void-deep); }
+#tick::-webkit-slider-runnable-track { background: var(--line-hot); }
+#tick::-moz-range-track { background: var(--line-hot); }
+.lean.model { border-color: var(--panel-edge); }
+.lean.model .ok { color: var(--dim); }
+/* Keep cyan light inside the sheet so it cannot tint amber marks on the dimmed stage. */
+#drawer .sheet { box-shadow: inset var(--glow-cyan); }
+.tagline em, .sheet li b { color: var(--cyan); }
+.crumb, .preset .code, .strip .head h2, .tour .what b { text-transform: none; }
+@media (min-width: 1081px) {
+  .brand { flex: 1 1 0; }
+  .tagline { flex: 1 1 250px; }
+}
+.col > .sec { flex: none; }
+#presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#presets .preset { padding: 6px 8px; overflow-wrap: anywhere; }
+#presets .code { font-family: var(--font-data); letter-spacing: 0; }
+.lean details { min-width: 0; overflow-wrap: anywhere; }
+.lean summary { cursor: pointer; }
+.lean details[open] > summary { margin-bottom: 6px; color: var(--ink); }
+.sheet .row { position: sticky; top: 0; z-index: 1; background: var(--sheet); padding-block: 6px; }
+#infoBtn { min-height: 34px; }
+
+#stage { container-type: size; }
+#stage .big { font-size: 16px; color: var(--sigma); letter-spacing: 0; }
+#resetView { font-size: 16px; min-width: 32px; }
+#presetNote, #detail, #verdict { line-height: 1.5; overflow-wrap: anywhere; }
+#caption { color: var(--ink); font: 600 13px/1.45 var(--font-data); white-space: pre-line; }
+#stage .hud-bl { display: grid; gap: 5px; }
+#guardSummary { color: var(--magenta); font: 600 13px/1.3 var(--font-data); white-space: pre-line; }
+#stageResult { font: 600 17px/1.4 var(--font-data); white-space: pre-wrap; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 15px; }
+#legend span { display: inline-flex; align-items: center; gap: 5px; }
+#stage .node {
+  border-radius: 50%; background: var(--stage-bg); width: 22px; text-align: center;
+  font: 600 13px/22px var(--font-data); color: var(--ink);
+}
+.handle {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%);
+  width: 38px; height: 38px; padding: 0; border: 2px solid currentColor; border-radius: 50%;
+  color: var(--amber); font: 700 15px var(--font-data); background: var(--tr-void-deep);
+  box-shadow: 0 0 0 3px var(--tr-void-deep), inset 0 0 0 4px var(--tr-void-deep), inset 0 0 0 5px currentColor;
+  touch-action: none; cursor: ew-resize; user-select: none;
+}
+.handle:focus-visible { outline-offset: 3px; }
+.stage.still .handle { pointer-events: none; }
+:root:is([data-shot], [data-thumb-mode]) .handle { display: none; }
+
+.lab .strip { height: 104px; }
+.lab .strip canvas { height: 72px; }
+.lab .strip .head h2 { letter-spacing: 0; font-size: 12px; }
+#trend { background: var(--tr-void-deep); }
+#trendValue { font: 12px var(--font-data); }
+#stops { display: flex; flex-wrap: wrap; gap: 5px; }
+#stops > div:not([hidden], :empty) { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 4px; }
+#ticks:empty { display: none; }
+#stops .chip { flex: 1 0 auto; padding: 6px 4px; font: 600 12px/1.2 var(--font-data); text-transform: none; }
+#controls label { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+#controls input, #controls select { width: 100%; margin: 9px 0; }
+#controls select { height: 38px; color: var(--ink); background: var(--void); border: 1px solid var(--line-hot); padding: 5px; }
+#controls output:not(#verdict, #position), #fibers .best { color: var(--violet); font-family: var(--font-data); }
+#controls #position { color: var(--amber); }
+#audit #verdict { color: var(--magenta); }
+#fibers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; font: 15px var(--font-data); }
+#fibers span { padding: 5px; text-align: center; border: 1px solid var(--line-hot); }
+#fibers .best { border-color: currentColor; }
+.choices { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 8px; }
+.choices .chip { flex: auto; min-height: 36px; }
+
+#readouts .key { grid-column: 1 / -1; }
+#readouts .key dd { color: var(--cyan); font-size: 22px; }
+.lab:has(#stageResult.c-mg) #readouts .key dd { color: var(--magenta); }
+.firewalls p { margin: 0 0 8px; }
+#drawerEvidence .lean { font-size: 13px; line-height: 1.6; color: var(--ink); margin-top: 9px; }
+#closeInfo { min-width: 36px; height: 36px; }
+@container (max-width: 540px) or (max-height: 440px) {
+  #stage .big { font-size: 15px; }
+  #caption, #guardSummary, #stageResult { font-size: 12px; }
+  #stage .hud-tl { left: 16px; max-width: calc(100% - 64px); gap: 0; }
+  #stage .hud-tr { right: 14px; }
+  #stage .hud-bl { inset-inline: 16px; bottom: 12px; gap: 3px; }
+  #legend { font-size: 11px; gap: 4px 9px; }
+}
+@container (max-height: 330px) {
+  #stage .hud-tl, #stage .hud-bl { display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 9px; }
+  #legend { display: none; }
+}
+@media (max-width: 1080px) {
+  .tour .what b { letter-spacing: 0; }
+  .clock { gap: 5px; }
+  .clock .tau { font-size: 13px; }
+  .transport { gap: 3px; }
+}
+@media (max-width: 540px) {
+  .logo { font-size: 16px; }
+  .tbtn { min-width: 30px; padding-inline: 4px; }
+  .lab .strip .head h2 { font-size: 10px; }
+}

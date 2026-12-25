@@ -41,13 +41,13 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:58`, `simp [blochMatrix, Matrix.trace, Fin.sum_univ_two]` expands the $2\times 2$ matrix trace into the sum of the two diagonal entries:
+In `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:58`, unfolding `blochMatrix` and `Matrix.trace` expands the $2\times 2$ matrix trace into the sum of the two diagonal entries:
 
 $$
 \Tr\bigl(\operatorname{blochMatrix}(a, r)\bigr) = \frac{(a : \mathbb{C}) + (r_2 : \mathbb{C})}{2} + \frac{(a : \mathbb{C}) - (r_2 : \mathbb{C})}{2},
 $$
 
-and `ring` cancels the $\pm(r_2 : \mathbb{C})/2$ terms to leave $(a : \mathbb{C})$. The full proof is checked by the Lean kernel.
+and complex ring cancellation removes the $\pm(r_2 : \mathbb{C})/2$ terms to leave $(a : \mathbb{C})$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.lemma #lemma-bloch-coordinate-recovery title="Exact Recovery of the Bloch Vector from a Bloch Matrix" lean="D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_blochMatrix"}
@@ -59,7 +59,7 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:63`, the proof applies `ext i` and `fin_cases i <;> (simp [blochMatrix, bloch]; ring)` across the three coordinates $i \in \{0, 1, 2\}$:
+In `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:63`, the proof checks componentwise equality across the three coordinates $i \in \{0, 1, 2\}$ by unfolding `blochMatrix` and `bloch` and simplifying algebraically:
 
 - At $i = 0$: $2\operatorname{Re}\bigl(\frac{r_0 - i r_1}{2}\bigr) = r_0$;
 - At $i = 1$: $-2\operatorname{Im}\bigl(\frac{r_0 - i r_1}{2}\bigr) = -2\bigl(-\frac{r_1}{2}\bigr) = r_1$;
@@ -92,12 +92,12 @@ Let $M \in M_2(\mathbb{C})$ be a $2\times 2$ complex matrix satisfying `hM : M.I
 ::: proof
 In `D5/S3/Quantum/Information/ActualPureQubitGeometry.lean:68`, Hermiticity $M^* = M$ yields four component relations: $\operatorname{Im}(M_{00}) = 0$ (`h00`), $\operatorname{Im}(M_{11}) = 0$ (`h11`), $\operatorname{Re}(M_{10}) = \operatorname{Re}(M_{01})$ (`h10r`), and $\operatorname{Im}(M_{10}) = -\operatorname{Im}(M_{01})$ (`h10i`).
 
-- For the first conjunct, `ext i j`, `fin_cases i <;> fin_cases j`, and `Complex.ext` followed by `simp` and `ring` verify entrywise equality between $M$ and $\operatorname{blochMatrix}(\operatorname{Re}(\Tr M), \operatorname{bloch}(M))$.
+- For the first conjunct, entrywise case analysis over $(i, j) \in \operatorname{Fin} 2 \times \operatorname{Fin} 2$ together with `Complex.ext` and direct algebraic simplification verifies equality between $M$ and $\operatorname{blochMatrix}(\operatorname{Re}(\Tr M), \operatorname{bloch}(M))$.
 - For the second conjunct, assuming `ht : Matrix.trace M = 1` and `hp : M * M = M`, taking the real part of the traces of $M$ and $M^2$ yields $\operatorname{Re}(M_{00}) + \operatorname{Re}(M_{11}) = 1$ and $\operatorname{Re}(M_{00})^2 + \operatorname{Re}(M_{11})^2 + 2\bigl(\operatorname{Re}(M_{01})^2 + \operatorname{Im}(M_{01})^2\bigr) = 1$. Expanding `EuclideanSpace.real_norm_sq_eq` gives
   $$
   \norm{\operatorname{bloch}(M)}^2 = 4\operatorname{Re}(M_{01})^2 + 4\operatorname{Im}(M_{01})^2 + \bigl(\operatorname{Re}(M_{00}) - \operatorname{Re}(M_{11})\bigr)^2 = 1,
   $$
-  and `nlinarith` with `norm_nonneg (bloch M)` concludes $\norm{\operatorname{bloch}(M)} = 1$.
+  and nonlinear real arithmetic together with norm nonnegativity $\norm{\operatorname{bloch}(M)} \ge 0$ concludes $\norm{\operatorname{bloch}(M)} = 1$.
 
 The full proof is checked by the Lean kernel.
 :::
@@ -119,7 +119,7 @@ $$
 \operatorname{Re}(\det M) = \frac{\bigl(\operatorname{Re}(\Tr M)\bigr)^2 - \norm{\operatorname{bloch}(M)}^2}{4}.
 $$
 
-Since $\operatorname{Re}(\det M) \ge 0$ and both $\operatorname{Re}(\Tr M)$ and $\norm{\operatorname{bloch}(M)}$ are nonnegative, `nlinarith` derives $\norm{\operatorname{bloch}(M)} \le \operatorname{Re}(\Tr M)$. The full proof is checked by the Lean kernel.
+Since $\operatorname{Re}(\det M) \ge 0$ and both $\operatorname{Re}(\Tr M)$ and $\norm{\operatorname{bloch}(M)}$ are nonnegative, nonlinear real arithmetic derives $\norm{\operatorname{bloch}(M)} \le \operatorname{Re}(\Tr M)$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch26-det-sign"}

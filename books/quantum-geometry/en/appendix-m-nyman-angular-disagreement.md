@@ -208,6 +208,20 @@ If the estimate failed, a violating sequence would have a subsequence with disti
 The full proof is checked by the Lean kernel.
 :::
 
+::: {.theorem #thm-app-m-nyman-centered-finite-scale-rate title="Finite-scale error at and above the contact window" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveRate.centered_finite_scale_comparison"}
+Use the radial root, weights, contact curve, disagreement set $E$, and profile $\Phi$ above. There are constants $C\ge0$ and $\delta>0$. If $0<t,s<\delta$, $|W-k|<\delta$, and $\kappa=(W-W_*(t))/s\ge-1$, every reference attaining the Hessian infimum satisfies
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|
+\le C(t+s+|W-k|).
+$$
+:::
+
+::: proof
+Center the depth coordinates at the actual minimizer and scale them by $s$. The actual and model slices share a fixed bounded region. Completing the square turns the band near the model energy threshold into a circular annulus whose area is proportional to the band width. The region where the feasible cuts differ also lies in a band with a linear area bound. For sufficiently large positive relative offsets, both cuts lie outside the support. Compare the exact angular widths outside the two bands, use the uniform width bound inside them, and integrate over the depths. The full proof is checked by the Lean kernel.
+:::
+
+For $\kappa<-1$, the active-side estimate [@thm-app-m-nyman-active-finite-scale-rate] includes a factor of $-\kappa$, reflecting the smaller normal scale.
+
 ## The next term at large negative offsets
 
 When $L=-\ell$ and $\ell$ is large, the profile is concentrated near the cut. The quadratic energy along the cut determines the leading term, and the shift of the weight across each section contributes to its first correction.
@@ -245,6 +259,224 @@ The full proof is checked by the Lean kernel.
 
 Substituting $H=D$ gives a zero cubic coefficient and a fifth-order coefficient of $-2k/(3G_0H^3)$. The volume model has $G_0>0$. Transferring the fifth-order coefficient to the normalized disagreement volume along a scale path requires an $o(\ell^{-5})$ error between the volume and the profile.
 
+::: {.theorem #thm-app-m-nyman-active-finite-scale-rate title="Uniform finite-scale volume error on the active side" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveRate.active_finite_scale_comparison"}
+Use the radial root, weights and coefficients $H,D,k,G_0$ above. There is a local $C^2$ contact curve $W_*$ with $W_*(0)=k$. At nearby $(t,W)$ with $t>0$, the Hessian infimum is attained, and a minimizing sample has upper depth $1$ exactly when $W\le W_*(t)$. Set $W=W_*(t)-d$ and $\ell=d/s$. For all sufficiently small positive $t,d$, every $0<s\le d$ and every attaining reference direction, the disagreement event $E$ at scaled excess $s^2$ satisfies
+$$
+\ell\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(-\ell)\right|
+\le C(t+d+s)
+$$
+with a common constant $C$.
+:::
+
+::: proof
+Center the depths at the actual minimizer and write the tangent displacement as $su$ and the normal gap as $s^2z/d$. The uniform multiplier rate [@thm-app-m-nyman-active-multiplier-rate] controls the linear normal term. The quadratic energy, the rotated mixed entry and the angular separation have errors of the same order on the bounded contributing region. The comparison energy is $Hu^2+D(u+z/\ell)^2+2az$ with $a=HD/(H+D)$. After the shear $u\mapsto u+Dz/((H+D)\ell)$, its derivative in $z\ge0$ is at least $2a$. The area near the threshold is therefore bounded by a constant times the band thickness. Use the exact angular widths outside the band and the uniform width bound inside it, then integrate. The full proof is checked by the Lean kernel.
+:::
+
+**Manual derivation.** Along paths with $\ell\to\infty$ and $\ell^4(t+d+s)\to0$, the volume error is $o(\ell^{-5})$. Subtracting the same linear and cubic terms from the normalized volume and multiplying by $\ell^5$ therefore gives the coefficient in [@thm-app-m-nyman-contact-active-quintic]. For example, $d=t$ and $s=t^{1+\beta}$ with $0<\beta<1/4$ satisfy the path condition.
+
+## The even energy on the upper cap face
+
+For a fixed scaled reference depth $x$ and an upper-face sample $(r,r)$, let $E_{\mathrm{face}}(r)$ be the normalized excess of the sample in the reference direction. This energy includes the change in the minimizing direction between the two depths.
+
+::: {.theorem #thm-app-m-nyman-upper-face-minimum title="The local upper-face minimum above contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/UpperFaceMinimum.moving_cap_upper_face_minimum"}
+Fix the radial root and weights $H=5A$ and $D$ above. There are $R,\delta>0$, $C\ge 0$, and a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $0<t<\delta$ and $|W-k|<\delta$, the capped Hessian infimum is attained. All attaining pairs share the same scaled depth $x$, and their upper restored depth equals $1$ exactly when $W\le W_*(t)$. If $d=W-W_*(t)>0$, then $E_{\mathrm{face}}$ has a unique minimizer $r_*$ in $(k-R,k+R)$ over the closed interval $[k-R,k+R]$. It satisfies
+$$
+\left|r_*-\frac{Hx_1+Dx_2}{H+D}\right|\le C(t+|W-k|)d,
+\qquad
+\left|\frac{E_{\mathrm{face}}(r_*)}{d^2}-\frac{HD}{H+D}\right|\le C(t+|W-k|).
+$$
+:::
+
+::: proof
+At the reference depth, the reduced energy is stationary and the squared change of direction has zero first derivative. Along the face the derivative is strictly increasing, with a zero between $x_1$ and $x_2$. Comparing this derivative with the quadratic derivative gives the displacement estimate. Comparing the energies at the true minimum and the quadratic projection gives the value estimate after substituting the relative bound on $x_2-x_1$. The full proof is checked by the Lean kernel.
+:::
+
+The strict even sublevel at excess $s^2$ meets this local face precisely when $s^2>E_{\mathrm{face}}(r_*)$. At equality the minimizing point has energy equal to the cutoff. The exact reflected angular slices also contain a mixed term. The cutoff here concerns the energy in the fixed reference direction.
+
+## Lowering the face threshold by optimizing direction
+
+At the same face point $(r,r)$, let $F_{\mathrm{face}}(r)$ be the normalized excess obtained by minimizing over the sample direction. Thus $F_{\mathrm{face}}(r)$ is the reduced profile at $(r,r)$ minus its value at the common reference depth $x$.
+
+::: {.theorem #thm-app-m-nyman-angular-threshold-shift title="Difference of the two local face thresholds" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold.moving_cap_angular_threshold_shift"}
+Fix the same radial root. There are $R,\delta>0$, $C\ge0$, and a local contact curve $W_*$ that is $C^2$ at zero with $W_*(0)=k$. For $0<t<\delta$ and $|W-k|<\delta$, the capped Hessian attains its infimum. All attaining pairs share the same scaled depth $x$, and the restored upper depth is $1$ exactly when $W\le W_*(t)$. For each attaining reference with $d=W-W_*(t)>0$, both face energies have unique interior minimizers over $I=[k-R,k+R]$ and satisfy
+
+$$
+\left|
+\frac{\min_I E_{\mathrm{face}}-\min_I F_{\mathrm{face}}}{t^2d^2}
+-\frac{4D^2k^2H^2}{G_0(H+D)^2}
+\right|\le C(t+|W-k|).
+$$
+
+:::
+
+::: proof
+Write $m_E,m_F$ for the two minimizing coordinates. The minimizing inequalities bound the difference of minima between $E_{\mathrm{face}}(m_E)-F_{\mathrm{face}}(m_E)$ and $E_{\mathrm{face}}(m_F)-F_{\mathrm{face}}(m_F)$. The correction at a sample equals $t^2G_r c_x(r)^2$, where $G_r$ is its eigenvalue gap and $t^2c_x(r)$ is the determinant of the minimizing sample direction followed by the reference direction, with both unit representatives chosen to have positive gap-direction component. The derivative of the scaled determinant in the second sample coordinate at contact is $2Dk/G_0$. The determinant vanishes at the reference depth, so at each of the two minimizing points the two-point remainder is bounded by the sample displacement times $C(t+|W-k|)$. Both minimizing coordinates satisfy $(m-x_2)/d=-H/(H+D)+O(t+|W-k|)$, and $G_r=G_0+O(t+|W-k|)$ there. Substitution gives the same leading correction at both minima. The full proof is checked by the Lean kernel.
+:::
+
+The coefficient is positive. For $d>0$ and sufficiently small $t+|W-k|$, a cutoff $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$ admits a direction on the local face interval $I$. The reference-direction sublevel misses $I$. The two reflected gates disagree at samples where exactly one direction passes the strict cutoff.
+
+## Positive disagreement near the optimized face minimum
+
+The two thresholds create a strict window for the reflected gates. The optimized sample at the face gives a direction below the cutoff. The reflected direction can be tested at the same sample depth.
+
+::: {.theorem #thm-app-m-nyman-positive-face-disagreement title="Positive signed-chart volume near the face minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/LocalDisagreement.moving_cap_positive_disagreement_near_face_minimum"}
+Fix the same radial root. There are $R,\delta>0$ and a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $0<t<\delta$ and $|W-k|<\delta$, the capped Hessian attains its infimum $Q$. All attainers share the same scaled depth $x$. The restored upper depth is $1$ exactly when $W\le W_*(t)$.
+
+For each attaining reference with $W>W_*(t)$, both face energies attain their minima in the interior of $I=[k-R,k+R]$. The direction-optimized energy $F_{\mathrm{face}}$ has a unique minimizer $r_F$ on $I$. If $s>0$ and $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$, take the two reflected gates with strict Hessian cutoff $Q+t^2s^2$. For every $\eta>0$ their symmetric difference restricted to $\|z-(r_F,r_F)\|_\infty<\eta$ has positive three-dimensional Lebesgue volume in the signed coordinates $(z,b)$.
+:::
+
+::: proof
+Choose the sign of the sample's minimizing direction at $(r_F,r_F)$ so that its cosine relative to the reference direction is positive. The signed angular coordinate then lies inside the chart. The average of the two reflected energies is at least the reference-direction energy because the rotated diagonal separation is positive. One reflected value is below the cutoff and the other is strictly above. Both inequalities persist when the second scaled depth is moved inward by a sufficiently small positive amount, creating a feasible open patch within the prescribed neighborhood. The full proof is checked by the Lean kernel.
+:::
+
+## Reflected energies at the scale of the threshold difference
+
+Center the signed chart at the attained fixed-reference face minimum $m$. Write $d=w-W_*(t)>0$, $H=5A$, $a=HD/(H+D)$, and $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$. For the sample, take
+
+$$
+r=m+tdu,\qquad z=(r,r+t^2dv),\qquad \beta=tdb .
+$$
+
+Here $v\geq 0$ points inward from the upper cap face. The actual reflected angles are $\arcsin(t\beta)$ and $\pi-\arcsin(t\beta)$. Let $E_m$ denote the minimum of the normalized fixed-reference face energy, and let $Q$ denote the attained capped Hessian infimum.
+
+::: {.theorem #thm-app-m-nyman-reflected-face-energy-limit title="Uniform reflected energy limit on a fixed box" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedEnergyLimit.actual_reflected_face_limit"}
+There are a local contact curve $W_*$ and a closed face interval on which the fixed-reference face minimum is unique above contact. For every fixed $B>0$, uniformly over $|u|,|v|,|b|\leq B$, $v\geq 0$, and every attaining reference, subtract $Q+t^2E_m$ from the two Hessian values and divide by $t^4d^2$. As $(t,w)$ tends to $(0,k)$ with $t>0$ and $d>0$, the respective limits are
+
+$$
+(H+D)u^2-2av+G_0b^2-4kab,\qquad
+(H+D)u^2-2av+G_0b^2+4kab .
+$$
+
+The contact curve and the closed face interval can be fixed before choosing the box and error tolerance.
+
+:::
+
+The face derivative vanishes at $m$, so the leading tangential excess is quadratic. The sample derivative also vanishes at the actual interior reference $x$. The weighted displacement of $m$ from $x$ gives the limiting inward slope $-2a$ after division by $d$. Along the same samples, the mixed coefficient divided by $d$ tends to $-2ka$, and reflection reverses its contribution. Reversing the sign of the attaining reference direction preserves both Hessian values.
+
+A cutoff at $Q+t^2E_m+t^4d^2\ell$ meets this scale. The strict gates are therefore sensitive to errors near the two limiting thresholds.
+
+## Reflected disagreement volume in a bounded rescaled box
+
+::: {.theorem #thm-app-m-nyman-reflected-box-volume title="Fixed-box volume limit and error bound" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume.actual_reflected_box_volume"}
+Fix $B>0$ and the box $K_B=[-B,B]\times[0,B]\times[-B,B]$ in $(u,v,b)$. Use the cutoff $Q+t^2E_m+t^4d^2\ell$ with $\ell\in\mathbb R$. Let $V_{t,w}$ be the three-dimensional signed-chart volume of the disagreement restricted to the image of $K_B$. The absolute Jacobian of the sample map is $t^4d^3$.
+
+Write $C_B(s)=\min(B,\max(0,s))$ and
+
+$$
+c_\pm(u,b)=\frac{(H+D)u^2+G_0b^2\mp4kab-\ell}{2a}.
+$$
+
+Then $V_{t,w}/(t^4d^3)$ converges to
+
+$$
+\int_{[-B,B]^2}|C_B(c_+(u,b))-C_B(c_-(u,b))|\,du\,db .
+$$
+
+If the two normalized energy errors are at most $\eta$ on the box, the difference from this integral is at most $8B^2\eta/a$. The bound holds for every attaining reference and the same parameter window works for every $\ell$.
+
+:::
+
+At fixed $(u,b)$, the model gates take the portions of $[0,B]$ strictly above their respective $c_\pm$. Their disagreement length is the difference between the clipped thresholds in absolute value. A perturbation of one energy changes its gate only in a strip of width at most $\eta/a$ in $v$, since the model slope is $-2a$. The two strips over a base of area $4B^2$ give the stated bound. The result concerns fixed bounded boxes in the signed chart.
+
+A prescribed growth rate for the box width requires error control along that rate. The volume on the entire signed chart also depends on the region outside the box.
+
+### Growth of the quadratic model
+
+::: {.theorem #thm-app-m-nyman-growing-model-mass title="Growth of the clipped model volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedGrowingBoxVolume.growing_model_mass"}
+Write $A_0=H+D$ and let $M_B$ denote the clipped integral above, with positive $A_0,G_0,a,k$ and a fixed real cutoff $\ell$. There are $B_0>0$ and $C\geq0$ such that, for every $B\geq B_0$,
+
+$$
+\left|M_B-\frac{16k(2a)^{3/2}}{3G_0\sqrt{A_0}}\,B^{3/2}\right|\leq C\sqrt B.
+$$
+
+The coefficient is independent of $\ell$. The starting width and the remainder constant may depend on $\ell$.
+
+:::
+
+Set $c=A_0/(2a)$, $g=G_0/(2a)$, $s=k/g$, and $\sigma=\ell/(2a)+gs^2$. At each inward coordinate $v$, completing the square gives $cu^2+g(b\mp s)^2<v+\sigma$. For sufficiently large $B$, the ellipses at every $0\leq v\leq B$ lie inside the horizontal square. Their radii grow at most as a constant times $\sqrt{B+|\sigma|}$, and their centers stay at $\pm s$ in the $b$ direction.
+
+At a fixed $(u,v)$, let $r=\sqrt{\max\{0,(v+\sigma-cu^2)/g\}}$. The disagreement length is $4\min(s,r)$. The band where $r\geq s$ gives a lower bound, and the full support with $r>0$ gives an upper bound. Integrating their widths in $u$ and then in $v$ gives
+
+$$
+\frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma-gs^2)}\,dv
+\;\leq M_B\leq\;
+\frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma)}\,dv .
+$$
+
+For each fixed shift $x$, the integral of $\sqrt{\max(0,v+x)}$ from $0$ to $B$ differs from $\tfrac23 B^{3/2}$ by $O(\sqrt B)$. The common coefficient is $16s/(3\sqrt c)$, which gives the formula. The leading coefficient also follows from the directional variation of an ellipse under translation along $b$. For the connection between directional variation and translated symmetric difference, see Lemma 12 and Theorem 13 on p. 45 of Bruno Galerne, “Computation of the Perimeter of Measurable Sets via Their Covariogram. Applications to Random Sets,” *Image Analysis & Stereology* 30 (2011), 39–51. [doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
+
+To transfer the model estimate to the actual Hessian gates, the box widths must grow while staying inside the parameter windows for the fixed-box comparison.
+
+### A growing box for the actual gates
+
+::: {.theorem #thm-app-m-nyman-actual-growing-volume title="Actual disagreement volume on a selected growing box" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume.actual_growing_box_volume"}
+For each radial root, there are $R,T>0$ and a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $0<t<T$ and $|w-k|<T$, the capped Hessian attains its infimum $Q$. All attainers share the same restored depth pair, and its upper depth is $1$ exactly when $w\leq W_*(t)$.
+
+There is a positive integer width $B(t,w)$ that tends to infinity as $(t,w)$ tends to $(0,k)$ with $t>0$ and $d=w-W_*(t)>0$. The width is independent of the attaining reference and the cutoff parameter. For each fixed $\ell\in\mathbb R$, the image of the selected box lies in the feasible signed chart for parameters sufficiently close to contact. Its restored depths $(x_1',x_2')$ satisfy $0<x_1'<x_2'\leq 1$ and its signed coordinate satisfies $|t\beta|<1$. For the strict cutoff $Q+t^2E_m+t^4d^2\ell$, let $V_{t,w}$ be the signed-chart Lebesgue measure of the symmetric difference of the two gates restricted to the selected box image. It satisfies
+
+$$
+\frac{V_{t,w}}{t^4d^3 B(t,w)^{3/2}}
+\longrightarrow \frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}} .
+$$
+
+For each fixed cutoff, error tolerance, and lower bound on the width, one parameter window works for all attaining references, with the box for each reference centered at the unique minimizer $m$ of its fixed-reference face energy on $[k-R,k+R]$. This minimizer lies in the interior of the interval.
+
+:::
+
+For each positive integer $n$, choose a parameter window in which the box of width $n$ is feasible and both normalized energy errors are less than $a/(8n^2+1)$. The fixed-box volume estimate gives an absolute error below one after division by $t^4d^3$. Choose the greatest qualifying $n\leq\lceil1/t\rceil$, using width one if none qualifies. Each fixed width eventually qualifies and fits under the upper bound, so the choice diverges. Dividing again by $B^{3/2}$ sends the actual-to-model error to zero, while the normalized model remainder is $O(B^{-1})$ for each fixed cutoff. The quantitative comparison below gives explicit growth rates in the contact parameters.
+
+### Quantitative error on feasible growing boxes
+
+::: {.theorem #thm-app-m-nyman-quantitative-growing-volume title="Error for real box widths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualBoxVolumeRate.actual_localized_box_volume_bound"}
+For each radial root use a local contact curve $W_*$ that is $C^2$ at zero with $W_*(0)=k$. There are a common face radius $R>0$ and a window $T>0$. For $0<t<T$ and $|w-k|<T$, the capped Hessian attains its infimum $Q$. Its attaining references have the same restored depth pair, whose upper depth is $1$ exactly when $w\leq W_*(t)$.
+
+Write $d=w-W_*(t)$ and $e=t+|w-k|$. For each fixed real cutoff $\ell$ there are $C,L\geq 0$ and $B_0\geq 1$. In one sufficiently small above-contact parameter window, every real $B\geq B_0$ with $eB<1$ gives a feasible box for every attaining reference. Center it at the unique interior minimizer $m$ of the fixed-reference face energy on $[k-R,k+R]$. Let $V_{t,w}(B)$ be the signed-chart disagreement volume restricted to the image of $K_B$ under the sampling map above, at the same strict cutoff. Then
+
+$$
+\left|\frac{V_{t,w}(B)}{t^4d^3B^{3/2}}-\frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}}\right|
+\leq \frac{C}{B}+LeB^{3/2}.
+$$
+
+:::
+
+In each model threshold strip, coercivity bounds the horizontal coordinates by a constant multiple of $\sqrt B$. The resulting horizontal area is of order $B$. The vertical length is bounded by the energy tolerance divided by $a$. Combining the two strips with the uniform energy tolerance $O(eB^2)$ gives a comparison error of $O(eB^3)$ after division by the Jacobian $t^4d^3$. Each prescribed width $B=e^{-q}$ with $0<q<2/3$ yields an error bounded by $Ce^q+Le^{1-3q/2}$. The choice $q=2/5$ balances the terms.
+
+::: {.theorem #thm-app-m-nyman-whole-chart-lower-bound title="Positive lower bound at the endpoint scale" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/WholeChartVolumeLowerBound.whole_chart_lower_bound_at_endpoint"}
+For each radial root, take the local $C^2$ contact curve, the common attainment window and the fixed-reference face interval as above. For each fixed $\ell\in\mathbb R$, a constant $c>0$ and a smaller parameter window with $d>0$ serve every attaining reference. The full signed-chart disagreement volume $V^{\rm chart}_{t,w}$ at the same strict cutoff and the unique interior face minimum satisfies
+
+$$
+eV^{\rm chart}_{t,w}\geq c\,t^4d^3.
+$$
+
+:::
+
+Choose $B=\lambda e^{-2/3}$ for a small fixed $\lambda>0$. The normalized error from the actual-to-model comparison is at most $L\lambda^{3/2}$, and $C/B$ tends to zero. A small enough $\lambda$ makes the restricted normalized volume bounded below by half the positive model coefficient. The full chart has finite measure for each $t>0$ and contains that restriction. The full-chart asymptotic at this cutoff follows from the uniform profile below.
+
+### Rectangular localization inside the growing box
+
+::: {.theorem #thm-app-m-nyman-rectangular-localization title="Localization and sharper error on the full box" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualRectangularBoxVolume.actual_rectangular_volume_bound"}
+Use the same contact curve $W_*$, face interval $[k-R,k+R]$ and strict cutoff $Q+t^2E_m+t^4d^2\ell$ as above. There are $K\geq 0$ and $0<\delta\leq T$, chosen independently of $\ell$. For each real $\ell$ there are $R_0>0$, $B_0\geq 1$ and $C,L\geq 0$. For $0<t<\delta$, $|w-k|<\delta$ and $d>0$, these constants work for every attaining reference and every real $B\geq B_0$ with $eB<1$.
+
+Center the sampling map at the unique interior face minimum $m$. Throughout the image of $K_B$, the restored depths satisfy $0<x'_1<x'_2\leq 1$ and the signed coordinate satisfies $|t\beta|<1$. At every level $s\leq\ell+KB$, both strict quadratic model sublevels in $K_B$ are contained in the rectangle
+
+$$
+\{(u,v,b): |u|,|b|\leq R_0\sqrt B,\quad 0\leq v\leq B\}.
+$$
+
+For each actual gate, restriction to the sampling image of this rectangle gives the same set as restriction to the image of $K_B$. The same equality holds for the disagreement. Its common volume $V_{t,w}(B)$ satisfies
+
+$$
+\left|\frac{V_{t,w}(B)}{t^4d^3B^{3/2}}
+-\frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}}\right|
+\leq \frac{C}{B}+LeB.
+$$
+
+:::
+
+The two reflected energy comparisons use the same face minimum and have error at most $KeBh$ on $|u|,|b|\leq h$ and $0\leq v\leq B$ for $1\leq h\leq B$. With $h=B$ and $eB<1$, membership in either actual strict sublevel requires membership in the corresponding quadratic sublevel at $\ell+KB$. Quadratic coercivity confines both enlarged sublevels to the rectangle. For sufficiently large $B$ the rectangle lies inside $K_B$, giving the exact equality of the restricted disagreement sets. On the rectangle the energy error is $O(eB^{3/2})$. The threshold strip area in the two horizontal coordinates is $O(B)$ and its vertical thickness is controlled by the energy error. Dividing by $B^{3/2}$ after accounting for the sampling Jacobian gives $O(eB)$.
+
+For $B=e^{-q}$ with $0<q<1$, the normalized error is bounded by $Ce^q+Le^{1-q}$ for sufficiently small $e$. Taking $q=1/2$ gives $O(\sqrt e)$. These estimates measure the portion of the chart in the sampling image of $K_B$. The unrestricted chart volume has the separate $td^3$ asymptotic below.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
@@ -275,6 +507,236 @@ Here $Q$ is the Hessian infimum at the current $(t,W)$. The two strict gates at 
 At each finite offset there is an open region with positive density. For offsets bounded below, monotonicity keeps the integral above the mass at the lower endpoint. At sufficiently negative offsets the limit $(-L)\Phi(L)\to2k/(G_0H)$ supplies a positive lower bound. These two bounds give a common positive lower bound for $(1+(-L)_+)\Phi(L)$. Dividing the weighted error from [@thm-app-m-nyman-contact-uniform-profile] by this normalized profile gives the relative estimate.
 
 The full proof is checked by the Lean kernel.
+:::
+
+### Whole-chart volume at the face-minimum cutoff
+
+::: {.theorem #thm-app-m-nyman-face-minimum-chart-volume title="Full-chart profile at the face-minimum cutoff" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/FaceMinimumChartVolume.face_minimum_chart_volume_rate"}
+Fix the radial root. The curve $W_*$ and the closed face interval $[k-R,k+R]$ have the properties in [@thm-app-m-nyman-upper-face-minimum]. Write $d=w-W_*(t)$ and $e=t+|w-k|$. Let $E_m$ be the value at the unique interior minimizer of the fixed-reference face energy on the closed interval, and let $V^{\rm chart}_{t,w}$ be the signed-chart disagreement volume at the strict cutoff $Q+t^2E_m+t^4d^2\ell$.
+
+Set $b=E_m/d^2+t^2\ell$ and define
+$$
+F(b)=\frac{32k b^{3/2}}{3G_0\sqrt H}
+      -\frac{16k\bigl(\max(0,b-a)\bigr)^{3/2}}{3G_0\sqrt{H+D}} .
+$$
+One window $0<t<\delta$, $|w-k|<\delta$, $d>0$ and constants $C,K\ge0$ work for all attaining references and all real $\ell$. If $0<b\le H$, then
+$$
+\left|\frac{V^{\rm chart}_{t,w}}{td^3}-F(b)\right|
+\le C b^{3/2}(e+d\sqrt b).
+$$
+If $|\ell|t^2\le e$, then $0<b\le H$ and the difference from $F(a)=32k a^{3/2}/(3G_0\sqrt H)$ is at most $Ke$.
+:::
+
+The two local contact curves agree for small positive $t$ because both give the boundary of the same set of $w$ for which the attained upper depth equals $1$. Set $s=d\sqrt b$. The cutoff $Q+t^2s^2$ agrees exactly with the face-minimum cutoff. The centered finite-scale estimate at offset $d/s=1/\sqrt b$ becomes an estimate for $V^{\rm chart}_{t,w}/(td^3)$ after multiplication by $b^{3/2}$. For $b\le a$, this offset is on the plateau. For $a<b\le H$, it is between $1/\sqrt H$ and the plateau endpoint, so the omitted ellipse cap lies on the side $v<0$ and its exact deficit gives the second term of $F$. When $b>H$, the cap can contain points with $v>0$ and requires the positive-weight correction below. When $|\ell|t^2\le e$, the face-value estimate gives $b-a=O(e)$, while $d=O(e)$. The plateau term varies by $O(e)$ and the cap term is $O(e^{3/2})$.
+
+For fixed $\ell$ and sufficiently small positive $t$, $|\ell|t^2\le t\le e$, so the fixed-cutoff limit follows. The box coefficient describes the local contribution. For fixed $\ell$, the full-chart ratio $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The finite-scale comparison controls the first full-chart remainder in magnitude. The remainder coefficient along a general approach to contact remains open.
+
+### Uniform response across cutoff pairs
+
+::: {.theorem #thm-app-m-nyman-fixed-reference-response title="Uniform whole-chart cutoff response" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_uniform_secant"}
+Fix the radial root and take the local contact curve $W_*$ with $W_*(0)=k$, a common attainment window, and a face interval $[k-R,k+R]$. For one above-contact pair $(t,w)$, choose an attaining reference. Let $E_m$ be its face energy at the unique interior minimizer on that closed interval, and write $d=w-W_*(t)>0$. Let $V(\ell)$ be the whole signed-chart disagreement volume at the strict cutoff $Q+t^2E_m+t^4d^2\ell$.
+
+For every $L>0$ and every $\eta>0$, there is a parameter window in which $0<t$, $d>0$, and every attaining reference and every pair of distinct cutoffs $\ell_1,\ell_2\in[-L,L]$ satisfy
+$$
+\left|\frac{V(\ell_2)-V(\ell_1)}{t^3d^3(\ell_2-\ell_1)}
+-\frac{16k\sqrt a}{G_0\sqrt H}\right|<\eta .
+$$
+Both volumes use the same attaining reference and the same face minimum.
+
+:::
+
+There is no lower bound on $|\ell_2-\ell_1|$. Interchanging the cutoffs preserves the quotient. Multiplication by $\ell_2-\ell_1$ gives the fixed-pair limit for the volume difference divided by $t^3d^3$.
+
+The normalized depth levels differ by $t^2(\ell_2-\ell_1)$. In each angular slice, subtract the two exact width corrections before estimating. The resulting error is bounded by a constant times $d^2t^2$ times the width of the normalized depth band, after factoring out the angular weight. Integrate over the weighted radial shell and divide by the gap between the shifted energy levels. The radial derivative controls the shell thickness. The shifted energy has radial derivative tending to $2r$ in the elliptic polar coordinates for $Hq_1^2+Dq_2^2$. The moving feasibility line tends to $q_1-q_2=1$, tangent to the ellipse at level $a$. Outside the tangent direction the shell is eventually feasible. A uniform bound for the clipped shell per unit band width permits integration over all angles, including as the two cutoffs approach one another.
+
+::: {.theorem #thm-app-m-nyman-fixed-reference-secant-rate title="Linear error for the whole-chart cutoff secant" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecantRate.moving_cap_fixed_reference_uniform_secant_rate"}
+Under the conditions of [@thm-app-m-nyman-fixed-reference-response], for each $L>0$ there exist $C,\delta>0$ such that for $0<t<\delta$, $|w-k|<\delta$ and $d=w-W_*(t)>0$, all attaining references and all distinct $\ell_1,\ell_2\in[-L,L]$ satisfy
+$$
+\left|\frac{V(\ell_2)-V(\ell_1)}{t^3d^3(\ell_2-\ell_1)}
+-\frac{16k\sqrt a}{G_0\sqrt H}\right|\le C(t+|w-k|).
+$$
+The two volumes use the same reference and the same face minimum. The bound is uniform in the cutoff separation and in $d/t$.
+:::
+
+For a ray on which the shell meets the excluded half-plane, the crossing of the actual face has normalized energy at most $O(t^2)$ above the face minimum. The normalized level is $E_m/d^2+t^2\ell$ and the angular correction to the energy on the contributing elliptic disk is also $O(t^2)$. Quadratic growth on the face places these crossings within distance $O(t)$ of the minimizer in the chart scaled by $d$. Their radial distance from the origin is bounded below, so the discarded directions have angular measure $O(t)$.
+
+On fully retained rays, the radial derivative and the weight give an error of order $t+|w-k|$ after division by the actual energy bandwidth. The uniform integral bound per unit bandwidth controls the discarded directions. The angular slice comparison contributes an additional error of order $d^2t^2$.
+
+### Clipping error at a single cutoff
+
+::: {.theorem #thm-app-m-nyman-single-cutoff-clipping title="Cubic clipping bound for a single cutoff" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SingleCutoff.moving_cap_fixed_reference_single_cutoff_clipping"}
+Use the same above-contact parameters, attaining reference and face minimum as in [@thm-app-m-nyman-fixed-reference-response]. For a prescribed $L>0$, choose a common parameter window and a common elliptic disk $\mathcal D=\{q:Hq_1^2+Dq_2^2\le S^2\}$. Write $x$ for the reference coordinates in the scaled depth chart. At the sample $x+dq$, let $g(q)$ be the rotated separation and $c(q)$ the scaled rotated mixed term divided by $d$. Set
+$$
+U(q)=\sqrt{g(q)^2+4t^4d^2c(q)^2},\qquad
+b=E_m/d^2+t^2\ell ,
+$$
+and let $\mathcal U_\ell$ be the set of $(q,z)\in\mathcal D\times[0,1]$ satisfying
+$$
+ \frac{\mathcal E(x+dq)}{d^2}
+ -t^2\frac{2c(q)^2}{U(q)+g(q)}(1-z^2)< b ,
+$$
+where $\mathcal E$ is the normalized fixed-reference sample excess. Let $I_\ell$ be the integral of $4|c(q)|/U(q)$ over $\mathcal U_\ell$ in $dq\,dz$. There exist $C,J\ge0$ such that, for every attaining reference and every $\ell\in[-L,L]$, the part of $I_\ell$ with $q_1-q_2>(x_2-x_1)/d$ is at most $Ct^3$, and
+$$
+\left|\frac{V(\ell)}{td^3}-I_\ell\right|\le Ct^3+Jd^2t^2 .
+$$
+The constants are uniform in $d/t$.
+:::
+
+The excluded sublevel points lie beyond an actual face crossing. Quadratic growth at the face minimum confines the crossings to a tangential interval of length $O(t)$, and the contributing rays have angular measure $O(t)$. Along each of those rays, the radial derivative is bounded below near the face, so the $O(t^2)$ excess available at the crossing bounds the radial thickness by $O(t^2)$. The weight and the polar area factor are bounded on the common disk. Integrating gives the cubic loss. The separate $Jd^2t^2$ term comes from the angular slice comparison.
+
+### First variation of the volume at a single cutoff
+
+::: {.theorem #thm-app-m-nyman-cutoff-first-variation title="Uniform first variation of the signed disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/SignedVolume.moving_cap_fixed_reference_first_variation"}
+Fix a radial root and use the contact curve $W$, contact value $k$, gap $d=w-W(t)>0$, and signed disagreement volume $V(\ell)$ of [@thm-app-m-nyman-single-cutoff-clipping]. Set $a=HD/(H+D)$. There are coefficients $A_t,A_w$ depending only on the radial root such that as $(t,w)\to(0,k)$ with $t,d>0$,
+
+$$
+\frac{V(\ell)}{td^3}
+=\frac{32k\,a^{3/2}}{3G_0\sqrt H}
+ +A_t t+A_w(w-k)+o\bigl(t+|w-k|\bigr).
+$$
+
+For every fixed $L>0$, the remainder is uniform over $\ell\in[-L,L]$, all attaining references, and all positive ratios $d/t$. Each cutoff uses the face minimum associated with the same reference.
+:::
+
+Write $p=(t,w)$, $p_0=(0,k)$, and regard the uncut integral as a function $M(p,b)$ of the parameters and energy level. On each polar ray, substitute $r=R(p,b,\theta,z)u$ with $u\in[0,1]$, where $R$ is the right endpoint of the strict sublevel interval. At contact $R=\sqrt a$, and the signed factor of the mixed weight is proportional to $u\sin\theta$. Its zero set has measure zero. A common bound on the compact domain justifies integrating the pointwise derivative of the absolute weight with the other density factors.
+
+Let $B_f$ be the differential in $p$ of the normalized face energy at contact, evaluated at face coordinate $D/(H+D)$. That coordinate minimizes the contact quadratic along the face. The two coefficients evaluate the same linear functional on $v=(1,0)$ and $v=(0,1)$, respectively.
+
+$$
+v\longmapsto \mathrm D M(p_0,a)[\,v,B_fv\,].
+$$
+
+The level perturbation $t^2\ell$ and the clipping and slice errors bounded by $Ct^3+Jd^2t^2$ enter at higher order.
+
+::: {.theorem #thm-app-m-nyman-cutoff-transverse-coefficient title="Closed transverse coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TransverseCoefficient.moving_cap_fixed_reference_transverse_coefficient"}
+With the same radial root, cutoff and remainder estimate, write $C_0=32k a^{3/2}/(3G_0\sqrt H)$ and $u_*=D/(H+D)$. The coefficient of $w-k$ is
+$$
+A_w=-\frac{2C_0}{k}u_*^2 .
+$$
+:::
+
+On the zero-time line the stationary pair is $(k,w)$. The derivative of the face level at $u_*$ is $b'=-4Hu_*^3/(3k)$. In polar coordinates, with $r_0=\sqrt a$, the derivative of the radial endpoint has a constant part $b'/(2r_0)$ and a term proportional to $\cos^3\theta$. The mixed weight contributes a term proportional to $\cos\theta$, and the separation has zero transverse derivative. Both odd terms integrate to zero against $|\sin\theta|$ under the half-turn in the angle. The level slope contributes $(3b'/(2a))C_0$. Using $a=Hu_*$ gives the displayed coefficient.
+
+::: {.theorem #thm-app-m-nyman-cutoff-closed-coefficients title="Closed coefficients of the signed cutoff volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TimeCoefficient.moving_cap_fixed_reference_closed_coefficients"}
+Use the same radial root, fixed-reference face minimum and normalization of the signed volume. Write $A(\rho)=\mathrm{anchorScaleCoefficient}(\rho,1)$ and $b(\rho)=\mathrm{leadingGap}(\rho,1)$. Let $\alpha=7A(\rho)-\rho A'(\rho)$, $\gamma=2b(\rho)-\rho b'(\rho)$, and $E_{12}=k\alpha-3\gamma/(2k^4)$. The contact slope is $W_*'(0)=s=(k^2\alpha+\gamma/k^3)/(2D)-k^2$. In the uniform first-order expansion above, the two coefficients are
+$$
+A_t=C_0\left(4k-\frac{3E_{12}}{H+D}+\frac{2s u_*^2}{k}\right),
+\qquad A_w=-\frac{2C_0}{k}u_*^2 .
+$$
+The remainder is uniform for bounded cutoff parameters, every attaining reference and every positive ratio $d/t$ in the stated neighborhood.
+:::
+
+::: proof
+The time derivative of the face level is $B_t=9ka-2E_{12}u_*(1-u_*)+(4H/(3k))s u_*^3$. At a fixed angle, the time derivative of the radial endpoint is the difference between $B_t$ and the derivative of the energy at that endpoint, divided by $2\sqrt a$. The diagonal terms of the energy derivative give $7ka$ on the contact ellipse. In the weighted angular integral, reflection cancels the cross term and a half-turn cancels the cubic term. The term proportional to the first chart coordinate in the mixed-weight time derivative has zero angular mean after multiplication by the sign of the contact weight. The remaining contribution of the mixed weight is $6kC_0$, and the separation contributes $-5kC_0$. Together the mass derivative is $C_0[k+3(B_t-7ka)/(2a)]$, which reduces to the displayed formula.
+
+The full proof is checked by the Lean kernel.
+:::
+
+### Volume comparison along straight approaches to contact {#sec-app-m-nyman-cancellation-ray}
+
+Fix a slope $\lambda>s$ and approach contact along $w=k+\lambda t$. Since $W_*'(0)=s$, the gap satisfies $d=w-W_*(t)=(\lambda-s)t+o(t)$ and is positive for all sufficiently small $t>0$. The first-order coefficient in the normalized volume along this ray is $A_t+\lambda A_w$.
+
+::: {.theorem #thm-app-m-nyman-cancellation-ray title="The cancelling ray and the sign on either side" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay.moving_cap_fixed_reference_cancellation_ray"}
+For the radial root, $3/2<A_t/(C_0k)<38/25$ and $A_w<0$. The unique cancelling slope is $\lambda_*=A_t/(-A_w)>s$. For every fixed $\lambda>s$, the normalized signed disagreement volume $V(\ell)/(td^3)$ eventually exceeds $C_0$ when $\lambda<\lambda_*$ and is smaller than $C_0$ when $\lambda>\lambda_*$. At $\lambda=\lambda_*$ the difference is $o(t)$. For each fixed bounded interval of cutoff parameters, the comparisons and the remainder are uniform over that interval and all attaining references with their face minima.
+:::
+
+::: proof
+The closed formulas give $A_t+sA_w=C_0(4k-3E_{12}/(H+D))$. Rational interval evaluation on the radial-root bracket $(0.82224,0.82225)$ gives $4k-3E_{12}/(H+D)>0$ and the bounds for $A_t/(C_0k)$. The coefficient on the ray is $(\lambda_*-\lambda)(-A_w)$. For a nonzero coefficient, choose the uniform first-order error bound smaller than half its absolute value times $t$. At the cancelling slope, the linear term vanishes and the same estimate gives $o(t)$.
+
+The complete proof is checked by the Lean kernel.
+:::
+
+The fixed-sign polar integral defines the quadratic coefficient at cutoff parameter zero. The sign is taken at contact, and the face level in that integral is the smooth extension of $E(m)/d^2$ on the ray.
+
+::: {.theorem #thm-app-m-nyman-quadratic-ray title="Uniform quadratic expansion on a fixed contact ray" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion"}
+Let $\rho$ be a root of the radial numerator. On $w=k+\lambda t$ with fixed $\lambda>s$ and $d=w-W_*(t)$, write $M_\lambda(t)$ for the fixed-sign polar mass at the smooth zero-cutoff face level. Then $B_0(\lambda)=M_\lambda''(0)/2$ and
+$$
+\frac{V(\ell)}{td^3}
+=C_0+(A_t+\lambda A_w)t+
+\left(B_0(\lambda)+\frac{16k\sqrt a}{G_0\sqrt H}\ell\right)t^2+o(t^2).
+$$
+For each fixed bounded interval of cutoff parameters the remainder is uniform over that interval, all attaining references and all minima on the common face window. At $\lambda=\lambda_*$ the term proportional to $t$ vanishes.
+:::
+
+::: proof
+At contact the normalized face energy has second derivative $2(H+D)>0$ in the minimized coordinate. The implicit function theorem gives a continuously differentiable branch of stationary points. Along this branch the face derivative vanishes. The chain rule therefore gives a twice continuously differentiable extension of the normalized minimum, and the local stationary point agrees with the minimum for every attaining reference.
+
+The cutoff equation has a regular radial root near $\sqrt a$. Rescaling the radial integration interval gives a compact domain. At every zero of the contact mixed weight its first variation also vanishes. The region where the actual sign and the contact sign differ contributes $o(t^2)$ after weighting. The resulting fixed-sign integral has two continuous time derivatives and gives the zero-cutoff coefficient by Taylor expansion. The cutoff secant at the same reference and face minimum supplies the term proportional to $\ell$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Set $w(t)=k+\lambda t$ and $d(t)=w(t)-W(t)$. The polar chart is centered at the reference $X(t,w(t))$. Write $q=(r\cos\theta/\sqrt H,r\sin\theta/\sqrt D)$ and parameterize the sample segment by $y_u=X(t,w(t))+ud(t)q$ for $0\le u\le1$. Keep $t,w$ and the reference fixed when differentiating with respect to the sample depths. Write $\mathscr E$ for the normalized excess energy at the fixed reference and $\mathscr C$ for the scaled rotated mixed term. Let $g$ be the difference of the rotated matrix's diagonal entries at the endpoint $y_1$. Define
+
+$$
+\mathcal E(t,\theta,r)=\int_0^1(1-u)D_q^2\mathscr E(y_u)\,du,\qquad
+c(t,\theta,r)=\int_0^1 D_q\mathscr C(y_u)\,du.
+$$
+
+For a face level $b(t)$, the cutoff equation uses
+$$
+U(t,\theta,r)=\sqrt{g(t,\theta,r)^2+4t^4d(t)^2c(t,\theta,r)^2},
+\qquad
+F_{\theta,\beta}(t,r)=\mathcal E(t,\theta,r)
+-\frac{2t^2c(t,\theta,r)^2}{U(t,\theta,r)+g(t,\theta,r)}(1-\beta^2)-b(t).
+$$
+Rescale the radial integration to $[0,1]$. For $z\in[0,1]$ the amplitude is
+$$
+P_{\theta,z}(t,r)=\frac{4r^2 z c(t,\theta,rz)}{\sqrt H\sqrt D\,U(t,\theta,rz)}.
+$$
+Write $r_0=\sqrt a$ and evaluate the partial derivatives below at $(0,r_0)$. For each $\theta,\beta,z$ define
+$$
+d_1=-\frac{F_t}{2r_0},\qquad
+d_2=-\frac{F_{tt}+2d_1F_{tr}+2d_1^2}{2r_0},\qquad
+J(\theta,\beta,z)=P_{tt}+2d_1P_{tr}+d_1^2P_{rr}+d_2P_r.
+$$
+
+::: {.theorem #thm-app-m-nyman-quadratic-rule title="Exact quadrature for the fixed-sign polar mass" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/Quadrature/FiniteSum.fixed_sign_polar_mass_finite_quadrature_on_ray"}
+Take a root $\rho$ of the radial numerator and the corresponding balanced depth $k$. Assume $W,X,b$ are twice continuously differentiable at contact, with $W(0)=k$, $X(0,k)=(k,k)$ and $b(0)=a$. Fix any slope $\lambda$ and a radial search window $[\sqrt a/2,S]$ with $S>\sqrt a$. Define
+$$
+Q(\theta,\beta)=\tfrac9{40}J(\theta,\beta,\tfrac13)+\tfrac9{20}J(\theta,\beta,\tfrac23)+\tfrac{13}{120}J(\theta,\beta,1),\qquad
+L(\theta)=\tfrac{2Q(\theta,0)+Q(\theta,1)}3,\qquad
+R(x)=\frac{L(\arccos x)-L(-\arccos x)}{\sqrt{1-x^2}}\quad (-1<x<1).
+$$
+Let $x_\pm=\sqrt{(3\pm 2\sqrt{6/5})/7}$ and $\omega_\pm=(18\mp\sqrt{30})/36$. For $t$ near zero, evaluate $P$ along the regular root of $F_{\theta,\beta}(t,r)=0$ in the search window. Let $M(t)$ be the integral over $(-\pi,\pi)\times[0,1]^2$ of this amplitude times the contact weight, which is $1$ for $\sin\theta>0$ and $-1$ otherwise. Then
+$$
+M''(0)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R(-x_\sigma)+R(x_\sigma)\bigr).
+$$
+:::
+
+::: proof
+Differentiate $F_{\theta,\beta}(t,r(t))=0$ twice. At contact $F_r=2r_0$ and $F_{rr}=2$, which give $d_1,d_2$. The second derivative of the amplitude along this root belongs to the linear span of $z^2,z^3,z^4,\beta^2z^2$. The corresponding moments give the two inner rules. The function $L$ is a polynomial of total degree at most seven in $\cos\theta,\sin\theta$. Reflection removes even powers of sine. The denominator cancels one sine factor, and $\sin^2\theta=1-x^2$ gives a polynomial of degree at most six that agrees with $R$ on $(-1,1)$. The four-point Gauss–Legendre rule integrates this polynomial exactly. [NIST DLMF §3.5(v)](https://dlmf.nist.gov/3.5#v)
+
+The full proof is checked by the Lean kernel.
+:::
+
+For the smooth contact curve, stationary reference and zero-cutoff face level from the expansion above, $B_0(\lambda)$ is half this finite sum when $\lambda>s$. The necessary derivatives can be read from three Taylor polynomials.
+
+::: {.theorem #thm-app-m-nyman-cutoff-coefficient-series title="The cutoff coefficient from finite Taylor data" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion_with_series"}
+Take the radial root $\rho$, its balanced depth $k$, and a fixed slope $\lambda>s$. Use the face level and polar data from the uniform cutoff expansion. Write $f_{ij}$ and $p_{ij}$ for the coefficients of $t^i(r-r_0)^j$ in the quadratic Taylor polynomials of the polar cutoff $F_{\theta,\beta}$ and weight $P$, with $r_0=\sqrt a$. For each $(\theta,\beta,z)$ form
+$$
+r_1=-\frac{f_{10}}{2r_0},\qquad
+r_2=-\frac{f_{20}+f_{11}r_1+r_1^2}{2r_0},\qquad
+I(\theta,\beta,z)=p_{20}+p_{11}r_1+p_{02}r_1^2+p_{01}r_2.
+$$
+Set
+$$
+L_2(\theta)=\frac{125}{216}I(\theta,\sqrt{1/3},3/5)+\frac18 I(\theta,\sqrt{1/3},1),
+\qquad R_2(x)=\frac{L_2(\arccos x)-L_2(-\arccos x)}{\sqrt{1-x^2}}.
+$$
+Then $B_0(\lambda)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R_2(-x_\sigma)+R_2(x_\sigma)\bigr)$, with the angular nodes and weights from [@thm-app-m-nyman-quadratic-rule].
+:::
+
+::: proof
+The fourth-degree expansion of the regularized profile gives the third-degree stationary gradient. At contact the depth Hessian is diagonal with entries $2H,2D$. Successive homogeneous corrections of degrees one, two and three give the stationary depth polynomials. Factoring the reference gap along the contact curve then gives the quadratic coefficients of the distance and the extended gap ratio. The two spatial averages give the polar coefficients and the centered face coefficients $a_{ij}$, with the face coordinate centered at $D/(H+D)$. The stationary face value has quadratic coefficient $a_{20}-a_{11}^2/(4(H+D))$. It supplies the level in the polar cutoff.
+
+At contact the separation is positive. The radical correction begins above degree two, so the weight uses the separation's quadratic Taylor polynomial. Substitution of $r=r_0+r_1t+r_2t^2$ into the cutoff gives the two radius coefficients and yields $I=J/2$ in the weight. The inner rule uses the $\beta^2$ moment $1/3$ and the three radial moments $1/3,1/4,1/5$ of $z^2,z^3,z^4$. The stated nodes reproduce all four moments, so the angular sum gives the coefficient. The full proof is checked by the Lean kernel.
+:::
+
+The formula gives the coefficient for the expansion along the fixed above-contact ray, including the cancelling ray.
+
+::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray"}
+Certify the finite sum in [@thm-app-m-nyman-cutoff-coefficient-series] to decide whether $95<B_0(\lambda_*)<96$, where $\lambda_*$ is the slope that cancels the linear term.
 :::
 
 ## The deficit before saturation

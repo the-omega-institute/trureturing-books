@@ -1,0 +1,34 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .hud-tr .chip { text-transform: none; }
+.preset .code, .preset .cn, .lean, .sheet { overflow-wrap: anywhere; }
+dl.ro .v dd { color: var(--violet); }
+
+#stage { container-type: inline-size; }
+.hud-tl .big { color: var(--sigma); letter-spacing: 0.04em; }
+.hud-tr .chip { letter-spacing: 0; }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+
+#stage .hud-tl, #stage .hud-bl { z-index: 2; }
+#labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#labels span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font: 600 13px/1.25 var(--font-data);
+  text-shadow: 0 1px 3px var(--void);
+}
+@container (max-width: 560px) {
+  #labels span { font-size: 11px; }
+}
+#evidence h4 { margin: 0; }
+
+.basis { display: grid; gap: 6px; }
+.lean a { min-width: 0; }
+
+@container (max-width: 560px) {
+  .hud-tl { left: 14px; max-width: calc(100% - 28px); line-height: 1.3; }
+  .hud-tr { right: 14px; gap: 3px; }
+  .hud-tr .chip { padding: 3px 5px; }
+  .hud-tl .sub, .hud-bl { font-size: 10.5px; }
+  .hud-bl { left: 14px; right: 14px; gap: 2px 9px; }
+}

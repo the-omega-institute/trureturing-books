@@ -267,6 +267,8 @@ As the gain tends to infinity, the right side for every $\Delta>0$ tends to zero
 
 Every subsequence admits a further subsequence with the same limit, hence the whole sequence converges in $\ell^1$. Multiplication by the bounded $\tau_s/D$ and then taking a marginal give the corresponding convergence in total variation of the global raw-time arrays and mark laws. In the limiting array each $p_\ell$ is still positive and each normalized column still has strictly positive mean duration. This mean equals $\log 2$ exactly when the column puts all its mass in the $s=1/2$ row. Duration weighting preserves zero cells and requires no conditioning on them.
 
+**When the prior changes with the cutoff.** The argument above fixes both margins. [Appendix A.2 of the Gauss-state analysis](appendix-h-native-gauss-finite-energy.md#ou-apph-native-gauss-scaling) allows a sequence of full-support priors converging in $\ell^1$ with gain tending to a finite value. Equal mass on the signed occurrences with $0<|\gamma_\ell|\le T$ gives no such probability limit, since every fixed finite set of labels loses all its mass. The [conditional column argument for zero counts](appendix-h-native-zero-counting-limit.md#ou-native-zero-columns) fixes $r$, rescales at every cutoff and places the columns on a common rank interval. Even when $T\kappa_T\to\infty$, the rank first selects one overlap. Normalizing only rows of positive source mass then gives a [stationary history law with one mark retained throughout](appendix-h-native-zero-counting-limit.md#ou-native-zero-history).
+
 ### Tail comparisons at every positive gain
 
 Fix a finite positive gain and write $f_\ell(s)=T_\kappa(s,\ell)/p_\ell$. Equal heights give equal conditional duration laws. If $Y_\ell<Y_j$, then

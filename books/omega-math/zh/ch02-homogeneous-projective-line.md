@@ -43,10 +43,10 @@ $$
 在更大的有限视界 $M=\lceil z^4\rceil$（$z=2^{25}+7/16$），精确整数枚举给出一个保证分辨的有理误差预算
 
 $$
-E=\frac{z^2+(8/5)z}{M^3}.
+E=\frac{z^2+(5/3)z}{M^3}.
 $$
 
-在此误差下，每个允许的读数至多与一个斜率相容。取误差预算 $10^{-45}/M$，已有一对不同斜率可以共用一个允许的读数。将这个预算乘以 $10^{45}$，才得到精度契约 $1/M$。 [有限排除证明、完整整数枚举与共用读数见证](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
+在此误差下，每个允许的读数至多与一个斜率相容。取误差预算 $10^{-45}/M$，已有一对不同斜率可以共用一个允许的读数。将这个预算乘以 $10^{45}$，才得到精度契约 $1/M$。有限排除与共用读数的见证见 [@ex-ch02-finite-fidelity-radius]。
 
 要使上述读数真正成为射影点 $[p : q]$ 的内禀不变量，而不是依赖于具体代表元选取的坐标假象，第一道必须过的关口便是**缩放不变性**：给两个坐标同时乘以一个公共非零因子，读数必须保持不变。先看最朴素的正自然数量级缩放——下面的定理属于零公理 `OmegaInit` 与 `OmegaMath` 内核层（公理闭包为空集）：
 
@@ -136,7 +136,7 @@ $$
 因为 $p \neq 0$，平方范数 $d := \operatorname{normSq}(p, 0) = p^2$ 为严格正自然数。代入定义立得 $\kappa(p, 0) = 0/d \equiv 0$、$\operatorname{spread}(p, 0) = p^2/d = d/d \equiv 1$、$\operatorname{cayleyX}(p, 0) = (-p^2)/d \equiv -1$ 以及 $\operatorname{cayleyY}(p, 0) = 0/d \equiv 0$，全程不涉及零分母。完整证明由 Lean 内核检查。
 :::
 
-从 $[0 : 1]$ 出发，经过 $[1 : 1]$ 滑过对径极点 $[1 : 0]$，再经由下侧 $[-1 : 1]$ 折返 $[0 : 1]$。齐次坐标让对径点也有有限读数。对任意有理单位点 $(X,Y)\ne(-1,0)$，反解取 $p/q=Y/(1+X)$，清去分母即得非零齐次整数对。而 $(-1,0)$ 正由 $[1:0]$ 补上，故有理单位圆上的每个点都能如此读出。
+从 $[0 : 1]$ 出发，经过 $[1 : 1]$ 滑过对径极点 $[1 : 0]$，再经由下侧 $[-1 : 1]$ 折返 $[0 : 1]$。齐次坐标让对径点也有有限读数。对任意有理单位点 $(X,Y)\ne(-1,0)$，反解取 $p/q=Y/(1+X)$，清去分母即得非零齐次整数对。而 $(-1,0)$ 正由 $[1:0]$ 补上，故有理单位圆上的每个点都能如此读出（[`cayley_surjective`](lean:D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_surjective)）。
 
 在实圆的子空间拓扑下，$S^1(\mathbb{Q})$ 却不紧致（手工推导）。取有理数 $t_n\to\sqrt{2}$，如 $t_n=\lfloor 10^n\sqrt{2}\rfloor/10^n$。对应的有理凯莱像趋向 $(-1/3,2\sqrt{2}/3)$，后者因第二坐标无理而落在有理圆之外。实圆是 Hausdorff 空间，紧子集必闭。下图的圆周线画出有理点所在的实圆，标注的锚点才是齐次读数的具体样例。
 
@@ -165,7 +165,7 @@ $$
 $$
 括号至少为 $2u$，因为 $u\ge1$。所以该参考的最小斜率导数恰为 $(1+U^2)^{-1}$，并在 $u=U$ 取得。
 
-若读数绝对误差至多为 $\delta$，裁剪到可行值域后求逆，最坏斜率误差至多为 $(1+U^2)\delta$。固定区间并令 $\delta\downarrow0$，对任给 $0<\varepsilon<1$，取 $h=2(1-\varepsilon)(1+U^2)\delta$。由 $[U-h,U]$ 上的统一导数上界，充分小的 $\delta$ 下两端在每个参考方向上的读数差都不超过 $2\delta$。给每次查询返回两读数的中点，可让两端斜率产生完全相同的观测，最坏误差至少为 $h/2$。令 $\varepsilon\downarrow0$ 得精确首项系数 $1+U^2$。[最优有理参考的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353298783)
+若读数绝对误差至多为 $\delta$，裁剪到可行值域后求逆，最坏斜率误差至多为 $(1+U^2)\delta$。固定区间并令 $\delta\downarrow0$，对任给 $0<\varepsilon<1$，取 $h=2(1-\varepsilon)(1+U^2)\delta$。由 $[U-h,U]$ 上的统一导数上界，充分小的 $\delta$ 下两端在每个参考方向上的读数差都不超过 $2\delta$。给每次查询返回两读数的中点，可让两端斜率产生完全相同的观测，最坏误差至少为 $h/2$。令 $\varepsilon\downarrow0$ 得精确首项系数 $1+U^2$。
 
 ## 2.3 齐次圆群乘法、婆罗摩笈多—斐波那契范数乘性与有限法雷视界 {#sec-ch02-circle-multiplication}
 
@@ -200,7 +200,7 @@ $$
 把右边两项平方分别展开：第一项给出 $p_1^2 q_2^2 + q_1^2 p_2^2 + 2 p_1 q_1 p_2 q_2$，第二项给出 $q_1^2 q_2^2 + p_1^2 p_2^2 - 2 p_1 q_1 p_2 q_2$。交叉项 $\pm 2 p_1 q_1 p_2 q_2$ 精确抵消，余下四项恰好因式分解为 $(p_1^2 + q_1^2)(p_2^2 + q_2^2)$；自然数编码由 `Int.ofNat` 单射性直接承接。特别地，若两因子皆非零，则两平方范数均大于等于 $1$，其乘积必大于等于 $1$，因此乘积绝不落入 $(0, 0)$。完整证明由 Lean 内核检查。
 :::
 
-这项定理把经典分析中需要借用 $\arctan$ 与 $\pi$ 才能写出的角度叠加公式，彻底化简成了中学生也能心算的整数乘法。让我们亲手算三组例子。
+凯莱映射又把这种乘法搬成单位圆上的乘法（[`cayley_compose`](lean:D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_compose)）。经典分析中需要借用 $\arctan$ 与 $\pi$ 才能写出的角度叠加公式，就此彻底化简成了中学生也能心算的整数乘法。让我们亲手算三组例子。
 
 ::: {.example #ex-ch02-hand-calculations title="无 π 角度合成、对径往返与有限法雷视界手算（NUM）"}
 1. **两步整数乘法重现欧拉正切恒等式**：取 $[1 : 2]$（$\operatorname{normSq} = 5$，凯莱像 $(3/5, 4/5)$）与 $[1 : 3]$（$\operatorname{normSq} = 10$，凯莱像 $(4/5, 3/5)$）。执行齐次圆群乘法：
@@ -222,6 +222,8 @@ $$
 3. **有限法雷视界计数**：结合[第一章](ch01-axiom-omega-and-cic.md)的精度契约 $\varepsilon_{\mathrm{self}} = 1/M$，在 $M = 1$ 时 $\mathbb{QP}^1_{\le 1}$ 恰含 $4$ 枚基本锚点 $\{[0:1], [1:1], [1:0], [-1:1]\}$；在 $M = 2$ 时恰含 $8$ 枚互素点 $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$；一般地，记欧拉函数求和 $\Phi(M) = \sum_{j=1}^M \varphi(j)$，有限射影圆 $\mathbb{QP}^1_{\le M}$ 精确包含 $4\Phi(M)$ 个有理点，在 $M = 12$ 时恰为 $184$ 个点（`ARGUED`）。
 :::
 
+前两组算例使用的是同一个结构。把第一分量变号，$[-p:q]$ 恰好撤销 $[p:q]$ 的作用，$[0:1]$ 则什么也不改变。于是 $\odot$ 使整条射影线成为一个交换群，有理凯莱映射又把它一一对应地搬成单位圆有理点上的乘法。第二十三章补上[逆映射、同构的论证与更多手算](ch23-rational-circle-and-octahedral-cochains.md#sec-om-appd-circle-group)。乘法本身不损失精度；一旦读数带有误差、又只能取有限分母，歧义就会出现，下例算出它从多大的误差开始。
+
 ::: {.example #ex-ch02-finite-fidelity-radius title="有限法雷视界中的保真度读数歧义（NUM）"}
 以 $[0:1]$ 为参照，保真度为 $\kappa(t)=1/(1+t^2)$。按照[第一章的精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)取视界 $M$，并把状态斜率 $t$ 和允许读数都限于 $[0,1]$ 内分母至多为 $M$ 的既约分数。在绝对误差半径 $E$ 下，若两个不同斜率的闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 含有同一个允许读数，就出现歧义。记首次出现歧义的半径为 $\rho_M$。
 
@@ -231,15 +233,23 @@ $$
 \kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
 $$
 
-在下式的下界处，差值公式把搜索限制到 $|ad-bc|=1$ 和形如 $1-1/q$、$q\le M$ 的读数。整数枚举在这一误差半径排除了所有候选斜率对。两个斜率与一个共享读数给出上界。
+在下式的下界处，差值公式把搜索限制到 $|ad-bc|=1$ 和形如 $1-1/q$、$q\le M$ 的读数。取 $a<c$，记 $\sigma=ad-bc$、$\ell=c-a$、$K=d-b$、$\delta=M^{-1/4}$，并把三个分母写成 $b=M(1-B\delta)$、$d=M(1-D\delta)$、$q=M(1-Q\delta)$。误差界推出 $B+D+Q/2\le5/3+\delta$ 与 $\ell\delta=B-D+O(\delta)$，于是整数 $\varepsilon=\sigma\bigl(K^2-(q-1)\ell^2-2\sigma\ell\bigr)=\ell\delta(B+D-2Q)+O(\delta)$ 满足 $|\varepsilon|\le2$。若 $\varepsilon=0$，互素性迫使 $\ell=1$，误差随即超界（`手工推导`）。余下四种情形都落在 $5778074\le\ell\le55928527$ 内。逐个 $\ell$ 求解 $K^2\equiv\varepsilon\sigma\pmod\ell$ 及其余整除条件，得到 $242$ 组整数候选，仅六组的分母落在误差界容许的范围内，它们的误差又都超过这一半径。整数枚举由此排除了所有候选斜率对。下面两个斜率与一个共享读数给出上界。
 
 $$
-\left(1+\frac{31}{20(z+1)}\right)^2
+\begin{aligned}
+t_1&=\frac{1125899934509287}{1267650637648595324605718963767},\qquad
+t_2=\frac{1125899952588949}{1267650658004485186842879520686},\\
+r&=1-\frac{1}{1267650612769174381871473890812}.
+\end{aligned}
+$$
+
+$$
+\left(1+\frac{5}{3(z+1)}\right)^2
 < M^5\rho_M^2
-< \left(1+\frac{18197}{10000z}\right)^2.
+< \left(1+\frac{17292}{10000z}\right)^2.
 $$
 
-这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [下界的整数穷举](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [上述下界的整数排除](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [复算程序](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
+这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。
 :::
 
 ::: {.film src="the-line-that-closes"}
@@ -257,7 +267,7 @@ $$
 答案是**不能**。请回头检视 `projectiveMul` 的两个分量公式：
 
 ::: {.remark #rem-ch02-abelian-limit title="为什么一维射影闭环仍是交换世界（ARGUED）"}
-把 $(p_1, q_1)$ 与 $(p_2, q_2)$ 互换位置：第一分量 $p_2 q_1 + q_2 p_1 = p_1 q_2 + q_1 p_2$ 完全不变，第二分量 $q_2 q_1 - p_2 p_1 = q_1 q_2 - p_1 p_2$ 同样完全不变！因此，若在 $\mathbb{QP}^1$ 上由圆群乘法诱导三元比较迁移 $[a, b, c] := a \odot \bar{b} \odot c$（其中 $\bar{b} = (-p_b, q_b)$），虽然它满足[第一章](ch01-axiom-omega-and-cic.md)母公理 `AXIOM-Ω` 的法则 I 与法则 II，却恒有 $[a, b, c] = [c, b, a]$——**它永远无法满足法则 III 的非对易次序敏感性**。一维圆周只有一条旋转平面，无论怎么组合，前后顺序都可以任意交换。
+把 $(p_1, q_1)$ 与 $(p_2, q_2)$ 互换位置：第一分量 $p_2 q_1 + q_2 p_1 = p_1 q_2 + q_1 p_2$ 完全不变，第二分量 $q_2 q_1 - p_2 p_1 = q_1 q_2 - p_1 p_2$ 同样完全不变！因此，若在 $\mathbb{QP}^1$ 上由圆群乘法诱导三元比较迁移 $[a, b, c] := a \odot \bar{b} \odot c$（其中 $\bar{b} = (-p_b, q_b)$），并取保真度 $\kappa(a, b) := \kappa(a \odot \bar{b})$，虽然它满足[第一章](ch01-axiom-omega-and-cic.md)母公理 `AXIOM-Ω` 的法则 I 与法则 II，却恒有 $[a, b, c] = [c, b, a]$——**它永远无法满足法则 III 的非对易次序敏感性**。一维圆周只有一条旋转平面，无论怎么组合，前后顺序都可以任意交换。
 :::
 
 要让顺序真正产生不可抹平的几何差异——要让 `[先转 A 再转 B]` 与 `[先转 B 再转 A]` 落在彼此分离的态上——我们必须离开一维闭环，向更高维迈出一步。令人意想不到的是，二维平面同样扭不起来；几何刚性将把我们直接锁死在三维流形与规范整三元数之上。这正是[第三章](ch03-canonical-ternion-manifold.md)的主题。

@@ -208,3 +208,17 @@ $$
 | B.11 | $\mathcal{Cl}_{3,0}$ / $\mathcal{Cl}_{1,3}$ | 8 维基片凯莱表、霍奇对偶与洛伦兹李括号 | $E_a E_b = (-1)^{\operatorname{inv}(a,b)}E_{a\oplus b},\; [K_i, K_j] = -\varepsilon_{ijk}J_k$ | 定义 / 文献结果（标准克利福德代数教材恒等式） |
 
 :::
+
+---
+
+## B.7 二元域上基轴封闭乘积的雅可比判据 {#sec-appendix-b-7}
+
+本节证明[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)中锁定维数的判据：$\mathbb F_2^d$ 上基轴封闭的双线性乘积满足雅可比恒等式，当且仅当 $d=3$。
+
+设 $d\ge2$，$\mathbf e_1,\dots,\mathbf e_d$ 是 $\mathbb F_2^d$ 的标准基轴。所论的乘积 $\times$ 是双线性的，满足 $\mathbf u\times\mathbf u=\mathbf 0$（因而对称），并且任意两根不同基轴的乘积是异于二者的一根基轴。雅可比恒等式指 $\mathbf u\times(\mathbf v\times\mathbf w)+\mathbf v\times(\mathbf w\times\mathbf u)+\mathbf w\times(\mathbf u\times\mathbf v)=\mathbf 0$ 对一切 $\mathbf u,\mathbf v,\mathbf w$ 成立；由三重线性，只须在基轴上验证。
+
+**证明（`手工推导`）。** 记 $\mathbf e_i\times\mathbf e_j=\mathbf e_{i*j}$，$i*j\notin\{i,j\}$，所以 $d\ge3$；有两个变元相同时雅可比和自动为零，只须看互异的 $i,j,k$。此时三项各是一根基轴，只有当两轴之积恰为第三轴时该项为零；在 $\mathbb F_2$ 上和为零，要求非零项不出现，或恰有两个且落在同一轴。因此每个三元组里“两轴之积等于第三轴”的轴对有 $3$ 对或 $1$ 对。每对轴只为一个三元组计数，故 $\binom d3\le\binom d2$，$d\le5$。$d=3$ 时三项全为零，乘积也唯一。
+
+$d=4$ 时六对轴分给四个三元组只能是 $3+1+1+1$。设前者为 $\{1,2,3\}$；由 $\{1,2,4\}$ 与 $1,2$ 的对称性可设 $1*4=2$，于是 $2*4=3$，再由 $\{1,3,4\}$ 得 $3*4=1$。这时 $\{1,2,4\}$ 的两个非零项落在轴 $1*(2*4)=2$ 与 $4*(1*2)=1$ 上，矛盾。
+
+$d=5$ 时十对轴分给十个三元组，每个恰得一对。设 $i*j=k$，其余两轴为 $l,m$，则 $p=j*k$ 与 $q=i*k$ 都在 $\{l,m\}$ 中，并且 $i*p=j*q$。若 $p=q=l$，则 $i*l=j*l$ 不是 $i,j$，三元组 $\{i,j,l\}$ 一对也得不到，矛盾。若 $p\ne q$，可设 $p=l$、$q=m$，则 $i*l=j*m$ 只能是 $k$。对 $i*l=k$ 重复刚才的论证得 $l*k\ne i*k=m$，所以 $l*k=j$；这与 $j*k=l$ 一起使 $\{j,k,l\}$ 得到两对，矛盾。

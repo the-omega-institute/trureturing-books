@@ -11,20 +11,20 @@
 本章与[走进 Lean 4 公理圣殿（下）：从秩一玻恩归约到未读不动点与 $\psi = \psi(\psi)$](ch28-reading-frozen-proofs-ii.md)将带领读者直接走进这座 Lean 4 形式化公理圣殿的源码深处（这是一次抽样审计：两篇逐行精读 8 条代表性证明，两张审计表共列 76 条声明，集中抽检第一至六部的基石声明，远少于全书引用的全部冻结声明）：
 
 1. 在本章（上篇）中，我们逐行解剖支撑起第一部至第三部的四块基石证明：**实内积空间的平行四边形范数恒等式**、**正半定迹一矩阵的玻恩概率三公理骨架**、**支撑连通射线测试下的幺正全局相位刚性定理**，以及**有限完备正交记录测量的挤压算符幂等定理**；
-2. 我们将真实源码中的每一条策略（`parallelogram_law_with_norm`、`mul_mul_conjTranspose_same`、`Relation.ReflTransGen` 传递闭包归纳、`Finset.sum_eq_single` 正交块消去）摊开在阳光下，并给出一张覆盖第一至三部核心冻结声明的**源码行号、语句摘要哈希（`statement_id`）与形式化职责边界全景审计表**。
+2. 我们将真实源码中的核心引理链路（`parallelogram_law_with_norm`、`mul_mul_conjTranspose_same`、`Relation.ReflTransGen` 传递闭包归纳、`Finset.sum_eq_single` 正交块消去）摊开在阳光下，并给出一张覆盖第一至三部核心冻结声明的**源码行号、语句摘要哈希（`statement_id`）与形式化职责边界全景审计表**。
 
 ## 定义、定理与证明：走进 Lean 4 内核审计 {#sec-lean-kernel-audit-architecture}
 
 在 `trureturing` 仓库的冻结验证体系中，一个数学命题要想成为本书可引用的绿色定理，必须跨越三道机器铁门槛：
 
-1. **定义（Define）**：所有参与陈述的对象——如赋范内积空间 `InnerProductSpace ℝ E`、复方阵 `Matrix n n ℂ`、正半定谓词 `Matrix.PosSemidef`、记录测量结构 `IsRecordMeasurement P`——都必须在依值类型论（dependent type theory）中具备无歧义的类型构造；
-2. **定理（State）**：定理头部声明（signature）精确列出每一项类型类约束与显式前提；源码模块生成模块级的 SHA-256 语句摘要 `statement_id` 并写入 `Golden/Frozen/state/<module>.lean.json`，同一模块的多个声明可以共享这份摘要；
-3. **证明（Prove）**：证明项经 Lean 4 内核完整归约检验，严禁包含任何未证占位符 `sorry` 或非标准临时公理（源码中常以 `#print axioms` 显式核查其仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`）。
+1. **定义（Define）**：所有参与陈述的对象——如实内积空间 $(E, \langle\cdot,\cdot\rangle_{\mathbb{R}})$、复方阵空间 $M_n(\mathbb{C})$、正半定矩阵锥 $\rho \succeq 0$、完备正交记录测量族 $\{P_k\}_{k \in \kappa}$——都必须在依值类型论（dependent type theory）中具备无歧义的类型构造；
+2. **定理（State）**：定理头部声明（signature）精确列出每一项代数结构实例与显式前提；源码模块生成模块级的 SHA-256 语句摘要 `statement_id` 并写入 `Golden/Frozen/state/<module>.lean.json`，同一模块的多个声明可以共享这份摘要；
+3. **证明（Prove）**：证明项经 Lean 4 内核完整归约检验，严禁包含任何未证占位符或非标准临时公理（源码末尾均通过内核公理闭包核查确认其仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`）。
 
 让我们先审计第一部前两章的两座基石定理：实内积平行四边形定律与有限维玻恩概率骨架（本章总览图左栏）。
 
 ::: {.theorem #thm-audit-parallelogram-law title="实内积空间范数的平行四边形恒等式（内核审计版）" lean="D5/S3/QuantumContext/ParallelogramNormLaw.inner_product_norm_parallelogram_law"}
-设 $E$ 为配备实内积结构的赋范交换群（`[NormedAddCommGroup E] [InnerProductSpace ℝ E]`）。则对任意两个向量 $x, y \in E$，恒有
+设 $E$ 为配备实内积结构 $\langle\cdot,\cdot\rangle_{\mathbb{R}}$ 的赋范交换群。则对任意两个向量 $x, y \in E$，恒有
 
 $$
 \norm{x + y}^2 + \norm{x - y}^2 = 2\bigl(\norm{x}^2 + \norm{y}^2\bigr).
@@ -32,16 +32,9 @@ $$
 :::
 
 ::: proof
-在源码文件 `D5/S3/QuantumContext/ParallelogramNormLaw.lean:22` 中，完整证明脚本仅有一行精确项构造：
+在源码文件 `D5/S3/QuantumContext/ParallelogramNormLaw.lean:22` 中，该冻结声明直接由单步精确项应用定理 `parallelogram_law_with_norm`（特化至实数域 $\mathbb{R}$ 与向量 $x, y \in E$）证得。
 
-```lean
-theorem inner_product_norm_parallelogram_law {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] (x y : E) :
-    ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
-  exact parallelogram_law_with_norm ℝ x y
-```
-
-在所钉 Mathlib 的 `Mathlib.Analysis.InnerProductSpace.Basic` 中，`parallelogram_law_with_norm` 先用 `sq` 将平方改写为乘法，再调用 `parallelogram_law_with_norm_mul`；后者将范数乘积改写为自内积的实部，调用内积恒等式 `parallelogram_law`。手算时也可将和差范数平方分别按 `norm_add_sq_real` 与 `norm_sub_sq_real` 展开为 $\norm{x}^2 + 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$ 与 $\norm{x}^2 - 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$，再将正负交叉内积项 $\pm 2\langle x, y\rangle_{\mathbb{R}}$ 成对抵消。源码末尾紧接着执行 `#print axioms inner_product_norm_parallelogram_law`，确认无任何外部未证假设。完整证明由 Lean 内核检查。
+在所钉 Mathlib 的 `Mathlib.Analysis.InnerProductSpace.Basic` 中，`parallelogram_law_with_norm` 先用平方乘法展开恒等式将范数平方改写为自乘，再调用 `parallelogram_law_with_norm_mul`；后者将范数乘积改写为自内积的实部，调用内积恒等式 `parallelogram_law`。手算时也可将和差范数平方分别按 `norm_add_sq_real` 与 `norm_sub_sq_real` 展开为 $\norm{x}^2 + 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$ 与 $\norm{x}^2 - 2\langle x, y\rangle_{\mathbb{R}} + \norm{y}^2$，再将正负交叉内积项 $\pm 2\langle x, y\rangle_{\mathbb{R}}$ 成对抵消。源码末尾紧接着执行内核公理闭包核查，确认 `inner_product_norm_parallelogram_law` 无任何外部未证假设。完整证明由 Lean 内核检查。
 :::
 
 为什么 `parallelogram_law_with_norm` 与 `norm_add_sq_real` 必须先将一维向量“平方”升维到二次型，才能消去正交方向的交叉项？这里恰恰凝聚着作者在本书构思笔记中提出的深层几何综合：
@@ -83,16 +76,16 @@ $$
 $$
 :::
 
-接下来看 `D5/S3/Quantum/FiniteDimensional.lean:78` 中的玻恩概率骨架引理。源码首先对任意有限类型 `n`（`[Fintype n]`）与复方阵 $\rho, P \in M_n(\mathbb{C})$ 定义迹配对映射：
+接下来看 `D5/S3/Quantum/FiniteDimensional.lean:78` 中的玻恩概率骨架引理 `born_probability_skeleton`。源码首先对任意有限指标类型 $n$ 与复方阵 $\rho, P \in M_n(\mathbb{C})$ 定义迹配对映射：
 
 $$
 \operatorname{bornProbability}(\rho, P) = \Tr(\rho \cdot P) \in \mathbb{C}.
 $$
 
-当 $\rho$ 满足正半定条件 `hRho : rho.PosSemidef` 与迹归一化条件 `hTrace : Matrix.trace rho = 1` 时，下面的冻结引理在一个三合取命中同时证明了**单位算符归一化**、**算符加法可加性**与**自伴幂等投影算符上的非负性**（其中 $\mathbb{C}$ 上的偏序 `0 ≤ z` 来自 `open scoped ComplexOrder`，即 $\operatorname{Re} z \ge 0$ 且 $\operatorname{Im} z = 0$）。
+当 $\rho$ 满足正半定条件 $\rho \succeq 0$ 与迹归一化条件 $\Tr(\rho) = 1$ 时，下面的冻结引理在一个三合取命题中同时证明了**单位算符归一化**、**算符加法可加性**与**自伴幂等投影算符上的非负性**（其中 $\mathbb{C}$ 上的偏序 $0 \le z$ 定义为实部非负且虚部为零，即 $\operatorname{Re} z \ge 0$ 且 $\operatorname{Im} z = 0$）。
 
 ::: {.lemma #lemma-audit-born-skeleton title="正半定迹一状态诱导的玻恩概率三公理骨架（内核审计版）" lean="D5/S3/Quantum/FiniteDimensional.born_probability_skeleton"}
-设 $n$ 为具有可判等性的有限指标类型（`[Fintype n] [DecidableEq n]`），$\rho \in M_n(\mathbb{C})$ 为满足正半定性 `hRho : rho.PosSemidef` 与单位迹 `hTrace : Matrix.trace rho = 1` 的复方阵。则同时成立以下三条性质：
+设 $n$ 为具有可判等性的有限指标类型，$\rho \in M_n(\mathbb{C})$ 为满足正半定性 $\rho \succeq 0$ 与单位迹 $\Tr(\rho) = 1$ 的复方阵。则同时成立以下三条性质：
 
 1. **全空间归一化**：$\operatorname{bornProbability}(\rho, 1) = 1$；
 2. **算符有限可加性**：对任意 $P, Q \in M_n(\mathbb{C})$，
@@ -108,13 +101,13 @@ $$
 ::: proof
 在 `D5/S3/Quantum/FiniteDimensional.lean:78` 中：
 
-- 第一合取项由 `simpa [bornProbability] using hTrace` 直接利用 $\rho \cdot 1 = \rho$ 与 $\Tr(\rho) = 1$ 证毕；
-- 第二合取项对任意 $P, Q$ 调用 `simp [bornProbability, Matrix.mul_add]`，由矩阵左分配律 $\rho(P+Q) = \rho P + \rho Q$ 与迹的线性性 $\Tr(A + B) = \Tr(A) + \Tr(B)$ 证毕；
-- 第三合取项是全证明的核心技艺：要证 $\Tr(\rho P) \ge 0$，不能直接从非厄米乘积 $\rho P$ 下手，而是利用自伴性 $P^* = P$（`hConjTranspose`）与幂等性 $P^2 = P$（`hIdempotent`），构造**双侧三明治压缩矩阵** $P \rho P^*$！由 Mathlib 定理 `hRho.mul_mul_conjTranspose_same P`，正半定矩阵 $\rho$ 经任意矩阵 $P$ 共轭压缩后仍正半定（`hCompressed : (P * rho * Pᴴ).PosSemidef`）。再利用迹的循环置换律 `Matrix.trace_mul_cycle` 建立四步 `calc` 链：
+- 第一合取项展开 $\operatorname{bornProbability}$ 定义后，直接利用右单位元律 $\rho \cdot 1 = \rho$ 与单位迹假设 $\Tr(\rho) = 1$ 证毕；
+- 第二合取项对任意 $P, Q \in M_n(\mathbb{C})$ 调用矩阵左分配律 `Matrix.mul_add`（$\rho(P+Q) = \rho P + \rho Q$）与迹的线性性 $\Tr(A + B) = \Tr(A) + \Tr(B)$ 证毕；
+- 第三合取项是全证明的核心技艺：要证 $\Tr(\rho P) \ge 0$，不能直接从非厄米乘积 $\rho P$ 下手，而是利用共轭转置自伴性 $P^* = P$ 与幂等性 $P^2 = P$，构造**双侧三明治压缩矩阵** $P \rho P^*$！由 Mathlib 定理 `mul_mul_conjTranspose_same`，正半定矩阵 $\rho \succeq 0$ 经任意矩阵 $P$ 共轭压缩后仍保持正半定（$P \rho P^* \succeq 0$）。再利用迹的循环置换律 `Matrix.trace_mul_cycle` 与交换律 `Matrix.trace_mul_comm` 建立四步等式链：
   $$
   \Tr(P \rho P^*) = \Tr(P^* P \rho) = \Tr(P P \rho) = \Tr(P \rho) = \Tr(\rho P),
   $$
-  最后由正半定矩阵的迹非负定理 `exact hCompressed.trace_nonneg` 一举证得 $0 \le \operatorname{bornProbability}(\rho, P)$！
+  最后由正半定矩阵的迹非负定理 `PosSemidef.trace_nonneg` 一举证得 $0 \le \operatorname{bornProbability}(\rho, P)$！
 
 完整证明由 Lean 内核检查。
 :::
@@ -127,16 +120,16 @@ $$
 
 现在我们转向两道在几何与观察者条件化中最具代表性的结构性定理（本章总览图中栏与右栏）。
 
-第一道来自 `D5/S3/Quantum/Foundation/RayPhaseRigidity.lean:97`。在量子基础中，如果一个幺正算符 $A \in U(\iota, \mathbb{C})$ 把所有坐标基向量 $\vv{e}_i = \operatorname{Pi.single}\,i\,1$ 都留在各自的复射线上（`PreservesRay A x` 定义为 $A *_{v} x \in \operatorname{Submodule.span}\,\mathbb{C}\,\{x\}$），那么 $A$ 必然是对角矩阵；但怎样保证所有对角元 $A_{ii}$ 都等于**同一个**单位模长全局相位 $c \in \mathbb{C}$（$\norm{c} = 1$，$A = c \bullet I$）？
+第一道来自 `D5/S3/Quantum/Foundation/RayPhaseRigidity.lean:97`。在量子基础中，如果一个幺正算符 $A \in U(\iota, \mathbb{C})$ 把所有坐标基向量 $\vv{e}_i = \operatorname{Pi.single}\,i\,1$ 都留在各自的复射线上（射线保持谓词 $\operatorname{PreservesRay}(A, x)$ 定义为 $A *_{v} x \in \operatorname{Submodule.span}\,\mathbb{C}\,\{x\}$），那么 $A$ 必然是对角矩阵；但怎样保证所有对角元 $A_{ii}$ 都等于**同一个**单位模长全局相位 $c \in \mathbb{C}$（$\norm{c} = 1$，$A = c \bullet I$）？
 
-很多非形式化文献粗糙地要求“提供一根所有分量全不为零的满支撑测试态”，但真实物理耦合图往往是稀疏的！`RayPhaseRigidity.lean` 给出了一个远为精炼的图论充分条件——**支撑连通性（`RaySupportConnected tests`）**：在 $A$ 保持所有坐标射线与每条测试射线的前提下，只要测试态集合 `tests` 中两两同时非零的坐标对 $(i, j)$（即 $\exists x \in \mathrm{tests},\; x_i \neq 0 \land x_j \neq 0$）生成的自反传递闭包 `Relation.ReflTransGen` 连通了所有坐标，哪怕没有任何一根测试态具有满支撑，幺正矩阵 $A$ 也必然刚性坍缩为单一全局相位倍乘算子 $c \bullet I$（甚至在零维空指标类型 $\iota = \varnothing$ 下也无懈可击）！
+很多非形式化文献粗糙地要求“提供一根所有分量全不为零的满支撑测试态”，但真实物理耦合图往往是稀疏的！`RayPhaseRigidity.lean` 给出了一个远为精炼的图论充分条件——**支撑连通性** $\operatorname{RaySupportConnected}(\mathrm{tests})$：在 $A$ 保持所有坐标射线与每条测试射线的前提下，只要测试态集合 $\mathrm{tests}$ 中两两同时非零的坐标对 $(i, j)$（即 $\exists x \in \mathrm{tests},\; x_i \neq 0 \land x_j \neq 0$）生成的自反传递闭包 `Relation.ReflTransGen` 连通了所有坐标，哪怕没有任何一根测试态具有满支撑，幺正矩阵 $A$ 也必然刚性坍缩为单一全局相位倍乘算子 $c \bullet I$（甚至在零维空指标类型 $\iota = \varnothing$ 下也无懈可击）！
 
 ::: {.proposition #prop-audit-ray-phase-rigidity title="坐标射线与支撑连通测试族下的幺正全局相位刚性定理" lean="D5/S3/Quantum/Foundation/RayPhaseRigidity.unitary_phase_of_connected_ray_tests"}
-设 $\iota$ 为具有可判等性的有限指标类型（`[Fintype ι] [DecidableEq ι]`），$A \in M_\iota(\mathbb{C})$ 为幺正矩阵（`hA : A ∈ Matrix.unitaryGroup ι ℂ`），$\mathrm{tests} \subseteq (\iota \to \mathbb{C})$ 为一组测试向量族。若同时满足：
+设 $\iota$ 为具有可判等性的有限指标类型，$A \in U(\iota, \mathbb{C}) \subseteq M_\iota(\mathbb{C})$ 为幺正矩阵，$\mathrm{tests} \subseteq (\iota \to \mathbb{C})$ 为一组测试向量族。若同时满足：
 
-1. **坐标射线保持**（`hcoord`）：对一切 $i \in \iota$，$\operatorname{PreservesRay}\bigl(A, \operatorname{Pi.single}\,i\,1\bigr)$；
-2. **测试射线保持**（`htests`）：对一切 $x \in \mathrm{tests}$，$\operatorname{PreservesRay}(A, x)$；
-3. **测试支撑图连通**（`hconnect`）：$\operatorname{RaySupportConnected}(\mathrm{tests})$；
+1. **坐标射线保持**：对一切 $i \in \iota$，$\operatorname{PreservesRay}\bigl(A, \operatorname{Pi.single}\,i\,1\bigr)$；
+2. **测试射线保持**：对一切 $x \in \mathrm{tests}$，$\operatorname{PreservesRay}(A, x)$；
+3. **测试支撑图连通**：$\operatorname{RaySupportConnected}(\mathrm{tests})$；
 
 则存在单位模长复标量 $c \in \mathbb{C}$，使得
 
@@ -149,12 +142,12 @@ $$
 在 `D5/S3/Quantum/Foundation/RayPhaseRigidity.lean:97` 中，证明分两阶段推进：
 
 1. **私有核心引理 `coordinate_shape_of_connected_ray_tests`**：
-   - 先证非对角元全为零（`hoff : ∀ i j, i ≠ j → A i j = 0`）：对任意 $j \in \iota$，由 `hcoord j` 知存在 $d \in \mathbb{C}$ 使 $A *_{v} \vv{e}_j = d\vv{e}_j$；取第 $i \neq j$ 分量得 $A_{ij} = d \cdot 0 = 0$。
-   - 再证单步支撑重叠传递（`hstep`）：若存在 $x \in \mathrm{tests}$ 使 $x_i \neq 0$ 且 $x_j \neq 0$，由 `htests x hx` 知存在 $d \in \mathbb{C}$ 使 $A *_{v} x = d x$。因 $A$ 已是对角阵（非对角项由 `Finset.sum_eq_single k` 与 `hoff` 消去），第 $k$ 分量满足 $A_{kk} x_k = d x_k$；当 $x_k \neq 0$ 时由右消去律 `mul_right_cancel₀` 得 $A_{kk} = d$，故 $A_{ii} = d = A_{jj}$！
-   - 随后对传递闭包 `Relation.ReflTransGen` 施行归纳（`induction hij with | refl => rfl | @tail j k _ hjk ih => exact ih.trans (hstep j k hjk)`），证得对一切 $i, j \in \iota$ 均有 $A_{ii} = A_{jj}$。
-2. **主定理组装与空类型分支防御**：调用 `cases isEmpty_or_nonempty ι`：
-   - 若 $\iota$ 为空类型（`inl hempty`），直接取 $c = 1$，由 `norm_one` 与空矩阵唯一性 `Subsingleton.elim _ _` 证毕；
-   - 若 $\iota$ 非空（`inr hnonempty`），用 `Classical.choice hnonempty` 选出一个基准坐标 `base : ι`，令 $c = A_{\mathrm{base},\mathrm{base}}$。由对角元全相等与非对角元全为零证得 `hscalar : A = c • 1`。最后将其代入幺正群条件 $A^* A = 1$（`Matrix.mem_unitaryGroup_iff'.mp hA`），在 `(base, base)` 分量处取出 $\bar{c} c = 1$，两边取范数由 `norm_mul, norm_star, norm_one` 与 `nlinarith [norm_nonneg c]` 推出 $\norm{c} = 1$。
+   - 先证非对角元全为零（$\forall i \neq j,\; A_{ij} = 0$）：对任意 $j \in \iota$，由坐标射线保持假设知存在 $d \in \mathbb{C}$ 使 $A *_{v} \vv{e}_j = d\vv{e}_j$；取第 $i \neq j$ 分量得 $A_{ij} = d \cdot 0 = 0$。
+   - 再证单步支撑重叠传递：若存在 $x \in \mathrm{tests}$ 使 $x_i \neq 0$ 且 $x_j \neq 0$，由测试射线保持假设知存在 $d \in \mathbb{C}$ 使 $A *_{v} x = d x$。因 $A$ 已是对角阵（非对角项由单点求和消去引理 `Finset.sum_eq_single` 结合非对角零元消去），第 $k$ 分量满足 $A_{kk} x_k = d x_k$；当 $x_k \neq 0$ 时由右消去律 `mul_right_cancel₀` 得 $A_{kk} = d$，故 $A_{ii} = d = A_{jj}$！
+   - 随后对自反传递闭包 `Relation.ReflTransGen` 施行结构归纳（自反基底直取等号自反，传递延拓步将归纳假设与单步重叠相等拼接），证得对一切 $i, j \in \iota$ 均有 $A_{ii} = A_{jj}$。
+2. **主定理组装与空类型分支防御**：按 `isEmpty_or_nonempty` 对指标集 $\iota$ 分空与非空两支讨论：
+   - 若 $\iota$ 为空类型，直接取 $c = 1$，由 `norm_one` 与空矩阵类型的单元素唯一性证毕；
+   - 若 $\iota$ 非空，利用选择公理 `Classical.choice` 取定一个基准指标 $i_0 \in \iota$，令 $c = A_{i_0, i_0}$。由对角元全相等与非对角元全为零证得标量倍乘等式 $A = c \bullet 1$。最后将其代入幺正群充要条件 `Matrix.mem_unitaryGroup_iff'` 给出的 $A^* A = 1$，在 $(i_0, i_0)$ 对角分量处取出 $\bar{c} c = 1$，两边取模并结合 `norm_one` 与非负范数平方根唯一性即得 $\norm{c} = 1$。
 
 完整证明由 Lean 内核检查。
 :::
@@ -165,14 +158,14 @@ $$
 
 第二道结构定理来自 `D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.lean:30`，它把[第三章](ch03-projectors-and-duality.md)与[第四章](ch04-decoherence.md)中的“未读测量（吕德斯挤压信道）做两次等于做一次”提升为任意有限结果集 $\kappa$ 上的算子函数复合等式。
 
-在母模块 `D5/S3/Observer/Conditioning.lean` 中，记录测量 `IsRecordMeasurement P` 包含四条公理：`selfAdjoint`（$\forall k, P_k^* = P_k$）、`idempotent`（$\forall k, P_k^2 = P_k$）、`orthogonal`（$\forall k \neq l, P_k P_l = 0$）与 `complete`（$\sum_k P_k = 1$）；未读测量映射定义为
+在母模块 `D5/S3/Observer/Conditioning.lean` 中，完备正交记录测量谓词 $\operatorname{IsRecordMeasurement}(P)$ 包含四条公理：自伴性（$\forall k, P_k^* = P_k$）、幂等性（$\forall k, P_k^2 = P_k$）、两两正交性（$\forall k \neq l, P_k P_l = 0$）与完备分解性（$\sum_k P_k = 1$）；未读测量映射定义为
 
 $$
 \operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k.
 $$
 
 ::: {.corollary #cor-audit-pinching-idempotent title="有限完备正交记录测量挤压映射的函数复合幂等定理" lean="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"}
-设 $n$ 为具有可判等性的有限指标类型（`[Fintype n] [DecidableEq n]`），$\kappa$ 为有限结果类型（`[Fintype kappa]`），$P : \kappa \to M_n(\mathbb{C})$ 满足记录测量条件 `hP : IsRecordMeasurement P`。则未读状态映射作为 $M_n(\mathbb{C})$ 上的自映射满足函数复合幂等恒等式：
+设 $n$ 为具有可判等性的有限指标类型，$\kappa$ 为有限结果类型，$P : \kappa \to M_n(\mathbb{C})$ 满足完备正交记录测量条件 $\operatorname{IsRecordMeasurement}(P)$。则未读状态映射作为 $M_n(\mathbb{C})$ 上的自映射满足函数复合幂等恒等式：
 
 $$
 \operatorname{Function.comp}\bigl(\operatorname{unreadState}(P),\; \operatorname{unreadState}(P)\bigr) = \operatorname{unreadState}(P).
@@ -180,13 +173,13 @@ $$
 :::
 
 ::: proof
-在 `FiniteRecordPinchingIdempotence.lean:30` 中，证明通过函数外延性 `funext rho` 直接调用 `Conditioning.lean:98` 的逐点幂等定理 `exact unreadState_idempotent hP rho`。而在 `Conditioning.lean` 中，`unreadState_idempotent` 的证明依赖私有引理 `left_project_unread`：
+在 `FiniteRecordPinchingIdempotence.lean:30` 中，证明通过函数外延性将复合等式化归为 `Conditioning.lean:98` 对任意状态 $\rho$ 的逐点幂等定理 `unreadState_idempotent`。而在 `Conditioning.lean` 中，`unreadState_idempotent` 的证明依赖私有左吸收引理 `left_project_unread`：
 
 $$
 P_k \cdot \operatorname{unreadState}(P, \rho) = P_k \cdot \Bigl(\sum_{l \in \kappa} P_l \rho P_l\Bigr) = \sum_{l \in \kappa} (P_k P_l)\rho P_l.
 $$
 
-由 `Finset.sum_eq_single k`，当 $l \neq k$ 时正交性 `hP.orthogonal k l` 使 $(P_k P_l)\rho P_l = 0$ 整项消失；仅剩 $l = k$ 项 $(P_k P_k)\rho P_k$，再由幂等性 `hP.idempotent k` 化为 $P_k \rho P_k$。随后在 `unreadState_idempotent` 中右乘 $P_k$ 并再次应用 `hP.idempotent k`，即得
+由单点求和筛除引理 `Finset.sum_eq_single`，当 $l \neq k$ 时两两正交条件 $P_k P_l = 0$ 使 $(P_k P_l)\rho P_l = 0$ 整项消失；仅剩 $l = k$ 项 $(P_k P_k)\rho P_k$，再由投影幂等性 $P_k^2 = P_k$ 化为 $P_k \rho P_k$。随后在 `unreadState_idempotent` 中右乘 $P_k$ 并再次应用 $P_k^2 = P_k$，即得
 
 $$
 \sum_{k \in \kappa} P_k \cdot \operatorname{unreadState}(P, \rho) \cdot P_k = \sum_{k \in \kappa} (P_k \rho P_k) P_k = \sum_{k \in \kappa} P_k \rho P_k = \operatorname{unreadState}(P, \rho).
@@ -203,10 +196,10 @@ $$
 
 为了帮助读者养成直接阅读 Lean 4 源码的能力，我们将上面四条定理在 `trureturing` 中的核心证明机制总结为四条通用证明设计模式：
 
-1. **有限维矩阵与向量的情形穷举模式（`ext i j; fin_cases i <;> fin_cases j`）**：在 `FiniteDimensional.lean`、`QubitBloch.lean` 与 `ActualPureQubitGeometry.lean` 中，具体固定维数（如 `Fin 2` 或 `Fin 3`）的代数恒等式常先通过外延性 `ext` 化归到矩阵元，再由 `fin_cases` 展开有限求和 `Fin.sum_univ_two` / `Fin.sum_univ_three`，最后交由交换环规范化决策过程 `ring` 完成零误差代数相消；
-2. **正半定性的三明治共轭传递模式（`hRho.mul_mul_conjTranspose_same P`）**：在证明玻恩概率非负性（[@lemma-audit-born-skeleton]）与条件态正半定性（[下篇](ch28-reading-frozen-proofs-ii.md) [@prop-audit-conditional-state]）时，从不直接对非自伴乘积 $\rho P$ 作谱分解，而是利用幂等自伴性 $P = P^* P$ 与迹的循环律 `Matrix.trace_mul_cycle` 将 $\Tr(\rho P)$ 改写为对称压缩矩阵 $\Tr(P \rho P^*)$，从而直接援引正半定锥在共轭压缩 $X \mapsto P X P^*$ 下的封闭性；
-3. **有限和式的单点筛除模式（`Finset.sum_eq_single k`）**：在 `RayPhaseRigidity.lean`（对角矩阵乘向量）与 `Conditioning.lean`（正交投影块相乘）中，每当需要将有限求和 $\sum_{l} F(k, l)$ 坍缩为对角单点项 $F(k, k)$ 时，一律调用 `Finset.sum_eq_single k`，将证明拆分为两条干净的子目标：其一是异指标消去 `∀ l ≠ k, F(k, l) = 0`，其二是荒谬边界排除 `k ∉ Finset.univ → F(k, k) = 0`；
-4. **稀疏连通图的自反传递闭包归纳模式（`Relation.ReflTransGen`）**：在 [@prop-audit-ray-phase-rigidity] 中，局部两两重叠关系 `∃ x ∈ tests, x i ≠ 0 ∧ x j ≠ 0` 通过 `Relation.ReflTransGen` 提升为全局连通性，证明只需对 `refl`（自反步 `rfl`）与 `tail`（单步延拓 `ih.trans (hstep j k hjk)`）做两行结构归纳，就将局部对角元相等 $A_{jj} = A_{kk}$ 传遍整张连通图！
+1. **有限维矩阵与向量的逐分量穷举模式**：在 `FiniteDimensional.lean`、`QubitBloch.lean` 与 `ActualPureQubitGeometry.lean` 中，具体固定低维指标（如二元集 $\{0, 1\}$ 或三元集 $\{0, 1, 2\}$）的代数恒等式常先通过矩阵外延性化归到各矩阵元，再按 `Fin.sum_univ_two` 或 `Fin.sum_univ_three` 展开有限求和，最后交由交换环多项式规范化完成零误差代数相消；
+2. **正半定性的三明治共轭传递模式（`mul_mul_conjTranspose_same`）**：在证明玻恩概率非负性（[@lemma-audit-born-skeleton]）与条件态正半定性（[下篇](ch28-reading-frozen-proofs-ii.md) [@prop-audit-conditional-state]）时，从不直接对非自伴乘积 $\rho P$ 作谱分解，而是利用幂等自伴性 $P = P^* P$ 与迹的循环律 `Matrix.trace_mul_cycle` 将 $\Tr(\rho P)$ 改写为对称压缩矩阵 $\Tr(P \rho P^*)$，从而直接援引正半定锥在共轭压缩 $X \mapsto P X P^*$ 下的封闭性；
+3. **有限和式的单点筛除模式（`Finset.sum_eq_single`）**：在 `RayPhaseRigidity.lean`（对角矩阵乘向量）与 `Conditioning.lean`（正交投影块相乘）中，每当需要将有限求和 $\sum_{l} F(k, l)$ 坍缩为对角单点项 $F(k, k)$ 时，一律调用 `Finset.sum_eq_single`，将证明拆分为两条干净的子目标：其一是异指标消去（对一切 $l \neq k$ 有 $F(k, l) = 0$），其二是指标不在全集时的真空边界排除；
+4. **稀疏连通图的自反传递闭包归纳模式（`Relation.ReflTransGen`）**：在 [@prop-audit-ray-phase-rigidity] 中，局部两两重叠关系（$\exists x \in \mathrm{tests},\; x_i \neq 0 \land x_j \neq 0$）通过 `Relation.ReflTransGen` 提升为全局连通性，证明只需对自反基底与单步传递延拓做两步结构归纳，就将局部对角元相等 $A_{jj} = A_{kk}$ 传遍整张连通图！
 
 ## 第一至三部冻结声明全景审计表 {#sec-parts-i-to-iii-frozen-audit-table}
 
@@ -224,13 +217,13 @@ $$
 | Ch 3 | [`D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.finite_memory_history_capacity`](lean:D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.finite_memory_history_capacity) | [{source}](lean:D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.finite_memory_history_capacity) | [{statement_id}](lean:D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.finite_memory_history_capacity) | $N$ 个密度矩阵被 $N$ 结果 POVM 完美区分（$\Tr(E_j\rho_i)=\delta_{ij}$）则 $N \le d$ |
 | Ch 3 | [`D5/S3/QuantumBounds/CollisionEntropyUncertainty.collision_entropy_uncertainty`](lean:D5/S3/QuantumBounds/CollisionEntropyUncertainty.collision_entropy_uncertainty) | [{source}](lean:D5/S3/QuantumBounds/CollisionEntropyUncertainty.collision_entropy_uncertainty) | [{statement_id}](lean:D5/S3/QuantumBounds/CollisionEntropyUncertainty.collision_entropy_uncertainty) | $d+1$ 个 $d$ 结果分布的碰撞和为 $1+P$ 时 $\sum_b H(p_b) \ge (d+1)\ln\frac{d+1}{1+P}$ |
 | Ch 4 | [`D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal`](lean:D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal) | [{source}](lean:D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal) | [{statement_id}](lean:D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal) | 非选择性记录边缘态与对角退相干混合态恒等 |
-| Ch 4 | [`D5/S3/HilbertOperators/Stinespring.stinespring_dilation`](lean:D5/S3/HilbertOperators/Stinespring.stinespring_dilation) | [{source}](lean:D5/S3/HilbertOperators/Stinespring.stinespring_dilation) | [{statement_id}](lean:D5/S3/HilbertOperators/Stinespring.stinespring_dilation) | 完全正映射 `φ : A →CP (H →L[ℂ] H)` 存在希尔伯特空间 $K$、保幺 \*-同态 $\pi$ 与有界算子 $V$，使 $\varphi(a)x = V^{\dagger}\pi(a)Vx$ |
+| Ch 4 | [`D5/S3/HilbertOperators/Stinespring.stinespring_dilation`](lean:D5/S3/HilbertOperators/Stinespring.stinespring_dilation) | [{source}](lean:D5/S3/HilbertOperators/Stinespring.stinespring_dilation) | [{statement_id}](lean:D5/S3/HilbertOperators/Stinespring.stinespring_dilation) | 完全正映射 $\varphi : A \to_{\mathrm{CP}} \mathcal{B}(H)$ 存在希尔伯特空间 $K$、保幺 \*-同态 $\pi$ 与有界算子 $V$，使 $\varphi(a)x = V^{\dagger}\pi(a)Vx$ |
 | Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance) | 定义：$\operatorname{traceDistance}(\rho,\sigma)=\tfrac12\operatorname{traceNorm}(\rho-\sigma)$ |
 | Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_nonneg`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_nonneg) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_nonneg) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_nonneg) | $0 \le \operatorname{traceDistance}(\rho,\sigma)$ |
 | Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_symm`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_symm) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_symm) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_symm) | $\operatorname{traceDistance}(\rho,\sigma)=\operatorname{traceDistance}(\sigma,\rho)$ |
 | Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_triangle`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_triangle) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_triangle) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_triangle) | 迹距离的三角不等式 |
 | Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_le_one`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_le_one) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_le_one) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_le_one) | $\operatorname{traceDistance}(\rho,\sigma)\le 1$ |
-| Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract) | 任意 `QuantumChannel ι ι` 下迹距离不增 |
+| Ch 4 | [`D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract`](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract) | [{source}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract) | [{statement_id}](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_contract) | 任意有限维保迹完全正量子信道（$M_\iota(\mathbb{C}) \to M_\iota(\mathbb{C})$）下迹距离不增 |
 | Ch 5 | [`D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) | [{source}](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) | [{statement_id}](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) | 圆上平方映射：路径提升存在且唯一、无连续整体截面、整圈回路的提升从 $1$ 到 $-1$ |
 | Ch 5 | [`D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) | [{source}](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) | [{statement_id}](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) | 不存在连续 $s : S^1 \to S^1$ 使 $s(z)^2 = z$ |
 | Ch 6 | [`D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity) | [{source}](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity) | [{statement_id}](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity) | 两向量的拉格朗日—格拉姆面积平方恒等式（任意有限坐标集） |
@@ -252,8 +245,8 @@ $$
 ::: {.example #ex-lean-audit-part1-3 title="前提变异测试：当测试支撑图断开时，相位刚性定理在哪一步失效？"}
 考察 [@prop-audit-ray-phase-rigidity] 在二维空间 $\iota = \operatorname{Fin} 2 = \{0, 1\}$ 上的情形：
 
-1. **当 `RaySupportConnected tests` 成立时**：取单元素测试集 $\mathrm{tests} = \{x\}$，其中 $x = (1, 1)$ 满足 $x_0 = 1 \neq 0$ 且 $x_1 = 1 \neq 0$。若幺正矩阵 $A \in U(2, \mathbb{C})$ 保持两根坐标射线 $\vv{e}_0 = (1, 0)$ 与 $\vv{e}_1 = (0, 1)$，并保持测试射线 $x = (1, 1)$，则 `hoff` 先迫使 $A = \operatorname{diag}(c_0, c_1)$；接着 `hstep 0 1` 将 $A *_{v} (1, 1) = (c_0, c_1) = d(1, 1)$ 的两个分量通过右消去律 `mul_right_cancel₀` 锁在一起，给出 $c_0 = d = c_1$，故 $A = c_0 I_2$（$|c_0| = 1$）。
-2. **当 `RaySupportConnected tests` 被移除或断开时**：设 $\mathrm{tests} = \{\vv{e}_0, \vv{e}_1\}$，没有任何一个测试向量在坐标 $0$ 与 $1$ 处**同时非零**。此时 `Relation.ReflTransGen (fun i j => ∃ x ∈ tests, x i ≠ 0 ∧ x j ≠ 0) 0 1` 不成立！在物理上，相位门 $A = \operatorname{diag}(1, i) \in U(2, \mathbb{C})$ 保持 $\vv{e}_0$ 与 $\vv{e}_1$ 的射线不变，但它显然不是标量矩阵 $c I_2$。源码中的 `hconnect : RaySupportConnected tests` 恰恰在 `hchain (hconnect i j)` 这一行严丝合缝地堵住了“不连通子空间各自携带独立相对相位”的反例漏洞！
+1. **当支撑连通条件 $\operatorname{RaySupportConnected}(\mathrm{tests})$ 成立时**：取单元素测试集 $\mathrm{tests} = \{x\}$，其中 $x = (1, 1)$ 满足 $x_0 = 1 \neq 0$ 且 $x_1 = 1 \neq 0$。若幺正矩阵 $A \in U(2, \mathbb{C})$ 保持两根坐标射线 $\vv{e}_0 = (1, 0)$ 与 $\vv{e}_1 = (0, 1)$，并保持测试射线 $x = (1, 1)$，则非对角零元步骤先迫使 $A = \operatorname{diag}(c_0, c_1)$；接着坐标 $(0, 1)$ 间的单步重叠传递将 $A *_{v} (1, 1) = (c_0, c_1) = d(1, 1)$ 的两个分量通过右消去律 `mul_right_cancel₀` 锁在一起，给出 $c_0 = d = c_1$，故 $A = c_0 I_2$（$|c_0| = 1$）。
+2. **当支撑连通条件 $\operatorname{RaySupportConnected}(\mathrm{tests})$ 被移除或断开时**：设 $\mathrm{tests} = \{\vv{e}_0, \vv{e}_1\}$，没有任何一个测试向量在坐标 $0$ 与 $1$ 处**同时非零**。此时两两重叠关系在坐标 $0$ 与 $1$ 之间的自反传递闭包 `Relation.ReflTransGen` 不成立！在物理上，相位门 $A = \operatorname{diag}(1, i) \in U(2, \mathbb{C})$ 保持 $\vv{e}_0$ 与 $\vv{e}_1$ 的射线不变，但它显然不是标量矩阵 $c I_2$。证明中的支撑连通前提与传递闭包归纳步恰恰在此严丝合缝地堵住了“不连通子空间各自携带独立相对相位”的反例漏洞！
 :::
 
 ::: {.figure src="ch27-ray-counterexample"}
@@ -263,7 +256,7 @@ $$
 ::: {.remark #rem-lean-kernel-trust-boundary-literature title="依值类型论内核、德布鲁因准则与物理语义边界（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 关于交互式定理证明器 Lean 4 的逻辑基础与形式化信任边界，其计算机科学文献归属如下：
 
-1. **构造演算与 Lean 4 内核架构**（参见 L. de Moura & S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28, LNAI **12699**, 625–635, 2021, DOI [10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37)；以及 M. Carneiro, *The Type Theory of Lean*, MS thesis, Carnegie Mellon University, 2019）：Lean 4 基于带归纳类型的依值类型论（Calculus of Inductive Constructions），遵循**德布鲁因准则（de Bruijn criterion）**：无论外部自动化策略（如 `simp`、`ring`、`linarith`、`nlinarith`）多么复杂，它们生成的底层证明项都必须交由极小、独立的类型检查内核（kernel）逐项归约核验。
+1. **构造演算与 Lean 4 内核架构**（参见 L. de Moura & S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28, LNAI **12699**, 625–635, 2021, DOI [10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37)；以及 M. Carneiro, *The Type Theory of Lean*, MS thesis, Carnegie Mellon University, 2019）：Lean 4 基于带归纳类型的依值类型论（Calculus of Inductive Constructions），遵循**德布鲁因准则（de Bruijn criterion）**：无论外部等式化简、交换环规范化或线性与非线性算术自动化决策过程多么复杂，它们生成的底层证明项都必须交由极小、独立的类型检查内核（kernel）逐项归约核验。
 2. **形式化数学与物理诠释的诚实分界**：Lean 4 内核百分之百担保的是**从定义与显式前提（hypotheses）到定理结论（conclusion）的形式逻辑必然性**；至于“物理实验中的超导量子比特是否满足无退相干孤立二能级近似”或“经典散文标签如何类比日常经验”，则属于物理建模与教学解释层，绝不冒充内核定理本身。
 3. **勾股定理、$\sqrt{2}$ 无理性、佩尔方程与超越数定理的经典文献归属 vs. 哲学综合边界**：
    - **经典数学定理**：勾股定理与 $\sqrt{2}$ 的不可公度性见 Euclid, *Elements*, Book I Prop. 47 & Book X；$m^2 = 2n^2$ 的 $2$-进赋值奇偶矛盾与佩尔方程 $m_k^2 - 2n_k^2 = (-1)^k$ 的最佳连分数渐近分数见 G. H. Hardy & E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed., Oxford University Press, 2008, Ch. 4 & Ch. 10；圆周率 $\pi$ 与非零代数数余弦（从而包括满足 $\cos\theta^* = \theta^*$ 的多蒂（Dottie）余弦不动点 $\theta^* \approx 0.739085$）的超越性由林德曼—魏尔斯特拉斯定理（F. Lindemann, *Math. Ann.* **20**, 213–225, 1882；参见 T. Y. Chow, *Amer. Math. Monthly* **106**(5), 440–448, 1999）给出。

@@ -35,6 +35,49 @@ def row(path, target="test:tbook"):
 
 
 class ProofRuntimeTests(unittest.TestCase):
+    def test_registered_proof_shell(self):
+        registry = check.ROOT / ".chrono-harness"
+        def registered_shell(platform):
+            config = json.loads((registry / f"config-{platform}.json").read_text())
+            return next(t for t in config["tools"] if t["id"] == "sh")
+
+        linux = registered_shell("linux-x86_64")
+        probe = linux["version_argv"]
+        host = registered_shell("macos-aarch64") if os.uname().sysname == "Darwin" else linux
+        projects = json.loads((registry / "projects.json").read_text())["projects"]
+        actions = next(p for p in projects if p["id"] == "tbook")["actions"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shell = root / "selected shell"
+            shell.symlink_to(host["program"])
+            mock = root / "mock"
+            mock.write_text(f'#!{host["program"]}\n' + Path(__file__).with_name("proof-shell.sh").read_text())
+            mock.chmod(0o755)
+            for command in ("readlink", "sh", "verus", "mktemp", "rm", "python"):
+                (root / command).symlink_to(mock)
+            env = dict(PATH=directory, TBOOK_PYTHON=str(root / "python"), SELECTED=str(shell))
+            for alias in ("/another/shell", "/usr/bin/dash"):
+                with self.subTest(alias=alias):
+                    result = subprocess.run([shell, *probe], env=dict(env, ALIAS=alias), capture_output=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertTrue(result.stdout.strip())
+            with self.subTest(capability="invalid trap signal"):
+                broken = [arg.replace("EXIT", "INVALID_SIGNAL") for arg in probe]
+                result = subprocess.run([shell, *broken], env=env, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+            for action, role in (("exercise_filemap_inventory", "filemap-inventory"),
+                                 ("publication_check", "harness-projections")):
+                with self.subTest(role=role):
+                    self.assertEqual(actions[action]["tool"], "sh")
+                    result = subprocess.run([shell, *actions[action]["argv"]], cwd=check.ROOT,
+                                            env=dict(env, ROLE=role), capture_output=True)
+                    self.assertEqual(result.returncode, 42, result.stderr)
+                    self.assertEqual(result.stderr, b"proof failed\n")
+                    relative = subprocess.run([shell, *actions[action]["argv"], "sh"], cwd=check.ROOT,
+                                              env=dict(env, ROLE=role), capture_output=True)
+                    self.assertEqual(relative.returncode, 2, relative.stderr)
+                    self.assertIn(b"absolute shell path", relative.stderr)
+
     def test_tbook_requires_the_documented_minimum_python_before_loading_the_cli(self):
         import tbook
         with patch.object(tbook.sys, "version_info", (3, 10, 19)):
@@ -67,8 +110,9 @@ class ProofRuntimeTests(unittest.TestCase):
                       patch.dict(os.environ, PATH=str(prefix), clear=True)):
                     if expected:
                         os.environ["TBOOK_REPLAY_PYTHON_SHA256"] = expected
-                    self.assertEqual(run("filemap-inventory", ["sh", "proof"]), 0)
-                    self.assertEqual(child.call_args.args[0], ["sh", "proof"])
+                    command = [str(prefix / "selected shell"), "-ec", "proof"]
+                    self.assertEqual(run("filemap-inventory", command), 0)
+                    self.assertEqual(child.call_args.args[0], command)
                     self.assertTrue(child.call_args.kwargs["env"]["TBOOK_PYTHON"].endswith("/bin/python"))
                     actual = stderr.getvalue().split("TBOOK_REPLAY_PYTHON_SHA256=")[-1].strip()
                     self.assertRegex(actual, "^[a-f0-9]{64}$")
@@ -79,7 +123,7 @@ class ProofRuntimeTests(unittest.TestCase):
                             path.write_bytes(original + b" drift")
                             child.reset_mock()
                             with self.assertRaisesRegex(ValueError, "expected SHA-256"):
-                                run("filemap-inventory", ["sh", "proof"])
+                                run("filemap-inventory", command)
                             child.assert_not_called()
                             path.write_bytes(original)
                     expected = actual
@@ -574,7 +618,7 @@ class AcceptanceTests(unittest.TestCase):
                     tree.assert_not_called()
                     verify.assert_not_called()
                 gh.assert_called_once_with(["gh", "api", "--paginate", "--slurp",
-                                            "repos/owner/books/actions/runs/10/attempts/2/jobs?per_page=100"])
+                                            "repos/owner/books/actions/runs/10/attempts/2/jobs?per_page=30"])
 
     def test_pr_acceptance_checks_deployment_and_registered_native_jobs(self):
         repo, sha = "owner/books", "a" * 40
@@ -619,17 +663,17 @@ class AcceptanceTests(unittest.TestCase):
         repo, sha = "owner/books", "a" * 40
         run = {"id": 321, "run_attempt": 2, "head_sha": sha, "event": "schedule",
                "html_url": "https://github.com/owner/books/actions/runs/321"}
-        jobs = [{"name": "Deploy", "conclusion": "success"}]
+        jobs = [{"name": "Build the site", "conclusion": "success"}, {"name": "Deploy", "conclusion": "success"}]
         with (patch.object(accept, "gh_json", return_value=run) as read,
               patch.object(accept, "judge") as judge,
               patch.object(accept.subprocess, "check_output",
-                           return_value=json.dumps([{"jobs": jobs}]).encode()) as command):
+                           return_value=json.dumps([{"jobs": [job]} for job in jobs]).encode()) as command):
             result = accept.verify_run(repo, "main", sha, "pages.yml", "Deploy",
                                        "Deploy to GitHub Pages", run_id=321)
             self.assertEqual(result, run["html_url"] + "/attempts/2")
             read.assert_called_once_with(f"repos/{repo}/actions/runs/321")
             command.assert_called_once_with(["gh", "api", "--paginate", "--slurp",
-                                             f"repos/{repo}/actions/runs/321/attempts/2/jobs?per_page=100"])
+                                             f"repos/{repo}/actions/runs/321/attempts/2/jobs?per_page=30"])
             self.assertEqual(judge.call_args_list, [
                 call("template-run-v1", dict(repository=repo, branch="main", sha=sha,
                                              workflow="pages.yml", run=run)),
@@ -666,6 +710,60 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(diff.call_args_list[0].args[0][-3:], [landed + "^1", landed, "--"])
             self.assertEqual(diff.call_args_list[1].args[0][-3:], [landed, deployed, "--"])
 
+
+    def test_covering_pages_accepts_later_summary_and_filemap_additions(self):
+        landed, deployed = "a" * 40, "b" * 40
+        summary = "books/example/en/SUMMARY.md"
+        filemap = ".chrono-harness/filemap.manuscripts.json"
+        before = "# Contents\n\n# Appendix\n\n- [Appendix](appendix.md)\n  - [Existing](old.md)\n"
+        chapter = "  - [New](new.md)\n"
+        merged = before + chapter
+        live = before + "  - [Later](later.md)\n" + chapter
+        existing_row = {"path": "books/example/en/old.md", "owner": "publication"}
+        adopted_row = {"path": "books/example/en/new.md", "owner": "publication"}
+        later_row = {"path": "books/example/en/later.md", "owner": "publication"}
+
+        def verify(current_summary, current_rows, *, release=False):
+            summaries = (before, merged, current_summary)
+            maps = ([existing_row], [existing_row, adopted_row], current_rows)
+            blobs = {}
+            for revision, contents, rows in zip((landed + "^1", landed, deployed), summaries, maps):
+                blobs[f"{revision}:{summary}"] = contents
+                blobs[f"{revision}:{filemap}"] = json.dumps({"files": rows})
+
+            def git(command):
+                if command[1] == "diff":
+                    return f"{summary}\0{filemap}\0".encode()
+                self.assertEqual(command[1], "show")
+                return blobs[command[2]].encode()
+
+            with (patch.object(accept.subprocess, "run", return_value=SimpleNamespace(returncode=0)),
+                  patch.object(accept.subprocess, "check_output", side_effect=git)):
+                accept.verify_covering_tree(landed, deployed, release=release)
+
+        rows = [existing_row, later_row, adopted_row]
+        verify(live, rows)
+        for insecure_summary in (
+            live.replace(chapter, ""),
+            live.replace(chapter, "  - [Renamed](new.md)\n"),
+            live.replace(chapter, "- [New](new.md)\n"),
+            live.replace(chapter, "") + "  - [Duplicate](./old.md)\n" + chapter,
+            before.replace("  - [Existing]", chapter + "  - [Existing]"),
+            before + "- [Other](other.md)\n" + chapter,
+        ):
+            with self.subTest(summary=insecure_summary):
+                with self.assertRaisesRegex(ValueError, "SUMMARY.md"):
+                    verify(insecure_summary, rows)
+        for insecure_rows in (
+            [existing_row, later_row],
+            [existing_row, later_row, dict(adopted_row, owner="other")],
+            rows + [adopted_row],
+        ):
+            with self.subTest(rows=insecure_rows):
+                with self.assertRaisesRegex(ValueError, "filemap.manuscripts.json"):
+                    verify(live, insecure_rows)
+        with self.assertRaisesRegex(ValueError, "SUMMARY.md"):
+            verify(live, rows, release=True)
 
     def test_covering_pages_preserves_the_cited_statement_after_a_neighbor_changes(self):
         landed, deployed = "a" * 40, "b" * 40

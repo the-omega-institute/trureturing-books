@@ -6,6 +6,22 @@
 
 ---
 
+::: {.remark #rem-ch31-independent-rh-route-ledger title="从素数—零点对偶走向独立证明机制"}
+显式公式把素数与零点联系起来，却不自动给出另一条零点定位证明。姊妹卷[《OMEGA MATH》中文版第 15.2 节的路线比较](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)逐一说明下列机制的来源与关键义务；此处先给出通向它们的阅读地图。
+
+| 路线 | 承担决定性估计的对象 | 证据与独立闭合所需的步骤 |
+| --- | --- | --- |
+| Alpöge 的 Stepanov / theta-lift | 整格与 theta-lift 族的协体积 | [§22.4](ch22-s04-critical-line-and-rh.md) 的冻结 RH 与狄利克雷零点定位定理；A、B 的上界与 C 的下界已完成这条证明链。 |
+| Masullo 的泛函分析 / 迹公式草案 | 阿代尔函数空间、谱投影及全局与局部迹 | 固定版本草案；须补齐全局到局部的比较，尤其是窄谱带之外零点的贡献，不能把未证接口记作书面证明。 |
+| Weil 正性 | 显式公式的检验函数二次型 | 文献判据；须直接从素数、极点和阿基米德项证明全检验类上的正性。 |
+| Connes | 阿代尔类空间的迹与吸收谱 | 文献框架；须完成含正则化与检验函数定义域的全局迹比较，局部公式本身不够。 |
+| Nyman / Burnol | Mellin / Fourier 希尔伯特空间中的逼近距离 | 文献判据与障碍界；须为实际算术函数构造趋于零的逼近误差上界，有限 Gram 正性不保证这个极限。 |
+| de Branges / Hermite–Biehler | 匹配 $\zeta$ 的整结构函数与再生核 | 文献框架；须核对定义域并独立建立所需核正性，不能把等价于 RH 的正性当作输入。 |
+| de Bruijn–Newman | 后向热流 $H_t$ 与阈值 $\Lambda$ | 文献热流判据；独立路线须证明 $H_0$ 全部零点为实，即 $\Lambda\le0$；Rodgers–Tao 的下界 $\Lambda\ge0$ 只控制另一方向。 |
+
+`LEAN ✓` 徽章只由所引定理条目的冻结声明生成；本评注不增加验证结果，其余行保留各自的草案或文献身份。独立内核重放增加的是同一证明的核验证据，机制的独立性则取决于是否独立完成关键估计。定位之后，零点单重性与无支集限制的 GUE 仍为 `OPEN`；Hilbert–Pólya 还须构造真实的自伴算子并证明其与算术零点的对应。函数族方面，有限阿贝尔扩张 $K/\mathbb Q$ 的 $\zeta_K=\prod_\chi L(s,\chi)$（$\chi$ 为 $\operatorname{Gal}(K/\mathbb Q)$ 各特征所对应的本原狄利克雷特征）已由文献分解归于狄利克雷 GRH；一般数域的戴德金 GRH、一般酉归一化 Hecke 与 $\mathrm{GL}_2$ GRH 仍开放，高维 Artin $L$ 函数还须分别处理全纯性与零点定位。路线比较与其后的函数族说明给出出处，[本节开放问题](#prob-ch31-hilbert-polya-and-full-gue-duality)继续保留这些边界；下面的几何与物理模型也保留其模型身份。
+:::
+
 ## 31.7.1 黎曼零点的计算与物理真身：素数寄存器阵列的全局协同暗态本征模 {#sec-ch31-7-1}
 
 在完备对称函数 $\xi(s) = \xi(1 - s)$ 的 $\{0, \frac{1}{2}, 1\}$ 因果射流腔体（[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)）中，由内核冻结的**完备 $\zeta$ 对称 $\theta$-尾梅林重构定理** [`completed_zeta_mellin_reconstruction`](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 与**凯莱比单位圆中线充要判据** [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)，左极点 $s = 0$（留数 $-1$）对应 $0$ 阶过去静态锚，右极点 $s = 1$（留数 $+1$）对应 $1$ 阶未来闭合体，而连接两极的垂直中线 $\operatorname{Re}(s) = \frac{1}{2}$（凯莱像模长 $\lVert(s-1)/s\rVert = 1$）正是 $\frac{1}{2}$ 阶现在自对偶镜面——冻结定理 [@conj-riemann-hypothesis] 将全部非平凡零点 $\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n$ 悉数钉死在这面镜子上。与此同时，在康威 FRACTRAN 寄存器机器（Conway 1987）中，正整数状态空间 $\mathbb{N}_+$ 精确同构于以全体素数 $\mathbb{P}$ 为自由生成元的交换幺半群（[`pnat_free_comm_monoid_on_primes`](lean:D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes)），每一条正有理跃迁指令 $q = \frac{a}{b} \in \mathbb{Q}_{>0}$ 则精确同构于有限支撑带符号素数指数账本（[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。在这一统一腔体内，对光滑紧支偶检验函数 $\varphi \in C_c^\infty(\mathbb{R})$（解析傅里叶—拉普拉斯变换 $\widehat{\varphi}(z) = \int_{\mathbb{R}}\varphi(u)e^{\hat{\mathbf{i}}z u}\,du$，记极点与阿基米德 $\Gamma$-位泛函总和为 $W_\infty(\varphi) := \widehat{\varphi}(\frac{\hat{\mathbf{i}}}{2}) + \widehat{\varphi}(-\frac{\hat{\mathbf{i}}}{2}) + W_{\mathbb{R}}(\varphi)$，零点按重数遍历全体实纵坐标 $\gamma_n \in \mathbb{R}$），**韦伊—吉南显式对偶公式**（Guinand 1948；Weil 1952；无条件积分形式由 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) 锁定）直接写出了局域素数寄存器与全局黎曼零点的位置—频谱全息对偶恒等式：
@@ -113,7 +129,7 @@ $$
 | **平直坐标系下的失真假象** | 实轴 $x$ 因 $1+x^2$ 拉伸愈发稀疏 $\sim \frac{1}{\ln x}$；裸对数轴 $\ell$ 因体积 $e^\ell$ 指数拥挤 | 线性频率轴 $t$ 忽略 $\Gamma$ 相位加速缠绕而愈发密集，平均间距压缩为 $\sim \frac{2\pi}{\ln(t/2\pi)}$ |
 | **真正严格均匀的内禀标尺** | **梅滕斯熵标尺 $\sum_{p\le X}\frac{\ln p}{p} = \ln X + \mathcal{O}(1)$（斜率 $\mathbf{1}$）** 与 **$S^3$ 结补/哈尔体积** | **去 $\pi$ 绕相圈数 $\tilde{u}_n = \frac{\vartheta(\gamma_n)}{\pi}+\frac{3}{2} = n - S(\gamma_n)$（均值间距 $\langle\Delta u_n\rangle \to \mathbf{1}$）** |
 | **涨落刚性与群论对称测度** | 模 $q$ 互素槽严格 $\frac{1}{\varphi(q)}$ 均分，RH/狄利克雷 GRH 锁死 $\mathcal{O}(\sqrt{X})$ 余项 | 支集 $\lvert\alpha\rvert < 1$ 合于 $\mathrm{U}(N)$ 哈尔 GUE；全支集 $\operatorname{Var}\sim\frac{1}{\pi^2}\ln L$ 仍属**开放问题** |
-| **跨侧全息互锁作用** | 全体素数环叠加反射自对偶并锁定凯莱单位圆正定托普利茨谱胶 | 藤井圆周对一切 $q\neq 1$ 等分布，朗道和 $-\frac{2\pi}{T}\sum\cos(\gamma_n\ln q)$ 唯在 $p^{\pm m}$ 立峰 |
+| **跨侧全息互锁作用** | 全体素数环叠加反射自对偶并锁定凯莱单位圆半正定托普利茨谱胶 | 藤井圆周对一切 $q\neq 1$ 等分布，朗道和 $-\frac{2\pi}{T}\sum\cos(\gamma_n\ln q)$ 唯在 $p^{\pm m}$ 立峰 |
 
 ::: {.viz src="prime-zero-duality-uniformity-sandbox" preset="modular-totient-and-duality-ledger" height="540"}
 **模 $q$ 欧拉互素通道均分与素数—零点全息对偶总账卡（`modular-totient-and-duality-ledger`）。** 切换模数 $q \in \{5, 7, 8, 12\}$ 检视全体 $\varphi(q)$ 条互素同余通道 $a \in (\mathbb{Z}/q\mathbb{Z})^\times$ 如何按有理份额 $\frac{1}{\varphi(q)}$ 等权均分素数流（循环群帕塞瓦尔恒等式、带号素数账本同构与冻结狄利克雷 GRH 列于依据栏），并同台汇总素数硬件寄存器侧与黎曼零点暗态谱侧的六维对偶均匀账本。

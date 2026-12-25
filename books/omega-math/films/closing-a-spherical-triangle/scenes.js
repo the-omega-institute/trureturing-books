@@ -10,7 +10,7 @@
                1 + 2B − (κ_ab + κ_bc + κ_ca) (6.1 closure equation, computed) ..... OmegaComposeAndWitnesses.
                orthogonal_triad_excess_quarter (LEAN: detGram3 o pHalf qHalf ≡ 1/4).
      nonneg    A = [1+i | 1+j | 1+k] ∈ ℤ^{4×3}; its four 3×3 minors 1, −1, 1, 1; Σ minors² = 4 = det(AᵀA);
-               4/8 = 1/2 = det G₃ (Cauchy–Binet, the chapter's manual derivation 6.2; the numbers computed) .....
+               4/8 = 1/2 = det G₃ (normalized Cauchy–Binet form, the chapter's manual derivation 6.2; the numbers computed) .....
                OmegaBargmannHaarHecke.detGram3_nonneg (LEAN: three nonzero Quad4, 0 ≤ detGram3 a b c).
      circle    a = 1, b = 2 + i, c = b ā b = 3 + 4i on one great circle: κ = 4/5, 4/5, 9/25, B = 12/25, det G₃ = 0;
                b = 1 + 2i, c = −3 + 4i: κ = 1/5, 1/5, 9/25, B = −3/25, det G₃ = 0 (example ex-ch06-collinear-doubling,
@@ -504,7 +504,7 @@ SCENES.nonneg = S => {
   rich([['1² + (−1)² + 1² + 1² = ', C.white], ['4', C.now], ['  = det(AᵀA)', C.white]], X0 + 10, 380, { size: 30, a: a * s });
   rich([['÷ |a|²|b|²|c|² = 2·2·2 = 8', C.white]], X0 + 10, 436, { size: 28, a: a * Q(S, 2, 'over eight', 0.6) });
   rich([['det G₃ = 4/8 = ', C.white], ['1/2', C.mag], ['   a sum of squares', C.dim, F.disp]], X0 + 10, 496, { size: 32, a: a * Q(S, 2, 'is one half', 0.6) });
-  if (s > 0.003) txt('Cauchy–Binet identity: written derivation · 书面推导;  numbers computed here', X0 + 10, 548, { size: 18, fam: F.zh, w: 700, c: C.argued, a: a * s * 0.95 });
+  if (s > 0.003) txt('normalized Cauchy–Binet: written derivation · 归一化写法为书面推导;  numbers computed here', X0 + 10, 548, { size: 18, fam: F.zh, w: 700, c: C.argued, a: a * s * 0.95 });
 
   const l = Q(S, 3, 'Lean checks', 0.6);
   panel(X0 - 20, 590, 840, 240, a * l, C.lean);
@@ -648,7 +648,7 @@ SCENES.excess = S => {
   rich([['S(b) = S(c) = ¼ / (½·¾) = ', C.white], ['2/3', C.now]], X0 + 10, 416, { size: 28, a: a * sbc });
   const fl = Q(S, 1, 'above the flat', 0.6);
   rich([['flat right isosceles: ½  →  sphere: 2/3 > ½', C.mag]], X0 + 10, 466, { size: 25, a: a * fl });
-  if (fl > 0.003) txt('the surplus is the excess · 多出的就是球面角盈', X0 + 10, 502, { size: 20, fam: F.zh, w: 700, c: C.mag, a: a * Q(S, 1, 'that is the excess', 0.6) });
+  if (fl > 0.003) txt('the surplus shows a positive excess · 多出的部分显出正角盈', X0 + 10, 502, { size: 20, fam: F.zh, w: 700, c: C.mag, a: a * Q(S, 1, 'that shows the excess', 0.6) });
 
   const l1 = Q(S, 2, 'Lean checks', 0.6);
   panel(X0 - 20, 540, 840, 140, a * l1, C.lean);

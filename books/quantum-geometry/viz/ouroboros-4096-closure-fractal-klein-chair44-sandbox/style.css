@@ -1,0 +1,74 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code { text-transform: none; }
+.preset { overflow-wrap: anywhere; }
+.hud-tl .big { color: var(--sigma); overflow-wrap: anywhere; }
+.hud-tl .sub { overflow-wrap: anywhere; }
+.tour .what b { text-transform: none; }
+.lean { overflow-wrap: anywhere; }
+.lean[data-axiom-free] { border-left: 2px solid var(--tr-axiom-free); }
+.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
+.drawer { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.drawer .sheet { min-width: 0; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.sheet .row button { flex-shrink: 0; }
+
+.lens-toggle .chip[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+dl.ro .v dd { color: var(--violet); }
+dl.ro dd { white-space: pre-line; }
+dl.ro .wide dd { font-size: 12px; }
+dl.ro dd.orbits { max-height: 5lh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-hot) transparent; }
+.hud-tr .chips { gap: 4px; }
+.inspect-label, .register-row { font-size: 12px; color: var(--ink); }
+#octant, .register-row input {
+  color: var(--ink);
+  background: var(--stage-bg);
+  border: 1px solid var(--line-hot);
+  padding: 4px 6px;
+  font-family: var(--font-data);
+}
+#microDetails summary { cursor: pointer; font-size: 12px; color: var(--cyan); }
+.micro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.25em, 1fr));
+  gap: 2px;
+  max-height: 16em;
+  overflow: auto;
+  font: 400 11px/1.5 var(--font-data);
+}
+.micro-grid span { padding: 2px 4px; background: var(--stage-bg); color: var(--violet); }
+.micro-grid .outer { color: var(--cyan); }
+
+.register-field { margin-bottom: 8px; }
+.register-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.register-row input { width: 7em; }
+.register-row .chip { padding: 3px 7px; text-transform: none; }
+.register-bits { display: flex; gap: 2px; margin-top: 3px; }
+.register-bits button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 0;
+  border: 1px solid var(--panel-edge);
+  background: var(--stage-bg);
+  color: var(--dim);
+  font: 400 11px var(--font-data);
+  cursor: pointer;
+}
+.register-bits button[aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: var(--line-hot);
+}
+#registerPanel .register-field:last-child .register-bits { max-width: 7em; }
+
+.source-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+#clockHint { max-width: 47ch; }
+@media (max-width: 480px) {
+  .hud-tr { right: 10px; }
+  .hud-stack .hud-tr { left: 10px; }
+  .hud-tr .chip { padding-inline: 5px; }
+  .stage .hud-tl { left: 11px; }
+  .hud-tl .big { letter-spacing: 0.04em; }
+}

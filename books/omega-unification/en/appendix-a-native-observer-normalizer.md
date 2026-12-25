@@ -604,7 +604,7 @@ This is the bound obtained by differencing at shift scale $((A/d)^3/Z)^{1/3}$ an
 
 In the same square-root block, fix $0<\eta<1/6$. The part of the $b$ second moment with $|q-q'|\le B^{1/6-\eta}$ has absolute size $O(B T^{-\delta_x-\eta/2+o(1)})$ for either $\Lambda$ or $\Lambda-1$, where $x=T^{2+\delta_x}$. This is a signed part of the expansion.
 
-For $a\ne a'$ the phase in $b$ has parameter $Z=|x(a/q-a'/q')|/B\asymp x|a-a'|/(BP)$, because $(A/P)|q-q'|=o(1)$. Thus $B^{1+o(1)}\le Z\le B^{2+o(1)}$ in the sense of subpower factors. Expand both full harmonics first, with indices $r,r'$. Their Möbius product and slope constraints give $\mu(r)\mu(r')\mu(b)^2{\bf1}_{(b,D)=1}$, where $D=aa'rr'$. Expand $\mu(b)^2$ by $d^2\mid b$ and the coprimality by $g\mid D,b$. On the progression $b=Kj$, $K=\operatorname{lcm}(d^2,g)\le 2B$, the third-derivative bound is $O((B/K)^{1/2} Z^{1/6}+(B/K)Z^{-1/6}+1)$. Because $K\ge d^2$, summation uses the harmonic and inverse-square sums in $d$ and the subpower divisor count of $D$. This gives $B^{o(1)}(B^{1/2}Z^{1/6}+BZ^{-1/6})\le B^{5/6+o(1)}$ on every subinterval. Partial summation restores the smooth amplitudes, with logarithmic absolute sums in $r,r'$.
+For $a\ne a'$ the phase in $b$ has parameter $Z=|x(a/q-a'/q')|/B\asymp x|a-a'|/(BP)$, because $(A/P)|q-q'|=o(1)$. Thus $B^{1+o(1)}\le Z\le B^{2+o(1)}$ in the sense of subpower factors. Expand both full harmonics first, with indices $r,r'$. Their Möbius product and slope constraints give $\mu(r)\mu(r')\mu(b)^2{\mathbf{1}}_{(b,D)=1}$, where $D=aa'rr'$. Expand $\mu(b)^2$ by $d^2\mid b$ and the coprimality by $g\mid D,b$. On the progression $b=Kj$, $K=\operatorname{lcm}(d^2,g)\le 2B$, the third-derivative bound is $O((B/K)^{1/2} Z^{1/6}+(B/K)Z^{-1/6}+1)$. Because $K\ge d^2$, summation uses the harmonic and inverse-square sums in $d$ and the subpower divisor count of $D$. This gives $B^{o(1)}(B^{1/2}Z^{1/6}+BZ^{-1/6})\le B^{5/6+o(1)}$ on every subinterval. Partial summation restores the smooth amplitudes, with logarithmic absolute sums in $r,r'$.
 
 There are $O(A^2 P B^{1/6-\eta})$ tuples for $a\ne a'$, each with prime-weight product $O(L^2/P^2)$. The $a=a'$ tuples are fewer by a factor of $A$ and can use the trivial $b$ bound. Using $A^2/P=T^{-\delta_x+o(1)}$ proves the estimate. The normalized Cauchy bound for this part is $O(T^{-\eta/4+o(1)})$. The centered correlations of separated indices with the original signed phases remain open.
 
@@ -672,7 +672,7 @@ The logarithm of the Euler product is $o(\log L)$ by the prime harmonic sum. Aft
 
 #### A long Möbius convolution
 
-For $q\mid n$ write $\nu=n/q$ and $D_{M_0}(\nu)=\sum_{m\mid\nu}\mu(m)(1-F(m/M_0))$. On the exact packet, $n\le X_0=\lfloor xe^{L^{12}/T}\rfloor$ and $Q=X_0/M_0$. If $q>Q$, then $\nu<M_0$, where $D_{M_0}(\nu)={\bf1}_{\nu=1}$. If $\nu=1$, then $q=n>2Q$ and the cutoff is zero. On $q\le Q$ it equals one. Hence the arithmetic coefficient is exactly
+For $q\mid n$ write $\nu=n/q$ and $D_{M_0}(\nu)=\sum_{m\mid\nu}\mu(m)(1-F(m/M_0))$. On the exact packet, $n\le X_0=\lfloor xe^{L^{12}/T}\rfloor$ and $Q=X_0/M_0$. If $q>Q$, then $\nu<M_0$, where $D_{M_0}(\nu)={\mathbf{1}}_{\nu=1}$. If $\nu=1$, then $q=n>2Q$ and the cutoff is zero. On $q\le Q$ it equals one. Hence the arithmetic coefficient is exactly
 
 $$\begin{aligned}
 ((\Lambda-1)*(D_{M_0}-\delta_1))(n)

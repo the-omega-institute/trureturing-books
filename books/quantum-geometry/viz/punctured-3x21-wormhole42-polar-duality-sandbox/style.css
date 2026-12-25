@@ -1,0 +1,89 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2 { text-transform: none; }
+.preset .code, .preset .cn, .lean, .sheet { overflow-wrap: anywhere; }
+.lean > :not(.ok) { min-width: 0; }
+.drawer-evidence { margin-top: 14px; }
+.sheet .row > button { white-space: nowrap; }
+#stage { container-type: size; }
+.hud-tl .big { color: var(--sigma); }
+.handle {
+  position: absolute; z-index: 3; width: 32px; height: 32px; padding: 0;
+  transform: translate(-50%, -50%); touch-action: none; cursor: grab;
+  border: 2px solid var(--amber); border-radius: 50%; color: var(--amber);
+  background: transparent; box-shadow: var(--glow-amber);
+}
+.handle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--amber); opacity: .12; pointer-events: none; }
+.handle:active { cursor: grabbing; }
+.handle:active::before { opacity: .28; }
+.handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.stage.still .handle, :root[data-shot] .handle, :root[data-thumb-mode] .handle { display: none; }
+.stage.still .hud-tr, :root[data-shot] .hud-tr, :root[data-thumb-mode] .hud-tr { display: none; }
+/* The title wraps before it reaches the reset chip. */
+:root:not([data-shot]) .stage:not(.still) > .hud-tl { max-width: calc(100% - 76px); }
+
+#camera { position: relative; }
+#cameraTools {
+  position: absolute; bottom: calc(100% + 5px); left: 0; z-index: 4;
+  padding: 5px; white-space: nowrap; background: var(--stage-bg); border: 1px solid var(--line-hot);
+}
+#camera button:focus-visible { outline-offset: 1px; }
+.handle.edge { background: var(--stage-bg); }
+.handle.edge::after {
+  content: ""; display: block; margin: auto; width: 10px; height: 10px;
+  border: solid var(--amber); border-width: 2px 2px 0 0;
+  transform: rotate(calc(var(--angle) + 45deg));
+}
+#stage.telescope .sub { white-space: pre-line; }
+/* The address wraps on narrow screens. Keep both the live and parked canvases between the HUD rows. */
+#stage.telescope > canvas.fill { grid-area: 2 / 1 / 3 / 2; }
+#stage.telescope, #stage.still {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 12px 8px; gap: 6px;
+}
+#stage.still canvas { display: none; }
+#stage:is(.telescope, .still) .hud-tl { position: static; z-index: 1; grid-row: 1; margin-inline: 10px; }
+#stage:is(.telescope, .still) .hud-bl { position: static; z-index: 1; grid-row: 3; margin-inline: 10px; }
+#stage.still .hud-tl { max-width: none; }
+#comparison {
+  grid-row: 2; width: 100%; height: 100%; table-layout: fixed; border-spacing: 3px;
+  font-size: 16px; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
+}
+#comparison :is(td, th) { padding: 1px; }
+#comparison tr > :nth-child(even) { color: var(--cyan); }
+#comparison tr > :is(:nth-child(3), :nth-child(5)) { color: var(--violet); }
+#comparison tbody :is(td, th) {
+  cursor: pointer; background: color-mix(in srgb, currentColor 7%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+#comparison tr:has([aria-pressed="true"]) > :is(td, th) {
+  color: var(--amber); background: color-mix(in srgb, currentColor 17%, transparent);
+  border-color: color-mix(in srgb, currentColor 62%, transparent);
+}
+#comparison button {
+  border: 0; padding: 0; width: 100%; background: transparent; color: inherit;
+  font: inherit; line-height: 1.45; cursor: pointer; overflow-wrap: anywhere;
+}
+#comparison th:focus-within { outline: 2px solid var(--ink); }
+@container (max-width: 600px), (max-height: 300px) {
+  #comparison { font-size: 12px; border-spacing: 2px; }
+}
+@container (max-width: 400px) {
+  #comparison { font-size: 11px; }
+}
+#readouts .key dd b { color: inherit; }
+#readouts > div:not(.key) dd { white-space: normal; }
+.lean a { display: block; margin-top: .4rem; }
+.lean > span:last-child { min-width: 0; }
+.lean[data-axioms] { flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.lean[data-axioms] .ok { display: block; white-space: normal; }
+.lean[data-axioms="none"] { border-color: color-mix(in srgb, var(--tr-axiom-free) 35%, transparent); }
+.lean[data-axioms="none"] .ok { color: var(--tr-axiom-free); }
+#plotMeta { color: var(--sigma); }
+#notation[hidden], #rayControl[hidden] { display: none; }
+@media (min-width: 1081px) and (max-height: 600px) {
+  .lab .strip { height: 106px; }
+}
+@media (max-width: 600px) {
+  .clock .tau { font-size: 14px; }
+  .transport, .clock { gap: 4px; }
+}

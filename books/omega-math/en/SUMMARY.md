@@ -38,8 +38,21 @@
 - [Chapter 17 The Observer as Universe, Structural Time, and Static-Canvas Memory Splits](ch17-observer-universe-and-single-gradient.md)
 - [Chapter 18 Empty-Kernel Auditing, the One-Way Shadow Functor, and the Six-Volume Workbench](ch18-zero-axiom-kernel-and-shadow-bridge.md)
 
+# Continuation: Rebuilding Traditional Mathematics on the Closed 4096
+
+- [Chapter 19 Closed 4096 and Throat-42 Coinduction: Finite Witnesses for Five Pillars of Traditional Mathematics](ch19-closed-4096-and-throat42-coinduction.md)
+- [Chapter 20 Idempotent Projections, the Eight-Element Boolean Kernel, and the Logic Pillar](ch20-idempotent-projections-and-boolean-kernel.md)
+- [Chapter 21 The Five-Prime Chinese Remainder Ring Modulo 2730 and Limb Streams](ch21-crt-2730-and-limb-streams.md)
+- [Chapter 22 Pell Nested-Interval Streams and Computable Reals](ch22-pell-interval-streams.md)
+- [Chapter 23 The Rational Circle Group and the Octahedral Mod-2 Cochain Complex](ch23-rational-circle-and-octahedral-cochains.md)
+- [Chapter 24 Divided-Power Derivatives on the Nilpotent Jet Ring](ch24-divided-power-jets.md)
+
 # Coda and Appendix
 
 - [Coda Six-Volume Comparison and Sister-Monograph Map](coda.md)
 - [Appendix A Index of Zero-Axiom OmegaInit and OmegaMath Modules and Frozen Declarations](appendix-a.md)
 - [Appendix B Classical-to-OmegaMath Dictionary and Evidence Ledger](appendix-b.md)
+- [Appendix C Finite Trace Precision and Simple-Spectrum Certificates](appendix-c.md)
+  - [Subfield Orders and Rational Orbits of Artin Factors](appendix-c-artin-subfield-orders.md)
+  - [Sparse Cauchy Acquisition and Cubic Simplicity Precision](appendix-c-sparse-cauchy-acquisition.md)
+  - [Actual Xi Scalar Acquisition and Finite-Window Simplicity Semidecision](appendix-c-actual-xi-acquisition.md)

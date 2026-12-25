@@ -165,7 +165,7 @@ $$
 $$
 At least two of the three coordinate probes have $b_n>0$. Since $b_i^2+b_j^2+b_k^2=16c^2$, the largest of their three values of $b_n^2$ is at least $16c^2/3$. Choose a resolving probe with $b_n>0$ and add the exact fold-centred projector report with Frobenius error budget $\delta$. Every compatible state then satisfies $|\Delta|\le(\delta/b_n)(1+o(1))$. Conversely the parameters $\Delta=\pm(\delta/b_n)(1-\sqrt\delta)$ are compatible for all sufficiently small $\delta$, since their projector errors are $\delta-\delta^{3/2}+O(\delta^2)$ and their overlap errors are $O(\delta^2)$. Consequently the new diameter obeys
 $$
-\operatorname{diam}_{\rm overlap+line}(\delta)\sim\frac{2c}{b_n}\delta.
+\operatorname{diam}_{\mathrm{overlap+line}}(\delta)\sim\frac{2c}{b_n}\delta.
 $$
 For the balanced fold the established $r=-yz$ tangent has squared norm $99/7$ and relative imaginary direction $(-5\sqrt7/7,2-3\sqrt7/7,2+3\sqrt7/7)$. A regular change of the local preparation parameter rescales $c$ and $b_n$ equally. The calibrated $j$ probe therefore gives the exact diameter constant $2c/b_j=\sqrt{99/[2(62+12\sqrt7)]}$. Both diameter results concern the specified local fixed-ratio family with a fold-centred report.
 
@@ -194,8 +194,8 @@ In particular $\delta(h)\sim[\mu_1/(2M)]h\log(1/h)$. [Corrected full-kernel cusp
 
 In this model the fixed-ratio physical fold therefore has sharp local uncertainty asymptotics
 $$
-\operatorname{diam}_{\rm overlap}(\delta(h))\sim \frac{2c}{\sqrt a}\sqrt{\frac{\mu_1}{2M}}\sqrt{h\log(1/h)},\qquad
-\operatorname{diam}_{\rm overlap+line}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
+\operatorname{diam}_{\mathrm{overlap}}(\delta(h))\sim \frac{2c}{\sqrt a}\sqrt{\frac{\mu_1}{2M}}\sqrt{h\log(1/h)},\qquad
+\operatorname{diam}_{\mathrm{overlap+line}}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
 $$
 For the balanced example with the $j$ probe these leading coefficients are $\sqrt{77}\sqrt{\mu_1/(2M)}/7$ and $\sqrt{99/[2(62+12\sqrt7)]}\,\mu_1/(2M)$. They quantify the change of local uncertainty exponent from the fold projection to a transverse geometric observation under the same calibrated spectral smoothing. The imported RH spectral formula and the independent coefficient-testing detector calibration are the premises of the arithmetic application. The geometric diameter assertions use the physical fold and projector model independently of RH. Exact coefficient identities are checked by `native-global-rh-fold-noise-calibration.py`, which was independently replayed successfully.
 

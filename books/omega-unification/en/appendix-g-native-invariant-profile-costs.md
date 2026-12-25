@@ -44,7 +44,7 @@ On positive heights, for fixed $0<a<d<\infty$, the rescaled weighted phase measu
 
 $$
 \frac{L}{\log L}\sum_{\gamma_o>0}p_o\,\delta_{L\theta_o}\ \longrightarrow\ \frac A{2\pi}\,dz
-\tag{2}
+\qquad\text{(2)}
 $$
 
 on $[a,d]$ follows from the discrete Riemann–von Mangoldt count $N_+(H)=H(\log(H/(2\pi))-1)/(2\pi)+O(\log H)$. In a fixed phase interval the corresponding height is $\gamma=L/z+O(1/L)$ uniformly. Partial summation of $p=A/(b^2+\gamma^2)$ against the smooth count gives the stated limit, with the counting remainder contributing $O(\log L/L^2)$ before rescaling, including endpoint jumps. The negative heights give the reflected limit. For any two disjoint equal-length bins in this compact scale, a finite matrix of edge weights can use the smaller total bin mass exactly: successively exhaust the remaining probability capacities at their constituent occurrences. The contribution to (1) is at least twice that smaller mass times $L$ times the infimum absolute secant slope in the scaled coordinate. Refining fixed bin partitions after the limit $L\to\infty$ yields integral bounds without assuming a continuous input law.
@@ -648,7 +648,7 @@ Let $J$ be the Jacobian of $\mathcal F$ and $M=J(c)^{-1}$. Exact rational arithm
 $$
  \|M\|_\infty<874,\qquad
  \|M\mathcal F(c)\|_\infty<10^{-14},\qquad
- \sup_{\xi\ {\rm in\ box}}\max_i\sum_{j,k}
+ \sup_{\xi\ {\text{in box}}}\max_i\sum_{j,k}
  |\partial_j\partial_k\mathcal F_i(\xi)|<100 .
 $$
 For the last bound, expand all ten components of $\mathcal F$ into monomials. For a coefficient $d_\alpha$ of $\xi^\alpha$, add

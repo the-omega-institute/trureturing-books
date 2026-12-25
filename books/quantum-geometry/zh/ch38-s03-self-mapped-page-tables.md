@@ -50,7 +50,7 @@ $$
 :::
 
 ::: proof
-第 1 款在函数相等假设 $g(a_0) = \operatorname{diagonal}(f, g)$ 两端同时对同一地址参数 $a_0$ 求值（`congrFun`），左端得 $g(a_0, a_0)$，右端按定义展开为 $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$，对称即得 $f(g(a_0, a_0)) = g(a_0, a_0)$。第 2 款前两项直接由 `diagonal` 与 `IsEscaped` 定义展开；第三项用反证法，倘若某张表 $h$ 未被逃逸，则存在落点地址 $a_0$ 使 $h(a_0) = \operatorname{diagonal}(f, h)$，由第 1 款立得 $f(h(a_0, a_0)) = h(a_0, a_0)$，与 $\forall y,\; f(y) \neq y$ 矛盾；第四项显式取恒等自映射 $f_0 = \mathrm{id}_{\mathrm{Bool}}$ 与常值表 $g_0(\mathrm{unit}, \mathrm{unit}) = \mathrm{false}$，在唯一自寻址槽位 `unit` 处捕获不动点而证伪逃逸。第 3 款由 $\sqrt{5} > 0$ 得 $\varphi > 0$，并在 $x > 0$ 时去分母将 $1 + 1/x = x$ 化为二次因式分解 $(x - \varphi)(x + \varphi - 1) = 0$，由 $x + \varphi - 1 > 0$ 消去负根，唯一锁定 $x = \varphi$。完整证明由 Lean 内核检查。
+第 1 款在函数相等假设 $g(a_0) = \operatorname{diagonal}(f, g)$ 两端同时对同一地址参数 $a_0$ 逐点求值，左端得 $g(a_0, a_0)$，右端按定义展开为 $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$，对称即得 $f(g(a_0, a_0)) = g(a_0, a_0)$。第 2 款前两项直接由 `diagonal` 与 `IsEscaped` 定义展开；第三项用反证法，倘若某张表 $h$ 未被逃逸，则存在落点地址 $a_0$ 使 $h(a_0) = \operatorname{diagonal}(f, h)$，由第 1 款立得 $f(h(a_0, a_0)) = h(a_0, a_0)$，与 $\forall y,\; f(y) \neq y$ 矛盾；第四项显式取恒等自映射 $f_0 = \mathrm{id}_{\mathrm{Bool}}$ 与常值表 $g_0(\mathrm{unit}, \mathrm{unit}) = \mathrm{false}$，在唯一自寻址槽位 `unit` 处捕获不动点而证伪逃逸。第 3 款由 $\sqrt{5} > 0$ 得 $\varphi > 0$，并在 $x > 0$ 时去分母将 $1 + 1/x = x$ 化为二次因式分解 $(x - \varphi)(x + \varphi - 1) = 0$，由 $x + \varphi - 1 > 0$ 消去负根，唯一锁定 $x = \varphi$。完整证明由 Lean 内核检查。
 :::
 
 为了让读者亲手触摸“把页表自己的基址写进零号槽位”如何将 `p = *p` 化为最具体的有限离散代数，我们在下框中完整推演一座 $N$ 槽位页目录的多级解引用算术：
@@ -146,7 +146,7 @@ $$
 
 | 指针终局路径（`MODEL`） | 零号槽状态与角度轨迹 | 一维幂等基址投影 | 快表缓存 `TLB` 与下一周期命运 |
 | :--- | :--- | :--- | :--- |
-| **A. 未自映射连续越界** | 未建立 `p = *p`；$\det G_M \to 0$（`文献结果`）后连续滑入 $\theta = 90^\circ$ | $\cos 90^\circ = 0 \implies \mathtt{ptr = NULL}$ | 触发 `GC Wipe` 清空私有快表 $T$，于 `0x0000` 冷启动重分配（失忆轮回） |
+| **A. 未自映射连续越界** | 未建立 `p = *p`；$\det G_M \to 0$（`MODEL`）后连续滑入 $\theta = 90^\circ$ | $\cos 90^\circ = 0 \implies \mathtt{ptr = NULL}$ | 触发 `GC Wipe` 清空私有快表 $T$，于 `0x0000` 冷启动重分配（失忆轮回） |
 | **B. 递归自映射多级寻址** | 零号槽锁定 `P[0] = addr(P)`；沿 $\eta_k = \eta_0 + k\Delta\eta$ 离散升阶 | $\forall k \in \mathbb{N},\; \cos\theta_k = \operatorname{sech}\eta_k > 0$（[@thm-ch38-discrete-sech-positive]，`LEAN ✓`；`ptr != NULL` 的其余部分属 `MODEL`） | `MODEL` 另设根项 $100\%$ 常驻、记忆保留与索引全域可达，从而渐近遍历本体 QRAM |
 :::
 

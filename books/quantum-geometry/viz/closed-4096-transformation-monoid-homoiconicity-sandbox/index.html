@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//CLOSED-4096-STAR · The closed monoid of 4096 transformations and data–operation homoiconicity">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//CLOSED-4096-STAR · 4096 个变换的闭合幺半群与数据—操作同像性</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'h2-star-h1-closed-composition-and-role-swap');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="closed-4096-transformation-monoid-homoiconicity-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//CLOSED-4096-STAR">OMEGA<b>//</b>CLOSED-4096-STAR</h1>
+      <div class="tagline"><span class="zh">4096 个变换的闭合幺半群与数据—操作同像性 · <em>同一个编码，换到乘号另一边，作用就变了。</em></span><span class="en">The closed monoid of 4096 transformations and data–operation homoiconicity · <em>Move a code across the star and its role changes.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.58</span><span class="pill">A217</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="h2-star-h1-closed-composition-and-role-swap" aria-pressed="false">
+          <span class="code">01 / H₂ ⋆ H₁</span><span class="cn zh">交换两个操作</span><span class="cn en">Swap the operations</span>
+        </button>
+        <button class="preset" data-preset="two-probe-0-and-21-zero-ghost-faithfulness" aria-pressed="false">
+          <span class="code">02 / 0 ⊕ 21</span><span class="cn zh">两次探测还原编码</span><span class="cn en">Recover a code in two probes</span>
+        </button>
+        <button class="preset" data-preset="eval-equals-compose-homoiconic-data-atoms" aria-pressed="false">
+          <span class="code">03 / H ⋆ x</span><span class="cn zh">求值就是复合</span><span class="cn en">Evaluation is composition</span>
+        </button>
+        <button class="preset" data-preset="four-tier-rank-pyramid-1728-1728-576-64" aria-pressed="false">
+          <span class="code">04 / 64 → 16 → 4 → 1</span><span class="cn zh">从立方体到一点</span><span class="cn en">From cube to point</span>
+        </button>
+        <button class="preset" data-preset="rotor-2730-absorber-42-and-groupoid-arrows" aria-pressed="false">
+          <span class="code">05 / 2730 · ⋆ / ∘</span><span class="cn zh">旋子还是自环？</span><span class="cn en">Rotor or self-loop?</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="leftControl">
+        <label for="h2"><span id="leftLabel">H₂</span><input type="number" min="0" max="4095" id="h2" aria-labelledby="leftLabel"></label>
+        <input type="range" min="0" max="4095" id="leftRange" aria-labelledby="leftLabel">
+      </div>
+      <div id="rightControl">
+        <label for="h1"><span id="rightLabel">H₁</span><input type="number" min="0" max="4095" id="h1" aria-labelledby="rightLabel"></label>
+        <input type="range" min="0" max="4095" id="rightRange" aria-labelledby="rightLabel">
+      </div>
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="64 态变换的三维实验" data-aria-en="3D transformations on 64 states" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="compose" hidden>
+          <button class="chip" data-pair="2730,42">2730 ⋆ 42</button>
+          <button class="chip" id="swap"><span class="zh">⇄ 交换</span><span class="en">⇄ Swap</span></button>
+          <button class="chip" data-pair="2730,2730">2730 ⋆ 2730</button>
+        </div>
+        <div data-compare="probe" hidden>
+          <span>H</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="42">42</button>
+          <button class="chip" data-tick="1344">1344</button><button class="chip" data-tick="2730">2730</button><button class="chip" data-tick="4095">4095</button>
+        </div>
+        <div data-compare="atom" hidden>
+          <span>x</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="21">21</button>
+          <button class="chip" data-tick="42">42</button><button class="chip" data-tick="63">63</button>
+        </div>
+        <div data-compare="rank" hidden>
+          <button class="chip" data-tick="0">R3 · 2730</button><button class="chip" data-tick="1">R2 · 1282</button>
+          <button class="chip" data-tick="2">R1 · 104</button><button class="chip" data-tick="3">R0 · 42</button>
+        </div>
+        <div data-compare="dual" hidden>
+          <button class="chip" data-tick="0">2730 ∘ 2730</button><button class="chip" data-tick="1">42 ⋆ H</button>
+          <button class="chip" data-tick="2"><span class="zh">接通</span><span class="en">Match</span></button>
+          <button class="chip" data-tick="3"><span class="zh">反向</span><span class="en">Reverse</span></button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p id="counts"></p>
+        <p>1344 = (21, 0)  2730 = 0xAAA = (42, 42)<br>
+          2730 ⋆ 2730 = 4053 = (63, 21)  2730 ⋆ 4053 = 1344<br>
+          2730 ⋆ 42 = 21 ≠ 42 = 42 ⋆ 2730<br>
+          2730 ∘ 2730 = 2730  (63 ← 42) ∘ (42 ← 21) = (63 ← 21)</p>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">数据与操作同像，指求值和复合共用 ⋆。可逆旋转与投影降秩都在同一张表里。这里用像集缩小模拟退相干。</span><span class="en">Homoiconicity here means that evaluation and composition share ⋆. Reversible rotations and rank-lowering projections occupy one table. The shrinking image models decoherence.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">有限集上的全变换在复合下构成幺半群。这里逐轴的仿射形式在代入后保持不变，因此给出一个子幺半群。双侧单位元唯一，因为任意两个单位元的积必须同时等于二者。变换半群参见 Clifford 与 Preston（1961），群胚参见 Brandt（1927），符号表示参见 McCarthy（1960）。</span><span class="en">All maps of a finite set to itself form a monoid under composition. Substitution preserves the affine form on each axis, giving a submonoid. Two two-sided identities must coincide since their product equals both. See Clifford and Preston (1961) on transformation semigroups, Brandt (1927) on groupoids and McCarthy (1960) on symbolic representation.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-closed-4096-quantum-superposition-and-multi-cell-tensor"><span class="ok">OPEN</span><span>
+        <span class="zh">超越 2197 维商表示像的有理幺半群代数内生振幅动力学、与多尺度重整化相容的多原胞耦合及降秩热耗散下界仍待解决。</span><span class="en">Endogenous rational amplitude dynamics beyond the 2197-dimensional quotient image, renormalization-compatible multi-cell coupling, and rank-drop heat bounds remain open.</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">两种复合律</span><span class="en">Two laws of composition</span> · §38.58 / A217</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。拖动圆环改变选值，拖动画布旋转。每个格点有三条轴，每轴占两位。</span><span class="en">This visualization is not a proof. Drag the ring to change the selection or the canvas to orbit. Each lattice point has three two-bit coordinates.</span></p>
+    <ol>
+      <li><span class="zh">从低位起，把字拆成 x、y、z 三个四元域元素。加法用异或 ⊕。乘法逐轴进行，0 吸收，1 不变。</span><span class="en">Read the word from the low end in pairs x, y, z. In each copy of F₄ add by XOR (⊕) and multiply independently. Zero absorbs and one preserves.</span><br>2 · 2 = 3  2 · 3 = 3 · 2 = 1  3 · 3 = 2</li>
+      <li>H = 64a + b  T_H(x) = (a ⊙₄ x) ⊕ b<br>
+        <span class="zh">先做右边的 H₁，再做左边的 H₂。一次复合就得到同一编码空间中的新操作。</span><span class="en">Run H₁ on the right first, then H₂ on the left. Their product is another code in the same space.</span><br>
+        H₂ ⋆ H₁ = (a₂ ⊙₄ a₁, (a₂ ⊙₄ b₁) ⊕ b₂)</li>
+      <li><span class="zh">0 测出平移。21 的三轴都是 1，第二个输出消去平移后就得到乘子。两次输出相同的两个操作必有相同的编码。</span><span class="en">Zero gives the shift. Each coordinate of 21 is one, so removing the shift from the second output gives the multiplier. Equal probe pairs imply equal codes.</span><br>
+        H = 64(T_H(21) ⊕ T_H(0)) + T_H(0)</li>
+      <li><span class="zh">取 a = 0 就把状态 x 嵌入为常值操作 (0, x)。放在右侧，复合就是求值。放在左侧，它把任何输入都送回自身。</span><span class="en">Set a = 0 to embed state x as the constant map (0, x). On the right it makes composition evaluate the other map. On the left it returns itself for every input.</span><br>
+        H ⋆ x = (0, T_H(x))  x ⋆ Y = x ⋆ x = x</li>
+      <li><span class="zh">每个非零乘子保留一条轴的四个值。只有两个操作都保留的轴能在复合后存活。</span><span class="en">Each nonzero multiplier keeps all four values on its axis. An axis survives composition only if both maps keep it.</span><br>
+        r(H₂ ⋆ H₁) = |supp(a₂) ∩ supp(a₁)| ≤ min(r₂, r₁)</li>
+      <li><span class="zh">局部群胚把同样的 12 位读作箭头 64y + x = (y ← x)。仅当右箭头的终点等于左箭头的起点时才可连接。64 个对角码 65x 是各自的单位箭头。</span><span class="en">The local groupoid reads the same 12 bits as an arrow 64y + x = (y ← x). The right target must equal the left source. The 64 diagonal codes 65x are local identities.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.html#sec-ch38-closed-4096-transformation-monoid-and-data-operation-homoiconicity">§38.58 · 闭合 4096 变换代数</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">附录 A.3 · 原始命题总账</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.html#sec-ch38-closed-4096-transformation-monoid-and-data-operation-homoiconicity">§38.58 · Closed 4096 monoid</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">Appendix A.3 · Verbatim ledger</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

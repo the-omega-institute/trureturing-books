@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//FRACTAL-HIERARCHY · ChairTile64 across scales">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//FRACTAL-HIERARCHY · ChairTile64 同构层级</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  const viewURL = new URL(location.href);
+  if (viewURL.searchParams.get('mode') === 'embed') {
+    viewURL.searchParams.set('embed', '1');
+    history.replaceState(history.state, '', viewURL);
+  }
+</script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox">
+<div class="app lab hierarchy" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//FRACTAL-HIERARCHY">OMEGA<b>//</b>FRACTAL-HIERARCHY</h1>
+      <div class="tagline"><span class="zh">ChairTile64 同构层级 · <em>换一层尺度，还是同一块位板。</em></span><span class="en">ChairTile64 across scales · <em>Change the scale and keep the same bitboard.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.48</span><span class="pill">A201</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="heterogeneous-stack-vs-isomorphic-chairtile64-tower" aria-pressed="false">
+          <span class="code">L₃ ↔ L₀</span><span class="cn zh">同构尺度塔</span><span class="cn en">The isomorphic tower</span>
+        </button>
+        <button class="preset" type="button" data-preset="one-to-two-renormalization-commutation-256" aria-pressed="false">
+          <span class="code">1 ↔ 2</span><span class="cn zh">一拍与两拍</span><span class="cn en">One tick versus two</span>
+        </button>
+        <button class="preset" type="button" data-preset="roughness-syndrome-adaptive-refinement" aria-pressed="false">
+          <span class="code">Σ<sub>rough</sub></span><span class="cn zh">粗糙度与按需细化</span><span class="cn en">Roughness and refinement</span>
+        </button>
+        <button class="preset" type="button" data-preset="four-level-4096-cascade-4words-vs-64words" aria-pressed="false">
+          <span class="code">4 / 64</span><span class="cn zh">四级陷阱与写回</span><span class="cn en">Four levels and writeback</span>
+        </button>
+        <button class="preset" type="button" data-preset="abstraction-as-rank-nullity-hierarchy-matrix" aria-pressed="false">
+          <span class="code">12 = 3 + 9</span><span class="cn zh">抽象与秩–零化度</span><span class="cn en">Abstraction and rank–nullity</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
+      <div id="towerControls">
+        <label for="subOctant"><span class="zh">地址子卦限</span><span class="en">Address suboctant</span></label>
+        <select id="subOctant"></select>
+      </div>
+      <div id="commuteControls" hidden>
+        <label for="windowByte">W₈ <output id="windowValue" for="windowByte"></output></label>
+        <input type="range" id="windowByte" min="0" max="255" step="1" value="1">
+        <div id="windowOctants" class="octants" role="group" aria-label="切换卦限" data-aria-en="Toggle octants"></div>
+      </div>
+      <div id="roughControls" hidden>
+        <label for="defectBit"><span class="zh">微格位编号</span><span class="en">Micro-voxel bit</span><output id="defectValue" for="defectBit"></output></label>
+        <input type="range" id="defectBit" min="0" max="63" step="1" value="34">
+        <button class="chip" id="inject" type="button" aria-pressed="true"><span class="zh">单格故障</span><span class="en">Single defect</span></button>
+      </div>
+      <div id="cascadeControls" hidden>
+        <label for="faultOctant"><span class="zh">L₀ 故障卦限</span><span class="en">L₀ fault octant</span></label>
+        <select id="faultOctant"></select>
+        <label for="projection"><span class="zh">写回投影</span><span class="en">Writeback projection</span></label>
+        <select id="projection">
+          <option value="any" data-en="Coarsen∃ · any filled">Coarsen∃ · 存在粗粒化</option>
+          <option value="relay" data-en="PEXT₄₂ · window relay">PEXT₄₂ · 窗口直传</option>
+          <option value="all" data-en="Coarsen∀ · all filled">Coarsen∀ · 全称粗粒化</option>
+          <option value="corners" data-en="L₃ entry OR exit 7">L₃ 入口保真 · 或入出口 7</option>
+        </select>
+      </div>
+      <div id="matrixControls" hidden>
+        <label for="abstraction"><span class="zh">投影视角</span><span class="en">Projection model</span></label>
+        <select id="abstraction">
+          <option value="0" data-en="ChairTile64 window">ChairTile64 窗口</option>
+          <option value="1" data-en="OQR-0 cone folding">OQR-0 锥折叠</option>
+          <option value="2" data-en="OKSG rank and nullity">OKSG 秩与零化度</option>
+        </select>
+      </div>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="group" aria-labelledby="stageTitle" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="W A S D 0 + - ArrowLeft ArrowRight Space">
+      <canvas class="fill" id="cv" role="img" aria-label="跨尺度位板与投影" data-aria-en="Bitboards and projections across scales"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr"><button class="chip" id="resetView" type="button"><span class="zh">复位视角</span><span class="en">Reset view</span></button></div>
+      <div class="hud-bl">
+        <output id="stageResult"></output>
+        <div id="legend"></div>
+      </div>
+    <span hidden id="viewHelp"><span class="zh">拖动或用 W A S D 旋转，滚轮、双指或加减键缩放，0 复位视角，左右键步进。</span><span class="en">Drag or use W A S D to orbit. Scroll, pinch or use plus and minus to zoom. Press 0 to reset the view. Left and right step through time.</span></span>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><span id="trendValue"></span></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside" id="readoutTier">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">BigInt 逐条计算 256 种初态、单格故障和四级写回。</span><span class="en">BigInt evaluates all 256 initial states, the voxel defect, and the four-level writeback.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">几何布局与硬件时序是示意模型，不是证明。</span><span class="en">The geometry and hardware timing are models, not a proof.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">块自旋粗粒化源于 Kadanoff（1966）。本书未将该文献结果形式化。</span><span class="en">The block-spin construction comes from Kadanoff (1966). The book does not formalize that result.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">实际时钟、布线延迟与全场存储成本仍待测量。</span><span class="en">Physical clock timing, routing delay, and full-field storage costs remain open.</span></span></div>
+    </section>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">Play</span> · <kbd>E</kbd> <span class="zh">理论接口</span><span class="en">Theory interface</span></div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">证据与适用范围</span><span class="en">Evidence and scope</span></h2>
+      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence">✕</button>
+    </div>
+    <section id="exact">
+      <h3><span class="zh">当前实验的精确值</span><span class="en">Exact values for this experiment</span></h3>
+      <dl class="ro" id="words"></dl>
+      <table class="comparison" id="matrixTable" hidden></table>
+    </section>
+    <div class="basis" id="drawerBasis"></div>
+    <p><span class="zh">下列冻结声明对应本节的理论背景。这里的交换关系和逐层写回由数值枚举核对。</span><span class="en">These frozen declarations support the theory context. The commutation and writeback shown here are checked by enumeration.</span></p>
+    <section id="axiomScope" aria-labelledby="anchorTitle">
+      <h3 id="anchorTitle"><span class="zh">八条理论锚点</span><span class="en">Eight theory anchors</span></h3>
+      <p id="axiomProvenance" hidden><span class="zh">Lean 官方后端测得下列八条声明的公理依赖均为空。所钉提交</span><span class="en">The official Lean backend measured zero axiom dependencies for these eight declarations. Pinned commit</span> <code></code></p>
+      <div class="evidence-list" id="axiomLinks">
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" target="_blank" rel="noopener"><code>fractran_stable</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
+      </div>
+    </section>
+    <section aria-labelledby="generalTitle">
+      <h3 id="generalTitle"><span class="zh">其他冻结声明</span><span class="en">Other frozen declarations</span></h3>
+      <div class="evidence-list" id="generalLinks">
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a></div>
+        <div class="lean" data-featured><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" target="_blank" rel="noopener"><code>mat2_det_mul</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
+        <div class="lean" data-featured><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" target="_blank" rel="noopener"><code>fixed_cell_count</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

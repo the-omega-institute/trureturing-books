@@ -84,7 +84,7 @@ Three boundaries in [@thm-grover-uniform-rotation] must be kept explicit (Figure
 
 1. **Retaining the $p = 1$ branch**: Because $B$ divides by $\sqrt{1 - p}$, the case $p = 1$ is handled by the explicit branch $U = W$, while for $0 < p < 1$ the $n = 0$ case recovers $U = \sin\theta\,W + \cos\theta\,B$.
 2. **Column-wise two-dimensional planes for general $s$**: When $|s| = 1$, $W$ and $B$ are two orthonormal vectors spanning a single $2$-dimensional plane. When $|s| > 1$, each source column $j \in s$ spans its own $2$-dimensional plane $\operatorname{span}\{W_{\cdot, j}, B_{\cdot, j}\}$ orthogonal to the planes of all other columns, and all $|s|$ planes rotate in lockstep by $2\theta$ (rather than confining the entire multi-column operator to a single $2$-dimensional Hilbert space).
-3. **Discrete integer-step overshoot**: Because $n \in \mathbb{N}$ is an integer, $(2n + 1)\theta$ steps discretely. For small $p = 1/N$, choosing $n \approx \frac{\pi}{4}\sqrt{N}$ brings $(2n + 1)\theta$ close to $\pi/2$, but except for special angles such as $p = 1/4$ ($\theta = \pi/6, n = 1$), standard integer-step Grover iteration cannot hit $\sin((2n + 1)\theta) = 1$ exactly for arbitrary $N$.
+3. **Discrete integer-step overshoot**: Because $n \in \mathbb{N}$ is an integer, $(2n + 1)\theta$ steps discretely. For small $p = 1/N$, choosing $n \approx \frac{\pi}{4}\sqrt{N}$ brings $(2n + 1)\theta$ close to $\pi/2$. But for $p = 1/N$ with an integer $N \ge 2$, only $N = 4$ ($\theta = \pi/6$, first at $n = 1$) hits $\sin^2((2n + 1)\theta) = 1$ exactly. In general, for a rational $p$ with $0 \le p < 1$, such as $p = M/N$ with $M < N$ marked items among $N$, step $n$ is an exact hit if and only if $p = 1/4$ and $n$ leaves remainder $1$ on division by $3$ ([`grover_amplitude_denominators`](lean:D5/S3/Quantum/Dynamics/GroverBand/GroverAmplitudeDenominators.grover_amplitude_denominators), `LEAN ✓`; the condition $p = 1/4$ is Main Theorem 1 of Z. Diao, *Phys. Rev. A* **82**, 044301, 2010, [10.1103/PhysRevA.82.044301](https://doi.org/10.1103/PhysRevA.82.044301)). For $N \ge 3$ the first peak is at step $\lfloor\pi/(4\theta)\rfloor$, and for $N \ne 4$ it falls slightly short of certainty. Since $\sin\theta < \theta < \tan\theta$ gives $\frac{\pi}{4}\sqrt{N-1} < \frac{\pi}{4\theta} < \frac{\pi}{4}\sqrt{N}$, with the two ends less than $1$ apart, the familiar $\lfloor\frac{\pi}{4}\sqrt{N}\rfloor$ either equals this count or is exactly one step too many. The smallest case of one step too many is $N = 26$, where the peak is at step $3$ and the estimate gives $4$ (`manual derivation`).
 
 ::: {.viz src="grover-reflections" preset="sqrt" height="500"}
 **About $\frac{\pi}{4}\sqrt{N}$ steps to the top.** At $N = 256$ each step turns only $2\theta \approx 7.17^\circ$; twelve small violet arcs carry the amber arrow from $3.6^\circ$ to $89.6^\circ$, success $0.99995$. Twelve is the first-peak step count, next to $\frac{\pi}{4}\sqrt{256} \approx 12.57$.
@@ -107,6 +107,20 @@ To apply the two mirrors one at a time by hand, open the full lab below:
 ::: {.viz src="grover-reflections" height="560"}
 The full lab of Grover's two reflections: drag the initial state on mirror 2 to change $\theta$, change $N$, and apply the mirrors one at a time with ← →; the bars on the right are the success probabilities $\sin^2((2n+1)\theta)$ after each step ([@thm-grover-uniform-rotation]). The $\Omega(\sqrt{N})$ query lower bound is a literature result, not formalized in this book.
 :::
+
+For one marked item, the iterations can be replayed with rational numbers. Write the marked amplitude and each unmarked amplitude as $a/\sqrt N$ and $b/\sqrt N$, starting at $(a,b)=(1,1)$. Flip the sign of the marked amplitude and then reflect all amplitudes about their mean to obtain
+
+$$
+(a,b)\longmapsto
+\left(\frac{(N-2)a+2(N-1)b}{N},\;
+      \frac{-2a+(N-2)b}{N}\right).
+$$
+
+The success probability is $p_j=a_j^2/N$. Exact comparisons from the recurrence give $a_j^2+63b_j^2=64$ for $N=64$ at steps $0$ through $6$. Step $6$ has $p_6>996/1000$ and $p_5,p_7,p_{18}<p_6<p_{31}$. For $N=4096$, $p_{12}<15/100$.
+
+The rise and fall happen for every $N\ge3$. Put $\theta=\arcsin(1/\sqrt N)$ and $j^*=\lfloor\pi/(4\theta)\rfloor$. Then $p_0<p_1<\cdots<p_{j^*}$, $p_{j^*+1}<p_{j^*}$ and $p_{j^*}>1-\frac1N$ (`manual derivation`). The non-strict bound $p_{j^*}\ge1-\frac1N$ is in M. Boyer, G. Brassard, P. Høyer, and A. Tapp, *Fortschr. Phys.* **46**, 493–505, 1998, [arXiv:quant-ph/9605034](https://arxiv.org/abs/quant-ph/9605034), after Eq. (3) (`literature result, not formalized in this book`). For $N=64$ and $N=4096$ the first peak is at step $6$ and step $50$.
+
+Here is the reason. From $p_j=\sin^2((2j+1)\theta)$ we get $p_{j+1}-p_j=\sin(2\theta)\sin(4(j+1)\theta)$. This is positive while $4(j+1)\theta<\pi$ and negative for $\pi<4(j+1)\theta<2\pi$, and $4(j^*+1)\theta$ lies in the second range. Only the tie $4(j+1)\theta=\pi$ remains to be excluded. Put $D=N/\gcd(N,4)$ and $r=4/\gcd(N,4)$. The numbers $q_j=D^ja_j$ satisfy $q_0=1$, $q_1=3D-r$ and $q_{j+1}=(2D-r)q_j-D^2q_{j-1}$, so they are integers. Modulo any prime factor of $D$ we have $q_j\equiv(-r)^j\not\equiv0$, so the reduced denominator of $a_j$ is exactly $D^j$. For $N\ge3$ with $N\ne4$ we have $D>1$, so no two steps share the same $\lvert a_j\rvert$: the success probabilities are pairwise distinct and there is no tie. For $N=4$, $4(j+1)\theta=\frac{2\pi}{3}(j+1)$ is never $\pi$ either. Finally, the absence of a tie means that $\pi/(4\theta)$ is not an integer, so $(2j^*+1)\theta$ differs from $\pi/2$ by less than $\theta$, and the failure probability is below $\sin^2\theta=\frac1N$.
 
 ## A fixed Grover schedule when the angle is uncertain {#sec-grover-angle-band}
 

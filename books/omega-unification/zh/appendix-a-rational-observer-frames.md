@@ -102,7 +102,7 @@ $$
    $$
    B_h:G/N\longrightarrow G/N_h,
    \qquad qN\longmapsto\Phi_h(q)N_h
-   \tag{6}
+   \qquad\text{(6)}
    $$
 
    为群与堆同构。这些商均同构于 $A_4$，并有相容的标架间迁移。若坚持把陪集仍记在固定的 $G/N$ 中，公式 $qN\mapsto\Phi_h(q)N$ 良定义当且仅当 $N_h=N$；成立时为自同构。$h=1+i+j$ 不满足此条件。
@@ -534,14 +534,14 @@ $$
 
 $$
 m=\frac{-3+4i}{5}\in M
-\tag{C79.15}
+\qquad\text{(C79.15)}
 $$
 
 范数为一、余数为 $1$，且非中心。更一般地，对 $e=i,j,k$，圆参数
 
 $$
 C_e(t)=\frac{1-t^2+2te}{1+t^2},\qquad t\in2A
-\tag{C79.16}
+\qquad\text{(C79.16)}
 $$
 
 满足 $(1-t^2)^2+4t^2=(1+t^2)^2$，故范数为一。其虚部系数被四整除，标量部与 $1$ 之差 $-2t^2/(1+t^2)$ 被八整除；分母在二进处为奇数，在实数中为正。若 $C_e(t)=a+be$，则 $1+a=2/(1+t^2)\ne0$，且 $t=b/(1+a)$；参数可以恢复，所以这些圆点互异。
@@ -652,7 +652,7 @@ $$
 $$
 \Delta:G\longrightarrow\prod_{h\in D^\times/\mathbb Q^\times}G/N_h,
 \qquad q\longmapsto(qN_h)_h
-\tag{C79.26}
+\qquad\text{(C79.26)}
 $$
 
 是群同态，核恰为 $M$。两个记录相等当且仅当 $x^{-1}y\in M$，故像同构于 $G/M$。由 (C79.4)，指标 $1,h_0$ 的两个坐标相等已经等价于该条件。这比较同一输入集合上的带指标记录，没有要求 $q$ 与 $\Phi_h(q)$ 同记录。

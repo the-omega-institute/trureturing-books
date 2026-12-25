@@ -1,0 +1,308 @@
+# Chapter 21 The Five-Prime Chinese Remainder Ring Modulo 2730 and Limb Streams {#sec-om-appd-crt-2730}
+
+[Chapter 13](ch13-computable-arithmetic-horizon.md) uses Euclidean division and Bézout's identity to write integer arithmetic as finite, terminating constructions. This chapter uses each tool once at the scale of a single 12-bit word. Euclidean division cuts an integer into **limbs**; Bézout's identity splits one limb into five **residue channels** that never talk to each other. The questions are these. Can we add, subtract and multiply without passing carries between positions? If so, where does the saved cost go? And what happens when a number no longer fits in one word?
+
+The subject comes from the arithmetic pillar of [§38.59](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md) in the companion volume. The 12-bit carrier has $4096$ codes. We use only the first $2730$ of them, $\{0,1,\dots,2729\}$, with addition and multiplication modulo $2730$. This arithmetic shares only its encoding with the composition $\star$ of affine maps in [Chapter 19](ch19-closed-4096-and-throat42-coinduction.md); it is a different operation. The first $2730$ codes are not even closed under $\star$: for example, $2688\star2688=4032$.
+
+## 21.1 Why Carries Cross Positions {#sec-om-appd-carry-chain}
+
+Compare two additions in ordinary binary:
+
+$$
+\begin{aligned}
+1111\,1111\,1111_2 + 0 &= 0\,1111\,1111\,1111_2,\\
+1111\,1111\,1111_2 + 1 &= 1\,0000\,0000\,0000_2 .
+\end{aligned}
+$$
+
+The inputs differ by $1$ in the lowest bit of the addend, yet all thirteen bits of the sum change, so the top output bit depends on the lowest input bit. Replace the addend $1$ by any of $2,4,\dots,2^{11}$ and the top bit again flips from $0$ to $1$, so it depends on every bit of the addend. Any correct adder must carry information from the lowest position to the highest. Position by position this takes twelve steps. A carry-lookahead tree folds the path to logarithmic depth but cannot remove the dependence. This is a property of **nonredundant positional notation**. Redundant notations, which allow several spellings of one number, can confine carry propagation during addition to a few neighbouring positions, but the bill still arrives when numbers are compared or converted back to standard form (`literature result`; see [@rem-om-appd-crt-literature]).
+
+The Chinese remainder method changes coordinates instead. Rather than recording units, tens and hundreds, it records the remainders of one number under several coprime moduli. No remainder ranks above another, so none has to wait for another.
+
+## 21.2 Why These Five Primes {#sec-om-appd-five-primes}
+
+The modulus comes from an exponent. Fix the exponent $12$ and ask which primes $p$ satisfy $(p-1)\mid 12$. The positive divisors of $12$ are $1,2,3,4,6,12$. Adding $1$ to each gives $2,3,4,5,7,13$, of which only $4$ is not prime. The answer is therefore exactly $2,3,5,7,13$ (`by direct algebraic derivation`), and their product is
+
+$$
+2\cdot 3\cdot 5\cdot 7\cdot 13 = 2730 = 64\cdot 42+42 .
+$$
+
+The second equality says that the 12-bit form of $2730$ is the 6-bit word $42=101010_2$ written twice, that is, $\mathtt{0xAAA}$.
+
+The condition $(p-1)\mid12$ has a direct arithmetic meaning (`by direct algebraic derivation`). By Fermat's little theorem, each of the five primes satisfies $n^{13}\equiv n\pmod p$ for every integer $n$, so
+
+$$
+n^{13}\equiv n \pmod{2730}\qquad(n\in\mathbb Z).
+$$
+
+Moreover, the positive moduli with this property are exactly the positive divisors of $2730$, so $2730$ is the largest. Every divisor clearly works. Conversely, let $g$ divide every $n^{13}-n$. If a prime $p$ divides $g$, take $n$ to be a primitive root modulo $p$; then $n^{12}\equiv1$, so $(p-1)\mid12$. Also $p^{13}-p$ is not divisible by $p^2$, so $g$ is squarefree. Hence $g\mid2730$. The same argument works word for word with any $k\ge1$ in place of $12$: for every natural number $g$, the congruence $n^{k+1}\equiv n\pmod g$ holds for every integer $n$ if and only if $g$ is squarefree and each of its prime factors $p$ satisfies $(p-1)\mid k$. When $g=0$, congruence means equality, and $0$ is divisible by every square, so both sides fail and there is no need to assume $g\ge1$. The condition $k\ge1$, by contrast, cannot be dropped: for $k=0$ the congruence always holds, yet $g=4$ has a square factor. Two key steps of the argument have formal proofs in a fixed revision of Mathlib, which this book does not count as Lean verification. That $(p-1)\mid k$ implies the congruence modulo $p$ is [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660). That all nonzero elements modulo $p$ satisfy $x^k=1$ exactly when $(p-1)\mid k$ is the prime-field case of [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278).
+
+When the exponent is even, the largest modulus obtained this way has a second identity: it is the denominator of a Bernoulli number.
+
+::: {.theorem #thm-om-appd-bernoulli-denominator title="The Denominator Formula for Bernoulli Numbers" lean="D5/S3/Arith/McKeanTodaPrimes/Result.denominatorFormula"}
+For every integer $k\ge1$, the denominator of the Bernoulli number $B_{2k}$ in lowest terms is
+
+$$
+\operatorname{den}(B_{2k})=\prod_{\substack{p\text{ prime}\\(p-1)\mid 2k}}p .
+$$
+:::
+
+::: {.proof}
+The key fact is that $B_{2k}$ plus the sum of $1/p$ over the primes $p$ with $(p-1)\mid2k$ is an integer. So $B_{2k}$ has the same denominator as that sum of reciprocals. When reciprocals of distinct primes are put over a common denominator, the numerator is divisible by none of those primes, so nothing cancels and the denominator is exactly their product. The full proof is checked by the Lean kernel.
+:::
+
+For $2k=12$ the right-hand side is the product of the five primes above, so $\operatorname{den}(B_{12})=2730$, in agreement with $B_{12}=-691/2730$.
+
+The integrality statement of the von Staudt–Clausen theorem says one thing more than the denominator formula. This book cites it as a `literature result`; it has no corresponding frozen declaration. A fixed revision of Mathlib contains a formal proof, [`vonStaudt_clausen`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Bernoulli.lean#L663), which this book does not count as Lean verification. For every $k\ge1$,
+
+$$
+B_{2k}+\sum_{\substack{p\text{ prime}\\(p-1)\mid 2k}}\frac1p\in\mathbb Z .
+$$
+
+For $2k=12$ this can be checked by hand. Over the common denominator, the five reciprocals have numerator $1365+910+546+390+210=3421$, and $3421-691=2730$, so the left-hand expression equals exactly $1$.
+
+## 21.3 Five Residue Channels and Five Idempotents {#sec-om-appd-idempotent-basis}
+
+::: {.definition #def-om-appd-crt-channels title="The Residue-Channel Map"}
+Let $M=2730$ and $\mathcal P=\{2,3,5,7,13\}$, and write $\mathbb Z_p$ for $\mathbb Z/p\mathbb Z$. Define
+
+$$
+\Phi:\mathbb Z/M\mathbb Z\longrightarrow
+\mathbb Z_2\times\mathbb Z_3\times\mathbb Z_5\times\mathbb Z_7\times\mathbb Z_{13},
+\qquad
+\Phi(n)=(n\bmod p)_{p\in\mathcal P},
+$$
+
+with componentwise addition and multiplication on the right.
+:::
+
+Since every $p$ divides $M$, the map $\Phi$ does not depend on the chosen representative, and since taking remainders respects addition, subtraction and multiplication, $\Phi$ is a ring homomorphism. The real problem is the reverse direction: given any five remainders, is there such an $n$, and how many are there? For any finite family of moduli this question has a complete answer.
+
+::: {.theorem #thm-om-appd-crt-gluing title="Gluing a Finite Family of Congruences" lean="D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"}
+Let $I$ be a finite index set. For each $i\in I$ let $m_i$ be a natural-number modulus and $a_i$ an integer, where $\mathbb Z/0\mathbb Z$ means $\mathbb Z$. Then:
+
+1. if the $m_i$ are pairwise coprime, there is a unique $z\in\mathbb Z/\bigl(\prod_{i\in I}m_i\bigr)\mathbb Z$ whose image in every $\mathbb Z/m_i\mathbb Z$ is the residue class of $a_i$;
+2. with no coprimality assumption, the following are equivalent: $a_i\equiv a_j\pmod{\gcd(m_i,m_j)}$ for all $i,j\in I$; there is an integer $x$ such that for every integer $y$, $y\equiv a_i\pmod{m_i}$ holds for all $i\in I$ if and only if $y\equiv x\pmod{\operatorname{lcm}_{i\in I}m_i}$;
+3. if every $m_i$ is nonzero, then for every integer $x$ there is an integer $y\ne x$ with $y\equiv x\pmod{m_i}$ for all $i\in I$.
+:::
+
+::: {.proof}
+In the coprime case, taking remainders identifies the residue ring modulo $\prod_im_i$ with the product of the rings $\mathbb Z/m_i\mathbb Z$, and the preimage of the tuple of residues is the unique class required. In general, start with two moduli: when the residues agree modulo the greatest common divisor, the two congruences glue into one modulo the least common multiple. Then add the remaining moduli one at a time; compatibility survives because $\gcd$ distributes over $\operatorname{lcm}$. Finally, adding the product of all the moduli to $x$ leaves every remainder unchanged but gives a different integer. The full proof is checked by the Lean kernel.
+:::
+
+Applied to the five primes of this chapter, part 1 says that $\Phi$ is both injective and surjective. When the moduli are nonzero, the class has a unique representative in $0\le n<\prod_im_i$, so each tuple of residues belongs to exactly one bounded natural number. Part 2 shows that coprimality is not essential: $x\equiv1\pmod4$ and $x\equiv3\pmod6$ agree modulo $\gcd(4,6)=2$, and the solutions are exactly $x\equiv9\pmod{12}$. Part 3 is a reminder that residues identify a class, not a particular integer. That is why overflow goes unnoticed [later in this chapter](#sec-om-appd-crt-cost).
+
+Knowing that exactly one $n$ exists, we still have to compute it. The way to do so is to build five switches $e_p$, where $e_p$ reads $1$ on channel $p$ and $0$ on the other four. Any residue tuple is then produced by $\sum_p r_pe_p$.
+
+The switches come from Bézout's identity. The integer $M/p$ is the product of the other four primes, so it already reads $0$ on those channels, and it is coprime to $p$. By [@thm-ch13-bezout-identity] there are integers $x_p,y_p$ with $(M/p)x_p+p\,y_p=1$. Setting $e_p=(M/p)x_p$ makes it read $1$ on channel $p$. One by one:
+
+| $p$ | $M/p$ | $(M/p)\bmod p$ | $x_p$ | Bézout certificate | $e_p$ |
+| :---: | ---: | :---: | :---: | :--- | ---: |
+| $2$ | $1365$ | $1$ | $1$ | $1365\cdot1-2\cdot682=1$ | $1365$ |
+| $3$ | $910$ | $1$ | $1$ | $910\cdot1-3\cdot303=1$ | $910$ |
+| $5$ | $546$ | $1$ | $1$ | $546\cdot1-5\cdot109=1$ | $546$ |
+| $7$ | $390$ | $5$ | $3$ | $390\cdot3-7\cdot167=1$ | $1170$ |
+| $13$ | $210$ | $2$ | $7$ | $210\cdot7-13\cdot113=1$ | $1470$ |
+
+In the first three rows $M/p$ happens to leave remainder $1$ already. Only the last two need correcting, by the factors $3$ and $7$.
+
+::: {.example #ex-om-appd-crt-ring-iso title="The Five-Channel Ring Isomorphism and Its Idempotents Modulo 2730 (by Direct Algebraic Derivation)"}
+The map $\Phi$ of [@def-om-appd-crt-channels] is a ring homomorphism, and part 1 of [@thm-om-appd-crt-gluing] makes it bijective, so it is a ring isomorphism. Its inverse is
+
+$$
+\Phi^{-1}(r_2,r_3,r_5,r_7,r_{13})
+\equiv 1365r_2+910r_3+546r_5+1170r_7+1470r_{13}\pmod{2730},
+$$
+
+because the right-hand side reads exactly $r_p$ on channel $p$.
+
+Writing $(e_2,e_3,e_5,e_7,e_{13})=(1365,910,546,1170,1470)$, we have modulo $2730$
+
+$$
+e_p^2\equiv e_p,\qquad
+e_pe_q\equiv0\quad(p\ne q),\qquad
+\sum_{p\in\mathcal P}e_p=5461\equiv1 .
+$$
+
+The check is short. Since $M/p$ divides $e_p$ and $p$ divides $e_p-1$, the product $e_p(e_p-1)$ is divisible by $M$. For $p\ne q$, the product $e_pe_q$ is divisible by $(M/p)(M/q)$, which is a multiple of $M$. And $5461=2\cdot2730+1$.
+:::
+
+The earliest famous instance of the same method is the problem of unknown quantity in the *Sunzi Suanjing*: counted by threes, two remain; by fives, three remain; by sevens, two remain. The three switches modulo $105$ are $70,21,15$, so
+
+$$
+2\cdot70+3\cdot21+2\cdot15=233\equiv23\pmod{105}.
+$$
+
+Working modulo $2730$ simply replaces three switches by five.
+
+## 21.4 Three Worked Pairs: Compute Separately, Then Reassemble {#sec-om-appd-crt-worked}
+
+::: {.example #ex-om-appd-crt-three-pairs title="Sums and Products of Three Pairs Modulo 2730 (by Direct Algebraic Derivation)"}
+Residue tuples are always written in the order $(2,3,5,7,13)$. Addition and multiplication happen inside each channel; only the last step uses the reconstruction of [@ex-om-appd-crt-ring-iso].
+
+| Pair $(a,b)$ | $\Phi(a)$ | $\Phi(b)$ | Channelwise sum | Channelwise product |
+| :---: | :---: | :---: | :---: | :---: |
+| $(42,65)$ | $(0,0,2,0,3)$ | $(1,2,0,2,0)$ | $(1,2,2,2,3)$ | $(0,0,0,0,0)$ |
+| $(1365,1999)$ | $(1,0,0,0,0)$ | $(1,1,4,4,10)$ | $(0,1,4,4,10)$ | $(1,0,0,0,0)$ |
+| $(777,2026)$ | $(1,0,2,0,10)$ | $(0,1,1,3,11)$ | $(1,1,3,3,8)$ | $(0,0,2,0,6)$ |
+
+Reassembling the sums:
+
+$$
+\begin{aligned}
+1365+2\cdot910+2\cdot546+2\cdot1170+3\cdot1470&=11027\equiv\mathbf{107},\\
+910+4\cdot546+4\cdot1170+10\cdot1470&=22474\equiv\mathbf{634},\\
+1365+910+3\cdot546+3\cdot1170+8\cdot1470&=19183\equiv\mathbf{73}.
+\end{aligned}
+$$
+
+The three products reassemble to $\mathbf0$, $\mathbf{1365}$ and $2\cdot546+6\cdot1470=9912\equiv\mathbf{1722}$.
+
+Adding and multiplying directly and then reducing gives the same results:
+
+$$
+\begin{aligned}
+42+65&=107, & 42\cdot65&=2730=1\cdot2730+0,\\
+1365+1999&=3364=2730+634, & 1365\cdot1999&=2728635=999\cdot2730+1365,\\
+777+2026&=2803=2730+73, & 777\cdot2026&=1574202=576\cdot2730+1722.
+\end{aligned}
+$$
+
+Subtraction works the same way. For example, the channelwise difference for $42-65$ is $(1,1,2,5,3)$, which reassembles to $13627\equiv2707=2730-23$.
+:::
+
+::: {.figure src="ch21-crt-five-channels"}
+**Five channels compute separately, and the same number comes back.** This is the addition in the third row of [@ex-om-appd-crt-three-pairs]. The map of [@def-om-appd-crt-channels] splits $777$ and $2026$ into five channels. The dots around each ring are the residues, with $0$ at the top. Start at the open dot (the residue of $777$), follow the cyan arrow clockwise for as many steps as the residue of $2026$, and land on the cyan dot. In the mod $2$ channel there are zero steps and the two dots coincide. Multiplying the five landing points by their switches and adding ([@ex-om-appd-crt-ring-iso]) gives $19183\equiv73\pmod{2730}$, the same as adding directly and then reducing.
+:::
+
+The second product can be read off without computing. Since $1365=e_2$ is the switch for channel $2$, multiplying by $1999$ reads only the parity of $1999$, so the product must be $1365$ or $0$; since $1999$ is odd, it is $1365$.
+
+For all $2730^2=7{,}452{,}900$ ordered pairs, computing first and then taking channels was compared with taking channels first and then computing. Addition, subtraction and multiplication agree without exception (`NUM`). This exhaustive run is an independent check of [@ex-om-appd-crt-ring-iso]; the theorem does not depend on it.
+
+## 21.5 Where the Saved Cost Goes {#sec-om-appd-crt-cost}
+
+In residue coordinates the widest channel has $4$ bits, so any output bit reads at most $8$ bits of the two inputs. No carry chain spans the whole word. Small carries and reductions still occur inside a channel: carry-free means only that nothing is carried **between channels**.
+
+The cost has moved to three places.
+
+The first is **comparison**. The neighbours $1365$ and $1366$ have residue tuples $(1,0,0,0,0)$ and $(0,1,1,1,1)$, which differ on all five channels. Residue tuples are not ordered by size, and comparing them channel by channel does not show which number is larger. The five residues must first be combined into a form that does carry an order, for example by reconstructing the integer.
+
+The second is **overflow detection**. The number $1365+1999=3364$ has exactly the same residue tuple as $634$. The five output channels alone cannot tell whether an addition passed $2730$. Nor is it enough to read only some channels of the two summands (`by direct algebraic derivation`). If the channels read have product $P<2730$, then $0$ and $P$ look the same on them, yet after adding $2730-P$ to each, the first sum stays in range and the second just leaves it.
+
+The third is **error detection**. Five channels are exactly enough, with nothing to spare. Drop any one of them and some two numbers become indistinguishable, because the residues modulo finitely many distinct primes separate $0,\dots,N-1$ if and only if the product of those primes is at least $N$ (frozen declaration [`bounded_integer_crt_complete_iff`](lean:D5/S3/Factorization/PrimePowers/BoundedIntegerCrtCompleteness.bounded_integer_crt_complete_iff) with all exponents equal to $1$). Change the residue on any one channel to another residue of that channel and the result is always the residue word of another valid number, because every combination of residues already belongs to some number. For general coprime moduli, the following frozen theorem gives the corresponding exact count and minimum distance.
+
+::: {.theorem #thm-om-appd-crt-no-redundancy title="Blind Channels and Minimum Distance of a Full-Range Residue Code" lean="D5/S3/Arith/Coding/FullCRTBlindCountAndDistance.full_crt_blind_count_distance_and_detection_limit"}
+Let $n\ge1$, let $2\le m_0<m_1<\dots<m_{n-1}$ be pairwise coprime natural moduli, and let $M=\prod_{i<n}m_i$. For $0\le x<M$ write $w(x)=(x\bmod m_i)_{i<n}$ for its residue word. Then:
+
+1. among index subsets $A$ with $\prod_{i\in A}m_i<M$, the largest cardinality is exactly $n-1$;
+2. the minimum Hamming distance between residue words of distinct $x,y\in\{0,\dots,M-1\}$ is exactly $1$;
+3. $w$ is injective on $\{0,\dots,M-1\}$;
+4. there exist $0\le x<y<M$ such that $w(x)$ and $w(y)$ differ in exactly one coordinate.
+:::
+
+For our five primes, dropping channel $13$ leaves four channels whose product is only $210$, so $0$ and $210$ become indistinguishable. Meanwhile $0$ and $1365$ differ only on channel $2$: flip that one bit and $0$ becomes $1365$ without a trace. To detect errors, one must either restrict the range of numbers used or add another channel.
+
+## 21.6 Which Numbers Can Be Divided By {#sec-om-appd-crt-units}
+
+Division also proceeds channel by channel, provided the divisor is nonzero on every channel.
+
+::: {.theorem #thm-om-appd-squarefree-totient title="Euler's Totient of a Squarefree Number" lean="D5/S3/PrimeGaps/SieveCoefficients.totient_eq_prod_sub_one_of_squarefree"}
+Let $d$ be a squarefree natural number. Then
+
+$$
+\varphi(d)=\prod_{\substack{p\text{ prime}\\p\mid d}}(p-1).
+$$
+:::
+
+::: {.proof}
+In general $\varphi(d)\prod_{p\mid d}p=d\prod_{p\mid d}(p-1)$. When $d$ is squarefree, $d=\prod_{p\mid d}p$, and cancelling $d$ gives the formula. The full proof is checked by the Lean kernel.
+:::
+
+For $d=2730$ this gives $\varphi(2730)=1\cdot2\cdot4\cdot6\cdot12=576$ (`by direct algebraic derivation`). In terms of channels, by [@ex-om-appd-crt-ring-iso] an element is invertible exactly when its five residues are all nonzero, and channel $p$ has exactly $p-1$ nonzero residues.
+
+Here is one inverse worked out (`by direct algebraic derivation`). The residue tuple of $1999$ is $(1,1,4,4,10)$, with no zero entry. Inverting each channel gives $(1,1,4,2,4)$, which reassembles to $1365+910+4\cdot546+2\cdot1170+4\cdot1470=12679\equiv1759$. Check: $1999\cdot1759=3516241=1288\cdot2730+1$.
+
+By contrast, $42=2\cdot3\cdot7$ and $65=5\cdot13$ both have zero channels, and those zero channels are complementary, so $42\cdot65\equiv0$. The ring $\mathbb Z/2730\mathbb Z$ is a product of five fields but is not itself a field.
+
+## 21.7 When It No Longer Fits, Take Another Limb {#sec-om-appd-limb-expansion}
+
+That settles everything below $2730$. Larger numbers return to Euclidean division: with base $B=2730$, keep the remainder as one **limb** and hand the quotient to the next.
+
+::: {.remark #rem-om-appd-limb-expansion title="Step Count, Reconstruction and Uniqueness of the Limb Expansion (by Direct Algebraic Derivation)"}
+Let $B\ge2$ and $N>0$ be natural numbers. Set $q_0=N$, $\ell_i=q_i\bmod B$, $q_{i+1}=\lfloor q_i/B\rfloor$, and
+
+$$
+K=\lfloor\log_BN\rfloor+1 .
+$$
+
+Then $q_i>0$ if and only if $i<K$, so the expansion terminates after exactly $K$ steps. Every limb satisfies $0\le\ell_i<B$, the top limb $\ell_{K-1}$ is nonzero, and
+
+$$
+\sum_{i=0}^{K-1}\ell_iB^i=N .
+$$
+
+This is the only such expression with $0\le\ell_i<B$ and a nonzero top limb. The case $N=0$ is a separate convention: output one limb $0$ and stop.
+
+Here is why. By induction on $i$, $q_i=\lfloor N/B^i\rfloor$. This is positive exactly when $B^i\le N$, that is, when $i\le\lfloor\log_BN\rfloor$, which gives the step count. Each step satisfies $q_i=\ell_i+Bq_{i+1}$. Substituting level by level from $q_0=N$ down to $q_K=0$ gives the reconstruction, and at $i=K-1$ the same relation gives $\ell_{K-1}=q_{K-1}>0$. Uniqueness also comes from Euclidean division: in any such expression the lowest limb must be $N\bmod B$, and the remaining limbs express $\lfloor N/B\rfloor$. Repeating the argument on the quotient fixes the limbs one by one, and both expressions end when the quotient first becomes $0$.
+:::
+
+::: {.example #ex-om-appd-limb-worked title="Limbs of Ten to the Sixth and Ten to the Twelfth (by Direct Algebraic Derivation)"}
+From $10^6=366\cdot2730+820$ we get the limbs $(\ell_0,\ell_1)=(820,366)$. There are exactly two, in agreement with $2730\le10^6<2730^2$.
+
+For $10^{12}$, divide four times:
+
+$$
+\begin{aligned}
+10^{12}&=366300366\cdot2730+820,\\
+366300366&=134175\cdot2730+2616,\\
+134175&=49\cdot2730+405,\\
+49&=0\cdot2730+49 .
+\end{aligned}
+$$
+
+The limbs are $(820,2616,405,49)$. There are exactly four, in agreement with $2730^3=20{,}346{,}417{,}000\le10^{12}<2730^4$.
+
+Both numbers have lowest limb $820$, and this is no coincidence. The residue tuple of $10^6$ is $(0,1,0,1,1)$, so $820\equiv e_3+e_7+e_{13}=3550-2730$ is idempotent, and every positive power of $10^6$ leaves remainder $820$.
+:::
+
+Residue channels and limbs can be combined, but carries return between limbs. In $1365+1999$ the lowest limb is $634$ and a carry of $1$ must go to the next limb. As [explained above](#sec-om-appd-crt-cost), that $1$ cannot be read directly from the five output channels; it requires a comparison or extra stored information. The accurate statement is: **within a limb, addition, subtraction and multiplication carry nothing between channels; between limbs, carries remain.**
+
+::: {.remark #rem-om-appd-limb-coalgebra title="The Limb Coalgebra and the Potential-Infinity Reading (MODEL)"}
+Write "output one limb, then stop or continue" as a single map. Take the output set $O=\{0,\dots,2729\}$ and the endofunctor $F_O(X)=O\times(\mathbf1\sqcup X_{42})$ of Chapter 19, and define
+
+$$
+\gamma(N)=
+\begin{cases}
+(N\bmod2730,\ \mathrm{inl}(*)), & \lfloor N/2730\rfloor=0,\\
+(N\bmod2730,\ \mathrm{inr}(\lfloor N/2730\rfloor)), & \lfloor N/2730\rfloor>0 .
+\end{cases}
+$$
+
+This is an $F_O$-coalgebra. By [@rem-om-appd-limb-expansion], starting from any given $N$ the second branch is taken only finitely often, and for $N>0$ exactly $\lfloor\log_{2730}N\rfloor+1$ limbs are output. Reading the second branch as passing through throat $42$ to wake the next cell is the model language of this book (`MODEL`).
+
+The result is a **potential-infinity** reading. Each particular number uses finitely many limbs, no bound on their number is fixed in advance, and another limb is always available on demand; at no moment does a table listing all natural numbers exist. This reading has clear limits. The states of $\gamma$ are still drawn from the type of natural numbers, and [@rem-om-appd-limb-expansion] is itself a universal statement about every $N$. It is proved by induction, without first granting a completed infinite set, but it is equally a theorem of ZFC. The limb expansion thus shows how arbitrarily large numbers can be handled in finitely many steps. It neither refutes actual infinity nor eliminates the concept of natural number.
+:::
+
+## 21.8 A Finite Window onto the Adelic Product {#sec-om-appd-adelic-window}
+
+[Chapter 14](ch14-adelic-closure-and-hurwitz-primes.md) measures one rational number with the rulers of all primes at once. Arithmetic modulo $2730$ installs only five of those rulers, each marked with only its first notch.
+
+For a nonzero integer $n$ and $p\in\mathcal P$, channel $p$ reads $0$ exactly when $p\mid n$, that is, when $\lvert n\rvert_p<1$. So $n$ is invertible modulo $2730$ if and only if all five $\lvert n\rvert_p$ equal $1$ (`by direct algebraic derivation`). A few numbers show what this window sees and what it misses:
+
+- $n=42$: channels $2,3,7$ read zero, matching $\lvert42\rvert_2=\tfrac12$, $\lvert42\rvert_3=\tfrac13$ and $\lvert42\rvert_7=\tfrac17$, whose product with the flat absolute value $42$ is $1$.
+- $n=2$ and $n=2732=2^2\cdot683$: they differ by $2730$ and share the residue tuple $(0,2,2,2,2)$, yet $\lvert2\rvert_2=\tfrac12$ while $\lvert2732\rvert_2=\tfrac14$. The window shows whether $2$ divides $n$, but not to what order.
+- $n=31$: the residue tuple $(1,1,1,3,5)$ has no zero entry and all five norms equal $1$. The factor $\lvert31\rvert_{31}=\tfrac1{31}$ that actually balances $31$ lies outside the window.
+
+::: {.remark #rem-om-appd-adelic-window title="Where the Finite Case Ends and the Adelic Statement Begins"}
+Let $\widehat{\mathbb Z}=\prod_p\mathbb Z_{(p)}^\wedge$ be the product, over all primes $p$, of the rings of $p$-adic integers $\mathbb Z_{(p)}^\wedge$. A standard fact (`literature result`) gives $\widehat{\mathbb Z}/2730\widehat{\mathbb Z}\cong\mathbb Z/2730\mathbb Z$, which [@ex-om-appd-crt-ring-iso] then splits into five finite fields. In this sense the five-channel ring is one finite quotient of the ring of finite integral adeles.
+
+Its relation to the product formula [@thm-ch14-adelic-product-formula] goes no further than analogy and local correspondence. The product formula also needs the flat absolute value, all primes, and the full order of divisibility at each prime. Five residues do not contain this information and cannot imply it. Conversely, [@ex-om-appd-crt-ring-iso] needs only Euclidean division, Bézout's identity and a count of elements, and does not depend on the product formula.
+:::
+
+::: {.remark #rem-om-appd-crt-literature title="Attributions and Evidence Tiers (Literature Results)"}
+Simultaneous congruences for pairwise coprime moduli appear in the *Sunzi Suanjing*, Book III, Problem 26. The general solution and the reconstruction coefficients used here are in C. F. Gauss, *Disquisitiones Arithmeticae*, Fleischer, 1801, Article 36, [10.5479/sil.324926.39088000932822](https://doi.org/10.5479/sil.324926.39088000932822). For the theorem on denominators of Bernoulli numbers see K. G. C. von Staudt, "Beweis eines Lehrsatzes, die Bernoullischen Zahlen betreffend", *J. Reine Angew. Math.* **21**, 372–374, 1840, [10.1515/crll.1840.21.372](https://doi.org/10.1515/crll.1840.21.372), and T. Clausen, "Theorem", *Astron. Nachr.* **17**, 351–352, 1840, [10.1002/asna.18400172204](https://doi.org/10.1002/asna.18400172204). For machine arithmetic in residue coordinates see H. L. Garner, "The Residue Number System", *IRE Trans. Electron. Comput.* **EC-8**(2), 140–147, 1959, [10.1109/TEC.1959.5219515](https://doi.org/10.1109/TEC.1959.5219515). For redundant notations with bounded carry propagation see A. Avizienis, "Signed-Digit Number Representations for Fast Parallel Arithmetic", *IRE Trans. Electron. Comput.* **EC-10**(3), 389–400, 1961, [10.1109/TEC.1961.5219227](https://doi.org/10.1109/TEC.1961.5219227).
+
+The distinction between potential and actual infinity goes back to Aristotle, *Physics*, Book III. For the objection to using an infinite magnitude as something completed, see Gauss's letter to H. C. Schumacher of 12 July 1831 (*Briefwechsel zwischen C. F. Gauss und H. C. Schumacher*, ed. C. A. F. Peters, vol. 2, no. 396, 268–271, Altona, 1860). That letter answers an argument about parallels that uses an infinitely large triangle; it is not about set theory. The use of potential infinity in this chapter is a `MODEL` reading and is not attributed to the arithmetic sources above.
+:::
+
+Everything in this chapter is an integer, and every expansion stops. The next chapter, [Pell Nested-Interval Streams and Computable Reals](ch22-pell-interval-streams.md#sec-om-appd-pell-streams), turns to expansions that do not stop: each step is still finite rational arithmetic, while the output intervals shrink one inside another.

@@ -8,7 +8,7 @@
 
 ## 33.9.1 告别巨型单群矩阵与高维额外空间：并列概念场丛 $\mathcal{E}_{\mathrm{total}}$ 与同心圆弧主联络 {#sec-ch39-11-1}
 
-回望过去一个世纪人类构建大统一理论（GUT）与万有理论（ToE）的两条主流路径，每一次试图强行“抹平概念边界”的代数扩充，都在低能可观测宇宙中撞上了冷峻的实验反证（文献结果，详见 [@rem-ch39-georgi-glashow-connes-jacobson-literature]）：
+回望过去一个世纪人类构建大统一理论（GUT）与万有理论（ToE）的两条主流路径，每一次试图强行“抹平概念边界”的代数扩充，都还没有得到低能可观测宇宙的实验确认，其中最小非超对称 $\mathrm{SU}(5)$ 更撞上了冷峻的实验反证（文献结果，详见 [@rem-ch39-georgi-glashow-connes-jacobson-literature]；带中间破缺标度的非超对称 $\mathrm{SO}(10)$ 模型仍能同时拟合低能规范耦合与核子衰变下界，见 [Particle Data Group 2024，*Grand Unified Theories*，第 93.5 节](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-guts.pdf)）：
 
 1. **第一条旧路——巨型单群矩阵强行并表（$\mathrm{SU}(5)$ / $\mathrm{SO}(10)$ 路线）**：
    1974 年，乔吉与格拉肖（Georgi & Glashow）把标准模型规范群 $G_{\mathrm{SM}} = \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$（实李代数维数 $8 + 3 + 1 = 12$）强行嵌进秩 $4$ 的单李群 $\mathrm{SU}(5)$（$\dim\mathfrak{su}(5) = 24$，或进一步嵌进 $\dim\mathfrak{so}(10) = 45$ 的 $\mathrm{SO}(10)$），将色荷概念与轻子概念塞进同一个矩阵列向量（$\bar{\mathbf{5}} \oplus \mathbf{10}$）。这一“概念混装”付出了两笔沉重代价：其一，矩阵非对角块凭空多出 $24 - 12 = 12$ 种同时携带色荷与轻子数的超重 $(X, Y)$ 轻子夸克规范玻色子（电荷 $\pm\frac{4}{3}, \pm\frac{1}{3}$），在树图阶直接诱发 $\Delta B = \Delta L = -1$ 的质子衰变 $p \to e^+ \pi^0$，其最小非超对称预言寿命（$\sim 10^{29\text{–}31}\;\mathrm{yr}$）已被超级神冈探测器 $\tau / B(p \to e^+\pi^0) > 2.4 \times 10^{34}\;\mathrm{yr}$ 的铁证彻底排除；其二，单连通单群向含 $\mathrm{U}(1)$ 子群破缺时必满足第二同伦群 $\pi_2\bigl(\mathrm{SU}(5) / [(\mathrm{SU}(3)\times\mathrm{SU}(2)\times\mathrm{U}(1))/\mathbb{Z}_6]\bigr) \cong \mathbb{Z}$，不可避免地在早期宇宙相变中暴发超重特胡夫特—波利亚科夫（'t Hooft–Polyakov）磁单极子过密危机，且万有引力依旧被排斥在规范矩阵之外。
