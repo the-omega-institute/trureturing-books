@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dcd97c1957e25f86154b02ad1026024c00df6253",
-  "pinned_at": "2026-12-25T19:16:29Z",
+  "commit": "4c95568674649a1e41765b7dade104c5f8b68f7f",
+  "pinned_at": "2026-12-25T21:18:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13211,6 +13211,19 @@
       "statement_id": "sha256:e678da09b3e528a01eabd98c47210f1290d054b5e0d03e14ee27b32d948586be",
       "line": 214,
       "signature": "theorem common_width_shift_iff (q : ℕ) : IsThreeRowCommonWidthShift q ↔ ∃ n : ℕ, q = 2 * n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch.rectangle_cover_search": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdCoverSearch.rectangle_cover_search",
+      "kind": "theorem",
+      "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
+      "line": 590,
+      "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36103,8 +36116,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.binaryAffineOrder",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 514,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 515,
       "signature": "theorem binaryAffineOrder (n : ℕ) : Nat.card (Coord n ≃ᵃ[ZMod 2] Coord n) = Nat.card (Matrix.GeneralLinearGroup (Fin n) (ZMod 2)) * 2^n",
       "axioms": [
         "Classical.choice",
@@ -36116,8 +36129,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffineUnitAlternating",
       "kind": "def",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 612,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 613,
       "signature": "noncomputable def chapterAffineUnitAlternating : FiniteAffine.Affineˣ ≃* (Fin 3 → alternatingGroup (Fin 4))",
       "axioms": [
         "Classical.choice",
@@ -36129,8 +36142,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffine_divides_regularResetWreath",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 225,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 226,
       "signature": "theorem chapterAffine_divides_regularResetWreath : ∃ (S : ResetWreathSubmonoid), (∃ j : ResetWreathInclusion S, Function.Injective j) ∧ (∃ q : ResetWreathQuotient S, Function.Surjective q)",
       "axioms": [
         "Classical.choice",
@@ -36142,8 +36155,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffine_not_aperiodic_divisor",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 245,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 246,
       "signature": "theorem chapterAffine_not_aperiodic_divisor {M : Type*} [Monoid M] (hM : ∀ x : M, ∃ k : ℕ, x^k = x^(k+1)) (S : Submonoid M) (q : S →* FiniteAffine.Affine) : ¬ Function.Surjective q",
       "axioms": [
         "Classical.choice",
@@ -36155,8 +36168,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.scalarAffineOrder",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 307,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 308,
       "signature": "theorem scalarAffineOrder (K : Type*) [Field K] [Finite K] : Nat.card (K ≃ᵃ[K] K) = (Nat.card K - 1) * Nat.card K",
       "axioms": [
         "Classical.choice",
@@ -36168,8 +36181,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.strict_affine_unit_hierarchy",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 524,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 525,
       "signature": "theorem strict_affine_unit_hierarchy : (Function.Injective pureUnitsIntoScalars ∧ ¬ Function.Surjective pureUnitsIntoScalars) ∧ (Function.Injective scalarsIntoBinaryAxes ∧ ¬ Function.Surjective scalarsIntoBinaryAxes) ∧ (Function.Injective axisUnitsIntoSix ∧ ¬ Function.Surjective axisUnitsIntoSix)",
       "axioms": [
         "Classical.choice",
@@ -36181,7 +36194,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shearConjugate",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 387,
       "signature": "theorem card_shearConjugate [Fintype K] [Fintype ι] : Nat.card (shearConjugate (ι",
       "axioms": [
@@ -36194,7 +36207,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shear_closure",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 130,
       "signature": "theorem card_shear_closure [Fintype K] [Fintype ι] [Fintype (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps))] : Fintype.card (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps)) = Fintype.card K ^ (5 + 2 * Fintype.card ι)",
       "axioms": [
@@ -36207,7 +36220,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.ncard_exchange_closure",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 292,
       "signature": "theorem ncard_exchange_closure [Fintype K] [Fintype ι] : (↑(Submonoid.closure (insert (exchange : Function.End (State ι K)) diagonalMaps)) : Set (Function.End (State ι K))).ncard = (2 * Fintype.card K ^ 2 - 1) * Fintype.card K ^ (2 + 2 * Fintype.card ι)",
       "axioms": [
@@ -36220,7 +36233,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.shearConjugate_has_cross_lane_map",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 367,
       "signature": "theorem shearConjugate_has_cross_lane_map : ∃ f ∈ shearConjugate (ι",
       "axioms": [
