@@ -319,7 +319,7 @@ $X$ 是有序域时，再令 $(I^{-1})_k=[1/b_k,\;1/a_k]$，并约定除以零�
 - $I$ **每级避零**，是指每一级的两个端点同为正或同为负。
 :::
 
-逐级相交、端点有序、嵌套与保界，沿用 [@def-om-appd-overlap-streams] 的说法；相交指的始终是那两个不等式。本节与下节新引的定理都建立在 Mathlib 上，冻结记录的公理为 `propext`、`Classical.choice` 与 `Quot.sound`，不属于第 22.3 节的严格库结果。
+逐级相交、端点有序、嵌套与保界，沿用 [@def-om-appd-overlap-streams] 的说法；相交指的始终是那两个不等式。本节与下节新引的定理，除本节末尾列出的有理版本外，都建立在 Mathlib 上，冻结记录的公理为 `propext`、`Classical.choice` 与 `Quot.sound`，不属于第 22.3 节的严格库结果。
 
 第一件事最要紧。同一个数可以由不同的流表示，运算必须不在乎换了哪一列。
 
@@ -407,6 +407,8 @@ $$
 
 佩尔流是最省事的情形。它的端点都不小于 $1$，取 $N=0$、$\delta=1$，收敛模原封不动，一格也不用移。第 $0$ 级的逆是 $[2/3,1]$，宽 $1/3$；它与 $[1,3/2]$ 的积是 $[2/3,3/2]$，含有 $1$（`手工推导`）。
 
+上面各条对一般的有序环与有序域陈述。本书用来计算的流，端点都是有理数；对这一情形，同样的结论在严格库中另有证明：论证不经过实数；分数按写出的分子与分母保存，值相等的分数不靠商并成一个，两条流相等，指每一级的两个端点分别是值相等的分数。与逐级相交的相容性、运算律与分配律见 [`overlap_congruence`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.overlap_congruence)、[`ring_laws`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.ring_laws) 与 [`distributivity`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.distributivity)；乘积的值域、幅值与宽度见 [`product_range`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_range) 与 [`magnitude_width_mul`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude_width_mul)；结构的保持、乘积保界与次序条件不可去见 [`structure_preserved`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.structure_preserved)、[`product_keeps_bounds`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_keeps_bounds) 与 [`order_not_removable`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.order_not_removable)；和与积的收敛模见 [`explicit_moduli`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.explicit_moduli)；求逆各款与逆的收敛模见 [`inverse_laws`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_laws) 与 [`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_modulus)。收敛模在这里是分数写法的函数，不要求在值相等的分数上取同一个值。这十一条声明的严格端只用到 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`；证明写在 OmegaMath 库里，这里的声明逐条套用它们。
+
 ## 22.6 这个模型装得下什么，装不下什么 {#sec-om-appd-stream-boundary}
 
 运算已经齐备，现在可以给出边界。带初态的转移系统每一步都输出一个区间并进入下一状态，这正是[第十九章](ch19-closed-4096-and-throat42-coinduction.md)中带载荷喉口自函子 $F_O(X)=O\times(\mathbf{1}\sqcup X_{42})$ 在 $O$ 取有理闭区间时的一个余代数：把 $\gamma(s)=(I,s')$ 中的 $s'$ 送进喉口分支，永不进入终止分支。佩尔机器的程序长度固定，走到第 $k$ 步时只需要 $O(k)$ 位来存放 $p_k,q_k$，因为 $q_k<(1+\sqrt2)^{k+1}$。
@@ -466,6 +468,6 @@ $$
 
 出处如下。可计算实数，以及停机问题这类不可判定性结果的源头，见 A. M. Turing，*On Computable Numbers, with an Application to the Entscheidungsproblem*（1936，*Proc. London Math. Soc.* (2) 42，230–265，[10.1112/plms/s2-42.1.230](https://doi.org/10.1112/plms/s2-42.1.230)），以及随后的 *A Correction*（1938，同刊 43，544–546，[10.1112/plms/s2-43.6.544](https://doi.org/10.1112/plms/s2-43.6.544)）。停机概率 $\Omega$ 及其随机性见 G. J. Chaitin，*A Theory of Program Size Formally Identical to Information Theory*（1975，*J. ACM* 22(3)，329–340，[10.1145/321892.321894](https://doi.org/10.1145/321892.321894)）。无可计算极限的有界单调序列见 E. Specker，*Nicht konstruktiv beweisbare Sätze der Analysis*（1949，*J. Symb. Logic* 14(3)，145–158，[10.2307/2267043](https://doi.org/10.2307/2267043)）。以带收敛模的有理逼近系统地建立实分析，见 E. Bishop，*Foundations of Constructive Analysis*（McGraw-Hill，1967）。
 
-还剩一件没有做完的事。区间流的加法、乘法以及带远离零证据的求逆，数学上早已清楚，毕晓普的书就在有理逼近列上建立了实数的算术；[第 22.5 节](#sec-om-appd-stream-arithmetic)与 [@thm-om-appd-stream-regular-reals] 又给出了建立在 Mathlib 上的形式化，但它们用到标准三公理。尚缺的是严格库的版本：在 `OmegaInit` 与 `OmegaMath` 之内把这些运算写成区间流上的程序，证明它们与 $\sim$ 相容并满足域的运算律，且全程不使用商类型公理。这项形式化在本书标为 `OPEN`，列在第十九章的 [@prob-om-appd-open-frontiers] 第 2 项；[@ex-om-appd-stream-square] 是其中最小的一个手算样本。
+还剩一件没有做完的事。区间流的加法、乘法以及带远离零证据的求逆，数学上早已清楚，毕晓普的书就在有理逼近列上建立了实数的算术。[第 22.5 节](#sec-om-appd-stream-arithmetic)在两个层次上给出了形式化：一般有序环、有序域上的定理建立在 Mathlib 上，用到标准三公理；有理端点的版本留在 `OmegaInit` 与 `OmegaMath` 之内，运算逐级写出，与 $\sim$ 相容，运算律、收敛模与避零求逆各款齐备，严格端的记录不含公理，分数与流都不取商。[@ex-om-appd-stream-square] 是其中最小的一个手算样本。把流读成实数的 [@thm-om-appd-stream-regular-reals] 谈的是经典实数，仍属使用标准三公理的外层。尚缺的是再往后的部分：按 [@def-om-appd-interval-stream] 规定的速率重新编号、把运算落到喉口余代数上，以及只用流与 $\sim$ 建立积分与谱理论，并且都在同一严格库内完成。这部分在本书标为 `OPEN`，列在第十九章的 [@prob-om-appd-open-frontiers] 第 2 项。
 
 回头看，两种 $\sqrt2$ 各有分工。需要精确相等、求逆或极值时，用第十二章的有序对，一步到位；需要与别的数比大小，或交给仪器一个读数时，才开动佩尔机器，要几级就展开几级。连接两者的，是同一个等于 $-1$ 的范数。
