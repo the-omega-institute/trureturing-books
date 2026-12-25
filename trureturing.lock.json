@@ -12359,6 +12359,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.least_tick_grid_identity": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.least_tick_grid_identity",
+      "kind": "theorem",
+      "statement_id": "sha256:90de101714fc9e8b6cdd4cf152e4ae2d27ec25719b2578162a090aad5c47be7e",
+      "line": 75,
+      "signature": "theorem least_tick_grid_identity {d : ℕ} (left right : Fin d → ℕ) (D r n : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hA : (signFamily left right D).Nonempty) (hn : AttainableBy left right (r+1) D n) (hmin : ∀ m, AttainableBy left right (r+1) D m → n ≤ m) : (2 : ℤ) * n = 2 * (r+1) * D - (bilateralAxes left right).card * (r : ℤ) + gridLevel (signFamily left right D) hA r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset.explicit_family_profile": {
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryMarginOnset.explicit_family_profile",
@@ -12821,6 +12834,19 @@
       "statement_id": "sha256:c16e092f2b2099554e302189fc6b5ae0ca47f7984baf5b265b684675809e5778",
       "line": 216,
       "signature": "theorem result : Not claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.affine_shift_certificate": {
+      "module": "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate",
+      "name": "D5.S3.Combinatorics.Polycubes.OptimalFillShiftCertificate.affine_shift_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:2443ba6fa1f9eee1d95f238c8a4f697c35d7340ac92aa2bedc4008c9940fa299",
+      "line": 269,
+      "signature": "theorem affine_shift_certificate (F : ℕ → ℕ) {K q c : ℕ} (hq : 0 < q) (h : ∀ n ≥ K, F (n+q) = F n+c) : let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13808,6 +13834,19 @@
       "statement_id": "sha256:54fbe84e633a6079f45ef103bf95a7e5fc6d8971612eefcde6b1ec5950155c7b",
       "line": 73,
       "signature": "theorem target_factors_iff_continuous_partition {X Coordinate Target : Type*} [Nonempty X] (readout : Concept X Coordinate) (target : Concept X Target) : Refines target readout <-> @Continuous X Target (partitionTopology readout) ⊥ target",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement.twice_agreement_card": {
+      "module": "D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement",
+      "name": "D5.S3.ConceptDynamics.Prediction.ParityToggleAgreement.twice_agreement_card",
+      "kind": "theorem",
+      "statement_id": "sha256:51aa5935c9269eb1c5e3f2e755eb9b6126a12baec0b9e7b8ee6f2300a991752d",
+      "line": 17,
+      "signature": "theorem twice_agreement_card {Assignment : Type} [Fintype Assignment] (toggle : Assignment → Assignment) (involutive : Function.Involutive toggle) (predict target : Assignment → Bool) (preserves : ∀ x, predict (toggle x) = predict x) (reverses : ∀ x, target (toggle x) ≠ target x) : 2 * (Finset.univ.filter (fun x => predict x = target x)).card = Fintype.card Assignment",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35983,6 +36022,19 @@
       "line": 98,
       "signature": "theorem two_probe_reconstruct (f : Affine) : ⟨addCell (eval f (1, 1, 1)) (eval f (0, 0, 0)), eval f (0, 0, 0)⟩ = f",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts.xor_chart_as_affine": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffineCharts.xor_chart_as_affine",
+      "kind": "theorem",
+      "statement_id": "sha256:dfe5bf688f7bf0f9ad048a631b665cc04edb98ce6ad958599c88a281880b595f",
+      "line": 47,
+      "signature": "theorem xor_chart_as_affine (s w : BitVec 6) : let code : Fin 4096",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]

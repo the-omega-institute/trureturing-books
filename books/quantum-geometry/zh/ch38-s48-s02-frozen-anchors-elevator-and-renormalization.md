@@ -655,6 +655,10 @@ $$
 
 在固定矩形中，同一个全网格最优得分也决定满铺时间的边长修正。
 
+**锐界矩形的最小边长步长。** 仍取左边距全为一、右边距 $(2,2,2,3,4)$，最近粗粒曼哈顿距离为十。在无墙的整块源模型中，记 $F_b$ 为某个符合条件的源族能铺满边长为 $b$ 的整个目标块的最早时刻。对每个正整数边长 $b$，都有 $F_{b+6}=F_b+47$。更一般地，给定正整数 $q,K$ 和整数 $c$，等式 $F_{b+q}=F_b+c$ 对每个 $b\ge K$ 成立，当且仅当 $6\mid q$ 且 $6c=47q$。
+
+取半径 $r=b-1$。[最早满铺时刻与格点得分恒等式](lean:D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.least_tick_grid_identity)给出 $2F_b=15r+20+P(r)$。[原格点最优值公式](lean:D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum.original_rectangle_optima)表明半径加六时得分增加四，所以 $2F_b$ 增加 $94$，起始边长为一时也成立。对于另一组递推，从 $b\ge K$ 出发，走六次 $q$ 步与走 $q$ 次六步到达同一边长，所以 $6c=47q$。六与四十七互素，故 $6\mid q$。反过来，迭代六步递推即可从边长一起得到每个六的倍数所对应的增量。[仿射步长判据](lean:D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.affine_shift_certificate)采用同样的比较。
+
 对任意固定的无墙粗粒矩形、目标块及可达的最近距离 $D\ge k$，整块源模型的有界边长修正都有最终周期。沿用凸包速率 $\rho=D-k/2+\delta/2$ 和最优首次满铺时刻 $F_b$。
 
 ::: {.theorem #thm-ch38-cooperative-fill-eventual-period lean="D5/S3/Combinatorics/Polycubes/FillTimePeriodicity.eventual_optimal_fill_period" title="边长修正的最终周期性"}
