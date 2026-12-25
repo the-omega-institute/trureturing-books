@@ -840,6 +840,28 @@ The full proof is checked by the Lean kernel.
 
 The first width is $m$ along the odd values of $m$, even within the period-one case. This varies the dimension and the rectangle. Each fixed dimension still satisfies the explicit stabilization bound above.
 
+The first width can also be determined for two incomparable covering rows that share axes or leave axes outside their union. Keep the wall-free whole-block source model. Suppose every feasible positive set contains one of two incomparable feasible sets $S,T$, with $|S\setminus T|\le |T\setminus S|=m$. Put $c=|S\cap T|$, let $d$ count the bilateral axes outside $S\cup T$, and retain $D$ and $k$ for the nearest distance and number of bilateral axes.
+
+Use the aligned signs on the bilateral axes. The positive sign selects the larger margin, with the right margin chosen at a tie. Weight each sign by the absolute difference of the two margins. The direction is feasible when the signed sum is at least $2D-B$, where $B$ sums both margins on each bilateral axis and twice the available margin on each other axis. Its positive set consists of the bilateral axes whose aligned signs are positive. At each positive width $b$, the least tick $F_b$ is the earliest tick at which a family of whole source blocks inside the rectangle fills the entire target block. The nearest coarse Manhattan distance from the family to the target is exactly $D$.
+
+::: {.theorem #thm-ch38-two-row-width-onset lean="D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset.two_row_exact_width_onset" title="Exact first width for even shifts of two covering rows"}
+For a positive even width shift $q$ and positive starting width $K$, the recurrence $F_{b+q}=F_b+g$ has a constant gain for every $b\ge K$ exactly when
+$$
+K\ge m-((m+1)\bmod 2).
+$$
+The least such $K$ is the largest odd integer at most $m$.
+:::
+
+::: {.proof}
+In the grouped nonnegative score box at even radius $r$, averaging the two covering-row scores cancels their exclusive coordinates. The remaining score is bounded above by $cr$. Setting the common coordinates to $r$ and the rest to zero attains that bound on the parity grid. At an odd radius, the [odd-grid theorem](lean:D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs) gives $|S\setminus T|=1$ and
+$$
+P(r)=cr-d-\max\bigl(m-r,(m+1)\bmod 2\bigr).
+$$
+For a positive even shift, the [pointwise criterion](lean:D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset.two_cover_even_shift_iff) gives the eventual gain $(q/2)(2D-k+c)$ immediately at even radii. At odd radii the gain takes its eventual value exactly when $m-r\le (m+1)\bmod 2$. Using $r=b-1$ gives the stated first width. At a large positive odd width the exact gain already fixes any proposed constant on the whole tail.
+:::
+
+Since $m+1\le k$, the largest first width among these rectangles is $\max(1,2\lfloor k/2\rfloor-1)$. The [complementary margin family](#thm-ch38-cooperative-fill-complementary-family) with $m=k-1$ attains it. It has all left margins one, right margins $(k,2,\ldots,2)$, and $D=2k-1$. The earlier complementary criterion also treats its odd shifts.
+
 ## 38.48.3 The Fractal Roughness Syndrome $\Sigma_{\mathrm{rough}}$, the Four-Level On-Demand Cascade (`4` Focus Words vs. `16³ / 64` Pre-Expansion and `32³ / 512` Full-`L0` Words), and the Geometrization of Abstraction {#sec-ch38-48-3}
 
 The gap between existential and universal coarsening provides an immediate, heuristic-free **in-register adaptive mesh refinement (AMR) indicator** (all roughness identities and four-level bitboard values below carry **`manual derivation` / `NUM`** status; unifying the three cross-scale projections as geometric abstraction carries **`MODEL`** status):
