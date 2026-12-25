@@ -735,8 +735,16 @@ $$
 
 公式给出固定高于接触曲线的射线上的截断系数，也适用于一次项抵消的射线。
 
-::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="抵消射线上的二次系数界"}
-对 [@thm-app-m-nyman-cutoff-coefficient-series] 给出的有限和作认证求值，判定 $95<B_0(\lambda_*)<96$ 是否成立。这里 $\lambda_*$ 是一次项抵消的斜率。
+::: {.theorem #prob-app-m-nyman-cancelling-cutoff-bound title="抵消射线上的二次系数界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/CancellationRayCertified.cancellation_ray_certified"}
+取径向根及对应的平衡深度。设 $\lambda_*$ 是一次项抵消的斜率，并令 $d=k+\lambda_*t-W(t)$。则 $\lambda_*>W'(0)$，且
+$$
+95<B_0(\lambda_*)<96.
+$$
+对固定有界区间内的重标度截断量 $\ell$，归一化体积 $V(\ell)/(td^3)$ 为 $C_0+[B_0(\lambda_*)+16k\sqrt{a}\,\ell/(G_0\sqrt{H})]t^2+o(t^2)$。余项对该区间以及取得最小能量的参考和它们的面极小点一致。
+:::
+
+::: proof
+由 [@thm-app-m-nyman-cutoff-coefficient-series] 使用同一平稳参考和归一化面水平。用有理区间夹住径向根与平衡深度，再按次数计算平稳深度的三阶系数和面水平的二阶系数。四个余弦节点各取两个正弦符号及两个径向节点。沿径向隐式根计算权重系数，按符号作差，除以 $\sqrt{1-c^2}$，再乘角向权重求和。区间运算逐步给出上下界，因而在 $\ell=0$ 时，充分小的正时间上归一化体积严格大于 $C_0$。
 :::
 
 ## 饱和前的加权缺口
