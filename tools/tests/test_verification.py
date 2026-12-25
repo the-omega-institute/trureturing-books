@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import tempfile
 import textwrap
+import threading
 import unittest
 import urllib.error
 import urllib.parse
@@ -209,6 +210,73 @@ class GitAncestryTests(unittest.TestCase):
             self.assertTrue(lean._same_repo(url, TRU), url)
         for url in (f"https://github.com/{TRU}-fork.git", "https://github.com/someone/trureturing.git", "/srv/tru"):
             self.assertFalse(lean._same_repo(url, TRU), url)
+
+
+class GitSourceReadTests(unittest.TestCase):
+    commit = "1" * 40
+    path = "Golden/Frozen/state/Example.lean.json"
+
+    def test_show_failure_checks_tree_before_reporting_absence(self):
+        command = ["git", "-C", "/checkout"]
+        show = [*command, "show", f"{self.commit}:{self.path}"]
+        tree = [*command, "--literal-pathspecs", "ls-tree", "--full-tree", "-z",
+                self.commit, "--", self.path]
+        tree_entry = f"100644 blob {'2' * 40}\t{self.path}\0".encode()
+        cases = (
+            ("missing blob", 0, tree_entry, None),
+            ("missing path", 0, b"", b""),
+            ("unreadable tree", 128, b"", None),
+        )
+        for name, tree_exit, tree_output, expected in cases:
+            with self.subTest(name=name), mock.patch.object(lean.subprocess, "run") as run:
+                run.side_effect = (
+                    subprocess.CompletedProcess(command, 0, b"", b""),
+                    subprocess.CompletedProcess(show, 128, b"", b"fatal: failed to read object"),
+                    subprocess.CompletedProcess(tree, tree_exit, tree_output, b""),
+                )
+                source = lean.GitSource(Path("/checkout"))
+                self.assertEqual(source.read(self.commit, self.path), expected)
+                self.assertEqual(run.call_args_list, [
+                    mock.call([*command, "cat-file", "-e", f"{self.commit}^{{commit}}"],
+                              capture_output=True),
+                    mock.call(show, capture_output=True),
+                    mock.call(tree, capture_output=True),
+                ])
+
+    def test_ledger_reads_fallback_when_frozen_blob_is_unreadable(self):
+        payload = b'{"statement_id":"sha256:abc"}'
+        tree_entry = f"100644 blob {'2' * 40}\t{self.path}\0".encode()
+        for cached in (True, False):
+            with self.subTest(cached=cached):
+                ledger = lean.Ledger(TRU, offline=True)
+                ledger.cache = mock.Mock(spec=lean.CacheSource)
+                ledger.cache.read.return_value = payload if cached else None
+                ledger.sources = [lean.GitSource(Path("/checkout")), ledger.cache, lean.HttpSource(TRU)]
+                with mock.patch.object(lean.urllib.request, "urlopen", return_value=io.BytesIO(payload)) as http, \
+                     mock.patch.object(lean.subprocess, "run", side_effect=(
+                         subprocess.CompletedProcess([], 0, b"", b""),
+                         subprocess.CompletedProcess([], 128, b"", b"fatal: bad object"),
+                         subprocess.CompletedProcess([], 0, tree_entry, b""),
+                     )):
+                    self.assertEqual(ledger.state(self.commit, "Example"), {"statement_id": "sha256:abc"})
+                ledger.cache.read.assert_called_once_with(self.commit, self.path)
+                if cached:
+                    http.assert_not_called()
+                    ledger.cache.store.assert_not_called()
+                else:
+                    http.assert_called_once()
+                    self.assertEqual(http.call_args.args[0].full_url,
+                                     f"https://raw.githubusercontent.com/{TRU}/{self.commit}/{self.path}")
+                    ledger.cache.store.assert_called_once_with(self.commit, self.path, payload)
+
+    def test_readable_blob_uses_only_show_after_commit_check(self):
+        source = lean.GitSource(Path("/checkout"))
+        with mock.patch.object(lean.subprocess, "run", side_effect=(
+            subprocess.CompletedProcess([], 0, b"", b""),
+            subprocess.CompletedProcess([], 0, b"frozen state", b""),
+        )) as run:
+            self.assertEqual(source.read(self.commit, self.path), b"frozen state")
+        self.assertEqual(run.call_count, 2)
 
 
 class LedgerAncestryTests(unittest.TestCase):
@@ -1054,6 +1122,77 @@ class PullRequestCacheTests(unittest.TestCase):
         with mock.patch.object(lean.urllib.request, "urlopen", side_effect=urllib.error.URLError("down")):
             self.assertEqual(self.check_lean(lock), [])
 
+    def test_parallel_frozen_reads(self):
+        os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+        answers = {**branch_answers(), compare_path(DEV_HEAD, COMMIT): {"status": "behind"}}
+        modules = [f"D1/S1/M{i}" for i in range(8)]
+        rows = {}
+        for module in modules:
+            answers[state_url(COMMIT, module)] = {"statement_id": "live", "declarations": [
+                {"declaration_name_key": name_key(name), "kind": "theorem"} for name in ("x", "y")]}
+            for name in ("x", "y"):
+                rows[f"{module}.{name}"] = dict(module=module, name=name, kind="theorem",
+                                                statement_id="live" if name == "x" else "stale")
+        # The module comes from the parsed citation, even when the lock disagrees.
+        rows[f"{modules[0]}.x"]["module"] = "D1/S1/Wrong"
+        # Whitespace is stripped by parse_gid. This alias sorts first but shares the last module.
+        alias = f" {modules[-1]}.x"
+        rows[alias] = dict(rows[alias.strip()], statement_id="old")
+        uses = [(Path("media"), i, gid) for i, gid in enumerate(reversed(rows), 1)]
+        gh = FakeGitHub(answers)
+        guard = threading.Lock()
+        wave = threading.Barrier(4, timeout=5)
+        active = peak = 0
+
+        def get(req, timeout=None):
+            nonlocal active, peak
+            if not req.full_url.startswith(RAW):
+                return gh(req, timeout)
+            with guard:
+                active += 1
+                peak = max(peak, active)
+            try:
+                wave.wait()
+                return gh(req, timeout)
+            finally:
+                with guard:
+                    active -= 1
+
+        issues = []
+        with mock.patch.object(lean.urllib.request, "urlopen", get):
+            check.check_lean({}, make_lock(rows), config.load_site(), issues, offline=False, extra_cited=uses)
+        self.assertEqual((peak, active), (4, 0))
+        self.assertEqual([r.full_url for r in gh.requests[:2]],
+                         [api(branch_path("dev")), api(compare_path(DEV_HEAD, COMMIT))])
+        self.assertCountEqual([r.full_url for r in gh.requests[2:]], [state_url(COMMIT, m) for m in modules])
+        self.assertEqual([m.split("=")[0] for m in messages(issues, "error")],
+                         [f"{alias}: lock says statement_id", f"{modules[0]}.x: lock says module"]
+                         + [f"{m}.y: lock says statement_id" for m in modules])
+
+    def test_failed_read_is_retried_for_next_citation_but_404_is_shared(self):
+        os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+        self.repo.book()
+        url = state_url(COMMIT, make_lock().declarations[GID_INT]["module"])
+        for status, attempts in ((404, 1), (503, 6)):
+            with self.subTest(status=status):
+                gh = self.net({**raw_states(COMMIT), **branch_answers(), compare_path(DEV_HEAD, COMMIT):
+                               {"status": "behind"}, url: status})
+                errors = messages(self.check_lean(make_lock()), "error")
+                self.assertEqual([r.full_url for r in gh.requests].count(url), attempts)
+                self.assertEqual(len(errors), 2)
+                if status == 404:
+                    self.assertEqual([e.split(":")[0] for e in errors], sorted([GID_INT, GID_DEF]))
+                else:
+                    self.assertEqual(errors, [f"GET {url}: HTTP 503"] * 2)
+
+    def test_pr_check_timings_do_not_change_issues(self):
+        os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+        with mock.patch.object(check, "monotonic", side_effect=[1, 4, 6, 7, 15]), \
+                mock.patch.object(check, "check_cache"), mock.patch("tbook.theme.write"), \
+                mock.patch.object(check, "check_theme"), redirect_stderr(io.StringIO()) as log:
+            self.assertEqual(check.run([]), [])
+        self.assertIn("books=3.00s requests=2.00s cache+other-books=1.00s lean=8.00s", log.getvalue())
+
     def test_workflows_cache_only_on_trusted_refs(self):
         trusted = [dict(event="push", ref="refs/heads/main"), dict(event="workflow_dispatch", ref="refs/heads/main"),
                    dict(event="push", ref="refs/tags/v1.2.0"), dict(event="push", ref="refs/tags/demo-v1.0.0"),
@@ -1531,13 +1670,17 @@ docker() {
 """
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "output"
-            for case, value, ok in [("published", digest, True), ("missing", "", True), ("invalid", "bad", False)]:
+            for case, value, ok in [("published", digest, True), ("missing", "", True),
+                                    ("invalid", "bad", False), ("empty", "", False),
+                                    ("short", digest[:-1], False)]:
                 with self.subTest(case=case):
                     output.write_text("")
                     result = subprocess.run(["bash", "-eu", "-c", mocks + script], capture_output=True,
                                             env=dict(os.environ, GITHUB_OUTPUT=str(output), IMAGE=image, KEY=key,
                                                      DIGEST=value, CASE=case))
                     self.assertEqual(result.returncode == 0, ok, result.stderr)
+                    if not ok:
+                        self.assertIn(b"Invalid toolchain image digest", result.stderr)
                     if case == "published":
                         name, payload = output.read_text().strip().split("=", 1)
                         self.assertEqual(name, "container")

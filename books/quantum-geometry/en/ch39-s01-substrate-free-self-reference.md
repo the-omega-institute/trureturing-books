@@ -20,7 +20,7 @@ In twentieth-century computer science, hardware engineering and denotational sem
    D_\infty \;\cong\; [D_\infty \to D_\infty].
    $$
 
-   At the foundation of $D_\infty$ there are zero inert "atomic constants" sitting outside the mapping structure: every element $x \in D_\infty$ is simultaneously a readable domain point and a continuous self-applicable transformation on the entire domain.
+   At the foundation of $D_\infty$ there are zero inert "atomic constants" sitting outside the mapping structure: every element $x \in D_\infty$ is simultaneously a readable domain point and a continuous self-applicable transformation on the entire domain. Every $x(x)$ therefore has a value, while the equation $x(x)=x$ asks for more: $D_\infty$ contains an element $K$ with $K(x)(y)=x$ for all $x,y$, and if $K(K)=K$, then $K(y)=K(K)(y)=K$ for every $y$, so every $x=K(x)(y)=K(y)=K$ and the domain has a single point; in a nontrivial $D_\infty$ the equation therefore cannot hold for all elements (`manual derivation`). Read as an equation in $D_\infty$, $\psi=\psi(\psi)$ is solved by particular elements: the identity map is one solution, and when each $d\in D_0$ is embedded in $D_1$ as the constant map with value $d$, the elements $a$ with $a(y)=a$ for every $y$ are exactly the points of $D_0$, all of which are solutions too (`manual derivation`).
 :::
 
 Returning to our discrete finite and arithmetic foundation (alongside the continuum domain perspective of [@rem-ch39-von-neumann-scott-reflexive-domain-literature]), when self-application closes directly over the minimal binary alphabet $\{0, 1\}$ (`Fin 2`) without external scaffolding, which self-referential laws actually stay alive instead of collapsing? Let us audit the $2 \times 2$ ledger by hand before stating the formal theorem!
@@ -59,7 +59,7 @@ Across the frozen diagonal-escape and self-application-fate modules of `truretur
 :::
 
 ::: proof
-For Conjunct 1, evaluating $h : g(a_0) = \operatorname{diagonal}(f, g)$ at $a_0$ via `congrFun h a₀`, unfolding $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$, and taking `.symm` yields $f(g(a_0, a_0)) = g(a_0, a_0)$. For Conjunct 2, destructive case analysis `fin_cases` over $a, b, c, d \in \operatorname{Fin} 2$ discharges all $10$ singular tuples via `norm_num [Nondegenerate, determinant]` and verifies by decidable arithmetic on the $6$ nonsingular tuples that each satisfies a unique `SelfApplicationFate` predicate, with `.live` ($\operatorname{discriminant}(m) = 5$) holding if and only if `IsPhiFamily m`, where $\operatorname{fixedCoefficients}(m) \in \{(1, -1, -1), (1, 1, -1)\}$ and $\operatorname{discriminant}(m) = 1^2 + 4 = 5$. The full proof is checked by the Lean kernel.
+For Conjunct 1, evaluating $h : g(a_0) = \operatorname{diagonal}(f, g)$ pointwise at $a_0$, unfolding $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$, and taking symmetry yields $f(g(a_0, a_0)) = g(a_0, a_0)$. For Conjunct 2, exhaustive case analysis over $a, b, c, d \in \operatorname{Fin} 2$ discharges all $10$ singular tuples by direct determinant evaluation and verifies by decidable arithmetic on the $6$ nonsingular tuples that each satisfies a unique `SelfApplicationFate` predicate, with `.live` ($\operatorname{discriminant}(m) = 5$) holding if and only if `IsPhiFamily m`, where $\operatorname{fixedCoefficients}(m) \in \{(1, -1, -1), (1, 1, -1)\}$ and $\operatorname{discriminant}(m) = 1^2 + 4 = 5$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch39-four-fates"}

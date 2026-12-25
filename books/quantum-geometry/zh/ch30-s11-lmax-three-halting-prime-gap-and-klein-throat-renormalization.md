@@ -10,7 +10,7 @@
 
 ## 30.11.1 名义孔径、二阶射流与手性胞的初现 {#sec-ch30-11-1}
 
-我们先将支撑三阶射流幂零截断、正交角胞曲率余量、FRACTRAN 单步确定性与停机后稳定、赫维茨晶核模方与单纯上链精确拼接的八条严格零公理定理（在本版锁文件解析出的提交上满足 `axioms = []`）正式定格，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+我们先将支撑三阶射流幂零截断、正交角胞格拉姆余量、FRACTRAN 单步确定性与停机后稳定、赫维茨晶核模方与单纯上链精确拼接的八条严格零公理定理（在本版锁文件解析出的提交上满足 `axioms = []`）正式定格，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch30-lmax-three-omega-axiom-free-anchors title="零公理二阶射流三阶幂零与腰环二阶射流、正交三射线四分之一余量与赫维茨晶核、FRACTRAN 步进确定性与停机延步稳定及单纯二上链正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
 在 `OmegaMath` 零公理二阶射流微积分、四元数巴格曼合成、赫维茨与 FRACTRAN 自动机及单纯上边缘模块中，以下四组八项无公理命题严格成立：

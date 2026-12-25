@@ -1,0 +1,90 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .chip { text-transform: none; }
+.preset, dl.ro dt, .sheet, .lean, .strip .head { overflow-wrap: anywhere; }
+.col > .panel { flex: none; }
+#stage { container-type: size; isolation: isolate; }
+.hud-tl, .hud-tr, .hud-bl { z-index: 3; }
+.hud-tl .big { color: var(--sigma); }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+dl.ro dd { white-space: pre-line; }
+dl.ro .key dd { color: var(--cyan); font-size: 16px; }
+.basis { display: grid; gap: 6px; }
+.lean[data-featured] { display: grid; gap: 3px; }
+.lean a { min-width: 0; }
+.lean .ok { flex: none; }
+.lean[data-axiom-free] .ok, .lean[data-featured] .ok { white-space: normal; }
+.sheet .row button { flex: none; }
+@container (max-width: 520px) {
+  .hud-tl .big { letter-spacing: 0.04em; }
+  .hud-bl { gap: 2px 8px; }
+}
+
+#equation math { font-family: math; }
+.choices {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 5px 6px;
+  color: var(--ink);
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-edge);
+  font-size: 11px;
+}
+#metaControls { grid-template-columns: auto auto auto; }
+.choices #quoteToggle { text-transform: none; }
+.choices select { min-height: 27px; text-transform: none; }
+:root[data-tour] .lab .tour { display: grid; }
+.word-key { display: flex; justify-content: space-between; font: 11px/1.4 var(--font-data); color: var(--dim); }
+.word-key b { color: var(--sigma); }
+#expression, #readouts dd { font-family: var(--font-data); overflow-wrap: anywhere; }
+#expression { color: var(--ink); font-size: 12px; }
+#stage .tag {
+  color: var(--ink);
+  font: 600 11px/1.2 var(--font-data);
+  letter-spacing: 0;
+  text-transform: none;
+}
+#stage .tag.caption { font-size: 13px; }
+#stage .tag.register-label, #stage .tag.pillar, #stage .tag.address {
+  color: var(--ink);
+  padding: 1px 3px;
+  background: color-mix(in srgb, var(--stage-bg) 86%, transparent);
+}
+#stage .tag.node-label { font-size: 12px; text-shadow: none; color: var(--void); }
+#stage .tag.pillar { color: var(--ink); }
+#stage .tag.cyan-label { color: var(--cyan); }
+#stage .tag.axis, #stage .tag.term { font-size: 16px; }
+#stage .tag.address { font-size: 10px; }
+:root[data-thumb-mode] #stage .tags { visibility: hidden; }
+
+.lean[data-axiom-free] { border-color: color-mix(in srgb, var(--tr-axiom-free) 44%, transparent); }
+.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
+@container (max-width: 650px) {
+  #stage .tag.node-label, #stage .tag.caption { font-size: 10px; }
+  #stage .tag.axis, #stage .tag.term { font-size: 13px; }
+  #stage .tag.register-label { font-size: 10px; }
+}
+@container (max-width: 430px) {
+  #stage .tag.term, #stage .tag.axis { font-size: 10px; }
+  #basisControls { grid-template-columns: repeat(4, auto); }
+}
+.hud-tr:has(#stageControls) { max-width: calc(100% - 36px); }
+.hud-bl #equation { width: 100%; }
+#legend.meta .branch, #legend:not(.meta) .operator { display: none; }
+.lab .strip, [data-embed] .lab .strip { height: auto; }
+.strip .panel { display: grid; grid-template-rows: auto 18px auto auto; padding: 0 10px 6px; }
+.strip .head { padding: 6px 0; }
+#wordBits { grid-area: 2 / 1; height: 18px; }
+#ribbon { grid-area: 2 / 1 / 4 / 2; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); }
+#ribbon .field { min-width: 0; color: var(--hue); cursor: pointer; background: transparent; border: none; padding: 20px 0 2px; font: 12px var(--font-data); }
+#ribbon .field:disabled { opacity: 1; cursor: default; }
+#ribbon .field:is([aria-pressed="true"], .write) { outline: 1px solid var(--amber); color: var(--amber); }
+.word-key { grid-row: 4; flex-wrap: wrap; }
+
+/* Keep the whole slider usable beside the fourth transport button in a cited phone figure. */
+@media (max-width: 480px) {
+  [data-figure] .transport .chip { max-width: 7.5em; padding: 2px 4px; font-size: 10px; white-space: normal; }
+  [data-figure] .rail .clock { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  [data-figure] .clock .tau { text-align: center; font-size: 12px; }
+}

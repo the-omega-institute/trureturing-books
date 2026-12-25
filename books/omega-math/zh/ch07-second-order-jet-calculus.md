@@ -4,7 +4,7 @@
 
 三百四十余年前，牛顿与莱布尼茨奠定经典微积分时，为求瞬时斜率不得不先令步长 $h \neq 0$ 作分母、化简后再令 $h = 0$ 消去余项。贝克莱主教在 1734 年一针见血地嘲讽这种既非零又为零的无穷小是“已死量的幽灵”。十九世纪柯西与魏尔斯特拉斯用 $\epsilon\text{-}\delta$ 滤子极限 $\lim_{h \to 0}$ 缝合了这一逻辑裂缝，却把整座微积分大厦永久绑在了不可数实数连续统 $\mathbb{R}$ 与无穷序列收敛的沉重脚手架上。
 
-在前两卷建立起纯有理齐次射影闭环与无原点三元球面 $\mathbb{T}_3(\mathbb{Q})$ 之后，一个更彻底的方案水到渠成：**微积分的本质不是在开直线上逼近无穷小，而是在有限阶幂零代数环上一次性提取局部状态、联络与曲率。** 本章在 `{0 · 1/2 · 1}` 二阶完备框架下建立二阶有理射流商环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$，以零公理内核定理锁死其立方幂零律、两项有限闭式求逆与一二阶链式法则，构造紧贴单位球面的有理圆弧微步以同步读出过去、现在与未来三阶信号，以零公理内核定理在一切有理点处给出保真度核 $\kappa(x) = \frac{1}{1+x^2}$ 的精确导数、曲率与有限割线偏差，并在零公理内核中证明任意有限权重下的 $\alpha$-采样范数漂移恒等式、对称中点 $\alpha = \frac{1}{2}$ 的严格驻球守恒以及中点流群前后半拍的射影保真度相等律，从代数根源消除左端点伊藤切线脱轨。
+在前两卷建立起纯有理齐次射影闭环与无原点三元数流形 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 之后，一个更彻底的方案水到渠成：**微积分的本质不是在开直线上逼近无穷小，而是在有限阶幂零代数环上一次性提取局部状态、联络与曲率。** 本章在 `{0 · 1/2 · 1}` 二阶完备框架下建立二阶有理射流商环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$，以零公理内核定理锁死其立方幂零律、两项有限闭式求逆与一二阶链式法则，构造紧贴单位球面的有理圆弧微步以同步读出过去、现在与未来三阶信号，以零公理内核定理在一切有理点处给出保真度核 $\kappa(x) = \frac{1}{1+x^2}$ 的精确导数、曲率与有限割线偏差，并在零公理内核中证明任意有限权重下的 $\alpha$-采样范数漂移恒等式、对称中点 $\alpha = \frac{1}{2}$ 的严格驻球守恒以及中点流群前后半拍的射影保真度相等律，从代数根源消除左端点伊藤切线脱轨。
 
 ## 7.1 二阶幂零射流环与有限闭式有理求逆 {#sec-ch07-jet2-ring}
 
@@ -44,7 +44,7 @@ $$
 
 可直接展开乘积核验每一阶系数：$\eta^0$ 项为 $a_0 \cdot \frac{1}{a_0} = 1$；$\eta^1$ 项为 $a_0\bigl(-\frac{a_1}{a_0^2}\bigr) + a_1\bigl(\frac{1}{a_0}\bigr) = 0$；$\eta^2$ 项为 $a_0\bigl(\frac{a_1^2 - a_0 a_2}{a_0^3}\bigr) + a_1\bigl(-\frac{a_1}{a_0^2}\bigr) + a_2\bigl(\frac{1}{a_0}\bigr) = 0$。反之，若 $a_0 = 0$，则 $a$ 与任意元素之积的常数项恒为 $0 \neq 1$，故 $a$ 可逆当且仅当 $a_0 \neq 0$。
 
-这一有限求逆律直接赋予所有有理函数 $f(x) = P(x)/Q(x) \in \mathbb{Q}(x)$（在任一满足 $Q(x_0) \neq 0$ 的有理点 $x_0$ 处）纯代数的二阶求值通道 $f(x_0 + \eta) = f_0 + f_1\eta + f_2\eta^2 \in \mathcal{J}_2(\mathbb{Q})$：和、积与商法则立由环运算法则与有限逆给出（手工推导），而二阶射流环的三条核心代数支柱——形式步元立方归零、有限闭式求逆与零位移处的一二阶链式法则——均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
+这一有限求逆律直接赋予所有有理函数 $f(x) = P(x)/Q(x) \in \mathbb{Q}(x)$（在任一满足 $Q(x_0) \neq 0$ 的有理点 $x_0$ 处）纯代数的二阶求值通道 $f(x_0 + \eta) = f_0 + f_1\eta + f_2\eta^2 \in \mathcal{J}_2(\mathbb{Q})$：和、积与商法则立由环运算法则与有限逆给出（手工推导；多项式的二阶求值是 [@thm-om-appd-jet-taylor] 第三款在 $R = \mathbb{Q}$、$n = 2$ 时的特例），而二阶射流环的三条核心代数支柱——形式步元立方归零、有限闭式求逆与零位移处的一二阶链式法则——均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
 
 ::: {.theorem #thm-ch07-jet2-algebra-and-chain title="二阶射流立方幂零、有限求逆与零位移链式法则" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule"}
 在零公理 `Omega.Jet2` 载体（由有序三元组 $a = \langle a.j_0, a.j_1, a.j_2\rangle \in \mathrm{IntRatio}^3$ 构成，分量按 `IntRatio.Equivalent` 判定 `Jet2.Equivalent`，记形式增量 $\eta := \mathrm{var} = \langle 0, 1, 0\rangle$、单位 $1 := \langle 1, 0, 0\rangle$、零元 $0 := \langle 0, 0, 0\rangle$，并定义一二阶导数读数 $f' := f.\mathrm{first} = f.j_1$、$f'' := f.\mathrm{second} = 2 f.j_2$ 以及截断复合 $(g \circ f) := g.j_0 + g.j_1 f + g.j_2 f^2$）上，以下三条零公理恒等式严格成立：
@@ -76,9 +76,11 @@ $$
 **文献背景与结构边界。** 以幂零代数步元免除极限的思想呼应了劳维尔（F. W. Lawvere）与科克（A. Kock，*Synthetic Differential Geometry*，1981）的合成微分几何以及温格特（R. E. Wengert，1964）的前向自动微分二元数环 $D_1 = \mathbb{Q}[\varepsilon]/(\varepsilon^2)$（文献结果）。然而，一阶幂零律 $\varepsilon^2 \equiv 0$ 虽能求出切线斜率，却把二阶弦弧矢高、球面角盈与规范场强曲率一并判了死刑；反观三阶方向，主丛曲率 $2$-形式的反对称协变外微分恒等归零于比安基恒等式 $DF = dF + [A \wedge F] \equiv 0$（L. Bianchi，1902），而分析力学中的奥斯特罗格拉茨基定理（M. Ostrogradsky，1850）则表明非退化二阶及以上时间导数拉格朗日量必丧失哈密顿能量下界（文献结果）。在纯有理微积分中锁定 $\eta^3 \equiv 0$，恰恰在“留住全部曲率”与“拒绝冗余高阶发散”之间取得最紧的代数平衡。
 :::
 
+本节的射流都以分数为系数，所以“非零”就等于“可逆”，“二阶导数的一半”也随时取得到。换掉 $\mathbb{Q}$，这两句话就可能失效：整数环里 $2$ 非零却不可逆，条件须改成“常数项可逆”；四元域 $\mathbb{F}_4$ 里 $1+1=0$，无从取一半，第三个系数读出的是满足 $2f^{[2]}=f''$ 的二阶除幂导数 $f^{[2]}$，此时 $f''$ 恒为零，$f^{[2]}$ 却不必为零。[第二十四章](ch24-divided-power-jets.md)用一个四次多项式把这件事从头算清。本章以下仍在 $\mathbb{Q}$ 上工作，接着让射流离开数轴，沿球面走一步。
+
 ## 7.2 沿有理圆弧微步的三阶因果同步读出 {#sec-ch07-causal-readout}
 
-在平直空间里，人们把位移写成加法 $x_0 + \eta v$；但在[第三章](ch03-canonical-ternion-manifold.md)与[第五章](ch05-rational-cayley-rotations.md)确立的有理单位三元数球面 $\mathbb{T}_3(\mathbb{Q}) = S^3(\mathbb{Q}) \subset \mathbb{H}(\mathbb{Q})$ 上，一阶加法步 $\mathbf{x}_0(1 + \eta\mathbf{v})$ 的模方为 $1 + \eta^2\lVert\mathbf{v}\rVert^2 \not\equiv 1 \pmod{\eta^3}$，在二阶射流精度下已经刺出球壳。为了在 $\mathcal{J}_2(\mathbb{Q})$ 内严格贴球行进，必须为切步补回法向二阶矢高回缩项 $-\frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2$。
+在平直空间里，人们把位移写成加法 $x_0 + \eta v$；但在[第三章](ch03-canonical-ternion-manifold.md)与[第五章](ch05-rational-cayley-rotations.md)确立的有理单位三元数球面 $S^3(\mathbb{Q}) \subset \mathbb{H}(\mathbb{Q})$ 上（它区分 $\pm\mathbf{x}$，不同于按射线计点的 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$），一阶加法步 $\mathbf{x}_0(1 + \eta\mathbf{v})$ 的模方为 $1 + \eta^2\lVert\mathbf{v}\rVert^2 \not\equiv 1 \pmod{\eta^3}$，在二阶射流精度下已经刺出球壳。为了在 $\mathcal{J}_2(\mathbb{Q})$ 内严格贴球行进，必须为切步补回法向二阶矢高回缩项 $-\frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2$。
 
 ::: {.definition #def-ch07-arc-microstep title="有理圆弧二阶微步与三阶因果读出"}
 设 $\mathbf{x}_0 \in S^3(\mathbb{Q})$ 为有理单位三元数态（$\mathbf{x}_0 \bar{\mathbf{x}}_0 = 1$），$\mathbf{v} \in \operatorname{Im}\mathbb{H}(\mathbb{Q})$ 为纯虚有理切方向（$\bar{\mathbf{v}} = -\mathbf{v}$，$\mathbf{v}^2 = -\lVert\mathbf{v}\rVert^2 \in \mathbb{Q}_{\le 0}$）。定义沿 $\mathbf{v}$ 的**二阶有理圆弧微步**为 $\mathcal{J}_2(\mathbb{Q})$-系数四元数
@@ -110,7 +112,7 @@ $$
    \left(1 + \frac{1}{2}\eta\mathbf{v}\right)\left(1 - \frac{1}{2}\eta\mathbf{v}\right)^{-1} \;\equiv\; 1 + \eta\mathbf{v} + \frac{1}{2}\eta^2\mathbf{v}^2 \;=\; 1 + \eta\mathbf{v} - \frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2 \pmod{\eta^3}.
    $$
 
-这意味着有理圆弧微步绝非截断指数 $\exp(\eta\mathbf{v})$ 借来的外源公式，而恰是有理凯莱旋子在 $\mathcal{J}_2(\mathbb{Q})$ 内的原生投影。将三阶读出与 `{0 · 1/2 · 1}` 因果阶梯对位，便得全卷核心结构对照（`MODEL` 因果解释配精确代数读数）：
+有理圆弧微步与指数 $\exp(\eta\mathbf{v})$ 的二阶截断逐项相同，却不必从指数借来：它恰是有理凯莱旋子在 $\mathcal{J}_2(\mathbb{Q})$ 内的原生投影。将三阶读出与 `{0 · 1/2 · 1}` 因果阶梯对位，便得全卷核心结构对照（`MODEL` 因果解释配精确代数读数）：
 
 | 因果刻度 | 射流阶次与基底 | 时间因果相 | 沿 $\mathbf{x}(\eta)$ 的同步读数 | 几何与动力学角色 |
 | :---: | :---: | :---: | :---: | :--- |
@@ -196,7 +198,7 @@ $$
 
 ## 7.4 中点链式守恒与消除左端点伊藤脱轨 {#sec-ch07-midpoint-conservation}
 
-既然在微步层面上 $\mathcal{J}_2(\mathbb{Q})$ 已把曲率矢高纳入代数本身，那么回到**有限宏观步长**的离散演化 $\mathbf{x}_0 \to \mathbf{x}_1$ 时，应当在何处对联络切生成元求值，才能彻底杜绝平直切线脱离球面并保持链式法则不变？答案把我们再次带回唯一自对偶中点 **`1/2`**。
+既然在微步层面上 $\mathcal{J}_2(\mathbb{Q})$ 已把曲率矢高纳入代数本身，那么回到**有限宏观步长**的离散演化 $\mathbf{x}_0 \to \mathbf{x}_1$ 时，应当在何处对联络切生成元求值，才能彻底杜绝平直切线脱离球面，并让链式法则对二次及以下的多项式观测量在有限步上精确成立？答案把我们再次带回唯一自对偶中点 **`1/2`**。
 
 所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。以公有正整数分母表示有理四元数载体 `RationalQuaternion`（整数分子 `num : Quaternion` 除以正分母 `den = denPred.succ`，平方范数 `normSq` 落入 `Omega.IntRatio`，`IsUnit` 定义为 $\lVert x\rVert^2 \equiv 1$）。设 $a \in \mathrm{RationalQuaternion}$ 为纯虚切生成元（$a.\mathrm{num}.w = 0$，从而对一切四元数 $v$ 恒有实内积正交律 $\langle a.\mathrm{num}\cdot v,\, v\rangle = 0$），考虑以任意有限有理权重 $\alpha \in \mathrm{IntRatio}$ 在起点 $x_0$ 与终点 $x$ 之间插值求值的离散切步方程
 
@@ -224,10 +226,16 @@ $$
 即得 $\lVert x\rVert^2 - \lVert x_0\rVert^2 \equiv (1 - 2\alpha)\lVert x - x_0\rVert^2$；再代入单位初态假设 $\lVert x_0\rVert^2 \equiv 1$，全程零公理证毕。完整证明由 Lean 内核检查。
 :::
 
-由 [@thm-ch07-alpha-sampling-norm-drift]，对任何非静止步（$x \neq x_0$），系数 $1 - 2\alpha$ 的符号直接决定全部几何行为：
+由 [@thm-ch07-alpha-sampling-norm-drift]，对从单位态出发的任何非静止步（$x \neq x_0$），系数 $1 - 2\alpha$ 的符号直接决定模方的增减。反复走步时初态不再是单位态，改用对任意 $x_0$ 成立的一般式（手工推导：对切步方程两边取平方范数，$a$ 为该步的纯虚生成元）
 
-1. **左端点伊藤 / 前向欧拉采样（$\alpha = 0$）**：$1 - 2\alpha = +1 > 0$，每走一步模方严格外漂 $\lVert x\rVert^2 \equiv 1 + \lVert x - x_0\rVert^2 > 1$，轨迹沿平直切线步步脱轨飞离球壳；
-2. **右端点隐式欧拉采样（$\alpha = 1$）**：$1 - 2\alpha = -1 < 0$，每走一步模方严格内缩 $\lVert x\rVert^2 < 1$，轨迹向球心耗散坍缩；
+$$
+\lVert x\rVert^2 = \frac{1 + (1 - \alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}\,\lVert x_0\rVert^2, \qquad \lVert x\rVert^2 - \lVert x_0\rVert^2 = (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+$$
+
+三种采样的行为如下：
+
+1. **左端点伊藤 / 前向欧拉采样（$\alpha = 0$）**：$1 - 2\alpha = +1 > 0$，从单位态走一步，模方严格外漂至 $\lVert x\rVert^2 \equiv 1 + \lVert x - x_0\rVert^2 > 1$；此后每步模方再乘 $1 + \lVert a\rVert^2$，轨迹沿平直切线步步脱轨飞离球壳；
+2. **右端点隐式欧拉采样（$\alpha = 1$）**：$1 - 2\alpha = -1 < 0$，从单位态走一步，模方严格内缩至 $\lVert x\rVert^2 \equiv 1 - \lVert x - x_0\rVert^2 < 1$；此后每步模方再除以 $1 + \lVert a\rVert^2$，轨迹向球心耗散坍缩；
 3. **对称中点采样（$\alpha = \frac{1}{2}$）**：漂移系数 $1 - 2\alpha \equiv 0$ 精确归零。
 
 将 $\alpha = \frac{1}{2}$ 处的显式步记为 $\operatorname{midpointStep}(a, x_0) := \operatorname{alphaSample}(\frac{1}{2}, a, x_0)$，对称中点对一切有限步幅严格保持单位球面：
@@ -264,10 +272,10 @@ $$
 全程零公理。完整证明由 Lean 内核检查。
 :::
 
-取 $a = -2\boldsymbol{\sigma}$ 时（手工推导），上述两半拍射影保真度同等于 $\bigl(\frac{1 - \lVert\boldsymbol{\sigma}\rVert^2}{1 + \lVert\boldsymbol{\sigma}\rVert^2}\bigr)^2$，而在有号自旋核 $\kappa_{\mathrm{spin}}(u, v) = \frac{1 + \langle u, v\rangle}{2}$ 下两半拍同样相等为 $\frac{1}{1 + \lVert\boldsymbol{\sigma}\rVert^2} \in \mathbb{Q} \cap (0, 1]$。由于左右两半拍把法向矢高对称吸收进弯曲圆弧内部，离散跃迁在对称中点处求值时彻底消除了左端点伊藤切线脱轨，使弯曲球面上的链式法则恢复纯代数协调。
+取 $a = -2\boldsymbol{\sigma}$ 时（手工推导），上述两半拍射影保真度同等于 $\bigl(\frac{1 - \lVert\boldsymbol{\sigma}\rVert^2}{1 + \lVert\boldsymbol{\sigma}\rVert^2}\bigr)^2$，而在有号自旋核 $\kappa_{\mathrm{spin}}(u, v) = \frac{1 + \langle u, v\rangle}{2}$ 下两半拍同样相等为 $\frac{1}{1 + \lVert\boldsymbol{\sigma}\rVert^2} \in \mathbb{Q} \cap (0, 1]$。由于左右两半拍把法向矢高对称吸收进弯曲圆弧内部，离散跃迁在对称中点处求值时彻底消除了左端点伊藤切线脱轨。链式法则也在中点 $m = \frac{x_0 + x}{2}$ 处恢复纯代数协调：对坐标的二次及以下多项式观测量 $F$，有限步上精确成立 $F(x) - F(x_0) = DF_m(x - x_0)$（手工推导），平方范数守恒便是 $F = \lVert x\rVert^2$ 的情形；三次起一般留下余项，例如 $F = w^3$ 的余项是 $\frac{1}{4}(\Delta w)^3$。
 
 ::: {.example #ex-ch07-midpoint-drift-audit title="三维有理切步的五档采样漂移与中点链式守恒核验"}
-取单位起点 $\mathbf{x}_0 = (1, 0, 0, 0)$ 与纯有理三维参数 $\boldsymbol{\sigma} = \bigl(\frac{1}{2}, \frac{1}{3}, \frac{1}{6}\bigr)$，则 $\lVert\boldsymbol{\sigma}\rVert^2 = \frac{7}{18}$，反号生成元 $A = -a = 2\boldsymbol{\sigma} = \bigl(0, 1, \frac{2}{3}, \frac{1}{3}\bigr)$ 满足 $\lVert a\rVert^2 = \lVert A\rVert^2 = \frac{14}{9}$。按 [@thm-ch07-alpha-sampling-norm-drift]，五档采样权重 $\alpha$ 给出精确有理模方 $\lVert\mathbf{x}(\alpha)\rVert^2 = \frac{1 + (1-\alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}$：
+取单位起点 $\mathbf{x}_0 = (1, 0, 0, 0)$ 与纯有理三维参数 $\boldsymbol{\sigma} = \bigl(\frac{1}{2}, \frac{1}{3}, \frac{1}{6}\bigr)$，则 $\lVert\boldsymbol{\sigma}\rVert^2 = \frac{7}{18}$，反号生成元 $A = -a = 2\boldsymbol{\sigma} = \bigl(0, 1, \frac{2}{3}, \frac{1}{3}\bigr)$ 满足 $\lVert a\rVert^2 = \lVert A\rVert^2 = \frac{14}{9}$。对切步方程两边取平方范数（手工推导），五档采样权重 $\alpha$ 给出精确有理模方 $\lVert\mathbf{x}(\alpha)\rVert^2 = \frac{1 + (1-\alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}$，漂移列即 [@thm-ch07-alpha-sampling-norm-drift] 的右端：
 
 | 采样权重 $\alpha$ | 模方 $\lVert\mathbf{x}(\alpha)\rVert^2$（精确分数） | 小数近似 | 漂移 $(1 - 2\alpha)\lVert\Delta\mathbf{x}\rVert^2$ | 几何行为 |
 | :---: | :---: | :---: | :---: | :--- |
@@ -279,7 +287,7 @@ $$
 
 唯在 $\alpha = \frac{1}{2}$ 处得到精确有理单位三元数 $\mathbf{x}_{1/2} = \bigl(\frac{11}{25}, \frac{18}{25}, \frac{12}{25}, \frac{6}{25}\bigr)$（$\lVert\mathbf{x}_{1/2}\rVert^2 = 1$，验证 [@thm-ch07-midpoint-unit-norm]）与流群满拍落点 $\mathbf{x}_1 = [\mathbf{x}_{1/2}, \mathbf{x}_0, \mathbf{x}_{1/2}] = \bigl(-\frac{383}{625}, \frac{396}{625}, \frac{264}{625}, \frac{132}{625}\bigr)$（$\lVert\mathbf{x}_1\rVert^2 = 1$）。前后两半拍射影保真度精确守恒为 $\frac{121}{625}$（验证 [@thm-ch07-midpoint-half-step-fidelity]），有号自旋保真度同为 $\frac{18}{25} = \frac{1}{1 + 7/18}$，且有限弦差与中点内积 $\langle \mathbf{x}_1 - \mathbf{x}_0, \mathbf{x}_0 + \mathbf{x}_1\rangle_{\mathbb{R}} = 0$。
 
-同一中点还给出一个分母下界（手工推导）。记 $P=\mathbf{x}_{1/2}$。把 [@def-ch07-arc-microstep] 取到凯莱参数 $\boldsymbol{\sigma}$，二阶多项式的值是 $1+2\boldsymbol{\sigma}+2\boldsymbol{\sigma}^2=(2/9,1,2/3,1/3)$，与 $P$ 的最大坐标差是 $7/25$。若要求两个相异的有理单位四元数各自在此误差内，且有序乘积为 $P^2$，则最小公分母为 $275$。
+同一中点还给出一个分母下界（手工推导）。记 $P=\mathbf{x}_{1/2}$。把 [@def-ch07-arc-microstep] 取到凯莱参数 $\boldsymbol{\sigma}$（即令 $\mathbf{v} = 2\boldsymbol{\sigma}$，并把 $\eta$ 换成数 $1$），二阶多项式的值是 $1+2\boldsymbol{\sigma}+2\boldsymbol{\sigma}^2=(2/9,1,2/3,1/3)$，与 $P$ 的最大坐标差是 $7/25$。若要求两个相异的有理单位四元数各自在此误差内，且有序乘积为 $P^2$，则最小公分母为 $275$。
 
 为复算这个下界，写两因子为 $z=PR$、$w=\bar R P$，其中 $R=Y/D$ 是任意既约的有理单位四元数，记 $X=25P=(11,18,12,6)$。分母 $25D$ 可同时清去两因子的分母。若某素数能约去，则它同时整除 $XY$ 与 $\bar Y X$ 的各坐标。取后者的共轭并与前者相加，得到 $22Y$。因为 $X\bar X=625$、$Y\bar Y=D^2$，对该素数取模并用既约性可知，它必须同时整除 $25$ 与 $D$。但 $5$ 不整除 $22$，且 $Y$ 至少有一坐标不被 $5$ 整除。因此最小公分母恰为 $25D$。
 

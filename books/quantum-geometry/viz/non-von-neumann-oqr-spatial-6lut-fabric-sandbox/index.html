@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//NON-VN-6LUT · Spatial algebraic fabric">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//NON-VN-6LUT · 空间代数织构</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Accept the book's embed query and the public mode alias before the shared shell initializes.
+  const viewURL = new URL(location.href);
+  if (viewURL.searchParams.get('mode') === 'embed') {
+    viewURL.searchParams.set('embed', '1');
+    history.replaceState(history.state, '', viewURL);
+  }
+</script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="non-von-neumann-oqr-spatial-6lut-fabric-sandbox">
+<div class="app lab fabric" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//NON-VN-6LUT">OMEGA<b>//</b>NON-VN-6LUT</h1>
+      <div class="tagline"><span class="zh">空间代数织构 · <em>64 个格点，逐次搬运或原位翻转。</em></span><span class="en">Spatial algebraic fabric · <em>Flip 64 bits one by one or all at once in place.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.47</span><span class="pill">A200 · TURN-209</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="edvac-385bus-257pc-vs-chairtile64-1tick" aria-pressed="false">
+          <span class="code">EDVAC / Chair64</span><span class="cn zh">中央总线与原位计算</span><span class="cn en">Bus versus in-place</span>
+        </button>
+        <button class="preset" type="button" data-preset="oqr0-u64-equals-native-6lut-sram-0x82d7" aria-pressed="false">
+          <span class="code">OQR-0 / 6-LUT</span><span class="cn zh">双锥与逻辑 INIT</span><span class="cn en">Dual cones &amp; logical INIT</span>
+        </button>
+        <button class="preset" type="button" data-preset="pc-free-spatialmesh3-asynchronous-confluence" aria-pressed="false">
+          <span class="code">SpatialMesh3</span><span class="cn zh">无 PC 异步合流</span><span class="cn en">PC-free confluence</span>
+        </button>
+        <button class="preset" type="button" data-preset="two-stage-enclave-to-3d-chair44-fabric" aria-pressed="false">
+          <span class="code">u64 → Chair44</span><span class="cn zh">两阶段架构</span><span class="cn en">Two-stage architecture</span>
+        </button>
+        <button class="preset" type="button" data-preset="five-paradigm-architecture-comparison-matrix" aria-pressed="false">
+          <span class="code">5 × 5</span><span class="cn zh">五种架构比较</span><span class="cn en">Five paradigms</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
+      <div id="vmControls">
+        <button class="chip" id="corruptPtr" type="button" aria-pressed="false"><span class="zh">注入故障 · 向 mem[0] 写入 99</span><span class="en">Inject fault · Store 99 at mem[0]</span></button>
+      </div>
+      <div id="lutControls" hidden>
+        <label class="input-row" for="lutAddress"><span class="zh">六位地址 m</span><span class="en">Six-bit address m</span><output id="addressValue"></output></label>
+        <input id="lutAddress" type="range" min="0" max="63" step="1" value="63">
+        <div id="addressBits" class="choices" aria-label="输入位" data-aria-en="Input bits"></div>
+      </div>
+      <button class="chip" id="kleinToggle" type="button" aria-pressed="false"><span class="zh">翻转 Klein 位 3</span><span class="en">Flip Klein bit 3</span></button>
+      <div id="meshControls" hidden>
+        <button class="chip" id="wallToggle" type="button" aria-pressed="false"><span class="zh">切换 C 墙体</span><span class="en">Toggle wall C</span></button>
+        <div class="choices" id="scheduleChoices">
+          <button class="chip" data-schedule="A" type="button" aria-pressed="true">schedA</button>
+          <button class="chip" data-schedule="B" type="button" aria-pressed="false">schedB</button>
+        </div>
+      </div>
+      <div id="fabricControls" hidden>
+        <div class="choices" id="fabricChoices">
+          <button class="chip" data-fabric="0" type="button" aria-pressed="false">u64</button>
+          <button class="chip" data-fabric="1" type="button" aria-pressed="false">AVX-512</button>
+          <button class="chip" data-fabric="2" type="button" aria-pressed="true">Chair44</button>
+        </div>
+      </div>
+      <div id="matrixControls" hidden>
+        <label class="input-row" for="dimensionSelect"><span class="zh">比较维度</span><span class="en">Dimension</span></label>
+        <select id="dimensionSelect"></select>
+      </div>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" role="img" aria-label="拖动旋转三维架构" data-aria-en="Drag to rotate the 3D architecture"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="passNumber"></span></div>
+      <div class="hud-tr"><button class="chip" id="resetView" type="button"><span class="zh">复位视角</span><span class="en">Reset view</span></button></div>
+      <div id="laneA" class="lane-caption" aria-hidden="true"></div>
+      <div id="laneB" class="lane-caption" aria-hidden="true"></div>
+      <div id="laneC" class="lane-caption" aria-hidden="true"></div>
+      <div class="hud-bl" id="legend"></div>
+      <button id="kleinRing" type="button" aria-label="翻转 Klein 位 3" data-aria-en="Flip Klein bit 3" aria-pressed="false" hidden></button>
+      <button class="handle thumb-hide" id="lutHandle" type="button" aria-controls="lam" aria-label="用方向键改变 INIT 地址" data-aria-en="Use arrow keys to change the INIT address" hidden></button>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trafficStrip" hidden>
+      <section class="panel">
+        <div class="head"><h2 id="trafficTitle"><span class="zh">累计传输与取指</span><span class="en">Transfers vs fetches</span></h2><span id="trafficMeta"></span></div>
+        <canvas id="traffic" role="img" aria-labelledby="trafficTitle trafficMeta"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside" id="readoutTier">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <div class="formula-rail">
+        <div id="equation" class="equation"></div>
+        <output id="stageResult" class="stage-result"></output>
+        <output id="lutComparison" class="stage-result" for="lam lutAddress" aria-live="off" hidden></output>
+      </div>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">以 BigInt 逐步复算虚拟机、两条 NAND 锥与异步网格。</span><span class="en">BigInt evaluates the VM, both NAND cones and the asynchronous mesh.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">三维布局是逻辑模型，不是证明。</span><span class="en">The 3D layout is a logical model, not a proof.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">AMD UltraScale 的 6 输入查找表见器件文档。本书未将器件规格形式化。</span><span class="en">AMD documents the six-input lookup table in UltraScale devices. The book does not formalize the device specification.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">物理网格、3D-IC 布线拥塞、非单调仲裁和外设 I/O 桥仍待解决。</span><span class="en">Physical mesh, 3D-IC wire congestion, non-monotone arbitration and peripheral I/O bridges remain open.</span></span></div>
+    </section>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-keyshortcuts="R" aria-label="重置" data-aria-en="Reset">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-keyshortcuts="S ArrowRight" aria-label="单步" data-aria-en="Step">▸▏</button>
+      <button class="chip" id="inspectBtn" type="button" aria-controls="ctlPanel"><span class="zh">实验输入 ↓</span><span class="en">Inputs ↓</span></button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" min="0" max="1" value="0" aria-label="演示进度" data-aria-en="Execution progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">Play</span> · <kbd>E</kbd> <span class="zh">理论接口</span><span class="en">Theory interface</span></div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">证据与开放问题</span><span class="en">Evidence and open questions</span></h2>
+      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence">✕</button>
+    </div>
+    <dl id="details"></dl>
+    <div class="basis" id="drawerBasis"></div>
+    <p><span class="zh">共享内存字如何被解读为指令或数据，由机器设计决定。EDVAC 的标准数字字可作为立即传送指令。注入写入是扫描之外的演示，玩具虚拟机的译码器会拒绝被当作指令读取的数据字。</span><span class="en">The machine design determines how shared-memory words are interpreted as instructions or data. An EDVAC standard-number word can act as an immediate transfer order. The injected store is outside the sweep and the toy VM decoder rejects the data word when fetched as an instruction.</span> <a href="https://web.mit.edu/STS.035/www/PDFs/edvac.pdf#page=46">von Neumann 1945, §15.3(γ)</a></p>
+    <p><span class="zh">两条 NAND 锥与逻辑 INIT 使用相同的输入引脚顺序。器件布局、布线和比特流打包由后续 FPGA 工具完成。</span><span class="en">Both NAND cones and the logical INIT use the same input pin order. Downstream FPGA tools handle device placement, routing and bitstream packing.</span></p>
+    <h3><span class="zh">正文引用的 Lean 声明</span><span class="en">Lean declarations cited in the chapter</span></h3>
+    <p><span class="zh">下列声明支持正文中各自对应的结论。</span><span class="en">The declarations below support their corresponding results in the chapter.</span></p>
+    <div id="axiomScope">
+      <p id="axiomProvenance" hidden><span class="zh">Lean 官方后端测得下列八条声明的公理依赖均为空。所钉提交</span><span class="en">The official Lean backend measured zero axiom dependencies for the eight declarations below. Pinned commit</span> <code></code></p>
+      <div class="evidence-list">
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" target="_blank" rel="noopener"><code>D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1</code></a></div>
+      </div>
+    </div>
+    <div class="evidence-list">
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" target="_blank" rel="noopener"><code>D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" target="_blank" rel="noopener"><code>D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk</code></a></div>
+      <div class="lean" data-featured><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" target="_blank" rel="noopener"><code>D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" target="_blank" rel="noopener"><code>D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" target="_blank" rel="noopener"><code>D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" target="_blank" rel="noopener"><code>D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" target="_blank" rel="noopener"><code>D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" target="_blank" rel="noopener"><code>D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" target="_blank" rel="noopener"><code>D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi</code></a></div>
+      <div class="lean" data-featured><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" target="_blank" rel="noopener"><code>D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">通用冻结</span><span class="en">Frozen</span></span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" target="_blank" rel="noopener"><code>D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition</code></a></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -905,3 +905,89 @@ $$
 \le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
 $$
 If the right-hand side is at most $2\epsilon$, the midpoint curve is compatible with both coefficient sequences. Every estimator then has worst-case coefficient error at least $\alpha/2$ on this class. In the arithmetic application, the reconstruction intervals apply to the exact Mangoldt coefficients in the RH clock identity.
+
+## How the prime coefficient uncertainty decreases with the number of speeds
+
+`ARGUED` Keep the coefficient class and the interval $[b_0,L]$ of the bounded-speed inversion. For two candidate responses let $R(z)=2^z(P(z)-P'(z))$. Fix $1/2<\sigma<b_0$ and use the preceding bound $|R(z)|\le M$ on $\operatorname{Re}z\ge\sigma$, with $q=2$. For $m$ distinct speeds $B_i$ in the interval set
+$$
+b_i(z)=\frac{z-B_i}{z+B_i-2\sigma},\qquad
+\Xi_m=\sum_{i=1}^m\prod_{j\ne i}|b_j(B_i)|^{-1},\qquad
+\gamma=2(b_0-\sigma).
+$$
+If each candidate fits the same readings to error at most $\epsilon$, put $E=2^{L+1}\epsilon$. For every $B>L$,
+$$
+|R(B)|\le E\Xi_m+(M+E\Xi_m)
+ \exp\!\left(-\frac{\gamma m}{B+L-2\sigma}\right).
+$$
+
+Each $b_i$ has magnitude at most one in the half-plane, magnitude one on its boundary, and a simple zero at $B_i$. Interpolate the observed differences by the holomorphic function
+$$
+I(z)=\sum_i R(B_i)\prod_{j\ne i}\frac{b_j(z)}{b_j(B_i)} .
+$$
+It agrees with $R$ at the samples, and $|I|\le E\Xi_m$ throughout the half-plane. Divide $R-I$ by $\prod_i b_i$, filling the removable singularities at the samples. The maximum principle bounds the quotient by $M+E\Xi_m$. On the vertical boundary the factors have unit magnitude, and on large circular arcs of the half-plane the finite product tends uniformly to one. For $B>L$ each factor satisfies
+$$
+0<b_i(B)=1-\frac{2(B_i-\sigma)}{B+B_i-2\sigma}
+ \le\exp\!\left(-\frac{\gamma}{B+L-2\sigma}\right).
+$$
+Multiplying the bounds proves the estimate. One may replace $\gamma$ by $2(m^{-1}\sum_i B_i-\sigma)$ by summing the individual numerators before bounding them. For exact data $E=0$, the estimate holds for every placement of the $m$ distinct speeds.
+
+One explicit placement controls the noise factor. Let $h=(L-b_0)/2$ and use $B_i=(b_0+L)/2+h\cos\theta_i$ with $\theta_i=(2i-1)\pi/(2m)$. The monic polynomial with these roots is $h^m2^{1-m}T_m((z-(b_0+L)/2)/h)$. Its derivative at $B_i$ has absolute value $m(h/2)^{m-1}/\sin\theta_i$. In the products defining $\Xi_m$, each numerator $B_i+B_j-2\sigma$ is at most $2(L-\sigma)$. Consequently $\Xi_m\le A^{m-1}$, where $A=8(L-\sigma)/(L-b_0)$. For $0<E<M$, choose $m=1+\lfloor\log(M/E)/(2\log A)\rfloor$. Then $E\Xi_m\le\sqrt{ME}$ and $E\Xi_m\le M A^{-(m-1)}$.
+
+For any fixed coefficient block $2,\ldots,N$, combine this bound at $B,B+1,\ldots,B+N-2$ with the bounded Vandermonde inverse. Write $\eta=\log((N+1)/2)$, $d=\log((N+1)/N)$, $C=N-2+L-2\sigma$, and $B_*=\sqrt{\gamma m/\eta}$. For large $m$ take $B=B_*-C/2-\log B_* /(4\eta)$. The inequality $B_*^2/(B+C)\ge 2B_*-(B+C)$ gives $\eta B-\gamma m/(B+C)\le-\tfrac12\log B_*$. After dividing the first term by $e^{-dB}$, its factor $\sqrt B\exp(\eta B-\gamma m/(B+C))$ is bounded. The Gaussian tail term is already $O(e^{-dB})$. In the exact case the maximum-norm diameter of the feasible block is therefore
+$$
+O\!\left(m^{d/(8\eta)}\exp\left[-d\sqrt{\frac{\gamma m}{\eta}}\right]\right).
+$$
+The same bound holds for the indicated noisy sampling design as $E$ decreases. The additional interpolation term in a coefficient bound is at most a fixed constant times $\sqrt B(N/2)^B M A^{-(m-1)}$, which decays faster than the displayed rate. Thus the exact finite-sample ambiguity can decrease as the number of readings increases, and logarithmically many selected speeds suffice for this bound under bounded noise.
+
+The same balancing sharpens the preceding continuous-data bound. Let $H_0=1+\log(4(L-\sigma)/(L-b_0))$ and $G=(L+b_0-2\sigma)/H_0$. In the integral for the slit barrier, use $\log((B+t-2\sigma)/(B-t))=2\operatorname{artanh}((t-\sigma)/(B-\sigma))\ge 2(t-\sigma)/(B-\sigma)$. This gives $w(B)\ge G/(B-\sigma)$. In the finite-block estimate replace $\gamma m$ by $G\tau$ and $C$ by $N-2-\sigma$. The resulting rate is $O(\tau^{d/(8\eta)}\exp(-d\sqrt{G\tau/\eta}))$ with the same definitions of $d$ and $\eta$.
+
+### A finite ambiguity using only one tail index per reading
+
+For $m$ increasing speeds, the exact ambiguity around the Mangoldt coefficients can be supported on the target index $q$ and $m$ larger indices. Choose a permitted sign $s$ at $q$. For large integer $T$, take $n_i$ in $[T^i,2T^i]$ for $1\le i\le m$. Choose a prime when $-s(-1)^{i-1}$ is negative, and a multiple of six when it is positive. Bertrand's postulate supplies the primes, and every sufficiently large interval contains a multiple of six.
+
+For the matrix with columns $v_{n_i}=(\kappa_{n_i}(B_j))_j$, the large-index asymptotic gives each entry, after positive column scaling, as $T^{-iB_j}$ times a positive factor bounded above and below as $T$ increases. The reverse permutation uniquely minimizes $\sum_j B_j i_j$ over permutations $(i_j)_j$, by the rearrangement inequality. Its determinant term therefore dominates all others. In a Cramer numerator with $v_q$ replacing column $i$, move that column first. It has exponent zero, and the remaining exponents are strictly increasing. The sorted numerator again has the sign of the reverse permutation. Undoing the move gives the sign $(-1)^{i-1}$ for the corresponding coefficient of $v_q$ in this basis. Thus the corrections realizing $-sv_q$ have precisely the chosen permitted signs. Multiply the target change and the corrections by a sufficiently small positive number to stay within the coefficient bounds. The responses agree exactly at the $m$ given speeds.
+
+## Which speed readings determine the zero weights
+
+`ARGUED` Take symmetric positive laws of the same mass $M$ on the actual zero ordinates. Let $\{B_n\}$ be a set of distinct positive speeds with $B_n\to\infty$. Exact readings of the coordinate curvature $m_2(B_n)$ determine the law if and only if $\sum_n B_n^{-1}=\infty$. In the convergent case there are positive reweightings arbitrarily close to the actual law with the same zero support, the same curvature at every measured speed, and the same proper-time kernel on any prescribed finite window. A bounded infinite set of distinct speeds also determines the law.
+
+### Uniqueness
+
+Let $\nu$ be the signed difference of two laws of the same mass, $k(t)=\int\cos(t\gamma)d\nu(\gamma)$, and $h(b)=\int\gamma^2/(\gamma^2+b^2)d\nu(\gamma)$. The curvature difference at $B$ is $B^2h(B)/M$. For real $b>0$, cancellation of the common mass gives
+$$
+\frac{h(b)}b=-\int_0^\infty e^{-bt}k(t)\,dt .
+$$
+The right side is holomorphic on $\operatorname{Re}b>0$ and bounded by $\|\nu\|_{\rm TV}/\delta$ on $\operatorname{Re}b>\delta$. Map the latter half-plane to the unit disk by $z=(b-\delta-1)/(b-\delta+1)$. The images of all sufficiently large $B_n$ satisfy $1-|z_n|=2/(B_n-\delta+1)$. When $\sum B_n^{-1}=\infty$, these zeros violate the Blaschke condition for a nonzero bounded holomorphic function. Hence equality at the measured speeds gives $h\equiv0$. Laplace and Fourier uniqueness give $\nu=0$.
+
+A bounded infinite set of speeds has an accumulation point. If it is positive, apply the identity theorem directly. If it is zero, use the lowest positive actual ordinate $\gamma_{\min}>0$. The function $h$ extends across zero on $|b|<\gamma_{\min}$ by the power series for $(1+b^2/\gamma^2)^{-1}$.
+
+### Positive reweightings with the same sparse readings
+
+Suppose $\sum B_n^{-1}<\infty$. From the preceding construction choose a nonzero rapidly decaying signed change $\nu$ on the actual support whose transform $\phi$ vanishes on $[-A-1,A+1]$. Select a frequency $\gamma_*$ at which its weight is nonzero. Choose $N$ so that $\sum_{n>N}4/B_n<\min(1,\pi/(2|\gamma_*|))$. For $n>N$ let $u_n$ be the uniform probability on $[-2/B_n,2/B_n]$. For $m>N$ form
+$$
+\phi_m=\prod_{j=1}^{m}(1-B_j^{-2}\partial_t^2)
+  \left(\phi * (u_{N+1}*u_{N+1})*\cdots*(u_m*u_m)\right).
+$$
+The convolutions enlarge the support by at most $\sum_{n>N}4/B_n$, so $\phi_m$ vanishes on $[-A,A]$. All derivatives are bounded. Integration by parts on the positive half-line multiplies its Laplace transform by $1-b^2/B_j^2$ for each differential factor, since the function and all its derivatives vanish at zero. The transform is therefore zero at every $B_j$ with $j\le m$.
+
+At frequency $\gamma$ the multiplier of $\nu$ is
+$$
+\prod_{j=1}^N(1+\gamma^2/B_j^2)
+ \prod_{n=N+1}^m(1+\gamma^2/B_n^2)\operatorname{sinc}^2(2\gamma/B_n),
+\qquad \operatorname{sinc}(x)=\frac{\sin x}{x}.
+$$
+Each factor of the second product lies in $[0,1]$. To check this, if $|x|\ge1/\sqrt3$, use $\operatorname{sinc}^2(2x)\le1/(4x^2)$. Otherwise the alternating Taylor estimate gives $0\le\operatorname{sinc}(2x)\le1-(28/45)x^2\le(1+x^2)^{-1/2}$. The last inequality follows from the tangent lower bound for the convex function $(1+y)^{-1/2}$ at $y=0$. The infinite product thus converges at each frequency. At $\gamma_*$ every tail factor is positive by the choice of $N$, and each differs from one by $O_{\gamma_*}(B_n^{-2})$, making its limit positive.
+
+The finite polynomial in the first product preserves summability with all absolute weights because $\nu$ decays rapidly. Dominated convergence yields a nonzero signed limit on the actual support, with convergence in total variation and uniform convergence of the transforms. This limit vanishes on the prescribed window and its Laplace transform vanishes at every $B_n$. Its mass is zero and its weight ratio to the actual law is bounded. Adding an arbitrarily small nonzero multiple keeps all weights strictly positive and preserves the curvature readings.
+
+The construction also preserves any finite list of additional finite-part readings. Choose $N$ with $\sum_{n>N}6/B_n<1$ and replace the widths $2/B_n$ by $c/B_n$ for a common $c\in[2,3]$. Avoid the countable set of $c$ at which a sinc factor vanishes at an actual ordinate. The factor bound still holds by monotonicity of sinc on $[0,\sqrt3]$ and the same large-argument bound. The limiting multiplier is then positive at every actual ordinate. There is an infinite-dimensional space of initial signed changes because the finite-frequency exclusion in the synthesis construction imposes only finitely many linear conditions. A common dilation of the smooth compactly supported convolution can avoid its Fourier zeros at all selected ordinates, leaving that space infinite dimensional. The tail multiplier is injective on this space. Each additional finite-part reading imposes one linear condition, so an admissible nonzero limit survives any finite list.
+
+### Readings of the renormalized coefficient
+
+For laws whose difference satisfies $\int|\gamma|d|\nu|<\infty$, the same uniqueness argument applies to the renormalized readings $C_B/B$ on a bounded infinite speed set or an unbounded set with $\sum B_n^{-1}=\infty$. The difference of the readings is
+$$
+j(B)=\int\frac{\gamma^2}{\sqrt{\gamma^2+B^2}}d\nu(\gamma).
+$$
+Use the principal square root on $\operatorname{Re}B>0$. On $\operatorname{Re}B>\delta$, for $|\gamma|\le2|B|$ the absolute integrand is at most $2|B||\gamma|/\delta$, using $|\gamma^2+B^2|=|B+i\gamma||B-i\gamma|$. For $|\gamma|>2|B|$ it is at most $2|\gamma|$. Consequently $j(B)/(1+B)$ is bounded and holomorphic on each shifted half-plane. The positive frequency gap again permits an extension across zero. Apply Blaschke or the identity theorem to obtain $j\equiv0$.
+
+The integral for $z^{-1/2}$ writes $j(B)$ as the Laplace transform in $B^2$ of $q^{-1/2}\int\gamma^2e^{-q\gamma^2}d\nu/\sqrt\pi$. Absolute convergence follows from $\int|\gamma|d|\nu|<\infty$. Laplace uniqueness gives $\int\gamma^2e^{-q\gamma^2}d\nu=0$ for every $q>0$. For each $q_0>0$, push $\gamma^2e^{-q_0\gamma^2}d\nu$ to $x=\gamma^2$ and apply Laplace uniqueness again to that finite measure. Symmetry and the positive frequency gap give $\nu=0$. The converse construction above concerns curvature readings.

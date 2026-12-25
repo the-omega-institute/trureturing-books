@@ -1,0 +1,53 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "2688": "twenty-six eighty-eight",
+    "2696": "twenty-six ninety-six",
+    "2730": "twenty-seven thirty",
+    "2725": "twenty-seven twenty-five",
+    "0xAAA": "hex A, A, A",
+    "XOR": "ex-or"
+  },
+  "music": {"bpm": 80, "progression": "a-minor"},
+  "scenes": [
+    {"id": "bit", "name": "ONE BIT", "lead": 2.8, "tail": 0.7, "music": [1.0, 0.35, 0.3, 0.0, 0.1], "lines": [
+      ["Two words, 2688 and 2696, just one bit apart.", "两个字，2688 与 2696，只差一位。"],
+      ["Both share the same inner word, forty-two.", "两个初态的内字都是 42。"],
+      ["Now run one rule on both, fifteen times.", "对两者施加同一条规则，各更新十五次。"],
+      ["Count one tick per change. The left word never changes.", "观察者每见一次变化就记一拍。左边始终不变，记零拍。"],
+      ["The right one changes on every tick, and comes home at fifteen.", "右边的字每一拍都在变，第十五拍回到起点。"]
+    ], "cues": [{"line": 4, "at": 2.6, "kind": "chime"}]},
+    {"id": "field", "name": "TWO CLOCKS", "lead": 0.4, "tail": 0.7, "music": [0.9, 0.6, 0.7, 0.3, 0.3], "lines": [
+      ["A separate model. Fields E and B lie across a ray.", "再看一个独立模型。电场 E 和磁场 B 都垂直于光线。"],
+      ["Each quarter turn sends E to minus B, and B to E.", "每转四分之一圈，E 变为 −B，B 变为 E。"],
+      ["E cross B keeps pointing along the ray.", "E × B 始终沿着光线方向。"],
+      ["Beside the fifteen-tick wave, it ends one quarter short.", "与十五拍的波并行，到第十五拍，场还差四分之一圈。"],
+      ["They meet again only at sixty.", "两者要到第六十拍才再次同时复位。"]
+    ], "cues": [{"line": 4, "at": 1.5, "kind": "impact"}]},
+    {"id": "fold", "name": "FOLDED LIGHT", "lead": 0.4, "tail": 0.7, "music": [0.9, 0.5, 0.5, 0.2, 0.2], "lines": [
+      ["Send light to a mirror, and back.", "让光射向镜子，再折返回来。"],
+      ["Each leg is null. One tick, one step, interval squared zero.", "每一段都是类光的。一拍走一步，间隔平方为零。"],
+      ["Emission and return share one place, two ticks apart. Interval squared four.", "发射与返回在同一地点，相隔两拍，间隔平方为 4。"],
+      ["The source clock reads two.", "光源处的钟读数为 2。"],
+      ["This models a clock. It does not derive mass.", "这是钟的模型，并不由此推出质量。"]
+    ], "cues": [{"line": 3, "at": 0.9, "kind": "chime"}]},
+    {"id": "word", "name": "ONE WORD", "lead": 0.4, "tail": 0.7, "music": [0.9, 0.6, 0.8, 0.4, 0.4], "lines": [
+      ["Next, twelve alternating bits, 0xAAA.", "再看十二个一零交替的比特，0xAAA。"],
+      ["Cut in halves, the two wave words read forty-two, forty-two.", "分成两半，两个六位波态字都读作 42。"],
+      ["Cut in thirds, we get three hold gates. The same bits.", "分成三段，就得到三个保持门。用的还是这十二位。"],
+      ["Under the wave rule it still moves. 2730 steps to 2725.", "在波动规则下它仍会走，2730 一步到 2725。"]
+    ]},
+    {"id": "net", "name": "INDRA'S NET", "lead": 0.4, "tail": 0.6, "music": [1.0, 0.8, 0.8, 0.5, 0.4], "lines": [
+      ["Sixty-four beads. One center, and twenty-one rays of three.", "六十四颗珠子。一颗居中，其余排成 21 条射线，每条三颗。"],
+      ["Around forty-two, the ray 0, 21, 63 XORs to forty-two.", "以 42 为中心，射线 0、21、63 的异或是 42。"],
+      ["Now center seven. Every bead moves by XOR with forty-five.", "现在让 7 居中。每颗珠子都异或上 45，换到新位置。"],
+      ["The same ray holds 45, 56 and 18. They XOR to seven.", "同一条射线上变成 45、56、18，它们的异或是 7。"],
+      ["Seven wears the local label forty-two. Its address is still seven.", "7 在局部图卡里标作 42，它的地址仍是 7。"]
+    ], "cues": [{"line": 2, "at": 1.4, "kind": "glitch"}, {"line": 3, "at": 2.4, "kind": "chime"}]},
+    {"id": "close", "name": "ANY CENTER", "lead": 0.4, "tail": 3.8, "music": [1.0, 0.5, 0.4, 0.1, 0.1], "lines": [
+      ["These counts are exact within the finite model.", "这些计数在有限模型内精确成立。"],
+      ["In this model, every point can be the center.", "在这个模型里，每一点都可以是中心。"]
+    ], "cues": [{"line": 1, "at": 1.2, "kind": "chime"}]}
+  ]
+}

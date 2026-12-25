@@ -311,7 +311,7 @@ For one shared phase at a prime-power base the factor tends to $|c_D|$. For sepa
 
 ## Clean charge return at the marked S-arc stations {#ou-s-arc-clean-charge-return}
 
-Use the exact signed extended bilateral group $G=(H\times SU(2)_R)/\{(1,1),(-1,-1)}$ above. Let $f$ be a normalized state of the charge register with nonzero charge $n$ for the right $i$ circle. Compare two programs with the same signed initial and final carrier and with charge outputs on the same ray. Their relative element $(L,R)$ fixes the input carrier $q$, so $L=qR\bar q$, and acts by a scalar on $f$.
+Use the exact signed extended bilateral group $G=(H\times SU(2)_R)/\{(1,1),(-1,-1)\}$ above. Let $f$ be a normalized state of the charge register with nonzero charge $n$ for the right $i$ circle. Compare two programs with the same signed initial and final carrier and with charge outputs on the same ray. Their relative element $(L,R)$ fixes the input carrier $q$, so $L=qR\bar q$, and acts by a scalar on $f$.
 
 The right $i$ circle and its conjugate by $(L,R)$ preserve the ray of $f$ and induce the same character. Nonparallel axes would generate all of right $SU(2)$, which has only the trivial scalar character. An antiparallel axis would reverse the nonzero circle character. Hence $R$ must commute with $i$, and the left $L$ lies in the circle on the oriented axis $qi\bar q$. Its intersection with the Hurwitz units contains four elements on a coordinate axis, six on a body diagonal, and just the scalar signs elsewhere. After the simultaneous-sign quotient, the relative element has order dividing two, three or one, respectively. Thus the corresponding clean phases are restricted to the signs, the cube roots of unity, or the identity.
 

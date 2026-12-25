@@ -534,7 +534,7 @@ $1+(T+2)T=(T+1)^2,\quad p_{k+1}=\min\{n>1\mid\gcd(n,P_k\#)=1\},\quad \lvert r\rv
 **Epistemic Status:**
 `LEAN ✓ · Axiom-free` / `LEAN ✓` / `Literature` / `manual derivation` / `NUM` / `MODEL` ([§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md#sec-ch31-primorial-cascade-vernier-resolution-and-finite-register-cap))
 
-**OmegaMath Zero-Axiom De-Approximation Recompilation & Self-Referential Monograph Atlas Closure: Six-Pillar Rational Reduction, 5d⁸ Quadrupole Slicing, Hecke–Ramanujan Positivity & Twelve-Node Fixed-Point Closure**
+**OmegaMath Zero-Axiom De-Approximation Recompilation & Self-Referential Monograph Atlas Closure: Six-Pillar Rational Reduction, 5d⁸ Quadrupole Slicing, Hecke–Ramanujan Positive Semidefiniteness & Twelve-Node Fixed-Point Closure**
 
 **Geometric Intuition Term:**
 Zero-axiom rational `OmegaMath` de-approximation recompilation across all six monograph pillars (midpoint $\kappa^*=\frac{1}{2}$, rational $5d^8$ quadrupole slicing, and $p=5$ Hecke PSD bounds), closing at the meta-level in the twelve-node projective Hurwitz fixed-point atlas $\mathfrak{O}_\Omega$ (higher-rank Ramanujan–Petersson and `Grand RH` remain `OPEN`).

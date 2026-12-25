@@ -958,7 +958,7 @@ p_{\rm rec}=\lambda_{\min}(J^\dagger A^\dagger AJ).
 $$
 对每个以码坐标表达输出的恢复 Kraus 算子 $K_\nu$，纯性要求 $K_\nu AJ$ 将每个约定射线映入自身。非标量二维矩阵至多具有两条特征射线，故 $K_\nu AJ=c_\nu I$，总成功率恒为 $p=\sum_\nu |c_\nu|^2$。非增迹性给出 $pI\preceq J^\dagger A^\dagger AJ$。若后者正定，用 Moore–Penrose 逆的滤波器 $\sqrt{p_{\rm rec}}(AJ)^+$ 达到此界。若其奇异，非零精确成功不可能。对有记录的仪器 $(A_r)_r$，相应总最优值为 $\sum_r\lambda_{\min}(J^\dagger A_r^\dagger A_rJ)$，由各分支的恢复滤波器达到。特别地，已知酉门 $G$ 后的二值投影测量具有总恢复概率 $1-(\lambda_{\max}(M)-\lambda_{\min}(M))$，其中 $M=J^\dagger G^\dagger PGJ$ 是第一个压缩效应。
 
-使用[六十四个双侧本地旋子](../../quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) $G(q)=Lq\bar R$，其左右符号分别为 $\alpha,\beta\in\{\pm1\}^3$。此处令 $P=\operatorname{diag}(I_2,0_2)$、$Q=JJ^\dagger=\tfrac12\begin{pmatrix}I&I\\I&I\end{pmatrix}$，二者各为正交投影。二值测量保留其像空间或互补空间。在六十四个已知地址上的压缩效应具有精确分布，
+使用[六十四个双侧本地旋子](https://books.trureturing.org/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.html) $G(q)=Lq\bar R$，其左右符号分别为 $\alpha,\beta\in\{\pm1\}^3$。此处令 $P=\operatorname{diag}(I_2,0_2)$、$Q=JJ^\dagger=\tfrac12\begin{pmatrix}I&I\\I&I\end{pmatrix}$，二者各为正交投影。二值测量保留其像空间或互补空间。在六十四个已知地址上的压缩效应具有精确分布，
 $$
 \begin{array}{c|c|c}
 \text{首投影}&\text{压缩效应}&\text{地址个数}\\ \hline

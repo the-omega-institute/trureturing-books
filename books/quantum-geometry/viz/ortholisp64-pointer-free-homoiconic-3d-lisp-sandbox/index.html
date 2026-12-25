@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-title-zh="OMEGA//ORTHOLISP-64 · 无指针 Lisp" data-title-en="OMEGA//ORTHOLISP-64 · Pointer-free Lisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//ORTHOLISP-64 · 无指针 Lisp</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="ortholisp64-pointer-free-homoiconic-3d-lisp-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//ORTHOLISP-64">OMEGA<b>//</b>ORTHOLISP-64</h1>
+      <div class="tagline"><span class="zh">无指针 Lisp · <em>同一个表达式，16 个堆单元和一个 64 位字都算出 4。</em></span><span class="en">Pointer-free Lisp · <em>Sixteen heap cells and one 64-bit word give the same answer, 4.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.45</span><span class="pill">A198 · TURN-207</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button type="button" class="preset" data-preset="cons-vs-ortho64"><span class="code">1 · Cons / u64</span><span class="cn zh">堆指针与寄存器</span><span class="cn en">Heap and register</span></button>
+        <button type="button" class="preset" data-preset="klein-meta-eval"><span class="code">2 · META_EVAL</span><span class="cn zh">代码即数据</span><span class="cn en">Code as data</span></button>
+        <button type="button" class="preset" data-preset="chirality-cross"><span class="code">3 · CROSS</span><span class="cn zh">括号手性</span><span class="cn en">Parenthesis chirality</span></button>
+        <button type="button" class="preset" data-preset="let-posit-frame"><span class="code">4 · let*</span><span class="cn zh">寄存器内作用域</span><span class="cn en">Scope inside a register</span></button>
+        <button type="button" class="preset" data-preset="multiscale-wavelet"><span class="code">5 · ChairTile64</span><span class="cn zh">多字布局提案</span><span class="cn en">Proposed multiword layout</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">表达式与输入</span><span class="en">Expression and inputs</span></h2>
+      <div id="stageControls">
+        <div class="choices" id="metaControls" hidden>
+          <label for="synthesis">Y</label>
+          <select id="synthesis" class="chip">
+            <option value="cross">(xor 1 2) → 3</option>
+            <option value="xor">(xor 0 1) → 1</option>
+            <option value="and">(and 7 2) → 2</option>
+            <option value="reject">(env-x) → 8</option>
+          </select>
+          <button class="chip" type="button" id="quoteToggle" aria-pressed="false">quote</button>
+        </div>
+        <div class="choices" id="basisControls" hidden>
+          <label for="basisA"><span class="zh">重复向量</span><span class="en">Repeated</span></label>
+          <select id="basisA" class="chip"><option value="1">eₓ = 1</option><option value="2">eᵧ = 2</option><option value="4">e𝓏 = 4</option></select>
+          <label for="basisB"><span class="zh">末向量</span><span class="en">Last</span></label>
+          <select id="basisB" class="chip"><option value="1">eₓ = 1</option><option value="2" selected>eᵧ = 2</option><option value="4">e𝓏 = 4</option></select>
+        </div>
+      </div>
+      <code id="expression"></code>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" aria-hidden="true"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl">
+        <strong class="big" id="stageTitle"></strong>
+        <span class="sub" id="stagePhase"></span>
+      </div>
+      <div class="hud-tr"><button class="chip" id="resetView" type="button"><span class="zh">复位视角</span><span class="en">Reset view</span></button></div>
+      <div class="hud-bl" id="legend">
+        <span class="branch"><i class="sw cy"></i><span class="zh">X 分支</span><span class="en">X branch</span></span>
+        <span class="branch"><i class="sw mg"></i><span class="zh">Y 分支</span><span class="en">Y branch</span></span>
+        <span class="branch"><i class="sw vi"></i><span class="zh">Z 分支</span><span class="en">Z branch</span></span>
+        <span class="operator"><i class="sw cy"></i><span class="zh">Klein 环</span><span class="en">Klein loop</span></span>
+        <span><i class="sw am"></i><span class="zh">当前选择</span><span class="en">Selection</span></span>
+      </div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="wordTitle"><span class="zh">这 64 位存了什么？</span><span class="en">What fits in 64 bits?</span></h2><span id="equation"></span></div>
+        <canvas id="wordBits" aria-labelledby="wordTitle wordName"></canvas>
+        <div id="ribbon"></div>
+        <div class="word-key"><span><b id="wordName"></b> · 0 · AST (1 + 3 + 9) × 4</span><span>Posit[X,Y,Z] · 63</span></div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">字、掩码、求值与字节数均以整数运算计算。</span><span class="en">Packed words, masks, reductions and byte counts use exact integer arithmetic.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">堆布局、逻辑阶段、Klein 环和连续 ChairTile64 / ChairAddr64 数组属于模型。</span><span class="en">The heap layout, logical stages, Klein ring and contiguous ChairTile64 / ChairAddr64 arrays are models.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">早期 LISP（McCarthy 1960）使用 S 表达式，CAR/CDR 得名于 IBM 704 的位字段。后来的 Scheme（Steele 与 Sussman 1975/1976）使用词法作用域，let* 按顺序绑定。</span><span class="en">Early LISP (McCarthy 1960) uses S-expressions. CAR and CDR take their names from IBM 704 bitfields. Later Scheme (Steele &amp; Sussman 1975/1976) uses lexical scope. The let* form binds sequentially.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">跨字操作数绑定、跨字求值及完整代数 AST 编码仍开放。</span><span class="en">Cross-word operand binding, cross-word evaluation and full algebraic AST encoding remain open.</span></span></div>
+    </section>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="reset" aria-label="归零" data-aria-en="Reset">↺</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" type="button" id="step" aria-label="步进" data-aria-en="Step">▹|</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tick"></span>
+      <input id="timeline" type="range" min="0" max="1" step="any" value="0" aria-label="执行进度" data-aria-en="Execution progress">
+    </div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">Play</span> · <kbd>E</kbd> <span class="zh">理论接口</span><span class="en">Theory interface</span></div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+    <h2 id="drawerTitle"><span class="zh">§38.45 · 依据与开放问题</span><span class="en">§38.45 · Evidence and open questions</span></h2>
+    <button class="chip" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">×</button>
+    </div>
+    <div class="note"><span><span class="zh">下列声明为章节提供形式化依据。可视化不是证明。</span><span class="en">The declarations below support the chapter. This visualization is not a proof.</span></span></div>
+    <div class="basis" id="drawerBasis"></div>
+    <h3><span class="zh">Lean 声明</span><span class="en">Lean declarations</span></h3>
+    <p class="note" id="axiomEvidence">
+      <span class="zh">锁定提交</span><span class="en">Pinned commit</span> <code id="lockCommit">trureturing.lock.json</code>.
+      <span class="zh">八个蓝色徽章仅覆盖对应的冻结声明，依据 Lean 4 官方内核的声明依赖测量。</span>
+      <span class="en">The eight blue badges cover their linked frozen declarations. They use the official Lean 4 kernel measurement of dependencies for each declaration.</span>
+      <code>declarations[gid].axioms = []</code>
+    </p>
+    <div class="basis" id="leanAnchors">
+      <div class="lean" data-featured data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" target="_blank" rel="noopener"><code>fractran_stable</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a></div>
+      <div class="lean" data-featured><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" target="_blank" rel="noopener"><code>mat2_det_mul</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" target="_blank" rel="noopener"><code>fixed_cell_count</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
+      <div class="lean"><span class="ok">LEAN ✓ · <span class="zh">一般声明</span><span class="en">General</span></span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
+    </div>
+  </div>
+</div>
+<!-- KaTeX MathML templates. Only the numbered value slots change at runtime. -->
+<template id="math-cons"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn data-value="0">0</mn><mo separator="true">,</mo><mn data-value="1">0</mn><mo separator="true">,</mo><mn data-value="2">0</mn><mo stretchy="false">)</mo><mo>⟶</mo><mn data-value="3">0</mn></mrow></semantics></math></span></template>
+<template id="math-unquote"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">unquote</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn data-value="0">0</mn><mo stretchy="false">)</mo><mo>=</mo><mn data-value="1">0</mn><mo>⊕</mo><mn>8</mn><mo>=</mo><mn data-value="2">0</mn></mrow></semantics></math></span></template>
+<template id="math-quote"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">quote</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn data-value="0">0</mn><mo stretchy="false">)</mo><mo>=</mo><mn data-value="1">0</mn><mo>⊕</mo><mn>8</mn><mo>=</mo><mn data-value="2">0</mn></mrow></semantics></math></span></template>
+<template id="math-reject"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn data-value="0">0</mn><mo>∉</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>}</mo></math></span></template>
+<template id="math-cross"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn data-value="0">0</mn><msub><mo>×</mo><mi>B</mi></msub><mn data-value="0">0</mn><mo stretchy="false">)</mo><msub><mo>×</mo><mi>B</mi></msub><mn data-value="1">0</mn><mo>=</mo><mn data-value="2">0</mn><mo separator="true">,</mo><mspace width="1em"/><mn data-value="0">0</mn><msub><mo>×</mo><mi>B</mi></msub><mo stretchy="false">(</mo><mn data-value="0">0</mn><msub><mo>×</mo><mi>B</mi></msub><mn data-value="1">0</mn><mo stretchy="false">)</mo><mo>=</mo><mn data-value="3">0</mn></mrow></semantics></math></span></template>
+<template id="math-frame"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn data-value="0">0</mn><mo separator="true">,</mo><mn data-value="1">0</mn><mo separator="true">,</mo><mn data-value="2">0</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi mathvariant="normal">cond</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn data-value="3">0</mn><mo separator="true">,</mo><mn data-value="4">0</mn><mo separator="true">,</mo><mn data-value="5">0</mn><mo stretchy="false">)</mo><mo>=</mo><mn data-value="6">0</mn></mrow></semantics></math></span></template>
+<template id="math-wave"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn data-value="0">0</mn></msup><mo>⋅</mo><msup><mn>3</mn><mn data-value="1">0</mn></msup><mo>⋅</mo><msup><mn>5</mn><mn data-value="2">0</mn></msup><mo>=</mo><mn data-value="3">0</mn></mrow></semantics></math></span></template>
+<script type="module" src="main.js"></script>
+</body>
+</html>

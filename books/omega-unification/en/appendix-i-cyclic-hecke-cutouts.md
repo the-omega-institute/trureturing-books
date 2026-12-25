@@ -239,3 +239,5 @@ $$
 $$
 
 This assumes no holomorphy of irreducible Artin factors. The product $K$ packages two Hecke functions; it is not the Hecke function of one linear character, and no conductor or runtime comparison is made. When $k=\mathbb Q$, frozen [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base input. The normal closure of $F$ is $M$, since in the simple group $A_5$ the core of $C_5$ is trivial; being cyclic over a degree-twelve field does not turn the two new inputs into rational Dirichlet functions. Zero control for $U,V$ remains `OPEN`; general Dedekind, Hecke and Artin GRH, on-line Artin poles, zero simplicity and an independent complete human RH proof retain their separate boundaries.
+
+[I.2.5](appendix-i-a5-orders-and-pick-tests.md) gives the sharp order ranges and the exact and noisy tests for poles.

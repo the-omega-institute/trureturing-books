@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//OUROBOROS-4096 · Three-axis Klein–Chair44 sponge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//OUROBOROS-4096 · 三轴克莱因—Chair44 衔尾海绵</title>
+<meta name="description" content="§38.35 / A187：从二进制核、四进制壳、三轴克莱因喉道回到母尺度。五个交互场景展示精确域迹、双向对流、u64 五环寄存器和椅骨架重铺。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="ouroboros-4096-closure-fractal-klein-chair44-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//OUROBOROS-4096">OMEGA<b>//</b>OUROBOROS-4096</h1>
+      <div class="tagline"><span class="zh">三轴衔尾海绵 · <em>每个母态汇集 512 个微态。</em></span><span class="en">Three-axis sponge · <em>Each parent state collects 512 microstates.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot" id="lensPill">NUM</span>
+      <span class="pill">§38.35 · A187</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button type="button" class="preset" data-preset="ouroboros-four-phase-scrubber" aria-pressed="false">
+          <span class="code">8 → 64 → 4096 → 8′</span><span class="cn zh">四相衔尾闭合</span><span class="cn en">Four-phase closure</span>
+        </button>
+        <button type="button" class="preset" data-preset="unit-cell-core-shell-throat-s1" aria-pressed="false">
+          <span class="code">S₁ · 64:1 · 8:1</span><span class="cn zh">单尺度核—壳—喉</span><span class="cn en">Core, shell and throat</span>
+        </button>
+        <button type="button" class="preset" data-preset="convection-448-cassini-x65-hub" aria-pressed="false">
+          <span class="code">448 ⇄ 448 · ×65</span><span class="cn zh">双向对流与卡西尼枢纽</span><span class="cn en">Paired flow and Cassini hub</span>
+        </button>
+        <button type="button" class="preset" data-preset="five-ring-u64-register-inspector" aria-pressed="false">
+          <span class="code">u64 · 5 × 12 + 4</span><span class="cn zh">五环寄存器</span><span class="cn en">Five-ring register</span>
+        </button>
+        <button type="button" class="preset" data-preset="fractal-klein-chair44-sponge-zoom" aria-pressed="false">
+          <span class="code">Chair44 · 1/8 + 7/8</span><span class="cn zh">分形海绵变焦</span><span class="cn en">Fractal sponge zoom</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
+      <div class="chips lens-toggle" id="lensChips" role="group" aria-label="读数透镜" data-aria-en="Readout lens">
+        <button class="chip" type="button" data-lens="exact" aria-pressed="true"><span class="zh">精确算术</span><span class="en">Exact arithmetic</span></button>
+        <button class="chip" type="button" data-lens="model" aria-pressed="false"><span class="zh">几何模型</span><span class="en">Geometric model</span></button>
+      </div>
+      <p class="note"><span class="zh">拖动舞台旋转。用滑尺改变 λ，或按空格播放与暂停。</span><span class="en">Drag the stage to orbit. Scrub λ or press Space to play or pause.</span></p>
+    </section>
+    <section class="panel sec" id="tracePanel">
+      <h2><span class="zh">迹纤维检查</span><span class="en">Trace-fiber inspector</span></h2>
+      <label class="inspect-label" for="octant"><span class="zh">母卦限 v′</span><span class="en">Parent octant v′</span></label>
+      <select id="octant"></select>
+      <details id="microDetails"><summary><span class="zh">512 个带标签的微态</span><span class="en">512 labeled microstates</span></summary>
+        <p class="note" id="microKey"></p><div id="microGrid" class="micro-grid" tabindex="0"></div>
+      </details>
+    </section>
+    <section class="panel sec" id="registerPanel" hidden>
+      <h2><span class="zh">位域检查</span><span class="en">Bit fields</span></h2>
+      <div id="registerFields"></div>
+      <label class="register-row"><span class="zh">新环</span><span class="en">Incoming</span><input id="incoming" type="number" min="0" max="4095" step="1" value="2730"></label>
+      <p id="registerStep" class="note"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" aria-label="可旋转的衔尾三维模型" data-aria-en="Rotatable 3D Ouroboros model"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageSub"></span></div>
+      <div class="hud-tr">
+        <div id="phaseChips" class="chips" role="group" aria-label="四相" data-aria-en="Four phases">
+          <button class="chip" type="button" data-phase="0" aria-pressed="true">8</button>
+          <button class="chip" type="button" data-phase="1" aria-pressed="false">64</button>
+          <button class="chip" type="button" data-phase="2" aria-pressed="false">4096</button>
+          <button class="chip" type="button" data-phase="3" aria-pressed="false">8′</button>
+        </div>
+        <div id="layerChips" class="chips" role="group" aria-label="原胞分层" data-aria-en="Unit-cell layers" hidden>
+          <button class="chip" type="button" data-layer="core" aria-pressed="true"><span class="zh">核</span><span class="en">Core</span></button>
+          <button class="chip" type="button" data-layer="shell" aria-pressed="true"><span class="zh">壳</span><span class="en">Shell</span></button>
+          <button class="chip" type="button" data-layer="throat" aria-pressed="true"><span class="zh">喉</span><span class="en">Throats</span></button>
+        </div>
+        <button id="stageStep" class="chip" type="button" hidden><span class="zh">寄存器步进</span><span class="en">Shift register</span></button>
+        <div id="scaleChips" class="chips" role="group" aria-label="跨尺度变焦" data-aria-en="Cross-scale zoom" hidden>
+          <button class="chip" type="button" data-scale="parent" aria-pressed="false"><span class="zh">母尺度</span><span class="en">Parent</span></button>
+          <button class="chip" type="button" data-scale="current" aria-pressed="true"><span class="zh">当前</span><span class="en">Current</span></button>
+          <button class="chip" type="button" data-scale="child" aria-pressed="false"><span class="zh">子尺度</span><span class="en">Child</span></button>
+        </div>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button type="button" class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button type="button" class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面逐项核算有限域迹、标签纤维、通道计数、位域移位和无修饰椅的有限重铺。</span><span class="en">The page computes the field traces, label fibers, channel counts, bit shifts and finite unmarked-chair partition.</span></span></div>
+      <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">有限域相对迹传递律见 Lidl 与 Niederreiter。《Chair44》的刚性浮雕与接触规则见 Tsiokos。</span><span class="en">See Lidl and Niederreiter for relative trace transitivity and Tsiokos for the rigid relief and contact rules of Chair44.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">三维舞台绘制有限模型。把域迹识别为三圆和乐奇偶性、把通道读作对流，均属本书的模型。</span><span class="en">The stage depicts the finite model. The identification of field trace with loop parity, and of channels with convection, belongs to the book’s model.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">胞腔链映射、无限跨层几何粘合，以及与连续联络和乐的动力学等价仍待构造。</span><span class="en">The cellular chain map, infinite cross-scale gluing, and dynamical equivalence to continuous connection holonomy remain open.</span></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">三阶幂零</span><span class="en">Cubic nilpotence</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">二阶射流曲率</span><span class="en">Second-order jet curvature</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">一阶上边缘复合</span><span class="en">First coboundary composition</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" href="#" target="_blank" rel="noopener"><code>d1_d0</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">二阶上边缘复合</span><span class="en">Second coboundary composition</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" href="#" target="_blank" rel="noopener"><code>d2_d1</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">闭回路零和</span><span class="en">Zero sum on closed loops</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" href="#" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">锥同伦分解</span><span class="en">Cone homotopy decomposition</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1" href="#" target="_blank" rel="noopener"><code>d0_H1_add_H2_d1</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">二上链闭合判据</span><span class="en">Closed 2-cochain criterion</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff" href="#" target="_blank" rel="noopener"><code>d2_eq_zero_iff</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">正交三元组球面超额</span><span class="en">Spherical excess of an orthogonal triad</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">圆双覆叠提升</span><span class="en">Circle double-cover lift</span> <a data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift" href="#" target="_blank" rel="noopener"><code>circle_double_cover_history_lift</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">克莱因回路提升判据</span><span class="en">Klein-loop lift criterion</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">代表元符号不变性</span><span class="en">Representative-sign invariance</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" href="#" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">辛格迹零超平面</span><span class="en">Singer trace-zero hyperplanes</span> <a data-lean-gid="D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result" href="#" target="_blank" rel="noopener"><code>result</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">二进制除法机</span><span class="en">Binary division machine</span> <a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">固定胞计数</span><span class="en">Fixed-cell count</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">标架面域直方图</span><span class="en">Frame face-field histogram</span> <a data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">斐波那契卡西尼恒等式</span><span class="en">Fibonacci Cassini identity</span> <a data-lean-gid="D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm" href="#" target="_blank" rel="noopener"><code>fib_cassini_from_golden_norm</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">凯莱单位圆</span><span class="en">Cayley unit circle</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">凯莱对跖闭合</span><span class="en">Cayley antipodal closure</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" href="#" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">沃尔什八通道与乔伊矩阵</span><span class="en">Walsh eight-channel map and Choi matrix</span> <a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">捏合丢弃的相干质量</span><span class="en">Coherence mass discarded by pinching</span> <a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">递归页表</span><span class="en">Recursive page table</span> <a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></span></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">目标沿划分分解</span><span class="en">Factorization through a partition</span> <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button type="button" class="tbtn" id="rew" aria-label="将演示进度归零" data-aria-en="Reset demo progress">⏮</button>
+      <button type="button" class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau">λ 0.00</span>
+      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度 λ" data-aria-en="Demo progress λ">
+    </div>
+    <div class="keys" id="clockHint"></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§38.35 · 模型与依据</span><span class="en">§38.35 · Model and evidence</span></h2>
+      <button class="chip" id="closeInfo" type="button"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
+    </div>
+    <p class="lede"><span class="zh">本页是 §38.35 的交互模型，不是证明。下列 Lean 声明各自覆盖正文所列的结论。</span><span class="en">This is an interactive model of §38.35, not a proof. Each Lean declaration supports its own result in the chapter.</span></p>
+    <p class="source-links">
+      <a class="zh" href="../../zh/ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.html">§38.35 正文</a>
+      <a class="en" href="../../en/ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.html">Read §38.35</a>
+      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A187 · 原命题</a>
+      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A187 · Original proposition</a>
+    </p>
+    <div id="drawerEvidence"></div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

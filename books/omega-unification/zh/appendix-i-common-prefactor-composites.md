@@ -533,17 +533,17 @@ P8 是双侧全历史中**每个分量用自己的均值**归一化的平稳悬�
 
 $$
 \begin{aligned}
-p(s)&=\frac{2}{2+\sum_{\rm legal\ exits}
+p(s)&=\frac{2}{2+\sum_{\text{legal exits}}
                        e^{-s(\tau_e-\delta_h)}},\quad q(s)=1-p(s),\\
 v_e(s)&=\frac{e^{-s(\tau_e-d_2)}}
-                  {\sum_{\rm legal\ exits}e^{-s(\tau_e-d_2)}},\\
-S&=N\delta_h+E_{\rm exit},\quad
- \Pr(N=n\mid s)=q(s)p(s)^n,\quad E_{\rm exit}\sim v_e(s),\\
-\Pr(R_{\rm vis}>z\mid s)&=\frac{\mathbb E(S-z)_+}{\mathbb ES},\\
+                  {\sum_{\text{legal exits}}e^{-s(\tau_e-d_2)}},\\
+S&=N\delta_h+E_{\mathrm{exit}},\quad
+ \Pr(N=n\mid s)=q(s)p(s)^n,\quad E_{\mathrm{exit}}\sim v_e(s),\\
+\Pr(R_{\mathrm{vis}}>z\mid s)&=\frac{\mathbb E(S-z)_+}{\mathbb ES},\\
 \Pr(\mathrm{age}>x,\mathrm{residual}>y\mid s)
  &=\frac{\mathbb E(S-x-y)_+}{\mathbb ES}.
 \end{aligned}
-\tag{25}
+\qquad\text{(25)}
 $$
 
 这里的几何次数 $N$ 与算术等级 $N$ 无关；几何变量 $N$ 与该分量的退出时长独立；式 (25) 中 $n\in\mathbb N$ 且 $x,y,z\ge0$；目的地不因此 IID。完整退出指令耗时必须支付，半开区间接缝保留；首个剩余时间不能换成新鲜完整停留。悬挂不能改为平均核悬挂或全局均值长度偏置。

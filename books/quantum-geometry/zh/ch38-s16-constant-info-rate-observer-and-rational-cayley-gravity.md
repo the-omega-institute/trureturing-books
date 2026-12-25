@@ -4,7 +4,7 @@
 
 在 [§38.15](ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-static-canvas-and-legless-sphere-observer) 将空间山岳与时间长轴还原为纹丝不动的静止全息画布 $\mathcal{S}$、并将“无腿三元球”观察者焦点指认为全场唯一滚动游标之后，一个直指波动光学、狭义相对论与广义相对论交汇核心的追问随即浮出水面：既然画布静止，观察者究竟如何“接收到一列波”？当这枚焦点滚入大质量高密度关系簇时，它的内部时钟为何会变慢，其推进轨迹又为何会不借任何超距拉力而自动弯向质量中心？将 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md#sec-ch39-universal-clock-and-gravitational-dilation) 的普适比较主频 $\nu_0 \equiv \mathrm{const}$ 推进到静止画布遍历机制，便完成了一次彻底的主客反转：**在无外部端口的静止画布 $\mathcal{S}$ 上，既没有跨越虚空拍打被动观察者的行波，也没有隔空拽慢钟表的神秘拉力，唯有总信息处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$ 的观察者焦点滑入静态相位刻痕就地解码。**
 
-本节按三层认识论清晰划界：唱针式静态声槽读取、恒定总处理速率 $\mathcal{R}_\Omega \equiv 1$ 与视界满载挂起属于跨领域模型诠释；八条不依赖任何外部公理的纯有理冻结定理归入 [@thm-ch38-constant-rate-omega-axiom-free-anchors]，八条可逆路由、零光锥刚性、量子速度界与观测拓扑定理归入 [@thm-ch38-constant-rate-qram-speedlimit-anchors]；三向单位带宽分账 $\kappa_{\mathrm{self}} + \kappa_{\mathrm{mass}} + \kappa_{\mathrm{kin}} \equiv 1$、各向同性史瓦西零根号凯莱钟慢率 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu} \in \mathbb{Q}$、有理遍历推进率 $v_{\mathrm{traverse}}(\mu) = \frac{1-\mu}{(1+\mu)^3}$ 及六档有理基准对账由显式代数推导与精确算术核验给出；史瓦西（1916）、外尔（1917）—爱丁顿（1920）各向同性坐标、戈登（1923）光学折射率度规、量子速度极限与贝肯斯坦全息界归入文献边界 [@rem-ch38-isotropic-schwarzschild-optical-metric-literature]；完整 $3+1$ 维爱因斯坦场方程涌现与视界幺正性则保持为显式开放问题（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
+本节按三层认识论清晰划界：唱针式静态声槽读取、恒定总处理速率 $\mathcal{R}_\Omega \equiv 1$ 与视界满载挂起属于跨领域模型诠释；八条纯有理冻结定理（官方端只依赖 `propext`，严格端 `axioms = []`）归入 [@thm-ch38-constant-rate-omega-axiom-free-anchors]，八条可逆路由、零光锥刚性、量子速度界与观测拓扑定理归入 [@thm-ch38-constant-rate-qram-speedlimit-anchors]；三向单位带宽分账 $\kappa_{\mathrm{self}} + \kappa_{\mathrm{mass}} + \kappa_{\mathrm{kin}} \equiv 1$、各向同性史瓦西零根号凯莱钟慢率 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu} \in \mathbb{Q}$、有理遍历推进率 $v_{\mathrm{traverse}}(\mu) = \frac{1-\mu}{(1+\mu)^3}$ 及六档有理基准对账由显式代数推导与精确算术核验给出；史瓦西（1916）、外尔（1917）—爱丁顿（1920）各向同性坐标、戈登（1923）光学折射率度规、量子速度极限与贝肯斯坦全息界归入文献边界 [@rem-ch38-isotropic-schwarzschild-optical-metric-literature]；完整 $3+1$ 维爱因斯坦场方程涌现与视界幺正性则保持为显式开放问题（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 
 ---
 
@@ -18,7 +18,7 @@
    \operatorname{query}(n, D)\bigl(a,\, \operatorname{clean}(n, \mathrm{true}),\, r\bigr) \;=\; \bigl(a,\, \operatorname{clean}(n, \mathrm{true}),\, r + D(a)\bigr), \qquad s_{\mathrm{null}} \;=\; 1 - \kappa_{\mathrm{null}} \;=\; 0.
    $$
 
-2. **零间隔光锥桥与 $1/2$ 读取唱针就地整除解码**：沿闵可夫斯基零光锥刚性桥（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 2 款 [`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null)），连接源与接收事件的内禀零间隔严格为零（失准度 $s_{\mathrm{null}} = 0$，射影保真度 $\kappa_{\mathrm{null}} = 1$）。画布内禀几何中并无供波包奔跑的外置虚空；真实发生的物理过程，是无腿球观察者携带着 $1/2$ 读取切面（Read-Head）滚抵那片静态刻痕所在之处，将其纳入接收视界 $\mathcal{H}_{1/2}$（[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)），并启动确定性 $\Omega\text{-FRACTRAN}$ 四元整除解码（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 3 款 [`quaternion_fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic)，[§38.14](ch38-s14-omega-fractran-observer-rational-isa.md)）。由划分拓扑不可分充要核 [`partition_inseparable_iff_kernel`](lean:D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel)（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 4 款），读取唱针以恒定焦点步速划过一排静态空间刻痕所激发的内部差分读数序列，与传统第一人称视角下“观察者不动、振荡波迎面拍来”逐拍全同，同时彻底免除了每拍改写整幅画布的 $\Theta(\lvert\mathcal{S}\rvert)$ 级冗余开销。
+2. **零间隔光锥桥与 $1/2$ 读取唱针就地整除解码**：沿闵可夫斯基零光锥，连接源与接收事件的间隔按光锥的定义即为零，本节模型据此记失准度 $s_{\mathrm{null}} = 0$、射影保真度 $\kappa_{\mathrm{null}} = 1$；零光锥刚性定理（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 2 款 [`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null)）另外说明，在整个光锥上取零的实二次型只能是闵可夫斯基二次型的倍数。画布内禀几何中并无供波包奔跑的外置虚空；真实发生的物理过程，是无腿球观察者携带着 $1/2$ 读取切面（Read-Head）滚抵那片静态刻痕所在之处，将其纳入接收视界 $\mathcal{H}_{1/2}$（[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)），并启动确定性 $\Omega\text{-FRACTRAN}$ 四元整除解码（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 3 款 [`quaternion_fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic)，[§38.14](ch38-s14-omega-fractran-observer-rational-isa.md)）。读取唱针以恒定焦点步速划过一排静态空间刻痕所激发的内部差分读数序列，与传统第一人称视角下“观察者不动、振荡波迎面拍来”逐拍全同：第 $k$ 拍前者在 $a_0 + k$ 处读静止的 $D$，后者在 $a_0$ 处读已平移的 $D_k(a) = D(a + k)$，读到的都是 $D(a_0 + k)$，逐拍差分也就相同（`手工推导`）；而读数相等的两态在读数诱导的划分拓扑下不可分（[`partition_inseparable_iff_kernel`](lean:D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel)，[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 4 款）。这样读取还彻底免除了每拍改写整幅画布的 $\Theta(\lvert\mathcal{S}\rvert)$ 级冗余开销。
 
 至此，波动物理中的“相干波接收”与 [§36.2](ch38-s01-static-qram.md) 静态本体 QRAM 中的“只读指针解引用”合二为一：波从来不在空箱中奔跑，所谓频率振荡只是恒速焦点划过静态相位声槽时在观察者内部读出的节拍节奏。
 
@@ -30,9 +30,9 @@
 
 ## 38.16.2 恒定信息速率 $\mathcal{R}_\Omega \equiv 1$ 与各向同性零根号凯莱有理引力钟慢 {#sec-ch38-16-2}
 
-为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根假象当场消解为纯有理分式：
+为什么质量越大的区域，观察者的时间流速越慢？从“观察者总信息处理速率恒定”与各向同性有理参数化出发，史瓦西引力钟慢的平方根当场被坐标吸收，钟慢率化为坐标参数的纯有理分式：
 
-1. **总信息速率 $\mathcal{R}_\Omega \equiv 1$ 的三向可加单位分账**：受富比尼—施图迪正交记录串行计数上界 $N \le \frac{4ET}{\pi\hbar}$（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 3 款 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)）以及零公理有理圆周保真—展度归一律 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与有理舒尔配方法（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1–2 款）锚定，每位观察者在每一拍底层主频内的总有理处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$。将球对称静态真空外部史瓦西固有时线元除以 $c^2 dt^2$，立即化成严格守恒的**三向可加单位带宽账本**：
+1. **总信息速率 $\mathcal{R}_\Omega \equiv 1$ 的三向可加单位分账**：受富比尼—施图迪正交记录串行计数上界 $N \le \frac{4ET}{\pi\hbar}$（[@thm-ch38-constant-rate-qram-speedlimit-anchors] 第 3 款 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)）以及有理圆周保真—展度归一律 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与有理舒尔配方法（[@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1–2 款）锚定，每位观察者在每一拍底层主频内的总有理处理速率恒定归一为 $\mathcal{R}_\Omega \equiv 1$。将球对称静态真空外部史瓦西固有时线元除以 $c^2 dt^2$，立即化成严格守恒的**三向可加单位带宽账本**：
 
    $$
    \underbrace{\kappa_{\mathrm{self}}}_{\substack{\text{更新内部结构核 }\mathcal{K}_0\\(d\tau/dt)^2}} \;+\; \underbrace{\kappa_{\mathrm{mass}}}_{\substack{\text{局域质量源关系解码}\\r_s / r}} \;+\; \underbrace{\kappa_{\mathrm{kin}}}_{\substack{\text{跨地址空间迁移寻址}\\(1 - \kappa_{\mathrm{mass}})\beta_{\mathrm{loc}}^2}} \;\equiv\; 1,
@@ -47,13 +47,13 @@
    $$
 
    - **在空旷深空（$\kappa_{\mathrm{mass}} \to 0,\; \kappa_{\mathrm{kin}} = 0$）**：画布近乎无外源过约束负载，观察者将 $100\%$ 恒定信息速率全部投入向内生长结构核 $\mathcal{K}_0$（$\kappa_{\mathrm{self}} = 1$），内部固有时 $\tau$ 全速推进；
-   - **步入大质量信息源（$\kappa_{\mathrm{mass}} = \frac{r_s}{r} > 0$）**：固定预算被密集局域关系校验成比例蚕食，留给内部记忆递增的二次净带宽精确遵循史瓦西时间分量 $g_{00} = 1 - \frac{2GM}{rc^2}$。
+   - **在外部史瓦西区域（$0 < \kappa_{\mathrm{mass}} = \frac{r_s}{r} < 1$）**：固定预算被密集局域关系校验成比例蚕食，留给内部记忆递增的二次净带宽精确遵循史瓦西时间分量 $g_{00} = 1 - \frac{2GM}{rc^2}$。
 
 ::: {.viz src="constant-rate-cayley-gravity-sandbox" preset="constant-bandwidth-cayley-clock-gear" height="540"}
 **恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 三向分账与内部时钟齿轮减速实验卡（`constant-bandwidth-cayley-clock-gear`）。** 在复合态 $(\mu = \frac{1}{3},\; \beta_{\mathrm{loc}}^2 = \frac{2}{5})$ 下，品红关系弧自中央团簇连向无腿球，右侧三段叠柱将青色 $\kappa_{\mathrm{self}} = \frac{3}{20}$、紫色 $\kappa_{\mathrm{kin}} = \frac{1}{10}$ 与品红 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 封顶于墨色单位框 $\mathcal{R}_\Omega \equiv 1$；拖动琥珀色辐条手柄转动外圈紫色主飞轮（$\nu_0 = 1$），内圈青色固有时齿轮按 $\Delta\tau/\Delta t = \sqrt{3/20} \approx 0.3873$ 同步放缓（文末完整实验室可自由切换四档 $\mu$ 与悬停／运动模式；由 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`rational_schur_complete`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete)、[`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) 与 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound) 锁定）。
 :::
 
-3. **外尔—爱丁顿各向同性坐标下的零根号凯莱有理钟慢**：在面积半径 $r$ 下，从二次带宽 $1 - r_s/r$ 回到一阶线性钟慢比 $\Delta\tau/\Delta t = \sqrt{1 - r_s/r}$ 看似会引入无理平方根。然而只要换用消除径向与横向切板畸变的**外尔—爱丁顿各向同性史瓦西半径 $R$**（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条），引入有理各向同性质量负载参数
+3. **外尔—爱丁顿各向同性坐标下的零根号凯莱有理钟慢**：在面积半径 $r$ 下，从二次带宽 $1 - r_s/r$ 回到一阶线性钟慢比 $\Delta\tau/\Delta t = \sqrt{1 - r_s/r}$ 在一般的有理 $r_s/r$ 处会引入无理平方根。然而只要换用消除径向与横向切板畸变的**外尔—爱丁顿各向同性史瓦西半径 $R$**（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条），引入有理各向同性质量负载参数
 
    $$
    \mu \;:=\; \frac{r_s}{4R} \;=\; \frac{GM}{2Rc^2} \;\in\; \mathbb{Q} \cap [0, 1] \qquad \left(R \ge \frac{r_s}{4},\quad r = R(1 + \mu)^2\right),
@@ -65,9 +65,9 @@
    \kappa_{\mathrm{self}}(\mu) \;=\; 1 - \frac{4\mu}{(1 + \mu)^2} \;=\; \frac{(1 + \mu)^2 - 4\mu}{(1 + \mu)^2} \;=\; \left(\frac{1 - \mu}{1 + \mu}\right)^2 \quad \Longrightarrow \quad \frac{\Delta\tau}{\Delta t}\bigg|_{\kappa_{\mathrm{kin}}=0} \;=\; \frac{1 - \mu}{1 + \mu} \;\in\; \mathbb{Q} \cap [0, 1]!
    $$
 
-   两重代数精妙跃然纸上：
+   根号并未消失，而是收进了 $\mu$：在有理的 $\frac{r}{r_s} > 1$ 处，$\mu$ 有理当且仅当悬停钟慢率有理，也即 $\frac{r}{r_s} = \frac{1}{1 - X^2}$，其中 $X \in \mathbb{Q} \cap (0, 1)$ 正是该钟慢率；而 $\frac{r}{r_s} = \frac{3}{2}$ 处 $\mu = 2 - \sqrt{3}$，钟慢率为 $\frac{1}{\sqrt{3}}$（`手工推导`）。两重代数精妙跃然纸上：
 
-   - 当 $\mu = p^2/q^2$ 取自非零齐次整数对 $(p, q)$ 时，$\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ 且 $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$，字面上正是 [@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1 款的零公理凯莱单位圆定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)；
+   - 当 $\mu = p^2/q^2$ 取自非零齐次整数对 $(p, q)$ 时，$\frac{1 - \mu}{1 + \mu} = \frac{q^2 - p^2}{p^2 + q^2} = \operatorname{cayleyX}(p, q)$ 且 $\sqrt{\kappa_{\mathrm{mass}}} = \frac{2\lvert pq\rvert}{p^2 + q^2} = \lvert\operatorname{cayleyY}(p, q)\rvert$，字面上正是 [@thm-ch38-constant-rate-omega-axiom-free-anchors] 第 1 款的凯莱单位圆定理 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)；
    - 更进一步，由于多项式恒等式 $(1 - \mu)^2 + 4\mu = (1 + \mu)^2$ 对**任意有理数 $\mu \in \mathbb{Q} \cap [0, 1]$**（乃至 $\mu = \frac{1}{3}$ 或 $\mu = \frac{1}{2}$ 这类非平方有理数，此时 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 或 $\frac{8}{9}$ 非有理平方）恒等成立，一阶固有时流速比 $\frac{\Delta\tau}{\Delta t} = \frac{1-\mu}{1+\mu}$ 与非零负载（$\mu > 0$）下的面积半径比 $\frac{r}{r_s} = \frac{(1+\mu)^2}{4\mu}$ 依然保持 **$100\%$ 零根号精确分数**：
      - **零负载真空（$\mu = 0$）**：$\kappa_{\mathrm{mass}} = 0$，一阶固有时流速比 $\frac{\Delta\tau}{\Delta t} = \frac{1-0}{1+0} = \mathbf{1}$；
      - **四分之一负载地标（$\mu = \frac{1}{4},\; r = \frac{25}{16}r_s$）**：$\kappa_{\mathrm{mass}} = \frac{16}{25}$，一阶流速比 $\frac{\Delta\tau}{\Delta t} = \mathbf{\frac{3}{5}}$；
@@ -91,13 +91,13 @@
    \kappa(p, 0) \approx 0,\quad \operatorname{spread}(p, 0) \approx 1,\quad \operatorname{cayleyX}(p, 0) = 2\kappa - 1 \approx -1 \qquad \Longleftrightarrow \qquad \kappa_{\mathrm{mass}}(1) = 1,\quad \kappa_{\mathrm{self}}(1) = 0,\quad \frac{\Delta\tau}{\Delta t}\bigg|_{\mu=1} = \operatorname{cayleyX}(1, 1) = 0.
    $$
 
-   在恒定速率处理器模型中，$\mathcal{R}_\Omega \equiv 1$ 的算力被视界面即时三元相容性校验占满整整 $100\%$，留给向内部结构核 $\mathcal{K}_0$ 追加新独立边的净余带宽归零（受 [`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound) 约束；同时如 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md#sec-ch39-08-3) 与 [§38.15](ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-15-2) 所辨析，在经典广义相对论中这对应相对远场坐标时 $t$ 的无穷红移冻结，而古尔斯特兰德—潘勒韦自由下落雨滴观察者仍历有限固有时穿过 $r = r_s$）。
+   在恒定速率处理器模型中，$\mathcal{R}_\Omega \equiv 1$ 的算力被视界面即时三元相容性校验占满整整 $100\%$，留给向内部结构核 $\mathcal{K}_0$ 追加新独立边的净余带宽归零（这是本节模型的读法；即使带宽有余，能使线性张成扩大的新方向也不超过初始张成的余维数，`手工推导`，同一线性映射反复生成的情形见 [`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound)；同时如 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md#sec-ch39-08-3) 与 [§38.15](ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-15-2) 所辨析，在经典广义相对论中这对应相对远场坐标时 $t$ 的无穷红移冻结，而古尔斯特兰德—潘勒韦自由下落雨滴观察者仍历有限固有时穿过 $r = r_s$）。
 
 ::: {.viz src="constant-rate-cayley-gravity-sandbox" preset="horizon-io-saturation-clock-stall" height="540"}
 **事件视界 $\mu = 1$ 处带宽饱和与内部时钟停摆实验卡（`horizon-io-saturation-clock-stall`）。** 将琥珀色焦点手柄从 $\mu = \frac{1}{2}$ 推至青色虚线视界环 $\mu = 1$（$R = r_s/4,\; r = r_s$）：二十条品红关系弧全部点亮，品红 $\kappa_{\mathrm{mass}} = 1$ 填满整根 $\mathcal{R}_\Omega \equiv 1$ 单位柱，右侧外圈紫色主飞轮仍按 $\nu_0 = 1$ 照转，而内圈青色内部时钟齿轮停摆于 $\frac{\Delta\tau}{\Delta t} = 0$（对径闭合与克雷洛夫维数界由 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 与 [`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound) 锁定，文末完整实验室依据栏与理论抽屉明确标明引力动力学与视界幺正性开放边界）。
 :::
 
-2. **无需超距拉力的引力弯曲本源：各向同性光学折射率与双履带波前向心折射**：在各向同性史瓦西坐标 $\mathbf{X} \in \mathbb{R}^3$（$\lVert\mathbf{X}\rVert = R \ge \frac{r_s}{4},\; \mu = \frac{r_s}{4R}$）下，精确外部真空线元为（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条）：
+2. **无需超距拉力的引力弯曲本源：各向同性光学折射率与双履带波前向心折射**：在各向同性史瓦西坐标 $\mathbf{X} \in \mathbb{R}^3$（$\lVert\mathbf{X}\rVert = R > \frac{r_s}{4},\; \mu = \frac{r_s}{4R}$）下，精确外部真空线元为（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条）：
 
    $$
    ds^2 \;=\; c^2\!\left(\frac{1 - \mu}{1 + \mu}\right)^2 dt^2 - (1 + \mu)^4 d\mathbf{X}^2.
@@ -109,7 +109,9 @@
    v_{\mathrm{traverse}}(\mu) \;:=\; \frac{1}{c}\left\lVert\frac{d\mathbf{X}}{dt}\right\rVert_{\mathrm{null}} \;=\; \frac{1 - \mu}{(1 + \mu)^3} \;\in\; \mathbb{Q} \cap [0, 1], \qquad n(\mu) \;:=\; \frac{1}{v_{\mathrm{traverse}}(\mu)} \;=\; \frac{(1 + \mu)^3}{1 - \mu} \;=\; 1 + 4\mu + O(\mu^2).
    $$
 
-   当具有有限横向孔径的观察者波包擦过一团大质量关系簇旁侧（内翼负载 $\mu_{\mathrm{in}} > \mu_{\mathrm{out}}$ 外翼负载）时，**靠近质量核的内侧翼**踏入密集声槽区，就地解码耗时令其坐标推进率降至 $v_{\mathrm{traverse}}(\mu_{\mathrm{in}}) < v_{\mathrm{traverse}}(\mu_{\mathrm{out}})$，而**远离质量核的外侧翼**在稀疏真空区高速滑行——恰似双履带战车内侧履带碾入泥潭减速、外侧履带在硬地飞驰，整道波前无需任何超距拉力便必然向高关系密度中心自动偏折！而且这行有理式在弱场展开下给出丝丝入扣的定量区分：对零光锥波前，时间解码钟慢因子 $\frac{1-\mu}{1+\mu} = 1 - 2\mu + O(\mu^2)$ 与空间共形声槽加密因子 $(1+\mu)^{-2} = 1 - 2\mu + O(\mu^2)$ **恰好各献一半**（$2\mu + 2\mu = 4\mu = \frac{2GM}{Rc^2}$），沿冲击参数 $b$ 积分精确重现爱因斯坦广义相对论全额光线偏折角 $\Delta\varphi_{\mathrm{GR}} = \frac{4GM}{bc^2}$；而对低速实物波包（$\beta_{\mathrm{loc}} \ll 1$），主导相位的纯时间钟慢率空间梯度 $\mathbf{a} \approx -c^2\nabla\!\left(\frac{1-\mu}{1+\mu}\right) \approx +2c^2\nabla\mu = -\frac{GM}{R^2}\hat{\mathbf{R}}$ 直接还原牛顿向心引力加速度！
+   在外部区域，$0\le \mu<1$，折射率 $n(\mu)$ 为有限值。从外部令 $\mu\uparrow1$ 时，归一化坐标速度趋于零，折射率趋于 $+\infty$。零速度是坐标速度公式的边界值。
+
+   当具有有限横向孔径的观察者波包擦过一团大质量关系簇旁侧（内翼负载 $\mu_{\mathrm{in}} > \mu_{\mathrm{out}}$ 外翼负载）时，**靠近质量核的内侧翼**踏入密集声槽区，就地解码耗时令其坐标推进率降至 $v_{\mathrm{traverse}}(\mu_{\mathrm{in}}) < v_{\mathrm{traverse}}(\mu_{\mathrm{out}})$，而**远离质量核的外侧翼**在稀疏真空区高速滑行——恰似双履带战车内侧履带碾入泥潭减速、外侧履带在硬地飞驰，整道波前无需任何超距拉力便必然向高关系密度中心自动偏折！而且这行有理式在弱场展开下给出丝丝入扣的定量区分：对零光锥波前，时间解码钟慢因子 $\frac{1-\mu}{1+\mu} = 1 - 2\mu + O(\mu^2)$ 与空间共形声槽加密因子 $(1+\mu)^{-2} = 1 - 2\mu + O(\mu^2)$ **恰好各献一半**（$2\mu + 2\mu = 4\mu = \frac{2GM}{Rc^2}$），沿冲击参数为 $b$ 的光线积分，在 $\frac{GM}{bc^2}$ 的一阶上重现爱因斯坦广义相对论全额光线偏折角 $\Delta\varphi_{\mathrm{GR}} = \frac{4GM}{bc^2}$（更高阶修正见 [@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 2 条）；而对低速实物波包（$\beta_{\mathrm{loc}} \ll 1$），主导相位的纯时间钟慢率空间梯度 $\mathbf{a} \approx -c^2\nabla\!\left(\frac{1-\mu}{1+\mu}\right) \approx +2c^2\nabla\mu = -\frac{GM}{R^2}\hat{\mathbf{R}}$ 直接还原牛顿向心引力加速度！
 
 | 物理现象与核心维度 | 传统被动场论与连续度规图景 | $\mathrm{AXIOM}\text{-}\Omega$ / $\mathbf{Math}_\Omega$ 恒定信息速率遍历图景 |
 | :--- | :--- | :--- |
@@ -125,9 +127,9 @@
 
 ---
 
-## 38.16.4 形式化模型定义、零公理与通用冻结定理组、文献边界及定量对账 {#sec-ch38-16-4}
+## 38.16.4 形式化模型定义、严格后端零公理与通用冻结定理组、文献边界及定量对账 {#sec-ch38-16-4}
 
-我们将恒定速率静态声槽与凯莱有理引力系统、八条零公理纯有理定理与八条通用内核定理、经典相对论光学度规文献边界及纯有理定量对账正式汇总如下：
+我们将恒定速率静态声槽与凯莱有理引力系统、八条严格端零公理的纯有理定理与八条通用内核定理、经典相对论光学度规文献边界及纯有理定量对账正式汇总如下：
 
 ::: {.definition #def-ch38-constant-rate-cayley-gravity title="恒定速率静态声槽解码与零根号凯莱有理引力系统"}
 在母公理 $\mathrm{AXIOM}\text{-}\Omega$ 与无无穷有理数学 $\mathbf{Math}_\Omega$ 下，定义**恒定速率静态声槽与凯莱有理引力系统**（跨领域模型）为八元组 $\mathfrak{B}_\Omega = (\mathcal{S}, D, \mathcal{R}_\Omega \equiv 1, \mu, \kappa_{\mathrm{self}}, \kappa_{\mathrm{mass}}, \kappa_{\mathrm{kin}}, v_{\mathrm{traverse}})$：
@@ -147,10 +149,10 @@
    $$
 :::
 
-以下首座定理盒收录的八条纯有理 $\mathbf{Math}_\Omega$ 冻结定理完全不依赖任何外部公理（零公理验证）：
+在本版锁文件解析出的提交下，以下首座定理盒收录的八条纯有理 $\mathbf{Math}_\Omega$ 冻结定理在官方端只依赖 `propext`，严格端 `axioms = []`：
 
-::: {.theorem #thm-ch38-constant-rate-omega-axiom-free-anchors title="零公理有理圆周保真分账、凯莱单位圆与对径视界闭合、有理舒尔配方法与极小、三元格拉姆非负、四元整除确定性解码与流群拍模守恒定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved"}
-在 $\mathbf{Math}_\Omega$ 零公理整数比值、有限分母有理数、整四元数与毕达哥拉斯旋量构造中，以下八项无公理命题严格成立：
+::: {.theorem #thm-ch38-constant-rate-omega-axiom-free-anchors title="有理圆周保真分账、凯莱单位圆与对径视界闭合、有理舒尔配方法与极小、三元格拉姆非负、四元整除确定性解码与流群拍模守恒定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved"}
+在 $\mathbf{Math}_\Omega$ 整数比值、有限分母有理数、整四元数与毕达哥拉斯旋量构造中，以下八项命题严格成立：
 
 1. **有理圆周保真—展度归一、凯莱有理单位圆与对径视界闭合**（[`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）：对任意不同时为零的整数对 $(p, q) \in \mathbb{Z}^2$，记有理比 $\kappa(p,q) = \frac{q^2}{p^2+q^2}$、$\operatorname{spread}(p,q) = \frac{p^2}{p^2+q^2}$、$\operatorname{cayleyX}(p,q) = \frac{q^2-p^2}{p^2+q^2}$、$\operatorname{cayleyY}(p,q) = \frac{2pq}{p^2+q^2}$，则在整数比等价意义下恒有 $\kappa(p,q) + \operatorname{spread}(p,q) \approx 1$ 与 $\operatorname{cayleyX}(p,q)^2 + \operatorname{cayleyY}(p,q)^2 \approx 1$；且对任意 $p \neq 0$ 在对径极点 $q = 0$ 处同时成立 $\kappa(p,0) \approx 0$、$\operatorname{spread}(p,0) \approx 1$、$\operatorname{cayleyX}(p,0) \approx -1$ 及 $\operatorname{cayleyY}(p,0) \approx 0$；
 2. **有理二次型舒尔配方法分解与可达极小元**（[`rational_schur_complete`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete)、[`rational_schur_min`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min)）：对任意正分母有理数 $a, b, c, x, y \in \mathbb{Q}$，只要 $c \neq 0$，二次型 $Q(a,b,c;x,y) = ax^2 + 2bxy + cy^2$ 恒分解为舒尔补主值与平方余项之和 $Q(a,b,c;x,y) = (a - b^2/c)x^2 + c(y + bx/c)^2$；当 $c > 0$ 时，对一切 $y \in \mathbb{Q}$ 恒有 $(a - b^2/c)x^2 \le Q(a,b,c;x,y)$，且在平稳点 $y_* = -bx/c$ 处精确取等；
@@ -177,8 +179,8 @@
 ::: {.remark #rem-ch38-isotropic-schwarzschild-optical-metric-literature title="各向同性史瓦西坐标、戈登有效光学折射率度规、量子速度界、贝肯斯坦全息界与开放边界"}
 **文献结果，未在本书形式化（兼列开放问题边界）。** 本节恒定信息速率与凯莱有理引力模型对接的经典文献及未决物理问题划界如下：
 
-1. **史瓦西外部解与外尔—爱丁顿各向同性坐标**：球对称真空外解由 K. Schwarzschild（*Sitzungsber. Preuss. Akad. Wiss. Berlin*, 189–196, 1916）导出；将径向坐标经 $r = R\bigl(1 + \frac{r_s}{4R}\bigr)^2$ 化为空间共形平直并消除时间分量平方根的各向同性坐标由 H. Weyl（*Ann. Phys.* **359**, 117–145, 1917）与 A. S. Eddington（*Space, Time and Gravitation*, Cambridge Univ. Press, 1920；*The Mathematical Theory of Relativity*, 1923）确立；
-2. **戈登光学度规与引力有效折射率光线偏折**：将弯曲时空中的零测地传播等价映射为有效折射率介质光学的框架源于 A. S. Eddington（1920）与 W. Gordon（*Ann. Phys.* **377**, 421–456, 1923），其各向同性折射率 $n(R) = \frac{(1 + \mu)^3}{1 - \mu} = 1 + \frac{2GM}{Rc^2} + O(R^{-2})$ 经费马—惠更斯波前原理导出广义相对论光线偏折角 $\Delta\varphi_{\mathrm{GR}} = \frac{4GM}{bc^2}$；
+1. **史瓦西外部解与外尔—爱丁顿各向同性坐标**：球对称真空外解由 K. Schwarzschild（*Sitzungsber. Preuss. Akad. Wiss. Berlin*, 189–196, 1916）导出；将径向坐标经 $r = R\bigl(1 + \frac{r_s}{4R}\bigr)^2$ 化为空间共形平直并使悬停钟慢率成为有理分式 $\frac{1-\mu}{1+\mu}$ 的各向同性坐标由 H. Weyl（*Ann. Phys.* **359**, 117–145, 1917）与 A. S. Eddington（*Space, Time and Gravitation*, Cambridge Univ. Press, 1920；*The Mathematical Theory of Relativity*, 1923）确立；
+2. **戈登光学度规与引力有效折射率光线偏折**：将弯曲时空中的零测地传播等价映射为有效折射率介质光学的框架源于 A. S. Eddington（1920）与 W. Gordon（*Ann. Phys.* **377**, 421–456, 1923），其各向同性折射率 $n(R) = \frac{(1 + \mu)^3}{1 - \mu} = 1 + \frac{2GM}{Rc^2} + O(R^{-2})$ 经费马—惠更斯波前原理导出广义相对论的一阶光线偏折角 $\Delta\varphi_{\mathrm{GR}} = \frac{4GM}{bc^2}$；保留完整的 $n(R)$ 时，下一项是 $+\frac{15\pi}{4}\bigl(\frac{GM}{bc^2}\bigr)^2$（C. R. Keeton & A. O. Petters，*Phys. Rev. D* **72**, 104006, 2005，arXiv:gr-qc/0511019，式 (24)–(25)），而且对每个有限的 $b > \frac{3\sqrt{3}\,GM}{c^2}$，偏折角都严格大于 $\frac{4GM}{bc^2}$（`手工推导`：记 $\varepsilon = \frac{r_s}{b}$，令 $Y$ 为 $z = y\sqrt{1-y}$ 在 $0 \le y < \frac{2}{3}$ 上的反函数，其中 $y = \frac{r_s}{r}$，光线从 $y = 0$ 到转折点再返回，共扫过 $2\int \frac{dy}{\sqrt{\varepsilon^2 - y^2 + y^3}}$，代入 $y\sqrt{1-y} = \varepsilon\sin\theta$，便知偏折角等于 $2\int_0^{\pi/2} Y^{\prime}(\varepsilon\sin\theta)\,d\theta - \pi$；拉格朗日反演给出 $Y^{\prime}(z) = 1 + z + \frac{15}{8}z^2 + \cdots$，它在 $0 \le z < \frac{2}{3\sqrt{3}}$ 上收敛且各项系数均为正，代入前两项恰得 $\frac{4GM}{bc^2}$）；
 3. **量子速度极限与全息熵饱和上限**：正交态演化速率上界见 L. Mandelstam & I. Tamm（*J. Phys. USSR* **9**, 249–254, 1945）与 N. Margolus & L. B. Levitin（*Physica D* **120**, 188–195, 1998）；边界面积信道饱和上限见 J. D. Bekenstein（*Phys. Rev. D* **7**, 2333, 1973；**23**, 287, 1981）、G. 't Hooft（1993）与 L. Susskind（*J. Math. Phys.* **36**, 6377, 1995）；
 4. **显式开放边界**：从离散三元比较与恒定信息速率公设不借连续流形输入而严格导出完整 $3+1$ 维洛伦兹爱因斯坦场方程及黑洞视界量子信息幺正性，仍属本书正式立案的开放问题（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 :::

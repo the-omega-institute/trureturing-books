@@ -222,7 +222,9 @@ whose absolute value is at most $2/t^2$. The added kernel is positive semidefini
 
 To retain entire order one and an RH-shaped counting main term as well, instead use the paired tail of [the simple real-zero function $F_*$ below](#sec-appm-finite-jets-arithmetic-boundary), beyond sufficiently large $R$. Its inverse-square tail tends to zero, so the same bound preserves the negative witness. Removing finitely many supports and adding the finitely many zeros of $F_k$ changes the eventual count by $O_{k,R}(1)$ and retains order one. Arbitrary uncontrolled real-spectrum additions need not preserve a specified negative witness.
 
-The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route. We now return to the original all-real-zero class and the exact preservation of finite readings.
+The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route.
+
+The fixed-order obstruction in a high half-plane uses different data from [moving heat-collision probes and multiplicity readings](appendix-m-heat-pick-collisions.md), whose complete local heat proofs occupy the adjacent topic page. We continue in the original all-real-zero class to preserve finite readings exactly.
 
 **Preserving the same matrix.** Suppose $F_\epsilon$ and $F$ have equal derivatives through order $p+1$ at a nonzero-value point $s$, and write $D=F_\epsilon-F$. In a neighborhood where both are nonzero,
 
@@ -245,6 +247,10 @@ $$
 $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
+
+The companion chapter on [Pick matrices and zero localization](appendix-m-pick-localization.md) gives exact finite tests under a complete degree or mass bound and explains what can be inferred from all orders above a known strip.
+
+[The fixed-height pole certificate](appendix-m-fixed-height-poles.md) gives a complementary exact test using peak jets and quantifies the precision it needs.
 
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
 

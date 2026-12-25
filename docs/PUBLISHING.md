@@ -31,7 +31,11 @@
 
 读者可以点“讲解本页”或“带我导读”填入问题，也可以选中正文再提问。语音导读能把读者带到对应段落；读者主动共享标签页后，助手还能查看跳转后的画面。书库在 `theme/mdbook/nyx-reader.js` 启用 SDK 的 `data-page-guide`，由 SDK 读取选区、分页列出或读取段落、定位原文并跟随读者滚动。书库通过 `data-nyx-guide-target` 将定理卡加入导读，在 `nyx-ready` 中注册 `read_evidence`，返回本书的证据状态、公式及来源。[Nyx Assistant SDK](https://github.com/ChronoAIProject/nyx-assistant-sdk)
 
+从 [Nyx SDK 0.4.0](https://github.com/ChronoAIProject/nyx-assistant-sdk/blob/v0.4.0/README.md) 起，临时语音通话使用转发服务选择的 Live 模型。使用官方服务的站点无需指定模型。自托管站点请先升级[转发服务](https://github.com/ChronoAIProject/nyx-assistant-sdk/blob/v0.4.0/server/README.md)。拨号只请求麦克风。共享摄像头和共享标签页需要读者分别操作。语音、图像和委派请求可能产生费用。通话失败后不会自动换模型重拨，读者可以返回文字对话。结束通话请点挂断，关闭面板仍可能保留语音连接。
+
 EPUB 保留原生 MathML。超宽公式与表格在各自容器内横向滚动，保留完整内容和阅读字号；页面本身应随阅读栏宽度重排。EPUBCheck 验证结构，不能代替已知版面问题处的阅读检查；浏览器原生 MathML 的检查也不等于 Apple Books 实测认证。
+
+书稿采用当前出版工具支持的 TeX。Pandoc 报告数学公式回退为 TeX 时，PDF 与 EPUB 导出均返回失败，日志保留公式诊断。书稿作者按诊断修正语法并重跑受影响的导出。例如用 `x_{\mathrm{row,col}}` 写带逗号的直立下标。模板维护受支持公式的正确渲染与目标格式序列化。
 
 默认情况下，视频与其他产物一样随站点构建：站点在 `_site/<slug>/films/<name>/<文件>` 同源托管视频（Content-Type 与按字节范围请求都正确，iOS Safari 需要这两点；Release 附件的地址在那里不能播放），不再为单个视频发 Release；视频计入 GitHub Pages 站点 1 GB 的上限。只构建、托管 `film.json` 的 `outputs` 所列的文件：默认只有 720p 旁白版与封面，50 秒的示例视频共约 6.5 MB（视频 6.1 MB、封面 0.5 MB，另有提交的海报 0.16 MB），约合每分钟 8 MB；同时列出 1080p 旁白版、1080p 与 720p 纯配乐时约 70 MB（每分钟约 84 MB）。渲染视频需要视频工具链（`bash theme/film/setup.sh` 与系统的 ffmpeg）。环境变量 `TBOOK_FILMS` 决定缓存未命中时怎么办：`auto`（默认）有工具链就渲染，没有则警告，站点不含该视频；`require` 无法渲染即构建失败；`skip` 从不渲染。三种情况下缓存命中的视频都照常恢复。
 
@@ -101,7 +105,7 @@ PR 的影片范围来自本次文件差异与影片渲染器的输入。主干 p
 
 CI 在计划选中下游作业时解析一次分支锁。分片按计划输出的工件 ID 从同一次运行下载快照并核对提交号。局部重跑使用原计划工件，整轮重跑重新解析。固定提交锁从检出的源码读取。
 
-**额外测试依赖。** 书库可维护自有 `books/<slug>/viz/tests/dependencies.json`，登记每个 suite 在常规对象目录和静态 import 之外读取的文件。路径从仓库根起算，可用 glob；不能用绝对路径或 `..`。声明不存在的 suite、错误 schema 或损坏 JSON 会使计划失败，不能静默跳过。`@citations` 使用正式出版块解析器，将正文依赖缩小到引用该 suite 对应可视化的章节。目录变动按各版本中实际引用该可视化的章节序列选择，直接读取目录的 suite 另列文件或 glob；旧、新两端取并集，移动或删除引用仍会选中原读者。章中文字的直接读取必须另列精确路径；依赖清单本身只影响未来选择，修改它不单独重跑页面。没有适用声明的 suite 仍保守扩大到所属书。以下为通用示例，不要求模板修改书籍内容：
+**额外测试依赖。** 书库可维护自有 `books/<slug>/viz/tests/dependencies.json`，登记每个 suite 在常规对象目录和静态 import 之外读取的文件。路径从仓库根起算，可用 glob；不能用绝对路径或 `..`。声明不存在的 suite、错误 schema 或损坏 JSON 会使计划失败，不能静默跳过。`@citations` 使用正式出版块解析器，按章节路径比较该实验的有序引用块。只改块外文字时保留结构和出版检查，增删、移动、重排或修改对应引用块时重跑浏览器。目录变动按各版本中实际引用该可视化的章节序列选择，直接读取目录的 suite 另列文件或 glob；旧、新两端取并集，移动或删除引用仍会选中原读者。章中文字的直接读取必须另列精确路径；依赖清单本身只影响未来选择，修改它不单独重跑页面。没有适用声明的 suite 仍保守扩大到所属书。以下为通用示例，不要求模板修改书籍内容：
 
 ```json
 {
@@ -232,7 +236,7 @@ tag（标签）是给某一个提交起的固定名字。分支（如 `main`）�
 
 注意：
 
-- 不要在 GitHub 网页上用 “Draft a new release” 建发布。那样会先发布一个没有附件的 Release，随后运行的工作流遇到已发布的 Release 只更新标题与说明，PDF 与缓存文件就附不上去。
+- 默认直接推送 tag，由工作流创建草稿并上传完整附件。使用本地生成的书籍 PDF 时，按 §6.7 先上传到草稿。
 - tag 打错了（名字或提交不对）而 Release 还没发布时，删掉重打：`git push origin :refs/tags/<tag>` 删除远端 tag，`git tag -d <tag>` 删除本地 tag，并在 Releases 页删除留下的草稿。已发布的版本不要复用 tag，发一个新的补丁版本。
 - 推送 tag 需要对仓库有写权限；只能推送分支的环境（例如受限的自动化会话）推不了 tag，由有权限的人推送。
 
@@ -250,6 +254,31 @@ GitHub Actions 每天 03:17 UTC 检查指定分支。该分支须包含支持此
 每个 UTC 日最多发布一次，每个提交最多预览一次。tag 为 `preview-<完整提交 SHA>`，`dev` 分支继续使用 `preview-dev-<完整提交 SHA>`。当日已发布、提交已有预览或分支尚未建立时，工作流会跳过构建。
 
 在 Actions 的 **Release** 页面可从默认分支手动触发同一流程。构建使用启动时预览分支的确切提交，按 §6.3 检查并生成所有可见书籍的 PDF、EPUB、幻灯片 PDF 与构建缓存。附件齐全后发布为 GitHub pre-release。读者在对应的 Releases 页面下载预览。启用相应的 Release 发布选项后，官网的 PDF 和 EPUB 下载链接来自版本发行附件。
+
+### 6.7 使用本地生成的书籍 PDF
+
+如果正式发版的运行器无法渲染所需的书籍 PDF，在书库的 `site.toml` 中设置。
+
+```toml
+[release]
+pdf_source = "draft"
+```
+
+正式标签使用该设置。语义化预发布和每日预览继续在 Actions 渲染。启用后，每次推正式标签前在对应的干净检出中准备 PDF。即使只发布一本书，也要生成所有可见书籍声明的各语言和版式 PDF，供整站构建缓存使用。准备环境使用和 Actions 一致的站点根 URL 及锁定的 Lean 提交。若 `site.toml` 的 `[site].base_url` 为空，在本地设置 `TBOOK_BASE_URL` 为真实 Pages 根地址。
+
+```bash
+commit="$(git rev-parse HEAD)"
+bundle="$(mktemp -d)"
+PYTHONPATH=tools python3 -m tbook.release_pdf prepare --tag "$tag" --dir "$bundle"
+PYTHONPATH=tools python3 -m tbook.release_pdf verify --tag "$tag" --dir "$bundle"
+gh release create "$tag" --draft --target "$commit" --title "$tag" --notes "" "$bundle"/*
+git tag -a "$tag" "$commit" -m "$tag"
+git push origin "refs/tags/$tag"
+```
+
+`tag` 使用 §6.2 的正式标签格式。用已安装出版依赖的 Python 运行以上命令。保留本地目录到发行完成。标准 Release 工作流先验证草稿对应的标签、提交、站点 URL 和 Lean 提交，再核对每份 PDF 的大小和 SHA-256。验证通过后，工作流导入这些 PDF，继续构建 EPUB、幻灯片和影片并导出整站缓存。正式 Release 保留 `prebuilt-pdf.json` 供核对来源。
+
+如果发布任务在清理暂存 PDF 时中断，仍是草稿且发布工件可用时，可单独重跑发布任务。若需从头重跑，先将缺失的暂存文件从保留目录上传到原草稿，再重跑工作流。
 
 ## 7. 学术报告 PDF
 

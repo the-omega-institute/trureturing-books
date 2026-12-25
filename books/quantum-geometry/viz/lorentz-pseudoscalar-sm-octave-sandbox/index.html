@@ -6,6 +6,9 @@
 <title>LORENTZ//OCTAVE · 洛伦兹伪标量与标准模型八度沙盘</title>
 <meta name="description" content="三条正交线闭合成体 I₃，I₃² = −1：这个负号就是洛伦兹度规里的负号；预算 c dt 花在空间位移 dx 上，余下的才是固有时 c dτ，β = 1 时一点不剩。点·线·面·体的维数 1·3·3·1 合为 8，三色楔成一体 det G₃ = 1，体再封成新的一点：质子与它的 π 介子汤川场。Three orthogonal lines close into the volume I₃ with I₃² = −1, the minus sign of the Lorentz metric; the budget c dt spent on the drift dx leaves the proper time c dτ, nothing at β = 1. Point, line, plane and volume have dimensions 1·3·3·1, eight in all; three colors wedge into one volume with det G₃ = 1, which seals into a new point: the proton and the Yukawa field of its pion.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -26,7 +29,7 @@
     </div>
   </header>
 
-  <aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
       <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">§33.2</span></h2>
       <div class="presets cards" id="presets">
@@ -101,6 +104,7 @@
 
     <section class="panel sec" id="evidence">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">§33.2</span></h2>
+      <button class="chip" type="button" id="infoBtn"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">泡利对 X、Z 自伴、平方为 1，且 ZX = −XZ。页面由它造 Y = iXZ 与 I₃ = XYZ = iX²Z² = i·1，于是 I₃² = −1：2 × 2 复矩阵逐项相乘，对角为 −1、−1：</span><span class="en">The Pauli pair X, Z is self-adjoint and squares to 1, with ZX = −XZ. From it the page builds Y = iXZ and I₃ = XYZ = iX²Z² = i·1, so I₃² = −1: multiplying the 2 × 2 complex matrices entry by entry gives the diagonal −1, −1: </span><a data-lean-gid="D5/S3/Quantum/FiniteDimensional.qubit_weyl_star" href="#" target="_blank" rel="noopener"><code>qubit_weyl_star</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">实坐标 a 给出 B(a) = a₀X + a₁Y + a₂Z = [[a₂, a₀ − i a₁], [a₀ + i a₁, −a₂]]。页面把空间位移写成 B(βê)，巴伊利斯旁矢 p = 1 + B(βê)，矩阵相乘得 p <span class="bar">p</span> = (1 + B)(1 − B) = (1 − β²)·1：</span><span class="en">Real coordinates a give B(a) = a₀X + a₁Y + a₂Z = [[a₂, a₀ − i a₁], [a₀ + i a₁, −a₂]]. The page writes the drift as B(βê) and the Baylis paravector as p = 1 + B(βê); the matrix product gives p <span class="bar">p</span> = (1 + B)(1 − B) = (1 − β²)·1: </span><a data-lean-gid="D5/S3/Quantum/Measurement/Bloch/QubitBloch.B_formula_core" href="#" target="_blank" rel="noopener"><code>B_formula_core</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">对实数 r，|cosh r|² − |sinh r|² = 1。页面取 r = 快度 η = artanh β，于是 γ = cosh η、γβ = sinh η，γ²(1 − β²) = 1，dτ/dt = 1/γ：</span><span class="en">For real r, |cosh r|² − |sinh r|² = 1. The page takes r to be the rapidity η = artanh β, so γ = cosh η, γβ = sinh η, γ²(1 − β²) = 1 and dτ/dt = 1/γ: </span><a data-lean-gid="D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation" href="#" target="_blank" rel="noopener"><code>bogoliubov_norm_conservation</code></a></span></div>
@@ -116,11 +120,10 @@
       <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献结果，未在本书形式化：克利福德代数 Cl(3,0) 中 I₃ = e₁e₂e₃ 满足 I₃² = −1 且与一切元素对易；巴伊利斯旁矢量 p = p⁰ + p 与其克利福德共轭之积 p <span class="bar">p</span> = (p⁰)² − |p|²；狭义相对论的固有时 (c dτ)² = c²dt² − dx²；汤川势 e<sup>−r/λ</sup>/r 穿过半径 r 球面的力通量占库仑值的 (1 + r/λ)e<sup>−r/λ</sup>，λ<sub>π</sub> = ħ/(m<sub>π</sub>c) ≈ 1.414 fm（Yukawa 1935）；质子电荷半径 r<sub>p</sub> = 0.8409 fm（μ 子氢）；三维外代数各阶维数 C(3, k) = 1、3、3、1。</span><span class="en">Literature results, not formalized in this book: in the Clifford algebra Cl(3,0), I₃ = e₁e₂e₃ satisfies I₃² = −1 and commutes with everything; a Baylis paravector p = p⁰ + p times its Clifford conjugate gives p <span class="bar">p</span> = (p⁰)² − |p|²; special-relativistic proper time (c dτ)² = c²dt² − dx²; the force flux of the Yukawa potential e<sup>−r/λ</sup>/r through a sphere of radius r is (1 + r/λ)e<sup>−r/λ</sup> of the Coulomb value, with λ<sub>π</sub> = ħ/(m<sub>π</sub>c) ≈ 1.414 fm (Yukawa 1935); the proton charge radius r<sub>p</sub> = 0.8409 fm (muonic hydrogen); the grades of the three-dimensional exterior algebra have dimensions C(3, k) = 1, 3, 3, 1.</span></span></div>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">把时间读作闭合的三维体 I₃（它的平方 −1 就是洛伦兹负号），把 U(1)×SU(2)×SU(3) 的 1—2—3 读作点·线·面·体四阶在三维封顶，把质子读作上一层的体封成的新点 Λ⁰<sub>ℓ+1</sub>，并把 λ<sub>π</sub> 读作希格斯耦合标度，都是本书的模型；驻波余量、涡旋环、胶子联络线与 π 介子脉冲都是示意画法。</span><span class="en">Reading time as the closed three-dimensional volume I₃ (its square −1 being the Lorentz minus sign), reading the 1—2—3 of U(1)×SU(2)×SU(3) as the four grades point, line, plane, volume capped in three dimensions, reading the proton as the new point Λ⁰<sub>ℓ+1</sub> into which the volume of the level below seals, and reading λ<sub>π</sub> as a Higgs coupling scale are the book's model; the standing-wave remainder, vortex rings, gluon connection lines and pion pulse are schematic drawings.</span></span></div>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的每个数都当场算出：2 × 2 复矩阵的 I₃²、p <span class="bar">p</span> 与 (I₃ + βê)² 的标量部 −1 + β²，预算 β² + (dτ/dt)² = 1，快度，维数 1·3·3·1，格拉姆行列式，电荷 uud = +1 与 udd = 0，若尔当—维格纳 8 × 8 矩阵，树输运的协变，捏合幂等与泊松求和。这是数值演示，不是证明。</span><span class="en">Every number on the page is computed on the spot: I₃², p <span class="bar">p</span> and the scalar part −1 + β² of (I₃ + βê)² from 2 × 2 complex matrices, the budget β² + (dτ/dt)² = 1, the rapidity, the dimensions 1·3·3·1, Gram determinants, the charges uud = +1 and udd = 0, the Jordan–Wigner 8 × 8 matrices, the covariance of tree transport, pinching idempotence and Poisson summation. This is a numerical illustration, not a proof.</span></span></div>
-      <button class="chip" id="infoBtn"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
     </section>
   </aside>
 
-  <footer class="rail" id="rail">
+  <footer class="rail">
     <div class="transport">
       <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
       <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>

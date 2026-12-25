@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//OQRC-APP · Exact engineering prototypes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//OQRC-APP · 精确工程原型</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="oqrc-oqr64-engineering-applications-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//OQRC-APP">OMEGA<b>//</b>OQRC-APP</h1>
+      <div class="tagline">
+        <span class="zh">精确工程原型 · <em>翻动一位，电路同时检验 64 个输入。</em></span>
+        <span class="en">Exact engineering prototypes · <em>Flip one bit to test all 64 inputs at once.</em></span>
+      </div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.41</span>
+      <span class="pill">A193</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="posit-x-circuit-microkernel" aria-pressed="false">
+          <span class="code">Posit[X]</span><span class="cn zh">电路等价微内核</span><span class="cn en">Circuit microkernel</span>
+        </button>
+        <button class="preset" type="button" data-preset="bitboard-logicnet-64-safety-audit" aria-pressed="false">
+          <span class="code">TENSOR_2C2C</span><span class="cn zh">位板逻辑网</span><span class="cn en">Bitboard LogicNet</span>
+        </button>
+        <button class="preset" type="button" data-preset="mqr-prime-mask-lockfree-waves" aria-pressed="false">
+          <span class="code">M_QR</span><span class="cn zh">素数掩码波次</span><span class="cn en">Prime-mask waves</span>
+        </button>
+        <button class="preset" type="button" data-preset="jet3-cayley-curvature-octree-broadphase" aria-pressed="false">
+          <span class="code">Jet3Q</span><span class="cn zh">凯莱曲率与八叉树</span><span class="cn en">Cayley jets and octree</span>
+        </button>
+        <button class="preset" type="button" data-preset="primezeck64-si-dimension-hybrid-dispatch" aria-pressed="false">
+          <span class="code">PrimeZeck64</span><span class="cn zh">光滑数与 SI 量纲</span><span class="cn en">Smooth numbers and SI units</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
+      <div class="chips lens-toggle" id="lensChips" role="group" aria-label="读数透镜" data-aria-en="Readout lens">
+        <button class="chip" type="button" data-lens="num" aria-pressed="true">NUM</button>
+        <button class="chip" type="button" data-lens="model" aria-pressed="false">MODEL</button>
+      </div>
+      <div id="samplePicker">
+        <label class="inspect"><span class="zh">输入样本</span><span class="en">Input sample</span> w <select id="sample"></select></label>
+      </div>
+      <p class="note"><span class="zh">拨动输入位，切换逻辑门，或拖动八叉树。</span><span class="en">Toggle inputs, change a gate or drag the octree.</span></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1">
+      <canvas class="fill" id="cv" role="img" aria-label="工程原型" data-aria-en="Engineering prototype"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="stageTitle"></span><span class="sub" id="stageSub"></span><output id="probe" aria-live="off"></output></div>
+      <div class="hud-tr">
+        <select class="chip thumb-hide" id="gate" aria-label="第一道隐藏门" data-aria-en="First hidden gate" hidden></select>
+        <select class="chip thumb-hide" id="experiment" aria-label="实验视图" data-aria-en="Experiment view"></select>
+      </div>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="stripTitle"></h2><span id="stripCount"></span></div>
+        <canvas id="trace" aria-labelledby="stripTitle stripCount"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside" id="readoutKind">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <div id="architecture" hidden>
+        <h2><span class="zh">混合双轨</span><span class="en">Hybrid dispatch</span><span class="aside">MODEL</span></h2>
+        <ol id="domainList"></ol>
+        <p class="note" id="conventional"></p>
+        <div class="lean open"><span class="ok">OPEN</span><span class="zh">芯片延迟、能耗和吞吐量，逻辑网扩展，以及编译器自动降级与 ABI 集成。</span><span class="en">Silicon latency, energy and throughput, LogicNet scaling, and automatic compiler lowering with ABI integration.</span></div>
+      </div>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">原型用整数、位运算和有理数给出精确结果。Jet3Q 另列 IEEE-754 浮点对照，射流模式比较 t = 1 处的二阶差分，旋转模式显示每一步的范数平方误差。</span><span class="en">The prototypes use integer, bitwise and rational arithmetic for exact results. Jet3Q lists IEEE-754 comparisons separately. The jet view compares the second difference at t = 1 with the exact derivative. The rotation view shows the squared norm error at each step.</span></span></div>
+      <div class="lean argued"><span class="ok"><span class="zh">文献</span><span class="en">Literature</span></span><span><span class="zh">正文列出扩展归结、逻辑门网络、自动微分、八叉树与编码的来源。</span><span class="en">The chapter cites extended resolution, logic-gate networks, automatic differentiation, octrees and the coding schemes.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">二维图展示电路、位板、素数槽、射流系数、编码和拟议的双轨分工。三维图展示八叉树中的路径和球面上的旋转。</span><span class="en">The 2D diagrams show circuits, bitboards, prime slots, jet coefficients, encoding and proposed workload dispatch. The 3D views show paths through the octree and rotations on the sphere.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">真实芯片测试、可扩展逻辑网和生产编译器仍待完成。</span><span class="en">Silicon benchmarks, scalable logic networks and production compiler integration remain open.</span></span></div>
+      <p class="note"><span class="zh">下列声明仅支持正文中的相应定理。</span><span class="en">These declarations support the corresponding theorems in the chapter.</span></p>
+      <div class="basis">
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a></div>
+        <div class="lean" data-axiom-free><span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span><a data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct" href="#" target="_blank" rel="noopener"><code>divMachine_positive_correct</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" href="#" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" href="#" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" href="#" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure" href="#" target="_blank" rel="noopener"><code>lookup_copy_zero_loss_and_nonanticipating_failure</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
+        <div class="lean"><span class="ok">LEAN ✓</span><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
+      </div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="将演示归零" data-aria-en="Rewind demo">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示步骤" data-aria-en="Demo step">
+    </div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放／暂停</span><span class="en">play/pause</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">步进</span><span class="en">step</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§38.41 · 依据与开放问题</span><span class="en">§38.41 · Evidence and open questions</span></h2>
+      <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
+    </div>
+    <p><span class="zh">这个实验室不是证明。冻结声明各自支持正文中列出的结论。无公理标记来自所钉提交的声明级官方公理测量。</span><span class="en">This lab is not a proof. Each frozen declaration supports its stated conclusion in the chapter. Axiom-free labels use the official per-declaration axiom measurement at the pinned revision.</span></p>
+    <p class="source-links">
+      <a class="zh" href="../../zh/ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.html">§38.41 正文</a>
+      <a class="en" href="../../en/ch38-s41-oqrc-oqr64-engineering-applications-and-three-prototypes.html">Read §38.41</a>
+      <a class="zh" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A193 · 原命题</a>
+      <a class="en" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A193 · Original proposition</a>
+    </p>
+    <div id="drawerNotes"></div>
+    <div id="drawerEvidence"></div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

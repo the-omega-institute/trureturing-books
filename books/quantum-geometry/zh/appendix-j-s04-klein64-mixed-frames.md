@@ -183,8 +183,66 @@ $$
 
 上面结论的浮点检验（`NUM`）：四个槽，两类 $\{0,1\},\{2,3\}$、类间保留率 $\tfrac12$ 时，随机的混合的帧 $300$ 个（秩为一、二到四、十六的各 $100$ 个）全部收敛到某个 $\rho\otimes\rho$，$\rho$ 支在一类里；秩为一的帧给出纯态，满秩的帧给出的 $\rho$ 的纯度在 $0.500$ 到 $0.594$ 之间。类为 $\{0,1,2\},\{3\}$、类间 $0.7$ 时同样全部收敛；这个样本里满秩的 $100$ 个都落进三个槽的那一类，$\rho$ 的纯度在 $0.336$ 到 $0.411$ 之间，秩为二到四的帧里有 $9$ 个落进单独一个槽的那一类，$\rho$ 自然是纯态。三、四个槽上随机取的去相干矩阵（有的带零元，有的带大小为二的类）共 $300$ 例，各配一个随机的混合的帧：$294$ 例在六万拍内收敛到支在一类里的 $\rho\otimes\rho$；其余 $6$ 例收敛得慢，六万拍时与 $\rho\otimes\rho$ 的偏差在 $10^{-11}$ 到 $2\times10^{-6}$ 之间，比四千拍时小，没有反例。
 
+## 保留率可以取负时：隔一拍比较 {#sec-appendix-j-two-beat-comparison}
+
+滤波也可以给一对标签乘上负的因子。[J.3 一般的去相干一节](appendix-j-s03-klein64-closed-frames.md#sec-klein64-closed-frames)的例子说明，这时轨道可以在两个态之间来回，不收敛。还会不会有更长的周期，或者永不落定的轨道？不会：不比较相邻两拍，改为比较相隔两拍的态，就仍有一个只升不降的有理量。
+
+**设定。** 本节的 $C$ 是 $m\times m$ 实对称半正定矩阵，对角元为一，各元可正可负；半正定给出 $\lvert C_{ij}\rvert\le1$。态 $\rho$ 实对称半正定、迹为一，$\sigma=C\circ\rho$，一拍是 $T\rho=\sigma^2/\operatorname{Tr}\sigma^2$。$\operatorname{Tr}\sigma=1$，舒尔乘积定理保证 $\sigma$ 半正定，所以下面的分母都不为零，每一拍都有定义。纯的表取 $m=8$；混合的帧从第一拍之后起取 $m=64$，$C$ 换成 $C\otimes C$。记
+
+$$
+\ell(\rho)=\frac{\operatorname{Tr}\bigl((C\circ\sigma^2)^3\bigr)}{(\operatorname{Tr}\sigma^3)^2}.
+$$
+
+**结论（手工推导，第 2 条用到 J.3 收敛一节引用的 Łojasiewicz 梯度不等式）。**
+
+1. $\ell(\rho)\le\ell(T\rho)\le1$。第一个等号成立当且仅当 $C\circ T^2\rho=C\circ\rho$，这时 $T^3\rho=T\rho$。
+2. 偶数拍的态与奇数拍的态各自收敛，一拍把两个极限互换。所以每条轨道收敛到一个闭合帧，或收敛到两个态逐拍交替的循环；周期只能是一或二。
+3. $C$ 各元非负时，$\Lambda(\rho)\le\ell(\rho)\le\Lambda(T\rho)$，$\Lambda$ 是 J.3 的单调量，两个极限相同。只要有一个元 $C_{ij}=-a<0$，$\Lambda$ 就不再管用：取 $\rho=\tfrac12(e_i+e_j)(e_i+e_j)^{\!\top}$，$a<1$ 时 $\Lambda$ 在这一拍严格下降，$a=1$ 时分母 $\operatorname{Tr}\rho\sigma$ 为零。
+
+周期只能是一或二这一点，也是 S. Poljak 与 D. Turzík，*On systems, periods and semipositive mappings*（1984），定理 1.1（第 600 页）的特例，[dml.cz/dmlcz/106328](http://dml.cz/dmlcz/106328)；那里不讨论收敛。
+
+证明。记 $\lVert A\rVert$ 为各元平方和的平方根，$\lVert A\rVert_3=(\operatorname{Tr}A^3)^{1/3}$（$A$ 半正定）。
+
+先准备一个不等式。设 $X,Y$ 半正定，$\lVert X\rVert_3=\lVert Y\rVert_3=1$。J.3 单调量一节的恒等式给出 $3\bigl(1-\operatorname{Tr}X^2Y\bigr)=\operatorname{Tr}\bigl[(Y-X)(Y+2X)(Y-X)\bigr]$。又 $Y^2-X^2$ 是 $(Y-X)(X+Y)$ 的对称部分，$X+Y$ 的本征值不超过 $2$，$X+Y\preceq Y+2X$，所以
+
+$$
+1-\operatorname{Tr}X^2Y\ \ge\ \tfrac16\lVert Y^2-X^2\rVert^2 .
+$$
+
+第 1 条。记第 $n$ 拍的态为 $\rho_n$，$\sigma_n=C\circ\rho_n$，$X_n=\sigma_n/\lVert\sigma_n\rVert_3$，$G_n=X_n^2$，$\mu_n=\lVert C\circ G_n\rVert_3$。则 $C\circ G_n=\mu_nX_{n+1}$，$\rho_{n+1}=G_n/\operatorname{Tr}G_n$，$\ell(\rho_n)=\mu_n^3$。按元乘以实对称的 $C$ 是自伴的，所以
+
+$$
+\mu_{n-1}=\operatorname{Tr}\bigl((C\circ G_{n-1})\,G_n\bigr)=\operatorname{Tr}\bigl(G_{n-1}\,(C\circ G_n)\bigr)=\mu_n\operatorname{Tr}\bigl(X_{n-1}^2X_{n+1}\bigr),
+$$
+
+$$
+\mu_n-\mu_{n-1}=\mu_n\bigl(1-\operatorname{Tr}X_{n-1}^2X_{n+1}\bigr)\ \ge\ \tfrac{\mu_n}6\,d_n^2,\qquad d_n=\lVert G_{n+1}-G_{n-1}\rVert .
+$$
+
+不升当且仅当 $X_{n+1}=X_{n-1}$；$\sigma_{n+1}$ 与 $\sigma_{n-1}$ 的迹都是一，所以这就是 $\sigma_{n+1}=\sigma_{n-1}$，于是 $\rho_{n+2}=\rho_n$。上界：$\lvert C_{ij}\rvert\le1$ 给出 $\mu_n\le\lVert C\circ G_n\rVert\le\lVert G_n\rVert=(\operatorname{Tr}X_n^4)^{1/2}\le1$。
+
+第 2 条。若某个 $d_n=0$，轨道从此以二为周期。否则 $\mu_n$ 严格升到某个 $\mu^*$，$d_n\to0$。在 $\operatorname{Tr}X^3,\operatorname{Tr}Y^3>0$ 的对称矩阵对上取实解析函数
+
+$$
+F(X,Y)=\frac{\operatorname{Tr}\bigl(X^2\,(C\circ Y^2)\bigr)}{(\operatorname{Tr}X^3)^{2/3}(\operatorname{Tr}Y^3)^{2/3}},\qquad F(X,Y)=F(Y,X),\qquad F(X_{n+1},X_n)=\mu_n .
+$$
+
+在 $(X_{n+1},X_n)$ 处，对 $X$ 的梯度是 $2\mu_nX_{n+1}^2-2\mu_nX_{n+1}^2=0$；对 $Y$ 的梯度是 $X_nE+EX_n$，其中 $E=C\circ G_{n+1}-\mu_nX_n=C\circ(G_{n+1}-G_{n-1})-(\mu_n-\mu_{n-1})X_n$。由 $\mu_n-\mu_{n-1}=\operatorname{Tr}\bigl((G_{n+1}-G_{n-1})(C\circ G_n)\bigr)\le d_n$，梯度的范数不超过 $Kd_n$，$K=2(1+\sqrt m)$。
+
+记 $z_n$ 为 $X_{n+1},X_n$ 组成的对，偶数标号的在前；$y_n$ 为相应的 $G$ 的对。从 $y_{n-1}$ 到 $y_n$ 只换掉一个分量，所以 $\lVert y_n-y_{n-1}\rVert=d_n$。$z_n$ 在紧集里，取聚点 $z^*$ 和相应的 $y^*$，$F(z^*)=\mu^*$。Łojasiewicz 梯度不等式给出 $z^*$ 的一个邻域与常数 $L>0$、$\vartheta\in(0,1)$，使 $\lvert F-\mu^*\rvert^{1-\vartheta}\le L\lVert\nabla F\rVert$。记 $r_n=\mu^*-\mu_n>0$，$\kappa=\mu_0/6$，$b=LK/(\vartheta\kappa)$。$z_n$ 在邻域里时，由 $t\mapsto t^\vartheta$ 的凹性，
+
+$$
+r_n^\vartheta-r_{n+1}^\vartheta\ \ge\ \vartheta r_n^{\vartheta-1}\,\kappa d_{n+1}^2\ \ge\ \frac{d_{n+1}^2}{b\,d_n},\qquad\text{所以}\qquad d_{n+1}\le\tfrac12d_n+\tfrac b2\bigl(r_n^\vartheta-r_{n+1}^\vartheta\bigr).
+$$
+
+从 $n=N$ 起求和，$\sum_{n>N}d_n\le d_N+b\,r_N^\vartheta$。半正定平方根连续，所以 $y_n$ 离 $y^*$ 足够近时 $z_n$ 就在邻域里；取 $N$ 使 $\lVert y_N-y^*\rVert+d_N+b\,r_N^\vartheta$ 足够小，归纳可知此后不出邻域，上面的求和对所有后面的拍成立。于是 $\sum d_n<\infty$，$G_{2k}$ 与 $G_{2k+1}$ 各自收敛，$\operatorname{Tr}G_n\ge\operatorname{Tr}X_n^3=1$ 保证极限不为零，$\rho_{n+1}=G_n/\operatorname{Tr}G_n$ 随之按奇偶各自收敛。一拍连续，所以把两个极限互换。
+
+第 3 条。$C$ 各元非负时，$\langle A,B\rangle=\operatorname{Tr}\bigl(A\,(C\circ B)\bigr)$ 是半正定的双线性形式。记 $q=\operatorname{Tr}\rho\sigma$，$q'=\operatorname{Tr}\bigl(\sigma^2(C\circ\sigma^2)\bigr)$，$t=\operatorname{Tr}\sigma^3$，$t'=\operatorname{Tr}\bigl((C\circ\sigma^2)^3\bigr)$。柯西–施瓦茨不等式给出 $t^2\le q\,q'$，准备好的不等式给出 $q'^3\le t^2t'$。于是 $\Lambda(\rho)=t^2/q^3\le q'^3/t^4\le t'/t^2=\ell(\rho)$，$\Lambda(T\rho)=t'^2/q'^3\ge t'/t^2$。两个极限以二为周期，$\Lambda$ 在其上不变，由 J.3 它们是同一个闭合帧。$C_{ij}=-a$ 时，$i$、$j$ 两槽上对角元为 $\tfrac12$、非对角元为 $\tfrac x2$ 的态给出 $\Lambda=\tfrac12(1+3a^2x^2)^2/(1-ax^2)^3$，一拍把 $x$ 换成 $-2ax/(1+a^2x^2)$；从 $x=1$ 出发，$a<1$ 时 $\lvert x\rvert$ 变小，$\Lambda$ 随 $x^2$ 递增，所以下降。
+
+**两拍循环何时出现（手工推导）。** 只要某个 $C_{ij}=-a<-\tfrac12$，上式中 $x^2=(2a-1)/a^2$ 的态就与 $-x$ 的态逐拍交替。只有两个槽时，这个条件也是必要的。槽更多时不必要：八个槽，$s=(-1,1,\dots,1)$，$C_{ij}=\tfrac25s_is_j$（$i\ne j$），对角元为 $\tfrac18$、非对角元为 $\tfrac1{16}$ 的态与它按 $s$ 变号的态逐拍交替。实矩阵这个条件也不能放宽：$C$ 取复的埃尔米特矩阵 $uu^*$、$\lvert u_i\rvert=1$ 时，纯态的相位每拍转动，任何周期都会出现，$u_2/u_1=\tfrac{3+4i}5$ 时不收敛。
+
 ## 尚未证明的部分
 
-- 乘积的帧 $\rho\otimes\rho$ 在均匀去相干下是否几乎都落进对角槽的帧，只有上一节的浮点检验。
+- 乘积的帧 $\rho\otimes\rho$ 在均匀去相干下是否几乎都落进对角槽的帧，只有一般的去相干矩阵一节的浮点检验。
 - 落进哪一个槽（或哪一个 $\rho$），只有第三节的过半必胜与 $\eta=1$ 的完整规则，没有一般的规则。
 - 第四节的三参数族之外，对称的混合的帧（例如在行与镜像上各自平移不变的帧）的归宿没有分类。

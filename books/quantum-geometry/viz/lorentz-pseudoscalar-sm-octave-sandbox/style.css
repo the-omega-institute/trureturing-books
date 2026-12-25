@@ -1,7 +1,7 @@
 /* LORENTZ//OCTAVE: the shared lab layout (../assets/theme.css) carries the page. Only what belongs to this page lives
    here: the pointer on the stage, the amber drift handle, the tour bar's two transport buttons, the colour roles of the
    readouts and labels. Colours come from the tokens (var(--cyan) …), never from literal colour values. */
-#stage { container-type: inline-size; }
+#stage { container-type: size; }
 /* the orbit and the handle take the pointer only on a live stage; a still (cover, cited shot) lets touch scroll through */
 .stage:not(.still) #cv { cursor: grab; touch-action: none; }
 .stage:not(.still) #cv:active { cursor: grabbing; }

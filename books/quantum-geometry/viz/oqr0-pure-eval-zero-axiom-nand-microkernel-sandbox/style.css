@@ -1,0 +1,41 @@
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .chip { text-transform: none; }
+.preset, dl.ro dt, .sheet, .lean, .strip .head { overflow-wrap: anywhere; }
+.col > .panel { flex: none; }
+#stage { container-type: size; isolation: isolate; }
+.hud-tl, .hud-tr, .hud-bl { z-index: 3; }
+.hud-tl .big { color: var(--sigma); }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+dl.ro dd { white-space: pre-line; }
+dl.ro .key dd { color: var(--cyan); font-size: 16px; }
+.basis { display: grid; gap: 6px; }
+.lean[data-featured] { display: grid; gap: 3px; }
+.lean a { min-width: 0; }
+.lean .ok { flex: none; }
+.lean[data-axiom-free] .ok, .lean[data-featured] .ok { white-space: normal; }
+.sheet .row button { flex: none; }
+@container (max-width: 520px) {
+  .hud-tl .big { letter-spacing: 0.04em; }
+  .hud-bl { gap: 2px 8px; }
+}
+
+.colors { display: grid; font-size: 12px; color: var(--dim); gap: 5px; }
+.colors .sw { margin-right: 6px; vertical-align: middle; }
+#laneValue { font: 600 12px/1.4 var(--font-data); color: var(--amber); }
+.choices { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 5px 6px; color: var(--ink); background: var(--panel); border: 1px solid var(--panel-edge); font-size: 11px; }
+.choices select { min-height: 34px; text-transform: none; color: var(--ink); }
+.choices .chip[aria-pressed="true"] { background: var(--amber); color: var(--on-accent); border-color: var(--amber); }
+#expression, #readouts dd { font-family: var(--font-data); overflow-wrap: anywhere; }
+#expression { color: var(--ink); font-size: 12px; }
+#progressMap { display: block; width: 100%; height: 20px; flex: none; margin-top: 3px; }
+#detail { color: var(--dim); margin-top: 12px; font-size: 12px; }
+#detail summary { color: var(--cyan); cursor: pointer; }
+#ledger { font: 12px/1.5 var(--font-data); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+#ledger div { margin-top: 8px; }
+.lean[data-axiom-free] { border-color: color-mix(in srgb, var(--tr-axiom-free) 44%, transparent); }
+.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
+#stageAudit { font-family: var(--font-data); }
+.hud-tr:has(#stageControls) { max-width: calc(100% - 36px); }
+.lab .strip, [data-embed] .lab .strip { height: auto; }
+.strip .head { padding-bottom: 7px; }
+.strip .head #equation { letter-spacing: 0; font: 600 13px/1.4 var(--font-data); }

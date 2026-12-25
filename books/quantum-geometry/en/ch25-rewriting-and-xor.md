@@ -43,7 +43,7 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Quantum/FiniteDimensional.lean:24`, the proof splits the five conjuncts via four `constructor` steps, applies matrix extensionality `ext i j` and finite case enumeration `fin_cases i <;> fin_cases j` over `Fin 2`, and discharges each entry by `simp [qubitX, qubitZ, pow_two, Matrix.mul_apply, Fin.sum_univ_two]`. Explicitly,
+In `D5/S3/Quantum/FiniteDimensional.lean:24`, the proof splits the five conjuncts, applies entrywise matrix extensionality across finite indices `i, j : Fin 2`, and expands the $2\times 2$ matrix products and conjugate transposes of `qubitX` and `qubitZ` directly. Explicitly,
 
 $$
 \operatorname{qubitZ}\cdot\operatorname{qubitX} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = -\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = -(\operatorname{qubitX}\cdot\operatorname{qubitZ}),
@@ -75,7 +75,7 @@ $$
 \chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}) = \chi(\operatorname{qubitZ})\chi(\operatorname{qubitX}) = -\chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}),
 $$
 
-so multiplying by $\frac{1}{2}$ (`linear_combination (1 / 2 : ℂ) * hSelfNegating`) forces $\chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}) = 0$. Since $\mathbb{C}$ has no zero divisors (`mul_eq_zero.mp`), either $\chi(\operatorname{qubitX}) = 0$ or $\chi(\operatorname{qubitZ}) = 0$. Yet applying $\chi$ to $\operatorname{qubitX}^2 = 1$ and $\operatorname{qubitZ}^2 = 1$ gives $\chi(\operatorname{qubitX})^2 = 1$ and $\chi(\operatorname{qubitZ})^2 = 1$; either zero case reduces to $0 = 1$, a contradiction. The full proof is checked by the Lean kernel.
+so multiplying by $\frac{1}{2}$ forces $\chi(\operatorname{qubitX})\chi(\operatorname{qubitZ}) = 0$. Since $\mathbb{C}$ has no zero divisors (`mul_eq_zero.mp`), either $\chi(\operatorname{qubitX}) = 0$ or $\chi(\operatorname{qubitZ}) = 0$. Yet applying $\chi$ to $\operatorname{qubitX}^2 = 1$ and $\operatorname{qubitZ}^2 = 1$ gives $\chi(\operatorname{qubitX})^2 = 1$ and $\chi(\operatorname{qubitZ})^2 = 1$; either zero case reduces to $0 = 1$, a contradiction. The full proof is checked by the Lean kernel.
 :::
 
 ## No Common Eigenvector and the Traceless Bloch Operator Core {#sec-no-common-eigenvector-bloch-core}
@@ -99,13 +99,13 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Quantum/QubitWitnesses.lean:18`, evaluating `hX` and `hZ` at indices $0$ and $1$ (`congrFun hX 0`, `congrFun hX 1`, `congrFun hZ 0`, `congrFun hZ 1`) yields four scalar equations:
+In `D5/S3/Quantum/QubitWitnesses.lean:18`, evaluating the two vector eigenvalue equations pointwise at indices $0$ and $1$ yields four scalar equations:
 
 $$
 \psi_1 = x\psi_0, \qquad \psi_0 = x\psi_1, \qquad \psi_0 = z\psi_0, \qquad -\psi_1 = z\psi_1.
 $$
 
-First we prove $\psi_0 = 0$ by contradiction (`by_contra hPsi0`): if $\psi_0 \neq 0$, then $\psi_0 = x\psi_1$ forces $\psi_1 \neq 0$; meanwhile $(z - 1)\psi_0 = z\psi_0 - \psi_0 = 0$ with $\psi_0 \neq 0$ implies $z = 1$. Substituting $z = 1$ into $-\psi_1 = z\psi_1$ gives $-\psi_1 = \psi_1$, so multiplying by $-\frac{1}{2}$ (`linear_combination (-1 / 2 : ℂ) * hNeg`) yields $\psi_1 = 0$, contradicting $\psi_1 \neq 0$. Thus $\psi_0 = 0$. Substituting $\psi_0 = 0$ into $\psi_1 = x\psi_0$ gives $\psi_1 = 0$, and function extensionality `funext i` with `fin_cases i` concludes $\psi = 0$. The full proof is checked by the Lean kernel.
+First we prove $\psi_0 = 0$ by contradiction: if $\psi_0 \neq 0$, then $\psi_0 = x\psi_1$ forces $\psi_1 \neq 0$; meanwhile $(z - 1)\psi_0 = z\psi_0 - \psi_0 = 0$ with $\psi_0 \neq 0$ implies $z = 1$. Substituting $z = 1$ into $-\psi_1 = z\psi_1$ gives $-\psi_1 = \psi_1$, so multiplying by $-\frac{1}{2}$ yields $\psi_1 = 0$, contradicting $\psi_1 \neq 0$. Thus $\psi_0 = 0$. Substituting $\psi_0 = 0$ into $\psi_1 = x\psi_0$ gives $\psi_1 = 0$, and componentwise extensionality across $i \in \operatorname{Fin} 2$ concludes $\psi = 0$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch25-no-common-line"}
@@ -129,7 +129,7 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Quantum/Measurement/Bloch/QubitBloch.lean:31`, the proof applies `ext i j` and `fin_cases i <;> fin_cases j`, unfolds `B`, `pauliMatrix` (where $\sigma_X = \operatorname{qubitX}$, $\sigma_Z = \operatorname{qubitZ}$, and $\sigma_Y = i\operatorname{qubitX}\operatorname{qubitZ}$), `qubitX`, and `qubitZ`, and closes all four matrix entries by `simp` and `ring`. The full proof is checked by the Lean kernel.
+In `D5/S3/Quantum/Measurement/Bloch/QubitBloch.lean:31`, the proof checks entrywise equality across $(i, j) \in \operatorname{Fin} 2 \times \operatorname{Fin} 2$, unfolds `B`, `pauliMatrix` (where $\sigma_X = \operatorname{qubitX}$, $\sigma_Z = \operatorname{qubitZ}$, and $\sigma_Y = i\operatorname{qubitX}\operatorname{qubitZ}$), `qubitX`, and `qubitZ`, and closes all four matrix entries by direct complex ring simplification. The full proof is checked by the Lean kernel.
 :::
 
 ## Three-Bit Blade Masks, Inversion Parity, and Two-Bit Symplectic Pauli Words {#sec-three-bit-blade-masks-and-symplectic-pauli}

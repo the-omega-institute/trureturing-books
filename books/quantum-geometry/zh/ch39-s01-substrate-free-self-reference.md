@@ -20,7 +20,7 @@ $$
    D_\infty \;\cong\; [D_\infty \to D_\infty].
    $$
 
-   在该同构域底层，不存在任何脱离映射结构而孤立堆放的“死原子常数”：每一个元素 $x \in D_\infty$ 既是可被读取的域状态点，又同时是作用于整座域上的连续变换算子，使无底物的全域自应用在拓扑序意义下严格良定义。
+   在该同构域底层，不存在任何脱离映射结构而孤立堆放的“死原子常数”：每一个元素 $x \in D_\infty$ 既是可被读取的域状态点，又同时是作用于整座域上的连续变换算子，使无底物的全域自应用在拓扑序意义下严格良定义。良定义保证每个 $x(x)$ 都有值，等式 $x(x)=x$ 则是更强的要求：$D_\infty$ 中有元素 $K$ 使 $K(x)(y)=x$ 恒成立，若 $K(K)=K$，则对一切 $y$ 有 $K(y)=K(K)(y)=K$，从而每个 $x=K(x)(y)=K(y)=K$，整座域只剩一点，所以在非平凡的 $D_\infty$ 里它不会对一切元素都成立（`手工推导`）。作为 $D_\infty$ 中的方程，$\psi=\psi(\psi)$ 由特定的元素求解：恒等映射是一个解；当每个 $d\in D_0$ 以取值恒为 $d$ 的常值映射嵌入 $D_1$ 时，对一切 $y$ 满足 $a(y)=a$ 的元素 $a$ 恰好是 $D_0$ 的那些点，它们也都是解（`手工推导`）。
 :::
 
 回到本书的有限组合与算术底层（对照 [@rem-ch39-von-neumann-scott-reflexive-domain-literature] 的连续域背景），当自应用脱离外部底座直接在最简二元字母表 $\{0, 1\}$（即 `Fin 2`）上闭合时，究竟什么样的自指律才不会坍缩成死局？让我们在进入形式化定理前先亲手算清这张 $2\times 2$ 账本！
@@ -59,7 +59,7 @@ $$
 :::
 
 ::: proof
-第 1 款对函数等式 $h : g(a_0) = \operatorname{diagonal}(f, g)$ 在自变量 $a_0$ 处调用逐点求值 `congrFun h a₀`，展开 $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$ 并取对称性即得 $f(g(a_0, a_0)) = g(a_0, a_0)$。第 2 款将 $m = \langle a, b, c, d\rangle$ 沿四个分量 $a, b, c, d \in \operatorname{Fin} 2$ 执行穷举展开 `fin_cases`，先由 `norm_num [Nondegenerate, determinant]` 自动消去全部 $10$ 个行列式为零的退化分支；对余下的 $6$ 个非退化分支逐一由可判定算术验证其精确命中 `.empty`、`.dead`、`.collapse`、`.live` 四者中唯一一项，并核实满足 $\operatorname{discriminant}(m) = 5$ 的 `.live` 分支当且仅当 $(a,b,c,d) \in \{(1,1,1,0), (0,1,1,1)\}$（即 `IsPhiFamily m`），此时不动点多项式系数恰为 $(1, -1, -1)$ 或 $(1, 1, -1)$，判别式恒为 $1^2 + 4 = 5$。完整证明由 Lean 内核检查。
+第 1 款对函数等式 $h : g(a_0) = \operatorname{diagonal}(f, g)$ 在自变量 $a_0$ 处逐点求值，展开 $\operatorname{diagonal}(f, g)(a_0) = f(g(a_0, a_0))$ 并取对称性即得 $f(g(a_0, a_0)) = g(a_0, a_0)$。第 2 款将 $m = \langle a, b, c, d\rangle$ 沿四个分量 $a, b, c, d \in \operatorname{Fin} 2$ 逐项穷举，先由行列式计算直接消去全部 $10$ 个行列式为零的退化分支；对余下的 $6$ 个非退化分支逐一由可判定算术验证其精确命中 `.empty`、`.dead`、`.collapse`、`.live` 四者中唯一一项，并核实满足 $\operatorname{discriminant}(m) = 5$ 的 `.live` 分支当且仅当 $(a,b,c,d) \in \{(1,1,1,0), (0,1,1,1)\}$（即 `IsPhiFamily m`），此时不动点多项式系数恰为 $(1, -1, -1)$ 或 $(1, 1, -1)$，判别式恒为 $1^2 + 4 = 5$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.figure src="ch39-four-fates"}

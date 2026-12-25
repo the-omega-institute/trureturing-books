@@ -76,6 +76,35 @@
   } });
   for (const [id, fn] of [['rew', () => { clock.pause(); clock.set(0); }], ['prevStep', () => clock.stepBy(-1)], ['nextStep', () => clock.stepBy(1)]]) $(id).addEventListener('click', fn);
   TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('drawerClose') });
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    if (!drawerEl.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    // The shared drawer tries to focus the opener while the lab is still inert.
+    appEl.inert = false;
+    appEl.removeAttribute('aria-hidden');
+    const active = document.activeElement;
+    if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    const first = targets[0] || $('drawerClose'), last = targets.at(-1) || $('drawerClose');
+    const active = document.activeElement;
+    if (!drawerEl.contains(active) || active === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first).focus();
+    }
+  }, true);
   function label(x, y, text, color = 'slate') { if (!TRV.thumbMode) labels.push({ x, y, text, color }); }
   // 角度手柄只建一次，挂在舞台上而不在每帧重写的标签层里：拖动途中它不会被替换，指针捕获也不会丢。
   const handle = document.createElement('button');

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//DUALISM-4096 · Dualism as a projection (§38.37)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//DUALISM-4096 · 二元论作为投影（§38.37）</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="dualism-projection-4096-omniverse-logic-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//DUALISM-4096">OMEGA<b>//</b>DUALISM-4096</h1>
+      <div class="tagline"><span class="zh">二元投影 · <em>两种读数各对应 2048 个态。</em></span><span class="en">Binary projection · <em>Each of the two readings collects 2,048 states.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot" id="lensPill">NUM</span>
+      <span class="pill">§38.37 · A189</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="rank-one-projection" aria-pressed="false">
+          <span class="code">4096 → 2048 + 2048</span>
+          <span class="cn zh">秩一投影</span><span class="cn en">Rank-one projection</span>
+        </button>
+        <button class="preset" type="button" data-preset="spacetime-bijection" aria-pressed="false">
+          <span class="code">4096 = 64 + 4032</span>
+          <span class="cn zh">时空双射</span><span class="cn en">Spacetime bijection</span>
+        </button>
+        <button class="preset" type="button" data-preset="visible-dark-tripartition" aria-pressed="false">
+          <span class="code">64 + 896 + 3136</span>
+          <span class="cn zh">可见与暗域</span><span class="cn en">Visible and dark sectors</span>
+        </button>
+        <button class="preset" type="button" data-preset="four-tier-logic" aria-pressed="false">
+          <span class="code">16 · 1 ≠ 0 · ¬42 = 42 · (AA)B ≠ A(AB)</span>
+          <span class="cn zh">四级逻辑</span><span class="cn en">Four-tier logic</span>
+        </button>
+        <button class="preset" type="button" data-preset="formal-audit" aria-pressed="false">
+          <span class="code">h<sub>axis</sub> ↔ h<sub>pair</sub></span>
+          <span class="cn zh">形式核算</span><span class="cn en">Formal audit</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">透镜</span><span class="en">Lens</span></h2>
+      <div class="chips lens-toggle" id="lensToggle" role="group" aria-label="解释透镜" data-aria-en="Interpretive lens">
+        <button class="chip" type="button" data-lens="num" aria-pressed="true">NUM</button>
+        <button class="chip" type="button" data-lens="model" aria-pressed="false">MODEL</button>
+      </div>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="-1" aria-label="4096 态交互三维舞台" data-aria-en="Interactive 3D stage for 4,096 states">
+      <canvas class="fill" id="cv" aria-describedby="hudTitle hudDetail"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl">
+        <span class="label" id="hudTitle"></span>
+        <strong class="big" id="hudValue"></strong>
+        <span class="sub" id="hudDetail"></span>
+      </div>
+      <div class="hud-tr" id="stageControls">
+        <div class="chips" id="logicToggle" role="group" aria-label="逻辑层级" data-aria-en="Logic tier" hidden>
+          <button class="chip" type="button" data-logic="boolean" aria-pressed="true"><span class="zh">布尔</span><span class="en">Boolean</span></button>
+          <button class="chip" type="button" data-logic="orthomodular" aria-pressed="false" aria-label="正交模格" data-aria-en="Orthomodular lattice">P<sub>X</sub></button>
+          <button class="chip" type="button" data-logic="klein" aria-pressed="false"><span class="zh">克莱因</span><span class="en">Klein</span></button>
+          <button class="chip" type="button" data-logic="sedenion" aria-pressed="false"><span class="zh">十六元数</span><span class="en">Sedenion</span></button>
+        </div>
+        <div class="chips" id="brackets" role="group" aria-label="乘积括号" data-aria-en="Product bracketing" hidden>
+          <button class="chip" type="button" data-bracket="left" aria-pressed="true">(AA)B</button>
+          <button class="chip" type="button" data-bracket="right" aria-pressed="false">A(AB)</button>
+        </div>
+        <div class="chips" id="spacetimeControls" role="group" aria-label="时空示例" data-aria-en="Spacetime examples" hidden>
+          <button class="chip" id="spineBtn" type="button" aria-label="查看固定点 42 → 42" data-aria-en="Inspect fixed point 42 → 42">42 → 42</button>
+          <button class="chip" id="chordBtn" type="button" aria-label="查看时间弦 7 → 42" data-aria-en="Inspect time chord 7 → 42">7 → 42</button>
+        </div>
+      </div>
+      <button id="stageHandle" class="handle" type="button" hidden></button>
+      <div class="hud-bl" id="legend"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts">
+        <div class="key"><dt id="readLabel"></dt><dd><b id="readValue"></b></dd></div>
+        <div class="wide c"><dt id="detailLabel"></dt><dd id="detailValue"></dd></div>
+      </dl>
+      <p class="note" id="stageHelp"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span class="zh">整数枚举与精确代数。</span><span class="en">Integer enumeration and exact algebra.</span></div>
+      <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean model"><span class="ok">MODEL</span><span class="zh">几何布局与章节的物理诠释。</span><span class="en">Geometric layout and the chapter’s physical interpretation.</span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span class="zh">从离散计数导出宇宙密度参数、把逻辑层级与皮层计算定量联系。</span><span class="en">Deriving cosmological density parameters from the discrete counts and connecting the logic tiers quantitatively to cortical computation.</span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><div class="anchor-list">
+        <strong class="zh">八个零公理锚点</strong><strong class="en">Eight axiom-free anchors</strong>
+        <ul>
+          <li><a class="leanref" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" href="#" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law" href="#" target="_blank" rel="noopener"><code>mirror_variance_law</code></a></li>
+        </ul>
+      </div></div>
+      <div class="lean"><span class="ok">LEAN ✓</span><div class="anchor-list">
+        <strong class="zh">十四个通用冻结锚点</strong><strong class="en">Fourteen general frozen anchors</strong>
+        <ul>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" href="#" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection" href="#" target="_blank" rel="noopener"><code>unread_state_orthogonal_projection</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" href="#" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" href="#" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/FiniteDimensional.qubit_weyl_star" href="#" target="_blank" rel="noopener"><code>qubit_weyl_star</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/FiniteDimensional.qubit_matrix_algebra_has_no_character" href="#" target="_blank" rel="noopener"><code>qubit_matrix_algebra_has_no_character</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector" href="#" target="_blank" rel="noopener"><code>pauli_observables_have_no_common_eigenvector</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count" href="#" target="_blank" rel="noopener"><code>fixed_cell_count</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" href="#" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" href="#" target="_blank" rel="noopener"><code>loop_iff</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" href="#" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result" href="#" target="_blank" rel="noopener"><code>result</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a></li>
+          <li><a class="leanref" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></li>
+        </ul>
+      </div></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" type="button" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="1" step="any" value="0">
+    </div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§38.37 · 理论与依据</span><span class="en">§38.37 · Theory and evidence</span></h2>
+      <button class="chip" id="drawerClose" type="button"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
+    </div>
+    <p class="lede zh">舞台按整数枚举 4096 态。折叠、弦形与高度是绘图选择。演示不是证明。<a href="../../zh/ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.html" target="_top">阅读 §38.37</a></p>
+    <p class="lede en">The stage enumerates 4,096 states with integer arithmetic. The folding, chord shapes and heights are drawing choices. The illustration is not a proof. <a href="../../en/ch38-s37-dualism-as-4096-projection-spacetime-visible-dark-and-fourfold-logic.html" target="_top">Read §38.37</a></p>
+    <div id="drawerEvidence"></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

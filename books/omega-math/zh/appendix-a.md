@@ -2,6 +2,8 @@
 
 本附录以所钉的 trureturing 提交 [{commit}](trureturing:) 为准，列出严格库的主要模块、D5 冻结定理、单向桥接与经典对照。文末分别给出严格库的空内核重放入口和 D5 的双后端核对入口。全书形式化验证统计见 [附录 B §B.4](appendix-b.md#sec-om-appb-live-stats)。
 
+D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立仓库 [omegamath](https://github.com/the-omega-institute/omegamath/tree/93d7f72bbe69bc9efd3998a77985b37d11b93285)，由 trureturing 的 `lake-manifest.json` 钉定，本附录对应其中的提交 `93d7f72bbe69bc9efd3998a77985b37d11b93285`。Lake 把它检出到 `.lake/packages/omegamath/`。A.1 与 A.2 的路径都相对于该 omegamath 提交的根目录。
+
 ## A.1 OmegaInit 严格基础库索引 {#sec-om-appa-omegainit}
 
 严格实现位于 `strict/OmegaInit.lean` 与 `strict/OmegaInit/`，常规构建使用 `src/OmegaInit*` 下的官方接口文件。下表按归纳基础与整数运算选列入口。空内核重放及移植声明的上游归属检查见 [§A.6](#sec-om-appa-audit-checklist)。
@@ -11,29 +13,29 @@
 | 1 | `OmegaInit/Prelude.lean` | `Init.Prelude` | `Omega.Eq`、`Omega.True`/`False`/`And`/`Or`/`Not`、`Omega.Bool`、`Omega.Nat`（`add`/`mul`/`sub`/`le`/`lt`） |
 | 2 | `OmegaInit/Core.lean` | `Init.Core` | `Omega.Nat.add_zero` 等基础递归归纳恒等式 |
 | 3 | `OmegaInit/Data/Nat/Basic.lean` | `Init.Data.Nat.Basic` | `Omega.Nat.add_comm`、`add_assoc`、`mul_comm`、`mul_add`、`mul_assoc` 等自然数半环律 |
-| 4 | `OmegaInit/Data/Nat/Lemmas.lean` | `Init.Data.Nat.Lemmas` | `Omega.Nat.mul_right_comm`、`Nat.square_mul` 等交换消去辅助引理 |
-| 5 | `OmegaInit/Data/Nat.lean` | `Init.Data.Nat` | 汇总导出 `OmegaInit.Data.Nat.{Basic, Lemmas}` |
+| 4 | `OmegaInit/Data/Nat/Lemmas.lean` | `Init.Data.Nat.Lemmas` | `Omega.Nat.mul_right_comm`、`mul_eq_zero` 等交换律与零乘积辅助引理 |
+| 5 | `OmegaInit/Data/Nat.lean` | `Init.Data.Nat` | 汇总导出 `OmegaInit.Data.Nat.{Bitwise, Coprime, Div, Dvd, Gcd, Lemmas, Log2, MinMax, Mod, Power2}` |
 | 6 | `OmegaInit/Data/Int/Basic.lean` | `Init.Data.Int.Basic` | `Omega.Int` 归纳定义、`ofNat`/`neg`/`add`/`sub`/`mul`/`natAbs` |
 | 7 | `OmegaInit/Data/Int/Lemmas.lean` | `Init.Data.Int.Lemmas` | `Omega.Int.add_assoc`、`mul_comm`、`mul_eq_zero`、`neg_mul_neg` 等整环代数律 |
 | 8 | `OmegaInit/Data/Int/Order.lean` | `Init.Data.Int.Order` | `Omega.Int.natAbs_mul`、`natAbs_eq_zero` 与符号顺序引理 |
-| 9 | `OmegaInit/Data/Int.lean` | `Init.Data.Int` | 汇总导出 `OmegaInit.Data.Int.{Basic, Lemmas, Order}` |
-| 10 | `OmegaInit.lean` | `Init` 根入口 | 严格基础库总入口，导出 `OmegaInit.Data.{Nat, Int}` |
+| 9 | `OmegaInit/Data/Int.lean` | `Init.Data.Int` | 汇总导出 `OmegaInit.Data.Int.{Bitwise, DivMod, Lemmas, OfNat, Order}` |
+| 10 | `OmegaInit.lean` | `Init` 根入口 | 严格基础库总入口，导出 `OmegaInit.Core`、`OmegaInit.Data.{Nat, Int}` 以及列表、数组、有限下标等模块 |
 
 ## A.2 OmegaMath 六卷核心模块索引 {#sec-om-appa-omegamath}
 
-下表按卷列出 `src/OmegaMath.lean` 与 `src/OmegaMath/` 中的主要入口和实现模块。根入口以外的模块与导入闭包以所钉源码及审计输出为准。
+下表按卷列出同一 omegamath 提交中 `src/OmegaMath.lean` 与 `src/OmegaMath/` 的主要入口和实现模块。根入口以外的模块与导入闭包以所钉源码及审计输出为准。这些库模块没有各自的冻结状态片，冻结的是 [§A.3](#sec-om-appa-frozen-registry) 中导入它们的 D5 定理。
 
-| 对应卷章 | 源码模块路径（`src/OmegaMath/` 下） | 已冻结零公理核心构造 |
+| 对应卷章 | 源码模块路径（`src/OmegaMath/` 下） | 零公理核心构造 |
 | :--- | :--- | :--- |
 | **卷 I · 地基与射影闭环**（第 1–2 章） | `OmegaMath.lean`、`Data/{Nat, Ratio, Int, IntRatio}.lean`、`Projective.lean`、`Projective/{Basic, Circle, Circle/Identity}.lean` | 免商比值 `Omega.Ratio`/`IntRatio`、齐次射影重叠 `kappa`、对径闭合 $[p:0]$ 与圆群乘法 |
 | **卷 I–II · 整四元数与三元流群**（第 3–4 章） | `Algebra/{Quaternion, Quaternion/Polynomial}.lean`、`Ternion/{Heap, Heap/Core, Heap/Fidelity, Heap/Spinor}.lean` | 整四元数四平方乘性、无原点三元流群吸收/结合律、拉格朗日恒等式与有号旋量提升 |
-| **卷 II · 凯莱旋转与球面三角**（第 5–6 章） | `Geometry/{Cayley3D, Cayley3D/Adjoint, Cayley3D/Matrix, Cayley3D/Recurrence}.lean`、`Geometry/{BargmannGram, BargmannGram/Coordinates, BargmannGram/Determinant, BargmannGram/Fractions, BargmannGram/Identities, BargmannGram/Monomial, BargmannGram/Polynomial, BargmannGram/Scaling}.lean` | 三维有理凯莱正交矩阵 $\mathrm{SO}(3,\mathbb{Q})$、伴随同态、迭代保范与 $3\times 3$ 巴格曼—格拉姆非负行列式 |
-| **卷 III · 射流微积分与单纯形上边缘**（第 7–9 章） | `Calculus/{Jet2, Jet2/Basic, Jet2/Fidelity, Jet2/Operations, Jet2/Scalar, Jet2/Secant}.lean`、`Calculus/{DFiniteJet, DFiniteJet/Basic, DFiniteJet/Cayley, DFiniteJet/Coefficients, DFiniteJet/Identities}.lean`、`Topology/SimplicialCoboundary.lean` | 二阶幂零射流环 $\mathbb{Q}[\eta]/(\eta^3)$、任意阶 D-有限指数/三角/凯莱射流与单纯形锥同伦精确序列 |
-| **卷 IV · 球面调和、二次扩张与舒尔正定**（第 10–12 章） | `Harmonic/{ChebyshevHecke, ChebyshevHecke/Character, ChebyshevHecke/Orbitals, ChebyshevHecke/Recurrence, ChebyshevHecke/S5, ChebyshevHecke/SpinShells, ChebyshevHecke/Traces}.lean`、`Harmonic/{PiFreeHaar, PiFreeHaar/Hecke, PiFreeHaar/Moments}.lean`、`Algebra/{QuadraticExt, QuadraticExt/Basic, QuadraticExt/Fibonacci, QuadraticExt/Operations, QuadraticExt/Polynomial, QuadraticExt/Polynomial/Monomials, QuadraticExt/Ring, QuadraticExt/SpecialValues, QuadraticExt/Spinor}.lean`、`Matrix/{LagrangeSchur, LagrangeSchur/Diagonal, LagrangeSchur/Gram, LagrangeSchur/Order, LagrangeSchur/Schur, LagrangeSchur/Sequence, LagrangeSchur/Vector}.lean` | 切比雪夫自旋壳与模方 $5$ 赫克迹、卡塔兰阶乘无 $\pi$ 哈尔矩、零公理 `QSqrt2`/`QPhi` 扩张与有理舒尔补极小值 |
+| **卷 II · 凯莱旋转与球面三角**（第 5–6 章） | `Geometry/{Cayley3D, Cayley3D/Adjoint, Cayley3D/Matrix, Cayley3D/Recurrence}.lean`、`Geometry/{BargmannGram, BargmannGram/Coordinates, BargmannGram/Determinant, BargmannGram/Fractions, BargmannGram/Identities, BargmannGram/Monomial, BargmannGram/Polynomial, BargmannGram/Scaling}.lean`、`Geometry/{SphericalLaws, LieTriple, DualChartCayley}.lean` | 三维有理凯莱正交矩阵 $\mathrm{SO}(3,\mathbb{Q})$、伴随同态、迭代保范、$3\times 3$ 巴格曼—格拉姆非负行列式、有理球面正弦／勾股律、利雅三元系与双卡分母半界 |
+| **卷 III · 射流微积分与单纯形上边缘**（第 7–9 章） | `Calculus/{Jet2, Jet2/Basic, Jet2/Fidelity, Jet2/Operations, Jet2/Scalar, Jet2/Secant}.lean`、`Calculus/{DFiniteJet, DFiniteJet/Basic, DFiniteJet/Cayley, DFiniteJet/Coefficients, DFiniteJet/Identities}.lean`、`Calculus/{DFiniteCompose, MidpointDrift}.lean`、`Topology/SimplicialCoboundary.lean` | 二阶幂零射流环 $\mathbb{Q}[\eta]/(\eta^3)$、任意阶 D-有限指数/三角/凯莱射流及其复合链式法则、中点凯莱保范与单纯形锥同伦精确序列 |
+| **卷 IV · 球面调和、二次扩张与舒尔正定**（第 10–12 章） | `Harmonic/{ChebyshevHecke, ChebyshevHecke/Character, ChebyshevHecke/Orbitals, ChebyshevHecke/Recurrence, ChebyshevHecke/S5, ChebyshevHecke/SpinShells, ChebyshevHecke/Traces}.lean`、`Harmonic/{PiFreeHaar, PiFreeHaar/Hecke, PiFreeHaar/Moments}.lean`、`Harmonic/AllDegreeHaar.lean`、`Algebra/{QuadraticExt, QuadraticExt/Basic, QuadraticExt/Fibonacci, QuadraticExt/Operations, QuadraticExt/Polynomial, QuadraticExt/Polynomial/Monomials, QuadraticExt/Ring, QuadraticExt/SpecialValues, QuadraticExt/Spinor}.lean`、`Matrix/{LagrangeSchur, LagrangeSchur/Diagonal, LagrangeSchur/Gram, LagrangeSchur/Order, LagrangeSchur/Schur, LagrangeSchur/Sequence, LagrangeSchur/Vector}.lean` | 切比雪夫自旋壳与模方 $5$ 赫克迹、卡塔兰阶乘无 $\pi$ 哈尔矩与全体整数自旋特征标的彼得—魏尔正交归一、零公理 `QSqrt2`/`QPhi` 扩张与有理舒尔补极小值 |
 | **卷 V · 可计算算术视界**（第 13–15 章） | `Arithmetic/{Euclidean, Euclidean/Division, Euclidean/GCD, Euclidean/Prime}.lean`、`Arithmetic/{ContinuedFraction, ContinuedFraction/Convergents, ContinuedFraction/Tangent}.lean`、`Arithmetic/DepthBudget.lean` | 贝祖等式、欧几里得素数逃逸、有限连分数收敛子互素与行列式、无 $\pi$ 马青有理链及纯整数四分深度预算 |
-| **卷 V–VI · 二维矩阵环与非阿贝尔计算**（第 14–16 章） | `Matrix/{Mat2, Mat2/Hurwitz}.lean`、`Computability/{Fractran, Fractran/Division, QuaternionFractran}.lean` | 整数 $2\times 2$ 矩阵伴随/凯莱—哈密顿、赫维茨 12 晶核与模 $5$ 秩一分裂、康威 FRACTRAN 与四元数非阿贝尔旋子闸门 |
+| **卷 V–VI · 二维矩阵环与非阿贝尔计算**（第 14–16 章） | `Matrix/{Mat2, Mat2/Hurwitz}.lean`、`Computability/{Fractran, Fractran/Division, QuaternionFractran}.lean`、`Harmonic/HurwitzFreeGroup/Adjoint.lean`、`Witnesses/FlagshipWitnesses.lean` | 整数 $2\times 2$ 矩阵伴随/凯莱—哈密顿、赫维茨 12 晶核与模 $5$ 秩一分裂、康威 FRACTRAN 与四元数非阿贝尔旋子闸门、既约词伴随单射与 $P_\Omega$ 停机见证 |
 
-配套审计与回归工具位于 `src/OmegaChecks/`，包含 `Audit.lean`（Lake 测试驱动 `omegaAudit`，执行空内核重放与上游命名核对）、`Examples.lean`、`ProjectiveOverlap.lean`、`Mixed.lean`（展示 `open Omega renaming Nat → OmegaNat` 与 `Mathlib` 隔离共存）及 `check.py`（复现与增量重编检测）。
+配套审计与回归工具也在 omegamath 仓库。`src/OmegaChecks/` 包含 `Audit.lean`（Lake 测试驱动 `omegaAudit`，执行空内核重放与上游命名核对）、`Examples.lean`、`ProjectiveOverlap.lean`、`Mixed.lean`（展示 `open Omega renaming Nat → OmegaNat` 与 `Mathlib` 隔离共存）。`tools/audit/` 是测试驱动调用的 Rust 程序，由 `src/check.rs` 选取要审计的导入闭包并编译所需目标。
 
 ## A.3 D5 冻结定理与双后端公理记录 {#sec-om-appa-frozen-registry}
 
@@ -52,8 +54,8 @@
 | 9 | `OmegaArithmeticHorizon` | 卷 III 第 8 章、卷 V 第 13 章 | 6 | `OmegaInit, OmegaMath` / `[]` | 贝祖等式、构造性欧几里得素数逃逸、有限连分数收敛子互素与行列式、马青有理链及纯零公理整数四分深度 |
 | 10 | `OmegaBargmannHaarHecke` | 卷 II 第 6 章、卷 IV 第 11 章、卷 V 第 15 章、卷 VI 第 16 章 | 9 | `OmegaInit, OmegaMath` / `[]` | $3\times 3$ 巴格曼—格拉姆非负与测地倍角退化、卡塔兰哈尔矩与 $\chi_{0,1,2}$ 正交归一、模方 $5$ 赫克特征值/裕度与四元数 FRACTRAN |
 | 11 | `OmegaMatrixAndFractran` | 卷 V–VI 第 14、16 章 | 10 | `OmegaInit, OmegaMath` / `[]` | 整数 `Mat2` 迹轮换/伴随/凯莱—哈密顿、赫维茨 12 晶核与模 $5$ 秩一/零乘积判定、FRACTRAN 步进等价/确定性/正性与停机稳定 |
-| 12 | `OmegaComposeAndWitnesses` | 卷 I–III、VI 第 3–4、6、8、16 章 | 8 | `OmegaInit, OmegaMath` / `[]` | 形式复合链式法则与任意阶凯莱—三角大一统、`Mat2` 行列式乘性、绕正交轴的四分之一转非交换、`g120_spin` 六拍双覆叠、正交角盈 $\frac{1}{4}$ 与 $P_\Omega$ 15 拍停机于 $22$ |
-| 13 | `OmegaSphericalHaarMidpoint` | 卷 II–IV 第 6–7、10–11 章 | 8 | `OmegaInit, OmegaMath` / `[]` | 全阶偶次特征标乘积律、无 $\pi$ 哈尔期望归零与全阶彼得—魏尔正交归一、有理球面正弦／勾股律、$\alpha$-采样漂移、中点凯莱驻球守恒与半拍保真度 |
+| 12 | `OmegaComposeAndWitnesses` | 卷 I–III、VI 第 3–4、6、8、16 章 | 8 | `OmegaInit, OmegaMath` / `[]` | 形式复合链式法则与任意阶凯莱—三角大一统、`Mat2` 行列式乘性、绕正交轴的四分之一转非交换、`g120_spin` 六拍双覆叠、正交半步三元组的归一化体积平方 $\det\mathbf{G}_3 = \frac{1}{4}$ 与 $P_\Omega$ 15 拍停机于 $22$ |
+| 13 | `OmegaSphericalHaarMidpoint` | 卷 II–IV 第 6–7、10–11 章 | 8 | `OmegaInit, OmegaMath` / `[]` | 全阶偶次特征标乘积律、无 $\pi$ 哈尔期望归零与全体整数自旋特征标的彼得—魏尔正交归一、有理球面正弦／勾股律、$\alpha$-采样漂移、中点凯莱驻球守恒与半拍保真度 |
 | 14 | `OmegaLieTripleAndFreeGroup` | 卷 II、V 第 4–5、14 章 | 15 | `OmegaInit, OmegaMath` / `[]` | 利雅三元系三公理与恒常单位截面曲率 $K \equiv +1$、双卡修正罗德里格斯分母和为 $1$／半界／闭球锁定、$S_5$ 既约词模 $5$ 非零／精确模方／非标量与自由群 $F_3 \hookrightarrow \mathrm{SO}(3,\mathbb{Q})$ 伴随单射 |
 | **合计** | **14 个表列 D5 模块** | **全书卷 I–VI** | **127** | **`OmegaInit, OmegaMath` / `[]`** | **所列定理的严格端测量** |
 
@@ -85,41 +87,42 @@
 | 3 | [`toStdInt_neg`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toStdInt_neg) | `Omega.Int → ℤ`（`propext, Quot.sound`） | `toStdInt a.neg = -toStdInt a` |
 | 4 | [`toStdInt_add`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toStdInt_add) | `Omega.Int → ℤ`（`propext, Quot.sound`） | `toStdInt (a.add b) = toStdInt a + toStdInt b` |
 | 5 | [`toStdInt_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toStdInt_mul) | `Omega.Int → ℤ`（`propext, Quot.sound`） | `toStdInt (a.mul b) = toStdInt a * toStdInt b` |
-| 6 | [`toRat_equivalent`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_equivalent) | `IntRatio → ℚ`（经典侧） | `IntRatio.Equivalent x y → toRat x = toRat y` |
-| 7 | [`toRat_add`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_add) | `IntRatio → ℚ`（经典侧） | 有限比值加法严格保持 `toRat (x.add y) = toRat x + toRat y` |
-| 8 | [`toRat_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_mul) | `IntRatio → ℚ`（经典侧） | 比值乘法严格保持 `toRat (x.mul y) = toRat x * toRat y` |
-| 9 | [`toRat_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_inv) | `IntRatio → ℚ`（经典侧） | 比值求逆严格保持 `toRat x.inv = (toRat x)⁻¹` |
-| 10 | [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.cayley_circle_unit) | `IntRatio → ℝ`（经典侧） | 任意非零整数对的凯莱实阴影满足 `toReal (cayleyX p q)^2 + toReal (cayleyY p q)^2 = 1` |
-| 11 | [`kappa_unit_interval`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.kappa_unit_interval) | `IntRatio → ℝ`（经典侧） | 任意整数对（含原点）的射影重叠实阴影落于闭单位区间 $[0, 1]$ |
+| 6 | [`toRat_equivalent`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_equivalent) | `IntRatio → ℚ`（`propext, Classical.choice, Quot.sound`） | `IntRatio.Equivalent x y → toRat x = toRat y` |
+| 7 | [`toRat_add`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_add) | `IntRatio → ℚ`（`propext, Classical.choice, Quot.sound`） | 有限比值加法严格保持 `toRat (x.add y) = toRat x + toRat y` |
+| 8 | [`toRat_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_mul) | `IntRatio → ℚ`（`propext, Classical.choice, Quot.sound`） | 比值乘法严格保持 `toRat (x.mul y) = toRat x * toRat y` |
+| 9 | [`toRat_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.toRat_inv) | `IntRatio → ℚ`（`propext, Classical.choice, Quot.sound`） | 比值求逆严格保持 `toRat x.inv = (toRat x)⁻¹` |
+| 10 | [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.cayley_circle_unit) | `IntRatio → ℝ`（`propext, Classical.choice, Quot.sound`） | 任意非零整数对的凯莱实阴影满足 `toReal (cayleyX p q)^2 + toReal (cayleyY p q)^2 = 1` |
+| 11 | [`kappa_unit_interval`](lean:D5/S3/Quantum/AURICOmega/OmegaShadowBridge.kappa_unit_interval) | `IntRatio → ℝ`（`propext, Classical.choice, Quot.sound`） | 任意整数对（含原点）的射影重叠实阴影落于闭单位区间 $[0, 1]$ |
 
 ## A.5 六卷引用的经典 Mathlib 阴影锚点索引 {#sec-om-appa-classical-anchors}
 
-卷 I–VI 引用下表 35 条不同的 `Mathlib` 冻结声明，用于与经典实分析、复分析对照。在所钉提交上，这 35 条声明行均缺少官方 `axioms` 字段。官方端公理依赖以许可集合 `{propext, Classical.choice, Quot.sound}` 为上界，各条实际闭包未见记录。全书统计见 [附录 B §B.4](appendix-b.md#sec-om-appb-live-stats)。
+下表从卷 I–VI 引用的 `Mathlib` 侧冻结声明中选列 35 条，用于与经典实分析、复分析对照。各章还引用表外的经典声明，例如 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，完整索引见 [附录 B §B.4](appendix-b.md#sec-om-appb-live-stats)。
+
+在所钉提交上，这 35 条都没有严格端测量，官方端分两种情形。`exists_unitQuaternion_equiv`、`tri_eq_mul_inv_mul`、`reflectionSeq_eq_pow`、`rayKernel_eq_bornProbability_spinor`、`rayKernel_eq_hopf`、`normSq_and_chebyshev`、`rational_inverse_endpoint`、`tetra_defects_incidence_repair_and_exactness`、`rational_padic_product_formula`、`signed_prime_ledger_equiv_positive_rationals`、`observable_krylov_strict_growth_bound` 和 `observable_krylov_once_stable_permanently` 这 12 条的 `axioms` 记录恰为 `propext`、`Classical.choice`、`Quot.sound`。其余 23 条的声明行没有 `axioms` 字段，只能以许可集合 `{propext, Classical.choice, Quot.sound}` 为上界，各条实际闭包未见记录。
 
 | 卷次与引用章 | 经典 `Mathlib` 阴影冻结声明（`trureturing@dev`） | 跨卷对照角色 |
 | :--- | :--- | :--- |
 | **卷 I**（第 3 章） | [`exists_basis_bracket_eq_smul_cross`](lean:D5/S3/Quantum/Algebra/InvariantMetric/LowDimensionInvariantMetric.exists_basis_bracket_eq_smul_cross)、[`complete_consequences`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences)、[`exists_unitQuaternion_embedding`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonRankFive.exists_unitQuaternion_embedding)、[`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv) | 三维不变度量叉积锁定、四维自旋因子分类与秩五三元比较的单位四元数同构 |
 | **卷 II**（第 4–6 章） | [`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul)、[`reflectionSeq_eq_pow`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow)、[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)、[`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)、[`exists_mul_mul_eq_of_kappa_eq`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq)、[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)、[`comparison_classification_of_continuous_rays`](lean:D5/S3/Quantum/Algebra/Comparison/RoundTripPeriodMetric.comparison_classification_of_continuous_rays)、[`rational_six_axis_open_cover`](lean:D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover)、[`lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity) | 定基流群、反射幂、玻恩/霍普夫射线核、两点齐性、连续射线分类、有理六轴开覆盖与拉格朗日—格拉姆恒等式 |
-| **卷 III**（第 8–9 章） | [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)、[`tetra_defects_incidence_repair_and_exactness`](lean:D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness)、[`logarithmicCharge_eq_zero_iff`](lean:D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff) | 多蒂反级数有理端点、四面体二上链修复恰当性与复幂螺线管零对数荷判定 |
+| **卷 III**（第 8–9 章） | [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)、[`tetra_defects_incidence_repair_and_exactness`](lean:D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness)、[`logarithmicCharge_eq_zero_iff`](lean:D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff) | 多蒂有理系数反级数在 $\pi$ 处的求值、四面体二上链修复恰当性与复幂螺线管零对数荷判定 |
 | **卷 IV**（第 10、12 章） | [`exists_unitaryRep_ker_subset`](lean:D5/S3/Quantum/Analysis/CompactGroups/UnitaryRepresentationKernel.exists_unitaryRep_ker_subset)、[`dense_span_unitary_coefficients`](lean:D5/S3/Quantum/Analysis/CompactGroups/MatrixCoefficientDensity.dense_span_unitary_coefficients)、[`finrank_span_sum_character_kernel`](lean:D5/S3/FiniteGroups/GroupAlgebra/CharacterKernelRank.finrank_span_sum_character_kernel)、[`schur_quadratic_is_least`](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)、[`gram_realizability`](lean:D5/S3/QuantumBounds/GramRealizability.gram_realizability)、[`existsUnique_linearIsometryEquiv_of_gram_preserving`](lean:D5/S3/Quantum/AURICOmega/GramIsometryExtension.existsUnique_linearIsometryEquiv_of_gram_preserving) | 紧群彼得—魏尔矩阵元稠密与特征核秩、厄米舒尔极小值、格拉姆可实现性与保格拉姆唯一等距延拓（并复引 `normSq_and_chebyshev` 与 `lagrange_gram_identity`） |
 | **卷 V**（第 13–15 章） | [`reduced_den`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.reduced_den)、[`convergents_length_log`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergentsLength.convergents_length_log)、[`stripFactors_correct`](lean:D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct)、[`rationalQuarterDepth_integer_sound`](lean:D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound)、[`rationalQuarterDepth_real_sound`](lean:D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound)、[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)、[`prime_log_rational_independence`](lean:D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence)、[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one) | 连分数对数步界、素因子剥离定阶、整数—实数四分深度桥、阿代尔 $p$-进乘积公式、素数对数有理无关与托普利茨单位圆判据（并复引 `rational_six_axis_open_cover`） |
 | **卷 VI**（第 16–18 章） | [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)、[`name_compare_run`](lean:D5/S0/Computability/BinaryNameComparison.name_compare_run)、[`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound)、[`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)、[`ReversibleQram.correctness`](lean:D5/S3/Quantum/Routing/ReversibleQram.correctness) | 带符号素数账本与正有理群同构、二进制名称比较显式步界、可观测克雷洛夫子空间增长界与永久稳定、可逆静态 QRAM 正确性（第 18 章并复引 `rationalQuarterDepth_*` 双桥） |
 
 ## A.6 严格库重放与 D5 双后端核对 {#sec-om-appa-audit-checklist}
 
-在 trureturing 仓库检出本书所钉的提交 [{commit}](trureturing:) 后，从仓库根目录运行：
+两类核对分属两个仓库。严格库的空内核重放在 omegamath 仓库进行。检出 trureturing 所钉的提交 [`93d7f72b`](https://github.com/the-omega-institute/omegamath/tree/93d7f72bbe69bc9efd3998a77985b37d11b93285)，按该仓 [架构与核验说明](https://github.com/the-omega-institute/omegamath/blob/93d7f72bbe69bc9efd3998a77985b37d11b93285/src/README.zh-CN.md) 备好工具后，从它的根目录运行：
 
 ```sh
 lake test -- OmegaMath.Projective.Circle
 ```
 
-`src/OmegaChecks/check.py` 选取 `OmegaMath.Projective.Circle` 的严格库导入闭包。`src/OmegaChecks/Audit.lean` 核对实际闭包与选定模块集合、库层之间的导入方向以及移植声明的官方归属。审计对闭包中每条声明运行 `collectAxioms`，拒绝非空公理依赖、`.axiomInfo`、`.quotInfo` 与不安全声明，然后在 `mkEmptyEnvironment` 中用 `toKernelEnv.replay` 重放该闭包。可换用其他严格库根，或用 `lake test -- OmegaInit OmegaMathlib OmegaMath` 选择三个库根的联合闭包。
+测试驱动 `omegaAudit` 调用 `tools/audit/src/check.rs`，选取 `OmegaMath.Projective.Circle` 的严格库导入闭包。`src/OmegaChecks/Audit.lean` 核对实际闭包与选定模块集合、库层之间的导入方向以及移植声明的官方归属。审计对闭包中每条声明运行 `collectAxioms`，拒绝非空公理依赖、公理声明、`partial` 声明，以及 `UnsafeRuntime.isOriginal` 认可范围以外的不安全声明。内核商原语（`.quotInfo`）只准出现在 `OmegaInit.Prelude`，并须与所钉工具链的官方声明逐项一致。审计随后从 `mkEmptyEnvironment` 开始，用 `toKernelEnv.replay` 重放该闭包，再逐一装入获准的不安全接口。可换用其他严格库根，或用 `lake test -- OmegaInit OmegaMathlib OmegaMath` 选择三个库根的联合闭包。
 
-D5 消费模块由双端编译与导出对照检查。例如，先安装所钉的上游检查器，再核对表中圆周模块。
+D5 消费模块由双端编译与导出对照检查，入口在 trureturing 仓库所钉提交 [{commit}](trureturing:) 的 `src/D5Checks/portable.py`。该仓用 `make formalization-setup` 准备 Lean 构建运行时和 Reg 接口清单。运行下面的命令前，还须让已安装的 `trureturing-interface-inventory` 位于 `PATH` 中（例如激活该仓的 mise 环境），或用环境变量 `TRURETURING_INTERFACE_INVENTORY` 给出它的路径。对表中圆周模块，从该仓根目录调用：
 
 ```sh
-make install-tools
-python3 src/OmegaChecks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCircleClosure
+python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCircleClosure
 ```
 
-这个命令在两端编译该消费模块，比较导出接口，并将官方端的公理依赖报告写入 `.lake/build/omega-checks/selected-official-axioms.json`。冻结流程另外对两套编译产物作成对测量，比较适用声明的类型及其相关定义，再将测量写入 `Golden/Frozen/state/<模块>.lean.json` 的对应 `declarations` 声明行，官方字段在该行，严格字段在该行的 `strict_omega` 对象中。可在 `src/OmegaChecks/portable.py` 的 `--frozen-request` 路径和 `Audit.lean` 的 `--consumer` 分支核对这个过程。复核上表时，在所钉提交的状态片中按表内 GID 匹配定理，分别读取 `axioms` 和 `strict_omega.axioms`。例如 `OmegaCircleClosure.cayley_antipodal_closure` 的官方记录是 `["propext"]`，严格记录是 `[]`。
+这个入口在两端编译该消费模块，比较导出接口，并将官方端的公理依赖报告写入 `.lake/build/omega-checks/selected-official-axioms.json`。冻结流程另外对两套编译产物作成对测量，比较适用声明的类型及其相关定义，再将测量写入 `Golden/Frozen/state/<模块>.lean.json` 的对应 `declarations` 声明行，官方字段在该行，严格字段在该行的 `strict_omega` 对象中。可在 `src/D5Checks/portable.py` 的 `--frozen-request` 路径和 omegamath 仓库 `src/OmegaChecks/Audit.lean` 的 `--consumer` 分支核对这个过程。复核上表时，在所钉提交的状态片中按表内 GID 匹配定理，分别读取 `axioms` 和 `strict_omega.axioms`。例如 `OmegaCircleClosure.cayley_antipodal_closure` 的官方记录是 `["propext"]`，严格记录是 `[]`。

@@ -1,0 +1,28 @@
+{
+  "title": "Across the Klein Seam",
+  "title_zh": "穿过克莱因折缝",
+  "summary": "Look along an axis, then move sideways. Follow three great circles around a sphere, remove two caps, and reverse the order of the marks as the rims meet. Trace a point through the resulting Klein bottle and see why it takes two turns to return. The film also explores the mirror fold, the diagonal core and two ways to count 4,096 states.",
+  "summary_zh": "沿轴正视，再移向一侧。从一点两线看见三个大圆，铺满球面，去掉两顶帽，再看两条边界上的标记如何反向接合。跟着一个点穿过克莱因瓶，看看为什么要绕两圈才回到原处。片中还讲解镜面折叠、对角核和 4096 个状态的两种数法。",
+  "solid": true,
+  "scripts": ["viz/oksg-orthogonal-klein-spacetime-geometry-sandbox/model.js"],
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-21",
+  "duration": "3:05",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · four lanes, one twisted seam, exact finite counts",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "quantum-geometry_across-the-klein-seam_720p_narrated.mp4",
+    "cover": "quantum-geometry_across-the-klein-seam_cover.jpg"
+  }
+}

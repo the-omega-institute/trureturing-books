@@ -197,15 +197,17 @@ _PANDOC_NOISE = (
 )
 
 
-def run_pandoc(args: list[str], *, cwd: Path, env: dict | None = None) -> str:
+def run_pandoc(args: list[str], *, cwd: Path, env: dict | None = None,
+               math_output: str | None = None) -> str:
     cmd = [pandoc_path(), *args]
     proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env={**os.environ, **(env or {})})
     lines = [ln for ln in proc.stderr.splitlines()
              if ln.strip() and not any(p.search(ln) for p in _PANDOC_NOISE) and not ln.startswith("  ")]
     if proc.returncode != 0:
         raise PandocError(f"pandoc failed ({proc.returncode}) in {paths.rel(cwd)}:\n{proc.stderr.strip()}")
-    if "--mathml" in args and "[WARNING] Could not convert TeX math" in proc.stderr:
-        raise PandocError(f"MathML conversion failed in {paths.rel(cwd)}:\n{proc.stderr.strip()}")
+    target = math_output or ("MathML" if "--mathml" in args else None)
+    if target and "[WARNING] Could not convert TeX math" in proc.stderr:
+        raise PandocError(f"{target} conversion failed in {paths.rel(cwd)}:\n{proc.stderr.strip()}")
     for ln in lines:
         print(f"  pandoc: {ln}", file=sys.stderr)
     return proc.stdout
@@ -1733,7 +1735,7 @@ def typst_source(site, book, edition, model, lock, staged: Stage | None = None,
             "--output", "main.typ", "--wrap", "preserve",
             "--metadata", f"lang={edition.bcp47}",
             *_filter_meta(edition.lang), *_filters(),
-        ], cwd=staged.dir, env={"SOURCE_DATE_EPOCH": str(source_date_epoch(book))})
+        ], cwd=staged.dir, env={"SOURCE_DATE_EPOCH": str(source_date_epoch(book))}, math_output="Typst")
 
     if shared:
         unit = buildcache.typst_unit(site, book, edition.lang, staged.dir / "main.typ", lock=lock, model=model)
@@ -1970,23 +1972,26 @@ _XHTML_TITLE_RE = re.compile(rb"<title>[^<]*\.xhtml</title>")
 _H1_RE = re.compile(rb"<h1[^>]*>(.*?)</h1>", re.S)
 _EPUB_MATH_RE = re.compile(rb'<math\b[^>]*>.*?</math>', re.S)
 _EPUB_TABLE_RE = re.compile(rb'<table\b[^>]*>|</table>')
+_EPUB_HTML_BREAK_RE = re.compile(rb"<br[ \t\r\n]*>", re.I)
+_EPUB_SIZED_SLASH_RE = re.compile(rb'<mi(?=[^>]* (?:minsize|maxsize|stretchy)=")([^>]*)>/</mi>')
 
 
 def _epub_scroll_containers(xhtml: bytes) -> bytes:
-    """Contain unbreakable native mathematics and tables without rewriting their content.
-
-    Pandoc writes unprefixed MathML and XHTML tables. Insert HTML containers around
-    those elements, retaining their original bytes, namespaces, ids and links.
-    """
+    """Contain tables and native MathML, correcting Pandoc's EPUB serialization."""
     def math(m: re.Match) -> bytes:
-        kind = b"block" if b'display="block"' in m.group(0).split(b">", 1)[0] else b"inline"
-        return b'<span class="tr-math-scroll tr-math-' + kind + b'">' + m.group(0) + b'</span>'
+        fragment = m.group(0)
+        kind = b"block" if b'display="block"' in fragment.split(b">", 1)[0] else b"inline"
+        # MathML permits delimiter sizing on mo operators, not mi identifiers.
+        fragment = _EPUB_SIZED_SLASH_RE.sub(rb'<mo\1>/</mo>', fragment)
+        return b'<span class="tr-math-scroll tr-math-' + kind + b'">' + fragment + b'</span>'
 
     def table(m: re.Match) -> bytes:
         if m.group(0) == b"</table>":
             return m.group(0) + b"</div>"
         return b'<div class="tr-table-scroll" tabindex="0">' + m.group(0)
 
+    # Pandoc preserves raw inline HTML. Close bare line breaks for XML readers.
+    xhtml = _EPUB_HTML_BREAK_RE.sub(b"<br />", xhtml)
     return _EPUB_TABLE_RE.sub(table, _EPUB_MATH_RE.sub(math, xhtml))
 
 

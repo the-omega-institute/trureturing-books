@@ -49,6 +49,8 @@ hide = ["example-*"]
 [release]
 # 有尚未预览的 main 提交时，每天最多发布一次 GitHub 预览版。
 preview_branch = "main"
+# 正式标签从同版本草稿导入已校验的本地书籍 PDF。
+pdf_source = "draft"
 
 
 # 本书库按 PROJECT.md 第 11 节接收出版源码。独立复算程序及其运行登记由实验仓维护。
@@ -59,7 +61,7 @@ cited_figures = true
 host_paths = [
   "LICENSE", "README.md", "PROJECT.md", "site.toml", "trureturing.lock.json",
   "template.toml", "template-manifest.json", ".chrono-harness/filemap.*.json",
-  "docs/project/WORKFLOW.md", "publishing/compact-pages.mjs",
+  "docs/project/WORKFLOW.md", "docs/project/RESEARCH-DIRECTIONS.md", "publishing/compact-pages.mjs",
   "skills/local-*/SKILL.md", "skills/local-*/agents/openai.yaml", "skills/local-*/references/*.md",
   "skills/local-omega-migration/omega_inventory.py",
   "books/*/book.toml", "books/*/.gitignore", "books/*/zh/**/*.md", "books/*/en/**/*.md",

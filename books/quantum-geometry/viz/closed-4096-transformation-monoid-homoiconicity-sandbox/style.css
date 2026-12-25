@@ -1,0 +1,77 @@
+/* Composite text separately to prevent green LCD fringes in Linux Chromium. */
+.app.lab, .drawer :is(.sheet, .row) > * { will-change: opacity; }
+@media (min-width: 1100px) {
+  .brand { flex: 1 1 0; }
+  .tagline { flex: 1 1 260px; }
+}
+.tagline em, .sheet li b { color: var(--cyan); }
+.crumb, .preset .code, .strip .head h2, .tour .what b { text-transform: none; }
+.preset, .tour .what, .sheet, .lean { overflow-wrap: anywhere; }
+.col > .sec { flex: none; }
+#ctlPanel label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; }
+#ctlPanel output { font: 12px var(--font-data); color: var(--amber); }
+select, input[type=number] {
+  min-width: 0; padding: 3px 5px; background: var(--void); color: var(--amber);
+  border: 1px solid var(--line-hot); font: 12px var(--font-data);
+}
+#ctlPanel input[type=number] { width: 7em; }
+
+#stage { container-type: size; }
+#stage canvas { clip-path: inset(var(--above) 0 var(--below)); }
+.hud-tl .big { color: var(--sigma); letter-spacing: .04em; }
+.hud-tr > div {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+  gap: 4px; min-width: 0; font: 11px var(--font-data);
+}
+.hud-tr .chip { font-family: var(--font-data); text-transform: none; letter-spacing: 0; min-height: 24px; min-width: 24px; }
+.hud-tr .chip[aria-pressed="true"] {
+  background: var(--amber); color: var(--on-accent); border-color: var(--amber); box-shadow: var(--glow-amber);
+}
+.stage.still #stops, :root[data-thumb-mode] #stops, :root[data-shot] #stops { display: none; }
+.hud-bl { flex-direction: column; line-height: 1.35; overflow-wrap: anywhere; }
+#result { color: var(--sigma); font-family: var(--font-data); white-space: pre-line; }
+#legend { display: flex; flex-wrap: wrap; gap: 3px 12px; }
+#legend .sw { vertical-align: middle; margin-right: 5px; }
+.handle {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%); width: 32px; height: 32px;
+  border: 2px solid var(--amber); border-radius: 50%;
+  /* Separate the amber ring from the cyan model on both edges. */
+  background: radial-gradient(circle closest-side, transparent 80%, var(--stage-bg) 86%);
+  box-shadow: 0 0 0 2px var(--stage-bg), var(--glow-amber);
+  padding: 0; cursor: grab; touch-action: none;
+}
+.handle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--amber); opacity: .12; }
+.handle:active { cursor: grabbing; }
+.handle:active::before { opacity: .28; }
+.handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.stage.still .handle { pointer-events: none; }
+:root[data-thumb-mode] .handle, :root[data-shot] .handle { display: none; }
+
+.strip output { font: 11px var(--font-data); color: var(--dim); overflow-wrap: anywhere; }
+#readouts .key dd { color: var(--sigma); font-size: 17px; }
+.lean > div { min-width: 0; }
+.lean p { margin: 0; }
+.lean p + p { margin-top: 6px; }
+.drawer-evidence, .sheet footer { margin-top: 14px; }
+.sheet .row button { flex: none; }
+
+@container (max-width: 620px) {
+  .hud-tr { right: 12px; max-width: calc(100% - 24px); }
+  .hud-tr .chip { font-size: 10px; padding: 3px 5px; }
+  .hud-tl { left: 12px; max-width: calc(100% - 24px); }
+  .hud-tl .sub { font-size: 11px; }
+  .hud-bl { inset-inline: 12px; bottom: 10px; }
+  #legend { gap: 2px 8px; }
+}
+@container (max-height: 350px) {
+  .hud-tl .sub { display: none; }
+  .hud-bl { line-height: 1.25; }
+}
+:root[data-embed]:not([data-figure]) .lab .strip { height: auto; }
+@media (max-width: 520px) {
+  .brand { gap: 4px 10px; }
+  .logo { font-size: clamp(15px, 4.6vw, 21px); }
+  .transport { gap: 3px; }
+  .clock { gap: 5px; }
+  .clock .tau { font-size: 13px; }
+}
