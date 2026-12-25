@@ -522,3 +522,4 @@
   - [S.14 规则 94 单键区段的暂态与最长暂态的下界](appendix-s-s14-rule-94-single-bond-segments.md)
   - [S.15 规则 62 族的滑子、墙与前驱判据](appendix-s-s15-rule-62-gliders-and-walls.md)
   - [S.16 规则 6 族的任意步数前驱判据](appendix-s-s16-rule-6-demand-scan.md)
+  - [S.17 规则 134 族：夹逼、词自动机与覆盖障碍](appendix-s-s17-rule-134-bounds-and-word-automata.md)
