@@ -379,7 +379,7 @@ $$
 | $15$ 至 $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ 至 $A_{18}=109395/32768$ |
 | $19$ 至 $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ 至 $A_{22}=969969/262144$ |
 
-所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。[@rem-appe-l1-low-dimensional-no-gap] 用加倍半径定理得到同一结论，并覆盖 $d=1,2$。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里；$d=5,6$ 的下界在本条备注末尾改进为 $35/23$ 与 $23/15$。$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立；$d=5$ 时成立，见 [@rem-appe-l1-five-dimensional-gap]。
+所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。[@rem-appe-l1-low-dimensional-no-gap] 用加倍半径定理得到同一结论，并覆盖 $d=1,2$。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里；$d=5,6$ 的下界在本条备注末尾改进为 $35/23$ 与 $23/15$。$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立；$d=5$ 时成立，见 [@rem-appe-l1-five-dimensional-gap]；$d\ge7$ 为奇数时也成立，见 [@rem-appe-l1-odd-dimensional-gap]。
 
 这个路径构造能给出的下界止于 Jung 常数的两倍。记 $J(E)$ 为 $E$ 中直径至多为 $1$ 的点云所需半径的上确界。一方面，对任意 $c\in E$，由 $\sum_a\varphi_a=0$ 得 $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$。让 $c$ 取遍 $E$，右端的下确界是 $k$ 乘以点云 $\{c_a\}$ 的半径，故 $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$。另一方面，在 $\ell_1^d$ 中任取直径至多为 $1$、半径为 $R>0$ 的有限点云。[E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) 的接触证书给出仿射无关的符号向量 $s_i$、接触点 $y_i$ 与正权重 $\alpha_i$，满足 $\sum_i\alpha_i=1$、$\sum_i\alpha_is_i=0$ 及 $s_i\cdot y_i=R$。权重是有理系数线性方程组的唯一解，因而是有理数。设 $k$ 为它们的公分母，把标签 $i$ 重复 $k\alpha_i$ 次，对每个副本令 $\varphi_a=s_i$、$c_a=y_i-\sum_j\alpha_jy_j$。两组条件都满足，且 $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$。于是
 
@@ -628,6 +628,127 @@ $$
 以上推导均未形式化，不计入 Lean 验证。
 :::
 
+::: {.remark #rem-appe-l1-odd-dimensional-gap title="七维起的奇数维 $\ell_1$ 端点都有间隙"}
+沿用 [@rem-appe-lp-radius-insertion-projection-gap] 的 $\kappa_d$ 与 $A_d=\lambda(\ell_1^d)$。对每个奇数 $d\ge7$，
+
+$$
+\kappa_d\le A_d-\frac1{300\,d^{\,d/2+3}} .
+$$
+
+特别地，
+
+$$
+\frac74\le\kappa_7\le\frac{35}{16}-10^{-8}.
+$$
+
+由 $c(\ell_p^d)\le d^{1-1/p}\kappa_d$ 与 $\lambda(\ell_p^d)\ge d^{1/p-1}A_d$，这些维数的间隙在 $p=1$ 右侧的一小段上也成立。证明沿用 [@rem-appe-l1-five-dimensional-gap] 的框架，但不需要有限核对表：从七维起，设一条几乎取等号的边从 $y$ 出发，而 $y$ 另有一条标签不同、几乎取等号的边通向更晚消去的顶点，那么前一条边的标签在下一步不能延续，质量立即损失。以下五步都是 `手工推导`。
+
+**第一步，带标签的边。** 设 $d\ge7$ 为奇数，记 $\lambda=A_d$。设某张有限弦图上的容许增益 $g$ 的最优残差为 $c_0\ge\lambda-\delta$，并把 $g$ 换成最优残差，使每条边的范数至多为 $\lambda$。照 [@rem-appe-l1-five-dimensional-gap] 取对偶流 $\varphi$、标量残差 $r_\varepsilon=-r_{-\varepsilon}$ 与完美消去序，把每条边从先消去的端点指向后消去的端点。用那里第五步的公式把每条边的流分解成 $\varphi_e=\sum_sa_s(\varphi_e)s$，其中 $a_s\ge0$ 且 $\sum_sa_s(\varphi_e)=\|\varphi_e\|_\infty$。把 $a_s(\varphi_e)>0$ 的一对 $(e,s)$ 称为带标签 $s$ 的边，质量为 $a_s(\varphi_e)$；总质量为 $1$。对每个 $s\in\Sigma_d$ 有 $\mathbb E|Z_s|=\lambda$，所以
+
+$$
+\lambda-c_0=\sum_{e,s}a_s(\varphi_e)\,\Delta_{e,s},\qquad \Delta_{e,s}=\mathbb E\bigl[|Z_s(\varepsilon)|\bigl(1-\operatorname{sgn}Z_s(\varepsilon)\,r_\varepsilon(e)\bigr)\bigr]\ge0 .
+$$
+
+$d$ 为奇数，故 $|Z_s|\ge1$。把 $\varepsilon$ 与 $-\varepsilon$ 两项合并，得 $|r_\varepsilon(e)-\operatorname{sgn}Z_s(\varepsilon)|\le2^{d-1}\Delta_{e,s}$。取 $\eta=1/(4(d+2))$，称 $\Delta_{e,s}\le2^{1-d}\eta$ 的带标签的边为好边，其余为坏边。坏边的总质量 $\beta\le2^{d-1}\delta/\eta=2^{d+1}(d+2)\delta$。函数 $\operatorname{sgn}Z_s$ 决定 $s$，而 $2\eta<2$，所以同一条边上至多有一个好标签。
+
+**第二步，标签怎样延续。** 先看一个简单事实。设 $\|D\|_1\le1$，在一组符号向量 $P$ 上 $Z_D\ge1-\zeta$，且没有一个坐标在 $P$ 上取常值。对每个 $i$ 取 $\varepsilon\in P$ 使 $D_i\varepsilon_i=-|D_i|$，得 $2|D_i|\le\zeta$，因此 $1-\zeta\le\|D\|_1\le d\zeta/2$，即 $\zeta\ge2/(d+2)$。
+
+- (甲) 同一顶点的两条好出边，标签至多相差两个坐标。
+- (乙) 设 $y$ 的两条好出边通向 $w,w'$，标签 $s\ne s'$，$w$ 先于 $w'$ 消去。则 $w$ 的每条好出边的标签是 $s'$ 或 $-s$。
+
+记 $r(a,b)$ 为 $r_\varepsilon$ 在有向边 $a\to b$ 上的值。沿三角形相加，$r(w,w')=r(y,w')-r(y,w)+Z_D$，其中 $\|D\|_1\le1$。在 $Z_s>0>Z_{s'}$ 处，$|r(w,w')|\le1$ 给出 $Z_D\ge1-2\eta$。
+
+证 (甲)。设 $s=\mathbf 1$，$s'$ 与它相差 $k\ge3$ 个坐标。$k$ 为奇数时取相差坐标之和为 $1$、其余坐标之和为 $0$ 的所有 $\varepsilon$；$k$ 为偶数时取相差坐标之和为 $2$、其余坐标之和为 $\pm1$ 的所有 $\varepsilon$。这些 $\varepsilon$ 满足 $Z_s>0>Z_{s'}$，而每个坐标在其中都取到两种符号，与 $2\eta<2/(d+2)$ 矛盾。
+
+证 (乙)。由 (甲)，$s$ 与 $s'$ 相差一个或两个坐标。经坐标置换与变号，可设两者在其余 $n$ 个坐标上都是 $1$，而在相差的坐标上，$s$ 等于 $e_0=1$ 或 $e_0=(-1,1)$，$s'$ 等于 $-e_0$。于是 $n=d-1\ge6$ 为偶数，或 $n=d-2\ge5$ 为奇数。写 $\varepsilon=(e_0,\varepsilon')$，$\sigma=\sum_i\varepsilon'_i$，并称 $|\sigma|\le1$ 的 $\varepsilon'$ 为平衡的。平衡时 $Z_s>0>Z_{s'}$，所以 $Z_D(e_0,\varepsilon')\ge1-2\eta$。对 $\varepsilon'$ 与 $-\varepsilon'$ 取平均，可知 $D$ 在相差坐标上与 $e_0$ 的内积至少为 $1-2\eta$，其余分量的绝对值之和至多为 $2\eta$，因此对所有 $\varepsilon'$ 都有 $Z_D(e_0,\varepsilon')\ge1-4\eta$。不平衡时 $Z_s$ 与 $Z_{s'}$ 同号。综合起来，
+
+$$
+r_\varepsilon(w,w')\le-1+2\eta\ \text{（平衡）},\qquad r_\varepsilon(w,w')\ge1-6\eta\ \text{（不平衡）}.
+$$
+
+设 $w\to z$ 是标签为 $t$ 的好出边。$z$ 与 $w'$ 相邻或重合，所以 $r(z,w')=r(w,w')-r(w,z)+Z_{D'}$，$\|D'\|_1\le1$；重合时取 $D'=0$，左端为 $0$。记 $\tau$ 为 $t$ 在相差坐标上与 $e_0$ 的内积，$t'$ 为 $t$ 在其余坐标上的部分，$L(\varepsilon')=\langle t',\varepsilon'\rangle$，则 $Z_t(e_0,\varepsilon')=\tau+L(\varepsilon')$。平衡且 $Z_t>0$ 处须有 $Z_{D'}\ge1-3\eta$，不平衡且 $Z_t<0$ 处须有 $Z_{D'}\le-1+7\eta$。把后一种情形的 $\varepsilon$ 换成 $-\varepsilon$，便知 $Z_{D'}\ge1-7\eta$ 在
+
+$$
+P=\{(e_0,\varepsilon'):\varepsilon'\text{ 平衡},\,L(\varepsilon')>-\tau\}\cup\{(-e_0,\varepsilon'):\varepsilon'\text{ 不平衡},\,L(\varepsilon')>\tau\}
+$$
+
+上成立。因为 $7\eta<2/(d+2)$，必有某个坐标在 $P$ 上取常值。由 $|\tau|\le2$，满足 $L(\varepsilon')\ge3$ 的每个 $\varepsilon'$ 都在 $P$ 中出现。取 $\varepsilon'=t'$，再取 $t'$ 反转任意一个坐标，$L$ 的值为 $n$ 与 $n-2\ge3$，所以其余 $n$ 个坐标在 $P$ 上都不取常值。取常值的只能是相差的坐标，从而两个集合之一为空。第二个集合非空：若 $t'$ 不平衡，它含 $\varepsilon'=t'$；若 $t'$ 平衡，反转 $t'$ 中较少的那种符号的一个坐标（两种一样多时任取一个），便得到不平衡的 $\varepsilon'$，而 $L=n-2$。于是第一个集合为空。若 $t'$ 不是常值，取 $t'_i\ne t'_j$ 与满足 $\varepsilon'_i\ne\varepsilon'_j$ 的平衡的 $\varepsilon'$；交换这两个分量使 $L$ 改变 $4$，所以其中一个满足 $|L|\ge2$，必要时变号，得到 $L\ge2$ 的平衡向量。$n$ 为奇数时 $L$ 为奇数，故 $L\ge3$；$n$ 为偶数时 $\tau=\pm1$。两种情形都有 $L>-\tau$，第一个集合非空，矛盾。所以 $t'=\pm(1,\dots,1)$。平衡时 $L$ 取到 $1$（$n$ 为奇数）或恒为 $0$（$n$ 为偶数），第一个集合为空分别迫使 $\tau=-2$ 与 $\tau=-1$，即 $t$ 在相差坐标上等于 $-e_0$。这正是 $t=s'$ 或 $t=-s$。
+
+$s'$ 与 $-s$ 至少相差 $d-2\ge5$ 个坐标，由 (甲) 不会同时出现。所以在 (乙) 的情形，$w$ 的好出边若存在，就只有一个标签，且不等于 $s$。
+
+**第三步，质量的收支。** 记 $M_v^{\mathrm{out}},M_v^{\mathrm{in}}$ 为顶点 $v$ 的出边与入边的质量之和，$b_v$ 为坏出边的质量，$F_v$ 为出边的 $\varphi$ 之和，它也等于入边的 $\varphi$ 之和。对任何 $\|f\|_1\le1$，
+
+$$
+M_v^{\mathrm{in}}-M_v^{\mathrm{out}}=\sum_{\mathrm{in}}m\,(1-\langle s,f\rangle)-\sum_{\mathrm{out}}m\,(1-\langle s,f\rangle),
+$$
+
+其中 $m$ 与 $s$ 是带标签的边的质量与标签，每个括号都在 $0$ 与 $2$ 之间。
+
+若 $v$ 有好出边，设 $t_v$ 为其中终点最后消去的一条的标签；没有时任取 $t_v$。把标签不等于 $t_v$ 的好出边称为分叉边，全图的分叉边总质量记为 $p$。设分叉边 $y\to w$ 的标签为 $s$。若 $y$ 通向比 $w$ 更晚消去的顶点的好出边上至少出现两种不同于 $s$ 的标签，由 (乙)，$w$ 的好出边标签只能是 $-s$；这种分叉边在全图的总质量记为 $q$，在 $y$ 处的质量记为 $q_y$。
+
+设 $w$ 有分叉边进入。若 $w$ 有好出边，它们只有一个标签 $t\ne s$，取 $f=t/d$，每单位分叉边至少贡献 $2/d$，计入 $q$ 的每单位贡献 $2$。若没有好出边，取 $f=0$，每单位贡献 $1$。所以 $M_w^{\mathrm{in}}-M_w^{\mathrm{out}}$ 至少为进入 $w$ 的分叉边质量的 $2/d$ 倍，加上其中计入 $q$ 的部分的 $1-2/d$ 倍，再减去 $2b_w$。
+
+对其余的顶点 $v$，若好出边的标签在某个坐标上全部相同，或者没有好出边，则 $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}\le2b_v$。否则由 (甲)，它们两两至多相差两个坐标而没有公共坐标，这迫使某个 $c\in\Sigma_d$ 反转一个坐标所得的 $c^1,\dots,c^d$ 全部出现，此外至多再有 $c$。为看清这一点，把其中一个标签平移成空集，其余标签成为至多两个元素的集合，两两的对称差至多含两个元素，并集是全部坐标。没有二元集时，它们是全部单元集。有二元集时，二元集两两相交，且每个单元集含于每个二元集；二元集若不全含同一点，便构成一个三角形，只盖住三个坐标；所以它们是含某个固定点的全部二元集。设 $c^1,\dots,c^d$ 中质量最小的一个的质量为 $\mu_v$，取 $f$ 为相应坐标，得 $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}\le2\mu_v+2b_v$。把这 $d$ 个标签按各自最后一个终点的消去次序排列，前 $d-2$ 个标签的边全都计入 $q_v$，所以 $q_v\ge(d-2)\mu_v$。
+
+对所有顶点求和，左端总和为零，因此
+
+$$
+\frac2d\,p+\Bigl(1-\frac2d-\frac2{d-2}\Bigr)q\le2\beta .
+$$
+
+$d\ge7$ 时括号为正，故 $p\le d\beta$。
+
+再对每个有好出边的 $v$ 取 $f=t_v/d$，对其余顶点取 $f=0$。分叉边在出边一侧每单位至多贡献 $4/d$，坏出边至多贡献 $2$。标签不等于 $t_v$ 的好入边在全图的总质量记为 $\ell$，其中 $v$ 没有好出边时全部好入边都计入，则每单位至少贡献 $2/d$。求和得 $\ell\le2p+d\beta\le3d\beta$。
+
+**第四步，分组。** 设 $N$ 为各顶点上每个标签的出边质量超出入边质量的部分之和，也就是沿途产生的标签质量；它等于沿途消失的标签质量。在有好出边的顶点 $v$，这个量至多为标签不等于 $t_v$ 的出边质量，加上 $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}$ 与标签不等于 $t_v$ 的入边质量之和的正部；没有好出边时至多为 $b_v$。代入上一步的估计，
+
+$$
+N\le\Bigl(1+\frac4d\Bigr)p+\Bigl(1-\frac2d\Bigr)\ell+4\beta\le(4d+2)\beta .
+$$
+
+照 [@rem-appe-euclidean-gap-all-dimensions] 的第五步把标签质量分成路径组，每组的标签构成 $\Sigma_d$ 的一个极小零和子集。设它有 $k$ 个向量，则 $j=k-1\le d$ 是它们的秩，零和关系在倍数意义下唯一。取 $j$ 个线性无关的坐标行，归一化系数 $\alpha_s$ 与各个 $j$ 阶子式的绝对值成正比。这些子式的元素为 $\pm1$，都不为零，是 $2^{j-1}$ 的倍数，由 Hadamard 不等式不超过 $j^{j/2}$。因此
+
+$$
+\frac1{\alpha_s}\le1+\frac{j^{\,j/2+1}}{2^{j-1}}\le a_d,\qquad a_d=1+\frac{d^{\,d/2+1}}{2^{d-1}} .
+$$
+
+第二个不等号是因为中间的式子随 $j$ 递增：$j\ge3$ 时其中分式的相邻两项之比大于 $\tfrac12\sqrt{j+1}\ge1$，而它的前三个值是 $1$、$2$ 与 $\tfrac94\sqrt3$。
+
+每消失一单位质量，至多解散总权重为 $a_d$ 的组，剩下的质量与新产生的质量重新分组。所以全部组的总权重 $B\le a_dN$。
+
+**第五步，矛盾。** 设一组的标签为 $s$，归一化系数为 $\alpha_s$，标签 $s$ 的路径走了 $n_s$ 步，位移为 $x_s$，$\rho_s=n_s+1+\lambda$。由弦图上闭游走的估计，$\|x_s-x_t\|_1\le\rho_s+\rho_t$。记 $W=\sum_s\alpha_s\rho_s$，$k$ 为标签的个数。由 $\sum_s\alpha_ss=0$，对组内每个 $t$，
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle=\sum_{s\ne t}\alpha_s\langle s,x_s-x_t\rangle\le\sum_{s\ne t}\alpha_s(\rho_s+\rho_t)=W+(1-2\alpha_t)\rho_t .
+$$
+
+若某个 $\alpha_t\ge1/2$，右端至多为 $W$。否则以正比于 $\alpha_t/(1-2\alpha_t)$ 的权对 $t$ 取平均，右端成为 $W\bigl(1+1/\sum_t\tfrac{\alpha_t}{1-2\alpha_t}\bigr)$。函数 $x/(1-2x)$ 在 $[0,1/2)$ 上凸，故分母中的和至少为 $k/(k-2)$。由 $k\le d+1$，
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle\le\Bigl(2-\frac2k\Bigr)W\le\frac{2d}{d+1}\,W .
+$$
+
+对所有组求和，各组的加权步数总和为 $1$，所以
+
+$$
+\lambda-\delta\le c_0\le\frac{2d}{d+1}\bigl(1+(1+\lambda)B\bigr),\qquad B\le(4d+2)\,a_d\,2^{d+1}(d+2)\,\delta .
+$$
+
+取 $\delta=1/(300\,d^{\,d/2+3})$。不等式 $2^{d+1}\le0.05\,d^{\,d/2+1}$ 在 $d=7$ 时成立，而 $d$ 每增加 $1$，右端增大的倍数都超过 $2$。因此 $a_d2^{d+1}=2^{d+1}+4d^{\,d/2+1}\le4.05\,d^{\,d/2+1}$，再由 $(4d+2)(d+2)\le\tfrac{270}{49}d^2$ 得 $B\le1/13$。记 $C=2d/(d+1)$。$d=7$ 时 $(\lambda-C)/(C(1+\lambda))=4/51$；$d=9$ 时它大于 $0.1$；$d\ge11$ 时由 $C<2$ 与 $\lambda\ge A_{11}=693/256$，它大于 $0.09$。所以 $C(1+\lambda)B\le\tfrac{51}{52}(\lambda-C)$。这些情形都有 $\lambda-C\ge\tfrac7{16}$，故 $\delta<\tfrac1{52}(\lambda-C)$，右端小于 $\lambda-\delta$，矛盾。这就证明了上界。$d=7$ 时 $300\cdot7^{13/2}<10^8$，于是得到所写的 $10^{-8}$；下界 $7/4$ 取自 [@rem-appe-lp-radius-insertion-projection-gap] 的表。
+
+第五步的估计对每个维数 $d$ 都成立。把 [@rem-appe-lp-radius-insertion-projection-gap] 中的每个 $F_a$ 写成符号向量的组合，再把所得的零和质量拆成极小零和子集，就得到
+
+$$
+-\sum_a\langle F_a,x_a\rangle\le\frac{2d}{d+1}\sum_ar_a\|F_a\|_\infty .
+$$
+
+所以不同速度的链在 $T\to\infty$ 时给出的比值不超过 $2d/(d+1)$。$d=3,7,11,15,19$ 时，那里的 Hadamard 构造已达到这个值，链的构造不能再改进表中的下界。一般地，设奇数 $d\ge7$，容许增益的最优残差为 $c_0$，$N$ 由相应的对偶流算出，则 $c_0\le\tfrac{2d}{d+1}\bigl(1+(1+A_d)a_dN\bigr)$，因此要使 $\kappa_7$ 的下界超过 $7/4$ 一个固定的量，沿途产生的标签质量必须有与图的长度无关的正下界。
+
+(乙) 在 $d=5$ 时不成立：相差两个坐标时 $n=3$，不平衡的 $\varepsilon'$ 只有 $\pm(1,1,1)$，$w$ 还可以有别的出边标签。例如 $s=(-1,1,1,1,1)$、$s'=(1,-1,1,1,1)$ 时，标签 $(-1,1,1,1,-1)$ 可以出现，两个三角缺陷都取 $(-\tfrac12,\tfrac12,0,0,0)$。所以 [@rem-appe-l1-five-dimensional-gap] 需要核对三层分支。偶数维时，$Z_s$ 有零点，第一步在那里不给出 $r_\varepsilon$ 的值，上面的论证不适用。这里的常数只求显式，没有优化；$\kappa_7$ 的确切值仍未知。
+
+以上推导均未形式化，不计入 Lean 验证。
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 与 [@rem-appe-lp-certificate-interpolation-gap] 向左推进：$5\le d\le9$ 与 $d=11$ 到 $P'_d$，$d=10,12,14$ 到 $p^Q_d$（不含），$d=13$ 到 $1.5784$，$15\le d\le22$ 到 $p^C_d$（不含）；$d=5$ 时还有 $p=1$ 及其右侧的一小段（[@rem-appe-l1-five-dimensional-gap]）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括 $d\ne5$ 时每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le9$ 与 $d=11$ 时 $1\le p<P'_d$ 中尚未覆盖的部分、$d=10,12,14$ 时的 $1\le p\le p^Q_d$、$d=13$ 时的 $1\le p<1.5784$，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
+对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 与 [@rem-appe-lp-certificate-interpolation-gap] 向左推进：$5\le d\le9$ 与 $d=11$ 到 $P'_d$，$d=10,12,14$ 到 $p^Q_d$（不含），$d=13$ 到 $1.5784$，$15\le d\le22$ 到 $p^C_d$（不含）；$d=5$ 时还有 $p=1$ 及其右侧的一小段（[@rem-appe-l1-five-dimensional-gap]），奇数 $7\le d\le21$ 时同样如此（[@rem-appe-l1-odd-dimensional-gap]）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括 $d=2,3,4$ 时在 $p=1$ 右侧的一段，以及偶数 $6\le d\le22$ 时从 $p=1$ 开始的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le9$ 与 $d=11$ 时 $1\le p<P'_d$ 中尚未覆盖的部分、$d=10,12,14$ 时的 $1\le p\le p^Q_d$、$d=13$ 时 $1\le p<1.5784$ 中尚未覆盖的部分、奇数 $15\le d\le21$ 时 $1\le p\le p^C_d$ 中尚未覆盖的部分，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
 :::

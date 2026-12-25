@@ -379,7 +379,7 @@ Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$,
 | $15$ to $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{18}=109395/32768$ |
 | $19$ to $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ to $A_{22}=969969/262144$ |
 
-Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. [@rem-appe-l1-low-dimensional-no-gap] reaches the same conclusion through the doubled-radius theorem and also covers $d=1,2$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table; for $d=5,6$ the end of this remark raises the lower bound to $35/23$ and $23/15$. A gap at $p=1$ exists exactly when $\kappa_d<A_d$; this holds for $d=5$ by [@rem-appe-l1-five-dimensional-gap].
+Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. [@rem-appe-l1-low-dimensional-no-gap] reaches the same conclusion through the doubled-radius theorem and also covers $d=1,2$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table; for $d=5,6$ the end of this remark raises the lower bound to $35/23$ and $23/15$. A gap at $p=1$ exists exactly when $\kappa_d<A_d$; this holds for $d=5$ by [@rem-appe-l1-five-dimensional-gap] and for every odd $d\ge7$ by [@rem-appe-l1-odd-dimensional-gap].
 
 The lower bounds this path construction can give stop at twice the Jung constant. Write $J(E)$ for the supremum of the radii needed by clouds of diameter at most $1$ in $E$. On one side, for every $c\in E$ the identity $\sum_a\varphi_a=0$ gives $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$. The infimum of the right-hand side over $c\in E$ is $k$ times the radius of the cloud $\{c_a\}$, so $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$. On the other side, take any finite cloud in $\ell_1^d$ of diameter at most $1$ and radius $R>0$. The contact certificate of [E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) gives affinely independent signs $s_i$, contact sites $y_i$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$, $\sum_i\alpha_is_i=0$ and $s_i\cdot y_i=R$. The weights are the unique solution of a linear system with rational coefficients, hence rational. Let $k$ be their common denominator, repeat label $i$ exactly $k\alpha_i$ times, and for each copy put $\varphi_a=s_i$ and $c_a=y_i-\sum_j\alpha_jy_j$. Both sets of conditions hold, and $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$. Therefore
 
@@ -628,6 +628,127 @@ To exceed $35/23$ by a fixed amount, the label mass created and destroyed along 
 None of the derivations above is formalized, and none is counted as Lean-verified.
 :::
 
+::: {.remark #rem-appe-l1-odd-dimensional-gap title="The $\ell_1$ Endpoint Has a Gap in Every Odd Dimension from Seven On"}
+Keep $\kappa_d$ and $A_d=\lambda(\ell_1^d)$ from [@rem-appe-lp-radius-insertion-projection-gap]. For every odd $d\ge7$,
+
+$$
+\kappa_d\le A_d-\frac1{300\,d^{\,d/2+3}} .
+$$
+
+In particular,
+
+$$
+\frac74\le\kappa_7\le\frac{35}{16}-10^{-8}.
+$$
+
+Since $c(\ell_p^d)\le d^{1-1/p}\kappa_d$ and $\lambda(\ell_p^d)\ge d^{1/p-1}A_d$, the gap in these dimensions also holds on a short segment to the right of $p=1$. The proof follows the framework of [@rem-appe-l1-five-dimensional-gap] but needs no finite tables. From dimension seven on, suppose that an almost tight edge leaves $y$ and that another almost tight edge with a different label leads from $y$ to a vertex eliminated later. Then the label of the first edge cannot continue at the next step, and mass is lost at once. All five steps below are a `manual derivation`.
+
+**Step one, labelled edges.** Let $d\ge7$ be odd and write $\lambda=A_d$. Suppose that an admissible gain $g$ on some finite chordal graph has optimal residual $c_0\ge\lambda-\delta$, and replace $g$ by its optimal residual, so that every edge has norm at most $\lambda$. As in [@rem-appe-l1-five-dimensional-gap], take the dual flow $\varphi$, the scalar residuals $r_\varepsilon=-r_{-\varepsilon}$ and a perfect elimination order, and direct every edge from its earlier to its later endpoint. Use the formula in step five there to decompose the flow on each edge as $\varphi_e=\sum_sa_s(\varphi_e)s$ with $a_s\ge0$ and $\sum_sa_s(\varphi_e)=\|\varphi_e\|_\infty$. A pair $(e,s)$ with $a_s(\varphi_e)>0$ is called an edge labelled $s$, of mass $a_s(\varphi_e)$; the total mass is $1$. Since $\mathbb E|Z_s|=\lambda$ for every $s\in\Sigma_d$,
+
+$$
+\lambda-c_0=\sum_{e,s}a_s(\varphi_e)\,\Delta_{e,s},\qquad \Delta_{e,s}=\mathbb E\bigl[|Z_s(\varepsilon)|\bigl(1-\operatorname{sgn}Z_s(\varepsilon)\,r_\varepsilon(e)\bigr)\bigr]\ge0 .
+$$
+
+Because $d$ is odd, $|Z_s|\ge1$. Pairing the terms at $\varepsilon$ and $-\varepsilon$ gives $|r_\varepsilon(e)-\operatorname{sgn}Z_s(\varepsilon)|\le2^{d-1}\Delta_{e,s}$. Put $\eta=1/(4(d+2))$. Call a labelled edge good if $\Delta_{e,s}\le2^{1-d}\eta$ and bad otherwise. The bad edges have total mass $\beta\le2^{d-1}\delta/\eta=2^{d+1}(d+2)\delta$. The function $\operatorname{sgn}Z_s$ determines $s$ and $2\eta<2$, so an edge has at most one good label.
+
+**Step two, how labels continue.** We first record a simple fact. Let $\|D\|_1\le1$, let $Z_D\ge1-\zeta$ on a set $P$ of sign vectors, and suppose that no coordinate is constant on $P$. For each $i$ choose $\varepsilon\in P$ with $D_i\varepsilon_i=-|D_i|$; this gives $2|D_i|\le\zeta$. Hence $1-\zeta\le\|D\|_1\le d\zeta/2$, that is, $\zeta\ge2/(d+2)$.
+
+- (a) The labels of two good outgoing edges of one vertex differ in at most two coordinates.
+- (b) Let two good outgoing edges of $y$ lead to $w,w'$ with labels $s\ne s'$, and let $w$ be eliminated before $w'$. Then every good outgoing edge of $w$ has label $s'$ or $-s$.
+
+Write $r(a,b)$ for the value of $r_\varepsilon$ on the directed edge $a\to b$. Adding along the triangle gives $r(w,w')=r(y,w')-r(y,w)+Z_D$ with $\|D\|_1\le1$. Where $Z_s>0>Z_{s'}$, the bound $|r(w,w')|\le1$ gives $Z_D\ge1-2\eta$.
+
+Proof of (a). Let $s=\mathbf 1$ and let $s'$ differ from it in $k\ge3$ coordinates. For odd $k$ take all $\varepsilon$ whose sum over the differing coordinates is $1$ and whose sum over the others is $0$; for even $k$ take all $\varepsilon$ whose sum over the differing coordinates is $2$ and whose sum over the others is $\pm1$. These $\varepsilon$ satisfy $Z_s>0>Z_{s'}$, and every coordinate takes both signs on them, which contradicts $2\eta<2/(d+2)$.
+
+Proof of (b). By (a), $s$ and $s'$ differ in one or two coordinates. After a permutation and sign changes of the coordinates, both are $1$ on the other $n$ coordinates, while on the differing coordinates $s$ equals $e_0=1$ or $e_0=(-1,1)$ and $s'$ equals $-e_0$. Thus either $n=d-1\ge6$ is even, or $n=d-2\ge5$ is odd. Write $\varepsilon=(e_0,\varepsilon')$ and $\sigma=\sum_i\varepsilon'_i$, and call $\varepsilon'$ balanced if $|\sigma|\le1$. For balanced $\varepsilon'$ we have $Z_s>0>Z_{s'}$, so $Z_D(e_0,\varepsilon')\ge1-2\eta$. Averaging over $\varepsilon'$ and $-\varepsilon'$ shows that the inner product of $D$ with $e_0$ on the differing coordinates is at least $1-2\eta$, so the absolute values of the other components add up to at most $2\eta$. Therefore $Z_D(e_0,\varepsilon')\ge1-4\eta$ for every $\varepsilon'$. For unbalanced $\varepsilon'$ the numbers $Z_s$ and $Z_{s'}$ have the same sign. Altogether,
+
+$$
+r_\varepsilon(w,w')\le-1+2\eta\ \text{(balanced)},\qquad r_\varepsilon(w,w')\ge1-6\eta\ \text{(unbalanced)}.
+$$
+
+Let $w\to z$ be a good outgoing edge with label $t$. The vertices $z$ and $w'$ are adjacent or equal, so $r(z,w')=r(w,w')-r(w,z)+Z_{D'}$ with $\|D'\|_1\le1$; if they are equal, take $D'=0$, and the left side is $0$. Let $\tau$ be the inner product of $t$ with $e_0$ on the differing coordinates, let $t'$ be the part of $t$ on the other coordinates, and put $L(\varepsilon')=\langle t',\varepsilon'\rangle$, so that $Z_t(e_0,\varepsilon')=\tau+L(\varepsilon')$. Where $\varepsilon'$ is balanced and $Z_t>0$, we need $Z_{D'}\ge1-3\eta$; where it is unbalanced and $Z_t<0$, we need $Z_{D'}\le-1+7\eta$. Replacing $\varepsilon$ by $-\varepsilon$ in the second case, we see that $Z_{D'}\ge1-7\eta$ on
+
+$$
+P=\{(e_0,\varepsilon'):\varepsilon'\text{ balanced},\,L(\varepsilon')>-\tau\}\cup\{(-e_0,\varepsilon'):\varepsilon'\text{ unbalanced},\,L(\varepsilon')>\tau\}.
+$$
+
+Since $7\eta<2/(d+2)$, some coordinate is constant on $P$. As $|\tau|\le2$, every $\varepsilon'$ with $L(\varepsilon')\ge3$ occurs in $P$. For $\varepsilon'=t'$, and for $t'$ with any one coordinate reversed, $L$ equals $n$ and $n-2\ge3$. So none of the $n$ other coordinates is constant on $P$. The constant coordinate is therefore one of the differing coordinates, and one of the two sets is empty. The second set is nonempty: if $t'$ is unbalanced, it contains $\varepsilon'=t'$; if $t'$ is balanced, reversing one coordinate of the less frequent sign in $t'$ (any coordinate if both signs are equally frequent) gives an unbalanced $\varepsilon'$ with $L=n-2$. So the first set is empty. If $t'$ is not constant, take $t'_i\ne t'_j$ and a balanced $\varepsilon'$ with $\varepsilon'_i\ne\varepsilon'_j$. Exchanging these two entries changes $L$ by $4$, so one of the two vectors has $|L|\ge2$, and after a sign change if necessary we obtain a balanced vector with $L\ge2$. For odd $n$ the value of $L$ is odd, so $L\ge3$; for even $n$ we have $\tau=\pm1$. In both cases $L>-\tau$ and the first set is nonempty, a contradiction. Hence $t'=\pm(1,\dots,1)$. On balanced vectors $L$ then attains $1$ (for odd $n$) or vanishes identically (for even $n$), and emptiness of the first set forces $\tau=-2$ and $\tau=-1$, respectively. So $t$ equals $-e_0$ on the differing coordinates, which means $t=s'$ or $t=-s$.
+
+The vectors $s'$ and $-s$ differ in at least $d-2\ge5$ coordinates, so by (a) they do not both occur. In the situation of (b), therefore, the good outgoing edges of $w$, if there are any, carry a single label, and it is different from $s$.
+
+**Step three, the balance of mass.** Let $M_v^{\mathrm{out}},M_v^{\mathrm{in}}$ be the total masses of the outgoing and incoming edges of $v$, let $b_v$ be the mass of its bad outgoing edges, and let $F_v$ be the sum of $\varphi$ over its outgoing edges, which equals the sum over its incoming edges. For every $\|f\|_1\le1$,
+
+$$
+M_v^{\mathrm{in}}-M_v^{\mathrm{out}}=\sum_{\mathrm{in}}m\,(1-\langle s,f\rangle)-\sum_{\mathrm{out}}m\,(1-\langle s,f\rangle),
+$$
+
+where $m$ and $s$ are the mass and the label of a labelled edge, and every parenthesis lies between $0$ and $2$.
+
+If $v$ has good outgoing edges, let $t_v$ be the label of the one whose endpoint is eliminated last; otherwise choose $t_v$ arbitrarily. Call a good outgoing edge a branch edge if its label differs from $t_v$, and let $p$ be the total mass of all branch edges in the graph. For a branch edge $y\to w$ with label $s$, suppose that at least two labels other than $s$ occur on good outgoing edges of $y$ whose endpoints are eliminated after $w$. Then by (b) the good outgoing edges of $w$ can only have label $-s$. Let $q$ be the total mass of such branch edges in the graph and $q_y$ the mass of those at $y$.
+
+Let $w$ be a vertex entered by a branch edge. If $w$ has good outgoing edges, they carry a single label $t\ne s$; take $f=t/d$. Each unit of mass of branch edges contributes at least $2/d$, and each unit counted in $q$ contributes $2$. If $w$ has no good outgoing edge, take $f=0$; each unit contributes $1$. So $M_w^{\mathrm{in}}-M_w^{\mathrm{out}}$ is at least $2/d$ times the mass of the branch edges entering $w$, plus $1-2/d$ times the part of that mass counted in $q$, minus $2b_w$.
+
+Now let $v$ be any other vertex. If all its good outgoing labels agree in some coordinate, or if it has no good outgoing edge, then $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}\le2b_v$. Otherwise, by (a), these labels differ pairwise in at most two coordinates and have no common coordinate. This forces all the vectors $c^1,\dots,c^d$ obtained from some $c\in\Sigma_d$ by reversing one coordinate to occur, with at most $c$ itself in addition. To see this, translate one of the labels to the empty set. The others become sets of at most two elements whose pairwise symmetric differences have at most two elements and whose union consists of all coordinates. If there is no two-element set, they are all the one-element sets. If there are two-element sets, these meet pairwise, and every one-element set is contained in every two-element set. If the two-element sets do not all share one point, they form a triangle and cover only three coordinates. So they are all the two-element sets containing some fixed point. Let $\mu_v$ be the smallest of the masses of the labels $c^1,\dots,c^d$, and take $f$ to be the corresponding coordinate; then $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}\le2\mu_v+2b_v$. Order these $d$ labels by the elimination position of the last endpoint of each. All edges with one of the first $d-2$ labels are counted in $q_v$, so $q_v\ge(d-2)\mu_v$.
+
+Summing over all vertices makes the left sides cancel, and therefore
+
+$$
+\frac2d\,p+\Bigl(1-\frac2d-\frac2{d-2}\Bigr)q\le2\beta .
+$$
+
+For $d\ge7$ the parenthesis is positive, so $p\le d\beta$.
+
+Next take $f=t_v/d$ at every $v$ with good outgoing edges and $f=0$ at the other vertices. On the outgoing side, branch edges contribute at most $4/d$ per unit and bad edges at most $2$. Let $\ell$ be the total mass in the graph of the good incoming edges whose label differs from $t_v$, where all good incoming edges are counted if $v$ has no good outgoing edge. Each unit of it contributes at least $2/d$. Summing gives $\ell\le2p+d\beta\le3d\beta$.
+
+**Step four, grouping.** Let $N$ be the sum, over all vertices and all labels, of the excess of the outgoing over the incoming mass of that label, wherever it is positive. This is the label mass created along the way, and it equals the label mass that disappears. At a vertex $v$ with good outgoing edges the contribution is at most the mass of the outgoing edges with label other than $t_v$, plus the positive part of the sum of $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}$ and the mass of the incoming edges with label other than $t_v$. At a vertex without good outgoing edges it is at most $b_v$. By the estimates of the previous step,
+
+$$
+N\le\Bigl(1+\frac4d\Bigr)p+\Bigl(1-\frac2d\Bigr)\ell+4\beta\le(4d+2)\beta .
+$$
+
+Divide the label mass into groups of paths as in step five of [@rem-appe-euclidean-gap-all-dimensions], where the labels of each group form a minimal zero-sum subset of $\Sigma_d$. If the subset has $k$ vectors, its rank is $j=k-1\le d$, and the zero-sum relation is unique up to a factor. Choose $j$ linearly independent coordinate rows. The normalized coefficients $\alpha_s$ are proportional to the absolute values of the minors of order $j$. These minors have entries $\pm1$, none of them vanishes, they are multiples of $2^{j-1}$, and by Hadamard's inequality they are at most $j^{j/2}$. Hence
+
+$$
+\frac1{\alpha_s}\le1+\frac{j^{\,j/2+1}}{2^{j-1}}\le a_d,\qquad a_d=1+\frac{d^{\,d/2+1}}{2^{d-1}} .
+$$
+
+The second inequality holds because the middle expression increases with $j$: for $j\ge3$ the ratio of consecutive values of its fraction is greater than $\tfrac12\sqrt{j+1}\ge1$, and its first three values are $1$, $2$ and $\tfrac94\sqrt3$.
+
+Each unit of mass that disappears dissolves groups of total weight at most $a_d$, and the remaining mass is regrouped with the created mass. The total weight of all groups is therefore $B\le a_dN$.
+
+**Step five, contradiction.** Let one group have labels $s$ with normalized coefficients $\alpha_s$, let the path with label $s$ take $n_s$ steps with displacement $x_s$, and put $\rho_s=n_s+1+\lambda$. The estimate for closed walks on chordal graphs gives $\|x_s-x_t\|_1\le\rho_s+\rho_t$. Write $W=\sum_s\alpha_s\rho_s$ and let $k$ be the number of labels. Since $\sum_s\alpha_ss=0$, every $t$ in the group satisfies
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle=\sum_{s\ne t}\alpha_s\langle s,x_s-x_t\rangle\le\sum_{s\ne t}\alpha_s(\rho_s+\rho_t)=W+(1-2\alpha_t)\rho_t .
+$$
+
+If some $\alpha_t\ge1/2$, the right side is at most $W$. Otherwise average over $t$ with weights proportional to $\alpha_t/(1-2\alpha_t)$; the right side becomes $W\bigl(1+1/\sum_t\tfrac{\alpha_t}{1-2\alpha_t}\bigr)$. The function $x/(1-2x)$ is convex on $[0,1/2)$, so the sum in the denominator is at least $k/(k-2)$. Since $k\le d+1$,
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle\le\Bigl(2-\frac2k\Bigr)W\le\frac{2d}{d+1}\,W .
+$$
+
+Sum over all groups. The weighted numbers of steps add up to $1$, hence
+
+$$
+\lambda-\delta\le c_0\le\frac{2d}{d+1}\bigl(1+(1+\lambda)B\bigr),\qquad B\le(4d+2)\,a_d\,2^{d+1}(d+2)\,\delta .
+$$
+
+Take $\delta=1/(300\,d^{\,d/2+3})$. The inequality $2^{d+1}\le0.05\,d^{\,d/2+1}$ holds for $d=7$, and its right side grows by a factor greater than $2$ whenever $d$ increases by $1$. Hence $a_d2^{d+1}=2^{d+1}+4d^{\,d/2+1}\le4.05\,d^{\,d/2+1}$, and with $(4d+2)(d+2)\le\tfrac{270}{49}d^2$ we get $B\le1/13$. Write $C=2d/(d+1)$. For $d=7$ we have $(\lambda-C)/(C(1+\lambda))=4/51$; for $d=9$ this quotient exceeds $0.1$; for $d\ge11$ it exceeds $0.09$, because $C<2$ and $\lambda\ge A_{11}=693/256$. So $C(1+\lambda)B\le\tfrac{51}{52}(\lambda-C)$. In all these cases $\lambda-C\ge\tfrac7{16}$, so $\delta<\tfrac1{52}(\lambda-C)$, and the right side is less than $\lambda-\delta$, a contradiction. This proves the upper bound. For $d=7$ we have $300\cdot7^{13/2}<10^8$, which gives the stated $10^{-8}$; the lower bound $7/4$ comes from the table in [@rem-appe-lp-radius-insertion-projection-gap].
+
+The estimate of step five holds in every dimension $d$. Write each $F_a$ of [@rem-appe-lp-radius-insertion-projection-gap] as a combination of sign vectors, and split the resulting zero-sum mass into minimal zero-sum subsets. This gives
+
+$$
+-\sum_a\langle F_a,x_a\rangle\le\frac{2d}{d+1}\sum_ar_a\|F_a\|_\infty .
+$$
+
+So the ratio given by strands of different speeds as $T\to\infty$ is at most $2d/(d+1)$. For $d=3,7,11,15,19$ the Hadamard construction there already attains this value, and strands cannot improve the lower bounds in the table. More generally, let $d\ge7$ be odd, let an admissible gain have optimal residual $c_0$, and compute $N$ from the corresponding dual flow; then $c_0\le\tfrac{2d}{d+1}\bigl(1+(1+A_d)a_dN\bigr)$. To raise the lower bound for $\kappa_7$ above $7/4$ by a fixed amount, the label mass created along the way must therefore have a positive lower bound that does not depend on the length of the graph.
+
+Statement (b) fails for $d=5$: when two coordinates differ, $n=3$ and the only unbalanced $\varepsilon'$ are $\pm(1,1,1)$, so $w$ can have other outgoing labels. For $s=(-1,1,1,1,1)$ and $s'=(1,-1,1,1,1)$, for example, the label $(-1,1,1,1,-1)$ is possible, with both triangle defects equal to $(-\tfrac12,\tfrac12,0,0,0)$. This is why [@rem-appe-l1-five-dimensional-gap] has to check a three-level branching. In even dimensions $Z_s$ has zeros, where step one gives no value for $r_\varepsilon$, and the argument above does not apply. The constants here are explicit but not optimized, and the exact value of $\kappa_7$ is still unknown.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap] and [@rem-appe-lp-certificate-interpolation-gap]: down to $P'_d$ for $5\le d\le9$ and $d=11$, down to $p^Q_d$ (excluded) for $d=10,12,14$, down to $1.5784$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. For $d=5$ it also holds at $p=1$ and on a short segment to its right ([@rem-appe-l1-five-dimensional-gap]). It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension other than $5$, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include the uncovered part of $1\le p<P'_d$ for $5\le d\le9$ and $d=11$, $1\le p\le p^Q_d$ for $d=10,12,14$, $1\le p<1.5784$ for $d=13$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
+For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap] and [@rem-appe-lp-certificate-interpolation-gap]: down to $P'_d$ for $5\le d\le9$ and $d=11$, down to $p^Q_d$ (excluded) for $d=10,12,14$, down to $1.5784$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. For $d=5$ it also holds at $p=1$ and on a short segment to its right ([@rem-appe-l1-five-dimensional-gap]), and the same is true for odd $7\le d\le21$ ([@rem-appe-l1-odd-dimensional-gap]). It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ for $d=2,3,4$ and a segment starting at $p=1$ for even $6\le d\le22$, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include the uncovered part of $1\le p<P'_d$ for $5\le d\le9$ and $d=11$, $1\le p\le p^Q_d$ for $d=10,12,14$, the uncovered parts of $1\le p<1.5784$ for $d=13$ and of $1\le p\le p^C_d$ for odd $15\le d\le21$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
 :::
