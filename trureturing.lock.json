@@ -13840,6 +13840,19 @@
         "propext"
       ]
     },
+    "D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement.twice_agreement_card": {
+      "module": "D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement",
+      "name": "D5.S3.ConceptDynamics.Prediction.ParityToggleAgreement.twice_agreement_card",
+      "kind": "theorem",
+      "statement_id": "sha256:51aa5935c9269eb1c5e3f2e755eb9b6126a12baec0b9e7b8ee6f2300a991752d",
+      "line": 17,
+      "signature": "theorem twice_agreement_card {Assignment : Type} [Fintype Assignment] (toggle : Assignment → Assignment) (involutive : Function.Involutive toggle) (predict target : Assignment → Bool) (preserves : ∀ x, predict (toggle x) = predict x) (reverses : ∀ x, target (toggle x) ≠ target x) : 2 * (Finset.univ.filter (fun x => predict x = target x)).card = Fintype.card Assignment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/ConceptDynamics/RefinementGeometry/RefinementUltrametric.refinementDistance_ultrametric": {
       "module": "D5/S3/ConceptDynamics/RefinementGeometry/RefinementUltrametric",
       "name": "D5.S3.ConceptDynamics.RefinementGeometry.RefinementUltrametric.refinementDistance_ultrametric",
@@ -36009,6 +36022,19 @@
       "line": 98,
       "signature": "theorem two_probe_reconstruct (f : Affine) : ⟨addCell (eval f (1, 1, 1)) (eval f (0, 0, 0)), eval f (0, 0, 0)⟩ = f",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts.xor_chart_as_affine": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.FiniteAffineCharts.xor_chart_as_affine",
+      "kind": "theorem",
+      "statement_id": "sha256:dfe5bf688f7bf0f9ad048a631b665cc04edb98ce6ad958599c88a281880b595f",
+      "line": 47,
+      "signature": "theorem xor_chart_as_affine (s w : BitVec 6) : let code : Fin 4096",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]

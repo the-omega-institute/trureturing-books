@@ -23,6 +23,8 @@ $$
 
 对六位字，钉版 Mathlib 的[左消去律](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/LawfulXor/Basic.lean#L44)给出 $T_s(s)=s\oplus(s\oplus42)=42$，[右消去律](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/LawfulXor/Basic.lean#L48)给出 $T_s(T_s(w))=w$。把这个[异或置换](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/LawfulXor/Equiv.lean#L25)用[子类型等价](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Basic.lean#L263)限制到去掉焦点的集合，便得到从 $\{0,\dots,63\}\setminus\{s\}$ 到 $\{0,\dots,63\}\setminus\{42\}$ 的 63 元双射。
 
+同一个重标记也是[编码为 $1344+(s\oplus42)$ 的仿射平移](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffineCharts.xor_chart_as_affine)。三个二位数字用作 $\mathbb{F}_4^3$ 的加法坐标，乘数为 $(1,1,1)$。
+
 ### 38.57.1.2 $K$ 步聚焦的线性状态增长 $N_{\mathrm{fovea}}(K) = 63K + 1$ 对比全树 $64^K$ 指数爆炸 {#sec-ch38-57-1-2}
 
 沿着一条长度为 $K$ 的向内连续聚焦路径 $(s_1, s_2, \dots, s_K) \in \{0,\dots,63\}^K$ 逐步推进注意力时：起始未展开态（$K = 0$）仅有 `1` 枚折叠摘要节点；每向内深焦一步，仅当前落入 `42` 光圈的那 `1` 枚子喉口摘要节点被替换为 `63` 枚新分辨出的正交外围通道态与下一层 `1` 枚新子喉口节点（净增 $64 - 1 = 63$ 枚活跃态），其余全部非焦点旁支则原封不动保持单节点折叠。由此，中央凹按需展开的活跃分辨态总数 $N_{\mathrm{fovea}}(K)$ 随聚焦深度 $K$ 严格呈**一次线性增长**，同假设宇宙在后台均匀铺开全树的指数爆炸 $N_{\mathrm{full}}(K) = 64^K$ 形成悬殊对照（`手工推导` / `NUM`）：

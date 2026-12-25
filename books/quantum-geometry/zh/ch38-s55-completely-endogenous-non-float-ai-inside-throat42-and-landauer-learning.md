@@ -67,6 +67,8 @@ $$
 \end{aligned} \tag{38.55.3}
 $$
 
+在单门情形，翻转 $c_3$ 把十六个历史两两配对。翻转保持门的输入，并改变目标奇偶值，因此每对恰有一个历史与门的输出相符。[有限一致性计数定理](lean:D5/S3/ConceptDynamics/Prediction/ParityToggleAgreement.twice_agreement_card)给出每枚这样的门都恰有八次命中。
+
 同一双层奇偶树亦可直接合成为单枚 `64-bit` **`6-LUT` 序列奇偶神经元** $L_{\pi,4} = \mathtt{0x6996699669966996}$：其十六进制半字节 `6 = 0110₂`（偶背景下的异或表）与反相半字节 `9 = 1001₂`（奇背景下的同或表）按四位奇偶交错排布，使最低 `16` 位 $\mathtt{0x6996}$ 与覆盖全部 `64 / 64` 六比特上下文（$\operatorname{wt}_{\mathrm{H}}(c)\bmod 2$，其低 `32` 位 $\mathtt{0x96696996}$ 覆盖 `0..31` 且在 $c = 0$ 处精确取 `0`）的完备六位奇偶字 $L_{\pi,6} = \mathtt{0x6996966996696996}$ 在 $c \in \{0,\dots,15\}$ 上逐位重合，达成 **`16 / 16`** 精确匹配（`NUM`）。
 
 与此同时，跨层唤醒更深子喉电路并非没有代价。在有限认知翻转预算 $B = 12$ 下，每次决策唤醒 $N_{\mathrm{active}}$ 枚内部逻辑门将使观察者对外部世界的外显响应刷新率服从 $\nu_{\mathrm{cog}}(B, N_{\mathrm{active}}) := \lfloor B / (1 + N_{\mathrm{active}})\rfloor$：
@@ -143,7 +145,7 @@ $$
 
 这条上限不问用的是哪条学习规则。规则本身又有多少余地？第 `16` 拍环上恰有 `6` 个 `1`，是一条守恒律，还是式（38.55.5）碰巧如此？
 
-::: {.remark #rem-ch38-two-reversible-learners title="可逆的学习规则恰有两条，只有一条带守恒律（手工推导）"}
+::: {.remark #rem-ch38-two-reversible-learners title="可逆的学习规则恰有两条，只有对换规则守恒总汉明重量（手工推导）"}
 **手工推导。** 固定真值 $y$，只看被查的门表位 $\hat y$ 与入射辐射位 $r$。学习规则是指这对比特上的一个双射：$r=0$ 时，它总把门表位改成 $y$；本来就对的 $(y,0)$，它原样保留。记惊奇位 $\varepsilon=y\oplus\hat y$。
 
 1. **恰有两条**：一条是 $(\varepsilon,r)\mapsto(r,\varepsilon\oplus r)$，即式（38.55.5），连用三次回到原状；另一条是对换 $(\varepsilon,r)\mapsto(r,\varepsilon)$，连用两次回到原状。两条都把门表位写成 $y\oplus r$，只差送出的辐射位。
@@ -216,7 +218,7 @@ $$
 :::
 
 ::: {.remark #rem-ch38-endogenous-throat42-epistemic-boundary title="IEEE-754 浮点标准、无权重查找表与逻辑门网络、1.58-Bit 三值架构、快慢双系统、主动推理及兰道尔可逆热力学文献归属与三层认识论封账"}
-本节严格履行零形式化、零程序代码的正文三层认识论封账（对应原始命题总账 **[A213](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-222`］）：
+本节对应原始命题总账 **[A213](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-222`）。上文引用的 Lean 定理给出单门查表的奇偶预测符合计数。下文按各自的证据层级列出有限计算、文献结果、模型与开放问题。
 
 1. **十通道零浮点纯二进制精确算术总账（`手工推导` / `NUM`）**：`4 + 4 + 4 = 12-bit` 同像门层（每轴 `8` 仿射 + `8` 非线性共 `16` 表）、`96` 字节双层 `6-LUT` 容量、`(2 × 2) - 1 = 3` 穿孔三值双射、四步奇偶 $\pi_4$ 上 `0 / 16` 枚单门达成满分（每门 `8 / 16`）对比双层 `XOR` 树与 $L_{\pi,4}=\mathtt{0x6996699669966996}$（在 `0..15` 上与完备 `64 / 64` 六位奇偶字 $L_{\pi,6}=\mathtt{0x6996966996696996}$ 重合）的 `16 / 16` 分离、$B = 12$ 下 `6 → 3`（`2 : 1`）认知刷新比、单轴学习 `256 / 256` 双射、`16` 拍新鲜视界（`Ticks 1..16`）内冷初态 `0xAAA → 0xE76` 的 `[1,1,2,0,1,1,0,0]` 收敛、`Ticks 6..16` 保持 `0xE76`、$R_{48}^{(16)} = \mathtt{0x140CA}$ 的 `6` 比特汉明权重与 `16` 拍逆演化 `69 / 69` 比特精确复原（及第 `17` 拍回绕 `0xE76 → 0xE66`）、以及全 `1` 环 `16` 拍视界下第 `4` 拍抵达并在 `Ticks 4..16`（含第 `8` 拍）保持补码 `0x189`（$R_{48}^{(16)}=\mathtt{0x335}$，第 `17` 拍回绕 `0x189 → 0x199`，[@ex-ch38-endogenous-throat42-ten-channel-audit]），均由有限整算术完备核实；
 2. **外部计算机算术、离散神经网络、认知双系统、主动推理与信息热力学文献归属（文献结果）**：二进制浮点舍入与非结合算术规范归属 *IEEE Standard for Floating-Point Arithmetic*（IEEE Std 754-2019, 2019）；基于随机存取查找表（`LUT`）的无权重布尔神经网络归属 I. Aleksander 与 H. Morton（*An Introduction to Neural Computing*, Chapman & Hall, 1990）；深层离散逻辑门网络归属 F. Petersen, C. Borgelt, H. Kuehne 与 O. Deussen（*Adv. Neural Inf. Process. Syst.* 35, 2006–2018, 2022）；`1.58-bit` 三值极性权重 $\{-1,0,+1\}$ 语言架构归属 S. Ma 等（arXiv:2402.17764, 2024）；快直觉（系统 1）与慢审思（系统 2）认知带宽分野归属 D. Kahneman（*Thinking, Fast and Slow*, 2011）；最小化惊奇的主动推理自由能原理归属 K. Friston（*Nat. Rev. Neurosci.* 11, 127–138, 2010）；热库不可逆逻辑擦除的热耗散下界与贝内特历史辅助拷贝可逆计算嵌入归属 R. Landauer（*IBM J. Res. Dev.* 5, 183–191, 1961）与 C. H. Bennett（*IBM J. Res. Dev.* 17, 525–532, 1973）；
