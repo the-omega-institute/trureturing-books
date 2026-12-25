@@ -196,7 +196,7 @@ $$
 \frac{153225}{100000}<C_{\mathrm{Hilb}}^*\le\frac{241361}{100000}.
 $$
 
-The exact coefficient remains open. See [@prob-appe-hilbert-global-optimal]. The next section raises the lower bound to $1.5507$.
+The exact coefficient remains open. See [@prob-appe-hilbert-global-optimal]. The next section raises the lower bound to $1.558$.
 
 ## E.8.1.11.6 Simplex Trees with Early Disconnection
 
@@ -263,10 +263,10 @@ The table below is an integer certificate with $h=7$ and $(d_0,\dots,d_6)=(3,4,6
 | $g_{46}$ | $-76,\,-34,\,-255,\,-36,\,-1681,\,-898$ | $-8,\,-3,\,-25,\,-2,\,-79,\,-27$ |
 | $g_{56}$ | $-82,\,-37,\,-276,\,-45,\,-57,\,-1897$ | $-9,\,-4,\,-30,\,-2,\,-6,\,-103$ |
 
-**Computer-assisted proof.** The numbers in the table satisfy all the inequalities, and the largest upper bound for a squared curl norm is $0.999126$. From $N=1.540102$ and $\Lambda\le1.000998$ it follows that $C_{\mathrm{Hilb}}^*>1.538$. A certificate of the same kind with $17$ levels, in units of $10^{-5}$, is longer and is not listed here. It has $N=1.5506811309$ and $\Lambda\le0.999984$. Hence
+**Computer-assisted proof.** The numbers in the table satisfy all the inequalities, and the largest upper bound for a squared curl norm is $0.999126$. From $N=1.540102$ and $\Lambda\le1.000998$ it follows that $C_{\mathrm{Hilb}}^*>1.538$. A certificate of the same kind with $40$ levels, in units of $10^{-6}$, is longer and is not listed here. It has $N>1.558262$ and $\Lambda<1.000018$. Hence
 
 $$
-1.5507<C_{\mathrm{Hilb}}^*\le2.41361.
+1.558<C_{\mathrm{Hilb}}^*\le2.41361.
 $$
 
 Programs that share no code checked both certificates in integer arithmetic. One kind checks the coefficient inequalities above and $N>R\Lambda$. The other computes the triangle curls directly on words and prefixes and checks chordality and the balance of the flow. The proposition above supplies the step from a certificate to a finite chordal graph, and it depends on the frozen word-core crossing theorem.
