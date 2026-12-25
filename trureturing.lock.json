@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cbb061c5837e779c18d1b8f427a92c78b2c83a8b",
-  "pinned_at": "2026-12-24T20:46:53Z",
+  "commit": "1b2df0919cecb0d346dcf8ae41e4f156a3ff6c46",
+  "pinned_at": "2026-12-25T00:10:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12520,6 +12520,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FourPatternParityFill.rectangle_four_patterns": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourPatternParityFill",
+      "name": "D5.S3.Combinatorics.Polycubes.FourPatternParityFill.rectangle_four_patterns",
+      "kind": "theorem",
+      "statement_id": "sha256:50159dac06c02b5bb8b53bd6eb1a459fb8dec23cff5f63be60f930406f20c67f",
+      "line": 680,
+      "signature": "theorem rectangle_four_patterns {d k : ℕ} (L₀ R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L₀ R) (M : Finset (Finset (Fin k))) (hm : M.card = 4) (hb : (mixed M).card ≤ 4) (hanti : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FourRowParityFill.four_group_rounding": {
       "module": "D5/S3/Combinatorics/Polycubes/FourRowParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.FourRowParityFill.four_group_rounding",
@@ -12537,8 +12550,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.compressed_rectangle_scores",
       "kind": "theorem",
-      "statement_id": "sha256:a13d31df919cdd431216670044b2d162ad5154acd198917f078bedaa9ab16668",
-      "line": 276,
+      "statement_id": "sha256:299de692198505a0217197165944ac7c9f03c906129c2b7c489445dd8382d0d8",
+      "line": 277,
       "signature": "theorem compressed_rectangle_scores {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (v : ℤ) : let T",
       "axioms": [
         "Classical.choice",
@@ -12550,8 +12563,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.rectangle_signed_group_rounding",
       "kind": "theorem",
-      "statement_id": "sha256:a13d31df919cdd431216670044b2d162ad5154acd198917f078bedaa9ab16668",
-      "line": 434,
+      "statement_id": "sha256:299de692198505a0217197165944ac7c9f03c906129c2b7c489445dd8382d0d8",
+      "line": 435,
       "signature": "theorem rectangle_signed_group_rounding {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) : let T",
       "axioms": [
         "Classical.choice",
@@ -12641,8 +12654,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill",
       "name": "D5.S3.Combinatorics.Polycubes.OddClassBoundaryFill.odd_rectangle_cutoffs",
       "kind": "theorem",
-      "statement_id": "sha256:3e3079180044b127eea073191f0ef6ad19037ba85b14c68bded6a282a870ed5f",
-      "line": 790,
+      "statement_id": "sha256:b521ba543433c136f6c0d2959d39615d5c4dca54c590131c437786863c54bb60",
+      "line": 795,
       "signature": "theorem odd_rectangle_cutoffs {d k : ℕ} (L R : Fin d → ℕ) (D h : ℕ) (e : Fin k ≃ Axis L R) (A B : Finset (Fin k)) (hAB : ¬ A ⊆ B) (hcard : (A \\ B).card ≤ (B \\ A).card) (hF : ∀ S, 2 * (D : ℤ) - baseCapacity L R ≤ 2 * (∑ i ∈ S, marginGap L R (e i)) - ∑ i, marginGap L R (e i) ↔ A ⊆ S ∨ B ⊆ S) : let r : ℤ",
       "axioms": [
         "Classical.choice",

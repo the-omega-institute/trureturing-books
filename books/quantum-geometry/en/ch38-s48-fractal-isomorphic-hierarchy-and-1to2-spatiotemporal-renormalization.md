@@ -755,6 +755,50 @@ The full proof is checked by the Lean kernel.
 
 The bound is attained with left margins all one, right margins $(2,3,4,4,6)$, $D=13$ and $r=3$. The gaps $(1,2,3,3,5)$ give demand eight and minimal positive sets $\{1,2,3\}$, $\{0,1,4\}$, $\{2,4\}$ and $\{3,4\}$, using zero-based indices. Each axis has a distinct mixed pattern. For aligned coordinates $(a,b,c,d,e)$, the mean of the four scores is $(e-a)/2\le 1$. The real vector $(1,1,2,2,3)$ gives score one on all four rows. If the minimum score is one, the mean is also one, forcing $a=1$ and $e=3$. Each score is at least one, so all four equal one. The row equations then give $b=1$ and $c=d=2$. The nonnegative aligned grid at radius three has only the values one and three, and its row scores are odd. The maximum of the minimum row score is therefore minus one, attained with all coordinates one. The gap is two on this rectangle.
 
+The example uses five mixed patterns. With four minimal feasible sets, a loss of two requires at least that many. With only four patterns the loss can still exceed one. It then depends on both the incidence of the groups and their multiplicities.
+
+::: {.theorem #thm-ch38-cooperative-fill-four-pattern-rounding lean="D5/S3/Combinatorics/Polycubes/FourPatternParityFill.rectangle_four_patterns" title="When four mixed patterns give loss three halves"}
+In the wall-free rectangular whole-block model, suppose that there are exactly four inclusion-minimal feasible positive sets and at most four occupied mixed patterns. Then there are exactly four mixed patterns, the rectangle is reachable and $D>k$. For each natural radius $r$, the real optimum $U(r)$ is attained at a vertex of the score polyhedron and
+
+$$
+0\le U(r)-P(r)\le\frac32.
+$$
+
+The upper bound is attained exactly when all of the following hold. The four reduced rows can be numbered as $\{0,1\}$, $\{0,2\}$, $\{0,3\}$ and $\{1,2,3\}$. The radius $r$ is odd, every mixed multiplicity $n_i$ satisfies $2n_i\le r$, and $\lfloor r/2\rfloor$ has parity opposite to $\sum_i n_i$. In every other case the loss is at most one. It is zero when $r\le 1$ or when $r$ is even and two rows are never both positive on a mixed group.
+
+For the four singleton rows the loss is zero at every radius. At even radius the loss is $\lfloor r/2\rfloor\bmod 2$ for a star and zero for every other shape. For a singleton opposite a triangle, write $L$ for the largest leaf multiplicity and $C$ for the common offset of unanimous groups. At odd radius the grid optimum is $C-L-1$. The real optimum is $C-L-1$ at radius one and $C-L$ at every odd radius at least three.
+
+The two star optima have explicit formulas. Let $e=r\bmod 2$, $L=e\max(n_1,n_2,n_3)$ and $m=\lfloor r/2\rfloor$. Then
+
+$$
+\begin{aligned}
+U(r)-C&=\min(r/2,r-L),\\
+P(r)-C&=\begin{cases}
+r-L,&2L>r,\\
+m-((m-L-3e)\bmod2),&2L\le r.
+\end{cases}
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+Inclusion between rows on the mixed groups implies inclusion of the original sets, since the unanimous groups agree. By Sperner's theorem, three groups allow at most three incomparable sets. The empty set is infeasible, so even the total capacity from the smaller margins falls short of $D$. Each bilateral axis contributes at least one, giving $D>k$.
+
+There are six four-element antichains on four positions up to relabelling. Given a singleton, the other three rows must be the three remaining singletons or the three pairs on the remaining positions. Taking complements handles a triple. If all rows are edges, the two missing edges either meet or are disjoint. A cycle is impossible because its two opposite edges have the same total weight as the two losing diagonals. Two incomparable patterns cannot both contain multiple axes. Swapping one axis between two minimal sets that distinguish the patterns would make both results infeasible and require each exchanged weight to exceed the other.
+
+The five remaining shapes consist of the singletons, their complements, a singleton opposite a triangle, three pairs sharing a center opposite a triple, and a triangle with a pendant edge. For a star or a singleton opposite a triangle the center has only one axis. To see this, remove the common contribution and write $A$ for the center, and $u,v,z$ for the leaf weights, setting the omitted term $u$ to zero in the singleton and triangle case, where only the two leaves of weights $v,z$ enter this comparison. The winning sets have weights $w(A)+u$ and $u+v+z$. If the center had more than one axis, both $w(A)-w_i+u+v$ and $w_i+u+z$ would be losing weights. The first comparison gives $w_i>v$, and the second gives $w_i<v$.
+
+In a star the four scores after subtracting $C$ sum to twice the center. The two pairs omitting the largest leaf average to the center minus that leaf. These give the upper bounds $r/2$ and $r-L$ for $U(r)-C$. If $2L\le r$, take the center at $r$ and the leaves at $r/2$ for the real optimum. At most one leaf can contain several axes. The grid scores above the offset therefore have the parity of $L+3e$. Put $p=m-((m-L-3e)\bmod 2)$. Taking the largest leaf at $r-p$ and the other two at the smallest integer of parity $e$ at least $p$ attains this grid bound. If $2L>r$, keep the largest leaf at $L$ and take both other leaves at a common legal value between $r-L$ and $L$. Both optima then equal $r-L$ above the offset.
+
+For singleton rows the lower endpoints suffice. At even radius, a disjoint pair in either triangle case gives an upper bound attained by the zero mixed vector. For the complements of singletons there are at least three single-axis groups. Averaging two rows bounds the score above the offset by $2r$. At even radius, taking every group at $r$ attains this bound. For the singleton opposite a triangle, at radius one all coordinates are fixed at the group sizes. The singleton has score $C+1-(L+2)=C-L-1$, and the three edge scores are at least this large. For odd radius at least three, the singleton and the edge omitting the largest leaf have mean at most $C-L$. The center at two and the leaves at their lower endpoints attain that bound. Grid parity excludes equality, and the center at one attains $C-L-1$. The pendant edge uses a balanced split of two group sums, and the complements use endpoints and nearest neighbors. The continuous witnesses attain their bounds in the mixed-coordinate polyhedron. Exact compression restores the unanimous offset and lifts the parity-grid witnesses to the original grid.
+
+The full proof is checked by the Lean kernel.
+:::
+
+With left margins all one, right margins $(3,2,2,2)$ and $D=7$, the minimal sets are $\{0,1\}$, $\{0,2\}$, $\{0,3\}$ and $\{1,2,3\}$. At radius three the real optimum is $3/2$ and the optimal minimum grid score is zero. At radius two the real optimum is one and the grid optimum is zero. At radius five the real optimum is $5/2$ and the grid optimum is two. The same star thus realizes losses $3/2$, one and $1/2$.
+
+To see the effect of multiplicity, take left margins all one, right margins $(7,3,3,4,4)$ and $D=14$. The four minimal sets are $\{0,1,2\}$, $\{0,3\}$, $\{0,4\}$ and $\{1,2,3,4\}$. Axes one and two form a single group. The reduced rows are the same star, now with multiplicities $(1,2,1,1)$. At radius five the real optimum is still $5/2$. The sum of the multiplicities is odd while $\lfloor 5/2\rfloor=2$ is even, so the grid optimum is one and the loss is $3/2$.
+
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
