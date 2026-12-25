@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dac7298b7187c139bdb595a6ba9a790199c7024a",
-  "pinned_at": "2026-12-25T11:33:53Z",
+  "commit": "d43f4904eca4a8551e25ad491578bce1c9ed7f1e",
+  "pinned_at": "2026-12-25T11:48:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12528,6 +12528,32 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum.original_rectangle_loss": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowRadiusSpectrum.original_rectangle_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:2f3862cf8fb89b0a91cd97bff7e1dc5af31fc198245314e28947e0393f08f305",
+      "line": 382,
+      "signature": "theorem original_rectangle_loss (r : ℕ) : ∃ hS : (signFamily exampleLeftMargins exampleRightMargins 10).Nonempty, ∃ x ∈ (realScoreBox r).extremePoints ℝ, (∀ y ∈ realScoreBox r, y none ≤ x none) ∧ x none - (gridLevel (signFamily exampleLeftMargins exampleRightMargins 10) hS r : ℝ) = if r = 1 then 0 else (![0, 5 / 3, 4 / 3, 1, 2 / 3, 7 / 3] : Fin 6 → ℝ) ⟨r % 6, Nat.mod_lt _ (by decide)⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum.original_rectangle_optima": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowRadiusSpectrum.original_rectangle_optima",
+      "kind": "theorem",
+      "statement_id": "sha256:2f3862cf8fb89b0a91cd97bff7e1dc5af31fc198245314e28947e0393f08f305",
+      "line": 348,
+      "signature": "theorem original_rectangle_optima (r : ℕ) : ∃ hS : (signFamily exampleLeftMargins exampleRightMargins 10).Nonempty, ∃ x ∈ (realScoreBox r).extremePoints ℝ, (∀ y ∈ realScoreBox r, y none ≤ x none) ∧ x none = (if r = 1 then -1 else 2 * (r : ℝ) / 3) ∧ gridLevel (signFamily exampleLeftMargins exampleRightMargins 10) hS r = (if r % 2 = 0 then 2 * ⌊(r : ℝ) / 3⌋ else 4 * ((r / 6 : ℕ) : ℤ) + (if r % 6 = 1 then -1 else 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding.rectangle_sharp_loss": {
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpRounding.rectangle_sharp_loss",
@@ -12545,7 +12571,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpness",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpness.rectangle_loss_attained",
       "kind": "theorem",
-      "statement_id": "sha256:4508dc54afc6fe97dc579ca68d35dfc306d20a9734c15f8b8a103c65a1ff729b",
+      "statement_id": "sha256:5722e8e659625623f1c4eb47f1c8ebd4d8f63c674016f3c46cb10422f9158284",
       "line": 133,
       "signature": "theorem rectangle_loss_attained : let lo (W : mixed exampleCover) : ℝ",
       "axioms": [
