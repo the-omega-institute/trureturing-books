@@ -621,7 +621,7 @@ Attaining the bound depends on the fractional parts of four mixed coordinates at
 ::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-equality lean="D5/S3/Combinatorics/Polycubes/FiveRowEquality.rectangle_exceptional_shape_iff" title="Equality in the sharp five-row bound"}
 Let the distance $D$ and radius $r$ be natural numbers. Suppose a nonempty family of at most five feasible positive sets covers every feasible positive set by inclusion. Let $U(r)$ be the real mixed-group optimum and $P(r)$ the original-grid optimum. Fix any maximizing extreme point of the real score polyhedron. Subtract the lower endpoint from each mixed coordinate and halve it. Orient each fractional coordinate from its nearest integer toward the point.
 
-The loss $U(r)-P(r)$ is $7/3$ if and only if exactly four coordinates are fractional, their distances to their nearest integers can be ordered as $(1/6,1/3,1/3,1/3)$, and the five cover rows have the following oriented signs after reordering the rows.
+The loss $U(r)-P(r)$ is $7/3$ if and only if exactly four coordinates are fractional, their distances to their nearest integers can be ordered as $(1/6,1/3,1/3,1/3)$, and in that coordinate order the five cover rows have the following oriented coefficients after reordering the rows.
 
 $$
 \begin{pmatrix}
