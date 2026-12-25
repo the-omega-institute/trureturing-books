@@ -762,7 +762,7 @@ $p$ 的每个正倍数 $r$ 都有整数增量 $cr/q$。这些步长的最早起�
 
 只要有已验证的仿射尾部递推，同一计算也可以直接使用它给出的 $q,K,c$。左余量为 $(1,1,1,1)$、右余量为 $(4,2,2,2)$ 且 $D=7$ 时，方向可行当且仅当首轴取正，或后三轴均取正。令 $u=b-1$。一对互补可行方向在每个探点至少能节省 $2u$。当 $u$ 为偶数时，各坐标均为 $u/2$ 的探点取到这个界。当 $u$ 为奇数且 $u\ge3$ 时，首坐标为 $(u-3)/2$、后三个坐标均为 $(u-1)/2$ 的探点也取到该界。宽度为二时，首轴取正允许后三轴各节省一拍，而全零探点把节省量限制在三拍。因此时刻判据给出 $F_2=11$，其余正宽度均有 $F_b=5b+2$，从而 $p=1$，$B_\ast=3$。 步长二、四和十二的最终增量分别为 $10$、$20$ 和 $60$ 拍。从边长二出发，实际增量分别为 $F_4-F_2=11$、$F_6-F_2=21$ 和 $F_{14}-F_2=61$ 拍。这是 [@thm-ch38-cooperative-fill-complementary-family] 中 $m=3$ 的情形。
 
-若只将右余量改为 $(3,2,2,2)$，奇偶参数族定理给出 $F_b=5b+2+\lfloor(b-1)/4\rfloor$。最小步长为 $4$，增量为 $21$，递推从宽度 $1$ 起成立。 [对这些精确时刻做二分查找](lean:D5/S3/Combinatorics/Polycubes/FillShiftOnsetSearch.star_and_triple_onset)同样返回一。
+若只将右余量改为 $(3,2,2,2)$，奇偶参数族定理给出 $F_b=5b+2+\lfloor(b-1)/4\rfloor$。最小步长为 $4$，增量为 $21$，递推从宽度 $1$ 起成立。 取经验证的阈值 $K=33$，[对这些精确时刻做二分查找](lean:D5/S3/Combinatorics/Polycubes/FillShiftOnsetSearch.star_and_triple_onset)同样返回一。
 
 ::: {.theorem #thm-ch38-cooperative-fill-five-row-common-shift lean="D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_step_twelve" title="五行包含覆盖的共同十二步平移"}
 在无墙的整块源模型中，设最近粗粒曼哈顿距离至少为双侧轴数 $k$。设存在一个由至多五个可行正集组成的非空族，使每个可行正集都包含这个族的一个成员。记 $F_b$ 为最早可达的满铺时刻，置 $M=\operatorname{lcm}(1,\ldots,(k+1)!)$。则存在取决于实例的整数 $a$，使
