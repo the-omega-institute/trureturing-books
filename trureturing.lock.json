@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "970621ec50712cfdad2c6cf343815352d9e0c7ad",
-  "pinned_at": "2026-12-25T14:20:25Z",
+  "commit": "508d975e78281ba6062d1200914a420293f05275",
+  "pinned_at": "2026-12-25T15:27:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13012,6 +13012,32 @@
       "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
       "line": 792,
       "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset.two_cover_even_shift_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoRowWidthOnset.two_cover_even_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b914507d8d697d118db6fbb0b0894c26d28ebc435ad4db8fc4d00068ed1244f5",
+      "line": 250,
+      "signature": "theorem two_cover_even_shift_iff {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hA : (signFamily L R D).Nonempty) (hD : (bilateralAxes L R).card ≤ D) (S T : Finset (Fin k)) (ha : 0 < (S \\ T).card) (hsize : (S \\ T).card ≤ (T \\ S).card) (hsub : ({S,T} : Finset (Finset (Fin k))) ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ U ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ V ∈ ({S,T} : Finset (Finset (Fin k))), V ⊆ U) (F : ℕ → ℕ) (hF : ∀ w > 0, AttainableBy L R w D (F w) ∧ ∀ n, AttainableBy L ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset.two_row_exact_width_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoRowWidthOnset.two_row_exact_width_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:b914507d8d697d118db6fbb0b0894c26d28ebc435ad4db8fc4d00068ed1244f5",
+      "line": 339,
+      "signature": "theorem two_row_exact_width_onset {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (S T : Finset (Fin k)) (ha : 0 < (S \\ T).card) (hsize : (S \\ T).card ≤ (T \\ S).card) (hsub : ({S,T} : Finset (Finset (Fin k))) ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ U ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ V ∈ ({S,T} : Finset (Finset (Fin k))), V ⊆ U) (F : ℕ → ℕ) (hF : ∀ w > 0, AttainableBy L R w D (F w) ∧ ∀ n, AttainableBy L R w D n → F w ≤ n) (q K : ℕ) (hq₀ : 0 < q) (hq : Even q) (hK : 0 < K) ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
