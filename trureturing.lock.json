@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b2f522051c115f47230c17ae5ef5e72a516db6e6",
-  "pinned_at": "2026-12-25T05:13:10Z",
+  "commit": "db00542eca4ae951dfc27b4019c9061aa8a136a0",
+  "pinned_at": "2026-12-25T08:01:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12481,6 +12481,45 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius.rectangle_even_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowEvenRadius.rectangle_even_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:134085b12a516b01fa2b529924c36ebc44f61e580d47ecd4030572caf94224bf",
+      "line": 694,
+      "signature": "theorem rectangle_even_floor {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) (hr : r % 2 = 0) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding.rectangle_sharp_loss": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpRounding.rectangle_sharp_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:425ec3400da65111e1a5599eb9c34a13c8e640f5d4c1afd3b2f0b9989ed8d321",
+      "line": 482,
+      "signature": "theorem rectangle_sharp_loss {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowSharpness.rectangle_loss_attained": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpness",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpness.rectangle_loss_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:4508dc54afc6fe97dc579ca68d35dfc306d20a9734c15f8b8a103c65a1ff729b",
+      "line": 133,
+      "signature": "theorem rectangle_loss_attained : let lo (W : mixed exampleCover) : ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FiveRowVertex.common_denominator_vertex": {
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowVertex",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowVertex.common_denominator_vertex",
@@ -12550,8 +12589,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/FourRowEvenRadius",
       "name": "D5.S3.Combinatorics.Polycubes.FourRowEvenRadius.rectangle_even_radius",
       "kind": "theorem",
-      "statement_id": "sha256:dc2037f1f9145229c54756c468d9f013b8d026104e22547707323656d6809990",
-      "line": 141,
+      "statement_id": "sha256:f2f8a85c6c0f8da74ba088c7d56d0336cbe3211a22334e1b689e4cfc460bee01",
+      "line": 143,
       "signature": "theorem rectangle_even_radius {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 4) (hr : r % 2 = 0) : let F",
       "axioms": [
         "Classical.choice",
