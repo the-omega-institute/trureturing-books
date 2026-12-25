@@ -818,3 +818,25 @@ $$
 :::
 
 沿奇数 $m$，即使最小步长始终为一，最早宽度仍等于 $m$，可以任意大。这里改变的是维数与矩形，每个固定维数仍满足前述显式稳定界。
+
+两个不可比较的覆盖行有公共轴或并集外的轴时，也能确定最早稳定边长。沿用无墙整块源模型。设每个可行正轴集合都包含两个不可比较的可行集合 $S,T$ 中的一个，且 $|S\setminus T|\le |T\setminus S|=m$。记 $c=|S\cap T|$，$d$ 为 $S\cup T$ 之外的双侧轴数，$D$ 与 $k$ 仍表示最近距离和双侧轴数。
+
+在双侧轴上采用对齐符号。正号选择较大的边距，相等时选择右边距。以两个边距之差的绝对值作为该轴符号的权重。当带符号的加权和至少为 $2D-B$ 时，该方向可行，其中 $B$ 在每条双侧轴上计入两个边距之和，在其余各轴上计入可用边距的两倍。该方向的正集是对齐符号为正的双侧轴集合。对每个正边长 $b$，$F_b$ 是矩形内某个整块源族填满整个目标块所需的最少步数。该源族到目标的最近粗格曼哈顿距离恰为 $D$。
+
+::: {.theorem #thm-ch38-two-row-width-onset lean="D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset.two_row_exact_width_onset" title="两行覆盖的偶数步长最早稳定边长"}
+给定正偶数步长 $q$ 和正起始边长 $K$，递推 $F_{b+q}=F_b+g$ 在所有 $b\ge K$ 上有恒定增量，当且仅当
+$$
+K\ge m-((m+1)\bmod 2).
+$$
+最小的 $K$ 是不超过 $m$ 的最大奇数。
+:::
+
+::: {.proof}
+在偶半径 $r$ 的非负分组得分盒中，两个覆盖行得分取平均，独占坐标的贡献相消，剩余得分至多为 $cr$。把公共坐标置于 $r$、其余坐标置于零，即在奇偶网格上达到此值。在奇半径，[奇格点定理](lean:D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs)给出 $|S\setminus T|=1$ 以及
+$$
+P(r)=cr-d-\max\bigl(m-r,(m+1)\bmod 2\bigr).
+$$
+对正偶数步长，[逐宽度判据](lean:D5/S3/Combinatorics/Polycubes/TwoRowWidthOnset.two_cover_even_shift_iff)给出偶半径处立即达到最终增量 $(q/2)(2D-k+c)$。奇半径处的增量达到最终值，当且仅当 $m-r\le (m+1)\bmod 2$。代入 $r=b-1$ 得到最早稳定边长。在足够大的正奇数边长处，已知精确增量固定了整段尾部若恒定时的增量值。
+:::
+
+由于 $m+1\le k$，这类矩形中最大的最早稳定边长为 $\max(1,2\lfloor k/2\rfloor-1)$。[互补边距族](#thm-ch38-cooperative-fill-complementary-family)取 $m=k-1$ 达到此值。其左边距全一、右边距 $(k,2,\ldots,2)$ 且 $D=2k-1$。前面的互补判据也给出了该族的奇数步长情形。
