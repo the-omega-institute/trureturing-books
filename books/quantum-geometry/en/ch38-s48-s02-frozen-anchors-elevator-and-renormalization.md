@@ -745,6 +745,26 @@ Any verified affine tail recurrence can supply $q,K,c$ to the same computation. 
 
 With right margins $(3,2,2,2)$ and the same left margins and distance, the parity-family theorem gives $F_b=5b+2+\lfloor(b-1)/4\rfloor$. The least shift is $4$ with gain $21$, and the recurrence starts at width $1$.
 
+::: {.theorem #thm-ch38-cooperative-fill-five-row-common-shift lean="D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_step_twelve" title="A common twelve-width shift for five-row covers"}
+In the wall-free whole-block source model, let the nearest coarse Manhattan distance be at least the number $k$ of bilateral axes. Suppose a nonempty family of at most five feasible positive sets covers the feasible positive sets by inclusion, so that every feasible set contains a member of the family. Write $F_b$ for the earliest attainable full-target tick and let $M=\operatorname{lcm}(1,\ldots,(k+1)!)$. For some integer $a$ depending on the instance,
+$$
+F_{b+12}=F_b+a
+$$
+at every positive odd width and at every width $b\ge3kM+1$.
+:::
+
+::: {.proof}
+Let $U_2$ be the grouped real optimum at radius two. At radius $2j$ the real optimum is $jU_2$, and the original grid score is $P(2j)=2\lfloor jU_2/2\rfloor$. At radius two, the gap from $U_2$ to the integer grid score is $0$, $2/3$, $1$, or $4/3$, so $3U_2$ is an integer. Thus $P(2j+12)-P(2j)=6U_2$. The least-tick identity turns this into the same exact tick gain at every positive odd width, since the radius is one less than the width.
+
+At other widths, concatenating the optimal radius-twelve probe gives at least the same gain. Beyond the dimension-only cutoff, compare repeated twelve-width shifts with the general affine recurrence over a common interval. The exact gain along the odd widths fixes the rate, so the lower bound at the remaining widths must be an equality.
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-least-common-shift lean="D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_width_shift_iff" title="Twelve is the least positive common eventual shift"}
+A positive width shift $q$ gives an eventual constant gain on every rectangle in this class exactly when $12\mid q$. The gain and cutoff may depend on the rectangle. For the four-row star with left margins all one, right margins $(3,2,2,2)$ and distance seven, the exact ticks along widths $1+4m$ are $7+21m$. For the sharp five-row rectangle, the ticks along widths $1+6m$ are $10+47m$. Comparing each of these formulas with an eventual shift $q$ over a common width interval forces $4\mid q$ and $6\mid q$, respectively. Iteration of the twelve-width recurrence gives every multiple of twelve.
+:::
+
+Early even widths can have a different gain. With all left margins one, right margins $(4,2,2,2)$ and $D=7$, the frozen complementary margin profile gives $F_2=11$ and $F_{14}=72$. The eventual gain for a shift of twelve is $60$ ticks, and its first starting width is three. The example is the case $m=3$ of [@thm-ch38-cooperative-fill-complementary-family].
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}
