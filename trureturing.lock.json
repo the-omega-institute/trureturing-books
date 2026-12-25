@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d8e1ad71f8bf8d6b4c8919adb066f104d9e37c08",
-  "pinned_at": "2026-12-25T06:31:58Z",
+  "commit": "db00542eca4ae951dfc27b4019c9061aa8a136a0",
+  "pinned_at": "2026-12-25T08:01:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12485,9 +12485,35 @@
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowEvenRadius.rectangle_even_floor",
       "kind": "theorem",
-      "statement_id": "sha256:6618f91c0c6b70aa09f56dfc90b5e52df9f435eb729c42520d3570a92a74a0c5",
-      "line": 693,
+      "statement_id": "sha256:134085b12a516b01fa2b529924c36ebc44f61e580d47ecd4030572caf94224bf",
+      "line": 694,
       "signature": "theorem rectangle_even_floor {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) (hr : r % 2 = 0) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding.rectangle_sharp_loss": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpRounding.rectangle_sharp_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:425ec3400da65111e1a5599eb9c34a13c8e640f5d4c1afd3b2f0b9989ed8d321",
+      "line": 482,
+      "signature": "theorem rectangle_sharp_loss {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowSharpness.rectangle_loss_attained": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpness",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpness.rectangle_loss_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:4508dc54afc6fe97dc579ca68d35dfc306d20a9734c15f8b8a103c65a1ff729b",
+      "line": 133,
+      "signature": "theorem rectangle_loss_attained : let lo (W : mixed exampleCover) : ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
