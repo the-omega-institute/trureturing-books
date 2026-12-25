@@ -558,6 +558,17 @@ For a rectangle with four covering sets and $D\ge k$, use the mixed-group aggreg
 
 The midpoint condition tests the corners obtained by keeping the other coordinates fixed. For a signed-box example, use the even grid of $[0,2]^3$ and the scores $a+b+c-2$, $a-b+c$, $-a+b+c$ and $-a-b-c+2$. The first and fourth scores sum to zero, giving a real upper bound of zero. All four rows are tight at $(1,1,0)$, and their equality equations on the face $c=0$ determine that vertex. The adjacent grid corners on this face have minimum score $-2$. The grid vector $(0,0,2)$ has minimum score zero and attains the real bound.
 
+::: {.theorem #thm-ch38-cooperative-fill-four-row-even-radius lean="D5/S3/Combinatorics/Polycubes/FourRowEvenRadius.rectangle_even_radius" title="The rounding loss at even radius"}
+Let $r$ be even and suppose a nonempty family of at most four feasible positive sets covers all feasible positive sets by inclusion. Use the real mixed-group score box and the original rectangular grid, with respective optimal scores $U(r)$ and $P(r)$. The real maximum is attained at an extreme point. At every such optimizer exactly one of two cases occurs.
+
+- All mixed coordinates are even integers, and $U(r)=P(r)$.
+- There are exactly three strictly interior mixed coordinates, all odd integers. All other mixed coordinates are even endpoints, and $U(r)=P(r)+1$.
+
+The number of mixed groups is arbitrary, and the distance may be any natural number.
+:::
+
+At even radius, each mixed interval is $[0,n_W r]$, and the unanimous groups contribute a common even offset $C$. Subtract $C$ from the score and divide the score and mixed coordinates by two. In the scaled box the tight row differences on the interior coordinates give a full-rank zero-one system of order at most three. A nonsingular minor has determinant of absolute value one or two. In the second case a nonzero kernel vector modulo two has all three entries odd. The [half-integral vertex theorem](lean:D5/S3/Combinatorics/Polycubes/FourRowVertex.half_grid_vertex) therefore gives either integral coordinates and score, or three interior odd halves and an odd-half score. Doubling the integral case gives a legal even grid vector. In the other case $U(r)-C$ is odd. The original grid has even scores, and the four-row bound restricts the odd difference to one. The star above at radius two attains this loss. The even-radius hypothesis supplies the integral scaled endpoints and the common grid parity.
+
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
