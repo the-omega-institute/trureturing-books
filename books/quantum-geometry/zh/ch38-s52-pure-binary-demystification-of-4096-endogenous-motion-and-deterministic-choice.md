@@ -40,6 +40,8 @@ $$
 \Pi_{12\to 3}(w_{\mathrm{out}}, w_{\mathrm{in}}) \;:=\; \mathbf{n}_{\mathrm{out}} \oplus \mathbf{n}_{\mathrm{in}} \;\in\; \mathbb{B}^3, \qquad \forall \mathbf{t} \in \mathbb{B}^3,\quad \bigl\lvert\Pi_{12\to 3}^{-1}(\mathbf{t})\bigr\rvert \;=\; 8 \times 8 \times 8 \;=\; 2^9 \;=\; \mathbf{512}. \tag{38.52.3}
 $$
 
+[单层奇偶读出的纤维计数](lean:D5/S3/StatisticalMechanics/CellularAutomata/BinaryGearFibers.coarse_fiber_card)给出式（38.52.3）的 $512$。固定任意一个三位读数后，外层与内层的上一帧以及外层当前帧可以独立选择，内层当前帧由外层当前帧与指定读数唯一确定。
+
 对任意目标宏观角点 $\mathbf{t} \in \mathbb{B}^3$（共 `8` 个目标），$\mathbf{p}_{\mathrm{out}} \in \mathbb{B}^3$、$\mathbf{p}_{\mathrm{in}} \in \mathbb{B}^3$ 与 $\mathbf{n}_{\mathrm{out}} \in \mathbb{B}^3$ 均可自由取遍 $8^3 = 512$ 种二元组合并唯一锁定 $\mathbf{n}_{\mathrm{in}} = \mathbf{n}_{\mathrm{out}} \oplus \mathbf{t}$，故全部 `8 / 8` 个宏观角落的逆像纤维严格等势为 **`512 = 2⁹`**（$8 \times 512 = 4096$，与[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)–[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)的秩 `3`／零度 `9` 迹塌缩严格吻合，`NUM`）。这意味着 `12 bits` 中有 `3 bits` 重新变回更高一尺度的普通三维位置像素，其余 `12 - 3 = 9 bits`（`512` 种微态）被折叠隐藏在该像素腹内充当内部环流、自旋与记忆负载（`MODEL`），从而永远闭合成 **`3 → 6 → 12 → 3 bits`** 循环齿轮：
 
 | 纯二进制位宽与空间 | 状态基数（`NUM`） | 拆穿表观“多进制”假象的纯二元真相 | 物理—计算几何职责（`MODEL`） |
@@ -125,6 +127,8 @@ $$
    \operatorname{wt}_{\mathrm{H}}\!\Bigl(42 \oplus \bigoplus_{r=1}^{K} u^{(r)}\Bigr) \bmod 2, & \bigl(\operatorname{wt}_{\mathrm{H}}(\mathbf{s}) + \operatorname{wt}_{\mathrm{H}}(\mathbf{e})\bigr) \bmod 2 = 0,
    \end{cases} \tag{38.52.8}
    $$
+
+   当各层的齿轮状态独立取值时，给定各层三位读数所得的纤维是[单层纤维的乘积](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Basic.lean#L413)，基数为 $512^K$，各层可以指定不同读数。
 
    其中 $\operatorname{wt}_{\mathrm{H}}(m) \in \{0,\dots,9\}$ 为 `9-bit` 整数 $m \in \{0,\dots,511\}$ 的汉明权重。
 

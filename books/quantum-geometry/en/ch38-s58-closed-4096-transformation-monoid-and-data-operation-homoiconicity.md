@@ -270,6 +270,22 @@ For any two distinct coordinates $a,b$, conjugate $D$ by a determinant-one signe
 With the identity added, the group words have real entries. The set of real-entry matrices is closed in $\mathrm{SU}(64)$ and excludes $D$. The full proof is checked by the Lean kernel.
 :::
 
+::: {.theorem #thm-ch38-affine-walsh-image-dimension lean="D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.affineMonoidAlgebraHom_dimensions" title="Dimension and kernel of the affine operator representation"}
+Over any field $K$ of characteristic zero, send each encoded affine map to its computational-basis operator and extend linearly to the monoid algebra $K[\mathcal{M}_{4096}]$. This algebra homomorphism has image dimension $2{,}197$ and kernel dimension $1{,}899$.
+:::
+
+::: {.proof}
+In Walsh coordinates a matrix entry can be nonzero only if the input's nonzero coordinates are among the output's nonzero coordinates. The image contains every matrix unit allowed by this condition. On one axis the support condition allows one input when the output is zero and four inputs for each of the three nonzero outputs. The three axes therefore give $(1+3\cdot4)^3=2{,}197$ matrix units. Rank–nullity gives $4{,}096-2{,}197=1{,}899$. [Walsh support criterion](lean:D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.mem_affineCoefficients_iff_walsh_support)
+:::
+
+Over the same characteristic-zero field, the one-axis image in Walsh coordinates is the full $1+3$ block lower triangular algebra. In the computational basis, the three-axis tensor equivalence sends a right-associated pure tensor to the ordered Kronecker product of the three operators. [One-axis algebra](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisWalshAlgebra.axisForwardWalshImage_iff_lowerBlock) · [Tensor action](lean:D5/S3/Quantum/Algebra/AffineWalsh/TensorFactors.affineTensorAlgebraEquiv_tmul)
+
+::: {.theorem #thm-ch38-affine-walsh-unitary-factors lean="D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.affine_unitary_factorization" title="Unitary factors by Walsh support"}
+A complex matrix $M$ on the 64 cell states belongs to the affine operator image and satisfies $M^\dagger M=I$ exactly when, after the Walsh change of basis and reindexing by zero pattern, it is the block diagonal of a unique family of unitary matrices on those sectors.
+:::
+
+Each zero Walsh coordinate contributes one index to its sector, and each nonzero coordinate contributes three. The unitary group in the affine operator image is therefore isomorphic to $\mathrm{U}(1)\times\mathrm{U}(3)^3\times\mathrm{U}(9)^3\times\mathrm{U}(27)$. [Sector sizes](lean:D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.walsh_sector_cardinality) · [Unitary-group isomorphism](lean:D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.affineUnitarySectorMulEquiv)
+
 ::: {.problem #prob-ch38-closed-4096-quantum-superposition-and-multi-cell-tensor title="Endogenous Rational Monoid-Algebra Amplitude Dynamics Beyond the 2197-Dimensional Quotient Image, Multiscale Coupled Monoid Renormalization, and Krohn-Rhodes Rank-Collapse Thermodynamics (OPEN)"}
 Extending the single-cell closed `4096` transformation monoid model $\mathfrak{M}_{4096\text{-}\star}$ to coherent quantum superpositions and coupled multi-cell networks leaves three foundational questions open (`OPEN`):
 

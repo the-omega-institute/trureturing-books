@@ -115,6 +115,12 @@ R'_{48} &:= (R_{48} \gg 3) \;\oplus\; (r_{\mathrm{out},3} \ll 45) \;=\; \lfloor 
 \end{aligned} \tag{38.55.6}
 $$
 
+在给定同一组三轴布尔定律时，[完整 69 位更新的两条逆律](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.reversible_step)适用于任意初始状态。逆步从环的高位读回出射块，恢复被改写的表行和入射块，再恢复刺激和两帧空间状态。
+
+若初始环的十六个三位块全等于同一三位字 $b$，[新鲜视界内的逐行更新律](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.uniformBath_row)对每个 $0\le n\le16$ 给出第 $n$ 步后的查找表。已经访问的行等于定律的该行异或 $b$ 在对应轴上的位，尚未访问的行保持初值。全零块给出定律位，全一块给出定律位的补码，二者均只作用于已经访问的行。第十七步起入射块可能来自先前写回的出射数据。
+
+初始浴均匀且至多运行十六拍时，[门位累计翻转数等于终点对初表的汉明距离](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.uniformBath_total_gate_flips)。若初始环为零，[最终环的汉明重量等于该翻转数](lean:D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.cold_ring_weight_eq_gate_flips)。
+
 这里整座 `69-bit` 闭宇宙的单拍逆映射 $\Upsilon^{-1}(U')$ 完全显式：先从 $R'_{48}$ 最高三位取出 $r_{\mathrm{out},3} = \lfloor R'_{48} / 2^{45}\rfloor$ 并由 $e_3 = (e'_3 - 3) \bmod 8$ 重构三轴查询行 $(s_x, s_y, s_z)$ 与外法真值 $y_3$，再逐轴调用式（38.55.5）逆映射还原旧门表 $G_{12}$、惊奇 $\varepsilon_3$ 与旧入射位 $r_{\mathrm{in},3}$，最后由 $n_3 = p'_3$、$p_3 = n'_3 \oplus \varepsilon_3$ 及 $R_{48} = 8(R'_{48} \bmod 2^{45}) + r_{\mathrm{in},3}$ 无损拼回全部 `69` 比特。
 
 在 $R_{48}$ 的有限 `16` 拍非回流视界（`Ticks 1..16`）内，从静止保持先验 $G_{12}^{(0)} = \mathtt{0xAAA} = \mathbf{2730}$ 与冷真空初态 $U_0 = (0, 0, 0, \mathtt{0xAAA}, 0)$ 出发推进 `16` 拍（$\Upsilon^{16}(U_0) = U_{16}$），呈现四项精确位算术不变量（`NUM`）：
@@ -170,6 +176,8 @@ $$
 :::
 
 ---
+
+第 $17$ 拍的环输入是第 $1$ 拍送回环中的三位字。以同一个第 $16$ 拍状态为起点，对比环更新与一次钳位更新。每条轴的门表只可能在当拍选中的一行不同，差值等于该轴的回流位与钳位位异或。若持续施加一个三位钳位字，对每种刺激都保持不变的门表，逐轴等于指定定律异或对应钳位位。全零钳位固定定律表，全一钳位固定其补码。上文的有限冷环和热环轨迹按回流块更新。[首次回绕](lean:D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation.first_wrap_gate_delta) · [钳位下的门表固定点](lean:D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation.clamped_equilibrium_iff)
 
 ## 38.55.4 完全内生智能模型 $\mathfrak{C}_{42\text{-}\mathrm{AI}}$、十通道零浮点核验总账、开放前沿与向无层无时有限观察投影的移交 {#sec-ch38-55-4}
 
