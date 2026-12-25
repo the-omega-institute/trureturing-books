@@ -840,3 +840,19 @@ For a positive even shift, the [pointwise criterion](lean:D5/S3/Combinatorics/Po
 :::
 
 Since $m+1\le k$, the largest first width among these rectangles is $\max(1,2\lfloor k/2\rfloor-1)$. The [complementary margin family](#thm-ch38-cooperative-fill-complementary-family) with $m=k-1$ attains it. It has all left margins one, right margins $(k,2,\ldots,2)$, and $D=2k-1$. The earlier complementary criterion also treats its odd shifts.
+
+An odd width shift also changes the radius parity. It can have a single gain on the whole tail when the two stabilized parity branches have the same constant term after subtracting their common linear growth.
+
+::: {.theorem #thm-ch38-two-row-odd-width-shift lean="D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift.two_row_odd_width_shift_iff" title="Exact criterion for odd shifts of two covering rows"}
+In the same fixed rectangle with two incomparable covering rows, let $m$ be the larger exclusive count and $d$ the number of bilateral axes outside both rows. For a positive odd shift $q$, a positive starting width $K$, and an integer gain $g$, the recurrence $F_{b+q}=F_b+g$ holds for every $b\ge K$ exactly when
+$$
+d=0,\qquad m\text{ is odd},\qquad K\ge m,
+\qquad 2g=q(2D-k+c).
+$$
+:::
+
+::: {.proof}
+Beyond the exact onset for a shift of two, the constant terms of $2F_{r+1}$ after subtracting $(2D-k+c)r$ differ by $d+((m+1)\bmod 2)$. At an even radius the constant term is $2D$. At an odd radius it is smaller by that difference. An odd shift can produce the same gain starting from each parity exactly when the difference vanishes. A recurrence for an odd shift also gives one for twice that shift at the same starting width, so the even-shift theorem supplies the necessary onset. When $d=0$ and $m$ is odd, both constant terms agree at every width from $m$ onward.
+:::
+
+For unit left margins and right margins $(7,4,2,2,2)$ at $D=14$, the minimal positive sets are $\{1,2\}$ and $\{1,3,4,5\}$. Every feasible direction needs the first axis, and it must take either the second axis or all three lighter axes. Here $m=3$ and $d=0$, so the least shift is one, with gain twelve from width three onward. With one more axis having both margins one and distance $D=15$, the same minimal rows leave that axis outside their union. The first width is still three, and the least shift is now two with gain twenty-five.
