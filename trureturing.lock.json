@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9d547a219da29d79cca6a84fe71840230b78f3dc",
-  "pinned_at": "2026-12-25T23:15:28Z",
+  "commit": "05784beebaf2f640ebdfa63feb203a534458dadd",
+  "pinned_at": "2026-12-25T23:53:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12567,6 +12567,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick.compact_rectangle_tick_spec": {
+      "module": "D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.CompactGroupedFillTick.compact_rectangle_tick_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:69c27b03f4c06347dc0c39913f99523063010d87b6de6a100a98e2adb9f66a5f",
+      "line": 888,
+      "signature": "theorem compact_rectangle_tick_spec {k m : Nat} (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : compactRectangleTick D r M rows = rectangleTick D r M rows ∧ compactVisitBudget r M rows ≤ (6 * (groupList M).length + 2) * (k * (r / 2) + 1) ^ m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier": {
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
@@ -13013,7 +13026,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedFillTick",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedFillTick.rectangle_tick_eq",
       "kind": "theorem",
-      "statement_id": "sha256:65f6073ba2b0c2b3e5c3bf260e4954d9aeb9e768637c2acac3f651d1d86a52d5",
+      "statement_id": "sha256:2795ffaf736504ca42e12c8dd57a3ad035feb91ef49770fe1171af554063d2e1",
       "line": 704,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
       "axioms": [
@@ -13195,7 +13208,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/RemainderFillCost",
       "name": "D5.S3.Combinatorics.Polycubes.RemainderFillCost.fastCosts_spec",
       "kind": "theorem",
-      "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
+      "statement_id": "sha256:3272794ae9542652410b934d28c8ff3b01f9a90710ed6f8e3cefe3d76570c307",
       "line": 792,
       "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
       "axioms": [
