@@ -196,4 +196,77 @@ $$
 \frac{153225}{100000}<C_{\mathrm{Hilb}}^*\le\frac{241361}{100000}.
 $$
 
-The exact coefficient remains open. See [@prob-appe-hilbert-global-optimal].
+The exact coefficient remains open. See [@prob-appe-hilbert-global-optimal]. The next section raises the lower bound to $1.558$.
+
+## E.8.1.11.6 Simplex Trees with Early Disconnection
+
+In the height-$14$ template, two fresh vertices are adjacent whenever their prefixes are compatible. If an earlier fresh vertex disconnects early from the later ones, the graph stays chordal but has fewer triangles, which relaxes the constraints on the gain.
+
+Take integers $h\ge1$, $q\ge2$, and for $0\le s<h$ an integer $d_s$ with $s<d_s\le h$. For $1\le r\le h$ take centred simplex vectors $e_r(1),\dots,e_r(q)$ with $\langle e_r(i),e_r(j)\rangle=\delta_{ij}-1/q$, mutually orthogonal for different $r$. The pinned clique consists of all words $x$ of length $h$ over $\{1,\dots,q\}$. Each prefix $y$ of length $s<h$ has a fresh vertex $b_s(y)$, adjacent to every word that begins with $y$. For $s<t$, the vertices $b_s(y)$ and $b_t(z)$ are adjacent exactly when $t<d_s$ and $y$ is a prefix of $z$. Taking every $d_s=h$ recovers the case without disconnection.
+
+Fix real numbers $a_s(r)$ for $r>s$ and $g_{st}(r)$ for $s<t<d_s$ and $r\le t$, with all other entries $0$. Along the prefixes of a word $x$, put
+
+$$
+\begin{aligned}
+g(b_s,x)&=\sum_r a_s(r)e_r(x_r),\qquad g(b_t,b_s)=\sum_r g_{st}(r)e_r(x_r),\\
+g(x,x')&=-\tfrac12\sum_{r>t}a_t(r)\bigl(e_r(x_r)-e_r(x'_r)\bigr),
+\end{aligned}
+$$
+
+where $t+1$ is the first coordinate at which $x,x'$ differ, and extend the gain skewly. Require
+
+$$
+\begin{aligned}
+&\sum_{r>t}a_t(r)^2\le2, &&\sum_{r>t}\bigl(2a_s(r)-a_t(r)\bigr)^2\le2\quad(s<t),\\
+&\sum_r\bigl(a_s(r)-a_t(r)+g_{st}(r)\bigr)^2\le1\quad(s<t<d_s), &&\sum_r\bigl(g_{st}(r)+g_{tu}(r)-g_{su}(r)\bigr)^2\le1,
+\end{aligned}
+$$
+
+the last for all pairwise adjacent levels $s<t<u$. Also fix real numbers $f_{st}(r)$ for $s<t<d_s$ and $r\le t$, with all other entries $0$, and $B_s(r)$ for $1\le r\le h$, subject to the balance condition $B_s(r)=\sum_{t>s}f_{st}(r)-\sum_{u<s}f_{us}(r)$ for $r\le s$. Write
+
+$$
+N=\sum_{s,r}B_s(r)a_s(r)+\sum_{s<t}\sum_r f_{st}(r)g_{st}(r),\qquad \Lambda=\sum_s\|B_s\|+\sum_{s<t}\|f_{st}\|,
+$$
+
+with Euclidean norms of the rows.
+
+**Proposition (manual derivation, using the frozen theorem [@thm-appe-pinned-word-core-crossing]).** If these conditions hold with $R\ge0$ and $N>R\Lambda$, then $C_{\mathrm{Hilb}}^*>R$.
+
+Proof. For chordality, remove the $b_t$ in decreasing order of $t$, and then the words. At its removal, the neighbours of $b_t$ are the words extending it and the prefix vertices $b_s$ with $s<t<d_s$. If $b_s$ and $b_{s'}$ are two such neighbours with $s<s'$, then $s'<t<d_s$, so they are adjacent. The neighbourhood is therefore a clique.
+
+Next consider the curls. A combination $\sum c_{r,i}e_r(i)$ has squared norm at most $\sum c_{r,i}^2$. The first family gives $\|g(x,x')\|\le1$. The triangle $b_s,x,x'$ has curl $\sum_{r>t}\bigl(a_s(r)-\tfrac12a_t(r)\bigr)\bigl(e_r(x_r)-e_r(x'_r)\bigr)$ with $s\le t$, controlled by the first two families. The triangles $b_t,b_s,x$ and those on three fresh vertices correspond to the last two families. If three words separate pairwise at the same coordinate, the curl is zero. Otherwise let the third word leave at coordinate $t+1$, while $x,x'$ separate only at coordinate $t'+1>t+1$. The curl is $\tfrac12\sum_{r>t'}\bigl(a_t(r)-a_{t'}(r)\bigr)\bigl(e_r(x_r)-e_r(x'_r)\bigr)$. Over $r>t'$, the norm of $a_t-a_{t'}$ is at most $\|a_t-\tfrac12a_{t'}\|+\tfrac12\|a_{t'}\|\le\sqrt2$, so the curl has norm at most $1$.
+
+Finally consider the flow. For each word $x$ send $\sum_rB_s(r)e_r(x_r)$ along $b_s\to x$ and $\sum_rf_{st}(r)e_r(x_r)$ along $b_t\to b_s$, and average over all words. At $b_s(y)$ the coefficients with $r\le s$ cancel by the balance condition, and the terms with $r>s$ average to zero because $\sum_ie_r(i)=0$. The flow therefore has zero divergence at the fresh vertices and vanishes inside the pinned clique. Its pairing with the gain is $(1-1/q)N$, and its mass is at most $\Lambda$. Take $q$ so large that $(1-1/q)N>R\Lambda$. Then [@thm-appe-pinned-word-core-crossing] gives a finite chordal graph and some $Q>R$ such that every potential has an edge with residual above $Q$.
+
+The table below is an integer certificate with $h=7$ and $(d_0,\dots,d_6)=(3,4,6,7,7,7,7)$. All numbers are in units of $10^{-3}$, and each row lists its entries in increasing order of $r$. The entries of $a_s$ start at $r=s+1$, and those of $g_{st}$ and $f_{st}$ start at $r=1$. For $r>s$ only $B_6(7)=534$ is nonzero. The other $B_s(r)$ follow from the balance condition.
+
+| Row | Entries | $f_{st}$ |
+| :--- | :--- | :--- |
+| $a_0$ | $1069,\,546,\,534,\,186,\,241,\,284,\,312$ | |
+| $a_1$ | $1044,\,463,\,511,\,261,\,335,\,499$ | |
+| $a_2$ | $1083,\,214,\,463,\,535,\,526$ | |
+| $a_3$ | $898,\,422,\,548,\,843$ | |
+| $a_4$ | $976,\,574,\,845$ | |
+| $a_5$ | $1120,\,861$ | |
+| $a_6$ | $1413$ | |
+| $g_{01}$ | $-1844$ | $-9$ |
+| $g_{02}$ | $-1740,\,-841$ | $-17,\,-7$ |
+| $g_{12}$ | $-6,\,-1711$ | $0$ |
+| $g_{13}$ | $-192,\,-1790,\,-719$ | $-9,\,-34,\,-11$ |
+| $g_{23}$ | $-185,\,91,\,-1704$ | $0$ |
+| $g_{24}$ | $-223,\,-101,\,-1832,\,-319$ | $-8,\,-3,\,-25,\,-2$ |
+| $g_{25}$ | $-203,\,-92,\,-1762,\,-326,\,-605$ | $-9,\,-4,\,-30,\,-2,\,-6$ |
+| $g_{34}$ | $-1,\,-224,\,113,\,-1287$ | $0$ |
+| $g_{35}$ | $8,\,-221,\,146,\,-1302,\,-639$ | $0$ |
+| $g_{36}$ | $-70,\,-265,\,-95,\,-1513,\,-702,\,-913$ | $-9,\,-34,\,-11,\,-84,\,-27,\,-32$ |
+| $g_{45}$ | $7,\,3,\,22,\,10,\,-1602$ | $0$ |
+| $g_{46}$ | $-76,\,-34,\,-255,\,-36,\,-1681,\,-898$ | $-8,\,-3,\,-25,\,-2,\,-79,\,-27$ |
+| $g_{56}$ | $-82,\,-37,\,-276,\,-45,\,-57,\,-1897$ | $-9,\,-4,\,-30,\,-2,\,-6,\,-103$ |
+
+**Computer-assisted proof.** The numbers in the table satisfy all the inequalities, and the largest upper bound for a squared curl norm is $0.999126$. From $N=1.540102$ and $\Lambda\le1.000998$ it follows that $C_{\mathrm{Hilb}}^*>1.538$. A certificate of the same kind with $40$ levels, in units of $10^{-6}$, is longer and is not listed here. It has $N>1.558262$ and $\Lambda<1.000018$. Hence
+
+$$
+1.558<C_{\mathrm{Hilb}}^*\le2.41361.
+$$
+
+Programs that share no code checked both certificates in integer arithmetic. One kind checks the coefficient inequalities above and $N>R\Lambda$. The other computes the triangle curls directly on words and prefixes and checks chordality and the balance of the flow. The proposition above supplies the step from a certificate to a finite chordal graph, and it depends on the frozen word-core crossing theorem.

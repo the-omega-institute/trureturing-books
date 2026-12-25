@@ -115,7 +115,7 @@
    - **窗口中断检测（Trap）**。母字每轮测试 `(macro & 0xCC00CC0000000000) != 0`。窗口八位中任何一位置位都会触发子层细化。
    - **穿喉下潜（`PEXT` 抽取 $+$ 卦限膨胀）**：以位抽取算子 $\operatorname{pext}_8(w) := \sum_{k=0}^7 (((w \gg (42+\mathrm{off}_k))\mathbin{\&}1) \ll k) \in \{0,\dots,255\}$（对应 x86 `BMI2` 单条 `PEXT` 指令）抽出 `8-bit` 焦点字节 $b_8$，再按 $\operatorname{inflate}_{8\to 64}(b_8) := \big|_{b_{8,k}=1} (M_{\mathrm{oct0}} \ll (2\,\mathrm{off}_k))$ 广播，再用子字开放格掩码初始化 $c_0=\operatorname{inflate}_{8\to 64}(b_8)\mathbin{\&}\neg\mathrm{obs}_{\mathrm{micro}}$。
    - **微观并行演化**。在子字障碍固定时，从掩码过滤后的 $c_0$ 出发，恰好应用 $r_{\mathrm{child}}$ 次 $\mathcal{F}_{\mathrm{obs}_{\mathrm{micro}}}$，得到 $c_{r_{\mathrm{child}}}$。预算为零时直接取 $c_0$。若要对任意子字障碍与任意窗口字节都让子字跑到不动点，预算取 $32$ 轮足够，取 $31$ 轮则不够，例如障碍字 `0x64782D42E2BF14B9` 配窗口字节 `0x01`（`NUM`，穷举）。所需轮数是从种子出发在开放格中能走到的最大步距，而最短路没有弦，即路上不相继的两格从不面邻，这样的路称为诱导路；反过来，只开放一条诱导路上的格，波前就得逐格走完它，所以最坏轮数等于只有起点落在播种卦限内的最长诱导路的边数（`手工推导`）。种子若可取任意字，最坏轮数就是 $4\times4\times4$ 格点图中最长诱导路的边数 $35$（共 $36$ 格，`NUM`，穷举），障碍字 `0xCA3452E14F0F2870` 配种子 `bit 0` 即达到它。
-   - **降秩上浮（卦限求迹 $+$ `PDEP` 原位回写）**。任意子字 $c$ 的 `8-bit` 卦限摘要定义为 $\operatorname{reduce}_{64\to 8}(c) := \sum_{k=0}^7 [ (c \mathbin{\&} (M_{\mathrm{oct0}}\ll 2\mathrm{off}_k)) \neq 0 ] \cdot 2^k$。预算用完时取摘要 $b_8'=\operatorname{reduce}_{64\to 8}(c_{r_{\mathrm{child}}})$，再经逆投射算子 $\operatorname{pdep}_8(b_8') := \sum_{k=0}^7 (((b_8' \gg k)\mathbin{\&}1) \ll (42+\mathrm{off}_k))$（其往返关系见[八位窗口定理](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md#thm-ch38-chairtile64-window-roundtrips)）经母字开放格掩码过滤后，原位嵌回母字 `bit 42..63` 窗口：$(w_{\mathrm{macro}} \mathbin{\&} M_{\mathrm{body56}}) \mathbin{|} \bigl(\operatorname{pdep}_8(b_8') \mathbin{\&} \neg\mathrm{obs}_{\mathrm{macro}}\bigr)$，母字 `56-bit` 椅形躯体零污染！若只求回写的摘要正确，子字不必跑到不动点：对任意子字障碍与任意窗口字节，$\operatorname{reduce}_{64\to 8}(c_r)$ 从 $r=29$ 起不再变化，取 $28$ 轮则可能不够，例如障碍字 `0x8F28EF4726D3943B` 配窗口字节 `0x01`（`NUM`，穷举）。摘要的第 $k$ 位恰在波前首次进入第 $k$ 卦限的那一轮置位，此后不变，所以由上一步的推理，最坏轮数等于这样一条最长诱导路的边数：它两端所在的卦限都不含路上的其他格（`手工推导`）。若播种卦限内没有障碍，与它面邻的开放格在第一轮就全部点亮，这两种诱导路从第三格起便都不得与它面邻，子字与摘要的最坏轮数分别降为 $27$ 与 $26$（`手工推导` / `NUM`，穷举）。
+   - **降秩上浮（卦限求迹 $+$ `PDEP` 原位回写）**。任意子字 $c$ 的 `8-bit` 卦限摘要定义为 $\operatorname{reduce}_{64\to 8}(c) := \sum_{k=0}^7 [ (c \mathbin{\&} (M_{\mathrm{oct0}}\ll 2\mathrm{off}_k)) \neq 0 ] \cdot 2^k$。预算用完时取摘要 $b_8'=\operatorname{reduce}_{64\to 8}(c_{r_{\mathrm{child}}})$，再经逆投射算子 $\operatorname{pdep}_8(b_8') := \sum_{k=0}^7 (((b_8' \gg k)\mathbin{\&}1) \ll (42+\mathrm{off}_k))$（其往返关系见[八位窗口定理](ch38-s48-s02-frozen-anchors-elevator-and-renormalization.md#thm-ch38-chairtile64-window-roundtrips)）经母字开放格掩码过滤后，原位嵌回母字 `bit 42..63` 窗口：$(w_{\mathrm{macro}} \mathbin{\&} M_{\mathrm{body56}}) \mathbin{|} \bigl(\operatorname{pdep}_8(b_8') \mathbin{\&} \neg\mathrm{obs}_{\mathrm{macro}}\bigr)$，母字 `56-bit` 椅形躯体零污染！若只求回写的摘要正确，子字不必跑到不动点：对任意子字障碍与任意窗口字节，$\operatorname{reduce}_{64\to 8}(c_r)$ 从 $r=29$ 起不再变化，取 $28$ 轮则可能不够，例如障碍字 `0x8F28EF4726D3943B` 配窗口字节 `0x01`（`NUM`，穷举）。摘要的第 $k$ 位恰在波前首次进入第 $k$ 卦限的那一轮置位，此后不变，所以由上一步的推理，最坏轮数等于这样一条最长诱导路的边数：它两端所在的卦限都不含路上的其他格（`手工推导`）。若播种卦限内没有障碍，与它面邻的开放格在第一轮就全部点亮，这两种诱导路从第三格起便都不得与它面邻，子字与摘要的最坏轮数分别降为 $27$ 与 $26$（`手工推导` / `NUM`，穷举）。
 
 ::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="bit42-window-shift-pext-pdep-throat" height="500"}
 `0x0000000000330033 << 42` 窗口移位定律与 `PEXT`/`PDEP` 母子穿喉（`OMEGA//CHAIR-EXEC64` · `bit42-window-shift-pext-pdep-throat`）：原点卦限左移 $2 \times 21 = 42$ 位精确落入 `0xCC00CC0000000000` 八位窗口；子字按预算 $r_{\mathrm{child}} = 3$ 绕过封闭的第 `3` 卦限后浓缩回写 `0xF7`，母字 `56-bit` 椅身零污染（`NUM` / `MODEL`）。
@@ -141,6 +141,24 @@
 
 4. **第四步 · 余数不动点停机与超寄存器规模的物理边界（`手工推导` / `NUM` + `MODEL`）**：
    在障碍掩码固定、没有外部输入的情况下，`(next ^ curr) == 0` 表明整字状态已达不动点。单枚 `u64` 装下 64 格，`AVX-512` 向量可装下 8 个这样的字，32 线程的 GPU warp 每线程处理一个字时可覆盖 2,048 格。超出寄存器容量后，实际吞吐量受访存和调度制约。活跃波前位图可标记发生内部变化或收到边界输入的砖块。
+
+   **相邻砖要交换多少信息（`手工推导` / `NUM`；隔步同步的设置属 `MODEL`）。** 设两砖以一个 $4\times4$ 面相接，其余邻砖全暗。记收方与送方的位场为 $w$ 与 $u$，$h(u)$ 为移到收方对面的送方边界面（[§38.49.1](ch38-s49-fractal-homoiconic-unit-cell-automaton-vs-classical-ca-and-rule110.md#sec-ch38-49-1)）。收方的下一状态是
+
+   $$
+   \mathcal{F}_{\mathrm{obs}}(w) \;\big|\; \bigl(h(u) \mathbin{\&} \neg\mathrm{obs}\bigr).
+   $$
+
+   无墙且 $w = 0$ 时它就是 $h(u)$，$2^{16}$ 个边界面给出 $2^{16}$ 个结果，所以单独一步在最坏情形下，每面每方向恰需 `16` 位。双方都已知两砖的墙与 $w$ 时，恰需 $2^m$ 种消息；$m$ 是满足以下条件的收方边界格的个数：它与送方的对应格都不是墙，且它不在 $\mathcal{F}_{\mathrm{obs}}(w)$ 中。
+
+   连续多步时不必每轮交换。设两砖无墙，且没有其他输入。记 $D(S)$ 为面内集合 $S$ 连同其面内邻格，$S_j$ 为送方边界面自行演化 $j$ 步后的点亮集。$r$ 步后，送方在收方距接触面 $k$ 格的层上（$0 \le k < r$）点亮的恰是 $S_{r-1-k}$。可实现的恰是满足 $D(S_{j-1}) \subseteq S_j$ 的链，其中 $S_j = D(S_{j-1})$ 对 $j \ge 4$ 恒成立。因此开头只发一次信时，所需的消息种数 $N_r$（共 $r$ 步）为
+
+   $$
+   N_2 = \sum_{S} 2^{\,16 - \lvert D(S)\rvert} = 536453, \qquad N_3 = 1209830, \qquad N_4 = 1899839,
+   $$
+
+   依次需 `20`、`21`、`21` 位，两步已少于 `32` 位。$S_0, \dots, S_3$ 决定其后各项，所以保留自身状态的收方只需在开头收到这 `21` 位，就能算出此后每一步。以上推导未形式化，不计入 Lean 验证。
+
+   **`26` 个邻砖并存（`手工推导` / `NUM`；开头同时各发一信属 `MODEL`）。** 设各砖无墙，每块邻砖的信只依自身状态。更新与按位或可交换，收方 $r$ 步后的状态就是各砖单独贡献的并。因此每块邻砖所需的消息种数，恰是它单独贡献的种数，与其余邻砖无关。$r=2,3,4$ 时，面邻砖仍为 $N_r$ 种，棱邻砖为 $16,41,68$ 种，角邻砖为 $1,2,3$ 种。$r=1$ 时只有面邻砖起作用。逐砖取整后，$r=1,2,3,4$ 合计 `96`、`168`、`206`、`226` 位。各砖都知道全部墙时，并的论证照样成立。$r\le3$ 时，墙不提高任何一类的最坏种数。$r=4$ 时，面邻砖的仍不变，角邻砖的最坏种数从 $3$ 升到 $4$，棱邻砖的从 $68$ 升到恰好 $1024$（`手工推导` / `NUM`）。推导上界时，先由距离论证拆去一批墙而不减少种数，再完整搜索余下的墙形。达到它只需八格墙：收发两砖所夹的两块侧砖中，紧贴公共棱的那两列格全部封死，其余格全部开放。步数再多时，仍只计第 $r$ 步后的状态。先看棱邻砖在 $r=5$ 时的最坏种数。收发两砖自身无墙而其余各砖的墙任意时，它恰为 $3565$（计算机辅助的证明），上述八格墙就达到它。墙可放在任何砖中时，它至少为 $3565$，至多为 $2^{19}$（上界为计算机辅助的证明），是否恰为 $3565$ 未定。角邻砖的最坏种数在 $r=5,6$ 时恰为 $16,73$（计算机辅助的证明），在 $r=7$ 时至少为 $4096$（`NUM`），至多为 $2^{14}$（`手工推导`）。面邻砖在 $r=5,6,7$ 时，无墙依次为 $1209830$、$536453$、$65536$ 种：收方只有四层，已看不到 $S_0,\dots,S_{r-5}$（`手工推导` / `NUM`）。这三步中墙会提高最坏种数，适当的墙形依次给出 $1330082$、$747817$、$84338$ 种（`NUM`），确切的最坏种数未定。以上推导未形式化，不计入 Lean 验证。
 
 ::: {.viz src="chairtile64-parallel-execution-vs-turing-tape-time-sandbox" preset="xor-fixedpoint-halt-and-active-wavefront" height="500"}
 余数不动点停机与活跃波前位图（`OMEGA//CHAIR-EXEC64` · `xor-fixedpoint-halt-and-active-wavefront`）：在障碍固定且无外部输入时以 `(next ^ curr) == 0` 检测单砖整字稳定，并演示多砖场景下按活跃波前位图标记变化砖块的调度模型（`NUM` / `MODEL`）。
@@ -226,14 +244,14 @@ $$
 当 `ChairTile64` 并行状态机从寄存器内（单枚 `u64` 或 `AVX-512` 寄存器组）扩展至宏观百万体素级工程负载时，三项系统与硬件课题严格保持开放（`OPEN`）：
 
 1. **主存带宽墙（Memory Wall）对多块 `ChairTile64` 波次调度的实测吞吐限制**：一旦活跃原胞总规模超出 CPU 寄存器文件与 L1/L2 缓存容量，主存总线的有限位宽仍会将块间加载重新分批化；活跃波前位图调度相对常规 GPU `3D` 纹理模板内核（CUDA / Metal Stencil Kernels）的真实加速比与带宽利用率尚待实测；
-2. **同尺度相邻砖的边界面交换。** 跨砖模板更新需另行交换对应 $4 \times 4$ 边界面的上一轮状态，或传递等价的 `16` 位信息。式（38.43.4）仅描述八位母子摘要。SIMD 或 GPU 寄存器洗牌的开销仍待实测。
+2. **同尺度相邻砖边界面交换的联合信息量与实现开销。** 跨砖模板更新需另行交换对应 $4 \times 4$ 边界面的状态。单独一步在最坏情形下每面每方向恰需 `16` 位，两块无墙砖连续多步时可以更少，见[§38.43.2](#sec-ch38-43-2)。式（38.43.4）仅描述八位母子摘要，不能代替这一交换。[§38.43.2](#sec-ch38-43-2)还给出无墙时 `26` 个邻砖并存、隔 $r\le4$ 步同步、各发一次信的最小信息量。各砖都知道全部墙时，$r\le4$ 的最坏消息种数均已确定。$r=5,6,7$ 的已知值与上下界也列在该处。以下最坏种数的确切值尚未确定：$r=5$ 时面邻砖的，以及收发两砖也可有墙时棱邻砖的（后者是否恰为 $3565$ 未定）；$r=6$ 时面邻砖与棱邻砖的；$r\ge7$ 时各类邻砖的。墙只为所在的砖所知，或允许转发与多轮通信时，最小信息量也未确定；SIMD 或 GPU 寄存器洗牌的开销仍待实测。
 3. **三维存算一体（3D PIM）与 FPGA 原生无进位 `ChairTile64` 晶格流片**：将无进位 $\mathcal{F}_{\mathrm{obs}}$ 与 `bit 42` 穿喉端口直接综合到大规模 FPGA LUT 网络或三维堆叠存算一体芯片上以彻底消除主存搬运总线，仍属待实证的开放硬件工程。
 :::
 
 ::: {.remark #rem-ch38-chairtile64-parallel-execution-epistemic-boundary title="图灵单头纸带机、元胞自动机硬件、SWAR 位棋盘与 BMI2 PEXT/PDEP 指令集文献归属及四层认识论封账"}
 本节严格恪守全书四层认识论边界契约（对应原始命题总账 **[A196](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**［`TURN-205`］；外部计算模型、元胞自动机与处理器指令集文献归属第 3 款，超寄存器主存带宽墙与三维存算一体硬件落地保持第 4 款及 [@prob-ch38-chair-exec64-memory-wall-and-pim-fabric] 的 `OPEN` 状态）：
 
-1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-exec64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方公理列表全为 `[]`）与 [@thm-ch38-chair-exec64-page-divider-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论。[八位窗口定理](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md#thm-ch38-chairtile64-window-roundtrips)给出抽取与回写的两条往返恒等式。
+1. **机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch38-chair-exec64-omega-axiom-free-anchors] 的 $8$ 项零公理声明（蓝色 **`LEAN ✓ · 无公理`**，官方公理列表全为 `[]`）与 [@thm-ch38-chair-exec64-page-divider-pinching-anchors] 的 $14$ 项通用冻结声明（组级绿色 **`LEAN ✓`**，渲染为 `LEAN ✓ · 依赖公理`）严格覆盖其各自陈述的定理结论。[八位窗口定理](ch38-s48-s02-frozen-anchors-elevator-and-renormalization.md#thm-ch38-chairtile64-window-roundtrips)给出抽取与回写的两条往返恒等式。
 2. **零浮点精确位棋盘执行与串并竞速账本（`手工推导` / `NUM`）**：原点卦限移位恒等式 `0x0000000000330033 << 42 = 0xCC00CC0000000000`（$2 \times 21 = 42$）、六向边界保护（五枚 `popcount = 48` 的显式掩码及 $-Z$ 方向的无符号右移截断）、自由三维光锥里程碑（第 `3` 轮 `bit 21`、第 `6` 轮 `bit 42`、第 `9` 轮满铺 `64` 格对比单头寻址纸带 `576` 步）、`bit 21` 真割点针孔迷宫 `0x0000000F0FD000F0`（封孔仅达 `8` 格，开孔 `11`  轮逻辑更新填满 `49` 格 `0xFFFFFFF0F02FFF0F` 对比单头寻址纸带 `704` 步）以及双尺度母子穿喉在子字预算为三轮时回写 `0xF7` 且母字 `56-bit` 躯体零污染（[@ex-ch38-chairtile64-parallel-vs-turing-tape-audit]）均由正文精确 64 位整数位运算完备核实；
 3. **外部计算理论、元胞自动机与微处理器指令集文献归属（文献结果，未在本书形式化）**：单读写头一维纸带串行图灵机与线性存储程序总线瓶颈分别归属 A. M. Turing（1936）与 J. von Neumann（1945，以及 J. Backus 1977 图灵奖演说对“冯·诺依曼瓶颈”的经典界定）；同步空间并行元胞自动机与专用硬件元胞自动机（CAM）归属 J. von Neumann（1966）、J. H. Conway（1970）与 T. Toffoli & N. Margolus（*Cellular Automata Machines*, MIT Press, 1987）；寄存器内并行 SWAR 与无进位位棋盘邻域掩码移位算法归属 R. J. Fisher & H. G. Dietz（1998）、D. E. Knuth（*TAOCP* Vol. 4A, 2011）与 H. S. Warren Jr.（*Hacker's Delight*, 2012）；硬件位域并行抽取与投射指令 `PEXT` / `PDEP` 遵循 Intel `BMI2` 指令集架构规范（*Intel 64 and IA-32 Architectures Software Developer's Manual*）；
 4. **“纸带即伪时间”与 `ChairTile64` 并行因果时间模型及开放工程边界（`MODEL` / `OPEN`）**：五元模型 $\mathfrak{X}_{\mathrm{ChairExec64}}$（[@def-ch38-chairtile64-parallel-execution-model]）将图灵单头扫描与行波进位链诠释为被序列化的空间伪时间、以 `ChairTile64` 的逻辑更新衡量局部依赖深度，并给出 `bit 42` 窗口按子字轮数预算交换的规则属 **`MODEL`**；超寄存器规模下的主存带宽瓶颈、跨块洗牌延迟与三维存算一体流片实测严格保持红色 **`OPEN`**（[@prob-ch38-chair-exec64-memory-wall-and-pim-fabric]）。

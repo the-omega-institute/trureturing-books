@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $385/438$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$, and a finite enumeration of the contact weights gives the exact value $7/8$. This step is a computer-assisted proof. In dimensions twelve and thirteen the exact value is $11/12$, the same as in dimension eleven, by a manual derivation from a weight count and the estimate for even splits. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement, and counting labels by their weight deficits raises it to quadratic order by a manual derivation. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -168,7 +168,7 @@ $$
 Use [@thm-appe-l1-jung-even] for $\kappa=1/10$ and [@thm-appe-l1-jung-even-sharp] for $\kappa=1/4$. The cap $Q_{h,\kappa}$ is nonnegative and strictly below one for the stated range, so the chordal extension applies and returns the fixed-point residual cap $Q_{h,\kappa}/(1-Q_{h,\kappa})$. The full proof is checked by the Lean kernel.
 :::
 
-## E.8.1.19.5 The open problem in dimension ten
+## E.8.1.19.5 The exact value in dimension ten {#e81195-the-open-problem-in-dimension-ten}
 
 A diameter bound constrains how much weight a contact point can carry. Put a minimum enclosing center at the origin. Choose contact points $y_i$ of norm $R$, norming signs $s_i\in\{\pm1\}^{10}$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$ and $\sum_i\alpha_i s_i=0$. For each $j$ this gives $R=\sum_i\alpha_i s_i\cdot(y_i-y_j)\le1-\alpha_j$. Thus a gap in the possible values of the largest weight can exclude an entire range of candidate radii.
 
@@ -318,12 +318,147 @@ On $18/149<m\le15/124$, the inequalities $149n>57D$ and $31n\le12D$, the determi
 
 Thus $R>7/8$ requires $A/D>15/62$. If also $A/D<53/219$, then $s=62A-15D$ and $t=53D-219A$ are positive integers. The identity $D=219s+62t\le320$ forces $s=t=1$, hence $D=281$. The normalized order-eleven determinant spectrum skips from $280$ to $282$. Consequently $m=A/(2D)\ge53/438$ and $R\le1-m\le385/438$. Compactness and the finite intersection property for closed balls extend the bound to bounded clouds.
 
-::: {.problem #prob-appe-l1-jung-ten-exact title="Determine the Jung constant of $\ell_1^{10}$"}
-What is the exact value of $J(\ell_1^{10})$? The known interval satisfies
+<a id="prob-appe-l1-jung-ten-exact"></a>
+
+The remaining segment $53/438\le m<1/8$ contains only finitely many weight types, so all of them can be listed. The integers $2D\alpha_i$ sum to $D$ on every selected shore. Remove their common factor and write the weights as $\alpha_i=w_i/(2N)$, where $w_1\ge\cdots\ge w_{11}$ are positive integers with no common factor and the numerators on every selected shore sum to $N$. Then $N$ divides $D$, and the maximal determinant $320\cdot2^{10}$ of a sign matrix of order eleven gives $N\le320$. In the projected-volume inequality $h$ depends only on the ratios of the weights, so $D$ on the left may be replaced by $N$. Every label lies on some shore, and the other four numerators on that shore sum to at most $w_1+w_2+w_3+w_4$, so $w_i\ge N-(w_1+w_2+w_3+w_4)$. For each $N\le320$, list the integer vectors satisfying these conditions and require that the five-label shores with numerator sum $N$, together with the all-one row, have rank eleven. Exactly $54{,}152$ weight types remain on this segment, and the largest $N$ among them is $270$.
+
+For $54{,}150$ of these types a single integer cut certificate valid on all shores gives $R\le7/8$. The certificates for the other two, $(8^2,7^3,6^2,5^2,4,3)/66$ and $(11^2,10,9^2,8^2,7^2,5^2)/90$, use the number of coordinates. An integer dual is valid only for the shores whose layer inequalities it satisfies. To exceed $7/8$, the ten coordinates must therefore include at least one shore on which that dual fails. Take finitely many duals together with their images under permutations of equal-weight labels. No choice of ten shores meets all the resulting failure sets, so these two types also satisfy $R\le7/8$ in dimension ten.
+
+**Theorem (a computer-assisted proof: a manual reduction, plus finite certificates checked in exact integer arithmetic by programs that share no code; the reduction cites the maximal determinant $320\cdot2^{10}$ of a sign matrix of order eleven).** The exact value in dimension ten is
 
 $$
-\frac78\le J(\ell_1^{10})\le\frac{385}{438}<\frac{25}{28}.
+J(\ell_1^{10})=\frac78 .
 $$
 
-The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $385/53$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
-:::
+The argument has three branches. Suppose a finite cloud of diameter at most $1$ has radius $R>7/8$. Every label has weight at most $1-R<1/8$ and every sign class has weight $1/2$, so each class has at least five labels and there are ten or eleven contact labels.
+
+In the first branch there are ten labels, five positive and five negative in every column. Let $c_{ij}$ be the number of coordinates in which labels $i,j$ have opposite signs, let $\Delta_{ij}=1-\|y_i-y_j\|_1\ge0$, let $h_U$ be the width of the layer $U$, and let $b=|U|\le5$. The signs of each column sum to zero over the ten labels, so the sign quadratic form of column $k$ satisfies $-\sum_{i<j}s_{i,k}s_{j,k}\|y_i-y_j\|_1=\sum_U h_U\bigl(\sum_{i\in U}s_{i,k}\bigr)^2$. Sum over the ten columns. A layer $U$ contributes $b^2h_U$ in its own column, and when $b$ is odd it contributes at least $h_U$ in each of the other nine. Since $\sum_{i<j}c_{ij}=250$, this gives
+
+$$
+50+\sum_{i<j}(10-2c_{ij})\Delta_{ij}\ \ge\ \sum_U h_U\bigl(b^2+9\cdot\mathbf 1_{2\nmid b}\bigr).
+$$
+
+If every $c_{ij}\ge4$, the left side is at most $50+2\sum_{i<j}\Delta_{ij}=140-2\sum_U h_U\,b(10-b)$. Add $\tfrac45$ times the inequality $\sum_U h_U\,b(10-b)\le45$. The coefficient of each $h_U$ is then at least $\tfrac{104}5b$, while $\sum_U h_U b=10R$, so $208R\le176$ and $R\le11/13$. If some pair of labels has opposite signs in at most three columns, every other column puts the pair on one side. When there are fewer than three such columns, add arbitrary five-five splits separating the pair to make three. Up to permutations of the other eight labels, the three splits have $57$ ordered positions. Each position has an integer dual that allows all $56$ splits keeping the pair together, and each gives $R\le0.8477$.
+
+In the second branch there are eleven labels, one of which lies on no selected shore. It belongs to the side with six labels in every column. Delete it. The other ten labels split five against five in every column, equal weights still balance the signs, every point still has norm $R$, and the first branch applies.
+
+In the third branch the selected shores cover all eleven labels. Repeating the enumeration from $m=1/11$ gives $15{,}781$ types with $m<53/438$. Four of them have $m\le3/28$, and on every other segment the number of types agrees with the counts above. Together with the last segment there are $69{,}933$ types. Duals valid on all shores exclude $69{,}918$ of them directly. The other fifteen use the restriction to at most ten coordinates, and all satisfy $R\le7/8$.
+
+All three branches contradict $R>7/8$. Finite clouds therefore have radius at most $7/8$, and compactness extends the bound to bounded clouds. Padding the Sylvester cloud with zeros places it in dimension ten and gives the opposite inequality.
+
+Thus $J(\ell_1^d)=7/8$ for $d=7,8,9,10$. For $d=11$ a Hadamard matrix of order twelve attains the general bound $d/(d+1)$, and the constant rises to $11/12$. Substituting $q=7/8$ in the chordal extension lowers the edge residual bound for chordal reconstruction in dimension ten to $q/(1-q)=7$, the same as in dimensions eight and nine. This residual bound depends on the same computer-assisted proof as the exact value in dimension ten. The frozen bounds in dimension ten remain $25/28$ and $25/3$.
+
+## E.8.1.19.6 The exact values in dimensions twelve and thirteen {#sec-appe-l1-jung-twelve-thirteen}
+
+Pad the eleven-dimensional Hadamard cloud with zeros and the ratio of radius to diameter is still $11/12$. Can one or two extra coordinates raise it? In dimensions twelve and thirteen they cannot.
+
+**Exact values (`manual derivation`).** One has
+
+$$
+J(\ell_1^{11})=J(\ell_1^{12})=J(\ell_1^{13})=\frac{11}{12}.
+$$
+
+More generally, $J(\ell_1^{4k+1})\le1-\frac1{4k}$ for every integer $k\ge2$. If a Hadamard matrix of order $4k$ exists, then $J(\ell_1^{4k-1})=J(\ell_1^{4k})=J(\ell_1^{4k+1})=1-\frac1{4k}$.
+
+Dimension twelve only needs a count of labels. Suppose a finite cloud of diameter at most $1$ has radius $R>11/12$. The contact configuration of E.8.1.19.1 has at most thirteen labels, each of weight at most $1-R<1/12$. In every coordinate the positive and negative shores each have weight $1/2$, while any six labels have total weight below $1/2$, so each shore has at least seven labels. The two shores then have at least fourteen labels together, a contradiction. The same count gives $J(\ell_1^{2h})\le1-\frac1{2h}$ in every even dimension: if $R>1-\frac1{2h}$, each shore has at least $h+1$ labels, and the total exceeds the maximum $2h+1$.
+
+Dimension thirteen allows fourteen labels, so the count alone is no longer contradictory, but it forces every coordinate to split the labels exactly seven against seven. The estimate for even splits in E.8.1.19.1 now applies with $h=7$ and $d=13$. Here $c=1+48/13=61/13\le7$, hence
+
+$$
+R\le\frac{49}{49+61/13}=\frac{637}{698}<\frac{11}{12},
+$$
+
+contradicting $R>11/12$.
+
+The general case $d=4k+1$ works in the same way. Put $h=2k+1\ge5$, so that $d=2h-1$ and $1-\frac1{4k}=1-\frac1{2h-2}$. If $R>1-\frac1{2h-2}$, every label has weight below $\frac1{2h-2}$, so each shore has at least $h$ labels. There are at most $2h$ labels, so every coordinate splits them evenly. In the estimate for even splits $c=1+\frac{h^2-1}{2h-1}$, and
+
+$$
+h-c=\frac{(h-1)(h-2)}{2h-1}\ge0,\qquad
+(2h-3)c-h^2=\frac{2(h^2-5h+3)}{2h-1}>0,
+$$
+
+where the second inequality uses $h\ge5$. It is equivalent to $\frac{h^2}{h^2+c}<1-\frac1{2h-2}$, which contradicts the lower bound on $R$. Compactness extends the upper bound from finite to bounded clouds. The upper bounds in the lower dimensions follow by zero padding, because projecting the center back to the original coordinates does not increase distances. The reverse inequalities come from the cloud of a Hadamard matrix of order $4k$ and its zero paddings. For $k=3$ a Hadamard matrix of order $12$ exists, which gives the three equalities above. For $k=4$ the Sylvester matrix gives $J(\ell_1^{15})=J(\ell_1^{16})=J(\ell_1^{17})=15/16$.
+
+These results are known in the literature. According to Li's introduction, Dol'nikov proved the upper bound in even dimensions and the equality criterion through Hadamard matrices, which together give the equalities in dimensions $4k-1$ and $4k$. The upper bound and the equality in dimension $4k+1$ are due to Li, who also covers $k=1$, that is, dimension five. [Dol'nikov, 1987](https://doi.org/10.1007/BF01138311) · [Li, 2026, Theorem 1.1 and Corollary 1.2](https://arxiv.org/abs/2610.14055)
+
+Substituting $q=11/12$ in the chordal extension gives the edge residual bound $q/(1-q)=11$ for chordal reconstruction in dimensions eleven, twelve and thirteen. In dimension fourteen there can be fifteen labels, and neither argument suffices. The padded Hadamard cloud and [@thm-appe-l1-jung-even] give
+
+$$
+\frac{11}{12}\le J(\ell_1^{14})\le Q_{7,1/10}=\frac{130299}{140630}<0.92654,
+$$
+
+and this upper bound can still be lowered.
+
+## E.8.1.19.7 Dimension fourteen and a quadratic saving {#sec-appe-l1-jung-fourteen}
+
+Dimension fourteen allows a contact certificate with fifteen labels, while each shore needs only seven. How much radius can this one spare label buy? Write
+
+$$
+u_h=\frac{4h^2-2h-1+\sqrt{12h^2-12h+1}}{8h(h^2-1)} .
+$$
+
+**Upper bound (`manual derivation`).** For every odd $h\ge7$, $J(\ell_1^{2h})\le1-u_h$. In particular,
+
+$$
+\frac{11}{12}\le J(\ell_1^{14})\le1-\frac{181+\sqrt{505}}{2688}<0.924304 .
+$$
+
+Moreover, if a finite cloud of diameter at most $1$ in dimension fourteen has radius above $11/12$, then each of its contact configurations in the sense of E.8.1.19.1 has exactly fifteen labels, every coordinate splits them seven against eight, and every label lies on the side of seven in at least one coordinate.
+
+The lower bound is the padded Hadamard cloud of order twelve. The number $u_h$ is the larger root of $p(u)=4h(h^2-1)u^2-(4h^2-2h-1)u+(h-1)$. With $u=\frac1{2h}+v$,
+
+$$
+p(u)=4h(h^2-1)v^2+(2h-3)v-\frac1{2h}.
+$$
+
+Hence $p\bigl(\frac1{2h}\bigr)<0$, while $p\bigl(\frac1{2h-2}\bigr)=\frac3{2(h-1)}>0$, so $\frac1{2h}<u_h<\frac1{2h-2}$. Expanding gives $u_h=\frac1{2h}+\frac{\sqrt3-1}{4h^2}+O(h^{-3})$, whereas $Q_{h,\kappa}$ gains only order $h^{-3}$ beyond $\frac1{2h}$. For every odd $h\ge7$ one has $1-u_h<Q_{h,1/4}<Q_{h,1/10}$: take $v=\frac1{2h(h^2-h-1)}+\frac1{4h^3}$, which is below $\frac{0.85}{h^3}$ for $h\ge7$, and substitution gives $p<0$.
+
+Let a finite cloud of diameter at most $1$ have radius $R>1-\frac1{2h-2}$ and put $u=1-R$. Every label has weight at most $u<\frac1{2h-2}$, and $h-1$ labels weigh less than $1/2$, so each shore has at least $h$ labels. There are at most $2h+1$ labels, hence $2h$ or $2h+1$ of them. Use the layers of E.8.1.19.5: $h_U$ is the width of the layer $U$, every $U$ is contained in one side of some coordinate, every label $i$ satisfies $\sum_{U\ni i}h_U=R$, and the distance of two points is the total width of the layers containing exactly one of them.
+
+**$2h$ labels.** Every coordinate splits them evenly. Let $c_{ij}$ be the number of coordinates in which labels $i,j$ have opposite signs, $\Delta_{ij}=1-\|y_i-y_j\|_1\ge0$, and $b=|U|\le h$. Add the sign quadratic forms of all coordinates. The layer $U$ contributes $b^2h_U$ in its own coordinate and, for odd $b$, at least $h_U$ in each of the other $2h-1$ coordinates, so
+
+$$
+2h^2+\sum_{i<j}(2h-2c_{ij})\Delta_{ij}\ \ge\ \sum_U h_U\bigl(b^2+(2h-1)\mathbf 1_{2\nmid b}\bigr).
+$$
+
+The sign vectors are distinct, so $c_{ij}\ge1$, and $\sum_{i<j}\Delta_{ij}=h(2h-1)-\sum_Uh_Ub(2h-b)$. After substitution, the coefficient of $h_U$ divided by $b$ equals $b+(2h-2)(2h-b)$, plus $\frac{2h-1}b$ for odd $b$, and it is smallest at $b=h$: each time $b$ drops by one the first two terms grow by $2h-3$, while the odd term is only $\frac{2h-1}h<2$ at $b=h$ and grows as $b$ decreases. This is where $h$ must be odd. Since $\sum_Uh_Ub=2hR$,
+
+$$
+R\le\frac{h(2h^2-2h+1)}{(2h-1)(h^2+1)} .
+$$
+
+The right-hand side is below $1-\frac1{2h-2}$, because this is equivalent to $h^2-6h+3>0$. So this case does not occur. For $h=7$ the right-hand side is $\frac{119}{130}<\frac{11}{12}$.
+
+**$2h+1$ labels.** In every coordinate one shore has exactly $h$ labels. Call it $S$. Its complement has $h+1$ labels. If some label lies in none of the sets $S$, delete it. The remaining $2h$ labels are split evenly in every coordinate, their sign vectors are still distinct and their norms are still $R$, which is the previous case. So the sets $S$ may be assumed to cover all labels.
+
+From $hu\ge\frac12$ we get $\lambda=hu-\frac12\ge0$. If $\lambda=0$, every weight in every $S$ equals $u$, and by covering all weights equal $u=\frac1{2h}$, so they do not sum to $1$. Hence $\lambda>0$. Put $e_i=(u-\alpha_i)/\lambda\ge0$. On every $S$ one has $\sum_{i\in S}e_i=1$, so $e_i\le1$ by covering. The total is
+
+$$
+E=\sum_ie_i=\frac{(2h+1)u-1}{hu-\frac12},
+$$
+
+and $u\le\frac1{2h-2}$ is equivalent to $E\ge3$. Put $f_i=1-e_i\in[0,1]$, and for a set $U$ of labels let $e(U)$ and $f(U)$ be the corresponding sums, so that $e(U)+f(U)=|U|$.
+
+The layers containing both $i$ and $j$ have total width $R-\frac12\|y_i-y_j\|_1\ge R-\frac12$. Summing with the weights $f_j\ge0$,
+
+$$
+\sum_Uh_U|U|f(U)\ \ge\ (2h+1-E)\bigl((2h+1)R-h\bigr).
+$$
+
+On the other hand, let
+
+$$
+a=h-\frac{h+2-E}{hE-2h-1},\qquad c=\frac{(h-1)(h+2-E)}{hE-2h-1}.
+$$
+
+Then every layer satisfies $|U|f(U)\le a f(U)+c\,e(U)$, for the following reason. On $S$ one has $(f,e)=(h-1,1)$, on its complement $(f,e)=(h+2-E,E-1)$, and direct substitution gives equality at both. From $f\ge0$ on the complement we get $E\le h+2$, and $E\ge3$ gives $c\ge0$ and $a\ge h-1\ge h+2-E$. The difference $(f+e)f-af-ce$ is convex in $f$ and linear in $e$, so on the rectangle $0\le f\le f^*$, $0\le e\le e^*$ its maximum is attained at a corner, where $(f^*,e^*)$ is one of the two pairs above. The values at the four corners are $0$, $-ce^*$, $f^*(f^*-a)$ and $0$, none of them positive.
+
+Sum over the layers, using $\sum_Uh_Uf(U)=R(2h+1-E)$ and $\sum_Uh_Ue(U)=RE$, and add the two equalities at $S$ and at its complement. This gives
+
+$$
+(2h+1-E)\bigl((2h+1)R-h\bigr)\le R\bigl[h(h-1)+(h+1)(h+2-E)\bigr],
+$$
+
+that is, $R(2h^2+2h-1-hE)\le h(2h+1-E)$. Insert $E$ and $R=1-u$ and multiply by $\lambda$: this is exactly $p(u)\ge0$. Since $u>\frac1{2h}$ and $p\bigl(\frac1{2h}\bigr)<0$, it follows that $u\ge u_h$. Compactness extends the result to bounded clouds. This completes the proof. The oddness of $h$ cannot be dropped: if $h$ is even and a Hadamard matrix of order $2h$ exists, E.8.1.19.6 gives $J(\ell_1^{2h})=1-\frac1{2h}>1-u_h$.
+
+How far down can the bound for fifteen labels go if one looks only at the splits seven against eight and ignores the number of coordinates? There is an example with fifteen points in $\ell_1^{44}$ (`manual derivation`). Let $B_0,\dots,B_{10}$ be the eleven translates of the nonzero squares $\{1,3,4,5,9\}$ modulo $11$. Any two residue classes are separated by exactly six of them. Take eleven points corresponding to the residue classes modulo $11$ and four light points. The coordinates are labeled by a translate $B_b$ together with a light point $l$, forty-four in all. The six residue classes outside $B_b$ take the value $77$, the point $l$ takes the value $90$, and the other eight points take the value $-66$. Every point has norm $3168$, and any two points are at distance $3432$. Give each of the eleven points weight $2$ and each of the four light points weight $1$. The signs of every column balance, so the weighted mean distance from any center to the points is at least $3168$, with equality at the origin. The ratio of radius to diameter is exactly $\frac{3168}{3432}=\frac{12}{13}$. Every coordinate splits seven against eight, and every label lies on some side of seven. An argument that pushes the bound in dimension fourteen below $12/13$ must therefore use the fact that there are only fourteen coordinates. Whether $J(\ell_1^{14})$ equals $11/12$ is undetermined. None of the derivations above is formalized, and none is counted as Lean-verified.
