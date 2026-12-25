@@ -227,6 +227,185 @@ $$
 对 $5\le d\le22$，共同区间恰为 $(p_5,2]$，其中 $p_5\approx1.964236$，因此包括整个 $[1.97,2]$。可用少量端点核对这个阈值。公式给出 $41/40<T_5=(15/8)(\sqrt{12/5}-1)<103/100$。对 $d=6$、$7\le d\le9$、$10\le d\le22$，$T_d$ 分别至少为 $H_6/R_6$、$H_7/R_9$、$H_{10}/(1+\sqrt2)$，三者均大于 $16/15$。这里 $R_d$ 随 $d$ 递增至 $1+\sqrt2$，而 $H_{d+2}/H_d=(d+2)/(d+1)$，代入 $H_6=32/(5\pi)$、$H_7=35/16$、$H_8=256/(35\pi)$、$H_{10}=512/(63\pi)$ 和 $H_{11}=693/256$ 即可比较。由 $(103/100)^{50}<5$ 和 $(16/15)^{50}>22$，$\log T_d/\log d$ 的最小值在 $d=5$ 取得；$(41/40)^{197}>5^3$ 又给出 $p_5<1.97$。直接代入得到 $H_d\le R_d$ 对 $1\le d\le4$ 都成立，故这一比较在这些维数的欧氏端点仍未给出严格间隙。对于 $d\ge23$，[@thm-appe-lp-hull-chordal-projection-gap] 已覆盖全部 $1\le p\le2$。
 :::
 
+::: {.remark #rem-appe-lp-radius-insertion-projection-gap title="直接在 $\ell_p^d$ 中插入：更宽的间隙区间与 $p=1$ 处的障碍"}
+上一条备注先在欧氏范数下插入顶点，再换回 $\ell_p$ 范数，重构一侧因此多出因子 $d^{1/p-1/2}$。同一个插入论证可以直接在 $\ell_p^d$ 中进行。
+
+**手工推导。** 设 $d\ge1$、$1\le p\le2$，令 $\rho_{d,p}=\bigl(2^{1-p}d/(d+1)\bigr)^{1/p}$，它小于 $1$。[@thm-appe-lp-hull-chordal-cap] 的证明给出：$\ell_p^d$ 中直径至多为 $\delta$ 的有限点云，其凸包内有一点到云中每一点的距离都不超过 $\rho_{d,p}\delta$。沿逆完美消去序插入顶点 $v$ 时，候选点云的直径至多为 $r+1$，理由与上一条备注相同。取这样一点作新势，新边的残差至多为 $\rho_{d,p}(r+1)$。令
+
+$$
+Q_{d,p}=\frac{\rho_{d,p}}{1-\rho_{d,p}},
+$$
+
+则 $\rho_{d,p}(Q_{d,p}+1)=Q_{d,p}$，归纳得到每条有向边残差至多为 $Q_{d,p}$ 的势。由 $C_{d,p}=4\rho_{d,p}$，当 $\rho_{d,p}<3/4$ 时 $Q_{d,p}<C_{d,p}$。
+
+投影常数一侧有两个下界。一个是上一条备注的 $\lambda(\ell_p^d)\ge H_d\,d^{1/2-1/p}$，它沿用那里的文献公式。另一个是[第四节](#sec-appe-lp-hull-fourth-moment)的插值，它对每个 $d>0$ 给出 $\lambda(\ell_p^d)\ge L_{d,p}=(A_d^{2-p}(d/K)^{p-1})^{1/p}$，其中 $K=3-2/d$。由 $\log\rho_{d,p}=\tfrac1p\log\tfrac{2d}{d+1}-\log2$，$Q_{d,p}$ 关于 $p$ 严格递减，而 $H_d\,d^{1/2-1/p}$ 关于 $p$ 递增。所以只要在某个 $p_0$ 处有 $Q_{d,p_0}<H_d\,d^{1/2-1/p_0}$，整个 $[p_0,2]$ 上就有 $Q_{d,p}<\lambda(\ell_p^d)$。$\log L_{d,p}$ 是 $1/p$ 的一次函数，也关于 $p$ 单调，所以用到 $L_{d,p}$ 的一段可以分成小区间逐段比较端点。
+
+用 $200$ 位二进制精度的区间算术核对：对下表的每个 $d$ 和每个 $p\in[p_d',2]$，都有 $Q_{d,p}<\max(H_d\,d^{1/2-1/p},L_{d,p})\le\lambda(\ell_p^d)$。表中同时列出上一条备注的阈值 $p_d$ 的近似值。
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_d$ | 1.964 | 1.923 | 1.890 | 1.864 | 1.842 | 1.823 | 1.807 | 1.793 | 1.781 |
+| $p_d'$ | 1.963 | 1.919 | 1.883 | 1.854 | 1.829 | 1.808 | 1.790 | 1.774 | 1.759 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_d$ | 1.770 | 1.760 | 1.751 | 1.743 | 1.735 | 1.728 | 1.722 | 1.716 | 1.710 |
+| $p_d'$ | 1.746 | 1.734 | 1.724 | 1.714 | 1.704 | 1.691 | 1.669 | 1.634 | 1.617 |
+
+对 $5\le d\le18$，只需在 $p_d'$ 一点比较 $Q_{d,p}$ 与 $H_d\,d^{1/2-1/p}$。对 $19\le d\le22$，从 $p_d'$ 起到 $1.70$ 以内的某一点为止用 $L_{d,p}$，其后用 $H_d\,d^{1/2-1/p}$。每个 $p_d'$ 减去 $0.001$ 之后，$Q_{d,p}$ 已不低于这两个下界中的任何一个，所以要再往左推进，需要别的估计。
+
+**手工推导。** 凸包转移与逐点插入都只用到一条信息：直径为 $\delta$ 的点云能被半径 $\rho\delta$ 的球盖住。在 $p=1$ 处，无论常数 $\rho$ 怎样改进，这条信息都不够。取 $N$ 阶 Hadamard 矩阵，把第一列化为全 $1$ 后删去，$N$ 个行向量落在 $\mathbb R^{N-1}$ 中，补零后落在任何 $d\ge N-1$ 的 $\ell_p^d$ 中。任意两行恰在 $N/2$ 个坐标上不同，所以两两距离的 $p$ 次幂都等于 $\tfrac N2\,2^p$。每一列正负各半，而 $|1-c|^p+|1+c|^p\ge2$，所以任意一点到这 $N$ 个点的距离的 $p$ 次幂，平均值至少为 $N-1$。盖住这个点云的球，半径与直径之比因此至少为
+
+$$
+\rho_N=\Bigl(2^{1-p}\,\frac{N-1}{N}\Bigr)^{1/p}.
+$$
+
+于是凸包转移给出的界不低于 $4\rho_N$，逐点插入给出的界不低于 $\rho_N/(1-\rho_N)$。$p=1$ 时取 $N=4,8,16$，并用 $A_d$ 关于 $d$ 不减：
+
+| $d$ | $N$ | $4\rho_N$ | $\rho_N/(1-\rho_N)$ | $\lambda(\ell_1^d)=A_d$ 的上界 |
+|---|---|---|---|---|
+| $5,6$ | $4$ | $3$ | $3$ | $A_6=15/8$ |
+| $7$ 至 $14$ | $8$ | $7/2$ | $7$ | $A_{14}=3003/1024$ |
+| $15$ 至 $22$ | $16$ | $15/4$ | $15$ | $A_{22}=969969/262144$ |
+
+每一行里两种方法的界都大于 $\lambda(\ell_1^d)$。由 $\lambda(\ell_p^d)\le d^{1-1/p}A_d$ 和连续性，$p=1$ 右侧的一小段上也是如此。余下的参数因此需要一种不止于给单个点云找中心的重构估计。
+
+**手工推导。** $p=1$ 处，间隙本身也可能不存在，因为重构常数可以从两侧直接定界。记 $\kappa_d$ 为满足下述条件的 $C$ 的下确界：每张有限弦图上、每个取值于 $\ell_1^d$ 的容许增益，都有每条有向边残差至多为 $C$ 的势。
+
+先看上界。经符号嵌入 $i_d$，$\ell_1^d$ 值的容许增益成为 $\ell_\infty(\Sigma_d)$ 值的增益，它的每个坐标都是三角缺陷至多为 $1$ 的实值增益。上一条备注的插入论证在一维给出 $R_1=1$，所以每个坐标各有一个残差至多为 $1$ 的势，合起来是 $u_\infty:V\to\ell_\infty(\Sigma_d)$。取 $u=T\circ u_\infty$，其中 $T$ 是 E.8.1.15.3 中满足 $Ti_d=\operatorname{id}$ 与 $\|Tf\|_1\le A_d\|f\|_\infty$ 的平均算子。于是 $R_u(x,y)=T\bigl(i_dg(x,y)+u_\infty(x)-u_\infty(y)\bigr)$，范数至多为 $A_d$，即 $\kappa_d\le A_d=\lambda(\ell_1^d)$。
+
+再看下界。设 $E$ 为实赋范空间，$k\ge2$。取 $c_0,\dots,c_{k-1}\in E$ 满足 $\sum_ac_a=0$ 且两两距离至多为 $1$，取 $\varphi_0,\dots,\varphi_{k-1}\in E^*$ 满足 $\|\varphi_a\|\le1$ 且 $\sum_a\varphi_a=0$，下标按模 $k$ 读。在 $P_n^k$ 上照 [@thm-appe-chordal-banach-limit-two] 的证明取增益：对 $i<j$，$j-i=k$ 时 $g(i,j)=2c_j$，$j-i<k$ 时 $g(i,j)=-\sum_{i<a<j}c_a$。那里的缺陷算式只用到 $\sum_ac_a=0$，所以升序三角形的缺陷仍是 $c_j$ 或 $c_j-c_\ell$；由 $\|c_j\|\le\tfrac1k\sum_b\|c_j-c_b\|$，两者的范数都至多为 $1$。对任意势，记最大的边残差范数为 $M$。当 $k\le v<n$ 时，长边残差减去 $k$ 条相邻边残差之和等于 $2c_v$。把 $\varphi_v$ 作用上去并对 $v$ 求和：完整窗口上 $\sum\varphi=0$，两端各剩 $k-1$ 个截断窗口，含 $m$ 个泛函的窗口范数至多为 $\min(m,k-m)$。当 $k$ 整除 $n$ 时得到
+
+$$
+2\,\frac{n-k}{k}\sum_{a}\varphi_a(c_a)\le\Bigl(n-k+\frac{k^2}{2}\Bigr)M .
+$$
+
+现在取上面的 $N$ 阶 Hadamard 行向量 $h_a$，令 $k=N$、$c_a=h_a/N$、$\varphi_a=h_a$。两两 $\ell_1$ 距离都是 $1$，每列之和为零，$\varphi_a$ 的 $\ell_\infty$ 范数为 $1$，且 $\varphi_a(c_a)=(N-1)/N$。令 $n\to\infty$，对 $d\ge N-1$ 得 $\kappa_d\ge2(N-1)/N$。$N=12$ 与 $N=20$ 时取 Paley 矩阵：$q=N-1$ 是模 $4$ 余 $3$ 的素数，$\chi$ 是模 $q$ 的 Legendre 符号，矩阵首行全为 $1$，首列其余各项为 $-1$，余下的 $q\times q$ 块对角线为 $1$、$(i,j)$ 项为 $\chi(j-i)$；$q=11,19$ 时各行两两正交可以直接验算。同一构造在 $N=4$、$n=104$ 时的下界 $75/53$ 已由 Lean 验证，见 [@thm-appe-chordal-exact-l1-path104]。
+
+| $d$ | $N$ | $\kappa_d$ 的下界 | $\kappa_d$ 的上界 $A_d$ |
+|---|---|---|---|
+| $3,4$ | $4$ | $3/2$ | $A_3=A_4=3/2$ |
+| $5,6$ | $4$ | $3/2$ | $A_5=A_6=15/8$ |
+| $7$ 至 $10$ | $8$ | $7/4$ | $A_7=35/16$ 至 $A_{10}=315/128$ |
+| $11$ 至 $14$ | $12$ | $11/6$ | $A_{11}=693/256$ 至 $A_{14}=3003/1024$ |
+| $15$ 至 $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ 至 $A_{18}=109395/32768$ |
+| $19$ 至 $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ 至 $A_{22}=969969/262144$ |
+
+所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里；$d=5,6$ 的下界在本条备注末尾改进为 $35/23$ 与 $23/15$。$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立。
+
+这个路径构造能给出的下界止于 Jung 常数的两倍。记 $J(E)$ 为 $E$ 中直径至多为 $1$ 的点云所需半径的上确界。一方面，对任意 $c\in E$，由 $\sum_a\varphi_a=0$ 得 $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$。让 $c$ 取遍 $E$，右端的下确界是 $k$ 乘以点云 $\{c_a\}$ 的半径，故 $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$。另一方面，在 $\ell_1^d$ 中任取直径至多为 $1$、半径为 $R>0$ 的有限点云。[E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) 的接触证书给出仿射无关的符号向量 $s_i$、接触点 $y_i$ 与正权重 $\alpha_i$，满足 $\sum_i\alpha_i=1$、$\sum_i\alpha_is_i=0$ 及 $s_i\cdot y_i=R$。权重是有理系数线性方程组的唯一解，因而是有理数。设 $k$ 为它们的公分母，把标签 $i$ 重复 $k\alpha_i$ 次，对每个副本令 $\varphi_a=s_i$、$c_a=y_i-\sum_j\alpha_jy_j$。两组条件都满足，且 $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$。于是
+
+$$
+\kappa_d\ge2J(\ell_1^d),
+$$
+
+而无论怎样选取 $c_a$ 与 $\varphi_a$，路径构造都不能给出更多。
+
+表中的下界离这个极限多远，取决于 $J(\ell_1^d)$。E.8.1.19.1 的一般上界 $J(\ell_1^d)\le d/(d+1)$ 表明，$d=N-1$ 的各行，即 $d=3,7,11,15,19$，已到极限。$d=8,9$ 时 $J(\ell_1^d)=7/8$，见 [@thm-appe-l1-jung-bounded-eight] 与 [@thm-appe-l1-jung-bounded-nine]，极限仍是 $7/4$。$d=4,5,6$ 时 $J(\ell_1^d)=3/4$，极限是 $3/2$，论证如下。
+
+设 $d\le6$，而某个直径至多为 $1$ 的有限点云半径 $R>3/4$。由 E.8.1.19.1，每个权重至多为 $1-R<1/4$，每个坐标的两个符号组权重各为 $1/2$，故各含至少三枚标签，$n\ge6$；同时 $n\le d+1$。$d=4$ 时这已矛盾。$d=5$ 时 $n=6$，每个坐标都把标签三三均分。$d=6$ 时或者同样，或者 $n=7$ 且每个坐标把标签分成三与四。对任一这样的符号型，若向量 $w_{ab}\in\mathbb R^d$ 满足 $w_{ab}=-w_{ba}$ 与 $\sum_bw_{ab}=\alpha_as_a$，则
+
+$$
+R=\sum_a\alpha_as_a\cdot y_a=\sum_{a<b}w_{ab}\cdot(y_a-y_b)\le\sum_{a<b}\|w_{ab}\|_\infty ,
+$$
+
+因为 $\|y_a-y_b\|_1\le1$。按标签置换归并，权重唯一且都小于 $1/4$ 的符号型在 $d=5$ 有 $2$ 类，在 $d=6$ 有六标签的 $5$ 类与七标签的 $9$ 类。每一类都有一组有理向量，使右端在 $d=5$ 为 $13/18$，在 $d=6$ 的六标签型为 $13/18$ 或 $3/4$，在七标签型至多为 $31/42$。这与 $R>3/4$ 矛盾，而四阶 Hadamard 点云补零后半径为 $3/4$。闭球的有限交性质和紧性把结论推广到有界点云。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py)枚举这些符号型，并用有理数核验每一组向量；在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
+
+所以在 $3\le d\le9$ 以及 $d=11,15,19$，表中的下界就是路径构造所能给出的全部。$d=10$ 时 $7/8\le J(\ell_1^{10})\le385/438$，见 [@prob-appe-l1-jung-ten-exact]，这一构造至多给出 $385/219$。要在 $d=5,6$ 把 $\kappa_d$ 的下界抬过 $3/2$，须换用别的弦图或增益。
+
+**手工推导。** 让几条链以不同的速度前进，就能做到这一点。取点 $x_0,\dots,x_{m-1}\in\ell_1^d$、正整数 $r_a$ 与向量 $F_a\in\mathbb R^d$，满足 $\|x_a-x_b\|_1\le r_a+r_b$ 与 $\sum_aF_a=0$，并令 $u_{ab}=(x_b-x_a)/(r_a+r_b)$，于是 $\|u_{ab}\|_1\le1$。弦图分三步造出。先取 $m$ 个两两相连的起点，第 $a$ 个起点是第 $a$ 条链最初的末端。再重复 $T$ 个周期，每个周期按同一个次序走若干步，其中第 $a$ 条链恰好走 $r_a$ 步；第 $a$ 条链走一步，就是添一个新顶点 $w$，把它与当前全部 $m$ 个末端相连，再让 $w$ 取代这条链原来的末端。最后添一个终点 $z$，与 $m$ 个末端相连。当前的 $m$ 个末端始终两两相连，所以每个顶点的较早邻点组成团，添加顶点的次序是完美消去序。
+
+增益这样取。起点之间取一组反对称的初值 $C^0_{ab}$。第 $a$ 条链走一步时，旧末端到 $w$ 的增益为 $0$，$w$ 到第 $b$ 条链末端的增益等于旧末端到它的增益加 $u_{ab}$。记第 $a$ 条链最后的末端为 $t_a$，终点处取 $g(t_a,z)=-Tx_a$。第 $a$ 条或第 $b$ 条链每走一步，这两条链末端之间的增益都增加 $u_{ab}$，一个周期合计增加 $x_b-x_a$。三角形的缺陷因此只有三种：含新顶点与它所在链旧末端的，缺陷为 $\pm u_{ab}$；含终点的，缺陷为 $\pm C^0_{ab}$；其余的，缺陷是三条链末端之间增益的循环和。每个周期的增量 $x_b-x_a$ 循环和为零，所以循环和逐周期重复。于是只需检查各 $\|C^0_{ab}\|_1\le1$，以及初值与第一个周期每一步之后循环和的范数不超过 $1$。
+
+下界来自一个闭合的流。给每条有向边 $e=(x\to y)$ 配一个向量 $\varphi_e\in\mathbb R^d$，使每个顶点处流入之和等于流出之和。对任意势 $u$ 有 $\sum_e\langle\varphi_e,u(x)-u(y)\rangle=0$，所以
+
+$$
+\sum_e\langle\varphi_e,g(x,y)\rangle=\sum_e\langle\varphi_e,R_u(x,y)\rangle\le\Bigl(\sum_e\|\varphi_e\|_\infty\Bigr)\max_e\|R_u(x,y)\|_1 .
+$$
+
+记左端为 $N$，右端括号里的和为 $M$，则 $\kappa_d\ge N/M$。现在从第 $0$ 个起点到其余每个起点的边上放 $F_a$，第 $a$ 条链的每条边上放 $F_a$，$t_a$ 到 $z$ 的边上放 $F_a$；由 $\sum_aF_a=0$，这是闭合的流。链上的增益为零，故
+
+$$
+\begin{aligned}
+N&=-T\sum_a\langle F_a,x_a\rangle+\sum_{a\ge1}\langle F_a,C^0_{0a}\rangle,\\
+M&=T\sum_ar_a\|F_a\|_\infty+\sum_{a\ge1}\|F_a\|_\infty+\sum_a\|F_a\|_\infty .
+\end{aligned}
+$$
+
+$d=5$ 时取六条链，$C^0=0$，每个周期十三步，次序为 $1,0,2,3,4,5,1,0,2,3,4,5,1$，其余数据如下。
+
+| $a$ | $x_a$ | $r_a$ | $F_a$ |
+|---|---|---|---|
+| $0$ | $(0,0,0,0,0)$ | $2$ | $2(1,-1,1,-1,1)$ |
+| $1$ | $(2,-1,1,0,1)$ | $3$ | $3(-1,1,-1,-1,-1)$ |
+| $2$ | $(0,-1,1,-2,0)$ | $2$ | $(1,1,-1,1,1)$ |
+| $3$ | $(0,0,1,-2,1)$ | $2$ | $(1,-1,-1,1,-1)$ |
+| $4$ | $(0,-1,0,-2,1)$ | $2$ | $(1,1,1,1,-1)$ |
+| $5$ | $(2,0,0,-2,0)$ | $2$ | $2(-1,-1,1,1,1)$ |
+
+两两相交的条件与 $\sum_aF_a=0$ 可以直接验算，$-\sum_a\langle F_a,x_a\rangle=35$，$\sum_ar_a\|F_a\|_\infty=23$。第一个周期里循环和的范数都不超过 $1$，所以这是容许增益，并且 $N=35T$、$M=23T+18$，即 $\kappa_5\ge35T/(23T+18)$。$T=55$ 时这张图有 $722$ 个顶点，比值为 $1925/1283>3/2$；令 $T\to\infty$ 得
+
+$$
+\kappa_5\ge\frac{35}{23}.
+$$
+
+$d=6$ 时取七条链，$r=(3,4,5,4,4,4,3)$，每个周期二十七步，初值 $C^0$ 的各分量是 $1/24$ 的整数倍，得到 $N=115T+1$、$M=75T+35$；$T=22$ 时比值为 $2531/1685>3/2$，令 $T\to\infty$ 得 $\kappa_6\ge23/15$。这一组的点、流、次序与初值写在复算程序里。[证明](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound.md)写出各类三角形的算式；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py)用有理数逐个建图，直接从邻接关系枚举全部三角形并检查流，在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
+
+半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_5$ 与 $\kappa_6$ 的上界仍是 $15/8$。
+
+**手工推导。** $d=5$ 时，这个上界在任何一张有限弦图上都取不到：对每张有限弦图 $G$，存在 $C_G<15/8$，使 $G$ 上每个取值于 $\ell_1^5$ 的容许增益都有每条有向边残差至多为 $C_G$ 的势。因此若 $\kappa_5=15/8$，逼近它的弦图顶点数必定无界。
+
+固定 $G$，对容许增益 $g$ 记 $\kappa(g)=\min_u\max\|R_u(x,y)\|_1$，最大值取遍有向边。把 $g$ 换成它在最优势下的残差，$\kappa$ 与三角缺陷都不变，而各边的范数至多为 $15/8$。这样的增益组成有界闭集，$\kappa$ 连续，所以有容许增益 $g^*$ 使 $\kappa$ 最大，只需证 $\kappa(g^*)<15/8$。$\kappa(g^*)$ 是 $g^*$ 到势的差分所成子空间的距离，范数取各边 $\ell_1$ 范数的最大值。由有限维的 Hahn–Banach 定理，有一组 $\varphi(x,y)\in\mathbb R^5$，满足 $\varphi(y,x)=-\varphi(x,y)$，在每个顶点 $x$ 处 $\sum_y\varphi(x,y)=0$，$\sum\|\varphi(x,y)\|_\infty=1$，并且 $\sum\langle\varphi(x,y),g^*(x,y)\rangle=\kappa(g^*)$；两个和都对每条边取一个方向。顶点处的条件使后一个和在 $g^*$ 换成任何势的残差 $R_u$ 时不变。取上界论证中的 $u=T\circ u_\infty$，记 $r_\varepsilon(x,y)$ 为 $i_5g^*(x,y)+u_\infty(x)-u_\infty(y)$ 在 $\varepsilon$ 处的值，它落在 $[-1,1]$ 中。于是
+
+$$
+\langle\varphi(x,y),R_u(x,y)\rangle=\mathbb E\bigl[Z_{\varphi(x,y)}(\varepsilon)\,r_\varepsilon(x,y)\bigr]\le M_5(\varphi(x,y))\le\tfrac{15}{8}\|\varphi(x,y)\|_\infty .
+$$
+
+设 $\kappa(g^*)=15/8$，则每条 $\varphi(x,y)\ne0$ 的边上两处都取等号。$M_5$ 对每个坐标是凸的偶函数，因而随各坐标的绝对值不减；四个坐标为 $\pm1$、一个为 $t$ 时它等于 $(24+6|t|)/16$。所以第二处等号迫使 $\varphi(x,y)=m\,s$，其中 $m>0$、$s\in\Sigma_5$。这时 $Z_s$ 只取奇数值，第一处等号迫使 $r_\varepsilon(x,y)=\operatorname{sgn}Z_s(\varepsilon)$ 对每个 $\varepsilon$ 成立。
+
+取一个完美消去序，其中每个顶点的后继邻点两两相邻，设 $v$ 是其中第一个带有非零 $\varphi$ 的顶点。这些边的另一端也带有非零的 $\varphi$，所以都在 $v$ 之后，记为 $x_1,\dots,x_k$，它们两两相邻。记 $\varphi(x_j,v)=m_js_j$，则 $\sum_jm_js_j=0$。对 $j\ne l$，设 $D$ 为 $g^*$ 沿三角形 $(x_j,x_l,v)$ 的循环和，$\|D\|_1\le1$。三条边上的 $r_\varepsilon$ 之和等于 $Z_D(\varepsilon)$，所以
+
+$$
+r_\varepsilon(x_j,x_l)=Z_D(\varepsilon)+\operatorname{sgn}Z_{s_j}(\varepsilon)-\operatorname{sgn}Z_{s_l}(\varepsilon)\in[-1,1].
+$$
+
+在 $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ 的那些 $\varepsilon$ 上，这迫使 $Z_D(\varepsilon)=-1$，于是 $D\ne0$，且这些 $\varepsilon$ 在 $D$ 的每个非零坐标上都相同。但若 $s_j$ 与 $s_l$ 在 $h\ge3$ 个坐标上不同，这些 $\varepsilon$ 没有一个公共的坐标。不妨设 $s_j=\mathbf 1$，条件就是相异坐标上的符号和大于其余坐标上符号和的绝对值。相异坐标全取 $1$ 时，其余坐标可以任取；把一个相异坐标改为 $-1$ 后和为 $h-2$，其余坐标取成和为 $0$（$h=3$）或任取（$h=4$），条件仍然成立；$h=5$ 时没有其余坐标。所以 $s_j$ 与 $s_l$ 至多在两个坐标上不同，$\langle s_j,s_l\rangle\ge1$，从而 $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$，矛盾。
+
+这个论证不给出与图无关的间隙，也不给出 $C_G$ 的显式值，所以 $\kappa_5<15/8$ 是否成立仍未判定；$d=6$ 没有做这样的论证。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md)还给出同一三角形中进入同一顶点的两条边在方向相差 $h$ 个坐标时亏量之和的最优下界 $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py)用有理数核对全部 $32\times32$ 对符号向量，在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
+:::
+
+::: {.remark #rem-appe-lp-sign-average-projection-gap title="符号平均的最优常数：$p$ 靠近 $1$ 时的投影常数与间隙"}
+前一条备注的投影常数下界在 $p$ 靠近 $1$ 时偏弱，因为 $L_{d,p}$ 只是 $\ell_1$ 估计与四阶矩估计的插值。迹估计本身允许取最优常数。记 $\Lambda_{d,p}$ 在偶数 $d$ 时为 $A_d$，在奇数 $d$ 时为 $A_{d-1}(d/(d-1))^{1/p}$。前者在 $\mathbf 1$ 处取等号，后者在去掉一个坐标的 $\mathbf 1$ 处取等号。
+
+**手工推导。** 记 $r(s)=\Gamma(\tfrac{s+1}2)/(\sqrt\pi\,\Gamma(\tfrac s2+1))$、$g(s)=s\,r(s)$。由 $|y|=\tfrac2\pi\int_0^\infty(1-\cos ty)t^{-2}dt$，有 $M_d(x)=\tfrac2\pi\int_0^\infty(1-\prod_i\cos tx_i)t^{-2}dt$。对支撑上和为 $1$ 的正权重 $w_i$，加权算术—几何平均给出 $\prod_i|\cos tx_i|\le\sum_iw_i|\cos tx_i|^{1/w_i}$，故
+
+$$
+M_d(x)\ge\sum_iw_i|x_i|\,g(1/w_i).
+$$
+
+这里 $g(s)=\tfrac2\pi\int_0^\infty(1-|\cos v|^s)v^{-2}dv$。用 $\sum_{k\in\mathbb Z}(v+k\pi)^{-2}=\sin^{-2}v$ 把积分折到 $[0,\pi/2]$，再分部积分，得 $g(s)=\tfrac{2s}\pi\int_0^{\pi/2}\cos^sv\,dv$，即上面的 Gamma 形式。偶数 $d$ 时 $g(d)=A_d$。
+
+设 $\|x\|_p=1$，取 $w_i=u_i=|x_i|^p$，令 $\Phi(u)=u^{1+1/p}g(1/u)$、$\mu=\Lambda_{d,p}d^{-1/p}$、$U=\mu^p$。若某个 $|x_i|\ge\mu$，由条件期望得 $M_d(x)\ge|x_i|\ge\mu$。否则所有 $u_i<U$。偶数 $d$ 时，若 $\Phi$ 在 $1/d$ 处的切线 $\ell$ 满足 $\ell(0)<0$，且在 $(0,U]$ 上位于 $\Phi$ 之下，则 $M_d(x)\ge\sum_i\ell(u_i)=d\,\Phi(1/d)=\mu$。奇数 $d$ 时，把上式与 $M_d(x)\ge(A_d/d)\|x\|_1$ 以权 $\theta$ 和 $1-\theta$ 组合。取 $\theta$ 使 $H(s)=s^{1-1/p}(\theta r(s)+(1-\theta)A_d/d)$ 在 $s=d-1$ 处导数为零；若 $H\ge\mu$ 在 $[1/U,\infty)$ 上成立，则每个坐标贡献至少 $\mu u_i$。这些一维不等式在下表的 $p_1(d)$ 处用 $160$ 位区间算术核验：$\Phi$ 递增而 $r$ 递减，切点附近的凸性用 digamma 与 trigamma 之差的单调性逐段估计。$\log\|x\|_{1/t}$ 关于 $t$ 凸，目标常数的对数关于 $t$ 线性，$p=1$ 时目标不等式就是 $M_d(x)\ge(A_d/d)\|x\|_1$。因此对 $1\le p\le p_1(d)$ 都有 $\Lambda_{d,p}\|x\|_p\le d^{1/p}M_d(x)$，迹估计给出 $\lambda(\ell_p^d)\ge\Lambda_{d,p}$。偶数 $d$ 时这就是 $\lambda(\ell_p^d)\ge\lambda(\ell_1^d)$。
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.338 | 1.628 | 1.471 | 1.669 | 1.535 | 1.698 | 1.578 | 1.718 | 1.610 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.735 | 1.635 | 1.747 | 1.655 | 1.758 | 1.671 | 1.767 | 1.685 | 1.775 |
+
+$\log C_{d,p}-\log\Lambda_{d,p}$ 是 $1/p$ 的一次函数，且系数为正。所以 $C_{d,p}<\Lambda_{d,p}$ 当且仅当 $p>p^C_d$，其中偶数 $d$ 时 $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$，奇数 $d$ 时 $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$。对 $d=16,18,20,21,22$，有 $p^C_d\approx1.40019$、$1.24731$、$1.13757$、$1.05544$、$1.05441$，且 $p_1(d)\ge p'_d$。连同前一条备注，对全部 $p^C_d<p\le2$，都有严格低于 $\lambda(\ell_p^d)$ 的重构界。对 $d=15,17,19$，凸包界在 $(p^C_d,p_1(d)]$ 上严格低于 $\lambda(\ell_p^d)$，其中 $p^C_d\approx1.46210$、$1.27366$、$1.14720$。对 $d=12,13,14$，直接插入界在 $[1.6187,1.718]$、$[1.5784,1.610]$、$[1.5615,1.735]$ 上严格低于 $\lambda(\ell_p^d)$。这些区间与 $[p'_d,2]$ 之间还有空隙。验证在表中的 $p_1(d)$ 处通过，在 $p_1(d)+0.001$ 处不再通过：区间检验在 $u$ 接近 $U$ 处失败（$d=5$ 时在 $u\approx1/3$ 处），而 $U$ 在 $0.41$ 与 $0.47$ 之间，即一个坐标占去四成以上的 $\ell_p$ 质量。这是这一可分离估计的界限，不是关于 $\lambda(\ell_p^d)$ 的结论。完整证明见[说明](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md)。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py)逐项核验上述区间；在实验仓库根目录运行：
+
+    python3 experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $5\le d\le22$ 及 $1\le p\le2$，在上述凸包界与欧氏比较均未给出严格间隙的参数处，哪些更精细的重构界能够建立这一间隙？
+对 $5\le d\le22$ 及 $1\le p\le2$，在上述各条估计均未给出严格间隙的参数处，是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$；也包括 $d\le11$ 时 $p<p'_d$ 的大部分参数，以及上一条备注所列的空隙。存在时，哪种更精细的估计能够建立它？
 :::
