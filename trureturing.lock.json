@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "af4c97b7dad98305c183afcde61e6e2932c6699e",
-  "pinned_at": "2026-12-25T16:04:51Z",
+  "commit": "456f66000082a9bb07d459b91668bbd56544a6a2",
+  "pinned_at": "2026-12-25T17:45:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12619,7 +12619,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowCommonWidthShift.common_step_twelve",
       "kind": "theorem",
-      "statement_id": "sha256:c85ff138f200411247df877ff554ff91798d0bdc1cf9b0ef49798093a9aa606e",
+      "statement_id": "sha256:14ea0e271ae80da4ae56e95d600583c3743cd858f29f8c0ac509705f43b6f1c7",
       "line": 205,
       "signature": "theorem common_step_twelve {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) (hsub : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) : ∃ N : ℕ → ℕ, (∀ w > 0, AttainableBy L R w D (N w) ∧ ∀ n, AttainableBy L R w D n → N w ≤ n) ∧ ∃ a : ℤ, (∀ m : ℕ, (N (2 * m + 1 + 12) : ℤ) = N (2 * m + 1) + a) ∧ ∀ w ≥ 3 * (bilateralAxes L R).card * d",
       "axioms": [
@@ -12632,7 +12632,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowCommonWidthShift.common_width_shift_iff",
       "kind": "theorem",
-      "statement_id": "sha256:c85ff138f200411247df877ff554ff91798d0bdc1cf9b0ef49798093a9aa606e",
+      "statement_id": "sha256:14ea0e271ae80da4ae56e95d600583c3743cd858f29f8c0ac509705f43b6f1c7",
       "line": 417,
       "signature": "theorem common_width_shift_iff (q : ℕ) : IsCommonWidthShift q ↔ 12 ∣ q",
       "axioms": [
@@ -12778,6 +12778,32 @@
       "statement_id": "sha256:50159dac06c02b5bb8b53bd6eb1a459fb8dec23cff5f63be60f930406f20c67f",
       "line": 680,
       "signature": "theorem rectangle_four_patterns {d k : ℕ} (L₀ R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L₀ R) (M : Finset (Finset (Fin k))) (hm : M.card = 4) (hb : (mixed M).card ≤ 4) (hanti : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift.common_step_four": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.FourRowCommonWidthShift.common_step_four",
+      "kind": "theorem",
+      "statement_id": "sha256:a9bf1f9558ed1c0d5ff80c1e912f960483331278cb4c391835cd4fc912ad9185",
+      "line": 84,
+      "signature": "theorem common_step_four {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 4) (hsub : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) : ∃ N : ℕ → ℕ, (∀ w > 0, AttainableBy L R w D (N w) ∧ ∀ n, AttainableBy L R w D n → N w ≤ n) ∧ ∃ a : ℤ, (∀ j : ℕ, (N (2 * j + 1 + 4) : ℤ) = N (2 * j + 1) + a) ∧ ∀ w ≥ 3 * (bilateralAxes L R).card * deno",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift.common_width_shift_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.FourRowCommonWidthShift.common_width_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a9bf1f9558ed1c0d5ff80c1e912f960483331278cb4c391835cd4fc912ad9185",
+      "line": 174,
+      "signature": "theorem common_width_shift_iff (q : ℕ) : IsFourRowCommonWidthShift q ↔ ∃ n : ℕ, q = 4 * n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13012,6 +13038,32 @@
       "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
       "line": 792,
       "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_step_two": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.ThreeRowCommonWidthShift.common_step_two",
+      "kind": "theorem",
+      "statement_id": "sha256:e678da09b3e528a01eabd98c47210f1290d054b5e0d03e14ee27b32d948586be",
+      "line": 97,
+      "signature": "theorem common_step_two {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 3) (hsub : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) : ∃ N : ℕ → ℕ, (∀ w > 0, AttainableBy L R w D (N w) ∧ ∀ n, AttainableBy L R w D n → N w ≤ n) ∧ ∃ a : ℤ, (∀ m : ℕ, (N (2 * m + 1 + 2) : ℤ) = N (2 * m + 1) + a) ∧ ∀ w ≥ 3 * (bilateralAxes L R).card * denom",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_width_shift_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.ThreeRowCommonWidthShift.common_width_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e678da09b3e528a01eabd98c47210f1290d054b5e0d03e14ee27b32d948586be",
+      "line": 214,
+      "signature": "theorem common_width_shift_iff (q : ℕ) : IsThreeRowCommonWidthShift q ↔ ∃ n : ℕ, q = 2 * n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
