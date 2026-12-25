@@ -58,6 +58,21 @@
 
 分开的那一级还能估得更准（`手工推导`）。设 $0 \le a < b$。只要 $\varphi^l(b-a) \ge 1$，第 $l$ 级本身就分开两数。若把前面各级的读数一并用上，则当 $b < 1$、$b \ge \varphi^{-l}$ 且 $\varphi^l(b-a) \ge \varphi^2/3 \approx 0.873$ 时，两数在第 $l$ 级或更早已经分开；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的。关键在于 $1/\varphi + 1/\varphi^2 = 1$：按瑞利给出的命题（Rayleigh 1894，§92a；又见 Beatty 1926），第 $l \ge 2$ 级的每一格，除紧靠 $0$ 的第一格外，内部恰好落进前两级的一条格界；这条格界若离格的一端太近，更早各级的格界会接着向另一端铺开，使留下的每一段都短于 $\varphi^2/3$ 格。图中的两数由此保证在第 $6$ 级或更早分开，实际是第 $5$ 级。数一数格界还可知道，$[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor = L_{N+2}-2-\lfloor N/2\rfloor$ 种，其中 $L_n$ 是卢卡斯数（$L_0=2$，$L_1=1$，$L_{n+1}=L_n+L_{n-1}$）。完整证明见[附录 H.10](appendix-h.md#sec-appendix-h-golden-readout-levels)。
 
+除第一格外，每一格内部恰好落进一条前两级的格界。这靠的是黄金比，还是换个尺度、多看几级也行？
+
+::: {.remark #rem-ch38-exact-refinement-of-nested-grids title="哪些尺度让前几级的格界恰好细分每一格（手工推导）"}
+**手工推导。** 给定尺度 $0<B_0<B_1<B_2<\cdots$，第 $l$ 级的格是 $[n/B_l,(n+1)/B_l)$，$n=0,1,2,\dots$；上文取的是 $B_l=\varphi^l$。再给定一个有限非空的正整数集 $S$。若除第一格外，第 $l$ 级（$l\ge\max S$）的每一格内部都恰有一条来自第 $l-s$ 级（$s\in S$）的格界，就说 $S$ 在第 $l$ 级**恰好细分**。几级共有的格界重复计数，格的端点不算内部。
+
+1. **尺度是同一个数的幂。** 设 $B_l=\beta^l$，$\beta>1$。$S$ 在某一级恰好细分，当且仅当 $S=\{i,j\}$ 恰有两个元素，且 $\beta^{-i}+\beta^{-j}=1$；条件里没有 $l$，所以一级做到，级级都做到。特别地，紧邻的前 $m$ 级（$S=\{1,\dots,m\}$）恰好细分，当且仅当 $m=2$ 且 $\beta=\varphi$。
+2. **尺度任意。** 前两级（$S=\{1,2\}$）在每个 $l\ge2$ 都恰好细分，当且仅当 $B_l=B_{l-1}+B_{l-2}$ 对一切 $l\ge2$ 成立，且 $B_1/B_0$ 是无理数；这时 $B_l/B_{l-1}\to\varphi$。若 $S$ 的元素不是两个，则没有哪一列尺度能让它从某一级起一直恰好细分。
+
+若把落在格左端的格界也计入，问题就成为：几列整数 $\lfloor m\alpha\rfloor$（$m\ge1$）何时不重不漏地排出全部正整数。这是经典结果，两列的条件见 A. S. Fraenkel（*The bracket function and complementary sets of integers*, *Canad. J. Math.* **21**, 6–27, 1969, [doi:10.4153/CJM-1969-002-7](https://doi.org/10.4153/CJM-1969-002-7)），三列以上不可能，见 J. V. Uspensky（*On a problem arising out of the theory of a certain game*, *Amer. Math. Monthly* **34**, 516–521, 1927, [doi:10.1080/00029890.1927.11986764](https://doi.org/10.1080/00029890.1927.11986764)）。
+:::
+
+第 1 款的充分性就是瑞利的命题，因为只要 $\beta$ 满足那个方程，它的正整数次幂就都是无理数。必要性这样看：把第 $l$ 级的格长放大为 $1$，第 $l-s$ 级的格界便是 $\beta^s$ 的整数倍。可以找到整数 $x\ge2$，使有理的 $\beta^s$ 都没有倍数落进 $(x-1,x)$ 与 $(x,x+1)$，而每个无理的 $\beta^s$ 在这两格里合起来恰有一个倍数。两格各要一条，无理的 $\beta^s$ 就恰有两个；再数一长段里的格界，并排除有理的 $\beta^s$，便得到那个方程。
+
+取 $\beta=\frac32$ 试算：放大后前两级的格界是 $1.5, 3, 4.5,\dots$ 与 $2.25, 4.5,\dots$，$(3,4)$ 里一条也没有，$(4,5)$ 里却重合了两条。隔级看则另有尺度，$\{1,3\}$ 配的是 $\beta^3=\beta^2+1$ 的实根 $1.4655\ldots$。所以黄金比管的是前两级的恰好细分，不是分开两数：对任何 $\beta>1$，$\beta^l(b-a)\ge1$ 都保证第 $l$ 级分开 $a$ 与 $b$。换成其余能恰好细分的尺度，前面的常数 $\varphi^2/3$ 该改为多少，仍未确定；这些结论也不说明观察者为何要这样细分。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/exact-refinement-of-nested-grids.md)
+
 现在，请把 [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] 的三束强光聚焦回我们的切投模型集宇宙（`MODEL`（模型诠释）），见证全书教学脚手架的一次彻底倒转！
 
 在前面几章里，为了照顾初学者的几何直觉，我们曾采用“先晶后刀”的叙述次序：仿佛虚空里先静静摆着一座六维整数母晶格 $\mathbb{Z}^6 \hookrightarrow \mathbb{R}^6 = E_\parallel^3 \oplus E_\perp^3$，然后观察者的黄金切投平面像一把锋利的钢刀切进去，切出满天 Delone 模型集星辰。此刻，站在 [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] 的峰顶回望，真相恰恰颠倒过来——**无刀则无晶，关系即实体！**

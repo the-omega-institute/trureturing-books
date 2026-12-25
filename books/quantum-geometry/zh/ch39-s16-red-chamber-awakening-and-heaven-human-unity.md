@@ -126,12 +126,35 @@ $$
 **笼卸尽，带相仍留下。** 时间轴将末那负载卸至零，品红笼消失，十二根银白与青色同频丝连向外围因陀罗网，紫色带相冠保留 46.96° 的几何相位读数；同频丝属 `MODEL`。
 :::
 
+一圈下来，十二站的相位大小约为 $45.58^\circ$，连续纬圈约为 $46.96^\circ$。绕同一条回路再走几圈，相位能不能恰好凑成整周？
+
+::: {.remark #rem-ch38-station-loop-closing-heights title="回路重复几圈能否闭合：由高度决定，余弦不动点处永不闭合（手工推导与文献结果）"}
+**手工推导；第 1 款的相位公式是文献结果，出处见 [@ex-ch39-surplus-stone-dottie-mobius-and-berry-audit] 第 4 条。** 在布洛赫球高度 $z = \cos\theta \in (-1, 1)$ 的纬圈上取 $N \ge 3$ 个等距站，依次走过各站再回到起点，相邻态内积的循环乘积记作 $\Pi_N$。因为 $0 < \lvert\Pi_N\rvert < 1$，可能复原的只有相位 $u = \Pi_N/\lvert\Pi_N\rvert$。若某个正整数 $q$ 使 $u^q = 1$，就说回路**能闭合**，最小的 $q$ 是所需圈数。连续纬圈的相位 $e^{-\mathrm{i}\pi(1 - z)}$ 用同样的说法；走向反过来只把相位换成共轭，圈数不变。
+
+1. $u = e^{\mathrm{i}A_N}$，其中 $A_N = \pi - N\arctan\bigl(z\tan\tfrac{\pi}{N}\bigr)$。站点回路能闭合，当且仅当
+
+   $$
+   z \;=\; \frac{\tan(r\pi)}{\tan(\pi/N)}, \qquad r \in \mathbb{Q},\quad \lvert r\rvert < \frac{1}{N}.
+   $$
+
+   $r$ 由 $z$ 唯一确定，圈数是 $\tfrac{1 - Nr}{2}$ 化成最简分数后的分母。对每个 $N$，能闭合的高度可数，并且在 $(-1, 1)$ 中稠密。
+2. 有理高度中，站点回路能闭合的只有 $z = 0$（两圈），以及 $N = 3$ 时的 $z = \pm\tfrac13$（四圈）。
+3. 连续纬圈能闭合，当且仅当 $z$ 是有理数，圈数是 $\tfrac{1 - z}{2}$ 化成最简分数后的分母。
+4. 若 $z$ 不属于任何一个由单位根生成的域 $\mathbb{Q}(e^{2\pi\mathrm{i}/n})$，则一切 $N \ge 3$ 的站点回路与连续纬圈都永不闭合。所有超越数都是如此，$z = \theta^*$ 与 $z = \cos 2\theta^* = 2(\theta^*)^2 - 1$ 即在其中；代数数中也有，例如 $z = 2^{-1/3}$。
+:::
+
+相邻两站的内积都是 $w = \tfrac{1+z}{2} + \tfrac{1-z}{2}e^{2\pi\mathrm{i}/N}$。转回半步得 $e^{-\mathrm{i}\pi/N}w = \cos\tfrac{\pi}{N} - \mathrm{i}z\sin\tfrac{\pi}{N}$，$N$ 步的辐角合起来就是 $A_N$。它是不是 $\pi$ 的有理倍数，只看反正切那一项，第 1 款由此而来。又因 $\mathrm{i}\tan x = (e^{2\mathrm{i}x} - 1)/(e^{2\mathrm{i}x} + 1)$，能闭合的 $z$ 都是单位根的有理式，便有第 4 款；$\theta^*$ 的超越性见 [@rem-banach-dottie-hairy-ball-literature] 第 2 条。$z$ 有理时，$e^{2\pi\mathrm{i}r}$ 必须已在 $\mathbb{Q}(e^{2\pi\mathrm{i}/N})$ 中，只剩 $r = 0$，或 $N$ 为奇数而 $r = \pm\tfrac{1}{2N}$；后者给出 $z = \pm\cos\tfrac{\pi}{N}/(1 + \cos\tfrac{\pi}{N})$，在 $N \ge 3$ 的奇数中只有 $N = 3$ 时有理。
+
+拿 $N = 3$、$z = \tfrac13$ 手算：$\tan\tfrac{\pi}{3} = \sqrt3$，$\arctan\tfrac{\sqrt3}{3} = \tfrac{\pi}{6}$，所以 $A_3 = \pi - 3\cdot\tfrac{\pi}{6} = \tfrac{\pi}{2}$，走四圈就回到 $1$。这三站正是内接正四面体一个面的三个顶点。$z = \tfrac12$ 则出人意料：连续纬圈四圈闭合，任何站数的回路却永不闭合，尽管站数增多时 $A_N$ 趋于 $\tfrac{\pi}{2}$，正是连续纬圈相位的大小。
+
+在 $\theta^*$ 处，上文的 $45.57887321^\circ$ 与 $46.96467602^\circ$ 因此走多少圈都凑不成整周。小数再精确也证明不了这一点，因为能闭合的高度可以离 $\theta^*$ 任意近；靠的是 $\theta^*$ 的超越性。只知道高度无理也不够：$N = 5$、$z = 1/\sqrt5$ 四圈就闭合。站点不等距时，这个判据不适用。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbf3109c74996b21b2f95b14e3314dcc623ba62/experiments/quantum-geometry/ch38-structure-theorems/station-loop-closing-heights.md)
+
 我们将支撑本节全部算术、分析、旋量拓扑、格拉姆舒尔消元与贝里—巴格曼和乐推演的十八条内核冻结定理统一汇总锁定如下：
 
 ::: {.theorem #thm-ch39-red-chamber-spinor-awakening-and-unity lean="D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant,D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective,D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint,D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities,D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary,D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.relativeComplexStructure_square,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Fourier/FinitePoisson.sum_annihilator_character,D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean,D5/S3/QuantumChannels/CoherenceMassBridge.pinching_eq_self_iff_offDiag_eq_zero,D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least,D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal,D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq,D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification,D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch,D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product,D5/S3/Quantum/Information/BargmannImaginaryMaximizers.Latitude.latitude_dot" title="长除余数、余弦不动点、正交复结构、双覆盖旋量提升、舒尔变分卸载与巴格曼—贝里回路和乐综合定理"}
 在所钉 `trureturing` 冻结声明下，以下六组共十八项核心数学定理同时成立：
 
-1. **进制长除法恒等式、互素中国剩余双射与余弦不动点存在唯一及反演端点收敛**：
+1. **进制长除法恒等式、互素中国剩余双射与余弦不动点存在唯一及反演级数在 $\pi$ 处收敛**：
    对任意自然数基数 $b$ 与自然数 $p, q \in \mathbb{N}$（取 $b \ge 2$、$p < q$ 即为小数展开情形），记长除余数递推 $r_0 = p,\; r_{n+1} = (b r_n) \bmod q$，商位 $d_n = \lfloor b r_n / q\rfloor$，部分商 $P_0 = 0,\; P_{n+1} = b P_n + d_n$，则对一切 $n \in \mathbb{N}$ 恒有（[`long_division_invariant`](lean:D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant)）
 
    $$
@@ -174,7 +197,7 @@ $$
 :::
 
 ::: proof
-第 1 组中，`long_division_invariant` 对步数 $n$ 作数学归纳，利用带余除法恒等式 $b r_n = q d_n + r_{n+1}$ 将 $q P_{n+1} + r_{n+1} = q(b P_n + d_n) + r_{n+1} = b(q P_n + r_n)$ 化归为 $b^{n+1} p$；`chinese_remainder_bijective` 调用互素整数模环上的中国剩余同构证明典范投射双射；`rational_inverse_endpoint` 对奇形式幂级数 $2X + 2\,\operatorname{arcsine}$ 求形式复合逆并在端点 $\pi$ 处做阿贝尔收敛与介值单调唯一性验证，锁定 $(0, 1)$ 内的唯一余弦不动点。第 2 组中，`orthogonal_complement_projection_identities` 由完备内积空间正交直和 $E = M \oplus M^\perp$ 直接核验六条投影恒等式；`square_eq_neg_one_of_skewAdjoint_unitary` 将 $R^{\mathrm{H}} = -R$ 代入酉条件 $R R^{\mathrm{H}} = I_n$ 立得 $-R^2 = I_n$ 即 $R^2 = -I_n$；`relativeComplexStructure_square` 展开 $(2 A B^{\mathrm{H}})^2 = 4 A(B^{\mathrm{H}} A)B^{\mathrm{H}}$ 并结合反对易与半酉归一化条件消去中间块得 $-I_n$。第 3 组中，`no_continuous_global_section` 假设存在连续全局平方根截面并通过单圈绕数减半导出矛盾；`circle_double_cover_history_lift` 由局部角度展开唯一构造连续提升，在 $\operatorname{fullTurn}(t) = \operatorname{Circle.exp}(2\pi t)$ 上提升为 $\operatorname{Circle.exp}(\pi t)$，于 $t = 1$ 处精确读出 $-1$。第 4 组中，`sum_annihilator_character` 在 $x \in H$ 时逐项恒等于 $1$，在 $x \notin H$ 时取使特征标非 $1$ 的零化子生成元平移求和消零；`pinching_hilbert_schmidt_pythagorean` 与 `pinching_eq_self_iff_offDiag_eq_zero` 按 $2\times 2$ 矩阵对角与非对角正交直和逐元核验。第 5 组中，`schur_quadratic_is_least` 利用 $C \succ 0$ 下的分块合同配方将全二次型拆为 $x^\dagger(A - B C^{-1} B^{\mathrm{H}})x + (y + C^{-1}B^{\mathrm{H}}x)^\dagger C(y + C^{-1}B^{\mathrm{H}}x)$，在 $y^* = -C^{-1}B^{\mathrm{H}}x$ 处取到精确下界；`joint_coherent_reversal` 将各副本重叠与其共轭相乘，全体模方为 $1$ 时乘积归 $1$ 恢复 $\rho_{ij}$；`exists_unitary_mul_eq_of_conjTranspose_mul_eq` 由列空间保内积等距拼合正交补等距构造环境酉矩阵 $U$。第 6 组中，`anchored_phase_classification` 沿生成树 $T$ 消去非锚定顶点规范自由度，分离出基本余树边回路和乐与锚定终端相对相位；`latitude_dot` 由 $(\sqrt{1-t})^2 + (\sqrt{t})^2\overline{z}w = (1-t) + t\overline{z}w$ 直接算出；`bargmann_path_product` 沿有限指标归纳展开迹循环乘积；`triple_bargmann_bloch` 将泡利矩阵乘积迹按对称点积与反对称标量三重积实虚分离。完整证明由 Lean 内核检查。
+第 1 组中，`long_division_invariant` 对步数 $n$ 作数学归纳，利用带余除法恒等式 $b r_n = q d_n + r_{n+1}$ 将 $q P_{n+1} + r_{n+1} = q(b P_n + d_n) + r_{n+1} = b(q P_n + r_n)$ 化归为 $b^{n+1} p$；`chinese_remainder_bijective` 调用互素整数模环上的中国剩余同构证明典范投射双射；`rational_inverse_endpoint` 用压缩映射得到 $z + \sin z$ 的解析反函数，由此证明奇形式幂级数 $2X + 2\,\operatorname{arcsine}$ 的形式复合逆在以原点为心、半径 $13/4$ 的圆盘内收敛；因 $\pi < 13/4$，级数在 $\pi$ 处绝对收敛，其和 $\theta \in (0, 1)$ 满足 $\cos\theta = \theta$，再由余弦在 $[0, \pi]$ 上严格递减得出正不动点唯一。第 2 组中，`orthogonal_complement_projection_identities` 由完备内积空间正交直和 $E = M \oplus M^\perp$ 直接核验六条投影恒等式；`square_eq_neg_one_of_skewAdjoint_unitary` 将 $R^{\mathrm{H}} = -R$ 代入酉条件 $R R^{\mathrm{H}} = I_n$ 立得 $-R^2 = I_n$ 即 $R^2 = -I_n$；`relativeComplexStructure_square` 展开 $(2 A B^{\mathrm{H}})^2 = 4 A(B^{\mathrm{H}} A)B^{\mathrm{H}}$ 并结合反对易与半酉归一化条件消去中间块得 $-I_n$。第 3 组中，`no_continuous_global_section` 假设存在连续全局平方根截面并通过单圈绕数减半导出矛盾；`circle_double_cover_history_lift` 由局部角度展开唯一构造连续提升，在 $\operatorname{fullTurn}(t) = \operatorname{Circle.exp}(2\pi t)$ 上提升为 $\operatorname{Circle.exp}(\pi t)$，于 $t = 1$ 处精确读出 $-1$。第 4 组中，`sum_annihilator_character` 在 $x \in H$ 时逐项恒等于 $1$，在 $x \notin H$ 时取使特征标非 $1$ 的零化子生成元平移求和消零；`pinching_hilbert_schmidt_pythagorean` 与 `pinching_eq_self_iff_offDiag_eq_zero` 按 $2\times 2$ 矩阵对角与非对角正交直和逐元核验。第 5 组中，`schur_quadratic_is_least` 利用 $C \succ 0$ 下的分块合同配方将全二次型拆为 $x^\dagger(A - B C^{-1} B^{\mathrm{H}})x + (y + C^{-1}B^{\mathrm{H}}x)^\dagger C(y + C^{-1}B^{\mathrm{H}}x)$，在 $y^* = -C^{-1}B^{\mathrm{H}}x$ 处取到精确下界；`joint_coherent_reversal` 将各副本重叠与其共轭相乘，全体模方为 $1$ 时乘积归 $1$ 恢复 $\rho_{ij}$；`exists_unitary_mul_eq_of_conjTranspose_mul_eq` 由列空间保内积等距拼合正交补等距构造环境酉矩阵 $U$。第 6 组中，`anchored_phase_classification` 沿生成树 $T$ 消去非锚定顶点规范自由度，分离出基本余树边回路和乐与锚定终端相对相位；`latitude_dot` 由 $(\sqrt{1-t})^2 + (\sqrt{t})^2\overline{z}w = (1-t) + t\overline{z}w$ 直接算出；`bargmann_path_product` 沿有限指标归纳展开迹循环乘积；`triple_bargmann_bloch` 将泡利矩阵乘积迹按对称点积与反对称标量三重积实虚分离。完整证明由 Lean 内核检查。
 
 :::
 

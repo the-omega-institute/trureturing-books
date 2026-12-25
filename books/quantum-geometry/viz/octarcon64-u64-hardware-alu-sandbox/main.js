@@ -1172,7 +1172,7 @@
     $('bitMeta').innerHTML = mode === 'A' ? 'GR = 0x8040201008040201' : mode === 'B' ? 'z-mask 0x0555555555555555' : mode === 'C' ? 'GUARD = 0x0802008020080200' : '4 × i16';
     // the four telemetry cards
     $('t1v').innerHTML = hex(w);
-    $('t1s').innerHTML = `${mode} · ${PARTS[mode].sum} · ${L('0 浪费位', '0 wasted bits')}`;
+    $('t1s').innerHTML = `${mode} · ${PARTS[mode].sum} · ${L('字段排满 64 位', 'fields fill 64 bits')}`;
     $('t2v').textContent = `${pc(w)} / 64`;
     $('t2s').innerHTML = {
       A: `GR ${pc(w & GR)} + QM ${pc(w & QM)}`,

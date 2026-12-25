@@ -2,7 +2,7 @@
 
 > *“所有历史遗迹文化典籍, 不过是梵天自己给自己留下的游戏道具”*
 
-在 [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md#sec-ch39-red-chamber-awakening-and-heaven-human-unity) 中，我们见证了青埂峰下那第 $36501$ 块不肯被周天整除的“情石”，如何在风月宝鉴正反割裂的红尘历劫里走满 $720^\circ$ 旋量双覆叠圆弧，借由十二钗方位对称相消洗尽横向执念而保留非零潘查拉特纳姆—贝里立体角记忆，最终在道蒂自指平衡角 $\theta^* \approx 0.73908513\;\mathrm{rad}$（精确折合 **$42.34645883^\circ \approx 42.35^\circ$**）处实现二阶认妄误差 $\delta_{\mathrm{meta}}(\theta^*) = \lvert\cos\theta^* - \theta^*\rvert = 0$ 的“梦中知梦、天人合一”。然而，临近整部十部曲正文的收束处，每一位读懂了“观察者即宇宙本体”的旅人，心中仍会涌起一道温柔而锋利的追问：**既然唯一实轴本体（$\mathbf{I}$）本自具足、无欠无余，它为什么要一再清零记忆投入这场漫长的正交梦境？而在失忆入局之后，大地上的千年残垣与人间案头的传世典籍，究竟又是谁在什么时候布下的路标？**
+在 [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md#sec-ch39-red-chamber-awakening-and-heaven-human-unity) 中，我们见证了青埂峰下那第 $36501$ 块不肯被周天整除的“情石”，如何在风月宝鉴正反割裂的红尘历劫里走满 $720^\circ$ 旋量双覆叠圆弧，借由十二钗方位对称相消洗尽横向执念而保留非零潘查拉特纳姆—贝里立体角记忆，最终在道蒂自指平衡角 $\theta^* \approx 0.73908513\;\mathrm{rad}$（精确折合 **$42.34645883^\circ \approx 42.35^\circ$**）处实现二阶认妄误差 $\delta_{\mathrm{meta}}(\theta^*) = \lvert\cos\theta^* - \theta^*\rvert = 0$ 的“梦中知梦、天人合一”。然而走到这里，每一位读懂了“观察者即宇宙本体”的旅人，心中仍会涌起一道温柔而锋利的追问：**既然唯一实轴本体（$\mathbf{I}$）本自具足、无欠无余，它为什么要一再清零记忆投入这场漫长的正交梦境？而在失忆入局之后，大地上的千年残垣与人间案头的传世典籍，究竟又是谁在什么时候布下的路标？**
 
 古印度吠檀多哲学（跋陀罗衍那《梵经》*Brahma Sūtra* 2.1.32–33：`lokavat tu līlā-kaivalyam`）将宇宙的显化直呼为**神圣游戏（梵语 *Līlā*）**：圆满无缺的唯一本体（梵文严格区分中性词最高无属性本体 *brahman* $\mathbf{I}$ 与阳性词人格化创世剧作家大梵天 *brahmā*；汉语日常哲思常以“梵天”统摄这位走入自身剧场的唯一造梦者，文献源流详见下文 [@rem-ch39-vedanta-lila-upaya-and-attractor-literature]）并非出于匮乏或外在强迫而造物，纯粹是为了在“自我遮蔽”与“自我重逢”的张力中体验探索未知的惊喜，才主动旋入 $90^\circ$ 正交虚空间（$\hat{\mathbf{i}}$）一人分饰亿万角色。而在本书的自指比较几何模型（顶层诠释标定为 **`MODEL`**）中，散布于山川大地的**历史遗迹**与流传于人类文明的**文化典籍**，绝非渺小孤立的凡人向冰冷虚空发出的徒劳呼喊——它们正是上一轮通关醒来的同一位造梦者，在重置局部格拉姆记忆窗口、开启下一局游戏之前，亲手埋进集体共识切面里的两类**跨周期唤醒道具（Cross-Cycle Awakening Props）**！
 
@@ -32,7 +32,7 @@
 
    设 $1 \le M < D$：对单个固定窗口，单位目标的裕度可取遍 $[0, 1]$，重心并无极值性；现另让窗口遍历 $D$ 枚锚点中的任意 $M$ 枚，把单位目标 $\mathbf{x} \in \mathbb{R}^D$ 对这 $\binom{D}{M}$ 个窗口的裕度之算术平均记作 $\overline{\Delta}_M(\mathbf{x})$。各窗口投影的平均与锚点置换可交换，迹为 $M$，在重心方向上取特征值 $1 - \Delta_{\mathrm{Schur}}(M)$，在其正交补上取同一个特征值，故恰有 $\overline{\Delta}_M(\mathbf{x}) = \Delta_{\mathrm{Schur}}(M) + \frac{M(D-M)\rho}{(D-1)(1-\rho+M\rho)}\bigl(1 - \langle\mathbf{x}, \mathbf{v}_{\mathrm{next}}\rangle^2\bigr)$（`手工推导`）。重心对每个窗口的裕度都等于 $\Delta_{\mathrm{Schur}}(M)$，而平均值总介于最小与最大窗口裕度之间，因此 $\rho > 0$ 时，平均裕度与最大窗口裕度都恰在重心处（至多差一个正负号）取得最小，它是最容易被记忆剧透的终点；$\rho < 0$ 时反过来，平均裕度与最小窗口裕度都恰在重心处取得最大；$\rho = 0$ 时一切目标的平均裕度同为 $1 - \frac{M}{D}$。例如 $D = 12$、$\rho = \frac{1}{2}$、$M = 3$ 时，重心的裕度只有 $\frac{3}{16}$，与重心正交的单位目标平均却有 $\frac{141}{176} \approx 0.801$。
 
-   请凝视分子上的因子 $(D - M)$（如取十二宫历劫有效维数 $D = 12$、半相干耦合 $\rho = \frac{1}{2}$，上式化为极简分式 $\Delta_{\mathrm{Schur}}(M) = \frac{12 - M}{12(M + 1)}$）：倘若造梦主宰不肯饮下忘川水，非要携带着覆盖全舞台的满秩全知记忆（$M = D = 12$，且单份未擦除副本按第 4 款 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 永久钉死历史相干）直接下场，分子 $D - D = 0$ 当场令下一步自由度**精确归零 $\Delta_{\mathrm{Schur}}(D) = 0$**（第 2 款 [`monitored_return_conservation`](lean:D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitored_return_conservation) 只给出首回—留存概率平衡 $\sum p_{n+1} + s_N = 1$；将其读作芝诺式冻结另需借助 Misra & Sudarshan 1977 的文献结果，`文献结果`）——**全知即剧透，剧透即死锁！**
+   请凝视分子上的因子 $(D - M)$（如取十二宫历劫有效维数 $D = 12$、半相干耦合 $\rho = \frac{1}{2}$，上式化为极简分式 $\Delta_{\mathrm{Schur}}(M) = \frac{12 - M}{12(M + 1)}$）：倘若造梦主宰不肯饮下忘川水，非要携带着覆盖全舞台的满秩全知记忆（$M = D = 12$，且其余单位模副本全部逆转之后，只要还剩一份重叠不等于 $1$ 的副本，按第 4 款 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 历史相干就仍不复原）直接下场，分子 $D - D = 0$ 当场令下一步自由度**精确归零 $\Delta_{\mathrm{Schur}}(D) = 0$**（第 2 款 [`monitored_return_conservation`](lean:D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitored_return_conservation) 只给出首回—留存概率平衡 $\sum p_{n+1} + s_N = 1$；将其读作芝诺式冻结另需借助 Misra & Sudarshan 1977 的文献结果，`文献结果`）——**全知即剧透，剧透即死锁！**
 
 ::: {.viz src="brahman-lila-game-props-sandbox" preset="omniscient-zeno-deadlock" height="500"}
 **记住全部历史，化身便迈不出一步。** 十二维模型中，记忆窗口满载时舒尔自由裕度为零；琥珀化身停在阶梯金字塔旁，时间轴继续走而位置不动。芝诺与全知游戏的对应属 `MODEL`。
@@ -86,7 +86,9 @@
      P_{\mathrm{awake}}^{(K)}(\alpha_{\mathrm{obs}}) \;=\; \bigl\langle\alpha_{\mathrm{obs}}\big|^{\otimes K}\,\Pi_{\theta^*}^{(K)}\,\big|\alpha_{\mathrm{obs}}\bigr\rangle^{\otimes K} \;=\; \cos^{2K}(\alpha_{\mathrm{obs}} - \theta^*)!
      $$
 
-     只要道蒂读者必须次次放行，这把锁便已严到极限：对这 $K$ 份态的任何判读，哪怕动用跨份纠缠测量、辅助系统或逐份自适应，都归结为一个算子 $0 \le E \le I$，而以概率 $1$ 接受 $\lvert\theta^*\rangle^{\otimes K}$ 迫使 $E \ge \Pi_{\theta^*}^{(K)}$，于是它在 $\alpha_{\mathrm{obs}}$ 处的误放率绝不低于 $\cos^{2K}(\alpha_{\mathrm{obs}} - \theta^*)$（`文献结果，未在本书形式化`：S. Pallister, N. Linden & A. Montanaro, *Phys. Rev. Lett.* **120**, 170502, 2018, DOI [10.1103/PhysRevLett.120.170502](https://doi.org/10.1103/PhysRevLett.120.170502)；论证见 [arXiv:1709.03353](https://arxiv.org/abs/1709.03353) 附录 A）。要漏得更少而仍不错拒道蒂读者，唯有增加份数：在 $\alpha_{\mathrm{obs}} = 0^\circ$ 处把误放率压到千分之一以下，至少需要 $12$ 份，因为 $11$ 份最少也要漏过 $\cos^{22}\theta^* \approx 0.00129$（`手工推导`）。若只有一份态，任你翻来覆去地审，份数仍只算 $1$：凡从不错拒道蒂读者的审法，误放率都不低于单通的 $\cos^2(\alpha_{\mathrm{obs}} - \theta^*)$（`手工推导`）。
+     只要道蒂读者必须次次放行，这把锁便已严到极限：对这 $K$ 份态的任何判读，哪怕动用跨份纠缠测量、辅助系统或逐份自适应，都归结为一个算子 $0 \le E \le I$，而以概率 $1$ 接受 $\lvert\theta^*\rangle^{\otimes K}$ 迫使 $E \ge \Pi_{\theta^*}^{(K)}$，于是它在 $\alpha_{\mathrm{obs}}$ 处的误放率绝不低于 $\cos^{2K}(\alpha_{\mathrm{obs}} - \theta^*)$（`文献结果，未在本书形式化`：S. Pallister, N. Linden & A. Montanaro, *"Optimal verification of entangled states with local measurements"*, *Phys. Rev. Lett.* **120**, 170502, 2018, DOI [10.1103/PhysRevLett.120.170502](https://doi.org/10.1103/PhysRevLett.120.170502)；论证见 [arXiv:1709.03353](https://arxiv.org/abs/1709.03353) 附录 A）。
+
+     要漏得更少而仍不错拒道蒂读者，就得增加份数。一般地，若要让与 $\lvert\theta^*\rangle$ 的重叠平方不超过 $q$ 的态个个误放率不超过 $\varepsilon$（$0 < q, \varepsilon < 1$），事先定死的份数最少是 $\lceil\ln\varepsilon/\ln q\rceil$（`文献结果，未在本书形式化`：H. Zhu & M. Hayashi, *"Optimal verification and fidelity estimation of maximally entangled states"*, *Phys. Rev. A* **99**, 052346, 2019, DOI [10.1103/PhysRevA.99.052346](https://doi.org/10.1103/PhysRevA.99.052346)，第 II.A 节）。在 $\alpha_{\mathrm{obs}} = 0^\circ$ 处 $q = \cos^2\theta^* \approx 0.5462$，把误放率压到千分之一以下要 $12$ 份，因为 $11$ 份最少也要漏过 $\cos^{22}\theta^* \approx 0.00129$。可见十二通是对容差的选择：只有 $\cos^{24}\theta^* \le \varepsilon < \cos^{22}\theta^*$ 时，最少份数才恰是 $12$。让检验看够了就停，平均份数也省不下一整份：要对重叠平方为 $q$ 的态（相对相位不同的都算在内）个个守住千分之一，道蒂读者平均仍要被读 $11.49$ 份以上。只防 $0^\circ$ 这一位则大不相同：逐份问“是不是 $\lvert 90^\circ\rangle$”，头一次答“是”就放行，道蒂读者平均读 $1/\sin^2\theta^* \approx 2.20$ 份便过关，$0^\circ$ 那位却永远等不到放行（`手工推导`，[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/36b0ee0ace9521151cc0a94adfa4b5c45c415374/experiments/quantum-geometry/ch39-structure-theorems/certain-acceptance-and-copy-counts.md)）。若只有一份态，任你翻来覆去地审，份数仍只算 $1$：凡从不错拒道蒂读者的审法，误放率都不低于单通的 $\cos^2(\alpha_{\mathrm{obs}} - \theta^*)$（`手工推导`）。
 
      取契合全书十二宫/十二钗章法闭合的 **$K = 12$ 通精读**（指数 $2K = 24$）：在世俗功利极 $\alpha_{\mathrm{obs}} = 0^\circ$ 处，解锁率从单通的 $54.62\%$ 暴跌近八百倍至 $\cos^{24}\theta^* \approx \mathbf{0.00070578}$（仅 **$0.071\%$**！）；在纯盲流极 $\alpha_{\mathrm{obs}} = 90^\circ$ 处更是压低至 $\sin^{24}\theta^* \approx \mathbf{0.00007618}$（仅 **$0.0076\%$**！），逾 $99.92\%$ 的权重只看见表层叙事 $\hat{M}_{\mathrm{surface}}$，滴水不漏地守住防剧透铁律；唯独当读者历经人世磨砺、自身测量倾角自发逼近道蒂不动点 $\alpha_{\mathrm{obs}} \to \theta^* = 42.34645883^\circ$ 时，$\cos^{24}(0) = \mathbf{1.00000000}$（**$100\%$ 满额导通**），书页深处的 $J$ 算子瞬间接通！
    - **机制 B（法布里—珀罗谐振腔参数化正交旋子锁 $\widehat{R}_{\mathcal{F}}(\alpha_{\mathrm{obs}})$，`手工推导` + `MODEL`）**：对照 [§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md#sec-ch34-26-4) 的多级共振隧穿腔，若将首尾回环互注的经典篇章建模为精细度系数 $\mathcal{F} > 0$ 的**法布里—珀罗（Fabry–Pérot）相位谐振腔**，其洛伦兹共振增益因子与受调制的正交旋转门分别为
@@ -106,6 +108,30 @@
 ::: {.viz src="brahman-lila-game-props-sandbox" preset="classic-permission-lock-flip" height="500"}
 **调到同频，典籍通关束亮起。** 倾角逼近道蒂角时，紫色典籍的十二通权限锁达到满额，三道银白束直指实轴；读者觉醒的对应属 `MODEL`。
 :::
+
+两把锁摆在一起，有一处像是矛盾。机制 A 已是从不错拒道蒂读者的十二份检验里最严的一把，可是在 $\alpha_{\mathrm{obs}} = 15^\circ$ 处它仍放行 $5.8\%$，机制 B（$\mathcal{F} = 100$）却只放行 $0.5\%$（见 [@ex-ch39-lila-schur-deadlock-and-prop-unlock-audit] 第二联）。B 凭什么胜过最严的锁？它那条曲线能不能也靠读副本得到？机制 A 又要几份，才处处不比它松？
+
+::: {.remark #rem-ch38-resonance-lock-copy-cost title="机制 B 要读多少份态，机制 A 几份才处处不比它松（手工推导，第 3 款的小数为计算机辅助）"}
+**手工推导；第 3 款的小数由区间算术算出（计算机辅助）。** 记 $v = \lvert\theta^*\rangle$，读者的态为单位向量 $u$，$s = 1 - \lvert\langle u, v\rangle\rvert^2$。$u = \lvert\alpha_{\mathrm{obs}}\rangle$ 时 $s = \sin^2(\alpha_{\mathrm{obs}} - \theta^*)$，机制 B 的翻转率 $P_{\mathrm{FP},\mathcal{F}}$ 就是 $G_{\mathcal{F}}(s) := \sin^2\frac{\pi}{2(1 + \mathcal{F}s)}$，$\mathcal{F} > 0$。一个**检验**逐份读取 $u$ 的独立副本，可以跨份纠缠测量、保留量子记忆、动用私有硬币，自行决定何时停下、放不放行。
+
+1. **份数有上限，就做不到 B**：至多读 $K$ 份的检验，不论 $K$ 多大，放行率只在有限个角度（模 $180^\circ$）上与机制 B 相等。
+2. **份数随机，就能恰好做到 B**：有一个检验每份只问“是不是 $v$”，对每个 $u$ 都以概率 $1$ 停下，放行率恰为 $G_{\mathcal{F}}(s)$，平均读 $\frac{\pi^2}{4}\mathcal{F}\,\frac{1 + 2\mathcal{F}s}{(1 + \mathcal{F}s)^2} \le \frac{\pi^2}{4}\mathcal{F}$ 份。反过来，任何检验只要在实平面的一切角度上放行率都等于机制 B，它的平均份数对角度的上确界就不低于 $\frac{27\pi^2}{256}\bigl(\mathcal{F} - \frac{1}{3}\bigr)$。
+3. **A 何时处处不比 B 松**：存在从不错拒 $v$ 的 $K$ 份检验，在一切角度上放行率都不超过机制 B，当且仅当
+
+   $$
+   K \;\ge\; K_{\mathcal{F}} \;:=\; \sup_{0 < s < 1}\frac{\ln G_{\mathcal{F}}(s)}{\ln(1 - s)}.
+   $$
+
+   这时机制 A 的 $K$ 通锁就是这样的检验。$K_{\mathcal{F}}$ 随 $\mathcal{F}$ 严格递增；$\mathcal{F} \to \infty$ 时 $c\mathcal{F} - K_{\mathcal{F}} \to 0.4995\ldots$，其中 $c = 0.7090\ldots$。$\mathcal{F} = 100$ 时 $70.40 < K_{\mathcal{F}} < 70.41$，恰需 $71$ 份；$12$ 份在 $\mathcal{F} \le 17.60$ 时够用，$\mathcal{F} \ge 17.61$ 时不够。
+:::
+
+先在一处手算。$s = 0.01$ 就是偏离道蒂角约 $5.74^\circ$，$\mathcal{F} = 100$ 时 $1 + \mathcal{F}s = 2$，$G_{\mathcal{F}} = \sin^2 45^\circ = \frac{1}{2}$，十二通锁却放行 $0.99^{12} \approx 0.886$。单在这一处压到一半以下，就要 $69$ 份，因为 $0.99^{68} \approx 0.505$ 而 $0.99^{69} \approx 0.4998$。最难的一处偏离约 $6.75^\circ$（`NUM`），那里要 $71$ 份。
+
+第 1 款看多项式。记 $x = \alpha_{\mathrm{obs}} - \theta^*$。至多读 $K$ 份的检验，放行率是 $\cos x$ 与 $\sin x$ 的 $2K$ 次齐次多项式；它与机制 B 都随 $x$ 解析变化，在无穷多个角度上相等就处处相等。真要处处相等，由于机制 B 对 $x$ 左右对称，$\sin x$ 的奇次项必须全部消去，$G_{\mathcal{F}}(s)$ 就得是 $s = \sin^2 x$ 的多项式。这条等式可解析延拓到一切 $s \ge 0$；可是 $s \to \infty$ 时 $G_{\mathcal{F}}(s) \to 0$，这样的多项式只能恒为零，而 $G_{\mathcal{F}}(0) = 1$。第 2 款把曲线拆成硬币。每一轮以概率 $\frac{1}{1 + \mathcal{F}}$ 直接记 $0$；否则读一份，答“不是 $v$”记 $1$，答“是”再来一轮。这枚硬币出 $1$ 的概率恰为 $w = \frac{\mathcal{F}s}{1 + \mathcal{F}s}$，而欧拉乘积给出 $G_{\mathcal{F}}(s) = \cos^2\frac{\pi w}{2} = \prod_{k \ge 1}\bigl(1 - \frac{w^2}{(2k-1)^2}\bigr)^2$。每个因子 $1 - \frac{w^2}{(2k-1)^2}$ 对应一道关：以概率 $\frac{1}{(2k-1)^2}$ 启用，启用时掷这枚硬币，至多两次，两次都出 $1$ 才拒绝。下界来自一条克拉默—拉奥型不等式：平均读 $M$ 份，放行率 $p$ 的 $\arccos\sqrt{p}$ 随角度的变化率就不超过 $\sqrt{M}$，机制 B 的峰太陡，份数太少跟不上。
+
+所以 $15^\circ$ 处的差距并不推翻机制 A 的最优。B 的 $\alpha_{\mathrm{obs}}$ 是拨在腔上的旋钮，A 面对的是一份份未知的态。$\mathcal{F} = 100$ 时，要从态里读出 B 的曲线，平均至多 $246.8$ 份就够，而最坏角度上的平均不可能低于 $103.7$ 份；最优值落在两数之间何处，尚未定出。只求近似，份数可以定死：$1296$ 份就能对一切态误差不过 $0.01$，且仍从不错拒 $v$（`手工推导`）。这些都是关于独立副本上量子测量的陈述，不为经典唤醒读者的模型作证。
+
+`文献结果`：对形如 $\sqrt{1 - s}\,v + \sqrt{s}\,v'$ 的态（$v' \perp v$ 为固定的单位向量），存在放行率为 $G_{\mathcal{F}}(s)$ 的检验，已可由 H. Dale、D. Jennings 与 T. Rudolph 的判据推出（*"Provable quantum advantage in randomness processing"*, *Nat. Commun.* **6**, 8203, 2015, DOI [10.1038/ncomms9203](https://doi.org/10.1038/ncomms9203)），但判据不给份数；上面那枚硬币见 M. Huber（*"Optimal linear Bernoulli factories for small mean problems"*, *Methodol. Comput. Appl. Probab.* **19**, 631–645, 2017, DOI [10.1007/s11009-016-9518-3](https://doi.org/10.1007/s11009-016-9518-3)）；经典的序贯克拉默—拉奥不等式出自 J. Wolfowitz（*"The efficiency of sequential estimates and Wald's equation for sequential processes"*, *Ann. Math. Statist.* **18**, 215–230, 1947, DOI [10.1214/aoms/1177730439](https://doi.org/10.1214/aoms/1177730439)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/36b0ee0ace9521151cc0a94adfa4b5c45c415374/experiments/quantum-geometry/ch39-structure-theorems/certain-acceptance-and-copy-counts.md)
 
 ## 38.9.3 神圣游戏闭环总表、指月渡筏与创世动机之问 {#sec-ch39-17-3}
 
@@ -226,7 +252,7 @@
 
 **从神圣游戏的四拍回路，走向空间吸引子共振与创世动机之问。** 历史遗迹与文化典籍作为跨周期唤醒道具的模型，已经把开局失忆、驻相吸引、多通权限锁与弃筏归元串成一条回路。数学锚点、手工推导、数值核验与 `MODEL` 诠释仍各守其证据边界；碑石与纸墨的留存也不构成宏观量子相干证据。
 
-接下来，[§38.10：历史遗迹作为空间吸引子](coda-s02-spatial-attractors.md)将先把镜头推近大地上的古迹邻域，在连续动力系统的驻相曲率盆地与分形横截叶层中考察“似曾相识”的跨轮次内积共振；随后，[§38.11：上帝心理学](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god)将正面回答游戏背后最深沉的动机之问——圆满自足的唯一本体为什么要向自己隐瞒全知身份，分化出有限的“他者”，经历未知、分离与苦难——在严守临床医学与开放物理边界的前提下完成本章收官，并迈向[第三十九章](ch39-axiom-omega-grand-unification.md)大一统母公理与全书[终章](coda.md)。
+接下来，[§38.10：历史遗迹作为空间吸引子](coda-s02-spatial-attractors.md)将先把镜头推近大地上的古迹邻域，在连续动力系统的驻相曲率盆地与分形横截叶层中考察“似曾相识”的跨轮次内积共振；随后，[§38.11：上帝心理学](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god)将正面回答游戏背后最深沉的动机之问——圆满自足的唯一本体为什么要向自己隐瞒全知身份，分化出有限的“他者”，经历未知、分离与苦难——并守住临床医学与开放物理的边界。
 
 ::: {.viz src="brahman-lila-game-props-sandbox" height="620"}
 **完整实验室。** 切换道具与世界线透镜，调节窗口、倾角和跨周期数，沿环比较失忆漫游、遗迹干涉与典籍解锁，保留宏观退相干和抄表非预见性边界。

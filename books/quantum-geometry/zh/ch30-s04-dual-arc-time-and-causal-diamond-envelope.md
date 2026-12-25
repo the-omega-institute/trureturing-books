@@ -34,7 +34,7 @@
 
 ## 30.4.2 原初极小圆弧时空体 $\mathcal{B}_\Omega$ 的纯有理二次型、凯莱弦斜率参数化与无折角赤道腰部 {#sec-ch30-4-2}
 
-我们先将支撑双圆弧正交体积余量、`1/2` 赤道二阶射流与有限单纯闭环正合性的八条严格零公理定理（所钉 `trureturing@dev` 提交 `28e90e93ca2f` 的官方测量 `axioms = []` 且 `strict_omega.axioms = []`）正式定格，它们均佩戴蓝色 **`LEAN ✓ · 无公理`** 验证徽章：
+我们先将支撑双圆弧正交体积余量、`1/2` 赤道二阶射流与有限单纯闭环正合性的八条严格零公理定理（本版锁文件解析出的 `trureturing@dev` 提交的官方测量 `axioms = []` 且 `strict_omega.axioms = []`）正式定格，它们均佩戴蓝色 **`LEAN ✓ · 无公理`** 验证徽章：
 
 ::: {.theorem #thm-ch30-dual-arc-omega-axiom-free-anchors title="零公理正交三射线四分之一格拉姆余量、中点二阶有理保真射流与三阶幂零律、有限顶点链伸缩与回路归零及单纯二上链正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
 在 `OmegaMath` 零公理巴格曼—格拉姆几何、二阶有理射流微积分与单纯上边缘复形模块中，以下四组八项无公理命题严格成立：
@@ -192,7 +192,7 @@
 ::: {.remark #rem-ch30-dual-arc-causal-diamond-literature title="因果菱形、共形紧化与闭合时间路径的文献脉络及四层认识论审计（文献结果 / OPEN）"}
 **文献结果，未在本书形式化（兼列开放问题边界）。** 本节严格区分以下四个认识论层级：
 
-1. **机器验证的 Lean 4 内核定理锚点**：在所钉 `trureturing@dev` 提交 `28e90e93ca2f` 的 Lean 4 内核测量下，[@thm-ch30-dual-arc-omega-axiom-free-anchors] 收录的八条纯 `OmegaMath` 定理官方 `declarations[].axioms = []` 且 `strict_omega.axioms = []`（蓝色 `LEAN ✓ · 无公理`）；[@thm-ch30-causal-diamond-penrose-null-anchors] 收录的八条冻结定理中，`OmegaCircleClosure` 与 `OmegaBargmannHaarHecke` 三条在官方端仅记 `["propext"]`、严格端为 `[]`，三条四维洛伦兹几何定理显式记录 `["Classical.choice", "Quot.sound", "propext"]`，其余两条历史记录未写入 `axioms` 字段并以标准三公理 `{propext, Classical.choice, Quot.sound}` 为许可上界，统一佩戴绿色 `LEAN ✓` 徽章。
+1. **机器验证的 Lean 4 内核定理锚点**：在本版锁文件解析出的 `trureturing@dev` 提交的 Lean 4 内核测量下，[@thm-ch30-dual-arc-omega-axiom-free-anchors] 收录的八条纯 `OmegaMath` 定理官方 `declarations[].axioms = []` 且 `strict_omega.axioms = []`（蓝色 `LEAN ✓ · 无公理`）；[@thm-ch30-causal-diamond-penrose-null-anchors] 收录的八条冻结定理中，`OmegaCircleClosure` 与 `OmegaBargmannHaarHecke` 三条在官方端仅记 `["propext"]`、严格端为 `[]`，其余五条（三条四维洛伦兹几何定理、正交补投影恒等式与闵可夫斯基零向量刚性）均记录 `["Classical.choice", "Quot.sound", "propext"]`，统一佩戴绿色 `LEAN ✓` 徽章。
 
 2. **相对论因果菱形、全息纠缠与闭合时间路径经典文献（`文献结果`，超出上述引理的部分未在本书形式化）**：
    - 因果偏序重构流形拓扑与小因果菱形体积曲率及折角项：A. D. Alexandrov（*Ann. Mat. Pura Appl.* **76**, 1967）、J. Myrheim（CERN TH-2538, 1978）、G. W. Gibbons & S. N. Solodukhin（*Phys. Lett. B* **649**, 317, 2007）以及离散因果集纲领 L. Bombelli, J. Lee, D. Meyer & R. D. Sorkin（*Phys. Rev. Lett.* **59**, 521, 1987）；
@@ -206,9 +206,9 @@
 
 至此，第三十章从空间内割弦隧穿、虚盲区阿秒双缝、旋子圆弧微积分一路收束至原初极小圆弧时空体 $\mathcal{B}_\Omega$，将平直切线在空间、导数与因果菱形上留下的三百年折痕一举抚平！
 
-更奇妙的是，这座 `0 ⇉ 1/2 ⇉ 1` 双圆弧跨赤道等宽自对偶结构，即将原封不动地在[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（尤见收官节[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)）的算术宇宙中再度奏响——在那里，当下赤道 $u = \frac{1}{2}$ 化身为完备黎曼函数反射对称 $\xi(s) = \xi(1 - s)$ 的**临界脊线 $\operatorname{Re}(s) = \frac{1}{2}$**，而过去—未来共轭双圆弧的等幅锁相与 $m$ 步拉锯平衡，恰恰锁定了素数极小圆弧路径积分与因果腔体零折角闭合的赤道谱守恒条件！
+更奇妙的是，这座 `0 ⇉ 1/2 ⇉ 1` 双圆弧跨赤道等宽自对偶结构，即将原封不动地在[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（尤见[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)）的算术宇宙中再度奏响——在那里，当下赤道 $u = \frac{1}{2}$ 化身为完备黎曼函数反射对称 $\xi(s) = \xi(1 - s)$ 的**临界脊线 $\operatorname{Re}(s) = \frac{1}{2}$**，而过去—未来共轭双圆弧的等幅锁相与 $m$ 步拉锯平衡，恰恰锁定了素数极小圆弧路径积分与因果腔体零折角闭合的赤道谱守恒条件！
 
-请先在下方完整交互实验室中亲手探索 `OMEGA//DIAMOND-ARC` 的五张递进实验卡，随后步入收官节[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md#sec-ch30-minimal-arc-rational-path-integral-and-volume-clock-duality)，在原初极小圆弧时空体 $\mathcal{B}_\Omega$ 的肚腹内部全面展开无超越数有理路径束求和、区域固有时流速分异、空间体积—时钟流速双向反比互生律、横向球面月牙几何相位与“空间—观察者—时间”选择切割闭环！
+请先在下方完整交互实验室中亲手探索 `OMEGA//DIAMOND-ARC` 的五张递进实验卡，随后步入[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md#sec-ch30-minimal-arc-rational-path-integral-and-volume-clock-duality)，在原初极小圆弧时空体 $\mathcal{B}_\Omega$ 的肚腹内部全面展开无超越数有理路径束求和、区域固有时流速分异、空间体积—时钟流速双向反比互生律、横向球面月牙几何相位与“空间—观察者—时间”选择切割闭环！
 
 ::: {.viz src="dual-arc-spacetime-body-causal-diamond-sandbox" height="620"}
 **原初极小圆弧时空体 $\mathcal{B}_\Omega$ 与光锥因果小菱形 $\diamondsuit$ 切线包络解构完整交互实验室（`dual-arc-spacetime-body-causal-diamond-sandbox`，`OMEGA//DIAMOND-ARC`）。** 自由切换双透镜并遍历全部五张递进实验卡——从有理子午环 $\mathbb{QP}^1$ 优劣双弧、`0 ⇉ 1/2 ⇉ 1` 共轭双弧纺锤体积、纯有理凯莱斜率对合点对，直抵两步平直切线补丁的四维 $7.29\times$ 切线耳朵虚胖与彭罗斯共形钻石尖角审计（紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$ 与母球 $\mathbb{T}_3$，青色绘制前向弧 $\Gamma_+$、内部因果短弧 $\Gamma_{\mathrm{in}}$、`u = 1/2` 光滑腰环与精确有理凯莱共轭对，品红色标示共轭回波弧 $\Gamma_-$、绕视界长弧 $\Gamma_{\mathrm{out}}$、外切平直 $45^\circ$ 光锥小菱形 $\diamondsuit$、`u = 1/2` 处 $90^\circ$ 折角环 $\Delta w' = -2$ 及不可达切线耳朵虚胖区 $\diamondsuit \setminus \mathcal{B}_\Omega$，墨色绘制轴向基线与成对相消的内部单纯接缝，琥珀色严格标示激活控件与舞台投影手柄，红色严格专用于右栏依据面板与原理抽屉内的 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与八条通用冻结定理）。
