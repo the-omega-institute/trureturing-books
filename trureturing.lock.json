@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "508d975e78281ba6062d1200914a420293f05275",
-  "pinned_at": "2026-12-25T15:27:03Z",
+  "commit": "af4c97b7dad98305c183afcde61e6e2932c6699e",
+  "pinned_at": "2026-12-25T16:04:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13012,6 +13012,19 @@
       "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
       "line": 792,
       "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift.two_row_odd_width_shift_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoRowOddWidthShift.two_row_odd_width_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:10375e8d29500bc77f29f37a93e57fd58d898b495ed03c504a2ffef9ac2e97ce",
+      "line": 109,
+      "signature": "theorem two_row_odd_width_shift_iff {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (S T : Finset (Fin k)) (ha : ¬ S ⊆ T) (hsize : (S \\ T).card ≤ (T \\ S).card) (hcover : ∀ U, 2 * (D : ℤ) - baseCapacity L R ≤ 2 * (∑ i ∈ U, marginGap L R (e i)) - ∑ i, marginGap L R (e i) ↔ S ⊆ U ∨ T ⊆ U) (F : ℕ → ℕ) (hF : ∀ w > 0, AttainableBy L R w D (F w) ∧ ∀ n, AttainableBy L R w D n → F w ≤ n) (q K : ℕ) (g : ℤ) (hq : Odd q) (hK : 0 < K) : let m",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36195,7 +36208,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
       "kind": "theorem",
-      "statement_id": "sha256:2a8d5c860eb8d29cc7fc3853bb266384c123697f409c86003c8d114a158e10e1",
+      "statement_id": "sha256:c7fbc41284ad7f261989d7b9a6747cf746ee0fc43d6b94c227b57732ab74aa47",
       "line": 357,
       "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
       "axioms": [
