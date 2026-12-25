@@ -227,6 +227,96 @@ $$
 For $5\le d\le22$ the common interval is exactly $(p_5,2]$, with $p_5\approx1.964236$, so it includes all of $[1.97,2]$. A few endpoint comparisons suffice to locate the threshold. The formula gives $41/40<T_5=(15/8)(\sqrt{12/5}-1)<103/100$. For $d=6$, $7\le d\le9$, and $10\le d\le22$, respectively, lower bounds for $T_d$ are $H_6/R_6$, $H_7/R_9$, and $H_{10}/(1+\sqrt2)$, all greater than $16/15$. Here $R_d$ increases to $1+\sqrt2$, and $H_{d+2}/H_d=(d+2)/(d+1)$. Substitute $H_6=32/(5\pi)$, $H_7=35/16$, $H_8=256/(35\pi)$, $H_{10}=512/(63\pi)$, and $H_{11}=693/256$. Now $(103/100)^{50}<5$ and $(16/15)^{50}>22$, so the minimum of $\log T_d/\log d$ occurs at $d=5$. Also $(41/40)^{197}>5^3$, giving $p_5<1.97$. Direct substitution yields $H_d\le R_d$ for $1\le d\le4$, where this comparison leaves the Euclidean endpoint undecided. In dimensions $d\ge23$, [@thm-appe-lp-hull-chordal-projection-gap] covers the whole range $1\le p\le2$.
 :::
 
+::: {.remark #rem-appe-lp-radius-projection-gap title="A Projection Gap from the Radius of $\ell_p^d$ Itself"}
+Enclosing the cloud in a ball of $\ell_p^d$ itself avoids the loss from comparison with the Euclidean norm. Let $5\le d\le22$. With $P_d$ from the table, the gap holds for every $P_d\le p\le2$.
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $P_d$ | 1.948 | 1.892 | 1.833 | 1.797 | 1.750 | 1.726 | 1.688 | 1.670 | 1.638 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $P_d$ | 1.624 | 1.597 | 1.586 | 1.513 | 1.425 | 1.253 | 1.223 | 1.090 | 1.085 |
+
+**Upper bound (`manual derivation`).** Let $X$ be a finite-dimensional real normed space and let $0\le J<1$ be such that every finite cloud in $X$ of diameter at most $L$ lies in some ball of radius $JL$. Insert vertices in reverse perfect elimination order. If old edge residuals are at most $R$, the candidates have diameter at most $R+1$, and the new residuals can be made at most $J(R+1)$. Hence $R=J/(1-J)$ works on the whole chordal graph. No inner product is used. In $\ell_p^d$, the proof of [@thm-appe-lp-hull-chordal-cap] gives $J=J_{d,p}=(2^{1-p}d/(d+1))^{1/p}$. The reconstruction coefficient may therefore be taken as $\min\{4J_{d,p},\,J_{d,p}/(1-J_{d,p})\}$, where the first entry is $C_{d,p}$ and the second is used only when $J_{d,p}<1$. The second is smaller when $J_{d,p}<3/4$. If a Hadamard matrix of order $d+1$ exists, this $J_{d,p}$ is the exact Jung constant. Normalize one column to all ones and delete it. Any two of the resulting rows differ in exactly $(d+1)/2$ coordinates, and each coordinate has equally many signs of either kind, so convexity of $|t|^p$ makes the origin an optimal center. For general results on these constants see [Ivanov and Pichugov, 1990](https://doi.org/10.1007/BF01139599).
+
+**Lower bound (`manual derivation`).** Put $\theta=2/p-1$, $1/q=1-1/p=(1-\theta)/2$, $A_d=\lambda(\ell_1^d)$ and $H_d=\lambda(\ell_2^d)$. The trace estimate above extends to every finitely supported random functional $\xi$: normalize each value and absorb its norm into the probability weight. If $\mathbb E\|\xi\|_q\le1$ and $d\,\mathbb E|\langle\xi,x\rangle|\ge L\|x\|_p$ for all $x$, then $\lambda(\ell_p^d)\ge L$. Divide the unit sphere into finitely many pieces of diameter at most $\eta$ and replace $\Theta$ by one point from each piece. Since $q\ge2\ge p$, this changes $\mathbb E\|\Theta\|_q$ and, uniformly for $\|x\|_p\le1$, $\mathbb E|\langle\Theta,x\rangle|$ by at most $\eta$. Letting $\eta\to0$ extends the estimate to $\Theta$ uniform on the Euclidean sphere, for which $d\,\mathbb E|\langle\Theta,x\rangle|=H_d\|x\|_2$. Let $4/3\le p\le2$. Since $2\le q\le4$, $\|\Theta\|_q^q\le(\sum_i\Theta_i^4)^{(q-2)/2}$ and $\mathbb E\sum_i\Theta_i^4=3/(d+2)$, Jensen's inequality gives $\mathbb E\|\Theta\|_q\le N=(3/(d+2))^{\theta/2}$. Take $\xi=\Theta/N$ with probability $1-\theta$ and $\xi=d^{-1/q}\varepsilon$ with probability $\theta$, where $\varepsilon$ is a uniform sign vector. The weighted arithmetic–geometric mean inequality, $dM_d(x)\ge A_d\|x\|_1$, and $\|x\|_p\le\|x\|_1^\theta\|x\|_2^{1-\theta}$ yield
+
+$$
+\lambda(\ell_p^d)\ge H_d^{1-\theta}A_d^{\theta}\left(\frac{d+2}{3d}\right)^{\theta(1-\theta)/2}
+\qquad(4/3\le p\le2).
+$$
+
+Using sign vectors alone together with Szarek's inequality $M_d(x)\ge\|x\|_2/\sqrt2$ (literature result, not formalized in this book) gives
+
+$$
+\lambda(\ell_p^d)\ge A_d^{\theta}(d/2)^{(1-\theta)/2}
+\qquad(1\le p\le2).
+$$
+
+[Szarek, 1976](https://doi.org/10.4064/sm-58-2-197-208)
+
+**Comparison (`manual derivation`).** Let $17\le d\le22$. The logarithms of the second lower bound and of $C_{d,p}$ are affine in $\theta$. Their difference at $\theta=0$ is $\tfrac12\log\frac{d+1}{16}>0$, so the gap holds for each $\theta$ below.
+
+$$
+0\le\theta<\theta_d=\frac{\log\frac{d+1}{16}}{\log\frac{d^2}{(d+1)A_d^2}}.
+$$
+
+Substituting $p=2/(1+\theta)$ gives the entries for $d\ge17$, rounded up to three decimals. Let $5\le d\le16$. The logarithm $\ell(\theta)$ of the first lower bound is convex in $\theta$. Here $\log J_{d,p}$ is affine in $\theta$, and $\log\frac{J}{1-J}$ is a convex function of $\log J$. Put $\vartheta=2/P_d-1$. On $[0,\vartheta]$, $\ell$ is at least its tangent at $\vartheta$, and the logarithm of the residual bound is at most the chord between the endpoints. Two strict inequalities therefore suffice. One is $\ell(\vartheta)>\log\frac{J}{1-J}$ with $J=J_{d,P_d}$. The other is $\log H_d-\frac{\vartheta^2}2\log\frac{3d}{d+2}>\log R_d$.
+
+**Check of the whole interval (`NUM`).** Three independently written programs, two using outward-rounded interval arithmetic and one using fixed-point integers with directed rounding, verified the strict comparison on the whole closed interval $[P_d,2]$ for every $d$ in the table. At $p=P_d-0.001$ these upper and lower bounds no longer give a gap, so for this method the table is sharp to three decimals.
+
+At $p=1$ this radius method cannot give a gap for any $5\le d\le22$, even with the exact Jung constant $J(\ell_1^d)$. Padding Hadamard clouds by zeros shows that $J(\ell_1^d)$ is at least $3/4$, $7/8$ and $15/16$ for $d\ge3$, $d\ge7$ and $d\ge15$, respectively, so both candidate bounds $4J$ and $J/(1-J)$ are at least $3$, $7/2$ and $15/4$. On $5\le d\le6$, $7\le d\le14$ and $15\le d\le22$, however, $A_d$ is at most $A_6=15/8$, $A_{14}<3$ and $A_{22}<3.701$. This does not show that the gap fails there.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
+::: {.remark #rem-appe-l1-low-dimensional-no-gap title="No Gap at the $\ell_1$ Endpoint in Dimensions One to Four"}
+For a finite-dimensional real normed space $X$, let $c(X)$ be the infimum of the reconstruction coefficients valid for all finite chordal graphs and all admissible $X$-valued gains. The gap question asks whether $c(X)<\lambda(X)$.
+
+**Upper bound and four low-dimensional values (`manual derivation`).** Always $c(X)\le\lambda(X)$. Pair the gain with each $f\in B_{X^*}$. By [@thm-appe-chordal-exact-group-walk-factors], on a chordal graph the gain sum around a simple cycle of length $\ell$ has absolute value at most $\ell-2$, so there are scalar potentials with every scalar residual at most $1$, and these potentials are uniformly bounded over $B_{X^*}$. Regard them as a potential in $\ell_\infty(B_{X^*})$ and apply a projection $P$ onto $J_X(X)$. The gain is unchanged and the residuals are at most $\|P\|$.
+
+For $1\le d\le4$ we have $c(\ell_1^d)=\lambda(\ell_1^d)$, with values $1,1,3/2,3/2$, so the gap fails at $p=1$. The formula for $A_d$ gives the right-hand values. The reverse inequality uses [@thm-appe-chordal-exact-doubled-radius]. For $d=1,2$, take two points with first coordinates $0$ and $1$ and all other coordinates zero. After doubling their distance is $2$, so any center is at distance at least $1$ from one of them. For $d=3,4$, take the four points whose first three coordinates are $\frac14(1,1,1)$, $\frac14(1,-1,-1)$, $\frac14(-1,1,-1)$ and $\frac14(-1,-1,1)$, with fourth coordinate zero when $d=4$. Their pairwise distances are $1$. After doubling, each of the three coordinates has two values of either sign, so the mean distance from any center to the four points is at least $3/2$. Hence $c(\ell_1^d)$ is at least $1$ and $3/2$, respectively. For $d=1$, $\ell_p^1=\mathbb R$ and there is no gap for any $p$.
+
+On each fixed finite chordal graph the scalar residual bound improves to $1-2/|V|$ for $|V|\ge3$, so the coefficient is still strictly below $\lambda(X)$. The absence of a gap means that no single smaller constant works for all chordal graphs.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
+::: {.remark #rem-appe-euclidean-gap-all-dimensions title="The Euclidean Endpoint Has a Gap from Dimension Two On"}
+Keep the notation $c(X)$ of the preceding remark. For every $d\ge2$, $c(\ell_2^d)<\lambda(\ell_2^d)=H_d$. This settles $d=2,3,4$, where $H_d$ equals $4/\pi$, $3/2$ and $16/(3\pi)$. The proof is by compactness and gives no size for the gap. By the norm comparison with $D=d^{1/p-1/2}$, the gap persists while $D^2<H_d/c(\ell_2^d)$. Thus for every $d\ge2$ there is $\eta_d>0$ such that the gap holds for $2-\eta_d<p\le2$.
+
+All six steps below are a `manual derivation`.
+
+**Step one, intersecting balls.** Let $x_i\in\mathbb R^d$ be finitely many points and $\rho_i>0$ with $\|x_i-x_j\|_2\le\rho_i+\rho_j$. Then some $c$ satisfies $\|x_i-c\|_2\le E\rho_i$, where $E=\sqrt{2d/(d+1)}$. Choose $c$ to minimize $R=\max_i\|x_i-c\|_2/\rho_i$, and assume $R\ge1$. By optimality and Carathéodory's theorem there are at most $d+1$ points attaining the maximum and weights $\gamma_i>0$ with $\sum_i\gamma_i=1$ such that $y_i=(x_i-c)/\rho_i$ satisfy $\sum_i\gamma_iy_i=0$. Expanding the distance condition gives $\langle y_i,y_j\rangle\ge\frac{R^2-1}2(\rho_i/\rho_j+\rho_j/\rho_i)-1\ge R^2-2$. Hence $0=\|\sum_i\gamma_iy_i\|_2^2\ge R^2-2+2\sum_i\gamma_i^2\ge R^2-2+2/(d+1)$, that is, $R\le E$. Moreover $E<H_d$, because $\sqrt{4/3}<4/\pi$, and for $d\ge3$ we have $E<\sqrt2<3/2\le H_d$.
+
+**Step two, a dual flow.** Write $\lambda=H_d$ and let $\Theta$ be uniform on the unit sphere. Then $x=d\,\mathbb E\,\Theta\langle\Theta,x\rangle$, and $d\,\mathbb E|\langle s,\Theta\rangle|=\lambda$ for every unit vector $s$. Suppose $c(\ell_2^d)=\lambda$. For every $\delta>0$ there are a chordal graph and an admissible gain with optimal residual $c_0\ge\lambda-\delta$. By linear duality there are antisymmetric $\varphi_{xy}\in\mathbb R^d$, supported on edges and of zero divergence at every vertex, with $\sum\|\varphi_e\|_2=1$ and $\sum\langle\varphi_e,g_e\rangle=c_0$, both sums over undirected edges. Replacing $g$ by the optimal residual, we may assume $\|g_e\|_2\le\lambda$ without changing the triangle defects. For each $\theta$, let the scalar potential $u_\theta(y)$ be the maximum of $\sum(\langle\theta,g\rangle-1)$ over walks ending at $y$. The cycle estimate of the preceding remark shows that simple paths suffice, so $u_\theta$ is continuous in $\theta$ and the residual $r_\theta(x,y)=\langle\theta,g(x,y)\rangle+u_\theta(x)-u_\theta(y)$ lies in $[-1,1]$. Zero divergence gives $c_0=\sum_e d\,\mathbb E\langle\varphi_e,\Theta\rangle r_\Theta(e)$. From now on consider only edges with $\varphi_e\ne0$. With $s_e=\varphi_e/\|\varphi_e\|_2$ and $\Delta_e=d\,\mathbb E|\langle s_e,\Theta\rangle|(1-\operatorname{sgn}\langle s_e,\Theta\rangle\,r_\Theta(e))\ge0$, we obtain $\sum_e\|\varphi_e\|_2\Delta_e\le\delta$.
+
+**Step three, directions within one fan agree.** Let $y,w,w'$ form a triangle with $\varphi$ nonzero on $yw$ and $yw'$, let $s,s'$ be the directions of the edges from $y$ to $w,w'$, and put $C=g(y,w)+g(w,w')-g(y,w')$. Where $\langle s,\theta\rangle>0>\langle s',\theta\rangle$, we have $\langle\theta,C\rangle\ge r_\theta(y,w)-r_\theta(y,w')-1$. Therefore
+
+$$
+\Delta_{yw}+\Delta_{yw'}\ge d\,\mathbb E\min\{\langle s,\Theta\rangle^+,\langle -s',\Theta\rangle^+\}(1-\langle\Theta,C\rangle).
+$$
+
+The right side is continuous in $(s,s',C)$. It is positive when $s\ne s'$. Indeed, $\langle s,\theta\rangle>0>\langle s',\theta\rangle$ defines a nonempty open set on the sphere, containing the direction of $s-s'$, while $\|C\|_2\le1$ implies that $1-\langle\theta,C\rangle$ vanishes at no more than one point, a null set when $d\ge2$. By compactness, for each $\omega\in(0,1]$ there is $\varrho(\omega)>0$ such that the left side is at least $\varrho(\omega)$ whenever $\|s-s'\|_2\ge\omega$. Take a perfect elimination order and direct every edge from its earlier to its later endpoint. The later neighbors of each vertex $y$ form a clique, so the outgoing directions with $\Delta_e<\varrho/2$ differ pairwise by less than $\omega$, and all other edges have total mass at most $2\delta/\varrho$. For each $y$ choose one such outgoing direction as $s_y$, or any unit vector if there is none. Let $F_y$ be the sum of $\varphi$ over outgoing edges. By zero divergence it is also the sum over incoming edges. Thus $\sum_y\sum\|\varphi_e\|_2(1-\langle s_e,s_y\rangle)$ has the same value for outgoing and for incoming edges, namely $1-\sum_y\langle F_y,s_y\rangle$, which is at most $\omega^2/2+4\delta/\varrho$. Take $\delta\le\varrho\omega^2/8$. By $1-\langle s,s'\rangle=\|s-s'\|_2^2/2$ and the Cauchy–Schwarz inequality, $\sum_y\sum\|\varphi_e\|_2\|s_e-s_y\|_2$ over outgoing and incoming edges together is at most $3\omega$.
+
+**Step four, finitely many labels.** Choose $\varepsilon>0$ with $(1+\varepsilon)E<\lambda$, and a simplicial polytope $Q$ with the origin in its interior such that the unit ball $B$ satisfies $B\subset Q\subset(1+\varepsilon)B$. Let $\mathcal N$ be its vertex set. Every $\varphi$ is uniquely $\sum_{s\in\mathcal N}a_s(\varphi)s$ with $a_s\ge0$ in the cone over its facet. The map $a$ is positively homogeneous and Lipschitz, and $\sum_sa_s(\varphi)\le\|\varphi\|_2$. For each $y$, sum $a(\varphi_e)$ over incoming and outgoing edges to get $\nu_y^{\mathrm{in}}$ and $\nu_y^{\mathrm{out}}$. Both have weighted label sum $F_y$. Let $m_y^{\mathrm{in}},m_y^{\mathrm{out}}$ be the sums of $\|\varphi_e\|_2$ over incoming and outgoing edges. Compare each $a(\varphi_e)$ with $\|\varphi_e\|_2a(s_y)$. Since the two sums of $\varphi$ agree, $\lvert m_y^{\mathrm{in}}-m_y^{\mathrm{out}}\rvert\le\sum\|\varphi_e\|_2\|s_e-s_y\|_2$, summed over the incoming and outgoing edges of $y$. The previous step then gives $\sum_y\|\nu_y^{\mathrm{in}}-\nu_y^{\mathrm{out}}\|_1\le K\omega$, with $K$ depending only on $Q$. There are finitely many minimal zero-sum subsets of $\mathcal N$, each with unique normalized positive coefficients. Let $\alpha>0$ be the least of all these coefficients.
+
+**Step five, paths in groups.** Process the vertices in elimination order. For each connected component of the processed vertices, its later neighbors are exactly those of its last processed vertex $y$. They form a clique, and $\varphi$ sums to zero across this cut. View label mass as particles moving along the edges, and partition the particles at one cut into groups whose labels and weights form a minimal zero-sum subset. When $y$ is processed, the common part of the incoming and outgoing labels moves on, and the differences disappear or are created. If particles of one group split among different outgoing edges, split the group proportionally, which leaves the total weight unchanged. A group containing a particle that disappears is dissolved. The remaining particles and the created ones have label sum zero and can be regrouped. Each unit of mass that disappears dissolves groups of total weight at most $1/\alpha$, so the total weight $B$ of all groups ever created is at most $2K\omega/\alpha$. When $y$ is processed, assign position $y$ to the particles that have arrived at $y$ or are created there, and assign to every other particle the later endpoint of its edge. For one component these positions lie in the clique formed by $y$ and its later neighbors. The positions of the particles of one group are therefore pairwise equal or adjacent when it is formed and again when it is dissolved. The last vertex of a connected component of the graph has no outgoing edges, and all remaining groups are dissolved there.
+
+**Step six, contradiction.** Let one group have labels $s$ with weights $\alpha_s$, where $\sum_s\alpha_s=1$ and $\sum_s\alpha_ss=0$. Let the particle with label $s$ take $n_s$ steps with displacement $x_s=\sum g$. By [@thm-appe-chordal-exact-group-walk-factors], on a chordal graph the gain sum around a closed walk of length $\ell$ has norm at most $\ell$. Joining the endpoints of two paths by edges gives $\|x_s-x_t\|_2\le n_s+n_t+2(1+\lambda)$. Apply step one with radii $n_s+1+\lambda$ to get a center $c$. The pairing contributed by this group is
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle=\sum_s\alpha_s\langle s,x_s-c\rangle\le(1+\varepsilon)E\sum_s\alpha_s(n_s+1+\lambda).
+$$
+
+Sum over all groups. The weighted numbers of steps add up to the total label mass, which is at most $1$. Hence $\lambda-\delta\le c_0\le(1+\varepsilon)E(1+(1+\lambda)B)$. Fix $\varepsilon$ and $Q$, then let $\omega\to0$ with $\delta$ small enough. The right side tends to $(1+\varepsilon)E<\lambda$, a contradiction.
+
+Step three uses the absence of flat pieces in the Euclidean sphere. In $\ell_1^d$ a single triangle defect can accommodate sign directions that differ in two coordinates, so this step fails and the argument does not apply at $p=1$.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict gap at parameters still uncovered by the hull bounds and the Euclidean comparison above?
+Let $P_d$ be as in the table of [@rem-appe-lp-radius-projection-gap]. For $5\le d\le22$ and $1\le p<P_d$, is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? For $d=2,3,4$ the gap holds near $p=2$ and fails at $p=1$. At which exponents $1<p<2$ does it hold?
 :::

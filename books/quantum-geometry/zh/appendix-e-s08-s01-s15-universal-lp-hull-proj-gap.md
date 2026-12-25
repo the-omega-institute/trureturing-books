@@ -227,6 +227,96 @@ $$
 对 $5\le d\le22$，共同区间恰为 $(p_5,2]$，其中 $p_5\approx1.964236$，因此包括整个 $[1.97,2]$。可用少量端点核对这个阈值。公式给出 $41/40<T_5=(15/8)(\sqrt{12/5}-1)<103/100$。对 $d=6$、$7\le d\le9$、$10\le d\le22$，$T_d$ 分别至少为 $H_6/R_6$、$H_7/R_9$、$H_{10}/(1+\sqrt2)$，三者均大于 $16/15$。这里 $R_d$ 随 $d$ 递增至 $1+\sqrt2$，而 $H_{d+2}/H_d=(d+2)/(d+1)$，代入 $H_6=32/(5\pi)$、$H_7=35/16$、$H_8=256/(35\pi)$、$H_{10}=512/(63\pi)$ 和 $H_{11}=693/256$ 即可比较。由 $(103/100)^{50}<5$ 和 $(16/15)^{50}>22$，$\log T_d/\log d$ 的最小值在 $d=5$ 取得；$(41/40)^{197}>5^3$ 又给出 $p_5<1.97$。直接代入得到 $H_d\le R_d$ 对 $1\le d\le4$ 都成立，故这一比较在这些维数的欧氏端点仍未给出严格间隙。对于 $d\ge23$，[@thm-appe-lp-hull-chordal-projection-gap] 已覆盖全部 $1\le p\le2$。
 :::
 
+::: {.remark #rem-appe-lp-radius-projection-gap title="直接用 $\ell_p^d$ 半径得到的投影间隙"}
+把云放进 $\ell_p^d$ 自己的球，可以省去与欧氏范数比较的损失。设 $5\le d\le22$，下表的 $P_d$ 使间隙对所有 $P_d\le p\le2$ 成立。
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $P_d$ | 1.948 | 1.892 | 1.833 | 1.797 | 1.750 | 1.726 | 1.688 | 1.670 | 1.638 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $P_d$ | 1.624 | 1.597 | 1.586 | 1.513 | 1.425 | 1.253 | 1.223 | 1.090 | 1.085 |
+
+**上界（`手工推导`）。** 设 $X$ 为有限维实赋范空间，$0\le J<1$，且 $X$ 中每个直径至多为 $L$ 的有限点云都落在半径为 $JL$ 的某个球内。沿逆完美消去序插入顶点。若旧边残差至多为 $R$，候选点云的直径至多为 $R+1$，新边残差可取至多 $J(R+1)$。因此 $R=J/(1-J)$ 对整张弦图成立。这一步没有用到内积。在 $\ell_p^d$ 中，[@thm-appe-lp-hull-chordal-cap] 的证明给出 $J=J_{d,p}=(2^{1-p}d/(d+1))^{1/p}$。于是重构系数可取 $\min\{4J_{d,p},\,J_{d,p}/(1-J_{d,p})\}$，其中第一项就是 $C_{d,p}$，第二项只在 $J_{d,p}<1$ 时使用。当 $J_{d,p}<3/4$ 时第二项更小。若存在 $d+1$ 阶 Hadamard 矩阵，则这个 $J_{d,p}$ 已是精确的 Jung 常数。把一列归一化为全 $1$ 后删去，所得各行两两恰在 $(d+1)/2$ 个坐标上不同，而每个坐标上正负号各半，由 $|t|^p$ 的凸性，原点就是最优中心。此类常数的一般结果见 [Ivanov 与 Pichugov，1990](https://doi.org/10.1007/BF01139599)。
+
+**下界（`手工推导`）。** 令 $\theta=2/p-1$、$1/q=1-1/p=(1-\theta)/2$，$A_d=\lambda(\ell_1^d)$，$H_d=\lambda(\ell_2^d)$。前面的迹估计可推广到任何有限支撑的随机泛函 $\xi$，只需把每个取值归一化，并把其范数并入概率权重。若 $\mathbb E\|\xi\|_q\le1$，且 $d\,\mathbb E|\langle\xi,x\rangle|\ge L\|x\|_p$ 对所有 $x$ 成立，则 $\lambda(\ell_p^d)\ge L$。把单位球面分成直径至多为 $\eta$ 的有限多块，每块取一点代替 $\Theta$，则因 $q\ge2\ge p$，$\mathbb E\|\Theta\|_q$ 与 $\mathbb E|\langle\Theta,x\rangle|$（对 $\|x\|_p\le1$ 一致）的改变都至多为 $\eta$。令 $\eta\to0$，估计也适用于球面均匀分布 $\Theta$，这时 $d\,\mathbb E|\langle\Theta,x\rangle|=H_d\|x\|_2$。设 $4/3\le p\le2$。由 $2\le q\le4$、$\|\Theta\|_q^q\le(\sum_i\Theta_i^4)^{(q-2)/2}$、$\mathbb E\sum_i\Theta_i^4=3/(d+2)$ 与 Jensen 不等式，$\mathbb E\|\Theta\|_q\le N=(3/(d+2))^{\theta/2}$。以概率 $1-\theta$ 取 $\xi=\Theta/N$，以概率 $\theta$ 取 $\xi=d^{-1/q}\varepsilon$，其中 $\varepsilon$ 为均匀符号向量。加权算术几何平均不等式、$dM_d(x)\ge A_d\|x\|_1$ 与 $\|x\|_p\le\|x\|_1^\theta\|x\|_2^{1-\theta}$ 给出
+
+$$
+\lambda(\ell_p^d)\ge H_d^{1-\theta}A_d^{\theta}\left(\frac{d+2}{3d}\right)^{\theta(1-\theta)/2}
+\qquad(4/3\le p\le2).
+$$
+
+只用符号向量，并引用 Szarek 的不等式 $M_d(x)\ge\|x\|_2/\sqrt2$（文献结果，未在本书形式化），又得
+
+$$
+\lambda(\ell_p^d)\ge A_d^{\theta}(d/2)^{(1-\theta)/2}
+\qquad(1\le p\le2).
+$$
+
+[Szarek，1976](https://doi.org/10.4064/sm-58-2-197-208)
+
+**比较（`手工推导`）。** 设 $17\le d\le22$。第二个下界与 $C_{d,p}$ 的对数都是 $\theta$ 的仿射函数。两者之差在 $\theta=0$ 处等于 $\tfrac12\log\frac{d+1}{16}>0$，所以间隙对下列每个 $\theta$ 成立。
+
+$$
+0\le\theta<\theta_d=\frac{\log\frac{d+1}{16}}{\log\frac{d^2}{(d+1)A_d^2}}.
+$$
+
+代入 $p=2/(1+\theta)$，即得表中 $d\ge17$ 的各值（向上舍入到千分位）。设 $5\le d\le16$。把第一个下界的对数记为 $\ell(\theta)$，它是 $\theta$ 的凸函数。$\log J_{d,p}$ 是 $\theta$ 的仿射函数，而 $\log\frac{J}{1-J}$ 是 $\log J$ 的凸函数。记 $\vartheta=2/P_d-1$。在 $[0,\vartheta]$ 上，$\ell$ 不低于它在 $\vartheta$ 处的切线，残差界的对数不高于两端点的连线。于是只需核对两个严格不等式，一个是 $\ell(\vartheta)>\log\frac{J}{1-J}$，其中 $J=J_{d,P_d}$，另一个是 $\log H_d-\frac{\vartheta^2}2\log\frac{3d}{d+2}>\log R_d$。
+
+**整段核对（`NUM`）。** 三个独立编写的程序，两个用向外舍入的区间算术，一个用定向舍入的定点整数，都在整个闭区间 $[P_d,2]$ 上核对了表中每个 $d$ 的严格比较。在 $p=P_d-0.001$ 处，这组上下界已不能给出间隙，所以对这一方法，表值精确到千分位。
+
+在 $p=1$ 处，这种半径方法对 $5\le d\le22$ 都不可能给出间隙，即使改用精确的 Jung 常数 $J(\ell_1^d)$ 也是如此。Hadamard 点云补零后给出 $d\ge3$、$d\ge7$、$d\ge15$ 时 $J(\ell_1^d)$ 分别至少为 $3/4$、$7/8$、$15/16$，所以两个候选界 $4J$ 与 $J/(1-J)$ 在这三段分别至少为 $3$、$7/2$、$15/4$，而 $A_d$ 在 $5\le d\le6$、$7\le d\le14$、$15\le d\le22$ 上分别至多为 $A_6=15/8$、$A_{14}<3$、$A_{22}<3.701$。这不说明间隙在那里不成立。
+
+以上推导未形式化，不计入 Lean 验证。
+:::
+
+::: {.remark #rem-appe-l1-low-dimensional-no-gap title="一至四维的 $\ell_1$ 端点没有间隙"}
+对有限维实赋范空间 $X$，记 $c(X)$ 为对所有有限弦图和所有 $X$ 值容许增益都成立的重构系数的下确界。间隙问题就是问 $c(X)<\lambda(X)$ 是否成立。
+
+**上界与四个低维值（`手工推导`）。** 总有 $c(X)\le\lambda(X)$。把增益与每个 $f\in B_{X^*}$ 配对。由 [@thm-appe-chordal-exact-group-walk-factors]，弦图上长为 $\ell$ 的简单圈的增益和绝对值至多为 $\ell-2$，故有标量势使每条边的标量残差至多为 $1$，并且这些势在 $B_{X^*}$ 上一致有界。把它们看成 $\ell_\infty(B_{X^*})$ 中的势，再用到 $J_X(X)$ 的投影 $P$ 作用，增益不变，残差至多为 $\|P\|$。
+
+当 $1\le d\le4$ 时，$c(\ell_1^d)=\lambda(\ell_1^d)$，两者依次为 $1,1,3/2,3/2$，所以间隙在 $p=1$ 处不成立。公式 $A_d$ 给出右边的值。反方向用 [@thm-appe-chordal-exact-doubled-radius]。对 $d=1,2$，取第一坐标为 $0$ 与 $1$、其余坐标为零的两点。加倍后两点的距离为 $2$，任意中心到其中一点的距离至少为 $1$。对 $d=3,4$，取前三个坐标为 $\frac14(1,1,1)$、$\frac14(1,-1,-1)$、$\frac14(-1,1,-1)$、$\frac14(-1,-1,1)$ 的四点，$d=4$ 时第四坐标补零。它们两两距离为 $1$。加倍后每个坐标上正负各两个，任意中心到四点的平均距离至少为 $3/2$。因此 $c(\ell_1^d)$ 分别至少为 $1$ 与 $3/2$。$d=1$ 时 $\ell_p^1=\mathbb R$，每个 $p$ 都没有间隙。
+
+对每一张固定的有限弦图，标量残差界可改进为 $1-2/|V|$（$|V|\ge3$），因而系数仍严格小于 $\lambda(X)$。没有间隙指的是没有一个更小的常数同时适用于所有弦图。
+
+以上推导未形式化，不计入 Lean 验证。
+:::
+
+::: {.remark #rem-appe-euclidean-gap-all-dimensions title="欧氏端点的间隙从二维开始"}
+沿用上一条的记号 $c(X)$。对每个 $d\ge2$ 都有 $c(\ell_2^d)<\lambda(\ell_2^d)=H_d$。这补上了 $d=2,3,4$，三处的 $H_d$ 依次为 $4/\pi$、$3/2$、$16/(3\pi)$。证明用紧性，不给出间隙的大小。又由 $D=d^{1/p-1/2}$ 的范数比较，间隙在 $D^2<H_d/c(\ell_2^d)$ 时仍成立，所以每个 $d\ge2$ 都有 $\eta_d>0$，使间隙对 $2-\eta_d<p\le2$ 成立。
+
+以下六步均为 `手工推导`。
+
+**第一步，相交球。** 设 $x_i\in\mathbb R^d$ 为有限个点，$\rho_i>0$，且 $\|x_i-x_j\|_2\le\rho_i+\rho_j$。则有 $c$ 使 $\|x_i-c\|_2\le E\rho_i$，其中 $E=\sqrt{2d/(d+1)}$。取 $c$ 使 $R=\max_i\|x_i-c\|_2/\rho_i$ 最小，不妨设 $R\ge1$。由最优性与 Carathéodory 定理，可选至多 $d+1$ 个达到最大值的点和权重 $\gamma_i>0$，$\sum_i\gamma_i=1$，使 $y_i=(x_i-c)/\rho_i$ 满足 $\sum_i\gamma_iy_i=0$。展开距离条件得 $\langle y_i,y_j\rangle\ge\frac{R^2-1}2(\rho_i/\rho_j+\rho_j/\rho_i)-1\ge R^2-2$。于是 $0=\|\sum_i\gamma_iy_i\|_2^2\ge R^2-2+2\sum_i\gamma_i^2\ge R^2-2+2/(d+1)$，即 $R\le E$。并且 $E<H_d$，因为 $\sqrt{4/3}<4/\pi$，而 $d\ge3$ 时 $E<\sqrt2<3/2\le H_d$。
+
+**第二步，对偶流。** 记 $\lambda=H_d$，$\Theta$ 在单位球面上均匀分布，则 $x=d\,\mathbb E\,\Theta\langle\Theta,x\rangle$，且每个单位向量 $s$ 满足 $d\,\mathbb E|\langle s,\Theta\rangle|=\lambda$。假设 $c(\ell_2^d)=\lambda$。则对任意 $\delta>0$，有弦图与容许增益，其最优残差 $c_0\ge\lambda-\delta$。由线性对偶，有反对称的 $\varphi_{xy}\in\mathbb R^d$，只在边上非零，在每个顶点散度为零，$\sum\|\varphi_e\|_2=1$，$\sum\langle\varphi_e,g_e\rangle=c_0$，两个和都对无向边取。把 $g$ 换成最优残差，可设 $\|g_e\|_2\le\lambda$，三角缺陷不变。对每个 $\theta$，令标量势 $u_\theta(y)$ 为所有终止于 $y$ 的游走上 $\sum(\langle\theta,g\rangle-1)$ 的最大值。上一条的圈长估计说明只需考虑简单路，所以它对 $\theta$ 连续，残差 $r_\theta(x,y)=\langle\theta,g(x,y)\rangle+u_\theta(x)-u_\theta(y)$ 落在 $[-1,1]$ 内。散度为零给出 $c_0=\sum_e d\,\mathbb E\langle\varphi_e,\Theta\rangle r_\Theta(e)$。以下只看 $\varphi_e\ne0$ 的边。记 $s_e=\varphi_e/\|\varphi_e\|_2$ 与 $\Delta_e=d\,\mathbb E|\langle s_e,\Theta\rangle|(1-\operatorname{sgn}\langle s_e,\Theta\rangle\,r_\Theta(e))\ge0$，则 $\sum_e\|\varphi_e\|_2\Delta_e\le\delta$。
+
+**第三步，同一扇面内方向一致。** 设 $y,w,w'$ 为三角形，$yw$ 与 $yw'$ 上的 $\varphi$ 都不为零，$s,s'$ 是由 $y$ 指向 $w,w'$ 的两条边的方向，$C=g(y,w)+g(w,w')-g(y,w')$。在 $\langle s,\theta\rangle>0>\langle s',\theta\rangle$ 处，$\langle\theta,C\rangle\ge r_\theta(y,w)-r_\theta(y,w')-1$。所以
+
+$$
+\Delta_{yw}+\Delta_{yw'}\ge d\,\mathbb E\min\{\langle s,\Theta\rangle^+,\langle -s',\Theta\rangle^+\}(1-\langle\Theta,C\rangle).
+$$
+
+右边对 $(s,s',C)$ 连续。当 $s\ne s'$ 时它为正，因为 $\langle s,\theta\rangle>0>\langle s',\theta\rangle$ 在球面上给出含 $s-s'$ 方向的非空开集，而由 $\|C\|_2\le1$，$1-\langle\theta,C\rangle$ 至多在一点为零，$d\ge2$ 时单点的测度为零。由紧性，对每个 $\omega\in(0,1]$ 有 $\varrho(\omega)>0$，使 $\|s-s'\|_2\ge\omega$ 时左边至少为 $\varrho(\omega)$。取完美消去序，把每条边从先消去的端点指向后消去的端点。每个顶点 $y$ 的后邻点成团，因此满足 $\Delta_e<\varrho/2$ 的出边方向两两相差不到 $\omega$，其余边的总质量至多为 $2\delta/\varrho$。给每个 $y$ 选一条这样的出边方向作 $s_y$，没有时任取。令 $F_y$ 为出边的 $\varphi$ 之和，散度为零说明它也是入边的 $\varphi$ 之和。所以 $\sum_y\sum\|\varphi_e\|_2(1-\langle s_e,s_y\rangle)$ 对出边与入边取值相同，都等于 $1-\sum_y\langle F_y,s_y\rangle$，至多为 $\omega^2/2+4\delta/\varrho$。取 $\delta\le\varrho\omega^2/8$，由 $1-\langle s,s'\rangle=\|s-s'\|_2^2/2$ 与柯西–施瓦茨不等式，$\sum_y\sum\|\varphi_e\|_2\|s_e-s_y\|_2$ 对出边与入边合计至多为 $3\omega$。
+
+**第四步，有限个标签。** 取 $\varepsilon>0$ 使 $(1+\varepsilon)E<\lambda$，取单纯多胞形 $Q$，原点在其内部，使单位球 $B$ 满足 $B\subset Q\subset(1+\varepsilon)B$，顶点集为 $\mathcal N$。每个 $\varphi$ 在它所在的面锥内唯一写成 $\sum_{s\in\mathcal N}a_s(\varphi)s$，$a_s\ge0$。映射 $a$ 正齐次且 Lipschitz，$\sum_sa_s(\varphi)\le\|\varphi\|_2$。对每个 $y$，把入边与出边的 $a(\varphi_e)$ 分别求和，得到 $\nu_y^{\mathrm{in}}$ 与 $\nu_y^{\mathrm{out}}$。两者的加权标签和都是 $F_y$。记 $m_y^{\mathrm{in}},m_y^{\mathrm{out}}$ 为入边与出边的 $\|\varphi_e\|_2$ 之和，把每个 $a(\varphi_e)$ 与 $\|\varphi_e\|_2a(s_y)$ 比较，并由两侧的 $\varphi$ 之和相同得到 $\lvert m_y^{\mathrm{in}}-m_y^{\mathrm{out}}\rvert\le\sum\|\varphi_e\|_2\|s_e-s_y\|_2$（对 $y$ 的入边与出边求和），上一步便给出 $\sum_y\|\nu_y^{\mathrm{in}}-\nu_y^{\mathrm{out}}\|_1\le K\omega$，其中 $K$ 只依赖 $Q$。$\mathcal N$ 的极小零和子集只有有限个，每个子集上归一化的正系数唯一，记所有这些系数的最小值为 $\alpha>0$。
+
+**第五步，成组的路径。** 按消去序处理顶点。已处理顶点的每个连通块的后邻点，恰为块中最后处理的顶点 $y$ 的后邻点，因而成团，穿过这一割的 $\varphi$ 总和为零。把标签质量看成沿边前进的质点，并把同一割上的质点分成若干组，每组的标签与权重构成一个极小零和子集。处理 $y$ 时，入标签与出标签的公共部分继续前进，差额部分消失或新生。一组中的质点若分流到不同出边，就把该组按比例拆开，总权重不变。含有消失质点的组解散，剩余质点与新生质点的标签和为零，可重新分组。每单位消失的质量至多解散总权重 $1/\alpha$ 的组，所以新生组的总权重 $B$ 至多为 $2K\omega/\alpha$。处理 $y$ 时，把已到 $y$ 或在 $y$ 新生的质点的位置记为 $y$，把其余质点的位置记为所在边的后端点。同一连通块的这些位置都落在由 $y$ 与它的后邻点组成的团中，所以同一组的质点在该组形成时的位置两两相同或相邻，解散时也是如此。处理一个连通分量的最后一个顶点时没有出边，余下各组全部解散。
+
+**第六步，矛盾。** 设一组的标签为 $s$，权重为 $\alpha_s$，$\sum_s\alpha_s=1$，$\sum_s\alpha_ss=0$，标签 $s$ 的质点走了 $n_s$ 步，位移为 $x_s=\sum g$。由 [@thm-appe-chordal-exact-group-walk-factors]，弦图上长为 $\ell$ 的闭游走的增益和范数至多为 $\ell$。把两条路径的端点用边连成闭游走，得到 $\|x_s-x_t\|_2\le n_s+n_t+2(1+\lambda)$。对半径 $n_s+1+\lambda$ 用第一步，取得中心 $c$，这一组的配对值为
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle=\sum_s\alpha_s\langle s,x_s-c\rangle\le(1+\varepsilon)E\sum_s\alpha_s(n_s+1+\lambda).
+$$
+
+对所有组求和。各组的加权步数总和是全部标签质量，至多为 $1$。所以 $\lambda-\delta\le c_0\le(1+\varepsilon)E(1+(1+\lambda)B)$。先固定 $\varepsilon$ 与 $Q$，再令 $\omega\to0$，同时取足够小的 $\delta$，右边趋于 $(1+\varepsilon)E<\lambda$，矛盾。
+
+第三步用到欧氏球面没有平直部分。在 $\ell_1^d$ 中，一个三角缺陷可以同时容纳相差两个坐标的符号方向，这一步不再成立，因此上述论证不适用于 $p=1$。
+
+以上推导未形式化，不计入 Lean 验证。
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $5\le d\le22$ 及 $1\le p\le2$，在上述凸包界与欧氏比较均未给出严格间隙的参数处，哪些更精细的重构界能够建立这一间隙？
+对 $5\le d\le22$，取 [@rem-appe-lp-radius-projection-gap] 表中的 $P_d$。在 $1\le p<P_d$ 处，$\ell_p^d$ 的最优重构系数是否严格小于 $\lambda(\ell_p^d)$？对 $d=2,3,4$，间隙在 $p=2$ 附近成立，在 $p=1$ 处不成立，它在 $1<p<2$ 的哪些指数处成立？
 :::
