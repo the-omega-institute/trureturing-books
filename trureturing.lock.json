@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2390a7c0dd5bfb32259d119064e817279cfcd389",
-  "pinned_at": "2026-12-25T02:16:12Z",
+  "commit": "80b4c93b5c6f0872a3439870cf4aee6ffbf75cf4",
+  "pinned_at": "2026-12-25T03:48:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12420,8 +12420,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
       "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.effective_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:9817a6f5fd5b05b64b81c243dcd451e5d44a5e44140db36ede2fd0f98df88bae",
-      "line": 660,
+      "statement_id": "sha256:54b1c87e16ad65809f4ef49fd97d4e3e8420a9c31d5c2a5d7c90e74d8c1fe361",
+      "line": 661,
       "signature": "theorem effective_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
       "axioms": [
         "Classical.choice",
@@ -12433,8 +12433,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
       "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe",
       "kind": "theorem",
-      "statement_id": "sha256:9817a6f5fd5b05b64b81c243dcd451e5d44a5e44140db36ede2fd0f98df88bae",
-      "line": 698,
+      "statement_id": "sha256:54b1c87e16ad65809f4ef49fd97d4e3e8420a9c31d5c2a5d7c90e74d8c1fe361",
+      "line": 699,
       "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
       "axioms": [
         "Classical.choice",
@@ -12533,6 +12533,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FourRowEvenRadius.rectangle_even_radius": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourRowEvenRadius",
+      "name": "D5.S3.Combinatorics.Polycubes.FourRowEvenRadius.rectangle_even_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:dc2037f1f9145229c54756c468d9f013b8d026104e22547707323656d6809990",
+      "line": 141,
+      "signature": "theorem rectangle_even_radius {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 4) (hr : r % 2 = 0) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FourRowParityEquality.four_row_parity_equality": {
       "module": "D5/S3/Combinatorics/Polycubes/FourRowParityEquality",
       "name": "D5.S3.Combinatorics.Polycubes.FourRowParityEquality.four_row_parity_equality",
@@ -12550,9 +12563,22 @@
       "module": "D5/S3/Combinatorics/Polycubes/FourRowParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.FourRowParityFill.four_group_rounding",
       "kind": "theorem",
-      "statement_id": "sha256:9a5db620727c6f9cd323fa67f17f2b999ade7d011469e29efcc704866e27af4b",
-      "line": 723,
+      "statement_id": "sha256:a0ca2dde747c15252d0332aa27f53300475f377ef7dc870196fab725657218f1",
+      "line": 724,
       "signature": "theorem four_group_rounding {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 4) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FourRowVertex.half_grid_vertex": {
+      "module": "D5/S3/Combinatorics/Polycubes/FourRowVertex",
+      "name": "D5.S3.Combinatorics.Polycubes.FourRowVertex.half_grid_vertex",
+      "kind": "theorem",
+      "statement_id": "sha256:78210c720f8dc567ac4b8400c2cbccc1dba02f2962c918e2067e9a2249cc02cc",
+      "line": 278,
+      "signature": "theorem half_grid_vertex [Nonempty κ] (l u : ι → ℤ) (a : κ → ι → ℤ) (c : κ → ℤ) (hs : ∀ j i, a j i = 1 ∨ a j i = -1) (hc : ∀ j k, (c j - c k) % 2 = 0) (hm : Fintype.card κ ≤ 4) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) (fun j i => a j i) (fun j => c j)).extremePoints ℝ) : let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
