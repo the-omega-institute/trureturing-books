@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "80b4c93b5c6f0872a3439870cf4aee6ffbf75cf4",
-  "pinned_at": "2026-12-25T03:48:57Z",
+  "commit": "b2f522051c115f47230c17ae5ef5e72a516db6e6",
+  "pinned_at": "2026-12-25T05:13:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12481,6 +12481,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FiveRowVertex.common_denominator_vertex": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowVertex",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowVertex.common_denominator_vertex",
+      "kind": "theorem",
+      "statement_id": "sha256:7cdd8c80cbfab11f1e88e4f212dffc75dbfceca99cbf5a1933adbb718e5b9b3a",
+      "line": 147,
+      "signature": "theorem common_denominator_vertex (l u : ι → ℤ) (a : κ → ι → ℤ) (c : κ → ℤ) (hs : ∀ j i, a j i = 1 ∨ a j i = -1) (hc : ∀ j k, (c j - c k) % 2 = 0) (hm : Fintype.card κ ≤ 5) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) (fun j i => a j i) (fun j => c j)).extremePoints ℝ) : ∃ d : ℕ, 0 < d ∧ d ≤ 3 ∧ ∃ z : Option ι → ℤ, ∀ i, (d : ℝ) * x i = z i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/Formula42Address.address_round_trips": {
       "module": "D5/S3/Combinatorics/Polycubes/Formula42Address",
       "name": "Formula42Address.address_round_trips",
@@ -12576,8 +12589,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/FourRowVertex",
       "name": "D5.S3.Combinatorics.Polycubes.FourRowVertex.half_grid_vertex",
       "kind": "theorem",
-      "statement_id": "sha256:78210c720f8dc567ac4b8400c2cbccc1dba02f2962c918e2067e9a2249cc02cc",
-      "line": 278,
+      "statement_id": "sha256:5373b9b061e4eb20f1ea6f0c1bed15e9117ae15a05fb2918bdba5afd1d7a0401",
+      "line": 282,
       "signature": "theorem half_grid_vertex [Nonempty κ] (l u : ι → ℤ) (a : κ → ι → ℤ) (c : κ → ℤ) (hs : ∀ j i, a j i = 1 ∨ a j i = -1) (hc : ∀ j k, (c j - c k) % 2 = 0) (hm : Fintype.card κ ≤ 4) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) (fun j i => a j i) (fun j => c j)).extremePoints ℝ) : let I",
       "axioms": [
         "Classical.choice",
