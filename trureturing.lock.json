@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "db00542eca4ae951dfc27b4019c9061aa8a136a0",
-  "pinned_at": "2026-12-25T08:01:26Z",
+  "commit": "5a31db95829f2c4e0199ca980250d8f8840b86fb",
+  "pinned_at": "2026-12-25T10:10:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12502,6 +12502,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/FiveRowEquality.rectangle_exceptional_shape_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowEquality",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowEquality.rectangle_exceptional_shape_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:ca0681c8f9aa8d90a2ef4a0f891d07f7f133bd445d6753a2e17eda67c320d92e",
+      "line": 460,
+      "signature": "theorem rectangle_exceptional_shape_iff {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius.rectangle_even_floor": {
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowEvenRadius.rectangle_even_floor",
@@ -12519,8 +12532,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding",
       "name": "D5.S3.Combinatorics.Polycubes.FiveRowSharpRounding.rectangle_sharp_loss",
       "kind": "theorem",
-      "statement_id": "sha256:425ec3400da65111e1a5599eb9c34a13c8e640f5d4c1afd3b2f0b9989ed8d321",
-      "line": 482,
+      "statement_id": "sha256:6da7d74a247c08dce5bf8db0cc52c63df85a78562a08e0af4866a4c2c2b8b00f",
+      "line": 489,
       "signature": "theorem rectangle_sharp_loss {d k : ℕ} (L R : Fin d → ℕ) (D r : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) : let F",
       "axioms": [
         "Classical.choice",

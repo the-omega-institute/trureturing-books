@@ -616,6 +616,32 @@ Translate each mixed coordinate by its lower endpoint and subtract a reference s
 The full proof is checked by the Lean kernel.
 :::
 
+Attaining the bound depends on the fractional parts of four mixed coordinates at the maximizing vertex and on the signs of the five covering rows in those directions.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-equality lean="D5/S3/Combinatorics/Polycubes/FiveRowEquality.rectangle_exceptional_shape_iff" title="Equality in the sharp five-row bound"}
+Let the distance $D$ and radius $r$ be natural numbers. Suppose a nonempty family of at most five feasible positive sets covers every feasible positive set by inclusion. Let $U(r)$ be the real mixed-group optimum and $P(r)$ the original-grid optimum. Fix any maximizing extreme point of the real score polyhedron. Subtract the lower endpoint from each mixed coordinate and halve it. Orient each fractional coordinate from its nearest integer toward the point.
+
+The loss $U(r)-P(r)$ is $7/3$ if and only if exactly four coordinates are fractional, their distances to their nearest integers can be ordered as $(1/6,1/3,1/3,1/3)$, and in that coordinate order the five cover rows have the following oriented coefficients after reordering the rows.
+
+$$
+\begin{pmatrix}
+-1&-1& 1& 1\\
+-1& 1&-1& 1\\
+-1& 1& 1&-1\\
+ 1&-1&-1&-1\\
+ 1& 1& 1& 1
+\end{pmatrix}.
+$$
+:::
+
+::: {.proof}
+The common residue test gives these four columns and five tight rows, with every remaining coordinate at an endpoint. Set the floor of the normalized optimum to zero. The nearest integer point then has row offsets $(0,0,0,1,-1)$. Weights $(1,1,1,2,1)$ cancel the four interior directions. A positive-weight inward column would allow a small step and interior adjustment that raised the common score, contradicting optimality. An integer step on a negative-weight column drives the weighted slack below zero. The zero-weight integer moves can be absorbed into the interior coordinates. The five inequalities then rule out normalized integer score zero, and the nearest integer point attains $-1$. The real score is $1/6$, so restoring the factor two gives the loss $7/3$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The following five-axis rectangle realizes the equality case. With the weight-two axis first and the three light axes next, the normalized distances to the nearest integers are $(1/6,1/3,1/3,1/3)$.
+
 ::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-example lean="D5/S3/Combinatorics/Polycubes/FiveRowSharpness.rectangle_loss_attained" title="A rectangle attaining the five-row bound"}
 Take left margins all one, right margins $(2,2,2,3,4)$, distance ten and radius five. The original-grid optimum is $P(5)=1$ and the optimum at a real vertex is $U(5)=10/3$.
 :::
