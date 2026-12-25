@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4c95568674649a1e41765b7dade104c5f8b68f7f",
-  "pinned_at": "2026-12-25T21:18:21Z",
+  "commit": "9d547a219da29d79cca6a84fe71840230b78f3dc",
+  "pinned_at": "2026-12-25T22:28:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13003,6 +13003,19 @@
       "statement_id": "sha256:5373b9b061e4eb20f1ea6f0c1bed15e9117ae15a05fb2918bdba5afd1d7a0401",
       "line": 282,
       "signature": "theorem half_grid_vertex [Nonempty κ] (l u : ι → ℤ) (a : κ → ι → ℤ) (c : κ → ℤ) (hs : ∀ j i, a j i = 1 ∨ a j i = -1) (hc : ∀ j k, (c j - c k) % 2 = 0) (hm : Fintype.card κ ≤ 4) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) (fun j i => a j i) (fun j => c j)).extremePoints ℝ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedFillTick.rectangle_tick_eq": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedFillTick.rectangle_tick_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:65f6073ba2b0c2b3e5c3bf260e4954d9aeb9e768637c2acac3f651d1d86a52d5",
+      "line": 704,
+      "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
