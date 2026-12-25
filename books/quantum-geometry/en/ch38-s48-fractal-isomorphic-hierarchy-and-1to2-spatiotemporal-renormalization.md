@@ -564,7 +564,7 @@ Let $r$ be an even natural radius and suppose a nonempty family of at most four 
 - All mixed coordinates are even integers, and $U(r)=P(r)$.
 - There are exactly three strictly interior mixed coordinates, all odd integers. All other mixed coordinates are even endpoints, and $U(r)=P(r)+1$.
 
-The number of mixed groups is arbitrary, and the distance may be any natural number.
+The theorem uses every occupied mixed group of the cover. Each mixed membership pattern is a nonempty proper subset of the cover, so at most fourteen occur with four rows. The distance may be any natural number.
 :::
 
 At even radius, each mixed interval is $[0,n_W r]$, and the unanimous groups contribute a common even offset $C$. Subtract $C$ from the score and divide the score and mixed coordinates by two. In the scaled box choose a tight row, subtract it from the other tight rows, divide by two and orient each column by the chosen sign. This gives a full-column-rank zero-one system on at most three interior coordinates. A nonsingular square minor has determinant of absolute value one or two. Absolute value two occurs only in order three, and then the only nonzero kernel vector modulo two is $(1,1,1)$. The [half-integral vertex theorem](lean:D5/S3/Combinatorics/Polycubes/FourRowVertex.half_grid_vertex) therefore gives either integral coordinates and score, or three interior odd halves and an odd-half score. Doubling the integral case gives a legal even grid vector. In the other case $U(r)-C$ is odd. The original grid has even scores, and the four-row bound restricts the odd difference to one. The star above at radius two attains this loss. The even-radius hypothesis supplies the integral scaled endpoints and the common grid parity.
