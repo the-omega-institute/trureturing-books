@@ -6,7 +6,7 @@ The gap between existential and universal coarsening provides an immediate, heur
    Define the `8-bit` **fractal roughness syndrome** of any child word $C_{64} \in \mathrm{u64}$ as the bitwise XOR of its dual coarsenings:
 
    $$
-   \Sigma_{\mathrm{rough}}(C_{64}) \;:=\; \mathsf{Coarsen}_{\exists}(C_{64}) \;\oplus\; \mathsf{Coarsen}_{\forall}(C_{64}) \;\in\; \mathbb{B}^8. \tag{38.48.9}
+   \Sigma_{\mathrm{rough}}(C_{64}) \;:=\; \mathsf{Coarsen}_{\exists}(C_{64}) \;\oplus\; \mathsf{Coarsen}_{\forall}(C_{64}) \;\in\; \mathbb{B}^8. \tag{38.48.5}
    $$
 
    Bit $k$ of $\Sigma_{\mathrm{rough}}(C_{64})$ is `1` iff octant $k$ is **partially occupied (`1..7` of `8` voxels set)** ($0 \neq (C_{64} \mathbin{\&} M_k) \neq M_k$; note that octant-aligned `8/8` walls such as $M_5 = \mathtt{0x00CC00CC00000000}$ satisfy $\Sigma_{\mathrm{rough}}(M_5) = \mathtt{0x20} \oplus \mathtt{0x20} = \mathtt{0x00}$, so macro-shortcut eligibility and refinement fallback on walled domains pair $\Sigma_{\mathrm{rough}}$ with the explicit nonzero-wall check $\mathrm{wall} \neq 0 \lor \Sigma_{\mathrm{rough}}(w) \neq 0$):

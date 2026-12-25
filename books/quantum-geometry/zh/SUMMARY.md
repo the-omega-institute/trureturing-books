@@ -525,3 +525,4 @@
   - [S.16 规则 6 族的任意步数前驱判据](appendix-s-s16-rule-6-demand-scan.md)
   - [S.17 规则 134 族：夹逼、词自动机与覆盖障碍](appendix-s-s17-rule-134-bounds-and-word-automata.md)
   - [S.18 规则 74 族的任意步数前驱判据](appendix-s-s18-rule-74-chain-deletion.md)
+  - [S.19 可逆的粗细交界面：反射、守恒、透射容量、平衡密度与可移动的交界面](appendix-s-s19-reversible-coarse-fine-interfaces.md)

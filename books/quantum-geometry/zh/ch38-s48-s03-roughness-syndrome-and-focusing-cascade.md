@@ -6,7 +6,7 @@
    定义任意子层字 $C_{64} \in \mathrm{u64}$ 的 `8-bit` **分形粗糙度综合征（Fractal Roughness Syndrome）**为两种粗粒化读出的按位异或：
 
    $$
-   \Sigma_{\mathrm{rough}}(C_{64}) \;:=\; \mathsf{Coarsen}_{\exists}(C_{64}) \;\oplus\; \mathsf{Coarsen}_{\forall}(C_{64}) \;\in\; \mathbb{B}^8. \tag{38.48.9}
+   \Sigma_{\mathrm{rough}}(C_{64}) \;:=\; \mathsf{Coarsen}_{\exists}(C_{64}) \;\oplus\; \mathsf{Coarsen}_{\forall}(C_{64}) \;\in\; \mathbb{B}^8. \tag{38.48.5}
    $$
 
    由于满铺必非空，$\Sigma_{\mathrm{rough}}(C_{64})$ 的第 $k$ 位为 `1` 当且仅当第 $k$ 卦限处于**既有 `1` 又有 `0` 的亚卦限部分占据（`1..7`/8 体素置位）态**（注意：像 $M_5 = \mathtt{0x00CC00CC00000000}$ 这类整卦限 `8/8` 对齐满墙自身满足 $\Sigma_{\mathrm{rough}}(M_5) = \mathtt{0x20} \oplus \mathtt{0x20} = \mathtt{0x00}$，故带墙网格的宏观捷径资格与细化回退须联立显式非零墙检测 $\mathrm{wall} \neq 0 \lor \Sigma_{\mathrm{rough}}(w) \neq 0$）：
