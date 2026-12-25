@@ -290,7 +290,7 @@ $$
 \lim_{D\to\infty}\frac{\rho_n(D)}D=J(\ell_1^{n-1}).
 $$
 
-右端在 $n=4,5,6,7$ 时为 $3/4$、在 $n=8$ 时为 $7/8$（见 [@rem-appe-lp-radius-insertion-projection-gap]），在 $n=9,10$ 时为 $7/8$（[@thm-appe-l1-jung-bounded-eight]、[@thm-appe-l1-jung-bounded-nine]），在 $n=11$ 时落在 $[7/8,\,385/438]$ 内（见 [@prob-appe-l1-jung-ten-exact]）。$n\ge4$ 时它大于 $1/2$，所以对一切足够大的 $r$，都有两两距离至多 $2r$ 而没有半径 $r$ 拟合的行族。不取极限时，半径与直径之比的上确界恒为 $1$：相邻两个群元素的直径与半径都是 $1$，所以有意义的是 $\rho_n$ 本身。
+右端在 $n=4,5,6,7$ 时为 $3/4$、在 $n=8$ 时为 $7/8$（见 [@rem-appe-lp-radius-insertion-projection-gap]），在 $n=9,10$ 时为 $7/8$（[@thm-appe-l1-jung-bounded-eight]、[@thm-appe-l1-jung-bounded-nine]），在 $n=11$ 时也为 $7/8$（计算机辅助的证明，见 [E.8.1.19.5](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#e81195-十维的开放问题)）。$n\ge4$ 时它大于 $1/2$，所以对一切足够大的 $r$，都有两两距离至多 $2r$ 而没有半径 $r$ 拟合的行族。不取极限时，半径与直径之比的上确界恒为 $1$：相邻两个群元素的直径与半径都是 $1$，所以有意义的是 $\rho_n$ 本身。
 
 ::: {.problem #prob-appe-integral-u5-larger-dimension-radius title="更高维与一般半径下的整数群拟合"}
 冻结定理 [@thm-appe-integral-u5-minimum-three] 确定了 $U_5(\mathbb Z)$ 在共轭初等生成元字度量中、半径 $3$ 与两两距离上界 $6$ 下的最小障碍行数；上面的手工推导表明，对 $U_n(\mathbb Z)$ 取同样的带符号相邻初等元的共轭生成集时，一切 $n\ge5$ 与一切半径 $r\ge1$ 下的最小障碍行数都是三，$n=4$、$r=1$ 时也是三；$n=3$ 时对一切半径是四，$n=4$、$r\ge2$ 时也是四。大尺度上的 Jung 常数是 $J(\ell_1^{n-1})$，见上面的手工推导；对有限的 $D$，$\rho_n(D)$ 的精确值是多少？更一般地，非阿贝尔幂零群的字度量中，弦图重构的最优常数是多少？

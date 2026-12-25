@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $385/438$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$, and a finite enumeration of the contact weights gives the exact value $7/8$. This step is a computer-assisted proof. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -168,7 +168,7 @@ $$
 Use [@thm-appe-l1-jung-even] for $\kappa=1/10$ and [@thm-appe-l1-jung-even-sharp] for $\kappa=1/4$. The cap $Q_{h,\kappa}$ is nonnegative and strictly below one for the stated range, so the chordal extension applies and returns the fixed-point residual cap $Q_{h,\kappa}/(1-Q_{h,\kappa})$. The full proof is checked by the Lean kernel.
 :::
 
-## E.8.1.19.5 The open problem in dimension ten
+## E.8.1.19.5 The exact value in dimension ten {#e81195-the-open-problem-in-dimension-ten}
 
 A diameter bound constrains how much weight a contact point can carry. Put a minimum enclosing center at the origin. Choose contact points $y_i$ of norm $R$, norming signs $s_i\in\{\pm1\}^{10}$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$ and $\sum_i\alpha_i s_i=0$. For each $j$ this gives $R=\sum_i\alpha_i s_i\cdot(y_i-y_j)\le1-\alpha_j$. Thus a gap in the possible values of the largest weight can exclude an entire range of candidate radii.
 
@@ -318,12 +318,32 @@ On $18/149<m\le15/124$, the inequalities $149n>57D$ and $31n\le12D$, the determi
 
 Thus $R>7/8$ requires $A/D>15/62$. If also $A/D<53/219$, then $s=62A-15D$ and $t=53D-219A$ are positive integers. The identity $D=219s+62t\le320$ forces $s=t=1$, hence $D=281$. The normalized order-eleven determinant spectrum skips from $280$ to $282$. Consequently $m=A/(2D)\ge53/438$ and $R\le1-m\le385/438$. Compactness and the finite intersection property for closed balls extend the bound to bounded clouds.
 
-::: {.problem #prob-appe-l1-jung-ten-exact title="Determine the Jung constant of $\ell_1^{10}$"}
-What is the exact value of $J(\ell_1^{10})$? The known interval satisfies
+<a id="prob-appe-l1-jung-ten-exact"></a>
+
+The remaining segment $53/438\le m<1/8$ contains only finitely many weight types, so all of them can be listed. The integers $2D\alpha_i$ sum to $D$ on every selected shore. Remove their common factor and write the weights as $\alpha_i=w_i/(2N)$, where $w_1\ge\cdots\ge w_{11}$ are positive integers with no common factor and the numerators on every selected shore sum to $N$. Then $N$ divides $D$, and the maximal determinant $320\cdot2^{10}$ of a sign matrix of order eleven gives $N\le320$. In the projected-volume inequality $h$ depends only on the ratios of the weights, so $D$ on the left may be replaced by $N$. Every label lies on some shore, and the other four numerators on that shore sum to at most $w_1+w_2+w_3+w_4$, so $w_i\ge N-(w_1+w_2+w_3+w_4)$. For each $N\le320$, list the integer vectors satisfying these conditions and require that the five-label shores with numerator sum $N$, together with the all-one row, have rank eleven. Exactly $54{,}152$ weight types remain on this segment, and the largest $N$ among them is $270$.
+
+For $54{,}150$ of these types a single integer cut certificate valid on all shores gives $R\le7/8$. The certificates for the other two, $(8^2,7^3,6^2,5^2,4,3)/66$ and $(11^2,10,9^2,8^2,7^2,5^2)/90$, use the number of coordinates. An integer dual is valid only for the shores whose layer inequalities it satisfies. To exceed $7/8$, the ten coordinates must therefore include at least one shore on which that dual fails. Take finitely many duals together with their images under permutations of equal-weight labels. No choice of ten shores meets all the resulting failure sets, so these two types also satisfy $R\le7/8$ in dimension ten.
+
+**Theorem (a computer-assisted proof: a manual reduction, plus finite certificates checked in exact integer arithmetic by programs that share no code; the reduction cites the maximal determinant $320\cdot2^{10}$ of a sign matrix of order eleven).** The exact value in dimension ten is
 
 $$
-\frac78\le J(\ell_1^{10})\le\frac{385}{438}<\frac{25}{28}.
+J(\ell_1^{10})=\frac78 .
 $$
 
-The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $385/53$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
-:::
+The argument has three branches. Suppose a finite cloud of diameter at most $1$ has radius $R>7/8$. Every label has weight at most $1-R<1/8$ and every sign class has weight $1/2$, so each class has at least five labels and there are ten or eleven contact labels.
+
+In the first branch there are ten labels, five positive and five negative in every column. Let $c_{ij}$ be the number of coordinates in which labels $i,j$ have opposite signs, let $\Delta_{ij}=1-\|y_i-y_j\|_1\ge0$, let $h_U$ be the width of the layer $U$, and let $b=|U|\le5$. The signs of each column sum to zero over the ten labels, so the sign quadratic form of column $k$ satisfies $-\sum_{i<j}s_{i,k}s_{j,k}\|y_i-y_j\|_1=\sum_U h_U\bigl(\sum_{i\in U}s_{i,k}\bigr)^2$. Sum over the ten columns. A layer $U$ contributes $b^2h_U$ in its own column, and when $b$ is odd it contributes at least $h_U$ in each of the other nine. Since $\sum_{i<j}c_{ij}=250$, this gives
+
+$$
+50+\sum_{i<j}(10-2c_{ij})\Delta_{ij}\ \ge\ \sum_U h_U\bigl(b^2+9\cdot\mathbf 1_{2\nmid b}\bigr).
+$$
+
+If every $c_{ij}\ge4$, the left side is at most $50+2\sum_{i<j}\Delta_{ij}=140-2\sum_U h_U\,b(10-b)$. Add $\tfrac45$ times the inequality $\sum_U h_U\,b(10-b)\le45$. The coefficient of each $h_U$ is then at least $\tfrac{104}5b$, while $\sum_U h_U b=10R$, so $208R\le176$ and $R\le11/13$. If some pair of labels has opposite signs in at most three columns, every other column puts the pair on one side. When there are fewer than three such columns, add arbitrary five-five splits separating the pair to make three. Up to permutations of the other eight labels, the three splits have $57$ ordered positions. Each position has an integer dual that allows all $56$ splits keeping the pair together, and each gives $R\le0.8477$.
+
+In the second branch there are eleven labels, one of which lies on no selected shore. It belongs to the side with six labels in every column. Delete it. The other ten labels split five against five in every column, equal weights still balance the signs, every point still has norm $R$, and the first branch applies.
+
+In the third branch the selected shores cover all eleven labels. Repeating the enumeration from $m=1/11$ gives $15{,}781$ types with $m<53/438$. Four of them have $m\le3/28$, and on every other segment the number of types agrees with the counts above. Together with the last segment there are $69{,}933$ types. Duals valid on all shores exclude $69{,}918$ of them directly. The other fifteen use the restriction to at most ten coordinates, and all satisfy $R\le7/8$.
+
+All three branches contradict $R>7/8$. Finite clouds therefore have radius at most $7/8$, and compactness extends the bound to bounded clouds. Padding the Sylvester cloud with zeros places it in dimension ten and gives the opposite inequality.
+
+Thus $J(\ell_1^d)=7/8$ for $d=7,8,9,10$. For $d=11$ a Hadamard matrix of order twelve attains the general bound $d/(d+1)$, and the constant rises to $11/12$. Substituting $q=7/8$ in the chordal extension lowers the edge residual bound for chordal reconstruction in dimension ten to $q/(1-q)=7$, the same as in dimensions eight and nine. This residual bound depends on the same computer-assisted proof as the exact value in dimension ten. The frozen bounds in dimension ten remain $25/28$ and $25/3$.
