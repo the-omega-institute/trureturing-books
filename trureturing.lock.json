@@ -12359,6 +12359,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.least_tick_grid_identity": {
+      "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
+      "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.least_tick_grid_identity",
+      "kind": "theorem",
+      "statement_id": "sha256:90de101714fc9e8b6cdd4cf152e4ae2d27ec25719b2578162a090aad5c47be7e",
+      "line": 75,
+      "signature": "theorem least_tick_grid_identity {d : ℕ} (left right : Fin d → ℕ) (D r n : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hA : (signFamily left right D).Nonempty) (hn : AttainableBy left right (r+1) D n) (hmin : ∀ m, AttainableBy left right (r+1) D m → n ≤ m) : (2 : ℤ) * n = 2 * (r+1) * D - (bilateralAxes left right).card * (r : ℤ) + gridLevel (signFamily left right D) hA r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset.explicit_family_profile": {
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryMarginOnset",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryMarginOnset.explicit_family_profile",
@@ -12821,6 +12834,19 @@
       "statement_id": "sha256:c16e092f2b2099554e302189fc6b5ae0ca47f7984baf5b265b684675809e5778",
       "line": 216,
       "signature": "theorem result : Not claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate.affine_shift_certificate": {
+      "module": "D5/S3/Combinatorics/Polycubes/OptimalFillShiftCertificate",
+      "name": "D5.S3.Combinatorics.Polycubes.OptimalFillShiftCertificate.affine_shift_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:2443ba6fa1f9eee1d95f238c8a4f697c35d7340ac92aa2bedc4008c9940fa299",
+      "line": 269,
+      "signature": "theorem affine_shift_certificate (F : ℕ → ℕ) {K q c : ℕ} (hq : 0 < q) (h : ∀ n ≥ K, F (n+q) = F n+c) : let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
