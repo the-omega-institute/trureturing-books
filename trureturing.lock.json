@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "508d975e78281ba6062d1200914a420293f05275",
-  "pinned_at": "2026-12-25T16:27:06Z",
+  "commit": "9f9ebf168fb3566be52f52c4f6e3596a2db8adae",
+  "pinned_at": "2026-12-25T17:51:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2354,6 +2354,127 @@
       "line": 232,
       "signature": "theorem transitive_middle_iff {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) : Omega.And (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Omega.And (Nested le I) (Ordered le I) → Omega.And (Nested le K) (Ordered le K) → Overlap le I J → Overlap le J K → Overlap le I K)) (Omega.Iff (∀ x y, Omega.Not (Omega.Not (le x y)) → le x y) (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Keeps le I → Keeps le K → Overlap le I J → Overlap le J K → Overlap le I K)))",
       "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.distributivity": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.distributivity",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 130,
+      "signature": "theorem distributivity : Omega.And (∀ I J K : Stream FiniteRatio, Omega.And (∀ k, RatioInterval.Inside (level (mul I (add J K)) k) (level (add (mul I J) (mul I K)) k)) (Overlap Le (mul I (add J K)) (add (mul I J) (mul I K)))) (∀ I : Stream FiniteRatio, Omega.Iff (∀ J K : Stream FiniteRatio, Ordered Le J → Ordered Le K → Same (mul I (add J K)) (add (mul I J) (mul I K))) (∀ k, Equivalent (I.lower k) (I.upper k)))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.explicit_moduli": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.explicit_moduli",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 242,
+      "signature": "theorem explicit_moduli {I J : Stream FiniteRatio} {μ ν : FiniteRatio → Nat} (hI : Modulus μ I) (hJ : Modulus ν J) : Omega.And (Modulus (fun ε => Omega.Nat.max (μ ε.half) (ν ε.half)) (add I J)) (∀ A B : FiniteRatio, (∀ k, Le (magnitude I k) A) → (∀ k, Le (magnitude J k) B) → Modulus (fun ε => Omega.Nat.max (μ (ε.mul (B.add B).inv)) (ν (ε.mul (A.add A).inv))) (mul I J))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude_width_mul": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.magnitude_width_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 220,
+      "signature": "theorem magnitude_width_mul (I J : Stream FiniteRatio) (k : Nat) : Omega.And (Equivalent (magnitude (mul I J) k) ((magnitude I k).mul (magnitude J k))) (Equivalent (width (mul I J) k) (FiniteRatio.max (FiniteRatio.max ((magnitude I k).mul (width J k).abs) ((magnitude J k).mul (width I k).abs)) ((((magnitude I k).mul (width J k).abs).add ((magnitude J k).mul (width I k).abs)).sub ((width I k).abs.mul (width J k).abs))))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.order_not_removable": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.order_not_removable",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 206,
+      "signature": "theorem order_not_removable {x y : FiniteRatio} (hxy : Lt x y) : Omega.Exists (fun I : Stream FiniteRatio => Omega.And (Omega.Eq (I.lower Omega.Nat.zero) y) (Omega.And (Omega.Eq (I.upper Omega.Nat.zero) x) (Omega.And (Nested Le I) (Omega.And (Keeps Le I) (Omega.And (Omega.Not (Nested Le (mul (const one) I))) (Omega.Not (Keeps Le (mul (const one) I))))))))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.overlap_congruence": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.overlap_congruence",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 73,
+      "signature": "theorem overlap_congruence : Omega.And (∀ I J : Stream FiniteRatio, Omega.Iff (Overlap Le (neg I) (neg J)) (Overlap Le I J)) (∀ I I' J J' : Stream FiniteRatio, Overlap Le I I' → Overlap Le J J' → Omega.And (Overlap Le (add I J) (add I' J')) (Overlap Le (mul I J) (mul I' J')))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_keeps_bounds": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.product_keeps_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 198,
+      "signature": "theorem product_keeps_bounds {I J : Stream FiniteRatio} (hI : Keeps Le I) (oI : Ordered Le I) (hJ : Keeps Le J) (oJ : Ordered Le J) : Keeps Le (mul I J)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_range": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.product_range",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 233,
+      "signature": "theorem product_range (I J : Stream FiniteRatio) (k : Nat) (z : FiniteRatio) : Omega.Iff (Omega.And (Le ((mul I J).lower k) z) (Le z ((mul I J).upper k))) (Omega.Exists (fun x => Omega.Exists (fun y => Omega.And (RatioInterval.Mem x (level I k)) (Omega.And (RatioInterval.Mem y (level J k)) (Equivalent z (x.mul y))))))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.ring_laws": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.ring_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 91,
+      "signature": "theorem ring_laws : Omega.And (∀ I J : Stream FiniteRatio, Omega.And (Same (add I J) (add J I)) (Omega.And (Same (mul I J) (mul J I)) (Same (mul (neg I) J) (neg (mul I J))))) (Omega.And (∀ I J K : Stream FiniteRatio, Omega.And (Same (add (add I J) K) (add I (add J K))) (Same (mul (mul I J) K) (mul I (mul J K)))) (∀ I : Stream FiniteRatio, Omega.And (Same (add (const zero) I) I) (Omega.And (Same (mul (const zero) I) (const zero)) (Omega.And (Omega.Iff (Same (mul (const one) I) I) (Ordered Le I)) (Omega.Iff (Overlap Le (add I (neg I)) (const zero)) (Ordered Le I))))))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.structure_preserved": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.structure_preserved",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 156,
+      "signature": "theorem structure_preserved : Omega.And (∀ I : Stream FiniteRatio, Omega.And (Omega.Iff (Ordered Le (neg I)) (Ordered Le I)) (Omega.And (Omega.Iff (Nested Le (neg I)) (Nested Le I)) (Omega.And (Omega.Iff (Keeps Le (neg I)) (Keeps Le I)) (Nested Le I → Ordered Le I → ∀ k m, Omega.Nat.le k m → Le (magnitude I m) (magnitude I k))))) (∀ I J : Stream FiniteRatio, Omega.And (Ordered Le I → Ordered Le J → Ordered Le (add I J)) (Omega.And (Nested Le I → Nested Le J → Nested Le (add I J)) (Omega.And (Keeps Le I → Keeps Le J → Keeps Le (add I J)) (Omega.And (Ordered Le (mul I J)) (Nested Le I → Ordered ",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_laws": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalInverse",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalInverse.inverse_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:201bff9a928a5d47e6ecad8bc07d470310cc7f1efcd0f902ca0183e7ef7694cf",
+      "line": 44,
+      "signature": "theorem inverse_laws : Omega.And (∀ I : Stream FiniteRatio, Omega.And (Ordered Le I → Omega.Iff (Ordered Le (inv I)) (∀ k, Omega.Or (RatioInterval.AvoidsZero (level I k)) (Omega.And (Equivalent (I.lower k) zero) (Equivalent (I.upper k) zero)))) (Omega.Iff (Overlap Le (mul I (inv I)) (const one)) (∀ k, Omega.Not (Omega.And (Equivalent (I.lower k) zero) (Equivalent (I.upper k) zero))))) (Omega.And (∀ I J : Stream FiniteRatio, AvoidsZero I → AvoidsZero J → Omega.Iff (Overlap Le (inv I) (inv J)) (Overlap Le I J)) (∀ I : Stream FiniteRatio, AvoidsZero I → Omega.And (Omega.Iff (Ordered Le (inv I)) (",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_modulus": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalInverse",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalInverse.inverse_modulus",
+      "kind": "theorem",
+      "statement_id": "sha256:201bff9a928a5d47e6ecad8bc07d470310cc7f1efcd0f902ca0183e7ef7694cf",
+      "line": 84,
+      "signature": "theorem inverse_modulus {I : Stream FiniteRatio} {μ : FiniteRatio → Nat} (hI : Modulus μ I) {δ : FiniteRatio} {N : Nat} (hδ : Lt zero δ) (hN : ∀ k, Omega.Nat.le N k → Omega.And (Le δ (I.lower k).abs) (Le δ (I.upper k).abs)) : Modulus (fun ε => Omega.Nat.max N (μ ((δ.mul δ).mul ε))) (inv I)",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/Analysis/IntervalStreams/RealArithmetic.lies_in_operations": {
       "module": "D5/S3/Analysis/IntervalStreams/RealArithmetic",
@@ -13012,6 +13133,19 @@
       "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
       "line": 792,
       "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift.two_row_odd_width_shift_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoRowOddWidthShift.two_row_odd_width_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:10375e8d29500bc77f29f37a93e57fd58d898b495ed03c504a2ffef9ac2e97ce",
+      "line": 109,
+      "signature": "theorem two_row_odd_width_shift_iff {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (S T : Finset (Fin k)) (ha : ¬ S ⊆ T) (hsize : (S \\ T).card ≤ (T \\ S).card) (hcover : ∀ U, 2 * (D : ℤ) - baseCapacity L R ≤ 2 * (∑ i ∈ U, marginGap L R (e i)) - ∑ i, marginGap L R (e i) ↔ S ⊆ U ∨ T ⊆ U) (F : ℕ → ℕ) (hF : ∀ w > 0, AttainableBy L R w D (F w) ∧ ∀ n, AttainableBy L R w D n → F w ≤ n) (q K : ℕ) (g : ℤ) (hq : Odd q) (hK : 0 < K) : let m",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36273,7 +36407,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
       "kind": "theorem",
-      "statement_id": "sha256:2a8d5c860eb8d29cc7fc3853bb266384c123697f409c86003c8d114a158e10e1",
+      "statement_id": "sha256:c7fbc41284ad7f261989d7b9a6747cf746ee0fc43d6b94c227b57732ab74aa47",
       "line": 357,
       "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
       "axioms": [
