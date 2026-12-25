@@ -732,7 +732,7 @@
     su2: [['SU(2)<sub>L</sub> · 720° 双覆盖', 'SU(2)<sub>L</sub> · 720° double cover'], ['2 维面 · 双矢 A∧B', '2D wall · bivector A∧B']],
     su3: [['SU(3)<sub>c</sub> · 色锁与弦', 'SU(3)<sub>c</sub> · colour lock and string'], ['3 维体 · 体积锁定', '3D body · locked volume']],
     regge: [['雷杰铰链 · 钟载折射', 'Regge hinge · clock-load refraction'], ['胞间铰链 · N ≥ 5 的角亏', 'Between cells · the N ≥ 5 deficit']],
-    planck: [['普朗克能标 · 合流', 'Planck scale · convergence'], ['一个胞 · 1—2—3 + N ≥ 5', 'One cell · 1—2—3 + N ≥ 5']]
+    planck: [['普朗克能标 · 对账', 'Planck scale · reckoning'], ['一个胞 · 1—2—3 + N ≥ 5', 'One cell · 1—2—3 + N ≥ 5']]
   };
   const unified = () => S.lensMix >= 0.5;
   const sceneName = () => L(...NAMES[S.scene][unified() ? 1 : 0]);

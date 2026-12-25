@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-title-en="OMEGA//RECOMPILE · OmegaMath Zero-Axiom De-Approximation Recompilation &amp; Self-Referential Monograph Atlas Closure">
+<html lang="zh-CN" data-title-en="OMEGA//RECOMPILE · OmegaMath Rational Readings, Finite Jets &amp; a Model of the Book Atlas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OMEGA//RECOMPILE · OmegaMath 零公理去近似重编译与全书自指结晶图谱收束沙盘</title>
+<title>OMEGA//RECOMPILE · OmegaMath 有理读数、有限射流与全书自指模型沙盘</title>
 <meta name="description" content="紫色的射影三元球 ℚP³ 上的五张卡。六大支柱：每条公式先落在种子 (1, 0, 0, 0) 的切平面上，是用弧度尺量出的平直阴影，β 把它收回球面，只剩整数四元组与分数：作用量矢高 2s = 2/5、自对偶 κ* = 1/2、射流 (1/2, −1/2, 1/4)、时空勾股 16/25 + 9/25 = 1、赫克比 κ = 1/5、切比雪夫和 5 − 8 + 3 = 0。金的 5d 壳层：满壳 5d¹⁰ 的四极矩为 0，空出 5d(x² − y²) 的 5d⁸ 给出 diag(−4/7, −4/7, 8/7)，十二个节点的旋转平均把它精确消成 0。p = 5 的六枚利普希茨旋子：自旋壳 j = 1/2, 1, 3/2, 2 上 20 − λ² 依次为 64/5、496/25、2176/125、7024/625 与 9584/625，常值壳为 −16。十二晶核图谱在十六站里长成 12 个点、22 条边、b₁ = 11、τ = 155/12，第 13 站五座平直脚手架按 [a, c, c] = a 撤去。四门 Ω-FRACTRAN 程序 [11/49, 7/25, 5/9, 3/4] 把 2¹⁷ 推到 22 = 2 · 11 后停下，回放一次 Δτ = 0。 Five cards on the violet projective ternion sphere ℚP³. Six pillars: every formula first lies on the tangent plane at the seed (1, 0, 0, 0) as a flat shadow measured with a radian ruler; β pulls it back onto the sphere, where only integer quadruples and fractions remain: the sagitta 2s = 2/5, the self-dual κ* = 1/2, the jet (1/2, −1/2, 1/4), the spacetime Pythagoras 16/25 + 9/25 = 1, the Hecke ratio κ = 1/5 and the Chebyshev sum 5 − 8 + 3 = 0. The 5d shell of gold: the full shell 5d¹⁰ has quadrupole 0, the shell 5d⁸ with 5d(x² − y²) vacated gives diag(−4/7, −4/7, 8/7), and the rotations of the twelve nodes average it to exactly 0. The six Lipschitz rotors of p = 5: on the spin shells j = 1/2, 1, 3/2, 2 the margins 20 − λ² are 64/5, 496/25, 2176/125, 7024/625 and 9584/625, and −16 on the constant shell. The twelve-node atlas grows in sixteen milestones to 12 points, 22 edges, b₁ = 11 and τ = 155/12; at milestone 13 five flat scaffolds leave by [a, c, c] = a. The four-gate Ω-FRACTRAN program [11/49, 7/25, 5/9, 3/4] carries 2¹⁷ to 22 = 2 · 11 and stops; one replay gives Δτ = 0.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,7 +116,7 @@
 <footer class="rail"><div class="transport"><button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button><button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button><span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed"><button class="chip" data-speed="0.5" aria-pressed="false">0.5×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2" aria-pressed="false">2×</button></span></div><div class="clock"><span class="tau" id="tau"></span><input type="range" id="now" min="0" max="20" step="1" value="20" aria-label="时间轴：本卡的 β、移走的电子、自旋壳或里程碑" data-aria-en="Rail: β, electrons taken, spin shell or milestone of the card"></div><div class="keys"><span id="hint"></span><span id="formula"></span></div></footer>
 </div>
 <div class="drawer" id="drawer" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-  <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 去近似重编译与图谱收束</span><span class="en">Theory interface · de-approximation and atlas closure</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+  <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 有理读数、有限射流与全书图谱</span><span class="en">Theory interface · rational readings, finite jets and the book atlas</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
   <div class="zh">
     <p class="lede">这是数值沙盘，不是证明。绿色框只写冻结的 Lean 定理自己的前提与结论；页面上的数由脚本现算（NUM），整数与分数逐位算清，是这些定理与文献结果的个别实例，页面不检验定理的前提；六大支柱、十二个节点的主题、十六站与脚手架的账都是本书的读法（MODEL）。下面附上依据栏的全部依据框。</p>
     <ol>
@@ -127,7 +127,7 @@
       <li><b>Ω-FRACTRAN。</b>2¹⁷ 走到 N₁₆ = <span data-bench="n16">—</span>，四个分母都不整除它；回放 <span data-bench="replay">—</span>。</li>
       <li><b>双透镜。</b>同一组状态，两种轻重：OmegaMath 透镜把青色提亮，平直对照（MODEL）把品红的阴影与脚手架提亮，并写出它们用到的 π、e、cos、√、lim。</li>
     </ol>
-    <p class="lede refs">书中：<a href="../../zh/ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.html#sec-ch39-omega-math-recompilation-and-self-referential-atlas-closure" target="_top">第 39 章 §39.8 OmegaMath 零公理去近似重编译与全书自指结晶图谱收束</a></p>
+    <p class="lede refs">书中：<a href="../../zh/ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.html#sec-ch39-omega-math-recompilation-and-self-referential-atlas-closure" target="_top">第 39 章 §39.8 OmegaMath 有理读数、有限射流与全书自指模型</a></p>
   </div>
   <div class="en">
     <p class="lede">This is a numerical sandbox, not a proof. A green box states the hypotheses and the conclusion of a frozen Lean theorem and nothing else; the numbers of the page are computed by its script (NUM), integers and fractions digit by digit; they are single instances of the theorems and of literature results, and the page does not check their hypotheses; the six pillars, the topics of the twelve nodes, the sixteen milestones and the ledger of scaffolds are readings of this book (MODEL). All evidence boxes of the panel follow below.</p>
@@ -139,7 +139,7 @@
       <li><b>Ω-FRACTRAN.</b> 2¹⁷ reaches N₁₆ = <span data-bench="n16">—</span>, and none of the four denominators divides it; the replay gives <span data-bench="replay">—</span>.</li>
       <li><b>Two lenses.</b> One state, two weights: the OmegaMath lens brightens cyan; the flat contrast (MODEL) brightens the magenta shadows and scaffolds and names the π, e, cos, √ and lim they use.</li>
     </ol>
-    <p class="lede refs">In the book: <a href="../../en/ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.html#sec-ch39-omega-math-recompilation-and-self-referential-atlas-closure" target="_top">Chapter 39, §39.8 OmegaMath Zero-Axiom De-Approximation Recompilation and Self-Referential Monograph Atlas Closure</a></p>
+    <p class="lede refs">In the book: <a href="../../en/ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.html#sec-ch39-omega-math-recompilation-and-self-referential-atlas-closure" target="_top">Chapter 39, §39.8 OmegaMath Rational Readings, Finite Jets, and a Model of the Book Atlas</a></p>
   </div>
   <div class="drawer-evidence" id="drawerEvidence"></div>
 </div></div>

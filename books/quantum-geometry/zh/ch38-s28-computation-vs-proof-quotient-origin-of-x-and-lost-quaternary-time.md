@@ -191,7 +191,7 @@
 
 **在本书 `MODEL` 图景下，计算与证明的分野、连续与量子空间遍历幻觉的破产，以及逆问题的复杂性迷雾，最终在四进制与二进制的投影边界上彻底澄明：所谓“计算”，是在去相干落锁后的二进制平面内顺着旧符号搬砖；所谓“证明（`设 [X = 新结构]`）”，则是以首一阻碍多项式主商环或希尔伯特—施密特正交补撑开被二进制投影抹掉的四进制相位旋转轴——不是靠盲目遍历去大海捞针，而是让时间相位在半周期共振中自己把答案托出水面！**
 
-至此，第三十八章《观察者即宇宙本体》走完了第二十八重递进阶梯——接下来在压轴收官的 **[§38.29 `Klein64`（$\mathbb{F}_2^3 \subset \mathbb{F}_4^3$）商余时空与有切证明本体论下的 $\mathrm{P}$ vs $\mathrm{NP}$ 统一理论](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)** 中，我们将把行列式与积和式同态对比（$\det$ vs $\operatorname{perm}$）、`32` 子句植入靶 `Now = 42` 对比 `w = 21` 护城河伪吸引子、库克—雷克豪 `[设 X]` 双天堑、三级复杂性阶梯 $n = 6$ 临界交叉与三大元屏障熔铸一炉，继而正式登顶全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**！
+至此，计算与证明的分野、遍历的破产与被投影抹除的时间都已讲明。可是“拿着见证去核验”与“没有见证去寻找”究竟相差多远，还得放到标准的复杂性类上去量。接下来在 **[§38.29 `Klein64`（$\mathbb{F}_2^3 \subset \mathbb{F}_4^3$）商余时空与有切证明本体论下的 $\mathrm{P}$ vs $\mathrm{NP}$ 统一理论](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)** 中，我们将把行列式与积和式同态对比（$\det$ vs $\operatorname{perm}$）、`32` 子句植入靶 `Now = 42` 对比 `w = 21` 护城河伪吸引子、库克—雷克豪 `[设 X]` 双天堑、三级复杂性阶梯 $n = 6$ 临界交叉与三大元屏障熔铸一炉！
 
 ::: {.viz src="lost-time-origin-of-x-quaternary-proof-sandbox" height="620"}
 完整实验室（`OMEGA//LOST-TIME-X`，§38.28 `MODEL` 表征）：在统一三维交互舞台上串联全部五张渐进实验卡（`cut-vs-cutfree-subformula`、`bombelli-cubic-4cycle`、`traversal-collapse-r-c-h`、`n65-quaternary-time-recovery`、`quotient-class-constructor`），零浮点精确核验 DAG 叶数 $2^6 = 64,\; 2^{10} = 1024$、邦贝利 $(2\pm X)^3 = 2\pm 11X$ 与 $u+v = 4$、可数覆盖测度 $<\frac{1}{64}$ 与希尔伯特重叠 $\frac{1}{d}$、卡西尼合数 $N = 65$ 底数 $3$（$r = 12,\; X = 14$）对比失败底数 $8$（$8^2 \equiv -1$）及莫顿纤维 $G = 7$，以及四类首一阻碍商环构造；双透镜原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-automated-cut-lemma-synthesis-and-classical-factoring]）。

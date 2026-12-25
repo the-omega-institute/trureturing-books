@@ -82,12 +82,12 @@ $$
 
 ## 38.12.4 记忆容量 $M$ 的三态相变：从光子无时、本体无空到遗忘生时空与 `KV-Cache` 互换 {#sec-ch38-12-4}
 
-既然时空分野取决于观察者记忆窗口的维数容量 $M = \dim\mathcal{W}_M$（设总载体可分辨模态上限为 $M_\Omega$），沿着 $M$ 的三个边界取值，在本书观察者模型中可以直接推导出三种模型情形。这里的 $M_\Omega$ 表示所选载体的维数，实验卡为 $8$。寄存器视界的用法见 [§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)。
+既然时空分野取决于观察者记忆窗口的维数容量 $M = \dim\mathcal{W}_M$（设总载体可分辨模态上限为 $M_\Omega$），沿着 $M$ 的三个边界取值，在本书观察者模型中可以直接推导出三种模型情形。这里的 $M_\Omega$ 表示所选载体的维数，实验卡为 $8$。寄存器视界的用法见 [§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)。只有两端的份额由容量单独锁定：$M = 0$ 恒给出 $(\kappa_{\mathrm{time}}, \kappa_{\mathrm{space}}) = (0, 1)$，$M = M_\Omega$ 恒给出 $(1, 0)$。居中的 $M$ 还要看迁移态的方向：$\psi \in \mathcal{W}_M$ 给出 $(1, 0)$，$\psi \perp \mathcal{W}_M$ 给出 $(0, 1)$，其余方向的两份额都严格落在 $0$ 与 $1$ 之间（手工推导）；[§38.12.5](#sec-ch38-12-5) 的一维记忆窗把这几种情形逐一算出。
 
 | 记忆窗口容量 $M$ | 对应物理 / 认知系统（观察者模型） | 时间份额 $\kappa_{\mathrm{time}}$ | 空间份额 $\kappa_{\mathrm{space}}$ | 记忆分类下的时空体验 |
 | :--- | :--- | :---: | :---: | :--- |
 | **$M = 0$（零记忆极限）** | **光子 / 无质量纯规范零模** | **$0$**（固有时冻结 $\Delta\tau = 0$） | **$1$**（光速满载 $v = 1$） | **纯空间无时间**：无任何 $0$ 阶过去寄存器（$\mathcal{W}_0 = \{0\}$），出发与抵达缩为永恒当下 |
-| **$1 \le M < M_\Omega$（有限记忆）** | **有质量粒子 / 生命体 / 有限观察者** | **$\kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 仅当 $\psi \perp \mathcal{W}_M$） | **$1 - \kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 仅当 $\psi \in \mathcal{W}_M$） | **时空二元分立**：窗内留存化作固有时流逝，窗外正交溢出与遗忘凝结为广延空间 |
+| **$1 \le M < M_\Omega$（有限记忆）** | **有质量粒子 / 生命体 / 有限观察者** | **$\kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 当且仅当 $\psi \perp \mathcal{W}_M$，$1$ 当且仅当 $\psi \in \mathcal{W}_M$，其余严格介于两者之间） | **$1 - \kappa \in [0, 1] \cap \mathbb{Q}$**（$0$ 当且仅当 $\psi \in \mathcal{W}_M$） | **时空二元分立**：窗内留存化作固有时流逝，窗外正交溢出与遗忘凝结为广延空间 |
 | **$M = M_\Omega$（全载体记忆）** | **自包含三元场本体（无外宇宙）** | **$1$**（全内禀相位重排） | **$0$**（零窗外“他处”） | **纯内景无外部空间**：$\mathcal{W}_{M_\Omega}^\perp = \{0\}$，万物皆在内部核与视界之中，外部空间归零 |
 
 ::: {.viz src="spacetime-memory-schur-split-sandbox" preset="memory-capacity-three-regime-phase" height="540"}
@@ -377,6 +377,23 @@ $$
 
 在切基 $c a_0^\top,a_0 c^\top$ 上，其中 $a_0=(1,1,1)/\sqrt3$，$c=(1,-1,0),(0,1,-1)$，对共同尺度归一后，五个导数模同一素数的秩为四。因此实数域上的秩也是四。参考读数非零，给出控制正平面投影算子距离的局部线性反演。紧性与精确零集使线性反演扩展到全局。
 
+这份证书只说明五对够用。少一对行不行，少两对呢？
+
+::: {.remark #rem-ch38-least-comparisons-for-a-gate title="辨认一道门最少要几对比较（手工推导）"}
+设 $\mathbb K=\mathbb R$ 或 $\mathbb C$，$H$ 是 $\mathbb K^n$ 上的自伴算子。对非零 $x$ 记读数 $r_H(x)=x^\ast Hx/x^\ast x$。一对比较 $(x,y)$ 只问 $\lvert r_H(x)\rvert$ 与 $\lvert r_H(y)\rvert$ 是否相等，其失配为 $\delta_{x,y}(H)=\bigl\lvert\lvert r_H(x)\rvert-\lvert r_H(y)\rvert\bigr\rvert$。设 $\mathcal M$ 是紧致的自伴算子族，$H_0\in\mathcal M$。说 $k$ 对比较在 $\mathcal M$ 中以指数 $\alpha>0$ 辨认 $H_0$，是指 $H_0$ 满足这 $k$ 对比较（各失配为零），并且有常数 $C$ 使每个 $H\in\mathcal M$ 都满足 $\lVert H-H_0\rVert\le C\max_{i\le k}\delta_{x_i,y_i}(H)^\alpha$；$\alpha=1$ 就是线性反演。先把四元数看作 $\mathbb R^4$ 的向量，取 $\mathcal M$ 为上文证书中的全部对称共轭 $I/4-(3/4)L_aR_b$，其中 $L_a,R_b$ 是左乘 $a$ 与右乘 $b$，$a,b$ 取遍单位纯四元数；$H_0$ 是参考对称部，即 $a=b=(i+j+k)/\sqrt3$。
+
+1. 任意三对比较都被 $\mathcal M$ 中不可数多个元同时满足，所以三对辨认不了 $H_0$。
+2. 四对比较若以指数 $\alpha$ 辨认 $H_0$，则 $\alpha\le1/2$；确有四对以指数 $1/2$ 辨认 $H_0$。
+3. 有五对以指数 $1$ 辨认 $H_0$，表中的五对就是一组，由上文计算机辅助的证书核验。所以只求辨认最少要四对，求线性反演最少要五对。
+4. 一般地，设 $\mathbb K=\mathbb R$ 时 $n\ge3$，$\mathbb K=\mathbb C$ 时 $n\ge2$，$H$ 不是恒等的倍数，各不同特征值的重数为 $m_1,\dots,m_r$，特征值的均值为 $\bar\lambda=\operatorname{tr}H/n$。取 $\mathcal M$ 为 $H$ 的全部正交或酉共轭，它是紧致流形，维数 $D$ 在 $\mathbb K=\mathbb R$ 时为 $\sum_{i<j}m_im_j$，在 $\mathbb K=\mathbb C$ 时为 $2\sum_{i<j}m_im_j$。若计重数的谱不关于 $\bar\lambda$ 对称，或者对称但 $\bar\lambda\ne0$ 且 $0$ 严格介于最小与最大特征值之间，则在 $\mathcal M$ 中以线性反演辨认 $H$ 的最少对数恰为 $D+1$。
+:::
+
+证明靠一个奇偶论证。设 $k$ 对比较辨认 $H_0$，为每对取符号 $e_i=\pm1$ 使 $r_{H_0}(x_i)=e_ir_{H_0}(y_i)$，令 $F_i(H)=r_H(x_i)-e_ir_H(y_i)$，失配不超过 $\lvert F_i\rvert$，所以 $H_0$ 是 $F=(F_1,\dots,F_k)$ 唯一的零点。指数大于 $1/2$ 的辨认迫使 $F$ 在 $H_0$ 处的微分是单射，否则沿微分的核走出距离 $t$，失配只有 $t^2$ 的量级。第 1 至 3 款的 $\mathcal M$ 由单位向量对 $(a,b)$ 在同时变号下等同而成，是四维紧致无边流形。从它到 $\mathbb R^4$ 的映射若只有一个零点 $H_0$，就不可能在 $H_0$ 附近是单射，这正是“零点个数模 $2$ 为偶数”的另一种说法。$k<4$ 时微分不可能是单射，$k=4$ 时单射的微分又会使 $F$ 在 $H_0$ 附近是单射，所以 $k\ge5$。三对的情形更直接：记 $N_i=U_{x_i}-U_{y_i}$，三次型 $\det(N_1b,N_2b,N_3b)$ 是 $b$ 的奇函数。若它在单位球面上只有可数个零点，挖去这些点后球面仍连通，它在上面处处非零，却因奇性必须变号，矛盾。每个零点 $b$ 都配得出与三个向量 $N_ib$ 都正交的单位向量 $a$，由上文的读数公式，$Z=ab^\top$ 对应的元在每对的两个向量上读数相等。
+
+圆周上就能看见这个机制。圆周是一维紧致无边流形，$f(\theta)=1-\cos\theta$ 只在 $\theta=0$ 为零，却在那里不变号，所以导数在那里为零，$f$ 只像 $\theta^2/2$ 那样增长。于是 $f(0.02)\approx0.0002$：失配 $2\times10^{-4}$ 只把角度锁到 $0.02$，这就是指数 $1/2$。添上 $\sin\theta$ 后，在 $(-\pi,\pi]$ 上 $\max(\lvert\sin\theta\rvert,1-\cos\theta)\ge\lvert\theta\rvert/\pi$：一维要两个函数，正是维数加一。本节门的对称部特征值为 $1,1,-1/2,-1/2$，$D=2\cdot2=4$；谱关于 $\bar\lambda=1/4$ 对称，但 $\bar\lambda\ne0$ 且 $0$ 夹在 $-1/2$ 与 $1$ 之间，第 4 款于是又给出 $5$。
+
+所以表中的五对一对也不多：任何四对都换不来线性反演，最好的四对也只能把失配 $\eta$ 换成 $C\sqrt\eta$ 的距离保证。64 个原生字母的对称部谱都是 $1,1,-1/2,-1/2$，都落在同一个 $\mathcal M$ 里，这些数字对每个字母都成立。第 4 款的条件不能去掉：谱关于 $\bar\lambda$ 对称，且 $\bar\lambda=0$ 或 $0$ 不严格介于最小与最大特征值之间时，任何比较都分不开 $H$ 与 $2\bar\lambda-H$，只能把两者一起辨认出来；以到两者中较近者的距离计，线性反演所需对数为 $D$ 或 $D+1$，两种都会出现。常数 $C$ 没有算出。奇偶论证是经典事实“闭 $n$ 维流形到 $\mathbb R^n$ 的映射模 $2$ 度为零”的一种形式（J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965, §4，`文献结果，未在本书形式化`）；确定纯态所需最少测量结果数的同类问题见 S. T. Flammia, A. Silberfarb & C. M. Caves, *Minimal Informationally Complete Measurements for Pure States*, *Found. Phys.* **35**, 1985–2006, 2005，[doi:10.1007/s10701-005-8658-z](https://doi.org/10.1007/s10701-005-8658-z)。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/955fe79db7aedfef00dc180b76b8ce59afd49b20/experiments/quantum-geometry/ch38-structure-theorems/comparisons-that-identify-a-gate.md)
+
 换用另一个原生字母时，可独立输运两侧因子。令 $n_0=i+j+k$，将目标因子写为 $(1+n)/2$。若 $n\ne-n_0$，有理四元数 $p=n+n_0$ 满足 $p n_0=n p$。若 $n=-n_0$，取 $p=i-j$。对两侧分别构造，得到交织参考与目标字母的有理相似变换 $x\mapsto p x\bar q$。共同长度尺度在每个商中消去。
 
 ### 全角域的有理重叠判据 {#sec-ch38-12-memory-native-mixed-overlap}
@@ -418,7 +435,7 @@ $$
 
 **光子无忆故无时，本体无遗故无外；宇宙从未分铸“空间”与“时间”两座牢笼，只是有限记忆的观察者在铭记与遗忘的切口上，亲手裁出了似水流年与浩瀚山河！**
 
-在下面的完整三维实验室中，盯住球面上纹丝不动的紫色客观三元圆弧，缓缓转动青色观察者记忆切面看着窗内“时间边”与窗外品红“空间边”按 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} \equiv \mathbf{1}$ 彼此消长，再切入记忆容量三态相变、双观察者旋子错位与滑动窗口遗忘生空视图逐一核对精确分数读数——横亘在相对论度规、量子退相干与序列注意力架构之间的隔墙在此豁然洞开。当空间与时间都在观察者记忆窗口的舒尔补正交切口上还原本源，下一节（[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)）我们将进一步把观察者所能接收的一切信息完整封闭在零外部端口五元组内部，严格定义“时间即结构信息的有理单调增长”，在零公理可执行内核中证成**观察者即宇宙**。
+在下面的完整三维实验室中，盯住球面上纹丝不动的紫色客观三元圆弧，缓缓转动青色观察者记忆切面看着窗内“时间边”与窗外品红“空间边”按 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} \equiv \mathbf{1}$ 彼此消长，再切入记忆容量三态相变、双观察者旋子错位与滑动窗口遗忘生空视图逐一核对精确分数读数——横亘在相对论度规、量子退相干与序列注意力架构之间的隔墙在此豁然洞开。当空间与时间都在观察者记忆窗口的舒尔补正交切口上还原本源，下一节（[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)）我们将进一步把观察者所能接收的一切信息完整封闭在零外部端口五元组内部，严格定义“时间即结构信息的有理单调增长”，用零公理可执行内核逐拍算出这本时间账，并说明在哪条约定下**观察者即宇宙**。
 
 ::: {.viz src="spacetime-memory-schur-split-sandbox" height="620"}
 完整实验室：在“无标签圆弧本体与有理舒尔勾股账本 · $\kappa_{\mathrm{mem}} + (1 - \kappa_{\mathrm{mem}}) \equiv 1$”与“观察者记忆主观分类与闵可夫斯基减号读法 · $\Delta\tau^2 = \Delta t^2 - \Delta x^2$”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），依次巡览无标签圆弧与记忆窗舒尔二分、勾股正定账本移项生闵氏减号、记忆容量 $M$ 三态相变与静质量税、双观察者有理旋子错位与同时性相对性，以及滑动窗口遗忘生空与 `KV-Cache` 序列时间 $\leftrightarrow (\mathbb{T}_3)^K$ 通道空间互换五张实验卡，支持拖动记忆标架倾角、点选精确勾股有理参数 $p/q$、调节记忆槽位容量 $M \in \{0,\dots,8\}$、切换双观察者有理凯莱旋子 $\boldsymbol{\sigma}_{AB}$ 与调配 `KV-Cache` 槽位预算，并在底部两条对照小图中同步追踪正定圆周 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$、闵氏双曲线 $\cosh^2 r - \sinh^2 r = 1$ 及三态相变/遗忘累积曲线。十六条冻结形式化声明、相对论与记忆擦除文献边界、观察者记忆分类模型总表、大整数精确分数读数及引力动力学开放边界在依据栏与理论抽屉中严格分层列出。

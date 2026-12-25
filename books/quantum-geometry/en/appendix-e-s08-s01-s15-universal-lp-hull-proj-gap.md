@@ -266,7 +266,7 @@ Substituting $p=2/(1+\theta)$ gives the entries for $d\ge17$, rounded up to thre
 
 **Check of the whole interval (`NUM`).** Three independently written programs, two using outward-rounded interval arithmetic and one using fixed-point integers with directed rounding, verified the strict comparison on the whole closed interval $[P_d,2]$ for every $d$ in the table. At $p=P_d-0.001$ these upper and lower bounds no longer give a gap, so for this method the table is sharp to three decimals.
 
-At $p=1$ this radius method cannot give a gap for any $5\le d\le22$, even with the exact Jung constant $J(\ell_1^d)$. Padding Hadamard clouds by zeros shows that $J(\ell_1^d)$ is at least $3/4$, $7/8$ and $15/16$ for $d\ge3$, $d\ge7$ and $d\ge15$, respectively, so both candidate bounds $4J$ and $J/(1-J)$ are at least $3$, $7/2$ and $15/4$. On $5\le d\le6$, $7\le d\le14$ and $15\le d\le22$, however, $A_d$ is at most $A_6=15/8$, $A_{14}<3$ and $A_{22}<3.701$. This does not show that the gap fails there.
+At $p=1$ this radius method cannot give a gap for any $5\le d\le22$, even with the exact Jung constant $J(\ell_1^d)$; see [@rem-appe-lp-radius-insertion-projection-gap], which also bounds the optimal reconstruction coefficient of $\ell_1^d$ from both sides. This does not show that the gap fails there.
 
 None of the derivations above is formalized, and none is counted as Lean-verified.
 :::
@@ -317,6 +317,183 @@ Step three uses the absence of flat pieces in the Euclidean sphere. In $\ell_1^d
 None of the derivations above is formalized, and none is counted as Lean-verified.
 :::
 
+::: {.remark #rem-appe-lp-radius-insertion-projection-gap title="Insertion Directly in $\ell_p^d$: the Obstruction at $p=1$ and Two-Sided Bounds for the $\ell_1^d$ Reconstruction Constant"}
+[@rem-appe-euclidean-endpoint-projection-gap] inserts vertices in the Euclidean norm and then returns to the $\ell_p$ norm, which costs the factor $d^{1/p-1/2}$ on the reconstruction side; [@rem-appe-lp-radius-projection-gap] runs the same insertion argument directly in $\ell_p^d$ and obtains the thresholds $P_d$ from stronger lower bounds on the projection constant. This remark first records the same comparison under two lower bounds that are convenient piece by piece, for the next remark to build on; it then gives the obstruction to the radius method at $p=1$ and two-sided bounds for the optimal reconstruction coefficient of $\ell_1^d$.
+
+**Hand derivation.** Let $d\ge1$ and $1\le p\le2$, and put $\rho_{d,p}=\bigl(2^{1-p}d/(d+1)\bigr)^{1/p}$, the quantity $J_{d,p}$ of [@rem-appe-lp-radius-projection-gap], which is less than $1$. The upper-bound argument there gives a potential whose residual on every directed edge is at most
+
+$$
+Q_{d,p}=\frac{\rho_{d,p}}{1-\rho_{d,p}}.
+$$
+
+Since $C_{d,p}=4\rho_{d,p}$, we have $Q_{d,p}<C_{d,p}$ whenever $\rho_{d,p}<3/4$.
+
+On the projection-constant side there are two lower bounds. One is $\lambda(\ell_p^d)\ge H_d\,d^{1/2-1/p}$ from [@rem-appe-euclidean-endpoint-projection-gap], which relies on the literature formula quoted there. The other is the interpolation of [Section E.8.1.15.4](#sec-appe-lp-hull-fourth-moment), which gives $\lambda(\ell_p^d)\ge L_{d,p}=(A_d^{2-p}(d/K)^{p-1})^{1/p}$ for every $d>0$, with $K=3-2/d$. Because $\log\rho_{d,p}=\tfrac1p\log\tfrac{2d}{d+1}-\log2$, the quantity $Q_{d,p}$ is strictly decreasing in $p$, while $H_d\,d^{1/2-1/p}$ is increasing in $p$. Hence $Q_{d,p_0}<H_d\,d^{1/2-1/p_0}$ at a single $p_0$ gives $Q_{d,p}<\lambda(\ell_p^d)$ on all of $[p_0,2]$. Moreover $\log L_{d,p}$ is an affine function of $1/p$ and so is monotone in $p$, which lets the stretch that needs $L_{d,p}$ be split into small intervals and compared at their endpoints.
+
+Interval arithmetic at $200$ bits of precision confirms that, for every $d$ in the tables below and every $p\in[p_d',2]$, we have $Q_{d,p}<\max(H_d\,d^{1/2-1/p},L_{d,p})\le\lambda(\ell_p^d)$. Every $p_d'$ is at least the $P_d$ of [@rem-appe-lp-radius-projection-gap], so these two lower bounds do not improve the thresholds there; their use comes in the next remark.
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_d'$ | 1.963 | 1.919 | 1.883 | 1.854 | 1.829 | 1.808 | 1.790 | 1.774 | 1.759 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_d'$ | 1.746 | 1.734 | 1.724 | 1.714 | 1.704 | 1.691 | 1.669 | 1.634 | 1.617 |
+
+For $5\le d\le18$ it suffices to compare $Q_{d,p}$ with $H_d\,d^{1/2-1/p}$ at the single point $p_d'$. For $19\le d\le22$ the bound $L_{d,p}$ is used from $p_d'$ up to a point below $1.70$, and $H_d\,d^{1/2-1/p}$ after that. Once $0.001$ is subtracted from any $p_d'$, the quantity $Q_{d,p}$ is no longer below either of the two lower bounds, so moving further to the left needs a different estimate.
+
+**Hand derivation.** Hull transfer and vertex-by-vertex insertion both use a single piece of information: a cloud of diameter $\delta$ is covered by a ball of radius $\rho\delta$. At $p=1$ this information is not enough, however far the constant $\rho$ is improved. Take a Hadamard matrix of order $N$, normalize its first column to all ones and delete it. The $N$ rows lie in $\mathbb R^{N-1}$, and after padding with zeros in every $\ell_p^d$ with $d\ge N-1$. Any two rows differ in exactly $N/2$ coordinates, so the $p$-th power of every pairwise distance equals $\tfrac N2\,2^p$. Each column has as many plus signs as minus signs, and $|1-c|^p+|1+c|^p\ge2$, so for an arbitrary point the $p$-th powers of its distances to the $N$ rows average at least $N-1$. A ball covering this cloud therefore has a radius-to-diameter ratio of at least
+
+$$
+\rho_N=\Bigl(2^{1-p}\,\frac{N-1}{N}\Bigr)^{1/p}.
+$$
+
+Consequently the bound from hull transfer is at least $4\rho_N$, and the bound from insertion is at least $\rho_N/(1-\rho_N)$. At $p=1$ take $N=4,8,16$ and use that $A_d$ is nondecreasing in $d$:
+
+| $d$ | $N$ | $4\rho_N$ | $\rho_N/(1-\rho_N)$ | Upper bound for $\lambda(\ell_1^d)=A_d$ |
+|---|---|---|---|---|
+| $5,6$ | $4$ | $3$ | $3$ | $A_6=15/8$ |
+| $7$ to $14$ | $8$ | $7/2$ | $7$ | $A_{14}=3003/1024$ |
+| $15$ to $22$ | $16$ | $15/4$ | $15$ | $A_{22}=969969/262144$ |
+
+In every row both methods give a bound larger than $\lambda(\ell_1^d)$. By $\lambda(\ell_p^d)\le d^{1-1/p}A_d$ and continuity, the same holds on a short stretch to the right of $p=1$. The remaining parameters therefore need a reconstruction estimate that does more than choose a center for a single cloud.
+
+**Hand derivation.** At $p=1$ the gap itself may be absent, because the reconstruction constant can be bounded directly from both sides. Let $\kappa_d$ be the infimum of the numbers $C$ with the following property: on every finite chordal graph, every admissible gain with values in $\ell_1^d$ has a potential whose residual on every directed edge is at most $C$. It is the $c(\ell_1^d)$ of [@rem-appe-l1-low-dimensional-no-gap].
+
+First the upper bound. Through the sign embedding $i_d$, an admissible $\ell_1^d$-valued gain becomes an $\ell_\infty(\Sigma_d)$-valued gain, and each of its coordinates is a real-valued gain with triangle defect at most $1$. The insertion argument of [@rem-appe-euclidean-endpoint-projection-gap] gives $R_1=1$ in dimension one, so each coordinate has a potential with residual at most $1$; together they form $u_\infty:V\to\ell_\infty(\Sigma_d)$. Take $u=T\circ u_\infty$, where $T$ is the averaging operator of E.8.1.15.3 with $Ti_d=\operatorname{id}$ and $\|Tf\|_1\le A_d\|f\|_\infty$. Then $R_u(x,y)=T\bigl(i_dg(x,y)+u_\infty(x)-u_\infty(y)\bigr)$ has norm at most $A_d$, that is, $\kappa_d\le A_d=\lambda(\ell_1^d)$.
+
+Now the lower bound. Let $E$ be a real normed space and $k\ge2$. Take $c_0,\dots,c_{k-1}\in E$ with $\sum_ac_a=0$ and pairwise distances at most $1$, and take $\varphi_0,\dots,\varphi_{k-1}\in E^*$ with $\|\varphi_a\|\le1$ and $\sum_a\varphi_a=0$; indices are read modulo $k$. On $P_n^k$ choose the gain as in the proof of [@thm-appe-chordal-banach-limit-two]: for $i<j$, put $g(i,j)=2c_j$ when $j-i=k$ and $g(i,j)=-\sum_{i<a<j}c_a$ when $j-i<k$. The defect computation there uses only $\sum_ac_a=0$, so the defect of an increasing triangle is still $c_j$ or $c_j-c_\ell$; by $\|c_j\|\le\tfrac1k\sum_b\|c_j-c_b\|$ both have norm at most $1$. For an arbitrary potential let $M$ be the largest norm of an edge residual. When $k\le v<n$, the residual of the long edge minus the sum of the residuals of the $k$ adjacent edges equals $2c_v$. Apply $\varphi_v$ and sum over $v$: on complete windows $\sum\varphi=0$, each end leaves $k-1$ truncated windows, and a window containing $m$ functionals has norm at most $\min(m,k-m)$. When $k$ divides $n$ this gives
+
+$$
+2\,\frac{n-k}{k}\sum_{a}\varphi_a(c_a)\le\Bigl(n-k+\frac{k^2}{2}\Bigr)M .
+$$
+
+Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$, $c_a=h_a/N$ and $\varphi_a=h_a$. All pairwise $\ell_1$ distances equal $1$, every column sums to zero, $\varphi_a$ has $\ell_\infty$ norm $1$, and $\varphi_a(c_a)=(N-1)/N$. Letting $n\to\infty$ gives $\kappa_d\ge2(N-1)/N$ for $d\ge N-1$. For $N=12$ and $N=20$ use the Paley matrix: $q=N-1$ is a prime congruent to $3$ modulo $4$, $\chi$ is the Legendre symbol modulo $q$, the first row consists of ones, the remaining entries of the first column are $-1$, and the remaining $q\times q$ block has diagonal entries $1$ and $(i,j)$ entry $\chi(j-i)$; for $q=11,19$ the pairwise orthogonality of the rows can be checked directly. For $N=4$ and $n=104$ the same construction gives the lower bound $75/53$, which is verified in Lean; see [@thm-appe-chordal-exact-l1-path104].
+
+| $d$ | $N$ | Lower bound for $\kappa_d$ | Upper bound $A_d$ for $\kappa_d$ |
+|---|---|---|---|
+| $3,4$ | $4$ | $3/2$ | $A_3=A_4=3/2$ |
+| $5,6$ | $4$ | $3/2$ | $A_5=A_6=15/8$ |
+| $7$ to $10$ | $8$ | $7/4$ | $A_7=35/16$ to $A_{10}=315/128$ |
+| $11$ to $14$ | $12$ | $11/6$ | $A_{11}=693/256$ to $A_{14}=3003/1024$ |
+| $15$ to $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{18}=109395/32768$ |
+| $19$ to $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ to $A_{22}=969969/262144$ |
+
+Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. [@rem-appe-l1-low-dimensional-no-gap] reaches the same conclusion through the doubled-radius theorem and also covers $d=1,2$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table; for $d=5,6$ the end of this remark raises the lower bound to $35/23$ and $23/15$. A gap at $p=1$ exists exactly when $\kappa_d<A_d$.
+
+The lower bounds this path construction can give stop at twice the Jung constant. Write $J(E)$ for the supremum of the radii needed by clouds of diameter at most $1$ in $E$. On one side, for every $c\in E$ the identity $\sum_a\varphi_a=0$ gives $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$. The infimum of the right-hand side over $c\in E$ is $k$ times the radius of the cloud $\{c_a\}$, so $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$. On the other side, take any finite cloud in $\ell_1^d$ of diameter at most $1$ and radius $R>0$. The contact certificate of [E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) gives affinely independent signs $s_i$, contact sites $y_i$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$, $\sum_i\alpha_is_i=0$ and $s_i\cdot y_i=R$. The weights are the unique solution of a linear system with rational coefficients, hence rational. Let $k$ be their common denominator, repeat label $i$ exactly $k\alpha_i$ times, and for each copy put $\varphi_a=s_i$ and $c_a=y_i-\sum_j\alpha_jy_j$. Both sets of conditions hold, and $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$. Therefore
+
+$$
+\kappa_d\ge2J(\ell_1^d),
+$$
+
+and no choice of $c_a$ and $\varphi_a$ lets the path construction give more.
+
+How far the table is from this limit depends on $J(\ell_1^d)$. The general bound $J(\ell_1^d)\le d/(d+1)$ of E.8.1.19.1 shows that the rows with $d=N-1$, that is, $d=3,7,11,15,19$, have reached it. For $d=8,9$ one has $J(\ell_1^d)=7/8$ by [@thm-appe-l1-jung-bounded-eight] and [@thm-appe-l1-jung-bounded-nine], so the limit is still $7/4$. For $d=4,5,6$ one has $J(\ell_1^d)=3/4$ and the limit is $3/2$; the argument follows.
+
+Let $d\le6$ and suppose a finite cloud of diameter at most $1$ has radius $R>3/4$. By E.8.1.19.1 every weight is at most $1-R<1/4$ and both shores of every coordinate have weight $1/2$, so each shore contains at least three labels and $n\ge6$; also $n\le d+1$. For $d=4$ this is already a contradiction. For $d=5$ one gets $n=6$, and every coordinate splits the labels three against three. For $d=6$ either the same holds, or $n=7$ and every coordinate splits the labels three against four. For any such sign pattern, if vectors $w_{ab}\in\mathbb R^d$ satisfy $w_{ab}=-w_{ba}$ and $\sum_bw_{ab}=\alpha_as_a$, then
+
+$$
+R=\sum_a\alpha_as_a\cdot y_a=\sum_{a<b}w_{ab}\cdot(y_a-y_b)\le\sum_{a<b}\|w_{ab}\|_\infty ,
+$$
+
+because $\|y_a-y_b\|_1\le1$. Up to permutations of the labels, the sign patterns whose weights are unique and all below $1/4$ form $2$ classes for $d=5$, and for $d=6$ they form $5$ classes with six labels and $9$ classes with seven labels. Every class has a family of rational vectors for which the right-hand side equals $13/18$ when $d=5$, equals $13/18$ or $3/4$ for the six-label patterns with $d=6$, and is at most $31/42$ for the seven-label patterns. This contradicts $R>3/4$, while the zero-padded Hadamard cloud of order four has radius $3/4$. The finite intersection property of closed balls and compactness extend the conclusion to bounded clouds. The [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py) enumerates these sign patterns and checks every family of vectors in rational arithmetic; run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
+
+Thus for $3\le d\le9$ and for $d=11,15,19$ the lower bound in the table is all that the path construction can give. For $d=10$ one has $7/8\le J(\ell_1^{10})\le385/438$, see [@prob-appe-l1-jung-ten-exact], so this construction gives at most $385/219$. Raising the lower bound for $\kappa_d$ above $3/2$ at $d=5,6$ requires a different chordal graph or gain.
+
+**Hand derivation.** Letting several strands advance at different speeds achieves this. Take points $x_0,\dots,x_{m-1}\in\ell_1^d$, positive integers $r_a$ and vectors $F_a\in\mathbb R^d$ with $\|x_a-x_b\|_1\le r_a+r_b$ and $\sum_aF_a=0$, and put $u_{ab}=(x_b-x_a)/(r_a+r_b)$, so that $\|u_{ab}\|_1\le1$. The chordal graph is built in three stages. First take $m$ pairwise adjacent start vertices; the $a$-th of them is the first end of strand $a$. Then repeat $T$ periods, each consisting of the same sequence of steps, in which strand $a$ takes exactly $r_a$ steps; a step of strand $a$ adds a new vertex $w$, joins it to all $m$ current ends, and lets $w$ replace the former end of that strand. Finally add a vertex $z$ joined to the $m$ ends. The $m$ current ends are pairwise adjacent at every moment, so the earlier neighbors of each vertex form a clique and the order in which the vertices are added is a perfect elimination order.
+
+The gain is chosen as follows. Between start vertices take antisymmetric initial values $C^0_{ab}$. At a step of strand $a$, the gain from the former end to $w$ is $0$, and the gain from $w$ to the end of strand $b$ is the gain from the former end to it plus $u_{ab}$. Write $t_a$ for the last end of strand $a$ and put $g(t_a,z)=-Tx_a$. Every step of strand $a$ or of strand $b$ increases the gain between the ends of these two strands by $u_{ab}$, which adds up to $x_b-x_a$ per period. Hence there are only three kinds of triangle defects: a triangle through a new vertex and the former end of its strand has defect $\pm u_{ab}$; a triangle through $z$ has defect $\pm C^0_{ab}$; every other triangle has as defect a cyclic sum of the gains between three strand ends. The increment $x_b-x_a$ of a period has cyclic sum zero, so the cyclic sums repeat from period to period. It therefore suffices to check that $\|C^0_{ab}\|_1\le1$ and that the cyclic sums have norm at most $1$ for the initial values and after every step of the first period.
+
+The lower bound comes from a closed flow. Give every directed edge $e=(x\to y)$ a vector $\varphi_e\in\mathbb R^d$ such that at every vertex the incoming and outgoing vectors have the same sum. For every potential $u$ one has $\sum_e\langle\varphi_e,u(x)-u(y)\rangle=0$, hence
+
+$$
+\sum_e\langle\varphi_e,g(x,y)\rangle=\sum_e\langle\varphi_e,R_u(x,y)\rangle\le\Bigl(\sum_e\|\varphi_e\|_\infty\Bigr)\max_e\|R_u(x,y)\|_1 .
+$$
+
+Write $N$ for the left side and $M$ for the sum in parentheses; then $\kappa_d\ge N/M$. Now put $F_a$ on the edge from the start vertex $0$ to each other start vertex $a$, on every edge of strand $a$, and on the edge from $t_a$ to $z$; since $\sum_aF_a=0$, this flow is closed. Gains vanish along the strands, so
+
+$$
+\begin{aligned}
+N&=-T\sum_a\langle F_a,x_a\rangle+\sum_{a\ge1}\langle F_a,C^0_{0a}\rangle,\\
+M&=T\sum_ar_a\|F_a\|_\infty+\sum_{a\ge1}\|F_a\|_\infty+\sum_a\|F_a\|_\infty .
+\end{aligned}
+$$
+
+For $d=5$ take six strands, $C^0=0$, and thirteen steps per period in the order $1,0,2,3,4,5,1,0,2,3,4,5,1$, with the following data.
+
+| $a$ | $x_a$ | $r_a$ | $F_a$ |
+|---|---|---|---|
+| $0$ | $(0,0,0,0,0)$ | $2$ | $2(1,-1,1,-1,1)$ |
+| $1$ | $(2,-1,1,0,1)$ | $3$ | $3(-1,1,-1,-1,-1)$ |
+| $2$ | $(0,-1,1,-2,0)$ | $2$ | $(1,1,-1,1,1)$ |
+| $3$ | $(0,0,1,-2,1)$ | $2$ | $(1,-1,-1,1,-1)$ |
+| $4$ | $(0,-1,0,-2,1)$ | $2$ | $(1,1,1,1,-1)$ |
+| $5$ | $(2,0,0,-2,0)$ | $2$ | $2(-1,-1,1,1,1)$ |
+
+The intersection condition and $\sum_aF_a=0$ can be checked directly, $-\sum_a\langle F_a,x_a\rangle=35$ and $\sum_ar_a\|F_a\|_\infty=23$. The cyclic sums of the first period have norm at most $1$, so the gain is admissible, with $N=35T$ and $M=23T+18$, that is, $\kappa_5\ge35T/(23T+18)$. At $T=55$ the graph has $722$ vertices and the ratio is $1925/1283>3/2$; letting $T\to\infty$ gives
+
+$$
+\kappa_5\ge\frac{35}{23}.
+$$
+
+For $d=6$ take seven strands with $r=(3,4,5,4,4,4,3)$, twenty-seven steps per period and initial values $C^0$ whose entries are integer multiples of $1/24$; then $N=115T+1$ and $M=75T+35$. At $T=22$ the ratio is $2531/1685>3/2$, and letting $T\to\infty$ gives $\kappa_6\ge23/15$. The points, flows, order and initial values of this case are written out in the replay program. The [proof](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound.md) gives the computation for each kind of triangle; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/33cfb81fc8cb23c3e4560a0fbeeb2789fc537398/experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py) builds each graph with rational numbers, enumerates every triangle from the adjacency alone and checks the flow. Run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
+
+With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_5$ and $\kappa_6$ is still $15/8$.
+
+**Hand derivation.** For $d=5$ this upper bound is not attained on any single finite chordal graph: for every finite chordal graph $G$ there is a $C_G<15/8$ such that every admissible gain on $G$ with values in $\ell_1^5$ has a potential whose residual on every directed edge is at most $C_G$. Hence, if $\kappa_5=15/8$, the chordal graphs that approach it have unboundedly many vertices.
+
+Fix $G$, and for an admissible gain $g$ write $\kappa(g)=\min_u\max\|R_u(x,y)\|_1$, the maximum over the directed edges. Replacing $g$ by its residual under an optimal potential changes neither $\kappa$ nor the triangle defects, and makes every edge norm at most $15/8$. Such gains form a closed bounded set and $\kappa$ is continuous, so some admissible gain $g^*$ maximizes $\kappa$, and it suffices to prove $\kappa(g^*)<15/8$. The number $\kappa(g^*)$ is the distance from $g^*$ to the subspace of differences of potentials, in the norm that takes the largest $\ell_1$ norm over the edges. By the finite-dimensional Hahn–Banach theorem there are vectors $\varphi(x,y)\in\mathbb R^5$ with $\varphi(y,x)=-\varphi(x,y)$, with $\sum_y\varphi(x,y)=0$ at every vertex $x$, with $\sum\|\varphi(x,y)\|_\infty=1$, and with $\sum\langle\varphi(x,y),g^*(x,y)\rangle=\kappa(g^*)$; both sums take each edge in one direction. By the condition at the vertices, the last sum does not change when $g^*$ is replaced by the residual $R_u$ of any potential. Take $u=T\circ u_\infty$ from the upper bound, and let $r_\varepsilon(x,y)$ be the value of $i_5g^*(x,y)+u_\infty(x)-u_\infty(y)$ at $\varepsilon$, which lies in $[-1,1]$. Then
+
+$$
+\langle\varphi(x,y),R_u(x,y)\rangle=\mathbb E\bigl[Z_{\varphi(x,y)}(\varepsilon)\,r_\varepsilon(x,y)\bigr]\le M_5(\varphi(x,y))\le\tfrac{15}{8}\|\varphi(x,y)\|_\infty .
+$$
+
+Suppose $\kappa(g^*)=15/8$. Then both inequalities are equalities on every edge with $\varphi(x,y)\ne0$. The function $M_5$ is convex and even in each coordinate, hence nondecreasing in the absolute value of each coordinate, and with four coordinates $\pm1$ and one equal to $t$ it is $(24+6|t|)/16$. So the second equality forces $\varphi(x,y)=m\,s$ with $m>0$ and $s\in\Sigma_5$. Then $Z_s$ takes odd values only, and the first equality forces $r_\varepsilon(x,y)=\operatorname{sgn}Z_s(\varepsilon)$ for every $\varepsilon$.
+
+Take a perfect elimination order, in which the later neighbors of every vertex are pairwise adjacent, and let $v$ be its first vertex that carries a nonzero $\varphi$. The other ends of these edges also carry a nonzero $\varphi$, so they come after $v$; call them $x_1,\dots,x_k$, and note that they are pairwise adjacent. Write $\varphi(x_j,v)=m_js_j$, so that $\sum_jm_js_j=0$. For $j\ne l$ let $D$ be the cyclic sum of $g^*$ around the triangle $(x_j,x_l,v)$, so $\|D\|_1\le1$. The values of $r_\varepsilon$ on the three edges add up to $Z_D(\varepsilon)$, hence
+
+$$
+r_\varepsilon(x_j,x_l)=Z_D(\varepsilon)+\operatorname{sgn}Z_{s_j}(\varepsilon)-\operatorname{sgn}Z_{s_l}(\varepsilon)\in[-1,1].
+$$
+
+On the $\varepsilon$ with $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ this forces $Z_D(\varepsilon)=-1$, so $D\ne0$ and all these $\varepsilon$ agree on every nonzero coordinate of $D$. But if $s_j$ and $s_l$ differ in $h\ge3$ coordinates, these $\varepsilon$ have no coordinate in common. Assume $s_j=\mathbf 1$; the condition says that the sum of the signs on the differing coordinates exceeds the absolute value of the sum on the others. With all differing coordinates equal to $1$ the others are free. After one differing coordinate is changed to $-1$ the sum is $h-2$, and the condition still holds when the others have sum $0$ for $h=3$, or are arbitrary for $h=4$; for $h=5$ there are no others. So $s_j$ and $s_l$ differ in at most two coordinates, $\langle s_j,s_l\rangle\ge1$, and therefore $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$, a contradiction.
+
+The argument gives no gap that is uniform in the graph and no explicit value of $C_G$, so whether $\kappa_5<15/8$ remains undecided; no such argument has been made for $d=6$. The [full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md) also gives the optimal lower bound $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$ for the combined deficit of two edges of one triangle that enter the same vertex with directions differing in $h$ coordinates; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py) checks all $32\times32$ pairs of sign vectors in rational arithmetic. Run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
+:::
+
+::: {.remark #rem-appe-lp-sign-average-projection-gap title="The optimal sign-average constant: projection constants and gaps near $p=1$"}
+The projection-constant bounds of the previous remark are weak near $p=1$, because $L_{d,p}$ only interpolates between the $\ell_1$ estimate and the fourth-moment estimate. The trace estimate itself admits the optimal constant. Let $\Lambda_{d,p}=A_d$ for even $d$ and $\Lambda_{d,p}=A_{d-1}(d/(d-1))^{1/p}$ for odd $d$. Equality is attained at $\mathbf 1$ in the first case and at $\mathbf 1$ with one coordinate removed in the second.
+
+**Hand derivation.** Write $r(s)=\Gamma(\tfrac{s+1}2)/(\sqrt\pi\,\Gamma(\tfrac s2+1))$ and $g(s)=s\,r(s)$. From $|y|=\tfrac2\pi\int_0^\infty(1-\cos ty)t^{-2}dt$ we get $M_d(x)=\tfrac2\pi\int_0^\infty(1-\prod_i\cos tx_i)t^{-2}dt$. For positive weights $w_i$ summing to $1$ on the support, the weighted arithmetic–geometric mean inequality gives $\prod_i|\cos tx_i|\le\sum_iw_i|\cos tx_i|^{1/w_i}$, hence
+
+$$
+M_d(x)\ge\sum_iw_i|x_i|\,g(1/w_i).
+$$
+
+Here $g(s)=\tfrac2\pi\int_0^\infty(1-|\cos v|^s)v^{-2}dv$. Folding the integral onto $[0,\pi/2]$ with $\sum_{k\in\mathbb Z}(v+k\pi)^{-2}=\sin^{-2}v$ and integrating by parts gives $g(s)=\tfrac{2s}\pi\int_0^{\pi/2}\cos^sv\,dv$, which is the Gamma form above. For even $d$, $g(d)=A_d$.
+
+Let $\|x\|_p=1$, take $w_i=u_i=|x_i|^p$, and put $\Phi(u)=u^{1+1/p}g(1/u)$, $\mu=\Lambda_{d,p}d^{-1/p}$ and $U=\mu^p$. If some $|x_i|\ge\mu$, conditioning gives $M_d(x)\ge|x_i|\ge\mu$. Otherwise every $u_i<U$. For even $d$, if the tangent $\ell$ of $\Phi$ at $1/d$ satisfies $\ell(0)<0$ and lies below $\Phi$ on $(0,U]$, then $M_d(x)\ge\sum_i\ell(u_i)=d\,\Phi(1/d)=\mu$. For odd $d$, combine this bound with $M_d(x)\ge(A_d/d)\|x\|_1$ using weights $\theta$ and $1-\theta$. Choose $\theta$ so that $H(s)=s^{1-1/p}(\theta r(s)+(1-\theta)A_d/d)$ has zero derivative at $s=d-1$. If $H\ge\mu$ on $[1/U,\infty)$, then each coordinate contributes at least $\mu u_i$. These one-dimensional inequalities are checked at the exponents $p_1(d)$ below with $160$-bit interval arithmetic. $\Phi$ is increasing and $r$ is decreasing, and convexity near the tangency point is estimated piece by piece from the monotonicity of digamma and trigamma differences. Since $\log\|x\|_{1/t}$ is convex in $t$, the logarithm of the target constant is affine in $t$, and at $p=1$ the target inequality is $M_d(x)\ge(A_d/d)\|x\|_1$, the inequality $\Lambda_{d,p}\|x\|_p\le d^{1/p}M_d(x)$ holds for all $1\le p\le p_1(d)$. The trace estimate then gives $\lambda(\ell_p^d)\ge\Lambda_{d,p}$. For even $d$ this reads $\lambda(\ell_p^d)\ge\lambda(\ell_1^d)$.
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.338 | 1.628 | 1.471 | 1.669 | 1.535 | 1.698 | 1.578 | 1.718 | 1.610 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_1(d)$ | 1.735 | 1.635 | 1.747 | 1.655 | 1.758 | 1.671 | 1.767 | 1.685 | 1.775 |
+
+$\log C_{d,p}-\log\Lambda_{d,p}$ is affine in $1/p$ with positive slope. Hence $C_{d,p}<\Lambda_{d,p}$ exactly when $p>p^C_d$, where $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$ for even $d$ and $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$ for odd $d$. For $d=16,18,20,21,22$ we have $p^C_d\approx1.40019$, $1.24731$, $1.13757$, $1.05544$, $1.05441$ and $p_1(d)\ge p'_d$. Together with the previous remark, a reconstruction bound lies strictly below $\lambda(\ell_p^d)$ for every $p^C_d<p\le2$. For $d=15,17,19$, the hull cap is strictly below $\lambda(\ell_p^d)$ on $(p^C_d,p_1(d)]$ with $p^C_d\approx1.46210$, $1.27366$, $1.14720$. For $d=12,13,14$, direct insertion is strictly below $\lambda(\ell_p^d)$ on $[1.6187,1.718]$, $[1.5784,1.610]$ and $[1.5615,1.735]$. Between these intervals and the $[P_d,2]$ of [@rem-appe-lp-radius-projection-gap], a gap remains only for $d=13$, namely $(1.610,1.638)$. The check passes at the tabulated $p_1(d)$ and fails at $p_1(d)+0.001$: the interval test breaks down for $u$ near $U$ (for $d=5$ near $u\approx1/3$), where $U$ lies between $0.41$ and $0.47$, so one coordinate carries more than two fifths of the $\ell_p$ mass. This is a limit of this separable estimate, not a statement about $\lambda(\ell_p^d)$. The full proof is in the [note](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md). The [replay script](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py) checks each of these intervals. Run it from the root of the experiments repository:
+
+    python3 experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-Let $P_d$ be as in the table of [@rem-appe-lp-radius-projection-gap]. For $5\le d\le22$ and $1\le p<P_d$, is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? For $d=2,3,4$ the gap holds near $p=2$ and fails at $p=1$. At which exponents $1<p<2$ does it hold?
+For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap]: down to $1.6187$ for $d=12$, down to $1.5615$ for $d=14$, on the further interval $[1.5784,1.610]$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include $1\le p<P_d$ for $5\le d\le11$, the interval $(1.610,1.638)$ for $d=13$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
 :::

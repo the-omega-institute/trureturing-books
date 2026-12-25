@@ -272,6 +272,26 @@ Case two: some $d_j$ exceeds $r$. Let $d_1=r+\delta$ with $\delta\ge1$; then $d_
 
 In every case there is a centre without conflicts whose $\ell_1$ distance to each of the three horizontal projections is at most $r$, and therefore a fit exists. So for $r\ge2$, any three rows of $U_4(\mathbb Z)$ at pairwise distance at most $2r$ have a fit of radius $r$.
 
+**The Jung constant at large scale (`Hand derivation`).** For general $n$, take the same letters in $U_n(\mathbb Z)$ and let $h$ again be the first superdiagonal; the horizontal projection traps the word metric between two copies of the $\ell_1^{n-1}$ distance. The lower bound is proved as in [@thm-appe-integral-u5-horizontal-bound]: every letter projects to a signed unit vector, so $\ell(X)\ge\|h(X)\|_1$. The upper bound uses commutators. For $j-i\ge2$ and every integer $t$,
+
+$$
+I+tE_{ij}=a\,\bigl(b\,a^{-1}b^{-1}\bigr),\qquad a=I+E_{i,i+1},\quad b=I+tE_{i+1,j}.
+$$
+
+Here $a$ is a letter and $b\,a^{-1}b^{-1}$ is a conjugate of the letter $I-E_{i,i+1}$, hence a letter, so $\ell(I+tE_{ij})\le2$ independently of $t$. Use $\|h(X)\|_1$ adjacent letters to produce the horizontal projection; the remaining factor has horizontal projection zero and, by the elimination order of E.8.1.21.1, is a product of at most $(n-1)(n-2)/2$ such transvections. Therefore
+
+$$
+\|h(X)-h(Y)\|_1\le d(X,Y)\le\|h(X)-h(Y)\|_1+(n-1)(n-2).
+$$
+
+Let $\rho_n(D)$ be the supremum of the least common ball radius over finite row families of pairwise distances at most $D$, and let $J(\ell_1^{n-1})$ be the Jung constant of real $\ell_1^{n-1}$, the supremum of the ratio of radius to diameter over bounded clouds. Project a row family to $\mathbb Z^{n-1}$, take an $\ell_1$ center, round it coordinate by coordinate, and use a group element with that horizontal projection as the center; this gives $\rho_n(D)\le J(\ell_1^{n-1})\,D+\tfrac{n-1}2+(n-1)(n-2)$. Conversely, scale a finite rational cloud in $\ell_1^{n-1}$ whose ratio is close to the supremum to an integral cloud and choose for each point a group element with that horizontal projection: the diameter grows by at most $(n-1)(n-2)$ and the radius does not decrease, because the horizontal projection of any center is a center in $\ell_1$. Hence
+
+$$
+\lim_{D\to\infty}\frac{\rho_n(D)}D=J(\ell_1^{n-1}).
+$$
+
+The right-hand side equals $3/4$ for $n=4,5,6,7$ and $7/8$ for $n=8$ (see [@rem-appe-lp-radius-insertion-projection-gap]), equals $7/8$ for $n=9,10$ ([@thm-appe-l1-jung-bounded-eight], [@thm-appe-l1-jung-bounded-nine]), and lies in $[7/8,\,385/438]$ for $n=11$ (see [@prob-appe-l1-jung-ten-exact]). For $n\ge4$ it exceeds $1/2$, so for every sufficiently large $r$ there are row families of pairwise distances at most $2r$ without a radius-$r$ fit. Without the limit, the supremum of the ratio of radius to diameter is always $1$, since two adjacent group elements have diameter and radius $1$; the meaningful quantity is $\rho_n$ itself.
+
 ::: {.problem #prob-appe-integral-u5-larger-dimension-radius title="Integral group fitting in higher dimensions and at general radii"}
-The frozen theorem [@thm-appe-integral-u5-minimum-three] gives the minimum obstruction size in $U_5(\mathbb Z)$ for conjugate-elementary word length at fitting radius $3$ and pairwise distance bound $6$; the manual derivation above shows that, when $U_n(\mathbb Z)$ is equipped with the analogous generating set of conjugates of signed adjacent transvections, the minimum obstruction size is three for every $n\ge5$ and every radius $r\ge1$, and also for $n=4$ at $r=1$; it is four for $n=3$ at every radius, and also for $n=4$ at every radius $r\ge2$. What are the exact Jung constants of these metrics? More generally, what are the optimal chordal reconstruction constants in non-abelian nilpotent word metrics?
+The frozen theorem [@thm-appe-integral-u5-minimum-three] gives the minimum obstruction size in $U_5(\mathbb Z)$ for conjugate-elementary word length at fitting radius $3$ and pairwise distance bound $6$; the manual derivation above shows that, when $U_n(\mathbb Z)$ is equipped with the analogous generating set of conjugates of signed adjacent transvections, the minimum obstruction size is three for every $n\ge5$ and every radius $r\ge1$, and also for $n=4$ at $r=1$; it is four for $n=3$ at every radius, and also for $n=4$ at every radius $r\ge2$. At large scale the Jung constant is $J(\ell_1^{n-1})$, by the hand derivation above; what is the exact value of $\rho_n(D)$ for finite $D$? More generally, what are the optimal chordal reconstruction constants in non-abelian nilpotent word metrics?
 :::

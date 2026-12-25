@@ -96,6 +96,61 @@
 点选二十面体网上的任意一颗宝珠或将琥珀色手柄拖至另一颗宝珠切换主珠 $x_0$（中心 $1$ 颗、外层 $12$ 颗，局域纤维同构 $\mathcal{H}_x \cong \mathcal{H}_y \cong \mathcal{H}_{\mathrm{field}}$）：琥珀圈主伴互换而宝网位移恒为 $0$，外层主珠之间由二十面体转动 $g$ 与酉阵 $U = B A^+$ 对齐格拉姆记录，同时线性混合观测读字在 $\varepsilon = 0.5$ 下至多张成 $4$ 维可见子空间并留下 $9$ 维正交残差（中心主珠为 $2$ 维可见、$11$ 维残差），严守有限维局域纤维不同构于整体张量积 $d^{13}$ 的护栏（绿色 `LEAN ✓` 锚定 `future_word_orthogonal_residual`、`unit_gram_overlap_characterization`、`recursive_page_table_walk` 与 `exists_unitary_mul_eq_of_conjTranspose_mul_eq`，连续统 Reeh–Schlieder 循环性标 `ARGUED`）。
 :::
 
+卡上外层主珠最多读到 $13$ 维中的 $4$ 维，中心主珠最多读到 $2$ 维。这是这张小网的偶然，还是网的通例？不妨直接问：一颗珠反复收取全网混合过的信号，最多能看见几维，什么样的网能让它看全？
+
+::: {.remark #rem-ch38-visible-dimension-transitive-nets title="各点等价的网里一颗珠能看见几维：看全只在 2 的幂个节点上可能（手工推导与文献结果）"}
+**手工推导；单重本征值至多 $2^r$ 个，以及第 3 款中 $N = 2^r$ 的必要性，是已知结果，出处见盒末。** 网有 $N = 2^r m$ 个节点，$m$ 为奇数，节点间的权重排成实对称矩阵 $K$。记 $\delta_x$ 为只点亮节点 $x$ 的信号。$\delta_x, K\delta_x, K^2\delta_x, \dots$ 张成的空间的维数记作 $v_x(K)$，称为 $x$ 的**可见维数**。保持全部权重的节点置换组成群 $\operatorname{Aut}(K)$；若它能把任一节点搬到任一节点，就称这张网**各点等价**。
+
+1. 对任何网，固定 $x$ 的那些对称置换把节点分成若干轨道，能互相搬到的节点归入同一条。$v_x(K)$ 不超过轨道的条数。
+2. 在各点等价的网里，$v_x(K)$ 与 $x$ 无关，等于 $K$ 的不同本征值的个数，记作 $v(K)$，并且
+
+   $$
+   v(K) \;\le\; 2^{r-1}(m + 1) \;=\; \frac{N + 2^r}{2}.
+   $$
+
+   等号成立，当且仅当 $K$ 恰有 $2^r$ 个单重本征值而其余都是二重。对每个 $N$，从 $1$ 到这个上界的整数都是某张各点等价的网的 $v(K)$。
+3. 各点等价的网里节点能看全，即 $v(K) = N$，当且仅当 $N = 2^r$，并且可以用 $\mathbb{F}_2^r$（长为 $r$ 的 $0$、$1$ 串，逐位相加，不进位）给节点编号，使 $K(x, y) = w(x + y)$ 对某个实函数 $w$ 成立，且 $2^r$ 个本征值 $\hat{w}(\xi) = \sum_t w(t)(-1)^{\xi\cdot t}$ 两两不同。这里 $\xi, t \in \mathbb{F}_2^r$，$\xi\cdot t$ 是两串同为 $1$ 的位数。这时 $\operatorname{Aut}(K)$ 恰由 $2^r$ 个平移 $x \mapsto x + t$ 组成。
+4. 在第 3 款的网里，若不同节点之间的权重都是整数，每个节点通向其余节点的权重绝对值之和至少是 $2^r - 1$。取等当且仅当 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，绝对值按某个次序为 $1, 2, 4, \dots, 2^{r-1}$。因此各点等价的网，若节点间权重只取 $0$ 与 $\pm1$，多于 $2$ 个节点就看不全。
+
+对允许环与重边的图，单重本征值至多 $2^r$ 个以及全部本征值单重的情形出自 H. Sachs 与 M. Stiebitz（*Studia Sci. Math. Hungar.* **17**, 77–90, 1982），此处据 X. Liu 与 S. Zhou 的综述（*Electron. J. Combin.* **29**(2), P2.9, 2022, DOI [10.37236/8569](https://doi.org/10.37236/8569)；[arXiv:1809.09829](https://arxiv.org/abs/1809.09829) 的定理 8 与 12）引述。权重非负时第 4 款的取等情形见 A. Haily 与 D. Harzalla（*Intelligent Information Management* **7**, 80–92, 2015, DOI [10.4236/iim.2015.72008](https://doi.org/10.4236/iim.2015.72008)，定理 4）。
+:::
+
+证明的关键是一个正负号。每个对称置换把单重本征值的本征向量搬成自己或自己的相反数，所以在各点等价的网里，这个本征向量除倍数外由一个取值 $\pm1$ 的群同态确定，而且该同态在固定节点的置换上取 $1$。这类同态的个数是 $2$ 的幂且整除 $N$，单重本征值便至多 $2^r$ 个，其余每个至少占两维，上界随之得出。若本征值全是单重，对称便两两交换、平方为恒等，节点只能排成 $\mathbb{F}_2^r$。
+
+四颗珠可以手算。节点编号为 $00, 01, 10, 11$，翻第一位的键权重取 $a$，翻第二位的键取 $b$，本征值就是 $\pm a \pm b$。$a = b = 1$ 时得 $2, 0, 0, -2$，每颗珠见 $3$ 维；$a = 1$、$b = 2$ 时得 $3, 1, -1, -3$，每颗珠见全 $4$ 维。处处可作中心，只保证每颗珠看得一样多：在 [§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md) 的六十四个节点上只连相差一位的节点，六种翻转等权时每颗珠见 $7$ 维，权重换成 $1, 2, 4, 8, 16, 32$ 就见全 $64$ 维。
+
+十三珠网里，各珠的位置并不等价：中心珠有 $12$ 个邻居，外层珠只有 $6$ 个。这里比的是珠子在网中的位置，不是它们的局域纤维。固定一颗外层珠，节点分成五条轨道：它自己、它的 $5$ 颗外层邻珠、对面珠的 $5$ 颗外层邻珠、对面珠、中心珠。对称允许它看见 $5$ 维，卡上为什么只有 $4$ 维？
+
+先说第 1 款为什么管得到这张卡。卡上的混合是随机游走：每一步保留份额 $1 - \varepsilon$，其余份额 $\varepsilon$ 换成邻珠的平均，各键权重不同时按权重加权。记 $d_x$ 为 $x$ 各键的权重之和，游走矩阵第 $x$ 行第 $y$ 列的元素就是 $x$ 与 $y$ 之间的键权重除以 $d_x$。它未必对称。把坐标按 $\sqrt{d_x}$ 重新标度，除数便从 $d_x$ 换成 $\sqrt{d_x d_y}$，矩阵就成为对称矩阵；可见维数不变，网的对称也照样保持它。
+
+$4$ 是各键等权造成的巧合。设外层珠之间的键权重为 $1$，通向中心的键权重为 $c > 0$，外层珠的 $d_x$ 就是 $5 + c$。它的信号在游走矩阵的五个本征值上有分量，其中有几个不同的数，它就看见几维：
+
+$$
+1, \qquad \frac{\sqrt5}{5 + c}, \qquad \frac{-\sqrt5}{5 + c}, \qquad \frac{-1}{5 + c}, \qquad \frac{-c}{5 + c}.
+$$
+
+卡上 $c = 1$，最后两个重合。这可以手算：一个信号在中心取 $6$、在外层各取 $-1$；另一个在一对相对的外层珠上各取 $5$、在其余十颗外层珠上各取 $-1$、在中心取 $0$。用游走矩阵作用一次，两个信号都恰好乘上 $-\frac{1}{6}$。$c = \sqrt5$ 时，最后一个与 $\frac{-\sqrt5}{5 + c}$ 重合，外层珠也只见 $4$ 维。$c$ 取其他正值时，五个数互不相同，外层珠见 $5$ 维。中心珠的信号只碰到第一个和最后一个，总见 $2$ 维。每步保留一份原信号，只是把每个本征值 $\lambda$ 换成 $1 - \varepsilon + \varepsilon\lambda$，所以 $\varepsilon > 0$ 取多少都不改变这些维数。倘若十三颗珠的位置彼此等价，上限也只有 $\frac{13 + 1}{2} = 7$ 维。
+
+这里数的是一个信号在一个固定的实对称混合下张成的维数。各点等价的前提不能省：以 $(0,1,0)$、$(1,0,1)$、$(0,1,1)$ 为行的三节点矩阵没有非平凡对称，三个节点却都见全 $3$ 维，而 $3$ 不是 $2$ 的幂。支柱 B 允许动用整个局域算子代数，回答的是另一个问题；这条计数也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/visible-dimension-transitive-nets.md)
+
+看全了，就一定按时回得来吗？上面让全网反复混合信号，现在改让信号自己走：$\delta_x$ 从节点 $x$ 出发，每拍走一次幺正步 $U = e^{-i\tau K}$，$\tau > 0$ 是一拍的长度；走完就按 [§7.3](ch07-geometric-time-and-speed-limits.md#sec-monitored-finite-deadline) 的监测问一次“回到 $x$ 了吗”。在各点等价的网里，只要 $K$ 的不同本征值 $\lambda$ 给出不同的相位 $e^{-i\tau\lambda}$，平均问 $v(K)$ 次就会听到“是”（由 [@prob-monitored-spectral-mean]，`手工推导`）：可见维数也是平均归期。但平均不是保证。有没有一拍，到那时信号必定已经回来过？
+
+::: {.remark #rem-ch38-certain-return-transitive-nets title="信号何时必定恰在第 $N$ 拍首次回来：节点数 $N$ 是 $2$ 的幂，本征值落在等距的阶梯上（手工推导）"}
+**手工推导。** 沿用 [@rem-ch38-visible-dimension-transitive-nets] 的记号与上面的监测。设网有 $N \ge 2$ 个节点，连通，各点等价，不同节点之间的权重都不为负。若问过某一拍之后，“从未听到是”的概率为 $0$，就说信号有**期限**，最早的这一拍记作 $d$。若 $K$ 的不同本征值给出不同的 $e^{-i\tau\lambda}$，就说 $\tau$ **分得清**本征值；除去至多可数个，每个 $\tau$ 都分得清。
+
+1. 对任何 $\tau > 0$，期限 $d$ 若存在就整除 $N$，并且 $d = N$ 当且仅当 $\tau$ 分得清本征值。
+2. 有某个分得清本征值的 $\tau$ 使信号有期限，当且仅当 $N = 2^r$，节点可以用 $\mathbb{F}_2^r$ 编号使 $K(x, y) = w(x + y)$，并且 $\hat{w}(\xi) = \alpha + \beta n_\xi$，其中 $\alpha$ 是实数，$\beta > 0$，$N$ 个整数 $n_\xi$ 除以 $N$ 的余数恰好取遍 $0, 1, \dots, N - 1$。这时 $\tau = \frac{2\pi}{N\beta}$ 就是这样的一个。对每个这样的 $\tau$，第 $1$ 到第 $N - 1$ 拍必定答“否”，第 $N$ 拍必定答“是”，$N$ 个态 $U^k\delta_x$（$0 \le k < N$）两两正交。
+3. 若 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，第 2 款对 $\hat{w}$ 的条件成立，当且仅当这 $r$ 个权重按某个次序为 $\gamma m_1, 2\gamma m_2, 4\gamma m_3, \dots, 2^{r-1}\gamma m_r$，其中 $\gamma > 0$，各 $m_i$ 为奇数。
+
+单个信号何时有期限，见 F. A. Grünbaum、L. Velázquez、A. H. Werner 与 R. F. Werner（*Commun. Math. Phys.* **320**, 543–569, 2013, DOI [10.1007/s00220-012-1645-2](https://doi.org/10.1007/s00220-012-1645-2)，第 5 节）；在等距能级上依次走过 $N$ 个正交态的量子钟，见 A. Peres（*Am. J. Phys.* **48**, 552–557, 1980, DOI [10.1119/1.12061](https://doi.org/10.1119/1.12061)）。
+:::
+
+证明的转折在最大的本征值。由 [@thm-monitored-finite-deadline]，有期限就是 $\delta_x, U\delta_x, U^2\delta_x, \dots$ 两两正交直到闭合；换成谱的说法，$\delta_x$ 占据的 $d$ 个相位权重各为 $\frac{1}{d}$，并且恰是同一个数的全部 $d$ 次方根。各点等价时，一个本征值在 $\delta_x$ 上的权重是它的重数除以 $N$；网连通而权重不为负，最大的本征值便是单重的，权重只有 $\frac{1}{N}$。所以有期限而 $\tau$ 又分得清时，全部本征值都得是单重，节点只能排成 $\mathbb{F}_2^r$；圆周上等分的方根则要求本征值落在一架等距的阶梯上，模 $N$ 的每一级恰好占一次。
+
+回到四颗珠。键权重为 $1, 2$ 时本征值是 $3, 1, -1, -3$，取 $\tau = \frac{\pi}{4}$，四个相位恰是 $-1$ 的四个四次方根：信号前三拍必定不在，第四拍必定回来。权重换成 $1, 3$，本征值 $4, 2, -2, -4$ 仍两两不同，每颗珠照样见全 $4$ 维；但 $1$ 与 $3$ 都是奇数，不合第 3 款，任何分得清的 $\tau$ 都给不出期限。对这样的 $\tau$，看全是必要的，却不够。$\tau$ 分不清时，期限可以更短，也不必看全：取 $\tau = \frac{\pi}{2}$，权重 $1, 1$ 与 $1, 3$ 都让信号第 $1$ 拍跳到对角的那颗珠，第 $2$ 拍必定回来。六十四个节点配上 $1, 2, 4, 8, 16, 32$，取 $\tau = \frac{\pi}{64}$，见全的六十四维就成了一座六十四拍的钟。
+
+十三珠网当不成这样的钟。把 $K$ 取为上文按 $\sqrt{d_x d_y}$ 重新标度的游走矩阵，每步保留份额 $1 - \varepsilon$，则无论 $c > 0$、$0 < \varepsilon \le 1$ 与 $\tau > 0$ 怎样取，外层珠都没有期限，中心珠若有期限也只能是第 $1$ 拍。权重不落在一组基上时，第 2 款只给出谱上的判据，还没有第 3 款那样的权重清单。这里的探测与拍长都是理想的，这座钟也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/certain-return-deadlines-on-transitive-nets.md)
+
 3. **第三律：球面镜 $\cos^2\theta$ 往返投影畸变与“主伴互换而宝网不动”（`手工推导` + `LEAN ✓`）**。
    既然网上每颗摩尼宝珠在本体上 $100\%$ 全同，为什么从任何一颗珠子内部向外望去，映出的宇宙却呈现出“近处清晰稠密、远处稀疏红移、最终消隐于视界边缘”的强烈透视不均？答案就在每颗宝珠表面那弯**极小圆弧球面镜**的几何曲率里（`手工推导`）：选定宝珠 $x_0$ 为当前观察者焦点（自指实轴 $\mathbf{I}_{x_0}$），全网其余均匀场沿法向倾角 $\theta \in [0, \frac{\pi}{2}]$ 投射到珠面时，依吕德斯—玻恩往返双投影律 $P_{\mathbf{I}}P_{\mathbf{V}(\theta)}P_{\mathbf{I}} = (\cos^2\theta)P_{\mathbf{I}}$（[§29.4](ch34-s19-roundtrip-projection-and-imaginary-blindspot.md#sec-ch34-roundtrip-projection-and-imaginary-blindspot) [@thm-ch34-roundtrip-born-and-imaginary-blindspot]）：
 
@@ -276,7 +331,7 @@
 
 ---
 
-**迈向下一组双峰：唯一点场的自观测误差棱镜与“梵天实轴 `I` — 正交虚梦 `i`”合拢。** 至此，因陀罗网的跨尺度闭合已经将微观粒子 $\Delta\mathcal{T}_{\mathrm{micro}}$、自指观察者 $\Delta\mathcal{T}_{\mathrm{obs}}$ 与可观测视界 $\Delta\mathcal{T}_{\mathrm{cosmo}}$ 尽数收摄回同一片唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$。然而，在继续深入本章觉醒、神圣游戏与创世动机的后半卷长廊之前，还有两道直抵存在论核心的基础追问等待一锤定音：第一，既然全宇宙底层原本只有唯一一个零维点——同时也是唯一一片场（$\Lambda^0 \equiv \Lambda^3 \equiv \mathbf{\Omega}$）——它究竟是凭什么单一机制，在自身内部劈出了正交维度、虚数、面积、体积（静态投影结果概念）以及运动与时间（动态观测动作概念），又为何古往今来称万法“如幻（*Māyā*）”？第二，既然万象皆悬于相对本体实轴 $\mathbf{I}$ 转过 $90^\circ$ 的正交虚数梦境空间 $\hat{\mathbf{i}}$ 之中，为何身在梦中的众生触摸岩石依然感到坚硬无比，而《蛙氏奥义书》的四位意识相态与庄周梦蝶又如何在 $720^\circ$ 单侧旋量丝带上完成清明觉照？让我们紧接着步入 [§38.6](ch39-s14-self-observation-error-and-maya-projection.md#sec-ch39-self-observation-error-and-maya-projection) 与 [§38.7](ch39-s15-brahman-real-axis-and-orthogonal-dream.md#sec-ch39-brahman-real-axis-and-orthogonal-dream)，揭开这两重谜底。
+**迈向下一组双峰：唯一点场的自观测误差棱镜与“梵天实轴 `I` — 正交虚梦 `i`”合拢。** 至此，因陀罗网的跨尺度闭合已经将微观粒子 $\Delta\mathcal{T}_{\mathrm{micro}}$、自指观察者 $\Delta\mathcal{T}_{\mathrm{obs}}$ 与可观测视界 $\Delta\mathcal{T}_{\mathrm{cosmo}}$ 尽数收摄回同一片唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$。然而，在继续走向觉醒、神圣游戏与创世动机之前，还有两道直抵存在论核心的基础追问等待一锤定音：第一，既然全宇宙底层原本只有唯一一个零维点——同时也是唯一一片场（$\Lambda^0 \equiv \Lambda^3 \equiv \mathbf{\Omega}$）——它究竟是凭什么单一机制，在自身内部劈出了正交维度、虚数、面积、体积（静态投影结果概念）以及运动与时间（动态观测动作概念），又为何古往今来称万法“如幻（*Māyā*）”？第二，既然万象皆悬于相对本体实轴 $\mathbf{I}$ 转过 $90^\circ$ 的正交虚数梦境空间 $\hat{\mathbf{i}}$ 之中，为何身在梦中的众生触摸岩石依然感到坚硬无比，而《蛙氏奥义书》的四位意识相态与庄周梦蝶又如何在 $720^\circ$ 单侧旋量丝带上完成清明觉照？让我们紧接着步入 [§38.6](ch39-s14-self-observation-error-and-maya-projection.md#sec-ch39-self-observation-error-and-maya-projection) 与 [§38.7](ch39-s15-brahman-real-axis-and-orthogonal-dream.md#sec-ch39-brahman-real-axis-and-orthogonal-dream)，揭开这两重谜底。
 
 ::: {.viz src="indra-net-single-particle-sandbox" height="620"}
 完整交互实验室（`INDRA//NET`）：在“因陀罗网一珠映万珠视图”与“惠勒单粒子折叠丝带视图”双透镜之间自由切换，点选或拖动琥珀色主珠手柄 $x_0$ 并联动镜面曲率 $\varepsilon$、反射次数 $m$ 与宇宙缩放 $\zeta$，同台贯通十三珠同构互换与读字正交残差、闭合惠勒丝带 $\sum q = 0$ 与二十面体十面边界、球镜 $\cos^2\theta$ 边缘压扁、道蒂不动点 $\theta^* = 0.739085$ 阻尼收敛以及可观测宇宙 $R_{\mathrm{obs}} / \ell_P \approx 2.72 \times 10^{61}$ 单珠收拢，对照绿色 `LEAN ✓` 七条冻结声明、`ARGUED`、`NUM`、`MODEL` 与红色 `OPEN` 前沿界碑。
