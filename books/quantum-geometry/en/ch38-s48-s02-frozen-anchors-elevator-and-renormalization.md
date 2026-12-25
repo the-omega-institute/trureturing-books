@@ -769,7 +769,27 @@ On a finite box with integer endpoints, take at most five affine rows whose coef
 Fix the endpoint coordinates and subtract a tight reference row. This eliminates the score and gives an injective zero-one system on the strictly interior coordinates. The offset parity makes the divided right-hand side integral. Pad a nonsingular row minor by an identity to get a zero-one matrix $A$ of order four. Add a first row and column of ones to $J-2A$, where $J$ is the all-ones matrix. The resulting sign matrix $B$ has determinant $16\det A$. Its Gram determinant satisfies $\det(B)^2\le 5^5<64^2$, so $|\det A|\le3$. The adjugate identity clears the interior coordinates by the magnitude of the minor determinant. Substitution in the reference equation clears the score by the same factor. The full proof is checked by the Lean kernel.
 :::
 
-Take left margins all one, right margins $(4,2,2,2,2)$ and distance nine. The positive sets have demand four on weights $(3,1,1,1,1)$. The inclusion-minimal sets are the four center–leaf pairs and the set of all four leaves. At radius two each mixed group consists of one axis. Add the four center–leaf inequalities and twice the leaf inequality. With score $s$ and center coordinate $x_0$, this gives $6s\le2x_0\le4$. At center two with all leaves $2/3$, every row equals $2/3$, and the equality equations uniquely determine this point. The denominator-three case therefore occurs at an extreme optimum of an actual rectangle. The original grid permits the all-zero vector, which scores zero. Every grid score at this radius is even and bounded above by $2/3$, so zero is the grid optimum. For a general cover, finding the exact grid loss also requires a rounding point that works for every row simultaneously.
+Take left margins all one, right margins $(4,2,2,2,2)$ and distance nine. The positive sets have demand four on weights $(3,1,1,1,1)$. The inclusion-minimal sets are the four center–leaf pairs and the set of all four leaves. At radius two each mixed group consists of one axis. Add the four center–leaf inequalities and twice the leaf inequality. With score $s$ and center coordinate $x_0$, this gives $6s\le2x_0\le4$. At center two with all leaves $2/3$, every row equals $2/3$, and the equality equations uniquely determine this point. The denominator-three case therefore occurs at an extreme optimum of an actual rectangle. The original grid permits the all-zero vector, which scores zero. Every grid score at this radius is even and bounded above by $2/3$, so zero is the grid optimum.
+
+At even radius a single choice of mixed coordinates reaches the greatest even score below or equal to the real optimum.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-even-radius lean="D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius.rectangle_even_floor" title="The exact grid score for five rows at even radius"}
+Let the radius $r$ be an even natural number. Suppose a nonempty family of at most five feasible positive sets covers every feasible positive set by inclusion. The original sign family is nonempty. Over the real mixed-group box, maximize the minimum row score, including the common offset from unanimous groups. This value $U(r)$ is attained at a vertex of the polyhedron with a score variable bounded above by every row. Let $P(r)$ be the original-grid optimum against all feasible signs. Then
+
+$$
+P(r)=2\left\lfloor\frac{U(r)}2\right\rfloor,
+\qquad
+U(r)-P(r)\in\{0,2/3,1,4/3\}.
+$$
+:::
+
+::: {.proof}
+The common contribution from unanimous groups is even. Subtract it from the score and halve both the score and the mixed coordinates. The new box has integer endpoints. At an optimal vertex its common denominator is at most three. The tight row differences restrict the signs on fractional coordinates. A choice among the neighboring integer corners gives every row at least the floor of the halved optimum. Doubling the coordinates restores their grid parity, and exact membership compression lifts the corner to an original-grid probe. Every original-grid score is even, which gives the formula.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The five-axis example has losses $2/3$ at radius two and $4/3$ at radius four. At radius four the same weighted sum gives real score at most $4/3$, attained by setting the center to four and each leaf to $4/3$. The zero probe attains the largest even score below this optimum. The four-row star above realizes loss one, and radius zero gives loss zero.
 
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
