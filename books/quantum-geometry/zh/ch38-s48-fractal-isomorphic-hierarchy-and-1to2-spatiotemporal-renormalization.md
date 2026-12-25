@@ -766,6 +766,26 @@ $p$ 的每个正倍数 $r$ 都有整数增量 $cr/q$。这些步长的最早起�
 
 若只将右余量改为 $(3,2,2,2)$，奇偶参数族定理给出 $F_b=5b+2+\lfloor(b-1)/4\rfloor$。最小步长为 $4$，增量为 $21$，递推从宽度 $1$ 起成立。
 
+::: {.theorem #thm-ch38-cooperative-fill-five-row-common-shift lean="D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_step_twelve" title="五行包含覆盖的共同十二步平移"}
+在无墙的整块源模型中，设最近粗粒曼哈顿距离至少为双侧轴数 $k$。设存在一个由至多五个可行正集组成的非空族，使每个可行正集都包含这个族的一个成员。记 $F_b$ 为最早可达的满铺时刻，置 $M=\operatorname{lcm}(1,\ldots,(k+1)!)$。则存在取决于实例的整数 $a$，使
+$$
+F_{b+12}=F_b+a
+$$
+对每个正奇数边长以及每个 $b\ge3kM+1$ 成立。
+:::
+
+::: {.proof}
+记半径二的分组实数最优值为 $U_2$。半径 $2j$ 的实数最优值为 $jU_2$，原格点得分为 $P(2j)=2\lfloor jU_2/2\rfloor$。在半径二，$U_2$ 与整数格点得分之差为 $0$、$2/3$、$1$ 或 $4/3$，所以 $3U_2$ 为整数。从而 $P(2j+12)-P(2j)=6U_2$。半径是边长减一，最早满铺时刻恒等式在每个正奇数边长上都给出同一精确时间增量。
+
+对其余边长，拼接半径十二的最优探针，得到同一增量的下界。越过只依赖维数的阈值后，在同一个宽度区间里比较若干次十二步平移与一般仿射递推。正奇数边长上的精确递推固定了速率，因此剩余边长上的下界也必须取等号。
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-least-common-shift lean="D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_width_shift_iff" title="十二是最小的正共同最终步长"}
+正步长 $q$ 对这一类中的每个矩形都给出最终恒定的时间增量，当且仅当 $12\mid q$。增量和阈值可以随矩形而变。四行星形的左边距全为一、右边距为 $(3,2,2,2)$、距离为七，其边长 $1+4m$ 的最早满铺时刻是 $7+21m$。锐界五行矩形在边长 $1+6m$ 的最早满铺时刻是 $10+47m$。分别在相同的边长区间内与一个最终步长 $q$ 比较，便得到 $4\mid q$ 和 $6\mid q$。迭代十二步递推即可得到十二的每个倍数。
+:::
+
+较早的偶数边长可以给出不同的增量。左边距全一、右边距 $(4,2,2,2)$ 且 $D=7$ 时，已冻结的互补边距族公式给出 $F_2=11$、$F_{14}=72$。十二步递推从边长三起稳定，每次增加 $60$ 拍。这是 [@thm-ch38-cooperative-fill-complementary-family] 中 $m=3$ 的情形。
+
 当某个方向与其反向都可行时，奇偶格点给出了最小步长和最早宽度的几何判据。仍固定无墙矩形中的整块源模型和可达距离 $D\ge k$。记 $A$ 为 $k$ 条双侧轴上的可行符号族，沿用 $y_i=r-2t_i$。Lean 证明同时反转符号和探点坐标，保持内积不变。令 $P(r)$ 为 $\min_{\sigma\in A}\sigma\cdot y$ 在箱 $[-r,r]^k$ 中、每个坐标与 $r$ 同奇偶的整数向量 $y$ 上的最大值。
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="奇探点决定最小步长与最早宽度"}

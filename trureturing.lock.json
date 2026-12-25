@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f9fdd56753aa3bcfb019f7481f072a389bcda15d",
-  "pinned_at": "2026-12-25T13:25:56Z",
+  "commit": "970621ec50712cfdad2c6cf343815352d9e0c7ad",
+  "pinned_at": "2026-12-25T14:20:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12554,7 +12554,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
       "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.effective_optimal_fill_period",
       "kind": "theorem",
-      "statement_id": "sha256:54b1c87e16ad65809f4ef49fd97d4e3e8420a9c31d5c2a5d7c90e74d8c1fe361",
+      "statement_id": "sha256:d33ad35316b131c3191169947d905a18513127984c01e7081090a244786d0eac",
       "line": 661,
       "signature": "theorem effective_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : let k",
       "axioms": [
@@ -12567,7 +12567,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/EffectiveFillPeriod",
       "name": "D5.S3.Combinatorics.Polycubes.EffectiveFillPeriod.optimal_fill_period_of_even_optimal_probe",
       "kind": "theorem",
-      "statement_id": "sha256:54b1c87e16ad65809f4ef49fd97d4e3e8420a9c31d5c2a5d7c90e74d8c1fe361",
+      "statement_id": "sha256:d33ad35316b131c3191169947d905a18513127984c01e7081090a244786d0eac",
       "line": 699,
       "signature": "theorem optimal_fill_period_of_even_optimal_probe (left right : Fin d → ℕ) (D p : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) (hp : 0 < p) (hpe : Even p) (x : Option (Axis left right) → ℝ) (hx : x ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card)) (hxmax : ∀ y ∈ halfspaces (scoreMatrix (signFamily left right D)) (scoreRhs (signFamily left right D) (bilateralAxes left right).card), y none ≤ x none) (hcert : ∀ i : Axis left right, ∃ z : ℤ, (p : ℝ)*x (some i) = 2*(z : ℝ)) : le",
       "axioms": [
@@ -12609,6 +12609,32 @@
       "statement_id": "sha256:a34be83a95bc7299165e07de799b1e4a6bd26d7a15ba1532b146510b7ea9c3fd",
       "line": 761,
       "signature": "theorem eventual_optimal_fill_period (left right : Fin d → ℕ) (D : ℕ) (hk : (bilateralAxes left right).card ≤ D) (hne : (feasibleVectors left right D).Nonempty) : ∃ v ∈ convexHull ℝ (feasibleVectors left right D), (∀ u ∈ convexHull ℝ (feasibleVectors left right D), l1Norm v ≤ l1Norm u) ∧ ∃ N : ℕ → ℕ, (∀ w, 0 < w → AttainableBy left right w D (N w) ∧ ∀ n, AttainableBy left right w D n → N w ≤ n) ∧ ∃ q : ℕ, 0 < q ∧ Even q ∧ (∀ w, 0 < w → (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(bilateralAxes left right).card/2+l1Norm v/2) ≤ (N (w+q) : ℝ)) ∧ ∃ K : ℕ, ∀ w ≥ K, (N (w+q) : ℝ) = (N w : ℝ) + (q : ℝ)* ((D : ℝ)-(",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_step_twelve": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowCommonWidthShift.common_step_twelve",
+      "kind": "theorem",
+      "statement_id": "sha256:c85ff138f200411247df877ff554ff91798d0bdc1cf9b0ef49798093a9aa606e",
+      "line": 205,
+      "signature": "theorem common_step_twelve {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (hM : M.Nonempty) (hm : M.card ≤ 5) (hsub : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) : ∃ N : ℕ → ℕ, (∀ w > 0, AttainableBy L R w D (N w) ∧ ∀ n, AttainableBy L R w D n → N w ≤ n) ∧ ∃ a : ℤ, (∀ m : ℕ, (N (2 * m + 1 + 12) : ℤ) = N (2 * m + 1) + a) ∧ ∀ w ≥ 3 * (bilateralAxes L R).card * d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift.common_width_shift_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/FiveRowCommonWidthShift",
+      "name": "D5.S3.Combinatorics.Polycubes.FiveRowCommonWidthShift.common_width_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:c85ff138f200411247df877ff554ff91798d0bdc1cf9b0ef49798093a9aa606e",
+      "line": 417,
+      "signature": "theorem common_width_shift_iff (q : ℕ) : IsCommonWidthShift q ↔ 12 ∣ q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
