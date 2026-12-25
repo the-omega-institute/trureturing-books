@@ -521,3 +521,4 @@
   - [S.13 宽度 4 至 6 的窗口传播的完备性](appendix-s-s13-width-four-five-propagation.md)
   - [S.14 规则 94 单键区段的暂态与最长暂态的下界](appendix-s-s14-rule-94-single-bond-segments.md)
   - [S.15 规则 62 族的滑子、墙与前驱判据](appendix-s-s15-rule-62-gliders-and-walls.md)
+  - [S.16 规则 6 族的任意步数前驱判据](appendix-s-s16-rule-6-demand-scan.md)

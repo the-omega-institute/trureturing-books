@@ -521,3 +521,4 @@
   - [S.13 Completeness of Window Propagation of Widths 4 to 6](appendix-s-s13-width-four-five-propagation.md)
   - [S.14 Transients of Single-Bond Segments under Rule 94 and Lower Bounds for the Longest Transient](appendix-s-s14-rule-94-single-bond-segments.md)
   - [S.15 Gliders, Walls and Predecessor Criteria for the Rule 62 Family](appendix-s-s15-rule-62-gliders-and-walls.md)
+  - [S.16 A Predecessor Criterion for Every Number of Steps: the Rule 6 Family](appendix-s-s16-rule-6-demand-scan.md)
