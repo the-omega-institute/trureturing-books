@@ -223,7 +223,7 @@ Wolfram 提出的**计算不可约性（Computational Irreducibility）**论题�
 
 把每格的字按同一位序排开，同一列就组成一个环上的布尔状态。逐字更新时，每个输出位只读取三个相邻字的同一列。
 
-[§38.59.2](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#sec-ch38-59-2) 将有限字表与另行规定的邻接、端点增长区分开，说明有限相空间与可增长计算模型各需什么证据。
+[§38.59.2.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-word-network-boundary) 给出另一个带模型，其中邻接和端点增长有明确规则。该节给出源系统停机、装载后的参照机持续运行的例子，说明建立停机对应需要输入编码及其证明。
 
 ::: {.theorem #thm-ch38-rule110-periodic-columns title="周期环上的 Rule 110 位列演化" lean="D5/S3/StatisticalMechanics/CellularAutomata/Rule110/PeriodicColumns.read_evolve"}
 取任意正长度的周期环和任意位宽的初始字行。任选一个合法位列。字行按 Rule 110 的布尔式 $(C \lor R) \land \neg(L \land C \land R)$ 逐位同步更新，其中 $L$ 与 $R$ 分别取循环左邻和右邻。对任意步数和任意格，更新后读取该位列得到的值，等于从初始字行的同一位列出发执行相同步数的标量 Rule 110 更新所得的值。
