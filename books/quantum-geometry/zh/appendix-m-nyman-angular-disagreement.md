@@ -735,8 +735,14 @@ $$
 
 公式给出固定高于接触曲线的射线上的截断系数，也适用于一次项抵消的射线。
 
-::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="抵消射线上的二次系数界"}
-对 [@thm-app-m-nyman-cutoff-coefficient-series] 给出的有限和作认证求值，判定 $95<B_0(\lambda_*)<96$ 是否成立。这里 $\lambda_*$ 是一次项抵消的斜率。
+::: {.remark #prob-app-m-nyman-cancelling-cutoff-bound title="抵消射线上的二次系数界"}
+**区间算术求值（`NUM`）。** 对 [@thm-app-m-nyman-cutoff-coefficient-series] 给出的有限和在 $\lambda=\lambda_*$ 处求值，这里 $\lambda_*$ 是一次项抵消的斜率。区间算术（每次运算向外舍入；径向根的包含区间由径向分子在区间两端变号给出）得到
+
+$$
+3.668826<\lambda_*<3.668827,\qquad 95.60426<B_0(\lambda_*)<95.60428,
+$$
+
+所以 $95<B_0(\lambda_*)<96$ 成立。求值按冻结声明的定义逐项重建各泰勒系数，在仓库外执行；另一份独立编写的程序不经这些系数的公式，直接对原积分求值并拟合二次系数，结果在七位有效数字内相符。这一判定未形式化，不计入 Lean 验证。
 :::
 
 ## 饱和前的加权缺口
