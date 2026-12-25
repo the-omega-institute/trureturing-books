@@ -85,10 +85,30 @@ $$
 沿用[附录 E.8.1.9](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md#sec-appe-hilbert-reversal-circle-su2) 的统一系数定义，$C_{\mathrm{Hilb}}^*$ 是对所有有限简单弦图和所有实内积空间都成立的单位预算系数的下确界。由 [@thm-appe-hilbert-global-sub-jung] 得 $C_{\mathrm{Hilb}}^*\le241361/100000<2.414<1+\sqrt2$。受限系数 $C_{\mathrm{Hilb}}^{(m)}$ 只考虑每个团至多有 $m$ 个顶点的图。
 
 ::: {.problem #prob-appe-hilbert-global-optimal title="确定全局最优 Hilbert 系数"}
-求 $C_{\mathrm{Hilb}}^*$ 的精确值。
+求 $C_{\mathrm{Hilb}}^*$ 的精确值，并判定是否有某个 $m$ 使 $C_{\mathrm{Hilb}}^{(m)}=C_{\mathrm{Hilb}}^*$。
 :::
 
-词核越界见证给出全局下界 $C_{\mathrm{Hilb}}^*>1.53225$，见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。全局上界 $2.413469$ 与有限团数下的 $C_{\mathrm{Hilb}}^{(6)}<3/2$、$C_{\mathrm{Hilb}}^{(22)}<2$ 仍需各自的证据。
+词核越界见证给出全局下界 $C_{\mathrm{Hilb}}^*>1.53225$。让新顶点提前断开后，计算机辅助的证明把它提高到 $C_{\mathrm{Hilb}}^*>1.5507$。两者都见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。全局上界 $2.413469$ 与有限团数下的 $C_{\mathrm{Hilb}}^{(6)}<3/2$、$C_{\mathrm{Hilb}}^{(22)}<2$ 仍需各自的证据。
+
+## E.8.1.10.6 有限团数的极限与逐点插入
+
+受限系数怎样趋近全局系数？下面的系数都取非负实数。
+
+**命题（手工推导）。** $C_{\mathrm{Hilb}}^{(m)}$ 随 $m$ 不减，$C_{\mathrm{Hilb}}^*=\sup_mC_{\mathrm{Hilb}}^{(m)}$。$C_{\mathrm{Hilb}}^*$ 与每个 $C_{\mathrm{Hilb}}^{(m)}$ 本身都可行。此外 $C_{\mathrm{Hilb}}^{(1)}=C_{\mathrm{Hilb}}^{(2)}=0$，$C_{\mathrm{Hilb}}^{(3)}=1$。
+
+证明。每个有限图的团数有限，所以一个系数全局可行，当且仅当它对每个 $m$ 都可行。这给出单调性与上确界等式。固定一张图与一个增益，把势投影到增益张成的有限维空间不增大残差。每个连通分支固定一点的势值后，残差有界的势组成紧集，故最小的最大残差可以取到。它不超过每个可行系数，也就不超过它们的下确界。团至多有 $2$ 个顶点的弦图是森林，增益可以精确积分。团至多有 $3$ 个顶点时，沿完全消去序逆向插入顶点，保持残差至多为 $1$。新顶点至多有两个旧邻点，两个候选值相距至多为 $2$，取中点即可。下界来自 [@thm-appe-chordal-exact-hilbert-simplex] 的 $k=2$ 情形。
+
+重建者若事先看到整张图，能否胜过逐点插入、只看当前团的规则？在固定的有限维目标中不能，而且系数不必放宽。
+
+取 $H=\mathbb R^d$、$m\ge1$ 与 $R\ge0$。一个状态是至多 $m$ 个顶点的非空集合 $K$，带斜对称的残差 $x_{ij}\in H$，满足 $\|x_{ij}\|\le R$，每个三角形的环量范数至多为 $1$。一次出题给出非空的 $K'\subseteq K$，$\lvert K'\rvert\le m-1$，一个新顶点 $a$，以及候选值 $c_i\in H$（$i\in K'$），满足 $\|x_{ij}+c_j-c_i\|\le1$。一次应答取 $p\in H$，使每个 $\|c_i-p\|\le R$。新状态是 $K'\cup\{a\}$，$x_{ia}=c_i-p$。令 $S_0$ 为全部状态。若对状态的每次出题都有应答把新状态留在 $S_n$ 中，就把该状态归入 $S_{n+1}$。记 $S_\infty=\bigcap_nS_n$。
+
+**命题（手工推导）。** 单点状态属于 $S_\infty$，当且仅当每个团至多有 $m$ 个顶点的有限弦图上，每个取值于 $H$、环量范数至多为 $1$ 的增益都有残差至多为 $R$ 的势。此时存在一条只依赖当前团的状态与候选值的应答规则，对所有这样的图都成立。
+
+证明。$S_n$ 对取非空子集封闭，且随 $n$ 递减。先证它们是闭集。$S_0$ 显然闭。设 $S_n$ 闭，$S_{n+1}$ 中的状态 $x^k$ 趋于 $x$，$(K',c)$ 是对 $x$ 的出题。令 $c^0_i$ 为 $x_{il}$ 对 $l\in K'$ 的平均，则 $x_{ij}+c^0_j-c^0_i$ 是环量的平均，其中 $l=i,j$ 两项为零，故范数严格小于 $1$。于是 $(1-\varepsilon)c+\varepsilon c^0$ 对充分大的 $k$ 也是对 $x^k$ 的合法出题。应答有界，先令 $k\to\infty$，再令 $\varepsilon\to0$，就得到对 $(K',c)$ 的合格应答。因此对 $S_\infty$ 中的状态，把新状态留在 $S_n$ 的应答组成一列递减的非空紧集，它们有公共点。这个公共点把新状态留在 $S_\infty$。
+
+设单点状态属于 $S_\infty$。沿完全消去序逆向插入顶点 $a$，它的旧邻域是团 $K'$。令 $c_i=g_{ia}+u(i)$，用刚才的规则取 $p$ 并置 $u(a)=p$。新团都含于 $K'\cup\{a\}$，所以每个团的状态始终在 $S_\infty$ 中。旧邻域为空时置 $u(a)=0$。
+
+反过来，对 $n$ 归纳证明：若 $(K,x)\notin S_n$，则有一张含团 $K$ 的有限弦图，每个团至多有 $m$ 个顶点，其增益在 $K$ 上等于 $x$，环量范数至多为 $1$，且没有在 $K$ 上为零的势使残差都至多为 $R$。$n=0$ 时无需证明。设 $(K,x)\notin S_{n+1}$，取一次出题 $(K',c)$，使每个应答 $p$ 的新状态都不在 $S_n$ 中，并由归纳假设取相应的图 $G_p$。把指向 $a$ 的增益都加上 $p$，反向的都减去 $p$，环量不变，$G_p$ 在 $K'\cup\{a\}$ 上的增益成为 $(x,c)$，而满足 $u|_{K'}=0$、$u(a)=p$ 的势都不合格。使合格势存在的 $u(a)$ 组成闭集，因为 $u(a)$ 有界时，含 $a$ 的分支上的合格势也有界，其余分支与 $u(a)$ 无关。所以这种失败在 $p$ 的一个邻域内保持。应答集紧，有限个 $G_{p_1},\dots,G_{p_k}$ 的邻域就能盖住它。把 $K\cup\{a\}$ 与这些图沿团 $K'\cup\{a\}$ 粘合，弦性保持，团仍至多有 $m$ 个顶点，任何 $u(a)$ 都失败。对单点状态用这一结论，并把势平移到在该点为零，便得到反例。
 
 [global-certificate]: https://github.com/the-omega-institute/trureturing/blob/8cb826a0a80a9e3bff77cd9126e1c3314d23e974/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertGlobalSubJungCertificate.lean#L72
 [unit-budget]: https://github.com/the-omega-institute/trureturing/blob/8cb826a0a80a9e3bff77cd9126e1c3314d23e974/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertGlobalSubJungFinite.lean#L701
