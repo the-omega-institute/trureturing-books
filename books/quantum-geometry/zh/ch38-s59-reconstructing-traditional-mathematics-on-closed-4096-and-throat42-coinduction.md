@@ -71,11 +71,11 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 **类型检查使用额外的规则。** 在只含命题原子和蕴含的简单类型中，取上下文为变量类型表。给 $K$ 标注类型 $A\to B\to A$，给 $S$ 标注类型 $(A\to B\to C)\to(A\to B)\to A\to C$，并规定应用 $f\,x$ 只有在 $f$ 的定义域与 $x$ 的类型一致时才通过。以 $B=A\to A$、$C=A$ 实例化 $S$，再给它两个不同实例的 $K$，得到恒等项 $I=S\,K\,K$，其类型为 $A\to A$。将类型为 $B$ 的变量交给定义域为不同原子 $A$ 的函数会被拒绝；$x\,x$ 要求一个有限类型等于以自身为定义域的箭头类型，也会被拒绝。[组合逻辑的简单类型](https://plato.stanford.edu/entries/logic-combinatory/#SimpType) · [Howard（1980），第 I 部](https://www.cs.cmu.edu/~crary/819-f09/Howard80.pdf#page=1)
 
-对任意列表上下文 $\Gamma$，检查器返回 $A$，当且仅当标注项在 $\Gamma$ 下有类型为 $A$ 的[推导](lean:D5/S0/Rewriting/TypedSK.infer_iff)。[希尔伯特演算](lean:D5/S0/Rewriting/TypedSK.derives_iff)能从 $\Gamma$ 推出 $A$，当且仅当存在通过这项检查的标注项。它的规则是假设、$K$ 与 $S$ 两种公理模式和肯定前件式，分别对应变量、两种标注组合子和应用。当函数项和实参项的推断结果相同时，[该应用被拒绝](lean:D5/S0/Rewriting/TypedSK.same_type_application)，自应用就是一例。
+对任意列表上下文 $\Gamma$，检查器返回 $A$，当且仅当标注项在 $\Gamma$ 下有类型为 $A$ 的[推导](lean:D5/S0/Rewriting/TypedSK.infer_iff)。[希尔伯特演算](lean:D5/S0/Rewriting/TypedSK.derives_iff)能从 $\Gamma$ 推出 $A$，当且仅当存在一个标注项，使检查器在 $\Gamma$ 下返回 $A$。它的规则是假设、$K$ 与 $S$ 两种公理模式和假言推理，分别对应变量、两种标注组合子和应用。当函数项和实参项的推断结果相同时，[该应用被拒绝](lean:D5/S0/Rewriting/TypedSK.same_type_application)，自应用就是一例。
 
-在同一上下文中，[一步归约保持推断出的类型](lean:D5/S0/Rewriting/TypedSK.preservation)。归约 $K\,x\,y\to x$ 保留 $x$ 的类型。$S\,f\,g\,x\to(f\,x)(g\,x)$ 两侧同为 $C$，因为 $f\,x$ 的类型为 $B\to C$，而 $g\,x$ 的类型为 $B$。这两条规则也可在应用的任一侧使用。归约策略的终止性需要另证。
+若检查器在归约前于 $\Gamma$ 下返回 $A$，[任意一步 $K$ 或 $S$ 归约后仍在 $\Gamma$ 下返回 $A$](lean:D5/S0/Rewriting/TypedSK.preservation)，包括在应用任一侧发生的归约。归约 $K\,x\,y\to x$ 保留 $x$ 的类型。$S\,f\,g\,x\to(f\,x)(g\,x)$ 两侧同为 $C$，因为 $f\,x$ 的类型为 $B\to C$，而 $g\,x$ 的类型为 $B$。归约策略的终止性需要另证。
 
-**只读擦除后的项会丢失类型信息。** [擦除定理](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)给出同一棵 $S\,K\,K$ 语法树的三种标注。对任意 $A$ 和 $\Gamma$，一种通过类型 $A\to A$ 的检查，另一种把恒等项的参数改成 $A\to A$，通过类型 $(A\to A)\to(A\to A)$ 的检查。第一种的末尾 $K$ 是 $K[A,A]$。只把它改成 $K[A,A\to A]$，检查器便拒绝该项。只读擦除后的语法树，这三种标注得到相同观察。字网络若要保留类型或推导证据，仍需证明编码、模拟和读出（`OPEN`）。
+**只读擦除后的项会丢失类型信息。** [擦除定理](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)给出同一棵 $S\,K\,K$ 语法树的三种标注。对任意 $A$ 和 $\Gamma$，项 $I(A)=S[A,A\to A,A]\,K[A,A\to A]\,K[A,A]$ 通过类型 $A\to A$ 的检查。项 $I(A\to A)$ 通过类型 $(A\to A)\to(A\to A)$ 的检查。只把 $I(A)$ 末尾的 $K$ 改成 $K[A,A\to A]$，检查器便拒绝该项。对任何只接收擦除语法树的观察函数，这三种标注都给出相同结果。字网络若要保留类型或推导证据，仍需证明编码、模拟和读出（`OPEN`）。
 
 ### 38.59.1.2 支柱二（算术与数论）：`0xAAA = 2730 = 2·3·5·7·13` 五素数零跨道进位中国剩余环与带载荷肢节余代数 {#sec-ch38-59-1-2}
 
