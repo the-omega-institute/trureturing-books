@@ -392,6 +392,21 @@ $$
    - 跨喉道辐射反作用下的动态视界幺正性（[@prob-appendix-d-time-horizon]）严格保持红色 **`OPEN`**。
 :::
 
+::: {.remark #rem-ch39-cell-deficit-triangle-and-exchange-beat title="三胞的逐胞亏损：三角律、交换一拍与实条件（手工推导 / 文献结果 / MODEL）"}
+上面第三层说，模型还缺选择规则。这里把三个二能级胞上能直接算出的部分写清，分开已定的与仍由外部给的。设三胞处在纯态上，第 $i$ 胞约化态的布洛赫半径为 $r_i$，记逐胞亏损 $\delta_i=1-r_i$。它衡量单看第 $i$ 胞时丢掉多少相干，在逐胞幺正门下不变；它不是[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)里作用于整个八维矩阵的捏合率 $\eta$。
+
+1. **三角律（`手工推导`；逆命题为 `文献结果`）**：$\delta_1\le\delta_2+\delta_3$，另两式轮换。证明只用两步。设 $\rho_i$ 的小本征值为 $\lambda_i=\delta_i/2$，$P_2,P_3$ 是第二、三胞约化态大本征值的投影。由 $(1-P_2)\otimes(1-P_3)\ge0$ 得 $\langle P_2\otimes P_3\rangle\ge1-\lambda_2-\lambda_3$。另一方面 $\rho_{23}$ 与 $\rho_1$ 同谱，秩一投影 $P_2\otimes P_3$ 的期望不超过 $1-\lambda_1$。两式相合即得。乘积态给 $(0,0,0)$，GHZ 态给 $(1,1,1)$，W 态给 $(\tfrac23,\tfrac23,\tfrac23)$，一对贝尔态加一个旁观胞给 $(1,1,0)$ 并取等号。满足这组不等式的三元组都能由某个纯态实现，见 A. Higuchi, A. Sudbery & J. Szulc（*Phys. Rev. Lett.* **90**, 107902, 2003，式 (2)），本书未形式化。
+2. **一拍的形式（`手工推导` + `MODEL`）**：若要求一拍是三胞上的幺正算子，与共同旋转 $g\otimes g\otimes g$（$g\in SU(2)$）可交换，并且对三胞的置换不变，它除整体相位外只能是
+   $$U_\varphi=P_{3/2}+e^{i\varphi}P_{1/2},\qquad P_{3/2}=\tfrac13(S_{12}+S_{23}+S_{13}),\quad P_{1/2}=1-P_{3/2},$$
+   其中 $S_{ab}$ 交换第 $a,b$ 胞。理由是共同旋转的对易子为 $\mathbb C\oplus M_2(\mathbb C)$，置换群生成其中全部元素，与置换也可交换的只剩中心。生成元是交换作用 $S_{12}+S_{23}+S_{13}$，只剩一个角 $\varphi$。从 $\lvert001\rangle$ 出发一拍后 $\delta_1=\delta_2=\tfrac49(1-\cos\varphi)$，$\delta_3=1-\lvert1-\tfrac89(1-\cos\varphi)\rvert$；$\cos\varphi\ge-\tfrac18$ 时三角律取等号。两条对称性要求是模型条件。若只要求与[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的 24 元赫维茨单位群可交换，中心是三维的，会多出一个参数。
+3. **实条件定出 $\varphi$（`手工推导` + `MODEL`）**：$P_{3/2}$ 与 $P_{1/2}$ 都是实矩阵，所以 $U_\varphi$ 在计算基下为实当且仅当 $e^{i\varphi}=\pm1$。非平凡的只有
+   $$U_\pi=2P_{3/2}-1=\tfrac13\bigl(2(S_{12}+S_{23}+S_{13})-3\bigr).$$
+   它是对合，$3U_\pi$ 是整数矩阵。$\lvert001\rangle$ 一拍后 $r^2=(\tfrac1{81},\tfrac1{81},\tfrac{49}{81})$，即 $\delta=(\tfrac89,\tfrac89,\tfrac29)$。前两胞同向、第三胞与之夹角 $\theta$ 时，令 $x=1-\cos\theta$，有 $r_1^2=r_2^2=1-\tfrac{20}{81}x^2$、$r_3^2=1-\tfrac8{81}x^2$：三胞同向时一拍不起作用，亏损在失配量的二阶才出现。两个胞上同样的条件只留下恒等与交换，不产生亏损，所以这样的一拍至少要三胞同时参与。
+4. **仍由外部给的**：实条件本身没有推出。$U_\pi$ 是幺正的，三胞整体保持纯态；§39.13 的捏合率 $\eta>0$ 作用在整个三胞上，仍需要三胞以外的自由度。初态的失配量 $x$ 也是输入。
+
+三条的精确有理复算见[推导与复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/edf56fdb9d1eb49616da1e29acc39196b6d49192/experiments/ch39-omega-research/replay/ch39-cell-dephasing/README.md)。
+:::
+
 ### 第 39 章的数值与观测对照 {#sec-ch39-numerical-comparisons}
 
 下表把每项计算所用的输入与读数放在一起。实测值旁的误差来自测量，精度门槛属于尚待实施的检验。
