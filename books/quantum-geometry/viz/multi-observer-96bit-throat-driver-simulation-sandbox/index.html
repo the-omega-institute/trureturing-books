@@ -5,87 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OMEGA//MULTI-OBSERVER-96 · 鲍勃何时看见爱丽丝？</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="multi-observer-96bit-throat-driver-simulation-sandbox">
-<div class="app lab observers">
+<div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1>OMEGA<span>//</span>MULTI-OBSERVER-96</h1>
-      <p class="tagline"><span class="zh">相隔三条棱，鲍勃在第五拍才看见爱丽丝的信号。</span><span class="en">Three edges away, Bob first sees Alice’s signal on tick five.</span></p>
+      <h1 class="logo" data-text="OMEGA//MULTI-OBSERVER-96">OMEGA<b>//</b>MULTI-OBSERVER-96</h1>
+      <div class="tagline">
+        <span class="zh">鲍勃何时看见爱丽丝？ · <em>相隔三条棱，鲍勃在第五拍才看见爱丽丝的信号。</em></span>
+        <span class="en">When does Bob see Alice? · <em>Three edges away, Bob first sees Alice’s signal on tick five.</em></span>
+      </div>
     </div>
     <div class="status">
-      <span>§38.54 / A212</span>
+      <span class="pill hot">§38.54</span><span class="pill">A212</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Simplified Chinese">ZH</button>
+        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Simplified Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
         <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
       </div>
     </div>
   </header>
-  <aside class="deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
-    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
-    <div id="presets" class="presets cards">
-      <button class="preset" type="button" data-preset="dual-observer-96bit-lightcone-and-rewind" aria-pressed="false">
-        <kbd>1</kbd><span class="code">Δ₀ = 22</span><span class="cn zh">沿光锥倒带</span><span class="cn en">Rewind the light cone</span>
-      </button>
-      <button class="preset" type="button" data-preset="four-kernel-firewalls-and-anti-teleport-guard" aria-pressed="false">
-        <kbd>2</kbd><span class="code">0 × 1</span><span class="cn zh">两束信号何时相遇</span><span class="cn en">When signals meet</span>
-      </button>
-      <button class="preset" type="button" data-preset="intent-compiler-kinematic-bandwidth-dilation" aria-pressed="false">
-        <kbd>3</kbd><span class="code">B = 12</span><span class="cn zh">方向与时钟</span><span class="cn en">Direction and clock rate</span>
-      </button>
-      <button class="preset" type="button" data-preset="pluggable-throat-driver-hotswap-24bit" aria-pressed="false">
-        <kbd>4</kbd><span class="code">12 + 12</span><span class="cn zh">热切换喉口驱动</span><span class="cn en">Switch throat drivers</span>
-      </button>
-      <button class="preset" type="button" data-preset="arbitrary-96bit-multi-agent-time-reversal-lab" aria-pressed="false">
-        <kbd>5</kbd><span class="code">8 × 12</span><span class="cn zh">八节点逆演</span><span class="cn en">Reverse all eight nodes</span>
-      </button>
-    </div>
-    <p class="note" id="presetNote"></p>
-  </aside>
-
-  <main class="center">
-    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="八节点可逆宇宙" data-aria-en="Eight-node reversible universe" aria-keyshortcuts="a d w s + - r" aria-describedby="stageResult">
-      <canvas class="fill" id="cv" role="img" aria-label="八节点光锥与喉口时钟" data-aria-en="Light cone and throat clock on eight nodes"></canvas>
-      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="caption"></span></div>
-      <button class="handle" type="button" id="stageHandle" aria-label="拖动或按方向键步进" data-aria-en="Drag or use arrow keys to step" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
-      <div class="hud-bl">
-        <output id="guardSummary" hidden></output>
-        <output id="stageResult"></output>
-        <div id="legend"></div>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="dual-observer-96bit-lightcone-and-rewind" aria-pressed="false">
+          <span class="code">1 / Δ₀ = 22</span><span class="cn zh">沿光锥倒带</span><span class="cn en">Rewind the light cone</span>
+        </button>
+        <button class="preset" type="button" data-preset="four-kernel-firewalls-and-anti-teleport-guard" aria-pressed="false">
+          <span class="code">2 / 0 × 1</span><span class="cn zh">两束信号何时相遇</span><span class="cn en">When signals meet</span>
+        </button>
+        <button class="preset" type="button" data-preset="intent-compiler-kinematic-bandwidth-dilation" aria-pressed="false">
+          <span class="code">3 / B = 12</span><span class="cn zh">方向与时钟</span><span class="cn en">Direction and clock rate</span>
+        </button>
+        <button class="preset" type="button" data-preset="pluggable-throat-driver-hotswap-24bit" aria-pressed="false">
+          <span class="code">4 / 12 + 12</span><span class="cn zh">热切换喉口驱动</span><span class="cn en">Switch throat drivers</span>
+        </button>
+        <button class="preset" type="button" data-preset="arbitrary-96bit-multi-agent-time-reversal-lab" aria-pressed="false">
+          <span class="code">5 / 8 × 12</span><span class="cn zh">八节点逆演</span><span class="cn en">Reverse all eight nodes</span>
+        </button>
       </div>
-    </div>
-    <div class="strip" id="stops" role="group" aria-label="对比实验" data-aria-en="Compare states">
-      <div id="ticks"></div>
-      <div id="drivers" hidden>
-        <button type="button" class="chip" data-mode="A"><span class="zh">A 玩家</span><span class="en">A Player</span></button>
-        <button type="button" class="chip" data-mode="B"><span class="zh">B 策略</span><span class="en">B Policy</span></button>
-        <button type="button" class="chip" data-mode="C"><span class="zh">C 24 位子壳</span><span class="en">C 24-bit sub-shell</span></button>
-      </div>
-      <button class="chip" id="sweep" type="button" hidden><span class="zh">正逆演</span><span class="en">Sweep</span> 0 → 16 → 0</button>
-    </div>
-    <div class="strip">
-      <section class="panel">
-        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
-        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
-      </section>
-    </div>
-    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiment tour">
-      <button class="tbtn" type="button" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
-      <div class="what"></div>
-      <button class="tbtn" type="button" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
-    </nav>
-  </main>
-
-  <aside class="side" id="evidence" aria-label="参数与依据" data-aria-en="Parameters and evidence">
-    <button class="chip" type="button" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="e"><span class="zh">原理与依据</span><span class="en">Model and evidence</span> <kbd>E</kbd></button>
+      <p class="note" id="presetNote"></p>
+    </section>
     <section class="panel sec" id="controls">
       <label for="dial"><span id="dialLabel"></span><output id="position" for="dial"></output></label>
       <input type="range" id="dial" min="0" step="1">
+      <div id="stops" role="group" aria-label="对比实验" data-aria-en="Compare states">
+        <div id="ticks"></div>
+        <div id="drivers" hidden>
+          <button type="button" class="chip" data-mode="A"><span class="zh">A 玩家</span><span class="en">A Player</span></button>
+          <button type="button" class="chip" data-mode="B"><span class="zh">B 策略</span><span class="en">B Policy</span></button>
+          <button type="button" class="chip" data-mode="C"><span class="zh">C 24 位子壳</span><span class="en">C 24-bit sub-shell</span></button>
+        </div>
+        <button class="chip" id="sweep" type="button" hidden><span class="zh">正逆演</span><span class="en">Sweep</span> 0 → 16 → 0</button>
+      </div>
       <div id="audit" hidden>
         <div class="choices" id="sources">
           <button class="chip" type="button" data-dual="0">Alice</button>
@@ -121,15 +101,99 @@
         <input type="range" id="ctrl" min="0" max="63" step="1">
       </div>
     </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="八节点可逆宇宙" data-aria-en="Eight-node reversible universe" aria-keyshortcuts="a d w s + - r" aria-describedby="stageResult">
+      <canvas class="fill" id="cv" role="img" aria-label="八节点光锥与喉口时钟" data-aria-en="Light cone and throat clock on eight nodes"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr"><button class="chip" type="button" id="resetView" aria-label="复位视角" data-aria-en="Reset camera" aria-keyshortcuts="r">⌖</button></div>
+      <button class="handle" type="button" id="stageHandle" aria-label="拖动或按方向键步进" data-aria-en="Drag or use arrow keys to step" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+      <div class="hud-bl">
+        <output id="guardSummary" hidden></output>
+        <output id="stageResult"></output>
+        <div id="legend"></div>
+      </div>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
-      <h2><span class="zh">现场读数</span><span class="en">Live readings</span></h2>
+      <h2><span class="zh">现场读数</span><span class="en">Live readings</span><span class="aside">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
-      <p id="detail"></p>
+      <p class="note" id="detail"></p>
     </section>
-    <div class="lean num"><span class="ok">NUM</span><span class="zh">逐位核对 96 位逆演与 24 位母子回路。</span><span class="en">Bitwise checks of the 96-bit rewind and 24-bit loop.</span></div>
-    <div class="lean argued"><span class="ok">ARGUED</span><span class="zh">可逆计算与传播上限的文献依据见抽屉。</span><span class="en">Published results on reversible computing and propagation bounds.</span></div>
-    <div class="lean model"><span class="ok">MODEL</span><span class="zh">四道防火墙与带宽时钟属于离散模型。</span><span class="en">The four guards and bandwidth clock belong to the discrete model.</span></div>
-    <div class="lean open"><span class="ok">OPEN</span><span class="zh">连续极限能否恢复洛伦兹各向同性？</span><span class="en">Does Lorentz isotropy emerge in the continuum limit?</span></div>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span></h2>
+      <button class="chip" type="button" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="e"><span class="zh">原理与依据</span><span class="en">Model and evidence</span> <kbd>E</kbd></button>
+      <div class="lean num"><span class="ok">NUM</span><details>
+        <summary><span class="zh">逐位核对 96 位逆演与 24 位母子回路。</span><span class="en">Bitwise checks of the 96-bit rewind and 24-bit loop.</span></summary>
+        <div>
+          <span class="zh">每个节点用 3、3、6 位保存过去 p、现在 n、喉口 u。邻域场 E 将三路输入分别经 σXY、σYZ、ρL 置换后异或。交换顺序会改变结果，σXY(σYZ(1)) = 2，σYZ(σXY(1)) = 4。三者都固定 7。输入 1 时，σXY(1) = ρL(1) = 2 只是输出重合。</span>
+          <span class="en">Each cell stores past p, present n and throat u in 3, 3 and 6 bits. The field E combines three permuted inputs by XOR. Order matters. σXY(σYZ(1)) = 2 while σYZ(σXY(1)) = 4. All three permutations fix 7. On input 1, σXY(1) = ρL(1) = 2 is an equal output only.</span>
+          <p>p′ = n<br>n′₃ = p₃ ⊕ F₃(n₃, u₆) ⊕ Eᵢ(W)<br>u′ = R₄₂(u ⊕ Δ)</p>
+          <p id="firstTick"><span class="zh">从真空出发，遍历 0 号节点的全部六位指令，其余节点输入 0。首拍的八个公开位置始终相同。</span>
+            <span class="en">From vacuum, try every six-bit command at node 0 and leave the other inputs at zero. All commands give the same eight public positions on tick 1.</span>
+            <br>∀ Δ ∈ {0..63} · <span class="zh">输入数 → 公开状态数</span><span class="en">Inputs → distinct public states</span>
+            <span id="firstTickCounts"></span> · n′₃(W) = <span id="firstTickVector"></span></p>
+          <span class="zh">F 的每轴由两位选择常数 0、常数 1、下一轴或另两轴的与非。R₄₂ 逐对执行 0 → 1 → 3 → 0，保持 2。</span>
+          <span class="en">Each pair selects 0, 1, the next axis or NAND of the other two axes for F. R₄₂ cycles each pair through 0 → 1 → 3 → 0 and fixes 2.</span>
+          <span class="zh">固定控制码，先用 p′ 恢复 n 和邻域通量，再还原 u 与 p。方向编译遍历 64 个码，比较第二拍的 n，按翻转数择优。</span>
+          <span class="en">With controls fixed, p′ recovers n and the incoming flux. Undo u before solving for p. The compiler checks n after two ticks for all 64 codes and minimizes the number of flips.</span>
+          <p><span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>
+            <span class="en">Every cell reads the same old snapshot. A signal first visible on tick two must still cross three edges to reach the opposite corner. Tick five is its earliest possible arrival.</span></p>
+        </div>
+      </details></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><details>
+        <summary><span class="zh">可逆计算与传播上限的文献依据见抽屉。</span><span class="en">Published results on reversible computing and propagation bounds.</span></summary>
+        <div>
+          <p><span class="zh">以下结果出自已发表的理论文献，本书未用 Lean 将其形式化。</span>
+            <span class="en">These results come from published theoretical literature. This book has not formalized them in Lean.</span></p>
+          Fredkin &amp; Toffoli (1982) · Margolus (1984) · Landauer (1961) · Bennett (1973) · Lieb &amp; Robinson (1972)
+        </div>
+      </details></div>
+      <div class="lean model"><span class="ok">MODEL</span><details>
+        <summary><span class="zh">四道防火墙与带宽时钟属于离散模型。</span><span class="en">The four guards and bandwidth clock belong to the discrete model.</span></summary>
+        <div>
+          <div id="firewalls" class="firewalls">
+            <p><span class="zh">I · 历史锁定。past′₃ = now₃，每拍可改写历史的自由度为 0 位。</span>
+              <span class="en">I · Historical lock. past′₃ = now₃ leaves 0 bits of freedom to rewrite history in a single tick.</span></p>
+            <p><span class="zh">II · 当拍零瞬移。指令写入喉口，最早到下一拍才能改变公开位置。</span>
+              <span class="en">II · No same-tick teleportation. A command writes to the throat and can affect public positions only from the next tick onward.</span></p>
+            <p><span class="zh">III · 亚视界隐私。近邻当拍只读取公开位置，读不到本地六位喉口；挡不住事后推断，公开运动会露出那套门在该位置的输出。光锥每拍最多沿立方体传播 1 条棱。</span>
+              <span class="en">III · Sub-horizon privacy. Within a tick, nearest neighbors read only public positions, not the local six-bit throat. Later inference is not blocked: public motion reveals the output of the gates at that position. The light cone advances at most 1 cube edge per tick.</span></p>
+            <p><span class="zh">IV · 方向编译与运动学钟慢。初态真空、两拍零场时，最小翻转税等于目标跨轴数。翻转带宽为 12 时，跨 0 至 3 轴的固有时滴答数依次为 [12, 6, 4, 3]。</span>
+              <span class="en">IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.</span></p>
+          </div>
+          <span class="zh">并发实验把鲍勃移到 1 号节点。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 u′ ⊕ 42 驱动外层。</span>
+          <span class="en">The concurrent run moves Bob to node 1. Mode C holds the outer n fixed through two substeps, then feeds the inner u′ ⊕ 42 back to the outer port.</span>
+        </div>
+      </details></div>
+      <div class="lean open"><span class="ok">OPEN</span><details>
+        <summary><span class="zh">连续极限能否恢复洛伦兹各向同性？</span><span class="en">Does Lorentz isotropy emerge in the continuum limit?</span></summary>
+        <div>
+          <p><span class="zh">在连续极限下，离散预算能否给出物理固有时，立方光锥能否恢复洛伦兹各向同性？</span>
+            <span class="en">In the continuum limit, can the discrete budget yield physical proper time and the cubic light cone recover Lorentz isotropy?</span></p>
+          <p><span class="zh">在大型 N³ 多喉晶格上，边界通量与内部状态之间的互信息是否服从面积律？热化时间和庞加莱回归时间如何随规模变化？</span>
+            <span class="en">On large N³ lattices with nested throats, does mutual information between boundary flux and interior states obey an area law? How do thermalization and Poincaré recurrence times scale?</span></p>
+          <p><span class="zh">没有全局同步节拍时，局域异步调度能否保持任意两个合法类空切片之间的严格双射？</span>
+            <span class="en">Can local asynchronous scheduling preserve a bijection between any two admissible spacelike slices without a global clock barrier?</span></p>
+        </div>
+      </details></div>
+    </section>
   </aside>
   <footer class="rail">
     <div class="transport">
@@ -139,63 +203,22 @@
       <button class="tbtn" id="step" type="button" aria-label="进一步" data-aria-en="Forward one step">+1</button>
     </div>
     <div class="clock"><span class="tau" id="tau"></span><input id="tick" type="range" aria-label="进度" data-aria-en="Progress"></div>
-    <button class="tbtn" type="button" id="resetView" aria-label="复位视角" data-aria-en="Reset camera" aria-keyshortcuts="r">⌖</button>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">play or pause</span> · <kbd>1–5</kbd> <span class="zh">选卡</span><span class="en">presets</span></div>
   </footer>
 </div>
 
-<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
-  <div class="sheet">
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row"><h2 id="drawerTitle"><span class="zh">§38.54 · 八节点可逆宇宙</span><span class="en">§38.54 · Eight reversible cells</span></h2>
       <button type="button" class="chip" id="closeInfo" aria-label="关闭" data-aria-en="Close">×</button></div>
-    <p><span class="zh">这是有限模型的演示，不是证明。</span><span class="en">This finite simulation is not a proof.</span></p>
-    <div class="lean num"><span class="ok">NUM</span><div>
-      <span class="zh">每个节点用 3、3、6 位保存过去 p、现在 n、喉口 u。邻域场 E 将三路输入分别经 σXY、σYZ、ρL 置换后异或。交换顺序会改变结果，σXY(σYZ(1)) = 2，σYZ(σXY(1)) = 4。三者都固定 7。输入 1 时，σXY(1) = ρL(1) = 2 只是输出重合。</span>
-      <span class="en">Each cell stores past p, present n and throat u in 3, 3 and 6 bits. The field E combines three permuted inputs by XOR. Order matters. σXY(σYZ(1)) = 2 while σYZ(σXY(1)) = 4. All three permutations fix 7. On input 1, σXY(1) = ρL(1) = 2 is an equal output only.</span>
-      <p>p′ = n<br>n′₃ = p₃ ⊕ F₃(n₃, u₆) ⊕ Eᵢ(W)<br>u′ = R₄₂(u ⊕ Δ)</p>
-      <p id="firstTick"><span class="zh">从真空出发，遍历 0 号节点的全部六位指令，其余节点输入 0。首拍的八个公开位置始终相同。</span>
-        <span class="en">From vacuum, try every six-bit command at node 0 and leave the other inputs at zero. All commands give the same eight public positions on tick 1.</span>
-        <br>∀ Δ ∈ {0..63} · <span class="zh">输入数 → 公开状态数</span><span class="en">Inputs → distinct public states</span>
-        <span id="firstTickCounts"></span> · n′₃(W) = <span id="firstTickVector"></span></p>
-      <span class="zh">F 的每轴由两位选择常数 0、常数 1、下一轴或另两轴的与非。R₄₂ 逐对执行 0 → 1 → 3 → 0，保持 2。</span>
-      <span class="en">Each pair selects 0, 1, the next axis or NAND of the other two axes for F. R₄₂ cycles each pair through 0 → 1 → 3 → 0 and fixes 2.</span>
-      <span class="zh">固定控制码，先用 p′ 恢复 n 和邻域通量，再还原 u 与 p。方向编译遍历 64 个码，比较第二拍的 n，按翻转数择优。</span>
-      <span class="en">With controls fixed, p′ recovers n and the incoming flux. Undo u before solving for p. The compiler checks n after two ticks for all 64 codes and minimizes the number of flips.</span>
-      <p><span class="zh">同一拍的所有节点只读取旧快照。到对角至少要跨三条棱，所以第二拍才显现的扰动最早在第五拍抵达。</span>
-        <span class="en">Every cell reads the same old snapshot. A signal first visible on tick two must still cross three edges to reach the opposite corner. Tick five is its earliest possible arrival.</span></p>
-    </div></div>
-    <div class="lean model"><span class="ok">MODEL</span><div>
-      <div id="firewalls">
-        <p><span class="zh">I · 历史锁定。past′₃ = now₃，每拍可改写历史的自由度为 0 位。</span>
-          <span class="en">I · Historical lock. past′₃ = now₃ leaves 0 bits of freedom to rewrite history in a single tick.</span></p>
-        <p><span class="zh">II · 当拍零瞬移。指令写入喉口，最早到下一拍才能改变公开位置。</span>
-          <span class="en">II · No same-tick teleportation. A command writes to the throat and can affect public positions only from the next tick onward.</span></p>
-        <p><span class="zh">III · 亚视界隐私。近邻当拍只读取公开位置，读不到本地六位喉口；挡不住事后推断，公开运动会露出那套门在该位置的输出。光锥每拍最多沿立方体传播 1 条棱。</span>
-          <span class="en">III · Sub-horizon privacy. Within a tick, nearest neighbors read only public positions, not the local six-bit throat. Later inference is not blocked: public motion reveals the output of the gates at that position. The light cone advances at most 1 cube edge per tick.</span></p>
-        <p><span class="zh">IV · 方向编译与运动学钟慢。初态真空、两拍零场时，最小翻转税等于目标跨轴数。翻转带宽为 12 时，跨 0 至 3 轴的固有时滴答数依次为 [12, 6, 4, 3]。</span>
-          <span class="en">IV · Directional compilation and kinematic time dilation. From vacuum with zero field for both ticks, the minimum flip tax equals the number of target axes. With a flip bandwidth of 12, crossing 0 to 3 axes gives [12, 6, 4, 3] proper-time beats.</span></p>
-      </div>
-      <span class="zh">并发实验把鲍勃移到 1 号节点。模式 C 固定外层的 n，让子胞先走两步，再用子胞的 u′ ⊕ 42 驱动外层。</span>
-      <span class="en">The concurrent run moves Bob to node 1. Mode C holds the outer n fixed through two substeps, then feeds the inner u′ ⊕ 42 back to the outer port.</span>
-    </div></div>
-    <div class="lean argued"><span class="ok">ARGUED</span><div>
-      <p><span class="zh">以下结果出自已发表的理论文献，本书未用 Lean 将其形式化。</span>
-        <span class="en">These results come from published theoretical literature. This book has not formalized them in Lean.</span></p>
-      Fredkin &amp; Toffoli (1982) · Margolus (1984) · Landauer (1961) · Bennett (1973) · Lieb &amp; Robinson (1972)
-    </div></div>
-    <div class="lean open"><span class="ok">OPEN</span><div>
-      <p><span class="zh">在连续极限下，离散预算能否给出物理固有时，立方光锥能否恢复洛伦兹各向同性？</span>
-        <span class="en">In the continuum limit, can the discrete budget yield physical proper time and the cubic light cone recover Lorentz isotropy?</span></p>
-      <p><span class="zh">在大型 N³ 多喉晶格上，边界通量与内部状态之间的互信息是否服从面积律？热化时间和庞加莱回归时间如何随规模变化？</span>
-        <span class="en">On large N³ lattices with nested throats, does mutual information between boundary flux and interior states obey an area law? How do thermalization and Poincaré recurrence times scale?</span></p>
-      <p><span class="zh">没有全局同步节拍时，局域异步调度能否保持任意两个合法类空切片之间的严格双射？</span>
-        <span class="en">Can local asynchronous scheduling preserve a bijection between any two admissible spacelike slices without a global clock barrier?</span></p>
-    </div></div>
+    <p class="lede"><span class="zh">这是有限模型的演示，不是证明。</span><span class="en">This finite simulation is not a proof.</span></p>
+    <div id="drawerEvidence"></div>
     <footer class="refs">
       <span class="zh">正文 <a href="../../zh/ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.html" target="_top">§38.54</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A212</a></span>
       <span class="en">Section <a href="../../en/ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.html" target="_top">§38.54</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A212</a></span>
     </footer>
   </div>
-</dialog>
+</div>
 <script type="module" src="main.js"></script>
 </body>
 </html>

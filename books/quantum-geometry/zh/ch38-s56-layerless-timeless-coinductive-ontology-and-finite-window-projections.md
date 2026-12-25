@@ -43,6 +43,10 @@ M = 4\;\;(\mathcal{C}_{24}) &: \quad W \in \{6, 12, 18, 24\} \;\longmapsto\; \bi
 \end{aligned} \tag{38.56.2}
 $$
 
+设字母表有 $q$ 个符号。先把长度为 $k+r$ 的词的[位置拆分](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Fin/Basic.lean#L224)为前 $k$ 位和后 $r$ 位，词便[等价于一对短词](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L371)。给定前缀时，[第一投影的原像](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Prod.lean#L465)就是[该前缀的单元素集合](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Set.lean#L267)与全体后缀的乘积。[有限函数空间的基数公式](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/SetTheory/Cardinal/Finite.lean#L242)给出 $q^r$ 个补全。$k=0$ 时前缀不施加限制；$r=0$ 时每个有效前缀恰有一个补全。空字母表的空前缀在 $r=0$ 时恰有一个空词补全，$r>0$ 时无补全。空字母表没有正长度的前缀。
+
+在各壳可独立取值的全体壳词中，只保留前 $K_{\mathrm{shell}}$ 个完整六位壳时，每个读出的原像有 $64^{M-K_{\mathrm{shell}}}$ 个词。若保留全部 $W$ 个原始前缀位且 $0\le W\le 6M$，每个读出的原像有 $2^{6M-W}$ 个词。在[四壳算例](#ex-ch38-layerless-timeless-24bit-window-audit)中，$W=7$ 恰能辨出一个完整壳。只保留该壳时有 $2^{18}$ 种补全，保留全部七位时有 $2^{17}$ 种。
+
 在四壳见证环 $\mathcal{C}_{24}$ 上，位宽 $W = 6, 12, 18$ 的观察者分别数出 $K_{\mathrm{shell}} = 1, 2, 3$ 层，同时将尺子量程之外尚未分辨的 $R_{\mathrm{rem}} = 18, 12, 6$ 个底层比特（对应每格 $2^{18} = 262{,}144$、$2^{12} = 4{,}096$ 与 $2^6 = 64$ 种不可分辨微态，`NUM`）整团糊在截断底板上，在宏观动力学中显影为有效静质量负载（[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)、[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)）、背景热熵或未解涨落噪声（`MODEL`）；而一旦换用位宽更宽的观测仪器 $W' > W$ 继续深探（在 $\mathcal{C}_{24}$ 上直至 $W' = 24$ 达成 $(4, 0)$ 零余项闭合），原本看似随机模糊的底板噪声便重新展开为确定性的内层 `6-bit` 几何壳层！
 
 ::: {.viz src="layerless-timeless-finite-window-projection-sandbox" preset="finite-bitwidth-caliper-and-residual-floor" height="500"}
@@ -61,8 +65,9 @@ $$
 \begin{aligned}
 w_{24}(s_0, s_1, s_2, s_3) &\;:=\; \sum_{r=0}^{3} s_r\,2^{6r}, \qquad \kappa_6(g_i, p_i) \;:=\; (1 - p_i, 1 - g_i), \qquad \operatorname{Fix}(\kappa_6) \;=\; \{21, 22, 25, 26, 37, 38, 41, \mathbf{42}\}, \\
 \mathcal{S}_{24}(s_0, s_1, s_2, s_3) &\;:=\; \bigl(s_1,\, s_2,\, s_3,\, \kappa_6(s_0)\bigr), \qquad \mathcal{S}_{24}^8 \;=\; \mathrm{id}_{2^{24}}, \qquad \mathcal{S}_{24}(42,42,42,42) \;=\; (42,42,42,42) \;=\; \mathtt{0xAAAAAA}, \\
-\Omega_{\mathrm{timeless}} &\;:=\; \bigl\{\mathcal{S}_{24}^m(0, 1, 2, 43) \colon 0 \le m < 8\bigr\} \;=\; \bigl\{(0,1,2,43),\; (1,2,43,63),\; (2,43,63,61),\; (43,63,61,62), \\
-&\phantom{\;:=\;\bigl\{\mathcal{S}_{24}^m(0, 1, 2, 43) \colon 0 \le m < 8\bigr\} \;=\;\bigl\{} (63,61,62,40),\; (61,62,40,0),\; (62,40,0,1),\; (40,0,1,2)\bigr\}.
+\Omega_{\mathrm{timeless}} &\;:=\; \bigl\{\mathcal{S}_{24}^m(0, 1, 2, 43) \colon 0 \le m < 8\bigr\} \\
+&\;=\; \bigl\{(0,1,2,43),\; (1,2,43,63),\; (2,43,63,61),\; (43,63,61,62)\bigr\} \\
+&\quad\cup\bigl\{ (63,61,62,40),\; (61,62,40,0),\; (62,40,0,1),\; (40,0,1,2)\bigr\}.
 \end{aligned} \tag{38.56.3}
 $$
 
@@ -106,7 +111,7 @@ $\kappa$ 把一只动钟的读数推迟半个周期，读数因而改变，所�
 
 ### 38.56.2.3 固定位宽层时兑换守恒律（3 · K · H = W）与三档窗口对照总表 {#sec-ch38-56-2-3}
 
-同一枚固定位宽工作寄存器 $W$ 进一步将观察者能同时看清的**层数深度 $K$** 与能留存比对的**时间帧视界 $H$** 锁入严格的反比兑换律。由于每一帧三维空间卦限快照占用 `3 bits`（$\mathbb{B}^3$，$2^3 = 8$ 角；见[§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md)、[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)），将总位宽为 $W$ 的寄存器整齐划分为 $K$ 层并发追踪深度、每层保留 $H$ 帧连续 `3-bit` 历史快照时，三者必满足精确位宽守恒方程（`NUM`）：
+同一枚固定位宽工作寄存器 $W$ 进一步将观察者能同时看清的**层数深度 $K$** 与能留存比对的**时间帧视界 $H$** 锁入严格的反比兑换律。由于每一帧三维空间卦限快照占用 `3 bits`（$\mathbb{B}^3$，$2^3 = 8$ 角；见[§38.52](ch38-s52-pure-binary-demystification-of-4096-endogenous-motion-and-deterministic-choice.md)），将总位宽为 $W$ 的寄存器整齐划分为 $K$ 层并发追踪深度、每层保留 $H$ 帧连续 `3-bit` 历史快照（有限记忆窗见[§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md)）时，三者必满足精确位宽守恒方程（`NUM`）：
 
 $$
 \begin{aligned}
@@ -120,7 +125,7 @@ $$
 - **浅层长时档 $(K, H) = (1, 8)$（$3 \times 1 \times 8 = 24\text{ bits}$）**：仅追踪 $K = 1$ 层宏观粗粒化空间，却在窗内留存长达 $H = 8$ 帧连续演化轨迹（`7` 步前后对比跃迁），主观上呈现平滑流淌的宏观时间与未分辨深层静质量背景；
 - **双层多速率档 $(K, H) = (2, 4)$（$3 \times 2 \times 4 = 24\text{ bits}$）**：同时展开母子 $K = 2$ 层嵌套齿轮，每层保留 $H = 4$ 帧短程相位历史（每层 `12 bits`），兼顾跨层干涉耦合与局部时间方向；
 - **四壳极小箭头档 $(K, H) = (4, 2)$（$3 \times 4 \times 2 = 24\text{ bits}$）**：一次看穿 $K = 4$ 层壳深，每层仅够保留“过去 $\mathbf{p}$ $\to$ 现在 $\mathbf{n}$”这 $H = 2$ 帧极小因果跃迁箭头（恰对应 $\mathcal{C}_{24}$ 的四枚 `6-bit` 双帧壳）；
-- **全深潜静态极限档 $(K, H) = (8, 1)$（$3 \times 8 \times 1 = 24\text{ bits}$）**：将全部 `24` 比特悉数纵向投入向内数出 $K = 8$ 层空间深度，导致每层可保留的时间帧视界坍缩至 $H = \mathbf{1}$ 帧静态快照，彻底失去“过去 $\neq$ 现在”的帧间时间缓冲——从纯位宽守恒层面精确复现了[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)–[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)的翻转带宽红移以及[§38.55](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)深度慢思考（System-2）期间外部宏观时间感知的钟慢冻结（`NUM` + `MODEL`）！
+- **全深潜静态极限档 $(K, H) = (8, 1)$（$3 \times 8 \times 1 = 24\text{ bits}$）**：将全部 `24` 比特悉数纵向投入向内数出 $K = 8$ 层空间深度，导致每层可保留的时间帧视界坍缩至 $H = \mathbf{1}$ 帧静态快照，彻底失去“过去 $\neq$ 现在”的帧间时间缓冲。由容纳条件 $3KH \le 24$，$K$ 层至多各留 $\lfloor 8/K\rfloor$ 帧（`手工推导`），与[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)–[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)翻转带宽红移的 $\lfloor B/(1+\operatorname{wt}_{\mathrm{H}}(\Delta))\rfloor$ 以及[§38.55](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)深度慢思考（System-2）钟慢的 $\lfloor B/(1+N_{\mathrm{active}})\rfloor$ 同为“固定预算除以占用份数再取整”；但这里数的是留存帧，那三节数的是每窗刷新帧，把 $H = 1$ 读作外部宏观时间感知的冻结属 `MODEL`！
 
 下表将同一 `24-bit` 四壳无时闭环见证 $\mathcal{C}_{24}$ 在三档典型观察窗口下的层数投影、关系时间投影与未分辨底板余项一并汇总（`NUM` / `MODEL`）：
 

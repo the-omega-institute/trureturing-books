@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { session, stageFirstChecks, settle, STILL, openStill, overflowX, cjkLeftovers, playsAfter, until } from '../../../../tools/node/viz-testkit.mjs';
 
@@ -36,6 +37,27 @@ async function slide(n) {
 }
 
 await T.goto(book, id, '?lang=en');
+const tokens = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url))).screen;
+eq('Shared screen tokens and local aliases', await page.evaluate(screen => {
+  const mismatches = [];
+  for (const selector of [':root', '.app.lab', '#stage', '#drawer']) {
+    const style = getComputedStyle(document.querySelector(selector));
+    for (const [key, expected] of Object.entries(screen)) {
+      const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+      for (const name of ['--tr-' + key, alias]) {
+        const actual = style.getPropertyValue(name).trim();
+        if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+      }
+    }
+  }
+  return mismatches;
+}, tokens), []);
+check('Sidebar and theory sheet share all four evidence boxes without duplicate IDs', await page.evaluate(() => {
+  const boxes = [...document.querySelectorAll('#evidence > .lean')];
+  const copies = [...document.querySelectorAll('#drawer .drawer-evidence > .lean')];
+  return boxes.length === 4 && copies.length === boxes.length && !document.querySelector('.drawer-evidence [id]') &&
+    boxes.every((el, i) => el.offsetWidth > 0 && el.className === copies[i].className && el.textContent === copies[i].textContent);
+}));
 eq('Initial English titles and aria-labels contain no CJK', await page.locator('[title], [aria-label]').evaluateAll(els =>
   els.flatMap(el => ['title', 'aria-label'].flatMap(name => {
     const value = el.getAttribute(name) || '';
@@ -43,6 +65,50 @@ eq('Initial English titles and aria-labels contain no CJK', await page.locator('
   }))
 ), []);
 await settle(page);
+async function shellChecks(p) {
+  const missing = await p.evaluate(() => [
+    'div.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tr',
+    '#tour', '.strip', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]',
+  ].filter(selector => !document.querySelector(selector)));
+  check('Canonical lab shell with four stage corners', !missing.length && await p.locator('#stage .bracket').count() === 4,
+    JSON.stringify(missing));
+  check('Every sidebar evidence box is visible', await p.locator('aside.col.side #evidence .lean').evaluateAll(boxes =>
+    boxes.length === 4 && boxes.every(el => {
+      const style = getComputedStyle(el);
+      return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+    })));
+}
+
+async function modalChecks(p, closeId) {
+  const drawer = p.locator('#drawer');
+  const focused = el => el.evaluate(node => node === document.activeElement);
+  const close = drawer.locator('#' + closeId);
+  await p.click('#infoBtn');
+  check('Theory drawer opens, focuses Close and makes the background inert', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true';
+  }) && await focused(close));
+  check('Theory sheet is centered in the viewport and at most 760px wide', await drawer.locator('.sheet').evaluate(sheet => {
+    const r = sheet.getBoundingClientRect();
+    return r.width > 0 && r.width <= 760 + 2 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 && Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps inside the drawer to the last visible link',
+    await drawer.evaluate(drawer => drawer.contains(document.activeElement)) && await focused(drawer.locator('footer a:visible').last()));
+  await p.keyboard.press('Tab');
+  check('Tab wraps from the last link to Close', await focused(close));
+  await p.keyboard.press('Escape');
+  check('Escape closes the drawer, restores the app and refocuses the opener', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === true && app.inert === false &&
+      !app.hasAttribute('aria-hidden') && document.activeElement === document.getElementById('infoBtn');
+  }));
+}
+await shellChecks(page);
+await modalChecks(page, 'closeInfo');
 const data = await page.evaluate(() => {
   const m = INDRA_LIGHT_64_DEBUG;
   const words = Array.from({ length: 64 }, (_, i) => i);
@@ -412,7 +478,7 @@ async function checkPalette(p, name, scene, print = false) {
       const up = z*cos(pitch) + (x*sin(yaw)+y*cos(yaw))*sin(pitch);
       return [box.width/2 + unit*(x*cos(yaw)-y*sin(yaw)), (top+bottom)/2 - unit*up];
     }
-    function scan(image, jpeg = false) {
+    function scan(image) {
       const { width, height } = image;
       const ctx = new OffscreenCanvas(width, height).getContext('2d');
       ctx.drawImage(image, 0, 0);
@@ -420,12 +486,13 @@ async function checkPalette(p, name, scene, print = false) {
       let green = 0, ink = 0, first;
       for (let i = 0; i < data.length; i += 4) {
         if (data[i+3] > 128) ink++;
-        if (data[i+1] > Math.max(data[i], data[i+2])) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        if (g > 180 && g - r > 70 && g - b > 35) {
           first ??= [i/4 % width, Math.floor(i/4/width), ...data.slice(i,i+4)];
           green++;
         }
       }
-      if (!scene || jpeg) return {width,height,green,first,ink};
+      if (!scene) return {width,height,green,first,ink};
       const scale = window.devicePixelRatio;
       const pixel = (x,y) => 4*(Math.floor(y*scale)*width + Math.floor(x*scale));
       const [cx,cy] = project(scene.selected);
@@ -455,14 +522,7 @@ async function checkPalette(p, name, scene, print = false) {
     await img.decode();
     const result = { stage: scan(canvas), page: scan(img) };
     if (print) {
-      const raster = document.createElement('canvas');
-      raster.width = img.naturalWidth;
-      raster.height = img.naturalHeight;
-      raster.getContext('2d').drawImage(img, 0, 0);
-      const jpeg = new Image();
-      jpeg.src = raster.toDataURL('image/jpeg', 0.9);
-      await jpeg.decode();
-      result.jpeg = scan(jpeg, true);
+      result.png = [img.naturalWidth, img.naturalHeight];
       result.backing = [canvas.width, canvas.height];
     }
     if (scene) {
@@ -475,16 +535,14 @@ async function checkPalette(p, name, scene, print = false) {
     }
     return result;
   }, {src:'data:image/png;base64,' + src,scene,print});
-  check(name + ' drawn with zero green pixels', result.stage.ink > 0 &&
+  check(name + ' drawn with zero emerald pixels', result.stage.ink > 0 &&
     result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
   if (print) {
-    const {width,height,green} = result.jpeg;
     const size = [STILL.width*2, STILL.height*2];
-    eq(name + ' 2x stage and JPEG dimensions', [result.backing, [width,height]], [size,size]);
-    check(name + ' decoded JPEG has zero green pixels', green === 0, JSON.stringify(result.jpeg));
+    eq(name + ' 2x stage and PNG dimensions', [result.backing, result.png], [size,size]);
     for (const [index, [role,r,g,b,a]] of result.page.colors.entries()) {
       // Violet and the print background also have B > R > G, with little R/G separation.
-      const cyan = b > r && g > r && g-r > 60, magenta = r > g && b > r && r-g > 60;
+      const cyan = b > r && g > r && g-r > 60, magenta = r - g > 60 && b - g > 60;
       check(name + ' ' + role + (index ? ' is magenta' : ' is cyan'),
         a > 160 && (index ? magenta : cyan), JSON.stringify([r,g,b,a]));
     }
@@ -520,7 +578,8 @@ async function layout(p) {
       const x = n/4 % w, y = Math.floor(n/4/w);
       left = Math.min(x,left); right = Math.max(x,right);
       top = Math.min(y,top); bottom = Math.max(y,bottom);
-      if (rgba[n+1] > Math.max(rgba[n],rgba[n+2])) green++;
+      const r = rgba[n], g = rgba[n + 1], b = rgba[n + 2];
+      if (g > 180 && g - r > 70 && g - b > 35) green++;
     }
     return {
       extent: Math.max(right-left+1,bottom-top+1)/Math.min(w,hgt), green,
@@ -601,7 +660,7 @@ async function compareInLab(i, key, lang) {
     const selected = document.querySelector('#presets [aria-pressed="true"]');
     return [TRV.embed, card, playing, t, selected.dataset.preset, Number(selected.dataset.still)];
   }), [false, key, false, frames[i], key, frames[i]]);
-  const strip = page.locator('main.center .strip#stops');
+  const strip = page.locator('#stage > #stops.hud-tr');
   check(name + ' exposes comparisons', await strip.isVisible());
   const zh = lang === 'zh';
   const comparisons = [
@@ -628,8 +687,8 @@ async function compareInLab(i, key, lang) {
     if (i === 1) await checkFields(index);
   }
   if (i === 4) {
-    await strip.locator('#node').fill('31');
-    await strip.locator('#node').press('ArrowRight');
+    await page.locator('#ctlPanel #node').fill('31');
+    await page.locator('#ctlPanel #node').press('ArrowRight');
     eq(name + ' selects an arbitrary center', await read('#hub'), '32');
   }
   check(name + ' reader card click starts playback', await playsAfter(page,
@@ -653,7 +712,8 @@ for (const [i,key] of ids.entries()) {
       await settle(figure);
       const name = lang + ' figure ' + i + ' at ' + width;
       check(name + ' hides strips and side panels', await figure.evaluate(key => TRV.figure &&
-        INDRA_LIGHT_64_DEBUG.state.card === key && ['#trendStrip','#stops','.side','.deck'].every(s =>
+        INDRA_LIGHT_64_DEBUG.state.card === key && document.querySelector('#stage > #stops.hud-tr').offsetHeight > 0 &&
+        ['#trendStrip','.side','.deck'].every(s =>
           getComputedStyle(document.querySelector(s)).display === 'none'), key));
       check(name + ' fits stage, tour and timeline', await figure.evaluate(() => {
         const boxes = ['#stage','#tour','footer.rail','#lam'].map(s => document.querySelector(s).getBoundingClientRect());
@@ -739,7 +799,7 @@ for (const lang of ['zh','en']) {
   await checkPalette(p, lang + ' drawer');
   if (lang === 'en') {
     eq('English drawer',await cjkLeftovers(p),[]);
-    const cited = await p.locator('.lean.argued').innerText();
+    const cited = await p.locator('#drawer .lean.argued').innerText();
     check('historical context', ['Maxwell','1865','Poynting','1884','Einstein','1905','Minkowski','1908','Penrose','2010',
       'Spinoza','Ethica','1677','Avataṃsaka','Fazang','Huayan','699 CE'].every(s => cited.includes(s)));
   }

@@ -5,16 +5,19 @@
 <title>STEREO//SUSPENSION 北极自指盲点球极投影、BGS 相对化切面与四句离相沙盘</title>
 <meta name="description" content="有限微弧与展开坐标，折叠切面与追逐切面 / A finite source arc, an unfolded chart, and two oracle slices">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css"><link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script><script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="stereographic-relativization-sandbox">
 <div class="app lab" id="app">
 <header class="top">
-  <div class="brand"><a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a><h1 class="logo" data-text="STEREO//SUSPENSION">STEREO<b>//</b>SUSPENSION</h1><div class="tagline"><span class="zh">本源微弧有限；展开的坐标不替开放问题作答。</span><span class="en">The source arc is finite; its unfolded chart leaves the question open.</span></div></div>
+  <div class="brand"><a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a><h1 class="logo" data-text="STEREO//SUSPENSION">STEREO<b>//</b>SUSPENSION</h1><div class="tagline"><span class="zh">本源微弧有限；<em>展开的坐标不替开放问题作答。</em></span><span class="en">The source arc is finite; <em>its unfolded chart leaves the question open.</em></span></div></div>
   <div class="status"><span class="pill hot">θ <strong id="pillTheta">—</strong></span><span class="pill">2R(δ) <strong id="pillSpan">—</strong></span><div class="langs" role="group" aria-label="语言" data-aria-en="Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div></div>
 </header>
-<aside class="col deck" aria-label="实验控制" data-aria-en="Experiment controls">
+<aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
   <section class="panel sec"><h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">§36.8</span></h2><div class="presets cards" id="presets">
     <button class="preset" data-preset="blindspot-divergence" aria-pressed="false"><span class="code">BLIND SPOT</span><span class="cn zh">北极自指盲点与球极投影发散</span><span class="cn en">North-Pole blind spot and stereographic divergence</span></button>
     <button class="preset" data-preset="compact-homotopy" aria-pressed="false"><span class="code">COMPACTIFY</span><span class="cn zh">亚历山德罗夫紧化—展开同伦</span><span class="cn en">Alexandroff compactification–unfolding homotopy</span></button>
@@ -54,6 +57,7 @@
   </section>
   <section class="panel sec" id="evidence">
     <h2><span class="zh">依据</span><span class="en">Evidence</span></h2>
+    <button class="chip" type="button" id="infoBtn"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
   <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">对任意复数 s，‖(s−1)/s‖=1 当且仅当 Re(s)=1/2；全函数除法在 s=0 时给出 0。</span><span class="en">For every complex s, ‖(s−1)/s‖=1 iff Re(s)=1/2; totalized division gives 0 at s=0.</span><a data-lean-gid="D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line" href="#" target="_blank" rel="noopener"><code>cayley_ratio_norm_one_iff_critical_line</code></a></span></div>
   <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">计算基对角可观测量族对不同的等叠加态 ρ₊ 与 Zρ₊Z 给出相同联合读出；区分二者的接口必非对角，泡利 X 为见证。</span><span class="en">Every computational-basis diagonal observable family gives equal joint readouts on the distinct states ρ₊ and Zρ₊Z. Any distinguishing interface is non-diagonal, witnessed by Pauli X.</span><a data-lean-gid="D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase" href="#" target="_blank" rel="noopener"><code>diagonal_prime_observables_cannot_recover_relative_phase</code></a></span></div>
   <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">任意读出诱导的划分拓扑中，两态不可分当且仅当读出相等。</span><span class="en">In the partition topology induced by any readout, two states are inseparable iff their readouts agree.</span><a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel" href="#" target="_blank" rel="noopener"><code>partition_inseparable_iff_kernel</code></a></span></div>
@@ -65,7 +69,6 @@
   <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献归属，未在本书形式化：龙树《中论》四句离相（catuṣkoṭi）是哲学传统，不是复杂性下界定理。</span><span class="en">Literature attribution, not formalized in this book: Nāgārjuna’s tetralemma (catuṣkoṭi) in the Mūlamadhyamakakārikā is a philosophical tradition, not a complexity lower-bound theorem.</span></span></div>
   <div class="lean num"><span class="ok">NUM</span><span>R(θ)=cot(θ/2); μ(θ)=1/(1−cos θ); r(ψ)=0.772 sin ψ; Δ_unprovable=sin²(δ_blind/2). <span class="zh">R(0.12)≈16.65，2R≈33.3×，μ(0.65)≈4.90×；Δ≈0.00360=0.36%。均为数值读数。</span><span class="en">R(0.12)≈16.65, 2R≈33.3×, μ(0.65)≈4.90×; Δ≈0.00360=0.36%. These are numerical readouts.</span></span></div>
   <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">北极盲点双生投影、同伦 τ、BGS 切面几何与四句离相悬置均为模型。r 只给出图示分离指数；中间 ψ 不指定实际神谕。Δ 只是归一化球冠测度，不是独立性概率或不可证性证明。</span><span class="en">The North-Pole twin projection, homotopy τ, BGS slice geometry and tetralemma suspension are models. r is only a diagrammatic separation index; intermediate ψ does not specify an actual oracle. Δ is normalized cap area, not an independence probability or a proof of unprovability.</span></span></div>
-    <button class="chip" id="infoBtn"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
   </section>
 </aside>
 <footer class="rail"><div class="transport"><button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to start">⏮</button><button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button></div><div class="clock"><span class="tau" id="time"></span><input type="range" id="now" min="0" max="12" step="any" value="0" aria-label="微弧时间 t" data-aria-en="Micro-arc time t"></div><div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <span class="zh">拖动转视角</span><span class="en">drag to orbit</span></div></footer>

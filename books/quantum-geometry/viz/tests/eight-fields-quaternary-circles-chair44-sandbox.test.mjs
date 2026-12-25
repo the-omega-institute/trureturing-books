@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import {
   cjkLeftovers, labelOverlaps, overflowX, playsAfter, session, settle, solidPixels, stageFirstChecks, until,
@@ -27,6 +28,7 @@ const LEVELS = [
   { level: 4, cells: 3584, fibre: 512 },
 ];
 
+const { font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { page, check } = T;
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
@@ -292,7 +294,10 @@ async function embedChecks(lang) {
 try {
   const external = new Set();
   page.context().on('request', (request) => {
-    if (!request.url().startsWith(T.origin + '/')) external.add(request.url());
+    const url = request.url();
+    // routeLocalFonts fulfills these requests offline.
+    if (url === font['google-fonts-css'] || url.startsWith('https://fonts.gstatic.com/')) return;
+    if (!url.startsWith(T.origin + '/')) external.add(url);
   });
   for (const lang of ['zh', 'en']) {
     await page.setViewportSize({ width: 1440, height: 900 });

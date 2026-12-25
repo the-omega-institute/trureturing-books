@@ -942,11 +942,17 @@ function mount() {
     const focus = { [tensorID]: 3, [machineID]: 1, [zeckID]: 2, [proofID]: state.mode === 'parity' ? 2 : 0, [registerID]: 1 };
     $('readouts').replaceChildren(...view.rows.map(([label, value], i) => {
       const row = document.createElement('div');
-      if (i === focus[state.preset]) row.className = 'key';
       const name = document.createElement('dt');
       const number = document.createElement('dd');
       name.textContent = label;
-      number.textContent = value;
+      row.className = i === focus[state.preset] ? 'key' : ['c', 'm', 'v'][i] || 'wide';
+      if (i === focus[state.preset]) {
+        const lead = document.createElement('b');
+        lead.textContent = value;
+        number.append(lead);
+      } else {
+        number.textContent = value;
+      }
       row.append(name, number);
       return row;
     }));
@@ -1059,7 +1065,49 @@ function mount() {
   });
 
   $('rew').addEventListener('click', () => setStep(0));
-  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+
+  // Both languages live in each box. Copy the resolved links before the drawer can open.
+  const drawerEl = $('drawer'), appEl = $('app'), infoBtn = $('infoBtn');
+  function syncEvidence() {
+    const boxes = [...$('evidence').querySelectorAll('.lean')].map((box) => {
+      const copy = box.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      return copy;
+    });
+    $('drawerEvidence').replaceChildren(...boxes);
+  }
+  syncEvidence();
+  new MutationObserver(() => {
+    if (!drawerEl.hidden) syncEvidence();
+  }).observe($('evidence'), { childList: true, subtree: true, characterData: true, attributes: true });
+  infoBtn.addEventListener('click', syncEvidence);
+  TRV.drawer({ drawer: drawerEl, open: infoBtn, close: $('closeInfo') });
+
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // TRV.drawer tries to restore focus while the opener is still inert.
+      if (wasInert) infoBtn.focus();
+    }
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  document.addEventListener('keydown', (event) => {
+    if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1);
+    if (!targets.includes(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
+
   TRV.onLang(refresh);
   TRV.hudFit();
   if (TRV.still) stage.classList.add('still');

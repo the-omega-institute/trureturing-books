@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { resolveBook, vizCitations } from '../../../../tools/node/viz-common.mjs';
 import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, solidPixels }
   from '../../../../tools/node/viz-testkit.mjs';
 
+const screen = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
 const BOOK = 'quantum-geometry';
 const ID = 'pure-binary-three-focal-lengths-gr-qm-selfref-sandbox';
 const PRESETS = [
@@ -33,6 +35,62 @@ const select = async (p, i) => {
   await p.locator('[data-preset="' + PRESETS[i] + '"]').evaluate(b => b.click());
   await settled(p);
 };
+
+async function shellChecks(p, closeId) {
+  const mismatches = await p.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    return Object.entries(tokens).filter(([key, value]) => root.getPropertyValue('--tr-' + key).trim() !== value);
+  }, screen);
+  check('All 22 screen tokens reach the page', Object.keys(screen).length === 22 && !mismatches.length, JSON.stringify(mismatches));
+  const missing = await p.evaluate(() => [
+    '.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+    '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+  ].filter(selector => !document.querySelector(selector)));
+  check('Standalone shell is complete', !missing.length, missing.join(' | '));
+  check('The lab has exactly five direct children in order', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    const expected = ['header.top', 'aside.col.deck', 'main.center', 'aside.col.side', 'footer.rail'];
+    return document.querySelectorAll('#app.app.lab').length === 1 && app.childElementCount === 5 &&
+      [...app.children].map(el => el.tagName.toLowerCase() + '.' + [...el.classList].join('.'))
+        .every((name, i) => name === expected[i]);
+  }));
+
+  const uniqueIds = () => {
+    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+    return document.querySelectorAll('[id="infoBtn"]').length === 1 &&
+      document.querySelectorAll('aside.col.side #evidence #infoBtn').length === 1 &&
+      ids.length === new Set(ids).size;
+  };
+  check('One sidebar info button and unique IDs before opening the drawer', await p.evaluate(uniqueIds));
+  await p.click('#infoBtn');
+  check('One sidebar info button and unique IDs while the drawer is open', await p.evaluate(uniqueIds));
+  check('Info opens a centered modal and disables the page behind it', await p.evaluate(id => {
+    const drawer = document.querySelector('#drawer'), app = document.querySelector('#app');
+    const r = drawer.querySelector('.sheet').getBoundingClientRect();
+    return drawer.hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement.id === id && Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 &&
+      r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }, closeId));
+  const lastLink = p.locator('#drawer a[href]:visible').last();
+  for (const blur of [false, true]) {
+    const mode = blur ? ' after focus loss' : '';
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Shift+Tab');
+    check('Shift+Tab reaches the last visible drawer link' + mode, await lastLink.evaluate(el => el === document.activeElement));
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Tab');
+    check('Tab returns to Close' + mode, await p.evaluate(id => document.activeElement.id === id, closeId));
+  }
+  await p.keyboard.press('Escape');
+  check('Escape restores the app and opener focus', await p.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden === true && app.inert === false && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
 
 async function offscreenDuringPreparation() {
   const p = await T.newPage();
@@ -194,11 +252,30 @@ await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
 equal('No theorem links or axiom badges', await page.locator('[data-lean-gid], [data-axiom-free], .okmark').count(), 0);
+T.check('Visible sidebar evidence matches the drawer without duplicate IDs', await page.evaluate(() => {
+  const side = [...document.querySelectorAll('aside.col.side .lean')];
+  const copy = document.querySelectorAll('#drawer .drawer-evidence .lean');
+  return side.length > 0 && side.length === copy.length && !document.querySelector('.drawer-evidence [id]') &&
+    side.every((box, i) => {
+      const rect = box.getBoundingClientRect();
+      const css = getComputedStyle(box);
+      return box.closest('#evidence') && rect.width > 0 && rect.height > 0 &&
+        css.visibility === 'visible' && css.display !== 'none' && Number(css.opacity) > 0 &&
+        box.className === copy[i].className && box.textContent === copy[i].textContent;
+    });
+}));
 equal('Only numerical, model, literature and open evidence in the drawer',
   await page.locator('#drawer .lean').evaluateAll(boxes => boxes.map(b => b.className).sort()),
   ['lean argued', 'lean model', 'lean num', 'lean open']);
 check('No formalization claims', !/Lean|22\s*(?:条声明|declarations)/i.test(
   await page.locator('#infoBtn').textContent() + await page.locator('#drawer').textContent()));
+await page.click('#infoBtn');
+await page.keyboard.press('Shift+Tab');
+check('Reverse Tab stays in the drawer', await page.locator('#drawer a:focus').isVisible());
+await page.keyboard.press('Tab');
+check('Tab returns to Close', await page.locator('#closeInfo:focus').isVisible());
+await page.keyboard.press('Escape');
+await shellChecks(page, 'closeInfo');
 const argued = await page.locator('#drawer .lean.argued .en').textContent();
 const citations = vizCitations(resolveBook(BOOK), ID);
 check('Literature boundaries', ['Einstein','Gordon','Heisenberg','Feynman','Lüders','Zurek','Shannon','Sheffer',
@@ -220,6 +297,12 @@ check('Open problem', (await page.locator('#drawer .lean.open').textContent())
   .includes('prob-ch39-pure-binary-focal-continuum-lorentz-born-and-backreaction'));
 
 async function paletteCheck(p, name) {
+  const keys = ['cyan', 'amber', 'magenta', 'violet', 'sigma', 'ink', 'void', 'stage', 'sheet', 'ok'];
+  equal('Shared screen tokens and palette', await p.evaluate(keys => {
+    const root = getComputedStyle(document.documentElement);
+    return keys.map(key => [root.getPropertyValue('--tr-' + key).trim(),
+      root.getPropertyValue(key === 'stage' ? '--stage-bg' : '--' + key).trim(), TRV.palette[key] ?? TRV.css('--tr-' + key)]);
+  }, keys), keys.map(key => Array(3).fill(screen[key])));
   const { bad, drawn } = await p.evaluate(() => {
     const temp = document.createElement('canvas');
     const ctx = temp.getContext('2d', { willReadFrequently: true });
@@ -445,13 +528,15 @@ await settle(page);
 equal('Reset camera', (await state()).camera, initial);
 
 async function compareFigure(p, i, name) {
-  const choices = p.locator('main.center #stops #choices button');
+  const choices = p.locator('#stage > #stops.hud-tr #choices button:visible');
   const values = [[0, 9], [0, 1], [0, 50, 100], [2730, 1365, 1638, 1911], [4032, 2751, 2730, 1365, 1911]][i];
   equal(name + ' comparison shortcuts', await choices.evaluateAll(bs => bs.map(b => Number(b.value))), values);
-  check(name + ' comparisons clear the stage, tour and clock', await p.evaluate(() => {
+  check(name + ' comparisons fit on stage above the tour and clock', await p.evaluate(() => {
     const box = selector => document.querySelector(selector).getBoundingClientRect();
     const stops = box('#stops'), tour = box('#tour'), rail = box('footer.rail');
-    return stops.top >= box('#stage').bottom && stops.bottom <= tour.top && tour.bottom <= rail.top &&
+    const stage = box('#stage'), title = box('.hud-tl');
+    return stops.top >= stage.top && stops.bottom <= stage.bottom && stage.bottom <= tour.top && tour.bottom <= rail.top &&
+      (title.top >= stops.bottom || title.right <= stops.left) &&
       rail.bottom <= innerHeight && [...document.querySelectorAll('#choices button')].every(b => {
         const r = b.getBoundingClientRect();
         return r.width && r.height && r.left >= 0 && r.right <= innerWidth && r.top >= stops.top && r.bottom <= stops.bottom;
@@ -508,7 +593,7 @@ for (const [width, height, lang, embed] of [[1440,900,'zh',false], [390,844,'en'
   } else {
     const crumb = p.locator('header .crumb');
     equal(lang + ' standalone index link', [await crumb.isVisible(), await crumb.getAttribute('href'), await crumb.innerText()],
-      [true, '../', lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
+      [true, '../', lang === 'zh' ? '◂ 可视化索引' : '◂ VISUALIZATIONS']);
   }
   for (const [i, preset] of PRESETS.entries()) {
     const s = await p.locator('[data-preset="' + preset + '"]').evaluate(b => {

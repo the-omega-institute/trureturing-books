@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OMEGA//FOCAL-12BIT · 三个焦距</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -15,20 +18,21 @@
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1 class="logo">OMEGA<span>//</span>FOCAL-12BIT</h1>
+      <h1 class="logo" data-text="OMEGA//FOCAL-12BIT">OMEGA<b>//</b>FOCAL-12BIT</h1>
+      <div class="tagline"><span class="zh">三个焦距 · <em>同一串十二位，能读出负载、路径和电路。</em></span><span class="en">Three focal lengths · <em>One 12-bit word encodes a load, a path and a circuit.</em></span></div>
     </div>
-    <div class="tagline"><span class="zh">同一串十二位，<em>三种读法</em></span><span class="en">One 12-bit word, <em>three focal lengths</em></span></div>
     <div class="status">
+      <span class="pill hot" id="livePill"></span>
       <span class="pill">§39.19 · A210</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button>
-        <button type="button" data-lang-set="en" aria-label="英语" data-aria-en="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-  <aside class="col deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
-      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
       <div class="presets cards" id="presets">
         <button class="preset" type="button" data-preset="focal1-gr-3bit-pixel-9bit-load-steering" aria-pressed="false"><span class="code">01 · GR</span><span class="cn zh">波前为何转弯？</span><span class="cn en">Why does the front turn?</span></button>
         <button class="preset" type="button" data-preset="focal2-qm-6bit-56arrows-interference-commutator" aria-pressed="false"><span class="code">02 · QM</span><span class="cn zh">两条路径，一个终点</span><span class="cn en">Two paths, one endpoint</span></button>
@@ -36,24 +40,29 @@
         <button class="preset" type="button" data-preset="focal3-selfref-12bit-2730-6plus6-4plus4plus4" aria-pressed="false"><span class="code">03 · 6+6 / 4+4+4</span><span class="cn zh">字本身就是电路</span><span class="cn en">The word is the circuit</span></button>
         <button class="preset" type="button" data-preset="three-focal-lengths-pure-binary-synthesis-matrix" aria-pressed="false"><span class="code">Σ · 12 BIT</span><span class="cn zh">三个焦距对读</span><span class="cn en">Compare three lenses</span></button>
       </div>
-      <p id="presetNote" class="note"></p>
+      <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec">
+    <section class="panel sec" id="ctlPanel">
       <h2><span class="zh">开关盒</span><span class="en">Switchbox</span><span class="aside" id="hex"></span></h2>
+      <div id="binary" role="group" aria-label="十二位开关" data-aria-en="12-bit switches"></div>
       <output id="lenses"></output>
       <p class="note" id="detail"></p>
+      <div id="controls">
+        <label for="dial"><span id="controlLabel"></span><output id="value" for="dial"></output></label>
+        <input id="dial" type="range" min="0" max="9" step="1" value="9">
+      </div>
     </section>
   </aside>
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="三个焦距的三维舞台" data-aria-en="Three focal lengths in 3D" aria-keyshortcuts="a d w s + - r" aria-describedby="stageTitle result">
-      <canvas class="fill" id="cv" aria-hidden="true"></canvas>
+      <canvas class="fill" id="cv" aria-hidden="true"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <button class="handle" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="controlLabel" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
       <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="result"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="对照状态" data-aria-en="Comparison states">
+        <div id="choices" role="group" aria-label="对照状态" data-aria-en="Comparison states"></div>
+      </div>
       <div class="hud-bl" id="legend"></div>
-    </div>
-    <div class="strip" id="stops">
-      <div id="binary" role="group" aria-label="十二位开关" data-aria-en="12-bit switches"></div>
-      <div id="choices" role="group" aria-label="对照状态" data-aria-en="Comparison states"></div>
     </div>
     <div class="tour" id="tour">
       <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
@@ -67,49 +76,57 @@
       </section>
     </div>
   </main>
-  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
-    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog"><span class="zh">原理与依据</span><span class="en">Theory and evidence</span></button>
-    <section class="panel sec" id="controls">
-      <label for="dial"><span id="controlLabel"></span><output id="value" for="dial"></output></label>
-      <input id="dial" type="range" min="0" max="9" step="1" value="9">
-    </section>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
-      <h2><span class="zh">当前读数</span><span class="en">Readings</span><span class="aside">NUM</span></h2>
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
+      <p class="note"><b>NUM</b> · <span id="numeric"></span></p>
+      <p class="note"><b>MODEL</b> · <span id="interpret"></span></p>
     </section>
-    <div class="lean num"><span class="ok">NUM</span><span id="numeric"></span></div>
-    <div class="lean model"><span class="ok">MODEL</span><span id="interpret"></span></div>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span>
+        <span class="zh">每对位先读过去，再读现在。外层的三位异或结果与内层六位组成隐藏微态。每个可见像素背后有 512 种隐藏的 9-bit 腹内循环微态，按 1 的个数分为 10 档汉明负载（0 到 9），各档微态数服从二项式分布 C(9,ℓ)。在基准预算 B = 10 下，空载 4032 与满载 2751 的刷新比为 10 : 1，满载侧滞后 9 帧。<br>
+        路径振幅按终点求和。静态判别算符 Z_static 与跳跃算符 X_jump 非对易。Π 只保留起点与终点相同的振幅。<br>
+        Γ₁₂ 在每轴取外层现在位 n 和过去位 p，按 n + 2p 从第 0 行查四位门。2730 = 0xAAA 配对双层喉点坐标 (42,42)，三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。</span>
+        <span class="en">Each pair stores past then present. XOR the outer frames and append the six inner bits. Each visible pixel has 512 hidden 9-bit circulation microstates. Counting ones gives 10 Hamming load levels (0 to 9) with binomial multiplicities C(9,ℓ). At the benchmark budget B = 10, vacuum (4032) and full load (2751) have a 10 : 1 refresh ratio, with a 9-frame lag on the loaded side.<br>
+        Sum path amplitudes by destination. The static sign operator Z_static and the jump operator X_jump do not commute. Π keeps only amplitudes with matching endpoints.<br>
+        On each axis Γ₁₂ uses outer present n and outer past p to select row n + 2p, counting from bit 0 of the gate. At the two-level throat (42,42), the three hold gates of 2730 = 0xAAA reproduce the outer 3-bit current spatial frame (1,1,1).</span>
+      </div>
+      <div class="lean model"><span class="ok">MODEL</span><span class="zh">两条路径的离散干涉、波前的弯曲、经 42 的折叠和齿轮是有限模型的图示。背景保留被丢弃的通道供比较。投影后的照片无法重建这些振幅。</span><span class="en">Discrete interference between two paths, the curved front, the fold through 42 and gears illustrate a finite model. The background shows discarded channels for comparison. The projected photo alone cannot recover their amplitudes.</span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span>
+        <span class="zh">文献结果，未在本书形式化。Einstein (1915/1916) 的引力理论与 Gordon (1923) 的光学度规。Heisenberg (1925/1927) 的不对易性、Feynman (1948) 的路径求和、Lüders (1951) 的投影与 Zurek (2003) 的退相干。Shannon (1938) 的开关电路、Sheffer (1913) 的通用门、von Neumann (1945/1966) 的存储程序与自复制、Wheeler (1990) 的 “It from Bit” 以及 Page &amp; Wootters (1983) 的关系时间。</span>
+        <span class="en">Literature results, unformalized here. Einstein (1915/1916) on gravity and Gordon (1923) on the optical refractive metric. Heisenberg (1925/1927) on noncommutation, Feynman (1948) on path sums, Lüders (1951) on projection and Zurek (2003) on decoherence. Shannon (1938) on switching, Sheffer (1913) on universality, von Neumann (1945/1966) on stored programs and self-reproduction, Wheeler (1990) on “It from Bit” and Page &amp; Wootters (1983) on relational time.</span>
+      </div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">连续洛伦兹极限、连续 U(1) 相位、玻恩测度、引力反作用与异步多胞稳定性仍待解决。</span><span class="en">The Lorentz continuum limit, continuous U(1) phases, the Born measure, gravitational backreaction and asynchronous stability across cells remain open.</span> <code>prob-ch39-pure-binary-focal-continuum-lorentz-born-and-backreaction</code></span></div>
+    </section>
   </aside>
   <footer class="rail">
     <div class="transport">
       <button class="tbtn" type="button" id="rew" aria-label="将演示归零" data-aria-en="Rewind demo">⏮</button>
       <button class="tbtn" type="button" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
     </div>
     <div class="clock">
       <span class="tau" id="tau"></span>
       <input id="lam" type="range" min="0" max="1" step="any" value="0" aria-label="演示进度" data-aria-en="Demo progress">
     </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span>
+    </div>
   </footer>
 </div>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="sheet">
-    <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
-    <h2 id="drawerTitle"><span class="zh">§39.19 · 三个焦距</span><span class="en">§39.19 · Three focal lengths</span></h2>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">§39.19 · 三个焦距</span><span class="en">§39.19 · Three focal lengths</span></h2>
+      <button class="chip close" type="button" id="closeInfo" aria-label="关闭依据抽屉" data-aria-en="Close evidence drawer">✕</button>
+    </div>
     <p><span class="zh">A210 的演示不是证明。整数运算只检验有限开关盒的数值关系，物理解释属于模型。</span><span class="en">This demonstration of A210 is not a proof. Integer arithmetic checks the finite switchbox. Its physical interpretations are models.</span></p>
-    <div class="lean num"><span class="ok">NUM</span>
-      <span class="zh">每对位先读过去，再读现在。外层的三位异或结果与内层六位组成隐藏微态。每个可见像素背后有 512 种隐藏的 9-bit 腹内循环微态，按 1 的个数分为 10 档汉明负载（0 到 9），各档微态数服从二项式分布 C(9,ℓ)。在基准预算 B = 10 下，空载 4032 与满载 2751 的刷新比为 10 : 1，满载侧滞后 9 帧。<br>
-      路径振幅按终点求和。静态判别算符 Z_static 与跳跃算符 X_jump 非对易。Π 只保留起点与终点相同的振幅。<br>
-      Γ₁₂ 在每轴取外层现在位 n 和过去位 p，按 n + 2p 从第 0 行查四位门。2730 = 0xAAA 配对双层喉点坐标 (42,42)，三枚保持门原样重现外层 3-bit 当前空间帧 (1,1,1)。</span>
-      <span class="en">Each pair stores past then present. XOR the outer frames and append the six inner bits. Each visible pixel has 512 hidden 9-bit circulation microstates. Counting ones gives 10 Hamming load levels (0 to 9) with binomial multiplicities C(9,ℓ). At the benchmark budget B = 10, vacuum (4032) and full load (2751) have a 10 : 1 refresh ratio, with a 9-frame lag on the loaded side.<br>
-      Sum path amplitudes by destination. The static sign operator Z_static and the jump operator X_jump do not commute. Π keeps only amplitudes with matching endpoints.<br>
-      On each axis Γ₁₂ uses outer present n and outer past p to select row n + 2p, counting from bit 0 of the gate. At the two-level throat (42,42), the three hold gates of 2730 = 0xAAA reproduce the outer 3-bit current spatial frame (1,1,1).</span>
-    </div>
-    <div class="lean model"><span class="ok">MODEL</span><span class="zh">两条路径的离散干涉、波前的弯曲、经 42 的折叠和齿轮是有限模型的图示。背景保留被丢弃的通道供比较。投影后的照片无法重建这些振幅。</span><span class="en">Discrete interference between two paths, the curved front, the fold through 42 and gears illustrate a finite model. The background shows discarded channels for comparison. The projected photo alone cannot recover their amplitudes.</span></div>
-    <div class="lean argued"><span class="ok">ARGUED</span>
-      <span class="zh">文献结果，未在本书形式化。Einstein (1915/1916) 的引力理论与 Gordon (1923) 的光学度规。Heisenberg (1925/1927) 的不对易性、Feynman (1948) 的路径求和、Lüders (1951) 的投影与 Zurek (2003) 的退相干。Shannon (1938) 的开关电路、Sheffer (1913) 的通用门、von Neumann (1945/1966) 的存储程序与自复制、Wheeler (1990) 的 “It from Bit” 以及 Page &amp; Wootters (1983) 的关系时间。</span>
-      <span class="en">Literature results, unformalized here. Einstein (1915/1916) on gravity and Gordon (1923) on the optical refractive metric. Heisenberg (1925/1927) on noncommutation, Feynman (1948) on path sums, Lüders (1951) on projection and Zurek (2003) on decoherence. Shannon (1938) on switching, Sheffer (1913) on universality, von Neumann (1945/1966) on stored programs and self-reproduction, Wheeler (1990) on “It from Bit” and Page &amp; Wootters (1983) on relational time.</span>
-    </div>
-    <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">连续洛伦兹极限、连续 U(1) 相位、玻恩测度、引力反作用与异步多胞稳定性仍待解决。</span><span class="en">The Lorentz continuum limit, continuous U(1) phases, the Born measure, gravitational backreaction and asynchronous stability across cells remain open.</span> <code>prob-ch39-pure-binary-focal-continuum-lorentz-born-and-backreaction</code></span></div>
+    <div class="drawer-evidence"></div>
     <footer>
       <span class="zh"><a href="../../zh/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html" target="_top">§39.19</a> · <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">原命题 A210</a></span>
       <span class="en"><a href="../../en/ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.html" target="_top">§39.19</a> · <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">Original proposition A210</a></span>

@@ -5,6 +5,7 @@
 .stage.still #cv { cursor: default; touch-action: auto; }
 
 .logo span { color: var(--cyan); font-weight: 700; }
+.tagline em { color: var(--cyan); }
 .hud-tl .big { color: var(--sigma); }
 .hud-tl .big, .hud-tl .sub, .strip .head h2, .strip .head span, .tau, .preset .code {
   text-transform: none;

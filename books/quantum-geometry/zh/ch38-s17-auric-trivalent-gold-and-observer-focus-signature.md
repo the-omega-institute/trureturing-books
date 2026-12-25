@@ -72,7 +72,7 @@
    \mathbf{Q}_{\mathrm{phys}}(5d^8) \;=\; \operatorname{diag}\!\Bigl(-\frac{4}{7},\; -\frac{4}{7},\; +\frac{8}{7}\Bigr) \;=\; \frac{12}{7}\,\mathbf{Q}_{\mathrm{Auric}}, \qquad \mathbf{Q}_{\mathrm{Auric}} \;:=\; \hat{\mathbf{z}}\otimes\hat{\mathbf{z}} - \frac{1}{3}\mathbf{I}_3 \;=\; \operatorname{diag}\!\Bigl(-\frac{1}{3},\; -\frac{1}{3},\; +\frac{2}{3}\Bigr), \qquad \operatorname{Tr}\mathbf{Q}_{\mathrm{phys}} = \operatorname{Tr}\mathbf{Q}_{\mathrm{Auric}} = 0,
    $$
 
-   反之，若在射影三元群上施加球面哈尔旋转平均，[`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)（$r = 2 \ge 1$）证明一切非零整数自旋特征标恒等相消：
+   反之，若在射影三元群上施加球面哈尔旋转平均，则 $\kappa = \cos^2\theta$ 在密度 $\frac{2}{\pi}\sin^2\theta$ 下的矩为 $\langle\kappa^k\rangle = \frac{(2k)!}{4^k\,k!\,(k+1)!}$（`手工推导`），以这组有理数为矩的泛函把一切非零整数自旋特征标送到零（[`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)，$r = 2 \ge 1$）；无迹对称张量的旋转平均仍无迹，又与一切旋转交换，只能是 $\mathbf{I}_3$ 的零倍（`手工推导`）：
 
    $$
    \chi_2(\kappa) \;=\; E_2(\kappa) \;\approx\; 16\kappa^2 - 12\kappa + 1, \qquad \chi_2\!\left(\frac{1}{5}\right) \;=\; -\frac{19}{25}, \qquad \langle\mathbf{Q}_{\mathrm{phys}}(5d^8)\rangle_{\mathrm{Haar}} \;=\; \mathbf{0}_{3\times 3},

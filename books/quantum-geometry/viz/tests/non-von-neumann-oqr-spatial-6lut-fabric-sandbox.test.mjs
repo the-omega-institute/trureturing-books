@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { openStill, overflowX, playsAfter, session, solidPixels, stageFirstChecks, stageView, settle, viewportShare } from '../../../../tools/node/viz-testkit.mjs';
 
+const { screen } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const BOOK = 'quantum-geometry';
 const ID = 'non-von-neumann-oqr-spatial-6lut-fabric-sandbox';
 const PRESETS = [
@@ -223,7 +225,7 @@ async function meshTrace(schedule, alternate) {
 async function exactChecks() {
   await choose('preset', PRESETS[0]);
   await busTrace();
-  equal('Computed readouts use the shared NUM label', await page.locator('#readoutTier.lean.num > .ok').allTextContents(), ['NUM']);
+  equal('Computed readouts use the shared NUM label', await page.locator('#readoutTier.aside').allTextContents(), ['NUM']);
   equal('VonNeumannVM exact bus, fetch and transition counts', await readouts('busTransfers','instructionFetches','pcTransitions','vmMemory','vmProgress','vmPointer'), [
     '385', '257', '256', 'mem[0..4] · 5\nmem[5..68] · 64', '385 / 257 / 256', '69 / 4 / 1',
   ]);
@@ -315,7 +317,7 @@ async function exactChecks() {
   equal('Wall control restores the original wall and fixed point', [await row('wallC'), await row('meshCurrent')], ['0x0000000F0FD000F0', FIXED.join('\n')]);
 
   await choose('preset', PRESETS[3]);
-  equal('Proposed fabric readouts use the shared MODEL label', await page.locator('#readoutTier.lean.model > .ok').allTextContents(), ['MODEL']);
+  equal('Proposed fabric readouts use the shared MODEL label', await page.locator('#readoutTier.aside').allTextContents(), ['MODEL']);
   await choose('fabric', '0');
   equal('Stage 1 selects a resident 64-bit word and carry-free operations', [await row('fabricStage'), await row('carryFree')],
     ['u64 · 64 bit', 'AND / XOR / NOT / masked shifts']);
@@ -341,7 +343,33 @@ async function exactChecks() {
   }
 }
 
-async function languageAndControls(lang, theme) {
+async function languageAndControls(lang) {
+  equal(lang + ' uses the shared dark screen tokens throughout the lab', await page.evaluate(keys => {
+    const css = getComputedStyle(document.querySelector('#stage'));
+    const value = name => css.getPropertyValue('--' + name).trim();
+    return [css.colorScheme, value('stage-bg'), value('cyan'), ...keys.map(key => value('tr-' + key))];
+  }, Object.keys(screen)), ['dark', screen.stage, screen.cyan, ...Object.values(screen)]);
+  equal('The root uses the shared screen colors', await page.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    const keys = ['void', 'stage', 'panel-solid', 'sheet', 'ink', 'dim', 'cyan', 'magenta', 'amber', 'ok', 'warn', 'violet', 'sigma'];
+    return keys.filter(key => root.getPropertyValue('--tr-' + key).trim() !== tokens[key]);
+  }, screen), []);
+  equal('The lab has the required header, controls, stage and readouts', await page.evaluate(() => [
+    '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.langs [data-lang-set="zh"] .zh',
+    'aside.col.deck #presets', '#stage .scan', '#stage .vig', '#tour', 'aside.col.side dl.ro',
+  ].filter(selector => !document.querySelector(selector))), []);
+  equal('The stage has four corner brackets', await page.locator('#stage .bracket').count(), 4);
+  check('The sidebar shows evidence', await page.locator('aside.col.side .lean:visible').count() > 0);
+  equal('No palette, paper theme or expanded stage', await page.locator('#palette, .tr-paper, #stage.is-expanded').count(), 0);
+  check('The sidebar exposes the evidence tiers and links also available in the theory sheet', await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    const links = [...document.querySelectorAll('.side #evidence [data-lean-gid]')];
+    const sheet = document.querySelector('#drawer[hidden] .sheet[role="dialog"]');
+    return new Set(ids).size === ids.length && links.length > 0 && links.every(a =>
+      a.checkVisibility() && [...sheet.querySelectorAll('[data-lean-gid]')].some(b =>
+        a.dataset.leanGid === b.dataset.leanGid && a.href === b.href)) &&
+      ['num', 'model', 'argued', 'open'].every(tier => document.querySelector('#evidence .lean.' + tier)?.checkVisibility());
+  }));
   equal(lang + ' opens with all five presets', [await page.locator('html').getAttribute('lang'), await page.locator('[data-preset]').evaluateAll((buttons) => buttons.map((button) => button.dataset.preset)), await activePreset()],
     [lang === 'zh' ? 'zh-CN' : 'en', PRESETS, PRESETS[0]]);
   const activeLabels = lang === 'zh'
@@ -385,7 +413,7 @@ async function languageAndControls(lang, theme) {
       }
       return { swatch, swatches, evidence, painted: [...painted] };
     }, activeLabels[index]);
-    check(theme + ' ' + activeLabels[index] + ' has a distinct blue swatch painted in the scene',
+    check(lang + ' ' + activeLabels[index] + ' has a distinct blue swatch painted in the scene',
       palette.swatch && palette.painted.includes(palette.swatch)
       && Number(palette.swatch.match(/\d+/g)[2]) > Number(palette.swatch.match(/\d+/g)[1])
       && new Set(palette.swatches).size === palette.swatches.length
@@ -397,17 +425,19 @@ async function languageAndControls(lang, theme) {
   equal(lang + ' switches language in place', [await page.locator('html').getAttribute('lang'), await activePreset()], [lang === 'zh' ? 'en' : 'zh-CN', PRESETS[0]]);
   await choose('lang-set', lang);
   equal(lang + ' restores title', await page.locator('#stageTitle').textContent(), title);
+  check('The lab is in standalone mode', await page.evaluate(() => !TRV.embed));
+  equal('The standalone lab has exactly one #infoBtn', await page.locator('[id="infoBtn"]').count(), 1);
+  equal('The theory button is in the sidebar evidence panel', await page.locator('aside.col.side #evidence #infoBtn').count(), 1);
   equal(lang + ' has one named evidence entry in the lab sidebar',
-    [await page.locator('#infoBtn').count(), await page.locator('.side #evidence').getByRole('button', { name: lang === 'zh' ? '证据' : 'Evidence', exact: true }).count()],
-    [1, 1]);
+    await page.locator('.side #evidence').getByRole('button', { name: lang === 'zh' ? '理论接口' : 'Theory interface', exact: true }).count(), 1);
   const response = page.waitForResponse(LOCK_ASSET);
   await page.locator('#infoBtn').click();
   const lock = await (await response).json();
   const drawer = page.locator('#drawer');
-  equal(lang + ' shows the shared numerical, model and open-question evidence boxes',
+  equal(lang + ' shows the shared numerical, model, argued and open-question evidence boxes',
     await drawer.locator('.basis .lean').evaluateAll(boxes =>
       boxes.map(box => [box.className, box.querySelector('.ok')?.textContent, box.querySelector('.' + TRV.lang())?.checkVisibility()])),
-    [['lean num', 'NUM', true], ['lean model', 'MODEL', true], ['lean open', 'OPEN', true]]);
+    [['lean num', 'NUM', true], ['lean model', 'MODEL', true], ['lean argued', 'ARGUED', true], ['lean open', 'OPEN', true]]);
   const provenance = drawer.locator('#axiomProvenance');
   await provenance.waitFor();
   const scope = await drawer.locator('#axiomScope a[data-lean-gid]').evaluateAll(links =>
@@ -424,9 +454,26 @@ async function languageAndControls(lang, theme) {
     const [red, green, blue] = getComputedStyle(badge).color.match(/\d+/g).map(Number);
     return green > red && green > blue;
   });
-  check(theme + ' keeps the formal evidence badge green', evidenceColor);
+  check(lang + ' keeps the formal evidence badge green', evidenceColor);
+  const appState = () => page.locator('#app').evaluate(el => [el.inert, el.getAttribute('aria-hidden')]);
+  equal(lang + ' makes the background inert and hidden', await appState(), [true, 'true']);
+  check(lang + ' opens a centered modal dialog', await page.evaluate(() => {
+    const sheet = document.querySelector('div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]');
+    if (!sheet?.checkVisibility()) return false;
+    const r = sheet.getBoundingClientRect();
+    return Math.abs(r.left + r.right - innerWidth) <= 2 && Math.abs(r.top + r.bottom - innerHeight) <= 2;
+  }));
+  const focused = element => element.evaluate(el => document.activeElement === el);
+  const close = page.locator('#drawer #closeInfo');
+  check(lang + ' focuses Close on opening', await focused(close));
+  await page.keyboard.press('Shift+Tab');
+  check(lang + ' Shift+Tab wraps to the last visible drawer link', await focused(page.locator('#drawer a[href]:visible').last()));
+  await page.keyboard.press('Tab');
+  check(lang + ' Tab wraps back to Close', await focused(close));
   await page.keyboard.press('Escape');
-  equal(lang + ' closes the evidence drawer', await drawer.isVisible(), false);
+  equal(lang + ' Escape closes the drawer and restores the app and opener focus',
+    [await page.locator('#drawer').isHidden(), ...await appState(), await focused(page.locator('#infoBtn'))],
+    [true, false, null, true]);
   await page.locator('#rew').click();
   equal(lang + ' rewind resets the clock', await page.locator('#tau').textContent(), '0 / 385');
   check(lang + ' play advances the clock', await playsAfter(page, () => page.locator('#play').click()));
@@ -463,7 +510,7 @@ async function citedFigureChecks() {
       const tag = `${preset} cited figure at ${width} × 500`;
       equal(tag + ' opens the cited preset', await figure.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset'), preset);
       equal(tag + ' keeps lab-only controls out of the frame',
-        await figure.locator('#inspector:visible, #inspectBtn:visible, #infoBtn:visible, #stageHandle:visible').count(), 0);
+        await figure.locator('#inspector:visible, #inspectBtn:visible, #infoBtn:visible').count(), 0);
       await figure.locator('#stage').press('e');
       check(tag + ' keeps the evidence drawer closed on E', !(await figure.locator('#drawer').isVisible()));
       const stage = await figure.locator('#stage').evaluate(element => ({
@@ -568,19 +615,14 @@ async function narrowEmbedEvidenceCheck() {
     const inspect = embed.locator('#inspectBtn');
     const evidence = embed.locator('#evidence #infoBtn');
     const drawer = embed.locator('#drawer');
-    check('Narrow lab embed starts with an available inspector toggle and closed panel',
-      await inspect.isVisible() && !(await evidence.isVisible()));
+    check('The narrow embed exposes evidence and a shortcut to the inputs', await inspect.isVisible() && await evidence.isVisible());
     await inspect.press('Enter');
-    check('Narrow lab embed opens the inspector with evidence and input controls',
-      await evidence.isVisible() && await embed.locator('#corruptPtr').isVisible() && await embed.locator('#infoBtn:focus').count() === 1);
+    check('The shortcut focuses the first input in the deck', await embed.locator('#ctlPanel #corruptPtr:focus').count() === 1);
     await embed.keyboard.press('e');
     check('Narrow lab embed opens evidence with E', await drawer.isVisible());
     await embed.keyboard.press('Escape');
     await embed.locator('#infoBtn:focus').waitFor();
-    check('First Escape closes the drawer and returns focus to evidence', !(await drawer.isVisible()) && await evidence.isVisible());
-    await embed.keyboard.press('Escape');
-    check('Second Escape closes the inspector and returns focus to its toggle',
-      !(await evidence.isVisible()) && await embed.locator('#inspectBtn:focus[aria-expanded="false"]').count() === 1);
+    check('Escape closes the drawer and returns focus to evidence', !(await drawer.isVisible()) && await evidence.isVisible());
   } finally {
     await embed.context().close();
   }
@@ -614,9 +656,9 @@ try {
   await lutPlaybackChecks();
   await citedFigureChecks();
   let lock;
-  for (const [lang, theme] of [['zh', 'dark'], ['en', 'light']]) {
-    await T.goto(BOOK, ID, '?lang=' + lang + '&theme=' + theme);
-    lock = await languageAndControls(lang, theme);
+  for (const lang of ['zh', 'en']) {
+    await T.goto(BOOK, ID, '?lang=' + lang);
+    lock = await languageAndControls(lang);
   }
   await missingMeasurementCheck(lock);
   await narrowEmbedEvidenceCheck();

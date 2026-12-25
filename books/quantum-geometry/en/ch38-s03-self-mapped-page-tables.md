@@ -146,7 +146,7 @@ We archive the contrast between these two terminal pointer trajectories below:
 
 | Terminal Pointer Trajectory (`MODEL`) | Slot-`0` Status & Angular Path | 1D Idempotent Base Projection | `TLB` Cache Fate & Next Cycle |
 | :--- | :--- | :--- | :--- |
-| **A. Unmapped Continuous Horizon Crash** | No `p = *p` entry; slides continuously into $\theta = 90^\circ$ as $\det G_M \to 0$ (`Literature`) | $\cos 90^\circ = 0 \implies \mathtt{ptr = NULL}$ | Triggers `GC Wipe` flushing private table $T$ and cold-boot `0x0000` reallocation (amnesic reset) |
+| **A. Unmapped Continuous Horizon Crash** | No `p = *p` entry; slides continuously into $\theta = 90^\circ$ as $\det G_M \to 0$ (`MODEL`) | $\cos 90^\circ = 0 \implies \mathtt{ptr = NULL}$ | Triggers `GC Wipe` flushing private table $T$ and cold-boot `0x0000` reallocation (amnesic reset) |
 | **B. Recursive Self-Mapped Indirection** | Slot `0` locks `P[0] = addr(P)`; climbs discrete steps $\eta_k = \eta_0 + k\Delta\eta$ | $\forall k \in \mathbb{N},\; \cos\theta_k = \operatorname{sech}\eta_k > 0$ ([@thm-ch38-discrete-sech-positive], `LEAN ✓`; the `ptr != NULL` reading is `MODEL`) | `MODEL` additionally keeps $100\%$ of the root entry resident, retains memory, and supplies indices reaching the full QRAM |
 :::
 

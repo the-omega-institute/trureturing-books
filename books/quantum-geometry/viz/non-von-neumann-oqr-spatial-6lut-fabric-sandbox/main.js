@@ -451,7 +451,7 @@ function processor(g, current, queue, waiting, width, top, height, C, text, L) {
   text(mid, y(0.958), 'RAM · mem[5…68]', C.cyan);
 }
 
-function trafficPlot(cv, sweep, current, C, L) {
+function trafficPlot(cv, sweep, current, C) {
   if (!cv.clientWidth) return;
   const max = Number(sweep.at(-1).bus), n = Number(sweep.at(-1).fetches);
   const g = TRV.kit.plot(cv, {x:[0,n], y:[0,max], pad:[32,82,11,14]});
@@ -464,7 +464,7 @@ function trafficPlot(cv, sweep, current, C, L) {
   g.dot(x,y,C.gold,3.5);
   g.text(n,max,'VM · ' + max,C.cyan,{dx:10});
   g.text(n,0,'~w · 0',C.active,{dx:10});
-  g.text(0,max,L('累计传输 / 取指','Words / fetches'),C.white,{dx:6,dy:7});
+
   g.text(n,0,n,C.white,{align:'right',dy:9});
 }
 
@@ -579,6 +579,8 @@ function mount() {
   const tau = $('tau');
   const root = document.documentElement;
   const camera = { yaw: -0.52, pitch: 0.29 };
+  const summary = document.querySelector('.formula-rail');
+  if (TRV.figure || TRV.shot) $('legend').before(summary);
   const captions = [$('laneA'), $('laneB'), $('laneC')];
   const colorNames = {
     gold: '--amber', cyan: '--cyan', active: '--tr-blue', violet: '--violet', red: '--magenta',
@@ -595,7 +597,6 @@ function mount() {
   let displayed = -1;
   let pulseThrough = 0;
   const kleinButton = $('kleinRing');
-  let previousFocus;
   let lutBatches;
   function hitAddress(hit) {
     if (!lutBatches || !hit?.id.startsWith('0-')) return undefined;
@@ -643,8 +644,13 @@ function mount() {
     if (!W || !H) return;
     const g = kit.plot(cv, { x: [0, W], y: [H, 0], pad: [0, 0, 0, 0] });
     const thumb = TRV.thumbMode, narrow = W < 510;
-    const top = thumb ? 0 : stage.querySelector('.hud-tl').offsetHeight + 21;
-    const h = Math.max(96, H - top - (thumb ? 0 : Math.max(36, $('legend').offsetHeight + 18)));
+    TRV.hudFit();
+    const title = stage.querySelector('.hud-tl');
+    const top = TRV.thumbMode ? 0 : title.offsetTop + title.offsetHeight + 12;
+    const legend = $('legend');
+    const showSummary = TRV.figure || TRV.shot;
+    if (showSummary) summary.style.bottom = (legend.offsetHeight + 16) + 'px';
+    const h = Math.max(96, (thumb ? H : (showSummary ? summary : legend).offsetTop - 8) - top);
     const text = (x, y, value, color = C.white, size = narrow ? 10 : 12, align = 'center') => {
       if (!thumb) g.text(x, y, String(value), color, { size, align });
     };
@@ -733,7 +739,7 @@ function mount() {
         }
       }
       if (!thumb) text(c, top + h - foot + 3, L('64 位 · 搬运 0', '64 bits · 0 moves'), C.active);
-      trafficPlot($('traffic'), sweep, current, C, L);
+      trafficPlot($('traffic'), sweep, current, C);
     } else if (id === LUT) {
       const width = W * 0.34;
       caption(1, W / 2, 'SRAM · m=' + m, width);
@@ -856,16 +862,14 @@ function mount() {
     $('legend').replaceChildren(...leg[state.preset].map(([role, zh, en]) => {
       const span = document.createElement('span');
       const swatch = document.createElement('i');
+      swatch.className = 'sw box';
       swatch.style.backgroundColor = colors[role];
       span.append(swatch, L(zh, en));
       return span;
     }));
     root.dataset.activePreset = state.preset;
     const numerical = [EDVAC, LUT, MESH].includes(state.preset);
-    const readoutTier = $('readoutTier');
-    readoutTier.classList.toggle('num', numerical);
-    readoutTier.classList.toggle('model', !numerical);
-    setText(readoutTier.querySelector('.ok'), numerical ? 'NUM' : 'MODEL');
+    setText($('readoutTier'), numerical ? 'NUM' : 'MODEL');
   }
 
   // Each key has a stable DOM ID for inspecting the precise simulation value.
@@ -886,6 +890,7 @@ function mount() {
       dd.textContent = String(value);
       entry.append(dt, dd);
       if (id === (state.preset === MATRIX ? 'architecture4' : visible[0])) entry.className = 'key';
+      else if (String(value).length > 12) entry.className = 'wide';
       return [id, entry];
     }));
     $('readouts').replaceChildren(...visible.map(id => entries.get(id)));
@@ -904,6 +909,7 @@ function mount() {
     if (state.preset === EDVAC) {
       const base = sweep.at(-1);
       const current = vm[frame];
+      setText($('trafficMeta'), current.bus + ' / ' + current.fetches);
       const selected = klein(state.operator);
       failure = current.fault;
       equation = base.bus + L(' 次总线传输 / ', ' bus transfers / ') + base.fetches
@@ -1041,7 +1047,7 @@ function mount() {
   function controls() {
     for (const id of Object.values(controlIds)) $(id).hidden = id !== controlIds[state.preset];
     $('kleinToggle').hidden = ![EDVAC, LUT].includes(state.preset);
-    $('traffic').parentElement.hidden = state.preset !== EDVAC;
+    $('trafficStrip').hidden = state.preset !== EDVAC;
     $('corruptPtr').setAttribute('aria-pressed', String(state.corrupt));
     $('kleinToggle').setAttribute('aria-pressed', String(state.operator));
     kleinButton.setAttribute('aria-pressed', String(state.operator));
@@ -1119,28 +1125,11 @@ function mount() {
   }
   $('rew').addEventListener('click', reset);
   $('step').addEventListener('click', () => setFrame(displayed + 1));
-  const handle = $('stageHandle');
-  function expand(on) {
-    stage.classList.toggle('is-expanded', on);
-    handle.setAttribute('aria-expanded', String(on));
-    handle.dataset.ariaZh = on ? '收起舞台' : '展开舞台';
-    handle.dataset.ariaEn = on ? 'Collapse stage' : 'Expand stage';
-    handle.setAttribute('aria-label', L(handle.dataset.ariaZh, handle.dataset.ariaEn));
-    handle.firstElementChild.textContent = on ? '↙' : '⛶';
-    sc.refresh();
-  }
-  handle.addEventListener('click', () => expand(!stage.classList.contains('is-expanded')));
-  const inspector = $('inspector');
-  const inspectBtn = $('inspectBtn');
-  const infoBtn = $('infoBtn');
-  function inspect(open) {
-    const focusWasInside = inspector.contains(document.activeElement);
-    inspector.classList.toggle('inspector-open', open);
-    inspectBtn.setAttribute('aria-expanded', String(open));
-    if (open) infoBtn.focus({ preventScroll: true });
-    else if (focusWasInside) inspectBtn.focus({ preventScroll: true });
-  }
-  inspectBtn.addEventListener('click', () => inspect(!inspector.classList.contains('inspector-open')));
+  $('resetView').addEventListener('click', () => sc.view([camera.yaw, camera.pitch, 1], 250));
+  $('inspectBtn').addEventListener('click', () => {
+    const input = [...$('ctlPanel').querySelectorAll('button, select, input')].find(el => el.offsetWidth);
+    input?.focus();
+  });
 
   const drawer = $('drawer');
   let axiomMeasurement;
@@ -1173,40 +1162,55 @@ function mount() {
     }
   }
 
-  function openDrawer() {
-    if (TRV.figure || drawer.open) return;
-    clock.pause();
-    previousFocus = document.activeElement;
-    drawer.hidden = false;
-    drawer.showModal();
-    axiomMeasurement ??= showAxiomProvenance();
+  // Copy only the evidence boxes, preserving the publisher's pinned links.
+  function copyBox(box) {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute('id');
+    for (const child of copy.querySelectorAll('[id]')) child.removeAttribute('id');
+    return copy;
   }
-  function closeDrawer() {
-    drawer.close();
-    drawer.hidden = true;
+  for (const box of $('evidence').querySelectorAll('.lean')) $('drawerBasis').append(copyBox(box));
+  for (const box of drawer.querySelectorAll('[data-featured]')) $('evidence').append(copyBox(box));
+
+  const theory = TRV.drawer({ drawer, open: $('infoBtn'), close: $('closeInfo') });
+  const appEl = $('app');
+  function syncDrawerModal() {
+    if (!drawer.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      clock.pause();
+      axiomMeasurement ??= showAxiomProvenance();
+    } else {
+      // TRV.drawer first tries to focus the opener while its parent is still inert.
+      const wasInert = appEl.inert;
+      appEl.inert = false;
+      appEl.removeAttribute('aria-hidden');
+      if (wasInert) $('infoBtn').focus({ preventScroll: true });
+    }
   }
-  infoBtn.addEventListener('click', openDrawer);
-  $('closeInfo').addEventListener('click', closeDrawer);
-  drawer.addEventListener('click', (event) => { if (event.target === drawer) closeDrawer(); });
-  drawer.addEventListener('close', () => {
-    previousFocus?.focus({ preventScroll: true });
+  new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  drawer.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key.toLowerCase() === 'e') theory.close();
   });
+  document.addEventListener('keydown', event => {
+    if (drawer.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1), active = document.activeElement;
+    if (!targets.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+    if (!drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     const key = event.key.toLowerCase();
-    if (drawer.open) {
-      if (key === 'escape' || key === 'e') {
-        event.preventDefault();
-        closeDrawer();
-      }
-      return;
-    }
-    if (key === 'escape') {
-      if (inspector.classList.contains('inspector-open')) inspect(false);
-      else if (stage.classList.contains('is-expanded')) expand(false);
-      return;
-    }
+    if (theory.isOpen()) return;
     if (event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
     const space = key === ' ' || event.code === 'Space';
     if (space) {
@@ -1223,7 +1227,7 @@ function mount() {
       reset();
     } else if (key === 'e') {
       event.preventDefault();
-      if (!event.repeat) openDrawer();
+      if (!event.repeat && !TRV.figure && !TRV.still) theory.open();
     } else if (key === 's' || key === 'arrowright' || key === 'arrowleft') {
       event.preventDefault();
       setFrame(displayed + (key === 'arrowleft' ? -1 : 1));
@@ -1243,7 +1247,7 @@ function mount() {
     presets: Object.freeze([...presetIds]),
     getState: () => ({
       ...state, frame: displayed, playing: clock.playing, lang: TRV.lang(),
-      theme: root.dataset.theme, embed: TRV.embed
+      embed: TRV.embed
     }),
     renderNow: () => { sc.refresh(); paint.now(); }
   });

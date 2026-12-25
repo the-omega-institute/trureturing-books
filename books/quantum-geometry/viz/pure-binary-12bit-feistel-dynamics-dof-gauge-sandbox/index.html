@@ -5,59 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>OMEGA//FEISTEL-DOF-12 · 十二位可逆动力学</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="style.css">
   <script src="../assets/shell.js"></script>
   <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox">
-<div class="app lab">
+<div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1>OMEGA<span>//</span>FEISTEL-DOF-12</h1>
-      <p class="tagline"><span class="zh">六位私有改写，第一拍同路，第二拍分岔。</span><span class="en">Six private bits leave the first step intact and steer the second.</span></p>
+      <h1 class="logo" data-text="OMEGA//FEISTEL-DOF-12">OMEGA<b>//</b>FEISTEL-DOF-12</h1>
+      <div class="tagline"><span class="zh">十二位可逆动力学 · <em>六位私有改写，第一拍同路，第二拍分岔。</em></span><span class="en">Reversible dynamics · <em>Six private bits leave the first step intact and steer the second.</em></span></div>
     </div>
-    <div class="status"><span>§38.53 / A211</span>
+    <div class="status">
+      <span class="pill hot" id="livePill"></span>
+      <span class="pill">§38.53 · A211</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button><button data-lang-set="en" aria-label="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-  <aside class="deck" id="rail">
-    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
-    <div class="presets cards" id="presets">
-      <button class="preset" type="button" data-preset="three-tier-3plus3plus6-dof-permission-locks" aria-pressed="false">
-        <kbd>01</kbd><span class="code">3 + 3 + 6</span>
-        <span class="cn zh">三层写入权限</span><span class="cn en">Who can write each bit?</span>
-      </button>
-      <button class="preset" type="button" data-preset="feistel-leapfrog-4096-bijection-and-four-gates" aria-pressed="false">
-        <kbd>02</kbd><span class="code">Φ ↔ Φ⁻¹</span>
-        <span class="cn zh">四种门与可逆跳步</span><span class="cn en">Reverse the four gates</span>
-      </button>
-      <button class="preset" type="button" data-preset="gauge-invisibility-tick1-and-8way-fanout-tick2" aria-pressed="false">
-        <kbd>03</kbd><span class="code">64 → 8</span>
-        <span class="cn zh">第二拍的八个方向</span><span class="cn en">Eight ways out on tick two</span>
-      </button>
-      <button class="preset" type="button" data-preset="landauer-bijection-vs-irreversible-erasure-heat" aria-pressed="false">
-        <kbd>04</kbd><span class="code">64 ⇄ 32</span>
-        <span class="cn zh">擦掉一位的代价</span><span class="cn en">The cost of erasing a bit</span>
-      </button>
-      <button class="preset" type="button" data-preset="bandwidth-proper-time-tax-and-causal-accountability" aria-pressed="false">
-        <kbd>05</kbd><span class="code">B = 14</span>
-        <span class="cn zh">改写预算与固有时</span><span class="cn en">A budget for proper time</span>
-      </button>
-    </div>
-    <p class="note" id="presetNote"></p>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="three-tier-3plus3plus6-dof-permission-locks" aria-pressed="false">
+          <span class="code">01 · 3 + 3 + 6</span>
+          <span class="cn zh">三层写入权限</span><span class="cn en">Who can write each bit?</span>
+        </button>
+        <button class="preset" type="button" data-preset="feistel-leapfrog-4096-bijection-and-four-gates" aria-pressed="false">
+          <span class="code">02 · Φ ↔ Φ⁻¹</span>
+          <span class="cn zh">四种门与可逆跳步</span><span class="cn en">Reverse the four gates</span>
+        </button>
+        <button class="preset" type="button" data-preset="gauge-invisibility-tick1-and-8way-fanout-tick2" aria-pressed="false">
+          <span class="code">03 · 64 → 8</span>
+          <span class="cn zh">第二拍的八个方向</span><span class="cn en">Eight ways out on tick two</span>
+        </button>
+        <button class="preset" type="button" data-preset="landauer-bijection-vs-irreversible-erasure-heat" aria-pressed="false">
+          <span class="code">04 · 64 ⇄ 32</span>
+          <span class="cn zh">擦掉一位的代价</span><span class="cn en">The cost of erasing a bit</span>
+        </button>
+        <button class="preset" type="button" data-preset="bandwidth-proper-time-tax-and-causal-accountability" aria-pressed="false">
+          <span class="code">05 · B = 14</span>
+          <span class="cn zh">改写预算与固有时</span><span class="cn en">A budget for proper time</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <div id="controls">
+        <label for="delta"><span class="zh">私有改写 Δ</span><span class="en">Private rewrite Δ</span><output id="value" for="delta"></output></label>
+        <input id="delta" type="range" min="0" max="63" step="1">
+        <div id="bits" class="chips"></div>
+        <div id="locks">
+          <button class="chip" type="button" id="tamper" aria-pressed="false"><span class="zh">试改过去的最低位</span><span class="en">Tamper with past bit 0</span></button>
+        </div>
+        <div id="gates" hidden>
+          <label for="gate"><span class="zh">三轴同门</span><span class="en">Gate on all three axes</span></label>
+          <select id="gate"></select>
+          <div class="chips">
+            <button class="chip" id="inverse" type="button" aria-label="反向还原" data-aria-en="Trace the inverse">Φ⁻¹</button>
+          </div>
+          <div class="chips" id="gateSeeds">
+            <button class="chip" id="rest" type="button" data-word="2688"><span class="zh">不动点</span><span class="en">Fixed point</span> 2688</button>
+            <button class="chip" type="button" data-word="2733">(5,5,42) 2733</button>
+          </div>
+        </div>
+        <div id="boundary">
+          <label for="ext"><span class="zh">边界输入 E</span><span class="en">Boundary input E</span><output id="external" for="ext"></output></label>
+          <input type="range" id="ext" min="0" max="7" step="1" value="0">
+        </div>
+      </div>
+    </section>
   </aside>
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-labelledby="title" aria-describedby="caption result" aria-keyshortcuts="a d w s + - r">
-      <canvas class="fill" id="cv" role="img" aria-labelledby="title" aria-describedby="caption result"></canvas>
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title" aria-describedby="caption result"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl">
-        <strong class="big" id="title"></strong><span id="caption"></span>
+        <strong class="big" id="title"></strong><span class="sub" id="caption"></span>
         <div id="staircase" hidden><span id="masks"></span> · <strong id="drop"></strong></div>
       </div>
       <button class="handle" type="button" id="stageHandle" role="slider" aria-label="私有改写" data-aria-en="Private rewrite" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+      <div class="hud-tr" id="stops" role="group" aria-label="对照" data-aria-en="Compare">
+        <div id="writes" hidden>
+          <button class="chip" data-tamper="0"><span class="zh">写入私有位</span><span class="en">Write private bits</span></button>
+          <button class="chip" data-tamper="1"><span class="zh">试改过去</span><span class="en">Alter the past</span></button>
+        </div>
+        <div id="modes" hidden>
+          <button class="chip" data-mode="0">00</button><button class="chip" data-mode="1">01</button>
+          <button class="chip" data-mode="2">10</button><button class="chip" data-mode="3">11</button>
+        </div>
+        <div id="direction" hidden>
+          <button class="chip" data-inverse="0"><span class="zh">正向</span><span class="en">Forward</span></button>
+          <button class="chip" data-inverse="1"><span class="zh">逆向</span><span class="en">Inverse</span></button>
+        </div>
+        <div id="seeds" hidden>
+          <button class="chip" data-seed="2712">2712</button><button class="chip" data-seed="2714">2714</button>
+        </div>
+        <div id="ticks" hidden>
+          <button class="chip" data-tick="1"><span class="zh">第一拍</span><span class="en">Tick 1</span></button>
+          <button class="chip" data-tick="2"><span class="zh">第二拍</span><span class="en">Tick 2</span></button>
+        </div>
+        <div id="maps" hidden>
+          <button class="chip" data-erase="1"><span class="zh">擦除 <small>32 对，损失 1 位</small></span><span class="en">Erasure <small>32 pairs, 1 bit lost</small></span></button>
+          <button class="chip" data-erase="0"><span class="zh">双射 <small>64 个像，损失 0 位</small></span><span class="en">Bijection <small>64 images, 0 loss</small></span></button>
+        </div>
+        <div id="budgets" hidden>
+          <button class="chip" data-delta="0">Δ 0</button><button class="chip" data-delta="1">Δ 1</button>
+          <button class="chip" data-delta="13">Δ 13</button><button class="chip" data-delta="63">Δ 63</button>
+        </div>
+      </div>
       <div class="hud-bl">
         <table id="spectrum" hidden>
           <thead><tr id="weightRow"><th scope="row">w</th></tr></thead>
@@ -69,34 +133,10 @@
         <output id="result"></output><div id="legend"></div>
       </div>
     </div>
-    <div class="strip" id="stops" role="group" aria-label="对照" data-aria-en="Compare">
-      <div id="writes" hidden>
-        <button class="chip" data-tamper="0"><span class="zh">写入私有位</span><span class="en">Write private bits</span></button>
-        <button class="chip" data-tamper="1"><span class="zh">试改过去</span><span class="en">Alter the past</span></button>
-      </div>
-      <div id="modes" hidden>
-        <button class="chip" data-mode="0">00</button><button class="chip" data-mode="1">01</button>
-        <button class="chip" data-mode="2">10</button><button class="chip" data-mode="3">11</button>
-      </div>
-      <div id="direction" hidden>
-        <button class="chip" data-inverse="0"><span class="zh">正向</span><span class="en">Forward</span></button>
-        <button class="chip" data-inverse="1"><span class="zh">逆向</span><span class="en">Inverse</span></button>
-      </div>
-      <div id="seeds" hidden>
-        <button class="chip" data-seed="2712">2712</button><button class="chip" data-seed="2714">2714</button>
-      </div>
-      <div id="ticks" hidden>
-        <button class="chip" data-tick="1"><span class="zh">第一拍</span><span class="en">Tick 1</span></button>
-        <button class="chip" data-tick="2"><span class="zh">第二拍</span><span class="en">Tick 2</span></button>
-      </div>
-      <div id="maps" hidden>
-        <button class="chip" data-erase="1"><span class="zh">擦除 <small>32 对，损失 1 位</small></span><span class="en">Erasure <small>32 pairs, 1 bit lost</small></span></button>
-        <button class="chip" data-erase="0"><span class="zh">双射 <small>64 个像，损失 0 位</small></span><span class="en">Bijection <small>64 images, 0 loss</small></span></button>
-      </div>
-      <div id="budgets" hidden>
-        <button class="chip" data-delta="0">Δ 0</button><button class="chip" data-delta="1">Δ 1</button>
-        <button class="chip" data-delta="13">Δ 13</button><button class="chip" data-delta="63">Δ 63</button>
-      </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" id="back" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">▶</button>
     </div>
     <div class="strip">
       <section class="panel">
@@ -104,78 +144,61 @@
         <canvas id="trend" role="img" aria-labelledby="question summary"></canvas>
       </section>
     </div>
-    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiments">
-      <button class="tbtn" id="back" data-tour="prev" aria-label="上一张" data-aria-en="Previous experiment">‹</button>
-      <div class="what"></div>
-      <button class="tbtn" data-tour="next" aria-label="下一张" data-aria-en="Next experiment">›</button>
-    </nav>
   </main>
-  <aside class="side" id="evidence">
-    <button class="chip" type="button" id="infoBtn" aria-label="原理与依据" data-aria-en="Principles and evidence" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span></button>
-    <section class="panel sec" id="controls">
-      <label for="delta"><span class="zh">私有改写 Δ</span><span class="en">Private rewrite Δ</span><output id="value" for="delta"></output></label>
-      <input id="delta" type="range" min="0" max="63" step="1">
-      <div id="bits" class="chips"></div>
-      <div id="locks">
-        <button class="chip" type="button" id="tamper" aria-pressed="false"><span class="zh">试改过去的最低位</span><span class="en">Tamper with past bit 0</span></button>
-      </div>
-      <div id="gates" hidden>
-        <label for="gate"><span class="zh">三轴同门</span><span class="en">Gate on all three axes</span></label>
-        <select id="gate"></select>
-        <div class="chips">
-          <button class="chip" id="inverse" type="button" aria-label="反向还原" data-aria-en="Trace the inverse">Φ⁻¹</button>
-        </div>
-        <div class="chips" id="gateSeeds">
-          <button class="chip" id="rest" type="button" data-word="2688"><span class="zh">不动点</span><span class="en">Fixed point</span> 2688</button>
-          <button class="chip" type="button" data-word="2733">(5,5,42) 2733</button>
-        </div>
-      </div>
-      <div id="boundary">
-        <label for="ext"><span class="zh">边界输入 E</span><span class="en">Boundary input E</span><output id="external" for="ext"></output></label>
-        <input type="range" id="ext" min="0" max="7" step="1" value="0">
-      </div>
-    </section>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
       <p class="note" id="detail"></p>
+      <p class="note"><b>NUM</b> · <span id="audit"></span></p>
     </section>
-    <div class="lean num"><span class="ok">NUM</span><span id="audit"></span></div>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" aria-label="理论接口" data-aria-en="Theory interface" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">固定 E 和 Δ，穷举 4096 个输入。八向计数只在第一拍改写。双射保留 64 个像。低位清零产生 32 对碰撞，剩 32 个偶数像。均匀输入损失 1 位熵，已知低位为 0 时损失 0 位。</span><span class="en">All 4096 inputs are checked at fixed E and Δ. The octant count uses one rewrite on the first tick. A bijection preserves 64 images. Resetting the low bit leaves 32 even images in 32 collision pairs. Uniform inputs lose 1 bit of entropy. A known zero low bit loses none.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型在当拍把 Δ 读作内部规范自由度；任何非零 Δ 都会在某个公开位置改变下一拍的公开步进，所以它不是真正的规范冗余，而是迟一拍才显露的私有控制输入。可逆演化经喉道 42 将守恒位路由至子视界或未饱和的环境，射线示意这一过程。翻转带宽限制刷新，类比固有时膨胀。</span><span class="en">Within one tick the model reads Δ as internal gauge freedom. Every nonzero Δ changes the next public step at some public position, so Δ is a private control input that shows itself one tick late, not a true gauge redundancy. The rays illustrate routing a conserved bit through throat 42 to a sub-horizon region or an unsaturated environment in reversible dynamics. Limited flip bandwidth slows refreshes, an analogy for proper-time dilation.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><div>
+        <span class="zh">文献结果</span><span class="en">Literature</span>
+        <p>Verlet 1967 · Feistel 1973 · Toffoli 1980 · Fredkin &amp; Toffoli 1982</p>
+        <p>Weyl 1929 · Yang &amp; Mills 1954</p>
+        <p>Landauer 1961 · Bennett 1973<br><span class="zh">与温度为 T 的平衡热浴耦合时，擦除 1 位逻辑熵的散热下界为 kᵦT ln 2。</span><span class="en">With an equilibrium bath at temperature T, erasing 1 bit of logical entropy dissipates at least kᵦT ln 2 of heat.</span></p>
+        <p>Sheffer 1913 · von Neumann 1945/1966</p>
+      </div></div>
+      <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">多胞辛规范连续极限、跨喉热流定标与深层 6K 位活性分类</span><span class="en">Many-cell symplectic gauge limits, cross-throat heat calibration and deep 6K-bit liveness classification</span><br><code>prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer</code></div></div>
+    </section>
   </aside>
-  <footer class="rail bar">
+  <footer class="rail">
     <div class="transport">
       <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Rewind">↺</button>
       <button class="tbtn" id="play" aria-pressed="false" aria-label="播放">▶</button>
       <button class="tbtn" id="step" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">⌖</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
     </div>
     <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="逐个改写" data-aria-en="Scan rewrites"></div>
-    <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">⌖</button>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span>
+    </div>
   </footer>
 </div>
-<dialog id="drawer" aria-labelledby="drawerTitle" hidden>
-  <section class="sheet">
-    <header><h2 id="drawerTitle"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span> · §38.53 / A211</h2>
-      <button class="chip" id="closeInfo" aria-label="关闭" data-aria-en="Close" autofocus>✕</button>
-    </header>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">原理与依据</span><span class="en">Principles and evidence</span> · §38.53 / A211</h2>
+      <button class="chip" id="closeInfo" aria-label="关闭" data-aria-en="Close">✕</button>
+    </div>
     <p><span class="zh">这幅图不是证明。</span><span class="en">This figure is not a proof.</span></p>
     <p>p′ = n · n′ = p ⊕ SelfGate₃(n, u) ⊕ E · u′ = R₄₂(u ⊕ Δ)</p>
     <p>u = R₄₂²(u′) ⊕ Δ · n = p′ · p = n′ ⊕ SelfGate₃(p′, u) ⊕ E</p>
     <p><span class="zh">每轴按两位选门。00 输出 0，01 输出 1，10 读取下一轴，11 对另两轴做与非。若一阶规则直接用与非结果覆盖两个输入，00、01、10 都变成 1。可逆性取决于保留了哪些信息。这里先用旧门计算公开位，再写入新门。每对内位先异或 2，在四元域乘 ω，再异或 2。</span><span class="en">Two bits select each gate. 00 returns 0, 01 returns 1, 10 reads the next axis and 11 takes NAND of the other two. A first-order update that overwrites both inputs with their NAND loses information. Inputs 00, 01 and 10 all give 1. A rule that retains the inputs can still be reversible. Here the old gate determines the public bits before the rewrite. For each inner pair, XOR with 2, multiply by ω in the field of four elements, then XOR with 2 again.</span></p>
-    <div class="lean num"><span class="ok">NUM</span><span><span class="zh">固定 E 和 Δ，穷举 4096 个输入。八向计数只在第一拍改写。双射保留 64 个像。低位清零产生 32 对碰撞，剩 32 个偶数像。均匀输入损失 1 位熵，已知低位为 0 时损失 0 位。</span><span class="en">All 4096 inputs are checked at fixed E and Δ. The octant count uses one rewrite on the first tick. A bijection preserves 64 images. Resetting the low bit leaves 32 even images in 32 collision pairs. Uniform inputs lose 1 bit of entropy. A known zero low bit loses none.</span></span></div>
-    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">模型在当拍把 Δ 读作内部规范自由度；任何非零 Δ 都会在某个公开位置改变下一拍的公开步进，所以它不是真正的规范冗余，而是迟一拍才显露的私有控制输入。可逆演化经喉道 42 将守恒位路由至子视界或未饱和的环境，射线示意这一过程。翻转带宽限制刷新，类比固有时膨胀。</span><span class="en">Within one tick the model reads Δ as internal gauge freedom. Every nonzero Δ changes the next public step at some public position, so Δ is a private control input that shows itself one tick late, not a true gauge redundancy. The rays illustrate routing a conserved bit through throat 42 to a sub-horizon region or an unsaturated environment in reversible dynamics. Limited flip bandwidth slows refreshes, an analogy for proper-time dilation.</span></span></div>
-    <div class="lean argued"><span class="ok">ARGUED</span><div>
-      <span class="zh">文献结果</span><span class="en">Literature</span>
-      <p>Verlet 1967 · Feistel 1973 · Toffoli 1980 · Fredkin &amp; Toffoli 1982</p>
-      <p>Weyl 1929 · Yang &amp; Mills 1954</p>
-      <p>Landauer 1961 · Bennett 1973<br><span class="zh">与温度为 T 的平衡热浴耦合时，擦除 1 位逻辑熵的散热下界为 kᵦT ln 2。</span><span class="en">With an equilibrium bath at temperature T, erasing 1 bit of logical entropy dissipates at least kᵦT ln 2 of heat.</span></p>
-      <p>Sheffer 1913 · von Neumann 1945/1966</p>
-    </div></div>
-    <div class="lean open"><span class="ok">OPEN</span><div><span class="zh">多胞辛规范连续极限、跨喉热流定标与深层 6K 位活性分类</span><span class="en">Many-cell symplectic gauge limits, cross-throat heat calibration and deep 6K-bit liveness classification</span><br><code>prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer</code></div></div>
+    <div class="drawer-evidence"></div>
     <footer>
       <span class="zh"><a href="../../zh/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html" target="_top">§38.53</a> · <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">原命题 A211</a></span>
       <span class="en"><a href="../../en/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html" target="_top">§38.53</a> · <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">Original proposition A211</a></span>
     </footer>
-  </section>
-</dialog>
+  </div>
+</div>
 <script src="main.js"></script>
 </body>
 </html>

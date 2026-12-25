@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { session, stageFirstChecks, settle, until, playsAfter, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
@@ -21,6 +22,159 @@ const seed = [123, 2730, 4095, 42, 1024, 511, 3333, 77];
 const controls = [63, 42, 0, 17, 33, 5, 21, 9];
 const forward16 = [169, 1400, 51, 3542, 451, 1465, 2500, 1610];
 const stills = [5, 3, 7, 6, 8];
+
+async function shellChecks(p) {
+  const tokens = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url))).screen;
+  eq('All screen tokens are covered', Object.keys(tokens).length, 22);
+  eq('Shared screen tokens and local aliases', await p.evaluate(screen => {
+    const mismatches = [];
+    for (const selector of [':root', 'body', '#app', '#stage', '#drawer', '#drawer .sheet']) {
+      const style = getComputedStyle(document.querySelector(selector));
+      for (const [key, expected] of Object.entries(screen)) {
+        const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+        for (const name of ['--tr-' + key, alias]) {
+          const actual = style.getPropertyValue(name).trim();
+          if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+        }
+      }
+    }
+    return mismatches;
+  }, tokens), []);
+  eq('One lab root', await p.evaluate(() => document.querySelectorAll('#app.app.lab').length), 1);
+  eq('The control deck owns the rail ID', await p.locator('.app.lab#app > aside.col.deck#rail').count(), 1);
+  eq('Stage queries both dimensions', await p.evaluate(() => getComputedStyle(document.querySelector('#stage')).containerType), 'size');
+  eq('Exactly five direct children', await p.evaluate(() => document.getElementById('app').childElementCount), 5);
+  eq('Five lab regions in reading order', await p.locator('.app.lab#app > *').evaluateAll(nodes =>
+    nodes.map(el => [el.localName, ...el.classList])), [
+    ['header', 'top'], ['aside', 'col', 'deck'], ['main', 'center'], ['aside', 'col', 'side'], ['footer', 'rail'],
+  ]);
+  eq('All shell elements are present', await p.evaluate(() => [
+    'header.top .brand .crumb[href="../"]', '.brand h1.logo[data-text]', '.tagline .zh em', '.tagline .en em',
+    '.status .pill.hot', '.status .pill:not(.hot)', '.langs [data-lang-set="zh"] .zh', '.langs [data-lang-set="en"]',
+    'aside.col.deck #presets.presets.cards', 'aside.col.deck #presetNote', 'aside.col.deck #controls',
+    'main.center > #stage > canvas', '#stage .scan', '#stage .vig', '#stage .bracket.tl', '#stage .bracket.tr',
+    '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tl', '#stage .hud-tr', '#stage .hud-bl',
+    'main.center > #stage + #tour.tour > .what', '#tour [data-tour="prev"]', '#tour [data-tour="next"]',
+    'aside.col.side dl.ro', 'aside.col.side section#evidence.panel.sec #infoBtn',
+    'footer.rail .transport', 'footer.rail .clock', 'footer.rail .keys',
+    'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"][aria-labelledby="drawerTitle"]',
+  ].filter(selector => !document.querySelector(selector))), []);
+  eq('Four stage corners', await p.locator('#stage .bracket').count(), 4);
+  eq('Only the plot follows the tour', await p.locator('main.center > *').evaluateAll(nodes =>
+    nodes.map(el => el.id || el.className)), ['stage', 'tour', 'strip']);
+  eq('Two columns of compact presets', await p.locator('#presets').evaluate(el =>
+    [getComputedStyle(el).gridTemplateColumns.split(' ').length, getComputedStyle(el.querySelector('.preset')).padding]),
+    [2, '6px 8px']);
+  async function checkEvidenceIds(phase) {
+    eq('Unique IDs, one sidebar opener and correct Lean counts ' + phase, await p.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+      return {
+        duplicates: ids.filter((id, i) => ids.indexOf(id) !== i),
+        openers: document.querySelectorAll('[id="infoBtn"]').length,
+        sidebarOpeners: document.querySelectorAll('aside.col.side #evidence #infoBtn').length,
+        sidebarGids: document.querySelectorAll('#evidence [data-lean-gid]').length,
+        drawerGids: document.querySelectorAll('#drawer [data-lean-gid]').length,
+      };
+    }), { duplicates: [], openers: 1, sidebarOpeners: 1, sidebarGids: 0, drawerGids: 0 });
+  }
+  await checkEvidenceIds('before opening the drawer');
+  eq('No alternate palette, expanded stage or native dialog', await p.locator(
+    '#palette, .tr-paper, #stage.is-expanded, dialog#drawer, [data-tr-palette], [data-theme]').count(), 0);
+  check('Visible sidebar evidence is already copied when the page loads', await p.evaluate(() => {
+    const boxes = [...document.querySelectorAll('aside.col.side #evidence > .lean')];
+    const copies = document.querySelectorAll('#drawerEvidence > .lean');
+    return boxes.length === 4 && copies.length === boxes.length && !document.querySelector('#drawerEvidence [id]') &&
+      boxes.every((box, i) => {
+        const rect = box.getBoundingClientRect(), css = getComputedStyle(box);
+        return rect.width > 0 && rect.height > 0 && css.visibility === 'visible' &&
+          css.display !== 'none' && Number(css.opacity) > 0 &&
+          box.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+          box.className === copies[i].className && box.textContent === copies[i].textContent;
+      });
+  }));
+  const drawer = p.locator('#drawer');
+  check('Drawer starts hidden with the lab available', await drawer.isHidden() && await p.locator('#app').evaluate(
+    el => !el.inert && !el.hasAttribute('aria-hidden')));
+  await pixels(p, 'initial lab shell');
+  const summary = p.locator('#evidence summary').first();
+  await summary.focus();
+  const open = () => summary.evaluate(el => el.parentElement.open);
+  const wasOpen = await open(), { playing } = await state(p);
+  await p.keyboard.press('Space');
+  eq('Space toggles sidebar evidence without changing playback', [await open(), (await state(p)).playing], [!wasOpen, playing]);
+  await p.keyboard.press('Enter');
+  eq('Enter restores the disclosure without changing playback', [await open(), (await state(p)).playing], [wasOpen, playing]);
+  await p.locator('#evidence > .lean').first().evaluate(box => {
+    const probe = document.createElement('span');
+    probe.id = 'evidenceProbe';
+    probe.hidden = true;
+    probe.textContent = 'before';
+    box.append(probe);
+  });
+  await p.locator('#infoBtn').press('Enter');
+  check('Opening the modal focuses Close and disables the lab', await drawer.isVisible() &&
+    await p.locator('#closeInfo:focus').isVisible() && await p.locator('#app').evaluate(
+      el => el.inert && el.getAttribute('aria-hidden') === 'true'));
+  await checkEvidenceIds('with the drawer open');
+  check('Opening refreshes the ID-free copy and live edits stay in sync', await p.evaluate(async () => {
+    const probe = document.getElementById('evidenceProbe');
+    const copy = () => document.querySelector('#drawerEvidence > .lean').lastElementChild;
+    const opened = !copy().hasAttribute('id') && copy().textContent === 'before';
+    probe.firstChild.data = 'after';
+    await Promise.resolve();
+    const edited = copy().textContent === 'after';
+    probe.title = 'updated';
+    await Promise.resolve();
+    const attributed = copy().title === 'updated' && !document.querySelector('#drawerEvidence [id]');
+    probe.remove();
+    await Promise.resolve();
+    return opened && edited && attributed && copy().title !== 'updated';
+  }));
+  check('Sheet is centered on both axes and fits the viewport', await drawer.locator('.sheet').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.width <= 762 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Reverse Tab wraps to the last visible drawer link', await drawer.locator('a:visible').last()
+    .evaluate(a => a === document.activeElement));
+  await p.keyboard.press('Tab');
+  check('Forward Tab wraps to Close', await p.locator('#closeInfo:focus').isVisible());
+  check('Live evidence refresh keeps focus on the corresponding drawer summary', await p.evaluate(async () => {
+    const source = document.querySelector('#evidence .argued summary');
+    const target = () => document.querySelector('#drawerEvidence .argued summary');
+    const original = target();
+    original.focus();
+    if (document.activeElement !== original) return false;
+    source.toggleAttribute('data-refresh');
+    await Promise.resolve();
+    const refreshed = target();
+    source.toggleAttribute('data-refresh');
+    return refreshed !== original && refreshed.hasAttribute('data-refresh') &&
+      document.querySelector('#drawer').contains(document.activeElement) && document.activeElement === refreshed;
+  }));
+  check('Removing the focused summary moves focus to Close and restoring its box resyncs all evidence', await p.evaluate(async () => {
+    const source = document.getElementById('evidence');
+    const first = source.querySelector(':scope > .lean'), next = first.nextSibling;
+    const summary = document.querySelector('#drawerEvidence summary');
+    summary.focus();
+    if (document.getElementById('drawer').hidden || document.activeElement !== summary) return false;
+    first.remove();
+    await Promise.resolve();
+    const onClose = document.activeElement === document.getElementById('closeInfo');
+    source.insertBefore(first, next);
+    await Promise.resolve();
+    const boxes = [...source.querySelectorAll(':scope > .lean')];
+    const copies = document.querySelectorAll('#drawerEvidence > .lean');
+    return onClose && boxes[0] === first && copies.length === boxes.length &&
+      boxes.every((box, i) => box.className === copies[i].className && box.textContent === copies[i].textContent);
+  }));
+  await p.keyboard.press('Escape');
+  check('Escape restores the lab and returns focus to the opener', await drawer.isHidden() &&
+    await p.locator('#infoBtn:focus').isVisible() && await p.locator('#app').evaluate(
+      el => !el.inert && !el.hasAttribute('aria-hidden')));
+}
 
 // Independent bit columns in little-endian order. Compute parity by addition
 // and route each wire from the neighboring boundary before packing any words.
@@ -280,6 +434,7 @@ await checkPlayback(figure, '[data-tour="next"]', 2);
 await checkPlayback(figure, '[data-tour="prev"]', 1);
 await chapter.close();
 await T.goto(BOOK, ID, '?lang=en');
+await shellChecks(page);
 await settle(page);
 checkStill('default standalone opening', await state(page), 0);
 const modeLabels = {
@@ -366,16 +521,16 @@ for (const lang of ['zh', 'en']) {
   eq(lang + ' localized mode options', await labels(), modeLabels[lang]);
   eq(lang + ' compact evidence in the side panel', await page.locator('#evidence > .lean:visible')
     .evaluateAll(boxes => boxes.map(box => [box.querySelector('.ok').innerText,
-      [...box.querySelectorAll('.en, .zh')].filter(s => s.checkVisibility() && s.innerText.trim()).map(s => s.className)])),
+      [...box.querySelectorAll('summary .en, summary .zh')].filter(s => s.checkVisibility() && s.innerText.trim()).map(s => s.className)])),
     ['NUM', 'ARGUED', 'MODEL', 'OPEN'].map(label => [label, [lang]]));
   await click('#infoBtn');
-  eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer .model #firewalls span:visible').allInnerTexts(), firewalls[lang]);
+  eq(lang + ' §38.54 firewalls I–IV', await page.locator('#drawer .model .firewalls span:visible').allInnerTexts(), firewalls[lang]);
   const num = await page.innerText('#drawer .num');
   check(lang + ' tick 1 enumeration in NUM', ['∀ Δ ∈ {0..63}', 'n′₃ = p₃ ⊕ F₃(n₃, u₆) ⊕ Eᵢ(W)',
     lang === 'zh' ? '首拍' : 'tick 1', firstTick.length + ' → ' + positions.size, '(' + firstTick[0].join(', ') + ')']
     .every(term => num.includes(term)), num);
   const citations = ['Fredkin & Toffoli (1982)', 'Margolus (1984)', 'Landauer (1961)', 'Bennett (1973)', 'Lieb & Robinson (1972)'];
-  const argued = await page.innerText('#drawer .argued > div');
+  const argued = await page.innerText('#drawer .argued details > div');
   check(lang + ' ARGUED cites published results without Lean formalization',
     argued.endsWith(citations.join(' · ')) && (lang === 'zh' ? /已发表的理论文献.*未用 Lean/ :
       /published theoretical literature.*not formalized.*in Lean/).test(argued), argued);
@@ -392,7 +547,7 @@ for (const lang of ['zh', 'en']) {
 }
 eq('five ordered scenarios', await page.locator('[data-preset]').evaluateAll(els => els.map(b => b.dataset.preset)), ids);
 eq('four evidence tiers', await page.locator('#drawer .lean').evaluateAll(els => els.map(b => b.className)),
-  ['lean num', 'lean model', 'lean argued', 'lean open']);
+  ['lean num', 'lean argued', 'lean model', 'lean open']);
 eq('no theorem claims', await page.locator('[data-lean-gid]').count(), 0);
 eq('accessible camera region', await page.locator('#stage').evaluate(el =>
   [el.getAttribute('role'), el.getAttribute('aria-keyshortcuts'), el.getAttribute('aria-label')]),
@@ -705,9 +860,9 @@ async function measure(p) {
     const clear = bounds.top + top * bounds.height / height >= title.bottom &&
       bounds.top + bottom * bounds.height / height <= legend.top;
     const extent = Math.max(right - left, bottom - top) / Math.min(width, height);
-    const strip = document.querySelector('main.center > .strip#stops');
-    const row = strip.getBoundingClientRect();
-    const buttons = [...strip.querySelectorAll('button')].filter(b => b.offsetWidth);
+    const stops = document.querySelector('aside.col.deck #controls #stops');
+    const row = stops.getBoundingClientRect();
+    const buttons = [...stops.querySelectorAll('button')].filter(b => b.offsetWidth);
     const rows = [...document.querySelectorAll('main.center > *, footer.rail')].filter(el => el.offsetHeight)
       .map(el => el.getBoundingClientRect()).sort((a, b) => a.top - b.top);
     const layout = rows.every((b, i) => !i || b.top >= rows[i-1].bottom - 0.5);
@@ -718,7 +873,10 @@ async function measure(p) {
         const r = button.getBoundingClientRect();
         return r.left >= row.left && r.right <= row.right + 0.5 && r.top >= row.top && r.bottom <= row.bottom &&
           button.scrollWidth <= button.clientWidth && button.scrollHeight <= button.clientHeight &&
-          (!i || r.left >= buttons[i-1].getBoundingClientRect().right);
+          buttons.slice(0, i).every(previous => {
+            const other = previous.getBoundingClientRect();
+            return r.left >= other.right - 0.5 || r.top >= other.bottom - 0.5;
+          });
       });
     return { clear, fits, overlaps, extent, height: bounds.height, clipped: left <= 0 || right >= width - 1 };
   });
@@ -735,7 +893,7 @@ for (const [width, height, embed] of [[1440, 900, false], [390, 844, false], [36
     }, stills[i]);
     await settle(p);
     const m = await measure(p);
-    check(width + (embed ? 'px figure keeps legend and hides strips ' : 'px comparison buttons fit their own row ') + i,
+    check(width + (embed ? 'px figure keeps legend and hides strips ' : 'px comparison buttons fit the deck without overlaps ') + i,
       m.fits, JSON.stringify(m));
     if (width === 1440) {
       await pixels(p, 'WebGL ' + i, '.solid-gl');
@@ -757,7 +915,7 @@ for (const lang of ['en', 'zh']) {
   await settle(cited);
   eq(lang + ' cited figure', await cited.evaluate(() => TRV.figure), true);
   eq(lang + ' hidden figure stops', await cited.locator(':root[data-embed][data-figure] #stops')
-    .evaluate(el => [getComputedStyle(el).display, el.checkVisibility()]), ['none', false]);
+    .evaluate(el => [getComputedStyle(el.closest('.deck')).display, el.checkVisibility()]), ['none', false]);
   for (const i of range(5)) {
     if (i) await cited.click('[data-tour="next"]');
     await settle(cited);

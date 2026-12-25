@@ -120,7 +120,7 @@ Deposit places each byte bit at a distinct position, and extraction reads the po
    **Geometric proof**: Identify each window bit $k = U_x + 2U_y + 4U_z \in \{0,\dots,7\}$ with $U = (U_x, U_y, U_z) \in \{0,1\}^3$, and let $S \subseteq \{0,1\}^3$ be the active set of $W_8$. On the left, $\mathsf{PDEP}_{42}(W_8)$ populates $(2+V_x, 2+V_y, 2+V_z) \in [2,4)^3$ for $V \in S$, so one macro tick sets window bit $U$ iff $d_{\mathrm{Hamming}}(U, V) \le 1$ for some $V \in S$. On the right, $M_U = [2U_x, 2U_x+1]\times[2U_y, 2U_y+1]\times[2U_z, 2U_z+1]$, and two child ticks $\mathcal{F}_0^2(\mathsf{Inflate}(W_8))$ activate precisely those voxels in $\{0,1,2,3\}^3$ within $L^1$ (Manhattan) distance $\le 2$ of $\bigcup_{V\in S} M_V$:
    - If $d_{\mathrm{Hamming}}(U, V) \le 1$ for some $V \in S$, then $M_U$ either coincides with $M_V$ (distance $0$) or adjoins $M_V$ along one axis (along which $\{0,1\}$ lies at distance $\in \{1, 2\}$ from $\{2,3\}$, with identical ranges on the other two axes); thus **every voxel** in $M_U$ lies at Manhattan distance $\le 2$ from $M_V$, so $\mathsf{Coarsen}_{\forall}$ sets bit $U$ to `1`;
    - Conversely, if $d_{\mathrm{Hamming}}(U, V) \ge 2$ for every $V \in S$ (including $S = \varnothing$), inspect the outer corner $\mathbf{c}(U) := (3U_x, 3U_y, 3U_z) \in M_U$: along every axis $a$ with $U_a \neq V_a$, $|3U_a - y_a| \ge 2$ for all $y_a \in \{2V_a, 2V_a+1\}$ ($|0 - 2| = |3 - 1| = 2$); summing over at least two differing axes gives $d_{L^1}(\mathbf{c}(U), M_V) \ge 2 + 2 = 4 > 2$ for all $V \in S$, leaving $\mathbf{c}(U)$ clear after two child ticks so $\mathsf{Coarsen}_{\forall}$ sets bit $U$ to `0`. $\square$
-   - **Exact contrast with existential coarsening $\mathsf{Coarsen}_{\exists}$**: Replacing $\mathsf{Coarsen}_{\forall}$ by $\mathsf{Coarsen}_{\exists}$ diverges from the 1-tick macro window on **`72 / 256` states**, because two child ticks already touch the nearest voxels of edge-adjacent (face-diagonal) octants ($d_{\mathrm{Hamming}} = 2$, minimum $L^1$ distance $1 + 1 = 2$ from the source octant): for $W_8 = \mathtt{0x01}$ ($S = \{(0,0,0)\}$), 1-tick macro and $\mathsf{Coarsen}_{\forall}$ both yield **`0x17`** (origin octant `0` plus the three face-adjacent octants `{1, 2, 4}`), whereas $\mathsf{Coarsen}_{\exists}$ also grazes the three edge-adjacent (face-diagonal) octants `{3, 5, 6}` to yield **`0x7F`**. The $72$ states are exactly the non-empty windows in which some octant lies at Hamming distance at least $2$ from every active octant, $2^8 - 1 - 183$ in all, where $183$ is the number of dominating sets of the cube graph $Q_3$ ([OEIS A284704](https://oeis.org/A284704)); for a $d$-dimensional window with two blocks per axis and $b$ fine steps, the criterion for the two coarsenings to differ is unchanged and the same for every $b \ge 2$, with $0, 4, 72, 19{,}828$ states for $d = 1, 2, 3, 4$ (criterion `manual derivation`, counts `NUM`).
+   - **Exact contrast with existential coarsening $\mathsf{Coarsen}_{\exists}$**: Replacing $\mathsf{Coarsen}_{\forall}$ by $\mathsf{Coarsen}_{\exists}$ diverges from the 1-tick macro window on **`72 / 256` states**, because two child ticks already touch the nearest voxels of edge-adjacent (face-diagonal) octants ($d_{\mathrm{Hamming}} = 2$, minimum $L^1$ distance $1 + 1 = 2$ from the source octant): for $W_8 = \mathtt{0x01}$ ($S = \{(0,0,0)\}$), 1-tick macro and $\mathsf{Coarsen}_{\forall}$ both yield **`0x17`** (origin octant `0` plus the three face-adjacent octants `{1, 2, 4}`), whereas $\mathsf{Coarsen}_{\exists}$ also grazes the three edge-adjacent (face-diagonal) octants `{3, 5, 6}` to yield **`0x7F`**. The $72$ states are exactly the non-empty windows in which some octant lies at Hamming distance at least $2$ from every active octant, $2^8 - 1 - 183$ in all, where $183$ is the number of dominating sets of the cube graph $Q_3$ ([OEIS A284704](https://oeis.org/A284704)); for a $d$-dimensional window with two blocks per axis and $b$ fine steps, the criterion for the two coarsenings to differ is unchanged and the same for every $b \ge 2$ (blocks have side $b$; if a block lies at Hamming distance $h$ from the nearest active block, the smallest and largest Manhattan distances from its voxels to that block are $h$ and $bh$, so existential coarsening sets it iff $h\le b$ and universal coarsening iff $h\le1$; along an axis-by-axis path to that active block $h$ drops by $1$ at each step, so a block with $h\ge2$ implies one with $h=2\le b$), with $0, 4, 72, 19{,}828$ states for $d = 1, 2, 3, 4$ (criterion `manual derivation`, counts `NUM`).
 
 ::: {.viz src="fractal-isomorphic-hierarchy-1to2-renormalization-sandbox" preset="one-to-two-renormalization-commutation-256" height="500"}
 `1 : 2` spatiotemporal renormalization commutation and existential divergence (`OMEGA//FRACTAL-HIERARCHY` · `one-to-two-renormalization-commutation-256`): under unobstructed clean parent windows, one parent window tick $\mathsf{PEXT}_{42}(\mathcal{F}_0(\mathsf{PDEP}_{42}(W_8)))$ matches universal coarsening $\mathsf{Coarsen}_{\forall}(\mathcal{F}_0^2(\mathsf{Inflate}(W_8)))$ after two child ticks across all `256 / 256` states, whereas $\mathsf{Coarsen}_{\exists}$ diverges on `72 / 256` wavefront-boundary states by grazing edge-adjacent inner corners (e.g., `0x17` vs. `0x7F` at `W₈ = 0x01`, outer corner distance `4 > 2`) (`NUM`).
@@ -359,6 +359,40 @@ The common-witness test identifies when this derivation applies. For sizes $2,1$
 
 [^complete-games-prefix-count]: Sascha Kurz and Nikolas Tautenhahn, “On Dedekind's Problem for Complete Simple Games,” §2. [arXiv:1001.3045](https://arxiv.org/html/1001.3045#S2).
 
+The same capacity threshold also gives a smaller space in which to compute the [optimal fine-grid rate](#thm-ch38-cooperative-fill-convex-rate). Let $C$ be the convex hull of the integer count vectors $p$ satisfying $0\le p_j\le m_j$ and $\sum_j g_jp_j\ge T$. A point of $C$ records the expected counts of a mixture of feasible directions.
+
+::: {.theorem #thm-ch38-cooperative-fill-class-count-rate lean="D5/S3/Combinatorics/Polycubes/ClassCountFillRate.compressed_fill_rate" title="Exact convex fill rate from gap-class counts"}
+In the reachable wall-free rectangular whole-block model with $D\ge k$, group the bilateral axes by their aligned margin gaps. The class sizes are $m_j$. For the earliest attainable full-target tick $F_b$ at block width $b$, the minimum below is attained and
+$$
+\lim_{b\to\infty}\frac{F_b}{b}
+=D-\frac{k}{2}+\frac{1}{2}\min_{q\in C}\sum_j|2q_j-m_j|.
+$$
+:::
+
+::: {.proof}
+Summing the aligned coordinates of a direction-hull point within each class gives totals $2q_j-m_j$ for some $q\in C$. The triangle inequality bounds the sum of their absolute values by the original $L^1$ norm. Conversely, realize each feasible integer count by signs and lift a convex combination of counts to the direction hull. Average the lift over permutations within each class.[^cooperative-fill-symmetry] The average stays in the hull and has constant coordinate $(2q_j-m_j)/m_j$ within class $j$, so the triangle inequality is an equality there. The two minima agree. Substitute the class minimum into the fine-grid rate.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The argument includes zero gaps. If there are no bilateral axes, the class sum is zero. For one bilateral axis with margins $1,3$ and $D=2$, the gap is $2$ and the demand is $1$. The only feasible integer count is $1$, so $C=\{1\}$ and the minimum is $1$. Relaxing the capacity inequality directly to real counts would admit $q=1/2$ and give zero. The convex hull formula gives the limiting rate. The finite-width maximum still depends on the probe grid.
+
+[^cooperative-fill-symmetry]: Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, Exercise 4.4. [Author-hosted edition](https://web.stanford.edu/~boyd/cvxbook/).
+
+A common witness is a sufficient condition for the all-radius formula. At even radii there is a weaker criterion for an optimal single class boundary. Write $\delta=\min_{q\in C}\sum_j|2q_j-m_j|$ and $M=\max_{0\le a\le n}S_a$, using the independent suffix minima $u_a$ even when their differences are infeasible.
+
+::: {.theorem #thm-ch38-cooperative-fill-best-even-boundary lean="D5/S3/Combinatorics/Polycubes/EvenClassBoundaryFill.class_boundary_even_criterion" title="When one class boundary is optimal at every even radius"}
+In the reachable wall-free rectangular whole-block model with $D\ge k$, the step at boundary $a$ has worst score $rS_a$ for every even radius $r$. Its aligned coordinates are $0$ before the boundary and $r$ from there on. This fixed boundary attains the full-grid maximum at every even radius exactly when $S_a=\delta$. In particular, the best boundary works at every even radius exactly when $M=\delta$. For every natural radius $r$ with $r(\delta-S_a)>k$, the full-grid score strictly exceeds the value $rS_a$.
+:::
+
+::: {.proof}
+The probe's dot product depends only on the suffix total. The minimum of that linear functional is the same on the feasible signs and their convex hull. The class-count projection transports it, and lifting an integer count vector attaining $u_a$ gives the score $rS_a$. The convex hull of directions bounds the full-grid score above by $r\delta$. The exact tick identity and the uniform timing bound give $P(r)\ge r\delta-k$. Equality of $S_a$ and $\delta$ makes the realized step reach the upper bound. If $S_a<\delta$, the lower bound eventually exceeds $rS_a$ along the even radii.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, take margins $(1,1,1,1)$ and $(2,3,4,4)$ with $D=10$. The gaps are $(1,2,3)$ with class sizes $(1,1,2)$ and demand $6$. Their independent suffix minima are $(2,2,1,0)$, whose differences have capacity $5$. The feasible vectors $(0,0,2)$ and $(1,1,1)$ mix to $(1/2,1/2,3/2)$, with cost $1$. An attaining boundary step has score $r$ at even radius, proving the matching continuous lower bound. Thus $M=\delta=1$ without a common witness. The criterion applies to even radii.
+
 The outer maximization can require several two-level classes at once. Consider radius ten with ten bilateral axes, left margins all one, right margins $(3,3,11,11,11,11,12,12,43,43)$ and nearest distance 108. The demand is 98 in the positive-gap sum. Number the axes from zero.
 
 ::: {.theorem #thm-ch38-cooperative-fill-one-split lean="D5/S3/Combinatorics/Polycubes/OneSplitFillProbe.result" title="One split class can miss the optimum"}
@@ -372,6 +406,229 @@ The first two scores sum to $2(x_2+x_8)$, and the first alone is at most $10-2x_
 Put $a=x_0+x_1$. The first score gives $x_3+x_4+x_5+x_6+x_7=a+5$. The third requires $x_3\ge a$ and the fourth requires $x_5\le a$, so $x_3=x_4=x_5=a$. Then $x_6+x_7=5-2a$, and each is at least $a\ge1$. It follows that $a=1$, $(x_0,x_1)=(0,1)$ and $(x_6,x_7)=(1,2)$. Every score above ten therefore requires the two splits and is at most twelve.
 
 The probe $y=(0,2,2,2,2,2,2,4,10,10)$ scores at least twelve on every feasible sign. The single-split probe $(0,0,0,0,0,0,4,6,10,10)$ scores at least ten. Both lower bounds follow by grouping the four gap-ten signs and the two gap-forty-two signs. The other axes have total gap weight 66, so every feasible set takes a gap-forty-two axis. With both heavy axes selected, the other positive axes must supply at least fourteen units of gap weight. In the first probe, selecting at most two units of probe coordinate from the other axes gives at most thirteen units of gap weight. With just one heavy axis selected, at most ten units of the other gap weights may be omitted, costing at most two of the other axes’ sixteen units of probe coordinate. In the second probe, a set with one heavy sign must take both gap-eleven signs, and both heavy signs alone supply enough score even with the other signs negative. Applying the exact timing inequality gives first tick 1144 at width eleven. Using only the restricted optimum would yield 1143.
+
+At a single gap-class boundary, axes with gaps below the cutoff take the lower aligned coordinate, and the others take the radius. At odd radii the lowest nonnegative level is one. When the feasible positive sets have exactly two inclusion-minimal members, the loss from this restriction can be computed exactly. Removing any axis from an inclusion-minimal feasible set makes it infeasible.[^cooperative-fill-minimal-winning]
+
+::: {.theorem #thm-ch38-cooperative-fill-odd-boundary lean="D5/S3/Combinatorics/Polycubes/OddClassBoundaryFill.odd_rectangle_cutoffs" title="The odd-radius boundary criterion for two minimal feasible sets"}
+In the wall-free rectangular whole-block source model, suppose a positive set is feasible exactly when it contains $A$ or $B$, where $A$ and $B$ are incomparable by inclusion. Label them so that $|A\setminus B|\le |B\setminus A|$, and write $c=|A\cap B|$, $q=|B\setminus A|$ and $z=k-|A\cup B|$. This threshold family is reachable, $D>k$, and $|A\setminus B|=1$.
+
+At every positive odd radius $r$, the full-grid optimum $P(r)$ and the single-boundary optimum $V(r)$ are
+
+$$
+\begin{aligned}
+P(r)&=cr-z-\max\{q-r,(q-1)\bmod 2\},\\
+V(r)&=cr-z-\min\{q-1,|q-r|\}.
+\end{aligned}
+$$
+
+A single-boundary probe takes aligned coordinate $r$ on the axes whose gaps meet or exceed an integer cutoff, and one elsewhere, so equal gaps stay on the same side. Actual probes attain both optima, and $V(r)=P(r)$ exactly when $q\le 2$ or $r\le q+((q-1)\bmod 2)$.
+:::
+
+::: {.proof}
+If both exclusive parts had at least two axes, swapping one exclusive axis from each set would make both sets infeasible. This would require each swapped axis to have a strictly larger gap than the other, so the smaller part is a singleton. On a nonnegative aligned probe, the worst score is the common coordinate sum minus the sum outside both sets and minus the absolute difference of the two exclusive sums. The ranges and parity of those sums give the least full-grid penalty. An attaining probe sets the common axes to $r$, the exclusive singleton to the largest odd level at most both $r$ and $q$, and the other axes to one. A cutoff can set the common axes to $r$ and leave all others at one. When $q\ge 2$, the singleton has a strictly larger gap than each axis in the other exclusive part, so another cutoff raises it to $r$ as well. The remaining cutoffs cannot lower the penalty.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, take left and right margins $(1,1,1,1,1)$ and $(2,2,2,4,5)$ with $D=12$. The gaps are $(1,1,1,3,4)$ and the demand is $7$. A feasible set needs the gap-four axis, together with either the gap-three axis or all three gap-one axes. Thus $c=1,q=3,z=0$. Substitution gives both scores equal to three at radius three. At every odd radius from five onward, $P(r)=r$ and $V(r)=r-2$. At every odd radius from three onward, the probe $(1,1,1,3,r)$ attains the full-grid optimum.
+
+The two minimal sets give aligned sign vectors whose midpoint is one on the last axis and zero elsewhere. Since every feasible set contains that axis, the direction hull has minimum $L^1$ norm one. The suffix containing just that axis also has worst signed sum one. The example therefore has an optimal single boundary at every even radius, while the best single boundary loses two points at every odd radius of at least five.
+
+[^cooperative-fill-minimal-winning]: Josep Freixas, Xavier Molinero, Martin Olsen and Maria Serna, “The Complexity of Testing Properties of Simple Games,” §2, inclusion-minimal winning coalitions. [arXiv:0803.0404](https://arxiv.org/abs/0803.0404)
+
+With more minimal feasible sets, which probe coordinates still need separate choices? If two axes belong to exactly the same minimal sets, every minimal-set score depends on them through their sum. The same grouping works for a more general covering family.
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-compression lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores" title="Exact compression by membership in feasible sets"}
+Take a reachable wall-free rectangular whole-block model with $D\ge k$ and any numbering of its bilateral axes. Let $\mathcal M$ be a finite subfamily of feasible positive sets such that each feasible positive set contains a member of $\mathcal M$. Group axes with the same memberships. Label a group by the subfamily $W\subseteq\mathcal M$ of sets containing its axes, and keep the occupied groups. Write $n_W$ for the group size and $\varepsilon=r\bmod 2$ for any natural radius $r$.
+
+For any integer $v$, the full-grid optimum $P(r)$ is at least $v$ if and only if one set of integer sums $s_W$ satisfies
+
+$$
+n_W\varepsilon\le s_W\le n_Wr,\qquad s_W\equiv n_W\varepsilon\pmod 2,
+$$
+
+and satisfies the following inequality for every $S\in\mathcal M$.
+
+$$
+\sum_{W\,\ni\, S}s_W-\sum_{W\,\not\ni\, S}s_W\ge v.
+$$
+:::
+
+::: {.proof}
+An ordered maximizing probe has nonnegative aligned coordinates. Enlarging a positive set can only increase its score. Sum within each group to obtain the aggregate inequalities. To lift the sums back, put $\varepsilon$ on each axis and distribute $(s_W-n_W\varepsilon)/2$ increments, with room for $\lfloor r/2\rfloor$ increments per axis. Each increment raises a coordinate by two. The groups are independent, and reflecting the coordinates as needed gives actual original-grid indices.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Set each group positive in all rows at its upper endpoint and each group negative in all rows at its lower endpoint. Let $\beta$ be the number of remaining occupied groups and $m=|\mathcal M|$. Keep those endpoints fixed, allow the remaining sums to vary over the same real intervals, and maximize the smallest row score.
+
+::: {.theorem #thm-ch38-cooperative-fill-membership-rounding lean="D5/S3/Combinatorics/Polycubes/MembershipParityFill.rectangle_signed_group_rounding" title="Finite-radius loss of the real relaxation"}
+Under the stated hypotheses, the real optimum $U(r)$ is attained and
+
+$$
+0\le U(r)-P(r)\le
+\begin{cases}
+\min(\beta,1),&m=3,\\
+\min(\beta,m-1),&m\ne3.
+\end{cases}
+$$
+:::
+
+::: {.proof}
+Use the lowest score as an additional variable and take an optimal vertex. If the number of strictly interior coordinates plus one exceeded the row count, a nonzero perturbation would keep all differences between the row scores and the lowest score fixed. Small steps in both directions would contradict extremality. Nearest parity rounding moves each interior coordinate by at most one. With three rows there are at most two interior coordinates. If their nearest errors add to more than one, both coordinates have two legal neighbors. The rows miss at least one of the four sign pairs. Choose the corner that assigns the largest loss to the missing pair. Each actual row then loses at most one.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Take left margins all one, right margins $(2,2,3,3)$, $D=8$, and $r=3$. The demand is four. With axes numbered from zero, the minimal sets are $\{0,1,2\}$, $\{0,1,3\}$ and $\{2,3\}$. Let $s$ be the sum of the first two coordinates and $y,z$ the last two. The three scores are $s+y-z$, $s+z-y$ and $y+z-s$. The smaller of the first two is at most $s$, and the third is at most $6-s$. The real vector $(3,3,3)$ attains the maximum of three. On the integer grid $s$ is even, so the optimum is at most two. The vector $(2,3,3)$ attains two, realizing the unit loss for three rows.
+
+For four covering sets, the general rounding allowance can be reduced to two. The same bound includes the sharper allowances for smaller covers.
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-rounding lean="D5/S3/Combinatorics/Polycubes/FourRowParityFill.four_group_rounding" title="Rounding bounds for up to four covering sets"}
+In the wall-free rectangular whole-block model, let $D$ be the prescribed natural-number distance. Suppose $\mathcal M$ is a nonempty family of at most four feasible positive sets and every feasible positive set contains a member of $\mathcal M$. Then the rectangle is reachable. Let $\beta$ be the number of occupied mixed patterns. For every natural radius $r$, the real optimum $U(r)$ is attained at a vertex of the polyhedron formed by adjoining a score variable bounded above by each row. The original full-grid optimum $P(r)$ satisfies
+
+$$
+0\le U(r)-P(r)\le
+\begin{cases}
+0,& \text{if any condition below holds},\\
+\min(\beta,c_m),&\text{otherwise},
+\end{cases}
+$$
+
+The bound is zero if $r\le1$, if a row is negative on every mixed group, or if $r$ is even and two cover members are never both positive on a mixed group. For $m=|\mathcal M|$, the bounds $(c_1,c_2,c_3,c_4)$ are $(0,1,1,2)$. Replace $c_4$ by one if two distinct members are comparable by inclusion.
+:::
+
+::: {.proof}
+For four rows, at an extreme optimum at most three coordinates lie strictly inside their intervals. Nearest rounding suffices if the sum of the errors is at most two. Otherwise each of the three coordinates has two legal parity neighbors. Among the nearest corner and its three single-coordinate flips, each corner has only one sign triple that can lose more than two. If the corresponding triple is absent from the four rows, that corner works. If all four triples occur, flipping two coordinates keeps the loss at most two on all four rows. For smaller covers use the existing row bounds. Degenerate intervals require no rounding. If a row is negative on every mixed group, its common lower endpoints attain the optimum. Such a row exists whenever there is at most one mixed group. If two rows are never both positive on a mixed group, their mean is at most the common offset. At even radius the all-zero mixed vector attains that offset on every row. This includes all covers of two sets. If $D<k$, every orientation is feasible at both $D$ and $k$, so the original-grid score and the real box agree at the two distances. If one row contains another, the smaller row bounds the larger throughout the box. Removing only the redundant inequality preserves the original group intervals and the extreme optimum. The remaining rows allow the one-unit bound. Exact membership compression lifts the common choice to the original grid.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The bound is attained with left margins all one, right margins $(2,3,4,4,6)$, $D=13$ and $r=3$. The gaps $(1,2,3,3,5)$ give demand eight and minimal positive sets $\{1,2,3\}$, $\{0,1,4\}$, $\{2,4\}$ and $\{3,4\}$, using zero-based indices. Each axis has a distinct mixed pattern. For aligned coordinates $(a,b,c,d,e)$, the mean of the four scores is $(e-a)/2\le 1$. The real vector $(1,1,2,2,3)$ gives score one on all four rows. If the minimum score is one, the mean is also one, forcing $a=1$ and $e=3$. Each score is at least one, so all four equal one. The row equations then give $b=1$ and $c=d=2$. The nonnegative aligned grid at radius three has only the values one and three, and its row scores are odd. The maximum of the minimum row score is therefore minus one, attained with all coordinates one. The gap is two on this rectangle.
+
+The example uses five mixed patterns. With four minimal feasible sets, a loss of two requires at least that many. With only four patterns the loss can still exceed one. It then depends on both the incidence of the groups and their multiplicities.
+
+::: {.theorem #thm-ch38-cooperative-fill-four-pattern-rounding lean="D5/S3/Combinatorics/Polycubes/FourPatternParityFill.rectangle_four_patterns" title="When four mixed patterns give loss three halves"}
+In the wall-free rectangular whole-block model, suppose that there are exactly four inclusion-minimal feasible positive sets and at most four occupied mixed patterns. Then there are exactly four mixed patterns, the rectangle is reachable and $D>k$. For each natural radius $r$, the real optimum $U(r)$ is attained at a vertex of the score polyhedron and
+
+$$
+0\le U(r)-P(r)\le\frac32.
+$$
+
+The upper bound is attained exactly when all of the following hold. The four reduced rows can be numbered as $\{0,1\}$, $\{0,2\}$, $\{0,3\}$ and $\{1,2,3\}$. The radius $r$ is odd, every mixed multiplicity $n_i$ satisfies $2n_i\le r$, and $\lfloor r/2\rfloor$ has parity opposite to $\sum_i n_i$. In every other case the loss is at most one. It is zero when $r\le 1$ or when $r$ is even and two rows are never both positive on a mixed group.
+
+For the four singleton rows the loss is zero at every radius. At even radius the loss is $\lfloor r/2\rfloor\bmod 2$ for a star and zero for every other shape. For a singleton opposite a triangle, write $L$ for the largest leaf multiplicity and $C$ for the common offset of unanimous groups. At odd radius the grid optimum is $C-L-1$. The real optimum is $C-L-1$ at radius one and $C-L$ at every odd radius at least three.
+
+The two star optima have explicit formulas. Let $e=r\bmod 2$, $L=e\max(n_1,n_2,n_3)$ and $m=\lfloor r/2\rfloor$. Then
+
+$$
+\begin{aligned}
+U(r)-C&=\min(r/2,r-L),\\
+P(r)-C&=\begin{cases}
+r-L,&2L>r,\\
+m-((m-L-3e)\bmod2),&2L\le r.
+\end{cases}
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+Inclusion between rows on the mixed groups implies inclusion of the original sets, since the unanimous groups agree. By Sperner's theorem, three groups allow at most three incomparable sets. The empty set is infeasible, so even the total capacity from the smaller margins falls short of $D$. Each bilateral axis contributes at least one, giving $D>k$.
+
+There are six four-element antichains on four positions up to relabelling. Given a singleton, the other three rows must be the three remaining singletons or the three pairs on the remaining positions. Taking complements handles a triple. If all rows are edges, the two missing edges either meet or are disjoint. A cycle is impossible because its two opposite edges have the same total weight as the two losing diagonals. Two incomparable patterns cannot both contain multiple axes. Swapping one axis between two minimal sets that distinguish the patterns would make both results infeasible and require each exchanged weight to exceed the other.
+
+The five remaining shapes consist of the singletons, their complements, a singleton opposite a triangle, three pairs sharing a center opposite a triple, and a triangle with a pendant edge. For a star or a singleton opposite a triangle the center has only one axis. To see this, remove the common contribution and write $A$ for the center, and $u,v,z$ for the leaf weights, setting the omitted term $u$ to zero in the singleton and triangle case, where only the two leaves of weights $v,z$ enter this comparison. The winning sets have weights $w(A)+u$ and $u+v+z$. If the center had more than one axis, both $w(A)-w_i+u+v$ and $w_i+u+z$ would be losing weights. The first comparison gives $w_i>v$, and the second gives $w_i<v$.
+
+In a star the four scores after subtracting $C$ sum to twice the center. The two pairs omitting the largest leaf average to the center minus that leaf. These give the upper bounds $r/2$ and $r-L$ for $U(r)-C$. If $2L\le r$, take the center at $r$ and the leaves at $r/2$ for the real optimum. At most one leaf can contain several axes. The grid scores above the offset therefore have the parity of $L+3e$. Put $p=m-((m-L-3e)\bmod 2)$. Taking the largest leaf at $r-p$ and the other two at the smallest integer of parity $e$ at least $p$ attains this grid bound. If $2L>r$, keep the largest leaf at $L$ and take both other leaves at a common legal value between $r-L$ and $L$. Both optima then equal $r-L$ above the offset.
+
+For singleton rows the lower endpoints suffice. At even radius, a disjoint pair in either triangle case gives an upper bound attained by the zero mixed vector. For the complements of singletons there are at least three single-axis groups. Averaging two rows bounds the score above the offset by $2r$. At even radius, taking every group at $r$ attains this bound. For the singleton opposite a triangle, at radius one all coordinates are fixed at the group sizes. The singleton has score $C+1-(L+2)=C-L-1$, and the three edge scores are at least this large. For odd radius at least three, the singleton and the edge omitting the largest leaf have mean at most $C-L$. The center at two and the leaves at their lower endpoints attain that bound. Grid parity excludes equality, and the center at one attains $C-L-1$. The pendant edge uses a balanced split of two group sums, and the complements use endpoints and nearest neighbors. The continuous witnesses attain their bounds in the mixed-coordinate polyhedron. Exact compression restores the unanimous offset and lifts the parity-grid witnesses to the original grid.
+
+The full proof is checked by the Lean kernel.
+:::
+
+With left margins all one, right margins $(3,2,2,2)$ and $D=7$, the minimal sets are $\{0,1\}$, $\{0,2\}$, $\{0,3\}$ and $\{1,2,3\}$. At radius three the real optimum is $3/2$ and the optimal minimum grid score is zero. At radius two the real optimum is one and the grid optimum is zero. At radius five the real optimum is $5/2$ and the grid optimum is two. The same star thus realizes losses $3/2$, one and $1/2$.
+
+To see the effect of multiplicity, take left margins all one, right margins $(7,3,3,4,4)$ and $D=14$. The four minimal sets are $\{0,1,2\}$, $\{0,3\}$, $\{0,4\}$ and $\{1,2,3,4\}$. Axes one and two form a single group. The reduced rows are the same star, now with multiplicities $(1,2,1,1)$. At radius five the real optimum is still $5/2$. The sum of the multiplicities is odd while $\lfloor 5/2\rfloor=2$ is even, so the grid optimum is one and the loss is $3/2$.
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-equality lean="D5/S3/Combinatorics/Polycubes/FourRowParityEquality.four_row_parity_equality" title="The midpoint condition at two-unit loss"}
+Consider four affine scores with coefficients $\pm 1$ and arbitrary real offsets on a finite box. The endpoints of each interval are integers of the same parity, and each grid coordinate must have that parity. Let $(x,t)$ be an extreme point of the set given by $x$ in the real box and $t$ at most every row score. If every grid vector has a row score at most $t-2$, exactly two coordinates of $x$ lie off the grid. Each is the midpoint of adjacent grid values. All four rows score $t$ at $x$, and their signs on the two midpoint coordinates realize all four sign pairs.
+:::
+
+For a rectangle with four covering sets and $D\ge k$, use the mixed-group aggregates as coordinates and include the unanimous endpoint contributions in the offsets. The exact score compression extends every legal mixed vector to the original grid with the same minimum row score. This minimum is at most $P(r)$, so every extreme optimum with $U(r)-P(r)=2$ satisfies the theorem.
+
+The midpoint condition tests the corners obtained by keeping the other coordinates fixed. For a signed-box example, use the even grid of $[0,2]^3$ and the scores $a+b+c-2$, $a-b+c$, $-a+b+c$ and $-a-b-c+2$. The first and fourth scores sum to zero, giving a real upper bound of zero. All four rows are tight at $(1,1,0)$, and their equality equations on the face $c=0$ determine that vertex. The adjacent grid corners on this face have minimum score $-2$. The grid vector $(0,0,2)$ has minimum score zero and attains the real bound.
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-even-radius lean="D5/S3/Combinatorics/Polycubes/FourRowEvenRadius.rectangle_even_radius" title="The rounding loss at even radius"}
+Let $r$ be an even natural radius and suppose a nonempty family of at most four feasible positive sets covers all feasible positive sets by inclusion. Use the real mixed-group score box and the original rectangular grid, with respective optimal scores $U(r)$ and $P(r)$. The sign family is nonempty. The real maximum is attained at an extreme point. At every such optimizer exactly one of two cases occurs.
+
+- All mixed coordinates are even integers, and $U(r)=P(r)$.
+- There are exactly three strictly interior mixed coordinates, all odd integers. All other mixed coordinates are even endpoints, and $U(r)=P(r)+1$.
+
+The theorem uses every occupied mixed group of the cover. Each mixed membership pattern is a nonempty proper subset of the cover, so at most fourteen occur with four rows. The distance may be any natural number.
+:::
+
+At even radius, each mixed interval is $[0,n_W r]$, and the unanimous groups contribute a common even offset $C$. Subtract $C$ from the score and divide the score and mixed coordinates by two. In the scaled box choose a tight row, subtract it from the other tight rows, divide by two and orient each column by the chosen sign. This gives a full-column-rank zero-one system on at most three interior coordinates. A nonsingular square minor has determinant of absolute value one or two. Absolute value two occurs only in order three, and then the only nonzero kernel vector modulo two is $(1,1,1)$. The [half-integral vertex theorem](lean:D5/S3/Combinatorics/Polycubes/FourRowVertex.half_grid_vertex) therefore gives either integral coordinates and score, or three interior odd halves and an odd-half score. Doubling the integral case gives a legal even grid vector. In the other case $U(r)-C$ is odd. The original grid has even scores, and the four-row bound restricts the odd difference to one. The star above at radius two attains this loss. The even-radius hypothesis supplies the integral scaled endpoints and the common grid parity.
+
+Adding a fifth covering set permits four strictly interior mixed coordinates. Their denominators can now be thirds.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-denominator lean="D5/S3/Combinatorics/Polycubes/FiveRowVertex.common_denominator_vertex" title="A common denominator for five covering rows"}
+On a finite box with integer endpoints, take at most five affine rows whose coefficients are all $\pm1$ and whose integer offsets have common parity. Then every extreme point of the score polyhedron has a single denominator $d\in\{1,2,3\}$ for its coordinates and its score. The rectangular mixed-group box has integer aggregate endpoints and the same unanimous offset in every row, so the bound holds there at every natural radius.
+:::
+
+::: proof
+Fix the endpoint coordinates and subtract a tight reference row. This eliminates the score and gives an injective zero-one system on the strictly interior coordinates. The offset parity makes the divided right-hand side integral. Pad a nonsingular row minor by an identity to get a zero-one matrix $A$ of order four. Add a first row and column of ones to $J-2A$, where $J$ is the all-ones matrix. The resulting sign matrix $B$ has determinant $16\det A$. Its Gram determinant satisfies $\det(B)^2\le 5^5<64^2$, so $|\det A|\le3$. The adjugate identity clears the interior coordinates by the magnitude of the minor determinant. Substitution in the reference equation clears the score by the same factor. The full proof is checked by the Lean kernel.
+:::
+
+Take left margins all one, right margins $(4,2,2,2,2)$ and distance nine. The positive sets have demand four on weights $(3,1,1,1,1)$. The inclusion-minimal sets are the four center–leaf pairs and the set of all four leaves. At radius two each mixed group consists of one axis. Add the four center–leaf inequalities and twice the leaf inequality. With score $s$ and center coordinate $x_0$, this gives $6s\le2x_0\le4$. At center two with all leaves $2/3$, every row equals $2/3$, and the equality equations uniquely determine this point. The denominator-three case therefore occurs at an extreme optimum of an actual rectangle. The original grid permits the all-zero vector, which scores zero. Every grid score at this radius is even and bounded above by $2/3$, so zero is the grid optimum.
+
+At even radius a single choice of mixed coordinates reaches the greatest even score below or equal to the real optimum.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-even-radius lean="D5/S3/Combinatorics/Polycubes/FiveRowEvenRadius.rectangle_even_floor" title="The exact grid score for five rows at even radius"}
+Let the radius $r$ be an even natural number. Suppose a nonempty family of at most five feasible positive sets covers every feasible positive set by inclusion. The original sign family is nonempty. Over the real mixed-group box, maximize the minimum row score, including the common offset from unanimous groups. This value $U(r)$ is attained at a vertex of the polyhedron with a score variable bounded above by every row. Let $P(r)$ be the original-grid optimum against all feasible signs. Then
+
+$$
+P(r)=2\left\lfloor\frac{U(r)}2\right\rfloor,
+\qquad
+U(r)-P(r)\in\{0,2/3,1,4/3\}.
+$$
+:::
+
+::: {.proof}
+The common contribution from unanimous groups is even. Subtract it from the score and halve both the score and the mixed coordinates. The new box has integer endpoints. At an optimal vertex its common denominator is at most three. The tight row differences restrict the signs on fractional coordinates. A choice among the neighboring integer corners gives every row at least the floor of the halved optimum. Doubling the coordinates restores their grid parity, and exact membership compression lifts the corner to an original-grid probe. Every original-grid score is even, which gives the formula.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The five-axis example has losses $2/3$ at radius two and $4/3$ at radius four. At radius four the same weighted sum gives real score at most $4/3$, attained by setting the center to four and each leaf to $4/3$. The zero probe attains the largest even score below this optimum. The four-row star above realizes loss one, and radius zero gives loss zero.
+
+At odd radius the real optimum can lie more than two units above the original-grid optimum. The same cover hypothesis gives a sharp bound for both parities.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-loss lean="D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding.rectangle_sharp_loss" title="The sharp five-row rounding bound"}
+Let the distance and radius be natural numbers. Suppose a nonempty family of at most five feasible positive sets covers every feasible positive set by inclusion. Then the original sign family is nonempty, and the real score polyhedron has an optimal vertex. Its score $U(r)$ and the original-grid optimum $P(r)$ satisfy
+$$
+0\le U(r)-P(r)\le \frac73.
+$$
+:::
+
+::: {.proof}
+Translate each mixed coordinate by its lower endpoint and subtract a reference score at the lower corner. Divide both coordinates and score by two. The new box has integer endpoints and integer row offsets. At most four coordinates of a maximizing vertex are fractional. If there are four, all five rows are tight and the oriented fractional parts satisfy a common residue condition. The denominator bound leaves normalized denominators dividing two, four or six. A finite check of the neighboring integer corners gives one corner at which every row loses at most $7/6$. With at most three fractional coordinates that bound follows from the distance to the nearest integers and the opposed corners. Lifting the common score back to the original parity grid restores the factor two.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-example lean="D5/S3/Combinatorics/Polycubes/FiveRowSharpness.rectangle_loss_attained" title="A rectangle attaining the five-row bound"}
+Take left margins all one, right margins $(2,2,2,3,4)$, distance ten and radius five. The original-grid optimum is $P(5)=1$ and the optimum at a real vertex is $U(5)=10/3$.
+:::
+
+::: {.proof}
+The three light axes have unit weight. The heavy axes have weights two and three. At demand five the minimal positive sets are the set of all three light axes together with the weight-two axis, each light pair with the weight-three axis, and the two heavy axes. Write $s$ for the light-coordinate sum and $d,e$ for the two heavy coordinates in that order. The first and last row scores sum to $2d$. The three pair scores plus the last score sum to $4e-2d$. Thus six copies of any common score are bounded by $4e\le20$. The light coordinates $5/3$ and heavy coordinates $10/3,5$ attain $10/3$.
+
+By exact membership compression it suffices to use the nonnegative grouped grid, whose coordinates here are odd. A score of at least three implies $2d\ge6$ and $4e-2d\ge12$. Since $e\le5$, oddness forces $d=3$. The first and last rows then give $s=e$. Each light coordinate must then be at most $e-3$. If $e\le3$, there is no positive odd light coordinate that satisfies this. If $e=5$, every light coordinate must be one and their sum cannot be five. Taking the light coordinates all three and the heavy coordinates both five attains score one.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
 

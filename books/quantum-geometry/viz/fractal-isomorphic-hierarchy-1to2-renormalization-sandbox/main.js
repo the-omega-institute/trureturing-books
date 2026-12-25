@@ -648,7 +648,8 @@ const scenes = { [TOWER]: drawTower, [COMMUTE]: drawCommute, [ROUGH]: drawRough,
 const paint = kit.painter(() => {
   const solid = state.preset !== MATRIX;
   sc.active(solid);
-  stage.classList.toggle('still', !solid);
+  stage.classList.toggle('still', !solid || TRV.still);
+  TRV.hudFit();
   if (solid) {
     sc.begin();
     scenes[state.preset](layout());
@@ -818,9 +819,7 @@ function render(t) {
   for (const id of controlIds) $(id).hidden = id !== config.control;
   $('matrixTable').hidden = state.preset !== MATRIX;
   const modeled = state.preset === MATRIX;
-  $('readoutTier').classList.toggle('model', modeled);
-  $('readoutTier').classList.toggle('num', !modeled);
-  $('readoutTier').firstElementChild.textContent = modeled ? 'MODEL' : 'NUM';
+  setText('readoutTier', modeled ? 'MODEL' : 'NUM');
   setText('stageResult', summarize[state.preset]());
   $('subOctant').value = state.sub;
   $('windowByte').value = state.initial;
@@ -935,7 +934,7 @@ stage.addEventListener('keydown', event => {
 
 let tap;
 stage.addEventListener('pointerdown', (event) => {
-  tap = event.isPrimary && event.button === 0 ? [event.pointerId, event.clientX, event.clientY] : null;
+  tap = !event.target.closest('button') && event.isPrimary && event.button === 0 ? [event.pointerId, event.clientX, event.clientY] : null;
 });
 stage.addEventListener('pointermove', (event) => {
   if (tap && Math.hypot(event.clientX - tap[1], event.clientY - tap[2]) > 5) tap = null;
@@ -977,7 +976,6 @@ stage.addEventListener('pointerup', (event) => {
 
 const drawer = $('drawer');
 let measurement;
-let returnFocus;
 async function discloseAxioms() {
   const scope = $('axiomScope');
   const links = [...scope.querySelectorAll('a[data-lean-gid]')];
@@ -1005,34 +1003,54 @@ async function discloseAxioms() {
     scope.removeAttribute('aria-busy');
   }
 }
-function openDrawer() {
-  if (drawer.open || TRV.figure) return;
-  clock.pause();
-  returnFocus = document.activeElement;
-  drawer.hidden = false;
-  drawer.showModal();
-  measurement ??= discloseAxioms();
+// Copy only the evidence boxes, preserving the publisher's pinned links.
+function copyBox(box) {
+  const copy = box.cloneNode(true);
+  copy.removeAttribute('id');
+  for (const child of copy.querySelectorAll('[id]')) child.removeAttribute('id');
+  return copy;
 }
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-  returnFocus?.focus({ preventScroll: true });
+for (const box of $('evidence').querySelectorAll('.lean')) $('drawerBasis').append(copyBox(box));
+for (const box of drawer.querySelectorAll('[data-featured]')) $('evidence').append(copyBox(box));
+
+const theory = TRV.drawer({ drawer, open: $('infoBtn'), close: $('closeInfo') });
+const appEl = $('app');
+function syncDrawerModal() {
+  if (!drawer.hidden) {
+    appEl.inert = true;
+    appEl.setAttribute('aria-hidden', 'true');
+    clock.pause();
+    measurement ??= discloseAxioms();
+  } else {
+    // TRV.drawer first tries to focus the opener while its parent is still inert.
+    const wasInert = appEl.inert;
+    appEl.inert = false;
+    appEl.removeAttribute('aria-hidden');
+    if (wasInert) $('infoBtn').focus({ preventScroll: true });
+  }
 }
-$('infoBtn').addEventListener('click', openDrawer);
-$('closeInfo').addEventListener('click', closeDrawer);
+new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
 drawer.addEventListener('keydown', event => {
-  if (event.key.toLowerCase() === 'e') closeDrawer();
   event.stopPropagation();
+  if (event.key.toLowerCase() === 'e') theory.close();
 });
-drawer.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  closeDrawer();
-});
-drawer.addEventListener('click', (event) => { if (event.target === drawer) closeDrawer(); });
+document.addEventListener('keydown', event => {
+  if (drawer.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const targets = [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+    .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+      el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+  const first = targets[0], last = targets.at(-1), active = document.activeElement;
+  if (!targets.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+  if (!drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}, true);
 
 kit.keys(Object.fromEntries([
-  ...Object.keys(presets).map((preset, i) => [String(i + 1), () => { if (!drawer.open) cards.pick(preset); }]),
-  ['e', () => (drawer.open ? closeDrawer() : openDrawer())],
+  ...Object.keys(presets).map((preset, i) => [String(i + 1), () => cards.pick(preset)]),
+  ['e', () => { if (!TRV.figure && !TRV.still) theory.open(); }],
 ]));
 
 TRV.onLang(() => {

@@ -72,7 +72,7 @@ Placed beneath the pure-rational spherical harmonic microscope of $\mathbf{Math}
    \mathbf{Q}_{\mathrm{phys}}(5d^8) \;=\; \operatorname{diag}\!\Bigl(-\frac{4}{7},\; -\frac{4}{7},\; +\frac{8}{7}\Bigr) \;=\; \frac{12}{7}\,\mathbf{Q}_{\mathrm{Auric}}, \qquad \mathbf{Q}_{\mathrm{Auric}} \;:=\; \hat{\mathbf{z}}\otimes\hat{\mathbf{z}} - \frac{1}{3}\mathbf{I}_3 \;=\; \operatorname{diag}\!\Bigl(-\frac{1}{3},\; -\frac{1}{3},\; +\frac{2}{3}\Bigr), \qquad \operatorname{Tr}\mathbf{Q}_{\mathrm{phys}} = \operatorname{Tr}\mathbf{Q}_{\mathrm{Auric}} = 0,
    $$
 
-   whereas spherical Haar averaging over the projective ternion group annihilates every $r \ge 1$ integer-spin character ([`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) at $r = 2$):
+   whereas under spherical Haar averaging over the projective ternion group, $\kappa = \cos^2\theta$ with density $\frac{2}{\pi}\sin^2\theta$ has the moments $\langle\kappa^k\rangle = \frac{(2k)!}{4^k\,k!\,(k+1)!}$ (`manual derivation`), and the functional with these rational moments annihilates every $r \ge 1$ integer-spin character ([`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) at $r = 2$); the rotational average of a traceless symmetric tensor is still traceless and commutes with every rotation, so it is the zero multiple of $\mathbf{I}_3$ (`manual derivation`):
 
    $$
    \chi_2(\kappa) \;=\; E_2(\kappa) \;\approx\; 16\kappa^2 - 12\kappa + 1, \qquad \chi_2\!\left(\frac{1}{5}\right) \;=\; -\frac{19}{25}, \qquad \langle\mathbf{Q}_{\mathrm{phys}}(5d^8)\rangle_{\mathrm{Haar}} \;=\; \mathbf{0}_{3\times 3},
