@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d43f4904eca4a8551e25ad491578bce1c9ed7f1e",
-  "pinned_at": "2026-12-25T11:48:59Z",
+  "commit": "f9fdd56753aa3bcfb019f7481f072a389bcda15d",
+  "pinned_at": "2026-12-25T13:25:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -834,6 +834,43 @@
       "line": 24,
       "signature": "theorem lower_support_carry_barrier (P : List ℕ) (m j : ℕ) (hP : P.IsZeckendorfRep) (hm : 4 ≤ m) (hmin : ∀ k ∈ P, m ≤ k) (hj : m - 1 ≤ j) : ∀ k ∈ wdigits ((P.map Nat.fib).sum + Nat.fib j), m - 2 ≤ k"
     },
+    "D5/S1/Dynamics/ExitCoalgebra.countdown_missing_singleton_morphism": {
+      "module": "D5/S1/Dynamics/ExitCoalgebra",
+      "name": "D5.S1.Dynamics.ExitCoalgebra.countdown_missing_singleton_morphism",
+      "kind": "theorem",
+      "statement_id": "sha256:3a460b60009ea18b06a2c629bfa766b1a92cbb54480eeebd9e6a273eed1571f4",
+      "line": 143,
+      "signature": "theorem countdown_missing_singleton_morphism : ¬ ∃ f : PUnit.{u+1} → A × Nat, ∀ x, countdown A (f x) = Sum.inr (f x)",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    "D5/S1/Dynamics/ExitCoalgebra.final_universal": {
+      "module": "D5/S1/Dynamics/ExitCoalgebra",
+      "name": "D5.S1.Dynamics.ExitCoalgebra.final_universal",
+      "kind": "theorem",
+      "statement_id": "sha256:3a460b60009ea18b06a2c629bfa766b1a92cbb54480eeebd9e6a273eed1571f4",
+      "line": 58,
+      "signature": "theorem final_universal (step : X → A ⊕ X) : ∃! f : X → Final A, ∀ x, out (f x) = Sum.map id f (step x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/ExitCoalgebra.unique_spine": {
+      "module": "D5/S1/Dynamics/ExitCoalgebra",
+      "name": "D5.S1.Dynamics.ExitCoalgebra.unique_spine",
+      "kind": "theorem",
+      "statement_id": "sha256:3a460b60009ea18b06a2c629bfa766b1a92cbb54480eeebd9e6a273eed1571f4",
+      "line": 132,
+      "signature": "theorem unique_spine : ∃! x : Final A, out x = Sum.inr x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S1/Dynamics/PeriodicOrbits/OrbitCounting.multiplicity_eq_orbit_card": {
       "module": "D5/S1/Dynamics/PeriodicOrbits/OrbitCounting",
       "name": "D5.S1.Dynamics.PeriodicOrbits.OrbitCounting.multiplicity_eq_orbit_card",
@@ -843,6 +880,18 @@
       "signature": "theorem multiplicity_eq_orbit_card (f : X → X) [Fintype X] {n : ℕ} (hn : 0 < n) : cycleLengthMultiplicity f n = Fintype.card (Orbits f n)",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/PeriodicOrbits/TwistedWordShift.iterate_twistedShift_apply": {
+      "module": "D5/S1/Dynamics/PeriodicOrbits/TwistedWordShift",
+      "name": "D5.S1.Dynamics.PeriodicOrbits.TwistedWordShift.iterate_twistedShift_apply",
+      "kind": "theorem",
+      "statement_id": "sha256:374cf5b8f51d905cd9ba0a5d8525a9bc74b1a10d5f274d78effbb14d59ac1853",
+      "line": 25,
+      "signature": "theorem iterate_twistedShift_apply (positive : 0 < n) (twist : A → A) (word : Fin n → A) (steps : Nat) (i : Fin n) : ((twistedShift positive twist)^[steps]) word i = (twist^[(i.val + steps) / n]) (word ⟨(i.val + steps) % n, Nat.mod_lt _ positive⟩)",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
@@ -1404,6 +1453,45 @@
       "line": 71,
       "signature": "theorem nonincreasing_lyndon_factorization_unique (fs gs : List (List A)) (hfs : ∀ w ∈ fs, IsLyndon w) (hfsO : fs.Pairwise (fun u v => v ≤ u)) (hgs : ∀ w ∈ gs, IsLyndon w) (hgsO : gs.Pairwise (fun u v => v ≤ u)) (heq : fs.flatten = gs.flatten) : fs = gs"
     },
+    "D5/S1/Words/FoveatedFrontier.peripheral_fiber_card": {
+      "module": "D5/S1/Words/FoveatedFrontier",
+      "name": "D5.S1.Words.FoveatedFrontier.peripheral_fiber_card",
+      "kind": "theorem",
+      "statement_id": "sha256:90120a57f5456ec8a847060bece5345014c33c79e17416d0d485d17fe9614531",
+      "line": 139,
+      "signature": "theorem peripheral_fiber_card (focus : Fin K → Fin (q + 1)) (d : Fin K) (c : Fin (q + 1)) (hc : c ≠ focus d) : Fintype.card {word : Fin K → Fin (q + 1) // frontierProjection focus word = .inl ⟨d, ⟨c, hc⟩⟩} = (q + 1) ^ (K - (d.val + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Words/FoveatedFrontier.projection_range_card": {
+      "module": "D5/S1/Words/FoveatedFrontier",
+      "name": "D5.S1.Words.FoveatedFrontier.projection_range_card",
+      "kind": "theorem",
+      "statement_id": "sha256:90120a57f5456ec8a847060bece5345014c33c79e17416d0d485d17fe9614531",
+      "line": 156,
+      "signature": "theorem projection_range_card (focus : Fin K → Fin (q + 1)) : Fintype.card (Set.range (frontierProjection focus)) = q * K + 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Words/FoveatedFrontier.projection_surjective": {
+      "module": "D5/S1/Words/FoveatedFrontier",
+      "name": "D5.S1.Words.FoveatedFrontier.projection_surjective",
+      "kind": "theorem",
+      "statement_id": "sha256:90120a57f5456ec8a847060bece5345014c33c79e17416d0d485d17fe9614531",
+      "line": 102,
+      "signature": "theorem projection_surjective (focus : Fin K → Fin (q + 1)) : Function.Surjective (frontierProjection focus)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S1/Words/Mechanical/MechanicalBalance.lowerMechanicalWindowTrueCount_eq_floor": {
       "module": "D5/S1/Words/Mechanical/MechanicalBalance",
       "name": "D5.S1.Words.Mechanical.lowerMechanicalWindowTrueCount_eq_floor",
@@ -1472,6 +1560,18 @@
       "statement_id": "sha256:d35819009aa794a0b78237d4b9d53f418f29ff9fda45942dbbc5ed0de749b9cc",
       "line": 41,
       "signature": "noncomputable def silverSlope : Real"
+    },
+    "D5/S1/Words/RunLength/DestutterAdjacentCount.length_destutter_eq_countP_adjacent_ne": {
+      "module": "D5/S1/Words/RunLength/DestutterAdjacentCount",
+      "name": "D5.S1.Words.RunLength.DestutterAdjacentCount.length_destutter_eq_countP_adjacent_ne",
+      "kind": "theorem",
+      "statement_id": "sha256:37935e3ac7a3e1be5bc983b31b0efb6e1d21643d64819f6e3524e948398d7a69",
+      "line": 20,
+      "signature": "theorem length_destutter_eq_countP_adjacent_ne (word : List A) : (word.destutter (· ≠ ·)).length = (word.zip word.tail).countP (fun pair => decide (pair.1 ≠ pair.2)) + (if word.isEmpty then 0 else 1)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Words/RunLength/DestutterRecovery.sampled_recovery_iff": {
       "module": "D5/S1/Words/RunLength/DestutterRecovery",

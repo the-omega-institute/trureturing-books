@@ -36,6 +36,12 @@ N_{\mathrm{full}}(K) &\;:=\; 64^K, \qquad\quad\; K \in \{0, 1, 2, 3, 4\} \;\long
 \end{aligned} \tag{38.57.2}
 $$
 
+::: {.theorem #thm-ch38-foveated-frontier title="首次分歧投影的可达摘要数" lean="D5/S1/Words/FoveatedFrontier.projection_range_card"}
+固定一个由 $q+1$ 个符号组成的字母表和一条长度为 $K$ 的焦点路径。把每个长度为 $K$ 的完整词映到首次分歧的深度与所选符号，逐位相同的词映到焦点摘要。该投影的像恰有 $qK+1$ 个元素。
+:::
+
+[每个摘要均可达](lean:D5/S1/Words/FoveatedFrontier.projection_surjective)。没有首次分歧当且仅当每个坐标都与焦点词相同，因此[焦点摘要的原像恰有一个词](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Fintype/Card.lean#L160)，即焦点词本身。首次分歧位于从零计数的深度 $d$ 时，[外围摘要的原像](lean:D5/S1/Words/FoveatedFrontier.peripheral_fiber_card)有 $(q+1)^{K-(d+1)}$ 个词。取 $q=63$ 即得这里的 $63K+1$，其中 $K=0$ 时只有焦点摘要。
+
 仅在第四级深焦 $K = 4$ 处，全树暴力展开就需要同时托管 **`16,777,216`** 个微态，而围绕有限观察者注意力的中央凹惰性展开仅需维护 **`253`** 个活跃态（压缩逾 $66{,}313$ 倍，`NUM`）！表观上的“信息大爆炸”，不过是观察者注意力探照灯扫过之处把单枚摘要节点按 $+63$ 步长逐级局部显影的分辨率提升（`MODEL`）。
 
 为讨论 $K \to \infty$，把第 $k$ 步产生的格子放成 $[0,1]^3$ 中边长为 $4^{-k}$ 的立方体，按 $w = q_x + 4q_y + 16q_z$ 逐层读出各轴的四进制位，每步只细分地址为 $42$ 的格子（`MODEL`）。各层格子套缩到 $x_* = (\tfrac23, \tfrac23, \tfrac23)$。第 $k$ 步留下的 $63$ 片闭叶子上，每一点 $x$ 都满足
@@ -124,6 +130,8 @@ w_{m+1} &\;:=\; \mathcal{R}_{\omega,42}(w_m \oplus \Delta_m) \qquad \bigl(\mathc
 \tau_{\mathrm{prop}}(f_0,\dots,f_M) &\;:=\; \bigl\lvert\operatorname{stut}(f_0,\dots,f_M)\bigr\rvert - 1 \;=\; \sum_{m=0}^{M-1} \bigl[f_{m+1} \neq f_m\bigr] \qquad \bigl(\text{位字帧上即 }\sum_{m=0}^{M-1} [f_{m+1} \oplus f_m \neq 0]\bigr).
 \end{aligned} \tag{38.57.5}
 $$
+
+对可判等字母表上的有限轨迹，[去口吃后的长度](lean:D5/S1/Words/RunLength/DestutterAdjacentCount.length_destutter_eq_countP_adjacent_ne)在轨迹非空时等于一加相邻项变化的次数，空轨迹的长度与相邻变化次数均为零。这里的拍数就是相邻读数变化的次数。
 
 在同一块静止 `64` 态晶体、同样 `4` 步外部调度预算下，对比三条显式注意力—选择策略（`手工推导` / `NUM`）：
 
@@ -244,7 +252,7 @@ $$
 :::
 
 ::: {.remark #rem-ch38-foveated-observer-is-time-epistemic-boundary title="中央凹多分辨率视觉、兰波特去口吃时序等价、惠勒参与式宇宙、关系时间与余代数惰性展开的文献归属及四层认识论封账"}
-本节对应原始命题总账 **[A215](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-224`），轨迹恢复的采样条件见 [@thm-ch38-destutter-recovery]，其余结论按全书四层认识论契约封账：
+本节对应原始命题总账 **[A215](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-224`），轨迹恢复的采样条件见 [@thm-ch38-destutter-recovery]，可达摘要数见 [@thm-ch38-foveated-frontier]。其余结论按全书四层认识论契约封账：
 
 1. **零浮点精确有限位算术（`手工推导` / `NUM`）**：局部图卡对合 $T_s^2 = \mathrm{id}_{64}$、$T_s(s) = 42$ 与穿孔像基数 `63`（全像 `63 + 1 = 64`）、线性聚焦计数 $N_{\mathrm{fovea}}(K) = 63K + 1$（`[1, 64, 127, 190, 253]` 对比 $64^4 = 16{,}777{,}216$）、外围无序异或恒归 `42`（环境异或恒归 $s$）、`64 / 64` 扇区旋前转向掩码同一 $\Delta_{\mathrm{attn}}(s) \equiv \Delta_{\mathrm{steer}}(s) = s \oplus 42$（及旋后逆旋挂载 $\Delta_{\mathrm{mount}}(g) = 42 \oplus \mathcal{R}_{\omega,42}^{-1}(g)$）、静止 `64` 态晶体上三条受控轨迹的 `0 / 1 / 4` 拍多对一去口吃计数、`[8, 24, 24, 8]` 跃迁壳与 $\tau_6(42) = 3$ 以及 $\mathcal{C}_{24}$ 上按 $W=24$ 系综闭合读出跨 $W \in \{0,6,12,18,24\}$ 的 `[0, 8, 8, 8, 0]` 谱（对比单点不商化 `[0, 8, 8, 8, 8]`，[@ex-ch38-foveated-observer-is-time-ten-channel-audit]）均为精确有限位算术事实；
 2. **中央凹信息膨胀与“观察者 $\equiv$ 时间”本体综合（`MODEL`）**：五元组模型 $\mathfrak{O}_{\mathrm{time}}$（[@def-ch38-foveated-observer-is-time-model]）、将宏观表观信息膨胀诠释为围绕有限注意力的 $63K + 1$ 按需分辨率显影、将 $s \oplus 42$ 掩码同一诠释为“注意力 = 选择”、将多对一去口吃跃迁计数诠释为内禀经历与固有时、以及由 $\tau_6(42) = 3$ 与 `[0, 8, 8, 8, 0]` 系综视界谱凝练“观察者 $\equiv$ 时间本身”，均属本书 **`MODEL`** 本体综合诠释而非由单纯整数计数自动推出的物理公理；

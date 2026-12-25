@@ -36,6 +36,12 @@ N_{\mathrm{full}}(K) &\;:=\; 64^K, \qquad\quad\; K \in \{0, 1, 2, 3, 4\} \;\long
 \end{aligned} \tag{38.57.2}
 $$
 
+::: {.theorem #thm-ch38-foveated-frontier title="The number of reachable summaries under first-divergence projection" lean="D5/S1/Words/FoveatedFrontier.projection_range_card"}
+Fix an alphabet of $q+1$ symbols and a focus path of length $K$. Project each full word of length $K$ to the depth and symbol of its first divergence, or to the focal summary if it agrees everywhere. The image has exactly $qK+1$ elements.
+:::
+
+[Every summary is reachable](lean:D5/S1/Words/FoveatedFrontier.projection_surjective). A word has no first divergence exactly when every coordinate agrees with the focus word. The [focal fiber has exactly one word](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Fintype/Card.lean#L160), the focus word itself. For a first divergence at zero-based depth $d$, the [peripheral fiber](lean:D5/S1/Words/FoveatedFrontier.peripheral_fiber_card) has $(q+1)^{K-(d+1)}$ words. Taking $q=63$ gives $63K+1$, with only the focal summary at $K=0$.
+
 Already at four inward steps ($K = 4$), uniform global unfolding demands **`16,777,216`** states whereas foveated lazy unfolding maintains just **`253`** active resolved states (a compression factor exceeding $66{,}313\times$, `NUM`)! Apparent cosmological or cognitive "information inflation" is simply the $+63$-per-step local resolution gain around a finite observer's moving focal point (`MODEL`).
 
 To discuss $K \to \infty$, represent the cells created at step $k$ as cubes in $[0,1]^3$ of side $4^{-k}$, read the base-four digits on each axis level by level from $w = q_x + 4q_y + 16q_z$, and refine only the cell with address $42$ at each step (`MODEL`). The nested cells shrink to $x_* = (\tfrac23, \tfrac23, \tfrac23)$. On the closed leaves left by step $k$, $63$ in number, every point $x$ satisfies
@@ -124,6 +130,8 @@ w_{m+1} &\;:=\; \mathcal{R}_{\omega,42}(w_m \oplus \Delta_m) \qquad \bigl(\mathc
 \tau_{\mathrm{prop}}(f_0,\dots,f_M) &\;:=\; \bigl\lvert\operatorname{stut}(f_0,\dots,f_M)\bigr\rvert - 1 \;=\; \sum_{m=0}^{M-1} \bigl[f_{m+1} \neq f_m\bigr] \qquad \bigl(= \sum_{m=0}^{M-1} [f_{m+1} \oplus f_m \neq 0]\text{ on bit words}\bigr).
 \end{aligned} \tag{38.57.5}
 $$
+
+For any finite trace over an alphabet with decidable equality, [destuttering keeps one element plus one for each adjacent change](lean:D5/S1/Words/RunLength/DestutterAdjacentCount.length_destutter_eq_countP_adjacent_ne) when the trace is nonempty. The empty trace and its adjacent-change count are both zero. The tick count here is the number of adjacent changes.
 
 Compare three explicit `4`-step attention-choice policies on the exact same stationary `64`-state crystal (`manual derivation` / `NUM`):
 
@@ -244,7 +252,7 @@ All ten involution identities, state counts, XOR balances, mask equalities, stut
 :::
 
 ::: {.remark #rem-ch38-foveated-observer-is-time-epistemic-boundary title="Literature Provenance for Foveated Multi-Resolution Vision, Lamport Stuttering Equivalence, Wheeler Participatory Genesis, Relational Time, and Coalgebraic Lazy Unfolding, With Four-Tier Epistemic Accounting"}
-Corresponding to verbatim proposition **[A215](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)** (`TURN-224`), the exact sampling condition for trace recovery appears in [@thm-ch38-destutter-recovery]. The remaining results follow the monograph’s four-tier epistemic contract:
+Corresponding to verbatim proposition **[A215](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)** (`TURN-224`), the exact sampling condition for trace recovery appears in [@thm-ch38-destutter-recovery], and the number of reachable summaries is given by [@thm-ch38-foveated-frontier]. The remaining results follow the monograph’s four-tier epistemic contract:
 
 1. **Float-Free Exact Finite Bitwise Arithmetic (`manual derivation` / `NUM`)**: Local chart involution $T_s^2 = \mathrm{id}_{64}$, $T_s(s) = 42$, and punctured image size `63` (full image `63 + 1 = 64`), linear state growth $N_{\mathrm{fovea}}(K) = 63K + 1$ (`[1, 64, 127, 190, 253]` vs. $64^4 = 16{,}777{,}216$), setwise peripheral XOR return `42` (ambient XOR $s$), `64 / 64` pre-rotation steering mask identity $\Delta_{\mathrm{attn}}(s) \equiv \Delta_{\mathrm{steer}}(s) = s \oplus 42$ (with post-rotation mount $\Delta_{\mathrm{mount}}(g) = 42 \oplus \mathcal{R}_{\omega,42}^{-1}(g)$), `0 / 1 / 4`-tick many-to-one stuttering transition counts on the stationary `64`-state crystal, `[8, 24, 24, 8]` shells with $\tau_6(42) = 3$, and `[0, 8, 8, 8, 0]` proper time under the $W=24$ ensemble-closure readout across $W \in \{0,6,12,18,24\}$ on $\mathcal{C}_{24}$ (vs. unquotiented pointwise `[0, 8, 8, 8, 8]`, [@ex-ch38-foveated-observer-is-time-ten-channel-audit]) are exact finite arithmetic facts;
 2. **Foveated Information Inflation and `Observer ≡ Time` Synthesis (`MODEL`)**: The five-tuple model $\mathfrak{O}_{\mathrm{time}}$ ([@def-ch38-foveated-observer-is-time-model]), interpreting apparent information inflation as $63K + 1$ foveal resolution unfolding around finite attention, reading $s \oplus 42$ mask unity as `Attention = Choice`, identifying the many-to-one stuttering-free transition count with lived experience and proper time, and synthesizing $\tau_6(42) = 3$ with the `[0, 8, 8, 8, 0]` ensemble horizon profile into `Observer ≡ Time Itself` belong to **`MODEL`** ontological interpretation rather than physical axioms forced by arithmetic alone;

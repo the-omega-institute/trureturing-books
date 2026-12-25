@@ -24,6 +24,12 @@ $$
 \end{aligned} \tag{38.56.1}
 $$
 
+::: {.theorem #thm-ch38-exit-coalgebra-finality title="退出或继续余代数的泛映射性质" lean="D5/S1/Dynamics/ExitCoalgebra.final_universal"}
+设 $Z$ 为退出或继续函子 $F(X)=A\sqcup X$ 的多项式 $M$ 型，结构映射为 $\xi:Z\to A\sqcup Z$。对任意转移 $\gamma:X\to A\sqcup X$，恰有一个映射 $f:X\to Z$ 满足 $\xi\circ f=(\mathrm{id}_A\sqcup f)\circ\gamma$。
+:::
+
+单态循环的源载体只有一个状态，因而其层号记忆为零比特。到终余代数的唯一态射把这个状态送到唯一的[自延拓状态](lean:D5/S1/Dynamics/ExitCoalgebra.unique_spine)。从单态循环到双射倒计时余代数的[余代数态射不存在](lean:D5/S1/Dynamics/ExitCoalgebra.countdown_missing_singleton_morphism)。
+
 ### 38.56.1.2 紫外—红外单侧克莱因闭环：无起点亦无圈数计数的 M 壳闭合环与 24-bit 四壳见证 {#sec-ch38-56-1-2}
 
 非良基展开的终余代数不动点 $\nu F$（`MODEL`）已经从根源上消去了“最底层 `Layer 0` 地基”；若进一步纳入[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)–[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)的**紫外—红外（UV–IR）单侧克莱因穿喉闭合**，向微观腹内极深处的紫外下潜与向宏观远场边界的红外外翻更在单侧扭转下首尾焊合为一圈既无起点、亦无圈数里程表的无缝闭环。为严守认识论尺度分界，我们必须把**未截断余归纳不动点 $\nu F$ 及任意 $M$ 壳 $6M$-bit 单侧克莱因闭合环族 $\mathcal{C}_{6M} \cong (\mathbb{B}^6)^M$（`MODEL`，$M \ge 1$，随 $M \to \infty$ 沿舍去末壳的投影逼近无界余归纳极限 $\{0,\dots,63\}^{\mathbb{N}}$，即全体无穷壳字）**同下文专门选作穷举算术审计的**四壳 `24-bit` 克莱因见证环 $\mathcal{C}_{24}$（$M = 4$，$6 \times 4 = 24\text{ bits}$，$2^{24} = 16{,}777{,}216$ 态，`NUM`）**严格区分：$\mathcal{C}_{24}$ 是能把跨壳规范轨道、边缘分布与窗口条件化算得一清二楚的最小四壳精确有限见证，绝非宣称整座宏观物理宇宙仅含 `24` 个比特！这两个无界对象也不相同：全体无穷壳字是每壳都继续的函子 $X \mapsto \{0,\dots,63\} \times X$ 的终余代数，$\nu F$ 则只沿 `42` 继续，是读到首个非 `42` 壳即止所得的真商；同一读法把 $\mathcal{C}_{6M}$ 的 $64^M$ 态并为 $63M + 1$ 类，即首个非 `42` 壳的位置与取值（$63M$ 类）加上全 `42` 字（`1` 类）（`手工推导`）。
@@ -70,6 +76,8 @@ w_{24}(s_0, s_1, s_2, s_3) &\;:=\; \sum_{r=0}^{3} s_r\,2^{6r}, \qquad \kappa_6(g
 &\quad\cup\bigl\{ (63,61,62,40),\; (61,62,40,0),\; (62,40,0,1),\; (40,0,1,2)\bigr\}.
 \end{aligned} \tag{38.56.3}
 $$
+
+[带扭转的移位公式](lean:D5/S1/Dynamics/PeriodicOrbits/TwistedWordShift.iterate_twistedShift_apply)给出 $k$ 步后位置 $i$ 的壳。它读取初始词的第 $(i+k)\bmod M$ 位，再施加 $\lfloor(i+k)/M\rfloor$ 次扭转。当 $M=4$ 且扭转为对合时，八步后每一壳都恢复初值。
 
 若 $\mathcal{S}_{24}$ 固定一个态，则四壳相同，且公共壳被 $\kappa_6$ 固定。因此这类不动态恰有八个。四次迭代分别对每壳应用 $\kappa_6$，固定态的个数为 $8^4=4096$。
 
@@ -207,7 +215,7 @@ $$
 :::
 
 ::: {.remark #rem-ch38-layerless-timeless-epistemic-boundary title="非良基集合与泛余代数、惠勒—德维特无时方程、佩奇—伍特斯关系时间及威尔逊重整化群文献归属与四层认识论封账"}
-本节对应原始命题总账 **[A214](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-223`），正文不含任何形式化定理块或程序代码，严格按全书四层认识论契约划界封账：
+本节对应原始命题总账 **[A214](appendix-a-s03-verbatim-ledger.md#sec-appendix-a-verbatim-ledger)**（`TURN-223`），退出或继续函子的泛映射性质见 [@thm-ch38-exit-coalgebra-finality]。其余结论按全书四层认识论契约划界：
 
 1. **零浮点精确有限位算术（`手工推导` / `NUM`）**：单态余代数种子 `0-bit` 计数、$\kappa_6^2 = \mathrm{id}_{64}$ 与 `8` 枚不动点 $\{21,22,25,26,37,38,41,42\}$、四壳虫洞脊 $\mathtt{0xAAAAAA} = 11{,}184{,}810$、从 $\mathtt{0xAC2040}$ 出发的 `8` 元无时闭合轨道 $\Omega_{\mathrm{timeless}}$、四壳同边缘集 $\Sigma_8$、闭环跃迁与移位 `0x000000` 零异或漂移（单壳 `0x3C`）、`96 / 192` 半填充、`W ∈ {6,12,18,24}` 截断谱 `(1,18), (2,12), (3,6), (4,0)`、`12-bit` 窗口八拍条件化序列 `[1,2,43,63,61,62,40,0]`（`8 / 8` 拍 $s_1(c)\neq c$）以及 $3KH = 24$ 的四组配比 `(1,8), (2,4), (4,2), (8,1)`（[@ex-ch38-layerless-timeless-24bit-window-audit]）均由有限整数与位运算直接核实；
 2. **无层无时有限窗口双投影本体综合（`MODEL`）**：五元组模型 $\mathfrak{W}_{\mathrm{proj}}$（[@def-ch38-layerless-timeless-window-projection-model]）、将 $\mathcal{C}_{24}$ 作为一般 $M$ 壳闭合环族 $\mathcal{C}_{6M}$ 的有限见证、并以其读到首个非 `42` 壳即止的 `253` 类商作为未展开终余代数 $\nu F$ 的四步截断、将未分辨底板余项 $R_{\mathrm{rem}}$ 诠释为有效静质量负载与热熵背景、将局部窗口沿 $\mathcal{S}_{24}$ 轨道的条件化读出诠释为内生关系时间流、以及将 $(K,H)=(8,1)$ 诠释为深潜数层耗尽时间缓冲所致的宏观钟慢冻结，均属 **`MODEL`** 物理—计算综合命题；
