@@ -489,11 +489,61 @@ $$
 |---|---|---|---|---|---|---|---|---|---|
 | $p_1(d)$ | 1.735 | 1.635 | 1.747 | 1.655 | 1.758 | 1.671 | 1.767 | 1.685 | 1.775 |
 
-$\log C_{d,p}-\log\Lambda_{d,p}$ 是 $1/p$ 的一次函数，且系数为正。所以 $C_{d,p}<\Lambda_{d,p}$ 当且仅当 $p>p^C_d$，其中偶数 $d$ 时 $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$，奇数 $d$ 时 $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$。对 $d=16,18,20,21,22$，有 $p^C_d\approx1.40019$、$1.24731$、$1.13757$、$1.05544$、$1.05441$，且 $p_1(d)\ge p'_d$。连同前一条备注，对全部 $p^C_d<p\le2$，都有严格低于 $\lambda(\ell_p^d)$ 的重构界。对 $d=15,17,19$，凸包界在 $(p^C_d,p_1(d)]$ 上严格低于 $\lambda(\ell_p^d)$，其中 $p^C_d\approx1.46210$、$1.27366$、$1.14720$。对 $d=12,13,14$，直接插入界在 $[1.6187,1.718]$、$[1.5784,1.610]$、$[1.5615,1.735]$ 上严格低于 $\lambda(\ell_p^d)$。这些区间与 [@rem-appe-lp-radius-projection-gap] 的 $[P_d,2]$ 之间，只在 $d=13$ 处还有空隙 $(1.610,1.638)$。验证在表中的 $p_1(d)$ 处通过，在 $p_1(d)+0.001$ 处不再通过：区间检验在 $u$ 接近 $U$ 处失败（$d=5$ 时在 $u\approx1/3$ 处），而 $U$ 在 $0.41$ 与 $0.47$ 之间，即一个坐标占去四成以上的 $\ell_p$ 质量。这是这一可分离估计的界限，不是关于 $\lambda(\ell_p^d)$ 的结论。完整证明见[说明](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md)。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py)逐项核验上述区间；在实验仓库根目录运行：
+$\log C_{d,p}-\log\Lambda_{d,p}$ 是 $1/p$ 的一次函数，且系数为正。所以 $C_{d,p}<\Lambda_{d,p}$ 当且仅当 $p>p^C_d$，其中偶数 $d$ 时 $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$，奇数 $d$ 时 $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$。对 $d=16,18,20,21,22$，有 $p^C_d\approx1.40019$、$1.24731$、$1.13757$、$1.05544$、$1.05441$，且 $p_1(d)\ge p'_d$。连同前一条备注，对全部 $p^C_d<p\le2$，都有严格低于 $\lambda(\ell_p^d)$ 的重构界。对 $d=15,17,19$，凸包界在 $(p^C_d,p_1(d)]$ 上严格低于 $\lambda(\ell_p^d)$，其中 $p^C_d\approx1.46210$、$1.27366$、$1.14720$。对 $d=12,13,14$，直接插入界在 $[1.6187,1.718]$、$[1.5784,1.610]$、$[1.5615,1.735]$ 上严格低于 $\lambda(\ell_p^d)$。这些区间与 [@rem-appe-lp-radius-projection-gap] 的 $[P_d,2]$ 之间，只在 $d=13$ 处还有空隙 $(1.610,1.638)$，由 [@rem-appe-lp-certificate-interpolation-gap] 补上。验证在表中的 $p_1(d)$ 处通过，在 $p_1(d)+0.001$ 处不再通过：区间检验在 $u$ 接近 $U$ 处失败（$d=5$ 时在 $u\approx1/3$ 处），而 $U$ 在 $0.41$ 与 $0.47$ 之间，即一个坐标占去四成以上的 $\ell_p$ 质量。这是这一可分离估计的界限，不是关于 $\lambda(\ell_p^d)$ 的结论。完整证明见[说明](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md)。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py)逐项核验上述区间；在实验仓库根目录运行：
 
     python3 experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
 :::
 
+::: {.remark #rem-appe-lp-certificate-interpolation-gap title="把两个下界接起来：十三维的空隙与更低维的阈值"}
+在 $d=13$、$1.610<p<1.638$ 处，[@rem-appe-lp-radius-projection-gap] 与 [@rem-appe-lp-sign-average-projection-gap] 已核对的下界各自都够不到，但不必把符号平均的最优常数推过 $p_1(13)$。重构界比 $\Lambda_{13,p}$ 小百分之二以上，所以只要从 $p_1(13)$ 处的最优估计出发，向 $p=2$ 处一个较弱的估计插值，就已足够。沿用前面的记号：$Q_{d,p}=\rho_{d,p}/(1-\rho_{d,p})$ 是直接插入界，$\Lambda_{d,p}$ 是符号平均的最优常数，$p_1(d)$ 见 [@rem-appe-lp-sign-average-projection-gap] 的表。
+
+**插值（`手工推导`）。** 设 $1\le p_0\le p_1(d)$，$p_0\le p\le2$，令 $a=\frac{1/p_0-1/p}{1/p_0-1/2}\in[0,1]$，则 $\frac1p=\frac{1-a}{p_0}+\frac a2$，且 $\|x\|_p\le\|x\|_{p_0}^{1-a}\|x\|_2^a$。[@rem-appe-lp-sign-average-projection-gap] 给出 $M_d(x)\ge\Lambda_{d,p_0}d^{-1/p_0}\|x\|_{p_0}$。若另有常数 $b>0$ 使 $M_d(x)\ge b\,\|x\|_2$ 对所有 $x$ 成立，把两式分别取 $1-a$ 与 $a$ 次幂相乘，得 $d^{1/p}M_d(x)\ge\Lambda_{d,p_0}^{1-a}(b\sqrt d)^a\|x\|_p$，迹估计便给出
+
+$$
+\lambda(\ell_p^d)\ge\Lambda_{d,p_0}^{1-a}\,(b\sqrt d)^{a}
+\qquad(p_0\le p\le2).
+$$
+
+[第四节](#sec-appe-lp-hull-fourth-moment)的四阶矩估计允许取 $b=(3-2/d)^{-1/2}$，Szarek 的不等式允许取 $b=1/\sqrt2$（文献结果，未在本书形式化，出处见 [@rem-appe-lp-radius-projection-gap]）。$p_0>1$ 时，$p_0$ 处的估计来自符号平均备注在 $p_1(d)$ 处的区间算术核验，下面 $10\le d\le14$ 的结论都以它为前提。
+
+**只需比较端点（`手工推导`）。** 令 $t=1/p$。上式右端的对数是 $t$ 的仿射函数。$\log\rho_{d,p}=t\log\frac{2d}{d+1}-\log2$ 也是仿射函数，而 $y\mapsto y-\log(1-e^y)$ 在 $y<0$ 时是凸函数，所以 $\log Q_{d,p}$ 是 $t$ 的凸函数。于是 $Q_{d,p}$ 若在一段参数的两端都严格小于右端，就在整段上严格小于右端。
+
+**十三维（`手工推导`）。** 取 $p_0=1.610$。在这一端 $a=0$，$Q_{13,p_0}<2.766$，而 $\Lambda_{13,p_0}>2.844$。取 $b=(3-2/13)^{-1/2}$，在 $p=1.638$ 处右端大于 $2.77$，而 $Q_{13,p}<2.70$。所以间隙对 $1.610\le p\le1.638$ 成立，这里没有用到 Szarek 的不等式。连同 [@rem-appe-lp-sign-average-projection-gap] 的 $[1.5784,1.610]$ 与 [@rem-appe-lp-radius-projection-gap] 的 $[1.638,2]$，$d=13$ 时间隙对全部 $1.5784\le p\le2$ 成立。
+
+**十、十二与十四维（`手工推导`）。** 取 $p_0=p_1(d)$、$b=1/\sqrt2$。在 $p=2$ 处右端是 $\sqrt{d/2}\ge\sqrt5$，而 $Q_{d,2}=R_d$，即 $R_{10}<2.07$、$R_{12}<2.12$、$R_{14}<2.16$，都更小。在 $p\le p_1(d)$ 处，偶数 $d$ 的 $\Lambda_{d,p}=A_d$ 与 $p$ 无关，而 $Q_{d,p}$ 关于 $p$ 严格递减，解 $Q_{d,p}=A_d$ 得
+
+$$
+p^Q_d=\frac{\log\frac{2d}{d+1}}{\log\frac{2A_d}{1+A_d}},
+\qquad p^Q_{10}\approx1.69768,\quad p^Q_{12}\approx1.61868,\quad p^Q_{14}\approx1.56141 .
+$$
+
+三者都小于各自的 $p_1(d)$，其中 $p_1(10)=1.698$。所以对 $d=10,12,14$，间隙对全部 $p^Q_d<p\le2$ 成立。$d=12,14$ 时这重新得到前面已知的范围；$d=10$ 时它把 $P_{10}=1.726$ 推进到 $p^Q_{10}$（不含）。
+
+**五至九维与十一维。** 这里再混入球面均匀分布 $\Theta$，并用它的精确矩（`手工推导`）。设 $1<p\le2$，$1/q=1-1/p$。由 Jensen 不等式，
+
+$$
+\mathbb E\|\Theta\|_q\le N_{d,q}=\bigl(d\,\mathbb E|\Theta_1|^q\bigr)^{1/q}
+=\left(\frac{d\,\Gamma(\frac d2)\,\Gamma(\frac{q+1}2)}{\sqrt\pi\,\Gamma(\frac{d+q}2)}\right)^{1/q}.
+$$
+
+以概率 $a$ 取 $\xi=\Theta/N_{d,q}$，以概率 $1-a$ 取 $\xi=d^{-1/q}\varepsilon$，则 $\mathbb E\|\xi\|_q\le1$。对 $\ell_2$ 一项用 $d\,\mathbb E|\langle\Theta,x\rangle|=H_d\|x\|_2$，对符号一项用 $p_0$ 处的估计，再用加权算术几何平均不等式，得
+
+$$
+\lambda(\ell_p^d)\ge\left(\frac{H_d}{N_{d,q}}\right)^{a}\bigl(\Lambda_{d,p_0}\,d^{1/p-1/p_0}\bigr)^{1-a}
+\qquad(p_0\le p\le2,\ p>1).
+$$
+
+取 $p_0=1$ 时 $a=1-\theta$，这就是 [@rem-appe-lp-radius-projection-gap] 的第一个下界，只是把那里的 $N$ 换成了 $N_{d,q}$；在那里要求的 $4/3\le p\le2$ 上，$N_{d,q}\le N$。在 $d=11$ 取 $p_0=p_1(11)=1.578$，在其余各维取 $p_0=1$，右端在整个 $[P'_d,2]$ 上严格大于 $Q_{d,p}$：
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 11 |
+|---|---|---|---|---|---|---|
+| $P'_d$ | 1.943 | 1.883 | 1.819 | 1.783 | 1.734 | 1.653 |
+
+这张表是计算机辅助的证明：两个互不共用代码的程序都核对了整个闭区间，一个用向外舍入的区间算术与带余项界的 Stirling 级数，另一个用定向舍入的定点整数与有限乘积，偶数维时另用 Gamma 函数之商的初等两侧界。它们也核对了上面 $d=10,12,13,14$ 的比较，但不重新核验 $p_1(d)$。对这四个维数取 $p_0=p_1(d)$，混合球面的下界同样在整个 $[p_1(d),2]$ 上严格大于 $Q_{d,p}$，所以上面的范围并不依赖 Szarek 的不等式。在 $P'_d-0.001$ 处，同样选取的 $p_0$ 已使右端小于 $Q_{d,p}$。这只说明这一组估计止于何处，不说明那里没有间隙。
+
+以上推导均未形式化，不计入 Lean 验证。
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 向左推进：$d=12$ 到 $1.6187$，$d=14$ 到 $1.5615$，$d=13$ 另有 $[1.5784,1.610]$，$15\le d\le22$ 到 $p^C_d$（不含）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le11$ 时的 $1\le p<P_d$、$d=13$ 时的 $(1.610,1.638)$，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
+对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 与 [@rem-appe-lp-certificate-interpolation-gap] 向左推进：$5\le d\le9$ 与 $d=11$ 到 $P'_d$，$d=10,12,14$ 到 $p^Q_d$（不含），$d=13$ 到 $1.5784$，$15\le d\le22$ 到 $p^C_d$（不含）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le9$ 与 $d=11$ 时的 $1\le p<P'_d$、$d=10,12,14$ 时的 $1\le p\le p^Q_d$、$d=13$ 时的 $1\le p<1.5784$，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
 :::

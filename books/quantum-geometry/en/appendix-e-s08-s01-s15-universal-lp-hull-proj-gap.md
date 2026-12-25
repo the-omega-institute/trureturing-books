@@ -489,11 +489,61 @@ Let $\|x\|_p=1$, take $w_i=u_i=|x_i|^p$, and put $\Phi(u)=u^{1+1/p}g(1/u)$, $\mu
 |---|---|---|---|---|---|---|---|---|---|
 | $p_1(d)$ | 1.735 | 1.635 | 1.747 | 1.655 | 1.758 | 1.671 | 1.767 | 1.685 | 1.775 |
 
-$\log C_{d,p}-\log\Lambda_{d,p}$ is affine in $1/p$ with positive slope. Hence $C_{d,p}<\Lambda_{d,p}$ exactly when $p>p^C_d$, where $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$ for even $d$ and $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$ for odd $d$. For $d=16,18,20,21,22$ we have $p^C_d\approx1.40019$, $1.24731$, $1.13757$, $1.05544$, $1.05441$ and $p_1(d)\ge p'_d$. Together with the previous remark, a reconstruction bound lies strictly below $\lambda(\ell_p^d)$ for every $p^C_d<p\le2$. For $d=15,17,19$, the hull cap is strictly below $\lambda(\ell_p^d)$ on $(p^C_d,p_1(d)]$ with $p^C_d\approx1.46210$, $1.27366$, $1.14720$. For $d=12,13,14$, direct insertion is strictly below $\lambda(\ell_p^d)$ on $[1.6187,1.718]$, $[1.5784,1.610]$ and $[1.5615,1.735]$. Between these intervals and the $[P_d,2]$ of [@rem-appe-lp-radius-projection-gap], a gap remains only for $d=13$, namely $(1.610,1.638)$. The check passes at the tabulated $p_1(d)$ and fails at $p_1(d)+0.001$: the interval test breaks down for $u$ near $U$ (for $d=5$ near $u\approx1/3$), where $U$ lies between $0.41$ and $0.47$, so one coordinate carries more than two fifths of the $\ell_p$ mass. This is a limit of this separable estimate, not a statement about $\lambda(\ell_p^d)$. The full proof is in the [note](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md). The [replay script](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py) checks each of these intervals. Run it from the root of the experiments repository:
+$\log C_{d,p}-\log\Lambda_{d,p}$ is affine in $1/p$ with positive slope. Hence $C_{d,p}<\Lambda_{d,p}$ exactly when $p>p^C_d$, where $p^C_d=\log\frac{2d}{d+1}/\log\frac{A_d}2$ for even $d$ and $p^C_d=\log\frac{2(d-1)}{d+1}/\log\frac{A_{d-1}}2$ for odd $d$. For $d=16,18,20,21,22$ we have $p^C_d\approx1.40019$, $1.24731$, $1.13757$, $1.05544$, $1.05441$ and $p_1(d)\ge p'_d$. Together with the previous remark, a reconstruction bound lies strictly below $\lambda(\ell_p^d)$ for every $p^C_d<p\le2$. For $d=15,17,19$, the hull cap is strictly below $\lambda(\ell_p^d)$ on $(p^C_d,p_1(d)]$ with $p^C_d\approx1.46210$, $1.27366$, $1.14720$. For $d=12,13,14$, direct insertion is strictly below $\lambda(\ell_p^d)$ on $[1.6187,1.718]$, $[1.5784,1.610]$ and $[1.5615,1.735]$. Between these intervals and the $[P_d,2]$ of [@rem-appe-lp-radius-projection-gap], a gap remains only for $d=13$, namely $(1.610,1.638)$, and [@rem-appe-lp-certificate-interpolation-gap] fills it. The check passes at the tabulated $p_1(d)$ and fails at $p_1(d)+0.001$: the interval test breaks down for $u$ near $U$ (for $d=5$ near $u\approx1/3$), where $U$ lies between $0.41$ and $0.47$, so one coordinate carries more than two fifths of the $\ell_p$ mass. This is a limit of this separable estimate, not a statement about $\lambda(\ell_p^d)$. The full proof is in the [note](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/lp-sign-projection-gap.md). The [replay script](https://github.com/the-omega-institute/trureturing-experiments/blob/5d8c13cdd9a047837a0dc5022912f02a5fde9d2c/experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py) checks each of these intervals. Run it from the root of the experiments repository:
 
     python3 experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
 :::
 
+::: {.remark #rem-appe-lp-certificate-interpolation-gap title="Joining two lower bounds: the hole in dimension thirteen and thresholds in lower dimensions"}
+For $d=13$ and $1.610<p<1.638$, the lower bounds verified in [@rem-appe-lp-radius-projection-gap] and [@rem-appe-lp-sign-average-projection-gap] do not reach far enough on their own, but there is no need to push the optimal sign-average constant past $p_1(13)$. The reconstruction bound lies more than two percent below $\Lambda_{13,p}$, so it is enough to start from the optimal estimate at $p_1(13)$ and interpolate towards a weaker estimate at $p=2$. Keep the notation above: $Q_{d,p}=\rho_{d,p}/(1-\rho_{d,p})$ is the direct insertion bound, $\Lambda_{d,p}$ is the optimal sign-average constant, and $p_1(d)$ is in the table of [@rem-appe-lp-sign-average-projection-gap].
+
+**Interpolation (`manual derivation`).** Let $1\le p_0\le p_1(d)$ and $p_0\le p\le2$, and put $a=\frac{1/p_0-1/p}{1/p_0-1/2}\in[0,1]$. Then $\frac1p=\frac{1-a}{p_0}+\frac a2$ and $\|x\|_p\le\|x\|_{p_0}^{1-a}\|x\|_2^a$. [@rem-appe-lp-sign-average-projection-gap] gives $M_d(x)\ge\Lambda_{d,p_0}d^{-1/p_0}\|x\|_{p_0}$. Suppose that some constant $b>0$ also satisfies $M_d(x)\ge b\,\|x\|_2$ for all $x$. Raising the two inequalities to the powers $1-a$ and $a$ and multiplying gives $d^{1/p}M_d(x)\ge\Lambda_{d,p_0}^{1-a}(b\sqrt d)^a\|x\|_p$, and the trace estimate yields
+
+$$
+\lambda(\ell_p^d)\ge\Lambda_{d,p_0}^{1-a}\,(b\sqrt d)^{a}
+\qquad(p_0\le p\le2).
+$$
+
+The fourth-moment estimate of [Section E.8.1.15.4](#sec-appe-lp-hull-fourth-moment) allows $b=(3-2/d)^{-1/2}$, and Szarek's inequality allows $b=1/\sqrt2$ (literature result, not formalized in this book; cited in [@rem-appe-lp-radius-projection-gap]). For $p_0>1$ the estimate at $p_0$ comes from the interval-arithmetic check at $p_1(d)$ in the sign-average remark, and the conclusions below for $10\le d\le14$ all rest on it.
+
+**Endpoints suffice (`manual derivation`).** Put $t=1/p$. The logarithm of the right side above is affine in $t$. So is $\log\rho_{d,p}=t\log\frac{2d}{d+1}-\log2$, and $y\mapsto y-\log(1-e^y)$ is convex for $y<0$, so $\log Q_{d,p}$ is a convex function of $t$. Hence, if $Q_{d,p}$ is strictly below the right side at both ends of a parameter interval, it is strictly below it on the whole interval.
+
+**Dimension thirteen (`manual derivation`).** Take $p_0=1.610$. At this end $a=0$, $Q_{13,p_0}<2.766$ and $\Lambda_{13,p_0}>2.844$. With $b=(3-2/13)^{-1/2}$, the right side at $p=1.638$ exceeds $2.77$, while $Q_{13,p}<2.70$. So the gap holds for $1.610\le p\le1.638$, without using Szarek's inequality. Together with $[1.5784,1.610]$ from [@rem-appe-lp-sign-average-projection-gap] and $[1.638,2]$ from [@rem-appe-lp-radius-projection-gap], the gap holds for all $1.5784\le p\le2$ when $d=13$.
+
+**Dimensions ten, twelve and fourteen (`manual derivation`).** Take $p_0=p_1(d)$ and $b=1/\sqrt2$. At $p=2$ the right side is $\sqrt{d/2}\ge\sqrt5$, and $Q_{d,2}=R_d$ is smaller, since $R_{10}<2.07$, $R_{12}<2.12$ and $R_{14}<2.16$. For $p\le p_1(d)$ and even $d$, $\Lambda_{d,p}=A_d$ does not depend on $p$, while $Q_{d,p}$ is strictly decreasing in $p$. Solving $Q_{d,p}=A_d$ gives
+
+$$
+p^Q_d=\frac{\log\frac{2d}{d+1}}{\log\frac{2A_d}{1+A_d}},
+\qquad p^Q_{10}\approx1.69768,\quad p^Q_{12}\approx1.61868,\quad p^Q_{14}\approx1.56141 .
+$$
+
+Each lies below the corresponding $p_1(d)$, where $p_1(10)=1.698$. So for $d=10,12,14$ the gap holds for all $p^Q_d<p\le2$. For $d=12,14$ this recovers the range already known; for $d=10$ it moves $P_{10}=1.726$ down to $p^Q_{10}$ (excluded).
+
+**Dimensions five to nine and eleven.** Here we also mix in the uniform distribution $\Theta$ on the sphere and use its exact moment (`manual derivation`). Let $1<p\le2$ and $1/q=1-1/p$. By Jensen's inequality,
+
+$$
+\mathbb E\|\Theta\|_q\le N_{d,q}=\bigl(d\,\mathbb E|\Theta_1|^q\bigr)^{1/q}
+=\left(\frac{d\,\Gamma(\frac d2)\,\Gamma(\frac{q+1}2)}{\sqrt\pi\,\Gamma(\frac{d+q}2)}\right)^{1/q}.
+$$
+
+Take $\xi=\Theta/N_{d,q}$ with probability $a$ and $\xi=d^{-1/q}\varepsilon$ with probability $1-a$, so that $\mathbb E\|\xi\|_q\le1$. Use $d\,\mathbb E|\langle\Theta,x\rangle|=H_d\|x\|_2$ for the spherical part and the estimate at $p_0$ for the sign part. The weighted arithmetic–geometric mean inequality then gives
+
+$$
+\lambda(\ell_p^d)\ge\left(\frac{H_d}{N_{d,q}}\right)^{a}\bigl(\Lambda_{d,p_0}\,d^{1/p-1/p_0}\bigr)^{1-a}
+\qquad(p_0\le p\le2,\ p>1).
+$$
+
+For $p_0=1$ we have $a=1-\theta$, and this is the first lower bound of [@rem-appe-lp-radius-projection-gap] with the $N$ there replaced by $N_{d,q}$; on the range $4/3\le p\le2$ required there, $N_{d,q}\le N$. Take $p_0=p_1(11)=1.578$ for $d=11$ and $p_0=1$ in the other dimensions. The right side is then strictly above $Q_{d,p}$ on the whole interval $[P'_d,2]$:
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 11 |
+|---|---|---|---|---|---|---|
+| $P'_d$ | 1.943 | 1.883 | 1.819 | 1.783 | 1.734 | 1.653 |
+
+This table is a computer-assisted proof: two programs that share no code each checked the whole closed interval, one with outward-rounded interval arithmetic and Stirling's series with a remainder bound, the other with directed-rounding fixed-point integers and finite products, supplemented in even dimensions by elementary two-sided bounds for a quotient of Gamma functions. They also checked the comparisons above for $d=10,12,13,14$, but they do not recheck $p_1(d)$. In these four dimensions, with $p_0=p_1(d)$, the lower bound with the spherical part is likewise strictly above $Q_{d,p}$ on all of $[p_1(d),2]$, so the ranges above do not depend on Szarek's inequality. At $P'_d-0.001$, with the same choice of $p_0$, the right side is already below $Q_{d,p}$. This only shows where these estimates stop, not that the gap fails there.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap]: down to $1.6187$ for $d=12$, down to $1.5615$ for $d=14$, on the further interval $[1.5784,1.610]$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include $1\le p<P_d$ for $5\le d\le11$, the interval $(1.610,1.638)$ for $d=13$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
+For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap] and [@rem-appe-lp-certificate-interpolation-gap]: down to $P'_d$ for $5\le d\le9$ and $d=11$, down to $p^Q_d$ (excluded) for $d=10,12,14$, down to $1.5784$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include $1\le p<P'_d$ for $5\le d\le9$ and $d=11$, $1\le p\le p^Q_d$ for $d=10,12,14$, $1\le p<1.5784$ for $d=13$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
 :::
