@@ -633,6 +633,26 @@ By exact membership compression it suffices to use the nonnegative grouped grid,
 The full proof is checked by the Lean kernel.
 :::
 
+Varying the radius of the same rectangle makes the sharp loss recur periodically.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-radius-spectrum lean="D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum.original_rectangle_loss" title="Exact radius losses for the sharp rectangle"}
+Keep the left margins all one, the right margins $(2,2,2,3,4)$ and distance ten, and let $r$ be a natural number. The loss at radius one is zero. At every other radius $r$, for residues $0,1,2,3,4,5$ modulo six, the losses $U(r)-P(r)$ are respectively
+
+$$
+0,\quad 5/3,\quad 4/3,\quad 1,\quad 2/3,\quad 7/3.
+$$
+
+Thus the rectangle attains the sharp five-row bound exactly when $r\equiv5\pmod 6$.
+:::
+
+::: {.proof}
+Except at radius one, the two row sums in the example give $U(r)\le 2r/3$. Setting the three light coordinates to $r/3$ and the two heavy coordinates to $2r/3,r$ attains the bound. At radius one the grouped coordinates are all fixed at one, so both optima are $-1$. The [exact optima](lean:D5/S3/Combinatorics/Polycubes/FiveRowRadiusSpectrum.original_rectangle_optima) give an even-radius grid score of $2\lfloor r/3\rfloor$. For odd radii $6n+1,6n+3,6n+5$, the original-grid optima are $4n-1,4n+1,4n+1$, respectively.
+
+The last residue explains why the loss is sharp. If a probe at radius $r=6n+5$ reached the next odd score $4n+3$, the two row sums and the parity of the weight-two coordinate would force that coordinate to equal $4n+3$. The first and last rows would then force the light-coordinate sum to equal the weight-three coordinate $e$. The three pair rows and parity would bound each light coordinate by $e-(4n+4)$, forcing $e\ge 6n+6$, beyond the radius. Setting each light coordinate to $2n+3$ and the heavy coordinates to $4n+5,6n+5$ attains $4n+1$.
+
+The full proof is checked by the Lean kernel.
+:::
+
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
