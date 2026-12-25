@@ -379,7 +379,7 @@ $$
 | $15$ 至 $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ 至 $A_{18}=109395/32768$ |
 | $19$ 至 $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ 至 $A_{22}=969969/262144$ |
 
-所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。[@rem-appe-l1-low-dimensional-no-gap] 用加倍半径定理得到同一结论，并覆盖 $d=1,2$。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里；$d=5,6$ 的下界在本条备注末尾改进为 $35/23$ 与 $23/15$。$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立。
+所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。[@rem-appe-l1-low-dimensional-no-gap] 用加倍半径定理得到同一结论，并覆盖 $d=1,2$。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里；$d=5,6$ 的下界在本条备注末尾改进为 $35/23$ 与 $23/15$。$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立；$d=5$ 时成立，见 [@rem-appe-l1-five-dimensional-gap]。
 
 这个路径构造能给出的下界止于 Jung 常数的两倍。记 $J(E)$ 为 $E$ 中直径至多为 $1$ 的点云所需半径的上确界。一方面，对任意 $c\in E$，由 $\sum_a\varphi_a=0$ 得 $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$。让 $c$ 取遍 $E$，右端的下确界是 $k$ 乘以点云 $\{c_a\}$ 的半径，故 $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$。另一方面，在 $\ell_1^d$ 中任取直径至多为 $1$、半径为 $R>0$ 的有限点云。[E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) 的接触证书给出仿射无关的符号向量 $s_i$、接触点 $y_i$ 与正权重 $\alpha_i$，满足 $\sum_i\alpha_i=1$、$\sum_i\alpha_is_i=0$ 及 $s_i\cdot y_i=R$。权重是有理系数线性方程组的唯一解，因而是有理数。设 $k$ 为它们的公分母，把标签 $i$ 重复 $k\alpha_i$ 次，对每个副本令 $\varphi_a=s_i$、$c_a=y_i-\sum_j\alpha_jy_j$。两组条件都满足，且 $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$。于是
 
@@ -443,9 +443,9 @@ $d=6$ 时取七条链，$r=(3,4,5,4,4,4,3)$，每个周期二十七步，初值 
 
     python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
 
-半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_5$ 与 $\kappa_6$ 的上界仍是 $15/8$。
+半径相等、各链同速时，这个构造退回上面的路径幂。$\kappa_6$ 的上界仍是 $15/8$；$\kappa_5$ 严格小于 $15/8$，见 [@rem-appe-l1-five-dimensional-gap]。
 
-**手工推导。** $d=5$ 时，这个上界在任何一张有限弦图上都取不到：对每张有限弦图 $G$，存在 $C_G<15/8$，使 $G$ 上每个取值于 $\ell_1^5$ 的容许增益都有每条有向边残差至多为 $C_G$ 的势。因此若 $\kappa_5=15/8$，逼近它的弦图顶点数必定无界。
+**手工推导。** $d=5$ 时，这个上界在任何一张有限弦图上都取不到：对每张有限弦图 $G$，存在 $C_G<15/8$，使 $G$ 上每个取值于 $\ell_1^5$ 的容许增益都有每条有向边残差至多为 $C_G$ 的势。这一步只处理固定的图，对所有图一致的界见 [@rem-appe-l1-five-dimensional-gap]。
 
 固定 $G$，对容许增益 $g$ 记 $\kappa(g)=\min_u\max\|R_u(x,y)\|_1$，最大值取遍有向边。把 $g$ 换成它在最优势下的残差，$\kappa$ 与三角缺陷都不变，而各边的范数至多为 $15/8$。这样的增益组成有界闭集，$\kappa$ 连续，所以有容许增益 $g^*$ 使 $\kappa$ 最大，只需证 $\kappa(g^*)<15/8$。$\kappa(g^*)$ 是 $g^*$ 到势的差分所成子空间的距离，范数取各边 $\ell_1$ 范数的最大值。由有限维的 Hahn–Banach 定理，有一组 $\varphi(x,y)\in\mathbb R^5$，满足 $\varphi(y,x)=-\varphi(x,y)$，在每个顶点 $x$ 处 $\sum_y\varphi(x,y)=0$，$\sum\|\varphi(x,y)\|_\infty=1$，并且 $\sum\langle\varphi(x,y),g^*(x,y)\rangle=\kappa(g^*)$；两个和都对每条边取一个方向。顶点处的条件使后一个和在 $g^*$ 换成任何势的残差 $R_u$ 时不变。取上界论证中的 $u=T\circ u_\infty$，记 $r_\varepsilon(x,y)$ 为 $i_5g^*(x,y)+u_\infty(x)-u_\infty(y)$ 在 $\varepsilon$ 处的值，它落在 $[-1,1]$ 中。于是
 
@@ -463,7 +463,7 @@ $$
 
 在 $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ 的那些 $\varepsilon$ 上，这迫使 $Z_D(\varepsilon)=-1$，于是 $D\ne0$，且这些 $\varepsilon$ 在 $D$ 的每个非零坐标上都相同。但若 $s_j$ 与 $s_l$ 在 $h\ge3$ 个坐标上不同，这些 $\varepsilon$ 没有一个公共的坐标。不妨设 $s_j=\mathbf 1$，条件就是相异坐标上的符号和大于其余坐标上符号和的绝对值。相异坐标全取 $1$ 时，其余坐标可以任取；把一个相异坐标改为 $-1$ 后和为 $h-2$，其余坐标取成和为 $0$（$h=3$）或任取（$h=4$），条件仍然成立；$h=5$ 时没有其余坐标。所以 $s_j$ 与 $s_l$ 至多在两个坐标上不同，$\langle s_j,s_l\rangle\ge1$，从而 $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$，矛盾。
 
-这个论证不给出与图无关的间隙，也不给出 $C_G$ 的显式值，所以 $\kappa_5<15/8$ 是否成立仍未判定；$d=6$ 没有做这样的论证。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md)还给出同一三角形中进入同一顶点的两条边在方向相差 $h$ 个坐标时亏量之和的最优下界 $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py)用有理数核对全部 $32\times32$ 对符号向量，在实验仓库根目录运行：
+这个论证不给出与图无关的间隙，也不给出 $C_G$ 的显式值。[@rem-appe-l1-five-dimensional-gap] 把这里的取等条件改成定量估计，对任意长的弦图得到一致的间隙；$d=6$ 没有做这样的论证。[证明全文](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md)还给出同一三角形中进入同一顶点的两条边在方向相差 $h$ 个坐标时亏量之和的最优下界 $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py)用有理数核对全部 $32\times32$ 对符号向量，在实验仓库根目录运行：
 
     python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
 :::
@@ -544,6 +544,90 @@ $$
 以上推导均未形式化，不计入 Lean 验证。
 :::
 
+::: {.remark #rem-appe-l1-five-dimensional-gap title="五维的 $\ell_1$ 端点有间隙"}
+沿用 [@rem-appe-lp-radius-insertion-projection-gap] 的 $\kappa_5$，记 $\lambda=\lambda(\ell_1^5)=15/8$。那里对每张图分别得到的严格不等式可以改成对所有弦图一致的界：
+
+$$
+\frac{35}{23}\le\kappa_5\le\frac{15}8-10^{-16}.
+$$
+
+所以 $p=1$ 处的间隙在一至四维不成立，在五维成立。由 $\|x\|_p\le\|x\|_1\le5^{1-1/p}\|x\|_p$，有 $c(\ell_p^5)\le5^{1-1/p}\kappa_5$ 与 $\lambda(\ell_p^5)\ge5^{1/p-1}\lambda$，因此间隙在 $p=1$ 右侧的一小段上也成立。上界是计算机辅助的证明。第二、五、六步用到有限的核对表，由两个独立编写的程序以精确有理数或整数算术验证；其余各步为 `手工推导`。
+
+**第一步，几乎取等号的边。** 设某张有限弦图上的容许增益 $g$ 的最优残差为 $c_0\ge\lambda-\delta$，其中 $\delta=10^{-16}$。把 $g$ 换成最优残差，使每条边的范数至多为 $c_0$。照 [@rem-appe-lp-radius-insertion-projection-gap] 取对偶流 $\varphi$ 与标量残差 $r_\varepsilon$，并取 $r_{-\varepsilon}=-r_\varepsilon$。于是 $\sum_e\|\varphi_e\|_\infty=1$，$\varphi$ 在每个顶点流入等于流出，而且
+
+$$
+c_0=\sum_e\mathbb E\bigl[Z_{\varphi_e}(\varepsilon)\,r_\varepsilon(e)\bigr].
+$$
+
+边 $e$ 的质量记为 $m_e=\|\varphi_e\|_\infty$，以下只看 $m_e>0$ 的边，并记 $\hat\varphi_e=\varphi_e/m_e$。亏量 $\Delta_e=\lambda-\mathbb E[Z_{\hat\varphi_e}r_\varepsilon(e)]$ 非负，且 $\sum_em_e\Delta_e\le\delta$。若 $\Delta_e\le1/1000$，则由 $M_5(\hat\varphi)\le(24+6\min_i|\hat\varphi_i|)/16$，$\hat\varphi_e$ 的每个坐标与某个符号向量 $s\in\Sigma_5$ 至多相差 $\tfrac83\Delta_e$。再把 $\varepsilon$ 与 $-\varepsilon$ 两项合并，得 $|r_\varepsilon(e)-\operatorname{sgn}Z_s(\varepsilon)|\le17\Delta_e$。令 $\eta=5\cdot10^{-8}$。称 $\Delta_e\le\eta/17$ 的边为好边，$s$ 为它的标签；坏边的总质量 $\beta\le17\delta/\eta$。取完美消去序，把每条边从先消去的端点指向后消去的端点。每个顶点的后邻点两两相邻。
+
+**第二步，有限核对。** 好边近乎钉死周围的全部几何。沿三角形相加，团内任意两点间的 $r_\varepsilon$ 等于若干个 $\operatorname{sgn}Z_s(\varepsilon)$ 的整系数组合，加上一个未知向量 $k$ 的线性式 $\langle\varepsilon,k\rangle$。约束只有 $|r_\varepsilon|\le1$ 与三角缺陷的 $\ell_1$ 范数至多为 $1$。所以给定标签以后，局部构形能否存在是一个有限的线性可行性问题。下面都设所涉的边为好边，出边指由同一顶点指向后邻点的边。
+
+- (甲) 同一顶点的出边标签两两至多相差两个坐标。
+- (乙) 设 $y$ 的两条出边通向 $w,w'$，标签 $s,s'$ 恰差一个坐标，$w$ 先于 $w'$ 消去。则 $w$ 的出边标签只能是 $s'$ 或 $-s$。
+- (丙) 设 $c$ 为符号向量，$c^i$ 为 $c$ 反转第 $i$ 个坐标。设 $y$ 有一条标签为 $s=c^i$ 的出边 $y\to w$，另有通向后于 $w$ 消去的顶点的出边，标签取遍其余四个 $c^j$，称 $y\to w$ 为首类边。这时 $w$ 的出边标签只能是 $-s$。若只取遍其余四个中的三个，缺 $c^l$，称它为次类边。这时 $w$ 的出边标签只能是 $-s$，或把 $s$ 反转第 $l$ 个坐标所得的向量。
+- (丁) 进入同一顶点的两条首类边，或一条首类边与一条次类边，标签相差的坐标数只能是 $0,1,4$。
+- (戊) 不存在下述的三层分支。从某个顶点引出两条标签恰差两个坐标的出边。此后反复取已到达而尚未处理的顶点中最先消去的一个 $v$，设进入它的那条边标签为 $s$，从 $v$ 或者引出一条标签仍为 $s$ 的出边，或者引出两条标签恰差两个坐标的出边。处理三个顶点必定失败；无论怎样选取，至多能处理两个。
+
+(乙) 至 (戊) 里到达的顶点可以重合，这时把它们看作 $r=0$ 的相邻顶点，约束不变。每个被排除的构形都附有一组非负有理乘子，把各约束相加便得矛盾。两个程序采用不同的未知量和不同的求解方法，对 (甲) 至 (丁) 的 $927$ 个线性问题给出相同的结论，其中 $857$ 个不可行。对 (戊)，两个程序都穷举了全部分支，处理两个顶点的分支存在，处理三个的没有。乘子之和归一后，矛盾的幅度都超过 $1/1000$。换成好边时，每条约束的误差至多为 $10\eta$，所以这些结论对好边仍然成立。
+
+**第三步，质量不会增加。** 对顶点 $v$ 记 $M_v^{\mathrm{out}},M_v^{\mathrm{in}}$ 为出边与入边的质量之和，$F_v$ 为出边的 $\varphi$ 之和，也就是入边的 $\varphi$ 之和，并记 $x=\eta+\beta$。对任何 $\|f\|_1\le1$，每条边满足 $\langle\hat\varphi_e,f\rangle\le1$。若 $v$ 的好出边标签在某个坐标上全部相同，取 $f$ 为该坐标，可知 $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}$ 至多为 $\eta M_v^{\mathrm{out}}$ 加上坏出边质量的两倍。否则由 (甲)，五个标签 $c^1,\dots,c^5$ 全部出现，称 $v$ 为星点。设其中质量最小的一个标签的质量为 $\mu_v$，上面的界须再加 $2\mu_v$。
+
+星点的五个标签按各自最后一个终点的消去次序排列。第一个标签的边全是首类边，第二个标签的边是首类边或次类边，两者的质量都至少为 $\mu_v$。设 $w$ 是这种边的终点，进入它的首类边与次类边质量为 $a_w,b_w$。则除去误差 $\eta(M_w^{\mathrm{in}}+M_w^{\mathrm{out}})$ 与坏出边质量的两倍，
+
+$$
+M_w^{\mathrm{in}}-M_w^{\mathrm{out}}\ge2a_w+\tfrac25b_w .
+$$
+
+若 $w$ 有好出边，由 (甲) 与 (丙)，它们只有一个标签 $t$，首类边的标签是 $-t$，次类边的标签是 $-t$ 或与 $t$ 差一个坐标，取 $f=t/5$ 即得。若 $w$ 没有好出边，则 $F_w$ 只来自坏边，只需一个 $f$，它在每个首类标签上等于 $1$，在每个次类标签上至少为 $-3/5$。没有首类标签时取 $f=0$。只有一个首类标签 $s$ 时，由 (丁) 可取 $f=s/5$。三个两两不同的符号向量不能两两相差 $1$ 或 $4$ 个坐标：三个距离之和是偶数，且每个坐标至多贡献 $2$，所以和至多为 $10$，只可能是 $1,1,4$，而这违反三角不等式。因此由 (丁)，首类标签至多有两个；有两个时，次类标签只能等于其中之一，取 $f$ 为两者共同坐标上的平均即可。
+
+对所有顶点求和，左端总和为零，得 $\tfrac25\sum_v\mu_v\le2x$。于是 $\sum_v|M_v^{\mathrm{in}}-M_v^{\mathrm{out}}|\le24x$。
+
+**第四步，标签一致。** 设好边 $e$ 进入 $v$，标签为 $s$。若 $v$ 的好出边只有一个标签 $t\ne s$，或者没有好出边，称 $e$ 为第一级失效边。若除去第 $k$ 级失效边后 $v$ 的好出边是这种情形，称 $e$ 为第 $k+1$ 级失效边；各级逐级扩大。取 $f=t/5$，标签不是 $t$ 的每单位入边质量至少贡献 $2/5-\eta$。因此第 $k$ 级失效边的总质量 $L_k$ 满足
+
+$$
+L_{k+1}\le36.4\,x+5.2\,L_k,\qquad L_0=0,
+$$
+
+从而 $L_4\le6330x$。
+
+去掉第四级失效边以后，每个顶点的好出边只剩一个标签。若不然，取两条标签不同的出边。它们不会恰差一个坐标，否则由 (乙) 与 (甲)，其中先消去的终点只有一个出边标签且不同于进入它的标签，进入它的边已在第一级失效。所以两者恰差两个坐标。每条未在第 $k+1$ 级失效的边，其终点除去第 $k$ 级失效边后仍有一条同标签的出边，或两条标签不同的出边，后者同理恰差两个坐标。这样就能处理三个顶点，与 (戊) 矛盾。记所剩的标签为 $s_v$，没有时任取。用同一个 $f$，标签不等于 $s_v$ 的好入边总质量至多为 $36.4x+5.2L_4\le33000x$。
+
+**第五步，成组的路径。** 对 $\varphi\ne0$ 与 $[-1,1]$ 上均匀分布的 $\tau$，令 $s(\tau)$ 的第 $i$ 个坐标在 $\varphi_i>\tau\|\varphi\|_\infty$ 时为 $1$，否则为 $-1$。记 $a_s(\varphi)=\|\varphi\|_\infty\mathbb P(s(\tau)=s)$，则 $\varphi=\sum_sa_s(\varphi)s$ 且 $\sum_sa_s(\varphi)=\|\varphi\|_\infty$。标签为 $s$ 的好边上，$a(\varphi_e)$ 与 $s$ 处质量为 $m_e$ 的点质量之差的 $\ell_1$ 范数至多为 $2\eta m_e$。把每个顶点入边与出边的 $a(\varphi_e)$ 分别求和，由前两步，两者之差的 $\ell_1$ 范数对所有顶点求和至多为 $8\cdot10^4x$。
+
+接着照 [@rem-appe-euclidean-gap-all-dimensions] 的第五步把标签质量分成路径组，每组的标签构成 $\Sigma_5$ 的一个极小零和子集。这样的子集至多含六个向量，把零和系数取成互素的正整数，两个程序的枚举表明它们之和至多为 $10$，所以归一化后每个系数至少为 $1/10$。于是所有组的总权重 $B\le8\cdot10^5x$。
+
+**第六步，矛盾。** 设一组的标签为 $s$，归一化系数为 $\alpha_s$，标签 $s$ 的路径走了 $n_s$ 步，位移为 $x_s$，并令 $\rho_s=n_s+1+\lambda$。由弦图上闭游走的估计，$\|x_s-x_t\|_1\le\rho_s+\rho_t$。对每个极小零和子集，都有一组有理向量 $f_{st}=-f_{ts}$，满足 $\sum_tf_{st}=\alpha_ss$ 与 $\sum_t\|f_{st}\|_\infty\le\tfrac{35}{23}\alpha_s$，故
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle=\sum_{\{s,t\}}\langle f_{st},x_s-x_t\rangle\le\frac{35}{23}\sum_s\alpha_s\rho_s .
+$$
+
+含 $(1,1,1,1,1)$ 的极小零和子集共 $484$ 个，其余由变号得到；两个程序分别枚举它们，并精确验证了每一组 $f_{st}$。对所有组求和，各组的加权步数总和为 $1$，所以
+
+$$
+\frac{15}8-\delta\le c_0\le\frac{35}{23}\Bigl(1+\frac{23}8B\Bigr)\le\frac{35}{23}+3.5\cdot10^6x .
+$$
+
+由 $\delta=10^{-16}$ 与 $\eta=5\cdot10^{-8}$ 得 $x\le8.4\cdot10^{-8}$，右端小于 $1.82$，矛盾。
+
+第六步的不等式还说明，[@rem-appe-lp-radius-insertion-projection-gap] 中不同速度的链在 $d=5$ 时已到尽头。把每个 $F_a$ 照第五步写成符号向量的组合，再把所得的零和质量拆成极小零和子集，就得到
+
+$$
+-\sum_a\langle F_a,x_a\rangle\le\frac{35}{23}\sum_ar_a\|F_a\|_\infty .
+$$
+
+所以无论怎样选取点、速度与流，$T\to\infty$ 时的比值都不超过 $35/23$。一般地，设 $S$ 为各顶点入边与出边的 $a(\varphi_e)$ 之和相差的 $\ell_1$ 范数总和。第五步的分组给出 $B\le5S$，所以对每个容许增益，
+
+$$
+c_0\le\frac{35}{23}\Bigl(1+\frac{23}8B\Bigr)\le\frac{35}{23}+\frac{175}8S .
+$$
+
+因此要使下界超过 $35/23$ 一个固定的量，沿途产生与消失的标签质量必须有与图的长度无关的正下界。常数 $10^{-16}$ 只求显式，没有优化；$\kappa_5$ 的确切值仍未知，$d=6$ 也没有做这样的论证。
+
+以上推导均未形式化，不计入 Lean 验证。
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 与 [@rem-appe-lp-certificate-interpolation-gap] 向左推进：$5\le d\le9$ 与 $d=11$ 到 $P'_d$，$d=10,12,14$ 到 $p^Q_d$（不含），$d=13$ 到 $1.5784$，$15\le d\le22$ 到 $p^C_d$（不含）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le9$ 与 $d=11$ 时的 $1\le p<P'_d$、$d=10,12,14$ 时的 $1\le p\le p^Q_d$、$d=13$ 时的 $1\le p<1.5784$，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
+对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 与 [@rem-appe-lp-certificate-interpolation-gap] 向左推进：$5\le d\le9$ 与 $d=11$ 到 $P'_d$，$d=10,12,14$ 到 $p^Q_d$（不含），$d=13$ 到 $1.5784$，$15\le d\le22$ 到 $p^C_d$（不含）；$d=5$ 时还有 $p=1$ 及其右侧的一小段（[@rem-appe-l1-five-dimensional-gap]）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括 $d\ne5$ 时每个维数在 $p=1$ 右侧的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le9$ 与 $d=11$ 时 $1\le p<P'_d$ 中尚未覆盖的部分、$d=10,12,14$ 时的 $1\le p\le p^Q_d$、$d=13$ 时的 $1\le p<1.5784$，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
 :::

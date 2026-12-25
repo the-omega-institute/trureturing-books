@@ -379,7 +379,7 @@ Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$,
 | $15$ to $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{18}=109395/32768$ |
 | $19$ to $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ to $A_{22}=969969/262144$ |
 
-Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. [@rem-appe-l1-low-dimensional-no-gap] reaches the same conclusion through the doubled-radius theorem and also covers $d=1,2$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table; for $d=5,6$ the end of this remark raises the lower bound to $35/23$ and $23/15$. A gap at $p=1$ exists exactly when $\kappa_d<A_d$.
+Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. [@rem-appe-l1-low-dimensional-no-gap] reaches the same conclusion through the doubled-radius theorem and also covers $d=1,2$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table; for $d=5,6$ the end of this remark raises the lower bound to $35/23$ and $23/15$. A gap at $p=1$ exists exactly when $\kappa_d<A_d$; this holds for $d=5$ by [@rem-appe-l1-five-dimensional-gap].
 
 The lower bounds this path construction can give stop at twice the Jung constant. Write $J(E)$ for the supremum of the radii needed by clouds of diameter at most $1$ in $E$. On one side, for every $c\in E$ the identity $\sum_a\varphi_a=0$ gives $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$. The infimum of the right-hand side over $c\in E$ is $k$ times the radius of the cloud $\{c_a\}$, so $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$. On the other side, take any finite cloud in $\ell_1^d$ of diameter at most $1$ and radius $R>0$. The contact certificate of [E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) gives affinely independent signs $s_i$, contact sites $y_i$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$, $\sum_i\alpha_is_i=0$ and $s_i\cdot y_i=R$. The weights are the unique solution of a linear system with rational coefficients, hence rational. Let $k$ be their common denominator, repeat label $i$ exactly $k\alpha_i$ times, and for each copy put $\varphi_a=s_i$ and $c_a=y_i-\sum_j\alpha_jy_j$. Both sets of conditions hold, and $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$. Therefore
 
@@ -443,9 +443,9 @@ For $d=6$ take seven strands with $r=(3,4,5,4,4,4,3)$, twenty-seven steps per pe
 
     python3 experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
 
-With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_5$ and $\kappa_6$ is still $15/8$.
+With equal radii and equal speeds the construction reduces to the path powers above. The upper bound for $\kappa_6$ is still $15/8$, while $\kappa_5$ is strictly below $15/8$ by [@rem-appe-l1-five-dimensional-gap].
 
-**Hand derivation.** For $d=5$ this upper bound is not attained on any single finite chordal graph: for every finite chordal graph $G$ there is a $C_G<15/8$ such that every admissible gain on $G$ with values in $\ell_1^5$ has a potential whose residual on every directed edge is at most $C_G$. Hence, if $\kappa_5=15/8$, the chordal graphs that approach it have unboundedly many vertices.
+**Hand derivation.** For $d=5$ this upper bound is not attained on any single finite chordal graph: for every finite chordal graph $G$ there is a $C_G<15/8$ such that every admissible gain on $G$ with values in $\ell_1^5$ has a potential whose residual on every directed edge is at most $C_G$. This step treats one fixed graph; a bound that is uniform over all graphs is given in [@rem-appe-l1-five-dimensional-gap].
 
 Fix $G$, and for an admissible gain $g$ write $\kappa(g)=\min_u\max\|R_u(x,y)\|_1$, the maximum over the directed edges. Replacing $g$ by its residual under an optimal potential changes neither $\kappa$ nor the triangle defects, and makes every edge norm at most $15/8$. Such gains form a closed bounded set and $\kappa$ is continuous, so some admissible gain $g^*$ maximizes $\kappa$, and it suffices to prove $\kappa(g^*)<15/8$. The number $\kappa(g^*)$ is the distance from $g^*$ to the subspace of differences of potentials, in the norm that takes the largest $\ell_1$ norm over the edges. By the finite-dimensional Hahn–Banach theorem there are vectors $\varphi(x,y)\in\mathbb R^5$ with $\varphi(y,x)=-\varphi(x,y)$, with $\sum_y\varphi(x,y)=0$ at every vertex $x$, with $\sum\|\varphi(x,y)\|_\infty=1$, and with $\sum\langle\varphi(x,y),g^*(x,y)\rangle=\kappa(g^*)$; both sums take each edge in one direction. By the condition at the vertices, the last sum does not change when $g^*$ is replaced by the residual $R_u$ of any potential. Take $u=T\circ u_\infty$ from the upper bound, and let $r_\varepsilon(x,y)$ be the value of $i_5g^*(x,y)+u_\infty(x)-u_\infty(y)$ at $\varepsilon$, which lies in $[-1,1]$. Then
 
@@ -463,7 +463,7 @@ $$
 
 On the $\varepsilon$ with $Z_{s_j}(\varepsilon)>0>Z_{s_l}(\varepsilon)$ this forces $Z_D(\varepsilon)=-1$, so $D\ne0$ and all these $\varepsilon$ agree on every nonzero coordinate of $D$. But if $s_j$ and $s_l$ differ in $h\ge3$ coordinates, these $\varepsilon$ have no coordinate in common. Assume $s_j=\mathbf 1$; the condition says that the sum of the signs on the differing coordinates exceeds the absolute value of the sum on the others. With all differing coordinates equal to $1$ the others are free. After one differing coordinate is changed to $-1$ the sum is $h-2$, and the condition still holds when the others have sum $0$ for $h=3$, or are arbitrary for $h=4$; for $h=5$ there are no others. So $s_j$ and $s_l$ differ in at most two coordinates, $\langle s_j,s_l\rangle\ge1$, and therefore $\|\sum_jm_js_j\|_2^2\ge(\sum_jm_j)^2>0$, a contradiction.
 
-The argument gives no gap that is uniform in the graph and no explicit value of $C_G$, so whether $\kappa_5<15/8$ remains undecided; no such argument has been made for $d=6$. The [full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md) also gives the optimal lower bound $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$ for the combined deficit of two edges of one triangle that enter the same vertex with directions differing in $h$ coordinates; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py) checks all $32\times32$ pairs of sign vectors in rational arithmetic. Run it from the root of the experiments repository:
+The argument gives no gap that is uniform in the graph and no explicit value of $C_G$. [@rem-appe-l1-five-dimensional-gap] turns the equality conditions used here into quantitative estimates and obtains a uniform gap for chordal graphs of any length; no such argument has been made for $d=6$. The [full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained.md) also gives the optimal lower bound $(0,0,0,\tfrac14,\tfrac14,\tfrac58)$ for the combined deficit of two edges of one triangle that enter the same vertex with directions differing in $h$ coordinates; the [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/c75b68809e29e598d807f6d54c896f0895689e20/experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py) checks all $32\times32$ pairs of sign vectors in rational arithmetic. Run it from the root of the experiments repository:
 
     python3 experiments/quantum-geometry/replay/l1-five-bound-not-attained-check.py
 :::
@@ -544,6 +544,90 @@ This table is a computer-assisted proof: two programs that share no code each ch
 None of the derivations above is formalized, and none is counted as Lean-verified.
 :::
 
+::: {.remark #rem-appe-l1-five-dimensional-gap title="The $\ell_1$ Endpoint Has a Gap in Dimension Five"}
+Keep $\kappa_5$ from [@rem-appe-lp-radius-insertion-projection-gap] and write $\lambda=\lambda(\ell_1^5)=15/8$. The strict inequality obtained there graph by graph can be replaced by a bound that is uniform over all chordal graphs:
+
+$$
+\frac{35}{23}\le\kappa_5\le\frac{15}8-10^{-16}.
+$$
+
+So the gap at $p=1$ fails in dimensions one to four and holds in dimension five. Since $\|x\|_p\le\|x\|_1\le5^{1-1/p}\|x\|_p$, we have $c(\ell_p^5)\le5^{1-1/p}\kappa_5$ and $\lambda(\ell_p^5)\ge5^{1/p-1}\lambda$, so the gap also holds on a short segment to the right of $p=1$. The upper bound is a computer-assisted proof. Steps two, five and six use finite tables, verified in exact rational or integer arithmetic by two independently written programs; the other steps are a `manual derivation`.
+
+**Step one, edges that are almost tight.** Suppose that an admissible gain $g$ on some finite chordal graph has optimal residual $c_0\ge\lambda-\delta$ with $\delta=10^{-16}$. Replace $g$ by its optimal residual, so that every edge has norm at most $c_0$. As in [@rem-appe-lp-radius-insertion-projection-gap], take the dual flow $\varphi$ and the scalar residuals $r_\varepsilon$, chosen with $r_{-\varepsilon}=-r_\varepsilon$. Then $\sum_e\|\varphi_e\|_\infty=1$, inflow equals outflow at every vertex, and
+
+$$
+c_0=\sum_e\mathbb E\bigl[Z_{\varphi_e}(\varepsilon)\,r_\varepsilon(e)\bigr].
+$$
+
+Call $m_e=\|\varphi_e\|_\infty$ the mass of the edge $e$, consider only edges with $m_e>0$, and write $\hat\varphi_e=\varphi_e/m_e$. The deficit $\Delta_e=\lambda-\mathbb E[Z_{\hat\varphi_e}r_\varepsilon(e)]$ is nonnegative and $\sum_em_e\Delta_e\le\delta$. If $\Delta_e\le1/1000$, then $M_5(\hat\varphi)\le(24+6\min_i|\hat\varphi_i|)/16$ shows that every coordinate of $\hat\varphi_e$ differs from that of some sign vector $s\in\Sigma_5$ by at most $\tfrac83\Delta_e$. Pairing the terms at $\varepsilon$ and $-\varepsilon$ gives $|r_\varepsilon(e)-\operatorname{sgn}Z_s(\varepsilon)|\le17\Delta_e$. Put $\eta=5\cdot10^{-8}$. Call an edge good if $\Delta_e\le\eta/17$, and call $s$ its label. The bad edges have total mass $\beta\le17\delta/\eta$. Take a perfect elimination order and direct every edge from its earlier to its later endpoint. The later neighbors of every vertex are pairwise adjacent.
+
+**Step two, a finite check.** Good edges almost fix the geometry around them. Adding along triangles, the value of $r_\varepsilon$ between any two points of a clique is an integer combination of functions $\operatorname{sgn}Z_s(\varepsilon)$ plus a linear form $\langle\varepsilon,k\rangle$ in an unknown vector $k$. The only constraints are $|r_\varepsilon|\le1$ and that every triangle defect has $\ell_1$ norm at most $1$. Once the labels are given, the existence of a local configuration is therefore a finite linear feasibility problem. All edges below are assumed good, and an outgoing edge leads from a vertex to one of its later neighbors.
+
+- (a) The labels of the outgoing edges of one vertex differ pairwise in at most two coordinates.
+- (b) Let two outgoing edges of $y$ lead to $w,w'$ with labels $s,s'$ that differ in exactly one coordinate, and let $w$ be eliminated before $w'$. Then every outgoing label at $w$ is $s'$ or $-s$.
+- (c) Let $c$ be a sign vector and let $c^i$ be $c$ with its $i$-th coordinate reversed. Let $y\to w$ be an outgoing edge of $y$ with label $s=c^i$, and suppose that $y$ also has outgoing edges to vertices eliminated after $w$ whose labels run through the other four $c^j$. Call $y\to w$ an edge of the first kind. Then every outgoing label at $w$ is $-s$. If they run through only three of the other four and $c^l$ is missing, call the edge one of the second kind. Then every outgoing label at $w$ is $-s$ or $s$ with its $l$-th coordinate reversed.
+- (d) If two edges of the first kind, or one of the first and one of the second kind, enter the same vertex, their labels differ in $0$, $1$ or $4$ coordinates.
+- (e) The following three-level branching does not exist. Start from a vertex with two outgoing edges whose labels differ in exactly two coordinates. Then repeatedly take, among the vertices reached and not yet processed, the one $v$ that is eliminated first. Let $s$ be the label of the edge that reached it, and follow from $v$ either one outgoing edge with the same label $s$ or two outgoing edges whose labels differ in exactly two coordinates. Whatever the choices, at most two vertices can be processed, never three.
+
+The vertices reached in (b) to (e) may coincide. They are then treated as adjacent vertices with $r=0$, which leaves the constraints unchanged. Every excluded configuration comes with nonnegative rational multipliers for which the sum of the constraints is contradictory. The two programs use different unknowns and different solution methods. They agree on the $927$ linear problems of (a) to (d), of which $857$ are infeasible. For (e), both enumerate all branchings; some process two vertices and none processes three. With multipliers normalized to sum $1$, every contradiction has size more than $1/1000$. For good edges each constraint is off by at most $10\eta$, so the conclusions remain valid for them.
+
+**Step three, mass does not grow.** For a vertex $v$ let $M_v^{\mathrm{out}},M_v^{\mathrm{in}}$ be the total masses of its outgoing and incoming edges, let $F_v$ be the sum of $\varphi$ over its outgoing edges, which is also the sum over its incoming edges, and put $x=\eta+\beta$. For every $\|f\|_1\le1$, each edge satisfies $\langle\hat\varphi_e,f\rangle\le1$. If all good outgoing labels at $v$ agree in some coordinate, take $f$ to be that coordinate. Then $M_v^{\mathrm{out}}-M_v^{\mathrm{in}}$ is at most $\eta M_v^{\mathrm{out}}$ plus twice the mass of the bad outgoing edges. Otherwise, by (a), five labels $c^1,\dots,c^5$ all occur, and we call $v$ a star. If the lightest of these five labels has mass $\mu_v$, the bound must be increased by $2\mu_v$.
+
+Order the five labels of a star by the elimination position of the last endpoint of each. All edges with the first label are of the first kind, all edges with the second label are of the first or second kind, and each of the two has mass at least $\mu_v$. Let $w$ be the endpoint of such an edge, and let $a_w,b_w$ be the masses of the edges of the first and second kind that enter it. Up to the error $\eta(M_w^{\mathrm{in}}+M_w^{\mathrm{out}})$ plus twice the mass of the bad outgoing edges,
+
+$$
+M_w^{\mathrm{in}}-M_w^{\mathrm{out}}\ge2a_w+\tfrac25b_w .
+$$
+
+If $w$ has good outgoing edges, then by (a) and (c) they carry a single label $t$, the edges of the first kind have label $-t$, and those of the second kind have label $-t$ or a label at one coordinate from $t$. Take $f=t/5$. If $w$ has no good outgoing edge, then $F_w$ comes from bad edges only, and it suffices to find $f$ that equals $1$ on every label of the first kind and is at least $-3/5$ on every label of the second kind. If there is no label of the first kind, take $f=0$. If there is one such label $s$, (d) allows $f=s/5$. Three distinct sign vectors cannot differ pairwise in $1$ or $4$ coordinates: the sum of the three distances is even, and each coordinate contributes at most $2$, so the sum is at most $10$. Only $1,1,4$ would remain, which violates the triangle inequality. Hence, by (d), there are at most two labels of the first kind. If there are two, every label of the second kind equals one of them, and the average over their common coordinates is a suitable $f$.
+
+Summing over all vertices makes the left sides cancel and gives $\tfrac25\sum_v\mu_v\le2x$. Hence $\sum_v|M_v^{\mathrm{in}}-M_v^{\mathrm{out}}|\le24x$.
+
+**Step four, labels agree.** Let a good edge $e$ with label $s$ enter $v$. If the good outgoing edges of $v$ carry a single label $t\ne s$, or if there are none, say that $e$ fails at level one. If this is the case after the edges failing at level $k$ have been removed from the outgoing edges of $v$, say that $e$ fails at level $k+1$. The levels increase. With $f=t/5$, each unit of incoming mass whose label is not $t$ contributes at least $2/5-\eta$. The total mass $L_k$ of the edges failing at level $k$ therefore satisfies
+
+$$
+L_{k+1}\le36.4\,x+5.2\,L_k,\qquad L_0=0,
+$$
+
+and $L_4\le6330x$.
+
+After the edges failing at level four are removed, the good outgoing edges of every vertex carry a single label. Otherwise take two of them with different labels. These cannot differ in exactly one coordinate. By (b) and (a), the endpoint eliminated first would then have a single outgoing label different from the label that enters it, or none, and the edge entering it would fail at level one. So they differ in exactly two coordinates. The endpoint of an edge that does not fail at level $k+1$ has, after removal of the edges failing at level $k$, an outgoing edge with the same label or two outgoing edges with different labels, and in the second case the labels again differ in exactly two coordinates. In this way three vertices can be processed, contradicting (e). Let $s_v$ be the remaining label, or any label if none remains. The same $f$ shows that the good incoming edges with a label other than $s_v$ have total mass at most $36.4x+5.2L_4\le33000x$.
+
+**Step five, paths in groups.** For $\varphi\ne0$ and $\tau$ uniform on $[-1,1]$, let the $i$-th coordinate of $s(\tau)$ be $1$ if $\varphi_i>\tau\|\varphi\|_\infty$ and $-1$ otherwise. Put $a_s(\varphi)=\|\varphi\|_\infty\mathbb P(s(\tau)=s)$. Then $\varphi=\sum_sa_s(\varphi)s$ and $\sum_sa_s(\varphi)=\|\varphi\|_\infty$. On a good edge with label $s$, the $\ell_1$ distance from $a(\varphi_e)$ to the point mass $m_e$ at $s$ is at most $2\eta m_e$. Sum $a(\varphi_e)$ over the incoming and over the outgoing edges of each vertex. By the two preceding steps, the $\ell_1$ norms of the differences add up to at most $8\cdot10^4x$ over all vertices.
+
+Now divide the label mass into groups of paths as in step five of [@rem-appe-euclidean-gap-all-dimensions], where the labels of each group form a minimal zero-sum subset of $\Sigma_5$. Such a subset has at most six vectors. When its zero-sum coefficients are written as coprime positive integers, the enumeration by both programs shows that their sum is at most $10$, so every normalized coefficient is at least $1/10$. The total weight of all groups is therefore $B\le8\cdot10^5x$.
+
+**Step six, contradiction.** Let one group have labels $s$ with normalized coefficients $\alpha_s$, let the path with label $s$ take $n_s$ steps with displacement $x_s$, and put $\rho_s=n_s+1+\lambda$. The estimate for closed walks on chordal graphs gives $\|x_s-x_t\|_1\le\rho_s+\rho_t$. For every minimal zero-sum subset there are rational vectors $f_{st}=-f_{ts}$ with $\sum_tf_{st}=\alpha_ss$ and $\sum_t\|f_{st}\|_\infty\le\tfrac{35}{23}\alpha_s$, so
+
+$$
+\sum_s\alpha_s\langle s,x_s\rangle=\sum_{\{s,t\}}\langle f_{st},x_s-x_t\rangle\le\frac{35}{23}\sum_s\alpha_s\rho_s .
+$$
+
+There are $484$ minimal zero-sum subsets containing $(1,1,1,1,1)$, and sign changes give the others. Each of the two programs enumerates them and verifies every family $f_{st}$ exactly. Sum over all groups. The weighted numbers of steps add up to $1$, hence
+
+$$
+\frac{15}8-\delta\le c_0\le\frac{35}{23}\Bigl(1+\frac{23}8B\Bigr)\le\frac{35}{23}+3.5\cdot10^6x .
+$$
+
+With $\delta=10^{-16}$ and $\eta=5\cdot10^{-8}$ we have $x\le8.4\cdot10^{-8}$, so the right side is less than $1.82$, a contradiction.
+
+The inequality of step six also shows that the strands of different speeds in [@rem-appe-lp-radius-insertion-projection-gap] can do no better in dimension five. Write each $F_a$ as a combination of sign vectors as in step five, and split the resulting zero-sum mass into minimal zero-sum subsets. This gives
+
+$$
+-\sum_a\langle F_a,x_a\rangle\le\frac{35}{23}\sum_ar_a\|F_a\|_\infty .
+$$
+
+So for every choice of points, speeds and flow, the limit of the ratio as $T\to\infty$ is at most $35/23$. More generally, let $S$ be the sum over all vertices of the $\ell_1$ norm of the difference between the sums of $a(\varphi_e)$ over incoming and over outgoing edges. The grouping in step five gives $B\le5S$, so for every admissible gain
+
+$$
+c_0\le\frac{35}{23}\Bigl(1+\frac{23}8B\Bigr)\le\frac{35}{23}+\frac{175}8S .
+$$
+
+To exceed $35/23$ by a fixed amount, the label mass created and destroyed along the way must therefore have a positive lower bound that does not depend on the length of the graph. The constant $10^{-16}$ is explicit but not optimized. The exact value of $\kappa_5$ is still unknown, and no such argument has been made for $d=6$.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap] and [@rem-appe-lp-certificate-interpolation-gap]: down to $P'_d$ for $5\le d\le9$ and $d=11$, down to $p^Q_d$ (excluded) for $d=10,12,14$, down to $1.5784$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include $1\le p<P'_d$ for $5\le d\le9$ and $d=11$, $1\le p\le p^Q_d$ for $d=10,12,14$, $1\le p<1.5784$ for $d=13$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
+For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap] and [@rem-appe-lp-certificate-interpolation-gap]: down to $P'_d$ for $5\le d\le9$ and $d=11$, down to $p^Q_d$ (excluded) for $d=10,12,14$, down to $1.5784$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. For $d=5$ it also holds at $p=1$ and on a short segment to its right ([@rem-appe-l1-five-dimensional-gap]). It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ in every dimension other than $5$, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include the uncovered part of $1\le p<P'_d$ for $5\le d\le9$ and $d=11$, $1\le p\le p^Q_d$ for $d=10,12,14$, $1\le p<1.5784$ for $d=13$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
 :::
