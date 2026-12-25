@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "456f66000082a9bb07d459b91668bbd56544a6a2",
-  "pinned_at": "2026-12-25T17:59:00Z",
+  "pinned_at": "2026-12-25T18:35:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36073,6 +36073,84 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.binaryAffineOrder": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.binaryAffineOrder",
+      "kind": "theorem",
+      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
+      "line": 514,
+      "signature": "theorem binaryAffineOrder (n : ℕ) : Nat.card (Coord n ≃ᵃ[ZMod 2] Coord n) = Nat.card (Matrix.GeneralLinearGroup (Fin n) (ZMod 2)) * 2^n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.chapterAffineUnitAlternating": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffineUnitAlternating",
+      "kind": "def",
+      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
+      "line": 612,
+      "signature": "noncomputable def chapterAffineUnitAlternating : FiniteAffine.Affineˣ ≃* (Fin 3 → alternatingGroup (Fin 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.chapterAffine_divides_regularResetWreath": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffine_divides_regularResetWreath",
+      "kind": "theorem",
+      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
+      "line": 225,
+      "signature": "theorem chapterAffine_divides_regularResetWreath : ∃ (S : ResetWreathSubmonoid), (∃ j : ResetWreathInclusion S, Function.Injective j) ∧ (∃ q : ResetWreathQuotient S, Function.Surjective q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.chapterAffine_not_aperiodic_divisor": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffine_not_aperiodic_divisor",
+      "kind": "theorem",
+      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
+      "line": 245,
+      "signature": "theorem chapterAffine_not_aperiodic_divisor {M : Type*} [Monoid M] (hM : ∀ x : M, ∃ k : ℕ, x^k = x^(k+1)) (S : Submonoid M) (q : S →* FiniteAffine.Affine) : ¬ Function.Surjective q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.scalarAffineOrder": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.scalarAffineOrder",
+      "kind": "theorem",
+      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
+      "line": 307,
+      "signature": "theorem scalarAffineOrder (K : Type*) [Field K] [Finite K] : Nat.card (K ≃ᵃ[K] K) = (Nat.card K - 1) * Nat.card K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.strict_affine_unit_hierarchy": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.strict_affine_unit_hierarchy",
+      "kind": "theorem",
+      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
+      "line": 524,
+      "signature": "theorem strict_affine_unit_hierarchy : (Function.Injective pureUnitsIntoScalars ∧ ¬ Function.Surjective pureUnitsIntoScalars) ∧ (Function.Injective scalarsIntoBinaryAxes ∧ ¬ Function.Surjective scalarsIntoBinaryAxes) ∧ (Function.Injective axisUnitsIntoSix ∧ ¬ Function.Surjective axisUnitsIntoSix)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shearConjugate": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shearConjugate",
@@ -36384,6 +36462,32 @@
       "statement_id": "sha256:c7fbc41284ad7f261989d7b9a6747cf746ee0fc43d6b94c227b57732ab74aa47",
       "line": 357,
       "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/ResetWreathDivision.liftMonoid_card": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/ResetWreathDivision",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineReset.liftMonoid_card",
+      "kind": "theorem",
+      "statement_id": "sha256:78c1ae10c39acf4fa490fc233b2f341edda722c5c5299411011c5955859a33ca",
+      "line": 321,
+      "signature": "theorem liftMonoid_card [Finite K] : Nat.card (liftMonoid (K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/ResetWreathDivision.liftMonoid_divides_regularResetWreath": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/ResetWreathDivision",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineReset.liftMonoid_divides_regularResetWreath",
+      "kind": "theorem",
+      "statement_id": "sha256:78c1ae10c39acf4fa490fc233b2f341edda722c5c5299411011c5955859a33ca",
+      "line": 268,
+      "signature": "theorem liftMonoid_divides_regularResetWreath : (∃ j : liftMonoid (K",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
