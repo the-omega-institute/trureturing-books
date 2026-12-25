@@ -785,6 +785,18 @@ Keep the hypotheses of [@thm-ch38-cooperative-fill-four-row-common-shift] and pu
 
 Let $J=\lfloor K/4\rfloor+1$ and write $T_w=F_{w+4J}-Ja$. Every $w+4J$ lies in the certified tail, so $T_{w+4}=T_w+a$. The all-width lower bound $F_{w+4}\ge F_w+a$ gives $F_w\le T_w$. If $F_w=T_w$, then $F_{w+4}$ lies between $F_w+a$ and $T_{w+4}$, which coincide. A match therefore persists along that residue. Conversely, iterating the recurrence from any stable width gives the match after $J$ steps. All gains from width $B$ onward equal $a$ exactly when $F_w=T_w$ at $w=B,B+1,B+2,B+3$. This predicate stays true as $B$ increases and holds at $K$, so bisection finds its first true width. The query bound leaves the cost of obtaining an exact tick separate.
 
+The bisection needs the exact tick at each queried width. Once a feasible cover is available, the membership groups give a finite table for evaluating that tick.
+
+::: {.theorem #thm-ch38-grouped-exact-fill-tick lean="D5/S3/Combinatorics/Polycubes/GroupedFillTick.rectangle_tick_eq" title="Exact fill ticks from a grouped score table"}
+In the same wall-free whole-block model, suppose $D$ is reachable, $D\ge k$, and the $k$ bilateral axes are numbered. Supply a nonempty inclusion cover of the feasible positive sets and enumerate all its members in $m$ rows. Each row must belong to the cover. Repetitions are allowed. At every positive width $b=r+1$, the grouped score table returns the earliest attainable tick $F_b$.
+:::
+
+Group the axes by their membership patterns in the rows. A group of size $a$ has a signed column $v$ whose entries are $+1$ in the rows containing the group and $-1$ in the others. Its aggregate coordinate is $a(r\bmod 2)+2t$ with $0\le t\le c=a\lfloor r/2\rfloor$. Collect the fixed contributions $a(r\bmod 2)v$ in the offset vector $u$. The table records the reachable sums $x$ of the remaining column multiples $tv$, starting with only $x=0$ reachable.
+
+If $I$ is the preceding table of reachability indicators, the group update counts $C(x)=\sum_{t=0}^{c} I(x-tv)$. The first row's sign selects a scan direction that processes the predecessor $x-v$ before $x$ whenever both are in the box. Add $I(x)$ and remove $I(x-(c+1)v)$ from $C(x-v)$, using zero for lookups outside the box. A positive count makes $x$ reachable for the next group. After the last group, score each reachable cell by the minimum component of $u+2x$ and call the largest such score $P(r)$. Membership compression identifies it with the original grid optimum, giving $2F_b=2bD-kr+P(r)$.
+
+Each group's sliding-window scan visits $(2Q+1)^m$ cells, where $Q=k\lfloor r/2\rfloor$. This count covers the window update. Table initialization, conversion of counts to indicators, and the final maximum over cells are separate passes. The count leaves arithmetic bit costs and elapsed time unspecified. The evaluator works for any nonempty inclusion cover under the stated assumptions. The four-width bisection still uses the four-row bound on the cover.
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}
