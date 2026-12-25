@@ -804,6 +804,99 @@ $$
 以上推导均未形式化，不计入 Lean 验证。
 :::
 
+::: {.remark #rem-appe-lp-low-dimensional-gap-all-exponents title="从二维起，每个 $1<p<\infty$ 处都有间隙"}
+沿用 [@rem-appe-l1-low-dimensional-no-gap] 的记号 $c(X)$。对每个 $d\ge2$ 与每个 $1<p<\infty$，
+
+$$
+c(\ell_p^d)<\lambda(\ell_p^d).
+$$
+
+特别地，$d=2,3,4$ 时，间隙在 $p=1$ 处不成立，在整个 $1<p\le2$ 上成立。证明用紧性，不给出间隙的大小，所以前面各注记的显式界仍有各自的内容。以下各步沿用 [@rem-appe-euclidean-gap-all-dimensions] 的框架，把欧氏球面上的均匀测度换成 $\ell_p^d$ 的最优测度；为此还需证明这个测度没有原子（第二步）。各步均为 `手工推导`，第一步所用的极小极大定理是 `文献结果`（[Sion, 1958](https://doi.org/10.2140/pjm.1958.8.171)）。
+
+记 $X=\ell_p^d$，$1/q=1-1/p$，$X^*=\ell_q^d$。对单位向量 $v$ 令 $v^*=(\operatorname{sgn}(v_i)|v_i|^{p-1})_i$。它是满足 $v^*(v)=1$ 的唯一单位泛函，$v$ 也是满足此式的唯一单位向量。映射 $v\mapsto v^*$ 连续。两个范数都严格凸，并且在 $0$ 以外可微。
+
+**第一步，一对最优测度。** 让 $\sigma$ 与 $\pi$ 分别取遍 $X^*$ 与 $X$ 的单位球面上的博雷尔概率测度。核 $|s(v)|$ 连续，由极小极大定理，
+
+$$
+L=\max_\sigma\min_{\|v\|=1}d\int|s(v)|\,d\sigma(s)=\min_\pi\max_{\|s\|=1}d\int|s(v)|\,d\pi(v).
+$$
+
+紧球面上的概率测度构成弱紧凸集，所以两个极值都能取到。取 $\sigma$ 为均匀测度可知 $L>0$。取定最优的 $\sigma$ 与最优的 $\pi$，令 $w=d\,\pi$。带符号的坐标置换是 $X$ 与 $X^*$ 的等距，对它们取平均后可设 $w$ 在其下不变。记 $W(s)=\int|s(v)|\,dw(v)$，则 $W(s)\le L\|s\|$。[@rem-appe-lp-radius-projection-gap] 中关于随机泛函的迹估计适用于 $\sigma$，因为把球面分成小块就能用有限支撑的测度逼近 $\sigma$。由此 $L\le\lambda(X)$。算子 $x\mapsto\int v^*(x)\,v\,dw(v)$ 与所有带符号的置换交换，所以是恒等的数乘。它的迹为 $\int v^*(v)\,dw=d$。于是
+
+$$
+x=\int v^*(x)\,v\,dw(v)\qquad(x\in X).
+$$
+
+又有 $\int\!\int|s(v)|\,dw\,d\sigma=L$。因此 $\sigma$ 集中在紧集 $S=\{s:\|s\|=1,\ W(s)=L\}$ 上，并且对 $w$ 的支撑中的每个 $v$ 有 $\int|s(v)|\,d\sigma(s)=L/d$。
+
+**第二步，$w$ 没有原子。** 设 $w(\{v_0\})=\kappa>0$。取 $s\in S$。若 $s(v_0)=0$，取 $t\in X^*$ 使 $t(v_0)=1$。对 $\epsilon>0$，由凸性 $W(s+\epsilon t)+W(s-\epsilon t)\ge2L+2\kappa\epsilon$；而 $X^*$ 的范数在 $s$ 处可微，左边至多为 $L(\|s+\epsilon t\|+\|s-\epsilon t\|)=2L+o(\epsilon)$。这不可能，所以对所有 $s\in S$ 有 $s(v_0)\ne0$，再由紧性，$|s(v_0)|$ 在 $S$ 上有正的下界。于是 $v_0$ 有一个凸邻域，每个 $s\in S$ 在其上不变号。在这个邻域上 $v\mapsto\int|s(v)|\,d\sigma(s)$ 是线性函数。它不小于 $\tfrac Ld\|v\|$，并在 $v_0$ 处等于 $\tfrac Ld$。取不与 $v_0$ 平行的 $z$ 和小的 $\epsilon>0$，则 $\|v_0+\epsilon z\|+\|v_0-\epsilon z\|\le2=\|(v_0+\epsilon z)+(v_0-\epsilon z)\|$，与严格凸矛盾。
+
+**第三步，$L>1$ 与相交的球。** 设 $\|s\|=1$，$x$ 是满足 $s(x)=1$ 的单位向量。则 $1=\int v^*(x)s(v)\,dw\le W(s)\le L$。特别地 $W(s)>0$。若 $L=1$，则对几乎每个满足 $s(v)\ne0$ 的 $v$ 有 $|v^*(x)|=1$，即 $v=\pm x$。由第二步，这样的 $v$ 构成零测集，故 $W(s)=0$，矛盾。所以 $L>1$。
+
+存在常数 $E<L$ 具有以下性质：若有限个点 $x_i\in X$ 与半径 $r_i>0$ 满足 $\|x_i-x_j\|\le r_i+r_j$，则有 $c\in X$ 使所有 $\|x_i-c\|\le Er_i$。取 $c$ 使 $R=\max_i\|x_i-c\|/r_i$ 最小，把它平移到 $0$，并设 $R>1$。由最优性和卡拉泰奥多里定理，有至多 $d+1$ 个取到最大值的指标、满足 $s_i(x_i)=Rr_i$ 的单位泛函 $s_i$ 和权 $\alpha_i>0$，使 $\sum_i\alpha_i=1$ 且 $\sum_i\alpha_is_i=0$。以下只看这些指标。令 $\beta(v)=\max_i(v^*(x_i)-r_i)$，它关于 $v$ 连续。因为 $|v^*(x_i-x_j)|\le r_i+r_j$，所以 $|v^*(x_i)-\beta(v)|\le r_i$。因此
+
+$$
+R\sum_i\alpha_ir_i=\sum_i\alpha_is_i(x_i)=\int\sum_i\alpha_i\bigl(v^*(x_i)-\beta(v)\bigr)s_i(v)\,dw\le\sum_i\alpha_ir_iW(s_i)\le L\sum_i\alpha_ir_i ,
+$$
+
+即 $R\le L$。假设有一列配置使 $R\to L$。由 $Rr_j=\|x_j\|\le\|x_i\|+r_i+r_j$ 得 $r_j\le\frac{R+1}{R-1}r_i$，所以把最大半径缩放为 $1$ 后，所有半径都留在 $(0,1]$ 的一个紧子集中，所有点也保持有界。有子列收敛到 $R=L$ 的配置，其中极限权为 $0$ 的指标略去。此时所有不等式都取等号。对几乎每个满足 $s_i(v)>0>s_j(v)$ 的 $v$，这给出 $v^*(x_i-x_j)=r_i+r_j\ge\|x_i-x_j\|$，所以 $v$ 是 $x_i-x_j$ 方向的单位向量。由第二步，这样的 $v$ 构成零测集。于是对几乎每个 $v$，各数 $s_i(v)$ 没有相反的符号，而 $\sum_i\alpha_is_i(v)=0$ 使它们全为零。从而 $W(s_i)=0$，矛盾。所以 $R$ 的上确界小于 $L$，并取 $E\ge1$。
+
+**第四步，对偶流。** 设 $g$ 是有限弦图上的容许增益。同 [@rem-appe-euclidean-gap-all-dimensions] 的第二步，对每个 $v$ 有标量势 $u_v$，关于 $v$ 连续，并满足 $r_v(x,y)=v^*(g(x,y))+u_v(x)-u_v(y)\in[-1,1]$。势 $\int u_v\,v\,dw(v)$ 的残差为 $\int r_v(x,y)\,v\,dw(v)$，范数至多为 $\max_{\|s\|=1}W(s)\le L$，故 $c(X)\le L$。余下只需排除 $c(X)=L$。此时对每个 $\delta>0$ 有图与增益，其最优残差 $c_0\ge L-\delta$，并可设每条边上 $\|g(x,y)\|\le c_0\le L$。线性对偶给出反对称、每点散度为零的 $\varphi_e\in X^*$，使 $\sum_e\|\varphi_e\|=1$ 且 $\sum_e\varphi_e(g_e)=c_0$。对 $\varphi_e\ne0$ 记 $s_e=\varphi_e/\|\varphi_e\|$，以及
+
+$$
+\Delta_e=\bigl(L-W(s_e)\bigr)+\int|s_e(v)|\bigl(1-\operatorname{sgn}(s_e(v))\,r_v(e)\bigr)\,dw(v)\ge0 .
+$$
+
+由散度为零，$c_0=\sum_e\int\varphi_e(v)\,r_v(e)\,dw(v)$，即 $\sum_e\|\varphi_e\|\Delta_e=L-c_0\le\delta$。
+
+**第五步，同一扇形中的方向一致。** 设 $y,z,z'$ 构成三角形，$\varphi$ 在 $yz$ 与 $yz'$ 上非零，$s,s'$ 是从 $y$ 到 $z,z'$ 的两条边的方向，并令 $C=g(y,z)+g(z,z')-g(y,z')$，故 $\|C\|\le1$。由 $r_v(z,z')\ge-1$ 得 $1-v^*(C)\le(1-r_v(y,z))+(1+r_v(y,z'))$。因此
+
+$$
+\Delta_{yz}+\Delta_{yz'}\ge\bigl(L-W(s)\bigr)+\bigl(L-W(s')\bigr)+\int\min\{s(v)^+,(-s'(v))^+\}\bigl(1-v^*(C)\bigr)\,dw(v).
+$$
+
+右边关于 $(s,s',C)$ 连续，并且当 $s\ne s'$ 时为正。事实上，若它为零，则 $s,s'\in S$，且对几乎每个满足 $s(v)>0>s'(v)$ 的 $v$ 有 $v^*(C)=1$。因为 $\|C\|\le1$，这样的 $v$ 至多一个，由第二步，集合 $\{s>0>s'\}$ 为零测集。测度 $w$ 是偶的，所以 $\{s<0<s'\}$ 也是零测集。于是 $L\|s+s'\|\ge W(s+s')=W(s)+W(s')=2L$，由严格凸得 $s=s'$。由紧性，对每个 $\omega\in(0,1]$ 有 $\varrho(\omega)>0$，使得只要 $\|s-s'\|\ge\omega$ 就有 $\Delta_{yz}+\Delta_{yz'}\ge\varrho(\omega)$。
+
+取完美消去序，每条边从先消去的端点指向后消去的端点。$y$ 的后邻构成团，所以在 $y$ 处满足 $\Delta_e<\varrho/2$ 的出边方向两两相差小于 $\omega$，其余的边总质量至多为 $2\delta/\varrho$。对每个 $y$ 取一个这样的出边方向作为 $s_y$，没有时任取单位泛函，并令 $z_y$ 为满足 $s_y(z_y)=1$ 的单位向量。记 $F_y$ 为出边上 $\varphi$ 的和，它也是入边上的和。对出边与对入边的 $\sum_y\sum\|\varphi_e\|(1-s_e(z_y))$ 都等于 $1-\sum_yF_y(z_y)$，由出边的形式知这个数至多为 $\omega+4\delta/\varrho$。对 $\tau>0$，令 $\zeta(\tau)>0$ 为 $1-s(z)$ 在满足 $\|s-z^*\|\ge\tau$ 的单位 $s,z$ 上的最小值。它为正，因为 $z^*$ 是在 $z$ 处取值 $1$ 的唯一单位泛函。于是 $\sum_y\sum\|\varphi_e\|\,\|s_e-s_y\|$ 对出边与入边合计至多为
+
+$$
+\gamma=2\tau+\frac4{\zeta(\tau)}\Bigl(\omega+\frac{4\delta}\varrho\Bigr).
+$$
+
+依次选取 $\tau$、$\omega$、$\delta$，可使 $\gamma$ 任意小。
+
+**第六步，矛盾。** 取 $\varepsilon>0$ 使 $(1+\varepsilon)E<L$，并取单纯多面体 $Q\subset X^*$ 使 $B_{X^*}\subset Q\subset(1+\varepsilon)B_{X^*}$。[@rem-appe-euclidean-gap-all-dimensions] 的第四、五步逐字适用，只把那里的界 $3\omega$ 换成 $\gamma$；它们只用到 $X^*$ 在 $Q$ 各面上的齐次利普希茨分解、散度为零和消去序。由此标签质量分成若干组。每组中粒子的标签 $s$ 与权 $\alpha_s$ 满足 $\sum_s\alpha_s=1$ 与 $\sum_s\alpha_ss=0$，所有组的总权 $B$ 至多为 $K\gamma$，$K$ 只依赖于 $Q$。若标签为 $s$ 的粒子走 $n_s$ 步，位移为 $x_s$，则 $\|x_s-x_t\|\le n_s+n_t+2(1+L)$，因为连接端点的每条边上增益的范数至多为 $L$。以半径 $n_s+1+L$ 用第三步得到中心 $c$。这一组贡献的配对为
+
+$$
+\sum_s\alpha_ss(x_s)=\sum_s\alpha_ss(x_s-c)\le(1+\varepsilon)E\sum_s\alpha_s(n_s+1+L).
+$$
+
+对所有组求和。加权步数合计至多为 $1$，故 $L-\delta\le c_0\le(1+\varepsilon)E\bigl(1+(1+L)K\gamma\bigr)$。固定 $Q$，令 $\gamma\to0$、$\delta\to0$，得 $L\le(1+\varepsilon)E<L$，矛盾。所以 $c(X)<L\le\lambda(X)$。
+
+证明只用到范数严格凸且在 $0$ 以外可微、$d\ge2$，以及与 $X$ 的所有线性等距交换的线性算子都是数乘。$p=1$ 时范数不具备前两条性质，最优测度可以有原子。例如 $d=2$、$p=1$ 时，在四个点 $(\pm\tfrac12,\pm\tfrac12)$ 上各放质量 $\tfrac12$ 的测度就是最优的，此时 $L=1$。这里单位泛函 $(1,-1)$ 达到 $W(s)=L$，却在原子 $(\tfrac12,\tfrac12)$ 处为零；当 $X^*$ 的范数可微时，第二步排除了这种情形。
+
+**间隙随 $p$ 的变化。** 设 $D$ 为 $X$ 与 $Y$ 的巴拿赫—马祖尔距离，则 $c(X)\le D\,c(Y)$，$\lambda(X)\le D\,\lambda(Y)$，所以 $c(\ell_p^d)$ 与 $\lambda(\ell_p^d)$ 关于 $p\in[1,\infty)$ 连续。因此在 $(1,\infty)$ 的每个紧区间上，差 $\lambda-c$ 有正的下界。$d=2,3,4$ 时，它在 $p\to1$ 时趋于 $0$，因为两项都趋于 $\lambda(\ell_1^d)$。
+
+二维时两项还在一阶上相同。令 $a=2^{1/p}-1$，
+
+$$
+\frac{1+a}{1+a^2}\le\lambda(\ell_p^2)\le2^{1-1/p},\qquad
+\lim_{p\to1^+}\frac{c(\ell_p^2)-1}{p-1}=\lim_{p\to1^+}\frac{\lambda(\ell_p^2)-1}{p-1}=\log2 .
+$$
+
+先看上界：$\ell_1^2$ 与 $\ell_\infty^2$ 等距，故 $\lambda(\ell_1^2)=1$，而 $2^{1/p-1}\|x\|_1\le\|x\|_p\le\|x\|_1$。再看下界：函数 $t\mapsto(1+t^p)^{1/p}$ 在 $[0,1]$ 上凸，并在两端与 $1+at$ 相等，所以 $a\|v\|_1+(1-a)\|v\|_\infty\ge\|v\|_p$。这里 $\|v\|_1$ 是各 $|e_i(v)|$ 之和，$\|v\|_\infty$ 是 $|v_1+v_2|$ 与 $|v_1-v_2|$ 之和的一半。因为 $\|(1,\pm1)\|_q=2/(1+a)$，这些泛函的总范数为 $2a+2(1-a)/(1+a)=2(1+a^2)/(1+a)$，迹估计给出所述的界。
+
+由于 $c\le\lambda$，只差 $c$ 的下界。固定 $0<b<1$，令 $p=1+t$，取三点 $(\tfrac12,0)$、$(0,\tfrac12)$ 与 $-(\gamma_t,\gamma_t)$，其中 $\gamma_t=\tfrac14-\tfrac t{10}$。前两点的距离为 $D_t=2^{1/p-1}$。它们到第三点的距离的对数在 $t=0$ 处的导数为 $-\tfrac15-\tfrac34\log\tfrac43-\tfrac14\log4<-\log2$，所以对小的 $t>0$ 直径为 $D_t$。泛函 $(1,-b)$、$(-b,1)$ 与 $-(1-b)(1,1)$ 之和为零。若三点到某个中心的距离都不超过 $\rho$，把这三个泛函分别作用于三点，得
+
+$$
+1+(1-b)\Bigl(\frac12-\frac t5\Bigr)\le\rho\Bigl(2(1+b^q)^{1/q}+(1-b)2^{1/q}\Bigr).
+$$
+
+取最小的这种 $\rho$，并把三点缩放 $1/D_t$ 倍，使直径为 $1$。由 [@thm-appe-chordal-exact-doubled-radius]，$c(\ell_p^2)\ge2\rho/D_t$。因为 $b^q$ 是 $o(t)$，所得下界等于 $1+t\bigl(\log2-\tfrac{1-b}{3-b}(\tfrac25+\log2)\bigr)+o(t)$。再令 $b\to1$。
+
+以上推导均未形式化，不计入 Lean 验证。
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
-对 $2\le d\le22$，$\ell_p^d$ 的最优重构系数在哪些 $1\le p\le2$ 处严格小于 $\lambda(\ell_p^d)$？已知成立的参数：$d\ge2$ 时 $p=2$ 附近的一段（[@rem-appe-euclidean-gap-all-dimensions]）；$5\le d\le22$ 时 [@rem-appe-lp-radius-projection-gap] 的 $P_d\le p\le2$，并由 [@rem-appe-lp-sign-average-projection-gap] 与 [@rem-appe-lp-certificate-interpolation-gap] 向左推进：$5\le d\le9$ 与 $d=11$ 到 $P'_d$，$d=10,12,14$ 到 $p^Q_d$（不含），$d=13$ 到 $1.5784$，$15\le d\le22$ 到 $p^C_d$（不含）；$d=5$ 时还有 $p=1$ 及其右侧的一小段（[@rem-appe-l1-five-dimensional-gap]），奇数 $7\le d\le21$ 时同样如此（[@rem-appe-l1-odd-dimensional-gap]）。已知不成立的参数：$d\le4$ 时的 $p=1$（[@rem-appe-l1-low-dimensional-no-gap]）。其余参数处是否存在严格低于 $\lambda(\ell_p^d)$ 的重构界？这些参数包括 $d=2,3,4$ 时在 $p=1$ 右侧的一段，以及偶数 $6\le d\le22$ 时从 $p=1$ 开始的一段，例如 $d=22$ 时的 $[1,p^C_{22}]$，其中 $p=1$ 处的间隙等价于 $\kappa_d<A_d$（[@rem-appe-lp-radius-insertion-projection-gap]）；也包括 $5\le d\le9$ 与 $d=11$ 时 $1\le p<P'_d$ 中尚未覆盖的部分、$d=10,12,14$ 时的 $1\le p\le p^Q_d$、$d=13$ 时 $1\le p<1.5784$ 中尚未覆盖的部分、奇数 $15\le d\le21$ 时 $1\le p\le p^C_d$ 中尚未覆盖的部分，以及 $d=2,3,4$ 时 $1<p<2$ 的大部分。存在时，哪种更精细的估计能够建立它？
+设 $d$ 为偶数，$6\le d\le22$。$\ell_1^d$ 的最优重构系数是否严格小于 $\lambda(\ell_1^d)$，即 $\kappa_d<A_d$ 是否成立（[@rem-appe-lp-radius-insertion-projection-gap]）？$d=6$ 时已知的条件见 [@rem-appe-l1-six-dimensional-strands]。$2\le d\le22$、$1\le p\le2$ 的其余参数已有结论：$p>1$ 时见 [@rem-appe-lp-low-dimensional-gap-all-exponents]，$p=1$ 时见 [@rem-appe-l1-low-dimensional-no-gap]、[@rem-appe-l1-five-dimensional-gap] 与 [@rem-appe-l1-odd-dimensional-gap]。当 $1<p<2$ 处的间隙只由紧性证明得到时，特别是 $d=2,3,4$ 时，$\lambda(\ell_p^d)-c(\ell_p^d)$ 有怎样的显式正下界？
 :::

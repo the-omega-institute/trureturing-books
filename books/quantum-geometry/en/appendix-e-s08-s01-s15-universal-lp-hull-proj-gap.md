@@ -804,6 +804,99 @@ Statement (b) fails for $d=5$: when two coordinates differ, $n=3$ and the only u
 None of the derivations above is formalized, and none is counted as Lean-verified.
 :::
 
+::: {.remark #rem-appe-lp-low-dimensional-gap-all-exponents title="The Gap Holds for Every $1<p<\infty$ from Dimension Two On"}
+Keep the notation $c(X)$ of [@rem-appe-l1-low-dimensional-no-gap]. For every $d\ge2$ and every $1<p<\infty$,
+
+$$
+c(\ell_p^d)<\lambda(\ell_p^d).
+$$
+
+In particular, for $d=2,3,4$ the gap fails at $p=1$ and holds on all of $1<p\le2$. The proof is by compactness and gives no size for the gap, so the explicit bounds of the preceding remarks keep their own content. The steps below follow [@rem-appe-euclidean-gap-all-dimensions]. The uniform measure on the Euclidean sphere is replaced by an optimal measure for $\ell_p^d$, and one more fact is needed: this measure has no atoms (step two). All steps are a `manual derivation`; the minimax theorem in step one is a `literature result` ([Sion, 1958](https://doi.org/10.2140/pjm.1958.8.171)).
+
+Put $X=\ell_p^d$, $1/q=1-1/p$ and $X^*=\ell_q^d$. For a unit vector $v$ let $v^*=(\operatorname{sgn}(v_i)|v_i|^{p-1})_i$. This is the only unit functional with $v^*(v)=1$, and $v$ is the only unit vector with this property. The map $v\mapsto v^*$ is continuous. Both norms are strictly convex and are differentiable away from $0$.
+
+**Step one, an optimal pair of measures.** Let $\sigma$ and $\pi$ range over the Borel probability measures on the unit spheres of $X^*$ and $X$. The kernel $|s(v)|$ is continuous, so the minimax theorem gives
+
+$$
+L=\max_\sigma\min_{\|v\|=1}d\int|s(v)|\,d\sigma(s)=\min_\pi\max_{\|s\|=1}d\int|s(v)|\,d\pi(v).
+$$
+
+Both extrema are attained, because the probability measures on a compact sphere form a weakly compact convex set. Taking $\sigma$ uniform shows $L>0$. Fix an optimal $\sigma$ and an optimal $\pi$, and put $w=d\,\pi$. Averaging over the signed coordinate permutations, which are isometries of $X$ and $X^*$, we may assume that $w$ is invariant under them. Write $W(s)=\int|s(v)|\,dw(v)$, so $W(s)\le L\|s\|$. The trace estimate for random functionals in [@rem-appe-lp-radius-projection-gap] applies to $\sigma$, because a partition of the sphere into small pieces approximates $\sigma$ by finitely supported measures. It gives $L\le\lambda(X)$. The operator $x\mapsto\int v^*(x)\,v\,dw(v)$ commutes with all signed permutations, so it is a scalar multiple of the identity. Its trace is $\int v^*(v)\,dw=d$. Hence
+
+$$
+x=\int v^*(x)\,v\,dw(v)\qquad(x\in X).
+$$
+
+Moreover $\int\!\int|s(v)|\,dw\,d\sigma=L$. So $\sigma$ is carried by the compact set $S=\{s:\|s\|=1,\ W(s)=L\}$, and $\int|s(v)|\,d\sigma(s)=L/d$ for every $v$ in the support of $w$.
+
+**Step two, $w$ has no atoms.** Suppose $w(\{v_0\})=\kappa>0$. Let $s\in S$. If $s(v_0)=0$, choose $t\in X^*$ with $t(v_0)=1$. For $\epsilon>0$ convexity gives $W(s+\epsilon t)+W(s-\epsilon t)\ge2L+2\kappa\epsilon$, whereas the left side is at most $L(\|s+\epsilon t\|+\|s-\epsilon t\|)=2L+o(\epsilon)$, since the norm of $X^*$ is differentiable at $s$. This is impossible, so $s(v_0)\ne0$ for all $s\in S$, and by compactness $|s(v_0)|$ has a positive lower bound on $S$. Hence there is a convex neighborhood of $v_0$ on which every $s\in S$ keeps its sign. On it $v\mapsto\int|s(v)|\,d\sigma(s)$ is a linear function. This linear function is at least $\tfrac Ld\|v\|$ and equals $\tfrac Ld$ at $v_0$. Take $z$ not parallel to $v_0$ and a small $\epsilon>0$. Then $\|v_0+\epsilon z\|+\|v_0-\epsilon z\|\le2=\|(v_0+\epsilon z)+(v_0-\epsilon z)\|$, which contradicts strict convexity.
+
+**Step three, $L>1$ and intersecting balls.** Let $\|s\|=1$ and let $x$ be the unit vector with $s(x)=1$. Then $1=\int v^*(x)s(v)\,dw\le W(s)\le L$. In particular $W(s)>0$. If $L=1$, then $|v^*(x)|=1$, that is $v=\pm x$, for almost every $v$ with $s(v)\ne0$. By step two this set of $v$ is null, so $W(s)=0$, a contradiction. Hence $L>1$.
+
+There is a constant $E<L$ with the following property. If finitely many points $x_i\in X$ and radii $r_i>0$ satisfy $\|x_i-x_j\|\le r_i+r_j$, then some $c\in X$ satisfies $\|x_i-c\|\le Er_i$ for all $i$. Choose $c$ to minimize $R=\max_i\|x_i-c\|/r_i$, translate it to $0$, and assume $R>1$. By optimality and Carathéodory's theorem there are at most $d+1$ indices attaining the maximum, unit functionals $s_i$ with $s_i(x_i)=Rr_i$, and weights $\alpha_i>0$ with $\sum_i\alpha_i=1$ and $\sum_i\alpha_is_i=0$. Consider only these indices. Put $\beta(v)=\max_i(v^*(x_i)-r_i)$, which is continuous in $v$. Since $|v^*(x_i-x_j)|\le r_i+r_j$, we have $|v^*(x_i)-\beta(v)|\le r_i$. Therefore
+
+$$
+R\sum_i\alpha_ir_i=\sum_i\alpha_is_i(x_i)=\int\sum_i\alpha_i\bigl(v^*(x_i)-\beta(v)\bigr)s_i(v)\,dw\le\sum_i\alpha_ir_iW(s_i)\le L\sum_i\alpha_ir_i ,
+$$
+
+so $R\le L$. Suppose there were configurations with $R\to L$. From $Rr_j=\|x_j\|\le\|x_i\|+r_i+r_j$ we get $r_j\le\frac{R+1}{R-1}r_i$, so after scaling the largest radius to $1$ all radii stay in a compact subset of $(0,1]$ and all points stay bounded. A subsequence converges to a configuration with $R=L$, where indices of limit weight $0$ are dropped. All inequalities are then equalities. For almost every $v$ with $s_i(v)>0>s_j(v)$ this gives $v^*(x_i-x_j)=r_i+r_j\ge\|x_i-x_j\|$, so $v$ is the unit vector in the direction of $x_i-x_j$. By step two such $v$ form a null set. Hence for almost every $v$ the numbers $s_i(v)$ do not have opposite signs, and $\sum_i\alpha_is_i(v)=0$ makes them all zero. Then $W(s_i)=0$, a contradiction. So the supremum of $R$ is less than $L$, and we take $E\ge1$.
+
+**Step four, the dual flow.** Let $g$ be an admissible gain on a finite chordal graph. As in step two of [@rem-appe-euclidean-gap-all-dimensions], for each $v$ there are scalar potentials $u_v$, continuous in $v$, with $r_v(x,y)=v^*(g(x,y))+u_v(x)-u_v(y)\in[-1,1]$. The potential $\int u_v\,v\,dw(v)$ has residuals $\int r_v(x,y)\,v\,dw(v)$ of norm at most $\max_{\|s\|=1}W(s)\le L$, so $c(X)\le L$. It remains to exclude $c(X)=L$. In that case, for every $\delta>0$ there are a graph and a gain with optimal residual $c_0\ge L-\delta$, and we may assume $\|g(x,y)\|\le c_0\le L$ on every edge. Linear duality gives antisymmetric $\varphi_e\in X^*$ of zero divergence with $\sum_e\|\varphi_e\|=1$ and $\sum_e\varphi_e(g_e)=c_0$. For $\varphi_e\ne0$ put $s_e=\varphi_e/\|\varphi_e\|$ and
+
+$$
+\Delta_e=\bigl(L-W(s_e)\bigr)+\int|s_e(v)|\bigl(1-\operatorname{sgn}(s_e(v))\,r_v(e)\bigr)\,dw(v)\ge0 .
+$$
+
+Zero divergence gives $c_0=\sum_e\int\varphi_e(v)\,r_v(e)\,dw(v)$, that is, $\sum_e\|\varphi_e\|\Delta_e=L-c_0\le\delta$.
+
+**Step five, directions within one fan agree.** Let $y,z,z'$ form a triangle with $\varphi$ nonzero on $yz$ and $yz'$, let $s,s'$ be the directions of the edges from $y$ to $z,z'$, and put $C=g(y,z)+g(z,z')-g(y,z')$, so $\|C\|\le1$. From $r_v(z,z')\ge-1$ we get $1-v^*(C)\le(1-r_v(y,z))+(1+r_v(y,z'))$. Therefore
+
+$$
+\Delta_{yz}+\Delta_{yz'}\ge\bigl(L-W(s)\bigr)+\bigl(L-W(s')\bigr)+\int\min\{s(v)^+,(-s'(v))^+\}\bigl(1-v^*(C)\bigr)\,dw(v).
+$$
+
+The right side is continuous in $(s,s',C)$, and it is positive when $s\ne s'$. Indeed, if it is zero, then $s,s'\in S$ and $v^*(C)=1$ for almost every $v$ with $s(v)>0>s'(v)$. Since $\|C\|\le1$, this leaves at most one such $v$, so by step two the set $\{s>0>s'\}$ is null. The measure $w$ is even, so $\{s<0<s'\}$ is null as well. Hence $L\|s+s'\|\ge W(s+s')=W(s)+W(s')=2L$, and strict convexity gives $s=s'$. By compactness, for each $\omega\in(0,1]$ there is $\varrho(\omega)>0$ such that $\Delta_{yz}+\Delta_{yz'}\ge\varrho(\omega)$ whenever $\|s-s'\|\ge\omega$.
+
+Take a perfect elimination order and direct every edge from its earlier to its later endpoint. The later neighbors of $y$ form a clique, so the outgoing directions at $y$ with $\Delta_e<\varrho/2$ differ pairwise by less than $\omega$, and all other edges have total mass at most $2\delta/\varrho$. For each $y$ choose one such outgoing direction as $s_y$, or any unit functional if there is none, and let $z_y$ be the unit vector with $s_y(z_y)=1$. Let $F_y$ be the sum of $\varphi$ over outgoing edges, which is also the sum over incoming edges. Each of $\sum_y\sum\|\varphi_e\|(1-s_e(z_y))$ over outgoing and over incoming edges equals $1-\sum_yF_y(z_y)$, and the outgoing form shows that this number is at most $\omega+4\delta/\varrho$. For $\tau>0$ let $\zeta(\tau)>0$ be the minimum of $1-s(z)$ over unit $s,z$ whose distance $\|s-z^*\|$ is at least $\tau$. It is positive because $z^*$ is the only unit functional with value $1$ at $z$. Hence $\sum_y\sum\|\varphi_e\|\,\|s_e-s_y\|$ over outgoing and incoming edges together is at most
+
+$$
+\gamma=2\tau+\frac4{\zeta(\tau)}\Bigl(\omega+\frac{4\delta}\varrho\Bigr).
+$$
+
+Choosing first $\tau$, then $\omega$, then $\delta$ makes $\gamma$ as small as we like.
+
+**Step six, contradiction.** Choose $\varepsilon>0$ with $(1+\varepsilon)E<L$ and a simplicial polytope $Q\subset X^*$ with $B_{X^*}\subset Q\subset(1+\varepsilon)B_{X^*}$. Steps four and five of [@rem-appe-euclidean-gap-all-dimensions] now apply word for word with $\gamma$ in place of the bound $3\omega$ there; they use only the homogeneous Lipschitz decomposition of $X^*$ over the facets of $Q$, zero divergence and the elimination order. They split the label mass into groups. In each group the particle labels $s$ and weights $\alpha_s$ satisfy $\sum_s\alpha_s=1$ and $\sum_s\alpha_ss=0$, and the total weight $B$ of all groups is at most $K\gamma$, with $K$ depending only on $Q$. If the particle with label $s$ takes $n_s$ steps with displacement $x_s$, then $\|x_s-x_t\|\le n_s+n_t+2(1+L)$, because the gain on each joining edge has norm at most $L$. Apply step three with radii $n_s+1+L$ to get a center $c$. The pairing contributed by the group is
+
+$$
+\sum_s\alpha_ss(x_s)=\sum_s\alpha_ss(x_s-c)\le(1+\varepsilon)E\sum_s\alpha_s(n_s+1+L).
+$$
+
+Sum over all groups. The weighted numbers of steps add up to at most $1$, so $L-\delta\le c_0\le(1+\varepsilon)E\bigl(1+(1+L)K\gamma\bigr)$. Let $\gamma\to0$ and $\delta\to0$ with $Q$ fixed. This gives $L\le(1+\varepsilon)E<L$, a contradiction. Hence $c(X)<L\le\lambda(X)$.
+
+The proof uses only that the norm is strictly convex and differentiable away from $0$, that $d\ge2$, and that every linear operator commuting with all linear isometries of $X$ is a scalar. At $p=1$ the norm has neither of the first two properties, and an optimal measure may have atoms. For $d=2$ and $p=1$, for instance, the measure giving mass $\tfrac12$ to each of the four points $(\pm\tfrac12,\pm\tfrac12)$ is optimal, with $L=1$. There the unit functional $(1,-1)$ attains $W(s)=L$ and vanishes at the atom $(\tfrac12,\tfrac12)$, which step two excludes when the norm of $X^*$ is differentiable.
+
+**How the gap behaves in $p$.** Let $D$ be the Banach–Mazur distance of $X$ and $Y$. Then $c(X)\le D\,c(Y)$ and $\lambda(X)\le D\,\lambda(Y)$, so $c(\ell_p^d)$ and $\lambda(\ell_p^d)$ are continuous in $p\in[1,\infty)$. On every compact interval in $(1,\infty)$ the difference $\lambda-c$ therefore has a positive lower bound. For $d=2,3,4$ it tends to $0$ as $p\to1$, because both terms tend to $\lambda(\ell_1^d)$.
+
+In dimension two the terms also agree to first order. With $a=2^{1/p}-1$,
+
+$$
+\frac{1+a}{1+a^2}\le\lambda(\ell_p^2)\le2^{1-1/p},\qquad
+\lim_{p\to1^+}\frac{c(\ell_p^2)-1}{p-1}=\lim_{p\to1^+}\frac{\lambda(\ell_p^2)-1}{p-1}=\log2 .
+$$
+
+For the upper bound, $\ell_1^2$ is isometric to $\ell_\infty^2$, so $\lambda(\ell_1^2)=1$, and $2^{1/p-1}\|x\|_1\le\|x\|_p\le\|x\|_1$. For the lower bound, the function $t\mapsto(1+t^p)^{1/p}$ is convex on $[0,1]$ and agrees with $1+at$ at both ends, so $a\|v\|_1+(1-a)\|v\|_\infty\ge\|v\|_p$. Here $\|v\|_1$ is the sum of $|e_i(v)|$, and $\|v\|_\infty$ is half the sum of $|v_1+v_2|$ and $|v_1-v_2|$. Since $\|(1,\pm1)\|_q=2/(1+a)$, these functionals have total norm $2a+2(1-a)/(1+a)=2(1+a^2)/(1+a)$, and the trace estimate gives the bound.
+
+Because $c\le\lambda$, only a lower bound for $c$ is still needed. Fix $0<b<1$, put $p=1+t$, and take the three points $(\tfrac12,0)$, $(0,\tfrac12)$ and $-(\gamma_t,\gamma_t)$ with $\gamma_t=\tfrac14-\tfrac t{10}$. The first two are at distance $D_t=2^{1/p-1}$. The logarithm of their distance to the third has derivative $-\tfrac15-\tfrac34\log\tfrac43-\tfrac14\log4<-\log2$ at $t=0$, so for small $t>0$ the diameter is $D_t$. The functionals $(1,-b)$, $(-b,1)$ and $-(1-b)(1,1)$ sum to zero. If all three points lie within $\rho$ of some center, evaluating these functionals at the points gives
+
+$$
+1+(1-b)\Bigl(\frac12-\frac t5\Bigr)\le\rho\Bigl(2(1+b^q)^{1/q}+(1-b)2^{1/q}\Bigr).
+$$
+
+Take the least such $\rho$ and scale the three points by $1/D_t$, so that their diameter is $1$. By [@thm-appe-chordal-exact-doubled-radius], $c(\ell_p^2)\ge2\rho/D_t$. Since $b^q$ is $o(t)$, the resulting lower bound equals $1+t\bigl(\log2-\tfrac{1-b}{3-b}(\tfrac25+\log2)\bigr)+o(t)$. Let $b\to1$.
+
+None of the derivations above is formalized, and none is counted as Lean-verified.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $2\le d\le22$, at which $1\le p\le2$ is the optimal reconstruction coefficient of $\ell_p^d$ strictly below $\lambda(\ell_p^d)$? The gap is known to hold on a segment near $p=2$ for every $d\ge2$ ([@rem-appe-euclidean-gap-all-dimensions]), and for $5\le d\le22$ on $P_d\le p\le2$ with the $P_d$ of [@rem-appe-lp-radius-projection-gap], pushed to the left by [@rem-appe-lp-sign-average-projection-gap] and [@rem-appe-lp-certificate-interpolation-gap]: down to $P'_d$ for $5\le d\le9$ and $d=11$, down to $p^Q_d$ (excluded) for $d=10,12,14$, down to $1.5784$ for $d=13$, and down to $p^C_d$ (excluded) for $15\le d\le22$. For $d=5$ it also holds at $p=1$ and on a short segment to its right ([@rem-appe-l1-five-dimensional-gap]), and the same is true for odd $7\le d\le21$ ([@rem-appe-l1-odd-dimensional-gap]). It is known to fail at $p=1$ for $d\le4$ ([@rem-appe-l1-low-dimensional-no-gap]). At the remaining parameters, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? These parameters include a segment to the right of $p=1$ for $d=2,3,4$ and a segment starting at $p=1$ for even $6\le d\le22$, such as $[1,p^C_{22}]$ for $d=22$, where a gap at $p=1$ is equivalent to $\kappa_d<A_d$ ([@rem-appe-lp-radius-insertion-projection-gap]); they also include the uncovered part of $1\le p<P'_d$ for $5\le d\le9$ and $d=11$, $1\le p\le p^Q_d$ for $d=10,12,14$, the uncovered parts of $1\le p<1.5784$ for $d=13$ and of $1\le p\le p^C_d$ for odd $15\le d\le21$, and most of $1<p<2$ for $d=2,3,4$. If such a bound exists, which finer estimate establishes it?
+Let $d$ be even with $6\le d\le22$. Is the optimal reconstruction coefficient of $\ell_1^d$ strictly below $\lambda(\ell_1^d)$, that is, does $\kappa_d<A_d$ hold ([@rem-appe-lp-radius-insertion-projection-gap])? For $d=6$ the known conditions are in [@rem-appe-l1-six-dimensional-strands]. The other parameters with $2\le d\le22$ and $1\le p\le2$ are settled by [@rem-appe-lp-low-dimensional-gap-all-exponents] for $p>1$, and at $p=1$ by [@rem-appe-l1-low-dimensional-no-gap], [@rem-appe-l1-five-dimensional-gap] and [@rem-appe-l1-odd-dimensional-gap]. Where the gap for $1<p<2$ is known only from the compactness proof, in particular for $d=2,3,4$, what explicit positive lower bound does $\lambda(\ell_p^d)-c(\ell_p^d)$ have?
 :::
