@@ -784,7 +784,27 @@ At other widths, concatenating the optimal radius-twelve probe gives at least th
 A positive width shift $q$ gives an eventual constant gain on every rectangle in this class exactly when $12\mid q$. The gain and cutoff may depend on the rectangle. For the four-row star with left margins all one, right margins $(3,2,2,2)$ and distance seven, the exact ticks along widths $1+4m$ are $7+21m$. For the sharp five-row rectangle, the ticks along widths $1+6m$ are $10+47m$. Comparing each of these formulas with an eventual shift $q$ over a common width interval forces $4\mid q$ and $6\mid q$, respectively. Iteration of the twelve-width recurrence gives every multiple of twelve.
 :::
 
-Early even widths can have a different gain. With all left margins one, right margins $(4,2,2,2)$ and $D=7$, the frozen complementary margin profile gives $F_2=11$ and $F_{14}=72$. The eventual gain for a shift of twelve is $60$ ticks, and its first starting width is three. The example is the case $m=3$ of [@thm-ch38-cooperative-fill-complementary-family].
+With fewer covering rows, the least common shift is smaller. Keep the fixed wall-free whole-block rectangle with reachable nearest coarse Manhattan distance $D\ge k$, where $k$ counts the bilateral axes. The cover is nonempty, every row is a feasible positive set, and every feasible positive set contains one of the rows.
+
+::: {.theorem #thm-ch38-cooperative-fill-three-row-common-shift lean="D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_step_two" title="A common two-width shift for three-row covers"}
+With at most three covering rows, $F_{b+2}-F_b$ is the same integer at every positive odd width and every width $b\ge3kM+1$, where $M=\operatorname{lcm}(1,\ldots,(k+1)!)$.
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-common-shift lean="D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift.common_step_four" title="A common four-width shift for four-row covers"}
+With at most four covering rows, $F_{b+4}-F_b$ is the same integer at every positive odd width and every width $b\ge3kM+1$.
+:::
+
+With at most three rows, a one-unit rounding loss at even radius would require three interior coordinates. A vertex with three interior coordinates requires at least four tight rows. Thus the grid score at radius $2j$ is exactly $jU_2$. With four rows, $U_2$ is still an integer, so the even-radius floor gives $P(2j+4)-P(2j)=2U_2$. The least-tick identity gives the increments at odd widths. At every positive width, concatenating a probe optimal at the corresponding even radius gives the same increment as a lower bound. At width one, the twelve-width increment equals six two-width gains or three four-width gains. From $3kM+1$ onward the same twelve-width increment is exactly the sum of the corresponding lower bounds, so each step attains its bound.
+
+::: {.theorem #thm-ch38-cooperative-fill-three-row-least-common-shift lean="D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_width_shift_iff" title="Two is the least positive eventual shift common to three-row covers"}
+A positive shift $q$ gives an eventual constant tick gain on every rectangle with a cover of at most three rows exactly when $2\mid q$. The gain and starting width may depend on the rectangle.
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-least-common-shift lean="D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift.common_width_shift_iff" title="Four is the least positive eventual shift common to four-row covers"}
+A positive shift $q$ gives an eventual constant tick gain on every rectangle with a cover of at most four rows exactly when $4\mid q$. The gain and starting width may depend on the rectangle.
+:::
+
+Iteration gives sufficiency. For the three-row bound, consider the complementary two-row rectangle with left margins $(1,1,1)$, right margins $(3,2,2)$, and distance five. Its two parities have different stabilized offsets, excluding odd shifts. For the four-row bound, the star rectangle above gives $F_{1+4m}=7+21m$. Start on this sequence beyond the cutoff and compare four $q$-shifts with $q$ four-width shifts. If the integer gain of a $q$-shift is $a$, then $4a=21q$, so $4\mid q$. These least shifts are common to their respective classes. The periodic word criterion still determines the least shift and earliest starting width for an individual rectangle. Early even widths can have a different gain. With all left margins one, right margins $(4,2,2,2)$ and $D=7$, the frozen complementary margin profile gives $F_2=11$ and $F_{14}=72$. The eventual gain for a shift of twelve is $60$ ticks, and its first starting width is three. The example is the case $m=3$ of [@thm-ch38-cooperative-fill-complementary-family].
 
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 

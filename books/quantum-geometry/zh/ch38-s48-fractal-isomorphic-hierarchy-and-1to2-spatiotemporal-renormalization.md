@@ -784,7 +784,27 @@ $$
 正步长 $q$ 对这一类中的每个矩形都给出最终恒定的时间增量，当且仅当 $12\mid q$。增量和阈值可以随矩形而变。四行星形的左边距全为一、右边距为 $(3,2,2,2)$、距离为七，其边长 $1+4m$ 的最早满铺时刻是 $7+21m$。锐界五行矩形在边长 $1+6m$ 的最早满铺时刻是 $10+47m$。分别在相同的边长区间内与一个最终步长 $q$ 比较，便得到 $4\mid q$ 和 $6\mid q$。迭代十二步递推即可得到十二的每个倍数。
 :::
 
-较早的偶数边长可以给出不同的增量。左边距全一、右边距 $(4,2,2,2)$ 且 $D=7$ 时，已冻结的互补边距族公式给出 $F_2=11$、$F_{14}=72$。十二步递推从边长三起稳定，每次增加 $60$ 拍。这是 [@thm-ch38-cooperative-fill-complementary-family] 中 $m=3$ 的情形。
+覆盖行更少时，最小的共同步长会缩短。以下仍固定无墙整块源矩形，最近粗曼哈顿距离 $D$ 可达且 $D\ge k$，其中 $k$ 是双侧轴数。覆盖族非空，其中每一行都是可行正集，并且每个可行正集都包含覆盖族中的一行。
+
+::: {.theorem #thm-ch38-cooperative-fill-three-row-common-shift lean="D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_step_two" title="三行覆盖的共同两步递推"}
+覆盖族至多有三行时，$F_{b+2}-F_b$ 在每个正奇数边长上都等于同一个整数，也在每个 $b\ge3kM+1$ 上等于该整数。这里 $M=\operatorname{lcm}(1,\ldots,(k+1)!)$。
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-common-shift lean="D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift.common_step_four" title="四行覆盖的共同四步递推"}
+覆盖族至多有四行时，$F_{b+4}-F_b$ 在每个正奇数边长上都等于同一个整数，也在每个 $b\ge3kM+1$ 上等于该整数。
+:::
+
+在三行情形，偶半径上的一分舍入损失需要有三个内部坐标，而极点有三个内部坐标就至少需要四行紧约束。因此半径 $2j$ 的格点得分恰为 $jU_2$。在四行情形，$U_2$ 仍是整数，偶半径取整公式给出 $P(2j+4)-P(2j)=2U_2$。这两条得分递推经最早时刻恒等式给出正奇数边长上的增量。对任一正边长，拼接相应的最优偶半径探针给出同一增量的下界。在边长一处比较可知，十二步增量等于六次两步增量或三次四步增量。从 $3kM+1$ 起，同一个十二步增量恰好是这些下界之和，因此每一步都取等号。
+
+::: {.theorem #thm-ch38-cooperative-fill-three-row-least-common-shift lean="D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_width_shift_iff" title="三行覆盖的最小正共同最终步长为二"}
+正步长 $q$ 对至多三行覆盖的每个矩形都给出最终恒定的时间增量，当且仅当 $2\mid q$。增量和开始边长可以随矩形而变。
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-four-row-least-common-shift lean="D5/S3/Combinatorics/Polycubes/FourRowCommonWidthShift.common_width_shift_iff" title="四行覆盖的最小正共同最终步长为四"}
+正步长 $q$ 对至多四行覆盖的每个矩形都给出最终恒定的时间增量，当且仅当 $4\mid q$。增量和开始边长可以随矩形而变。
+:::
+
+充分性来自递推的迭代。对三行上限，取左边距 $(1,1,1)$、右边距 $(3,2,2)$、距离五的互补两行矩形。其奇偶两支有不同的稳定偏移，排除奇步长。对四行上限，上面的星形矩形给出 $F_{1+4m}=7+21m$。取模四余一且已进入稳定区间的边长，比较四次 $q$ 步与 $q$ 次四步。若 $q$ 步的整数增量是 $a$，就有 $4a=21q$，故 $4\mid q$。这些最小步长描述整类矩形。固定其中一个矩形，仍可用周期字判据确定它自己的最小步长与最早起点。 较早的偶数边长可以给出不同的增量。左边距全一、右边距 $(4,2,2,2)$ 且 $D=7$ 时，已冻结的互补边距族公式给出 $F_2=11$、$F_{14}=72$。十二步递推从边长三起稳定，每次增加 $60$ 拍。这是 [@thm-ch38-cooperative-fill-complementary-family] 中 $m=3$ 的情形。
 
 当某个方向与其反向都可行时，奇偶格点给出了最小步长和最早宽度的几何判据。仍固定无墙矩形中的整块源模型和可达距离 $D\ge k$。记 $A$ 为 $k$ 条双侧轴上的可行符号族，沿用 $y_i=r-2t_i$。Lean 证明同时反转符号和探点坐标，保持内积不变。令 $P(r)$ 为 $\min_{\sigma\in A}\sigma\cdot y$ 在箱 $[-r,r]^k$ 中、每个坐标与 $r$ 同奇偶的整数向量 $y$ 上的最大值。
 
