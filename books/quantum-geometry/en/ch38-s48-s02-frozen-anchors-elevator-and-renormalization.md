@@ -791,6 +791,33 @@ The full proof is checked by the Lean kernel.
 
 The five-axis example has losses $2/3$ at radius two and $4/3$ at radius four. At radius four the same weighted sum gives real score at most $4/3$, attained by setting the center to four and each leaf to $4/3$. The zero probe attains the largest even score below this optimum. The four-row star above realizes loss one, and radius zero gives loss zero.
 
+At odd radius the real optimum can lie more than two units above the original-grid optimum. The same cover hypothesis gives a sharp bound for both parities.
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-loss lean="D5/S3/Combinatorics/Polycubes/FiveRowSharpRounding.rectangle_sharp_loss" title="The sharp five-row rounding bound"}
+Let the distance and radius be natural numbers. Suppose a nonempty family of at most five feasible positive sets covers every feasible positive set by inclusion. Then the original sign family is nonempty, and the real score polyhedron has an optimal vertex. Its score $U(r)$ and the original-grid optimum $P(r)$ satisfy
+$$
+0\le U(r)-P(r)\le \frac73.
+$$
+:::
+
+::: {.proof}
+Translate each mixed coordinate by its lower endpoint and subtract a reference score at the lower corner. Divide both coordinates and score by two. The new box has integer endpoints and integer row offsets. At most four coordinates of a maximizing vertex are fractional. If there are four, all five rows are tight and the oriented fractional parts satisfy a common residue condition. The denominator bound leaves normalized denominators dividing two, four or six. A finite check of the neighboring integer corners gives one corner at which every row loses at most $7/6$. With at most three fractional coordinates that bound follows from the distance to the nearest integers and the opposed corners. Lifting the common score back to the original parity grid restores the factor two.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch38-cooperative-fill-five-row-sharp-example lean="D5/S3/Combinatorics/Polycubes/FiveRowSharpness.rectangle_loss_attained" title="A rectangle attaining the five-row bound"}
+Take left margins all one, right margins $(2,2,2,3,4)$, distance ten and radius five. The original-grid optimum is $P(5)=1$ and the optimum at a real vertex is $U(5)=10/3$.
+:::
+
+::: {.proof}
+The three light axes have unit weight. The heavy axes have weights two and three. At demand five the minimal positive sets are the set of all three light axes together with the weight-two axis, each light pair with the weight-three axis, and the two heavy axes. Write $s$ for the light-coordinate sum and $d,e$ for the two heavy coordinates in that order. The first and last row scores sum to $2d$. The three pair scores plus the last score sum to $4e-2d$. Thus six copies of any common score are bounded by $4e\le20$. The light coordinates $5/3$ and heavy coordinates $10/3,5$ attain $10/3$.
+
+By exact membership compression it suffices to use the nonnegative grouped grid, whose coordinates here are odd. A score of at least three implies $2d\ge6$ and $4e-2d\ge12$. Since $e\le5$, oddness forces $d=3$. The first and last rows then give $s=e$. Each light coordinate must then be at most $e-3$. If $e\le3$, there is no positive odd light coordinate that satisfies this. If $e=5$, every light coordinate must be one and their sum cannot be five. Taking the light coordinates all three and the heavy coordinates both five attains score one.
+
+The full proof is checked by the Lean kernel.
+:::
+
 For a fixed rectangle, the same full-grid score also controls the width correction to the fill time.
 
 For any fixed wall-free coarse rectangle and target block with reachable nearest distance $D\ge k$, the bounded width correction in the whole-block source model eventually becomes periodic. Keep the convex rate $\rho=D-k/2+\delta/2$ and the least attainable full tick $F_b$.
