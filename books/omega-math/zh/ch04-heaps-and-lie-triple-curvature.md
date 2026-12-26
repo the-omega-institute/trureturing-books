@@ -6,7 +6,7 @@
 
 在第一卷（[第一章](ch01-axiom-omega-and-cic.md)至[第三章](ch03-canonical-ternion-manifold.md)）中，我们已经从纯归纳构造演算出发，用齐次射影对与规范整四元组搭起了零公理、无无穷、无超越数的数系与三维本原载体。然而，一旦试图在这座弯曲的三维载体上做代数运算，传统线性代数留下的两处旧习惯立刻显得格格不入：其一，向量加法 $\mathbf{a} + \mathbf{b}$ 暗中预设了唯一的特权原点 $\mathbf{0}$ 与平直切空间叠加，对单位球面上的两点相加，除非夹角恰为 $120^\circ$，一步就会刺破球壳；其二，整四元数的射影读数把 $p$ 与 $-p$ 认成同一条射线，因而读不出有号旋量的 $720^\circ$ 周期。
 
-本章正是在这两道分水岭上展开第二卷的非线性有理代数地基。我们将首先废除依赖原点的平直加法，建立无原点三元流群与定基群分解，并给出两个基点之间换读数的唯一位移公式，其中的乘法次序不能调换；接着从一阶换位子跨入二阶“关系之关系”——利雅三元系（亦称李三元系）括号，以仅依赖 `OmegaInit` 与 `OmegaMath` 的零公理内核定理锁死其反对称、雅可比—比安基、三元导子三条代数公理与恒常单位截面曲率 $K \equiv +1$，不经克里斯托费尔符号与局部坐标卡直接读出球面黎曼曲率；随后精确解剖射影射线特征秩 $10$ 与本原毕达哥拉斯旋量 `PythSpinor` 特征秩 $5$ 的代数分野，并用零公理内核定理锁死球极凯莱提升的毕达哥拉斯闭合、通用二次核桥与体对角旋子 `g120_spin` 的六拍 $720^\circ$ 双覆叠轨道见证，将双覆叠几何算到最后一颗整数；最后在霍普夫投影与双侧两点齐性的经典阴影内核定理上收束全章，并写出把一个非零整系数四元数转到等长且非对径的另一个的整系数双侧旋子。
+本章正是在这两道分水岭上展开第二卷的非线性有理代数地基。我们将首先废除依赖原点的平直加法，建立无原点三元流群与定基群分解，并给出两个基点之间换读数的唯一位移公式，其中的乘法次序不能调换；接着从一阶换位子跨入二阶“关系之关系”——利雅三元系（亦称李三元系）括号，以仅依赖 `OmegaInit` 与 `OmegaMath` 的零公理内核定理锁死其反对称、雅可比—比安基、三元导子三条代数公理与恒常单位截面曲率 $K \equiv +1$，不经克里斯托费尔符号与局部坐标卡直接读出球面黎曼曲率；随后精确解剖射影射线特征秩 $10$ 与本原毕达哥拉斯旋量 `PythSpinor` 特征秩 $5$ 的代数分野，并用零公理内核定理锁死有号旋量核的五平方和、球极凯莱提升的毕达哥拉斯闭合、通用二次核桥与体对角旋子 `g120_spin` 的六拍 $720^\circ$ 双覆叠轨道见证，将双覆叠几何算到最后一颗整数；最后在霍普夫投影与双侧两点齐性的经典阴影内核定理上收束全章，并写出把一个非零整系数四元数转到等长且非对径的另一个的整系数双侧旋子。
 
 ## 4.1 废除平直加法：无原点流群与定基群分解
 
@@ -595,7 +595,47 @@ $$
 \kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5}.
 $$
 
-这一线性嵌入将一切有限 `PythSpinor` 格拉姆矩阵的秩普遍封顶于 **$5$**（手工推导；同一读数在全体实单位四元数上的五维特征表示见 [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)）。更妙的是，因为 $p_i \cdot p_i = r_i^2$，线性变换 $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ 的平方无需任何开方即精确连结射影层与旋量层，形成**通用二次核桥**：
+把 $(1, v_i)$ 排成矩阵 $V$ 的第 $i$ 行，任何有限个旋量的格拉姆矩阵就写成 $\frac{1}{2}VV^{\top}$。$V$ 只有五列，所以这些格拉姆矩阵的秩普遍封顶于 **$5$**（由五维公式再走一步的手工推导；同一读数在全体实单位四元数上的五维特征表示见 [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)）。
+
+同一个分解还把每个加权能量变成平方和。取 $\mathbf 1, -\mathbf 1, \mathbf i$ 三枚旋量，权重依次为 $1, 1, -2$。逐对相加，对角项给出 $1 + 1 + 4 = 6$，$\pm\mathbf 1$ 之间读数为 $0$，它们与 $\mathbf i$ 的读数都是 $\frac{1}{2}$，两对合计 $-4$，能量为 $2$。改用平方和只需看五个总和：权重和、标量部、$\mathbf j$ 部与 $\mathbf k$ 部都是 $0$，$\mathbf i$ 部是 $-2$，于是 $\frac{1}{2}(-2)^2 = 2$。再把 $\mathbf i$ 的权重拆成 $\pm\mathbf i$ 各 $-1$，五个总和全部归零，能量也归零。非零权重能给出零能量，却给不出负能量。
+
+::: {.theorem #thm-ch04-spinor-five-squares title="有号旋量核的五平方和、格拉姆能量非负与六个有理坐标" lean="D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin"}
+这里的 `PythSpinor` 由整四元数分子 $\mathbf{p}$ 与正整数半径 $r$ 构成，满足 $\lVert\mathbf{p}\rVert^2 = r^2$，不要求既约。对 $u = (\mathbf{p};\, r)$，记 $(w_u, x_u, y_u, z_u) := \mathbf{p}/r$。
+
+1. **五平方和**（[`kappa_spin_five_squares`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares)）：对一切 $u, t : \mathrm{PythSpinor}$，
+
+   $$
+   \kappa_{\mathrm{spin}}(u, t) = K(u, t) := \frac{1}{2}\bigl(1 + w_u w_t + x_u x_t + y_u y_t + z_u z_t\bigr);
+   $$
+
+   并且对任意旋量序列 $u_0, u_1, \dots$、任意有理权重 $c_0, c_1, \dots$ 与任意 $n \in \mathbb{N}$，下列各和都取遍 $0 \le i, j < n$：
+
+   $$
+   \sum_{i, j} c_i c_j K(u_i, u_j) = \frac{1}{2}\left[\Bigl(\sum_i c_i\Bigr)^2 + \Bigl(\sum_i c_i w_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i x_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i y_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i z_{u_i}\Bigr)^2\right].
+   $$
+
+2. **能量非负**（[`kappa_spin_gram_nonnegative`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative)）：对同样任意的 $u_i$、$c_i$ 与 $n$，
+
+   $$
+   \sum_{i, j} c_i c_j\, \kappa_{\mathrm{spin}}(u_i, u_j) \ge 0.
+   $$
+
+3. **六个有理坐标**（[`feature_dot_eq_kappa_spin`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin)）：令
+
+   $$
+   F(u) := \Bigl(\tfrac{1}{2},\, \tfrac{1}{2},\, \tfrac{w_u + x_u}{2},\, \tfrac{w_u - x_u}{2},\, \tfrac{y_u + z_u}{2},\, \tfrac{y_u - z_u}{2}\Bigr) \in \mathbb{Q}^6,
+   $$
+
+   则对一切 $u, t : \mathrm{PythSpinor}$，普通点积 $F(u) \cdot F(t) = \kappa_{\mathrm{spin}}(u, t)$。
+:::
+
+::: {.proof}
+代入 $\mathbf{p}/r$ 即得第 1 款的第一式；$K$ 是五个乘积之和的一半，每个乘积的加权双重和都是一个总和的平方，便得第二式，能量随之非负。第 3 款用 $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$ 与 $\frac{a + b}{2}\cdot\frac{c + d}{2} + \frac{a - b}{2}\cdot\frac{c - d}{2} = \frac{1}{2}(ac + bd)$。完整证明由 Lean 内核检查。
+:::
+
+第 3 款去掉了五维公式前面的系数 $\frac{1}{2}$，代价是多用一个坐标，而且这个代价省不掉（手工推导）。若有映射 $f:\mathrm{PythSpinor}\to\mathbb{Q}^5$ 对一切 $u, t$ 都给出 $\kappa_{\mathrm{spin}}(u, t) = f(u)\cdot f(t)$，任意五枚旋量的格拉姆行列式便是一个有理数的平方；[@ex-ch04-rank10-rank5-and-720-orbit] 中五枚旋量的行列式却是 $\frac{1}{32}$，不是有理平方数。坐标更少时补零即归入五维。所以，两枚旋量用同一个有理坐标映射、对一切 $u, t$ 都以普通点积给出读数时，六是最少的坐标数。以下三种放宽中，五个坐标都够：两边可用不同的映射时，取 $\frac{1}{2}(1, v)$ 与 $(1, v)$；允许实坐标时，两边都取 $\frac{1}{\sqrt2}(1, v)$；允许带权点积时，五维公式本身就是。特征秩仍是 $5$。以上三条声明的严格端只用 `OmegaInit` 与 `OmegaMath`，公理为 `[]`；官方端记有 `propext`，定理框的徽章显示的是官方端。
+
+再看射影层。因为 $p_i \cdot p_i = r_i^2$，线性变换 $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ 的平方无需任何开方即精确连结射影层与旋量层，形成**通用二次核桥**：
 
 $$
 \kappa_{\mathrm{proj}}(p_1, p_2) = \frac{\langle p_1, p_2\rangle^2}{r_1^2 r_2^2} = \bigl(2\kappa_{\mathrm{spin}}(u_1, u_2) - 1\bigr)^2.
@@ -728,6 +768,14 @@ $$
 :::
 
 第 3 款的反向同样成立：双侧平移 $z \mapsto pzq$ 总保持 $\kappa$（[`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)，同样建立在 Mathlib 上，冻结行没有公理测量，以三条标准公理为许可上界）。因此 $\kappa(x, y) = \kappa(x', y')$ 当且仅当某个双侧平移同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$，$\kappa$ 的值完全分类了点对在双侧平移下的轨道。
+
+在有理单位旋量上，双侧作用可以直接在 [@thm-ch04-spinor-five-squares] 的六个坐标上执行。对任意 $h \in \mathbb{Q}^6$，前两个坐标不动；后四个坐标两两取和、差，还原成有理四元数 $q$，换成 $a q \bar b$，再两两取和、差的一半写回。记这个操作为 $A_{a, b}$，则对一切 $a, b, u : \mathrm{PythSpinor}$ 与一切 $h, h' \in \mathbb{Q}^6$ 有（[`bilateral_action_preserves_dot`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.bilateral_action_preserves_dot)）
+
+$$
+A_{a, b}F(u) = F(a u \bar b), \qquad A_{a, b}h \cdot A_{a, b}h' = h \cdot h' .
+$$
+
+例如 $a = \mathbf i$、$b = \mathbf j$ 把 $u = \mathbf 1$ 送到 $-\mathbf k$，坐标从 $\bigl(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, 0, 0\bigr)$ 变为 $\bigl(\frac{1}{2}, \frac{1}{2}, 0, 0, -\frac{1}{2}, \frac{1}{2}\bigr)$，两者的自点积都是 $1$。第二式对全部六维有理向量成立，不限于旋量的坐标。两式与 [@thm-ch04-spinor-five-squares] 第 3 款合用，便得 $\kappa_{\mathrm{spin}}(a u \bar b, a t \bar b) = \kappa_{\mathrm{spin}}(u, t)$（手工推导）。这条声明的严格端公理为 `[]`，官方端记有 `propext`；它只谈有理旋量，与上面实载体上的 `kappa_mul_mul` 并列。
 
 读者可以在下方交互实验卡中亲手拨动球极—凯莱提升 $\Phi(a, b, c, d)$ 的整数输入并逐拍推进 `g120_spin = (1, 1, 1, 1; 2)` 的六拍 $720^\circ$ 双覆叠轨道（[@thm-ch04-g120-spin-six-beat-orbit]）：实时核验每枚提升旋量均严丝合缝地满足毕达哥拉斯模方方程 $w^2 + x^2 + y^2 + z^2 = r^2$，并在第 $3$ 拍（空间旋转满 $360^\circ$）直观看到有号旋量核跌至 $\kappa_{\mathrm{spin}} = 0$ 而二次核桥 $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ 已折回 $1$，直至第 $6$ 拍（$720^\circ$）才真正闭环回归 $+1$。
 
