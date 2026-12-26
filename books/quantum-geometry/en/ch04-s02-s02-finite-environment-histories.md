@@ -101,7 +101,7 @@ $$
 
 Substitution gives $\sum_{j=0}^Kq_jf_j=\sum_\ell\alpha_\ell q(\omega_\ell)=0$, without positive weights. If $N\ge K$, the geometric values within the window would give $q(\lambda)=0$. This is impossible: all roots of $q$ lie on the unit circle, whereas $|\lambda|<1$. Thus $N<K\le d^2$, or $N+1\le d^2$. Zero and negative $\lambda$ are included: the zeroth power is always $1$, and at $\lambda=0$ one has $q(0)=(-1)^K\prod_\ell\omega_\ell\ne0$. The endpoints $\lambda=\pm1$ violate strict contraction, so this contradiction does not apply there.
 
-For qubit dephasing take $m=2,a=e_0,b=e_1$: the diagonal pure states stay fixed and the off-diagonal entries acquire the factor $\lambda^n$, exactly as required. Consequently, at $d=2$ one has $N\le3$: no initial environment density can support an exact common prefix through the fourth step. This is a necessary bound for the stated autonomous model; qutrit attainment for four steps is given separately in [@rem-four-step-qutrit]. The bound alone supplies no exact minimum environment dimension for general windows, general attainability, approximate error bound, or physical realization of arbitrary spectral moment data, and it is not a universal physical law. Unperturbed marginal channel identities likewise do not determine the full joint-state histories of a retained environment or a process tensor with intermediate interventions. The formal status of this generic application remains unsettled; verification of its components does not make it a Lean-verified statement.
+For qubit dephasing take $m=2,a=e_0,b=e_1$: the diagonal pure states stay fixed and the off-diagonal entries acquire the factor $\lambda^n$, exactly as required. Consequently, at $d=2$ one has $N\le3$: no initial environment density can support an exact common prefix through the fourth step. This is a necessary bound for the stated autonomous model; qutrit attainment for four steps is given separately in [@rem-four-step-qutrit], and parameters at which the bound is attained in [@rem-general-density-saturated-window]. The bound alone supplies no exact minimum environment dimension for general windows, general attainability, approximate error bound, or physical realization of arbitrary spectral moment data, and it is not a universal physical law. Unperturbed marginal channel identities likewise do not determine the full joint-state histories of a retained environment or a process tensor with intermediate interventions. The formal status of this generic application remains unsettled; verification of its components does not make it a Lean-verified statement.
 :::
 
 Take the qubit model above at $\lambda=0$. Complete dephasing $\mathcal D_0$ keeps the computational-basis diagonal and sets the two off-diagonal entries to zero. The time-$n$ reduced map remains $\Psi_n$ for the same initial density $\sigma$ and the same joint unitary $W$.
@@ -301,9 +301,9 @@ f_5-\lambda^5&=1-\lambda^2>0.
 \end{aligned}
 $$
 
-Thus these matrices fail at the fifth step; they do not exclude another qutrit construction. Exact minimum dimensions for general windows, realization of general compatible trace moments, and the full approximate resource–error tradeoff remain unresolved; the next remark preserves the weighted history interface under small leakage. This construction does not extend to the balanced ten-dimensional source channel. It supplies neither a full retained-environment joint-history identity nor a process-tensor identity with inserted interventions, and it establishes no experimental support or model universality.
+Thus these matrices fail at the fifth step; with another pair of qutrit matrices and another initial state, [@rem-general-density-saturated-window] carries the window through the eighth step for the parameters listed there. For the remaining parameters and dimensions, exact minimum dimensions for general windows, realization of general compatible trace moments, and the full approximate resource–error tradeoff remain unresolved; the next remark preserves the weighted history interface under small leakage. This construction does not extend to the balanced ten-dimensional source channel. It supplies neither a full retained-environment joint-history identity nor a process-tensor identity with inserted interventions, and it establishes no experimental support or model universality.
 
-**What finite unitary dilation still leaves to prove.** Literature result, not formalized in this book. Farenick's [finite-power unitary dilation theorem, Corollary 3.2](https://doi.org/10.1007/s44146-024-00170-6), represents any prescribed finite window of powers of a contraction as compressions of the powers of one unitary on a containing space. If the original space is finite-dimensional, the dilating space can also be chosen finite-dimensional. The theorem permits a choice of dilating space; it does not fix the three-dimensional environment required here or supply one pair of branch unitaries and one positive semidefinite initial state. Finite-power dilatability therefore does not yet answer the fifth-step question. The missing construction must preserve these common-realization constraints, beyond the existence of scalar moments.
+**What finite unitary dilation still leaves to prove.** Literature result, not formalized in this book. Farenick's [finite-power unitary dilation theorem, Corollary 3.2](https://doi.org/10.1007/s44146-024-00170-6), represents any prescribed finite window of powers of a contraction as compressions of the powers of one unitary on a containing space. If the original space is finite-dimensional, the dilating space can also be chosen finite-dimensional. The theorem permits a choice of dilating space; it does not fix the three-dimensional environment required here or supply one pair of branch unitaries and one positive semidefinite initial state. Finite-power dilatability therefore does not by itself answer the fifth-step question. A construction must preserve these common-realization constraints, beyond the existence of scalar moments; [@rem-general-density-saturated-window] builds one directly for the parameters listed there, without the dilation theorem.
 
 :::
 
@@ -687,7 +687,7 @@ $$
 
 The squared Hilbert–Schmidt norm is the sum of the squared moduli of all entries, so $C_{10}=C_{01}=0$. Joint unitarity then makes $C_{00},C_{11}$ unitary, giving a pair $A,B$. Full rank of the maximally mixed state makes the zero-leakage constraint apply to the entire environment space. Thus, if an actual channel with the same three-dimensional maximally mixed environment were to realize, at $0\le n\le8$, the dephasing powers with parameter $r=999/1000$ for all inputs, the counterexample already excludes it on $E_{01}$. An untouched reference cannot restore feasibility.
 
-**Scope.** The argument uses one joint unitary and one initial preparation throughout, with no environment reset, replacement, enlargement, time-dependent control, or intermediate intervention. It does not assume that later system–environment states factorize. For a general initial density $\sigma$, the spectral coefficients are $\operatorname{Tr}(P_i\sigma Q_j)$, where $P_i,Q_j$ are the respective spectral projections of the two unitaries. Those coefficients may be complex and have neither the positive-probability interpretation nor the node capacity used here. This remark therefore does not refute dimension-attainability claims that allow arbitrary initial densities. The inequality is necessary only; sufficiency and optimality have not been proved. It does not classify feasibility for general windows, supply an approximation lower bound, or determine full joint-state histories or laws under intermediate interventions.
+**Scope.** The argument uses one joint unitary and one initial preparation throughout, with no environment reset, replacement, enlargement, time-dependent control, or intermediate intervention. It does not assume that later system–environment states factorize. For a general initial density $\sigma$, the spectral coefficients are $\operatorname{Tr}(P_i\sigma Q_j)$, where $P_i,Q_j$ are the respective spectral projections of the two unitaries. Those coefficients may be complex and have neither the positive-probability interpretation nor the node capacity used here. This remark therefore does not refute dimension-attainability claims that allow arbitrary initial densities; [@rem-general-density-saturated-window] shows that the saturated window of a three-level environment is then attained for the parameters listed there. The inequality is necessary only; sufficiency and optimality have not been proved. It does not classify feasibility for general windows, supply an approximation lower bound, or determine full joint-state histories or laws under intermediate interventions.
 
 Orthogonal polynomials on the unit circle provide a neighboring classical framework: see Barry Simon, [arXiv:math/0405111](https://arxiv.org/abs/math/0405111), §1 for the recurrence and §2.1(c) for the Bernstein–Szegő case. Those passages are not cited as a theorem supplying this entire obstruction to the restricted realization. All node, phase, and capacity arguments needed here have been given explicitly. No worldwide novelty or physical universality is claimed. No complete Lean proof of this conclusion is available for citation in the book; this ordinary derivation does not constitute kernel verification.
 
@@ -722,6 +722,105 @@ $$
 Expanding and substituting $u+v=2$ in the term $st(u+v)$ gives $us+vt+st+3-3(s+t)=0$, the other complex equation in [@thm-positive-interior-grid-algebraic-obstruction].
 
 The Lean reference covers the contradiction from the reduced equations. The passage from trace moments of one pair of qutrit unitaries to saturated nodes, the grid, and the reduced equations remains a written derivation. Feasibility for arbitrary initial densities and shorter windows requires separate arguments. [Upstream proof and scope](https://github.com/the-omega-institute/trureturing/pull/31199)
+
+::: {.remark #rem-general-density-saturated-window title="Saturated windows with a general initial density (written derivation and a computer-assisted proof)"}
+
+**Written derivation and a computer-assisted proof, not formalized in this book.** [@rem-maxmixed-saturation-obstruction] and [@thm-positive-interior-grid-algebraic-obstruction] show that a three-level environment prepared in the maximally mixed state cannot reach the eighth step. The obstruction there sits in the weights: for the maximally mixed state the spectral weights are positive probabilities, which pins the nine nodes to a quadrature rule that no grid satisfies. With another initial state the weights may be complex, and the nodes only have to make every row sum and every column sum of the weights real. The argument below first proves that the saturated window is attained in prime dimension for small parameter, and then writes down a realization by two rotations for the three-level environment.
+
+**Notation and conclusions.** Put $f_n=\operatorname{Tr}(A^n\sigma B^{-n})$ with $A,B\in U(d)$, an arbitrary density matrix $\sigma$ and $-1<\lambda<1$; for $\sigma=I_d/d$ this is the trace moment of [@rem-maxmixed-saturation-obstruction]. The window reaches step $N$ when $f_n=\lambda^n$ for $0\le n\le N$.
+
+1. Let $d$ be a prime. There is $\varepsilon>0$ such that for every $|\lambda|<\varepsilon$ there are a positive definite $\sigma$ and $A,B\in U(d)$ whose window reaches step $d^2-1$ (`manual derivation`). The necessary bound $N+1\le d^2$ of [@rem-arbitrary-density-prefix] is attained at these parameters.
+2. Take $d=3$. For every $\lambda$ with $0<|\lambda|\le\frac{99}{100}$ there are real orthogonal matrices $A,B$ and a real symmetric positive definite $\sigma$ whose window reaches the eighth step (a computer-assisted proof: two programs that share no code use interval arithmetic with outward rounding to prove, on the whole parameter range, that the equations listed in the paragraph on item 2 have a solution and that the inequalities listed there hold).
+3. Hence for every $|\lambda|\le\frac{99}{100}$ the minimum environment dimension of the five-step to eight-step windows is exactly $3$, with [@thm-complete-dephasing-prefix] for $\lambda=0$; the fifth step, which the matrices of [@rem-four-step-qutrit] cannot reach, is realized by another pair of qutrit matrices and another initial state. Whether this holds for $\frac{99}{100}<|\lambda|<1$ is undetermined; whether the necessary bound is attained for $d\ge4$, outside item 1 and $\lambda=0$, is undetermined.
+
+**Spectral weights.** Take an eigenbasis of $A$ as the computational basis, $A=\operatorname{diag}(a_j)$, and write $B=V\operatorname{diag}(b_k)V^*$ with $V$ unitary. Expanding the trace,
+
+$$
+\begin{aligned}
+f_n&=\sum_{j,k}M_{jk}\,\omega_{jk}^{\,n},\qquad
+\omega_{jk}=a_j\overline{b_k},\qquad
+M_{jk}=(\sigma V)_{jk}\overline{V_{jk}},\\
+\sum_kM_{jk}&=\sigma_{jj},\qquad
+\sum_jM_{jk}=(V^*\sigma V)_{kk},\qquad
+\sum_{j,k}M_{jk}=1 .
+\end{aligned}
+$$
+
+Suppose the $d^2$ nodes $\omega_{jk}$ are pairwise distinct, and let $L_{jk}$ be the Lagrange basis polynomial of these nodes: degree $d^2-1$, value $1$ at $\omega_{jk}$ and $0$ at every other node. A polynomial of degree at most $d^2-1$ equals its own interpolant, so $\sum_{j,k}L_{jk}(\lambda)\omega_{jk}^{\,n}=\lambda^n$ for $0\le n\le d^2-1$; the Vandermonde matrix is invertible, so the window reaches step $d^2-1$ if and only if $M_{jk}=L_{jk}(\lambda)$. The nodes determine the weights, and the remaining question is which node grids give weights $L_{jk}(\lambda)$ of the form $(\sigma V)_{jk}\overline{V_{jk}}$. A necessary condition is that all row sums and column sums are real.
+
+**Item 1, first step: choosing the nodes.** Put $n_0=d^2$ and $\zeta=e^{2\pi\mathrm i/n_0}$. Take
+
+$$
+a_j=\zeta^{\,j}e^{\mathrm ix_j},\qquad
+b_k=\zeta^{-dk}e^{\mathrm iy_k}\qquad(0\le j,k<d),\qquad x_0=y_0=0,
+$$
+
+so that $\omega_{jk}=\zeta^{\,j+dk}e^{\mathrm i(x_j-y_k)}$; for $x=y=0$ these are exactly the $n_0$-th roots of unity. Write $m_{jk}=L_{jk}(\lambda)$, number the nodes as $\omega_a$, and let $\varphi_a$ be the phase shift, that is, $\varphi_{jk}=x_j-y_k$. At $\lambda=0$ one has $m_a=\prod_{b\ne a}(1-\omega_a/\omega_b)^{-1}$, which at the roots of unity equals $\prod_{l=1}^{n_0-1}(1-\zeta^{\,l})^{-1}=1/n_0$. Differentiating in the phases and using that the real part of $(\zeta^{\,l}-1)^{-1}$ is always $-\frac12$ gives, at $x=y=0$ and $\lambda=0$,
+
+$$
+\begin{aligned}
+\operatorname{Im}\delta m_a&=\frac1{2n_0}\Bigl(\sum_b\varphi_b-n_0\varphi_a\Bigr),\\
+\operatorname{Im}\delta\Bigl(\sum_km_{jk}\Bigr)&=\frac{X-dx_j}{2},\qquad
+\operatorname{Im}\delta\Bigl(\sum_jm_{jk}\Bigr)=\frac{dy_k-Y}{2},
+\end{aligned}
+$$
+
+where $X=\sum_jx_j$ and $Y=\sum_ky_k$. The sum of all weights is identically $1$, so the imaginary parts of the $d$ row sums add up to zero, and likewise for the columns; it suffices to make the $2d-2$ imaginary parts with $j,k\ge1$ vanish, in the unknowns $x_1,\dots,x_{d-1},y_1,\dots,y_{d-1}$. The Jacobian matrix given by the display is block diagonal with blocks $\frac12(J-dI)$ and $\frac12(dI-J)$, where $J$ is the all-ones matrix of order $d-1$; their eigenvalues are $-\frac12,-\frac d2$ and $\frac12,\frac d2$, none of them zero. The implicit function theorem gives smooth $x(\lambda),y(\lambda)$ near $0$ for which all row sums and column sums of $M(\lambda)=(m_{jk})$ are real, and every entry of $M(0)$ equals $1/n_0$.
+
+**Item 1, second step: realizing the weights.** Let $K(\sigma,V)=(\sigma V)\circ\overline V$, with $\circ$ the entrywise product, on Hermitian matrices of trace one and unitary matrices. By the three sums of the previous paragraph it takes values in the real affine space $\mathcal A$ of complex matrices whose row sums and column sums are real and whose entries add up to one. The $2d^2$ real coordinates are subject to $2d-1$ independent conditions on imaginary parts and one condition on the total, so $\dim_{\mathbb R}\mathcal A=2d^2-2d$. With the Fourier matrix $F_{jk}=\xi^{\,jk}/\sqrt d$, $\xi=e^{2\pi\mathrm i/d}$, one has $K(I_d/d,F)=M(0)$. The image of the differential of $K$ at $(I_d/d,F)$ is the sum of two parts.
+
+- Varying $\sigma$: a Hermitian $\delta\sigma$ of trace zero gives $(\delta\sigma F)\circ\overline F$, whose $(j,k)$ entry is $\frac1d\sum_m\delta\sigma_{j,j+m}\xi^{\,mk}$ with indices modulo $d$. This is a discrete Fourier transform row by row; it is injective, and the image has real dimension $d^2-1$.
+- Varying $V$: along $V=Fe^{K_0}$ with $K_0$ anti-Hermitian one obtains $\frac1d\delta|V_{jk}|^2$. For $K_0=\kappa E_{lk}-\overline\kappa E_{kl}$ with $l\ne k$ this equals $\frac2{d^2}u\otimes(e_k-e_l)$, $u_j=\operatorname{Re}(\xi^{\,j(l-k)}\kappa)$. Fix $m=l-k\not\equiv0$: as $\kappa$ runs over the complex numbers, $u$ runs over the real combinations of $\cos(2\pi jm/d)$ and $\sin(2\pi jm/d)$; since $d$ is a prime, the vectors $e_k-e_{k+m}$, with $k$ running over $\mathbb Z_d$, span all vectors whose entries add up to zero. Summing over $m$, the image consists of all real matrices with zero row sums and zero column sums, of dimension $(d-1)^2$.
+
+The two parts meet only in zero. Let $(\delta\sigma F)\circ\overline F$ be a real matrix with zero row sums and zero column sums. For each $j$ the function $k\mapsto\sum_m\delta\sigma_{j,j+m}\xi^{\,mk}$ is real, hence $\delta\sigma_{j,j-m}=\overline{\delta\sigma_{j,j+m}}=\delta\sigma_{j+m,j}$: adding $m$ to both indices does not change $\delta\sigma_{p,p-m}$. Since $d$ is a prime, for each $m\not\equiv0$ this entry does not depend on $p$; zero row sums give $\delta\sigma_{jj}=0$. All rows of the matrix are therefore equal, zero column sums force it to vanish, and injectivity gives $\delta\sigma=0$. Adding dimensions, $d^2-1+(d-1)^2=2d^2-2d=\dim_{\mathbb R}\mathcal A$: the differential is onto, and every matrix in a neighborhood of $M(0)$ in $\mathcal A$ has the form $K(\sigma,V)$ with $(\sigma,V)$ near $(I_d/d,F)$, where $\sigma$ is positive definite.
+
+For $|\lambda|$ small enough the nodes are still pairwise distinct and $M(\lambda)$ lies in this neighborhood. Take such a pair $(\sigma,V)$ and put $A=\operatorname{diag}(a_j)$, $B=V\operatorname{diag}(b_k)V^*$; the paragraph on spectral weights gives $f_n=\lambda^n$ for $0\le n\le d^2-1$. This proves item 1. Primality is used only at the two places of the second step; for composite $d$ the argument does not apply.
+
+**Item 2: the rotation form for three levels.** Take real $\alpha,\beta$ for which $1,e^{\pm\mathrm i\alpha},e^{\pm\mathrm i\beta},e^{\pm\mathrm i(\alpha+\beta)},e^{\pm\mathrm i(\alpha-\beta)}$ are pairwise distinct, put $a=(e^{\mathrm i\alpha},1,e^{-\mathrm i\alpha})$, $\overline b=(e^{\mathrm i\beta},1,e^{-\mathrm i\beta})$ and $M=(L_{jk}(\lambda))$. The node grid is symmetric under conjugation, so $M_{4-j,4-k}=\overline{M_{jk}}$ and $w=M_{22}$ is real. Write $p=M_{11}$, $q=M_{12}$, $r=M_{13}$, $t=M_{21}$ and assume
+
+$$
+\begin{aligned}
+&\operatorname{Im}(p+q+r)=0,\qquad \operatorname{Im}(p+t-r)=0,\\
+&c^2+2c\operatorname{Re}(r-p)-w=0,\qquad 0<|c|<1,\qquad s=\sqrt{1-c^2}.
+\end{aligned}
+$$
+
+The first two equations say that the first row sum and the first column sum are real. Put
+
+$$
+V=\begin{pmatrix}
+(1+c)/2&s/\sqrt2&(1-c)/2\\
+-s/\sqrt2&c&s/\sqrt2\\
+(1-c)/2&-s/\sqrt2&(1+c)/2
+\end{pmatrix},\qquad
+\sigma=\widetilde MV^{\mathsf T},\qquad \widetilde M_{jk}=\frac{M_{jk}}{V_{jk}}.
+$$
+
+$V$ is a real orthogonal matrix, so $\sigma V=\widetilde M$, $K(\sigma,V)=M$ and $\operatorname{Tr}\sigma=\sum_{j,k}M_{jk}=1$. Entry by entry,
+
+$$
+\begin{aligned}
+\sigma&=\begin{pmatrix}\rho&z&y\\ z'&\eta&-\overline{z'}\\ \overline y&-\overline z&\overline\rho\end{pmatrix},\qquad
+\rho=p+q+r,\qquad \eta=w+2\operatorname{Re}t,\\
+y&=p\,\frac{1-c}{1+c}-q+r\,\frac{1+c}{1-c},\qquad
+z=\sqrt2\Bigl(-\frac{ps}{1+c}+\frac{qc}{s}+\frac{rs}{1-c}\Bigr),\\
+z'&=\frac1{\sqrt2}\Bigl(\frac{\overline t(1-c)-t(1+c)}{s}+\frac{ws}{c}\Bigr).
+\end{aligned}
+$$
+
+$\sigma$ is Hermitian if and only if $\rho$ is real and $z'=\overline z$. The imaginary part of $z'=\overline z$ holds automatically under the first two assumptions, by $\frac s{1+c}+\frac cs=\frac1s=\frac s{1-c}-\frac cs$; its real part, multiplied by $\sqrt2\,sc$ and combined with $2\operatorname{Re}(p+q+r)+2\operatorname{Re}t+w=1$, is exactly the quadratic equation for $c$. Under the assumptions above $\sigma$ is therefore Hermitian with trace one; if it is also positive semidefinite, then $A=\operatorname{diag}(e^{\mathrm i\alpha},1,e^{-\mathrm i\alpha})$, $B=V\operatorname{diag}(e^{-\mathrm i\beta},1,e^{\mathrm i\beta})V^{\mathsf T}$ and $\sigma$ give $f_n=\lambda^n$ for $0\le n\le8$. Reading the three coordinates as the spherical basis $-(x+\mathrm iy)/\sqrt2$, $z$, $(x-\mathrm iy)/\sqrt2$ of $\mathbb R^3$, $A$ is the rotation by the angle $-\alpha$ about the $z$ axis, $B$ is the rotation by the angle $\beta$ about an axis at angle $\gamma=\arccos c$ from the $z$ axis, and $\sigma$ is a real symmetric matrix in the basis $x,y,z$. Replacing $A$ by $-A$ turns $f_n$ into $(-1)^nf_n$ and gives the window for the parameter $-\lambda$.
+
+For $-\frac{99}{100}\le\lambda<0$ the programs split the parameter range into small pieces and prove by interval arithmetic, on each piece: for every $\lambda$ in it there is a pair $(\alpha,\beta)$ satisfying the first two equations, the nine nodes are pairwise distinct, the root $c=-\operatorname{Re}(r-p)+\sqrt{\operatorname{Re}(r-p)^2+w}$ lies in $(0,1)$, and the first two leading principal minors of $\sigma$ are positive; on $-\frac{99}{100}\le\lambda\le-\frac1{100}$ they also prove $\det\sigma>0$ directly. As $\lambda\to0$ one has $\det\sigma\to0$, which needs a separate treatment. At $\lambda=0$ all nine weights equal $\frac19$, the angles $\alpha=40^\circ$, $\beta=120^\circ$ satisfy the first two equations, $c=\frac13$ and
+
+$$
+\sigma=\frac16\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix},
+$$
+
+with eigenvalues $0,\frac12,\frac12$ (`manual derivation`). On $-\frac1{100}\le\lambda\le0$ the programs prove that the solution $(\alpha,\beta)$ is unique in the chosen box, that it traces a differentiable curve in $\lambda$ through the point above, and that the derivative of $\det\sigma$ with respect to $\lambda$ along this curve is negative; since $\det\sigma=0$ at $\lambda=0$, the mean value theorem gives $\det\sigma>0$ for $-\frac1{100}\le\lambda<0$. So $\sigma$ is positive definite for every $-\frac{99}{100}\le\lambda<0$; positive $\lambda$ follow from the sign change above. For example, at $\lambda=-\frac12$ one finds $\alpha\approx39.1131^\circ$, $\beta\approx124.9708^\circ$, $c\approx0.4581$ ($\gamma\approx62.7346^\circ$), and the three leading principal minors of $\sigma$ are about $0.3544,\ 0.1022,\ 0.0216$.
+
+**From trace moments to the actual channel, and scope.** Take the joint unitary $\mathcal W=E_{00}\otimes A+E_{11}\otimes B$ and the initial environment state $\sigma$ above. By the same computation as in [@rem-maxmixed-saturation-obstruction], $\Psi_n(E_{00})=E_{00}$, $\Psi_n(E_{11})=E_{11}$, $\Psi_n(E_{01})=f_nE_{01}$ and $\Psi_n(E_{10})=\overline{f_n}E_{10}$; inside the window $f_n=\lambda^n$ is real, so $\Psi_n=\mathcal D_\lambda^n$ holds for every $n$ in the window, every system matrix and every input with an untouched reference. The environment is prepared once and the same joint unitary is used throughout. Item 1 does not give a numerical value of $\varepsilon$. Nothing is claimed beyond the window: the necessary bound requires the trace moment at step $d^2$ to differ from $\lambda^{d^2}$.
+
+:::
 
 ## J.1.1 Which Channel Snapshots Have No Memoryless Past {#sec-appendix-j-memoryless-origin}
 
