@@ -159,9 +159,9 @@ $$
 
 **从完整带读有分隔的终态。** 字母和标签的编号均从零开始，字母数为 $q$，标签数 $h>0$。[字母解码](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.readLetter_length)可从长度 $8i+3$ 的零串或加长的 $8qh+8i+5$ 零串读回字母 $i$。两种零串表示同一个字母。
 
-[终态解码定理](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.decode_terminal)适用以下布局。读头扫到空白。从右带远端向读头扫描，跳过最外侧的空白，先读三个零和一个分隔符。之后的各个字母零串由单个分隔符隔开。两个相邻分隔符右侧的正长度零串标记载荷的起点。对这个布局，解码结果是终止标签 $h-1$ 和按原顺序排列的字母。
+[终态解码定理](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.decode_terminal)适用以下布局。读头扫到空白。从右带远端向读头扫描，跳过最外侧的空白，先读三个零和一个分隔符。接着依次读取零串。沿扫描方向，每个字母零串之后都有一个分隔符。两个相邻分隔符右侧的正长度零串标记载荷的起点。对这个布局，解码结果是终止标签 $h-1$ 和按原顺序排列的字母。
 
-[观察等价](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff)让字带机从参考配置的编码出发。在每个固定燃料预算下，参考机以 `true` 停机并解出指定载荷，当且仅当字带机以 `true` 停机并解出同一载荷。上述布局保证能解码。要证明所有允许输入的源停机都到达该布局，仍需宏步和停机对应。
+[观察等价](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff)让字带机从参考配置的编码出发。在每个固定燃料预算下，参考机以 `true` 停机且其停机带解码为指定载荷，当且仅当字带机以 `true` 停机且其停机带解码为同一载荷。上述布局保证能解码。要证明所有允许输入的源停机都到达该布局，仍需宏步和停机对应。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
