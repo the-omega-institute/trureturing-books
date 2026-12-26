@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f44b2c2497c8a2c89a9abdef7193fbf4269ea7a6",
-  "pinned_at": "2026-12-26T07:42:33Z",
+  "commit": "2a4433a8fec006ae1612b4673e4617125ca21b3c",
+  "pinned_at": "2026-12-26T08:24:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -281,6 +281,68 @@
       "signature": "theorem run_encode (m : Complexity.Machine) (fits : m.states + 1 ≤ 4096) (fuel : Nat) (c : Complexity.Config m) : run (compile m fits) fuel (encodeConfig m fits c) = (Complexity.run m fuel c).map (fun (b, t) => Sum.inr (b, encodeTape t))",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.advances_valid": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.advances_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 253,
+      "signature": "theorem advances_valid {states : Nat} {p : Program states} {n : Nat} {c last : Config} (run : Advances p n c last) (h : c.Valid states) : last.Valid states ∧ last.tape.size ≤ c.tape.size + n + (if c.tape.size = 0 ∧ n ≠ 0 then 1 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.initial_valid": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.initial_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 216,
+      "signature": "theorem initial_valid {states : Nat} (program : Program states) (input : List Bool) : (initial program input).Valid states ∧ (initial program input).tape.size = input.length",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.ofWords_toWords": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.Instruction.ofWords_toWords",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 132,
+      "signature": "theorem ofWords_toWords {states : Nat} (fits : states ≤ 4096) (i : Instruction states) : ofWords (toWords fits i) = some i",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.tick_valid": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.tick_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 228,
+      "signature": "theorem tick_valid {states : Nat} (p : Program states) (c : Config) (h : c.Valid states) : match tick p c with | .next next => next.Valid states ∧ c.tape.size ≤ next.tape.size ∧ next.tape.size ≤ c.tape.size + (if c.tape.size = 0 then 2 else 1) | .halt _ tape => tape = c.tape | .invalid _ => False",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.wordTable_read": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.Program.wordTable_read",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 183,
+      "signature": "theorem Program.wordTable_read {states : Nat} (p : Program states) (q : Fin states) (s : Fin 4) : Instruction.ofWords (p.wordTable.get q |>.get s) = some (p.rom.get q |>.get s)",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
@@ -13170,6 +13232,19 @@
       "statement_id": "sha256:6299886029db3595ce8df8480802cffff1f972390c736da20034907ad719712f",
       "line": 354,
       "signature": "theorem grouped_root_height_attained (rows : Fin (m + 1) → ↥cover) (r : ℕ) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (b : Fin m → ℤ) (nonempty : (boxFiber (groupEdges rows r) b (groupCapacity r)).Nonempty) : ∃ z : ↥(groups cover) → ℤ, groupEdges rows r *ᵥ z = b ∧ (∀ g, 0 ≤ z g ∧ z g ≤ groupCapacity r g) ∧ ∀ y ∈ boxFiber (groupEdges rows r) b (groupCapacity r), (∑ g, y g) ≤ ∑ g, (z g : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/IntervalThresholdObstruction.threshold_three_extensions_obstruct_two_changes": {
+      "module": "D5/S3/Combinatorics/Polycubes/IntervalThresholdObstruction",
+      "name": "D5.S3.Combinatorics.Polycubes.IntervalThresholdObstruction.threshold_three_extensions_obstruct_two_changes",
+      "kind": "theorem",
+      "statement_id": "sha256:d45e2a2604f6fc2e6d0067d5b43d14c16a537973a92252e7a50e8a7712367d2c",
+      "line": 127,
+      "signature": "theorem threshold_three_extensions_obstruct_two_changes (weights : Fin k → ℕ) (quota : ℕ) (rows : Fin (n + 1) → Finset (Fin k)) (complete : ∀ S, minimalWinner weights quota S ↔ ∃ i, rows i = S) (X M : Finset (Fin k)) (x : Fin 3 ↪ Fin k) (not_in : ∀ i, x i ∉ X) (in_M : ∀ i, x i ∈ M) (lose : ¬ winning weights quota X) (win : ∀ i, winning weights quota (insert (x i) X)) (hM : minimalWinner weights quota M) : ∃ j : Fin 3, 2 < (changes (fun i c => decide (c ∈ rows i)) (x j)).card",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
