@@ -797,6 +797,20 @@ If $I$ is the preceding table of reachability indicators, the group update count
 
 Each group's sliding-window scan visits $(2Q+1)^m$ cells, where $Q=k\lfloor r/2\rfloor$. This count covers the window update. Table initialization, conversion of counts to indicators, and the final maximum over cells are separate passes. The count leaves arithmetic bit costs and elapsed time unspecified. The evaluator works for any nonempty inclusion cover under the stated assumptions. The four-width bisection still uses the four-row bound on the cover.
 
+To evaluate an exact fill tick, group score vectors that differ by a common translation. Orient every signed column so that its first entry is positive. If a column $v$ originally has a negative first entry and capacity $c$, write $tv=cv+(c-t)(-v)$ and add $2cv$ to the fixed row-score offset $u'$.
+
+::: {.theorem #thm-ch38-compact-fill-ticks lean="D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick.compact_rectangle_tick_spec" title="Row differences preserve exact fill ticks"}
+Given a nonempty enumeration that covers every member of the cover family, the row-difference table returns the same tick as the original score table. Under the rectangle and cover hypotheses of [@thm-ch38-grouped-exact-fill-tick], this is the earliest attainable full tick. For $m$ enumerated rows, $g$ membership groups and $Q=k\lfloor r/2\rfloor$, each table has $(Q+1)^{m-1}$ entries. Initialization, the group directories and outputs, the window passes along the lines, and the final read of each entry together visit at most $(6g+2)(Q+1)^{m-1}$ positions.
+:::
+
+::: {.proof}
+Let $x$ be the sum of the oriented column multiples. The original row scores are $u'+2x$, where $u'$ combines the parity offset and the fixed contributions from reversed columns. Put $h=x_0$ and $d_j=(x_0-x_j)/2$. Each step increases $h$ by one and each $d_j$ by zero or one. At a fixed difference vector, retaining the largest reachable $h$ suffices. Since $x_j=h-2d_j$, raising $h$ raises every coordinate by the same amount. For a nonzero step, partition the table into disjoint lines parallel to that direction. At position $p$, the legal predecessor positions $i$ lie in $[\max(0,p-c),p]$. If $h(i)$ is the previous first coordinate, the new value is $p+\max_i(h(i)-i)$ over reachable predecessors. If the step leaves every row difference unchanged, add the capacity to the first coordinate at each reachable entry.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The visit bound counts the table operations listed above. Group construction, index generation, candidate collection and reduction, coordinate computations, and arithmetic bit costs are separate.
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}
