@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dcd97c1957e25f86154b02ad1026024c00df6253",
-  "pinned_at": "2026-12-25T19:16:29Z",
+  "commit": "99de084dd47b1e3edae9381f9169f385e9a7cdfe",
+  "pinned_at": "2026-12-26T01:30:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -544,6 +544,62 @@
       "statement_id": "sha256:2b5444983a4e59a4afce1dee4c5d93a92168610159dde3f97dff398a4ed5a8a1",
       "line": 35,
       "signature": "theorem power_sums_determine_split_characteristic_polynomial {K : Type*} [Field K] [CharZero K] {n : ℕ} (x y : Fin n → K) (hPower : ∀ k < n, ∑ i, x i ^ (k + 1) = ∑ i, y i ^ (k + 1)) : (∏ i, (X - C (x i))) = ∏ i, (X - C (y i))"
+    },
+    "D5/S0/Rewriting/TypedSK.derives_iff": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.derives_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 114,
+      "signature": "theorem derives_iff (Γ : List Ty) (a : Ty) : Derives Γ a ↔ ∃ t, infer Γ t = some a",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.erasure_boundary": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.erasure_boundary",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 188,
+      "signature": "theorem erasure_boundary.{w} (Γ : List Ty) (a : Ty) : infer Γ (identity a) = some (arr a a) ∧ ∃ u v, (∀ (O : Sort w) (observe : Raw → O), observe (erase u) = observe (erase (identity a)) ∧ observe (erase v) = observe (erase (identity a))) ∧ infer Γ u = some (arr (arr a a) (arr a a)) ∧ arr a a ≠ arr (arr a a) (arr a a) ∧ infer Γ v = none",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.infer_iff": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.infer_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 84,
+      "signature": "theorem infer_iff (Γ : List Ty) (t : Term) (a : Ty) : infer Γ t = some a ↔ HasType Γ t a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.preservation": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.preservation",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 165,
+      "signature": "theorem preservation (Γ : List Ty) (t u : Term) (a : Ty) : Step t u → infer Γ t = some a → infer Γ u = some a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.same_type_application": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.same_type_application",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 176,
+      "signature": "theorem same_type_application (Γ : List Ty) (f x : Term) : infer Γ f = infer Γ x → infer Γ (app f x) = none",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S0/Tower/Champions/GoldenPermanentSurvivors.golden_known_closed_preperiodic_carrier_subset": {
       "module": "D5/S0/Tower/Champions/GoldenPermanentSurvivors",
@@ -12567,6 +12623,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick.compact_rectangle_tick_spec": {
+      "module": "D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.CompactGroupedFillTick.compact_rectangle_tick_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:c035002dd8ec77746164508f5a6b93cfb6ebe7b5ce444d313d8eda1558114e77",
+      "line": 888,
+      "signature": "theorem compact_rectangle_tick_spec {k m : Nat} (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : compactRectangleTick D r M rows = rectangleTick D r M rows ∧ compactVisitBudget r M rows ≤ (6 * (groupList M).length + 2) * (k * (r / 2) + 1) ^ m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier": {
       "module": "D5/S3/Combinatorics/Polycubes/ComplementaryFillShift",
       "name": "D5.S3.Combinatorics.Polycubes.ComplementaryFillShift.complementary_fill_shift_classifier",
@@ -13009,6 +13078,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedFillTick.rectangle_tick_eq": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedFillTick.rectangle_tick_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:2795ffaf736504ca42e12c8dd57a3ad035feb91ef49770fe1171af554063d2e1",
+      "line": 704,
+      "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores": {
       "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.compressed_rectangle_scores",
@@ -13182,7 +13264,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/RemainderFillCost",
       "name": "D5.S3.Combinatorics.Polycubes.RemainderFillCost.fastCosts_spec",
       "kind": "theorem",
-      "statement_id": "sha256:deb044a68755aebf7b7d699352575023c2b31903c0ebeb2808facef2e492b1de",
+      "statement_id": "sha256:3272794ae9542652410b934d28c8ff3b01f9a90710ed6f8e3cefe3d76570c307",
       "line": 792,
       "signature": "theorem fastCosts_spec {n : ℕ} (cs : Fin n → GapClass) (hc : ∀ j, (cs j).lowCount ≤ (cs j).size ∧ 0 ≤ (cs j).lower) (T : ℕ) : (∀ t ≤ T, (fastCosts cs T)[t]? = some (minCost cs t)) ∧ costVisits cs T ≤ (9*n+1)*(T+1)",
       "axioms": [
@@ -13211,6 +13293,45 @@
       "statement_id": "sha256:e678da09b3e528a01eabd98c47210f1290d054b5e0d03e14ee27b32d948586be",
       "line": 214,
       "signature": "theorem common_width_shift_iff (q : ℕ) : IsThreeRowCommonWidthShift q ↔ ∃ n : ℕ, q = 2 * n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch.rectangle_cover_search": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdCoverSearch.rectangle_cover_search",
+      "kind": "theorem",
+      "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
+      "line": 590,
+      "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.path_rectangle": {
+      "module": "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.TreeGroupedFillTick.path_rectangle",
+      "kind": "theorem",
+      "statement_id": "sha256:0c1526e40b2916c6e7cd56f340a026c36ae60783c2184e556150ae0e880ceac9",
+      "line": 505,
+      "signature": "theorem path_rectangle : pathCoverFeasible ∧ pathCellCount = 48 ∧ (∀ root, 60 ≤ pathStarCellCount root) ∧ pathTick = some 22",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.tree_rectangle_tick_spec": {
+      "module": "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.TreeGroupedFillTick.tree_rectangle_tick_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:0c1526e40b2916c6e7cd56f340a026c36ae60783c2184e556150ae0e880ceac9",
+      "line": 483,
+      "signature": "theorem tree_rectangle_tick_spec {k m : Nat} (tree : TreeCoordinates.Tree m) (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : treeTick tree D r M rows = rectangleTick D r M rows ∧ visits tree (groupedColumns M r rows) ≤ (6 * (groupList M).length + 2) * ∏ j : Fin m, ((r / 2) * ((((rows (tree.parent j)).val \\ (rows j.succ).val).card) + (((rows j.succ).val \\ (rows (tree.parent j)).val).card)) + 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14778,6 +14899,45 @@
       "statement_id": "sha256:c7e3739799bafffdc381a8997da3544ba879feb782cfcc128dc0606a6b8cf2b3",
       "line": 67,
       "signature": "theorem cauchy_schwarz_of_lagrange_gram {ι : Type*} (s : Finset ι) (u v : ι → ℝ) : (∑ i ∈ s, u i * v i) ^ 2 ≤ (∑ i ∈ s, u i ^ 2) * (∑ i ∈ s, v i ^ 2)"
+    },
+    "D5/S3/Entropy/Forgetting/LowBitResetEntropy.reset_carrier_and_fibers": {
+      "module": "D5/S3/Entropy/Forgetting/LowBitResetEntropy",
+      "name": "D5.S3.Entropy.Forgetting.LowBitResetEntropy.reset_carrier_and_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:d5bf08f8d621b613a9323a9591c203aace3b94e8fdd6cf95c5a3e1ef1381a14f",
+      "line": 54,
+      "signature": "theorem reset_carrier_and_fibers (n : ℕ) : let erase",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Entropy/Forgetting/LowBitResetEntropy.reset_preserves_entropy_iff": {
+      "module": "D5/S3/Entropy/Forgetting/LowBitResetEntropy",
+      "name": "D5.S3.Entropy.Forgetting.LowBitResetEntropy.reset_preserves_entropy_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d5bf08f8d621b613a9323a9591c203aace3b94e8fdd6cf95c5a3e1ef1381a14f",
+      "line": 109,
+      "signature": "theorem reset_preserves_entropy_iff {n : ℕ} (p : Fin (n * 2) → ℝ) (hp : (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1) : let erase",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Entropy/Forgetting/LowBitResetEntropy.uniform_reset_shannon_bit": {
+      "module": "D5/S3/Entropy/Forgetting/LowBitResetEntropy",
+      "name": "D5.S3.Entropy.Forgetting.LowBitResetEntropy.uniform_reset_shannon_bit",
+      "kind": "theorem",
+      "statement_id": "sha256:d5bf08f8d621b613a9323a9591c203aace3b94e8fdd6cf95c5a3e1ef1381a14f",
+      "line": 87,
+      "signature": "theorem uniform_reset_shannon_bit (n : ℕ) (hn : 0 < n) : let erase",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork.three_bin_bound": {
       "module": "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork",
@@ -36103,8 +36263,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.binaryAffineOrder",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 514,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 515,
       "signature": "theorem binaryAffineOrder (n : ℕ) : Nat.card (Coord n ≃ᵃ[ZMod 2] Coord n) = Nat.card (Matrix.GeneralLinearGroup (Fin n) (ZMod 2)) * 2^n",
       "axioms": [
         "Classical.choice",
@@ -36116,8 +36276,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffineUnitAlternating",
       "kind": "def",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 612,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 613,
       "signature": "noncomputable def chapterAffineUnitAlternating : FiniteAffine.Affineˣ ≃* (Fin 3 → alternatingGroup (Fin 4))",
       "axioms": [
         "Classical.choice",
@@ -36129,8 +36289,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffine_divides_regularResetWreath",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 225,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 226,
       "signature": "theorem chapterAffine_divides_regularResetWreath : ∃ (S : ResetWreathSubmonoid), (∃ j : ResetWreathInclusion S, Function.Injective j) ∧ (∃ q : ResetWreathQuotient S, Function.Surjective q)",
       "axioms": [
         "Classical.choice",
@@ -36142,8 +36302,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.chapterAffine_not_aperiodic_divisor",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 245,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 246,
       "signature": "theorem chapterAffine_not_aperiodic_divisor {M : Type*} [Monoid M] (hM : ∀ x : M, ∃ k : ℕ, x^k = x^(k+1)) (S : Submonoid M) (q : S →* FiniteAffine.Affine) : ¬ Function.Surjective q",
       "axioms": [
         "Classical.choice",
@@ -36155,8 +36315,8 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.scalarAffineOrder",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 307,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 308,
       "signature": "theorem scalarAffineOrder (K : Type*) [Field K] [Finite K] : Nat.card (K ≃ᵃ[K] K) = (Nat.card K - 1) * Nat.card K",
       "axioms": [
         "Classical.choice",
@@ -36168,9 +36328,22 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.strict_affine_unit_hierarchy",
       "kind": "theorem",
-      "statement_id": "sha256:d610b84d7c142a7bb2d70a0d3dba1bafc2804f97a718b8c19b48d7c9cf4b2511",
-      "line": 524,
+      "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
+      "line": 525,
       "signature": "theorem strict_affine_unit_hierarchy : (Function.Injective pureUnitsIntoScalars ∧ ¬ Function.Surjective pureUnitsIntoScalars) ∧ (Function.Injective scalarsIntoBinaryAxes ∧ ¬ Function.Surjective scalarsIntoBinaryAxes) ∧ (Function.Injective axisUnitsIntoSix ∧ ¬ Function.Surjective axisUnitsIntoSix)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisWalshAlgebra.axisForwardWalshImage_iff_lowerBlock": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisWalshAlgebra",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.axisForwardWalshImage_iff_lowerBlock",
+      "kind": "theorem",
+      "statement_id": "sha256:bd0fe0c4c1d48570a7281932c18c320281947b8eaee72be86d368e3a431ce607",
+      "line": 79,
+      "signature": "theorem axisForwardWalshImage_iff_lowerBlock (K : Type*) [Field K] [CharZero K] (M : Matrix (Fin 4) (Fin 4) K) : (∃ N ∈ Algebra.adjoin K (Set.range fun ab : Fin 4 × Fin 4 => (Algebra.ofId ℚ K).mapMatrix (affineAxis ab.1 ab.2)), let W",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36181,7 +36354,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shearConjugate",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 387,
       "signature": "theorem card_shearConjugate [Fintype K] [Fintype ι] : Nat.card (shearConjugate (ι",
       "axioms": [
@@ -36194,7 +36367,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shear_closure",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 130,
       "signature": "theorem card_shear_closure [Fintype K] [Fintype ι] [Fintype (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps))] : Fintype.card (Submonoid.closure (insert (shear : Function.End (State ι K)) diagonalMaps)) = Fintype.card K ^ (5 + 2 * Fintype.card ι)",
       "axioms": [
@@ -36207,7 +36380,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.ncard_exchange_closure",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 292,
       "signature": "theorem ncard_exchange_closure [Fintype K] [Fintype ι] : (↑(Submonoid.closure (insert (exchange : Function.End (State ι K)) diagonalMaps)) : Set (Function.End (State ι K))).ncard = (2 * Fintype.card K ^ 2 - 1) * Fintype.card K ^ (2 + 2 * Fintype.card ι)",
       "axioms": [
@@ -36220,7 +36393,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.shearConjugate_has_cross_lane_map",
       "kind": "theorem",
-      "statement_id": "sha256:16f8e40469f790688037e8913c09610d0603ffc44fc980504afa576e58adab49",
+      "statement_id": "sha256:6e565e4eb2fd6cfedf088749d0cbd73bca5f0cbcb1a36ca458adc63d1c00956f",
       "line": 367,
       "signature": "theorem shearConjugate_has_cross_lane_map : ∃ f ∈ shearConjugate (ι",
       "axioms": [
@@ -36481,6 +36654,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.affineMonoidAlgebraHom_dimensions": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineMonoidAlgebraHom_dimensions",
+      "kind": "theorem",
+      "statement_id": "sha256:e407599b592a34a5220943db3864ac75ed82166c91df6775effab6c0e11435a3",
+      "line": 330,
+      "signature": "theorem affineMonoidAlgebraHom_dimensions (K : Type*) [Field K] [CharZero K] : Module.finrank K (LinearMap.range (affineMonoidAlgebraHom K).toLinearMap) = 2197 ∧ Module.finrank K (LinearMap.ker (affineMonoidAlgebraHom K).toLinearMap) = 1899",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.mem_affineCoefficients_iff_walsh_support": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.mem_affineCoefficients_iff_walsh_support",
+      "kind": "theorem",
+      "statement_id": "sha256:e407599b592a34a5220943db3864ac75ed82166c91df6775effab6c0e11435a3",
+      "line": 260,
+      "signature": "theorem mem_affineCoefficients_iff_walsh_support (K : Type*) [Field K] [CharZero K] (M : Matrix Cell Cell K) : M ∈ LinearMap.range (affineCoefficients K) ↔ ∀ i j, ¬ SupportIncluded i j → walshCoordinatesOver K M i j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension.rational_quarter_turn_extension": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
@@ -36514,6 +36713,58 @@
       "statement_id": "sha256:78c1ae10c39acf4fa490fc233b2f341edda722c5c5299411011c5955859a33ca",
       "line": 268,
       "signature": "theorem liftMonoid_divides_regularResetWreath : (∃ j : liftMonoid (K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TensorFactors.affineTensorAlgebraEquiv_tmul": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TensorFactors",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineTensorAlgebraEquiv_tmul",
+      "kind": "theorem",
+      "statement_id": "sha256:9757e40243e6dfa6382d9bf23f007ee736724c668fed126b91bb3dfcf4dbea24",
+      "line": 157,
+      "signature": "theorem affineTensorAlgebraEquiv_tmul (K : Type*) [Field K] [CharZero K] (x y z : axisAffineAlgebra K) : (affineTensorAlgebraEquiv K (x ⊗ₜ[K] (y ⊗ₜ[K] z)) : Matrix Cell Cell K) = (x : AxisMatrix K) ⊗ₖ ((y : AxisMatrix K) ⊗ₖ (z : AxisMatrix K))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.affineUnitarySectorMulEquiv": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineUnitarySectorMulEquiv",
+      "kind": "def",
+      "statement_id": "sha256:2cd5743d27e6839864af63d539d731436c0c29240e6512e851e163e633d06a69",
+      "line": 263,
+      "signature": "noncomputable def affineUnitarySectorMulEquiv : (∀ s : Sector, Matrix.unitaryGroup (SectorBasis s) ℂ) ≃* affineUnitarySubgroup",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.affine_unitary_factorization": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affine_unitary_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:2cd5743d27e6839864af63d539d731436c0c29240e6512e851e163e633d06a69",
+      "line": 187,
+      "signature": "theorem affine_unitary_factorization (M : Matrix Cell Cell ℂ) : (M ∈ LinearMap.range (affineCoefficients ℂ) ∧ Mᴴ * M = 1) ↔ ∃! B : ∀ s : Sector, Matrix.unitaryGroup (SectorBasis s) ℂ, blockDiagonal' (fun s => (B s : Matrix (SectorBasis s) (SectorBasis s) ℂ)) = Matrix.reindex walshSectorCoordinates walshSectorCoordinates (walshCoordinatesOver ℂ M)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors.walsh_sector_cardinality": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/WalshUnitarySectors",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.walsh_sector_cardinality",
+      "kind": "theorem",
+      "statement_id": "sha256:2cd5743d27e6839864af63d539d731436c0c29240e6512e851e163e633d06a69",
+      "line": 284,
+      "signature": "theorem walsh_sector_cardinality (s : Sector) : Fintype.card (SectorBasis s) = (if s.1 then 1 else 3) * (if s.2.1 then 1 else 3) * (if s.2.2 then 1 else 3)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -55191,6 +55442,44 @@
         "propext"
       ]
     },
+    "D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation.clamped_equilibrium_iff": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation",
+      "name": "BathRecirculation.clamped_equilibrium_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e36db9058dc6b2ad5b4dfae19ff2db9587273ee64207a868f2fdd05a4cbce170",
+      "line": 103,
+      "signature": "theorem clamped_equilibrium_iff (law g : Gates) (bath : BitVec 3) : (∀ e : BitVec 3, clampGates law g e bath = g) ↔ ∀ (a : Axis) (j : BitVec 2), bitAt (g a) j = bitAt (law a) j ^^^ lane bath a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation.first_wrap_gate_delta": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/BathRecirculation",
+      "name": "BathRecirculation.first_wrap_gate_delta",
+      "kind": "theorem",
+      "statement_id": "sha256:e36db9058dc6b2ad5b4dfae19ff2db9587273ee64207a868f2fdd05a4cbce170",
+      "line": 63,
+      "signature": "theorem first_wrap_gate_delta (law : Gates) (initial : State) : let after",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/BinaryGearFibers.coarse_fiber_card": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/BinaryGearFibers",
+      "name": "D5.S3.StatisticalMechanics.CellularAutomata.BinaryGearFibers.coarse_fiber_card",
+      "kind": "theorem",
+      "statement_id": "sha256:246bce69faefa7e90586266fc6a1b5d102ae8fdcacdcd5311e1684fed1bbb537",
+      "line": 44,
+      "signature": "theorem coarse_fiber_card (target : Word) : Fintype.card {gear : Gear // coarse gear = target} = 512",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice.balanced_bit_flip": {
       "module": "D5/S3/StatisticalMechanics/CellularAutomata/DeepChoice",
       "name": "D5.S3.StatisticalMechanics.CellularAutomata.DeepChoice.balanced_bit_flip",
@@ -55222,6 +55511,118 @@
       "statement_id": "sha256:5deec4d79616c5d02a213da7cc39209f4cdf303ea4e4da3c8ec034ae4b2a2565",
       "line": 52,
       "signature": "theorem unbalanced_independence (shell environment : BitVec 3) (unbalanced : parity shell ≠ parity environment) (xs ys : List (BitVec 9)) : choose shell environment xs = choose shell environment ys",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellCubeFixtures.known_neighbors_causal": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellCubeFixtures",
+      "name": "FixedCellCubeFixtures.known_neighbors_causal",
+      "kind": "theorem",
+      "statement_id": "sha256:8d02ca0082258d8b12ffce13477a9675cb9f0a8da0e5e45ca85ae48601fbdc0f",
+      "line": 125,
+      "signature": "theorem known_neighbors_causal : ∃ decodeField : (Nat → Frame) → Nat → Frame, fieldHistory = decodeField ∘ visibleHistory ∧ ∀ f g t, (∀ s < t, f s = g s) → decodeField f t = decodeField g t",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellCubeFixtures.unknown_neighbor_nonrecovery": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellCubeFixtures",
+      "name": "FixedCellCubeFixtures.unknown_neighbor_nonrecovery",
+      "kind": "theorem",
+      "statement_id": "sha256:8d02ca0082258d8b12ffce13477a9675cb9f0a8da0e5e45ca85ae48601fbdc0f",
+      "line": 196,
+      "signature": "theorem unknown_neighbor_nonrecovery (w : Cube) (archive : Frame) (first second : Site → Control) (changed : archive ≠ past (w 1)) : let w'",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellLightCone.initial_rewrite_light_cone": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellLightCone",
+      "name": "FixedCellLightCone.initial_rewrite_light_cone",
+      "kind": "theorem",
+      "statement_id": "sha256:eb3f569d8d6707c4433fa7b87a835700c34ae1f8dd58771d2652c89089c1d89e",
+      "line": 46,
+      "signature": "theorem initial_rewrite_light_cone {Site : Type} (phase : Control ≃ Control) (mix : (Site → Frame) → Site → Frame) (reads : Site → Site → Prop) (locality : ∀ i (a b : Site → Frame), (∀ j, reads i j → a j = b j) → mix a i = mix b i) (initial : World Site) (δ δ' shared : Site → Control) : let first",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.cell_roundtrip": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction",
+      "name": "FixedCellReconstruction.cell_roundtrip",
+      "kind": "theorem",
+      "statement_id": "sha256:cc8e359bb06dcc70c07e05ff2f8593b195a96b9e27e6510eb940052624bda37a",
+      "line": 68,
+      "signature": "theorem cell_roundtrip (phase : Control ≃ Control) (e : Frame) (δ : Control) (h : Cell) : let forward",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.child_roundtrip": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction",
+      "name": "FixedCellReconstruction.child_roundtrip",
+      "kind": "theorem",
+      "statement_id": "sha256:cc8e359bb06dcc70c07e05ff2f8593b195a96b9e27e6510eb940052624bda37a",
+      "line": 119,
+      "signature": "theorem child_roundtrip (phase : Control ≃ Control) (e : Frame) (s : Cell × Cell) : let forward",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.compileIntent_spec": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction",
+      "name": "FixedCellReconstruction.compileIntent_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:cc8e359bb06dcc70c07e05ff2f8593b195a96b9e27e6510eb940052624bda37a",
+      "line": 332,
+      "signature": "theorem compileIntent_spec (phase : Control ≃ Control) (first second : Frame) (h : Cell) (q : Frame) : ∃ δ : Control, compileIntent phase first second h q = some δ ∧ current (cellStep phase second 0 (cellStep phase first δ h)) = q ∧ ∀ v : Control, current (cellStep phase second 0 (cellStep phase first v h)) = q → δ.cpop.toNat ≤ v.cpop.toNat ∧ (δ.cpop.toNat = v.cpop.toNat → δ.toNat ≤ v.toNat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.nextTarget_fiber_card": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction",
+      "name": "FixedCellReconstruction.nextTarget_fiber_card",
+      "kind": "theorem",
+      "statement_id": "sha256:cc8e359bb06dcc70c07e05ff2f8593b195a96b9e27e6510eb940052624bda37a",
+      "line": 272,
+      "signature": "theorem nextTarget_fiber_card (phase : Control ≃ Control) (first second : Frame) (h : Cell) (q : Frame) : let step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.permission_counts": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction",
+      "name": "FixedCellReconstruction.permission_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:cc8e359bb06dcc70c07e05ff2f8593b195a96b9e27e6510eb940052624bda37a",
+      "line": 178,
+      "signature": "theorem permission_counts (phase : Control ≃ Control) (e : Frame) (h : Cell) : let forward",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction.world_roundtrip": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/FixedCellReconstruction",
+      "name": "FixedCellReconstruction.world_roundtrip",
+      "kind": "theorem",
+      "statement_id": "sha256:cc8e359bb06dcc70c07e05ff2f8593b195a96b9e27e6510eb940052624bda37a",
+      "line": 93,
+      "signature": "theorem world_roundtrip {ι : Type} (phase : Control ≃ Control) (mix : (ι → Frame) → ι → Frame) (δ : ι → Control) (w : World ι) : let forward",
       "axioms": [
         "Quot.sound",
         "propext"
@@ -55294,6 +55695,57 @@
       "statement_id": "sha256:823db17e7024ddc529296b34c0710d141e25dc6aef863af6f1049da3c874e3cc",
       "line": 31,
       "signature": "theorem read_evolve : let read",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.cold_ring_weight_eq_gate_flips": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows",
+      "name": "UniformBathRows.cold_ring_weight_eq_gate_flips",
+      "kind": "theorem",
+      "statement_id": "sha256:b87cdc24016fdb605ef89d39157b2881f71e9af08b135478f8bc582798ef6a00",
+      "line": 370,
+      "signature": "theorem cold_ring_weight_eq_gate_flips (law : Gates) (st : State) (cold : st.ring = 0) (n : Nat) (hn : n ≤ 16) : ringWeight (run law st n).ring = ∑ k ∈ Finset.range n, hammingDist (gateRows (run law st k).g) (gateRows (run law st (k + 1)).g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.reversible_step": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows",
+      "name": "UniformBathRows.reversible_step",
+      "kind": "theorem",
+      "statement_id": "sha256:b87cdc24016fdb605ef89d39157b2881f71e9af08b135478f8bc582798ef6a00",
+      "line": 255,
+      "signature": "theorem reversible_step (law : Gates) (st : State) : let forward",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.uniformBath_row": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows",
+      "name": "UniformBathRows.uniformBath_row",
+      "kind": "theorem",
+      "statement_id": "sha256:b87cdc24016fdb605ef89d39157b2881f71e9af08b135478f8bc582798ef6a00",
+      "line": 260,
+      "signature": "theorem uniformBath_row (law : Gates) (st : State) (bath : BitVec 3) (hBath : ∀ i : Fin 16, chunk st.ring i.val = bath) (n : Nat) (hn : n ≤ 16) (a : Axis) (j : BitVec 2) : bitAt ((run law st n).g a) j = if Visited st.e n a j then bitAt (law a) j ^^^ lane bath a else bitAt (st.g a) j",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows.uniformBath_total_gate_flips": {
+      "module": "D5/S3/StatisticalMechanics/CellularAutomata/UniformBathRows",
+      "name": "UniformBathRows.uniformBath_total_gate_flips",
+      "kind": "theorem",
+      "statement_id": "sha256:b87cdc24016fdb605ef89d39157b2881f71e9af08b135478f8bc582798ef6a00",
+      "line": 300,
+      "signature": "theorem uniformBath_total_gate_flips (law : Gates) (st : State) (bath : BitVec 3) (hBath : ∀ i : Fin 16, chunk st.ring i.val = bath) (n : Nat) (hn : n ≤ 16) : (∑ k ∈ Finset.range n, hammingDist (gateRows (run law st k).g) (gateRows (run law st (k + 1)).g)) = hammingDist (gateRows st.g) (gateRows (run law st n).g)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

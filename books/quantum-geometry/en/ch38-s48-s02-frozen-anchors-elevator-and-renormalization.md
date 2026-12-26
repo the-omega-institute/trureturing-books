@@ -757,7 +757,7 @@ At even radius $2j$, write the grouped real optimum as $jU_2$ and the lattice sc
 A positive width shift $q$ gives an eventual constant gain on every rectangle in this class exactly when $12\mid q$. The gain and cutoff may depend on the rectangle. For the four-row star with left margins all one, right margins $(3,2,2,2)$ and distance seven, the exact ticks along widths $1+4m$ are $7+21m$. For the sharp five-row rectangle, the ticks along widths $1+6m$ are $10+47m$. Comparing each of these formulas with an eventual shift $q$ over a common width interval forces $4\mid q$ and $6\mid q$, respectively. Iteration of the twelve-width recurrence gives every multiple of twelve.
 :::
 
-With fewer covering rows, the least common shift is smaller. Keep the fixed wall-free whole-block rectangle with reachable nearest coarse Manhattan distance $D\ge k$, where $k$ counts the bilateral axes. The cover is nonempty, every row is a feasible positive set, and every feasible positive set contains one of the rows.
+With fewer covering rows, the least common shift is smaller. Keep the fixed wall-free whole-block rectangle with reachable nearest coarse Manhattan distance $D\ge k$, where $k$ counts the bilateral axes. The cover is nonempty, every row is a feasible positive set, and every feasible positive set contains one of the rows. The [cover search](lean:D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch.rectangle_cover_search) uses the gaps as weights and the quota $T$ from [@thm-ch38-cooperative-fill-gap-count]. It orders the gaps from largest to smallest, prunes a prefix when even all remaining gaps cannot meet $T$, and stops a branch at its first qualifying subset. The last selected gap is a smallest one, so removing any selected axis destroys feasibility. At zero quota, the cover contains a single row, the empty set. If the quota exceeds the sum of the gaps, both the feasible family and the returned cover are empty. When fewer than five minimal sets exist, the search returns them all as a cover. Five distinct minimal sets certify that every feasible cover has at least five rows, since each minimal set must itself appear in the cover. With $k$ axes and $r$ returned rows the bound is $1+2kr$ visited search nodes. The count excludes sorting, set decoding, arithmetic bit complexity, and exact tick evaluation.
 
 ::: {.theorem #thm-ch38-cooperative-fill-three-row-common-shift lean="D5/S3/Combinatorics/Polycubes/ThreeRowCommonWidthShift.common_step_two" title="A common two-width shift for three-row covers"}
 With at most three covering rows, $F_{b+2}-F_b$ is the same integer at every positive odd width and every width $b\ge3kM+1$, where $M=\operatorname{lcm}(1,\ldots,(k+1)!)$.
@@ -784,6 +784,54 @@ Keep the hypotheses of [@thm-ch38-cooperative-fill-four-row-common-shift] and pu
 :::
 
 Let $J=\lfloor K/4\rfloor+1$ and write $T_w=F_{w+4J}-Ja$. Every $w+4J$ lies in the certified tail, so $T_{w+4}=T_w+a$. The all-width lower bound $F_{w+4}\ge F_w+a$ gives $F_w\le T_w$. If $F_w=T_w$, then $F_{w+4}$ lies between $F_w+a$ and $T_{w+4}$, which coincide. A match therefore persists along that residue. Conversely, iterating the recurrence from any stable width gives the match after $J$ steps. All gains from width $B$ onward equal $a$ exactly when $F_w=T_w$ at $w=B,B+1,B+2,B+3$. This predicate stays true as $B$ increases and holds at $K$, so bisection finds its first true width. The query bound leaves the cost of obtaining an exact tick separate.
+
+The bisection needs the exact tick at each queried width. Once a feasible cover is available, the membership groups give a finite table for evaluating that tick.
+
+::: {.theorem #thm-ch38-grouped-exact-fill-tick lean="D5/S3/Combinatorics/Polycubes/GroupedFillTick.rectangle_tick_eq" title="Exact fill ticks from a grouped score table"}
+In the same wall-free whole-block model, suppose $D$ is reachable, $D\ge k$, and the $k$ bilateral axes are numbered. Supply a nonempty inclusion cover of the feasible positive sets and enumerate all its members in $m$ rows. Each row must belong to the cover. Repetitions are allowed. At every positive width $b=r+1$, the grouped score table returns the earliest attainable tick $F_b$.
+:::
+
+Group the axes by their membership patterns in the rows. A group of size $a$ has a signed column $v$ whose entries are $+1$ in the rows containing the group and $-1$ in the others. Its aggregate coordinate is $a(r\bmod 2)+2t$ with $0\le t\le c=a\lfloor r/2\rfloor$. Collect the fixed contributions $a(r\bmod 2)v$ in the offset vector $u$. The table records the reachable sums $x$ of the remaining column multiples $tv$, starting with only $x=0$ reachable.
+
+If $I$ is the preceding table of reachability indicators, the group update counts $C(x)=\sum_{t=0}^{c} I(x-tv)$. The first row's sign selects a scan direction that processes the predecessor $x-v$ before $x$ whenever both are in the box. Add $I(x)$ and remove $I(x-(c+1)v)$ from $C(x-v)$, using zero for lookups outside the box. A positive count makes $x$ reachable for the next group. After the last group, score each reachable cell by the minimum component of $u+2x$ and call the largest such score $P(r)$. Membership compression identifies it with the original grid optimum, giving $2F_b=2bD-kr+P(r)$.
+
+Each group's sliding-window scan visits $(2Q+1)^m$ cells, where $Q=k\lfloor r/2\rfloor$. This count covers the window update. Table initialization, conversion of counts to indicators, and the final maximum over cells are separate passes. The count leaves arithmetic bit costs and elapsed time unspecified. The evaluator works for any nonempty inclusion cover under the stated assumptions. The four-width bisection still uses the four-row bound on the cover.
+
+To evaluate an exact fill tick, group score vectors that differ by a common translation. Orient every signed column so that its first entry is positive. If a column $v$ originally has a negative first entry and capacity $c$, write $tv=cv+(c-t)(-v)$ and add $2cv$ to the fixed row-score offset $u'$.
+
+::: {.theorem #thm-ch38-compact-fill-ticks lean="D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick.compact_rectangle_tick_spec" title="Row differences preserve exact fill ticks"}
+Given a nonempty enumeration that covers every member of the cover family, the row-difference table returns the same tick as the original score table. Under the rectangle and cover hypotheses of [@thm-ch38-grouped-exact-fill-tick], this is the earliest attainable full tick. For $m$ enumerated rows, $g$ membership groups and $Q=k\lfloor r/2\rfloor$, each table has $(Q+1)^{m-1}$ entries. Initialization, the group directories and outputs, the window passes along the lines, and the final read of each entry together visit at most $(6g+2)(Q+1)^{m-1}$ positions.
+:::
+
+::: {.proof}
+Let $x$ be the sum of the oriented column multiples. The original row scores are $u'+2x$, where $u'$ combines the parity offset and the fixed contributions from reversed columns. Put $h=x_0$ and $d_j=(x_0-x_j)/2$. Each step increases $h$ by one and each $d_j$ by zero or one. At a fixed difference vector, retaining the largest reachable $h$ suffices. Since $x_j=h-2d_j$, raising $h$ raises every coordinate by the same amount. For a nonzero step, partition the table into disjoint lines parallel to that direction. At position $p$, the legal predecessor positions $i$ lie in $[\max(0,p-c),p]$. If $h(i)$ is the previous first coordinate, the new value is $p+\max_i(h(i)-i)$ over reachable predecessors. If the step leaves every row difference unchanged, add the capacity to the first coordinate at each reachable entry.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The visit bound counts the table operations listed above. Group construction, index generation, candidate collection and reduction, coordinate computations, and arithmetic bit costs are separate.
+
+When nearby rows differ on few axes, choose the differences along a tree on the row indices. Root it and number the rows so that each parent precedes its children.
+
+::: {.theorem #thm-ch38-tree-fill-ticks lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.tree_rectangle_tick_spec" title="Tree-edge differences preserve exact fill ticks"}
+Use the same nonempty enumeration of the entire cover as in [@thm-ch38-compact-fill-ticks]. The tree table returns the same result as the grouped score evaluator. Under the hypotheses of [@thm-ch38-grouped-exact-fill-tick], this gives the earliest attainable full tick. The table has
+$$
+B_{\mathcal T}=\prod_{e=(S_e,T_e)\in E(\mathcal T)}\bigl(1+\lfloor r/2\rfloor\,|S_e\triangle T_e|\bigr)
+$$
+positions, where each factor uses the two rows at its edge's endpoints. Initialization, the group directories and outputs, the line scans, and the final read visit at most $(6g+2)B_{\mathcal T}$ positions for $g$ membership groups.
+:::
+
+::: {.proof}
+Keep the orientation at the root from [@thm-ch38-compact-fill-ticks]. Store half the parent-minus-child difference of the oriented coordinates on each edge. These differences and the root coordinate recover all coordinates by following the tree. At fixed differences, raising the root raises every row score, so keep the largest reachable root coordinate.
+
+A unit group step changes an edge by $-1$, $0$, or $1$. It changes that edge only when the two rows disagree on membership of the group. An edge's lower and upper limits sum the capacities of the groups stepping in the corresponding directions. Their difference is $\lfloor r/2\rfloor|S\triangle T|$. For each nonzero group step, reflect the decreasing coordinates in their own intervals. The reflected box splits into lines with each active coordinate increasing by one. The same clipped window then considers exactly the reachable predecessors, and the root coordinate increases by the chosen multiplicity. A zero step keeps the edge cell and adds the full group capacity to the root. Each table has one initialization and one final read, with at most six passes per group.
+
+The visit count leaves tree selection, grouping, index generation, coordinate work, candidate collection and reduction, and arithmetic bit costs separate. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch38-tree-fill-tick-path lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.path_rectangle" title="A path uses 48 cells where every star needs at least 60"}
+Take left margins all one, right margins $(2,2,3,3,5)$, coarse distance $9$, and radius $2$. With axes numbered from zero, the path goes through the feasible cover rows $\{0,1,3\}$, $\{0,1,2\}$, $\{2,3\}$, and $\{4\}$. Its three edge factors are $3$, $4$, and $4$, so its table has $48$ cells. Every star on those same rows has at least $60$ cells. The path evaluator returns tick $22$.
+:::
 
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
