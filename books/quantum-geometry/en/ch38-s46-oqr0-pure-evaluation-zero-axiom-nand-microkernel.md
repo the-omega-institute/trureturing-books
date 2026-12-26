@@ -59,7 +59,7 @@ Tier-2 $\mathcal{B}_2 = (2 \times 2)^3$ `u64` six-wire 64-state parallel truth c
 Zero-axiom pure-evaluation Modus Ponens (`OMEGA//OQR-0` · `pure-eval-modus-ponens-emergence`): evaluates two `NAND` gates per stage over a one-wire nonconstant cut (or an empty constant cut), first merging tautology $P$ into $\mathsf{Const}_1$ and then merging $P \to Q$ into the equivalence class of $Q$ (`NUM` / `MODEL`).
 :::
 
-Truth-table evaluation and typed proof checking each have their own input contract. [§38.59.1.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#sec-ch38-59-1-1) gives an example where erasing annotations yields equal observations but the original type checks differ.
+Truth-table evaluation and typed proof checking each have their own input contract. In [§38.59.1.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-typed-sk), the same erased $S\,K\,K$ tree comes from two accepted terms with different types and a rejected term. The type checker uses the original annotations and context.
 
 ---
 
