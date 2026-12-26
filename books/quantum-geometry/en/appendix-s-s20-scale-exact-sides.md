@@ -96,4 +96,4 @@ Step three: $G_{N,\ell}$ sends the pattern that is all $0$ and the pattern that 
 
 **Other numbers of symbols.** The theorem depends on there being only two symbols. Let the symbols be taken from a field with $q$ elements; the rule $x(v)+c\,x(v-1)$ ($c\ne0$) corresponds to the polynomial $1+cz$, and as in item 2 it is exact at $b$ if and only if $(1+cz)^{b}=1+cz^{b}$. For $q=3$ and $c=1$ this holds exactly when $b$ is a power of $3$, so $g=3$. For $q=4$ and $c\ne0,1$ the side $b$ has to be a power $2^{k}$ of $2$ with $c^{2^{k}}=c$, that is, with $k$ even, so $g=4$.
 
-**What remains undetermined.** For rules on $\mathbb{Z}^{d}$ with $d\ge2$ the classification of all rules is undetermined (`OPEN`).
+**What remains undetermined.** For rules on $\mathbb{Z}^{d}$ with $d\ge2$ the classification of all rules is undetermined (`OPEN`); the sets of exact sides known in the plane are in [Appendix S.21](appendix-s-s21-plane-exact-sides.md#sec-appendix-s-21).
