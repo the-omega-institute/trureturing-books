@@ -4,7 +4,7 @@
 
 前五卷从纯归纳构造演算（CIC）与齐次射影闭环出发，历经三维本原三元流形、无原点流群、无极限射流微积分、无 $\pi$ 球面调和分析，直至阿代尔乘积归元与模方 $5$ 的有理赫克—拉马努金谱隙；其中严格端零公理的原生骨架，始终不曾向实数连续统 $\mathbb{R}$ 或超越常数赊借半分，在实数上陈述的经典定理只作为另立一侧的锚点与它对表。跨入第六卷，一个直指计算论底层的问题水落石出：**在一个全有理、零外部背景的几何宇宙里，计算机器的原生指令集（ISA）究竟长什么样？**
 
-本章分三节回答这一问题。第 16.1 节由康威（John H. Conway）的标量有理机器 FRACTRAN 切入，先以建立在 Mathlib 上的冻结 **`LEAN ✓`** 定理锚定正交素数寄存器与显式步数可计算性，这两条不属于零公理部分。随后的冻结 **`LEAN ✓`** 定理出自使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`），锚定标量 FRACTRAN 精确语义、确定性、正态保持、停机稳定性与四门有理程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次跃迁首次精确停机于 $22$ 的完整轨迹（配以五素数指数手算账本）；第 16.2 节揭示标量乘法可交换性所带来的“阿贝尔词序税”，将状态载体升维至整四元数旋子晶格 $\mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$，建立基于精确整除闸门（`Output(1) ≡ Input(0')`）的非阿贝尔 $\Omega$-FRACTRAN 旋子机（架构诠释标为 **`MODEL`**），在逐分量手算核验 `psiXY` 与 `psiYX` 的模 $5$ 分离之后，以零公理冻结 **`LEAN ✓`** 定理（`strict_omega.axioms: []`，`OmegaInit` $+$ `OmegaMath`）锚定一般整除跃迁确定性与该模 $5$ 词序分离；第 16.3 节构造零公理二维整数矩阵环 `Mat2`，先以显式多项式展开呈现四条核心矩阵算术律，再以零公理冻结 **`LEAN ✓`** 定理完整锚定迹循环性、行列式乘性 $\det(AB) = \det(A)\det(B)$、伴随阵双侧恒等式与普适凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$，将非阿贝尔旋子计算与矩阵代数严密贯通。
+本章分三节回答这一问题。第 16.1 节由康威（John H. Conway）的标量有理机器 FRACTRAN 切入，先以建立在 Mathlib 上的冻结 **`LEAN ✓`** 定理锚定正交素数寄存器与显式步数可计算性，这两条不属于零公理部分。随后的冻结 **`LEAN ✓`** 定理出自使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`），锚定标量 FRACTRAN 精确语义、确定性、正态保持、停机稳定性与四门有理程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次跃迁首次精确停机于 $22$ 的完整轨迹（配以五素数指数手算账本）；第 16.2 节揭示标量乘法可交换性所带来的“阿贝尔词序税”，将状态载体升维至整四元数旋子晶格 $\mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$，建立基于精确整除闸门（`Output(1) ≡ Input(0')`）的非阿贝尔 $\Omega$-FRACTRAN 旋子机（架构诠释标为 **`MODEL`**），在逐分量手算核验 `psiXY` 与 `psiYX` 的模 $5$ 分离之后，以零公理冻结 **`LEAN ✓`** 定理（`strict_omega.axioms: []`，`OmegaInit` $+$ `OmegaMath`）锚定一般整除跃迁确定性与该模 $5$ 词序分离，随后由零公理冻结判据手工推出整段闸门词所需的最小公共放大倍数，并给出守卫是否放行只由标量标签决定、与四元数方向分开记账的充分条件；第 16.3 节构造零公理二维整数矩阵环 `Mat2`，先以显式多项式展开呈现四条核心矩阵算术律，再以零公理冻结 **`LEAN ✓`** 定理完整锚定迹循环性、行列式乘性 $\det(AB) = \det(A)\det(B)$、伴随阵双侧恒等式与普适凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$，将非阿贝尔旋子计算与矩阵代数严密贯通。
 
 ## 16.1 标量 FRACTRAN、正交素数寄存器与 16 阶停机轨迹 {#sec-om-ch16-scalar-fractran}
 
@@ -195,6 +195,111 @@ $$
 
 由此，非阿贝尔 $\Omega$-FRACTRAN 闸门不仅在概念层作为免标志素数的原生 LIFO 因果栈（`MODEL`），其核心整除确定性与模 $5$ 词序分离律本身亦以零公理内核定理稳固锚定。
 
+### 16.2.1 初态放大多少倍，整段闸门才能一路整除 {#sec-om-ch16-clearing-scale}
+
+闸门说“不整除”，并不等于这条路走不通，也可能只是初态的刻度太粗。固定一串闸门 $(A_1, p_1), \dots, (A_n, p_n)$，按次序逐拍施用、不许跳过，记第 $k$ 拍之后的有理状态为 $\mathbf{\Psi}_k = \mathbf{\Psi}_0 A_1\cdots A_k/(p_1\cdots p_k)$。乘法对标量倍是线性的，所以把初态放大 $s$ 倍，每一拍的状态也都放大 $s$ 倍；机器能走完全程，当且仅当 $s\mathbf{\Psi}_1, \dots, s\mathbf{\Psi}_n$ 都是整四元数。问题化为：最小的正整数 $s$ 是多少？
+
+::: {.example #ex-om-ch16-clearing-scale-run title="被阻塞的 psiYX 放大到 15 倍后走完三道闸门"}
+从上面被挡住的 $\mathrm{psiYX} = (1, 2, 2, -4)$ 出发，依次施用 $(\overline{Y}, 5)$、$(Y, 1)$、$(C, 3)$，其中 $C = (1, 2, 2, 0)$、$\|C\|^2 = 9$。把每拍的有理状态写成 $\frac{a}{b}\,\mathbf{r}$，其中 $\frac{a}{b}$ 既约，$\mathbf{r}$ 是四个坐标没有公因子的本原整四元数（`手工推导`）：
+
+| 拍 | 有理状态 $\frac{a}{b}\,\mathbf{r}$ | $M = \lVert\mathbf{r}\rVert^2$ | $N = \lVert\mathbf{\Psi}_k\rVert^2$ | $M/\gcd(M, N) = b^2$ |
+| :---: | :---: | ---: | ---: | :---: |
+| $1$ | $\frac{1}{5}(5, -6, 0, -8)$ | $125$ | $5$ | $125/5 = 5^2$ |
+| $2$ | $(1, 2, 2, -4)$ | $25$ | $25$ | $25/25 = 1^2$ |
+| $3$ | $\frac{1}{3}(-7, 12, -4, -4)$ | $225$ | $25$ | $225/25 = 3^2$ |
+
+三拍的分母是 $5, 1, 3$，最小公倍数为 $15$。放大 $15$ 倍，沿途是
+
+$$
+\begin{aligned}
+(15, 30, 30, -60) &\to (15, -18, 0, -24) \\
+&\to (15, 30, 30, -60) \to (-35, 60, -20, -20),
+\end{aligned}
+$$
+
+一路整除。只看终点会误判：终态的分母是 $3$，可放大 $3$ 倍在第一拍就卡住，因为 $(15, -18, 0, -24)$ 不被 $5$ 整除；放大 $5$ 倍则卡在第三拍。
+:::
+
+表中有两条规律，各由一条定理给出：单独一拍需要的倍数恰是既约分母 $b$ 的倍数；而 $b$ 不必通分去找，两个模方就能定出它的平方。
+
+::: {.theorem #thm-ch16-reduced-scale-denominator title="本原方向的放大判据与既约分母的模方公式" lean="D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.clears_reduced_scale_iff_dvd, D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.reduced_denominator_square_gcd"}
+设 $a, b$ 为自然数，$\gcd(b, a) = 1$。
+
+1. **放大判据**（`clears_reduced_scale_iff_dvd`）：设整四元数 $\mathbf{r}, \mathbf{v}$ 的四坐标内积满足 $\mathbf{r}\cdot\mathbf{v} = 1$。则对任意自然数 $s$，存在整四元数 $\mathbf{q}$ 使 $b\,\mathbf{q} = (as)\,\mathbf{r}$，当且仅当 $b \mid s$。
+2. **分母的模方公式**（`reduced_denominator_square_gcd`）：设自然数 $N, M$ 满足 $N b^2 = M a^2$，且 $b > 0$、$M \neq 0$。则 $\gcd(M, N)\cdot b^2 = M$。
+:::
+
+::: {.proof}
+第一项在等式两边与 $\mathbf{v}$ 作内积，得 $b\,(\mathbf{q}\cdot\mathbf{v}) = as$，故 $b \mid as$，由互素得 $b \mid s$；反向把 $s = bk$ 代入，取 $\mathbf{q} = (ka)\,\mathbf{r}$。第二项由互素逐次约去 $b$ 的因子，得到自然数 $k$ 使 $M = kb^2$、$N = ka^2$，而 $\gcd(b^2, a^2) = 1$，所以 $\gcd(M, N) = k$。完整证明由 Lean 内核检查。
+:::
+
+条件 $\mathbf{r}\cdot\mathbf{v} = 1$ 就是“本原”的证书：四个坐标的最大公因子为 $1$ 时，贝祖等式给出这样的 $\mathbf{v}$（`手工推导`），例如 $(5, -6, 0, -8)$ 可配 $(-1, -1, 0, 0)$。第二项用于闸门时，取 $M = \|\mathbf{r}\|^2$、$N = \|\frac{a}{b}\mathbf{r}\|^2$，并要求 $N$ 是整数。第一项取 $s = 1$，条件就成为 $b = 1$，再由第二项把它换成 $M \mid N$，就是不放大时的判据 [`literal_scale_iff_primitive_norm_divides`](lean:D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.literal_scale_iff_primitive_norm_divides)：$\frac{a}{b}\mathbf{r}$ 本身是整四元数，当且仅当 $\|\mathbf{r}\|^2 \mid N$。表中第一拍 $125 \nmid 5$，正是 `psiYX` 被挡住的原因。
+
+整段程序要求同一个 $s$ 清掉每一拍的分母，下面的定理说这些 $s$ 恰好是某一个数的全部倍数。
+
+::: {.theorem #thm-ch16-common-clearing-scale title="一串分母的公共放大倍数及其平方" lean="D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.all_prefix_lcm_and_square"}
+设 $b_1, \dots, b_n$ 为有限个正自然数。则存在正自然数 $\ell$，使以下两项对任意自然数 $s$ 同时成立：
+
+1. 每个 $b_k$ 都整除 $s$，当且仅当 $\ell \mid s$；
+2. 每个 $b_k^2$ 都整除 $s$，当且仅当 $\ell^2 \mid s$。
+:::
+
+第一项说明 $\ell$ 就是最小公倍数；第二项说明平方之后的最小公倍数恰是 $\ell^2$。两条定理接起来（`手工推导`）：若每拍的模方 $N_k$ 都是整数，先由 $b_k^2 = M_k/\gcd(M_k, N_k)$ 只用模方算出各拍分母的平方，它们的最小公倍数就是 $\ell^2$，而初态的放大倍数可行当且仅当它是 $\ell$ 的倍数。上例中 $25, 1, 9$ 的最小公倍数为 $225 = 15^2$。
+
+### 16.2.2 标签寄存器与方向各走各的 {#sec-om-ch16-tagged-route}
+
+放大倍数并非只能一次付清的代价，它本身就能当寄存器用。把状态写成 $t\,\mathbf{\Phi}$：自然数标签 $t$ 是一台标量 FRACTRAN 的状态，整四元数 $\mathbf{\Phi}$ 是方向。一条**带标签的双侧规则**由左右两枚整四元数 $A, B$、普通分母 $d$、守卫 $g$ 与输出标签 $t'$ 组成，它要求找到整四元数 $\mathbf{R}$ 使
+
+$$
+(g d)\,\mathbf{R} \;=\; t'\, A\,(t\,\mathbf{\Phi})\,\overline{B}.
+$$
+
+$A = 1$ 时方向部分就是本节的右乘闸门 $(\overline{B}, d)$。希望的情形是：方向部分用掉 $d$，守卫 $g$ 只检查标签 $t$。但若 $\mathbf{\Phi}$ 或 $A, B$ 自己带有 $g$ 的素因子，守卫就可能被方向部分蒙混过关。下面的定理给出排除这种情形的条件。
+
+::: {.theorem #thm-ch16-tagged-bilateral-guard title="带标签双侧规则的守卫判据" lean="D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility.tagged_step_requires_guard, D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility.tagged_step_iff"}
+设 $A, B, \mathbf{\Phi}, \mathbf{W}$ 为整四元数，$g, d, t, t'$ 为自然数，满足互素条件 $\gcd\bigl(g,\, t'\,\|B\|^2\|A\|^2\,\lvert\mathbf{\Phi}\cdot\mathbf{W}\rvert\bigr) = 1$。
+
+1. **守卫必要**（`tagged_step_requires_guard`）：若某个整四元数 $\mathbf{R}$ 满足 $(gd)\,\mathbf{R} = t'\,A(t\mathbf{\Phi})\overline{B}$，则 $g \mid t$。
+2. **守卫判据**（`tagged_step_iff`）：若另有整四元数 $\mathbf{\Phi}'$ 使 $A\mathbf{\Phi}\overline{B} = d\,\mathbf{\Phi}'$，则这样的 $\mathbf{R}$ 存在，当且仅当 $g \mid t$。
+:::
+
+::: {.proof}
+两边与 $A\mathbf{W}\overline{B}$ 作内积。双侧乘法只把内积放大常数倍：$(A\mathbf{\Phi}\overline{B})\cdot(A\mathbf{W}\overline{B}) = \|A\|^2\|B\|^2(\mathbf{\Phi}\cdot\mathbf{W})$，于是 $g$ 整除 $t\cdot t'\|A\|^2\|B\|^2\lvert\mathbf{\Phi}\cdot\mathbf{W}\rvert$，由互素条件只能整除 $t$。反向若 $t = gm$，取 $\mathbf{R} = (t'm)\,\mathbf{\Phi}'$ 即可。完整证明由 Lean 内核检查。
+:::
+
+第一项不要求方向部分整除：方向卡不卡住，都不能替标签付守卫的账。第二项的反向还给出新状态 $\mathbf{R} = \frac{t' t}{g}\,\mathbf{\Phi}'$，也就是标签按标量规则 $\frac{t'}{g}$ 更新，方向按 $\mathbf{\Phi} \mapsto \mathbf{\Phi}'$ 更新（`手工推导`）。互素条件不可去掉：取 $A = X$、$B = Y$、$\mathbf{\Phi} = \mathrm{psiXY}$、$d = t = t' = 1$、$g = 5$，则 $A\mathbf{\Phi}\overline{B} = (-15, 20, 0, 0) = 5\,(-3, 4, 0, 0)$，规则照样放行，而 $5 \nmid 1$；由 $\mathrm{psiXY} = XY$ 得 $A\mathbf{\Phi}\overline{B} = X^2\,(Y\overline{Y}) = 5X^2$，这个 $5$ 来自右侧的 $Y\overline{Y} = \|B\|^2 = 5$，与标签无关。
+
+单步判据里的 $\mathbf{W}$ 是一件见证：$\mathbf{\Phi}\cdot\mathbf{W}$ 与 $g$ 互素，说明 $\mathbf{\Phi}$ 自身不含 $g$ 的素因子。连走多步时状态一直在变，见证要不要每步重找？若方向部分每步都保持模方，就不用，把见证也送过同一条规则即可。
+
+::: {.theorem #thm-ch16-transported-witness-coprime title="见证沿保模方路线的搬运与逐拍互素" lean="D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness.dot_after_bilateral_step, D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness.transported_guard_coprime_prefix"}
+1. **一步搬运**（`dot_after_bilateral_step`）：设整四元数 $A, B, \mathbf{\Phi}, \mathbf{W}, \mathbf{\Phi}'$ 与自然数 $d \neq 0$ 满足 $\|B\|^2\|A\|^2 = d^2$ 与 $A\mathbf{\Phi}\overline{B} = d\,\mathbf{\Phi}'$。则 $\mathbf{\Phi}'\cdot(A\mathbf{W}\overline{B}) = d\,(\mathbf{\Phi}\cdot\mathbf{W})$。
+2. **逐拍互素**（`transported_guard_coprime_prefix`）：给定自然数 $n, g$，整四元数列 $A_i, B_i, \mathbf{\Phi}_i$，自然数列 $d_i$ 与初始见证 $\mathbf{W}_0$，满足 $\gcd(g, \lvert\mathbf{\Phi}_0\cdot\mathbf{W}_0\rvert) = 1$，且对每个 $i < n$ 有 $d_i \neq 0$、$\|B_i\|^2\|A_i\|^2 = d_i^2$、$A_i\mathbf{\Phi}_i\overline{B_i} = d_i\,\mathbf{\Phi}_{i+1}$ 与 $\gcd(g, d_i) = 1$。则存在以 $\mathbf{W}_0$ 为首项的整四元数列 $\mathbf{W}_i$，对一切 $i$ 有 $\mathbf{W}_{i+1} = A_i\mathbf{W}_i\overline{B_i}$，且对一切 $i \le n$ 有 $\gcd(g, \lvert\mathbf{\Phi}_i\cdot\mathbf{W}_i\rvert) = 1$。
+:::
+
+::: {.proof}
+第一项由上一定理证明中的内积公式得 $d\,(\mathbf{\Phi}'\cdot\mathbf{W}') = d^2(\mathbf{\Phi}\cdot\mathbf{W})$，其中 $\mathbf{W}' = A\mathbf{W}\overline{B}$，再约去非零的 $d$。第二项对 $i$ 归纳：每拍的读数只多乘一个与 $g$ 互素的 $d_i$。完整证明由 Lean 内核检查。
+:::
+
+::: {.example #ex-om-ch16-tagged-route title="两步带标签路线：方向交换词序，标签从 9 走到 4"}
+取 $X = (1, 2, 0, 0)$、$Y = (1, 0, 2, 0)$，方向路线为 $(A_0, B_0) = (X, Y)$、$(A_1, B_1) = (Y, X)$，每步 $d = 5$，满足 $\|A_i\|^2\|B_i\|^2 = 25 = 5^2$；每步都带标签规则 $\frac{t'}{g} = \frac{2}{3}$（`手工推导`）。
+
+1. **方向与见证**：从 $\mathbf{\Phi}_0 = \mathrm{psiXY} = (1, 2, 2, 4)$ 与 $\mathbf{W}_0 = (1, 0, 0, 0)$ 出发，
+
+   $$
+   \begin{aligned}
+   \mathbf{\Phi}_1 &= (-3, 4, 0, 0), & \mathbf{W}_1 &= (1, 2, -2, -4), & \mathbf{\Phi}_1\cdot\mathbf{W}_1 &= 5, \\
+   \mathbf{\Phi}_2 &= (1, 2, 2, -4) = \mathrm{psiYX}, & \mathbf{W}_2 &= (-7, -16, 16, -8), & \mathbf{\Phi}_2\cdot\mathbf{W}_2 &= 25.
+   \end{aligned}
+   $$
+
+   读数 $1, 5, 25$ 每步乘 $5$，始终与守卫 $3$ 互素。
+2. **标签**：于是每一步放行当且仅当 $3$ 整除当时的标签。取 $t = 9$，标签走 $9 \to 6 \to 4$，终态为 $4\,\mathrm{psiYX} = (4, 8, 8, -16)$；取 $t = 3$，第一步后标签为 $2$，第二步受阻。能走完两步的标签恰是 $9$ 的倍数。
+:::
+
+两条定理合起来（`手工推导`）：方向路线逐拍整除且保模方时，只要守卫 $g$ 与各步的 $d_i$、带守卫 $g$ 的各条规则的输出标签及初始读数都互素，带守卫 $g$ 的那几步能否放行就完全由标量标签决定，更新也只是第 16.1 节那条单拍规则 $\frac{t'}{g}$。方向一侧按四元数乘法演化，标签一侧按标量规则演化，两本账互不干扰。
+
+以上两小节所引声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为空（`strict_omega.axioms: []`）；官方端的同名记录含 `propext`，页面徽章读的是官方端。
+
 ## 16.3 二维整数矩阵环与普适凯莱—哈密顿恒等式 {#sec-om-ch16-mat2-cayley-hamilton}
 
 为了把四元数旋子机与线性代数及有限域分裂表示直接接轨，在零公理基础层上只需构造由四枚整数打包而成的二维矩阵环 $\mathrm{Mat}_2(\mathbb{Z})$。记矩阵
@@ -279,8 +384,22 @@ $$
 - 平方 $A^2 = \begin{pmatrix} 7 & 18 \\ 6 & 19 \end{pmatrix}$，代入凯莱—哈密顿式得 $A^2 - 6A + 5I = \begin{pmatrix} 7-12+5 & 18-18 \\ 6-6 & 19-24+5 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$，全程零除法、零根号、零公理。
 :::
 
+迹与行列式还回答一个更古老的问题：把 $A$ 看作分式变换 $x \mapsto \frac{ax + b}{cx + d}$，哪些点不动？去分母得二次方程 $c x^2 + (d - a)x - b = 0$，其判别式 $(d - a)^2 + 4bc$ 看上去与四个元素各自有关，其实只取决于迹与行列式。
+
+::: {.theorem #thm-ch16-fixed-form-discriminant title="不动点二次型的判别式等于迹平方减四倍行列式" lean="D5/S3/PrimeForms/FixedFormDiscriminant.fixedFormDiscriminant_eq"}
+对任意整数 $a, b, c, d$，
+
+$$
+(d - a)^2 + 4bc \;=\; (a + d)^2 - 4\,(ad - bc).
+$$
+
+即 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 的不动点二次型 $c x^2 + (d - a)x - b$ 的判别式为 $\operatorname{tr}(A)^2 - 4\det(A)$。
+:::
+
+用上例的 $A = \begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix}$ 手算：方程是 $x^2 + 2x - 3 = 0$，判别式 $4 + 12 = 16 = 6^2 - 4\cdot 5$，两个不动点 $1$ 与 $-3$ 都是有理数。行列式为 $-1$ 时判别式化为 $\operatorname{tr}(A)^2 + 4$（[`det_neg_one_fixed_form_disc`](lean:D5/S3/PrimeForms/FixedFormDiscriminant.det_neg_one_fixed_form_disc)）；斐波那契矩阵 $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ 的判别式是 $5$，不动点满足 $x^2 = x + 1$，正是黄金比及其共轭。这与[第十二章的判别式](ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-quadpoly-extensions)是同一个数：凯莱—哈密顿恒等式说 $A$ 满足 $\alpha^2 = \operatorname{tr}(A)\,\alpha - \det(A)$，把那里的参数对取为 $(\operatorname{tr}(A), -\det(A))$，$\Delta = b^2 + 4c$ 就成为 $\operatorname{tr}(A)^2 - 4\det(A)$。所以当这个数不是完全平方数时，$A$ 没有有理不动点，要写出不动点就得进入那座二次扩张域（`手工推导`）。这两条声明的严格端公理记录同样为空，官方端记有 `propext`。
+
 ::: {.remark #rem-om-ch16-literature-boundaries title="文献结果与证据分层说明"}
-**文献结果，未在本书形式化。** 经典标量语言 FRACTRAN 及其通过模拟双计数器机器确立的图灵完备性见 J. H. Conway（“FRACTRAN: A Simple Universal Programming Language for Arithmetic,” in *Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26）与 M. L. Minsky（*Ann. of Math.* **74**, 437–455, 1961）；极大整四元数环 $\mathcal{H}(\mathbb{Z})$ 的算术分解见 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896）。本章中 [@thm-om-ch16-signed-prime-ledger] 与 [@thm-om-ch16-binary-name-compare] 对应所钉 `trureturing` 冻结 **`LEAN ✓`** 声明，[@thm-ch16-scalar-fractran-semantics]、[@thm-ch16-p-omega-halts-at-22]、[@thm-ch16-quaternion-fractran-gate] 与 [@thm-ch16-mat2-cayley-hamilton] 则在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中以冻结 **`LEAN ✓`** 声明分别锚定标量 FRACTRAN 精确语义与停机稳定性、四门程序 $P_\Omega$ 从 $2^{17}$ 经 $15$ 次跃迁首次停机于 $22$ 的完整轨迹、非阿贝尔四元数闸门确定性与 `psiXY`/`psiYX` 模 $5$ 词序分离，以及 `Mat2` 的迹循环、行列式乘性、双侧伴随恒等式与凯莱—哈密顿恒等式；[@ex-om-ch16-sixteen-state-fractran-trace] 中的五素数指数分解、[@ex-om-ch16-nonabelian-stack-proof] 中的逐分量展开、`gateUnwindX` 伴随核验与一般既约词的退栈判据，第 16.3 节的模 $5$ 环同构，以及具体数值示例 [@ex-om-ch16-mat2-numeric-audit] 为精确整数 **`手工推导`**；将非阿贝尔 $\Omega$-FRACTRAN 阐释为观察者原生机器语言属 **`MODEL`**。
+**文献结果，未在本书形式化。** 经典标量语言 FRACTRAN 及其通过模拟双计数器机器确立的图灵完备性见 J. H. Conway（“FRACTRAN: A Simple Universal Programming Language for Arithmetic,” in *Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26）与 M. L. Minsky（*Ann. of Math.* **74**, 437–455, 1961）；极大整四元数环 $\mathcal{H}(\mathbb{Z})$ 的算术分解见 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896）。本章中 [@thm-om-ch16-signed-prime-ledger] 与 [@thm-om-ch16-binary-name-compare] 对应所钉 `trureturing` 冻结 **`LEAN ✓`** 声明，[@thm-ch16-scalar-fractran-semantics]、[@thm-ch16-p-omega-halts-at-22]、[@thm-ch16-quaternion-fractran-gate]、[@thm-ch16-reduced-scale-denominator]、[@thm-ch16-common-clearing-scale]、[@thm-ch16-tagged-bilateral-guard]、[@thm-ch16-transported-witness-coprime]、[@thm-ch16-mat2-cayley-hamilton] 与 [@thm-ch16-fixed-form-discriminant] 则在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中以冻结 **`LEAN ✓`** 声明分别锚定标量 FRACTRAN 精确语义与停机稳定性、四门程序 $P_\Omega$ 从 $2^{17}$ 经 $15$ 次跃迁首次停机于 $22$ 的完整轨迹、非阿贝尔四元数闸门确定性与 `psiXY`/`psiYX` 模 $5$ 词序分离、本原方向的放大判据与既约分母的模方公式、正自然数表及其平方表的公共倍数判据、带标签守卫的整除判据与见证搬运，以及 `Mat2` 的迹循环、行列式乘性、双侧伴随恒等式、凯莱—哈密顿恒等式与不动点二次型的判别式公式；[@ex-om-ch16-sixteen-state-fractran-trace] 中的五素数指数分解、[@ex-om-ch16-nonabelian-stack-proof] 中的逐分量展开、`gateUnwindX` 伴随核验与一般既约词的退栈判据，[@ex-om-ch16-clearing-scale-run] 与 [@ex-om-ch16-tagged-route] 的逐拍数值，由上述判据推出整段闸门词的可行放大倍数恰为各拍既约分母最小公倍数的倍数，由守卫判据与见证搬运推出标签与方向分开记账，第 16.3 节的模 $5$ 环同构，以及具体数值示例 [@ex-om-ch16-mat2-numeric-audit] 为精确整数 **`手工推导`**；将非阿贝尔 $\Omega$-FRACTRAN 阐释为观察者原生机器语言属 **`MODEL`**。
 :::
 
 下面的短片把本章的三台机器依次跑一遍：标量 FRACTRAN、非阿贝尔整除闸门与二维整数矩阵环。
