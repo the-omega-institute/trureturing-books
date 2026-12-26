@@ -145,6 +145,8 @@ The table below contrasts stored-program architectures, pointer-based symbolic l
 Closed composition $H_2 \star H_1$ and left-right role swap (`NUM` / `MODEL`): from amber "Input" ($x = 3$), the cyan "First" arc via $H_1 = 42$ lands on $42$, the magenta "Second" arc via $H_2 = 2730$ lands on $21$, and the neutral "Direct" shortcut via $2730 \star 42 = 21$ hits the exact same endpoint ($64 / 64$); swap to $42 \star 2730 = 42$ or test $2730 \star 2730 = 4053$.
 :::
 
+<a id="ch38-halfword-selector"></a>
+
 Allowing the half swap $R(a,b)=(b,a)$ gives one expression $R(D(c))$ that returns $0$ and $1344$ at $c=0$ and $21$, respectively. For arbitrary words $A,B$, the selector $A\oplus(R(D(c))\star(A\oplus B))$ returns $A$ and $B$ at those control codes. Set $A=42$ and $B=2730$ and apply each selected word to the ordinary word $42$. The results are $42$ and $21$. The ordinary-word NAND expression $D(21)\oplus(R(D(c))\star D(y))$ returns $21,21,21,0$ at $(c,y)=(0,0),(0,21),(21,0),(21,21)$, respectively. The swap only moves the two components within each axis. Under $\star$, whole-word XOR and $R$, the output on one axis depends only on that axis of the inputs.
 
 Swapping twice restores the input word. Omitting the swap gives $63$ for $c=21$, $A=42$, $B=2730$, where selection should give $2730$. Reversing the composition gives $21$ for $c=0$, $A=0$, $B=21$, where the stated formula gives $0$. Equal branches $A=B$ have XOR difference $0$, and the stated formula returns their common word at both valid controls. Taking $c=1$, $A=0$, $B=21$ produces a third code, $1$.
@@ -168,6 +170,10 @@ where: (1) $\mathcal{M}_{4096} \cong (\mathbb{F}_4 \rtimes_{\odot_4} \mathbb{F}_
 ---
 
 ## 38.58.3 The `(3 + 1)³ × 64 = 4096` Four-Tier Rank Spectrum, Dual Faces of `2730` and `42`, Ten-Channel Audit, and Epistemic Closure {#sec-ch38-58-3}
+
+<a id="ch38-word-axis-locality"></a>
+
+**Halfword exchange preserves axis locality.** Compare two assignments to the same fixed term, with both components on axis $i$ equal at every variable. A fixed literal agrees on that axis automatically. Composition, XOR and the half swap each compute the two components at axis $i$ from the corresponding components on the same axis. The two outputs therefore agree on axis $i$ at every node. The exchange of axes $0$ and $1$ breaks this invariant. Word codes $0$ and $4$ have the same input pair on axis $0$, but become $0$ and $1$ after the axis exchange.
 
 ### 38.58.3.1 Four-Tier Rank Decomposition `[1728, 1728, 576, 64]` Unifying Reversible Evolution and Projective Collapse {#sec-ch38-58-3-1}
 
