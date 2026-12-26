@@ -273,7 +273,7 @@ $$
    唯一性的理由是，两解之差在每格等于六邻的平均，所以在绝对值最大的一格，六邻与它同值，沿一条轴推到边界或无穷远，这个值只能是 $0$。含 $20$ 的公式则来自六个面邻点源的势之和等于 $6G-\mathbf{1}_c$，于是 $-8G-2(6G-\mathbf{1}_c)=2\cdot\mathbf{1}_c-20\,G$。
 
 4. **带宽有界固有时钟慢规则与预设直线行惠更斯相位倾角／折射延迟代理（`MODEL` + `手工推导` / `NUM` 见证；弯曲射线动力学演化保持 `OPEN`）**：
-   子原胞内部折叠的粗糙度 $\rho_{\mathrm{null}}$ 如何在宏观上类比引力时间膨胀与波前倾角？在恒定信息更新带宽假说（`MODEL`，承接[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)）下，设每枚宏观原胞在单次全局更新周期内拥有固定总算力预算 $B = 9$：分出预算维持 $\rho_{\mathrm{null}}(w)$ 个非均匀子卦限后，余下的**局部固有时滴答率**定义为
+   子原胞内部折叠的粗糙度 $\rho_{\mathrm{null}}$ 如何在宏观上类比引力时间膨胀与波前倾角？在恒定信息更新带宽假说（`MODEL`，承接[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)）下，设每枚宏观原胞在单次全局更新周期内拥有固定总算力预算 $B = 9$，且每跑一拍局部固有时须支付 `1` 份基准推进开销，再为维持 $\rho_{\mathrm{null}}(w)$ 个非均匀子卦限各付 `1` 份：单周期内能跑满的整拍数，即**局部固有时滴答率**，定义为
 
    $$
    r_{\tau}(w) \;:=\; \left\lfloor \frac{B}{1 + \rho_{\mathrm{null}}(w)} \right\rfloor \;=\; \left\lfloor \frac{9}{1 + \rho_{\mathrm{null}}(w)} \right\rfloor, \qquad

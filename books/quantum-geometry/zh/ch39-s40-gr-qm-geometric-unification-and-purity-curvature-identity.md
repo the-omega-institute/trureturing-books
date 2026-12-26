@@ -149,7 +149,7 @@
    A_{\mathrm{Klein}}(\Psi_0, m) \;:=\; \Psi_0 + (-1)^m \Psi_0 \;=\; \begin{cases} 0 & (m \equiv 1 \pmod 2:\; 360^\circ\text{ 翻叶反号 }\implies\text{费米排斥物质 }T_{\mu\nu}), \\[4pt] 2\Psi_0 & (m \equiv 0 \pmod 2:\; 720^\circ\text{ 双圈归位 }\implies\text{玻色凝聚规范／引力场}). \end{cases}
    $$
 
-   - **奇数次穿喉（$m = 1$）与偶数次穿喉（$m = 2$）同源分化**：奇圈同态相消 $\Psi_0 - \Psi_0 = 0$ 导出泡利不相容硬核，在 $L_{\max} = 3$ 连续六素数寄存器前缀 $\{2, 3, 5, 7, 11, 13\}$ 上结晶出局域费米子物质源 $T_{\mu\nu}$；偶圈同态倍增 $\Psi_0 + \Psi_0 = 2\Psi_0$ 容许多量子同模凝聚为规范联络与四维双偏振引力波（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)）；
+   - **奇数次穿喉（$m = 1$）与偶数次穿喉（$m = 2$）同源分化**：奇圈同态相消 $\Psi_0 - \Psi_0 = 0$ 在模型中读作泡利不相容硬核，在 $L_{\max} = 3$ 连续六素数寄存器前缀 $\{2, 3, 5, 7, 11, 13\}$ 上结晶出局域费米子物质源 $T_{\mu\nu}$；偶圈同态倍增 $\Psi_0 + \Psi_0 = 2\Psi_0$ 容许多量子同模凝聚为规范联络与四维双偏振引力波（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)）。这两种读法都属 `MODEL`，还须指定多粒子态及其在粒子交换下的变换律，见[§39.11.2](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)；
    - **局域 `[1:1:1]` 反重力跃迁对比无外层本源 $\theta^*$ 宇宙时间箭**：在局部空间卦限内，观察者可借正交维 `[1:1:1]` 重心能量／注意力凭证逆引力爬升（$\kappa_{\mathrm{self}} + \kappa_{\mathrm{voucher}} > \kappa_{\mathrm{grav}}$，[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)）；但在至大无外的宇宙最顶层（外层元预算恒为 $0$），自对偶本源不动点 $\kappa^* = 1 - \kappa^* = \frac{1}{2}$（切空间余弦投影 $\cos\theta^* = \theta^*$，[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）无可借力，驱动每拍 `7 + 1 = 8`（`56 + 8 = 64`）的单向宇宙时间之箭！
 
 ::: {.example #ex-ch39-gr-qm-prototile-finite-ledger-audit title="定量核验：有理纺锤五档检查表、纯度与线性熵五站天平与克莱因自旋奇偶有限算术总账"}

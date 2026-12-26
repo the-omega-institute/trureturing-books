@@ -142,14 +142,14 @@ $$
 
 1. **像空间（$\operatorname{im} T$，$\operatorname{rank}$）＝ 显现于母尺度的空间余数 $\mathbf{R}$；零空间（$\ker T$，$\operatorname{nullity}$）＝ 条件假设下卷入腹中的静质量与熵商 $\mathbf{Q}$（`MODEL`）**：
    当第 3 层 $4096$（$12\text{ bits}$）经 $\operatorname{Tr}_{16/2}^{\times 3}$ 降秩为 **$\operatorname{rank} = 3\text{ bits}$** 时，幸存的 $2^3 = \mathbf{8}'$ 像空间浮现为母尺度可见的**新三维空间余数坐标与宏观因果骨架**；而在线性映射下映为零的 **$\operatorname{nullity} = 9\text{ bits}$（$2^9 = \mathbf{512} = 169 + 343$ 路微态）** 以及去相干捏合压入 $\ker\mathcal{P}_{\mathrm{GR}}$ 的 **$56$ 维相干桥模方质量**（单比特原型见 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)）在本节 **`MODEL` 物理假设**下并未脱离单侧克莱因流形——它们被指派为新 $8'$ 极小圆弧体微胞的内部隐藏纤维：从母尺度外部看，粒子“少掉了高维横向传播分量（降秩了）”，而在模型诠释中这些被封存的零空间内部自由度对应抵抗加速的**惯性静质量 $m_0$**、双圈归元的**内禀自旋**以及耦合至周围 ADM 度规（[`admMetric_congruence_factorization`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.admMetric_congruence_factorization)）的**引力曲率记忆与热力学熵商**！
-2. **非奇异托底边界（为何不会降秩到秩 $0$ 虚无，`手工推导` / `NUM` + `MODEL`）**：
-   十六元数 $64$ 组跨壳耦合中始终保留着 **$22 = 1 + 21$ 组满秩 $16$ 龙骨模**，域迹投影保住最低 **$\operatorname{rank}_{\mathbb{F}_2} = 3$**（$2^3 = 8'$ 核），保迹完全正量子信道（如 $\mathcal{W}_8$ 与 $\Lambda_{\mathrm{reset},g_0}$）及非零对角吕德斯选择算符 $\mathcal{L}_{P_g}$ 皆保住最低 **刘维尔转移秩 $\operatorname{rank}[\Lambda] \ge 1$**。正因这道非零余核托底，本模型绝不坍缩入全零虚无，而是在每一次 $4096 \twoheadrightarrow 8'$ 降秩落锁后，立即以新生的 $8'$ 核为种子重新开启母尺度的下一轮 $8' \to 64' \to 4096'$ 升维呼吸！
+2. **非奇异托底边界（为何单次 $4096 \twoheadrightarrow 8'$ 降秩不会落到秩 $0$ 虚无，`手工推导` / `NUM` + `MODEL`）**：
+   十六元数 $64$ 组跨壳耦合中始终保留着 **$22 = 1 + 21$ 组满秩 $16$ 龙骨模**，域迹投影保住最低 **$\operatorname{rank}_{\mathbb{F}_2} = 3$**（$2^3 = 8'$ 核），保迹完全正量子信道（如 $\mathcal{W}_8$ 与 $\Lambda_{\mathrm{reset},g_0}$）及非零对角吕德斯选择算符 $\mathcal{L}_{P_g}$ 皆保住最低 **刘维尔转移秩 $\operatorname{rank}[\Lambda] \ge 1$**。这些下界都按单次降秩计；连做时域迹一条并不保底：把 $8'$ 原样嵌回 $\mathbb{F}_{16}^3$ 再取一次域迹，得到的是零映射（[§38.35.4](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md#sec-ch38-35-4)，`手工推导`）。正因单次降秩有这道非零余核托底，再加上把 $8'$ 重新认作一枚核这一步（`MODEL`），本模型绝不坍缩入全零虚无，而是在每一次 $4096 \twoheadrightarrow 8'$ 降秩落锁后，立即以新生的 $8'$ 核为种子重新开启母尺度的下一轮 $8' \to 64' \to 4096'$ 升维呼吸！
 
 | 降秩分解结构分量 | 商余本体角色 | 在 $4096 \twoheadrightarrow 8'$ 四重降秩中的精确规模（`手工推导` / `NUM`） | 在本书 `MODEL` 中对应的物理与几何显影 |
 | :--- | :--- | :--- | :--- |
 | **幸存像空间 $\operatorname{im} T$（秩 $\operatorname{rank}$）** | **不可约显现余数 $\mathbf{R}$** | $\mathbb{F}_2$-域迹秩 **$12 \to 6 \to \mathbf{3}$**（$2^3 = \mathbf{8}'$）；相继完全正刘维尔转移秩 **$64 \to 8 \to \mathbf{1}$** | 母尺度新二进制极小圆弧体 $8'$、三维可见空间坐标与单支落锁输出 |
 | **折叠零空间 $\ker T$（零度 $\operatorname{nullity}$）** | **整除折叠熵商 $\mathbf{Q}$** | $\mathbb{F}_2$-域迹零度 **$0 \to 6 \to \mathbf{9}$**（$2^9 = \mathbf{512}$）；刘维尔零度 **$\mathbf{56} \to \mathbf{63}$**；十六元数 **$42$ 奇异模**（单轴零度 $4$，三维零度 $2368$；零积复合零度 $3584$） | 封存进微胞腹中的**粒子惯性静质量 $m_0$、内禀自旋、引力弯曲度规记忆与热力学熵商** |
-| **非奇异托底龙骨（$\operatorname{rank} \ge 1$）** | **防归零穿喉种子核** | $\mathbb{S}_{16}$ 保留 **$22 = 1 + 21$ 组满秩 $16$ 模**；域迹保秩 $3$；CPTP 保转移秩 $\ge 1$ | 阻止跌入秩 $0$ 虚无奇点；落锁的新 $8'$ 核直接充当下一代 $8' \to 64' \to 4096'$ 升维起点 |
+| **非奇异托底龙骨（$\operatorname{rank} \ge 1$）** | **防归零穿喉种子核** | $\mathbb{S}_{16}$ 保留 **$22 = 1 + 21$ 组满秩 $16$ 模**；域迹保秩 $3$；CPTP 保转移秩 $\ge 1$ | 阻止单次 $4096 \twoheadrightarrow 8'$ 降秩跌入秩 $0$ 虚无奇点；落锁的新 $8'$ 核直接充当下一代 $8' \to 64' \to 4096'$ 升维起点 |
 
 ::: {.viz src="rank-collapse-4096-sedenion-nullspace-mass-sandbox" preset="jet-nilpotent-rank-nullspace-mass" height="500"}
 从 $\eta^0$ 逐步切换到 $\eta^3$，可见二阶射流幂零移位的单轴秩沿 `[3, 2, 1, 0]` 递减，三轴张量中保留的方块也逐步减少。点击**全屏打开**，可查看三轴张量秩 `[27, 8, 1, 0]` 和精确域迹账本 $2^3 \times 2^9 = 8' \times 512 = 4096$（`NUM`）。在完整实验室切换到 `MODEL`，可查看将核与静质量 $m_0$、内禀自旋和引力曲率熵相联系的条件性诠释。
