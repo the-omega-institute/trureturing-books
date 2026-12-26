@@ -129,11 +129,11 @@ $$
 
 二值对照机用相邻两位表示一个记号，其中 `00` 表示空白。头从块的首位开始，有限控制记住首位并移向次位，读写次位并移回，再写首位。源指令左移或右移时，从首位向同一方向走两步，第一步同时写首位。若要留在本块，则先向右再移回。停机时读完次位就留在次位，带不改写，该位仍属于同一源块。按完成一条指令时的块布局计，每个已表示的源格占两个二值格，每条源指令至多用四个二值步。二值控制还要记录中间阶段和暂存位。
 
-**把参照带和 12 位字网络放在同一拍上比较。** 使用编译后的固定转移表、至多 4096 个状态，头两侧每个源记号各占一字。从编码后的构型开始，参照机的每条指令对应字网络的一拍，停机指令也如此。对任意有限燃料，字网络给出同样的停机决定位和完整编码带，或同样用尽燃料。解码还原源机的完整带，可沿用对该带的任何既定观察。
+**把参照带和 12 位字网络放在同一拍上比较。** 使用编译后的固定转移表、至多 4096 个状态，头两侧每个源记号各占一字。从编码后的构型开始，[参照机的每条指令对应字网络的一拍](lean:D5/S0/Computability/WordNetwork/Simulation.tick_encode)，停机指令也如此。对任意有限燃料，[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)给出同样的停机决定位和完整编码带，或同样用尽燃料。[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)还原源机的完整带，可沿用对该带的任何既定观察。[位串初始化](lean:D5/S0/Computability/WordNetwork/Simulation.initial_encode)与源机一致，[构型编码](lean:D5/S0/Computability/WordNetwork/Simulation.encode_config_valid)保持合法。
 
-**默认的二值前缀读出在停机时丢失信息。** [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9)给出六态四记号参照机。它唯一的停机发生在 $u_6$ 读到空白时，决定位为 `true`。从读写头开始读取连续二值记号，故每次停机的决定位和前缀组成同一个二元组 `(true, [])`。例如，从 $u_6$ 开始读空白，若右表在空白后分别取两个不同的二值记号，停机带不同，默认读出却相同。
+**默认的二值前缀读出在停机时丢失信息。** [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9)给出六态四记号参照机。它唯一的停机发生在 $u_6$ 读到空白时，决定位为 `true`。从读写头开始读取连续二值记号，故[每次停机的决定位和前缀](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt)组成同一个二元组 `(true, [])`。例如，从 $u_6$ 开始读空白，若右表在空白后分别取两个不同的二值记号，停机带不同，默认读出却相同。
 
-**非终止产生式段为空时，装载遇到了边界。** 只设一个字母 $a_1$、一个终止标签 $e_h$，间隔块数为零。按[源系统的规则，Neary 与 Woods 定义 2.2–2.3](https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf#page=6)，bi-tag 数据字 $e_h a_1$ 立即停机。字母仍有规则 $P(a_1)=a_1$，装载器省去的是非终止标签的产生式段。用 $c$ 表示空白、$\delta$ 表示分隔符，左侧从远到近是 $cgb\,\delta^7g^2\delta^9g^2\delta^4$，从头下起的右侧是 $b^{21}\delta b^3\delta b$。从位置 $0$ 和状态 $u_1$ 开始，按表 11 移动 960 次后，头在位置 $-28$，状态仍是 $u_1$。左边全是空白，此后每步写分隔符、左移并保持 $u_1$，因此该输入在任意有限燃料下都没有停机观察。这个边界属于上述装载约定。在指定输入域上建立 bi-tag 步对应，以及从停机带提取 bi-tag 结果，仍是 `OPEN`。
+**非终止产生式段为空时，装载遇到了边界。** 只设一个字母 $a_1$、一个终止标签 $e_h$，间隔块数为零。按[源系统的规则，Neary 与 Woods 定义 2.2–2.3](https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf#page=6)，bi-tag 数据字 $e_h a_1$ 立即停机。字母仍有规则 $P(a_1)=a_1$，[双侧装载器](lean:D5/S0/Computability/WordNetwork/Simulation.load_scans_data)将读头置于数据编码首部，此例省去非终止标签的产生式段。用 $c$ 表示空白、$\delta$ 表示分隔符，左侧从远到近是 $cgb\,\delta^7g^2\delta^9g^2\delta^4$，从头下起的右侧是 $b^{21}\delta b^3\delta b$。从位置 $0$ 和状态 $u_1$ 开始，按表 11 移动 960 次后，头在位置 $-28$，状态仍是 $u_1$。左边全是空白，此后每步写分隔符、左移并保持 $u_1$，因此[该输入在任意有限燃料下都没有停机观察](lean:D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.result)。这个边界属于上述装载约定。在指定输入域上建立 bi-tag 步对应，以及从停机带提取 bi-tag 结果，仍是 `OPEN`。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
