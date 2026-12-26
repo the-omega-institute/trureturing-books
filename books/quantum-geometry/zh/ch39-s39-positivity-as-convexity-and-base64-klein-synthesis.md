@@ -110,7 +110,7 @@
    \int_{\mathcal K^2}K\,dA=0,\qquad K_{\mathbb{RP}^2}=1,\qquad \int_{\mathbb{RP}^2}K\,dA=2\pi.
    $$
 
-   圆射影三维空间 $\mathbb{RP}^3=S^3(1)/\{\pm1\}$ 的环境截面曲率为 $1$。浸入其中的曲面满足高斯方程 $K=1+k_1k_2$，其中 $k_1,k_2$ 为相对局部单位法向的主曲率。全测地的 $\mathbb{RP}^2$ 截面有 $k_1=k_2=0$。换到同一环境中的任何光滑闭克莱因瓶，积分仍为零。八分片拼接则给出带锥点的内禀度量，八块面内合计 $4\pi$，四个锥点各补入 $-\pi$。[§39.11 的八面拼接](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) · [含锥点的高斯–博内公式，Troyanov §2.1](https://doi.org/10.1090/S0002-9947-1991-1005085-9)
+   圆射影三维空间 $\mathbb{RP}^3=S^3(1)/\{\pm1\}$ 的环境截面曲率为 $1$。浸入其中的曲面满足高斯方程 $K=1+k_1k_2$，其中 $k_1,k_2$ 为相对局部单位法向的主曲率。全测地的 $\mathbb{RP}^2$ 截面有 $k_1=k_2=0$。换到同一环境中的任何光滑闭克莱因瓶，积分仍为零。八分片拼接则给出带锥点的内禀度量，八块面内合计 $4\pi$，四个锥点各补入 $-\pi$。[§39.11 的八面拼接](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) · [含锥点的高斯–博内公式，Troyanov 命题 1](https://doi.org/10.1090/S0002-9947-1991-1005085-9)
 
 ::: {.viz src="positivity-convex-klein64-synthesis-sandbox" preset="liebmann-euclidean-saddle-vs-projective-convexity" height="540"}
 **两种闭曲面的高斯曲率。** 左侧沿玻璃瓶的指定路径采样 $K$。品红标出负曲率区，整瓶积分用网格作数值近似。右侧把单位球面的青色与紫色半球按对径点认同，画出常曲率 $+1$ 的射影平面。比较两侧的欧拉示性数 $0$ 与 $1$，即可解释为何曲率积分相差 $2\pi$。两幅画对应的高斯–博内读数均取经典曲面几何为依据。
