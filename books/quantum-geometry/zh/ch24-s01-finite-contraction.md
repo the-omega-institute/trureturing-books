@@ -4,7 +4,7 @@
 
 这里先比较两种不同的稳定机制。在连续区间 $[0, 1]$ 上，$\cos$ 的导数模长满足 $|\cos'\theta| = |\sin\theta| \le \sin 1 < 1$，因而它压缩任意两点之间的距离，迭代趋于唯一不动点。有限集合更新则只要求**不增加候选**：$U : \mathcal{P}(X) \to \mathcal{P}(X)$ 满足 $\forall A \subseteq X,\; U(A) \subseteq A$。这种向内筛除是序关系条件，不是度量压缩，也不要求 $U$ 保持任意两个集合之间的包含关系；有限性保证筛除过程终会停止。
 
-让我们在 Lean 模块 `D5/S1/FixedPoints/FiniteContractingStability` 中，严格建立这条离散收缩稳定化定理。请特别留意定理盒内完整保留的每一项前提（有限类型 `[Finite X]`、逐点子集收缩 `hU : ∀ A, U A ⊆ A` 与递推更新律 `hS : ∀ n, S (n + 1) = U (S n)`）及其双重结论：不仅序列必在至多 $|S_0|$ 步内抵达不动点 $U(S_N) = S_N$，而且在整个无穷时间轴上发生严格状态改变的步数总和也受到初始规模 $|S_0|$ 的精确上界约束！
+让我们在 Lean 模块 `D5/S1/FixedPoints/FiniteContractingStability` 中，严格建立这条离散收缩稳定化定理。请特别留意定理盒内完整保留的每一项前提（有限类型 `[Finite X]`、逐点子集收缩 `hU : ∀ A, U A ⊆ A` 与递推更新律 `hS : ∀ n, S (n + 1) = U (S n)`）及其双重结论：不仅序列必在至多 $|S_0|$ 步内抵达不动点 $U(S_N) = S_N$，而且在整个无穷时间轴上发生严格状态改变的步数总和也受到初始规模 $|S_0|$ 的上界约束（每步恰删去一个元素直至空集时取等，手工推导）！
 
 ::: {.theorem #thm-finite-contracting-updates-stabilize title="有限状态空间上收缩集合更新的稳定化与严格变化次数上界定理" lean="D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize"}
 设 $X$ 为有限类型（`[Finite X]`），$U : \operatorname{Set} X \to \operatorname{Set} X$ 为集合更新映射，$S : \mathbb{N} \to \operatorname{Set} X$ 为子集序列。若同时满足：
@@ -20,7 +20,7 @@
    S(n) = S(N) \qquad \bigl(\text{特别地 } U(S(N)) = S(N+1) = S(N)\bigr)\,;
    $$
 
-2. **严格变化步数的精确上界**：序列发生严格改变的时刻集合之基数不超过初始集合基数：
+2. **严格变化步数的上界**：序列发生严格改变的时刻集合之基数不超过初始集合基数：
 
    $$
    \bigl\{\, n \in \mathbb{N} \;\big|\; S(n + 1) \neq S(n) \,\bigr\}.\mathrm{ncard} \;\le\; (S(0)).\mathrm{ncard}.

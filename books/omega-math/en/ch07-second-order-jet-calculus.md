@@ -206,29 +206,39 @@ $$
 
 (under the opposite-sign convention $A := -a$, this reads $(1 - \alpha A)\,x = \bigl(1 + (1 - \alpha)A\bigr)\,x_0$). Because $a$ is pure imaginary, clearing denominators produces a left integer quaternion factor representing $1 + \alpha a$ whose scalar part is strictly positive ($q\cdot a.\mathrm{den} > 0$), hence whose squared norm is strictly nonzero; multiplying by its conjugate and dividing by that squared norm yields an explicit rational step `alphaSample α a x₀` for every finite rational weight $\alpha$. The following zero-axiom theorem governs the squared-norm drift exactly for arbitrarily large steps and arbitrary finite rational weights:
 
-::: {.theorem #thm-ch07-alpha-sampling-norm-drift title="Exact Spherical Norm-Drift Identity Under $\alpha$-Sampling" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift"}
-Let $\alpha \in \mathrm{IntRatio}$ be any finite rational sampling weight ($\alpha.\mathrm{Finite}$), let $a \in \mathrm{RationalQuaternion}$ be a pure-imaginary rational quaternion generator ($a.\mathrm{num}.w = 0$), and let $x_0 \in \mathrm{RationalQuaternion}$ be a unit initial quaternion ($x_0.\mathrm{IsUnit}$, i.e., $\lVert x_0\rVert^2 \equiv 1$). Setting $x := \operatorname{alphaSample}(\alpha, a, x_0)$ to be the explicit rational solution of $(1 + \alpha a)\,x = \bigl(1 - (1 - \alpha)a\bigr)\,x_0$, the squared-norm drift satisfies under `Omega.IntRatio.Equivalent`
+::: {.theorem #thm-ch07-alpha-sampling-norm-drift title="Exact Norm-Drift Identity for a Finite $\alpha$-Sampled Step" lean="D5/S3/Quantum/AURICOmega/RationalSpinor/WeightedStepNormDrift.weighted_step_norm_drift D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift"}
+Let $\alpha \in \mathrm{IntRatio}$ be any finite rational sampling weight ($\alpha.\mathrm{Finite}$), let $a \in \mathrm{RationalQuaternion}$ be a pure-imaginary rational quaternion generator ($a.\mathrm{num}.w = 0$), and let $x_0 \in \mathrm{RationalQuaternion}$ have any squared norm. All equalities below are understood under `Omega.IntRatio.Equivalent`.
 
-$$
-\lVert x\rVert^2 - 1 \;\equiv\; (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
-$$
+1. **Any initial state** ([`weighted_step_norm_drift`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/WeightedStepNormDrift.weighted_step_norm_drift)): if $x \in \mathrm{RationalQuaternion}$ satisfies the step equation $(1 + \alpha a)\,x = \bigl(1 - (1 - \alpha)a\bigr)\,x_0$, then
+
+   $$
+   \lVert x\rVert^2 - \lVert x_0\rVert^2 \;\equiv\; (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+   $$
+
+2. **The explicit step from a unit state** ([`alpha_sampling_norm_drift`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift)): if $x_0.\mathrm{IsUnit}$ (that is, $\lVert x_0\rVert^2 \equiv 1$), the explicit step $x := \operatorname{alphaSample}(\alpha, a, x_0)$ satisfies
+
+   $$
+   \lVert x\rVert^2 - 1 \;\equiv\; (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+   $$
 :::
 
 ::: {.proof}
-Write the finite weight $\alpha$ as a fraction $p/q$ with $q = \mathrm{den} > 0$. Since $a.\mathrm{num}.w = 0$, the cleared left factor $l := q\cdot a.\mathrm{den} + p\,a.\mathrm{num}$ has strictly positive scalar part $q\cdot a.\mathrm{den} > 0$, whence $\lVert l\rVert^2 > 0$ and $\bar{l} l = l\bar{l} = \lVert l\rVert^2$. Left-multiplying by $\bar{l}$ over the extra denominator $\lVert l\rVert^2$ therefore produces an explicit solution $x$ satisfying the cleared equation $l\cdot b = r\cdot c$, where $b := x_0.\mathrm{den}\cdot x.\mathrm{num}$, $c := x.\mathrm{den}\cdot x_0.\mathrm{num}$, and $r := q\cdot a.\mathrm{den} + (p - q)\,a.\mathrm{num}$. Rearranging gives $(q\cdot a.\mathrm{den})(b - c) + a.\mathrm{num}\cdot v = 0$ with $v := p b + (q - p)c$. Taking the integer dot product with $v$ and applying pure-imaginary orthogonality $\langle a.\mathrm{num}\cdot v,\, v\rangle = a.\mathrm{num}.w\lVert v\rVert^2 = 0$ cancels $q\cdot a.\mathrm{den} \neq 0$ to yield $\langle b - c,\, v\rangle = 0$. Substituting into the integer polarization identity
+Write the finite weight $\alpha$ as a fraction $p/q$ with $q = \mathrm{den} > 0$. Since $a.\mathrm{num}.w = 0$, the cleared left factor $l := q\cdot a.\mathrm{den} + p\,a.\mathrm{num}$ has strictly positive scalar part $q\cdot a.\mathrm{den} > 0$, whence $\lVert l\rVert^2 > 0$ and $\bar{l} l = l\bar{l} = \lVert l\rVert^2$. Left-multiplying by $\bar{l}$ over the extra denominator $\lVert l\rVert^2$ therefore produces an explicit solution of the step equation. Every solution $x$ satisfies the cleared equation $l\cdot b = r\cdot c$, where $b := x_0.\mathrm{den}\cdot x.\mathrm{num}$, $c := x.\mathrm{den}\cdot x_0.\mathrm{num}$, and $r := q\cdot a.\mathrm{den} + (p - q)\,a.\mathrm{num}$. Rearranging gives $(q\cdot a.\mathrm{den})(b - c) + a.\mathrm{num}\cdot v = 0$ with $v := p b + (q - p)c$. Taking the integer dot product with $v$ and applying pure-imaginary orthogonality $\langle a.\mathrm{num}\cdot v,\, v\rangle = a.\mathrm{num}.w\lVert v\rVert^2 = 0$ cancels $q\cdot a.\mathrm{den} \neq 0$ to yield $\langle b - c,\, v\rangle = 0$. Substituting into the integer polarization identity
 
 $$
 q\bigl(\lVert b\rVert^2 - \lVert c\rVert^2\bigr) \;=\; (q - 2p)\lVert b - c\rVert^2 + 2\langle b - c,\, v\rangle
 $$
 
-yields $\lVert x\rVert^2 - \lVert x_0\rVert^2 \equiv (1 - 2\alpha)\lVert x - x_0\rVert^2$, and substituting the unit initial condition $\lVert x_0\rVert^2 \equiv 1$ closes the proof with zero axioms. The full proof is checked by the Lean kernel.
+yields $\lVert x\rVert^2 - \lVert x_0\rVert^2 \equiv (1 - 2\alpha)\lVert x - x_0\rVert^2$. This is part 1. Applying it to the explicit step and substituting $\lVert x_0\rVert^2 \equiv 1$ gives part 2. The full proof is checked by the Lean kernel.
 :::
 
-By [@thm-ch07-alpha-sampling-norm-drift], for every non-stationary step ($x \neq x_0$) from a unit state, the sign of $1 - 2\alpha$ decides whether the squared norm grows or shrinks. Under repeated stepping the initial state is no longer a unit, and one uses the general form valid for every $x_0$ (manual derivation: take squared norms on both sides of the step equation, with $a$ the pure-imaginary generator of that step)
+By part 1 of [@thm-ch07-alpha-sampling-norm-drift], for every non-stationary step ($x \neq x_0$), the sign of $1 - 2\alpha$ decides whether the squared norm grows or shrinks. The initial state need not be a unit, so the identity applies at every step of a repeated evolution. Taking squared norms on both sides of the step equation also gives the ratio at each step (manual derivation)
 
 $$
-\lVert x\rVert^2 = \frac{1 + (1 - \alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}\,\lVert x_0\rVert^2, \qquad \lVert x\rVert^2 - \lVert x_0\rVert^2 = (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+\lVert x\rVert^2 = \frac{1 + (1 - \alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}\,\lVert x_0\rVert^2.
 $$
+
+With $\alpha = 0$ and $a = \mathbf{i}$, two steps from $1$ reach $1 - \mathbf{i}$ and then $-2\mathbf{i}$, with squared norms $1, 2, 4$. The second step no longer starts from a unit state, yet its increment $2$ still equals $\lVert -1 - \mathbf{i}\rVert^2$. The generator must be pure imaginary: $\alpha = 0$ and $a = x_0 = 1$ give $x = 0$, and part 1 would then read $-1$ on the left and $1$ on the right. The strict records of both cited declarations have axioms `[]`, and their official records list `propext`.
 
 The three sampling rules behave as follows:
 
