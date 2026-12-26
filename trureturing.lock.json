@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "79f8e66022c423a194bd6665bb4d01436c0328ac",
-  "pinned_at": "2026-12-26T03:40:44Z",
+  "pinned_at": "2026-12-26T04:19:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13107,6 +13107,19 @@
       "statement_id": "sha256:2795ffaf736504ca42e12c8dd57a3ad035feb91ef49770fe1171af554063d2e1",
       "line": 704,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/IntervalRowFiber.grouped_root_height_attained": {
+      "module": "D5/S3/Combinatorics/Polycubes/IntervalRowFiber",
+      "name": "D5.S3.Combinatorics.Polycubes.IntervalRowFiber.grouped_root_height_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:1ed2d3104a57897ab4520d97e06e26a0a55e679eaf94f23f381d8784ba8ae0bb",
+      "line": 354,
+      "signature": "theorem grouped_root_height_attained (rows : Fin (m + 1) → ↥cover) (r : ℕ) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (b : Fin m → ℤ) (nonempty : (boxFiber (groupEdges rows r) b (groupCapacity r)).Nonempty) : ∃ z : ↥(groups cover) → ℤ, groupEdges rows r *ᵥ z = b ∧ (∀ g, 0 ≤ z g ∧ z g ≤ groupCapacity r g) ∧ ∀ y ∈ boxFiber (groupEdges rows r) b (groupCapacity r), (∑ g, y g) ≤ ∑ g, (z g : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
