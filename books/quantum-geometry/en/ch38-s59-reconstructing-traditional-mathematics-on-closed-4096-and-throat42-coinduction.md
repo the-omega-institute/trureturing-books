@@ -29,6 +29,10 @@ The [count by rank](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.idempote
 The $125$ idempotent projections $P \star P = P$ and Boolean core $\mathcal{B}_8$ (`NUM` / `MODEL`): on the violet $\mathbb{F}_4^3$ lattice, cyan "Image" blocks stay fixed on a second projection ($16 / 64$ points at default $P = 1282$), magenta "Projection" arrows collapse outer corners onto the flat (switching to $Q$ with ringed intersection sites on $\mathcal{B}_8$), and amber "Selection" marks the projected image of $42$ ($\kappa_6(42) = 42$); compare $42, 104, 1282, 1344$, and $\mathcal{B}_8 \cdot 320$.
 :::
 
+<a id="ch38-two-code-word-control"></a>
+
+**Two ordinary codes can select a whole operation.** With the extra half swap and whole-word XOR, ordinary code `0` selects the first word and `21` selects the second. The selected word can then act on any ordinary input. The [construction in §38.58.2.2](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md#ch38-halfword-selector) explains the four NAND results and the selection of `42` or `2730`. This Boolean encoding uses ordinary words and an extra operation. The idempotent lattice above uses its point-fixing projections and their composition.
+
 **Are the coordinate axes forced?** Whenever two of the `125` images above meet, the image of the composite is exactly their intersection: composition is "and". But all these images are parallel to the coordinate axes. Replace the per-axis multipliers by $3\times3$ matrices over $\mathbb{F}_4$, and each of the `288` oblique lines and `72` oblique planes becomes the image of an idempotent affine map as well, with `16` such projections to choose from for each line and each plane. Can a clever choice make composition return the intersection for oblique images too?
 
 ::: {.remark #rem-ch38-one-frame-intersections title="When composition always computes the intersection: one set of axes at each point (derived by hand)"}
