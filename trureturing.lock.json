@@ -31341,6 +31341,17 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/BodyNormalRegistration.body_normal_heap": {
+      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRegistration",
+      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRegistration.body_normal_heap",
+      "kind": "theorem",
+      "statement_id": "sha256:87a16d7d8e35202c624f9f033edbca7ce97dcb6faa985306645129db501dc917",
+      "line": 186,
+      "signature": "public theorem body_normal_heap (s : Int) (q : Quaternion) (h : Eq (transverseSquare q) (s.mul s)) : Eq (Ternion.triad ⟨s.neg,q.x,q.y,q.z⟩ q Quaternion.one) (bodyNormal s q)",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_right_join_iff": {
       "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
       "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.normal_right_join_iff",
@@ -31684,6 +31695,83 @@
       "line": 56,
       "signature": "public theorem half_beat_gram_data : let two",
       "axioms": []
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_dot": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.meridian_reflect_dot",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 134,
+      "signature": "public theorem meridian_reflect_dot (q : Quaternion) : Eq ((meridianReflect q).dot (meridianReflect q)) ((imaginarySquare q).mul (q.dot q))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_gram_change": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.meridian_reflect_gram_change",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 184,
+      "signature": "public theorem meridian_reflect_gram_change (p q : Quaternion) : let b",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_heap": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.meridian_reflect_heap",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 213,
+      "signature": "public theorem meridian_reflect_heap (q : Quaternion) : Eq (meridianReflect q) (Ternion.triad (imaginaryPart q) q Quaternion.one)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_kappa_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.meridian_reflect_kappa_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 259,
+      "signature": "public theorem meridian_reflect_kappa_iff (p q : Quaternion) (hp : p.Nonzero) (hq : q.Nonzero) (hb : Not (Eq (imaginarySquare p) Int.zero)) (hd : Not (Eq (imaginarySquare q) Int.zero)) : let H",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_ray_twice": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.meridian_reflect_ray_twice",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 249,
+      "signature": "public theorem meridian_reflect_ray_twice (q : Quaternion) (ha : Not (Eq q.w Int.zero)) (hb : Not (Eq (imaginarySquare q) Int.zero)) : Ternion.RayEquiv (meridianReflect (meridianReflect q)) q",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_twice": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.meridian_reflect_twice",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 122,
+      "signature": "public theorem meridian_reflect_twice (q : Quaternion) : Eq (meridianReflect (meridianReflect q)) (Quaternion.scale (q.w.mul (imaginarySquare q)) q)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.radial_invariant_eq_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.radial_invariant_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 160,
+      "signature": "public theorem radial_invariant_eq_iff (a b c d : Int) : Iff (Eq (radialCross a b c d) (radialCross c d a b)) (Or (Eq (a.mul d) (b.mul c)) (Eq (b.mul d) (a.mul c)))",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/HalfBeatConnector.two_half_beat_closure": {
       "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
