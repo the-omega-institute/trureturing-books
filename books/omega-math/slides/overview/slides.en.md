@@ -186,8 +186,8 @@ section: "Volume V"
 <div class="body">
   <h2 class="t">The computable horizon and <em>adelic product closure</em></h2>
   <p class="lead">Finite continued fractions give approximation certificates that can be checked step by step. Prime escape produces a witness outside any finite list.</p>
-  <TheoremCard class="compact mt" label="Theorem 13.3" title="Euclidean prime escape" cite="thm-ch13-euclid-prime-escape" gid="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape">
-    <p>Let <Tex t="s" /> be a finite list of natural numbers with product <Tex t="P>0" />. There is a prime <Tex t="p" /> with <Tex t="p\mid(P+1)" /> and <Tex t="p\notin s" />.</p>
+  <TheoremCard class="compact mt" label="Theorem 13.3" title="Euclidean prime escape" cite="thm-ch13-euclid-prime-escape" gid="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos">
+    <p>Let <Tex t="s" /> be a finite list of natural numbers with product <Tex t="P" />. A prime <Tex t="p" /> with <Tex t="p\mid(P+1)" /> and <Tex t="p\notin s" /> exists if and only if <Tex t="P>0" />.</p>
   </TheoremCard>
   <div class="card mt">
     <h4>Adelic product · Chapter 14</h4>

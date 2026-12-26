@@ -117,7 +117,7 @@ $$
    \forall i, j \in V,\qquad \bigl(i = j \lor G.\operatorname{Adj}(i, j)\bigr) \;\Longrightarrow\; B_{ij} = A_{ij};
    $$
 
-5. **任意概念读出映射下的典型概念纤维依赖和分解**（[`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)）：对任意源类型 $X$、基坐标类型 $B$ 与概念读出映射 $q_C : \operatorname{Concept} X B$，记各基坐标 $b \in B$ 上的概念余纤维为 $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(\lambda x : X \Rightarrow q_C(x) = b)$，则 $X$ 与全体余纤维依赖和之间的类型等价非空：
+5. **任意概念读出映射下的概念纤维依赖和分解**（[`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)）：对任意源类型 $X$、基坐标类型 $B$ 与概念读出映射 $q_C : \operatorname{Concept} X B$，记各基坐标 $b \in B$ 上的概念余纤维为 $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(\lambda x : X \Rightarrow q_C(x) = b)$，则 $X$ 与全体余纤维依赖和之间的类型等价非空：
 
    $$
    \operatorname{Nonempty}\!\left(X \;\simeq\; \sum_{b : B} \operatorname{ConceptFiber}(q_C, b)\right).

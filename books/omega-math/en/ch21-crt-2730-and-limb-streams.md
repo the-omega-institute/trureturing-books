@@ -76,7 +76,25 @@ $$
 with componentwise addition and multiplication on the right.
 :::
 
-Since every $p$ divides $M$, the map $\Phi$ does not depend on the chosen representative, and since taking remainders respects addition, subtraction and multiplication, $\Phi$ is a ring homomorphism. The real problem is the reverse direction: given any five remainders, is there such an $n$, and how many are there? For any finite family of moduli this question has a complete answer.
+Since every $p$ divides $M$, the map $\Phi$ does not depend on the chosen representative, and since taking remainders respects addition, subtraction and multiplication, $\Phi$ is a ring homomorphism.
+
+The divisibility condition cannot be relaxed. Try $4$, which does not divide $2730$. The numbers $0$ and $2730$ both leave remainder $0$ modulo $2730$, but modulo $4$ they leave $0$ and $2$. So no rule can obtain the remainder modulo $4$ from the remainder modulo $2730$, or even decide whether $4$ divides the number. For any two positive moduli the line falls exactly at divisibility:
+
+::: {.theorem #thm-om-appd-remainder-readout title="When One Remainder Determines Another" lean="D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.remainder_determined_iff_dvd D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.zero_remainder_testable_iff_dvd"}
+Let $m,d$ be positive integers. The following three statements are equivalent:
+
+1. $d\mid m$;
+2. there is a function $f:\mathbb N\to\mathbb N$ such that $f(t\bmod m)=t\bmod d$ for every natural number $t$;
+3. there is a predicate $A$ on the natural numbers such that, for every natural number $t$, $A(t\bmod m)$ holds if and only if $t\bmod d=0$.
+:::
+
+::: {.proof}
+If $d\mid m$, then $(t\bmod m)\bmod d=t\bmod d$, so taking one more remainder gives the required $f$ and $A$. Conversely, $0$ and $m$ both leave remainder $0$ modulo $m$, so $f$ or $A$ gives the same answer for both. Since $d\mid0$, it follows that $d\mid m$. The full proof is checked by the Lean kernel.
+:::
+
+Part 3 asks only whether the remainder is zero, which is less than Part 2 asks, yet the condition is no weaker. On the strict side the two cited declarations use only `OmegaInit` and `OmegaMath` and have axiom list `[]`; on the official side they record `propext`. Applied to primes, the theorem says that the prime moduli whose remainders can be obtained from the remainder modulo $2730$ are exactly the five in $\mathcal P$ (read off from the prime factorization of $2730$, `by direct algebraic derivation`).
+
+Return to $\Phi$. The real problem is its reverse direction: given any five remainders, is there an integer $n$ that produces them, and how many are there modulo $2730$? For any finite family of moduli this question has a complete answer.
 
 ::: {.theorem #thm-om-appd-crt-gluing title="Gluing a Finite Family of Congruences" lean="D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"}
 Let $I$ be a finite index set. For each $i\in I$ let $m_i$ be a natural-number modulus and $a_i$ an integer, where $\mathbb Z/0\mathbb Z$ means $\mathbb Z$. Then:
@@ -292,6 +310,8 @@ For a nonzero integer $n$ and $p\in\mathcal P$, channel $p$ reads $0$ exactly wh
 - $n=42$: channels $2,3,7$ read zero, matching $\lvert42\rvert_2=\tfrac12$, $\lvert42\rvert_3=\tfrac13$ and $\lvert42\rvert_7=\tfrac17$, whose product with the flat absolute value $42$ is $1$.
 - $n=2$ and $n=2732=2^2\cdot683$: they differ by $2730$ and share the residue tuple $(0,2,2,2,2)$, yet $\lvert2\rvert_2=\tfrac12$ while $\lvert2732\rvert_2=\tfrac14$. The window shows whether $2$ divides $n$, but not to what order.
 - $n=31$: the residue tuple $(1,1,1,3,5)$ has no zero entry and all five norms equal $1$. The factor $\lvert31\rvert_{31}=\tfrac1{31}$ that actually balances $31$ lies outside the window.
+
+The boundary of the window can be stated exactly. With $m=2730$, [@thm-om-appd-remainder-readout] says that, for a positive integer $d$, the residue of a natural number $n$ modulo $2730$ alone can decide whether $d$ divides $n$ if and only if $d\mid2730$. The five residues and the residue modulo $2730$ also determine each other ([@ex-om-appd-crt-ring-iso], `by direct algebraic derivation`). So the five residues alone can decide whether $d\mid n$ under the same condition, if and only if $d\mid2730$ (combining the two steps is `by direct algebraic derivation`). They reveal whether $2\mid n$ and whether $42\mid n$, but not whether $4\mid n$ or $31\mid n$.
 
 ::: {.remark #rem-om-appd-adelic-window title="Where the Finite Case Ends and the Adelic Statement Begins"}
 Let $\widehat{\mathbb Z}=\prod_p\mathbb Z_{(p)}^\wedge$ be the product, over all primes $p$, of the rings of $p$-adic integers $\mathbb Z_{(p)}^\wedge$. A standard fact (`literature result`) gives $\widehat{\mathbb Z}/2730\widehat{\mathbb Z}\cong\mathbb Z/2730\mathbb Z$, which [@ex-om-appd-crt-ring-iso] then splits into five finite fields. In this sense the five-channel ring is one finite quotient of the ring of finite integral adeles.

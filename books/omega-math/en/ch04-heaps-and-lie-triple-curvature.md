@@ -6,7 +6,7 @@ How many independent reading directions and how many states does a noncommutativ
 
 In Volume I ([Chapter 1](ch01-axiom-omega-and-cic.md) through [Chapter 3](ch03-canonical-ternion-manifold.md)), we built a zero-axiom, infinity-free, transcendental-free arithmetic from bare CIC using homogeneous projective pairs and canonical integer quaternions. Yet the moment one tries to do algebra directly on this curved three-dimensional carrier, two habits inherited from flat linear algebra break down. First, vector addition $\mathbf{a} + \mathbf{b}$ silently presupposes a privileged origin $\mathbf{0}$ and flat tangent superposition: adding two points on the unit sphere immediately pierces the shell unless the angle between them is exactly $120^\circ$. Second, the projective reading on integer quaternions identifies $p$ and $-p$. It therefore loses the $720^\circ$ period of a signed spinor.
 
-This chapter resolves both obstructions and lays the nonlinear rational foundation of Volume II. We abolish origin-dependent flat addition in favor of origin-free heaps and their anchored group decompositions, together with the unique displacement formula that converts readings between base points, in which the order of multiplication matters; we pass from first-order commutators to the second-order "relation of relations"—the Lie triple system bracket—locking its three algebraic axioms (antisymmetry, Jacobi/Bianchi, and ternary derivation) and constant unit sectional curvature $K \equiv +1$ via zero-axiom kernel theorems in `OmegaInit` and `OmegaMath` without Christoffel symbols or charts; we establish the exact algebraic separation between projective ray feature rank $10$ and signed primitive Pythagorean spinor (`PythSpinor`) feature rank $5$, certifying the Pythagorean norm closure of the stereographic Cayley lift, the universal quadratic kernel bridge, and the six-beat $720^\circ$ double-cover orbit witness of `g120_spin` as zero-axiom kernel theorems; and we close by anchoring the spinor ray kernel, Hopf projection, and bilateral two-point homogeneity to frozen classical-shadow kernel theorems, and by writing down integer bilateral rotors that turn one nonzero integer quaternion into any other of the same length that is not its antipode.
+This chapter resolves both obstructions and lays the nonlinear rational foundation of Volume II. We abolish origin-dependent flat addition in favor of origin-free heaps and their anchored group decompositions, together with the unique displacement formula that converts readings between base points, in which the order of multiplication matters; we pass from first-order commutators to the second-order "relation of relations"—the Lie triple system bracket—locking its three algebraic axioms (antisymmetry, Jacobi/Bianchi, and ternary derivation) and constant unit sectional curvature $K \equiv +1$ via zero-axiom kernel theorems in `OmegaInit` and `OmegaMath` without Christoffel symbols or charts; we establish the exact algebraic separation between projective ray feature rank $10$ and signed primitive Pythagorean spinor (`PythSpinor`) feature rank $5$, certifying the five-square form of the signed spinor kernel, the Pythagorean norm closure of the stereographic Cayley lift, the universal quadratic kernel bridge, and the six-beat $720^\circ$ double-cover orbit witness of `g120_spin` as zero-axiom kernel theorems; and we close by anchoring the spinor ray kernel, Hopf projection, and bilateral two-point homogeneity to frozen classical-shadow kernel theorems, and by writing down integer bilateral rotors that turn one nonzero integer quaternion into any other of the same length that is not its antipode.
 
 ## 4.1 Abolishing Flat Addition: Origin-Free Heaps and Anchored Groups
 
@@ -592,10 +592,50 @@ The polynomial identity $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^
 Writing $v_i = p_i / r_i \in S^3(\mathbb{Q})$, the signed spinor kernel is immediately a linear inner product in five-dimensional rational space $\mathbb{Q}^5$:
 
 $$
-\kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5},
+\kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5}.
 $$
 
-capping the rank of every finite spinor Gram matrix universally at **$5$** (hand derivation; for the five-dimensional feature representation of the same reading on all real unit quaternions, see [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)). Because $p_i \cdot p_i = r_i^2$, the linear rescale $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ squares directly to the projective kernel without square roots, establishing the **universal quadratic kernel bridge**:
+Let $(1, v_i)$ be row $i$ of a matrix $V$. The Gram matrix of any finite family of spinors is then $\frac{1}{2}VV^{\top}$. Since $V$ has only five columns, the rank of every such Gram matrix is at most **$5$** (one further hand step from the five-dimensional formula; for the five-dimensional feature representation of the same reading on all real unit quaternions, see [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)).
+
+The same factorization turns every weighted energy into a sum of squares. Take the three spinors $\mathbf 1, -\mathbf 1, \mathbf i$ with weights $1, 1, -2$. Adding pair by pair, the diagonal gives $1 + 1 + 4 = 6$, the reading between $\pm\mathbf 1$ is $0$, and each of them reads $\frac{1}{2}$ against $\mathbf i$, so those two pairs contribute $-4$ in total. The energy is $2$. The sum of squares needs only five totals: the weights, the scalar parts, the $\mathbf j$ parts and the $\mathbf k$ parts all add to $0$, and the $\mathbf i$ parts add to $-2$, giving $\frac{1}{2}(-2)^2 = 2$. Now split the weight of $\mathbf i$ into $-1$ on each of $\pm\mathbf i$. All five totals vanish, and so does the energy. Nonzero weights can produce zero energy, but never negative energy.
+
+::: {.theorem #thm-ch04-spinor-five-squares title="Five Squares, Nonnegative Gram Energy, and Six Rational Coordinates of the Signed Spinor Kernel" lean="D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin"}
+Here a `PythSpinor` consists of an integer quaternion numerator $\mathbf{p}$ and a positive integer radius $r$ with $\lVert\mathbf{p}\rVert^2 = r^2$; it need not be in lowest terms. For $u = (\mathbf{p};\, r)$ write $(w_u, x_u, y_u, z_u) := \mathbf{p}/r$.
+
+1. **Five squares** ([`kappa_spin_five_squares`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares)): for all $u, t : \mathrm{PythSpinor}$,
+
+   $$
+   \kappa_{\mathrm{spin}}(u, t) = K(u, t) := \frac{1}{2}\bigl(1 + w_u w_t + x_u x_t + y_u y_t + z_u z_t\bigr);
+   $$
+
+   and for every sequence of spinors $u_0, u_1, \dots$, all rational weights $c_0, c_1, \dots$ and every $n \in \mathbb{N}$, with all sums over $0 \le i, j < n$,
+
+   $$
+   \sum_{i, j} c_i c_j K(u_i, u_j) = \frac{1}{2}\left[\Bigl(\sum_i c_i\Bigr)^2 + \Bigl(\sum_i c_i w_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i x_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i y_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i z_{u_i}\Bigr)^2\right].
+   $$
+
+2. **Nonnegative energy** ([`kappa_spin_gram_nonnegative`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative)): for the same arbitrary $u_i$, $c_i$ and $n$,
+
+   $$
+   \sum_{i, j} c_i c_j\, \kappa_{\mathrm{spin}}(u_i, u_j) \ge 0.
+   $$
+
+3. **Six rational coordinates** ([`feature_dot_eq_kappa_spin`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin)): set
+
+   $$
+   F(u) := \Bigl(\tfrac{1}{2},\, \tfrac{1}{2},\, \tfrac{w_u + x_u}{2},\, \tfrac{w_u - x_u}{2},\, \tfrac{y_u + z_u}{2},\, \tfrac{y_u - z_u}{2}\Bigr) \in \mathbb{Q}^6.
+   $$
+
+   Then the ordinary dot product satisfies $F(u) \cdot F(t) = \kappa_{\mathrm{spin}}(u, t)$ for all $u, t : \mathrm{PythSpinor}$.
+:::
+
+::: {.proof}
+Substituting $\mathbf{p}/r$ gives the first formula of part 1. The kernel $K$ is half a sum of five products, and the weighted double sum of each product is the square of one total. This gives the second formula, and the energy is therefore nonnegative. Part 3 uses $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$ and $\frac{a + b}{2}\cdot\frac{c + d}{2} + \frac{a - b}{2}\cdot\frac{c - d}{2} = \frac{1}{2}(ac + bd)$. The full proof is checked by the Lean kernel.
+:::
+
+Part 3 removes the factor $\frac{1}{2}$ in front of the five-dimensional formula at the cost of one more coordinate, and that cost cannot be avoided (hand derivation). If some map $f:\mathrm{PythSpinor}\to\mathbb{Q}^5$ gave $\kappa_{\mathrm{spin}}(u, t) = f(u)\cdot f(t)$ for all $u, t$, the Gram determinant of any five spinors would be the square of a rational number. The five spinors of [@ex-ch04-rank10-rank5-and-720-orbit] have determinant $\frac{1}{32}$, which is not a rational square. Fewer coordinates reduce to five by padding with zeros. Six is therefore the least number of coordinates when both spinors use the same rational coordinate map and the ordinary dot product gives the reading for all $u, t$. Five coordinates suffice under each of three relaxations: with different maps on the two sides, take $\frac{1}{2}(1, v)$ and $(1, v)$; with real coordinates, take $\frac{1}{\sqrt2}(1, v)$ on both sides; with a weighted dot product, the five-dimensional formula itself serves. The feature rank is still $5$. The strict records of these three declarations use only `OmegaInit` and `OmegaMath` with axioms `[]`. Their official records list `propext`, and the theorem badge reads the official record.
+
+Now turn to the projective layer. Because $p_i \cdot p_i = r_i^2$, the linear rescale $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ squares directly to the projective kernel without square roots, establishing the **universal quadratic kernel bridge**:
 
 $$
 \kappa_{\mathrm{proj}}(p_1, p_2) = \frac{\langle p_1, p_2\rangle^2}{r_1^2 r_2^2} = \bigl(2\kappa_{\mathrm{spin}}(u_1, u_2) - 1\bigr)^2.
@@ -728,6 +768,14 @@ Parts 1 and 2 follow from direct polynomial expansion in quaternion coordinates.
 :::
 
 The converse of part 3 also holds: every bilateral translation $z \mapsto pzq$ preserves $\kappa$ ([`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul), likewise built on Mathlib, with no axiom measurement in its frozen record and the three standard axioms as the permitted upper bound). Thus $\kappa(x, y) = \kappa(x', y')$ if and only if some bilateral translation carries $x$ to $x'$ and $y$ to $y'$ simultaneously, so the value of $\kappa$ completely classifies the orbits of point pairs under bilateral translations.
+
+On rational unit spinors the bilateral action can be carried out directly on the six coordinates of [@thm-ch04-spinor-five-squares]. Given any $h \in \mathbb{Q}^6$, keep the first two coordinates. Recover a rational quaternion $q$ from the last four by taking the sum and difference of each pair, replace $q$ by $a q \bar b$, and write it back as half the sum and half the difference of each pair. Call this operation $A_{a, b}$. For all $a, b, u : \mathrm{PythSpinor}$ and all $h, h' \in \mathbb{Q}^6$ ([`bilateral_action_preserves_dot`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.bilateral_action_preserves_dot)),
+
+$$
+A_{a, b}F(u) = F(a u \bar b), \qquad A_{a, b}h \cdot A_{a, b}h' = h \cdot h' .
+$$
+
+For example, $a = \mathbf i$ and $b = \mathbf j$ send $u = \mathbf 1$ to $-\mathbf k$. The coordinates change from $\bigl(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, 0, 0\bigr)$ to $\bigl(\frac{1}{2}, \frac{1}{2}, 0, 0, -\frac{1}{2}, \frac{1}{2}\bigr)$, and each vector has dot product $1$ with itself. The second identity holds for all rational six-vectors, including those that are not coordinates of a spinor. Together with part 3 of [@thm-ch04-spinor-five-squares], the two identities give $\kappa_{\mathrm{spin}}(a u \bar b, a t \bar b) = \kappa_{\mathrm{spin}}(u, t)$ (hand derivation). The strict record of this declaration has axioms `[]`, and its official record lists `propext`. It concerns rational spinors only and stands beside `kappa_mul_mul` on the real carrier above.
 
 Explore the stereographic Cayley lift $\Phi(a, b, c, d)$ and the full six-beat $720^\circ$ double-cover orbit of `g120_spin = (1, 1, 1, 1; 2)` ([@thm-ch04-g120-spin-six-beat-orbit]) live in the interactive card below: tune the integer inputs $(a, b, c, d)$ to watch every lifted spinor satisfy $w^2 + x^2 + y^2 + z^2 = r^2$ identically, then step beat by beat through $g^n$ to see $\kappa_{\mathrm{spin}}$ drop to $0$ at beat $3$ ($360^\circ$) even as the quadratic bridge $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ snaps back to $1$, closing genuinely at beat $6$ ($720^\circ$).
 
