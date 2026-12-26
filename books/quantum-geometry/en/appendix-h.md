@@ -399,7 +399,8 @@ The readout $\lfloor\varphi^l x\rfloor$ of level $l$ shows only which cell $[m/\
 
 - let $0\le a<b$. If $\varphi^l(b-a)\ge1$, level $l$ separates the two numbers; for no $l$ can the constant $1$ be lowered, even if all earlier levels are used as well;
 - if moreover $b<1$ and $b\ge\varphi^{-l}$, then $\varphi^l(b-a)\ge\varphi^2/3$ already guarantees that level $l$ or some earlier level separates them; $\varphi^2/3$ is the smallest constant that works for every $l$ at once;
-- levels $0$ through $N$ produce exactly $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ distinct readout strings on $[0,1)$.
+- levels $0$ through $N$ produce exactly $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ distinct readout strings on $[0,1)$;
+- at the scale $\lambda^3=\lambda^2+1$ ($\lambda=1.4655\ldots$, the scale at which $S=\{1,3\}$ refines exactly; see [@rem-ch38-exact-refinement-of-nested-grids]) the constant of the previous item returns to $1$: for every $C<1$ there are $l$ and $0\le a<b<1$ with $b\ge\lambda^{-l}$ and $\lambda^l(b-a)\ge C$ such that none of the levels $0$ through $l$ separates the two numbers.
 
 Rescale so that a cell of level $l$ has length $1$. The boundaries of levels $0$ through $l$ become the numbers $m\varphi^j$ ($0\le j\le l$, $m\ge 1$), and $[0,1)$ becomes $[0,\varphi^l)$. Any $m\varphi^j$ below $\varphi^l$ has $j<l$, so within this range all $j\ge 0$ may be allowed. Boundaries with different $j$ never coincide, because nonzero integer powers of $\varphi$ are irrational. Two numbers that no level up to $l$ separates lie in one half-open interval between consecutive boundaries. Taking integer parts shows that a difference of at least one cell is separated by level $l$ itself; taking $a=0$ and letting $b$ approach $\varphi^{-l}$ from below shows that the constant $1$ cannot be lowered.
 
@@ -409,7 +410,37 @@ Rescale so that a cell of level $l$ has length $1$. The boundaries of levels $0$
 
 *The number of readout strings.* Every readout is nondecreasing in $x$, so different cells give different strings. The interior of $[0,1)$ contains no boundary of level $0$ and $\lfloor\varphi^l\rfloor$ boundaries of each level $l\ge 1$, all distinct, so levels $0$ through $N$ give $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ strings. From $L_l=\varphi^l+(-1/\varphi)^l$ we get $\lfloor\varphi^l\rfloor=L_l$ for odd $l$ and $\lfloor\varphi^l\rfloor=L_l-1$ for even $l\ge 2$, and $\sum_{l=1}^{N}L_l=L_{N+2}-3$ yields $L_{N+2}-2-\lfloor N/2\rfloor$. The sequence is OEIS A020956 (at index $N+1$).
 
-References: Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. "Problem 3173." *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. "A020956." *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
+*The scale of $\{1,3\}$.* Let $\lambda>1$ satisfy $\lambda^3=\lambda^2+1$ and put $u=1/\lambda$, so that $u^3=1-u$. The polynomial $z^3+z-1$ has no rational root, so $1,u,u^2$ are linearly independent over $\mathbb{Q}$. As in the golden case, rescale so that a cell of level $l$ has length $1$; the boundaries of levels $0$ through $l$ are then the points of $X=\{m\lambda^t: m\ge1,\ t\ge0\}$ below $\lambda^l$. It suffices to prove that for every $0<\varepsilon<u^2$ there are arbitrarily large integers $n$ for which $(n+\varepsilon,n+1)$ contains no point of $X$. Then choose $l$ with $\lambda^l>n+1$ and put $a=(n+\varepsilon)/\lambda^l$ and $b=(n+1-\varepsilon)/\lambda^l$: the two numbers share a cell at each of the levels $0$ through $l$, while $\lambda^l(b-a)=1-2\varepsilon$. Below, $\{\cdot\}$ denotes the fractional part.
+
+*The test at each level.* Write $u^t=a_t+b_tu+c_tu^2$ with integers $a_t,b_t,c_t$. From $u^3=1-u$ one gets $(a_{t+1},b_{t+1},c_{t+1})=(c_t,\ a_t-c_t,\ b_t)$, so for $t=2,\dots,8$ the pairs $(b_t,c_t)$ are $(0,1)$, $(-1,0)$, $(1,-1)$, $(1,1)$, $(-2,1)$, $(0,-2)$, $(3,0)$, and among $t\le 8$ only $t=0,1,3,8$ have $c_t=0$. For an integer $n\ge1$ put $x=\{nu\}$ and $y=\{nu^2\}$; then $nu^t$ and $b_tx+c_ty$ differ by an integer. Let $t\ge1$. The cell $(n,n+1)$ contains a multiple of $\lambda^t$ exactly when some integer $m$ satisfies $nu^t<m<nu^t+u^t$, that is, when $\{nu^t\}>1-u^t$; there is at most one such multiple, and its distance from $n$ is $\lambda^t(1-\{nu^t\})$.
+
+*Lemma: $c_t=0$ exactly when $t\in\{0,1,3,8\}$.* From $u^8=-2+3u=1+3(u-1)$ one gets $u^{r+8s}=\sum_{k}\binom{s}{k}3^k\,u^r(u-1)^k$. Let $d_{r,k}$ be the coefficient of $u^2$ when $u^r(u-1)^k$ is expanded in $1,u,u^2$. Then $c_{r+8s}=\sum_k\binom{s}{k}3^kd_{r,k}$, and in particular $c_{r+8s}\equiv c_r\pmod 3$. For $r=2,4,5,6,7$ the values $c_r=1,-1,1,1,-2$ are not divisible by $3$, so $c_{r+8s}\ne0$. For $r=1,3$ one has $d_{r,0}=0$, $d_{1,1}=1$ and $d_{3,1}=-1$; with $\binom{s}{k}=\frac{s}{k}\binom{s-1}{k-1}$ this gives
+
+$$
+c_{r+8s}=3s\Bigl[d_{r,1}+\sum_{k\ge2}\frac{3^{k-1}}{k}\binom{s-1}{k-1}d_{r,k}\Bigr].
+$$
+
+For $k\ge2$ the fraction $3^{k-1}/k$ in lowest terms has a numerator divisible by $3$ and a denominator not divisible by $3$, so for $s\ge1$ the bracket is $\pm1$ plus a rational number of the same kind and is not zero: $c_{r+8s}$ vanishes only for $s=0$. For $r=0$ one has $d_{0,0}=d_{0,1}=0$ and $d_{0,2}=1$, and $(u-1)^3=2u-3u^2$ gives $d_{0,3}=-3$; with $\binom{s}{k}=\frac{s(s-1)}{k(k-1)}\binom{s-2}{k-2}$ this gives
+
+$$
+c_{8s}=\frac{9s(s-1)}{2}\Bigl[1-3(s-2)+\sum_{k\ge4}\frac{2\cdot3^{k-2}}{k(k-1)}\binom{s-2}{k-2}d_{0,k}\Bigr].
+$$
+
+For $k\ge4$ the fraction $\frac{2\cdot3^{k-2}}{k(k-1)}$ in lowest terms again has a numerator divisible by $3$ and a denominator not divisible by $3$, so for $s\ge2$ the bracket is not zero: $c_{8s}$ vanishes only for $s=0,1$.
+
+*A single boundary, at the left end.* Put $\delta=\varepsilon u^3$, so that $\delta<u^5$. Let the integer $n$ satisfy $0<x<\delta$. Level $1$: $\{nu\}=x<u^3=1-u$, so the cell contains no multiple of $\lambda$. Level $3$: $\{nu^3\}=\{n-nu\}=1-x>1-u^3$, so the cell contains one multiple of $\lambda^3$, at distance $\lambda^3x<\varepsilon$ from $n$. Level $8$: $\{nu^8\}=\{3x\}=3x<3u^3=1-u^8$, so there is none. Every other level $t\ge2$ has $c_t\ne0$. On the strip $\{(x,y)\in[0,1)^2: 0<x<\delta\}$ let $W_t$ be the set of points with $\{b_tx+c_ty\}>1-u^t$. For fixed $x$ the map $y\mapsto\{c_ty+b_tx\}$ preserves length on the circle, so the section of $W_t$ at this $x$ has length $u^t$. The section of $W_2$ is $(1-u^2,1)$. The section $(1-u^5-x,\,1-x)$ of $W_5$ lies inside it, because $x<u^3=u^2-u^5$; the section of $W_6$ is given by $\{y-2x\}>1-u^6$ and lies inside it except for a part contained in $[0,2x)$. Hence the set $G$ of points of the strip that belong to no $W_t$ ($t\ge2$, $t\ne3,8$) has a section at $x$ of length at least
+
+$$
+1-u^2-2x-u^4-u^7-\sum_{t\ge9}u^t=u^5-2x .
+$$
+
+Here $\sum_{t\ge9}u^t=u^9/(1-u)=u^6$, and reducing every power to $1,u,u^2$ by $u^3=1-u$ gives $1-u^2-u^4-u^6-u^7=u^5$. So the area of $G$ is at least $\delta(u^5-\delta)>0$.
+
+*Picking the integers.* The set $G_T\supseteq G$ defined with the $W_t$ for $t<T$ only is a finite union of polygons. Since $1,u,u^2$ are linearly independent, the points $(\{nu\},\{nu^2\})$ are uniformly distributed in $[0,1)^2$ by the equidistribution theorem of Weyl (1916), so at least $\bigl(\delta(u^5-\delta)-o(1)\bigr)N$ of the integers $n\le N$ fall into $G_T$. On the other hand each $m\lambda^t$ not exceeding $N+1$ lies in at most one cell, so at most $\sum_{t\ge T}(N+1)u^t=(N+1)u^{T-3}$ of the integers $n\le N$ have a boundary of some level $t\ge T$ in their cell. Choose $T$ with $u^{T-3}<\delta(u^5-\delta)/2$. Then, as $N$ grows, more and more integers $n$ satisfy $0<x<\delta$ and have no boundary in their cell other than that multiple of $\lambda^3$. For such $n$ the interval $(n+\varepsilon,n+1)$ contains no point of $X$, which proves the claim. For example, $(894,895)$ contains the single boundary $284\lambda^3=894.0033\ldots$, and $(41653,41654)$ contains the single boundary $13232\lambda^3=41653.00004\ldots$ (a computer-assisted proof: two programs that share no code decide every level with rational interval bounds).
+
+*The other scales.* When the scale is a $g$-th root of $\varphi$ (so $S=\{g,2g\}$), the boundaries include all boundaries of the golden case, so the constant is at most $\varphi^2/3$; whether it equals $\varphi^2/3$ is undetermined. For the remaining scales with exact refinement the constant is undetermined.
+
+References: Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. "Problem 3173." *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. "A020956." *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956). Weyl, H. 1916. "Über die Gleichverteilung von Zahlen mod. Eins." *Mathematische Annalen* 77 (3): 313–352. [doi:10.1007/BF01475864](https://doi.org/10.1007/BF01475864).
 
 ## H.11 Autonomous Projections of Rotation-Invariant Diffusions and Their Equilibrium Laws {#sec-appendix-h-autonomous-projection}
 
