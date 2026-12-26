@@ -79,7 +79,7 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 <a id="ch38-word-network-type-observation"></a>
 
-**停机标志和位前缀不足以恢复类型。** 考察[§38.59.2.1](#sec-ch38-59-2-1)的六态四符号机。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此每次成功停机都给出同一观察 `(true, [])`。假设一个保类型的接口能编码上文两个通过检查的恒等项，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个初始编码即使不同，结论也成立。能读整带或单独证书的类型编译器，仍需给出编码、模拟及输出保留什么信息的证明（`OPEN`）。
+**停机标志和位前缀不足以恢复类型。** 考察[§38.59.2.1](#sec-ch38-59-2-1)的六态四符号机。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个初始编码即使不同，结论也成立。能读整带或单独证书的类型编译器，仍需给出编码、模拟及输出保留什么信息的证明（`OPEN`）。
 
 ### 38.59.1.2 支柱二（算术与数论）：`0xAAA = 2730 = 2·3·5·7·13` 五素数零跨道进位中国剩余环与带载荷肢节余代数 {#sec-ch38-59-1-2}
 
