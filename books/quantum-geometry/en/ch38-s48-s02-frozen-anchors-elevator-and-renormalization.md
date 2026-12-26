@@ -861,6 +861,20 @@ The full proof is checked by the Lean kernel.
 
 The condition applies to each integer edge vector on the supplied path. A relaxation that also allows noninteger edge vectors changes the set over which the final optimum is taken.
 
+The two-change condition can be decided from a graph when each occupied membership pattern has a side containing at most two rows. Treat the cover rows as vertices. Whenever either the members or the nonmembers of a pattern are exactly two rows, join those rows by an edge. Repeated pairs give a single edge, and a split of two rows against two contributes both pairs.
+
+::: {.theorem #thm-ch38-two-change-cover-order lean="D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder.grouped_two_change_order_iff" title="Forced neighbors characterize two-change row orders"}
+Suppose there are at least three cover rows and every occupied membership pattern has at most two members or at most two nonmembers. A bijective row order with at most two membership changes per pattern exists if and only if the forced-neighbor graph has degree at most two at every row and either has no cycle or is a single cycle spanning all rows.
+:::
+
+::: {.proof}
+Close a linear order by joining its last row to its first. Changes enter and leave each membership side equally often. The closing edge adds at most one change, so the bound of two is equivalent on the line and the circle. A side of two rows gives one exit if those rows are cyclic neighbors and two exits otherwise. Thus every forced edge must lie on the circle. A cycle of forced edges must use the whole circle. When the graph has no cycle, its components are paths or isolated rows. Concatenate the components and close the resulting order.
+
+The full proof is checked by the Lean kernel.
+:::
+
+In the five-row cover above, axes $0$ and $1$ force row $014$ next to $023$ and $123$. The nonmember pairs for axes $2$ and $3$ force it next to $34$ and $24$. Four forced neighbors rule out a two-change row order for this cover. The criterion uses the size condition on the smaller side of each pattern. For larger sides the ordering problem imposes circular contiguity of whole membership sets. For the general circular consecutive-ones property, see [Fink, Pfretzschner, and Rutter, Sections 1–2](https://arxiv.org/abs/2106.14805).
+
 For a supplied two-change row order, two linear programs recover the score over the full integer box. Write $o_i$ for the original offset of row $i$ and $c_g$ for the number of axes in group $g$ times $\lfloor r/2\rfloor$. Reflect each count $x_g$ to $y_g=c_g-x_g$ when the root row omits the group, and keep $y_g=x_g$ otherwise. Write $o'_i$ for the offset after this substitution. Let $B_{ig}$ be one when row $i$ and the root disagree on membership of $g$, and zero otherwise. Then the row score is $o'_i+2\sum_g y_g-4(By)_i$. All the offsets have the same parity $p=o_0\bmod 2$.
 
 ::: {.theorem #thm-ch38-interval-grouped-score lean="D5/S3/Combinatorics/Polycubes/IntervalGroupedScore.grouped_best_eq_residue_max" title="Two interval linear programs recover the grouped score"}
