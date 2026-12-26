@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b41c82ddbad262dff7241c3183c006a1e9c8050e",
-  "pinned_at": "2026-12-26T21:50:51Z",
+  "commit": "43b18e9244745b9f98e9433b14e7aecbb39a10a4",
+  "pinned_at": "2026-12-26T21:41:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13988,7 +13988,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/ThresholdEightTick",
       "name": "D5.S3.Combinatorics.Polycubes.ThresholdEightTick.threshold_equal_floored_tick_through_eight",
       "kind": "theorem",
-      "statement_id": "sha256:b2d7aea645d70958bfbc7c56e7490e46fbd5c04cd3725b7e988c017207c622df",
+      "statement_id": "sha256:6bd1938d0ee57621d2cac12a9405bd3db32ffac416888aa7776bdf0dd58a3995",
       "line": 202,
       "signature": "theorem threshold_equal_floored_tick_through_eight {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 8) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
@@ -13997,13 +13997,13 @@
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdSevenTick.threshold_equal_floored_tick_through_seven": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdSevenTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdSevenTick.threshold_equal_floored_tick_through_seven",
+    "D5/S3/Combinatorics/Polycubes/ThresholdNineTick.threshold_equal_floored_tick_through_nine": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdNineTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdNineTick.threshold_equal_floored_tick_through_nine",
       "kind": "theorem",
-      "statement_id": "sha256:3215e1fba143bea7ffeff7853f3774a54b5d6c8a621935e70e522ac8fbd4623d",
-      "line": 893,
-      "signature": "theorem threshold_equal_floored_tick_through_seven {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 7) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:c55d3667d72aae479aee5ad306bc8e1c09aca34d7efaa362c60a907e74e6c2ce",
+      "line": 191,
+      "signature": "theorem threshold_equal_floored_tick_through_nine {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 9) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
