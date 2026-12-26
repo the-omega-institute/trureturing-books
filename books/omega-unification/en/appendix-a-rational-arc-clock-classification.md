@@ -1,6 +1,6 @@
 # Rational Arc-Body States and Matched Clocks
 
-The waist frame and its regular geometric controls are defined in the boundary transport appendix. [Closed controls away from the waist](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)
+The waist frame and its regular geometric controls are defined in the boundary transport appendix. [Closed controls away from the waist](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls) Two ways to measure arcs will be compared below. We first use three fixed axes to read two endpoints on a common meridian, then vary the arc length with a single reference.
 
 ## Which exact rational rotations share an ordered clock? {#ou-rational-ordered-clock-classification}
 
@@ -532,6 +532,50 @@ Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound.
 <a id="ou-app-rational-normal-chart-fixed-witnesses"></a>
 
 `CERT` The four fixed inputs $(D,m,r,s)$ are $(5,7,2,3)$, $(29,41,0,9)$, $(169,239,6,21)$ and $(985,1393,9,52)$. Form the normals above and take their integer dot products to check $UV=Q$, $NW=Q+1$ and, respectively, $Q=1849,2692881,3235675689,3759942049249$. At $D=5$, $X=3,Y=4$ and the normals are $(1,2,3,6),(1,0,0,7),(1,-3,2,6)$. They give $N=50,U=V=43,W=37$ and hence $R/P=1850/1849$. [Original example and construction at the fixed commit](https://github.com/the-omega-institute/trureturing-books/blob/dfb6ed10849cab6ae5ab057f68e966aaf98d6588/books/omega-unification/en/ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)
+
+## Memory readings on an unknown common meridian {#ou-actual-body-memory-axes}
+
+`MODEL` Use the [endpoint preparation for the reflection quotient](appendix-g-arc-body-reflection-quotient.md#ou-actual-body-global-hopf-quotient), with radial parameter $m(t)=1/(1+t^2)$ at slope $t$. How should we choose the reading axes if all we know about the endpoints' directions is that they share a meridian? Allow an unknown rotation of the entire frame relative to the instrument. The meridian direction $e$ can then be any unit imaginary vector. Equivalently, translate the anchor and both endpoints on the right by the same unit quaternion. This rotates the imaginary parts of both relative rotors together. Measure the endpoints separately before taking the disk quotient. Keep the endpoint and axis labels, but record only the smaller of the memory share and its complement at each reading. Given $p=m(n)$ and the observed data, we seek $q=m(u_n)$ without using the second slope as an input.
+
+`ARGUED` Axis $w$ selects the memory plane $\operatorname{span}_{\mathbb R}\{1,w\}$. Projecting the relative spinor $\sqrt p+e\sqrt{1-p}$ onto the orthogonal complement gives energy $(1-p)t_w$, where $t_w=1-(e\cdot w)^2$. Set $f(x)=\min(x,1-x)$. The two readings are
+
+$$
+X_w=f((1-p)t_w),\qquad Y_w=f((1-q)t_w).
+$$
+
+Put $T(x)=\bar h xh$ with $h=(1+i+j+k)/2$. First use $w=i,j,k$. This amounts to applying the identity, $T$ and $T^2$ before reading the same window. For $0\le p,q\le1/4$, put $E=\max_w|Y_w-X_w|$ and choose any maximizing axis $w_*$. Then
+
+$$
+\begin{aligned}
+E&=|p-q|\max_w t_w,\\
+\tfrac23|p-q|&\le E\le |p-q|,\\
+q&=p+(1-p)\frac{Y_{w_*}-X_{w_*}}{1-X_{w_*}}.
+\end{aligned}
+$$
+
+Indeed, the three $t_w$ sum to $2$. When $t_w\ge2/3$, both inputs to $f$ are at least $1/2$, so $Y_w-X_w=(q-p)t_w$. On the remaining axes the $1$-Lipschitz bound on $f$ gives $|Y_w-X_w|\le |p-q|t_w$. If $p\ne q$, every maximizing axis therefore has $1-X_{w_*}=(1-p)t_{w_*}$. If $p=q$, the recovery formula holds directly. An absolute error of at most $\varepsilon$ per reading changes $E$ by at most $2\varepsilon$.
+
+**Why do two fixed axes fail?** Take any distinct $p,q\in[0,1/4]$. If both axes have $t_w=1/(2-p-q)$, the inputs to $f$ on each axis sum to $1$. The data are identical to those obtained by repeating the first endpoint. Such a direction always exists. Choose the signs of the axes to make their angle at most a right angle. The unit bisector has projection at least $1/\sqrt2$ on each axis. Rotate it toward a common normal until both projections equal $\sqrt{1-1/(2-p-q)}$. This comparison concerns real axes fixed in advance.
+
+**Where do the arithmetic slopes fall?** At $n=3$, $p=1/10$ but $q=16/41$. In the body-diagonal direction above, all three $Y_w$ equal $50/123$. Replacing $q$ by $9/82$ leaves all three reports unchanged while the Gram determinant changes from $49/410$ to $(9-\sqrt{73})^2/820$. The alternative real slope $\sqrt{73}/3$ tests the scope of inversion from an unknown real slope.
+
+For $n\ge4$, $u_n\ge u_4=15/8$, so $p,q<1/4$. The angle subtraction formula in the reflection section recovers $D_n$ from $p,q$. We can also use the maximum change $E_n$ directly. Angle subtraction gives
+
+$$
+|p-q|=\sqrt{D_n}\,\frac{n+u_n}{\sqrt{1+n^2}\sqrt{1+u_n^2}}.
+$$
+
+An elementary integer bound puts this fraction on the scale $1/n$. For $0\le j<n$, $n\binom{n-1}{j}$ divides $L_n$. Each prime power $d$ in the factorial ratio contributes $\lfloor n/d\rfloor-\lfloor j/d\rfloor-\lfloor(n-1-j)/d\rfloor$ to the exponent of its prime. This is $0$ or $1$ and vanishes for $d>n$. Taking the largest binomial coefficient gives $L_n\ge2^{n-1}$, hence $u_n\ge b/2\ge(n-1)/2$. The fraction is therefore at least $1/\sqrt{1+n^2}$ and at most $1/n+1/u_n$.
+
+Thus $n^5 E_n^2$ and $n^3D_n$ bound each other up to constant factors. Even if the common direction varies with $n$, the [written criterion of §15.5.1](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1) is equivalent to the existence of positive integers $C,N$ such that $n^5 E_n^2\le C h_n^4$ for every $n\ge\max(4,N)$. The preparation on a common meridian and the calibration of the axes remain model inputs.
+
+**What if the endpoints can rotate independently?** For any $p,q\in[0,1/2]$, put $c=1/4+(p+q)/2$. The two triples of memory shares along the orthogonal axes can be
+
+$$
+(1/2+p-q,c,c),\qquad (1/2+q-p,c,c).
+$$
+
+The first triple has entries at least $p$ and sum $1+2p$. Subtracting $p$ from each entry and dividing by $1-p$ gives the squared coordinates of a unit direction. The same construction works for $q$ in the second triple. The first entries are complementary and the others agree, so all three axes give identical readings. Even the arithmetic defect $D_4=1/17$ can disappear in this comparison.
 
 ## What can a single reference recover by varying the arc length? {#ou-pure-axis-angle-scan-details-derivation}
 

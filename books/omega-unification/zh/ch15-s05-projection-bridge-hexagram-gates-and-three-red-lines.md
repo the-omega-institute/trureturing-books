@@ -140,27 +140,27 @@ $$
 第 1 款在右乘非零元 $p = \bar{u}v$ 时将内积平方与模方分母同约正因子 $\lVert p\rVert^4 > 0$，并由马尔采夫消去律与外结合律导出 `groupAt o` 的乘逆展开。第 2 款利用反射恒等式 $b\bar{a}b = 2\langle a, b\rangle b - \lVert b\rVert^2 a$ 算出内积 $2\langle a, b\rangle^2 - \lVert a\rVert^2\lVert b\rVert^2$ 与模方积 $(\lVert a\rVert^2\lVert b\rVert^2)^2$，并由四平方乘性维持每拍 `PythSpinor` 半径平方相等。第 3 款直接化简 $p^2 + q^2$ 分式并在 $q = 0, p \neq 0$ 处求值。第 4 款展开复旋量嵌入下 $\operatorname{hopf}(x) = x\mathbf{i}x^*$ 的实内积，核验体对角旋量六次幂归元，并在 $p x q = p' x q'$ 中代入 $x = 1$ 与纯虚基矢迫使中心因子属于 $\{\pm 1\}$。完整证明由 Lean 内核检查。
 :::
 
-依托 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]，极小圆弧时空体上的无源等价律与正交时空阶梯由三步纯有理代数直接锁定（代数恒等标 `LEAN ✓` / `手工推导`，物理时空与狄拉克算子对位标 `MODEL`）：
+**同一段弧搬到别处，哪一个读数保持不变？** `ARGUED` 下式中的等号指 `ProjTernion` 代表元的射线等价。对非零有理四元数，$a\bar b d$ 与 $ab^{-1}d$ 只差因子 $\lVert b\rVert^2$。令 $h=b^{-1}d$，无源圆弧等价就化为共同右移。
 
-- **无源流群圆弧等价关系（$\sim_\Omega$）与 `1×` 零膨胀传输**：在 `ProjTernion` $\mathbb{T}_3(\mathbb{Q})$ 上，定义两段有向圆弧 $(a, b)$ 与 $(c, d)$ 全息等价：
-  $$
-  (a, b) \;\sim_\Omega\; (c, d) \quad \Longleftrightarrow \quad [a, b, d] \;=\; c \quad \bigl(\text{射线等价 }\operatorname{triad}(a, b, d) \sim_{\mathrm{ray}} c\bigr).
-  $$
-  由于全程不借道局部平直切空间 $T_p M$，[@thm-ou-ch15-heap-orthogonality-taiji-anchors] 第 1 款 [`kappa_heap_invariant`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant) 与第 2 款 [`heap_norm_preserved`](lean:D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved) 严格保证：无论沿流群链条搬运多少亿拍，有理保真度恒守 $\kappa([x, u, v], [y, u, v]) \equiv \kappa(x, y)$，误差放大率恒为精确的 **`1×`**。
-- **一次正交（$\perp^1 \iff$ 空间切面展开／一阶狄拉克联络 $\mathcal{D}$）**：设观察者当前历史记忆锚定在 `0` 阶过去极 $\mathbf{q}_0 = [1:0:0:0]$（$\kappa = 1$），任取单位纯虚正交轴 $\mathbf{u} = (0, u_x, u_y, u_z) \in \{\mathbf{i}, \mathbf{j}, \mathbf{k}\}$（$\lVert\mathbf{u}\rVert^2 = 1$），迈出最小正交半旋步 $\mathbf{q}_1 = 1 + \mathbf{u} \sim [1 : u_x : u_y : u_z]$（$\lVert\mathbf{q}_1\rVert^2 = 2$）。单步保真度精确等于
-  $$
-  \kappa(\mathbf{q}_0, \mathbf{q}_1) \;=\; \frac{\langle\mathbf{q}_0, \mathbf{q}_1\rangle^2}{\lVert\mathbf{q}_0\rVert^2\,\lVert\mathbf{q}_1\rVert^2} \;=\; \frac{1^2}{1 \times 2} \;=\; \mathbf{\frac{1}{2}},
-  $$
-  状态不偏不倚落入 **`1/2` 现在赤道视界**（二阶射流 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)，两正交半步撑开格拉姆体积余量 $\frac{1}{4}$，[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)），在记忆窗口正交分解下对应横向**纯空间切面展开**（一阶旋量联络算子 $\mathcal{D}$）。
-- **两次正交（$\perp^2 \iff$ 完整结构时间步进 $\Delta\tau$ ／ $\mathcal{D}^2 = \Delta$）**：沿同一极小圆弧执行无源流群自平行倍增，迈出**第二次正交跃迁**
-  $$
-  \mathbf{q}_2 \;:=\; [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1] \;=\; (1 + \mathbf{u})\cdot \overline{1}\cdot (1 + \mathbf{u}) \;=\; (1 - \lVert\mathbf{u}\rVert^2) + 2\mathbf{u} \;=\; 2\mathbf{u} \;\sim\; [0 : u_x : u_y : u_z].
-  $$
-  一方面，$[\mathbf{q}_0, \mathbf{q}_1, \mathbf{q}_2] = 1 \cdot (1 - \mathbf{u}) \cdot 2\mathbf{u} = 2(\mathbf{u} + 1) \sim \mathbf{q}_1$ 直接证得两段半弧满足极小圆弧等价 $(\mathbf{q}_0, \mathbf{q}_1) \sim_\Omega (\mathbf{q}_1, \mathbf{q}_2)$；另一方面，代入整系数倍弧律 [`geodesic_doubling_kappa`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa) 立得
-  $$
-  \kappa(\mathbf{q}_0, \mathbf{q}_2) \;=\; \bigl(2\kappa(\mathbf{q}_0, \mathbf{q}_1) - 1\bigr)^2 \;=\; \left(2\times\frac{1}{2} - 1\right)^2 \;=\; \mathbf{0}!
-  $$
-  终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
+$$
+(a,b)\sim_\Omega(c,d) \iff [a,b,d]=c \iff (c,d)=(ah,bh).
+$$
+
+由 [@thm-ou-ch15-heap-orthogonality-taiji-anchors] 第 1 款，逐次对两点施加相同的右移，实射影保真度 $\kappa$ 逐次不变。故初始弦距 $\sqrt{1-\kappa}$ 的放大率为 $1$。若两路所用的移元有偏差，这条等式就不提供累积误差界。第 2 款的 [旋量保范律](lean:D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved) 另行保证有号毕达哥拉斯旋量的递推始终保持单位模方。
+
+**一次正交与两次正交。** 从过去锚 $q_0=[1]$ 沿 $u\in\{i,j,k\}$ 走到 $q_1=[1+u]$，再沿原弧走同样一步。由于 $(1+u)^2=2u$，$q_2=[q_1,q_0,q_1]=[u]$，且 $[q_0,q_1,q_2]=q_1$。两段弧等价。以 $q_0$ 为参照，半步处的实保真度为 $1^2/(1+1)=1/2$，[倍弧律](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa) 给出第二步的 $(2\cdot\tfrac12-1)^2=0$。终点与过去锚在四维实内积下正交。
+
+**观察者的记忆窗。** `MODEL / ARGUED` 用单位代表元，令 $\bar a b=s+xi+yj+zk$。由于左乘 $\bar a$ 把正交归一对 $(a,ai)$ 送到 $(1,i)$，实射线只取 $\kappa(a,b)=s^2$。若记忆窗是实平面 $\operatorname{span}_{\mathbb R}\{a,ai\}$，则按 [旋量的玻恩配对](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)，记忆份额与其正交补分别为
+
+$$
+M_i(a,b)=s^2+x^2,\qquad 1-M_i(a,b)=y^2+z^2.
+$$
+
+取 $(a,b)=(1,i)$，共同右乘射线 $[1+k]$ 的单位代表 $h=(1+k)/\sqrt2$。相对旋子从 $i$ 变为 $\bar h i h=-j$，故 $\kappa$ 仍为 $0$，$M_i$ 却从 $1$ 变为 $0$。一般地，共同右乘单位四元数 $h$ 把相对旋子变为 $\bar h(\bar a b)h$。这次平移对每一对输入都保持 $M_i$，当且仅当 $\bar h i h=\pm i$。必要性只需检验 $(1,i)$。反过来，共轭保持实部，又在纯虚空间作正交变换，保持 $i$ 轴直线就保持投影平方。
+
+回到两次正交，以 $q_0$ 为锚，沿 $j$ 或 $k$ 走时，两步的记忆份额为 $1/2,0$。沿 $i$ 走时，两步都只改变[右相位](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_one_iff)，记忆份额恒为 $1$。在[圆弧体注册](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection)下，$[i]$ 与 $[j]$ 同落在未来尖点。单凭尖点无法恢复这扇窗的读数。若在折叠前分别制备 §15.5.1 的两个端点，[三根正交读轴](appendix-a-rational-arc-clock-classification.md#ou-actual-body-memory-axes)能在共同子午线方向未知时恢复 $n\ge4$ 的算术格拉姆量。
+
+`MODEL` 把半步解释为空间切面展开，把同向两步解释为一拍结构时间 $\Delta\tau$ 并写入新记忆帧，仍需指定记忆窗与更新律。与 $\mathcal{D}^2=\Delta$ 的对应也属于这一诠释。
 
 在锚点和半步处各设一扇正交投影窗。给定两窗所张平面内同一条已知有理输入射线，其精确归一保留能量可判别两窗的施加次序。在该平面取正交归一基 $(1,\mathbf u)$，锚线和半步线分别为 $(1,0)$、$(1,1)$。设互素整数 $(a,b)$ 表示同一输入射线，$H=a^2+b^2$。两种次序均以输入能量归一。先投锚线再投半步线，保留 $a^2/(2H)$；反序保留 $(a+b)^2/(4H)$。两者之差 $D=[2a^2-(a+b)^2]/(4H)$ 在斜率为 $-1\pm\sqrt2$ 的实射线上为零。对内积非零的两扇有理窗，存在使两种次序保留相同正能量的有理输入，当且仅当两窗向量的平方长度之比是有理数的平方。这里的比值是二分之一。每条有理输入射线的整数分子均非零，故 $|D|\ge1/(4H)$。写 $(1+\sqrt2)^n=t_n+s_n\sqrt2$，取 $(a,b)=(s_n,t_n-s_n)$。恒等式 $t_n^2-2s_n^2=(-1)^n$ 保证坐标互素，并使该界无穷多次取等。因此，对这对窗，在有理方向上能无限逼近同读；给定坐标高度预算，读数仍有可计算的最小分离下界。 [正能量同读的平方类判据](lean:D5/S3/Geometry/Distances/RationalWindowOrder.rational_order) · [半步窗的高度锐界与取等序列](lean:D5/S3/Geometry/Distances/RationalWindowOrder.sharp_half_step)
 

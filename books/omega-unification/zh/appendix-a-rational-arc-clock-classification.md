@@ -1,6 +1,6 @@
 # 有理弧体状态与等钟输运
 
-腰线标架与正则弧体上的控制见边界输运附录。[离开腰线的闭合控制](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)
+腰线标架与正则弧体上的控制见边界输运附录。[离开腰线的闭合控制](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls) 下文比较两种读出途径，先固定三根轴测同一子午线上的两个端点，再用单一参考扫描弧长。
 
 ## 哪些精确有理旋转可以共用逐腿钟？ {#ou-rational-ordered-clock-classification}
 
@@ -488,6 +488,52 @@ $$
 <a id="ou-app-rational-normal-chart-fixed-witnesses"></a>
 
 `CERT` 四组固定输入 $(D,m,r,s)$ 为 $(5,7,2,3)$、$(29,41,0,9)$、$(169,239,6,21)$、$(985,1393,9,52)$。对每组按上式生成法线，直接取整数点积，核对 $UV=Q$、$NW=Q+1$，依次得到 $Q=1849,2692881,3235675689,3759942049249$。在 $D=5$ 时，$X=3,Y=4$，法线为 $(1,2,3,6),(1,0,0,7),(1,-3,2,6)$，给出 $N=50,U=V=43,W=37$，故 $R/P=1850/1849$。[固定提交中的原算例与构造](https://github.com/the-omega-institute/trureturing-books/blob/dfb6ed10849cab6ae5ab057f68e966aaf98d6588/books/omega-unification/zh/ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)
+
+## 共同子午线方向未知时的记忆读数 {#ou-actual-body-memory-axes}
+
+`MODEL` 沿用[反射商上的端点制备](appendix-g-arc-body-reflection-quotient.md#ou-actual-body-global-hopf-quotient)。斜率 $t$ 给出径向参数 $m(t)=1/(1+t^2)$。若只知道两个端点在同一条子午线上，怎样选定读轴？允许整个标架相对仪器作未知的共同转动。于是子午线方向 $e$ 可为任意单位纯虚向量。等价地，可以把锚和两个端点共同右移，两个相对旋子的虚部随之作同一个转动。仪器在折叠为圆盘报告之前分别测量两个端点，保留端点和读轴的标签，每次只记录记忆份额与其正交补中较小的一份。以下要从已知的第一份径向参数 $p=m(n)$ 和观测恢复第二份 $q=m(u_n)$，不预先代入第二条射线的斜率。
+
+`ARGUED` 读轴 $w$ 对应记忆平面 $\operatorname{span}_{\mathbb R}\{1,w\}$。把相对旋量 $\sqrt p+e\sqrt{1-p}$ 投到平面外，得到能量 $(1-p)t_w$，其中 $t_w=1-(e\cdot w)^2$。令 $f(x)=\min(x,1-x)$。分别记两次读数为
+
+$$
+X_w=f((1-p)t_w),\qquad Y_w=f((1-q)t_w).
+$$
+
+取 $T(x)=\bar h xh$，其中 $h=(1+i+j+k)/2$。先用 $w=i,j,k$，也就是在同一扇窗前依次用恒等门、$T$、$T^2$。若 $0\le p,q\le1/4$，令 $E=\max_w|Y_w-X_w|$，任选达到最大值的轴 $w_*$。则
+
+$$
+\begin{aligned}
+E&=|p-q|\max_w t_w,\\
+\tfrac23|p-q|&\le E\le |p-q|,\\
+q&=p+(1-p)\frac{Y_{w_*}-X_{w_*}}{1-X_{w_*}}.
+\end{aligned}
+$$
+
+事实上，三个 $t_w$ 之和为 $2$。在 $t_w\ge2/3$ 的轴上，两个输入都至少为 $1/2$，故 $Y_w-X_w=(q-p)t_w$。其余轴由 $f$ 的 $1$-Lipschitz 性给出 $|Y_w-X_w|\le |p-q|t_w$。若 $p\ne q$，每根取到最大差的轴都有 $1-X_{w_*}=(1-p)t_{w_*}$。若 $p=q$，恢复式直接成立。取 $e=(i+j+k)/\sqrt3$ 和 $e=i$ 分别达到两端。每次读数的绝对误差至多为 $\varepsilon$ 时，$E$ 的误差至多为 $2\varepsilon$。
+
+**两根固定轴为什么不够？** 取任意不同的 $p,q\in[0,1/4]$。若两根轴同时满足 $t_w=1/(2-p-q)$，每根轴的两个输入之和都是 $1$，全部读数与第二个端点重复第一个端点时相同。这样的方向总能选出。先调换轴的正负使夹角不超过直角。单位角平分线在两轴上的投影都至少为 $1/\sqrt2$。将它转向两轴的共同法向，直到两个投影同时等于 $\sqrt{1-1/(2-p-q)}$ 即可。这里比较的是预先固定的实读轴。
+
+**算术斜率落在哪一侧？** 当 $n=3$，$p=1/10$ 而 $q=16/41$。取上述体对角方向，三个 $Y_w$ 都为 $50/123$。把 $q$ 换成 $9/82$，三个报告完全不变，格拉姆量却从 $49/410$ 变为 $(9-\sqrt{73})^2/820$。后一斜率是实数 $\sqrt{73}/3$，只用来检验从未知实斜率反演的范围。
+
+当 $n\ge4$，$u_n\ge u_4=15/8$，故 $p,q<1/4$。代入反射商一节的差角公式即可由 $p,q$ 还原 $D_n$。还可直接使用最大差 $E_n$。由差角公式，
+
+$$
+|p-q|=\sqrt{D_n}\,\frac{n+u_n}{\sqrt{1+n^2}\sqrt{1+u_n^2}}.
+$$
+
+这里的分式与 $1/n$ 同阶，单靠整数估计即可看出。对 $0\le j<n$，$n\binom{n-1}{j}$ 整除 $L_n$。逐个素数幂 $d$ 看阶乘比，其对相应素数指数的贡献为 $\lfloor n/d\rfloor-\lfloor j/d\rfloor-\lfloor(n-1-j)/d\rfloor$，只能是 $0$ 或 $1$，且 $d>n$ 时为 $0$。取最大的二项系数得 $L_n\ge2^{n-1}$，故 $u_n\ge b/2\ge(n-1)/2$。于是分式至少为 $1/\sqrt{1+n^2}$，至多为 $1/n+1/u_n$。
+
+因此 $n^5 E_n^2$ 与 $n^3D_n$ 互为常数倍上下界。即使每个 $n$ 的共同方向不同，[§15.5.1 的书面判据](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)仍等价于存在正整数 $C,N$，使每个 $n\ge\max(4,N)$ 都有 $n^5 E_n^2\le C h_n^4$。共同方向的制备与读轴的校准仍是模型输入。
+
+**若两端的方向可以各自改变。** 任取 $p,q\in[0,1/2]$，令 $c=1/4+(p+q)/2$。两端在三根正交轴上的记忆份额可以分别取为
+
+$$
+(1/2+p-q,c,c),\qquad (1/2+q-p,c,c).
+$$
+
+第一组三项都至少为 $p$，和为 $1+2p$。逐项减去 $p$ 再除以 $1-p$，恰得到一个单位方向的三个坐标平方。第二组对 $q$ 也一样。第一项互补，其余两项相同，故三根轴都报同读。这种制备甚至能让 $n=4$ 的 $D_4=1/17$ 在三轴比较中消失。
+
+这里改变的是读轴。若仪器只允许一根参考轴，还可改变弧长，考察整条响应曲线。
 
 ## 扫描弧长，一个参考能读出多少分割信息？ {#ou-pure-axis-angle-scan-details-derivation}
 
