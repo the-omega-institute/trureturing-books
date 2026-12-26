@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "05784beebaf2f640ebdfa63feb203a534458dadd",
-  "pinned_at": "2026-12-26T00:48:44Z",
+  "commit": "99de084dd47b1e3edae9381f9169f385e9a7cdfe",
+  "pinned_at": "2026-12-26T01:30:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12627,7 +12627,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick",
       "name": "D5.S3.Combinatorics.Polycubes.CompactGroupedFillTick.compact_rectangle_tick_spec",
       "kind": "theorem",
-      "statement_id": "sha256:69c27b03f4c06347dc0c39913f99523063010d87b6de6a100a98e2adb9f66a5f",
+      "statement_id": "sha256:c035002dd8ec77746164508f5a6b93cfb6ebe7b5ce444d313d8eda1558114e77",
       "line": 888,
       "signature": "theorem compact_rectangle_tick_spec {k m : Nat} (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : compactRectangleTick D r M rows = rectangleTick D r M rows ∧ compactVisitBudget r M rows ≤ (6 * (groupList M).length + 2) * (k * (r / 2) + 1) ^ m",
       "axioms": [
@@ -13306,6 +13306,32 @@
       "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
       "line": 590,
       "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.path_rectangle": {
+      "module": "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.TreeGroupedFillTick.path_rectangle",
+      "kind": "theorem",
+      "statement_id": "sha256:0c1526e40b2916c6e7cd56f340a026c36ae60783c2184e556150ae0e880ceac9",
+      "line": 505,
+      "signature": "theorem path_rectangle : pathCoverFeasible ∧ pathCellCount = 48 ∧ (∀ root, 60 ≤ pathStarCellCount root) ∧ pathTick = some 22",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.tree_rectangle_tick_spec": {
+      "module": "D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick",
+      "name": "D5.S3.Combinatorics.Polycubes.TreeGroupedFillTick.tree_rectangle_tick_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:0c1526e40b2916c6e7cd56f340a026c36ae60783c2184e556150ae0e880ceac9",
+      "line": 483,
+      "signature": "theorem tree_rectangle_tick_spec {k m : Nat} (tree : TreeCoordinates.Tree m) (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : treeTick tree D r M rows = rectangleTick D r M rows ∧ visits tree (groupedColumns M r rows) ≤ (6 * (groupList M).length + 2) * ∏ j : Fin m, ((r / 2) * ((((rows (tree.parent j)).val \\ (rows j.succ).val).card) + (((rows j.succ).val \\ (rows (tree.parent j)).val).card)) + 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
