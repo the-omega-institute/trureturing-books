@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1b75a5e6b12bf38f603b074cef12bb43b843f98a",
-  "pinned_at": "2026-12-26T05:12:00Z",
+  "commit": "f44b2c2497c8a2c89a9abdef7193fbf4269ea7a6",
+  "pinned_at": "2026-12-26T06:11:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13113,11 +13113,24 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/IntervalGroupedScore.grouped_best_eq_residue_max": {
+      "module": "D5/S3/Combinatorics/Polycubes/IntervalGroupedScore",
+      "name": "D5.S3.Combinatorics.Polycubes.IntervalGroupedScore.grouped_best_eq_residue_max",
+      "kind": "theorem",
+      "statement_id": "sha256:161544e71ea353f19db71e46a294c04c1212fdce921a0ee0721ed35e5fd11dec",
+      "line": 694,
+      "signature": "theorem grouped_best_eq_residue_max {k m : ℕ} (cover : Finset (Finset (Fin k))) (r : ℕ) (rows : Fin (m + 1) → ↥cover) (complete : Function.Surjective rows) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) : ∃ s₀ s₁ : ℤ, IsGreatest (residueValues cover r rows 0) (s₀ : ℝ) ∧ IsGreatest (residueValues cover r rows 1) (s₁ : ℝ) ∧ groupedBest cover r rows = some (max s₀ s₁) ∧ ((∀ i, (rowOffset cover r (fun j => (rows j).val) i - rowOffset cover r (fun j => (rows j).val) 0) % 4 = 0) → (if rootResidue cover r rows = 0 then s₁ + 2 = s₀ else s₀ + 2 = s₁) ∧ IsGreatest (realScores cover r rows) (↑(ma",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/IntervalRowFiber.grouped_root_height_attained": {
       "module": "D5/S3/Combinatorics/Polycubes/IntervalRowFiber",
       "name": "D5.S3.Combinatorics.Polycubes.IntervalRowFiber.grouped_root_height_attained",
       "kind": "theorem",
-      "statement_id": "sha256:1ed2d3104a57897ab4520d97e06e26a0a55e679eaf94f23f381d8784ba8ae0bb",
+      "statement_id": "sha256:6299886029db3595ce8df8480802cffff1f972390c736da20034907ad719712f",
       "line": 354,
       "signature": "theorem grouped_root_height_attained (rows : Fin (m + 1) → ↥cover) (r : ℕ) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (b : Fin m → ℤ) (nonempty : (boxFiber (groupEdges rows r) b (groupCapacity r)).Nonempty) : ∃ z : ↥(groups cover) → ℤ, groupEdges rows r *ᵥ z = b ∧ (∀ g, 0 ≤ z g ∧ z g ≤ groupCapacity r g) ∧ ∀ y ∈ boxFiber (groupEdges rows r) b (groupCapacity r), (∑ g, y g) ≤ ∑ g, (z g : ℝ)",
       "axioms": [
