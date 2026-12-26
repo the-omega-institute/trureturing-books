@@ -55925,19 +55925,6 @@
       "line": 141,
       "signature": "theorem fixed_mixture_probability_gap {n : ℕ} (w : Fin n → ℝ) (q : Fin 5 → Fin n → EuclideanSpace ℝ (Fin 4)) (p : Fin 5 → Fin 5 → Fin n → EuclideanSpace ℝ (Fin 4)) (hw : ∀ t, 0 ≤ w t) (hw1 : ∑ t, w t = 1) (hq : ∀ i t, ‖q i t‖ = 1) (hp : ∀ i j, i < j → ∀ t, ‖p i j t‖ = 1) (δ : ℝ) (errors : ∀ i j, i < j → |comparison w (q i) (q j) - 1 / 2| ≤ δ ∧ |comparison w (q i) (p i j) - (1 + √2 / 2) / 2| ≤ δ ∧ |comparison w (q j) (p i j) - (1 + √2 / 2) / 2| ≤ δ) : 5 / (80 * (1 + √2) ^ 2 * (2 + 4 * √2)) ≤ δ"
     },
-    "D5/S3/Quantum/Rotors/GluedRotorFirstLevel.glued_first_level": {
-      "module": "D5/S3/Quantum/Rotors/GluedRotorFirstLevel",
-      "name": "D5.S3.Quantum.Rotors.GluedRotorFirstLevel.glued_first_level",
-      "kind": "theorem",
-      "statement_id": "sha256:7339ee91ba5a660296a3a3802a25f00f954c5e5c8799f76f1f1ba347e2aba230",
-      "line": 182,
-      "signature": "theorem glued_first_level (ha : ∀ i, 0 < a i) (D : Set (Fin N → ZMod 2)) : (∀ k : Fin N → ℕ, 3 * weight a (parity k) ≤ energy a k ∧ (energy a k = 3 * weight a (parity k) ↔ k = lift (parity k))) ∧ (∀ k : Fin N → ℕ, k ≠ 0 → parity k = 0 → 8 * minScale a ≤ energy a k ∧ (energy a k = 8 * minScale a ↔ ∃ i, a i = minScale a ∧ k = Pi.single i 2)) ∧ ((∃ e, IsLeast (positiveLevels a D) e) ↔ D.Nonempty) ∧ ∀ e : ℝ, (IsLeast (positiveLevels a D) e ↔ IsLeast (candidates a D) e) ∧ (IsLeast (positiveLevels a D) e → (∀ k : Fin N → ℕ, (parity k ∈ D ∧ energy a k = e) ↔ (0 ∈ D ∧ 8 * minScale a = e ∧ ∃ i, a i = m",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Quantum/Rotors/ProductBranchLevels.first_two_positive_levels": {
       "module": "D5/S3/Quantum/Rotors/ProductBranchLevels",
       "name": "D5.S3.Quantum.Rotors.ProductBranchLevels.first_two_positive_levels",
