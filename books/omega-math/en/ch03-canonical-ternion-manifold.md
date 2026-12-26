@@ -290,6 +290,8 @@ Compute every observable directly in integers:
    \end{aligned}
    $$
 
+   The unreduced product $(1 + \mathbf{i})(1 + \mathbf{j}) = (1, 1, 1, 1)$ in the first line is proved over the integer quaternions by the frozen declaration [`two_half_beat_closure`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.two_half_beat_closure), whose axiom record is empty in both the official and the strict backend. The reversed product in the second line lies outside that declaration and rests on the hand computation above.
+
    They split explicitly in the fourth coordinate ($+1 \neq -1$), with mutual fidelity $\frac{(1 + 1 + 1 - 1)^2}{4 \cdot 4} = \frac{1}{4}$. Three lines of integer multiplication witness noncommutativity in the canonical model.
 :::
 

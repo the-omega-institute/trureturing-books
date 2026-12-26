@@ -130,7 +130,7 @@ $$
 
 法则 III 的“极小”须相对于明确的模型类和比较量判断。[第四章的有限闭合比较](ch04-heaps-and-lie-triple-curvature.md#sec-ch04-finite-closed-comparison)取**全部**有限非空、三元运算完全内闭合、满足法则 I 与完整有理法则 II 且实际外槽非交换的对象，以全点矩阵 $A$ 的 $r=\operatorname{rank}_{\mathbb Q}A$ 和点数 $n=|M|$ 比较，书面证明 $\min r=5$、$\min n=6$。六元置换群 $S_3$ 的读数 $\#\operatorname{Fix}(g^{-1}h)/3$ 同时取等，且共同取等对象在保持流群与读数的同构下唯一；八点正方形对称群另有秩五读数，故秩最小本身不选定唯一载体。这是固定有限闭合类的精确结论；链连通、读数完备的实值单位四元数比较使用额外前提，按需扩大的视界也须另论。
 
-请停下来端详这组法则的惊人节俭之处。整套公理里**没有一个 $\pi$、没有一个 $e$、没有一个 $\varphi$、没有实数 $\mathbb{R}$、没有加法 $+$、没有预设的空间维数“$3$”，甚至没有预设一个特权单位元 $\mathbf{1}$**。从法则 II 的小格拉姆矩阵与法则 I 的代数改写，可以直接读出保真度的约束与局部群结构（`ARGUED`）。法则 II 的有理格拉姆条件由有理数的稠密性延伸到实权重，所以满足法则 I 与法则 II 的结构也是实值比较结构。对实值比较结构，冻结定理给出 $\kappa\le1$（[`kappa_le_one`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonProduct.kappa_le_one)）、以任一点为单位元时的 $x\star_o y^{-1_o}\star_o z=[x,y,z]$（[`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul)）与换基点映射的双射性（[`baseChange_bijective`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.baseChange_bijective)）。
+请停下来端详这组法则的惊人节俭之处。整套公理里**没有一个 $\pi$、没有一个 $e$、没有一个 $\varphi$、没有实数 $\mathbb{R}$、没有加法 $+$、没有预设的空间维数“$3$”，甚至没有预设一个特权单位元 $\mathbf{1}$**。从法则 II 的小格拉姆矩阵与法则 I 的代数改写，可以直接读出保真度的约束与局部群结构（`ARGUED`）。法则 II 的有理格拉姆条件由有理数的稠密性延伸到实权重，所以满足法则 I 与法则 II 的结构也是实值比较结构。对实值比较结构，冻结定理给出 $\kappa\le1$（[`kappa_le_one`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonProduct.kappa_le_one)）、以任一点为单位元时的 $x\star_o y^{-1_o}\star_o z=[x,y,z]$（[`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul)）与换基点映射的双射性（[`baseChange_bijective`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.baseChange_bijective)）。不含实数的是法则的陈述；这三条冻结定理讨论实值结构，都建立在 Mathlib 上。后两条的公理记录为 `propext`、`Classical.choice` 和 `Quot.sound`，`kappa_le_one` 的冻结记录没有公理测量，以这三条标准公理为许可上界。
 
 - **保真度上界 $\kappa \le 1$ 自动免费得出**：在法则 II 的有理格拉姆半正定不等式中取 $n = 2$、两点 $(x, y)$ 与有理权重 $(c_1, c_2) = (1, -1)$，利用 $\kappa(x, x) = \kappa(y, y) = 1$ 与对称性立刻得到
 
@@ -201,7 +201,7 @@ $$
 对本章的有理数读数，允许的差值区间为 $[0,1/(2B)]$。若同一对有理数读数在每个正整数上限下都通过检验，让 $B$ 增大便得到 $a=b$。
 
 
-两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。
+两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。上面两条有界整数权重的结果与下面的判据都建立在 Mathlib 的有序环结构上，三条 Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ::: {.theorem #thm-ch01-unequal-gram-caps title="两个通道上限下的三个整数检验" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff"}
 设 $R$ 为线性序交换环，其中 $0<1$，正元之积仍为正。取 $x,y\in R$ 且 $x\ge y$，非负整数 $P,Q$ 满足 $P+Q\ge1$。令 $d=x-y$、$t=\min(P,Q)$、$u=\min(P,Q+1)$、$v=\min(Q,P+1)$。对所有整数 $p,q,h$，只要 $|p|\le P$、$|q|\le Q$ 就有 $(p+q)^2+h^2+2h(px+qy)\ge0$，当且仅当
@@ -248,7 +248,7 @@ $$
 同时交换 $x,y$ 和 $w,v$ 可将 $d$ 变号，故只需考虑 $a\ge b$。先删去 $v$。把前四点的权重按同时交换 $x,z$ 和 $y,w$ 分为对称与反对称两部分，得到两个二元二次型。它们的行列式约束给出分段上界。反过来，各段都可选取有理的四点读数，使 $c=0$、$b<1$。让第五点在 $y,z$ 上的投影分别给出所需读数 $a,t$。取投影系数 $(a-bt)/(1-b^2)$ 和 $(t-ba)/(1-b^2)$，四点二次型保证把第五个对角元补到 $1$ 所需的余量非负。完整证明由 Lean 内核检查。
 :::
 
-先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。
+先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。下面的判别式定理建立在 Mathlib 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。
 
 ::: {.theorem #thm-ch01-binary-difference-discriminant title="正首项与非正判别式" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
 设 $R$ 为线性有序交换环，$a,b,c\in R$。若 $a>0$ 且 $b^2-4ac\le0$，则对所有 $u,v\in R$ 都有 $q(u,v)=au^2+buv+cv^2\ge0$。
@@ -286,7 +286,7 @@ $$
 
 构造允许四元数代数随数据选取。给定有理权重 $A,B>0$，令 $i^2=-A$、$j^2=-B$、$ij=-ji$。乘法范数 $N$ 的四个坐标权重是 $1,A,B,AB$。在 $N(p)=1$ 的群上，$K(p,q)=N(p+q)/4$ 且 $1-K(p,q)=N(p-q)/4$，因而左、右平移都保持读数。参数的作用也可从算例看出：当 $t<1$，要使探针给出差 $d$，它沿 $1-y$ 的投影须占去平方范数 $d^2/(1-t)$。余量为正时，可把它选为第二个虚轴的权重 $B$，沿该轴添一个有理坐标 $1$；余量为零时，投影本身已是单位探针。探针的实部为 $d$，故 $K(1,z)=(1+d)/2$。$t=1$ 时，条件迫使 $d=0$。在通常的有理四元数代数中，取 $y=1$、$z=j$，两个读数均为 $1/2$。
 
-若还要求群有限，这个四元数构造能覆盖的等号边界会缩到哪些点？记 $t=K(1,g)$、$d=K(1,h)-K(g,h)$。在六元循环群上，取 $K(a,b)=f(b-a)$，其中 $f$ 按余数排列为 $(1,3/4,1/4,0,1/4,3/4)$。当 $(g,h)=(1,5)$ 时，$d=3/4-1/4=1/2$，正好有 $d^2=1-t$。
+若还要求群有限，这个四元数构造能覆盖的等号边界会缩到哪些点？记 $t=K(1,g)$、$d=K(1,h)-K(g,h)$。在六元循环群上，取 $K(a,b)=f(b-a)$，其中 $f$ 按余数排列为 $(1,3/4,1/4,0,1/4,3/4)$。当 $(g,h)=(1,5)$ 时，$d=3/4-1/4=1/2$，正好有 $d^2=1-t$。上面的群核实现（[@thm-ch01-rational-group-contrast]）、下面的有限群判据及其证明所引的带符号边界定理，以及随后解释其系数时引用的有限阶算子结果，都建立在 Mathlib 上，公理记录均为 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ::: {.theorem #thm-ch01-finite-group-contrast-boundary title="有限群上的五对边界读数" lean="D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff"}
 对有理数 $t,d$，以下两项同时成立，当且仅当 $(t,d)$ 属于 $\{(0,-1),(0,1),(3/4,-1/2),(3/4,1/2),(1,0)\}$：一是 $d^2=1-t$；二是存在有限群 $G$、元素 $g,h$ 和归一化、双边平移不变的实半正定核 $K$ 实现上述读数，其中 $K$ 的值均为非负有理数，异点的核值小于一，且至少一对点的核值为零。
@@ -435,7 +435,7 @@ $$
 把两列写作 $y,yg$，令 $R_g(u)=p(u)^{-1}p(ug)$。两列不同等价于 $R_g(y)\ne R_g(hy)$。再独立均匀选一个 $x$，这个事件要求两端至少有一个与 $R_g(x)$ 不同。两个比较的失败概率均为 $D(p)/n^3$，因为 $R_g(x)\ne R_g(y)$ 正是三元组 $(x,y,yg)$ 的失败条件，而 $hy$ 和 $y$ 同为均匀分布。于是 $1/2\le2D(p)/n^3$。完整证明由 Lean 内核检查。
 :::
 
-两个覆盖分别有十三个和一个二阶元素。因此，即使任意打乱旋转标号，差异也至少为 $48^3/4=27648$。前面的四个换标恰好达到它。
+两个覆盖分别有十三个和一个二阶元素。因此，即使任意打乱旋转标号，差异也至少为 $48^3/4=27648$。前面的四个换标恰好达到它。四分之一下界、下面的数差下界，以及后面关于二进制标号的三条定理，都建立在 Mathlib 上，Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ::: {.theorem #thm-ch01-heap-involution-gap title="二阶元素数差给出的下界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap"}
 仍设 $p:G\to H$ 为有限群之间的双射，记 $n=|G|=|H|$，$\Delta$ 为两群二阶元素个数之差的绝对值。则 $2D(p)\ge n^2\Delta$。

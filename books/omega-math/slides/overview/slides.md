@@ -236,10 +236,10 @@ layout: cover
 
 <h2 class="t">空内核<em>审计</em></h2>
 <p class="sm muted">审计器在全新空内核中重放选定的严格库导入闭包，并逐条检查传递公理。</p>
-<p class="sm mt-s">附录 A.3 的 127 条 D5 定理经过双端编译对照。各声明行的 <code>strict_omega.axioms</code> 给出严格端公理，<code>axioms</code> 给出官方端公理。</p>
+<p class="sm mt-s">附录 A.3 所列的 D5 定理都经过双端编译对照。各声明行的 <code>strict_omega.axioms</code> 给出严格端公理，<code>axioms</code> 给出官方端公理。</p>
 <p class="sm mt-s"><code>OmegaShadowBridge</code> 将核心构造单向接到经典实数层。</p>
 <p class="sm mt-s"><b>四座 3D 交互实验室</b> · <a :href="readingLink('viz/omega-math-workbench/')">OMEGA//LAB</a> · <a :href="readingLink('viz/ternion-cayley-lab/')">OMEGA//SPIN</a> · <a :href="readingLink('viz/dfinite-algebraic-schur-lab/')">OMEGA//JET</a> · <a :href="readingLink('viz/adelic-arithmetic-observer-lab/')">OMEGA//ARC</a></p>
-<p class="sm mt-s"><b>阅读路线</b> · <a :href="readingLink('zh/ch01-axiom-omega-and-cic.html')">第 1 章 基础</a> · <a :href="readingLink('zh/ch18-zero-axiom-kernel-and-shadow-bridge.html')">第 18 章 审计</a> · <a :href="readingLink('zh/coda.html')">终章 六卷对照</a> · 19 幅双语静态图 · <a :href="readingLink('zh/appendix-a.html')">附录 A 冻结索引</a> · <a :href="readingLink('zh/appendix-b.html')">附录 B 证据总账</a></p>
+<p class="sm mt-s"><b>阅读路线</b> · <a :href="readingLink('zh/ch01-axiom-omega-and-cic.html')">第 1 章 基础</a> · <a :href="readingLink('zh/ch18-zero-axiom-kernel-and-shadow-bridge.html')">第 18 章 审计</a> · <a :href="readingLink('zh/coda.html')">终章 六卷对照</a> · 25 幅双语静态图 · <a :href="readingLink('zh/appendix-a.html')">附录 A 冻结索引</a> · <a :href="readingLink('zh/appendix-b.html')">附录 B 证据总账</a></p>
 
 <script setup>
 import { useNav } from '@slidev/client'

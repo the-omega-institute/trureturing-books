@@ -147,6 +147,8 @@ Setting $b = 1$ and $c = 1$ (relation $\varphi^2 = \varphi + 1$, discriminant $\
    N(\varphi^n) \;=\; N(\varphi)^n \;=\; (-1)^n \quad \Longrightarrow \quad F_{n-1}^2 + F_{n-1}F_n - F_n^2 \;=\; F_{n+1}F_{n-1} - F_n^2 \;=\; (-1)^n.
    $$
 
+   Over the integer-coefficient ring $\mathbb{Z}[\varphi]$, two further frozen declarations cover this norm law. [`norm_pow`](lean:D5/S0/Carrier/NormPowers.D5.S0.Carrier.norm_pow) gives $N(x^n) = N(x)^n$ for every $x \in \mathbb{Z}[\varphi]$ and every natural number $n$. [`norm_phiUnit_zpow`](lean:D5/S0/Carrier/Powers/IntegerPowerNorm.D5.S0.Carrier.Powers.norm_phiUnit_zpow) extends the exponent to all integers $n$ and proves $N(\varphi^n) = (-1)^{\lvert n\rvert}$, where the negative power $\varphi^{-k}$ means the $k$-th power of $\varphi^{-1} = \varphi - 1$. For example, $\varphi^{-1} = (-1, 1)$ has norm $1 - 1 - 1 = -1$, and $\varphi^{-2} = (2, -1)$ has norm $4 - 2 - 1 = 1$. Both declarations have the strict-backend record `strict_omega.axioms: []`; their official records list `propext`. The declaration `phi_power_norm` in part 2 of the theorem below concerns `QPhi`, with rational coefficients and natural-number exponents, and stands alongside them.
+
 3. **Trigonometry-free pentagonal Chebyshev closure**: Bypassing $\cos(\pi/5)$ and $\cos(2\pi/5)$ completely, factor the fifth first-kind Chebyshev polynomial $T_5(x) = 16x^5 - 20x^3 + 5x$ (manual derivation):
 
    $$

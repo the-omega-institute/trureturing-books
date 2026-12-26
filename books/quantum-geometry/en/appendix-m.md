@@ -933,7 +933,7 @@ $$
 
 Indeed, $\log H+1\le2\sqrt H$ for $H\ge1$ bounds the three terms of $\overline U_H$ by $8A/\sqrt H$, $4B/H$ and $2C/H^2$, each at most $\eta/3$. This condition controls only the linear-multiplicity tail, not the squared-multiplicity tail.
 
-**Comparison with the finite-scale certificate.** Use the [companion volume's mixed-depth Burnol certificate](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/appendix-b.md#rem-om-appb-hilbert-multiplicity), retaining actual annihilation in the same full space. Take a finite nonempty conjugation-closed zero family $F\subseteq\{\rho:14\le|\operatorname{Im}\rho|\le H\}$ and choose $n_\rho\in\{1,2\}$ with $n_\rho\le m_\rho$ and $n_{\bar\rho}=n_\rho$. Put
+**Comparison with the finite-scale certificate.** Use the [companion volume's mixed-depth Burnol certificate](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/appendix-b-hilbert-multiplicity.md#rem-om-appb-hilbert-multiplicity), retaining actual annihilation in the same full space. Take a finite nonempty conjugation-closed zero family $F\subseteq\{\rho:14\le|\operatorname{Im}\rho|\le H\}$ and choose $n_\rho\in\{1,2\}$ with $n_\rho\le m_\rho$ and $n_{\bar\rho}=n_\rho$. Put
 
 $$
 \begin{aligned}
