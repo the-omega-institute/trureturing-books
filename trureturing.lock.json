@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "899c355df534dc52aa1322edb6801b4f1b1ceda7",
-  "pinned_at": "2026-12-26T03:38:35Z",
+  "commit": "1e989c5762d9140dc0534d890b6909ac01052b0b",
+  "pinned_at": "2026-12-26T05:00:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36849,6 +36849,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.nand_logicWord": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.HalfwordControl.nand_logicWord",
+      "kind": "theorem",
+      "statement_id": "sha256:b399e7993c086907a2579dc3b048de6a4642abf94220609031842a2f4a47d598",
+      "line": 55,
+      "signature": "theorem nand_logicWord (x y : Bool) : nand (logicWord x) (logicWord y) = logicWord (!(x && y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.select_logicWord": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.HalfwordControl.select_logicWord",
+      "kind": "theorem",
+      "statement_id": "sha256:b399e7993c086907a2579dc3b048de6a4642abf94220609031842a2f4a47d598",
+      "line": 42,
+      "signature": "theorem select_logicWord (c : Bool) (a b : Affine) : let branch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.affineMonoidAlgebraHom_dimensions": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineMonoidAlgebraHom_dimensions",
@@ -36869,6 +36895,19 @@
       "statement_id": "sha256:e407599b592a34a5220943db3864ac75ed82166c91df6775effab6c0e11435a3",
       "line": 260,
       "signature": "theorem mem_affineCoefficients_iff_walsh_support (K : Type*) [Field K] [CharZero K] (M : Matrix Cell Cell K) : M ∈ LinearMap.range (affineCoefficients K) ↔ ∀ i j, ¬ SupportIncluded i j → walshCoordinatesOver K M i j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor.affineCode_wordXor": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.PackedWordXor.affineCode_wordXor",
+      "kind": "theorem",
+      "statement_id": "sha256:a67984c6c0b5b135b44cd621adfee33ca59fe2bc00e1c8bca3514a82da520190",
+      "line": 55,
+      "signature": "theorem affineCode_wordXor (f g : Affine) : (affineCode (wordXor f g)).val = (affineCode f).val ^^^ (affineCode g).val",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
