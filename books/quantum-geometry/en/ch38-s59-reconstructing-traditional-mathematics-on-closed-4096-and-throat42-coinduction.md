@@ -67,7 +67,9 @@ So $\mathcal{B}_8$ is as large as possible among linear subspaces, and $\mathcal
 
 <a id="ch38-total-application-k-law"></a>
 
-Finite total application has an independent restriction. Suppose a binary application on the whole finite carrier satisfies $(K\cdot x)\cdot y=x$. If $K\cdot x=K\cdot x'$, applying both sides to $K$ gives $x=x'$, so $x\mapsto K\cdot x$ is injective. Finiteness makes it surjective. Choose $q$ with $K\cdot q=K$. Then $K\cdot y=q$ for every $y$, and injectivity makes the carrier a singleton. Every application on a singleton satisfies the law. This proof uses finiteness and applies to total application on all states of any fixed positive word length. At length zero there is one state. For closed composition, taking $x=y=1344$ forces $K=1344$. Keeping $x$ and taking $y=42$ then gives $42=1344$.
+On a carrier with associative application, the [all-pairs K law](lean:D5/S3/Algebra/KObstruction.associative_k_iff) holds exactly when the carrier has one element.
+
+[Finite total application](lean:D5/S3/Algebra/KObstruction.finite_k_iff) has an independent restriction. Suppose a binary application on the whole finite carrier satisfies $(K\cdot x)\cdot y=x$. If $K\cdot x=K\cdot x'$, applying both sides to $K$ gives $x=x'$, so $x\mapsto K\cdot x$ is injective. Finiteness makes it surjective. Choose $q$ with $K\cdot q=K$. Then $K\cdot y=q$ for every $y$, and injectivity makes the carrier a singleton. Every application on a singleton satisfies the law. This proof uses finiteness and applies to total application on all states of any fixed positive word length. At length zero there is one state. For closed composition, taking $x=y=1344$ forces $K=1344$. Keeping $x$ and taking $y=42$ then gives $42=1344$.
 
 For a partial application on a finite carrier, if $(K\cdot x)\cdot y$ must still be defined and equal to $x$ for all pairs, the same injection and surjection apply. Every $z$ is then some $K\cdot x$, so $z\cdot y$ is defined for every $y$. Requiring the law over a smaller input domain changes the surjectivity premise. An encoding with a growing stack also changes the carrier used by the argument.
 
