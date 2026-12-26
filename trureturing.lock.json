@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "720674eacd963f0a725fb184f16b37632e494264",
-  "pinned_at": "2026-12-26T12:43:29Z",
+  "commit": "f89946c3b19c60b5601dd77d9d6f56e8871ef15f",
+  "pinned_at": "2026-12-26T14:48:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -82,17 +82,6 @@
       "line": 13,
       "signature": "@[ext] structure GoldenInt where a : ℤ b : ℤ deriving DecidableEq instance : Zero GoldenInt",
       "axioms": []
-    },
-    "D5/S0/Carrier/TraceConjugation.D5.S0.Carrier.trace_conj": {
-      "module": "D5/S0/Carrier/TraceConjugation",
-      "name": "D5.S0.Carrier.trace_conj",
-      "kind": "theorem",
-      "statement_id": "sha256:af20dc9d4216c4ca665bf6e14930b024dcb0211907b8849c70b4224436a27e72",
-      "line": 17,
-      "signature": "public theorem trace_conj (x : IntQuadPoly Int.one Int.one) : Eq (trace intRing (conj intRing x)) (trace intRing x)",
-      "axioms": [
-        "propext"
-      ]
     },
     "D5/S0/Carrier/Units.isUnit_iff_norm_eq_one_or_neg_one": {
       "module": "D5/S0/Carrier/Units",
@@ -267,15 +256,6 @@
         "Quot.sound",
         "propext"
       ]
-    },
-    "D5/S0/Computability/Diagonalization/BooleanSwapLoad.boolean_swap_carries_diagonal_escape": {
-      "module": "D5/S0/Computability/Diagonalization/BooleanSwapLoad",
-      "name": "D5.S0.Computability.Diagonalization.BooleanSwapLoad.boolean_swap_carries_diagonal_escape",
-      "kind": "theorem",
-      "statement_id": "sha256:7b258a2e5379a5f96124cc4e5d3c04cbe68c9ec94e3bc0e0530e8cb2e9cb09fb",
-      "line": 18,
-      "signature": "public theorem boolean_swap_carries_diagonal_escape (sigma : Bool → Bool) : let swap",
-      "axioms": []
     },
     "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct": {
       "module": "D5/S0/Computability/PhysicalDivider/Positive",
@@ -565,15 +545,6 @@
         "propext"
       ]
     },
-    "D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor": {
-      "module": "D5/S0/Diagonal/Feedback/StrategicResponseObstruction",
-      "name": "D5.S0.Diagonal.Feedback.StrategicResponseObstruction.strategic_response_precludes_universal_predictor",
-      "kind": "theorem",
-      "statement_id": "sha256:6775e53c1ec8299dcf3d2ff8f5cb9199c08956f6251f7245bac9acdbe2a4efc9",
-      "line": 18,
-      "signature": "public theorem strategic_response_precludes_universal_predictor {X : Type u} {Y : Type v} (twist : Y → Y) (response : (X → Y) → X → Y) (fixedPointFree : ∀ y, Not (Eq (twist y) y)) (strategic : ∀ predictor : X → Y, Omega.Exists (fun state : X => Eq (response predictor state) (twist (predictor state)))) : Not (Omega.Exists (fun predictor : X → Y => ∀ state : X, Eq (response predictor state) (predictor state)))",
-      "axioms": []
-    },
     "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package": {
       "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
       "name": "D5.S0.Diagonal.Lawvere.QualitativeEscape.self_application_fragment_package",
@@ -608,15 +579,6 @@
         "Quot.sound",
         "propext"
       ]
-    },
-    "D5/S0/Diagonal/Naturality/RelativeDiagonalEscape.relative_diagonal_escape": {
-      "module": "D5/S0/Diagonal/Naturality/RelativeDiagonalEscape",
-      "name": "D5.S0.Diagonal.Naturality.RelativeDiagonalEscape.relative_diagonal_escape",
-      "kind": "theorem",
-      "statement_id": "sha256:99b06853ab65b37f8057485356c1fb2bf719aa8a95bbad57ea0f171f2423de1e",
-      "line": 17,
-      "signature": "public theorem relative_diagonal_escape {A : Type u} {Y : Type v} (listing : A → A → Y) (twist : Y → Y) (fixedPointFree : ∀ value, Not (Eq (twist value) value)) : Not (Omega.Exists (fun row => Eq (listing row) (fun index => twist (listing index index))))",
-      "axioms": []
     },
     "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk": {
       "module": "D5/S0/Diagonal/RecursivePageTable",
@@ -740,15 +702,6 @@
         "Quot.sound",
         "propext"
       ]
-    },
-    "D5/S0/History/EventOrbitData.event_sequence_determines_orbit_and_history": {
-      "module": "D5/S0/History/EventOrbitData",
-      "name": "D5.S0.History.EventOrbitData.event_sequence_determines_orbit_and_history",
-      "kind": "theorem",
-      "statement_id": "sha256:49677b426154df8594c108aa1e1c2c37586c4276981e44c98e32960f78ccdcf2",
-      "line": 25,
-      "signature": "theorem event_sequence_determines_orbit_and_history {State : Type u} {EventType : Type v} (step : State → EventType → State) (history : State → Omega.SnocList EventType) (initial : State) (events : Omega.Nat → EventType) (left right : Omega.Nat → State) (leftZero : Omega.Eq (left .zero) initial) (rightZero : Omega.Eq (right .zero) initial) (leftStep : ∀ n, Omega.Eq (left n.succ) (step (left n) (events n))) (rightStep : ∀ n, Omega.Eq (right n.succ) (step (right n) (events n))) (historyZero : Omega.Eq (history initial) .empty) (historyStep : ∀ state event, Omega.Eq (history (step state event)) (",
-      "axioms": []
     },
     "D5/S0/Observation/BoundedPowerTraceCRTRecovery.power_trace_unique_of_crt_image": {
       "module": "D5/S0/Observation/BoundedPowerTraceCRTRecovery",
@@ -13905,6 +13858,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ThresholdBoundaryTick.boundary_threshold_equal_floored_tick": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdBoundaryTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdBoundaryTick.boundary_threshold_equal_floored_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:121f8bb3decdbe2d3991ad8d8159f81eaa1d08dd5bd4a1d7f2ddb190a374ce9e",
+      "line": 101,
+      "signature": "theorem boundary_threshold_equal_floored_tick {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (rge : 3 ≤ r) (odd : r % 2 = 1) (rlarge : k ≤ r + 5) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch.rectangle_cover_search": {
       "module": "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch",
       "name": "D5.S3.Combinatorics.Polycubes.ThresholdCoverSearch.rectangle_cover_search",
@@ -13912,19 +13878,6 @@
       "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
       "line": 590,
       "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Combinatorics/Polycubes/ThresholdRelaxedTick.large_odd_threshold_equal_floored_tick": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdRelaxedTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdRelaxedTick.large_odd_threshold_equal_floored_tick",
-      "kind": "theorem",
-      "statement_id": "sha256:36b827dff2c1e817b862491ffda3b28a687fde8cfbb1d182b61bcb3f8c4692df",
-      "line": 704,
-      "signature": "theorem large_odd_threshold_equal_floored_tick {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (rge : 3 ≤ r) (odd : r % 2 = 1) (rlarge : k ≤ r + 4) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14983,24 +14936,6 @@
         "propext"
       ]
     },
-    "D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.exists_correct_public_predictor_of_fixed_point": {
-      "module": "D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal",
-      "name": "D5.S3.ConceptDynamics.Prediction.PublicPredictionDiagonal.exists_correct_public_predictor_of_fixed_point",
-      "kind": "theorem",
-      "statement_id": "sha256:d468a46d09ccb525155ff6c740f8b787c3f3e7bd78040e733bcafeedf613aff0",
-      "line": 49,
-      "signature": "theorem exists_correct_public_predictor_of_fixed_point {State : Type u} {Action : Type v} (react : Action → Action) (action : Action) (fixed : Omega.Eq (react action) action) : Omega.Exists (fun predict : State → Action => ∀ state, Omega.Eq (predict state) (actual predict react state))",
-      "axioms": []
-    },
-    "D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.no_correct_public_predictor": {
-      "module": "D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal",
-      "name": "D5.S3.ConceptDynamics.Prediction.PublicPredictionDiagonal.no_correct_public_predictor",
-      "kind": "theorem",
-      "statement_id": "sha256:d468a46d09ccb525155ff6c740f8b787c3f3e7bd78040e733bcafeedf613aff0",
-      "line": 21,
-      "signature": "theorem no_correct_public_predictor {State : Type u} {Action : Type v} (predict : State → Action) (react : Action → Action) (fixedPointFree : ∀ action, Omega.Not (Omega.Eq (react action) action)) (stateExists : Omega.Exists (fun _ : State => Omega.True)) : Omega.Not (∀ state, Omega.Eq (predict state) (actual predict react state))",
-      "axioms": []
-    },
     "D5/S3/ConceptDynamics/RefinementGeometry/RefinementUltrametric.refinementDistance_ultrametric": {
       "module": "D5/S3/ConceptDynamics/RefinementGeometry/RefinementUltrametric",
       "name": "D5.S3.ConceptDynamics.RefinementGeometry.RefinementUltrametric.refinementDistance_ultrametric",
@@ -15237,15 +15172,6 @@
         "Quot.sound",
         "propext"
       ]
-    },
-    "D5/S3/ConceptDynamics/Transport/DefinitionalConservativity.definitional_conservativity": {
-      "module": "D5/S3/ConceptDynamics/Transport/DefinitionalConservativity",
-      "name": "D5.S3.ConceptDynamics.Transport.DefinitionalConservativity.definitional_conservativity",
-      "kind": "theorem",
-      "statement_id": "sha256:611c9e83c6df009f1cbc08105d56261e61ee61a1fddf54eb24e9b9e611626456",
-      "line": 71,
-      "signature": "theorem definitional_conservativity {Base : Type u} {Extended : Type v} (axioms : Base → Prop) (rule : Omega.SnocList Base → Base → Prop) (expand : Extended → Base) (embed : Base → Extended) (sectionLaw : ∀ s, Omega.Eq (expand (embed s)) s) {sentence : Base} (extended : StrictDerivation (fun s => axioms (expand s)) (fun premises s => rule (premises.map expand) (expand s)) (embed sentence)) : StrictDerivation axioms rule sentence",
-      "axioms": []
     },
     "D5/S3/Constants/InnerProducts/FractionalReciprocalInnerProduct.fractional_reciprocal_inner_product": {
       "module": "D5/S3/Constants/InnerProducts/FractionalReciprocalInnerProduct",
@@ -16008,60 +15934,6 @@
         "Quot.sound",
         "propext"
       ]
-    },
-    "D5/S3/FiniteGroups/HeapDiscrepancy/FixedReadingCoordinates.fixed_coordinates_iff": {
-      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/FixedReadingCoordinates",
-      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.FixedReadingCoordinates.fixed_coordinates_iff",
-      "kind": "theorem",
-      "statement_id": "sha256:36c831ea332a7db4f35bfc97544a4a78cb9c95a0ac4a2b7a13a18006f20b489d",
-      "line": 63,
-      "signature": "theorem fixed_coordinates_iff (x z : X) (a : A) : Omega.Iff (Omega.And (Omega.Eq (move z G.zero) z) (Omega.And (Omega.Eq (f z) G.zero) (Omega.Eq (move z a) (move x G.zero)))) (Omega.And (Omega.Eq z (origin G move f x)) (Omega.Eq a (f x)))",
-      "axioms": []
-    },
-    "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp": {
-      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport",
-      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.OrbitReadingTransport.transfer_comp",
-      "kind": "theorem",
-      "statement_id": "sha256:a827946a7865b4b8f064d4f973f9aeb5416bf52286833a818dc107c0a64bb58e",
-      "line": 72,
-      "signature": "theorem transfer_comp (f g h : X → A) (hg : Reads G move g) (hh : Reads G move h) (x : X) : Eq (transfer G move g h (transfer G move f g x)) (transfer G move f h x)",
-      "axioms": []
-    },
-    "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant": {
-      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport",
-      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.OrbitReadingTransport.transfer_equivariant",
-      "kind": "theorem",
-      "statement_id": "sha256:a827946a7865b4b8f064d4f973f9aeb5416bf52286833a818dc107c0a64bb58e",
-      "line": 83,
-      "signature": "theorem transfer_equivariant (f g : X → A) (hf : Reads G move f) (hg : Reads G move g) (x : X) (a : A) : Eq (move (transfer G move f g x) a) (transfer G move f g (move x a))",
-      "axioms": []
-    },
-    "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reads": {
-      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport",
-      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.OrbitReadingTransport.transfer_reads",
-      "kind": "theorem",
-      "statement_id": "sha256:a827946a7865b4b8f064d4f973f9aeb5416bf52286833a818dc107c0a64bb58e",
-      "line": 52,
-      "signature": "theorem transfer_reads (f g : X → A) (hg : Reads G move g) (x : X) : Eq (g (transfer G move f g x)) (f x)",
-      "axioms": []
-    },
-    "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse": {
-      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport",
-      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.OrbitReadingTransport.transfer_reverse",
-      "kind": "theorem",
-      "statement_id": "sha256:a827946a7865b4b8f064d4f973f9aeb5416bf52286833a818dc107c0a64bb58e",
-      "line": 97,
-      "signature": "theorem transfer_reverse (f g : X → A) (hf : Reads G move f) (hg : Reads G move g) (x : X) : Eq (transfer G move g f (transfer G move f g x)) (move x G.zero)",
-      "axioms": []
-    },
-    "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique": {
-      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport",
-      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.OrbitReadingTransport.transfer_unique",
-      "kind": "theorem",
-      "statement_id": "sha256:a827946a7865b4b8f064d4f973f9aeb5416bf52286833a818dc107c0a64bb58e",
-      "line": 57,
-      "signature": "theorem transfer_unique (f g : X → A) (hg : Reads G move g) (x : X) (a : A) : Omega.And (Omega.Iff (Eq (g (move x a)) (f x)) (Eq a (G.add (G.neg (g x)) (f x)))) (Omega.Iff (Eq (move x a) (transfer G move f g x)) (Eq a (G.add (G.neg (g x)) (f x))))",
-      "axioms": []
     },
     "D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switchScore_eq": {
       "module": "D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap",
@@ -30800,28 +30672,6 @@
       "signature": "def eisNorm (x y : Int) : Int",
       "axioms": []
     },
-    "D5/S3/PrimeForms/FixedFormDiscriminant.det_neg_one_fixed_form_disc": {
-      "module": "D5/S3/PrimeForms/FixedFormDiscriminant",
-      "name": "D5.S3.PrimeForms.FixedFormDiscriminant.det_neg_one_fixed_form_disc",
-      "kind": "theorem",
-      "statement_id": "sha256:c02f6a9e55552b242f2de6446cbadc9469fcc54138d71611fb0995b31ca2d34a",
-      "line": 34,
-      "signature": "theorem det_neg_one_fixed_form_disc (a b c d : Int) (h : Eq ((a.mul d).sub (b.mul c)) Int.one.neg) : Eq (fixedFormDiscriminant a b c d) ((a.add d).square.add (Int.ofNat Nat.one.succ.succ.succ))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/PrimeForms/FixedFormDiscriminant.fixedFormDiscriminant_eq": {
-      "module": "D5/S3/PrimeForms/FixedFormDiscriminant",
-      "name": "D5.S3.PrimeForms.FixedFormDiscriminant.fixedFormDiscriminant_eq",
-      "kind": "theorem",
-      "statement_id": "sha256:c02f6a9e55552b242f2de6446cbadc9469fcc54138d71611fb0995b31ca2d34a",
-      "line": 27,
-      "signature": "theorem fixedFormDiscriminant_eq (a b c d : Int) : Eq (fixedFormDiscriminant a b c d) ((a.add d).square.sub ((Int.ofNat Nat.one.succ.succ.succ).mul ((a.mul d).sub (b.mul c))))",
-      "axioms": [
-        "propext"
-      ]
-    },
     "D5/S3/PrimeForms/GaussianIntegers/GaussianIntegerNorm.gaussian_integer_mul_conj_eq_sq_add_sq": {
       "module": "D5/S3/PrimeForms/GaussianIntegers/GaussianIntegerNorm",
       "name": "D5.S3.PrimeForms.GaussianIntegers.GaussianIntegerNorm.gaussian_integer_mul_conj_eq_sq_add_sq",
@@ -31021,61 +30871,6 @@
         "propext"
       ]
     },
-    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot": {
-      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
-      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.rotor_dot",
-      "kind": "theorem",
-      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
-      "line": 77,
-      "signature": "public theorem rotor_dot (n p q r : Quaternion) : Eq ((rotorNumerator n p q).dot (rotorNumerator n p r)) (((rotorDenominator n p).mul (rotorDenominator n p)).mul (q.dot r))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms": {
-      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
-      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.rotor_factor_norms",
-      "kind": "theorem",
-      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
-      "line": 65,
-      "signature": "public theorem rotor_factor_norms (n p : Quaternion) : And (Eq ((leftRotor n p).dot (leftRotor n p)) (rotorDenominator n p)) (Eq ((rightRotor n p).dot (rightRotor n p)) (rotorDenominator n p))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal": {
-      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
-      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.rotor_normal",
-      "kind": "theorem",
-      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
-      "line": 106,
-      "signature": "public theorem rotor_normal (n p : Quaternion) (h : Eq (n.dot n) (p.dot p)) : Eq (rotorNumerator n p n) (Quaternion.scale (rotorDenominator n p) p)",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect": {
-      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
-      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.rotor_normal_defect",
-      "kind": "theorem",
-      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
-      "line": 92,
-      "signature": "public theorem rotor_normal_defect (n p : Quaternion) : Eq (rotorNumerator n p n) ((Quaternion.scale (rotorDenominator n p) p).add (Quaternion.scale ((n.dot n).mul ((n.dot n).sub (p.dot p))) (n.add p)))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot": {
-      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
-      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.rotor_tangent_dot",
-      "kind": "theorem",
-      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
-      "line": 119,
-      "signature": "public theorem rotor_tangent_dot (n p q : Quaternion) (h : Eq (n.dot n) (p.dot p)) (hD : Not (Eq (rotorDenominator n p) Int.zero)) : Eq (p.dot (rotorNumerator n p q)) ((rotorDenominator n p).mul (n.dot q))",
-      "axioms": [
-        "propext"
-      ]
-    },
     "D5/S3/Quantum/AURICOmega/CapCausalOrder.cap_causal_order": {
       "module": "D5/S3/Quantum/AURICOmega/CapCausalOrder",
       "name": "D5.S3.Quantum.AURICOmega.CapCausalOrder.cap_causal_order",
@@ -31083,17 +30878,6 @@
       "statement_id": "sha256:592e7fb4e11861fe3fea2796dc18d85ca90cb48236314fe05ae3ede105c8bdfd",
       "line": 285,
       "signature": "theorem cap_causal_order : Set.BijOn (fun na : unitary ℍ[ℝ] × ℝ => deSitterPoint na.1 na.2) {na | na.2 ∈ Set.Ioo 0 Real.pi} {ξ | ‖ξ.2‖ ^ 2 - ξ.1 ^ 2 = 1} ∧ (∀ n n' : unitary ℍ[ℝ], ∀ a a' : ℝ, a ∈ Set.Ioo 0 Real.pi → a' ∈ Set.Ioo 0 Real.pi → (cap n a = cap n' a' ↔ n = n' ∧ a = a')) ∧ ∀ n n' : unitary ℍ[ℝ], ∀ a a' : ℝ, a ∈ Set.Ioo 0 Real.pi → a' ∈ Set.Ioo 0 Real.pi → (cap n a ⊆ cap n' a' ↔ (deSitterPoint n a).1 ≤ (deSitterPoint n' a').1 ∧ ‖(deSitterPoint n' a').2 - (deSitterPoint n a).2‖ ^ 2 ≤ ((deSitterPoint n' a').1 - (deSitterPoint n a).1) ^ 2)"
-    },
-    "D5/S3/Quantum/AURICOmega/ClosedNormalWordCongruence.closed_normal_word_congruence": {
-      "module": "D5/S3/Quantum/AURICOmega/ClosedNormalWordCongruence",
-      "name": "D5.S3.Quantum.AURICOmega.ClosedNormalWordCongruence.closed_normal_word_congruence",
-      "kind": "theorem",
-      "statement_id": "sha256:b0dc3dba14406ade2a00ff7083592208cd14102ab1031fbac9b273a50b9d5a99",
-      "line": 235,
-      "signature": "public theorem closed_normal_word_congruence (base : Quaternion) (guard : Int) (squaredNorm length : Nat) (offset : Nat → Quaternion) (norm : ∀ i, Nat.le i length → Eq (offsetNormal base guard (offset i)).normSq squaredNorm) (closed : Eq (offset length) (offset Nat.zero)) : Exists (fun remainder => Eq (wordProduct (normalFactors base guard squaredNorm offset) length) ((Quaternion.scalar (scalarPower (doubledNorm squaredNorm) length)).add (Quaternion.scale (guard.mul guard) remainder)))",
-      "axioms": [
-        "propext"
-      ]
     },
     "D5/S3/Quantum/AURICOmega/CommutantQuaternionCoordinates.exists_quaternion_coordinates": {
       "module": "D5/S3/Quantum/AURICOmega/CommutantQuaternionCoordinates",
@@ -31303,17 +31087,6 @@
       "statement_id": "sha256:b35b982dbd979eb16358932b8954ac4b41b0d65c2683a4d38db366742a556a3c",
       "line": 274,
       "signature": "public theorem direct_folded_transport_gram (x y z : Quaternion) (hy : Eq y.normSq x.normSq) (hz : Eq z.normSq x.normSq) : let n",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/FoldedTransportGram.right_join_transport_gram": {
-      "module": "D5/S3/Quantum/AURICOmega/FoldedTransportGram",
-      "name": "D5.S3.Quantum.AURICOmega.FoldedTransportGram.right_join_transport_gram",
-      "kind": "theorem",
-      "statement_id": "sha256:b35b982dbd979eb16358932b8954ac4b41b0d65c2683a4d38db366742a556a3c",
-      "line": 330,
-      "signature": "public theorem right_join_transport_gram (x y z : Quaternion) (hy : Eq y.normSq x.normSq) (hz : Eq z.normSq x.normSq) (horth : Eq ((Int.ofNat x.normSq).mul (x.dot z)) ((x.dot y).mul (y.dot z))) : let n",
       "axioms": [
         "propext"
       ]
@@ -34596,83 +34369,6 @@
         "propext"
       ]
     },
-    "D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_deficit_zero_iff": {
-      "module": "D5/S3/Quantum/AURICOmega/PlanarPadeDeficit",
-      "name": "D5.S3.Quantum.AURICOmega.PlanarPadeDeficit.pade_one_two_deficit_zero_iff",
-      "kind": "theorem",
-      "statement_id": "sha256:4e87bbfc326a8946053e4c9ae727fb4ed457aa9a45c75f648cc1d05d7f3113f6",
-      "line": 298,
-      "signature": "public theorem pade_one_two_deficit_zero_iff (m : Int) (nPred : Nat) : let n",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_projective_deficit": {
-      "module": "D5/S3/Quantum/AURICOmega/PlanarPadeDeficit",
-      "name": "D5.S3.Quantum.AURICOmega.PlanarPadeDeficit.pade_one_two_projective_deficit",
-      "kind": "theorem",
-      "statement_id": "sha256:4e87bbfc326a8946053e4c9ae727fb4ed457aa9a45c75f648cc1d05d7f3113f6",
-      "line": 231,
-      "signature": "public theorem pade_one_two_projective_deficit (m : Int) (nPred : Nat) : let n",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.planar_phi_projective_deficit": {
-      "module": "D5/S3/Quantum/AURICOmega/PlanarPadeDeficit",
-      "name": "D5.S3.Quantum.AURICOmega.PlanarPadeDeficit.planar_phi_projective_deficit",
-      "kind": "theorem",
-      "statement_id": "sha256:4e87bbfc326a8946053e4c9ae727fb4ed457aa9a45c75f648cc1d05d7f3113f6",
-      "line": 119,
-      "signature": "public theorem planar_phi_projective_deficit (a b c d : Int) (hab : (Quaternion.mk a b Int.zero Int.zero).Nonzero) (hcd : (Quaternion.mk c d Int.zero Int.zero).Nonzero) : let p",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.all_prefix_lcm_and_square": {
-      "module": "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard",
-      "name": "D5.S3.Quantum.AURICOmega.PrimitiveNormGuard.all_prefix_lcm_and_square",
-      "kind": "theorem",
-      "statement_id": "sha256:8e2813f9849233deec3ae3a483c91105cc4f4257145a045393b0e727c5c96de7",
-      "line": 259,
-      "signature": "public theorem all_prefix_lcm_and_square (xs : NatList) (hp : PositiveDenominators xs) : Exists (fun l : Nat => And (Nat.lt Nat.zero l) (And (∀ s, Iff (AllDenominatorsDivide xs s) (Dvd l s)) (∀ s, Iff (AllDenominatorsDivide (SquareDenominators xs) s) (Dvd (l.mul l) s))))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.clears_reduced_scale_iff_dvd": {
-      "module": "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard",
-      "name": "D5.S3.Quantum.AURICOmega.PrimitiveNormGuard.clears_reduced_scale_iff_dvd",
-      "kind": "theorem",
-      "statement_id": "sha256:8e2813f9849233deec3ae3a483c91105cc4f4257145a045393b0e727c5c96de7",
-      "line": 149,
-      "signature": "public theorem clears_reduced_scale_iff_dvd (a b s : Nat) (r v : Quaternion) (hbez : Eq (r.dot v) Int.one) (hg : Eq (gcd b a) Nat.one) : Iff (Exists (fun q : Quaternion => Eq (Quaternion.scale (Int.ofNat b) q) (Quaternion.scale (Int.ofNat (a.mul s)) r))) (Dvd b s)",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.literal_scale_iff_primitive_norm_divides": {
-      "module": "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard",
-      "name": "D5.S3.Quantum.AURICOmega.PrimitiveNormGuard.literal_scale_iff_primitive_norm_divides",
-      "kind": "theorem",
-      "statement_id": "sha256:8e2813f9849233deec3ae3a483c91105cc4f4257145a045393b0e727c5c96de7",
-      "line": 50,
-      "signature": "public theorem literal_scale_iff_primitive_norm_divides (N a b : Nat) (r v : Quaternion) (hr : r.Nonzero) (hbez : Eq (r.dot v) Int.one) (hg : Eq (gcd b a) Nat.one) (h : Eq (N.mul (b.mul b)) (r.normSq.mul (a.mul a))) : Iff (Exists (fun q : Quaternion => Eq (Quaternion.scale (Int.ofNat b) q) (Quaternion.scale (Int.ofNat a) r))) (Dvd r.normSq N)",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.reduced_denominator_square_gcd": {
-      "module": "D5/S3/Quantum/AURICOmega/PrimitiveNormGuard",
-      "name": "D5.S3.Quantum.AURICOmega.PrimitiveNormGuard.reduced_denominator_square_gcd",
-      "kind": "theorem",
-      "statement_id": "sha256:8e2813f9849233deec3ae3a483c91105cc4f4257145a045393b0e727c5c96de7",
-      "line": 126,
-      "signature": "public theorem reduced_denominator_square_gcd (N M a b : Nat) (hb : Nat.lt Nat.zero b) (hm : Not (Eq M Nat.zero)) (hg : Eq (gcd b a) Nat.one) (h : Eq (N.mul (b.mul b)) (M.mul (a.mul a))) : Eq ((gcd M N).mul (b.mul b)) M",
-      "axioms": [
-        "propext"
-      ]
-    },
     "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.IsConsistentFamily.comp_perm": {
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.IsConsistentFamily.comp_perm",
@@ -36541,28 +36237,6 @@
       "line": 171,
       "signature": "theorem rayKernel_isGreatest_and_integral (x y : unitary ℍ[ℝ]) : IsGreatest {r | ∃ c ∈ phaseCircle, r = quaternionModel.kappa y (quaternionModel.tri (x * c) y (x * c))} (rayKernel x y) ∧ IsGreatest {r | ∃ c ∈ phaseCircle, r = (2 * quaternionModel.kappa (x * c) y - 1) ^ 2} (rayKernel x y) ∧ ∫ χ in (0 : ℝ)..(2 * Real.pi), ⟪(x : ℍ[ℝ]) * ⟨Real.cos χ, Real.sin χ, 0, 0⟩, (y : ℍ[ℝ])⟫_ℝ ^ 2 = Real.pi * rayKernel x y"
     },
-    "D5/S3/Quantum/AURICOmega/RegisteredNormalProbeGram.commutator_imaginary_gram": {
-      "module": "D5/S3/Quantum/AURICOmega/RegisteredNormalProbeGram",
-      "name": "D5.S3.Quantum.AURICOmega.RegisteredNormalProbeGram.commutator_imaginary_gram",
-      "kind": "theorem",
-      "statement_id": "sha256:4020d49cc798f2990764f4b0c575e710ad297922df64cd998c7bac5ab73eb5f9",
-      "line": 65,
-      "signature": "public theorem commutator_imaginary_gram (r u v : Quaternion) : let cu",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/RepeatedClosedNormalWord.repeated_closed_normal_word": {
-      "module": "D5/S3/Quantum/AURICOmega/RepeatedClosedNormalWord",
-      "name": "D5.S3.Quantum.AURICOmega.RepeatedClosedNormalWord.repeated_closed_normal_word",
-      "kind": "theorem",
-      "statement_id": "sha256:2e13add01d09f618a76cca7b170ff109d91f27ccb9a7f7f19bd72fcf5c72adeb",
-      "line": 77,
-      "signature": "public theorem repeated_closed_normal_word (base : Quaternion) (guard : Int) (squaredNorm length : Nat) (offset : Nat → Quaternion) (norm : ∀ i, Nat.le i length → Eq (offsetNormal base guard (offset i)).normSq squaredNorm) (closed : Eq (offset length) (offset Nat.zero)) (nonzero : (wordProduct (normalFactors base guard squaredNorm offset) length).Nonzero) : let word",
-      "axioms": [
-        "propext"
-      ]
-    },
     "D5/S3/Quantum/AURICOmega/RetainedChildReadout/AttainableSets.attainable_compact": {
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/AttainableSets",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.attainable_compact",
@@ -37000,50 +36674,6 @@
         "propext"
       ]
     },
-    "D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility.tagged_step_iff": {
-      "module": "D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility",
-      "name": "D5.S3.Quantum.AURICOmega.TaggedBilateralDivisibility.tagged_step_iff",
-      "kind": "theorem",
-      "statement_id": "sha256:f44e30851036107afbe80715d01e5de5cf65c084f128a4ba5713138dd65bd2d1",
-      "line": 113,
-      "signature": "public theorem tagged_step_iff (left right input witness untaggedOutput : Quaternion) (guard denominator currentTag outputTag : Nat) (coprime : Eq (gcd guard (outputTag.mul ((right.normSq.mul left.normSq).mul (input.dot witness).natAbs))) Nat.one) (integral : Eq (bilateral left right input) (Quaternion.scale (Int.ofNat denominator) untaggedOutput)) : Iff (Exists (fun result : Quaternion => Eq (Quaternion.scale (Int.ofNat (guard.mul denominator)) result) (Quaternion.scale (Int.ofNat outputTag) (bilateral left right (Quaternion.scale (Int.ofNat currentTag) input))))) (Dvd guard currentTag)",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility.tagged_step_requires_guard": {
-      "module": "D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility",
-      "name": "D5.S3.Quantum.AURICOmega.TaggedBilateralDivisibility.tagged_step_requires_guard",
-      "kind": "theorem",
-      "statement_id": "sha256:f44e30851036107afbe80715d01e5de5cf65c084f128a4ba5713138dd65bd2d1",
-      "line": 81,
-      "signature": "public theorem tagged_step_requires_guard (left right input witness result : Quaternion) (guard denominator currentTag outputTag : Nat) (coprime : Eq (gcd guard (outputTag.mul ((right.normSq.mul left.normSq).mul (input.dot witness).natAbs))) Nat.one) (step : Eq (Quaternion.scale (Int.ofNat (guard.mul denominator)) result) (Quaternion.scale (Int.ofNat outputTag) (bilateral left right (Quaternion.scale (Int.ofNat currentTag) input)))) : Dvd guard currentTag",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness.dot_after_bilateral_step": {
-      "module": "D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness",
-      "name": "D5.S3.Quantum.AURICOmega.TaggedBilateralPrefixWitness.dot_after_bilateral_step",
-      "kind": "theorem",
-      "statement_id": "sha256:d644f1e46938ab6b222d81991e636a779e0389a053004138bae72f7dc3691a3c",
-      "line": 27,
-      "signature": "public theorem dot_after_bilateral_step (left right input witness output : Quaternion) (denominator : Nat) (nonzero : Not (Eq denominator Nat.zero)) (norm : Eq (right.normSq.mul left.normSq) (denominator.mul denominator)) (step : Eq (bilateral left right input) (Quaternion.scale (Int.ofNat denominator) output)) : Eq (output.dot (bilateral left right witness)) ((Int.ofNat denominator).mul (input.dot witness))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness.transported_guard_coprime_prefix": {
-      "module": "D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness",
-      "name": "D5.S3.Quantum.AURICOmega.TaggedBilateralPrefixWitness.transported_guard_coprime_prefix",
-      "kind": "theorem",
-      "statement_id": "sha256:d644f1e46938ab6b222d81991e636a779e0389a053004138bae72f7dc3691a3c",
-      "line": 62,
-      "signature": "public theorem transported_guard_coprime_prefix (length guard : Nat) (left right input : Nat → Quaternion) (denominator : Nat → Nat) (initialWitness : Quaternion) (seed : Eq (gcd guard ((input Nat.zero).dot initialWitness).natAbs) Nat.one) (nonzero : ∀ i, Nat.lt i length → Not (Eq (denominator i) Nat.zero)) (norm : ∀ i, Nat.lt i length → Eq ((right i).normSq.mul (left i).normSq) ((denominator i).mul (denominator i))) (integral : ∀ i, Nat.lt i length → Eq (bilateral (left i) (right i) (input i)) (Quaternion.scale (Int.ofNat (denominator i)) (input i.succ))) (coprimeDenominator : ∀ i, Nat.lt i l",
-      "axioms": [
-        "propext"
-      ]
-    },
     "D5/S3/Quantum/AURICOmega/TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner": {
       "module": "D5/S3/Quantum/AURICOmega/TangentInvariantForms",
       "name": "D5.S3.Quantum.AURICOmega.TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner",
@@ -37334,72 +36964,6 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.four_common_norms": {
-      "module": "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation",
-      "name": "D5.S3.Quantum.AURICOmega.TetrahedralSquarePreparation.four_common_norms",
-      "kind": "theorem",
-      "statement_id": "sha256:18339125e1ca33b480b660124ffdad27e9fdef781ae74fed67f39a4985d1c8fb",
-      "line": 55,
-      "signature": "public theorem four_common_norms (u v : Int) : let d",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.preparation_field_square": {
-      "module": "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation",
-      "name": "D5.S3.Quantum.AURICOmega.TetrahedralSquarePreparation.preparation_field_square",
-      "kind": "theorem",
-      "statement_id": "sha256:18339125e1ca33b480b660124ffdad27e9fdef781ae74fed67f39a4985d1c8fb",
-      "line": 167,
-      "signature": "public theorem preparation_field_square (u v : Int) : let n",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.preparation_sum": {
-      "module": "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation",
-      "name": "D5.S3.Quantum.AURICOmega.TetrahedralSquarePreparation.preparation_sum",
-      "kind": "theorem",
-      "statement_id": "sha256:18339125e1ca33b480b660124ffdad27e9fdef781ae74fed67f39a4985d1c8fb",
-      "line": 143,
-      "signature": "public theorem preparation_sum (u v : Int) : Eq ((((point0 u v).add (point1 u v)).add (point2 u v)).add (point3 u v)) (Quaternion.scalar (((u.add u).add u).add u))",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.product_norm_formula": {
-      "module": "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation",
-      "name": "D5.S3.Quantum.AURICOmega.TetrahedralSquarePreparation.product_norm_formula",
-      "kind": "theorem",
-      "statement_id": "sha256:18339125e1ca33b480b660124ffdad27e9fdef781ae74fed67f39a4985d1c8fb",
-      "line": 156,
-      "signature": "public theorem product_norm_formula (u v : Int) : let d",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.six_common_dots": {
-      "module": "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation",
-      "name": "D5.S3.Quantum.AURICOmega.TetrahedralSquarePreparation.six_common_dots",
-      "kind": "theorem",
-      "statement_id": "sha256:18339125e1ca33b480b660124ffdad27e9fdef781ae74fed67f39a4985d1c8fb",
-      "line": 74,
-      "signature": "public theorem six_common_dots (u v : Int) : let d",
-      "axioms": [
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.six_ordered_products": {
-      "module": "D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation",
-      "name": "D5.S3.Quantum.AURICOmega.TetrahedralSquarePreparation.six_ordered_products",
-      "kind": "theorem",
-      "statement_id": "sha256:18339125e1ca33b480b660124ffdad27e9fdef781ae74fed67f39a4985d1c8fb",
-      "line": 108,
-      "signature": "public theorem six_ordered_products (u v : Int) : let d",
-      "axioms": [
         "propext"
       ]
     },
