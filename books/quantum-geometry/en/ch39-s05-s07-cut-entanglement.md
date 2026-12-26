@@ -17,7 +17,7 @@ $$
 
 For example, keep the middle site empty and start with probability $1/4$ on each of the four base words. Switch to probability $1/2$ each on `000` and `101`. Each endpoint still has occupancy $1/2$, but the joint occupancy rises from $1/4$ to $1/2$. The switch adds $1/4$ to each diagonal entry and subtracts $1/4$ from each off-diagonal entry, preserving the row and column sums. The fixed-seed construction in [§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md) uses the same four-cell move. Even with all word probabilities in the computational basis specified, the relative phases between words can vary, as in [@ex-ch39-p2e-phase-counterexample]. [FIB atom source, §§2–4](https://github.com/the-omega-institute/trureturing-source-theories/blob/2a39da5107abbfa3a72cc883486dbc15a15994a1/docs/develop/theory/AURIC_FIB_ATOM_PYRAMID_BOUNDARY_CALCULUS.md#L178-L216)
 
-Order the four cells as `00`, `01`, `10`, and `11`. For nonnegative integers $a,b,c,d,s$, change the counts from $(a,b+s,c+s,d)$ to $(a+s,b,c,d+s)$. Both tables have total $N=a+b+c+d+2s$ and left and right occupancy counts $c+d+s$ and $b+d+s$, respectively. The joint count changes from $d$ to $d+s$. For $N>0$, the joint occupancy probability increases by exactly $s/N$. Cross multiplication compares these ratios exactly. The four-sample example takes $(a,b,c,d,s)=(1,0,0,1,1)$. Both endpoint readings of $2/4$ equal $1/2$, which is also the projective reading $\kappa([1:1])=1^2/(1^2+1^2)$. The joint reading goes from $1/4$ to $2/4$. [§39.12](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
+Order the four cells as `00`, `01`, `10`, and `11`. For nonnegative integers $a,b,c,d,s$, change the counts from $(a,b+s,c+s,d)$ to $(a+s,b,c,d+s)$. Both tables have total $N=a+b+c+d+2s$ and left and right occupancy counts $c+d+s$ and $b+d+s$, respectively. The joint count changes from $d$ to $d+s$. For $N>0$, the joint occupancy probability increases by exactly $s/N$. Cross multiplication compares these ratios exactly. The four-sample example takes $(a,b,c,d,s)=(1,0,0,1,1)$. Both endpoint readings of $2/4$ equal $1/2$, which is also the projective reading $\kappa([1:1])=1^2/(1^2+1^2)$. The joint reading goes from $1/4$ to $2/4$. [§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
 
 For equal-weight samples, this move is the three-site case of a sorting procedure for words of any length with no adjacent ones. Complement the bits at positions $2,4,6,\ldots$. On each neighboring pair, legality now says that an occupied odd site forces its even neighbor to be occupied. Thus intersecting and taking the union of two transformed supports preserves legality. Undoing the complement gives two legal words with the same combined site counts. On the pyramid base, `100` and `001` become `110` and `011`. Intersection and union give `010` and `111`, which decode to `000` and `101`.
 
@@ -192,7 +192,7 @@ a_n=T_{n+2},\qquad
 d_n=4(T_n+T_{n-1})<2a_n.
 $$
 
-Equivalently, $d_n=4(a_{n-2}+a_{n-3})$.
+For $n\ge6$, equivalently, $d_n=4(a_{n-2}+a_{n-3})$.
 :::
 
 ::: {.proof}
@@ -201,7 +201,7 @@ Split the allowed words according to their initial block $0$, $10$, or $110$. Re
 Since $T_{n+1}=T_n+T_{n-1}+T_{n-2}$ and $T_{n-2}>0$, the sum $T_n+T_{n-1}$ is less than $T_{n+1}$. Substituting $a_n=T_{n+1}+T_n+T_{n-1}$ yields the strict inequality. The full proof is checked by the Lean kernel.
 :::
 
-The gap is exactly $2T_{n-2}$, which is positive for $n\ge 3$. At length two all four words are legal because there is no three-site window. Either site can carry any of the three pattern symbols, giving kernel dimension $3^2=9$, already greater than twice the legal word count.
+With the word counts $1,2,4$ at lengths zero, one, and two included, $d_n=4(a_{n-2}+a_{n-3})$ holds for every $n\ge3$ (manual derivation). The gap between twice the word count and the kernel dimension is exactly $2T_{n-2}$, which is positive for $n\ge 3$. At length two all four words are legal because there is no three-site window. Either site can carry any of the three pattern symbols, giving kernel dimension $3^2=9$, already greater than twice the legal word count.
 
 ::: {.theorem #thm-ch39-fib-forbidden-four-recurrence lean="D5/S3/Quantum/Entanglement/Marginals/BinaryDeletionGrowth.kernelDimension_four_recurrence" title="The deletion-kernel recurrence with a ban on runs of four"}
 On an open chain of length $n$, forbid four consecutive ones. Let $d_n$ be the dimension of the complex matrices supported on legal words whose partial trace over any one site vanishes. For $n\ge4$,
@@ -245,18 +245,18 @@ There are at most $2^{k+2}$ allowed words, including the all-zero word. Divide t
 :::
 
 ::: {.theorem #thm-ch39-fib-oriented-difference lean="D5/S1/Words/AdmissibleWords/FIBPathPairBounds.sharp_hard_core_difference" title="The sharp endpoint difference from a fixed site"}
-Number sites from zero and let $X_k$ indicate occupancy in a word with no adjacent ones. Put $Y_k=X_k$ at even sites and $Y_k=1-X_k$ at odd sites, and write $q_k=\Pr(Y_k=1)$. Prescribe site occupancies in $[0,1]$ with adjacent sums at most one. For any fixed site $i$, the sharp bound at each $j\ge i$ is
+Number sites from zero. Let a uniform point of the half-open unit interval measurably determine a word with no adjacent ones, and let $X_k$ indicate occupancy at site $k$ of that word. Put $Y_k=X_k$ at even sites and $Y_k=1-X_k$ at odd sites, and write $q_k=\Pr(Y_k=1)$. Prescribe site occupancies in $[0,1]$ with adjacent sums at most one. For any fixed site $i$, the sharp bound at each $j\ge i$ is
 
 $$
 \Pr(Y_i=1,\ Y_j=0)\ \le\
 \min\!\left(q_i,\ 1-q_j,\ \sum_{k=i}^{j-1}(q_k-q_{k+1})_+\right).
 $$
 
-One law on legal words attains all these bounds from $i$ at once. [Finite-word construction](lean:D5/S1/Words/AdmissibleWords/FIBPathPairBounds.word_attainment)
+One such choice of word attains all these bounds from $i$ at once. [Finite-word construction](lean:D5/S1/Words/AdmissibleWords/FIBPathPairBounds.word_attainment)
 :::
 
 ::: {.proof}
-Represent any law on the finite set of legal words by partitioning $[0,1)$ into intervals of the corresponding word probabilities. Let $A_k$ be the event $Y_k=1$. Each neighboring pair of events is nested because neighboring occupied sites are disjoint. Hence $\Pr(A_k\setminus A_{k+1})=(q_k-q_{k+1})_+$. Every sample in $A_i\setminus A_j$ exits the events somewhere between $i$ and $j$. The union bound gives the sum in the displayed formula, and the two endpoint probabilities give the other bounds.
+Represent any law on the finite set of legal words by partitioning $[0,1)$ into intervals of the corresponding word probabilities, so the bounds apply to every such law. Let $A_k$ be the event $Y_k=1$. Each neighboring pair of events is nested because neighboring occupied sites are disjoint. Hence $\Pr(A_k\setminus A_{k+1})=(q_k-q_{k+1})_+$. Every sample in $A_i\setminus A_j$ exits the events somewhere between $i$ and $j$. The union bound gives the sum in the displayed formula, and the two endpoint probabilities give the other bounds.
 
 For attainment, divide the unit interval at $q_i$. At site $j$, take initial intervals in the two parts with lengths $u_j$ and $q_j-u_j$. For $j\ge i$, set $u_j=\max(0,q_i+q_j-1,q_i-\sum_{k=i}^{j-1}(q_k-q_{k+1})_+)$. Before $i$, use $u_j=\min(q_i,q_j)$. Both lengths increase when $q_j$ increases and decrease when it decreases, in the weak sense. Thus the resulting $A_j$ nest in the required direction at every adjacent pair. At site $i$ the first interval has length $q_i$ and the second is empty, so $\Pr(A_i\setminus A_j)=q_i-u_j$.
 :::

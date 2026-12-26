@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5b9c2464e7a1cfcb9c92fb569ba213d67bc074ff",
-  "pinned_at": "2026-12-26T20:13:00Z",
+  "commit": "9e4d79362a6d19fedd6698a75c7d684ac614c6b4",
+  "pinned_at": "2026-12-26T20:40:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -8744,6 +8744,72 @@
       "statement_id": "sha256:914631bf5137962b1e030874e027d0a63081071d6ae862a7c40d18e21828ac8d",
       "line": 21,
       "signature": "public theorem euclid_prime_dvd_mul {p a b : Nat} (hp : Nat.Prime p) (h : Exists (fun k => Eq (a.mul b) (p.mul k))) : Or (Exists (fun k => Eq a (p.mul k))) (Exists (fun k => Eq b (p.mul k)))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.remainder_determined_iff_dvd": {
+      "module": "D5/S3/Arith/EuclideanDivision/DivisibilityObstructions",
+      "name": "D5.S3.Arith.EuclideanDivision.DivisibilityObstructions.remainder_determined_iff_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:38a183ecb66f147b0e94d9c1d998c444016bd808f323d3460715f13b342d6ee2",
+      "line": 25,
+      "signature": "public theorem remainder_determined_iff_dvd {m d : Omega.Nat} (hm : Omega.Nat.lt Omega.Nat.zero m) (hd : Omega.Nat.lt Omega.Nat.zero d) : Omega.Iff (Omega.Exists (fun f : Omega.Nat → Omega.Nat => ∀ t, Omega.Eq (f (divMod t m).remainder) (divMod t d).remainder)) (Omega.Arithmetic.Dvd d m)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.square_ne_three_mul_square": {
+      "module": "D5/S3/Arith/EuclideanDivision/DivisibilityObstructions",
+      "name": "D5.S3.Arith.EuclideanDivision.DivisibilityObstructions.square_ne_three_mul_square",
+      "kind": "theorem",
+      "statement_id": "sha256:38a183ecb66f147b0e94d9c1d998c444016bd808f323d3460715f13b342d6ee2",
+      "line": 42,
+      "signature": "public theorem square_ne_three_mul_square (a b : Omega.Nat) (hb : Omega.Not (Omega.Eq b Omega.Nat.zero)) : Omega.Not (Omega.Eq (a.mul a) (Omega.Nat.one.succ.succ.mul (b.mul b)))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.zero_remainder_testable_iff_dvd": {
+      "module": "D5/S3/Arith/EuclideanDivision/DivisibilityObstructions",
+      "name": "D5.S3.Arith.EuclideanDivision.DivisibilityObstructions.zero_remainder_testable_iff_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:38a183ecb66f147b0e94d9c1d998c444016bd808f323d3460715f13b342d6ee2",
+      "line": 33,
+      "signature": "public theorem zero_remainder_testable_iff_dvd {m d : Omega.Nat} (hm : Omega.Nat.lt Omega.Nat.zero m) (hd : Omega.Nat.lt Omega.Nat.zero d) : Omega.Iff (Omega.Exists (fun accept : Omega.Nat → Prop => ∀ t, Omega.Iff (accept (divMod t m).remainder) (Omega.Eq (divMod t d).remainder Omega.Nat.zero))) (Omega.Arithmetic.Dvd d m)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos": {
+      "module": "D5/S3/Arith/EuclideanDivision/EscapeAndDepth",
+      "name": "D5.S3.Arith.EuclideanDivision.EscapeAndDepth.prime_escape_iff_prod_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:7581c713838ea1a004c21a07a3776b91b5abf56a2cfb471752048e37d4f9aa40",
+      "line": 27,
+      "signature": "public theorem prime_escape_iff_prod_pos (s : NatList) : Omega.Iff (Omega.Exists (fun p => Omega.And (IsPrime p) (Omega.And (Omega.Arithmetic.Dvd p s.prod.succ) (Omega.Not (NatList.Mem p s))))) (Omega.Nat.lt Omega.Nat.zero s.prod)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff": {
+      "module": "D5/S3/Arith/EuclideanDivision/EscapeAndDepth",
+      "name": "D5.S3.Arith.EuclideanDivision.EscapeAndDepth.quarter_depth_le_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7581c713838ea1a004c21a07a3776b91b5abf56a2cfb471752048e37d4f9aa40",
+      "line": 43,
+      "signature": "public theorem quarter_depth_le_iff (c d p q N : Omega.Nat) (hd : Omega.Nat.lt Omega.Nat.zero d) (hp : Omega.Nat.lt Omega.Nat.zero p) : Omega.Iff (Omega.Nat.le (quarterDepth c d p q) N) (Omega.Nat.lt (c.mul q) ((d.mul p).mul (pow4 N.succ)))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.remainder_succ_prod_eq_one": {
+      "module": "D5/S3/Arith/EuclideanDivision/EscapeAndDepth",
+      "name": "D5.S3.Arith.EuclideanDivision.EscapeAndDepth.remainder_succ_prod_eq_one",
+      "kind": "theorem",
+      "statement_id": "sha256:7581c713838ea1a004c21a07a3776b91b5abf56a2cfb471752048e37d4f9aa40",
+      "line": 35,
+      "signature": "public theorem remainder_succ_prod_eq_one (s : NatList) {p : Omega.Nat} (hp : Omega.Nat.lt Omega.Nat.one p) (hm : NatList.Mem p s) : Omega.Eq (divMod s.prod.succ p).remainder Omega.Nat.one",
       "axioms": [
         "propext"
       ]
@@ -29660,6 +29726,39 @@
         "propext"
       ]
     },
+    "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.bargmann_triple_scale": {
+      "module": "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant",
+      "name": "D5.S3.LinearAlgebra.Matrix.BargmannGramDeterminant.bargmann_triple_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:5693a670dd24eeb1a22260cd397eb5646edc6d0e254653ad4799cbbdafead0ae",
+      "line": 36,
+      "signature": "theorem bargmann_triple_scale (a b c : Quad4) (k l m : Omega.Int) (hk : Omega.Not (Omega.Eq k Int.zero)) (hl : Omega.Not (Omega.Eq l Int.zero)) (hm : Omega.Not (Omega.Eq m Int.zero)) : IntRatio.Equivalent (bargmann3 (Quad4.scale k a) (Quad4.scale l b) (Quad4.scale m c)) (bargmann3 a b c)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.gram_triple_scale": {
+      "module": "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant",
+      "name": "D5.S3.LinearAlgebra.Matrix.BargmannGramDeterminant.gram_triple_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:5693a670dd24eeb1a22260cd397eb5646edc6d0e254653ad4799cbbdafead0ae",
+      "line": 45,
+      "signature": "theorem gram_triple_scale (a b c : Quad4) (k l m : Omega.Int) (hk : Omega.Not (Omega.Eq k Int.zero)) (hl : Omega.Not (Omega.Eq l Int.zero)) (hm : Omega.Not (Omega.Eq m Int.zero)) : IntRatio.Equivalent (detGram3 (Quad4.scale k a) (Quad4.scale l b) (Quad4.scale m c)) (detGram3 a b c)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.gram_triple_value": {
+      "module": "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant",
+      "name": "D5.S3.LinearAlgebra.Matrix.BargmannGramDeterminant.gram_triple_value",
+      "kind": "theorem",
+      "statement_id": "sha256:5693a670dd24eeb1a22260cd397eb5646edc6d0e254653ad4799cbbdafead0ae",
+      "line": 56,
+      "signature": "theorem gram_triple_value (a b c : Quad4) (ha : Omega.Not (Omega.Eq a Quad4.zero)) (hb : Omega.Not (Omega.Eq b Quad4.zero)) (hc : Omega.Not (Omega.Eq c Quad4.zero)) : IntRatio.Equivalent (detGram3 a b c) (IntRatio.value (((((a.dot a).mul (b.dot b)).mul (c.dot c)).add (Omega.Int.two.mul (((a.dot b).mul (b.dot c)).mul (c.dot a)))).sub ((((Omega.Int.square (a.dot b)).mul (c.dot c)).add ((Omega.Int.square (b.dot c)).mul (a.dot a))).add ((Omega.Int.square (c.dot a)).mul (b.dot b)))) ((a.normSq.mul b.normSq).mul c.normSq))",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound": {
       "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
       "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.defect_bound",
@@ -29685,6 +29784,145 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.energy_nonnegative": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalLaurentKernel.energy_nonnegative",
+      "kind": "theorem",
+      "statement_id": "sha256:e65243bb551bf24da0d022ccec9c189ff18a0e3d9931010a2207396d16122c1a",
+      "line": 86,
+      "signature": "theorem energy_nonnegative (w : Omega.Nat → FiniteRatio) (z : Omega.Nat → RatQuadPoly Omega.Int.zero Omega.Int.one.neg) (N n extra : Omega.Nat) (hunit : sumRange Omega.True Omega.And (fun i => (QuadPoly.norm rationalRing (z i)).Equivalent FiniteRatio.one) N) (hcount : Omega.Eq (N.add extra) n.succ.succ) : FiniteRatio.zero.Le (energy w (kernel n z) N)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_bounds": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalLaurentKernel.kernel_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:e65243bb551bf24da0d022ccec9c189ff18a0e3d9931010a2207396d16122c1a",
+      "line": 41,
+      "signature": "theorem kernel_bounds (n : Omega.Nat) (z : Omega.Nat → RatQuadPoly Omega.Int.zero Omega.Int.one.neg) (i j : Omega.Nat) (hi : (QuadPoly.norm rationalRing (z i)).Equivalent FiniteRatio.one) (hj : (QuadPoly.norm rationalRing (z j)).Equivalent FiniteRatio.one) : Omega.And (FiniteRatio.zero.Le (kernel n z i j)) ((kernel n z i j).Le FiniteRatio.one)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_coercivity": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalLaurentKernel.kernel_coercivity",
+      "kind": "theorem",
+      "statement_id": "sha256:e65243bb551bf24da0d022ccec9c189ff18a0e3d9931010a2207396d16122c1a",
+      "line": 50,
+      "signature": "theorem kernel_coercivity (n : Omega.Nat) (z : Omega.Nat → RatQuadPoly Omega.Int.zero Omega.Int.one.neg) (i j : Omega.Nat) (hi : (QuadPoly.norm rationalRing (z i)).Equivalent FiniteRatio.one) (hj : (QuadPoly.norm rationalRing (z j)).Equivalent FiniteRatio.one) : RatioNonneg (((FiniteRatio.ofInt (Omega.Int.ofNat Omega.Nat.zero.succ.succ.succ.succ.succ)).mul ((normalizationDenominator n).mul (FiniteRatio.one.sub (kernel n z i j)))).sub ((FiniteRatio.ofInt (Omega.Int.ofNat Omega.Nat.zero.succ.succ.succ.succ)).mul (QuadPoly.norm rationalRing (QuadPoly.sub rationalRing (QuadPoly.one rationalRing) (",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_eq_one_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalLaurentKernel.kernel_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e65243bb551bf24da0d022ccec9c189ff18a0e3d9931010a2207396d16122c1a",
+      "line": 75,
+      "signature": "theorem kernel_eq_one_iff (n : Omega.Nat) (z : Omega.Nat → RatQuadPoly Omega.Int.zero Omega.Int.one.neg) (i j : Omega.Nat) (hi : (QuadPoly.norm rationalRing (z i)).Equivalent FiniteRatio.one) (hj : (QuadPoly.norm rationalRing (z j)).Equivalent FiniteRatio.one) : Omega.Iff ((kernel n z i j).Equivalent FiniteRatio.one) (QuadPoly.Equivalent rationalRing (z i) (z j))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_gap_upper_bound": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalLaurentKernel.kernel_gap_upper_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:e65243bb551bf24da0d022ccec9c189ff18a0e3d9931010a2207396d16122c1a",
+      "line": 64,
+      "signature": "theorem kernel_gap_upper_bound (n : Omega.Nat) (z : Omega.Nat → RatQuadPoly Omega.Int.zero Omega.Int.one.neg) (i j : Omega.Nat) (hi : (QuadPoly.norm rationalRing (z i)).Equivalent FiniteRatio.one) (hj : (QuadPoly.norm rationalRing (z j)).Equivalent FiniteRatio.one) : (FiniteRatio.one.sub (kernel n z i j)).Le (((normalizationDenominator n).inv.mul (powerSquareSum n.succ)).mul (QuadPoly.norm rationalRing (QuadPoly.sub rationalRing (QuadPoly.one rationalRing) (relativeNode z i j))))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.witness_energy_negative": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalLaurentKernel.witness_energy_negative",
+      "kind": "theorem",
+      "statement_id": "sha256:e65243bb551bf24da0d022ccec9c189ff18a0e3d9931010a2207396d16122c1a",
+      "line": 99,
+      "signature": "theorem witness_energy_negative (n : Omega.Nat) : Omega.And (∀ j : Omega.Nat, (QuadPoly.norm rationalRing (node j)).Equivalent FiniteRatio.one) (Omega.And (∀ i j : Omega.Nat, Omega.Iff (QuadPoly.Equivalent rationalRing (node i) (node j)) (Omega.Eq i j)) (Omega.And ((energy (weights n.succ) (kernel n node) (sampleCount n.succ)).Equivalent (((RationalLaurentParameters.epsilon n).mul (RationalCayleyHighestClosedValue.normNumerator (n.succ.add n.succ).succ)).mul (RationalCayleyEnergyClosedFraction.combinedDenominator n).inv).neg) ((energy (weights n.succ) (kernel n node) (sampleCount n.succ)).Lt F",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.diagonal_schur_completion": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalSchurMinimum.diagonal_schur_completion",
+      "kind": "theorem",
+      "statement_id": "sha256:1a27dd79367a1cf9d2b1cd9141c19de4b746d492e30ad7718f839ce27d1dea9c",
+      "line": 33,
+      "signature": "theorem diagonal_schur_completion (a x : FiniteRatio) (xs : Sequence DiagonalCoordinate) (hn : xs.All (fun p => Omega.Not (Omega.Eq p.c.num Omega.Int.zero))) : FiniteRatio.Equivalent ((a.mul x.square).add (diagonalPivotForm x xs)) (((a.sub (diagonalCorrection xs)).mul x.square).add (diagonalSquares x xs))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.diagonal_schur_minimum": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalSchurMinimum.diagonal_schur_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:1a27dd79367a1cf9d2b1cd9141c19de4b746d492e30ad7718f839ce27d1dea9c",
+      "line": 55,
+      "signature": "theorem diagonal_schur_minimum (a x : FiniteRatio) (xs : Sequence DiagonalCoordinate) (hp : xs.All (fun p => FiniteRatio.zero.Lt p.c)) : Omega.And (((a.sub (diagonalCorrection xs)).mul x.square).Le ((a.mul x.square).add (diagonalPivotForm x xs))) (FiniteRatio.Equivalent ((a.mul x.square).add (diagonalPivotForm x (diagonalMinPoint x xs))) ((a.sub (diagonalCorrection xs)).mul x.square))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.vector_schur_completion": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalSchurMinimum.vector_schur_completion",
+      "kind": "theorem",
+      "statement_id": "sha256:1a27dd79367a1cf9d2b1cd9141c19de4b746d492e30ad7718f839ce27d1dea9c",
+      "line": 44,
+      "signature": "theorem vector_schur_completion (a : FiniteRatio) (n : Omega.Nat) (x : Omega.Nat → FiniteRatio) (rows : Sequence CoupledRow) (h : rows.All (fun p => Omega.Not (Omega.Eq p.pivot.num Omega.Int.zero))) : FiniteRatio.Equivalent (vectorForm a n x rows) ((vectorSchurValue a n x rows).add (diagonalSquares FiniteRatio.one (evaluateRows n x rows)))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.vector_schur_minimum": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum",
+      "name": "D5.S3.LinearAlgebra.Matrix.RationalSchurMinimum.vector_schur_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:1a27dd79367a1cf9d2b1cd9141c19de4b746d492e30ad7718f839ce27d1dea9c",
+      "line": 70,
+      "signature": "theorem vector_schur_minimum (a : FiniteRatio) (n : Omega.Nat) (x : Omega.Nat → FiniteRatio) (rows : Sequence CoupledRow) (h : rows.All (fun p => FiniteRatio.zero.Lt p.pivot)) : Omega.And ((vectorSchurValue a n x rows).Le (vectorForm a n x rows)) (FiniteRatio.Equivalent (diagonalForm a FiniteRatio.one (diagonalMinPoint FiniteRatio.one (evaluateRows n x rows))) (vectorSchurValue a n x rows))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RingGramIdentity.rational_hermitian_cauchy_schwarz": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RingGramIdentity",
+      "name": "D5.S3.LinearAlgebra.Matrix.RingGramIdentity.rational_hermitian_cauchy_schwarz",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0ec4fc2a22486a10774255c8d63366632a873a668b9c390c0d547ceca0d6c0",
+      "line": 58,
+      "signature": "theorem rational_hermitian_cauchy_schwarz (xs : Sequence (ComplexPair rationalRing)) : (QuadPoly.norm rationalRing (innerSum rationalRing xs)).Le ((sumNorm rationalRing CoordinatePair.u xs).mul (sumNorm rationalRing CoordinatePair.v xs))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_hermitian_lagrange_gram": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RingGramIdentity",
+      "name": "D5.S3.LinearAlgebra.Matrix.RingGramIdentity.ring_hermitian_lagrange_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0ec4fc2a22486a10774255c8d63366632a873a668b9c390c0d547ceca0d6c0",
+      "line": 47,
+      "signature": "theorem ring_hermitian_lagrange_gram {A : Type} {relation : A → A → Prop} (r : CommRingOps A relation) (law : r.Laws) (xs : Sequence (ComplexPair r)) : r.eqv (r.sub (r.mul (sumNorm r CoordinatePair.u xs) (sumNorm r CoordinatePair.v xs)) (QuadPoly.norm r (innerSum r xs))) (xs.sumPairs r.zero r.add (fun p q => QuadPoly.norm r (QuadPoly.sub r (QuadPoly.mul r p.u q.v) (QuadPoly.mul r q.u p.v))))",
+      "axioms": []
+    },
+    "D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram": {
+      "module": "D5/S3/LinearAlgebra/Matrix/RingGramIdentity",
+      "name": "D5.S3.LinearAlgebra.Matrix.RingGramIdentity.ring_lagrange_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0ec4fc2a22486a10774255c8d63366632a873a668b9c390c0d547ceca0d6c0",
+      "line": 37,
+      "signature": "theorem ring_lagrange_gram {A : Type} {relation : A → A → Prop} (r : CommRingOps A relation) (law : r.Laws) (xs : Sequence (CoordinatePair A)) : r.eqv (r.sub (r.mul (sumU2 r xs) (sumV2 r xs)) (r.square (sumUV r xs))) (xs.sumPairs r.zero r.add (fun p q => r.square (r.sub (r.mul p.u q.v) (r.mul q.u p.v))))",
+      "axioms": []
     },
     "D5/S3/LinearAlgebra/Matrix/SharpSkewGramPlane.feasible_iff": {
       "module": "D5/S3/LinearAlgebra/Matrix/SharpSkewGramPlane",
@@ -30495,6 +30733,110 @@
       "line": 22,
       "signature": "noncomputable def windowRoot (M : ℕ) : ℂ"
     },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch.exhausted_replays_agree": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.MismatchSearch.exhausted_replays_agree",
+      "kind": "theorem",
+      "statement_id": "sha256:96d4aaf5356faa2f00125d47761be939f71463566442ceeeba0401ea7019b841",
+      "line": 88,
+      "signature": "theorem exhausted_replays_agree (sameState : State → State → Omega.Bool) (stateSound : ∀ x y, Omega.Iff (Omega.Eq (sameState x y) Omega.Bool.true) (Omega.Eq x y)) (sameReading : Reading → Reading → Omega.Bool) (readingSound : ∀ a b, Omega.Iff (Omega.Eq (sameReading a b) Omega.Bool.true) (Omega.Eq a b)) (sameCost : Omega.Int → Omega.Int → Omega.Bool) (costSound : ∀ a b, Omega.Iff (Omega.Eq (sameCost a b) Omega.Bool.true) (Omega.Eq a b)) (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (actions : Omega.List Action) (starts : Omega.List State)",
+      "axioms": []
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch.pair_budget_suffices": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.MismatchSearch.pair_budget_suffices",
+      "kind": "theorem",
+      "statement_id": "sha256:96d4aaf5356faa2f00125d47761be939f71463566442ceeeba0401ea7019b841",
+      "line": 121,
+      "signature": "theorem pair_budget_suffices (sameState : State → State → Omega.Bool) (stateSound : ∀ x y, Omega.Iff (Omega.Eq (sameState x y) Omega.Bool.true) (Omega.Eq x y)) (sameReading : Reading → Reading → Omega.Bool) (sameCost : Omega.Int → Omega.Int → Omega.Bool) (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (actions : Omega.List Action) (starts states : Omega.List State) (fuel : Omega.Nat) (statesComplete : ∀ x, Omega.Exists (fun j => Omega.Eq (archiveStartAt states j) (Omega.Option.some x))) (enough : Omega.Nat.le (archiveStatePairBudget states",
+      "axioms": []
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch.returned_mismatch_replays": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.MismatchSearch.returned_mismatch_replays",
+      "kind": "theorem",
+      "statement_id": "sha256:96d4aaf5356faa2f00125d47761be939f71463566442ceeeba0401ea7019b841",
+      "line": 39,
+      "signature": "theorem returned_mismatch_replays (sameState : State → State → Omega.Bool) (sameReading : Reading → Reading → Omega.Bool) (readingSound : ∀ a b, Omega.Iff (Omega.Eq (sameReading a b) Omega.Bool.true) (Omega.Eq a b)) (sameCost : Omega.Int → Omega.Int → Omega.Bool) (costSound : ∀ a b, Omega.Iff (Omega.Eq (sameCost a b) Omega.Bool.true) (Omega.Eq a b)) (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (actions : Omega.List Action) (starts : Omega.List State) (fuel : Omega.Nat) (hit : ArchiveMismatch Action Reading) (found : Omega.Eq (searchArch",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch.returned_mismatch_shortest": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/MismatchSearch",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.MismatchSearch.returned_mismatch_shortest",
+      "kind": "theorem",
+      "statement_id": "sha256:96d4aaf5356faa2f00125d47761be939f71463566442ceeeba0401ea7019b841",
+      "line": 63,
+      "signature": "theorem returned_mismatch_shortest (sameState : State → State → Omega.Bool) (stateSound : ∀ x y, Omega.Iff (Omega.Eq (sameState x y) Omega.Bool.true) (Omega.Eq x y)) (sameReading : Reading → Reading → Omega.Bool) (readingSound : ∀ a b, Omega.Iff (Omega.Eq (sameReading a b) Omega.Bool.true) (Omega.Eq a b)) (sameCost : Omega.Int → Omega.Int → Omega.Bool) (costSound : ∀ a b, Omega.Iff (Omega.Eq (sameCost a b) Omega.Bool.true) (Omega.Eq a b)) (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (actions : Omega.List Action) (starts : Omega.List Sta",
+      "axioms": []
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UnaryAgreementRefutation.unary_agreement_does_not_bound_error": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UnaryAgreementRefutation",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.UnaryAgreementRefutation.unary_agreement_does_not_bound_error",
+      "kind": "theorem",
+      "statement_id": "sha256:08164168af65706fce2b52cffc72abcab12d7205ff06a456d680f7e8592e82a2",
+      "line": 52,
+      "signature": "theorem unary_agreement_does_not_bound_error : Omega.Not UnaryAgreementBoundsError",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius.archive_estimate_optimal": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.UniformRadius.archive_estimate_optimal",
+      "kind": "theorem",
+      "statement_id": "sha256:12e150e0008ecc9fb23d6bb67bc853ef398d6161c5bac12f7b140f4a71f19ff2",
+      "line": 38,
+      "signature": "theorem archive_estimate_optimal (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (sameReading : Reading → Reading → Omega.Bool) (starts : Omega.List State) (archive : Omega.List (Omega.PProd Action Reading)) (answer : Omega.PProd Omega.Int Omega.Nat) (returned : Omega.Eq (approximateArchiveClock step cost sameReading starts archive) (Omega.Option.some answer)) : Omega.And (archiveEstimateFits step cost sameReading starts archive answer.fst answer.snd) (∀ (estimate : Omega.Int) (radius : Omega.Nat), archiveEstimateFits step cost sameReading",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius.least_uniform_radius_iff": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.UniformRadius.least_uniform_radius_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:12e150e0008ecc9fb23d6bb67bc853ef398d6161c5bac12f7b140f4a71f19ff2",
+      "line": 114,
+      "signature": "theorem least_uniform_radius_iff (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (sameReading : Reading → Reading → Omega.Bool) (starts states : Omega.List State) (spread radius : Omega.Nat) (readingSound : ∀ a b, Omega.Iff (Omega.Eq (sameReading a b) Omega.Bool.true) (Omega.Eq a b)) (stateCases : ∀ x y : State, Omega.Or (Omega.Eq x y) (Omega.Not (Omega.Eq x y))) (complete : ∀ x, Omega.Exists (fun i => Omega.Eq (archiveStartAt states i) (Omega.Option.some x))) (bounded : ArchiveRadiusCertificateAt step cost sameReading starts (states.lengt",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius.no_estimate_excludes_replays": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.UniformRadius.no_estimate_excludes_replays",
+      "kind": "theorem",
+      "statement_id": "sha256:12e150e0008ecc9fb23d6bb67bc853ef398d6161c5bac12f7b140f4a71f19ff2",
+      "line": 54,
+      "signature": "theorem no_estimate_excludes_replays (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (sameReading : Reading → Reading → Omega.Bool) (starts : Omega.List State) (archive : Omega.List (Omega.PProd Action Reading)) (missing : Omega.Eq (approximateArchiveClock step cost sameReading starts archive) Omega.Option.none) : ∀ total, Omega.Not (archivePossibleCost step cost sameReading starts archive total)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius.uniform_radius_iff": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.UniformRadius.uniform_radius_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:12e150e0008ecc9fb23d6bb67bc853ef398d6161c5bac12f7b140f4a71f19ff2",
+      "line": 94,
+      "signature": "theorem uniform_radius_iff (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (sameReading : Reading → Reading → Omega.Bool) (starts states : Omega.List State) (radius : Omega.Nat) (readingSound : ∀ a b, Omega.Iff (Omega.Eq (sameReading a b) Omega.Bool.true) (Omega.Eq a b)) (stateCases : ∀ x y : State, Omega.Or (Omega.Eq x y) (Omega.Not (Omega.Eq x y))) (complete : ∀ x, Omega.Exists (fun i => Omega.Eq (archiveStartAt states i) (Omega.Option.some x))) : Omega.Iff (HasUniformArchiveDecoder step cost sameReading starts radius) (ArchiveRadiusCert",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius.uniform_radius_iff_pair_cover": {
+      "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClock/UniformRadius",
+      "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClock.UniformRadius.uniform_radius_iff_pair_cover",
+      "kind": "theorem",
+      "statement_id": "sha256:12e150e0008ecc9fb23d6bb67bc853ef398d6161c5bac12f7b140f4a71f19ff2",
+      "line": 71,
+      "signature": "theorem uniform_radius_iff_pair_cover (step : State → Action → Omega.Option (Omega.PProd State Reading)) (cost : State → Action → Omega.Int) (sameReading : Reading → Reading → Omega.Bool) (starts : Omega.List State) (pairs : Omega.List (Omega.PProd State State)) (radius : Omega.Nat) (readingSound : ∀ a b, Omega.Iff (Omega.Eq (sameReading a b) Omega.Bool.true) (Omega.Eq a b)) (stateCases : ∀ x y : State, Omega.Or (Omega.Eq x y) (Omega.Not (Omega.Eq x y))) (covered : ForArchiveStartPairs starts (fun x y => ∀ {record finish weight}, Omega.Not (Omega.Eq finish.fst finish.snd) → archiveWeightedWalk",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity": {
       "module": "D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery",
       "name": "D5.S3.ObserverMemory.Algorithms.ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity",
@@ -30502,19 +30844,6 @@
       "statement_id": "sha256:f105396b6723a1cc9537b85c3e90803ce9cfe57e871837e47614aeb08b60eb28",
       "line": 120,
       "signature": "theorem archive_clock_recovery_and_finite_ambiguity {X A Y : Type*} [Fintype X] [Fintype A] [Fintype Y] (n : Nat) (hcard : Fintype.card X = n) (X0 : Set X) (_hX0 : X0.Nonempty) (S : System X A Y) : List.TFAE [ ArchiveRecoverable S X0, forall x, x ∈ X0 -> forall x', x' ∈ X0 -> forall word, SynchronizedPath S x x' word -> deltaSum S x x' word = 0, forall pair, SynchronouslyReachable S X0 pair -> forall a, SynchronizedEdge S pair a -> S.cost a pair.1 - S.cost a pair.2 = 0] ∧ (Not (ArchiveRecoverable S X0) -> exists x, x ∈ X0 ∧ exists x', x' ∈ X0 ∧ exists word, Legal S x word ∧ Legal S x' word ∧ v"
-    },
-    "D5/S3/ObserverMemory/Algorithms/WeightedArchiveClock.visible_weighted_archive_radius_iff": {
-      "module": "D5/S3/ObserverMemory/Algorithms/WeightedArchiveClock",
-      "name": "D5.S3.ObserverMemory.Algorithms.WeightedArchiveClock.visible_weighted_archive_radius_iff",
-      "kind": "theorem",
-      "statement_id": "sha256:0f365cea940068f0695d1e8fe2c85bb0a041ab0b133a4f3d1288b2490978be59",
-      "line": 312,
-      "signature": "theorem visible_weighted_archive_radius_iff (S : System X A Y) (starts states : List X) (radius : Nat) (complete : ∀ x, x ∈ states) : HasVisibleArchiveDecoder S starts radius ↔ VisibleRadiusCertificate S starts (states.length.mul states.length.pred) (radius.add radius)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
     },
     "D5/S3/ObserverMemory/Algorithms/WeightedArchiveClockPrefix.has_visible_archive_decoder_through_iff": {
       "module": "D5/S3/ObserverMemory/Algorithms/WeightedArchiveClockPrefix",
@@ -34686,6 +35015,97 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.flipValue_three_eq_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.flipValue_three_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 187,
+      "signature": "theorem flipValue_three_eq_iff (hf : IsConsistentFamily f) : flipValue f 3 = flipValue f 2 * (1 - flipValue f 2) ↔ ∀ N, f N = iteratedReading (flipValue f 2) N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.flipValue_three_le": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.flipValue_three_le",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 150,
+      "signature": "theorem flipValue_three_le (hf : IsConsistentFamily f) : flipValue f 3 ≤ flipValue f 2 * (1 - flipValue f 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.flipValue_three_range": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.flipValue_three_range",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 393,
+      "signature": "theorem flipValue_three_range {ε : ℝ} : {t : ℝ | ∃ f, IsConsistentFamily f ∧ flipValue f 2 = ε ∧ flipValue f 3 = t} = Set.Icc (-(ε * (1 - ε))) (ε * (1 - ε))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.flipValue_three_range_of_nonneg": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.flipValue_three_range_of_nonneg",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 419,
+      "signature": "theorem flipValue_three_range_of_nonneg {ε : ℝ} : {t : ℝ | ∃ f, IsConsistentFamily f ∧ (∀ N x y, 0 ≤ f N x y) ∧ flipValue f 2 = ε ∧ flipValue f 3 = t} = Set.Icc 0 (ε * (1 - ε))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.neg_le_flipValue_three": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.neg_le_flipValue_three",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 176,
+      "signature": "theorem neg_le_flipValue_three (hf : IsConsistentFamily f) : -(flipValue f 2 * (1 - flipValue f 2)) ≤ flipValue f 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.operation_eq_twoCellRule": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.operation_eq_twoCellRule",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 333,
+      "signature": "theorem operation_eq_twoCellRule (hf : IsConsistentFamily f) {F : ℝ → ℝ → ℝ} (hF : ∀ (N M : ℕ) (x y : Fin N → unitary ℍ[ℝ]) (x' y' : Fin M → unitary ℍ[ℝ]), f (N + M) (Fin.append x x') (Fin.append y y') = F (f N x y) (f M x' y')) {a b : ℝ} (ha : a ∈ Set.Icc (0 : ℝ) 1) (hb : b ∈ Set.Icc (0 : ℝ) 1) : F a b = twoCellRule (flipValue f 2) a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition.tfae_compositional": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingComposition",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingComposition.tfae_compositional",
+      "kind": "theorem",
+      "statement_id": "sha256:50deecbc3c00c2aca6d34409c9a4690c2f68d89a68099bc2b7a64b36b3e10be1",
+      "line": 313,
+      "signature": "theorem tfae_compositional (hf : IsConsistentFamily f) : List.TFAE [ IsPairReplaceable f, IsCompositional f, ∀ N, f N = iteratedReading (flipValue f 2) N, ∀ N, f N = exchangeableReading (twoPointLaw (flipValue f 2).toNNReal) N, flipValue f 3 = flipValue f 2 * (1 - flipValue f 2)]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.IsConsistentFamily.comp_perm": {
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.IsConsistentFamily.comp_perm",
@@ -34693,6 +35113,32 @@
       "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
       "line": 218,
       "signature": "theorem IsConsistentFamily.comp_perm (hf : IsConsistentFamily f) (σ : Equiv.Perm (Fin N)) (x y : Fin N → unitary ℍ[ℝ]) : f N (x ∘ σ) (y ∘ σ) = f N x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.exchangeableReading_eq_mixture_momentWeight": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.exchangeableReading_eq_mixture_momentWeight",
+      "kind": "theorem",
+      "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
+      "line": 276,
+      "signature": "theorem exchangeableReading_eq_mixture_momentWeight [IsFiniteMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (N : ℕ) : exchangeableReading μ N = mixture fun S => momentWeight (fun k => ∫ q, q ^ k ∂μ) N S.card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies.flip_eq_flipValue": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilies",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilies.flip_eq_flipValue",
+      "kind": "theorem",
+      "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
+      "line": 71,
+      "signature": "theorem flip_eq_flipValue (hf : ∀ (N : ℕ) (a : Fin (N + 1)) (x y : Fin (N + 1) → unitary ℍ[ℝ]), x a = y a → f (N + 1) x y = f N (x ∘ a.succAbove) (y ∘ a.succAbove)) : ∀ {N : ℕ} (A : Finset (Fin N)), f N 1 (signFlip A) = flipValue f A.card",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34719,6 +35165,45 @@
       "statement_id": "sha256:bc9b39e4dd6301491a8650a5bcc86f7157b570e54b8821170fb6a52948196e50",
       "line": 434,
       "signature": "theorem isConsistentFamily_iff_exists_measure (f : (N : ℕ) → (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ) : IsConsistentFamily f ↔ ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ (∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) ∧ ∫ q, q ∂μ = 0 ∧ ∀ ν : Measure ℝ, (∀ N, f N = exchangeableReading ν N) ↔ ν = μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyCriteria.isConsistentFamily_iff_last": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyCriteria",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyCriteria.isConsistentFamily_iff_last",
+      "kind": "theorem",
+      "statement_id": "sha256:e466ffb7097c33060d48c2cce09f5cea0d9dbd8edb4a78c260ed562f3d514b83",
+      "line": 69,
+      "signature": "theorem isConsistentFamily_iff_last : IsConsistentFamily f ↔ (∀ N, IsMarginalReading (f N)) ∧ (∀ (N : ℕ) (σ : Equiv.Perm (Fin N)) (x y : Fin N → unitary ℍ[ℝ]), f N (x ∘ σ) (y ∘ σ) = f N x y) ∧ ∀ (N : ℕ) (x y : Fin (N + 1) → unitary ℍ[ℝ]), x (Fin.last N) = y (Fin.last N) → f (N + 1) x y = f N (x ∘ Fin.castSucc) (y ∘ Fin.castSucc)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyCriteria.momentWeight_pos": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyCriteria",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyCriteria.momentWeight_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:e466ffb7097c33060d48c2cce09f5cea0d9dbd8edb4a78c260ed562f3d514b83",
+      "line": 41,
+      "signature": "theorem momentWeight_pos [IsFiniteMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (h0 : 0 < μ (Set.Ioo (-1) 1)) (N s : ℕ) : 0 < momentWeight (fun k => ∫ q, q ^ k ∂μ) N s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyCriteria.momentWeight_pos_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingFamilyCriteria",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingFamilyCriteria.momentWeight_pos_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e466ffb7097c33060d48c2cce09f5cea0d9dbd8edb4a78c260ed562f3d514b83",
+      "line": 55,
+      "signature": "theorem momentWeight_pos_iff [IsFiniteMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) {s : ℕ} (hs : 0 < s) (hsN : s < N) : 0 < momentWeight (fun k => ∫ q, q ^ k ∂μ) N s ↔ 0 < μ (Set.Ioo (-1) 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34816,6 +35301,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers.exchangeableReading_eq_productReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_eq_productReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 182,
+      "signature": "theorem exchangeableReading_eq_productReading_iff [IsProbabilityMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hm : ∫ q, q ∂μ = 0) : exchangeableReading μ N = productReading N ↔ N ≤ 1 ∨ ∀ᵐ q ∂μ, q = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers.exchangeableReading_eq_tensorReading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_eq_tensorReading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 155,
+      "signature": "theorem exchangeableReading_eq_tensorReading_iff [IsProbabilityMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hm : ∫ q, q ∂μ = 0) : exchangeableReading μ N = tensorReading N ↔ N ≤ 1 ∨ μ (Set.Ioo (-1) 1) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers.exchangeableReading_least_feature_rank": {
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.exchangeableReading_least_feature_rank",
@@ -34842,6 +35353,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers.integral_weight_pos": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadingMembers",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadingMembers.integral_weight_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:50a3609347dd668098416f9632963be1c6cd3f8fd8ffc14f848bcc6d919683c0",
+      "line": 114,
+      "signature": "theorem integral_weight_pos [IsFiniteMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (h0 : 0 < μ (Set.Ioo (-1) 1)) (a b : ℕ) : 0 < ∫ q, ((1 + q) / 2) ^ a * ((1 - q) / 2) ^ b ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings.exchangeableReading_eq_iff": {
       "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings",
       "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadings.exchangeableReading_eq_iff",
@@ -34849,6 +35373,19 @@
       "statement_id": "sha256:4b58375d41e34a6e04791d2e1c13d1ad63420f8f91770794e140339de28c7aae",
       "line": 161,
       "signature": "theorem exchangeableReading_eq_iff {ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) (hν : ∀ᵐ q ∂ν, q ∈ Set.Icc (-1 : ℝ) 1) : exchangeableReading μ N = exchangeableReading ν N ↔ ∀ m ≤ N, ∫ q, q ^ m ∂μ = ∫ q, q ^ m ∂ν",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings.exchangeableReading_eq_mixture": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/ExchangeableReadings",
+      "name": "D5.S3.Quantum.AURICOmega.Products.ExchangeableReadings.exchangeableReading_eq_mixture",
+      "kind": "theorem",
+      "statement_id": "sha256:4b58375d41e34a6e04791d2e1c13d1ad63420f8f91770794e140339de28c7aae",
+      "line": 140,
+      "signature": "theorem exchangeableReading_eq_mixture [IsFiniteMeasure μ] (hμ : ∀ᵐ q ∂μ, q ∈ Set.Icc (-1 : ℝ) 1) : exchangeableReading μ N = mixture fun S => ∫ q, ((1 + q) / 2) ^ (N - S.card) * ((1 - q) / 2) ^ S.card ∂μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34959,6 +35496,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalComparison.mixture_eq_one_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalComparison",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalComparison.mixture_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:afa11a6e861c8e80ee680be26cd9bba9327ab8dbb634df9a91f1dbd2e7708b81",
+      "line": 108,
+      "signature": "theorem mixture_eq_one_iff {c : Finset (Fin N) → ℝ} (hc0 : ∀ S, 0 ≤ c S) (hc1 : ∑ S, c S = 1) (x y : Fin N → unitary ℍ[ℝ]) : mixture c x y = 1 ↔ ∃ A, mixture c 1 (signFlip A) = 1 ∧ ∀ a, (∃ S, a ∈ S ∧ 0 < c S) → y a = x a * signFlip A a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/MarginalReading.IsMarginalReading.eq_sum_flip": {
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.eq_sum_flip",
@@ -34979,6 +35529,19 @@
       "statement_id": "sha256:b0baa0fb17b0d9c53c73e1c6f8e45c71776016afdd3ed8ddcdea8f2f172fee63",
       "line": 248,
       "signature": "theorem IsMarginalReading.isLeast (hκ : IsMarginalReading κ) : IsLeast (Set.range fun p : (Fin N → unitary ℍ[ℝ]) × (Fin N → unitary ℍ[ℝ]) => κ p.1 p.2) (Finset.univ.inf' Finset.univ_nonempty fun A : Finset (Fin N) => κ 1 (signFlip A))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReading.IsMarginalReading.symm": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReading.IsMarginalReading.symm",
+      "kind": "theorem",
+      "statement_id": "sha256:b0baa0fb17b0d9c53c73e1c6f8e45c71776016afdd3ed8ddcdea8f2f172fee63",
+      "line": 112,
+      "signature": "theorem IsMarginalReading.symm (hκ : IsMarginalReading κ) (x y : Fin N → unitary ℍ[ℝ]) : κ x y = κ y x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35011,13 +35574,13 @@
         "propext"
       ]
     },
-    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.mixture_one_flip": {
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification.mixture_injective": {
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingClassification",
-      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.mixture_one_flip",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingClassification.mixture_injective",
       "kind": "theorem",
       "statement_id": "sha256:3c72c97c9d044556f7c1e76a02f52c71bf04d4b3350af722c86d68c53dd777a0",
-      "line": 106,
-      "signature": "theorem mixture_one_flip (c : Finset (Fin N) → ℝ) (A : Finset (Fin N)) : mixture c 1 (signFlip A) = ∑ S, c S * (-1) ^ (S ∩ A).card",
+      "line": 171,
+      "signature": "theorem mixture_injective : Function.Injective (mixture (N",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35050,6 +35613,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingCodeCounting.dualWeight_eq_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingCodeCounting",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingCodeCounting.dualWeight_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0b7db72828e532fb8d95a23b9c466eb6a552e99a94a607ab7ec0a2d4d3eda0c3",
+      "line": 239,
+      "signature": "theorem dualWeight_eq_iff (hN : 1 ≤ N) (k : ℕ) : dualWeight N k = 4 ^ k ↔ k = N / 2 + 1 ∨ N % 4 = 0 ∧ k = N / 2 ∨ N % 4 = 1 ∧ k = N / 2 + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingCodeCounting.dualWeight_le": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingCodeCounting",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingCodeCounting.dualWeight_le",
+      "kind": "theorem",
+      "statement_id": "sha256:0b7db72828e532fb8d95a23b9c466eb6a552e99a94a607ab7ec0a2d4d3eda0c3",
+      "line": 227,
+      "signature": "theorem dualWeight_le (hN : 1 ≤ N) (k : ℕ) : dualWeight N k ≤ 4 ^ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFeatureRank.least_feature_rank": {
       "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFeatureRank",
       "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingFeatureRank.least_feature_rank",
@@ -35057,6 +35646,97 @@
       "statement_id": "sha256:3ebb0585d1ad7adf29afc642f4318198a7625c96b9ebc15a77ea964cac38c6e2",
       "line": 233,
       "signature": "theorem least_feature_rank {c : Finset (Fin N) → ℝ} (hc : ∀ S, 0 ≤ c S) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, mixture c x y = ⟪φ x, φ y⟫_ℝ} (∑ S with 0 < c S, 4 ^ S.card)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFlipsAndZeros.mixture_mul_signFlip": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFlipsAndZeros",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingFlipsAndZeros.mixture_mul_signFlip",
+      "kind": "theorem",
+      "statement_id": "sha256:3c08946c723eec12cbefbbbfd64771ae685173a8cd31801773dbc959ed4a24de",
+      "line": 36,
+      "signature": "theorem mixture_mul_signFlip (c : Finset (Fin N) → ℝ) (x : Fin N → unitary ℍ[ℝ]) (A : Finset (Fin N)) : mixture c x (x * signFlip A) = ∑ S, c S * (-1) ^ (S ∩ A).card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFlipsAndZeros.tensorReading_eq_zero_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingFlipsAndZeros",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingFlipsAndZeros.tensorReading_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3c08946c723eec12cbefbbbfd64771ae685173a8cd31801773dbc959ed4a24de",
+      "line": 44,
+      "signature": "theorem tensorReading_eq_zero_iff (x y : Fin N → unitary ℍ[ℝ]) : tensorReading N x y = 0 ↔ ∃ A : Finset (Fin N), Odd A.card ∧ y = x * signFlip A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap.rank_add_mul_le_dim": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingLinearGap.rank_add_mul_le_dim",
+      "kind": "theorem",
+      "statement_id": "sha256:63a0f66def135fdc91e65b8577b34fe4707ed7c4d38fbafc97da4888bd35f2a8",
+      "line": 300,
+      "signature": "theorem rank_add_mul_le_dim (hN : 1 ≤ N) {d : ℕ} (hd : ∀ k, (d : ℤ) ≤ |(windowModulus N : ℤ) - 2 ^ k|) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 72 * (1 + 2 ^ (N - 1) * rankFactor N) + 49 * d * 2 ^ (N - 1) ≤ 72 * r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap.rank_add_mul_le_dim_of_mod_two": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingLinearGap.rank_add_mul_le_dim_of_mod_two",
+      "kind": "theorem",
+      "statement_id": "sha256:63a0f66def135fdc91e65b8577b34fe4707ed7c4d38fbafc97da4888bd35f2a8",
+      "line": 286,
+      "signature": "theorem rank_add_mul_le_dim_of_mod_two (h4 : N % 4 = 2) {d : ℕ} (hd : ∀ k, (d : ℤ) ≤ |(windowModulus N : ℤ) - 2 ^ k|) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 72 * (1 + 2 ^ (N - 1) * rankFactor N) + 49 * d * 2 ^ (N - 1) ≤ 72 * r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap.rank_add_mul_le_dim_of_mod_zero": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingLinearGap.rank_add_mul_le_dim_of_mod_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:63a0f66def135fdc91e65b8577b34fe4707ed7c4d38fbafc97da4888bd35f2a8",
+      "line": 258,
+      "signature": "theorem rank_add_mul_le_dim_of_mod_zero (hN : 1 ≤ N) (h4 : N % 4 = 0) {d : ℕ} (hd : ∀ k, (d : ℤ) ≤ |(windowModulus N : ℤ) - 2 ^ k|) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 1 + 2 ^ (N - 1) * rankFactor N + d * 2 ^ (N - 1) ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap.rank_add_mul_le_dim_of_odd": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingLinearGap",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingLinearGap.rank_add_mul_le_dim_of_odd",
+      "kind": "theorem",
+      "statement_id": "sha256:63a0f66def135fdc91e65b8577b34fe4707ed7c4d38fbafc97da4888bd35f2a8",
+      "line": 272,
+      "signature": "theorem rank_add_mul_le_dim_of_odd (h2 : N % 2 = 1) {d : ℕ} (hd : ∀ k, (d : ℤ) ≤ |(windowModulus N : ℤ) - 2 ^ k|) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 6 * (1 + 2 ^ (N - 1) * rankFactor N) + 7 * d * 2 ^ (N - 1) ≤ 6 * r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMassBound.windowModulus_eq_two_pow_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMassBound",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingMassBound.windowModulus_eq_two_pow_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b692cb076b92cf9ed3e64b454ef390b654dd07a305ba8bc21de02c72767025e8",
+      "line": 53,
+      "signature": "theorem windowModulus_eq_two_pow_iff (N : ℕ) : (∃ k, windowModulus N = 2 ^ k) ↔ ∃ k, 2 ≤ k ∧ 2 ^ k ≤ N + 3 ∧ N ≤ 2 ^ k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35083,6 +35763,32 @@
       "statement_id": "sha256:8662073321124199b9969f377b79158381a9af4e0c3e31d2438dfd478729d0c6",
       "line": 252,
       "signature": "theorem exists_feature_seventeen_iff {κ : (Fin 2 → unitary ℍ[ℝ]) → (Fin 2 → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) : (∃ φ : (Fin 2 → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin 17), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) ↔ κ = tensorReading 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank.rank_eq_fortyNine_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingMinimalRank.rank_eq_fortyNine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8662073321124199b9969f377b79158381a9af4e0c3e31d2438dfd478729d0c6",
+      "line": 166,
+      "signature": "theorem rank_eq_fortyNine_iff {c : Finset (Fin 3) → ℝ} (hc : IsFairLaw c) (hf : ∀ A, 0 ≤ mixture c 1 (signFlip A)) : ∑ S with 0 < c S, 4 ^ S.card = 49 ↔ c = fun S => if Even S.card then 1 / 4 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank.rank_eq_seventeen_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingMinimalRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingMinimalRank.rank_eq_seventeen_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8662073321124199b9969f377b79158381a9af4e0c3e31d2438dfd478729d0c6",
+      "line": 117,
+      "signature": "theorem rank_eq_seventeen_iff {c : Finset (Fin 2) → ℝ} (hc : IsFairLaw c) (hf : ∀ A, 0 ≤ mixture c 1 (signFlip A)) : ∑ S with 0 < c S, 4 ^ S.card = 17 ↔ c = fun S => if Even S.card then 1 / 2 else 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35122,6 +35828,19 @@
       "statement_id": "sha256:430e764ff0c467822cd840443fb66c4830c7429ad60302b3b5ca5101088cac2c",
       "line": 453,
       "signature": "theorem rank_lower_bound_dim (hN : 1 ≤ N) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 1 + 2 ^ (N - 1) * rankFactor N ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRepeatedSimplex.exists_feature_dim_eq_repeated": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingRepeatedSimplex",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingRepeatedSimplex.exists_feature_dim_eq_repeated",
+      "kind": "theorem",
+      "statement_id": "sha256:5abf022c70e8a5ed0e7ec3c660784941141b818a4da3c70ad5004b4ae213b1cd",
+      "line": 96,
+      "signature": "theorem exists_feature_dim_eq_repeated {d q N : ℕ} (hq : 1 ≤ q) (hN : N = q * (2 ^ d - 1)) : ∃ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ ∧ (∀ x y, 0 ≤ κ x y) ∧ ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin (1 + (2 ^ d - 1) * 4 ^ (q * 2 ^ (d - 1)))), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35187,6 +35906,19 @@
       "statement_id": "sha256:c12ee365b1e356ac6cf0a6999618e8ea76ebd91fb3a31149de367704dc7e45e3",
       "line": 367,
       "signature": "theorem isLeast_feature_dim_iff : IsLeast {r : ℕ | ∃ κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ, IsMarginalReading κ ∧ (∀ x y, 0 ≤ κ x y) ∧ ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ} (1 + 2 ^ (N - 1) * rankFactor N) ↔ ∃ k, 2 ≤ k ∧ 2 ^ k ≤ N + 3 ∧ N ≤ 2 ^ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/MarginalReadingTripleBound.rank_add_two_pow_le_dim": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/MarginalReadingTripleBound",
+      "name": "D5.S3.Quantum.AURICOmega.Products.MarginalReadingTripleBound.rank_add_two_pow_le_dim",
+      "kind": "theorem",
+      "statement_id": "sha256:09941ff5878e28d9ef43d97ce8aa3743ccbb8290d8345d6c72558f3135ed6e75",
+      "line": 139,
+      "signature": "theorem rank_add_two_pow_le_dim {p : ℕ} (hp : 2 ≤ p) (hN : N = 3 * 2 ^ p - 3) {κ : (Fin N → unitary ℍ[ℝ]) → (Fin N → unitary ℍ[ℝ]) → ℝ} (hκ : IsMarginalReading κ) (h0 : ∀ x y, 0 ≤ κ x y) {r : ℕ} {φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r)} (hφ : ∀ x y, κ x y = ⟪φ x, φ y⟫_ℝ) : 1 + 2 ^ (N - 1) * rankFactor N + 2 ^ p * 2 ^ (N - 1) ≤ r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35508,6 +36240,17 @@
       "statement_id": "sha256:10ef502c0ac11851ec7c88d0db75dd011b0314fb279840adba6b049ccf92b57b",
       "line": 35,
       "signature": "public theorem projective_mul_square (a b : Coordinates) : Omega.Eq ((a.mul b).mul (a.mul b)) ((a.mul a).mul (b.mul b))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveCircle/TwoProbeOverlap.two_probe_injective_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveCircle/TwoProbeOverlap",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveCircle.TwoProbeOverlap.two_probe_injective_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d27c1ce732946006a364d491f2ce6a700557603be692be7842c809c064e52ff9",
+      "line": 26,
+      "signature": "public theorem two_probe_injective_iff (p q r s : Omega.Int) (hpq : Nonzero p q) (hrs : Nonzero r s) : Omega.Iff (∀ a b c d : Omega.Int, Nonzero a b → Nonzero c d → IntRatio.Equivalent (squaredOverlap a b p q) (squaredOverlap c d p q) → IntRatio.Equivalent (squaredOverlap a b r s) (squaredOverlap c d r s) → ProjectivelyEquivalent a b c d) (Omega.And (Omega.Not (Omega.Eq ((p.mul s).sub (q.mul r)) Omega.Int.zero)) (Omega.Not (Omega.Eq ((p.mul r).add (q.mul s)) Omega.Int.zero)))",
       "axioms": [
         "propext"
       ]
@@ -36530,6 +37273,83 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/AdjointFiber.adjoint_two_axes_iff_ray_equiv": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/AdjointFiber",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.AdjointFiber.adjoint_two_axes_iff_ray_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:ec4e1cd89851ba070b779482eea8aecbb7c4039043d25d4a23455a51fffa916c",
+      "line": 27,
+      "signature": "public theorem adjoint_two_axes_iff_ray_equiv (a b : Quaternion) (ha : a.Nonzero) (hb : b.Nonzero) : Omega.Iff (Omega.And (RatVec3.Equiv (Ad a (RatVec3.ofInt ⟨Omega.Int.one, Omega.Int.zero, Omega.Int.zero⟩)) (Ad b (RatVec3.ofInt ⟨Omega.Int.one, Omega.Int.zero, Omega.Int.zero⟩))) (RatVec3.Equiv (Ad a (RatVec3.ofInt ⟨Omega.Int.zero, Omega.Int.one, Omega.Int.zero⟩)) (Ad b (RatVec3.ofInt ⟨Omega.Int.zero, Omega.Int.one, Omega.Int.zero⟩)))) (Ternion.RayEquiv a b)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.bilateral_action_preserves_dot": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.FeatureGram.bilateral_action_preserves_dot",
+      "kind": "theorem",
+      "statement_id": "sha256:228e07799895bed2e79e1eb22d59662f728aad6ce2d82d567fe375096bfe9cd7",
+      "line": 64,
+      "signature": "public theorem bilateral_action_preserves_dot (a b : PythSpinor) : Omega.And (∀ p : PythSpinor, (act6 a b (feature6 p)).Equivalent (feature6 ((a.mul p).mul b.conj))) (∀ u v : Feature6, (dot6 (act6 a b u) (act6 a b v)).Equivalent (dot6 u v))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.FeatureGram.feature_dot_eq_kappa_spin",
+      "kind": "theorem",
+      "statement_id": "sha256:228e07799895bed2e79e1eb22d59662f728aad6ce2d82d567fe375096bfe9cd7",
+      "line": 57,
+      "signature": "public theorem feature_dot_eq_kappa_spin (p q : PythSpinor) : IntRatio.Equivalent (dot6 (feature6 p) (feature6 q)).toRatio (PythSpinor.kappa_spin p q)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.FeatureGram.kappa_spin_five_squares",
+      "kind": "theorem",
+      "statement_id": "sha256:228e07799895bed2e79e1eb22d59662f728aad6ce2d82d567fe375096bfe9cd7",
+      "line": 33,
+      "signature": "public theorem kappa_spin_five_squares : Omega.And (∀ p q : PythSpinor, IntRatio.Equivalent (kernel p q).toRatio (PythSpinor.kappa_spin p q)) (∀ (p : Omega.Nat → PythSpinor) (c : Omega.Nat → FiniteRatio) (n : Omega.Nat), (Omega.LagrangeSchur.RationalFiniteGramEnergy.energy c (fun i j => kernel (p i) (p j)) n).Equivalent (squareCertificate p c n))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.FeatureGram.kappa_spin_gram_nonnegative",
+      "kind": "theorem",
+      "statement_id": "sha256:228e07799895bed2e79e1eb22d59662f728aad6ce2d82d567fe375096bfe9cd7",
+      "line": 47,
+      "signature": "public theorem kappa_spin_gram_nonnegative (p : Omega.Nat → PythSpinor) (w : Omega.Nat → FiniteRatio) (n : Omega.Nat) : IntRatio.Le (IntRatio.ofInt Omega.Int.zero) (sumRange (IntRatio.ofInt Omega.Int.zero) IntRatio.add (fun i => sumRange (IntRatio.ofInt Omega.Int.zero) IntRatio.add (fun j => ((w i).toRatio.mul (w j).toRatio).mul (PythSpinor.kappa_spin (p i) (p j))) n) n)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/HeapCocycle.left_factor_cocycle": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/HeapCocycle",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.HeapCocycle.left_factor_cocycle",
+      "kind": "theorem",
+      "statement_id": "sha256:a44061acf18309d46cfbf8db23d693b238bd6e3b0deccd55da8fc8e16191438e",
+      "line": 26,
+      "signature": "public theorem left_factor_cocycle (p q t : PythSpinor) : PythSpinor.Equivalent ((t.mul q.conj).mul (q.mul p.conj)) (t.mul p.conj)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalSpinor/WeightedStepNormDrift.weighted_step_norm_drift": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalSpinor/WeightedStepNormDrift",
+      "name": "D5.S3.Quantum.AURICOmega.RationalSpinor.WeightedStepNormDrift.weighted_step_norm_drift",
+      "kind": "theorem",
+      "statement_id": "sha256:a01e14029db8c9cf4dfd6914e622aaf55758726581ca17b0c060b34de6d2a657",
+      "line": 28,
+      "signature": "public theorem weighted_step_norm_drift (p : Int) (d : Nat) (a x₀ x : RationalQuaternion) (pure : Eq a.num.w Int.zero) (step : AlphaStepEquation p d a x₀ x) : IntRatio.Equivalent (x.normSq.sub x₀.normSq) ((IntRatio.one.sub (IntRatio.two.mul (IntRatio.fraction p d))).mul (x.sub x₀).normSq)",
+      "axioms": [
         "propext"
       ]
     },

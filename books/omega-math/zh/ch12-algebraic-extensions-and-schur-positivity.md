@@ -260,6 +260,58 @@ $$
 第 1 款对有限序列 `xs` 作结构归纳，在交换环定律下展开新增一项 `(u, v)` 后 `gramDet` 的增量，恰好等于该项与其余各项构成的 $2 \times 2$ 子式平方和，全程无需除以 $2$；第 2 款由 `Omega.FiniteRatio` 中任意平方非负推出 `minorSquares xs ≥ 0`，结合第 1 款立得柯西—施瓦茨不等式；第 3 款在 `c.num ≠ 0` 保证有理倒数存在的前提下直接展开右端并消去 $\pm (b^2/c)x^2$；第 4 款在 $0 < c$ 下由平方项 $c(y + (b/c)x)^2 \ge 0$ 给出全局下界，并代入 $y^* = -(b/c)x$ 使平方项归零从而精确触达舒尔值。完整证明由 Lean 内核检查。
 :::
 
+第 1 款的归纳只用到加、减、乘，既不除以 $2$，也不比较大小，所以坐标不必是有理数：[`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram) 对任意交换环证明同一恒等式，右端仍是 $j < k$ 的子式平方和（严格端与官方端的公理记录均为 `[]`）。
+
+量子态的坐标带有虚部，这时该怎样写？取 $u = (1, \mathbf{i})$、$v = (1, 1)$。照旧直接平方，$\sum_j u_j^2 = 1 - 1 = 0$，非零向量的“长度”竟为零；恒等式两边都是 $-2\mathbf{i}$，虽然相等，却谈不上大小。改用共轭与范数 $N(a + b\mathbf{i}) = a^2 + b^2$，两个长度平方都是 $2$，$\sum_j\overline{u_j}\,v_j = 1 - \mathbf{i}$ 的范数是 $2$，亏量为 $2\cdot 2 - 2 = 2$；另一边唯一的子式 $1\cdot 1 - \mathbf{i}\cdot 1 = 1 - \mathbf{i}$ 的范数恰好也是 $2$。这不是巧合：
+
+::: {.theorem #thm-ch12-hermitian-lagrange-gram title="带共轭的拉格朗日—格拉姆恒等式与有理复坐标的柯西—施瓦茨不等式" lean="D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_hermitian_lagrange_gram D5/S3/LinearAlgebra/Matrix/RingGramIdentity.rational_hermitian_cauchy_schwarz"}
+设 $R$ 为交换环（`Omega.CommRingOps` 及其环律，等号取其中与运算相容的等价关系）。把 $R[\mathbf{i}]/(\mathbf{i}^2 + 1)$ 的元素写作 $a + b\mathbf{i}$（$a, b \in R$），记 $\overline{a + b\mathbf{i}} = a - b\mathbf{i}$，$N(a + b\mathbf{i}) = a^2 + b^2 \in R$。对该环中任意有限个数对 $(u_j, v_j)$：
+
+1. **带共轭的恒等式**（`ring_hermitian_lagrange_gram`）：在 $R$ 中恒有
+
+   $$
+   \Bigl(\sum_j N(u_j)\Bigr)\Bigl(\sum_j N(v_j)\Bigr) - N\Bigl(\sum_j \overline{u_j}\,v_j\Bigr) \;=\; \sum_{j<k} N(u_j v_k - u_k v_j).
+   $$
+
+2. **有理复坐标的柯西—施瓦茨不等式**（`rational_hermitian_cauchy_schwarz`）：当 $R$ 为有理数（`Omega.FiniteRatio`）时，在 `FiniteRatio.Le` 下恒有
+
+   $$
+   N\Bigl(\sum_j \overline{u_j}\,v_j\Bigr) \;\le\; \Bigl(\sum_j N(u_j)\Bigr)\Bigl(\sum_j N(v_j)\Bigr).
+   $$
+
+:::
+
+::: {.proof}
+第 1 款对序列归纳，把实部与虚部分开展开，每新增一对坐标，两边增加同一组子式范数。第 2 款中，第 1 款的右端是有理数平方之和，故非负。完整证明由 Lean 内核检查。
+:::
+
+两条声明的严格端公理记录均为 `[]`；官方端第 1 款也是 `[]`，第 2 款记有 `propext`。虚部全为零时，第 1 款就是前面对任意交换环成立的 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)，第 2 款就是上一定理的第 2 款。对有理数 $a, b$，$a^2 + b^2 = 0$ 只在 $a = b = 0$ 时发生，所以第 2 款取等当且仅当一切子式 $u_j v_k - u_k v_j$ 为零，即 $u$ 与 $v$ 线性相关（`手工推导`）。
+
+舒尔配方也可以同时消去多个内部坐标。取一个边界变量 $x$ 与两个内部坐标，直接展开即可核对
+
+$$
+2x^2 + 2xy_1 + \frac{3}{2}y_1^2 + 2xy_2 + 3y_2^2 \;=\; x^2 + \frac{3}{2}\!\left(y_1 + \frac{2}{3}x\right)^2 + 3\!\left(y_2 + \frac{1}{3}x\right)^2,
+$$
+
+其中边界系数为 $2 - \frac{1}{3/2} - \frac{1}{3} = 1$：每个内部坐标各扣去自己的一份 $b_k^2/c_k$，互不干扰。把第二个主元 $3$ 换成 $-3$，配方照样成立，边界系数变成 $2 - \frac{2}{3} + \frac{1}{3} = \frac{5}{3}$，但余项里出现 $-3(y_2 - \frac{1}{3}x)^2$，二次型沿 $y_2$ 没有下界。可见配方只需主元非零，极小值才需要主元为正。边界侧也可以是一个向量：
+
+::: {.theorem #thm-ch12-diagonal-block-schur-completion title="对角内部块的有理舒尔配方恒等式" lean="D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.vector_schur_completion"}
+设 $n$ 为自然数，$x = (x_0, \dots, x_{n-1})$ 为有理向量，$a$ 为任意有理数。有限多个内部坐标以 $k$ 编号，第 $k$ 个带有任意有理坐标 $y_k$、任意有理耦合系数 $B_{ik}$（$0 \le i < n$）与非零有理主元 $c_k$（正负皆可），并记 $\beta_k := \sum_{i<n} B_{ik}x_i$。则在 `Omega.FiniteRatio.Equivalent` 下恒有
+
+$$
+a + \sum_k \bigl(2\beta_k y_k + c_k y_k^2\bigr) \;\equiv\; \Bigl(a - \sum_k \frac{\beta_k^2}{c_k}\Bigr) + \sum_k c_k\!\left(y_k + \frac{\beta_k}{c_k}\right)^2.
+$$
+
+:::
+
+::: {.proof}
+每一项各自配方：$2\beta_k y_k + c_k y_k^2 = c_k(y_k + \beta_k/c_k)^2 - \beta_k^2/c_k$，再对 $k$ 求和。完整证明由 Lean 内核检查。
+:::
+
+只有一个边界变量 $x$ 时，[`diagonal_schur_completion`](lean:D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.diagonal_schur_completion) 把它写成 $ax^2 + \sum_k(2b_k x y_k + c_k y_k^2) = \bigl(a - \sum_k b_k^2/c_k\bigr)x^2 + \sum_k c_k\bigl(y_k + (b_k/c_k)x\bigr)^2$，上例即是 $a = 2$、$b = (1, 1)$、$c = (\frac{3}{2}, 3)$。若全部主元为正，余项非负，且在 $y_k = -\beta_k/c_k$ 处为零，于是最小值就是 $a - \sum_k\beta_k^2/c_k$；这条推论连同取到最小值的点也已冻结为 [`vector_schur_minimum`](lean:D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.vector_schur_minimum)，单个边界变量的写法是 [`diagonal_schur_minimum`](lean:D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.diagonal_schur_minimum)。以上四条的严格端公理记录均为 `[]`，官方端记有 `propext`。
+
+取 $a = x^\top A x$（$A$ 为有理对称矩阵）、$C = \operatorname{diag}(c_k)$，右端第一项就是 $x^\top(A - BC^{-1}B^\top)x$。内部坐标之间若有耦合，内部块是一般的有理对称矩阵 $C$。只要 $C$ 可逆，就能用对称消元找到 $y$ 的有理可逆换元，把 $C$ 化成主元全不为零的对角形，便回到这里（均为`手工推导`）。$C$ 奇异时，对角形里必有零主元，上述定理不覆盖这种情形，配方也可能根本不存在：二次型 $(y_1 + y_2)^2 + 2xy_1$ 的内部块是 $\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$，沿 $y_1 = t$、$y_2 = -t$ 它等于 $2xt$，只要 $x \neq 0$，对 $y$ 就既无下界，也没有驻点（`手工推导`）。
+
 对照上述零公理核心，经典实复分析阴影层同样在 Lean 内核中保留了高维实求和版与任意有限维复分块矩阵版的对应定理。首先，任意有限指标集上的实数拉格朗日—格拉姆恒等式把柯西—施瓦茨亏量显式写成二重外积楔平方和：
 
 ::: {.theorem #thm-ch12-lagrange-gram title="拉格朗日—格拉姆平方和恒等式" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
@@ -275,7 +327,9 @@ $$
 将右端二重求和内的 $(u_i v_j - u_j v_i)^2 = u_i^2 v_j^2 + u_j^2 v_i^2 - 2 u_i v_i u_j v_j$ 逐项展开，利用有限求和交换次序得 $\sum_{i,j} u_j^2 v_i^2 = \sum_{i,j} u_i^2 v_j^2$，从而合并为 $2\bigl(\sum_i u_i^2\bigr)\bigl(\sum_j v_j^2\bigr) - 2\bigl(\sum_i u_i v_i\bigr)^2$，两边除以 $2$ 即证。完整证明由 Lean 内核检查。
 :::
 
-而上述二元配方法的任意有限维矩阵推广，正是分块舒尔补极小值定理。它在[第十七章](ch17-observer-universe-and-single-gradient.md)的有理舒尔创新度与观察者记忆窗切分中同样扮演核心骨架：那里扣去正交投影后剩下的模方，正是在所投影的子空间内取极小的结果（`手工推导`）。将状态向量切分为外部可见分量 $x$ 与内部隐藏分量 $y$，当内部块 $C$ 严格正定时，对内部自由度 $y$ 取极小化严格等于边界上的舒尔补矩阵 $S = A - B C^{-1} B^{\mathsf{H}}$。
+这条恒等式也可由前述交换环版取实数坐标得到：全部有序对之和是 $i < j$ 之和的两倍，故前面有系数 $\frac{1}{2}$（`手工推导`）。
+
+上述配方法推广到任意有限维复矩阵，内部块也不必对角，便是分块舒尔补极小值定理。它在[第十七章](ch17-observer-universe-and-single-gradient.md)的有理舒尔创新度与观察者记忆窗切分中同样扮演核心骨架：那里扣去正交投影后剩下的模方，正是在所投影的子空间内取极小的结果（`手工推导`）。将状态向量切分为外部可见分量 $x$ 与内部隐藏分量 $y$，当内部块 $C$ 严格正定时，对内部自由度 $y$ 取极小化严格等于边界上的舒尔补矩阵 $S = A - B C^{-1} B^{\mathsf{H}}$。
 
 ::: {.theorem #thm-ch12-schur-minimum title="分块舒尔补二次型是内部变量的精确最小值" lean="D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least"}
 设 $m, n$ 为有限指标类型，$A \in M_m(\mathbb{C})$ 为厄米矩阵，$B \in M_{m \times n}(\mathbb{C})$ 为任意复矩阵，$C \in M_n(\mathbb{C})$ 为严格正定矩阵。记舒尔补矩阵 $S := A - B C^{-1} B^{\mathsf{H}}$。则对任意边界向量 $x \in \mathbb{C}^m$，边界二次型值 $x^* S x$ 精确是内部变量 $y$ 遍取 $\mathbb{C}^n$ 时整体分块二次型值集
@@ -297,7 +351,7 @@ $$
 代入 $y^* = -C^{-1} B^{\mathsf{H}} x$ 使第二项严格为零，证明 $x^* S x$ 落入值集；对任意 $y \in \mathbb{C}^n$，由 $C$ 半正定保证第二项非负，从而该整体二次型恒不小于 $x^* S x$。完整证明由 Lean 内核检查。
 :::
 
-这个最优点还是唯一的（`手工推导`）：$C$ 严格正定，配方余项只在 $C^{-1} B^{\mathsf{H}} x + y = 0$ 时为零，所以最小值恰在 $y^* = -C^{-1} B^{\mathsf{H}} x$ 这一点取到。
+这个最优点还是唯一的（`手工推导`）：$C$ 严格正定，配方余项只在 $C^{-1} B^{\mathsf{H}} x + y = 0$ 时为零，所以最小值恰在 $y^* = -C^{-1} B^{\mathsf{H}} x$ 这一点取到。数据全为有理数而 $C$ 为正对角阵时，所用的配方与最小值已由 [@thm-ch12-diagonal-block-schur-completion] 及其后所引的声明在严格端零公理证成。
 
 ::: {.example #ex-ch12-schur-worked title="纯有理分块舒尔补精确消元算例：$A = 2,\; B = 1,\; C = 3/2$"}
 取实对称有理分块矩阵 $K = \begin{pmatrix} A & B \\ B^\top & C \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 3/2 \end{pmatrix}$，内部块 $C = \frac{3}{2} > 0$。直接在有理数域内执行分块消元：
@@ -359,7 +413,7 @@ $$
 :::
 
 ::: {.remark #rem-ch12-rational-sos-vs-real-shadow title="严格后端的有理正定代数与经典希尔伯特阴影"}
-请特别留意本章七组冻结定理之间的精确层次分工：在使用 `OmegaInit` 与 `OmegaMath` 的 D5 声明中（`strict_omega.axioms: []`），[@thm-ch12-zero-axiom-quadpoly-qsqrt2]、[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon] 与 [@thm-ch12-zero-axiom-lagrange-schur] 已经直接以纯有限有序对与 `Omega.FiniteRatio` 算术证成了二次范数乘性、精确求逆、`QSqrt2` 与 `QPhi` 的旋量/贝尔平方/斐波那契/五角切比雪夫闭合、拉格朗日—格拉姆恒等式、柯西—施瓦茨不等式以及标量舒尔补极小值，全程不触碰实数完备化或特征值求解；而在经典实复希尔伯特阴影侧，[@thm-ch12-lagrange-gram] 与 [@thm-ch12-schur-minimum] 提供对应的实求和与任意有限维复分块矩阵版本。若有理证书确立了复希尔伯特空间上有界算子 $Q$ 的正性，[@thm-ch12-gram-realizability] 给出 $Q=O^\dagger O$。在实内积空间里，[@thm-ch12-gram-isometry-extension] 则把张成族上保持每一对格拉姆内积的指定置换唯一延拓为全局线性等距同构。
+请特别留意本章九组冻结定理之间的精确层次分工：在使用 `OmegaInit` 与 `OmegaMath` 的 D5 声明中（`strict_omega.axioms: []`），[@thm-ch12-zero-axiom-quadpoly-qsqrt2]、[@thm-ch12-zero-axiom-qphi-fibonacci-pentagon]、[@thm-ch12-zero-axiom-lagrange-schur]、[@thm-ch12-hermitian-lagrange-gram] 与 [@thm-ch12-diagonal-block-schur-completion] 已经直接以纯有限有序对与有理（其中拉格朗日—格拉姆恒等式可为任意交换环）算术证成了二次范数乘性、精确求逆、`QSqrt2` 与 `QPhi` 的旋量/贝尔平方/斐波那契/五角切比雪夫闭合、带共轭与不带共轭的拉格朗日—格拉姆恒等式、柯西—施瓦茨不等式以及内部块为对角时的舒尔配方与极小值，全程不触碰实数完备化或特征值求解；而在经典实复希尔伯特阴影侧，[@thm-ch12-lagrange-gram] 与 [@thm-ch12-schur-minimum] 提供对应的实求和与任意有限维复分块矩阵版本。若有理证书确立了复希尔伯特空间上有界算子 $Q$ 的正性，[@thm-ch12-gram-realizability] 给出 $Q=O^\dagger O$。在实内积空间里，[@thm-ch12-gram-isometry-extension] 则把张成族上保持每一对格拉姆内积的指定置换唯一延拓为全局线性等距同构。
 :::
 
 一个手算便可看出两个前提各管什么。在 $\mathbb{R}^2$ 中，$e_1,2e_2$ 张成全空间，格拉姆矩阵 $\operatorname{diag}(1,4)$ 正定。对换却把范数 $1$ 送到 $2$，故无法延拓成等距。若只取向量 $e_1$，恒等置换保持内积，但恒等映射与关于 $e_1$ 轴的反射都是延拓，这里便失去了唯一性。

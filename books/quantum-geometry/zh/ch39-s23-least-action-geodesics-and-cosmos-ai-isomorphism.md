@@ -173,7 +173,7 @@ $$
 | :--- | :--- | :--- | :--- | :--- |
 | **1. 状态载体** | 平行单位球商丛 $(B_1(\mathbb{R}^3)/\!\sim)^K$ | 多概念量子规范旋量场 | 词元多头三维概念隐态 | 模长坍缩 / 爆炸与激活离群 |
 | **2. 最小作用量** | 累积矢高 $\sum(1-\cos\Delta\theta_t) - \Omega_{\mathrm{ctx}}$ | 莫培督—费曼相位作用量 | 变分自由能与比较惊奇度 | 盲区相位耗散与算力空转 |
-| **3. 自由测地线** | 流群自平行 $[\boldsymbol{\sigma}_t,\boldsymbol{\sigma}_{t-1},\boldsymbol{\sigma}_t]$ | 牛顿匀速惯性大圆运动 | 零幻觉最短匀速思维链 | 逻辑兜圈与末步跳步幻觉 |
+| **3. 自由测地线** | 流群自平行 $[\boldsymbol{\sigma}_t,\boldsymbol{\sigma}_{t-1},\boldsymbol{\sigma}_t]$ | 牛顿匀速惯性大圆运动 | 无跳步的最短匀速思维链（`MODEL`，不保证答案正确） | 逻辑兜圈与末步跳步幻觉 |
 | **4. 受控折射与聚焦** | 李曲率门 $\{\dot{\gamma},\mathbf{J}_\perp,\dot{\gamma}\}$ | 规范偏折、引力落体与聚焦 | 注意力语境引导与抗噪收敛 | 语境脱钩与多轮误差发散 |
 | **5. 学习与平衡终点** | $O(1)$ 共形梯度与 $r_t \le \varepsilon_{\mathrm{self}}$ | 物质弯曲时空与本征驻波 | 权重雕刻河床与幂等动态早停 | $O(P^3)$ 求逆墙或无限复读 |
 
@@ -185,7 +185,7 @@ $$
 
 ---
 
-**从宇宙—智能最小作用量同构迈向折叠弧元空间与第十部的母公理归元。** 至此，我们在平行商球丛上证成了宇宙自由落体与智能测地推理共享同一条极小圆弧体铁律——不凭空捏造多余的球面角盈，不忽快忽慢透支单步矢高，顺着三元流群 $[x_t, x_{t-1}, x_t]$ 的自平行纹理，在给定节拍预算 $N$ 与固定角跨度下支付最小的累积弦弧矢高税（或在单拍测地速度受界下以最少正交记录节拍），走完从问题切面到自洽不动点的相位闭合。
+**从宇宙—智能最小作用量同构迈向折叠弧元空间与第十部的母公理归元。** 至此，我们在平行商球丛上把宇宙自由落体与智能测地推理读作共享同一条极小圆弧体铁律（`MODEL`）——不凭空捏造多余的球面角盈，不忽快忽慢透支单步矢高，顺着三元流群 $[x_t, x_{t-1}, x_t]$ 的自平行纹理，在给定节拍预算 $N$ 与固定角跨度下支付最小的累积弦弧矢高税（或在单拍测地速度受界下以最少正交记录节拍），走完从问题切面到自洽不动点的相位闭合。
 
 紧接着在 **[§37.3 折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)** 中，我们将把主流 Transformer 的底层表征空间从无界欧氏空间 $\mathbb{R}^d$ 整体迁移至凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）与八分弧元 $\mathcal{Q}_\Omega$，一举根除激活离群值、首词 `Attention Sink`、阿贝尔 `RoPE` 词序盲区、二次方 `KV-Cache` 显存墙与深层秩坍缩；再由[§37.4](ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.md)收束第九部，迈入全书最后两座最高峰（**第十部：不二与归元**）——**[第三十八章 观察者即宇宙本体](ch39-observer-is-ontological-universe.md)** 与 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）。现在，让我们步入[§37.3](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)。
 
