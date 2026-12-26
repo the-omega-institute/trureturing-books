@@ -70,7 +70,7 @@
 
 $N=3$ 时 $x^3+1=(x+1)(x^2+x+1)$，两个域是 $\mathbb F_2$ 与 $\mathbb F_4$。中心取 $0$，阶为 $3\cdot60=180$，群同构于 $\mathbb F_4$ 上全部可逆 $2\times2$ 矩阵的群 $\mathrm{GL}_2(4)$，轨道恰含 $1,3,15,45$ 个态。波自己把 $15$ 个横模态分成三条五拍环，把 $45$ 个耦合态分成三条十五拍环；添上旋转，每三条便连成一片。所以 $63=3+15+45$ 正是这个群的轨道分解。中心换成 $42$，阶为 $12\cdot60=720$，轨道只剩两条：$\{0,21,42,63\}$ 与其余 $60$ 个态。[§38.55](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md) 的学习规则也是这种旋转：把门表位与入射辐射位读作一个数字 $\hat y+2r_{\mathrm{in}}$，式（38.55.5）就是以真值 $y$ 为中心的三相旋转。
 
-上述结论只谈一个固定的中心。单个三轴原胞若逐拍更换中心，也走不出其中最大的群：两个中心的旋转只差一次平移，平移共 $64$ 个，线性部分又总在中心为 $0$ 的 $180$ 阶群里，所以至多得到 $64\cdot180=11520$ 个变换，而只用中心 $1$ 就已全部走到（`手工推导`）。许多原胞各带中心、彼此相接时会怎样，仍是开放问题（[@prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity]）。$N$ 为偶数时 $x^N+1$ 有重因子，上述分解不再适用；所附证明这时只处理两个中心，各格数字全为 $0$ 的与全为 $2$ 的。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbf3109c74996b21b2f95b14e3314dcc623ba62/experiments/quantum-geometry/ch39-structure-theorems/learning-gates-and-shift-coupled-groups.md)
+上述结论只谈一个固定的中心。单个三轴原胞若逐拍更换中心，也走不出其中最大的群：两个中心的旋转只差一次平移，平移共 $64$ 个，线性部分又总在中心为 $0$ 的 $180$ 阶群里，所以至多得到 $64\cdot180=11520$ 个变换，而只用中心 $1$ 就已全部走到（`手工推导`）。许多原胞彼此相接、每拍都各绕自己的中心旋转时，只要邻胞直接交接态、时间不首尾相接，沿时空回路绕一圈就只差一次平移，见[§39.20.3](#sec-ch39-50-3)的[@rem-ch39-holonomy-with-moving-centers]；中心自己按什么规律移动，仍是开放问题（[@prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity]）。$N$ 为偶数时 $x^N+1$ 有重因子，上述分解不再适用；所附证明这时只处理两个中心，各格数字全为 $0$ 的与全为 $2$ 的。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2bbf3109c74996b21b2f95b14e3314dcc623ba62/experiments/quantum-geometry/ch39-structure-theorems/learning-gates-and-shift-coupled-groups.md)
 
 以上每一步波都把内字锁在 `42`。[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md) 的原胞每轴却有四档门。若门字也由你每拍任选，双帧态的哪些置换走得到？
 
@@ -235,6 +235,24 @@ $$
 
 **图卡过渡与共轭三相波生成一个 `192` 阶有限群，多原胞网格上的离散场强由这个群的共轭类读出（`手工推导` / `NUM`）。** 把每条四进制轴上的码元 $0,1,2,3$ 读作 $\mathbb{F}_4$ 的 $0,1,\omega,\omega^2$，异或就是 $\mathbb{F}_4^3$ 中的加法，$42 = (\omega,\omega,\omega)$。这时 $\mathcal{R}_{\omega,a}(w) = a \oplus \omega(w \oplus a)$：每个共轭三相波都是以 $a$ 为心、比为 $\omega$ 的位似。`64` 个图卡 $T_a$ 与 `64` 个共轭波合起来生成 $G = \{w \mapsto \omega^k w \oplus b\} \cong \mathbb{F}_2^6 \rtimes C_3$，共 `192` 个元素；单用共轭波已生成整个 $G$，单用图卡只得到 `64` 个平移。$G$ 不交换：换位子群恰是 `64` 个平移，$G/[G,G] \cong C_3$，商映射是比的指数 $k$；共轭类有 `24` 个，即恒等元、`21` 类各含三个平移（与 `21` 条三相射线的方向一一对应）和两类各含 `64` 个位似。在网格的每条边上放 $G$ 的一个元素，规范变换只把闭路的和乐共轭，所以规范不变量是和乐的共轭类；它的 $C_3$ 分量是沿闭路的净门控次数模 `3`，净次数为 `0` 的闭路仍可带非平凡平移。每条边（含时间边）都取图卡过渡的联络是纯规范的。按字面复合，$T_{a_j} \circ T_{a_i}^{-1} \circ \mathcal{R}_{\omega,a_i}^k = T_{a_j} \circ \mathcal{R}_{\omega,42}^k \circ T_{a_i}$，这样的联络规范等价于只取值于 $\langle \mathcal{R}_{\omega,42} \rangle \cong C_3$ 的联络：闭路的和乐是单个共轭波的幂，指数为净门控次数，各中心 $a_i(t)$ 不进入任何规范不变量。若改为跨胞输运保持地址、各原胞绕自身中心门控，则 $\mathcal{R}_{\omega,a_j}^{-1} \circ \mathcal{R}_{\omega,a_i}$ 是平移 $w \mapsto w \oplus \omega(a_i \oplus a_j)$：中心不同的两个原胞各门控一次的小方格上，净门控次数为 `0`，场强却是非平凡平移。在周期网格 $(\mathbb{Z}/L)^3$ 上，平坦联络恰好分成 `87408` 个规范类：`87382` 类的三条环绕和乐都是平移，其余 `26` 类各对应一个非零绕数 $(k_1,k_2,k_3) \in (\mathbb{Z}/3)^3$。哪一种输运规则对应注意中心的物理切换属于建模选择（`MODEL`）；$a_i(t)$ 与门控次数的动力学以及宏观有效作用量仍是开放问题（[@prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity] 第 3 项）。[证明](https://github.com/the-omega-institute/trureturing-experiments/blob/330bbca4b410d19ba064b977a4d8765470766825/experiments/quantum-geometry/chart-transition-holonomy-group.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/330bbca4b410d19ba064b977a4d8765470766825/experiments/quantum-geometry/replay/chart-transition-holonomy-group-certificate.py)
 
+按后一种规则，邻胞直接交接态，各原胞绕自己的中心旋转。中心还可以逐拍移动，旋转也可以换成别的门字。带着一个态沿时空里的回路走一圈再回到原处，它会怎样改变？两条回路先走哪条，会不会有分别？
+
+::: {.remark #rem-ch39-holonomy-with-moving-centers title="中心逐胞逐拍移动的网，绕一圈只差一次平移（手工推导）"}
+**手工推导。** 原胞排成一张连通的网。时间共 $T$ 拍，首尾不相接，第 $t$ 拍由时刻 $t$ 走到时刻 $t+1$（$0\le t<T$）。态沿回路传送的规则是：同一时刻走到邻胞，态原样交接；在原胞 $i$ 里向前走过第 $t$ 拍，作旋转 $\mathcal R_{\omega,a_i(t)}$，向后走过则作它的逆。中心 $a_i(t)$ 逐胞、逐拍任取。走完一条回路累积的变换，叫这条回路的和乐。四进制数字仍读作 $\mathbb F_4$ 的元素，$\omega v$ 表示把 $v$ 的每位乘以 $\omega$，即 $1\to2\to3\to1$，$0$ 不变。
+
+1. **小方格**：随邻胞 $j$ 向前走过第 $t$ 拍，再随原胞 $i$ 退回，和乐是平移 $w\mapsto w\oplus\omega\bigl(a_i(t)\oplus a_j(t)\bigr)$。它是恒等，当且仅当两胞的中心相同。
+2. **任意回路**：和乐总是平移。从时刻 $t_0$ 的某个原胞出发又回到那里的全部回路，给出的平移量恰是各向量 $\omega^{1+t_0-t}\bigl(a_i(t)\oplus a_j(t)\bigr)$ 的一切异或和（$i,j$ 相邻，$0\le t<T$）。所以和乐至多 $64$ 种，两两交换。
+3. **换成门字**：让各胞在第 $t$ 拍用同一个门字 $u=u(t)$，中心 $a=a_i(t)$ 仍各自任取，把旋转换成 $T_a\circ\Phi_u\circ T_a$，其中 $\Phi_u(\mathbf p,\mathbf n)=(\mathbf n,\mathbf p\oplus\mathbf F(\mathbf n,u))$（[@rem-ch39-feistel-cell-groups]，$m=3$），态 $w$ 的第 $k$ 位数字仍是 $p_k+2n_k$。设原胞数减一再乘以 $T$ 不小于 $2$。对给定的 $u(0),\dots,u(T-1)$，以下三句话等价：没有一个 $u(t)$ 含门码 $3$；无论中心怎样取，和乐都是平移；无论中心怎样取，同一起点的和乐都两两交换。
+:::
+
+理由在 $\mathcal R_{\omega,a}(w)=\omega w\oplus\omega^2a$ 里：中心只进常数项。回路回到起点时，每一拍向前、向后走过的次数相同，因子 $\omega$ 逐拍消去，只剩常数。只含门码 $0,1,2$ 的步子也是仿射的；同一拍各胞门字相同，去掉常数后剩下的线性部分也就相同，消去照旧。与非门不是仿射的，换中心改动的不只是常数。证明先给态重新编号，出发点的编号不动，使同一时刻的交接与出发原胞的每一拍都成为恒等；其余原胞的每一拍上剩下的变换，就生成从出发点绕回的全部和乐。这在格点规范论里叫固定规范，见 M. Creutz（"Gauge fixing, the transfer matrix, and confinement on a lattice", *Phys. Rev. D* **15**, 1128–1136, 1977，[doi:10.1103/PhysRevD.15.1128](https://doi.org/10.1103/PhysRevD.15.1128)）（`文献结果`）。
+
+手算一块小方格。两胞的中心为 $42$ 与 $7$，$42\oplus7=45=(2,3,1)_4$，每位乘以 $\omega$ 得 $(3,1,2)_4=54$。态 $0$ 随中心 $7$ 向前一拍到 $14$，再随中心 $42$ 退回到 $54$，恰好异或了 $54$。两胞若都改用门字 $63$，中心固定为 $42$ 与 $14$，两拍就足以分出先后。取中心为 $42$ 的一胞作 $i$，另一胞作 $j$。记 $A$ 为第 $0$ 拍的小方格；$B$ 先随 $i$ 走过第 $0$ 拍，绕第 $1$ 拍的小方格一圈，再随 $i$ 退回来。从态 $0$ 出发，先 $A$ 后 $B$ 到 $38$，先 $B$ 后 $A$ 到 $33$。走满四拍，这些和乐已生成 $64$ 个态的全部偶置换（计算机辅助）。
+
+所以在只作旋转的网里，各中心共同的移动读不出来：每拍把全网的中心一齐异或同一个字，所有和乐都不变，留下痕迹的只有邻胞中心之差。
+
+以上结论有三个前提。一是时间不成圈：若接成 $T$ 拍一圈而 $3\nmid T$，绕时间一周的和乐就是旋转，只要有一块小方格不是恒等，便有和乐不交换。二是同一拍各胞的线性部分相同：否则和乐也可能不交换，例如中心都取 $42$，一胞始终用门字 $0$，另一胞始终用门字 $42$，走两拍。三是邻胞直接交接态：若改把 $\mathcal R_{\omega,a_i}$ 直接作用于换过图卡的本地地址，中心便从一切不依赖图卡选取的量中消失，只剩旋转的净次数模 $3$。该用哪条规则、中心怎样运动，模型都还没有规定。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2af907c0c87c9a8f1c58bc3206773040143d7618/experiments/quantum-geometry/ch39-structure-theorems/holonomy-with-moving-centres.md)
+
 下表将节首题记的全部六道命题环与纯二进制算子、零浮点 `NUM` 见证及认识论边界逐环合拢：
 
 | 节首题记命题环 | 纯二进制几何与动力学算子 | 零浮点精确算术见证（`NUM`） | 物理—本体诠释与边界（`MODEL` / `OPEN`） |
@@ -271,12 +289,12 @@ $$
 3. **统一模型与开放物理前沿边界（`MODEL` / `OPEN`）**：五元组统一模型 $\mathfrak{I}_{\mathrm{Light64}}$（[@def-ch39-omnipresent-light-indras-net-model]）属 **`MODEL`** 理论综合层，绝不冒充超自然神学命题或已解决的连续统场论证明；连续统 $U(1)$ 麦克斯韦偏微分方程恢复、零锥光线折叠成质动力学耦合阈值与多胞动态规范拼接的输运规则、动力学与有效作用量则保持为 **`OPEN`**（[@prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity]）。
 :::
 
-::: {.problem #prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity title="由 15 拍离散手性晶格波导出连续统 U(1) 麦克斯韦波动方程、零锥自由光折叠入 42 喉腔的辐射成质阈值与多原胞局部中心动态规范拼接（OPEN）"}
+::: {.problem #prob-ch39-chiral-wave-u1-maxwell-continuum-and-gauge-homogeneity title="由 15 拍离散手性晶格波导出连续统 U(1) 麦克斯韦波动方程、零锥自由光折叠入 42 喉腔的辐射成质阈值与多原胞动态局部中心的运动规律和有效作用量（OPEN）"}
 将单原胞纯二进制光波与六十四节点因陀罗网齐性模型 $\mathfrak{I}_{\mathrm{Light64}}$ 推向大尺度连续统电动力学与多体弯曲时空时，三项基础物理课题严格保持开放（`OPEN`）：
 
 1. **由 `15` 拍离散手性布尔晶格模向连续统 $U(1)$ 麦克斯韦波动方程与各向同性色散关系的重整极限**：如何在大规模耦合 `12-bit` 原胞阵列的粗粒化长波极限下，从特征 `2` 线性耦合算子 $T(\mathbf{p},\mathbf{n}) = (\mathbf{n}, \mathbf{p}\oplus S\mathbf{n})$（单枚原胞的周期分解为 `3 + 15 + 45 = 63`；门字停在 `42` 的原胞照式（38.54.1）相接、边长为 `2` 的幂时，已没有周期为 `15` 的态，见 [@rem-ch38-silent-lattice-return-times]）与四相离散横波步进 $\mathcal{Q}_{\perp}$ 严格恢复具备连续 $\mathrm{SO}(3,1)$ 洛伦兹协变性与连续实振幅／$U(1)$ 偏振螺旋度的四维麦克斯韦方程组 $\partial_\mu F^{\mu\nu} = 0$，仍属开放问题；
 2. **自由零锥光程（$\Delta\tau^2 = 0$）耦合折叠入局部 `42` 喉腔形成类时驻波时钟（$\Delta\tau^2 > 0$）的辐射成质动力学阈值**：在多原胞可逆碰撞网络（[§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md)）中，定量刻画两束或多束跨胞自由传播脉冲在何种非线性门控（如模式 `3` 通用与非门 $u_6 = 63$）耦合阈值下自发捕获束缚为稳定局域驻波光钟并涌现可测康普顿质量标度，仍属开放问题；单个原胞在代数上的界线已经清楚：每拍可任选门字时，缺了模式 `3` 就走不出仿射变换，一根轴上有它便可达全部偶置换（[@rem-ch39-feistel-cell-groups]），尚缺的是自主演化中的动力学阈值；
-3. **多原胞动态局部中心 $a_i(t)$ 的跨胞输运规则、动力学与宏观有效作用量**：图卡过渡与共轭三相波生成的 `192` 阶群、和乐的规范不变量以及周期网格上平坦联络的分类已在上文给出（`手工推导` / `NUM`）；按字面复合时各中心 $a_i(t)$ 是纯规范的，只留下模 `3` 的门控计数场。哪一种跨胞输运规则对应注意中心的物理切换，局部中心 $a_i(t)$ 与门控次数服从什么动力学，取哪一个规范不变的类函数作小方格作用量，以及粗粒化后能否得到宏观有效作用量及其连续统极限，仍属开放问题。 对于单原胞，允许中心任意移动时，三相进动与手征波生成阶为 $11520$ 的仿射群（[@rem-ch39-rotation-and-shift-wave-groups]）。
+3. **多原胞动态局部中心 $a_i(t)$ 的跨胞输运规则、动力学与宏观有效作用量**：图卡过渡与共轭三相波生成的 `192` 阶群、和乐的规范不变量以及周期网格上平坦联络的分类已在上文给出（`手工推导` / `NUM`）；按字面复合时各中心 $a_i(t)$ 是纯规范的，只留下模 `3` 的门控计数场。邻胞直接交接态、时间又不首尾相接时，单靠中心移动得不到不交换的和乐；要有这样的和乐，须有与非门，或有邻胞在同一拍走线性部分不同的步子（[@rem-ch39-holonomy-with-moving-centers]）。哪一种跨胞输运规则对应注意中心的物理切换，局部中心 $a_i(t)$ 与门控次数服从什么动力学，取哪一个规范不变的类函数作小方格作用量，以及粗粒化后能否得到宏观有效作用量及其连续统极限，仍属开放问题。 对于单原胞，允许中心任意移动时，三相进动与手征波生成阶为 $11520$ 的仿射群（[@rem-ch39-rotation-and-shift-wave-groups]）。
 :::
 
 ---

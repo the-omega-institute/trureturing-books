@@ -125,11 +125,36 @@ $$
 
      保单位时等号可以完全刻画（`手工推导`）：$r\,t = d^2$ 当且仅当 $\Phi = \operatorname{Ad}_U \circ \mathcal{E}$，其中 $U$ 幺正，$\mathcal{E}$ 是到某个子代数 $\mathcal{A} = \bigoplus_i M_{a_i}\otimes\mathbf{I}_{b_i}$ 的保迹条件期望，且 $a_i/b_i$ 与 $i$ 无关。等号成立时，$T$ 的 $t$ 个非零奇异值全为 $1$，故 $\Phi$ 恰在 $\mathcal{A} := (\ker\Phi)^\perp$ 上保持希尔伯特—施密特范数。对 $X \in \mathcal{A}$，施瓦茨不等式两端的迹相等，故 $\Phi(X^\dagger X) = \Phi(X)^\dagger\Phi(X)$，$X^\dagger$ 亦然；于是 $X$ 属于乘法域（Choi 1974，`文献结果`），$\Phi(XZ) = \Phi(X)\Phi(Z)$、$\Phi(ZX) = \Phi(Z)\Phi(X)$ 对一切 $Z$ 成立。由此对 $X, Y \in \mathcal{A}$ 有 $\lVert\Phi(XY)\rVert_2 = \lVert XY\rVert_2$，即 $XY \in \mathcal{A}$；又 $\mathbf{I} \in \mathcal{A}$，故 $\mathcal{A}$ 是含单位元的 $*$-子代数，$\Phi|_{\mathcal{A}}$ 是保迹的单 $*$-同态，因而等于某个 $\operatorname{Ad}_U|_{\mathcal{A}}$，而 $\Phi$ 等于它与到 $\mathcal{A}$ 的正交投影 $\mathcal{E}$ 的复合。反之，这种 $\Phi$ 的两个秩为 $t = \sum_i a_i^2$ 与 $r = \sum_i b_i^2$，而 $d = \sum_i a_ib_i$，由柯西—施瓦茨不等式，$r\,t = d^2$ 恰在 $a_i/b_i$ 为常数时成立。例如 $\mathcal{A} = \bigoplus_{i=1}^{4} M_2$ 与 $\mathcal{A} = \bigoplus_{i=1}^{2} M_4$ 给出 $(r, t) = (4, 16)$ 与 $(2, 32)$，对调 $a_i$ 与 $b_i$ 即得 $(16, 4)$ 与 $(32, 2)$。
 
-   - **这样的阶梯最多能分几级（`文献结果，未在本书形式化` + `手工推导`）**：设每一级都是 $M_d(\mathbb{C})$ 上保单位、保迹的完全正幂等映射，相邻两级不同，且 $\Phi_{k+1} \circ \Phi_k = \Phi_{k+1}$。这样的映射正是到含单位元的 $*$-子代数 $\bigoplus_i M_{a_i}\otimes\mathbf{I}_{b_i}$ 的正交投影（Wolf 2012，定理 6.12 与命题 1.5），刘维尔秩为 $\sum_i a_i^2$；上述条件就是说像空间逐级真缩小，故从首级到末级至多 $2d-2$ 步（Jaques 与 Rahaman 2018，引理 3.5），而 $d \ge 2$ 时除恒等映射外秩至多为 $(d-1)^2+1$（Amato 与 Facchi 2024，定理 2）。步数的上界总能取到（`手工推导`）：从 $M_d$ 起每步从大块中拆出一个对角元，$d-1$ 步到对角代数，再每步把一个对角元并入同一组取平均，$d-1$ 步到 $\mathbb{C}\mathbf{I}$。$d = 8$ 时共 $14$ 步，第一步把秩从 $64$ 降到 $50$，第 $7$ 步到 $\mathcal{P}_{\mathrm{GR}}$，末步到 $\mathcal{W}_8$，而 $\mathrm{id}_8 \to \mathcal{P}_{\mathrm{GR}} \to \mathcal{W}_8$ 只用 $2$ 步；纯态重置不保单位，吕德斯单支不保迹，不在此计数之内。
-
 ::: {.viz src="rank-collapse-4096-sedenion-nullspace-mass-sandbox" preset="liouville-choi-64-8-1-duality" height="500"}
 刘维尔转移秩对比崔矩阵秩对偶（`64 → 8 → 1`）：在幺正流 $\mathrm{id}_8 / \operatorname{Ad}_U$（`64 / 1`）、对角捏合 $\mathcal{P}_{\mathrm{GR}}$（`8 / 8`）、沃尔什去极化 $\mathcal{W}_8$（`1 / 64`）、纯态重置（`1 / 8`）与单支吕德斯投影（`1 / 1`）之间自由切换（`NUM` / `MODEL`）。
 :::
+
+阶梯二从 $\mathrm{id}_8$ 经 $\mathcal{P}_{\mathrm{GR}}$ 到 $\mathcal{W}_8$ 只用两步。这样的阶梯最多能分成几步？设每一级都是 $M_d(\mathbb{C})$（$d \ge 2$）上保单位、保迹的完全正幂等映射，相邻两级不同，且 $\Phi_{k+1} \circ \Phi_k = \Phi_{k+1}$。纯态重置不保单位，吕德斯单支不保迹，不在此列。这样的映射正是到含单位元的 $*$-子代数 $\mathcal{A} = \bigoplus_i M_{a_i}\otimes\mathbf{I}_{b_i}$ 的正交投影（Wolf 2012，定理 6.12 与命题 1.5），其中 $\sum_i a_ib_i = d$，刘维尔秩为 $\sum_i a_i^2$，而上述条件就是说像空间逐级真缩小。除恒等映射外秩至多为 $(d-1)^2+1$（Amato 与 Facchi 2024，定理 2），步数至多为 $2d-2$（Jaques 与 Rahaman 2018，引理 3.5；均为 `文献结果，未在本书形式化`）。$d = 8$ 时这个上界是 $14$。哪些走法取得到它？这样的走法一定要经过 $\mathcal{P}_{\mathrm{GR}}$ 这样的完备捏合吗？
+
+::: {.remark #rem-ch38-longest-idempotent-staircases title="最长的幂等信道阶梯与完备捏合（手工推导）"}
+沿用上段的记号，考虑从 $\mathrm{id}_d$ 到 $\mathcal{W}_d(X) = \frac{\operatorname{Tr} X}{d}\mathbf{I}_d$ 的阶梯，$d \ge 2$。对各级的像定义两种动作。**拆分**：把一个重数 $b_i = 1$ 的块 $M_a$ 按空间的正交分解换成 $M_{a'}\oplus M_{a''}$，其中 $a'+a'' = a$，$a', a'' \ge 1$。**合并**：把两个标量块 $\mathbb{C}\mathbf{I}_b$ 与 $\mathbb{C}\mathbf{I}_{b'}$ 换成一个 $\mathbb{C}\mathbf{I}_{b+b'}$。
+
+1. **最长阶梯**：步数至多为 $2d-2$，且总能取到。恰有 $2d-2$ 步，当且仅当每一步都是一次拆分或一次合并，此时两者各 $d-1$ 次。
+2. **完备捏合**：最长阶梯中有一级是完备捏合（删去某组正交基下的全部非对角元），当且仅当全部拆分都在全部合并之前。此时它恰在第 $d-1$ 步出现，别处没有。$d \le 3$ 时每条最长阶梯都是如此，而每个 $d \ge 4$ 都有不含完备捏合的最长阶梯。
+:::
+
+证明只需要一个整数 $p(\mathcal{A}) = \sum_i a_i - \sum_i b_i$，它在 $M_d$ 上为 $d-1$，在 $\mathbb{C}\mathbf{I}_d$ 上为 $1-d$。设像从 $\mathcal{A}$ 缩小为 $\mathcal{B} = \bigoplus_j M_{c_j}\otimes\mathbf{I}_{n_j}$，$\mathcal{A}$ 的第 $i$ 块所作用的 $\mathbb{C}^{a_i}$ 在 $\mathcal{B}$ 下裂成 $r_i$ 个不可约子空间，而 $\mathcal{B}$ 的第 $j$ 种不可约空间在各个 $\mathbb{C}^{a_i}$ 中合计出现 $s_j$ 次。数维数得 $\sum_i a_i = \sum_j s_jc_j$ 与 $\sum_j n_j = \sum_i r_ib_i$，故
+
+$$
+p(\mathcal{A}) - p(\mathcal{B}) \;=\; \sum_i b_i(r_i-1) + \sum_j c_j(s_j-1).
+$$
+
+右边只在 $\mathcal{B} = \mathcal{A}$ 时为零，所以每步至少降 $1$，总步数不超过 $2d-2$。恰好降 $1$ 时，要么一个 $b_i = 1$ 的块一分为二，要么两个 $c_j = 1$ 的块合而为一。反过来，每次拆分或合并都恰好使 $p$ 降 $1$；拆分使块数加一，合并使块数减一，而阶梯两端各只有一个块。故全由它们组成的阶梯恰有 $2d-2$ 步，两者各 $d-1$ 次。先拆 $d-1$ 次，$M_d$ 就成了 $d$ 个 $1 \times 1$ 的块，即对角代数；再合并 $d-1$ 次，便到 $\mathbb{C}\mathbf{I}_d$。
+
+完备捏合的像正是对角代数，各块 $a_i = b_i = 1$。合并造出的 $b_i \ge 2$ 的块此后只会变大，故完备捏合之前不能有合并；还能拆分的块有 $a_i \ge 2$，故完备捏合之后不能有拆分。
+
+不含完备捏合的最长阶梯从 $d = 4$ 开始出现。下面这条第三步就合并，这时 $M_2$ 还没有拆开：
+
+$$
+M_4 \supset M_3\oplus\mathbb{C} \supset M_2\oplus\mathbb{C}\oplus\mathbb{C} \supset M_2\oplus\mathbb{C}\mathbf{I}_2 \supset \mathbb{C}\oplus\mathbb{C}\oplus\mathbb{C}\mathbf{I}_2 \supset \mathbb{C}\mathbf{I}_2\oplus\mathbb{C}\mathbf{I}_2 \supset \mathbb{C}\mathbf{I}_4 .
+$$
+
+秩依次为 $16, 10, 6, 5, 3, 2, 1$，$p$ 从 $3$ 逐一降到 $-3$，共 $6$ 步，没有一级是完备捏合。$d = 8$ 时，先每步从大块中拆出一个对角元，再每步把一个对角元并入同一组取平均，各 $7$ 步，便在第 $7$ 步经过 $\mathcal{P}_{\mathrm{GR}}$，第 $14$ 步到 $\mathcal{W}_8$。最长阶梯的第一步总是把 $M_8$ 拆成 $M_a\oplus M_{8-a}$，秩从 $64$ 降到 $50$、$40$、$34$ 或 $32$。所以在 $64 \to 8 \to 1$ 中，$\mathcal{P}_{\mathrm{GR}}$ 是可以选取的一级，不是从 $\mathrm{id}_8$ 到 $\mathcal{W}_8$ 的最长阶梯必经的一级。不过对每条最长阶梯，仍有唯一一组正交基（不计相位与次序），使每一级的每个块都作用在其中若干基向量张成的子空间上，而这组基的完备捏合与每一级都可交换（`手工推导`）。以上只谈保单位、保迹的幂等映射，不涉及这些级在时间中如何实现。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2af907c0c87c9a8f1c58bc3206773040143d7618/experiments/quantum-geometry/ch38-structure-theorems/ladders-of-idempotent-channels.md)
 
 3. **阶梯三 · 二阶有理射流 $\mathbb{Q}[\eta]/(\eta^3)$ 乔丹移位幂零降秩：秩 $3 \to 2 \to 1 \to 0$（三维张量 $[27, 8, 1, 0]$，`LEAN ✓ · 无公理` + `手工推导` / `NUM`）**：
    在商环 $\mathbb{Q}[\eta]/(\eta^3)$ 的有理基 $(1, \eta, \eta^2)$ 下，步元乘法算子 $M_\eta(J) = \eta\cdot J$ 的 $3 \times 3$ 乔丹移位矩阵 $\mathbf{N}_\eta = \begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}$ 随阶数 $k = 0, 1, 2, 3$ 严格逐阶降秩 $\operatorname{rank}_{\mathbb{Q}}(\mathbf{N}_\eta^k) = [\mathbf{3}, \mathbf{2}, \mathbf{1}, \mathbf{0}]$（三维三轴张量幂 $(\mathbf{N}_\eta^k)^{\otimes 3}$ 的秩依次为 $[\mathbf{27}, \mathbf{8}, \mathbf{1}, \mathbf{0}]$），在 $k = 3$ 处由 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)（$\eta^3 \equiv 0$）精确归零封顶。
