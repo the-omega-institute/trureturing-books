@@ -190,7 +190,7 @@ Write the word space as $W=(\mathbb F_4^2)^3$. Each axis has one component from 
 :::
 
 ::: proof
-Necessity follows from preservation of agreement on an axis. For the converse, each axis has its own finite table from $n$ component pairs to one pair. For ordinary words $D(x)=(0,x)$, the expression $R(D(x))\star D(y)$ gives $D(xy)$ with coordinatewise multiplication. Over $\mathbb F_4$, the indicator $1+(x+a)^3$ picks out digit $a$. Multiplying these indicators picks out one row of the local input table. Weight each row by the required output digit on its axis and sum. Assemble the two halfwords into a word, then eliminate the XOR operations in the construction using composition and the half swap. The axes may select different rows. When $n=0$, the empty tuple is the sole local input and the function is constant.
+Necessity follows from preservation of agreement on an axis. For the converse, each axis has its own finite table from $n$ component pairs to one pair. For ordinary words $D(x)=(0,x)$, the expression $R(D(x))\star D(y)$ gives $D(xy)$ with coordinatewise multiplication. Over $\mathbb F_4$, the indicator $1+(x+a)^3$ picks out digit $a$. Multiplying these indicators picks out one row of the local input table. Weight each row by the required output digit on its axis and sum. Assemble the two halfwords into a word, then eliminate the XOR operations in the construction using composition and the half swap. The axes may select different rows. When $n=0$, the empty tuple is the sole local input and the function is constant. The full proof is checked by the Lean kernel.
 :::
 
 ### 38.58.3.1 Four-Tier Rank Decomposition `[1728, 1728, 576, 64]` Unifying Reversible Evolution and Projective Collapse {#sec-ch38-58-3-1}
