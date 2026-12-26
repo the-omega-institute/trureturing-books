@@ -861,6 +861,46 @@ The full proof is checked by the Lean kernel.
 
 The condition applies to each integer edge vector on the supplied path. A relaxation that also allows noninteger edge vectors changes the set over which the final optimum is taken.
 
+The two-change condition can be decided from a graph when each occupied membership pattern has a side containing at most two rows. Treat the cover rows as vertices. Whenever either the members or the nonmembers of a pattern are exactly two rows, join those rows by an edge. Repeated pairs give a single edge, and a split of two rows against two contributes both pairs.
+
+::: {.theorem #thm-ch38-two-change-cover-order lean="D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder.grouped_two_change_order_iff" title="Forced neighbors characterize two-change row orders"}
+Suppose there are at least three cover rows and every occupied membership pattern has at most two members or at most two nonmembers. A bijective row order with at most two membership changes per pattern exists if and only if the forced-neighbor graph has degree at most two at every row and either has no cycle or is a single cycle spanning all rows.
+:::
+
+::: {.proof}
+Close a linear order by joining its last row to its first. Changes enter and leave each membership side equally often. The closing edge adds at most one change, so the bound of two is equivalent on the line and the circle. A side of two rows gives one exit if those rows are cyclic neighbors and two exits otherwise. Thus every forced edge must lie on the circle. A cycle of forced edges must use the whole circle. When the graph has no cycle, its components are paths or isolated rows. Concatenate the components and close the resulting order.
+
+The full proof is checked by the Lean kernel.
+:::
+
+In the five-row cover above, axes $0$ and $1$ force row $014$ next to $023$ and $123$. The nonmember pairs for axes $2$ and $3$ force it next to $34$ and $24$. Four forced neighbors rule out a two-change row order for this cover. The criterion uses the size condition on the smaller side of each pattern. For larger sides the ordering problem imposes circular contiguity of whole membership sets. For the general circular consecutive-ones property, see [Fink, Pfretzschner, and Rutter, Sections 1–2](https://arxiv.org/abs/2106.14805).
+
+For a supplied two-change row order, two linear programs recover the score over the full integer box. Write $o_i$ for the original offset of row $i$ and $c_g$ for the number of axes in group $g$ times $\lfloor r/2\rfloor$. Reflect each count $x_g$ to $y_g=c_g-x_g$ when the root row omits the group, and keep $y_g=x_g$ otherwise. Write $o'_i$ for the offset after this substitution. Let $B_{ig}$ be one when row $i$ and the root disagree on membership of $g$, and zero otherwise. Then the row score is $o'_i+2\sum_g y_g-4(By)_i$. All the offsets have the same parity $p=o_0\bmod 2$.
+
+::: {.theorem #thm-ch38-interval-grouped-score lean="D5/S3/Combinatorics/Polycubes/IntervalGroupedScore.grouped_best_eq_residue_max" title="Two interval linear programs recover the grouped score"}
+Suppose the order lists every row of a nonempty cover, with at most two membership changes per occupied group. Set $a_i=(o'_i-p)/2$. For $e=0,1$, let $S_e$ be the maximum of $4t+2\sum_g y_g+2e+p$ over real $t,y$ satisfying
+
+$$
+0\le y_g\le c_g,
+\qquad
+t+(By)_i\le \left\lfloor\frac{a_i-e}{2}\right\rfloor .
+$$
+
+Both programs attain integer optima at integer maximizing coordinates, and the grouped integer maximin score is $\max(S_0,S_1)$. If the original row offsets agree modulo four, then $S_{a_0\bmod 2}$ exceeds the other optimum by two and equals the maximin of the original row scores over the real count box.
+:::
+
+::: {.proof}
+For fixed integer counts, put $q=\min_i(a_i-2(By)_i)$. Writing $q=2t+e$ with $e\in\{0,1\}$ gives the corresponding row constraints and recovers the original score. Conversely, each feasible integer point in either program supplies a lower bound for the original score at its counts.
+
+Each column of $B$ has consecutive ones because a group differs from the root only between its two changes, or from its only change to the end. A height column of ones and identity slack columns preserve total unimodularity. To see the interval step, sort the rows of any square minor and take first differences. The resulting columns are directed-incidence columns with a dummy row removed. Shifting the height by an integer lower bound makes it and the slacks fit in a bounded box, so the integer right-hand side gives integral maximizing coordinates. This uses the interval-matrix argument and integer-vertex principle from [Schrijver, Corollary 8.4c and Theorem 8.1](https://homepages.cwi.nl/~lex/files/dict.pdf).
+
+Reflection changes offset differences by multiples of four. When the original offsets agree modulo four, all $a_i$ have the root parity. In the corresponding residue program the division is exact, so the change of height variable recovers the original real count-box optimization. The other program differs by a uniform height shift, giving a score two lower.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For left margins all one, right margins $(2,2,3)$, and distance $D=5$, the minimal cover is $\{\{2\},\{0,1\}\}$. At radius $r=3$, the group values lie on $\{1,3\}$ and $\{2,4,6\}$. The two rows give opposite scores, so matching group values over the real intervals gives score $0$. The integer grids differ by at least one, and the grouped score is $-1$. Both residue optima are $-1$. The integer score and the real score both give tick $15$ after the floor in [@thm-ch38-grouped-exact-fill-tick]. At $r=2$ the residue optima are $(0,-2)$ with root row $\{2\}$ and $(-2,0)$ with root row $\{0,1\}$. Thus either choice of a single fixed residue can miss the score. The theorem uses a supplied row order.
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}
