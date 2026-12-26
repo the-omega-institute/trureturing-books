@@ -193,6 +193,12 @@ $$
 
 [一个固定构造恰好命中八行](lean:D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.exists_score_eq_eight)，分别是 $(0,3)$、$(1,1)$、$(1,2)$、$(1,3)$、$(3,1)$、$(3,2)$、$(3,3)$ 和 $(4,1)$。上界先按 $q<4$ 与 $q\ge 4$ 分组。每组在轴 1 上只能给出一对固定输出数字。组内筛出的行如果共享轴 0 输入键 $(q\bmod 4,s)$，就要求不同的轴 0 输出，因而同键最多命中一行。构造在轴 0 上用四元域指示式 $1+(x+a)^3$ 选出这八个不同的键，按相应指令字填入两个输出。整字异或可用[复合与交换](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor)实现，所以上界和见证也适用于只给 $\star$、$R$ 与任意固定字常量的情形。
 
+让两个输出共享一次 $T_{01}$，交换两个半字各自的轴 0 与轴 1。[原码电路的两字输出](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.controlWords_eq_table)在全部 24 行与原表相同。一次交换的输入等于 $R(q)\oplus s$。[复合与换半](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.routed_eq)直接实现这一步异或。交换后，两个轴各可恢复状态的两个四元数字和记号，然后用固定四元域多项式求值。两个输出共享这次交换。
+
+[无跨轴门时两个输出各自都不可能逐行全同](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.no_local_output)。$(0,0)$ 与 $(4,0)$ 在输入轴 0 上相同，下一状态字分别为 0 和 2。$(0,0)$ 与 $(0,3)$ 在输入轴 1 上相同，操作字分别为 7 和 8，在轴 1 上的低半数字分别为 1 和 2。由此，原码电路最少需要一次共享交换。
+
+把状态的两个四元数字同置于轴 0，可把选择电路的跨轴门数降为零。具体取 $E(n)=n\bmod 4+64\lfloor n/4\rfloor$，其中 $0\le n<16$。[逆码](lean:D5/S0/Computability/WordNetwork/AxisRecoding.decode_eq_some_iff)只接受 $E$ 的像，例如 $E(4)=64$，把公式外推到 16 得出的字 256 会被拒绝。记号仍用原码。[同轴核心](lean:D5/S0/Computability/WordNetwork/AxisRecoding.lookup_correct)只用复合、换半和常量，在全部 24 行输出 $E$ 编码的状态字与操作字。停机行输出 $(0,193)$，逆码为 $(0,13)$。
+
 ### 38.58.3.1 `[1728, 1728, 576, 64]` 四级秩分解：在同一闭合幺半群内统一可逆演化与投影坍缩 {#sec-ch38-58-3-1}
 
 连接[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)的 `4096` 降秩总账，统计 $H = (a, b)$ 中非零乘子轴的个数 $r(H) := \lvert\operatorname{supp}(a)\rvert = [a_x \neq 0] + [a_y \neq 0] + [a_z \neq 0] \in \{0, 1, 2, 3\}$（其中 $\operatorname{supp}(a) := \{i \in \{x,y,z\} \colon a_i \neq 0\}$）。因为四元域 $\mathbb{F}_4$ 无非平凡零因子（$u \odot_4 v \neq 0 \iff u \neq 0 \land v \neq 0$），复合算子 $H_2 \star H_1$ 的活跃支撑严格等于两因子活跃支撑的交集 $\operatorname{supp}(a_2 \odot_4 a_1) = \operatorname{supp}(a_2) \cap \operatorname{supp}(a_1)$；同时每条轴含 `3` 个可逆乘子 $\{1,2,3\}$ 与 `1` 个坍缩零元 $\{0\}$，展开二项式 $(3 + 1)^3 = 27 + 27 + 9 + 1 = 64$ 并乘以 `64` 种平移 $b$，立即将全部 `4096` 枚元素（`4032 = 63 × 64` 枚非常值主动操作加 `64` 枚秩 `0` 常值数据原子）精确剖分为四级不可逆单调降秩阶梯（`手工推导` / `NUM`）：
