@@ -51,7 +51,7 @@ $$
 
 ## 6.2 普遍非负性：拉格朗日—格拉姆恒等式与柯西—比内体积平方
 
-为何对一切非零三元组恒有 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$？答案既不需要特征值存在定理，也不需要实数开方，只须动用内核冻结的**拉格朗日—格拉姆平方和恒等式**即可一击证毕。
+为何对一切非零三元组恒有 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$？答案既不需要特征值存在定理，也不需要实数开方，只须动用内核冻结的**拉格朗日—格拉姆平方和恒等式**即可一击证毕。下框先给出它的经典实坐标版本：坐标虽取自实数，恒等式本身仍只含加、减、乘与除以 $2$，不含开方。框内两条声明建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界；有理坐标上的严格端零公理版本紧随框后。
 
 ::: {.theorem #thm-ch06-lagrange-gram-identity title="拉格朗日—格拉姆二阶余子式平方和恒等式" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity D5/S3/DivergenceSupport/ShadowOfIdentity.cauchy_schwarz_of_lagrange_gram"}
 设 $\iota$ 为有限指标集，$u, v : \iota \to \mathbb{R}$ 为实向量，则恒有纯多项式平方和恒等式：
@@ -73,7 +73,7 @@ $$
 由于实数平方非负，右端恒 $\ge 0$，柯西—施瓦茨不等式随之成立。完整证明由 Lean 内核检查。
 :::
 
-平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。有理坐标上的同一恒等式另有零公理冻结版本 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)，右端写作无序指标对的二阶子式平方和。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
+平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。有理坐标上的同一恒等式另有严格端零公理的冻结版本 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)，右端写作无序指标对的二阶子式平方和。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
 
 ::: {.theorem #thm-ch06-detgram3-nonneg title="四元巴格曼—格拉姆闭合行列式的普遍非负性" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"}
 设 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Z}^4$ 为 `Quad4` 中任意三枚非零整四元数（$\mathbf{a} \neq \mathbf{0}$、$\mathbf{b} \neq \mathbf{0}$、$\mathbf{c} \neq \mathbf{0}$）。在零公理有号分数类型 `Omega.IntRatio` 及其序关系 `IntRatio.Le` 下，归一化 $3 \times 3$ 巴格曼—格拉姆闭合行列式普遍非负：
@@ -100,6 +100,8 @@ $$
 \langle\mathbf{w}, \mathbf{v}\rangle = \lVert\mathbf{a}\rVert^2\bigl(\lVert\mathbf{a}\rVert^2\langle\mathbf{b}, \mathbf{c}\rangle - \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{a}, \mathbf{c}\rangle\bigr).
 $$
 
+第三式即冻结恒等式 [`normal_tangent_dot_formula`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_tangent_dot_formula)，对任意三枚整四元数无条件成立；在其中把 $\mathbf{c}$ 换成 $\mathbf{b}$，得 $\lVert\mathbf{w}\rVert^2$ 的公式；把 $\mathbf{b}$ 换成 $\mathbf{c}$，得 $\lVert\mathbf{v}\rVert^2$ 的公式。该声明在严格端零公理，官方端记有 `propext`。
+
 代入 $\lVert\mathbf{w}\rVert^2\lVert\mathbf{v}\rVert^2 - \langle\mathbf{w}, \mathbf{v}\rangle^2$，四次交叉项 $\langle\mathbf{a}, \mathbf{b}\rangle^2\langle\mathbf{a}, \mathbf{c}\rangle^2$ 精确抵消，余下 $\lVert\mathbf{a}\rVert^6\,\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$；再按二阶余子式平方和恒等式展开即得纯整数恒等式
 
 $$
@@ -109,7 +111,7 @@ $$
 因为 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 均非零，其平方范数 $\lVert\mathbf{a}\rVert^2, \lVert\mathbf{b}\rVert^2, \lVert\mathbf{c}\rVert^2$ 皆严格为正，从而 $\lVert\mathbf{a}\rVert^6 > 0$ 与公有分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 > 0$ 皆严格为正，分子 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$ 遂直接给出 `IntRatio.Le 0 (detGram3 a b c)`，全程在 `OmegaInit` 与 `OmegaMath` 中零公理完成。完整证明由 Lean 内核检查。
 :::
 
-从一般维数 $d \ge 2$ 的矩阵几何侧看（手工推导），令 $A = [\mathbf{a}, \mathbf{b}, \mathbf{c}] \in \mathbb{Q}^{d \times 3}$，柯西—比内公式（Cauchy–Binet，冻结声明 [`cauchyBinet`](lean:D5/S3/Quantum/Schatten/CompoundMatrices.cauchyBinet)）把同一非负量改写为全部三阶子式的平方和：
+从一般维数 $d \ge 2$ 的矩阵几何侧看（手工推导），令 $A = [\mathbf{a}, \mathbf{b}, \mathbf{c}] \in \mathbb{Q}^{d \times 3}$，柯西—比内公式（Cauchy–Binet，冻结声明 [`cauchyBinet`](lean:D5/S3/Quantum/Schatten/CompoundMatrices.cauchyBinet)，对任意交换环上的矩阵成立；它建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界）把同一非负量改写为全部三阶子式的平方和：
 
 $$
 \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) = \frac{\det(A^\top A)}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2} = \frac{\sum_{1 \le i < j < k \le d}(\det A_{ijk})^2}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2} \ge 0.
@@ -319,7 +321,7 @@ $$
 按原始三阶格拉姆行列式展开，分子 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 与恒正分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2$ 在轮换 $(\mathbf{a}, \mathbf{b}, \mathbf{c}) \mapsto (\mathbf{b}, \mathbf{c}, \mathbf{a})$ 下均严格不变，故 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \equiv \det\mathbf{G}_3(\mathbf{b}, \mathbf{c}, \mathbf{a})$。由于 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 非零且三条边展开度 $s(\mathbf{a}, \mathbf{b}), s(\mathbf{b}, \mathbf{c}), s(\mathbf{c}, \mathbf{a})$ 均有限且不等价于 $0$，三者及其两两乘积在 `Omega.IntRatio` 中皆可逆；将目标比值两边同乘公分母 $s(\mathbf{a}, \mathbf{b})\,s(\mathbf{b}, \mathbf{c})\,s(\mathbf{c}, \mathbf{a})$ 后，等式精确化归为 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \equiv \det\mathbf{G}_3(\mathbf{b}, \mathbf{c}, \mathbf{a})$。将该单步轮换恒等式分别施于 $(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 与 $(\mathbf{b}, \mathbf{c}, \mathbf{a})$，即得三比轮换全等，全程零公理。完整证明由 Lean 内核检查。
 :::
 
-回到上述配平方差式：当分子在顶点 $\mathbf{a}$ 处归零，即满足纯整数直角条件 $\langle\mathbf{a}, \mathbf{a}\rangle\langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{a}, \mathbf{c}\rangle$ 时，投射到 $\mathbf{a}^\perp$ 的两切向向量 $\mathbf{w} = \lVert\mathbf{a}\rVert^2\mathbf{b} - \langle\mathbf{a}, \mathbf{b}\rangle\mathbf{a}$ 与 $\mathbf{v} = \lVert\mathbf{a}\rVert^2\mathbf{c} - \langle\mathbf{a}, \mathbf{c}\rangle\mathbf{a}$ 精确正交（在邻边展开度非零时恰对应球面直角 $S_a = 1$）。此时甚至无需任何边展开度非零假设，对边保真度便直接分解为两邻边保真度之积：
+回到上述配平方差式。对任意整四元数 $\mathbf{a}, \mathbf{b}, \mathbf{c}$，只要 $\langle\mathbf{a}, \mathbf{a}\rangle \neq 0$，投射到 $\mathbf{a}^\perp$ 的两切向向量 $\mathbf{w} = \lVert\mathbf{a}\rVert^2\mathbf{b} - \langle\mathbf{a}, \mathbf{b}\rangle\mathbf{a}$ 与 $\mathbf{v} = \lVert\mathbf{a}\rVert^2\mathbf{c} - \langle\mathbf{a}, \mathbf{c}\rangle\mathbf{a}$ 精确正交，当且仅当分子在顶点 $\mathbf{a}$ 处归零，即满足纯整数直角条件 $\langle\mathbf{a}, \mathbf{a}\rangle\langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{a}, \mathbf{c}\rangle$（冻结声明 [`normal_right_join_iff`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_right_join_iff)，严格端零公理，官方端记有 `propext`）。在邻边展开度非零时，这恰对应球面直角 $S_a = 1$。满足直角条件时，甚至无需任何边展开度非零假设，对边保真度便直接分解为两邻边保真度之积：
 
 ::: {.theorem #thm-ch06-rational-spherical-pythagorean title="有理球面勾股定理" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.rational_spherical_pythagorean"}
 设 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Z}^4$ 为 `Quad4` 中任意三枚非零整四元数（$\mathbf{a} \neq \mathbf{0}$、$\mathbf{b} \neq \mathbf{0}$、$\mathbf{c} \neq \mathbf{0}$），在顶点 $\mathbf{a}$ 处满足整数球面直角条件
@@ -343,7 +345,7 @@ $$
 
 ::: {.example #ex-ch06-spherical-excess-triads title="球面三元组三联算例：[1:0:0:0], [1:1:0:0], [1:0:1:0] 给出精确 det G₃ = 1/4"}
 1. **基准直角球面三元组 $\mathbf{a} = [1:0:0:0]$、$\mathbf{b} = [1:1:0:0]$、$\mathbf{c} = [1:0:1:0]$**：
-   先算整数模方 $\lVert\mathbf{a}\rVert^2 = 1$、$\lVert\mathbf{b}\rVert^2 = 2$、$\lVert\mathbf{c}\rVert^2 = 2$，以及三项两两内积 $\langle\mathbf{a}, \mathbf{b}\rangle = \langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{c}, \mathbf{a}\rangle = 1$。无需开方即一步读出三条边保真度与巴格曼环路不变量：
+   先算整数模方 $\lVert\mathbf{a}\rVert^2 = 1$、$\lVert\mathbf{b}\rVert^2 = 2$、$\lVert\mathbf{c}\rVert^2 = 2$，以及三项两两内积 $\langle\mathbf{a}, \mathbf{b}\rangle = \langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{c}, \mathbf{a}\rangle = 1$。其中 $\lVert\mathbf{b}\rVert^2$、$\lVert\mathbf{c}\rVert^2$ 与三项内积已由 [`half_beat_gram_data`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.half_beat_gram_data) 冻结（严格端与官方端均为零公理），$\lVert\mathbf{a}\rVert^2 = 1$ 由坐标直接算出。无需开方即一步读出三条边保真度与巴格曼环路不变量：
 
    $$
    \kappa_{ab} = \frac{1}{2}, \qquad \kappa_{bc} = \frac{1}{4}, \qquad \kappa_{ca} = \frac{1}{2}, \qquad B(\mathbf{a}, \mathbf{b}, \mathbf{c}) = \frac{1 \cdot 1 \cdot 1}{1 \cdot 2 \cdot 2} = \frac{1}{4}.
@@ -381,7 +383,11 @@ $$
 :::
 
 ::: {.remark #rem-ch06-classical-shadow title="古典超越三角作为单向实阴影与有理三角学文献"}
-在单向投射到实数连续统 $\mathbb{R}$ 时，令单位向量夹角为 $\alpha, \beta, \gamma$、顶点 $\mathbf{c}$ 处球面内角为 $C$，则 $\kappa_{bc} = \cos^2\alpha$、$\kappa_{ca} = \cos^2\beta$、$\kappa_{ab} = \cos^2\gamma$、$B = \cos\alpha\cos\beta\cos\gamma$，于是 $\det\mathbf{G}_3 = 1 + 2\cos\alpha\cos\beta\cos\gamma - \cos^2\alpha - \cos^2\beta - \cos^2\gamma = \sin^2\alpha\sin^2\beta\sin^2 C$，而有理顶点展开度 $S_c = \sin^2 C$ 精确收回古典球面正弦定律，以及余弦定律的平方形式 $(\cos\gamma - \cos\alpha\cos\beta)^2 = \sin^2\alpha\sin^2\beta\,(1 - S_c)$；$\cos C$ 的符号另由 $\lVert\mathbf{c}\rVert^2\langle\mathbf{a}, \mathbf{b}\rangle - \langle\mathbf{c}, \mathbf{a}\rangle\langle\mathbf{c}, \mathbf{b}\rangle$ 读出。球面角盈则满足 $\sin^2\frac{\Omega}{2} = \frac{\det\mathbf{G}_3}{2(1 + \cos\alpha)(1 + \cos\beta)(1 + \cos\gamma)}$（手工推导）：三枚单位向量线性无关时 $0 < \Omega < 2\pi$，$\cos\frac{\Omega}{2}$ 与 $1 + \cos\alpha + \cos\beta + \cos\gamma$ 同号，$\Omega$ 由此唯一确定；基准三元组按所给代表元有 $\det\mathbf{G}_3 = \frac{1}{4}$、$\sin\Omega = \frac{1}{3}$，若只把第三个代表元反号，则 $\det\mathbf{G}_3$ 仍为 $\frac{1}{4}$，而 $\Omega$ 变为 $\frac{\pi}{2}$。在欧氏与球面几何中以展开度与方距取代角度与三角函数的系统纲领可参阅 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*，2005；文献结果）。而在 `OmegaMath` 内部，巴格曼—格拉姆闭合律与零公理定理 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 无需依赖这些实阴影，本身即构成完整的零超越数球面三角公理引擎。
+在单向投射到实数连续统 $\mathbb{R}$ 时，令单位向量夹角为 $\alpha, \beta, \gamma$、顶点 $\mathbf{c}$ 处球面内角为 $C$，则 $\kappa_{bc} = \cos^2\alpha$、$\kappa_{ca} = \cos^2\beta$、$\kappa_{ab} = \cos^2\gamma$、$B = \cos\alpha\cos\beta\cos\gamma$，于是 $\det\mathbf{G}_3 = 1 + 2\cos\alpha\cos\beta\cos\gamma - \cos^2\alpha - \cos^2\beta - \cos^2\gamma = \sin^2\alpha\sin^2\beta\sin^2 C$，而有理顶点展开度 $S_c = \sin^2 C$ 精确收回古典球面正弦定律，以及余弦定律的平方形式 $(\cos\gamma - \cos\alpha\cos\beta)^2 = \sin^2\alpha\sin^2\beta\,(1 - S_c)$；$\cos C$ 的符号另由 $\lVert\mathbf{c}\rVert^2\langle\mathbf{a}, \mathbf{b}\rangle - \langle\mathbf{c}, \mathbf{a}\rangle\langle\mathbf{c}, \mathbf{b}\rangle$ 读出。球面角盈则满足 $\sin^2\frac{\Omega}{2} = \frac{\det\mathbf{G}_3}{2(1 + \cos\alpha)(1 + \cos\beta)(1 + \cos\gamma)}$（手工推导）：三枚单位向量线性无关时 $0 < \Omega < 2\pi$，$\cos\frac{\Omega}{2}$ 与 $1 + \cos\alpha + \cos\beta + \cos\gamma$ 同号，$\Omega$ 由此唯一确定；基准三元组按所给代表元有 $\det\mathbf{G}_3 = \frac{1}{4}$、$\sin\Omega = \frac{1}{3}$，若只把第三个代表元反号，则 $\det\mathbf{G}_3$ 仍为 $\frac{1}{4}$，而 $\Omega$ 变为 $\frac{\pi}{2}$。
+
+当三个代表元是等范数的整四元数时，上式右端的分数有一条冻结的整数恒等式作底。记共同的平方范数为 $n$，$u = \langle\mathbf{a}, \mathbf{b}\rangle$、$v = \langle\mathbf{b}, \mathbf{c}\rangle$、$w = \langle\mathbf{a}, \mathbf{c}\rangle$，并令 $M = 2(n + u)(n + v)(n + w)$、$\Delta = n^3 + 2uvw - n(u^2 + v^2 + w^2)$。再取折叠搬运 $\mathbf{f} = \overline{(n + \bar{\mathbf{a}}\mathbf{b})(n + \bar{\mathbf{b}}\mathbf{c})}$ 与直接搬运 $\mathbf{d} = \overline{n + \bar{\mathbf{a}}\mathbf{c}}$，记 $K = \lVert\mathbf{f}\rVert^2\lVert\mathbf{d}\rVert^2$、$L = \langle\mathbf{f}, \mathbf{d}\rangle$。[`direct_folded_transport_gram`](lean:D5/S3/Quantum/AURICOmega/FoldedTransportGram.direct_folded_transport_gram) 证明 $M(K - L^2) = \Delta K$（严格端零公理，官方端记有 `propext`）。该声明只陈述这条整数恒等式，不涉及角度。以下两步是手工推导：由 $u = n\cos\gamma$、$v = n\cos\alpha$、$w = n\cos\beta$ 得 $\Delta/M = \frac{\det\mathbf{G}_3}{2(1 + \cos\alpha)(1 + \cos\beta)(1 + \cos\gamma)}$，又 $K = 2n(n + u)\cdot 2n(n + v)\cdot 2n(n + w) = 4n^3M$，而 $n = 0$ 时 $M = 0$，故只要 $M \neq 0$ 就有 $K \neq 0$ 且 $1 - L^2/K = \Delta/M$；再按上面的角盈公式把它认作 $\sin^2\frac{\Omega}{2}$。例如等边三元组 $[1:1:0:0]$、$[1:0:1:0]$、$[1:0:0:1]$ 有 $n = 2$、$u = v = w = 1$，于是 $M = 54$、$\Delta = 4$、$K = 1728$、$L = 40$，两侧都给出 $\sin^2\frac{\Omega}{2} = \frac{2}{27}$。基准三元组的平方范数是 $1, 2, 2$，不满足等范数前提，不能直接代入这条恒等式。
+
+在欧氏与球面几何中以展开度与方距取代角度与三角函数的系统纲领可参阅 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*，2005；文献结果）。而在 `OmegaMath` 内部，巴格曼—格拉姆闭合律与零公理定理 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 无需依赖这些实阴影，本身即构成完整的零超越数球面三角公理引擎。
 :::
 
 ## 6.5 交互工作台：巴格曼—格拉姆有理球面三角实验

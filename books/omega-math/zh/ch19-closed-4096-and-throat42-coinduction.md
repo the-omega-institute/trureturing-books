@@ -26,7 +26,7 @@ $$
 
 在这套编码下，加法就是按位异或 $\oplus$；乘法 $\odot_4$ 使三个非零元构成三阶循环群，除去 $0$ 与 $1$ 的平凡乘法，只需记住 $2\odot_4 2=3$、$2\odot_4 3=1$、$3\odot_4 3=2$。整数 $x=x_1+4x_2+16x_3$ 代表向量 $(x_1,x_2,x_3)\in\mathbb F_4^3$，$\oplus$ 与 $\odot_4$ 都逐轴进行，轴与轴之间没有进位。
 
-::: {.definition #def-om-appd-carrier title="闭合 4096 变换幺半群"}
+::: {.definition #def-om-appd-carrier title="闭合 4096 变换幺半群" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.act D5/S3/Algebra/AxiswiseAffineIdempotents.comp"}
 对 $a,b\in\{0,\dots,63\}$，把整数 $H=64a+b\in\{0,\dots,4095\}$ 记作 $(a,b)$，并令它作用在 $\{0,\dots,63\}\cong\mathbb F_4^3$ 上：
 
 $$
@@ -41,6 +41,8 @@ $$
 
 即先施行右边的字，再施行左边的字。记 $\mathcal M_{4096}=(\{0,\dots,4095\},\star)$，其幺元为 $(21,0)=1344$。
 :::
+
+框中的作用与复合，就是所引冻结定义 `act` 与 `comp` 取三根轴、系数环 $\mathbb F_4$ 的情形；那里的轴集与系数环任意，整数编码与幺元 $1344$ 则是本书给出的。两条定义与下面的 `act_comp` 都建立在 Mathlib 上，没有严格端记录，不计入零公理：两条定义的声明行公理为空，`act_comp` 的声明行记有 `propext` 与 `Quot.sound`。
 
 定义里需要核对的只有两件事，逐轴展开即可（手工推导）。其一，分配律给出 $a\odot_4\bigl((c\odot_4 x)\oplus d\bigr)\oplus b=\bigl((a\odot_4 c)\odot_4 x\bigr)\oplus(a\odot_4 d)\oplus b$，所以 $T_{(a,b)\star(c,d)}=T_{(a,b)}\circ T_{(c,d)}$（任意环上的同一条恒等式有冻结声明 [`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)），结合律随映射复合而来。其二，不同的字给出不同的映射：$T_{(a,b)}(0)=b$，$T_{(a,b)}(21)\oplus T_{(a,b)}(0)=a$，试两个点就能把整枚字读回。因此 $\mathcal M_{4096}$ 恰是三份“单轴仿射映射”幺半群的直积，可写成 $(\mathbb F_4\rtimes\mathbb F_4)^3$，这里平移部分用 $\mathbb F_4$ 的加法，乘子部分用 $\mathbb F_4$ 的乘法。乘子允许为零，所以它是幺半群而不是群。
 
@@ -160,7 +162,7 @@ $$
 ::: {.remark #rem-om-appd-evidence-and-literature title="证据分层与文献归属（手工推导、NUM、MODEL 与文献结果）"}
 **证据分层。**
 
-- **Lean 冻结定理。** 凡带 Lean 链接的定理盒与行内引用，以所链接的冻结声明为准，不多说一句。公理口径由声明行的记录决定，不因列入续编而改变：严格端记录为 `strict_omega.axioms: []` 的声明属于第 1 层；其余声明建立在 Mathlib 之上，不计入零公理，其中声明行记有官方 `axioms` 的不出标准三公理，缺这一字段的只能给出标准三公理这一许可上界。附录 B 的第 3 层只登记六卷正文引用的经典锚点；续编的这部分声明同属经典 Mathlib 一层，但不在那张索引里。
+- **Lean 冻结定理。** 凡带 Lean 链接的定理盒与行内引用，以所链接的冻结声明为准，不多说一句。公理口径由声明行的记录决定，不因列入续编而改变：严格端记录为 `strict_omega.axioms: []` 的声明属于第 1 层；其余声明建立在 Mathlib 之上，不计入零公理，其中声明行记有官方 `axioms` 的不出标准三公理，缺这一字段的只能给出标准三公理这一许可上界。续编的声明与六卷正文的声明按同一口径计入附录 B 的总账，其中建立在 Mathlib 上的归入第 3 层。续编所引的冻结定理与冻结定义都列在[附录 A 的续编索引](appendix-a.md#sec-om-appa-continuation-index)，并注明各自的公理记录。
 - **手工推导与文献结果（第 4 层）。** 本章对复合律、忠实性、有限状态生成器与可计算实数的论证，以及各章标明“手工推导”的部分，都在续编内给出完整论证，由作者与评审负责，不计入 Lean 验证。标明“文献结果”的部分以所引文献为准。
 - **精确算术（第 5 层，`NUM`）。** 标有 `NUM` 的算例与计数只涉及整数、分数与有限集合，可逐行复算或逐个枚举。有限枚举只说明枚举到的情形。
 - **模型与开放问题（第 6 层）。** [@def-om-appd-throat-coalgebra]、[@def-om-appd-six-tuple]，以及“喉口”“潜无穷”“数据即操作”等读法属 `MODEL`；[@prob-om-appd-open-frontiers] 中的问题属 `OPEN`。

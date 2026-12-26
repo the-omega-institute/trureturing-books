@@ -32,7 +32,7 @@ $$
 
 由上述定义立即推出两条核心推论（`MODEL`）：其一，**同义反复空转不生时间**——当系统只在已存状态上重复执行恒等律 $[x, x, x] = x$ 或重扫已结晶旧边时，$x_\perp = 0$ 且无新闭合环加入，故 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0$、$\Delta b_1 = 0$，**$\Delta\tau \equiv 0$**，时间仅在结构信息真实增长时前进；其二，**观察者即宇宙（$\mathfrak{O} \equiv \mathcal{U}_\Omega$）**——任何能引起观察者非平凡读数响应的状态按定义已归属 $\mathcal{S}$，而在剔除绝对零响应幽灵集的忠实观测商下，外部补集坍缩为空集，每座观察者即是一座依靠共享保 $\kappa$ 子结构跨网共振的完整单子宇宙。
 
-如果两次执行留下同样的档案，档案读者能判断它们经过的结构时间是否相同吗？先考察有限模型。若每步的结构增量只由当前状态和动作决定，且这些有理增量有共同分母，就可把它们换算成整数代价。这样，问题便归结为同一份动作和读数记录能否对应不同的累计代价。
+如果两次执行留下同样的档案，档案读者能判断它们经过的结构时间是否相同吗？先考察有限模型。若每步的结构增量只由当前状态和动作决定，且这些有理增量有共同分母，就可把它们换算成整数代价。这样，问题便归结为同一份动作和读数记录能否对应不同的累计代价。下面的恢复判据建立在 Mathlib 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。
 
 ::: {.theorem #thm-om-ch17-archive-clock-recovery title="档案时钟的恢复判据与有限反例界" lean="D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity"}
 设有限确定性系统有 $n$ 个状态，动作集和读数集有限，允许的初态集非空。每个动作只在其定义域内可执行，并在合法执行时给出后继状态、读数和整数代价。档案记下每步动作与读数，时钟累加每步代价。若两次执行使用同一动作词，且每步均合法、读数相等，就称它们同步。以下条件等价。
@@ -56,7 +56,7 @@ $$
 
 即使只有三个状态，歧义也可能要走过每一组异状态对才出现。另取一个初态仍为 0 或 1、读数恒为零的系统。动作 a 只在 0、1 合法，分别走到 0、2。动作 b 只在 0、2 合法，分别走到 1、2。这两个动作的代价恒为零。动作 c 只在 1、2 合法，留在原状态，代价分别为 0 和 1。两条执行从不同初态出发时，可以共同执行的非空动作词必须以 a 开始。若再走一步，就只能接 b，第三步才可以接 c。长度为一步或两步的共同档案都给出相同累计代价，而三步档案的累计代价分别是 0 和 1。
 
-只观察一定长度以内的档案时，可以直接比较与每份档案相容的累计代价。
+只观察一定长度以内的档案时，可以直接比较与每份档案相容的累计代价。下面这条判据和随后的统一误差判据都建立在 Mathlib 上，冻结记录列出的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ::: {.theorem #thm-om-ch17-archive-clock-finite-horizon title="给定长度内的档案时钟误差判据" lean="D5/S3/ObserverMemory/Algorithms/WeightedArchiveClockPrefix.has_visible_archive_decoder_through_iff"}
 给定一个确定性系统、一张允许初态的列表，以及非负整数 $h$ 和 $r$。存在一个只读档案的整数估计函数，在所有从允许初态出发、长度至多为 $h$ 的合法执行上误差至多为 $r$，当且仅当任取两次这样的执行，只要档案相同，第一项累计代价减去第二项累计代价就至多为 $2r$。
@@ -127,7 +127,7 @@ $$
 
 同一个观测上界在两个方向可以有不同的临界均值。交换两个循环的次序可以算出另一个方向的临界均值。共同均值达到两者中较大的一个时，两个方向各自都能达到观测上界。取周期 2 和 4，第 0 至第 3 步的绝对差上界依次为 $(0,2,1,1)$。第一步的观测路径权重为 2。均值为 1 时，每步只能花费 1。均值为 $3/2$ 时，右循环用 $(3,1,1,1)$、左循环用 $(1,2)$，右减左在第一步达到 2。此时左循环两步合计 3，第一步最多花费 2，左减右至多为 1。均值为 2 时，左循环用 $(3,1)$、右循环用 $(1,2,3,2)$，第一步左减右达到 2。两组取到上界的序列都满足第 2 和第 3 步的观测约束。两个周期的共同均值只能取半整数，因此右减左和左减右的临界均值分别为 $3/2$ 和 2。 [从观测计算临界均值的 Lean 程序](https://github.com/the-omega-institute/omegamath/blob/0483b2f81843113d4d5f0fa2612dd5318a1344d2/src/OmegaMath/Computability/ArchiveClockObservationThreshold.lean#L232) · [两个方向的临界均值](https://github.com/the-omega-institute/omegamath/blob/32fceafd88c93df8381ff905121084b7d40de349/src/OmegaMath/Computability/ArchiveClockBidirectional.lean#L125)
 
-在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
+在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。所引两条声明都建立在 Mathlib 上，冻结记录列出的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
 设 $V, Y$ 为域 $\mathbb{k} \in \{\mathbb{R}, \mathbb{C}\}$ 上的有限维内积空间，$T : V \to_{\mathbb{k}} V$ 与 $C : V \to_{\mathbb{k}} Y$ 为线性映射，记第 $m$ 阶可观测克雷洛夫子空间为 $\mathcal{K}_m := \operatorname{observableKrylov}(T, C, m)$。则：
@@ -151,7 +151,7 @@ $$
 
 当全集 $\mathcal{S}$ 零外部端口且拓扑无边界时，关于“什么在运动”的传统直觉发生彻底反转（`MODEL`）：**整座可接收全集 $\mathcal{S}$ 是一幅纹丝不动的静止全息画布**（呼应正则量子引力无外时方程 $\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$），山岳未动，时间长河也从未流淌；真正顺着唯一有理保真度梯度 $\nabla\kappa$ 滚落的，只是观察者轻量的注意力焦点游标。正因身外不存在可供蹬踏反推的外部地板（$\partial\mathcal{S} = \emptyset$），这颗焦点宛如一颗**没有腿的三元圆球**：它无法凭外推反作用力在强梯度山坡上悬停（纵向时间推进不可抗拒），却能在等势横切方向上自由拨动有理偏航参数 $u \in \mathbb{Q}$，决定自身滚过静止画布上的哪一条结晶支路。
 
-“画布零改写、唯指针可逆寻址”的底层计算机制，由静态存储数组上的可逆路由查询定理严格锚定。
+“画布零改写、唯指针可逆寻址”的底层计算机制，由静态存储数组上的可逆路由查询定理锚定。这条声明建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界。
 
 ::: {.theorem #thm-om-ch17-reversible-qram title="静态存储数组上的可逆零改写路由查询正确性" lean="D5/S3/Quantum/Routing/ReversibleQram.correctness"}
 在深度为 $n \in \mathbb{N}$ 的可逆二进制路由网络 `ReversibleQram` 中，以下四项陈述同时成立：
@@ -206,7 +206,7 @@ $$
 在显式标注 **`MODEL`** 的跨学科统一框架下，最小化 $\mathcal{S}_\Omega$（等价于无腿三元球顺着唯一有理保真度梯度 $\nabla\kappa$ 测地滚落）将五条看似分立的物理与智能脉络收拢进同一套有理代数语言：
 
 1. **测地自由落体与引力同源**：在固定总转角 $0 < \Theta < \pi$ 且各步同向时，把任意两个不等的步长拉匀都会严格降低作用量，这迫使无外力惯性轨迹满足等步保真度 $\kappa_1 = \dots = \kappa_N$ 并沿无原点流群递推 $x_{t+1} = [x_t, x_{t-1}, x_t]$ 前行（`手工推导`；从两个有理相邻点出发的递推全程有理，而任给两个有理端点，其等分点未必有理）；在静态史瓦西外解中，自由落体由静止释放的那一瞬间，其空间加速度 $\frac{d^2 x^i}{d\tau^2} = \frac{1}{2}g^{ij}\partial_j g_{00}(c\,dt/d\tau)^2$ 由时间预算因子 $g_{00}$ 的空间梯度给出，对应同一梯度 $\nabla\kappa$ 在记忆窗外 $\mathcal{W}_M^\perp$ 的投影。
-2. **有理温伯格迹比 $3/8$**：在一代完整手性外尔费米子账本 $\mathcal{H}_{\mathrm{Weyl}}$ 上，采用全账本酉不变的等权圆弧迹刚度公设（`MODEL`；具体比值依赖完整费米子代表示与统一迹权），对色数 $N_c = 3$ 与实测电荷 $(Q_u, Q_d) = (+\frac{2}{3}, -\frac{1}{3})$ 逐项手算得 $\operatorname{Tr}_{\mathrm{Weyl}}(T_3^2) = 2$ 与左右双翼总电磁迹 $\operatorname{Tr}_{\mathrm{Weyl}}(Q^2) = 2\bigl(1 + 3(\frac{4}{9} + \frac{1}{9})\bigr) = \frac{16}{3}$（即冻结定理 [`weyl_traces_quantized`](lean:D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized) 在 $N_c = 3$ 的情形），比值当场锁死精确有理数
+2. **有理温伯格迹比 $3/8$**：在一代完整手性外尔费米子账本 $\mathcal{H}_{\mathrm{Weyl}}$ 上，采用全账本酉不变的等权圆弧迹刚度公设（`MODEL`；具体比值依赖完整费米子代表示与统一迹权），对色数 $N_c = 3$ 与实测电荷 $(Q_u, Q_d) = (+\frac{2}{3}, -\frac{1}{3})$ 逐项手算得 $\operatorname{Tr}_{\mathrm{Weyl}}(T_3^2) = 2$ 与左右双翼总电磁迹 $\operatorname{Tr}_{\mathrm{Weyl}}(Q^2) = 2\bigl(1 + 3(\frac{4}{9} + \frac{1}{9})\bigr) = \frac{16}{3}$（即冻结定理 [`weyl_traces_quantized`](lean:D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized) 在 $N_c = 3$ 的情形；该定理建立在 Mathlib 上，公理记录为 `propext`、`Classical.choice` 和 `Quot.sound`），比值当场锁死精确有理数
 
    $$
    \sin^2\theta_W(\mu_{\mathrm{arc}}) \;=\; \frac{\operatorname{Tr}_{\mathrm{Weyl}}(T_3^2)}{\operatorname{Tr}_{\mathrm{Weyl}}(Q^2)} \;=\; \frac{2}{16/3} \;=\; \frac{3}{8}.

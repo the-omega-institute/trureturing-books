@@ -290,6 +290,8 @@ $$
    \end{aligned}
    $$
 
+   第一行的未约分乘积 $(1 + \mathbf{i})(1 + \mathbf{j}) = (1, 1, 1, 1)$ 已由冻结声明 [`two_half_beat_closure`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.two_half_beat_closure) 在整四元数上证成，官方端与严格端的公理记录均为空；第二行的反序乘积不在该声明之内，由上面的手算给出。
+
    两者在第四分量上显式分裂（$+1 \neq -1$），互保真度为 $\frac{(1 + 1 + 1 - 1)^2}{4 \cdot 4} = \frac{1}{4}$。三行整数乘法便见证了规范模型的非交换性。
 :::
 

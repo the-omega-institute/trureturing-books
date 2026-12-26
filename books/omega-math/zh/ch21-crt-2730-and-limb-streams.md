@@ -189,7 +189,7 @@ $$
 
 第二是**察觉溢出**。$1365+1999=3364$ 与 $634$ 的余数组完全一样，仅凭五条结果通道看不出这次加法是否越过了 $2730$。只读两个加数的一部分通道也不行（`手工推导`）：设读到的通道之积为 $P<2730$，则 $0$ 与 $P$ 在这些通道上读数相同，可是分别加上 $2730-P$ 后，前者没有越界，后者恰好越界。
 
-第三是**检错能力**。五条通道恰好够用，没有冗余：少掉任何一条，就有两个数分不清，因为有限个不同素数的余数能分清 $0,\dots,N-1$，当且仅当这些素数之积不小于 $N$（冻结声明 [`bounded_integer_crt_complete_iff`](lean:D5/S3/Factorization/PrimePowers/BoundedIntegerCrtCompleteness.bounded_integer_crt_complete_iff)取指数全为 $1$）；任何一条的余数错成同一通道的另一个余数，得到的必是另一个合法数的余数词，因为每一种余数组合都已对应一个数。下面的冻结定理对一般的互素模数给出相应的精确计数与最小距离。
+第三是**检错能力**。五条通道恰好够用，没有冗余：少掉任何一条，就有两个数分不清，因为有限个不同素数的余数能分清 $0,\dots,N-1$，当且仅当这些素数之积不小于 $N$（冻结声明 [`bounded_integer_crt_complete_iff`](lean:D5/S3/Factorization/PrimePowers/BoundedIntegerCrtCompleteness.bounded_integer_crt_complete_iff)取指数全为 $1$）；任何一条的余数错成同一通道的另一个余数，得到的必是另一个合法数的余数词，因为每一种余数组合都已对应一个数。下面的冻结定理对一般的互素模数给出相应的精确计数与最小距离。它与刚才那条声明都建立在 Mathlib 上，冻结记录没有公理测量，以标准三公理为许可上界。
 
 ::: {.theorem #thm-om-appd-crt-no-redundancy title="满量程余数码的盲通道数与最小距离" lean="D5/S3/Arith/Coding/FullCRTBlindCountAndDistance.full_crt_blind_count_distance_and_detection_limit"}
 设 $n\ge1$，自然数模数 $2\le m_0<m_1<\dots<m_{n-1}$ 两两互素，$M=\prod_{i<n}m_i$。对 $0\le x<M$ 记余数词 $w(x)=(x\bmod m_i)_{i<n}$。则：
@@ -204,7 +204,7 @@ $$
 
 ## 21.6 哪些数可以做除法 {#sec-om-appd-crt-units}
 
-除法也逐通道进行，但要求除数在每条通道上都不为零。
+除法也逐通道进行，但要求除数在每条通道上都不为零。这样的除数有多少，由欧拉函数计数。下面的公式所引的冻结声明同样建立在 Mathlib 上，声明行没有公理记录，以标准三公理为许可上界，不计入零公理。
 
 ::: {.theorem #thm-om-appd-squarefree-totient title="无平方因子数的欧拉函数" lean="D5/S3/PrimeGaps/SieveCoefficients.totient_eq_prod_sub_one_of_squarefree"}
 设自然数 $d$ 无平方因子，则

@@ -4,7 +4,7 @@
 
 前五卷从纯归纳构造演算（CIC）与齐次射影闭环出发，历经三维本原三元流形、无原点流群、无极限射流微积分、无 $\pi$ 球面调和分析，直至阿代尔乘积归元与模方 $5$ 的有理赫克—拉马努金谱隙；其中严格端零公理的原生骨架，始终不曾向实数连续统 $\mathbb{R}$ 或超越常数赊借半分，在实数上陈述的经典定理只作为另立一侧的锚点与它对表。跨入第六卷，一个直指计算论底层的问题水落石出：**在一个全有理、零外部背景的几何宇宙里，计算机器的原生指令集（ISA）究竟长什么样？**
 
-本章分三节回答这一问题。第 16.1 节由康威（John H. Conway）的标量有理机器 FRACTRAN 切入，以冻结 **`LEAN ✓`** 定理锚定正交素数寄存器、显式步数可计算性以及使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中的标量 FRACTRAN 精确语义、确定性、正态保持、停机稳定性与四门有理程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次跃迁首次精确停机于 $22$ 的完整轨迹（配以五素数指数手算账本）；第 16.2 节揭示标量乘法可交换性所带来的“阿贝尔词序税”，将状态载体升维至整四元数旋子晶格 $\mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$，建立基于精确整除闸门（`Output(1) ≡ Input(0')`）的非阿贝尔 $\Omega$-FRACTRAN 旋子机（架构诠释标为 **`MODEL`**），在逐分量手算核验 `psiXY` 与 `psiYX` 的模 $5$ 分离之后，以零公理冻结 **`LEAN ✓`** 定理（`strict_omega.axioms: []`，`OmegaInit` $+$ `OmegaMath`）锚定一般整除跃迁确定性与该模 $5$ 词序分离；第 16.3 节构造零公理二维整数矩阵环 `Mat2`，先以显式多项式展开呈现四条核心矩阵算术律，再以零公理冻结 **`LEAN ✓`** 定理完整锚定迹循环性、行列式乘性 $\det(AB) = \det(A)\det(B)$、伴随阵双侧恒等式与普适凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$，将非阿贝尔旋子计算与矩阵代数严密贯通。
+本章分三节回答这一问题。第 16.1 节由康威（John H. Conway）的标量有理机器 FRACTRAN 切入，先以建立在 Mathlib 上的冻结 **`LEAN ✓`** 定理锚定正交素数寄存器与显式步数可计算性，这两条不属于零公理部分。随后的冻结 **`LEAN ✓`** 定理出自使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`），锚定标量 FRACTRAN 精确语义、确定性、正态保持、停机稳定性与四门有理程序 $P_\Omega$ 从 $2^{17} = 131{,}072$ 经 $15$ 次跃迁首次精确停机于 $22$ 的完整轨迹（配以五素数指数手算账本）；第 16.2 节揭示标量乘法可交换性所带来的“阿贝尔词序税”，将状态载体升维至整四元数旋子晶格 $\mathbb{Z}^4 \subset \mathcal{H}(\mathbb{Z})$，建立基于精确整除闸门（`Output(1) ≡ Input(0')`）的非阿贝尔 $\Omega$-FRACTRAN 旋子机（架构诠释标为 **`MODEL`**），在逐分量手算核验 `psiXY` 与 `psiYX` 的模 $5$ 分离之后，以零公理冻结 **`LEAN ✓`** 定理（`strict_omega.axioms: []`，`OmegaInit` $+$ `OmegaMath`）锚定一般整除跃迁确定性与该模 $5$ 词序分离；第 16.3 节构造零公理二维整数矩阵环 `Mat2`，先以显式多项式展开呈现四条核心矩阵算术律，再以零公理冻结 **`LEAN ✓`** 定理完整锚定迹循环性、行列式乘性 $\det(AB) = \det(A)\det(B)$、伴随阵双侧恒等式与普适凯莱—哈密顿恒等式 $A^2 - \operatorname{tr}(A)A + \det(A)I = 0$，将非阿贝尔旋子计算与矩阵代数严密贯通。
 
 ## 16.1 标量 FRACTRAN、正交素数寄存器与 16 阶停机轨迹 {#sec-om-ch16-scalar-fractran}
 
@@ -14,7 +14,7 @@
 - **机器程序**：一列有序的既约正有理数表 $P = \bigl(\frac{a_1}{b_1}, \frac{a_2}{b_2}, \dots, \frac{a_k}{b_k}\bigr) \in (\mathbb{Q}_{>0})^k$；
 - **单拍执行规则**：从左至右依次扫描分数表，选取**第一枚**使 $N' = N \cdot \frac{a_i}{b_i}$ 仍为正整数的分数（即满足整除守卫 $b_i \mid N$），令 $N \leftarrow N'$ 并回到表头；若表中无一分母整除 $N$，机器立即幂等停机。
 
-这台只有一条规则的算术机器之所以拥有无界多寄存器计算能力，根植于唯一分解：正有理数的乘法与有限支集带符号素指数的加法精确同构，整除守卫则逐拍核对寄存器余额，由此足以模拟任意双计数器机器（`文献结果`，见章末注记）。下面第一条冻结声明给出这一素指数账本同构；第二条换到另一台有限控制的多栈机（并非 FRACTRAN），示范如何为一段具体程序证出显式的线性停机步数上界。
+这台只有一条规则的算术机器之所以拥有无界多寄存器计算能力，根植于唯一分解：正有理数的乘法与有限支集带符号素指数的加法精确同构，整除守卫则逐拍核对寄存器余额，由此足以模拟任意双计数器机器（`文献结果`，见章末注记）。下面第一条冻结声明给出这一素指数账本同构；第二条换到另一台有限控制的多栈机（并非 FRACTRAN），示范如何为一段具体程序证出显式的线性停机步数上界。两条都建立在 Mathlib 上，不属于零公理部分：前一条的冻结记录列出公理 `propext`、`Classical.choice` 和 `Quot.sound`，后一条的冻结记录没有公理测量，以这三条标准公理为许可上界。
 
 ::: {.theorem #thm-om-ch16-signed-prime-ledger title="有限支集带符号素数账本与正有理数乘法群同构" lean="D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals"}
 设有限支集带符号素数指数函数空间为 $\mathrm{SignedPrimeLedger} := (\mathrm{Nat.Primes} \to_0 \mathbb{Z})$，正有理数乘法群为 $\mathrm{PositiveRational} := \mathbb{Q}_{\ge 0}^\times$。则规范加法群同态 `primeExponentEquivPositiveRational : (Nat.Primes →₀ Int) ≃+ Additive NNRatˣ` 为双射（`Function.Bijective`），将带符号素数账本的逐素数加法严格同构于正有理数的乘法。

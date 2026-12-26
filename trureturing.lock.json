@@ -52,6 +52,28 @@
       "line": 13,
       "signature": "def norm (x : GoldenInt) : ℤ"
     },
+    "D5/S0/Carrier/NormPowers.D5.S0.Carrier.norm_pow": {
+      "module": "D5/S0/Carrier/NormPowers",
+      "name": "D5.S0.Carrier.norm_pow",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef7aaffeb7c234f7e7928e16b078f286ddcda87611e53097afa5e46f4361ea4",
+      "line": 17,
+      "signature": "public theorem norm_pow (x : IntQuadPoly Int.one Int.one) (n : Nat) : Eq (norm intRing (pow intRing x n)) (intRing.powNat (norm intRing x) n)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Carrier/Powers/IntegerPowerNorm.D5.S0.Carrier.Powers.norm_phiUnit_zpow": {
+      "module": "D5/S0/Carrier/Powers/IntegerPowerNorm",
+      "name": "D5.S0.Carrier.Powers.norm_phiUnit_zpow",
+      "kind": "theorem",
+      "statement_id": "sha256:e94afb1b3b5dc4b78c0fc98a175014d106152da54d1ac3625234b7faaaf4befd",
+      "line": 27,
+      "signature": "public theorem norm_phiUnit_zpow (n : Int) : Eq (norm intRing (signedGoldenPower .false n)) (intRing.powNat Int.one.neg n.natAbs)",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S0/Carrier/Ring.GoldenInt": {
       "module": "D5/S0/Carrier/Ring",
       "name": "D5.S0.Carrier.GoldenInt",
@@ -1834,6 +1856,15 @@
       "line": 147,
       "signature": "theorem uniform_log_squared : ∃ C : ℝ, 0 < C ∧ ∀ s m : ℕ, |(signedWordSum (factor W s m) : ℝ)| ≤ C * (Real.log (m+2))^2"
     },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.act": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.act",
+      "kind": "def",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 46,
+      "signature": "def act (P : ι → K × K) (x : ι → K) : ι → K",
+      "axioms": []
+    },
     "D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp": {
       "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
       "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.act_comp",
@@ -1897,6 +1928,15 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.comp": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.comp",
+      "kind": "def",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 42,
+      "signature": "def comp (P Q : ι → K × K) : ι → K × K",
+      "axioms": []
     },
     "D5/S3/Algebra/AxiswiseAffineIdempotents.exists_idempotent_range_iff": {
       "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
@@ -2044,6 +2084,46 @@
       "statement_id": "sha256:bf89349ddb03ce7eddd5e9d2494040b2108b336239ff5c3f8f5c00e3617cce6a",
       "line": 980,
       "signature": "theorem sedenion_statistics : (∀ i j : Index 3, let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.Jet",
+      "kind": "inductive",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 20,
+      "signature": "@[ext] structure Jet (R : Type*) (n : ℕ) where /-- The coefficient in the given degree. -/ coeff : Fin (n + 1) → R namespace Jet variable {R : Type*} [CommSemiring R] {n : ℕ} instance : Zero (Jet R n)",
+      "axioms": []
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.increment": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.Jet.increment",
+      "kind": "def",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 43,
+      "signature": "def increment : Jet R n",
+      "axioms": []
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.instAdd": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.Jet.instAdd",
+      "kind": "def",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 0,
+      "signature": "",
+      "axioms": []
+    },
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.instMul": {
+      "module": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets",
+      "name": "D5.S3.Algebra.CommutativeAlgebra.DividedPowerJets.Jet.instMul",
+      "kind": "def",
+      "statement_id": "sha256:a54f7ef92b9e1e584a616bc32847cbe799a69d6858ff75f840aab21cb438b31d",
+      "line": 0,
+      "signature": "",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2384,6 +2464,26 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.Modulus": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.Modulus",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 65,
+      "signature": "def Modulus [Lattice α] [AddGroup α] (μ : α → ℕ) (I : Stream α) : Prop",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.const": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.const",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 40,
+      "signature": "def const (c : α) : Stream α",
+      "axioms": []
+    },
     "D5/S3/Analysis/IntervalStreams/Arithmetic.distributivity": {
       "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
       "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.distributivity",
@@ -2407,6 +2507,46 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.instAdd": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.instAdd",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 43,
+      "signature": "instance instAdd [Add α] : Add (Stream α)",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.instMul": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.instMul",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 51,
+      "signature": "instance instMul [Mul α] [LinearOrder α] : Mul (Stream α)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.instNeg": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.instNeg",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 47,
+      "signature": "instance instNeg [Neg α] : Neg (Stream α)",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.magnitude": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.magnitude",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 62,
+      "signature": "def magnitude [Lattice α] [AddGroup α] (I : Stream α) (k : ℕ) : α",
+      "axioms": [
         "propext"
       ]
     },
@@ -2501,6 +2641,15 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/IntervalStreams/Arithmetic.width": {
+      "module": "D5/S3/Analysis/IntervalStreams/Arithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.Arithmetic.width",
+      "kind": "def",
+      "statement_id": "sha256:94855b5f9e29920520e94ac15e60ad2cfb72526be449945adab1e6d124bf8c2d",
+      "line": 59,
+      "signature": "def width [Sub α] (I : Stream α) (k : ℕ) : α",
+      "axioms": []
+    },
     "D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real": {
       "module": "D5/S3/Analysis/IntervalStreams/CommonReal",
       "name": "D5.S3.Analysis.IntervalStreams.CommonReal.overlap_iff_common_real",
@@ -2527,6 +2676,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/IntervalStreams/Inverse.AvoidsZero": {
+      "module": "D5/S3/Analysis/IntervalStreams/Inverse",
+      "name": "D5.S3.Analysis.IntervalStreams.Inverse.AvoidsZero",
+      "kind": "def",
+      "statement_id": "sha256:c2a1cf4a0cfe994de643da33fd036fdc2f01790f78f4097940e8e3b1326aac33",
+      "line": 36,
+      "signature": "def AvoidsZero [Zero α] [LT α] (I : Stream α) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/Inverse.instInv": {
+      "module": "D5/S3/Analysis/IntervalStreams/Inverse",
+      "name": "D5.S3.Analysis.IntervalStreams.Inverse.instInv",
+      "kind": "def",
+      "statement_id": "sha256:c2a1cf4a0cfe994de643da33fd036fdc2f01790f78f4097940e8e3b1326aac33",
+      "line": 32,
+      "signature": "instance instInv [Inv α] : Inv (Stream α)",
+      "axioms": []
+    },
     "D5/S3/Analysis/IntervalStreams/Inverse.inverse_laws": {
       "module": "D5/S3/Analysis/IntervalStreams/Inverse",
       "name": "D5.S3.Analysis.IntervalStreams.Inverse.inverse_laws",
@@ -2552,6 +2719,60 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.Keeps": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.Keeps",
+      "kind": "def",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 48,
+      "signature": "def Keeps (le : α → α → Prop) (I : Stream α) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.Nested": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.Nested",
+      "kind": "def",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 42,
+      "signature": "def Nested (le : α → α → Prop) (I : Stream α) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.Ordered": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.Ordered",
+      "kind": "def",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 38,
+      "signature": "def Ordered (le : α → α → Prop) (I : Stream α) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.Overlap": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.Overlap",
+      "kind": "def",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 34,
+      "signature": "def Overlap (le : α → α → Prop) (I J : Stream α) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.Stream": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.Stream",
+      "kind": "inductive",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 27,
+      "signature": "structure Stream (α : Type u) where lower : Nat → α upper : Nat → α variable {α : Type u} /-- At every level each lower endpoint is at most the other upper endpoint. -/ def Overlap (le : α → α → Prop) (I J : Stream α) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.Traps": {
+      "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
+      "name": "D5.S3.Analysis.IntervalStreams.LevelwiseOverlap.Traps",
+      "kind": "def",
+      "statement_id": "sha256:a273239dd5cc5ca4b09afb286cec5e39ba66e840597bffcedcf289ce7dbdd10e",
+      "line": 56,
+      "signature": "def Traps (le : α → α → Prop) (J : Stream α) (x y : α) : Prop",
+      "axioms": []
     },
     "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap.outer_hypothesis_not_removable": {
       "module": "D5/S3/Analysis/IntervalStreams/LevelwiseOverlap",
@@ -2593,6 +2814,24 @@
       "signature": "theorem transitive_middle_iff {le : α → α → Prop} (trans : ∀ {x y z}, le x y → le y z → le x z) (total : ∀ x y, Omega.Or (le x y) (le y x)) : Omega.And (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Omega.And (Nested le I) (Ordered le I) → Omega.And (Nested le K) (Ordered le K) → Overlap le I J → Overlap le J K → Overlap le I K)) (Omega.Iff (∀ x y, Omega.Not (Omega.Not (le x y)) → le x y) (∀ J : Stream α, Omega.Iff (∀ x y, Traps le J x y → le y x) (∀ I K, Keeps le I → Keeps le K → Overlap le I J → Overlap le J K → Overlap le I K)))",
       "axioms": []
     },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.Modulus": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.Modulus",
+      "kind": "def",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 68,
+      "signature": "def Modulus (μ : FiniteRatio → Nat) (I : Stream FiniteRatio) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.add": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.add",
+      "kind": "def",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 44,
+      "signature": "def add (I J : Stream FiniteRatio) : Stream FiniteRatio",
+      "axioms": []
+    },
     "D5/S3/Analysis/IntervalStreams/RationalArithmetic.distributivity": {
       "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
       "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.distributivity",
@@ -2615,6 +2854,15 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.magnitude",
+      "kind": "def",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 64,
+      "signature": "def magnitude (I : Stream FiniteRatio) (k : Nat) : FiniteRatio",
+      "axioms": []
+    },
     "D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude_width_mul": {
       "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
       "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.magnitude_width_mul",
@@ -2625,6 +2873,24 @@
       "axioms": [
         "propext"
       ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.mul": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.mul",
+      "kind": "def",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 53,
+      "signature": "def mul (I J : Stream FiniteRatio) : Stream FiniteRatio",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.neg": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.neg",
+      "kind": "def",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 48,
+      "signature": "def neg (I : Stream FiniteRatio) : Stream FiniteRatio",
+      "axioms": []
     },
     "D5/S3/Analysis/IntervalStreams/RationalArithmetic.order_not_removable": {
       "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
@@ -2691,6 +2957,33 @@
       "axioms": [
         "propext"
       ]
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalArithmetic.width": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalArithmetic",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalArithmetic.width",
+      "kind": "def",
+      "statement_id": "sha256:3bf0d98f21ee3be3697e9900b53378197b737eb5d180be0ba7e1c388b18840eb",
+      "line": 61,
+      "signature": "def width (I : Stream FiniteRatio) (k : Nat) : FiniteRatio",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalInverse.AvoidsZero": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalInverse",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalInverse.AvoidsZero",
+      "kind": "def",
+      "statement_id": "sha256:201bff9a928a5d47e6ecad8bc07d470310cc7f1efcd0f902ca0183e7ef7694cf",
+      "line": 37,
+      "signature": "def AvoidsZero (I : Stream FiniteRatio) : Prop",
+      "axioms": []
+    },
+    "D5/S3/Analysis/IntervalStreams/RationalInverse.inv": {
+      "module": "D5/S3/Analysis/IntervalStreams/RationalInverse",
+      "name": "D5.S3.Analysis.IntervalStreams.RationalInverse.inv",
+      "kind": "def",
+      "statement_id": "sha256:201bff9a928a5d47e6ecad8bc07d470310cc7f1efcd0f902ca0183e7ef7694cf",
+      "line": 33,
+      "signature": "def inv (I : Stream FiniteRatio) : Stream FiniteRatio",
+      "axioms": []
     },
     "D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_laws": {
       "module": "D5/S3/Analysis/IntervalStreams/RationalInverse",
@@ -11716,6 +12009,38 @@
       "statement_id": "sha256:7fa3504e6e42b586bd337c96028d75e41c85579311a538860891faf4ce12e679",
       "line": 113,
       "signature": "theorem changes_le_twice_jumps (cuts : Fin n → ℕ) (monotone : Monotone cuts) (lo hi : ι → ℕ) : (∑ b : Fin (n + 1), if paddedParity cuts lo hi b.val = paddedParity cuts lo hi (b.val + 1) then 0 else 1) ≤ 2 * Fintype.card ι"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.BitEdge": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.BitEdge",
+      "kind": "def",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 88,
+      "signature": "abbrev BitEdge"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.BitPotential": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.BitPotential",
+      "kind": "def",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 89,
+      "signature": "abbrev BitPotential"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.d0": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.d0",
+      "kind": "def",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 23,
+      "signature": "def d0 {A B C : Type*} (g : Potential A B C) : Edge A B C"
+    },
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.d1": {
+      "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
+      "name": "D5.S3.Combinatorics.Graph.TripartiteH1Repair.d1",
+      "kind": "def",
+      "statement_id": "sha256:f72efe82da4e4b0aa6b3ea96983aee14014a442a6c3ded1234008018e2a200bf",
+      "line": 28,
+      "signature": "def d1 {A B C : Type*} (f : Edge A B C) (a : A) (b : B) (c : C) : ZMod 2"
     },
     "D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0": {
       "module": "D5/S3/Combinatorics/Graph/TripartiteH1Repair",
@@ -28984,6 +29309,39 @@
       "line": 315,
       "signature": "theorem result : ¬ claim"
     },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.NonorientableComponent": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.NonorientableComponent",
+      "kind": "def",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 346,
+      "signature": "abbrev NonorientableComponent (S : Set F) : Type _",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.OrientableComponent": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.OrientableComponent",
+      "kind": "def",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 341,
+      "signature": "abbrev OrientableComponent (S : Set F) : Type _",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.Orients": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.Orients",
+      "kind": "def",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 63,
+      "signature": "def Orients (left right : E → F) (σ : E → ℤˣ) (q : Quotient (linked left right)) (ε : F → ℤˣ) : Prop",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.card_first_cohomology": {
       "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
       "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.card_first_cohomology",
@@ -28997,6 +29355,31 @@
         "propext"
       ]
     },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.curlOff": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.curlOff",
+      "kind": "def",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 55,
+      "signature": "def curlOff [Fintype E] [DecidableEq F] (left right : E → F) (σ : E → ℤˣ) (S : Set F) : (E → G) →+ ({f // f ∉ S} → G) where toFun c f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.gradient": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.gradient",
+      "kind": "def",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 35,
+      "signature": "def gradient (tail head : E → V) : (V → G) →+ (E → G) where toFun g e",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology": {
       "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
       "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.second_cohomology",
@@ -29004,6 +29387,19 @@
       "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
       "line": 465,
       "signature": "theorem second_cohomology [Fintype E] [DecidableEq F] [Fintype F] (S : Set F) (ε : OrientableComponent left right σ S → F → ℤˣ) (hε : ∀ q, Orients left right σ q.1 (ε q)) : ∃ φ : ({f // f ∉ S} → G) ⧸ (curlOff left right σ S : (E → G) →+ _).range ≃+ (OrientableComponent left right σ S → G) × (NonorientableComponent left right σ S → G ⧸ (nsmulAddMonoidHom 2 : G →+ G).range), ∀ v : F → G, φ (QuotientAddGroup.mk fun f => v f) = (fun q => ∑ f with Quotient.mk (linked left right) f = q.1, ε q f • v f, fun q => QuotientAddGroup.mk (∑ f with Quotient.mk (linked left right) f = q.1, v f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.signedCurl": {
+      "module": "D5/S3/HomologicalAlgebra/SignedSurfaceCohomology",
+      "name": "D5.S3.HomologicalAlgebra.SignedSurfaceCohomology.signedCurl",
+      "kind": "def",
+      "statement_id": "sha256:36c47adbe8cd2c25cd36d8cc804a7a1dc9d36867d9e31dd692f9153f27e643e5",
+      "line": 42,
+      "signature": "def signedCurl [Fintype E] [DecidableEq F] (left right : E → F) (σ : E → ℤˣ) : (E → G) →+ (F → G) where toFun c f",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -29036,6 +29432,32 @@
         "propext"
       ]
     },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.closedOff": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.closedOff",
+      "kind": "def",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 51,
+      "signature": "def closedOff (left right : E → F) (S : Set F) : AddSubgroup (E → A) where carrier",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.curl",
+      "kind": "def",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 36,
+      "signature": "def curl (left right : E → F) : (E → A) →+ (F → A) where toFun c f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl_relation_iff": {
       "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
       "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.curl_relation_iff",
@@ -29048,6 +29470,15 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.linked": {
+      "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
+      "name": "D5.S3.HomologicalAlgebra.SurfaceFaceRemoval.linked",
+      "kind": "def",
+      "statement_id": "sha256:f9a105029ccea3adbd7b2a7768e6bf496db7b14d854b0a9e76cb45719c0677c3",
+      "line": 47,
+      "signature": "def linked (left right : E → F) : Setoid F",
+      "axioms": []
     },
     "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.mem_range_curl_iff": {
       "module": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval",
@@ -30418,6 +30849,28 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_right_join_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
+      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.normal_right_join_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
+      "line": 201,
+      "signature": "public theorem normal_right_join_iff (a b c : Quaternion) (hb : Not (Eq (b.dot b) Int.zero)) : Iff (Eq ((normalTangent b a).dot (normalTangent b c)) Int.zero) (Eq ((b.dot b).mul (a.dot c)) ((a.dot b).mul (b.dot c)))",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_tangent_dot_formula": {
+      "module": "D5/S3/Quantum/AURICOmega/BodyNormalRotor",
+      "name": "D5.S3.Quantum.AURICOmega.BodyNormalRotor.normal_tangent_dot_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:3af983c4048ec6223320a7808d07fa47f2fdd748d8775d7be4dae03e3a639a15",
+      "line": 187,
+      "signature": "public theorem normal_tangent_dot_formula (a b c : Quaternion) : let s",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/CapCausalOrder.cap_causal_order": {
       "module": "D5/S3/Quantum/AURICOmega/CapCausalOrder",
       "name": "D5.S3.Quantum.AURICOmega.CapCausalOrder.cap_causal_order",
@@ -30627,6 +31080,17 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/FoldedTransportGram.direct_folded_transport_gram": {
+      "module": "D5/S3/Quantum/AURICOmega/FoldedTransportGram",
+      "name": "D5.S3.Quantum.AURICOmega.FoldedTransportGram.direct_folded_transport_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:b35b982dbd979eb16358932b8954ac4b41b0d65c2683a4d38db366742a556a3c",
+      "line": 274,
+      "signature": "public theorem direct_folded_transport_gram (x y z : Quaternion) (hy : Eq y.normSq x.normSq) (hz : Eq z.normSq x.normSq) : let n",
+      "axioms": [
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/GramIsometryExtension.existsUnique_linearIsometryEquiv_of_gram_preserving": {
       "module": "D5/S3/Quantum/AURICOmega/GramIsometryExtension",
       "name": "D5.S3.Quantum.AURICOmega.GramIsometryExtension.existsUnique_linearIsometryEquiv_of_gram_preserving",
@@ -30642,6 +31106,24 @@
       "statement_id": "sha256:844088b2a4e3382f93f909719160d1ee2f225bc5079d05dc6f6222fc0e84c4bb",
       "line": 62,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.half_beat_gram_data": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.half_beat_gram_data",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 56,
+      "signature": "public theorem half_beat_gram_data : let two",
+      "axioms": []
+    },
+    "D5/S3/Quantum/AURICOmega/HalfBeatConnector.two_half_beat_closure": {
+      "module": "D5/S3/Quantum/AURICOmega/HalfBeatConnector",
+      "name": "D5.S3.Quantum.AURICOmega.HalfBeatConnector.two_half_beat_closure",
+      "kind": "theorem",
+      "statement_id": "sha256:991259240eff0242a64b2080541c48819658a3df1b200738e2c8b4351cf3a646",
+      "line": 48,
+      "signature": "public theorem two_half_beat_closure : And (Eq (halfI.mul halfJ) endpoint) (Eq (halfJ.mul halfK) endpoint)",
+      "axioms": []
     },
     "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation",
