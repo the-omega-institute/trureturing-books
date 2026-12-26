@@ -95,10 +95,10 @@ For every finite context $\Gamma$ and annotated term $t$, checking their encoded
 :::
 
 ::: {.proof}
-[Exact input decoding](lean:D5/S0/Rewriting/TypedSKCodec.decodeInput_exact) recovers $(\Gamma,t)$ from its encoding. The checker reads a finite list of postfix instructions. A variable looks up its full index in $\Gamma$, and each annotated combinator pushes its instantiated type. Application consumes an argument type and a function type, compares the argument with the function domain, and pushes the codomain. Induction on the annotated term gives the same result as inference, with successful runs adding exactly one type to the incoming stack. The full proof is checked by the Lean kernel.
+[Exact input decoding](lean:D5/S0/Rewriting/TypedSKCodec.decodeInput_exact) returns $(\Gamma,t)$ exactly when the entire input is the canonical encoding of that pair. The checker reads a finite list of postfix instructions. A variable looks up its full index in $\Gamma$, and each annotated combinator pushes its instantiated type. Application consumes an argument type and a function type, compares the argument with the function domain, and pushes the codomain. Induction on the annotated term gives the same result as inference, with successful runs adding exactly one type to the incoming stack. The full proof is checked by the Lean kernel.
 :::
 
-For $A$ the first atomic type and $\Gamma$ empty, the two identity annotations above return $A\to A$ and $(A\to A)\to(A\to A)$. The ill-typed annotation of the same tree returns `01`, as do self-application with a single atomic assumption and variable `4096` in the empty context. A truncated `11` header returns `00`. The codec and finite instruction evaluator give the input and result specification for the fixed word-network checker. Its physical execution, total halting and control-state bound remain `OPEN`.
+For $A$ the first atomic type and $\Gamma$ empty, the checker accepts the two identity annotations above with types $A\to A$ and $(A\to A)\to(A\to A)$. It rejects the ill-typed annotation of the same tree, self-application with a single atomic assumption, and variable `4096` in the empty context. These rejections all encode as `01`. A truncated `11` header gives a malformed result, which encodes as `00`. The codec and finite instruction evaluator give the input and result specification for the fixed word-network checker. Its physical execution, total halting and control-state bound remain `OPEN`.
 
 <a id="ch38-word-network-type-observation"></a>
 
