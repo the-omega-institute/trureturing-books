@@ -157,9 +157,13 @@ $$
 
 [整字编码的异或等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor.affineCode_wordXor)把逐坐标加法与两个完整码的逐位异或对应起来。交换两次恢复原字。若省去交换，取 $c=21$、$A=42$、$B=2730$，该式输出 $63$，与应选出的 $2730$ 不同。若颠倒复合次序，取 $c=0$、$A=0$、$B=21$，输出 $21$，而原式输出 $0$。同值分支 $A=B$ 时，异或差为 $0$，原式在两个合法控制码上都返回该字。若将控制码改为 $c=1$，取 $A=0$、$B=21$，原式返回第三个码 $1$。
 
-原语的最小性依赖常量集。在 $\{\star,\oplus,R\}$ 的子集中，产生指定控制码的唯一包含极小集合是 $\{R\}$。若允许所有固定字，NAND 与全字选择的唯一包含极小集合都是 $\{\star,R\}$。例如，取固定字 $U=(21,21)=1365$，令 $T(D(x))=R(U\star R(D(x)))=(21,x)$，便有 $T(D(x))\star D(y)=D(x\oplus y)$。用 $\star D(0)$ 读取低半字，用交换再读取高半字，分别相加后用 $T(D(b))\star R(D(a))=(a,b)$ 重装，即可在这个常量集上合成整字异或。删去 $R$ 时，高半字不变量和低半字的仿射形式分别排除全字选择和 NAND。删去 $\star$ 时，余下操作保持二元域仿射性，排除 NAND。全字选择若成立，让它在 $D(21)$ 和 $D(21)\oplus D(y)$ 之间选取，也会给出 NAND。
+<a id="ch38-minimal-affine-control-bases"></a>
 
-只给常量 $0,21$ 并删去异或时，把变量也限制在 $0,21$ 两码上作反例。在这个输入切片上，每轴的两分量只会在 $(0,0),(0,1),(1,0)$ 三态中变化。按 $(0,0)$ 低于其余两态、其余两态不可比的偏序，$\star$ 对两输入单调，$R$ 也单调，故所有固定项单调。NAND 在一输入固定为 $21$ 时随另一输入从 $0$ 到 $21$ 反而从 $21$ 降到 $0$；在 $21$ 与 $0$ 间的受控选择也有同样的下降。能在任意两字之间选择的式子也必须通过这对固定分支的检验。因此这组常量下 NAND 与全字选择的极小集合都是 $\{\star,\oplus,R\}$。上述结论固定编码和候选原语，跨轴传递还需另加能力。[换轴例](#ch38-word-axis-locality)说明哪种新增运算会打破这个不变量。
+这里在给定三种原语中按包含关系比较极小集合。下述各目标的极小集合均唯一，因此也有最少的原语数。在 $\{\star,\oplus,R\}$ 的子集中，两种常量约定下，产生指定控制码的唯一包含极小集合均为 $\{R\}$。单独把 $R$ 作用在输入字上，就把 0 和 21 变为 0 和 1344。去掉 $R$ 后，项的求值[与固定仿射项的求值相同](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.eval_ontoAffineTerm)，因此即使允许任意固定字，[乘子障碍](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection)也排除这种转换。若允许所有固定字，NAND 与全字选择的唯一包含极小集合都是 $\{\star,R\}$。例如，取固定字 $U=(21,21)=1365$，令 $T(D(x))=R(U\star R(D(x)))=(21,x)$，便有 $T(D(x))\star D(y)=D(x\oplus y)$。用 $\star D(0)$ 读取低半字，用交换再读取高半字，分别相加后用 $T(D(b))\star R(D(a))=(a,b)$ 重装，即可[合成整字异或](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.xorTerm_eval)。[递归替换每个异或节点](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor)保持任意赋值的结果，因此选择与 NAND 都可只用复合和交换。删去 $R$ 时，高半字不变量排除[全字选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.select_unrepresentable)，低半字仿射形式排除 [NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.nand_unrepresentable)。删去 $\star$ 时，余下操作保持[异或平行四边形等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.eval_rectangle)，因而[排除 NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.nand_unrepresentable)。若[全字选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.select_unrepresentable)成立，在 $D(21)$ 和 $D(21)\oplus D(y)$ 之间选取也会给出 NAND。
+
+只给常量 $0,21$ 并删去异或时，把变量也限制在 $0,21$ 两码上作反例。在这个输入切片上，每轴的两分量只会在 $(0,0),(0,1),(1,0)$ 三态中变化。按 $(0,0)$ 低于其余两态、其余两态不可比的偏序，$\star$ 对两输入单调，$R$ 也单调，故所有固定项单调。[NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.nand_unrepresentable) 在一输入固定为 $21$ 时随另一输入从 $0$ 到 $21$ 反而从 $21$ 降到 $0$；在 [$21$ 与 $0$ 间的受控选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.select_unrepresentable)也有同样的下降。能在任意两字之间选择的式子也必须通过这对固定分支的检验。因此这组常量下 NAND 与全字选择的极小集合都是 $\{\star,\oplus,R\}$。上述结论固定编码和候选原语，跨轴传递还需另加能力。[换轴例](#ch38-word-axis-locality)说明哪种新增运算会打破逐轴局部性。
+
+
 
 ### 38.58.2.3 闭合 4096 状态变换幺半群与同像同一律五元组模型定义 {#sec-ch38-58-2-3}
 

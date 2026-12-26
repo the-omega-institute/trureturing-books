@@ -31,7 +31,7 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 <a id="ch38-two-code-word-control"></a>
 
-**两个普通字码可以选出一整个操作。** 额外允许半字交换与整字异或时，普通码 `0` 选择第一字，`21` 选择第二字。选出的字可继续作用于任意普通输入。[§38.58.2.2 的构造](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md#ch38-halfword-selector)给出 NAND 的四个值，并检查 `42` 与 `2730` 的选择。这里用普通字编码布尔值，并新增操作。上面的幂等格以具有共同不动点的投影为载体，使用其复合。
+**两个普通字码可以选出一整个操作。** 额外允许半字交换与整字异或时，普通码 `0` 选择第一字，`21` 选择第二字。选出的字可继续作用于任意普通输入。[§38.58.2.2 的构造](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md#ch38-halfword-selector)给出 NAND 的四个值，并检查 `42` 与 `2730` 的选择。这里用普通字编码布尔值，并新增操作。上面的幂等格以具有共同不动点的投影为载体，使用其复合。[最小原语集的比较](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md#ch38-minimal-affine-control-bases)给出只用复合与半字交换就能实现这里的整字异或所需的条件。
 
 **坐标轴是不是非选不可？** 上面 `125` 枚投影的像，只要两个相交，复合的像就恰是交集：“且”就是复合。可这些像全都与坐标轴平行。把逐轴乘子换成 $\mathbb{F}_4$ 上的 $3\times3$ 矩阵，那 `288` 条斜交线与 `72` 张斜交面便也各是幂等仿射映射的像，而且每条线、每张面都有 `16` 枚这样的投影可选。选得足够巧，复合能不能对斜交的像也总给出交集？
 

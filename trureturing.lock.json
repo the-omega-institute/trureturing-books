@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "83234e9cd4325bd188d25ebfbacbdae587588ab8",
-  "pinned_at": "2026-12-26T10:35:51Z",
+  "pinned_at": "2026-12-26T10:58:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -37226,6 +37226,84 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.eval_rectangle": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoCompositionControl.Term.eval_rectangle",
+      "kind": "theorem",
+      "statement_id": "sha256:a690ef71d4e9b0cfc95a478da84bd29c17f864743682f91abec08503b2ecb4ff",
+      "line": 41,
+      "signature": "theorem Term.eval_rectangle (t : Term Var) (a b c d : Var → Affine) (corner : ∀ i, wordXor (a i) (d i) = wordXor (b i) (c i)) : wordXor (t.word.eval a) (t.word.eval d) = wordXor (t.word.eval b) (t.word.eval c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.nand_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoCompositionControl.nand_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:a690ef71d4e9b0cfc95a478da84bd29c17f864743682f91abec08503b2ecb4ff",
+      "line": 59,
+      "signature": "theorem nand_unrepresentable (t : Term Bool) : ¬ ∀ x y : Bool, t.word.eval (input x y) = logicWord (!(x && y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.select_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoCompositionControl.select_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:a690ef71d4e9b0cfc95a478da84bd29c17f864743682f91abec08503b2ecb4ff",
+      "line": 74,
+      "signature": "theorem select_unrepresentable (t : Term (Fin 3)) : ¬ ∀ (c : Bool) (a b : Affine), t.word.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.eval_ontoAffineTerm": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoExchangeControl.eval_ontoAffineTerm",
+      "kind": "theorem",
+      "statement_id": "sha256:369bd842ae61d7a2507c668a1a794ac5b1fd80aea74b53d4a0a7e9626832fab1",
+      "line": 41,
+      "signature": "theorem eval_ontoAffineTerm (t : WordTerm Var) (h : withoutExchange t) (input : Var → Affine) : (ontoAffineTerm t).eval input = t.eval input",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.nand_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoExchangeControl.nand_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:369bd842ae61d7a2507c668a1a794ac5b1fd80aea74b53d4a0a7e9626832fab1",
+      "line": 61,
+      "signature": "theorem nand_unrepresentable (t : WordTerm (Fin 2)) (h : withoutExchange t) : ¬ ∀ x y : Bool, t.eval (fun i => ![logicWord x, logicWord y] i) = logicWord (!(x && y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.select_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoExchangeControl.select_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:369bd842ae61d7a2507c668a1a794ac5b1fd80aea74b53d4a0a7e9626832fab1",
+      "line": 78,
+      "signature": "theorem select_unrepresentable (t : WordTerm (Fin 3)) (h : withoutExchange t) : ¬ ∀ (c : Bool) (a b : Affine), t.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor.affineCode_wordXor": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.PackedWordXor.affineCode_wordXor",
@@ -37291,6 +37369,31 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.nand_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.RestrictedControl.nand_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:ccb0620329f7409e968f649bacc0ddb55623b61f07916eb417de7da7ec8efae2",
+      "line": 121,
+      "signature": "theorem nand_unrepresentable (t : Term Bool) : ¬ ∀ x y : Bool, t.word.eval (fun i => logicWord (if i then y else x)) = logicWord (!(x && y))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.select_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.RestrictedControl.select_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:ccb0620329f7409e968f649bacc0ddb55623b61f07916eb417de7da7ec8efae2",
+      "line": 145,
+      "signature": "theorem select_unrepresentable (t : Term (Fin 3)) : ¬ ∀ (c : Bool) (a b : Affine), t.word.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/TensorFactors.affineTensorAlgebraEquiv_tmul": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/TensorFactors",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineTensorAlgebraEquiv_tmul",
@@ -37350,6 +37453,32 @@
       "statement_id": "sha256:2cd5743d27e6839864af63d539d731436c0c29240e6512e851e163e633d06a69",
       "line": 284,
       "signature": "theorem walsh_sector_cardinality (s : Sector) : Fintype.card (SectorBasis s) = (if s.1 then 1 else 3) * (if s.2.1 then 1 else 3) * (if s.2.2 then 1 else 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.XorFromComposition.eliminating_xor",
+      "kind": "theorem",
+      "statement_id": "sha256:57775eab629f25470476c6abf5c4352b77a008ee742fa9b608a0c9b2abcd42fa",
+      "line": 109,
+      "signature": "theorem eliminating_xor (t : WordTerm Var) : withoutXor (eliminateXor t) ∧ ∀ input, (eliminateXor t).eval input = t.eval input",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.xorTerm_eval": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.XorFromComposition.xorTerm_eval",
+      "kind": "theorem",
+      "statement_id": "sha256:57775eab629f25470476c6abf5c4352b77a008ee742fa9b608a0c9b2abcd42fa",
+      "line": 75,
+      "signature": "theorem xorTerm_eval (left right : WordTerm Var) (input : Var → Affine) : (xorTerm left right).eval input = wordXor (left.eval input) (right.eval input)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
