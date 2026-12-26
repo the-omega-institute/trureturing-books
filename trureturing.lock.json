@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "899c355df534dc52aa1322edb6801b4f1b1ceda7",
-  "pinned_at": "2026-12-26T03:38:35Z",
+  "commit": "de8216e603b6707363613be98653cba12b382827",
+  "pinned_at": "2026-12-26T04:31:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13358,6 +13358,19 @@
       "statement_id": "sha256:0c1526e40b2916c6e7cd56f340a026c36ae60783c2184e556150ae0e880ceac9",
       "line": 483,
       "signature": "theorem tree_rectangle_tick_spec {k m : Nat} (tree : TreeCoordinates.Tree m) (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : treeTick tree D r M rows = rectangleTick D r M rows ∧ visits tree (groupedColumns M r rows) ≤ (6 * (groupList M).length + 2) * ∏ j : Fin m, ((r / 2) * ((((rows (tree.parent j)).val \\ (rows j.succ).val).card) + (((rows j.succ).val \\ (rows (tree.parent j)).val).card)) + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder.grouped_two_change_order_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoChangeCoverOrder.grouped_two_change_order_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e35ba608904f4331e688958fb166e43f16188150b99341c7a9c64ff06514d4d2",
+      "line": 416,
+      "signature": "theorem grouped_two_change_order_iff {k n : ℕ} (cover : Finset (Finset (Fin k))) (size : cover.card = n + 3) (small : ∀ g : ↥(groups cover), ∃ b, (membershipSide cover g b).card ≤ 2) : (∃ order : Fin (n + 3) ≃ ↥cover, ∀ g, (changes (groupMember order) g).card ≤ 2) ↔ (∀ v, ((forcedNeighbors cover).neighborSet v).ncard ≤ 2) ∧ ((forcedNeighbors cover).IsAcyclic ∨ ∃ order : Fin (n + 3) ≃ ↥cover, (forcedNeighbors cover).comap order = cycleGraph (n + 3))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
