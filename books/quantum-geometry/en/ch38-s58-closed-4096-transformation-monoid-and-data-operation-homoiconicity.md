@@ -192,9 +192,9 @@ where: (1) $\mathcal{M}_{4096} \cong (\mathbb{F}_4 \rtimes_{\odot_4} \mathbb{F}_
 - [Without composition](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.xor_not_represented_without_comp), every internal operation is unary. A term depends on at most one variable. Placing the word coded $1$ in either input while the other stays zero shows that binary full-word XOR needs both inputs.
 - [Without the half swap](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.swap_not_represented_without_swap), composition and $P$ preserve equality of the high half. Codes $0$ and $1$ have identical high halves, which differ after the half swap.
 - [Without the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route), each axis can read only itself. Codes $0$ and $16$ agree on input axis $0$. The cycle takes input axis $2$ to output axis $0$, where the two words then differ.
-- [With $T_{01}$ replacing the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange), axis $2$ remains isolated. Codes $0$ and $4$ agree on input axis $2$. The cycle takes input axis $1$ to output axis $2$, where the two words then differ.
+- [With the exchange $T_{01}$ of axes 0 and 1 on both halves replacing the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange), axis $2$ remains isolated. Codes $0$ and $4$ agree on input axis $2$. The cycle takes input axis $1$ to output axis $2$, where the two words then differ.
 
-The first three witnesses rule out implementing every word function after any single deletion. The construction for arbitrary finite arity addresses sufficiency of the complete set.
+The first three witnesses rule out implementing every word function after any single deletion. Showing that the complete set represents every finite-arity word function requires a separate construction.
 
 ### 38.58.3.1 Four-Tier Rank Decomposition `[1728, 1728, 576, 64]` Unifying Reversible Evolution and Projective Collapse {#sec-ch38-58-3-1}
 

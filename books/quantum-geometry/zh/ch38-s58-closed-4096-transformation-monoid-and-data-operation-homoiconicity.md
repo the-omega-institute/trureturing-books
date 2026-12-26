@@ -192,9 +192,9 @@ $$
 - [删去复合](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.xor_not_represented_without_comp)，余下的内部节点都是一元操作。项最多依赖一个变量。零字和字码 $1$ 可分别放在任一输入上，说明二元整字 XOR 需要两个输入。
 - [删去半字交换](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.swap_not_represented_without_swap)，复合与 $P$ 都保持高半字相等。原码 $0$ 与 $1$ 的高半相同，交换两半后高半不同。
 - [删去三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route)，各轴只能看到本轴。原码 $0$ 与 $16$ 的输入轴 $0$ 相同，$P$ 将原轴 $2$ 送到输出轴 $0$，两者因而可区分。
-- [用 $T_{01}$ 代替三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange)，轴 $2$ 仍然隔离。原码 $0$ 与 $4$ 的输入轴 $2$ 相同，$P$ 将原轴 $1$ 送到输出轴 $2$，两者因而可区分。
+- [用交换两半各自的轴 $0$ 与轴 $1$ 的 $T_{01}$ 代替三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange)，轴 $2$ 仍然隔离。原码 $0$ 与 $4$ 的输入轴 $2$ 相同，$P$ 将原轴 $1$ 送到输出轴 $2$，两者因而可区分。
 
-前三个见证排除了从这组三种操作中删去任一项后仍能实现所有整字函数。完整集合对任意有限元数的充分性另由三轴构造检验。
+前三个见证排除了从这组三种操作中删去任一项后仍能实现所有整字函数。要证明完整集合能表示任意有限元数的整字函数，还需要另给构造。
 
 ### 38.58.3.1 `[1728, 1728, 576, 64]` 四级秩分解：在同一闭合幺半群内统一可逆演化与投影坍缩 {#sec-ch38-58-3-1}
 
