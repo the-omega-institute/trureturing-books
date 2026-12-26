@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "79f8e66022c423a194bd6665bb4d01436c0328ac",
-  "pinned_at": "2026-12-26T04:19:29Z",
+  "commit": "ca2717790df0c4e044e615ffe0c42ec23d1b7416",
+  "pinned_at": "2026-12-26T09:14:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -242,6 +242,43 @@
       "statement_id": "sha256:fa09ccd021983ff7cfe6429d3cfcaad6d777c9176c187311a81b10fdd7d771af",
       "line": 35,
       "signature": "theorem divMachine_positive_correct (w a d : ℕ) (ha : a < 2 ^ w) (hd0 : 0 < d) (hd : d < 2 ^ w) : ((fun o : Option divMachine.Cfg => o.bind divMachine.step)^[ divPositiveRunTime w]) (some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))) = some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt": {
+      "module": "D5/S0/Computability/WordNetwork/Simulation",
+      "name": "D5.S0.Computability.WordNetwork.bi_tag_empty_output_at_halt",
+      "kind": "theorem",
+      "statement_id": "sha256:92d04298173806e3f5d6d251b7cd28d8d8d2dab377f2b4ef1b64104a17d1b329",
+      "line": 216,
+      "signature": "theorem bi_tag_empty_output_at_halt (fuel : Nat) (c : Complexity.Config biTagReference) (b : Bool) (t : Complexity.Tape) (h : Complexity.run biTagReference fuel c = some (b, t)) : b = true ∧ t.read = .blank ∧ t.output = []",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape": {
+      "module": "D5/S0/Computability/WordNetwork/Simulation",
+      "name": "D5.S0.Computability.WordNetwork.decode_encode_tape",
+      "kind": "theorem",
+      "statement_id": "sha256:92d04298173806e3f5d6d251b7cd28d8d8d2dab377f2b4ef1b64104a17d1b329",
+      "line": 63,
+      "signature": "theorem decode_encode_tape (t : Complexity.Tape) : decodeTape (encodeTape t) = some t",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Simulation.run_encode": {
+      "module": "D5/S0/Computability/WordNetwork/Simulation",
+      "name": "D5.S0.Computability.WordNetwork.run_encode",
+      "kind": "theorem",
+      "statement_id": "sha256:92d04298173806e3f5d6d251b7cd28d8d8d2dab377f2b4ef1b64104a17d1b329",
+      "line": 152,
+      "signature": "theorem run_encode (m : Complexity.Machine) (fits : m.states + 1 ≤ 4096) (fuel : Nat) (c : Complexity.Config m) : run (compile m fits) fuel (encodeConfig m fits c) = (Complexity.run m fuel c).map (fun (b, t) => Sum.inr (b, encodeTape t))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13113,13 +13150,39 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/IntervalGroupedScore.grouped_best_eq_residue_max": {
+      "module": "D5/S3/Combinatorics/Polycubes/IntervalGroupedScore",
+      "name": "D5.S3.Combinatorics.Polycubes.IntervalGroupedScore.grouped_best_eq_residue_max",
+      "kind": "theorem",
+      "statement_id": "sha256:161544e71ea353f19db71e46a294c04c1212fdce921a0ee0721ed35e5fd11dec",
+      "line": 694,
+      "signature": "theorem grouped_best_eq_residue_max {k m : ℕ} (cover : Finset (Finset (Fin k))) (r : ℕ) (rows : Fin (m + 1) → ↥cover) (complete : Function.Surjective rows) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) : ∃ s₀ s₁ : ℤ, IsGreatest (residueValues cover r rows 0) (s₀ : ℝ) ∧ IsGreatest (residueValues cover r rows 1) (s₁ : ℝ) ∧ groupedBest cover r rows = some (max s₀ s₁) ∧ ((∀ i, (rowOffset cover r (fun j => (rows j).val) i - rowOffset cover r (fun j => (rows j).val) 0) % 4 = 0) → (if rootResidue cover r rows = 0 then s₁ + 2 = s₀ else s₀ + 2 = s₁) ∧ IsGreatest (realScores cover r rows) (↑(ma",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/IntervalRowFiber.grouped_root_height_attained": {
       "module": "D5/S3/Combinatorics/Polycubes/IntervalRowFiber",
       "name": "D5.S3.Combinatorics.Polycubes.IntervalRowFiber.grouped_root_height_attained",
       "kind": "theorem",
-      "statement_id": "sha256:1ed2d3104a57897ab4520d97e06e26a0a55e679eaf94f23f381d8784ba8ae0bb",
+      "statement_id": "sha256:6299886029db3595ce8df8480802cffff1f972390c736da20034907ad719712f",
       "line": 354,
       "signature": "theorem grouped_root_height_attained (rows : Fin (m + 1) → ↥cover) (r : ℕ) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (b : Fin m → ℤ) (nonempty : (boxFiber (groupEdges rows r) b (groupCapacity r)).Nonempty) : ∃ z : ↥(groups cover) → ℤ, groupEdges rows r *ᵥ z = b ∧ (∀ g, 0 ≤ z g ∧ z g ≤ groupCapacity r g) ∧ ∀ y ∈ boxFiber (groupEdges rows r) b (groupCapacity r), (∑ g, y g) ≤ ∑ g, (z g : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/IntervalThresholdObstruction.threshold_three_extensions_obstruct_two_changes": {
+      "module": "D5/S3/Combinatorics/Polycubes/IntervalThresholdObstruction",
+      "name": "D5.S3.Combinatorics.Polycubes.IntervalThresholdObstruction.threshold_three_extensions_obstruct_two_changes",
+      "kind": "theorem",
+      "statement_id": "sha256:d45e2a2604f6fc2e6d0067d5b43d14c16a537973a92252e7a50e8a7712367d2c",
+      "line": 127,
+      "signature": "theorem threshold_three_extensions_obstruct_two_changes (weights : Fin k → ℕ) (quota : ℕ) (rows : Fin (n + 1) → Finset (Fin k)) (complete : ∀ S, minimalWinner weights quota S ↔ ∃ i, rows i = S) (X M : Finset (Fin k)) (x : Fin 3 ↪ Fin k) (not_in : ∀ i, x i ∉ X) (in_M : ∀ i, x i ∈ M) (lose : ¬ winning weights quota X) (win : ∀ i, winning weights quota (insert (x i) X)) (hM : minimalWinner weights quota M) : ∃ j : Fin 3, 2 < (changes (fun i c => decide (c ∈ rows i)) (x j)).card",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13380,6 +13443,19 @@
       "statement_id": "sha256:0c1526e40b2916c6e7cd56f340a026c36ae60783c2184e556150ae0e880ceac9",
       "line": 483,
       "signature": "theorem tree_rectangle_tick_spec {k m : Nat} (tree : TreeCoordinates.Tree m) (D r : Nat) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : treeTick tree D r M rows = rectangleTick D r M rows ∧ visits tree (groupedColumns M r rows) ≤ (6 * (groupList M).length + 2) * ∏ j : Fin m, ((r / 2) * ((((rows (tree.parent j)).val \\ (rows j.succ).val).card) + (((rows j.succ).val \\ (rows (tree.parent j)).val).card)) + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder.grouped_two_change_order_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoChangeCoverOrder.grouped_two_change_order_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e35ba608904f4331e688958fb166e43f16188150b99341c7a9c64ff06514d4d2",
+      "line": 416,
+      "signature": "theorem grouped_two_change_order_iff {k n : ℕ} (cover : Finset (Finset (Fin k))) (size : cover.card = n + 3) (small : ∀ g : ↥(groups cover), ∃ b, (membershipSide cover g b).card ≤ 2) : (∃ order : Fin (n + 3) ≃ ↥cover, ∀ g, (changes (groupMember order) g).card ≤ 2) ↔ (∀ v, ((forcedNeighbors cover).neighborSet v).ncard ≤ 2) ∧ ((forcedNeighbors cover).IsAcyclic ∨ ∃ order : Fin (n + 3) ≃ ↥cover, (forcedNeighbors cover).comap order = cycleGraph (n + 3))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36476,6 +36552,58 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTerm.Term.no_reset_identity_selection",
+      "kind": "theorem",
+      "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
+      "line": 63,
+      "signature": "theorem no_reset_identity_selection (t : Term Unit) : ¬ (affineCode (t.eval (fun _ => constant (cellCode.symm 0))) = 0 ∧ affineCode (t.eval (fun _ => constant (cellCode.symm 21))) = 1344)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTerm.Term.scale_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
+      "line": 51,
+      "signature": "theorem scale_congr {ι : Type*} (t : Term ι) {ρ σ : ι → Affine} (h : ∀ i, (ρ i).scale = (σ i).scale) : (t.eval ρ).scale = (t.eval σ).scale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermLocality.WordTerm.eval_axis_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:132f088e533ca9e66d6fcd8bf729e0d477cbd61dff26934bb9550f7fe239bb1b",
+      "line": 54,
+      "signature": "theorem WordTerm.eval_axis_congr (t : WordTerm Var) (i : Fin 3) (u v : Var → Affine) (agree : ∀ x, axisPair i (u x) = axisPair i (v x)) : axisPair i (t.eval u) = axisPair i (t.eval v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermLocality.exchange_not_represented",
+      "kind": "theorem",
+      "statement_id": "sha256:132f088e533ca9e66d6fcd8bf729e0d477cbd61dff26934bb9550f7fe239bb1b",
+      "line": 69,
+      "signature": "theorem exchange_not_represented (t : WordTerm Unit) : ¬ ∀ f : Affine, t.eval (fun _ => f) = exchangeFirstTwo f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/AxisWalshAlgebra.axisForwardWalshImage_iff_lowerBlock": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisWalshAlgebra",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.axisForwardWalshImage_iff_lowerBlock",
@@ -36871,6 +36999,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.nand_logicWord": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.HalfwordControl.nand_logicWord",
+      "kind": "theorem",
+      "statement_id": "sha256:b399e7993c086907a2579dc3b048de6a4642abf94220609031842a2f4a47d598",
+      "line": 55,
+      "signature": "theorem nand_logicWord (x y : Bool) : nand (logicWord x) (logicWord y) = logicWord (!(x && y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.select_logicWord": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.HalfwordControl.select_logicWord",
+      "kind": "theorem",
+      "statement_id": "sha256:b399e7993c086907a2579dc3b048de6a4642abf94220609031842a2f4a47d598",
+      "line": 42,
+      "signature": "theorem select_logicWord (c : Bool) (a b : Affine) : let branch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension.affineMonoidAlgebraHom_dimensions": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/ImageDimension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineMonoidAlgebraHom_dimensions",
@@ -36891,6 +37045,97 @@
       "statement_id": "sha256:e407599b592a34a5220943db3864ac75ed82166c91df6775effab6c0e11435a3",
       "line": 260,
       "signature": "theorem mem_affineCoefficients_iff_walsh_support (K : Type*) [Field K] [CharZero K] (M : Matrix Cell Cell K) : M ∈ LinearMap.range (affineCoefficients K) ↔ ∀ i j, ¬ SupportIncluded i j → walshCoordinatesOver K M i j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.eval_rectangle": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoCompositionControl.Term.eval_rectangle",
+      "kind": "theorem",
+      "statement_id": "sha256:a690ef71d4e9b0cfc95a478da84bd29c17f864743682f91abec08503b2ecb4ff",
+      "line": 41,
+      "signature": "theorem Term.eval_rectangle (t : Term Var) (a b c d : Var → Affine) (corner : ∀ i, wordXor (a i) (d i) = wordXor (b i) (c i)) : wordXor (t.word.eval a) (t.word.eval d) = wordXor (t.word.eval b) (t.word.eval c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.nand_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoCompositionControl.nand_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:a690ef71d4e9b0cfc95a478da84bd29c17f864743682f91abec08503b2ecb4ff",
+      "line": 59,
+      "signature": "theorem nand_unrepresentable (t : Term Bool) : ¬ ∀ x y : Bool, t.word.eval (input x y) = logicWord (!(x && y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.select_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoCompositionControl.select_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:a690ef71d4e9b0cfc95a478da84bd29c17f864743682f91abec08503b2ecb4ff",
+      "line": 74,
+      "signature": "theorem select_unrepresentable (t : Term (Fin 3)) : ¬ ∀ (c : Bool) (a b : Affine), t.word.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.eval_ontoAffineTerm": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoExchangeControl.eval_ontoAffineTerm",
+      "kind": "theorem",
+      "statement_id": "sha256:369bd842ae61d7a2507c668a1a794ac5b1fd80aea74b53d4a0a7e9626832fab1",
+      "line": 41,
+      "signature": "theorem eval_ontoAffineTerm (t : WordTerm Var) (h : withoutExchange t) (input : Var → Affine) : (ontoAffineTerm t).eval input = t.eval input",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.nand_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoExchangeControl.nand_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:369bd842ae61d7a2507c668a1a794ac5b1fd80aea74b53d4a0a7e9626832fab1",
+      "line": 61,
+      "signature": "theorem nand_unrepresentable (t : WordTerm (Fin 2)) (h : withoutExchange t) : ¬ ∀ x y : Bool, t.eval (fun i => ![logicWord x, logicWord y] i) = logicWord (!(x && y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.select_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.NoExchangeControl.select_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:369bd842ae61d7a2507c668a1a794ac5b1fd80aea74b53d4a0a7e9626832fab1",
+      "line": 78,
+      "signature": "theorem select_unrepresentable (t : WordTerm (Fin 3)) (h : withoutExchange t) : ¬ ∀ (c : Bool) (a b : Affine), t.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor.affineCode_wordXor": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.PackedWordXor.affineCode_wordXor",
+      "kind": "theorem",
+      "statement_id": "sha256:a67984c6c0b5b135b44cd621adfee33ca59fe2bc00e1c8bca3514a82da520190",
+      "line": 55,
+      "signature": "theorem affineCode_wordXor (f g : Affine) : (affineCode (wordXor f g)).val = (affineCode f).val ^^^ (affineCode g).val",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36943,6 +37188,31 @@
       "statement_id": "sha256:78c1ae10c39acf4fa490fc233b2f341edda722c5c5299411011c5955859a33ca",
       "line": 268,
       "signature": "theorem liftMonoid_divides_regularResetWreath : (∃ j : liftMonoid (K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.nand_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.RestrictedControl.nand_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:ccb0620329f7409e968f649bacc0ddb55623b61f07916eb417de7da7ec8efae2",
+      "line": 121,
+      "signature": "theorem nand_unrepresentable (t : Term Bool) : ¬ ∀ x y : Bool, t.word.eval (fun i => logicWord (if i then y else x)) = logicWord (!(x && y))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.select_unrepresentable": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.RestrictedControl.select_unrepresentable",
+      "kind": "theorem",
+      "statement_id": "sha256:ccb0620329f7409e968f649bacc0ddb55623b61f07916eb417de7da7ec8efae2",
+      "line": 145,
+      "signature": "theorem select_unrepresentable (t : Term (Fin 3)) : ¬ ∀ (c : Bool) (a b : Affine), t.word.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -37008,6 +37278,32 @@
       "statement_id": "sha256:2cd5743d27e6839864af63d539d731436c0c29240e6512e851e163e633d06a69",
       "line": 284,
       "signature": "theorem walsh_sector_cardinality (s : Sector) : Fintype.card (SectorBasis s) = (if s.1 then 1 else 3) * (if s.2.1 then 1 else 3) * (if s.2.2 then 1 else 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.XorFromComposition.eliminating_xor",
+      "kind": "theorem",
+      "statement_id": "sha256:57775eab629f25470476c6abf5c4352b77a008ee742fa9b608a0c9b2abcd42fa",
+      "line": 109,
+      "signature": "theorem eliminating_xor (t : WordTerm Var) : withoutXor (eliminateXor t) ∧ ∀ input, (eliminateXor t).eval input = t.eval input",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.xorTerm_eval": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.XorFromComposition.xorTerm_eval",
+      "kind": "theorem",
+      "statement_id": "sha256:57775eab629f25470476c6abf5c4352b77a008ee742fa9b608a0c9b2abcd42fa",
+      "line": 75,
+      "signature": "theorem xorTerm_eval (left right : WordTerm Var) (input : Var → Affine) : (xorTerm left right).eval input = wordXor (left.eval input) (right.eval input)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

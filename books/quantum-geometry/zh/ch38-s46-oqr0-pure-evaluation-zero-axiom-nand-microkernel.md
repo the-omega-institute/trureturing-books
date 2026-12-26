@@ -59,7 +59,7 @@
 零外加公理的纯求值假言推理涌现（`OMEGA//OQR-0` · `pure-eval-modus-ponens-emergence`）：每阶段以两枚 `NAND` 门在单线非常量切口（或空常量切口）上直接求值，先将重言式 $P$ 并入 $\mathsf{Const}_1$ 类，再将 $P \to Q$ 并入 $Q$ 所属等价类（`NUM` / `MODEL`）。
 :::
 
-一次真值表求值与带类型的证明检查各有输入约定。[§38.59.1.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-typed-sk) 的三个标注项都擦除为同一棵 $S\,K\,K$ 树，其中两个通过检查且类型不同，第三个被拒绝。类型检查器使用原标注和上下文。
+一次真值表求值与带类型的证明检查各有输入约定。[§38.59.1.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-typed-sk) 的三个标注项都擦除为同一棵 $S\,K\,K$ 树，其中两个通过检查且类型不同，第三个被拒绝。类型检查器使用原标注和上下文。 [六态机的停机观察](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-word-network-type-observation)同样无法区分前两个通过检查的类型。
 
 ---
 

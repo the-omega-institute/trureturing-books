@@ -109,7 +109,9 @@ $$
 
 例如，对所有 $y$ 都有 $42\star y=42$。[全称 $K$ 律](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-total-application-k-law)要求同一个 $K$ 将每个 $x$ 送到值为 $x$ 的左吸收元，其中 $x$ 也可取单位元 $1344$。
 
-**固定项与控制（手工推导）。** 固定同一棵表达式树，叶子可用任意固定字和输入变量。输入 $x$ 以 $D(x)=(0,x)$ 送入；内部节点可用 $\star$ 与整字异或。常量和变量的高半字都与普通输入的值无关；复合取两个子项高半字的逐轴积，异或逐位取两个子项的高半字。逐节点归纳，输出的高半字恒定。因此同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
+<a id="ch38-fixed-term-multiplier-invariant"></a>
+
+**[固定表达式保持高半字相等](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr)。** 固定一棵有限表达式树，叶子可用任意固定字和变量，内部节点可用 $\star$ 与整字异或。比较给同一组变量赋仿射字的两次赋值，假设每个变量在两次赋值里的高半字都相同。常量当然相同。在复合节点，高半字是两个子项高半字的逐轴积。在异或节点，高半字是两者的逐位异或。逐节点归纳可得两次输出的高半字相同。普通输入 $D(x)=(0,x)$ 的高半字总是相同。[两码推论](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection)指出，同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
 
 低半字仍可随输入变化。只用 $\star$ 时，给定 $n$ 个数据输入，低半字恰为常量 $b$ 或 $b\oplus(a\odot_4 x_i)$；三个轴共用同一个变量索引 $i$。复合 $g\star f$ 的低半字为 $a_g\odot_4 b_f\oplus b_g$。若左子项 $g$ 含普通变量，则 $a_g=0$，只留下 $g$ 的低半字；若 $g$ 无变量，便只对 $f$ 的低半字作固定仿射变换。反过来，$D(b)$ 与 $(a,b)\star D(x_i)$ 实现这两种形式。允许整字异或后，低半字恰为 $b\oplus\bigoplus_{i=1}^{n}(a_i\odot_4 x_i)$，复合和异或分别保持这一形式，且可将各项 $(a_i,0)\star D(x_i)$ 与 $D(b)$ 异或实现。空输入只给常量；异或可使同一变量出现两次后抵消，也可使两个不同变量同时影响输出。在 $\{0,21\}^2$ 上，任何这样的仿射和的四角值异或为 $0$，而普通字 NAND 的四角值异或为 $21$。
 
@@ -147,15 +149,19 @@ $$
 闭合复合 $H_2 \star H_1$ 与左右角色互换（`NUM` / `MODEL`）：自琥珀色“输入”（$x = 3$）起，青色“第一步”经 $H_1 = 42$ 抵 $42$，品红“第二步”经 $H_2 = 2730$ 抵 $21$，中性浅白“直达”弧以单码 $2730 \star 42 = 21$ 直抵同一点（$64 / 64$）；点击交换可反转 $42 \star 2730 = 42$ 或检验 $2730 \star 2730 = 4053$。
 :::
 
-若额外允许交换两半 $R(a,b)=(b,a)$，同一表达式 $R(D(c))$ 在 $c=0,21$ 时分别给出 $0,1344$。对任意两字 $A,B$，选择式 $A\oplus(R(D(c))\star(A\oplus B))$ 在两种控制码下分别返回 $A,B$。取 $A=42$、$B=2730$，再将选出的字作用于普通字 $42$，依次得到 $42,21$。普通字 NAND 可写成 $D(21)\oplus(R(D(c))\star D(y))$，在 $(c,y)=(0,0),(0,21),(21,0),(21,21)$ 上分别得到 $21,21,21,0$。交换只搬动同一轴的两份分量；在 $\star$、整字异或和 $R$ 下，一条轴的输出只依赖输入的同一轴。
+<a id="ch38-halfword-selector"></a>
 
-交换两次恢复原字。若省去交换，取 $c=21$、$A=42$、$B=2730$，该式输出 $63$，与应选出的 $2730$ 不同。若颠倒复合次序，取 $c=0$、$A=0$、$B=21$，输出 $21$，而原式输出 $0$。同值分支 $A=B$ 时，异或差为 $0$，原式在两个合法控制码上都返回该字。若将控制码改为 $c=1$，取 $A=0$、$B=21$，原式返回第三个码 $1$。
+若额外允许交换两半 $R(a,b)=(b,a)$，同一表达式 $R(D(c))$ 在 $c=0,21$ 时分别给出 $0,1344$。对任意两字 $A,B$，[整字选择式](lean:D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.select_logicWord) $A\oplus(R(D(c))\star(A\oplus B))$ 在两种控制码下分别返回 $A,B$。取 $A=42$、$B=2730$，再将选出的字作用于普通字 $42$，依次得到 $42,21$。[普通字 NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.nand_logicWord)可写成 $D(21)\oplus(R(D(c))\star D(y))$，在 $(c,y)=(0,0),(0,21),(21,0),(21,21)$ 上分别得到 $21,21,21,0$。交换只搬动同一轴的两份分量；在 $\star$、整字异或和 $R$ 下，一条轴的输出只依赖输入的同一轴。
+
+[整字编码的异或等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor.affineCode_wordXor)把逐坐标加法与两个完整码的逐位异或对应起来。交换两次恢复原字。若省去交换，取 $c=21$、$A=42$、$B=2730$，该式输出 $63$，与应选出的 $2730$ 不同。若颠倒复合次序，取 $c=0$、$A=0$、$B=21$，输出 $21$，而原式输出 $0$。同值分支 $A=B$ 时，异或差为 $0$，原式在两个合法控制码上都返回该字。若将控制码改为 $c=1$，取 $A=0$、$B=21$，原式返回第三个码 $1$。
 
 <a id="ch38-minimal-affine-control-bases"></a>
 
 这里在给定三种原语中按包含关系比较极小集合。下述各目标的极小集合均唯一，因此也有最少的原语数。在 $\{\star,\oplus,R\}$ 的子集中，两种常量约定下，产生指定控制码的唯一包含极小集合均为 $\{R\}$。单独把 $R$ 作用在输入字上，就把 0 和 21 变为 0 和 1344。去掉 $R$ 后，项的求值[与固定仿射项的求值相同](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.eval_ontoAffineTerm)，因此即使允许任意固定字，[乘子障碍](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection)也排除这种转换。若允许所有固定字，NAND 与全字选择的唯一包含极小集合都是 $\{\star,R\}$。例如，取固定字 $U=(21,21)=1365$，令 $T(D(x))=R(U\star R(D(x)))=(21,x)$，便有 $T(D(x))\star D(y)=D(x\oplus y)$。用 $\star D(0)$ 读取低半字，用交换再读取高半字，分别相加后用 $T(D(b))\star R(D(a))=(a,b)$ 重装，即可[合成整字异或](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.xorTerm_eval)。[递归替换每个异或节点](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor)保持任意赋值的结果，因此选择与 NAND 都可只用复合和交换。删去 $R$ 时，高半字不变量排除[全字选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.select_unrepresentable)，低半字仿射形式排除 [NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoExchangeControl.nand_unrepresentable)。删去 $\star$ 时，余下操作保持[异或平行四边形等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.eval_rectangle)，因而[排除 NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.nand_unrepresentable)。若[全字选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/NoCompositionControl.select_unrepresentable)成立，在 $D(21)$ 和 $D(21)\oplus D(y)$ 之间选取也会给出 NAND。
 
-只给常量 $0,21$ 并删去异或时，把变量也限制在 $0,21$ 两码上作反例。在这个输入切片上，每轴的两分量只会在 $(0,0),(0,1),(1,0)$ 三态中变化。按 $(0,0)$ 低于其余两态、其余两态不可比的偏序，$\star$ 对两输入单调，$R$ 也单调，故所有固定项单调。[NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.nand_unrepresentable) 在一输入固定为 $21$ 时随另一输入从 $0$ 到 $21$ 反而从 $21$ 降到 $0$；在 [$21$ 与 $0$ 间的受控选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.select_unrepresentable)也有同样的下降。能在任意两字之间选择的式子也必须通过这对固定分支的检验。因此这组常量下 NAND 与全字选择的极小集合都是 $\{\star,\oplus,R\}$。上述结论固定编码和候选原语，跨轴传递还需另加能力。例如交换第 $0$、$1$ 轴会把原先第 $0$ 轴相同的输入字 $0$、$4$ 分别送到 $0$、$1$。
+只给常量 $0,21$ 并删去异或时，把变量也限制在 $0,21$ 两码上作反例。在这个输入切片上，每轴的两分量只会在 $(0,0),(0,1),(1,0)$ 三态中变化。按 $(0,0)$ 低于其余两态、其余两态不可比的偏序，$\star$ 对两输入单调，$R$ 也单调，故所有固定项单调。[NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.nand_unrepresentable) 在一输入固定为 $21$ 时随另一输入从 $0$ 到 $21$ 反而从 $21$ 降到 $0$；在 [$21$ 与 $0$ 间的受控选择](lean:D5/S3/Quantum/Algebra/AffineWalsh/RestrictedControl.select_unrepresentable)也有同样的下降。能在任意两字之间选择的式子也必须通过这对固定分支的检验。因此这组常量下 NAND 与全字选择的极小集合都是 $\{\star,\oplus,R\}$。上述结论固定编码和候选原语，跨轴传递还需另加能力。[换轴例](#ch38-word-axis-locality)说明哪种新增运算会打破逐轴局部性。
+
+
 
 ### 38.58.2.3 闭合 4096 状态变换幺半群与同像同一律五元组模型定义 {#sec-ch38-58-2-3}
 
@@ -172,6 +178,10 @@ $$
 ---
 
 ## 38.58.3 `(3 + 1)³ × 64 = 4096` 四级秩谱、`2730` 与 `42` 的双面解剖、十通道核验与认识论封账 {#sec-ch38-58-3}
+
+<a id="ch38-word-axis-locality"></a>
+
+**[交换两半保持逐轴局部性](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr)。** 对同一固定项的两组赋值，假设每个变量在第 $i$ 轴上的两分量相同。固定常量在该轴上自然相同。复合、异或和半字交换只用对应的输入分量计算第 $i$ 轴，因此两次输出在该轴上相同。[交换第 0、1 轴](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented)会打破此不变量。输入字码 `0`、`4` 在第 0 轴上的分量对相同，交换后字码 `0`、`1` 在该轴上有别。[八原胞耦合](#ch38-original-eight-cell-transport)作用在另一个含八个原胞的载体上。
 
 ### 38.58.3.1 `[1728, 1728, 576, 64]` 四级秩分解：在同一闭合幺半群内统一可逆演化与投影坍缩 {#sec-ch38-58-3-1}
 
