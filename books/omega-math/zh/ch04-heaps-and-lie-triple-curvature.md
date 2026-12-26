@@ -24,7 +24,9 @@ $$
 若 $\mathcal{M}$ 同时配备对称映射 $\kappa : \mathcal{M}^2 \to \mathbb{R}$，满足外延分离 $\kappa(x, y) = 1 \iff x = y$、非负性 $\kappa(x, y) \ge 0$、双侧迁移不变性 $\kappa([x, u, v], [y, u, v]) = \kappa([u, v, x], [u, v, y]) = \kappa(x, y)$，以及对任意有限点列与实系数成立格拉姆半正定性 $\sum_{i,j} c_i c_j \kappa(x_i, x_j) \ge 0$，则称 $(\mathcal{M}, [-, -, -], \kappa)$ 为**三元比较结构**。
 :::
 
-这套三元语法彻底抹除了“谁是单位元 $\mathbf{1}$”的特权：载体上的每一点都彼此平权。唯有当某位观察者临时选定一点 $o \in \mathcal{M}$ 作为自己的观测切面时，三元流群才在其脚下诱导出一座标准的群结构 `groupAt o`，并且原始三元迁移与迭代流群点反射在这座定基群里各自还原为精确的乘逆公式与整数幂次。
+定义中的三元比较结构对应冻结的 Lean 结构 [`TernaryComparison`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison)：消去律、外结合律与读数的各条要求逐条相同，只是 Lean 结构不要求载体非空。它建立在 Mathlib 上，读数取实数，冻结行记有 `propext`、`Classical.choice` 和 `Quot.sound` 三条公理。
+
+这套三元语法彻底抹除了“谁是单位元 $\mathbf{1}$”的特权：载体上的每一点都彼此平权。唯有当某位观察者临时选定一点 $o \in \mathcal{M}$ 作为自己的观测切面时，三元流群才在其脚下诱导出一座标准的群结构 `groupAt o`，并且原始三元迁移与迭代流群点反射在这座定基群里各自还原为精确的乘逆公式与整数幂次。下面定理中的“无条件”指对元素没有额外前提；所引两条声明都建立在上述实值结构上，冻结行同样记有这三条公理，不属于零公理层。
 
 ::: {.theorem #thm-ch04-anchored-heap-and-reflection title="定基群分解与迭代流群反射幂次律" lean="D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow"}
 设 $(\mathcal{M}, [-, -, -], \kappa)$ 为三元比较结构，任取基点 $o \in \mathcal{M}$。定义诱导二元积 $x \star_o z := [x, o, z]$ 与诱导逆元 $x^{-1_o} := [o, x, o]$，则 $(\mathcal{M}, \star_o, o)$ 构成以 $o$ 为单位元的群（记为 `groupAt o`），并且以下两条恒等式对一切元素无条件成立：
@@ -696,7 +698,7 @@ $$
 
 ## 4.4 旋量射线核、霍普夫投影与双侧两点齐性
 
-当有理载体 `PythSpinor` 经单向嵌入投入连续单位四元数群 $\mathrm{Sp}(1) = \{q \in \mathbb{H} : \lVert q\rVert = 1\}$ 时，上面构造的代数结构与量子力学的复二维旋量、布洛赫球面霍普夫纤维以及整个三维球面的等距对称群严丝合缝地咬合在一起。以下冻结定理把三条核心纽带钉死在内核层面上。
+当有理载体 `PythSpinor` 经单向嵌入投入连续单位四元数群 $\mathrm{Sp}(1) = \{q \in \mathbb{H} : \lVert q\rVert = 1\}$ 时，上面构造的代数结构与量子力学的复二维旋量、布洛赫球面霍普夫纤维以及整个三维球面的等距对称群严丝合缝地咬合在一起。以下冻结定理把三条核心纽带钉死在内核层面上。它们都建立在 Mathlib 的实四元数上，不属于零公理层：前两款所引声明的冻结行记有 `propext`、`Classical.choice` 和 `Quot.sound`；第 3 款所引声明的冻结行没有公理测量，以这三条标准公理为许可上界。
 
 ::: {.theorem #thm-ch04-ray-kernel-hopf-and-homogeneity title="旋量射线核的玻恩权重与霍普夫等同，及双侧平移两点齐性" lean="D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq"}
 在单位四元数群 $\mathrm{Sp}(1) \subset \mathbb{H}$ 上取标准实内积 $\langle -, -\rangle$ 与旋量比较读数 $\kappa(x, y) := \frac{1 + \langle x, y\rangle}{2}$。定义霍普夫像 $h(x) := x\,\mathbf{i}\,\bar{x}$、两项射线核
@@ -725,7 +727,7 @@ $$
 第 1、2 款的核心恒等式均为逐分量四次多项式展开：由 $2\kappa(x, y) - 1 = \langle x, y\rangle$ 知 $R(x, y) = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2$；展开四元数坐标验证 $s(q\mathbf{i}) = \hat{\mathbf{i}}\,s(q)$ 以及 $\lvert\langle s(x), s(y)\rangle_{\mathbb{C}}\rvert^2 = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \operatorname{Tr}(P_{s(y)} P_{s(x)})$，同时验证齐次四元数恒等式 $\langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \frac{1}{2}(\lVert x\rVert^2\lVert y\rVert^2 + \langle x\mathbf{i}\bar{x}, y\mathbf{i}\bar{y}\rangle)$，代入单位范数即得霍普夫形式。第 3 款记 $u := \bar{x}y$ 与 $u' := \bar{x}'y'$。由 $\kappa(x, y) = \kappa(x', y')$ 知 $\operatorname{Re}(u) = \langle x, y\rangle = \langle x', y'\rangle = \operatorname{Re}(u')$，故纯虚部满足 $\lVert\operatorname{Im}(u)\rVert = \lVert\operatorname{Im}(u')\rVert$。三维球面上的伴随旋转传递作用给出单位四元数 $c \in \mathrm{Sp}(1)$ 使 $c u \bar{c} = u'$；取 $p := x' c \bar{x}$ 与 $q := \bar{c}$，直接乘开即得 $p x q = x' c \bar{c} = x'$ 与 $p y q = x' c u \bar{c} = x' u' = y'$。完整证明由 Lean 内核检查。
 :::
 
-第 3 款的反向同样成立：双侧平移 $z \mapsto pzq$ 总保持 $\kappa$（[`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)）。因此 $\kappa(x, y) = \kappa(x', y')$ 当且仅当某个双侧平移同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$，$\kappa$ 的值完全分类了点对在双侧平移下的轨道。
+第 3 款的反向同样成立：双侧平移 $z \mapsto pzq$ 总保持 $\kappa$（[`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)，同样建立在 Mathlib 上，冻结行没有公理测量，以三条标准公理为许可上界）。因此 $\kappa(x, y) = \kappa(x', y')$ 当且仅当某个双侧平移同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$，$\kappa$ 的值完全分类了点对在双侧平移下的轨道。
 
 读者可以在下方交互实验卡中亲手拨动球极—凯莱提升 $\Phi(a, b, c, d)$ 的整数输入并逐拍推进 `g120_spin = (1, 1, 1, 1; 2)` 的六拍 $720^\circ$ 双覆叠轨道（[@thm-ch04-g120-spin-six-beat-orbit]）：实时核验每枚提升旋量均严丝合缝地满足毕达哥拉斯模方方程 $w^2 + x^2 + y^2 + z^2 = r^2$，并在第 $3$ 拍（空间旋转满 $360^\circ$）直观看到有号旋量核跌至 $\kappa_{\mathrm{spin}} = 0$ 而二次核桥 $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ 已折回 $1$，直至第 $6$ 拍（$720^\circ$）才真正闭环回归 $+1$。
 

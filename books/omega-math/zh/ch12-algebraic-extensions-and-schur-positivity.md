@@ -159,6 +159,8 @@ $$
    N(\varphi^n) \;=\; N(\varphi)^n \;=\; (-1)^n \quad \Longrightarrow \quad F_{n-1}^2 + F_{n-1}F_n - F_n^2 \;=\; F_{n+1}F_{n-1} - F_n^2 \;=\; (-1)^n.
    $$
 
+   这条范数律在整系数环 $\mathbb{Z}[\varphi]$ 上还有两条冻结声明。[`norm_pow`](lean:D5/S0/Carrier/NormPowers.D5.S0.Carrier.norm_pow) 对每个 $x \in \mathbb{Z}[\varphi]$ 与每个自然数 $n$ 给出 $N(x^n) = N(x)^n$。[`norm_phiUnit_zpow`](lean:D5/S0/Carrier/Powers/IntegerPowerNorm.D5.S0.Carrier.Powers.norm_phiUnit_zpow) 则把指数放宽到一切整数 $n$，证明 $N(\varphi^n) = (-1)^{\lvert n\rvert}$，其中负幂 $\varphi^{-k}$ 指 $\varphi^{-1} = \varphi - 1$ 的 $k$ 次幂；例如 $\varphi^{-1} = (-1, 1)$ 的范数为 $1 - 1 - 1 = -1$，$\varphi^{-2} = (2, -1)$ 的范数为 $4 - 2 - 1 = 1$。两条声明的严格端记录均为 `strict_omega.axioms: []`，官方端记有 `propext`。下面定理第 2 款的 `phi_power_norm` 讲的是有理系数的 `QPhi`，指数为自然数，与它们并列。
+
 3. **无三角函数的五角切比雪夫精确闭合**：无需调用 $\cos(\pi/5)$ 或 $\cos(2\pi/5)$，直接分解五阶第一类切比雪夫多项式 $T_5(x) = 16x^5 - 20x^3 + 5x$（`手工推导`）：
 
    $$

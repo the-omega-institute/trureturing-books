@@ -228,7 +228,7 @@ $$
 
 ## 13.4 可判定幺半群中的可执行素因子剥离
 
-有限算术构造的威力远不止于有理数约分。当我们已知某个离散对称算子或旋转元素 $x$ 在可判定幺半群 $G$ 中满足回归关系 $x^m = 1$（$m > 0$），却想知道它的**精确最小周期（阶）** $\operatorname{orderOf}(x)$ 时，根本不需要穷举 $1, 2, \dots, m$ 全部指数——只要手头有一份涵盖 $m$ 全部素因子的有限列表 $P$，对列表中每个因子 $p$ 反复检验“删去一个 $p$ 后是否仍满足 $x^{n/p} = 1$”，便能在有限次幂检验后分毫不差地剥离出精确阶！
+有限算术构造的威力远不止于有理数约分。当我们已知某个离散对称算子或旋转元素 $x$ 在可判定幺半群 $G$ 中满足回归关系 $x^m = 1$（$m > 0$），却想知道它的**精确最小周期（阶）** $\operatorname{orderOf}(x)$ 时，根本不需要穷举 $1, 2, \dots, m$ 全部指数——只要手头有一份涵盖 $m$ 全部素因子的有限列表 $P$，对列表中每个因子 $p$ 反复检验“删去一个 $p$ 后是否仍满足 $x^{n/p} = 1$”，便能在有限次幂检验后分毫不差地剥离出精确阶！与上一节的既约分母公式和列长上界一样，下面的定理建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。
 
 ::: {.theorem #thm-ch13-strip-factors-correct title="可判定幺半群中素因子剥离取阶的正确性" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"}
 设 $G$ 为带可判定等号（`DecidableEq`）的幺半群，$x \in G$，$m \in \mathbb{N}$ 满足 $0 < m$ 且 $x^m = 1$。设有限自然数列表 $P : \mathrm{List}\,\mathbb{N}$ 覆盖 $m$ 的全部素因子（即对任意素数 $p$，若 $p \mid m$ 则 $p \in P$；列表允许含重复项或无关自然数）。定义单因子剥离函数 $\operatorname{stripFactor}(x, p, n)$：当 $1 < p$、$0 < n$、$p \mid n$ 且 $x^{n/p} = 1$ 时递归计算 $\operatorname{stripFactor}(x, p, n/p)$，否则返回 $n$；再按列表顺序折叠定义 $M := \operatorname{stripFactors}(x, P, m)$。则恒有
@@ -278,7 +278,7 @@ $$
 全过程仅动用 `OmegaInit` 与 `OmegaMath` 中的自然数归纳算术，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
-当外围分析需要将该整数预算接入经典实分析中的韦伊—布尔诺尔（Weil–Burnol）主界时，第二层经典 `Mathlib` 冻结库中的 `BurnolRationalDepthBudget` 给出了与上述零公理核心平行的 `Init`/`Mathlib` 版本（`rationalQuarterDepth_integer_sound`）及其单向无极限实数影子转移（`rationalQuarterDepth_real_sound`）：
+当外围分析需要将该整数预算接入经典实分析中的韦伊—布尔诺尔（Weil–Burnol）主界时，第二层经典 `Mathlib` 冻结库中的 `BurnolRationalDepthBudget` 给出了与上述零公理核心平行的 `Init`/`Mathlib` 版本（`rationalQuarterDepth_integer_sound`）及其单向无极限实数影子转移（`rationalQuarterDepth_real_sound`）。这两条声明都建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界：
 
 ::: {.theorem #thm-ch13-quarter-depth-integer title="四分深度预算的精确整数严格不等式" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound"}
 对自然数 $c, d, p, q \in \mathbb{N}$，定义可执行整数深度函数

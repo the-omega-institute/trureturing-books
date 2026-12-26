@@ -24,7 +24,7 @@ $$
 
 本章在[第三章](ch03-canonical-ternion-manifold.md)与[第四章](ch04-heaps-and-lie-triple-curvature.md)讨论的经典紧群模型 $S^3(1)\cong\mathrm{SU}(2)$ 上做调和分析。$S^3$ 紧致无外、欧拉示性数为零、处处可平行化且自带非阿贝尔群与流群乘法。波函数绕球面闭合一周必须严丝合缝咬合相位，因此其对偶谱自动从连续无界的实直线收缩为离散的半整数自旋阶梯 $j \in \{0, \frac{1}{2}, 1, \frac{3}{2}, 2, \dots\}$。
 
-在紧拓扑群表示分析的经典阴影层中，离散自旋阶梯本身是文献结果（[@rem-ch10-peter-weyl-su2-literature]），它所依托的三块一般性基石已由 Lean 内核验证。首先，紧群上的有限维幺正表示足以分辨单位元附近的任意微小尺度。
+在紧拓扑群表示分析的经典阴影层中，离散自旋阶梯本身是文献结果（[@rem-ch10-peter-weyl-su2-literature]），它所依托的三块一般性基石已由 Lean 内核验证。这三条定理与本节稍后引用的矩阵元正交关系都建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。首先，紧群上的有限维幺正表示足以分辨单位元附近的任意微小尺度。
 
 ::: {.theorem #thm-ch10-unitary-kernel-separation title="紧群单位元邻域的有限维幺正核分离" lean="D5/S3/Quantum/Analysis/CompactGroups/UnitaryRepresentationKernel.exists_unitaryRep_ker_subset"}
 设 $G$ 为紧拓扑群，$U \subseteq G$ 为单位元 $1$ 的任意邻域。则存在自然数 $n \in \mathbb{N}$ 与连续有限维幺正矩阵表示 $\rho : G \to U(n, \mathbb{C})$，使得 $\rho$ 的核完全落入 $U$ 内：对一切 $g \in G$，若 $\rho(g) = I_n$，则必有 $g \in U$。
@@ -131,7 +131,7 @@ $$
 
 ## 10.3 偶次切比雪夫多项式 $E_n(\kappa)$：彻底清除全部整数自旋壳的根号 {#sec-ch10-even-chebyshev-kernels}
 
-为什么第二类切比雪夫多项式会从三维三元数流群里自然长出来，而不是我们从教科书里生搬硬套进来的？因为流群的等步反射递推本身就是切比雪夫多项式的母引擎。下面这条已经 Lean 内核验证的等价定理，将四元数三次流群反射与两类切比雪夫多项式彻底锁死为同一件事。
+为什么第二类切比雪夫多项式会从三维三元数流群里自然长出来，而不是我们从教科书里生搬硬套进来的？因为流群的等步反射递推本身就是切比雪夫多项式的母引擎。下面这条已经 Lean 内核验证的等价定理，将四元数三次流群反射与两类切比雪夫多项式彻底锁死为同一件事。它讨论的是实四元数，属于建立在 `Mathlib` 上的经典层，公理记录为 `propext`、`Classical.choice` 和 `Quot.sound`；本节后面的整系数恒等式另有声明，严格端为零公理。
 
 ::: {.theorem #thm-ch10-heap-chebyshev-recurrence title="四元数流群反射递推与切比雪夫多项式的等价性" lean="D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev"}
 设 $x : \mathbb{N} \to \mathbb{H}[\mathbb{R}]$ 为实四元数序列，记首步实内积 $c := \langle x_0, x_1\rangle_{\mathbb{R}}$，并约定 $U_{-1} := 0$。则 $x$ 满足单位归一化与三次流群反射递推
