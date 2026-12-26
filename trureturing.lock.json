@@ -38100,6 +38100,58 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.cycle_not_represented_with_first_two_exchange",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 177,
+      "signature": "theorem cycle_not_represented_with_first_two_exchange (t : Term Unit) : ¬ ∀ a : Affine, t.eval exchangeFirstTwo (fun _ => a) = cycleAxes a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.cycle_not_represented_without_route",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 140,
+      "signature": "theorem cycle_not_represented_without_route (t : Term Unit) (h : t.omits .route) : ¬ ∀ a : Affine, t.eval cycleAxes (fun _ => a) = cycleAxes a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.swap_not_represented_without_swap": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.swap_not_represented_without_swap",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 116,
+      "signature": "theorem swap_not_represented_without_swap (t : Term Unit) (h : t.omits .swap) : ¬ ∀ a : Affine, t.eval cycleAxes (fun _ => a) = swap a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.xor_not_represented_without_comp": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.xor_not_represented_without_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 73,
+      "signature": "theorem xor_not_represented_without_comp (t : Term (Fin 2)) (h : t.omits .comp) : ¬ ∀ a : Fin 2 → Affine, t.eval cycleAxes a = wordXor (a 0) (a 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermLocality.WordTerm.eval_axis_congr",
