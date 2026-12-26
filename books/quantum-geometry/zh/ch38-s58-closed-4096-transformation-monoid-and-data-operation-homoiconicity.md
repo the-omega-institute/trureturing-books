@@ -185,6 +185,14 @@ $$
 
 **[交换两半保持逐轴局部性](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr)。** 对同一固定项的两组赋值，假设每个变量在第 $i$ 轴上的两分量相同。固定常量在该轴上自然相同。复合、异或和半字交换只用对应的输入分量计算第 $i$ 轴，因此两次输出在该轴上相同。[交换第 0、1 轴](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented)会打破此不变量。输入字码 `0`、`4` 在第 0 轴上的分量对相同，交换后字码 `0`、`1` 在该轴上有别。[八原胞耦合](#ch38-original-eight-cell-transport)作用在另一个含八个原胞的载体上。
 
+六态机的两字指令表给出一个具体检验。输入是一枚状态字和一枚记号字，保留原码。令 $q=0,\ldots,5$、$s=0,\ldots,3$，四个记号依次为空白、位 0、位 1 和分隔符。每行同时比较下一状态和操作的两个完整字，停机行 $(5,0)$ 的输出为 $(0,13)$。
+
+::: {.theorem #thm-ch38-bi-tag-axis-match title="原码逐轴电路最多命中八行" lean="D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.score_le_eight"}
+固定任意 12 位字常量，只用复合 $\star$、整字异或和半字交换 $R$，两个输出项在上述 24 行中至多同时命中 8 行。允许无环电路共享中间结果，因为可从每个输出沿门连接展开为一个固定项。
+:::
+
+[一个固定构造恰好命中八行](lean:D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.exists_score_eq_eight)，分别是 $(0,3)$、$(1,1)$、$(1,2)$、$(1,3)$、$(3,1)$、$(3,2)$、$(3,3)$ 和 $(4,1)$。上界先按 $q<4$ 与 $q\ge 4$ 分组。每组在轴 1 上只能给出一对固定输出数字。组内筛出的行如果共享轴 0 输入键 $(q\bmod 4,s)$，就要求不同的轴 0 输出，因而同键最多命中一行。构造在轴 0 上用四元域指示式 $1+(x+a)^3$ 选出这八个不同的键，按相应指令字填入两个输出。整字异或可用[复合与交换](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor)实现，所以上界和见证也适用于只给 $\star$、$R$ 与任意固定字常量的情形。
+
 ### 38.58.3.1 `[1728, 1728, 576, 64]` 四级秩分解：在同一闭合幺半群内统一可逆演化与投影坍缩 {#sec-ch38-58-3-1}
 
 连接[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)的 `4096` 降秩总账，统计 $H = (a, b)$ 中非零乘子轴的个数 $r(H) := \lvert\operatorname{supp}(a)\rvert = [a_x \neq 0] + [a_y \neq 0] + [a_z \neq 0] \in \{0, 1, 2, 3\}$（其中 $\operatorname{supp}(a) := \{i \in \{x,y,z\} \colon a_i \neq 0\}$）。因为四元域 $\mathbb{F}_4$ 无非平凡零因子（$u \odot_4 v \neq 0 \iff u \neq 0 \land v \neq 0$），复合算子 $H_2 \star H_1$ 的活跃支撑严格等于两因子活跃支撑的交集 $\operatorname{supp}(a_2 \odot_4 a_1) = \operatorname{supp}(a_2) \cap \operatorname{supp}(a_1)$；同时每条轴含 `3` 个可逆乘子 $\{1,2,3\}$ 与 `1` 个坍缩零元 $\{0\}$，展开二项式 $(3 + 1)^3 = 27 + 27 + 9 + 1 = 64$ 并乘以 `64` 种平移 $b$，立即将全部 `4096` 枚元素（`4032 = 63 × 64` 枚非常值主动操作加 `64` 枚秩 `0` 常值数据原子）精确剖分为四级不可逆单调降秩阶梯（`手工推导` / `NUM`）：
