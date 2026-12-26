@@ -2,7 +2,7 @@
 
 > *“把一个观察者所能接受的所有信息都定义在观察者内部，时间便成为观察者内部结构信息的单调有理增长；山岳与时间本是纹丝不动的静止全息画布，顺着唯一保真度梯度滚落的，唯有那颗没有外部支点的无腿三元球本身。”*
 
-上一章确立了无外部内存与无标志素数税的非阿贝尔旋子指令集 $\Omega$-FRACTRAN。沿着同一条“撤除外部第 3 点”的公理手术刀继续推进，本章把镜头从单步计算规则提升至整座自包含观察者，并将物理、几何与测地智能的统一结构置于严格的分层证据之下：本章所有本体诠释与跨学科综合框架一律显式标为 **`MODEL`**，与底层冻结的 **`LEAN ✓`** 声明（档案时钟的恢复判据、给定长度误差判据与统一误差判据，有限维克雷洛夫严格增长次数界、永久稳定性与静态存储可逆零改写 QRAM 路由查询）以及精确 **`手工推导`** 严格分界。
+上一章确立了无外部内存与无标志素数税的非阿贝尔旋子指令集 $\Omega$-FRACTRAN。沿着同一条“撤除外部第 3 点”的公理手术刀继续推进，本章把镜头从单步计算规则提升至整座自包含观察者，并将物理、几何与测地智能的统一结构置于严格的分层证据之下：本章所有本体诠释与跨学科综合框架一律显式标为 **`MODEL`**，与底层冻结的 **`LEAN ✓`** 声明（策略性响应下处处正确的预测器的不存在性、由反应不动点给出的公开预测器、档案时钟的恢复判据、给定长度误差判据与统一误差判据，有限维克雷洛夫严格增长次数界、永久稳定性与静态存储可逆零改写 QRAM 路由查询）以及精确 **`手工推导`** 严格分界。
 
 ## 17.1 零外部端口观察者五元组与有理结构时间 {#sec-om-ch17-observer-pentad-and-structural-time}
 
@@ -32,7 +32,48 @@ $$
 
 由上述定义立即推出两条核心推论（`MODEL`）：其一，**同义反复空转不生时间**——当系统只在已存状态上重复执行恒等律 $[x, x, x] = x$ 或重扫已结晶旧边时，$x_\perp = 0$ 且无新闭合环加入，故 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0$、$\Delta b_1 = 0$，**$\Delta\tau \equiv 0$**，时间仅在结构信息真实增长时前进；其二，**观察者即宇宙（$\mathfrak{O} \equiv \mathcal{U}_\Omega$）**——任何能引起观察者非平凡读数响应的状态按定义已归属 $\mathcal{S}$，而在剔除绝对零响应幽灵集的忠实观测商下，外部补集坍缩为空集，每座观察者即是一座依靠共享保 $\kappa$ 子结构跨网共振的完整单子宇宙。
 
-如果两次执行留下同样的档案，档案读者能判断它们经过的结构时间是否相同吗？先考察有限模型。若每步的结构增量只由当前状态和动作决定，且这些有理增量有共同分母，就可把它们换算成整数代价。这样，问题便归结为同一份动作和读数记录能否对应不同的累计代价。
+第二条推论还带来一个关于自指的问题。没有外部端口，观察者对自己的预测也只能存放在 $\mathcal{S}$ 之内，被预测的一方读得到它（`MODEL`）。读到预测以后再行动，预测还能说中吗？先设只有 $0$、$1$ 两个动作：公布 $y$ 之后，被预测者按固定的反应规则 $\rho$ 做出 $\rho(y)$，说中就是 $\rho(y) = y$。这样的规则一共四种，可以全部列出（`手工推导`）：
+
+| 反应规则 $\rho$ | 公布 $0$ 后的动作 | 公布 $1$ 后的动作 | 能说中的公布 |
+| :--- | :---: | :---: | :---: |
+| 照做 | $0$ | $1$ | $0$、$1$ |
+| 总做 $0$ | $0$ | $0$ | $0$ |
+| 总做 $1$ | $1$ | $1$ | $1$ |
+| 反着做 | $1$ | $0$ | 无 |
+
+只有“反着做”使任何公布都落空，它也是四种规则中唯一没有不动点的一种，与 [@thm-ch13-relative-diagonal-escape] 之前那张表里的翻转是同一个运算。推广到许多状态时，不必要求每个状态都反着做，对每个预测器找得到一个这样的状态就够了：
+
+::: {.theorem #thm-om-ch17-strategic-response-obstruction title="策略性响应下没有处处正确的预测器" lean="D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor"}
+设 $X$、$Y$ 为任意类型，$\tau : Y \to Y$，$R : (X \to Y) \to X \to Y$，其中 $R(p)(x)$ 是预测器 $p : X \to Y$ 给定后状态 $x$ 处的响应。假设：
+
+1. 对每个 $y \in Y$，$\tau(y) \ne y$；
+2. 对每个预测器 $p : X \to Y$，存在 $x \in X$ 使 $R(p)(x) = \tau(p(x))$。
+
+则不存在预测器 $p : X \to Y$，使得对每个 $x \in X$ 都有 $R(p)(x) = p(x)$。
+:::
+
+::: {.proof}
+若 $p$ 处处正确，取第二项假设给出的 $x$，便有 $\tau(p(x)) = R(p)(x) = p(x)$，与第一项假设矛盾。完整证明由 Lean 内核检查。
+:::
+
+例如设有两个状态，第一个照做，第二个反着做。把预测器写成它在两个状态处的取值，四个预测器 $(0,0)$、$(0,1)$、$(1,0)$、$(1,1)$ 引出的实际动作依次是 $(0,1)$、$(0,0)$、$(1,1)$、$(1,0)$，每次都在第二个状态落空（`手工推导`）。若每个状态都使用同一条规则 $\rho$，实际动作就是 $\rho(p(s))$。这时只要状态空间非空且 $\rho$ 没有不动点，任何预测器 $p$ 都不能处处说中（冻结声明 [`no_correct_public_predictor`](lean:D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.no_correct_public_predictor)，即上述定理取 $R(p)(s) = \rho(p(s))$、$\tau = \rho$ 的情形）。反过来，只要有一个不动点，就能说中：
+
+::: {.theorem #thm-om-ch17-public-prediction-fixed-point title="反应的不动点给出处处正确的公开预测器" lean="D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.exists_correct_public_predictor_of_fixed_point"}
+设 $S$、$A$ 为任意类型，$\rho : A \to A$，且 $a \in A$ 满足 $\rho(a) = a$。则存在预测器 $p : S \to A$，使得对每个 $s \in S$ 都有
+
+$$
+p(s) = \rho(p(s)).
+$$
+
+:::
+
+::: {.proof}
+取处处等于 $a$ 的常值预测器。完整证明由 Lean 内核检查。
+:::
+
+两个方向合起来，当 $S$ 非空且各状态共用反应规则 $\rho$ 时，存在处处正确的公开预测器，当且仅当 $\rho$ 有不动点；处处正确的预测器恰是只取 $\rho$ 的不动点为值的函数（`手工推导`）。公开本身不构成障碍，障碍来自响应依赖预测的方式，与被预测者的行为是否复杂无关：如果响应不随预测改变，即 $R(p)$ 恒为同一个函数 $f$，取 $p = f$ 就处处正确（`手工推导`）；如果响应随预测改变，但共用的反应规则 $\rho$ 有不动点，上面的定理仍给出处处正确的预测器。以上三条冻结声明在严格端只用 `OmegaInit`，在官方端只用 `Init`，两端记录的公理都是 `[]`。它们谈的只是函数，把预测器与被预测者读作同一个观察者属于 `MODEL`。
+
+再回到第一条推论中的时间。如果两次执行留下同样的档案，档案读者能判断它们经过的结构时间是否相同吗？先考察有限模型。若每步的结构增量只由当前状态和动作决定，且这些有理增量有共同分母，就可把它们换算成整数代价。这样，问题便归结为同一份动作和读数记录能否对应不同的累计代价。若初态也相同，答案是不能。在每个动作处处合法的确定性系统里，初态与动作序列唯一决定整条状态轨道；若状态还带有一份从空表开始、每步在末尾追加当前动作的历史，则第 $n$ 步的历史恰是动作序列的前 $n$ 项（冻结声明 [`event_sequence_determines_orbit_and_history`](lean:D5/S0/History/EventOrbitData.event_sequence_determines_orbit_and_history)，严格端只用 `OmegaInit` 与 `OmegaMath`，公理为 `[]`）。轨道相同，逐步代价也就相同；动作只在部分状态合法时，合法执行上的逐步论证不变（`手工推导`）。歧义因此只能来自不同的初态。
 
 ::: {.theorem #thm-om-ch17-archive-clock-recovery title="档案时钟的恢复判据与有限反例界" lean="D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity"}
 设有限确定性系统有 $n$ 个状态，动作集和读数集有限，允许的初态集非空。每个动作只在其定义域内可执行，并在合法执行时给出后继状态、读数和整数代价。档案记下每步动作与读数，时钟累加每步代价。若两次执行使用同一动作词，且每步均合法、读数相等，就称它们同步。以下条件等价。
@@ -231,7 +272,7 @@ $$
 :::
 
 ::: {.remark #rem-om-ch17-epistemic-and-open-boundaries title="认识论分层与开放问题边界"}
-本章严守三层证据契约：[@thm-om-ch17-archive-clock-recovery]、[@thm-om-ch17-archive-clock-finite-horizon]、[@thm-om-ch17-weighted-archive-clock-radius]、[@thm-om-ch17-krylov-growth-and-stability] 与 [@thm-om-ch17-reversible-qram] 对应所钉 `trureturing` 冻结 **`LEAN ✓`** 定理，一代费米子迹 $2$、$\frac{16}{3}$ 与由此得到的迹比 $\frac{3}{8}$ 由所引冻结声明 [`weyl_traces_quantized`](lean:D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized) 给出；正交移项代数、有理洛伦兹参数化与过约束计数 $\Delta E(N)$ 为精确 **`手工推导`**；自包含观察者五元组 $\mathfrak{O} \equiv \mathcal{U}_\Omega$、静止全息画布（对接惠勒—德维特方程 $\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$，B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967；D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983）、温伯格等权刚度公设及三元数场网络 TFT 均标为 **`MODEL`**。从离散三元比较与有限记忆切分完整导出 $3+1$ 维洛伦兹爱因斯坦场方程及黑洞视界幺正性，仍属显式未决的开放问题（**`OPEN`**）。
+本章严守三层证据契约：[@thm-om-ch17-strategic-response-obstruction]、[@thm-om-ch17-public-prediction-fixed-point]、[@thm-om-ch17-archive-clock-recovery]、[@thm-om-ch17-archive-clock-finite-horizon]、[@thm-om-ch17-weighted-archive-clock-radius]、[@thm-om-ch17-krylov-growth-and-stability] 与 [@thm-om-ch17-reversible-qram] 对应所钉 `trureturing` 冻结 **`LEAN ✓`** 定理，一代费米子迹 $2$、$\frac{16}{3}$ 与由此得到的迹比 $\frac{3}{8}$ 由所引冻结声明 [`weyl_traces_quantized`](lean:D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized) 给出；正交移项代数、有理洛伦兹参数化与过约束计数 $\Delta E(N)$ 为精确 **`手工推导`**；自包含观察者五元组 $\mathfrak{O} \equiv \mathcal{U}_\Omega$、静止全息画布（对接惠勒—德维特方程 $\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$，B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967；D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983）、温伯格等权刚度公设及三元数场网络 TFT 均标为 **`MODEL`**。从离散三元比较与有限记忆切分完整导出 $3+1$ 维洛伦兹爱因斯坦场方程及黑洞视界幺正性，仍属显式未决的开放问题（**`OPEN`**）。
 :::
 
 ::: {.film src="the-observer-as-the-universe"}

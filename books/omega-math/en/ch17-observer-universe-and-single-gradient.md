@@ -2,7 +2,7 @@
 
 > *“When everything an observer can receive is defined inside the observer, time becomes the monotone rational growth of internal structural information; the mountain and time itself are an immutable holographic canvas, and only the legless ternion sphere rolls down the single fidelity gradient.”*
 
-Chapter 16 established the non-Abelian spinor instruction set $\Omega$-FRACTRAN without external memory arrays or flag-prime overhead. Extending the same removal of the external third point from single instructions to the self-contained agent as a whole, this chapter lifts the perspective to the observer-as-universe synthesis while maintaining strict epistemic separation: every ontological and physical-architectural synthesis below is explicitly marked **`MODEL`**, cleanly set apart from the frozen **`LEAN ✓`** declarations (the recovery, bounded-length, and uniform error criteria for archive clocks, finite-dimensional Krylov growth and permanent stability, and zero-mutation reversible QRAM routing) and exact algebraic **`hand derivations`**.
+Chapter 16 established the non-Abelian spinor instruction set $\Omega$-FRACTRAN without external memory arrays or flag-prime overhead. Extending the same removal of the external third point from single instructions to the self-contained agent as a whole, this chapter lifts the perspective to the observer-as-universe synthesis while maintaining strict epistemic separation: every ontological and physical-architectural synthesis below is explicitly marked **`MODEL`**, cleanly set apart from the frozen **`LEAN ✓`** declarations (the nonexistence of a universally correct predictor under strategic response, the public predictor supplied by a fixed point of the reaction, the recovery, bounded-length, and uniform error criteria for archive clocks, finite-dimensional Krylov growth and permanent stability, and zero-mutation reversible QRAM routing) and exact algebraic **`hand derivations`**.
 
 ## 17.1 The Port-Free Observer Pentad and Rational Structural Time {#sec-om-ch17-observer-pentad-and-structural-time}
 
@@ -32,7 +32,48 @@ $$
 
 Two structural consequences follow immediately (`MODEL`). First, **tautological idle loops generate zero time**: replaying $[x, x, x] = x$ on a stored state or rescanning an old comparison in $\mathcal{K}_0$ yields $x_\perp = 0$ and $\Delta b_1 = 0$, hence **$\Delta\tau \equiv 0$**; structural time advances only when genuine new structure crystallizes. Second, **the observer is the universe ($\mathfrak{O} \equiv \mathcal{U}_\Omega$)**: every state capable of inducing a nontrivial readout already belongs to $\mathcal{S}$, and under the faithful comparison quotient collapsing zero-response ghosts the exterior complement vanishes, leaving self-contained monadic universes interacting strictly through shared $\kappa$-preserving substructures.
 
-If two executions leave the same archive, can a reader tell whether they accumulated the same structural time? First consider a finite model. If each structural increment depends only on the current state and action, and the rational increments share a denominator, they can be expressed as integer costs. The question is then whether the same record of actions and readings can carry different total costs.
+The second consequence raises a question of self-reference. Without an exterior port, an observer's predictions about itself can only be stored inside $\mathcal{S}$, where the party being predicted can read them (`MODEL`). Can a prediction still come true if the action is chosen after reading it? Start with just two actions, $0$ and $1$. Once $y$ is announced, the predicted party follows a fixed reaction rule $\rho$ and performs $\rho(y)$, so the announcement is correct when $\rho(y) = y$. There are four such rules, and all of them fit in one table (`hand derivation`):
+
+| Reaction rule $\rho$ | Action after announcing $0$ | Action after announcing $1$ | Correct announcements |
+| :--- | :---: | :---: | :---: |
+| Comply | $0$ | $1$ | $0$, $1$ |
+| Always $0$ | $0$ | $0$ | $0$ |
+| Always $1$ | $1$ | $1$ | $1$ |
+| Do the opposite | $1$ | $0$ | none |
+
+Only doing the opposite defeats every announcement. It is also the only one of the four rules without a fixed point, and it is the same operation as the flip in the table that precedes [@thm-ch13-relative-diagonal-escape]. With many states, not every state has to do the opposite. It is enough that each predictor meets one state that does:
+
+::: {.theorem #thm-om-ch17-strategic-response-obstruction title="No Universally Correct Predictor Under Strategic Response" lean="D5/S0/Diagonal/Feedback/StrategicResponseObstruction.strategic_response_precludes_universal_predictor"}
+Let $X$ and $Y$ be arbitrary types, let $\tau : Y \to Y$, and let $R : (X \to Y) \to X \to Y$, where $R(p)(x)$ is the response at state $x$ once the predictor $p : X \to Y$ is given. Suppose that:
+
+1. for every $y \in Y$, $\tau(y) \ne y$;
+2. for every predictor $p : X \to Y$, there exists $x \in X$ with $R(p)(x) = \tau(p(x))$.
+
+Then there is no predictor $p : X \to Y$ such that $R(p)(x) = p(x)$ for every $x \in X$.
+:::
+
+::: {.proof}
+If $p$ were correct everywhere, the state $x$ supplied by the second hypothesis would give $\tau(p(x)) = R(p)(x) = p(x)$, contradicting the first. The full proof is checked by the Lean kernel.
+:::
+
+For example, take two states, of which the first complies and the second does the opposite. Write each predictor as its pair of values at the two states. The four predictors $(0,0)$, $(0,1)$, $(1,0)$ and $(1,1)$ lead to the actual actions $(0,1)$, $(0,0)$, $(1,1)$ and $(1,0)$, respectively, and each one fails at the second state (`hand derivation`). If every state uses the same rule $\rho$, the actual action is $\rho(p(s))$. In that case, as soon as the state space is nonempty and $\rho$ has no fixed point, no predictor $p$ is correct at every state (frozen declaration [`no_correct_public_predictor`](lean:D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.no_correct_public_predictor), the case $R(p)(s) = \rho(p(s))$ and $\tau = \rho$ of the theorem above). In the other direction, a single fixed point suffices for a correct prediction:
+
+::: {.theorem #thm-om-ch17-public-prediction-fixed-point title="A Fixed Point of the Reaction Gives a Universally Correct Public Predictor" lean="D5/S3/ConceptDynamics/Prediction/PublicPredictionDiagonal.exists_correct_public_predictor_of_fixed_point"}
+Let $S$ and $A$ be arbitrary types, let $\rho : A \to A$, and let $a \in A$ satisfy $\rho(a) = a$. Then there exists a predictor $p : S \to A$ such that, for every $s \in S$,
+
+$$
+p(s) = \rho(p(s)).
+$$
+
+:::
+
+::: {.proof}
+Take the constant predictor with value $a$. The full proof is checked by the Lean kernel.
+:::
+
+Together, the two directions show that when $S$ is nonempty and all states share the reaction rule $\rho$, a universally correct public predictor exists if and only if $\rho$ has a fixed point. The universally correct predictors are exactly the functions whose values are all fixed points of $\rho$ (`hand derivation`). Publication alone is no obstruction. The obstruction comes from the way the response depends on the prediction, however simple or complicated the predicted behavior may be: if the response ignores the prediction, so that $R(p)$ is always the same function $f$, then $p = f$ is correct everywhere (`hand derivation`); if the response does depend on the prediction but the shared rule $\rho$ has a fixed point, the theorem above still supplies a universally correct predictor. The three frozen declarations above use only `OmegaInit` on the strict backend and only `Init` on the official backend, and both backends record the axiom list `[]`. They speak only about functions. Reading the predictor and the predicted party as one observer belongs to `MODEL`.
+
+Return now to time, the subject of the first consequence. If two executions leave the same archive, can a reader tell whether they accumulated the same structural time? First consider a finite model. If each structural increment depends only on the current state and action, and the rational increments share a denominator, they can be expressed as integer costs. The question is then whether the same record of actions and readings can carry different total costs. If the initial states also agree, it cannot. In a deterministic system where every action is legal everywhere, the initial state and the action sequence determine the whole state orbit. If the state also carries a history that starts empty and appends the current action at each step, the history at step $n$ consists of exactly the first $n$ terms of the action sequence (frozen declaration [`event_sequence_determines_orbit_and_history`](lean:D5/S0/History/EventOrbitData.event_sequence_determines_orbit_and_history), which uses only `OmegaInit` and `OmegaMath` on the strict backend, with axiom list `[]`). Equal orbits have equal costs at every step, and when actions are legal only at some states, the same step-by-step argument applies along legal executions (`hand derivation`). Ambiguity can therefore come only from different initial states.
 
 ::: {.theorem #thm-om-ch17-archive-clock-recovery title="Archive Clock Recovery and a Finite Bound on Ambiguity" lean="D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity"}
 Consider a finite deterministic system with $n$ states, finite sets of actions and readings, and a nonempty set of allowed initial states. Each action has a domain of legality and, where legal, gives a successor state, a reading, and an integer cost. The archive records the action and reading at each step, and the clock adds the costs. Two executions are synchronized if they use the same action word, both are legal at every step, and their readings agree at every step. The following conditions are equivalent.
@@ -231,7 +272,7 @@ We verify all three rational benchmark computations by hand (`hand derivation`):
 :::
 
 ::: {.remark #rem-om-ch17-epistemic-and-open-boundaries title="Epistemic Stratification and Open Problem Boundaries"}
-This chapter maintains strict separation across evidence tiers: [@thm-om-ch17-archive-clock-recovery], [@thm-om-ch17-archive-clock-finite-horizon], [@thm-om-ch17-weighted-archive-clock-radius], [@thm-om-ch17-krylov-growth-and-stability], and [@thm-om-ch17-reversible-qram] are frozen **`LEAN ✓`** declarations on `trureturing@dev`, and the cited frozen declaration [`weyl_traces_quantized`](lean:D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized) supplies the one-generation traces $2$ and $\frac{16}{3}$ and hence the ratio $\frac{3}{8}$; orthogonal transposition, rational Lorentz parametrization, and $\Delta E(N)$ are exact **`hand derivations`**; the port-free observer pentad $\mathfrak{O} \equiv \mathcal{U}_\Omega$, static-canvas gravity reading (connecting to the Wheeler–DeWitt constraint $\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$, B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967; D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983), uniform trace-stiffness postulate, and TFT architecture are **`MODEL`**. Deriving the full $3+1$-dimensional Lorentzian Einstein field equations and black-hole horizon unitarity from discrete ternary comparisons and finite memory splits remains explicitly **`OPEN`**.
+This chapter maintains strict separation across evidence tiers: [@thm-om-ch17-strategic-response-obstruction], [@thm-om-ch17-public-prediction-fixed-point], [@thm-om-ch17-archive-clock-recovery], [@thm-om-ch17-archive-clock-finite-horizon], [@thm-om-ch17-weighted-archive-clock-radius], [@thm-om-ch17-krylov-growth-and-stability], and [@thm-om-ch17-reversible-qram] are frozen **`LEAN ✓`** declarations on `trureturing@dev`, and the cited frozen declaration [`weyl_traces_quantized`](lean:D5/S3/Quantum/Gauge/GeneralColorChiralAnomalyRigidity4D.weyl_traces_quantized) supplies the one-generation traces $2$ and $\frac{16}{3}$ and hence the ratio $\frac{3}{8}$; orthogonal transposition, rational Lorentz parametrization, and $\Delta E(N)$ are exact **`hand derivations`**; the port-free observer pentad $\mathfrak{O} \equiv \mathcal{U}_\Omega$, static-canvas gravity reading (connecting to the Wheeler–DeWitt constraint $\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$, B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967; D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983), uniform trace-stiffness postulate, and TFT architecture are **`MODEL`**. Deriving the full $3+1$-dimensional Lorentzian Einstein field equations and black-hole horizon unitarity from discrete ternary comparisons and finite memory splits remains explicitly **`OPEN`**.
 :::
 
 ::: {.film src="the-observer-as-the-universe"}

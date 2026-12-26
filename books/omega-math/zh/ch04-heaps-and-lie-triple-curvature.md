@@ -68,6 +68,58 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+定基群分解说明，在哪个基点上计算都得到同一个三元迁移。反过来问：两位观察者各守一个基点，同一点的两份读数怎样互换？取群 $G$，以 $[x,y,z]=xy^{-1}z$ 作流群。守在 $p$ 的观察者把点 $x$ 读作 $f_p(x):=p^{-1}x$，自己脚下读作单位元；守在 $q$ 的观察者读到 $f_q(x)=q^{-1}x$。现在让点从 $x$ 出发向右平移 $a$，到达 $xa$，要求 $q$ 在新位置读到 $p$ 原先读到的值。由 $q^{-1}xa=p^{-1}x$，位移只能是 $a=f_q(x)^{-1}f_p(x)$。
+
+::: {.example #ex-ch04-base-change-s3 title="在三字母置换群里换基点，次序不能调换"}
+在 $S_3$ 中按从右向左的约定复合置换，取 $p=e$、$q=(12)$、$x=(23)$。两份读数是 $f_p(x)=(23)$ 与 $f_q(x)=(12)(23)=(123)$。
+
+1. **正确的次序**：$a=f_q(x)^{-1}f_p(x)=(132)(23)=(13)$，点移到 $xa=(23)(13)=(123)$。此时 $f_q(xa)=(12)(123)=(23)$，正是 $f_p(x)$。
+2. **调换次序**：$f_p(x)f_q(x)^{-1}=(23)(132)=(12)$，点移到 $(23)(12)=(132)$，读数是 $(12)(132)=(13)\ne(23)$。
+3. **位移随点而变**：改取 $x=(13)$，则 $f_q(x)=(12)(13)=(132)$，位移变为 $(123)(13)=(23)$。
+:::
+
+这个算法不需要群恰好作用在自己身上。下面的 $X$ 可以是任意类型，也可以含许多条轨道。
+
+::: {.theorem #thm-ch04-base-change-transfer title="换读数的唯一位移、复合律与往返律" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse"}
+设 $A$ 为群，不要求交换，单位元记作 $e$。设 $X$ 为任意类型，$(x,a)\mapsto x\cdot a$ 为任意映射 $X\times A\to X$。若映射 $f:X\to A$ 对一切 $x\in X$、$a\in A$ 满足 $f(x\cdot a)=f(x)a$，则称 $f$ 为**读数**。对任意映射 $f,g:X\to A$，记
+
+$$
+T_{f\to g}(x):=x\cdot\bigl(g(x)^{-1}f(x)\bigr).
+$$
+
+1. **唯一位移**（[`transfer_unique`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique)）：若 $g$ 是读数，$f$ 是任意映射，则对一切 $x\in X$、$a\in A$，
+
+   $$
+   g(x\cdot a)=f(x)\iff a=g(x)^{-1}f(x)\iff x\cdot a=T_{f\to g}(x).
+   $$
+
+以下三款另设 $(x\cdot a)\cdot b=x\cdot(ab)$ 对一切 $x,a,b$ 成立，不假设 $x\cdot e=x$。
+
+2. **复合律**（[`transfer_comp`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp)）：若 $g,h$ 是读数，$f$ 是任意映射，则 $T_{g\to h}\bigl(T_{f\to g}(x)\bigr)=T_{f\to h}(x)$。
+3. **等变律**（[`transfer_equivariant`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant)）：若 $f,g$ 是读数，则 $T_{f\to g}(x)\cdot a=T_{f\to g}(x\cdot a)$。
+4. **往返律**（[`transfer_reverse`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse)）：若 $f,g$ 是读数，则 $T_{g\to f}\bigl(T_{f\to g}(x)\bigr)=x\cdot e$。
+:::
+
+::: {.proof}
+$g(x\cdot a)=g(x)a$，在群里解方程 $g(x)a=f(x)$ 便得第 1 款。其余三款都比较两端的读数，再用第 1 款的唯一性认出终点。完整证明由 Lean 内核检查。
+:::
+
+第 1 款取 $a=g(x)^{-1}f(x)$，就得到 $g\bigl(T_{f\to g}(x)\bigr)=f(x)$（[`transfer_reads`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reads)）。放回上面的流群，$T_{f_p\to f_q}(x)=x(q^{-1}x)^{-1}(p^{-1}x)=qp^{-1}x=[q,p,x]$（手工推导）。原来三元迁移本身就是换基点：复合律写成 $[r,q,[q,p,x]]=[r,p,x]$，中继的 $q$ 消去；往返律写成 $[p,q,[q,p,x]]=x$。向右的位移是 $x^{-1}(qp^{-1})x$，群交换时它处处等于 $qp^{-1}$，不交换时就可能像例中那样随 $x$ 而变。
+
+知道位移，还要知道它从哪里量起。$X$ 含多条轨道时，读数 $f(x)$ 只给出轨道内的位置。沿 $f(x)^{-1}$ 退回读数为单位元的那一点，才同时记下轨道。例如取两份 $S_3$，一份涂蓝、一份涂红，令读数忽略颜色；蓝色的 $x$ 退到蓝色的单位元，红色的 $x$ 退到红色的单位元，“起点加位移”各自唯一。
+
+::: {.theorem #thm-ch04-fixed-reading-coordinates title="单位读数起点与位移构成唯一坐标" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FixedReadingCoordinates.fixed_coordinates_iff"}
+沿用 [@thm-ch04-base-change-transfer] 的 $A$、$X$ 与映射 $(x,a)\mapsto x\cdot a$，设 $(x\cdot a)\cdot b=x\cdot(ab)$ 恒成立，$f:X\to A$ 是读数，并记 $o_f(x):=x\cdot f(x)^{-1}$。则对一切 $x,z\in X$、$a\in A$，
+
+$$
+\bigl(z\cdot e=z,\quad f(z)=e,\quad z\cdot a=x\cdot e\bigr)
+\iff
+\bigl(z=o_f(x),\quad a=f(x)\bigr).
+$$
+:::
+
+若单位元不动任何点，即 $x\cdot e=x$，这条等价就说 $x\mapsto(o_f(x),f(x))$ 是 $X$ 到“读数为单位元的点与群元素之对”的双射（手工推导）。在单个群的流群里，$o_{f_p}(x)=p$，起点就是观察者自己。以上六条声明的严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端用 `Init` 与 `OmegaMath`，公理记录也是 `[]`。它们与建立在 Mathlib 上的定基群分解分属两层，彼此不作前提。
+
 ### 4.1.1 有限闭合比较：问题、模型类与精确答案 {#sec-ch04-finite-closed-comparison}
 
 先把比较范围固定下来。令 $\mathcal C_{\mathrm{fin}}$ 包含**每一个**有限非空集合 $M$，以及其上的全函数 $[-,-,-]:M^3\to M$ 和 $\kappa:M^2\to\mathbb Q$：三元运算对所有变量满足 [@def-ch04-origin-free-heap] 的两条消去律与外结合律；读数对所有点满足对称性、$\kappa(x,y)=1\iff x=y$、非负性及双侧迁移不变性
@@ -427,6 +479,50 @@ $$
 4. **有理截面曲率**：$\{\mathbf{u}, \mathbf{v}, \mathbf{u}\} = 2(1, 0, 2) - 1(1, 1, 0) = (1, -1, 4)$，与 $\mathbf{v}$ 内积得 $1 + 0 + 8 = 9$；而面积平方 $\lVert\mathbf{u}\rVert^2\lVert\mathbf{v}\rVert^2 - \langle\mathbf{u}, \mathbf{v}\rangle^2 = 2\cdot 5 - 1^2 = 9$，二者之比精确给出 $K(\mathbf{u}, \mathbf{v}) = \frac{9}{9} = 1$，全程未涉半个坐标导数或克氏符号。
 :::
 
+换位子记下的是小环路的面积。为什么最先出现的是面积，而不是各步位移之和？因为走完一圈，位移首尾相消。这件事可以全用整数检验，不取极限。在四维整格点中取同一球面上的一串点 $n_i=b+gv_i$，其中基准 $b$、偏移 $v_i$ 都是整系数四元数，步长 $g$ 是整数，且 $\lVert n_i\rVert^2=M$，$0\le i\le\ell$，$\ell\ge1$。从 $n_i$ 走到 $n_{i+1}$ 的一步记作因子 $F_i:=M+\bar n_{i+1}n_i$，后走的一步乘在左边。由 $\bar n_in_i=M$ 立得
+
+$$
+F_i=2M+g\,(\bar v_{i+1}-\bar v_i)\,n_i ,
+$$
+
+所以把 $M$ 看作固定数时，乘积中 $g$ 的一次项系数是 $(2M)^{\ell-1}$ 乘以各步偏移差之和，再右乘同一个 $b$，也就是 $(2M)^{\ell-1}(\bar v_\ell-\bar v_0)\,b$；环路闭合时它等于零（手工推导）。
+
+::: {.theorem #thm-ch04-closed-word-congruence title="闭合词的一阶项抵消，余项被步长平方整除" lean="D5/S3/Quantum/AURICOmega/ClosedNormalWordCongruence.closed_normal_word_congruence"}
+设 $b$ 为整系数四元数，$g\in\mathbb Z$，$M,\ell\in\mathbb N$，$v_0,v_1,\dots$ 为整系数四元数序列，$n_i:=b+gv_i$。设 $\lVert n_i\rVert^2=M$ 对 $0\le i\le\ell$ 成立，且 $v_\ell=v_0$。记 $F_i:=M+\bar n_{i+1}n_i$ 与下列乘积，$\ell=0$ 时约定 $W=1$：
+
+$$
+W:=F_{\ell-1}\cdots F_1F_0 .
+$$
+
+则存在整系数四元数 $\rho$，使
+
+$$
+W=(2M)^\ell+g^2\rho .
+$$
+:::
+
+::: {.example #ex-ch04-closed-word-triangle title="三步环路 i、j、k 的整数账"}
+取 $b=1$、$g=3$，偏移依次为 $\mathbf i,\mathbf j,\mathbf k,\mathbf i$。四个点 $1+3\mathbf i$、$1+3\mathbf j$、$1+3\mathbf k$、$1+3\mathbf i$ 的模方都是 $M=10$，$2M=20$。逐步相乘：
+
+| 步 | 单步因子 $F_i$ | 累积乘积 | 累积乘积的虚部模 $9$ |
+| :---: | :---: | :---: | :---: |
+| $\mathbf i\to\mathbf j$ | $(11,3,-3,9)$ | $(11,3,-3,9)$ | $(3,6,0)$ |
+| $\mathbf j\to\mathbf k$ | $(11,9,3,-3)$ | $(130,150,-90,30)$ | $(6,0,3)$ |
+| $\mathbf k\to\mathbf i$ | $(11,-3,9,3)$ | $(2600,1800,720,-360)$ | $(0,0,0)$ |
+
+半路上虚部只被 $3$ 整除，闭合那一步才全部被 $9$ 整除。标量部也对得上：$2600-20^3=-5400=9\cdot(-600)$。于是 $\rho=(-600,200,80,-40)$。
+:::
+
+余项的虚部正是这一圈留下的转向。把同一圈反着走，每个因子换成共轭，乘积成为 $\bar W=(2600,-1800,-720,360)$，虚部整体变号。标量与一切四元数交换，所以 $W$ 与任意整系数四元数 $u$ 的换位子是 $[W,u]=g^2[\rho,u]$（手工推导）。它的大小由前面的面积公式给出：以 $\operatorname{Im}$ 记虚部，对一切整系数四元数 $r,u,v$ 有（[`commutator_imaginary_gram`](lean:D5/S3/Quantum/AURICOmega/RegisteredNormalProbeGram.commutator_imaginary_gram)）
+
+$$
+\bigl\langle[r,u],[r,v]\bigr\rangle
+=4\Bigl(\lVert\operatorname{Im}r\rVert^2\langle\operatorname{Im}u,\operatorname{Im}v\rangle
+-\langle\operatorname{Im}r,\operatorname{Im}u\rangle\langle\operatorname{Im}r,\operatorname{Im}v\rangle\Bigr).
+$$
+
+取 $u=v$，右端就是 $4\operatorname{gramAreaSq}(\operatorname{Im}r,\operatorname{Im}u)$，与 [@thm-ch04-lie-triple-sectional-curvature] 第 1 款同一个面积平方。在例中取 $u=\mathbf i$：$[W,\mathbf i]=(0,0,-720,-1440)$，模方 $2592000$；另一边 $4g^4\operatorname{gramAreaSq}\bigl((200,80,-40),(1,0,0)\bigr)=4\cdot81\cdot8000=2592000$。这两条声明的严格端公理为 `[]`；官方端记有 `propext`，定理框的徽章显示的是官方端。
+
 ## 4.3 射影射线秩 10 与有号旋量 PythSpinor 秩 5 的精确分离
 
 从切空间的局部曲率回到全局球面载体，我们必须正视一个在零公理有理架构中至关重要的拓扑与线性代数分野：**射影三元数 `ProjTernion` 的射线核特征秩是 $10$，而保留 $720^\circ$ 符号记忆的双覆叠旋量载体特征秩却严格压缩为 $5$。**弄清这一倍之差的代数根源，才能准确衔接[第三章](ch03-canonical-ternion-manifold.md)的规范整载体与母公理 $\mathrm{AXIOM}\text{-}\Omega$ 的极小特征秩锁定。
@@ -535,6 +631,8 @@ $$
 
 特别地，只要输入四元组 $(a, b, c, d)$ 非零，其自然数半径 $\operatorname{liftRadius}(a, b, c, d)$ 便严格大于 $0$，配合 [@thm-ch04-pythspinor-lift-and-quadratic-bridge] 第 1 款立刻保证球极凯莱提升 $\Phi(a, b, c, d)$ 精准落于有理三维单位球面 $S^3(\mathbb{Q})$ 之上；第 2 款则在不触碰任何实数公理的前提下，将秩 $5$ 有号旋量核与秩 $10$ 射影射线核永久桥接。
 
+球极凯莱提升还能接住 4.2 节的闭合词。那里的 $W$ 有整数坐标，长度却常常不是整数，$\lVert W\rVert^2=10648000$ 就不是完全平方，单位化会引进根号。把同一圈走两遍便可避开：对 [@thm-ch04-closed-word-congruence] 中任意非零的 $W$，以它的四个坐标作提升，不约分时分子恰为 $W^2$，半径恰为 $\lVert W\rVert^2$，并且存在整系数四元数 $\rho'$ 使 $W^2=\lVert W\rVert^2+g^2\rho'$（[`repeated_closed_normal_word`](lean:D5/S3/Quantum/AURICOmega/RepeatedClosedNormalWord.repeated_closed_normal_word)，严格端公理为 `[]`，官方端记有 `propext`）。例中的 $W=40\,(65,45,18,-9)$ 约分后给出本原旋量 $(359,1170,468,-234;\,1331)$，其中 $359-1331=-972$ 与三个虚部都被 $g^2=9$ 整除。
+
 ::: {.example #ex-ch04-rank10-rank5-and-720-orbit title="秩 5 旋量格拉姆见证（det = 1/32）与 $g_{120}$ 的六拍 720° 双覆叠轨道"}
 我们以全整数分数核验 `PythSpinor` 的特征秩 $5$ 锁死与 $720^\circ$ 双覆叠周期：
 
@@ -634,6 +732,45 @@ $$
 ::: {.viz src="ternion-cayley-lab" preset="pythspinor-720-double-cover" height="520"}
 **有理球极—凯莱提升 $\Phi(a, b, c, d)$ 与 `g120_spin = (1, 1, 1, 1; 2)` 的六拍 $720^\circ$ 双覆叠实验。** 实时调节整数输入 $(a, b, c, d)$ 观察提升像落于有理三维球面 $S^3(\mathbb{Q})$，并逐拍推进 `g120_spin` 追踪有号旋量核序列 $\kappa_{\mathrm{spin}} = \frac{3}{4}, \frac{1}{4}, 0, \frac{1}{4}, \frac{3}{4}, 1$ 与射影二次桥 $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ 的分合；证明见 [@thm-ch04-pythspinor-lift-and-quadratic-bridge]，轨道算表见 [@ex-ch04-rank10-rank5-and-720-orbit]。
 :::
+
+两点齐性只断言有一个双侧平移搬运点对，它的两个因子在实单位四元数里取。若只要把一个整系数四元数 $n$ 转向另一个整系数四元数 $p$，旋子可以直接写出来：分子全是整数，最后只除以一个整数 $D$。只要 $D\ne0$，两者等长时，它恰好把 $n$ 送到 $p$；不等长时，$n$ 的像与 $p$ 之间差一个沿 $n+p$ 方向的精确余项。几何上只需两面镜子：先对垂直于 $n$ 的超平面反射，再对垂直于 $n+p$ 的超平面反射。两次反射合成一次转动，转动平面由 $n$ 与 $n+p$ 张成，转角是两者夹角的两倍；两者共线时就是恒等映射。当 $n$ 与 $p$ 等长时，$n+p$ 平分它们的夹角，转动便恰好把 $n$ 送到 $p$。设 $n\ne0$、$n+p\ne0$，把两次反射写成四元数乘法，得到 $q\mapsto(n+p)\,\bar n\,q\,\bar n\,(n+p)/D$，其中 $D=\lVert n\rVert^2\lVert n+p\rVert^2$（手工推导）。左右两个因子就是下面的 $L$ 与 $\Lambda$。
+
+::: {.theorem #thm-ch04-integer-normal-rotor title="整系数双侧旋子：等距、端点误差与切方向" lean="D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot"}
+对任意整系数四元数 $n,p$，记
+
+$$
+\begin{aligned}
+L&:=\lVert n\rVert^2+p\bar n,\qquad \Lambda:=\lVert n\rVert^2+\bar np,\\
+D&:=\lVert n\rVert^2\bigl(\lVert n\rVert^2+2\langle n,p\rangle+\lVert p\rVert^2\bigr),\qquad N(q):=L\,q\,\Lambda .
+\end{aligned}
+$$
+
+则对一切整系数四元数 $q,r$：
+
+1. **因子模方**（[`rotor_factor_norms`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms)）：$\lVert L\rVert^2=\lVert \Lambda\rVert^2=D$。
+2. **内积按 $D^2$ 放大**（[`rotor_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot)）：$\langle N(q),N(r)\rangle=D^2\langle q,r\rangle$。
+3. **端点的精确误差**（[`rotor_normal_defect`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect)）：
+
+   $$
+   N(n)=D\,p+\lVert n\rVert^2\bigl(\lVert n\rVert^2-\lVert p\rVert^2\bigr)(n+p).
+   $$
+
+4. **切方向**（[`rotor_tangent_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot)）：若 $\lVert n\rVert^2=\lVert p\rVert^2$ 且 $D\ne0$，则 $\langle p,N(q)\rangle=D\langle n,q\rangle$。
+:::
+
+::: {.proof}
+$L=(n+p)\bar n$、$\Lambda=\bar n(n+p)$，模方的乘法性给出前两款。记 $m=n+p$，则 $N(n)=\lVert n\rVert^2\,m\bar nm$；代入 $m\bar nm=2\langle m,n\rangle m-\lVert m\rVert^2n$ 与 $2\langle m,n\rangle=\lVert m\rVert^2+\lVert n\rVert^2-\lVert p\rVert^2$，即得第 3 款。等长时 $N(n)=Dp$，在第 2 款中取一个向量为 $n$，再约去 $D$，便得第 4 款。完整证明由 Lean 内核检查。
+:::
+
+等长时第 3 款的误差项消失，$N(n)=D\,p$（[`rotor_normal`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal)）。$D=0$ 恰在 $n=0$ 或 $p=-n$ 时发生。后一种情形里，把 $n$ 转到对径点的平面有无穷多个，公式无从选择。$D\ne0$ 时，$q\mapsto N(q)/D$ 是有理系数的等距；若还等长，它就把 $n$ 处的切方向送成 $p$ 处的切方向（手工推导）。
+
+::: {.example #ex-ch04-integer-normal-rotor title="把 (2,1,0,0) 转到 (0,1,2,0)，再看不等长的情形"}
+1. **等长**：取 $n=(2,1,0,0)$、$p=(0,1,2,0)$，模方都是 $5$，$\langle n,p\rangle=1$，故 $D=5(5+2+5)=60$。直接相乘得 $L=(6,2,4,2)$、$\Lambda=(6,2,4,-2)$，两者模方都是 $36+4+16+4=60$，而 $N(n)=(0,60,120,0)=60\,p$。单独把 $L$ 或 $\Lambda$ 单位化要除以无理数 $\sqrt{60}$，两侧合起来只除以 $60$。
+2. **切方向**：$q=(1,-2,0,0)$ 与 $n$ 正交，$N(q)=(100,-80,40,0)$，与 $p$ 的内积是 $-80+80=0$；模方 $18000=60^2\cdot5$，长度按同一比例放大。垂直于 $n,p$ 的 $\mathbf k$ 不动：$N(\mathbf k)=60\,\mathbf k$。
+3. **不等长**：取 $n=(1,0,0,0)$、$p=(1,1,1,0)$，模方为 $1$ 与 $3$，$D=6$。算得 $N(n)=(2,4,4,0)=6p+1\cdot(1-3)(2,1,1,0)$。除以 $6$ 得 $\bigl(\frac13,\frac23,\frac23,0\bigr)$，仍是单位长，方向却不是 $p$。$p$ 方向的单位向量含 $\sqrt3$，有理等距到不了那里。
+:::
+
+这里的 $\Lambda$ 与 4.2 节的单步因子互为共轭：从 $n$ 走到 $p$ 时，$\bar \Lambda=\lVert n\rVert^2+\bar pn$。那里的闭合词，就是把这样的旋子因子沿环路逐个乘起来。这五条声明的公理记录与 4.2 节那两条相同：严格端为 `[]`，官方端记有 `propext`。它们处理整系数坐标，与上面实单位四元数上的齐性定理并列，各自单独成立。
 
 ::: {.remark #rem-ch04-double-cover-summary title="三层核函数对照与向第五章的过渡"}
 有号核 $\kappa_{\mathrm{spin}}=(1+\langle v_1,v_2\rangle)/2$ 区分 $+v$ 与 $-v$，在有理单位旋量上特征秩为 $5$。平方核通过 $\kappa_{\mathrm{proj}}=(2\kappa_{\mathrm{spin}}-1)^2$ 识别两枚旋量的射线，并延伸到全部有理射影旋转，特征秩为 $10$。本节的霍普夫投影和双侧两点齐性使用实单位四元数。在这一实载体上，对相位圆的两项平方求和便得到 $S^2$ 上的霍普夫—玻恩射线核。第五章回到有理坐标，分别构造普通凯莱图和有理单位旋量的双卡乘法。见[第五章](ch05-rational-cayley-rotations.md)。

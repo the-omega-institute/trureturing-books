@@ -7,7 +7,7 @@
 1. **Why does a Lie algebra with a positive invariant form need at least three dimensions to be non-Abelian?** And why does the cross product emerge in dimension three?
 2. **How do we build this three-dimensional manifold over pure integers with zero axioms, zero square roots, and zero quotient postulates?** We construct the canonical homogeneous integer ternion manifold $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ and draw the exact completion line separating it from its classical real shadow.
 
-Throughout this chapter we keep our epistemic boundary razor-sharp: the **four classical shadow anchor theorems** in Sections 3.1 and 3.4 live on the `Mathlib` real/complex side (under the official backend’s permitted axiom ceiling `{propext, Classical.choice, Quot.sound}`; the official record of the isomorphism theorem lists exactly these three, while the other three declaration rows carry no axiom field and only this ceiling can be stated) and provide external rigidity benchmarks, whereas the **eight zero-axiom kernel theorems** in Sections 3.2 and 3.3 (packaged into three green theorem boxes depending solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure) directly lock down Euler–Lagrange four-square multiplicativity, the projective heap laws, the four-dimensional Lagrange identity, the unit bound $\kappa \le 1$, heap-translation invariance of projective fidelity, and the explicit projective ternary noncommutativity witness for quarter-turns about perpendicular axes over pure integers; canonical GCD reduction, the feature-rank split, and the remaining five-anchor hand calculations in Section 3.3 remain explicitly marked at their respective tiers (`ARGUED` / `NUM`).
+Throughout this chapter we keep our epistemic boundary razor-sharp: the **four classical shadow anchor theorems** in Sections 3.1 and 3.4 live on the `Mathlib` real/complex side (under the official backend’s permitted axiom ceiling `{propext, Classical.choice, Quot.sound}`; the official record of the isomorphism theorem lists exactly these three, while the other three declaration rows carry no axiom field and only this ceiling can be stated) and provide external rigidity benchmarks, whereas the **eight zero-axiom kernel theorems** in Sections 3.2 and 3.3 (packaged into three green theorem boxes depending solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure) directly lock down Euler–Lagrange four-square multiplicativity, the projective heap laws, the four-dimensional Lagrange identity, the unit bound $\kappa \le 1$, heap-translation invariance of projective fidelity, and the explicit projective ternary noncommutativity witness for quarter-turns about perpendicular axes over pure integers; canonical GCD reduction, the feature-rank split, and the remaining five-anchor hand calculations in Section 3.3 remain explicitly marked at their respective tiers (`ARGUED` / `NUM`). Section 3.4 closes with two further theorem boxes, axiom-free on the strict side: one giving, for every pair of integers, four integer quaternions of equal length with a common pairwise inner product, the other showing that not even three vertices of a regular tetrahedron can be rational unit vectors in dimension three.
 
 ## 3.1 Low-Dimensional Collapse and the Three-Dimensional Lock: Classical Shadow Anchors {#sec-ch03-dimension-lock}
 
@@ -658,6 +658,69 @@ This is impossible. Clear denominators to obtain integers $A=2Da$, $B=2Db$ and a
 Since $f_2$ is strictly increasing on $[-1,1]$, any unit states realizing the same $f_2$ inner-product formula with table $Y$ must have the original matrix $C$; another inverse branch cannot avoid the obstruction. Thus this entirely rational reading table has separate rational pair witnesses and a joint real witness, but no joint rational four-dimensional witness. Among symmetric unit-diagonal correlation arrays that are pairwise realizable in $\mathbb Q^4$ and jointly realizable in $\mathbb R^4$, the least number of states at which joint realization in $\mathbb Q^4$ can fail is exactly three: one unit state is realized by $e_1$, while for two states the pairwise hypothesis already supplies the joint realization.
 
 Finally, this is the signed reading: antipodes have $K_\Phi(q,-q)=0$. The projective reading $(q\cdot r)^2=(2K_\Phi-1)^2$ identifies antipodes and is a different kernel.
+
+**The rational tetrahedron: in three dimensions four rays fit, three unit directions do not.**
+
+The three inner products in the table above are not all equal. Ask for the most symmetric arrangement instead, with the same inner product between every two vectors. How many rational vectors can still fit? In ordinary three-dimensional space the four vertex directions of a regular tetrahedron form such a set, with every inner product equal to $-1/3$. The answer depends on whether the vectors live in four dimensions or three and, in three dimensions, on whether their lengths must be scaled to $1$.
+
+First build four points. Take integers $u,v$ and place the signs $+++$, $+--$, $-+-$, $--+$ on the three imaginary coordinates of a quaternion:
+
+$$
+\begin{aligned}
+P_0&=(u,v,v,v), & P_1&=(u,v,-v,-v),\\
+P_2&=(u,-v,v,-v), & P_3&=(u,-v,-v,v).
+\end{aligned}
+$$
+
+For $u=1,v=4$ we get $P_0=(1,4,4,4)$ and $P_1=(1,4,-4,-4)$. The squared norm is $1+3\cdot16=49=7^2$ and the inner product is $1+16-16-16=-15$. Dividing everything by $7$ gives four unit quaternions with rational coordinates and pairwise inner product $-15/49$, only $4/147$ away from $-1/3$. For $u=v=1$ the inner product becomes $0$, and dividing by $2$ gives a rational orthonormal basis containing the vector $(1,1,1,1)/2$ used above.
+
+::: {.theorem #thm-ch03-tetrahedral-four-points title="Common Norm and Common Inner Product of Four Integer Quaternions" lean="D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.four_common_norms D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.six_common_dots"}
+For all integers $u,v$, the four integer quaternions $P_0,P_1,P_2,P_3$ above satisfy
+
+$$
+\begin{aligned}
+\langle P_i,P_i\rangle&=u^2+3v^2 && (0\le i\le3),\\
+\langle P_i,P_j\rangle&=u^2-v^2 && (0\le i<j\le3).
+\end{aligned}
+$$
+:::
+
+Write $n=u^2+3v^2$ and $c=u^2-v^2$. The same module settles three further accounts. The four points add up to the scalar $4u$, with all imaginary parts cancelling ([`preparation_sum`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.preparation_sum)). The six products $P_i\overline{P_j}$ with $i<j$ all have scalar part $c$. One designated imaginary coordinate is identically zero, and the other two have absolute values $\lvert p\rvert$ and $\lvert m\rvert$, where $p=2uv+2v^2$ and $m=2uv-2v^2$ ([`six_ordered_products`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.six_ordered_products) records every position and sign). These numbers satisfy $c^2+p^2+m^2=n^2$ ([`product_norm_formula`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.product_norm_formula)). In the example, $P_0\overline{P_1}=(-15,0,-24,40)$ and $225+576+1600=2401=49^2$.
+
+Another identity constrains the common inner product within this family: $(n-c)(n+3c)=16(uv)^2$ for all integers $u,v$ ([`preparation_field_square`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.preparation_field_square)). In the example this reads $64\cdot4=256=16^2$. When $n\ne0$, dividing by $n^2$ shows that the ratio $r=c/n$ makes $(1-r)(1+3r)$ a rational square.
+
+The condition reaches beyond this family. For every rational $r<1$ the following three statements are equivalent (hand derivation, `ARGUED`): $\mathbb Q^4$ contains four nonzero vectors of equal length whose pairwise inner products all equal $r$ times the squared length; $\mathbb Q^4$ contains four unit vectors with all pairwise inner products equal to $r$; and $(1-r)(1+3r)$ is the square of a rational number. The second plainly implies the first. Necessity comes from the Gram determinant. At squared length $\ell$ it is the square of the coordinate determinant and also equals $\ell^4(1-r)^3(1+3r)$; divide by the nonzero square $\ell^4(1-r)^2$. Conversely, if $(1-r)(1+3r)=q^2$, choose integers with $u:v=q:(1-r)$, and the four points above have common ratio $r$, since $v\ne0$ and $(u^2-v^2)/(u^2+3v^2)=4r/4=r$. The length can always be scaled to $1$ as well: right multiplication by $\overline{P_0}$ multiplies every inner product by $n$, so the $P_i\overline{P_0}/n$ are four rational unit quaternions whose pairwise inner products are still $c/n=r$.
+
+Thus $r=1/2$ is impossible, because $5/4$ is not a rational square. The three rational vectors $(1,1,0,0)$, $(1,0,1,0)$, $(1,0,0,1)$ meet pairwise at $60^\circ$, and no fourth rational vector in $\mathbb Q^4$ can join them.
+
+Now take $u=0$ and $v=1$. The four points drop into the three-dimensional pure imaginary space as $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$. Their squared length is $3$, their inner products are $-1$, and the ratio is exactly $-1/3$. All four **directions** of a regular tetrahedron are therefore rational rays. Could some other orientation stay in three dimensions and also have its lengths scaled to $1$? States on the Bloch sphere are precisely such three-dimensional unit vectors, and there not even three vertices fit.
+
+::: {.theorem #thm-ch03-no-rational-bloch-triangle title="No Three Rational Bloch Unit Vectors with Pairwise Inner Product Minus One Third" lean="D5/S3/Quantum/AURICOmega/RationalBlochTetrahedron.no_rational_bloch_tetrahedral_triangle"}
+There are no positive integer $D$ and integer quaternions $a,b,c$ with zero scalar part that satisfy simultaneously
+
+$$
+\begin{aligned}
+\langle a,a\rangle&=\langle b,b\rangle=\langle c,c\rangle=D^2,\\
+3\langle a,b\rangle&=3\langle b,c\rangle=3\langle c,a\rangle=-D^2.
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+From $3\langle a,b\rangle=-D^2$ write $D^2=3t$ with $t$ a positive integer, so all three inner products are $-t$. The vectors have only three coordinates that can be nonzero, hence their Gram determinant is the square of an integer $\delta$. Direct expansion gives $\delta^2=16t^3$. Then $(3\delta)^2=3(4tD)^2$, but three times the square of a nonzero integer is never a square. The full proof is checked by the Lean kernel.
+:::
+
+After division by the common denominator $D$, the theorem says that $\mathbb Q^3$ contains no three unit vectors with pairwise inner product $-1/3$. The two theorems do not conflict. The four-point formula lets the common squared length be any $u^2+3v^2$. At $u=0$ this is $3v^2$, and the length $\sqrt3\,\lvert v\rvert$ is irrational. The Bloch theorem requires a rational length and confines the vectors to three dimensions.
+
+The restriction on dimension cannot be dropped either (hand derivation). In four dimensions, take $u=0$ and $v=1$ again. The quaternions $P_i\overline{P_0}/3$ above are, in order,
+
+$$
+(1,0,0,0),\quad \tfrac13(-1,0,2,-2),\quad \tfrac13(-1,-2,0,2),\quad \tfrac13(-1,2,-2,0).
+$$
+
+They are all rational unit vectors with pairwise inner product exactly $-1/3$. The second and third, for example, have inner product $(1-4)/9$. So the $-1/3$ table and the earlier table $C$ pose different problems. Their determinants $16/27$ and $3/4$ are both $3$ times a rational square, so neither table can be realized in $\mathbb Q^3$. In $\mathbb Q^4$ the determinant no longer imposes this restriction. The $-1/3$ table has the solution above, while $C$ is still blocked by $a^2+b^2=3/4$.
+
+On the strict side, the seven declarations cited in this rational-tetrahedron passage use only `OmegaInit` and `OmegaMath` and have an empty axiom record. The official record of each lists `propext`, and the badges on the theorem boxes follow the official side.
 
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
 

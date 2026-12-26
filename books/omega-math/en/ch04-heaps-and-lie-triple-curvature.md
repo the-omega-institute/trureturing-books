@@ -68,6 +68,58 @@ $$
 The full proof is checked by the Lean kernel.
 :::
 
+The anchored decomposition says that every base point computes the same ternary transport. Now ask the converse question. Two observers each keep a base point of their own. How do their readings of one point convert into each other? Take a group $G$ with the heap $[x,y,z]=xy^{-1}z$. The observer at $p$ reads the point $x$ as $f_p(x):=p^{-1}x$, so that the observer's own position reads as the identity. The observer at $q$ reads $f_q(x)=q^{-1}x$. Move the point from $x$ to $xa$ by a right translation, and require $q$ to read at the new position what $p$ read at the old one. From $q^{-1}xa=p^{-1}x$, the displacement can only be $a=f_q(x)^{-1}f_p(x)$.
+
+::: {.example #ex-ch04-base-change-s3 title="Changing Base Points in the Permutations of Three Letters, Where Order Matters"}
+Compose permutations in $S_3$ from right to left, and take $p=e$, $q=(12)$, and $x=(23)$. The two readings are $f_p(x)=(23)$ and $f_q(x)=(12)(23)=(123)$.
+
+1. **The correct order**: $a=f_q(x)^{-1}f_p(x)=(132)(23)=(13)$ moves the point to $xa=(23)(13)=(123)$. There $f_q(xa)=(12)(123)=(23)$, which is $f_p(x)$.
+2. **The order reversed**: $f_p(x)f_q(x)^{-1}=(23)(132)=(12)$ moves the point to $(23)(12)=(132)$, where the reading is $(12)(132)=(13)\ne(23)$.
+3. **The displacement depends on the point**: for $x=(13)$, $f_q(x)=(12)(13)=(132)$ and the displacement becomes $(123)(13)=(23)$.
+:::
+
+The recipe does not require the group to act on itself. Below, $X$ may be any type and may contain many orbits.
+
+::: {.theorem #thm-ch04-base-change-transfer title="Unique Displacement, Composition, and Round Trip Between Readings" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse"}
+Let $A$ be a group, not assumed commutative, with identity $e$. Let $X$ be any type and $(x,a)\mapsto x\cdot a$ any map $X\times A\to X$. Call a map $f:X\to A$ a **reading** if $f(x\cdot a)=f(x)a$ for all $x\in X$ and $a\in A$. For arbitrary maps $f,g:X\to A$ put
+
+$$
+T_{f\to g}(x):=x\cdot\bigl(g(x)^{-1}f(x)\bigr).
+$$
+
+1. **Unique displacement** ([`transfer_unique`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique)): if $g$ is a reading and $f$ is any map, then for all $x\in X$ and $a\in A$,
+
+   $$
+   g(x\cdot a)=f(x)\iff a=g(x)^{-1}f(x)\iff x\cdot a=T_{f\to g}(x).
+   $$
+
+The next three parts also assume $(x\cdot a)\cdot b=x\cdot(ab)$ for all $x,a,b$. They do not assume $x\cdot e=x$.
+
+2. **Composition** ([`transfer_comp`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp)): if $g,h$ are readings and $f$ is any map, then $T_{g\to h}\bigl(T_{f\to g}(x)\bigr)=T_{f\to h}(x)$.
+3. **Equivariance** ([`transfer_equivariant`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant)): if $f,g$ are readings, then $T_{f\to g}(x)\cdot a=T_{f\to g}(x\cdot a)$.
+4. **Round trip** ([`transfer_reverse`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse)): if $f,g$ are readings, then $T_{g\to f}\bigl(T_{f\to g}(x)\bigr)=x\cdot e$.
+:::
+
+::: {.proof}
+Since $g(x\cdot a)=g(x)a$, solving $g(x)a=f(x)$ in the group gives part 1. Each of the other parts compares the readings of its two sides and then identifies the endpoints by the uniqueness in part 1. The full proof is checked by the Lean kernel.
+:::
+
+Taking $a=g(x)^{-1}f(x)$ in part 1 gives $g\bigl(T_{f\to g}(x)\bigr)=f(x)$ ([`transfer_reads`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reads)). Back in the heap above, $T_{f_p\to f_q}(x)=x(q^{-1}x)^{-1}(p^{-1}x)=qp^{-1}x=[q,p,x]$ (hand derivation). The ternary transport is itself the change of base point. Composition becomes $[r,q,[q,p,x]]=[r,p,x]$, in which the relay $q$ cancels, and the round trip becomes $[p,q,[q,p,x]]=x$. The right displacement is $x^{-1}(qp^{-1})x$. In a commutative group it equals $qp^{-1}$ everywhere; without commutativity it can vary with $x$, as in the example.
+
+A displacement also needs a starting point. When $X$ has several orbits, the reading $f(x)$ gives only the position within an orbit. Moving back along $f(x)^{-1}$ to the point that reads as the identity records the orbit as well. Take two copies of $S_3$, one blue and one red, with a reading that ignores color. A blue $x$ returns to the blue identity and a red $x$ to the red one, and each has a unique description as a starting point plus a displacement.
+
+::: {.theorem #thm-ch04-fixed-reading-coordinates title="An Identity-Reading Origin and a Displacement Form Unique Coordinates" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FixedReadingCoordinates.fixed_coordinates_iff"}
+Keep $A$, $X$, and the map $(x,a)\mapsto x\cdot a$ of [@thm-ch04-base-change-transfer]. Assume $(x\cdot a)\cdot b=x\cdot(ab)$ throughout, let $f:X\to A$ be a reading, and put $o_f(x):=x\cdot f(x)^{-1}$. Then for all $x,z\in X$ and $a\in A$,
+
+$$
+\bigl(z\cdot e=z,\quad f(z)=e,\quad z\cdot a=x\cdot e\bigr)
+\iff
+\bigl(z=o_f(x),\quad a=f(x)\bigr).
+$$
+:::
+
+If the identity moves no point, so that $x\cdot e=x$, this equivalence says that $x\mapsto(o_f(x),f(x))$ is a bijection from $X$ onto the pairs of an identity-reading point and a group element (hand derivation). In the heap of a single group, $o_{f_p}(x)=p$, so the origin is the observer's own position. The strict records of these six declarations use only `OmegaInit` and `OmegaMath` with axioms `[]`. Their official records use `Init` and `OmegaMath`, again with axioms `[]`. The anchored decomposition is built on Mathlib and belongs to a different layer; neither layer is a premise of the other.
+
 ### 4.1.1 The Finite Closed Comparison: Class, Question, and Exact Answer {#sec-ch04-finite-closed-comparison}
 
 First fix the comparison class. Let $\mathcal C_{\mathrm{fin}}$ contain **every** finite nonempty set $M$ equipped with total maps $[-,-,-]:M^3\to M$ and $\kappa:M^2\to\mathbb Q$ such that the ternary operation satisfies both cancellation laws and outer associativity in [@def-ch04-origin-free-heap] for all variables. Require the reading to satisfy symmetry, $\kappa(x,y)=1\iff x=y$, nonnegativity, and bilateral transport invariance for all points:
@@ -427,6 +479,50 @@ Take two non-orthogonal integer tangent vectors $\mathbf{u} = (1, 1, 0)$ and $\m
 4. **Rational sectional curvature**: $\{\mathbf{u}, \mathbf{v}, \mathbf{u}\} = 2(1, 0, 2) - 1(1, 1, 0) = (1, -1, 4)$, whose inner product with $\mathbf{v}$ is $1 + 0 + 8 = 9$, while the squared area is $\lVert\mathbf{u}\rVert^2\lVert\mathbf{v}\rVert^2 - \langle\mathbf{u}, \mathbf{v}\rangle^2 = 2\cdot 5 - 1^2 = 9$; their ratio is identically $K(\mathbf{u}, \mathbf{v}) = \frac{9}{9} = 1$, with neither charts nor Christoffel symbols anywhere in sight.
 :::
 
+The commutator records the area of a small loop. Why does area appear first, rather than the sum of the steps? Going around once makes the steps cancel end to end. Integers alone can test this, without a limit. Among the integer points of four-dimensional space take a sequence on one sphere, $n_i=b+gv_i$, where the base $b$ and the offsets $v_i$ are integer quaternions, the step size $g$ is an integer, and $\lVert n_i\rVert^2=M$ for $0\le i\le\ell$, with $\ell\ge1$. Encode the step from $n_i$ to $n_{i+1}$ as the factor $F_i:=M+\bar n_{i+1}n_i$, with later steps multiplied on the left. Since $\bar n_in_i=M$,
+
+$$
+F_i=2M+g\,(\bar v_{i+1}-\bar v_i)\,n_i .
+$$
+
+With $M$ held fixed, the coefficient of $g$ in the product is therefore $(2M)^{\ell-1}$ times the sum of the offset differences, with the common right factor $b$. This is $(2M)^{\ell-1}(\bar v_\ell-\bar v_0)\,b$, which vanishes when the loop closes (hand derivation).
+
+::: {.theorem #thm-ch04-closed-word-congruence title="First-Order Terms of a Closed Word Cancel, Leaving a Multiple of the Squared Step" lean="D5/S3/Quantum/AURICOmega/ClosedNormalWordCongruence.closed_normal_word_congruence"}
+Let $b$ be an integer quaternion, $g\in\mathbb Z$, $M,\ell\in\mathbb N$, let $v_0,v_1,\dots$ be a sequence of integer quaternions, and put $n_i:=b+gv_i$. Assume $\lVert n_i\rVert^2=M$ for $0\le i\le\ell$ and $v_\ell=v_0$. Write $F_i:=M+\bar n_{i+1}n_i$ and form the following product, with $W=1$ when $\ell=0$:
+
+$$
+W:=F_{\ell-1}\cdots F_1F_0 .
+$$
+
+Then there is an integer quaternion $\rho$ with
+
+$$
+W=(2M)^\ell+g^2\rho .
+$$
+:::
+
+::: {.example #ex-ch04-closed-word-triangle title="Integer Accounts of the Three-Step Loop i, j, k"}
+Take $b=1$, $g=3$, and offsets $\mathbf i,\mathbf j,\mathbf k,\mathbf i$. The points $1+3\mathbf i$, $1+3\mathbf j$, $1+3\mathbf k$, and $1+3\mathbf i$ all have squared norm $M=10$, so $2M=20$. Multiply step by step:
+
+| Step | Factor $F_i$ | Running product | Its imaginary part mod $9$ |
+| :---: | :---: | :---: | :---: |
+| $\mathbf i\to\mathbf j$ | $(11,3,-3,9)$ | $(11,3,-3,9)$ | $(3,6,0)$ |
+| $\mathbf j\to\mathbf k$ | $(11,9,3,-3)$ | $(130,150,-90,30)$ | $(6,0,3)$ |
+| $\mathbf k\to\mathbf i$ | $(11,-3,9,3)$ | $(2600,1800,720,-360)$ | $(0,0,0)$ |
+
+Partway around, the imaginary parts are divisible only by $3$. The closing step makes all of them divisible by $9$. The scalar part agrees as well: $2600-20^3=-5400=9\cdot(-600)$. Hence $\rho=(-600,200,80,-40)$.
+:::
+
+The imaginary part of the remainder is the turning left by the loop. Traversing the same loop backward replaces each factor by its conjugate, and the product becomes $\bar W=(2600,-1800,-720,360)$ with every imaginary component reversed. Scalars commute with all quaternions, so the commutator of $W$ with any integer quaternion $u$ is $[W,u]=g^2[\rho,u]$ (hand derivation). Its size comes from the same area formula as before. Writing $\operatorname{Im}$ for the imaginary part, all integer quaternions $r,u,v$ satisfy ([`commutator_imaginary_gram`](lean:D5/S3/Quantum/AURICOmega/RegisteredNormalProbeGram.commutator_imaginary_gram))
+
+$$
+\bigl\langle[r,u],[r,v]\bigr\rangle
+=4\Bigl(\lVert\operatorname{Im}r\rVert^2\langle\operatorname{Im}u,\operatorname{Im}v\rangle
+-\langle\operatorname{Im}r,\operatorname{Im}u\rangle\langle\operatorname{Im}r,\operatorname{Im}v\rangle\Bigr).
+$$
+
+For $u=v$ the right side is $4\operatorname{gramAreaSq}(\operatorname{Im}r,\operatorname{Im}u)$, the squared area of part 1 of [@thm-ch04-lie-triple-sectional-curvature]. In the example with $u=\mathbf i$, $[W,\mathbf i]=(0,0,-720,-1440)$ has squared norm $2592000$, and $4g^4\operatorname{gramAreaSq}\bigl((200,80,-40),(1,0,0)\bigr)=4\cdot81\cdot8000=2592000$. The strict records of both declarations have axioms `[]`. Their official records list `propext`, and the theorem badge reads the official record.
+
 ## 4.3 Exact Separation of Projective Rank 10 and Signed Spinor Rank 5
 
 Moving from the local tangent space back to the global spherical carrier reveals a sharp structural split inside zero-axiom rational geometry: **the projective ray carrier `ProjTernion` has feature rank $10$, whereas the signed double-cover spinor carrier preserving $720^\circ$ sign memory has feature rank exactly $5$.** Understanding this exact factor of two clarifies how canonical integer rays from [Chapter 3](ch03-canonical-ternion-manifold.md) relate to the minimal-rank lock of the mother axiom.
@@ -535,6 +631,8 @@ For part 1, factoring the three imaginary squares yields $(2ab)^2 + (2ac)^2 + (2
 
 In particular, whenever $(a, b, c, d)$ is nonzero, $\operatorname{liftRadius}(a, b, c, d)$ is strictly positive, so part 1 of [@thm-ch04-pythspinor-lift-and-quadratic-bridge] guarantees directly that the stereographic Cayley lift $\Phi(a, b, c, d)$ lands identically on $S^3(\mathbb{Q})$, while part 2 links the signed rank-$5$ spinor kernel to the projective rank-$10$ ray kernel without touching a single classical axiom.
 
+The stereographic Cayley lift also accommodates the closed words of Section 4.2. There $W$ has integer coordinates, but its length is often not an integer. For example, $\lVert W\rVert^2=10648000$ is not a perfect square, so normalizing $W$ would introduce a square root. Traversing the loop twice avoids this. For every nonzero $W$ in [@thm-ch04-closed-word-congruence], the lift of its four coordinates has, before reduction, numerator exactly $W^2$ and radius exactly $\lVert W\rVert^2$, and there is an integer quaternion $\rho'$ with $W^2=\lVert W\rVert^2+g^2\rho'$ ([`repeated_closed_normal_word`](lean:D5/S3/Quantum/AURICOmega/RepeatedClosedNormalWord.repeated_closed_normal_word), with strict axioms `[]` and `propext` in the official record). In the example, $W=40\,(65,45,18,-9)$ reduces to the primitive spinor $(359,1170,468,-234;\,1331)$, where $359-1331=-972$ and the three imaginary parts are all divisible by $g^2=9$.
+
 ::: {.example #ex-ch04-rank10-rank5-and-720-orbit title="Rank-5 Spinor Gram Witness (det = 1/32) and the Six-Beat 720° Orbit of $g_{120}$"}
 Exact integer arithmetic verifies both the rank-$5$ ceiling of `PythSpinor` and its $720^\circ$ double-cover periodicity:
 
@@ -634,6 +732,45 @@ Explore the stereographic Cayley lift $\Phi(a, b, c, d)$ and the full six-beat $
 ::: {.viz src="ternion-cayley-lab" preset="pythspinor-720-double-cover" height="520"}
 **Interactive stereographic Cayley lift $\Phi(a, b, c, d)$ and six-beat $720^\circ$ orbit of `g120_spin = (1, 1, 1, 1; 2)`.** Vary integer inputs $(a, b, c, d)$ to verify exact Pythagorean closure on $S^3(\mathbb{Q})$, and step along `g120_spin` to compare the signed spinor kernel sequence $\kappa_{\mathrm{spin}} = \frac{3}{4}, \frac{1}{4}, 0, \frac{1}{4}, \frac{3}{4}, 1$ against the quadratic projective bridge $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$; the proofs are in [@thm-ch04-pythspinor-lift-and-quadratic-bridge] and the worked orbit table in [@ex-ch04-rank10-rank5-and-720-orbit].
 :::
+
+Two-point homogeneity asserts only that some bilateral translation moves the pair of points, and its two factors are real unit quaternions. To turn one integer quaternion $n$ toward another integer quaternion $p$, the rotor can be written down outright, with integer numerators and a single integer denominator $D$. Provided $D\ne0$, when the two have equal length it carries $n$ exactly to $p$. Otherwise the image of $n$ differs from $p$ by an exact remainder along $n+p$. Two mirrors suffice. Reflect first in the hyperplane perpendicular to $n$, then in the hyperplane perpendicular to $n+p$. Together the reflections form a rotation in the plane spanned by $n$ and $n+p$, through twice the angle between them; if the two are collinear, the result is the identity. When $n$ and $p$ have equal length, $n+p$ bisects their angle, so the rotation carries $n$ exactly to $p$. Assume $n\ne0$ and $n+p\ne0$. In quaternions the two reflections become $q\mapsto(n+p)\,\bar n\,q\,\bar n\,(n+p)/D$ with $D=\lVert n\rVert^2\lVert n+p\rVert^2$ (hand derivation). The left and right factors are $L$ and $\Lambda$ below.
+
+::: {.theorem #thm-ch04-integer-normal-rotor title="Integer Bilateral Rotors: Isometry, Endpoint Defect, and Tangent Directions" lean="D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot"}
+For arbitrary integer quaternions $n,p$ put
+
+$$
+\begin{aligned}
+L&:=\lVert n\rVert^2+p\bar n,\qquad \Lambda:=\lVert n\rVert^2+\bar np,\\
+D&:=\lVert n\rVert^2\bigl(\lVert n\rVert^2+2\langle n,p\rangle+\lVert p\rVert^2\bigr),\qquad N(q):=L\,q\,\Lambda .
+\end{aligned}
+$$
+
+Then for all integer quaternions $q,r$:
+
+1. **Factor norms** ([`rotor_factor_norms`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms)): $\lVert L\rVert^2=\lVert \Lambda\rVert^2=D$.
+2. **Inner products scale by $D^2$** ([`rotor_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot)): $\langle N(q),N(r)\rangle=D^2\langle q,r\rangle$.
+3. **Exact endpoint defect** ([`rotor_normal_defect`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect)):
+
+   $$
+   N(n)=D\,p+\lVert n\rVert^2\bigl(\lVert n\rVert^2-\lVert p\rVert^2\bigr)(n+p).
+   $$
+
+4. **Tangent directions** ([`rotor_tangent_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot)): if $\lVert n\rVert^2=\lVert p\rVert^2$ and $D\ne0$, then $\langle p,N(q)\rangle=D\langle n,q\rangle$.
+:::
+
+::: {.proof}
+Here $L=(n+p)\bar n$ and $\Lambda=\bar n(n+p)$, so multiplicativity of the squared norm gives the first two parts. Put $m=n+p$. Then $N(n)=\lVert n\rVert^2\,m\bar nm$, and substituting $m\bar nm=2\langle m,n\rangle m-\lVert m\rVert^2n$ and $2\langle m,n\rangle=\lVert m\rVert^2+\lVert n\rVert^2-\lVert p\rVert^2$ gives part 3. For equal lengths $N(n)=Dp$; taking one vector in part 2 to be $n$ and cancelling $D$ gives part 4. The full proof is checked by the Lean kernel.
+:::
+
+For equal lengths the defect in part 3 vanishes and $N(n)=D\,p$ ([`rotor_normal`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal)). The value $D=0$ occurs exactly when $n=0$ or $p=-n$. In the second case infinitely many planes turn $n$ into its antipode, and the formula has no way to choose one. When $D\ne0$, the map $q\mapsto N(q)/D$ is an isometry with rational coefficients, and for equal lengths it carries tangent directions at $n$ to tangent directions at $p$ (hand derivation).
+
+::: {.example #ex-ch04-integer-normal-rotor title="Turning (2,1,0,0) into (0,1,2,0), Then a Pair of Unequal Length"}
+1. **Equal lengths**: for $n=(2,1,0,0)$ and $p=(0,1,2,0)$, both squared norms are $5$ and $\langle n,p\rangle=1$, so $D=5(5+2+5)=60$. Direct multiplication gives $L=(6,2,4,2)$ and $\Lambda=(6,2,4,-2)$, each of squared norm $36+4+16+4=60$, and $N(n)=(0,60,120,0)=60\,p$. Normalizing $L$ or $\Lambda$ alone means dividing by the irrational $\sqrt{60}$. The two sides together divide only by $60$.
+2. **Tangent directions**: $q=(1,-2,0,0)$ is orthogonal to $n$, and $N(q)=(100,-80,40,0)$ has inner product $-80+80=0$ with $p$. Its squared norm is $18000=60^2\cdot5$, so lengths scale by the same factor. The direction $\mathbf k$, perpendicular to both $n$ and $p$, stays fixed: $N(\mathbf k)=60\,\mathbf k$.
+3. **Unequal lengths**: for $n=(1,0,0,0)$ and $p=(1,1,1,0)$, the squared norms are $1$ and $3$, and $D=6$. Here $N(n)=(2,4,4,0)=6p+1\cdot(1-3)(2,1,1,0)$. Dividing by $6$ gives $\bigl(\frac13,\frac23,\frac23,0\bigr)$, still of unit length but not in the direction of $p$. The unit vector along $p$ involves $\sqrt3$, and no rational isometry reaches it.
+:::
+
+The factor $\Lambda$ is conjugate to the single-step factor of Section 4.2: for the step from $n$ to $p$, $\bar \Lambda=\lVert n\rVert^2+\bar pn$. A closed word there multiplies such rotor factors along the loop. The axiom records of these five declarations match those of the two in Section 4.2: `[]` on the strict side and `propext` on the official side. They work with integer coordinates, alongside the homogeneity theorem for real unit quaternions above, and each result stands on its own.
 
 ::: {.remark #rem-ch04-double-cover-summary title="Three Nested Kernels and Bridge to Chapter 5"}
 The signed kernel $\kappa_{\mathrm{spin}}=(1+\langle v_1,v_2\rangle)/2$ distinguishes $+v$ from $-v$ and has rank $5$ on rational unit spinors. The squared kernel $\kappa_{\mathrm{proj}}=(2\kappa_{\mathrm{spin}}-1)^2$ identifies the rays of the spinors and extends to all rational projective rotations, with rank $10$. The Hopf projection and bilateral two-point homogeneity in this section use real unit quaternions. On that carrier, summing the two phase-shifted squares gives the Hopf–Born kernel on $S^2$. Chapter 5 returns to rational coordinates to develop the ordinary Cayley chart and the dual-chart product for rational unit spinors. See [Chapter 5](ch05-rational-cayley-rotations.md).

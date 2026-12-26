@@ -195,6 +195,111 @@ For the second statement, direct evaluation gives `psiXY.normSq` $= 1^2 + 2^2 + 
 
 Consequently, while interpreting non-Abelian $\Omega$-FRACTRAN as a flag-prime-free native LIFO causal stack remains an architectural **`MODEL`**, its core transition determinism and modulo-$5$ word-order separation stand as zero-axiom kernel-verified theorems.
 
+### 16.2.1 How Far Must the Initial State Be Scaled for a Whole Gate Word to Divide? {#sec-om-ch16-clearing-scale}
+
+A gate that reports "not divisible" has not necessarily closed the route; the initial state may simply be measured on too coarse a scale. Fix a word of gates $(A_1, p_1), \dots, (A_n, p_n)$, applied in order with no skipping, and write $\mathbf{\Psi}_k = \mathbf{\Psi}_0 A_1\cdots A_k/(p_1\cdots p_k)$ for the rational state after beat $k$. Multiplication is linear in scalar multiples, so scaling the initial state by $s$ scales the state at every beat by $s$, and the machine completes the word if and only if $s\mathbf{\Psi}_1, \dots, s\mathbf{\Psi}_n$ are all integer quaternions. What is the least positive integer $s$ that works?
+
+::: {.example #ex-om-ch16-clearing-scale-run title="The Blocked State psiYX, Scaled by 15, Passes Three Gates"}
+Start from the state $\mathrm{psiYX} = (1, 2, 2, -4)$ blocked above and apply $(\overline{Y}, 5)$, $(Y, 1)$, $(C, 3)$ in turn, where $C = (1, 2, 2, 0)$ and $\|C\|^2 = 9$. Write each rational state as $\frac{a}{b}\,\mathbf{r}$, with $\frac{a}{b}$ in lowest terms and $\mathbf{r}$ a primitive integer quaternion, meaning that its four coordinates have no common factor (`hand derivation`):
+
+| Beat | Rational state $\frac{a}{b}\,\mathbf{r}$ | $M = \lVert\mathbf{r}\rVert^2$ | $N = \lVert\mathbf{\Psi}_k\rVert^2$ | $M/\gcd(M, N) = b^2$ |
+| :---: | :---: | ---: | ---: | :---: |
+| $1$ | $\frac{1}{5}(5, -6, 0, -8)$ | $125$ | $5$ | $125/5 = 5^2$ |
+| $2$ | $(1, 2, 2, -4)$ | $25$ | $25$ | $25/25 = 1^2$ |
+| $3$ | $\frac{1}{3}(-7, 12, -4, -4)$ | $225$ | $25$ | $225/25 = 3^2$ |
+
+The denominators of the three beats are $5, 1, 3$, with least common multiple $15$. Scaled by $15$, the run is
+
+$$
+\begin{aligned}
+(15, 30, 30, -60) &\to (15, -18, 0, -24) \\
+&\to (15, 30, 30, -60) \to (-35, 60, -20, -20),
+\end{aligned}
+$$
+
+and every division is exact. Looking only at the endpoint would mislead: the final state has denominator $3$, yet scaling by $3$ already fails at the first beat, because $(15, -18, 0, -24)$ is not divisible by $5$, while scaling by $5$ fails at the third.
+:::
+
+The table shows two regularities, each given by a theorem. A single beat needs exactly the multiples of its reduced denominator $b$; and $b$ need not be found by clearing fractions, since two squared norms determine its square.
+
+::: {.theorem #thm-ch16-reduced-scale-denominator title="Clearing Criterion for a Primitive Direction and the Norm Formula for the Reduced Denominator" lean="D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.clears_reduced_scale_iff_dvd, D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.reduced_denominator_square_gcd"}
+Let $a, b$ be natural numbers with $\gcd(b, a) = 1$.
+
+1. **Clearing criterion** (`clears_reduced_scale_iff_dvd`): let $\mathbf{r}, \mathbf{v}$ be integer quaternions whose four-coordinate dot product satisfies $\mathbf{r}\cdot\mathbf{v} = 1$. Then for every natural number $s$, there is an integer quaternion $\mathbf{q}$ with $b\,\mathbf{q} = (as)\,\mathbf{r}$ if and only if $b \mid s$.
+2. **Norm formula for the denominator** (`reduced_denominator_square_gcd`): let natural numbers $N, M$ satisfy $N b^2 = M a^2$, with $b > 0$ and $M \neq 0$. Then $\gcd(M, N)\cdot b^2 = M$.
+:::
+
+::: {.proof}
+For the first item, take the dot product of both sides with $\mathbf{v}$: $b\,(\mathbf{q}\cdot\mathbf{v}) = as$, so $b \mid as$, and coprimality gives $b \mid s$. Conversely, for $s = bk$ take $\mathbf{q} = (ka)\,\mathbf{r}$. For the second, coprimality strips the factors of $b$ one at a time and yields a natural number $k$ with $M = kb^2$ and $N = ka^2$; since $\gcd(b^2, a^2) = 1$, we get $\gcd(M, N) = k$. The full proof is checked by the Lean kernel.
+:::
+
+The condition $\mathbf{r}\cdot\mathbf{v} = 1$ is a certificate of primitivity: when the four coordinates have greatest common divisor $1$, Bézout's identity supplies such a $\mathbf{v}$ (`hand derivation`); for instance $(5, -6, 0, -8)$ pairs with $(-1, -1, 0, 0)$. To use the second item on gates, take $M = \|\mathbf{r}\|^2$ and $N = \|\frac{a}{b}\mathbf{r}\|^2$, requiring $N$ to be an integer. Setting $s = 1$ in the first item turns the condition into $b = 1$, which the second item rewrites as $M \mid N$; this is the criterion without scaling, [`literal_scale_iff_primitive_norm_divides`](lean:D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.literal_scale_iff_primitive_norm_divides): $\frac{a}{b}\mathbf{r}$ is itself an integer quaternion if and only if $\|\mathbf{r}\|^2 \mid N$. At the first beat of the table $125 \nmid 5$, which is exactly why `psiYX` was blocked.
+
+A whole program needs one $s$ that clears the denominator of every beat. The next theorem says that these $s$ are precisely the multiples of a single number.
+
+::: {.theorem #thm-ch16-common-clearing-scale title="The Common Clearing Scale of a List of Denominators and Its Square" lean="D5/S3/Quantum/AURICOmega/PrimitiveNormGuard.all_prefix_lcm_and_square"}
+Let $b_1, \dots, b_n$ be finitely many positive natural numbers. Then there is a positive natural number $\ell$ for which both statements hold for every natural number $s$:
+
+1. every $b_k$ divides $s$ if and only if $\ell \mid s$;
+2. every $b_k^2$ divides $s$ if and only if $\ell^2 \mid s$.
+:::
+
+The first item identifies $\ell$ as the least common multiple; the second says that the least common multiple of the squares is exactly $\ell^2$. The two theorems combine as follows (`hand derivation`): if the squared norm $N_k$ is an integer at every beat, then $b_k^2 = M_k/\gcd(M_k, N_k)$ computes the squared denominators from norms alone, their least common multiple is $\ell^2$, and a scale for the initial state works if and only if it is a multiple of $\ell$. In the example, $25, 1, 9$ have least common multiple $225 = 15^2$.
+
+### 16.2.2 Tag Registers and Directions Keep Separate Books {#sec-om-ch16-tagged-route}
+
+A scale factor is not merely a price paid once at the start; it can itself serve as a register. Write the state as $t\,\mathbf{\Phi}$, where the natural-number tag $t$ is the state of a scalar FRACTRAN machine and the integer quaternion $\mathbf{\Phi}$ is the direction. A **tagged bilateral rule** consists of two integer quaternions $A, B$ acting on the left and right, an ordinary denominator $d$, a guard $g$, and an output tag $t'$. It asks for an integer quaternion $\mathbf{R}$ with
+
+$$
+(g d)\,\mathbf{R} \;=\; t'\, A\,(t\,\mathbf{\Phi})\,\overline{B}.
+$$
+
+When $A = 1$, the directional part is this section's right-multiplication gate $(\overline{B}, d)$. The intended reading is that the directional part uses up $d$ while the guard $g$ inspects only the tag $t$. If $\mathbf{\Phi}$, $A$, or $B$ carries a prime factor of $g$, however, the directional part may slip past the guard. The next theorem gives a condition that rules this out.
+
+::: {.theorem #thm-ch16-tagged-bilateral-guard title="Guard Criterion for Tagged Bilateral Rules" lean="D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility.tagged_step_requires_guard, D5/S3/Quantum/AURICOmega/TaggedBilateralDivisibility.tagged_step_iff"}
+Let $A, B, \mathbf{\Phi}, \mathbf{W}$ be integer quaternions and $g, d, t, t'$ natural numbers satisfying the coprimality condition $\gcd\bigl(g,\, t'\,\|B\|^2\|A\|^2\,\lvert\mathbf{\Phi}\cdot\mathbf{W}\rvert\bigr) = 1$.
+
+1. **The guard is necessary** (`tagged_step_requires_guard`): if some integer quaternion $\mathbf{R}$ satisfies $(gd)\,\mathbf{R} = t'\,A(t\mathbf{\Phi})\overline{B}$, then $g \mid t$.
+2. **Guard criterion** (`tagged_step_iff`): if in addition some integer quaternion $\mathbf{\Phi}'$ satisfies $A\mathbf{\Phi}\overline{B} = d\,\mathbf{\Phi}'$, then such an $\mathbf{R}$ exists if and only if $g \mid t$.
+:::
+
+::: {.proof}
+Take the dot product of both sides with $A\mathbf{W}\overline{B}$. Bilateral multiplication only scales dot products by a constant: $(A\mathbf{\Phi}\overline{B})\cdot(A\mathbf{W}\overline{B}) = \|A\|^2\|B\|^2(\mathbf{\Phi}\cdot\mathbf{W})$. Hence $g$ divides $t\cdot t'\|A\|^2\|B\|^2\lvert\mathbf{\Phi}\cdot\mathbf{W}\rvert$, and by the coprimality condition it must divide $t$. Conversely, if $t = gm$, take $\mathbf{R} = (t'm)\,\mathbf{\Phi}'$. The full proof is checked by the Lean kernel.
+:::
+
+The first item does not assume that the directional part divides: whether or not the direction is blocked, it can never pay the guard on the tag's behalf. The converse in the second item also gives the new state $\mathbf{R} = \frac{t' t}{g}\,\mathbf{\Phi}'$, so the tag updates by the scalar rule $\frac{t'}{g}$ while the direction updates by $\mathbf{\Phi} \mapsto \mathbf{\Phi}'$ (`hand derivation`). The coprimality condition cannot be dropped: with $A = X$, $B = Y$, $\mathbf{\Phi} = \mathrm{psiXY}$, $d = t = t' = 1$, and $g = 5$, we have $A\mathbf{\Phi}\overline{B} = (-15, 20, 0, 0) = 5\,(-3, 4, 0, 0)$, so the rule passes although $5 \nmid 1$; since $\mathrm{psiXY} = XY$, we have $A\mathbf{\Phi}\overline{B} = X^2\,(Y\overline{Y}) = 5X^2$, so the factor $5$ came from $Y\overline{Y} = \|B\|^2 = 5$ on the right, not from the tag.
+
+The $\mathbf{W}$ in the one-step criterion is a witness: $\mathbf{\Phi}\cdot\mathbf{W}$ being coprime to $g$ shows that $\mathbf{\Phi}$ itself contains no prime factor of $g$. Over many steps the state keeps changing; must a new witness be found each time? Not if the directional part preserves the squared norm at every step: send the witness through the same rule.
+
+::: {.theorem #thm-ch16-transported-witness-coprime title="Transporting a Witness along a Norm-Preserving Route, with Coprimality at Every Beat" lean="D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness.dot_after_bilateral_step, D5/S3/Quantum/AURICOmega/TaggedBilateralPrefixWitness.transported_guard_coprime_prefix"}
+1. **One-step transport** (`dot_after_bilateral_step`): let integer quaternions $A, B, \mathbf{\Phi}, \mathbf{W}, \mathbf{\Phi}'$ and a natural number $d \neq 0$ satisfy $\|B\|^2\|A\|^2 = d^2$ and $A\mathbf{\Phi}\overline{B} = d\,\mathbf{\Phi}'$. Then $\mathbf{\Phi}'\cdot(A\mathbf{W}\overline{B}) = d\,(\mathbf{\Phi}\cdot\mathbf{W})$.
+2. **Coprimality at every beat** (`transported_guard_coprime_prefix`): let $n, g$ be natural numbers, $A_i, B_i, \mathbf{\Phi}_i$ sequences of integer quaternions, $d_i$ a sequence of natural numbers, and $\mathbf{W}_0$ an initial witness, with $\gcd(g, \lvert\mathbf{\Phi}_0\cdot\mathbf{W}_0\rvert) = 1$ and, for every $i < n$, $d_i \neq 0$, $\|B_i\|^2\|A_i\|^2 = d_i^2$, $A_i\mathbf{\Phi}_i\overline{B_i} = d_i\,\mathbf{\Phi}_{i+1}$, and $\gcd(g, d_i) = 1$. Then there is a sequence of integer quaternions $\mathbf{W}_i$ starting at $\mathbf{W}_0$ with $\mathbf{W}_{i+1} = A_i\mathbf{W}_i\overline{B_i}$ for all $i$ and $\gcd(g, \lvert\mathbf{\Phi}_i\cdot\mathbf{W}_i\rvert) = 1$ for all $i \le n$.
+:::
+
+::: {.proof}
+For the first item, the dot-product formula in the previous proof gives $d\,(\mathbf{\Phi}'\cdot\mathbf{W}') = d^2(\mathbf{\Phi}\cdot\mathbf{W})$ with $\mathbf{W}' = A\mathbf{W}\overline{B}$; cancel the nonzero $d$. The second follows by induction on $i$: each beat multiplies the reading by one more factor $d_i$ coprime to $g$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.example #ex-om-ch16-tagged-route title="A Two-Step Tagged Route: the Direction Swaps Word Order, the Tag Runs from 9 to 4"}
+Take $X = (1, 2, 0, 0)$ and $Y = (1, 0, 2, 0)$, with directional route $(A_0, B_0) = (X, Y)$, $(A_1, B_1) = (Y, X)$ and $d = 5$ at each step, so that $\|A_i\|^2\|B_i\|^2 = 25 = 5^2$. Every step also carries the tag rule $\frac{t'}{g} = \frac{2}{3}$ (`hand derivation`).
+
+1. **Direction and witness**: starting from $\mathbf{\Phi}_0 = \mathrm{psiXY} = (1, 2, 2, 4)$ and $\mathbf{W}_0 = (1, 0, 0, 0)$,
+
+   $$
+   \begin{aligned}
+   \mathbf{\Phi}_1 &= (-3, 4, 0, 0), & \mathbf{W}_1 &= (1, 2, -2, -4), & \mathbf{\Phi}_1\cdot\mathbf{W}_1 &= 5, \\
+   \mathbf{\Phi}_2 &= (1, 2, 2, -4) = \mathrm{psiYX}, & \mathbf{W}_2 &= (-7, -16, 16, -8), & \mathbf{\Phi}_2\cdot\mathbf{W}_2 &= 25.
+   \end{aligned}
+   $$
+
+   The readings $1, 5, 25$ gain a factor $5$ per step and stay coprime to the guard $3$.
+2. **Tag**: each step therefore passes if and only if $3$ divides the current tag. With $t = 9$ the tag runs $9 \to 6 \to 4$ and the final state is $4\,\mathrm{psiYX} = (4, 8, 8, -16)$; with $t = 3$ the tag is $2$ after the first step and the second is blocked. The tags that complete both steps are exactly the multiples of $9$.
+:::
+
+Taken together (`hand derivation`): along a directional route that divides exactly and preserves the squared norm at every beat, as long as a guard $g$ is coprime to every $d_i$, to the output tag of each rule that carries it, and to the initial reading, the steps guarded by $g$ pass or fail on the scalar tag alone, and the tag updates by nothing more than the single-beat rule $\frac{t'}{g}$ of Section 16.1. The direction evolves by quaternion multiplication, the tag by scalar rules, and neither ledger disturbs the other.
+
+On the strict backend the declarations cited in these two subsections use only `OmegaInit` and `OmegaMath` and record no axioms (`strict_omega.axioms: []`); the official-backend records of the same declarations list `propext`, and the page badges read the official backend.
+
 ## 16.3 $2\times 2$ Integer Matrix Ring and Universal Cayley–Hamilton {#sec-om-ch16-mat2-cayley-hamilton}
 
 To link quaternion spinor computation directly with linear algebra and finite-field matrix representations, we define the zero-axiom $2\times 2$ integer matrix ring $\mathrm{Mat}_2(\mathbb{Z})$ by four integer coordinates. For
@@ -279,8 +384,22 @@ Take $A = \begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix}$ and $B = \begin{pmatrix}
 - With $A^2 = \begin{pmatrix} 7 & 18 \\ 6 & 19 \end{pmatrix}$, Cayley–Hamilton gives $A^2 - 6A + 5I = \begin{pmatrix} 7-12+5 & 18-18 \\ 6-6 & 19-24+5 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ with zero division, zero radicals, and zero axioms.
 :::
 
+Trace and determinant also answer an older question: reading $A$ as the fractional linear map $x \mapsto \frac{ax + b}{cx + d}$, which points stay fixed? Clearing the denominator gives $c x^2 + (d - a)x - b = 0$, whose discriminant $(d - a)^2 + 4bc$ seems to involve all four entries separately, yet depends only on trace and determinant.
+
+::: {.theorem #thm-ch16-fixed-form-discriminant title="The Fixed-Point Quadratic Has Discriminant Trace Squared Minus Four Determinants" lean="D5/S3/PrimeForms/FixedFormDiscriminant.fixedFormDiscriminant_eq"}
+For all integers $a, b, c, d$,
+
+$$
+(d - a)^2 + 4bc \;=\; (a + d)^2 - 4\,(ad - bc).
+$$
+
+That is, the fixed-point quadratic $c x^2 + (d - a)x - b$ of $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ has discriminant $\operatorname{tr}(A)^2 - 4\det(A)$.
+:::
+
+For the matrix $A = \begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix}$ of the example above, the equation is $x^2 + 2x - 3 = 0$, its discriminant is $4 + 12 = 16 = 6^2 - 4\cdot 5$, and both fixed points $1$ and $-3$ are rational. When the determinant is $-1$ the discriminant becomes $\operatorname{tr}(A)^2 + 4$ ([`det_neg_one_fixed_form_disc`](lean:D5/S3/PrimeForms/FixedFormDiscriminant.det_neg_one_fixed_form_disc)); the Fibonacci matrix $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ has discriminant $5$, and its fixed points satisfy $x^2 = x + 1$: the golden ratio and its conjugate. This is the same number as [the discriminant of Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-quadpoly-extensions): Cayley–Hamilton says that $A$ satisfies $\alpha^2 = \operatorname{tr}(A)\,\alpha - \det(A)$, and with the parameter pair there taken to be $(\operatorname{tr}(A), -\det(A))$, $\Delta = b^2 + 4c$ becomes $\operatorname{tr}(A)^2 - 4\det(A)$. So whenever this number is not a perfect square, $A$ has no rational fixed point, and writing its fixed points down requires that quadratic extension (`hand derivation`). Both declarations likewise record no axioms on the strict backend and `propext` on the official one.
+
 ::: {.remark #rem-om-ch16-literature-boundaries title="Literature Results and Epistemic Boundaries"}
-**Literature results, not formalized in this book.** Classical scalar FRACTRAN and its Turing completeness via two-counter machines are due to J. H. Conway ("FRACTRAN: A Simple Universal Programming Language for Arithmetic," in *Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26) and M. L. Minsky (*Ann. of Math.* **74**, 437–455, 1961); arithmetic factorization in the maximal Hurwitz order $\mathcal{H}(\mathbb{Z})$ originates with A. Hurwitz (*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896). Within this chapter, [@thm-om-ch16-signed-prime-ledger] and [@thm-om-ch16-binary-name-compare] are frozen **`LEAN ✓`** declarations on `trureturing@dev`, while [@thm-ch16-scalar-fractran-semantics], [@thm-ch16-p-omega-halts-at-22], [@thm-ch16-quaternion-fractran-gate], and [@thm-ch16-mat2-cayley-hamilton] anchor scalar FRACTRAN exact semantics and halting stability, the exact 15-transition trace of $P_\Omega$ from $2^{17}$ first halting at $22$, non-Abelian quaternion gate determinism and modulo-$5$ `psiXY`/`psiYX` word-order separation, and all four `Mat2` laws (trace cyclicity, determinant multiplicativity, bilateral adjugate identities, and Cayley–Hamilton) as zero-axiom frozen **`LEAN ✓`** D5 declarations using `OmegaInit` and `OmegaMath` (`strict_omega.axioms: []`); the five-prime exponent decomposition in [@ex-om-ch16-sixteen-state-fractran-trace], the coordinatewise expansion, companion `gateUnwindX` check, and unwinding criterion for general reduced words in [@ex-om-ch16-nonabelian-stack-proof], the modulo-$5$ ring isomorphism in Section 16.3, and the concrete numerical check [@ex-om-ch16-mat2-numeric-audit] are exact integer **`hand derivations`**; and interpreting non-Abelian $\Omega$-FRACTRAN as the observer's native ISA is marked **`MODEL`**.
+**Literature results, not formalized in this book.** Classical scalar FRACTRAN and its Turing completeness via two-counter machines are due to J. H. Conway ("FRACTRAN: A Simple Universal Programming Language for Arithmetic," in *Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26) and M. L. Minsky (*Ann. of Math.* **74**, 437–455, 1961); arithmetic factorization in the maximal Hurwitz order $\mathcal{H}(\mathbb{Z})$ originates with A. Hurwitz (*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896). Within this chapter, [@thm-om-ch16-signed-prime-ledger] and [@thm-om-ch16-binary-name-compare] are frozen **`LEAN ✓`** declarations on `trureturing@dev`, while [@thm-ch16-scalar-fractran-semantics], [@thm-ch16-p-omega-halts-at-22], [@thm-ch16-quaternion-fractran-gate], [@thm-ch16-reduced-scale-denominator], [@thm-ch16-common-clearing-scale], [@thm-ch16-tagged-bilateral-guard], [@thm-ch16-transported-witness-coprime], [@thm-ch16-mat2-cayley-hamilton], and [@thm-ch16-fixed-form-discriminant] anchor scalar FRACTRAN exact semantics and halting stability, the exact 15-transition trace of $P_\Omega$ from $2^{17}$ first halting at $22$, non-Abelian quaternion gate determinism and modulo-$5$ `psiXY`/`psiYX` word-order separation, the clearing criterion for a primitive direction and the norm formula for its reduced denominator, the common-multiple criterion for a list of positive natural numbers and for the list of their squares, the divisibility criterion for tagged guards with witness transport, all four `Mat2` laws (trace cyclicity, determinant multiplicativity, bilateral adjugate identities, and Cayley–Hamilton), and the fixed-point discriminant formula as zero-axiom frozen **`LEAN ✓`** D5 declarations using `OmegaInit` and `OmegaMath` (`strict_omega.axioms: []`); the five-prime exponent decomposition in [@ex-om-ch16-sixteen-state-fractran-trace], the coordinatewise expansion, companion `gateUnwindX` check, and unwinding criterion for general reduced words in [@ex-om-ch16-nonabelian-stack-proof], the beat-by-beat numbers in [@ex-om-ch16-clearing-scale-run] and [@ex-om-ch16-tagged-route], the deduction from these criteria that the workable scales for a whole gate word are exactly the multiples of the least common multiple of its reduced denominators, the deduction from the guard criterion and witness transport that tags and directions keep separate books, the modulo-$5$ ring isomorphism in Section 16.3, and the concrete numerical check [@ex-om-ch16-mat2-numeric-audit] are exact integer **`hand derivations`**; and interpreting non-Abelian $\Omega$-FRACTRAN as the observer's native ISA is marked **`MODEL`**.
 :::
 
 The short film below runs the chapter's three machines in turn: scalar FRACTRAN, the non-Abelian divisibility gate, and the $2\times 2$ integer matrix ring.

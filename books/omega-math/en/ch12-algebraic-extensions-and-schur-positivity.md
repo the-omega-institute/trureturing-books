@@ -62,6 +62,18 @@ The core field laws of this construction follow by direct rational algebra on pa
 
   Whenever $\Delta$ is not a rational square, every nonzero pair $(p, q) \neq (0, 0)$ satisfies $N(p, q) \neq 0$ (otherwise $q \neq 0$ forces $\Delta = ((2p + bq)/q)^2$, a contradiction, while $q = 0$ forces $p = 0$). Without quotients or the axiom of choice, `QuadPoly(b, c)` is a **computable, decidable quadratic number field**.
 
+When $q \neq 0$, conjugation replaces $x = (p, q)$ by a different element. Which readings does it leave alone? The norm is one, since $N(x) = x\bar{x}$ is unchanged when $x$ and $\bar{x}$ trade places. Replacing the product by a sum gives another, the **trace**:
+
+$$
+\operatorname{tr}(p, q) \;:=\; (p, q) + \overline{(p, q)} \;=\; 2p + bq \;\in\; \mathbb{Q}.
+$$
+
+Trace and norm together are the coefficients of a quadratic equation: $(X - x)(X - \bar{x}) = X^2 - \operatorname{tr}(x)\,X + N(x)$. The completed square above now has a reading too: $\operatorname{tr}(x)^2 - 4N(x) = \Delta q^2$ is the discriminant of this equation.
+
+What can these two rational numbers, trace and norm, identify? The dividing line is exactly whether $\Delta$ vanishes. When $\Delta \neq 0$, the discriminant fixes $q$ up to sign, $p = (\operatorname{tr}(x) - bq)/2$ follows, and switching the sign of $q$ gives exactly $\bar{x}$. The two numbers therefore identify the pair $\{x, \bar{x}\}$, but for $q \neq 0$ they cannot say which member is in hand. When $\Delta = 0$, the norm always equals $\operatorname{tr}(x)^2/4$ and adds no information: given a trace $t$, the element $((t - bq)/2,\, q)$ has trace $t$ and norm $t^2/4$ for every $q \in \mathbb{Q}$, so not even the pair can be identified. For $b = c = 0$, for example, $(1, 1)$ and $(1, 2)$ both have trace $2$ and norm $1$, yet they are neither equal nor conjugate (from the trace formula to this point, the statements for general $(b, c)$ are manual derivations).
+
+Take $b = c = 1$, write $\varphi$ for $\alpha$, and work out $x = 2 + 3\varphi$ by hand. Its conjugate is $5 - 3\varphi$. The traces are $4 + 3 = 7$ and $10 - 3 = 7$, and the norms are $4 + 6 - 9 = 1$ and $25 - 15 - 9 = 1$. Both elements are roots of $X^2 - 7X + 1 = 0$, whose discriminant $49 - 4 = 45 = 5\cdot 3^2$ agrees with $\Delta q^2$. For every golden integer $p + q\varphi$ with integers $p, q$, [`trace_conj`](lean:D5/S0/Carrier/TraceConjugation.D5.S0.Carrier.trace_conj) proves that conjugation preserves the trace. Its strict-backend axiom record is `[]`, and its official record lists `propext`.
+
 ---
 
 ## 12.2 Two Physical Workhorses: QSqrt2 and QPhi {#sec-ch12-qsqrt2-and-qphi}
