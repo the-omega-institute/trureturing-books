@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f44b2c2497c8a2c89a9abdef7193fbf4269ea7a6",
-  "pinned_at": "2026-12-26T07:35:33Z",
+  "pinned_at": "2026-12-26T07:42:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36561,6 +36561,32 @@
       "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
       "line": 213,
       "signature": "theorem xor_shift_iff (f : (Fin n → Cell) → Cell) : (∃ t : Term (Fin n), ∀ x, shift t x = f x) ↔ ∃ a b, ∀ x, f x = affineSum a b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermLocality.WordTerm.eval_axis_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:132f088e533ca9e66d6fcd8bf729e0d477cbd61dff26934bb9550f7fe239bb1b",
+      "line": 54,
+      "signature": "theorem WordTerm.eval_axis_congr (t : WordTerm Var) (i : Fin 3) (u v : Var → Affine) (agree : ∀ x, axisPair i (u x) = axisPair i (v x)) : axisPair i (t.eval u) = axisPair i (t.eval v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermLocality.exchange_not_represented",
+      "kind": "theorem",
+      "statement_id": "sha256:132f088e533ca9e66d6fcd8bf729e0d477cbd61dff26934bb9550f7fe239bb1b",
+      "line": 69,
+      "signature": "theorem exchange_not_represented (t : WordTerm Unit) : ¬ ∀ f : Affine, t.eval (fun _ => f) = exchangeFirstTwo f",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
