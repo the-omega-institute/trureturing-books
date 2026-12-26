@@ -301,9 +301,9 @@ f_5-\lambda^5&=1-\lambda^2>0.
 \end{aligned}
 $$
 
-所以这组矩阵不能继续实现第五步；换一组三能级矩阵与另一个初态，[@rem-general-density-saturated-window] 对那里所列的参数把窗口一直续到第八步。其余参数与其余维数上，一般窗口的精确最小维数、一般相容迹矩的实现以及完整近似资源—误差权衡仍未解决；下一个注记保存的是小泄漏下的加权历史接口。本构造不延伸到源理论卷的平衡十维信道，不给出保留环境的完整联合历史或插入干预的过程张量恒等式，也不提供实验支持或模型普适性结论。
+所以这组矩阵不能继续实现第五步；换一组三能级矩阵与另一个初态，[@rem-general-density-saturated-window] 对每个 $0<|\lambda|<1$ 把窗口一直续到第八步。更长的窗口与其余维数上，一般窗口的精确最小维数、一般相容迹矩的实现以及完整近似资源—误差权衡仍未解决；下一个注记保存的是小泄漏下的加权历史接口。本构造不延伸到源理论卷的平衡十维信道，不给出保留环境的完整联合历史或插入干预的过程张量恒等式，也不提供实验支持或模型普适性结论。
 
-**有限酉膨胀仍缺哪一步。** 文献结果，未在本书形式化。Farenick 的[有限幂酉膨胀定理，Corollary 3.2](https://doi.org/10.1007/s44146-024-00170-6)给出同一个酉算子来实现任意收缩算子的有限幂窗。给定 $H$ 上的收缩算子 $T$ 和正整数 $d$，存在包含 $H$ 的空间 $K$ 及其上的酉算子 $U$，使得对每个 $1\le k\le d$，都有 $T^k=P_HU^k|_H$，其中 $P_H$ 是到 $H$ 的正交投影。若 $H$ 有限维，$K$ 也可取有限维。该定理允许选择膨胀空间，没有把它固定为这里的三维环境，也没有提供同一对分支酉矩阵与同一个半正定初态。所以有限幂可膨胀性本身不回答第五步问题：需要一个同时满足这些条件的共同实现，[@rem-general-density-saturated-window] 在所列参数上直接构造了它，没有用到膨胀定理。
+**有限酉膨胀仍缺哪一步。** 文献结果，未在本书形式化。Farenick 的[有限幂酉膨胀定理，Corollary 3.2](https://doi.org/10.1007/s44146-024-00170-6)给出同一个酉算子来实现任意收缩算子的有限幂窗。给定 $H$ 上的收缩算子 $T$ 和正整数 $d$，存在包含 $H$ 的空间 $K$ 及其上的酉算子 $U$，使得对每个 $1\le k\le d$，都有 $T^k=P_HU^k|_H$，其中 $P_H$ 是到 $H$ 的正交投影。若 $H$ 有限维，$K$ 也可取有限维。该定理允许选择膨胀空间，没有把它固定为这里的三维环境，也没有提供同一对分支酉矩阵与同一个半正定初态。所以有限幂可膨胀性本身不回答第五步问题：需要一个同时满足这些条件的共同实现，[@rem-general-density-saturated-window] 对每个 $0<|\lambda|<1$ 直接构造了它，没有用到膨胀定理。
 
 :::
 
@@ -687,7 +687,7 @@ $$
 
 希尔伯特—施密特范数平方是各矩阵元模平方之和，因此 $C_{10}=C_{01}=0$。再由联合酉性得 $C_{00},C_{11}$ 都酉，故它们就是某一对 $A,B$。最大混合态的满秩性使零泄漏约束作用于整个环境空间。因此，若同一个三维最大混合环境的实际信道要在 $0\le n\le8$ 对所有输入实现参数 $r=999/1000$ 的去相位幂，上面的反例已在 $E_{01}$ 上排除了它；增加未触碰参考不会恢复可行性。
 
-**适用边界。** 全过程只用同一个联合酉和一次初始制备，没有环境重置、替换、增维、时变控制或中间干预，也没有假设后续系统—环境态重新因子化。一般初始密度 $\sigma$ 的谱展开系数为 $\operatorname{Tr}(P_i\sigma Q_j)$，其中 $P_i,Q_j$ 分别为两套酉的谱投影；这些系数可能为复数，不具有这里的正概率解释或单节点容量。因此本注记没有反驳允许任意初始密度时的维数可达性主张；[@rem-general-density-saturated-window] 表明，这时三能级环境的饱和窗口对那里所列的参数确实可达。所给不等式只是必要条件，未证明充分性或最优性；它不完成一般窗口的可行性分类，不提供近似误差下界，也不确定完整联合态历史或中间干预的规律。
+**适用边界。** 全过程只用同一个联合酉和一次初始制备，没有环境重置、替换、增维、时变控制或中间干预，也没有假设后续系统—环境态重新因子化。一般初始密度 $\sigma$ 的谱展开系数为 $\operatorname{Tr}(P_i\sigma Q_j)$，其中 $P_i,Q_j$ 分别为两套酉的谱投影；这些系数可能为复数，不具有这里的正概率解释或单节点容量。因此本注记没有反驳允许任意初始密度时的维数可达性主张；[@rem-general-density-saturated-window] 表明，这时三能级环境的饱和窗口对每个 $0<|\lambda|<1$ 确实可达。所给不等式只是必要条件，未证明充分性或最优性；它不完成一般窗口的可行性分类，不提供近似误差下界，也不确定完整联合态历史或中间干预的规律。
 
 圆周正交多项式提供相邻的经典框架，可参见 Barry Simon，[arXiv:math/0405111](https://arxiv.org/abs/math/0405111) §1 的递推与 §2.1(c) 的 Bernstein–Szegő 情形；这些段落不作为本注记完整受限实现障碍的来源定理。所需节点、相位与容量证明均已在这里给出，不作全球新颖性或物理普适性声明。完整结论尚无本书可引用的完整 Lean 证明；普通推导不构成内核验证。
 
@@ -730,8 +730,8 @@ $$
 **记号与结论。** 记 $f_n=\operatorname{Tr}(A^n\sigma B^{-n})$，其中 $A,B\in U(d)$，$\sigma$ 是任意密度矩阵，$-1<\lambda<1$；$\sigma=I_d/d$ 时它就是 [@rem-maxmixed-saturation-obstruction] 的迹矩。说窗口到第 $N$ 步，指 $f_n=\lambda^n$ 对 $0\le n\le N$ 成立。
 
 1. 设 $d$ 是素数。存在 $\varepsilon>0$，使得对每个 $|\lambda|<\varepsilon$ 都有正定的 $\sigma$ 与 $A,B\in U(d)$，窗口到第 $d^2-1$ 步（`手工推导`）。[@rem-arbitrary-density-prefix] 的必要界 $N+1\le d^2$ 在这些参数上取到。
-2. 取 $d=3$。对每个满足 $0<|\lambda|\le\frac{99}{100}$ 的 $\lambda$，存在实正交矩阵 $A,B$ 与实对称正定的 $\sigma$，窗口到第八步（计算机辅助的证明：两个不共用代码的程序用向外舍入的区间算术，在整段参数区间上证明“第 2 款”一段所列的方程有解、所列的不等式成立）。
-3. 因此对每个 $|\lambda|\le\frac{99}{100}$，五步到八步窗口的最小环境维数都恰为 $3$，其中 $\lambda=0$ 用 [@thm-complete-dephasing-prefix]；[@rem-four-step-qutrit] 的矩阵续不到的第五步，换一组三能级矩阵与另一个初态可以实现。$\frac{99}{100}<|\lambda|<1$ 时是否如此未定；$d\ge4$ 时，在第 1 款与 $\lambda=0$ 之外必要界是否取到未定。
+2. 取 $d=3$。对每个满足 $0<|\lambda|<1$ 的 $\lambda$，存在实正交矩阵 $A,B$ 与实对称正定的 $\sigma$，窗口到第八步（计算机辅助的证明：两个不共用代码的程序用向外舍入的区间算术，在整段参数区间上证明“第 2 款”一段所列的方程有解、所列的不等式成立）。
+3. 因此对每个 $-1<\lambda<1$，五步到八步窗口的最小环境维数都恰为 $3$，其中 $\lambda=0$ 用 [@thm-complete-dephasing-prefix]；[@rem-four-step-qutrit] 的矩阵续不到的第五步，换一组三能级矩阵与另一个初态可以实现。$d\ge4$ 时，在第 1 款与 $\lambda=0$ 之外必要界是否取到未定。
 
 **谱权重。** 取 $A$ 的本征基为计算基，$A=\operatorname{diag}(a_j)$，$B=V\operatorname{diag}(b_k)V^*$，$V$ 酉。把迹展开，
 
@@ -810,13 +810,17 @@ $$
 
 $\sigma$ 是厄米矩阵当且仅当 $\rho$ 是实数且 $z'=\overline z$。$z'=\overline z$ 的虚部在前两个假设下自动成立，用到 $\frac s{1+c}+\frac cs=\frac1s=\frac s{1-c}-\frac cs$；它的实部乘以 $\sqrt2\,sc$ 并用 $2\operatorname{Re}(p+q+r)+2\operatorname{Re}t+w=1$，正是关于 $c$ 的二次方程。所以在上述假设下 $\sigma$ 厄米、迹为一；若它还半正定，则 $A=\operatorname{diag}(e^{\mathrm i\alpha},1,e^{-\mathrm i\alpha})$、$B=V\operatorname{diag}(e^{-\mathrm i\beta},1,e^{\mathrm i\beta})V^{\mathsf T}$ 与 $\sigma$ 给出 $f_n=\lambda^n$（$0\le n\le8$）。把三个坐标读作 $\mathbb R^3$ 的球基 $-(x+\mathrm iy)/\sqrt2$、$z$、$(x-\mathrm iy)/\sqrt2$，则 $A$ 是绕 $z$ 轴转角 $-\alpha$ 的旋转，$B$ 是绕一条与 $z$ 轴夹角 $\gamma=\arccos c$ 的轴转角 $\beta$ 的旋转，$\sigma$ 在基 $x,y,z$ 下是实对称矩阵。把 $A$ 换成 $-A$，$f_n$ 变为 $(-1)^nf_n$，得到参数 $-\lambda$ 的窗口。
 
-对 $-\frac{99}{100}\le\lambda<0$，程序把参数区间分成小段，在每一小段上用区间算术证明：对其中每个 $\lambda$ 都存在满足前两式的 $(\alpha,\beta)$，九个节点两两不同，根 $c=-\operatorname{Re}(r-p)+\sqrt{\operatorname{Re}(r-p)^2+w}$ 落在 $(0,1)$ 内，$\sigma$ 的前两个顺序主子式为正；在 $-\frac{99}{100}\le\lambda\le-\frac1{100}$ 上还直接证明 $\det\sigma>0$。$\lambda\to0$ 时 $\det\sigma\to0$，要另作处理。$\lambda=0$ 处九个权重都是 $\frac19$，$\alpha=40^\circ$、$\beta=120^\circ$ 满足前两式，$c=\frac13$，
+对 $-\frac{99}{100}\le\lambda<0$，程序把参数区间分成小段，在每一小段上用区间算术证明：对其中每个 $\lambda$ 都存在满足前两式的 $(\alpha,\beta)$，九个节点两两不同，根 $c=-\operatorname{Re}(r-p)+\sqrt{\operatorname{Re}(r-p)^2+w}$ 落在 $(0,1)$ 内，$\sigma$ 的前两个顺序主子式为正；在 $-\frac{99}{100}\le\lambda\le-\frac1{100}$ 上还直接证明 $\det\sigma>0$。两端要另作处理：$\lambda\to0$ 时 $\det\sigma\to0$，$\lambda\to-1$ 时两个节点合并。$\lambda=0$ 处九个权重都是 $\frac19$，$\alpha=40^\circ$、$\beta=120^\circ$ 满足前两式，$c=\frac13$，
 
 $$
 \sigma=\frac16\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix},
 $$
 
-特征值为 $0,\frac12,\frac12$（`手工推导`）。在 $-\frac1{100}\le\lambda\le0$ 上，程序证明解 $(\alpha,\beta)$ 在所取的方框内唯一，随 $\lambda$ 连成一条过上述点的可微曲线，并且沿这条曲线 $\det\sigma$ 对 $\lambda$ 的导数为负；$\lambda=0$ 处 $\det\sigma=0$，由中值定理，$-\frac1{100}\le\lambda<0$ 时 $\det\sigma>0$。所以对每个 $-\frac{99}{100}\le\lambda<0$，$\sigma$ 正定；正的 $\lambda$ 由上面的换号得到。例如 $\lambda=-\frac12$ 时 $\alpha\approx39.1131^\circ$、$\beta\approx124.9708^\circ$、$c\approx0.4581$（$\gamma\approx62.7346^\circ$），$\sigma$ 的三个顺序主子式约为 $0.3544,\ 0.1022,\ 0.0216$。
+特征值为 $0,\frac12,\frac12$（`手工推导`）。在 $-\frac1{100}\le\lambda\le0$ 上，程序证明解 $(\alpha,\beta)$ 在所取的方框内唯一，随 $\lambda$ 连成一条过上述点的可微曲线，并且沿这条曲线 $\det\sigma$ 对 $\lambda$ 的导数为负；$\lambda=0$ 处 $\det\sigma=0$，由中值定理，$-\frac1{100}\le\lambda<0$ 时 $\det\sigma>0$。
+
+再看 $\lambda\to-1$ 一端。令 $\lambda=-1+\tau^2$（$\tau>0$）、$\beta=\pi-\alpha-\tau e$；节点 $e^{\pm\mathrm i(\alpha+\beta)}=-e^{\mp\mathrm i\tau e}$ 在 $\tau\to0$ 时合并于 $-1$。前两式等价于 $\operatorname{Im}(p+q+r)/\tau=0$ 与 $\operatorname{Im}(q+2r-t)/\tau^2=0$。在 $\alpha=45^\circ$、$e=\frac12$ 附近，$p\to\frac12$，$\operatorname{Im}p$ 带因子 $\tau$，权重 $q,r,t,w$、$1-c$ 与 $\sigma$ 的后两个顺序主子式都带因子 $\tau^2$；上面两个函数、$(1-c)/\tau^2$ 以及两个主子式除以 $\tau^2$ 都连续延拓到 $\tau=0$。在 $\tau=0$ 处第一个函数等于 $2e-\frac1{2e}$；在 $e=\frac12$、$\alpha=45^\circ$ 处，其余七个节点是除 $-1$ 以外的八次单位根，$q,r,t,w$ 除以 $\tau^2$ 的极限都是实数，两个函数同时为零；此时 $(1-c)/\tau^2=\frac32$，两个主子式除以 $\tau^2$ 分别等于 $\frac{21+8\sqrt2}{96}$ 与 $\frac1{24}$（`手工推导`）。在 $0\le\tau\le\frac{13}{128}$ 上，程序对这些重标度后的量作同样的区间证明：对每个 $\tau$ 存在解 $(\alpha,e)$ 且 $e>0$，合并的一对之外的节点两两不同，$(1-c)/\tau^2>0$，$c>0$，三个顺序主子式（后两个除以 $\tau^2$）为正。$\tau>0$ 时合并的一对相距 $2\sin(\tau e)>0$，除去的因子都是正的，所以这一段给出 $-1<\lambda\le-1+\frac{169}{16384}$ 上的全部结论，而 $-1+\frac{169}{16384}>-\frac{99}{100}$。
+
+所以对每个 $-1<\lambda<0$，$\sigma$ 正定；正的 $\lambda$ 由上面的换号得到。例如 $\lambda=-\frac12$ 时 $\alpha\approx39.1131^\circ$、$\beta\approx124.9708^\circ$、$c\approx0.4581$（$\gamma\approx62.7346^\circ$），$\sigma$ 的三个顺序主子式约为 $0.3544,\ 0.1022,\ 0.0216$。
 
 **从迹矩到实际信道，以及适用边界。** 取联合酉 $\mathcal W=E_{00}\otimes A+E_{11}\otimes B$，环境初态为上面的 $\sigma$。与 [@rem-maxmixed-saturation-obstruction] 中的计算相同，$\Psi_n(E_{00})=E_{00}$、$\Psi_n(E_{11})=E_{11}$、$\Psi_n(E_{01})=f_nE_{01}$、$\Psi_n(E_{10})=\overline{f_n}E_{10}$；窗口内 $f_n=\lambda^n$ 是实数，所以 $\Psi_n=\mathcal D_\lambda^n$ 对窗口内的每个 $n$、每个系统矩阵以及带未触碰参考的输入成立。环境只制备一次，全程使用同一个联合酉。第 1 款没有给出 $\varepsilon$ 的数值。窗口之外没有结论：必要界要求第 $d^2$ 步的迹矩不等于 $\lambda^{d^2}$。
 
