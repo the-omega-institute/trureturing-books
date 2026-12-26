@@ -87,6 +87,16 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 **只读擦除后的项会丢失类型信息。** [擦除定理](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)给出同一棵 $S\,K\,K$ 语法树的三种标注。对任意 $A$ 和 $\Gamma$，项 $I(A)=S[A,A\to A,A]\,K[A,A\to A]\,K[A,A]$ 通过类型 $A\to A$ 的检查。项 $I(A\to A)$ 通过类型 $(A\to A)\to(A\to A)$ 的检查。只把 $I(A)$ 末尾的 $K$ 改成 $K[A,A\to A]$，检查器便拒绝该项。对任何只接收擦除语法树的观察函数，这三种标注都给出相同结果。字网络若要保留类型或推导证据，仍需证明编码、模拟和读出（`OPEN`）。
 
+<a id="ch38-typed-sk-normalization"></a>
+
+**先选根，再选函数侧，最后选实参侧。** 对带标注的项用这一次序[选择一个归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_sound)。若根有完整的 $K$ 或 $S$ 红式，立即收缩。否则先查函数，函数无步时再查实参，变量作头的应用也可进入实参。没有选定后继，[等价于不存在任何允许的上下文归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_none_iff)。
+
+::: {.theorem #thm-ch38-typed-sk-normalization title="确定性归约到同型正规形" lean="D5/S0/Rewriting/TypedSKNormalization.terminates"}
+在任意有限上下文 $\Gamma$ 中，若带标注的项 $t$ 有类型 $A$，上述策略经有限个选定步骤到达无后继的 $u$，且 $u$ 在 $\Gamma$ 中仍有类型 $A$。步数可以为零，例如上下文中已有类型的变量。
+:::
+
+[每个选定的后继都保类型](lean:D5/S0/Rewriting/TypedSKNormalization.step_preserves)。这个结论用于检验实际求值器是否执行相同的策略。逐步字带对应、整带读回与从执行证据验收指定证明仍需各自的证明。
+
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。能读整带或单独证书的类型编译器，仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
