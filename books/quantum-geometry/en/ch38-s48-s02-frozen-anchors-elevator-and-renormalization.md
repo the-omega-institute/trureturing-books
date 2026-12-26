@@ -797,6 +797,56 @@ If $I$ is the preceding table of reachability indicators, the group update count
 
 Each group's sliding-window scan visits $(2Q+1)^m$ cells, where $Q=k\lfloor r/2\rfloor$. This count covers the window update. Table initialization, conversion of counts to indicators, and the final maximum over cells are separate passes. The count leaves arithmetic bit costs and elapsed time unspecified. The evaluator works for any nonempty inclusion cover under the stated assumptions. The four-width bisection still uses the four-row bound on the cover.
 
+To evaluate an exact fill tick, group score vectors that differ by a common translation. Orient every signed column so that its first entry is positive. If a column $v$ originally has a negative first entry and capacity $c$, write $tv=cv+(c-t)(-v)$ and add $2cv$ to the fixed row-score offset $u'$.
+
+::: {.theorem #thm-ch38-compact-fill-ticks lean="D5/S3/Combinatorics/Polycubes/CompactGroupedFillTick.compact_rectangle_tick_spec" title="Row differences preserve exact fill ticks"}
+Given a nonempty enumeration that covers every member of the cover family, the row-difference table returns the same tick as the original score table. Under the rectangle and cover hypotheses of [@thm-ch38-grouped-exact-fill-tick], this is the earliest attainable full tick. For $m$ enumerated rows, $g$ membership groups and $Q=k\lfloor r/2\rfloor$, each table has $(Q+1)^{m-1}$ entries. Initialization, the group directories and outputs, the window passes along the lines, and the final read of each entry together visit at most $(6g+2)(Q+1)^{m-1}$ positions.
+:::
+
+::: {.proof}
+Let $x$ be the sum of the oriented column multiples. The original row scores are $u'+2x$, where $u'$ combines the parity offset and the fixed contributions from reversed columns. Put $h=x_0$ and $d_j=(x_0-x_j)/2$. Each step increases $h$ by one and each $d_j$ by zero or one. At a fixed difference vector, retaining the largest reachable $h$ suffices. Since $x_j=h-2d_j$, raising $h$ raises every coordinate by the same amount. For a nonzero step, partition the table into disjoint lines parallel to that direction. At position $p$, the legal predecessor positions $i$ lie in $[\max(0,p-c),p]$. If $h(i)$ is the previous first coordinate, the new value is $p+\max_i(h(i)-i)$ over reachable predecessors. If the step leaves every row difference unchanged, add the capacity to the first coordinate at each reachable entry.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The visit bound counts the table operations listed above. Group construction, index generation, candidate collection and reduction, coordinate computations, and arithmetic bit costs are separate.
+
+When nearby rows differ on few axes, choose the differences along a tree on the row indices. Root it and number the rows so that each parent precedes its children.
+
+::: {.theorem #thm-ch38-tree-fill-ticks lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.tree_rectangle_tick_spec" title="Tree-edge differences preserve exact fill ticks"}
+Use the same nonempty enumeration of the entire cover as in [@thm-ch38-compact-fill-ticks]. The tree table returns the same result as the grouped score evaluator. Under the hypotheses of [@thm-ch38-grouped-exact-fill-tick], this gives the earliest attainable full tick. The table has
+$$
+B_{\mathcal T}=\prod_{e=(S_e,T_e)\in E(\mathcal T)}\bigl(1+\lfloor r/2\rfloor\,|S_e\triangle T_e|\bigr)
+$$
+positions, where each factor uses the two rows at its edge's endpoints. Initialization, the group directories and outputs, the line scans, and the final read visit at most $(6g+2)B_{\mathcal T}$ positions for $g$ membership groups.
+:::
+
+::: {.proof}
+Keep the orientation at the root from [@thm-ch38-compact-fill-ticks]. Store half the parent-minus-child difference of the oriented coordinates on each edge. These differences and the root coordinate recover all coordinates by following the tree. At fixed differences, raising the root raises every row score, so keep the largest reachable root coordinate.
+
+A unit group step changes an edge by $-1$, $0$, or $1$. It changes that edge only when the two rows disagree on membership of the group. An edge's lower and upper limits sum the capacities of the groups stepping in the corresponding directions. Their difference is $\lfloor r/2\rfloor|S\triangle T|$. For each nonzero group step, reflect the decreasing coordinates in their own intervals. The reflected box splits into lines with each active coordinate increasing by one. The same clipped window then considers exactly the reachable predecessors, and the root coordinate increases by the chosen multiplicity. A zero step keeps the edge cell and adds the full group capacity to the root. Each table has one initialization and one final read, with at most six passes per group.
+
+The visit count leaves tree selection, grouping, index generation, coordinate work, candidate collection and reduction, and arithmetic bit costs separate. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch38-tree-fill-tick-path lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.path_rectangle" title="A path uses 48 cells where every star needs at least 60"}
+Take left margins all one, right margins $(2,2,3,3,5)$, coarse distance $9$, and radius $2$. With axes numbered from zero, the path goes through the feasible cover rows $\{0,1,3\}$, $\{0,1,2\}$, $\{2,3\}$, and $\{4\}$. Its three edge factors are $3$, $4$, and $4$, so its table has $48$ cells. Every star on those same rows has at least $60$ cells. The path evaluator returns tick $22$.
+:::
+
+The width of each edge interval describes one coordinate at a time. Joint attainability can still distinguish the integer count box from its rational relaxation.
+
+::: {.theorem #thm-ch38-tree-fill-tick-lattice-hole lean="D5/S3/Combinatorics/Polycubes/TreeEdgeReachabilityRefutation.result" title="Every tree has a missing integer edge state at positive capacity"}
+Take left margins all one, right margins $(2,2,3,3,4)$ and coarse distance $10$. The five rows $023,123,014,24,34$ form a minimal feasible inclusion cover, with axes numbered from zero and a different membership pattern for every axis. For every positive integer $q=\lfloor r/2\rfloor$ and every rooted tree on those rows, some integer edge vector has rational counts in $[0,q]^5$ and has no integer counts in the same box. This holds with the root orientation of [@thm-ch38-tree-fill-ticks].
+:::
+
+::: {.proof}
+Before complementing counts outside the root, put $q-\tfrac12$ on axes $0,1,4$ and zero on the other axes. The sum in row $014$ exceeds each other row sum by $2q-1$. This gives integer differences on every tree. Any other counts giving the same edge vector must preserve all pairwise row differences. For an integer preimage $a$, the equalities force $a_0=a_1$, $a_2=a_3$, $a_4=a_0+a_2$, and $a_2=2a_0+1-2q$. Since $0\le a_2$ and $a_0\le q$, integrality forces $a_0=q$ and hence $a_4=q+1$. Complementing the counts on selected axes is a bijection of both boxes and transports the obstruction to the evaluator's oriented coordinates.
+
+The full proof is checked by the Lean kernel.
+:::
+
+This obstruction concerns attainable edge states. Comparing the optimal tick after relaxation requires an argument about which states attain the optimum.
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}
