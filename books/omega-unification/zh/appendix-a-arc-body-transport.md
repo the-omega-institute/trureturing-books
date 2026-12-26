@@ -26,7 +26,7 @@
 
 对分段光滑路径可将各段误差相加。对于有理分段线性坐标路径，取有理参数采样便有有理放大法线。对任意光滑路径，在均匀分割中以法线误差 $o(\epsilon)$ 的有理图顶点逼近各采样点。当相邻法线点积至少为 $1/2$ 时，上述有理矩阵公式对两单位法线统一 Lipschitz，故累积顶点扰动误差也趋于零。公式与横向坐标图无关，即使采样跨越坐标图边界，每个有理顶点仍精确保留切空间配准。
 
-当 $k=3$ 时将四个环境坐标识别为四元数。对于单位法线，$a=(1+P\bar N)/\sqrt{2+2c}$ 与 $b=(1+\bar N P)/\sqrt{2+2c}$ 均为单位旋子且 $aN=Nb$。写 $X=NY$。若 $P\ne N$，令 $b=\cos(\alpha/2)+e\sin(\alpha/2)$，其中 $\alpha=\arccos c$，$e$ 为 $\bar N P-c$ 方向的单位虚数。在 $\operatorname{span}\{1,e\}$ 上 $aXb=NbYb$ 相当于对 $Y$ 乘以 $b^2$，在其正交虚平面上由 $eY=-Ye$ 得 $bYb=Y$。这正是 $C(P,N)$。包括恒等变换在内，令 $A=2+p\bar n$、$B_0=2+\bar n p$、$D=4(2+n\cdot p)$，便有精确双侧形式 $C(P,N)X=AXB_0/D$，其中 $|A|^2=|B_0|^2=D>0$。清除有理分母即可用双侧四元数 FRACTRAN 分子所采用的左右算术操作实现这一步，因子依状态而变化。固定原生 64 字母表上的表达还需相应因式分解定理。先施行第一步再施行第二步时，分子成为 $A_2A_1 X B_{0,1}B_{0,2}$，分母相乘。环境四元数坐标下反射是 $S(X)=-\bar X$，且 $S(aXb)=\bar b S(X)\bar a$。
+当 $k=3$ 时将四个环境坐标识别为四元数。对于单位法线，$a=(1+P\bar N)/\sqrt{2+2c}$ 与 $b=(1+\bar N P)/\sqrt{2+2c}$ 均为单位旋子且 $aN=Nb$。写 $X=NY$。若 $P\ne N$，令 $b=\cos(\alpha/2)+e\sin(\alpha/2)$，其中 $\alpha=\arccos c$，$e$ 为 $\bar N P-c$ 方向的单位虚数。在 $\operatorname{span}\{1,e\}$ 上 $aXb=NbYb$ 相当于对 $Y$ 乘以 $b^2$，在其正交虚平面上由 $eY=-Ye$ 得 $bYb=Y$。这正是 $C(P,N)$。包括恒等变换在内，令 $A=2+p\bar n$、$B_0=2+\bar n p$、$D=4(2+n\cdot p)$，便有精确双侧形式 $C(P,N)X=AXB_0/D$，其中 $|A|^2=|B_0|^2=D>0$。这些关系的整数形式已由 Lean 验证：对整系数四元数 $n,p$，置 $s=n\cdot n$、$A=s+p\bar n$、$B_0=s+\bar np$、$D=s(s+2n\cdot p+p\cdot p)$，则 $|A|^2=|B_0|^2=D$（[`rotor_factor_norms`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms)）；若再有 $p\cdot p=s$，则 $AnB_0=Dp$（[`rotor_normal`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal)）；若还有 $D\ne0$，则对每个整系数 $q$ 有 $p\cdot(AqB_0)=D(n\cdot q)$（[`rotor_tangent_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot)）。放大法线满足 $n\cdot n=p\cdot p=2$，此时 $A,B_0,D$ 正是上文各式，且 $c>-1$ 给出 $D>0$。$n,p$ 为有理向量时，同乘公分母 $m\ne0$ 使 $A,B_0$ 乘 $m^2$、$D$ 乘 $m^4$，$q$ 的分母另行清除，除回即得 $AnB_0/D=p$ 与 $p\cdot(AqB_0/D)=n\cdot q$，故双侧映射 $X\mapsto AXB_0/D$ 把切向量仍送至切向量。定理没有陈述这个映射与 $C(P,N)$ 的矩阵式相等，也不覆盖一般实数单位法线，这两点由上面的平面分解论证，仍为 `ARGUED`。本页所引 `BodyNormalRotor` 与 `FoldedTransportGram` 的定理，严格端的冻结记录只用 `OmegaInit` 与 `OmegaMath`、公理为空，官方端记有 `propext`。清除有理分母即可用双侧四元数 FRACTRAN 分子所采用的左右算术操作实现这一步，因子依状态而变化。固定原生 64 字母表上的表达还需相应因式分解定理。先施行第一步再施行第二步时，分子成为 $A_2A_1 X B_{0,1}B_{0,2}$，分母相乘。环境四元数坐标下反射是 $S(X)=-\bar X$，且 $S(aXb)=\bar b S(X)\bar a$。
 
 实际法线路径上的旋子提升满足 $X'=\frac12N'\bar N X+\frac12X\bar N N'$。确实，写 $X=NY$ 并令 $d=\bar N N'$，右式为 $N(dY+Yd)/2$。$d$ 为纯虚数，当 $Y$ 为实数时给出法线导数，而当 $Y$ 为纯虚数时为 $-N(d\cdot Y)$，正好是诱导切向输运。两个单位因子满足 $a'=(N'\bar N/2)a$、$b'=b(\bar N N'/2)$，均自一开始。归一化有限边因子具有相同的一阶展开与二阶局部误差。闭合路径基于 $N_0$ 时，由 $aN_0b=N_0$ 得 $b=\bar N_0\bar aN_0$，在切向识别 $X=N_0Y$ 下，环输运等价于对纯虚 $Y$ 以 $\bar N_0aN_0$ 共轭。这同时保留旋子提升符号和通常的切向旋转。
 
@@ -824,13 +824,13 @@ $$
 
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
-`ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失 $1-\kappa_{\rm proj}=\frac{1+2uvw-u^2-v^2-w^2}{2(1+u)(1+v)(1+w)}.$
+`ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失 $1-\kappa_{\rm proj}=\frac{1+2uvw-u^2-v^2-w^2}{2(1+u)(1+v)(1+w)}.$ 三点为有理点时，此式由整数定理 [`direct_folded_transport_gram`](lean:D5/S3/Quantum/AURICOmega/FoldedTransportGram.direct_folded_transport_gram) 换算得到。取公分母 $m\ne0$，令 $X=mx$、$Y=my$、$Z=mz$、$N=m^2$，定理给出 $M(K-L^2)=\Delta K$，记号见[整数载体](#ou-s3-transport-gram-integer-carriers)。非对跖条件使 $M\ne0$ 与 $K\ne0$，故 $1-L^2/K=\Delta/M$，左侧就是 $1-\kappa_{\rm proj}$，右侧上下同除以 $N^3$ 即得上式。一般实数单位点 Lean 未覆盖，由下面的展开证明，仍为 `ARGUED`。
 
 事实上，单位本体增量 $g=\bar x y$、$h=\bar y z$ 的实部分别为 $u,v$，$gh=\bar x z$ 的实部为 $w$。本体增量为 $\exp L$ 的短测地线，在双不变圆球 Levi-Civita 联络的左坐标下满足平行方程 $V'=-[L,V]/2$。其转子由 $1+\overline{\exp L}$ 表示，归一化因子为 $\sqrt{2(1+\operatorname{Re}\exp L)}$。因此折行与直达转子分别由 $p=(1+g)(1+h)$ 与 $q=1+gh$ 的共轭表示。因为 $p=q+g+h$ 且单位四元数乘法保持内积，$p\cdot q=2(1+u+v+w)$。两者模平方的乘积为 $8(1+u)(1+v)(1+w)$。取归一化内积平方的补值并展开，分子即为三点 Gram 矩阵的行列式。虚四元数切空间上的归一化四元数共轭作用相等，当且仅当相对单位四元数为实数，即为 $\pm1$ 之一，恰对应零损失。
 
 记 $r=gh$、$\mathbf g=\operatorname{Im}g$、$\mathbf r=\operatorname{Im}r$，则乘法给出 $q\bar p=2(1+u+v+w+\mathbf g\times\mathbf r)$。故折行后施加直达的逆作用即绕 $\mathbf g\times\mathbf r$ 旋转。令 $\delta=1-\kappa_{\rm proj}>0$、$a$ 为相对旋转的单位轴。将同一单位切向量 $n$ 沿两路输运，两个末向量的弦平方为 $4\delta(1-(n\cdot a)^2)$。固定方向恰在轴的两极隐藏差异，垂直于该轴时得到最大弦长 $2\sqrt{\delta}$。
 
-在非退化锐角直角情形，$y$ 处两条切向量的内积为 $w-uv=0$。故 $w=uv$。对数钟在每段取正内积的 $-K_0\log$，其中 $K_0>0$，因此直达与折行的读数相等，且损失化为 $1-\kappa_{\rm proj}=\frac{(1-u)(1-v)}{2(1+uv)}>0.$
+在非退化锐角直角情形，$y$ 处两条切向量的内积为 $w-uv=0$。故 $w=uv$。对数钟在每段取正内积的 $-K_0\log$，其中 $K_0>0$，因此直达与折行的读数相等，且损失化为 $1-\kappa_{\rm proj}=\frac{(1-u)(1-v)}{2(1+uv)}>0.$ 有理点仍按上述方式化为整数，$w=uv$ 成为 $NW=UV$，[`right_join_transport_gram`](lean:D5/S3/Quantum/AURICOmega/FoldedTransportGram.right_join_transport_gram) 给出 $2(N^2+UV)(K-L^2)=(N-U)(N-V)K$。这里 $N^2+UV>0$ 且 $K>0$，两边相除并约去 $N^2$ 即得此式。一般实数情形由前一公式代入 $w=uv$ 得到，仍为 `ARGUED`。
 
 ### 小球帽上的三边比较能读出什么？ {#ou-three-edge-small-cap}
 
@@ -844,7 +844,7 @@ $$
 
 ### 整数载体与相关旋子恒等式 {#ou-s3-transport-gram-integer-carriers}
 
-在精确整数载体上，取 $X,Y,Z$ 具有共同的模平方 $N>0$，置 $U=X\cdot Y$、$V=Y\cdot Z$、$W=X\cdot Z$，且 $N+U,N+V,N+W>0$。将 Gram 损失公式的分子和分母清分母后分别得到 $N^3+2UVW-N(U^2+V^2+W^2)$ 和 $2(N+U)(N+V)(N+W)$。未归一化整数转子为 $\overline{(N+\bar X Y)(N+\bar Y Z)}$ 与 $\overline{N+\bar XZ}$。例如 $X=(65,0,0,0)$、$Y=(39,52,0,0)$、$Z=(15,20,36,48)$ 给出 $u=3/5$、$v=5/13$、$w=3/13$ 及损失 $1/10$。加性钟读数相等时，投影旋子仍可区分两路输运。此比较采用上述圆球联络及共用端点标架。
+在精确整数载体上，取 $X,Y,Z$ 具有共同的模平方 $N>0$，置 $U=X\cdot Y$、$V=Y\cdot Z$、$W=X\cdot Z$，且 $N+U,N+V,N+W>0$。将 Gram 损失公式的分子和分母清分母后分别得到 $N^3+2UVW-N(U^2+V^2+W^2)$ 和 $2(N+U)(N+V)(N+W)$。未归一化整数转子为 $\overline{(N+\bar X Y)(N+\bar Y Z)}$ 与 $\overline{N+\bar XZ}$。记前述分子为 $\Delta$、分母为 $M$，记两转子的内积为 $L$、模平方之积为 $K$。[`direct_folded_transport_gram`](lean:D5/S3/Quantum/AURICOmega/FoldedTransportGram.direct_folded_transport_gram) 证明，只要整系数四元数 $X,Y,Z$ 的模平方相同，就有 $M(K-L^2)=\Delta K$。上面的正性给出 $M>0$ 及 $K=4N^3M>0$，两边除以 $MK$ 得损失 $1-L^2/K=\Delta/M$。这里 $N$ 不必是平方数，所以坐标为整数与 $\sqrt N$ 之比的单位点也在内。例如 $X=(65,0,0,0)$、$Y=(39,52,0,0)$、$Z=(15,20,36,48)$ 给出 $u=3/5$、$v=5/13$、$w=3/13$ 及损失 $1/10$。加性钟读数相等时，投影旋子仍可区分两路输运。此比较采用上述圆球联络及共用端点标架。
 
 相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
 
