@@ -17,7 +17,7 @@ $$
 =\rho^{F(W_{[s,s+m)})}.
 $$
 
-This explains why alternating charge enters estimates of hopping ratios, without yet giving a spectral bound. The exact statement and construction below come from the [source proof of the Tribonacci prefix refutation](https://github.com/the-omega-institute/trureturing/pull/30577).
+This explains why alternating charge enters estimates of hopping ratios, without yet giving a spectral bound. The exact statement and construction below come from the [frozen declaration of the Tribonacci prefix refutation](lean:D5/S1/Words/TribonacciPrefixRefutation.result).
 
 ::: {.theorem #thm-ch39-p2e-tribonacci-prefix-log-refutation title="Failure of a Uniform Logarithmic Interval Bound for the Actual Tribonacci Word" lean="D5/S1/Words/TribonacciPrefixRefutation.result"}
 For the fixed actual word $W$ and integer weights $w$ above,
@@ -400,7 +400,7 @@ Q\bigl(|\tau^n(ABACAB)|+m_n,\ell_n\bigr)
 =(-1)^{m_n}(2-2q_n)=2D_n.
 $$
 
-The same $m_n$ gives $Z_n(m_n)=-D_n$, and for $n\ge1$ the offset $u=m_{n-1}$ in the first child gives $D_{n-1}$. The first three positive levels give $E(13)=10$, $E(149)=22$, and $E(1705)=38$, in agreement with the independent finite calculation. [Upstream finite certificate](https://github.com/the-omega-institute/trureturing/issues/30692#issuecomment-6889220282)
+The same $m_n$ gives $Z_n(m_n)=-D_n$, and for $n\ge1$ the offset $u=m_{n-1}$ in the first child gives $D_{n-1}$. The first three positive levels give $E(13)=10$, $E(149)=22$, and $E(1705)=38$, which direct enumeration of factors of the actual word confirms.
 
 Let $\beta>1$ satisfy $\beta^3=\beta^2+\beta+1$, and put $\Lambda=\beta^4$. The literal identity $\sigma^3(A)=\sigma^2(A)\sigma(A)A$ gives $L_{k+3}=L_{k+2}+L_{k+1}+L_k$ for $L_k=|\sigma^k(A)|$. The minimum and maximum of $L_k/\beta^k$ for $k=0,1,2$ give positive bounds, which the recurrence propagates to every $k$. Since $\ell_n=L_{4n}$, we have $\log(\ell_n+2)=n\log\Lambda+O(1)$ and the ratio of the logarithms at adjacent cutoffs tends to $1$. For $\ell_n\le M<\ell_{n+1}$, we have $2D_n\le R(M)\le2D_{n+1}$. It follows that
 
@@ -740,7 +740,7 @@ In the suffixes this difference is multiplied by $(-1)^{t_j}=(-1)^j$. Starting f
 
 Fix $m\ge t_j$. Choose $L\ge j$ so large that $|\theta^L(A)|\ge m-t_j$. The letters at the ends of $\theta(A),\theta(C)$ are $A,C$, respectively, so $\theta^L(X)$ ends in $\theta^j(X)$ for $X=A,C$. Both $AA$ and $CA$ occur in the prefix $\sigma^4(A)=\mathtt{ABACABAABACAB}$. Since $W=\theta^L(W)$, each of the two suffixes $V_j^X$ occurs immediately before a copy of $\theta^L(A)$ in $W$. Append the first $m-t_j$ letters of that copy to each suffix. The appended charge has the same initial sign in both intervals. Their length-$m$ charges still differ by $6j^2$, so at least one has absolute value at least $3j^2$.
 
-Indeed the witnesses can be placed in every interval of $O(m)$ letters in the following precise sense. Choose $j$ maximal with $|\theta^j(A)|\le m$ and take $L=j+1$ in the construction. Every $\sigma^5(Y)$ starts with $\sigma^4(A)$. Each block in $W=\theta^{j+1}\sigma^5(W)$ therefore contains both witnesses and has length at most $|\sigma^{12j+17}(A)|\le C_1m$ for an absolute $C_1$, by the length recurrence and the fact that $A$ has a longest image at every level. Every interval of $\lceil 2C_1m\rceil$ letters contains a complete block. From $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ we have $j=\log m/(12\log\beta)+O(1)$, proving the bound. The preceding almost-everywhere estimate gives a larger coefficient outside its exceptional set. [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
+Indeed the witnesses can be placed in every interval of $O(m)$ letters in the following precise sense. Choose $j$ maximal with $|\theta^j(A)|\le m$ and take $L=j+1$ in the construction. Every $\sigma^5(Y)$ starts with $\sigma^4(A)$. Each block in $W=\theta^{j+1}\sigma^5(W)$ therefore contains both witnesses and has length at most $|\sigma^{12j+17}(A)|\le C_1m$ for an absolute $C_1$, by the length recurrence and the fact that $A$ has a longest image at every level. Every interval of $\lceil 2C_1m\rceil$ letters contains a complete block. From $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ we have $j=\log m/(12\log\beta)+O(1)$, proving the bound. The preceding almost-everywhere estimate gives a larger coefficient outside its exceptional set.
 
 The bond-word prefix length $m_n$ cannot be identified directly with the specified even site count $N_j$.
 

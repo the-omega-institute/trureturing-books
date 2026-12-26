@@ -346,7 +346,7 @@ $$
 
 取 $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ 可最小化加权中点残差的平方和。这个手工推导适用于实际 Nyman 基，所需输入是矩阵逐项包络、有理候选及其非零尾矩。认证无需换基或另行分解矩阵求谱隙。
 
-**完整除数跳跃的算术 Gram 形式。** 对实际半直线合成的复系数 $c\in\mathbb C^K$，在整数 $m\ge1$ 处读出归一化除数跳跃 $J_m(c)=m^{-1}\sum_{1\le i\le K,\ i\mid m}c_i$。其[完整能量恒等式](https://github.com/the-omega-institute/trureturing/issues/36111)是
+**完整除数跳跃的算术 Gram 形式。** 对实际半直线合成的复系数 $c\in\mathbb C^K$，在整数 $m\ge1$ 处读出归一化除数跳跃 $J_m(c)=m^{-1}\sum_{1\le i\le K,\ i\mid m}c_i$。其完整能量恒等式是
 
 $$
 \sum_{m=1}^{\infty}|J_m(c)|^2

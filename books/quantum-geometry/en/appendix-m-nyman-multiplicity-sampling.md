@@ -284,7 +284,7 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
 The same factorization extends to any fixed number $L\ge1$ of gaps. Let each $p_i=p_i(\varepsilon)$ tend to zero as $\varepsilon\downarrow0$ and keep $n=k+3$. For $s=u^2$, write $T_{n,L}(s)=\sum_{h=0}^{L-1}(-1)^h\binom{n+h-1}{h}s^h$ and $v=(1+s)^{-1}$. The signed remainder has a positive expansion
 $$
@@ -913,7 +913,7 @@ $$
 \le (1+2x)e^{-x}\le 2/\sqrt e.
 $$
 
-At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed.
 
 A higher moment bound still permits two weight sequences with exponentially close readings. Fix an integer $q\ge2$. Take $n\ge2$ and $\lambda=(2n)^{-q}$, and assign the common mass $1-\lambda$ to multiplicity one. Assign the remaining mass to $n+J$ under the two conditional laws of $J\sim\mathrm{Bin}(n,1/2)$, given even and odd parity of $J$. Both conditional laws have mass one and $\mathbb E J=n/2$. The mixtures therefore have equal first moments, and each has $q$-th moment at most $1-\lambda+\lambda(2n)^q=2-\lambda$. The tails occupy disjoint multiplicities, so the first-moment weighted distance is exactly $3n\lambda$.
 
