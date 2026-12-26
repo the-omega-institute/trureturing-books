@@ -413,9 +413,9 @@ $M\ge2$ 时，四个坐标都是 $\pm M$ 的四元数有公因子 $M$，所以�
 
 ## G.9 捏合圆律的等距判据与 CHSH 纯度上界的等号情形 {#sec-appendix-g-circle-law}
 
-本节证明[§39.13.1](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)的两条结论：哪些线性映射在全部态上满足捏合的圆律，以及哪些两量子比特态取到 CHSH 的纯度上界。除注明的文献结果外，全部为 `手工推导`。
+本节证明[§39.13.1](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)的两条结论：哪些线性映射在全部态上满足捏合的圆律，以及哪些两量子比特态取到 CHSH 的纯度上界。除注明的文献结果与下一段所引的 Lean 声明外，全部为 `手工推导`。
 
-**圆律即等距。** 设 $\mathcal L$ 是 $d$ 阶厄米矩阵空间上的实线性映射，内积取 $\operatorname{Tr}(XY)$，$\mathcal L_\eta=(1-\eta)\,\mathrm{id}+\eta\mathcal L$，$A=2\mathcal L-\mathrm{id}$，$S_{\mathrm{lin}}(X)=1-\operatorname{Tr}X^2$。圆律是等式 $S_{\mathrm{lin}}(\mathcal L_\eta(X))-S_{\mathrm{lin}}(X)=\eta(2-\eta)\,(S_{\mathrm{lin}}(\mathcal L(X))-S_{\mathrm{lin}}(X))$。代入 $\mathcal L=\tfrac12(\mathrm{id}+A)$ 与 $\mathcal L_\eta=(1-\tfrac\eta2)\,\mathrm{id}+\tfrac\eta2A$ 并展开，两边 $\operatorname{Tr}(XA(X))$ 的系数相同，左边减右边恰为 $\tfrac12\eta(1-\eta)(\lVert A(X)\rVert^2-\lVert X\rVert^2)$。所以 $A$ 是希尔伯特—施密特等距时，圆律对一切厄米矩阵与一切实数 $\eta$ 成立。反过来，设它在某一个 $\eta\ne0,1$ 处对全部态成立，令 $B(X,Y)=\operatorname{Tr}(A(X)A(Y))-\operatorname{Tr}(XY)$，则对每个态 $\rho$ 有 $B(\rho,\rho)=0$。取纯态 $p,q$ 与 $(p+q)/2$，得 $B(p,q)=0$；纯态张成厄米矩阵空间，故 $B=0$，$A$ 是等距。
+**圆律即等距。** 设 $\mathcal L$ 是 $d$ 阶厄米矩阵空间上的实线性映射，内积取 $\operatorname{Tr}(XY)$，$\mathcal L_\eta=(1-\eta)\,\mathrm{id}+\eta\mathcal L$，$A=2\mathcal L-\mathrm{id}$，$S_{\mathrm{lin}}(X)=1-\operatorname{Tr}X^2$。圆律是等式 $S_{\mathrm{lin}}(\mathcal L_\eta(X))-S_{\mathrm{lin}}(X)=\eta(2-\eta)\,(S_{\mathrm{lin}}(\mathcal L(X))-S_{\mathrm{lin}}(X))$。代入 $\mathcal L=\tfrac12(\mathrm{id}+A)$ 与 $\mathcal L_\eta=(1-\tfrac\eta2)\,\mathrm{id}+\tfrac\eta2A$ 并展开，两边 $\operatorname{Tr}(XA(X))$ 的系数相同，左边减右边恰为 $\tfrac12\eta(1-\eta)(\lVert A(X)\rVert^2-\lVert X\rVert^2)$。所以 $A$ 是希尔伯特—施密特等距时，圆律对一切厄米矩阵与一切实数 $\eta$ 成立。反过来，设它在某一个 $\eta\ne0,1$ 处对全部秩不超过 $2$ 的态成立，令 $B(X,Y)=\operatorname{Tr}(A(X)A(Y))-\operatorname{Tr}(XY)$，则对每个这样的态 $\rho$ 有 $B(\rho,\rho)=0$。取纯态 $p,q$ 与 $(p+q)/2$，得 $B(p,q)=0$；纯态张成厄米矩阵空间，故 $B=0$，$A$ 是等距。差额公式与这两个方向都由 Lean 内核验证（[`circle_law_iff_reflection_isometry`](lean:D5/S3/QuantumChannels/CircleLawIsometry.circle_law_iff_reflection_isometry)，`LEAN ✓`）。
 
 **保迹的解。** 设 $\mathcal L$ 保迹，则伴随满足 $A^*(I)=I$，等距又给出 $A(I)=AA^*(I)=I$。所以保迹的解恰是 $\mathcal L=\tfrac12(\mathrm{id}+A)$，其中 $A$ 固定 $I$，在无迹厄米矩阵上是任意正交变换 $R\in O(d^2-1)$；它们必定保单位元。
 
