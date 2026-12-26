@@ -524,7 +524,7 @@ $x>\frac18$ 时，第 `4` 拍以后没有像三个能级那样整齐的结论（
 
 ## I.12 奇数维中两两不相关的可重复设置（`手工推导`） {#sec-appendix-i-12}
 
-本节证明[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)中关于 $H=I$ 的断言。I.12.1 中各 $A_i$ 的线性无关、设置个数的计数不等式与奇数维的一般上界有冻结的 Lean 声明，其余没有。复维数为 $d$ 时，一个设置由厄米矩阵 $A$（$-I\le A\le I$，效应为 $(I\pm A)/2$）与得到结果 $\pm$ 之后的态 $\sigma^\pm$ 组成，立即重复确定就是 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。$H=I$ 指任意两个不同的设置 $i,j$ 都满足 $\operatorname{Tr}(\sigma_i^\pm A_j)=0$。$r(d)$ 是这样一组设置的最大个数。反过来，这样一组设置总能由测量后重新制备 $\sigma_i^\pm$ 的仪器实现，初态取 $(\sigma_1^++\sigma_1^-)/2$ 时各设置的首测都无偏。
+本节证明[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)中关于 $H=I$ 的断言。I.12.1 中各 $A_i$ 的线性无关、设置个数的计数不等式、奇数维的一般上界，以及恰有 $d^2-1$ 个设置的情形，有冻结的 Lean 声明，其余没有。复维数为 $d$ 时，一个设置由厄米矩阵 $A$（$-I\le A\le I$，效应为 $(I\pm A)/2$）与得到结果 $\pm$ 之后的态 $\sigma^\pm$ 组成，立即重复确定就是 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。$H=I$ 指任意两个不同的设置 $i,j$ 都满足 $\operatorname{Tr}(\sigma_i^\pm A_j)=0$。$r(d)$ 是这样一组设置的最大个数。反过来，这样一组设置总能由测量后重新制备 $\sigma_i^\pm$ 的仪器实现，初态取 $(\sigma_1^++\sigma_1^-)/2$ 时各设置的首测都无偏。
 
 记 $T_i=\sigma_i^++\sigma_i^-$，$D_i=(\sigma_i^+-\sigma_i^-)/2$，$S$ 为全体 $T_i$ 的实线性张成，$m=\dim S$，$n$ 为设置个数。下面的正交都按内积 $\operatorname{Tr}(XY)$ 理解。
 
