@@ -264,6 +264,10 @@ $$
 
 把目标指标写在前面，原 Walsh 像含有矩阵单位 $E_{s,t}$ 的充要条件是 $\operatorname{supp}(t)\subseteq\operatorname{supp}(s)$。用 Walsh 投影夹乘得到 $P_0RP_h=E_{0,h}$，其位置恰被支撑条件排除。由于 $h$ 具有满支撑，对任意一对指标都有 $E_{s,0}E_{0,h}E_{h,t}=E_{s,t}$。对这种转动，满支撑是必要的。如果 $w_h$ 有一轴的因子是常量，转动只作用于该轴为零支撑的 Walsh 坐标。因此原代数与新增转动都保持由该轴非零支撑的向量所张成的子空间，生成的代数仍是真子代数。一个新增算子的最小性只涉及固定表示中的有理线性组合与矩阵乘积。仿射置换算子与这个转动的乘积仍为实矩阵，其闭包也由实矩阵组成。$\mathrm{SU}(64)$ 含有非实矩阵。内生振幅演化律仍是独立问题。
 
+::: {.theorem #thm-ch38-affine-quarter-turn-support lean="D5/S3/Quantum/Algebra/AffineWalsh/QuarterTurnSupport.rational_quarter_turn_requires_full_support" title="这种四分之一转动必须具有满沃尔什支撑"}
+设有理算子 $R$ 的沃尔什矩阵由交换常量指标 $0$ 与 $h$ 的置换矩阵得到，再将第 $h$ 行乘以 $-1$。若 $R$ 与仿射前向算子生成整个有理矩阵代数 $M_{64}(\mathbb{Q})$，则沃尔什向量 $w_h$ 的每个因子都非常量。
+:::
+
 同一计算基上的实群生成只使用可逆仿射算子。设 $G=\mathrm{Aff}(\mathbb{F}_4)^3$ 按前向置换作用。
 
 ::: {.theorem #thm-ch38-affine-real-rotation-density lean="D5/S3/Quantum/Algebra/AffineWalsh/DenseRealExtension.rational_rotation_affine_generates_dense" title="一个有理转动使仿射置换稠密生成实特殊正交群"}
@@ -326,6 +330,18 @@ $$
 6. 全部投影。从 $\mu$ 中减去 $\operatorname{Tr}(NP)$，可设 $\mu$ 在含有理单位向量的直线上为零，于是 $\mu(1) = 0$。设 $d$ 为正有理数。模方为 $d$ 的 `4` 个（复情形 `2` 个）互相正交的向量所张成的空间有有理标准正交基，因为 $d$ 是四个有理数的平方和；由 Witt 定理其正交补也有，所以这几条直线的权重之和为零。模方为 $d$ 的正交向量组可以扩充，逐个替换其中一条直线，知这些直线的权重全都相等，因而为零。每个投影是互相正交的一秩投影之和，所以 $\mu = 0$。
 
 以上推导未形式化，不计入 Lean 验证。
+
+在特征零域上，全体常值映射之和与全体平移映射之和的系数向量不同，二者都映为全一矩阵。双探针仍可恢复每个单独的仿射作用。[系数和的碰撞](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses.constants_translations_coefficient_collision)
+
+若同一输入的两个仿射输出在第一、第二坐标都不同，第三坐标相同，则两项系数均非零的叠加在该第三坐标切片上有非零的二阶子式，不能分解成第一轴振幅与第二轴振幅的乘积。取零输入和码 $1344$、$1349$ 的前向算子，两项系数分别为 $1/\sqrt{2}$ 和 $i/\sqrt{2}$，满足这些条件。[双轴切片不可因子化](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses.affine_superposition_slice_nonfactorization)
+
+若仿射对合的前向矩阵为 $P$，则有理半和 $(I+P)/2$ 与 $(I-P)/2$ 都属于算子像，二者为正交幂等元，满足 $K_+^* K_+ + K_-^* K_-=I$。常值映射的前向矩阵把每个基态送到同一个基态，不满足单算子保迹方程。[有理投影对等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affine_involution_projector_pair) · [投影对属于算子像](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affine_involution_projectors_in_image) · [常值映射反例](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.constant_affine_not_trace_preserving)
+
+若有限矩阵族中的每个成员均为仿射前向矩阵的整数线性组合，并满足 $\sum_j K_j^T K_j=I$，则仅有一个非零成员，且为带统一符号的置换矩阵。原胞矩阵上的复线性映射具有由仿射算子像中算子组成的归一 Kraus 表示，当且仅当其崔矩阵半正定、对输出取偏迹得到恒等矩阵，且其像包含于仿射算子像的向量化空间。[整系数刚性](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affineIntegral_tracePreserving) · [带支撑约束的崔矩阵刻画](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChoiSupport.affine_kraus_iff_choi)
+
+<a id="ch38-affine-uniform-entropy"></a>
+
+从同一 64 个输入状态上的均匀分布出发。乘数有 $r$ 个非零坐标的仿射映射 $f$，其输出均匀分布在 $4^r$ 个状态上，Shannon 熵为 $2r$ 比特。若 $g\circ f$ 的乘数有 $s$ 个非零坐标，则从同一初始分布出发，其输出熵为 $2s$ 比特，熵减少 $2(r-s)$ 比特。[均匀输入的仿射熵](lean:D5/S3/Quantum/Algebra/AffineWalsh/UniformAffineEntropy.uniform_affine_output_entropy_bits)
 
 多原胞一侧有一个量可以直接算出：在逐轴仿射幺半群上添入轴间剪切与轴置换之后，群复杂度等于能排成一列、使每条轴都经这些剪切及其在置换下的像可达下一条的最多轴数。
 
@@ -437,7 +453,13 @@ $$
 
    以四元域上的二十四条轴建立八原胞坐标模型。选取两条轴作剪切或输入互换，其余二十二条轴仍可独立作仿射更新。以相邻剪切共轭对角幺半群[保持其基数](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shearConjugate)为 $2^{96}$，同时[使一条轴的输出依赖另一条轴](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.shearConjugate_has_cross_lane_map)。[添入互换所得闭包](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.ncard_exchange_closure)含 $31\cdot2^{92}$ 个映射，[添入剪切所得闭包](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shear_closure)含 $2^{98}$ 个。两类互换正规形恰在所选两轴的输出都为常值时重合。
 
-   同一载体上，任何包含全部逐轴仿射映射的变换幺半群的[基数模三余一](lean:D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence.card_mod_three_of_affine_supermonoid)。以四元域的非恒等单位元对全部轴作倍乘，再左复合，只固定全零常值映射，其余轨道的长度均为三。因此，该载体上任何包含全部逐轴仿射映射的变换幺半群都不可能有 $2^{97}$ 个元素。要将结论用于原有的 48 位编码，需用同一坐标对应核对其中的仿射更新和两种新增生成元。
+   同一载体上，任何包含全部逐轴仿射映射的变换幺半群的[基数模三余一](lean:D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence.card_mod_three_of_affine_supermonoid)。以四元域的非恒等单位元对全部轴作倍乘，再左复合，只固定全零常值映射，其余轨道的长度均为三。因此，该载体上任何包含全部逐轴仿射映射的变换幺半群都不可能有 $2^{97}$ 个元素。
+
+   <a id="ch38-original-eight-cell-transport"></a>
+
+   在原来的八胞状态空间上，胞 $c$ 的第 $j$ 轴[编号为 $c+8j$](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.laneIndex_value)。因此编号 $0$ 和 $1$ 对应头两个胞的同一根轴。本章的编码[把每个原有胞更新变为相应的标量仿射更新](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.action_transport)。
+
+   在这个编码态上，相邻剪切[把第 $1$ 坐标加到第 $0$ 坐标，固定其余坐标](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.neighboringShear_lanes)。加入这个剪切后，闭包[严格包含原幺半群](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.base_lt_shearClosure)。在同一坐标变换下，[对原作用取剪切共轭](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.conjugatedAction_eq_original_conjugate)得到上文的剪切共轭作用。若加入交换第 $0$、$1$ 坐标的置换，坐标变换[把所得闭包整体送到交换闭包](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.exchangeClosure_transport)。所以上文的 $31\cdot 2^{92}$ 也适用于原载体。
 
 3. **多原胞非可分扩张的克罗恩—罗兹群复杂度深度与降秩阶梯 $r = 3 \to 2 \to 1 \to 0$ 的热力学耗散界**：单原胞可分核 $\mathcal{M}_{4096}$ 由相等的上下界得到[克罗恩—罗兹群复杂度为一](#sec-ch38-58-1-2)；耦合门都是可逆 $\mathbb{F}_4$-仿射门时，无论每个门作用在多少条轴上，多原胞扩张半群的圈积群层数深度也已定出，等于 $h(G_R)$，只有轴间剪切与轴置换时即 $h(D^{\Pi})$（`手工推导`，见本框之前的“剪切与轴置换耦合扩张的群复杂度”与“任意多条轴上的可逆仿射门”两段）。降秩写入辐射环的香农熵也已定出（`手工推导`，见本框之前的“降秩写入辐射环的熵”一段）：对给定的输入先验，环自身的熵至少增加 $H(\xi \mid \xi \cdot s)$，复位环上的最小值为 $H(m_p)$，均匀先验下线性部分秩为 $r$ 的仿射元素恰写出 $2(n - r)$ 比特（单原胞为 `2`、`4` 或 `6` 比特，与[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)一致）。仍待解的是：耦合门中有不可逆的 $\mathbb{F}_4$-仿射门，又不属于本框之前“不可逆的仿射门”一段已定出的情形时，或有不是 $\mathbb{F}_4$-仿射映射的门时，这一深度的一般取值；以及为辐射环导出有效温度与热流方程，使这一香农下界成为该模型内部的热力学耗散下界（[@prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer] 第 2 款）。二者仍是待解的代数热力学问题。
 :::
