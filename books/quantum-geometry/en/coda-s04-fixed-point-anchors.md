@@ -14,7 +14,7 @@ $$
 and let $S : \mathbb{N} \to \operatorname{Set} X$ be a sequence satisfying the recursive update equation $\forall n \in \mathbb{N},\; S(n + 1) = U(S(n))$. Then:
 
 1. **Eventual fixed-point stabilization**: There exists a stabilization stage $N \le (S(0)).\operatorname{ncard}$ such that $S(n) = S(N)$ for all $n \ge N$;
-2. **Sharp bound on strict transitions**: The cardinality of the set of stages at which the state strictly changes satisfies $\{n \in \mathbb{N} \mid S(n + 1) \neq S(n)\}.\operatorname{ncard} \le (S(0)).\operatorname{ncard}$.
+2. **Upper bound on the number of strict transitions**: The cardinality of the set of stages at which the state strictly changes satisfies $\{n \in \mathbb{N} \mid S(n + 1) \neq S(n)\}.\operatorname{ncard} \le (S(0)).\operatorname{ncard}$.
 :::
 
 ::: proof

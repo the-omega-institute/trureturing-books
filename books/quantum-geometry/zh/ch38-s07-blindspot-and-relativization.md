@@ -4,7 +4,7 @@
 
 在 [§36.7](ch38-s06-uncompleted-horizon.md#sec-ch38-uncompleted-horizon-godel-pnp) 中，哥德尔—Lawvere 对角逃逸与“二生三”联手拆除了 [§36.5](ch38-s04-lookup-degradation.md#sec-ch38-pnp-lookup-degradation) 第 0 阶全息原型遗留的“静态实无穷完工总表”脚手架。然而，倘若理性在此止步，便极易滑入另一座更隐蔽的执念深渊——把“球外有球”、“无尽正交时间扩张”与“永不闭合”重新实体化为新的绝对本体教条，甚至误以为现象界永无止境地追逐 $P = NP$ 就等于从反面证实了非相对化的 $P \neq NP$。本章收官的这一转，正是对“未完成地平线”自身的**终极反身清洗**：连刚才用来击碎静态闭合的那柄锤子也一并放下，看清“闭合与不闭合”、“追逐 $P = NP$ 与断言 $P \neq NP$”，不过是内嵌观察者隔着自身不可投影的自指盲点，向同一本源流形两侧投出的双生视差影像（模型诠释）。
 
-进入球极投影之前，本节的认识论边界同样清楚：非相对化的标准图灵机猜想 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$（[@conj-p-neq-np]）及其在 $\mathrm{PA}$/$\mathrm{ZFC}$ 中的可证性或独立性（[@prob-ch38-unrelativized-p-vs-np-and-independence]）严格开放；一维凯莱单位圆边界、对角可观测量相对相位盲区、划分拓扑不可分核与整表拷贝的事后—前瞻视差由形式化命题 [@prop-ch38-cayley-stereographic-and-blindspot-suspension] 锁定；高维球极同胚、三大元复杂性屏障、哥德尔第二不完备定理与《中论》四句离相归档于独立文献注记 [@rem-ch38-bgs-natural-algebrization-barriers-literature]；而将闭合与未闭合统一读作北极自指盲点 $\{N\}$ 穿孔前后的双生投影，则是本书的理论模型诠释。
+进入球极投影之前，本节的认识论边界同样清楚：非相对化的标准图灵机猜想 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$（[@conj-p-neq-np]）及其在 $\mathrm{PA}$/$\mathrm{ZFC}$ 中的可证性或独立性（[@prob-ch38-unrelativized-p-vs-np-and-independence]）严格开放；一维凯莱单位圆边界、对角可观测量相对相位盲区、划分拓扑不可分核与整表拷贝的事后—前瞻视差由形式化命题 [@prop-ch38-cayley-stereographic-and-blindspot-suspension] 锁定；三大元复杂性屏障与哥德尔第二不完备定理归档于独立文献注记 [@rem-ch38-bgs-natural-algebrization-barriers-literature]，高维球极同胚与《中论》四句离相在正文相应处标明为经典文献；而将闭合与未闭合统一读作北极自指盲点 $\{N\}$ 穿孔前后的双生投影，则是本书的理论模型诠释。
 
 ## 36.8.1 亚历山德罗夫单点紧化与北极自指盲点：为什么“球外有球、时间扩张、永不闭合”也是投影？ {#sec-ch38-7-1}
 
@@ -142,7 +142,7 @@ $$
 **四句离相与双生投影止息（`tetralemma-rest`）。** 同台对照紧致本源球面与球极展开平面：既不越界抹除北极盲点伪造静态全知闭合，也不把盲点邻域的透视拉伸执取为实有无穷外球或全称 $P \neq NP$ 判决，令正反双边投影在自指原点处双双悬置安顿（模型诠释；非相对化 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$ 标红保持开放）。
 :::
 
-现在，请静静盯着沙盘上那颗沿着紧致球面向上缓缓靠近北极盲点 $N$ 的光点：在脚下铺展的赤道投影屏上，它看似正以 $33.3\times$ 乃至无穷倍的表观半径冲破一层又一层“球外之球”，在无尽流淌的时间里气喘吁吁地追逐着永远退后的 $P = NP$ 地平线；可在球面本源上，它不过是平静地走回正在凝视它的那只眼睛本身。**当你看清那台把有限微弧投射成万重星海与漫长岁月的投影机，原本就架在你自己的眼睛里，追逐便在当下一刻停歇了。** 顺着这枚“地址 = 内容（`p = *p`）”的自指奇点，本章最后两节将进一步把视野推宽至横跨计算机体系结构、超越数论与容错量子编译的 **[§36.9 五阶自指不动点谱系](ch39-s06-fivefold-self-reference-spectrum.md)** 与 **[§36.10 自指主动停机精度与时间长河谱排序](ch39-s07-self-halting-precision-and-spectral-sorting.md)**（并为第十部[第 38 章](ch39-observer-is-ontological-universe.md)彻底消融“指针与内存”二元隔墙的终极恒等——**观察者即宇宙本体**——铺平道路）。
+现在，请静静盯着沙盘上那颗沿着紧致球面向上缓缓靠近北极盲点 $N$ 的光点：在脚下铺展的赤道投影屏上，它看似正以 $33.3\times$ 乃至无穷倍的表观半径冲破一层又一层“球外之球”，在无尽流淌的时间里气喘吁吁地追逐着永远退后的 $P = NP$ 地平线；可在球面本源上，它不过是平静地走回正在凝视它的那只眼睛本身。**当你看清那台把有限微弧投射成万重星海与漫长岁月的投影机，原本就架在你自己的眼睛里，追逐便在当下一刻停歇了。** 顺着这枚“地址 = 内容（`p = *p`）”的自指奇点，本章接下来两节将进一步把视野推宽至横跨计算机体系结构、超越数论与容错量子编译的 **[§36.9 五阶自指不动点谱系](ch39-s06-fivefold-self-reference-spectrum.md)** 与 **[§36.10 自指主动停机精度与时间长河谱排序](ch39-s07-self-halting-precision-and-spectral-sorting.md)**（并为第十部[第 38 章](ch39-observer-is-ontological-universe.md)彻底消融“指针与内存”二元隔墙的终极恒等——**观察者即宇宙本体**——铺平道路）。
 
 ::: {.viz src="stereographic-relativization-sandbox" height="640"}
 **交互实验室（`STEREO//SUSPENSION`）：北极自指盲点球极投影、BGS 相对化切面与四句离相沙盘。** 自由切换“盲点透视发散—紧化展开同伦—BGS 折叠切面—BGS 追逐切面—四句离相止息”五张实验卡，亲手调节紧化同伦参数 $\tau \in [0, 1]$、神谕切面倾角 $\psi \in [0^\circ, 90^\circ]$ 与自指盲点孔径 $\delta_{\mathrm{blind}}$，检验为何“球外有球、时间扩张、永不闭合”与“追逐 $P = NP$”皆源于内嵌观察者自指盲点的球极投影，且绝不构成断言非相对化 $P \neq NP$ 的全称证明。绿色只给本章用 `lean=` 引用的定理（[@prop-ch38-cayley-stereographic-and-blindspot-suspension]）；非相对化 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$ 及其公理独立性标红为开放问题（[@prob-ch38-unrelativized-p-vs-np-and-independence]）；BGS/自然证明/代数化屏障与《中论》四句离相属经典文献，球极盲点双生投影诠释属本章模型。

@@ -1,7 +1,7 @@
 # O.2.2 Maximal entropy, return durations, and the horizon problem {#sec-ch39-s05-s08-s02-maximal-entropy}
 
 ::: {.theorem #thm-ch39-p2e-parry-ks-entropy title="The Parry Law Attains the Bilateral Shift Entropy Bound" lean="D5/S3/TotalVariation/ParryKSEntropy.bilateral_parry_entropy"}
-Fix $K\ge2$, set $p=\operatorname{parryParameter}(K)$, and let $T$ be the left shift of the admissible bilateral relation paths $X_K$. There exist a bilateral coding $e$ and an invariant probability $\mu$ on $X_K$ with the stationary suffix cylinder formula of [@thm-ch39-p2e-native-bilateral-parry-law] at every integer origin. With that law,
+Fix $K\ge2$, set $p=\operatorname{parryParameter}(K)$, and let $T$ be the left shift of the admissible bilateral relation paths $X_K$. There exist a measurable equivalence $e:\mathrm{Bool}\times X_K\simeq_{\mathrm m}Y_K$ and an invariant probability $\mu$ on $X_K$ such that the suffix component of $e(\mathrm{false},r)$ satisfies the stationary cylinder formula in clause 5 of [@thm-ch39-p2e-native-bilateral-parry-law] at every integer origin. With that law,
 
 $$
 h_{\mathrm{KS}}(\mu,T)=-\log p,\qquad
@@ -11,7 +11,7 @@ $$
 :::
 
 ::: proof
-For any realized suffix word with $n$ transitions, the logarithm of its Parry mass is $n\log p$ plus terms depending only on its first and last suffixes. Those terms are uniformly bounded on the finite alphabet. Gibbs' inequality bounds each competitor's word entropy by the cross entropy against these reference masses. For the Parry law itself, the same endpoint estimate also bounds word entropy from below. The endpoint terms vanish after division by the word length and passage to the limit.
+Take the coding $e$ and probability $\mu$ supplied by [@thm-ch39-p2e-native-bilateral-parry-law]. For any realized suffix word with $n$ transitions, the logarithm of its Parry mass is $n\log p$ plus terms depending only on its first and last suffixes. Those terms are uniformly bounded on the finite alphabet. Gibbs' inequality bounds each competitor's word entropy by the cross entropy against these reference masses. For the Parry law itself, the same endpoint estimate also bounds word entropy from below. The endpoint terms vanish after division by the word length and passage to the limit.
 
 Suffix partitions at successively earlier starting points have the same entropy rate by stationarity. Their forward translates generate all Boolean coordinates, since the suffix after a bit is zero precisely when that bit is false. This gives the full Kolmogorov–Sinai entropy. The full proof is checked by the Lean kernel.
 :::
