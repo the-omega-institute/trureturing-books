@@ -164,7 +164,55 @@ For the formal chain rule, because $g$ is coefficientwise finite with $g_0 \equi
 For Cayley–trigonometry unification, set $g := 2\,\mathrm{Atan}$. Then $g$ is coefficientwise finite with $g_0 \equiv 0$, and scaling the arctangent ODE of [@thm-ch08-dfinite-calculus-laws] by $2$ gives $(1 + \eta^2)\cdot Dg \equiv 2$. Applying the chain rule to any coefficientwise finite outer stream $f$ and multiplying by $1 + \eta^2$ yields $(1 + \eta^2)\cdot D(\mathrm{compose}\;f\;g) \equiv 2\cdot\mathrm{compose}\;(Df)\;g$. Instantiating $f = \mathrm{Cos}$ and $f = \mathrm{Sin}$ with $D(\mathrm{Cos}) \equiv -\mathrm{Sin}$, $D(\mathrm{Sin}) \equiv \mathrm{Cos}$, and constant terms $(\mathrm{compose}\;\mathrm{Cos}\;g)_0 \equiv 1$ and $(\mathrm{compose}\;\mathrm{Sin}\;g)_0 \equiv 0$ verifies every initial-value and coupled-ODE hypothesis of [@thm-ch08-cayley-ode-uniqueness]; invoking `cayley_unique_at` immediately proves both identities for all $N \in \mathbb{N}$. The full proof is checked by the Lean kernel.
 :::
 
-Written in $J_N(\mathbb{Q})$ as $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ and $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$, this zero-axiom identity inverts the classical hierarchy: **rather than the Cayley map approximating transcendental trigonometry, infinite trigonometric series, once composed with the arctangent series, merely re-expand what was already a single closed-form rational Cayley quotient.** (This is the chapter's reading of the composition identities above.) The following examples quantify the coordinate error after evaluation. Except where a theorem is cited, the conclusions of the examples in this section, and of the shared denominator budget passage between them, rest on manual derivation and exhaustive integer calculation (`NUM`) and are not Lean-verified.
+Written in $J_N(\mathbb{Q})$ as $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ and $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$, this zero-axiom identity inverts the classical hierarchy: **rather than the Cayley map approximating transcendental trigonometry, infinite trigonometric series, once composed with the arctangent series, merely re-expand what was already a single closed-form rational Cayley quotient.** (This is the chapter's reading of the composition identities above.)
+
+The rotation angle in these identities is $2\arctan\eta$, not $\eta$ itself. Suppose instead that a rational angle $\theta = m/n$ is given and we want a fraction close to $e^{i\theta}$. This is the job of a **Padé approximant**, which replaces a truncated polynomial by a quotient of polynomials. The $[k/j]$ approximant has numerator degree at most $k$ and denominator degree at most $j$, and its expansion at the origin must agree with the original series through degree $k+j$. For the exponential series $\mathrm{Exp}(1)$, the $[1/1]$ and $[2/2]$ approximants are
+
+$$
+R_1(x) = \frac{2 + x}{2 - x}, \qquad R_2(x) = \frac{12 + 6x + x^2}{12 - 6x + x^2}.
+$$
+
+Expanding gives $R_2(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x^5}{144} + \cdots$, which first departs from the exponential at degree five, where the true term is $\frac{x^5}{120}$. At $x = 1$, $R_2(1) = \frac{19}{7} \approx 2.714286$, while the polynomial that also agrees through degree four gives $\frac{65}{24} \approx 2.708333$. Against $e \approx 2.718282$, the errors are about $0.0040$ and $0.0099$.
+
+For rotations the quotient has a second advantage. At $x = i\theta$ its numerator and denominator are conjugates, so the value always lies on the unit circle. A truncated polynomial generally leaves the circle: for example, $\bigl\lvert 1 + i\theta - \frac{\theta^2}{2}\bigr\rvert^2 = 1 + \frac{\theta^4}{4}$. Substituting $\theta = m/n$ with $n \ge 1$ and clearing denominators turns each approximant into the square of a Gaussian integer divided by its squared modulus:
+
+$$
+R_1(i\theta) = \frac{(2n + mi)^2}{4n^2 + m^2}, \qquad R_2(i\theta) = \frac{(c + di)^2}{c^2 + d^2}, \quad c = 12n^2 - m^2,\; d = 6mn.
+$$
+
+Thus $R_1(i\theta)$ is exactly the Cayley point of [@thm-ch08-cayley-circle-unit] at $(p, q) = (m, 2n)$, that is, at $\eta = \theta/2$. To measure the gap between the two approximants, use the projective ray kernel $\kappa_{\mathrm{proj}}$ of [Chapter 4](ch04-heaps-and-lie-triple-curvature.md) ([@thm-ch04-pythspinor-lift-and-quadratic-bridge]). It is the square of the normalized inner product, so the **deficit** $1 - \kappa_{\mathrm{proj}}$ is the squared sine of the angle between the two points. Try $\theta = 1$ first. The points are $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ and $\bigl(\frac{85}{157}, \frac{132}{157}\bigr)$, their inner product is $\frac{255 + 528}{785} = \frac{783}{785}$, and the deficit is $1 - \bigl(\frac{783}{785}\bigr)^2 = \frac{3136}{616225} = \bigl(\frac{56}{785}\bigr)^2$. The next theorem gives this number for every rational angle and says when it vanishes.
+
+::: {.theorem #thm-ch08-planar-pade-deficit title="Projective deficit of planar lifts and the exact gap between the first two Padé circle points" lean="D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.planar_phi_projective_deficit D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_projective_deficit D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_deficit_zero_iff"}
+For integers $a, b$, write $\ell(a, b) := \operatorname{liftNum}(a, b, 0, 0) = (a^2 - b^2,\, 2ab,\, 0,\, 0)$ for the integer quaternion, and write $\kappa(\mathbf{p}, \mathbf{q}) = \langle\mathbf{p}, \mathbf{q}\rangle^2 / (\lVert\mathbf{p}\rVert^2\lVert\mathbf{q}\rVert^2)$. All equivalences below are `IntRatio.Equivalent`.
+
+1. **Deficit formula for planar lifts** ([`planar_phi_projective_deficit`](lean:D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.planar_phi_projective_deficit)): let $a, b, c, d \in \mathbb{Z}$ with $(a, b) \ne (0, 0)$ and $(c, d) \ne (0, 0)$. With $s = ac + bd$ and $t = ad - bc$, the spinors $\Phi(a, b, 0, 0)$ and $\Phi(c, d, 0, 0)$, whose numerators are $\ell(a, b)$ and $\ell(c, d)$, satisfy
+
+   $$
+   1 - \kappa_{\mathrm{proj}}\bigl(\Phi(a, b, 0, 0),\, \Phi(c, d, 0, 0)\bigr) \;\sim\; \frac{(2st)^2}{(s^2 + t^2)^2}.
+   $$
+
+2. **Deficit between the two Padé circle points** ([`pade_one_two_projective_deficit`](lean:D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_projective_deficit)): let $m \in \mathbb{Z}$ and let $n$ be a positive integer. With $s = 4n(6n^2 + m^2)$ and $t = m^3$,
+
+   $$
+   1 - \kappa\bigl(\ell(2n,\, m),\; \ell(12n^2 - m^2,\, 6mn)\bigr) \;\sim\; \frac{(2st)^2}{(s^2 + t^2)^2}.
+   $$
+
+3. **When the deficit vanishes** ([`pade_one_two_deficit_zero_iff`](lean:D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_deficit_zero_iff)): under the hypotheses of item 2,
+
+   $$
+   1 - \kappa\bigl(\ell(2n,\, m),\; \ell(12n^2 - m^2,\, 6mn)\bigr) \;\sim\; 0 \quad\Longleftrightarrow\quad m = 0.
+   $$
+:::
+
+::: {.proof}
+Read planar quaternions as Gaussian integers. Then $\ell(a, b) = (a + bi)^2$ and $\overline{(a + bi)}(c + di) = s + ti$, so the relative quaternion of the two points is $\ell(s, t)$, with imaginary part $2st$ and modulus $s^2 + t^2$. The product of the squared norms minus the squared inner product is the square of that imaginary part, which gives item 1. Substituting $(a, b, c, d) = (2n, m, 12n^2 - m^2, 6mn)$ cancels the cross terms and leaves $s = 4n(6n^2 + m^2)$ and $t = m^3$. Since $s > 0$, a zero deficit forces $m^3 = 0$. The full proof is checked by the Lean kernel.
+:::
+
+On the strict backend these three declarations use only `OmegaInit` and `OmegaMath` and record `strict_omega.axioms: []`. The official backend records `axioms: ["propext"]`, and that is what the page badge shows. At $\theta = 1$ we have $s = 28$ and $t = 1$, so the formula returns $\bigl(\frac{56}{785}\bigr)^2$, in agreement with the hand calculation. The projective kernel also reads antipodal points as one ray, so item 3 says that for every $\theta \ne 0$ the two circle points are neither equal nor antipodal. Item 1 uses the Lean form of $\Phi$, which keeps the unreduced numerator, whereas the $\Phi$ of [Chapter 4](ch04-heaps-and-lie-triple-curvature.md) divides out the common factor. Since $\kappa$ is unchanged by positive scaling, the formula holds for both.
+
+The theorem itself speaks only of two integer points. That they are $R_1(i\theta)$ and $R_2(i\theta)$ follows from clearing denominators above, which is a manual derivation. Nor does the theorem mention $e^{i\theta}$; the relation to the true angle is likewise a manual derivation (take $\theta > 0$; the case $\theta < 0$ is symmetric). The second approximant turns further than the first by $2\arctan\frac{t}{s} = 2\arctan\frac{\theta^3}{4(6 + \theta^2)}$, with small-angle leading term $\frac{\theta^3}{12}$. The first falls short of the true angle by $\theta - 2\arctan\frac{\theta}{2}$, whose leading term is also $\frac{\theta^3}{12}$, while the second falls short by only about $\frac{\theta^5}{720}$. At small angles the gap between the two approximants is therefore almost exactly the error of the first, and the deficit has leading term $\frac{\theta^6}{144}$.
+
+Returning to truncated polynomials, the following examples quantify the coordinate error after evaluation. Except where a theorem is cited, the conclusions of the examples in this section, and of the shared denominator budget passage between them, rest on manual derivation and exhaustive integer calculation (`NUM`) and are not Lean-verified.
 
 ::: {.example #ex-ch08-midpoint-tolerance-jumps title="Denominator jumps and ties at the quaternion midpoint"}
 Take the midpoint $P=(11+6U)/25$ from [@ex-ch07-midpoint-drift-audit], with $U=3i+2j+k$ and $U^2=-14$. Choose distinct rational unit quaternions $z,w$ with $zw=wz=P^2$. Require every coordinate of each factor in the basis $1,i,j,k$ to be within $\epsilon$ of the corresponding coordinate of $P$. Let $L$ be the least positive integer that clears all coordinates of both factors.
