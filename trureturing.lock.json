@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "720674eacd963f0a725fb184f16b37632e494264",
-  "pinned_at": "2026-12-26T12:43:29Z",
+  "commit": "f89946c3b19c60b5601dd77d9d6f56e8871ef15f",
+  "pinned_at": "2026-12-26T14:48:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13533,6 +13533,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/ThresholdBoundaryTick.boundary_threshold_equal_floored_tick": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdBoundaryTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdBoundaryTick.boundary_threshold_equal_floored_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:121f8bb3decdbe2d3991ad8d8159f81eaa1d08dd5bd4a1d7f2ddb190a374ce9e",
+      "line": 101,
+      "signature": "theorem boundary_threshold_equal_floored_tick {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (rge : 3 ≤ r) (odd : r % 2 = 1) (rlarge : k ≤ r + 5) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch.rectangle_cover_search": {
       "module": "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch",
       "name": "D5.S3.Combinatorics.Polycubes.ThresholdCoverSearch.rectangle_cover_search",
@@ -13540,19 +13553,6 @@
       "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
       "line": 590,
       "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Combinatorics/Polycubes/ThresholdRelaxedTick.large_odd_threshold_equal_floored_tick": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdRelaxedTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdRelaxedTick.large_odd_threshold_equal_floored_tick",
-      "kind": "theorem",
-      "statement_id": "sha256:36b827dff2c1e817b862491ffda3b28a687fde8cfbb1d182b61bcb3f8c4692df",
-      "line": 704,
-      "signature": "theorem large_odd_threshold_equal_floored_tick {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (rge : 3 ≤ r) (odd : r % 2 = 1) (rlarge : k ≤ r + 4) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
