@@ -847,6 +847,20 @@ The full proof is checked by the Lean kernel.
 
 This obstruction concerns attainable edge states. Comparing the optimal tick after relaxation requires an argument about which states attain the optimum.
 
+A row order can also give a condition under which every integer edge state has an integer maximum height over its continuous fiber.
+
+::: {.theorem #thm-ch38-interval-row-root-height lean="D5/S3/Combinatorics/Polycubes/IntervalRowFiber.grouped_root_height_attained" title="Two membership changes suffice for integer root-height maximizers"}
+Order the covering rows along a path and use the oriented group counts and capacities of [@thm-ch38-tree-fill-ticks]. Suppose the membership bit of every occupied group changes at most twice as the rows are traversed. For any integer edge vector with a nonempty real fiber in the capacity box, there are bounded integer group counts in the same fiber whose sum is at least that of every real point in that fiber.
+:::
+
+::: {.proof}
+A group column records half the parent-minus-child differences of the oriented signs. Along a path, if a bit changes twice, the two changes have opposite signs. The edge matrix therefore comes from a directed incidence matrix by deleting one dummy vertex, which supplies any missing endpoint. The edge matrix is totally unimodular. The compact maximizing face contains a vertex of the original fiber. At that vertex, the edge equations and tight coordinate bounds determine the counts uniquely. Adding the tight coordinate rows preserves total unimodularity, so the integer right-hand side forces integer counts.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The condition applies to each integer edge vector on the supplied path. A relaxation that also allows noninteger edge vectors changes the set over which the final optimum is taken.
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}

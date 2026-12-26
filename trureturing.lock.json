@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "657dfcffdbf9988886686660728a1f3f66fdccca",
-  "pinned_at": "2026-12-26T02:10:31Z",
+  "commit": "1b75a5e6b12bf38f603b074cef12bb43b843f98a",
+  "pinned_at": "2026-12-26T05:12:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1975,6 +1975,28 @@
       "statement_id": "sha256:7503f5a1e5efe222f0d008eaf7c032b0cc59fafe934a2c0b7e7c332bd12cdade",
       "line": 160,
       "signature": "theorem exists_fixed_iff {κ : Set X → Set X} (ha : Antitone κ) (hi : Function.Involutive κ) : (∃ S, κ S = S) ↔ ∀ x, κ {x} ≠ {x}ᶜ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/KObstruction.associative_k_iff": {
+      "module": "D5/S3/Algebra/KObstruction",
+      "name": "D5.S3.Algebra.KObstruction.associative_k_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:466c084bd6038b3759ebb37ae76bd9e013c7930fe213e3fe016d54d9eeb6cf3b",
+      "line": 16,
+      "signature": "theorem associative_k_iff {α : Type u} (app : α → α → α) (assoc : ∀ x y z, app (app x y) z = app x (app y z)) : (∃ k, ∀ x y, app (app k x) y = x) ↔ Nonempty α ∧ Subsingleton α",
+      "axioms": []
+    },
+    "D5/S3/Algebra/KObstruction.finite_k_iff": {
+      "module": "D5/S3/Algebra/KObstruction",
+      "name": "D5.S3.Algebra.KObstruction.finite_k_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:466c084bd6038b3759ebb37ae76bd9e013c7930fe213e3fe016d54d9eeb6cf3b",
+      "line": 37,
+      "signature": "theorem finite_k_iff {α : Type u} [Finite α] (app : α → α → α) : (∃ k, ∀ x y, app (app k x) y = x) ↔ Nonempty α ∧ Subsingleton α",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13085,6 +13107,19 @@
       "statement_id": "sha256:2795ffaf736504ca42e12c8dd57a3ad035feb91ef49770fe1171af554063d2e1",
       "line": 704,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/IntervalRowFiber.grouped_root_height_attained": {
+      "module": "D5/S3/Combinatorics/Polycubes/IntervalRowFiber",
+      "name": "D5.S3.Combinatorics.Polycubes.IntervalRowFiber.grouped_root_height_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:1ed2d3104a57897ab4520d97e06e26a0a55e679eaf94f23f381d8784ba8ae0bb",
+      "line": 354,
+      "signature": "theorem grouped_root_height_attained (rows : Fin (m + 1) → ↥cover) (r : ℕ) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (b : Fin m → ℤ) (nonempty : (boxFiber (groupEdges rows r) b (groupCapacity r)).Nonempty) : ∃ z : ↥(groups cover) → ℤ, groupEdges rows r *ᵥ z = b ∧ (∀ g, 0 ≤ z g ∧ z g ≤ groupCapacity r g) ∧ ∀ y ∈ boxFiber (groupEdges rows r) b (groupCapacity r), (∑ g, y g) ≤ ∑ g, (z g : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36272,6 +36307,97 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affineIntegral_tracePreserving": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affineIntegral_tracePreserving",
+      "kind": "theorem",
+      "statement_id": "sha256:4607a3f09b56e6b0fb9680ae2df57699117538a73ea1937d2c8680a8c2f54458",
+      "line": 37,
+      "signature": "theorem affineIntegral_tracePreserving {I : Type*} [Fintype I] (coeff : I → Affine → ℤ) (K : I → Matrix Cell Cell ℤ) (hK : ∀ j, K j = ∑ f, coeff j f • integralForwardAffine f) (h : ∑ j, (K j)ᵀ * K j = 1) : ∃ (j : I) (σ : Equiv.Perm Cell) (sign : ℤ), (sign = 1 ∨ sign = -1) ∧ (∀ y x, K j y x = if y = σ x then sign else 0) ∧ (∀ k, k ≠ j → K k = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affine_involution_projector_pair": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affine_involution_projector_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:4607a3f09b56e6b0fb9680ae2df57699117538a73ea1937d2c8680a8c2f54458",
+      "line": 78,
+      "signature": "theorem affine_involution_projector_pair (f : Affine) (hf : comp f f = identity) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affine_involution_projectors_in_image": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affine_involution_projectors_in_image",
+      "kind": "theorem",
+      "statement_id": "sha256:4607a3f09b56e6b0fb9680ae2df57699117538a73ea1937d2c8680a8c2f54458",
+      "line": 112,
+      "signature": "theorem affine_involution_projectors_in_image (f : Affine) (hf : comp f f = identity) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.constant_affine_not_trace_preserving": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.constant_affine_not_trace_preserving",
+      "kind": "theorem",
+      "statement_id": "sha256:4607a3f09b56e6b0fb9680ae2df57699117538a73ea1937d2c8680a8c2f54458",
+      "line": 103,
+      "signature": "theorem constant_affine_not_trace_preserving (a : Cell) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineChoiSupport.affine_kraus_iff_choi": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineChoiSupport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affine_kraus_iff_choi",
+      "kind": "theorem",
+      "statement_id": "sha256:8e8ef42488a347fa6b21ea00e9950a201c8ef3bda87e3fe2ea481f97e7de7521",
+      "line": 74,
+      "signature": "theorem affine_kraus_iff_choi (N : MatrixMap Cell Cell ℂ) : (∃ K : (Cell × Cell) → Matrix Cell Cell ℂ, N = MatrixMap.of_kraus K K ∧ (∀ k, K k ∈ LinearMap.range (affineCoefficients ℂ)) ∧ (∑ k, (K k)ᴴ * K k) = 1) ↔ N.choi_matrix.PosSemidef ∧ outputMarginal N.choi_matrix = 1 ∧ N.choi_matrix.mulVecLin.range ≤ affineChoiSpace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses.affine_superposition_slice_nonfactorization": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.affine_superposition_slice_nonfactorization",
+      "kind": "theorem",
+      "statement_id": "sha256:733757aafcc66664846ab70ac5d08fca96b163b2fd8dbec5549945c23388cb49",
+      "line": 88,
+      "signature": "theorem affine_superposition_slice_nonfactorization (f g : Affine) (x : Cell) (α β : ℂ) (hα : α ≠ 0) (hβ : β ≠ 0) (hfirst : (eval f x).1 ≠ (eval g x).1) (hsecond : (eval f x).2.1 ≠ (eval g x).2.1) (hthird : (eval f x).2.2 = (eval g x).2.2) : let amp : Cell → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses.constants_translations_coefficient_collision": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.constants_translations_coefficient_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:733757aafcc66664846ab70ac5d08fca96b163b2fd8dbec5549945c23388cb49",
+      "line": 29,
+      "signature": "theorem constants_translations_coefficient_collision (K : Type*) [Field K] [CharZero K] : let constants : Cell × Cell → K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder.binaryAffineOrder": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineGroupOrder",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.binaryAffineOrder",
@@ -36344,6 +36470,32 @@
       "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
       "line": 525,
       "signature": "theorem strict_affine_unit_hierarchy : (Function.Injective pureUnitsIntoScalars ∧ ¬ Function.Surjective pureUnitsIntoScalars) ∧ (Function.Injective scalarsIntoBinaryAxes ∧ ¬ Function.Surjective scalarsIntoBinaryAxes) ∧ (Function.Injective axisUnitsIntoSix ∧ ¬ Function.Surjective axisUnitsIntoSix)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTerm.Term.no_reset_identity_selection",
+      "kind": "theorem",
+      "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
+      "line": 63,
+      "signature": "theorem no_reset_identity_selection (t : Term Unit) : ¬ (affineCode (t.eval (fun _ => constant (cellCode.symm 0))) = 0 ∧ affineCode (t.eval (fun _ => constant (cellCode.symm 21))) = 1344)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTerm.Term.scale_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
+      "line": 51,
+      "signature": "theorem scale_congr {ι : Type*} (t : Term ι) {ρ σ : ι → Affine} (h : ∀ i, (ρ i).scale = (σ i).scale) : (t.eval ρ).scale = (t.eval σ).scale",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36448,6 +36600,84 @@
       "statement_id": "sha256:e3b2de58b91bfba291ffbf53f24b32c0f146e7ef9b68d45fb4263573bb4ef5f8",
       "line": 987,
       "signature": "theorem rational_rotation_affine_generates_dense : (∃ R : Matrix.specialOrthogonalGroup Cell ℚ, DenseAffineExtension R) ∧ ¬ DenseAffineExtension 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.action_transport": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.EightCellCoupling.action_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:8993c1e12841a7a7555d9aa658a3ebfe86975dbd84a4c534e9c0ca24d83e8d52",
+      "line": 70,
+      "signature": "theorem action_transport (f : Fin 8 → Affine) (x : State) (i : Fin 24) : coordinates (action f x) i = chapterAffineCoordinates (f (laneIndex.symm i).1) (laneIndex.symm i).2 (coordinates x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.base_lt_shearClosure": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.EightCellCoupling.base_lt_shearClosure",
+      "kind": "theorem",
+      "statement_id": "sha256:8993c1e12841a7a7555d9aa658a3ebfe86975dbd84a4c534e9c0ca24d83e8d52",
+      "line": 169,
+      "signature": "theorem base_lt_shearClosure : base < shearClosure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.conjugatedAction_eq_original_conjugate": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.EightCellCoupling.conjugatedAction_eq_original_conjugate",
+      "kind": "theorem",
+      "statement_id": "sha256:8993c1e12841a7a7555d9aa658a3ebfe86975dbd84a4c534e9c0ca24d83e8d52",
+      "line": 227,
+      "signature": "theorem conjugatedAction_eq_original_conjugate : conjugatedAction = base.map (transport neighboringShearEquiv).toMonoidHom",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.exchangeClosure_transport": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.EightCellCoupling.exchangeClosure_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:8993c1e12841a7a7555d9aa658a3ebfe86975dbd84a4c534e9c0ca24d83e8d52",
+      "line": 248,
+      "signature": "theorem exchangeClosure_transport : (Submonoid.closure (insert neighboringExchange (base : Set (Function.End State)))).map intoSplit.toMonoidHom = Submonoid.closure (insert (CoupledLaneGenerators.exchange : Function.End Split) diagonalMaps)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.laneIndex_value": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.EightCellCoupling.laneIndex_value",
+      "kind": "theorem",
+      "statement_id": "sha256:8993c1e12841a7a7555d9aa658a3ebfe86975dbd84a4c534e9c0ca24d83e8d52",
+      "line": 34,
+      "signature": "theorem laneIndex_value (c : Fin 8) (j : Fin 3) : (laneIndex (c,j)).val = c.val + 8 * j.val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.neighboringShear_lanes": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.EightCellCoupling.neighboringShear_lanes",
+      "kind": "theorem",
+      "statement_id": "sha256:8993c1e12841a7a7555d9aa658a3ebfe86975dbd84a4c534e9c0ca24d83e8d52",
+      "line": 152,
+      "signature": "theorem neighboringShear_lanes (x : State) : coordinates (neighboringShear x) 0 = coordinates x 0 + coordinates x 1 ∧ ∀ i : Fin 24, i ≠ 0 → coordinates (neighboringShear x) i = coordinates x i",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36693,6 +36923,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/QuarterTurnSupport.rational_quarter_turn_requires_full_support": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/QuarterTurnSupport",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_requires_full_support",
+      "kind": "theorem",
+      "statement_id": "sha256:e77c6ccfe647b738a7d0845e0b79ac72683299fbbd8e11196c311ffc358cfc5e",
+      "line": 78,
+      "signature": "theorem rational_quarter_turn_requires_full_support (h : Cell) (R : CellMatrix) (hWalsh : walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h) (generates : Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤) : FullSupport h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension.rational_quarter_turn_extension": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/RationalExtension",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.rational_quarter_turn_extension",
@@ -36739,6 +36982,19 @@
       "statement_id": "sha256:9757e40243e6dfa6382d9bf23f007ee736724c668fed126b91bb3dfcf4dbea24",
       "line": 157,
       "signature": "theorem affineTensorAlgebraEquiv_tmul (K : Type*) [Field K] [CharZero K] (x y z : axisAffineAlgebra K) : (affineTensorAlgebraEquiv K (x ⊗ₜ[K] (y ⊗ₜ[K] z)) : Matrix Cell Cell K) = (x : AxisMatrix K) ⊗ₖ ((y : AxisMatrix K) ⊗ₖ (z : AxisMatrix K))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/UniformAffineEntropy.uniform_affine_output_entropy_bits": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/UniformAffineEntropy",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.uniform_affine_output_entropy_bits",
+      "kind": "theorem",
+      "statement_id": "sha256:9a98183c8eecaf0e833df4eae3d58942701893e80fd9fbdd69d26fb9084d81f6",
+      "line": 26,
+      "signature": "theorem uniform_affine_output_entropy_bits (f : Affine) : (∑ y ∈ Finset.univ.image (eval f), Real.negMulLog (∑ x : Cell, if eval f x = y then (1 / 64 : ℝ) else 0)) / Real.log 2 = 2 * (rank f : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
