@@ -17,7 +17,7 @@ $$
 
 例如，中位恒为 $0$ 时，从四个底面字各占 $1/4$ 改为 `000`、`101` 各占 $1/2$，两端的占位仍各为 $1/2$，共同占位概率却从 $1/4$ 变成 $1/2$。这个改动给四格表的对角各加 $1/4$，给反对角各减 $1/4$，保持了行和与列和。[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md) 的固定种子构造也用到这个四格变换。知道每个字的计算基概率后，字与字之间的相对相位仍可变化，见 [@ex-ch39-p2e-phase-counterexample]。[FIB 原子理论卷 §2–4](https://github.com/the-omega-institute/trureturing-source-theories/blob/2a39da5107abbfa3a72cc883486dbc15a15994a1/docs/develop/theory/AURIC_FIB_ATOM_PYRAMID_BOUNDARY_CALCULUS.md#L178-L216)
 
-把四格按 `00`、`01`、`10`、`11` 排列。对非负整数 $a,b,c,d,s$，把计数 $(a,b+s,c+s,d)$ 改成 $(a+s,b,c,d+s)$。两张表的总数都为 $N=a+b+c+d+2s$，左右占位数分别为 $c+d+s$ 和 $b+d+s$，联合占位数却从 $d$ 变成 $d+s$。当 $N>0$ 时，联合占位率恰增加 $s/N$。这些读数可用交叉相乘精确比较。上面的四样本例取 $(a,b,c,d,s)=(1,0,0,1,1)$。两个端点的读数 $2/4$ 都等于 $1/2$，也等于射影读数 $\kappa([1:1])=1^2/(1^2+1^2)$。联合读数由 $1/4$ 变成 $2/4$。[OmegaMath 的比例等价](https://github.com/the-omega-institute/omega-math/blob/6f701cf75d1feffe20cdfc751c4f8da995a0e3a3/src/OmegaInit/Data/Ratio.lean#L19-L39) · [§39.12](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
+把四格按 `00`、`01`、`10`、`11` 排列。对非负整数 $a,b,c,d,s$，把计数 $(a,b+s,c+s,d)$ 改成 $(a+s,b,c,d+s)$。两张表的总数都为 $N=a+b+c+d+2s$，左右占位数分别为 $c+d+s$ 和 $b+d+s$，联合占位数却从 $d$ 变成 $d+s$。当 $N>0$ 时，联合占位率恰增加 $s/N$。这些读数可用交叉相乘精确比较。上面的四样本例取 $(a,b,c,d,s)=(1,0,0,1,1)$。两个端点的读数 $2/4$ 都等于 $1/2$，也等于射影读数 $\kappa([1:1])=1^2/(1^2+1^2)$。联合读数由 $1/4$ 变成 $2/4$。[OmegaMath 的比例等价](https://github.com/the-omega-institute/omega-math/blob/6f701cf75d1feffe20cdfc751c4f8da995a0e3a3/src/OmegaInit/Data/Ratio.lean#L19-L39) · [§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
 
 对等权样本，这个变换是任意长度禁邻字排序在三位时的特例。把第 $2,4,6,\ldots$ 位取反。此时每个占位的奇数位都要求相邻的偶数位也占位。于是两个变换后的支撑取交集和并集，所得支撑仍合法。再取反还原，就得到两个合法字，逐位合计的占位次数保持相等。金字塔底面的 `100` 和 `001` 先变成 `110` 和 `011`。两者的交、并分别为 `010` 和 `111`，还原后就是 `000` 和 `101`。
 
@@ -191,7 +191,7 @@ a_n=T_{n+2},\qquad
 d_n=4(T_n+T_{n-1})<2a_n.
 $$
 
-也可写成 $d_n=4(a_{n-2}+a_{n-3})$。
+当 $n\ge6$ 时，也可写成 $d_n=4(a_{n-2}+a_{n-3})$。
 :::
 
 ::: {.proof}
@@ -200,7 +200,7 @@ $$
 由 $T_{n+1}=T_n+T_{n-1}+T_{n-2}$ 得 $T_n+T_{n-1}<T_{n+1}$，因为 $T_{n-2}>0$。再代入 $a_n=T_{n+1}+T_n+T_{n-1}$，得到严格不等式。完整证明由 Lean 内核检查。
 :::
 
-两倍合法字数与核维数之差恰为 $2T_{n-2}$。这个差在 $n\ge3$ 时严格为正。长度二时，还没有三位禁戒窗口，四个字都合法。三种位型符号可在两位任意组合，因此核维数是 $3^2=9$，已超过合法字数的两倍。
+把上面长度零、一、二的字数 $1,2,4$ 一并代入，$d_n=4(a_{n-2}+a_{n-3})$ 对所有 $n\ge3$ 成立（手工推导）。两倍合法字数与核维数之差恰为 $2T_{n-2}$。这个差在 $n\ge3$ 时严格为正。长度二时，还没有三位禁戒窗口，四个字都合法。三种位型符号可在两位任意组合，因此核维数是 $3^2=9$，已超过合法字数的两倍。
 
 ::: {.theorem #thm-ch39-fib-forbidden-four-recurrence lean="D5/S3/Quantum/Entanglement/Marginals/BinaryDeletionGrowth.kernelDimension_four_recurrence" title="禁四连占位时偏迹核的递推"}
 在长度为 $n$ 的开链上禁止连续四个 $1$。记 $d_n$ 为合法支撑上所有单点偏迹为零的复矩阵空间的维数。对 $n\ge4$，
@@ -244,18 +244,18 @@ $$
 :::
 
 ::: {.theorem #thm-ch39-fib-oriented-difference lean="D5/S1/Words/AdmissibleWords/FIBPathPairBounds.sharp_hard_core_difference" title="从一个固定位点出发的端点差概率上界"}
-位点从零编号。对不含相邻两个 $1$ 的字，记 $X_k$ 为第 $k$ 位的占有指标。在偶数位取 $Y_k=X_k$，在奇数位取 $Y_k=1-X_k$，并记 $q_k=\Pr(Y_k=1)$。给定 $[0,1]$ 中的占有率，且任意相邻两项之和至多为一。对任一固定位点 $i$ 和每个 $j\ge i$ 都有精确上界
+位点从零编号。从半开单位区间均匀取一点，由它可测地决定一个不含相邻两个 $1$ 的字，记 $X_k$ 为该字第 $k$ 位的占有指标。在偶数位取 $Y_k=X_k$，在奇数位取 $Y_k=1-X_k$，并记 $q_k=\Pr(Y_k=1)$。给定 $[0,1]$ 中的占有率，且任意相邻两项之和至多为一。对任一固定位点 $i$ 和每个 $j\ge i$ 都有精确上界
 
 $$
 \Pr(Y_i=1,\ Y_j=0)\ \le\
 \min\!\left(q_i,\ 1-q_j,\ \sum_{k=i}^{j-1}(q_k-q_{k+1})_+\right).
 $$
 
-同一种合法字的抽样分布可同时达到从 $i$ 出发的所有这些上界。[有限字的构造](lean:D5/S1/Words/AdmissibleWords/FIBPathPairBounds.word_attainment)
+存在一种这样的取字方式，同时达到从 $i$ 出发的所有这些上界。[有限字的构造](lean:D5/S1/Words/AdmissibleWords/FIBPathPairBounds.word_attainment)
 :::
 
 ::: {.proof}
-有限个合法字上的任意分布都可用 $[0,1)$ 实现，将区间按各字的概率划分即可。记 $A_k$ 为事件 $Y_k=1$。相邻位点的占有事件互斥，故逐奇数位取补后，相邻的 $A_k$ 两两嵌套。于是 $\Pr(A_k\setminus A_{k+1})=(q_k-q_{k+1})_+$。每个属于 $A_i\setminus A_j$ 的样本都要在 $i$ 到 $j$ 之间退出至少一次。并集上界给出公式中的和，两个端点的概率给出其余两项。
+有限个合法字上的任意分布都可用 $[0,1)$ 实现，将区间按各字的概率划分即可，所以这些上界适用于每个这样的分布。记 $A_k$ 为事件 $Y_k=1$。相邻位点的占有事件互斥，故逐奇数位取补后，相邻的 $A_k$ 两两嵌套。于是 $\Pr(A_k\setminus A_{k+1})=(q_k-q_{k+1})_+$。每个属于 $A_i\setminus A_j$ 的样本都要在 $i$ 到 $j$ 之间退出至少一次。并集上界给出公式中的和，两个端点的概率给出其余两项。
 
 为达到上界，在 $q_i$ 处把单位区间分成两段。对位点 $j$，分别取两段的起始区间，长度为 $u_j$ 和 $q_j-u_j$。当 $j\ge i$ 时，取 $u_j=\max(0,q_i+q_j-1,q_i-\sum_{k=i}^{j-1}(q_k-q_{k+1})_+)$。在 $i$ 之前取 $u_j=\min(q_i,q_j)$。相邻位点间，如果 $q_j$ 增加，两段长度都不减，如果 $q_j$ 减少，两段长度都不增，故相邻事件按所需方向嵌套。位点 $i$ 对应第一段，第二段的取用长度为零，因此 $\Pr(A_i\setminus A_j)=q_i-u_j$。
 :::

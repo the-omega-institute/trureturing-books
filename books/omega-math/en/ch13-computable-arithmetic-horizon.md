@@ -31,7 +31,7 @@ $$
 The proof proceeds by strong induction on the second argument $b$. In the base case $b = 0$, we have $\gcd(a, 0) = a$ and the choice $(x, y) = (1, 0)$ satisfies $a \cdot 1 + 0 \cdot 0 = a$. When $b > 0$, Euclidean division yields $a = q b + r$ with $0 \le r < b$ and $\gcd(a, b) = \gcd(b, r)$. Applying the inductive hypothesis to the strictly smaller remainder $r < b$ produces integers $x', y'$ with $b x' + r y' = \gcd(b, r)$. Substituting $r = a - q b$ gives $a y' + b (x' - q y') = \gcd(a, b)$, so setting $x = y'$ and $y = x' - q y'$ completes the zero-axiom construction. The full proof is checked by the Lean kernel.
 :::
 
-Euclidean division together with [@thm-ch13-bezout-identity] already unlocks the core of elementary arithmetic: whenever a prime $p$ divides a product $a b$ and $p \nmid a$, we have $\gcd(p, a) = 1$, and multiplying $p x + a y = 1$ by $b$ yields $p (b x) + (a b) y = b$, forcing $p \mid b$ (Euclid's lemma, proved purely constructively with no completed infinity or choice; the frozen declaration [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul) records `strict_omega.axioms: []`).
+Euclidean division together with [@thm-ch13-bezout-identity] already unlocks the core of elementary arithmetic: whenever a prime $p$ divides a product $a b$ and $p \nmid a$, we have $\gcd(p, a) = 1$, and multiplying $p x + a y = 1$ by $b$ yields $p (b x) + (a b) y = b$, forcing $p \mid b$ (Euclid's lemma, proved purely constructively with no completed infinity or choice; the frozen declaration [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul) records `strict_omega.axioms: []`, with the ported library `OmegaMathlib` among its dependencies besides `OmegaInit` and `OmegaMath`).
 
 The same identity also reassembles a number from its remainders under coprime moduli. For example, $210$ and $13$ are coprime, and the certificate $210\cdot7-13\cdot113=1$ shows that $1470=210\cdot7$ leaves remainder $1$ on division by $13$, while it is plainly divisible by $2,3,5,7$: it is a switch that responds only to the modulus $13$. Five such switches split addition, subtraction and multiplication modulo $2730=2\cdot3\cdot5\cdot7\cdot13$ into five residue channels that pass no carries to one another. Euclidean division then cuts larger numbers, on demand, into base-$2730$ limbs, and each such cutting stops after finitely many steps. For the full hand computation and its costs, see [Chapter 21](ch21-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730).
 
@@ -56,20 +56,20 @@ $$
 
 This construction needs no non-constructive existence principle, and its full prime-escape law is formally anchored in D5 on the strict backend (`strict_omega.axioms: []`):
 
-::: {.theorem #thm-ch13-euclid-prime-escape title="Euclid Prime-Escape Theorem" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape"}
-The cited D5 declarations record `strict_omega.axioms: []`. Let $s$ be any finite natural-number list (`s : NatList`) with strictly positive product ($0 < s.\mathrm{prod}$). Then there exists a natural number $p$ satisfying simultaneously
+::: {.theorem #thm-ch13-euclid-prime-escape title="Euclid Prime-Escape Theorem" lean="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos"}
+The cited D5 declaration records `strict_omega.axioms: []` on the strict side and `propext` on the official side. Let $s$ be any finite natural-number list (`s : NatList`; its entries may be any natural numbers, and the empty list has product $1$). Then a prime that divides $s.\mathrm{prod} + 1$ and is absent from the list exists if and only if the product of the list is positive:
 
 $$
-\operatorname{IsPrime}(p) \;\wedge\; \bigl(p \mid (s.\mathrm{prod} + 1)\bigr) \;\wedge\; p \notin s.
+\Bigl(\exists\, p \in \mathbb{N},\;\; \operatorname{IsPrime}(p) \;\wedge\; p \mid (s.\mathrm{prod} + 1) \;\wedge\; p \notin s\Bigr) \iff 0 < s.\mathrm{prod}.
 $$
 
 :::
 
 ::: {.proof}
-From $0 < s.\mathrm{prod}$ we have $s.\mathrm{prod} \ge 1$, so the witness $N_s := s.\mathrm{prod} + 1$ satisfies $N_s \ge 2$. Within the finite range $\{2, \dots, N_s\}$, $N_s$ divides itself, so bounded smallest-divisor search returns a least divisor $p$ with $2 \le p \le N_s$ and $p \mid N_s$. Any proper divisor $1 < a < p$ of $p$ would divide $N_s$ by transitivity, contradicting minimality; hence $\operatorname{IsPrime}(p)$ holds. For escape, if $p \in s$ then $p \mid s.\mathrm{prod}$; combined with $p \mid (s.\mathrm{prod} + 1)$ this forces $p \mid 1$ (mirrored arithmetically by remainder $1$ and the Bézout certificate $1 \cdot N_s - M_p \cdot p = 1$), contradicting primality ($p \ge 2$). Therefore $p \notin s$. The full proof is checked by the Lean kernel.
+From left to right, if $s.\mathrm{prod} = 0$ then $s.\mathrm{prod} + 1 = 1$, whose only divisor is $1$; a prime is greater than $1$, so no such $p$ exists. From right to left, $0 < s.\mathrm{prod}$ gives $s.\mathrm{prod} \ge 1$, so the witness $N_s := s.\mathrm{prod} + 1$ satisfies $N_s \ge 2$. Within the finite range $\{2, \dots, N_s\}$, $N_s$ divides itself, so bounded smallest-divisor search returns a least divisor $p$ with $2 \le p \le N_s$ and $p \mid N_s$. Any proper divisor $1 < a < p$ of $p$ would divide $N_s$ by transitivity, contradicting minimality; hence $\operatorname{IsPrime}(p)$ holds. For escape, if $p \in s$ then $p \mid s.\mathrm{prod}$; combined with $p \mid (s.\mathrm{prod} + 1)$ this forces $p \mid 1$ (mirrored arithmetically by remainder $1$ and the Bézout certificate $1 \cdot N_s - M_p \cdot p = 1$), contradicting primality ($p \ge 2$). Therefore $p \notin s$. The full proof is checked by the Lean kernel.
 :::
 
-One classic misconception must be guarded against: **the witness $N_S$ itself need not be prime.** [@thm-ch13-euclid-prime-escape] guarantees that $N_S$ possesses a prime divisor outside $S$ (such as the bounded smallest divisor $q = \operatorname{minPrimeDiv}(N_S)$), not that $N_S$ stays indivisible. Nor can the positive-product hypothesis be dropped: if the list contains $0$, the witness is $1$ and has no prime divisor, so such an escaping prime exists if and only if $\prod S > 0$ (`by direct algebraic derivation`). The worked ledger below exhibits the exact threshold where $N_S$ first splits.
+One classic misconception must be guarded against: **the witness $N_S$ itself need not be prime.** [@thm-ch13-euclid-prime-escape] guarantees that $N_S$ possesses a prime divisor outside $S$ (such as the bounded smallest divisor $q = \operatorname{minPrimeDiv}(N_S)$), not that $N_S$ stays indivisible. Nor can the positive-product hypothesis be dropped: if the list contains $0$, the witness is $1$ and has no prime divisor, which is the left-to-right half of the theorem. The worked ledger below exhibits the exact threshold where $N_S$ first splits.
 
 ::: {.example #ex-ch13-euclid-escape-chain title="Worked Constructive Prime-Escape Chain: From Empty List to 30031 = 59 × 509"}
 Starting from the empty list, compute $N_S$, its remainder modulo every $p \in S$, and its smallest prime divisor $q = \operatorname{minPrimeDiv}(N_S)$ for the initial prime prefixes (illustrating [@thm-ch13-euclid-prime-escape] and [@thm-ch13-bezout-identity]):
@@ -84,7 +84,7 @@ Starting from the empty list, compute $N_S$, its remainder modulo every $p \in S
 | $[2, 3, 5, 7, 11]$ | $2310$ | $2311$ | all $1$ | $2311$ | $2311$ (prime) |
 | $[2, 3, 5, 7, 11, 13]$ | $30030$ | $30031$ | all $1$ | $59$ | $59 \times 509$ (composite) |
 
-Across the first six rows, $N_S$ happens to be prime itself; at the seventh row $S = [2, 3, 5, 7, 11, 13]$, $N_S = 30031$ first factors into the composite product $59 \times 509$. Even so, $30031$ leaves remainder $1$ upon division by each of $2, 3, 5, 7, 11, 13$ (the classical-layer frozen declaration [`prime_axis_escape`](lean:D5/S3/Axis/PrimeAxisEscape.prime_axis_escape) proves this congruence for every finite set of primes), bounded trial division captures the fresh prime $q = 59 \notin S$ on the spot, and explicit Bézout identities such as $1 \cdot 30031 - 2310 \cdot 13 = 1$ certify in pure integer arithmetic that no prior prime can divide $N_S$.
+Across the first six rows, $N_S$ happens to be prime itself; at the seventh row $S = [2, 3, 5, 7, 11, 13]$, $N_S = 30031$ first factors into the composite product $59 \times 509$. Even so, $30031$ leaves remainder $1$ upon division by each of $2, 3, 5, 7, 11, 13$ (by the frozen declaration [`remainder_succ_prod_eq_one`](lean:D5/S3/Arith/EuclideanDivision/EscapeAndDepth.remainder_succ_prod_eq_one), dividing $\prod S + 1$ by any member of the list $S$ that is greater than $1$ leaves remainder $1$, for every finite natural-number list $S$; the member need not be prime and the product need not be positive, and the strict axiom list is `[]`), bounded trial division captures the fresh prime $q = 59 \notin S$ on the spot, and explicit Bézout identities such as $1 \cdot 30031 - 2310 \cdot 13 = 1$ certify in pure integer arithmetic that no prior prime can divide $N_S$.
 :::
 
 Prime escape builds a number missing from a list. If each entry of the list is a whole row of values instead of a single number, can the list itself still supply a missing row? It can, and we need not know in advance how long the list is. Take a table of $0$s and $1$s with three rows and three columns, read off the diagonal, and flip each entry:
@@ -255,30 +255,26 @@ $$
 \operatorname{quarterDepth}(c, d, p, q) := \left\lfloor \log_4 \left\lfloor \frac{c q}{d p} \right\rfloor \right\rfloor \qquad (d, p > 0),
 $$
 
-with the value taken to be $0$ when the inner quotient is $0$.
+with the value taken to be $0$ when the inner quotient is $0$. The function of the same name in the zero-axiom library performs no division and counts repeated multiplications by $4$ instead. For $d, p > 0$ the two procedures give the same value, by the manual derivation later in this section.
 
-In the pinned `trureturing` library, this budget exhibits the monograph's cleanest separation between the **zero-axiom integer core** and the **Layer-2 real shadow**. First, the integer strict inequality itself is proved with **literal zero axioms (`strict_omega.axioms: []`)** in the strict build of D5 using `OmegaInit` and `OmegaMath`, importing neither Lean's standard `Init` nor `Mathlib`:
+In the pinned `trureturing` library, this budget exhibits the monograph's cleanest separation between the **zero-axiom integer core** and the **Layer-2 real shadow**. First, the equivalence between the depth bound and the integer strict inequality is proved with **literal zero axioms (`strict_omega.axioms: []`)** in the strict build of D5 using `OmegaInit` and `OmegaMath`, importing neither Lean's standard `Init` nor `Mathlib`:
 
-::: {.theorem #thm-ch13-omega-quarter-depth-integer title="Strict Integer Inequality for the Quarter-Depth Budget" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"}
-The cited D5 declarations record `strict_omega.axioms: []`. For all natural numbers $c, d, p, q, N \in \mathbb{N}$ (`Omega.Nat`) satisfying $0 < d$, $0 < p$, and $\operatorname{quarterDepth}(c, d, p, q) \le N$, the exact integer strict inequality holds:
+::: {.theorem #thm-ch13-omega-quarter-depth-integer title="Necessary and Sufficient Condition for the Quarter-Depth Integer Budget" lean="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff"}
+The cited D5 declaration records `strict_omega.axioms: []` on the strict side and `propext` on the official side. For natural numbers $c, d, p, q$ (`Omega.Nat`), $\operatorname{quarterDepth}(c, d, p, q)$ starts from the threshold $4dp$, multiplies it by $4$ until it exceeds $c q$, with at most $c q$ multiplications allowed, and returns the number of multiplications made. If $0 < d$ and $0 < p$, then for every natural number $N$,
 
 $$
-c \cdot q < (d \cdot p) \cdot 4^{N + 1}.
+\operatorname{quarterDepth}(c, d, p, q) \le N \iff c \cdot q < (d \cdot p) \cdot 4^{N + 1}.
 $$
 
 :::
 
 ::: {.proof}
-From $0 < d$ and $0 < p$ we have $d \cdot p > 0$. Set $m := \lfloor (c \cdot q) / (d \cdot p) \rfloor$ using zero-axiom natural Euclidean division in `Omega.Nat`. By the discrete base-$4$ construction of `quarterDepth`, the bound $\operatorname{quarterDepth}(c, d, p, q) \le N$ implies $m < 4^{N + 1}$, hence $m + 1 \le 4^{N + 1}$. Writing $c \cdot q = (d \cdot p) m + r$ with strict remainder bound $r < d \cdot p$ gives directly
-
-$$
-c \cdot q = (d \cdot p) m + r < (d \cdot p)(m + 1) \le (d \cdot p) \cdot 4^{N + 1},
-$$
-
-using only inductive natural-number arithmetic inside `OmegaInit` and `OmegaMath` with empty axiom closure. The full proof is checked by the Lean kernel.
+After $k$ multiplications the threshold is $4dp \cdot 4^k = (d p) \cdot 4^{k + 1}$. Since $d, p > 0$, we have $c q < 4^{c q} \le 4dp \cdot 4^{c q}$, so the cap never cuts the search short, and when the search stops the threshold really does exceed $c q$. If the returned value is at most $N$, then, because the thresholds increase, the threshold $(d p) \cdot 4^{N + 1}$ after $N$ multiplications also exceeds $c q$. Conversely, if $c q < (d p) \cdot 4^{N + 1}$, the search stops after at most $N$ multiplications, so the returned value is at most $N$. The full proof is checked by the Lean kernel.
 :::
 
-When classical analytic Weil–Burnol estimates require transferring this integer budget onto a real majorant $C \in \mathbb{R}$, the Layer-2 `Mathlib` module `BurnolRationalDepthBudget` provides the parallel `Init`/`Mathlib` integer certificate (`rationalQuarterDepth_integer_sound`) together with the one-way, limit-free real-shadow transfer (`rationalQuarterDepth_real_sound`). Both declarations rest on `Mathlib`. Their frozen records contain no axiom measurement; the three standard axioms `propext`, `Classical.choice`, and `Quot.sound` are the permitted upper bound:
+Both sides use only multiplication and comparison of natural numbers. The right-hand side holds when $N$ is the depth itself and fails for every smaller $N$. So `quarterDepth` returns exactly the least $N$ with $c q < (d p) \cdot 4^{N + 1}$.
+
+When classical analytic Weil–Burnol estimates require transferring this integer budget onto a real majorant $C \in \mathbb{R}$, the Layer-2 `Mathlib` module `BurnolRationalDepthBudget` provides the parallel `Init`/`Mathlib` integer certificate (`rationalQuarterDepth_integer_sound`, which states only the half that derives the inequality from the depth bound) together with the one-way, limit-free real-shadow transfer (`rationalQuarterDepth_real_sound`). Both declarations rest on `Mathlib`. Their frozen records contain no axiom measurement; the three standard axioms `propext`, `Classical.choice`, and `Quot.sound` are the permitted upper bound:
 
 ::: {.theorem #thm-ch13-quarter-depth-integer title="Exact Integer Strict Inequality for the Quarter-Depth Budget" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound"}
 For natural numbers $c, d, p, q \in \mathbb{N}$, define the computable integer depth
@@ -318,15 +314,15 @@ $$
 Casting the exact integer inequality $c q < (d p) \cdot 4^{N + 1}$ from [@thm-ch13-quarter-depth-integer] into $\mathbb{R}$ and dividing both sides by the strictly positive product $d q \cdot 4^{N + 1}$ gives $\frac{c / d}{4^{N + 1}} < \frac{p}{q}$. Dividing $C \le \frac{c}{d}$ by $4^{N + 1} > 0$ and chaining the inequalities yields $(1/4)^{N + 1} C \le \frac{c / d}{4^{N + 1}} < \frac{p}{q}$. The full proof is checked by the Lean kernel.
 :::
 
-The real theorem rests directly on the parallel `Mathlib` integer theorem; the pinned frozen library contains no declaration transferring it from the zero-axiom version. The correspondence can be completed by hand. The readout `toStdNat` sends zero to $0$ and successor to successor, and it preserves addition and multiplication ([@thm-ch18-omega-shadow-bridge]). It is therefore a bijection onto $\mathbb{N}$ that preserves and reflects strict order, so it reads the zero-axiom conclusion as the same inequality in $\mathbb{N}$.
+The real theorem rests directly on the parallel `Mathlib` integer theorem; the pinned frozen library contains no declaration transferring it from the zero-axiom version. The correspondence can be completed by hand. The readout `toStdNat` sends zero to $0$ and successor to successor, and it preserves addition and multiplication ([@thm-ch18-omega-shadow-bridge]). It is therefore a bijection onto $\mathbb{N}$ that preserves and reflects strict order, so the inequality $c q < (d p) \cdot 4^{N + 1}$ is true in one version of the natural numbers exactly when it is true in the other.
 
-The zero-axiom `quarterDepth` performs no division: it starts from the threshold $4dp$, multiplies it by $4$ until it exceeds $c q$, and returns the number of multiplications, with at most $c q$ of them allowed. When $d, p > 0$, the bound $c q < 4^{c q} \le 4dp \cdot 4^{c q}$ shows that this cap never cuts the search short; since the thresholds strictly increase, the returned value is exactly the least $N$ with $c q < (d p) \cdot 4^{N + 1}$. The `Mathlib` version first takes the quotient $m = \lfloor c q / (d p) \rfloor$ and then the logarithm: $\operatorname{Nat.log}\; 4\; m \le N$ if and only if $m < 4^{N+1}$, while every positive integer $K$ satisfies $m < K$ if and only if $c q < (d p) K$, so $K = 4^{N+1}$ gives the same condition. Hence, for $d, p > 0$ and every $N$,
+It remains to compare the two depth functions. By [@thm-ch13-omega-quarter-depth-integer], for $d, p > 0$ we have $\operatorname{quarterDepth}(c, d, p, q) \le N$ if and only if $c q < (d p) \cdot 4^{N + 1}$. The `Mathlib` version first takes the quotient $m = \lfloor c q / (d p) \rfloor$ and then the logarithm: $\operatorname{Nat.log}\; 4\; m \le N$ if and only if $m < 4^{N+1}$, while every positive integer $K$ satisfies $m < K$ if and only if $c q < (d p) K$, so $K = 4^{N+1}$ gives the same condition:
 
 $$
-\operatorname{quarterDepth}(c, d, p, q) \le N \iff c q < (d p) \cdot 4^{N + 1},
+\operatorname{rationalQuarterDepth}(c, d, p, q) \le N \iff c q < (d p) \cdot 4^{N + 1}.
 $$
 
-and the same holds with $\operatorname{rationalQuarterDepth}(c, d, p, q) \le N$ on the left. The two depth functions therefore take the same values, and each returns exactly the least depth at which this integer inequality holds (`by direct algebraic derivation`).
+The two depth functions therefore take the same values, and the logarithm formula at the start of this section also holds for the zero-axiom version (`by direct algebraic derivation`).
 
 ::: {.example #ex-ch13-quarter-depth-worked title="Worked Example: Sharp Depth N = 2 for Majorant 7/2 and Error Budget 1/10"}
 Take the rational majorant $\frac{c}{d} = \frac{7}{2}$ ($c = 7, d = 2$) and target error budget $\frac{p}{q} = \frac{1}{10}$ ($p = 1, q = 10$), and evaluate [@thm-ch13-omega-quarter-depth-integer] and [@thm-ch13-quarter-depth-real] by hand (`by direct algebraic derivation`). The cross products are $c q = 7 \times 10 = 70$ and $d p = 2 \times 1 = 2$, yielding natural quotient $\lfloor 70 / 2 \rfloor = 35$. Since $4^2 = 16 \le 35 < 64 = 4^3$, the computable depth is exactly

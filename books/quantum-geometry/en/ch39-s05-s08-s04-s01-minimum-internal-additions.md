@@ -3,7 +3,7 @@
 Fix $d,r\ge 1$ and put $q=3^d$. The points are $\mathbb F_3^d\times\mathbb Z/(3r)\mathbb Z$, with one row for each $x\in\mathbb F_3^d$. Keep all the mixed lifted triples, whose first coordinates are distinct and whose sum in the product group is zero. New triples may lie within a row. Every triple must have three distinct points, and any two distinct points may occur together at most once. [@thm-joint-circuit-internal-dimension]
 
 ::: {.theorem #thm-joint-circuit-minimum-internal-lower-bound title="A lower bound for gaining one potential dimension" lean="D5/S3/Combinatorics/Matroids/RankThreeMinimumInternalAdditions.internal_additions_lower_bound"}
-Under these conditions, if the normalized potential space grows to dimension $d+1$, at least $qr^2$ internal triples must be added.
+Under these conditions, suppose that after the addition the cyclic-coordinate differences of uncovered pairs within rows and the cyclic-coordinate sums of the internal triples all vanish modulo three. Then at least $qr^2$ internal triples were added. By a separate theorem [@thm-joint-circuit-internal-dimension], this condition says exactly that the normalized potential space has dimension $d+1$.
 :::
 
 ::: proof

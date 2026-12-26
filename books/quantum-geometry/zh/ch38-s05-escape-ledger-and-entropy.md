@@ -16,7 +16,7 @@
   \mathcal{E}(S) \;:=\; \frac{\lvert\operatorname{EscapePairs}_{\mathrm{ord}}(S)\rvert}{N(N - 1)} \;=\; \frac{\lvert\operatorname{EscapeChords}_{\mathrm{unord}}(S)\rvert}{\binom{N}{2}} \;\in\; [0, 1].
   $$
 
-- **原像纤维碰撞平方和与条件 Rényi-2 碰撞逃逸熵（`MODEL`）**：对每条原像纤维 $\mathcal{F}_S(y)$ 展开对角元与非对角有序对计数，立得精确组合恒等式
+- **原像纤维碰撞平方和与条件 Rényi-2 碰撞逃逸熵（恒等式 `手工推导`，熵的定义 `MODEL`）**：对每条原像纤维 $\mathcal{F}_S(y)$ 展开对角元与非对角有序对计数，立得精确组合恒等式
 
   $$
   \sum_{y \in \Sigma_S} \lvert\mathcal{F}_S(y)\rvert^2 \;=\; \sum_{y \in \Sigma_S} \lvert\mathcal{F}_S(y)\rvert \;+\; \sum_{y \in \Sigma_S} \lvert\mathcal{F}_S(y)\rvert\bigl(\lvert\mathcal{F}_S(y)\rvert - 1\bigr) \;=\; N \;+\; \lvert\operatorname{EscapePairs}_{\mathrm{ord}}(S)\rvert \;=\; N\bigl(1 + (N - 1)\mathcal{E}(S)\bigr).

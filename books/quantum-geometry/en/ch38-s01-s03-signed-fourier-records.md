@@ -193,7 +193,7 @@ $$
 
 Then all of the following hold.
 
-1. Every nonnegative nonzero original-leaf kernel vector contains a same-kernel certificate whose leaf coordinates are $0$ or $1$ and whose node coordinates are $0$, $1$, or $-1$; its nonzero leaf coordinates stay inside the original positive support, while the node coordinates preserve the original node and root signs.
+1. For every kernel vector of the nodewise real linear constraints (made of original leaf coordinates and node coordinates) whose leaf coordinates are nonnegative and not all zero, there is a same-kernel certificate whose leaf coordinates are not all zero and are $0$ or $1$ and whose node coordinates are $0$, $1$, or $-1$; its nonzero leaf coordinates stay inside the original positive support, its nonzero node coordinates keep the original node signs, and its root coordinate has the same sign as the original root coordinate (including zero).
 2. If one such probability distribution $p$ realizes $z=0$, there is a nonempty subset $S$ of original leaves, every one of whose probabilities is strictly positive, such that
    $$
    \sum_{a\in S}\widehat R_{n,q,\beta,a}=0.

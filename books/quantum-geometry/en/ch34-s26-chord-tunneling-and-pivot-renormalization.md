@@ -88,7 +88,7 @@ $$
 
 ## 30.1.3 Formal Theorem on Geodesic Triangle Inequality, Chordal Completion, and Concept-Fiber Decomposition, with Hand-Worked Verification {#sec-ch34-26-3}
 
-Maintaining strict epistemic stratification, we collect the five finite-dimensional inner-product and observation-topological pillars underlying this section—**the Fubini–Study geodesic angle triangle inequality, the real Lagrange–Gram bivector area-deficit identity, the readout partition-topology inseparability kernel equivalence, chordal-graph positive-semidefinite matrix completion via simplicial elimination, and canonical concept-fiber dependent-sum decomposition**—into a single theorem verified by the `trureturing` Lean 4 kernel:
+Maintaining strict epistemic stratification, we collect the five finite-dimensional inner-product and observation-topological pillars underlying this section—**the Fubini–Study geodesic angle triangle inequality, the real Lagrange–Gram bivector area-deficit identity, the readout partition-topology inseparability kernel equivalence, chordal-graph positive-semidefinite matrix completion via simplicial elimination, and concept-fiber dependent-sum decomposition**—into a single theorem verified by the `trureturing` Lean 4 kernel:
 
 ::: {.theorem #thm-ch34-chord-tunneling-and-pivot-renormalization lean="D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle,D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity,D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel,D5/S3/QuadraticForms/ChordalPsdCompletion.exists_posSemidef_completion,D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition" title="Fubini–Study Geodesic Triangle Inequality, Lagrange–Gram Identity, Partition Inseparability Kernel, Chordal Simplicial-Elimination Completion, and Concept-Fiber Decomposition"}
 Under the pinned `trureturing` frozen declarations, the following five mathematical theorems hold simultaneously:
@@ -117,7 +117,7 @@ Under the pinned `trureturing` frozen declarations, the following five mathemati
    \forall i, j \in V,\qquad \bigl(i = j \lor G.\operatorname{Adj}(i, j)\bigr) \;\Longrightarrow\; B_{ij} = A_{ij};
    $$
 
-5. **Canonical concept-fiber dependent-sum decomposition** ([`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)): For any source type $X$, base coordinate type $B$, and concept readout map $q_C : \operatorname{Concept} X B$, defining the fiber over $b \in B$ by $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(\lambda x : X \Rightarrow q_C(x) = b)$, the type equivalence between $X$ and the dependent sum of all concept fibers is nonempty:
+5. **Concept-fiber dependent-sum decomposition** ([`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)): For any source type $X$, base coordinate type $B$, and concept readout map $q_C : \operatorname{Concept} X B$, defining the fiber over $b \in B$ by $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(\lambda x : X \Rightarrow q_C(x) = b)$, the type equivalence between $X$ and the dependent sum of all concept fibers is nonempty:
 
    $$
    \operatorname{Nonempty}\!\left(X \;\simeq\; \sum_{b : B} \operatorname{ConceptFiber}(q_C, b)\right).

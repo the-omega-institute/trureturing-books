@@ -103,7 +103,7 @@ $\lVert\mathcal{F}_{\mathbf{I}}(x_{k-1}) - x_{k-1}\rVert \le \varepsilon_{\mathr
 **普适比较主频 $\nu_0$、光速推理精度下界与引力全息信息密度钟慢**（Universal Comparison Clock Frequency $\nu_0$, Light-Speed Halting-Precision Floor & Gravitational Holographic Information-Density Clock Dilation）
 
 **本书几何直觉语言 (Geometric Intuition Term)：**
-**恒定普适比较主频 $\nu_0$ 与光速步幅 $c\equiv\ell_P\nu_0$：以离散节拍锁死停机容差物理下界 $\varepsilon_{\mathrm{self}}\ge\frac{\ell_P}{c\Delta\tau}$，并将空间寻址与全息信息密度负载正交复合为级联钟慢 $d\tau/dt=\sqrt{(1-\eta_{\mathrm{info}})(1-\beta_{\mathrm{loc}}^2)}$（完整自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 标 `OPEN`）**
+**恒定普适比较主频 $\nu_0$ 与光速步幅 $c\equiv\ell_P\nu_0$：以离散节拍在线性记录容量假设下给出停机容差下界 $\varepsilon_{\mathrm{self}}\ge\frac{\ell_P}{c\Delta\tau}$，并将空间寻址与全息信息密度负载正交复合为级联钟慢 $d\tau/dt=\sqrt{(1-\eta_{\mathrm{info}})(1-\beta_{\mathrm{loc}}^2)}$（完整自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 标 `OPEN`）**
 
 **Lean 4 形式对象 / 锁定声明 GID：**
 [`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null), [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound), [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound), [`lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity), [`bogoliubov_norm_conservation`](lean:D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation)
@@ -313,7 +313,7 @@ $D_+ + D_- \equiv (1+\lVert\boldsymbol{\sigma}_A\rVert^2)(1+\lVert\boldsymbol{\s
 **人工智能与宇宙最小作用量同构：三元数场弦弧矢高、流群自平行测地线与零幻觉思维链**（Cosmos–AI Least-Action Isomorphism: Ternion-Field Sagitta Action, Heap-Autoparallel Geodesics & Hallucination-Free Chains of Thought）
 
 **本书几何直觉语言 (Geometric Intuition Term)：**
-人工智能与宇宙的最小作用量同构：三元数场有限步有理弦弧矢高、香农—玻恩惊奇度、无原点流群自平行测地线 $\boldsymbol{\sigma}_{t+1}=[\boldsymbol{\sigma}_t,\boldsymbol{\sigma}_{t-1},\boldsymbol{\sigma}_t]$ 与匀速节拍律将零幻觉思维链统一为免求逆共形黎曼测地推理。
+人工智能与宇宙的最小作用量同构：三元数场有限步有理弦弧矢高、香农—玻恩惊奇度、无原点流群自平行测地线 $\boldsymbol{\sigma}_{t+1}=[\boldsymbol{\sigma}_t,\boldsymbol{\sigma}_{t-1},\boldsymbol{\sigma}_t]$ 与匀速节拍律将无跳步的匀速思维链（`MODEL`，不保证答案正确）统一为免求逆共形黎曼测地推理。
 
 **Lean 4 形式对象 / 锁定声明 GID：**
 [`fs_angle_triangle`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle), [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound), [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound), [`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight), [`schur_quadratic_is_least`](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least), [`rotor_shortest_gate`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.rotor_shortest_gate), [`shortest_gate_triangle_holonomy`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy), [`lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity), [`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary), [`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)
