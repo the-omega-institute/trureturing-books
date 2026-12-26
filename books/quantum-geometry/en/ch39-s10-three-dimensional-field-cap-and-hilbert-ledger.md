@@ -262,7 +262,7 @@ On our five-concept 15D ledger ($k = 5$), treating $\mathbb{R}^{15}$ as a homoge
 :::
 
 ::: {.viz src="hilbert-concept-ledger-3d-cap-sandbox" preset="unhalted-infinity-truncation" height="500"}
-Slide the amber halting-precision threshold $\varepsilon_{\mathrm{self}} > 0$ to watch an "infinite-dimensional Hilbert mode tower" truncate on the spot: finitely many above-threshold modes remain lit as cyan active shells capturing the bulk trace weight, while the sub-threshold infinite tail folds away in magenta into the orthogonal temporal remainder, anchored to the formalized mode bound $\frac{RW}{\pi\varepsilon_{\mathrm{self}}}$ (with live partial sums and the tail-folding model).
+Slide the amber halting-precision threshold $\varepsilon_{\mathrm{self}} > 0$ to watch an "infinite-dimensional Hilbert mode tower" truncate on the spot: the amber mark stops at the least depth whose remaining tail weighs at most $\varepsilon_{\mathrm{self}}$. The finitely many shells outside it stay lit in cyan (the first $7$ at $\varepsilon_{\mathrm{self}}=0.05$, with partial sum $95.10\%$), while the infinite tail inside it ($4.90\%$ here) folds away in magenta into the orthogonal temporal remainder. Modes whose own weight is at least $\varepsilon_{\mathrm{self}}$ are counted separately ($5$ here), anchored to the formalized mode bound $\frac{RW}{\pi\varepsilon_{\mathrm{self}}}$ (with live partial sums and the tail-folding model).
 :::
 
 The single-line synthesis table below contrasts five classic "higher- or infinite-dimensional" constructs against their true three-dimensional concept-ledger anatomy, field-closure origin, and epistemic tier:

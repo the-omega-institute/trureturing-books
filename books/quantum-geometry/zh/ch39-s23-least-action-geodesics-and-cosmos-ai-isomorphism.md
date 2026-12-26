@@ -85,7 +85,7 @@ $$
    \sum_{t=1}^{N}\bigl(1 - \cos\Delta\theta_t\bigr) \;\ge\; N\!\left(1 - \cos\frac{\Theta}{N}\right), \qquad \sum_{t=1}^{N}\mathcal{I}(\Delta\theta_t) \;\ge\; -N\ln\cos^2\!\left(\frac{\Theta}{2N}\right).
    $$
 
-   这一不等式同时阐明物理与 AI 的核心机制（`MODEL`）：在物理中，它从离散圆弧矢高导出牛顿第一定律的**“匀速”**——忽快忽慢的变速推进会激增二阶矢高与盲区相位耗散；在 AI 推理中，它揭示了**大模型“前序套话空转、末步跳步抢答”诱发幻觉**的几何机制——若模型在前 $N-1$ 步原地踏步（$\Delta\theta_t \approx 0$），却在最后一步强跨大角 $\Delta\theta_N = \Theta$，单步盲区泄漏率 $\sin^2(\Theta/2)$ 与惊奇度将呈平方乃至对数发散暴增，冲出语义吸引盆；唯有将总推理跨度均摊为每拍 $\frac{\Theta}{N}$ 的**匀速测地思维链**，方能以 $O(\Theta^2/N)$ 的反比矢高税稳健抵达答案。
+   这一不等式同时阐明物理与 AI 的核心机制（`MODEL`）：在物理中，它从离散圆弧矢高导出牛顿第一定律的**“匀速”**——忽快忽慢的变速推进会激增二阶矢高与盲区相位耗散；在 AI 推理中，它揭示了**大模型“前序套话空转、末步跳步抢答”诱发幻觉**的几何机制——若模型在前 $N-1$ 步原地踏步（$\Delta\theta_t \approx 0$），却在最后一步强跨大角 $\Delta\theta_N = \Theta$，单步盲区泄漏率 $\sin^2(\Theta/2)$ 与惊奇度将呈平方乃至对数发散暴增，冲出语义吸引盆；在跨度 $\Theta < \pi$ 内，唯有将总推理跨度均摊为每拍 $\frac{\Theta}{N}$ 的**匀速测地思维链**，方能以最低的矢高税稳健抵达答案，税额不超过 $\frac{\Theta^2}{2N}$（更大的跨度见 [@rem-ch39-equal-step-law-range]）。
 
 ::: {.viz src="ternion-least-action-geodesic-sandbox" preset="uniform-cadence-vs-jump-hallucination" height="500"}
 匀速四拍对末步跳步卡：同一 $120^\circ$ 总跨度下，匀速四拍仅付矢高 $0.5359$（留存率 $0.7578$），而前三拍空转、末拍强跳 $120^\circ$ 将矢高推高至 $1.5000$、留存率跌至 $0.2500$（四拍算术标 `NUM`，跳步幻觉机制标 `MODEL`，思维链自洽文献标 `ARGUED`）。
