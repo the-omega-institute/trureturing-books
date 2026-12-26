@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1e989c5762d9140dc0534d890b6909ac01052b0b",
-  "pinned_at": "2026-12-26T05:04:23Z",
+  "commit": "1b75a5e6b12bf38f603b074cef12bb43b843f98a",
+  "pinned_at": "2026-12-26T05:12:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36483,6 +36483,32 @@
       "statement_id": "sha256:3bc172cf4ffdbbedc9100f33351991ea9b6361f0283f60263347b349743c7b0f",
       "line": 525,
       "signature": "theorem strict_affine_unit_hierarchy : (Function.Injective pureUnitsIntoScalars ∧ ¬ Function.Surjective pureUnitsIntoScalars) ∧ (Function.Injective scalarsIntoBinaryAxes ∧ ¬ Function.Surjective scalarsIntoBinaryAxes) ∧ (Function.Injective axisUnitsIntoSix ∧ ¬ Function.Surjective axisUnitsIntoSix)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTerm.Term.no_reset_identity_selection",
+      "kind": "theorem",
+      "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
+      "line": 63,
+      "signature": "theorem no_reset_identity_selection (t : Term Unit) : ¬ (affineCode (t.eval (fun _ => constant (cellCode.symm 0))) = 0 ∧ affineCode (t.eval (fun _ => constant (cellCode.symm 21))) = 1344)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTerm.Term.scale_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
+      "line": 51,
+      "signature": "theorem scale_congr {ι : Type*} (t : Term ι) {ρ σ : ι → Affine} (h : ∀ i, (ρ i).scale = (σ i).scale) : (t.eval ρ).scale = (t.eval σ).scale",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
