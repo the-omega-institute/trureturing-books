@@ -3,7 +3,7 @@
 固定 $d,r\ge 1$，令 $q=3^d$。点集为 $\mathbb F_3^d\times\mathbb Z/(3r)\mathbb Z$，每个 $x\in\mathbb F_3^d$ 对应一行。保留所有跨行提升三元组，即第一坐标互异且在乘积群中和为零的三元组。我们可以在同一行内补上若干三元组，但每个三元组的三点须互异，任意两个不同的点至多同属一个三元组。[@thm-joint-circuit-internal-dimension]
 
 ::: {.theorem #thm-joint-circuit-minimum-internal-lower-bound title="增加一个点势维度的下界" lean="D5/S3/Combinatorics/Matroids/RankThreeMinimumInternalAdditions.internal_additions_lower_bound"}
-在上述条件下，若归一化点势空间的维数增至 $d+1$，则至少需新增 $qr^2$ 个同行三元组。
+在上述条件下，若新增后同行未覆盖点对的循环坐标差与同行三元组的循环坐标和模三均为零，则至少新增了 $qr^2$ 个同行三元组。由另一定理 [@thm-joint-circuit-internal-dimension]，这个条件恰是归一化点势空间的维数增至 $d+1$。
 :::
 
 ::: proof

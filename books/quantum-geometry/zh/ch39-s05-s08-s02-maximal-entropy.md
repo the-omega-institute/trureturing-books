@@ -1,7 +1,7 @@
 # O.2.2 最大熵测度、回返时长与视界问题 {#sec-ch39-s05-s08-s02-maximal-entropy}
 
 ::: {.theorem #thm-ch39-p2e-parry-ks-entropy title="帕里律达到双向移位的熵上界" lean="D5/S3/TotalVariation/ParryKSEntropy.bilateral_parry_entropy"}
-固定 $K\ge2$，记 $p=\operatorname{parryParameter}(K)$，令 $T$ 为合法双向关系路径空间 $X_K$ 上的左移。存在双向编码 $e$ 及 $X_K$ 上的不变概率 $\mu$，使它在每个整数起点的后缀柱集都满足 [@thm-ch39-p2e-native-bilateral-parry-law] 的平稳公式。对这个概率律，
+固定 $K\ge2$，记 $p=\operatorname{parryParameter}(K)$，令 $T$ 为合法双向关系路径空间 $X_K$ 上的左移。存在可测等价 $e:\mathrm{Bool}\times X_K\simeq_{\mathrm m}Y_K$ 及 $X_K$ 上的不变概率 $\mu$，使 $e(\mathrm{false},r)$ 的后缀分量在每个整数起点的柱集都满足 [@thm-ch39-p2e-native-bilateral-parry-law] 第 5 项的平稳公式。对这个概率律，
 
 $$
 h_{\mathrm{KS}}(\mu,T)=-\log p,\qquad
@@ -11,7 +11,7 @@ $$
 :::
 
 ::: proof
-任意能实现的后缀词若有 $n$ 次转移，其帕里质量的对数就是 $n\log p$ 加上只依赖首、末后缀的项。后缀字母表有限，所以这些项一致有界。Gibbs 不等式以相对于帕里质量的交叉熵给出每个竞争测度的词熵上界。同一个端点估计还给出帕里律自身的词熵下界。除以词长并取极限，端点项消失。
+取 [@thm-ch39-p2e-native-bilateral-parry-law] 给出的编码 $e$ 与概率 $\mu$。任意能实现的后缀词若有 $n$ 次转移，其帕里质量的对数就是 $n\log p$ 加上只依赖首、末后缀的项。后缀字母表有限，所以这些项一致有界。Gibbs 不等式以相对于帕里质量的交叉熵给出每个竞争测度的词熵上界。同一个端点估计还给出帕里律自身的词熵下界。除以词长并取极限，端点项消失。
 
 从越来越早的起点读取后缀，得到的划分因平稳性具有相同的熵率。这些划分沿正向移位生成所有布尔坐标，因为一位为假恰好等价于其后一位置的后缀为零。因此共同熵率就是完整的柯尔莫哥洛夫–西奈熵。完整证明由 Lean 内核检查。
 :::

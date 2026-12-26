@@ -194,7 +194,7 @@ Three things can be checked by hand:
 
 **The golden angle cuts most evenly.** Over the same range $2 \le N \le 400$, take the largest ratio of the longest arc to the shortest (numerical computation):
 
-| Rotation $a$ | Largest ratio, longest arc / shortest arc | Attained at |
+| Rotation $a$ | Largest ratio, longest arc / shortest arc | Attained (one instance) at |
 | :--- | ---: | ---: |
 | $1/\varphi^2$ (golden angle) | $2.618 = \varphi^2$ | $N = 378$ |
 | $\sqrt{2} - 1$ | $3.414 = 2 + \sqrt{2}$ | $N = 72$ |
