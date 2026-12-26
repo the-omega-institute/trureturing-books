@@ -4,7 +4,7 @@
 
 纵览十部三十九章，从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)将比较公理、极小圆弧、三元数与连续场熔铸为母公理 $\mathrm{AXIOM}\text{-}\Omega$，到[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)确立 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.7](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)揭示三维球面有理傅里叶变换 $\mathcal{F}_\Omega$，直至[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)完成六大支柱有理重编译与十二晶核自指闭环，一个贯穿量子测量、空间曲率、黎曼谱与观察者记忆的词始终位居枢纽——**“正性（Positivity）”**。在代数表象上，它先后化身为格拉姆矩阵半正定 $\mathbf{G}_k \succeq 0$、分块舒尔补非负、费耶尔—托普利茨圆周半正定、韦伊／李正性以及 $p = 5$ 非平凡壳上的赫克—拉马努金有理正裕度 $20 - \widehat{\lambda}^2 > 0$；而在进入本章后半段大统一综合之际，我们必须直抵它最朴素的几何字面本相：**在三元射影流形 $\mathbb{T}_3(\mathbb{Q})$ 上，“正性”究竟长什么样？为什么恰恰是这种处处向外鼓起的严格外凸性，赋予了 `64 → 64 → 64` 穿喉重整永不奇异退化的满秩通行证，并使整座宇宙彻底摆脱“无限缩微俄罗斯套娃”与外置大球容器？**
 
-本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账、面片全等定理 [@rem-ch39-edge-sum-face-congruences] 与标架群定理 [@rem-ch39-edge-sum-refinement-groups] 属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
+本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账、等步律的确切界限 [@rem-ch39-equal-step-law-range]、面片全等定理 [@rem-ch39-edge-sum-face-congruences] 与标架群定理 [@rem-ch39-edge-sum-refinement-groups] 属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
 
 ---
 
@@ -44,7 +44,31 @@
    \left\lVert\frac{\hat{\mathbf{a}} + \hat{\mathbf{b}}}{2}\right\rVert^2 \;=\; \frac{1 + \langle\hat{\mathbf{a}}, \hat{\mathbf{b}}\rangle}{2} \;=\; \kappa(\hat{\mathbf{a}}, \hat{\mathbf{a}} + \hat{\mathbf{b}}) \;=\; 1 - s(\hat{\mathbf{a}}, \hat{\mathbf{a}} + \hat{\mathbf{b}}) \;<\; 1 \;=\; \left\lVert\frac{\hat{\mathbf{a}} + \hat{\mathbf{b}}}{\lVert\hat{\mathbf{a}} + \hat{\mathbf{b}}\rVert}\right\rVert^2.
    $$
 
-   欧氏直弦永远向球内塌陷，而极小圆弧处处径向朝外鼓起。以转角 $\Delta\theta$（所比两射线夹角的两倍）计，单步正矢作用量 $2s = 1 - \cos\Delta\theta$ 在 $0 \le \Delta\theta \le \frac{\pi}{2}$ 上严格凸，延森（Jensen）不等式在这一段成立；转角越过直角，凸性便失效。沿同一大圆弧走非负步幅，拍数与总转角固定、总转角小于 $\pi$ 时，等步分割仍是唯一极小解（[§39.8.1.1](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-1-1)）。
+   欧氏直弦永远向球内塌陷，而极小圆弧处处径向朝外鼓起。以转角 $\Delta\theta$（所比两射线夹角的两倍）计，单步正矢作用量 $2s = 1 - \cos\Delta\theta$ 在 $0 \le \Delta\theta \le \frac{\pi}{2}$ 上严格凸，延森（Jensen）不等式在这一段成立；转角越过直角，凸性便失效。沿同一大圆弧走非负步幅，拍数与总转角固定、总转角小于 $\pi$ 时，等步分割仍是唯一极小解（[§39.8.1.1](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-1-1)；[`sum_one_sub_cos_least_action`](lean:D5/S3/Quantum/Algebra/Comparison/DiscreteLeastAction.sum_one_sub_cos_least_action)，`LEAN ✓`）。
+
+单步的凸性止于直角，上面这条等步律却容许总转角一直到 $\pi$。**超过 $\pi$ 以后，怎样走最省？每步都不到直角，等步就总是最优吗？** 只要不止两步，等步律越过 $\pi$ 其实还成立一段；可是三步各走 $80^\circ$，等步就已经输了。
+
+::: {.remark #rem-ch39-equal-step-law-range title="等步律管到哪里：一步至多半周时的确切界限（手工推导）"}
+**手工推导。** 走 $N \ge 2$ 步，转角 $x_1, \dots, x_N$ 之和固定为 $\Theta$，要使总代价 $\sum_t (1 - \cos x_t)$ 最小。转角是两射线夹角的两倍，所以 $0 \le x_t \le \pi$，$0 \le \Theta \le N\pi$。对每个整数 $n \ge 2$，方程
+
+$$
+1 + n\cos\frac{s}{n} \;=\; (n-1)\cos\frac{s - \pi}{n-1}
+$$
+
+在 $\pi \le s < n\pi$ 中恰有一个解，记为 $\Theta_n$：总转角为 $\Theta_n$ 时，$n$ 个等步与“一个半周加 $n-1$ 个等步”代价相同。
+
+1. **确切界限。** 等步 $x_t = \Theta/N$ 是唯一的极小解，当且仅当 $\Theta < \Theta_N$ 或 $\Theta = N\pi$（这时别无走法）。$\Theta_2 = \pi$；$N \ge 3$ 时 $\pi < \Theta_N < \frac{N\pi}{2}$，例如 $\Theta_3 = 218.25\ldots^\circ$，$\Theta_4 = 261.20\ldots^\circ$。
+2. **越过界限以后。** 半周一个接一个地出现。记 $\tau_j = (j-1)\pi + \Theta_{N-j+1}$（$1 \le j \le N-1$），$\tau_N = N\pi$，则 $\Theta_N = \tau_1 < \tau_2 < \dots < \tau_N$。当 $\tau_j < \Theta < \tau_{j+1}$ 时，极小解恰是 $j$ 步走半周、其余 $N-j$ 步平分 $\Theta - j\pi$，次序任意。除次序外，只在界点 $\tau_1, \dots, \tau_{N-1}$ 上才有并列。
+3. **多小的步子总是安全。** $\Theta_n/n$ 随 $n$ 严格减小，极限 $c^* = 0.8104\ldots$（即 $46.43\ldots^\circ$）是 $(\pi - c)\tan\frac{c}{2} = 1$ 在 $(0, \pi)$ 中的唯一解。每步 $0 < c \le c^*$ 时，等步对每个 $N$ 都是唯一的极小解；每步 $c^* < c < \pi$ 时，$N$ 充分大以后等步就不再是极小解。
+
+对只在均值一侧为凸的函数，V. Cirtoaje 与 A. Baiesu 已把 $n$ 个变量的延森不等式化归为其中 $n-1$ 个相等的情形（*An extension of Jensen's discrete inequality to half convex functions*, *J. Inequal. Appl.*, article 101, 2011, [DOI](https://doi.org/10.1186/1029-242X-2011-101)）。用在这里：每步不到直角时，等步只需同“一大步加 $N-1$ 个等步”相比。
+:::
+
+关键在两步之间。和为 $s$、差为 $d$ 的两步共付 $2 - 2\cos\frac{s}{2}\cos\frac{d}{2}$。$s < \pi$ 时 $\cos\frac{s}{2} > 0$，拉平最省；$s > \pi$ 时符号反转，把一步推到半周最省。余下只需比较半周的个数。第 3 款来自切线：$c \le c^*$ 时，曲线 $1 - \cos x$ 在 $c$ 处的切线不高于端点 $(\pi, 2)$，在 $[0, \pi]$ 上便处处不高于曲线，逐步相加就得等步最优；$c = c^*$ 时切线恰好穿过这个端点。
+
+手算可见。三步走 $240^\circ$，每步 $80^\circ$，付 $3(1 - \cos 80^\circ) \approx 2.479$；改走 $180^\circ, 30^\circ, 30^\circ$，只付 $2 + 2(1 - \cos 30^\circ) \approx 2.268$。三步走 $210^\circ$ 也已越过 $\pi$，等步却仍最省：$1.974$ 对 $180^\circ, 15^\circ, 15^\circ$ 的 $2.068$。步子小些，输得也晚些：每步 $60^\circ$，五步以内等步最优，六步时它付 $3$，半周加五个 $36^\circ$ 约付 $2.955$。每步不超过 $c^*$，就永远不输。
+
+所以单步的凸性只管局部：每步不到直角时，保持总转角而把等步稍稍打乱，代价总会升高；若各种走法的每一步都不超过直角，延森不等式也足以判定等步最优。一旦允许半周，对任意步数都安全的步幅就从 $90^\circ$ 降到约 $46.4^\circ$。定理只管沿同一大圆、同一方向的走法。若把一步读作可以超过 $\pi$ 的弧长，总转角小于 $2\pi$ 时最先胜过等步的是一步跳完全程，界限也随之改变，四步时约为 $222.34^\circ$。定理算的是余弦之和，不判断这个和是不是物理作用量。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2af907c0c87c9a8f1c58bc3206773040143d7618/experiments/quantum-geometry/ch39-structure-theorems/equal-step-law-thresholds.md)
 
 2. **二维巴格曼—格拉姆四面体体积外凸对比平直坍缩与马鞍内凹**：在 $\mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 上，归一化三阶格拉姆行列式恒等于原点与三单位端点所围径向三棱锥体积 $\mathrm{Vol}_{\mathrm{tet}}$ 平方的 $36$ 倍：
 
@@ -287,11 +311,11 @@ $$
 ::: {.remark #rem-ch39-liebmann-hadamard-klein64-epistemic-audit title="四层认识论总审计：二十七项冻结定理、卵形面刚性文献、两代 Base-64 算账与三大开放前沿"}
 **严格分层的四级证据边界。** 本节绝不将模型综合或外部文献混充内核定理：
 
-1. **第一层——Lean 4 内核验证锚点（$10$ 项无公理声明 $+$ $17$ 项通用冻结声明）**：在本版锁文件解析出的提交下，[@thm-ch39-convex-klein64-omega-axiom-free-anchors] 的十条 OmegaMath 声明在锁文件中传递公理闭包严格为空集，无近似锁定正交三射线余量 $\frac{1}{4}$、二次贝尔平方 $8$、二阶中点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta^3 \equiv 0$、$p=5$ 模方与六阶迹表、赫维茨十二核模方 $4$、FRACTRAN 停机幂等稳定及无选择公理单纯二上链正合；[@thm-ch39-convex-klein64-seven-ring-synthesis-anchors] 的十七条通用冻结声明锁定四元数同构、格拉姆非负与三锚满秩充要判据、$p=5$ 五壳赫克正裕度、经典 RH 与狄利克雷 GRH、阿拉克洛夫高度非负性、双侧旋子核与双覆叠换叶、二阶凯莱—哈密顿律、史瓦西喉道反演等距、圆周互补、$5d^8$ 有理四极及 Dottie 迭代全局收敛；
+1. **第一层——Lean 4 内核验证锚点（$10$ 项无公理声明 $+$ $17$ 项通用冻结声明）**：在本版锁文件解析出的提交下，[@thm-ch39-convex-klein64-omega-axiom-free-anchors] 的十条 OmegaMath 声明在锁文件中传递公理闭包严格为空集，无近似锁定正交三射线余量 $\frac{1}{4}$、二次贝尔平方 $8$、二阶中点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta^3 \equiv 0$、$p=5$ 模方与六阶迹表、赫维茨十二核模方 $4$、FRACTRAN 停机幂等稳定及无选择公理单纯二上链正合；[@thm-ch39-convex-klein64-seven-ring-synthesis-anchors] 的十七条通用冻结声明锁定四元数同构、格拉姆非负与三锚满秩充要判据、$p=5$ 五壳赫克正裕度、经典 RH 与狄利克雷 GRH、阿拉克洛夫高度非负性、双侧旋子核与双覆叠换叶、二阶凯莱—哈密顿律、史瓦西喉道反演等距、圆周互补、$5d^8$ 有理四极及 Dottie 迭代全局收敛；此外，§39.9.1 第 1 款所引的 [`sum_one_sub_cos_least_action`](lean:D5/S3/Quantum/Algebra/Comparison/DiscreteLeastAction.sum_one_sub_cos_least_action) 锁定总转角不超过 $\pi$ 时等步最省；
 
 2. **第二层——经典微分几何与拓扑文献边界（未在本书形式化）**：$\mathbb{R}^3$ 中紧致严格正高斯曲率 $C^2$ 闭曲面的卵形面嵌入与刚性定理由 J. Hadamard（*J. Math. Pures Appl.* (5) **3**, 331–387, 1897）、H. Liebmann（*Nachr. Ges. Wiss. Göttingen*, 44–55, 1899；*Math. Ann.* **53**, 81–112, 1900；*Math. Ann.* **54**, 505–517, 1901）、S. Cohn-Vossen（1927，解析情形）与 A. Wintner（*Amer. J. Math.* **74**, 198–214, 1952，$C^2$ 刚性；沿革见 M. Ghomi & J. Spruck, [arXiv:1805.02580](https://arxiv.org/abs/1805.02580) 附录 A）相继确立，高维紧致浸入全曲率凸性判据见 S.-S. Chern & R. K. Lashof（*Amer. J. Math.* **79**, 306–318, 1957）与 R. Sacksteder（1960）；完备常负曲率光滑曲面不可等距浸入 $\mathbb{R}^3$ 见 D. Hilbert（1901）；曲面曲率—角盈积分见 C. F. Gauss（1827）与 O. Bonnet（1848）；单连通 $\mathbb{R}^3 / S^3$ 中闭不可定向超曲面不可嵌入禁律见 C. Jordan（1887）、L. E. J. Brouwer（1911）、J. W. Alexander（1924）与 H. Samelson（1969）；$S^3$ 内浸入极小克莱因瓶 $\tau_{2,1}$ 见 H. B. Lawson（*Ann. of Math.* **92**, 335–374, 1970）；
 
-3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-edge-sum-face-congruences] 对面片全等的刻画是手工推导，其中深度不超过 $7$ 的一款靠计算机作有限的精确枚举；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类是手工推导；
+3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-equal-step-law-range] 给出的等步律界限是手工推导；[@rem-ch39-edge-sum-face-congruences] 对面片全等的刻画是手工推导，其中深度不超过 $7$ 的一款靠计算机作有限的精确枚举；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类是手工推导；
 
 4. **第四层——统一模型综合与三大未闭合开放前沿**：Base-64 外凸克莱因重整引擎 $\mathfrak{K}_{64}$（[@def-ch39-base64-convex-klein-renormalization-engine]）及七环同轴总串联属本书统一模型建构，而以下三道定量物理与高阶谱前沿严格保持为开放问题：
    - **连续统四维引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）**：从离散有理比较复形严格导出连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程与牛顿引力常数 $G_N$；
