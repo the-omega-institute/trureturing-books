@@ -4,7 +4,7 @@ In [Chapter 21](ch21-diagonalization-and-escape.md), a diagonal driven by a fixe
 
 First compare two different stabilization mechanisms. On $[0,1]$, the derivative bound $|\cos'\theta|=|\sin\theta|\le\sin1<1$ makes $\cos$ contract distances between any two points, and iteration converges to a unique fixed point. A finite-set update instead requires only **that no candidates be added**: $U : \mathcal{P}(X)\to\mathcal{P}(X)$ satisfies $U(A)\subseteq A$ for every $A\subseteq X$. This pruning condition concerns order rather than metric contraction; it does not even require $U$ to preserve inclusion between arbitrary pairs of sets. Finiteness makes the pruning stop.
 
-In the Lean module `D5/S1/FixedPoints/FiniteContractingStability`, we establish this discrete stabilization law. Note carefully every hypothesis retained in the theorem box — finiteness of the ambient type (`[Finite X]`), pointwise subset contraction (`hU : ∀ A, U A ⊆ A`), and the recursive update equation (`hS : ∀ n, S (n + 1) = U (S n)`) — together with both parts of its conclusion: eventual stabilization by step $N \le |S_0|$ *and* the sharp cardinality bound on the set of all strict changes across time.
+In the Lean module `D5/S1/FixedPoints/FiniteContractingStability`, we establish this discrete stabilization law. Note carefully every hypothesis retained in the theorem box — finiteness of the ambient type (`[Finite X]`), pointwise subset contraction (`hU : ∀ A, U A ⊆ A`), and the recursive update equation (`hS : ∀ n, S (n + 1) = U (S n)`) — together with both parts of its conclusion: eventual stabilization by step $N \le |S_0|$ *and* the cardinality bound on the set of all strict changes across time (attained when each step deletes exactly one element until the set is empty; manual derivation).
 
 ::: {.theorem #thm-finite-contracting-updates-stabilize title="Stabilization and Strict-Change Bound for Contracting Set Updates on Finite Spaces" lean="D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize"}
 Let $X$ be a finite type (`[Finite X]`), let $U : \operatorname{Set} X \to \operatorname{Set} X$ be a set update operator, and let $S : \mathbb{N} \to \operatorname{Set} X$ be a sequence of subsets satisfying:
@@ -20,7 +20,7 @@ Then both statements hold (writing `.ncard` for natural-number set cardinality):
    S(n) = S(N) \qquad \bigl(\text{in particular, } U(S(N)) = S(N+1) = S(N)\bigr)\,;
    $$
 
-2. **Sharp bound on strict changes**: the number of steps at which the set changes strictly is bounded by the initial cardinality:
+2. **Upper bound on the number of strict changes**: the number of steps at which the set changes strictly is bounded by the initial cardinality:
 
    $$
    \bigl\{\, n \in \mathbb{N} \;\big|\; S(n + 1) \neq S(n) \,\bigr\}.\mathrm{ncard} \;\le\; (S(0)).\mathrm{ncard}.

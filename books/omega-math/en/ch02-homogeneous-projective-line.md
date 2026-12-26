@@ -4,7 +4,7 @@
 
 The very first object handed to us in classical analysis is the open real line $\mathbb{R}$. Familiar as it looks, it carries two structural defects. First, as a ray rotates toward $90^\circ$, its affine slope $t = P/Q$ stretches wildly, magnifying tiny directional changes into runaway numerical amplification. Second, the instant $Q = 0$, the single-number slope crashes into division by zero; the line tears apart at both ends, forcing us to glue on an alien symbol $\infty$ that breaks ordinary arithmetic.
 
-In this chapter we abolish the open real line atop our bare CIC floor and replace one-dimensional scales with the **homogeneous projective line $\mathbb{QP}^1$**. Replacing the single denominator $Q$ with the sum of integer squares $P^2 + Q^2$ makes fidelity $\kappa$, spread $s$, and rational Cayley circle coordinates globally finite, singularity-free, and radical-free. Every one of the six theorems proved in this chapter cites a frozen D5 declaration whose strict record lists `OmegaInit` and `OmegaMath` and reports `strict_omega.axioms: []`.
+In this chapter we abolish the open real line atop our bare CIC floor and replace one-dimensional scales with the **homogeneous projective line $\mathbb{QP}^1$**. Replacing the single denominator $Q$ with the sum of integer squares $P^2 + Q^2$ makes fidelity $\kappa$, spread $s$, and rational Cayley circle coordinates globally finite, singularity-free, and radical-free. Every one of the seven theorems proved in this chapter cites a frozen D5 declaration whose strict record lists `OmegaInit` and `OmegaMath` and reports `strict_omega.axioms: []`.
 
 ## 2.1 From the Open Real Line to the Homogeneous Projective Line $\mathbb{QP}^1$ {#sec-ch02-qp1-construction}
 
@@ -158,6 +158,36 @@ The table below collects five fundamental projective anchors and their exact rat
 | $[1 : 0]$ | $1$ | $0$ | $1$ | $(-1, 0)$ | Future antipodal pole (taming $\infty$) |
 | $[-1 : 1]$ | $2$ | $1/2$ | $1/2$ | $(0, -1)$ | Southern self-dual mirror of Present |
 
+The table's $\kappa$ uses the single reference $[0:1]$, so $[1:1]$ and $[-1:1]$ both read $\frac{1}{2}$ and cannot be told apart. Does a second reference ray suffice? For two nonzero integer pairs, write the overlap reading as
+
+$$
+\kappa(p,q;r,s)=\frac{(pr+qs)^2}{(p^2+q^2)(r^2+s^2)},
+$$
+
+so that $\kappa(p,q)=\kappa(p,q;0,1)$. Add the reference $[1:1]$, and the second readings of those two rays are $1$ and $0$, which separates them at once. Add instead $[0:2]$, parallel to $[0:1]$: it is the same ray, and both readings are still $\frac{1}{2}$. Add the perpendicular $[1:0]$: since $\kappa(p,q;1,0)=\frac{p^2}{p^2+q^2}=1-\kappa(p,q)$, the second reading is always $1$ minus the first, and $[1:1]$ and $[-1:1]$ again both read $(\frac{1}{2},\frac{1}{2})$.
+
+A second reference suffices as long as it is neither parallel nor perpendicular to the first; the two failures just seen are the only ones:
+
+::: {.theorem #thm-ch02-two-probe-injectivity title="When Two Reference Overlaps Determine a Rational Ray" lean="D5/S3/Quantum/AURICOmega/ProjectiveCircle/TwoProbeOverlap.two_probe_injective_iff"}
+Let $(p,q)$ and $(r,s)$ be two signed integer pairs, neither equal to $(0,0)$. The following are equivalent:
+
+1. For any two signed integer pairs $(a,b)$ and $(c,d)$, neither equal to $(0,0)$, if the fractions satisfy
+
+   $$
+   \kappa(a,b;p,q)=\kappa(c,d;p,q)\quad\text{and}\quad\kappa(a,b;r,s)=\kappa(c,d;r,s)
+   $$
+
+   in value, then $ad=cb$; that is, $(a,b)$ and $(c,d)$ are proportional and represent the same rational ray.
+
+2. $ps-qr\ne0$ and $pr+qs\ne0$.
+:::
+
+::: {.proof}
+Two distinct rays have equal readings against $(p,q)$ exactly when they are mirror images in the line through $(p,q)$. If their readings against $(r,s)$ also agree, the mirrors in the two reference lines send the same ray to the same place, which forces the references to be parallel or perpendicular. Conversely, when $ps=qr$ or $pr+qs=0$, the pairs $(p+q,q-p)$ and $(p-q,p+q)$ are not proportional, yet both read $\frac{1}{2}$ against each reference. The full proof is checked by the Lean kernel.
+:::
+
+On the strict side this theorem uses only `OmegaInit` and `OmegaMath`, with axioms `[]`; the official record lists `propext`. Once rays can be distinguished, the next question is how precisely one reference reads a slope.
+
 ### The optimal reference direction for a spread reading {#ou-projective-spread-optimal-reference}
 
 `ARGUED` Let an unknown slope $u$ lie in $[L,U]$ with $1\le L<U$. Relative to a fixed ray at angle $\theta$, its spread reading is $D_\theta(u)=\sin^2(\arctan u-\theta)$. Since $|D_\theta'(u)|\le(1+u^2)^{-1}$, the smallest absolute derivative over the interval is at most $(1+U^2)^{-1}$ for every reference.
@@ -266,7 +296,7 @@ Try testing this singularity-free circle arithmetic live in the interactive card
 **Interactive rational circle closure on $\mathbb{QP}^1$.** Drag the integer sliders for $[P : Q]$ through $[0 : 1]$, $[1 : 1]$, and the antipodal pole $[1 : 0]$ to watch exact fraction arithmetic hold $\kappa(P, Q) + s(P, Q) = 1$ and $X^2 + Y^2 = 1/1$ identically (with $X = \operatorname{cayleyX}(P, Q)$ and $Y = \operatorname{cayleyY}(P, Q)$), with zero division by zero and no square roots; see the proofs in [@thm-ch02-kappa-add-spread], [@thm-ch02-cayley-unit], and [@thm-ch02-antipodal-closure].
 :::
 
-The homogeneous projective circle is already remarkably complete: zero actual infinity, zero transcendentals, zero division by zero, and six zero-axiom theorems locked in the bare kernel. Could we stop here and build all of mathematics and physics on the one-dimensional ring $\mathbb{QP}^1$?
+The homogeneous projective circle is already remarkably complete: zero actual infinity, zero transcendentals, zero division by zero, and seven zero-axiom theorems locked in the bare kernel. Could we stop here and build all of mathematics and physics on the one-dimensional ring $\mathbb{QP}^1$?
 
 The answer is **no**. Look once more at the formula for `projectiveMul`:
 

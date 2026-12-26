@@ -35,7 +35,7 @@
 六条结论均在 `module` $+$ `prelude` 隔离环境中直接由 `Omega.Nat`、`Omega.Int` 与 `Omega.IntRatio` 的归纳算术恒等式构造证明：缩放恒等式由平方因子约去与零元分支分类给出，补和由两个分子之和 $q^2 + p^2$ 恰为公共分母直接得到，凯莱单位圆由 $(q^2 - p^2)^2 + (2pq)^2 = (p^2 + q^2)^2$ 的纯整环展开导出，对径点直接代入 $q = 0$ 约去非零 $p^2$，模方乘性则由婆罗摩笈多—斐波那契两平方恒等式直接证毕。完整证明由 Lean 内核检查。
 :::
 
-单向传递的同一模式，在第 2 层内部也有一个平行的例子：下面两条四分深度定理都是 `Mathlib` 声明，先在标准自然数上独立证明整数不等式，再把它嵌入实数，不经过 $\Pi_{\mathbb{R}}$。核心层的整数不等式是另一条冻结声明 [@thm-ch13-omega-quarter-depth-integer]，严格端公理为 `[]`，它与这里的整数版本如何对应见[第十三章](ch13-computable-arithmetic-horizon.md)的手工推导。下面两条的冻结声明行没有公理字段，官方端以标准三公理为许可上界。
+单向传递的同一模式，在第 2 层内部也有一个平行的例子：下面两条四分深度定理都是 `Mathlib` 声明，先在标准自然数上独立证明整数不等式，再把它嵌入实数，不经过 $\Pi_{\mathbb{R}}$。核心层的深度判据是充要条件，由另一条冻结声明 [@thm-ch13-omega-quarter-depth-integer] 给出，严格端公理为 `[]`，它与这里的整数版本如何对应见[第十三章](ch13-computable-arithmetic-horizon.md)的手工推导。下面两条的冻结声明行没有公理字段，官方端以标准三公理为许可上界。
 
 ::: {.theorem #thm-om-ch18-shadow-bridge title="整数四分深度预算的精确整数可靠与无极限实数单向传递桥" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound"}
 设 `rationalQuarterDepth c d p q := Nat.log 4 ((c * q) / (d * p))`。对自然数 $c, d, p, q, N \in \mathbb{N}$，若 $0 < d$、$0 < p$ 且 `rationalQuarterDepth c d p q ≤ N`，则：

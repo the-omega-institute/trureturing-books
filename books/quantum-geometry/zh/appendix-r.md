@@ -2,7 +2,7 @@
 
 一个显式的乘积平坦扰动族把首特征值亏损、保留块能量与定向旋转轨道距离联系起来。除非明确归一化，以下 Frobenius 距离均用原 Gram 单位。 [第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
 
-对固定的八元数参考矩阵，记 $S=I+A_0+C_0+H$，其中 $A_0=\Omega_4\Omega_4^{\mathsf T}-F_4$，$C_0=\Omega\Omega^{\mathsf T}-F-A_0$，$F$ 交换两个因子，$\Omega=\sum_{i=1}^5e_i\otimes e_i$，下标 4 表示限制在前四个坐标。交替四形式的矩阵元为 $H_{ij,kl}=\varepsilon_{ijkl}$，其中 $\varepsilon_{1234}=1$，涉及第五坐标时取零。令 $W=2A_0/25+C_0/10+H/25$。参考态 $S/25$ 达到最大纯度。
+对固定的八元数参考矩阵，记 $S=I+A_0+C_0+H$，其中 $A_0=\Omega_4\Omega_4^{\mathsf T}-F_4$，$C_0=\Omega\Omega^{\mathsf T}-F-A_0$，$F$ 交换两个因子，$\Omega=\sum_{i=1}^5e_i\otimes e_i$，下标 4 表示限制在前四个坐标。交替四形式的矩阵元为 $H_{ij,kl}=\varepsilon_{ijkl}$，其中 $\varepsilon_{1234}=1$，涉及第五坐标时取零。令 $W=2A_0/25+C_0/10+H/25$。参考态 $S/25$ 达到最大纯度（手工推导：[@thm-ch39-fixed-five-by-five-orbit-gap] 取 $r=0$ 知 $S$ 半正定且实乘积平坦，逐项计算得 $\operatorname{Tr}S=25$、$\operatorname{Tr}S^2=89$，故纯度为 $89/625$，正是 [@thm-ch39-five-by-five-flat-product-purity] 的最大值）。
 
 ::: {.theorem #thm-ch39-fixed-five-by-five-orbit-gap title="固定扰动的轨道距离极小值" lean="D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.all_rotations_gap D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_orbit_ratio D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_nearest_orbit_point"}
 令 $R_r=S-rW$、$T_0=(P\otimes Q)^{\mathsf T}S(P\otimes Q)$，其中 $P,Q\in SO(5)$。对每个 $r\ge0$，
@@ -34,7 +34,7 @@ $$
 
 实半正定 Gram 矩阵 $G$ 作用在 $\mathbb R^5\otimes\mathbb R^5$ 上。原始 Gram 类要求对任意实向量 $x,y$ 都有 $(x\otimes y)^{\mathsf T}G(x\otimes y)\le\|x\|^2\|y\|^2$。在这一类中，前五谱和的最大值为 $19$。取等时，按重数计的前五个特征值为 $(5,4,4,4,2)$，所以秩至少为 $5$。Lean 定理给出取等时可达到的最大秩 $8$。 [正文的锐谱和界](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix) · [秩上界的 Lean 定理](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality)
 
-对八元数参考矩阵 $S$ 作谱截断，就能逐一达到这些秩。它的正特征值依次为 $(5,4,4,4,2,2,2,2)$。对每个 $k\in\{5,6,7,8\}$，保留最大的 $k$ 个特征值及其标准正交特征向量，将其余特征值置零，得到 $S_k$。由于 $S_k$ 与 $S-S_k$ 都半正定，$S_k$ 仍满足乘积读数上界。它的前五谱和仍为 $19$，秩为 $k$。因此，原始类取等时的可能秩恰为 $\{5,6,7,8\}$。 [八元数见证及其谱的 Lean 源码](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment)
+对八元数参考矩阵 $S$ 作谱截断，就能逐一达到这些秩。它的正特征值依次为 $(5,4,4,4,2,2,2,2)$（手工推导：直接验算得 $S(S-2I)(S-4I)(S-5I)=0$，且 $S,S^2,S^3$ 的迹为 $25,89,349$，由此唯一解出 $5,4,2$ 的重数 $1,3,4$）。对每个 $k\in\{5,6,7,8\}$，保留最大的 $k$ 个特征值及其标准正交特征向量，将其余特征值置零，得到 $S_k$。由于 $S_k$ 与 $S-S_k$ 都半正定，$S_k$ 仍满足乘积读数上界。它的前五谱和仍为 $19$，秩为 $k$。因此，原始类取等时的可能秩恰为 $\{5,6,7,8\}$。 [取等时秩八可达的 Lean 定理](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment)
 
 若另要求精确乘积平坦，标准乘积基的 $25$ 个对角读数相加便给出迹 $25$。前五个之后的特征值之和为 $6$，且每个至多为 $2$，所以其中至少三个为正。结合秩上界，此时取等只能是秩 $8$，由 $S$ 达到。
 
