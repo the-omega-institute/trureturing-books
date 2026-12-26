@@ -833,6 +833,20 @@ The visit count leaves tree selection, grouping, index generation, coordinate wo
 Take left margins all one, right margins $(2,2,3,3,5)$, coarse distance $9$, and radius $2$. With axes numbered from zero, the path goes through the feasible cover rows $\{0,1,3\}$, $\{0,1,2\}$, $\{2,3\}$, and $\{4\}$. Its three edge factors are $3$, $4$, and $4$, so its table has $48$ cells. Every star on those same rows has at least $60$ cells. The path evaluator returns tick $22$.
 :::
 
+The width of each edge interval describes one coordinate at a time. Joint attainability can still distinguish the integer count box from its rational relaxation.
+
+::: {.theorem #thm-ch38-tree-fill-tick-lattice-hole lean="D5/S3/Combinatorics/Polycubes/TreeEdgeReachabilityRefutation.result" title="Every tree has a missing integer edge state at positive capacity"}
+Take left margins all one, right margins $(2,2,3,3,4)$ and coarse distance $10$. The five rows $023,123,014,24,34$ form a minimal feasible inclusion cover, with axes numbered from zero and a different membership pattern for every axis. For every positive integer $q=\lfloor r/2\rfloor$ and every rooted tree on those rows, some integer edge vector has rational counts in $[0,q]^5$ and has no integer counts in the same box. This holds with the root orientation of [@thm-ch38-tree-fill-ticks].
+:::
+
+::: {.proof}
+Before complementing counts outside the root, put $q-\tfrac12$ on axes $0,1,4$ and zero on the other axes. The sum in row $014$ exceeds each other row sum by $2q-1$. This gives integer differences on every tree. Any other counts giving the same edge vector must preserve all pairwise row differences. For an integer preimage $a$, the equalities force $a_0=a_1$, $a_2=a_3$, $a_4=a_0+a_2$, and $a_2=2a_0+1-2q$. Since $0\le a_2$ and $a_0\le q$, integrality forces $a_0=q$ and hence $a_4=q+1$. Complementing the counts on selected axes is a bijection of both boxes and transports the obstruction to the evaluator's oriented coordinates.
+
+The full proof is checked by the Lean kernel.
+:::
+
+This obstruction concerns attainable edge states. Comparing the optimal tick after relaxation requires an argument about which states attain the optimum.
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}

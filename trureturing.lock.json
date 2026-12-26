@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "99de084dd47b1e3edae9381f9169f385e9a7cdfe",
-  "pinned_at": "2026-12-26T01:30:51Z",
+  "commit": "657dfcffdbf9988886686660728a1f3f66fdccca",
+  "pinned_at": "2026-12-26T02:10:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13306,6 +13306,19 @@
       "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
       "line": 590,
       "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/TreeEdgeReachabilityRefutation.result": {
+      "module": "D5/S3/Combinatorics/Polycubes/TreeEdgeReachabilityRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.TreeEdgeReachabilityRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:a4cf15885843b84ccd34aca57651f059b5648f4d58d5fabf2755956a81d83866",
+      "line": 155,
+      "signature": "theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
