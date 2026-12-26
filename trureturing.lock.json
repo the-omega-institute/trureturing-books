@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5b9c2464e7a1cfcb9c92fb569ba213d67bc074ff",
-  "pinned_at": "2026-12-26T19:23:41Z",
+  "commit": "f092a24048b7dba2b7aa6215a170fc14af2a37d3",
+  "pinned_at": "2026-12-26T21:26:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -827,6 +827,42 @@
       "line": 176,
       "signature": "theorem same_type_application (Γ : List Ty) (f x : Term) : infer Γ f = infer Γ x → infer Γ (app f x) = none",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCodec.checkInput_encodeInput": {
+      "module": "D5/S0/Rewriting/TypedSKCodec",
+      "name": "D5.S0.Rewriting.TypedSKCodec.checkInput_encodeInput",
+      "kind": "theorem",
+      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "line": 418,
+      "signature": "theorem checkInput_encodeInput (Γ : List Ty) (t : Term) : checkInput (encodeInput Γ t) = match infer Γ t with | none => .rejected | some a => .accepted a",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCodec.decodeInput_exact": {
+      "module": "D5/S0/Rewriting/TypedSKCodec",
+      "name": "D5.S0.Rewriting.TypedSKCodec.decodeInput_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "line": 318,
+      "signature": "theorem decodeInput_exact (input : Bits) (Γ : List Ty) (t : Term) : decodeInput input = some (Γ, t) ↔ input = encodeInput Γ t",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCodec.decodeResult_exact": {
+      "module": "D5/S0/Rewriting/TypedSKCodec",
+      "name": "D5.S0.Rewriting.TypedSKCodec.decodeResult_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "line": 451,
+      "signature": "theorem decodeResult_exact (output : Bits) (result : Result) : decodeResult output = some result ↔ output = encodeResult result",
+      "axioms": [
+        "Quot.sound",
         "propext"
       ]
     },

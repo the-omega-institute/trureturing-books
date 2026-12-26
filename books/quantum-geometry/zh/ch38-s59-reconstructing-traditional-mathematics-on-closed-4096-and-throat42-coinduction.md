@@ -87,6 +87,19 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 **只读擦除后的项会丢失类型信息。** [擦除定理](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)给出同一棵 $S\,K\,K$ 语法树的三种标注。对任意 $A$ 和 $\Gamma$，项 $I(A)=S[A,A\to A,A]\,K[A,A\to A]\,K[A,A]$ 通过类型 $A\to A$ 的检查。项 $I(A\to A)$ 通过类型 $(A\to A)\to(A\to A)$ 的检查。只把 $I(A)$ 末尾的 $K$ 改成 $K[A,A\to A]$，检查器便拒绝该项。对任何只接收擦除语法树的观察函数，这三种标注都给出相同结果。字网络若要保留类型或推导证据，仍需证明编码、模拟和读出（`OPEN`）。
 
+<a id="ch38-typed-sk-codec"></a>
+**带标注检查器的精确位串接口。** 输入先编码有限上下文，再按后缀顺序编码项。每个标记有三位头。原子和变量携带以零结束的一元自然数，因此位串可以表示索引 `4096`。解析器还原全部标注，并要求恰有一个上下文和一个项。结果码 `00` 表示语法畸形，`01` 表示类型检查拒绝，`1` 后接完整的后缀类型表示接受。[精确结果解码](lean:D5/S0/Rewriting/TypedSKCodec.decodeResult_exact) 恰在读到对应的规范位串时还原该结果。
+
+::: {.theorem #thm-ch38-typed-sk-codec title="后缀检查与带标注类型推断一致" lean="D5/S0/Rewriting/TypedSKCodec.checkInput_encodeInput"}
+给定任意有限上下文 $\Gamma$ 和带标注项 $t$，检查其编码输入时，若类型推断给出 $A$，则返回携带 $A$ 的 `accepted`，若推断失败，则返回 `rejected`。
+:::
+
+::: {.proof}
+[精确输入解码](lean:D5/S0/Rewriting/TypedSKCodec.decodeInput_exact) 从编码中还原 $(\Gamma,t)$。检查器读取有限的后缀指令表。变量按完整索引查阅 $\Gamma$，带标注组合子压入实例化类型。应用取出参数类型和函数类型，核对参数是否等于函数的定义域，再压入陪域。对带标注项作结构归纳可得与类型推断相同的结果，成功时恰在原栈上压入一个类型。完整证明由 Lean 内核检查。
+:::
+
+取 $A$ 为首个原子类型且 $\Gamma$ 为空，上述两个恒等项的标注分别返回 $A\to A$ 和 $(A\to A)\to(A\to A)$。同一棵树的错误标注返回 `01`，单个原子假设下的自应用及空上下文中索引为 `4096` 的变量也返回 `01`。截断的头 `11` 返回 `00`。编码和有限指令求值器给出固定字带检查器的输入与结果规格。实际字带执行、总停机及控制状态上限仍为 `OPEN`。
+
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。能读整带或单独证书的类型编译器，仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
