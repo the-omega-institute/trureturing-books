@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c6c1f4f2376678ccf5cbbaf6ccc6bba8a2c0204c",
-  "pinned_at": "2026-12-26T04:40:12Z",
+  "pinned_at": "2026-12-26T05:07:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2037,6 +2037,28 @@
       "statement_id": "sha256:7503f5a1e5efe222f0d008eaf7c032b0cc59fafe934a2c0b7e7c332bd12cdade",
       "line": 160,
       "signature": "theorem exists_fixed_iff {κ : Set X → Set X} (ha : Antitone κ) (hi : Function.Involutive κ) : (∃ S, κ S = S) ↔ ∀ x, κ {x} ≠ {x}ᶜ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/KObstruction.associative_k_iff": {
+      "module": "D5/S3/Algebra/KObstruction",
+      "name": "D5.S3.Algebra.KObstruction.associative_k_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:466c084bd6038b3759ebb37ae76bd9e013c7930fe213e3fe016d54d9eeb6cf3b",
+      "line": 16,
+      "signature": "theorem associative_k_iff {α : Type u} (app : α → α → α) (assoc : ∀ x y z, app (app x y) z = app x (app y z)) : (∃ k, ∀ x y, app (app k x) y = x) ↔ Nonempty α ∧ Subsingleton α",
+      "axioms": []
+    },
+    "D5/S3/Algebra/KObstruction.finite_k_iff": {
+      "module": "D5/S3/Algebra/KObstruction",
+      "name": "D5.S3.Algebra.KObstruction.finite_k_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:466c084bd6038b3759ebb37ae76bd9e013c7930fe213e3fe016d54d9eeb6cf3b",
+      "line": 37,
+      "signature": "theorem finite_k_iff {α : Type u} [Finite α] (app : α → α → α) : (∃ k, ∀ x y, app (app k x) y = x) ↔ Nonempty α ∧ Subsingleton α",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
