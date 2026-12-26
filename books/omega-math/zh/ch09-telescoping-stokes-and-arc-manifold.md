@@ -20,7 +20,7 @@
 2. **一般非阿贝尔离散联络与锚定面和乐**：在有限定向三角剖分曲面 $\Sigma$ 的有向边 $e_{ij}$ 上赋予有理单位旋子输运 $\mathbf{U}_{ij} \in S^3(\mathbb{Q})$（满足反向求逆 $\mathbf{U}_{ji} = \mathbf{U}_{ij}^{-1}$），沿路径 $\gamma = (v_0 \to v_1 \to \dots \to v_m)$ 的路径和乐按自右向左复合定义为 $\operatorname{Hol}(\gamma) := \mathbf{U}_{v_{m-1} v_m}\cdots \mathbf{U}_{v_0 v_1}$。给定从边界根点 $r$ 到面元回路起点 $v_k$ 的路径，记其输运为 $\mathbf{P}_{r \to v_k}$。将该面边界回路的和乐 $\mathbf{W}_k$ 拉回根点，得**锚定面和乐** $\widetilde{\mathbf{W}}_k^{(r)} := \mathbf{P}_{r \to v_k}^{-1}\,\mathbf{W}_k\,\mathbf{P}_{r \to v_k}$。
 :::
 
-由法则 I 消去律 $[\mathbf{y}, \mathbf{x}, \mathbf{x}] \equiv \mathbf{y}$ 与结合律，一维与二维精确积分定理无需任何细分极限即刻成立（非阿贝尔流群与面和乐情形为手工推导；任意交换加群中的一维链伸缩消去与闭合回路归零则在下节 [@thm-ch09-chain-telescope-and-nilpotency] 中获零公理内核认证）：
+由法则 I 消去律 $[\mathbf{y}, \mathbf{x}, \mathbf{x}] \equiv \mathbf{y}$ 与结合律，一维与二维精确积分定理无需任何细分极限即刻成立（非阿贝尔流群的整链与面和乐情形为手工推导，其中有理单位四元数的单步消去由 Lean 验证；任意交换加群中的一维链伸缩消去与闭合回路归零则在下节 [@thm-ch09-chain-telescope-and-nilpotency] 中获零公理内核认证）：
 
 1. **一维链的零余项伸缩消去**：对任意有限长度 $n$ 的链 $\Gamma = (\mathbf{x}_0, \dots, \mathbf{x}_n)$，归纳假设 $\mathcal{I}_{\mathrm{heap}}(\mathbf{x}_0, \dots, \mathbf{x}_k) = \mathbf{x}_k$，则下一步直接由法则 I 消去：
 
@@ -29,6 +29,8 @@
    $$
 
    在任意定基群表示中，所有中继节点 $\mathbf{x}_1, \dots, \mathbf{x}_{n-1}$ 经 $(\mathbf{x}_n \bar{\mathbf{x}}_{n-1})(\mathbf{x}_{n-1}\bar{\mathbf{x}}_{n-2})\cdots(\mathbf{x}_1\bar{\mathbf{x}}_0) \equiv \mathbf{x}_n \bar{\mathbf{x}}_0$ 严格成对抵消，不留半点步长残差。
+
+   在有理单位四元数上，抵消一个中继点的这一步已由 Lean 验证：对一切 $p, q, t : \mathrm{PythSpinor}$，有 $(t\bar q)(q\bar p) = t\bar p$，连正负号也相等（[`left_factor_cocycle`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/HeapCocycle.left_factor_cocycle)，严格端公理为 `[]`，官方端记有 `propext`）。沿链反复使用它，便得到上面的整链等式（手工推导）。取 $p = 1$、$q = \mathbf{i}$、$t = \mathbf{j}$，两个因子是 $\mathbf{j}\bar{\mathbf{i}} = \mathbf{k}$ 与 $\mathbf{i}$，后走的一步乘在左边，$\mathbf{k}\mathbf{i} = \mathbf{j} = t\bar p$；调换次序则得 $\mathbf{i}\mathbf{k} = -\mathbf{j}$。单位长也不能省：把 $q$ 换成 $2\mathbf{i}$，乘积多出因子 $\lVert q\rVert^2 = 4$。
 2. **二维粗网格无细分斯托克斯定理**：设有限定向圆盘 $\Sigma$ 被任意粗糙地剖分为 $M$ 枚三角形面元 $\{\Delta_k\}_{k=1}^M$。
    - **阿贝尔上链情形**：当边赋值取自交换加群 $A$（$\Phi(e_{BA}) = -\Phi(e_{AB})$）时，每条内部共享边被相邻两面以正反各走一次，故 $\Phi(e_{AB}) + \Phi(e_{BA}) \equiv 0$，面通量总和 $\sum_{k=1}^M (\delta\Phi)(\Delta_k) \equiv \sum_{e \subset \partial\Sigma} \Phi(e)$ 零误差归结为外边界环流；
    - **非阿贝尔旋子情形（手工推导）**。从含根点 $r$ 的第一面出发。设每次贴入一面，都能把当前从 $r$ 出发的定向边界写成三段连续路径：前缀、共享边链、后缀。新边界只把共享边链换成新面的外侧边链，前缀和后缀照旧。记前缀、旧链、新链、后缀的输运分别为 $P,B,C,D$。共享链与外侧链同起同终，新面的正向回路先走外侧链、再沿共享链折返，故以拼接起点为基点的面和乐是 $B^{-1}C$。

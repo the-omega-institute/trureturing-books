@@ -158,6 +158,16 @@ The table below collects five fundamental projective anchors and their exact rat
 | $[1 : 0]$ | $1$ | $0$ | $1$ | $(-1, 0)$ | Future antipodal pole (taming $\infty$) |
 | $[-1 : 1]$ | $2$ | $1/2$ | $1/2$ | $(0, -1)$ | Southern self-dual mirror of Present |
 
+The table's $\kappa$ uses the single reference $[0:1]$, so $[1:1]$ and $[-1:1]$ both read $\frac{1}{2}$ and cannot be told apart. Does a second reference ray suffice? For two nonzero integer pairs, write the overlap reading as
+
+$$
+\kappa(p,q;r,s)=\frac{(pr+qs)^2}{(p^2+q^2)(r^2+s^2)},
+$$
+
+so that $\kappa(p,q)=\kappa(p,q;0,1)$. Add the reference $[1:1]$, and the second readings of those two rays are $1$ and $0$, which separates them at once. Add instead $[0:2]$, parallel to $[0:1]$: it is the same ray, and both readings are still $\frac{1}{2}$. Add the perpendicular $[1:0]$: since $\kappa(p,q;1,0)=\frac{p^2}{p^2+q^2}=1-\kappa(p,q)$, the second reading is always $1$ minus the first, and $[1:1]$ and $[-1:1]$ again both read $(\frac{1}{2},\frac{1}{2})$.
+
+These are the only two ways to fail. For any nonzero integer pairs $(p,q)$ and $(r,s)$, the two overlap readings against them determine every rational ray if and only if $ps-qr\ne0$ and $pr+qs\ne0$, that is, the two references are neither parallel nor perpendicular ([`two_probe_injective_iff`](lean:D5/S3/Quantum/AURICOmega/ProjectiveCircle/TwoProbeOverlap.two_probe_injective_iff); the strict record uses only `OmegaInit` and `OmegaMath` with axioms `[]`, while the official record lists `propext`). Once rays can be distinguished, the next question is how precisely one reference reads a slope.
+
 ### The optimal reference direction for a spread reading {#ou-projective-spread-optimal-reference}
 
 `ARGUED` Let an unknown slope $u$ lie in $[L,U]$ with $1\le L<U$. Relative to a fixed ray at angle $\theta$, its spread reading is $D_\theta(u)=\sin^2(\arctan u-\theta)$. Since $|D_\theta'(u)|\le(1+u^2)^{-1}$, the smallest absolute derivative over the interval is at most $(1+U^2)^{-1}$ for every reference.

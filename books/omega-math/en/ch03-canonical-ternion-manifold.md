@@ -373,7 +373,7 @@ F_k(\rho)=\frac{A_k+\sum_{h=1}^{m}(\rho^h+\rho^{-h})
 -e_k(\rho^k+\rho^{-k})}{D_k}.
 $$
 
-When both coordinates of $\rho$ are rational, this is the rational value formula of the [native normalized Laurent kernel](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33), at parameter $n=k-2$ and relative point $\rho=\bar z w$. Here the same finite expression is extended to the whole complex unit circle; the classical analysis below is outside the native kernel verification.
+When both coordinates of $\rho$ are rational, this is the rational value formula of the [native normalized Laurent kernel](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33), at parameter $n=k-2$ and relative point $\rho=\bar z w$. For any two rational unit points $z,w$, Lean verifies that this reading lies in $[0,1]$ ([`kernel_bounds`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_bounds)) and that it equals $1$ if and only if $z=w$ ([`kernel_eq_one_iff`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_eq_one_iff)). For example, with $k=2$, $z=1$ and $w=(3+4i)/5$, the reading is $104/125$. Here the same finite expression is extended to the whole complex unit circle; the classical analysis below is outside the native kernel verification.
 
 Write $d=|1-\rho|^2$ and $B_k=(4m)^{-1}\sum_{h=1}^{m}h^2=k(2k-1)/24$. For every $\rho\in S^1$ and every $k\ge2$, the uniform comparison is
 
@@ -425,9 +425,17 @@ $$
 
 For $-1\le c<1$, this vanishes only at $c=-1$, namely $\rho=-1$. The minimum is therefore attained at a rational unit point. Finally restore $\rho=1$: normalization gives $F_k(1)=1$, so equality in the undivided lower bound holds there for every $k$.
 
-For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identity and use $d_h\le h^2d$. The coefficient $B_k$ is the same one used by the [native kernel's existing finite-square-sum bound](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentKernelRange.lean#L265). The two-sided comparison and sharp lower bound here remain supported by this paper argument.
+For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identity and use $d_h\le h^2d$. When $z,w$ are rational unit points and $\rho=\bar zw$, a Lean-verified two-sided bound holds for each fixed $k\ge2$ (lower bound [`kernel_coercivity`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_coercivity), upper bound [`kernel_gap_upper_bound`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_gap_upper_bound)):
 
-For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
+$$
+\frac{d}{5(k-1)}\ \le\ 1-F_k(\rho)\ \le\ \frac{1^2+2^2+\cdots+(k-1)^2}{4(k-1)}\,d.
+$$
+
+Take $k=2$ and $\rho=(3+4i)/5$ again. Then $d=4/5$, and the three terms are $4/25$, $21/125$ and $1/5$. The coefficient on the right is $B_k$; its closed form $k(2k-1)/24$ follows by hand from the sum-of-squares formula. The coefficient on the left is $1/5$ at $k=2$, better than the uniform constant $75/608$, and $R_2=(9-c)/40$ shows that it cannot be increased (hand derivation). For $k\ge3$ it is at most $1/10$, weaker than $75/608$. The two-sided comparison on the real circle, the uniform constant $75/608$ and its equality cases remain supported by this paper argument.
+
+This section cites six declarations about the rational kernel, all from one module. On the strict side their axioms are `[]`, and their libraries are `OmegaInit`, `OmegaMath` and the ported library `OmegaMathlib`, which supplies the binomial coefficients in the kernel's definition. The official record of each lists `propext`.
+
+For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. For sequences of rational unit points, both directions follow from the rational two-sided bound above by squeezing (hand derivation). This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
 
 **A three-point Gram obstruction on a small Cayley arc.**
 
@@ -453,6 +461,8 @@ f_2(x)&=\frac{(1+x)(11-x)}{20}\ge0,\\
 $$
 
 Thus each off-diagonal entry lies in $[0,1]$, and the two-point determinant is nonnegative.
+
+This is the case $k=2$ of a general fact. Lean verifies that for every $k\ge2$, if there are $N\le k$ rational unit points $z_i$, then $\sum_{i,j}w_iw_jF_k(\bar z_iz_j)\ge0$ for rational weights $w_i$ of any sign, and the nodes may repeat ([`energy_nonnegative`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.energy_nonnegative)). For example, at $k=2$ take as nodes $1$ and the imaginary unit $i$, with weights $1,-1$: since $F_2(i)=11/20$, the energy is $2-11/10=9/10$. Rational unit points are dense in the real circle and $F_k$ is continuous, so real unit points with real weights satisfy the same inequality (hand derivation). The three-point obstruction below shows that at $k=2$ the limit of $2$ nodes cannot be raised to $3$.
 
 Now take three unit-circle points $z_0,z_1,z_2$, and let $K_{ij}=f_2(\operatorname{Re}(\overline{z_i}z_j))$. Write
 
@@ -529,7 +539,17 @@ The [RH-to-line lemma](https://github.com/the-omega-institute/trureturing/blob/c
 
 The existing [large-height zero-window theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557) supplies constants $R>0,T_0$ and an actual zero ordinate within $R$ of every $T\ge T_0$. For $H=5/2$, choose $B=\max(T_0,H+R+1)$ and centers $B+j(2R+1)$ for $j=0,1,2,\ldots$. Their disjoint windows supply arbitrarily many distinct ordinates above $H$; no numerical first-zero claim is needed. This supply does not depend on the classical RH theorem, which is used above only to place the selected zeros on the critical line. The determinant conclusion remains a paper argument.
 
-For every $k\ge2$, $F_k$ has a failure witness on $2k$ points (manual derivation): take all $2k$-th roots of unity $\zeta^j$ with $\zeta=e^{i\pi/k}$ and weights $(-1)^j$. The weighted sums $\sum_j(-1)^j\zeta^{jh}$ vanish for $0\le h<k$ and equal $2k$ at $h=k$, so the Gram energy is exactly $-8k^2e_k/D_k<0$. The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
+For every $k\ge2$, $F_k$ has a failure witness on $2k$ points (manual derivation): take all $2k$-th roots of unity $\zeta^j$ with $\zeta=e^{i\pi/k}$ and weights $(-1)^j$. The weighted sums $\sum_j(-1)^j\zeta^{jh}$ vanish for $0\le h<k$ and equal $2k$ at $h=k$, so the Gram energy is exactly $-8k^2e_k/D_k<0$. At $k=2$, for example, the energy is $-2/5$.
+
+At $k=2$ these four roots, $\pm1$ and $\pm i$, are rational points. For $k\ge3$ some of the roots have irrational coordinates (hand derivation: the only roots of unity in $\mathbb{Q}(i)$ are $\pm1$ and $\pm i$). Rational unit points alone also give a failure witness on $2k$ points for every $k\ge2$. Take $z_j=q(j)=(1+ij)/(1-ij)$, where $i$ is the imaginary unit, with integer weights $w_j=(-1)^j\binom{2k-1}{j}(1+j^2)^{k-1}$ for $0\le j<2k$. Lean verifies that these points all lie on the unit circle and are pairwise distinct, and that their energy is exactly ([`witness_energy_negative`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.witness_energy_negative))
+
+$$
+-\,\frac{e_k\,4^{2k-1}\,\bigl((2k-1)!\bigr)^2}{2(k-1)\prod_{j=0}^{2k-1}(1+j^2)}\ <\ 0.
+$$
+
+At $k=2$ the four points are $1,\ i,\ (-3+4i)/5,\ (-4+3i)/5$, the weights are $1,-6,15,-10$, and the energy is $-72/125$. At $k=3$ the energy is $-4608/4199$. On the rational unit circle, then, the energy is always nonnegative with at most $k$ nodes, and with $2k$ nodes it can already be negative.
+
+The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
 
 **Paper argument (ARGUMENT; not Lean verified).** A fixed correction on the state diagonal gives another positive kernel on the actual-zero catalogue, with different geometric consequences. By [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), every actual nontrivial zero has the form $\rho=1/2+i\gamma$. Put $z_\gamma=(\rho-1)/\rho$ for distinct positive ordinates. Then
 
