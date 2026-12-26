@@ -111,7 +111,9 @@ $$
 
 **固定项与控制（手工推导）。** 固定同一棵表达式树，叶子可用任意固定字和输入变量。输入 $x$ 以 $D(x)=(0,x)$ 送入；内部节点可用 $\star$ 与整字异或。常量和变量的高半字都与普通输入的值无关；复合取两个子项高半字的逐轴积，异或逐位取两个子项的高半字。逐节点归纳，输出的高半字恒定。因此同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
 
-低半字仍可随输入变化。只用 $\star$ 时，给定 $n$ 个数据输入，低半字恰为常量 $b$ 或 $b\oplus(a\odot_4 x_i)$；三个轴共用同一个变量索引 $i$。复合 $g\star f$ 的低半字为 $a_g\odot_4 b_f\oplus b_g$。若左子项 $g$ 含普通变量，则 $a_g=0$，只留下 $g$ 的低半字；若 $g$ 无变量，便只对 $f$ 的低半字作固定仿射变换。反过来，$D(b)$ 与 $(a,b)\star D(x_i)$ 实现这两种形式。允许整字异或后，低半字恰为 $b\oplus\bigoplus_{i=1}^{n}(a_i\odot_4 x_i)$，复合和异或分别保持这一形式，且可将各项 $(a_i,0)\star D(x_i)$ 与 $D(b)$ 异或实现。空输入只给常量；异或可使同一变量出现两次后抵消，也可使两个不同变量同时影响输出。在 $\{0,21\}^2$ 上，任何这样的仿射和的四角值异或为 $0$，而普通字 NAND 的四角值异或为 $21$。
+<a id="ch38-affine-low-half-normal-forms"></a>
+
+[低半字在复合语法中的分类](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift.comp_only_shift_iff)。只用 $\star$ 时，给定 $n$ 个数据输入，低半字恰为常量 $b$ 或 $b\oplus(a\odot_4 x_i)$；三个轴共用同一个变量索引 $i$。复合 $g\star f$ 的低半字为 $a_g\odot_4 b_f\oplus b_g$。若左子项 $g$ 含普通变量，则 $a_g=0$，只留下 $g$ 的低半字；若 $g$ 无变量，便只对 $f$ 的低半字作固定仿射变换。反过来，$D(b)$ 与 $(a,b)\star D(x_i)$ 实现这两种形式。[允许整字异或后](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift.xor_shift_iff)，低半字恰为 $b\oplus\bigoplus_{i=1}^{n}(a_i\odot_4 x_i)$，复合和异或分别保持这一形式，且可将各项 $(a_i,0)\star D(x_i)$ 与 $D(b)$ 异或实现。空输入只给常量；异或可使同一变量出现两次后抵消，也可使两个不同变量同时影响输出。在 $\{0,21\}^2$ 上，任何这样的仿射和的四角值异或为 $0$，而普通字 NAND 的四角值异或为 $21$。[两种语法都不能实现普通字 NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift.no_data_nand)。
 
 对比传统冯·诺依曼存储程序架构（[§38.47](ch38-s47-non-von-neumann-spatial-algebraic-architecture-and-6lut-synthesis.md)，虽在同一存储器中以无差别位字共载指令与数据，执行时仍须经取指—译码—算术逻辑单元外部控制通路，而非对任意两字直接施以单一闭合代数乘法），乃至对比麦卡锡递归符号表求值器模型（[§38.45](ch38-s45-ortholisp64-pointer-free-homoiconic-ternary-lisp-on-u64.md)，虽以同构成对链表统一表达程序形式与数据，求值仍由外部递归求值规范分派），式（38.58.4）在全部 $4096 \times 64 = 262{,}144$ 组配对上证明：**在 $\mathcal{M}_{4096}$ 中，“拿操作 $H$ 对数据 $x$ 求值”与“把两枚变换 $H$ 和 $x$ 做代数复合”，字面上就是同一个闭合二元运算 $\star$**（`NUM` + `MODEL`）！
 
