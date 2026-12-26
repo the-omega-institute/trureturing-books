@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "899c355df534dc52aa1322edb6801b4f1b1ceda7",
-  "pinned_at": "2026-12-26T03:38:35Z",
+  "commit": "c6c1f4f2376678ccf5cbbaf6ccc6bba8a2c0204c",
+  "pinned_at": "2026-12-26T04:40:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -244,6 +244,68 @@
       "signature": "theorem divMachine_positive_correct (w a d : ℕ) (ha : a < 2 ^ w) (hd0 : 0 < d) (hd : d < 2 ^ w) : ((fun o : Option divMachine.Cfg => o.bind divMachine.step)^[ divPositiveRunTime w]) (some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))) = some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.advances_valid": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.advances_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 253,
+      "signature": "theorem advances_valid {states : Nat} {p : Program states} {n : Nat} {c last : Config} (run : Advances p n c last) (h : c.Valid states) : last.Valid states ∧ last.tape.size ≤ c.tape.size + n + (if c.tape.size = 0 ∧ n ≠ 0 then 1 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.initial_valid": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.initial_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 216,
+      "signature": "theorem initial_valid {states : Nat} (program : Program states) (input : List Bool) : (initial program input).Valid states ∧ (initial program input).tape.size = input.length",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.ofWords_toWords": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.Instruction.ofWords_toWords",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 132,
+      "signature": "theorem ofWords_toWords {states : Nat} (fits : states ≤ 4096) (i : Instruction states) : ofWords (toWords fits i) = some i",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.tick_valid": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.tick_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 228,
+      "signature": "theorem tick_valid {states : Nat} (p : Program states) (c : Config) (h : c.Valid states) : match tick p c with | .next next => next.Valid states ∧ c.tape.size ≤ next.tape.size ∧ next.tape.size ≤ c.tape.size + (if c.tape.size = 0 then 2 else 1) | .halt _ tape => tape = c.tape | .invalid _ => False",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Tape.wordTable_read": {
+      "module": "D5/S0/Computability/WordNetwork/Tape",
+      "name": "D5.S0.Computability.WordNetwork.Program.wordTable_read",
+      "kind": "theorem",
+      "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
+      "line": 183,
+      "signature": "theorem Program.wordTable_read {states : Nat} (p : Program states) (q : Fin states) (s : Fin 4) : Instruction.ofWords (p.wordTable.get q |>.get s) = some (p.rom.get q |>.get s)",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
