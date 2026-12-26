@@ -248,6 +248,43 @@
         "propext"
       ]
     },
+    "D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt": {
+      "module": "D5/S0/Computability/WordNetwork/Simulation",
+      "name": "D5.S0.Computability.WordNetwork.bi_tag_empty_output_at_halt",
+      "kind": "theorem",
+      "statement_id": "sha256:92d04298173806e3f5d6d251b7cd28d8d8d2dab377f2b4ef1b64104a17d1b329",
+      "line": 216,
+      "signature": "theorem bi_tag_empty_output_at_halt (fuel : Nat) (c : Complexity.Config biTagReference) (b : Bool) (t : Complexity.Tape) (h : Complexity.run biTagReference fuel c = some (b, t)) : b = true ∧ t.read = .blank ∧ t.output = []",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape": {
+      "module": "D5/S0/Computability/WordNetwork/Simulation",
+      "name": "D5.S0.Computability.WordNetwork.decode_encode_tape",
+      "kind": "theorem",
+      "statement_id": "sha256:92d04298173806e3f5d6d251b7cd28d8d8d2dab377f2b4ef1b64104a17d1b329",
+      "line": 63,
+      "signature": "theorem decode_encode_tape (t : Complexity.Tape) : decodeTape (encodeTape t) = some t",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/Simulation.run_encode": {
+      "module": "D5/S0/Computability/WordNetwork/Simulation",
+      "name": "D5.S0.Computability.WordNetwork.run_encode",
+      "kind": "theorem",
+      "statement_id": "sha256:92d04298173806e3f5d6d251b7cd28d8d8d2dab377f2b4ef1b64104a17d1b329",
+      "line": 152,
+      "signature": "theorem run_encode (m : Complexity.Machine) (fits : m.states + 1 ≤ 4096) (fuel : Nat) (c : Complexity.Config m) : run (compile m fits) fuel (encodeConfig m fits c) = (Complexity.run m fuel c).map (fun (b, t) => Sum.inr (b, encodeTape t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Conventions/PairedRadixAddresses.PairedRadixAddresses.address_formulas": {
       "module": "D5/S0/Conventions/PairedRadixAddresses",
       "name": "PairedRadixAddresses.address_formulas",
