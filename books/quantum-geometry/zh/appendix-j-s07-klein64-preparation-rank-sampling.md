@@ -35,7 +35,7 @@ $$
 
 **整平面的旋转提升。** 冻结定理 [`liftsRotation_iff`](lean:D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.liftsRotation_iff) 给出：每叶 $k\ge1$ 个坐标时，坐标列上的有理线性变换 $(Z,X)\mapsto(cZ-sX,sZ+cX)$ 可由同一个有理正交矩阵在整个输出平面上实现，当且仅当 $c^2+s^2=1$，并且 $k$ 为偶数或 $2(1+c)$ 是有理平方。构造如下（手工推导，与 Lean 证明的路线不必相同）。记 $v=Z+iX$、$B(v)=\begin{pmatrix}Z&X\\X&-Z\end{pmatrix}$。给定有理旋转 $\rho=c+is$（$c^2+s^2=1$），令 $H$ 为复数乘法 $1+\rho$ 的有理矩阵，当 $\rho=-1$ 时改用乘法 $i$。于是 $H^TH=dI_2$，其中 $d=2(1+c)$ 或在 $\rho=-1$ 时为 $1$。直接代入可得 $HB(v)H^{-1}=B(\rho v)$。任何提升除去 $H\otimes I_k$ 后须同时与 $B(1)\otimes I_k$ 和 $B(i)\otimes I_k$ 交换。前者迫使两块之间的非对角块为零，后者迫使两个对角块相等。因此提升必为 $H\otimes C$，正交条件为 $C^TC=d^{-1}I_k$。偶数 $k$ 可用 $k/2$ 个 $H/d$ 作 $C$ 的对角块。奇数 $k$ 时，$(\det C)^2=d^{-k}$ 迫使 $d$ 是有理平方，此时标量矩阵 $C=I_k/\sqrt d$ 即可。四分之一转 $\rho=i$ 给出 $d=2$，故每个奇数 $k$ 都缺少这一整平面的旋转提升。
 
-**为什么是四个坐标（手工推导）。** 偶数 $k$ 能提升每个有理旋转，奇数 $k$ 连四分之一转也不能。冻结定理 [`samePureImage_iff`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage.samePureImage_iff) 说，秩一像与四坐标的秩一像相同的重数恰为 $k=3$ 与 $k=4$。因此，秩一像与四坐标相同且每个有理旋转都可提升的唯一重数是 $k=4$。
+**为什么是四个坐标（手工推导）。** 偶数 $k$ 能提升每个有理旋转，奇数 $k$ 连四分之一转也不能。冻结定理 [`samePureImage_iff`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage.samePureImage_iff) 说，秩一像与四坐标的秩一像相同的重数恰为 $k=3$ 与 $k=4$（两者为何重合，见 [§38.12.6](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md#sec-ch38-12-rational-memory-overhead) 对坐标数的一般计数）。因此，秩一像与四坐标相同且每个有理旋转都可提升的唯一重数是 $k=4$。
 
 圆周上的有理点余量为零，制备秩都是一。以下计数取开圆盘及其对应的开椭圆。完全退相干时 $r=0$，可达域缩为闭线段 $X=0, |Z|\le1$，连端点在内的每个有理输出都可由秩一制备。这时制备秩二的点集为空，椭圆上的采样定律只用于 $r>0$。
 

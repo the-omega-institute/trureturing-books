@@ -42,7 +42,7 @@
    \end{aligned} \tag{38.31.1}
    $$
 
-   在本书 **`MODEL`** 本体论视角下，上述两道精确的 $\mathbb{Z}_2$ 线丛阻碍共同指向同一几何洞察：所谓“把宇宙劈成球内（`0`）与球外（`1`）的双侧封闭球壳”，并不是最底层的独立背景形状，而是局部观察在单张坐标卡上临时挂上二元极性符号 $\sigma \in \{+, -\}$ 时显影出的双层覆盖表象。
+   在本书 **`MODEL`** 本体论视角下，上述两道精确的 $\mathbb{Z}_2$ 线丛阻碍共同指向同一几何洞察：所谓“把宇宙劈成球内（`0`）与球外（`1`）的双侧封闭球壳”，并不是最底层的独立背景形状，而是局部观察在单张坐标卡上临时挂上二元极性符号 $\sigma \in \{+, -\}$ 时显影出的表象。
 
 2. **有理凯莱径向坍缩核算：$r = \frac{1}{3} \mapsto w = +\frac{4}{5}$ 与 $r = 3 \mapsto w = -\frac{4}{5}$ 共享 $\lvert w\rvert = \frac{4}{5}$ 与同轴空间坐标 $\frac{3}{5}$（`手工推导` / `NUM`）**：
    任选有理单位空间轴方向 $\hat{\mathbf{e}} \in S^2(\mathbb{Q})$（具体取第一坐标轴 $\hat{\mathbf{e}}_1 = (1, 0, 0) \in \mathbb{Q}^3$，$\lVert\hat{\mathbf{e}}\rVert^2 = 1$），考察沿该轴的有理径向点 $\mathbf{u}(r) := r\,\hat{\mathbf{e}}$（$r \in \mathbb{Q}_{>0}$）。在[§30.13.1](ch30-s13-cayley-klein-folded-resolution-space-f64.md#sec-ch30-13-1)的无根号凯莱球极映射 $\Phi(\mathbf{u}) = \bigl(w(r),\, x_\parallel(r)\,\hat{\mathbf{e}}\bigr) \in S^3(\mathbb{Q})$ 下，其径向极性分量 $w(r) := \frac{1 - r^2}{1 + r^2}$ 与沿 $\hat{\mathbf{e}}$ 的空间分量 $x_\parallel(r) := \frac{2r}{1 + r^2}$ 对一切非零有理数 $r \in \mathbb{Q}^\times$ 恒满足单位模方 $w(r)^2 + x_\parallel(r)^2 = \frac{(1 - r^2)^2 + 4r^2}{(1 + r^2)^2} \equiv 1$，以及倒数反演关系 $w(1/r) = \frac{1 - r^{-2}}{1 + r^{-2}} = -\frac{1 - r^2}{1 + r^2} = -w(r)$ 与 $x_\parallel(1/r) = \frac{2r^{-1}}{1 + r^{-2}} = \frac{2r}{r^2 + 1} = x_\parallel(r)$。代入互为倒数的典型见证对 $r_{\mathrm{in}} = \frac{1}{3}$ 与 $r_{\mathrm{out}} = 3$：
