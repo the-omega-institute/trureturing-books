@@ -157,9 +157,9 @@ $$
 
 <a id="ch38-bitag-universal-inputs"></a>
 
-**顺时针指令表与固定部分求值器。** 顺时针指令用一个或两个字母替换头下字母，随后移到原来的顺时针后继。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
+**顺时针指令表与固定部分求值器。** 顺时针指令用一个或两个字母替换头下字母。原环还有别的字母时，读头移到原来的顺时针后继。原环只有一个字母时，下一次扫描第一个新写字母。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
 
-[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。对每个程序码与自然数实参，主轨保存相同输出值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)通过投影主轨读取数值，其中底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
+[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
