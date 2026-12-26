@@ -593,58 +593,48 @@ $$
 
 $m$ 增大时它趋于 $a/(1-a)$，可以任意接近 $c^2$。只有八个槽时对手至多七个槽，常数可以略小：浮点计算（`NUM`）里七个槽上等幅纯态的有效权重在 $c=0.3,\ 0.5,\ 0.7,\ 0.9$ 时约为 $0.1915,\ 0.3314,\ 0.5525,\ 0.8359$，对应的 $(a-b)/w$ 的分界约为 $0.0567,\ 0.2199,\ 0.4779,\ 0.8086$，而 $c^2$ 是 $0.09,\ 0.25,\ 0.49,\ 0.81$；对八个槽的随机搜索（`NUM`）没有找到超过这些分界仍然输掉的态。
 
-**判据的阶梯（手工推导）。** 领先必胜可以写成 $\rho_{ii}>\mu(R)$：$R$ 是 $\rho$ 在其余各槽上的主子块，$\mu$ 是上面证上界时用的那个量。它的证明其实只用到 $\mu$ 的三条性质，所以同一个论证给出一族判据。设 $N$ 是半正定矩阵上的连续函数，满足
+**最强的判据（手工推导）。** 领先必胜可以写成 $\rho_{ii}>\mu(R)$：$R$ 是 $\rho$ 在其余各槽上的主子块，$\mu$ 是上面证上界时用的那个量。$\mu(R)$ 不小于 $G(R)$，而换成更小的 $G(R)$ 结论照样成立：只要 $\rho_{ii}>G(R)$，轨道就落进槽 $i$，槽数任意，并且比值 $r=\rho_{ii}/G(R)$ 超出 $1$ 的部分每拍至少乘以一个大于 $1$ 的固定倍数。只看 $\rho_{ii}$ 和 $R$ 的判据里，这是最好的一条：槽 $i$ 与其余的槽没有相干时，$\rho_{ii}\le G(R)$ 的槽 $i$ 不会胜出（上文直和的胜负）。所以给定 $\rho_{ii}$ 和 $R$，不论槽 $i$ 与其余的槽有怎样的相干，轨道都落进槽 $i$，当且仅当 $\rho_{ii}>G(R)$。
 
-1. $N(pR)=pN(R)$（$p\ge0$），$N(X+Y)\le N(X)+N(Y)$；
-2. $N(Q(R))\le N(R)^2$；
-3. $N(R)\ge c^2\lambda_{\max}(R)$，并且对每个向量 $v$ 有 $N(vv^{\!\top})\le\lvert v\rvert^2$。
-
-那么只要 $\rho_{ii}>N(R)$，轨道就落进槽 $i$，并且比值 $\rho_{ii}/N(R)$ 每拍不降。
-
-证明。记 $a=\rho_{ii}$，$v$ 为槽 $i$ 与其余各槽的相干排成的向量，$x=c^2\lvert v\rvert^2$。不归一化的一拍把 $a$ 变成 $a^2+x$，把 $R$ 变成 $Q(R)+c^2vv^{\!\top}$。由三条性质，
+除了上面已有的性质，证明只需要再知道 $G$ 的一条：对半正定的 $X$、$X'$，
 
 $$
-N\bigl(Q(R)+c^2vv^{\!\top}\bigr)\le N(R)^2+x .
+\lvert G(X)-G(X')\rvert\ \le\ \lVert D_\eta^{1/2}(X-X')\rVert ,
 $$
 
-$\rho$ 半正定给出 $vv^{\!\top}\preceq aR$，所以 $\lvert v\rvert^2\le a\lambda_{\max}(R)$，$x\le aN(R)$。当 $a>N(R)$ 且 $x\le aN(R)$ 时
+这里 $D_\eta^{1/2}$ 把非对角元乘以 $\sqrt c$，范数是各元平方和的平方根。由此 $G$ 连续，并且 $G(X+vv^{\!\top})\le G(X)+\lvert v\rvert^2$。
+
+先证一个算子不等式。对半正定的 $X$ 记 $A=D_\eta X$，像线性化一节那样把“乘上 $A$ 再去相干”对称化：对称矩阵 $Y$ 送到 $\mathcal L_X(Y)=D_\eta^{1/2}M$，其中 $M=\tfrac12(AZ+ZA)$，$Z=D_\eta^{1/2}Y$。对内积 $\langle X,Y\rangle=\operatorname{Tr}XY$，$\mathcal L_X$ 自伴、半正定，$\langle Y,\mathcal L_X(Y)\rangle=\operatorname{Tr}(AZ^2)$。有 $\lVert M\rVert\le\lVert AZ\rVert$；$M_{jj}$ 是 $A$ 与 $Z$ 的第 $j$ 列的内积，所以 $M_{jj}^2\le(A^2)_{jj}(Z^2)_{jj}$。于是
 
 $$
-\frac{a^2+x}{N(R)^2+x}\ \ge\ \frac a{N(R)} ,
+\langle Y,\mathcal L_X^2(Y)\rangle=c\lVert M\rVert^2+(1-c)\sum_jM_{jj}^2\ \le\ c\operatorname{Tr}(A^2Z^2)+(1-c)\sum_j(A^2)_{jj}(Z^2)_{jj}=\operatorname{Tr}\bigl(D_\eta(A^2)Z^2\bigr)=\langle Y,\mathcal L_{Q(X)}(Y)\rangle .
 $$
 
-而比值不受归一化影响，所以它每拍不降。（若某一拍 $N(R)=0$，由 3 得 $R=0$，$\rho$ 已经是 $E_{ii}$。）记初始的比值为 $r>1$。取轨道的一个聚点 $\rho^*$，它是闭合帧（“一个只升不降的量”一节），由连续性 $\rho^*_{ii}\ge r\,N(R^*)$。另一方面，由 2 和 3，$\operatorname{Tr}Q^n(R)\le\tfrac7{c^2}N(R)^{2^n}$，所以 $G\le N$。这时 $\rho^*_{ii}>0$（否则 $N(R^*)=0$，$R^*=0$，与迹为一矛盾）。而闭合帧里只要 $R^*\ne0$ 就有 $\rho^*_{ii}\le G(R^*)$：槽 $i$ 与别的槽有相干时，那个槽的对角元与它相同，而 $G(R^*)$ 不小于 $R^*$ 的最大对角元；槽 $i$ 与别的槽都没有相干时，$\rho^*=aE_{ii}\oplus R^*$，闭合帧条件给出 $\tau=a$ 和 $Q(R^*)=\tau R^*$，所以 $G(R^*)=\tau=a$。两种情形都与 $\rho^*_{ii}\ge rG(R^*)$ 矛盾，所以 $R^*=0$，$\rho^*=E_{ii}$。聚点只有这一个，轨道收敛到它。
-
-这一族里已经证明的有三级，第四级只对占两个槽的 $R$ 证明了。
-
-- $N=\mu$。$\mu$ 是几个线性函数的最大值，满足 1；2 是上面证过的 $\mu(Q(R))\le\mu(R)^2$；$\mu(R)\ge c^2\operatorname{Tr}R$，$\mu(vv^{\!\top})\le\lvert v\rvert^2$。条件 $\rho_{ii}>\mu(R)$ 就是 $a>c^2(1-a)+(1-c^2)b$，即 $\ell>0$：这是领先必胜。
-- $N_1(R)=\mu(Q(R))^{1/2}$。展开，
-  $$
-  N_1(R)^2=\max_k\Bigl(c^2\sum_{j,l}(D_\eta R)_{jl}^2+(1-c^2)\sum_l(D_\eta R)_{kl}^2\Bigr) .
-  $$
-  括号里是 $R$ 的各元的一个半正定二次型，所以 $N_1$ 是几个范数的最大值，满足 1。$N_1(Q(R))^2=\mu(Q^2(R))\le\mu(Q(R))^2=N_1(R)^4$，满足 2。$N_1\le\mu$ 给出 3 的后一半；$N_1(R)^2\ge c^2\operatorname{Tr}Q(R)\ge c^2\lambda_{\max}(Q(R))\ge c^4\lambda_{\max}(R)^2$ 给出前一半。所以 $\rho_{ii}>N_1(R)$ 时轨道落进槽 $i$。因为 $N_1\le\mu$，这条判据包含领先必胜。
-- $N_2(R)=\mu(Q^2(R))^{1/4}$。记 $A=D_\eta R$，$d_j=c^2+(1-c^2)\delta_{jk}$。因为 $Q^2(R)=\bigl(D_\eta(A^2)\bigr)^2$，
-  $$
-  N_2(R)^4=\max_k\sum_{j,l}w^{(k)}_{jl}\,(A^2)_{jl}^2,\qquad w^{(k)}_{jl}=\tfrac12(d_j+d_l)\,c^2\ (j\ne l),\quad w^{(k)}_{jj}=d_j .
-  $$
-  取各分量非负的向量 $\gamma=c^2\mathbf 1+\tfrac{1-c^2}2e_k$，则 $j\ne l$ 时 $w^{(k)}_{jl}=\gamma_j\gamma_l$，而 $w^{(k)}_{jj}-\gamma_j^2\ge0$（$j\ne k$ 时是 $c^2(1-c^2)$，$j=k$ 时是 $\tfrac14(1-c^2)(3+c^2)$）。记 $\Gamma=\operatorname{diag}(\gamma)$，于是
-  $$
-  N_2(R)^4=\max_k\Bigl(\operatorname{Tr}\bigl(\Gamma^{1/2}A^2\Gamma^{1/2}\bigr)^2+\sum_j\bigl(w^{(k)}_{jj}-\gamma_j^2\bigr)\lvert Ae_j\rvert^4\Bigr) .
-  $$
-  第一项是 $A\Gamma^{1/2}$ 的沙滕四范数的四次方，第二项是各列长度的四次方的非负组合；两者都是 $R$ 的线性函数的范数的四次方，所以括号的四次方根是范数，$N_2$ 是几个范数的最大值，满足 1。2 和 3 对每个 $N_n$ 都成立（见下一段）。所以 $\rho_{ii}>N_2(R)$ 时轨道落进槽 $i$，这条判据包含前两条。
-- $N_3(R)=\mu(Q^3(R))^{1/8}$，只对占两个槽的 $R$，也就是只占三个槽的 $\rho$。记 $\ell_k(M)=c^2\operatorname{Tr}M+(1-c^2)M_{kk}$，于是 $\mu=\max_k\ell_k$。先证一条引理：设 $F$ 在半正定锥上凸、一次齐次，在锥去掉零点后的一个邻域里取正值、二阶连续可微，并且在 $Q$ 的像上梯度半正定；那么 $R\mapsto F(Q(R))^{1/2}$ 在半正定锥上凸。沿直线 $R+tH$ 记 $A=D_\eta R$，$H'=D_\eta H$，$g(t)=F\bigl((A+tH')^2\bigr)$，$\Omega=\nabla F(A^2)$，则 $g'=2\operatorname{Tr}(\Omega AH')$，$g''\ge2\operatorname{Tr}(\Omega H'^2)$；柯西—施瓦茨不等式和欧拉恒等式 $\operatorname{Tr}(\Omega A^2)=g$ 给出 $g'^2\le4g\operatorname{Tr}(\Omega H'^2)\le2gg''$，所以 $\sqrt g$ 凸。$F=\ell_k$ 满足引理的条件，所以 $\ell_k(Q(R))^{1/2}$ 凸。$\ell_k(Q(R))$ 的梯度是 $K$ 与 $R$ 逐元相乘，其中 $K_{jj}=2d_j$，$K_{jl}=c^2(d_j+d_l)$（$j\ne l$）；记 $\alpha=(1-c^2)x_k$，$\beta=c^2\sum_jx_j$，则 $x^{\!\top}Kx=2c^2(1-c^2)\lvert x\rvert^2+\alpha^2+\beta^2+(\alpha+\beta)^2$，所以 $K$ 正定，由舒尔乘积定理这个梯度半正定。再用一次引理，$\ell_k(Q^2(R))^{1/4}$ 凸；这是 $N_1$、$N_2$ 满足 1 的另一个证明，槽数任意。$R$ 只占两个槽时，$\ell_k(Q^2(R))$ 的梯度是 $2\times2$ 的多项式矩阵，对角元的系数全为正；令 $R_{12}^2=\theta R_{11}R_{22}$（$0\le\theta\le1$），它的行列式等于 $c^2R_{11}R_{22}$ 乘一个多项式，这个多项式关于 $R_{11}/(R_{11}+R_{22})$、$\theta$、$c^2$ 的 $120$ 个伯恩斯坦系数全非负（精确有理计算，[证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1ef5f50c74f42f2a3d7d211237ee49db4067c198/experiments/quantum-geometry/weight-ladder-subadditivity.md)）。所以这个梯度半正定，第三次用引理，$\ell_k(Q^3(R))^{1/8}$ 凸，$N_3$ 是它们的最大值，在占这两个槽的矩阵上满足 1。一拍之后态所占的槽不会增多，所以 $\rho$ 只占三个槽时，上面的证明里每一拍的 $Q(R)$ 与 $c^2vv^{\!\top}$ 都只占其余两个槽，1 只用在它们上。于是对这样的 $\rho$，$\rho_{ii}>N_3(R)$ 时轨道落进槽 $i$，这条判据包含前三条。
-
-一般地令 $N_n(R)=\mu(Q^n(R))^{1/2^n}$，$N_0=\mu$。由 $\mu(Q(R))\le\mu(R)^2$，$N_0\ge N_1\ge N_2\ge\cdots$；由 $\tfrac18\operatorname{Tr}R\le\mu(R)\le\operatorname{Tr}R$，极限是 $G(R)$。每个 $N_n$ 都满足 2 和 3：$N_n(Q(R))=N_{n+1}(R)^2\le N_n(R)^2$，$N_n\ge G\ge c^2\lambda_{\max}$，$N_n(vv^{\!\top})\le\mu(vv^{\!\top})\le\lvert v\rvert^2$。缺的只是 1 里的次可加：$n\ge3$ 时，除了上面占两个槽的 $N_3$，它没有证明（见本页末尾）。
-
-把 $\mu$ 换成最大本征值，得到另一条阶梯 $S_n(R)=\lambda_{\max}(Q^n(R))^{1/2^n}$。由 $\lambda_{\max}(Q(R))\le\lambda_{\max}(R)^2$ 和 $\lambda_{\max}\le\operatorname{Tr}\le8\lambda_{\max}$，它同样单调降到 $G(R)$；$S_n(Q(R))=S_{n+1}(R)^2\le S_n(R)^2$，$S_n\ge G\ge c^2\lambda_{\max}$，$S_n(vv^{\!\top})\le\lvert v\rvert^2$，所以同样满足 2 和 3。其中 $S_2$ 也是范数：$S_2(R)^2=\lambda_{\max}\bigl(D_\eta(A^2)\bigr)$，而对单位向量 $z$，
+记 $s(X)$ 为 $\mathcal L_X$ 的最大特征值。上式给出 $s(X)^2\le s(Q(X))$；又 $s(X)\le\lambda_{\max}(A)\le\operatorname{Tr}X$，所以 $s(X)^{2^n}\le\operatorname{Tr}Q^n(X)$，$s(X)\le G(X)$。再沿线段 $X_0=X+tY$（$Y=X'-X$，$0\le t\le1$）对 $t$ 求导，记作一点。$X_j=Q^j(X_0)$ 满足 $D_\eta^{1/2}\dot X_{j+1}=2\mathcal L_{X_j}(D_\eta^{1/2}\dot X_j)$，而 $s(X_j)\le G(X_j)=G(X_0)^{2^j}$，连乘得
 
 $$
-z^{\!\top}D_\eta(A^2)\,z=c\,\lvert Az\rvert^2+(1-c)\sum_kz_k^2\,\lvert Ae_k\rvert^2 ,
+\lVert D_\eta^{1/2}\dot X_n\rVert\ \le\ 2^n\,G(X_0)^{2^n-1}\,\lVert D_\eta^{1/2}Y\rVert .
 $$
 
-右边是 $R$ 的各元的半正定二次型，所以 $S_2$ 是一族范数的上确界。$N_2$ 与 $S_2$ 互不包含：$R$ 是对角矩阵时 $S_2(R)$ 就是最大对角元，等于 $G(R)$，而 $N_2(R)$ 不小于它，$R$ 有两个以上非零对角元时严格更大；下面的例子里则是 $N_2$ 更小。所以已经证明的判据合起来是 $\rho_{ii}>\min\{N_2(R),\,S_2(R)\}$；$\rho$ 只占三个槽时，其中的 $N_2$ 可以换成 $N_3$。
+令 $\Phi_n=\lVert D_\eta^{1/2}X_n\rVert^{1/2^n}$。由 $\operatorname{Tr}X_{n+1}\le\lVert D_\eta^{1/2}X_n\rVert^2\le(\operatorname{Tr}X_n)^2$，$\Phi_n\ge G(X_0)$，并且 $\Phi_n\to G(X_0)$。所以 $\lvert\dot\Phi_n\rvert\le\bigl(G(X_0)/\Phi_n\bigr)^{2^n-1}\lVert D_\eta^{1/2}Y\rVert\le\lVert D_\eta^{1/2}Y\rVert$。在线段上积分，令 $n\to\infty$，就得到那条性质。
 
-例：“落进哪个槽随强度而变”里三个槽的 $\rho$，看第三槽，$a=\tfrac{10}{23}$，$R=\tfrac1{23}\bigl(\begin{smallmatrix}9&6\\6&4\end{smallmatrix}\bigr)$。领先必胜管到 $c<\tfrac12$。算出 $23^2N_1(R)^2=81+52c^2+36c^4$，$N_1$ 的判据是 $36c^4+52c^2<19$，即 $c<0.5497$。$23^4N_2(R)^4=6561+6088c^2+8532c^4+7380c^6$，$N_2$ 的判据是 $7380c^6+8532c^4+6088c^2<3439$，即 $c<0.5885$。$S_2$ 的判据是 $399c^4+309c^2<133$，即 $c<0.5549$。$23^8N_3(R)^8=43046721+76593040c^2+131442408c^4+148430340c^6+213693588c^8+170985168c^{10}+31539456c^{12}$，$N_3$ 的判据是 $31539456c^{12}+170985168c^{10}+213693588c^8+148430340c^6+131442408c^4+76593040c^2<56953279$，即 $c<0.6021$；这里 $\rho$ 只占三个槽，所以这条判据已经证明。浮点计算（`NUM`）里，没有证明的 $N_4$、$N_5$ 给出的分界约为 $0.6053$、$0.6058$，极限 $G$ 约为 $0.6059$；真正的分界约在 $0.6426$。
+现在证判据。记 $a=\rho_{ii}$，$g=G(R)$，$r=a/g$，$\lambda=\lambda_{\max}(R)$，$m$ 为其余的槽里带权重的槽数，$v$ 为槽 $i$ 与其余各槽的相干排成的向量，$x=c^2\lvert v\rvert^2$。不归一化的一拍把 $a$ 变成 $a^2+x$，把 $R$ 变成 $Q(R)+c^2vv^{\!\top}$，而 $G\bigl(Q(R)+c^2vv^{\!\top}\bigr)\le g^2+x$。$x$ 也有上界。设 $\psi$ 是 $R$ 的属于 $\lambda$ 的单位特征向量，$R\succeq\lambda\psi\psi^{\!\top}$ 给出 $R_{kk}\ge\lambda\psi_k^2$，所以 $\lambda_{\max}(D_\eta R)\ge c\lambda+(1-c)\sum_k\psi_k^2R_{kk}\ge c_m\lambda$，$c_m=c+\tfrac{1-c}m$；像上面证 $c^2\lambda_{\max}\le G$ 那样迭代，得 $g\ge c_m^2\lambda$。$\rho$ 半正定给出 $vv^{\!\top}\preceq aR$，所以 $\lvert v\rvert^2\le a\lambda$，$x\le\kappa ag$，$\kappa=(c/c_m)^2<1$。$a>g$ 时 $(a^2+x)/(g^2+x)$ 随 $x$ 递减，归一化又不改变比值，所以一拍之后的比值 $r'$ 满足
+
+$$
+r'\ \ge\ \frac{a^2+\kappa ag}{g^2+\kappa ag}=\frac{r(r+\kappa)}{1+\kappa r},\qquad r'-1\ \ge\ \frac{r+1}{1+\kappa r}\,(r-1)\ \ge\ \frac2{1+\kappa}\,(r-1) .
+$$
+
+所以 $r$ 趋于无穷（若某一拍 $R=0$，$\rho$ 已经是 $E_{ii}$）。又 $\operatorname{Tr}R\le mG(R)$，所以其余各槽的总权重至多是 $m/r$，趋于零，轨道收敛到 $E_{ii}$。这个证明不用闭合帧的分类，也不用收敛结论。它还给出过渡期的上界：从 $1<r_0<m$ 出发，至多 $\log\tfrac{m-1}{r_0-1}\big/\log\tfrac2{1+\kappa}$ 拍（向上取整）后 $r\ge m$，槽 $i$ 的权重不低于一半。
+
+**判据的阶梯（手工推导）。** 用这条判据不必知道 $G(R)$ 的精确值，从上面逼近就行。令 $N_n(R)=\mu(Q^n(R))^{1/2^n}$，$S_n(R)=\lambda_{\max}(Q^n(R))^{1/2^n}$。$\mu$ 与 $\lambda_{\max}$ 在 $Q$ 下都不超过自己的平方，又都在 $\operatorname{Tr}R$ 的一个固定的正倍数与 $\operatorname{Tr}R$ 之间，所以两列都单调下降，极限都是 $G(R)$。于是只要有一个 $n$ 使 $\rho_{ii}>N_n(R)$ 或 $\rho_{ii}>S_n(R)$，轨道就落进槽 $i$；而 $\rho_{ii}>G(R)$ 时这样的 $n$ 一定存在。$N_0=\mu$，所以第一级就是领先必胜。两列互不包含：$R$ 是对角矩阵时 $S_n(R)$ 就是最大对角元，等于 $G(R)$，而 $R$ 有两个以上非零对角元时 $N_n(R)$ 严格更大；下面的例子里，$c=\tfrac12$ 时则是 $N_2$ 小于 $S_2$。
+
+例：“落进哪个槽随强度而变”里三个槽的 $\rho$，看第三槽，$a=\tfrac{10}{23}$，$R=\tfrac1{23}\bigl(\begin{smallmatrix}9&6\\6&4\end{smallmatrix}\bigr)$。领先必胜管到 $c<\tfrac12$。算出 $23^2N_1(R)^2=81+52c^2+36c^4$，$N_1$ 的判据是 $36c^4+52c^2<19$，即 $c<0.5497$。$23^4N_2(R)^4=6561+6088c^2+8532c^4+7380c^6$，$N_2$ 的判据是 $7380c^6+8532c^4+6088c^2<3439$，即 $c<0.5885$。$S_2$ 的判据是 $399c^4+309c^2<133$，即 $c<0.5549$。$N_3$、$N_4$、$N_5$ 依次管到 $c<0.6021$、$c<0.6052$、$c<0.6058$；极限 $G$ 管到 $c<0.6059$，在 $c=0.6060$ 已经不成立（精确有理计算）。真正的换边更靠后：$c=0.6426$ 时轨道仍落进第三槽，$c=0.6427$ 时落进第一槽（精确有理计算）。所以 $c=0.6426$ 时 $\rho_{33}<G(R)$ 而第三槽仍然胜出：它与别的槽的相干帮了它。
+
+**哪些级次可加。** 上面的证明用不着 $N_n(X+Y)\le N_n(X)+N_n(Y)$。这条不等式成立到哪一级，要看槽数：$N_1$、$N_2$ 对任意槽数都成立；两个槽上每个 $N_n$ 和 $G$ 都成立；三个槽上 $N_3$ 成立；四个以上的槽上，对每个 $0<c<1$，$G$ 和 $n\ge4$ 的每个 $N_n$ 都不成立；$N_3$ 在五个以上的槽上对每个 $0<c<1$ 不成立，在四个槽上对每个 $0<c<0.7107$ 不成立。下面记 $u=c^2$，$\ell_k(M)=u\operatorname{Tr}M+(1-u)M_{kk}$，于是 $\mu=\max_k\ell_k$；$A=D_\eta R$，$d_j=u+(1-u)\delta_{jk}$。
+
+- 任意槽数（手工推导）。$N_1$、$N_2$ 是几个范数的最大值。$N_1(R)^2=\max_k\bigl(u\sum_{j,l}A_{jl}^2+(1-u)\sum_lA_{kl}^2\bigr)$，括号里是 $R$ 的各元的半正定二次型。$N_2(R)^4=\max_k\sum_{j,l}w_{jl}(A^2)_{jl}^2$，$w_{jl}=\tfrac12(d_j+d_l)u$（$j\ne l$），$w_{jj}=d_j$。取 $\gamma=u\mathbf 1+\tfrac{1-u}2e_k$，$\Gamma=\operatorname{diag}(\gamma)$，则 $j\ne l$ 时 $w_{jl}=\gamma_j\gamma_l$，而 $w_{jj}-\gamma_j^2\ge0$（$j\ne k$ 时是 $u(1-u)$，$j=k$ 时是 $\tfrac14(1-u)(3+u)$）。所以那个和等于 $\operatorname{Tr}\bigl(\Gamma^{1/2}A^2\Gamma^{1/2}\bigr)^2+\sum_j(w_{jj}-\gamma_j^2)\lvert Ae_j\rvert^4$：第一项是 $A\Gamma^{1/2}$ 的沙滕四范数的四次方，第二项是各列长度的四次方的非负组合。
+- 两个槽（手工推导）。先证一条引理：设 $F$ 在半正定锥上凸、一次齐次，在锥去掉零点后的一个邻域里取正值、二阶连续可微，并且在 $Q$ 的像上梯度半正定；那么 $R\mapsto F(Q(R))^{1/2}$ 在半正定锥上凸。沿直线 $R+tH$ 记 $H'=D_\eta H$，$g(t)=F\bigl((A+tH')^2\bigr)$，$\Omega=\nabla F(A^2)$，则 $g'=2\operatorname{Tr}(\Omega AH')$，$g''\ge2\operatorname{Tr}(\Omega H'^2)$；柯西—施瓦茨不等式和欧拉恒等式 $\operatorname{Tr}(\Omega A^2)=g$ 给出 $g'^2\le4g\operatorname{Tr}(\Omega H'^2)\le2gg''$，所以 $\sqrt g$ 凸。从 $F=\ell_k$ 起逐级用它，只要每一级的梯度在 $Q$ 的像上半正定，$\ell_k(Q^n(R))^{1/2^n}$ 就全是凸函数，它们的最大值 $N_n$ 次可加，极限 $G$ 也次可加。设 $\Omega$ 是 $\ell_k(Q^n(\cdot))$ 在 $Q(R)$ 处的梯度，下一级在 $R$ 处的梯度就是 $\Omega'=D_\eta(A\Omega+\Omega A)$。翻转一个槽的符号不影响结论，所以设 $R_{12}\ge0$；记 $U$、$V$ 为 $A\Omega+\Omega A$ 与 $A\Omega-\Omega A$ 的 $(1,2)$ 元，则 $\det\Omega'=4\det A\det\Omega+(1-u)U^2-V^2$。所以只要证 $\Omega$ 的各元非负并且 $\lvert V\rvert\le(1-u)U$。$n=0$ 时 $\lvert V\rvert=(1-u)A_{12}$，$U=(1+u)A_{12}$。往上一级，设 $R=Q(W)$，$B=D_\eta W$，用 $B$、$\Omega'$ 算出的两个量是 $U'=c\operatorname{Tr}(B)\,U+2B_{12}(A_{11}\Omega_{11}+A_{22}\Omega_{22}+2A_{12}\Omega_{12})$ 和 $V'=c\,\tfrac{\operatorname{Tr}A}{\operatorname{Tr}B}\,V-2(1-u)B_{12}(A_{11}\Omega_{11}-A_{22}\Omega_{22})$；由 $\operatorname{Tr}A=\operatorname{Tr}B^2\le(\operatorname{Tr}B)^2$，$\lvert V'\rvert\le(1-u)U'$。
+- 三个槽（手工推导，其中八份系数证书由精确有理计算核对，[证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12563b4b3de75bda284092920d6d640e64f68d97/experiments/quantum-geometry/weight-ladder-slots.md)）。$\ell_k(Q^2(R))$ 的梯度在 $Q$ 的像上可以不半正定，$c=\tfrac1{20}$ 时有例子（[补充说明](https://github.com/the-omega-institute/trureturing-experiments/blob/1ef5f50c74f42f2a3d7d211237ee49db4067c198/experiments/quantum-geometry/weight-ladder-three-slot-gradient.md)），引理用不上。改为直接证 $\ell_k(Q^3(R))$ 的二阶变分非负。它是三个二次型的和，后两个非负；第一个只在一小块区域里可能为负，在那里由第二个补足。剩下的正定性归结为八个多项式的正性，各有一份系数证书。
+- 四个以上的槽（手工推导，多项式恒等式和系数由[同一份程序](https://github.com/the-omega-institute/trureturing-experiments/blob/12563b4b3de75bda284092920d6d640e64f68d97/experiments/quantum-geometry/replay/weight-ladder-slots-certificate.py)核对）。让一个槽几乎占有全部权重：$X=\left(\begin{smallmatrix}1&\varepsilon v^{\!\top}\\\varepsilon v&R\end{smallmatrix}\right)$，$R$ 在其余三个槽上，各元很小。记 $q=c^2/2$，$A_0=D_\eta R$，$A_{j+1}=D_\eta(A_j^2)$，$\Pi_j=(\mathbf 1+A_{j-1})\cdots(\mathbf 1+A_0)$，沿轨道逐拍展开得 $G(X)=1+\varepsilon^2f(v,R)+O(\varepsilon^4)$，$f(v,R)=\sum_{j\ge0}q^{j+1}\lvert\Pi_jv\rvert^2$（$R=0$ 时就是主导槽附近的展开里的 $\tfrac{c^2}{2-c^2}\lvert v\rvert^2$）。$G$ 若次可加，$f$ 就必须是 $(v,R)$ 的凸函数。取 $v=(1,-c^2\delta,0)$，$R=\delta\left(\begin{smallmatrix}2&1&0\\1&2&1\\0&1&2\end{smallmatrix}\right)$，让 $v_3$、$R_{13}$、$R_{33}$ 分别以速度 $\tfrac12c^5\delta^2$、$-\tfrac12c^4(4-3c)\delta^2$、$1$ 变动，$f$ 的二阶导数是 $-\tfrac1{32}c^{13}(1-c)\bigl(2P_0+TcP_1\bigr)\delta^4+O(\delta^5)$，这里 $T=\tfrac1{1-q}$，$P_0=8+22c-18c^2-33c^3+27c^4$，$P_1=-12+12c+20c^2-12c^3-33c^4+27c^5$；$0<c<1$、$0\le T\le2$ 时括号恒为正（对 $T$ 是一次的，两端 $T=0,2$ 处的伯恩斯坦系数全为正）。所以 $\delta$ 小时 $f$ 不凸。$n\ge4$ 的 $N_n$ 有同样的展开，$T$ 换成 $1+q+\cdots+q^{n-4}+c^2q^{n-4}\le1+c^2$，另多出不带 $\varepsilon^2$ 的一项 $O(\delta^{2^n})$；步长取 $\delta^3$、$\varepsilon^2=\delta^5$ 时它可以忽略。这样得到的超出极小。大一些的例子：$c=\tfrac35$ 时，$X_1=\left(\begin{smallmatrix}10&4&4&-8\\4&11&-5&1\\4&-5&11&1\\-8&1&1&20\end{smallmatrix}\right)$ 与 $X_2=\left(\begin{smallmatrix}10&4&4&-8\\4&5&5&1\\4&5&5&1\\-8&1&1&20\end{smallmatrix}\right)$ 使 $G$ 和 $n\ge5$ 的每个 $N_n$ 在 $X_1+X_2$ 处的值大于在 $X_1$、$X_2$ 处的值之和，相对超出在 $n=5$ 时约 $1.9\times10^{-8}$，$n=7,\dots,13$ 时约 $2.3\times10^{-8}$（精确有理计算）。补空槽不改变 $N_n$ 和 $G$，所以槽数更多时也一样。$N_3$ 用另一种极限：给正定的 $M$ 添一个槽，权重是 $(2+\sigma)\tau$，与 $M$ 的相干是 $\tau(y+\sigma\tau y')$，$\sigma=0,\pm1$。设 $M$ 的第一个对角元在三拍以后严格最大。$\tau\to0$ 时，$\ell_1(Q^3(\cdot))$ 在 $\sigma=\pm1$ 处的两个值之和，减去 $\sigma=0$ 处的值的两倍，等于 $2\tau^4K(y',y)+O(\tau^5)$，$K$ 是由 $M$ 和 $c$ 决定的二次型；$K$ 有负方向时 $N_3$ 就不次可加。四个槽取 $M=\left(\begin{smallmatrix}1&\varepsilon&\zeta\\\varepsilon&2\varepsilon^2&\varepsilon^2\\\zeta&\varepsilon^2&2\varepsilon^2\end{smallmatrix}\right)$，$\zeta=-c\varepsilon^3+\nu\varepsilon^5$：$\varepsilon$ 小时 $K$ 的矩阵的行列式的主项是 $\nu$ 的二次多项式，对每个 $0<c<c_2$ 都有 $\nu$ 使它为负，$c_2=0.71071\ldots$ 是一个十五次整系数多项式在 $(0,1)$ 里的唯一根。五个槽取 $M=\left(\begin{smallmatrix}ff^{\!\top}+\varepsilon\mathbf 1&\varepsilon g\\\varepsilon g^{\!\top}&10\varepsilon\end{smallmatrix}\right)$，$f=(1,s,s)$，$g=(-2s,1,1)$：对每个 $\tfrac7{10}\le c<1$，$s<1$ 足够接近 $1$、$\varepsilon$ 足够小时 $K$ 有负方向。所以 $N_3$ 在四个槽上对每个 $0<c<c_2$ 都不次可加，在五个以上的槽上对每个 $0<c<1$ 都不次可加；$K$ 的公式和两个行列式在[同一份证明](https://github.com/the-omega-institute/trureturing-experiments/blob/12563b4b3de75bda284092920d6d640e64f68d97/experiments/quantum-geometry/weight-ladder-slots.md)里。
 
 ## 骨架：以八个槽为顶点的单纯形
 
@@ -806,7 +796,7 @@ $$
 
 **两值情形的闭合帧（手工推导）。** 分类情形（类内 $1$、类间 $c=1-\eta$）里闭合帧可以全部写出。记 $P(\rho)$ 为 $\rho$ 的分块对角部分（各类之内的块留下，类与类之间的块清零），则 $\sigma=c\rho+\eta P(\rho)$，与第一节同样的代数给出 $P(\rho)=\sigma(\tau-c\sigma)/(\tau\eta)$，是 $\sigma$ 的多项式，所以闭合帧与自己的分块对角部分交换。在每一类里转动基，使 $\rho$ 的各对角块成为对角矩阵，则 $P(\rho)=\operatorname{diag}(\rho)$，$\rho$ 就是前面各节（均匀去相干）的一个闭合帧，并且类内没有相干。反过来，这样的态连同它们的类内转动都是闭合帧。
 
-有效权重一节的定义和结论对任意的 $C$ 照搬，$Q(R)=(C\circ R)^2$：$\beta\le G\le\lambda_{\max}$ 仍然成立（上界用舒尔乘积定理，$C\circ R\preceq\lambda_{\max}(R)\,I$），直和的胜负也照旧。特别地，各类之间没有相干的态，块的最大本征值最大的那一类胜出（这样的类唯一时），归宿是那个块的最大本征矢对应的纯态（该本征值单重时）。
+有效权重一节的定义和结论对任意的 $C$ 照搬，$Q(R)=(C\circ R)^2$：$\beta\le G\le\lambda_{\max}$ 仍然成立（上界用舒尔乘积定理，$C\circ R\preceq\lambda_{\max}(R)\,I$），直和的胜负也照旧。最强的判据和判据的阶梯不在此列：它们的证明用到各对槽的保留率相同；一般的 $C$ 下 $\rho_{ii}>G(R)$ 是否仍然充分，没有判定。特别地，各类之间没有相干的态，块的最大本征值最大的那一类胜出（这样的类唯一时），归宿是那个块的最大本征矢对应的纯态（该本征值单重时）。
 
 **几个例子。**
 
@@ -990,11 +980,11 @@ $$
 
 ## 尚未证明的部分
 
-- 落进哪一个槽，只有充分条件（过半必胜、领先必胜和判据的阶梯）和直和态的精确规则（有效权重），没有完整的规则。上文三个槽的例子里，领先必胜管到 $c<\tfrac12$，判据的阶梯里已经证明的 $N_3$ 管到 $c<0.6021$；浮点实验（`NUM`）里真正的分界约在 $c\approx0.6426$：六十位浮点迭代在 $c=0.1,\ 0.3,\ 0.5,\ 0.6$ 落到第三槽，在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 落到第一槽。八个吸引域之间的界面只在棱上的鞍点附近定到了二阶（骨架一节），整体的形状没有刻画。
-- 判据的阶梯里，$N_n$ 在 $n\ge3$ 时是否次可加，只对 $n=3$ 和占两个槽的 $R$ 有证明。那里的引理要求前一级各片 $\ell_k(Q^{n-1}(R))$ 的梯度在 $Q$ 的像上半正定。$R$ 占两个槽、$n-1\ge3$ 时这一条没有证明，每一级都成立就得到两个槽上的每个 $N_n$ 和 $G$；同一份复算在随机取的有理点上精确检验了它（`NUM`：对 $n-1=3,4,5,6$ 共两千九百个点），没有找到反例。槽多于两个时这一条不成立。$R$ 占三个槽、$n-1=2$ 时，$c=\tfrac1{20}$ 下有正定的有理矩阵 $X_0$，使生效的那一片在 $Q(X_0)$ 处的梯度行列式为负；$Q$ 在 $X_0$ 附近是局部微分同胚，所以三个槽上的 $N_2$ 在 $Q$ 的像里不单调（精确有理计算，[补充说明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1ef5f50c74f42f2a3d7d211237ee49db4067c198/experiments/quantum-geometry/weight-ladder-three-slot-gradient.md)）。这样的点很难碰到：把 $X_0$ 的一个非对角元相对改动不到十万分之三，梯度就重新正定；补充复算在 $c$ 取 $0.011$ 到 $0.110$ 之间找到六百个这样的点（`NUM`），都是一个大槽、一个与它强相关的小槽，再加一个耦合要调得很准的更小的槽，而同一份复算随机取的三千个有理点一个也没有碰到。$c=\tfrac15$、四个槽时的 $N_2$ 和 $c=\tfrac{21}{50}$、三个槽时的 $N_3$，也都有 $Q$ 的像里的有理矩阵 $X\preceq X'$ 使 $N(X')<N(X)$（精确有理计算，同一份复算）。这些例子都不是次可加的反例，只说明那里要用别的论证：在那六百个点上，$N_3$ 生效的那一片的黑塞矩阵仍然半正定（精确有理计算），三个槽上的 $N_3$ 是否次可加仍未判定。浮点检验（`NUM`）里，四万对随机取的半正定矩阵（维数至多六，各种强度）对 $n=3,4,5$ 都没有找到反例；对极限 $G$，三万对随机矩阵和六十次爬山搜索也没有。如果每个 $N_n$ 都次可加，$G$ 就次可加，判据取到最强的形式：只要 $\rho_{ii}>G(R)$，轨道就落进槽 $i$。对直和态这个条件已经是充要的（有效权重一节）；直接的浮点检验（`NUM`）里，$3566$ 个满足条件的随机态（三到六个槽）全部落进槽 $i$。有相干时反过来不成立：与槽 $i$ 的相干对槽 $i$ 有利，有的态 $\rho_{ii}<G(R)$ 而槽 $i$ 仍然胜出。
+- 落进哪一个槽，没有完整的规则。槽与槽之间没有相干时，有效权重精确地定出胜负；有相干时只有一个充分条件 $\rho_{ii}>G(R)$（最强的判据），它包含过半必胜和领先必胜，在只看 $\rho_{ii}$ 和 $R$ 的条件里不能再放宽。$\rho_{ii}\le G(R)$ 而槽 $i$ 仍然胜出的态没有刻画，这时胜负取决于槽 $i$ 与其余的槽的相干。上文三个槽的例子里，这个条件管到 $c<0.6059$；$c=0.6426$ 时仍是第三槽胜出，$c=0.6427$ 时是第一槽（精确有理计算），六十位浮点迭代在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 都落到第一槽（`NUM`）。八个吸引域之间的界面只在棱上的鞍点附近定到了二阶（骨架一节），整体的形状没有刻画。
+- 三个槽上，$n\ge4$ 的 $N_n$ 和 $G$ 是否次可加，没有判定；判据用不着它。浮点检验（`NUM`）没有找到反例：对 $n=4,5,6,8$ 各取一千二百万个随机的半正定矩阵和强度，再从最接近失效的点出发爬山；另在一个槽的权重趋于零的极限下对 $n=2,\dots,8$ 各取一百五十万个点。生效的那一片 $\ell_k(Q^n(R))$ 的黑塞矩阵都没有负特征值。四个槽上，$c\ge c_2=0.71071\ldots$ 时 $N_3$ 是否次可加也没有判定。在上文那种极限下的网格搜索（`NUM`）在 $c=0.75$ 和 $c=0.9$ 没有找到反例；四个槽都带权重的态没有查清。
 - 半保留率时，七槽秩三的无对称限制问题 $X(\mathbb Q)\ne\varnothing$ 仍开放。正维实固定分支的更高拓扑与有理点分布也有待刻画。
 - 一般的去相干矩阵下，稳定的闭合帧已在一般的去相干一节定出，但闭合帧的完整分类没有做。
-- 收敛结论不给出过渡期的长短：初态越靠近不稳定的闭合帧，停留的拍数越多，没有统一的上界。满足领先必胜条件的初态例外，上文给了显式上界。过渡期之后的速度是知道的：某个槽过半以后，过半必胜给出 $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_n-1)(1-c^2)a_n\bigr)$，括号里的因子随 $a_n\to1$ 趋于 $c^2$，所以对任何 $\kappa>c^2$，从某一拍起 $1-a_{n+1}\le\kappa(1-a_n)$。零测的例外集（落到不稳定闭合帧的初态）没有刻画。浮点实验（`NUM`）里，$2000$ 个随机混合态（维数至多八，每个至多两万拍）全部收敛到对角槽，与上文几乎所有初态落进对角槽的结论一致。
+- 收敛结论不给出过渡期的长短：初态越靠近不稳定的闭合帧，停留的拍数越多，没有统一的上界。满足 $\rho_{ii}>G(R)$ 的初态例外，上文给了显式上界。过渡期之后的速度是知道的：某个槽过半以后，过半必胜给出 $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_n-1)(1-c^2)a_n\bigr)$，括号里的因子随 $a_n\to1$ 趋于 $c^2$，所以对任何 $\kappa>c^2$，从某一拍起 $1-a_{n+1}\le\kappa(1-a_n)$。零测的例外集（落到不稳定闭合帧的初态）没有刻画。浮点实验（`NUM`）里，$2000$ 个随机混合态（维数至多八，每个至多两万拍）全部收敛到对角槽，与上文几乎所有初态落进对角槽的结论一致。
 - 记录链在三个以上的槽里，落点概率没有封闭式；领先的槽的落点概率是否总不小于它的玻恩权重，只在两个槽时证明了。浮点检验（`NUM`）里没有找到反例：三个槽时在截断的格点上解调和方程，$c$ 取 $0.05$ 到 $0.95$ 的九个值，权重取遍最小权重不低于 $10^{-3}$ 的格点，最大的槽的落点概率处处高于它的玻恩权重，最小的槽处处低于；四、五、八个槽时各种形状的权重上的蒙特卡罗（每组四十万条）也没有反例。
 
 [推导与复核记录](https://github.com/the-omega-institute/trureturing-books/issues/7381)
