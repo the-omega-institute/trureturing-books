@@ -875,6 +875,12 @@ $$
 
 在上文的五行覆盖中，轴 $0$、$1$ 要求 $014$ 分别与 $023$、$123$ 相邻。轴 $2$、$3$ 的非成员行对又要求它与 $34$、$24$ 相邻。四个必邻行排除了该覆盖的两次变化行序。这个判据用到了每个模式较小一侧的行数限制。两侧都更大时，排序要满足整个成员集合在圆周上的连续性。 一般的圆周连续一性质可参阅 [Fink、Pfretzschner 与 Rutter，第 1–2 节](https://arxiv.org/abs/2106.14805)。
 
+::: {.theorem #thm-ch38-threshold-three-neighbors lean="D5/S3/Combinatorics/Polycubes/IntervalThresholdObstruction.threshold_three_extensions_obstruct_two_changes" title="三种单轴扩张迫使成员位变化三次"}
+固定非负整数轴权重和配额。设 $X$ 未达配额，且 $X$ 外有三条不同的轴，分别单独加入时都能使它获胜。若某个极小获胜行包含这三条轴，则在极小获胜行的任意完整排列中，这三列成员位至少有一列沿排列变化三次或更多。行可以重复列出。
+:::
+
+三个扩张各给出一个极小获胜行，在所选三列上的限制为 $100,010,001$。第四行给出 $111$，在两次变化的约束下，它需要三个环邻居。该模式的转置是 [Safe 定理 6](https://arxiv.org/abs/1611.02216) 中逐行取补的三环障碍。例如，权重为 $(1,1,1,1,5,5,10,2)$、配额为 $12$ 时，未达配额的集合 $\{6\}$ 与极小获胜行 $\{4,5,7\}$ 给出这一障碍。对允许两次变化行序的阈值覆盖，实松弛是否会改变取整后的时刻，仍是开放问题。
+
 给定两次变化行序后，两个线性规划就能恢复整个整数计数盒上的分数。记 $o_i$ 为第 $i$ 行的原偏移，$c_g$ 为组 $g$ 的轴数乘以 $\lfloor r/2\rfloor$。若根行不属于该组的成员模式，就把计数 $x_g$ 反射为 $y_g=c_g-x_g$，否则取 $y_g=x_g$。记代入后的行偏移为 $o'_i$。第 $i$ 行与根行在组 $g$ 的成员位不同时，令 $B_{ig}=1$，否则令 $B_{ig}=0$。该行分数为 $o'_i+2\sum_g y_g-4(By)_i$。各行偏移同奇偶，记 $p=o_0\bmod 2$。
 
 ::: {.theorem #thm-ch38-interval-grouped-score lean="D5/S3/Combinatorics/Polycubes/IntervalGroupedScore.grouped_best_eq_residue_max" title="两个区间线性规划恢复精确的分组分数"}
