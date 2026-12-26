@@ -208,29 +208,39 @@ $$
 
 （取反号记法 $A := -a$ 即写成 $(1 - \alpha A)\,x = \bigl(1 + (1 - \alpha)A\bigr)\,x_0$，两种记号代数全同）。由于 $a$ 纯虚，去分母后对应 $1 + \alpha a$ 的整四元数左因子具有严格正标量部 $q\cdot a.\mathrm{den} > 0$，其平方范数严格非零，因而可用共轭左乘再除以模方显式构造出对一切有限有理权重 $\alpha$ 恒有定义的精确有理步 `alphaSample α a x₀`。以下零公理内核定理对任意有限步幅与任意有限有理权重精确刻画了模方漂移：
 
-::: {.theorem #thm-ch07-alpha-sampling-norm-drift title="球面有限步的 $\alpha$-采样范数漂移恒等式" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift"}
-设 $\alpha \in \mathrm{IntRatio}$ 为任意有限有理采样权重（$\alpha.\mathrm{Finite}$），$a \in \mathrm{RationalQuaternion}$ 为纯虚有理四元数生成元（$a.\mathrm{num}.w = 0$），$x_0 \in \mathrm{RationalQuaternion}$ 为单位初始四元数（$x_0.\mathrm{IsUnit}$，即 $\lVert x_0\rVert^2 \equiv 1$）。记 $x := \operatorname{alphaSample}(\alpha, a, x_0)$ 为离散切步方程 $(1 + \alpha a)\,x = \bigl(1 - (1 - \alpha)a\bigr)\,x_0$ 的显式有理解。则在零公理等价关系 `Omega.IntRatio.Equivalent` 下，一步演化后的平方范数漂移精确满足
+::: {.theorem #thm-ch07-alpha-sampling-norm-drift title="有限步的 $\alpha$-采样范数漂移恒等式" lean="D5/S3/Quantum/AURICOmega/RationalSpinor/WeightedStepNormDrift.weighted_step_norm_drift D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift"}
+设 $\alpha \in \mathrm{IntRatio}$ 为任意有限有理采样权重（$\alpha.\mathrm{Finite}$），$a \in \mathrm{RationalQuaternion}$ 为纯虚有理四元数生成元（$a.\mathrm{num}.w = 0$），$x_0 \in \mathrm{RationalQuaternion}$ 的模方任意。以下等式均按 `Omega.IntRatio.Equivalent` 理解。
 
-$$
-\lVert x\rVert^2 - 1 \;\equiv\; (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
-$$
+1. **任意初态**（[`weighted_step_norm_drift`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/WeightedStepNormDrift.weighted_step_norm_drift)）：若 $x \in \mathrm{RationalQuaternion}$ 满足离散切步方程 $(1 + \alpha a)\,x = \bigl(1 - (1 - \alpha)a\bigr)\,x_0$，则
+
+   $$
+   \lVert x\rVert^2 - \lVert x_0\rVert^2 \;\equiv\; (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+   $$
+
+2. **单位初态的显式步**（[`alpha_sampling_norm_drift`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift)）：若 $x_0.\mathrm{IsUnit}$（即 $\lVert x_0\rVert^2 \equiv 1$），则显式步 $x := \operatorname{alphaSample}(\alpha, a, x_0)$ 满足
+
+   $$
+   \lVert x\rVert^2 - 1 \;\equiv\; (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+   $$
 :::
 
 ::: {.proof}
-将有限权重 $\alpha$ 写成有理分数 $p/q$（$q = \mathrm{den} > 0$）。因为 $a.\mathrm{num}.w = 0$，去分母左因子 $l := q\cdot a.\mathrm{den} + p\,a.\mathrm{num}$ 的标量部恒为 $q\cdot a.\mathrm{den} > 0$，从而 $\lVert l\rVert^2 > 0$ 且 $\bar{l} l = l\bar{l} = \lVert l\rVert^2$；由此 `alphaSample` 通过左乘 $\bar{l}$ 并以 $\lVert l\rVert^2$ 为额外分母给出的显式解 $x$ 精确满足去分母步方程 $l\cdot b = r\cdot c$，其中 $b := x_0.\mathrm{den}\cdot x.\mathrm{num}$、$c := x.\mathrm{den}\cdot x_0.\mathrm{num}$、$r := q\cdot a.\mathrm{den} + (p - q)\,a.\mathrm{num}$。移项整理得 $(q\cdot a.\mathrm{den})(b - c) + a.\mathrm{num}\cdot v = 0$，其中 $v := p b + (q - p)c$；两边与 $v$ 作整数内积并利用纯虚正交律 $\langle a.\mathrm{num}\cdot v,\, v\rangle = a.\mathrm{num}.w\lVert v\rVert^2 = 0$，消去非零因子 $q\cdot a.\mathrm{den}$ 强制得出 $\langle b - c,\, v\rangle = 0$。将其代入纯整数极化恒等式
+将有限权重 $\alpha$ 写成有理分数 $p/q$（$q = \mathrm{den} > 0$）。因为 $a.\mathrm{num}.w = 0$，去分母左因子 $l := q\cdot a.\mathrm{den} + p\,a.\mathrm{num}$ 的标量部恒为 $q\cdot a.\mathrm{den} > 0$，从而 $\lVert l\rVert^2 > 0$ 且 $\bar{l} l = l\bar{l} = \lVert l\rVert^2$；由此 `alphaSample` 通过左乘 $\bar{l}$ 并以 $\lVert l\rVert^2$ 为额外分母给出切步方程的一个显式解。对任意解 $x$，去分母后都有 $l\cdot b = r\cdot c$，其中 $b := x_0.\mathrm{den}\cdot x.\mathrm{num}$、$c := x.\mathrm{den}\cdot x_0.\mathrm{num}$、$r := q\cdot a.\mathrm{den} + (p - q)\,a.\mathrm{num}$。移项整理得 $(q\cdot a.\mathrm{den})(b - c) + a.\mathrm{num}\cdot v = 0$，其中 $v := p b + (q - p)c$；两边与 $v$ 作整数内积并利用纯虚正交律 $\langle a.\mathrm{num}\cdot v,\, v\rangle = a.\mathrm{num}.w\lVert v\rVert^2 = 0$，消去非零因子 $q\cdot a.\mathrm{den}$ 强制得出 $\langle b - c,\, v\rangle = 0$。将其代入纯整数极化恒等式
 
 $$
 q\bigl(\lVert b\rVert^2 - \lVert c\rVert^2\bigr) \;=\; (q - 2p)\lVert b - c\rVert^2 + 2\langle b - c,\, v\rangle,
 $$
 
-即得 $\lVert x\rVert^2 - \lVert x_0\rVert^2 \equiv (1 - 2\alpha)\lVert x - x_0\rVert^2$；再代入单位初态假设 $\lVert x_0\rVert^2 \equiv 1$，全程零公理证毕。完整证明由 Lean 内核检查。
+即得 $\lVert x\rVert^2 - \lVert x_0\rVert^2 \equiv (1 - 2\alpha)\lVert x - x_0\rVert^2$，这就是第 1 款。把它用于显式步，并代入 $\lVert x_0\rVert^2 \equiv 1$，便是第 2 款。完整证明由 Lean 内核检查。
 :::
 
-由 [@thm-ch07-alpha-sampling-norm-drift]，对从单位态出发的任何非静止步（$x \neq x_0$），系数 $1 - 2\alpha$ 的符号直接决定模方的增减。反复走步时初态不再是单位态，改用对任意 $x_0$ 成立的一般式（手工推导：对切步方程两边取平方范数，$a$ 为该步的纯虚生成元）
+由 [@thm-ch07-alpha-sampling-norm-drift] 第 1 款，对任何非静止步（$x \neq x_0$），系数 $1 - 2\alpha$ 的符号直接决定模方的增减，初态不必是单位态。反复走步时可直接逐步使用它。对切步方程两边取平方范数，还得到每一步的模方比（手工推导）
 
 $$
-\lVert x\rVert^2 = \frac{1 + (1 - \alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}\,\lVert x_0\rVert^2, \qquad \lVert x\rVert^2 - \lVert x_0\rVert^2 = (1 - 2\alpha)\,\lVert x - x_0\rVert^2.
+\lVert x\rVert^2 = \frac{1 + (1 - \alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}\,\lVert x_0\rVert^2.
 $$
+
+取 $\alpha = 0$、$a = \mathbf{i}$，从 $1$ 出发连走两步，依次到 $1 - \mathbf{i}$ 与 $-2\mathbf{i}$，模方为 $1, 2, 4$。第二步的起点已不是单位态，增量 $2$ 仍等于 $\lVert -1 - \mathbf{i}\rVert^2$。纯虚条件不能省：$\alpha = 0$、$a = x_0 = 1$ 给出 $x = 0$，第 1 款左边是 $-1$，右边是 $1$。所引两条声明的严格端公理均为 `[]`，官方端均记有 `propext`。
 
 三种采样的行为如下：
 

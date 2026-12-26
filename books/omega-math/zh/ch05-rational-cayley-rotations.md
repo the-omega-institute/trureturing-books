@@ -4,7 +4,7 @@
 
 在[第四章](ch04-heaps-and-lie-triple-curvature.md)确立了无原点流群、利雅三元曲率与有号旋量双覆叠之后，我们将目光转向动力学与空间变换的核心操作：**如何把三维切空间里的反对称旋转生成元 $X \in \mathfrak{so}(3, \mathbb{Q})$ 送入三维正交旋转群 $\mathrm{SO}(3, \mathbb{Q})$，再无损反解回来，并让离散旋转与简谐振荡在纯有理数域内永远精准闭合？**
 
-传统教科书在此毫不动摇地祭出矩阵指数 $\exp(X) = \sum_{k=0}^\infty \frac{1}{k!} X^k$、矩阵对数 $\ln\mathbf{R}$ 以及三角函数 $\cos\theta, \sin\theta$。然而固定任一截断阶数 $k \ge 1$ 后，泰勒截断多项式对非零生成元都会当场破坏正交性，例外只剩生成元平方长度的至多 $\lceil k/2\rceil - 1$ 个取值（见 5.1 节），迫使数值计算不断注入投影修补与舍入漂移。本章用四套零超越函数的纯有理算子彻底替代这套超越脚手架，并在认识论上清晰对照严格零公理层与经典实阴影层：三维**有理凯莱正逆桥**的闭合方程、恒等正交性、单位行列式与任意有限步迭代保范律，**无奇点双卡 MRP 图册**的归一化分母和为一、构造性 $\frac{1}{2}$ 下界、展开 MRP 等同与闭单位球锁定，**无根号伴随旋转** $\operatorname{Ad}(p)$ 的保内积、缩放不变与乘法同态律，以及有号毕达哥拉斯旋量 `PythSpinor` 的**流群递推单位模方守恒律**，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成；并与经典实阴影侧的**流群切比雪夫谐波闭式**、**连续射线分类定理**及**有理六轴球面覆盖**并置，把离散谐波与超越常数 $\pi$ 的真实出处一次讲透。
+传统教科书在此毫不动摇地祭出矩阵指数 $\exp(X) = \sum_{k=0}^\infty \frac{1}{k!} X^k$、矩阵对数 $\ln\mathbf{R}$ 以及三角函数 $\cos\theta, \sin\theta$。然而固定任一截断阶数 $k \ge 1$ 后，泰勒截断多项式对非零生成元都会当场破坏正交性，例外只剩生成元平方长度的至多 $\lceil k/2\rceil - 1$ 个取值（见 5.1 节），迫使数值计算不断注入投影修补与舍入漂移。本章用四套零超越函数的纯有理算子彻底替代这套超越脚手架，并在认识论上清晰对照严格零公理层与经典实阴影层：三维**有理凯莱正逆桥**的闭合方程、恒等正交性、单位行列式与任意有限步迭代保范律，**无奇点双卡 MRP 图册**的归一化分母和为一、构造性 $\frac{1}{2}$ 下界、展开 MRP 等同与闭单位球锁定，**无根号伴随旋转** $\operatorname{Ad}(p)$ 的保内积、缩放不变、乘法同态律与纤维判据，以及有号毕达哥拉斯旋量 `PythSpinor` 的**流群递推单位模方守恒律**，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成；并与经典实阴影侧的**流群切比雪夫谐波闭式**、**连续射线分类定理**及**有理六轴球面覆盖**并置，把离散谐波与超越常数 $\pi$ 的真实出处一次讲透。
 
 ## 5.1 废除超越指数：三维有理凯莱正逆变换
 
@@ -240,7 +240,23 @@ $$
 
 由 [@thm-ch05-rational-adjoint-action] 第 2 款立见 $\operatorname{Ad}(-p)\equiv\operatorname{Ad}(p)$。直接展开（手工推导）还有 $\operatorname{Ad}(\bar p)=\operatorname{Ad}(p)^\top$。若写 $p=(w,\mathbf{u})$，则 $w\ne0$ 时 $\operatorname{Ad}(p)=\mathbf{R}(\mathbf{u}/w)$，而 $w=0$ 时 $\operatorname{Ad}(0,\mathbf{u})=2\mathbf{u}\mathbf{u}^\top/\lVert\mathbf{u}\rVert^2-\mathbf{I}$。前一式接住了普通凯莱逆式覆盖的所有有理旋转，后一式接住了半周旋转。后者的轴可取 $\ker(R-\mathbf{I})$ 中一个非零有理向量，因为该零空间可用有理消元求得。两种情况都可清分母得到整四元组。
 
-若两个非零有理四元数给出同一伴随旋转，它们的商与 $\mathbf{i},\mathbf{j},\mathbf{k}$ 都交换，故是非零有理标量。因此每个旋转对应一条有理射线。该射线有有理单位代表元当且仅当任一代表元的平方范数是有理平方数。有单位代表元时恰有互为反号的两个。
+第 2 款说，同一射线上的四元数给出同一旋转。反过来，要断定两枚四元数在同一射线上，需要比较几条轴？一条不够：$(1,0,0,0)$ 与 $(1,1,0,0)$ 都不动 $\mathbf{e}_1$，后者却把 $\mathbf{e}_2$ 转到 $\mathbf{e}_3$。两条就够了。
+
+::: {.theorem #thm-ch05-adjoint-two-axes-ray title="两条坐标轴的像判定伴随旋转的射线" lean="D5/S3/Quantum/AURICOmega/RationalSpinor/AdjointFiber.adjoint_two_axes_iff_ray_equiv"}
+设 $a,b$ 为非零整四元数，$\mathbf{e}_1=(1,0,0)$，$\mathbf{e}_2=(0,1,0)$，有理向量的相等按 `RatVec3.Equiv` 理解。则
+
+$$
+\operatorname{Ad}(a)\mathbf{e}_1\equiv\operatorname{Ad}(b)\mathbf{e}_1\ \land\ \operatorname{Ad}(a)\mathbf{e}_2\equiv\operatorname{Ad}(b)\mathbf{e}_2
+\iff
+\exists\,k,l\in\mathbb{Z}\setminus\{0\},\quad ka=lb .
+$$
+:::
+
+::: {.proof}
+两条轴的像相同，第三条轴的像作为它们的叉积也相同，所以 $\bar ba$ 与 $\mathbf{i},\mathbf{j},\mathbf{k}$ 都交换，只能是标量，即 $a$ 与 $b$ 成比例。反向由缩放不变性给出。完整证明由 Lean 内核检查。
+:::
+
+这条声明的严格端公理为 `[]`，官方端记有 `propext`。非零有理四元数乘以公分母便化为整四元数，因此每个有理旋转恰对应一条有理射线（手工推导）。该射线有有理单位代表元当且仅当任一代表元的平方范数是有理平方数。有单位代表元时恰有互为反号的两个。
 
 ::: {.example #ex-ch05-phalf-integer-rotation title="非平方模方整态 pHalf = (1, 1, 0, 0) 的精确整数 90° 旋转"}
 考察赤道正交锚态 `pHalf` $= (1, 1, 0, 0)$：其模方 $N = 1^2 + 1^2 = 2$ 并非有理平方数，若强行归一化为单位旋量则被迫写出无理数 $\frac{1 + \mathbf{i}}{\sqrt{2}}$。然而代入无根号伴随公式 $\operatorname{Ad}(p_{\mathrm{Half}})$，分母 $2$ 与分子中的公因子 $2$ 全部约尽，竟给出整系数 $90^\circ$ 旋转矩阵：
