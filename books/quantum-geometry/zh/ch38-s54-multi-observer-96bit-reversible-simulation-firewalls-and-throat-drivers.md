@@ -262,7 +262,7 @@ $$
 | :--- | :--- | :--- | :--- |
 | **模式 I · 外部裸 `6-bit` 直驱** | 外部直接指定任意 $\Delta^{(i)} \in \{0,\dots,63\}$ | 单胞 `12 bits`／八胞 `96 bits`；凭当拍 $\mathbf{c}$ 全局严格双射 $\Psi_{\mathbf{c}}^{-1}\circ\Psi_{\mathbf{c}}=\mathrm{id}$ | 底层物理防火墙压力测试、规范冗余发热与脉冲光锥标定实验 |
 | **模式 II · 可行纤维最小税反编译** | 在恒非空的 $\mathcal{F}(H,E_t,E_{t+1};q)$ 中，逐轴写出最小汉明权重指令 $\Delta\in\mathcal{F}$ | 单胞 `12 bits`／八胞 `96 bits`；初态真空零场下每目标均匀 `8` 码且唯一锁定 $\Delta^*(7)=42$（一般态纤维随 $H$ 变化） | 玩家或高层意图代理接口：在可行集上剥离冗余规范翻转税并展现运动学带宽钟慢 |
-| **模式 III · 内生倍频子胞闭环** | 零外源：子原胞倍频走两拍吐出 $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ | 单节点 `24 bits`（八节点 `192 bits`）；上三角严格双射 $\Omega^{-1}\circ\Omega=\mathrm{id}$ | 闭合分形自指主体原型：证成截断端口与向下深嵌子层在发出喉口指令上严格对齐 |
+| **模式 III · 内生倍频子胞闭环** | 零外源：子原胞倍频走两拍吐出 $\Delta_{\mathrm{auto}} = u'_{6,\mathrm{sub}} \oplus 42$ | 单节点 `24 bits`（八节点 `192 bits`）；上三角严格双射 $\Omega^{-1}\circ\Omega=\mathrm{id}$ | 分形主体原型：子胞与截断端口同样每拍交出一枚 `6-bit` 指令，母子联合映射仍为双射；零外源时子胞的指令每三拍重复，共 `64` 种序列（`手工推导` / `NUM`） |
 
 ::: {.viz src="multi-observer-96bit-throat-driver-simulation-sandbox" preset="arbitrary-96bit-multi-agent-time-reversal-lab" height="500"}
 九十六比特八节点并发演化与全网时间逆演台：沿时间轴追踪八枚观察者原胞在多拍并发控制下经非对易三轴空间置换混合公开位移、再沿已施加控制逐拍逆演无损复原全部九十六比特初态（打开完整实验室可自定义八节点任意控制序列）。
