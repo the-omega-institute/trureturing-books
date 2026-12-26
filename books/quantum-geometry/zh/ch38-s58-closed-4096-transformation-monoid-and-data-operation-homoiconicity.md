@@ -109,7 +109,9 @@ $$
 
 例如，对所有 $y$ 都有 $42\star y=42$。[全称 $K$ 律](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-total-application-k-law)要求同一个 $K$ 将每个 $x$ 送到值为 $x$ 的左吸收元，其中 $x$ 也可取单位元 $1344$。
 
-**固定项与控制（手工推导）。** 固定同一棵表达式树，叶子可用任意固定字和输入变量。输入 $x$ 以 $D(x)=(0,x)$ 送入；内部节点可用 $\star$ 与整字异或。常量和变量的高半字都与普通输入的值无关；复合取两个子项高半字的逐轴积，异或逐位取两个子项的高半字。逐节点归纳，输出的高半字恒定。因此同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
+<a id="ch38-fixed-term-multiplier-invariant"></a>
+
+**[固定表达式保持高半字相等](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr)。** 固定一棵有限表达式树，叶子可用任意固定字和变量，内部节点可用 $\star$ 与整字异或。比较给同一组变量赋仿射字的两次赋值，假设每个变量在两次赋值里的高半字都相同。常量当然相同。在复合节点，高半字是两个子项高半字的逐轴积。在异或节点，高半字是两者的逐位异或。逐节点归纳可得两次输出的高半字相同。普通输入 $D(x)=(0,x)$ 的高半字总是相同。[两码推论](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection)指出，同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
 
 <a id="ch38-affine-low-half-normal-forms"></a>
 

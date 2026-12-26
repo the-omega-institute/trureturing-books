@@ -109,7 +109,9 @@ The constants are exactly the [left-zero maps](lean:D5/S3/Quantum/Algebra/Affine
 
 For example, $42\star y=42$ for every $y$. The [universal $K$ law](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-total-application-k-law) imposes a different equation: a single $K$ must take every $x$ to a left absorber with value $x$. In particular, it must also work when $x$ is the identity $1344$.
 
-**Fixed expressions and control (manual derivation).** Fix a single expression tree whose leaves are arbitrary fixed words or input variables. Supply each input $x$ as $D(x)=(0,x)$ and allow $\star$ and whole-word XOR at internal nodes. Every leaf has a high half independent of the ordinary input values. Composition multiplies the two children's high halves axis by axis, and XOR combines those halves bit by bit. Induction over the tree gives a fixed high half at the output. Thus the same expression cannot turn ordinary words $0$ and $21$ into the clearing word $0$ and the identity word $1344$, whose high halves are $0$ and $21$.
+<a id="ch38-fixed-term-multiplier-invariant"></a>
+
+**[Fixed expressions preserve agreement of the high halves](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr).** Fix one finite expression tree with arbitrary fixed words and variables at its leaves, and $\star$ and whole-word XOR at internal nodes. Compare two assignments of affine words to the same variables. Suppose each variable has the same high half in both assignments. Constants also agree. At a composition node the high half is the product of the two children's high halves, axis by axis. At an XOR node it is their bitwise XOR. Induction over the tree shows that the output high halves agree. In particular, ordinary inputs $D(x)=(0,x)$ always agree on their high halves. By the [two-code consequence](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection), the same expression cannot turn ordinary words $0$ and $21$ into the clearing word $0$ and the identity word $1344$, whose high halves are $0$ and $21$.
 
 <a id="ch38-affine-low-half-normal-forms"></a>
 
