@@ -157,9 +157,9 @@ $$
 
 <a id="ch38-bitag-loading-domain"></a>
 
-**把源步和可装载的输入域写清。** 数据字至少含一个字母和恰好一个标签。[源步](lean:D5/S0/Computability/WordNetwork/BiTagSource.source_step_spec)把队首字母移到末尾。若队首是非终止标签，则取它和随后的字母，按产生表把一或两个字母及新标签添到尾部。若队首是终止标签，则返回当前数据字。继续步保留同一产生表及间隔参数。
+**把源步和可装载的输入域写清。** 数据字至少含一个字母和恰好一个标签。[源步](lean:D5/S0/Computability/WordNetwork/BiTagSource.source_step_spec)把队首字母移到末尾。若队首是非终止标签，则移去它和随后的字母，按产生表把一或两个字母及新标签添到尾部。若队首是终止标签，则返回当前数据字。继续步保留同一产生表及间隔参数。
 
-[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块，右侧放入数据字编码，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。宏步恢复和停机读回仍待证明。
+[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块。数据字编码从读头所在格开始向右排列，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。宏步恢复和停机读回仍待证明。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
