@@ -247,7 +247,7 @@ function mount() {
   const stage = $('stage');
   const canvas = $('cv');
   const totals = audit();
-  const state = { preset: CARRY, lens: 'num', values: {}, expanded: false };
+  const state = { preset: CARRY, lens: 'num', values: {} };
   const tuple = (values) => '(' + values.map((v) => Array.isArray(v) ? tuple(v) : v).join(',') + ')';
   const hex = (word) => '0x' + word.toString(16).toUpperCase().padStart(3, '0');
   const asBasis = (word) => ({ 0: '0', 1: 'eₓ', 2: 'eᵧ', 4: 'e𝓏' })[word] || tuple(unflat8(word));
@@ -305,7 +305,7 @@ function mount() {
     const scaled = (v) => v.map((n) => n * scale);
     const colorWithStrength = (role, strength) => {
       const rgb = TRV.rgb[role].map((v, i) => Math.round(255 * lerp(TRV.rgb.stage[i], v, strength)));
-      return 'rgb(' + rgb.join(',') + ')';
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1)`;
     };
     if (scene.macro.length > 1) {
       visual.line(scene.macro.map(scaled), { color: TRV.palette.cyan, width: 4, alpha: 0.6 });
@@ -415,12 +415,19 @@ function mount() {
     $('stageSub').textContent = sub;
     $('evidenceLens').textContent = lens.toUpperCase();
     legend(entries);
-    $('readouts').replaceChildren(...rows.map(([label, value]) => {
+    $('readouts').replaceChildren(...rows.map(([label, value], i) => {
       const row = document.createElement('div');
       const term = document.createElement('dt');
       const data = document.createElement('dd');
       term.textContent = label;
-      data.textContent = value;
+      row.className = ['key', 'c', 'm', 'v wide'][i] || 'wide';
+      if (i === 0) {
+        const lead = document.createElement('b');
+        lead.textContent = value;
+        data.append(lead);
+      } else {
+        data.textContent = value;
+      }
       row.append(term, data);
       return row;
     }));
@@ -562,35 +569,52 @@ function mount() {
     }
   });
 
-  const handle = $('stageHandle');
-  function expand(yes) {
-    state.expanded = yes;
-    stage.classList.toggle('is-expanded', yes);
-    handle.setAttribute('aria-expanded', String(yes));
-    const zh = yes ? '收起舞台' : '展开舞台';
-    const en = yes ? 'Collapse stage' : 'Expand stage';
-    handle.setAttribute('aria-label', L(zh, en));
-    handle.dataset.ariaEn = en;
-    handle.querySelector('span').textContent = yes ? '↙' : '⛶';
-    visual.refresh();
+  // Both languages live in each box. Copy the resolved links before the drawer can open.
+  const drawerEl = $('drawer'), appEl = $('app'), infoBtn = $('infoBtn');
+  function syncEvidence() {
+    const boxes = [...$('evidence').querySelectorAll('.lean')].map((box) => {
+      const copy = box.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      return copy;
+    });
+    $('drawerEvidence').replaceChildren(...boxes);
   }
-  handle.addEventListener('click', (event) => {
-    expand(!state.expanded);
-    // Native keyboard clicks have a detail of zero.
-    if (state.expanded && event.detail > 0) stage.focus({ preventScroll: true });
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && state.expanded) {
-      expand(false);
-      handle.focus({ preventScroll: true });
+  syncEvidence();
+  new MutationObserver(() => {
+    if (!drawerEl.hidden) syncEvidence();
+  }).observe($('evidence'), { childList: true, subtree: true, characterData: true, attributes: true });
+  infoBtn.addEventListener('click', syncEvidence);
+  TRV.drawer({ drawer: drawerEl, open: infoBtn, close: $('closeInfo') });
+
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // TRV.drawer tries to restore focus while the opener is still inert.
+      if (wasInert) infoBtn.focus();
     }
-  });
-  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  document.addEventListener('keydown', (event) => {
+    if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1);
+    if (!targets.includes(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
+
   TRV.hudFit();
   TRV.onLang(() => {
     buildControls();
     update();
-    expand(state.expanded);
   });
   if (TRV.still) stage.classList.add('still');
 

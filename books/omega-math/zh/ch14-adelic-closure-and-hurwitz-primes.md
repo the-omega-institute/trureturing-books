@@ -20,7 +20,7 @@ $$
 
 ## 14.2 有理阿代尔乘积归元与素数对数线性无关
 
-在所钉 `trureturing` 冻结库中，上述全局模长守恒律以纯粹的有理有限乘积形态严格成立——它既不需要引入实数域 $\mathbb{R}$，也不需要构造 $p$-进完备域 $\mathbb{Q}_p$，所有因子都是既约正有理数，且除有限个素数外其余因子恒等于 $1$。
+在所钉 `trureturing` 冻结库中，上述全局模长守恒律以纯粹的有理有限乘积形态严格成立——它既不需要引入实数域 $\mathbb{R}$，也不需要构造 $p$-进完备域 $\mathbb{Q}_p$，所有因子都是既约正有理数，且除有限个素数外其余因子恒等于 $1$。所引两条声明都建立在 Mathlib 上，冻结记录列出的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ::: {.theorem #thm-ch14-adelic-product-formula title="有理数域的阿代尔乘积归元恒等式" lean="D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_norm_hasFiniteMulSupport"}
 对任意非零有理数 $r \in \mathbb{Q}^\times$，仅有有限多个素数 $p \in \mathbb{P}$ 满足 $|r|_p \neq 1$，且其通常绝对值 $|r|_\infty := |r| \in \mathbb{Q}_{>0}$ 与全体素数指标下的 $p$-进范数 $|r|_p := \operatorname{padicNorm}(p, r) \in \mathbb{Q}_{>0}$ 的有限支集乘积精确归于 $1$：
@@ -42,7 +42,7 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-若进一步将乘积归元律投射至经典实分析的“对数影子”（$\ln |r|_\infty + \sum_{p \in \mathbb{P}} \ln |r|_p = 0$），每一颗素数 $p$ 便对应一根独立的对数尺度轴 $\ln p$。所钉冻结库同步证实，这族素数对数在有理数域 $\mathbb{Q}$ 上不存在任何非平凡线性共振：
+若进一步将乘积归元律投射至经典实分析的“对数影子”（$\ln |r|_\infty + \sum_{p \in \mathbb{P}} \ln |r|_p = 0$），每一颗素数 $p$ 便对应一根独立的对数尺度轴 $\ln p$。所钉冻结库同步证实，这族素数对数在有理数域 $\mathbb{Q}$ 上不存在任何非平凡线性共振（这条声明建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界）：
 
 ::: {.theorem #thm-ch14-prime-log-independence title="素数自然对数的有理线性无关性" lean="D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence"}
 以全体素数集合 `Nat.Primes` 为指标的实自然对数族 $(p \mapsto \ln p)$ 在有理数域 $\mathbb{Q}$ 上严格线性无关：即对任意有限素数集 $S \subset \mathbb{P}$ 及有理系数 $(c_p)_{p \in S} \in \mathbb{Q}^S$，
@@ -285,7 +285,7 @@ $$
 
 （对应伴随旋转矩阵 $R(w) \in \mathrm{SO}(3, \mathbb{Q})$ 的分母 $5^L$ 消耗两倍高度 $\log_2 5 \approx 2.321928$ 比特/门）。长度恰为五的既约词给出 $3750$ 枚互异的有理旋转。
 
-更值得注意的是，同一枚“$(1, \pm 2)$ 模方 $5$ 六轴”整系数构型，在二维单位球面 $S^2 \subset \mathbb{R}^3$ 的覆盖几何中也展现出惊人的代数效率——在所钉 `trureturing` 冻结库中，六条模方 $5$ 有理轴只需一条显式非负多项式恒等式，便足以给出整个球面的无正交开覆盖：
+更值得注意的是，同一枚“$(1, \pm 2)$ 模方 $5$ 六轴”整系数构型，在二维单位球面 $S^2 \subset \mathbb{R}^3$ 的覆盖几何中也展现出惊人的代数效率——在所钉 `trureturing` 冻结库中，六条模方 $5$ 有理轴只需一条显式非负多项式恒等式，便足以给出整个球面的无正交开覆盖（这条声明建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界）：
 
 ::: {.theorem #thm-ch14-six-axis-open-cover title="模方 5 六条整数有理轴对二维单位球面的无正交开覆盖" lean="D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover"}
 在三维欧氏空间 $\mathbb{R}^3$ 中，取六条未归一化的模方 $5$ 整数轴（每条满足 $\|a_i\|^2 = 5$）：

@@ -1,4 +1,4 @@
-/* OMEGA//CASCADE · AXIOM-Ω 五阶大一统演绎级联沙盘 · The AXIOM-Ω five-tier deduction cascade (Chapter 39, §39.2)
+/* OMEGA//CASCADE · AXIOM-Ω 的几何结论与四组并列结果 · The geometry of AXIOM-Ω and four parallel groups of results (Chapter 39, §39.2)
    World (kit.solid): z up. A violet helical axiom column stands on the axis; five platforms (tiers) wind up around it at
    azimuth φₖ = −90° + 72°(k − 1), height (k − 1)·DZ and distance RHO from the axis. Each platform carries one object,
    drawn in the platform's own frame (x to the right and y away from a viewer standing outside the tower, z up):

@@ -1,26 +1,45 @@
-:root { --muted: color-mix(in srgb, var(--dim) 58%, var(--ink)); }
-.app.lab { transform: translateZ(0); }
-input, button, select, input[type="range"] { accent-color: var(--amber); }
-/* Keep antialiased amber glyphs off blue panel backgrounds. */
-#presets .preset[aria-pressed="true"], .observers .tour .what b,
-.observers .clock .tau, #controls #position, #stops .chip[aria-pressed="true"],
-#sources .chip[aria-pressed="true"] { background: var(--tr-void-deep); }
-#stage { container-type: size; height: 100%; }
-.observers :is(h1, h2, .code, .big, .chip, .what b) { letter-spacing: 0; }
-.observers h1 { margin: 0; font: 700 22px/1.25 var(--font-display); overflow-wrap: anywhere; }
-.brand .crumb { text-transform: none; letter-spacing: 0; }
-.observers .tagline { margin: 0; color: var(--muted); }
-.observers .status { font: 12px var(--font-data); }
-.observers :focus-visible, #drawer :focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-.observers .deck, .observers .side { min-height: 0; overflow: auto; }
-#presets { grid-template-columns: minmax(0, 1fr); }
-#presets .preset { display: grid; grid-template-columns: 20px minmax(0, 1fr); padding: 12px; gap: 5px; }
-#presets .preset[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--amber); }
-#presets kbd { grid-row: span 2; font-family: var(--font-data); color: var(--muted); }
-#presets .cn { font-size: 14px; }
-#presets .code { font: 600 13px var(--font-data); }
-#presetNote, #detail, #verdict { color: var(--muted); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-#stage .big { font-size: 18px; color: var(--ink); }
+/* Use grayscale text compositing for the lab and the modal's scrolling content. */
+.app.lab, .drawer :is(.sheet, .row, #drawerEvidence) > * { will-change: opacity; }
+/* Composite amber glyphs separately from their dark backing to avoid green fringes. */
+.pill.hot, .tour .what b, .clock .tau, #position { position: relative; will-change: opacity; }
+:is(.pill.hot, .tour .what b, .clock .tau, #position)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--tr-void-deep); will-change: opacity;
+}
+.presets.cards .preset[aria-pressed="true"] {
+  background: var(--tr-void-deep); box-shadow: inset 0 0 0 1px var(--amber);
+}
+.preset[aria-pressed="true"] > span { will-change: opacity; }
+.clock .tau { text-shadow: none; }
+/* Keep a solid dark edge between the rotated thumbs and their tracks. */
+#app input[type=range]::-webkit-slider-thumb { background: var(--tr-void-deep); box-shadow: 0 0 0 2px var(--tr-void-deep); }
+#app input[type=range]::-moz-range-thumb { background: var(--tr-void-deep); box-shadow: 0 0 0 2px var(--tr-void-deep); }
+#tick::-webkit-slider-runnable-track { background: var(--line-hot); }
+#tick::-moz-range-track { background: var(--line-hot); }
+.lean.model { border-color: var(--panel-edge); }
+.lean.model .ok { color: var(--dim); }
+/* Keep cyan light inside the sheet so it cannot tint amber marks on the dimmed stage. */
+#drawer .sheet { box-shadow: inset var(--glow-cyan); }
+.tagline em, .sheet li b { color: var(--cyan); }
+.crumb, .preset .code, .strip .head h2, .tour .what b { text-transform: none; }
+@media (min-width: 1081px) {
+  .brand { flex: 1 1 0; }
+  .tagline { flex: 1 1 250px; }
+}
+.col > .sec { flex: none; }
+#presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#presets .preset { padding: 6px 8px; overflow-wrap: anywhere; }
+#presets .code { font-family: var(--font-data); letter-spacing: 0; }
+.lean details { min-width: 0; overflow-wrap: anywhere; }
+.lean summary { cursor: pointer; }
+.lean details[open] > summary { margin-bottom: 6px; color: var(--ink); }
+.sheet .row { position: sticky; top: 0; z-index: 1; background: var(--sheet); padding-block: 6px; }
+#infoBtn { min-height: 34px; }
+
+#stage { container-type: size; }
+#stage .big { font-size: 16px; color: var(--sigma); letter-spacing: 0; }
+#resetView { font-size: 16px; min-width: 32px; }
+#presetNote, #detail, #verdict { line-height: 1.5; overflow-wrap: anywhere; }
 #caption { color: var(--ink); font: 600 13px/1.45 var(--font-data); white-space: pre-line; }
 #stage .hud-bl { display: grid; gap: 5px; }
 #guardSummary { color: var(--magenta); font: 600 13px/1.3 var(--font-data); white-space: pre-line; }
@@ -41,30 +60,20 @@ input, button, select, input[type="range"] { accent-color: var(--amber); }
 .handle:focus-visible { outline-offset: 3px; }
 .stage.still .handle { pointer-events: none; }
 :root:is([data-shot], [data-thumb-mode]) .handle { display: none; }
-.observers .strip { height: 104px; order: 1; }
-#stops.strip {
-  display: flex; order: 0; height: 34px; gap: 4px;
-}
-#stops > div:not([hidden], :empty) { display: flex; flex: 1; gap: 4px; }
-#stops [hidden], #ticks:empty { display: none; }
-#stops .chip {
-  flex: 1 0 auto; padding: 4px; font: 600 12px/1.2 var(--font-data); text-transform: none;
-}
-#stops .chip[aria-pressed="true"] {
-  color: var(--amber); border-color: currentColor; box-shadow: none;
-}
-#firewalls p { margin: 0 0 8px; }
-.observers .strip canvas { height: 72px; }
+
+.lab .strip { height: 104px; }
+.lab .strip canvas { height: 72px; }
+.lab .strip .head h2 { letter-spacing: 0; font-size: 12px; }
 #trend { background: var(--tr-void-deep); }
-.observers .strip .head h2 { letter-spacing: 0; font-size: 12px; }
 #trendValue { font: 12px var(--font-data); }
-#evidence { display: flex; flex-direction: column; gap: 10px; }
-#evidence > * { flex: none; }
-#infoBtn { min-height: 38px; }
+#stops { display: flex; flex-wrap: wrap; gap: 5px; }
+#stops > div:not([hidden], :empty) { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 4px; }
+#ticks:empty { display: none; }
+#stops .chip { flex: 1 0 auto; padding: 6px 4px; font: 600 12px/1.2 var(--font-data); text-transform: none; }
 #controls label { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
 #controls input, #controls select { width: 100%; margin: 9px 0; }
 #controls select { height: 38px; color: var(--ink); background: var(--void); border: 1px solid var(--line-hot); padding: 5px; }
-#controls output:not(#verdict), #fibers .best { color: var(--violet); font-family: var(--font-data); }
+#controls output:not(#verdict, #position), #fibers .best { color: var(--violet); font-family: var(--font-data); }
 #controls #position { color: var(--amber); }
 #audit #verdict { color: var(--magenta); }
 #fibers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; font: 15px var(--font-data); }
@@ -72,35 +81,19 @@ input, button, select, input[type="range"] { accent-color: var(--amber); }
 #fibers .best { border-color: currentColor; }
 .choices { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 8px; }
 .choices .chip { flex: auto; min-height: 36px; }
-.choices .chip[aria-pressed="true"] { color: var(--amber); border-color: currentColor; box-shadow: none; }
-#evidence .lean { font-size: 12px; line-height: 1.4; color: var(--ink); }
-:is(#drawer, #evidence) .lean:is(.model, .argued) { border-color: var(--panel-edge); }
-:is(#drawer, #evidence) :is(.model, .argued) .ok { color: var(--muted); }
-#readouts { margin: 6px 0; }
-#readouts dt { color: var(--muted); font-size: 12px; }
-#readouts dd { overflow-wrap: anywhere; font: 15px/1.5 var(--font-data); }
-#readouts .key dd { color: var(--cyan); font-size: 23px; }
-.observers:has(#stageResult.c-mg) #readouts .key dd { color: var(--magenta); }
-.observers .tbtn { min-width: 35px; height: 36px; }
-.observers .tbtn:disabled { opacity: 0.5; }
-#resetView { font-size: 20px; }
-.observers .clock .tau { text-shadow: none; }
-#tick::-webkit-slider-thumb { box-shadow: none; }
-#tick::-moz-range-thumb { box-shadow: none; }
-#tick::-webkit-slider-runnable-track { background: var(--line-hot); }
-#tick::-moz-range-track { background: var(--line-hot); }
-#drawer[open] { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; color: inherit; background: var(--void); }
-#drawer::backdrop { background: transparent; }
-/* Composite the text separately to avoid green subpixel fringes in Linux Chromium. */
-#drawer[open] :is(.sheet, .row) > * { will-change: opacity; }
-#drawer .row { position: sticky; top: 0; z-index: 1; background: var(--sheet); padding-block: 6px; }
-#drawer .lean { font-size: 13px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; margin-top: 9px; }
+
+#readouts .key { grid-column: 1 / -1; }
+#readouts .key dd { color: var(--cyan); font-size: 22px; }
+.lab:has(#stageResult.c-mg) #readouts .key dd { color: var(--magenta); }
+.firewalls p { margin: 0 0 8px; }
+#drawerEvidence .lean { font-size: 13px; line-height: 1.6; color: var(--ink); margin-top: 9px; }
 #closeInfo { min-width: 36px; height: 36px; }
 @container (max-width: 540px) or (max-height: 440px) {
   #stage .big { font-size: 15px; }
   #caption, #guardSummary, #stageResult { font-size: 12px; }
-  #stage .hud-tl { left: 10px; max-width: calc(100% - 20px); gap: 0; }
-  #stage .hud-bl { inset-inline: 10px; bottom: 7px; gap: 3px; }
+  #stage .hud-tl { left: 16px; max-width: calc(100% - 64px); gap: 0; }
+  #stage .hud-tr { right: 14px; }
+  #stage .hud-bl { inset-inline: 16px; bottom: 12px; gap: 3px; }
   #legend { font-size: 11px; gap: 4px 9px; }
 }
 @container (max-height: 330px) {
@@ -108,20 +101,13 @@ input, button, select, input[type="range"] { accent-color: var(--amber); }
   #legend { display: none; }
 }
 @media (max-width: 1080px) {
-  :root:not([data-embed]) #stage { height: max(300px, 58vh); }
-  .app.lab.observers > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
-  .observers .tour .what b { font-size: 12px; text-transform: none; }
-  .observers .clock { gap: 5px; }
-  .observers .tau { font-size: 13px; white-space: nowrap; }
-  .observers .transport { gap: 3px; }
+  .tour .what b { letter-spacing: 0; }
+  .clock { gap: 5px; }
+  .clock .tau { font-size: 13px; }
+  .transport { gap: 3px; }
 }
 @media (max-width: 540px) {
-  .observers h1 { font-size: 16px; }
-  .observers .status > span { display: none; }
-  .observers .tagline { font-size: 12px; }
-  .observers .brand { gap: 4px; }
-  .observers .tbtn { min-width: 30px; padding-inline: 4px; }
-  .observers .strip .head h2 { font-size: 10px; }
+  .logo { font-size: 16px; }
+  .tbtn { min-width: 30px; padding-inline: 4px; }
+  .lab .strip .head h2 { font-size: 10px; }
 }
-:root[data-embed] .app.lab.observers > footer.rail { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px; }
-:root[data-embed] .observers .strip { height: 104px; }

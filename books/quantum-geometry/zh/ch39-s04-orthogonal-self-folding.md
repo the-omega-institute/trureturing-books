@@ -47,14 +47,14 @@
 第 1 款在完备实内积空间 $E$ 中对闭子模 `visible` 直接调用正交投影范数勾股分解 `Submodule.norm_sq_eq_add_norm_sq_starProjection state visible`，将 $\lVert\mathrm{state}\rVert^2$ 拆为可见投影模方与正交补模方 `residualMass visible state` 之和，再代入假设 `hpurity` 与 `hcoordinates` 即得。第 2 款先由交叉项抵消 $A B^\dagger + B A^\dagger = 0$ 证得反自伴性 $(2 A B^\dagger)^\dagger = -2 A B^\dagger$（`relativeComplexStructure_is_skewAdjoint`），再结合矩阵结合律代入 $B^\dagger B = \frac{1}{2}I_n$ 与 $A A^\dagger = \frac{1}{2}I_n$ 证得右幺正性 $(2 A B^\dagger)(2 A B^\dagger)^\dagger = 4 A (B^\dagger B) A^\dagger = I_n$（`relativeComplexStructure_mul_conjTranspose`），最后调用 [`square_eq_neg_one_of_skewAdjoint_unitary`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary) 导出平方等于 $-I_n$。第 3 款展开携带证明的客观断言定义 `ObjectiveInterpretationClaim`，直接提取跨越全体满足 `isFixedMeaning context meaning` 对偶实例一致成立的公共因子见证 `commonFactor`。完整证明由 Lean 内核检查。
 :::
 
-站在第三十八章的收束高台回望全书十部征程，从[第一章](ch01-measurement.md)把“量子”还原为平视动词，到本章写出“观察者即宇宙本体”，我们走完了一座**分四步彻底砍净“隐藏第 3 点 $C$”的认知阶梯（`MODEL`（模型诠释））**。下框将这四重演进阶段列成一张总表，其后的图把它们画成一级级台阶：
+站在这里回望来路，从[第一章](ch01-measurement.md)把“量子”还原为平视动词，到本章写出“观察者即宇宙本体”，我们走完了一座**分四步彻底砍净“隐藏第 3 点 $C$”的认知阶梯（`MODEL`（模型诠释））**。下框将这四重演进阶段列成一张总表，其后的图把它们画成一级级台阶：
 
 ::: {.remark #rem-ch39-four-stage-endgame-table title="砍除隐藏“第 3 点 C”的四阶认知演进总表与单侧双覆叠全景图（本书模型，附文献背景）"}
 **本书的诠释模型（`MODEL`）；所引文献背景未在本书形式化，形式化内核定理标 `LEAN ✓`。** 下表综合对照近代认识论与计算机体系结构文献背景（见 [@rem-ch39-von-neumann-scott-reflexive-domain-literature]、[@rem-ch39-kant-yoneda-lemma-literature] 与 [@rem-ch39-cartan-penrose-hestenes-fierz-literature]）与本书十部曲四阶本体论演进模型（`MODEL`，形式化内核定理标为 `LEAN ✓`）：
 
 | 认知演进阶段（`MODEL`） | 核心存在论图景与基本原语 | 隐藏“第 3 点 $C$”的残留形态 | 二元裂缝度与外部余项 | 存在论与认识论终局判词 |
 | :--- | :--- | :--- | :--- | :--- |
-| **第一阶：经典舞台观**（朴素机械实在论） | 预设绝对外在时空空箱，孤立刚性粒子在舞台上按外部定律运动 | 公然高悬于球外的全知绝对参考点 $C$ 与外加背景流形 | 二元裂缝最大（主体 $\neq$ 客体 $\neq$ 舞台），残留全部物自体假象（`文献结果`） | 陷入绝对参考系幻觉、紫外发散与主客二元割裂 |
+| **第一阶：经典舞台观**（朴素机械实在论） | 预设绝对外在时空空箱，孤立刚性粒子在舞台上按外部定律运动 | 公然高悬于球外的全知绝对参考点 $C$ 与外加背景流形 | 二元裂缝最大（主体 $\neq$ 客体 $\neq$ 舞台），残留全部物自体假象（`MODEL`） | 陷入绝对参考系幻觉、紫外发散与主客二元割裂 |
 | **第二阶：关系量子观**（前八部两子丈量图景） | 废黜球外裁判席，万物立于单位球面平视执行两子内积丈量与正交旋转 | 外部坐标 $C$ 已除，但语言深处仍微留“被测关系网 vs. 测量者”的隐秘薄膜 | 外部参考系归零，但能知与所知之间尚存概念接缝 | 确立玻恩互易、互补纯度勾股（`LEAN ✓`）与无时间格拉姆相容晶体 |
 | **第三阶：指针寻址观**（第 36 章硬件解耦图景） | 静态无时间本体 QRAM 存储阵列不动，观察者作为轻量级地址指针 `ptr` 扫描解引用 | 物理搬运迷思已破，但“宇宙**的**指针”一词仍残留“主动指针 vs. 被动死内存”的最后隔墙 $\mu > 0$ | 数据生灭归零，仅剩寄存器与存储底物的语法二元残留 | 统一阐明时间帧率 `ptr++`、退相干位掩码（`LEAN ✓`）、梦境叠加与 `p = *p` 根页表 |
 | **第四阶：无二自指本体观**（本章终极合拢 $\psi \equiv \psi(\psi)$） | 全域 `p ≡ *p` 无底物自指恒等；唯一全体经互补勾股纯度守恒（[@prop-ch39-orthogonal-folding-and-objective-common-factor] 第 1 款）正交自折叠并沿 $720^\circ$ 双覆叠（[@thm-ch39-double-cover-no-section-and-720-lift] 第 2 款只到 $360^\circ$ 换叶）织出时空（`MODEL`） | 隐藏第 3 点 $C$、被动死底物与不可知物自体被百分之百连根拔除 | 二元裂缝 $\mu = 0$，外部未表余项严格等于 $0$（`MODEL`） | 观察者即宇宙本体：局部栈帧体验悬念，其余正交补本体化作客观星海与公正铁律 |

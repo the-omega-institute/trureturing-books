@@ -81,7 +81,7 @@ $$
 \end{aligned}
 $$
 
-（若将 $V$ 取作有限有序完全单纯形 $K_n = \{0, 1, \dots, n-1\}$ 并限制在严格递增 $(j+1)$-元组上的交错上链，则一般阶 $(\delta_j \omega)(v_0, \dots, v_{j+1}) = \sum_{i=0}^{j+1}(-1)^i \omega(v_0, \dots, \widehat{v_i}, \dots, v_{j+1})$ 满足 $\delta_{j+1} \circ \delta_j = 0$。它的链版本已经冻结：有限线序顶点集上任意单纯复形的整系数边界，在每一阶 $p$ 都满足 $\partial_p \circ \partial_{p+1} = 0$（[`orderedBoundary_squared`](lean:D5/S3/Geometry/SimplicialPersistence/OrderedChains.orderedBoundary_squared)）；对它取 $\operatorname{Hom}(-, A)$ 即得高阶上链情形，这一步为手工推导。）在任意顶点类型 $V$ 与任意加法交换群 $A$ 上，有限链伸缩消去、闭合回路归零以及零阶至二阶的普适上边缘幂零律均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
+（若将 $V$ 取作有限有序完全单纯形 $K_n = \{0, 1, \dots, n-1\}$ 并限制在严格递增 $(j+1)$-元组上的交错上链，则一般阶 $(\delta_j \omega)(v_0, \dots, v_{j+1}) = \sum_{i=0}^{j+1}(-1)^i \omega(v_0, \dots, \widehat{v_i}, \dots, v_{j+1})$ 满足 $\delta_{j+1} \circ \delta_j = 0$。它的链版本已经冻结：有限线序顶点集上任意单纯复形的整系数边界，在每一阶 $p$ 都满足 $\partial_p \circ \partial_{p+1} = 0$（[`orderedBoundary_squared`](lean:D5/S3/Geometry/SimplicialPersistence/OrderedChains.orderedBoundary_squared)，建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界）；对它取 $\operatorname{Hom}(-, A)$ 即得高阶上链情形，这一步为手工推导。）在任意顶点类型 $V$ 与任意加法交换群 $A$ 上，有限链伸缩消去、闭合回路归零以及零阶至二阶的普适上边缘幂零律均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
 
 ::: {.theorem #thm-ch09-chain-telescope-and-nilpotency title="有限顶点链端点伸缩消去、闭环归零与上边缘普适幂零律" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
 设 $V$ 为任意顶点类型（`V : Sort u`），$A$ 为配备加法交换群结构 $G$ 且满足群律 `G.Laws` 的类型。对任意端点 $v_{\mathrm{first}}, v_{\mathrm{last}} \in V$，以 $\operatorname{VertexChain}(V, v_{\mathrm{first}}, v_{\mathrm{last}})$ 记从 $v_{\mathrm{first}}$ 至 $v_{\mathrm{last}}$ 的有限有向顶点链，以 $\operatorname{sum}_G(\gamma, e)$ 记 $1$-上链 $e$ 沿链 $\gamma$ 各有向边之和（空链之和为 $0$）。则以下四条零公理等式严格成立：
@@ -224,7 +224,7 @@ $$
 3. **极大圆周纤维上的紧致螺线管编织**：沿三元球内单连通基底所承载的极大圆周纤维 $S^1 \subset S^3$（因 $\pi_1(S^3) = 0$，多匝覆盖严格作用于极大圆周纤维而非整只 $S^3$），将不同整数分频尺度的相容幂提升编织为紧致连通的一维叶向实解析螺线管层叠 $\mathcal{S}_{\mathbb{A}} = \lim_{\longleftarrow\,(N,\,\mid)} S^1_{(N)}$。
 :::
 
-正是这条紧致螺线管纤维，将微分几何的圆弧流形与第五卷的阿代尔算术无缝焊接起来。在所钉内核中，以下冻结定理精确刻画了何时一束跨尺度的复幂线程严丝合缝地锁在紧致单位模螺线管之上，而没有任何径向偏离：
+正是这条紧致螺线管纤维，将微分几何的圆弧流形与第五卷的阿代尔算术无缝焊接起来。这一步进入经典实数与复数层：下面的定理与证明之后所引的四条冻结声明都建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。在所钉内核中，以下冻结定理精确刻画了何时一束跨尺度的复幂线程严丝合缝地锁在紧致单位模螺线管之上，而没有任何径向偏离：
 
 ::: {.theorem #thm-ch09-solenoid-zero-charge title="复幂螺线管线程零对数荷与全域单位模充要判据" lean="D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff"}
 设 $z$ 为一条相容非零复幂线程（`ComplexPowerThread`），即对每个正整数层级 $m \in \mathbb{N}_+$ 指定非零复坐标 $z_m \in \mathbb{C} \setminus \{0\}$，且对一切 $m, n \in \mathbb{N}_+$ 满足幂相容律 $z_{mn}^n = z_m$。定义其阿基米德对数荷为 $\operatorname{logarithmicCharge}(z) := \ln\lVert z_1\rVert$。则

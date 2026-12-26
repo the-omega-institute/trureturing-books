@@ -426,7 +426,7 @@ function mount() {
   const $ = (id) => document.getElementById(id);
   const stage = $('stage');
   const state = { preset: dyadPreset, lambda: 0, step: 0, i: 1, j: 2, sign: 1,
-    channel: 'identity', lens: 'exact', expanded: false };
+    channel: 'identity', lens: 'exact' };
   const camera = {
     [dyadPreset]: [-0.48, 0.39], [tensorPreset]: [0.98, 0.52],
     [tracePreset]: [-0.62, 0.50], [channelPreset]: [-0.32, 0.36], [jetPreset]: [-0.64, 0.51]
@@ -467,12 +467,19 @@ function mount() {
   for (const id of ['row', 'column']) $(id).replaceChildren(...range(8).map((i) => new Option(String(i), i)));
 
   function renderReadouts(rows) {
-    $('readouts').replaceChildren(...rows.map(([label, value]) => {
+    $('readouts').replaceChildren(...rows.map(([label, value], i) => {
       const row = document.createElement('div');
       const term = document.createElement('dt');
       const data = document.createElement('dd');
       term.textContent = label;
-      data.textContent = value;
+      row.className = ['key', 'v', 'c', 'm wide'][i] || 'wide';
+      if (i === 0) {
+        const lead = document.createElement('b');
+        lead.textContent = value;
+        data.append(lead);
+      } else {
+        data.textContent = value;
+      }
       row.append(term, data);
       return row;
     }));
@@ -679,6 +686,7 @@ function mount() {
   function setLens(lens) {
     if (lens !== 'model' && lens !== 'exact') return;
     state.lens = lens;
+    $('lensPill').textContent = lens === 'model' ? 'MODEL' : 'NUM';
     refresh();
   }
 
@@ -713,22 +721,6 @@ function mount() {
     selectDyad(Math.round(3.5 - hit.point[2] / scale), Math.round(hit.point[0] / scale + 3.5));
   });
 
-  const handle = $('stageHandle');
-  function updateHandle() {
-    handle.setAttribute('aria-expanded', String(state.expanded));
-    handle.setAttribute('aria-label', state.expanded ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.firstElementChild.textContent = state.expanded ? '↙' : '⛶';
-  }
-  function expand(value) {
-    state.expanded = value;
-    stage.classList.toggle('is-expanded', value);
-    updateHandle();
-    visual.refresh();
-  }
-  handle.addEventListener('click', () => expand(!state.expanded));
-  document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && state.expanded) { expand(false); handle.focus({ preventScroll: true }); }
-  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -736,20 +728,50 @@ function mount() {
     }).observe(stage);
   }
 
-  const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
-  $('infoBtn').addEventListener('click', () => clock.pause());
-  $('drawer').addEventListener('keydown', (ev) => {
-    if (ev.key !== 'Tab' || !drawer.isOpen()) return;
-    const controls = [...$('drawer').querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
-    if (ev.shiftKey && document.activeElement === controls[0]) {
-      ev.preventDefault();
-      controls.at(-1).focus();
-    } else if (!ev.shiftKey && document.activeElement === controls.at(-1)) {
-      ev.preventDefault();
-      controls[0].focus();
+  // Both languages live in each box. Copy the resolved links before the drawer can open.
+  const drawerEl = $('drawer'), appEl = $('app'), infoBtn = $('infoBtn');
+  function syncEvidence() {
+    const boxes = [...$('evidence').querySelectorAll('.lean')].map((box) => {
+      const copy = box.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      return copy;
+    });
+    $('drawerEvidence').replaceChildren(...boxes);
+  }
+  syncEvidence();
+  new MutationObserver(() => {
+    if (!drawerEl.hidden) syncEvidence();
+  }).observe($('evidence'), { childList: true, subtree: true, characterData: true, attributes: true });
+  infoBtn.addEventListener('click', syncEvidence);
+  TRV.drawer({ drawer: drawerEl, open: infoBtn, close: $('closeInfo') });
+
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // TRV.drawer tries to restore focus while the opener is still inert.
+      if (wasInert) infoBtn.focus();
     }
-  });
-  TRV.onLang(() => { describe(); updateHandle(); });
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  document.addEventListener('keydown', (event) => {
+    if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1);
+    if (!targets.includes(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
+
+  $('infoBtn').addEventListener('click', () => clock.pause());
+  TRV.onLang(describe);
   if (TRV.still) stage.classList.add('still');
   setPreset(cards.initial(dyadPreset));
   TRV.hudFit();
@@ -761,7 +783,7 @@ function mount() {
       Number.isInteger(i) && Number.isInteger(j) && i >= 0 && i < 8 && j >= 0 && j < 8
         ? structuredClone(dyadAt(i, j, sign))
         : undefined,
-    getLeanGids: () => [...$('drawer').querySelectorAll('[data-lean-gid]')].map((a) => ({
+    getLeanGids: () => [...$('evidence').querySelectorAll('[data-lean-gid]')].map((a) => ({
       gid: a.dataset.leanGid, axiomFree: Boolean(a.closest('[data-axiom-free]'))
     })),
     setPreset, setLambda, setStep, setSign, selectDyad, setChannel, setLens, setLang: TRV.setLang,

@@ -164,7 +164,55 @@ $$
 再证凯莱—三角大一统。令内层流为 $g := 2\,\mathrm{Atan}$，其各项有限且常数项 $g_0 \equiv 0$；由 [@thm-ch08-dfinite-calculus-laws] 的反正切微分方程乘以 $2$ 得 $(1 + \eta^2)\cdot Dg \equiv 2$。对任意系数有限的外层流 $f$ 应用前述链式法则并与 $1 + \eta^2$ 相乘，立得 $(1 + \eta^2)\cdot D(\mathrm{compose}\;f\;g) \equiv 2\cdot\mathrm{compose}\;(Df)\;g$。分别取 $f = \mathrm{Cos}$ 与 $f = \mathrm{Sin}$，代入 $D(\mathrm{Cos}) \equiv -\mathrm{Sin}$、$D(\mathrm{Sin}) \equiv \mathrm{Cos}$ 以及常数项 $(\mathrm{compose}\;\mathrm{Cos}\;g)_0 \equiv 1$、$(\mathrm{compose}\;\mathrm{Sin}\;g)_0 \equiv 0$，恰满足 [@thm-ch08-cayley-ode-uniqueness] 所需的全部初值与耦合微分方程假设；调用唯一性定理 `cayley_unique_at` 即对任意 $N \in \mathbb{N}$ 同时证毕两式。完整证明由 Lean 内核检查。
 :::
 
-这一零公理恒等式在 $J_N(\mathbb{Q})$ 中写作 $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ 与 $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$，彻底颠倒了传统认知：**不是有理凯莱映射在“近似”超越三角函数，而是无穷级数三角函数在与反正切级数复合、绕了一大圈之后，不过是在低效地重新展开本就一步闭式的有理凯莱分数！**（这是本章对上述复合恒等式的解读。）下面的算例展示了求值后的坐标误差。除另引定理处外，本节各例以及其间“公分母预算”一段的结论均为手工推导与整数穷举（`NUM`），不计入 Lean 验证。
+这一零公理恒等式在 $J_N(\mathbb{Q})$ 中写作 $\mathrm{Cos}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{1 - \eta^2}{1 + \eta^2} \pmod{\eta^{N+1}}$ 与 $\mathrm{Sin}_N\bigl(2\,\mathrm{Atan}_N(\eta)\bigr) \equiv \frac{2\eta}{1 + \eta^2} \pmod{\eta^{N+1}}$，彻底颠倒了传统认知：**不是有理凯莱映射在“近似”超越三角函数，而是无穷级数三角函数在与反正切级数复合、绕了一大圈之后，不过是在低效地重新展开本就一步闭式的有理凯莱分数！**（这是本章对上述复合恒等式的解读。）
+
+大一统恒等式里的转角是 $2\arctan\eta$，不是 $\eta$ 本身。若先给定有理转角 $\theta = m/n$，再问怎样用分式逼近 $e^{i\theta}$，就轮到**帕德近似**登场：它用分式代替多项式截断。$[k/j]$ 档取分子次数至多 $k$、分母次数至多 $j$ 的分式，要求它在原点的展开与原级数直到 $k+j$ 次逐项吻合。指数级数 $\mathrm{Exp}(1)$ 的 $[1/1]$ 档与 $[2/2]$ 档是
+
+$$
+R_1(x) = \frac{2 + x}{2 - x}, \qquad R_2(x) = \frac{12 + 6x + x^2}{12 - 6x + x^2}.
+$$
+
+把 $R_2$ 展开，得 $1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x^5}{144} + \cdots$，到五次项才与 $\frac{x^5}{120}$ 分开。取 $x = 1$，$R_2(1) = \frac{19}{7} \approx 2.714286$，同样吻合到四次的多项式给出 $\frac{65}{24} \approx 2.708333$，而 $e \approx 2.718282$：误差约为 $0.0040$ 与 $0.0099$。
+
+转动时分式还有一个好处。令 $x = i\theta$，分子与分母互为共轭，所以值总在单位圆上；多项式截断则一般会离开圆周，例如 $\bigl\lvert 1 + i\theta - \frac{\theta^2}{2}\bigr\rvert^2 = 1 + \frac{\theta^4}{4}$。代入 $\theta = m/n$（$n \ge 1$）并通分，两档都是一个高斯整数的平方除以它的模平方：
+
+$$
+R_1(i\theta) = \frac{(2n + mi)^2}{4n^2 + m^2}, \qquad R_2(i\theta) = \frac{(c + di)^2}{c^2 + d^2}, \quad c = 12n^2 - m^2,\; d = 6mn.
+$$
+
+因此 $R_1(i\theta)$ 正是 [@thm-ch08-cayley-circle-unit] 在 $(p, q) = (m, 2n)$ 处的凯莱点，也就是取 $\eta = \theta/2$。两档之间差多少，可以用[第四章](ch04-heaps-and-lie-triple-curvature.md)的射影射线核 $\kappa_{\mathrm{proj}}$（[@thm-ch04-pythspinor-lift-and-quadratic-bridge]）来量：它是归一化内积的平方，**亏量** $1 - \kappa_{\mathrm{proj}}$ 便是两点夹角正弦的平方。先算 $\theta = 1$：两点是 $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ 与 $\bigl(\frac{85}{157}, \frac{132}{157}\bigr)$，内积为 $\frac{255 + 528}{785} = \frac{783}{785}$，亏量为 $1 - \bigl(\frac{783}{785}\bigr)^2 = \frac{3136}{616225} = \bigl(\frac{56}{785}\bigr)^2$。下面的定理对每个有理转角给出这个数，并回答它何时为零。
+
+::: {.theorem #thm-ch08-planar-pade-deficit title="平面提升的射影亏量与头两档帕德圆点的精确差距" lean="D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.planar_phi_projective_deficit D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_projective_deficit D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_deficit_zero_iff"}
+对整数 $a, b$，记整四元数 $\ell(a, b) := \operatorname{liftNum}(a, b, 0, 0) = (a^2 - b^2,\, 2ab,\, 0,\, 0)$，并记 $\kappa(\mathbf{p}, \mathbf{q}) = \langle\mathbf{p}, \mathbf{q}\rangle^2 / (\lVert\mathbf{p}\rVert^2\lVert\mathbf{q}\rVert^2)$。以下等价均取自 `IntRatio.Equivalent`。
+
+1. **平面提升的亏量公式**（[`planar_phi_projective_deficit`](lean:D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.planar_phi_projective_deficit)）：设 $a, b, c, d \in \mathbb{Z}$，$(a, b) \ne (0, 0)$ 且 $(c, d) \ne (0, 0)$。令 $s = ac + bd$、$t = ad - bc$，则以 $\ell(a, b)$、$\ell(c, d)$ 为分子的旋量 $\Phi(a, b, 0, 0)$、$\Phi(c, d, 0, 0)$ 满足
+
+   $$
+   1 - \kappa_{\mathrm{proj}}\bigl(\Phi(a, b, 0, 0),\, \Phi(c, d, 0, 0)\bigr) \;\sim\; \frac{(2st)^2}{(s^2 + t^2)^2}.
+   $$
+
+2. **两档帕德圆点的亏量**（[`pade_one_two_projective_deficit`](lean:D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_projective_deficit)）：设 $m \in \mathbb{Z}$，$n$ 为正整数。令 $s = 4n(6n^2 + m^2)$、$t = m^3$，则
+
+   $$
+   1 - \kappa\bigl(\ell(2n,\, m),\; \ell(12n^2 - m^2,\, 6mn)\bigr) \;\sim\; \frac{(2st)^2}{(s^2 + t^2)^2}.
+   $$
+
+3. **亏量为零的判据**（[`pade_one_two_deficit_zero_iff`](lean:D5/S3/Quantum/AURICOmega/PlanarPadeDeficit.pade_one_two_deficit_zero_iff)）：在第 2 款的条件下，
+
+   $$
+   1 - \kappa\bigl(\ell(2n,\, m),\; \ell(12n^2 - m^2,\, 6mn)\bigr) \;\sim\; 0 \quad\Longleftrightarrow\quad m = 0.
+   $$
+:::
+
+::: {.proof}
+把平面四元数看作高斯整数，$\ell(a, b) = (a + bi)^2$，而 $\overline{(a + bi)}(c + di) = s + ti$，所以两点的相对四元数是 $\ell(s, t)$，虚部为 $2st$，模为 $s^2 + t^2$。范数乘积减去内积平方恰是相对四元数虚部的平方，这就是第 1 款。代入 $(a, b, c, d) = (2n, m, 12n^2 - m^2, 6mn)$，交叉项相消后只剩 $s = 4n(6n^2 + m^2)$ 与 $t = m^3$。因 $s > 0$，亏量为零迫使 $m^3 = 0$。完整证明由 Lean 内核检查。
+:::
+
+这三条声明在严格端只用到 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`；官方端记录为 `axioms: ["propext"]`，页面徽章显示的是官方端。$\theta = 1$ 时 $s = 28$、$t = 1$，公式给出 $\bigl(\frac{56}{785}\bigr)^2$，与上面的手算一致。射影核把对径点也读成同一条射线，所以第 3 款说的是：只要 $\theta \ne 0$，两档的圆点既不重合，也不互为对径。第 1 款的 $\Phi$ 按 Lean 的取法保留未约分的分子，而[第四章](ch04-heaps-and-lie-triple-curvature.md)的 $\Phi$ 约去公因子；$\kappa$ 不随正倍数改变，公式对两种取法都成立。
+
+定理的陈述只涉及两个整数点；它们就是 $R_1(i\theta)$ 与 $R_2(i\theta)$，这由前面的通分得到，属手工推导。定理也没有谈到 $e^{i\theta}$ 本身，与真转角的关系同样是手工推导（以下设 $\theta > 0$，$\theta < 0$ 时对称）：第二档比第一档多转 $2\arctan\frac{t}{s} = 2\arctan\frac{\theta^3}{4(6 + \theta^2)}$，小角主项为 $\frac{\theta^3}{12}$；第一档落后真转角 $\theta - 2\arctan\frac{\theta}{2}$，主项同样是 $\frac{\theta^3}{12}$，第二档只落后约 $\frac{\theta^5}{720}$。所以在小角处，两档的差距几乎就是第一档自己的误差，亏量的主项为 $\frac{\theta^6}{144}$。
+
+回到截断多项式：下面的算例展示了求值后的坐标误差。除另引定理处外，本节各例以及其间“公分母预算”一段的结论均为手工推导与整数穷举（`NUM`），不计入 Lean 验证。
 
 ::: {.example #ex-ch08-midpoint-tolerance-jumps title="四元数中点的共用分母何时下降，何时出现并列"}
 取 [@ex-ch07-midpoint-drift-audit] 的中点 $P=(11+6U)/25$，其中 $U=3i+2j+k$ 且 $U^2=-14$。选取两个不同的有理单位四元数 $z,w$，使 $zw=wz=P^2$，并使两者在 $1,i,j,k$ 基底中的每个坐标与 $P$ 相差至多 $\epsilon$。记 $L$ 为能同时消去两因子全部坐标分母的最小正整数。

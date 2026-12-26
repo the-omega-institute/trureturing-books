@@ -62,6 +62,18 @@
 
   只要 $\Delta$ 不是有理数的平方，任何非零有序对 $(p, q) \neq (0, 0)$ 必满足 $N(p, q) \neq 0$（否则若 $q \neq 0$ 便得 $\Delta = ((2p+bq)/q)^2$，矛盾；若 $q = 0$ 则 $p = 0$）。此时 `QuadPoly(b, c)` 无需商集、无需选择公理，直接成为一座**可计算、可判定的真二次代数数域**！
 
+当 $q \neq 0$ 时，共轭把 $x = (p, q)$ 换成另一个元素。读数里有没有不随它变的？范数是一个，因为 $N(x) = x\bar{x}$ 对调 $x$ 与 $\bar{x}$ 不变。把乘积换成和，就得到另一个，称为**迹**：
+
+$$
+\operatorname{tr}(p, q) \;:=\; (p, q) + \overline{(p, q)} \;=\; 2p + bq \;\in\; \mathbb{Q}.
+$$
+
+迹与范数合起来正是二次方程的系数：$(X - x)(X - \bar{x}) = X^2 - \operatorname{tr}(x)\,X + N(x)$。上面的配方式也有了读法：$\operatorname{tr}(x)^2 - 4N(x) = \Delta q^2$ 就是这个方程的判别式。
+
+只看迹与范数这两个有理数，能认出什么？分界恰好在 $\Delta$ 是否为零。当 $\Delta \neq 0$ 时，判别式把 $q$ 定到只差正负号，$p = (\operatorname{tr}(x) - bq)/2$ 随之确定，而给 $q$ 换号恰好得到 $\bar{x}$。所以认得出 $\{x, \bar{x}\}$ 这一对；$q \neq 0$ 时，认不出手里拿的是哪一个。当 $\Delta = 0$ 时，范数恒等于 $\operatorname{tr}(x)^2/4$，不提供新信息：给定迹 $t$，任取 $q \in \mathbb{Q}$，元素 $((t - bq)/2,\, q)$ 的迹都是 $t$，范数都是 $t^2/4$，连这一对也认不出。例如 $b = c = 0$ 时，$(1, 1)$ 与 $(1, 2)$ 的迹都是 $2$，范数都是 $1$，却既不相等也不共轭（从迹的公式到这里，一般 $(b, c)$ 的结论均为`手工推导`）。
+
+取 $b = c = 1$，把 $\alpha$ 记作 $\varphi$，手算 $x = 2 + 3\varphi$。它的共轭是 $5 - 3\varphi$，两者的迹分别为 $4 + 3 = 7$ 与 $10 - 3 = 7$，范数分别为 $4 + 6 - 9 = 1$ 与 $25 - 15 - 9 = 1$。它们是 $X^2 - 7X + 1 = 0$ 的两个根，判别式 $49 - 4 = 45 = 5\cdot 3^2$ 与 $\Delta q^2$ 相符。对全体黄金整数 $p + q\varphi$（$p, q$ 为整数），共轭不改变迹已由 [`trace_conj`](lean:D5/S0/Carrier/TraceConjugation.D5.S0.Carrier.trace_conj) 证成，严格端公理记录为 `[]`，官方端记录为 `propext`。
+
 ---
 
 ## 12.2 两座核心物理扩张域：QSqrt2 与 QPhi {#sec-ch12-qsqrt2-and-qphi}
@@ -146,6 +158,8 @@
    $$
    N(\varphi^n) \;=\; N(\varphi)^n \;=\; (-1)^n \quad \Longrightarrow \quad F_{n-1}^2 + F_{n-1}F_n - F_n^2 \;=\; F_{n+1}F_{n-1} - F_n^2 \;=\; (-1)^n.
    $$
+
+   这条范数律在整系数环 $\mathbb{Z}[\varphi]$ 上还有两条冻结声明。[`norm_pow`](lean:D5/S0/Carrier/NormPowers.D5.S0.Carrier.norm_pow) 对每个 $x \in \mathbb{Z}[\varphi]$ 与每个自然数 $n$ 给出 $N(x^n) = N(x)^n$。[`norm_phiUnit_zpow`](lean:D5/S0/Carrier/Powers/IntegerPowerNorm.D5.S0.Carrier.Powers.norm_phiUnit_zpow) 则把指数放宽到一切整数 $n$，证明 $N(\varphi^n) = (-1)^{\lvert n\rvert}$，其中负幂 $\varphi^{-k}$ 指 $\varphi^{-1} = \varphi - 1$ 的 $k$ 次幂；例如 $\varphi^{-1} = (-1, 1)$ 的范数为 $1 - 1 - 1 = -1$，$\varphi^{-2} = (2, -1)$ 的范数为 $4 - 2 - 1 = 1$。两条声明的严格端记录均为 `strict_omega.axioms: []`，官方端记有 `propext`。下面定理第 2 款的 `phi_power_norm` 讲的是有理系数的 `QPhi`，指数为自然数，与它们并列。
 
 3. **无三角函数的五角切比雪夫精确闭合**：无需调用 $\cos(\pi/5)$ 或 $\cos(2\pi/5)$，直接分解五阶第一类切比雪夫多项式 $T_5(x) = 16x^5 - 20x^3 + 5x$（`手工推导`）：
 

@@ -34,7 +34,7 @@ $$
 
 ## 15.2 单位圆托普利茨半正定等价与临界谱的认识论边界 {#152-单位圆托普利茨正定等价与临界谱的认识论边界}
 
-为什么一个形如 $4p - \widehat{\lambda}^2 \ge 0$ 的二次型半正定不等式，在现代数论中与“谱参数精确落于临界线／单位圆之上”息息相关？所钉 `trureturing` 冻结库中的**有限幂和托普利茨单位圆判据**以绝对精确的充要条件揭示了这层底层同构：
+为什么一个形如 $4p - \widehat{\lambda}^2 \ge 0$ 的二次型半正定不等式，在现代数论中与“谱参数精确落于临界线／单位圆之上”息息相关？所钉 `trureturing` 冻结库中的**有限幂和托普利茨单位圆判据**以绝对精确的充要条件揭示了这层底层同构（这条声明建立在 Mathlib 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界）：
 
 ::: {.theorem #thm-ch15-toeplitz-circle title="有限幂和托普利茨矩阵半正定与单位圆定位等价定理" lean="D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one"}
 设 $u : \operatorname{Fin} m \to \mathbb{C}$ 为一组有限个非零复数（对一切 $j$ 有 $u_j \neq 0$），且带重数地在单位圆反演 $z \mapsto (\bar{z})^{-1}$ 下闭合：存在置换 $\sigma \in S_m$ 使对一切 $j$ 满足 $u_{\sigma(j)} = (\overline{u_j})^{-1}$。对每个整数 $k \in \mathbb{Z}$ 定义幂和 $p_k := \sum_{j} u_j^k$，并记 $(N + 1) \times (N + 1)$ 托普利茨矩阵 $T_N(u) := [p_{a - b}]_{0 \le a, b \le N}$。则对任意满足 $N + 1 \ge |\{u_j : j \in \operatorname{Fin} m\}|$（即矩阵阶数不小于 $u$ 的互异取值个数）的自然数 $N$，以下两者等价：
@@ -163,7 +163,7 @@ s_k+c_1s_{k-1}+\cdots+c_{k-1}s_1+kc_k=0,
 \qquad 1\le k\le d
 $$
 
-递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.power_sums_determine_split_characteristic_polynomial) 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同；同模块的 [`matrix_charpoly_eq_of_spectral_power_sums_eq`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq) 对特征多项式各按这样的谱分裂的两个 $d$ 阶矩阵，直接推出两个特征多项式相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。
+递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.power_sums_determine_split_characteristic_polynomial) 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同；同模块的 [`matrix_charpoly_eq_of_spectral_power_sums_eq`](lean:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.matrix_charpoly_eq_of_spectral_power_sums_eq) 对特征多项式各按这样的谱分裂的两个 $d$ 阶矩阵，直接推出两个特征多项式相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。两条所引声明都建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界。
 
 对每个 $d\ge2$，少一阶则不能对所有这样的矩阵统一判定，甚至把谱限制在 $[1,3]$ 也不行。最小算例是 $C=\operatorname{diag}(2+1/\sqrt2,2-1/\sqrt2)$ 与 $D=2I_2$：二者迹都为 $4$，但只有 $C$ 单重。一般情形令 $0\le j<d$，取
 
@@ -248,7 +248,7 @@ $$
 完整 Cauchy 矩阵还区分“行列式非零”与“可测的谱裕量”。[附录 C.2](appendix-c.md#sec-om-appc-sign-certificate)手工证明：固定高度下，含 $n$ 个互异出现的紧簇，行列式按 $\delta^{n(n-1)}$ 衰减，最小本征值却按 $\delta^{2(n-1)}$ 衰减；逆矩阵的对角公式恢复后者的精度尺度。匹配的歧义界只针对一般相关矩阵误差。若两候选都须由固定标签的真实源产生，完整校准相位数据到碰撞源的最大元素距离却恰为 $g/\sqrt{\alpha^2+g^2}$，其中 $g$ 是最小源间距、$\alpha>0$ 是固定高度参数；沿整簇这给出线性精度。平方模数据沿整簇是二次精度，保留一个固定外部锚点却可恢复线性尺度。未知独立特征相位又改变源类：整簇碰撞距离变为二次尺度，至少三个不同值的镜像定向却为三次尺度，根三角形积恰好保留平方模丢失的定向信息；外部锚点仍可恢复线性碰撞精度。附录给出完整手工证明、实现判据、真实源中点见证与后验非碰撞测试。树观测仍可混淆互异源与重复源；两个分离锚点的扇形平方模可恢复全部间距。[稀疏采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy)还能从更少复边恢复有向坐标，但实际单重源与重源的一对候选此时可有三次歧义；完整带噪证书在指定族上匹配该指数。复边计数不代表实标量采集总成本，全部分母误差裕量仍须显式保留。自适应高度可消除这一簇的条件数退化，所需读数的非循环实际采集、完整出现计数与全部误差控制仍须另外取得。
 :::
 
-逼近论还提供了另一种重数读数：把同一零点处的各阶导数约束共同保留下来，其代价可从 $m$ 升为 $m^2$。[附录 B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity)从一个有理 Hilbert 矩阵完整推导这个因子，把格拉姆与目标相关误差转成有限尺度的距离下界，并由 Burnol 的酉表示推导保留整个半直线的射流格拉姆与目标相关预算。可逆三角换基将主项化为精确的振荡矩阵，同时把目标配对变为乘子与目标函数乘积的导数。显式 digamma 余项进一步确定高度至少为 $14$ 时首阶目标矩的符号，保留它可加强双射流见证的距离下界分子。对共轭双零点，截断核还给出显式高度常数，使完整距离下界仅凭高度与尺度即可求值；一个显式的充分对数截断尺度可保留该共轭对极限代价的至少一半。乘子导数、频率间距与实际消去关系，决定证书能否用于算术逼近；模型极限中的块正交本身不解决单重性。
+逼近论还提供了另一种重数读数：把同一零点处的各阶导数约束共同保留下来，其代价可从 $m$ 升为 $m^2$。[附录 B 的子页“有理矩阵如何记录零点重数的平方”](appendix-b-hilbert-multiplicity.md#sec-om-appb-hilbert-multiplicity)从一个有理 Hilbert 矩阵完整推导这个因子，把格拉姆与目标相关误差转成有限尺度的距离下界，并由 Burnol 的酉表示推导保留整个半直线的射流格拉姆与目标相关预算。可逆三角换基将主项化为精确的振荡矩阵，同时把目标配对变为乘子与目标函数乘积的导数。显式 digamma 余项进一步确定高度至少为 $14$ 时首阶目标矩的符号，保留它可加强双射流见证的距离下界分子。对共轭双零点，截断核还给出显式高度常数，使完整距离下界仅凭高度与尺度即可求值；一个显式的充分对数截断尺度可保留该共轭对极限代价的至少一半。乘子导数、频率间距与实际消去关系，决定证书能否用于算术逼近；模型极限中的块正交本身不解决单重性。
 
 这两种障碍也有一个不预设 RH 的共同账本。[姊妹卷的反射分解](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)对整个临界带内的互异非平凡零点、计入实际解析重数 $m_\rho$，手工推出收敛恒等式
 

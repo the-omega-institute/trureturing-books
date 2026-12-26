@@ -679,6 +679,35 @@
   const nameTour = () => { const b = tourWhat.querySelector('b'), n = tourWhat.querySelector('.tour-note'); if (b && b.id !== 'tourStep') b.id = 'tourStep'; if (n && n.id !== 'tourBody') n.id = 'tourBody'; };
   new MutationObserver(nameTour).observe(tourWhat, { childList: true });
   TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('drawerClose') });
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    if (!drawerEl.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    // The shared drawer tries to focus the opener while the lab is still inert.
+    appEl.inert = false;
+    appEl.removeAttribute('aria-hidden');
+    const active = document.activeElement;
+    if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    const first = targets[0] || $('drawerClose'), last = targets.at(-1) || $('drawerClose');
+    const active = document.activeElement;
+    if (!drawerEl.contains(active) || active === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first).focus();
+    }
+  }, true);
   TRV.startGlitch(document.querySelector('.brand'));
 
   /* ---------- probe, cover, start ---------- */

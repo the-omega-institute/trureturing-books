@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OMEGA//EVERSION-42 · 不动的喉口</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -18,71 +21,45 @@
 <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="stationary-42-horn-torus-eversion-transit-sandbox">
-<div class="app lab eversion">
+<div class="app lab" id="app">
   <header class="top">
     <div class="brand">
-      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
-      <h1>OMEGA<span>//</span>EVERSION-42</h1>
-      <p class="tagline"><span class="zh">内外交替，中心始终是 42。</span><span class="en">Inside and outside trade places. The center stays at 42.</span></p>
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//EVERSION-42">OMEGA<b>//</b>EVERSION-42</h1>
+      <div class="tagline"><span class="zh">不动的喉口 · <em>内外交替，中心始终是 42。</em></span><span class="en">The stationary throat · <em>As inside and outside trade places, 42 stays fixed.</em></span></div>
     </div>
     <div class="status">
-      <span class="reference">§39.18 / A206</span>
+      <span class="pill hot" id="livePill"></span>
+      <span class="pill">§39.18 · A206</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-label="简体中文">ZH</button>
-        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-
-  <aside class="deck" id="rail" aria-label="实验卡" data-aria-en="Experiments">
-    <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
-    <div class="presets cards" id="presets">
-      <button class="preset" type="button" data-preset="horn-torus-eversion-fountain-2730" aria-pressed="false">
-        <kbd>1</kbd><span class="code">6 BEATS</span><span class="cn zh">不动的喉口</span><span class="cn en">A stationary throat</span>
-      </button>
-      <button class="preset" type="button" data-preset="binary-2cubed-screen-vs-phase-fibers" aria-pressed="false">
-        <kbd>2</kbd><span class="code">2³ → 4³</span><span class="cn zh">展开相位纤维</span><span class="cn en">Unfold the phase fibers</span>
-      </button>
-      <button class="preset" type="button" data-preset="proper-time-throat-flux-and-dwell-dilation" aria-pressed="false">
-        <kbd>3</kbd><span class="code">18 STEPS</span><span class="cn zh">驻留与固有时</span><span class="cn en">Dwell and proper time</span>
-      </button>
-      <button class="preset" type="button" data-preset="blackhole-63mode-eversion-and-page-turnover" aria-pressed="false">
-        <kbd>4</kbd><span class="code">63 MODES</span><span class="cn zh">黑洞内外翻转</span><span class="cn en">Page turnover</span>
-      </button>
-      <button class="preset" type="button" data-preset="metastable-ion-precession-and-collimated-decay-ray" aria-pressed="false">
-        <kbd>5</kbd><span class="code">+Z</span><span class="cn zh">进动与准直衰变</span><span class="cn en">A collimated decay ray</span>
-      </button>
-    </div>
-    <p class="note" id="presetNote"></p>
-  </aside>
-
-  <main class="center">
-    <div class="stage" id="stage" data-thumb tabindex="0" role="group" aria-labelledby="stageTitle" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="W A S D 0 + - ArrowLeft ArrowRight Space">
-      <canvas class="fill" id="cv" role="img" aria-label="喉口、相位与穿越时钟" data-aria-en="Throat, phase and transit clock"></canvas>
-      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span id="stageCaption"></span></div>
-      <div class="hud-bl">
-        <output id="stageResult"></output>
-        <div id="legend"></div>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="horn-torus-eversion-fountain-2730" aria-pressed="false">
+          <span class="code">1 · 6 BEATS</span><span class="cn zh">不动的喉口</span><span class="cn en">A stationary throat</span>
+        </button>
+        <button class="preset" type="button" data-preset="binary-2cubed-screen-vs-phase-fibers" aria-pressed="false">
+          <span class="code">2 · 2³ → 4³</span><span class="cn zh">展开相位纤维</span><span class="cn en">Unfold the phase fibers</span>
+        </button>
+        <button class="preset" type="button" data-preset="proper-time-throat-flux-and-dwell-dilation" aria-pressed="false">
+          <span class="code">3 · 18 STEPS</span><span class="cn zh">驻留与固有时</span><span class="cn en">Dwell and proper time</span>
+        </button>
+        <button class="preset" type="button" data-preset="blackhole-63mode-eversion-and-page-turnover" aria-pressed="false">
+          <span class="code">4 · 63 MODES</span><span class="cn zh">黑洞内外翻转</span><span class="cn en">Page turnover</span>
+        </button>
+        <button class="preset" type="button" data-preset="metastable-ion-precession-and-collimated-decay-ray" aria-pressed="false">
+          <span class="code">5 · +Z</span><span class="cn zh">进动与准直衰变</span><span class="cn en">A collimated decay ray</span>
+        </button>
       </div>
-    </div>
-    <div class="strip">
-      <section class="panel">
-        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
-        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
-      </section>
-    </div>
-    <nav class="tour" id="tour" aria-label="实验导览" data-aria-en="Experiment tour">
-      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
-      <div class="what"></div>
-      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
-    </nav>
-  </main>
-
-  <aside class="side" id="inspector" aria-label="实验输入与读数" data-aria-en="Experiment inputs and readouts">
-    <section class="panel sec" id="evidence">
-      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">证据</span><span class="en">Evidence</span><kbd aria-hidden="true">E</kbd></button>
+      <p class="note" id="presetNote"></p>
     </section>
-    <section class="panel sec controls-panel">
+    <section class="panel sec" id="ctlPanel">
       <h2><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
       <div id="orbitControls">
         <label for="seed"><span class="zh">初始地址对</span><span class="en">Starting pair</span></label>
@@ -107,79 +84,117 @@
         <select id="ion"><option>21</option><option>43</option></select>
       </div>
     </section>
-    <section class="panel sec readouts-panel">
-      <h2><span class="zh">现场读数</span><span class="en">Live readouts</span><span class="lean num" id="readoutTier"><span class="ok">NUM</span></span></h2>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="group" aria-labelledby="stageTitle" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="W A S D 0 + - ArrowLeft ArrowRight Space">
+      <canvas class="fill" id="cv" role="img" aria-label="喉口、相位与穿越时钟" data-aria-en="Throat, phase and transit clock"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr chips">
+        <button class="chip" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="0">⌖</button>
+      </div>
+      <button class="handle" id="stageHandle" type="button" role="slider" aria-label="演示进度" data-aria-en="Experiment progress" aria-valuemin="0" hidden></button>
+      <div class="hud-bl">
+        <output id="stageResult"></output>
+        <div id="legend"></div>
+      </div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
+      <p class="note"><span class="zh">逐步计数，精确值见理论接口。</span><span class="en">Step through the counts. The theory interface lists exact values.</span></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐一枚举地址对、相位和穿越事件，按位核对翻转。</span><span class="en">The page enumerates pairs, phases and transits and checks recovery bit by bit.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">角环面、引力时间膨胀、黑洞蒸发与离子衰变是有限模型的类比。可视化不是证明。</span><span class="en">The horn torus, gravitational time dilation, evaporation and decay illustrate a finite model. This visualization is not a proof.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">Dupin、Hopf 与 Penrose 提供几何背景。Page 与 Wootters 用关联描述时间。Hawking 与 Page 的工作涉及黑洞辐射和信息。Gamow、Gurney 与 Condon 研究隧穿衰变，Weisskopf 与 Wigner 给出了指数衰变近似。</span><span class="en">Dupin, Hopf and Penrose provide geometric context. Page and Wootters relate time to correlations. Hawking and Page studied black hole radiation and information. Gamow, Gurney and Condon studied tunneling decay. Weisskopf and Wigner developed an exponential decay approximation.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">本模型仍需推导 Hawking 热谱、冯·诺依曼熵的 Page 曲线、指数衰变率和连续 3+1 维约化。这里仅统计占据模式和发射次序。</span><span class="en">Deriving the Hawking thermal spectrum, the von Neumann Page curve, exponential decay rates and a continuous 3+1 reduction remains open for this model. The calculations track mode counts and emission order.</span></span></div>
+      <p class="note"><span class="zh">下列声明只提供结构背景。穿越与时钟读数来自本页的有限计算。</span><span class="en">The declarations below supply structural background. The transit and clock readings come from this page’s finite calculations.</span></p>
+      <section>
+        <h3 id="anchorTitle"><span class="zh">八条结构声明</span><span class="en">Eight structural declarations</span></h3>
+        <div class="evidence-list" id="axiomLinks">
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" target="_blank" rel="noopener"><code>var_cube</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
+        </div>
+      </section>
+      <section>
+        <h3 id="generalTitle"><span class="zh">§39.18 的一般声明</span><span class="en">General declarations from §39.18</span></h3>
+        <div class="evidence-list" id="generalLinks">
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" target="_blank" rel="noopener"><code>no_continuous_global_section</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" target="_blank" rel="noopener"><code>loop_iff</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" target="_blank" rel="noopener"><code>clifford16_components</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
+          <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
+        </div>
+      </section>
     </section>
   </aside>
-
   <footer class="rail">
     <div class="transport">
       <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
       <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
       <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.35" aria-pressed="false">0.35×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2.5" aria-pressed="false">2.5×</button>
+      </span>
     </div>
     <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
-    <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="0">⌖</button>
-    <span hidden id="timeHelp"><span class="zh">左右键步进，空格键播放或暂停。</span><span class="en">Left and right step through time. Space plays or pauses the clock.</span></span>
-    <span hidden id="viewHelp"><span class="zh">拖动或用 W A S D 旋转，滚轮、双指或加减键缩放，0 复位视角，左右键步进。在二元屏幕中，上下键循环切换体素。</span><span class="en">Drag or use W A S D to orbit. Scroll, pinch or use plus and minus to zoom. Press 0 to reset the view. Left and right step through time. On the binary screen, up and down cycle through the voxels.</span></span>
-    <a class="chip jump" href="#inspector"><span class="zh">输入与读数 ↓</span><span class="en">Inputs &amp; readouts ↓</span></a>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span>
+      <span hidden id="timeHelp"><span class="zh">左右键步进，空格键播放或暂停。</span><span class="en">Left and right step through time. Space plays or pauses the clock.</span></span>
+      <span hidden id="viewHelp"><span class="zh">拖动或用 W A S D 旋转，滚轮、双指或加减键缩放，0 复位视角，左右键步进。在二元屏幕中，上下键循环切换体素。</span><span class="en">Drag or use W A S D to orbit. Scroll, pinch or use plus and minus to zoom. Press 0 to reset the view. Left and right step through time. On the binary screen, up and down cycle through the voxels.</span></span>
+      <a class="chip jump" href="#inspector"><span class="zh">读数与依据 ↓</span><span class="en">Readouts &amp; evidence ↓</span></a>
+    </div>
   </footer>
 </div>
-
-<dialog class="evidence-drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
-  <div class="sheet">
-    <header class="sheet-header">
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
       <h2 id="drawerTitle"><span class="zh">证据与适用范围</span><span class="en">Evidence and scope</span></h2>
-      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence" autofocus>✕</button>
-    </header>
+      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence">✕</button>
+    </div>
     <p>
       <span class="zh">正文 <a href="../../zh/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics" target="_top">§39.18</a> · 原命题 <a href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A206</a></span>
       <span class="en">Chapter <a href="../../en/ch39-s48-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics.html#sec-ch39-stationary-42-horn-torus-eversion-time-blackhole-decay-dynamics" target="_top">§39.18</a> · Original proposition <a href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger" target="_top">A206</a></span>
     </p>
+    <p class="lede"><span class="zh">本页是数值演示模型，不是证明。</span><span class="en">This page is a numerical model, not a proof.</span></p>
     <section id="exact">
       <h3><span class="zh">当前实验的精确值</span><span class="en">Exact values for this experiment</span></h3>
       <pre id="detail"></pre>
     </section>
-    <div class="lean num"><span class="ok">NUM</span><span><span class="zh">逐一枚举地址对、相位和穿越事件，按位核对翻转。</span><span class="en">The page enumerates pairs, phases and transits and checks recovery bit by bit.</span></span></div>
-    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">角环面、引力时间膨胀、黑洞蒸发与离子衰变是有限模型的类比。可视化不是证明。</span><span class="en">The horn torus, gravitational time dilation, evaporation and decay illustrate a finite model. This visualization is not a proof.</span></span></div>
-    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">Dupin、Hopf 与 Penrose 提供几何背景。Page 与 Wootters 用关联描述时间。Hawking 与 Page 的工作涉及黑洞辐射和信息。Gamow、Gurney 与 Condon 研究隧穿衰变，Weisskopf 与 Wigner 给出了指数衰变近似。</span><span class="en">Dupin, Hopf and Penrose provide geometric context. Page and Wootters relate time to correlations. Hawking and Page studied black hole radiation and information. Gamow, Gurney and Condon studied tunneling decay. Weisskopf and Wigner developed an exponential decay approximation.</span></span></div>
-    <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">本模型仍需推导 Hawking 热谱、冯·诺依曼熵的 Page 曲线、指数衰变率和连续 3+1 维约化。这里仅统计占据模式和发射次序。</span><span class="en">Deriving the Hawking thermal spectrum, the von Neumann Page curve, exponential decay rates and a continuous 3+1 reduction remains open for this model. The calculations track mode counts and emission order.</span></span></div>
-    <p><span class="zh">下列声明只提供结构背景。穿越与时钟读数来自本页的有限计算。</span><span class="en">The declarations below supply structural background. The transit and clock readings come from this page’s finite calculations.</span></p>
-    <section aria-labelledby="anchorTitle">
-      <h3 id="anchorTitle"><span class="zh">八条结构声明</span><span class="en">Eight structural declarations</span></h3>
-      <div class="evidence-list" id="axiomLinks">
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" target="_blank" rel="noopener"><code>var_cube</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0" target="_blank" rel="noopener"><code>d1_d0</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1" target="_blank" rel="noopener"><code>d2_d1</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop" target="_blank" rel="noopener"><code>sum_d0_loop</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package" target="_blank" rel="noopener"><code>self_application_fragment_package</code></a></div>
-      </div>
-    </section>
-    <section aria-labelledby="generalTitle">
-      <h3 id="generalTitle"><span class="zh">§39.18 的一般声明</span><span class="en">General declarations from §39.18</span></h3>
-      <div class="evidence-list" id="generalLinks">
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit" target="_blank" rel="noopener"><code>cayley_circle_unit</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure" target="_blank" rel="noopener"><code>cayley_antipodal_closure</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section" target="_blank" rel="noopener"><code>no_continuous_global_section</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff" target="_blank" rel="noopener"><code>loop_iff</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant" target="_blank" rel="noopener"><code>loop_sign_invariant</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_components" target="_blank" rel="noopener"><code>clifford16_components</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Geometry/Lorentz/DiracCliffordSpinors4D.clifford16_linearIndependent" target="_blank" rel="noopener"><code>clifford16_linearIndependent</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/Gauge/PatiSalamUnification4D.ps16_left_right_dims" target="_blank" rel="noopener"><code>ps16_left_right_dims</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi" target="_blank" rel="noopener"><code>walsh_eight_channel_and_choi</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent" target="_blank" rel="noopener"><code>finite_record_pinching_idempotent</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass" target="_blank" rel="noopener"><code>pinching_discarded_coherence_mass</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram" target="_blank" rel="noopener"><code>frame_shortestBoundary_field_histogram</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk" target="_blank" rel="noopener"><code>recursive_page_table_walk</code></a></div>
-        <div class="lean"><span class="ok">LEAN ✓</span><a href="#" data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></div>
-      </div>
-    </section>
+    <div class="drawer-evidence"></div>
   </div>
-</dialog>
+</div>
 <script type="module" src="main.js"></script>
 </body>
 </html>

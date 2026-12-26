@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual as same } from 'node:util';
 import { session, stageFirstChecks, stageView, settle, openStill, solidPixels } from '../../../../tools/node/viz-testkit.mjs';
 
-const book = 'quantum-geometry', id = 'punctured-3x21-wormhole42-polar-duality-sandbox';
+const screen = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
+const book = 'quantum-geometry', id ='punctured-3x21-wormhole42-polar-duality-sandbox';
 const chapter = 'ch38-s50-punctured-bare-binary-3x21-plus-1-wormhole-42-polar-duality.md';
 const cards = [
   'cartesian-2x2cubed-to-polar-3x21-starburst',
@@ -20,14 +21,14 @@ const sorted = a => [...a].sort((x, y) => x - y);
 const coord = w => [w & 3, w >> 2 & 3, w >> 4];
 const mask = cells => cells.reduce((bits, w) => bits | (1n << BigInt(w)), 0n);
 const close = (a,b) => Math.abs(a-b) < 1e-8;
-const readings = () => page.locator('#rows dd').allTextContents();
+const readings = () => page.locator('#readouts dd').allTextContents();
 async function checkTier(label,expected) {
-  const badge = page.locator('#readouts h2 .aside');
+  const badge = page.locator('#readoutTier');
   check(label+' labels readouts '+expected,await badge.isVisible() && await badge.innerText()===expected);
 }
 
 async function checkReadouts(p, label) {
-  const { heroes, details } = await p.locator('#rows').evaluate(rows => {
+  const { heroes, details } = await p.locator('#readouts').evaluate(rows => {
     const heroes = rows.querySelectorAll('.key dd').length;
     return { heroes, details: rows.querySelectorAll('dd').length - heroes };
   });
@@ -57,7 +58,7 @@ async function checkReadoutColors(i) {
           return getComputedStyle(document.querySelector('#legend .'+c) || probe).backgroundColor;
         });
         probe.remove();
-        const colors = [...document.querySelectorAll('#rows dd')].map(el=>
+        const colors = [...document.querySelectorAll('#readouts dd')].map(el=>
           names[palette.indexOf(getComputedStyle(el.querySelector('b') || el).color)]);
         const observer = new MutationObserver(()=>{});
         observer.observe(document.querySelector('#readouts'),{childList:true,characterData:true,subtree:true});
@@ -135,7 +136,7 @@ async function checkCaption(p, lang, i, mode, s) {
     }
     check(label+' shows the selected orbit and its fixed XOR', s.positions[42].every(v => v === 0) &&
       text.includes([...group,group[0]].join(' → ')) && text.some(t => t.includes(zh ? '定点 42' : 'Fixed 42')) &&
-      group.reduce((a,b)=>a^b) === 42 && await p.locator('#rows .key dd').textContent() === '42');
+      group.reduce((a,b)=>a^b) === 42 && await p.locator('#readouts .key dd').textContent() === '42');
   } else if (i === 1) {
     const pitch = s.positions[1][0] - s.positions[0][0];
     check(label+' returns the collar to the cube around 42', same(s.aperture,[42]) &&
@@ -147,6 +148,11 @@ async function checkCaption(p, lang, i, mode, s) {
     check(label+' shows the punctured square factorization',
       text.some(t=>t.includes('2³ + 1 = 3²')) && text.includes('(2³)² − 1² = (2³−1)(2³+1)'));
   } else if (i === 3) {
+    check(label+' keeps the telescope between the address and legend', await p.evaluate(() => {
+      const rect = selector => document.querySelector(selector).getBoundingClientRect();
+      const canvas = rect('#cv');
+      return canvas.height > 0 && canvas.top >= rect('.hud-tl').bottom && canvas.bottom <= rect('#legend').top;
+    }));
     const address = zh ? '单字 · 10 层 · 60 位' : '1 word · 10 levels · 60 bits';
     const chain = zh ? '10 枚 u64 组成的链 · 63×10 + 1 = 631 个活跃位' : '10-word u64 chain · 63×10 + 1 = 631 active bits';
     check(label+' pairs the address with the active channel count', text.some(t =>
@@ -324,7 +330,7 @@ async function polar() {
 }
 
 async function checkOpenCells(p,lang,embedded) {
-  const area = p.locator(embedded ? '#stage #figureStatus' : '#readouts[aria-live="polite"] #openCells');
+  const area = p.locator(embedded ? '#stage #figureStatus' : '.side [aria-live="polite"] #openCells');
   for (const [t,list] of [[0,'42, 43, 46, 47, 58, 59, 62, 63'],[.5,'42, 43, 46, 47'],[1,'42']]) {
     await slide(t,'#now',p);
     const expected = (lang==='zh' ? '剩余开孔' : 'Open cells')+' · '+list;
@@ -523,7 +529,7 @@ async function comparison() {
         await table.getByRole('button',{pressed:true}).count()===1);
       await checkTier(lang+' '+current.matrix[i][0],['NUM','MODEL','NUM / MODEL','NUM','MODEL'][i]);
     }
-    const colors = await page.locator('#rows > div:not(.key) dd').evaluateAll(els =>
+    const colors = await page.locator('#readouts > div:not(.key) dd').evaluateAll(els =>
       els.map(el => getComputedStyle(el).color));
     const [cyan,violet] = await page.locator('#legend .sw').evaluateAll(els =>
       els.map(el => getComputedStyle(el).backgroundColor));
@@ -728,7 +734,7 @@ async function checkZoom(frame,lang) {
     const x = box.left+box.width/2, y = box.top+box.height/2;
     const sc = TRV.solids[0], s = WORMHOLE_DEBUG.state;
     const anchor = sc.marks().find(m=>m.key===String(s.rays[s.ray][2]));
-    const clear = [...document.querySelectorAll('.hud-tl,.hud-bl')].every(h=>{
+    const clear = [...document.querySelectorAll('.hud-tl,.hud-tr,.hud-bl')].every(h=>{
       const r = h.getBoundingClientRect();
       return box.bottom<=r.top || box.top>=r.bottom || box.left>=r.right || box.right<=r.left;
     });
@@ -813,6 +819,94 @@ async function checkSpokenRow(frame,lang) {
   }
 }
 
+async function shellChecks(p, closeId) {
+  const mismatches = await p.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    return Object.entries(tokens).filter(([key, value]) => root.getPropertyValue('--tr-' + key).trim() !== value);
+  }, screen);
+  check('All 22 screen tokens reach the page', Object.keys(screen).length === 22 && !mismatches.length, JSON.stringify(mismatches));
+  const missing = await p.evaluate(() => [
+    '.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+    '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+  ].filter(selector => !document.querySelector(selector)));
+  check('Standalone shell is complete', !missing.length, missing.join(' | '));
+  check('The lab has exactly five direct children in order', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    const expected = ['header.top', 'aside.col.deck', 'main.center', 'aside.col.side', 'footer.rail'];
+    return document.querySelectorAll('#app.app.lab').length === 1 && app.childElementCount === 5 &&
+      [...app.children].map(el => el.tagName.toLowerCase() + '.' + [...el.classList].join('.'))
+        .every((name, i) => name === expected[i]);
+  }));
+
+  const uniqueIds = () => {
+    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+    return document.querySelectorAll('[id="infoBtn"]').length === 1 &&
+      document.querySelectorAll('aside.col.side #evidence #infoBtn').length === 1 &&
+      ids.length === new Set(ids).size;
+  };
+  check('One sidebar info button and unique IDs before opening the drawer', await p.evaluate(uniqueIds));
+  await p.click('#infoBtn');
+  check('One sidebar info button and unique IDs while the drawer is open', await p.evaluate(uniqueIds));
+  check('Info opens a centered modal and disables the page behind it', await p.evaluate(id => {
+    const drawer = document.querySelector('#drawer'), app = document.querySelector('#app');
+    const r = drawer.querySelector('.sheet').getBoundingClientRect();
+    return drawer.hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement.id === id && Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 &&
+      r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }, closeId));
+  const lastLink = p.locator('#drawer a[href]:visible').last();
+  for (const blur of [false, true]) {
+    const mode = blur ? ' after focus loss' : '';
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Shift+Tab');
+    check('Shift+Tab reaches the last visible drawer link' + mode, await lastLink.evaluate(el => el === document.activeElement));
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Tab');
+    check('Tab returns to Close' + mode, await p.evaluate(id => document.activeElement.id === id, closeId));
+  }
+  await p.keyboard.press('Escape');
+  check('Escape restores the app and opener focus', await p.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden === true && app.inert === false && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
+
+// The chip restores the card's opening view and leaves the experiment alone.
+async function checkReset(i) {
+  const chip = page.locator('#stage > .hud-tr.chips > button.chip#resetView');
+  if (i===4) return check(cards[i]+' hides the reset chip over the table',await chip.isHidden());
+  const read = async () => {
+    const {id,t,ray,decimal,level} = await state(page);
+    return {view:await page.evaluate(() => {
+      const {yaw,pitch,zoom} = TRV.solids[0].cam;
+      return [yaw,pitch,zoom];
+    }),model:{id,t,ray,decimal,level}};
+  };
+  const initial = await read();
+  await page.evaluate(() => TRV.solids[0].view([.7,.5,1.4],0));
+  await settle(page);
+  const moved = await read();
+  await click('#resetView');
+  const reset = await read();
+  check(cards[i]+' reset chip restores only the camera',!close(moved.view[0],initial.view[0]) &&
+    reset.view.every((v,k) => close(v,initial.view[k])) && same(reset.model,initial.model),JSON.stringify({initial,moved,reset}));
+  if (i) return;
+  // A tap that belongs to the chip must not reach the bead behind the same coordinates.
+  const [before,after] = await page.evaluate(() => {
+    const sc = TRV.solids[0], {rays,ray} = WORMHOLE_DEBUG.state;
+    const [bead] = sc.marks().filter(m => m.kind==='bead' && !m.hidden && m.key!=='focus' && !rays[ray].includes(Number(m.key)))
+      .sort((a,b) => sc.p(b.p)[2]-sc.p(a.p)[2]);
+    for (const type of ['pointerdown','pointerup']) document.querySelector('#resetView').dispatchEvent(
+      new PointerEvent(type,{pointerId:9,isPrimary:true,clientX:bead.x,clientY:bead.y,bubbles:true}));
+    return [ray,WORMHOLE_DEBUG.state.ray];
+  });
+  check('a tap on the reset chip never picks a bead',before===after);
+}
+
 async function live() {
   const layout = await page.evaluate(() => ({
     strip: !!document.querySelector('#stage ~ .strip #plot'),
@@ -824,6 +918,7 @@ async function live() {
     await click('[data-preset="'+cards[i]+'"]');
     const s = await state(page);
     check(cards[i]+' opens at its stop', s.id === cards[i] && close(s.t,stops[i]) && !s.playing);
+    await checkReset(i);
     await checkReadouts(page, cards[i]);
     await checkReadoutColors(i);
     await run();
@@ -881,10 +976,10 @@ async function checkLeanTiers() {
     const uses = zh?'LEAN ✓ · 依赖公理':'LEAN ✓ · Uses axioms';
     const single = uses+' · propext';
     check(lang+' distinguishes the group tier from the page-table declaration',same(tiers.text,
-      [single,zh?'LEAN ✓ · 无公理':'LEAN ✓ · Axiom-free',uses+(zh?'（组级）':' (group-level)'),single]),JSON.stringify(tiers));
+      Array(2).fill([zh?'LEAN ✓ · 无公理':'LEAN ✓ · Axiom-free',uses+(zh?'（组级）':' (group-level)'),single]).flat()),JSON.stringify(tiers));
     const [blue,green] = tiers.colors;
     check(lang+' shows blue axiom-free and green uses-axioms badges without overflow at 320px',
-      tiers.fits && blue!==green && same(tiers.actual,[green,blue,green,green]),JSON.stringify(tiers));
+      tiers.fits && blue!==green && same(tiers.actual,[blue,green,green,blue,green,green]),JSON.stringify(tiers));
     await page.keyboard.press('Escape');
     await settle(page);
   }
@@ -897,6 +992,22 @@ try {
   await settle(page);
   const registry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url), 'utf8'))
     .visualizations.find(v => v.id === id);
+  check('Each card uses the registered bilingual title', same(await page.locator('#presets .preset').evaluateAll(nodes =>
+    nodes.map(b => [b.dataset.preset, b.querySelector('.zh').textContent, b.querySelector('.en').textContent])),
+    cards.map(key => [key, registry.preset_titles[key].zh, registry.preset_titles[key].en])));
+  T.check('Visible sidebar evidence matches the drawer without duplicate IDs', await page.evaluate(() => {
+    const side = [...document.querySelectorAll('aside.col.side .lean')];
+    const copy = document.querySelectorAll('#drawer .drawer-evidence .lean');
+    return side.length > 0 && side.length === copy.length && !document.querySelector('.drawer-evidence [id]') &&
+      side.every((box, i) => {
+        const rect = box.getBoundingClientRect();
+        const css = getComputedStyle(box);
+        return box.closest('#evidence') && rect.width > 0 && rect.height > 0 &&
+          css.visibility === 'visible' && css.display !== 'none' && Number(css.opacity) > 0 &&
+          box.className === copy[i].className && box.textContent === copy[i].textContent;
+      });
+  }));
+  await shellChecks(page,'drawerClose');
   const drawer = await page.locator('#drawer .lean').evaluateAll(boxes => boxes
     .filter(box => box.querySelector('[data-lean-gid]'))
     .map(box => [...box.querySelectorAll('[data-lean-gid]')].map(a => a.dataset.leanGid)));
@@ -904,7 +1015,7 @@ try {
     anchors => anchors.map(a => a.dataset.leanGid));
   const {declarations} = JSON.parse(readFileSync(new URL('../../../../trureturing.lock.json',import.meta.url),'utf8'));
   check('lock lists no axioms for the eight declarations and propext for the page-table walk',
-    drawer[0].every(gid=>same(declarations[gid].axioms,[])) && same(declarations[sidebar[0]].axioms,['propext']));
+    drawer[0].every(gid=>same(declarations[gid].axioms,[])) && same(declarations['D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk'].axioms,['propext']));
   for (const lang of ['zh', 'en']) {
     const text = readFileSync(new URL('../../' + lang + '/' + chapter, import.meta.url), 'utf8');
     const groups = [...text.matchAll(/^::: \{\.theorem .* lean="([^"]+)"/gm)].map(m => m[1].split(','));
@@ -912,7 +1023,7 @@ try {
     check(lang + ' §38.50 drawer matches both Lean groups', cited.size === 22 &&
       same(groups.map(g => g.length), [8,14]) && same(drawer, groups));
     check(lang + ' sidebar and registry cite only the chapter declarations',
-      same(sidebar, ['D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk']) &&
+      same(sidebar, groups.flat()) &&
       sidebar.every(gid => cited.has(gid)) && same(new Set(registry.lean.map(r => r.gid)), cited));
     const links = await page.locator(`#drawer .${lang} a[target="_top"]`).evaluateAll(
       anchors => anchors.map(a => [a.textContent.trim(), a.getAttribute('href')]));
@@ -956,7 +1067,7 @@ try {
       await checkReadouts(p, lang+' '+card);
       await checkCaption(p,lang,i,'still',s);
       check(lang+' still '+card, !s.playing && s.id === card && close(s.t,stops[i]) &&
-        (await p.locator('#hudBig').textContent()).length > 0);
+        (await p.locator('#hudBig').textContent()).length > 0 && await p.locator('#stage > .hud-tr').isHidden());
       await p.context().close();
     }
     await stageFirstChecks(T,book,id,{ solid:{ preset:cards[2] } });

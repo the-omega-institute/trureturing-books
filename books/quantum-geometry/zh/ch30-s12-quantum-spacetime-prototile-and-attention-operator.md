@@ -84,7 +84,7 @@ $$
 | 去相干档位 $\eta$ | 总迹 $\operatorname{Tr}\boldsymbol{\rho}(\eta)$ | $\boldsymbol{\psi}_{\mathrm{demo}}$ 相干和 $C_{\mathrm{sum}}$ | $\boldsymbol{\psi}_{\mathrm{demo}}$ 纯度 $\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2$ | $\boldsymbol{\psi}_{\mathrm{alt}}$ 交错纯度 $\frac{1}{8} + (1-\eta)^2\frac{7}{8}$ |
 | :---: | :---: | :---: | :---: | :---: |
 | $\eta = 0$（纯量子相融态） | $1$ | $\mathbf{\frac{27}{5}}$（$54/10$） | $\mathbf{1}$（$\frac{11}{50} + \frac{39}{50}$） | $\mathbf{1}$（$\frac{8}{64} + \frac{56}{64}$） |
-| $\eta = \frac{1}{2}$（自对偶半去相干） | $1$ | $\mathbf{\frac{27}{10}}$ | $\mathbf{\frac{83}{200}}$（$\frac{11}{50} + \frac{39}{200}$） | $\mathbf{\frac{11}{32}}$（$\frac{1}{8} + \frac{7}{32}$） |
+| $\eta = \frac{1}{2}$（捏合率中点） | $1$ | $\mathbf{\frac{27}{10}}$ | $\mathbf{\frac{83}{200}}$（$\frac{11}{50} + \frac{39}{200}$） | $\mathbf{\frac{11}{32}}$（$\frac{1}{8} + \frac{7}{32}$） |
 | $\eta = 1$（完全捏合经典槽） | $1$ | $\mathbf{0}$ | $\mathbf{\frac{11}{50}}$（剥离相干质量 $\frac{39}{50}$） | $\mathbf{\frac{1}{8}}$（剥离相干质量 $\frac{7}{8}$） |
 
 **让测量选择原胞地址（手工推导）。** 把八个能级视作三个量子比特，允许一般复密度矩阵。对整帧施加一次上面的去相干 $\mathcal D_\eta$，再用同一四面体测量分别读取三个比特。测量的四个方向依次为 $(+++),(+--),(-+-),(--+)$ 除以 $\sqrt3$，每个方向的效应是 $F_u=(I+u\cdot\boldsymbol\sigma)/4$，其中 $\boldsymbol\sigma$ 是三个 Pauli 矩阵。三个读数 $s_1,s_2,s_3\in\{0,1,2,3\}$ 选中门 $g=16s_1+4s_2+s_3$，即零基槽 $(\lfloor g/8\rfloor,g\bmod8)$。这里的测量是额外的物理选择。设 $E_g$ 是三个效应的张量积。Pauli 共轭置换四个方向且保持计算基对角投影，因此每个门的最大单帧概率都是 $\kappa_\eta=\lambda_{\max}(\mathcal D_\eta(E_g))$。[四面体测量](https://doi.org/10.1063/1.1737053)

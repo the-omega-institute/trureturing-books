@@ -416,29 +416,75 @@ $('stage').addEventListener('keydown', e => {
   sc.view([yaw + .12 * ((e.key === 'ArrowRight') - (e.key === 'ArrowLeft')),
     Math.max(-1.5, Math.min(1.5, pitch + .12 * ((e.key === 'ArrowUp') - (e.key === 'ArrowDown')))), zoom], 0);
 });
-const drawer = $('drawer');
-$('infoBtn').onclick = () => {
-  drawer.hidden = false;
-  drawer.showModal();
-};
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-  $('infoBtn').focus();
+
+const appEl = $('app'), drawerEl = $('drawer'), infoBtn = $('infoBtn'), closeBtn = $('close');
+const focusable = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+$('evidence').addEventListener('keydown', e => {
+  if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === ' ' || e.key === 'Enter') &&
+      e.target.closest && e.target.closest('summary')) e.stopPropagation();
+});
+let cloneToSource = new WeakMap();
+function syncEvidence() {
+  const evidence = $('drawerEvidence');
+  const active = document.activeElement;
+  const restore = !drawerEl.hidden && evidence.contains(active);
+  const activeSrc = restore ? cloneToSource.get(active) : null;
+  const gid = restore && active.dataset ? active.dataset.leanGid : '';
+  const nextCloneToSource = new WeakMap(), sourceToClone = new Map();
+  const boxes = [...$('evidence').querySelectorAll(':scope > .lean')].map(box => {
+    const copy = box.cloneNode(true);
+    const sourceNodes = [box, ...box.querySelectorAll('*')];
+    const copyNodes = [copy, ...copy.querySelectorAll('*')];
+    copyNodes.forEach((copyNode, i) => {
+      const srcNode = sourceNodes[i];
+      nextCloneToSource.set(copyNode, srcNode);
+      sourceToClone.set(srcNode, copyNode);
+    });
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.querySelectorAll('details').forEach(el => { el.open = true; });
+    return copy;
+  });
+  cloneToSource = nextCloneToSource;
+  evidence.replaceChildren(...boxes);
+  if (restore) {
+    const target = (activeSrc && sourceToClone.get(activeSrc)) ||
+      (gid ? evidence.querySelector(`[data-lean-gid="${CSS.escape(gid)}"]`) : null);
+    if (target && target.isConnected) target.focus({ preventScroll: true });
+    if (!drawerEl.contains(document.activeElement)) closeBtn.focus();
+  }
 }
-$('close').onclick = closeDrawer;
-drawer.onclick = e => { if (e.target === drawer) closeDrawer(); };
-drawer.oncancel = e => { e.preventDefault(); closeDrawer(); };
-drawer.onkeydown = e => {
-  if (e.key !== 'Tab') return;
-  const last = [...drawer.querySelectorAll('a[href]')].filter(a => a.getClientRects().length).at(-1);
-  const first = $('close');
-  if (last && e.target === (e.shiftKey ? first : last)) {
+syncEvidence();
+infoBtn.addEventListener('click', syncEvidence);
+new MutationObserver(() => {
+  if (!drawerEl.hidden) syncEvidence();
+}).observe($('evidence'), { childList: true, subtree: true, characterData: true, attributes: true });
+TRV.drawer({ drawer: drawerEl, open: infoBtn, close: closeBtn });
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  appEl.inert = !drawerEl.hidden;
+  if (appEl.inert) {
+    appEl.setAttribute('aria-hidden', 'true');
+  } else {
+    appEl.removeAttribute('aria-hidden');
+    // The shell tries to restore focus while the opener is still inert.
+    if (wasInert && (document.activeElement === document.body || drawerEl.contains(document.activeElement))) infoBtn.focus();
+  }
+}
+new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+document.addEventListener('keydown', e => {
+  if (drawerEl.hidden || e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const targets = [...drawerEl.querySelectorAll(focusable)]
+    .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length &&
+      getComputedStyle(el).visibility === 'visible');
+  const first = targets[0] || closeBtn, last = targets.at(-1) || closeBtn;
+  if (!drawerEl.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
     e.preventDefault();
     (e.shiftKey ? last : first).focus();
   }
-};
-$('evidence').querySelectorAll('.lean').forEach(node => $('basis').append(node.cloneNode(true)));
+}, true);
+
 let opening = true;
 const cards = kit.cards($('presets'), {
   presets, noteEl: $('presetNote'), tour: $('tour'),
@@ -448,7 +494,6 @@ const cards = kit.cards($('presets'), {
     card = id;
     const p = presets[id];
     for (const spec of Object.values(presets)) $(spec.panel).hidden = spec !== p;
-    $('matrix').hidden = id !== INSPECT;
     notation.set(2);
     dimensions.set(3);
     projection.set(0);

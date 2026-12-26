@@ -242,6 +242,39 @@ function layout() {
   return { top, width, height, band, fit, at, label, ex, ey };
 }
 
+const handle = $('stageHandle');
+function projectHandle(point) {
+  if (TRV.still) return;
+  const [x, y] = sc.p(point);
+  const { top, bottom } = bounds(sc.H);
+  handle.hidden = x < 20 || x > sc.W - 20 || y < top + 16 || y > bottom - 16;
+  handle.style.left = x + 'px';
+  handle.style.top = y + 'px';
+  handle.setAttribute('aria-valuemax', clock.max);
+  handle.setAttribute('aria-valuenow', $('lam').value);
+}
+let drag;
+handle.onpointerdown = event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  clock.pause();
+  drag = { x: event.clientX, t: clock.t };
+  handle.setPointerCapture(event.pointerId);
+};
+handle.onpointermove = event => {
+  if (!drag || !handle.hasPointerCapture(event.pointerId)) return;
+  const next = drag.t + (event.clientX - drag.x) * clock.max / (stage.clientWidth / 2);
+  seek(state.preset === SCREEN ? next : Math.round(next));
+};
+handle.onlostpointercapture = () => { drag = null; };
+handle.onkeydown = event => {
+  const next = { Home: 0, End: clock.max, ArrowLeft: clock.t - clock.step, ArrowRight: clock.t + clock.step,
+    ArrowDown: clock.t - clock.step, ArrowUp: clock.t + clock.step }[event.key];
+  if (next == null) return;
+  event.preventDefault();
+  event.stopPropagation();
+  seek(next);
+};
+
 function drawFountain({ width, height, top, at }, t) {
   const center = at(width / 2, top + height / 2);
   const r = Math.min(width * 0.232, height * 0.46 / (1 + Math.abs(Math.sin(sc.cam.pitch)))) * sc.cam.zoom / sc.unit;
@@ -271,8 +304,10 @@ function drawFountain({ width, height, top, at }, t) {
     }
     const p = pos(v, side);
     bead('ray-' + w, p, selected ? P.amber : color, radius * (selected ? 2.1 : 1));
+    if (selected) projectHandle(p);
     if (selected) sc.ring(p, { color: P.amber, r: radius * 3, normal: Z });
   });
+  if (state.seed === pivot) projectHandle(center);
   bead('pivot', center, state.seed === pivot ? P.amber : P.sigma, radius * 1.8);
   sc.ring(center, { color: P.sigma, r: radius * 3.4, normal: Z });
 }
@@ -298,6 +333,7 @@ function drawScreen({ width, height, top, at, fit }, alpha) {
     const selected = state.voxel === g;
     const color = selected ? P.amber : P.violet;
     const points = fiber.map(point);
+    if (selected) projectHandle(centers[g]);
     const extent = size * (0.14 + 0.16 * alpha);
     const shell = corners.map(q => add(centers[g], scale(q.map(x => x * 2 - 1), extent)));
     if (spacing > 0.5) cage(points, color, selected ? 0.96 : 0.45, selected ? 2 : 1);
@@ -359,7 +395,7 @@ function drawCore({ width, height, top, at, label, band }, t) {
   bead('bit-42', throat, P.sigma, radius);
   sc.ring(throat, { normal: [1, 0, 0], r: radius * 2, color: P.sigma });
   label('gate', width / 2, y - radius * 3 - 6, '42');
-  paths.forEach((triad, i) => triad.forEach(({ w, from, to }) => {
+  paths.forEach((triad, i) => triad.forEach(({ w, from, to }, j) => {
     const here = Boolean(b.core & bit(w)), moving = i === n && t > n;
     const current = moving || (n === t && i === n - 1);
     let p = here ? from : to;
@@ -369,6 +405,7 @@ function drawCore({ width, height, top, at, label, band }, t) {
       const [a, b] = u < 1 ? [from, throat] : [throat, to];
       p = add(scale(a, 1 - f), scale(b, f));
     }
+    if (j === 0 && i === (n === t ? Math.max(0, n - 1) : n)) projectHandle(p);
     bead(here ? 'in-' + w : 'out-' + kleinFlip64(w), p,
       current ? P.amber : here ? P.violet : P.cyan, radius * (current ? 1.42 : 1));
   }));
@@ -395,6 +432,7 @@ function drawIon({ width, top, height, at, label, band }, t) {
     bead('ion-' + seed, c, color, size * 1.3);
     label('ion-' + seed, x, y + r * sc.unit + 12, seed + ' → ' + ion.core, selected ? 'active' : 'raw');
     if (stable) {
+      if (selected) projectHandle(c);
       for (const axis of axes) for (const sign of [1, -1]) bead('closed', offset(axis, sign), color, size * 0.62);
       continue;
     }
@@ -416,10 +454,12 @@ function drawIon({ width, top, height, at, label, band }, t) {
       const theta = u * tau / 4;
       const axis = n === 2 ? Z : add(scale(axes[n], Math.cos(theta)), scale(axes[n + 1], Math.sin(theta)));
       sc.arrow(c, offset(axis, 1), { color, width: 3 });
+      if (selected) projectHandle(offset(axis, 1));
       bead('pole-' + ion.core, offset(axis, 1), selected ? P.amber : color, size);
     } else {
       sc.ring(port, { normal: Z, color, r: size * 1.6 });
       const p = offset(Z, 1 + (n - 3 + u) * 0.37);
+      if (selected) projectHandle(p);
       bead(ion.throat ? 'occupied' : 'ray-' + ion.ray, p, selected ? P.amber : color, size);
       if (ion.ray !== null) sc.line([port, p], { color, width: 4 });
     }
@@ -442,6 +482,7 @@ function show(result, rows, detail) {
 
 function summarize(t) {
   const n = step(t);
+  text('livePill', state.preset === SCREEN ? 'α = ' + t.toFixed(2) : 't = ' + n + ' / ' + clock.max);
   // Use the displayed step so the native slider cannot round ahead of the clock.
   $('lam').value = state.preset === SCREEN ? t : n;
   switch (state.preset) {
@@ -578,6 +619,7 @@ const fullCount = pop(fullMask63);
 const scenes = { [FOUNTAIN]: drawFountain, [SCREEN]: drawScreen, [CORE]: drawCore, [ION]: drawIon };
 const paint = kit.painter(() => {
   const isSolid = state.preset !== TIME;
+  if (!isSolid) handle.hidden = true;
   sc.active(isSolid);
   stage.classList.toggle('still', !isSolid);
   if (isSolid) {
@@ -594,6 +636,7 @@ function render() {
   paint();
 }
 const clock = kit.clock({
+  speeds: $('speedChips'),
   play: $('play'), label: $('tau'), max: 6,
   format: (t, max) => (max === 1 ? t.toFixed(2) : step(t)) + ' <small>/ ' + max + '</small>',
   onChange(t) {
@@ -668,7 +711,7 @@ function selectVoxel(voxel) {
   seek(clock.t);
 }
 let start;
-stage.addEventListener('pointerdown', e => { start = [e.clientX, e.clientY]; });
+stage.addEventListener('pointerdown', e => { start = e.target.closest('button') ? null : [e.clientX, e.clientY]; });
 stage.addEventListener('pointerup', e => {
   if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 5) return;
   if (state.preset === SCREEN) {
@@ -697,35 +740,53 @@ stage.addEventListener('keydown', event => {
   event.preventDefault();
 });
 
-const drawer = $('drawer');
-let returnFocus;
-function openDrawer() {
-  if (drawer.open || TRV.figure) return;
-  clock.pause();
-  returnFocus = document.activeElement;
-  drawer.hidden = false;
-  drawer.showModal();
+const copy = document.querySelector('.drawer-evidence');
+for (const item of $('evidence').children) {
+  if (item.matches('h2, #infoBtn')) continue;
+  const clone = item.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  copy.append(clone);
 }
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-  returnFocus?.focus({ preventScroll: true });
-}
-$('infoBtn').addEventListener('click', openDrawer);
-$('closeInfo').addEventListener('click', closeDrawer);
-drawer.addEventListener('keydown', event => {
-  if (event.key.toLowerCase() === 'e') closeDrawer();
-  event.stopPropagation();
-});
-drawer.addEventListener('cancel', (event) => {
+$('infoBtn').addEventListener('click', () => clock.pause());
+const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+document.addEventListener('keydown', event => {
+  if (!drawer.isOpen() || event.key.toLowerCase() !== 'e') return;
   event.preventDefault();
-  closeDrawer();
+  drawer.close();
 });
-drawer.addEventListener('click', (event) => { if (event.target === drawer) closeDrawer(); });
-
+// While the modal drawer is open the page behind it is inert and Tab stays inside the sheet.
+const drawerEl = $('drawer'), appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawerEl.hidden) {
+    appEl.inert = true;
+    appEl.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, so give the focus back once #app is live.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
+}
+new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', event => {
+  if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const items = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!items.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+  const first = items[0], last = items.at(-1), active = document.activeElement;
+  if (active === (event.shiftKey ? first : last) || !drawerEl.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}, true);
 kit.keys(Object.fromEntries([
-  ...Object.keys(presets).map((preset, i) => [String(i + 1), () => { if (!drawer.open) cards.pick(preset); }]),
-  ['e', () => (drawer.open ? closeDrawer() : openDrawer())],
+  ...Object.keys(presets).map((preset, i) => [String(i + 1), () => cards.pick(preset)]),
+  ['e', () => { if (!TRV.figure) $('infoBtn').click(); }],
 ]));
 
 TRV.onLang(localize);

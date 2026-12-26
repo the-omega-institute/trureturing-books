@@ -1,5 +1,22 @@
-/* Keep the shared stage, figure and still layouts. The lab uses the book's
-   display face for titles and its data face for coordinate readouts. */
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code { text-transform: none; }
+.preset { overflow-wrap: anywhere; }
+.hud-tl .big { color: var(--sigma); overflow-wrap: anywhere; }
+.hud-tl .sub { overflow-wrap: anywhere; }
+.tour .what b { text-transform: none; }
+.lean { overflow-wrap: anywhere; }
+.lean[data-axiom-free] { border-left: 2px solid var(--tr-axiom-free); }
+.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
+.drawer { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.drawer .sheet { min-width: 0; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.sheet .row button { flex-shrink: 0; }
+
+.lens-toggle .chip[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
 .stage .hud-tr {
   display: flex;
   flex-direction: column;
@@ -8,30 +25,6 @@
   max-width: calc(100% - 24px);
 }
 .stage .hud-tr .chips { justify-content: flex-end; }
-.stage .hud-tr [hidden] { display: none; }
-.stage .lens-toggle .chip[aria-pressed="true"] {
-  color: var(--amber);
-  border-color: var(--amber);
-  background: color-mix(in srgb, var(--amber) 12%, var(--stage));
-  box-shadow: none;
-}
-.stage .hud-tl .big {
-  font-size: clamp(17px, 2.9vw, 32px);
-  line-height: 1.12;
-  overflow-wrap: anywhere;
-}
-.stage .hud-tl .sub, .stage .hud-tl .label {
-  text-transform: none;
-  letter-spacing: 0;
-}
-.stage .hud-bl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 13px;
-  right: 12px;
-  pointer-events: none;
-}
-.stage .hud-bl span { white-space: nowrap; }
 .stage .handle {
   position: absolute;
   z-index: 3;
@@ -40,7 +33,7 @@
   transform: translate(-50%, -50%);
   border: 2px solid var(--amber);
   border-radius: 50%;
-  background: var(--stage);
+  background: var(--stage-bg);
   color: var(--amber);
   cursor: ew-resize;
   touch-action: none;
@@ -49,14 +42,9 @@
 .stage .handle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .stage.still .handle { pointer-events: none; }
 :root:is([data-thumb-mode], [data-shot]) .stage .handle { display: none; }
-.drawer .lean { align-items: start; }
-.drawer .lean .ok { white-space: nowrap; }
-.drawer .lean[data-axiom-free] { border-left-color: var(--tr-axiom-free, var(--ok)); }
-.drawer .lean[data-axiom-free] .ok { color: var(--tr-axiom-free, var(--ok)); }
-.drawer .anchor-list { min-width: 0; }
-.drawer .anchor-list ul { margin: .45em 0; padding-inline-start: 1.3em; }
-.drawer .anchor-list code { overflow-wrap: anywhere; }
-.ro dd, .clock .tau { overflow-wrap: anywhere; }
+
+.anchor-list { min-width: 0; }
+.anchor-list ul { margin: .45em 0; padding-inline-start: 1.3em; }
 @media (min-width: 1081px) and (max-height: 420px) {
   :root:not([data-embed], [data-shot], [data-thumb-mode]),
   :root:not([data-embed], [data-shot], [data-thumb-mode]) body:has(> .app.lab) { height: auto; }

@@ -17,7 +17,7 @@
 | $a_2$ 是 $\frac12f''$ | 改为二阶除幂导数 $f^{[2]}$，它满足 $2f^{[2]}=f''$ |
 | $\kappa(x)=1/(1+x^2)$ 处处可读 | 只在 $1+x^2$ 可逆处可读；在 $\mathbb{F}_4$ 中 $x=1$ 使分母为 $1+1=0$ |
 
-::: {.definition #def-om-appd-second-order-jets title="任意交换环上的二阶射流"}
+::: {.definition #def-om-appd-second-order-jets title="任意交换环上的二阶射流" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.instAdd D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.instMul D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.increment"}
 设 $R$ 为含幺交换环。$R$ 上的**二阶射流**是三元组 $a=(a_0,a_1,a_2)\in R^3$，加法逐分量进行，乘法为
 
 $$
@@ -26,6 +26,8 @@ $$
 
 记 $\eta:=(0,1,0)$，并把 $c\in R$ 视为 $(c,0,0)$。全体二阶射流记作 $\mathcal{J}_2(R)$。
 :::
+
+所引的 `Jet` 是任意阶 $n$ 的射流，框中取 $n=2$，`Jet.increment` 就是 $\eta$；一般的 $n$ 见[第 24.3 节](#sec-om-appd-jets-taylor)。`Jet.instAdd` 与 `Jet.instMul` 是逐分量加法与截断柯西乘积，框中的两条公式是它们在 $n=2$ 时的写法；常数的嵌入也取自同一模块。这个模块建立在 Mathlib 上，没有严格端记录，不计入零公理：框上所引的四条定义中，`Jet`、`Jet.increment` 与加法的声明行公理为空，乘法的声明行记有标准三公理。
 
 乘法规则只含加法和乘法，没有任何除法，所以换系数环时不需要改动一个字。
 
@@ -137,7 +139,7 @@ $$
 **第三分量读出 $21$，恰是二阶导数 $42$ 的一半。** 把 $P=X^4-3X^2+5X+7$ 在 $2+\eta$ 处代入，三组柱依次累加 $1$、$\eta$、$\eta^2$ 前的各项，青色为加，品红为减。三根紫色柱是各组的和 $21,25,21$，即函数值、一阶导数与二阶除幂导数（[@ex-om-appd-quartic-jet]、[@def-om-appd-second-divided-derivative]）。右侧单独的柱是二阶导数 $P''(2)=42$，由两段 $21$ 叠成，虚线标出第三分量与其中一段等高。
 :::
 
-“从 $m$ 个因子里挑两个”换成“挑 $k$ 个”，同一笔账照样能记。对自然数 $k$，令 **$k$ 阶除幂导数** $P\mapsto P^{[k]}$ 为可加映射，它把 $cX^m$ 送到 $\binom mk c\,X^{m-k}$，$m<k$ 时送到零；于是 $P^{[0]}=P$、$P^{[1]}=P'$，$k=2$ 就是 [@def-om-appd-second-divided-derivative]。射流也相应多留几格。这里连减法都用不到，所以系数可以取自交换半环 $R$：它像含幺交换环，只是不要求有相反数，自然数 $\mathbb{N}$ 便是一例。$R$ 上的 **$n$ 阶射流** 是 $a=(a_0,\dots,a_n)$，加法逐分量进行，乘法是截断到 $n$ 次的柯西乘积
+“从 $m$ 个因子里挑两个”换成“挑 $k$ 个”，同一笔账照样能记。对自然数 $k$，令 **$k$ 阶除幂导数** $P\mapsto P^{[k]}$ 为可加映射，它把 $cX^m$ 送到 $\binom mk c\,X^{m-k}$，$m<k$ 时送到零；于是 $P^{[0]}=P$、$P^{[1]}=P'$，$k=2$ 就是 [@def-om-appd-second-divided-derivative]。随后的 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 就 Mathlib 的 [`Polynomial.hasseDeriv`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Polynomial/HasseDeriv.lean#L60) 陈述，它的定义正是这条公式；它是 Mathlib 的定义，不是冻结声明。射流也相应多留几格。这里连减法都用不到，所以系数可以取自交换半环 $R$：它像含幺交换环，只是不要求有相反数，自然数 $\mathbb{N}$ 便是一例。$R$ 上的 **$n$ 阶射流** 是 $a=(a_0,\dots,a_n)$，加法逐分量进行，乘法是截断到 $n$ 次的柯西乘积
 
 $$
 (ab)_k=\sum_{i=0}^{k}a_i\,b_{k-i}\qquad(0\le k\le n).

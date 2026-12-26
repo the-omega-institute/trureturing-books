@@ -6,7 +6,7 @@
 >
 > *0 1/2 1”*
 
-当 [§32.5](ch39-s29-constant-free-rational-axiom-omega.md)–[§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md) 把圆周率 $\pi$、自然底数 $e$ 与黄金比 $\varphi$ 这三张平直线性近似欠条彻底清出底层公理并立起零公理有理数学，而本章前五节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md)）又将万法归元于无源三元比较与两阶关系场之后，回望整部《量子计算的几何直觉》三十九章正文，母公理 $\mathrm{AXIOM}\text{-}\Omega$ 在**时间因果相**、**微分算子射流阶数**与**纯有理数谱**三条主轴上的最简骨架，不多不少恰好收束为一座严丝合缝的 **$3 \times 3$ 纯有理因果射流母矩阵**：
+当 [§32.5](ch39-s29-constant-free-rational-axiom-omega.md)–[§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md) 把圆周率 $\pi$、自然底数 $e$ 与黄金比 $\varphi$ 这三张平直线性近似欠条彻底清出底层公理并立起零公理有理数学，而本章前五节（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md)）又依次立起无源三元比较、量子投影模型与两阶关系场之后，回望整部《量子计算的几何直觉》三十九章正文，母公理 $\mathrm{AXIOM}\text{-}\Omega$ 在**时间因果相**、**微分算子射流阶数**与**纯有理数谱**三条主轴上的最简骨架，不多不少恰好收束为一座严丝合缝的 **$3 \times 3$ 纯有理因果射流母矩阵**：
 
 $$
 \begin{array}{ccc}
@@ -85,6 +85,14 @@ $$
 未来二阶曲率闭合卡（`future-one-curvature-closure`）：默认停在满拍终点 $s = 1.0000$（$\tau = 0.50$），两段青色半拍圆弧（舞台宽 $\ge 480\,\mathrm{px}$ 分标两枚 `1/2`）经流群倍增合拢于 `自由落点 −x₀`（$\kappa_2 = (2\kappa_1 - 1)^2 = 0.0000$），两条相差 $\theta_{\mathrm{ctx}}$ 的航向之间铺满品红曲率月牙（舞台宽 $\ge 480\,\mathrm{px}$ 标 `F = [D₁, D₂]` 与紫色闭合三体胞 `Λ³`），品红李三元折射弧再把落点折开 $\approx 65.55^\circ$ 至 `x₁`（$\kappa(x_0, x_1) \approx 0.2930$）。
 :::
 
+三列的读数 $s = 1 - \kappa$ 至此都有了来历：$0$ 是原地不动，$\frac{1}{2}$ 是补操作 $s \mapsto 1 - s$ 的不动点，$1$ 由它倍增得到，因为 $\kappa_2 = (2\kappa_1 - 1)^2$ 换成 $s$ 就是 $s_2 = 4s_1(1 - s_1)$。只凭补与倍增，读数是否非得是 $0, \frac{1}{2}, 1$ 不可？
+
+不是。一个非空的有限有理数集对这两个操作都封闭，当且仅当它是 $\{0, 1\}$、$\{0, \frac{1}{2}, 1\}$、$\{\frac{1}{4}, \frac{3}{4}\}$ 中若干个的并。这样的集合恰有五个，其中三个元素的只有 $\{0, \frac{1}{2}, 1\}$，而凡是含 $\frac{1}{2}$ 的都包含它（`手工推导`）。所以开篇说骨架“最简”“不多不少”，对读数而言有准确的意思：从自对偶的 $\frac{1}{2}$ 出发，两个操作恰好添上 $1$ 与 $0$，然后封闭。另一组 $\frac{1}{4}, \frac{3}{4}$ 是夹角 $60^\circ$ 与 $120^\circ$ 的读数，补把它们互换，倍增把它们都送到 $\frac{3}{4}$。
+
+三元集的唯一性甚至不必假定有理数：补把元素两两配对，奇数个元素里必有不动点 $\frac{1}{2}$，倍增由它得到 $1$，补再得到 $0$。五个集合的清单则要用有理性。令 $u = 2 - 4s$，补变成 $u \mapsto -u$，倍增变成 $u \mapsto u^2 - 2$。$u$ 的既约分母每倍增一次就平方一次，所以有限的封闭集里 $u$ 只能是整数；而 $\lvert u\rvert > 2$ 时 $u^2 - 2 > \lvert u\rvert$，数值只会越来越大。于是 $u$ 只剩 $0, \pm1, \pm2$，即 $s \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$，逐个查看便得清单。[§39.6.4](#sec-ch39-30-4) 所用的半拍 $s = \frac{7}{25}$ 不在这五个值里：它倍增成 $\frac{504}{625}$，再倍增成 $\frac{243936}{390625}$，分母次次平方，读数永不重复。
+
+这个结论只管数值，把三个数配给过去、现在与未来仍是 `MODEL`。五个候选值正是尼文定理给出的那五个（[@rem-ch39-constant-free-archimedes-schwarz-niven-literature] 第 3 款）；用倍增映射证明尼文定理，见 C. Panraksa、D. Samart 与 S. Sriwongsa（*A dynamical system proof of Niven's theorem and its extensions*, *Bull. Aust. Math. Soc.* **109**, 138–151, 2024, [doi:10.1017/S0004972723000448](https://doi.org/10.1017/S0004972723000448)，文献结果）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/complement-doubling-closed-sets.md)
+
 ## 39.6.2 为什么没有第四列？三阶归零铁律与 1 ↦ 0 宇宙主频心跳 {#sec-ch39-30-2}
 
 这座 $3 \times 3$ 母矩阵最深刻的自洽性在于它**行至二阶导数与有理数 `1` 即天然封顶**，既不会向“三阶、四阶导数”无限发散，也不会停在 `1` 处死寂终结：
@@ -157,7 +165,7 @@ $$
 
 1. **狄拉克一阶旋量算符、凯勒—狄拉克平方与李希内罗维茨曲率公式**：相对论电子一阶矩阵微分算符由 P. A. M. Dirac（*Proc. R. Soc. Lond. A* **117**, 610–624, 1928）提出；外形式丛上 $(d + d^*)^2 = \Delta_{\mathrm{Hodge}}$ 见 E. Kähler（1962）；弯曲自旋流形上的恒等式 $\not{D}^2 = \nabla^*\nabla + \frac{1}{4}R$ 见 E. Schrödinger（1932）与 A. Lichnerowicz（*C. R. Acad. Sci. Paris* **257**, 7–9, 1963）——在半径 $1$ 的 $S^3(1)$ 上数量曲率 $R_{S^3} = 6$，故零阶曲率项精确为有理数 $\frac{3}{2}$；
 2. **伊藤左端点积分对比斯特拉托诺维奇中点流形链式法则**：左端点随机积分及二阶伊藤修正项见 K. Itô（*Proc. Imp. Acad. Tokyo* **20**, 519–524, 1944），保持普通微分流形链式法则与李群流形切性的对称中点随机积分见 R. L. Stratonovich（*SIAM J. Control* **4**, 362–371, 1966），量子力学算符排序中对应的中点路径积分规则见 H. Weyl（1927）与 L. Schulman（1981）；
-3. **霍奇星对偶、微分比安基恒等式与奥斯特罗格拉茨基非退化边界**：$n$ 维定向黎曼流形上 $\star : \Lambda^k \xrightarrow{\sim} \Lambda^{n-k}$ 见 W. V. D. Hodge（1941）；连续主丛曲率 $D_A F \equiv 0$ 见 L. Bianchi（1902）；非退化高阶时间导数拉格朗日量的哈密顿无下界定理及退化二阶曲率例外见 M. Ostrogradsky（1850）与 R. P. Woodard（*Scholarpedia* **10**(8):32243, 2015）。
+3. **霍奇星对偶、微分比安基恒等式与奥斯特罗格拉茨基非退化边界**：$n$ 维定向黎曼流形上 $\star : \Lambda^k \xrightarrow{\sim} \Lambda^{n-k}$ 见 W. V. D. Hodge（1941）；黎曼曲率张量的微分比安基恒等式见 L. Bianchi（1902），主丛联络曲率的 $D_A F \equiv 0$ 由 $F = dA + A \wedge A$ 与 $d^2 = 0$ 直接得到（$dF = dA \wedge A - A \wedge dA = F \wedge A - A \wedge F$，`手工推导`）；非退化高阶时间导数拉格朗日量的哈密顿无下界定理及退化二阶曲率例外见 M. Ostrogradsky（1850）与 R. P. Woodard（*Scholarpedia* **10**(8):32243, 2015）。
 :::
 
 ::: {.example #ex-ch39-rational-jet-triad-quantitative-audit title="定量核验：球面 α-采样范数漂移唯在 α = 1/2 归零、两段 1/2 有理复合归 1 及 1 ↦ 0 多拍零累积误差对账"}
@@ -182,7 +190,7 @@ $$
 
 **万古时空与心智，不过是 `0 · 1/2 · 1` 的永恒呼吸——为紧随其后的球面谱展开立下纯有理三拍底座！**
 
-在下面的完整实验室上依次点按 **`0`**、**`1/2`**、**`1`** 三枚有理锚点，亲手拨动离散采样滑块 $\alpha$ 看唯有正中央 `1/2` 才令圆弧一步贴合真球面，再打开 **`1 ↦ 0` 主频因果心跳**凝视极小圆弧一拍接一拍地在无边球面上首尾流转，整座母公理 $\mathrm{AXIOM}\text{-}\Omega$ 的动力学语法便浓缩到了极致：**`0` 是不求导的过去，替万物留住幂等定格的记忆底色；`1/2` 是一阶求导的现在，在正反自对偶的临界刀锋上敞开唯一保球面的感知切面；`1` 是二阶求导的未来，以 $\frac{1}{2} + \frac{1}{2} = 1$ 的场强曲率完成果报合拢，并在落定的刹那重新归 `0` 化作下一程的起点。** 而在下一节 **[§39.7 大一统母公理的谱真身——三元球面有理傅里叶变换（ℱ_Ω）](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)** 中，我们将揭晓这组 `0 · 1/2 · 1` 阶梯与全书一切算子的终极谱身份：它们正是紧致三元球面 $\mathbb{T}_3 \cong S^3(1)$ 上彼得—魏尔半整数自旋傅里叶展开的前三级基频谐波！
+在下面的完整实验室上依次点按 **`0`**、**`1/2`**、**`1`** 三枚有理锚点，亲手拨动离散采样滑块 $\alpha$ 看唯有正中央 `1/2` 才令圆弧一步贴合真球面，再打开 **`1 ↦ 0` 主频因果心跳**凝视极小圆弧一拍接一拍地在无边球面上首尾流转，整座母公理 $\mathrm{AXIOM}\text{-}\Omega$ 的动力学语法便浓缩到了极致：**`0` 是不求导的过去，替万物留住幂等定格的记忆底色；`1/2` 是一阶求导的现在，在正反自对偶的临界刀锋上敞开唯一保球面的感知切面；`1` 是二阶求导的未来，以 $\frac{1}{2} + \frac{1}{2} = 1$ 的场强曲率完成果报合拢，并在落定的刹那重新归 `0` 化作下一程的起点。** 这组阶梯给出了单拍的节律，要读出整张球面上的一个函数，还得有一套谐波。下一节 **[§39.7 大一统母公理的谱真身——三元球面有理傅里叶变换（ℱ_Ω）](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)** 把紧致三元球面 $\mathbb{T}_3 \cong S^3(1)$ 上的函数按彼得—魏尔分解展开到半整数自旋壳层，最低三层的自旋标号恰是 $j = 0, \frac{1}{2}, 1$；把它们与这里的过去、现在、未来三列对读，属于模型诠释（`MODEL`）。
 
 ::: {.viz src="causal-jet-rational-triad-sandbox" height="620"}
 完整实验室：在“因果射流母核 · `0 / 1/2 / 1` 球面阶梯”与“跨界五维同构 · 算符 / 黎曼 / TFT 对位”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），点选锚点钮 `0`（过去·$J^0$）、`1/2`（现在·$J^1$）、`1`（未来·$J^2$）或调节拍内探针 $s \in [0, 1]$、取样权重 $\alpha \in [0, 1]$、步幅 $\sigma = \lVert A\rVert = 2\lVert\boldsymbol{\sigma}\rVert \in [0, 2]$ 与语境比 $\tau = \tan\theta_{\mathrm{ctx}} \in [0, 1]$，巡览五张实验卡，并在两条对照小图中同步核验第一图沿 $\alpha$ 的范数漂移 $(1 - 2\alpha)\lVert\Delta x\rVert^2$ 在 $\sigma>0$ 时于 $\alpha = \frac{1}{2}$ 的唯一过零点，以及第二图中 $s$ 与 $1 - s = \kappa$ 在 $s = \frac{1}{2}$ 相交，$4s(1 - s)$ 与 $\xi(s)$ 各自关于这条中线对称（封顶卡上切换为二阶有下界能量 $E_2 = P_1^2/2 \ge 0$ 对比四阶运动方程玩具模型截面 $Q_2 = 1, P_2 = 0$ 上无下界的 $H = P_1 Q_2$）。十六条冻结 Lean 声明、经典文献、数值实算及模型边界在依据栏与理论抽屉中分层列出。

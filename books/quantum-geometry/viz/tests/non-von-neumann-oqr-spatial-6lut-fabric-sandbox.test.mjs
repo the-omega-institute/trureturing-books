@@ -332,7 +332,7 @@ async function exactChecks() {
 
   await choose('preset', PRESETS[4]);
   const fabricRows = ['PC-free local residual check', 'ChairAddr64 and in-place ChairTile64',
-    'Orthogonal wiring, Posit[X] carry-save and carry-free PrimeZeck64', 'OrthoLisp-64 · 52+12-bit AST · Klein bit 3',
+    'Orthogonal wiring, Posit[X] carry-save, and PrimeZeck64 with no carries between prime axes', 'OrthoLisp-64 · 52+12-bit AST · Klein bit 3',
     'OQR-0 yields the same-order logical 6-LUT INIT'];
   for (const [dimension, title] of DIMENSIONS.entries()) {
     await page.locator('#dimensionSelect').selectOption(String(dimension));

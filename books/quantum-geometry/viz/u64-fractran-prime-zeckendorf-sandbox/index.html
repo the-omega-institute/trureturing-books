@@ -6,6 +6,9 @@
 <title>OMEGA//PRIME-ZECK64 · 64 位寄存器的布线与编码</title>
 <meta name="description" content="§38.39 的五张交互图，从张量位棋盘到素数指数的齐肯多夫编码。" data-content-en="Five interactive figures from §38.39, from a tensor bitboard to Zeckendorf coding of prime exponents.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -16,27 +19,27 @@
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1 class="logo">OMEGA<span>//</span>PRIME-ZECK64</h1>
-      <p class="tagline"><span class="zh">加一能越过多条轴，换线和分段却能让各轴互不干扰。</span><span class="en">Adding one can cross axes. Rewiring bits and separating fields keeps them independent.</span></p>
+      <h1 class="logo" data-text="OMEGA//PRIME-ZECK64">OMEGA<b>//</b>PRIME-ZECK64</h1>
+      <div class="tagline"><span class="zh">64 位寄存器的布线与编码 · <em>加一能跨轴进位，分段编码让各轴独立。</em></span><span class="en">64-bit wiring · <em>Separate fields keep the encoded axes independent.</em></span></div>
     </div>
     <div class="status">
-      <span class="pill">§38.39 / A191</span>
+      <span class="pill hot" id="lensPill">NUM</span>
+      <span class="pill">§38.39 · A191</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
-        <button type="button" data-lang-set="en" aria-pressed="false" aria-label="英语" data-aria-en="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-
-  <aside class="col deck" id="rail" aria-label="实验卡和透镜" data-aria-en="Experiments and lenses">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
-      <h2><span class="zh">实验卡</span><span class="en">Experiments</span></h2>
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
       <div class="presets cards" id="presets">
         <button type="button" class="preset" data-preset="carry-free-bitboard" aria-pressed="false"><span class="code">2³ × 2³</span><span class="cn zh">免进位位棋盘</span><span class="cn en">Carry-free bitboard</span></button>
         <button type="button" class="preset" data-preset="smooth-gaps" aria-pressed="false"><span class="code">{2, 3}</span><span class="cn zh">光滑格与空洞</span><span class="cn en">Smooth lattice and gaps</span></button>
-        <button type="button" class="preset" data-preset="conway-fractran" aria-pressed="false"><span class="code">108 → 15625</span><span class="cn zh">康威 FRACTRAN</span><span class="cn en">Conway’s FRACTRAN</span></button>
+        <button type="button" class="preset" data-preset="conway-fractran" aria-pressed="false"><span class="code">108 → 15625</span><span class="cn zh">康威六素数 FRACTRAN</span><span class="cn en">Conway’s six-prime FRACTRAN</span></button>
         <button type="button" class="preset" data-preset="klein64-zeckendorf" aria-pressed="false"><span class="code">42 ↦ 20</span><span class="cn zh">Klein64 齐肯多夫双射</span><span class="cn en">Klein64–Zeckendorf bijection</span></button>
-        <button type="button" class="preset" data-preset="prime-zeck64" aria-pressed="false"><span class="code">11 · 17 / 30 / 35</span><span class="cn zh">素数指数编码</span><span class="cn en">Prime-exponent coding</span></button>
+        <button type="button" class="preset" data-preset="prime-zeck64" aria-pressed="false"><span class="code">11 · 17 / 30 / 35</span><span class="cn zh">PrimeZeck64 编码</span><span class="cn en">PrimeZeck64 coding</span></button>
       </div>
       <p class="note" id="presetNote"></p>
     </section>
@@ -48,21 +51,26 @@
       </div>
       <p class="note"><span class="zh">透镜切换舞台说明，两种读法共享同一步。</span><span class="en">The lenses change the stage captions and share the same step.</span></p>
     </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">当前对象</span><span class="en">Current object</span></h2>
+      <div class="chips" id="choices" role="group" aria-label="预设内的步骤" data-aria-en="Steps in this experiment"></div>
+    </section>
   </aside>
-
   <main class="center">
     <div class="stage" id="stage" data-thumb aria-label="位晶格和素数指数" data-aria-en="Bit lattice and prime exponents">
       <canvas class="fill" id="cv" aria-hidden="true"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
       <div class="hud-tl"><div class="big" id="stageTitle"></div><div class="sub" id="stageDetail"></div><output id="probe" aria-live="off"></output></div>
       <div class="hud-tr"><select id="operation" aria-label="运算" data-aria-en="Operation"></select></div>
       <button type="button" class="handle" id="stageHandle" aria-label="拖动或用方向键调整步数" data-aria-en="Drag or use the arrow keys to change steps" hidden></button>
       <div class="hud-bl" id="legend"></div>
     </div>
-    <nav class="tour" id="tour" aria-label="实验切换" data-aria-en="Experiment navigation">
+    <div class="tour" id="tour" aria-label="实验切换" data-aria-en="Experiment navigation">
       <button type="button" class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
       <div class="what"></div>
       <button type="button" class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
-    </nav>
+    </div>
     <div class="strip">
       <section class="panel">
         <div class="head"><h2 id="stripTitle"></h2></div>
@@ -71,31 +79,29 @@
       </section>
     </div>
   </main>
-
-  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
-    <button class="chip" id="infoBtn" type="button"><span class="zh">理论与操作</span><span class="en">Theory and controls</span></button>
-    <section class="panel sec" id="ctlPanel">
-      <h2><span class="zh">当前对象</span><span class="en">Current object</span></h2>
-      <div class="chips" id="choices" role="group" aria-label="预设内的步骤" data-aria-en="Steps in this experiment"></div>
-      <dl class="ro">
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts">
         <div class="key"><dt id="readoutLabel"></dt><dd><b id="readout"></b><span id="readoutDetail"></span></dd></div>
       </dl>
     </section>
-    <section class="panel sec" id="basis">
-      <h2><span class="zh">依据</span><span class="en">Evidence</span></h2>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
       <div class="lean num"><span class="ok">NUM</span><span><span class="zh">位运算、整数轨迹和编解码由页面精确计算。</span><span class="en">The page computes the bit operations, integer trace and code round trips exactly.</span></span></div>
+      <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
       <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">八个小立方体各有八个顶点，合起来表示 64 个位地址。转置时，组号与组内编号互换。</span><span class="en">Eight cubes with eight vertices each represent 64 bit addresses. Transposition swaps the cube index and the vertex index within it.</span></span></div>
       <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">文献结果，未在本书形式化。包括 Backus 等人的 FORTRAN 步幅、Conway 的 FRACTRAN、Mihăilescu 的幂差定理，以及 Fraenkel–Klein 的斐波那契编码。</span><span class="en">Literature results covered in §38.39 include FORTRAN strides (Backus et al.), FRACTRAN (Conway), consecutive perfect powers (Mihăilescu), and Fibonacci coding (Fraenkel–Klein). The book cites these as external results.</span></span></div>
       <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">真实芯片的吞吐量与稀疏素数下标的编码界限。</span><span class="en">Chip throughput and coding bounds for sparse prime indices remain open here.</span></span></div>
       <p class="note"><span class="zh">§38.39.1 的 8 条无公理定理和 §38.39.2 的 14 条一般冻结定理各自担保下列陈述。</span><span class="en">The 8 axiom-free theorems in §38.39.1 and 14 general frozen theorems in §38.39.2 attest to the statements below.</span></p>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">首个适用的 FRACTRAN 规则给出唯一的下一态。</span><span class="en">A FRACTRAN step determines a unique next state.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">已停机的 FRACTRAN 运行在额外步数下保持原态。</span><span class="en">A halted FRACTRAN run stays at its final state under extra steps.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">Hurwitz 核的加倍坐标的平方范数为 4。</span><span class="en">The squared norm of the doubled coordinates of a Hurwitz core element is four.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">模 5 的 Hurwitz 生成元分裂矩阵分解成非零秩一外积。</span><span class="en">A Hurwitz generator’s split matrix modulo five factors as a nonzero rank-one outer product.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">两个模 5 分裂生成元的积为零，当且仅当它们互为反向。</span><span class="en">Two split generators have zero product modulo five exactly when they are opposite.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">有理二阶射流变量的三次幂为零。</span><span class="en">The rational second-order jet variable has cube zero.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">κ 在 1 处的有理二阶射流等价于 ⟨½, −½, ¼⟩。</span><span class="en">The rational second-order jet of κ at 1 is equivalent to ⟨½, −½, ¼⟩.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></span></div>
-      <div class="lean"><span class="ok af">LEAN ✓ <span class="zh">无公理</span><span class="en">Axiom-free</span></span><span><span class="zh">正交半步三元组的格拉姆行列式等价于 ¼。</span><span class="en">The orthogonal half-step triad has Gram determinant equivalent to ¼.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">首个适用的 FRACTRAN 规则给出唯一的下一态。</span><span class="en">A FRACTRAN step determines a unique next state.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">已停机的 FRACTRAN 运行在额外步数下保持原态。</span><span class="en">A halted FRACTRAN run stays at its final state under extra steps.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable" href="#" target="_blank" rel="noopener"><code>fractran_stable</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">Hurwitz 核的加倍坐标的平方范数为 4。</span><span class="en">The squared norm of the doubled coordinates of a Hurwitz core element is four.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit" href="#" target="_blank" rel="noopener"><code>hurwitz_core_unit</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">模 5 的 Hurwitz 生成元分裂矩阵分解成非零秩一外积。</span><span class="en">A Hurwitz generator’s split matrix modulo five factors as a nonzero rank-one outer product.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one" href="#" target="_blank" rel="noopener"><code>mod_five_rank_one</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">两个模 5 分裂生成元的积为零，当且仅当它们互为反向。</span><span class="en">Two split generators have zero product modulo five exactly when they are opposite.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero" href="#" target="_blank" rel="noopener"><code>mod_five_product_zero</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">有理二阶射流变量的三次幂为零。</span><span class="en">The rational second-order jet variable has cube zero.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube" href="#" target="_blank" rel="noopener"><code>var_cube</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">κ 在 1 处的有理二阶射流等价于 ⟨½, −½, ¼⟩。</span><span class="en">The rational second-order jet of κ at 1 is equivalent to ⟨½, −½, ¼⟩.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one" href="#" target="_blank" rel="noopener"><code>kappa_jet_one</code></a></span></div>
+      <div class="lean" data-axiom-free><span class="ok">LEAN ✓</span><span><span class="zh">正交半步三元组的格拉姆行列式等价于 ¼。</span><span class="en">The orthogonal half-step triad has Gram determinant equivalent to ¼.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter" href="#" target="_blank" rel="noopener"><code>orthogonal_triad_excess_quarter</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">四元数词 ψXY 与 ψYX 的平方范数相等。解绕门能作用于 ψXY，但对 ψYX 不启用。</span><span class="en">The quaternion words ψXY and ψYX have equal squared norm. The unwind gate acts on ψXY and is disabled on ψYX.</span> <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">二元齐肯多夫自动机成功，当且仅当输入没有相邻的 1。</span><span class="en">The binary Zeckendorf automaton succeeds exactly on words without adjacent ones.</span> <a data-lean-gid="D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes" href="#" target="_blank" rel="noopener"><code>base_success_iff_noAdjacentOnes</code></a></span></div>
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">齐肯多夫实线程映射是单射。</span><span class="en">The Zeckendorf real-thread map is injective.</span> <a data-lean-gid="D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective" href="#" target="_blank" rel="noopener"><code>zeckendorf_real_thread_injective</code></a></span></div>
@@ -112,7 +118,6 @@
       <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">目标经分割因子化，当且仅当它在相应分割拓扑上连续。</span><span class="en">A target factors through the partition exactly when it is continuous for the corresponding partition topology.</span> <a data-lean-gid="D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition" href="#" target="_blank" rel="noopener"><code>target_factors_iff_continuous_partition</code></a></span></div>
     </section>
   </aside>
-
   <footer class="rail">
     <div class="transport">
       <button type="button" class="tbtn" id="rew" aria-label="回到第一步" data-aria-en="Go to the first step">⏮</button>
@@ -125,18 +130,18 @@
     <div class="keys"><span class="zh">空格播放 · ← → 步进</span><span class="en">Space to play · ← → to step</span></div>
   </footer>
 </div>
-
 <div class="drawer" id="drawer" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row">
       <h2 id="drawerTitle"><span class="zh">64 位寄存器的五种读法</span><span class="en">Five readings of the 64-bit register</span></h2>
-      <button type="button" class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
+      <button class="chip" id="drawerClose" type="button"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button>
     </div>
     <p class="lede"><span class="zh">这是 §38.39 的数值沙盘，不是证明。Lean 标签仅担保所链接的冻结定理。</span><span class="en">This is a numerical sandbox for §38.39 and not a proof. Each Lean label covers its linked frozen theorem.</span></p>
-    <p><span class="zh">拖动晶格旋转。点击六位字的一格可切换它。拖动琥珀环、按方向键，或操作底部滑块逐步查看。编码板逐行从低位读到高位。</span><span class="en">Drag the lattice to orbit. Tap a digit of the six-bit word to toggle it. Drag the amber ring, press an arrow key, or scrub the bottom slider to step. Read the coding board in rows from low to high bits.</span></p>
+    <p class="lede"><span class="zh">拖动晶格旋转。点击六位字的一格可切换它。拖动琥珀环、按方向键，或操作底部滑块逐步查看。编码板逐行从低位读到高位。</span><span class="en">Drag the lattice to orbit. Tap a digit of the six-bit word to toggle it. Drag the amber ring, press an arrow key, or scrub the bottom slider to step. Read the coding board in rows from low to high bits.</span></p>
     <p><span class="zh">加一和 XOR 都从 0x7fff 开始。XOR 翻转偶数位置的值，微观 X 换线则交换每一对相邻的位置。编码时，每个指数加一后按斐波那契权写成无相邻 1 的负载，追加一个 1 构成首个 11，读到这里就换轴。图中 00 是示意隔板，不写入寄存器。</span><span class="en">ADD and XOR both start at 0x7fff. XOR toggles values at even indices. The micro-X swap exchanges adjacent positions in pairs. Each exponent plus one becomes a Fibonacci payload without adjacent ones. Appending a single 1 makes the first 11 and resets the decoder for the next axis. The 00 spacers are visual guides outside the word.</span></p>
     <p class="refs zh"><a href="../../zh/ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.html" target="_top">§38.39 · 免进位位棋盘、FRACTRAN 与 PrimeZeck64</a></p>
     <p class="refs en"><a href="../../en/ch38-s39-u64-carry-free-tensor-fractran-and-prime-zeckendorf-encoding.html" target="_top">§38.39 · Carry-free bitboards, FRACTRAN and PrimeZeck64</a></p>
+    <div id="drawerEvidence"></div>
   </div>
 </div>
 <script type="module" src="main.js"></script>

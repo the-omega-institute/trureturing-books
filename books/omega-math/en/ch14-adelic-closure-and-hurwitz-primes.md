@@ -20,7 +20,7 @@ In the mother-axiom geometric interpretation (`MODEL`), this balance illuminates
 
 ## 14.2 Rational Adelic Product Closure and Linear Independence of Prime Logarithms
 
-In the pinned `trureturing` library, global adelic closure stands as a purely rational finite-product identity: it requires neither the real completion $\mathbb{R}$ nor the $p$-adic fields $\mathbb{Q}_p$, because every factor lies in $\mathbb{Q}_{>0}$ and all but finitely many factors equal $1$.
+In the pinned `trureturing` library, global adelic closure stands as a purely rational finite-product identity: it requires neither the real completion $\mathbb{R}$ nor the $p$-adic fields $\mathbb{Q}_p$, because every factor lies in $\mathbb{Q}_{>0}$ and all but finitely many factors equal $1$. Both cited declarations are built on Mathlib, and their frozen records list the axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 ::: {.theorem #thm-ch14-adelic-product-formula title="Rational Adelic Product Closure Formula" lean="D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_norm_hasFiniteMulSupport"}
 For every nonzero rational number $r \in \mathbb{Q}^\times$, only finitely many primes $p \in \mathbb{P}$ satisfy $|r|_p \neq 1$, and the finite algebraic product of its ordinary absolute value $|r|_\infty := |r| \in \mathbb{Q}_{>0}$ with all prime-indexed $p$-adic norms $|r|_p := \operatorname{padicNorm}(p, r) \in \mathbb{Q}_{>0}$ closes identically to $1$:
@@ -42,7 +42,7 @@ $$
 The full proof is checked by the Lean kernel.
 :::
 
-Projecting the product formula into the classical real logarithmic shadow ($\ln |r|_\infty + \sum_{p \in \mathbb{P}} \ln |r|_p = 0$) assigns to each prime $p$ an independent logarithmic scale axis $\ln p$. The pinned library formally confirms that these prime logarithms admit no nontrivial rational resonance:
+Projecting the product formula into the classical real logarithmic shadow ($\ln |r|_\infty + \sum_{p \in \mathbb{P}} \ln |r|_p = 0$) assigns to each prime $p$ an independent logarithmic scale axis $\ln p$. The pinned library formally confirms that these prime logarithms admit no nontrivial rational resonance (this declaration is built on Mathlib; its frozen record carries no axiom measurement, so the three standard axioms are only a permitted upper bound):
 
 ::: {.theorem #thm-ch14-prime-log-independence title="Rational Linear Independence of Prime Logarithms" lean="D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence"}
 The family of real natural logarithms $(p \mapsto \ln p)$ indexed by `Nat.Primes` is linearly independent over $\mathbb{Q}$: for any finite set of primes $S \subset \mathbb{P}$ and rational coefficients $(c_p)_{p \in S} \in \mathbb{Q}^S$,
@@ -285,7 +285,7 @@ $$
 
 (while the adjoint rotation matrix $R(w) \in \mathrm{SO}(3, \mathbb{Q})$ has denominator $5^L$, doubling the rate to $\log_2 5 \approx 2.321928$ bits/gate because conjugation is quadratic in the spinor). The reduced words of length five represent $3750$ distinct rational rotations.
 
-Remarkably, the very same integer norm-$5$ motif $(1, \pm 2)$ across three coordinate planes also governs a formally verified geometric covering theorem on the unit two-sphere $S^2 \subset \mathbb{R}^3$ in the pinned `trureturing` library:
+Remarkably, the very same integer norm-$5$ motif $(1, \pm 2)$ across three coordinate planes also governs a formally verified geometric covering theorem on the unit two-sphere $S^2 \subset \mathbb{R}^3$ in the pinned `trureturing` library (this declaration is built on Mathlib; its frozen record carries no axiom measurement, so the three standard axioms are only a permitted upper bound):
 
 ::: {.theorem #thm-ch14-six-axis-open-cover title="Orthogonality-Free Open Cover of the Unit Two-Sphere by Six Norm-5 Rational Axes" lean="D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover"}
 In $\mathbb{R}^3$, let the six unnormalized norm-$5$ integer axes (each satisfying $\|a_i\|^2 = 5$) be

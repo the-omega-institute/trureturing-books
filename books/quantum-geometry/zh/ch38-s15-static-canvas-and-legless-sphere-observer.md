@@ -102,7 +102,7 @@ $$
 | 核心本体维度 | 牛顿绝对时空观 | 爱因斯坦经典广义相对论 | $\mathrm{AXIOM}\text{-}\Omega$ / OmegaMath 静止画布模型 |
 | :--- | :--- | :--- | :--- |
 | **空间山岳／物质背景** | 静止刚性三维欧氏舞台，物质颗粒在箱内受外力搬运 | 动态弯曲四维伪黎曼流形，几何与能动张量相互耦合 | **零外部端口静止全息画布 $\mathcal{S}$（存储映射 $D$ 恒定不改写）** |
-| **时间的本质** | 独立于万物、全宇宙均匀流淌的外部绝对实数之河 $t$ | 与空间织入四维块宇宙的坐标维度，固有时沿世界线弧长积分 | **静止画布上的关系深度标尺，内禀固有时即结构核结晶量 $\tau = \mathcal{I}_{\mathrm{struct}}(\mathcal{K}_0)$** |
+| **时间的本质** | 独立于万物、全宇宙均匀流淌的外部绝对实数之河 $t$ | 与空间织入四维块宇宙的坐标维度，固有时沿世界线弧长积分 | **静止画布上的关系深度标尺，内禀固有时即沿结晶链累积的结构信息 $\tau = \mathcal{I}_{\mathrm{struct}}(\mathcal{K}_0^{\bullet})$**（[§38.13.2](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md#sec-ch38-13-2)） |
 | **引力与时间推进的本质** | 空间超距万有引力 $\mathbf{F} = -m\nabla\Phi$，与时间流逝毫无关联 | 时空联络曲率 $-\Gamma^\mu_{\alpha\beta} u^\alpha u^\beta$，时间度规空间梯度生重力 | **同一道有理保真度梯度 $\nabla\kappa$ 经记忆窗 $\mathcal{W}_M$ 劈出的窗内／窗外双投影** |
 | **究竟什么在动** | 绝对时间长河裹挟三维物体在固定空间容器内运动 | 四维世界线静态横陈，经典叙事仍保留连续实参数演化直觉 | **山与时间画布皆绝对静止，唯无腿三元球焦点游标顺 $-\nabla\kappa$ 测地滚落** |
 
@@ -113,7 +113,7 @@ $$
 $$
 
 1. **消解惠勒—德维特（Wheeler–DeWitt）无时间冻结佯谬（文献对照模型）**：正则量子引力的核心方程 $\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$（DeWitt 1967；Wheeler 1968；以及 Page & Wootters 1983 条件纠缠时钟机制）指出宇宙全局态对外部坐标时间的导数恒为零——这之所以困扰学界半个世纪被称为“时间冻结疑难”，仅仅因为人们误以为画布本身必须随外置时钟翻页；一旦认清 $\lvert\mathbf{\Psi}\rangle$ 本就是那幅**静止不动的山川画布**，$\hat{\mathcal{H}}\lvert\mathbf{\Psi}\rangle = 0$ 便不再是悖论，而是“山与时间画布从未移动”的最简数学宣言；
-2. **静态本体 QRAM 与观察者宇宙的零背景改写铁证**：在 [§36.2.1](ch38-s01-s01-routing-and-query.md) 经内核验证的可逆路由查询定理 [`ReversibleQram.correctness`](lean:D5/S3/Quantum/Routing/ReversibleQram.correctness) 中，深度 $n$ 路由树上的静态存储映射 $D$ 在整次干净工作区查询前后**分毫不改**，变化的唯有轻量级地址指针 $a$ 的递增切换；同样地，在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 的零公理观察者宇宙内核中，静态内视界列表 $\mathcal{H}_{\mathrm{int}}$ 从头到尾零覆写，内禀结晶步仅推进焦点游标 $k$ 并将所历三元关系焊入结构核 $\mathcal{K}_0$；
+2. **静态本体 QRAM 与观察者宇宙的零背景改写铁证**：在[附录 P.1](ch38-s01-s01-routing-and-query.md) 经内核验证的可逆路由查询定理 [`ReversibleQram.correctness`](lean:D5/S3/Quantum/Routing/ReversibleQram.correctness) 中，深度 $n$ 路由树上的静态存储映射 $D$ 在整次干净工作区查询前后**分毫不改**，变化的唯有轻量级地址指针 $a$ 的递增切换；同样地，在 [§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md) 的零公理观察者宇宙内核中，静态内视界列表 $\mathcal{H}_{\mathrm{int}}$ 从头到尾零覆写，内禀结晶步仅推进焦点游标 $k$ 并将所历三元关系焊入结构核 $\mathcal{K}_0$；
 3. **“火车窗错觉”与观测划分拓扑不可分核**：既然画布静止，为何每位观察者都真切感受到“我坐在原地，时间如江水迎面扑来、山景向身后飞退”？由内核验证的划分拓扑不可分充要核定理 [`partition_inseparable_iff_kernel`](lean:D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel)（在观测读出诱导的划分拓扑下两状态拓扑不可分当且仅当相对观测读出相等），有限观察者习惯以自身结构核 $\mathcal{K}_0$ 为第一人称静止原点，其局域差分读出无法区分“轻焦点沿静止山坡滚落一格”与“自我不动而整座大山携全部等时线向山顶倒推一格”；然而在本节模型的全局复杂度账本上，每拍搬移整座宇宙画布需耗费 $\Theta(\lvert\mathcal{S}\rvert)$ 级荒谬改写代价，唯有无腿球焦点在静止画布上做 $O(1)$ 测地滚落才符合零损耗极简经济律！
 
 ::: {.viz src="static-canvas-legless-sphere-sandbox" preset="wheeler-dewitt-static-canvas-frame-reversal" height="540"}

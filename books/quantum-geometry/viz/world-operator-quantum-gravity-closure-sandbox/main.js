@@ -1,4 +1,4 @@
-/* OMEGA//WORLD-OP64 · 8 × 8 有理世界算符与量子引力闭合沙盘 · Rational world operator and quantum-gravity closure
+/* OMEGA//WORLD-OP64 · 8 × 8 有理世界算符与量子引力模型沙盘 · Rational world operator and quantum-gravity models
    sandbox (Chapter 39, §39.13)
    World (kit.solid): z up. One object, the 8 × 8 rational world operator Ω(ψ, η) with Ω_ii = ψ_i²/N² and
    Ω_ij = (1 − η)ψ_iψ_j/N², seen in five scenes, one per card:

@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
 import {
   cjkLeftovers, overflowX, session, settle, solidPixels, stageFirstChecks, until, viewportShare,
 } from '../../../../tools/node/viz-testkit.mjs';
@@ -32,6 +34,8 @@ const CARDS = [
   },
 ];
 
+const entry = readRegistry(resolveBook(BOOK)).visualizations.find(v => v.id === ID);
+const { screen, font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { check, page } = T;
 const equal = (label, actual, expected) => {
@@ -43,7 +47,8 @@ const readouts = async () => (await page.locator('#readouts dd').allTextContents
 
 const external = new Set();
 T.context.on('request', (request) => {
-  if (new URL(request.url()).origin !== T.origin) external.add(request.url());
+  // session() serves the shared Google Fonts stylesheet locally.
+  if (new URL(request.url()).origin !== T.origin && request.url() !== font['google-fonts-css']) external.add(request.url());
 });
 
 // In the polynomial basis 1, ζ, ζ², ζ³, the relative trace has columns
@@ -193,14 +198,6 @@ async function spongeChecks() {
 async function controls(lang) {
   const label = `${lang} standalone`;
   const stage = page.locator('#stage');
-  const handle = page.locator('#stageHandle');
-  const focused = () => page.evaluate(() => document.activeElement.id);
-  await handle.press('Enter');
-  equal(label + ' Enter expands via the focused handle', [(await state()).expanded, await focused()], [true, 'stageHandle']);
-  await page.keyboard.press('Space');
-  equal(label + ' Space on the focused handle collapses without starting playback',
-    [(await state()).expanded, (await state()).playing, await focused()], [false, false, 'stageHandle']);
-
   const phase = page.locator('[data-phase="2"]');
   await phase.click();
   await settle(page);
@@ -223,29 +220,15 @@ async function controls(lang) {
     const current = window.__VIZ_API__.getState();
     return current.playing && current.lambda > 0;
   }));
-  const initialStage = await stage.boundingBox();
-  await handle.click();
-  const expandedStage = await stage.boundingBox();
-  const active = await state();
-  equal(label + ' pointer-expands during playback and focuses the stage',
-    [await handle.getAttribute('aria-expanded'), active.expanded, active.playing, await focused()],
-    ['true', true, true, 'stage']);
-  check(label + ' enlarged stage uses more screen area',
-    expandedStage.width * expandedStage.height > initialStage.width * initialStage.height);
   const viewport = () => stage.evaluate((el) => [scrollX, scrollY, el.getBoundingClientRect().top]);
   const before = await viewport();
   await page.keyboard.press('Space');
   const paused = await state();
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const held = await state();
-  equal(label + ' Space pauses in the expanded stage without scrolling or advancing the frame',
-    [held.expanded, await handle.getAttribute('aria-expanded'), await viewport(), paused.playing,
-      held.playing, held.lambda, await page.locator('#play').getAttribute('aria-pressed')],
-    [true, 'true', before, false, false, paused.lambda, 'false']);
-
-  await page.keyboard.press('Escape');
-  equal(label + ' closes the expanded stage with Escape',
-    [await handle.getAttribute('aria-expanded'), (await state()).expanded], ['false', false]);
+  equal(label + ' Space pauses on stage without scrolling or advancing the frame',
+    [await viewport(), paused.playing, held.playing, held.lambda, await page.locator('#play').getAttribute('aria-pressed')],
+    [before, false, false, paused.lambda, 'false']);
 
   await page.locator('#microDetails summary').click();
   await page.locator('#octant').selectOption('7');
@@ -336,6 +319,89 @@ async function figureChecks(lang, card) {
   if (lang === 'en') equal(label + ' has no visible Chinese', await cjkLeftovers(page), []);
 }
 
+async function shellChecks(lang) {
+  const prefix = lang + ' standalone';
+  const shell = await page.evaluate(keys => {
+    const root = getComputedStyle(document.documentElement);
+    const required = [
+      '.app.lab#app > header.top', '.app.lab#app > aside.col.deck#rail', '.app.lab#app > main.center',
+      '.app.lab#app > aside.col.side', '.app.lab#app > footer.rail',
+      '.brand .crumb', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+      '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets.presets.cards', '#presetNote',
+      '#stage canvas.fill#cv', '#stage .scan', '#stage .vig', '#stage .bracket.tl', '#stage .bracket.tr',
+      '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tl .big', '#stage .hud-tl .sub',
+      '#stage .hud-tr', '#stage .hud-bl', '#tour.tour [data-tour="prev"]', '#tour .what', '#tour [data-tour="next"]',
+      'aside.col.side dl.ro#readouts', 'aside.col.side section.panel.sec#evidence',
+      'footer.rail .transport', 'footer.rail .clock', 'footer.rail .keys'
+    ];
+    const all = selector => [...document.querySelectorAll(selector)];
+    const boxes = all('aside.col.side #evidence .lean');
+    const badges = { lean: 'LEAN ✓', frozen: 'FROZEN', num: 'NUM', model: 'MODEL', argued: 'ARGUED', open: 'OPEN' };
+    return {
+      tokens: Object.fromEntries(keys.map(key => [key, root.getPropertyValue('--tr-' + key).trim()])),
+      missing: required.filter(selector => !document.querySelector(selector)),
+      appChildCount: document.getElementById('app').childElementCount,
+      center: all('main.center > *').map(el => el.id || el.className),
+      cards: Object.fromEntries(all('#presets [data-preset]').map(el => [el.dataset.preset, {
+        zh: el.querySelector('.cn.zh').textContent, en: el.querySelector('.cn.en').textContent
+      }])),
+      visible: boxes.some(box => {
+        const r = box.getBoundingClientRect();
+        return box.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && r.width > 0 && r.height > 0 &&
+          box.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      }),
+      tiers: boxes.every(box => {
+        const tier = box.classList[1] || 'lean';
+        return box.classList.length <= 2 && Object.hasOwn(badges, tier) &&
+          box.querySelector('.ok')?.textContent.trim() === badges[tier];
+      }),
+      gids: all('#evidence [data-lean-gid]').map(a => a.dataset.leanGid).sort(),
+      opener: [!TRV.embed, all('[id="infoBtn"]').length, all('aside.col.side #evidence #infoBtn').length],
+      forbidden: all('#palette, .tr-paper, #stage.is-expanded, #stageHandle').length
+    };
+  }, Object.keys(screen));
+  equal(prefix + ' uses all 22 screen tokens', [Object.keys(shell.tokens).length, shell.tokens], [22, screen]);
+  equal(prefix + ' has all shell components', shell.missing, []);
+  equal(prefix + ' has exactly five direct children in #app', shell.appChildCount, 5);
+  equal(prefix + ' stage and tour order', shell.center, ['stage', 'tour']);
+  equal(prefix + ' bilingual preset titles match the registry', shell.cards, entry.preset_titles);
+  equal(prefix + ' visible evidence with single-tier badges', [shell.visible, shell.tiers], [true, true]);
+  equal(prefix + ' has 22 Lean links in evidence', shell.gids.length, 22);
+  equal(prefix + ' lists the registered Lean links once', shell.gids, entry.lean.map(link => link.gid).sort());
+  equal(prefix + ' has one theory button in Evidence', shell.opener, [true, 1, 1]);
+  equal(prefix + ' has no palette or fullscreen override', shell.forbidden, 0);
+
+  const drawer = page.locator('#drawer');
+  const modalState = () => page.locator('#app').evaluate(app => [app.inert, app.getAttribute('aria-hidden'), document.activeElement.id]);
+  check(prefix + ' starts with a hidden drawer', await drawer.evaluate(el => el.hidden));
+  await page.locator('#infoBtn').click();
+  const sheet = drawer.locator('.sheet[role="dialog"][aria-modal="true"][aria-labelledby="drawerTitle"]');
+  check(prefix + ' shows the disclaimer', await sheet.isVisible() &&
+    (await sheet.innerText()).includes(lang === 'zh' ? '不是证明' : 'not a proof'));
+  check(prefix + ' centers the theory dialog on both axes', await sheet.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 && r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }));
+  equal(prefix + ' opens on Close with an inert background', await modalState(), [true, 'true', 'closeInfo']);
+  equal(prefix + ' mirrors the evidence and links', await drawer.locator('.lean').allTextContents(),
+    await page.locator('#evidence .lean').allTextContents());
+  equal(prefix + ' has 22 Lean links in the drawer', await drawer.locator('[data-lean-gid]').count(), 22);
+  equal(prefix + ' mirrors all Lean IDs', await drawer.locator('[data-lean-gid]').evaluateAll(links =>
+    links.map(link => link.dataset.leanGid).sort()), shell.gids);
+  equal(prefix + ' strips cloned IDs', await drawer.locator('#drawerEvidence [id]').count(), 0);
+  equal(prefix + ' has no duplicate IDs', await page.locator('[id]').evaluateAll(nodes =>
+    nodes.length - new Set(nodes.map(el => el.id)).size), 0);
+  const last = sheet.locator(':is(a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex]):not([tabindex="-1"]):visible').last();
+  await page.keyboard.press('Shift+Tab');
+  check(prefix + ' Shift+Tab wraps to the last visible control', await last.evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  equal(prefix + ' Tab wraps to Close', await modalState(), [true, 'true', 'closeInfo']);
+  await page.keyboard.press('Escape');
+  equal(prefix + ' Escape closes the dialog and restores focus', [await drawer.evaluate(el => el.hidden), ...await modalState()],
+    [true, false, null, 'infoBtn']);
+}
+
 try {
   await T.goto(BOOK, ID, '?lang=en');
   await settle(page);
@@ -347,9 +413,10 @@ try {
       await page.setViewportSize({ width: 1440, height: 900 });
       await T.goto(BOOK, ID, `?lang=${lang}`);
       await settle(page);
+      await shellChecks(lang);
       const current = await state();
-      equal(`${lang} standalone opens the first experiment`, [current.lang, current.preset, current.expanded],
-        [lang, CARDS[0].id, false]);
+      equal(`${lang} standalone opens the first experiment`, [current.lang, current.preset],
+        [lang, CARDS[0].id]);
       await controls(lang);
 
       await page.setViewportSize({ width: 334, height: 500 });
@@ -362,6 +429,6 @@ try {
   check('browser suite completes', false, error.stack || String(error));
 } finally {
   equal('no console errors, page errors or failed requests', T.errors, []);
-  equal('no external requests', [...external], []);
+  equal('no unexpected external requests', [...external], []);
   await T.finish();
 }

@@ -188,6 +188,8 @@ $$
 一阶上同调为 $H^1(\mathcal{O};\mathbb{F}_2)=\ker d_1/\operatorname{im}d_0$ 与 $H^1(\mathcal{O}_{\mathrm{wh}};\mathbb{F}_2)=\ker d_1^{\mathrm{wh}}/\operatorname{im}d_0$。
 :::
 
+闭合八面体的这套赋值有对应的冻结定义。让每条轴上的两个顶点各对应一个布尔值，顶点赋值就是三个函数，每条轴一个（[`BitPotential`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.BitPotential)）；棱赋值也是三个函数，$XY$、$XZ$、$YZ$ 各一个（[`BitEdge`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.BitEdge)）；[`d0`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.d0) 取两端之和，[`d1`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.d1) 取三棱之和。那里直接使用函数，不用上面的整数编号；六面环筒、它的旋度与两个商群都不在其中。这四条定义建立在 Mathlib 上，声明行没有公理记录，以标准三公理为许可上界。
+
 三层的大小依次为 $2^6=64$、$2^{12}=4096$、$2^8=256$。先看一个势。令 $+X$ 处为 1，其余为 0，即势 $1$。梯度在 $+X$ 引出的四条棱 $0,3,8,11$ 上为 1，合成整数 $1+8+256+2048=2313$。它在面 0 的三条棱上取 $1,0,1$，和为 0；在面 4 上取 $0,0,0$，和也为 0。
 
 一般情形同样只有一句话。面的三个顶点设为 $a,b,c$，三条棱的梯度之和是 $(\varphi_a+\varphi_b)+(\varphi_b+\varphi_c)+(\varphi_a+\varphi_c)$，每个端点恰好被数了两遍，模 2 得零。所以 $d_1d_0=0$，梯度总是无旋的。
@@ -218,13 +220,15 @@ $$
 
 约束与删面只牵涉棱和面，用不到顶点。所以可以把曲面放到一边，只记录每条棱夹在哪两个面之间，系数也可以取自任意加法交换群。
 
-::: {.definition #def-om-appd-linked-faces title="棱的左右两面、旋度与相连的面"}
+::: {.definition #def-om-appd-linked-faces title="棱的左右两面、旋度与相连的面" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.linked D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.closedOff"}
 给定有限棱集 $E$ 与面集 $F$，每条棱 $e$ 指定一个左面 $l(e)$ 与一个右面 $r(e)$。设 $A$ 是加法交换群。
 
 1. 棱赋值 $c:E\to A$ 的**旋度**是面赋值 $(\operatorname{curl}c)(f)=\sum_{l(e)=f}c(e)-\sum_{r(e)=f}c(e)$。
 2. 两个面**相连**，指可以经过有限次跨越公共棱从一个走到另一个。这是等价关系。
 3. 对 $S\subseteq F$，令 $Z_S$ 为旋度在 $S$ 以外处处为零的棱赋值构成的群，也就是删去 $S$ 中各面后的无旋赋值。
 :::
+
+三款依次就是所引的三条冻结定义，其中只要求棱集有限。它们建立在 Mathlib 上，没有严格端记录：`curl` 与 `closedOff` 的声明行记有标准三公理，`linked` 的为空。
 
 ::: {.theorem #thm-om-appd-curl-range-relations title="旋度的值域、面约束的全部关系与删面分类" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.mem_range_curl_iff D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl_relation_iff D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_classification"}
 在 [@def-om-appd-linked-faces] 中设 $F$ 有限。
@@ -291,13 +295,15 @@ $$
 
 以上旋度让每条棱对左面贡献 $+c(e)$、对右面贡献 $-c(e)$，要求相邻两面沿公共棱走向相反。不可定向的曲面做不到处处如此。把一个圆盘的边界沿同一条棱走两遍，得到只有一个顶点、一条棱、一个面的射影平面。这条棱的两侧是同一个面，走向又相同，旋度应为 $c+c=2c$，而不是 $c-c=0$。给每条棱添一个符号，就能同时处理两种曲面。
 
-::: {.definition #def-om-appd-signed-surface title="带符号旋度、可定向的相连类与棱图"}
+::: {.definition #def-om-appd-signed-surface title="带符号旋度、可定向的相连类与棱图" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.signedCurl D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.curlOff D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.Orients D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.OrientableComponent D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.NonorientableComponent D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.gradient"}
 在 [@def-om-appd-linked-faces] 的数据上，再给每条棱 $e$ 指定一个符号 $\sigma(e)\in\{1,-1\}$。面的相连与 $\sigma$ 无关。
 
 1. 棱赋值 $c:E\to A$ 的**带符号旋度**是 $(\operatorname{curl}_\sigma c)(f)=\sum_{l(e)=f}c(e)-\sum_{r(e)=f}\sigma(e)\,c(e)$。$\sigma$ 恒为 $1$ 时它就是 $\operatorname{curl}c$。对 $S\subseteq F$，令 $Z_S^\sigma$ 为带符号旋度在 $S$ 以外处处为零的棱赋值构成的群。
 2. 相连类 $q$ 的一个**定向**是一组面上的符号 $\varepsilon:F\to\{1,-1\}$，使左面属于 $q$ 的每条棱 $e$ 满足 $\varepsilon(l(e))=\sigma(e)\,\varepsilon(r(e))$。有定向的相连类称为可定向，否则称为不可定向。不含 $S$ 中任何面的可定向相连类组成集合 $\mathcal{P}_S$，不含 $S$ 中任何面的不可定向相连类组成集合 $\mathcal{N}_S$。
 3. 若另有顶点集 $V$，每条棱 $e$ 有起点 $t(e)$ 与终点 $h(e)$，则顶点势 $\varphi:V\to A$ 的**梯度**是 $(\operatorname{grad}\varphi)(e)=\varphi(h(e))-\varphi(t(e))$。以 $V$ 为顶点、$E$ 为棱的图称为**棱图**。
 :::
+
+所引的冻结定义与各款这样对应：`signedCurl` 是带符号旋度，`curlOff` 把它限制到 $S$ 以外的面，核就是 $Z_S^\sigma$；`Orients` 说一组符号是 $q$ 的定向，`OrientableComponent` 与 `NonorientableComponent` 是 $\mathcal{P}_S$ 与 $\mathcal{N}_S$；`gradient` 是梯度。棱图没有单独的定义，计数定理直接使用由棱相连的顶点类。六条定义都建立在 Mathlib 上，没有严格端记录：前两条的声明行记有标准三公理，`gradient` 记有 `propext` 与 `Quot.sound`，其余三条只记 `propext`。
 
 ::: {.theorem #thm-om-appd-signed-second-cohomology title="带符号曲面删面后的二阶上同调" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology"}
 在 [@def-om-appd-signed-surface] 中设 $F$ 有限，$A$ 是任意加法交换群，$S\subseteq F$ 是任意一组面。为每个 $q\in\mathcal{P}_S$ 取定一个定向 $\varepsilon_q$。记 $B_S\subseteq A^{F\setminus S}$ 为全部带符号旋度限制到 $F\setminus S$ 所成的子群，$2A=\{2x:x\in A\}$。则存在群同构
@@ -448,7 +454,7 @@ $$
 
 **文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本章的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。可定向与不可定向的闭连通流形，顶阶同调之别是经典结果，见 A. Hatcher（*Algebraic Topology*, Cambridge University Press, 2002, [第 3 章](https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf)，定理 3.26，第 236 页）；不可定向连通闭曲面二阶上同调的 $A/2A$ 由同章推论 3.28（第 238 页）与万有系数定理 3.2（第 195 页）合并得到。[@thm-om-appd-signed-second-cohomology] 是它们在有限组合数据上的对应形式，并允许多个相连类与任意删面。
 
-**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面、二次代数的有限阶元素、曲面删面与带符号曲面的上同调四组的声明行记有官方 `axioms`，都在标准三公理之内；[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，把有限阶元素的分类代入圆群与曲线 $x^2+xy+y^2=1$ 的步骤、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
+**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条与正文行内所引的第九章三条在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面、二次代数的有限阶元素、曲面删面与带符号曲面的上同调四组的声明行记有官方 `axioms`，都在标准三公理之内；[@def-om-appd-octahedral-cochains] 之后所引的四条定义、[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，把有限阶元素的分类代入圆群与曲线 $x^2+xy+y^2=1$ 的步骤、环筒上的大圆判据、三种复形的对照及不存在同伦的论证也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
 :::
 
 两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一章](ch24-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。

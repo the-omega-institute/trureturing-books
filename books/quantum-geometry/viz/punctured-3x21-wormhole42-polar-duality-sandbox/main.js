@@ -70,7 +70,7 @@
   ]);
   let scene = 0, ray = 0, decimal = false, positions = [], transition;
   const stage = $('stage'), cv = $('cv'), handle = $('rayHandle'), table = $('comparison');
-  const title = $('hudBig').parentElement, legendBox = $('legend');
+  const title = $('hudBig').parentElement, legendBox = $('legend'), resetChip = $('resetView');
   let handles = [];
   const beadRadii = [];
   function pickRay(ev) {
@@ -94,6 +94,8 @@
     if (scene===4 || (type==='wheel' && ev.target===handle)) ev.stopImmediatePropagation();
   },{passive:true});
   const sc = kit.solid(stage, {canvas:cv, radius:.37, cy:.52, onChange:() => paint()});
+  const views = [[.08,.18],[-.56,.21,.93],[.33,.34],[.05,.06],[0,0]];
+  resetChip.onclick = () => sc.view(views[scene],300);
   const camera = $('camera'), toggle = $('cameraToggle'), tools = $('cameraTools');
   function showCameraTools(open) {
     tools.hidden = !open;
@@ -132,12 +134,16 @@
     const pad = handle.offsetWidth/2 + 5; // include the keyboard focus outline
     const top = title.offsetTop+title.offsetHeight+pad, bottom = legendBox.offsetTop-pad;
     const rightOfTitle = title.offsetLeft+title.offsetWidth+pad;
+    const hud = resetChip.parentElement;
+    const chipLeft = hud.offsetLeft+resetChip.offsetLeft-pad;
+    const chipBottom = hud.offsetTop+resetChip.offsetTop+resetChip.offsetHeight+pad;
     const {cx,cy} = sc;
     handles = rays.map(group => {
       const [x,y] = sc.p(positions[group[2]]);
       const dx = x-cx, dy = y-cy;
       let scale = Math.min(1,(cx-pad)/Math.abs(dx),dy<0 ? (cy-pad)/-dy : (bottom-cy)/dy);
       if (cx+dx*scale<rightOfTitle && cy+dy*scale<top) scale = (cy-top)/-dy;
+      if (cx+dx*scale>chipLeft && cy+dy*scale<chipBottom) scale = (cy-chipBottom)/-dy;
       return [cx+dx*scale,cy+dy*scale,scale<1];
     });
     const [x,y,edge] = handles[ray];
@@ -366,10 +372,11 @@
     $('hudSub').textContent = subhead;
     $('legend').innerHTML = legend.map(([c,s])=>'<span><i class="sw '+c+'"></i>'+s+'</span>').join('');
     const heroColor = [P.ink,P.ink,factorColor(4),phaseColor(k),P.amber][scene];
-    for (const button of camera.querySelectorAll('button')) button.title = button.getAttribute('aria-label');
+    for (const button of [resetChip,...camera.querySelectorAll('button')]) button.title = button.getAttribute('aria-label');
+    $('livePill').textContent = [L('射线 ', 'Ray ') + (ray + 1) + ' / 21', L('开孔 ', 'Open ') + aperture().length, decimal ? '63 + 1' : '3 × 21 + 1', 'L' + k, selection[0]][scene];
     $('readoutTier').textContent = scene===4 ? ['NUM','MODEL','NUM / MODEL','NUM','MODEL'][row()] :
       scene===3 ? 'NUM / MODEL' : 'NUM';
-    $('rows').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd style="color:'+heroColor+'"><b>'+value+'</b></dd></div>'+
+    $('readouts').innerHTML = '<div class="key"><dt>'+hero+'</dt><dd style="color:'+heroColor+'"><b>'+value+'</b></dd></div>'+
       rows.map(([s,v,c=P.ink])=>'<div><dt>'+s+'</dt><dd style="color:'+c+'">'+v+'</dd></div>').join('');
     const openCells = scene===1 ? L('剩余开孔','Open cells')+' · '+opening.join(', ') : '';
     $('openCells').hidden = scene!==1;
@@ -419,7 +426,7 @@
     press = null;
   }
   stage.addEventListener('pointerdown',ev => {
-    if (scene!==0) return;
+    if (scene!==0 || ev.target.closest('.hud-tr')) return;
     if (press || !ev.isPrimary || ev.button!==0) return cancelPress();
     press = {id:ev.pointerId,x:ev.clientX,y:ev.clientY,handle:ev.target===handle,edge:onEdge(ev),ray};
     if (press.handle) handle.setPointerCapture(ev.pointerId);
@@ -469,24 +476,53 @@
     camera.hidden = scene===4 || TRV.still;
     table.hidden = scene!==4;
     stage.classList.toggle('telescope',scene===3);
+    $('ctlPanel').hidden = scene !== 0 && scene !== 2;
     $('notation').hidden = scene!==2;
     $('rayControl').hidden = scene!==0;
     jump(p.start);
     const duration = initial || TRV.still ? 0 : 900;
-    sc.view([[.08,.18],[-.56,.21,.93],[.33,.34],[.05,.06],[0,0]][scene],duration);
+    sc.view(views[scene],duration);
     transition = kit.tween(duration,e => clock.set(p.start+(p.still-p.start)*e));
     initial = false;
   }});
-  const drawer = TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('drawerClose')});
+  const copy = document.querySelector('.drawer-evidence');
+  for (const item of $('evidence').children) {
+    if (item.matches('h2, #infoBtn')) continue;
+    const clone = item.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.append(clone);
+  }
+  TRV.drawer({drawer:$('drawer'),open:$('infoBtn'),close:$('drawerClose')});
+  // While the modal drawer is open the page behind it is inert and Tab stays inside the sheet.
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    if (!drawerEl.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden','true');
+      return;
+    }
+    appEl.inert = false;
+    appEl.removeAttribute('aria-hidden');
+    // The shell focuses #infoBtn while #app is still inert, so give the focus back once #app is live.
+    const active = document.activeElement;
+    if (wasInert && (!active || active===document.body || drawerEl.contains(active))) $('infoBtn').focus();
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl,{attributes:true,attributeFilter:['hidden']});
+  syncDrawerModal();
+  const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   document.addEventListener('keydown',ev => {
-    if (ev.key !== 'Tab' || !drawer.isOpen()) return;
-    const links = [...$('drawer').querySelectorAll('button,a[href]')].filter(el => el.getClientRects().length);
-    const first = links[0], last = links.at(-1);
-    if (!links.includes(ev.target) || ev.target === (ev.shiftKey ? first : last)) {
+    if (drawerEl.hidden || ev.key!=='Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const items = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+      .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+    if (!items.length) { ev.preventDefault(); $('drawerClose').focus(); return; }
+    const first = items[0], last = items.at(-1), active = document.activeElement;
+    if (active === (ev.shiftKey ? first : last) || !drawerEl.contains(active)) {
       ev.preventDefault();
       (ev.shiftKey ? last : first).focus();
     }
-  });
+  },true);
   window.WORMHOLE_DEBUG = {walk, get state() {
     return structuredClone({id:ids[scene],t:clock.t,playing:clock.playing,ray,decimal,rays,positions,chairs,
       rotation,spatial,channels,rootVisits,

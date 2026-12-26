@@ -40,6 +40,8 @@ $$
 \Pi_{12\to 3}(w_{\mathrm{out}}, w_{\mathrm{in}}) \;:=\; \mathbf{n}_{\mathrm{out}} \oplus \mathbf{n}_{\mathrm{in}} \;\in\; \mathbb{B}^3, \qquad \forall \mathbf{t} \in \mathbb{B}^3,\quad \bigl\lvert\Pi_{12\to 3}^{-1}(\mathbf{t})\bigr\rvert \;=\; 8 \times 8 \times 8 \;=\; 2^9 \;=\; \mathbf{512}. \tag{38.52.3}
 $$
 
+The [single-layer parity fiber count](lean:D5/S3/StatisticalMechanics/CellularAutomata/BinaryGearFibers.coarse_fiber_card) gives the $512$ in (38.52.3). For any prescribed three-bit readout, the two past frames and the outer current frame can be chosen independently. The outer current frame and the prescribed XOR readout then determine the inner current frame.
+
 For every macro target $\mathbf{t} \in \mathbb{B}^3$ (`8` targets), $\mathbf{p}_{\mathrm{out}} \in \mathbb{B}^3$, $\mathbf{p}_{\mathrm{in}} \in \mathbb{B}^3$, and $\mathbf{n}_{\mathrm{out}} \in \mathbb{B}^3$ range freely over $8^3 = 512$ binary triples while uniquely fixing $\mathbf{n}_{\mathrm{in}} = \mathbf{n}_{\mathrm{out}} \oplus \mathbf{t}$, so all `8 / 8` macro corners carry uniform fiber size **`512 = 2^9`** ($8 \times 512 = 4096$, matching the rank-`3` / nullity-`9` collapse of [§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)-[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md), `NUM`). Thus `3` bits project upward as the next higher scale's `3-bit` spatial voxel while `12 - 3 = 9` bits (`512` microstates) fold inside that voxel's interior as internal circulation, spin, and memory load (`MODEL`), closing the **`3 -> 6 -> 12 -> 3-bit`** binary gear:
 
 | Pure-Binary Width & Space | State Cardinality (`NUM`) | Pure-Binary Truth Behind Apparent Multi-Radix Names | Physical & Computational Role (`MODEL`) |
@@ -125,6 +127,8 @@ We now address the epigraph's deepest philosophical and computational question: 
    \operatorname{wt}_{\mathrm{H}}\!\Bigl(42 \oplus \bigoplus_{r=1}^{K} u^{(r)}\Bigr) \bmod 2, & \bigl(\operatorname{wt}_{\mathrm{H}}(\mathbf{s}) + \operatorname{wt}_{\mathrm{H}}(\mathbf{e})\bigr) \bmod 2 = 0,
    \end{cases} \tag{38.52.8}
    $$
+
+   For independently chosen gear states at each layer, prescribing each three-bit readout gives the [product of the single-layer fibers](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Logic/Equiv/Basic.lean#L413). Its size is $512^K$, and the prescribed readouts may differ across layers.
 
    Here $\operatorname{wt}_{\mathrm{H}}(m) \in \{0,\dots,9\}$ is the Hamming bit-count of $m \in \{0,\dots,511\}$.
 

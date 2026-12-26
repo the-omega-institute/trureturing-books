@@ -132,7 +132,9 @@ const polar = (r, a, z = 0) => [r * Math.cos(a), r * Math.sin(a), z];
 const cube = corners.map(i => xyz(i).map(b => 2 * b - 1));
 function layout() {
   const title = $('stageTitle').parentElement;
-  const top = TRV.thumbMode ? 4 : title.offsetTop + title.offsetHeight + 5;
+  TRV.hudFit();
+  const stops = $('stops');
+  const top = TRV.thumbMode ? 4 : Math.max(title.offsetTop + title.offsetHeight, stops.offsetTop + stops.offsetHeight) + 5;
   const bottom = TRV.thumbMode ? sc.H - 4 : $('legend').offsetTop - 5;
   stage.style.setProperty('--top', top + 'px');
   stage.style.setProperty('--bottom', sc.H - bottom + 'px');
@@ -354,7 +356,7 @@ function content(s) {
         [L('可逆编码', 'Round trips'), roundTrips + ' = 8 × ' + census[s.pixel].reduce((a, b) => a + b), 'wide']],
       detail: L('每个像素背后有 512 种隐藏的 9-bit 腹内循环微态，按二项式分布落在 10 档汉明负载（0 到 9）上。中央每帧用掉 ',
         'Each pixel has 512 hidden 9-bit circulation microstates distributed across 10 Hamming load levels (0 to 9) with binomial counts. The centre spends ') +
-        (1 + s.load) + L(' 次翻转。', ' flips per frame.'),
+        (1 + s.load) + L(' 单位开销。', ' cost units per frame.'),
       num: '⌊10 / (1 + ' + s.load + ')⌋ = ' + s.frames + ' · ' + bits(s.hidden, 9),
       model: L('中央与外缘像两条履带，慢侧落后，波前向内弯。', 'The centre and rim act like two tracks. The slower side turns the front inward.')
     },
@@ -409,7 +411,7 @@ function content(s) {
   ][card];
   const v = value(), label = card === 1 ? signed : card === 2 ? v + '%' : String(v);
   const lenses = 'GR · ' + xyz(s.pixel).join('') + ' + ' + s.load + '\nQM · ' + jump + '\nΓ₁₂ · ' + tuple(s.output);
-  for (const [id, text] of Object.entries({ lenses, hex: hex(h), controlLabel: L(...config.control),
+  for (const [id, text] of Object.entries({ livePill: 'h = ' + h, lenses, hex: hex(h), controlLabel: L(...config.control),
     value: label, detail: view.detail, stageTitle: view.title, result: view.result, numeric: view.num, interpret: view.model })) {
     if ($(id).textContent !== text) $(id).textContent = text;
   }
@@ -442,6 +444,7 @@ const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
 // allocate a context or finish and park a frame after shader preparation.
 if (TRV.embed) sc.refresh = paint;
 const clock = kit.clock({
+  speeds: $('speedChips'),
   range: $('lam'), rangeStep: 1, play: $('play'), label: $('tau'), max: 10,
   format: (t, max) => Math.round(t) + ' <small>/ ' + max + '</small>',
   onChange(t) { state.t = Math.round(t); paint(); }
@@ -545,7 +548,44 @@ const cards = kit.cards($('presets'), {
   }
 });
 stage.classList.toggle('still', TRV.still);
+const copy = document.querySelector('.drawer-evidence');
+for (const item of $('evidence').children) {
+  if (item.matches('h2, #infoBtn')) continue;
+  const clone = item.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  copy.append(clone);
+}
 TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+// While the modal drawer is open the page behind it is inert and Tab stays inside the sheet.
+const drawerEl = $('drawer'), appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawerEl.hidden) {
+    appEl.inert = true;
+    appEl.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, so give the focus back once #app is live.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
+}
+new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', event => {
+  if (drawerEl.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const items = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!items.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+  const first = items[0], last = items.at(-1), active = document.activeElement;
+  if (active === (event.shiftKey ? first : last) || !drawerEl.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}, true);
 $('infoBtn').addEventListener('click', () => clock.pause());
 TRV.onLang(() => { controls(); paint(); });
 cards.pick(cards.initial(ids[0]));

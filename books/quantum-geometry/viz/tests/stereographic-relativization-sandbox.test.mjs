@@ -106,11 +106,53 @@ check('registry preserves triadic, horizon, stereographic chapter order',
 check('live bilingual §36.8 registry and all five titled presets',entry.status==='live'&&entry.chapter===36&&entry.section==='36.8'&&entry.presets.join()===CARDS.join()&&CARDS.every(c=>entry.preset_titles[c].zh&&entry.preset_titles[c].en));
 await T.goto(BOOK,ID,'?lang=en');await settle(page);
 check('default: calm divergence, θ=0.65', (await state()).scene===CARDS[0]&&near((await state()).theta,0.65)&&!(await state()).playing);
+
+const screen = JSON.parse(fs.readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
+check('lab and drawer inherit the shared screen tokens', await page.evaluate(tokens =>
+  [':root', '#app', '#stage', '#drawer', '#drawer .sheet'].every(selector => {
+    const style = getComputedStyle(document.querySelector(selector));
+    return Object.entries(tokens).every(([key, value]) => style.getPropertyValue('--tr-' + key).trim() === value);
+  }), screen));
+check('five lab regions in order with the rail on the control deck', await page.$$eval('#app.app.lab > *', children => {
+  const regions = ['header.top', 'aside.col.deck#rail', 'main.center', 'aside.col.side', 'footer.rail'];
+  return children.length === regions.length && regions.every((selector, i) => children[i].matches(selector));
+}));
+check('stage uses both container dimensions and has all six overlays', await page.$eval('#stage', stage =>
+  getComputedStyle(stage).containerType === 'size' && ['.scan', '.vig', '.bracket.tl', '.bracket.tr', '.bracket.bl', '.bracket.br']
+    .every(selector => stage.querySelector(selector))));
+check('one theory button directly below the evidence heading', await page.locator('#infoBtn').count() === 1 &&
+  await page.locator('aside.col.side > #evidence > h2 + button.chip#infoBtn[type="button"]').isVisible());
+check('the sidebar renders the evidence boxes', await page.$$eval('#evidence > .lean', boxes =>
+  boxes.length > 0 && boxes.every(box => box.checkVisibility({ visibilityProperty: true, opacityProperty: true }))));
+check('all document IDs are unique', await page.$$eval('[id]', nodes => new Set(nodes.map(node => node.id)).size === nodes.length));
+
+const app = page.locator('#app'), drawer = page.locator('#drawer');
 await page.click('#infoBtn');await settle(page);
+check('the drawer copies every evidence box without any IDs', await page.evaluate(() => {
+  const copies = document.querySelectorAll('#drawerEvidence > .lean');
+  return copies.length > 0 && copies.length === document.querySelectorAll('#evidence > .lean').length &&
+    !document.querySelector('#drawerEvidence [id]');
+}));
 check('drawer: exactly four green theorem boxes', await page.$$eval('#drawer .lean:not(.argued):not(.num):not(.model):not(.open)',es=>es.length===4&&es.every(e=>e.querySelector('[data-lean-gid]'))));
 check('drawer: both OPEN boundaries are contained here', await page.$$eval('.lean.open',es=>es.length===2&&es.every(e=>e.closest('#drawer'))&&es.map(e=>e.dataset.problem).sort().join()==='conj-p-neq-np,prob-ch38-unrelativized-p-vs-np-and-independence'));
 check('drawer: literature, numerical and model badges', await page.evaluate(()=>document.querySelectorAll('#drawer .lean.argued').length===5&&!!document.querySelector('#drawer .lean.num')&&!!document.querySelector('#drawer .lean.model')));
+check('opening the drawer focuses Close and isolates the lab', await drawer.isVisible() &&
+  await drawer.locator('#drawerClose:focus').isVisible() &&
+  await app.evaluate(el => el.inert === true && el.getAttribute('aria-hidden') === 'true'));
+check('the modal sheet is centered', await drawer.locator('.sheet').evaluate(el => {
+  const rect = el.getBoundingClientRect();
+  return Math.abs((rect.left + rect.right) / 2 - innerWidth / 2) < 2 &&
+    Math.abs((rect.top + rect.bottom) / 2 - innerHeight / 2) < 2;
+}));
+await page.keyboard.press('Shift+Tab');
+check('Shift+Tab wraps from Close to the last visible drawer link', await drawer.locator('a[href]:visible').evaluateAll(links =>
+  links.findLast(link => link.tabIndex >= 0 && !link.closest('[inert]')) === document.activeElement));
+await page.keyboard.press('Tab');
+check('Tab wraps from the last link to Close', await drawer.locator('#drawerClose:focus').isVisible());
 await page.keyboard.press('Escape');
+check('Escape closes the drawer, releases the lab and refocuses the opener', await drawer.isHidden() &&
+  await app.evaluate(el => el.inert === false && !el.hasAttribute('aria-hidden')) &&
+  await page.locator('#infoBtn:focus').isVisible());
 
 for(const card of CARDS) {
   await pick(card);const s=await state();

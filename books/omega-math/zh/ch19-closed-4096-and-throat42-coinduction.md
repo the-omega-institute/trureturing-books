@@ -26,7 +26,7 @@ $$
 
 在这套编码下，加法就是按位异或 $\oplus$；乘法 $\odot_4$ 使三个非零元构成三阶循环群，除去 $0$ 与 $1$ 的平凡乘法，只需记住 $2\odot_4 2=3$、$2\odot_4 3=1$、$3\odot_4 3=2$。整数 $x=x_1+4x_2+16x_3$ 代表向量 $(x_1,x_2,x_3)\in\mathbb F_4^3$，$\oplus$ 与 $\odot_4$ 都逐轴进行，轴与轴之间没有进位。
 
-::: {.definition #def-om-appd-carrier title="闭合 4096 变换幺半群"}
+::: {.definition #def-om-appd-carrier title="闭合 4096 变换幺半群" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.act D5/S3/Algebra/AxiswiseAffineIdempotents.comp"}
 对 $a,b\in\{0,\dots,63\}$，把整数 $H=64a+b\in\{0,\dots,4095\}$ 记作 $(a,b)$，并令它作用在 $\{0,\dots,63\}\cong\mathbb F_4^3$ 上：
 
 $$
@@ -41,6 +41,8 @@ $$
 
 即先施行右边的字，再施行左边的字。记 $\mathcal M_{4096}=(\{0,\dots,4095\},\star)$，其幺元为 $(21,0)=1344$。
 :::
+
+框中的作用与复合，就是所引冻结定义 `act` 与 `comp` 取三根轴、系数环 $\mathbb F_4$ 的情形；那里的轴集与系数环任意，整数编码与幺元 $1344$ 则是本书给出的。两条定义与下面的 `act_comp` 都建立在 Mathlib 上，没有严格端记录，不计入零公理：两条定义的声明行公理为空，`act_comp` 的声明行记有 `propext` 与 `Quot.sound`。
 
 定义里需要核对的只有两件事，逐轴展开即可（手工推导）。其一，分配律给出 $a\odot_4\bigl((c\odot_4 x)\oplus d\bigr)\oplus b=\bigl((a\odot_4 c)\odot_4 x\bigr)\oplus(a\odot_4 d)\oplus b$，所以 $T_{(a,b)\star(c,d)}=T_{(a,b)}\circ T_{(c,d)}$（任意环上的同一条恒等式有冻结声明 [`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)），结合律随映射复合而来。其二，不同的字给出不同的映射：$T_{(a,b)}(0)=b$，$T_{(a,b)}(21)\oplus T_{(a,b)}(0)=a$，试两个点就能把整枚字读回。因此 $\mathcal M_{4096}$ 恰是三份“单轴仿射映射”幺半群的直积，可写成 $(\mathbb F_4\rtimes\mathbb F_4)^3$，这里平移部分用 $\mathbb F_4$ 的加法，乘子部分用 $\mathbb F_4$ 的乘法。乘子允许为零，所以它是幺半群而不是群。
 
@@ -160,7 +162,7 @@ $$
 ::: {.remark #rem-om-appd-evidence-and-literature title="证据分层与文献归属（手工推导、NUM、MODEL 与文献结果）"}
 **证据分层。**
 
-- **Lean 冻结定理。** 凡带 Lean 链接的定理盒与行内引用，以所链接的冻结声明为准，不多说一句。公理口径由声明行的记录决定，不因列入续编而改变：严格端记录为 `strict_omega.axioms: []` 的声明属于第 1 层；其余声明建立在 Mathlib 之上，不计入零公理，其中声明行记有官方 `axioms` 的不出标准三公理，缺这一字段的只能给出标准三公理这一许可上界。附录 B 的第 3 层只登记六卷正文引用的经典锚点；续编的这部分声明同属经典 Mathlib 一层，但不在那张索引里。
+- **Lean 冻结定理。** 凡带 Lean 链接的定理盒与行内引用，以所链接的冻结声明为准，不多说一句。公理口径由声明行的记录决定，不因列入续编而改变：严格端记录为 `strict_omega.axioms: []` 的声明属于第 1 层；其余声明建立在 Mathlib 之上，不计入零公理，其中声明行记有官方 `axioms` 的不出标准三公理，缺这一字段的只能给出标准三公理这一许可上界。续编的声明与六卷正文的声明按同一口径计入附录 B 的总账，其中建立在 Mathlib 上的归入第 3 层。续编所引的冻结定理与冻结定义都列在[附录 A 的续编索引](appendix-a.md#sec-om-appa-continuation-index)，并注明各自的公理记录。
 - **手工推导与文献结果（第 4 层）。** 本章对复合律、忠实性、有限状态生成器与可计算实数的论证，以及各章标明“手工推导”的部分，都在续编内给出完整论证，由作者与评审负责，不计入 Lean 验证。标明“文献结果”的部分以所引文献为准。
 - **精确算术（第 5 层，`NUM`）。** 标有 `NUM` 的算例与计数只涉及整数、分数与有限集合，可逐行复算或逐个枚举。有限枚举只说明枚举到的情形。
 - **模型与开放问题（第 6 层）。** [@def-om-appd-throat-coalgebra]、[@def-om-appd-six-tuple]，以及“喉口”“潜无穷”“数据即操作”等读法属 `MODEL`；[@prob-om-appd-open-frontiers] 中的问题属 `OPEN`。
@@ -182,7 +184,7 @@ $$
 
 ::: {.problem #prob-om-appd-open-frontiers title="斜子空间与后承语义、区间流的内生分析、射流网格的收敛界（OPEN）"}
 1. **斜子空间、后承语义与幂对象。** 允许轴与轴混合，把乘子换成 $3\times3$ 的 $\mathbb F_4$ 矩阵，一枚变换便占 $18+6=24$ 位，此时每个非空仿射子空间都是某个幂等仿射映射的像。代价是投影不再唯一，而且即使两个像相交，乘积也未必给出交集：$Q(x)=(x_1+x_2,\,0,\,0)$ 与 $R(x)=(0,\,x_1+x_2,\,0)$ 都幂等，两个像只交于原点，$Q\circ R$ 的像却是整条第一轴（手工推导）。逐轴的情形则不同，像相交时乘积恰给出交集（见[第二十章](ch20-idempotent-projections-and-boolean-kernel.md#sec-om-appd-idempotent-logic)）。$\mathbb F_4^3$ 的线性子空间格不存在正交补（由 [@thm-om-appd-orthocomplement-classification] 代入维数 $3$，见本题之后），因而不能照搬量子逻辑的正交模结构。单轴四态上的后承关系可取贝尔纳普的定义，它在 `00`、`11` 上还原为经典后承。待解决的是：能否在 $\mathcal M_{4096}$ 或其耦合扩张中，用字的复合连同一个统一的否定实现斜子空间的交与和（乘积的像总含于最左因子的像，所以除非一个像包含另一个，单凭复合两枚给定的投影得不到它们的和，而包含时和就是较大的那个像，用不着复合；$\mathcal B_8$ 的并也是借否定得到的），并使 $\mathcal B_8$ 的否定、$\kappa_6$ 的否定与复合 $\star$ 服从同一个后承关系；以及由有效喉口余代数组装的范畴带有何种幂对象，能否不借用外部幂集而得到。有效拓扑斯的经典构造（J. M. E. Hyland，“The effective topos”，载 *The L. E. J. Brouwer Centenary Symposium*, 165–216, 1982, [10.1016/S0049-237X(09)70129-6](https://doi.org/10.1016/S0049-237X%2809%2970129-6)）是对照的基准，不是答案。
-2. **区间流上的内生分析。** 可计算实数的四则运算与远离零的求逆在可计算分析中早有标准做法，有理区间流的加、乘与避零求逆也已有建立在 Mathlib 上的冻结定理（见[第二十二章](ch22-pell-interval-streams.md#sec-om-appd-stream-arithmetic)）。待完成的是：在 `OmegaInit` 与 `OmegaMath` 之内，在 $\mathcal S^{\mathrm{real}}_{42}$ 上只用流与逐级相交关系、不取外部商集，把这些运算连同积分与谱理论内生地建立起来，并给出形式化证明。收敛定理必须带显式的模；施佩克尔的例子表明，单调有界本身不足以给出可计算的极限。拓扑一侧，固定环筒的整系数一阶上同调就是 $\mathbb Z$，它模 $2$ 取余便给出 $\mathbb F_2$，细分不改变结果；待定的是每一层都开出新孔、空间随层数变化时的极限。
+2. **区间流上的内生分析。** 可计算实数的四则运算与远离零的求逆在可计算分析中早有标准做法。有理区间流的加、乘与避零求逆已有冻结定理，都直接在流上陈述，等价用逐级相交表达，不对流取商：一般有序环、有序域上的版本建立在 Mathlib 上；有理端点的版本只用 `OmegaInit` 与 `OmegaMath`，严格端的记录不含公理（见[第二十二章](ch22-pell-interval-streams.md#sec-om-appd-stream-arithmetic)）。待完成的是：在同一严格库内，把这些运算按规定的速率重新编号后落到 $\mathcal S^{\mathrm{real}}_{42}$ 上，并只用流与逐级相交关系，内生地建立积分与谱理论，给出形式化证明。收敛定理必须带显式的模；施佩克尔的例子表明，单调有界本身不足以给出可计算的极限。拓扑一侧，固定环筒的整系数一阶上同调就是 $\mathbb Z$，它模 $2$ 取余便给出 $\mathbb F_2$，细分不改变结果；待定的是每一层都开出新孔、空间随层数变化时的极限。
 3. **射流网格与连续方程。** [第八章](ch08-dfinite-jets-and-cayley-unification.md)已给出任意阶射流环中的指数、三角与凯莱射流及其形式复合。待完成的是把形式射流与带有效误差界的区间流耦合起来，得到对可计算初等函数与特殊函数封闭的求导演算。对偏微分方程，线性差分格式的稳定性与收敛已有经典理论（P. D. Lax 与 R. D. Richtmyer，“Survey of the stability of linear finite difference equations”，*Comm. Pure Appl. Math.* **9**, 267–293, 1956, [10.1002/cpa.3160090206](https://doi.org/10.1002/cpa.3160090206)）；由 $R[\eta]/(\eta^3)$ 网格构造的具体格式能否对波动方程，特别是对非线性曲率流，给出显式误差界，仍待证明。
 :::
 

@@ -40,6 +40,43 @@ const registry=JSON.parse(fs.readFileSync(path.join(DIR,'..','visualizations.jso
 check('registry: live, bilingual, chapter 36.7 and all five cards',registry.status==='live'&&registry.title_en&&registry.chapter===36&&registry.section==='36.7'&&registry.presets.join()===CARDS.join());
 await T.goto(BOOK,ID,'?lang=en'); await settle(page);
 check('default full laboratory opens on bootstrap without playing',(await state()).scene==='bootstrap-ledger'&&!(await state()).playing);
+
+const screen = JSON.parse(fs.readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
+check('lab and drawer inherit the shared screen tokens', await page.evaluate(tokens =>
+  [':root', '#app', '#stage', '#drawer', '#drawer .sheet'].every(selector => {
+    const style = getComputedStyle(document.querySelector(selector));
+    return Object.entries(tokens).every(([key, value]) => style.getPropertyValue('--tr-' + key).trim() === value);
+  }), screen));
+check('five lab regions in order with the rail on the control deck', await page.$$eval('#app.app.lab > *', children => {
+  const regions = ['header.top', 'aside.col.deck#rail', 'main.center', 'aside.col.side', 'footer.rail'];
+  return children.length === regions.length && regions.every((selector, i) => children[i].matches(selector));
+}));
+check('stage uses both container dimensions and has all six overlays', await page.$eval('#stage', stage =>
+  getComputedStyle(stage).containerType === 'size' && ['.scan', '.vig', '.bracket.tl', '.bracket.tr', '.bracket.bl', '.bracket.br']
+    .every(selector => stage.querySelector(selector))));
+check('one theory button directly below the evidence heading', await page.locator('#infoBtn').count() === 1 &&
+  await page.locator('aside.col.side > #evidence > h2 + button.chip#infoBtn[type="button"]').isVisible());
+check('the sidebar renders the evidence boxes', await page.$$eval('#evidence > .lean', boxes =>
+  boxes.length > 0 && boxes.every(box => box.getClientRects().length && getComputedStyle(box).visibility === 'visible')));
+
+const app = page.locator('#app'), drawer = page.locator('#drawer');
+await page.click('#infoBtn');
+check('opening the drawer focuses Close and isolates the lab', await drawer.isVisible() &&
+  await drawer.locator('#drawerClose:focus').isVisible() &&
+  await app.evaluate(el => el.inert === true && el.getAttribute('aria-hidden') === 'true'));
+check('the modal sheet is centered', await drawer.locator('.sheet').evaluate(el => {
+  const rect = el.getBoundingClientRect();
+  return Math.abs(rect.left + rect.right - innerWidth) < 2 && Math.abs(rect.top + rect.bottom - innerHeight) < 2;
+}));
+await page.keyboard.press('Shift+Tab');
+check('Shift+Tab wraps from Close to the visible chapter link', await drawer.locator('.refs a.en:focus').isVisible());
+await page.keyboard.press('Tab');
+check('Tab wraps from the chapter link to Close', await drawer.locator('#drawerClose:focus').isVisible());
+await page.keyboard.press('Escape');
+check('Escape closes the drawer, releases the lab and refocuses the opener', await drawer.isHidden() &&
+  await app.evaluate(el => el.inert === false && !el.hasAttribute('aria-hidden')) &&
+  await page.locator('#infoBtn:focus').isVisible());
+
 for(const card of ['bootstrap-ledger','lawvere-godel']) {
   await pick(card);
   check(`${card}: stage wheel leaves page scrolling available`,await page.$eval('#stage',el=>el.dispatchEvent(new WheelEvent('wheel',{deltaY:120,bubbles:true,cancelable:true})))===true);

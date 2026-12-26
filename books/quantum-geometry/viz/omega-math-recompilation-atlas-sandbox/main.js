@@ -1,5 +1,5 @@
-/* OMEGA//RECOMPILE · OmegaMath 零公理去近似重编译与全书自指结晶图谱收束 · OmegaMath recompilation and the atlas of the
-   monograph (Chapter 39, §39.8)
+/* OMEGA//RECOMPILE · OmegaMath 有理读数、有限射流与全书自指模型 · OmegaMath rational readings, finite jets and a model
+   of the book atlas (Chapter 39, §39.8)
    World (kit.solid): z up. The violet ball is the projective ternion sphere ℚP³: a canonical integer tuple p = (w, x, y, z)
    (gcd 1, first nonzero entry positive) stands at the height w/‖p‖, whose square is κ(p0, p) = ⟨p0, p⟩²/(‖p0‖²‖p‖²) for the
    seed p0 = (1, 0, 0, 0) at the north pole, with an azimuth from a fixed linear projection of (x, y, z).

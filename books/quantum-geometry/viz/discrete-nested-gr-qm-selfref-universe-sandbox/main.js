@@ -224,9 +224,12 @@ function drawNested() {
       sc.fan(plane, { fill: P.cyan, alpha: 0.24, color: P.cyan, width: 2 });
       sc.arrow(point(0), point(step), { color: P.amber, width: 3, headSize: 10 });
       placeHandle(blend(point(step), door, 2 * Math.min(progress, 1 - progress)));
-      const short = sc.H < 340;
-      sc.tag('front', point(step), 'x = ' + reach[step], 'num backed c-cy', short ? { dx: 48, dy: 4 } : { dy: sc.H < 380 ? 20 : 31 });
-      sc.tag('door', nodes[7], 'L' + (scale() - 1), 'num backed c-mg', short ? { dx: 34 } : { dy: -32 });
+      // Move the label beside the ring when its projection leaves too little space above the legend.
+      const [x, y] = sc.p(point(step));
+      const clearance = $('legend').offsetTop - y;
+      const label = clearance >= 44 ? { dy: 31 } : { dx: x + 72 < sc.W ? 48 : -48, dy: Math.min(4, clearance - 13) };
+      sc.tag('front', point(step), 'x = ' + reach[step], 'num backed c-cy', label);
+      sc.tag('door', nodes[7], 'L' + (scale() - 1), 'num backed c-mg', sc.H < 340 ? { dx: 34 } : { dy: -32 });
     }
   }
   tile(axes.map(() => -0.1 - 0.444 * scaleFactor * progress), scaleFactor, 0, byte, fronts[step]);
@@ -531,7 +534,7 @@ function content() {
   const legend = view.legend.map(([color, label]) => '<span><i class="sw ' + color + '"></i>' + label + '</span>').join('');
   if ($('legend').innerHTML !== legend) $('legend').innerHTML = legend;
   const reads = view.rows.map(([name, v, cls], i) =>
-    '<div class="' + (i === 0 ? 'key' : cls || '') + '"><dt>' + name + '</dt><dd>' + (i ? v : '<b>' + v + '</b>') + '</dd></div>').join('');
+    '<div class="' + (i === 0 ? 'key' : cls || (i === 1 ? 'c' : i === 2 ? 'm' : 'v')) + '"><dt>' + name + '</dt><dd>' + (i ? v : '<b>' + v + '</b>') + '</dd></div>').join('');
   if ($('readouts').innerHTML !== reads) $('readouts').innerHTML = reads;
 }
 
@@ -647,16 +650,48 @@ const cards = kit.cards($('presets'), {
 });
 $('byte').oninput = e => { state.byte = Number(e.target.value); sc.refresh(); paint(); };
 $('rew').onclick = () => seek(0);
+for (const group of $('evidence').querySelectorAll(':scope > .basis')) {
+  $('drawerEvidence').append(group.cloneNode(true));
+}
+$('infoBtn').addEventListener('click', () => {
+  // A preset or control can change before the next animation frame.
+  paint.now();
+  const notes = [...$('evidence').querySelectorAll(':scope > .lean')].map(box => {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    return copy;
+  });
+  $('drawerNotes').replaceChildren(...notes);
+});
 $('axiomCommit').textContent = $('drawer').querySelector('[data-lean-gid]').href.match(/\/blob\/([0-9a-f]{40})\//)?.[1] || '';
 TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
-$('drawer').addEventListener('keydown', e => {
-  if (e.key !== 'Tab') return;
-  const first = $('closeInfo'), last = $('drawer').querySelector('.basis .lean:last-child a');
-  if (e.target === (e.shiftKey ? first : last)) {
-    e.preventDefault();
-    (e.shiftKey ? last : first).focus();
+const drawerEl = $('drawer'), appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  appEl.inert = !drawerEl.hidden;
+  if (!drawerEl.hidden) {
+    appEl.setAttribute('aria-hidden', 'true');
+  } else {
+    appEl.removeAttribute('aria-hidden');
+    // The shell tries to focus the opener before the observer clears inert.
+    if (wasInert) $('infoBtn').focus();
   }
-});
+}
+new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+
+const drawerControls = 'a[href], button, input, select, textarea, [tabindex]';
+document.addEventListener('keydown', (ev) => {
+  if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const items = [...drawerEl.querySelectorAll(drawerControls)].filter(el =>
+    el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  const first = items[0], last = items.at(-1);
+  if (!items.length || !drawerEl.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? first : last)) {
+    ev.preventDefault();
+    (ev.shiftKey ? last : first)?.focus();
+  }
+}, true);
 $('defect').textContent = hex(defectWord) + ' → ' + hex(defect.micro) + ' ≠ ' + hex(defect.macro, 2);
 $('closure').textContent = 'R×(7) = ' + triads[7] + ' · row(7) = ' + hex(rowStencil[2]) + ' · XYZ(7) = ' + hex(dilated, 16);
 TRV.onLang(() => { controls(); paint(); });

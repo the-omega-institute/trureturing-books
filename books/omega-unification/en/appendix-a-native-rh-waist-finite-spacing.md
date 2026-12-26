@@ -727,7 +727,7 @@ For a base-clock period of $B=T/h$ ticks, let $v_j$ be the integer state on cell
 
 #### A finite-field construction on 363 observed lags {#sec-waist-finite-spacing-period-729}
 
-**ARGUED.** On a fixed legal reversible edge and clock, prescribe mismatch fractions $q_j=2M_j/P$ for $0\le j\le363$, where $P=729$ and $M_j=14\min(j,1)+2\min(j,7)$. Every realizing period is a multiple of $P$, and period $P$ is impossible. There is a word of least period $21P=15309$, and every positive multiple of $21P$ is also the least period of some realizing word. The minimum over all words lies between $2P$ and $21P$.
+**ARGUED.** On a fixed legal reversible edge and clock, prescribe mismatch fractions $q_j=2M_j/P$ for $0\le j\le363$, where $P=729$ and $M_j=14\min(j,1)+2\min(j,7)$. Every realizing period is a multiple of $P$, and period $P$ is impossible. There is a word of least period $21P=15309$, and every positive multiple of $21P$ is also the least period of some realizing word. The minimum over all words lies between $2P$ and $21P$. A word of length $2P$ whose weight after complementation is $58$ cannot realize these observations, and weight $59$ is undecided; see [the period constructions on the original observation window](appendix-a-native-rh-waist-period-certificates.md#sec-waist-prime-power-period-witnesses).
 
 For a cyclic word $x$ of length $L$ and weight $W$, let $A_x(j)=\sum_i x_i x_{i+j}$ and $H_x(j)=W-A_x(j)$. Thus $H_x(j)$ counts one-to-zero comparisons and $2H_x(j)/L$ is the mismatch fraction. The first lag requires $H_x(1)=16L/729$, giving $P\mid L$.
 

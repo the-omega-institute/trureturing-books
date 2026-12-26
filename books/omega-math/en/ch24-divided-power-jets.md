@@ -17,7 +17,7 @@ The formulas of Chapter 7 quietly use the fact that $\mathbb{Q}$ is a field of c
 | $a_2$ is $\frac12f''$ | Replace by the second divided-power derivative $f^{[2]}$, which satisfies $2f^{[2]}=f''$ |
 | $\kappa(x)=1/(1+x^2)$ can be read everywhere | Can be read only where $1+x^2$ is invertible; in $\mathbb{F}_4$ the denominator at $x=1$ is $1+1=0$ |
 
-::: {.definition #def-om-appd-second-order-jets title="Second-order jets over an arbitrary commutative ring"}
+::: {.definition #def-om-appd-second-order-jets title="Second-order jets over an arbitrary commutative ring" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.instAdd D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.instMul D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.Jet.increment"}
 Let $R$ be a commutative ring with identity. A **second-order jet** over $R$ is a triple $a=(a_0,a_1,a_2)\in R^3$. Addition is componentwise, and multiplication is
 
 $$
@@ -26,6 +26,8 @@ $$
 
 Write $\eta:=(0,1,0)$ and identify $c\in R$ with $(c,0,0)$. The set of all second-order jets is denoted $\mathcal{J}_2(R)$.
 :::
+
+The cited `Jet` is the jet of arbitrary order $n$, taken here with $n=2$, and `Jet.increment` is $\eta$; general $n$ appears in [Section 24.3](#sec-om-appd-jets-taylor). `Jet.instAdd` and `Jet.instMul` are the componentwise addition and the truncated Cauchy product, and the two rules in the box are these written out for $n=2$; the embedding of constants comes from the same module. That module is built on Mathlib, has no strict-side record and is not counted as axiom-free: of the four definitions cited on the box, the rows of `Jet`, `Jet.increment` and the addition list no axioms, and the row of the multiplication lists the three standard ones.
 
 The multiplication rule involves only addition and multiplication, never division, so nothing in it has to change with the coefficient ring.
 
@@ -137,7 +139,7 @@ $$
 **The third slot reads $21$, exactly half of the second derivative $42$.** Substitute $2+\eta$ into $P=X^4-3X^2+5X+7$. The three groups of bars add up the terms in front of $1$, $\eta$ and $\eta^2$, with cyan added and magenta subtracted. The three violet bars are the sums $21,25,21$: the value, the first derivative and the second divided-power derivative ([@ex-om-appd-quartic-jet], [@def-om-appd-second-divided-derivative]). The separate bar on the right is the second derivative $P''(2)=42$, stacked from two blocks of $21$. The dashed line shows that the third slot is as tall as one block.
 :::
 
-Replace "choose two of the $m$ factors" by "choose $k$ of them" and the same bookkeeping still works. For a natural number $k$, let the **divided-power derivative of order $k$**, $P\mapsto P^{[k]}$, be the additive map that sends $cX^m$ to $\binom mk c\,X^{m-k}$, and to zero when $m<k$. Thus $P^{[0]}=P$ and $P^{[1]}=P'$, and $k=2$ is [@def-om-appd-second-divided-derivative]. Jets keep correspondingly more slots. Not even subtraction is needed here, so the coefficients may come from a commutative semiring $R$, which is like a commutative ring with identity except that negatives need not exist; the natural numbers $\mathbb{N}$ are an example. A **jet of order $n$** over $R$ is $a=(a_0,\dots,a_n)$. Addition is componentwise, and multiplication is the Cauchy product truncated at degree $n$:
+Replace "choose two of the $m$ factors" by "choose $k$ of them" and the same bookkeeping still works. For a natural number $k$, let the **divided-power derivative of order $k$**, $P\mapsto P^{[k]}$, be the additive map that sends $cX^m$ to $\binom mk c\,X^{m-k}$, and to zero when $m<k$. Thus $P^{[0]}=P$ and $P^{[1]}=P'$, and $k=2$ is [@def-om-appd-second-divided-derivative]. The theorems [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule] below are stated for Mathlib's [`Polynomial.hasseDeriv`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Polynomial/HasseDeriv.lean#L60), which is defined by exactly this formula. It is a definition of Mathlib, not a frozen declaration. Jets keep correspondingly more slots. Not even subtraction is needed here, so the coefficients may come from a commutative semiring $R$, which is like a commutative ring with identity except that negatives need not exist; the natural numbers $\mathbb{N}$ are an example. A **jet of order $n$** over $R$ is $a=(a_0,\dots,a_n)$. Addition is componentwise, and multiplication is the Cauchy product truncated at degree $n$:
 
 $$
 (ab)_k=\sum_{i=0}^{k}a_i\,b_{k-i}\qquad(0\le k\le n).

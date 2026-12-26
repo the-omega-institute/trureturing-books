@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import {
   cjkLeftovers, overflowX, playsAfter, session, settle, solidPixels, stageFirstChecks, until,
@@ -13,6 +14,7 @@ const CARDS = [
   { id: 'dismantle-bridge-conservative', scene: 'lifecycle', key: '32 → 18', note: /32/u },
 ];
 
+const { font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { page, check } = T;
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
@@ -206,7 +208,10 @@ async function embedChecks(lang) {
 try {
   const offOrigin = new Set();
   page.on('request', (request) => {
-    if (!request.url().startsWith(T.origin + '/')) offOrigin.add(request.url());
+    const url = request.url();
+    // routeLocalFonts fulfills these requests offline.
+    if (url === font['google-fonts-css'] || url.startsWith('https://fonts.gstatic.com/')) return;
+    if (!url.startsWith(T.origin + '/')) offOrigin.add(url);
   });
   for (const lang of ['zh', 'en']) {
     await page.setViewportSize({ width: 1440, height: 900 });

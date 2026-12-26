@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { readRegistry, resolveBook } from '../../../../tools/node/viz-common.mjs';
 import {
   cjkLeftovers, session, settle, stageFirstChecks, until,
 } from '../../../../tools/node/viz-testkit.mjs';
@@ -16,6 +18,8 @@ const PRESETS = [...CARDS.map(([id]) => id), DIMENSION];
 const range = (count) => Array.from({ length: count }, (_, i) => i);
 const bits = (word) => [word % 2, Math.floor(word / 2) % 2, Math.floor(word / 4) % 2];
 
+const entry = readRegistry(resolveBook(BOOK)).visualizations.find(v => v.id === ID);
+const { screen, font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { page, check } = T;
 const external = new Set();
@@ -24,7 +28,8 @@ watchRequests(T.context);
 
 function watchRequests(context) {
   context.on('request', (request) => {
-    if (new URL(request.url()).origin !== T.origin) external.add(request.url());
+    // session() serves the shared Google Fonts stylesheet locally.
+    if (new URL(request.url()).origin !== T.origin && request.url() !== font['google-fonts-css']) external.add(request.url());
   });
 }
 
@@ -138,10 +143,11 @@ async function standaloneChecks(lang) {
 
   await T.goto(BOOK, ID, `?lang=${lang}`);
   await settle(page);
+  await shellChecks(lang);
   const initial = await state();
   equal(label + ' opens the stopped carry card',
-    [initial.lang, initial.preset, initial.values, initial.t, initial.playing, initial.expanded],
-    [lang, PRESETS[0], { word: 1 }, 1, false, false]);
+    [initial.lang, initial.preset, initial.values, initial.t, initial.playing],
+    [lang, PRESETS[0], { word: 1 }, 1, false]);
   equal(label + ' carry from 1 displays eᵧ and flips X to 0', await subtitle(), CARDS[0][3]);
   await example('0 + 1');
   equal(label + ' carry from 0 stays on X', [await subtitle(), (await readouts())[2]],
@@ -203,18 +209,8 @@ async function standaloneChecks(lang) {
   equal(label + ' dimension three readouts pair three axes and three planes', await readouts(),
     ['3 / 3', '(1,2) (1,3) (2,3)', 'd(d − 3) = 0 → {0, 3} · d > 0 → {3}']);
 
-  const handle = page.locator('#stageHandle');
   const progress = page.locator('#progress');
   const play = page.locator('#play');
-  const focused = () => page.evaluate(() => document.activeElement.id);
-  // Tab through the three dimension examples to the expand button.
-  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
-  await page.keyboard.press('Enter');
-  equal(label + ' Enter expands the stage and keeps keyboard focus on the handle',
-    [(await state()).expanded, await handle.getAttribute('aria-expanded'), await focused()], [true, 'true', 'stageHandle']);
-  await page.keyboard.press('Space');
-  equal(label + ' Space on the handle collapses the stage without playing',
-    [(await state()).expanded, (await state()).playing, await focused()], [false, false, 'stageHandle']);
   await progress.press('Home');
   await progress.press('ArrowRight');
   equal(label + ' progress slider scrubs and updates the visible clock',
@@ -226,9 +222,7 @@ async function standaloneChecks(lang) {
     const { t, playing } = window.__VIZ_API__.getState();
     return playing && t > 0.25;
   }, undefined, 5000));
-  await handle.click();
-  const expanded = await state();
-  equal(label + ' clicking Expand stage keeps playback running', [expanded.expanded, expanded.playing], [true, true]);
+  await page.locator('#stage').focus();
   const scroll = () => page.evaluate(() => [scrollX, scrollY, document.querySelector('#stage').getBoundingClientRect().top]);
   const before = await scroll();
   const pauseKey = await page.evaluateHandle(() => {
@@ -242,13 +236,10 @@ async function standaloneChecks(lang) {
   await page.keyboard.press('Space');
   const paused = await state();
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  equal(label + ' Space after clicking Expand stage pauses without collapsing, scrolling or advancing',
-    [await pauseKey.jsonValue(), paused.expanded, paused.playing, (await state()).t, await scroll(), await play.getAttribute('aria-pressed')],
-    [{ prevented: true, playing: false }, true, false, paused.t, before, 'false']);
+  equal(label + ' Space on stage pauses without scrolling or advancing',
+    [await pauseKey.jsonValue(), paused.playing, (await state()).t, await scroll(), await play.getAttribute('aria-pressed')],
+    [{ prevented: true, playing: false }, false, paused.t, before, 'false']);
   await pauseKey.dispose();
-  await page.keyboard.press('Escape');
-  equal(label + ' Escape collapses and returns focus to the handle',
-    [(await state()).expanded, await handle.getAttribute('aria-expanded'), await focused()], [false, 'false', 'stageHandle']);
   if (lang === 'en') equal(label + ' has no visible Chinese', await cjkLeftovers(page), []);
 }
 
@@ -273,6 +264,89 @@ async function embedChecks(lang) {
   }
 }
 
+async function shellChecks(lang) {
+  const prefix = lang + ' standalone';
+  const shell = await page.evaluate(keys => {
+    const root = getComputedStyle(document.documentElement);
+    const required = [
+      '.app.lab#app > header.top', '.app.lab#app > aside.col.deck#rail', '.app.lab#app > main.center',
+      '.app.lab#app > aside.col.side', '.app.lab#app > footer.rail',
+      '.brand .crumb', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+      '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets.presets.cards', '#presetNote',
+      '#stage canvas.fill#cv', '#stage .scan', '#stage .vig', '#stage .bracket.tl', '#stage .bracket.tr',
+      '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tl .big', '#stage .hud-tl .sub',
+      '#stage .hud-tr', '#stage .hud-bl', '#tour.tour [data-tour="prev"]', '#tour .what', '#tour [data-tour="next"]',
+      'aside.col.side dl.ro#readouts', 'aside.col.side section.panel.sec#evidence',
+      'footer.rail .transport', 'footer.rail .clock', 'footer.rail .keys'
+    ];
+    const all = selector => [...document.querySelectorAll(selector)];
+    const boxes = all('aside.col.side #evidence .lean');
+    const badges = { lean: 'LEAN ✓', frozen: 'FROZEN', num: 'NUM', model: 'MODEL', argued: 'ARGUED', open: 'OPEN' };
+    return {
+      tokens: Object.fromEntries(keys.map(key => [key, root.getPropertyValue('--tr-' + key).trim()])),
+      missing: required.filter(selector => !document.querySelector(selector)),
+      appChildCount: document.getElementById('app').childElementCount,
+      center: all('main.center > *').map(el => el.id || el.className),
+      cards: Object.fromEntries(all('#presets [data-preset]').map(el => [el.dataset.preset, {
+        zh: el.querySelector('.cn.zh').textContent, en: el.querySelector('.cn.en').textContent
+      }])),
+      visible: boxes.some(box => {
+        const r = box.getBoundingClientRect();
+        return box.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && r.width > 0 && r.height > 0 &&
+          box.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      }),
+      tiers: boxes.every(box => {
+        const tier = box.classList[1] || 'lean';
+        return box.classList.length <= 2 && Object.hasOwn(badges, tier) &&
+          box.querySelector('.ok')?.textContent.trim() === badges[tier];
+      }),
+      gids: all('#evidence [data-lean-gid]').map(a => a.dataset.leanGid).sort(),
+      opener: [!TRV.embed, all('[id="infoBtn"]').length, all('aside.col.side #evidence #infoBtn').length],
+      forbidden: all('#palette, .tr-paper, #stage.is-expanded, #stageHandle').length
+    };
+  }, Object.keys(screen));
+  equal(prefix + ' uses all 22 screen tokens', [Object.keys(shell.tokens).length, shell.tokens], [22, screen]);
+  equal(prefix + ' has all shell components', shell.missing, []);
+  equal(prefix + ' has exactly five direct children in #app', shell.appChildCount, 5);
+  equal(prefix + ' stage and tour order', shell.center, ['stage', 'tour']);
+  equal(prefix + ' bilingual preset titles match the registry', shell.cards, entry.preset_titles);
+  equal(prefix + ' visible evidence with single-tier badges', [shell.visible, shell.tiers], [true, true]);
+  equal(prefix + ' has 22 Lean links in evidence', shell.gids.length, 22);
+  equal(prefix + ' lists the registered Lean links once', shell.gids, entry.lean.map(link => link.gid).sort());
+  equal(prefix + ' has one theory button in Evidence', shell.opener, [true, 1, 1]);
+  equal(prefix + ' has no palette or fullscreen override', shell.forbidden, 0);
+
+  const drawer = page.locator('#drawer');
+  const modalState = () => page.locator('#app').evaluate(app => [app.inert, app.getAttribute('aria-hidden'), document.activeElement.id]);
+  check(prefix + ' starts with a hidden drawer', await drawer.evaluate(el => el.hidden));
+  await page.locator('#infoBtn').click();
+  const sheet = drawer.locator('.sheet[role="dialog"][aria-modal="true"][aria-labelledby="drawerTitle"]');
+  check(prefix + ' shows the disclaimer', await sheet.isVisible() &&
+    (await sheet.innerText()).includes(lang === 'zh' ? '不是证明' : 'not a proof'));
+  check(prefix + ' centers the theory dialog on both axes', await sheet.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 && r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }));
+  equal(prefix + ' opens on Close with an inert background', await modalState(), [true, 'true', 'closeInfo']);
+  equal(prefix + ' mirrors the evidence and links', await drawer.locator('.lean').allTextContents(),
+    await page.locator('#evidence .lean').allTextContents());
+  equal(prefix + ' has 22 Lean links in the drawer', await drawer.locator('[data-lean-gid]').count(), 22);
+  equal(prefix + ' mirrors all Lean IDs', await drawer.locator('[data-lean-gid]').evaluateAll(links =>
+    links.map(link => link.dataset.leanGid).sort()), shell.gids);
+  equal(prefix + ' strips cloned IDs', await drawer.locator('#drawerEvidence [id]').count(), 0);
+  equal(prefix + ' has no duplicate IDs', await page.locator('[id]').evaluateAll(nodes =>
+    nodes.length - new Set(nodes.map(el => el.id)).size), 0);
+  const last = sheet.locator(':is(a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex]):not([tabindex="-1"]):visible').last();
+  await page.keyboard.press('Shift+Tab');
+  check(prefix + ' Shift+Tab wraps to the last visible control', await last.evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  equal(prefix + ' Tab wraps to Close', await modalState(), [true, 'true', 'closeInfo']);
+  await page.keyboard.press('Escape');
+  equal(prefix + ' Escape closes the dialog and restores focus', [await drawer.evaluate(el => el.hidden), ...await modalState()],
+    [true, false, null, 'infoBtn']);
+}
+
 try {
   await T.goto(BOOK, ID, '?lang=en');
   await mathChecks();
@@ -290,6 +364,6 @@ try {
   check('browser suite completes', false, error.stack || String(error));
 } finally {
   equal('no console errors, page errors or failed requests', T.errors, []);
-  equal('no external requests', [...external], []);
+  equal('no unexpected external requests', [...external], []);
   await T.finish();
 }

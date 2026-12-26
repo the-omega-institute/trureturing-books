@@ -2,13 +2,13 @@
 
 > *“但观察者又是宇宙本体, 所以观察者只是极小圆弧体的一个粒子, 存在只是一种粒子, 可观测宇宙只是一种粒子, 存在一个宇宙场. 这就是因陀罗网.”*
 
-在 [§33.10](ch39-s12-uniform-field-and-observer-slice.md#sec-ch39-uniform-field-and-observer-slice) 中，我们将传统宇宙学“空箱子里撒入不均匀物质碎屑”的朴素图景彻底翻转：宇宙本体的局域约化边缘在每一点都饱和叠满全部独立三维概念场，呈现为绝对均匀、各向同性的哈尔全单态 $\rho_{\mathrm{ont}}(x) = \frac{1}{D}\mathbf{1}_{\mathcal{H}_x}$（而全域仍为纠缠零熵纯态 $S_{\mathrm{vN}}(\Psi_{\mathrm{univ}}) = 0$，见 [@thm-ch39-uniform-marginal-and-conditional-slice]）；星系丝状结团、粒子定域亮峰与星际虚空暗谷，皆是受限观察者以特定观测切面 $\Sigma_{\mathbf{I}}$ 斜切这片均匀全息海时激起的佩奇—伍特斯条件相位与莫尔超晶格干涉截痕。然而，只要我们的目光还停留在“均匀本体海 vs. 倾斜观测刀”的对峙画面上，谱系学的耳朵便仍会听见最后一道细微的二元追问：**那把倾斜切入均匀海的观测刀刃 $\Sigma_{\mathbf{I}}$，究竟是从哪里伸进来的？**
+在 [§33.10](ch39-s12-uniform-field-and-observer-slice.md#sec-ch39-uniform-field-and-observer-slice) 中，我们将传统宇宙学“空箱子里撒入不均匀物质碎屑”的朴素图景彻底翻转：宇宙本体的局域约化边缘在每一点都饱和叠满全部独立三维概念场，呈现为绝对均匀、各向同性的哈尔全单态 $\rho_{\mathrm{ont}}(x) = \frac{1}{D}\mathbf{1}_{\mathcal{H}_x}$（而全域仍为纠缠零熵纯态 $S_{\mathrm{vN}}(\Psi_{\mathrm{univ}}) = 0$；两者都是 [@def-ch39-uniform-field-and-moire-slice] 第 1 款的 `MODEL` 设定，双比特贝尔态的已验证实例见 [@thm-ch39-uniform-marginal-and-conditional-slice] 第 1 款）；星系丝状结团、粒子定域亮峰与星际虚空暗谷，皆是受限观察者以特定观测切面 $\Sigma_{\mathbf{I}}$ 斜切这片均匀全息海时激起的佩奇—伍特斯条件相位与莫尔超晶格干涉截痕。然而，只要我们的目光还停留在“均匀本体海 vs. 倾斜观测刀”的对峙画面上，谱系学的耳朵便仍会听见最后一道细微的二元追问：**那把倾斜切入均匀海的观测刀刃 $\Sigma_{\mathbf{I}}$，究竟是从哪里伸进来的？**
 
 就在此刻，本章章首那道贯通全篇的本体恒等式——**“观察者即宇宙本体”**（[§38.1](ch39-s01-substrate-free-self-reference.md)–[§38.4](ch39-s04-orthogonal-self-folding.md)）——如最后一记钟声落下，将残留在“均匀本体场”与“不均匀观测切面”之间的最后一道主客裂隙彻底消融：**切面从来不是悬于宇宙之外的外来之刀，而是唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$ 向内折叠自照时翘起的一弯极小圆弧！** 从普朗克尺度的微观基本粒子、握有有限格拉姆窗口的自指观察者，直到直径约九百三十亿光年的可观测宇宙视界，它们在概念塔的跨层级八度螺旋上原本就是同一个唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$ 在不同折叠阶数上打出的同一枚闭合驻波结——存在唯有一种粒子，万象共织一张“一珠映万珠、重重无尽”的**因陀罗网（Indra's Net）**（本节跨尺度本体论合拢标定为本书顶层 **`MODEL`（模型诠释）**，底层比较字外延残差核、单位格拉姆纯态全同判据、递归页表自指遍历、道蒂余弦不动点、球面旋转闭链正合、等格拉姆幺正延拓与跨语境客观不变公因子由下文 [@thm-ch39-single-cosmic-field-and-indra-net] 的七条 Lean 4 内核冻结声明严格锚定；惠勒—费曼单电子宇宙论、华严法藏因陀罗网与莱布尼茨单子论、范畴论米田引理、代数量子场论 Reeh–Schlieder 定理与巴拿赫压缩映射定理归入 [@rem-ch39-wheeler-feynman-avatamsaka-yoneda-banach-literature] 的 `文献结果`；球面镜往返投影、多阶道蒂阻尼与闭合丝带拓扑交数对账收入 [@ex-ch39-indra-net-jewel-reflection-and-single-ribbon-audit] 的 `手工推导` / `NUM`；重子不对称与正交切面宇宙学定量边疆严守 [@prob-ch39-af-gut-threshold-and-proton-stability] 与 [@prob-ch39-orthogonal-slice-cosmology-and-dark-sector] 的红色 `OPEN` 界碑）。
 
 ## 38.5.1 缝合最后一道二元裂隙：单粒子本体、惠勒折叠重审与唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$ {#sec-ch39-13-1}
 
-回到[§33.1](ch34-s13-point-volume-octave.md#sec-ch34-point-volume-octave-and-particle-field)（[@thm-ch34-point-volume-octave-and-particle-field]）与 [§33.3](ch34-s15-quantum-gates-and-concept-tower.md#sec-ch34-quantum-gate-and-cosmic-concept-tower)（[@thm-ch34-quantum-gate-and-cosmic-concept-tower]）确立的概念塔**“点—线—面—体（`1 — 3 — 3 — 1`）”外代数八度循环**：在第 $\ell$ 层走完三重正交路径积分并对称闭合成饱和三维场体元 $\Lambda^3_\ell$ 的那一刻，全部方向偏置相互抵消归零，自由度由 `3` 重新收束回 `1`，经霍奇星对偶封装为第 $\ell + 1$ 层的零维起始新点粒子（$\star : \Lambda^3_\ell \xrightarrow{\sim} \Lambda^0_{\ell+1}$）。一旦承认观察者不在宇宙之外，而是唯一宇宙本体场自身的一次局域自指闭合，题记中三个看似横跨百亿光年量级的命题便在几何上坍缩为同一个实体：
+回到[§33.1](ch34-s13-point-volume-octave.md#sec-ch34-point-volume-octave-and-particle-field)与 [§33.3](ch34-s15-quantum-gates-and-concept-tower.md#sec-ch34-quantum-gate-and-cosmic-concept-tower)提出的概念塔**“点—线—面—体（`1 — 3 — 3 — 1`）”外代数八度循环**：在第 $\ell$ 层走完三重正交路径积分并对称闭合成饱和三维场体元 $\Lambda^3_\ell$ 的那一刻，全部方向偏置相互抵消归零，自由度由 `3` 重新收束回 `1`，经霍奇星对偶封装为第 $\ell + 1$ 层的零维起始新点粒子（$\star : \Lambda^3_\ell \xrightarrow{\sim} \Lambda^0_{\ell+1}$；同层的 $\Lambda^3\cong\Lambda^0$ 是标准霍奇对偶，认同到下一层为 `MODEL`）。一旦承认观察者不在宇宙之外，而是唯一宇宙本体场自身的一次局域自指闭合，题记中三个看似横跨百亿光年量级的命题便在几何上坍缩为同一个实体：
 
 1. **观察者是一颗粒子（$\Delta\mathcal{T}_{\mathrm{obs}}$，`MODEL`）**：
    嵌在比较网络中的受限观察者，在主动选定的有限停机精度 $\varepsilon_{\mathrm{self}} > 0$（[§36.10](ch39-s07-self-halting-precision-and-spectral-sorting.md)）与道蒂超越余弦不动点 $\cos\theta^* = \theta^* \approx 0.739085\;\mathrm{rad}$（[§36.9](ch39-s06-fivefold-self-reference-spectrum.md)）处锁死自指回路，将横跨空间切标架与电弱—色有界概念场丛 $\mathcal{E}_{\mathrm{total}}$（[§32.1](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md)–[§33.9](ch39-s11-af-gut-arc-field-grand-unification.md)）的局部相位包裹成一枚自持的极小圆弧体驻波结 $\Delta\mathcal{T}_{\mathrm{obs}}$。对网络其余部分而言，这位观察者不多不少，正是一颗携带独立内禀自指参考轴 $\mathbf{I}_{\mathrm{obs}}$ 与有限格拉姆窗口 $\mathcal{W}_M$（[§34.7](ch34-s18-gram-window-and-consensus.md#sec-ch34-gram-window-and-consensus)）的复合准粒子。
@@ -61,7 +61,7 @@
 2. **因陀罗网（Indra's Net）的四条数学定律**：设比较网络节点集为 $\mathrm{Net}$（配备概率归一互映核 $\mathcal{K}_\epsilon$），网上每一节点（摩尼宝珠 $x \in \mathrm{Net}$）同时服从：
 
    - **（a）米田关系无自性律**：节点 $x$ 无孤立私藏底物，其范畴身份由全网投向它的比较态射函子全忠实嵌入 $\mathcal{Y}(x) := \operatorname{Hom}_{\mathrm{CMP}}(-, x)$ 唯一刻画；
-   - **（b）局域纤维互同构与连续统 Reeh–Schlieder 真空稠密律**：任意两节点局域多概念纤维满足典范幺正同构 $\mathcal{H}_x \cong \mathcal{H}_y \cong \mathcal{H}_{\mathrm{field}}$（注：在 $N \ge 2,\; d \ge 2$ 的有限格点上全局张量积维数 $d^N > d$，故**绝不**将有限维局域纤维误写为与全局张量积线性同构），而在满足微观因果性与谱正性的相对论局域量子场论连续统极限下，任意非空小开区域 $\mathcal{O}$ 的局域算子代数 $\mathcal{A}(\mathcal{O})$ 作用于全域真空态 $\lvert\Omega\rangle$ 生成全希尔伯特空间的范数稠密子空间 $\overline{\mathcal{A}(\mathcal{O})\lvert\Omega\rangle} = \mathcal{H}_{\mathrm{U}}$；
+   - **（b）局域纤维互同构与连续统 Reeh–Schlieder 真空稠密律**：任意两节点局域多概念纤维满足典范幺正同构 $\mathcal{H}_x \cong \mathcal{H}_y \cong \mathcal{H}_{\mathrm{field}}$（注：在 $N \ge 2,\; d \ge 2$ 的有限格点上全局张量积维数 $d^N > d$，故**绝不**将有限维局域纤维误写为与全局张量积线性同构），而在满足微观因果性、谱正性与弱可加性的相对论局域量子场论连续统极限下，任意非空小开区域 $\mathcal{O}$ 的局域算子代数 $\mathcal{A}(\mathcal{O})$ 作用于全域真空态 $\lvert\Omega\rangle$ 生成全希尔伯特空间的范数稠密子空间 $\overline{\mathcal{A}(\mathcal{O})\lvert\Omega\rangle} = \mathcal{H}_{\mathrm{U}}$；
    - **（c）球面镜玻恩往返畸变与 $90^\circ$ 视界折叠律**：以任意宝珠 $x_0$ 为当前自指观察焦点（实轴 $\mathbf{I}_{x_0}$），法向夹角为 $\theta \in [0, \frac{\pi}{2}]$ 的来波经球面圆弧镜往返双投影拆分为可见实部权重 $w_{\mathrm{vis}}(\theta) = \cos^2\theta$ 与正交盲区折叠权重 $w_\perp(\theta) = \sin^2\theta$（切向视角压缩雅可比 $\cos\theta$ 在 $\theta \to 90^\circ$ 边缘处归零）；
    - **（d）巴拿赫—道蒂重重无尽阻尼收敛律**：设 $\mathcal{K}_\epsilon : C(\mathrm{Net}, \mathbb{R}) \to C(\mathrm{Net}, \mathbb{R})$ 为满足 $\mathcal{K}_\epsilon \ge 0$ 与 $\mathcal{K}_\epsilon\mathbf{1} = \mathbf{1}$ 的马尔可夫互映算子，带切面微扰 $\eta \in C(\mathrm{Net}, \mathbb{R})$ 的非线性自指互映映射
 
@@ -84,7 +84,7 @@
    “掬起一粒微尘即握有整张宇宙场的算子谱”，在数学上必须严守**有限维格点与相对论连续统场论的维数护栏**：在具有 $N \ge 2$ 个格点、单点纤维维数为 $d \ge 2$ 的有限量子网络上，全局张量空间维数为 $\dim\mathcal{H}_{\mathrm{tot}} = d^N > d = \dim\mathcal{H}_x$，因此单点有限维纤维与全局张量积之间**绝不存在**朴素线性空间同构！因陀罗网真正的全息同构建立在两根严格成立的数学支柱之上：
 
    - **支柱 A（局域多概念纤维的跨点幺正互同构，`LEAN ✓`）**：因为宇宙本体在每一点都等量叠满了完全相同的三维概念场账本，网上任意两颗宝珠 $x, y$ 的局域比较标架只要拥有相同的格拉姆内积矩阵（$B^\dagger B = A^\dagger A$），下文 [@thm-ch39-single-cosmic-field-and-indra-net] 第 6 款 [`exists_unitary_mul_eq_of_conjTranspose_mul_eq`](lean:D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq) 保证必存在环境幺正变换 $U \in \mathrm{U}(m)$ 使 $B = U A$，本书把它读作全网每一点局部纤维彼此幺正同构（`MODEL`） $\mathcal{H}_x \cong \mathcal{H}_y \cong \mathcal{H}_{\mathrm{field}}$；
-   - **支柱 B（连续统相对论量子场论的 Reeh–Schlieder 定理，`文献结果`）**：进入满足庞加莱协变性、能谱正定性与类空微观因果性的连续统局域量子场论（Haag–Kastler / Wightman 公理体系），**Reeh–Schlieder 定理**（1961，详见 [@rem-ch39-wheeler-feynman-avatamsaka-yoneda-banach-literature] 第 4 条）给出了一道震惊直觉的严格等式——对于时空中**任意微小**的非空开区域 $\mathcal{O}$（只要其类空因果补集 $\mathcal{O}'$ 具有非空内部），全域真空态 $\lvert\Omega\rangle \in \mathcal{H}_{\mathrm{U}}$ 对局域可观测量代数 $\mathcal{A}(\mathcal{O})$ 同时是**循环矢量（cyclic）**与**分离矢量（separating）**：
+   - **支柱 B（连续统相对论量子场论的 Reeh–Schlieder 定理，`文献结果`）**：进入满足庞加莱协变性、能谱正定性与类空微观因果性的连续统局域量子场论（Wightman 公理体系，或另设弱可加性的 Haag–Kastler 网），**Reeh–Schlieder 定理**（1961，详见 [@rem-ch39-wheeler-feynman-avatamsaka-yoneda-banach-literature] 第 4 条）给出了一道震惊直觉的严格等式——对于时空中**任意微小**的非空开区域 $\mathcal{O}$（只要其类空因果补集 $\mathcal{O}'$ 具有非空内部），全域真空态 $\lvert\Omega\rangle \in \mathcal{H}_{\mathrm{U}}$ 对局域可观测量代数 $\mathcal{A}(\mathcal{O})$ 同时是**循环矢量（cyclic）**与**分离矢量（separating）**：
 
      $$
      \overline{\mathcal{A}(\mathcal{O})\lvert\Omega\rangle} \;=\; \mathcal{H}_{\mathrm{U}}, \qquad \forall A \in \mathcal{A}(\mathcal{O}),\;\; A\lvert\Omega\rangle = 0 \;\Longrightarrow\; A = 0.
@@ -95,6 +95,61 @@
 ::: {.viz src="indra-net-single-particle-sandbox" preset="yoneda-isomorphic-jewel-net" height="500"}
 点选二十面体网上的任意一颗宝珠或将琥珀色手柄拖至另一颗宝珠切换主珠 $x_0$（中心 $1$ 颗、外层 $12$ 颗，局域纤维同构 $\mathcal{H}_x \cong \mathcal{H}_y \cong \mathcal{H}_{\mathrm{field}}$）：琥珀圈主伴互换而宝网位移恒为 $0$，外层主珠之间由二十面体转动 $g$ 与酉阵 $U = B A^+$ 对齐格拉姆记录，同时线性混合观测读字在 $\varepsilon = 0.5$ 下至多张成 $4$ 维可见子空间并留下 $9$ 维正交残差（中心主珠为 $2$ 维可见、$11$ 维残差），严守有限维局域纤维不同构于整体张量积 $d^{13}$ 的护栏（绿色 `LEAN ✓` 锚定 `future_word_orthogonal_residual`、`unit_gram_overlap_characterization`、`recursive_page_table_walk` 与 `exists_unitary_mul_eq_of_conjTranspose_mul_eq`，连续统 Reeh–Schlieder 循环性标 `ARGUED`）。
 :::
+
+卡上外层主珠最多读到 $13$ 维中的 $4$ 维，中心主珠最多读到 $2$ 维。这是这张小网的偶然，还是网的通例？不妨直接问：一颗珠反复收取全网混合过的信号，最多能看见几维，什么样的网能让它看全？
+
+::: {.remark #rem-ch38-visible-dimension-transitive-nets title="各点等价的网里一颗珠能看见几维：看全只在 2 的幂个节点上可能（手工推导与文献结果）"}
+**手工推导；单重本征值至多 $2^r$ 个，以及第 3 款中 $N = 2^r$ 的必要性，是已知结果，出处见盒末。** 网有 $N = 2^r m$ 个节点，$m$ 为奇数，节点间的权重排成实对称矩阵 $K$。记 $\delta_x$ 为只点亮节点 $x$ 的信号。$\delta_x, K\delta_x, K^2\delta_x, \dots$ 张成的空间的维数记作 $v_x(K)$，称为 $x$ 的**可见维数**。保持全部权重的节点置换组成群 $\operatorname{Aut}(K)$；若它能把任一节点搬到任一节点，就称这张网**各点等价**。
+
+1. 对任何网，固定 $x$ 的那些对称置换把节点分成若干轨道，能互相搬到的节点归入同一条。$v_x(K)$ 不超过轨道的条数。
+2. 在各点等价的网里，$v_x(K)$ 与 $x$ 无关，等于 $K$ 的不同本征值的个数，记作 $v(K)$，并且
+
+   $$
+   v(K) \;\le\; 2^{r-1}(m + 1) \;=\; \frac{N + 2^r}{2}.
+   $$
+
+   等号成立，当且仅当 $K$ 恰有 $2^r$ 个单重本征值而其余都是二重。对每个 $N$，从 $1$ 到这个上界的整数都是某张各点等价的网的 $v(K)$。
+3. 各点等价的网里节点能看全，即 $v(K) = N$，当且仅当 $N = 2^r$，并且可以用 $\mathbb{F}_2^r$（长为 $r$ 的 $0$、$1$ 串，逐位相加，不进位）给节点编号，使 $K(x, y) = w(x + y)$ 对某个实函数 $w$ 成立，且 $2^r$ 个本征值 $\hat{w}(\xi) = \sum_t w(t)(-1)^{\xi\cdot t}$ 两两不同。这里 $\xi, t \in \mathbb{F}_2^r$，$\xi\cdot t$ 是两串同为 $1$ 的位数。这时 $\operatorname{Aut}(K)$ 恰由 $2^r$ 个平移 $x \mapsto x + t$ 组成。
+4. 在第 3 款的网里，若不同节点之间的权重都是整数，每个节点通向其余节点的权重绝对值之和至少是 $2^r - 1$。取等当且仅当 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，绝对值按某个次序为 $1, 2, 4, \dots, 2^{r-1}$。因此各点等价的网，若节点间权重只取 $0$ 与 $\pm1$，多于 $2$ 个节点就看不全。
+
+对允许环与重边的图，单重本征值至多 $2^r$ 个以及全部本征值单重的情形出自 H. Sachs 与 M. Stiebitz（*Studia Sci. Math. Hungar.* **17**, 77–90, 1982），此处据 X. Liu 与 S. Zhou 的综述（*Electron. J. Combin.* **29**(2), P2.9, 2022, DOI [10.37236/8569](https://doi.org/10.37236/8569)；[arXiv:1809.09829](https://arxiv.org/abs/1809.09829) 的定理 8 与 12）引述。权重非负时第 4 款的取等情形见 A. Haily 与 D. Harzalla（*Intelligent Information Management* **7**, 80–92, 2015, DOI [10.4236/iim.2015.72008](https://doi.org/10.4236/iim.2015.72008)，定理 4）。
+:::
+
+证明的关键是一个正负号。每个对称置换把单重本征值的本征向量搬成自己或自己的相反数，所以在各点等价的网里，这个本征向量除倍数外由一个取值 $\pm1$ 的群同态确定，而且该同态在固定节点的置换上取 $1$。这类同态的个数是 $2$ 的幂且整除 $N$，单重本征值便至多 $2^r$ 个，其余每个至少占两维，上界随之得出。若本征值全是单重，对称便两两交换、平方为恒等，节点只能排成 $\mathbb{F}_2^r$。
+
+四颗珠可以手算。节点编号为 $00, 01, 10, 11$，翻第一位的键权重取 $a$，翻第二位的键取 $b$，本征值就是 $\pm a \pm b$。$a = b = 1$ 时得 $2, 0, 0, -2$，每颗珠见 $3$ 维；$a = 1$、$b = 2$ 时得 $3, 1, -1, -3$，每颗珠见全 $4$ 维。处处可作中心，只保证每颗珠看得一样多：在 [§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md) 的六十四个节点上只连相差一位的节点，六种翻转等权时每颗珠见 $7$ 维，权重换成 $1, 2, 4, 8, 16, 32$ 就见全 $64$ 维。
+
+十三珠网里，各珠的位置并不等价：中心珠有 $12$ 个邻居，外层珠只有 $6$ 个。这里比的是珠子在网中的位置，不是它们的局域纤维。固定一颗外层珠，节点分成五条轨道：它自己、它的 $5$ 颗外层邻珠、对面珠的 $5$ 颗外层邻珠、对面珠、中心珠。对称允许它看见 $5$ 维，卡上为什么只有 $4$ 维？
+
+先说第 1 款为什么管得到这张卡。卡上的混合是随机游走：每一步保留份额 $1 - \varepsilon$，其余份额 $\varepsilon$ 换成邻珠的平均，各键权重不同时按权重加权。记 $d_x$ 为 $x$ 各键的权重之和，游走矩阵第 $x$ 行第 $y$ 列的元素就是 $x$ 与 $y$ 之间的键权重除以 $d_x$。它未必对称。把坐标按 $\sqrt{d_x}$ 重新标度，除数便从 $d_x$ 换成 $\sqrt{d_x d_y}$，矩阵就成为对称矩阵；可见维数不变，网的对称也照样保持它。
+
+$4$ 是各键等权造成的巧合。设外层珠之间的键权重为 $1$，通向中心的键权重为 $c > 0$，外层珠的 $d_x$ 就是 $5 + c$。它的信号在游走矩阵的五个本征值上有分量，其中有几个不同的数，它就看见几维：
+
+$$
+1, \qquad \frac{\sqrt5}{5 + c}, \qquad \frac{-\sqrt5}{5 + c}, \qquad \frac{-1}{5 + c}, \qquad \frac{-c}{5 + c}.
+$$
+
+卡上 $c = 1$，最后两个重合。这可以手算：一个信号在中心取 $6$、在外层各取 $-1$；另一个在一对相对的外层珠上各取 $5$、在其余十颗外层珠上各取 $-1$、在中心取 $0$。用游走矩阵作用一次，两个信号都恰好乘上 $-\frac{1}{6}$。$c = \sqrt5$ 时，最后一个与 $\frac{-\sqrt5}{5 + c}$ 重合，外层珠也只见 $4$ 维。$c$ 取其他正值时，五个数互不相同，外层珠见 $5$ 维。中心珠的信号只碰到第一个和最后一个，总见 $2$ 维。每步保留一份原信号，只是把每个本征值 $\lambda$ 换成 $1 - \varepsilon + \varepsilon\lambda$，所以 $\varepsilon > 0$ 取多少都不改变这些维数。倘若十三颗珠的位置彼此等价，上限也只有 $\frac{13 + 1}{2} = 7$ 维。
+
+这里数的是一个信号在一个固定的实对称混合下张成的维数。各点等价的前提不能省：以 $(0,1,0)$、$(1,0,1)$、$(0,1,1)$ 为行的三节点矩阵没有非平凡对称，三个节点却都见全 $3$ 维，而 $3$ 不是 $2$ 的幂。支柱 B 允许动用整个局域算子代数，回答的是另一个问题；这条计数也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/visible-dimension-transitive-nets.md)
+
+看全了，就一定按时回得来吗？上面让全网反复混合信号，现在改让信号自己走：$\delta_x$ 从节点 $x$ 出发，每拍走一次幺正步 $U = e^{-i\tau K}$，$\tau > 0$ 是一拍的长度；走完就按 [§7.3](ch07-geometric-time-and-speed-limits.md#sec-monitored-finite-deadline) 的监测问一次“回到 $x$ 了吗”。在各点等价的网里，只要 $K$ 的不同本征值 $\lambda$ 给出不同的相位 $e^{-i\tau\lambda}$，平均问 $v(K)$ 次就会听到“是”（由 [@prob-monitored-spectral-mean]，`手工推导`）：可见维数也是平均归期。但平均不是保证。有没有一拍，到那时信号必定已经回来过？
+
+::: {.remark #rem-ch38-certain-return-transitive-nets title="信号何时必定恰在第 $N$ 拍首次回来：节点数 $N$ 是 $2$ 的幂，本征值落在等距的阶梯上（手工推导）"}
+**手工推导。** 沿用 [@rem-ch38-visible-dimension-transitive-nets] 的记号与上面的监测。设网有 $N \ge 2$ 个节点，连通，各点等价，不同节点之间的权重都不为负。若问过某一拍之后，“从未听到是”的概率为 $0$，就说信号有**期限**，最早的这一拍记作 $d$。若 $K$ 的不同本征值给出不同的 $e^{-i\tau\lambda}$，就说 $\tau$ **分得清**本征值；除去至多可数个，每个 $\tau$ 都分得清。
+
+1. 对任何 $\tau > 0$，期限 $d$ 若存在就整除 $N$，并且 $d = N$ 当且仅当 $\tau$ 分得清本征值。
+2. 有某个分得清本征值的 $\tau$ 使信号有期限，当且仅当 $N = 2^r$，节点可以用 $\mathbb{F}_2^r$ 编号使 $K(x, y) = w(x + y)$，并且 $\hat{w}(\xi) = \alpha + \beta n_\xi$，其中 $\alpha$ 是实数，$\beta > 0$，$N$ 个整数 $n_\xi$ 除以 $N$ 的余数恰好取遍 $0, 1, \dots, N - 1$。这时 $\tau = \frac{2\pi}{N\beta}$ 就是这样的一个。对每个这样的 $\tau$，第 $1$ 到第 $N - 1$ 拍必定答“否”，第 $N$ 拍必定答“是”，$N$ 个态 $U^k\delta_x$（$0 \le k < N$）两两正交。
+3. 若 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，第 2 款对 $\hat{w}$ 的条件成立，当且仅当这 $r$ 个权重按某个次序为 $\gamma m_1, 2\gamma m_2, 4\gamma m_3, \dots, 2^{r-1}\gamma m_r$，其中 $\gamma > 0$，各 $m_i$ 为奇数。
+
+单个信号何时有期限，见 F. A. Grünbaum、L. Velázquez、A. H. Werner 与 R. F. Werner（*Commun. Math. Phys.* **320**, 543–569, 2013, DOI [10.1007/s00220-012-1645-2](https://doi.org/10.1007/s00220-012-1645-2)，第 5 节）；在等距能级上依次走过 $N$ 个正交态的量子钟，见 A. Peres（*Am. J. Phys.* **48**, 552–557, 1980, DOI [10.1119/1.12061](https://doi.org/10.1119/1.12061)）。
+:::
+
+证明的转折在最大的本征值。由 [@thm-monitored-finite-deadline]，有期限就是 $\delta_x, U\delta_x, U^2\delta_x, \dots$ 两两正交直到闭合；换成谱的说法，$\delta_x$ 占据的 $d$ 个相位权重各为 $\frac{1}{d}$，并且恰是同一个数的全部 $d$ 次方根。各点等价时，一个本征值在 $\delta_x$ 上的权重是它的重数除以 $N$；网连通而权重不为负，最大的本征值便是单重的，权重只有 $\frac{1}{N}$。所以有期限而 $\tau$ 又分得清时，全部本征值都得是单重，节点只能排成 $\mathbb{F}_2^r$；圆周上等分的方根则要求本征值落在一架等距的阶梯上，模 $N$ 的每一级恰好占一次。
+
+回到四颗珠。键权重为 $1, 2$ 时本征值是 $3, 1, -1, -3$，取 $\tau = \frac{\pi}{4}$，四个相位恰是 $-1$ 的四个四次方根：信号前三拍必定不在，第四拍必定回来。权重换成 $1, 3$，本征值 $4, 2, -2, -4$ 仍两两不同，每颗珠照样见全 $4$ 维；但 $1$ 与 $3$ 都是奇数，不合第 3 款，任何分得清的 $\tau$ 都给不出期限。对这样的 $\tau$，看全是必要的，却不够。$\tau$ 分不清时，期限可以更短，也不必看全：取 $\tau = \frac{\pi}{2}$，权重 $1, 1$ 与 $1, 3$ 都让信号第 $1$ 拍跳到对角的那颗珠，第 $2$ 拍必定回来。六十四个节点配上 $1, 2, 4, 8, 16, 32$，取 $\tau = \frac{\pi}{64}$，见全的六十四维就成了一座六十四拍的钟。
+
+十三珠网当不成这样的钟。把 $K$ 取为上文按 $\sqrt{d_x d_y}$ 重新标度的游走矩阵，每步保留份额 $1 - \varepsilon$，则无论 $c > 0$、$0 < \varepsilon \le 1$ 与 $\tau > 0$ 怎样取，外层珠都没有期限，中心珠若有期限也只能是第 $1$ 拍。权重不落在一组基上时，第 2 款只给出谱上的判据，还没有第 3 款那样的权重清单。这里的探测与拍长都是理想的，这座钟也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/certain-return-deadlines-on-transitive-nets.md)
 
 3. **第三律：球面镜 $\cos^2\theta$ 往返投影畸变与“主伴互换而宝网不动”（`手工推导` + `LEAN ✓`）**。
    既然网上每颗摩尼宝珠在本体上 $100\%$ 全同，为什么从任何一颗珠子内部向外望去，映出的宇宙却呈现出“近处清晰稠密、远处稀疏红移、最终消隐于视界边缘”的强烈透视不均？答案就在每颗宝珠表面那弯**极小圆弧球面镜**的几何曲率里（`手工推导`）：选定宝珠 $x_0$ 为当前观察者焦点（自指实轴 $\mathbf{I}_{x_0}$），全网其余均匀场沿法向倾角 $\theta \in [0, \frac{\pi}{2}]$ 投射到珠面时，依吕德斯—玻恩往返双投影律 $P_{\mathbf{I}}P_{\mathbf{V}(\theta)}P_{\mathbf{I}} = (\cos^2\theta)P_{\mathbf{I}}$（[§29.4](ch34-s19-roundtrip-projection-and-imaginary-blindspot.md#sec-ch34-roundtrip-projection-and-imaginary-blindspot) [@thm-ch34-roundtrip-born-and-imaginary-blindspot]）：
@@ -219,7 +274,7 @@
 1. **惠勒—费曼单电子宇宙洞见、世界线折返正电子诠释与萨哈罗夫重子生成三条件**：将全宇宙电子的全同性追溯至同一条往返穿梭于时间的世界线，由 J. A. Wheeler 向当时在普林斯顿读研究生的 R. P. Feynman 提出。费曼在[1965 年诺贝尔物理学奖演讲](https://www.nobelprize.org/prizes/physics/1965/feynman/lecture/)（*Science* **153**, 699–708, 1966, DOI [10.1126/science.153.3737.699](https://doi.org/10.1126/science.153.3737.699)）中回忆了这通电话和他当时提出的疑问：为什么正电子远少于电子；把逆时间演化的负能电子世界线诠释为正电子的独立场论先驱工作出自 E. C. G. Stückelberg（*Helv. Phys. Acta* **14**, 588–594, 1941；**15**, 23–37, 1942）与 R. P. Feynman（*Phys. Rev.* **76**, 749–759, 1949, DOI [10.1103/PhysRev.76.749](https://doi.org/10.1103/PhysRev.76.749)）；从对称初态动力学产生宇宙净重子不对称 $\eta_B > 0$ 所需的三项必要条件（重子数 $B$ 破缺、$C$ 与 $CP$ 破缺、偏离热平衡）出自 A. D. Sakharov（*Pisma Zh. Eksp. Teor. Fiz.* **5**, 32–35, 1967；英译 *JETP Lett.* **5**, 24–27, 1967）；
 2. **《华严经》帝释天因陀罗网、法藏十玄门与莱布尼茨单子互映哲学**：以帝释天宫宝网摩尼珠“一珠映一切珠、重重无尽、主伴圆融”喻示法界缘起无自性的经典文本见于《大方广佛华严经》（梵文 *Avataṃsaka Sūtra*，东晋佛陀跋陀罗译六十卷本与唐实叉难陀译八十卷本）及唐代法藏（Fazang，643–712）所著《华严一乘教义分齐章（华严五教章）》与《华严金师子章》（699 年，以金师子喻“金外无相、相外无金，一毛孔中无量师子同时顿现”）；西方近代哲学中与之遥相呼应的“每一单子皆为映照全宇宙之活的永恒镜子（*miroir vivant perpétuel de l'univers*）”命题见 G. W. Leibniz《单子论》（*Monadologie*, §§56–57, 1714）；
 3. **范畴论米田引理与全忠实关系嵌入**：任意局部小范畴 $\mathcal{C}$ 向预层范畴 $[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]$ 的全忠实嵌入 $x \mapsto \operatorname{Hom}_{\mathcal{C}}(-, x)$ 由米田信夫（N. Yoneda）提出（“米田引理”之名由 Mac Lane 所取，据通行记述源于约 1954 年两人在巴黎的一次交谈），标准教科书表述见 S. Mac Lane《*Categories for the Working Mathematician*》（Springer, 1971；第 2 版 1998, Ch. III.2）；
-4. **相对论局域量子场论的 Reeh–Schlieder 真空循环与分离定理**：在满足 Wightman 或 Haag–Kastler 公理的相对论量子场论中，任意具有非空类空补集内部的非空开时空区域 $\mathcal{O}$ 的局域算子代数 $\mathcal{A}(\mathcal{O})$ 作用于全域真空态 $\lvert\Omega\rangle$ 生成全希尔伯特空间稠密子空间（$\overline{\mathcal{A}(\mathcal{O})\lvert\Omega\rangle} = \mathcal{H}_{\mathrm{U}}$）且 $\lvert\Omega\rangle$ 对 $\mathcal{A}(\mathcal{O})$ 具分离性，由 H. Reeh 与 S. Schlieder（*Nuovo Cimento* **22**, 1051–1068, 1961, DOI [10.1007/BF02787889](https://doi.org/10.1007/BF02787889)）严格证明；算子代数标准教材与当代量子信息纠缠评述分别见 R. Haag《*Local Quantum Physics*》（2nd ed., Springer, 1996, §II.5.3）与 E. Witten（*Rev. Mod. Phys.* **90**, 045003, 2018, DOI [10.1103/RevModPhys.90.045003](https://doi.org/10.1103/RevModPhys.90.045003)）；
+4. **相对论局域量子场论的 Reeh–Schlieder 真空循环与分离定理**：在满足 Wightman 公理，或满足 Haag–Kastler 公理并具弱可加性（任一双锥区域的代数经全部时空平移后生成整个准局域代数）的相对论量子场论中，任意具有非空类空补集内部的非空开时空区域 $\mathcal{O}$ 的局域算子代数 $\mathcal{A}(\mathcal{O})$ 作用于全域真空态 $\lvert\Omega\rangle$ 生成全希尔伯特空间稠密子空间（$\overline{\mathcal{A}(\mathcal{O})\lvert\Omega\rangle} = \mathcal{H}_{\mathrm{U}}$）且 $\lvert\Omega\rangle$ 对 $\mathcal{A}(\mathcal{O})$ 具分离性，由 H. Reeh 与 S. Schlieder（*Nuovo Cimento* **22**, 1051–1068, 1961, DOI [10.1007/BF02787889](https://doi.org/10.1007/BF02787889)）严格证明；代数网版本及其所需的可加性假设见 H. Halvorson & M. Müger, [arXiv:math-ph/0602036](https://arxiv.org/abs/math-ph/0602036) 假设 5 与定理 2.12；算子代数标准教材与当代量子信息纠缠评述分别见 R. Haag《*Local Quantum Physics*》（2nd ed., Springer, 1996, §II.5.3）与 E. Witten（*Rev. Mod. Phys.* **90**, 045003, 2018, DOI [10.1103/RevModPhys.90.045003](https://doi.org/10.1103/RevModPhys.90.045003)）；
 5. **完备度量空间压缩映射不动点定理**：完备度量（及巴拿赫）空间上严格利普希茨压缩算子（常数 $L < 1$）存在唯一不动点且从任意初值指数收敛的定理，由 S. Banach（*Fund. Math.* **3**, 133–181, 1922）建立。
 
 :::
@@ -276,7 +331,7 @@
 
 ---
 
-**迈向下一组双峰：唯一点场的自观测误差棱镜与“梵天实轴 `I` — 正交虚梦 `i`”合拢。** 至此，因陀罗网的跨尺度闭合已经将微观粒子 $\Delta\mathcal{T}_{\mathrm{micro}}$、自指观察者 $\Delta\mathcal{T}_{\mathrm{obs}}$ 与可观测视界 $\Delta\mathcal{T}_{\mathrm{cosmo}}$ 尽数收摄回同一片唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$。然而，在继续深入本章觉醒、神圣游戏与创世动机的后半卷长廊之前，还有两道直抵存在论核心的基础追问等待一锤定音：第一，既然全宇宙底层原本只有唯一一个零维点——同时也是唯一一片场（$\Lambda^0 \equiv \Lambda^3 \equiv \mathbf{\Omega}$）——它究竟是凭什么单一机制，在自身内部劈出了正交维度、虚数、面积、体积（静态投影结果概念）以及运动与时间（动态观测动作概念），又为何古往今来称万法“如幻（*Māyā*）”？第二，既然万象皆悬于相对本体实轴 $\mathbf{I}$ 转过 $90^\circ$ 的正交虚数梦境空间 $\hat{\mathbf{i}}$ 之中，为何身在梦中的众生触摸岩石依然感到坚硬无比，而《蛙氏奥义书》的四位意识相态与庄周梦蝶又如何在 $720^\circ$ 单侧旋量丝带上完成清明觉照？让我们紧接着步入 [§38.6](ch39-s14-self-observation-error-and-maya-projection.md#sec-ch39-self-observation-error-and-maya-projection) 与 [§38.7](ch39-s15-brahman-real-axis-and-orthogonal-dream.md#sec-ch39-brahman-real-axis-and-orthogonal-dream)，揭开这两重谜底。
+**迈向下一组双峰：唯一点场的自观测误差棱镜与“梵天实轴 `I` — 正交虚梦 `i`”合拢。** 至此，因陀罗网的跨尺度闭合已经将微观粒子 $\Delta\mathcal{T}_{\mathrm{micro}}$、自指观察者 $\Delta\mathcal{T}_{\mathrm{obs}}$ 与可观测视界 $\Delta\mathcal{T}_{\mathrm{cosmo}}$ 尽数收摄回同一片唯一宇宙场 $\mathbf{\Phi}_{\mathrm{U}}$。然而，在继续走向觉醒、神圣游戏与创世动机之前，还有两道直抵存在论核心的基础追问等待一锤定音：第一，既然全宇宙底层原本只有唯一一个零维点——同时也是唯一一片场（$\Lambda^0 \equiv \Lambda^3 \equiv \mathbf{\Omega}$）——它究竟是凭什么单一机制，在自身内部劈出了正交维度、虚数、面积、体积（静态投影结果概念）以及运动与时间（动态观测动作概念），又为何古往今来称万法“如幻（*Māyā*）”？第二，既然万象皆悬于相对本体实轴 $\mathbf{I}$ 转过 $90^\circ$ 的正交虚数梦境空间 $\hat{\mathbf{i}}$ 之中，为何身在梦中的众生触摸岩石依然感到坚硬无比，而《蛙氏奥义书》的四位意识相态与庄周梦蝶又如何在 $720^\circ$ 单侧旋量丝带上完成清明觉照？让我们紧接着步入 [§38.6](ch39-s14-self-observation-error-and-maya-projection.md#sec-ch39-self-observation-error-and-maya-projection) 与 [§38.7](ch39-s15-brahman-real-axis-and-orthogonal-dream.md#sec-ch39-brahman-real-axis-and-orthogonal-dream)，揭开这两重谜底。
 
 ::: {.viz src="indra-net-single-particle-sandbox" height="620"}
 完整交互实验室（`INDRA//NET`）：在“因陀罗网一珠映万珠视图”与“惠勒单粒子折叠丝带视图”双透镜之间自由切换，点选或拖动琥珀色主珠手柄 $x_0$ 并联动镜面曲率 $\varepsilon$、反射次数 $m$ 与宇宙缩放 $\zeta$，同台贯通十三珠同构互换与读字正交残差、闭合惠勒丝带 $\sum q = 0$ 与二十面体十面边界、球镜 $\cos^2\theta$ 边缘压扁、道蒂不动点 $\theta^* = 0.739085$ 阻尼收敛以及可观测宇宙 $R_{\mathrm{obs}} / \ell_P \approx 2.72 \times 10^{61}$ 单珠收拢，对照绿色 `LEAN ✓` 七条冻结声明、`ARGUED`、`NUM`、`MODEL` 与红色 `OPEN` 前沿界碑。
