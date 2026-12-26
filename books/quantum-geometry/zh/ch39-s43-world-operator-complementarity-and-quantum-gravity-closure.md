@@ -725,9 +725,11 @@ $$
 
    若两只钟在参考度规下均为单位类时，且快度至多为 $R$，沿零协向量给出的空间轴作相反的最大助推，可使平方时读数的零方向灵敏度取到两个端点 $L,H$。每次平方时的绝对误差至多为 $\varepsilon$ 时，$\alpha$ 与 $\beta$ 的最坏误差分别为 $(H+L)\varepsilon/(H-L)$ 与 $2\varepsilon/(H-L)$。只要先验包含相应的两组可行参数，即使自适应选取更多钟也能得到完全相同的记录，因此这两个界都是最优的。 [快度限制下的两钟复算](https://github.com/the-omega-institute/trureturing-experiments/tree/0c487af7e29c09a040105aff1e5afa600017f277/experiments/quantum-geometry/rapidity-clock-calibration)
 
-   类时间隔也可以直接读出一个事件处的完整曲率。给定正交标架和正规坐标探针，取 20 对有理方向 $v,w$，使 $v$、$w$、$w-v$ 都是未来类时的。连接 $\exp_p(hv)$ 与 $\exp_p(hw)$ 的测地线固有时平方，其四阶系数给出截面量 $R(v,w,v,w)/3$。这 20 个截面量的系数矩阵可逆。若在 $h$ 与 $h/2$ 两个尺度读取，可消去重建中的一阶截断项。每次平方读数的绝对误差至多为 $\varepsilon$ 时，分量误差为 $O(h^2+\varepsilon/h^4)$。 [类时探针的曲率重建与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ce7c66035c37b4782809f98e2f0fceda34090240/experiments/quantum-geometry/timelike-riemann-fan)
+   类时间隔也可以直接读出一个事件处的完整曲率。给定正交标架和正规坐标探针，取 20 对有理方向 $v,w$，使 $v$、$w$、$w-v$ 都是未来类时的。连接 $\exp_p(hv)$ 与 $\exp_p(hw)$ 的测地线固有时平方，其四阶系数给出截面量 $R(v,w,v,w)/3$。这 20 个截面量的系数矩阵可逆。若在 $h$ 与 $h/2$ 两个尺度读取，可消去重建中的一阶截断项。每次平方读数的绝对误差至多为 $\varepsilon$ 时，分量误差为 $O(h^2+\varepsilon/h^4)$。 [类时探针的曲率重建与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ce7c66035c37b4782809f98e2f0fceda34090240/experiments/quantum-geometry/timelike-riemann-fan) 若只求全部 10 个 Ricci 分量，固定类时方向对并读取这些首项系数时，恰好需要 16 对，即使 Weyl 曲率任意。Lean 验证了[指定的 16 对探针足以确定 Ricci 收缩](lean:D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design)。15 对不够，理由见下文。 [16 对有理设计与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e1312d45d6faa1b39eb460a80d450bdc638dbdd8/experiments/quantum-geometry/timelike-ricci-optimal)
 
-   固定类时方向对、读取间隔首项系数时，重建全部 10 个 Ricci 分量恰好需要 16 对，即使 Weyl 曲率任意。Lean 验证了[指定的 16 对探针足以确定 Ricci 收缩](lean:D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design)。该有理设计的读数矩阵秩为 16，限制到 Weyl 时秩为 6，因而曲率收缩消去四维读数核。下界用秩一对称阵的约束排除 15 对探针。 [16 对有理设计与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e1312d45d6faa1b39eb460a80d450bdc638dbdd8/experiments/quantum-geometry/timelike-ricci-optimal) [下界证明](https://github.com/the-omega-institute/trureturing-experiments/tree/c3389fcc8846c2c79ac4438c51166f5576ec835d/experiments/quantum-geometry/timelike-ricci-sixteen)
+   这 16 对里，有几对只因为用的是钟？只有一对。$16=14+1+1$：四维曲率本身要 14，洛伦兹度规多要 1，只用钟再多要 1（`手工推导`）。两个未来类时方向总张成类时平面，所以钟只读类时平面。现在放宽，容许读任意非退化平面 $\operatorname{span}(v,w)$ 的截面曲率 $R(v,w,v,w)/(g(v,v)g(w,w)-g(v,w)^2)$。设一组平面的读数总能定出 Ricci，记 $r$ 为这些读数限制到 Weyl 张量空间上的秩。读数全为零的曲率张量这时必有 $\operatorname{Ric}=0$，而这正是 Weyl 张量的定义。Weyl 张量共 10 维，所以读数全为零的张量构成 $10-r$ 维空间。四维曲率张量共 20 维，于是读数的秩恰为 $10+r$，平面至少要 $10+r$ 个。不论度规的号差，总有 $r\ge4$；欧氏度规取到 4，最少 14 个平面。洛伦兹度规下 $r$ 最小为 5，最少 15 个平面，例如适当的十个类时平面加上其中五个的正交补。若只用类时平面，$r$ 最小为 6，最少 16 个，正是上面的 16 对。
+
+   第 15 个来自洛伦兹度规。双矢量分成自对偶与反自对偶两半，曲率在两半之间的 $3\times3$ 分块恰好给出 Ricci 的九个无迹分量（欧氏情形见 [I. M. Singer 与 J. A. Thorpe，*The curvature of 4-dimensional Einstein spaces*，1969](https://doi.org/10.1515/9781400871230-021)）。每个平面在两半里各有一个方向 $x$ 与 $y$。无迹 Ricci 经 $x\otimes y$ 进入读数，所以要九个线性无关的 $x\otimes y$；Weyl 部分则分别看 $x$ 与 $y$，不管它们怎样相配。欧氏度规下 $x,y$ 可各自选取，三个互相正交的 $x$ 配三个互相正交的 $y$ 就得九个，此时 $r=4$。洛伦兹度规下两半要复化后才分得开，$y$ 是 $x$ 的复共轭；每个 $x$ 只有一个 $y$ 可配，九个 $x\otimes y$ 就要九个不同的 $x$，$r$ 压不到 4。第 16 个来自只用钟。平面与它的正交补有相同的 $x,y$ 方向，$x\otimes y$ 在两个读数里符号相反，相减便消去 Weyl 部分。例如取 $g=\operatorname{diag}(-1,1,1,1)$ 的正交标架，记 $K_{ab}$ 为 $e_a,e_b$ 所张平面的截面曲率，由 $\operatorname{Ric}_{aa}=g_{aa}\sum_{b\ne a}K_{ab}$ 得 $2(K_{01}-K_{23})=-\operatorname{Ric}_{00}+\operatorname{Ric}_{11}-\operatorname{Ric}_{22}-\operatorname{Ric}_{33}$，右边只有 Ricci。洛伦兹度规下，能定出 Ricci 的 15 个平面总含至少三对这样互补的平面。可是类时平面的正交补是类空的，其中没有钟能走的间隔，只用钟连一对也凑不成。 [完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2af907c0c87c9a8f1c58bc3206773040143d7618/experiments/quantum-geometry/ch39-structure-theorems/ricci-from-sectional-readings-by-signature.md)
 
    在另一种带标记读出中，可对每个类时方向测量一束测地线的归一化横向 Jacobi 体积。短程的二阶系数为 $-\operatorname{Ric}(u,u)/6$，十个有理单位类时方向的这类标量足以恢复全部 Ricci 分量。若用间隔实现同一个系数，每个方向需三个有限间距的类空对，因而单尺度共用 30 对，两尺度共读 60 次。 [Jacobi 体积与类空间隔的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c327dc1b85bb0c3724e99610a7e226963d86c3bd/experiments/quantum-geometry/timelike-ricci-volume)
 
@@ -778,9 +780,7 @@ $$
    把八个等概率的沃尔什相位态送入同一个世界算符。各态是 $\mathbf H_8$ 的一列，归一化后对应两两正交的投影 $W_a$，且每个投影的计算基底对角线都是 $1/8$。部分捏合后的态为 $\rho_a=(1-\eta)W_a+\eta I_8/8$。外部读者若只有一份输出，用任意八结果测量 $\{M_a\}$ 猜测输入标签，平均成功率满足
 
    $$
-   \frac{1}{8}\sum_a\operatorname{Tr}(M_a\rho_a)
-   =\frac{1-\eta}{8}\sum_a\operatorname{Tr}(M_aW_a)+\frac{\eta}{8}
-   \le 1-\frac{7\eta}{8}.
+   \frac{1}{8}\sum_a\operatorname{Tr}(M_a\rho_a) =\frac{1-\eta}{8}\sum_a\operatorname{Tr}(M_aW_a)+\frac{\eta}{8} \le 1-\frac{7\eta}{8}.
    $$
 
    每项 $\operatorname{Tr}(M_aW_a)\le 1$，因为 $M_a\le I_8$。在沃尔什基底测量即取等号。冻结定理同时给出每个捏合输出、任意测量的得分上界与达到上界的测量。参见[八个沃尔什态的最优单次判别](lean:D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success)。若 $\eta>0$，任何只接收捏合态且能精确复原八个输入的量子信道都会使辨识成功率变为 $1$，违反此界。到 $\eta=1$ 时，八个正交输入都给出 $I_8/8$，单次恢复标签的成功率降到 $1/8$。任何只作用于这个输出的后续变换都会接收同一个态。另一方面，可以用随机对角符号翻转实现同一捏合信道，无翻转的概率为 $1-7\eta/8$，其余七种沃尔什符号翻转各占 $\eta/8$。每种翻转平方为恒等，只要保留分支标签，就能对任意输入逐次复原。对双站波耦合截断，精确边界平衡和逃逸波包给出了可由相干出射记录恢复的编码，对任意未知编码态及其参考系纠缠的带成功标记恢复概率可以任意接近一。其证明采用附录 Q 的时间分辨振幅。推广至完整时空视界仍是开放问题，见 [@prob-appendix-d-time-horizon]。 [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/57a0888f30795ecf93d799a4d9b0f6d21b27a7d9/experiments/quantum-geometry/replay/world_operator_horizon.py)。
@@ -942,8 +942,8 @@ $$
 
 | 穿喉／视界检验项 | 输入参数 | 精确有理输出 | 奇偶读数与外部相位辨识 |
 | :--- | :---: | :---: | :--- |
-| 奇数单圈穿喉 $K_{\mathrm{spin}}(7, 1)$ | $\Psi_0 = 7,\; m = 1$ | $7 - 7 = \mathbf{0}$ | $360^\circ$ 翻叶泡利相消，锁定六素数费米物质“木头” $T_{\mu\nu}$ |
-| 偶数双圈穿喉 $K_{\mathrm{spin}}(7, 2)$ | $\Psi_0 = 7,\; m = 2$ | $7 + 7 = \mathbf{14}$ | $720^\circ$ 归位相长凝聚，生成双偏振引力几何“大理石” $G_{\mu\nu}$ |
+| 奇数单圈穿喉 $K_{\mathrm{spin}}(7, 1)$ | $\Psi_0 = 7,\; m = 1$ | $7 - 7 = \mathbf{0}$ | $360^\circ$ 翻叶给出符号 $-1$，两项相消；把奇数扇区读作费米物质“木头” $T_{\mu\nu}$ 是模型假设（`MODEL`） |
+| 偶数双圈穿喉 $K_{\mathrm{spin}}(7, 2)$ | $\Psi_0 = 7,\; m = 2$ | $7 + 7 = \mathbf{14}$ | $720^\circ$ 归位给出符号 $+1$，两项相长；把偶数扇区读作引力几何“大理石” $G_{\mu\nu}$ 是模型假设（`MODEL`） |
 | 八个沃尔什相位态的视界极限 | $\eta=1$ | $\rho_a=I_8/8$，$\mathcal{P}_{\mathrm{QM}}(1)=1/8$ | 外部单次读出最多以 $1/8$ 的概率辨识相位标签 |
 :::
 
