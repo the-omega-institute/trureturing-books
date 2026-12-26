@@ -46,7 +46,7 @@
 
 非平凡单值群下，每个支撑都可由秩至多六的态实现。在群中选一个素数阶置换，先取所选轨道的全部地址和边。若活动地址至多七个且有非对角边，上述奇异邻接构造即可；纯对角支撑每个正对角轨道只需一个地址。若八个地址全活动，对三循环可在两侧各删去一个被移动的顶点，每个端点对轨道都还留有代表。对对合，若某对互换地址之间的边不在支撑中，就可删除其中一个地址，归结为七地址情形。否则，每个互换对的内部边都须保留。在实对称不变邻接矩阵中，把每对互换地址分解为对称与反对称坐标。两块对应的对角元 $p_i,m_i$ 可独立调整，原对角元和内部边分别是 $(p_i+m_i)/2$、$(p_i-m_i)/2$。选两个不同互换对 $i,j$，正块除 $p_i$ 外的对角取 $L+1$，负块除 $m_j$ 外的对角取 $L$。在每一块，令例外对角元为 $b^TM^{-1}b$，其中 $b$ 是与其余坐标的耦合向量，$M$ 是余下主子矩阵。取足够大的 $L$，两块都半正定且奇异，两例外值均为 $O(1/L)$，所有 $p_k\ne m_k$，故支撑保持且零空间至少二维。平凡单值群可用对角态分别实现最小秩七和八。
 
-在 $C_4$ 上，取一个纯态支撑与一个秩至多二的支撑的并，已覆盖全部 $264$ 种记录，故最小秩至多为三。上文三叶正方形群覆盖上的那种记录在 $C_4$ 的端点类中同样可以写出，二维矛盾照旧成立，故秩三能被迫使。$C_3,S_3$ 各有四个对角轨道。对正则 $V_4$，要求两侧分别恰有两种非零角差，跨侧质量全为零。四元群的角标子集只能给出零种、一种或三种非零差，因此两侧各需至少二维，且互相正交。对单个双换位，把四个同步互换对记作 $A,B,C,D$。要求 $B,C,D$ 各有正内部边且三组互相正交，$A$ 与各组之间只有匹配边为正。这就迫使三个互相正交的平面；在三平面各取不正交的基，再把三组对偶基的对应向量相加作为 $A$ 的两列，即可实现。代入各群的曲率代价和覆盖塔定理得到上述最小值。 [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/5f9ab447786fe59cb6fc8ca27809ddeb4ee361ed/experiments/klein64-address-supports)
+在 $C_4$ 上，取一个纯态支撑与一个秩至多二的支撑的并，已覆盖全部 $264$ 种记录，故最小秩至多为三。上文三叶正方形群覆盖上的那种记录在 $C_4$ 的端点类中同样可以写出，二维矛盾照旧成立，故秩三能被迫使。$C_3,S_3$ 各有四个对角轨道。对正则 $V_4$，要求两侧分别恰有两种非零角差，跨侧质量全为零。四元群的角标子集只能给出零种、一种或三种非零差，因此两侧各需至少二维，且互相正交。对单个双换位，把四个同步互换对记作 $A,B,C,D$。要求 $B,C,D$ 各有正内部边且三组互相正交，$A$ 与各组之间只有匹配边为正。这就迫使三个互相正交的平面；在三平面各取不正交的基，再把三组对偶基的对应向量相加作为 $A$ 的两列，即可实现。代入各群的曲率代价和覆盖塔定理得到上述最小值。 [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/9ee359646496166b2278847b5f5187c757346ee8/experiments/klein64-address-supports)
 :::
 
 ::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff"}
@@ -243,7 +243,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-six-mass-boundary-stability}
- $A=B=H$。取 $H$ 的首单位本征向量与相应本征值 $h\ge1/2$，记 $k=(1-t)/4$。当 $\sqrt D\le kh/2$，逐项取残差 $T_i-tS_i-kH$ 的首方向对角元，可知第二侧各 Gram 向量的首分量模方至少为第一侧相应值的 $t$ 倍加 $kh/2$。以这些第二侧首分量除残差中连接首方向与正交补的块，对各项取直和范数，共同的谱尾之和 $L$ 满足 $\sqrt L\le\sqrt t\sqrt L+\sqrt{2D/(kh)}$。故 $1-\lambda_{\max}=L/(h+L)=O(D)=O(\delta)$。为达此阶，在上文的两列构造中把布居固定为 $\varepsilon=0$ 时的值，并让两侧第二列都取 $\sqrt\varepsilon\,u$。两侧外积和均为 $\operatorname{diag}(1,\varepsilon)$，六个质量的改变量均为 $O(\varepsilon)$，而第二本征值为 $\varepsilon/(1+\varepsilon)$。沿用经验频率检验与相对熵下界即得所述的样本数阶。
+沿用 [@thm-klein64-six-mass-stability] 证明中的归一化。精确粗边界给出 $c=1$，故 $\|A-B\|_F=\sqrt{2(1-c)}=0$，把共同的和记作 $H=A=B$。取 $H$ 的首单位本征向量与相应本征值 $h\ge1/2$，记 $k=(1-t)/4$。当 $\sqrt D\le kh/2$，逐项取残差 $T_i-tS_i-kH$ 的首方向对角元，可知第二侧各 Gram 向量的首分量模方至少为第一侧相应值的 $t$ 倍加 $kh/2$。以这些第二侧首分量除残差中连接首方向与正交补的块，对各项取直和范数，共同的谱尾之和 $L$ 满足 $\sqrt L\le\sqrt t\sqrt L+\sqrt{2D/(kh)}$。故 $1-\lambda_{\max}=L/(h+L)=O(D)=O(\delta)$。为达此阶，在上文的两列构造中把布居固定为 $\varepsilon=0$ 时的值，并让两侧第二列都取 $\sqrt\varepsilon\,u$。两侧外积和均为 $\operatorname{diag}(1,\varepsilon)$，六个质量的改变量均为 $O(\varepsilon)$，而第二本征值为 $\varepsilon/(1+\varepsilon)$。沿用经验频率检验与相对熵下界即得所述的样本数阶。
 :::
 
 ::: {.theorem #thm-klein64-critical-coarse-tolerance title="粗边界容差的精确取样转折点" status="written-proof" proof="pf-klein64-critical-coarse-tolerance" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Critical coarse tolerance in six-outcome purity testing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
@@ -280,7 +280,7 @@ $$
 $$
 G(e_3,e_4)=\frac{3(45120e_3^2+159744e_3e_4+3120e_3+196608e_4^2-38400e_4+2225)}{(24e_3+35)^2}.
 $$
-在 $0\le e_3\le1/16$、$0\le e_4\le1/256$ 上，$\partial G/\partial e_4$ 与 $104e_3+256e_4-25<0$ 同号，$\partial G/\partial e_3$ 与 $25+e_3(32120-39936e_4)+e_4(77440-98304e_4)>0$ 同号，故目标严格随 $e_3$ 增、随 $e_4$ 减。四个分量正且互异时，这两个量是局部坐标。边界上有零坐标或重根。有零坐标时，最大化其余三项乘积即得 $a,b,b$。若两项均为 $r$，其余两项乘积为 $5/24-2r+3r^2$，故 $0\le r\le b$，且 $e_3=4r^3-3r^2+5r/12$、$e_4=r^2(3r^2-2r+5/24)$。在 $r\le1/40$ 时 $e_3\le1/96<ab^2$。代入 $G$ 后对 $r$ 求导，分子为 $8(12r-5)(12r-1)P(r)$，分母为 $(2r+1)^3(48r^2-60r+35)^3>0$，其中
+由麦克劳林不等式，全部四元概率向量都满足 $0\le e_3\le1/16$、$0\le e_4\le1/256$。在此范围内，$\partial G/\partial e_4$ 与 $104e_3+256e_4-25<0$ 同号，$\partial G/\partial e_3$ 与 $25+e_3(32120-39936e_4)+e_4(77440-98304e_4)>0$ 同号，故目标严格随 $e_3$ 增、随 $e_4$ 减。四个分量正且互异时，这两个量是局部坐标。边界上有零坐标或重根。有零坐标时，最大化其余三项乘积即得 $a,b,b$。若两项均为 $r$，其余两项之和 $1-2r$ 与乘积 $5/24-2r+3r^2$ 均非负。和的非负性给出 $r\le1/2$，排除乘积非负的另一支 $r\ge(4+\sqrt6)/12$，故 $0\le r\le b$，且 $e_3=4r^3-3r^2+5r/12$、$e_4=r^2(3r^2-2r+5/24)$。在 $r\le1/40$ 时 $e_3\le1/96<ab^2$。代入 $G$ 后对 $r$ 求导，分子为 $8(12r-5)(12r-1)P(r)$，分母为 $(2r+1)^3(48r^2-60r+35)^3>0$，其中
 $$
 \begin{aligned}
 P(r)={}&884736r^8-995328r^7-3072r^6+1615104r^5\\
