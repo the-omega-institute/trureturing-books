@@ -107,7 +107,11 @@ $$
 
 常值映射恰是全部[左零元](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.left_zero_iff)，并构成[最小非空双边理想](lean:D5/S3/Quantum/Algebra/AffineWalsh/FiniteAffine.constant_ideal)。
 
-**固定项与控制（手工推导）。** 固定同一棵表达式树，叶子可用任意固定字和输入变量。输入 $x$ 以 $D(x)=(0,x)$ 送入；内部节点可用 $\star$ 与整字异或。常量和变量的高半字都与普通输入的值无关；复合取两个子项高半字的逐轴积，异或逐位取两个子项的高半字。逐节点归纳，输出的高半字恒定。因此同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
+例如，对所有 $y$ 都有 $42\star y=42$。[全称 $K$ 律](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-total-application-k-law)要求同一个 $K$ 将每个 $x$ 送到值为 $x$ 的左吸收元，其中 $x$ 也可取单位元 $1344$。
+
+<a id="ch38-fixed-term-multiplier-invariant"></a>
+
+**[固定表达式保持高半字相等](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.scale_congr)。** 固定一棵有限表达式树，叶子可用任意固定字和变量，内部节点可用 $\star$ 与整字异或。比较给同一组变量赋仿射字的两次赋值，假设每个变量在两次赋值里的高半字都相同。常量当然相同。在复合节点，高半字是两个子项高半字的逐轴积。在异或节点，高半字是两者的逐位异或。逐节点归纳可得两次输出的高半字相同。普通输入 $D(x)=(0,x)$ 的高半字总是相同。[两码推论](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineTerm.no_reset_identity_selection)指出，同一表达式不能把普通字 $0$、$21$ 分别变成清零字 $0$、恒等字 $1344$，后两者的高半字分别为 $0$、$21$。
 
 低半字仍可随输入变化。只用 $\star$ 时，给定 $n$ 个数据输入，低半字恰为常量 $b$ 或 $b\oplus(a\odot_4 x_i)$；三个轴共用同一个变量索引 $i$。复合 $g\star f$ 的低半字为 $a_g\odot_4 b_f\oplus b_g$。若左子项 $g$ 含普通变量，则 $a_g=0$，只留下 $g$ 的低半字；若 $g$ 无变量，便只对 $f$ 的低半字作固定仿射变换。反过来，$D(b)$ 与 $(a,b)\star D(x_i)$ 实现这两种形式。允许整字异或后，低半字恰为 $b\oplus\bigoplus_{i=1}^{n}(a_i\odot_4 x_i)$，复合和异或分别保持这一形式，且可将各项 $(a_i,0)\star D(x_i)$ 与 $D(b)$ 异或实现。空输入只给常量；异或可使同一变量出现两次后抵消，也可使两个不同变量同时影响输出。在 $\{0,21\}^2$ 上，任何这样的仿射和的四角值异或为 $0$，而普通字 NAND 的四角值异或为 $21$。
 
@@ -145,13 +149,15 @@ $$
 闭合复合 $H_2 \star H_1$ 与左右角色互换（`NUM` / `MODEL`）：自琥珀色“输入”（$x = 3$）起，青色“第一步”经 $H_1 = 42$ 抵 $42$，品红“第二步”经 $H_2 = 2730$ 抵 $21$，中性浅白“直达”弧以单码 $2730 \star 42 = 21$ 直抵同一点（$64 / 64$）；点击交换可反转 $42 \star 2730 = 42$ 或检验 $2730 \star 2730 = 4053$。
 :::
 
-若额外允许交换两半 $R(a,b)=(b,a)$，同一表达式 $R(D(c))$ 在 $c=0,21$ 时分别给出 $0,1344$。对任意两字 $A,B$，选择式 $A\oplus(R(D(c))\star(A\oplus B))$ 在两种控制码下分别返回 $A,B$。取 $A=42$、$B=2730$，再将选出的字作用于普通字 $42$，依次得到 $42,21$。普通字 NAND 可写成 $D(21)\oplus(R(D(c))\star D(y))$，在 $(c,y)=(0,0),(0,21),(21,0),(21,21)$ 上分别得到 $21,21,21,0$。交换只搬动同一轴的两份分量；在 $\star$、整字异或和 $R$ 下，一条轴的输出只依赖输入的同一轴。
+<a id="ch38-halfword-selector"></a>
 
-交换两次恢复原字。若省去交换，取 $c=21$、$A=42$、$B=2730$，该式输出 $63$，与应选出的 $2730$ 不同。若颠倒复合次序，取 $c=0$、$A=0$、$B=21$，输出 $21$，而原式输出 $0$。同值分支 $A=B$ 时，异或差为 $0$，原式在两个合法控制码上都返回该字。若将控制码改为 $c=1$，取 $A=0$、$B=21$，原式返回第三个码 $1$。
+若额外允许交换两半 $R(a,b)=(b,a)$，同一表达式 $R(D(c))$ 在 $c=0,21$ 时分别给出 $0,1344$。对任意两字 $A,B$，[整字选择式](lean:D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.select_logicWord) $A\oplus(R(D(c))\star(A\oplus B))$ 在两种控制码下分别返回 $A,B$。取 $A=42$、$B=2730$，再将选出的字作用于普通字 $42$，依次得到 $42,21$。[普通字 NAND](lean:D5/S3/Quantum/Algebra/AffineWalsh/HalfwordControl.nand_logicWord)可写成 $D(21)\oplus(R(D(c))\star D(y))$，在 $(c,y)=(0,0),(0,21),(21,0),(21,21)$ 上分别得到 $21,21,21,0$。交换只搬动同一轴的两份分量；在 $\star$、整字异或和 $R$ 下，一条轴的输出只依赖输入的同一轴。
+
+[整字编码的异或等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/PackedWordXor.affineCode_wordXor)把逐坐标加法与两个完整码的逐位异或对应起来。交换两次恢复原字。若省去交换，取 $c=21$、$A=42$、$B=2730$，该式输出 $63$，与应选出的 $2730$ 不同。若颠倒复合次序，取 $c=0$、$A=0$、$B=21$，输出 $21$，而原式输出 $0$。同值分支 $A=B$ 时，异或差为 $0$，原式在两个合法控制码上都返回该字。若将控制码改为 $c=1$，取 $A=0$、$B=21$，原式返回第三个码 $1$。
 
 原语的最小性依赖常量集。在 $\{\star,\oplus,R\}$ 的子集中，产生指定控制码的唯一包含极小集合是 $\{R\}$。若允许所有固定字，NAND 与全字选择的唯一包含极小集合都是 $\{\star,R\}$。例如，取固定字 $U=(21,21)=1365$，令 $T(D(x))=R(U\star R(D(x)))=(21,x)$，便有 $T(D(x))\star D(y)=D(x\oplus y)$。用 $\star D(0)$ 读取低半字，用交换再读取高半字，分别相加后用 $T(D(b))\star R(D(a))=(a,b)$ 重装，即可在这个常量集上合成整字异或。删去 $R$ 时，高半字不变量和低半字的仿射形式分别排除全字选择和 NAND。删去 $\star$ 时，余下操作保持二元域仿射性，排除 NAND。全字选择若成立，让它在 $D(21)$ 和 $D(21)\oplus D(y)$ 之间选取，也会给出 NAND。
 
-只给常量 $0,21$ 并删去异或时，把变量也限制在 $0,21$ 两码上作反例。在这个输入切片上，每轴的两分量只会在 $(0,0),(0,1),(1,0)$ 三态中变化。按 $(0,0)$ 低于其余两态、其余两态不可比的偏序，$\star$ 对两输入单调，$R$ 也单调，故所有固定项单调。NAND 在一输入固定为 $21$ 时随另一输入从 $0$ 到 $21$ 反而从 $21$ 降到 $0$；在 $21$ 与 $0$ 间的受控选择也有同样的下降。能在任意两字之间选择的式子也必须通过这对固定分支的检验。因此这组常量下 NAND 与全字选择的极小集合都是 $\{\star,\oplus,R\}$。上述结论固定编码和候选原语，跨轴传递还需另加能力。例如交换第 $0$、$1$ 轴会把原先第 $0$ 轴相同的输入字 $0$、$4$ 分别送到 $0$、$1$。
+只给常量 $0,21$ 并删去异或时，把变量也限制在 $0,21$ 两码上作反例。在这个输入切片上，每轴的两分量只会在 $(0,0),(0,1),(1,0)$ 三态中变化。按 $(0,0)$ 低于其余两态、其余两态不可比的偏序，$\star$ 对两输入单调，$R$ 也单调，故所有固定项单调。NAND 在一输入固定为 $21$ 时随另一输入从 $0$ 到 $21$ 反而从 $21$ 降到 $0$；在 $21$ 与 $0$ 间的受控选择也有同样的下降。能在任意两字之间选择的式子也必须通过这对固定分支的检验。因此这组常量下 NAND 与全字选择的极小集合都是 $\{\star,\oplus,R\}$。上述结论固定编码和候选原语，跨轴传递还需另加能力。[换轴例](#ch38-word-axis-locality)说明哪种新增运算会打破这个不变量。
 
 ### 38.58.2.3 闭合 4096 状态变换幺半群与同像同一律五元组模型定义 {#sec-ch38-58-2-3}
 
@@ -168,6 +174,10 @@ $$
 ---
 
 ## 38.58.3 `(3 + 1)³ × 64 = 4096` 四级秩谱、`2730` 与 `42` 的双面解剖、十通道核验与认识论封账 {#sec-ch38-58-3}
+
+<a id="ch38-word-axis-locality"></a>
+
+**[交换两半保持逐轴局部性](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr)。** 对同一固定项的两组赋值，假设每个变量在第 $i$ 轴上的两分量相同。固定常量在该轴上自然相同。复合、异或和半字交换只用对应的输入分量计算第 $i$ 轴，因此两次输出在该轴上相同。[交换第 0、1 轴](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented)会打破此不变量。输入字码 `0`、`4` 在第 0 轴上的分量对相同，交换后字码 `0`、`1` 在该轴上有别。[八原胞耦合](#ch38-original-eight-cell-transport)作用在另一个含八个原胞的载体上。
 
 ### 38.58.3.1 `[1728, 1728, 576, 64]` 四级秩分解：在同一闭合幺半群内统一可逆演化与投影坍缩 {#sec-ch38-58-3-1}
 
@@ -262,6 +272,10 @@ $$
 
 把目标指标写在前面，原 Walsh 像含有矩阵单位 $E_{s,t}$ 的充要条件是 $\operatorname{supp}(t)\subseteq\operatorname{supp}(s)$。用 Walsh 投影夹乘得到 $P_0RP_h=E_{0,h}$，其位置恰被支撑条件排除。由于 $h$ 具有满支撑，对任意一对指标都有 $E_{s,0}E_{0,h}E_{h,t}=E_{s,t}$。对这种转动，满支撑是必要的。如果 $w_h$ 有一轴的因子是常量，转动只作用于该轴为零支撑的 Walsh 坐标。因此原代数与新增转动都保持由该轴非零支撑的向量所张成的子空间，生成的代数仍是真子代数。一个新增算子的最小性只涉及固定表示中的有理线性组合与矩阵乘积。仿射置换算子与这个转动的乘积仍为实矩阵，其闭包也由实矩阵组成。$\mathrm{SU}(64)$ 含有非实矩阵。内生振幅演化律仍是独立问题。
 
+::: {.theorem #thm-ch38-affine-quarter-turn-support lean="D5/S3/Quantum/Algebra/AffineWalsh/QuarterTurnSupport.rational_quarter_turn_requires_full_support" title="这种四分之一转动必须具有满沃尔什支撑"}
+设有理算子 $R$ 的沃尔什矩阵由交换常量指标 $0$ 与 $h$ 的置换矩阵得到，再将第 $h$ 行乘以 $-1$。若 $R$ 与仿射前向算子生成整个有理矩阵代数 $M_{64}(\mathbb{Q})$，则沃尔什向量 $w_h$ 的每个因子都非常量。
+:::
+
 同一计算基上的实群生成只使用可逆仿射算子。设 $G=\mathrm{Aff}(\mathbb{F}_4)^3$ 按前向置换作用。
 
 ::: {.theorem #thm-ch38-affine-real-rotation-density lean="D5/S3/Quantum/Algebra/AffineWalsh/DenseRealExtension.rational_rotation_affine_generates_dense" title="一个有理转动使仿射置换稠密生成实特殊正交群"}
@@ -324,6 +338,18 @@ $$
 6. 全部投影。从 $\mu$ 中减去 $\operatorname{Tr}(NP)$，可设 $\mu$ 在含有理单位向量的直线上为零，于是 $\mu(1) = 0$。设 $d$ 为正有理数。模方为 $d$ 的 `4` 个（复情形 `2` 个）互相正交的向量所张成的空间有有理标准正交基，因为 $d$ 是四个有理数的平方和；由 Witt 定理其正交补也有，所以这几条直线的权重之和为零。模方为 $d$ 的正交向量组可以扩充，逐个替换其中一条直线，知这些直线的权重全都相等，因而为零。每个投影是互相正交的一秩投影之和，所以 $\mu = 0$。
 
 以上推导未形式化，不计入 Lean 验证。
+
+在特征零域上，全体常值映射之和与全体平移映射之和的系数向量不同，二者都映为全一矩阵。双探针仍可恢复每个单独的仿射作用。[系数和的碰撞](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses.constants_translations_coefficient_collision)
+
+若同一输入的两个仿射输出在第一、第二坐标都不同，第三坐标相同，则两项系数均非零的叠加在该第三坐标切片上有非零的二阶子式，不能分解成第一轴振幅与第二轴振幅的乘积。取零输入和码 $1344$、$1349$ 的前向算子，两项系数分别为 $1/\sqrt{2}$ 和 $i/\sqrt{2}$，满足这些条件。[双轴切片不可因子化](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineCoefficientWitnesses.affine_superposition_slice_nonfactorization)
+
+若仿射对合的前向矩阵为 $P$，则有理半和 $(I+P)/2$ 与 $(I-P)/2$ 都属于算子像，二者为正交幂等元，满足 $K_+^* K_+ + K_-^* K_-=I$。常值映射的前向矩阵把每个基态送到同一个基态，不满足单算子保迹方程。[有理投影对等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affine_involution_projector_pair) · [投影对属于算子像](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affine_involution_projectors_in_image) · [常值映射反例](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.constant_affine_not_trace_preserving)
+
+若有限矩阵族中的每个成员均为仿射前向矩阵的整数线性组合，并满足 $\sum_j K_j^T K_j=I$，则仅有一个非零成员，且为带统一符号的置换矩阵。原胞矩阵上的复线性映射具有由仿射算子像中算子组成的归一 Kraus 表示，当且仅当其崔矩阵半正定、对输出取偏迹得到恒等矩阵，且其像包含于仿射算子像的向量化空间。[整系数刚性](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChannelCoefficients.affineIntegral_tracePreserving) · [带支撑约束的崔矩阵刻画](lean:D5/S3/Quantum/Algebra/AffineWalsh/AffineChoiSupport.affine_kraus_iff_choi)
+
+<a id="ch38-affine-uniform-entropy"></a>
+
+从同一 64 个输入状态上的均匀分布出发。乘数有 $r$ 个非零坐标的仿射映射 $f$，其输出均匀分布在 $4^r$ 个状态上，Shannon 熵为 $2r$ 比特。若 $g\circ f$ 的乘数有 $s$ 个非零坐标，则从同一初始分布出发，其输出熵为 $2s$ 比特，熵减少 $2(r-s)$ 比特。[均匀输入的仿射熵](lean:D5/S3/Quantum/Algebra/AffineWalsh/UniformAffineEntropy.uniform_affine_output_entropy_bits)
 
 多原胞一侧有一个量可以直接算出：在逐轴仿射幺半群上添入轴间剪切与轴置换之后，群复杂度等于能排成一列、使每条轴都经这些剪切及其在置换下的像可达下一条的最多轴数。
 
@@ -435,7 +461,13 @@ $$
 
    以四元域上的二十四条轴建立八原胞坐标模型。选取两条轴作剪切或输入互换，其余二十二条轴仍可独立作仿射更新。以相邻剪切共轭对角幺半群[保持其基数](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shearConjugate)为 $2^{96}$，同时[使一条轴的输出依赖另一条轴](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.shearConjugate_has_cross_lane_map)。[添入互换所得闭包](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.ncard_exchange_closure)含 $31\cdot2^{92}$ 个映射，[添入剪切所得闭包](lean:D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shear_closure)含 $2^{98}$ 个。两类互换正规形恰在所选两轴的输出都为常值时重合。
 
-   同一载体上，任何包含全部逐轴仿射映射的变换幺半群的[基数模三余一](lean:D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence.card_mod_three_of_affine_supermonoid)。以四元域的非恒等单位元对全部轴作倍乘，再左复合，只固定全零常值映射，其余轨道的长度均为三。因此，该载体上任何包含全部逐轴仿射映射的变换幺半群都不可能有 $2^{97}$ 个元素。要将结论用于原有的 48 位编码，需用同一坐标对应核对其中的仿射更新和两种新增生成元。
+   同一载体上，任何包含全部逐轴仿射映射的变换幺半群的[基数模三余一](lean:D5/S3/Quantum/Algebra/AffineWalsh/CouplingCongruence.card_mod_three_of_affine_supermonoid)。以四元域的非恒等单位元对全部轴作倍乘，再左复合，只固定全零常值映射，其余轨道的长度均为三。因此，该载体上任何包含全部逐轴仿射映射的变换幺半群都不可能有 $2^{97}$ 个元素。
+
+   <a id="ch38-original-eight-cell-transport"></a>
+
+   在原来的八胞状态空间上，胞 $c$ 的第 $j$ 轴[编号为 $c+8j$](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.laneIndex_value)。因此编号 $0$ 和 $1$ 对应头两个胞的同一根轴。本章的编码[把每个原有胞更新变为相应的标量仿射更新](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.action_transport)。
+
+   在这个编码态上，相邻剪切[把第 $1$ 坐标加到第 $0$ 坐标，固定其余坐标](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.neighboringShear_lanes)。加入这个剪切后，闭包[严格包含原幺半群](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.base_lt_shearClosure)。在同一坐标变换下，[对原作用取剪切共轭](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.conjugatedAction_eq_original_conjugate)得到上文的剪切共轭作用。若加入交换第 $0$、$1$ 坐标的置换，坐标变换[把所得闭包整体送到交换闭包](lean:D5/S3/Quantum/Algebra/AffineWalsh/EightCellAffineTransport.exchangeClosure_transport)。所以上文的 $31\cdot 2^{92}$ 也适用于原载体。
 
 3. **多原胞非可分扩张的克罗恩—罗兹群复杂度深度与降秩阶梯 $r = 3 \to 2 \to 1 \to 0$ 的热力学耗散界**：单原胞可分核 $\mathcal{M}_{4096}$ 由相等的上下界得到[克罗恩—罗兹群复杂度为一](#sec-ch38-58-1-2)；耦合门都是可逆 $\mathbb{F}_4$-仿射门时，无论每个门作用在多少条轴上，多原胞扩张半群的圈积群层数深度也已定出，等于 $h(G_R)$，只有轴间剪切与轴置换时即 $h(D^{\Pi})$（`手工推导`，见本框之前的“剪切与轴置换耦合扩张的群复杂度”与“任意多条轴上的可逆仿射门”两段）。降秩写入辐射环的香农熵也已定出（`手工推导`，见本框之前的“降秩写入辐射环的熵”一段）：对给定的输入先验，环自身的熵至少增加 $H(\xi \mid \xi \cdot s)$，复位环上的最小值为 $H(m_p)$，均匀先验下线性部分秩为 $r$ 的仿射元素恰写出 $2(n - r)$ 比特（单原胞为 `2`、`4` 或 `6` 比特，与[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)一致）。仍待解的是：耦合门中有不可逆的 $\mathbb{F}_4$-仿射门，又不属于本框之前“不可逆的仿射门”一段已定出的情形时，或有不是 $\mathbb{F}_4$-仿射映射的门时，这一深度的一般取值；以及为辐射环导出有效温度与热流方程，使这一香农下界成为该模型内部的热力学耗散下界（[@prob-ch38-feistel-multi-cell-symplectic-yangmills-and-landauer] 第 2 款）。二者仍是待解的代数热力学问题。
 :::
