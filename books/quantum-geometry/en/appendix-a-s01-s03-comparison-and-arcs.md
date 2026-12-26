@@ -39,7 +39,7 @@ $\cos c_\epsilon = \cos^2\epsilon,\quad \Omega(\epsilon) = 2\arctan\!\bigl(\tan^
 [`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package), [`complete_diagonal_separationDeficit_nonempty`](lean:D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty), [`complete_diagonal_strict_topology_refinement`](lean:D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_strict_topology_refinement), [`lookup_copy_zero_loss_and_nonanticipating_failure`](lean:D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure), [`finite_layer_projection_escape`](lean:D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape)
 
 **One-Line Invariant / Identity:**
-$\Delta\Pi_t = k M_t + \binom{k}{2},\quad \bigl(\operatorname{separationDeficit}(\mathrm{latent}, g_{\mathrm{diag}})\bigr).\mathrm{Nonempty},\quad \operatorname{retrospectiveLoss}=0 \;\land\; \forall z,\,\neg\operatorname{NonAnticipating}$
+$\Delta\Pi_t = k M_t + \binom{k}{2},\quad \bigl(\operatorname{separationDeficit}(\mathrm{latent}, g_{\mathrm{diag}})\bigr).\mathrm{Nonempty},\quad \operatorname{retrospectiveLoss}=0 \;\land\; \bigl(\operatorname{IncorporatesTableCopy}\Rightarrow\forall z,\,\neg\operatorname{NonAnticipating}\bigr)$
 
 **Epistemic Status:**
 `LEAN ✓` / `Literature` / `OPEN` / `MODEL` ([Ch 36 §36.7](ch38-s06-uncompleted-horizon.md#sec-ch38-uncompleted-horizon-godel-pnp))

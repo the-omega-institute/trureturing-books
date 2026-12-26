@@ -32,9 +32,9 @@ $$
    $$
 :::
 
-直接核对上述定义的四条纯有理结构律（手工推导）：
+直接核对上述定义的四条纯有理结构律（手工推导；第 1、4 条在整四元数上已由 Lean 证成的部分，随条写明）：
 
-1. **尺度与符号双不变性**：令 $(\mathbf{a}, \mathbf{b}, \mathbf{c}) \mapsto (\lambda\mathbf{a}, \mu\mathbf{b}, \nu\mathbf{c})$（$\lambda, \mu, \nu \in \mathbb{Q}^\times$），$B$ 的分子与分母同乘 $\lambda^2\mu^2\nu^2 > 0$ 而精确约尽——**连三枚射线的任意负号翻转都完全不变**！因此 $B$ 与 $\det\mathbf{G}_3$ 皆为射影空间 $(\mathbb{QP}^{d-1})^3$ 上的严格良定函数。
+1. **尺度与符号双不变性**：令 $(\mathbf{a}, \mathbf{b}, \mathbf{c}) \mapsto (\lambda\mathbf{a}, \mu\mathbf{b}, \nu\mathbf{c})$（$\lambda, \mu, \nu \in \mathbb{Q}^\times$），$B$ 的分子与分母同乘 $\lambda^2\mu^2\nu^2 > 0$ 而精确约尽——**连三枚射线的任意负号翻转都完全不变**！因此 $B$ 与 $\det\mathbf{G}_3$ 皆为射影空间 $(\mathbb{QP}^{d-1})^3$ 上的严格良定函数。在整四元数载体 `Quad4` 上，三枚因子各取任意非零整数（正负皆可）时，[`bargmann_triple_scale`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.bargmann_triple_scale) 与 [`gram_triple_scale`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.gram_triple_scale) 分别证明 $B$ 与 $\det\mathbf{G}_3$ 不变（严格端零公理，官方端记有 `propext`）。有理因子把一枚整四元数变成另一枚时，$q\mathbf{a}' = p\mathbf{a}$ 两边都是整数倍，各用一次即得（手工推导）。
 2. **三边保真度之积的精确有理平方根**：直接平方立得
 
    $$
@@ -49,9 +49,17 @@ $$
 \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) = 1 + 2B(\mathbf{a}, \mathbf{b}, \mathbf{c}) - \bigl(\kappa(\mathbf{a}, \mathbf{b}) + \kappa(\mathbf{b}, \mathbf{c}) + \kappa(\mathbf{c}, \mathbf{a})\bigr).
 $$
 
+本章后面的冻结定理在 `Quad4` 上工作，那里的 `detGram3` 就以右端这个式子为定义。它确实是格拉姆行列式吗？把右端通分便可看出。记 $p = \langle\mathbf{a}, \mathbf{b}\rangle$、$q = \langle\mathbf{b}, \mathbf{c}\rangle$、$r = \langle\mathbf{c}, \mathbf{a}\rangle$，对任意三枚非零整四元数，[`gram_triple_value`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.gram_triple_value) 证明（严格端零公理，官方端记有 `propext`）
+
+$$
+1 + 2B - (\kappa_{ab} + \kappa_{bc} + \kappa_{ca}) \;\equiv\; \frac{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 + 2pqr - p^2\lVert\mathbf{c}\rVert^2 - q^2\lVert\mathbf{a}\rVert^2 - r^2\lVert\mathbf{b}\rVert^2}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2}.
+$$
+
+分子正是 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 的萨吕展开，只有这一步认同仍是手工推导。拿开篇那三个顶点 $[1:0:0:0]$、$[1:1:0:0]$、$[1:0:1:0]$ 手算：三个模方为 $1, 2, 2$，$p = q = r = 1$，分子为 $4 + 2 - 2 - 1 - 2 = 1$，分母为 $4$，得 $\frac{1}{4}$。
+
 ## 6.2 普遍非负性：拉格朗日—格拉姆恒等式与柯西—比内体积平方
 
-为何对一切非零三元组恒有 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$？答案既不需要特征值存在定理，也不需要实数开方，只须动用内核冻结的**拉格朗日—格拉姆平方和恒等式**即可一击证毕。下框先给出它的经典实坐标版本：坐标虽取自实数，恒等式本身仍只含加、减、乘与除以 $2$，不含开方。框内两条声明建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界；有理坐标上的严格端零公理版本紧随框后。
+为何对一切非零三元组恒有 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$？答案既不需要特征值存在定理，也不需要实数开方，只须动用内核冻结的**拉格朗日—格拉姆平方和恒等式**即可一击证毕。下框先给出它的经典实坐标版本：坐标虽取自实数，恒等式本身仍只含加、减、乘与除以 $2$，不含开方。框内两条声明建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界；任意交换环上的零公理版本紧随框后，有理坐标是它的特例。
 
 ::: {.theorem #thm-ch06-lagrange-gram-identity title="拉格朗日—格拉姆二阶余子式平方和恒等式" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity D5/S3/DivergenceSupport/ShadowOfIdentity.cauchy_schwarz_of_lagrange_gram"}
 设 $\iota$ 为有限指标集，$u, v : \iota \to \mathbb{R}$ 为实向量，则恒有纯多项式平方和恒等式：
@@ -73,7 +81,7 @@ $$
 由于实数平方非负，右端恒 $\ge 0$，柯西—施瓦茨不等式随之成立。完整证明由 Lean 内核检查。
 :::
 
-平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。有理坐标上的同一恒等式另有严格端零公理的冻结版本 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)，右端写作无序指标对的二阶子式平方和。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
+平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。恒等式本身并不需要实数：把右端写成 $i < j$ 的子式平方和 $\sum_{i<j}(u_i v_j - u_j v_i)^2$，就连除以 $2$ 也省去，于是它在任意交换环上成立，这就是冻结声明 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)（严格端与官方端的公理记录均为 `[]`）。取有理坐标便是 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)（严格端零公理）。不等式则要用到序与平方非负，一般交换环上无从谈起。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
 
 ::: {.theorem #thm-ch06-detgram3-nonneg title="四元巴格曼—格拉姆闭合行列式的普遍非负性" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"}
 设 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Z}^4$ 为 `Quad4` 中任意三枚非零整四元数（$\mathbf{a} \neq \mathbf{0}$、$\mathbf{b} \neq \mathbf{0}$、$\mathbf{c} \neq \mathbf{0}$）。在零公理有号分数类型 `Omega.IntRatio` 及其序关系 `IntRatio.Le` 下，归一化 $3 \times 3$ 巴格曼—格拉姆闭合行列式普遍非负：
