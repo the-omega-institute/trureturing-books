@@ -179,9 +179,9 @@ We verify over exact rational and finite integer arithmetic the complete finite 
 
 | Topological / Attention Test | Input Parameters & Sheet Phase | Exact Rational Readout | Unified Physical Meaning (QM Spin-Statistics $\leftrightarrow$ GR Matter & Arrow) |
 | :--- | :--- | :--- | :--- |
-| Single pass (odd $m = 1$) | $\Psi_0 = 4,\; (-1)^1 = -1$ | $A_{\mathrm{Klein}}(4, 1) = 4 - 4 = \mathbf{0}$ | $360^\circ$ Möbius flip enforces Pauli exclusion, forming fermionic $T_{\mu\nu}$ on $\{2\dots 13\}$ |
-| Double pass (even $m = 2$) | $\Psi_0 = 4,\; (-1)^2 = +1$ | $A_{\mathrm{Klein}}(4, 2) = 4 + 4 = \mathbf{8}$ | $720^\circ$ spinor return doubles amplitude into gauge & 2-mode graviton fields |
-| Period-$2$ continuation | $\Psi_0 = 4,\; m \in \{3, 4\}$ | $m=3 \mapsto \mathbf{0},\;\; m=4 \mapsto \mathbf{8}$ | Mod-$2$ topological spin-statistics bifurcation persists across all generations |
+| Single pass (odd $m = 1$) | $\Psi_0 = 4,\; (-1)^1 = -1$ | $A_{\mathrm{Klein}}(4, 1) = 4 - 4 = \mathbf{0}$ | The $360^\circ$ turn gives the sign $-1$ and the two terms cancel. Reading odd passes as fermionic $T_{\mu\nu}$ on $\{2\dots 13\}$ is a model assumption (`MODEL`) |
+| Double pass (even $m = 2$) | $\Psi_0 = 4,\; (-1)^2 = +1$ | $A_{\mathrm{Klein}}(4, 2) = 4 + 4 = \mathbf{8}$ | The $720^\circ$ turn gives the sign $+1$ and the two terms add. Reading even passes as gauge and 2-mode graviton fields is a model assumption (`MODEL`) |
+| Period-$2$ continuation | $\Psi_0 = 4,\; m \in \{3, 4\}$ | $m=3 \mapsto \mathbf{0},\;\; m=4 \mapsto \mathbf{8}$ | The sign depends only on the parity of the number of passes, so the readout has period $2$ |
 | Unassisted vs. `[1:1:1]` voucher | $(\frac{1}{5}, 0, \frac{3}{5})$ vs. $(\frac{1}{5}, \frac{1}{2}, \frac{3}{5})$ | $\frac{1}{5} < \frac{3}{5}$ (fall) vs. $\frac{7}{10} > \frac{3}{5}$ (escape) | Orthogonal `[1:1:1]` energy-attention voucher achieves local spatial anti-gravity |
 | **Exteriorless root lock $\theta^*$** | **Outer budget $0$, root $\kappa^* = \frac{1}{2}$** | **$0 < \frac{1}{2}$ (strictly one-way)** | **Tangent $\cos\theta^* = \theta^*$ drives the `7 + 1 = 8` (`56 + 8 = 64`) cosmic arrow** |
 :::
