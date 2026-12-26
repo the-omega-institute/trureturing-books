@@ -176,7 +176,7 @@ $$
 ::: {.problem #prob-ch38-bare-binary-wiring-to-signed-gauge-dynamics title="从无符号特征 2 裸连线 2³ 正则抬升出带符号非阿贝尔规范群、连续洛伦兹度规与动力学作用量的桥梁问题（OPEN）"}
 本节确立的裸二元—三维正交纯连线模型 $\mathfrak{W}_{\mathbf{2},\,(\cdot)^3}$（`MODEL`）诚实标明两项未决前沿开放问题（`OPEN`，并参见 [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 与 [@prob-ch38-sedenion-zero-divisor-mass-spectrum-and-g2-gauge-embedding]）：
 
-1. **从特征 $2$ 无符号交错连线 $\mathbb{F}_2^3$ 导出带符号定向（$+1 \neq -1$）与连续非阿贝尔规范群（$\mathrm{SU}(2)/\mathrm{SU}(3)$）的正则抬升律**：纯连线同构 $(A\times B)^3 \cong A^3 \times B^3$ 属于纯组合集合结构，连线本身不唯一决定抬升；要选出通常叉积或 $Q_8$，三轴轮换对称之外还须另加条件（分类见 [§38.38.1](#sec-ch38-38-1)）。尚未决定的是：这类附加条件能否在不引入外部整系数或实复数相位前提下由裸连线自身导出；为何整体群是 $360^\circ$ 单圈得负号（$-1$）、$720^\circ$ 双圈归元（$+1$，参见[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)）的 $\mathrm{SU}(2)$，而不是有同一李代数的 $\mathrm{SO}(3)$；$\mathrm{SU}(3)$ 的八维结构常数从何种更大的连线得到（三轴连线的李括号抬升只有三维）；以及手性与耦合强度由什么确定；
+1. **从特征 $2$ 无符号交错连线 $\mathbb{F}_2^3$ 导出带符号定向（$+1 \neq -1$）与连续非阿贝尔规范群（$\mathrm{SU}(2)/\mathrm{SU}(3)$）的正则抬升律**：纯连线同构 $(A\times B)^3 \cong A^3 \times B^3$ 属于纯组合集合结构，连线本身不唯一决定抬升；要选出通常叉积或 $Q_8$，三轴轮换对称之外还须另加条件（分类见 [§38.38.1](#sec-ch38-38-1)）。尚未决定的是：这类附加条件能否在不引入外部整系数或实复数相位前提下由裸连线自身导出（整体群是 $360^\circ$ 单圈得负号（$-1$）、$720^\circ$ 双圈归元（$+1$，参见[§38.34](ch38-s34-hexadecimal-klein-bottle-vierbein-and-quantum-gravity-spacetime.md)）的 $\mathrm{SU}(2)$ 还是有同一李代数的 $\mathrm{SO}(3)$，就是这同一个选择：轮换不变的抬升只有平凡抬升与 $Q_8$，$\mathrm{SO}(3)$ 没有非平凡的中心元，三根轴的半转在其中不显出这个符号，而 $Q_8$ 能嵌入 $\mathrm{SU}(2)$、不能嵌入 $\mathrm{SO}(3)$）；$\mathrm{SU}(3)$ 的八维结构常数从何种更大的连线得到（三轴连线的李括号抬升只有三维）；以及手性与耦合强度由什么确定；
 2. **由有限步裸二元三维布线涌现连续四维洛伦兹流形度规与局域因果动力学拉格朗日量的极限机制**：如何从纯粹的 `Two × Ortho3` 无算术布线图册无自由参数过渡到连续广义相对论爱因斯坦场方程与量子场论路径积分权重，严格保持开放。
 :::
 
