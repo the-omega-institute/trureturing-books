@@ -527,3 +527,4 @@
   - [S.18 规则 74 族的任意步数前驱判据](appendix-s-s18-rule-74-chain-deletion.md)
   - [S.19 可逆的粗细交界面：反射、守恒、透射容量、平衡密度与可移动的交界面](appendix-s-s19-reversible-coarse-fine-interfaces.md)
   - [S.20 直线上的两符号规则在哪些边长上精确](appendix-s-s20-scale-exact-sides.md)
+  - [S.21 平面上的两符号规则在哪些边长上精确](appendix-s-s21-plane-exact-sides.md)
