@@ -180,7 +180,7 @@ $$
 =\frac{\|x\|^2\|y\|^2}{25}.
 $$
 
-这类态的最大纯度 $\operatorname{Tr}(B^2)$ 为 $89/625$，由八元数乘法的五坐标压缩达到。
+这类态的最大纯度 $\operatorname{Tr}(B^2)$ 为 $89/625$，且可以达到。
 :::
 
 ::: proof
@@ -192,7 +192,7 @@ $$
 $$
 B=(P\otimes Q)^{\mathsf T}C(P\otimes Q).
 $$
-因此每个极值态都能由五坐标八元数见证通过两个独立的局部旋转得到。
+因此每个极值态都能由任意一个给定的极值态通过两个独立的局部旋转得到。
 :::
 
 近极值态也受到这条分类的约束。令 $G=25B$，取 $\epsilon=89-\operatorname{Tr}(G^2)$，并令 $T$ 为 $G$ 最小十七个特征值的和。当一列可行态的 $\epsilon$ 趋于零时，紧致性保证它们到极值轨道的距离趋于零。否则其中一个收敛子列会在轨道外达到最大纯度。于是沿所有这样的序列，已有的邻域估计都适用。对于 $\epsilon>0$，$(T-\tfrac7{40}\epsilon)/\epsilon^2$ 的上极限至多为 $157/64000$。实验中的秩十三线段达到这个常数。 [邻域估计及精确有理证书](https://github.com/the-omega-institute/trureturing-experiments/pull/2459)
@@ -256,7 +256,7 @@ $$
 
 3. **ADM 德维特超度规洛伦兹号差、能量本征态演化定态性、阿达玛退相干不动点判据与沃尔什矩乘积分解**（[`dewitt_supermetric_lorentzian_signature`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature)、[`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary)、[`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）：在 $3\times 3$ 实对称矩阵构成的六维空间（$P^\top = P$）上，典范德维特超度规 $G(P, P) = \operatorname{Tr}(P^2) - \frac12(\operatorname{Tr} P)^2$ 具有洛伦兹号差 $(-,+,+,+,+,+)$——在一维纯迹共形模上严格为负，在五维无迹对称剪切子空间上严格正定；单位范数厄米本征态 $\lVert\psi\rVert = 1,\, H\psi = E\psi$ 满足纯态密度时间不变 $\rho_{\exp(-itH)\psi} = \rho_\psi$；对量子比特矩阵 $\rho$ 与阻尼系数 $c \in [0, 1),\, c \neq 1$，傅里叶相位阻尼不动点 $\operatorname{fourierPhaseDamping}(c, \rho) = \rho$ 当且仅当阿达玛坐标 `hadamardCoordinates` 下全部非对角元归零；且二元共享高度协定律的每一阶沃尔什矩 $\operatorname{walsh}_S(\operatorname{agreementLaw}(w,v,a,b,M))$ 等于 $\bigl(\sum_h w(h)\prod_{i\in S}a_i(h)\prod_{i\in S\cap M}a_i(h)\bigr)\bigl(\sum_k v(k)\prod_{i\in S\setminus M}b_i(k)\bigr)$；
 
-4. **四腿软引力子 Ward 等效、旋量螺旋度 BCFW 普适引力耦合与雅各布森局域视界爱因斯坦方程**（[`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)、[`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal)、[`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)）：在四腿动量守恒 $g_1 + g_2 + (m_1 + m_2) = 0$（$m_1 + m_2 \neq 0$，光锥投影非零）下，软 Ward 恒等式直接强制物质与引力子耦合相等 $\kappa_a = \kappa$；在四点无质量旋量螺旋度动量守恒 $\sum_{i=0}^3 p(l_i, r_i) = 0$（尖方括号两两非零且 $\kappa_a \neq 0$）下，BCFW 移位自洽同样强制 $\kappa_a = \kappa$；在连通开图卡 $\Omega$ 上（度规相容、$\nabla\cdot(R-\tfrac12R_{\mathrm{scal}}g)=0$、$\nabla\cdot T = 0$、$\hbar, \eta > 0$），局域零光锥克劳修斯平衡蕴涵存在常数 $\Lambda \in \mathbb{R}$ 使全图卡满足 $R - \frac{1}{2}R_{\mathrm{scal}}g + \Lambda g = \frac{2\pi}{\hbar\eta}T$；
+4. **四腿软引力子 Ward 等效、旋量螺旋度 BCFW 普适引力耦合与雅各布森局域视界爱因斯坦方程**（[`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)、[`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal)、[`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)）：在四腿动量守恒 $g_1 + g_2 + (m_1 + m_2) = 0$（$m_1 + m_2 \neq 0$，光锥投影非零）下，软 Ward 恒等式直接强制物质与引力子耦合相等 $\kappa_a = \kappa$；在四点无质量旋量螺旋度动量守恒 $\sum_{i=0}^3 p(l_i, r_i) = 0$（尖方括号两两非零且 $\kappa_a \neq 0$）下，BCFW 移位自洽同样强制 $\kappa_a = \kappa$；在四维连通开图卡 $\Omega$ 上，对分量可微的洛伦兹度规 $g$（连同其逆）与分量可微的对称张量场 $R, T$（度规相容、$\nabla\cdot(R-\tfrac12R_{\mathrm{scal}}g)=0$、$\nabla\cdot T = 0$、$\hbar, \eta > 0$），局域零光锥克劳修斯平衡蕴涵存在常数 $\Lambda \in \mathbb{R}$ 使全图卡满足 $R - \frac{1}{2}R_{\mathrm{scal}}g + \Lambda g = \frac{2\pi}{\hbar\eta}T$；
 
 5. **圆周双覆叠换叶、约当—维格纳同点反对易（CAR）、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 与 Dottie 全局不动点收敛**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）：整圈路径提升自 $+1$ 翻号至 $-1$，$N$ 格点约当—维格纳费米算符对每一格点 $i \in \mathrm{Fin}\,N$ 满足同点正则反对易 $c_i c_i^\dagger + c_i^\dagger c_i = \mathbf{1}$；对 $M, r > 0$，各向同性反演 $I_M(r) = \frac{M^2}{4r}$ 保持面积半径 $R_{\mathrm{areal}}(M,r) \ge 2M$ 与共形空间度规；黎曼 $\zeta$ 函数满足经典黎曼猜想 `RiemannHypothesis`（非平凡零点实部恒为 $\frac{1}{2}$）；且任意实初值余弦迭代全局收敛于唯一不动点 $\cos\theta = \theta$。
 :::

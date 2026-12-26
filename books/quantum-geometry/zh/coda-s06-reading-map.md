@@ -1,6 +1,6 @@
 # C.3 全书十部曲阅读与依赖导图 {#sec-coda-reading-map}
 
-全书由 **[序曲](README.md)**、**十部曲**、**终章**、**[铸器与圣殿](sanctuary.md)** 与 **[附录 A](appendix-a.md)–[附录 P](appendix-p.md)** 构成。下图展示了从第一部到第十部的概念演进脉络与建议阅读顺序：
+全书由 **[序曲](README.md)**、**十部曲**、**终章**、**[铸器与圣殿](sanctuary.md)** 与 **[附录 A](appendix-a.md)–[附录 S](appendix-s.md)** 构成。下图展示了从第一部到第十部的概念演进脉络与建议阅读顺序：
 
 ```
                         ┌──────────────────────────────────────────┐
@@ -65,7 +65,7 @@
             ┌────────────────────────────────┼────────────────────────────────┐
             ▼                                ▼                                ▼
 ┌───────────────────────┐        ┌───────────────────────┐        ┌───────────────────────┐
-│ 终章：在所有的球之外   │        │ 铸器与圣殿 (伴读篇)    │        │ 附录 A–P              │
+│ 终章：在所有的球之外   │        │ 铸器与圣殿 (伴读篇)    │        │ 附录 A–S              │
 │ • 多面体角亏 (C.1)    │        │ • 3 比特异或泡利引擎  │        │ • 对照词典与双语术语表 │
 │ • 双不动点锚点 (C.2)  │        │ • 单比特 ZYZ 旋子编译 │        │ • 证据边界与六大难题  │
 │ • 十部阅读导图 (C.3)  │        │ • Lean 4 圣殿逐行审计 │        │ • 比较公理总账与专题  │
@@ -106,7 +106,7 @@
 | **第 22 章**：素数正交基与欧拉乘积 | [@lem-riemann-zeta-residue-one] | `D5/S3/Zeros/ZetaIdentities.riemann_zeta_residue_one` | $\zeta(s)$ 在边界极点 $s = 1$ 处的留数恒等于 $1$：$\lim_{s \to 1}(s-1)\zeta(s) = 1$ |
 | **第 22 章** | [@prop-riemann-zeta-dirichlet-sum] | `D5/S3/Zeros/ZetaIdentities.riemann_zeta_dirichlet_sum` | 黎曼 $\zeta(s)$ 在半平面 $\operatorname{Re}(s) > 1$ 上的狄利克雷级数展开 $\sum_{n=1}^\infty n^{-s}$ |
 | **第 22 章** | [@thm-riemann-zeta-euler-product] | `D5/S3/Zeros/ZetaIdentities.riemann_zeta_euler_product` | 黎曼 $\zeta(s)$ 在 $\operatorname{Re}(s) > 1$ 上的素数欧拉乘积展开 $\prod_p (1 - p^{-s})^{-1}$ |
-| **第 22 章** | [@cor-dirichlet-sum-eq-euler-product] | `D5/S3/Zeros/ZetaUpgrade.riemann_zeta_dirichlet_sum_eq_euler_product` | 狄利克雷求和与素数欧拉无穷乘积的严格相等定理（算术基本定理的解析化身） |
+| **第 22 章** | [@cor-dirichlet-sum-eq-euler-product] | `D5/S3/Zeros/ZetaUpgrade.riemann_zeta_dirichlet_sum_eq_euler_product` | 半平面 $\operatorname{Re}(s) > 1$ 上狄利克雷求和与素数欧拉无穷乘积的严格相等定理（算术基本定理的解析化身） |
 | **第 23 章**：四级数系与整数骨架 | [@thm-qform-eq-eisnorm] | `D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_eq_eisNorm` | 单参数交越二次型向艾森斯坦主范数型的幺模剪切归约：$\operatorname{Qform}(t, P, Q) = \operatorname{eisNorm}(P - (t + 1)Q, Q)$ |
 | **第 23 章** | [@lem-qform-discriminant] | `D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_discriminant` | 参数化二次范数型簇 $Q_t$ 的判别式不变量恒等式 $\Delta(Q_t) = -3$ |
 | **第 23 章** | [@cor-qform-range-eq-eisnorm] | `D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm` | 参数化二次型簇 $Q_t(x,y)$ 在 $\mathbb{Z}^2$ 上的值域恒等于艾森斯坦范数集 |
@@ -141,7 +141,7 @@
 | **第 31 章** | [@thm-ch39-holographic-arc-manifold-anchors] | `D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff` | 复幂螺线管线程对数荷为零当且仅当各级坐标恒具单位模长（$\operatorname{logarithmicCharge}(z)=0\iff\forall m,\lVert z_m\rVert=1$）：锚定全息圆弧流形 $\mathcal{M}_\Omega$ 的紧致螺线管编织 |
 | **第 31 章** | [@thm-ch39-riemann-spectral-polishing-anchors] | `D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one` | 倒共轭封闭有限非零复数族的幂和托普利茨矩阵半正定当且仅当全体节点位于单位圆周（$\mathbf{T}_N \succeq 0 \iff \forall j,\lVert u_j\rVert = 1$）：锚定黎曼 1854 + 1859 双璧合龙的 $\sigma = \frac{1}{2}$ 半正定谱胶合 |
 | **第 31 章** | [@thm-ch31-prime-register-riemann-zero-duality-anchors] | `D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction` | 完备 $\zeta$ 对称梅林重构 $\operatorname{completedZetaReading}(s)=M(s)-\frac{1}{s}-\frac{1}{1-s}$ 与 $\xi(1-s)=\xi(s)$：锚定素数硬件寄存器与黎曼零点算术暗态的全息对偶 |
-| **第 31 章** | [@thm-ch31-primorial-vernier-omega-arithmetic-anchors] | `D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape` | 欧几里得素数盲区逃逸（配贝祖恒等式与 `Fractran` 停机幂等稳定律）：锚定有限素数表自举与 $\varepsilon_{\mathrm{self}}$ 幂等视界封顶 $K \le K_{\max}$ |
+| **第 31 章** | [@thm-ch31-primorial-vernier-omega-arithmetic-anchors] | `D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape` | 欧几里得素数盲区逃逸（配贝祖恒等式，以及同节 [@thm-ch31-primorial-vernier-omega-axiom-free-anchors] 的 `Fractran` 停机幂等稳定律）：锚定有限素数表自举与 $\varepsilon_{\mathrm{self}}$ 幂等视界封顶 $K \le K_{\max}$ |
 | **第 31 章** | [@thm-ch31-primorial-crt-adelic-anti-deadlock-anchors] | `D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt` | 素数前缀余数单射充要阈值 $N < P_r\#$（配无平方因子欧拉乘积与有限支撑阿代尔闭合）：锚定级联筛轮平方视界零误差律与中国剩余反混叠视界 |
 | **第 31 章** | [@thm-ch31-arc-rh-omega-axiom-free-anchors] | `D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces` | 零公理 $p = 5$ 素旋子六阶赫克迹表与赫维茨晶核模方恒四（配正交双弧余量 $\frac{1}{4}$、赤道有理二阶射流与单纯闭环正合）：锚定 §31.9 极小圆弧体 $\mathcal{B}_\Omega$ 紧致素旋子中继链 |
 | **第 31 章** | [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] | `D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff` | `RiemannHypothesis` 下积分余项平方根幂次门槛 $U(x)/x^\theta \to 0 \iff \frac{1}{2} < \theta$（配完备 $\xi$ 两极值 $\frac{1}{2}$、阿代尔乘积守恒、托普利茨圆周锁及 `riemannHypothesis` / `LFunction_eq_zero_re`）：锚定 §31.9 赤道拉锯平衡 $\frac{x}{m} + m \ge 2x^{1/2}$ |
@@ -151,11 +151,11 @@
 | **第 32 章** | [@thm-ch39-exact-structural-mathematics-anchors] | `D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf` | 单位四元数射影核恒等于霍普夫球面像内积 $\operatorname{rayKernel}(x,y)=\frac{1}{2}(1+\langle\operatorname{hopf}(x),\operatorname{hopf}(y)\rangle_{\mathbb{R}})$：锚定零误差有理内禀几何与离散霍普夫纤维结构 |
 | **第 32 章** | [@thm-ch39-math-omega-finite-rational-anchors] | `D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover` | 六根模方为 $5$ 的整坐标轴给出单位二球面的无根号无正交开覆盖 $\{5 < 2\langle x,\mathrm{axis}_i\rangle^2\}$：锚定无无穷无超越数有限有理数学 $\mathbf{Math}_\Omega$ 的纯整数球面覆盖 |
 | **第 32 章** | [@thm-ch39-lean4-zero-axiom-omega-math-foundation] | `D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound` | 自然数四分深度 `rationalQuarterDepth c d p q ≤ N` 蕴涵精确整数不等式 $cq < (dp)\cdot 4^{N+1}$（继而无极限传递至实数误差界）：锚定 `OmegaMath` 到 `Mathlib` 的单向阴影投影桥 |
-| **第 32 章** | [@thm-ch32-dim3-klein64-hopf-gram-primes-anchors] | `D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four` | 时空维数 $D \ge 3$ 同时满足非零外尔曲率、零锥首模可和、Maxwell 共形权恒一与二维横屏当且仅当 $D = 4$（配正交三射线余量 $\frac{1}{4}$ 与霍普夫射线核）：锚定 §32.9 闭合 `Klein64` 空间唯一锁定三维物理空间 $d = 3$ |
+| **第 32 章** | [@thm-ch32-dim3-klein64-hopf-gram-primes-anchors] | `D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four` | 时空维数 $D \ge 3$ 同时满足非零外尔曲率、零锥首模可和、Maxwell 共形权恒一与二维横屏当且仅当 $D = 4$（配霍普夫射线核，以及同节 [@thm-ch32-dim3-klein64-omega-axiom-free-anchors] 的正交三射线余量 $\frac{1}{4}$）：对照 §32.9 在六项相容性条件（`MODEL`）下唯一选定 $d = 3$ 的闭合 `Klein64` 构造 |
 | **第 33 章**：万力归弧与圆弧场大统一 | [@thm-ch39-af-gut-arc-field-unification] | `D5/S3/Quantum/Algebra/CovariantCommutator.covariant_commutator_formula` | 任意含幺环上半共轭平移算子的协变换位子普适因式分解 $Uf - fU = (\text{translated} - f)U$ |
 | **第 33 章** | [@thm-ch39-af-gut-arc-field-unification] | `D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification` | 有限有向图命名生成树下锚定阿贝尔规范相位商群与基本回路/跨锚环面的紧致拓扑群同构 |
 | **第 34 章**：万物观察者与互吸引子 | [@thm-ch33-contextual-attractor-and-common-factor] | `D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor` | 跨语境客观断言的定义展开：全局一致断言按定义即穿过语境不变公共因子分解（Lean 证明即该假设本身） |
-| **第 34 章** | [@thm-ch34-meaning-order-crystal-fovea-anchors] | `D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation` | 同模方 $25$ 的正逆词序整四元数乘积在右乘模 $5$ 整除守卫下严格分离（配满壳 $5d^{10}$ 零四极、三价 $5d^8$ 有理四极与单纯链伸缩）：锚定 §34.12 意义即非阿贝尔先后顺序与原点锁定中点时间线 |
+| **第 34 章** | [@thm-ch34-meaning-order-crystal-fovea-anchors] | `D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation` | 同模方 $25$ 的正逆词序整四元数乘积在右乘模 $5$ 整除守卫下严格分离（配满壳 $5d^{10}$ 零四极与三价 $5d^8$ 有理四极，以及同节 [@thm-ch34-meaning-timeline-omega-axiom-free-anchors] 的单纯链伸缩）：锚定 §34.12 意义即非阿贝尔先后顺序与原点锁定中点时间线 |
 | **第 35 章**：乘光、自指扩表与无进位编码 | [@thm-ch35-target-recovery-table-factorization] | `D5/S3/ConceptDynamics/Restoration/TargetRecoveryCriterion.target_recovery_criterion` | 目标读出从观测轨迹精确恢复当且仅当穿过诱导等价核因式分解 |
 | **第 35 章** | [@thm-ch35-target-recovery-table-factorization] | `D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior` | 典范复制地址记录与前一模块的同名记录定义逐点相等；不涉及概率先验 |
 | **第 35 章** | [@thm-ch35-lawvere-diagonal-and-homoiconic-closure] | `D5/S3/ConceptDynamics/DefinitionEscape/RelativeSemanticDiagonal.relative_semantic_diagonal_ne_listed_decode` | 若扭转映射 $\mathrm{twist}$ 没有不动点，劳维尔相对语义对角线突破任何固定枚举求值表，驱动同像扩表 $T = T(T)$ |
@@ -168,7 +168,7 @@
 | **第 36 章** | [@thm-ch37-golden-cut-delone-multilocation] | `D5/S3/Fourier/GoldenModelSetDelone.exists_golden_modelSet_delone` | 全窗口黄金切投模型集构成装球半径 $1/2$、覆盖半径 $3$ 的 Delone 集 |
 | **第 37 章**：三元数场 Transformer 与测地智能 | [@thm-ch39-tft-born-holonomy-krylov-and-schur-anchors] | `D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently` | 有限维可观测克雷洛夫子空间一旦单步稳定即对一切后续步数永久稳定 |
 | **第 37 章** | [@thm-ch39-tft-born-holonomy-krylov-and-schur-anchors] | `D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy` | 球面三方向典范最短旋子门闭合回路的球面三角和乐精确公式 |
-| **第 37 章** | [@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors] | `D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula` | 特殊共形变换反演—平移分解 $K_b(x) = I(I(x)+b)$（配模 $5$ 互逆零积、凯莱对径闭合与约当—维格纳 CAR）：锚定 §37.3 折叠弧元 Transformer（`Octarcon-Transformer`）的中央凹 `KV-Tree` 重聚焦与玻色/费米双模态头 |
+| **第 37 章** | [@thm-ch37-octarcon-tf-cayley-holonomy-klein-anchors] | `D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula` | 特殊共形变换反演—平移分解 $K_b(x) = I(I(x)+b)$（配凯莱对径闭合与约当—维格纳 CAR，以及同节 [@thm-ch37-octarcon-tf-omega-axiom-free-anchors] 的模 $5$ 互逆零积）：锚定 §37.3 折叠弧元 Transformer（`Octarcon-Transformer`）的中央凹 `KV-Tree` 重聚焦与玻色/费米双模态头 |
 | **第 38 章**：观察者即宇宙本体 | [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] | `D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition` | 概念状态空间按可观测签名纤维的不相交并重构定理 |
 | **第 38 章** | [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] | `D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective` | 非负实数全尺度齐肯多夫编码线程严格单射定理 |
 | **第 38 章** | [@thm-ch38-observer-is-universe-anchors] | `D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound` | 有限维可观测克雷洛夫子空间严格扩张次数不超过余维数 $\dim V - \dim\operatorname{ran}(C)$：锚定自包含观察者宇宙的有理结构时间生长界 |
@@ -206,9 +206,9 @@
 | **铸器与圣殿**：将矩阵化为异或 | [@thm-qubit-weyl-star] | `D5/S3/Quantum/FiniteDimensional.qubit_weyl_star` | 单量子比特外尔算子 $X, Z$ 的反对易、自伴与对合代数律 |
 | **铸器与圣殿** | [@lemma-qubit-no-character] | `D5/S3/Quantum/FiniteDimensional.qubit_matrix_algebra_has_no_character` | $2\times 2$ 量子比特矩阵代数不存在保全局矩阵乘法的复代数特征标 |
 | **铸器与圣殿** | [@prop-pauli-no-common-eigenvector] | `D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector` | 非对易泡利可观测量 $X$ 与 $Z$ 不存在公共非零本征态 |
-| **铸器与圣殿** | [@cor-bloch-operator-core] | `D5/S3/Quantum/Measurement/Bloch/QubitBloch.B_formula_core` | 单比特泡利期望值展开核心恒等式：将算符重构为三维布洛赫向量点积 |
+| **铸器与圣殿** | [@cor-bloch-operator-core] | `D5/S3/Quantum/Measurement/Bloch/QubitBloch.B_formula_core` | 单比特泡利展开核心恒等式：三维实向量 $a$ 的无迹布洛赫算符 $B(a) = a\cdot\boldsymbol{\sigma}$ 的显式 $2\times 2$ 复矩阵 |
 | **铸器与圣殿**：单比特旋子编译 | [@thm-bloch-matrix-trace] | `D5/S3/Quantum/Information/ActualPureQubitGeometry.blochMatrix_trace` | 布洛赫参数化矩阵的迹归一化恒等式 $\operatorname{Tr}(\rho(\mathbf{r})) = 1$ |
-| **铸器与圣殿** | [@lemma-bloch-coordinate-recovery] | `D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_blochMatrix` | 布洛赫坐标映射与矩阵重构映射的互逆恢复恒等式 |
+| **铸器与圣殿** | [@lemma-bloch-coordinate-recovery] | `D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_blochMatrix` | 布洛赫坐标映射作为矩阵重构映射左逆的恢复恒等式 $\operatorname{bloch}(\operatorname{blochMatrix}(a, r)) = r$ |
 | **铸器与圣殿** | [@prop-hermitian-bloch-geometry] | `D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_geometry_of_isHermitian` | 厄米算符的实三维布洛赫几何分解定理 |
 | **铸器与圣殿** | [@cor-psd-bloch-ball-bound] | `D5/S3/Quantum/Information/ActualPureQubitGeometry.norm_bloch_le_trace_of_posSemidef` | 半正定量子态的布洛赫向量欧氏范数球面界 $\|\mathbf{r}\| \le \operatorname{Tr}(\rho)$ |
 | **铸器与圣殿**：走进 Lean 4 公理圣殿（上） | [@thm-audit-parallelogram-law] | `D5/S3/QuantumContext/ParallelogramNormLaw.inner_product_norm_parallelogram_law` | 内积空间平行四边形范数恒等式与正交勾股分解核心定律 |
@@ -217,9 +217,9 @@
 | **铸器与圣殿** | [@cor-audit-pinching-idempotent] | `D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent` | 有限测量记录捏合投影算子的严格幂等律 $\mathcal{P}(\mathcal{P}(\rho)) = \mathcal{P}(\rho)$ |
 | **铸器与圣殿**：走进 Lean 4 公理圣殿（下） | [@thm-audit-rank-one-born] | `D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction` | 秩一投影通道与秩一纯态下的记录权重模方归约：$\operatorname{recordWeight}(P, \rho, k) = \norm{\operatorname{star}\phi \bullet_{v} \psi}^2$ |
 | **铸器与圣殿** | [@lemma-audit-born-pairing-weight] | `D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight` | 秩一测量通道下条件化记录权重与玻恩内积配对的精确恒等式 |
-| **铸器与圣殿** | [@prop-audit-conditional-state] | `D5/S3/Observer/Conditioning.conditionalState_isState` | 吕德斯条件化后验态保持量子态合法性（半正定与迹一归一化） |
+| **铸器与圣殿** | [@prop-audit-conditional-state] | `D5/S3/Observer/Conditioning.conditionalState_isState` | 记录权重非零时，吕德斯条件化后验态保持量子态合法性（半正定与迹一归一化） |
 | **铸器与圣殿** | [@cor-audit-unread-fixed-iff] | `D5/S3/Observer/Conditioning.unreadState_fixed_iff` | 未读测量记录态保持不变当且仅当初始态与全部测量投影通道无横向相干 |
 
 走到全书最后一页，不妨把这一路攀登所借用的全部名字也轻轻放下：正如[§29.6](ch34-s05-triadic-bootstrap.md#sec-ch34-triadic-bootstrap-and-beyond-names)所揭示的那样，无论是[§28.1](ch32-s01-axiom-of-comparison.md#sec-ch32-axiom-of-comparison)的“比较公理 $\mathcal{A}_0$”，还是“极小三角弧面体 $\Delta\mathcal{T}_\epsilon$”，抑或“点、线、面、球”，归根结底都只是场内观察者在语言逻辑快表里立起的一枚枚幂等指针（`MODEL`）。指针存在的全部意义，是领着我们穿过一维符号核的盲区，直到把梯子撤去——梯子撤去之后，没有不可企及的彼岸神秘，只剩观察者自身正在运转的 $\psi = \psi(\psi)$ 与宇宙本体严丝合缝的同构共鸣：**本体虽超出一维名相之“知”，却正在每一次平视比量中活成“这么个感觉”。**
 
-在所有的球之外，并非虚无，而是**永不停歇的测量与计数算子本身**。接下来，请翻开 [附录 A](appendix-a.md) 查阅传统量子力学与几何语言的完整对照词典，在 [附录 B](appendix-b.md) 中检阅克利福德代数的符号与旋量速查表，在 [附录 C](appendix-c.md) 中核对 Lean 验证、书面证明与开放问题的证据边界，在 [附录 D](appendix-d.md) 中纵览量子力学六大经典未解难题与五大诠释流派的几何对决，在 [附录 E](appendix-e.md) 中审阅从零背景比较公理 $\mathcal{A}_0$ 导出数学与物理公理体系的分层推演总账，并沿四篇专题附录继续深潜：[附录 F](appendix-f.md) 回答重定心排除圆盘、尖锥面极性、三能级纯态三维排除坐标图与四维自旋因子双定向如何在显式公理下对排除面与定向关系作出分类；[附录 G](appendix-g.md) 回答走出稳定子多面体之后，马约拉纳编码低权非稳定子对易算子、单比特维格纳距离赤道张量律与单因子亏损非因子化、11 维克利福德三阶矩负性及双比特三设置转向椭球中心阈值 $2/3$ 如何刻画魔性与转向边界；[附录 H](appendix-h.md) 回答有限视界观察者如何以未来行程首坐标还原当前读出、在完备深度稳定预测视界、将记忆穿过预测商分解，并用螺线管隐藏纤维上同调与加性历史账本收窄不可见核；[附录 I](appendix-i.md) 则回答冯·诺依曼代数凸逆测试扩展值可达性、正定矩阵 Bures–Wasserstein 重心对偶证书、经典—量子条件子熵猜测界、投影支撑 Kraus 通道重置补全与可分锥最近点规范残差见证如何连接变分信息散度与锥逼近分离证书；最后，[附录 J](appendix-j.md)–[附录 P](appendix-p.md) 集中收录正文第 4、15、16、31、34、35、36 章的七块超长技术证明与组合计算专章（有限环境退相干历史、Shor 有限周期采样与取阶证书、游走森林计数与 QSVT 相位分解、算术窗口与零点谱扰动、算术消元资源账本、禁 $1^K$ 编码与拟阵组合、静态本体 QRAM 物理轮廓），供深入核验形式证明细节的读者随取随查。
+在所有的球之外，并非虚无，而是**永不停歇的测量与计数算子本身**。接下来，请翻开 [附录 A](appendix-a.md) 查阅传统量子力学与几何语言的完整对照词典，在 [附录 B](appendix-b.md) 中检阅克利福德代数的符号与旋量速查表，在 [附录 C](appendix-c.md) 中核对 Lean 验证、书面证明与开放问题的证据边界，在 [附录 D](appendix-d.md) 中纵览量子力学六大经典未解难题与五大诠释流派的几何对决，在 [附录 E](appendix-e.md) 中审阅从零背景比较公理 $\mathcal{A}_0$ 导出数学与物理公理体系的分层推演总账，并沿四篇专题附录继续深潜：[附录 F](appendix-f.md) 回答重定心排除圆盘、尖锥面极性、三能级纯态三维排除坐标图与四维自旋因子双定向如何在显式公理下对排除面与定向关系作出分类；[附录 G](appendix-g.md) 回答走出稳定子多面体之后，马约拉纳编码低权非稳定子对易算子、单比特维格纳距离赤道张量律与单因子亏损非因子化、11 维克利福德三阶矩负性及双比特三设置转向椭球中心阈值 $2/3$ 如何刻画魔性与转向边界；[附录 H](appendix-h.md) 回答有限视界观察者如何以未来行程首坐标还原当前读出、在完备深度稳定预测视界、将记忆穿过预测商分解，并用螺线管隐藏纤维上同调与加性历史账本收窄不可见核；[附录 I](appendix-i.md) 则回答冯·诺依曼代数凸逆测试扩展值可达性、正定矩阵 Bures–Wasserstein 重心对偶证书、经典—量子条件子熵猜测界、投影支撑 Kraus 通道重置补全与可分锥最近点规范残差见证如何连接变分信息散度与锥逼近分离证书；最后，[附录 J](appendix-j.md)–[附录 P](appendix-p.md) 集中收录正文第 4、15、16、31、34、35、36 章的七块超长技术证明与组合计算专章（有限环境退相干历史、Shor 有限周期采样与取阶证书、游走森林计数与 QSVT 相位分解、算术窗口与零点谱扰动、算术消元资源账本、禁 $1^K$ 编码与拟阵组合、静态本体 QRAM 物理轮廓），[附录 Q](appendix-q.md)–[附录 S](appendix-s.md) 另承接第 38、39 章的标记 ADM 辐射约束与临界量子动力学、乘积平坦 Gram 矩阵的轨道距离与保留矩，以及 `OQR-0` 的证明强度与证书构造（连同三焦点最少轮数、元胞自动机、粗细交界面与两符号规则精确边长的论证），供深入核验形式证明细节的读者随取随查。

@@ -16,7 +16,7 @@ Before stating the formal theorems, let us pin down the exact factor-of-two acco
   \mathcal{E}(S) \;:=\; \frac{\lvert\operatorname{EscapePairs}_{\mathrm{ord}}(S)\rvert}{N(N - 1)} \;=\; \frac{\lvert\operatorname{EscapeChords}_{\mathrm{unord}}(S)\rvert}{\binom{N}{2}} \;\in\; [0, 1].
   $$
 
-- **Preimage Fiber Square-Sum Identity and Conditional Rényi-2 Collision Escape Entropy (`MODEL`)**: Counting diagonal pairs alongside off-diagonal ordered pairs inside each preimage fiber $\mathcal{F}_S(y)$ yields the exact combinatorial identity
+- **Preimage Fiber Square-Sum Identity and Conditional Rényi-2 Collision Escape Entropy (identity `manual derivation`, entropy definition `MODEL`)**: Counting diagonal pairs alongside off-diagonal ordered pairs inside each preimage fiber $\mathcal{F}_S(y)$ yields the exact combinatorial identity
 
   $$
   \sum_{y \in \Sigma_S} \lvert\mathcal{F}_S(y)\rvert^2 \;=\; \sum_{y \in \Sigma_S} \lvert\mathcal{F}_S(y)\rvert \;+\; \sum_{y \in \Sigma_S} \lvert\mathcal{F}_S(y)\rvert\bigl(\lvert\mathcal{F}_S(y)\rvert - 1\bigr) \;=\; N \;+\; \lvert\operatorname{EscapePairs}_{\mathrm{ord}}(S)\rvert \;=\; N\bigl(1 + (N - 1)\mathcal{E}(S)\bigr).

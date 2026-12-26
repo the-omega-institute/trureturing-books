@@ -50,7 +50,7 @@
    这正是矩阵迹恒等式 $\operatorname{Tr}(\mathbf{I}_3 - \mathbf{n}\mathbf{n}^\top) = 3 - \operatorname{Tr}(\mathbf{n}^\top\mathbf{n}) = 2$ 与 $\operatorname{Tr}(\mathbf{n}\mathbf{n}^\top) = 1$ 的几何真身：每根轴自身的横向投影平方长与纵向投影平方深恒满足 $(1 - n_i^2) + n_i^2 = 1$，而在旋转二进制观测方向 $\mathbf{n}$ 时，横向投影平方长在三根轴之间重新调配而总和恒锁死为 $\mathcal{L}_{\mathrm{lines}}(\mathbf{n}) \equiv 2$，纵向投影平方深亦在三根轴之间重新调配而总和独立锁死为 $\mathcal{P}_{\mathrm{point}}(\mathbf{n}) \equiv 1$，在永远残缺的局部视野里兑现了精确的旋转守恒律！
 
 ::: {.theorem #thm-ch38-sightline-coordinate-projection title="视线正交投影算子、主轴坍缩和带符号轴可见数" lean="D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.principal_axis D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.projection_laws D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.visible_count D5/S3/Geometry/ProjectionRange/SightProjectionOperators.SightProjectionOperators.sightline_split"}
-设 $\mathbf v\ne0$ 是 $\mathbb Q$ 或 $\mathbb R$ 上有限坐标标架中的视线向量，$S=\sum_j v_j^2$。第 $i$ 根单位轴在屏上的向量为 $\mathbf e_i-v_i\mathbf v/S$，它与 $\mathbf v$ 正交，平方长度为 $1-v_i^2/S$。纵向权重 $v_i^2/S$ 的总和为 $1$，横向权重的总和为轴数减 $1$。三维时这给出式（38.32.1）的 $2+1=3$，且各轴的屏上长度不能同时保持为 $1$。
+设 $\mathbf v\ne0$ 是任一线性有序域（如 $\mathbb Q$ 或 $\mathbb R$）上有限坐标标架中的视线向量，$S=\sum_j v_j^2$。第 $i$ 根单位轴在屏上的向量为 $\mathbf e_i-v_i\mathbf v/S$，它与 $\mathbf v$ 正交，平方长度为 $1-v_i^2/S$。纵向权重 $v_i^2/S$ 的总和为 $1$，横向权重的总和为轴数减 $1$。三维时这给出式（38.32.1）的 $2+1=3$，且各轴的屏上长度不能同时保持为 $1$。
 
 纵向投影为 $L=\mathbf v\mathbf v^\top/S$，屏投影为 $P=I-L$。两者均对称且幂等，并满足 $LP=PL=0$。$L$ 的像与 $P$ 的核都等于 $\mathbf v$ 张成的直线。在 $d$ 维中，$L$ 的秩和迹均为 $1$，$P$ 的秩和迹均为 $d-1$。因此三维屏投影的秩和迹始终为 $2$，即使斜视时三根轴的屏投影均非零。
 
@@ -127,7 +127,7 @@
 :::
 
 ::: {.theorem #thm-ch38-spherical-coordinate-arc-length title="闭坐标壁的四分圆弧参数化与弧长" lean="D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.wall_eq_arc D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.arc_injective D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.unit_speed D5/S3/Geometry/FiniteGeometry/SphericalCoordinateCounts.SphericalCoordinateCounts.scaled_arc_length"}
-固定一面闭坐标壁。它等于沿两条保留轴作带符号的余弦和正弦参数化在 $[0,\pi/2]$ 上的像。参数化在该区间单射，在整个实轴上的导数模为一。对任意 $R\ge 0$，把参数曲线乘以 $R$ 后，其速度在 $[0,\pi/2]$ 上的积分为 $R\pi/2$。
+固定一面闭坐标壁。它等于沿两条保留轴作带符号的余弦和正弦参数化在 $[0,\pi/2]$ 上的像。参数化在该区间单射，在整个实轴上的导数模为一。对任意 $R\ge 0$，把参数曲线乘以 $R$ 后，其速率在 $[0,\pi/2]$ 上的积分为 $R\pi/2$。
 :::
 
 ::: {.theorem #thm-ch38-spherical-simplex-polar title="球面单形等于其内极对偶的判据" lean="D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff"}
