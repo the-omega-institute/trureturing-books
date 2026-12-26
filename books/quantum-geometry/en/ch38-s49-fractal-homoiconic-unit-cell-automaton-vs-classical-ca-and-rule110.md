@@ -223,7 +223,7 @@ Wolfram's *computational irreducibility* thesis and Cook's Turing-universality t
 
 Align the cell words by bit position. Each column is a Boolean state on the ring, and each bit of a word update reads the same column in three neighboring words.
 
-[§38.59.2.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-word-network-boundary) compares the separate tape model. The tape supplies adjacency and end growth and the controller applies a fixed local rule.
+[§38.59.2.1](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md#ch38-word-network-boundary) gives a separate tape model with adjacency and growth at its ends. Its example of a source that halts while its loaded reference machine keeps running shows why a halt correspondence needs an input encoding and a proof.
 
 ::: {.theorem #thm-ch38-rule110-periodic-columns title="Rule 110 bit-column evolution on a periodic ring" lean="D5/S3/StatisticalMechanics/CellularAutomata/Rule110/PeriodicColumns.read_evolve"}
 Take a periodic ring of any positive length and an initial row of words of any width. Choose a valid bit column. Update the word row synchronously by applying the Rule 110 expression $(C \lor R) \land \neg(L \land C \land R)$ bitwise, with $L$ and $R$ taken from the cyclic left and right neighbors. After any number of steps, the selected bit at every cell equals the value obtained by applying the same number of scalar Rule 110 steps to that column of the initial row.
