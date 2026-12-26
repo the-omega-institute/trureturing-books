@@ -399,7 +399,8 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 - 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
 - 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
-- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种。
+- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种；
+- 换成 $S=\{1,3\}$ 恰好细分的尺度 $\lambda^3=\lambda^2+1$（$\lambda=1.4655\ldots$，见 [@rem-ch38-exact-refinement-of-nested-grids]），上一条里的常数回到 $1$：对任何 $C<1$，都有 $l$ 与 $0\le a<b<1$，满足 $b\ge\lambda^{-l}$ 与 $\lambda^l(b-a)\ge C$，而第 $0$ 至 $l$ 级都不分开两数。
 
 把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
 
@@ -409,7 +410,37 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 *读数串的个数。* 各级读数都随 $x$ 不减，不同的格给出不同的读数串。$[0,1)$ 内部没有第 $0$ 级的格界，第 $l\ge 1$ 级有 $\lfloor\varphi^l\rfloor$ 条，且彼此不重合，所以第 $0$ 至 $N$ 级共有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ 种读数串。由 $L_l=\varphi^l+(-1/\varphi)^l$，$l$ 为奇数时 $\lfloor\varphi^l\rfloor=L_l$，$l\ge 2$ 为偶数时 $\lfloor\varphi^l\rfloor=L_l-1$；再用 $\sum_{l=1}^{N}L_l=L_{N+2}-3$ 即得 $L_{N+2}-2-\lfloor N/2\rfloor$。这个数列收录于 OEIS A020956（下标为 $N+1$）。
 
-文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
+*换成 $\{1,3\}$ 的尺度。* 设 $\lambda>1$ 满足 $\lambda^3=\lambda^2+1$，记 $u=1/\lambda$，则 $u^3=1-u$。多项式 $z^3+z-1$ 没有有理根，所以 $1,u,u^2$ 在 $\mathbb{Q}$ 上线性无关。和黄金情形一样，把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便是 $X=\{m\lambda^t: m\ge1,\ t\ge0\}$ 中小于 $\lambda^l$ 的点。只需证明：对任何 $0<\varepsilon<u^2$，有任意大的整数 $n$，使 $(n+\varepsilon,n+1)$ 里没有 $X$ 的点。这时取 $l$ 使 $\lambda^l>n+1$，再取 $a=(n+\varepsilon)/\lambda^l$ 与 $b=(n+1-\varepsilon)/\lambda^l$，两数在第 $0$ 至 $l$ 级都同格，而 $\lambda^l(b-a)=1-2\varepsilon$。下面 $\{\cdot\}$ 表示小数部分。
+
+*各级的判别。* 写 $u^t=a_t+b_tu+c_tu^2$，$a_t,b_t,c_t$ 为整数。由 $u^3=1-u$ 得 $(a_{t+1},b_{t+1},c_{t+1})=(c_t,\ a_t-c_t,\ b_t)$，于是 $t=2,\dots,8$ 时 $(b_t,c_t)$ 依次为 $(0,1)$、$(-1,0)$、$(1,-1)$、$(1,1)$、$(-2,1)$、$(0,-2)$、$(3,0)$，$t\le 8$ 时 $c_t=0$ 的只有 $t=0,1,3,8$。对整数 $n\ge1$ 记 $x=\{nu\}$、$y=\{nu^2\}$，则 $nu^t$ 与 $b_tx+c_ty$ 相差一个整数。设 $t\ge1$。$(n,n+1)$ 内有 $\lambda^t$ 的倍数，当且仅当有整数 $m$ 满足 $nu^t<m<nu^t+u^t$，也就是 $\{nu^t\}>1-u^t$；这样的倍数至多一个，到 $n$ 的距离是 $\lambda^t(1-\{nu^t\})$。
+
+*引理：$c_t=0$ 当且仅当 $t\in\{0,1,3,8\}$。* 由 $u^8=-2+3u=1+3(u-1)$ 得 $u^{r+8s}=\sum_{k}\binom{s}{k}3^k\,u^r(u-1)^k$。记 $d_{r,k}$ 为 $u^r(u-1)^k$ 按 $1,u,u^2$ 展开时 $u^2$ 的系数，则 $c_{r+8s}=\sum_k\binom{s}{k}3^kd_{r,k}$，特别地 $c_{r+8s}\equiv c_r\pmod 3$。$r=2,4,5,6,7$ 时 $c_r=1,-1,1,1,-2$ 不被 $3$ 整除，$c_{r+8s}\ne0$。$r=1,3$ 时 $d_{r,0}=0$，$d_{1,1}=1$，$d_{3,1}=-1$；用 $\binom{s}{k}=\frac{s}{k}\binom{s-1}{k-1}$ 得
+
+$$
+c_{r+8s}=3s\Bigl[d_{r,1}+\sum_{k\ge2}\frac{3^{k-1}}{k}\binom{s-1}{k-1}d_{r,k}\Bigr].
+$$
+
+$k\ge2$ 时 $3^{k-1}/k$ 写成既约分数，分子被 $3$ 整除而分母不被 $3$ 整除，所以 $s\ge1$ 时方括号里是 $\pm1$ 加上一个这样的有理数，不为零：$c_{r+8s}$ 只在 $s=0$ 时为零。$r=0$ 时 $d_{0,0}=d_{0,1}=0$，$d_{0,2}=1$，又由 $(u-1)^3=2u-3u^2$ 得 $d_{0,3}=-3$；用 $\binom{s}{k}=\frac{s(s-1)}{k(k-1)}\binom{s-2}{k-2}$ 得
+
+$$
+c_{8s}=\frac{9s(s-1)}{2}\Bigl[1-3(s-2)+\sum_{k\ge4}\frac{2\cdot3^{k-2}}{k(k-1)}\binom{s-2}{k-2}d_{0,k}\Bigr].
+$$
+
+$k\ge4$ 时 $\frac{2\cdot3^{k-2}}{k(k-1)}$ 的既约分子同样被 $3$ 整除、分母不被 $3$ 整除，所以 $s\ge2$ 时方括号不为零：$c_{8s}$ 只在 $s=0,1$ 时为零。
+
+*左端只留一条格界。* 记 $\delta=\varepsilon u^3$，则 $\delta<u^5$。设整数 $n$ 满足 $0<x<\delta$。第 $1$ 级：$\{nu\}=x<u^3=1-u$，格内没有 $\lambda$ 的倍数。第 $3$ 级：$\{nu^3\}=\{n-nu\}=1-x>1-u^3$，格内有一个 $\lambda^3$ 的倍数，离 $n$ 为 $\lambda^3x<\varepsilon$。第 $8$ 级：$\{nu^8\}=\{3x\}=3x<3u^3=1-u^8$，没有。其余各级 $t\ge2$ 都有 $c_t\ne0$。在带 $\{(x,y)\in[0,1)^2: 0<x<\delta\}$ 上，记 $W_t$ 为满足 $\{b_tx+c_ty\}>1-u^t$ 的点集。固定 $x$ 时，$y\mapsto\{c_ty+b_tx\}$ 保持圆周上的长度，所以 $W_t$ 在这个 $x$ 处的截口长为 $u^t$。$W_2$ 的截口是 $(1-u^2,1)$。$W_5$ 的截口 $(1-u^5-x,\,1-x)$ 落在其中，因为 $x<u^3=u^2-u^5$；$W_6$ 的截口由 $\{y-2x\}>1-u^6$ 给出，除落在 $[0,2x)$ 里的一段外也落在其中。于是带上不属于任何 $W_t$（$t\ge2$，$t\ne3,8$）的点集 $G$，在 $x$ 处的截口长至少为
+
+$$
+1-u^2-2x-u^4-u^7-\sum_{t\ge9}u^t=u^5-2x .
+$$
+
+这里 $\sum_{t\ge9}u^t=u^9/(1-u)=u^6$，而把各次幂用 $u^3=1-u$ 化到 $1,u,u^2$，即得 $1-u^2-u^4-u^6-u^7=u^5$。所以 $G$ 的面积至少为 $\delta(u^5-\delta)>0$。
+
+*取出整数。* 只用 $t<T$ 的 $W_t$ 定义的点集 $G_T\supseteq G$ 是有限个多边形的并。$1,u,u^2$ 线性无关，按 Weyl（1916）的均匀分布定理，点 $(\{nu\},\{nu^2\})$ 在 $[0,1)^2$ 中均匀分布，所以 $n\le N$ 中落进 $G_T$ 的至少有 $\bigl(\delta(u^5-\delta)-o(1)\bigr)N$ 个。另一方面，每个不超过 $N+1$ 的 $m\lambda^t$ 至多落在一格里，所以 $n\le N$ 中格内有某条 $t\ge T$ 级格界的，至多 $\sum_{t\ge T}(N+1)u^t=(N+1)u^{T-3}$ 个。取 $T$ 使 $u^{T-3}<\delta(u^5-\delta)/2$，则随 $N$ 增大，有越来越多的 $n$ 同时满足 $0<x<\delta$，且格内除那个 $\lambda^3$ 的倍数外没有别的格界。对这样的 $n$，$(n+\varepsilon,n+1)$ 里没有 $X$ 的点，结论得证。例如 $(894,895)$ 里只有 $284\lambda^3=894.0033\ldots$ 一条格界，$(41653,41654)$ 里只有 $13232\lambda^3=41653.00004\ldots$ 一条（计算机辅助的证明：两个不共用代码的程序用有理数区间逐级判别）。
+
+*其余尺度。* 尺度是 $\varphi$ 的 $g$ 次方根时（$S=\{g,2g\}$），格界包含黄金情形的全部格界，所以常数不超过 $\varphi^2/3$；是否相等未定。其余恰好细分的尺度，常数是多少未定。
+
+文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956). Weyl, H. 1916. “Über die Gleichverteilung von Zahlen mod. Eins.” *Mathematische Annalen* 77 (3): 313–352. [doi:10.1007/BF01475864](https://doi.org/10.1007/BF01475864).
 
 ## H.11 旋转不变扩散的自主投影与平衡律分类 {#sec-appendix-h-autonomous-projection}
 
