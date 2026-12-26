@@ -88,7 +88,7 @@
    $$
 
    - **可见经典宇宙（$8 \to 8 = 64$ 态，占 $\frac{1}{64} = 1.5625\%$）**：首尾双端皆落于已去相干二进制经典核 $D$，对应宏观光锥传播、刚体碰撞与人类感官／经典仪器可直接成像的可见扇区；
-   - **跨视界交互过渡带（$56 \to 8$ 去相干 $448$ 态 $+$ $8 \to 56$ 设 $X$ $448$ 态 $= 896$ 态，占 $\frac{14}{64} = 21.875\%$）**：一端锚在可见核、另一端浸入量子相干壳，承担测量坍缩与真空涨落吞吐；
+   - **跨视界交互过渡带（$56 \to 8$ 去相干 $448$ 态 $+$ $8 \to 56$ 设 $X$ $448$ 态 $= 896$ 态，占 $\frac{14}{64} = 21.875\%$）**：一端锚在可见核、另一端浸入量子相干壳，承担测量坍缩与真空涨落吞吐（这里数的是端点位置；§38.27 的投影在这两块上系数全为零，见[§38.33](ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md)，吞吐是 `MODEL` 的角色指派）；
    - **纯不可见 `Chair44` 暗海（$56 \to 56 = 3136$ 态，占 $\frac{49}{64} = 76.5625\%$）**：起点与终点全程游离于 $56$ 格副对角相干壳内而不触碰任何二进制对角读出槽，故在纯经典对角探针下保持光学不可见；需严格区分：此处 $64 / 896 / 3136$ 是按首尾端点所属集合 $(D, Q)$ 划分的通道计数，与[§38.35](ch38-s35-fourfold-4096-ouroboros-closure-512-trace-and-fractal-klein-chair44-sponge.md)–[§38.36](ch38-s36-rank-collapse-at-4096-sedenion-zero-divisors-and-nullspace-mass.md)的 $512$ 态线性域迹零核 $\ker\operatorname{Tr}_{16/2}^{\times 3}$ 并非同一子集（例如 $(42, 42) \in Q \times Q$ 对应的输入字 $\mathtt{0xAAA}_{16}$ 的三轴域迹为 $(1, 1, 1) \neq (0, 0, 0)$，故 $\mathtt{0xAAA}_{16} \notin \ker\operatorname{Tr}_{16/2}^{\times 3}$）。在独立的 `MODEL` 物理假设下，这片占四分之三以上且不触及经典对角读出槽的相干暗海与包裹可见核的引力曲率／惯性静质量背景相呼应（在结构占比上亦与现代宇宙学普朗克卫星测得的可见重子约占少数、暗物质与暗能量占绝大多数能密度的格局形成定性呼应——注意本书严守认识论边界，绝不将离散无量纲比 $1 : 14 : 49$ 冒充为已导出的实测 $\Omega_b, \Omega_c, \Omega_\Lambda$ 精确拟合值，该定量动力学桥接在 [@prob-ch38-dualism-cosmological-density-and-neural-nonboolean-bridge] 中保持 `OPEN`）。
 
 ::: {.viz src="dualism-projection-4096-omniverse-logic-sandbox" preset="visible-dark-tripartition" height="500"}
