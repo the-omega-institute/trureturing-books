@@ -24,7 +24,7 @@
 ::: {.theorem #thm-ch39-fiber-reconstruction-and-zeckendorf-thread title="概念读出依值纤维分解、齐肯多夫实数全线程单射重构与无相邻一自动机定理" lean="D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"}
 在 `trureturing` 冻结的概念纤维分解、观察者黄金实数线程与二元齐肯多夫自动机模块中，以下三项重构与语法刻画定理同时成立：
 
-1. **任意概念读出下的全源空间依值纤维无余项分解**（[`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)）：设 $X$ 为任意对象类型，$B$ 为任意读出坐标类型，$q_C : \operatorname{Concept}(X, B)$（即 $q_C : X \to B$）为任意概念读出映射，对每个坐标 $b \in B$ 记证明相关的读出纤维为 $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(x : X \mapsto q_C(x) = b)$。则源类型 $X$ 与其全体读出纤维的依值直和之间存在显式类型等价：
+1. **任意概念读出下的全源空间依值纤维无余项分解**（[`concept_fiber_decomposition`](lean:D5/S3/ConceptDynamics/ConceptFiberDecomposition.concept_fiber_decomposition)）：设 $X$ 为任意对象类型，$B$ 为任意读出坐标类型，$q_C : \operatorname{Concept}(X, B)$（即 $q_C : X \to B$）为任意概念读出映射，对每个坐标 $b \in B$ 记证明相关的读出纤维为 $\operatorname{ConceptFiber}(q_C, b) := \operatorname{PSigma}(x : X \mapsto q_C(x) = b)$。则源类型 $X$ 与其全体读出纤维的依值直和之间存在类型等价：
 
    $$
    \operatorname{Nonempty}\!\left(X \;\simeq\; \sum_{b : B} \operatorname{ConceptFiber}(q_C, b)\right);
@@ -71,7 +71,7 @@
 
 第 1 款的充分性就是瑞利的命题，因为只要 $\beta$ 满足那个方程，它的正整数次幂就都是无理数。必要性这样看：把第 $l$ 级的格长放大为 $1$，第 $l-s$ 级的格界便是 $\beta^s$ 的整数倍。可以找到整数 $x\ge2$，使有理的 $\beta^s$ 都没有倍数落进 $(x-1,x)$ 与 $(x,x+1)$，而每个无理的 $\beta^s$ 在这两格里合起来恰有一个倍数。两格各要一条，无理的 $\beta^s$ 就恰有两个；再数一长段里的格界，并排除有理的 $\beta^s$，便得到那个方程。
 
-取 $\beta=\frac32$ 试算：放大后前两级的格界是 $1.5, 3, 4.5,\dots$ 与 $2.25, 4.5,\dots$，$(3,4)$ 里一条也没有，$(4,5)$ 里却重合了两条。隔级看则另有尺度，$\{1,3\}$ 配的是 $\beta^3=\beta^2+1$ 的实根 $1.4655\ldots$。所以黄金比管的是前两级的恰好细分，不是分开两数：对任何 $\beta>1$，$\beta^l(b-a)\ge1$ 都保证第 $l$ 级分开 $a$ 与 $b$。换成其余能恰好细分的尺度，前面的常数 $\varphi^2/3$ 该改为多少，仍未确定；这些结论也不说明观察者为何要这样细分。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/exact-refinement-of-nested-grids.md)
+取 $\beta=\frac32$ 试算：放大后前两级的格界是 $1.5, 3, 4.5,\dots$ 与 $2.25, 4.5,\dots$，$(3,4)$ 里一条也没有，$(4,5)$ 里却重合了两条。隔级看则另有尺度，$\{1,3\}$ 配的是 $\beta^3=\beta^2+1$ 的实根 $1.4655\ldots$。所以黄金比管的是前两级的恰好细分，不是分开两数：对任何 $\beta>1$，$\beta^l(b-a)\ge1$ 都保证第 $l$ 级分开 $a$ 与 $b$。换成这个 $\{1,3\}$ 的尺度，对一切 $l$ 都适用的最小常数便从 $\varphi^2/3$ 回到 $1$：有任意靠后的格，内部只有一条格界，而且紧贴格的左端，前面各级帮不上忙（`手工推导`，见[附录 H.10](appendix-h.md#sec-appendix-h-golden-readout-levels)）。尺度是 $\varphi$ 的 $g$ 次方根时，这个常数不超过 $\varphi^2/3$，是否相等未定；其余能恰好细分的尺度，常数是多少也未定。这些结论也不说明观察者为何要这样细分。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/exact-refinement-of-nested-grids.md)
 
 现在，请把 [@thm-ch39-fiber-reconstruction-and-zeckendorf-thread] 的三束强光聚焦回我们的切投模型集宇宙（`MODEL`（模型诠释）），见证全书教学脚手架的一次彻底倒转！
 

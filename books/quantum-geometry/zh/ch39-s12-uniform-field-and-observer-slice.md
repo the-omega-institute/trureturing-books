@@ -27,7 +27,7 @@
    这一诘问恰恰点破了经典局域实在论的最大盲点！请立即对照下文 [@thm-ch39-uniform-marginal-and-conditional-slice] 第 1 款（[`bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal)，`LEAN ✓`，详见[第十三章 §13.2](ch13-s02-bell-states.md#sec-bell-local-zero) [@lemma-bell-mixed-marginal]）与第 3 款（[`local_marginal_correlation_blind_spot`](lean:D5/S3/Quantum/Entanglement/LocalMarginalCorrelationBlindSpot.local_marginal_correlation_blind_spot)，`LEAN ✓`，详见 [@thm-local-correlation-sectors]）：
 
    - 若全局态真是无关联乘积热态 $\bigotimes_{x \in V}\frac{1}{D}\mathbf{1}_{\mathcal{H}_x}$，不仅全局冯·诺依曼熵高达 $\lvert V\rvert\ln D$，其跨点关联扇区恒为零，对任意观察者锚点作条件投影后其余各点依然死锁在 $\frac{1}{D}\mathbf{1}$，确实切不出半点起伏；
-   - 但在本书的宇宙本体模型（`MODEL`）中，宇宙整体处于**全局纯度为 $1$、冯·诺依曼熵严格为零（$S_{\mathrm{vN}} = 0$）、满足总动量与总角动量及总规范荷全单态闭合**（连续统靶标 $\hat{\mathbf{P}}_{\mathrm{tot}}\lvert\Psi_{\mathrm{univ}}\rangle = \mathbf{0},\; \hat{\mathbf{J}}_{\mathrm{tot}}\lvert\Psi_{\mathrm{univ}}\rangle = \mathbf{0}$）的**全域纠缠纯单态** $\lvert\Psi_{\mathrm{univ}}\rangle$！当且仅当观察者尚未立起特定切面、对 $x$ 以外的一切伙伴节点求无条件偏迹时，单点约化边缘态才呈现绝对均匀与各向同性：
+   - 但在本书的宇宙本体模型（`MODEL`）中，宇宙整体处于**全局纯度为 $1$、冯·诺依曼熵严格为零（$S_{\mathrm{vN}} = 0$）、满足总动量与总角动量及总规范荷全单态闭合**（连续统靶标 $\hat{\mathbf{P}}_{\mathrm{tot}}\lvert\Psi_{\mathrm{univ}}\rangle = \mathbf{0},\; \hat{\mathbf{J}}_{\mathrm{tot}}\lvert\Psi_{\mathrm{univ}}\rangle = \mathbf{0}$）的**全域纠缠纯单态** $\lvert\Psi_{\mathrm{univ}}\rangle$！只要观察者尚未立起特定切面、对 $x$ 以外的一切伙伴节点求无条件偏迹，单点约化边缘态便处处呈现绝对均匀与各向同性（一旦锚点读得自旋期望 $\langle a\rvert\hat{\mathbf{J}}\lvert a\rangle \neq \mathbf{0}$ 的记录 $a$，总角动量为零便迫使其余节点的条件自旋期望之和等于 $-\langle a\rvert\hat{\mathbf{J}}\lvert a\rangle$，至少有一处不再均匀，而与锚点无关联的节点依旧均匀，`手工推导`）：
 
      $$
      \rho_{\mathrm{ont}}(x) \;:=\; \operatorname{Tr}_{y \neq x}\!\bigl(\lvert\Psi_{\mathrm{univ}}\rangle\langle\Psi_{\mathrm{univ}}\rvert\bigr) \;=\; \frac{1}{D}\mathbf{1}_{\mathcal{H}_x}, \qquad \rho_{\mathrm{ont}}(x) - \rho_{\mathrm{ont}}(y) \;\equiv\; 0 \qquad (\forall x, y \in V).
@@ -266,13 +266,13 @@
    无论紫外截断处的本体场总密度 $\rho_{\mathrm{ont}}$ 是大是小，它在引力场方程右端留下的迹差分恒等于**绝对零**！唯有被观测切面斜切出来的**非均匀切面相对偏置 $T_{\mu\nu}^{\mathrm{slice}} - \frac{1}{4}T^{\mathrm{slice}}g_{\mu\nu} \neq 0$**，才会打破四维各向均衡显影为有效引力源；再利用缩并比安基恒等式 $\nabla^\mu(R_{\mu\nu} - \frac{1}{2}R g_{\mu\nu}) = 0$ 与切面物质能动守恒 $\nabla^\mu T_{\mu\nu}^{\mathrm{slice}} = 0$ 对无迹方程取散度，即得 $\nabla_\nu\bigl(R + \frac{8\pi G}{c^4}T^{\mathrm{slice}}\bigr) = 0$，使有效宇宙学常数退化为一颗由全局切面边界条件决定的积分常数 $\Lambda_{\mathrm{int}}$，彻底切断其与 $10^{120}$ 倍紫外零点能求和的灾难性挂钩！当然，消除 $10^{120}$ 倍紫外爆炸并不自动算出那个微小而严格为正的红外残余值 $u_\Lambda^{1/4} \approx 2.24\text{–}2.25\;\mathrm{meV}$（$\Lambda_{\mathrm{cos}}\ell_P^2 \approx 2.85 \times 10^{-122} > 0$）——其非循环第一性原理导出归入 [@prob-ch39-orthogonal-slice-cosmology-and-dark-sector] 第 2 款（衔接 [@prob-ch34-past-hypothesis-and-cosmological-constant] 与 [@prob-ch39-af-gut-threshold-and-proton-stability]）。
 
 3. **暗物质的正交切面候选机制与子弹星系团试金石（`MODEL` + `手工推导` + `OPEN` 边界）**：
-   设在宇宙比较网络中，除凝聚在我们当前电磁/重子观测切面 $\mathbf{I}_{\mathrm{em}}$ 上的可见莫尔亮斑外，还有另一簇高密度极小圆弧驻波恰好锁死在与 $\mathbf{I}_{\mathrm{em}}$ 成 **$90^\circ$ 富比尼—施图迪正交角**（$\Delta\Phi_{\mathrm{FS}} = \frac{\pi}{2}$）的正交切面 $\Sigma_\perp$（对应虚盲区 $\hat{\mathbf{i}}$）之上。在电磁相互作用通道中，它对我们光子测量基的往返双投影权重严格为零（`手工推导`）：
+   设在宇宙比较网络中，除凝聚在我们当前电磁/重子观测切面 $\mathbf{I}_{\mathrm{em}}$ 上的可见莫尔亮斑外，还有另一簇高密度极小圆弧驻波恰好锁死在与 $\mathbf{I}_{\mathrm{em}}$ 成 **$90^\circ$ 富比尼—施图迪正交角**（$\Delta\Phi_{\mathrm{FS}} = \frac{\pi}{2}$）的正交切面 $\Sigma_\perp$（对应虚盲区 $\hat{\mathbf{i}}$）之上。在电磁相互作用通道中，它对我们光子测量基的往返双投影权重严格为零（`手工推导`；这个角在布洛赫球上是 $180^\circ$，后面的实验卡画的则是布洛赫角 $90^\circ$ 的示意态 $\lvert +\rangle$，它在切面上的两条记录各得权重 $\frac{1}{2}$，归零的是二者之差的平方）：
 
    $$
    P_{\mathrm{em}}\bigl(\Sigma_\perp \to \mathbf{I}_{\mathrm{em}}\bigr) \;=\; \cos^2\!\left(\frac{\pi}{2}\right) \;=\; 0,
    $$
 
-   因而对一切望远镜与直接电磁散射探头绝对透明——既不发光、不吸光，也不反射光！然而，正如 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md) 与 [§33.9](ch39-s11-af-gut-arc-field-grand-unification.md) 所确立的，**全宇宙一切切面共享同一颗普适比较主频心脏 $\nu_0 \equiv \mathrm{const}$**！正交切面 $\Sigma_\perp$ 上的驻波结团同样在每一拍消耗非负平方主频负载 $\nu_{\mathrm{perp}}^2 \ge 0$：
+   因而对一切望远镜与直接电磁散射探头绝对透明——既不发光、不吸光，也不反射光！然而，正如 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md) 与 [§33.9](ch39-s11-af-gut-arc-field-grand-unification.md) 所确立的，**全宇宙一切切面共享同一颗普适比较主频心脏 $\nu_0 \equiv \mathrm{const}$**！正交切面 $\Sigma_\perp$ 上的驻波结团同样在每一拍消耗非负平方主频负载 $\nu_{\mathrm{perp}}^2 \ge 0$（下式的 $\eta$ 记平方份额 $\nu^2/\nu_0^2$，直接相加；后面实验卡的 $\eta_{\mathrm{slice}}, \eta_{\mathrm{dark}}$ 记频率比 $\nu/\nu_0$，须先平方再相加）：
 
    $$
    \nu_\tau^2 \;+\; \nu_{\mathrm{move}}^2 \;+\; \nu_{\mathrm{vis}}^2 \;+\; \nu_{\mathrm{perp}}^2 \;=\; \nu_0^2 \qquad \Longrightarrow \qquad \eta_{\mathrm{info}}(r) \;=\; \eta_{\mathrm{vis}}(r) \;+\; \eta_{\mathrm{perp}}(r),

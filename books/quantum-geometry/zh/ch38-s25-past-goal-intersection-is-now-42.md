@@ -150,7 +150,7 @@ $$
 | :--- | :--- | :--- | :---: | :--- |
 | **0. 双 $2^3$ 平面求交** | $4^3 = 64$ 中 $\mathcal{P}_0 \cap \mathcal{G}_1$ 与 $\mathtt{[q_3 \mid d_3]}$ 互补 | $\mathtt{222}_4 = \mathtt{101010}_2 = 8\times 5 + 2 = \mathbf{42}$（对径 $21$，密度 $\frac{1}{2}$） | 无单位纯组合 | `手工推导` / `NUM` + `MODEL` |
 | **1. 泡利 `No-11` 上确界** | $\Omega_{64}$ 中 `(w & (w >> 1)) == 0` 合法集 $\mathcal{Z}_{64}$ | $\lvert\mathcal{Z}_{64}\rvert = 21$，$\max\mathcal{Z}_{64} = \mathbf{42} = 34 + 8$，$4\times 42 = 13^2 - 1$ | 无单位纯组合 | `LEAN ✓` 锚定 + `NUM` |
-| **2. 最小单位分数缺口** | $2 \le a \le b \le c$ 且 $\frac{1}{a}+\frac{1}{b}+\frac{1}{c} < 1$ | $\mathbf{42} = 2\times 3\times 7$，$\delta_{\min} = 1 - (\frac{1}{2}+\frac{1}{3}+\frac{1}{7}) = \mathbf{\frac{1}{42}}$ | 无单位纯数论 | `LEAN ✓` 锚定 + `NUM` |
+| **2. 最小单位分数缺口** | $2 \le a \le b \le c$ 且 $\frac{1}{a}+\frac{1}{b}+\frac{1}{c} < 1$ | $\mathbf{42} = 2\times 3\times 7$，$\delta_{\min} = 1 - (\frac{1}{2}+\frac{1}{3}+\frac{1}{7}) = \mathbf{\frac{1}{42}}$ | 无单位纯数论 | 唯一素因子分解 `LEAN ✓` 锚定；最小缺口 `手工推导` / `NUM` |
 | **3. 完备二元括号树** | $6$ 因子有序二元括号树／$10$ 步非负闭合路径 | $C_5 = \frac{1}{5+1}\binom{10}{5} = \frac{252}{6} = \mathbf{42}$ | 无单位纯组合 | `手工推导` / `NUM` + `MODEL` |
 | **4. 本源不动点角度基底** | $\cos\theta^* = \theta^*$ 转常规 $360^\circ$ 度制 $\frac{180}{\pi}\theta^*$ | $\frac{46{,}557}{1{,}100} < \mathrm{deg}(\theta^*) < \frac{47{,}286}{1{,}115} \implies \lfloor\mathrm{deg}(\theta^*)\rfloor = \mathbf{42}$ | **依赖 $360^\circ$ 约定** | `LEAN ✓` 锚定 + `NUM` + `MODEL` |
 | **5. 三次整数范数壳** | $\mathbb{Z}^3$ 上 $x^3 + y^3 + z^3 = N$（$42 \equiv 6 \pmod 9$） | $17$ 位三元组至多 $51$ 位立方正负精确对消 $= \mathbf{42}$ | 无单位纯数论 | `手工推导` / `NUM` |
