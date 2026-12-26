@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9d547a219da29d79cca6a84fe71840230b78f3dc",
-  "pinned_at": "2026-12-25T23:15:28Z",
+  "commit": "09a57375ddf9dd00ab0877607b02050b6f124368",
+  "pinned_at": "2026-12-25T23:52:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -544,6 +544,62 @@
       "statement_id": "sha256:2b5444983a4e59a4afce1dee4c5d93a92168610159dde3f97dff398a4ed5a8a1",
       "line": 35,
       "signature": "theorem power_sums_determine_split_characteristic_polynomial {K : Type*} [Field K] [CharZero K] {n : ℕ} (x y : Fin n → K) (hPower : ∀ k < n, ∑ i, x i ^ (k + 1) = ∑ i, y i ^ (k + 1)) : (∏ i, (X - C (x i))) = ∏ i, (X - C (y i))"
+    },
+    "D5/S0/Rewriting/TypedSK.derives_iff": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.derives_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 114,
+      "signature": "theorem derives_iff (Γ : List Ty) (a : Ty) : Derives Γ a ↔ ∃ t, infer Γ t = some a",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.erasure_boundary": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.erasure_boundary",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 188,
+      "signature": "theorem erasure_boundary.{w} (Γ : List Ty) (a : Ty) : infer Γ (identity a) = some (arr a a) ∧ ∃ u v, (∀ (O : Sort w) (observe : Raw → O), observe (erase u) = observe (erase (identity a)) ∧ observe (erase v) = observe (erase (identity a))) ∧ infer Γ u = some (arr (arr a a) (arr a a)) ∧ arr a a ≠ arr (arr a a) (arr a a) ∧ infer Γ v = none",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.infer_iff": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.infer_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 84,
+      "signature": "theorem infer_iff (Γ : List Ty) (t : Term) (a : Ty) : infer Γ t = some a ↔ HasType Γ t a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.preservation": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.preservation",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 165,
+      "signature": "theorem preservation (Γ : List Ty) (t u : Term) (a : Ty) : Step t u → infer Γ t = some a → infer Γ u = some a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSK.same_type_application": {
+      "module": "D5/S0/Rewriting/TypedSK",
+      "name": "D5.S0.Rewriting.TypedSK.same_type_application",
+      "kind": "theorem",
+      "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
+      "line": 176,
+      "signature": "theorem same_type_application (Γ : List Ty) (f x : Term) : infer Γ f = infer Γ x → infer Γ (app f x) = none",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S0/Tower/Champions/GoldenPermanentSurvivors.golden_known_closed_preperiodic_carrier_subset": {
       "module": "D5/S0/Tower/Champions/GoldenPermanentSurvivors",
