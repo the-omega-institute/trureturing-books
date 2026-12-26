@@ -811,6 +811,28 @@ The full proof is checked by the Lean kernel.
 
 The visit bound counts the table operations listed above. Group construction, index generation, candidate collection and reduction, coordinate computations, and arithmetic bit costs are separate.
 
+When nearby rows differ on few axes, choose the differences along a tree on the row indices. Root it and number the rows so that each parent precedes its children.
+
+::: {.theorem #thm-ch38-tree-fill-ticks lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.tree_rectangle_tick_spec" title="Tree-edge differences preserve exact fill ticks"}
+Use the same nonempty enumeration of the entire cover as in [@thm-ch38-compact-fill-ticks]. The tree table returns the same result as the grouped score evaluator. Under the hypotheses of [@thm-ch38-grouped-exact-fill-tick], this gives the earliest attainable full tick. The table has
+$$
+B_{\mathcal T}=\prod_{e=(S_e,T_e)\in E(\mathcal T)}\bigl(1+\lfloor r/2\rfloor\,|S_e\triangle T_e|\bigr)
+$$
+positions, where each factor uses the two rows at its edge's endpoints. Initialization, the group directories and outputs, the line scans, and the final read visit at most $(6g+2)B_{\mathcal T}$ positions for $g$ membership groups.
+:::
+
+::: {.proof}
+Keep the orientation at the root from [@thm-ch38-compact-fill-ticks]. Store half the parent-minus-child difference of the oriented coordinates on each edge. These differences and the root coordinate recover all coordinates by following the tree. At fixed differences, raising the root raises every row score, so keep the largest reachable root coordinate.
+
+A unit group step changes an edge by $-1$, $0$, or $1$. It changes that edge only when the two rows disagree on membership of the group. An edge's lower and upper limits sum the capacities of the groups stepping in the corresponding directions. Their difference is $\lfloor r/2\rfloor|S\triangle T|$. For each nonzero group step, reflect the decreasing coordinates in their own intervals. The reflected box splits into lines with each active coordinate increasing by one. The same clipped window then considers exactly the reachable predecessors, and the root coordinate increases by the chosen multiplicity. A zero step keeps the edge cell and adds the full group capacity to the root. Each table has one initialization and one final read, with at most six passes per group.
+
+The visit count leaves tree selection, grouping, index generation, coordinate work, candidate collection and reduction, and arithmetic bit costs separate. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch38-tree-fill-tick-path lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.path_rectangle" title="A path uses 48 cells where every star needs at least 60"}
+Take left margins all one, right margins $(2,2,3,3,5)$, coarse distance $9$, and radius $2$. With axes numbered from zero, the path goes through the feasible cover rows $\{0,1,3\}$, $\{0,1,2\}$, $\{2,3\}$, and $\{4\}$. Its three edge factors are $3$, $4$, and $4$, so its table has $48$ cells. Every star on those same rows has at least $60$ cells. The path evaluator returns tick $22$.
+:::
+
 When two opposite directions are feasible, the parity grids give a geometric criterion for the least shift and its first width. Keep the fixed rectangular, wall-free whole-block model and reachable distance $D\ge k$. Write $A$ for the feasible signs on the $k$ bilateral axes, with $y_i=r-2t_i$ as above. The Lean proof reverses both signs and coordinates, preserving the dot products. Let $P(r)$ be the maximum of $\min_{\sigma\in A}\sigma\cdot y$ over the integer vectors $y$ in $[-r,r]^k$ with every coordinate congruent to $r$ modulo two.
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="Odd probes determine the least shift and first width"}

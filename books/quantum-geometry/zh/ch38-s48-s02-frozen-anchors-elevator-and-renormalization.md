@@ -811,6 +811,28 @@ $$
 
 访问量只计上述表格操作。组构造、索引生成、候选得分的收集和归约、坐标计算及整数运算的位成本另计。
 
+若相邻覆盖行只在少数轴上有差别，可以沿行索引上的生成树取差。先定根，再编号，使每个父节点都排在子节点之前。
+
+::: {.theorem #thm-ch38-tree-fill-ticks lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.tree_rectangle_tick_spec" title="生成树的边差保留精确满铺时刻"}
+沿用 [@thm-ch38-compact-fill-ticks] 中穷尽覆盖族的非空行枚举。生成树表与分组得分表返回相同结果。满足 [@thm-ch38-grouped-exact-fill-tick] 的条件时，该结果是可达的最早满铺时刻。表格共有
+$$
+B_{\mathcal T}=\prod_{e=(S_e,T_e)\in E(\mathcal T)}\bigl(1+\lfloor r/2\rfloor\,|S_e\triangle T_e|\bigr)
+$$
+格，每项中的两行取自对应边的端点。若有 $g$ 个成员组，计入初始化、每组的行表目录和输出遍历、直线扫描及最后一次读取，总访问量至多为 $(6g+2)B_{\mathcal T}$。
+:::
+
+::: {.proof}
+沿用 [@thm-ch38-compact-fill-ticks] 以根行为准的列定向。每条边记录定向坐标的父减子差的一半。给出根行坐标后，沿树逐边就能恢复所有坐标。边差固定时，提高根行坐标会抬高每行得分，因此只需保留最大的可达根行坐标。
+
+一个单位组步在每条边上的变化是 $-1$、$0$ 或 $1$。只有两行在该组的成员关系上不同时，这条边才会变化。分别累加朝两侧移动的组容量，得到边差的下界与上界，两界相差 $\lfloor r/2\rfloor|S\triangle T|$。若组步非零，在各自的区间中反射递减坐标。反射后的表分成若干直线，在每条线上，每个活动坐标都逐步加一。同一个截断滑窗恰好纳入所有可达前驱，根行坐标增加所选的组倍数。若组步为零，可达格的位置不变，根行坐标直接加上整组容量。初始化与最终读取各遍历一次，每组至多遍历六次。
+
+访问量单独计算表格操作。建树、分组、索引生成、坐标计算、候选得分的收集和归约，以及整数运算的位成本另计。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ch38-tree-fill-tick-path lean="D5/S3/Combinatorics/Polycubes/TreeGroupedFillTick.path_rectangle" title="路径表只用 48 格，每个星形表至少用 60 格"}
+取各轴左边距为一，右边距为 $(2,2,3,3,5)$，粗距离为 $9$，半径为 $2$。轴从零编号，路径依次经过可行覆盖行 $\{0,1,3\}$、$\{0,1,2\}$、$\{2,3\}$、$\{4\}$。三条边的因子分别是 $3$、$4$、$4$，所以表格有 $48$ 格。在同一组行上，每个星形表至少用 $60$ 格。路径求值器返回满铺时刻 $22$。
+:::
+
 当某个方向与其反向都可行时，奇偶格点给出了最小步长和最早宽度的几何判据。仍固定无墙矩形中的整块源模型和可达距离 $D\ge k$。记 $A$ 为 $k$ 条双侧轴上的可行符号族，沿用 $y_i=r-2t_i$。Lean 证明同时反转符号和探点坐标，保持内积不变。令 $P(r)$ 为 $\min_{\sigma\in A}\sigma\cdot y$ 在箱 $[-r,r]^k$ 中、每个坐标与 $r$ 同奇偶的整数向量 $y$ 上的最大值。
 
 ::: {.theorem #thm-ch38-cooperative-fill-complementary-shift lean="D5/S3/Combinatorics/Polycubes/ComplementaryFillShift.complementary_fill_shift_classifier" title="奇探点决定最小步长与最早宽度"}
