@@ -547,11 +547,11 @@ $$
 
 For each prescribed finite $z_*\ge0$, the single fixed weight $w(s)=F(s)s^{-z_*}$ now recovers $\mu$ at $z=z_*$. The class constant $c_C$ enters only the preparation. Keeping this weight while changing the finite tilt leaves every class eligible, though its normalized degree law need not persist.
 
-**Does normalization restore continuity?** Take $w=F$. Fix any communicating class $C=\Gamma q_0\subset Q$ on the signed rational unit sphere and give it the Euclidean subspace topology. For $q\in C$ let $B=\{a:M_aq=q\}$ be the set of half-step addresses fixing $q$ and suppose $m=|B|>0$. For every finite $z\ge0$, **the address probability vector is discontinuous at $q$. Even after we combine the masses of coincident successors, the successor law fails to be weakly continuous there.** From $q$ every legal step leaves a small ball about $q$. From all sufficiently close points of the same class other than $q$, the probability of staying in that ball has a uniform positive lower bound.
+**Does normalization restore continuity?** Take $w=F$. Fix any communicating class $C=\Gamma q_0\subset Q$ on the signed rational unit sphere and give the whole class the Euclidean subspace topology. For each fixed finite $z\ge0$, **the address probability vector is discontinuous at every level-zero point $q\in C$. Even after we combine the masses of coincident successors, the successor law fails to be weakly continuous there.** Let $B=\{a:M_aq=q\}$ be the set of half-step addresses fixing $q$ and put $m=|B|$. If $m>0$, every legal step from $q$ leaves a small ball about $q$. From all sufficiently close points of the same class other than $q$, the probability of staying in that ball has a uniform positive lower bound.
 
 Among all 64 ordered addresses the guard excludes exactly $s=1$, without evaluating $F(1)$. Both $1/2$ and $2/3$ remain legal. For each $\alpha$ the fixed-point condition $\alpha q=q\beta$ gives at most one $\beta$, and the inverse address $(-\alpha,-\beta)$ also fixes $q$. Thus $m$ is even and at most eight, with eight at $q=1$. Every row has moving addresses and $0<2^{-z}D_F\le D_z\le D_F<\infty$.
 
-The exponent-six height law $\mu=c_C D_F$ with $c_C>0$ gives $\sum_{r\in C}D_F(r)=\mu(C)/c_C<\infty$. Each point at level zero contributes $400/3$, so only finitely many belong to this class. On $Q$ the level $j=2\nu_3(d)$ is even, and the table gives 64 legal slots at $j\ge2$. Thus $q$ has level zero. Take a ball small enough to exclude the other such points in this class. Every punctured ball about $q$, however small, is nonempty and open in $S^3$, so it meets $C$ by [density of the signed orbit](#ou-factor-half-words).
+The exponent-six height law $\mu=c_C D_F$ with $c_C>0$ gives $\sum_{r\in C}D_F(r)=\mu(C)/c_C<\infty$. Each point at level zero contributes $400/3$, so only finitely many belong to this class. On $Q$ the level $j=2\nu_3(d)$ is even, and the table gives 64 legal slots at $j\ge2$. Thus every point fixed by an address has level zero. Fix any level-zero point $q$ and take a ball small enough to exclude the other such points in this class. Every punctured ball about $q$, however small, is nonempty and open in $S^3$, so it meets $C$ by [density of the signed orbit](#ou-factor-half-words).
 
 For any $r\in C$ in this punctured neighborhood we have $j=j(r)\ge2$, with $36,24,4$ slots at $e=j+1,j,j-1$ respectively. The smallest value of $F$ in this row is $27^{-j-1}$. Bounding the denominator above by $D_F(r)$ and cancelling the common factor $27^{-j}$ gives, for every address,
 
@@ -560,7 +560,7 @@ K_z(r,a)\ge\frac{27^{-j-1}s_a(r)^z}{(400/3)27^{-j}}
 =\frac{s_a(r)^z}{3600}.
 $$
 
-Equality holds exactly when $z=0$ and $e(s_a(r))=j+1$, since $D_z(r)<D_F(r)$ for positive tilt. For each $a\in B$ and each fixed finite $z\ge0$, we have $s_a(r)\to1$ as $r\to q$ through $C\setminus\{q\}$. Hence $K_z(r,a)$ has lower limit at least $1/3600$, whereas $K_z(q,a)=0$. The coordinate projections are continuous in the usual topology of the probability simplex inherited from $\mathbb R^{64}$, so the vector is discontinuous at $q$.
+Equality holds exactly when $z=0$ and $e(s_a(r))=j+1$, since $D_z(r)<D_F(r)$ for positive tilt. **First suppose $m>0$.** For each $a\in B$ and each fixed finite $z\ge0$, we have $s_a(r)\to1$ as $r\to q$ through $C\setminus\{q\}$. Hence $K_z(r,a)$ has lower limit at least $1/3600$, whereas $K_z(q,a)=0$. The coordinate projections are continuous in the usual topology of the probability simplex inherited from $\mathbb R^{64}$, so the vector is discontinuous at $q$.
 
 Write the successor law as a probability $P_z(r,\cdot)=\sum_a K_z(r,a)\delta_{M_ar}$ on the real sphere $S^3$. Weak continuity requires the expectation of each continuous real function $f$ to vary continuously with the source. Continuity of the address probabilities would suffice by the finite sum $\sum_a K_z(r,a)f(M_ar)$ and continuity of each $M_a$. Coincident successors can hide differences between addresses, so we test the law directly. Set
 
@@ -575,7 +575,7 @@ The minimum runs over a nonempty finite set of positive distances, and $f_q$ is 
 
 Restrict the punctured neighborhood above to this ball. By the triangle inequality the distance from a successor to its source $r$ is below $2\eta$ on $B$ and above $2\eta$ off $B$. Since $s_a(r)=1-\|M_ar-r\|^2/2$, every overlap in $B$ exceeds every overlap outside it.
 
-Both groups have positive mass at zero tilt. The smallest multiplier $s_a(r)^z$ inside is at least the largest outside, so the ratio of the mass inside to the mass outside cannot decrease and increases strictly for $z>0$. Normalization preserves this ratio $t$, and the probability of $B$ is strictly increasing in it, equal to $t/(1+t)$. Thus throughout one punctured neighborhood, simultaneously for all finite $z\ge0$,
+Both groups have positive mass at zero tilt. The smallest multiplier $s_a(r)^z$ inside is at least the largest outside, so the ratio of the mass inside to the mass outside cannot decrease and increases strictly for $z>0$. Normalization preserves this ratio $t$, and the probability of $B$ is strictly increasing in it, equal to $t/(1+t)$. Thus a single test $f_q$ rules out weak continuity. Throughout one punctured neighborhood, simultaneously for all finite $z\ge0$,
 
 $$
 \begin{aligned}
@@ -585,7 +585,17 @@ $$
 \end{aligned}
 $$
 
-This rules out weak continuity. The bound on relative weights uses the level formula for $F$. For general Borel weights, decay of the absolute terms alone gives no such bound. The maps $M_a$ and $s_a$ remain smooth on the real sphere. With the compensating weight $F(s)s^{-z_*}$ at the prescribed $z=z_*$, legal terms reduce to $F(s)$ and forbidden terms remain zero. This recovers $\mu$ while retaining both discontinuities of the zero-tilt law.
+**When $m=0$ the guard admits every address. How can we detect a difference?** Such level-zero points exist. Taking $b=i/2$ in the [rational parametrization of the sphere](#ou-factor-half-clock) gives $q=(3+4i)/5$ with least positive denominator five, so $j(q)=0$. For every sign triple $\beta$, direct multiplication gives $(-7\beta_2-24\beta_3)/25$ as the second imaginary coordinate of $q\beta\bar q$. Its magnitude is $17/25$ or $31/25$, ruling out $\alpha=q\beta\bar q$.
+
+Take any level-zero point $q$ fixed by no address. Reversing the left triple shows that $1/2$ is absent too. Let $E$ consist of the 16 addresses with $e(s_a(q))=0$ and keep this set fixed. At zero tilt their total probability is $p=K_0(q,E)=16(74/9)/(400/3)=74/75$. For $r\in C$ in the punctured neighborhood above, cancelling $27^{-j(r)}$ leaves $36,24,4$ copies of $1/27,1,27$ respectively. Any 16 slots have total weight at most $4\cdot27+12$, with equality exactly for all four largest terms and twelve middle terms. Thus the same set of addresses satisfies $K_0(r,E)\le(4\cdot27+12)/(400/3)=9/10$.
+
+To detect this gap from the successor, fix a finite $z\ge0$. At each distinct overlap $t=s_a(q)$ prescribe $\psi(t)=(p-\mathbf1_E(a))/t^z$. Coincident successors have equal overlaps, and addresses with equal overlaps either all belong to $E$ or all lie outside it. Thus the value is unambiguous. Order these positive nodes, interpolate linearly between consecutive nodes and extend by constants to both ends of $[-1,1]$. Then $f_{q,z}(y)=\psi(q\cdot y)$ is a continuous real function on $S^3$.
+
+Write $U(r)=\int f_{q,z}(y)\,P_z(r,dy)$ for its expectation. Since $K_z(r,a)=K_0(r,a)s_a(r)^z D_F(r)/D_z(r)$, the product $U(r)D_z(r)/D_F(r)$ is the average of $s_a(r)^z f_{q,z}(M_ar)$ with weights $K_0(r,a)$, counting every address even at collisions. At $q$ the terms being averaged are exactly $p-\mathbf1_E(a)$, so $U(q)=0$.
+
+As $r\to q$ through $C\setminus\{q\}$, continuity of $s_a,M_a$ and $f_{q,z}$ gives $s_a(r)^z f_{q,z}(M_ar)\to p-\mathbf1_E(a)$. With only finitely many addresses, the maximum absolute error also tends to zero. The neighborhood controlling the error may depend on $q,z$. The absolute error in the average is at most this maximum, so $U(r)D_z(r)/D_F(r)=p-K_0(r,E)+o(1)$. The right side has lower limit at least $74/75-9/10=13/150>0$. Since $2^{-z}\le D_z(r)/D_F(r)\le1$, the lower limit of $U(r)$ itself is at least $13/150$. This rules out weak continuity and hence, by the finite sum argument above, continuity of the address vector.
+
+In both cases the bounds on relative weights use the level formula for $F$. For general Borel weights, decay of the absolute terms alone gives no such bounds. The maps $M_a$ and $s_a$ remain smooth on the real sphere. With the compensating weight $F(s)s^{-z_*}$ at the prescribed $z=z_*$, legal terms reduce to $F(s)$ and forbidden terms remain zero. This recovers $\mu$ while retaining both discontinuities of the zero-tilt law.
 
 **Does the weight still tend to zero across classes?** Since $F$ makes every class eligible, its punctured limits along each $I_C$ vanish. Yet on the set $I$ of all attained overlaps, every $t\in J$ satisfies
 
