@@ -36024,6 +36024,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellCarrier.det_eq_neg_one_iff_exists_mul_star_mul_inv": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellCarrier",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellCarrier.det_eq_neg_one_iff_exists_mul_star_mul_inv",
+      "kind": "theorem",
+      "statement_id": "sha256:ece7b96e06175cfdb8067a7dd49a80b2be62bf476346bb7d36abaa2b2c6bf903",
+      "line": 193,
+      "signature": "theorem det_eq_neg_one_iff_exists_mul_star_mul_inv (A : ℍ[ℝ] ≃ₗᵢ[ℝ] ℍ[ℝ]) : LinearMap.det (A.toLinearEquiv : ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ]) = -1 ↔ ∃ p q : unitary ℍ[ℝ], ∀ v : ℍ[ℝ], A v = p * star v * ((q⁻¹ : unitary ℍ[ℝ]) : ℍ[ℝ])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellCarrier.det_eq_one_iff_exists_mul_mul_inv": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellCarrier",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellCarrier.det_eq_one_iff_exists_mul_mul_inv",
+      "kind": "theorem",
+      "statement_id": "sha256:ece7b96e06175cfdb8067a7dd49a80b2be62bf476346bb7d36abaa2b2c6bf903",
+      "line": 178,
+      "signature": "theorem det_eq_one_iff_exists_mul_mul_inv (A : ℍ[ℝ] ≃ₗᵢ[ℝ] ℍ[ℝ]) : LinearMap.det (A.toLinearEquiv : ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ]) = 1 ↔ ∃ p q : unitary ℍ[ℝ], ∀ v : ℍ[ℝ], A v = p * v * ((q⁻¹ : unitary ℍ[ℝ]) : ℍ[ℝ])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellCarrier.exists_mulEquiv_specialOrthogonalGroup": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellCarrier",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellCarrier.exists_mulEquiv_specialOrthogonalGroup",
+      "kind": "theorem",
+      "statement_id": "sha256:ece7b96e06175cfdb8067a7dd49a80b2be62bf476346bb7d36abaa2b2c6bf903",
+      "line": 349,
+      "signature": "theorem exists_mulEquiv_specialOrthogonalGroup : ∃ e : readingOneCon.Quotient ≃* Matrix.specialOrthogonalGroup (Fin 4) ℝ, (∀ (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) (v : ℍ[ℝ]), (e (x : readingOneCon.Quotient) : Matrix (Fin 4) (Fin 4) ℝ) *ᵥ Quaternion.equivTuple ℝ v = Quaternion.equivTuple ℝ (x.1 * v * ((x.2⁻¹ : unitary ℍ[ℝ]) : ℍ[ℝ]))) ∧ ∀ x y : unitary ℍ[ℝ] × unitary ℍ[ℝ], reading 1 x y = (1 + ((e (x : readingOneCon.Quotient) : Matrix (Fin 4) (Fin 4) ℝ)ᵀ * (e (y : readingOneCon.Quotient) : Matrix (Fin 4) (Fin 4) ℝ)).trace / 4) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/TwoCellComparison.exists_ternaryComparison_reading_iff": {
       "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellComparison",
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellComparison.exists_ternaryComparison_reading_iff",
