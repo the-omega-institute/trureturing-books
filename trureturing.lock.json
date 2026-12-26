@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "43b18e9244745b9f98e9433b14e7aecbb39a10a4",
-  "pinned_at": "2026-12-26T21:41:00Z",
+  "commit": "fe7ab0ad3755ede37e89edc13922b22db42710b8",
+  "pinned_at": "2026-12-26T22:35:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -284,6 +284,56 @@
       "statement_id": "sha256:fa09ccd021983ff7cfe6429d3cfcaad6d777c9176c187311a81b10fdd7d771af",
       "line": 35,
       "signature": "theorem divMachine_positive_correct (w a d : ℕ) (ha : a < 2 ^ w) (hd0 : 0 < d) (hd : d < 2 ^ w) : ((fun o : Option divMachine.Cfg => o.bind divMachine.step)^[ divPositiveRunTime w]) (some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))) = some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagClockwise",
+      "name": "D5.S0.Computability.WordNetwork.BiTagClockwise.macro_step",
+      "kind": "theorem",
+      "statement_id": "sha256:77b0526db82d7de245fe514d3a19722e35563b2469e75b8764b53d42e487a5f6",
+      "line": 166,
+      "signature": "theorem macro_step {q n : Nat} {table : Table q n} {step : SourceStep q n} (rules : Rules table step) (state : Fin (n + 1)) (head : Fin q) (tail : List (Fin q)) : continueFor step (charge ⟨state.castSucc, head, tail⟩ (table state head)) (encode table ⟨state.castSucc, head, tail⟩) = some (encode table (execute tail (table state head))) ∧ charge ⟨state.castSucc, head, tail⟩ (table state head) = (execute tail (table state head)).ring.length + 1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagClockwise",
+      "name": "D5.S0.Computability.WordNetwork.BiTagClockwise.run_encode",
+      "kind": "theorem",
+      "statement_id": "sha256:77b0526db82d7de245fe514d3a19722e35563b2469e75b8764b53d42e487a5f6",
+      "line": 303,
+      "signature": "theorem run_encode {q n : Nat} {table : Table q n} {step : SourceStep q n} (rules : Rules table step) (fuel : Nat) (c : Config q n) : runSource step fuel (encode table c) = (runClockwise table fuel c).map haltWord ∧ (runSource step fuel (encode table c)).bind decodeHalt = runClockwise table fuel c",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.decode_output",
+      "kind": "theorem",
+      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "line": 233,
+      "signature": "theorem decode_output {right : List Alphabet} {y : Nat} (h : mainTrack (ListBlank.mk right) = ListBlank.mk ((trList [y]).map some).reverse) : decodeOutput right = some y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.fixed_single_tape",
+      "kind": "theorem",
+      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "line": 168,
+      "signature": "theorem fixed_single_tape : ∃ u : ToPartrec.Code, (letI",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

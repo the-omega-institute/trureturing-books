@@ -155,6 +155,12 @@ $$
 
 
 
+<a id="ch38-bitag-universal-inputs"></a>
+
+**顺时针指令表与固定部分求值器。** 顺时针指令用一个或两个字母替换头下字母，随后移到原来的顺时针后继。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
+
+[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。对每个程序码与自然数实参，主轨保存相同输出值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)通过投影主轨读取数值，其中底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
+
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
 几何与拓扑重构由**可数无穷精确有理斜率群**与**有限 `4096` 态上链复形**两道零浮点代数结构合拢：其一，在有理射影直线 $\mathbb{QP}^1 := (\mathbb{Q}^2\setminus\{(0,0)\})/\mathbb{Q}^\times$（每类皆具唯一至多差整体正负号的互素整代表 $(u,v)\in\mathbb{Z}^2$）上，归一化凯莱映射 $\Psi_{\mathrm{Cay}}([u:v]) := \bigl(\frac{v^2 - u^2}{v^2 + u^2},\; \frac{2uv}{v^2 + u^2}\bigr)$ 对代表缩放 $(u,v)\mapsto(\lambda u,\lambda v)$（齐次勾股三元组 $(X,Y,R)=(v^2-u^2,2uv,v^2+u^2)$ 同乘 $\lambda^2$ 而比值 $(X/R,Y/R)$ 不变）严格良定，并在多项式群律 $[u_1:v_1] \boxplus [u_2:v_2] := [u_1v_2 + u_2v_1 : v_1v_2 - u_1u_2]$（单位元 $[0:1]\mapsto(1,0)$、逆元 $[-u:v]$、对径极点 $[1:0]\mapsto(-1,0)$；逆映射在 $(x,y)\neq(-1,0)$ 处为 $[y:1+x]$、在 $(-1,0)$ 处为 $[1:0]$，由 $\frac{v+iu}{v-iu}$ 乘法直接给出群同态）下无需超越数 $\pi$ 或无穷三角级数即精确同构于有理单位圆群 $S^1(\mathbb{Q})$（它只含单位圆上的有理点，其中有限阶元素仅 $(\pm1,0)$ 与 $(0,\pm1)$ 四点，$60^\circ$ 点 $(\tfrac12,\tfrac{\sqrt3}{2})$ 便不在内）；其二，在[§29.14](ch29-s14-what-is-the-minimal-circular-arc-body-oksg-skeleton-holonomy-and-chair7-throat.md)的正八面体极小圆弧体胞腔复形 $\mathcal{O}$（`6` 个轴极点、`12` 段四分圆弧、`8` 块卦限球面三角，$V - E + F = 6 - 12 + 8 = 2$）及删去两对径面后的 `6` 面穿孔虫洞复形 $\mathcal{O}_{\mathrm{wh}}$ 上考察模 `2` 离散外微分上链复形，其中 `1`-上链圆弧联络空间 $C^1(\mathcal{O};\mathbb{F}_2) \cong \mathbb{F}_2^{12}$ 与 $\mathcal{M}_{4096}$ 共享 `12-bit`（**`4096` 态**）公共编码载体 $\{0,\dots,4095\}$（此处赋予 $\mathbb{F}_2^{12}$ 交换的按位异或加法，与非交换且含不可逆元的 $\star$ 并不同构，`手工推导` / `NUM`）：
