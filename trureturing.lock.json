@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ca2717790df0c4e044e615ffe0c42ec23d1b7416",
-  "pinned_at": "2026-12-26T09:37:37Z",
+  "pinned_at": "2026-12-26T10:13:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36634,6 +36634,45 @@
       "statement_id": "sha256:1c9169d621216f67f681a69f61782f39166d2ddd61887d5cf05245f703d6e839",
       "line": 51,
       "signature": "theorem scale_congr {ι : Type*} (t : Term ι) {ρ σ : ι → Affine} (h : ∀ i, (ρ i).scale = (σ i).scale) : (t.eval ρ).scale = (t.eval σ).scale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift.comp_only_shift_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTermShift.comp_only_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
+      "line": 52,
+      "signature": "theorem comp_only_shift_iff (f : (Fin n → Cell) → Cell) : (∃ t : Term (Fin n), CompOnly t ∧ ∀ x, shift t x = f x) ↔ (∃ b, ∀ x, f x = b) ∨ ∃ i : Fin n, ∃ a b, ∀ x, f x = addCell (mulCell a (x i)) b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift.no_data_nand": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTermShift.no_data_nand",
+      "kind": "theorem",
+      "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
+      "line": 236,
+      "signature": "theorem no_data_nand (t : Term (Fin 2)) : ¬ (cellCode (shift t ![cellCode.symm 0, cellCode.symm 0]) = 21 ∧ cellCode (shift t ![cellCode.symm 0, cellCode.symm 21]) = 21 ∧ cellCode (shift t ![cellCode.symm 21, cellCode.symm 0]) = 21 ∧ cellCode (shift t ![cellCode.symm 21, cellCode.symm 21]) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift.xor_shift_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AffineTermShift",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineTermShift.xor_shift_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
+      "line": 213,
+      "signature": "theorem xor_shift_iff (f : (Fin n → Cell) → Cell) : (∃ t : Term (Fin n), ∀ x, shift t x = f x) ↔ ∃ a b, ∀ x, f x = affineSum a b x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
