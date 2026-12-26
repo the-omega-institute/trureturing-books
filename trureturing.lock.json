@@ -13386,6 +13386,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder.grouped_two_change_order_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/TwoChangeCoverOrder",
+      "name": "D5.S3.Combinatorics.Polycubes.TwoChangeCoverOrder.grouped_two_change_order_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e35ba608904f4331e688958fb166e43f16188150b99341c7a9c64ff06514d4d2",
+      "line": 416,
+      "signature": "theorem grouped_two_change_order_iff {k n : ℕ} (cover : Finset (Finset (Fin k))) (size : cover.card = n + 3) (small : ∀ g : ↥(groups cover), ∃ b, (membershipSide cover g b).card ≤ 2) : (∃ order : Fin (n + 3) ≃ ↥cover, ∀ g, (changes (groupMember order) g).card ≤ 2) ↔ (∀ v, ((forcedNeighbors cover).neighborSet v).ncard ≤ 2) ∧ ((forcedNeighbors cover).IsAcyclic ∨ ∃ order : Fin (n + 3) ≃ ↥cover, (forcedNeighbors cover).comap order = cycleGraph (n + 3))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift.two_row_odd_width_shift_iff": {
       "module": "D5/S3/Combinatorics/Polycubes/TwoRowOddWidthShift",
       "name": "D5.S3.Combinatorics.Polycubes.TwoRowOddWidthShift.two_row_odd_width_shift_iff",
