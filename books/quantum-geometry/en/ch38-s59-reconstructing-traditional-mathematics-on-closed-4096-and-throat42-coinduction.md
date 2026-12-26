@@ -133,6 +133,8 @@ Three short runs expose the boundaries. Moving left after writing code `2` on an
 
 In a binary comparison machine, use two neighboring bits per symbol with `00` for blank. Start at the first bit of a block. The finite control stores the first bit while moving to the second, reads and updates the second while moving back, and then updates the first. A source move to the left or right uses two moves from the first bit in that direction, the first of which also writes the first bit. To stay on the block, those two moves go right and back. A halt stops on the second bit without writing, and that bit belongs to the same source block. At block boundaries the encoding uses two bit cells per represented source cell and at most four binary steps per source instruction. The binary control also stores the intermediate phase and bits.
 
+Universal simulation remains OPEN here. The chosen source still needs an encoding with a step correspondence, an agreed halting and result observation, and a cost bound in the stated units. The two-bit comparison above accounts for local symbol encodings.
+
 
 ### 38.59.2.2 Pillar IV (Geometry and Algebraic Topology): The $\pi$-Free Projective Rational Circle Group and `64 → 4096 → 256 / 64` Discrete Exterior First Mod-`2` Cohomology {#sec-ch38-59-2-2}
 
