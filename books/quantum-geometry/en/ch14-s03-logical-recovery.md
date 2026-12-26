@@ -54,7 +54,7 @@ Two important domain boundaries apply to [@prop-orthogonal-syndrome-recovery]:
 
 2. **Algebraic decoding on the syndrome support versus a globally trace-preserving channel**: $\mathrm{syndromeDecoding}(S, \cdot) = \sum_{i \in s} S_i^* (\cdot) S_i$ is an algebraic recovery formula on the direct sum $\bigoplus_{i \in s} \operatorname{range}(S_i)$. Whenever $|s|d < n$ so that $\sum_{i \in s} S_i S_i^* \neq I_n$, one cannot unconditionally claim that $\{S_i^*\}_{i \in s}$ alone defines a trace-preserving (CPTP) channel on the entire physical space $M_n(\mathbb{C})$; a full physical channel requires completing the Kraus operators on the orthogonal complement $I_n - \sum_{i \in s} S_i S_i^*$.
 
-### Logical coherence compatible with a syndrome distribution {#sec-repetition-syndrome-inverse}
+## Logical coherence compatible with a syndrome distribution {#sec-repetition-syndrome-inverse}
 
 In the three-qubit repetition code, a single flip and its complementary double flip share a syndrome. If each physical qubit undergoes an $X$ rotation, their amplitudes enter the same decoded branch. The syndrome probabilities determine the squared norm of each branch. To ask what they tell us about logical coherence, we can characterize every decoded channel compatible with those four probabilities.
 
