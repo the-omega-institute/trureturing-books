@@ -37736,6 +37736,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.exists_score_eq_eight": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.BiTagAxisMatch.exists_score_eq_eight",
+      "kind": "theorem",
+      "statement_id": "sha256:01655e99a3434d2a262414d05b2ab7c907ba9f32eafd24733075ce8ca4674331",
+      "line": 194,
+      "signature": "theorem exists_score_eq_eight : ∃ c : Circuit, score c = 8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.score_le_eight": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.BiTagAxisMatch.score_le_eight",
+      "kind": "theorem",
+      "statement_id": "sha256:01655e99a3434d2a262414d05b2ab7c907ba9f32eafd24733075ce8ca4674331",
+      "line": 139,
+      "signature": "theorem score_le_eight (c : Circuit) : score c ≤ 8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators.card_shearConjugate": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CoupledLaneGenerators",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CoupledLaneGenerators.card_shearConjugate",
@@ -38244,6 +38270,44 @@
       "signature": "theorem select_unrepresentable (t : WordTerm (Fin 3)) (h : withoutExchange t) : ¬ ∀ (c : Bool) (a b : Affine), t.eval (fun i => ![logicWord c, a, b] i) = if c then b else a",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.controlWords_eq_table": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.OneExchangeController.controlWords_eq_table",
+      "kind": "theorem",
+      "statement_id": "sha256:9f60ffcdcdbab2c6088412ce7d6bfced66940db123fbaf49c759b0ace79c2c36",
+      "line": 145,
+      "signature": "theorem controlWords_eq_table (q : Fin 6) (s : Fin 4) : controlWords q s = ((compile biTagReference (by decide)).wordTable.get q).get s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.no_local_output": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.OneExchangeController.no_local_output",
+      "kind": "theorem",
+      "statement_id": "sha256:9f60ffcdcdbab2c6088412ce7d6bfced66940db123fbaf49c759b0ace79c2c36",
+      "line": 27,
+      "signature": "theorem no_local_output (t : WordTerm Bool) (tag : Bool) : ¬ ∀ (q : Fin 6) (s : Fin 4), t.eval (inputs q s) = affineCode.symm (if tag then (((compile biTagReference (by decide)).wordTable.get q).get s).2 else (((compile biTagReference (by decide)).wordTable.get q).get s).1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.routed_eq": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.OneExchangeController.routed_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:9f60ffcdcdbab2c6088412ce7d6bfced66940db123fbaf49c759b0ace79c2c36",
+      "line": 82,
+      "signature": "theorem routed_eq (q s : Cell) : routed (constant q) (constant s) = (⟨(1, 1, 1), s⟩, exchangeFirstTwo (wordXor (swap (constant q)) (constant s)))",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
