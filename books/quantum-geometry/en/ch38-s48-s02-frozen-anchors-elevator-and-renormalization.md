@@ -892,7 +892,7 @@ $$
 t+(By)_i\le \left\lfloor\frac{a_i-e}{2}\right\rfloor .
 $$
 
-Both programs attain integer optima at integer maximizing coordinates, and the grouped integer maximin score is $\max(S_0,S_1)$. If the original row offsets agree modulo four, then $S_{a_0\bmod 2}$ exceeds the other optimum by two and equals the maximin of the original row scores over the real count box.
+Both programs attain integer optima at integer maximizing coordinates, and the grouped integer maximin score is $\max(S_0,S_1)$. If the original row offsets agree modulo four, then $S_{a_0\bmod 2}$ exceeds the other optimum by two and equals the maximin of the original row scores over the real count box. To evaluate either residue program, put $d_i=\lfloor(a_i-e)/2\rfloor$. For the same interval matrix $B$, the largest value of $2t+\sum_g y_g$ equals the least cost $d_i+d_j+\sum_{g:B_{ig}=B_{jg}=0}c_g$ over row pairs, including $i=j$. A feasible height and counts attain this value. Multiplying it by two and adding $2e+p$ gives $S_e$.
 :::
 
 ::: {.proof}
