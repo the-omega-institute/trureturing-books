@@ -921,7 +921,7 @@ $$
 $$
 \frac{r_N V}{T-\bar x}=K+\frac{m_4-m_N^2}{3}.
 $$
-阈值偏移系数是这个比值的相反数。对称有限和给出 $m_4=(N^2-1)(3N^2-5)/35$，代入即得上式的显式系数。渐近式固定 $N$，较小模数下其他对径层也能带有正权重。例如 $N=3$、$q=16$ 且 $m=8/5$ 时，唯一最优解的支撑由 $|j|\le3$ 与距对径点至多两步的五个格点组成。[切换与缩放偏移的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicActivationShift.cyclic_activation_shift)
+阈值偏移系数是这个比值的相反数。对称有限和给出 $m_4=(N^2-1)(3N^2-5)/35$，代入即得上式的显式系数。渐近式固定 $N$，较小模数下其他对径层也能带有正权重。例如 $N=3$、$q=16$ 且 $m=8/5$ 时，唯一最优解的支撑由 $|j|\le3$ 与距对径点至多两步的五个格点组成（有限数值核对，不属于下引 Lean 声明）。[切换与缩放偏移的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicActivationShift.cyclic_activation_shift)
 
 格点半径增长引出矩误差的一致控制与对径精确支撑的问题。[增长尺度下的循环支撑分析](ch34-s28-s03-s02-growing-cyclic-support.md)讨论这一情形。
 

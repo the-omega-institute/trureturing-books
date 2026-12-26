@@ -400,7 +400,7 @@ Q\bigl(|\tau^n(ABACAB)|+m_n,\ell_n\bigr)
 =(-1)^{m_n}(2-2q_n)=2D_n.
 $$
 
-The same $m_n$ gives $Z_n(m_n)=-D_n$, and for $n\ge1$ the offset $u=m_{n-1}$ in the first child gives $D_{n-1}$. The first three positive levels give $E(13)=10$, $E(149)=22$, and $E(1705)=38$, which direct enumeration of factors of the actual word confirms.
+The same $m_n$ gives $Z_n(m_n)=-D_n$, and for $n\ge1$ the offset $u=m_{n-1}$ in the first child gives $D_{n-1}$. The first three positive levels give $E(13)=10$, $E(149)=22$, and $E(1705)=38$, in agreement with direct enumeration of all $2m+1$ distinct factors of each length $m$ in the actual word.
 
 Let $\beta>1$ satisfy $\beta^3=\beta^2+\beta+1$, and put $\Lambda=\beta^4$. The literal identity $\sigma^3(A)=\sigma^2(A)\sigma(A)A$ gives $L_{k+3}=L_{k+2}+L_{k+1}+L_k$ for $L_k=|\sigma^k(A)|$. The minimum and maximum of $L_k/\beta^k$ for $k=0,1,2$ give positive bounds, which the recurrence propagates to every $k$. Since $\ell_n=L_{4n}$, we have $\log(\ell_n+2)=n\log\Lambda+O(1)$ and the ratio of the logarithms at adjacent cutoffs tends to $1$. For $\ell_n\le M<\ell_{n+1}$, we have $2D_n\le R(M)\le2D_{n+1}$. It follows that
 

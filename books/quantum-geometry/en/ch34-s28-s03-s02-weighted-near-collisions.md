@@ -921,7 +921,7 @@ For the shift, write $T=N^2$, $W_j=(T-x_j)/Z$ with $Z=\sum_j(T-x_j)$, and $m_4=\
 $$
 \frac{r_N V}{T-\bar x}=K+\frac{m_4-m_N^2}{3}.
 $$
-The threshold shift is the negative of this ratio. The symmetric finite sums yield $m_4=(N^2-1)(3N^2-5)/35$ and give the displayed coefficient. The asymptotic keeps $N$ fixed. Small moduli can give positive weight on additional antipodal levels. For example, at $N=3$, $q=16$ and $m=8/5$, the support of the unique optimizer consists of $|j|\le3$ and the five sites within two steps of the antipode. [Lean proof of the switch and scaled displacement](lean:D5/S3/Fourier/Asymptotics/CyclicActivationShift.cyclic_activation_shift)
+The threshold shift is the negative of this ratio. The symmetric finite sums yield $m_4=(N^2-1)(3N^2-5)/35$ and give the displayed coefficient. The asymptotic keeps $N$ fixed. Small moduli can give positive weight on additional antipodal levels. For example, at $N=3$, $q=16$ and $m=8/5$, the support of the unique optimizer consists of $|j|\le3$ and the five sites within two steps of the antipode (a finite numerical check, not part of the Lean declaration cited next). [Lean proof of the switch and scaled displacement](lean:D5/S3/Fourier/Asymptotics/CyclicActivationShift.cyclic_activation_shift)
 
 The growth of the lattice radius leads to a separate question about uniform moment errors and the exact antipodal support. The [growing cyclic support analysis](ch34-s28-s03-s02-growing-cyclic-support.md) develops this regime.
 

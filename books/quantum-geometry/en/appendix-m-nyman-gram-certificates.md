@@ -346,7 +346,7 @@ $$
 
 Taking $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ minimizes the weighted sum of squared midpoint residuals. This derivation applies to the actual Nyman basis. The certificate uses the entrywise matrix enclosure, the rational candidate and its nonzero tail moment. It dispenses with a change of basis and a separate matrix factorization to certify a spectral gap.
 
-**The arithmetic Gram form of the complete divisor jumps.** For complex coefficients $c\in\mathbb C^K$ of the actual half-line synthesis, the normalized divisor jump at an integer $m\ge1$ is $J_m(c)=m^{-1}\sum_{1\le i\le K,\ i\mid m}c_i$. Its complete energy identity is
+**The arithmetic Gram form of the complete divisor jumps (hand derivation).** For complex coefficients $c\in\mathbb C^K$ of the actual half-line synthesis, the normalized divisor jump at an integer $m\ge1$ is $J_m(c)=m^{-1}\sum_{1\le i\le K,\ i\mid m}c_i$. Its complete energy identity is
 
 $$
 \sum_{m=1}^{\infty}|J_m(c)|^2
