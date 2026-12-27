@@ -29,13 +29,13 @@ $$
 
 后一个等号说明 $2730$ 的 12-bit 写法是把 6-bit 字 $42=101010_2$ 连写两次，即 $\mathtt{0xAAA}$。
 
-条件 $(p-1)\mid12$ 有直接的算术含义（`手工推导`）。由费马小定理，对这五个素数中的每一个和任意整数 $n$ 都有 $n^{13}\equiv n\pmod p$，于是
+条件 $(p-1)\mid12$ 有直接的算术含义。由费马小定理，对这五个素数中的每一个和任意整数 $n$ 都有 $n^{13}\equiv n\pmod p$，于是
 
 $$
 n^{13}\equiv n \pmod{2730}\qquad(n\in\mathbb Z).
 $$
 
-而且具有这个性质的正整数模数恰是 $2730$ 的全部正因数，$2730$ 是其中最大的。因数显然都行；反过来，设 $g$ 整除所有 $n^{13}-n$。若素数 $p\mid g$，取 $n$ 为模 $p$ 的原根，得 $n^{12}\equiv1$，故 $(p-1)\mid12$；又 $p^{13}-p$ 不被 $p^2$ 整除，所以 $g$ 无平方因子。因此 $g\mid2730$。把 $12$ 换成任意 $k\ge1$，论证一字不改：对每个自然数 $g$，$n^{k+1}\equiv n\pmod g$ 对一切整数 $n$ 成立，当且仅当 $g$ 无平方因子且它的每个素因子 $p$ 都满足 $(p-1)\mid k$。$g=0$ 时同余就是相等，而 $0$ 被每个平方数整除，所以两边都不成立，不必另设 $g\ge1$。$k\ge1$ 却不可去：$k=0$ 时同余恒成立，$g=4$ 却有平方因子。论证的两处关键在固定版本的 Mathlib 中各有证明，不计入本书的 Lean 验证：由 $(p-1)\mid k$ 推出模 $p$ 的同余是 [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660)；模 $p$ 的非零元全都满足 $x^k=1$ 当且仅当 $(p-1)\mid k$，是 [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278) 的素数域情形。
+而且具有这个性质的自然数模数恰是 $2730$ 的全部因数，$2730$ 是其中最大的（冻结声明 [`thirteenth_power_moduli`](lean:D5/S3/Arith/EuclideanDivision/ThirteenthPowerModulus.thirteenth_power_moduli)，模数 $0$ 也计入考察，此时同余就是相等）。因数显然都行；反过来，设 $g$ 整除所有 $n^{13}-n$。若素数 $p\mid g$，取 $n$ 为模 $p$ 的原根，得 $n^{12}\equiv1$，故 $(p-1)\mid12$；又 $p^{13}-p$ 不被 $p^2$ 整除，所以 $g$ 无平方因子。因此 $g\mid2730$。把 $12$ 换成任意 $k\ge1$，论证一字不改（`手工推导`）：对每个自然数 $g$，$n^{k+1}\equiv n\pmod g$ 对一切整数 $n$ 成立，当且仅当 $g$ 无平方因子且它的每个素因子 $p$ 都满足 $(p-1)\mid k$。$g=0$ 时同余就是相等，而 $0$ 被每个平方数整除，所以两边都不成立，不必另设 $g\ge1$。$k\ge1$ 却不可去：$k=0$ 时同余恒成立，$g=4$ 却有平方因子。论证的两处关键在固定版本的 Mathlib 中各有证明，不计入本书的 Lean 验证：由 $(p-1)\mid k$ 推出模 $p$ 的同余是 [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660)；模 $p$ 的非零元全都满足 $x^k=1$ 当且仅当 $(p-1)\mid k$，是 [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278) 的素数域情形。
 
 指数为偶数时，这样得到的最大模数还有另一个身份：它是伯努利数的分母。
 
@@ -248,20 +248,20 @@ $$
 
 $2730$ 以内的事到此为止。更大的数回到带余除法：以 $B=2730$ 为底，余数留作一个**肢节**，商交给下一节。
 
-::: {.remark #rem-om-appd-limb-expansion title="肢节展开的步数、重构与唯一性（手工推导）"}
+::: {.remark #rem-om-appd-limb-expansion title="肢节展开的步数、重构与唯一性"}
 设自然数 $B\ge2$、$N>0$。令 $q_0=N$，$\ell_i=q_i\bmod B$，$q_{i+1}=\lfloor q_i/B\rfloor$，并记
 
 $$
 K=\lfloor\log_BN\rfloor+1 .
 $$
 
-则 $q_i>0$ 当且仅当 $i<K$，所以展开恰经 $K$ 步终止；每节满足 $0\le\ell_i<B$，最高节 $\ell_{K-1}\ne0$，并且
+则 $q_i>0$ 当且仅当 $i<K$，所以展开恰经 $K$ 步终止，$K$ 也是满足 $B^{K-1}\le N<B^K$ 的唯一自然数（冻结声明 [`digit_count`](lean:D5/S3/Arith/EuclideanDivision/BaseExpansion.digit_count)）；每节满足 $0\le\ell_i<B$，最高节 $\ell_{K-1}\ne0$，并且
 
 $$
 \sum_{i=0}^{K-1}\ell_iB^i=N .
 $$
 
-满足 $0\le\ell_i<B$ 且最高节非零的写法只有这一种。$N=0$ 单独约定：输出一个肢节 $0$ 后停止。
+各节的范围、最高节非零与这条重构式是冻结声明 [`digits_reconstruct`](lean:D5/S3/Arith/EuclideanDivision/BaseExpansion.digits_reconstruct)。满足 $0\le\ell_i<B$ 且最高节非零的写法只有这一种（冻结声明 [`expansion_unique`](lean:D5/S3/Arith/EuclideanDivision/BaseExpansion.expansion_unique)，它把下面 $N=0$ 的约定也计入）。$N=0$ 单独约定：输出一个肢节 $0$ 后停止。
 
 理由如下。对 $i$ 归纳得 $q_i=\lfloor N/B^i\rfloor$；它为正当且仅当 $B^i\le N$，即 $i\le\lfloor\log_BN\rfloor$，这给出步数。每一步都有 $q_i=\ell_i+Bq_{i+1}$，从 $q_0=N$ 逐层代入直到 $q_K=0$，即得重构式；在 $i=K-1$ 处它给出 $\ell_{K-1}=q_{K-1}>0$。唯一性也由带余除法得到：任何这样的写法，最低节只能是 $N\bmod B$，其余各节写出 $\lfloor N/B\rfloor$；对商重复这一论证，各节逐一被确定，并在商首次为 $0$ 时同时结束。
 :::

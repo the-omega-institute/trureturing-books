@@ -31,7 +31,7 @@ $$
 对第二参数 $b$ 作强归纳。当 $b = 0$ 时，$\gcd(a, 0) = a$，直接取 $(x, y) = (1, 0)$ 即得 $a \cdot 1 + 0 \cdot 0 = a$。当 $b > 0$ 时，由欧几里得带余除法写出 $a = q b + r$ 且 $0 \le r < b$，并有 $\gcd(a, b) = \gcd(b, r)$；对严格更小的余数 $r < b$ 施用归纳假设，得到整数 $x', y'$ 满足 $b x' + r y' = \gcd(b, r)$。将 $r = a - q b$ 回代，即得 $a y' + b (x' - q y') = \gcd(a, b)$，取 $x = y'$、$y = x' - q y'$ 即完成零公理构造。完整证明由 Lean 内核检查。
 :::
 
-欧几里得带余除法与 [@thm-ch13-bezout-identity] 已经足够支撑整个初等算术地基：若素数 $p$ 整除乘积 $a b$ 且 $p \nmid a$，则 $\gcd(p, a) = 1$，由 $p x + a y = 1$ 两边同乘 $b$ 得 $p (b x) + (a b) y = b$，从而立得 $p \mid b$（欧几里得引理，完全无需实无穷或选择公理；冻结声明 [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul)的严格端记录为 `strict_omega.axioms: []`，依赖库除 `OmegaInit`、`OmegaMath` 外还有移植库 `OmegaMathlib`）。
+欧几里得带余除法与 [@thm-ch13-bezout-identity] 已经足够支撑整个初等算术地基：若素数 $p$ 整除乘积 $a b$ 且 $p \nmid a$，则 $\gcd(p, a) = 1$，由 $p x + a y = 1$ 两边同乘 $b$ 得 $p (b x) + (a b) y = b$，从而立得 $p \mid b$（欧几里得引理，完全无需实无穷或选择公理）。这条性质还恰好刻画素数：自然数 $p$ 是素数，当且仅当 $p > 1$，并且对任意自然数 $a$、$b$，只要 $p \mid ab$ 就有 $p \mid a$ 或 $p \mid b$（冻结声明 [`prime_iff_dvd_mul`](lean:D5/S3/Arith/EuclideanDivision/PrimeCharacterization.prime_iff_dvd_mul)，严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`）。
 
 同一条恒等式还能把几个互素模数的余数拼回原数。例如 $210$ 与 $13$ 互素，证书 $210\cdot7-13\cdot113=1$ 表明 $1470=210\cdot7$ 除以 $13$ 余 $1$，而它显然被 $2,3,5,7$ 整除：这是一枚只对模 $13$ 作出反应的开关。五枚这样的开关把模 $2730=2\cdot3\cdot5\cdot7\cdot13$ 的加、减、乘拆成五条互不传递进位的余数通道；带余除法再把更大的数按需切成一节一节的 $2730$ 进制肢节，每次切分都在有限步内停止。完整手算与代价见[第二十一章](ch21-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730)。
 
@@ -132,7 +132,7 @@ $$
 p_n = a_n p_{n-1} + p_{n-2}, \qquad q_n = a_n q_{n-1} + q_{n-2} \qquad (0 \le n \le m).
 $$
 
-记矩阵 $M_k := \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$，则对一切 $0 \le n \le m$ 恒有矩阵乘积恒等式（对 $n$ 归纳一步即得，`手工推导`）
+记矩阵 $M_k := \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$，则对一切 $0 \le n \le m$ 恒有矩阵乘积恒等式（对 $n$ 归纳一步即得，部分商取任何整数都成立；冻结声明 [`prefix_product`](lean:D5/S3/Arith/ContinuedFractions/CoefficientMatrices.prefix_product)）
 
 $$
 \begin{pmatrix} p_n & p_{n-1} \\ q_n & q_{n-1} \end{pmatrix}
@@ -141,10 +141,10 @@ $$
 
 :::
 
-这组 $2 \times 2$ 整矩阵乘积立刻暴露出连分数最深层的几何刚性：每一枚单步转移矩阵的行列式恒为 $\det(M_k) = a_k \cdot 0 - 1 \cdot 1 = -1$。对包含 $k = m + 1$ 项自然数部分商的列表 `coeffs`（长度为 `coefficientCount coeffs`）执行递推，其渐近矩阵对 `convergentPair coeffs` 的行列式随系数个数逐拍翻号而面积绝对值恒守为 $1$。这一**欧拉—沃利斯渐近行列式恒等式**及其推论**渐近分数自动互素性**均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由内核锁死：
+这组 $2 \times 2$ 整矩阵乘积立刻暴露出连分数最深层的几何刚性：每一枚单步转移矩阵的行列式恒为 $\det(M_k) = a_k \cdot 0 - 1 \cdot 1 = -1$。对包含 $k = m + 1$ 项整数部分商的列表 `coeffs`（长度记为 `coefficientCount coeffs`）执行递推，其渐近矩阵对 `convergentPair coeffs` 的行列式随系数个数逐拍翻号而面积绝对值恒守为 $1$。这一**欧拉—沃利斯渐近行列式恒等式**及其推论**渐近分数自动互素性**均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由内核锁死，而且部分商取任何整数都成立，零与负数也不例外：
 
-::: {.theorem #thm-ch13-cf-convergent-determinant title="有限连分数渐近行列式恒等式" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant"}
-所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。对任意有限自然数部分商列表 $\mathrm{coeffs} : \mathrm{NatList}$，其欧拉—沃利斯渐近对 $\operatorname{convergentPair}(\mathrm{coeffs})$ 的整数行列式精确等于
+::: {.theorem #thm-ch13-cf-convergent-determinant title="有限连分数渐近行列式恒等式" lean="D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_product"}
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。对任意有限整数部分商列表 $\mathrm{coeffs}$，其欧拉—沃利斯渐近对 $\operatorname{convergentPair}(\mathrm{coeffs})$ 等于各枚单步转移矩阵按表中次序从左到右的乘积（空表给出单位阵），其整数行列式精确等于
 
 $$
 \bigl(\operatorname{convergentPair}(\mathrm{coeffs})\bigr).\mathrm{determinant} = (-1)^{\operatorname{coefficientCount}(\mathrm{coeffs})}.
@@ -153,56 +153,59 @@ $$
 :::
 
 ::: {.proof}
-对自然数列表 `coeffs` 作结构归纳。基例为空表（`coefficientCount = 0`）时，初始渐近对为单位阵 $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$（对应 $p_{-1} = 1, p_{-2} = 0, q_{-1} = 0, q_{-2} = 1$），行列式为 $1 \cdot 1 - 0 \cdot 0 = 1 = (-1)^0$。归纳步纳入一枚新部分商 $a \in \mathbb{N}$ 时，转移矩阵 $M(a) = \begin{pmatrix} a & 1 \\ 1 & 0 \end{pmatrix}$ 满足 $(a p + p') q - p (a q + q') = -(p q' - p' q)$，使行列式精确乘以 $-1$，同时系数计数 `coefficientCount` 递增 $1$。对非空前缀 $[a_0, \dots, a_m]$（系数个数 $m + 1$），该恒等式写作 $p_m q_{m-1} - p_{m-1} q_m = (-1)^{m+1}$，移位一项即等价于 $p_{n+1} q_n - p_n q_{n+1} = (-1)^{n+2} = (-1)^n$（$-1 \le n \le m - 1$）。完整证明由 Lean 内核检查。
+对整数列表 `coeffs` 作结构归纳。基例为空表（`coefficientCount = 0`）时，初始渐近对为单位阵 $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$（对应 $p_{-1} = 1, p_{-2} = 0, q_{-1} = 0, q_{-2} = 1$），行列式为 $1 \cdot 1 - 0 \cdot 0 = 1 = (-1)^0$。归纳步纳入一枚新部分商 $a \in \mathbb{Z}$ 时，递推的一步就是右乘转移矩阵 $M(a) = \begin{pmatrix} a & 1 \\ 1 & 0 \end{pmatrix}$，并满足 $(a p + p') q - p (a q + q') = -(p q' - p' q)$，使行列式精确乘以 $-1$，同时系数计数 `coefficientCount` 递增 $1$。对非空前缀 $[a_0, \dots, a_m]$（系数个数 $m + 1$），该恒等式写作 $p_m q_{m-1} - p_{m-1} q_m = (-1)^{m+1}$，移位一项即等价于 $p_{n+1} q_n - p_n q_{n+1} = (-1)^{n+2} = (-1)^n$（$-1 \le n \le m - 1$）。完整证明由 Lean 内核检查。
 :::
 
 由行列式恒为 $\pm 1$ 当场落下第一条免费的零公理结构推论：每一项连分数渐近分数自动处于最简既约形态，永无需额外约分。
 
-::: {.theorem #thm-ch13-cf-convergent-coprime title="连分数渐近分子与分母互素定理" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime"}
-所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。对任意有限自然数部分商列表 $\mathrm{coeffs} : \mathrm{NatList}$，记 $\operatorname{convergentPair}(\mathrm{coeffs})$ 的当前渐近分子为 $\mathrm{num}$、渐近分母为 $\mathrm{den}$。则对任意自然数 $d \in \mathbb{N}$，若同时满足 $d \mid \mathrm{num}$ 与 $d \mid \mathrm{den}$，必有
+::: {.theorem #thm-ch13-cf-convergent-coprime title="连分数渐近分子与分母互素定理" lean="D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_coprime"}
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。对任意有限整数部分商列表 $\mathrm{coeffs}$，记 $\operatorname{convergentPair}(\mathrm{coeffs})$ 的当前渐近分子为 $\mathrm{num}$、渐近分母为 $\mathrm{den}$。则
 
 $$
-d = 1.
+\gcd(|\mathrm{num}|, |\mathrm{den}|) = 1.
 $$
 
 :::
 
 ::: {.proof}
-由 [@thm-ch13-cf-convergent-determinant]，由 $\mathrm{num}$、$\mathrm{den}$ 与前一步渐近项组成的整数行列式精确等于 $(-1)^{\operatorname{coefficientCount}(\mathrm{coeffs})} \in \{-1, 1\}$。既然 $d \mid \mathrm{num}$ 且 $d \mid \mathrm{den}$，自然数 $d$ 必整除二者的该整数线性组合，从而在 `Omega.Nat` 中导出 $d \mid 1$，故唯一解为 $d = 1$。完整证明由 Lean 内核检查。
+由 [@thm-ch13-cf-convergent-determinant]，由 $\mathrm{num}$、$\mathrm{den}$ 与前一步渐近项组成的整数行列式精确等于 $(-1)^{\operatorname{coefficientCount}(\mathrm{coeffs})} \in \{-1, 1\}$。若自然数 $d$ 同时整除 $|\mathrm{num}|$ 与 $|\mathrm{den}|$，它必整除二者的这个整数线性组合，从而 $d \mid 1$，故唯一解为 $d = 1$。完整证明由 Lean 内核检查。
 :::
 
 与此同时，将行列式恒等式两端除以正分母乘积 $q_n q_{n+1}$ 即得第二条免费推论：相邻渐近分数之差精确等于 $\frac{p_{n+1}}{q_{n+1}} - \frac{p_n}{q_n} = \frac{(-1)^n}{q_n q_{n+1}}$，以交替包抄方式把目标有理数锁死在宽度为 $(q_n q_{n+1})^{-1}$ 的纯有理夹逼区间内（`手工推导`）。
 
-在所钉 `trureturing` 经典 `Mathlib` 冻结库中，一般有理分数的既约分母公式与可执行欧几里得渐近列表的对数步长上界亦已由内核严格锁定：
+同一条整数路线还给出一般分数的既约分母公式，以及欧几里得渐近列表的长度上界：
 
-::: {.theorem #thm-ch13-reduced-den title="既约有理数分母的精确最大公约数公式" lean="D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.reduced_den"}
-对任意自然数 $s, r \in \mathbb{N}$，若 $0 < r$，记既约有理数 $\operatorname{reduced}(s, r) := (s : \mathbb{Q}) / r$，则其规范正分母精确满足
+::: {.theorem #thm-ch13-reduced-den title="既约有理数分母的精确最大公约数公式" lean="D5/S3/Arith/EuclideanDivision/ReducedFractions.reduced_denominator_iff"}
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。对任意自然数 $s, r \in \mathbb{N}$，若 $0 < r$，则自然数 $b$ 是分数 $s/r$ 的某个既约写法的正分母，当且仅当 $b = r/\gcd(s, r)$：
 
 $$
-\operatorname{den}\bigl(\operatorname{reduced}(s, r)\bigr) = \frac{r}{\gcd(s, r)}.
+\bigl(\exists\, a \in \mathbb{N},\;\; 0 < b \;\wedge\; \gcd(a, b) = 1 \;\wedge\; a r = s b\bigr) \iff b = \frac{r}{\gcd(s, r)}.
 $$
 
+因此 $s/r$ 的既约写法 $\operatorname{reduced}(s, r)$ 有唯一的正分母 $\operatorname{den}\bigl(\operatorname{reduced}(s, r)\bigr) = r/\gcd(s, r)$。
 :::
 
 ::: {.proof}
-在有理数的规范构造中，由正分母 $r > 0$ 与分子 $s$ 构造分数 `mkRat s r` 时，分子与分母同除以二者最大公约数 $\gcd(s, r)$，于是规范正分母精确化为 $r / \gcd(s, r)$。完整证明由 Lean 内核检查。
+记 $g = \gcd(s, r)$，由 $r > 0$ 得 $g > 0$，且 $s/g$ 与 $r/g$ 互素，所以 $b = r/g$ 可取 $a = s/g$。反过来，若 $a r = s b$ 且 $\gcd(a, b) = 1$，消去 $g$ 得 $a (r/g) = (s/g) b$；两组互素关系使 $b$ 与 $r/g$ 互相整除，故二者相等。完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-ch13-convergents-length-log title="有理数连分数渐近列长度的对数上界" lean="D5/S1/Depth/ContinuedFractions/FiniteRationalConvergentsLength.convergents_length_log"}
-对任意有理数 $x \in \mathbb{Q}$，定义可执行欧几里得渐近列表 $\operatorname{convergents}(x) : \mathrm{List}\,\mathbb{Q}$：若小数部分 $\operatorname{fract}(x) = 0$，返回单元素表 $[\lfloor x \rfloor]$；否则在列表 $\operatorname{convergents}(\operatorname{fract}(x)^{-1})$ 每项 $z$ 经映射 $z \mapsto \lfloor x \rfloor + z^{-1}$ 所得结果之前冠以 $\lfloor x \rfloor$。则该有限列表的长度恒受其规范分母的离散二进制对数控制：
+分子带负号时结论不变，而且分子也随之确定：设整数 $n$、$m$ 与自然数 $r > 0$、$b$ 满足 $\gcd(|m|, b) = 1$，记 $g = \gcd(|n|, r)$，则 $m r = n b$ 当且仅当 $b = r/g$ 且 $m g = n$（冻结声明 [`signed_reduced_form_iff`](lean:D5/S3/Arith/EuclideanDivision/ReducedFractions.signed_reduced_form_iff)）。所以下面可以对任意有理数 $x$ 谈它的既约分母 $\operatorname{den}(x)$。
+
+::: {.theorem #thm-ch13-convergents-length-log title="有理数连分数渐近列长度的对数上界" lean="D5/S3/Arith/ContinuedFractions/RationalExpansion.convergent_length_bounds D5/S3/Arith/ContinuedFractions/RationalExpansion.convergent_recursion"}
+所引两条 D5 声明的严格端记录均为 `strict_omega.axioms: []`，官方端记有 `propext`。对任意有理数 $x$（整数分子、正整数分母，按值比较），欧几里得渐近列表 $\operatorname{convergents}(x)$ 由下述递归给出：若小数部分 $\operatorname{fract}(x) = 0$，返回单元素表 $[\lfloor x \rfloor]$；否则在列表 $\operatorname{convergents}(\operatorname{fract}(x)^{-1})$ 每项 $z$ 经映射 $z \mapsto \lfloor x \rfloor + z^{-1}$ 所得结果之前冠以 $\lfloor x \rfloor$。记列表长度为 $L$，$x$ 的既约分母为 $d = \operatorname{den}(x)$，则
 
 $$
-\operatorname{length}\bigl(\operatorname{convergents}(x)\bigr) \le 2\lfloor\log_2 \operatorname{den}(x)\rfloor + 1,
+L \le 2\lfloor\log_2 d\rfloor + 1, \qquad F_{L+1} \le d,
 $$
 
-其中 $\lfloor\log_2 d\rfloor$ 为自然数整除意义下的二进制对数（`Nat.log 2 d`，且 `Nat.log 2 1 = 0`）。
+其中 $\lfloor\log_2 d\rfloor$ 为满足 $2^k \le d$ 的最大自然数 $k$，$F_n$ 为斐波那契数（$F_0 = 0$，$F_1 = 1$）。
 :::
 
 ::: {.proof}
-对 $x$ 的规范分母 $d = \operatorname{den}(x)$ 作强归纳。当 $\operatorname{fract}(x) = 0$ 时列表长为 $1 \le 2\lfloor\log_2 d\rfloor + 1$。若小数部分非零，令 $t = \operatorname{fract}(x)^{-1}$，则 $t$ 的分母严格小于 $d$；若 $\operatorname{fract}(t) = 0$，则 $d \ge 2$ 故 $\lfloor\log_2 d\rfloor \ge 1$，列表长为 $2 \le 3 \le 2\lfloor\log_2 d\rfloor + 1$。若 $\operatorname{fract}(t)$ 亦非零，令 $u = \operatorname{fract}(t)^{-1}$，由于 $\lfloor t \rfloor \ge 1$，核心引理 `second_den_sum_le` 证出两步后的分母满足 $\operatorname{den}(u) + \operatorname{den}(t) \le d$；再结合 $\operatorname{den}(u) < \operatorname{den}(t)$ 立得 $2\operatorname{den}(u) \le d$，即每跨过两阶欧几里得完全商，分母至少减半一次（$\lfloor\log_2\operatorname{den}(u)\rfloor + 1 \le \lfloor\log_2 d\rfloor$）。对 $u$ 施用归纳假设即收束证毕（此处计入的是完全商阶数，不涉及位运算复杂度）。完整证明由 Lean 内核检查。
+对既约分母 $d$ 作强归纳。当 $\operatorname{fract}(x) = 0$ 时 $L = 1$、$d = 1$，两式都成立。若小数部分非零，令 $t = \operatorname{fract}(x)^{-1}$；若 $\operatorname{fract}(t) = 0$，则 $L = 2$ 而 $d \ge 2 = F_3$，两式也成立。若 $\operatorname{fract}(t)$ 亦非零，令 $u = \operatorname{fract}(t)^{-1}$。由于 $\lfloor t \rfloor \ge 1$，两步后的分母满足 $\operatorname{den}(u) + \operatorname{den}(t) \le d$，且 $\operatorname{den}(u) < \operatorname{den}(t)$。前一式配上归纳假设 $F_{L-1} \le \operatorname{den}(u)$ 与 $F_L \le \operatorname{den}(t)$，便得 $F_{L+1} \le d$；两式合起来又给出 $2\operatorname{den}(u) \le d$，即每跨过两阶欧几里得完全商，分母至少减半一次，对数上界随之成立（此处计入的是完全商阶数，不涉及位运算复杂度）。完整证明由 Lean 内核检查。
 :::
 
-这张表不多不少：有理数 $z$ 出现在 $\operatorname{convergents}(x)$ 中，当且仅当 $z$ 是 $x$ 的某一阶经典渐近分数（冻结声明 [`mem_convergents_iff`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.mem_convergents_iff)）。
+这张表不多不少：$z$ 出现在 $\operatorname{convergents}(x)$ 中，当且仅当 $z$ 的分子与分母正是 $x$ 的部分商列的某个非空前缀按 [@def-ch13-euler-wallis-convergents] 递推到最后一步的 $p_n$ 与 $q_n$（冻结声明 [`mem_convergents_iff`](lean:D5/S3/Arith/ContinuedFractions/RationalExpansion.mem_convergents_iff)）。部分商列本身只取决于 $x$ 的值：两个分数的部分商列相同，当且仅当它们相等，而整列给出的渐近分数就是 $x$（冻结声明 [`coefficients_determine_ratio`](lean:D5/S3/Arith/ContinuedFractions/RationalExpansion.coefficients_determine_ratio)）。
 
 ::: {.example #ex-ch13-fibonacci-convergents title="手算核验：斐波那契分数 34/21 的欧拉—沃利斯行列式与对数长度界"}
 取连续斐波那契数之比 $x = \frac{34}{21}$（连分数长度的最坏增长代表）。先由 [@thm-ch13-reduced-den] 对可约分数 $\frac{12}{30}$ 核验：$\gcd(12, 30) = 6$，故 $\operatorname{den}(\operatorname{reduced}(12, 30)) = 30 / 6 = 5$；而 $\gcd(34, 21) = 1$，故 $\operatorname{den}(34/21) = 21$。展开 $\frac{34}{21} = [1; 1, 1, 1, 1, 1, 2]$，得到全部 $7$ 阶渐近分数与欧拉—沃利斯行列式（核验 [@thm-ch13-cf-convergent-determinant] 与 [@thm-ch13-cf-convergent-coprime]，其中第 $n$ 行对应系数个数 $k = n + 2$ 的前缀）：
@@ -217,7 +220,7 @@ $$
 | $5$ | $1$ | $13 / 8$ | $34\cdot 8 - 13\cdot 21 = 272 - 273 = -1$ | $-1$ |
 | $6$ | $2$ | $34 / 21$ | （终结） | — |
 
-每一项渐近分数都由 [@thm-ch13-cf-convergent-coprime] 自动保证互素。再核对 [@thm-ch13-convergents-length-log] 的对数长度界：因 $2^4 = 16 \le 21 < 32 = 2^5$，有 $\lfloor\log_2 21\rfloor = 4$，上界为 $2 \times 4 + 1 = 9$，确满足 $7 \le 9$；同时每两步的分母和清晰印证了折半机制：$8 + 13 = 21 \le 21$、$3 + 5 = 8 \le 8$。
+每一项渐近分数都由 [@thm-ch13-cf-convergent-coprime] 自动保证互素。再核对 [@thm-ch13-convergents-length-log] 的对数长度界：因 $2^4 = 16 \le 21 < 32 = 2^5$，有 $\lfloor\log_2 21\rfloor = 4$，上界为 $2 \times 4 + 1 = 9$，确满足 $7 \le 9$；斐波那契界则恰好取到等号，$F_8 = 21$。同时每两步的分母和清晰印证了折半机制：$8 + 13 = 21 \le 21$、$3 + 5 = 8 \le 8$。
 :::
 
 下面的静态图把本章的三根零公理算术支柱并置在同一幅视野之中：左图上半展示从空表一路推进至 $30031 = 59 \times 509$ 的欧几里得素数逃逸链（[@thm-ch13-euclid-prime-escape]、[@ex-ch13-euclid-escape-chain]），左图下半列出斐波那契分数 $34/21$ 的七个渐近分数与欧拉—沃利斯交替行列式（[@thm-ch13-cf-convergent-determinant]、[@thm-ch13-cf-convergent-coprime]、[@ex-ch13-fibonacci-convergents]），右图则预告第 13.5 节的四分深度整数预算 $70 < 128$（[@thm-ch13-omega-quarter-depth-integer]、[@ex-ch13-quarter-depth-worked]）。
@@ -228,19 +231,20 @@ $$
 
 ## 13.4 可判定幺半群中的可执行素因子剥离
 
-有限算术构造的威力远不止于有理数约分。当我们已知某个离散对称算子或旋转元素 $x$ 在可判定幺半群 $G$ 中满足回归关系 $x^m = 1$（$m > 0$），却想知道它的**精确最小周期（阶）** $\operatorname{orderOf}(x)$ 时，根本不需要穷举 $1, 2, \dots, m$ 全部指数——只要手头有一份涵盖 $m$ 全部素因子的有限列表 $P$，对列表中每个因子 $p$ 反复检验“删去一个 $p$ 后是否仍满足 $x^{n/p} = 1$”，便能在有限次幂检验后分毫不差地剥离出精确阶！与上一节的既约分母公式和列长上界一样，下面的定理建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。
+有限算术构造的威力远不止于有理数约分。当我们已知某个离散对称算子或旋转元素 $x$ 在幺半群 $G$ 中满足回归关系 $x^m = 1$（$m > 0$），却想知道它的**精确最小周期（阶）** $\operatorname{orderOf}(x)$ 时，根本不需要穷举 $1, 2, \dots, m$ 全部指数——只要手头有一份涵盖 $m$ 全部素因子的有限列表 $P$，对列表中每个因子 $p$ 反复检验“删去一个 $p$ 后是否仍满足 $x^{n/p} = 1$”，便能在有限次幂检验后分毫不差地剥离出精确阶！整个过程只需要一种判定：某个元素是不是 $1$。
 
-::: {.theorem #thm-ch13-strip-factors-correct title="可判定幺半群中素因子剥离取阶的正确性" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"}
-设 $G$ 为带可判定等号（`DecidableEq`）的幺半群，$x \in G$，$m \in \mathbb{N}$ 满足 $0 < m$ 且 $x^m = 1$。设有限自然数列表 $P : \mathrm{List}\,\mathbb{N}$ 覆盖 $m$ 的全部素因子（即对任意素数 $p$，若 $p \mid m$ 则 $p \in P$；列表允许含重复项或无关自然数）。定义单因子剥离函数 $\operatorname{stripFactor}(x, p, n)$：当 $1 < p$、$0 < n$、$p \mid n$ 且 $x^{n/p} = 1$ 时递归计算 $\operatorname{stripFactor}(x, p, n/p)$，否则返回 $n$；再按列表顺序折叠定义 $M := \operatorname{stripFactors}(x, P, m)$。则恒有
+::: {.theorem #thm-ch13-strip-factors-correct title="可判定幺半群中素因子剥离取阶的正确性" lean="D5/S3/FiniteGroups/Cyclic/StrippedExactOrder.stripped_exponent_is_order"}
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。设 $G$ 为幺半群，不必交换；元素之间的相等可以是任何与乘法相容的等价关系，只要求能够判定一个元素是否等于 $1$。设 $x \in G$，$m \in \mathbb{N}$ 满足 $0 < m$ 且 $x^m = 1$。设有限自然数列表 $P$ 覆盖 $m$ 的全部素因子（即对任意素数 $p$，若 $p \mid m$ 则 $p \in P$；列表允许含重复项或无关自然数）。从指数 $n = m$ 出发，按次序取出 $P$ 中的每个 $p$：只要 $p \mid n$ 且 $x^{n/p} = 1$，就把 $n$ 换成 $n/p$，对同一个 $p$ 尝试的次数不超过开始处理它时的指数。记处理完整张列表后的指数为 $M$。则
 
 $$
-0 < M, \qquad M \mid m, \qquad x^M = 1, \qquad M = \operatorname{orderOf}(x).
+0 < M, \qquad M \mid m, \qquad x^M = 1, \qquad \forall\, k \in \mathbb{N},\;\; x^k = 1 \iff M \mid k.
 $$
 
+最后一条说明 $M = \operatorname{orderOf}(x)$。
 :::
 
 ::: {.proof}
-先对自然数 $m$ 作强归纳证明单因子不变量：令 $M_p = \operatorname{stripFactor}(x, p, m)$，则 $0 < M_p$、存在 $k \in \mathbb{N}$ 使 $m = p^k M_p$、$x^{M_p} = 1$，且一旦 $1 < p$ 必有 $p \nmid M_p / \operatorname{orderOf}(x)$（否则 $M_p / p$ 仍为 $\operatorname{orderOf}(x)$ 的倍数，从而 $x^{M_p / p} = 1$，算法本应继续剥离）。再对列表 $P$ 归纳可知，整轮折叠结束后的 $M$ 保持 $0 < M$、$M \mid m$、$x^M = 1$，且对一切 $p \in P$（$1 < p$）均满足 $p \nmid M / \operatorname{orderOf}(x)$。因为 $P$ 覆盖了 $m$（从而覆盖了 $M$）的全部素因子，商 $M / \operatorname{orderOf}(x)$ 没有任何素因子，只能等于 $1$，即 $M = \operatorname{orderOf}(x)$（声明本身只刻画精确正确性，不作时间复杂度断言）。完整证明由 Lean 内核检查。
+记 $d$ 为使 $x^d = 1$ 的最小正整数。由带余除法，$x^k = 1$ 当且仅当 $d \mid k$。剥离的每一步都保持 $0 < n$、$n \mid m$ 与 $x^n = 1$，所以 $n$ 始终是 $d$ 的倍数。处理完一个素数 $p$ 后必有 $p \nmid n/d$，否则 $n/p$ 仍为 $d$ 的倍数，$x^{n/p} = 1$，剥离本应继续；此后的剥离只会把 $n/d$ 换成它的因数，这条性质不会丢失。因为 $P$ 覆盖了 $m$ 的全部素因子，最后的商 $M/d$ 没有任何素因子，只能等于 $1$，即 $M = d$（声明本身只刻画精确正确性，不作时间复杂度断言）。完整证明由 Lean 内核检查。
 :::
 
 这条定理把“有限素因子覆盖”直接转化为抽象代数中的精确周期发现器：例如在模 $13$ 乘法群 $(\mathbb{Z}/13\mathbb{Z})^\times$ 中，已知 $x = 3$ 满足 $3^{12} \equiv 1 \pmod{13}$，覆盖 $12 = 2^2 \cdot 3$ 的素因子清单为 $P = [2, 3]$：剥离 $p = 2$ 时，检验 $3^6 \equiv 729 \equiv 1 \pmod{13}$ 放行至 $6$，再检验 $3^3 \equiv 27 \equiv 1 \pmod{13}$ 放行至 $3$；剥离 $p = 3$ 时，$3^1 \equiv 3 \not\equiv 1 \pmod{13}$ 终止，立刻输出精确阶 $M = 3 = \operatorname{orderOf}(3)$（`手工推导`）。
@@ -343,7 +347,7 @@ $$
 :::
 
 ::: {.remark #rem-ch13-zero-axiom-horizon title="严格后端的整数核心与经典实数影子"}
-回头纵览本章十一个定理盒，一条极其清晰的公理边界跃然纸上：裴蜀恒等式（[@thm-ch13-bezout-identity]）、欧几里得素数逃逸（[@thm-ch13-euclid-prime-escape]）、相对对角线逃逸（[@thm-ch13-relative-diagonal-escape]）、欧拉—沃利斯渐近行列式（[@thm-ch13-cf-convergent-determinant]）、连分数渐近互素性（[@thm-ch13-cf-convergent-coprime]）以及四分深度预算的整数半部（[@thm-ch13-omega-quarter-depth-integer]），均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**完成形式化冻结，全程不触碰经典选择公理、商类型公理或实数完备化。与此同时，[@thm-ch13-reduced-den]、[@thm-ch13-convergents-length-log]、[@thm-ch13-strip-factors-correct] 是第二层 `Mathlib` 中关于有理数与幺半群的一般定理，经典层的四分深度对偶（[@thm-ch13-quarter-depth-integer] 与 [@thm-ch13-quarter-depth-real]）则与零公理整数定理平行陈述，并面向经典韦伊—布尔诺尔（Weil–Burnol）实分析——这一“零公理有理内核居中、经典连续统作单向影子”的分层模式，将在[第十八章](ch18-zero-axiom-kernel-and-shadow-bridge.md)升华为全书的终极审计架构。
+回头纵览本章十一个定理盒，一条极其清晰的公理边界跃然纸上：裴蜀恒等式（[@thm-ch13-bezout-identity]）、欧几里得素数逃逸（[@thm-ch13-euclid-prime-escape]）、相对对角线逃逸（[@thm-ch13-relative-diagonal-escape]）、欧拉—沃利斯渐近行列式（[@thm-ch13-cf-convergent-determinant]）、连分数渐近互素性（[@thm-ch13-cf-convergent-coprime]）、既约分母公式（[@thm-ch13-reduced-den]）、渐近列长度上界（[@thm-ch13-convergents-length-log]）、素因子剥离取阶（[@thm-ch13-strip-factors-correct]）以及四分深度预算的整数半部（[@thm-ch13-omega-quarter-depth-integer]），均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**完成形式化冻结，全程不触碰经典选择公理、商类型公理或实数完备化。与此同时，第二层 `Mathlib` 中的四分深度对偶（[@thm-ch13-quarter-depth-integer] 与 [@thm-ch13-quarter-depth-real]）与零公理整数定理平行陈述，并面向经典韦伊—布尔诺尔（Weil–Burnol）实分析——这一“零公理有理内核居中、经典连续统作单向影子”的分层模式，将在[第十八章](ch18-zero-axiom-kernel-and-shadow-bridge.md)升华为全书的终极审计架构。
 :::
 
 下面的讲解视频沿本章的手算算例，把带余除法、素数逃逸、有限连分数与四分深度预算依次串成一条线。

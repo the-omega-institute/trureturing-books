@@ -29,13 +29,13 @@ $$
 
 The second equality says that the 12-bit form of $2730$ is the 6-bit word $42=101010_2$ written twice, that is, $\mathtt{0xAAA}$.
 
-The condition $(p-1)\mid12$ has a direct arithmetic meaning (`by direct algebraic derivation`). By Fermat's little theorem, each of the five primes satisfies $n^{13}\equiv n\pmod p$ for every integer $n$, so
+The condition $(p-1)\mid12$ has a direct arithmetic meaning. By Fermat's little theorem, each of the five primes satisfies $n^{13}\equiv n\pmod p$ for every integer $n$, so
 
 $$
 n^{13}\equiv n \pmod{2730}\qquad(n\in\mathbb Z).
 $$
 
-Moreover, the positive moduli with this property are exactly the positive divisors of $2730$, so $2730$ is the largest. Every divisor clearly works. Conversely, let $g$ divide every $n^{13}-n$. If a prime $p$ divides $g$, take $n$ to be a primitive root modulo $p$; then $n^{12}\equiv1$, so $(p-1)\mid12$. Also $p^{13}-p$ is not divisible by $p^2$, so $g$ is squarefree. Hence $g\mid2730$. The same argument works word for word with any $k\ge1$ in place of $12$: for every natural number $g$, the congruence $n^{k+1}\equiv n\pmod g$ holds for every integer $n$ if and only if $g$ is squarefree and each of its prime factors $p$ satisfies $(p-1)\mid k$. When $g=0$, congruence means equality, and $0$ is divisible by every square, so both sides fail and there is no need to assume $g\ge1$. The condition $k\ge1$, by contrast, cannot be dropped: for $k=0$ the congruence always holds, yet $g=4$ has a square factor. Two key steps of the argument have formal proofs in a fixed revision of Mathlib, which this book does not count as Lean verification. That $(p-1)\mid k$ implies the congruence modulo $p$ is [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660). That all nonzero elements modulo $p$ satisfy $x^k=1$ exactly when $(p-1)\mid k$ is the prime-field case of [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278).
+Moreover, the natural numbers that have this property as a modulus are exactly the divisors of $2730$, so $2730$ is the largest (frozen declaration [`thirteenth_power_moduli`](lean:D5/S3/Arith/EuclideanDivision/ThirteenthPowerModulus.thirteenth_power_moduli); the modulus $0$ is examined too, where congruence means equality). Every divisor clearly works. Conversely, let $g$ divide every $n^{13}-n$. If a prime $p$ divides $g$, take $n$ to be a primitive root modulo $p$; then $n^{12}\equiv1$, so $(p-1)\mid12$. Also $p^{13}-p$ is not divisible by $p^2$, so $g$ is squarefree. Hence $g\mid2730$. The same argument works word for word with any $k\ge1$ in place of $12$ (`by direct algebraic derivation`): for every natural number $g$, the congruence $n^{k+1}\equiv n\pmod g$ holds for every integer $n$ if and only if $g$ is squarefree and each of its prime factors $p$ satisfies $(p-1)\mid k$. When $g=0$, congruence means equality, and $0$ is divisible by every square, so both sides fail and there is no need to assume $g\ge1$. The condition $k\ge1$, by contrast, cannot be dropped: for $k=0$ the congruence always holds, yet $g=4$ has a square factor. Two key steps of the argument have formal proofs in a fixed revision of Mathlib, which this book does not count as Lean verification. That $(p-1)\mid k$ implies the congruence modulo $p$ is [`Int.ModEq.pow_eq_pow`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L660). That all nonzero elements modulo $p$ satisfy $x^k=1$ exactly when $(p-1)\mid k$ is the prime-field case of [`FiniteField.forall_pow_eq_one_iff`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/FieldTheory/Finite/Basic.lean#L278).
 
 When the exponent is even, the largest modulus obtained this way has a second identity: it is the denominator of a Bernoulli number.
 
@@ -248,20 +248,20 @@ By contrast, $42=2\cdot3\cdot7$ and $65=5\cdot13$ both have zero channels, and t
 
 That settles everything below $2730$. Larger numbers return to Euclidean division: with base $B=2730$, keep the remainder as one **limb** and hand the quotient to the next.
 
-::: {.remark #rem-om-appd-limb-expansion title="Step Count, Reconstruction and Uniqueness of the Limb Expansion (by Direct Algebraic Derivation)"}
+::: {.remark #rem-om-appd-limb-expansion title="Step Count, Reconstruction and Uniqueness of the Limb Expansion"}
 Let $B\ge2$ and $N>0$ be natural numbers. Set $q_0=N$, $\ell_i=q_i\bmod B$, $q_{i+1}=\lfloor q_i/B\rfloor$, and
 
 $$
 K=\lfloor\log_BN\rfloor+1 .
 $$
 
-Then $q_i>0$ if and only if $i<K$, so the expansion terminates after exactly $K$ steps. Every limb satisfies $0\le\ell_i<B$, the top limb $\ell_{K-1}$ is nonzero, and
+Then $q_i>0$ if and only if $i<K$, so the expansion terminates after exactly $K$ steps, and $K$ is the only natural number with $B^{K-1}\le N<B^K$ (frozen declaration [`digit_count`](lean:D5/S3/Arith/EuclideanDivision/BaseExpansion.digit_count)). Every limb satisfies $0\le\ell_i<B$, the top limb $\ell_{K-1}$ is nonzero, and
 
 $$
 \sum_{i=0}^{K-1}\ell_iB^i=N .
 $$
 
-This is the only such expression with $0\le\ell_i<B$ and a nonzero top limb. The case $N=0$ is a separate convention: output one limb $0$ and stop.
+The range of the limbs, the nonzero top limb and this reconstruction are the frozen declaration [`digits_reconstruct`](lean:D5/S3/Arith/EuclideanDivision/BaseExpansion.digits_reconstruct). This is the only such expression with $0\le\ell_i<B$ and a nonzero top limb (frozen declaration [`expansion_unique`](lean:D5/S3/Arith/EuclideanDivision/BaseExpansion.expansion_unique), which also covers the convention for $N=0$ below). The case $N=0$ is a separate convention: output one limb $0$ and stop.
 
 Here is why. By induction on $i$, $q_i=\lfloor N/B^i\rfloor$. This is positive exactly when $B^i\le N$, that is, when $i\le\lfloor\log_BN\rfloor$, which gives the step count. Each step satisfies $q_i=\ell_i+Bq_{i+1}$. Substituting level by level from $q_0=N$ down to $q_K=0$ gives the reconstruction, and at $i=K-1$ the same relation gives $\ell_{K-1}=q_{K-1}>0$. Uniqueness also comes from Euclidean division: in any such expression the lowest limb must be $N\bmod B$, and the remaining limbs express $\lfloor N/B\rfloor$. Repeating the argument on the quotient fixes the limbs one by one, and both expressions end when the quotient first becomes $0$.
 :::

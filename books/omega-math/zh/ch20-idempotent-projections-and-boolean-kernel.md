@@ -190,7 +190,7 @@ $(p,0)$ 与 $(p',0)$ 是两个不同的幂等操作，由 $pp'=p'$ 与 $p'p=p$ �
 不论是否可交换，$\mathcal E_{125}$ 中恒有 $P\star P=P$ 与 $P\star Q\star P=P\star Q$。在半群理论中，满足这两条的半群叫左正则带（`文献结果`，K. S. Brown, “Semigroups, Rings, and Markov Chains”, *J. Theoret. Probab.* **13**(3), 871–938, 2000, [10.1023/A:1007822931408](https://doi.org/10.1023/A:1007822931408)）。
 :::
 
-现在可以回答平行平面的谜题。空集不在 $125$ 个像之中，所以两条矛盾的断言找不到一个字来表示它们的合取。此时复合逐轴让左边优先：左边钉死的轴听左边的，左边不管的轴才听右边的。因此 $P\star Q=P$ 当且仅当 $P$ 保留的轴 $Q$ 也都保留（`手工推导`：$P=(a,b)$、$Q=(a',b')$ 时，$P\star Q=P$ 等价于 $aa'=a$ 且 $ab'=0$，而前者成立时 $ab'=aa'b'=0$ 自动成立）。乘子相同的两条断言总满足这一条，平行平面正是这种情形。右边若还钉死了别的轴，结果便是第三条断言：$1030=(16,6)$ 断言 $x_1=2$ 且 $x_2=1$，而 $1280\star1030=1028=(16,4)$ 断言 $x_1=0$ 且 $x_2=1$。要得到完整的布尔运算，应当让所有断言至少共享一个点。
+现在可以回答平行平面的谜题。空集不在 $125$ 个像之中，所以两条矛盾的断言找不到一个字来表示它们的合取。此时复合逐轴让左边优先：左边钉死的轴听左边的，左边不管的轴才听右边的。因此 $P\star Q=P$ 当且仅当 $P$ 保留的轴 $Q$ 也都保留（冻结声明 [`idempotent_absorption_iff`](lean:D5/S3/Algebra/ThreeAxisWords.idempotent_absorption_iff)）。理由是：$P=(a,b)$、$Q=(a',b')$ 时，$P\star Q=P$ 等价于 $aa'=a$ 且 $ab'=0$，而前者成立时 $ab'=aa'b'=0$ 自动成立。乘子相同的两条断言总满足这一条，平行平面正是这种情形。右边若还钉死了别的轴，结果便是第三条断言：$1030=(16,6)$ 断言 $x_1=2$ 且 $x_2=1$，而 $1280\star1030=1028=(16,4)$ 断言 $x_1=0$ 且 $x_2=1$。要得到完整的布尔运算，应当让所有断言至少共享一个点。
 
 ## 20.5 过原点的八条断言 {#sec-om-appd-boolean-kernel}
 
@@ -310,7 +310,7 @@ $\kappa_6$ 的点对合 $\sigma$ 对调同一根轴的两个位置。它没有�
 
 取 $\lvert X\rvert=6$，便得 $\kappa_6$ 的不动点恰有 $\sqrt{2^6}=8$ 个。
 
-::: {.remark #rem-om-appd-kappa-fixed-points title="$\kappa_6$ 的德摩根律与不动点清单（手工推导）"}
+::: {.remark #rem-om-appd-kappa-fixed-points title="$\kappa_6$ 的德摩根律与不动点清单"}
 记 $\sqcap$、$\sqcup$ 为按位与、按位或，即子集的交与并。原像保持交与并，补集把两者互换，所以对一切六位字 $x,y$，
 
 $$
@@ -318,13 +318,15 @@ $$
 \kappa_6(x\sqcup y)=\kappa_6(x)\sqcap\kappa_6(y).
 $$
 
-方程 $(g,p)=(1-p,1-g)$ 的两个分量都等价于 $g+p=1$，解为 `01` 与 `10`。每根轴取数值 $1$ 或 $2$，便列出全部八个不动点：
+这两条与 $\kappa_6\circ\kappa_6=\mathrm{id}$ 同属冻结声明 [`involution_exchanges_and_or`](lean:D5/S3/Algebra/SignedBitComplement.involution_exchanges_and_or)。
+
+方程 $(g,p)=(1-p,1-g)$ 的两个分量都等价于 $g+p=1$，解为 `01` 与 `10`。每根轴取数值 $1$ 或 $2$，便列出全部八个不动点（冻结声明 [`fixed_iff`](lean:D5/S3/Algebra/SignedBitComplement.fixed_iff)）：
 
 $$
 \operatorname{Fix}(\kappa_6)=\{21,22,25,26,37,38,41,42\}.
 $$
 
-另一方面，$(g,p)\sqcup(1-p,1-g)$ 的两个比特都为 $1$，要求“$g=1$ 或 $p=0$”与“$p=1$ 或 $g=0$”同时成立，即 $g=p$，解为 `00` 与 `11`。
+另一方面，$(g,p)\sqcup(1-p,1-g)$ 的两个比特都为 $1$，要求“$g=1$ 或 $p=0$”与“$p=1$ 或 $g=0$”同时成立，即 $g=p$，解为 `00` 与 `11`（冻结声明 [`join_full_iff`](lean:D5/S3/Algebra/SignedBitComplement.join_full_iff)）。
 :::
 
 $42=(2,2,2)$ 的三根轴都是 `10`，$21=(1,1,1)$ 的三根轴都是 `01`。两者都是不动点，其余六个字混用两种状态。把 $42$ 选作喉口是第十九章的建模约定，$\kappa_6$ 本身不区分这八个字。
@@ -347,7 +349,7 @@ $$
 42\sqcap \kappa_6(42)=42\ne0,\qquad 42\sqcup \kappa_6(42)=42\ne63.
 $$
 
-$x\sqcup \kappa_6(x)=63$ 逐轴要求状态为 `00` 或 `11`，所以恰对 $\{0,3,12,15,48,51,60,63\}$ 这八个字成立。八个字服从排中律，另外八个字被否定固定，剩下的 $48$ 个字在有的轴上取经典值，在有的轴上取不动状态。
+$x\sqcup \kappa_6(x)=63$ 逐轴要求状态为 `00` 或 `11`，所以恰对 $\{0,3,12,15,48,51,60,63\}$ 这八个字成立（同一条 [`join_full_iff`](lean:D5/S3/Algebra/SignedBitComplement.join_full_iff)）。八个字服从排中律，另外八个字被否定固定，剩下的 $48$ 个字在有的轴上取经典值，在有的轴上取不动状态。
 :::
 
 ::: {.remark #rem-om-appd-paraconsistent-reading title="次协调读法的身份（MODEL 与文献结果）"}
@@ -385,7 +387,7 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="文献归属与证据分层"}
-本章的定理盒与命题盒以所链接的 Lean 冻结声明为准，这些声明在 Mathlib 上陈述，所用公理不出 `propext`、`Classical.choice` 与 `Quot.sound` 三条。盒外的反例、吸收判据、德摩根律与各处清单为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
+本章的定理盒与命题盒以所链接的 Lean 冻结声明为准，这些声明在 Mathlib 上陈述，所用公理不出 `propext`、`Classical.choice` 与 `Quot.sound` 三条。盒外关于三根轴的吸收判据、$\kappa_6$ 的德摩根律、不动点与服从排中律的字，由行内链接的冻结声明给出，它们只用 `OmegaInit` 与 `OmegaMath`，严格端公理记录为 `[]`。盒外的反例与其余清单为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
 
 “以幂等操作取代集合容器”是 `MODEL`。它在本章的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::

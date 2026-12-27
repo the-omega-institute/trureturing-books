@@ -190,7 +190,7 @@ On one four-element axis, two idempotent assertions fail to share a point only w
 Whether or not a pair commutes, $P\star P=P$ and $P\star Q\star P=P\star Q$ always hold in $\mathcal E_{125}$. Semigroup theory calls a semigroup with these two properties a left regular band (`Literature`; K. S. Brown, “Semigroups, Rings, and Markov Chains,” *J. Theoret. Probab.* **13**(3), 871–938, 2000, [10.1023/A:1007822931408](https://doi.org/10.1023/A:1007822931408)).
 :::
 
-The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps (`manual derivation`: for $P=(a,b)$ and $Q=(a',b')$, $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$, and the first gives $ab'=aa'b'=0$ automatically). Two assertions with the same multiplier always meet this condition, as the parallel planes do. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
+The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps (frozen declaration [`idempotent_absorption_iff`](lean:D5/S3/Algebra/ThreeAxisWords.idempotent_absorption_iff)). The reason is that for $P=(a,b)$ and $Q=(a',b')$, $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$, and the first gives $ab'=aa'b'=0$ automatically. Two assertions with the same multiplier always meet this condition, as the parallel planes do. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
 
 ## 20.5 The Eight Assertions Through the Origin {#sec-om-appd-boolean-kernel}
 
@@ -310,7 +310,7 @@ The condition $\kappa(\{x\})\ne X\setminus\{x\}$ says precisely that $\sigma(x)\
 
 With $\lvert X\rvert=6$ this gives exactly $\sqrt{2^6}=8$ fixed points of $\kappa_6$.
 
-::: {.remark #rem-om-appd-kappa-fixed-points title="De Morgan's Laws for $\kappa_6$ and the List of Fixed Points (Manual Derivation)"}
+::: {.remark #rem-om-appd-kappa-fixed-points title="De Morgan's Laws for $\kappa_6$ and the List of Fixed Points"}
 Let $\sqcap$ and $\sqcup$ be bitwise AND and bitwise OR, that is, intersection and union of subsets. Preimages preserve both and complements exchange them, so for all six-bit words $x,y$,
 
 $$
@@ -318,13 +318,15 @@ $$
 \kappa_6(x\sqcup y)=\kappa_6(x)\sqcap\kappa_6(y).
 $$
 
-Both components of $(g,p)=(1-p,1-g)$ are equivalent to $g+p=1$, with solutions `01` and `10`. Letting each axis take the value $1$ or $2$ lists all eight fixed points:
+Both laws, together with $\kappa_6\circ\kappa_6=\mathrm{id}$, are the frozen declaration [`involution_exchanges_and_or`](lean:D5/S3/Algebra/SignedBitComplement.involution_exchanges_and_or).
+
+Both components of $(g,p)=(1-p,1-g)$ are equivalent to $g+p=1$, with solutions `01` and `10`. Letting each axis take the value $1$ or $2$ lists all eight fixed points (frozen declaration [`fixed_iff`](lean:D5/S3/Algebra/SignedBitComplement.fixed_iff)):
 
 $$
 \operatorname{Fix}(\kappa_6)=\{21,22,25,26,37,38,41,42\}.
 $$
 
-On the other hand, both bits of $(g,p)\sqcup(1-p,1-g)$ are $1$ exactly when “$g=1$ or $p=0$” and “$p=1$ or $g=0$” hold together, that is, when $g=p$; the solutions are `00` and `11`.
+On the other hand, both bits of $(g,p)\sqcup(1-p,1-g)$ are $1$ exactly when “$g=1$ or $p=0$” and “$p=1$ or $g=0$” hold together, that is, when $g=p$; the solutions are `00` and `11` (frozen declaration [`join_full_iff`](lean:D5/S3/Algebra/SignedBitComplement.join_full_iff)).
 :::
 
 All three axes of $42=(2,2,2)$ are `10`, and all three of $21=(1,1,1)$ are `01`. Both are fixed points; the other six words mix the two states. Choosing $42$ as the throat is a modeling convention of Chapter 19, and $\kappa_6$ itself does not single out any of the eight.
@@ -347,7 +349,7 @@ $$
 42\sqcap \kappa_6(42)=42\ne0,\qquad 42\sqcup \kappa_6(42)=42\ne63.
 $$
 
-The equation $x\sqcup \kappa_6(x)=63$ requires every axis to be `00` or `11`, so it holds for exactly the eight words $\{0,3,12,15,48,51,60,63\}$. Eight words obey excluded middle, another eight are fixed by negation, and the remaining $48$ take classical values on some axes and fixed states on others.
+The equation $x\sqcup \kappa_6(x)=63$ requires every axis to be `00` or `11`, so it holds for exactly the eight words $\{0,3,12,15,48,51,60,63\}$ (again [`join_full_iff`](lean:D5/S3/Algebra/SignedBitComplement.join_full_iff)). Eight words obey excluded middle, another eight are fixed by negation, and the remaining $48$ take classical values on some axes and fixed states on others.
 :::
 
 ::: {.remark #rem-om-appd-paraconsistent-reading title="The Status of the Paraconsistent Reading (MODEL and Literature)"}
@@ -385,7 +387,7 @@ Once the oblique line is admitted, intersection and sum no longer distribute, an
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="Attribution and Layers of Evidence"}
-The theorem and proposition boxes in this chapter state what their linked frozen Lean declarations state. Those declarations are formulated over Mathlib and use no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`. The counterexamples, the absorption criterion, De Morgan's laws, and the lists outside the boxes are `manual derivation`; the finite cases can also be checked exhaustively as `NUM`. For logic as an algebraic calculus of classes, see G. Boole (*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)). The representation of Boolean algebras by fields of sets is due to M. H. Stone (“The Theory of Representations for Boolean Algebras,” *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)). That $\mathcal B_8$ is isomorphic to the power set of a three-element set is a direct finite computation and does not need Stone's theorem. The separation axiom, which restricts comprehension and so avoids Russell's paradox, is due to E. Zermelo (“Untersuchungen über die Grundlagen der Mengenlehre. I,” *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)).
+The theorem and proposition boxes in this chapter state what their linked frozen Lean declarations state. Those declarations are formulated over Mathlib and use no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`. Outside the boxes, the absorption criterion on three axes, De Morgan's laws for $\kappa_6$, its fixed points, and the words that obey excluded middle come from the frozen declarations linked in the text; these use only `OmegaInit` and `OmegaMath`, with the strict axiom record `[]`. The counterexamples and the remaining lists outside the boxes are `manual derivation`; the finite cases can also be checked exhaustively as `NUM`. For logic as an algebraic calculus of classes, see G. Boole (*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)). The representation of Boolean algebras by fields of sets is due to M. H. Stone (“The Theory of Representations for Boolean Algebras,” *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)). That $\mathcal B_8$ is isomorphic to the power set of a three-element set is a direct finite computation and does not need Stone's theorem. The separation axiom, which restricts comprehension and so avoids Russell's paradox, is due to E. Zermelo (“Untersuchungen über die Grundlagen der Mengenlehre. I,” *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)).
 
 “Replacing set containers by idempotent operations” is a `MODEL` reading. Its mathematical content in this chapter is the bijection between $125$ axis-parallel subspaces and $125$ operations. It provides no representation of arbitrary subsets, power sets, or infinite sets of ZFC.
 :::
