@@ -57,7 +57,7 @@ $$
 
 若 $q=a_7<1$，几乎每一点的局部维数为 $H/\lambda$。沿用 §39.11 中等幅例子的柱区间论证，按帧计算信息量与收缩量。大数律给出 $H$，在连续尾点上取导数再用遍历定理给出 $\lambda\ge(1-q)\log2$。在 $n$ 帧深处，分母的畸变至多为 $3n$ 的多项式。尾点接近右端需以连续多个 1 起步，接近左端则需首位 0 后接连续多个 1。两种位置中，出现 $3m+3$ 个连续 1 都需要至少 $m$ 个完整的 7 号帧，两种事件的总概率至多 $2q^m$。取 $m=\lceil\sqrt n\rceil$，球与柱的半径比较仍只损失次指数因子。始终只取一个地址时得到一个点质量。
 
-令前七个基底分量的整数振幅为 $4$，第八个为 $5$。在一个对角帧中，地址概率正比于布居的平方，也就是振幅的四次方。因此 $a_0=\cdots=a_6=256/2417$，$a_7=625/2417$。其典型维数介于 $0.92723$ 与 $0.94492$ 之间，严格高于等幅结果。两帧柱 $g_i g_j([0,1])$ 的质量为 $a_i a_j$。在它的两个有理端点求 $-\log|g_k'|$，即可夹住这个单调函数在柱内的值。对八个映射各用 64 个两帧柱求和，得到 $2.13173051<\lambda<2.17237000$。[区间核算与推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413531039)
+令前七个基底分量的整数振幅为 $4$，第八个为 $5$。在一个对角帧中，地址概率正比于布居的平方，也就是振幅的四次方。因此 $a_0=\cdots=a_6=256/2417$，$a_7=625/2417$。其典型维数介于 $0.92723$ 与 $0.94492$ 之间，严格高于等幅结果。两帧柱 $g_i g_j([0,1])$ 的质量为 $a_i a_j$。在它的两个有理端点求 $-\log|g_k'|$，即可夹住这个单调函数在柱内的值。对八个映射各用 64 个两帧柱求和，得到 $2.13173051<\lambda<2.17237000$（手工推导）。
 
 在所有独立帧权重上取最大值，维数与一之间仍留有正间隙。先固定 $q<1$。设当前柱右、左端点分母之比为 $v$，其 7 号子柱的相对长度为 $b(v)=1/(1+3v)$，进入该柱后分母比变为 $v'=v/(1+3v)$。记二元相对熵为 $D$，将其余七个子柱合并，连续两帧的权重与长度之间的期望相对熵至少为 $D(q\Vert b(v))+qD(q\Vert b(v'))$。当 $0<q<1$ 时，这个量在 $0<v\le2$ 上的下确界为正，因为两项无法同时为零，而第一项在 $v\downarrow0$ 时发散。若 $q=0$，第一项至少为 $-\log(6/7)$。逐帧的期望相对熵沿前缀相加给出 $-nH-\mathbb E\log|I_n|$，除以 $n$ 后趋于 $\lambda-H$。因此 $H<\lambda$。
 
@@ -201,7 +201,7 @@ $$
 
 将此式用于等幅态，并用其逐胞概率界，得 $|\operatorname{tr}(G_aG_b)-p|\le C'_d(s^2+e_U)$。所以对任意态，实际未归一化的块权重与 $p|R_{ab}|^2$ 相差至多 $C''_d(s^2+e_U)$。对两个非负向量归一化，其总变差至多为未归一化的 $\ell^1$ 差除以第一个向量的总和。本处该总和是输出纯度，至少为 $1/(dh)$。对 $d^2$ 个块求和即得所述上界。
 
-**两种误差分别能达到什么量级？** 令 $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$，以 $W_t=\exp(it|-\rangle\langle-|)$ 共轭并附加纯子态。等幅态完全不变，最大基态误差是 $1-\cos^4(t/2)$。输入 $(|0\rangle+i|1\rangle)/\sqrt2$ 时，纯态的平方模地址律在行上的边缘分布就是基底布居。第零行事件的概率差绝对值为 $|\sin t|/2$。小 $t$ 时它与基态误差的平方根同阶。另一方面，取 $(1-\lambda)R+\lambda\operatorname{diag}(R)$ 再附加纯子态。所有基态读数完全精确，$\lambda$ 从零增至一时，等幅态误差连续地从零走到 $1-1/d$。所以对每个足够小的 $e_U$ 都能使该态的误差恰为 $e_U$。在满足同一对预算的信道中分别取这两组例子，取两条下界的较大者，即得与上界同阶的下界。[双误差的推导与数值见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421108132) · [九设置误差界的形式化请求](https://github.com/the-omega-institute/trureturing-requests/issues/1479)
+**两种误差分别能达到什么量级？** 令 $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$，以 $W_t=\exp(it|-\rangle\langle-|)$ 共轭并附加纯子态。等幅态完全不变，最大基态误差是 $1-\cos^4(t/2)$。输入 $(|0\rangle+i|1\rangle)/\sqrt2$ 时，纯态的平方模地址律在行上的边缘分布就是基底布居。第零行事件的概率差绝对值为 $|\sin t|/2$。小 $t$ 时它与基态误差的平方根同阶。另一方面，取 $(1-\lambda)R+\lambda\operatorname{diag}(R)$ 再附加纯子态。所有基态读数完全精确，$\lambda$ 从零增至一时，等幅态误差连续地从零走到 $1-1/d$。所以对每个足够小的 $e_U$ 都能使该态的误差恰为 $e_U$。在满足同一对预算的信道中分别取这两组例子，取两条下界的较大者，即得与上界同阶的下界。[九设置误差界的形式化请求](https://github.com/the-omega-institute/trureturing-requests/issues/1479)
 
 **实验需要多少次信道调用？** 预先选定独立制备的九种探针，每次取得一份 $16$ 维量子输出。区分全部母胞读数精确与某个输入误差至少为 $\delta$，当 $0<\delta$ 足够小、两类错判概率各至多 $0<\alpha\le1/4$ 时，所需调用数的量级是 $\delta^{-2}\log(1/\alpha)$。对九个输出分别测量四比特 Pauli 基，由样本均值重建矩阵并作 Frobenius 最近密度矩阵投影。Pauli 系数个数固定，由 Hoeffding 不等式与联合界，用常数倍的上述次数，就能以概率至少 $1-\alpha$ 把九个 Frobenius 误差都控制在 $c\delta$ 以内。对任一输出 $\sigma$ 写 $V=\sigma/\|\sigma\|_F$，因 $\|\sigma\|_F\ge1/\sqrt{16}$，归一化映射是 $2\sqrt{16}$-Lipschitz 的。对基态 $i$，将 $V$ 的 $(i,i)$ 块置零后的范数就是 $\sqrt{E_\Phi(|i\rangle\langle i|)}$。等幅态的误差也有同一 Lipschitz 常数，因为两个单位矩阵向量的块平方范数分布的总变差至多为它们的 Frobenius 距离。取足够小的 $c$，用上界中的常数 $C$，便能以阈值 $\delta/(2C)$ 对估计的 $\sqrt{e_B}+e_U$ 作出判别。[Pauli 测量与投影最小二乘层析](https://arxiv.org/abs/1809.11162)
 
@@ -213,11 +213,11 @@ $$
 
 对一般输入，用 $R_{ab}X_aX_b^*$ 近似输出块 $Y_{ab}(R)$。唯一可能错位的输入是 $m$，每个错位因子 $w_i$ 的范数均为 $O_{d,h}(e^{1/4})$。主对角振幅与 $X_a$ 也至多相差同一量，且 $\sum_{ij}|R_{ij}|\le d$。因此块的范数误差及其平方范数误差均为 $O_{d,h}(e^{1/4})$。等幅读数又给出 $|\|X_aX_b^*\|_F^2-p|\le d^2e$，其中 $p$ 是等幅输出的纯度。用输出纯度下界 $1/(dh)$ 归一化，即得四次根上界。
 
-精确检验所需的八种设置也是最少的。少于八个预定纯态都包含在某个非零真子空间 $S$ 中。按 $S\oplus S^\perp$ 捏合并附固定纯子态，保持所有这些探针，却将跨两个子空间的叠加纯态送成混态。在全态都精确的受控幺正表示中，若子态恒为同一纯态，每个受控幺正只能在占用的子射线之间引入相位，母态因而按对角幺正共轭并保持纯度。这就排除了较少设置的可能。[精确最小性推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421583728)
+精确检验所需的八种设置也是最少的。少于八个预定纯态都包含在某个非零真子空间 $S$ 中。按 $S\oplus S^\perp$ 捏合并附固定纯子态，保持所有这些探针，却将跨两个子空间的叠加纯态送成混态。在全态都精确的受控幺正表示中，若子态恒为同一纯态，每个受控幺正只能在占用的子射线之间引入相位，母态因而按对角幺正共轭并保持纯度。这就排除了较少设置的可能。
 
 下面的等距嵌入说明四次根确实能达到。以 $m=7$，把实二向量 $x$ 表示为子槽与环境的联合向量 $x_1|00\rangle+x_2|11\rangle$。取 $H=\operatorname{diag}(4/5,1/5)$、$K=\operatorname{diag}(-1/3,4/3)$，故 $\operatorname{tr}(HK)=0$ 且 $\operatorname{tr}K=1$。令 $s_0=1$、$s_m=-1$，其余 $s_a=0$。对小 $t>0$，令 $x_a$ 的分量为 $H+s_at^2K$ 对角元的正平方根。取 $n_0=(-x_{0,2},x_{0,1})$，$f=(t^2x_0+tn_0)/(1+t^2)$。因 $\|x_0\|^2=1+t^2$，有 $\|f\|^2=x_0\cdot f=t^2$。将 $|0\rangle$ 送到 $|0\rangle(x_0-f)$，将 $|m\rangle$ 送到 $|0\rangle f+|m\rangle x_m$，其余 $|i\rangle$ 送到 $|i\rangle x_i$。这些像两两正交、范数为一。丢弃环境后，七个基态的母胞分布完全精确。
 
-等幅输入的行 Gram 矩阵为 $H+s_at^2K$。因 $\sum_a s_a=0$，归一化母胞概率恰为 $[\,\operatorname{tr}(H^2)+s_as_bt^4\operatorname{tr}(K^2)\,]/[d^2\operatorname{tr}(H^2)]$。只有四格偏离均匀律，总变差为 $e=25t^4/288$。将等幅输入的第 $m$ 个相位反转，理想母胞律仍均匀。第零行的振幅变为 $x_0-2f$，故其 Gram 矩阵在 $t=0$ 处的导数为 $D=\operatorname{diag}(8/5,-8/5)$，其余行的一阶导数为零。写 $L=\operatorname{tr}(HD)=24/25$，$h_0=\operatorname{tr}(H^2)=17/25$。第零行概率的分子 $\sum_b\operatorname{tr}(H_0H_b)$ 与总归一化分母在零点的导数分别为 $(d+1)L$ 和 $2dL$。该行概率与 $1/d$ 的差为 $(21/136)t+O(t^2)$，单独这一行事件就给出匹配的下界。[精确见证与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421908041)
+等幅输入的行 Gram 矩阵为 $H+s_at^2K$。因 $\sum_a s_a=0$，归一化母胞概率恰为 $[\,\operatorname{tr}(H^2)+s_as_bt^4\operatorname{tr}(K^2)\,]/[d^2\operatorname{tr}(H^2)]$。只有四格偏离均匀律，总变差为 $e=25t^4/288$。将等幅输入的第 $m$ 个相位反转，理想母胞律仍均匀。第零行的振幅变为 $x_0-2f$，故其 Gram 矩阵在 $t=0$ 处的导数为 $D=\operatorname{diag}(8/5,-8/5)$，其余行的一阶导数为零。写 $L=\operatorname{tr}(HD)=24/25$，$h_0=\operatorname{tr}(H^2)=17/25$。第零行概率的分子 $\sum_b\operatorname{tr}(H_0H_b)$ 与总归一化分母在零点的导数分别为 $(d+1)L$ 和 $2dL$。该行概率与 $1/d$ 的差为 $(21/136)t+O(t^2)$，单独这一行事件就给出匹配的下界。
 
 **用这八种输入读出完整量子输出，需要多少次调用？** 仍区分全态精确与某态误差至少 $\delta$，预先独立制备这八种输入，反复使用同一无记忆信道。两类错判各至多 $\alpha\le1/4$ 时，对充分小的 $\delta>0$，所需调用数为 $\Theta(\delta^{-4}\log(1/\alpha))$。实验可直接测量输出的母标签布居。记 $p$ 为七个基态中测到错误母标签的最大普通概率，$u$ 为等幅输入上各母标签布居与 $1/d$ 的最大差的绝对值，$q$ 为此输入的母胞平方模读数总变差。全态精确时三者均为零。
 
@@ -248,7 +248,7 @@ $$
 
 任取 $b\ne a$，输入 $(|a\rangle+|b\rangle)/\sqrt2$。在 $L=E_{aa}$ 处，非对角相干元乘上 $\phi=\sum_s\lambda_s e^{ik_st}$。对角母胞的总概率从 $1/2$ 升至 $1/(1+|\phi|^2)$。因 $1-|\phi|^2=(4/9)(1-\cos 3t)$，增量为 $t^2/2+O(t^4)$。对每个 $L$，丢弃标签后的信道在零点的一阶导数都因 $\sum_s\lambda_s k_s=0$ 消失。由上述有界导数估计，归一化对角概率的二阶导数对 $L$ 一致 Lipschitz。积分两次，与坐标投影处的计算相差至多 $C_dm t^2$。固定充分小的 $m_*>0$，当 $m\le m_*$ 时取 $t$ 为 $\sqrt\delta$ 的适当常数倍，即得到至少 $\delta$ 的误差。这种设备需要 $\Omega_d(\delta^{-2}m^{-2}\log(1/\alpha))$ 次调用。
 
-在 $C_d\delta\le m\le m_*$ 区间，两种下界的几何平均给出 $\Omega_d(\delta^{-3}\log(1/\alpha))$。对 $0<m<C_d\delta$，只用丢弃标签的下界即可。对 $m>m_*$，只用保留标签的下界即可。[三次方下界的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425516461)
+在 $C_d\delta\le m\le m_*$ 区间，两种下界的几何平均给出 $\Omega_d(\delta^{-3}\log(1/\alpha))$。对 $0<m<C_d\delta$，只用丢弃标签的下界即可。对 $m>m_*$，只用保留标签的下界即可。
 
 ::: {.theorem #thm-klein64-sharp-eight-probe-redesign title="八种重设计探针的最优校准代价" status="written-proof" proof="pf-klein64-sharp-eight-probe-redesign" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Sharp calibration cost with eight redesigned probes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1494"}
 固定八维系统、二维子槽和同一无记忆信道。每档精度 $\delta$ 可事先重选至多八种系统纯态，每次独立制备并取得完整量子输出。在全态母胞读数精确与某个输入的总变差误差至少为 $\delta$ 之间作判别。对充分小的 $\delta>0$ 及 $0<\alpha\le1/4$，使两类错判各至多 $\alpha$ 所需的最少调用数为 $\Theta_d(\delta^{-3}\log(1/\alpha))$。
@@ -273,10 +273,10 @@ $$
 
 用余下 $m$ 份测二分投影 $\{P,I-P\}$。条件于先导记录，各块概率为 $p_j$、计数 $n_j$，其条件态可用各自的 $n_j$ 份拷贝递归估计，空计数时任选态。先以真权重 $p_j$ 拼合估计，正交块的平方 Bures 误差按 $p_j$ 加权求和。二项式恒等式给出 $p_j\mathbb E[1/(n_j+1)]\le1/(m+1)$。再把权重换为 $n_j/m$，额外的平方距离为 $\sum_j(\sqrt{p_j}-\sqrt{n_j/m})^2$，其期望至多 $2/m$，这由正质量项上 $(\sqrt p-\sqrt q)^2\le(p-q)^2/p$ 可得。三角不等式的平方完成归纳，零特征值也已包括在内。
 
-对八种输出分别用 $O_d(e^{-2})$ 份拷贝，Markov 不等式与联合界使它们的 Bures 估计误差同时至多 $e/3$ 的概率至少为 $3/4$。在同一个精确信道参数族上拟合全部八个估计，若存在共同参数使最大距离至多 $e/3$ 就接受。该参数族紧，极小值存在。在好事件上精确设备通过。若另有输入误差至少 $\delta$，通过将意味着待测输出与某一共同精确设备处处相距至多 $2e/3$，与上面的稳定界矛盾。独立重复并取多数，$O(\log(1/\alpha))$ 批即可把两类错判各降至 $\alpha$。因 $e^{-2}=O_d(\delta^{-3})$，得到匹配的上界。[推导与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425692245)
+对八种输出分别用 $O_d(e^{-2})$ 份拷贝，Markov 不等式与联合界使它们的 Bures 估计误差同时至多 $e/3$ 的概率至少为 $3/4$。在同一个精确信道参数族上拟合全部八个估计，若存在共同参数使最大距离至多 $e/3$ 就接受。该参数族紧，极小值存在。在好事件上精确设备通过。若另有输入误差至少 $\delta$，通过将意味着待测输出与某一共同精确设备处处相距至多 $2e/3$，与上面的稳定界矛盾。独立重复并取多数，$O(\log(1/\alpha))$ 批即可把两类错判各降至 $\alpha$。因 $e^{-2}=O_d(\delta^{-3})$，得到匹配的上界。
 :::
 
-七个基态加等幅态的导数实例也可用同一公式核算：先取未归一化的投影 $L=(\sum_a|a\rangle)\langle7|$，给等幅输入的标签 $7$ 乘相位 $i$，有 $g_a=-2/d$（$a\ne7$）、$g_7=0$，行 $7$ 概率的导数为 $7/80$。[固定列表的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378) · [允许重选列表的一致下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423971945)
+七个基态加等幅态的导数实例也可用同一公式核算：先取未归一化的投影 $L=(\sum_a|a\rangle)\langle7|$，给等幅输入的标签 $7$ 乘相位 $i$，有 $g_a=-2/d$（$a\ne7$）、$g_7=0$，行 $7$ 概率的导数为 $7/80$。
 
 ### 保留参考寄存器时，一种探针够不够？ {#sec-klein64-reference-probe}
 
@@ -310,7 +310,7 @@ $$
 
 两种取整下界只在 $r<8$ 且 $r$ 整除八时相差一。若此时只用 $8/r$ 个支撑且能张成全空间，它们均有维数 $r$，并构成直和。若所有支撑都由计算基标签张成，它们将标签分成至少两组。按组捏合可通过每个联合探针，却改变某个跨组读数。否则取一个非坐标子空间，沿其余直和分量向它作投影并归一化，得含非零非对角元的 $L$。它在每个 $S_j$ 上都是实标量。复用前面的两标签信道 $J_s=e^{ik_stL}$，归一化因子 $B=I+O(t^2)$。在每个联合输入上 $J_s\otimes I$ 只产生相位。净化的环境分支抵消此相位后，完整输出的根保真度至少为 $1-O(t^4)$，而另一个系统输入的行读数有非零的一阶导数。对这张固定设置表，任何联合测量因此需要 $\Omega(\delta^{-4}\log(1/\alpha))$ 次调用。将前面的八探针四次方方案分组，便有一张精确最小设置表达到该阶。
 
-二次精度指数本身也是下界。对比恒等设备与前述小相位旋转 $W_t$，两者附加相同纯子态。对任一系统与参考联合探针，设其系统边缘态为 $\rho$，两种联合输出的重叠模为 $|\operatorname{tr}(\rho W_t)|\ge\cos(t/2)$，而另一个输入的行读数已改变 $|\sin t|/2$。前面的乘积迹距离界于是给出 $\Omega(\delta^{-2}\log(1/\alpha))$ 次调用，即使完整参考可读也成立。[参考秩与设置数的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7424785597)
+二次精度指数本身也是下界。对比恒等设备与前述小相位旋转 $W_t$，两者附加相同纯子态。对任一系统与参考联合探针，设其系统边缘态为 $\rho$，两种联合输出的重叠模为 $|\operatorname{tr}(\rho W_t)|\ge\cos(t/2)$，而另一个输入的行读数已改变 $|\sin t|/2$。前面的乘积迹距离界于是给出 $\Omega(\delta^{-2}\log(1/\alpha))$ 次调用，即使完整参考可读也成立（手工推导）。
 
 ### 一份输入能实现哪些选胞概率转移？ {#sec-klein64-stochastic-readout}
 
@@ -357,12 +357,12 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 ::: {.proof #pf-klein64-retained-gram}
 将 $Y$ 缩放到 Frobenius 范数一并写成 $BB^*$，按母标签把 $B$ 分成各有 $h$ 行的块 $B_i$。取 $G_i=B_i^*B_i$，由迹的循环性即得 $\|B_iB_j^*\|_F^2=\operatorname{tr}(G_iG_j)$。反过来，把所有 $G_i$ 限于它们的值域之和，维数至多为各秩之和。取各有 $h$ 行的因子使 $B_i^*B_i=G_i$，再把它们上下排成 $B$。由 $\sum_{ij}p_{ij}=1$ 得 $\|BB^*\|_F=1$，将 $BB^*$ 归一化到迹一即得所求态。密度态集紧，读数映射连续，故其像紧。固定的矩阵阶数把条件化成有限个实多项式等式与不等式；投影到 $p$ 的坐标后仍为半代数集。
 
-若赋予两张表权重 $\alpha,1-\alpha$，将各自的因子乘以 $\sqrt\alpha,\sqrt{1-\alpha}$ 后作直和，就能用两个子系统维数之和实现混合表。 [直和构造的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading.mix_density_tables)放宽到任意有限子系统维数，所得是完全正半定锥中总项和为一的截面。通常的 cpsd 秩极小化各因子的共同阶数；这里最小的子系统维数则是所有分解中最大单因子秩的最小值。[Gram 分解与回构](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427149480) · [cpsd 秩的定义](https://www.sciencedirect.com/science/article/pii/S0024379516304888)
+若赋予两张表权重 $\alpha,1-\alpha$，将各自的因子乘以 $\sqrt\alpha,\sqrt{1-\alpha}$ 后作直和，就能用两个子系统维数之和实现混合表。 [直和构造的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading.mix_density_tables)放宽到任意有限子系统维数，所得是完全正半定锥中总项和为一的截面。通常的 cpsd 秩极小化各因子的共同阶数；这里最小的子系统维数则是所有分解中最大单因子秩的最小值。[cpsd 秩的定义](https://www.sciencedirect.com/science/article/pii/S0024379516304888)
 :::
 
 **有理概率也可能需要复相位。** 取 $e_0,e_1,e_0+e_1,e_0+i e_1$ 的 Gram 矩阵并归一化为迹一。读数的四行依次为 $(1,0,1,1),(0,1,1,1),(1,1,4,2),(1,1,2,4)$，分母均为 $22$。 [复数实现的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/FourLabelWitness.complex_four_label_realization)若有实密度态产生同表，缩放其 Gram 向量后，前两个向量正交归一，后两个向量在这两个方向的投影已耗尽各自的平方范数二。后两者各自的坐标只能是 $(\pm1,\pm1)$，故内积的绝对值只能取零或二，而表要求 $\sqrt2$。 [实数下界的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/FourLabelWitness.real_four_label_obstruction)三个母标签上的半正定矩阵逐项取模仍半正定，故四是出现这种区别的最少标签数。
 
-每个复数 $a+ib$ 都可换成行向量分别为 $(a,-b),(b,a)$ 的实二阶矩阵。对一个复联合态作此替换再除以二，便得到迹一的实联合态，母胞块的范数平方与全局纯度同时减半。这个逐态构造把子系统从 $h$ 个复能级增至 $2h$ 个实能级，并保留同一张母胞表。 [实化的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/Realification.realify_density)上述四标签例在 $h=1$ 时达到这个倍数。[有理反例与最近实态距离](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427200291)
+每个复数 $a+ib$ 都可换成行向量分别为 $(a,-b),(b,a)$ 的实二阶矩阵。对一个复联合态作此替换再除以二，便得到迹一的实联合态，母胞块的范数平方与全局纯度同时减半。这个逐态构造把子系统从 $h$ 个复能级增至 $2h$ 个实能级，并保留同一张母胞表。 [实化的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/Realification.realify_density)上述四标签例在 $h=1$ 时达到这个倍数。
 
 ::: {.proposition #prop-klein64-unbounded-child title="八个母标签所需的精确子系统维数无上界" lean="D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/ExactChildDimension.exact_child_dimension D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RationalDistance.indexed_variation D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.tetrahedral_limit"}
 对每个整数 $k\ge1$，同一组 $64$ 个胞上都有一张有理概率表 $p_k$，使精确实现所需的最小子系统维数为 $k+1$。存在一张单用母系统即可得到的表 $p_\infty$，满足 $\operatorname{TV}(p_k,p_\infty)=\delta+\delta^2$，其中 $\delta=1/(4k+2)$。取 $k=100$，精确实现需要 $101$ 个能级，但与 $p_\infty$ 的总变差距离仅为 $403/161604<0.0025$。
@@ -373,7 +373,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 将八个因子标成 $(i,+),(i,-)$，分别取 $P_i,Q_i$。因子之和为 $4I$，故迹 Gram 矩阵除以 $16n$ 就是概率表 $p_k$。除法前的二阶对角块为 $\operatorname{diag}(k,k+1)$。其余各块的两行为 $(t,k-t),(k-t,1+t)$，其中 $t=k(\lambda-1)/3$，由指标对称及对 $j\ne i$ 求和 $\operatorname{tr}(P_iP_j)$ 得到。对这张表的任一正半定 Gram 分解，每对因子的和都是同一个 $T$，四个正号因子的和为 $\lambda T$。这是因为上述各线性关系的差的平方范数都由 Gram 表确定。每对因子之间的读数为零，故支撑正交。在 $T$ 的支撑上，正号因子可写为 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的投影，且 $\sum_i E_i=\lambda I$。取迹并利用 $\gcd(4k,n)=1$，得 $n\mid\operatorname{rank}T$。每对因子的秩之和为 $\operatorname{rank}T$，较大者至少为 $k+1$。原构造达到了这个下界。
 
-取 Bloch 球上正四面体四个方向的秩一投影及其四个补投影。不同正号投影的迹内积为 $1/3$，因子的 Gram 表除以 $32$ 后给出子系统维数为一的极限表 $p_\infty$。在 $16(p_k-p_\infty)$ 中，各对角块的对角元为 $-\delta,+\delta$。其余十二块各有两个对角元 $-\delta+4\delta^2/3,\delta+4\delta^2/3$，两个非对角元均为 $-4\delta^2/3$。将各项取绝对值，加总再除以 $32$ 即得总变差距离。[有理表的显式条目与维数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427339256)
+取 Bloch 球上正四面体四个方向的秩一投影及其四个补投影。不同正号投影的迹内积为 $1/3$，因子的 Gram 表除以 $32$ 后给出子系统维数为一的极限表 $p_\infty$。在 $16(p_k-p_\infty)$ 中，各对角块的对角元为 $-\delta,+\delta$。其余十二块各有两个对角元 $-\delta+4\delta^2/3,\delta+4\delta^2/3$，两个非对角元均为 $-4\delta^2/3$。将各项取绝对值，加总再除以 $32$ 即得总变差距离。
 :::
 
 ### 四面体选胞表需要哪些数？ {#klein64-rational-tetrahedron}
@@ -391,7 +391,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 将 $z+wj$ 替换为两行分别为 $(z,w),(-\bar w,\bar z)$ 的复矩阵。这一表示保持乘法与共轭转置。有理四元数的像有高斯有理条目。对上述八个向量的 Gram 矩阵作此替换，得到迹为 $16$ 的正半定矩阵，每一块的 Frobenius 范数平方为对应四元数模方的两倍。归一化后即在两个子能级上得到所求表。 [高斯有理最小维数](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.gaussian_rational_tetrahedral_exact_cost)
 
-在实有理数上，把六个坐标标成四元集合的二元子集。给第 $i$ 个正号标签挑出含 $i$ 的三个坐标，负号挑出余下三个。将每个标签的三个坐标行向量叠成三行块，再叠起八个块得到 $B$。异对同号选择交于一个坐标，异对异号交于两个。故 $BB^{\mathsf T}$ 经迹一归一化就是三能级的实有理实现。[有理构造与精确内积](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427915618) [实有理最小维数](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_rational_tetrahedral_exact_cost)
+在实有理数上，把六个坐标标成四元集合的二元子集。给第 $i$ 个正号标签挑出含 $i$ 的三个坐标，负号挑出余下三个。将每个标签的三个坐标行向量叠成三行块，再叠起八个块得到 $B$。异对同号选择交于一个坐标，异对异号交于两个。故 $BB^{\mathsf T}$ 经迹一归一化就是三能级的实有理实现。[实有理最小维数](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_rational_tetrahedral_exact_cost)
 
 为排除实有理的两个能级，设 $Y$ 是这样的联合态，$H$ 是它的像，$P$ 是投影到 $H$ 的正交投影。它可由像空间的有理基算出，有有理条目。令 $D_a$ 为母标签的坐标投影，取未归一化因子 $G_a=Y^{1/2}D_aY^{1/2}$。各对因子的和相等，因为各对和的差的平方范数由表算得为零。公共和为 $T=Y/4$。每对支撑正交，故在 $H$ 上，正号因子等于 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的支撑投影。消去两侧的 $Y^{1/2}$ 得 $E_i=4PD_{i,+}P$，所以这些投影在 $H$ 上有理。每个因子秩至多为二，故 $\dim H\le4$。 [两能级障碍](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_two_level_obstruction)
 
@@ -399,7 +399,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 三个平方彼此可交换并与三轴可交换。在它们的共同特征空间上，把非零轴归一化为对称对合。若三轴都非零，前两轴可写成在两半上分别取正负号以及交换这两半的算子。第三轴的非对角块必须是反对称的正交矩阵，因此两半各有二维，已占满整个 $H$。与三轴可交换的对称矩阵在两半上都是同一个与二维直角旋转可交换的对称块，必为标量。因此 $T=tI$，其中 $t$ 有理，且每个轴的平方为 $I/3$。写 $C_i=D_{i,+}|_H$，则 $4C_i^*C_i=E_i$，故 $2C_i$ 在 $E_i$ 的像上等距。恒等式 $E_1U^2E_1=E_1E_2E_1$ 给出正号标签间的块 $Y_{12}=4C_1TC_2^*$ 满足 $Y_{12}Y_{12}^{\mathsf T}=t^2 I/3$。其第一行的有理坐标经 $t$ 缩放后，模方须为 $1/3$，矛盾。
 
-余下的共同特征空间可拆成直线和实平面。在一条直线上恰有一个轴非零，取值 $\pm1$。两个非零轴作用时，在第一个归一化对合的正半空间取 $T$ 的正交特征基，第二个对合将各基向量配到负半空间，给出二维不变平面。在每个这样的平面上 $T$ 为标量，两个非零轴都无迹。若全是直线，每轴须同时有正负号才能使均值为零，共需六维。若只有一个平面，缺失的轴必须占用另两条符号相反且权重相等的直线。若有两个平面，它们必须缺失不同的轴。因此总能选一轴 $U$，其核与像均为二维，$T$ 在两者上各为标量 $t_1,t_2$。两空间都是有理的，故两标量均有理。相应的 $E_1,E_2$ 在两平面上各秩一，在核上互补，在像上由 $E_1U^2E_1=E_1E_2E_1$ 可知交叠非零。于是交叉块 $Y_{12}$ 秩一，而对角块 $Y_{11}$ 的两个特征值为 $t_1,t_2$。有理秩一的二阶矩阵可写作两个有理向量的外积，其 Frobenius 范数平方是两个高斯有理范数之积。对角块范数平方 $t_1^2+t_2^2$ 也是高斯有理范数。两者之比理应仍是高斯有理范数，表中却为 $1/3$。这排除了最后一种可能。[实有理两能级障碍](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428120581)
+余下的共同特征空间可拆成直线和实平面。在一条直线上恰有一个轴非零，取值 $\pm1$。两个非零轴作用时，在第一个归一化对合的正半空间取 $T$ 的正交特征基，第二个对合将各基向量配到负半空间，给出二维不变平面。在每个这样的平面上 $T$ 为标量，两个非零轴都无迹。若全是直线，每轴须同时有正负号才能使均值为零，共需六维。若只有一个平面，缺失的轴必须占用另两条符号相反且权重相等的直线。若有两个平面，它们必须缺失不同的轴。因此总能选一轴 $U$，其核与像均为二维，$T$ 在两者上各为标量 $t_1,t_2$。两空间都是有理的，故两标量均有理。相应的 $E_1,E_2$ 在两平面上各秩一，在核上互补，在像上由 $E_1U^2E_1=E_1E_2E_1$ 可知交叠非零。于是交叉块 $Y_{12}$ 秩一，而对角块 $Y_{11}$ 的两个特征值为 $t_1,t_2$。有理秩一的二阶矩阵可写作两个有理向量的外积，其 Frobenius 范数平方是两个高斯有理范数之积。对角块范数平方 $t_1^2+t_2^2$ 也是高斯有理范数。两者之比理应仍是高斯有理范数，表中却为 $1/3$。这排除了最后一种可能。
 
 若允许任意实数条目，最小维数恰为二。把复母态的每个条目换成对应的实二阶乘法矩阵，再归一化其迹，即得两个实子能级的实现。若只有一个实能级，每对正交因子均秩一，它们张成的公共支撑是实平面。由表的条目，四个正负因子之差的 Gram 矩阵秩为三。这四个差均与公共和迹正交，而实平面上与给定非零矩阵迹正交的对称矩阵空间仅有二维，矛盾。
 :::
@@ -413,7 +413,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 为达到同阶上界，令 $\omega=(-1+i\sqrt3)/2$。取 $e_1$ 以及三个自旋向量 $(1,(1+i)\omega^r)/\sqrt3$，其中 $r=0,1,2$，再给每个向量 $v$ 配上正交伙伴 $(-\overline{v_2},\overline{v_1})$。异对正号向量的内积模方为 $1/3$，故八个向量归一化到迹一的 Gram 矩阵给出目标表。它可写成 $A+\sqrt3 B$，其中 $A,B$ 具有高斯有理条目。在域中固定 $i$ 并反转 $\sqrt3$ 的符号，该自同构与复共轭可交换。把它作用于 Gram 分解，所得 $A-\sqrt3 B$ 也是正半定的迹一矩阵。因此在整个 $|t|\le\sqrt3$ 段上，$A+tB$ 都是密度矩阵。由于纯度至少为 $1/8$，归一化后的各项读数在这段上是 $t$ 的 Lipschitz 函数。
 
-令 $a+b\sqrt3=(1+\sqrt3)(2+\sqrt3)^j$，其中 $j\ge0$。于是 $a^2-3b^2=-2$，故 $a/b$ 从下方逼近 $\sqrt3$，误差为 $2/[b^2(\sqrt3+a/b)]$。相邻分母之比小于四。取能消去 $A,B$ 全部条目分母的固定整数 $L$，选满足 $Lb\le D$ 的最大 $b$，则当 $D$ 足够大时 $b>D/(4L)$。所得态保持正半定，读数误差为 $O(D^{-2})$。 [单子能级高斯有理上界](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper.gaussian_density_error_upper)实化到两个子能级保持母胞读数，公分母至多翻倍。 [双子能级实有理上界](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper.real_density_error_upper)[单侧 Pell 逼近构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428207293) · [实有理误差界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428256273)
+令 $a+b\sqrt3=(1+\sqrt3)(2+\sqrt3)^j$，其中 $j\ge0$。于是 $a^2-3b^2=-2$，故 $a/b$ 从下方逼近 $\sqrt3$，误差为 $2/[b^2(\sqrt3+a/b)]$。相邻分母之比小于四。取能消去 $A,B$ 全部条目分母的固定整数 $L$，选满足 $Lb\le D$ 的最大 $b$，则当 $D$ 足够大时 $b>D/(4L)$。所得态保持正半定，读数误差为 $O(D^{-2})$。 [单子能级高斯有理上界](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper.gaussian_density_error_upper)实化到两个子能级保持母胞读数，公分母至多翻倍。 [双子能级实有理上界](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper.real_density_error_upper)
 :::
 
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
@@ -424,17 +424,17 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 在这项附加条件下，纯度的下界为 $(47-24\sqrt2)/42\approx0.31093$（手工推导）。对三个指标同时作可逆的二进制线性换标并取平均，保持相容性且不会增大纯度。平均后只剩三个数：原点系数 $a$，三元组 $(0,i,i)$ 及其置换的系数 $b$，以及三个指标互异时的系数 $c$。其中 $a+7b=1$。若 $b=0$，态集中在原点。若 $b>0$，记 $u=a/b$、$v=c/b$，正半定性要求 $v\le1$、$u>0$ 和 $u(1+6v)\ge7$。在这一范围内极小化 $(u^2+21+42v^2)/(u+7)^2$，得到 $u=1+\sqrt8$、$v=(7/u-1)/6$。这给出一个秩七的实密度矩阵。取有理数 $u$ 趋近此值可以任意逼近下界。有理矩阵的纯度本身有理，故对一般相容有理密度表，它是下确界。
 
-对蓝图给定的制备方式，还要从整数振幅 $\psi$ 出发，以 $r=1-\eta$ 保留非对角系数。同一胞可读作 $(i,i,0)$ 或 $(i,0,i)$，故每个非零指标上的振幅满足 $\psi_i^2=r\psi_i\psi_0$。当 $r>0$ 时，非零振幅的支撑在异或下闭合，构成子空间，其上除原点外的振幅都等于 $r\psi_0$。适当选择这些整数振幅，纯度最低可逼近 $0.37680616$。具体取 $r=p/q$ 和振幅 $(q,p,p,p,p,p,p,p)$，让 $r^2$ 趋近 $21t^3+9t^2+3t-1=0$ 的唯一正根即可。[推导与相容整数纯态的分类](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7412341309)
+对蓝图给定的制备方式，还要从整数振幅 $\psi$ 出发，以 $r=1-\eta$ 保留非对角系数。同一胞可读作 $(i,i,0)$ 或 $(i,0,i)$，故每个非零指标上的振幅满足 $\psi_i^2=r\psi_i\psi_0$。当 $r>0$ 时，非零振幅的支撑在异或下闭合，构成子空间，其上除原点外的振幅都等于 $r\psi_0$。适当选择这些整数振幅，纯度最低可逼近 $0.37680616$。具体取 $r=p/q$ 和振幅 $(q,p,p,p,p,p,p,p)$，让 $r^2$ 趋近 $21t^3+9t^2+3t-1=0$ 的唯一正根即可。[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/fd9f21cb884f54e7c403fac983931702d5b6d087/experiments/quantum-geometry/klein64-path-sampling-notes/compatible-table-purity.md)
 
 两份这样的表能以多小的概率读到相同标签？独立制备两个六种行列读法都相容的实密度态 $A,B$，在计算基上只读出标签是否相等，成功率为 $q=\sum_x A_{xx}B_{xx}$。若两端都从上述整数振幅制备再去相干，其对角分布都是原点与子空间均匀分布的概率混合。两个子空间 $H,J$ 的均匀标签相遇的概率为 $1/|H+J|$，故这类制备至少有 $1/8$ 的成功率。
 
-在所有相容实密度态中，最小成功率是 $2/17$（手工推导与精确有理证书）。取 $\mathbb F_2^3$ 中任一二维子空间 $H$。一端取 $H$ 上的等幅纯态，另一端可取秩五有理态，其对角权重在原点、面内另外三点、面外四点上依次为 $20/68,4/68,9/68$，于是 $q=(20+3\cdot4)/(4\cdot68)=2/17$。证明先选对角总权重最小的平面，比较各点权重与面内平均值。若面内三个非原点权重都不高于平均值且面外四点都不低于平均值，平方和给出下界并唯一确定取等态。剩余的权重排列由对三位指标作可逆二进制线性换标和交换输入归为 17 类，每类都有严格超过 $2/17$ 的有理证书。七个平面各给出一对取等态，交换输入顺序便是全部十四个有序配对。[取等矩阵与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413246915) · [有理证书与复核器](https://github.com/the-omega-institute/trureturing-experiments/tree/22d7126ffe82fe1395adf401e7a93d12f2176fd4/experiments/octarcon-compatible-state-collision)
+在所有相容实密度态中，最小成功率是 $2/17$（手工推导与精确有理证书）。取 $\mathbb F_2^3$ 中任一二维子空间 $H$。一端取 $H$ 上的等幅纯态，另一端可取秩五有理态，其对角权重在原点、面内另外三点、面外四点上依次为 $20/68,4/68,9/68$，于是 $q=(20+3\cdot4)/(4\cdot68)=2/17$。证明先选对角总权重最小的平面，比较各点权重与面内平均值。若面内三个非原点权重都不高于平均值且面外四点都不低于平均值，平方和给出下界并唯一确定取等态。剩余的权重排列由对三位指标作可逆二进制线性换标和交换输入归为 17 类，每类都有严格超过 $2/17$ 的有理证书。七个平面各给出一对取等态，交换输入顺序便是全部十四个有序配对。[取等配对的证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/fd9f21cb884f54e7c403fac983931702d5b6d087/experiments/quantum-geometry/klein64-path-sampling-notes/independent-table-collision.md) · [有理证书与复核器](https://github.com/the-omega-institute/trureturing-experiments/tree/22d7126ffe82fe1395adf401e7a93d12f2176fd4/experiments/octarcon-compatible-state-collision)
 
 若两个寄存器可以相关，只要求各自的边缘表在六种读法下相容，标签相等的概率就能低于独立制备的 $2/17$。对联合态 $\tau$，这个概率是 $q=\sum_{i=0}^7\langle i,i|\tau|i,i\rangle$，双零事件只占其中一项。在所有可分态中，最小值是实代数数 $q_*\approx0.00957308561833$。取等只需共享经典随机数。均匀选一个非零标签 $j$，按原点、$j$ 和其余六点排列振幅，两端分别制备射线 $(a,b,1,1,1,1,1,1)$、$(c,d,1,1,1,1,1,1)$ 的归一化态，再以一半概率交换两端。精确参数由有理多项式方程的一个隔离根给出，其近似值为 $(a,b,c,d)\approx(1.3288,12.9930,3.60133,0.137652)$。于是 $q_*=(a^2c^2+b^2d^2+6)/[(a^2+b^2+6)(c^2+d^2+6)]$。
 
-允许任意部分转置半正定（PPT）的联合态，最小值仍是 $q_*$。证明把对称平均后的矩阵元归为 $17$ 个轨道，对偶证书逐轨道将 $q-q_*$ 写为非负项之和，取等制备使各项全为零。用有理区间隔离方程组的根并验证证书矩阵在整个区间盒内正定，便得到精确下界（手工推导与有理证书）。对条目均为有理数的可分态和 PPT 态，$q_*$ 是不能达到的下确界。因此在这些边缘条件下，测得 $q<q_*$ 就能检出负部分转置纠缠。三级还有一个秩二有理联合态达到 $q=0$。[全标签碰撞证明与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414073908) · [根隔离与对偶证书](https://github.com/the-omega-institute/trureturing-experiments/tree/20b2b2aa30712a05a4b69bbb8a842ab1dcac6d55/experiments/octarcon-ppt-total-collision) · [零碰撞联合态与深度门槛](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413416386)
+允许任意部分转置半正定（PPT）的联合态，最小值仍是 $q_*$。证明把对称平均后的矩阵元归为 $17$ 个轨道，对偶证书逐轨道将 $q-q_*$ 写为非负项之和，取等制备使各项全为零。用有理区间隔离方程组的根并验证证书矩阵在整个区间盒内正定，便得到精确下界（手工推导与有理证书）。对条目均为有理数的可分态和 PPT 态，$q_*$ 是不能达到的下确界。因此在这些边缘条件下，测得 $q<q_*$ 就能检出负部分转置纠缠。三级还有一个秩二有理联合态达到 $q=0$。[根隔离与对偶证书](https://github.com/the-omega-institute/trureturing-experiments/tree/20b2b2aa30712a05a4b69bbb8a842ab1dcac6d55/experiments/octarcon-ppt-total-collision) · [零碰撞态与有理逼近的证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/fd9f21cb884f54e7c403fac983931702d5b6d087/experiments/quantum-geometry/klein64-path-sampling-notes/correlated-table-collision.md)
 
-有理性可以通过分母来检验。有理密度矩阵的八个相同标签对角元之和必为有理数。在上述取等制备中，对边缘约束下的四个振幅求一阶驻点，再引入一个拉格朗日乘子和目标值，得到六个整系数方程。取等点的雅可比矩阵在隔离盒内可逆。将方程齐次化并扰动后，行列式给出一个在 $q_*$ 消失的非零整系数多项式，其系数绝对值至多为 $225^{42504}<2^{340032}$。若 $q_*$ 是有理数，其既约分母必小于这一界。另一方面，区间运算把 $q_*$ 夹在两个行列式为一的法里邻分数之间，两分母之和有 $340041$ 个二进制位。中间每个有理数的分母都至少为这个和，故 $q_*$ 为无理数。[分母界、法里区间与可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7419363735)
+有理性可以通过分母来检验。有理密度矩阵的八个相同标签对角元之和必为有理数。在上述取等制备中，对边缘约束下的四个振幅求一阶驻点，再引入一个拉格朗日乘子和目标值，得到六个整系数方程。取等点的雅可比矩阵在隔离盒内可逆。将方程齐次化并扰动后，行列式给出一个在 $q_*$ 消失的非零整系数多项式，其系数绝对值至多为 $225^{42504}<2^{340032}$。若 $q_*$ 是有理数，其既约分母必小于这一界。另一方面，区间运算把 $q_*$ 夹在两个行列式为一的法里邻分数之间，两分母之和有 $340041$ 个二进制位。中间每个有理数的分母都至少为这个和，故 $q_*$ 为无理数。[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/fd9f21cb884f54e7c403fac983931702d5b6d087/experiments/quantum-geometry/klein64-path-sampling-notes/irrational-collision-minimum.md)
 
 ## 公平独立门的首端极小点 {#klein64-fair-robin-minima}
 
@@ -667,7 +667,7 @@ $$
 
 ### 对数衰减下的分块采样
 
-取平方保留率 $r_k^2=1/\log(ek)$，其中 $\log$ 为自然对数。前面的 $U$ 发散。此时对任意 $\epsilon>0$，仍能用持久经典记录把无限路径总变差一致控制在 $\epsilon$ 内，对所有八维态都适用。设备每拍必报一个地址，且每拍的新拷贝数至多为固定的 $n(\epsilon)$。做法是每块独立测量一组样本，一次生成整块候选。先对该组测量的随机性取平均，再比较不同块的乘积分布。[原始手工推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7412882776)
+取平方保留率 $r_k^2=1/\log(ek)$，其中 $\log$ 为自然对数。前面的 $U$ 发散。此时对任意 $\epsilon>0$，仍能用持久经典记录把无限路径总变差一致控制在 $\epsilon$ 内，对所有八维态都适用。设备每拍必报一个地址，且每拍的新拷贝数至多为固定的 $n(\epsilon)$。做法是每块独立测量一组样本，一次生成整块候选。先对该组测量的随机性取平均，再比较不同块的乘积分布（手工推导）。
 
 **储备下一块候选。** 对 56 个有序异址各取 $R_{ij}$ 的实部和虚部，得到 112 个实参数 $\theta$。写 $E_{ij}=|i\rangle\langle j|$，测量 $(E_{ij}+E_{ji})/2$ 与 $(E_{ji}-E_{ij})/(2\mathrm i)$ 的期望分别是实部与虚部，两种读数均在 $[-1/2,1/2]$ 内。各坐标用不同拷贝，即使有共轭关系也逐个独立取样。分块 $2^j\le k<2^{j+1}$，$j\ge0$。第 $j$ 块长 $B=2^j$，设 $t=t_j=(1+j\log2)^{-1}$，故 $r_k^2\le t$。备 $M=CB$ 个候选和每坐标 $N=KB$ 个独立观测，$C,K$ 为待选正整数。理想辅助实验为每个坐标准备 $M$ 枚独立的 $\mathrm{Bernoulli}(t\theta^2)$ 硬币，所有坐标和块之间也独立。
 
@@ -761,7 +761,7 @@ $$
 
 令 $T_i=2^{j_i+1}-1$，$T_0=0$。由 $V_{T_i}\ge2^{j_i}t/4$，有 $T_i/V_{T_i}\le8/t$ 及 $V_{T_{i-1}}/V_{T_i}\le8\cdot2^{-g}/t\le\delta/s$。对窗口 $i$ 取 $h_i^2=s/(4V_{T_i})\le1/4$。在 $R_{h_i}$ 上，$T_{i-1}$ 之前跨组的概率至多 $\delta$。至 $T_i$ 的各拍跨组概率之和至少为 $s/2$，因为 $4h_i^2v_k\le1$。独立性给出至 $T_i$ 仍未跨组的概率至多 $e^{-s/2}$。首个跨组落在该窗的理想概率因而至少为 $1-\delta-e^{-s/2}$。
 
-这些首跨组事件在 $R_0$ 的模拟输出中两两不交，故某个窗口的概率至多 $1/m$。即使允许量子记忆，至 $T_i$ 的任何事件在 $nT_i$ 份输入的共同乘积本征基中都由 $[0,1]$ 值的接受函数表示。两个本征符号在 $R_h$ 上的概率为 $(1\pm h)/2$，故相对 $R_0$ 的似然比二阶矩是 $(1+h_i^2)^{nT_i}$。由柯西–施瓦茨，此窗在 $R_{h_i}$ 上的模拟概率至多 $e^{ns/t}/\sqrt m$。若某个 $N(t)$ 无穷，便可任选大的 $m$。否则，若计数上确界无穷，$t\log(1+N(t))$ 可以任意大。丢弃的初段仅有 $O(1+\log(s/t))$ 个指标，随后按 $g$ 稀疏选取。对固定 $s,\delta$，这两步使 $t\log(1+N(t))$ 与 $t\log m$ 之差有界（只需考虑 $N(t)$ 至少是丢弃数两倍的阈值）。因此总能令模拟概率小于 $\delta$。将这一概率从理想概率中减去，让 $s$ 增大、$\delta$ 减小，得到输入上的总变差上确界一。[一般日程的推导与审读](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7419678189) · [一般判据的形式化请求](https://github.com/the-omega-institute/trureturing-requests/issues/1475#issuecomment-7419840330)
+这些首跨组事件在 $R_0$ 的模拟输出中两两不交，故某个窗口的概率至多 $1/m$。即使允许量子记忆，至 $T_i$ 的任何事件在 $nT_i$ 份输入的共同乘积本征基中都由 $[0,1]$ 值的接受函数表示。两个本征符号在 $R_h$ 上的概率为 $(1\pm h)/2$，故相对 $R_0$ 的似然比二阶矩是 $(1+h_i^2)^{nT_i}$。由柯西–施瓦茨，此窗在 $R_{h_i}$ 上的模拟概率至多 $e^{ns/t}/\sqrt m$。若某个 $N(t)$ 无穷，便可任选大的 $m$。否则，若计数上确界无穷，$t\log(1+N(t))$ 可以任意大。丢弃的初段仅有 $O(1+\log(s/t))$ 个指标，随后按 $g$ 稀疏选取。对固定 $s,\delta$，这两步使 $t\log(1+N(t))$ 与 $t\log m$ 之差有界（只需考虑 $N(t)$ 至少是丢弃数两倍的阈值）。因此总能令模拟概率小于 $\delta$。将这一概率从理想概率中减去，让 $s$ 增大、$\delta$ 减小，得到输入上的总变差上确界一。[一般判据的形式化请求](https://github.com/the-omega-institute/trureturing-requests/issues/1475#issuecomment-7419840330)
 
 ### 迭代对数衰减至少需要多少拷贝
 
