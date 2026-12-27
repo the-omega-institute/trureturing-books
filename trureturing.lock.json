@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5de34377ad71bb9762b3c97e08b7bed3d103dffa",
-  "pinned_at": "2026-12-27T06:45:44Z",
+  "commit": "d5f14bf3b3f9fea35321287bcbbb8b3b210ed4eb",
+  "pinned_at": "2026-12-27T07:44:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14937,6 +14937,19 @@
       "statement_id": "sha256:ee2c409cbf77386c6efc72e662cb3580d5cd6cabab6c7887f16754c66a87e445",
       "line": 706,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRefutation.refutes_two_exception_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionRefutation.refutes_two_exception_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:6259390dc5fbf438c1745ece9d66527bd622afc1eb978bbae85bcdb882d35681",
+      "line": 222,
+      "signature": "theorem refutes_two_exception_floor : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
