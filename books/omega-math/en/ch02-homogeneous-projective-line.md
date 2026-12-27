@@ -186,7 +186,7 @@ Let $(p,q)$ and $(r,s)$ be two signed integer pairs, neither equal to $(0,0)$. T
 Two distinct rays have equal readings against $(p,q)$ exactly when they are mirror images in the line through $(p,q)$. If their readings against $(r,s)$ also agree, the mirrors in the two reference lines send the same ray to the same place, which forces the references to be parallel or perpendicular. Conversely, when $ps=qr$ or $pr+qs=0$, the pairs $(p+q,q-p)$ and $(p-q,p+q)$ are not proportional, yet both read $\frac{1}{2}$ against each reference. The full proof is checked by the Lean kernel.
 :::
 
-On the strict side this theorem uses only `OmegaInit` and `OmegaMath`, with axioms `[]`; the official record lists `propext`. Once rays can be distinguished, the next question is how precisely one reference reads a slope.
+On the strict backend this theorem uses only `OmegaInit` and `OmegaMath`, with axioms `[]`; the official record lists `propext`. Once rays can be distinguished, the next question is how precisely one reference reads a slope.
 
 ### The optimal reference direction for a spread reading {#ou-projective-spread-optimal-reference}
 
