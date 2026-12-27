@@ -30,7 +30,7 @@ Casazza、Lynch、Tremain 与 Woodland 已在《Integer Frames》推论 4.13 排
 
 ## 七槽留下哪一个有理度量？
 
-::: {.proposition #prop-seven-slot-ternary-metric title="一般七槽投影的整数度量" status="written-proof" proof="pf-seven-slot-ternary-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426116584" request="https://github.com/the-omega-institute/trureturing-requests/issues/1500"}
+::: {.proposition #prop-seven-slot-ternary-metric title="一般七槽投影的整数度量" status="written-proof" proof="pf-seven-slot-ternary-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, An integer metric for unrestricted seven-slot projections" request="https://github.com/the-omega-institute/trureturing-requests/issues/1500"}
 令 $Q=\operatorname{diag}(1,7,7)$。存在对角元恒为 $3/7$ 的七阶有理正交投影，当且仅当存在正整数 $n$ 和七个整数列组成的矩阵 $U$，满足
 $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 此时 $P=3U^{\mathsf T}QU/(7n)$ 给出该投影的一个解。
@@ -48,7 +48,7 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 
 把七列推广为 $m$ 列，紧性等式便成为 $3UU^{\mathsf T}=mnQ^{-1}$。度量中出现的系数七同时约束整个标架的槽数。
 
-::: {.proposition #prop-twisted-ternary-frame-cardinalities title="扭转度量的槽数与平方长 4032" status="written-proof" proof="pf-twisted-ternary-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426771064" request="https://github.com/the-omega-institute/trureturing-requests/issues/1506"}
+::: {.proposition #prop-twisted-ternary-frame-cardinalities title="扭转度量的槽数与平方长 4032" status="written-proof" proof="pf-twisted-ternary-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Frame sizes for the twisted metric at squared norm 4032" request="https://github.com/the-omega-institute/trureturing-requests/issues/1506"}
 对 $m\ge1$ 和 $Q=\operatorname{diag}(1,7,7)$，若 $m$ 个整数列组成紧标架且具有共同的正平方长度，则 $7\mid m$。取共同平方长度 $n=4032$ 时，这样的标架存在当且仅当 $7\mid m$ 且 $m\ge14$。
 :::
 
@@ -71,7 +71,7 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 
 平方长 $4032$ 的七列已经在七进处受阻。固定度量 $Q=\operatorname{diag}(1,7,7)$ 后，可行平方长由两个有限素处与实处符号决定。记 $V_n$ 为七列 $U=(u_1,\ldots,u_7)$ 满足 $u_i^{\mathsf T}Q u_i=n$ 及 $UU^{\mathsf T}=(7n/3)Q^{-1}$ 所成的空间。
 
-::: {.proposition #prop-seven-slot-adelic-shell title="七槽范数壳的局部平方类" status="written-proof" proof="pf-seven-slot-adelic-shell" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427191735" request="https://github.com/the-omega-institute/trureturing-requests/issues/1509"}
+::: {.proposition #prop-seven-slot-adelic-shell title="七槽范数壳的局部平方类" status="written-proof" proof="pf-seven-slot-adelic-shell" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Local square classes for a seven-slot norm shell" request="https://github.com/the-omega-institute/trureturing-requests/issues/1509"}
 对于 $n\in\mathbb Q^\times$，$V_n$ 有阿代尔点当且仅当 $n>0$、$n/3$ 在 $\mathbb Q_2$ 中为平方且 $n$ 在 $\mathbb Q_7$ 中为平方。每个其他素数 $p$ 处的非零 $p$ 进范数全都可实现。满足这些有理局部条件的最小正整数为 $11$，最小的三的正倍数为 $51$。
 :::
 
@@ -99,7 +99,7 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 $$T=\tfrac73I-\sum_{i=1}^4 v_iv_i^{\mathsf T}q.$$
 此算子对 $q$ 自伴且迹为三。写 $S=\operatorname{tr}((T-I)^2)/2$，$C=\det(T-I)/2$。
 
-::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7428177265 and 7428651118" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
+::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Rational completions of four fixed columns" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
 若 $T$ 正定、谱简单且 $C\ne0$，这四列只有有限多个有理有序三列补全。每个补全的三个带符号内积 $(x,y,z)$ 落在光滑亏格四曲线
 $$x^2+y^2+z^2=S,\qquad xyz=C$$
 的仿射部分。其 Jacobian 在 $\mathbb Q$ 上同源于 $E_0\times E_1^3$，其中
@@ -129,7 +129,7 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 现在让余列的单位代表取实数，只要求最后的地址概率有理。四锚不动时，可能出现多少张不同的表？
 
-::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434929227, 7435836670 and 7439586481" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
+::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Counts of rational tables with four fixed anchors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
 在 $c=97/195$ 固定七个带标号的非平槽与其谱比例。四条锚线在一个正定有理三元度量中有有理代表。设任三锚独立，将四锚分成两对所得的三个交叉 Gram 子式均非零，按单位代表计算的余算子 $T$ 正定且有单谱，$C=\det(T-I)/2\ne0$。带标号的全有理表数只能为零、六、十二或可数无穷。若有一张，则其数目等于下列椭圆曲线的有理点数，其中 $S=\operatorname{tr}((T-I)^2)/2$。
 
 $$
@@ -163,7 +163,7 @@ $$
 
 固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
 
-::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396, 7431682795 and 7432130374. Issue 7798, comments 7433186475, 7433664464, 7433756195, 7433833468, 7434002689, 7435261640 and 7435660761" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Generic completions of a fourth column moving on a circle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。反转三角形的内积乘积符号后，带有理点的叶圆仅余活动列与中心标号为 $(1,2),(3,4),(4,3)$ 的三种。对原号十二条圆和这三条反号圆，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四。扩张常数域至 $k=\overline{\mathbf Q}$ 后，Jacobian 的截面群仍为 $\operatorname{Jac}(W)(k(t))\simeq\mathbf Z/3$，其椭圆曲面的几何 Picard 数为 $32$。 对有理参数，若特化的补全曲线与第一余线锥均光滑，且在每个完备化上都有有序补全，则该纤维的指数为一或二。
 
 反号 $(1,2)$ 和 $(3,4)$ 在整条圆上都没有全有理概率表。若反号 $(4,3)$ 有这样的表，其带号 Gram 系数域在二处含有 $\mathbf Q_2(\sqrt2,\sqrt5)$，故全局次数至少为四。 四根锚的六条边中任选四条，若两条缺边相交，所得十二种图都是三角形加一条悬边。无论参数高度与三角符号如何，任何全有理概率表的七个活跃槽都有 $49$ 个严格正的有向读数。两条缺边不相交的三种图见[四环判据](#prop-seven-slot-four-cycle-rational-table)。
@@ -199,7 +199,7 @@ $s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^
 
 在同一条叶圆上，第一条余线有时能通过一个素数处的检验，另两条却无法同时补进。把参数按高度排列，可以数出这种情形通常会遇到多少个素数。
 
-::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7431448502 and 7432270734" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Obstructing primes for one ray and for three" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 在平方长 $7884$ 的十五条有理叶圆中固定一条。从其高度至多 $B$ 的正则有理参数中均匀取 $t$。以 $\omega_1(t)$ 计第一条余线在 $\mathbb Q_p$ 上不存在的素数，以 $\omega_3(t)$ 计三条有序余线在 $\mathbb Q_p$ 上无法同时补全的素数。令 $\Delta_1=1,\ \Delta_3=3/2$。当 $B\to\infty$ 时，对 $i=1,3$ 各有
 $$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightarrow\ N(0,1).$$
 因此，允许第一条余线而阻碍整组三线的素数个数，除以 $\log\log B$ 后依概率趋于 $1/2$。
@@ -219,7 +219,7 @@ $$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightar
 
 对给定的叶参数，还可以直接判断第一条余线能否取为有理方向。所需的两个变量只是残差在谱值零与一处的行列式。
 
-::: {.proposition #prop-seven-slot-leaf-norm title="叶圆上第一条有理余线的范数判据" status="written-proof" proof="pf-seven-slot-leaf-norm" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7431663119" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-norm title="叶圆上第一条有理余线的范数判据" status="written-proof" proof="pf-seven-slot-leaf-norm" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, A norm test for the first rational ray on a leaf circle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 对上述十五条叶圆中的任一条，写 $G=\det(DQ),\ U=\det(DQ-I)$，以 $A$ 表示三个固定锚的帧算子。置
 $$d_*=-\det Q\det((4/3)I-A),\qquad e_*=\det Q\det((7/3)I-A).$$
 存在常数四元数类 $B_0$，使第一余线锥的 Brauer 类为 $B_0+(G/d_*,U/e_*)$。椭圆扭转 $w^2=G/d$ 恰在 $d=d_*$（模有理平方）时消去第一锥的所有留数。十五条这样选出的椭圆曲线分别在一个奇素数处无点。
@@ -235,7 +235,7 @@ $$d_*=-\det Q\det((4/3)I-A),\qquad e_*=\det Q\det((7/3)I-A).$$
 
 把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
 
-::: {.proposition #prop-seven-slot-quartic-cover title="四次分裂覆盖与完整实自同构群" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428904496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-quartic-cover title="四次分裂覆盖与完整实自同构群" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, The quartic splitting cover and its full real automorphism group" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 在 $S>0,\ C\ne0,\ S^3>27C^2$ 时，令 $L=x^2y^2+y^2z^2+z^2x^2$。相关系数曲线到 $L$ 直线的覆盖是下列四次式的 $S_4$ 分裂覆盖，其次数为 $24$。
 $$s^4-2Ss^2-8Cs+S^2-4L.$$
 顶点置换给出的这 $24$ 个变换也是光滑射影曲线的全部实代数自同构。
@@ -251,7 +251,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
 
-::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752. Issue 7798, comment 7438899335" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, The degree-96 cover of oriented completions" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 设 $T$ 可逆、自伴且有简单谱，$C\ne0$。在特征零代数闭域上，固定行列式的三列补全曲线 $Y$ 是亏格十三曲线。其到相关系数曲线的映射是无分歧的四重覆盖，到 $L$ 直线的几何甲板群为 $V_4\times S_4$，覆盖次数为 $96$。
 
 对平方长 $7884$ 的原锚，曲线的全部几何自同构正好是这 $96$ 个，有理自同构群为列上的 $S_4$。其 Jacobian 的几何自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^4$，有理自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^2$。使全部几何自同构或全部几何自同态有定义的最小域，均为残差算子的三次特征多项式的分裂域。
@@ -269,7 +269,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
 
-::: {.proposition #prop-seven-slot-four-cycle-finiteness title="四环读数与亏格五的行列式曲线" status="written-proof" proof="pf-seven-slot-four-cycle-finiteness" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430605198" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-four-cycle-finiteness title="四环读数与亏格五的行列式曲线" status="written-proof" proof="pf-seven-slot-four-cycle-finiteness" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Four-cycle readings and the genus-five determinant curve" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在保留率 $97/195$ 下，保留原例三个四环中的任意一个。对每个固定嵌入 $\mathbf R$ 的奇次数域，满足这四个读数的密度固定态只有有限多个。原例附近却有一段实弧，其上可实补全的有理有符号锚 Gram 矩阵稠密。预先指定任意有限组素数后，弧上还有无穷多组有理六边读数，精确保留该四环，在实数及所选各素处都有固定态，而在所有实嵌入的奇次数域中均无固定态。
 :::
 
@@ -283,7 +283,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 若只要求四环延拓成全有理概率表，单位列可以含有无理数。两条缺边仍给出有理锚参数，余下需要恢复的是三条有序射影直线。
 
-::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170. Issue 7798, comments 7433117461, 7434582926, 7434679508, 7434747267, 7435066753, 7436909925, 7438305601, 7438462283, 7438530115, 7438654747 and 7439437623" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Criterion for extending a four-cycle to a rational probability table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 固定这三个四环中任一环的谱比例、符号和实锚，记两条缺边的带号内积为 $x,y$。任取两条补线，各读出它与四个锚的内积平方。这八个数在 $\mathbf Q(x,y)$ 上生成整张概率表的系数域；三条有序补线在缩放锚基中的射影坐标也生成同一个域。若可以选择补线和锚，至多五个这样的读数就生成该域。在每条带号锚曲线的通用点上，两个固定地址就足够。缺边为 $1j$ 及其对边时，取锚 $1$ 对补线 $5$ 和锚 $j$ 对补线 $6$ 的读数。每个读数单独给出八次映射，两者一起将亏格一补全曲线双有理地映到双次数 $(8,8)$ 的像。该像在无穷角有一个普通四重点，在两个读数均有限且非零处恰有 $42$ 个普通双点。对 $7884$ 的原四锚，四锚与三余线之间的有理读数全落在同一锚行或同一余线列。单个读数的正规闭包群为 $C_2^4\rtimes S_4$，唯一真中间域为第一测量方向的圆锥函数域。若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。七槽之间的二十一对内积均非零，因此七乘七子表的 $49$ 个读数全部严格为正。固定七槽标号与谱比例后，每张这样的全有理表唯一确定七条实射影线，允许空间整体正交变换。其 $64$ 个单位 Gram 原像只相差列换号，共享一个至多由四个平方根生成的数域。三个四环的二十四种比例与符号选择中，两种没有实可行锚，九种虽有实可行弧却没有有理锚落在弧上。十种在实可行弧上有稠密的有理锚，其余三种在弧上有有理锚当且仅当各自的椭圆基曲线秩为四。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。在每个正则方向纤维上，把三根补线只记到循环置换所得的曲线，与有序方向曲线在任一扩域上同时有点，周期和指数分别相等。若第一方向锥有有理点，循环商可由一束三次式的判别式四次方程给出。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。在原比例和原符号下，令 $v_x,v_y$ 分别为缺边 $1j$ 与对边带号内积的最简正分母。按 $j=2,3,4$，全有理表要求 $(v_x,v_y)$ 的两项分别严格大于 $(10^{891},10^{890})$、$(10^{1000},10^{999})$、$(10^{714},10^{713})$。
 :::
 
@@ -333,7 +333,7 @@ $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
 
 实可行弧上的有理锚可以很稠密。要求三条余线同时给出有理读数，还会限制承载七条线的度量，甚至排除整条弧。
 
-::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量、原比例与十九条候选覆盖" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7435271438, 7435278973, 7435368764, 7435452228, 7435646546, 7435727531, 7435903773, 7436147997, 7436172085, 7436364495, 7436403021, 7436890578, 7437054614, 7437078906, 7437227712, 7437312040, 7437432401, 7437505758, 7437824125 and 7439500342" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量、原比例与十九条候选覆盖" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, The unique metric, original scale and nineteen candidate covers for rational four-cycle tables" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在上述 $7884$ 四环和保留率 $97/195$ 下，若全表有理，七条射影线的共同有理度量相似于 $\langle1,7,7\rangle$。设 $1j$ 及其对边是两条缺边。按标号排列交叉块并取前三项的原号，则第四项也必为原号。二十四个比例与符号分支中，锚度量与剩余平面先留下以下四个分支。
 $$
 (j,r)=(2,1),\ (3,1),\ (4,1),\ (3,773/507).
@@ -387,7 +387,7 @@ $$
 
 哪些较低亏格的曲线能够承接这些候选的有理点？只记 $u$、只记 $z$，或只记乘积 $uz$，给出三种遗忘部分坐标的方式。所有通向较低正亏格曲线的映射都来自这三种方式。
 
-::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807, 7436592810, 7436963737, 7436986836, 7437154496, 7437385125, 7437451410, 7438065440, 7438177779, 7438326100 and 7438477019" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Quotients and integral endomorphisms of the genus-nine anchor covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。固定一个数域后，次数小于八的闭点除有限个外都是椭圆商上某个闭点的完整二次纤维。特别地，次数为一、三、五或七的闭点合起来只有有限多个。到射影直线且不经椭圆商的映射，几何最低次数恰为八。
 
 Jacobian 在同源意义下分成维数为 $1,4,4$ 的三个因子。它们绝对单且彼此不同源。按这三个因子取坐标，几何自同态环为
@@ -433,7 +433,7 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 次数八是椭圆整纤维之外的第一个临界值。一个闭点能否在曲线上连续移动，由其除子类的截面数决定。称 $h^0(\mathcal O(D))=1$ 的闭点为刚性闭点，它是其线性等价类中唯一的有效除子。
 
-::: {.proposition #prop-seven-slot-degree-eight-prym title="八次铅笔与刚性锚的剩余域" status="written-proof" proof="pf-seven-slot-degree-eight-prym" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437559337 and 7437549455" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-degree-eight-prym title="八次铅笔与刚性锚的剩余域" status="written-proof" proof="pf-seven-slot-degree-eight-prym" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Degree-eight pencils and the residue fields of rigid anchors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在上述亏格九曲线 $B$ 上固定一个数域。将相差目标坐标变换的映射视为同一支，不经椭圆二覆盖 $p:B\to E'$ 的八次铅笔只有有限多支。除有限例外，八次闭点或者是 $p$ 的整纤维，或者是这些铅笔的纤维，或者是刚性闭点，其类落在某个无分歧商 $q_i:B\to C_i$ 的典范范数纤维的奇分量，即范数为 $K_{C_i}$、截面数为奇数的分量。
 
 若 $B$ 有有理锚，则保留 $z$ 的商 $q_1$ 的奇分量上有无穷多个刚性八次闭点。可选取一列，使两个缺边平方 $x^2,y^2$ 各自生成该点的八次剩余域，且每个剩余域的正规闭包都是与先前所有正规闭包的合成域线性无交的 $S_8$ 扩张。三个原扭转 $b=d=219$ 都满足有理锚条件。
@@ -449,7 +449,7 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
 
-::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085. Issue 7798, comments 7439074889, 7439683783, 7439960776 and 7440136880" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Fields of completion from five readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
 整张概率表的最小定义域次数为二。有一张达到此界的表，$64$ 个有向地址中恰有 $20$ 个无理，实现它的固定态系数生成八阶二面体扩张。固定原来的四列及行列式符号，次数至多二的补全总共只有有限个，而全实循环四次域上的补全在每个实连通分量中稠密。使补全稠密的最小次数上界因此为四。固定一个显式实二次域，也能在这四列的整个实概率表族中稠密地取表，并同时使全部十五条可变边无理、对应的固定态系数生成八次数域。
 
 固定这四根原锚及其带号 Gram 配置，保持原实谱，令 $L=\mathbf Q(Y_{ij}:1\le i,j\le 8)$。所有代数概率表的 $[L:\mathbf Q]$ 恰为全部正偶数。对每个这样的 $n$，可使 $L$ 为全实 $n$ 次域、正规闭包群为 $S_n$，并使 $34$ 个有向地址有理，其余 $30$ 个地址各自生成 $L$。同一族可使带号单位 Gram 与固定态系数生成全实 $4n$ 次域 $F$。它是 $L$ 上的双二次扩张，正规闭包群为 $((\mathbf Z/2)^2)^n\rtimes S_n$。三十个可变系数按每组十项各生成一个 $2n$ 次域。这三个域与 $\mathbf Q,L,F$ 列尽 $F$ 的子域。
@@ -491,7 +491,7 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 回到谱隙 $7/45$ 的七槽分支，固定原四列与第八个空槽。十五条可变边分成三组。每条待补方向负责它到四锚的四条边，以及另外两条待补方向之间的一条边。
 
-::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659. Issue 7798, comments 7438790549 and 7439060249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Possible counts of irrational readings for four fixed columns" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
 整张表的无理有向读数个数恰可取 $20,24,26,28,30$。恰有 $20$ 个当且仅当某条待补射影直线有理。$24$ 个与 $28$ 个的表分别在实表族中稠密。
 
 固定锚 $i$ 对第五列的平方读数 $r$，表的个数只在两个正临界值 $a<b$ 及零值处改变。表中 $A,B$ 表示 $10^5a,10^5b$ 的整数部分。
@@ -518,7 +518,7 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
 
-::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Least degree of a generic affine point" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 设 $t$ 为不定元。曲线 $x^2+y^2+z^2=xyz=t$ 的射影模型指标为二，仿射点所需的最小扩张次数为四。
 :::
 

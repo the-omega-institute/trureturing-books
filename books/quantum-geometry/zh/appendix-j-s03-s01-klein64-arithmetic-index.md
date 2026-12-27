@@ -4,7 +4,7 @@
 
 ## 任意槽数的秩二指数
 
-::: {.proposition #prop-klein64-rank-two-index title="秩二等对角投影的算术指数" status="written-proof" proof="pf-klein64-rank-two-index" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7425187888" request="https://github.com/the-omega-institute/trureturing-requests/issues/1489"}
+::: {.proposition #prop-klein64-rank-two-index title="秩二等对角投影的算术指数" status="written-proof" proof="pf-klein64-rank-two-index" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Arithmetic index of rank-two constant-diagonal projections" request="https://github.com/the-omega-institute/trureturing-requests/issues/1489"}
 设 $m\ge2$，$\mathcal P_{m,2}$ 是由有理方程 $P=P^{\mathsf T}=P^2$、$P_{ii}=2/m$ 定义的 $m$ 阶矩阵簇。若 $m$ 为奇数且其每个素因子都模四余一，则 $\operatorname{ind}\mathcal P_{m,2}=2$。其余情形指数均为一。
 :::
 
@@ -27,7 +27,7 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 
 共有 **672 个指数二分支、49,937 个指数一分支**。七槽秩二的指数由正七边形和二次域见证决定，有理障碍见下面代表域证明中的二进计数。七槽秩三在二次域上有下面的四面体见证，在实三次域 $\mathbb Q(\zeta_7+\zeta_7^{-1})$ 上还有 Fourier 投影 $P_{ij}=(1+\zeta_7^{i-j}+\zeta_7^{j-i})/7$，即频率 $0,\pm1$ 的投影。二、三互素，因此指数为一。[带标号计数与指数的有限复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9ee359646496166b2278847b5f5187c757346ee8/experiments/octarcon-fixed-frame-census/check_index.py)
 
-::: {.proposition #prop-klein64-half-retention-field title="半保留率的代表需要哪些数？" status="written-proof" proof="pf-klein64-half-retention-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424594861" request="https://github.com/the-omega-institute/trureturing-requests/issues/1484"}
+::: {.proposition #prop-klein64-half-retention-field title="半保留率的代表需要哪些数？" status="written-proof" proof="pf-klein64-half-retention-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Fields of representatives at half retention" request="https://github.com/the-omega-institute/trureturing-requests/issues/1484"}
 设 $c=1/2$，槽保留标号。全部 $50\,609$ 个实道路分支都含有 $\mathbb Q(\sqrt3)$ 上的帧，覆盖全部分支的公共数域的最小次数为二。有有理代表的分支数是 $49\,905$ 或 $49\,921$。后者成立恰当存在七阶有理对称幂等矩阵，其对角元均为 $3/7$。
 :::
 
@@ -39,7 +39,7 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 
 半保留率普查中的最后十六个分支也控制着另一个动力学问题。让保留率 $c$ 连续变化，问哪些拍映射有矩阵元全有理、且至少一个非对角元非零的固定密度矩阵。
 
-::: {.proposition #prop-klein64-rational-retention title="有理相干固定帧的保留率判据" status="written-proof" proof="pf-klein64-rational-retention" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426422082" request="https://github.com/the-omega-institute/trureturing-requests/issues/1502"}
+::: {.proposition #prop-klein64-rational-retention title="有理相干固定帧的保留率判据" status="written-proof" proof="pf-klein64-rational-retention" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Retention criterion for coherent rational fixed frames" request="https://github.com/the-omega-institute/trureturing-requests/issues/1502"}
 令 $0<c<1$，$q=(c^{-1}-1)^2$。当 $c>1/2$ 时，存在有理相干固定帧当且仅当 $q\in\mathbb Q$。当 $c<1/2$ 时，还须且只须有一组整数 $2\le m\le8$、$1\le k<m/2$，使 $p=k/m$ 为某个 $m$ 阶有理秩 $k$ 正交投影的常对角元，且 $1-4p(1-p)q$ 是有理平方（可为零）。特别地，$c=97/195$ 时存在这样的帧，当且仅当七槽秩三有理等对角投影存在。在 $\sqrt7/(4+\sqrt7)<c<1/2$ 内，有理相干固定帧存在的有理保留率与所有有理固定帧均对角的有理保留率各自稠密。
 :::
 
@@ -55,7 +55,7 @@ $$q=1+(1-2p)u-p(1-p)u^2.$$
 
 若要在指定实分支中找到有理帧，还须考察各块能否以有理质量拼在一起。沿用实分类，把布居相等的所有槽归入同一个最大组。同一布居上的相干图可以不连通。
 
-::: {.proposition #prop-klein64-rational-fixed-components title="指定固定帧分支的有理代表" status="written-proof" proof="pf-klein64-rational-fixed-components" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426608733" request="https://github.com/the-omega-institute/trureturing-requests/issues/1504"}
+::: {.proposition #prop-klein64-rational-fixed-components title="指定固定帧分支的有理代表" status="written-proof" proof="pf-klein64-rational-fixed-components" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Rational representatives on specified fixed-frame components" request="https://github.com/the-omega-institute/trureturing-requests/issues/1504"}
 若 $q$ 无理，含有有理帧的实分支只有非空支撑上的 $255$ 个均匀对角态。设 $q$ 有理。在每个非平谱组内沿用上式的 $p,u$。对 $p\ne1/2$，所给正谱隙 $u$ 须为有理数，且该组的投影分支须含有有理矩阵。对 $p=1/2$，须有 $d=1-q>0$。二槽要求 $d$ 为有理平方，四槽或六槽要求 $d$ 为两个有理平方之和，八槽允许任意正有理 $d$。平谱组总能取到有理代表。当 $c$ 有理时，逐组满足条件即充分。当 $c$ 无理时，还要求整个活跃支撑只有一个布居值。上述条件对每个带标号的实道路分支均为充要条件。
 :::
 
@@ -77,7 +77,7 @@ $$q=1+(1-2p)u-p(1-p)u^2.$$
 
 保留率 $c$ 可以是任意实数 $0<c<1$。对固定帧 $R$，记捏合后的矩阵为 $S=D_cR$，$\tau=\operatorname{tr}(S^2)$。读数是有序地址的概率 $Y_{ij}=S_{ij}^2/\tau$。例如四个活跃槽取秩一投影 $P=J_4/4$（$J_4$ 为全一矩阵），其余四槽为空。在 $c=11/(16+4\sqrt2)$ 时，下述谱隙取 $v=\sqrt2$。四个对角地址各占 $2/11$，十二个非对角地址各占 $1/44$，其余地址概率为零。这张表全为有理数，而 $(c^{-1}-1)^2$ 无理，前面的保留率判据排除了此强度的所有有理相干固定帧。
 
-::: {.proposition #prop-klein64-rational-address-law title="带标号实固定分支上的有理地址律" status="written-proof" proof="pf-klein64-rational-address-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427731551" request="https://github.com/the-omega-institute/trureturing-requests/issues/1517"}
+::: {.proposition #prop-klein64-rational-address-law title="带标号实固定分支上的有理地址律" status="written-proof" proof="pf-klein64-rational-address-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Rational address laws on labeled real fixed-frame components" request="https://github.com/the-omega-institute/trureturing-requests/issues/1517"}
 在每个最大非平谱等布居组上，写 $m$ 为槽数，$\delta>0$ 为各槽的布居，$P$ 为高谱投影，$p=\operatorname{rank}(P)/m$。以捏合后的谱隙 $v$ 为参数，则
 $$S_{\rm group}/\delta=I+v(P-pI),\qquad 0<v<1/p,\qquad c=\frac{1+p(1-p)v^2}{2+(1-2p)v}.$$
 一个带标号的实固定分支中存在 $64$ 项均为有理数的地址表，当且仅当每个这样的组都有 $v^2\in\mathbb Q$。
@@ -97,7 +97,7 @@ $$
 g=\frac1{7884}(-492,5266,520,5514,1104,1584).
 $$
 
-::: {.corollary #cor-seven-slot-decomposable-readings title="正交三元组至多容许一条原读数" status="written-proof" proof="pf-seven-slot-decomposable-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comment 7434207904" request="https://github.com/the-omega-institute/trureturing-requests/issues/1576"}
+::: {.corollary #cor-seven-slot-decomposable-readings title="正交三元组至多容许一条原读数" status="written-proof" proof="pf-seven-slot-decomposable-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, An orthonormal triple allows at most one original reading" request="https://github.com/the-omega-institute/trureturing-requests/issues/1576"}
 固定七个带标号的非平槽，其中包含四个指定槽。设七槽单位紧标架含正交三元组，且全部 $64$ 个地址概率为有理数。六个原值中，至多一个出现在自己的地址上。固定谱比例 $r=(3/4753)/k$，其中七槽非对角读数为 $kG_{ij}^2$，$G$ 是单位标架的 Gram 矩阵。在 $1,772/675,4/3,773/507$ 四种比例下，保留指定一条原读数的带标号表各有 $120$ 张，只有三格例外。$r=773/507$ 时，地址 $13$ 和 $23$ 各有零张。$r=4/3$ 时，地址 $13$ 有可数无穷张。
 :::
 
@@ -124,7 +124,7 @@ $$
 
 把每对正交槽看作同一平面内的两根刻度线。七槽若有三对这样的刻度线，余下的单槽 $s$ 决定三个平面的相对位置，只有各对在自己平面内的转角可变。
 
-::: {.proposition #prop-seven-slot-orthogonal-pairs title="三对正交槽的有理读数与分母" status="written-proof" proof="pf-seven-slot-orthogonal-pairs" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434368075 and 7434389425" request="https://github.com/the-omega-institute/trureturing-requests/issues/1579"}
+::: {.proposition #prop-seven-slot-orthogonal-pairs title="三对正交槽的有理读数与分母" status="written-proof" proof="pf-seven-slot-orthogonal-pairs" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Rational readings and denominators for three orthogonal pairs" request="https://github.com/the-omega-institute/trureturing-requests/issues/1579"}
 在七槽三维实单位紧标架中指定三对互不相交的正交槽，固定各对的顺序和一个循环取向。平方 Gram 表全有理，当且仅当各对的一根线可用三个独立参数 $(u:v)\in\mathbf P^1(\mathbf Q)$ 按下式表示。配偶的参数为 $(-v:15u)$。设 $N(u,v)=v^2+15u^2$，一根线与单槽的内积平方为 $4v^2/(9N(u,v))$。循环相邻两对中参数为 $(u:v),(t:w)$ 的两根线之间，内积平方为
 
 $$
@@ -152,7 +152,7 @@ $$
 
 若几条零边共用同一槽，紧性限制了其余列能够承担的法向分量。四条零边相交时，只须在一个平面中恢复四条直线。
 
-::: {.proposition #prop-seven-slot-four-orthogonal-neighbors title="四条正交邻线的平面平方类" status="written-proof" proof="pf-seven-slot-four-orthogonal-neighbors" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434438136, 7434456611, 7434734413 and 7434817267" request="https://github.com/the-omega-institute/trureturing-requests/issues/1581"}
+::: {.proposition #prop-seven-slot-four-orthogonal-neighbors title="四条正交邻线的平面平方类" status="written-proof" proof="pf-seven-slot-four-orthogonal-neighbors" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Planar square classes for four perpendicular neighbors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1581"}
 在三维七槽实单位紧标架中，设带标号的单位列 $s$ 与四个指定槽正交。其平方 Gram 表有理，当且仅当四条邻线相对下述平面首轴的双角可由 $\mathbf Q(\sqrt{-D})$ 中四个范数一、和为 $-2/3$ 的元素表示，其中 $D\in\{2,5,14,35\}$。四个平方类均可达到。每张这样的带标号表恰有 $64$ 个实 Gram 原像，每个原像的全部条目生成的域均含 $\sqrt6$，全族中可能的次数恰为 $4,8,16,32$。
 
 在平方长 $7884$ 的算例中，四种允许的谱比例都无法在此构型中保留六个原边读数中的任何一个。因此，若一张七槽全有理表保留其中至少两项，则活跃槽的零边图没有三角形，匹配数至多为二，最大度至多为三。
@@ -172,7 +172,7 @@ $$
 
 现在允许一般的七槽紧标架。保持原谱比例与空第八槽，从平方长 $7884$ 的四锚中保留一个四环的四个平方读数。余下两个读数可以共同生成一个数域，补足三个方向后，整张表只再添一层域扩张。
 
-::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437644662, 7437721860, 7437839174, 7437960041, 7438128916, 7438235745 and 7438270327" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, The field tower of a complete four-cycle table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 取 $n=8$ 或 $9$。在保留率 $97/195$ 下，三个原四环各容许无穷多张实表，其中 $30$ 个有向地址的读数有理，$4$ 个各自生成同一 $n$ 次域 $K$，另 $30$ 个各自生成同一 $4n$ 次域 $L$。整张表生成的域恰为 $L$，它的全部子域为 $\mathbf Q,K,L$。$L$ 的正规闭包群是 $S_4^n\rtimes S_n$，其中 $S_n$ 置换 $n$ 个四点组。八次锚可使整表至少有八个实嵌入，九次锚可使整表恰有十二个实嵌入。
 
 三个原四环各有一张显式三十二次表。当缺边 $1j$ 的 $j$ 依次为 $2,3,4$ 时，它们的实嵌入数为 $8,6,8$。当缺边为 $12,34$ 时，另有一张显式三十六次表。对这四个实例，单位 Gram 矩阵和固定态系数生成同一个 $L$ 上的双二次扩张 $F$，次数为 $16n$。固定态的六十四个系数中，三十个有理，四个为 $n$ 次，其余三十个各自生成三个 $8n$ 次域之一。$F$ 的七个子域为 $\mathbf Q,K,L$、这三个域和 $F$。令 $V=(\mathbf Z/2)^2$，$G_n=V^{4n}\rtimes(S_4^n\rtimes S_n)$。四个 $F$ 的正规闭包线性无交，合成的 Galois 群为 $G_8^3\times G_9$。若固定其中 $j=3,4$ 的八次锚，在锚域的每个奇次扩张中，完整概率表都无法取值。
@@ -200,7 +200,7 @@ $$
 
 再多保留一个读数。在六个原值中任选五个，逐个地方都能补全，而实表中无理概率的最小个数也可精确算出。
 
-::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430429070" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
+::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, A local–global obstruction from five address readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
 按 $12,13,14,23,24,34$ 的顺序令
 $$g=\frac1{7884}(-492,5266,520,5514,1104,1584).$$
 在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。每个实现这五项的实固定态，在完整的 $64$ 项有向地址概率中都至少有二十个无理数。同一张表同时实现全部六项且恰有二十项无理，故六种选法的最小值各为二十。该表所有概率同属实二次域 $\mathbf Q(\sqrt{497238132889})$。
@@ -250,7 +250,7 @@ $$
 
 一个有理例若能避开三循环，其七条槽线在二进处会呈现什么形状？选取适当坐标后，每条线恰好落在 Fano 平面 $\mathbb P^2(\mathbb F_2)$ 的一个不同点上。
 
-::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽线的 Fano 约化与射影稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427678370" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
+::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽线的 Fano 约化与射影稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Fano reduction and projective stabilizer of the seven slot lines" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
 若 $P\in X(\mathbb Q_2)$，则 $Pe_i$ 张成七条不同的直线。经二进换基并单独缩放一个槽的列代表，它们约化为 $\mathbb F_2^3$ 的全部七个非零向量。七列的 $35$ 个三元组中至少 $34$ 个线性无关，此界在 $\mathbb Q_2$ 上可达到。若 $P$ 有理，这组实直线在 $\operatorname{PGL}_3(\mathbb R)$ 中的稳定子平凡，因此在 $\operatorname{PGL}_3(\mathbb Q)$ 中也平凡。带符号置换稳定子恰为 $\{I,-I\}$。
 :::
 
@@ -283,7 +283,7 @@ $$\sum_i\frac{s^2|e^{\mathsf T}v_i|^2}{\|Tv_i\|^2}=\frac73=\sum_i|e^{\mathsf T}v
 
 逐槽换号会改变投影的非对角元，但地址表只记录其平方。在已知谱隙与布居的七槽组内，给出整张表等价于给出 $P$ 的逐项平方。不同的符号轨道何时也会产生同一张表？
 
-::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7427999352 and 7427810027. Issue 7798, comments 7436222971 and 7436596210" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
+::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Normalization and exceptional fibers of the squared seven-slot readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
 令 $Y$ 为 $X$ 在逐项平方下的像，$H=\{\pm1\}^7/\{\pm I\}$ 以对角换号共轭作用于 $X$。在 $\mathbb Q$ 上，$X/H$ 是 $Y$ 的正规化，一般几何纤维恰是一个 $64$ 点轨道。在 $c=97/195$ 的既定相干分支中，固定三个带标号的正交基槽，另四槽取同一正交变换作用下的正四面体。所得三维实读出族内，一张表的全部实固定帧原像可有 $64,128,384$ 个。有理表的每个原像生成同一个包含 $\sqrt3$ 的多二次域。其次数可取 $2,4,8$，每种次数的有理表都在这族中稠密。
 
 一张有理平方表还决定射线及其正定度量所需的最小实定义域。取非零读数图的一棵生成树，以 $G$ 记单位 Gram；对每条非树边的基本回路 $C$ 取 $h_C=\sqrt{\prod_{ij\in C}G_{ij}^2}$，则此域为 $E=\mathbf Q(h_C)$。对七槽三维单位紧标架，任意零模式都有 $[E:\mathbf Q]\le2$。七个活跃槽全支撑时，换号轨道有 $64$ 点，每张这样的表至少有 $64[E:\mathbf Q]$ 个真实 Gram 提升，故一般单轨道上的有理表均有有理射影模型。七槽全正时也能有 $E=\mathbf Q(\sqrt{11})$，且恰有 $128$ 个提升。单个提升的带号 Gram 域 $K=\mathbf Q(G_{ij})$ 在 $E=\mathbf Q$ 时次数至多 $64$，在 $[E:\mathbf Q]=2$ 时至多 $32$。两界适用于所有零模式，均有全正表达到。
