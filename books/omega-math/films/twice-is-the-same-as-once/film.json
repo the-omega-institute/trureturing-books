@@ -19,9 +19,9 @@
     "en"
   ],
   "lean": [
-    "D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff",
-    "D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff",
-    "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff"
+    "D5/S3/Algebra/AxisAffineMaps/IdempotentCriterion.idempotent_iff",
+    "D5/S3/Algebra/AxisAffineMaps/IdempotentCriterion.keep_or_pin_iff",
+    "D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.total_count_iff"
   ],
   "outputs": {
     "narrated_720p": "omega-math_twice-is-the-same-as-once_720p_narrated.mp4",

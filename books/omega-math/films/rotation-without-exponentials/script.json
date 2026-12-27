@@ -167,8 +167,8 @@
      "走到第二十拍，分母是 5²⁰，模方仍然恰好是 1。"
     ],
     [
-     "Lean checks the unit norm for signed spinors, and on the classical side, the Chebyshev form.",
-     "Lean 内核检验：有号旋量每拍保持单位模方；经典一侧另验切比雪夫闭式。"
+     "Lean checks the unit norm for signed spinors, and, over the rationals or reals, the Chebyshev form.",
+     "Lean 内核检验：有号旋量每拍保持单位模方；有理或实坐标另验切比雪夫闭式。"
     ]
    ]
   },

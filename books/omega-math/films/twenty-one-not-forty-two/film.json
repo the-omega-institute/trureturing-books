@@ -17,7 +17,7 @@
     "en"
   ],
   "lean": [
-    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"
+    "D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.increment_substitution"
   ],
   "outputs": {
     "narrated_720p": "omega-math_twenty-one-not-forty-two_720p_narrated.mp4",

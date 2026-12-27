@@ -17,7 +17,7 @@
     "en"
   ],
   "lean": [
-    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0",
+    "D5/S3/Combinatorics/BinaryCochains/TripartiteGradient.zero_curl_iff_gradient",
     "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"
   ],
   "outputs": {

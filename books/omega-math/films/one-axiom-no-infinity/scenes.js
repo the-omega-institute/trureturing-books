@@ -1051,7 +1051,7 @@ SCENES.b01_ask = S => {
      b02_title     two unit arrows whose sum leaves the unit sphere (computed); the city-trip picture of a − b + c (argued).
      b02_heap      flat heap a − b + c with a sliding origin (computed); [a, b, c] = a·b̄·c on integer quaternions;
                    triad_left_absorption / triad_right_absorption (LEAN, as rays); [i, 1, j] = k, [j, 1, i] = −k
-                   (computed); based group [x, y, z] = x ⋆ y⁻¹ ⋆ z ..... TernaryComparison.tri_eq_mul_inv_mul (LEAN).
+                   (computed); based group [x, y, z] = x ⋆ y⁻¹ ⋆ z ..... AnchoredGroup.anchored_group_laws (LEAN).
      b02_curve     u = (1, 1, 0), v = (1, 0, 2): {u, v, u} = (1, −1, 4), pairing 9, Gram area² 9 (computed);
                    lieTriple_unit_sectional_curvature, lieTriple_sectional_ratio (LEAN); compass loop picture (argued).
      b02_spin      g = (1, 1, 1, 1; 2): six beats, κ_spin = 3/4, 1/4, 0, 1/4, 3/4, 1 and κ_proj = (2κ_spin − 1)²
@@ -1072,7 +1072,7 @@ const B02 = (() => {
   const G = {
     left: P + 'OmegaTernionHeap.triad_left_absorption',
     right: P + 'OmegaTernionHeap.triad_right_absorption',
-    based: P + 'TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul',
+    based: 'D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws',
     curv: P + 'OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature',
     ratio: P + 'OmegaLieTripleAndFreeGroup.lieTriple_sectional_ratio',
     orbit: P + 'OmegaComposeAndWitnesses.g120_spin_six_beat_orbit',
@@ -3010,16 +3010,17 @@ SCENES.b04_next = S => {
                    queued" is the idol the act takes apart (argued).
      b05_escape    Euclid's recipe on the prefixes of [2, 3, 5, 7, 11, 13]: N = 1 + product, its least prime
                    factor; 30031 = 59 · 509, every listed prime leaves remainder 1 (computed)
-                   ..... OmegaArithmeticHorizon.euclid_prime_escape (LEAN, zero axioms: for a list s of naturals with
-                   0 < s.prod, some prime p divides s.prod + 1 and p ∉ s).
+                   ..... EscapeAndDepth.prime_escape_iff_prod_pos (LEAN, strict axiom list empty: for a list s of naturals,
+                   some prime p ∉ s divides s.prod + 1 exactly when 0 < s.prod).
      b05_fraction  43/30 = [1; 2, 3, 4] by Euclid's division; convergents 1/1, 3/2, 10/7, 43/30; neighbouring cross
-                   products +1, −1, +1 (computed) ..... OmegaArithmeticHorizon.cf_convergent_determinant (LEAN, zero
-                   axioms: det(convergentPair coeffs) = (−1)^count). "So none needs reducing": a common factor divides
-                   the determinant ±1 ..... OmegaArithmeticHorizon.cf_convergent_coprime (LEAN, zero axioms:
-                   d dividing the current numerator and denominator is 1).
+                   products +1, −1, +1 (computed) ..... CoefficientMatrices.list_product (LEAN, strict axiom
+                   list empty: det(continuants coeffs) = (−1)^length). "So none needs reducing": a common factor divides
+                   the determinant ±1 ..... CoefficientMatrices.list_coprime (LEAN, strict axiom list empty:
+                   the last numerator and denominator are coprime).
      b05_adele     |r|_p = p^(−v_p(r)); r = −35/18 reads 35/18, 2, 9, 1/5, 1/7 and 1 for every other prime; the prime
-                   rulers together read 18/35 = 1/|r|; running product 35/18 → 35/9 → 35 → 7 → 1 (computed) ..... RationalPadicProductFormula.
-                   rational_padic_product_formula (LEAN, classical library: |x| · ∏ᶠ p, padicNorm p x = 1 for x ≠ 0).
+                   rulers together read 18/35 = 1/|r|; running product 35/18 → 35/9 → 35 → 7 → 1 (computed) ..... RatioProductFormula.
+                   product_is_one_iff_list_covers (LEAN, strict axiom list empty: for x ≠ 0 and a list of different primes,
+                   |x| times the product of |x|_p over the list is 1 exactly when the list has every p with |x|_p ≠ 1).
                    "The prime rulers take back what the usual ruler stretches" together is the book's reading (argued, MODEL).
      b05_spinor    (1 + 2i)(1 − 2i) = 5 (computed); the six generators (1, ±2, 0, 0), (1, 0, ±2, 0), (1, 0, 0, ±2)
                    ..... OmegaChebyshevHecke.lps_norm_five (LEAN, zero axioms: normSq = 5 and κ = 1/5 for each);
@@ -3043,17 +3044,17 @@ SCENES.b04_next = S => {
 const B05 = (() => {
   const G = {
     rh: 'D5/S3/Zeros/GRH.riemannHypothesis',
-    escape: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape',
-    det: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant',
-    coprime: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime',
-    adele: 'D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula',
+    escape: 'D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos',
+    det: 'D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_product',
+    coprime: 'D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_coprime',
+    adele: 'D5/S3/Factorization/PrimeExponents/RatioProductFormula.product_is_one_iff_list_covers',
     norm5: 'D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five',
     free: 'D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.reduced_words_adjoint_injective',
     eig: 'D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_chi1_eigenvalue',
     margin: 'D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin'
   };
-  /* empty strict_omega.axioms at the pin; the product formula uses the classical library */
-  const ZERO = new Set(['escape', 'det', 'coprime', 'norm5', 'free', 'eig', 'margin']);
+  /* empty strict_omega.axioms at the pin; the Riemann hypothesis has no strict record */
+  const ZERO = new Set(['escape', 'det', 'coprime', 'adele', 'norm5', 'free', 'eig', 'margin']);
 
   /* ---------- exact fractions [n, d], d > 0, in lowest terms ---------- */
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; };
@@ -3340,7 +3341,7 @@ SCENES.b05_escape = S => {
   const lt = a * at(S, 3, 0.6);
   if (lt > 0.003) {
     panel(990, 625, 810, 175, lt, C.lean, 'EUCLID · 欧几里得素数逃逸');
-    txt('0 < ∏s  ⟹  ∃ p prime,  p ∣ ∏s + 1  ∧  p ∉ s', 1020, 712, { size: 30, fam: F.math, w: 700, c: C.white, a: lt });
+    txt('0 < ∏s  ⟺  ∃ p prime,  p ∣ ∏s + 1  ∧  p ∉ s', 1020, 712, { size: 30, fam: F.math, w: 700, c: C.white, a: lt });
     B05.lean(1020, 770, 'escape', lt);
   }
   /* line 4: the aphorism */
@@ -3385,11 +3386,11 @@ SCENES.b05_fraction = S => {
   });
   B05.num(970, 490, ra * Q(S, 1, 'cross-multiply', 0.5, 1.6));
   const la = a * Q(S, 1, 'Lean checks that', 0.6);
-  txt('det (convergentPair coeffs) = (−1)^count', 970, 550, { size: 28, fam: F.math, w: 700, c: C.white, a: la });
+  txt('det (continuants coeffs) = (−1)^length', 970, 550, { size: 28, fam: F.math, w: 700, c: C.white, a: la });
   txt('[1, 2, 3, 4]:  (−1)⁴ = +1 = 43·7 − 10·30', 970, 594, { size: 24, fam: F.math, w: 700, c: C.now, a: la });
   B05.lean(970, 645, 'det', la);
   const ga = a * Q(S, 1, 'none ever needs reducing', 0.6);
-  txt('d | p,  d | q   ⟹   d = 1', 970, 712, { size: 28, fam: F.math, w: 700, c: C.white, a: ga });
+  txt('gcd (|p|, |q|) = 1', 970, 712, { size: 28, fam: F.math, w: 700, c: C.white, a: ga });
   txt('no limit is taken · 不取任何极限', 1750, 712, { size: 20, fam: F.zh, w: 700, align: 'right', c: C.cyan, a: ga });
   B05.lean(970, 765, 'coprime', ga);
 };
@@ -4150,11 +4151,12 @@ const B07 = (() => {
   function step(n) { for (const [a, b] of RULES) if (n % b === 0) return n / b * a; return null; }
   function runP(n0) { const tr = [n0]; let n = n0; for (let s = step(n); s !== null; s = step(n)) { n = s; tr.push(n); if (tr.length > 100) break; } return tr; }
   const TRACE = runP(131072);
-  /* the zero-axiom D5 modules at the pinned commit (D5/S3/Quantum/AURICOmega/…), theorem counts from the lock */
+  /* D5 modules with empty strict axiom lists at the pinned commit (D5/S3/Quantum/AURICOmega/… and
+     D5/S3/Arith/EuclideanDivision/EscapeAndDepth), theorem counts from the lock */
   const MODS = [['ProjectiveOverlapScaling', 1], ['OmegaCircleClosure', 5], ['OmegaTernionHeap', 9], ['OmegaCayleyRotation', 8],
     ['OmegaJetCalculus', 17], ['OmegaSimplicialExactness', 8], ['OmegaQuadraticAndSchur', 10], ['OmegaChebyshevHecke', 13],
     ['OmegaArithmeticHorizon', 6], ['OmegaBargmannHaarHecke', 9], ['OmegaMatrixAndFractran', 10], ['OmegaComposeAndWitnesses', 8],
-    ['OmegaSphericalHaarMidpoint', 8], ['OmegaLieTripleAndFreeGroup', 15]];
+    ['OmegaSphericalHaarMidpoint', 8], ['OmegaLieTripleAndFreeGroup', 15], ['EscapeAndDepth', 3]];
   const BRIDGE = 11;
   const G = 'D5/S3/Quantum/AURICOmega/';
   /* the ledger: one row per rung of the rail; cites = film.json GIDs; cell = [module index, slot] in the wall */
@@ -4164,7 +4166,7 @@ const B07 = (() => {
     { f: 'C(s)ᵀ C(s) = I,  s ∈ ℚ³', cites: [G + 'OmegaCayleyRotation.cayley_orthogonal'], cells: [[3, 1]] },
     { f: 'η³ = 0  ·  (g∘f)₁ = g₁ f₁', cites: [G + 'OmegaJetCalculus.var_cube', G + 'OmegaJetCalculus.chain_rule'], cells: [[4, 0], [4, 2]] },
     { f: '⟨χₘ, χₙ⟩ = δₘₙ, even χ, all m, n', cites: [G + 'OmegaSphericalHaarMidpoint.all_degree_peter_weyl_orthonormal'], cells: [[12, 2]] },
-    { f: '∏s > 0 ⇒ ∃ prime p ∣ ∏s + 1, p ∉ s', sz: 23, cites: [G + 'OmegaArithmeticHorizon.euclid_prime_escape'], cells: [[8, 1]] },
+    { f: '∏s > 0 ⇔ ∃ prime p ∣ ∏s + 1, p ∉ s', sz: 23, cites: ['D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos'], cells: [[14, 0]] },
     { f: 'P_Ω: 2¹⁷ → 22, halts at step 15', cites: [G + 'OmegaComposeAndWitnesses.p_omega_halts_at_22'], cells: [[11, 7]] },
     { f: 'D5 · strict axiom records', cites: [], cells: [], kind: 'num' }
   ];
@@ -4248,9 +4250,9 @@ FILM.init.push(() => {
   /* P_Ω: the trace stated in OmegaMath.Witnesses.FlagshipWitnesses */
   const T = [131072, 98304, 73728, 40960, 30720, 23040, 12800, 3584, 2688, 2016, 1120, 840, 630, 350, 98, 22];
   if (B07.TRACE.join(',') !== T.join(',') || B07.step(22) !== null || B07.TRACE.length - 1 !== 15 || 131072 !== Math.pow(2, 17)) E.push('b07: P_Omega trace');
-  /* the tally: 14 modules, 127 theorems; every cited GID is in film.json and inside the wall */
+  /* the tally: 15 modules, 130 theorems; every cited GID is in film.json and inside the wall */
   const tot = B07.MODS.reduce((s, m) => s + m[1], 0);
-  if (B07.MODS.length !== 14 || tot !== 127) E.push('b07: module tally');
+  if (B07.MODS.length !== 15 || tot !== 130) E.push('b07: module tally');
   const cited = B07.ROWS.flatMap(r => r.cites);
   if (cited.length !== 8) E.push('b07: eight cited lines');
   cited.forEach(g => { if (!leanCite(g)) E.push('b07: not in film.json lean: ' + g); });
@@ -4434,7 +4436,7 @@ SCENES.b07_tally = S => {
   const a = clamp(S.u / 0.5) * clamp((S.d - S.u) / 0.6);
   const X = 140, Y = 200, Wd = 1040, Hh = 610;
   panel(X, Y, Wd, Hh, a, C.cyan, 'D5 · PAIRED BACKEND RECORDS · 双后端记录');
-  const M = B07.MODS, cs = 21, gx = 70, x0 = X + 70, yb = Y + 570;
+  const M = B07.MODS, cs = 21, gx = 65, x0 = X + 70, yb = Y + 570;
   const L0 = lineAt(S, 0), fill = clamp((S.u - L0.s - 0.2) / Math.max(1, (L0.e - L0.s) * 0.7));
   let idx = 0;
   const total = M.reduce((s, m) => s + m[1], 0), shown = Math.floor(fill * total);

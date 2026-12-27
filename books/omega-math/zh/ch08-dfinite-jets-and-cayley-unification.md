@@ -540,13 +540,13 @@ $$
 经齐次圆群乘法逐次倍增：首步把 $(1, 5)$ 自乘得 $(10, 24)$，与约简代表 $(5, 12)$ 等价；次步把 $(5, 12)$ 自乘得 $(120, 119)$；末步减去有理数 $1/239$（即与 $(-1, 239)$ 作齐次圆群乘法）得未约简整数对 $(28561, 28561)$，因 $28561 = 13^4 > 0$，交叉相乘立得与 `IntRatio.ofInt 1` 等价。完整证明由 Lean 内核检查。
 :::
 
-在此零公理切线链之上，利用相邻部分和之差恰为第 $M$ 项绝对值 $\lvert A_{M+1}(x) - A_M(x)\rvert = \frac{x^{2M+1}}{2M+1}$，上下端点之差当场化为精确闭式有理宽度（手工推导）：
+在此零公理切线链之上，利用相邻部分和之差恰为第 $M$ 项绝对值 $\lvert A_{M+1}(x) - A_M(x)\rvert = \frac{x^{2M+1}}{2M+1}$，上下端点之差当场化为精确闭式有理宽度（[`machin_width`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width)）：
 
 $$
 W_M \;=\; U_M - L_M \;=\; \frac{16}{5^{2M+1}(2M+1)} \;+\; \frac{4}{239^{2M+1}(2M+1)} \;\in\; \mathbb{Q}_{>0}.
 $$
 
-在纯有理世界内部，这套嵌套区间列 $[L_1, U_1] \supset [L_2, U_2] \supset \cdots$ 满足严格的有理不等式 $L_M < L_{M+1} < U_{M+1} < U_M$，且只要观察者提出任何正有理精度预算 $\varepsilon_{\mathrm{self}} = p/q > 0$，有限次乘法即可挑出使 $W_M < \varepsilon_{\mathrm{self}}$ 的阶数 $M$——**全程无需假定实数 $\pi$ 作为已完成无穷小数先验存在**。仅当经单向阴影函子 $\Pi_{\mathbb{R}}$ 投射至经典实分析时，由 $\tan(4\arctan\frac{1}{5} - \arctan\frac{1}{239}) = 1$ 及 $0 < 4\arctan\frac{1}{5} - \arctan\frac{1}{239} < \frac{\pi}{2}$ 才将这一嵌套有理族的交点认作传统常数 $\pi$。
+在纯有理世界内部，这套嵌套区间列 $[L_1, U_1] \supset [L_2, U_2] \supset \cdots$ 满足严格的有理不等式 $L_M < L_{M+1} < U_{M+1} < U_M$（[`machin_strictly_nested`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_strictly_nested)），且只要观察者提出任何正有理精度预算 $\varepsilon_{\mathrm{self}} = p/q > 0$，有限次乘法即可挑出使 $W_M < \varepsilon_{\mathrm{self}}$ 的阶数 $M$：当 $p/q \le 4$ 时，$M \ge \bigl\lfloor\frac{1}{4}\log_2\frac{4q}{p}\bigr\rfloor + 1$ 就都够用（[`machin_width_below`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width_below)）——**全程无需假定实数 $\pi$ 作为已完成无穷小数先验存在**。以上三条声明从 $M = 0$ 起成立，严格端公理为 `[]`，官方端记有 `propext`；它们只谈有理区间，不提 $\pi$。仅当经单向阴影函子 $\Pi_{\mathbb{R}}$ 投射至经典实分析时，由 $\tan(4\arctan\frac{1}{5} - \arctan\frac{1}{239}) = 1$ 及 $0 < 4\arctan\frac{1}{5} - \arctan\frac{1}{239} < \frac{\pi}{2}$ 才将这一嵌套有理族的交点认作传统常数 $\pi$。
 
 下图将本章两条纯有理收敛机制并置对照：左侧展示 $\eta = \frac{1}{2}$ 处 $J_N(\mathbb{Q})$ 规范截断多项式如何以公比 $-\frac{1}{4}$ 逼近一步命中的凯莱圆点 $(\frac{3}{5}, \frac{4}{5})$，右侧展示无 $\pi$ 马青有理区间 $[L_M, U_M]$ 的精确宽度收缩。
 
@@ -555,7 +555,7 @@ $$
 :::
 
 ::: {.example #ex-ch08-machin-width-table title="无 $\pi$ 马青有理包络宽度 $W_M$ 的七档精确收缩表"}
-在首阶 $M = 1$ 处，纯分数算术直接给出精确闭区间 $[L_1, U_1] = \bigl[\frac{281476}{89625},\; \frac{651864872}{204778785}\bigr]$（端点四舍五入至六位小数为 $3.140597$ 与 $3.183264$），精确有理宽度为 $W_1 = \frac{218431204}{5119469625} \approx 4.266676 \times 10^{-2}$。随截断阶 $M$ 递增，精确宽度 $W_M$ 每步缩小逾 $25$ 倍（比值 $W_{M+1}/W_M$ 恒小于 $\frac{1}{25}$ 且趋于 $\frac{1}{25}$），至 $M = 17$ 时已收紧至 $1.57 \times 10^{-25}$ 量级（手工推导与精确有理算术核验）：
+在首阶 $M = 1$ 处，纯分数算术直接给出精确闭区间 $[L_1, U_1] = \bigl[\frac{281476}{89625},\; \frac{651864872}{204778785}\bigr]$（端点四舍五入至六位小数为 $3.140597$ 与 $3.183264$），精确有理宽度为 $W_1 = \frac{218431204}{5119469625} \approx 4.266676 \times 10^{-2}$。随截断阶 $M$ 递增，精确宽度 $W_M$ 每步缩小逾 $25$ 倍：比值 $W_{M+1}/W_M$ 恒小于 $\frac{1}{25}$（[`machin_width_ratio`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width_ratio)，公理记录同上），且趋于 $\frac{1}{25}$（手工推导）。至 $M = 17$ 时已收紧至 $1.57 \times 10^{-25}$ 量级（精确有理算术核验）：
 
 | 阶数 $M$ | $5$-主项分母 $5^{2M+1}(2M+1)$ | 精确包络宽度 $W_M$（七位有效数字） | 等效十进制锁定精度 |
 | :---: | :---: | :---: | :---: |

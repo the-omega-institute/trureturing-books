@@ -131,10 +131,10 @@ certifying the exact zero-trace orthogonal node of a $120^\circ$ rotation withou
 
 ## 10.3 Even-Degree Chebyshev Polynomials $E_n(\kappa)$: Eliminating Square Roots Across All Integer Spin Shells {#sec-ch10-even-chebyshev-kernels}
 
-Why do second-kind Chebyshev polynomials emerge intrinsically from the ternion three-sphere rather than being imported from an external handbook? Because equal-step heap reflection *is* the generating engine of Chebyshev polynomials. The following theorem, verified by the Lean kernel, binds cubic quaternion heap recurrences directly to both Chebyshev families. It concerns real quaternions and belongs to the classical layer built on `Mathlib`, with recorded axioms `propext`, `Classical.choice`, and `Quot.sound`. The integer-coefficient identities later in this section are separate declarations with zero axioms on the strict backend.
+Why do second-kind Chebyshev polynomials emerge intrinsically from the ternion three-sphere rather than being imported from an external handbook? Because equal-step heap reflection *is* the generating engine of Chebyshev polynomials. The following theorem, verified by the Lean kernel, binds cubic quaternion heap recurrences directly to both Chebyshev families. It holds for quaternions with coordinates in any commutative ring, and its axiom record is `[]` in the strict backend and in the official one. Real coordinates give the sphere of real unit quaternions used above, and rational coordinates use fractions throughout. The same equivalence on real quaternions also has a proof built on `Mathlib` ([`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)).
 
-::: {.theorem #thm-ch10-heap-chebyshev-recurrence title="Equivalence of Quaternion Heap Recurrence and Chebyshev Formulas" lean="D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev"}
-Let $x : \mathbb{N} \to \mathbb{H}[\mathbb{R}]$ be a sequence of real quaternions, set $c := \langle x_0, x_1\rangle_{\mathbb{R}}$, and adopt the convention $U_{-1} := 0$. Then $x$ satisfies unit normalization and the cubic heap reflection recurrence
+::: {.theorem #thm-ch10-heap-chebyshev-recurrence title="Equivalence of Quaternion Heap Recurrence and Chebyshev Formulas" lean="D5/S3/Quantum/Algebra/Comparison/RingReflectionChebyshev.reflection_iff_chebyshev"}
+Let $\mathcal{A}$ be any commutative ring (with carrier in the lowest universe, `Type` in Lean) and let $x : \mathbb{N} \to \mathbb{H}(\mathcal{A})$ be a sequence of quaternions with coordinates in $\mathcal{A}$. Set $c := \langle x_0, x_1\rangle \in \mathcal{A}$ and adopt the convention $U_{-1} := 0$. Then $x$ satisfies unit normalization and the cubic heap reflection recurrence
 
 $$
 \operatorname{normSq}(x_0) = 1, \qquad \operatorname{normSq}(x_1) = 1, \qquad \forall n \in \mathbb{N},\;\; x_{n+2} = x_{n+1}\bar{x}_n x_{n+1},
@@ -143,14 +143,14 @@ $$
 if and only if for every $n \in \mathbb{N}$ simultaneously
 
 $$
-\operatorname{normSq}(x_n) = 1, \qquad x_{n+1} = U_n(c)\,x_1 - U_{n-1}(c)\,x_0, \qquad \langle x_0, x_n\rangle_{\mathbb{R}} = T_n(c),
+\operatorname{normSq}(x_n) = 1, \qquad x_{n+1} = U_n(c)\,x_1 - U_{n-1}(c)\,x_0, \qquad \langle x_0, x_n\rangle = T_n(c),
 $$
 
-where $T_n$ and $U_n$ denote the integer-coefficient Chebyshev polynomials of the first and second kind.
+where $T_n(c)$ and $U_n(c)$ denote the values at $c$ of the integer-coefficient Chebyshev polynomials of the first and second kind.
 :::
 
 ::: {.proof}
-On unit quaternions, reflection satisfies the algebraic identity $u \bar{v} u = 2\langle u, v\rangle_{\mathbb{R}}\,u - \operatorname{normSq}(u)\,v$. In the forward direction, induction preserves $\operatorname{normSq}(x_n) = 1$ and constant adjacent inner product $\langle x_n, x_{n+1}\rangle_{\mathbb{R}} = c$, reducing the cubic recurrence to the linear two-step recurrence $x_{n+2} = 2c\,x_{n+1} - x_n$, which matches the defining recurrence of $U_n$; taking the inner product with $x_0$ and applying $T_n(c) = U_n(c) - c U_{n-1}(c)$ gives $\langle x_0, x_n\rangle_{\mathbb{R}} = T_n(c)$. Conversely, the Chebyshev formulas force constant adjacent inner product $c$ and recover the cubic reflection rule. The full proof is checked by the Lean kernel.
+On unit quaternions, reflection satisfies the algebraic identity $u \bar{v} u = 2\langle u, v\rangle\,u - \operatorname{normSq}(u)\,v$. In the forward direction, induction preserves $\operatorname{normSq}(x_n) = 1$ and constant adjacent inner product $\langle x_n, x_{n+1}\rangle = c$, reducing the cubic recurrence to the linear two-step recurrence $x_{n+2} = 2c\,x_{n+1} - x_n$, which matches the defining recurrence of $U_n$; taking the inner product with $x_0$ and applying $T_n(c) = U_n(c) - c U_{n-1}(c)$ gives $\langle x_0, x_n\rangle = T_n(c)$. Conversely, the Chebyshev formulas force constant adjacent inner product $c$ and recover the cubic reflection rule. The full proof is checked by the Lean kernel.
 :::
 
 [@thm-ch10-heap-chebyshev-recurrence] shows that $U_m(c)$ is an integer polynomial in the half-angle cosine $c$. Yet on the canonical representatives `CanonProjTernion`, the native square-root-free observable is not $c = \pm\sqrt{\kappa}$ but its square $\kappa = c^2 \in \mathbb{Q} \cap [0, 1]$. Had $U_{2n}(c)$ contained any odd power $c^{2k+1}$, high-spin characters would force irrational square roots $\sqrt{\kappa}$. Fortunately, for **every integer spin** $j = n \in \mathbb{N}$, the even-index polynomial $U_{2n}(c)$ is an even function of $c$, containing only even powers. We may therefore bypass $c$ and $\sqrt{\kappa}$ altogether and define the even-Chebyshev family $E_n(\kappa)$ directly inside the integer polynomial ring $\mathbb{Z}[\kappa]$.

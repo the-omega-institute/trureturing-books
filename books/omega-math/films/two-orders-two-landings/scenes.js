@@ -9,8 +9,8 @@
      second    T_1282(39) = 38, T_2730(38) = 17, axis by axis.
      compose   the composition of definition def-om-appd-carrier, multiplied out as the book does by hand, and the
                composites 1282 ⋆ 2730 = 2602, 2730 ⋆ 1282 = 2601. The book links the same identity over any ring to the
-               frozen theorem act_comp inline and cites it in no theorem environment, so the film names it in neutral
-               type and shows no LEAN ✓.
+               frozen theorem composition_of_actions inline and cites it in no theorem environment, so the film names it
+               in neutral type and shows no LEAN ✓.
      close     the end card.
    On load, FILM.init recomputes every number on screen by a second route and checks the composition formula on all
    4096 points of one axis; any disagreement is pushed to window.FILM_ERRORS, which stops the render. */
@@ -287,8 +287,8 @@ SCENES.compose = S => {
   rich([['(a, b) ⋆ (c, d)  =  ( ', C.white], ['a⊙c', C.cyan], [' ,  ', C.white], ['a⊙d ⊕ b', C.mag], [' )', C.white]], 170, 440, { size: 50, a: sh });
   zhen('right word runs first · 右边的字先做', 1260, 436, { size: 25, a: sh });
   zhen('multiplied out by hand · 手工展开', 1260, 262, { size: 23, a: m });
-  zhen('any ring: frozen theorem act_comp', 1260, 312, { size: 23, a: sh });
-  zhen('任意环上另有冻结声明 act_comp', 1260, 346, { size: 23, a: sh });
+  zhen('any ring: frozen composition_of_actions', 1260, 312, { size: 23, a: sh });
+  zhen('任意环上另有冻结声明', 1260, 346, { size: 23, a: sh });
   /* the two composites, on the shift alone */
   const cards = a * at(S, 2, 0.6);
   const card = (x, P, Q1, R, run, phrase, land) => {

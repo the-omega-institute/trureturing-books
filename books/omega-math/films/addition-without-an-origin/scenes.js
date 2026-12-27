@@ -8,7 +8,7 @@
      heap   [a, b, c] = a · b̄ · c on integer quaternions (§4.1); worked example [1 + i, 1 + j, k] = (1, −1, −1, 1)
             with |·|² = 4 = 2 · 2 · 1 (computed); x x̄ z = |x|² z and x z̄ z = |z|² x (computed: the heap laws
             hold exactly on unit quaternions); [i, 1, j] = k, [j, 1, i] = −k (computed) .....
-            TernaryComparison.tri_eq_mul_inv_mul (LEAN: in groupAt o, [x, y, z] = x ⋆ y⁻¹ ⋆ z).
+            AnchoredGroup.anchored_group_laws (LEAN: groupAt o is a group and [x, y, z] = x ⋆ y⁻¹ ⋆ z in it).
      curve  u = (1, 1, 0), v = (1, 0, 2), w = (0, 1, 1) (example ex-ch04-lie-triple-sectional-curvature):
             [u, v] = 2(u × v) = (4, −4, −2), {u, v, w} = ⟨u, w⟩v − ⟨v, w⟩u = (−1, −2, 2), the cyclic sum 0,
             ⟨{u, v, u}, v⟩ = 9 = 2 · 5 − 1² (computed) ..... lieTriple_jacobi (LEAN, all Vec3) and
@@ -20,13 +20,14 @@
             κ_proj ≡ (2κ_spin − 1)² for all PythSpinor).
      walk   x₀ = e, x₁ = g = (1, 1, 1, 1; 2), x_{n+2} = [x_{n+1}, x_n, x_{n+1}] computed on PythSpinor and reduced;
             drawn on the great circle through 1 and (i + j + k)/√3 at the exact angles 60° · n (computed) .....
-            TernaryComparisonReflection.reflectionSeq_eq_pow (LEAN: x_n = b^n in groupAt a, for every ternary
-            comparison structure; here groupAt e is ordinary multiplication).
+            ReflectionAndFolding.reflection_iff_powers (LEAN: a sequence is this walk exactly when x_n = b^n in
+            groupAt a, in every heap; here groupAt e is ordinary multiplication).
      spin   the rotation of g^n is 120° · n about the diagonal (computed); κ_spin(e, gⁿ) = 3/4, 1/4, 0, 1/4, 3/4, 1 and
             κ_proj = 1/4, 1/4, 1, 1/4, 1/4, 1 (computed) ..... OmegaComposeAndWitnesses.g120_spin_six_beat_orbit
             (LEAN: the six signed powers and κ_spin(e, g³) ≡ 0, κ_spin(e, g⁶) ≡ 1).
      hopf   on real unit quaternions (§4.4): R(e, g) = (1/2)² + (−1/2)² = 1/2, h(e) = i, h(g) = g i ḡ = j,
-            (1 + ⟨i, j⟩)/2 = 1/2 (computed) ..... QuaternionRayKernel.rayKernel_eq_hopf (LEAN); the pair (e, g) is
+            (1 + ⟨i, j⟩)/2 = 1/2 (computed) ..... RingRayKernel.two_ray_kernel_eq_hopf (LEAN, coordinates in
+            any commutative ring: 2R(x, y) = |x|²|y|² + ⟨h(x), h(y)⟩, here at |x| = |y| = 1); the pair (e, g) is
             carried onto (e, ½(1, 1, −1, −1)) by p = i, q = −i, both with κ = 3/4 (computed) .....
             QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq (LEAN). "No point is special" is the
             chapter's reading of homogeneity (argued).
@@ -40,13 +41,13 @@
 /* ======================================================================= */
 const AK_P = 'D5/S3/Quantum/AURICOmega/';
 const AK_LEAN = {
-  tri: [AK_P + 'TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul', 'tri_eq_mul_inv_mul'],
-  refl: [AK_P + 'TernaryComparisonReflection.reflectionSeq_eq_pow', 'reflectionSeq_eq_pow'],
+  tri: ['D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws', 'anchored_group_laws'],
+  refl: ['D5/S3/Algebra/Heap/ReflectionAndFolding.reflection_iff_powers', 'reflection_iff_powers'],
   jacobi: [AK_P + 'OmegaLieTripleAndFreeGroup.lieTriple_jacobi', 'lieTriple_jacobi'],
   ratio: [AK_P + 'OmegaLieTripleAndFreeGroup.lieTriple_sectional_ratio', 'lieTriple_sectional_ratio'],
   bridge: [AK_P + 'OmegaTernionHeap.quadratic_kernel', 'quadratic_kernel'],
   orbit: [AK_P + 'OmegaComposeAndWitnesses.g120_spin_six_beat_orbit', 'g120_spin_six_beat_orbit'],
-  hopf: [AK_P + 'QuaternionRayKernel.rayKernel_eq_hopf', 'rayKernel_eq_hopf'],
+  hopf: ['D5/S3/Quantum/Algebra/Comparison/RingRayKernel.two_ray_kernel_eq_hopf', 'two_ray_kernel_eq_hopf'],
   homog: [AK_P + 'QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq', 'exists_mul_mul_eq_of_kappa_eq']
 };
 

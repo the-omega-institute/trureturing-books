@@ -5,7 +5,7 @@
      ladder    Horner's scheme for P = x⁴ − 3x² + 5x + 7 at 2 + η, η³ = 0 (ex-om-appd-quartic-jet, computed here).
      pairs     P″(2) = 42 (computed here); C(4, 2) = 6 unordered against 4 · 3 = 12 ordered picks and the two sums
                24 − 3 and 48 − 6 (the chapter's hand derivation, argued; the numbers computed here).
-     rule      Pascal's triangle (computed here); thm-om-appd-jet-taylor, part 3 (LEAN, aeval_add_increment).
+     rule      Pascal's triangle (computed here); thm-om-appd-jet-taylor, part 3 (LEAN, increment_substitution).
      two       P″ = 2 P^[2] = 0 when 1 + 1 = 0 (hand derivation, argued); X³ + ωX² + 1 at x = 1 over the field with four
                elements (ex-om-appd-f4-jet, computed here), after the chapter's shortest example (x + η)² = (x², 0, 1).
      close     the end card.
@@ -13,7 +13,7 @@
    window.FILM_ERRORS, which stops the render. */
 'use strict';
 
-const LEAN_READ = 'D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment';
+const LEAN_READ = 'D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.increment_substitution';
 
 /* ---------------- exact arithmetic: the integers, and 𝔽₄ = {0, 1, ω, ω + 1} written 0, 1, 2, 3 ---------------- */
 const ZZ = { add: (a, b) => a + b, mul: (a, b) => a * b, show: n => String(n).replace('-', '−') };
