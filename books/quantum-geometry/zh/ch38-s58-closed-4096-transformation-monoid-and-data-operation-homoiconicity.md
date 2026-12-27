@@ -210,7 +210,9 @@ $$
 固定任意 12 位字常量，只用复合 $\star$、整字异或和半字交换 $R$，两个输出项在上述 24 行中至多同时命中 8 行。允许无环电路共享中间结果，因为可从每个输出沿门连接展开为一个固定项。
 :::
 
-[一个固定构造恰好命中八行](lean:D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.exists_score_eq_eight)，分别是 $(0,3)$、$(1,1)$、$(1,2)$、$(1,3)$、$(3,1)$、$(3,2)$、$(3,3)$ 和 $(4,1)$。上界先按 $q<4$ 和 $q\ge 4$ 分组。电路在每组的轴 1 上只给出一对固定输出数字。若 $q<4$ 组取的数字对不是 $(0,2)$，原表在该组至多留下五行，$q\ge 4$ 组至多留下三行。若第一组取 $(0,2)$，第二组任选数字对，两组留下的行也至多含八个不同的轴 0 输入键 $(q\bmod 4,s)$。同键的两行要求不同的轴 0 输出，最多命中一行。构造在轴 0 上用四元域指示式 $1+(x+a)^3$ 选出八个不同的键。整字异或可用[复合与交换](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor)实现，所以上界和见证也适用于只给 $\star$、$R$ 与任意固定字常量的情形。
+::: proof
+[一个固定构造恰好命中八行](lean:D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.exists_score_eq_eight)，分别是 $(0,3)$、$(1,1)$、$(1,2)$、$(1,3)$、$(3,1)$、$(3,2)$、$(3,3)$ 和 $(4,1)$。上界先按 $q<4$ 和 $q\ge 4$ 分组。电路在每组的轴 1 上只给出一对固定输出数字。若 $q<4$ 组取的数字对不是 $(0,2)$，原表在该组至多留下五行，$q\ge 4$ 组至多留下三行。若第一组取 $(0,2)$，第二组任选数字对，两组留下的行也至多含八个不同的轴 0 输入键 $(q\bmod 4,s)$。同键的两行要求不同的轴 0 输出，最多命中一行。构造在轴 0 上用四元域指示式 $1+(x+a)^3$ 选出八个不同的键。整字异或可用[复合与交换](lean:D5/S3/Quantum/Algebra/AffineWalsh/XorFromComposition.eliminating_xor)实现，所以上界和见证也适用于只给 $\star$、$R$ 与任意固定字常量的情形。 完整证明由 Lean 内核检查。
+:::
 
 让两个输出共享一次 $T_{01}$，交换两个半字各自的轴 0 与轴 1。[原码电路的两字输出](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.controlWords_eq_table)在全部 24 行与原表相同。一次交换的输入等于 $R(q)\oplus s$。[复合与换半](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.routed_eq)直接实现这一步异或。交换后，两个轴各可恢复状态的两个四元数字和记号，然后用固定四元域多项式求值。两个输出共享这次交换。
 
