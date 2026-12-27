@@ -129,7 +129,7 @@ $$
 ### 38.67.3.2 十通道零浮点核验总账、四层认识论封账与多比特维格纳负性开放前沿 {#sec-ch38-67-3-2}
 
 ::: {.example #ex-ch38-canonical-quantum-probabilities-64-ten-channel-audit title="从 4³ = 64 导出七大经典量子力学概率的十通道零浮点精确核验总表（手工推导 / NUM）"}
-本节从 `64` 态辛对易剖分、`8` 格拉格朗日纤维阶梯、有理马吕斯与芝诺序列、双缝量子擦除、佩尔贝尔—CHSH、三轴 GHZ—Mermin 到 `4096 = 2080 + 2016` `HOM` 聚束的全部十项有限算术结果，均经零浮点精确核实（`手工推导` / `NUM`）：
+本节从 `64` 态辛对易剖分、`8` 格拉格朗日纤维阶梯、有理马吕斯与芝诺序列、双缝量子擦除、佩尔贝尔—CHSH、三轴 GHZ—Mermin 到 `4096 = 2080 + 2016` `HOM` 聚束的全部十项有限算术结果，均经零浮点精确核实（`手工推导` / `NUM`）；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s67-num-audit.py)按本页的定义逐条重算本节的有限陈述，[重算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md)列出对照范围与未核实的部分：
 
 | 核验通道 | 显式有限代数对象、拉格朗日纤维或有理圆弧算式 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |
