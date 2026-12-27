@@ -38,7 +38,7 @@ $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
 
-以上由 Lean 验证（[`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws)，两端公理记录都是 `[]`）；同一声明还说明，两个常数作为射流相等，当且仅当它们在 $R$ 中相等。
+以上由 Lean 验证（[`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws)，两端公理记录都是 `[]`）；同一声明还说明，两个常数作为射流相等，当且仅当它们在 $R$ 中相等。所引声明用三个系数直接定义射流，加法与乘法的公式与 [@def-om-appd-second-order-jets] 相同。
 
 这个环就是截断多项式环：保持 $R$ 的元素不动并把 $T$ 送到 $\eta$，给出环同构（手工推导）
 

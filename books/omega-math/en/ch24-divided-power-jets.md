@@ -38,7 +38,7 @@ $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
 
-Lean verifies these statements ([`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws), with the axiom record `[]` in both backends). The same declaration shows that two constants are equal as jets if and only if they are equal in $R$.
+Lean verifies these statements ([`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws), with the axiom record `[]` in both backends). The same declaration shows that two constants are equal as jets if and only if they are equal in $R$. The cited declarations define a jet directly by its three coefficients, with the same formulas for addition and multiplication as [@def-om-appd-second-order-jets].
 
 This ring is the ring of truncated polynomials: fixing the elements of $R$ and sending $T$ to $\eta$ gives a ring isomorphism (manual derivation)
 

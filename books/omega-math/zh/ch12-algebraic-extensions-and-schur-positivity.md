@@ -287,7 +287,7 @@ $$
 第 1 款对序列归纳，把实部与虚部分开展开，每新增一对坐标，两边增加同一组子式范数。第 2 款中，第 1 款的右端是有理数平方之和，故非负。完整证明由 Lean 内核检查。
 :::
 
-两条声明的严格端公理记录均为 `[]`；官方端第 1 款也是 `[]`，第 2 款记有 `propext`。虚部全为零时，第 1 款就是前面对任意交换环成立的 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)，第 2 款就是上一定理的第 2 款。对有理数 $a, b$，$a^2 + b^2 = 0$ 只在 $a = b = 0$ 时发生，所以第 2 款取等当且仅当一切子式 $u_j v_k - u_k v_j$ 为零，即 $u$ 与 $v$ 线性相关（`手工推导`）；坐标全为有理数时，同一取等判据由 Lean 验证（[`equality_iff_minors_vanish`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_minors_vanish)、[`equality_iff_dependent`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_dependent)，严格端公理为 `[]`，官方端记有 `propext`）。
+两条声明的严格端公理记录均为 `[]`；官方端第 1 款也是 `[]`，第 2 款记有 `propext`。虚部全为零时，第 1 款就是前面对任意交换环成立的 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)，第 2 款就是上一定理的第 2 款。对有理数 $a, b$，$a^2 + b^2 = 0$ 只在 $a = b = 0$ 时发生，所以第 2 款取等当且仅当一切子式 $u_j v_k - u_k v_j$ 为零，即 $u$ 与 $v$ 线性相关（`手工推导`）；虚部全为零时，同一取等判据由 Lean 验证（[`equality_iff_minors_vanish`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_minors_vanish)、[`equality_iff_dependent`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_dependent)，严格端公理为 `[]`，官方端记有 `propext`）。
 
 舒尔配方也可以同时消去多个内部坐标。取一个边界变量 $x$ 与两个内部坐标，直接展开即可核对
 

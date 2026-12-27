@@ -134,7 +134,7 @@ $$
 为什么第二类切比雪夫多项式会从三维三元数流群里自然长出来，而不是我们从教科书里生搬硬套进来的？因为流群的等步反射递推本身就是切比雪夫多项式的母引擎。下面这条已经 Lean 内核验证的等价定理，将四元数三次流群反射与两类切比雪夫多项式彻底锁死为同一件事。它对坐标取自任意交换环的四元数成立，严格端与官方端的公理记录都是 `[]`；取实数坐标便是前文的实单位四元数球面，取有理数坐标则全程只有分数。同一等价式在实四元数上也有建立在 `Mathlib` 上的证明（[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)）。
 
 ::: {.theorem #thm-ch10-heap-chebyshev-recurrence title="四元数流群反射递推与切比雪夫多项式的等价性" lean="D5/S3/Quantum/Algebra/Comparison/RingReflectionChebyshev.reflection_iff_chebyshev"}
-设 $\mathcal{A}$ 为任意交换环，$x : \mathbb{N} \to \mathbb{H}(\mathcal{A})$ 为坐标取自 $\mathcal{A}$ 的四元数序列，记首步内积 $c := \langle x_0, x_1\rangle \in \mathcal{A}$，并约定 $U_{-1} := 0$。则 $x$ 满足单位归一化与三次流群反射递推
+设 $\mathcal{A}$ 为任意交换环（载体取在最低宇宙层，即 Lean 中的 `Type`），$x : \mathbb{N} \to \mathbb{H}(\mathcal{A})$ 为坐标取自 $\mathcal{A}$ 的四元数序列，记首步内积 $c := \langle x_0, x_1\rangle \in \mathcal{A}$，并约定 $U_{-1} := 0$。则 $x$ 满足单位归一化与三次流群反射递推
 
 $$
 \operatorname{normSq}(x_0) = 1, \qquad \operatorname{normSq}(x_1) = 1, \qquad \forall n \in \mathbb{N},\;\; x_{n+2} = x_{n+1}\bar{x}_n x_{n+1},
