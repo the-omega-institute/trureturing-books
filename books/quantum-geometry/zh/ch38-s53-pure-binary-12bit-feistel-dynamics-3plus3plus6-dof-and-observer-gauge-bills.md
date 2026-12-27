@@ -74,9 +74,9 @@ $$
 \beta\,\Phi_{E,\Delta}^{-1}\,\beta\,(p_3, n_3, u_6) \;=\; \bigl(n_3,\;\; p_3 \oplus \mathbf{F}_3(n_3, u_6) \oplus E,\;\; \mathcal{R}_{42}^{-1}(u_6 \oplus \widetilde{\Delta})\bigr), \qquad \widetilde{\Delta} \;=\; \mathcal{R}_{42}(\Delta) \oplus 21
 $$
 
-（`手工推导`）。右边仍是式（38.53.4）的机器，只是门码改按 $0 \to 3 \to 1 \to 0$ 倒转，控制由 $\Delta$ 换成 $\widetilde{\Delta}$。所以把 $n_3$ 的历史倒放，得到的恰是倒转机器的历史；许多原胞经邻胞的 $n_3$ 耦合、控制逐拍变化时也是如此。蛙跳本身不分时间的方向，方向全在门字绕 `42` 的转向里。门字若停住不动，例如[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)锁在 `42` 的光波，这个方向也随之消失。
+（`手工推导`）。右边仍是式（38.53.4）的机器，只是门码改按 $0 \to 3 \to 1 \to 0$ 倒转，控制由 $\Delta$ 换成 $\widetilde{\Delta}$。许多原胞耦合时也是如此：原胞可以有无限多枚，每枚与有限个邻胞互读 $n_3$，各经一枚轴置换。在每枚原胞里都作 $\beta$，其中的 $E$ 取当前的邻场，则任意控制下一拍的逆，前后各作一次 $\beta$，恰是门码倒转、各胞控制换成 $\widetilde{\Delta}$ 的一拍（[`time_reversal`](lean:D5/S3/ObserverMemory/CellNetworks/Reversal.time_reversal)，`LEAN ✓`，轴数任意）。$E$ 若以别的方式由各胞的当前位置决定，例如只读一侧的邻胞，同样的计算仍然成立（`手工推导`）。所以把 $n_3$ 的历史倒放，得到的恰是倒转机器的历史，控制逐拍变化时也成立。蛙跳本身不分时间的方向，方向全在门字绕 `42` 的转向里。门字若停住不动，例如[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)锁在 `42` 的光波，这个方向也随之消失。
 
-只看公开位置，能分辨这个方向吗？控制恒定时可以。取 $E = 0$、$\Delta = 0$，让 $(p_3, n_3, u_6) = (0, 0, 0)$ 位于第 $0$ 拍，第 $-4$ 至第 $3$ 拍的 $n_3$ 依次是 $7, 7, 7, 0, 0, 0, 7, 0$。倒过来的 $0, 7, 0, 0, 0, 7, 7, 7$，在 $E = 0$ 时无论取哪个初态、配哪个恒定控制，都走不出来。控制若可逐拍任选，则任何一串公开位置都走得出来（`手工推导`）。所以，每拍都能倒推，并不等于倒放之后还是同一台机器。这说的是有限机器，不是对物理时间之矢的论断。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/feistel-network-relabelling-symmetry-and-reversal.md)
+只看公开位置，能分辨这个方向吗？控制恒定时可以。取 $E = 0$、$\Delta = 0$，让 $(p_3, n_3, u_6) = (0, 0, 0)$ 位于第 $0$ 拍，第 $-4$ 至第 $3$ 拍的 $n_3$ 依次是 $7, 7, 7, 0, 0, 0, 7, 0$。倒过来的 $0, 7, 0, 0, 0, 7, 7, 7$，在 $E = 0$ 时无论取哪个初态、配哪个恒定控制，都走不出来（`手工推导`）。把原胞连成这样互读的网络，也改变不了这一点。取任何一个非空的这种网络，控制全取零，让各胞在第 $0$ 拍都处于 $(0,0,0)$，再把过去与将来各拍的整条公开历史倒过来，允许任意置换原胞、在各胞内任意置换轴：在同一批原胞的任何这种网络上，无论取哪个初态、配哪个恒定控制，都走不出它（[`no_reversed_history`](lean:D5/S3/ObserverMemory/CellNetworks/Reversal.no_reversed_history)，`LEAN ✓`）。给定两组恒定控制，在第一组下走出的历史倒放之后，能否由同一网络在第二组下走出，可以逐胞判定：只看该胞自己的公开字、私有字与两组控制，邻场不出现在条件里（[`reversed_history_iff`](lean:D5/S3/ObserverMemory/CellNetworks/Reversal.reversed_history_iff)，`LEAN ✓`）。控制若可逐拍任选，则任何一串公开位置都走得出来（[`exists_controls`](lean:D5/S3/ObserverMemory/CellNetworks/Reversal.exists_controls)，`LEAN ✓`）；但若正放与倒放的两串控制都事先选定，每个这样的非空网络便总有一条历史，倒放之后走不出来（[`no_uniform_reversal`](lean:D5/S3/ObserverMemory/CellNetworks/Reversal.no_uniform_reversal)，`LEAN ✓`）。所以，每拍都能倒推，并不等于倒放之后还是同一台机器。这说的是有限机器，不是对物理时间之矢的论断。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/95bc6cc87732356f4f24b52acee70313bb777130/experiments/quantum-geometry/ch38-structure-theorems/feistel-network-relabelling-symmetry-and-reversal.md)
 
 ---
 
@@ -143,20 +143,41 @@ $$
 
 见证 A 与 B 问的是一拍之后会散开多少。反过来的问题更要紧：旁人若看完全部公开轨迹，能不能把这 `6` 个私有位读回来？一拍至多露出三位，答案取决于通量由谁来定。
 
-::: {.remark #rem-ch38-private-word-observability title="公开轨迹能读回多少私有字（手工推导）"}
+::: {.remark #rem-ch38-private-word-observability title="公开轨迹能读回多少私有字"}
 从初态 $t=0$ 数起：$n_3^{(t)}$ 是走过 $t$ 拍之后的当前位置，$u_6^{(t)}$ 是那一刻挂载的私有字。所以 $u_6^{(0)}$ 是初态的私有字，第 $1$ 拍才把它换成 $u_6^{(1)}$。旁人知道每一拍的公开字 $(p_3,n_3)$ 与通量 $E$，但看不见私有字。
 
-1. **次拍只有两种重数**：从任何状态、在任何通量下出发，让首拍的 $\Delta$ 取遍 $64$ 个值。若 $n'_3\in\{0,7\}$，次拍公开位置的八个取值各出现 $8$ 次；否则四个值各出现 $4$ 次，另四个值各出现 $12$ 次。
-2. **自选通量能读全**：设各拍 $\Delta=0$。任意两个不同的状态，总有一串通量能在两拍之内把它们区分开；保持 $(p_3,n_3)$ 且与每个 $\Phi_{E,0}$ 都交换的映射只有恒等。已知初态的 $(p_3,n_3)$ 时，要保证读出 $u_6^{(0)}$，$n_3=0$ 需三拍，其余情形需四拍，都不能更少。依次取 $E=p_3,\,0,\,n_3$ 而末拍任意，四拍总够。
-3. **恒定通量有盲点**：设各拍 $\Delta=0$，通量始终是同一个 $E$。整条公开轨迹把 $4096$ 个状态分成 $4033,4066,4087,4096$ 类，依次对应 $E$ 的二进制含 $0,1,2,3$ 个 $1$。
-4. **每拍随机改位则读不全**：设各拍 $\Delta$ 均匀、彼此独立且与初态无关，通量只取决于公开的过去与另外的独立随机数。当 $t\ge1$ 时，$u_6^{(t)}$ 至少已被随机改写过一次；给定到 $t$ 时刻为止的公开过去，全部公开轨迹关于六位字 $u_6^{(t)}$ 的信息恰是 $3$ 比特（$n_3^{(t)}\in\{0,7\}$），或 $2+H(1/4)\approx 2.811$ 比特（其余 $n_3^{(t)}$），其中 $H(1/4)=2-\tfrac34\log_2 3$。
+1. **次拍只有两种重数**：从任何状态、在任何通量下出发，让首拍的 $\Delta$ 取遍 $64$ 个值。若 $n'_3\in\{0,7\}$，次拍公开位置的八个取值各出现 $8$ 次；否则四个值各出现 $4$ 次，另四个值各出现 $12$ 次（[`masked_reading_spectrum`](lean:D5/S3/ObserverMemory/FeistelCells/ReadingSpectrum.masked_reading_spectrum) 取三个轴的情形）。
+2. **自选通量能读全**：设各拍 $\Delta=0$。任意两个不同的状态，总有一串通量能在两拍之内把它们区分开；保持 $(p_3,n_3)$ 且与每个 $\Phi_{E,0}$ 都交换的映射只有恒等（[`ringCell_observable`](lean:D5/S3/ObserverMemory/FeistelCells/Indistinguishability.ringCell_observable)）。已知初态的 $(p_3,n_3)$ 时，要保证读出 $u_6^{(0)}$，$n_3=0$ 需三拍，其余情形需四拍，都不能更少。依次取 $E=p_3,\,0,\,n_3$ 而末拍任意，四拍总够（[`readingTime_three`](lean:D5/S3/ObserverMemory/FeistelCells/ReadingTime.readingTime_three)）。
+3. **恒定通量有盲点**：设各拍 $\Delta=0$，通量始终是同一个 $E$。整条公开轨迹把 $4096$ 个状态分成 $4033,4066,4087,4096$ 类，依次对应 $E$ 的二进制含 $0,1,2,3$ 个 $1$；每类至多两个状态（[`threeAxis_records`](lean:D5/S3/ObserverMemory/FeistelCells/ThreeAxisRecords.threeAxis_records)）。
+4. **每拍随机改位则读不全**：设各拍 $\Delta$ 均匀、彼此独立且与初态无关，通量只取决于公开的过去与另外的独立随机数。当 $t\ge1$ 时，$u_6^{(t)}$ 至少已被随机改写过一次；给定到 $t$ 时刻为止的公开过去，全部公开轨迹关于六位字 $u_6^{(t)}$ 的信息恰是 $3$ 比特（$n_3^{(t)}\in\{0,7\}$），或 $2+H(1/4)\approx 2.811$ 比特（其余 $n_3^{(t)}$），其中 $H(1/4)=2-\tfrac34\log_2 3$。这由两条定理合成（`手工推导`）：给定公开过去，$u_6^{(t)}$ 均匀，下一个公开字的熵恰是上面的数（[`public_step_law`](lean:D5/S3/ObserverMemory/FeistelCells/MaskedInformation.public_step_law)）；更晚的记录不再改变 $u_6^{(t)}$ 的条件分布（[`posterior_privateWords`](lean:D5/S3/ObserverMemory/FeistelCells/MaskedInformation.posterior_privateWords)）。
 :::
 
 第 1 条逐轴就能算：设第 $k$ 轴的邻轴位为 $y=n_{(k+1)\bmod 3}$、$z=n_{(k+2)\bmod 3}$，四档门依次输出 $0,\,1,\,y,\,1\oplus yz$，只有 $(y,z)=(1,0)$ 时是一个 $0$、三个 $1$，其余情形各半。见证 A 中 $n'_3=5=(1,0,1)$，只有 $Z$ 轴遇到 $(1,0)$，于是重数为 $2\cdot2\cdot1=4$ 与 $2\cdot2\cdot3=12$。
 
-盲点来自门 `2`：它照抄邻轴，而门 `0`、`1`、`3` 每拍轮换，依次输出 $0$、$1$ 和与非值；邻轴若恰好按同样的节拍走 $0,1,1$，而每次与非值都是 $1$，两者就永远同声。例如状态 $\iota_{3,3,6}(2,5,0)=42$ 与 $\iota_{3,3,6}(2,5,2)=170$ 同有 $(p_3,n_3)=(2,5)$，私有字分别是 $0$ 与 $2$（这里的 $42$ 是整个状态的编号，不是焦点 $u_6=42$）。取 $E=0$，两者的公开位置都按 $5,2,2$ 循环下去；只要首拍改用 $E=2$，位置就成为 $5,0,2$ 与 $5,0,3$，两拍便分开。
+盲点来自门 `2`：它照抄邻轴，而门 `0`、`1`、`3` 每拍轮换，依次输出 $0$、$1$ 和与非值；邻轴若恰好按同样的节拍走 $0,1,1$，而每次与非值都是 $1$，两者就永远同声。例如状态 $\iota_{3,3,6}(2,5,0)=42$ 与 $\iota_{3,3,6}(2,5,2)=170$ 同有 $(p_3,n_3)=(2,5)$，私有字分别是 $0$ 与 $2$（这里的 $42$ 是整个状态的编号，不是焦点 $u_6=42$）。取 $E=0$，两者的公开位置都按 $5,2,2$ 循环下去；只要首拍改用 $E=2$，位置就成为 $5,0,2$ 与 $5,0,3$，两拍便分开。三轴以外也有同样的界线：$d\ge2$ 个轴排成一圈时，恒定通量能把全部状态分开，当且仅当 $E$ 的每一位都是 $1$（[`constantFlux_observable_iff`](lean:D5/S3/ObserverMemory/FeistelCells/FluxOne.constantFlux_observable_iff)）。
 
-因此“隐身”只在当拍成立。私有字是外力可以查明的状态，不是无从分辨的冗余；使它读不全的，是持续而随机的改位，或是一串恰好不起区分作用的通量。后一种情形就在 [§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md) 的立方体里：八个原胞都从 $(p_3,n_3)=(0,2)$ 出发、私有字各取 $37$ 或 $38$，不改位时 $2^8=256$ 个世界态给出同一条周期为三的公开轨迹。由输入输出识别内部状态是有限状态机的经典问题，见 E. F. Moore（“Gedanken-experiments on sequential machines”, *Automata Studies*, Princeton Univ. Press, 129–153, 1956，[doi:10.1515/9781400882618-006](https://doi.org/10.1515/9781400882618-006)）与 D. Lee、M. Yannakakis（“Testing finite-state machines: state identification and verification”, *IEEE Trans. Comput.* **43**, 306–320, 1994，[doi:10.1109/12.272431](https://doi.org/10.1109/12.272431)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/feistel-cell-private-word-observability.md)
+[@rem-ch38-private-word-observability] 第 4 条的比特数随 $n_3^{(t)}$ 而变，而通量左右着 $n_3^{(t)}$。挑选通量，能不能让公开轨迹平均多露一点，或者少露一点？不能。从 $t=2$ 起平均数就定死了，轴的个数换成别的也一样。
+
+::: {.theorem #thm-ch38-public-record-information-rate lean="D5/S3/ObserverMemory/FeistelCells/InformationRate.information_per_tick" title="公开记录每拍恰好透露多少私有信息"}
+设 $d\ge2$ 个轴排成一圈，轴的下标按模 $d$ 计。公开字 $p,n\in\{0,1\}^d$，私有字 $u\in\{0,1,2,3\}^d$。第 $k$ 轴的读数 $F(n,u)_k$ 在 $u_k=0,1,2,3$ 时依次为 $0,\ 1,\ n_{k+1},\ 1\oplus n_{k+1}n_{k+2}$。掩码为 $\Delta$、通量为 $E$ 的一拍把 $(p,n,u)$ 换成 $\bigl(n,\ p\oplus F(n,u)\oplus E,\ \operatorname{rot}(u\oplus\Delta)\bigr)$，其中 $u_k\oplus\Delta_k$ 按两位二进制逐位相加，$\operatorname{rot}$ 在每个轴上把 $0,1,3$ 依次换成 $1,3,0$，保持 $2$ 不变。
+
+走 $T+1$ 拍，前 $T$ 拍的掩码均匀、彼此独立，且与初态和一份取有限多个值的辅助随机数独立；末拍掩码为零。初态与辅助随机数的联合分布任意。记 $n^{(t)},u^{(t)}$ 为走过 $t$ 拍后的公开字 $n$ 与私有字 $u$；下一拍的通量 $E_t$ 是初始的 $p$、$n^{(0)},\dots,n^{(t)}$ 与辅助随机数的任意函数。到 $t$ 时刻为止的公开记录，由初始的 $p$、$n^{(0)},\dots,n^{(t)}$、$E_0,\dots,E_t$ 与辅助随机数的某个取定的函数组成。以 $b(n)$ 记满足 $n_k=1$、$n_{k+1}=0$ 的轴 $k$ 的个数，并令
+
+$$
+R=\frac{d\,\bigl(3+H(1/4)\bigr)}{4},\qquad H(1/4)=2-\tfrac34\log_2 3 .
+$$
+
+1. 若 $2\le t<t'\le T+1$，则到 $t'$ 时刻为止的公开记录与 $u^{(t)}$ 的互信息恰为 $R$ 比特。
+2. 若 $T\ge1$，则到 $T+1$ 时刻为止的公开记录与 $(u^{(1)},\dots,u^{(T)})$ 的互信息恰为 $\mathbb{E}\bigl[d-b(n^{(1)})(1-H(1/4))\bigr]+(T-1)R$ 比特。把它除以 $T$，与 $R$ 相差不超过 $\frac{d\,(1-H(1/4))}{4T}$。
+:::
+
+::: {.proof}
+给定公开过去，$u^{(t)}$ 均匀，下一个公开字恰好公布它在 $n^{(t)}$ 处的读数，更晚的记录不再添加什么。读到 $(1,0)$ 的轴以概率 $\frac34$ 出 $1$，其余的轴各半，所以这一步公布 $d-b(n^{(t)})(1-H(1/4))$ 比特。剩下的是求 $b(n^{(t)})$ 的平均。$t\ge2$ 时，$n^{(t)}$ 等于一个由过去定死的字加上一次均匀的读数；第 $k$ 轴为 $1$ 的概率写成 $\frac12+e_k$，只有 $n^{(t-1)}$ 的第 $k+1$、$k+2$ 位是 $(1,0)$ 时 $e_k$ 才不为零，这时 $e_{k+1}=0$。相邻两轴的读数独立，于是第 $k$、$k+1$ 轴为 $(1,0)$ 的概率是 $(\frac12+e_k)(\frac12-e_{k+1})=\frac14+\frac12(e_k-e_{k+1})$，沿圈相加恰得 $\frac d4$。通量只改变那个定死的字，不进入结果。$t=1$ 时只知道 $0\le b\le\frac d2$，误差界由此而来。完整证明由 Lean 内核检查。
+:::
+
+三轴时 $R=\frac{15}{4}-\frac{9}{16}\log_2 3\approx2.858$，六位私有字平均露出不到一半。用 [@rem-ch38-private-word-observability] 的第 1 条可以直接核对（`手工推导`）：$64$ 个掩码中，使次拍位置落在 $\{0,7\}$ 的总有 $16$ 个，或是 $8+8$，或是 $4+12$，因为 $0$ 与 $7$ 在读到 $(1,0)$ 的那个轴上取值相反。所以从 $t=2$ 起，$n_3^{(t)}\in\{0,7\}$ 的概率总是 $\frac14$，而 $\frac14\cdot3+\frac34\bigl(2+H(1/4)\bigr)=\frac34\bigl(3+H(1/4)\bigr)=R$。
+
+因此“隐身”只在当拍成立。私有字是外力可以查明的状态，不是无从分辨的冗余；使它读不全的，是持续而随机的改位，或是一串恰好不起区分作用的通量。后一种情形就在 [§38.54](ch38-s54-multi-observer-96bit-reversible-simulation-firewalls-and-throat-drivers.md) 的立方体里：八个原胞都从 $(p_3,n_3)=(0,2)$ 出发、私有字各取 $37$ 或 $38$，不改位时 $2^8=256$ 个世界态给出同一条周期为三的公开轨迹（[`twinWorlds_record`](lean:D5/S3/ObserverMemory/FeistelCells/CoupledCube.twinWorlds_record)）。所以看完八个原胞的全部公开轨迹，也可能连一个私有字都定不下来（[`result`](lean:D5/S3/ObserverMemory/FeistelCells/CoupledCube.result)）。由输入输出识别内部状态是有限状态机的经典问题，见 E. F. Moore（“Gedanken-experiments on sequential machines”, *Automata Studies*, Princeton Univ. Press, 129–153, 1956，[doi:10.1515/9781400882618-006](https://doi.org/10.1515/9781400882618-006)）与 D. Lee、M. Yannakakis（“Testing finite-state machines: state identification and verification”, *IEEE Trans. Comput.* **43**, 306–320, 1994，[doi:10.1109/12.272431](https://doi.org/10.1109/12.272431)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/feistel-cell-private-word-observability.md)
 
 再验证后半句——为什么观察者握有这 `6` 个私有比特的主权，却**绝不等于无代价的随心所欲**？任何企图跳出物理守恒律的“任性改位”，都会撞上三道不可逃避的硬物理账单（`NUM` + `MODEL` + `文献结果`）：
 
