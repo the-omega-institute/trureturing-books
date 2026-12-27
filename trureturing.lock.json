@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ddaa582d1bc97cf77b50fa21653e3f4d5e335e82",
-  "pinned_at": "2026-12-27T12:00:21Z",
+  "commit": "0b47c0f751dfe70e084ccae569ec56804569a079",
+  "pinned_at": "2026-12-27T13:05:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15223,6 +15223,19 @@
       "statement_id": "sha256:52b1aa5d89610e8a87680f73f6086d065e80517cbb832960d7a5a21add53c83c",
       "line": 662,
       "signature": "theorem multi_gap_fill {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ n : ℕ, ∃ m g : Fin n → ℕ, ∃ b : (Σ j, Fin (m j)) ≃ Fin k, StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j, Monotone fun i : Fin (m j) => b ⟨j, i⟩) ∧ (∀ j i, marginGap left right (e (b ⟨j, i⟩)) = g j) ∧ ((∏ j, (m j+1)) ≤ 2^k ∧ ((∃ j, 2 ≤ m j) → (∏ j, (m j+1)) < 2^k)) ∧ let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/NaturalThresholdTwoExceptionRefutation.refutes_natural_threshold_two_exception_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/NaturalThresholdTwoExceptionRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.NaturalThresholdTwoExceptionRefutation.refutes_natural_threshold_two_exception_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:7902b5abb5e6c550286e33d9e4d129ed006cdbde8acca9e895555b9e48fa1902",
+      "line": 226,
+      "signature": "theorem refutes_natural_threshold_two_exception_floor : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
