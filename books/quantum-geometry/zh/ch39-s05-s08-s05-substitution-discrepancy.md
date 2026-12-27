@@ -17,7 +17,7 @@ $$
 =\rho^{F(W_{[s,s+m)})}.
 $$
 
-这说明交替电荷为什么会进入跃迁比值的估计，却尚未给出谱界。下面的精确陈述与构造来自 [Tribonacci 前缀反例的源证明](https://github.com/the-omega-institute/trureturing/pull/30577)。
+这说明交替电荷为什么会进入跃迁比值的估计，却尚未给出谱界。下面的精确陈述与构造来自 [Tribonacci 前缀反例的冻结声明](lean:D5/S1/Words/TribonacciPrefixRefutation.result)。
 
 ::: {.theorem #thm-ch39-p2e-tribonacci-prefix-log-refutation title="实际 Tribonacci 词的统一对数区段界不成立" lean="D5/S1/Words/TribonacciPrefixRefutation.result"}
 对上述固定的实际词 $W$ 与整数权重 $w$，有
@@ -400,7 +400,7 @@ Q\bigl(|\tau^n(ABACAB)|+m_n,\ell_n\bigr)
 =(-1)^{m_n}(2-2q_n)=2D_n.
 $$
 
-同一个 $m_n$ 也使 $Z_n(m_n)=-D_n$，而 $n\ge1$ 时第一子块内取 $u=m_{n-1}$ 即达到 $D_{n-1}$。前三个正层数给出 $E(13)=10$、$E(149)=22$、$E(1705)=38$，可与独立的有限计算核对。[上游有限证书](https://github.com/the-omega-institute/trureturing/issues/30692#issuecomment-6889220282)
+同一个 $m_n$ 也使 $Z_n(m_n)=-D_n$，而 $n\ge1$ 时第一子块内取 $u=m_{n-1}$ 即达到 $D_{n-1}$。前三个正层数给出 $E(13)=10$、$E(149)=22$、$E(1705)=38$，与枚举实际词中全部 $2m+1$ 个长为 $m$ 的不同区段所得一致。
 
 令 $\beta>1$ 满足 $\beta^3=\beta^2+\beta+1$，并记 $\Lambda=\beta^4$。由字面恒等式 $\sigma^3(A)=\sigma^2(A)\sigma(A)A$，长度 $L_k=|\sigma^k(A)|$ 满足 $L_{k+3}=L_{k+2}+L_{k+1}+L_k$。在 $k=0,1,2$ 上取 $L_k/\beta^k$ 的最小值和最大值作为正界，递推把两界传给所有 $k$。由 $\ell_n=L_{4n}$ 得 $\log(\ell_n+2)=n\log\Lambda+O(1)$，相邻两个截止长度的对数之比趋于 $1$。当 $\ell_n\le M<\ell_{n+1}$ 时，$2D_n\le R(M)\le2D_{n+1}$。于是
 
@@ -741,7 +741,7 @@ $$
 
 给定 $m\ge t_j$，取 $L\ge j$ 使 $|\theta^L(A)|\ge m-t_j$。由于 $\theta(A),\theta(C)$ 的末字母分别为 $A,C$，$\theta^L(X)$ 以 $\theta^j(X)$ 结尾。实际前缀 $\sigma^4(A)=\mathtt{ABACABAABACAB}$ 同时含有 $AA$ 和 $CA$。由 $W=\theta^L(W)$，两个后缀 $V_j^X$ 在 $W$ 中各有一处紧接着 $\theta^L(A)$。在两者右侧各接上该块的前 $m-t_j$ 个字母。追加部分的首项符号相同，故两个长 $m$ 区间的电荷仍相差 $6j^2$，其中至少一个的绝对值达到 $3j^2$ 或更大。
 
-这两个见证也出现在每个足够长的局部窗口内。取使 $|\theta^j(A)|\le m$ 的最大 $j$，在构造中令 $L=j+1$。每个 $\sigma^5(Y)$ 都以 $\sigma^4(A)$ 开头，故 $W=\theta^{j+1}\sigma^5(W)$ 的每个块都含有这两个见证。由长度递推及 $A$ 在每层的像长均为最大，块长至多为 $|\sigma^{12j+17}(A)|\le C_1m$，其中 $C_1$ 是绝对常数。每个长 $\lceil 2C_1m\rceil$ 的区间都含有一个完整块。由 $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ 得 $j=\log m/(12\log\beta)+O(1)$，从而得到所述下界。前面的几乎处处估计在例外集合之外给出更大的下界系数。[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
+这两个见证也出现在每个足够长的局部窗口内。取使 $|\theta^j(A)|\le m$ 的最大 $j$，在构造中令 $L=j+1$。每个 $\sigma^5(Y)$ 都以 $\sigma^4(A)$ 开头，故 $W=\theta^{j+1}\sigma^5(W)$ 的每个块都含有这两个见证。由长度递推及 $A$ 在每层的像长均为最大，块长至多为 $|\sigma^{12j+17}(A)|\le C_1m$，其中 $C_1$ 是绝对常数。每个长 $\lceil 2C_1m\rceil$ 的区间都含有一个完整块。由 $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ 得 $j=\log m/(12\log\beta)+O(1)$，从而得到所述下界。前面的几乎处处估计在例外集合之外给出更大的下界系数。
 
 $m_n$ 是键序列的前缀长度，不能直接等同于前面指定的偶数格点数 $N_j$。
 
