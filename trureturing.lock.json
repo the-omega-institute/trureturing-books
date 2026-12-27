@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0b47c0f751dfe70e084ccae569ec56804569a079",
-  "pinned_at": "2026-12-27T13:05:59Z",
+  "commit": "5e2d06133bfc4b6d1fb837360f8a722bd989a11b",
+  "pinned_at": "2026-12-27T14:15:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1254,6 +1254,32 @@
       "line": 236,
       "signature": "theorem terminates (Γ : List Ty) (t : Term) (a : Ty) : HasType Γ t a → ∃ n u, advance n t = some u ∧ step? u = none ∧ HasType Γ u a",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKTerminal.terminal_run": {
+      "module": "D5/S0/Rewriting/TypedSKTerminal",
+      "name": "D5.S0.Rewriting.TypedSKTerminal.terminal_run",
+      "kind": "theorem",
+      "statement_id": "sha256:daf58814a15d6833dc82f94f13c239a175b15daf0bd99af0f9e3aaa59b200595",
+      "line": 130,
+      "signature": "theorem terminal_run (Γ : List Ty) (t : Term) : Correct Γ t (observe Γ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKWordProgress.word_progress": {
+      "module": "D5/S0/Rewriting/TypedSKWordProgress",
+      "name": "D5.S0.Rewriting.TypedSKWordProgress.word_progress",
+      "kind": "theorem",
+      "statement_id": "sha256:23fb25eae2e5cb4404e86c9219c135b128aba0fbbc8b342070ca758f631eb056",
+      "line": 382,
+      "signature": "theorem word_progress (Γ : List Ty) (t : Term) : Correct Γ t (load (encodeInput Γ t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
@@ -14937,6 +14963,19 @@
       "statement_id": "sha256:ee2c409cbf77386c6efc72e662cb3580d5cd6cabab6c7887f16754c66a87e445",
       "line": 706,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedFivePatternRounding.real_lt_grid_add_two_of_at_most_five_patterns": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedFivePatternRounding",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedFivePatternRounding.real_lt_grid_add_two_of_at_most_five_patterns",
+      "kind": "theorem",
+      "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
+      "line": 592,
+      "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

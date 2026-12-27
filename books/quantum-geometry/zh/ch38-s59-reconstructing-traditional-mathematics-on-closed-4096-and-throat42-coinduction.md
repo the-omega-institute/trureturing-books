@@ -110,6 +110,14 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 [每个选定的后继都保类型](lean:D5/S0/Rewriting/TypedSKNormalization.step_preserves)。这个结论用于检验实际求值器是否执行相同的策略。逐步字带对应、整带读回与从执行证据验收指定证明仍需各自的证明。
 
+<a id="ch38-typed-sk-word-execution"></a>
+
+**带标注 SK 的字带执行。** 固定正规化机采用五寄存器的 home 布局，原 $\Gamma$ 与项的输入码位于寄存器零，其他四个寄存器为空。共享控制表在栈层有 305 个标签。原单带控制经四符号闭包得到 4127 个状态，逐一核对 16508 个状态—符号指令项，停机项保留停机位，继续项保留写入、移动及后继等价类，再压紧到 3596 个状态。它有 14384 项二字指令，ROM 共 28768 个 12 位字，余 500 个状态码。扫描、定位、K/S 改写与原码次序恢复均由这张固定表执行。
+
+[逐步同步定理](lean:D5/S0/Rewriting/TypedSKWordProgress.word_progress) 给每个选定源归约 $t\to u$ 一个正有限的实际字带步数，其间各拍都继续执行，最后回到与 $\Gamma,u$ 同步的 home 配置。同步允许带外缘保留额外空白格。对每个良型输入，[物理停机定理](lean:D5/S0/Rewriting/TypedSKTerminal.terminal_run) 给出原策略的唯一正规形 $u$、正栈步数 $s$ 和正物理阈值 $\tau$。停机仍保持原类型，完整输出码解回 $(\Gamma,u)$。当预算小于 $\tau$ 时返回无结果，达到或超过 $\tau$ 时返回同一真停机与完整终带。若原输入长 $m$，物理阈值满足
+$\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
+有限的同步段与正规化结论共同给出了良型输入的整机进展。
+
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。能读整带或单独证书的类型编译器，仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
