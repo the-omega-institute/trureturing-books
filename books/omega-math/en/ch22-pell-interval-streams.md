@@ -230,7 +230,7 @@ Let $X$ be a set with a relation $\le$ that is transitive and under which any tw
 When endpoints are ordered, the last item is exactly the levelwise intersection of closed intervals in [@def-om-appd-interval-stream].
 :::
 
-The cited frozen definitions are written for an arbitrary set with an arbitrary relation; transitivity and comparability enter as hypotheses of the two theorems later in this section that are stated for general $X$. Trapping no gap has no name of its own there, and the theorems spell the condition out with `Traps`. On the strict side these definitions use only `OmegaInit`, with record `strict_omega.axioms: []`.
+The cited frozen definitions are written for an arbitrary set with an arbitrary relation; transitivity and comparability enter as hypotheses of the two theorems later in this section that are stated for general $X$. Trapping no gap has no name of its own there, and the theorems spell the condition out with `Traps`. On the strict side these definitions use only `OmegaInit`, with record `strict_omega.axioms: []`; the official record is `[]` as well.
 
 Keeping bounds is looser than nesting. It lets endpoints retreat a little, asking only that each strict bound eventually hold again for good. A nested stream always keeps its bounds, since they hold from level $k$ on.
 
