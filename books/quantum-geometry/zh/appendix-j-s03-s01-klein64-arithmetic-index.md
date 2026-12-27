@@ -172,7 +172,7 @@ $$
 
 现在允许一般的七槽紧标架。保持原谱比例与空第八槽，从平方长 $7884$ 的四锚中保留一个四环的四个平方读数。余下两个读数可以共同生成一个数域，补足三个方向后，整张表只再添一层域扩张。
 
-::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, The field tower of a complete four-cycle table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437644662, 7437721860, 7437839174, 7437960041, 7438128916, 7438235745 and 7438270327" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 取 $n=8$ 或 $9$。在保留率 $97/195$ 下，三个原四环各容许无穷多张实表，其中 $30$ 个有向地址的读数有理，$4$ 个各自生成同一 $n$ 次域 $K$，另 $30$ 个各自生成同一 $4n$ 次域 $L$。整张表生成的域恰为 $L$，它的全部子域为 $\mathbf Q,K,L$。$L$ 的正规闭包群是 $S_4^n\rtimes S_n$，其中 $S_n$ 置换 $n$ 个四点组。八次锚可使整表至少有八个实嵌入，九次锚可使整表恰有十二个实嵌入。
 
 三个原四环各有一张显式三十二次表。当缺边 $1j$ 的 $j$ 依次为 $2,3,4$ 时，它们的实嵌入数为 $8,6,8$。当缺边为 $12,34$ 时，另有一张显式三十六次表。对这四个实例，单位 Gram 矩阵和固定态系数生成同一个 $L$ 上的双二次扩张 $F$，次数为 $16n$。固定态的六十四个系数中，三十个有理，四个为 $n$ 次，其余三十个各自生成三个 $8n$ 次域之一。$F$ 的七个子域为 $\mathbf Q,K,L$、这三个域和 $F$。令 $V=(\mathbf Z/2)^2$，$G_n=V^{4n}\rtimes(S_4^n\rtimes S_n)$。四个 $F$ 的正规闭包线性无交，合成的 Galois 群为 $G_8^3\times G_9$。若固定其中 $j=3,4$ 的八次锚，在锚域的每个奇次扩张中，完整概率表都无法取值。
@@ -200,7 +200,7 @@ $$
 
 再多保留一个读数。在六个原值中任选五个，逐个地方都能补全，而实表中无理概率的最小个数也可精确算出。
 
-::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, A local–global obstruction from five address readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
+::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430429070" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
 按 $12,13,14,23,24,34$ 的顺序令
 $$g=\frac1{7884}(-492,5266,520,5514,1104,1584).$$
 在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。每个实现这五项的实固定态，在完整的 $64$ 项有向地址概率中都至少有二十个无理数。同一张表同时实现全部六项且恰有二十项无理，故六种选法的最小值各为二十。该表所有概率同属实二次域 $\mathbf Q(\sqrt{497238132889})$。
@@ -283,7 +283,7 @@ $$\sum_i\frac{s^2|e^{\mathsf T}v_i|^2}{\|Tv_i\|^2}=\frac73=\sum_i|e^{\mathsf T}v
 
 逐槽换号会改变投影的非对角元，但地址表只记录其平方。在已知谱隙与布居的七槽组内，给出整张表等价于给出 $P$ 的逐项平方。不同的符号轨道何时也会产生同一张表？
 
-::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.1, Normalization and exceptional fibers of the squared seven-slot readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
+::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7427999352 and 7427810027. Issue 7798, comments 7436222971 and 7436596210" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
 令 $Y$ 为 $X$ 在逐项平方下的像，$H=\{\pm1\}^7/\{\pm I\}$ 以对角换号共轭作用于 $X$。在 $\mathbb Q$ 上，$X/H$ 是 $Y$ 的正规化，一般几何纤维恰是一个 $64$ 点轨道。在 $c=97/195$ 的既定相干分支中，固定三个带标号的正交基槽，另四槽取同一正交变换作用下的正四面体。所得三维实读出族内，一张表的全部实固定帧原像可有 $64,128,384$ 个。有理表的每个原像生成同一个包含 $\sqrt3$ 的多二次域。其次数可取 $2,4,8$，每种次数的有理表都在这族中稠密。
 
 一张有理平方表还决定射线及其正定度量所需的最小实定义域。取非零读数图的一棵生成树，以 $G$ 记单位 Gram；对每条非树边的基本回路 $C$ 取 $h_C=\sqrt{\prod_{ij\in C}G_{ij}^2}$，则此域为 $E=\mathbf Q(h_C)$。对七槽三维单位紧标架，任意零模式都有 $[E:\mathbf Q]\le2$。七个活跃槽全支撑时，换号轨道有 $64$ 点，每张这样的表至少有 $64[E:\mathbf Q]$ 个真实 Gram 提升，故一般单轨道上的有理表均有有理射影模型。七槽全正时也能有 $E=\mathbf Q(\sqrt{11})$，且恰有 $128$ 个提升。单个提升的带号 Gram 域 $K=\mathbf Q(G_{ij})$ 在 $E=\mathbf Q$ 时次数至多 $64$，在 $[E:\mathbf Q]=2$ 时至多 $32$。两界适用于所有零模式，均有全正表达到。
