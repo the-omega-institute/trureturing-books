@@ -139,7 +139,7 @@ $$
 3. **换成 $\mathbb{Z}^4$。** 若状态与乘积都限于 $\mathbb{Z}^4$，只含一条指令 $q$ 的表有同步的标量表，当且仅当 $q \in \mathbb{Z}^4$，而这样的指令放行一切状态。
 :::
 
-证明的关键是：两个被放行的状态相加，和仍被放行。取 $\mathcal{Q}_1 = \frac{1-2\mathbf{j}}{5}$，它放行 $1+2\mathbf{j}$。若只看模方，$1-2\mathbf{j}$ 的模方也是 $5$，也该放行，于是两者之和 $2$ 也该放行；可是 $2\mathcal{Q}_1 = \frac{2-4\mathbf{j}}{5}$ 不是整旋量。奇素数的一般情形，主要也靠这样一对互为共轭的状态来排除。素数 $2$ 处没有这个障碍，因为 $\mathcal{H}(\mathbb{Z})$ 中模方为偶数的元素总能被 $1+\mathbf{i}$ 从右边整除。
+证明的关键是：两个被放行的状态相加，和仍被放行。取 $\mathcal{Q}_1 = \frac{1-2\mathbf{j}}{5}$，它放行 $1+2\mathbf{j}$。若只看模方，$1-2\mathbf{j}$ 的模方也是 $5$，也该放行，于是两者之和 $2$ 也该放行；可是 $2\mathcal{Q}_1 = \frac{2-4\mathbf{j}}{5}$ 不是整旋量。奇素数的一般情形，主要也靠这样一对互为共轭的状态来排除。素数 $2$ 处没有这个障碍，因为 $\mathcal{H}(\mathbb{Z})$ 中模方为偶数的元素总能被 $1+\mathbf{i}$ 从右边整除。由此，坐标分母都是 $2$ 的幂的四元数 $x$ 属于 $\mathcal{H}(\mathbb{Z})$，当且仅当 $\lVert x\rVert^2$ 是整数（[`mem_hurwitz_iff_normSq`](lean:D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo.mem_hurwitz_iff_normSq)，`LEAN ✓`）。取 $x = \mathbf{\Psi}q$ 便知，坐标分母都是 $2$ 的幂的指令 $q$，只看模方就能裁决。
 
 模方漏掉多少，数得出来。$\mathcal{H}(\mathbb{Z})$ 中模方为 $5$ 的元素有 $144$ 个（[§23.5.1.1](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)）：标量分数 $\frac{1}{5}$ 全部放行，$\frac{1-2\mathbf{j}}{5}$ 只放行 $24$ 个，也就是 $\mathbf{u}(1+2\mathbf{j})$，$\mathbf{u}$ 取遍 $24$ 个单位元。所以在 $\mathcal{H}(\mathbb{Z})$ 上，坐标分母只含素数 $2$ 的表，选支与停机都同标量机一样，词序栈靠的是奇素数。$\mathbb{Z}^4$ 更严：$1+\mathbf{i}$ 与 $1+\mathbf{j}$ 模方都是 $2$，$\frac{1-\mathbf{i}}{2}$ 把前者送到 $1$，却把后者送到 $\frac{1-\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$，出了 $\mathbb{Z}^4$。
 
@@ -147,12 +147,12 @@ $$
 
 回到奇素数。$\mathcal{Q}_{p=5}$ 解锁 $\mathbf{\Psi}_{XY}$ 与 $\mathbf{\Psi}_{YX}$ 都只用两拍，看上去单颗素数给的只是一条栈。换成别的旋子表，仍只用一颗素数 $p$，机器究竟记着什么，又能跑多久才停？
 
-::: {.remark #rem-ch38-single-prime-stack-and-counter title="单颗素数的机器：一条栈加一个计数器（手工推导）"}
-取整格 $\Lambda = \mathcal{H}(\mathbb{Z})$ 与素数 $p$。表 $(q_1, \dots, q_k)$ 的每条规则都是分母为 $p$ 的幂的非零四元数，即 $p^s q_i \in \Lambda$ 对某个 $s \ge 0$ 成立，并且 $\lVert q_i\rVert^2 = p^{e_i}$，$e_i \in \mathbb{Z}$。从非零的 $\mathbf{\Psi} \in \Lambda$ 出发，每拍右乘第一条使乘积仍在 $\Lambda$ 中的规则，没有这样的规则就停机。记 $h(\mathbf{\Psi}) = v_p(\lVert\mathbf{\Psi}\rVert^2)$。
+::: {.remark #rem-ch38-single-prime-stack-and-counter title="单颗素数的机器：一条栈加一个计数器"}
+**附引用的陈述由 Lean 内核验证，其余为手工推导。** 取整格 $\Lambda = \mathcal{H}(\mathbb{Z})$ 与素数 $p$。表 $(q_1, \dots, q_k)$ 的每条规则都是分母为 $p$ 的幂的非零四元数，即 $p^s q_i \in \Lambda$ 对某个 $s \ge 0$ 成立，并且 $\lVert q_i\rVert^2 = p^{e_i}$，$e_i \in \mathbb{Z}$。从非零的 $\mathbf{\Psi} \in \Lambda$ 出发，每拍右乘第一条使乘积仍在 $\Lambda$ 中的规则，没有这样的规则就停机。记 $h(\mathbf{\Psi}) = v_p(\lVert\mathbf{\Psi}\rVert^2)$。
 
-1. **奇素数的状态。** 设 $p$ 为奇素数。对分母为 $p$ 的幂的非零四元数 $x$，令 $c(x)$ 为使 $p^{-c}x \in \Lambda$ 的最大整数 $c$。取定 $\mathbb{Z}_p$-代数同构 $\varphi : \Lambda \otimes \mathbb{Z}_p \cong M_2(\mathbb{Z}_p)$ 并延拓到 $\mathbb{Q}_p$。$\mathbb{Q}_p^2$ 中相差一个倍数的格算作同一个顶点，两个顶点有代表格满足 $pL \subsetneq L' \subsetneq L$ 时相邻，这就是每点有 $p+1$ 个邻居的布吕阿—蒂茨树（[§35.5](ch36-s04-padic-table-expansion.md)）。记 $v(x)$ 为行向量格 $\mathbb{Z}_p^2\varphi(x)$ 的顶点，$o = v(1)$，$g_q$ 为右乘 $\varphi(q)$ 在树上给出的自同构。则从 $o$ 到 $v(\mathbf{\Psi})$ 的路长为 $h(\mathbf{\Psi}) - 2c(\mathbf{\Psi})$，并且 $v(\mathbf{\Psi}q) = g_q\,v(\mathbf{\Psi})$，$c(\mathbf{\Psi}q) = c(\mathbf{\Psi}) + c(q) + \ell$，其中 $\ell$ 是从 $o$ 到 $v(\mathbf{\Psi})$ 与从 $o$ 到 $g_q^{-1}o$ 这两条路开头共有的边数。规则 $q$ 可用，当且仅当 $c(\mathbf{\Psi}) + c(q) + \ell \ge 0$。所以此后触发的规则序列只取决于 $v(\mathbf{\Psi})$ 与 $c(\mathbf{\Psi})$。
-2. **奇素数的停机时间。** 对每个奇素数 $p$，都有整数 $a_0, a_1, a_2$ 与 $r \in \{1, 2\}$，使 $a_0^2 + a_1^2 + a_2^2 = p^r$，$p \nmid a_0$，且 $a_1, a_2$ 不全为零。令 $\boldsymbol{\pi} = a_0 + a_1\mathbf{i} + a_2\mathbf{j}$。两条规则的表 $(\boldsymbol{\pi}^{-1}\overline{\boldsymbol{\pi}},\; \mathbf{k}\boldsymbol{\pi}^{-1})$ 从 $\boldsymbol{\pi}^X$（$X \in \mathbb{N}$）出发，恰好走 $X(X+3)/2$ 拍停机，而 $h(\boldsymbol{\pi}^X) = rX$。也没有哪个次数对所有的表都够用：对任何 $\gamma > 0$，都有一张只用 $p$、只含两条规则的表，它的停机拍数不受任何形如 $C(1+h)^\gamma$ 的界控制。
-3. **素数 $2$。** 设 $p = 2$。第 $i$ 条规则可用，当且仅当 $h(\mathbf{\Psi}) + e_i \ge 0$。若某个 $e_i \ge 0$，机器从任何状态出发都不停机；若各 $e_i$ 都为负，它从任何状态出发都在 $h(\mathbf{\Psi})$ 拍之内停机。
+1. **奇素数的状态。** 设 $p$ 为奇素数。对分母为 $p$ 的幂的非零四元数 $x$，令 $c(x)$ 为使 $p^{-c}x \in \Lambda$ 的最大整数 $c$。取定 $\mathbb{Z}_p$-代数同构 $\varphi : \Lambda \otimes \mathbb{Z}_p \cong M_2(\mathbb{Z}_p)$ 并延拓到 $\mathbb{Q}_p$。$\mathbb{Q}_p^2$ 中相差一个倍数的格算作同一个顶点，两个顶点有代表格满足 $pL \subsetneq L' \subsetneq L$ 时相邻，这就是每点有 $p+1$ 个邻居的布吕阿—蒂茨树（[§35.5](ch36-s04-padic-table-expansion.md)）。记 $v(x)$ 为行向量格 $\mathbb{Z}_p^2\varphi(x)$ 的顶点，$o = v(1)$，$g_q$ 为右乘 $\varphi(q)$ 在树上给出的自同构。则从 $o$ 到 $v(\mathbf{\Psi})$ 的路长为 $h(\mathbf{\Psi}) - 2c(\mathbf{\Psi})$（[`dist_rootVertex_vertex`](lean:D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.dist_rootVertex_vertex)），并且 $v(\mathbf{\Psi}q) = g_q\,v(\mathbf{\Psi})$，$c(\mathbf{\Psi}q) = c(\mathbf{\Psi}) + c(q) + \ell$，其中 $\ell$ 是从 $o$ 到 $v(\mathbf{\Psi})$ 与从 $o$ 到 $g_q^{-1}o$ 这两条路开头共有的边数。规则 $q$ 可用，当且仅当 $c(\mathbf{\Psi}) + c(q) + \ell \ge 0$（[`content_mul`](lean:D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.content_mul)）。所以此后触发的规则序列与停机拍数只取决于 $v(\mathbf{\Psi})$ 与 $c(\mathbf{\Psi})$（[`run_congr`](lean:D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.run_congr)）。单看下一拍触发哪条规则，只需知道 $\min(c(\mathbf{\Psi}), M)$ 与从 $o$ 到 $v(\mathbf{\Psi})$ 的路的前 $R$ 条边，其中 $M = \max_i(-c(q_i))$，$R = \max_i(e_i - 2c(q_i))$（[`firedRule_congr`](lean:D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.firedRule_congr)）。
+2. **奇素数的停机时间。** 对每个奇素数 $p$，都有整数 $a_0, a_1, a_2$ 与 $r \in \{1, 2\}$，使 $a_0^2 + a_1^2 + a_2^2 = p^r$，$p \nmid a_0$，且 $a_1, a_2$ 不全为零（[`exists_splitDatum`](lean:D5/S0/Computability/SinglePrimeQuaternion/CounterReduction.exists_splitDatum)）。令 $\boldsymbol{\pi} = a_0 + a_1\mathbf{i} + a_2\mathbf{j}$。两条规则的表 $(\boldsymbol{\pi}^{-1}\overline{\boldsymbol{\pi}},\; \mathbf{k}\boldsymbol{\pi}^{-1})$ 从 $\boldsymbol{\pi}^X$（$X \in \mathbb{N}$）出发，恰好走 $X(X+3)/2$ 拍停机，而 $h(\boldsymbol{\pi}^X) = rX$（[`haltingTime_quadratic`](lean:D5/S0/Computability/SinglePrimeQuaternion/QuadraticTimes.haltingTime_quadratic)）。也没有哪个次数对所有的表都够用：对任何实数 $\gamma$，都有一张只用 $p$、只含两条规则的表，两条规则的模方都大于 $1$，它的停机拍数不受任何形如 $C(1+h)^\gamma$ 的界控制（[`exists_program_exceeding_degree`](lean:D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms.exists_program_exceeding_degree)）。
+3. **素数 $2$。** 设 $p = 2$。第 $i$ 条规则可用，当且仅当 $h(\mathbf{\Psi}) + e_i \ge 0$。若某个 $e_i \ge 0$，机器从任何状态出发都不停机；若各 $e_i$ 都为负，它从任何状态出发都在 $h(\mathbf{\Psi})$ 拍之内停机（[`haltingTime_two`](lean:D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo.haltingTime_two)）。所以停不停机与起点无关，而且有一个可计算函数，读入各规则的坐标就能给出答案（[`exists_computable_halting_two`](lean:D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo.exists_computable_halting_two)）。
 :::
 
 从 $o$ 到 $v(\mathbf{\Psi})$ 的路就是栈：最后右乘的旋子在 $o$ 端，最先被读到。$c(\mathbf{\Psi})$ 是计数器，记着 $\mathbf{\Psi}$ 能被 $p$ 整除几次。第 2 款的表把栈倒进计数器，再倒回来。因为 $z\mathbf{k} = \mathbf{k}\bar{z}$ 对 $\mathbb{Q}(\boldsymbol{\pi})$ 中的 $z$ 成立，略去左边的可逆因子（$\mathbf{k}$ 的幂）后，状态总是 $\boldsymbol{\pi}^u\overline{\boldsymbol{\pi}}^w$，其中 $c = r\min(u, w)$，路长为 $r\lvert u - w\rvert$。第一条规则把 $(u, w)$ 变成 $(u-1, w+1)$；$u = 0$ 时轮到第二条，把 $(0, w)$ 变成 $(w-1, 0)$。于是含 $n$ 个因子的一轮用 $n+1$ 拍，总数是 $\sum_{n=1}^{X}(n+1)$。
@@ -165,7 +165,31 @@ $$
 
 第一拍之后状态是整数 $5$：栈已经空了，两枚旋子全记在 $c = 1$ 里。$X = 100$ 时 $h = 100$，要走 $5150$ 拍。
 
-所以单颗奇素数带的不只是栈。只有一条栈和有限多个内部状态的确定型自动机，若停机，拍数不超过起始栈高的常数倍；单靠栈达不到二次增长。上面的 $\mathcal{Q}_{p=5}$ 停得快，是因为两条规则的模方都是 $\frac{1}{5}$，每拍 $h$ 减 $1$。二次停机的运行在 $\mathbb{Z}^4$ 上逐拍相同，第 3 款却离不开 $\mathcal{H}(\mathbb{Z})$：只收整数坐标时，$\frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 的模方虽是 $1$，在状态 $1$ 处就用不上。只含素数 $2, 3$ 的康威程序，把 $2^a3^b$ 换成 $\boldsymbol{\pi}^a\overline{\boldsymbol{\pi}}^b$ 就能逐拍重演；单颗奇素数的机器是否通用、停机是否可判定，这里没有答案。树的基本事实见 J.-P. Serre（*Trees*, Springer, 1980，第 II 章 §1.1，[doi:10.1007/978-3-642-61856-7](https://doi.org/10.1007/978-3-642-61856-7)）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch38-structure-theorems/single-prime-quaternion-fractran.md)
+所以单颗奇素数带的不只是栈。只有一条栈和有限多个内部状态的确定型自动机，若停机，拍数不超过起始栈高的常数倍；单靠栈达不到二次增长。上面的 $\mathcal{Q}_{p=5}$ 停得快，是因为两条规则的模方都是 $\frac{1}{5}$，每拍 $h$ 减 $1$。二次停机的运行在 $\mathbb{Z}^4$ 上逐拍相同，第 3 款却离不开 $\mathcal{H}(\mathbb{Z})$：只收整数坐标时，$\frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 的模方虽是 $1$，在状态 $1$ 处就用不上。只含素数 $2, 3$ 的康威程序，把 $2^a3^b$ 换成 $\boldsymbol{\pi}^a\overline{\boldsymbol{\pi}}^b$ 就能逐拍重演，停机拍数相同（[`haltingTime_eq_counter`](lean:D5/S0/Computability/SinglePrimeQuaternion/CounterReduction.haltingTime_eq_counter)，`LEAN ✓`）；单颗奇素数的机器是否通用、停机是否可判定，这里没有答案。树的基本事实见 J.-P. Serre（*Trees*, Springer, 1980，第 II 章 §1.1，[doi:10.1007/978-3-642-61856-7](https://doi.org/10.1007/978-3-642-61856-7)）；第 1 款的格类图是一棵树，另有 [`isTree_latticeGraph`](lean:D5/S3/Arith/Lattices/PadicTree/LatticeTree.isTree_latticeGraph)（`LEAN ✓`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch38-structure-theorems/single-prime-quaternion-fractran.md)
+
+能肯定的是，单颗奇素数至少能迭代一类算术映射。把 $X$ 除以 $d$，商乘上 $A$，再加一个由余数决定的常数。考拉兹（Collatz）问题里的映射也这样算，只是那里的 $A$ 随余数而变，这里各个余数共用一个 $A$。
+
+::: {.theorem #thm-ch38-single-prime-collatz-maps title="单颗素数迭代考拉兹型映射：停机判据与精确拍数" lean="D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms.haltingTime_collatz"}
+设 $p$ 是素数，$r \ge 1$，$\boldsymbol{\pi}, \boldsymbol{\nu} \in \mathcal{H}(\mathbb{Z})$ 满足 $\lVert\boldsymbol{\pi}\rVert^2 = p^r$，整数 $2\operatorname{Re}\boldsymbol{\pi}$ 不被 $p$ 整除，$\lVert\boldsymbol{\nu}\rVert^2 = 1$，$\boldsymbol{\pi}\boldsymbol{\nu} = \boldsymbol{\nu}\overline{\boldsymbol{\pi}}$。取整数 $d \ge 1$、$A \ge 0$、$\rho_0 \ge 0$ 与函数 $b : \mathbb{N} \to \mathbb{N}$，令
+
+$$
+g(X) = A\left\lfloor\frac{X}{d}\right\rfloor + b(X \bmod d).
+$$
+
+规则表的第一条是 $\boldsymbol{\pi}^{-d}\overline{\boldsymbol{\pi}}^{A}$，其后是 $\boldsymbol{\nu}\boldsymbol{\pi}^{b(\rho)}\overline{\boldsymbol{\pi}}^{-\rho}$，$\rho$ 从 $d-1$ 逐一减到 $\rho_0$。这些规则的分母都是 $p$ 的幂，模方分别是 $p^{r(A-d)}$ 与 $p^{r(b(\rho)-\rho)}$。每拍右乘第一条使乘积仍在 $\mathcal{H}(\mathbb{Z})$ 中的规则，没有这样的规则就停机。
+
+设 $\mathbf{u}$ 是 $\mathcal{H}(\mathbb{Z})$ 的单位元，$X \in \mathbb{N}$。从 $\mathbf{u}\boldsymbol{\pi}^X$ 出发，机器停机，当且仅当有某个 $n \ge 0$ 使 $g^n(X) \bmod d < \rho_0$，这里 $g^n$ 表示把 $g$ 用 $n$ 次。取最小的这样的 $n$，拍数恰为
+
+$$
+\sum_{t=0}^{n-1}\left(\left\lfloor\frac{g^t(X)}{d}\right\rfloor + 1\right) + \left\lfloor\frac{g^n(X)}{d}\right\rfloor.
+$$
+:::
+
+::: proof
+略去左边的单位元，状态总是 $\boldsymbol{\pi}^s\overline{\boldsymbol{\pi}}^t$，它属于 $\mathcal{H}(\mathbb{Z})$ 当且仅当 $s, t \ge 0$，所以只需跟踪一对计数 $(s, t)$。从 $(X, 0)$ 起，第一条规则每拍把 $(s, t)$ 变成 $(s-d, t+A)$，用 $\lfloor X/d\rfloor$ 拍走到 $(\rho, A\lfloor X/d\rfloor)$，其中 $\rho = X \bmod d$。其余规则都以 $\boldsymbol{\nu}$ 开头，先对调两个计数，再加上各自的指数。要让第二个计数不为负，规则的编号不能超过 $\rho$，所以依次试下来，首先可用的正是编号为 $\rho$ 的那条，它给出 $(g(X), 0)$；若 $\rho < \rho_0$，表里没有这条规则，机器停机。于是每算一次 $g$ 用 $\lfloor X/d\rfloor + 1$ 拍。完整证明由 Lean 内核检查。
+:::
+
+取 $p = 5$、$\boldsymbol{\pi} = 1+2\mathbf{i}$、$\boldsymbol{\nu} = \mathbf{k}$，再取 $d = 2$、$A = 3$、$\rho_0 = 1$、$b(1) = 2$（$b(0)$ 用不到）。这时 $g$ 把奇数 $X$ 变成 $\frac{3X+1}{2}$，迭代到第一个偶数为止。表是 $(\boldsymbol{\pi}^{-2}\overline{\boldsymbol{\pi}}^3,\; \mathbf{k}\boldsymbol{\pi}^2\overline{\boldsymbol{\pi}}^{-1})$，两条规则的模方都是 $5$，每拍 $h$ 加 $1$。从 $\boldsymbol{\pi}^3$ 出发，$3 \to 5 \to 8$，拍数是 $2+3+4 = 9$（`手工推导`）。模方一路增大，机器仍然停机；在素数 $2$ 处，只要有一条规则的模方不小于 $1$，机器就永不停机（[@rem-ch38-single-prime-stack-and-counter] 第 3 款）。一般地，取 $d = 2$、$\rho_0 = 1$、奇数 $A$ 与 $b(1) = A-1$，从 $\boldsymbol{\pi}^{2^m-1}$（$m \in \mathbb{N}$）出发的拍数至少是 $\frac{1}{2}\bigl((1+h/r)^{\log_2 A}-1\bigr)$，其中 $h = r(2^m-1)$ 是起点的 $h$ 值（[`haltingTime_power`](lean:D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms.haltingTime_power)，`LEAN ✓`）。$A$ 越大，次数越高，同一注记第 2 款的最后一句就是这样得到的。经典的 $3X+1$ 问题里，偶数与奇数用不同的 $A$，不在这条定理之内。
 
 ---
 
