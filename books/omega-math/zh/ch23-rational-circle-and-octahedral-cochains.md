@@ -188,7 +188,7 @@ $$
 一阶上同调为 $H^1(\mathcal{O};\mathbb{F}_2)=\ker d_1/\operatorname{im}d_0$ 与 $H^1(\mathcal{O}_{\mathrm{wh}};\mathbb{F}_2)=\ker d_1^{\mathrm{wh}}/\operatorname{im}d_0$。
 :::
 
-闭合八面体的这套赋值有对应的冻结定义。让每条轴上的两个顶点各对应一个布尔值，顶点赋值就是三个函数，每条轴一个（[`BitPotential`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.BitPotential)）；棱赋值也是三个函数，$XY$、$XZ$、$YZ$ 各一个（[`BitEdge`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.BitEdge)）；[`d0`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.d0) 取两端之和，[`d1`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.d1) 取三棱之和。那里直接使用函数，不用上面的整数编号；六面环筒、它的旋度与两个商群都不在其中。这四条定义建立在 Mathlib 上，声明行没有公理记录，以标准三公理为许可上界。
+本节所引的八面体声明直接用函数陈述，不用上面的整数编号。让每条轴上的两个顶点各对应一个布尔值，$+$ 对应假，$-$ 对应真，顶点赋值就是三个函数，每条轴一个；棱赋值也是三个函数，$XY$、$XZ$、$YZ$ 各一个；梯度取两端之和，旋度取三棱之和，面赋值、棱赋值的加法都是异或。六面环筒写成“旋度在除去一对对径面后的六个面上为零”，同样保留全部顶点与棱。两个商群不在声明里出现，凡说到上同调类，声明说的都是“相差一个梯度”。
 
 三层的大小依次为 $2^6=64$、$2^{12}=4096$、$2^8=256$。先看一个势。令 $+X$ 处为 1，其余为 0，即势 $1$。梯度在 $+X$ 引出的四条棱 $0,3,8,11$ 上为 1，合成整数 $1+8+256+2048=2313$。它在面 0 的三条棱上取 $1,0,1$，和为 0；在面 4 上取 $0,0,0$，和也为 0。
 
@@ -202,7 +202,7 @@ $$
 
 造势的办法并不依赖每条轴上只有两个顶点。把 $\pm X$、$\pm Y$、$\pm Z$ 看成三组，八面体的棱恰好连接不同组的顶点，面恰好从每组各取一点。三组换成任意非空集合，结论照样成立。
 
-::: {.theorem #thm-om-appd-tripartite-exactness title="完全三部复形上无旋即梯度" lean="D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0"}
+::: {.theorem #thm-om-appd-tripartite-exactness title="完全三部复形上无旋即梯度" lean="D5/S3/Combinatorics/BinaryCochains/TripartiteGradient.zero_curl_iff_gradient"}
 设 $A,B,C$ 是任意非空的顶点集合，棱连接不同组的两个顶点，面由每组各取一个顶点组成。一条模 2 棱赋值 $f$ 由三个函数 $f_{AB}:A\times B\to\mathbb{F}_2$、$f_{AC}:A\times C\to\mathbb{F}_2$、$f_{BC}:B\times C\to\mathbb{F}_2$ 给出。则
 
 $$
@@ -397,32 +397,34 @@ $2113$ 的三条棱并非随手挑出。从面 0 跨过棱 $0$ 到面 1，跨过
 
 这条过道能不能再短？对任何一对对径面，答案都是否定的，而且三条棱的过道总可以写出来。
 
-::: {.theorem #thm-om-appd-antipodal-three-edges title="对径面之间的三棱代表与下界" lean="D5/S3/Combinatorics/Graph/TripartiteH1Repair.sharp_three_edge_witness"}
-把八面体的面记作顶点组 $x=\{s_1X,s_2Y,s_3Z\}$，$s_i\in\{+,-\}$，对径面记作 $-x$。设棱赋值 $f$ 的旋度恰在 $x$ 与 $-x$ 两个面上非零。令 $w_x$ 为恰在下面三条棱上取 1 的棱赋值：
+::: {.theorem #thm-om-appd-antipodal-three-edges title="对径面之间的三棱代表与下界" lean="D5/S3/Combinatorics/BinaryCochains/OctahedronRepair.crossing_edges_and_curl D5/S3/Combinatorics/BinaryCochains/OctahedronRepair.opposite_defects_iff D5/S3/Combinatorics/BinaryCochains/OctahedronRepair.opposite_defects_minimum"}
+把八面体的面记作顶点组 $x=\{s_1X,s_2Y,s_3Z\}$，$s_i\in\{+,-\}$，对径面记作 $-x$。令 $w_x$ 为恰在下面三条棱上取 1 的棱赋值：
 
 $$
 \{-s_1X,\,-s_2Y\},\qquad\{-s_1X,\,s_3Z\},\qquad\{s_2Y,\,s_3Z\}.
 $$
 
-则 $w_x$ 的旋度也恰在 $x$ 与 $-x$ 上非零，存在顶点势 $\varphi$ 使 $f\oplus d_0\varphi=w_x$，并且对任何顶点势 $\psi$，$f\oplus d_0\psi$ 至少在三条棱上取 1。
+1. $w_x$ 的旋度恰在 $x$ 与 $-x$ 两个面上为 1。
+2. 对任意棱赋值 $f$，$f$ 的旋度恰在 $x$ 与 $-x$ 两个面上为 1，当且仅当存在顶点势 $\varphi$ 使 $f\oplus d_0\varphi=w_x$。
+3. 设第 2 款的条件成立，则对任何顶点势 $\psi$，$f\oplus d_0\psi$ 至少在三条棱上取 1，而 $f\oplus d_0\varphi=w_x$ 恰好取到三条。
 :::
 
 ::: {.proof}
-加上梯度不改变旋度。取 $x$ 的一个顶点，把含它的四个面的旋度相加：$x$ 在其中而 $-x$ 不在，所以和为 1；含该顶点的棱各出现两次而抵消，剩下的是对面那个大圆上四条棱的值之和。三个大圆因此各至少有一条棱取 1。$w_x$ 的旋度直接核对即得。$f\oplus w_x$ 处处无旋，由 [@thm-om-appd-tripartite-exactness] 是梯度。完整证明由 Lean 内核检查。
+加上梯度不改变旋度，所以与 $w_x$ 相差一个梯度的 $f$，旋度也恰在 $x$ 与 $-x$ 上为 1。反过来设 $f$ 的旋度如此。取 $x$ 的一个顶点，把含它的四个面的旋度相加：$x$ 在其中而 $-x$ 不在，所以和为 1；含该顶点的棱各出现两次而抵消，剩下的是对面那个大圆上四条棱的值之和。三个大圆因此各至少有一条棱取 1。$w_x$ 的旋度直接核对即得。$f\oplus w_x$ 处处无旋，由 [@thm-om-appd-tripartite-exactness] 是梯度。完整证明由 Lean 内核检查。
 :::
 
 取 $x$ 为面 7，即 $(-,-,-)$，三条棱是 $\{+X,+Y\}$、$\{+X,-Z\}$、$\{-Y,-Z\}$，也就是棱 $0,11,6$，$w_x$ 正是 $2113$。取 $x$ 为面 0，三条棱是 $2,9,4$，得到同一个类的另一个代表 $4+16+512=532$。
 
-由此还能读出判定环筒上无旋赋值 $e$ 是否为梯度的办法（`手工推导`）：沿 $XY$ 大圆把 $e_0,e_1,e_2,e_3$ 相加。上半球的四个面是 $0,2,4,6$，把它们的旋度相加时，$XY$ 大圆以外的棱各出现两次而抵消，剩下的正是这个和；其中面 2、4、6 的旋度为零，所以和等于面 0 上的环量。和为 0 时 $e$ 在面 0 上也无旋，面 7 随之无旋，于是 $e$ 是梯度；和为 1 时 $e$ 属于 $2113$ 的类。这个类因此就是绕环筒一圈的环量。逐个检查保留面的旋度察觉不到它，要沿整圈相加才读得出来。
+由此还能读出判定环筒上无旋赋值 $e$ 是否为梯度的办法：沿 $XY$ 大圆把 $e_0,e_1,e_2,e_3$ 相加。上半球的四个面是 $0,2,4,6$，把它们的旋度相加时，$XY$ 大圆以外的棱各出现两次而抵消，剩下的正是这个和；其中面 2、4、6 的旋度为零，所以和等于面 0 上的环量。和为 0 时 $e$ 在面 0 上也无旋，面 7 随之无旋，于是 $e$ 是梯度；和为 1 时 $e$ 属于 $2113$ 的类。两个判据都是充要的，而且对任何一对删去的对径面成立：棱赋值 $e$ 是梯度，当且仅当它在保留的六个面上无旋且这个和为 0（[`gradient_iff_even_circle`](lean:D5/S3/Combinatorics/BinaryCochains/OctahedronAnnulus.gradient_iff_even_circle)）；$e$ 与 $w_x$ 相差一个梯度，当且仅当它在除 $x$、$-x$ 外的六个面上无旋且这个和为 1（[`crossing_class_iff_odd_circle`](lean:D5/S3/Combinatorics/BinaryCochains/OctahedronAnnulus.crossing_class_iff_odd_circle)，$2113$ 是 $x$ 取面 7 的情形）。这个类因此就是绕环筒一圈的环量。逐个检查保留面的旋度察觉不到它，要沿整圈相加才读得出来。
 
-还有两点值得说明。第一，环筒上无旋而不是梯度的赋值，旋度恰在面 0 与面 7 上非零，所以由 [@thm-om-appd-antipodal-three-edges]，该类的每个代表至少取到三条棱。达到三条的代表恰有六个，对应翻转三个符号的六种次序（`NUM`），$2113$ 与 $532$ 是其中两个。第二，由 [@thm-om-appd-bipyramid] 第 4 款，多出来的类与两个洞是否对径无关。只删一个面时核仍为 32，删去任意两个面时都是 64。第一个洞口不产生新类，从第二个起，每多一个洞口多一个比特。
+还有两点值得说明。第一，环筒上无旋而不是梯度的赋值，旋度恰在面 0 与面 7 上非零，所以该类的每个代表至少取到三条棱（[`odd_circle_needs_three_edges`](lean:D5/S3/Combinatorics/BinaryCochains/OctahedronAnnulus.odd_circle_needs_three_edges)，对任何一对删去的对径面成立）。达到三条的代表恰有六个，对应翻转三个符号的六种次序（`NUM`），$2113$ 与 $532$ 是其中两个。第二，由 [@thm-om-appd-bipyramid] 第 4 款，多出来的类与两个洞是否对径无关。只删一个面时核仍为 32，删去任意两个面时都是 64。第一个洞口不产生新类，从第二个起，每多一个洞口多一个比特。
 
 换一种编号不改变这些事实。《量子计算的几何直觉》[§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) 的八面体实验卡把第三个大圆写成 $ZX$，仍按同样的符号次序排列，于是棱 $\{+X,-Z\}$ 的编号由 $11$ 变为 $9$，同一条上链记作 $1+64+512=577=\mathtt{0x241}$。
 
 下面的短片把这一节走成一遍：先看梯度为什么处处无旋，再看打开两个对面以后，$2113$ 怎样骗过剩下的六个面。
 
 ::: {.film src="two-holes-in-an-octahedron"}
-**逐面检查都通过，绕腰一圈却是奇数。** 八面体摊平成图，面 7 成为最外的整圈；顶点放 0 或 1，两端不同的棱亮成青色，面上的数是三条棱值模 2 的和。八个面全为 0 时，棱值恰好来自某组顶点数（[@thm-om-appd-tripartite-exactness]），$4096$ 种里有 $32$ 种（屏幕计算）。斜线标出打开的面 0 与面 7，$2113$ 在其余六个面上都为 0，走到 $-X$ 的两条路却要求 1 与 0。琥珀色的一圈是棱 $0,1,2,3$，其中只有一条亮着。此时通过的有 $64$ 种（屏幕计算）；绿色面板写出删去任意一组面后的一般计数（[@thm-om-appd-bipyramid]）。
+**逐面检查都通过，绕腰一圈却是奇数。** 八面体摊平成图，面 7 成为最外的整圈；顶点放 0 或 1，两端不同的棱亮成青色，面上的数是三条棱值模 2 的和。八个面全为 0 时，棱值恰好来自某组顶点数（[@thm-om-appd-tripartite-exactness]，片中显示的是 Mathlib 版本 `ker_d1_eq_im_d0`），$4096$ 种里有 $32$ 种（屏幕计算）。斜线标出打开的面 0 与面 7，$2113$ 在其余六个面上都为 0，走到 $-X$ 的两条路却要求 1 与 0。琥珀色的一圈是棱 $0,1,2,3$，其中只有一条亮着。此时通过的有 $64$ 种（屏幕计算）；绿色面板写出删去任意一组面后的一般计数（[@thm-om-appd-bipyramid]）。
 :::
 
 ## 23.3 锥同伦为什么在这里停下 {#sec-om-appd-cone-comparison}
@@ -449,16 +451,16 @@ $$
 | 八面体球壳 $\mathcal{O}$ | 是，$32=32$ | 否，$256$ 个中只有 $4096/32=128$ 个 |
 | 六面环筒 $\mathcal{O}_{\mathrm{wh}}$ | 否，$64$ 对 $32$ | 是，$4096/64=64$ |
 
-后两行的计数由 [@thm-om-appd-bipyramid] 与 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败（`手工推导`）。假如环筒上有映射 $h_1:C^1\to C^0$ 和保零的 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)$，与它不是梯度矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出（[@thm-om-appd-signed-second-cohomology]），这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
+后两行的计数由 [@thm-om-appd-bipyramid] 与 [@rem-om-appd-octahedral-cohomology] 推出，对 4096 个棱赋值逐一枚举得到同样的数（`NUM`）。它们还说明，不仅锥公式写不出来，任何替代它的同伦也会在某一阶失败。环筒上不存在映射 $h_1:C^1\to C^0$ 与 $h_2:\mathbb{F}_2^6\to C^1$，对一切 $e$ 满足 $d_0h_1e+h_2d_1^{\mathrm{wh}}e=e$，两个映射不必可加，也不必把零送到零（[`no_contraction`](lean:D5/S3/Combinatorics/BinaryCochains/OctahedronAnnulus.no_contraction)）。理由很短：假如有，代入 $e=0$ 知 $h_2(0)$ 是梯度，再代入 $e=2113$ 便得 $2113=d_0(h_1\,2113)\oplus h_2(0)$ 也是梯度，矛盾。球壳上一阶没有障碍，障碍移到了二阶：八个面旋度之和恒为零，所以只在一个面上取 1 的赋值不是任何棱赋值的旋度。留下的 $H^2(\mathcal{O};\mathbb{F}_2)\cong\mathbb{F}_2$ 由总和读出（[@thm-om-appd-signed-second-cohomology]），这个比特记录的是整张球面，正如 $2113$ 记录的是那条环道。欧拉示性数也随之对上，球壳为 $1-0+1=2$，环筒为 $1-1+0=0$。
 
 ## 23.4 相邻结果与证据边界 {#sec-om-appd-circle-cochain-boundaries}
 
 高一维的同类现象已有冻结结果，处理的对象不同，值得对照。
 
 ::: {.remark #rem-om-appd-cross-polytope-sharpness title="高一维：四维正轴体的对径缺陷"}
-[`antipodal_repair_sharpness`](lean:D5/S3/Combinatorics/Graph/OctahedralCochainSharpness.antipodal_repair_sharpness) 的模块名含“八面体”，所论却是四对对径顶点的复形，即四维正轴体的边界，有 32 个三角形与 16 个四面体。它给出一条恰在四个三角形上取 1 的模 2 二阶上链，上边缘只在两个对径四面体上非零，并证明加上任何棱赋值的旋度后，非零三角形仍不少于四个。
+四对对径顶点构成四维正轴体的边界，有 32 个三角形与 16 个四面体。[`opposite_tetrahedra_need_four`](lean:D5/S3/Combinatorics/BinaryCochains/CrossPolytopePath.opposite_tetrahedra_need_four) 对每一对对径四面体给出一条恰在四个三角形上取 1 的模 2 二阶上链，上边缘恰在这两个四面体上非零，并证明加上任何棱赋值的旋度后，非零三角形仍不少于四个。
 
-把它降一维，就是三对对径顶点的八面体：$2113$ 恰在三条棱上取 1，旋度只在两个对径面上非零，加上任何梯度后非零棱仍不少于三条。这由 [@thm-om-appd-antipodal-three-edges] 给出，它与上面的四维结果是两条不同的定理，处理两个不同的复形。八面体上还有一条不限于对径面的估计：设棱赋值 $f$ 的旋度在 $t$ 个面上非零，则可加上一个梯度，使非零棱不超过 $\frac32t$ 条，而且对一切 $f$ 都成立的比例常数以 $\frac32$ 为最小（[`universal_repair`](lean:D5/S3/Combinatorics/Graph/TripartiteH1Repair.universal_repair)）。
+把它降一维，就是三对对径顶点的八面体：$2113$ 恰在三条棱上取 1，旋度只在两个对径面上非零，加上任何梯度后非零棱仍不少于三条。这由 [@thm-om-appd-antipodal-three-edges] 给出，它与上面的四维结果是两条不同的定理，处理两个不同的复形。八面体上还有一条不限于对径面的估计：设棱赋值 $f$ 的旋度在 $t$ 个面上非零，则可加上一个梯度，使非零棱不超过 $\frac32t$ 条，而且对一切 $f$ 都成立的有理比例常数恰为不小于 $\frac32$ 的那些：对自然数 $p$ 与 $q$，每个 $f$ 都能加上一个梯度使 $q$ 乘非零棱数不超过 $pt$，当且仅当 $3q\le2p$（[`repair_ratio_iff`](lean:D5/S3/Combinatorics/BinaryCochains/OctahedronRepair.repair_ratio_iff)）。
 :::
 
 ::: {.remark #rem-om-appd-circle-cochain-sources title="4096 的两种用法、文献来源与证据分层"}
@@ -466,7 +468,7 @@ $$
 
 **文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本章的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。可定向与不可定向的闭连通流形，顶阶同调之别是经典结果，见 A. Hatcher（*Algebraic Topology*, Cambridge University Press, 2002, [第 3 章](https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf)，定理 3.26，第 236 页）；不可定向连通闭曲面二阶上同调的 $A/2A$ 由同章推论 3.28（第 238 页）与万有系数定理 3.2（第 195 页）合并得到。[@thm-om-appd-signed-second-cohomology] 是它们在有限组合数据上的对应形式，并允许多个相连类与任意删面。
 
-**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条、正文行内所引的第九章三条以及 `square_ne_three_mul_square` 在严格端记录为 `strict_omega.axioms: []`；其余所引声明没有严格端记录：凯莱环面、二次代数的有限阶元素、曲面删面与带符号曲面的上同调四组的声明行记有官方 `axioms`，都在标准三公理之内；[@def-om-appd-octahedral-cochains] 之后所引的四条定义、[@thm-om-appd-tripartite-exactness]、[@thm-om-appd-antipodal-three-edges] 与行内所引 `antipodal_repair_sharpness` 的声明行没有公理记录，只能给出标准三公理这一许可上界。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，把有限阶元素的分类代入圆群与曲线 $x^2+xy+y^2=1$ 的步骤、环筒上的大圆判据、三种复形的对照、不存在同伦的论证，以及把 $60^\circ$ 点与 $12$ 的有理数问题化到自然数的两步，也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
+**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条、正文行内所引的第九章三条、`square_ne_three_mul_square`，以及八面体、环筒与四维正轴体上所引的十条（包括 [@thm-om-appd-tripartite-exactness] 与 [@thm-om-appd-antipodal-three-edges]）在严格端记录为 `strict_omega.axioms: []`，后十条在官方端除 `repair_ratio_iff` 记有 `propext` 外也都是 `[]`；其余所引声明没有严格端记录：凯莱环面、二次代数的有限阶元素、曲面删面与带符号曲面的上同调四组的声明行记有官方 `axioms`，都在标准三公理之内。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，把有限阶元素的分类代入圆群与曲线 $x^2+xy+y^2=1$ 的步骤、三种复形的对照、球壳二阶的障碍，以及把 $60^\circ$ 点与 $12$ 的有理数问题化到自然数的两步，也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
 :::
 
 两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一章](ch24-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。

@@ -45,7 +45,7 @@
 
 :::
 
-上述结构的一切核心域论性质，都是展开有序对即可验明的纯有理代数，全程不取极限（以下三条为`手工推导`；其中整参数情形的范数乘性与求逆已由 [@thm-ch12-zero-axiom-quadpoly-qsqrt2] 在严格端证成）：
+上述结构的一切核心域论性质，都是展开有序对即可验明的纯有理代数，全程不取极限（前两条在一般有理参数下为`手工推导`，其中整参数情形的范数乘性与求逆已由 [@thm-ch12-zero-axiom-quadpoly-qsqrt2] 在严格端证成；第三条由 Lean 验证，所引声明随文写明）：
 
 - **共轭乘积恒等式**：直接展开 $(p, q)\cdot\overline{(p, q)}$，一次项系数为 $-pq + q(p + bq) - bq^2 = 0$，常数项系数为 $p(p + bq) - cq^2 = N(p, q)$，故 $(p, q)\cdot\overline{(p, q)} = (N(p, q), 0)$，乘以 $N(p, q)^{-1}$ 立即验证 $(p, q)\cdot(p, q)^{-1} = (1, 0)$；
 - **伽罗瓦自同构与范数乘性**：逐项展开核对即知 $\overline{x \cdot y} = \bar{x}\cdot\bar{y}$，于是立即收获**普遍范数乘性律**
@@ -54,13 +54,13 @@
   N(x \cdot y) \;=\; (x \cdot y)\,\overline{(x \cdot y)} \;=\; x\bar{x}\,y\bar{y} \;=\; N(x)\,N(y);
   $$
 
-- **不可约判别式与真域判据**：令判别式 $\Delta := b^2 + 4c \in \mathbb{Q}$，配方立得
+- **不可约判别式与真域判据**：令判别式 $\Delta := b^2 + 4c \in \mathbb{Q}$，配方立得（[`four_mul_norm`](lean:D5/S3/Algebra/QuadraticFieldCriterion.four_mul_norm)，对任意交换环成立）
 
   $$
   4\,N(p, q) \;=\; (2p + bq)^2 - \Delta\,q^2.
   $$
 
-  只要 $\Delta$ 不是有理数的平方，任何非零有序对 $(p, q) \neq (0, 0)$ 必满足 $N(p, q) \neq 0$（否则若 $q \neq 0$ 便得 $\Delta = ((2p+bq)/q)^2$，矛盾；若 $q = 0$ 则 $p = 0$）。此时 `QuadPoly(b, c)` 无需商集、无需选择公理，直接成为一座**可计算、可判定的真二次代数数域**！
+  每个非零有序对 $(p, q) \neq (0, 0)$ 都满足 $N(p, q) \neq 0$，当且仅当 $\Delta$ 不是有理数的平方（[`norm_nonzero_iff_nonsquare`](lean:D5/S3/Algebra/QuadraticFieldCriterion.norm_nonzero_iff_nonsquare)）。$\Delta$ 不是平方而 $N(p, q) = 0$ 时，若 $q \neq 0$ 便得 $\Delta = ((2p+bq)/q)^2$，矛盾；所以 $q = 0$，进而 $p = 0$。反过来，若 $\Delta = s^2$，则非零对 $(s - b,\, 2)$ 的范数为零。于是每个非零元都有乘法逆，也当且仅当 $\Delta$ 不是有理数的平方（[`inverses_iff_nonsquare`](lean:D5/S3/Algebra/QuadraticFieldCriterion.inverses_iff_nonsquare)）。此时 `QuadPoly(b, c)` 无需商集、无需选择公理，直接成为一座**可计算、可判定的真二次代数数域**！下文两枚扩张的判别式是 $8$ 与 $5$，都严格夹在 $2^2$ 与 $3^2$ 之间，而严格夹在相邻两个平方数之间的自然数不是有理数的平方（[`between_squares_not_rational_square`](lean:D5/S3/Algebra/QuadraticFieldCriterion.between_squares_not_rational_square)）。这四条声明的严格端公理都是 `[]`；官方端 `four_mul_norm` 也是 `[]`，其余三条记有 `propext`。
 
 当 $q \neq 0$ 时，共轭把 $x = (p, q)$ 换成另一个元素。读数里有没有不随它变的？范数是一个，因为 $N(x) = x\bar{x}$ 对调 $x$ 与 $\bar{x}$ 不变。把乘积换成和，就得到另一个，称为**迹**：
 
@@ -104,7 +104,7 @@ $$
    S_{\mathrm{CHSH}} \;=\; \langle A_0 \otimes B_0\rangle + \langle A_0 \otimes B_1\rangle + \langle A_1 \otimes B_0\rangle - \langle A_1 \otimes B_1\rangle \;=\; 2\delta, \qquad S_{\mathrm{CHSH}}^2 \;=\; 4\delta^2 \;=\; 8.
    $$
 
-   在算子阴影层上，任意自伴酉算符组对应的 CHSH 算符 $C = A_0\otimes(B_0 + B_1) + A_1\otimes(B_0 - B_1)$ 满足兰道恒等式 $C^2 = 4I - [A_0, A_1]\otimes[B_0, B_1]$（展开即得；有限维矩阵情形已由 [`landau_identity`](lean:D5/S3/QuantumBounds/LandauIdentity.landau_identity) 证成）。两个换位子的范数都不超过 $2$，故 $\lVert C\rVert^2 \le 8$（`手工推导`）；上述 `QSqrt2` 代数构造以纯有限算术精确触顶。
+   在算子阴影层上，任意自伴酉算符组对应的 CHSH 算符 $C = A_0\otimes(B_0 + B_1) + A_1\otimes(B_0 - B_1)$ 满足兰道恒等式 $C^2 = 4I - [A_0, A_1]\otimes[B_0, B_1]$。展开时只用到四枚算符的平方都是 $I$，不必自伴，所以它对坐标取自任意交换环的有限矩阵都成立（[`landau_identity`](lean:D5/S3/LinearAlgebra/Matrix/KroneckerLandauIdentity.landau_identity)，两端公理记录都是 `[]`）。两个换位子的范数都不超过 $2$，故 $\lVert C\rVert^2 \le 8$（`手工推导`）；上述 `QSqrt2` 代数构造以纯有限算术精确触顶。
 
    天花板本身也有冻结定理。设爱丽丝有两个设置 $x\in\{0,1\}$，鲍勃有 $d\ge 2$ 个设置 $y\in\{0,\dots,d-1\}$，$\omega=e^{2\pi i/d}$。[`bell_value_le`](lean:D5/S3/QuantumBounds/PeritoTsirelson.bell_value_le) 对任意有限维的局域酉矩阵 $A_x,B_y$ 与任意密度矩阵 $\rho$ 证明 $\operatorname{Re}\Tr\bigl(\rho\sum_{x,y}\omega^{xy}A_x\otimes B_y\bigr)\le 2/\sin(\pi/(2d))$，局域维数与 $d$ 无关。取 $d = 2$（代入为`手工推导`）就是 $\operatorname{Re}\Tr(\rho C) \le 2\sqrt{2}$。对上面这四枚固定的可观测量，[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest) 证明 $2\sqrt{2}$ 是 $\operatorname{Re}\Tr(\rho C)$ 遍取全体双比特密度矩阵的最大值，证明中取到它的正是贝尔态 $\lvert\Phi^+\rangle$。这三条声明建立在 Mathlib 的实复数上，属于经典端，不在本章的零公理结果之列。
 
@@ -161,11 +161,13 @@ $$
 
    这条范数律在整系数环 $\mathbb{Z}[\varphi]$ 上还有两条冻结声明。[`norm_pow`](lean:D5/S0/Carrier/NormPowers.D5.S0.Carrier.norm_pow) 对每个 $x \in \mathbb{Z}[\varphi]$ 与每个自然数 $n$ 给出 $N(x^n) = N(x)^n$。[`norm_phiUnit_zpow`](lean:D5/S0/Carrier/Powers/IntegerPowerNorm.D5.S0.Carrier.Powers.norm_phiUnit_zpow) 则把指数放宽到一切整数 $n$，证明 $N(\varphi^n) = (-1)^{\lvert n\rvert}$，其中负幂 $\varphi^{-k}$ 指 $\varphi^{-1} = \varphi - 1$ 的 $k$ 次幂；例如 $\varphi^{-1} = (-1, 1)$ 的范数为 $1 - 1 - 1 = -1$，$\varphi^{-2} = (2, -1)$ 的范数为 $4 - 2 - 1 = 1$。两条声明的严格端记录均为 `strict_omega.axioms: []`，官方端记有 `propext`。下面定理第 2 款的 `phi_power_norm` 讲的是有理系数的 `QPhi`，指数为自然数，与它们并列。
 
-3. **无三角函数的五角切比雪夫精确闭合**：无需调用 $\cos(\pi/5)$ 或 $\cos(2\pi/5)$，直接分解五阶第一类切比雪夫多项式 $T_5(x) = 16x^5 - 20x^3 + 5x$（`手工推导`）：
+3. **无三角函数的五角切比雪夫精确闭合**：无需调用 $\cos(\pi/5)$ 或 $\cos(2\pi/5)$，直接分解五阶第一类切比雪夫多项式 $T_5(x) = 16x^5 - 20x^3 + 5x$（[`fifth_square_factors`](lean:D5/S3/Algebra/ChebyshevOddFactors.fifth_square_factors)，对任意交换环中的 $x$ 成立，两端公理记录都是 `[]`）：
 
    $$
    T_5(x) + 1 \;=\; (x + 1)(4x^2 - 2x - 1)^2, \qquad T_5(x) - 1 \;=\; (x - 1)(4x^2 + 2x - 1)^2.
    $$
+
+   平方因子不是五次才有的巧合：对一切自然数 $m$，记 $U_{-1} = 0$，都有 $T_{2m+1}(x) \pm 1 = (x \pm 1)\bigl(U_m(x) \mp U_{m-1}(x)\bigr)^2$（[`odd_square_factors`](lean:D5/S3/Algebra/ChebyshevOddFactors.odd_square_factors)，两端公理记录都是 `[]`），上式是 $m = 2$ 的情形。
 
    在 `QPhi` 内检验 $x_1 := \frac{\varphi}{2}$：$4(\frac{\varphi}{2})^2 - 2(\frac{\varphi}{2}) - 1 = \varphi^2 - \varphi - 1 = 0$，立即得到 $T_5(\varphi/2) = -1$，再由倍角复合 $T_{10}(x) = 2 T_5(x)^2 - 1$ 立刻闭合至 $T_{10}(\varphi/2) = 2(-1)^2 - 1 = 1$！同时检验 $x_2 := \frac{\varphi - 1}{2}$：$4(\frac{\varphi - 1}{2})^2 + 2(\frac{\varphi - 1}{2}) - 1 = (\varphi^2 - 2\varphi + 1) + (\varphi - 1) - 1 = \varphi^2 - \varphi - 1 = 0$，立得 $T_5\bigl(\frac{\varphi - 1}{2}\bigr) = 1$。
 
@@ -223,7 +225,7 @@ $$
 a x^2 + 2 b x y + c y^2 \;=\; \left(a - \frac{b^2}{c}\right)x^2 \;+\; c\!\left(y + \frac{b}{c}x\right)^2.
 $$
 
-这一行初等配方同时完成了两件大事：第一，它把二次型拆成了两个完全平方的加权和，从而**在 $c > 0$ 的前提下，半正定当且仅当有理不等式 $S := a - b^2/c \ge 0$ 成立，正定当且仅当 $S > 0$**（`手工推导`），根本不需要求解特征多项式的无理根（$c = 0$ 时，半正定当且仅当 $b = 0$ 且 $a \ge 0$）；第二，由于 $c > 0$ 且平方项非负，对固定边界变量 $x$，内部变量 $y$ 跑遍全域时的精确最小值无条件落在唯一消元点 $y^* = -\frac{b}{c}x$ 处，最小取值恰等于舒尔补二次型 $S x^2 = (a - b^2/c)x^2$！
+这一行初等配方同时完成了两件大事：第一，它把二次型拆成了两个完全平方的加权和，从而**在 $c > 0$ 的前提下，半正定当且仅当有理不等式 $S := a - b^2/c \ge 0$ 成立，正定当且仅当 $S > 0$**，根本不需要求解特征多项式的无理根。其余情形也有定论：$c = 0$ 时，半正定当且仅当 $b = 0$ 且 $a \ge 0$；$c < 0$ 时不可能半正定；而正定必有 $c > 0$（[`form_nonnegative_iff`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff)、[`form_positive_iff`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_positive_iff)，严格端公理为 `[]`，官方端记有 `propext`）；第二，由于 $c > 0$ 且平方项非负，对固定边界变量 $x$，内部变量 $y$ 跑遍全域时的精确最小值无条件落在唯一消元点 $y^* = -\frac{b}{c}x$ 处，最小取值恰等于舒尔补二次型 $S x^2 = (a - b^2/c)x^2$！
 
 这整套纯有理正定与极小化引擎——涵盖任意有限有理坐标对序列的拉格朗日—格拉姆恒等式与柯西—施瓦茨不等式，以及任意非零主元的标量舒尔配方与正主元全局可达极小值——均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中直接对 `Omega.FiniteRatio` 证成：
 
@@ -285,7 +287,7 @@ $$
 第 1 款对序列归纳，把实部与虚部分开展开，每新增一对坐标，两边增加同一组子式范数。第 2 款中，第 1 款的右端是有理数平方之和，故非负。完整证明由 Lean 内核检查。
 :::
 
-两条声明的严格端公理记录均为 `[]`；官方端第 1 款也是 `[]`，第 2 款记有 `propext`。虚部全为零时，第 1 款就是前面对任意交换环成立的 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)，第 2 款就是上一定理的第 2 款。对有理数 $a, b$，$a^2 + b^2 = 0$ 只在 $a = b = 0$ 时发生，所以第 2 款取等当且仅当一切子式 $u_j v_k - u_k v_j$ 为零，即 $u$ 与 $v$ 线性相关（`手工推导`）。
+两条声明的严格端公理记录均为 `[]`；官方端第 1 款也是 `[]`，第 2 款记有 `propext`。虚部全为零时，第 1 款就是前面对任意交换环成立的 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)，第 2 款就是上一定理的第 2 款。对有理数 $a, b$，$a^2 + b^2 = 0$ 只在 $a = b = 0$ 时发生，所以第 2 款取等当且仅当一切子式 $u_j v_k - u_k v_j$ 为零，即 $u$ 与 $v$ 线性相关（`手工推导`）；虚部全为零时，同一取等判据由 Lean 验证（[`equality_iff_minors_vanish`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_minors_vanish)、[`equality_iff_dependent`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_dependent)，严格端公理为 `[]`，官方端记有 `propext`）。
 
 舒尔配方也可以同时消去多个内部坐标。取一个边界变量 $x$ 与两个内部坐标，直接展开即可核对
 

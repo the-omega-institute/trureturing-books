@@ -2,11 +2,11 @@
 
 > *“弯曲球面拒绝的从来不是严格代数，而是强行钉死外置原点与平行四边形加法的平直执念；一旦把二元加法让位于无原点三元迁移，把单向内积让位于双覆叠旋量核，曲率与自旋便不再是附加在坐标上的补丁，而是代数自身长出的骨架。”*
 
-满足法则 I、II 的非交换比较结构，最少需要多少个独立读数方向、多少个状态？在**全部有限非空、运算完全内闭合的有理模型**中，本章给出精确答案：全点格拉姆矩阵的有理秩至少为 $5$，点数至少为 $6$，三字母置换群 $S_3$ 上的同像读数同时达到两界；八点正方形对称群也达到秩 $5$，所以最小秩不唯一选定载体。这个比较把“极小”化成一个有明确量词、可证明取等与分类的数学问题；完整论证见[有限闭合比较](#sec-ch04-finite-closed-comparison)。这里的 $S_3$ 是六元群，与后文的三维球面 $S^3$ 不同。
+满足法则 I、II 的非交换比较结构，最少需要多少个独立读数方向、多少个状态？在**全部有限非空、运算完全内闭合的有理模型**中，本章给出精确答案：全点格拉姆矩阵的有理秩至少为 $5$，点数至少为 $6$，三字母置换群 $S_3$ 上的同像读数同时达到两界，而且在同构意义下，同时达到两界的只有它。这几条都由 Lean 验证。八点正方形对称群也达到秩 $5$（手工推导），所以最小秩不唯一选定载体。这个比较把“极小”化成一个有明确量词、可证明取等与分类的数学问题；完整论证见[有限闭合比较](#sec-ch04-finite-closed-comparison)。这里的 $S_3$ 是六元群，与后文的三维球面 $S^3$ 不同。
 
 在第一卷（[第一章](ch01-axiom-omega-and-cic.md)至[第三章](ch03-canonical-ternion-manifold.md)）中，我们已经从纯归纳构造演算出发，用齐次射影对与规范整四元组搭起了零公理、无无穷、无超越数的数系与三维本原载体。然而，一旦试图在这座弯曲的三维载体上做代数运算，传统线性代数留下的两处旧习惯立刻显得格格不入：其一，向量加法 $\mathbf{a} + \mathbf{b}$ 暗中预设了唯一的特权原点 $\mathbf{0}$ 与平直切空间叠加，对单位球面上的两点相加，除非夹角恰为 $120^\circ$，一步就会刺破球壳；其二，整四元数的射影读数把 $p$ 与 $-p$ 认成同一条射线，因而读不出有号旋量的 $720^\circ$ 周期。
 
-本章正是在这两道分水岭上展开第二卷的非线性有理代数地基。我们将首先废除依赖原点的平直加法，建立无原点三元流群与定基群分解，并给出两个基点之间换读数的唯一位移公式，其中的乘法次序不能调换；接着从一阶换位子跨入二阶“关系之关系”——利雅三元系（亦称李三元系）括号，以仅依赖 `OmegaInit` 与 `OmegaMath` 的零公理内核定理锁死其反对称、雅可比—比安基、三元导子三条代数公理与恒常单位截面曲率 $K \equiv +1$，不经克里斯托费尔符号与局部坐标卡直接读出球面黎曼曲率；随后精确解剖射影射线特征秩 $10$ 与本原毕达哥拉斯旋量 `PythSpinor` 特征秩 $5$ 的代数分野，并用零公理内核定理锁死有号旋量核的五平方和、球极凯莱提升的毕达哥拉斯闭合、通用二次核桥与体对角旋子 `g120_spin` 的六拍 $720^\circ$ 双覆叠轨道见证，将双覆叠几何算到最后一颗整数；最后在霍普夫投影与双侧两点齐性的经典阴影内核定理上收束全章，并写出把一个非零整系数四元数转到等长且非对径的另一个的整系数双侧旋子。
+本章正是在这两道分水岭上展开第二卷的非线性有理代数地基。我们将首先废除依赖原点的平直加法，建立无原点三元流群与定基群分解，并给出两个基点之间换读数的唯一位移公式，其中的乘法次序不能调换；接着从一阶换位子跨入二阶“关系之关系”——利雅三元系（亦称李三元系）括号，以仅依赖 `OmegaInit` 与 `OmegaMath` 的零公理内核定理锁死其反对称、雅可比—比安基、三元导子三条代数公理与恒常单位截面曲率 $K \equiv +1$，不经克里斯托费尔符号与局部坐标卡直接读出球面黎曼曲率；随后精确解剖射影射线特征秩 $10$ 与本原毕达哥拉斯旋量 `PythSpinor` 特征秩 $5$ 的代数分野，并用零公理内核定理锁死有号旋量核的五平方和、球极凯莱提升的毕达哥拉斯闭合、通用二次核桥与体对角旋子 `g120_spin` 的六拍 $720^\circ$ 双覆叠轨道见证，将双覆叠几何算到最后一颗整数；最后以旋量射线核、霍普夫投影与双侧两点齐性收束全章：射线核与霍普夫投影的恒等式对任意交换环上的四元数成立，双侧两点齐性在有理单位旋量上成立，都是零公理内核定理；并写出把一个非零整系数四元数转到等长且非对径的另一个的整系数双侧旋子。
 
 ## 4.1 废除平直加法：无原点流群与定基群分解
 
@@ -26,21 +26,21 @@ $$
 
 定义中的三元比较结构对应冻结的 Lean 结构 [`TernaryComparison`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison)：消去律、外结合律与读数的各条要求逐条相同，只是 Lean 结构不要求载体非空。它建立在 Mathlib 上，读数取实数，冻结行记有 `propext`、`Classical.choice` 和 `Quot.sound` 三条公理。
 
-这套三元语法彻底抹除了“谁是单位元 $\mathbf{1}$”的特权：载体上的每一点都彼此平权。唯有当某位观察者临时选定一点 $o \in \mathcal{M}$ 作为自己的观测切面时，三元流群才在其脚下诱导出一座标准的群结构 `groupAt o`，并且原始三元迁移与迭代流群点反射在这座定基群里各自还原为精确的乘逆公式与整数幂次。下面定理中的“无条件”指对元素没有额外前提；所引两条声明都建立在上述实值结构上，冻结行同样记有这三条公理，不属于零公理层。
+这套三元语法彻底抹除了“谁是单位元 $\mathbf{1}$”的特权：载体上的每一点都彼此平权。唯有当某位观察者临时选定一点 $o \in \mathcal{M}$ 作为自己的观测切面时，三元流群才在其脚下诱导出一座标准的群结构 `groupAt o`，并且原始三元迁移与迭代流群点反射在这座定基群里各自还原为精确的乘逆公式与整数幂次。这一步只用法则 I，不用读数，所以下面的定理不需要上述实值结构：所引两条声明对任意类型上的三元运算陈述，“相等”还可以换成任何与三元运算相容的等价关系，严格端与官方端的公理记录都是 `[]`。
 
-::: {.theorem #thm-ch04-anchored-heap-and-reflection title="定基群分解与迭代流群反射幂次律" lean="D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow"}
-设 $(\mathcal{M}, [-, -, -], \kappa)$ 为三元比较结构，任取基点 $o \in \mathcal{M}$。定义诱导二元积 $x \star_o z := [x, o, z]$ 与诱导逆元 $x^{-1_o} := [o, x, o]$，则 $(\mathcal{M}, \star_o, o)$ 构成以 $o$ 为单位元的群（记为 `groupAt o`），并且以下两条恒等式对一切元素无条件成立：
+::: {.theorem #thm-ch04-anchored-heap-and-reflection title="定基群分解与迭代流群反射幂次律" lean="D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws D5/S3/Algebra/Heap/ReflectionAndFolding.reflection_iff_powers"}
+设 $\mathcal{M}$ 上的三元运算 $[-, -, -]$ 满足 [@def-ch04-origin-free-heap] 的两条消去律与外结合律，不要求配有读数。任取基点 $o \in \mathcal{M}$，定义诱导二元积 $x \star_o z := [x, o, z]$ 与诱导逆元 $x^{-1_o} := [o, x, o]$。
 
-1. **定基群分解**（[`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul)）：对一切 $x, y, z \in \mathcal{M}$，原始三元迁移精确分解为
+1. **定基群分解**（[`anchored_group_laws`](lean:D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws)）：$(\mathcal{M}, \star_o, o)$ 构成以 $o$ 为单位元的群（记为 `groupAt o`），且对一切 $x, y, z \in \mathcal{M}$，原始三元迁移精确分解为
 
    $$
    [x, y, z] = x \star_o y^{-1_o} \star_o z.
    $$
 
-2. **迭代流群反射等于定基幂次**（[`reflectionSeq_eq_pow`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow)）：对任意 $a, b \in \mathcal{M}$，定义递归序列 $x_0 := a$、$x_1 := b$、$x_{n+2} := [x_{n+1}, x_n, x_{n+1}]$（$n \in \mathbb{N}$），则在以起点 $a$ 为基点的群 `groupAt a` 中，对一切 $n \in \mathbb{N}$ 均有
+2. **迭代流群反射等价于定基幂次**（[`reflection_iff_powers`](lean:D5/S3/Algebra/Heap/ReflectionAndFolding.reflection_iff_powers)）：对任意 $a, b \in \mathcal{M}$ 与任意序列 $x : \mathbb{N} \to \mathcal{M}$，在以 $a$ 为基点的群 `groupAt a` 中取幂，则
 
    $$
-   x_n = b^n.
+   \bigl(x_0 = a,\quad x_1 = b,\quad \forall\, n \in \mathbb{N},\; x_{n+2} = [x_{n+1}, x_n, x_{n+1}]\bigr) \iff \bigl(\forall\, n \in \mathbb{N},\; x_n = b^n\bigr).
    $$
 :::
 
@@ -67,7 +67,7 @@ $$
 x_{n+2} = [x_{n+1}, x_n, x_{n+1}] = b^{n+1} \star_a (b^n)^{-1_a} \star_a b^{n+1} = b^{n+2}.
 $$
 
-完整证明由 Lean 内核检查。
+反过来，若 $x_n = b^n$ 恒成立，则 $x_0 = a$、$x_1 = b$，把上面这行等式从右往左读便是递推式。完整证明由 Lean 内核检查。
 :::
 
 定基群分解说明，在哪个基点上计算都得到同一个三元迁移。反过来问：两位观察者各守一个基点，同一点的两份读数怎样互换？取群 $G$，以 $[x,y,z]=xy^{-1}z$ 作流群。守在 $p$ 的观察者把点 $x$ 读作 $f_p(x):=p^{-1}x$，自己脚下读作单位元；守在 $q$ 的观察者读到 $f_q(x)=q^{-1}x$。现在让点从 $x$ 出发向右平移 $a$，到达 $xa$，要求 $q$ 在新位置读到 $p$ 原先读到的值。由 $q^{-1}xa=p^{-1}x$，位移只能是 $a=f_q(x)^{-1}f_p(x)$。
@@ -106,7 +106,7 @@ $$
 $g(x\cdot a)=g(x)a$，在群里解方程 $g(x)a=f(x)$ 便得第 1 款。其余三款都比较两端的读数，再用第 1 款的唯一性认出终点。完整证明由 Lean 内核检查。
 :::
 
-第 1 款取 $a=g(x)^{-1}f(x)$，就得到 $g\bigl(T_{f\to g}(x)\bigr)=f(x)$（[`transfer_reads`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reads)）。放回上面的流群，$T_{f_p\to f_q}(x)=x(q^{-1}x)^{-1}(p^{-1}x)=qp^{-1}x=[q,p,x]$（手工推导）。原来三元迁移本身就是换基点：复合律写成 $[r,q,[q,p,x]]=[r,p,x]$，中继的 $q$ 消去；往返律写成 $[p,q,[q,p,x]]=x$。向右的位移是 $x^{-1}(qp^{-1})x$，群交换时它处处等于 $qp^{-1}$，不交换时就可能像例中那样随 $x$ 而变。
+第 1 款取 $a=g(x)^{-1}f(x)$，就得到 $g\bigl(T_{f\to g}(x)\bigr)=f(x)$（[`transfer_reads`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reads)）。放回上面的流群，$T_{f_p\to f_q}(x)=x(q^{-1}x)^{-1}(p^{-1}x)=qp^{-1}x=[q,p,x]$（手工推导）。原来三元迁移本身就是换基点。在任何满足法则 I 的三元运算上，$x\mapsto[q,p,x]$ 都是定基群 `groupAt p` 到 `groupAt q` 的同构，$x\mapsto[p,q,x]$ 是它的逆，所以往返律写成 $[p,q,[q,p,x]]=x$；复合律写成 $[r,q,[q,p,x]]=[r,p,x]$，中继的 $q$ 消去（[`left_change_isomorphism`](lean:D5/S3/Algebra/Heap/AnchoredGroup.left_change_isomorphism)）。向右的位移是 $x^{-1}(qp^{-1})x$，群交换时它处处等于 $qp^{-1}$，不交换时就可能像例中那样随 $x$ 而变。
 
 知道位移，还要知道它从哪里量起。$X$ 含多条轨道时，读数 $f(x)$ 只给出轨道内的位置。沿 $f(x)^{-1}$ 退回读数为单位元的那一点，才同时记下轨道。例如取两份 $S_3$，一份涂蓝、一份涂红，令读数忽略颜色；蓝色的 $x$ 退到蓝色的单位元，红色的 $x$ 退到红色的单位元，“起点加位移”各自唯一。
 
@@ -120,7 +120,7 @@ $$
 $$
 :::
 
-若单位元不动任何点，即 $x\cdot e=x$，这条等价就说 $x\mapsto(o_f(x),f(x))$ 是 $X$ 到“读数为单位元的点与群元素之对”的双射（手工推导）。在单个群的流群里，$o_{f_p}(x)=p$，起点就是观察者自己。以上六条声明的严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端用 `Init` 与 `OmegaMath`，公理记录也是 `[]`。它们与建立在 Mathlib 上的定基群分解分属两层，彼此不作前提。
+若单位元不动任何点，即 $x\cdot e=x$，这条等价就说 $x\mapsto(o_f(x),f(x))$ 是 $X$ 到“读数为单位元的点与群元素之对”的双射（手工推导）。在单个群的流群里，$o_{f_p}(x)=p$，起点就是观察者自己。本小节关于换基点与唯一坐标的各条声明，严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端用 `Init` 与 `OmegaMath`，公理记录也是 `[]`。它们与 [@thm-ch04-anchored-heap-and-reflection] 的两条声明同在零公理层。
 
 ### 4.1.1 有限闭合比较：问题、模型类与精确答案 {#sec-ch04-finite-closed-comparison}
 
@@ -134,18 +134,20 @@ $$
 
 记 $n=|M|$，以每个点恰好一次编成全点矩阵 $A=(\kappa(x,y))_{x,y\in M}$，定义 $r=\operatorname{rank}_{\mathbb Q}A$。分离给出对角元一，权重 $(1,-1)$ 给出 $2-2\kappa(x,y)\ge0$，故所有读数均在 $[0,1]$。在固定有限载体上，有限个读数有最小值：若最小值 $m_0>0$，就不可能有低于 $m_0/2$ 的读数。因此“可任意逼近零”在此恰等价于实际读到零。
 
-**有限比较结论（手工推导，`ARGUED`）。** 在整个 $\mathcal C_{\mathrm{fin}}$ 上，$\min r=5$、$\min n=6$，并有一个对象同时达到 $(r,n)=(5,6)$。共同取等对象在保持三元运算和读数的同构下唯一：
+**有限比较结论。** 在整个 $\mathcal C_{\mathrm{fin}}$ 上，$\min r=5$、$\min n=6$，并有一个对象同时达到 $(r,n)=(5,6)$。共同取等对象在保持三元运算和读数的同构下唯一：
 
 $$
 M=S_3,\qquad [g,h,k]=gh^{-1}k,\qquad
 \kappa_6(g,h)=\frac{\#\operatorname{Fix}(g^{-1}h)}{3}.
 $$
 
-只要求 $r=5$ 时则不唯一，下面将完整构造一个八点的取等对象。本节所有新结论均由书面论证负责；证明顺序是流群与群的对应、全点格拉姆商代数、常数方向与非交换方向的维数下界，然后是取等构造和六点读数的完整分类。秩指读数矩阵的秩，不是物理维数、坐标数或存储位数。
+四个部分各有冻结声明：$r\ge5$（[`comparison_rank_ge_five`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.comparison_rank_ge_five)）、$n\ge6$（[`comparison_points_ge_six`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.comparison_points_ge_six)）、$S_3$ 配 $\kappa_6$ 满足全部要求且秩恰为 $5$（[`three_letter_comparison`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.three_letter_comparison)），以及共同取等对象的唯一性（[`minimal_comparison_unique`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.minimal_comparison_unique)）。声明中的秩是把读数写成 $\sum_{k<m}f_k(x)g_k(y)$ 所需的最少项数 $m$，它等于 $\operatorname{rank}_{\mathbb Q}A$，这一步是线性代数。声明的前提比 $\mathcal C_{\mathrm{fin}}$ 少。$n\ge6$ 完全不用读数，只要三条流群等式与一处 $[x,y,z]\ne[z,y,x]$。$r\ge5$ 与唯一性都不用格拉姆半正定；其中 $r\ge5$ 连归一、触零与非负也可以放宽，只要 $\kappa(x,y)=\kappa(x,x)$ 仅在 $x=y$ 时成立，且至少有一个 $y$ 使 $\sum_x\kappa(x,y)\ne0$。四条声明的严格端公理为 `[]`，官方端记有 `propext`。
+
+只要求 $r=5$ 时则不唯一，下面将完整构造一个八点的取等对象（手工推导）。以下各小节用书面论证说明这些结论怎样得来，并给出声明之外的部分，即八点对象与六点读数的全部参数；顺序是流群与群的对应、全点格拉姆商代数、常数方向与非交换方向的维数下界，然后是取等构造和六点读数的完整分类。秩指读数矩阵的秩，不是物理维数、坐标数或存储位数。
 
 ### 4.1.2 从任意流群到群上的共轭不变读数
 
-前面的定基证明只用法则 I 的恒等式，因而也适用于这个有理类：任取 $o\in M$，令 $xy=[x,o,y]$、$e=o$、$x^{-1}=[o,x,o]$，便在**同一个**有限集合上得到群 $G$，且 $[x,y,z]=xy^{-1}z$。若群交换，外槽总能交换；反之，任何不交换的 $x,z$ 都在中槽 $e$ 给出 $[x,e,z]=xz\ne zx=[z,e,x]$。故这里的实际外槽非交换性恰好就是 $G$ 非阿贝尔。反过来，任意群的公式 $xy^{-1}z$ 都满足两条消去律，两种外结合式都等于 $xy^{-1}zu^{-1}v$。
+[@thm-ch04-anchored-heap-and-reflection] 只用法则 I，因而直接适用于这个有理类：任取 $o\in M$，令 $xy=[x,o,y]$、$e=o$、$x^{-1}=[o,x,o]$，便在**同一个**有限集合上得到群 $G$，且 $[x,y,z]=xy^{-1}z$。若群交换，外槽总能交换；反之，任何不交换的 $x,z$ 都在中槽 $e$ 给出 $[x,e,z]=xz\ne zx=[z,e,x]$。故这里的实际外槽非交换性恰好就是 $G$ 非阿贝尔（[`outer_order_matters_iff`](lean:D5/S3/Algebra/Heap/AnchoredGroup.outer_order_matters_iff)）。反过来，任意群的公式 $xy^{-1}z$ 都满足两条消去律，两种外结合式都等于 $xy^{-1}zu^{-1}v$。合起来，给定基点 $o$ 时，三元运算满足法则 I，当且仅当它是某个以 $o$ 为单位元的群上的 $xy^{-1}z$（[`heap_laws_iff_group`](lean:D5/S3/Algebra/Heap/AnchoredGroup.heap_laws_iff_group)）。这两条声明对任意类型成立，不要求有限，两端公理记录都是 `[]`。
 
 两种迁移分别是同时右乘 $u^{-1}v$ 和同时左乘 $uv^{-1}$，乘数遍历整个群。令 $f(g)=\kappa(e,g)$，左不变性、对称性和右不变性依次给出
 
@@ -367,7 +369,7 @@ $$
 由 [@thm-ch04-weighted-digit-heap-agreement]，对 $S$ 中每个三元组，两次检验的结果都相同。筛选所留下的子集相同，因而基数也相同。完整证明由 Lean 内核检查。
 :::
 
-审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款：递推式 $x_{n+1}=[x_n,x_{n-1},x_n]$ 不用坐标、角度、求导或外部原点，就把单步关系延拓成精确幂轨道 $b^0,b^1,b^2,\dots$。在单位四元数的球面模型中，它还给出沿同一大圆的等步长离散测地轨道。此处须区分三个层次：有号有理单位四元数以 $[a,b,c]=a\bar bc$ 严格满足流群等式；`ProjTernion` 以同一公式的射影类计算，消去与外结合按射线等价理解（见 [@thm-ch03-quaternion-norm-and-heap-laws]）；未归一化的非零整数代表元则只保证乘积仍非零，其整数计算满足 $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$，不能据此把代表元层面的等价写成相等。
+审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款：递推式 $x_{n+1}=[x_n,x_{n-1},x_n]$ 不用坐标、角度、求导或外部原点，就把单步关系延拓成精确幂轨道 $b^0,b^1,b^2,\dots$。在单位四元数的球面模型中，它还给出沿同一大圆的等步长离散测地轨道。此处须区分三个层次：有号有理单位四元数以 $[a,b,c]=a\bar bc$ 严格满足流群等式，正负号也计入（[`signed_group_and_heap_laws`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/SignedGroup.signed_group_and_heap_laws)，严格端公理为 `[]`，官方端记有 `propext`）；`ProjTernion` 以同一公式的射影类计算，消去与外结合按射线等价理解（见 [@thm-ch03-quaternion-norm-and-heap-laws]）；未归一化的非零整数代表元则只保证乘积仍非零，其整数计算满足 $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$，不能据此把代表元层面的等价写成相等。
 
 在有号单位层，$\mathbf i=(0,1,0,0)$、$\mathbf j=(0,0,1,0)$、$\mathbf1=(1,0,0,0)$ 给出 $[\mathbf i,\mathbf1,\mathbf j]=+\mathbf k\ne-\mathbf k=[\mathbf j,\mathbf1,\mathbf i]$。射影层却把这两个输出认作同一射线，因此这组三元组不是射影非交换性的见证。射影层可改取 $a=1+\mathbf i,c=1+\mathbf j$：两个次序的整数输出为 $(1,1,1,1)$ 与 $(1,1,1,-1)$，不成非零比例，才给出不同的射影类（见 [@thm-ch03-phalf-qhalf-noncommutative]）。无原点与非交换性在两层均有精确意义，但所比较的相等关系不同。
 
@@ -559,7 +561,7 @@ $$
 
 这里的 $G^{\mathrm{proj}}_{10}$ 仍是有理矩阵。任意有理矩阵在 $\mathbb Q$ 与 $\mathbb R$ 上的秩相同，因为秩等于最大非零子式的阶数，而有理行列式嵌入实数后是否为零不变。因此上述实正交基计算确实给出有理秩十；也可直接在有理基 $E_{ii},E_{ij}+E_{ji}$ 中检查独立性。
 
-一旦再追加第十一条体对角射线 $p_{11} = (1, 1, 1, 1)$，因 $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$ 严格落入前十枚投影阵的线性张成之内，十一阶射影格拉姆行列式必然归零：$\det G^{\mathrm{proj}}_{11} = 0$。这就严格确立了 `ProjTernion` 的射影核特征秩恰为 $10$（手工推导）。实载体上的对应结论已由 Lean 验证：在实单位四元数模 $\pm1$ 上取读数 $\langle x,y\rangle^2$，它能写成 $r$ 维欧氏特征内积，当且仅当 $r\ge10$（[`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)）。
+一旦再追加第十一条体对角射线 $p_{11} = (1, 1, 1, 1)$，因 $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$ 严格落入前十枚投影阵的线性张成之内，十一阶射影格拉姆行列式必然归零：$\det G^{\mathrm{proj}}_{11} = 0$。这就确立了 `ProjTernion` 的射影核特征秩恰为 $10$。对应的冻结声明允许两侧用不同的函数：在非零整四元组上，$\kappa_{\mathrm{proj}}(p,q)$ 能写成 $m$ 项有理值函数乘积之和 $\sum_k f_k(p)g_k(q)$，当且仅当 $m\ge10$（[`projective_fidelity_rank_ten`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/KernelRank.projective_fidelity_rank_ten)，严格端公理为 `[]`，官方端记有 `propext`）。上面的迹公式给出两侧共用投影坐标的写法，它与格拉姆行列式的数值是手工推导。实载体上的对应结论也由 Lean 验证：在实单位四元数模 $\pm1$ 上取读数 $\langle x,y\rangle^2$，它能写成 $r$ 维欧氏特征内积，当且仅当 $r\ge10$（[`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)）。
 
 ### 4.3.2 本原毕达哥拉斯旋量 PythSpinor、球极凯莱提升与秩 5 锁死
 
@@ -587,7 +589,7 @@ $$
    $$
 :::
 
-恒等式 $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^2 s = (a^2 + s)^2$ 保证了 $\Phi(a, b, c, d)$ 的像点无一例外地落在 `PythSpinor` 中。反之，对任意不等于南极 $(-1, 0, 0, 0;\, 1)$ 的旋量 $(w, x, y, z;\, r)$（故 $r + w > 0$），取 $(a, b, c, d) = (r + w, x, y, z)$ 立得 $s = r^2 - w^2 = (r - w)(r + w)$，从而 $a^2 - s = 2w(r + w)$、$a^2 + s = 2r(r + w)$，约分后精确还原 $(w, x, y, z;\, r)$；而任意满足 $a = 0$ 的非零输入均映至南极 $(-1, 0, 0, 0;\, 1)$，因此 $\Phi$ 满射覆盖整座有理单位球面 $S^3(\mathbb{Q})$（手工推导）。
+恒等式 $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^2 s = (a^2 + s)^2$ 保证了 $\Phi(a, b, c, d)$ 的像点无一例外地落在 `PythSpinor` 中。反之，对任意不等于南极 $(-1, 0, 0, 0;\, 1)$ 的旋量 $(w, x, y, z;\, r)$（故 $r + w > 0$），取 $(a, b, c, d) = (r + w, x, y, z)$ 立得 $s = r^2 - w^2 = (r - w)(r + w)$，从而 $a^2 - s = 2w(r + w)$、$a^2 + s = 2r(r + w)$，约分后精确还原 $(w, x, y, z;\, r)$；而任意满足 $a = 0$ 的非零输入均映至南极 $(-1, 0, 0, 0;\, 1)$，因此 $\Phi$ 满射覆盖整座有理单位球面 $S^3(\mathbb{Q})$（[`cayley_lift_surjective`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CayleyLiftFibers.cayley_lift_surjective)）。两个非零输入何时得到同一枚旋量也能说准：当且仅当它们在同一条有理射线上，或者两者的 $a$ 都为零（[`cayley_lift_fibers`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CayleyLiftFibers.cayley_lift_fibers)）。两条声明按所代表的单位四元数比较旋量，不要求约分；严格端公理为 `[]`，官方端记有 `propext`。
 
 令 $v_i = p_i / r_i \in S^3(\mathbb{Q})$，有号旋量核立即可写成五维有理空间 $\mathbb{Q}^5$ 中的线性内积：
 
@@ -595,7 +597,7 @@ $$
 \kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5}.
 $$
 
-把 $(1, v_i)$ 排成矩阵 $V$ 的第 $i$ 行，任何有限个旋量的格拉姆矩阵就写成 $\frac{1}{2}VV^{\top}$。$V$ 只有五列，所以这些格拉姆矩阵的秩普遍封顶于 **$5$**（由五维公式再走一步的手工推导；同一读数在全体实单位四元数上的五维特征表示见 [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)）。
+把 $(1, v_i)$ 排成矩阵 $V$ 的第 $i$ 行，任何有限个旋量的格拉姆矩阵就写成 $\frac{1}{2}VV^{\top}$。$V$ 只有五列，所以这些格拉姆矩阵的秩普遍封顶于 **$5$**。这个数也不能再小：在全体有理单位旋量上，$\kappa_{\mathrm{spin}}$ 能写成 $m$ 项有理值函数乘积之和，当且仅当 $m\ge5$（[`signed_fidelity_rank_five`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/KernelRank.signed_fidelity_rank_five)，严格端公理为 `[]`，官方端记有 `propext`）。同一读数在全体实单位四元数上的五维特征表示见 [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)。
 
 同一个分解还把每个加权能量变成平方和。取 $\mathbf 1, -\mathbf 1, \mathbf i$ 三枚旋量，权重依次为 $1, 1, -2$。逐对相加，对角项给出 $1 + 1 + 4 = 6$，$\pm\mathbf 1$ 之间读数为 $0$，它们与 $\mathbf i$ 的读数都是 $\frac{1}{2}$，两对合计 $-4$，能量为 $2$。改用平方和只需看五个总和：权重和、标量部、$\mathbf j$ 部与 $\mathbf k$ 部都是 $0$，$\mathbf i$ 部是 $-2$，于是 $\frac{1}{2}(-2)^2 = 2$。再把 $\mathbf i$ 的权重拆成 $\pm\mathbf i$ 各 $-1$，五个总和全部归零，能量也归零。非零权重能给出零能量，却给不出负能量。
 
@@ -738,36 +740,43 @@ $$
 
 ## 4.4 旋量射线核、霍普夫投影与双侧两点齐性
 
-当有理载体 `PythSpinor` 经单向嵌入投入连续单位四元数群 $\mathrm{Sp}(1) = \{q \in \mathbb{H} : \lVert q\rVert = 1\}$ 时，上面构造的代数结构与量子力学的复二维旋量、布洛赫球面霍普夫纤维以及整个三维球面的等距对称群严丝合缝地咬合在一起。以下冻结定理把三条核心纽带钉死在内核层面上。它们都建立在 Mathlib 的实四元数上，不属于零公理层：前两款所引声明的冻结行记有 `propext`、`Classical.choice` 和 `Quot.sound`；第 3 款所引声明的冻结行没有公理测量，以这三条标准公理为许可上界。
+上面构造的代数结构与量子力学的复二维旋量、布洛赫球面霍普夫纤维以及整个三维球面的双侧对称群严丝合缝地咬合在一起，而且不必先把有理载体 `PythSpinor` 投入连续单位四元数群。以下冻结定理把三条核心纽带钉死在内核层面上。前两款是任意交换环上的多项式恒等式，不除以 $2$，也不要求模方为 $1$；第 3 款在有理单位旋量上陈述。四条声明的严格端公理都是 `[]`；官方端在前两款为 `[]`，在第 3 款记有 `propext`。
 
-::: {.theorem #thm-ch04-ray-kernel-hopf-and-homogeneity title="旋量射线核的玻恩权重与霍普夫等同，及双侧平移两点齐性" lean="D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq"}
-在单位四元数群 $\mathrm{Sp}(1) \subset \mathbb{H}$ 上取标准实内积 $\langle -, -\rangle$ 与旋量比较读数 $\kappa(x, y) := \frac{1 + \langle x, y\rangle}{2}$。定义霍普夫像 $h(x) := x\,\mathbf{i}\,\bar{x}$、两项射线核
+::: {.theorem #thm-ch04-ray-kernel-hopf-and-homogeneity title="旋量射线核的玻恩权重与霍普夫等同，及双侧平移两点齐性" lean="D5/S3/Quantum/Algebra/Comparison/RingRayKernel.ray_kernel_eq_spinor_pairing D5/S3/Quantum/Algebra/Comparison/RingRayKernel.spinor_projection_laws D5/S3/Quantum/Algebra/Comparison/RingRayKernel.two_ray_kernel_eq_hopf D5/S3/Quantum/AURICOmega/RationalSpinor/TwoSidedMotion.kappa_spin_eq_iff_motion"}
+设 $\mathcal{A}$ 为任意交换环（载体取在最低宇宙层，即 Lean 中的 `Type`），$\mathbb{H}(\mathcal{A})$ 为坐标取自 $\mathcal{A}$ 的四元数，$\langle -, -\rangle$ 为坐标点积，$\lVert x\rVert^2 = \langle x, x\rangle$。定义霍普夫像 $h(x) := x\,\mathbf{i}\,\bar{x}$、两项射线核
 
 $$
-R(x, y) := \bigl(2\kappa(x, y) - 1\bigr)^2 + \bigl(2\kappa(x, y\,\mathbf{i}) - 1\bigr)^2,
+R(x, y) := \langle x, y\rangle^2 + \langle x, y\,\mathbf{i}\rangle^2,
 $$
 
-以及实线性等距双射 $s : \mathbb{H} \to \mathbb{C}^2$，$s(q_0 + q_1\mathbf{i} + q_2\mathbf{j} + q_3\mathbf{k}) := (q_0 + q_1\hat{\mathbf{i}},\; -q_2 + q_3\hat{\mathbf{i}})$（$\hat{\mathbf{i}}$ 为复虚单位），记 $P_v := v v^*$ 为复二维秩一投影矩阵。则对一切 $x, y, x', y' \in \mathrm{Sp}(1)$：
+以及旋量 $s(q_0 + q_1\mathbf{i} + q_2\mathbf{j} + q_3\mathbf{k}) := (q_0 + q_1\hat{\mathbf{i}},\; -q_2 + q_3\hat{\mathbf{i}})$，其两个分量是实部与虚部取自 $\mathcal{A}$ 的复数（$\hat{\mathbf{i}}^2 = -1$）。记 $P_v := v v^*$，不除以模方。
 
-1. **旋量玻恩权重等同**（[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)）：对任意 $q \in \mathbb{H}$ 有 $s(q\,\mathbf{i}) = \hat{\mathbf{i}}\,s(q)$，秩一投影 $P_{s(x)}$ 的布洛赫向量等于 $\bigl(h(x)_{\mathbf{k}},\, h(x)_{\mathbf{j}},\, h(x)_{\mathbf{i}}\bigr)$，射线核等于复旋量内积模平方 $R(x, y) = \lvert\langle s(x), s(y)\rangle_{\mathbb{C}}\rvert^2$，并在复数嵌入下等于玻恩配对权重 $\operatorname{Tr}(P_{s(y)} P_{s(x)})$；
-2. **霍普夫球面内积等同**（[`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)）：
-
-   $$
-   R(x, y) = \frac{1 + \langle h(x), h(y)\rangle}{2};
-   $$
-
-3. **双侧平移两点齐性**（[`exists_mul_mul_eq_of_kappa_eq`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq)）：若 $\kappa(x, y) = \kappa(x', y')$，则存在单位四元数 $p, q \in \mathrm{Sp}(1)$ 使得双侧平移 $z \mapsto p z q$ 同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$：
+1. **旋量配对与投影**（[`ray_kernel_eq_spinor_pairing`](lean:D5/S3/Quantum/Algebra/Comparison/RingRayKernel.ray_kernel_eq_spinor_pairing)、[`spinor_projection_laws`](lean:D5/S3/Quantum/Algebra/Comparison/RingRayKernel.spinor_projection_laws)）：对一切 $x, y \in \mathbb{H}(\mathcal{A})$ 有 $s(x\,\mathbf{i}) = \hat{\mathbf{i}}\,s(x)$；矩阵 $P_{s(x)}$ 是厄米的，$\operatorname{Tr} P_{s(x)} = \lVert x\rVert^2$，$P_{s(x)}^2 = \lVert x\rVert^2 P_{s(x)}$；并且
 
    $$
-   p x q = x', \qquad p y q = y'.
+   R(x, y) = \lvert\langle s(x), s(y)\rangle\rvert^2 = \operatorname{Tr}(P_{s(x)} P_{s(y)}).
+   $$
+
+2. **霍普夫内积等同**（[`two_ray_kernel_eq_hopf`](lean:D5/S3/Quantum/Algebra/Comparison/RingRayKernel.two_ray_kernel_eq_hopf)）：对一切 $x, y \in \mathbb{H}(\mathcal{A})$，$h(x)$ 是纯虚四元数，$\lVert h(x)\rVert^2 = \lVert x\rVert^4$，并且
+
+   $$
+   2R(x, y) = \lVert x\rVert^2\lVert y\rVert^2 + \langle h(x), h(y)\rangle.
+   $$
+
+3. **有理单位旋量的双侧两点齐性**（[`kappa_spin_eq_iff_motion`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/TwoSidedMotion.kappa_spin_eq_iff_motion)）：对任意有理单位四元数 $x, y, x', y'$（以 `PythSpinor` 表示），$\kappa_{\mathrm{spin}}(x, y) = \kappa_{\mathrm{spin}}(x', y')$，当且仅当存在整四元数 $p, q$ 与非零整数 $c$，满足 $\lVert p\rVert^2\lVert q\rVert^2 = c^2$，且双侧运动 $z \mapsto \frac{1}{c}\,p z q$ 同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$：
+
+   $$
+   \frac{1}{c}\,p x q = x', \qquad \frac{1}{c}\,p y q = y'.
    $$
 :::
 
 ::: {.proof}
-第 1、2 款的核心恒等式均为逐分量四次多项式展开：由 $2\kappa(x, y) - 1 = \langle x, y\rangle$ 知 $R(x, y) = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2$；展开四元数坐标验证 $s(q\mathbf{i}) = \hat{\mathbf{i}}\,s(q)$ 以及 $\lvert\langle s(x), s(y)\rangle_{\mathbb{C}}\rvert^2 = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \operatorname{Tr}(P_{s(y)} P_{s(x)})$，同时验证齐次四元数恒等式 $\langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \frac{1}{2}(\lVert x\rVert^2\lVert y\rVert^2 + \langle x\mathbf{i}\bar{x}, y\mathbf{i}\bar{y}\rangle)$，代入单位范数即得霍普夫形式。第 3 款记 $u := \bar{x}y$ 与 $u' := \bar{x}'y'$。由 $\kappa(x, y) = \kappa(x', y')$ 知 $\operatorname{Re}(u) = \langle x, y\rangle = \langle x', y'\rangle = \operatorname{Re}(u')$，故纯虚部满足 $\lVert\operatorname{Im}(u)\rVert = \lVert\operatorname{Im}(u')\rVert$。三维球面上的伴随旋转传递作用给出单位四元数 $c \in \mathrm{Sp}(1)$ 使 $c u \bar{c} = u'$；取 $p := x' c \bar{x}$ 与 $q := \bar{c}$，直接乘开即得 $p x q = x' c \bar{c} = x'$ 与 $p y q = x' c u \bar{c} = x' u' = y'$。完整证明由 Lean 内核检查。
+第 1、2 款都是坐标的多项式恒等式，逐分量展开即得，只用到交换环的定律。第 3 款记 $u := y\bar{x}$ 与 $u' := y'\bar{x}'$。两个读数相等给出 $\operatorname{Re}(u) = \langle x, y\rangle = \langle x', y'\rangle = \operatorname{Re}(u')$，而 $u, u'$ 的模方都是 $1$，故虚部等长，于是有非零整四元数 $p$ 使 $p u = u' p$。取 $q$ 为 $\bar{x}\,\bar{p}\,x'$ 清去分母后的整四元数，便有 $p x q$ 与 $x'$、$p y q$ 与 $y'$ 成同一整数比例 $c$。反向由 $\langle p x q, p y q\rangle = \lVert p\rVert^2\lVert q\rVert^2\langle x, y\rangle$ 得到。完整证明由 Lean 内核检查。
 :::
 
-第 3 款的反向同样成立：双侧平移 $z \mapsto pzq$ 总保持 $\kappa$（[`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)，同样建立在 Mathlib 上，冻结行没有公理测量，以三条标准公理为许可上界）。因此 $\kappa(x, y) = \kappa(x', y')$ 当且仅当某个双侧平移同时把 $x$ 映至 $x'$、把 $y$ 映至 $y'$，$\kappa$ 的值完全分类了点对在双侧平移下的轨道。
+第 2 款取 $\lVert x\rVert = \lVert y\rVert = 1$ 并除以 $2$，便得到球面上的写法 $R(x, y) = \frac{1 + \langle h(x), h(y)\rangle}{2}$。以 $\kappa(x, y) := \frac{1 + \langle x, y\rangle}{2}$ 记实单位四元数群 $\mathrm{Sp}(1) = \{q \in \mathbb{H} : \lVert q\rVert = 1\}$ 上的旋量读数，此时 $R(x, y) = (2\kappa(x, y) - 1)^2 + (2\kappa(x, y\,\mathbf{i}) - 1)^2$。在这一实载体上另有冻结定理：秩一投影 $P_{s(x)}$ 的布洛赫向量等于 $\bigl(h(x)_{\mathbf{k}},\, h(x)_{\mathbf{j}},\, h(x)_{\mathbf{i}}\bigr)$，射线核等于玻恩配对权重 $\operatorname{Tr}(P_{s(y)} P_{s(x)})$（[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)、[`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)）；$\kappa(x, y) = \kappa(x', y')$ 时，存在单位四元数 $p, q \in \mathrm{Sp}(1)$ 使 $p x q = x'$ 且 $p y q = y'$（[`exists_mul_mul_eq_of_kappa_eq`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq)），反过来双侧平移 $z \mapsto pzq$ 总保持 $\kappa$（[`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul)）。因此无论在有理单位旋量上还是在实单位四元数上，读数的值都完全分类了点对在双侧运动下的轨道。这四条实载体上的声明建立在 Mathlib 上：前两条的冻结行记有 `propext`、`Classical.choice` 和 `Quot.sound`，后两条的冻结行没有公理测量，以这三条标准公理为许可上界。
+
+有理情形的整因子 $p, q$ 不能总换成有理单位四元数，相乘的模方是完全平方，单个模方却未必（手工推导）。取 $x = x' = \mathbf 1$、$y = \frac{1}{5}(3 + 4\mathbf{i})$、$y' = \frac{3}{5} + \frac{4}{15}(\mathbf{i} + 2\mathbf{j} + 2\mathbf{k})$，两个读数都是 $\frac{4}{5}$。$p = 2 - \mathbf{j} + \mathbf{k}$、$q = \bar{p}$、$c = 6$ 就把 $(x, y)$ 送到 $(x', y')$。假若另有有理单位的 $p, q$ 满足 $pxq = x'$、$pyq = y'$，前一式给出 $q = \bar{p}$，后一式要求 $p$ 把 $\mathbf{i}$ 转到 $\frac{1}{3}(\mathbf{i} + 2\mathbf{j} + 2\mathbf{k})$，这样的有理四元数都形如 $(2 - \mathbf{j} + \mathbf{k})(\lambda + \mu\mathbf{i})$，模方为 $6(\lambda^2 + \mu^2)$。它等于 $1$ 便迫使 $6 = (6\lambda)^2 + (6\mu)^2$，而 $6$ 不是两个有理数的平方和。在实单位四元数里，$p = (2 - \mathbf{j} + \mathbf{k})/\sqrt{6}$ 就可以。
 
 在有理单位旋量上，双侧作用可以直接在 [@thm-ch04-spinor-five-squares] 的六个坐标上执行。对任意 $h \in \mathbb{Q}^6$，前两个坐标不动；后四个坐标两两取和、差，还原成有理四元数 $q$，换成 $a q \bar b$，再两两取和、差的一半写回。记这个操作为 $A_{a, b}$，则对一切 $a, b, u : \mathrm{PythSpinor}$ 与一切 $h, h' \in \mathbb{Q}^6$ 有（[`bilateral_action_preserves_dot`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.bilateral_action_preserves_dot)）
 
@@ -775,7 +784,7 @@ $$
 A_{a, b}F(u) = F(a u \bar b), \qquad A_{a, b}h \cdot A_{a, b}h' = h \cdot h' .
 $$
 
-例如 $a = \mathbf i$、$b = \mathbf j$ 把 $u = \mathbf 1$ 送到 $-\mathbf k$，坐标从 $\bigl(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, 0, 0\bigr)$ 变为 $\bigl(\frac{1}{2}, \frac{1}{2}, 0, 0, -\frac{1}{2}, \frac{1}{2}\bigr)$，两者的自点积都是 $1$。第二式对全部六维有理向量成立，不限于旋量的坐标。两式与 [@thm-ch04-spinor-five-squares] 第 3 款合用，便得 $\kappa_{\mathrm{spin}}(a u \bar b, a t \bar b) = \kappa_{\mathrm{spin}}(u, t)$（手工推导）。这条声明的严格端公理为 `[]`，官方端记有 `propext`；它只谈有理旋量，与上面实载体上的 `kappa_mul_mul` 并列。
+例如 $a = \mathbf i$、$b = \mathbf j$ 把 $u = \mathbf 1$ 送到 $-\mathbf k$，坐标从 $\bigl(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, 0, 0\bigr)$ 变为 $\bigl(\frac{1}{2}, \frac{1}{2}, 0, 0, -\frac{1}{2}, \frac{1}{2}\bigr)$，两者的自点积都是 $1$。第二式对全部六维有理向量成立，不限于旋量的坐标。两式与 [@thm-ch04-spinor-five-squares] 第 3 款合用，便得 $\kappa_{\mathrm{spin}}(a u \bar b, a t \bar b) = \kappa_{\mathrm{spin}}(u, t)$；这条不变性也有自己的声明 [`kappa_spin_two_sided_invariant`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/TwoSidedMotion.kappa_spin_two_sided_invariant)，右侧因子可取任意有理单位旋量。两条声明的严格端公理为 `[]`，官方端记有 `propext`；它们只谈有理旋量，与实载体上的 `kappa_mul_mul` 并列。
 
 读者可以在下方交互实验卡中亲手拨动球极—凯莱提升 $\Phi(a, b, c, d)$ 的整数输入并逐拍推进 `g120_spin = (1, 1, 1, 1; 2)` 的六拍 $720^\circ$ 双覆叠轨道（[@thm-ch04-g120-spin-six-beat-orbit]）：实时核验每枚提升旋量均严丝合缝地满足毕达哥拉斯模方方程 $w^2 + x^2 + y^2 + z^2 = r^2$，并在第 $3$ 拍（空间旋转满 $360^\circ$）直观看到有号旋量核跌至 $\kappa_{\mathrm{spin}} = 0$ 而二次核桥 $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ 已折回 $1$，直至第 $6$ 拍（$720^\circ$）才真正闭环回归 $+1$。
 
@@ -783,7 +792,7 @@ $$
 **有理球极—凯莱提升 $\Phi(a, b, c, d)$ 与 `g120_spin = (1, 1, 1, 1; 2)` 的六拍 $720^\circ$ 双覆叠实验。** 实时调节整数输入 $(a, b, c, d)$ 观察提升像落于有理三维球面 $S^3(\mathbb{Q})$，并逐拍推进 `g120_spin` 追踪有号旋量核序列 $\kappa_{\mathrm{spin}} = \frac{3}{4}, \frac{1}{4}, 0, \frac{1}{4}, \frac{3}{4}, 1$ 与射影二次桥 $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ 的分合；证明见 [@thm-ch04-pythspinor-lift-and-quadratic-bridge]，轨道算表见 [@ex-ch04-rank10-rank5-and-720-orbit]。
 :::
 
-两点齐性只断言有一个双侧平移搬运点对，它的两个因子在实单位四元数里取。若只要把一个整系数四元数 $n$ 转向另一个整系数四元数 $p$，旋子可以直接写出来：分子全是整数，最后只除以一个整数 $D$。只要 $D\ne0$，两者等长时，它恰好把 $n$ 送到 $p$；不等长时，$n$ 的像与 $p$ 之间差一个沿 $n+p$ 方向的精确余项。几何上只需两面镜子：先对垂直于 $n$ 的超平面反射，再对垂直于 $n+p$ 的超平面反射。两次反射合成一次转动，转动平面由 $n$ 与 $n+p$ 张成，转角是两者夹角的两倍；两者共线时就是恒等映射。当 $n$ 与 $p$ 等长时，$n+p$ 平分它们的夹角，转动便恰好把 $n$ 送到 $p$。设 $n\ne0$、$n+p\ne0$，把两次反射写成四元数乘法，得到 $q\mapsto(n+p)\,\bar n\,q\,\bar n\,(n+p)/D$，其中 $D=\lVert n\rVert^2\lVert n+p\rVert^2$（手工推导）。左右两个因子就是下面的 $L$ 与 $\Lambda$。
+两点齐性只断言有双侧运动搬运点对，没有给出因子的公式。若只要把一个整系数四元数 $n$ 转向另一个整系数四元数 $p$，旋子可以直接写出来：分子全是整数，最后只除以一个整数 $D$。只要 $D\ne0$，两者等长时，它恰好把 $n$ 送到 $p$；不等长时，$n$ 的像与 $p$ 之间差一个沿 $n+p$ 方向的精确余项。几何上只需两面镜子：先对垂直于 $n$ 的超平面反射，再对垂直于 $n+p$ 的超平面反射。两次反射合成一次转动，转动平面由 $n$ 与 $n+p$ 张成，转角是两者夹角的两倍；两者共线时就是恒等映射。当 $n$ 与 $p$ 等长时，$n+p$ 平分它们的夹角，转动便恰好把 $n$ 送到 $p$。设 $n\ne0$、$n+p\ne0$，把两次反射写成四元数乘法，得到 $q\mapsto(n+p)\,\bar n\,q\,\bar n\,(n+p)/D$，其中 $D=\lVert n\rVert^2\lVert n+p\rVert^2$（手工推导）。左右两个因子就是下面的 $L$ 与 $\Lambda$。
 
 ::: {.theorem #thm-ch04-integer-normal-rotor title="整系数双侧旋子：等距、端点误差与切方向" lean="D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot"}
 对任意整系数四元数 $n,p$，记
@@ -820,14 +829,14 @@ $L=(n+p)\bar n$、$\Lambda=\bar n(n+p)$，模方的乘法性给出前两款。�
 3. **不等长**：取 $n=(1,0,0,0)$、$p=(1,1,1,0)$，模方为 $1$ 与 $3$，$D=6$。算得 $N(n)=(2,4,4,0)=6p+1\cdot(1-3)(2,1,1,0)$。除以 $6$ 得 $\bigl(\frac13,\frac23,\frac23,0\bigr)$，仍是单位长，方向却不是 $p$。$p$ 方向的单位向量含 $\sqrt3$，有理等距到不了那里。
 :::
 
-这里的 $\Lambda$ 与 4.2 节的单步因子互为共轭：从 $n$ 走到 $p$ 时，$\bar \Lambda=\lVert n\rVert^2+\bar pn$。那里的闭合词，就是把这样的旋子因子沿环路逐个乘起来。这五条声明的公理记录与 4.2 节那两条相同：严格端为 `[]`，官方端记有 `propext`。它们处理整系数坐标，与上面实单位四元数上的齐性定理并列，各自单独成立。
+这里的 $\Lambda$ 与 4.2 节的单步因子互为共轭：从 $n$ 走到 $p$ 时，$\bar \Lambda=\lVert n\rVert^2+\bar pn$。那里的闭合词，就是把这样的旋子因子沿环路逐个乘起来。这五条声明的公理记录与 4.2 节那两条相同：严格端为 `[]`，官方端记有 `propext`。它们搬运的是单个整系数向量，与上面搬运点对的齐性定理并列，各自单独成立。
 
 ::: {.remark #rem-ch04-double-cover-summary title="三层核函数对照与向第五章的过渡"}
-有号核 $\kappa_{\mathrm{spin}}=(1+\langle v_1,v_2\rangle)/2$ 区分 $+v$ 与 $-v$，在有理单位旋量上特征秩为 $5$。平方核通过 $\kappa_{\mathrm{proj}}=(2\kappa_{\mathrm{spin}}-1)^2$ 识别两枚旋量的射线，并延伸到全部有理射影旋转，特征秩为 $10$。本节的霍普夫投影和双侧两点齐性使用实单位四元数。在这一实载体上，对相位圆的两项平方求和便得到 $S^2$ 上的霍普夫—玻恩射线核。第五章回到有理坐标，分别构造普通凯莱图和有理单位旋量的双卡乘法。见[第五章](ch05-rational-cayley-rotations.md)。
+有号核 $\kappa_{\mathrm{spin}}=(1+\langle v_1,v_2\rangle)/2$ 区分 $+v$ 与 $-v$，在有理单位旋量上特征秩为 $5$。平方核通过 $\kappa_{\mathrm{proj}}=(2\kappa_{\mathrm{spin}}-1)^2$ 识别两枚旋量的射线，并延伸到全部有理射影旋转，特征秩为 $10$。本节的霍普夫恒等式对任意交换环上的四元数成立；取实单位四元数时，对相位圆的两项平方求和便得到 $S^2$ 上的霍普夫—玻恩射线核。双侧两点齐性在有理单位旋量上用整因子表述，在实单位四元数上可用单位因子。第五章继续使用有理坐标，分别构造普通凯莱图和有理单位旋量的双卡乘法。见[第五章](ch05-rational-cayley-rotations.md)。
 :::
 
 最后，下面这部短片沿本章的路线重走一遍：从没有原点的三元迁移出发，经过利雅三元曲率与秩 $10$、秩 $5$ 的分离，走到 $720^\circ$ 双覆叠与霍普夫投影。
 
 ::: {.film src="addition-without-an-origin"}
-**平直加法离不开原点，三元括号 $[a, b, c] = a\bar{b}c$ 却不需要：它的反射之路走出六拍 $720^\circ$ 轨道（2 分 45 秒）。** 平面格点上，从跳动的琥珀色原点 $O$ 量出的品红点 $a + b$ 随之移动，青色点 $a - b + c = (1, 4)$ 纹丝不动；$\lvert i + j\rvert^2 = 2$ 刺破单位圆，$[1 + i, 1 + j, k] = (1, -1, -1, 1)$ 的模方为 $4 = 2 \cdot 2 \cdot 1$，$[i, 1, j] = k$ 而 $[j, 1, i] = -k$（屏幕计算）；绿色标签对应 [@thm-ch04-anchored-heap-and-reflection] 的定基群分解。取 $\mathbf{u} = (1, 1, 0)$、$\mathbf{v} = (1, 0, 2)$、$\mathbf{w} = (0, 1, 1)$，品红的 $\frac{1}{2}[\mathbf{u}, \mathbf{v}]$ 垂直于两者，琥珀色的 $\{\mathbf{u}, \mathbf{v}, \mathbf{w}\} = (-1, -2, 2)$，轮换和为零，$\langle\{\mathbf{u}, \mathbf{v}, \mathbf{u}\}, \mathbf{v}\rangle = 9$ 等于面积平方（[@ex-ch04-lie-triple-sectional-curvature]）；绿色标签对应 [@thm-ch04-lie-triple-axioms] 的比安基恒等式与 [@thm-ch04-lie-triple-sectional-curvature] 的 $K \equiv 1$。青色方阵给出 $\det G^{\mathrm{proj}}_{10} = \frac{1}{64}$，品红方阵给出 $\det G^{\mathrm{spin}}_5 = \frac{1}{32}$，琥珀色的第十一条射线与第六枚旋量使行列式归零（屏幕计算）；绿色标签对应 [@thm-ch04-pythspinor-lift-and-quadratic-bridge] 的二次核桥。大圆上的反射之路 $x_{n+2} = [x_{n+1}, x_n, x_{n+1}]$ 从 $e$ 经 $g = (1, 1, 1, 1;\, 2)$ 走出 $g^0$ 至 $g^6$，品红的 $x_3 = (-1, 0, 0, 0;\, 1)$ 是对径点；立方体每拍绕体对角线转 $120^\circ$，品红柱 $\kappa_{\mathrm{spin}} = \frac{3}{4}, \frac{1}{4}, 0, \frac{1}{4}, \frac{3}{4}, 1$ 与青色柱 $\kappa_{\mathrm{proj}} = \frac{1}{4}, \frac{1}{4}, 1, \frac{1}{4}, \frac{1}{4}, 1$ 并排（[@ex-ch04-rank10-rank5-and-720-orbit]）；绿色标签对应 [@thm-ch04-anchored-heap-and-reflection] 的反射幂次律与 [@thm-ch04-g120-spin-six-beat-orbit]。最后在实单位四元数上，$e$ 与 $g$ 的射线核按两种算法都是 $\frac{1}{2}$，霍普夫像 $i$ 与琥珀色的 $j$ 互相垂直，$p = i$、$q = -i$ 把 $(e, g)$ 搬到 $(e, \frac{1}{2}(1, 1, -1, -1))$（屏幕计算）；绿色标签对应 [@thm-ch04-ray-kernel-hopf-and-homogeneity]，“没有哪个点是特殊的”是对齐性的诠释（紫色）。
+**平直加法离不开原点，三元括号 $[a, b, c] = a\bar{b}c$ 却不需要：它的反射之路走出六拍 $720^\circ$ 轨道（2 分 45 秒）。** 平面格点上，从跳动的琥珀色原点 $O$ 量出的品红点 $a + b$ 随之移动，青色点 $a - b + c = (1, 4)$ 纹丝不动；$\lvert i + j\rvert^2 = 2$ 刺破单位圆，$[1 + i, 1 + j, k] = (1, -1, -1, 1)$ 的模方为 $4 = 2 \cdot 2 \cdot 1$，$[i, 1, j] = k$ 而 $[j, 1, i] = -k$（屏幕计算）；绿色标签对应 [@thm-ch04-anchored-heap-and-reflection] 的定基群分解。取 $\mathbf{u} = (1, 1, 0)$、$\mathbf{v} = (1, 0, 2)$、$\mathbf{w} = (0, 1, 1)$，品红的 $\frac{1}{2}[\mathbf{u}, \mathbf{v}]$ 垂直于两者，琥珀色的 $\{\mathbf{u}, \mathbf{v}, \mathbf{w}\} = (-1, -2, 2)$，轮换和为零，$\langle\{\mathbf{u}, \mathbf{v}, \mathbf{u}\}, \mathbf{v}\rangle = 9$ 等于面积平方（[@ex-ch04-lie-triple-sectional-curvature]）；绿色标签对应 [@thm-ch04-lie-triple-axioms] 的比安基恒等式与 [@thm-ch04-lie-triple-sectional-curvature] 的 $K \equiv 1$。青色方阵给出 $\det G^{\mathrm{proj}}_{10} = \frac{1}{64}$，品红方阵给出 $\det G^{\mathrm{spin}}_5 = \frac{1}{32}$，琥珀色的第十一条射线与第六枚旋量使行列式归零（屏幕计算）；绿色标签对应 [@thm-ch04-pythspinor-lift-and-quadratic-bridge] 的二次核桥。大圆上的反射之路 $x_{n+2} = [x_{n+1}, x_n, x_{n+1}]$ 从 $e$ 经 $g = (1, 1, 1, 1;\, 2)$ 走出 $g^0$ 至 $g^6$，品红的 $x_3 = (-1, 0, 0, 0;\, 1)$ 是对径点；立方体每拍绕体对角线转 $120^\circ$，品红柱 $\kappa_{\mathrm{spin}} = \frac{3}{4}, \frac{1}{4}, 0, \frac{1}{4}, \frac{3}{4}, 1$ 与青色柱 $\kappa_{\mathrm{proj}} = \frac{1}{4}, \frac{1}{4}, 1, \frac{1}{4}, \frac{1}{4}, 1$ 并排（[@ex-ch04-rank10-rank5-and-720-orbit]）；绿色标签对应 [@thm-ch04-anchored-heap-and-reflection] 的反射幂次律与 [@thm-ch04-g120-spin-six-beat-orbit]。最后在实单位四元数上，$e$ 与 $g$ 的射线核按两种算法都是 $\frac{1}{2}$，霍普夫像 $i$ 与琥珀色的 $j$ 互相垂直，$p = i$、$q = -i$ 把 $(e, g)$ 搬到 $(e, \frac{1}{2}(1, 1, -1, -1))$（屏幕计算）；绿色标签对应 [@thm-ch04-ray-kernel-hopf-and-homogeneity]，“没有哪个点是特殊的”是对齐性的诠释（紫色）。对应 [@thm-ch04-anchored-heap-and-reflection] 与 [@thm-ch04-ray-kernel-hopf-and-homogeneity] 的绿色标签，片中显示的是建立在 Mathlib 上的声明：`tri_eq_mul_inv_mul` 与 `reflectionSeq_eq_pow` 就实值比较结构陈述，`rayKernel_eq_hopf` 与 `exists_mul_mul_eq_of_kappa_eq` 就实单位四元数陈述。
 :::

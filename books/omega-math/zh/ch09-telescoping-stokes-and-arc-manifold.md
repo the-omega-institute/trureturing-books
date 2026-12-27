@@ -20,7 +20,7 @@
 2. **一般非阿贝尔离散联络与锚定面和乐**：在有限定向三角剖分曲面 $\Sigma$ 的有向边 $e_{ij}$ 上赋予有理单位旋子输运 $\mathbf{U}_{ij} \in S^3(\mathbb{Q})$（满足反向求逆 $\mathbf{U}_{ji} = \mathbf{U}_{ij}^{-1}$），沿路径 $\gamma = (v_0 \to v_1 \to \dots \to v_m)$ 的路径和乐按自右向左复合定义为 $\operatorname{Hol}(\gamma) := \mathbf{U}_{v_{m-1} v_m}\cdots \mathbf{U}_{v_0 v_1}$。给定从边界根点 $r$ 到面元回路起点 $v_k$ 的路径，记其输运为 $\mathbf{P}_{r \to v_k}$。将该面边界回路的和乐 $\mathbf{W}_k$ 拉回根点，得**锚定面和乐** $\widetilde{\mathbf{W}}_k^{(r)} := \mathbf{P}_{r \to v_k}^{-1}\,\mathbf{W}_k\,\mathbf{P}_{r \to v_k}$。
 :::
 
-由法则 I 消去律 $[\mathbf{y}, \mathbf{x}, \mathbf{x}] \equiv \mathbf{y}$ 与结合律，一维与二维精确积分定理无需任何细分极限即刻成立（非阿贝尔流群的整链与面和乐情形为手工推导，其中有理单位四元数的单步消去由 Lean 验证；任意交换加群中的一维链伸缩消去与闭合回路归零则在下节 [@thm-ch09-chain-telescope-and-nilpotency] 中获零公理内核认证）：
+由法则 I 消去律 $[\mathbf{y}, \mathbf{x}, \mathbf{x}] \equiv \mathbf{y}$ 与结合律，一维与二维精确积分定理无需任何细分极限即刻成立（整链折叠与沿给定拼接序列的面和乐公式对任意流群或任意群由 Lean 验证，不要求交换，严格端与官方端的公理记录都是 `[]`；任意交换加群中的一维链伸缩消去与闭合回路归零则在下节 [@thm-ch09-chain-telescope-and-nilpotency] 中获零公理内核认证）：
 
 1. **一维链的零余项伸缩消去**：对任意有限长度 $n$ 的链 $\Gamma = (\mathbf{x}_0, \dots, \mathbf{x}_n)$，归纳假设 $\mathcal{I}_{\mathrm{heap}}(\mathbf{x}_0, \dots, \mathbf{x}_k) = \mathbf{x}_k$，则下一步直接由法则 I 消去：
 
@@ -28,18 +28,18 @@
    \mathcal{I}_{\mathrm{heap}}(\mathbf{x}_0, \dots, \mathbf{x}_k, \mathbf{x}_{k+1}) \;=\; \bigl[\mathbf{x}_{k+1},\; \mathbf{x}_k,\; \mathbf{x}_k\bigr] \;\equiv\; \mathbf{x}_{k+1}.
    $$
 
-   在任意定基群表示中，所有中继节点 $\mathbf{x}_1, \dots, \mathbf{x}_{n-1}$ 经 $(\mathbf{x}_n \bar{\mathbf{x}}_{n-1})(\mathbf{x}_{n-1}\bar{\mathbf{x}}_{n-2})\cdots(\mathbf{x}_1\bar{\mathbf{x}}_0) \equiv \mathbf{x}_n \bar{\mathbf{x}}_0$ 严格成对抵消，不留半点步长残差。
+   于是整链的折叠就是终点（[`chain_fold_eq_last`](lean:D5/S3/Algebra/Heap/ReflectionAndFolding.chain_fold_eq_last)）。若折叠不从 $\mathbf{x}_0$ 而从任意一点 $\mathbf{c}$ 开始，结果是 $[\mathbf{x}_n, \mathbf{x}_0, \mathbf{c}]$，同样只剩两端（[`chain_fold_eq_ends`](lean:D5/S3/Algebra/Heap/ReflectionAndFolding.chain_fold_eq_ends)）。在任意群中，所有中继节点 $\mathbf{x}_1, \dots, \mathbf{x}_{n-1}$ 经 $(\mathbf{x}_n \bar{\mathbf{x}}_{n-1})(\mathbf{x}_{n-1}\bar{\mathbf{x}}_{n-2})\cdots(\mathbf{x}_1\bar{\mathbf{x}}_0) \equiv \mathbf{x}_n \bar{\mathbf{x}}_0$ 严格成对抵消，不留半点步长残差（[`chain_steps_telescope`](lean:D5/S3/Algebra/Heap/ReflectionAndFolding.chain_steps_telescope)，其中 $\bar{\mathbf{x}}$ 一般读作逆元 $\mathbf{x}^{-1}$）。
 
-   在有理单位四元数上，抵消一个中继点的这一步已由 Lean 验证：对一切 $p, q, t : \mathrm{PythSpinor}$，有 $(t\bar q)(q\bar p) = t\bar p$，连正负号也相等（[`left_factor_cocycle`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/HeapCocycle.left_factor_cocycle)，严格端公理为 `[]`，官方端记有 `propext`）。沿链反复使用它，便得到上面的整链等式（手工推导）。取 $p = 1$、$q = \mathbf{i}$、$t = \mathbf{j}$，两个因子是 $\mathbf{j}\bar{\mathbf{i}} = \mathbf{k}$ 与 $\mathbf{i}$，后走的一步乘在左边，$\mathbf{k}\mathbf{i} = \mathbf{j} = t\bar p$；调换次序则得 $\mathbf{i}\mathbf{k} = -\mathbf{j}$。单位长也不能省：把 $q$ 换成 $2\mathbf{i}$，乘积多出因子 $\lVert q\rVert^2 = 4$。
+   在有理单位四元数上，抵消一个中继点的这一步已由 Lean 验证：对一切 $p, q, t : \mathrm{PythSpinor}$，有 $(t\bar q)(q\bar p) = t\bar p$，连正负号也相等（[`left_factor_cocycle`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/HeapCocycle.left_factor_cocycle)，严格端公理为 `[]`，官方端记有 `propext`）。取 $p = 1$、$q = \mathbf{i}$、$t = \mathbf{j}$，两个因子是 $\mathbf{j}\bar{\mathbf{i}} = \mathbf{k}$ 与 $\mathbf{i}$，后走的一步乘在左边，$\mathbf{k}\mathbf{i} = \mathbf{j} = t\bar p$；调换次序则得 $\mathbf{i}\mathbf{k} = -\mathbf{j}$。单位长也不能省：把 $q$ 换成 $2\mathbf{i}$，乘积多出因子 $\lVert q\rVert^2 = 4$。
 2. **二维粗网格无细分斯托克斯定理**：设有限定向圆盘 $\Sigma$ 被任意粗糙地剖分为 $M$ 枚三角形面元 $\{\Delta_k\}_{k=1}^M$。
    - **阿贝尔上链情形**：当边赋值取自交换加群 $A$（$\Phi(e_{BA}) = -\Phi(e_{AB})$）时，每条内部共享边被相邻两面以正反各走一次，故 $\Phi(e_{AB}) + \Phi(e_{BA}) \equiv 0$，面通量总和 $\sum_{k=1}^M (\delta\Phi)(\Delta_k) \equiv \sum_{e \subset \partial\Sigma} \Phi(e)$ 零误差归结为外边界环流；
-   - **非阿贝尔旋子情形（手工推导）**。从含根点 $r$ 的第一面出发。设每次贴入一面，都能把当前从 $r$ 出发的定向边界写成三段连续路径：前缀、共享边链、后缀。新边界只把共享边链换成新面的外侧边链，前缀和后缀照旧。记前缀、旧链、新链、后缀的输运分别为 $P,B,C,D$。共享链与外侧链同起同终，新面的正向回路先走外侧链、再沿共享链折返，故以拼接起点为基点的面和乐是 $B^{-1}C$。
+   - **非阿贝尔旋子情形**。从含根点 $r$ 的第一面出发。设每次贴入一面，都能把当前从 $r$ 出发的定向边界写成三段连续路径：前缀、共享边链、后缀。新边界只把共享边链换成新面的外侧边链，前缀和后缀照旧。记前缀、旧链、新链、后缀的输运分别为 $P,B,C,D$。共享链与外侧链同起同终，新面的正向回路先走外侧链、再沿共享链折返，故以拼接起点为基点的面和乐是 $B^{-1}C$。
 
      $$
      DCP = (DBP)\bigl(P^{-1}B^{-1}CP\bigr).
      $$
 
-     因此每一步都沿**当前边界前缀**取锚定路径，在旧和乐**右侧**乘入新因子。若拼接序列始终保留这样的定根边界，反复应用等式就得到 $\operatorname{Hol}(\partial\Sigma)=\widetilde{\mathbf{W}}_1^{(r)}\cdots\widetilde{\mathbf{W}}_M^{(r)}$。第一因子直接以 $r$ 为基点。等式依靠相邻逆元的精确消去，粗到只剩两块三角形也分毫不差。
+     这条等式对任意群的任意四个元素成立（[`replace_middle_factor`](lean:D5/S3/Algebra/Heap/OrderedCoarseGraining.replace_middle_factor)）。因此每一步都沿**当前边界前缀**取锚定路径，在旧和乐**右侧**乘入新因子；反向求逆 $\mathbf{U}_{ji} = \mathbf{U}_{ij}^{-1}$ 时，这个因子正是从 $r$ 出发的闭合回路和乐（[`anchored_cell_eq_loop`](lean:D5/S3/Algebra/Heap/OrderedCoarseGraining.anchored_cell_eq_loop)）。若拼接序列始终保留这样的定根边界，沿序列累乘就得到 $\operatorname{Hol}(\partial\Sigma)=\widetilde{\mathbf{W}}_1^{(r)}\cdots\widetilde{\mathbf{W}}_M^{(r)}$（[`holonomy_after_gluing`](lean:D5/S3/Algebra/Heap/OrderedCoarseGraining.holonomy_after_gluing)）。第一因子直接以 $r$ 为基点。拼接序列是给定的，声明不涉及一般剖分是否有这样的序列。等式依靠相邻逆元的精确消去，粗到只剩两块三角形也分毫不差。
 
 ::: {.example #ex-ch09-coarse-two-plaquette-stokes title="四顶点双面元粗网格上的非阿贝尔精确斯托克斯手算"}
 考虑四顶点圆盘 $\Sigma = (0, 1, 2, 3)$，由一条内部对角线 $(1, 3)$ 粗剖为仅有的两枚三角形 $\Delta_1 = (0 \to 1 \to 3 \to 0)$ 与 $\Delta_2 = (1 \to 2 \to 3 \to 1)$，外边界为 $\partial\Sigma = (0 \to 1 \to 2 \to 3 \to 0)$。在五条有向边上赋予纯有理凯莱单位旋子（手工推导）：
@@ -267,7 +267,7 @@ $$
 下面的短片沿本章主线，用几个可以手算的例子把这张表中“积分与斯托克斯”与“流形基底”两行演示一遍。
 
 ::: {.film src="exact-on-a-coarse-grid"}
-**粗网格上，积分只剩边界（2 分 49 秒）。** 片中先以流群法则 I $[\mathbf{y},\mathbf{x},\mathbf{x}]=\mathbf{y}$ 沿五点链逐点折叠，积分塌缩为终点（紫色，手工推导）；交换群中的伸缩相消“各步之和等于终点减起点”标绿色 LEAN ✓（[@thm-ch09-chain-telescope-and-nilpotency]），屏幕上的 $-4+7-5+3=1=6-5$ 为计算。随后在四顶点双面元圆盘上放整数边值：两面环流 $9$ 与 $0$，紫色对角线正反各走一次而相消，琥珀色外缘环流仍为 $9$（青色 `NUM`，一般交换情形为手工推导）。换成 [@ex-ch09-coarse-two-plaquette-stokes] 的有理单位四元数后，$\mathbf{W}_1\widetilde{\mathbf{W}}_2=\bigl(\frac{31}{250},-\frac{17}{250},\frac{7}{10},\frac{7}{10}\bigr)=\operatorname{Hol}(\partial\Sigma)$，颠倒乘序或改沿琥珀色虚线 $0\to3\to1$ 锚定则结果改变，$\mathbf{j}$ 变为 $-\mathbf{j}$（精确计算；剥壳恒等式为手工推导）。锥同伦一幕以琥珀色基点 $b$ 为锥顶，绿色标签给出 $\delta_2\circ\delta_1=0$、拆分 $F=\delta_1(H_2 b\,F)+H_3 b\,(\delta_2 F)$ 与闭即恰当的显式见证 $H_2 b\,F$（[@thm-ch09-chain-telescope-and-nilpotency]、[@thm-ch09-cone-homotopy-exactness]），四顶点算例 $10=9+1$ 为屏幕计算。最后，吻合三元球冠与莫比乌斯缝合按模型示意（紫色，[@def-ch09-osculating-manifold]）；螺线管线程的零对数荷判据标绿色（[@thm-ch09-solenoid-zero-charge]），品红色一行 $\lvert z_1\rvert=2$ 的线程每一层模长 $2^{1/m}$ 都大于 $1$，逐层靠近单位圆却从不落在圆上，为屏幕计算；全片以第三卷对照表收尾。
+**粗网格上，积分只剩边界（2 分 49 秒）。** 片中先以流群法则 I $[\mathbf{y},\mathbf{x},\mathbf{x}]=\mathbf{y}$ 沿五点链逐点折叠，积分塌缩为终点（紫色，片中标为手工推导，本章正文引用的 Lean 声明是 `chain_fold_eq_last` 与 `chain_steps_telescope`）；交换群中的伸缩相消“各步之和等于终点减起点”标绿色 LEAN ✓（[@thm-ch09-chain-telescope-and-nilpotency]），屏幕上的 $-4+7-5+3=1=6-5$ 为计算。随后在四顶点双面元圆盘上放整数边值：两面环流 $9$ 与 $0$，紫色对角线正反各走一次而相消，琥珀色外缘环流仍为 $9$（青色 `NUM`，一般交换情形为手工推导）。换成 [@ex-ch09-coarse-two-plaquette-stokes] 的有理单位四元数后，$\mathbf{W}_1\widetilde{\mathbf{W}}_2=\bigl(\frac{31}{250},-\frac{17}{250},\frac{7}{10},\frac{7}{10}\bigr)=\operatorname{Hol}(\partial\Sigma)$，颠倒乘序或改沿琥珀色虚线 $0\to3\to1$ 锚定则结果改变，$\mathbf{j}$ 变为 $-\mathbf{j}$（精确计算；剥壳恒等式在片中标为手工推导，本章正文引用的 Lean 声明是 `replace_middle_factor`）。锥同伦一幕以琥珀色基点 $b$ 为锥顶，绿色标签给出 $\delta_2\circ\delta_1=0$、拆分 $F=\delta_1(H_2 b\,F)+H_3 b\,(\delta_2 F)$ 与闭即恰当的显式见证 $H_2 b\,F$（[@thm-ch09-chain-telescope-and-nilpotency]、[@thm-ch09-cone-homotopy-exactness]），四顶点算例 $10=9+1$ 为屏幕计算。最后，吻合三元球冠与莫比乌斯缝合按模型示意（紫色，[@def-ch09-osculating-manifold]）；螺线管线程的零对数荷判据标绿色（[@thm-ch09-solenoid-zero-charge]），品红色一行 $\lvert z_1\rvert=2$ 的线程每一层模长 $2^{1/m}$ 都大于 $1$，逐层靠近单位圆却从不落在圆上，为屏幕计算；全片以第三卷对照表收尾。
 :::
 
 在下面的交互实验卡中，读者可以在粗粒度单纯形网格上亲手检验双面元的加法环流相消，并在读数中对照非交换和乐对锚定路径和乘序的依赖，切换显式锥顶基点 `base` 与任意 $2$-上链赋值 $F$，实时构造无选择公理边势 `e = H2(base, F)` 并逐面核对同伦分解 $\delta_1(H_2 b\, F) + H_3 b\,(\delta_2 F) = F$（[@thm-ch09-chain-telescope-and-nilpotency]、[@thm-ch09-cone-homotopy-exactness]）。

@@ -42,9 +42,9 @@ $$
 (a_0 + a_1\eta + a_2\eta^2)^{-1} \;=\; \frac{1}{a_0} \;-\; \frac{a_1}{a_0^2}\eta \;+\; \frac{a_1^2 - a_0 a_2}{a_0^3}\eta^2 \pmod{\eta^3}.
 $$
 
-可直接展开乘积核验每一阶系数：$\eta^0$ 项为 $a_0 \cdot \frac{1}{a_0} = 1$；$\eta^1$ 项为 $a_0\bigl(-\frac{a_1}{a_0^2}\bigr) + a_1\bigl(\frac{1}{a_0}\bigr) = 0$；$\eta^2$ 项为 $a_0\bigl(\frac{a_1^2 - a_0 a_2}{a_0^3}\bigr) + a_1\bigl(-\frac{a_1}{a_0^2}\bigr) + a_2\bigl(\frac{1}{a_0}\bigr) = 0$。反之，若 $a_0 = 0$，则 $a$ 与任意元素之积的常数项恒为 $0 \neq 1$，故 $a$ 可逆当且仅当 $a_0 \neq 0$。
+可直接展开乘积核验每一阶系数：$\eta^0$ 项为 $a_0 \cdot \frac{1}{a_0} = 1$；$\eta^1$ 项为 $a_0\bigl(-\frac{a_1}{a_0^2}\bigr) + a_1\bigl(\frac{1}{a_0}\bigr) = 0$；$\eta^2$ 项为 $a_0\bigl(\frac{a_1^2 - a_0 a_2}{a_0^3}\bigr) + a_1\bigl(-\frac{a_1}{a_0^2}\bigr) + a_2\bigl(\frac{1}{a_0}\bigr) = 0$。反之，若 $a_0 = 0$，则 $a$ 与任意元素之积的常数项恒为 $0 \neq 1$，故 $a$ 可逆当且仅当 $a_0 \neq 0$，而且上式是唯一的逆（[`rational_jet_inverse_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.rational_jet_inverse_iff)，严格端公理为 `[]`，官方端记有 `propext`）。
 
-这一有限求逆律直接赋予所有有理函数 $f(x) = P(x)/Q(x) \in \mathbb{Q}(x)$（在任一满足 $Q(x_0) \neq 0$ 的有理点 $x_0$ 处）纯代数的二阶求值通道 $f(x_0 + \eta) = f_0 + f_1\eta + f_2\eta^2 \in \mathcal{J}_2(\mathbb{Q})$：和、积与商法则立由环运算法则与有限逆给出（手工推导；多项式的二阶求值是 [@thm-om-appd-jet-taylor] 第三款在 $R = \mathbb{Q}$、$n = 2$ 时的特例），而二阶射流环的三条核心代数支柱——形式步元立方归零、有限闭式求逆与零位移处的一二阶链式法则——均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
+这一有限求逆律直接赋予所有有理函数 $f(x) = P(x)/Q(x) \in \mathbb{Q}(x)$（在任一满足 $Q(x_0) \neq 0$ 的有理点 $x_0$ 处）纯代数的二阶求值通道 $f(x_0 + \eta) = f_0 + f_1\eta + f_2\eta^2 \in \mathcal{J}_2(\mathbb{Q})$：和、积法则就是射流环的运算（[`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws)），商法则由有限逆逐阶给出（[`jet_quotient_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_iff)），这两条在任意含幺交换环上成立，两端公理记录都是 `[]`；多项式的二阶求值是 [@thm-om-appd-jet-taylor] 第三款在 $R = \mathbb{Q}$、$n = 2$ 时的特例。而二阶射流环的三条核心代数支柱——形式步元立方归零、有限闭式求逆与零位移处的一二阶链式法则——均已在零公理 `OmegaInit` 与 `OmegaMath` 内核中冻结认证：
 
 ::: {.theorem #thm-ch07-jet2-algebra-and-chain title="二阶射流立方幂零、有限求逆与零位移链式法则" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule"}
 在零公理 `Omega.Jet2` 载体（由有序三元组 $a = \langle a.j_0, a.j_1, a.j_2\rangle \in \mathrm{IntRatio}^3$ 构成，分量按 `IntRatio.Equivalent` 判定 `Jet2.Equivalent`，记形式增量 $\eta := \mathrm{var} = \langle 0, 1, 0\rangle$、单位 $1 := \langle 1, 0, 0\rangle$、零元 $0 := \langle 0, 0, 0\rangle$，并定义一二阶导数读数 $f' := f.\mathrm{first} = f.j_1$、$f'' := f.\mathrm{second} = 2 f.j_2$ 以及截断复合 $(g \circ f) := g.j_0 + g.j_1 f + g.j_2 f^2$）上，以下三条零公理恒等式严格成立：
@@ -98,15 +98,15 @@ $$
 称为 $F$ 沿圆弧微步 $\mathbf{x}(\eta)$ 的**三阶因果同步读出**。
 :::
 
-两条纯代数事实立刻显现（手工推导）：
+两条纯代数事实立刻显现。所引声明对系数环没有别的要求，只要是含有 $\frac{1}{2}$ 的交换环，两端公理记录都是 `[]`：
 
-1. **模 $\eta^3$ 严格驻球**：计算 $\mathbf{x}(\eta)$ 的四元数模方，记 $s(\eta) := 1 - \frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2$，因标量与虚部对易且 $\mathbf{v}^2 = -\lVert\mathbf{v}\rVert^2$，有
+1. **模 $\eta^3$ 严格驻球**（[`arc_step_norm_one_iff`](lean:D5/S3/Calculus/QuaternionArcStep.arc_step_norm_one_iff)）：$\mathbf{x}(\eta)\overline{\mathbf{x}(\eta)} \equiv 1$ 当且仅当起点 $\mathbf{x}_0$ 的模方为 $1$。计算 $\mathbf{x}(\eta)$ 的四元数模方，记 $s(\eta) := 1 - \frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2$，因标量与虚部对易且 $\mathbf{v}^2 = -\lVert\mathbf{v}\rVert^2$，有
 
    $$
    \mathbf{x}(\eta)\overline{\mathbf{x}(\eta)} = \mathbf{x}_0\bigl(s(\eta) + \eta\mathbf{v}\bigr)\bigl(s(\eta) - \eta\mathbf{v}\bigr)\bar{\mathbf{x}}_0 = \mathbf{x}_0\bigl(s(\eta)^2 - \eta^2\mathbf{v}^2\bigr)\bar{\mathbf{x}}_0 \equiv 1 - \eta^2\lVert\mathbf{v}\rVert^2 + \eta^2\lVert\mathbf{v}\rVert^2 = 1 \pmod{\eta^3}.
    $$
 
-2. **与半参有理凯莱旋子的二阶全同**：将[第五章](ch05-rational-cayley-rotations.md)的有理凯莱变换施于半步切参数 $\frac{1}{2}\eta\mathbf{v}$，按 [@def-ch07-jet2-ring] 的两项有理求逆展开 $\bigl(1 - \frac{1}{2}\eta\mathbf{v}\bigr)^{-1} \equiv 1 + \frac{1}{2}\eta\mathbf{v} + \frac{1}{4}\eta^2\mathbf{v}^2 \pmod{\eta^3}$，立得
+2. **与半参有理凯莱旋子的二阶全同**（[`arc_step_cayley_iff`](lean:D5/S3/Calculus/QuaternionArcStep.arc_step_cayley_iff)）：$1 - \frac{1}{2}\eta\mathbf{v}$ 有双侧逆，而 $\mathbf{q}\bigl(1 - \frac{1}{2}\eta\mathbf{v}\bigr) \equiv 1 + \frac{1}{2}\eta\mathbf{v}$ 当且仅当 $\mathbf{q} \equiv 1 + \eta\mathbf{v} - \frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2$。算法如下：将[第五章](ch05-rational-cayley-rotations.md)的有理凯莱变换施于半步切参数 $\frac{1}{2}\eta\mathbf{v}$，按 [@def-ch07-jet2-ring] 的两项有理求逆展开 $\bigl(1 - \frac{1}{2}\eta\mathbf{v}\bigr)^{-1} \equiv 1 + \frac{1}{2}\eta\mathbf{v} + \frac{1}{4}\eta^2\mathbf{v}^2 \pmod{\eta^3}$，立得
 
    $$
    \left(1 + \frac{1}{2}\eta\mathbf{v}\right)\left(1 - \frac{1}{2}\eta\mathbf{v}\right)^{-1} \;\equiv\; 1 + \eta\mathbf{v} + \frac{1}{2}\eta^2\mathbf{v}^2 \;=\; 1 + \eta\mathbf{v} - \frac{1}{2}\eta^2\lVert\mathbf{v}\rVert^2 \pmod{\eta^3}.
@@ -234,13 +234,13 @@ $$
 即得 $\lVert x\rVert^2 - \lVert x_0\rVert^2 \equiv (1 - 2\alpha)\lVert x - x_0\rVert^2$，这就是第 1 款。把它用于显式步，并代入 $\lVert x_0\rVert^2 \equiv 1$，便是第 2 款。完整证明由 Lean 内核检查。
 :::
 
-由 [@thm-ch07-alpha-sampling-norm-drift] 第 1 款，对任何非静止步（$x \neq x_0$），系数 $1 - 2\alpha$ 的符号直接决定模方的增减，初态不必是单位态。反复走步时可直接逐步使用它。对切步方程两边取平方范数，还得到每一步的模方比（手工推导）
+由 [@thm-ch07-alpha-sampling-norm-drift] 第 1 款，对任何非静止步（$x \neq x_0$），系数 $1 - 2\alpha$ 的符号直接决定模方的增减，初态不必是单位态。反复走步时可直接逐步使用它。对切步方程两边取平方范数，还得到每一步的模方比，同样不限起点的模方（[`weighted_step_norm_ratio`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/MidpointHalfSteps.weighted_step_norm_ratio)）
 
 $$
 \lVert x\rVert^2 = \frac{1 + (1 - \alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}\,\lVert x_0\rVert^2.
 $$
 
-取 $\alpha = 0$、$a = \mathbf{i}$，从 $1$ 出发连走两步，依次到 $1 - \mathbf{i}$ 与 $-2\mathbf{i}$，模方为 $1, 2, 4$。第二步的起点已不是单位态，增量 $2$ 仍等于 $\lVert -1 - \mathbf{i}\rVert^2$。纯虚条件不能省：$\alpha = 0$、$a = x_0 = 1$ 给出 $x = 0$，第 1 款左边是 $-1$，右边是 $1$。所引两条声明的严格端公理均为 `[]`，官方端均记有 `propext`。
+取 $\alpha = 0$、$a = \mathbf{i}$，从 $1$ 出发连走两步，依次到 $1 - \mathbf{i}$ 与 $-2\mathbf{i}$，模方为 $1, 2, 4$。第二步的起点已不是单位态，增量 $2$ 仍等于 $\lVert -1 - \mathbf{i}\rVert^2$。纯虚条件不能省：$\alpha = 0$、$a = x_0 = 1$ 给出 $x = 0$，第 1 款左边是 $-1$，右边是 $1$。本段与 [@thm-ch07-alpha-sampling-norm-drift] 所引声明的严格端公理均为 `[]`，官方端均记有 `propext`。
 
 三种采样的行为如下：
 
@@ -282,10 +282,10 @@ $$
 全程零公理。完整证明由 Lean 内核检查。
 :::
 
-取 $a = -2\boldsymbol{\sigma}$ 时（手工推导），上述两半拍射影保真度同等于 $\bigl(\frac{1 - \lVert\boldsymbol{\sigma}\rVert^2}{1 + \lVert\boldsymbol{\sigma}\rVert^2}\bigr)^2$，而在有号自旋核 $\kappa_{\mathrm{spin}}(u, v) = \frac{1 + \langle u, v\rangle}{2}$ 下两半拍同样相等为 $\frac{1}{1 + \lVert\boldsymbol{\sigma}\rVert^2} \in \mathbb{Q} \cap (0, 1]$。由于左右两半拍把法向矢高对称吸收进弯曲圆弧内部，离散跃迁在对称中点处求值时彻底消除了左端点伊藤切线脱轨。链式法则也在中点 $m = \frac{x_0 + x}{2}$ 处恢复纯代数协调：对坐标的二次及以下多项式观测量 $F$，有限步上精确成立 $F(x) - F(x_0) = DF_m(x - x_0)$（手工推导），平方范数守恒便是 $F = \lVert x\rVert^2$ 的情形；三次起一般留下余项，例如 $F = w^3$ 的余项是 $\frac{1}{4}(\Delta w)^3$。
+取 $a = -2\boldsymbol{\sigma}$ 时，上述两半拍射影保真度同等于 $\bigl(\frac{1 - \lVert\boldsymbol{\sigma}\rVert^2}{1 + \lVert\boldsymbol{\sigma}\rVert^2}\bigr)^2$，这一条只要求起点非零（[`midpoint_projective_half_steps`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/MidpointHalfSteps.midpoint_projective_half_steps)）；而在有号自旋核 $\kappa_{\mathrm{spin}}(u, v) = \frac{1 + \langle u, v\rangle}{2}$ 下，从单位起点出发的两半拍同样相等，为 $\frac{1}{1 + \lVert\boldsymbol{\sigma}\rVert^2} \in \mathbb{Q} \cap (0, 1]$（[`midpoint_signed_half_steps`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/MidpointHalfSteps.midpoint_signed_half_steps)）。两条声明的严格端公理为 `[]`，官方端记有 `propext`。由于左右两半拍把法向矢高对称吸收进弯曲圆弧内部，离散跃迁在对称中点处求值时彻底消除了左端点伊藤切线脱轨。链式法则也在中点 $m = \frac{x_0 + x}{2}$ 处恢复纯代数协调：对坐标的二次及以下多项式观测量 $F$，有限步上精确成立 $F(x) - F(x_0) = DF_m(x - x_0)$（[`midpoint_chain_rule`](lean:D5/S3/Calculus/MidpointChainRule.midpoint_chain_rule)），平方范数守恒便是 $F = \lVert x\rVert^2$ 的情形；三次起一般留下余项，例如 $F = w^3$ 的余项是 $\frac{1}{4}(\Delta w)^3$（[`midpoint_cube_defect`](lean:D5/S3/Calculus/MidpointChainRule.midpoint_cube_defect)）。后两条声明在任意交换环上成立，坐标的个数不限，中点条件写作 $2m = x_0 + x$，余项写作四倍形式，因而不必除以 $2$；严格端公理为 `[]`，官方端前者记有 `propext`，后者为 `[]`。
 
 ::: {.example #ex-ch07-midpoint-drift-audit title="三维有理切步的五档采样漂移与中点链式守恒核验"}
-取单位起点 $\mathbf{x}_0 = (1, 0, 0, 0)$ 与纯有理三维参数 $\boldsymbol{\sigma} = \bigl(\frac{1}{2}, \frac{1}{3}, \frac{1}{6}\bigr)$，则 $\lVert\boldsymbol{\sigma}\rVert^2 = \frac{7}{18}$，反号生成元 $A = -a = 2\boldsymbol{\sigma} = \bigl(0, 1, \frac{2}{3}, \frac{1}{3}\bigr)$ 满足 $\lVert a\rVert^2 = \lVert A\rVert^2 = \frac{14}{9}$。对切步方程两边取平方范数（手工推导），五档采样权重 $\alpha$ 给出精确有理模方 $\lVert\mathbf{x}(\alpha)\rVert^2 = \frac{1 + (1-\alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}$，漂移列即 [@thm-ch07-alpha-sampling-norm-drift] 的右端：
+取单位起点 $\mathbf{x}_0 = (1, 0, 0, 0)$ 与纯有理三维参数 $\boldsymbol{\sigma} = \bigl(\frac{1}{2}, \frac{1}{3}, \frac{1}{6}\bigr)$，则 $\lVert\boldsymbol{\sigma}\rVert^2 = \frac{7}{18}$，反号生成元 $A = -a = 2\boldsymbol{\sigma} = \bigl(0, 1, \frac{2}{3}, \frac{1}{3}\bigr)$ 满足 $\lVert a\rVert^2 = \lVert A\rVert^2 = \frac{14}{9}$。由上面的模方比，五档采样权重 $\alpha$ 给出精确有理模方 $\lVert\mathbf{x}(\alpha)\rVert^2 = \frac{1 + (1-\alpha)^2\lVert a\rVert^2}{1 + \alpha^2\lVert a\rVert^2}$，漂移列即 [@thm-ch07-alpha-sampling-norm-drift] 的右端：
 
 | 采样权重 $\alpha$ | 模方 $\lVert\mathbf{x}(\alpha)\rVert^2$（精确分数） | 小数近似 | 漂移 $(1 - 2\alpha)\lVert\Delta\mathbf{x}\rVert^2$ | 几何行为 |
 | :---: | :---: | :---: | :---: | :--- |
@@ -318,7 +318,7 @@ $$
 :::
 
 ::: {.film src="a-symbol-whose-cube-vanishes"}
-**一个立方为零的形式符号 η，把求导、求逆与球面上的一步都变成精确的有理运算（2 分 52 秒）。** 片中每个量是三格有理数（值、斜率、弯曲的一半），截断乘法让第四格落下；常数格非零的射流两项之内求逆，在 $a = (2, 2, 1)$ 上逐阶乘回得 $(1, 0, 0)$，零位移链式法则在 $g = (1, 2, 3)$、$f = (0, \frac{1}{2}, \frac{1}{4})$ 上演示（绿色标签对应 [@thm-ch07-jet2-algebra-and-chain] 的 `mul_inv` 与 `chain_rule`，例子为屏幕计算）。按比例绘制的圆上，品红色平直切向步刺出球壳，青色圆弧步模 $\eta^3$ 驻球（手工推导），实际步长 $\frac{1}{2}$ 时两者模方为 $\frac{5}{4}$ 与 $\frac{65}{64}$（屏幕计算），过去、现在、未来的三阶读法标为模型诠释。青色射流在 $x_0 = 1$ 读出 `{1/2, -1/2, +1/4}`，品红割线在 $(1, \frac{1}{4})$ 高出 $\frac{5}{82}$、在 $(\frac{1}{2}, \frac{1}{4})$ 碰巧零偏差却看不见 $-\frac{16}{125}$（绿色标签对应 [@thm-ch07-fidelity-jet-and-secant] 的 `kappa_jet_one` 与 `kappa_secant_discrepancy`）。最后五档权重 $\alpha$ 的模方 $\frac{23}{9}$、$\frac{135}{79}$、$1$、$\frac{79}{135}$、$\frac{9}{23}$ 以精确四元数运算复算，琥珀色中点 $(11, 18, 12, 6)/25$ 留在球面上，前后两个半拍保真度同为 $\frac{121}{625}$（绿色标签对应 [@thm-ch07-alpha-sampling-norm-drift]、[@thm-ch07-midpoint-unit-norm] 与 [@thm-ch07-midpoint-half-step-fidelity]）；伊藤与斯特拉托诺维奇按 [@rem-ch07-ito-stratonovich-boundary] 标为文献结果。
+**一个立方为零的形式符号 η，把求导、求逆与球面上的一步都变成精确的有理运算（2 分 52 秒）。** 片中每个量是三格有理数（值、斜率、弯曲的一半），截断乘法让第四格落下；常数格非零的射流两项之内求逆，在 $a = (2, 2, 1)$ 上逐阶乘回得 $(1, 0, 0)$，零位移链式法则在 $g = (1, 2, 3)$、$f = (0, \frac{1}{2}, \frac{1}{4})$ 上演示（绿色标签对应 [@thm-ch07-jet2-algebra-and-chain] 的 `mul_inv` 与 `chain_rule`，例子为屏幕计算）。按比例绘制的圆上，品红色平直切向步刺出球壳，青色圆弧步模 $\eta^3$ 驻球（片中标为论证，本章正文引用的 Lean 声明是 `arc_step_norm_one_iff`），实际步长 $\frac{1}{2}$ 时两者模方为 $\frac{5}{4}$ 与 $\frac{65}{64}$（屏幕计算），过去、现在、未来的三阶读法标为模型诠释。青色射流在 $x_0 = 1$ 读出 `{1/2, -1/2, +1/4}`，品红割线在 $(1, \frac{1}{4})$ 高出 $\frac{5}{82}$、在 $(\frac{1}{2}, \frac{1}{4})$ 碰巧零偏差却看不见 $-\frac{16}{125}$（绿色标签对应 [@thm-ch07-fidelity-jet-and-secant] 的 `kappa_jet_one` 与 `kappa_secant_discrepancy`）。最后五档权重 $\alpha$ 的模方 $\frac{23}{9}$、$\frac{135}{79}$、$1$、$\frac{79}{135}$、$\frac{9}{23}$ 以精确四元数运算复算，琥珀色中点 $(11, 18, 12, 6)/25$ 留在球面上，前后两个半拍保真度同为 $\frac{121}{625}$（绿色标签对应 [@thm-ch07-alpha-sampling-norm-drift]、[@thm-ch07-midpoint-unit-norm] 与 [@thm-ch07-midpoint-half-step-fidelity]）；伊藤与斯特拉托诺维奇按 [@rem-ch07-ito-stratonovich-boundary] 标为文献结果。
 :::
 
 在下面的交互工作台卡片中，读者可以拖动琥珀色锚点与采样权重，在同一只紫色三元吻合球面上实时对比 $\mathcal{J}_2(\mathbb{Q})$ 的青色精确射流三元组 `{1/2, -1/2, +1/4}`、品红色有限割线偏差以及 $\alpha = \frac{1}{2}$ 中点步对比 $\alpha = 0$ 伊藤切线脱轨的几何差异；下一章，我们将把二阶射流推广到任意截断阶 $N$ 的 D-有限微分射流环 $J_N(\mathbb{Q})$，并在纯有理环内完成凯莱参数化与三角函数的代数大一统。

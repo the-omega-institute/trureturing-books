@@ -134,9 +134,9 @@ $$
    并且结构取满足法则 I、法则 II 与非对易性的极小非退化自由度与特征秩自锁解。
 :::
 
-法则 III 的“极小”须相对于明确的模型类和比较量判断。[第四章的有限闭合比较](ch04-heaps-and-lie-triple-curvature.md#sec-ch04-finite-closed-comparison)取**全部**有限非空、三元运算完全内闭合、满足法则 I 与完整有理法则 II 且实际外槽非交换的对象，以全点矩阵 $A$ 的 $r=\operatorname{rank}_{\mathbb Q}A$ 和点数 $n=|M|$ 比较，书面证明 $\min r=5$、$\min n=6$。六元置换群 $S_3$ 的读数 $\#\operatorname{Fix}(g^{-1}h)/3$ 同时取等，且共同取等对象在保持流群与读数的同构下唯一；八点正方形对称群另有秩五读数，故秩最小本身不选定唯一载体。这是固定有限闭合类的精确结论；链连通、读数完备的实值单位四元数比较使用额外前提，按需扩大的视界也须另论。
+法则 III 的“极小”须相对于明确的模型类和比较量判断。[第四章的有限闭合比较](ch04-heaps-and-lie-triple-curvature.md#sec-ch04-finite-closed-comparison)取**全部**有限非空、三元运算完全内闭合、满足法则 I 与完整有理法则 II 且实际外槽非交换的对象，以全点矩阵 $A$ 的 $r=\operatorname{rank}_{\mathbb Q}A$ 和点数 $n=|M|$ 比较。这里的 $r$ 也就是把读数写成 $\sum_k f_k(x)g_k(y)$ 所需的最少项数（线性代数的标准事实）。经 Lean 验证，$\min r=5$（[`comparison_rank_ge_five`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.comparison_rank_ge_five)）、$\min n=6$（[`comparison_points_ge_six`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.comparison_points_ge_six)），六元置换群 $S_3$ 的读数 $\#\operatorname{Fix}(g^{-1}h)/3$ 同时取等（[`three_letter_comparison`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.three_letter_comparison)），且共同取等对象在保持流群与读数的同构下唯一（[`minimal_comparison_unique`](lean:D5/S3/Quantum/AURICOmega/FiniteComparison/MinimalComparison.minimal_comparison_unique)）。八点正方形对称群另有秩五读数（手工推导），故秩最小本身不选定唯一载体。这是固定有限闭合类的精确结论；链连通、读数完备的实值单位四元数比较使用额外前提，按需扩大的视界也须另论。
 
-请停下来端详这组法则的惊人节俭之处。整套公理里**没有一个 $\pi$、没有一个 $e$、没有一个 $\varphi$、没有实数 $\mathbb{R}$、没有加法 $+$、没有预设的空间维数“$3$”，甚至没有预设一个特权单位元 $\mathbf{1}$**。从法则 II 的小格拉姆矩阵与法则 I 的代数改写，可以直接读出保真度的约束与局部群结构（`ARGUED`）。法则 II 的有理格拉姆条件由有理数的稠密性延伸到实权重，所以满足法则 I 与法则 II 的结构也是实值比较结构。对实值比较结构，冻结定理给出 $\kappa\le1$（[`kappa_le_one`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonProduct.kappa_le_one)）、以任一点为单位元时的 $x\star_o y^{-1_o}\star_o z=[x,y,z]$（[`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul)）与换基点映射的双射性（[`baseChange_bijective`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.baseChange_bijective)）。不含实数的是法则的陈述；这三条冻结定理讨论实值结构，都建立在 Mathlib 上。后两条的公理记录为 `propext`、`Classical.choice` 和 `Quot.sound`，`kappa_le_one` 的冻结记录没有公理测量，以这三条标准公理为许可上界。
+请停下来端详这组法则的惊人节俭之处。整套公理里**没有一个 $\pi$、没有一个 $e$、没有一个 $\varphi$、没有实数 $\mathbb{R}$、没有加法 $+$、没有预设的空间维数“$3$”，甚至没有预设一个特权单位元 $\mathbf{1}$**。从法则 II 的小格拉姆矩阵与法则 I 的代数改写，可以直接读出保真度的约束与局部群结构。有理读数在两点上归一且对称时，两点格拉姆二次型在权重 $1,-1$ 处非负，当且仅当 $\kappa(x,y)\le1$（[`reading_le_one_iff`](lean:D5/S3/LinearAlgebra/Matrix/UnitDiagonalPairForm.reading_le_one_iff)）。只凭法则 I 的消去律与结合律，任一点 $o$ 都能作单位元：乘积 $x\star_o z=[x,o,z]$ 与逆 $[o,x,o]$ 满足群律，且 $x\star_o y^{-1_o}\star_o z=[x,y,z]$（[`anchored_group_laws`](lean:D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws)）。换基点映射 $x\mapsto[x,o,p]$ 是两个定基群之间的同构，$x\mapsto[x,p,o]$ 是它的逆，相继两次换点合成一次换点（[`right_change_isomorphism`](lean:D5/S3/Algebra/Heap/AnchoredGroup.right_change_isomorphism)）。三条声明的严格端公理都是 `[]`；官方端后两条也是 `[]`，第一条记有 `propext`。法则 II 的有理格拉姆条件由有理数的稠密性延伸到实权重（手工推导），所以满足法则 I 与法则 II 的结构也是实值比较结构；实值读数的上界 $\kappa\le1$ 由 [`kappa_le_one`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonProduct.kappa_le_one) 给出，它建立在 Mathlib 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 为许可上界。
 
 - **保真度上界 $\kappa \le 1$ 自动免费得出**：在法则 II 的有理格拉姆半正定不等式中取 $n = 2$、两点 $(x, y)$ 与有理权重 $(c_1, c_2) = (1, -1)$，利用 $\kappa(x, x) = \kappa(y, y) = 1$ 与对称性立刻得到
 
@@ -144,7 +144,7 @@ $$
   1^2\cdot 1 + (-1)^2\cdot 1 + 2(1)(-1)\kappa(x, y) \;=\; 2 - 2\kappa(x, y) \;\ge\; 0 \quad \Longrightarrow \quad \kappa(x, y) \;\le\; 1.
   $$
 
-  结合非负性，得到 $\kappa(x, y) \in \mathbb{Q} \cap [0, 1]$。
+  结合非负性，得到 $\kappa(x, y) \in \mathbb{Q} \cap [0, 1]$。允许全部有理权重 $c,d$ 时，归一对称读数的两点二次型处处非负，当且仅当 $-1\le\kappa(x,y)\le1$（[`form_nonnegative_iff`](lean:D5/S3/LinearAlgebra/Matrix/UnitDiagonalPairForm.form_nonnegative_iff)）；下界 $\kappa\ge0$ 因此来自非负性，不来自两点的半正定。
 
   再加入一个任意探测点 $z$，记 $d = \kappa(x,z)-\kappa(y,z)$。样本 $(x,y,z)$ 取有理权重 $(1,-1,-d)$，由归一化和对称性，格拉姆二次型为 $2-2\kappa(x,y)-d^2 \ge 0$。于是 $\kappa(x,y)=1$ 时，$x$ 与 $y$ 对每个 $z$ 的读数都相同。反过来，若整行相同，取 $z=y$ 即得 $\kappa(x,y)=\kappa(y,y)=1$。这一步只用了归一化、对称性和有理格拉姆半正定。要由单位读数推出底层点相等，所需的附加条件恰是读数行映射 $x\mapsto\kappa(x,\cdot)$ 的单射性。这就是法则 II 中外延分离的作用。
 
@@ -264,12 +264,12 @@ $$
 配方给出 $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$。右侧两项均非负，且 $4a>0$，所以 $q(u,v)\ge0$。完整证明由 Lean 内核检查。
 :::
 
-**有理系数的充要条件（手工推导）。** 两条坐标轴给出必要条件 $a,c\ge0$。当 $a>0$ 时，取 $(u,v)=(-b,2a)$，得到 $a(4ac-b^2)\ge0$。当 $a=0$ 时，若 $b\ne0$，取 $v=1$、$u=-(c+1)/b$ 便得 $q=-1$。因此必有 $b^2\le4ac$。反过来，这三条不等式在 $a>0$ 时由上一定理保证处处非负，在 $a=0$ 时迫使 $b=0$，只余 $cv^2\ge0$。
+**有理系数的充要条件。** 对有理系数 $a,b,c$，二次型 $au^2+buv+cv^2$ 在一切有理 $u,v$ 上非负，当且仅当 $a,c\ge0$ 且 $b^2\le4ac$。这是 [`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients) 把中间系数取作 $b/2$ 的情形，该声明的严格端公理为 `[]`，官方端记有 `propext`。必要性可以这样看：两条坐标轴给出 $a,c\ge0$；当 $a>0$ 时，取 $(u,v)=(-b,2a)$，得到 $a(4ac-b^2)\ge0$；当 $a=0$ 时，若 $b\ne0$，取 $v=1$、$u=-(c+1)/b$ 便得 $q=-1$。
 
 五点表允许在 $t=3/5$ 时取 $d=13/20$。若这些读数来自同一迁移空间，再取反射点 $w'=[x,z,y]$。左迁移 $[x,z,\cdot]$ 把 $(z,y)$ 送到 $(x,w')$，右迁移 $[\cdot,z,y]$ 把 $(z,x)$ 送到 $(y,w')$。由法则 I 的消去律、法则 II 的迁移不变性与读数的对称性，$\kappa(x,w')=\kappa(y,z)$ 且 $\kappa(y,w')=\kappa(x,z)$。把四点按 $(x,y,z,w')$ 排列，反射关系会把三个系数化成读数差。
 
-::: {.remark #rem-ch01-reflected-four-point-contrast title="反射四点表的两个差分（手工推导）"}
-设 $G$ 是有理对称四阶矩阵，以 $0,1,2,3$ 为指标，对角元均为一，且 $G_{03}=G_{12}$、$G_{13}=G_{02}$。记 $A=1-G_{01}$、$C=1-G_{23}$、$d=G_{02}-G_{12}$。对权重向量 $(u,-u,v,-v)^{\mathsf T}$，展开二次型得到 $2Au^2+4duv+2Cv^2$。代入有理系数的判别式判据，其对所有 $u,v\in\mathbb Q$ 非负，当且仅当 $A,C\ge0$ 且 $d^2\le AC$。
+::: {.remark #rem-ch01-reflected-four-point-contrast title="反射四点表的两个差分"}
+设 $G$ 是有理对称四阶矩阵，以 $0,1,2,3$ 为指标，对角元均为一，且 $G_{03}=G_{12}$、$G_{13}=G_{02}$。记 $A=1-G_{01}$、$C=1-G_{23}$、$d=G_{02}-G_{12}$。对权重向量 $(u,-u,v,-v)^{\mathsf T}$，展开二次型得到 $2Au^2+4duv+2Cv^2$（手工推导）。以 $(2A,2d,2C)$ 代入 [`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients)，其对所有 $u,v\in\mathbb Q$ 非负，当且仅当 $A,C\ge0$ 且 $d^2\le AC$。
 :::
 
 在上述迁移空间中，$A=1-t$ 且 $C=1-\kappa(z,w')$。法则 II 给出四点格拉姆正性与非负读数，因此 $C\le1$，从而 $d^2\le1-t$。在 $t=3/5$ 时，$(13/20)^2=169/400>2/5$，原五点表允许的端点无法在全空间实现。这个检验只用了两对点各自取相反权重的方向。给定整张表时，其他方向也会约束延拓。
@@ -652,10 +652,10 @@ $$
 
 若正权重的特征标张成三维对偶空间，则对任意非零 $h$，其中至少一个取负号，因而 $d(h)>0$，全体点得以分离。否则存在非零 $h$ 被它们共同取为正号，仍有单位读数。每个正权重贡献四个秩，类内常数方向至少贡献三个。分点至少要三个正权重，在 $D=2$ 时用一组特征标基可达最小秩 $15$。以 $1-\kappa(x,y)$ 为两点间隙。在这个秩上，三个权重各可单独出现在某个降幅中，故最小异点间隙由最小权重决定，三者均为 $1/6$ 时达到最大值 $1/6$。若不限制秩，七个非零中心差所对应降幅的平均值至多 $2/7$。给全部七个特征标各配 $1/14$，每个非零中心差的降幅便等于 $2/7$，此时秩为 $31$。两种构造的类间间隙至少为 $5/8$，所以决定能否分辨两点的最小间隙发生在同一陪集内。
 
-实际的零公理库用非零代表元与射线等价来验证整四元数定律。第三章再手工推导规范代表元上的严格消去与读数性质，并在实值比较结构上交代秩五结论的额外前提。见[第三章](ch03-canonical-ternion-manifold.md)。
+实际的零公理库用非零代表元与射线等价来验证整四元数定律。第三章再把定律搬到规范代表元上，严格消去与结合成为逐分量等式并经 Lean 验证，规范代表元的读数性质由手工推导给出；它还在实值比较结构上交代秩五结论的额外前提。见[第三章](ch03-canonical-ternion-manifold.md)。
 
 ::: {.film src="the-bare-kernel"}
-**裸 CIC 内核以三种构件与四条主要归约为骨架，经典公理借捷径混入；精度改成有限契约 $1/M$，母公理只留三元迁移与保真度 $\kappa$，并写成可计算的类型类而不是裸 `axiom`（3 分 02 秒）。** 青色面板列出依值函数、宇宙层级与有限归纳定义以及 $\beta$、$\delta$、$\iota$、$\zeta$ 四条归约，$3$ 画成 `succ succ succ zero` 的有限树；品红卡片依次是 `Classical.choice`、`Quot.sound` 与 `propext`，这些类型论元理论按文献结果标为紫色论证（[@rem-ch01-cic-hedberg-literature]）。交叉相乘判定 $12/18 = 2/3$ 与 $3/4 \neq 2/3$、$[0, 1]$ 中分母不超过 $12$ 的 $47$ 个既约分数及其最小间距 $1/132$（$1/12$ 与 $1/11$ 之间，琥珀色）、$[1 : 2] \odot [1 : 3] = (5, 5) \sim [1 : 1]$ 与 $[1 : 2] \odot [2 : 5] = [9 : 8]$ 都是屏幕计算（青色 NUM，[@ex-ch01-finite-horizon-budget]），视界从 $M = 3$ 抬升到 $M' = 9$。精度契约与三条母法则是模型（紫色，[@def-ch01-observer-precision]、[@def-ch01-axiom-omega]），迁移图是示意；由格拉姆二次型得 $\kappa \le 1$、以任一点 $o$ 为单位元的局部群按本章推导标为论证。零四元组上的 $0 = 1$、自然数公理 `n` 卡住对它的模式匹配、擦除 `Prop` 证明后仍可投影出 `42`，以及教学接口 `class OmegaSpace`，均标为论证。取常值 $\kappa \equiv 1$ 的 $Q_8$ 满足接口所列字段（屏幕上逐例核对），却有 $\kappa(1, -1) = 1$，且读数下确界为 $1$，因此既不分离也不触零。
+**裸 CIC 内核以三种构件与四条主要归约为骨架，经典公理借捷径混入；精度改成有限契约 $1/M$，母公理只留三元迁移与保真度 $\kappa$，并写成可计算的类型类而不是裸 `axiom`（3 分 02 秒）。** 青色面板列出依值函数、宇宙层级与有限归纳定义以及 $\beta$、$\delta$、$\iota$、$\zeta$ 四条归约，$3$ 画成 `succ succ succ zero` 的有限树；品红卡片依次是 `Classical.choice`、`Quot.sound` 与 `propext`，这些类型论元理论按文献结果标为紫色论证（[@rem-ch01-cic-hedberg-literature]）。交叉相乘判定 $12/18 = 2/3$ 与 $3/4 \neq 2/3$、$[0, 1]$ 中分母不超过 $12$ 的 $47$ 个既约分数及其最小间距 $1/132$（$1/12$ 与 $1/11$ 之间，琥珀色）、$[1 : 2] \odot [1 : 3] = (5, 5) \sim [1 : 1]$ 与 $[1 : 2] \odot [2 : 5] = [9 : 8]$ 都是屏幕计算（青色 NUM，[@ex-ch01-finite-horizon-budget]），视界从 $M = 3$ 抬升到 $M' = 9$。精度契约与三条母法则是模型（紫色，[@def-ch01-observer-precision]、[@def-ch01-axiom-omega]），迁移图是示意；由格拉姆二次型得 $\kappa \le 1$、以任一点 $o$ 为单位元的局部群在片中标为论证，本章正文引用的 Lean 声明是 `reading_le_one_iff` 与 `anchored_group_laws`。零四元组上的 $0 = 1$、自然数公理 `n` 卡住对它的模式匹配、擦除 `Prop` 证明后仍可投影出 `42`，以及教学接口 `class OmegaSpace`，均标为论证。取常值 $\kappa \equiv 1$ 的 $Q_8$ 满足接口所列字段（屏幕上逐例核对），却有 $\kappa(1, -1) = 1$，且读数下确界为 $1$，因此既不分离也不触零。
 :::
 
 ::: {.remark #rem-ch01-three-route-comparison title="硬写 axiom、经典 Mathlib 栈与零公理 OmegaSpace 路线对照（MODEL）"}
