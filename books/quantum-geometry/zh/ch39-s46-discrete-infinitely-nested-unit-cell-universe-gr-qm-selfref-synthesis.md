@@ -47,7 +47,7 @@
 
 射影极限非空，只说明这样的塔存在。一座塔里有多少可以自由选择，又有多少被邻层定死？换一种字母表、砖的大小或读出，答案会不会变？
 
-::: {.remark #rem-ch39-nested-tower-structure title="一座嵌套塔由什么决定（手工推导）"}
+::: {.remark #rem-ch39-nested-tower-structure title="一座嵌套塔由什么决定"}
 设 $A$ 为有限非空的字母表，$I$ 为 $m\ge1$ 个元素的集合，取定 $i_0\in I$，并取任意映射 $q:A^I\to A$ 作**读出**。**砖**是映射 $w:I\times I\to A$。它的第 $i_0$ 行是**窗**，其余各行合为**躯体**，格 $(i_0,i_0)$ 是**窗角**。躯体共有 $N=\lvert A\rvert^{m(m-1)}$ 种。**塔**是一列砖 $(w_k)_{k\in\mathbb{Z}}$，每层的窗记下它下面一层各行的读出：
 
 $$
@@ -56,15 +56,31 @@ $$
 
 记 $b_k$ 为 $w_k$ 的躯体，$a_k$ 为它的窗角。对躯体 $b$ 与字母 $a$，取一行，在 $i_0$ 处填 $a$，在每个 $j\ne i_0$ 处填 $q(b(j,\cdot))$，把这一行的读出记作 $g_b(a)$。
 
-1. **任意读出**：躯体列 $(b_k)$ 可以任意指定。给定它以后，只剩窗角可选，而窗角服从 $a_{k+1}=g_{b_{k-1}}(a_k)$；凡满足这一递推的字母列都给出一座塔。每个躯体列上至少有一座塔，至多有 $\lvert A\rvert$ 座。对 $n\ge1$，每隔 $n$ 层重复的塔（$w_{k+n}=w_k$ 对一切 $k$ 成立）恰有 $\operatorname{tr}(M^n)$ 座，其中 $M_{a,a'}$ 是使 $g_b(a)=a'$ 的躯体 $b$ 的个数。
-2. **全称读出**：设 $A=\{0,1\}$，一行全为 $1$ 时 $q$ 取 $1$，否则取 $0$。各格全为 $1$ 的砖或躯体称为**满**。窗角 $a_k$ 为 $1$，当且仅当 $w_{k-2}$ 是满砖。若从某层往下躯体全满，则这个躯体列上恰有两座塔，它们只在窗角上不同；否则恰有一座。对每个 $n\ge1$，每隔 $n$ 层重复的塔恰有 $N^n+1$ 座。塔中能出现的连续 $L$ 层（$L\ge1$）恰有 $2^mN^L$ 种。
+1. **任意读出**：躯体列 $(b_k)$ 可以任意指定。给定它以后，只剩窗角可选，而窗角服从 $a_{k+1}=g_{b_{k-1}}(a_k)$；凡满足这一递推的字母列都给出一座塔（[`invOn_assemble`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates.invOn_assemble)）。所以每个躯体列上至少有一座塔，至多有 $\lvert A\rvert$ 座（[`ncard_orbits`](lean:D5/S1/Dynamics/Symbolic/SkewProductOrbits.ncard_orbits)）。每个躯体列上都恰有一座塔，当且仅当任意 $\lvert A\rvert-1$ 个 $g_b$ 相继作用的结果都是常映射（[`injOn_body_iff`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates.injOn_body_iff)）；$\lvert A\rvert\ge2$ 时，这个个数一般不能再减少（[`exists_injOn_body_and_nonconstant`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates.exists_injOn_body_and_nonconstant)）。对 $n\ge1$，每隔 $n$ 层重复的塔（$w_{k+n}=w_k$ 对一切 $k$ 成立）恰有 $\operatorname{tr}(M^n)$ 座，其中 $M_{a,a'}$ 是使 $g_b(a)=a'$ 的躯体 $b$ 的个数（[`zeta_towers`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/EdgeShift.zeta_towers)）。
+2. **全称读出**：设 $A=\{0,1\}$，一行全为 $1$ 时 $q$ 取 $1$，否则取 $0$。各格全为 $1$ 的砖或躯体称为**满**。窗角 $a_k$ 为 $1$，当且仅当 $w_{k-2}$ 是满砖。若从某层往下躯体全满，则这个躯体列上恰有两座塔；设 $s$ 是使第 $s$ 层及以下的躯体全满的最大层号（层层全满时 $s=\infty$），它们恰在 $k\le s+2$ 各层的窗角上不同，别处处处相同。否则恰有一座（以上见 [`fibre_allEq`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/UniversalReadouts.fibre_allEq)）。对每个 $n\ge1$，每隔 $n$ 层重复的塔恰有 $N^n+1$ 座。塔中能出现的连续 $L$ 层（$L\ge1$）恰有 $2^mN^L$ 种（这两个数见 [`periodic_towers_allEq`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/UniversalReadouts.periodic_towers_allEq)）。
 :::
 
 理由在行里。下层的 $m$ 行中，$m-1$ 行属于躯体，读出直接写进上层的窗；剩下的一行就是下层的窗，读出写进上层的窗角。所以层间另外传递的只有一个字母，每上一层由 $g_b$ 改写一次。起点越深，能传到某一层的字母只减不增，却总有剩余，所以每个躯体列上有一座到 $\lvert A\rvert$ 座塔。全称读出下，满躯体的 $g_b$ 保持字母不变，其余躯体的 $g_b$ 恒为 $0$。窗角 $a_k$ 要为 $1$，从第 $k-2$ 层往下的躯体必须层层全满。重复的塔因此或者窗角全为 $0$，共 $N^n$ 座，或者每层都是满砖，只有一座。
 
 最小的例子取 $m=2$ 与全称读出：砖有躯体 $(x,y)$ 与窗 $(z,a)$ 两行，上一层的窗是 $(x\land y,\ z\land a)$，$N=4$。在各层都相同的塔里，躯体 $00$、$01$、$10$ 迫使 $z=a=0$；躯体 $11$ 给出 $z=1$，而 $a$ 取 $0$ 或 $1$ 都行。共 $3+2=5=N+1$ 座。
 
-本节的塔是第 2 条中 $m=8$ 的情形：第 $j$ 行是第 $j$ 卦限的八个体素，焦点窗是第 $7$ 行，窗角是 `bit 63`（体素 $(3,3,3)$），$N=2^{56}$。所以 `bit 63` 只记一件事：往下第二层是不是满砖 `0xFFFFFFFFFFFFFFFF`。其余 $63$ 位由本层与下一层的躯体决定，连续 $L$ 层恰有 $56L+8$ 个自由位。躯体层层全满时的两座塔，一座各层都是 `0xFFFFFFFFFFFFFFFF`，另一座各层都是 `0x7FFFFFFFFFFFFFFF`。把 $0$ 与 $1$ 对调，便得到存在读出的情形，满砖换成空砖。
+本节的塔是第 2 条中 $m=8$ 的情形：第 $j$ 行是第 $j$ 卦限的八个体素，焦点窗是第 $7$ 行，窗角是 `bit 63`（体素 $(3,3,3)$），$N=2^{56}$。所以 `bit 63` 只记一件事：往下第二层是不是满砖 `0xFFFFFFFFFFFFFFFF`。其余 $63$ 位由本层与下一层的躯体决定。塔中能出现的连续 $L\ge1$ 层恰有 $2^{56L+8}$ 种，即 $56L+8$ 个自由位；每隔 $n$ 层重复的塔恰有 $2^{56n}+1$ 座。躯体层层全满时的两座塔，一座各层都是 `0xFFFFFFFFFFFFFFFF`，另一座各层都是 `0x7FFFFFFFFFFFFFFF`。`bit 63` 的含义、这两个数与这两座塔，由同一条直接对 `u64` 字陈述的定理给出（[`word_towers`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/WordTowers.word_towers)）。把 $0$ 与 $1$ 对调，便得到存在读出的情形，满砖换成空砖；第 2 条所引的两条定理同时包括这两种读出。
+
+换一种读出，重复的塔和同一躯体列上的塔都可以变多或变少。连续 $L$ 层能有多少种，却几乎不受读出影响：主项总是 $N^L$，读出只决定前面的常数。
+
+::: {.proposition #prop-ch39-nested-tower-layer-stacks lean="D5/S3/ConceptDynamics/Coding/NestedTowers/LayerStacks.ncard_layerStacks" title="任意读出下连续若干层的种数"}
+沿用 [@rem-ch39-nested-tower-structure] 的 $A,\,I,\,m,\,i_0,\,N$，读出 $q:A^I\to A$ 任意。对 $S\subseteq A$，记 $\Phi(S)$ 为全体 $q(u)$ 的集合，其中 $u\in A^I$ 满足 $u(i_0)\in S$，并且 $u(j)\in q(A^I)$ 对每个 $j\ne i_0$ 成立。令 $P=\bigcap_{n\ge0}\Phi^n(A)$，并以 $W_L$ 记塔中能出现的连续 $L$ 层的种数。
+
+1. 对每个 $L\ge1$ 有 $W_L=\lvert P\rvert\,\lvert q(A^I)\rvert^{m-1}\,N^L$。
+2. $P$ 非空，并且对每个 $L\ge1$ 有 $N^L\le W_L\le\lvert A\rvert^m N^L$；右边取等号当且仅当 $q$ 是满射。
+3. 当 $L\to\infty$ 时，$\frac{\log W_L}{L}$ 趋于 $m(m-1)\log\lvert A\rvert$。
+:::
+
+::: {.proof}
+$L$ 层的躯体任意，给出 $N^L$。最低一层的窗记录它下面各行的读出：窗角以外的 $m-1$ 格各可取读出的任一个值；窗角可取的字母，恰是从任意深处起步、逐层经 $g_b$ 改写之后仍能到达的字母，即 $P$。其余各格都由塔的定义决定。$P$ 与 $q(A^I)$ 都非空，两者都等于 $A$ 当且仅当 $q$ 是满射，这给出第 2 条。常数因子不随 $L$ 增长，这给出第 3 条。完整证明由 Lean 内核检查。
+:::
+
+第 2 条的两端都取得到（手工推导）。恒取同一个字母的读出，像与 $P$ 都只有一个元素，所以 $W_L=N^L$。全称读出是满射，所以 $W_L=2^mN^L$。重复的塔却看得出读出的差别。设 $A=\{0,1\}$，读出任意，$s$ 是使 $g_b$ 保持字母的躯体数，减去使 $g_b$ 对调 $0$ 与 $1$ 的躯体数，那么每隔 $n$ 层重复的塔恰有 $N^n+s^n$ 座（[`periodic_towers_bool`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/BinaryReadouts.periodic_towers_bool)）。全称读出下只有满躯体保持字母，没有躯体对调它，所以 $s=1$（手工推导）。读出改取一行中 $1$ 的个数的奇偶，则 $m\ge2$ 时 $s=0$，而每个躯体列上都恰有两座塔（[`parity_two_to_one`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/BinaryReadouts.parity_two_to_one)）。
 
 可见嵌套约束本身管得很少：每层 $56$ 位躯体完全自由，无穷深处至多传来一位。它也不含时间；一层随 $\mathsf{stepChair64}$ 怎样变化、与邻层是否合拍，要另看下面的式 (39.16.2) 与 [@rem-ch39-scale-law-towers]。用矩阵的迹数周期点是符号动力学的已知方法，见 R. Bowen 与 O. E. Lanford III（*Zeta functions of restrictions of the shift transformation*, *Proc. Sympos. Pure Math.* 14, 43–49, 1970，[doi:10.1090/pspum/014/9985](https://doi.org/10.1090/pspum/014/9985)，`文献结果`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch39-structure-theorems/nested-tile-towers.md)
 
@@ -76,7 +92,7 @@ $$
    c_k \;:=\; \frac{\Delta x_k}{\Delta t_k} \;=\; \frac{2^k\Delta x_0}{2^k\Delta t_0} \;=\; \frac{\Delta x_0 / 2^{-k}}{\Delta t_0 / 2^{-k}} \;\equiv\; \mathbf{1}. \tag{39.16.2}
    $$
 
-   式 (39.16.2) 之所以对全部 $2^8 = 256$ 对净母窗／膨胀子砖状态零漏报、零误报，是因为每个子卦限 $J = (a,b,c) \in \{0,1\}^3$ 的最外角体素 $(3a, 3b, 3c)$ 到任意膨胀子卦限 $\mathrm{Oct}(J')$ 的 $L^1$ 曼哈顿距离恒精确等于 $2\,d_{\mathrm{Hamming}}(J, J')$：两拍微观扩张（$L^1$ 半径 $\le 2$）当且仅当 $d_{\mathrm{Hamming}}(J, J') \le 1$ 时才能填满 $\mathrm{Oct}(J)$ 的全部 $8$ 格，从而自动滤除 $d_{\mathrm{Hamming}} \ge 2$ 的对角串扰。对任意卦限宽度 $\ell>0$ 与拍数 $n$，从若干满卦限出发，在边长 $2\ell$ 的砖内按六邻域扩张 $n$ 拍，卦限 $J$ 被填满当且仅当某个初始满卦限 $J'$ 满足 $\ell\,d_{\mathrm{Hamming}}(J,J')\le n$（[`coarsen_reached_iff`](lean:D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff)，`LEAN ✓`）；上面两拍的情形就是 $\ell=n=2$。此处须显式标明定义域边界：$\mathsf{Coarsen}_{\forall} : \mathrm{u64} \twoheadrightarrow \mathbb{B}^8$ 检查整砖全部八个 `[0,4)³` 子卦限，因此**不能**仅经由单枚抽取焦点字节 $\mathsf{PEXT}_{42}(w)$ 分解，且对一般非膨胀子缺陷字并不普遍保持 `1 : 2` 对易（例如 $w_{\mathrm{child}} = \mathtt{0x330032}$，第 $0$ 卦限缺 `bit 0`，初态 $\mathsf{Coarsen}_{\forall}(\mathtt{0x330032}) = \mathtt{0x00}$ 经 $\mathsf{stepCube}_8$ 仍为 $\mathtt{0x00}$，而两拍微观扩张补齐 `bit 0` 并填满共面邻卦限后给出 $\mathsf{Coarsen}_{\forall}(\mathsf{stepChair64}^2(0,\mathtt{0x330032})) = \mathtt{0x17} \neq \mathtt{0x00}$，`NUM`）。空间格距减半 $\Delta x_{k-1} = \frac{1}{2}\Delta x_k$ 与更新步长减半 $\Delta t_{k-1} = \frac{1}{2}\Delta t_k$ 同步进行，以它们为各层单位，坐标因果上限速率 $c_k \equiv 1$ 便在无穷嵌套层级 $k \in \mathbb{Z}$ 上由单位的选取直接成立（`手工推导`）；动力学内容全在对易律 (39.16.2) 本身，它在净母窗配膨胀子砖的 `256` 对状态上成立（`NUM`）。这两条前提不能沿塔层层相传：既是净母窗又是膨胀子砖的字只有 `0x0` 与 `window42_8`，后者的下一层是满砖，已不再是净母窗，所以每一层都满足两条前提的塔只有零塔（`手工推导` / `NUM`）。此外，单层 $\mathsf{stepChair64}(0, \cdot)$ 的离散波前为 $L^1$ 曼哈顿正八面体（$\lvert\Delta x\rvert + \lvert\Delta y\rvert + \lvert\Delta z\rvert \le \Delta t$），连续四维洛伦兹 $\mathrm{SO}(3,1)$ 各向同性光锥 $\Delta s^2 = -\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2$ 的涌现严格属于 `MODEL`／`OPEN`（见 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born]）。
+   式 (39.16.2) 之所以对全部 $2^8 = 256$ 对净母窗／膨胀子砖状态零漏报、零误报，是因为每个子卦限 $J = (a,b,c) \in \{0,1\}^3$ 的最外角体素 $(3a, 3b, 3c)$ 到任意膨胀子卦限 $\mathrm{Oct}(J')$ 的 $L^1$ 曼哈顿距离恒精确等于 $2\,d_{\mathrm{Hamming}}(J, J')$：两拍微观扩张（$L^1$ 半径 $\le 2$）当且仅当 $d_{\mathrm{Hamming}}(J, J') \le 1$ 时才能填满 $\mathrm{Oct}(J)$ 的全部 $8$ 格，从而自动滤除 $d_{\mathrm{Hamming}} \ge 2$ 的对角串扰。对任意卦限宽度 $\ell>0$ 与拍数 $n$，从若干满卦限出发，在边长 $2\ell$ 的砖内按六邻域扩张 $n$ 拍，卦限 $J$ 被填满当且仅当某个初始满卦限 $J'$ 满足 $\ell\,d_{\mathrm{Hamming}}(J,J')\le n$（[`coarsen_reached_iff`](lean:D5/S3/Combinatorics/Polycubes/OctantDilation.coarsen_reached_iff)，`LEAN ✓`）；上面两拍的情形就是 $\ell=n=2$。此处须显式标明定义域边界：$\mathsf{Coarsen}_{\forall} : \mathrm{u64} \twoheadrightarrow \mathbb{B}^8$ 检查整砖全部八个 `[0,4)³` 子卦限，因此**不能**仅经由单枚抽取焦点字节 $\mathsf{PEXT}_{42}(w)$ 分解，且对一般非膨胀子缺陷字并不普遍保持 `1 : 2` 对易（例如 $w_{\mathrm{child}} = \mathtt{0x330032}$，第 $0$ 卦限缺 `bit 0`，初态 $\mathsf{Coarsen}_{\forall}(\mathtt{0x330032}) = \mathtt{0x00}$ 经 $\mathsf{stepCube}_8$ 仍为 $\mathtt{0x00}$，而两拍微观扩张补齐 `bit 0` 并填满共面邻卦限后给出 $\mathsf{Coarsen}_{\forall}(\mathsf{stepChair64}^2(0,\mathtt{0x330032})) = \mathtt{0x17} \neq \mathtt{0x00}$，`NUM`）。空间格距减半 $\Delta x_{k-1} = \frac{1}{2}\Delta x_k$ 与更新步长减半 $\Delta t_{k-1} = \frac{1}{2}\Delta t_k$ 同步进行，以它们为各层单位，坐标因果上限速率 $c_k \equiv 1$ 便在无穷嵌套层级 $k \in \mathbb{Z}$ 上由单位的选取直接成立（`手工推导`）；动力学内容全在对易律 (39.16.2) 本身，它在净母窗配膨胀子砖的 `256` 对状态上成立（`NUM`）。这两条前提不能沿塔层层相传：既是净母窗又是膨胀子砖的字只有 `0x0` 与 `window42_8`（`NUM`），后者的下一层是满砖，已不再是净母窗，所以每一层都满足两条前提的塔只有零塔（[`scale_law_along_towers`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw.scale_law_along_towers)，在任意维数 $d\ge1$ 下成立）。此外，单层 $\mathsf{stepChair64}(0, \cdot)$ 的离散波前为 $L^1$ 曼哈顿正八面体（$\lvert\Delta x\rvert + \lvert\Delta y\rvert + \lvert\Delta z\rvert \le \Delta t$），连续四维洛伦兹 $\mathrm{SO}(3,1)$ 各向同性光锥 $\Delta s^2 = -\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2$ 的涌现严格属于 `MODEL`／`OPEN`（见 [@prob-ch39-nested-lorentz-isotropy-einstein-and-born]）。
 
 ::: {.viz src="discrete-nested-gr-qm-selfref-universe-sandbox" preset="discrete-tile-infinite-nesting-and-scale-invariant-c1" height="500"}
 青色标示母层 `ChairTile64` 波前（琥珀色箭头指在 `x = 3`，波速 `c = 1`），品红框出 `[2,4)³` 喉口窗口 `0xCC00CC0000000000`，紫色子层在尺度与步长同步减半后走两拍与母层一拍在 `256 / 256` 种窗口态上逐位一致（`NUM`）。
@@ -87,17 +103,17 @@ $$
 ::: {.remark #rem-ch39-scale-law-towers title="哪些塔在每一层、每一时刻都服从 1 : 2 律（手工推导；第 3 款为计算机辅助的有限计算）"}
 取整数 $b\ge2$（层间放大倍数）与 $d\ge1$（维数）。砖是 $T=\{0,\dots,b^2-1\}^d$。对 $J\in\{0,\dots,b-1\}^d$，块 $O_J=bJ+\{0,\dots,b-1\}^d$（$b=2$ 时即卦限 $\mathrm{Oct}(J)$），窗格 $v_J=b(b-1)\mathbf 1+J$，其中 $\mathbf 1=(1,\dots,1)$。全部窗格恰好组成一块，即窗，窗角是 $z=(b^2-1)\mathbf 1$。$F$ 保留每个点亮格，并点亮它在砖内的面邻；$\mathrm{dist}$ 是曼哈顿距离，到空集取 $\infty$。**塔**是一列子集 $S_k\subseteq T$（$k\in\mathbb Z$），$S_{k-1}$ 比 $S_k$ 细一层。塔**服从律**，是指对一切 $k$、$J$ 与 $t\ge0$，$v_J\in F^t(S_k)$ 当且仅当 $O_J\subseteq F^{bt}(S_{k-1})$。$b=2$、$d=3$ 且 $S_k$ 为 $w_k$ 点亮的体素集时，律就是对一切 $t$ 都有 $\mathsf{PEXT}_{42}(\mathsf{stepChair64}^{t}(0,w_k))=\mathsf{Coarsen}_{\forall}(\mathsf{stepChair64}^{2t}(0,w_{k-1}))$，$t=0$ 正是 $\Omega_\infty$ 的条件。
 
-1. **判据**：塔服从律，当且仅当对一切 $k$ 与 $J$ 都有 $\mathrm{dist}(S_k,v_J)=\bigl\lceil\tfrac1b\max_{p\in O_J}\mathrm{dist}(S_{k-1},p)\bigr\rceil$。服从律的塔若有一层为空，则各层皆空。
+1. **判据**：塔服从律，当且仅当对一切 $k$ 与 $J$ 都有 $\mathrm{dist}(S_k,v_J)=\bigl\lceil\tfrac1b\max_{p\in O_J}\mathrm{dist}(S_{k-1},p)\bigr\rceil$。$b=2$ 时，对任意维数与任意一对相邻层，这一判据由 Lean 内核验证（[`scale_law_iff`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw.scale_law_iff)）。服从律的塔若有一层为空，则各层皆空。
 2. **有限型移位**：上式左边的 $b^d$ 个数称为 $S_k$ 的窗距离表，右边的称为 $S_{k-1}$ 的块距离表。非空服从塔的窗距离表序列，恰是一个有限有向图上的双向无穷路径。图的顶点是非空集合的窗距离表；若有集合的窗距离表为 $\alpha$、块距离表为 $\alpha'$，就有边 $\alpha\to\alpha'$。路径给定后，每一层在给出它那条边的集合中各自独立地选取。
-3. **稀少**（$b=2$、$d=3$）：服从律的塔中能出现的连续 $L$ 层，种数介于 $\lambda_w^L$ 的两个正常数倍之间，$\log_2\lambda_w=48.2563\ldots$；$\Omega_\infty$ 中则恰有 $2^{56L+8}$ 种。所以自由位均匀随机选取的相容塔，服从律的概率为 $0$。
+3. **稀少**（$b=2$、$d=3$）：服从律的塔中能出现的连续 $L\ge1$ 层，种数介于 $\lambda_w^L$ 的两个正常数倍之间，$\log_2\lambda_w=48.2563\ldots$；$\Omega_\infty$ 中则恰有 $2^{56L+8}$ 种（[`word_towers`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/WordTowers.word_towers)）。所以自由位均匀随机选取的相容塔，服从律的概率为 $0$。
 4. **窗角**：设塔非空且服从律，记 $r_k=\mathrm{dist}(S_k,z)$，则恒有 $r_k\le d$。$b=2$、$d=3$ 时恰有下列一种情形。或者各层 $r_k\in\{1,2\}$。或者有 $k_1\in\mathbb Z\cup\{\infty\}$，使 $k\le k_1$ 时 $r_k=0$、$k>k_1$ 时 $r_k\in\{1,2\}$，这时 $k\le k_1-2$ 的各层都是满砖 $T$。或者有这样的 $k_1$，使 $k\le k_1$ 时 $r_k=3$、$k>k_1$ 时 $r_k\in\{1,2\}$，这时 $k\le k_1-2$ 的各层是同一个单格，即 $(0,3,3)$、$(3,0,3)$ 或 $(3,3,0)$。每层恰点亮一格的服从塔，只有这三个单格各自的常塔。
 :::
 
 第 1 款的理由是，$F^t(S)$ 恰是到 $S$ 的距离不超过 $t$ 的格。于是律的左边说 $v_J$ 的距离不超过 $t$，右边说 $O_J$ 中最远一格的距离不超过 $bt$，即这个距离除以 $b$ 向上取整后不超过 $t$；两边对每个 $t$ 都等价，两个数就相等。判据只连相邻两层，距离表又只有有限多种，这就是第 2 款。第 3 款由计算机数这个图上的路径，每条边按给出它的集合个数计重；$917$ 种窗距离表中，落在双向无穷路径上的有 $584$ 种。第 4 款的出发点是窗本身就是一块，所以在律下 $r_{k+1}$ 等于 $S_k$ 窗距离表中最大的数除以 $b$ 向上取整。
 
-手算一例。取每层只点亮 `bit 15`（体素 $(3,3,0)$）的常塔与 $J=0$：窗格 $(2,2,2)$ 到 $(3,3,0)$ 的距离是 $1+1+2=4$；卦限 $\{0,1\}^3$ 中离 $(3,3,0)$ 最远的是 $(0,0,1)$，距离 $7$，而 $\lceil7/2\rceil=4$。其余七个 $J$ 同样相等，所以这座塔每一层、每一拍都合拍；$r_k=3$，属第三种情形。只在一层点亮 `bit 41`（体素 $(1,2,2)$）、其余各层全空的塔相容，却不服从律：那一层的点亮格到窗格 $(2,2,2)$ 的距离是 $1$，下一层为空，右边是 $\infty$，也就是母层一拍便点亮窗口第 $0$ 格，子层两拍仍为 `0x00`。[@rem-ch39-nested-tower-structure] 中躯体全满的两座塔都服从律：`0xFFFFFFFFFFFFFFFF` 的两张表全为 $0$，属第二种情形；`0x7FFFFFFFFFFFFFFF` 的两张表都只在窗角那一项为 $1$，属第一种情形。
+手算一例。取每层只点亮 `bit 15`（体素 $(3,3,0)$）的常塔与 $J=0$：窗格 $(2,2,2)$ 到 $(3,3,0)$ 的距离是 $1+1+2=4$；卦限 $\{0,1\}^3$ 中离 $(3,3,0)$ 最远的是 $(0,0,1)$，距离 $7$，而 $\lceil7/2\rceil=4$。其余七个 $J$ 同样相等，所以这座塔每一层、每一拍都合拍；$r_k=3$，属第三种情形。只在一层点亮 `bit 41`（体素 $(1,2,2)$）、其余各层全空的塔相容，却不服从律：那一层的点亮格到窗格 $(2,2,2)$ 的距离是 $1$，下一层为空，右边是 $\infty$，也就是母层一拍便点亮窗口第 $0$ 格，子层两拍仍为 `0x00`。$b=2$ 时，每个维数都有这样相容而不服从律的塔（[`scale_law_along_towers`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw.scale_law_along_towers)）。[@rem-ch39-nested-tower-structure] 中躯体全满的两座塔都服从律：`0xFFFFFFFFFFFFFFFF` 的两张表全为 $0$，属第二种情形；`0x7FFFFFFFFFFFFFFF` 的两张表都只在窗角那一项为 $1$，属第一种情形。
 
-对本节的论证，这把两件事分开了。$c_k\equiv1$ 由单位的选取直接成立；粗层一拍等于细层两拍在整座塔上成立，却是对状态的强选择。按每层计，服从律的塔约有 $48.26$ 个自由位，比相容塔的 $56$ 位少约 $7.74$ 位；均匀随机地取一对相容的相邻两层（细层 $64$ 位与粗层窗外 $56$ 位都均匀随机），律在这两层之间对一切拍数都成立的概率只有约 $0.35\%$（计算机辅助）。式 (39.16.2) 的 $256$ 对状态满足判据，所以对一切拍数 $t$ 都对易，不止 $t=1$。服从律的塔仍然很多，各层也不必相同。
+对本节的论证，这把两件事分开了。$c_k\equiv1$ 由单位的选取直接成立；粗层一拍等于细层两拍在整座塔上成立，却是对状态的强选择。按每层计，服从律的塔约有 $48.26$ 个自由位，比相容塔的 $56$ 位少约 $7.74$ 位；均匀随机地取一对相容的相邻两层（细层 $64$ 位与粗层窗外 $56$ 位都均匀随机），律在这两层之间对一切拍数都成立的概率只有约 $0.35\%$（计算机辅助）。式 (39.16.2) 的 $256$ 对状态满足判据，所以对一切拍数 $t$ 都对易，不止 $t=1$；在任意维数下，细层取若干满卦限、粗层取它们对应的窗格，都是如此（[`scale_law_iff`](lean:D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw.scale_law_iff)）。服从律的塔仍然很多，各层也不必相同。
 
 界限：第 3 款与第 4 款的三种情形只对 $b=2$、$d=3$ 算过、证过；其他 $b$、$d$ 下，第 1、2 款与 $r_k\le d$ 照样成立。律只看一块砖内的扩张与哪些块全满，不涉及跨砖传输，也推不出连续各向同性（[@prob-ch39-nested-lorentz-isotropy-einstein-and-born] 第 1 项）。
 
@@ -105,31 +121,38 @@ $$
 
 式 (39.16.2) 核对的是六邻域步和每轴两块的窗口。换成没有边界的格点、任意的起始图案与任意的块边长，哪些局部规则放大以后仍是同一条规则？答案窄得出人意料。
 
-::: {.remark #rem-ch39-scale-exact-local-rules title="哪些局部规则在每个尺度上都相同（手工推导）"}
-设 $d\ge1$。**图案**是函数 $x:\mathbb{Z}^d\to\{0,1\}$，也看作取值为 $1$ 的格子的集合 $X\subseteq\mathbb{Z}^d$。**放大** $\mathsf{Inflate}_b$（$b\ge1$）把每格换成边长为 $b$ 的块，即 $(\mathsf{Inflate}_b x)(v)=x(\lfloor v/b\rfloor)$，逐坐标向下取整。**局部规则**是形如 $(Fx)(v)=f\bigl((x(v+u))_{u\in U}\bigr)$ 的映射，其中 $U\subset\mathbb{Z}^d$ 有限。若对一切图案都有
+::: {.theorem #rem-ch39-scale-exact-local-rules title="哪些局部规则在每个尺度上都相同" lean="D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions.scaleLaw_translateUnion_iff,D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions.scaleLaw_symmetric_iff,D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules.scaleLaw_linearRule_iff,D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules.scaleLaw_linearRule_iff_monomial,D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules.scaleLaw_linearRule_iff_coeff,D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification.scaleSet_classification,D5/S1/Dynamics/Symbolic/BlockInflation/ScaleSets.mul_mem_scaleSet_iff,D5/S1/Dynamics/Symbolic/BlockInflation/ScaleSets.scaleSet_trichotomy"}
+设 $d\ge1$，$A$ 是符号的集合。**图案**是函数 $x:\mathbb{Z}^d\to A$；$A=\{0,1\}$ 时，也把图案看作取值为 $1$ 的格子的集合 $X\subseteq\mathbb{Z}^d$。**放大** $\mathsf{Inflate}_b$（$b\ge1$）把每格换成边长为 $b$ 的块，即 $(\mathsf{Inflate}_b x)(v)=x(\lfloor v/b\rfloor)$，逐坐标向下取整。设 $F$ 把图案变成图案。若对一切图案都有
 
 $$
 F^{b}\circ\mathsf{Inflate}_b\;=\;\mathsf{Inflate}_b\circ F,
 $$
 
-即放大后走 $b$ 步恰等于走一步再放大，就说 $F$ 在边长 $b$ 上**精确**。记 $S(F)$ 为全部精确边长 $b\ge1$ 的集合，它总含 $1$。
+即放大后走 $b$ 步恰等于走一步再放大，就说 $F$ 在边长 $b$ 上**精确**。记 $S(F)$ 为全部精确边长 $b\ge1$ 的集合，它总含 $1$。**局部规则**是形如 $(Fx)(v)=f\bigl((x(v+u))_{u\in U}\bigr)$ 的映射，其中 $U\subset\mathbb{Z}^d$ 有限。
 
-1. **点亮邻域**：$F_N(X)=X+N=\{u+n:u\in X,\ n\in N\}$，$N\subset\mathbb{Z}^d$ 有限。对每个 $b\ge2$，$F_N$ 在 $b$ 上精确，当且仅当 $N$ 为空集或盒，盒指 $d$ 个非空整数区间的乘积。条件不含 $b$，所以一个 $b\ge2$ 就决定其余所有边长。在半径为 $1$（$N\subseteq\{-1,0,1\}^d$）且对坐标轴的全部置换与反射不变的 $N$ 中，合格的只有空集、$\{0\}$ 与 $\{-1,0,1\}^d$，最后一个就是国王步。$d\ge2$ 时，点亮 $2d$ 个面邻的步（$d=3$ 即六邻域步）无论含不含自身，对每个 $b\ge2$ 都不精确。
-2. **模 $2$ 相加**：$(Fx)(v)=\sum_{n\in N}x(v-n)\bmod 2$，$N\subset\mathbb{Z}^d$ 有限。若 $N$ 至少有两个元素，则 $S(F)=\{2^k:k\ge0\}$。
-3. **直线上的任意规则**（$d=1$）：$S(F)$ 只有四种可能。（甲）全体正整数，这时 $F$ 是常值规则，或在一个固定的非空有限整数区间 $K$ 上取最大值 $\max_{u\in K}x(v+u)$ 或最小值 $\min_{u\in K}x(v+u)$，单点区间即平移；（乙）全体正奇数，这时 $F$ 是平移后把 $0$ 与 $1$ 对调；（丙）某个 $g=2^{h}$（整数 $h\ge1$）的全部幂 $g^k$（$k\ge0$），每个 $h\ge1$ 都出现；（丁）$\{1\}$。所以只要在一个不是 $2$ 的幂的边长 $b\ge2$ 上精确，$F$ 就属于（甲）或（乙）：在一个奇数 $b\ge3$ 上精确的规则在一切奇数边长上精确，在一个不是 $2$ 的幂的偶数上精确的规则在一切边长上精确。
+1. **点亮邻域**：$A=\{0,1\}$，$F_N(X)=X+N=\{u+n:u\in X,\ n\in N\}$，$N\subseteq\mathbb{Z}^d$ 有限或无限。对每个 $b\ge2$，$F_N$ 在 $b$ 上精确，当且仅当 $N$ 为空集或盒，盒指 $d$ 个非空整数区间的乘积，区间可以无界。条件不含 $b$，所以一个 $b\ge2$ 就决定其余所有边长。再设 $F$ 把格子的集合变成格子的集合，与平移、与任意多个集合的并、与坐标轴的全部置换和反射都交换，并且半径为 $1$，即 $F(\{0\})\subseteq\{-1,0,1\}^d$。对每个 $b\ge2$，这样的 $F$ 在 $b$ 上精确，当且仅当 $F$ 把一切集合变成空集，或 $F$ 是恒等映射，或 $F(X)=X+\{-1,0,1\}^d$，最后一个就是国王步。
+2. **线性规则**：$A=R$ 是交换环，$p(z)=\sum_u p_uz^u$ 是系数在 $R$ 中的洛朗多项式，$u$ 取自 $\mathbb{Z}^d$，$z^u=z_1^{u_1}\cdots z_d^{u_d}$，只有有限个 $p_u\ne0$。规则 $(F_px)(v)=\sum_u p_u\,x(v-u)$ 在 $b\ge1$ 上精确，当且仅当 $p(z)^b=p(z^b)$，其中 $z^b$ 表示每个变量各取 $b$ 次幂。若 $R$ 是整环，而 $b\ge2$ 不是 $R$ 的特征的幂，这当且仅当 $p=0$，或 $p=cz^v$ 且 $c^{b-1}=1$。若 $R$ 的特征是素数 $l$，则对每个 $e\ge0$，$F_p$ 在 $l^e$ 上精确，当且仅当每个系数都满足 $p_u^{\,l^e}=p_u$。
+3. **直线上的两符号规则**（$d=1$，$A=\{0,1\}$）：每条局部规则 $F$ 恰属下列四种之一。（甲）$S(F)$ 是全体正整数，这当且仅当 $F$ 是常值规则，或在一个固定的非空有限整数区间 $K$ 上取最大值 $\max_{u\in K}x(v+u)$ 或最小值 $\min_{u\in K}x(v+u)$，单点区间即平移；（乙）$S(F)$ 是全体正奇数，这当且仅当 $F$ 是平移后把 $0$ 与 $1$ 对调；（丙）$S(F)$ 是某个整数 $g\ge2$ 的全部幂 $g^k$（$k\ge0$）；（丁）$S(F)=\{1\}$。
+4. **任意的映射**：$A$ 是任意的符号集，$F$ 是图案到图案的任意映射，不必是局部规则。若 $b\in S(F)$，则对每个整数 $c\ge1$，$bc\in S(F)$ 当且仅当 $c\in S(F)$。$S(F)$ 要么是 $\{1\}$，要么是某个整数 $g\ge2$ 的全部幂，要么含有两个**乘法无关**的整数 $\alpha,\beta\ge2$，即 $\alpha^m=\beta^n$（$m,n\ge0$）只在 $m=n=0$ 时成立。
 :::
 
-第 1 款只需看一格，因为 $F_N$ 与平移、并集都交换。取 $X=\{0\}$，精确化为 $N^{(b)}+B_b=bN+B_b$，其中 $B_b=\{0,\dots,b-1\}^d$，$N^{(b)}$ 是 $b$ 个 $N$ 相加。设 $n,m\in N$，则 $(b-1)n+m+B_b$ 含于左边，它碰到的每个块 $bn'+B_b$ 都有 $n'\in N$。这就是说，在每根轴上把 $m$ 与 $n$ 的坐标差除以 $b$，向上或向下取整随意，从 $n$ 走到的点仍在 $N$ 中。反复细分，$n$ 与 $m$ 之间的整个盒都在 $N$ 中，其中有每根轴都取较小坐标的角，也有每根轴都取较大坐标的角。把 $N$ 的点逐个并进来，由各坐标最小值组成的角与由各坐标最大值组成的角都属于 $N$。两角之间的盒因此也属于 $N$，非空的 $N$ 就是这个盒。反过来，设 $N$ 是盒，在某根轴上是从 $\lambda$ 到 $\mu$ 的区间，则等式两边在这根轴上都是从 $b\lambda$ 到 $b\mu+b-1$ 的区间。
+::: proof
+第 1 款只需看一格，因为 $F_N$ 与平移、并集都交换。取 $X=\{0\}$，精确化为 $N^{(b)}+B_b=bN+B_b$，其中 $B_b=\{0,\dots,b-1\}^d$，$N^{(b)}$ 是 $b$ 个 $N$ 相加。设 $n,m\in N$，则 $(b-1)n+m+B_b$ 含于左边，它碰到的每个块 $bn'+B_b$ 都有 $n'\in N$。这就是说，在每根轴上把 $m$ 与 $n$ 的坐标差除以 $b$，向上或向下取整随意，从 $n$ 走到的点仍在 $N$ 中。反复细分，$n$ 与 $m$ 之间的整个盒都在 $N$ 中，其中有每根轴都取较小坐标的角，也有每根轴都取较大坐标的角。任取 $N$ 的有限个点，逐个并进来，由各坐标最小值组成的角与由各坐标最大值组成的角都属于 $N$，两角之间的盒因此也属于 $N$。所以 $N$ 的点在每根轴上的坐标连成一个区间，非空的 $N$ 就是这些区间的乘积。反过来，设 $N$ 是盒，在某根轴上是从 $\lambda$ 到 $\mu$ 的区间，端点可以是无穷，则等式两边在这根轴上都是从 $b\lambda$ 到 $b\mu+b-1$ 的区间。与平移、并集交换的 $F$ 就是 $N=F(\{0\})$ 的 $F_N$，对称的盒装进 $\{-1,0,1\}^d$ 只有所列的几个。
 
-第 2 款把图案写成形式和 $\sum_v x(v)z^v$，系数模 $2$，其中 $z^v=z_1^{v_1}\cdots z_d^{v_d}$，指数可以为负。规则就是乘以多项式 $p(z)=\sum_{n\in N}z^n$，走 $b$ 步就是乘以 $p(z)^b$。放大把每个 $z^v$ 换成 $z^{bv}$，再乘以 $\sum_{c\in B_b}z^c$，这个因子两边相同，可以约去。所以精确即 $p(z)^b=p(z^b)$，其中 $z^b$ 表示每个变量各取 $b$ 次幂。$b$ 为 $2$ 的幂时，这来自模 $2$ 的 $(s+t)^2=s^2+t^2$。$N$ 至少有两个元素时，其余的 $b\ge2$ 总留下多余的项。例如直线上 $p(z)=1+z$、$b=3$ 时，$(1+z)^3=1+z+z^2+z^3$，而 $p(z^3)=1+z^3$。
+第 2 款把图案写成形式和 $\sum_v x(v)z^v$，规则就是乘以 $p(z)$，走 $b$ 步就是乘以 $p(z)^b$。放大把每个 $z^v$ 换成 $z^{bv}$，再乘以 $\sum_{c\in B_b}z^c$，这个因子两边相同，可以约去，剩下 $p(z)^b=p(z^b)$。特征为素数 $l$ 时 $(s+t)^l=s^l+t^l$，所以 $p(z)^{l^e}$ 的系数是各 $p_u^{\,l^e}$，逐项比较即可。整环中 $b$ 不是特征的幂时，至少有两项的 $p$ 总使 $p(z)^b$ 留下多余的项。例如 $(1+z)^3=1+z+z^2+z^3$ 在模 $2$ 下不等于 $1+z^3$。
 
-第 3 款里，若 $S(F)$ 含有两个不是同一整数之幂的数，由于 $S(F)$ 对乘法封闭，其中就有比值任意接近 $1$ 的两个边长 $b<b'$。多走的 $b'-b$ 步远少于块的边长，块与块的交界来不及互相影响，只剩（甲）（乙）两类规则。若没有这样两个数，则由 $b,bc\in S(F)$ 可推出 $c\in S(F)$，于是得到（丙）或（丁）。（丙）中的 $g$ 必是 $2$ 的幂，这一步的论证较长，放在[附录 S.20](appendix-s-s20-scale-exact-sides.md#sec-appendix-s-20)：在一个不是 $2$ 的幂的边长上精确，先定出规则在至多有一对相邻不等格的窗口上的值，再定出其余窗口上的值，规则只能是常值、平移、对调平移、区间最大值或区间最小值。每个 $g=2^{h}$ 都出现，所用的规则与证明也在该附录。
+第 4 款来自 $\mathsf{Inflate}_b\circ\mathsf{Inflate}_c=\mathsf{Inflate}_{bc}$ 与 $\mathsf{Inflate}_b$ 的单射性。第 3 款里，若 $S(F)$ 含有两个乘法无关的数，由于 $S(F)$ 对乘法封闭，其中就有比值任意接近 $1$ 的两个边长 $b<b'$。多走的 $b'-b$ 步远少于块的边长，块与块的交界来不及互相影响，只剩（甲）（乙）两类规则（[`window_or_complement_of_multIndep`](lean:D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification.window_or_complement_of_multIndep)）。若没有这样两个数，第 4 款就给出（丙）或（丁）。完整证明由 Lean 内核检查。
+:::
+
+由第 1 款，$d\ge2$ 时点亮 $2d$ 个面邻的步（$d=3$ 即六邻域步）无论含不含自身，对每个 $b\ge2$ 都不精确，因为这两个邻域都不是盒（`手工推导`）。在第 2 款里取 $R=\mathbb{Z}/2$，得到模 $2$ 相加的规则 $(Fx)(v)=\sum_{n\in N}x(v-n)\bmod 2$，$N\subset\mathbb{Z}^d$ 有限；若 $N$ 至少有两个元素，则 $S(F)=\{2^k:k\ge0\}$（`手工推导`）。
+
+第 3 款的（丙）还可以说得更准：$g$ 必是 $2$ 的幂 $2^{h}$（整数 $h\ge1$），每个 $h\ge1$ 都出现（`手工推导`）。所以只要在一个不是 $2$ 的幂的边长 $b\ge2$ 上精确，$F$ 就属于（甲）或（乙）：在一个奇数 $b\ge3$ 上精确的规则在一切奇数边长上精确，在一个不是 $2$ 的幂的偶数上精确的规则在一切边长上精确。这一步的论证较长，放在[附录 S.20](appendix-s-s20-scale-exact-sides.md#sec-appendix-s-20)：在一个不是 $2$ 的幂的边长上精确，先定出规则在至多有一对相邻不等格的窗口上的值，再定出其余窗口上的值，规则只能是常值、平移、对调平移、区间最大值或区间最小值。每个 $g=2^{h}$ 所用的规则与证明也在该附录。
 
 在平面上取 $b=2$ 手算一遍。从一格出发，十字步（自身加四个边邻）走一步得 $5$ 格，放大为 $20$ 格；先放大成 $2\times2$ 块再走两步，各行却有 $2+4+6+6+4+2=24$ 格，多出四个斜角。国王步走一步得 $3\times3$ 格，放大为 $36$ 格；先放大再走两步得 $6\times6=36$ 格，逐格相同。第 3 款也可以数出来：直线上窗口为四格的规则共 $2^{16}=65536$ 条，在一切 $b$ 上精确的恰有 $18$ 条，即 $2$ 条常值、$4$ 条平移、$6$ 条区间最大值与 $6$ 条区间最小值。
 
-对本节的塔，这划出一条界线。式 (39.16.2) 只比较哪些块全满，而且靠的是每轴只有两块；每轴三块起，$b=2$ 时连这个读数也会出错（[§38.48.2](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md#sec-ch38-48-2)）。要使没有边界的格点上细图总是放大的粗图，六邻域步做不到；第 1 款里半径为 $1$ 的对称步中，非平凡而做得到的只有国王步。国王步从一格长出的是立方体，不是球，所以精确的尺度律并不带来各向同性。层间比例 $2$ 的地位也因规则而异：点亮邻域的步只要在一个 $b\ge2$ 上精确，就在一切边长上精确；第 2 款里至少两格相加的规则只认 $2$ 的幂。
+对本节的塔，这划出一条界线。式 (39.16.2) 只比较哪些块全满，而且靠的是每轴只有两块；每轴三块起，$b=2$ 时连这个读数也会出错（[§38.48.2](ch38-s48-fractal-isomorphic-hierarchy-and-1to2-spatiotemporal-renormalization.md#sec-ch38-48-2)）。要使没有边界的格点上细图总是放大的粗图，六邻域步做不到；第 1 款里半径为 $1$ 的对称步中，非平凡而做得到的只有国王步。国王步从一格长出的是立方体，不是球，所以精确的尺度律并不带来各向同性。层间比例 $2$ 的地位也因规则而异：点亮邻域的步只要在一个 $b\ge2$ 上精确，就在一切边长上精确；模 $2$ 相加、至少两格的规则只认 $2$ 的幂。
 
-$d\ge2$ 时还没有全部规则的分类（`OPEN`），但精确边长的集合比直线上多得多（`手工推导`，[附录 S.21](appendix-s-s21-plane-exact-sides.md#sec-appendix-s-21)）。平面上把格 $(u,v)$ 的新值取为 $\max_{0\le i\le h}\min_{0\le j\le1}x(u+i,v+j)$ 的规则（整数 $h\ge1$）在一切边长上精确；对每个整数 $n\ge2$ 与模 $n$ 可逆剩余类乘法群的每个子群 $H$，有一条单调的两符号规则，恰在满足 $b\bmod n\in H$ 的边长 $b$ 上精确，例如恰在奇数边长上精确的规则，或恰在 $b\equiv1\pmod 3$ 的边长上精确的规则。直线上的两符号规则中，$b\equiv1\pmod 3$ 这样的集合不出现，恰在奇数边长上精确的规则也都不单调。（丙）中每个 $g=2^{h}$ 都出现（`手工推导`，附录 S.20）。$g=2$ 的例子有第 2 款里直线上的规则 $x(v)+x(v-1)\bmod2$，也有不是模 $2$ 相加的，如窗口为四格、恰有一对相邻格不相等时取 $1$ 的规则。$h\ge3$ 时可取窗口为 $2^{h}$ 格的如下规则：窗口里不相等的相邻格对有奇数个时取 $1$，其余取 $0$，但恰有两对相等、且这两对的位置之差模 $2^{h}-1$ 同余于 $\pm1$ 时也取 $0$。$g=4$ 有窗口为十六格的同类规则（`手工推导`）；另有窗口为八格的规则，而窗口不超过六格时 $g=4$ 不出现（这两条是计算机辅助的证明，附录 S.20）。符号多于两个时结论不同：三个符号时 $g=3$ 出现，四个符号时 $g=4$ 出现（附录 S.20）。
+$d\ge2$ 时还没有全部规则的分类（`OPEN`），但精确边长的集合比直线上多得多（[附录 S.21](appendix-s-s21-plane-exact-sides.md#sec-appendix-s-21)）。平面上把格 $(u,v)$ 的新值取为 $\max_{0\le i\le h}\min_{0\le j\le1}x(u+i,v+j)$ 的规则（整数 $h\ge1$）在一切边长上精确，它既不是在有限个格上取最大值，也不是取最小值，不同的 $h$ 给出不同的规则（[`maxMinRule_exact`](lean:D5/S1/Dynamics/Symbolic/BlockInflation/MaxMinRules.maxMinRule_exact)，`LEAN ✓`）。另外有如下结论（`手工推导`，附录 S.21）：对每个整数 $n\ge2$ 与模 $n$ 可逆剩余类乘法群的每个子群 $H$，有一条单调的两符号规则，恰在满足 $b\bmod n\in H$ 的边长 $b$ 上精确，例如恰在奇数边长上精确的规则，或恰在 $b\equiv1\pmod 3$ 的边长上精确的规则。直线上的两符号规则中，$b\equiv1\pmod 3$ 这样的集合不出现，恰在奇数边长上精确的规则也都不单调。（丙）中每个 $g=2^{h}$ 都出现（`手工推导`，附录 S.20）。$g=2$ 的例子有直线上的规则 $x(v)+x(v-1)\bmod2$，也有不是模 $2$ 相加的，如窗口为四格、恰有一对相邻格不相等时取 $1$ 的规则。$h\ge3$ 时可取窗口为 $2^{h}$ 格的如下规则：窗口里不相等的相邻格对有奇数个时取 $1$，其余取 $0$，但恰有两对相等、且这两对的位置之差模 $2^{h}-1$ 同余于 $\pm1$ 时也取 $0$。$g=4$ 有窗口为十六格的同类规则（`手工推导`）；另有窗口为八格的规则，而窗口不超过六格时 $g=4$ 不出现（这两条是计算机辅助的证明，附录 S.20）。符号多于两个时结论不同：三个符号时 $g=3$ 出现，四个符号时 $g=4$ 出现（附录 S.20）。
 
 恒等式 $p(z)^b=p(z^b)$ 见 J.-P. Allouche、F. von Haeseler、H.-O. Peitgen 与 G. Skordev（*Linear cellular automata, finite automata and Pascal's triangle*, *Discrete Appl. Math.* 66, 1–22, 1996，[doi:10.1016/0166-218X(94)00132-W](https://doi.org/10.1016/0166-218X%2894%2900132-W)，`文献结果`）。N. Israeli 与 N. Goldenfeld（*Computational Irreducibility and the Predictability of Complex Physical Systems*, *Phys. Rev. Lett.* 92, 074105, 2004，[doi:10.1103/PhysRevLett.92.074105](https://doi.org/10.1103/PhysRevLett.92.074105)）研究的是另一种条件，即块到格的投影对一切细图都与演化交换。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/exact-block-scale-laws.md)
 

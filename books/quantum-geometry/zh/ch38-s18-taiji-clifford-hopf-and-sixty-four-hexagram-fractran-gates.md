@@ -391,14 +391,20 @@ $$
 
    **合并轴纤维、尊重每道门，最多还能分辨什么？** $\chi_3$ 只给出一位读数，全部读数又有多少？把 $i$ 轴读数相同的点归为一类，再要求每道门把同类送到同类，问题就变成：矩阵元全为有理数的转动中，哪些是绕坐标轴的有理转动之积？在实数域上每个转动都能这样分解。在有理数域上，$1+i+j$ 对应的转动就不能。
 
-::: {.remark #rem-ch38-coordinate-axis-rotation-classes title="轴纤维与原生门之下的全部算术读数（手工推导）"}
-**手工推导。** 沿用上文的 $P$ 与 $N$，并以 $v_p$ 记素数 $p$ 的指数。$P$ 的每个元素取本原代表 $q$，即四个坐标都是整数且最大公约数为 $1$，它除正负号外唯一。对 $e\in\{i,j,k\}$，令 $U_e$ 由全体 $[a+be]$ 组成，其中 $a,b\in\mathbb Q$ 不全为零。它们就是绕 $e$ 轴的全部有理转动。再令 $\widetilde P=\langle U_i,U_j,U_k\rangle$。
+::: {.theorem #rem-ch38-coordinate-axis-rotation-classes title="轴纤维与原生门之下的全部算术读数" lean="D5/S3/Geometry/Rotations/RationalAxisProducts/ProjectiveQuaternions.primitive_representative,D5/S3/Geometry/Rotations/RationalAxisProducts/AxisGeneration.cls_mem_axisGroup_iff,D5/S3/Geometry/Rotations/RationalAxisProducts/AxisSubgroup.axisGroup_eq_two_axes,D5/S3/Geometry/Rotations/RationalAxisProducts/RotationIsomorphism.rot_isomorphism,D5/S3/Geometry/Rotations/RationalAxisProducts/Denominators.lcd_rotOf,D5/S3/Geometry/Rotations/RationalAxisProducts/AxisRotations.mem_closure_axisRot_iff,D5/S3/Geometry/Rotations/RationalAxisProducts/AxisRotations.closure_axisRot_bounded,D5/S3/Geometry/Rotations/RationalAxisProducts/GateCosets.isLeast_gate_invariant,D5/S3/Geometry/Rotations/RationalAxisProducts/GateCosets.action_coset,D5/S3/Geometry/Rotations/RationalAxisProducts/LatticeGraph.connected_and_dist,D5/S3/Geometry/Rotations/RationalAxisProducts/VertexCosets.vertexMap_bijective_equivariant"}
+沿用上文的 $P$ 与 $N$，并以 $v_p$ 记素数 $p$ 的指数。$P$ 的每个元素恰有两个本原代表 $\pm q$，本原指四个坐标都是整数且最大公约数为 $1$。对 $e\in\{i,j,k\}$，令 $U_e$ 由全体 $[a+be]$ 组成，其中 $a,b\in\mathbb Q$ 不全为零。再令 $\widetilde P=\langle U_i,U_j,U_k\rangle$。
 
-1. $[q]\in\widetilde P$ 当且仅当 $N(q)$ 没有模 $4$ 余 $3$ 的素因子。$U_i,U_j,U_k$ 中任取两个已生成 $\widetilde P$。
-2. 转动 $x\mapsto qxq^{-1}$ 的各矩阵元的最小公分母等于 $N(q)$ 的最大奇因子。所以，矩阵元全为有理数的转动是绕坐标轴的有理转动的有限乘积，当且仅当这个分母的素因子都模 $4$ 余 $1$。
+1. 对本原的 $q$，$[q]\in\widetilde P$ 当且仅当 $N(q)$ 没有模 $4$ 余 $3$ 的素因子。$U_i,U_j,U_k$ 中任取两个已生成 $\widetilde P$，$U_i$ 加上单独一个元素 $[1+j]$ 也够。
+2. 以 $R_q$ 记转动 $x\mapsto qxq^{-1}$ 的矩阵。$[q]\mapsto R_q$ 是从 $P$ 到有理转动群的同构，有理转动指矩阵元全为有理数的转动。对本原的 $q$，$R_q$ 各矩阵元的最小公分母等于 $N(q)$ 的最大奇因子，$N(q)$ 是它的 $1$、$2$ 或 $4$ 倍。一个有理转动是绕坐标轴的有理转动的有限乘积，当且仅当它的最小公分母的素因子都模 $4$ 余 $1$；只许绕其中任意两根轴转，判据不变。再任取两根坐标轴与整数 $X\ge0$，考虑最小公分母的素因子都模 $4$ 余 $1$ 且不超过 $X$ 的有理转动。其中绕这两根轴的那些，恰好生成其中的全部。
 3. 在把每条纤维 $[q]U_i$ 归为一类、又被 $64$ 道门全部保持的等价关系中，存在最细的一个，它的类恰为陪集 $x\widetilde P$。门 $(\boldsymbol\alpha,\boldsymbol\beta)$ 把 $x\widetilde P$ 送到 $[u_{\boldsymbol\alpha}]x\widetilde P$。
-4. 对每个素数 $p\equiv3\pmod4$，$\mathbb H\otimes\mathbb Q_p$ 同构于 $\mathbb Q_p$ 上的二阶矩阵代数，$P$ 因而作用在 $PGL_2(\mathbb Q_p)$ 的树 $T_p$ 上，树的每个顶点有 $p+1$ 个邻点。坐标为 $p$-进整数、范数为 $p$-进单位的四元数共同固定唯一一个顶点，记作 $o_p$。对本原的 $q$，$o_p$ 与 $[q]o_p$ 的距离等于 $v_p(N(q))$。映射 $x\widetilde P\mapsto(xo_p)_p$ 是从 $P/\widetilde P$ 到顶点族 $(w_p)_p$ 的双射，其中 $p$ 遍历模 $4$ 余 $3$ 的素数，$w_p\in T_p$，且除有限个 $p$ 外 $w_p=o_p$。
+4. 对素数 $p$，以 $L_p$ 记坐标为 $p$-进整数的四元数全体。图 $T_p$ 的顶点是各个 $gL_p$，其中 $g$ 取遍 $\mathbb H\otimes\mathbb Q_p$ 的可逆元，相差非零 $p$-进数倍的视为同一个顶点。两个顶点相邻，指它们有代表 $L$ 与 $L'$ 满足 $pL\subsetneq L'\subsetneq L$。记 $o_p$ 为 $L_p$ 所在的顶点，$[q]$ 把 $gL_p$ 送到 $qgL_p$。则 $T_p$ 连通，且对本原的 $q$，$o_p$ 与 $[q]o_p$ 的距离等于 $v_p(N(q))$。映射 $x\widetilde P\mapsto(xo_p)_p$ 是从 $P/\widetilde P$ 到顶点族 $(w_p)_p$ 的双射，其中 $p$ 遍历模 $4$ 余 $3$ 的素数，$w_p\in T_p$，且除有限个 $p$ 外 $w_p=o_p$。它与 $P$ 的左乘交换。
 :::
+
+::: proof
+第 1 款的必要性推广上面模 $3$ 的计算：素数 $p\equiv3\pmod4$ 时，$-1$ 不是模 $p$ 的平方，所以整数 $a,b$ 互素时 $p$ 不整除 $a^2+b^2$。几个这样的因子相乘，再约成本原代表，范数只会除去一个平方数，不会出现新的素因子。充分性对 $N(q)$ 的最大素因子 $p\equiv1\pmod4$ 归纳：从 $q$ 上剥下一个范数为 $p$ 的因子，用满足 $a^2+b^2<p$ 的 $a+bi$ 与 $a+bj$ 把它移到坐标轴上，余下的只涉及更小的素数。这也给出第 2 款中带界限 $X$ 的说法。第 3 款用到 $u=(1+i+j+k)/2$ 的共轭，它循环三根轴，由 $U_i$ 逼出 $U_j$ 与 $U_k$。第 4 款中，逐个剥下范数为 $p$ 的因子就给出一条长为 $v_p(N(q))$ 的路，而每走一条边，这个指数至多变 $1$，所以没有更短的路。满射性由逐个素数的有理逼近得到。完整证明由 Lean 内核检查。
+:::
+
+   $U_e$ 在同构 $[q]\mapsto R_q$ 下对应绕 $e$ 轴的全部有理转动。对奇素数 $p$，$\mathbb H\otimes\mathbb Q_p$ 同构于 $\mathbb Q_p$ 上的二阶矩阵代数，$T_p$ 就是 $PGL_2(\mathbb Q_p)$ 的树，每个顶点有 $p+1$ 个邻点，而 $o_p$ 是坐标为 $p$-进整数、范数为 $p$-进单位的四元数共同固定的唯一顶点（以上两句为 `手工推导`）。
 
    所以 $\chi_3$ 只是 $T_3$ 上那段距离的奇偶。门的因子固定每个 $o_p$，任意门字因此保留全部整数 $v_p(N(q))$，其中 $p\equiv3\pmod4$，$q$ 取本原代表。例如 $1+2i+2j$ 的范数是 $9$，$\chi_3$ 把它与 $1$ 归在一起，$v_3=2$ 却把两者分开。除以 $3$ 后它是单位旋子，可见单位旋子之间也还有差别留下。反过来，$1+2i+2j+2k$ 的范数是 $13$，它的转动确实是三次轴转动之积，逐项相乘即可核对：
 
@@ -406,7 +412,21 @@ $$
    (1-2i)(3+2j)(1-2k)=-5(1+2i+2j+2k).
    $$
 
-   必要性推广上面模 $3$ 的计算：素数 $p\equiv3\pmod4$ 时，$-1$ 不是模 $p$ 的平方，所以整数 $a,b$ 互素时 $p$ 不整除 $a^2+b^2$。几个这样的因子相乘，再约成本原代表，范数只会除去一个平方数，不会出现新的素因子。充分性对 $N(q)$ 的最大素因子 $p\equiv1\pmod4$ 归纳：在赫维茨整数中从 $q$ 的左侧剥下一个范数为 $p$ 的因子，再用满足 $a^2+b^2<p$ 的 $a+bi$ 与 $a+bj$ 把它移到坐标轴上，余下的只涉及更小的素数。第 3 款用到 $u=(1+i+j+k)/2$ 的共轭，它循环三根轴，由 $U_i$ 逼出 $U_j$ 与 $U_k$。第 2 款的分母公式是已知结果，见 M. Baake（*Solution of the Coincidence Problem in Dimensions $d\le4$*, in R. V. Moody (ed.), *The Mathematics of Long-Range Aperiodic Order*, Kluwer, 1997, pp. 9–44, Proposition 3.2, [doi:10.1007/978-94-015-8784-6_2](https://doi.org/10.1007/978-94-015-8784-6_2), [arXiv:math/0605222](https://arxiv.org/abs/math/0605222)）；这类转动的早期研究见 H. Grimmer（*Coincidence rotations for cubic lattices*, *Scripta Metallurgica* **7**, 1295–1300, 1973, [doi:10.1016/0036-9748(73)90079-3](https://doi.org/10.1016/0036-9748%2873%2990079-3)）。
+   这条路绕经了分母 $5$。目标的分母只有素数 $13$，能不能只用分母为 $13$ 的幂的轴转动，再加上把坐标轴换来换去的整数矩阵？不能，而且 $13$ 并不特殊。
+
+::: {.theorem #thm-ch38-single-prime-axis-rotations title="只用一个素数的轴转动够得着哪些转动" lean="D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations.primeAxisGroup_dichotomy,D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations.diagonal_not_mem_primeAxisGroup,D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations.denominator_thirteen_detour"}
+对素数 $p$，令 $G_p$ 为下列两类有理转动生成的群：矩阵元全为整数的转动，以及绕坐标轴、最小公分母为 $p$ 的幂的有理转动。
+
+1. $p=2$ 或 $p=5$ 时，$G_p$ 恰由最小公分母为 $p$ 的幂的全部有理转动组成。对其余每个素数 $p$，都有最小公分母恰为 $p$ 的有理转动不在 $G_p$ 中。
+2. 若有理转动 $R$ 固定向量 $(1,1,1)$，且最小公分母是素数 $p$，则 $R\notin G_p$。
+3. 沿用 [@rem-ch38-coordinate-axis-rotation-classes] 的记号 $R_q$，$R_{1+2i+2j+2k}=R_{1-2i}R_{3+2j}R_{1-2k}$。右边三个因子依次绕 $i$、$j$、$k$ 轴，最小公分母依次为 $5$、$13$、$5$；乘积的最小公分母为 $13$，它不在 $G_{13}$ 中。
+:::
+
+::: proof
+最小公分母总是奇数，所以 $p=2$ 时两边都只剩整数矩阵的转动。$p\equiv3\pmod4$ 时，$G_p$ 也只含整数矩阵的转动。设 $p\equiv1\pmod4$，$p=s^2+t^2$。把轴转动写成四元数 $s\pm te$ 的乘积，去掉相邻的抵消以后，乘积保持本原。所以分母恰为 $p$ 的转动落在 $G_p$ 中，只有当它的本原代表能写成 $w(a+be)$，其中 $a^2+b^2=p$，$e$ 是 $i,j,k$ 之一。这个右因子模 $p$ 不可逆，它在 $p$ 个元素的域上的平面里定出一条过原点的直线。三根轴一共给出六条，而平面里有 $p+1$ 条。$p=5$ 时恰好用完，$p$ 更大时总有漏掉的。第 2 款中，本原代表是 $a+b(i+j+k)$，它若有这样的右因子，$p$ 就会同时整除 $a$ 与 $b$。完整证明由 Lean 内核检查。
+:::
+
+   分母公式是已知结果，见 M. Baake（*Solution of the Coincidence Problem in Dimensions $d\le4$*, in R. V. Moody (ed.), *The Mathematics of Long-Range Aperiodic Order*, Kluwer, 1997, pp. 9–44, Proposition 3.2, [doi:10.1007/978-94-015-8784-6_2](https://doi.org/10.1007/978-94-015-8784-6_2), [arXiv:math/0605222](https://arxiv.org/abs/math/0605222)）；这类转动的早期研究见 H. Grimmer（*Coincidence rotations for cubic lattices*, *Scripta Metallurgica* **7**, 1295–1300, 1973, [doi:10.1016/0036-9748(73)90079-3](https://doi.org/10.1016/0036-9748%2873%2990079-3)）。上面定理中 $p=5$ 的情形，除去范数为 $2$ 的因子，已含于 A. Bocharov, Y. Gurevich, K. M. Svore（*Efficient decomposition of single-qubit gates into V basis circuits*, *Physical Review A* **88**, 012313, 2013, [doi:10.1103/PhysRevA.88.012313](https://doi.org/10.1103/PhysRevA.88.012313)；预印本 [arXiv:1303.1411v1](https://arxiv.org/abs/1303.1411v1) 第 3 页，Theorem 2(1)）。
 
    这一分类属于射影载体 $P$。换成下文带符号的范数一载体，同样的判据只是必要条件：$w=(1+2i+2j+4k)/5$ 的本原代表范数为 $25$，故 $[w]\in\widetilde P$，而 $w$ 不是范数一的轴旋子之积。那里的充要条件见 [@rem-ch38-rational-circle-spinor-group]。每个陪集在实转动中都稠密，所以这些读数只区分精确的有理输入，没有几何抗噪间隔。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch38-structure-theorems/coordinate-axis-rotations.md)
 
