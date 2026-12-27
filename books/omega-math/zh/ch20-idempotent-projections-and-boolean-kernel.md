@@ -86,6 +86,12 @@ $$
 4^3=64,\qquad 3\cdot4^2=48,\qquad 3\cdot4=12,\qquad 1.
 $$
 
+下面的影片从一根轴上的十六个映射数起，一直数到这 $125$ 个。
+
+::: {.film src="twice-is-the-same-as-once"}
+**第二遍什么也不改变的映射，一根轴上恰有五个，三根轴合起来 $125$ 个。** 影片先把 $x\mapsto0\odot_4x\oplus2$、$x\mapsto1\odot_4x\oplus1$、$x\mapsto2\odot_4x\oplus0$ 各做两遍，第二遍还在动的点依次有 $0,4,3$ 个。十六格的表里，青色的五格通过 $a\odot_4a=a$ 与 $a\odot_4b=0$ 两道检验，每格要么保留整根轴，要么把它钉在一点。随后的五片 $5\times5$ 方格是三根轴的全部选择，按保留的轴数着色，依次有 $64,48,12,1$ 格。绿色标签只在说到一般环上的判据（[@thm-om-appd-idempotent-classification]）与总数（[@thm-om-appd-idempotent-count] 第 2 条）时亮起，其余数字都是屏幕上的计算（`NUM`）。
+:::
+
 “幂等标量只有 $0$ 与 $1$”这个条件比整环宽：$\mathbb Z/4\mathbb Z$ 有零因子 $2$，但 $0,1,2,3$ 的平方依次是 $0,1,0,1$，平方等于自身的只有 $0$ 与 $1$，逐轴分类照样成立。换成 $\mathbb Z/6\mathbb Z$ 就不行了。在 $\mathbb Z/6\mathbb Z$ 上取 $a=3$、$b=2$，则 $a^2=9=3$、$ab=6=0$，得到一个既不保留轴、也不把轴压成一点的幂等映射 $x\mapsto3x+2$，它的像是两个点 $\{2,5\}$（`手工推导`）。
 
 ## 20.3 拆开四个字 {#sec-om-appd-four-words}

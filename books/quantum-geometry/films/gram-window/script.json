@@ -14,7 +14,7 @@
       ["At sixty and forty-five degrees, the window runs from the cosine of a hundred and five degrees to the cosine of fifteen.", "θ₁ = 60°、θ₂ = 45° 时，窗口从 cos 105° 到 cos 15°。"]
     ], "cues": [{"line": 2, "at": 3.0, "kind": "chime"}]},
     {"id": "volume", "name": "VOLUME", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
-      ["The three arrows span a solid. Its volume squared is the Gram determinant.", "三根箭头撑开一块立体，它的体积平方就是格拉姆行列式 det G。"],
+      ["The three arrows are the edges of a slanted box. Its volume squared is the Gram determinant.", "三根箭头是一个平行六面体的三条棱，它的体积平方就是格拉姆行列式 det G（画面上的四面体是它的六分之一）。"],
       ["Swap the letters and it reads the same: no vector comes first.", "三个字母任意对调，式子一字不变：谁也不在谁之前。"],
       ["Inside the window it is positive. At an edge it is zero, and the three lie in one plane.", "窗口内部 det G > 0；贴上窗边时 det G = 0，三根向量落进同一个平面。"],
       ["Ask for a cosine outside, and it turns negative. No three unit vectors can do that.", "想要窗外的余弦，det G 就成了负数：没有任何三根单位向量做得到。"]
@@ -31,7 +31,7 @@
       ["Two cosines lock the third, and no clock ticks anywhere.", "两条余弦锁住第三条，其间没有任何时钟在走。"]
     ], "cues": [{"line": 2, "at": 1.0, "kind": "stamp"}]},
     {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
-      ["Geometric Intuition of Quantum Computing, chapter twenty-nine.", "《量子计算的几何直觉》· 第二十九章"]
+      ["Geometric Intuition of Quantum Computing, chapter twenty-five.", "《量子计算的几何直觉》· 第二十五章"]
     ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
   ]
 }

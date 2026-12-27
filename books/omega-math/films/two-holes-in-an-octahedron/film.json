@@ -1,0 +1,29 @@
+{
+  "title": "Two Holes in an Octahedron",
+  "title_zh": "八面体上的两个洞",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-27",
+  "duration": "2:01",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · an octahedron opening out into a flat map with one face as the outer ring, zeros and ones on corners and edges, a parity on every face, a 64 × 64 field of the 4096 edge patterns",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0",
+    "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-math_two-holes-in-an-octahedron_720p_narrated.mp4",
+    "cover": "omega-math_two-holes-in-an-octahedron_cover.jpg"
+  },
+  "summary": "Zeros and ones on the six corners of an octahedron put a 1 on every edge whose ends differ, and each face then has an even number of ones. Lean checks the converse: if every face is even, the edges come from corner numbers; 32 of the 4096 edge patterns pass (computed). Open two opposite faces and the pattern 2113, ones on edges 0, 6 and 11, passes the six faces that remain, yet two routes to −X demand different values, so no corner numbers give it (computed). A lap around the waist meets an odd number of ones. Now 64 patterns pass, and Lean checks the general count: after opening k faces, k − 1 free bits remain beyond the corner patterns.",
+  "summary_zh": "在八面体的六个顶点上放 0 或 1，两端不同的棱记 1，每个面上 1 的个数便总是偶数。Lean 内核检验了反过来也成立：只要每个面都是偶数，这组棱值就来自某组顶点数；4096 种棱值里恰有 32 种通过（屏幕计算）。打开相对的两个面以后，棱 0、6、11 取 1 的 2113 通过了剩下的六个面，可是走到 −X 的两条路要求不同的值，所以没有顶点数能给出它（屏幕计算）。绕腰一圈，会碰到奇数个 1。此时有 64 种通过，Lean 内核检验了一般的计数：打开 k 个面，除去来自顶点的，恰好多出 k − 1 个自由比特。"
+}

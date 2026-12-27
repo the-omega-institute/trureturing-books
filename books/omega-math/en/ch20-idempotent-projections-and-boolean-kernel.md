@@ -86,6 +86,12 @@ $$
 4^3=64,\qquad 3\cdot4^2=48,\qquad 3\cdot4=12,\qquad 1.
 $$
 
+The film below starts by counting among the sixteen maps on one axis and ends with these $125$.
+
+::: {.film src="twice-is-the-same-as-once"}
+**Exactly five maps on one axis change nothing the second time, and three axes together give $125$.** The film first runs $x\mapsto0\odot_4x\oplus2$, $x\mapsto1\odot_4x\oplus1$ and $x\mapsto2\odot_4x\oplus0$ twice each; the second pass still moves $0$, $4$ and $3$ points. In the table of sixteen, the five cyan cells pass the two tests $a\odot_4a=a$ and $a\odot_4b=0$, and each of them either keeps the whole axis or pins it to a point. The five $5\times5$ slabs that follow show every choice on three axes, colored by the number of axes kept: $64$, $48$, $12$ and $1$ cells. The green label lights only for the criterion over a general ring ([@thm-om-appd-idempotent-classification]) and for the total count (part 2 of [@thm-om-appd-idempotent-count]). All other numbers are computed on screen (`NUM`).
+:::
+
 Having only the idempotent scalars $0$ and $1$ is weaker than being an integral domain. The ring $\mathbb Z/4\mathbb Z$ has the zero divisor $2$, but the squares of $0,1,2,3$ are $0,1,0,1$, so only $0$ and $1$ equal their own squares and the axiswise classification still holds. It fails for $\mathbb Z/6\mathbb Z$. Over $\mathbb Z/6\mathbb Z$ take $a=3$ and $b=2$. Then $a^2=9=3$ and $ab=6=0$, so $x\mapsto3x+2$ is an idempotent map that neither keeps the axis nor collapses it to a point; its image is the pair $\{2,5\}$ (`manual derivation`).
 
 ## 20.3 Taking Four Words Apart {#sec-om-appd-four-words}
