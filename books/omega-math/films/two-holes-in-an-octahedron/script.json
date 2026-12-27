@@ -1,0 +1,80 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "say": {
+  "Lean": "Leen"
+ },
+ "music": {
+  "bpm": 80,
+  "progression": "a-minor"
+ },
+ "scenes": [
+  {
+   "id": "corners",
+   "name": "CORNERS TO EDGES",
+   "lead": 2.6,
+   "tail": 0.6,
+   "music": [1.0, 0.4, 0.3, 0.0, 0.1],
+   "lines": [
+    ["An octahedron: six corners, twelve edges, eight faces. Flatten it, and one face becomes the whole outer ring.", "八面体：六个顶点，十二条棱，八个面。把它摊平，有一个面成了整个外圈。"],
+    ["Put a zero or a one on each corner. An edge reads one if its two ends differ, and zero if they agree.", "每个顶点放一个 0 或 1。两端不同，棱上就记 1；两端相同，就记 0。"],
+    ["A single one, at plus X, lights the four edges that meet there.", "只在 +X 放一个 1，从它引出的四条棱就亮了。"],
+    ["Now go round any face. The number of ones is always even: each corner is counted twice.", "现在绕任意一个面走一圈。1 的个数总是偶数，因为每个顶点都被数了两遍。"]
+   ]
+  },
+  {
+   "id": "converse",
+   "name": "EVEN ON EVERY FACE",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [0.9, 0.5, 0.5, 0.1, 0.2],
+   "lines": [
+    ["Turn the question around. Here the edges are given, and every face is even. Did they come from corner numbers?", "把问题反过来。先给定棱上的值，每个面都是偶数。它们一定来自某组顶点数吗？"],
+    ["Lean checks the answer: yes, always. Even on every face means exactly this: differences of corner numbers.", "Lean 内核检验了：一定。每个面都是偶数，恰好就是某组顶点数的差。"],
+    ["Of four thousand and ninety-six edge patterns, thirty-two pass.", "4096 种棱值里，恰有 32 种通过。"]
+   ],
+   "cues": [{"line": 1, "at": 1.4, "kind": "stamp"}]
+  },
+  {
+   "id": "holes",
+   "name": "OPEN TWO FACES",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [0.9, 0.7, 0.6, 0.3, 0.3],
+   "lines": [
+    ["Now open two opposite faces: the one in the middle and the outer ring. Six faces are left to check.", "现在打开相对的两个面：正中的一个和最外的一圈。要检查的面只剩六个。"],
+    ["Light edges zero, six and eleven. Read as binary digits, that is two thousand one hundred and thirteen.", "点亮第 0、6、11 号棱。按二进制位读，这就是 2113。"],
+    ["All six remaining faces are even. It passes.", "剩下的六个面都是偶数，它通过了。"],
+    ["Now look for the corner numbers. Say plus X is zero. Then plus Y must be one, and minus Y must be zero.", "再来找顶点数。设 +X 为 0，那么 +Y 必须是 1，−Y 必须是 0。"],
+    ["At minus X the two routes clash: one demands a one, the other a zero. No corner numbers can do it.", "走到 −X，两条路打架了：一条要它是 1，另一条要它是 0。没有哪组顶点数做得到。"]
+   ],
+   "cues": [{"line": 4, "at": 0.8, "kind": "impact"}]
+  },
+  {
+   "id": "bit",
+   "name": "ONE BIT MORE",
+   "lead": 0.5,
+   "tail": 0.8,
+   "music": [1.0, 0.7, 0.6, 0.3, 0.3],
+   "lines": [
+    ["No single face can see the trouble. One lap around the waist can: it meets one lit edge.", "单看哪一个面都看不出毛病。绕腰走一圈就看见了：只碰到一条亮棱。"],
+    ["One is odd, and corner numbers always give an even lap.", "1 是奇数，而顶点数绕一圈给出的总是偶数。"],
+    ["With two faces open, sixty-four patterns pass. Twice as many: one extra bit.", "打开两个面以后，有 64 种通过。翻了一倍，也就是多出一个比特。"],
+    ["Lean checks the general count: open k faces, and beyond the corner patterns exactly k minus one free bits remain.", "Lean 内核检验了一般的计数：打开 k 个面，恰好多出 k − 1 个自由比特。"],
+    ["The first hole changes nothing. The second makes a way around.", "第一个洞什么也没改变，第二个洞才有了可绕的一圈。"]
+   ],
+   "cues": [{"line": 3, "at": 1.0, "kind": "stamp"}]
+  },
+  {
+   "id": "close",
+   "name": "LEDGER",
+   "lead": 0.5,
+   "tail": 3.2,
+   "music": [1.0, 0.6, 0.5, 0.3, 0.2],
+   "lines": [
+    ["Omega Math: the rational circle and the octahedral cochains.", "《OMEGA MATH》· 有理圆群与八面体模 2 上链复形"]
+   ],
+   "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]
+  }
+ ]
+}

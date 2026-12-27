@@ -291,6 +291,12 @@ Residue channels and limbs can be combined, but carries return between limbs. In
 **The five rings still give $634$, and the lap past $2730$ is recorded only on the ruler below.** Each ring is one residue channel. The hollow point is the residue of $1365$, and the cyan arc is the number of steps taken when $1999$ is added, with full turns omitted. On the ruler, gray is $1365$, cyan and magenta together are $1999$, and magenta is the $634$ that lies past the end of the limb. The rings read exactly as they do for $634$ itself, so the carry of $1$ must be kept separately (`NUM`). Drag the amber sum to watch it cross $2730$.
 :::
 
+The film below joins up the steps of this chapter, from the five channels of $777+2026$ to the four limbs of $10^{12}$.
+
+::: {.film src="one-lap-past-2730"}
+**Five clocks still put the remainders back together as $73$, and the lap past $2730$ needs a limb of its own.** The film splits $777$ and $2026$ over five clocks with $2,3,5,7,13$ marks. The hollow point is the residue of $777$, the cyan arc is the number of steps taken when the residue of $2026$ is added, and the landing points read $1,1,3,3,8$. Multiplying each remainder by its switch and adding gives $19183=7\cdot2730+73$. The green label lights only for the gluing theorem on general moduli (part 1 of [@thm-om-appd-crt-gluing]). On the ruler that follows, the magenta $73$ lies past the amber line at $2730$. Since $73$ and $2803$ read exactly the same on all five clocks, that lap is written in the next limb. The closing part divides $10^{12}$ four times and reaches the limbs $820,2616,405,49$. The numbers in the film are computed on screen (`NUM`).
+:::
+
 ::: {.remark #rem-om-appd-limb-coalgebra title="The Limb Coalgebra and the Potential-Infinity Reading (MODEL)"}
 Write "output one limb, then stop or continue" as a single map. Take the output set $O=\{0,\dots,2729\}$ and the endofunctor $F_O(X)=O\times(\mathbf1\sqcup X_{42})$ of Chapter 19, and define
 

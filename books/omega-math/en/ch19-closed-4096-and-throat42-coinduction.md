@@ -69,6 +69,12 @@ Taken axis by axis, the two orders differ only on the first axis. The word $1282
 
 The lowest 64 words $(0,x)$ have a useful property: $(a,b)\star(0,x)=\bigl(0,T_{(a,b)}(x)\bigr)$. The datum $x$ is itself a word, and applying an operation to it is the same computation as composing two words. The companion volume reads this as data and operation sharing one form. Here it is simply the case $c=0$ of the formula above.
 
+The film below starts at $39$, works through both orders digit by digit, and then folds two words into one.
+
+::: {.film src="two-orders-two-landings"}
+**The same two words, and changing the order changes the landing.** The film cuts $39$, $2730$ and $1282$ into two-bit symbols on three axes and then computes axis by axis: with $2730$ first the landing is $18$, and with $1282$ first it is $17$. The last two axes, in cyan, land alike in both orders. Only the magenta first axis differs, because a $2$ written last stays, while a $2$ written first is turned into $1$. The closing part multiplies out $a\odot_4\bigl((c\odot_4 x)\oplus d\bigr)\oplus b$ to reach the composition formula of [@def-om-appd-carrier], and computes $2602$ and $2601$. The numbers in the film are computed on screen (`NUM`), and the expansion of the formula is a manual derivation.
+:::
+
 One convention should be fixed now. Later chapters use other operations on the same set $\{0,\dots,4095\}$ or on part of it, namely the negation $\kappa_6$ with bitwise AND and bitwise OR on six-bit words, addition and multiplication modulo $2730$, and bitwise exclusive or on twelve edges. They share an encoding with $\star$, but they are different algebras. "The same carrier" means the same collection of code words. It does not mean that all five pillars are derived from $\star$.
 
 ## 19.3 The Throat and the Stream: A Finite Program That Emits the Next Piece on Demand {#sec-om-appd-throat-stream}
