@@ -1,6 +1,6 @@
 # 附录 C 有限迹精度与单谱证书
 
-[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)区分了两件事：已知维数时，前若干阶精确迹能否唯一确定谱；带误差的同样数据能否排除重根。本附录给出第二问的正向证书。机制很具体：先把每个迹的误差传到特征多项式系数，再在每个候选根两侧保住相反符号。除逐处给出的冻结引用外，全部论证均为手工推导，不是新增的 Lean 验证；有限有理算例也不涉及实际 ζ 零点。
+[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)区分了两件事：已知维数时，前若干阶精确迹能否唯一确定谱；带误差的同样数据能否排除重根。本附录给出第二问的正向证书。机制很具体：先把每个迹的误差传到特征多项式系数，再在每个候选根两侧保住相反符号。除逐处给出的冻结引用外，全部论证均为手工推导，不是新增的 Lean 验证；有限有理算例也不涉及实际 ζ 零点。其中只用 `OmegaInit` 与 `OmegaMath` 的引用，只覆盖各处写明的代数与计数步骤。行列式、差值阵列、两组根的判别式与由三个迹得出的恒等式在任意交换环上成立（载体取在最低宇宙层，即 Lean 中的 `Type`）；误差界、计数阈值、具体的 $S_3$ 矩阵与成对根的例子只涉及整数数据，以及通分后的有理数据。谱的来源、解析估计与实数据下的误差界仍是手工推导。这些引用在严格端的公理记录为 `[]`；官方端在商式行列式、差值阵列、两组根的判别式与由三个迹得出的恒等式上也记为 `[]`，其余各条记有 `propext`。
 
 幂矩之外，[Cauchy 采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)比较完整迹 resolvent 与带标签的图读数：总质量作为常数特征行接入 Pick 矩阵，但只有完整计数源才能把满秩读成单重性。[最优固定组](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes)利用完整单位计数与已知紧支撑，对 $M\ge2$ 由 $\lceil M/2\rceil$ 个精心设计的复读数恢复计数多项式；每个更小的预定组都存在单重／重根歧义。另一个[坏组构造](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-counting-probe-ambiguity)说明较多探针也不保证每个组都好。[聚簇精度证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision)给出固定高度下匹配的最坏情形 $\Delta^M$ 阶，连接牛顿幂矩反例与 resolvent 读数。完整手工证明、显式分离裕量与真实碰撞源将精确探针数、直接秩证书和带噪单重性区分开来。
 
@@ -34,6 +34,8 @@ $$
 |P(x)-\widehat P(x)|\le F(x).
 $$
 
+数据都是有理数时，[系数界](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.coefficient_error_bound)与[求值界](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.value_error_bound)已由 Lean 验证。声明对整数陈述；把 $x$ 乘以公分母 $N$，把 $p_k$、$c_k$ 与它们的界乘以 $N^k$，便归结到这一情形。其中 $B_k$ 只须满足 $kB_k\ge\sum_{i=1}^k\varepsilon_iB_{k-i}$，$\lvert\widehat c_k\rvert$ 也可换成它的任何上界，所以中途允许向上取整。
+
 **证明。** 置 $\delta_i=p_i-\widehat p_i$，并由 $D_0=1$、$kD_k=-\sum_{i=1}^k\delta_iD_{k-i}$ 定义 $D_k$。归纳与三角不等式给出 $|D_k|\le B_k$。有限卷积满足
 
 $$
@@ -42,7 +44,7 @@ $$
 
 事实上，将右侧记为 $C_k$，在 $kC_k$ 中拆成 $k=(k-j)+j$，分别代入 $\widehat c$ 和 $D$ 的递推，再重排有限和，便得 $kC_k=-\sum_{i=1}^k(\widehat p_i+\delta_i)C_{k-i}$。由 $C_0=1$ 和三角递推的唯一性，$C_k=c_k$。减去卷积的 $j=0$ 项即得系数界；代入多项式再用三角不等式即得求值界。在 $x=0$ 处，常数项仍按多项式的通常约定取值。
 
-误差并未被一阶近似替代。例如
+误差并未被一阶近似替代。[前两阶的界](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.first_two_bounds)是
 
 $$
 E_1=\varepsilon_1,\qquad
@@ -50,7 +52,7 @@ E_2=|\widehat c_1|\varepsilon_1+
 \frac{\varepsilon_1^2+\varepsilon_2}{2}.
 $$
 
-取 $\widehat c_1=\widehat c_2=0$、$\delta_1=\varepsilon_1$、$\delta_2=0$，系数误差恰为 $\varepsilon_1^2/2$；丢掉该项就会失去一般系数界。有理报告、有理误差界与有理求值点只需有限次有理运算和比较。
+取 $\widehat c_1=\widehat c_2=0$、$\delta_1=\varepsilon_1$、$\delta_2=0$，系数误差恰为 $\varepsilon_1^2/2$；丢掉该项就会失去一般系数界。[每一阶的系数界都能取到](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.coefficient_bounds_attained)：报告全为零而真实幂和取 $-\varepsilon_i$ 时，$1\le k\le d$ 的系数误差恰等于 $E_k$；这组数据的多项式不必只有实根。有理报告、有理误差界与有理求值点只需有限次有理运算和比较。
 
 ## C.2 从严格符号护栏到简单实根 {#sec-om-appc-sign-certificate}
 
@@ -302,7 +304,7 @@ $$
 \text{ are distinct}.
 $$
 
-只要一项重数至少为二，就有 $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$；等价地，一对重复出现贡献两个值为一的有序非对角项。反之，若各位置互异，置 $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$，有限求和给出
+只要一项重数至少为二，就有 $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$；等价地，一对重复出现贡献两个值为一的有序非对角项。因此[正整数 $m_\ell$ 全为一，当且仅当 $\sum_\ell m_\ell^2<\sum_\ell m_\ell+2$](lean:D5/S3/Combinatorics/Partitions/UnitMultiplicitySquareSum.multiplicities_one_iff_square_sum_lt)；恰有一个二、其余为一时，两边相等。反之，若各位置互异，置 $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$，有限求和给出
 
 $$
 0\le\mathcal S_h-M\le8h^2Q.
@@ -381,7 +383,7 @@ $$
 \frac{(-y_n-x_j)(y_n-y_j)}{(x_j+y_n)(-y_n+y_j)}=1.
 $$
 
-归纳得常数为一；这是有理函数恒等式，清除分母后也是多项式恒等式。这一般公式已有冻结声明 [`det_cauchyMatrix`](lean:D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix)，对任意域及所有 $x_i+y_j\ne0$ 的两组变量成立，允许组内重复；以下代入与化简仍为手工推导。代入 $x_j=h-i\lambda_j$、$y_j=h+i\lambda_j$，分母实部均为 $\alpha>0$。分子成对给出平方差，分母为 $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$，而 $\det C$ 的缩放因子 $\alpha^n$ 将它抵消，证明第一式，包括重复出现的情形。再以 $V_{rj}=\lambda_j^r$ 写 $H=VV^\mathsf T$，Vandermonde 行列式给出第二式。
+归纳得常数为一；这是有理函数恒等式，清除分母后也是多项式恒等式。这一般公式已有冻结声明 [`det_cauchyMatrix`](lean:D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix)，对任意域及所有 $x_i+y_j\ne0$ 的两组变量成立，允许组内重复；严格端另有 [`quotient_matrix_determinant`](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.quotient_matrix_determinant)，把域放宽为交换环，只要求每个 $x_i+y_j$ 可逆，等式写成乘过全部分母的形式。以下代入与化简仍为手工推导。代入 $x_j=h-i\lambda_j$、$y_j=h+i\lambda_j$，分母实部均为 $\alpha>0$。分子成对给出平方差，分母为 $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$，而 $\det C$ 的缩放因子 $\alpha^n$ 将它抵消，证明第一式，包括重复出现的情形。再以 $V_{rj}=\lambda_j^r$ 写 $H=VV^\mathsf T$，Vandermonde 行列式给出第二式。这里用到的乘法公式在交换环上带权成立：[$n$ 行、对 $n$ 个点求和的矩阵 $\bigl(\sum_jb_{ij}w_jb'_{kj}\bigr)$，行列式为 $\det b\,\det b'^{\mathsf T}\prod_jw_j$；行数多于点数时，行列式为零](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.weighted_gram_determinant)。
 
 因此 $C$ 的秩恰为互异出现值的个数：重复值产生重复行，而从每个互异值取一个代表得到的主子矩阵有严格正行列式。结合上面的半正定性，$C$ 正定当且仅当全部出现互异。这与前面的有限迹 Hankel 矩阵有相同的碰撞零点集；它没有推翻无限维严格内部核仍可带边界重根的反例。
 
@@ -469,14 +471,14 @@ $$
 
 这里允许重复出现。复矩阵使用已校准的特征相位；各特征若另带未知独立相位，矩阵变为 $UC(\lambda)U^*$，其中 $U$ 为对角酉矩阵，这属于另一种信息模型。平方模矩阵不受此变换影响。以下完整矩阵的读数不由标量相位能量自动提供。
 
-先判定数据是否属于这个源类。对全部元素非零的复矩阵 $Z$，令 $W_{jk}=1/Z_{jk}$；这是逐元倒数，不是矩阵求逆。精确的充要条件是
+先判定数据是否属于这个源类。对全部元素非零的复矩阵 $Z$，令 $W_{jk}=1/Z_{jk}$；这是逐元倒数，不是矩阵求逆。[精确的充要条件](lean:D5/S3/LinearAlgebra/Matrix/DifferenceArrays.reciprocal_array_iff)是
 
 $$
 \operatorname{Re}W_{jk}=1,\qquad
 W_{jk}+W_{k\ell}-W_{j\ell}=1.
 $$
 
-条件遍及全部指标。必要性由 $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$ 直接得到。反之，第二式取三个相同指标给出 $W_{jj}=1$。固定一个参考标签 $r$，令 $\lambda_j=-\alpha\operatorname{Im}W_{jr}$；第二式取 $\ell=r$，虚部相减便重建上述 $W_{jk}$，再取倒数得到 $Z=C(\lambda)$。因此源唯一到共同平移，Hermitian 对称、单位对角与半正定性都是结论。它们单独不足以刻画源类：上面的相关见证满足 $1/Q_{12}=(4+3i)/5$，实部不是一；即使逐对满足实部条件，差值 $1,1,3$ 也违反三点相加条件。
+条件遍及全部指标。必要性由 $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$ 直接得到。反之，第二式取三个相同指标给出 $W_{jj}=1$。固定一个参考标签 $r$，令 $\lambda_j=-\alpha\operatorname{Im}W_{jr}$；第二式取 $\ell=r$，虚部相减便重建上述 $W_{jk}$，再取倒数得到 $Z=C(\lambda)$。因此源唯一到共同平移；[阵列由一组数的差值组成，当且仅当三点相加条件成立，而这组数唯一到共同平移](lean:D5/S3/LinearAlgebra/Matrix/DifferenceArrays.array_of_differences_iff)，这在任意交换环上都对。Hermitian 对称、单位对角与半正定性都是结论。它们单独不足以刻画源类：上面的相关见证满足 $1/Q_{12}=(4+3i)/5$，实部不是一；即使逐对满足实部条件，差值 $1,1,3$ 也违反三点相加条件。
 
 平方模也有完整的实现判据。设实对称矩阵 $Z$ 满足 $Z_{jj}=1$、$0<Z_{jk}\le1$，置
 
@@ -575,7 +577,7 @@ $$
 
 确切地，三个原分母的乘积为 $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$，平方模为 $D$；取倒数即得公式。三点值两两不同时虚部非零，反射 $\lambda\mapsto-\lambda$ 将其反号。
 
-稀疏采集需要自身的几何与误差预算。[专题子节](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy)保留完整的两锚点重构、真实源轨道判据与树碰撞障碍，再证明稀疏三角形循环积的有向重构、完整带噪分离界，以及指定五标签族匹配的单重性三次精度尺度。这些推导均为手工证明；其中引用的冻结实重相位定理仅提供其所述判据。
+稀疏采集需要自身的几何与误差预算。[专题子节](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy)保留完整的两锚点重构、真实源轨道判据与树碰撞障碍，再证明稀疏三角形循环积的有向重构、完整带噪分离界，以及指定五标签族匹配的单重性三次精度尺度。除逐处给出的冻结引用外，这些推导均为手工证明；所引的冻结定理只提供其所述的有限代数步骤，冻结实重相位定理仅提供其所述判据。
 
 **相位未知时到碰撞类的距离。** 设真实源互异，$g=\min_{i<j}|\lambda_i-\lambda_j|>0$，$L=\max_i\lambda_i-\min_i\lambda_i$，沿用重复源集合 $\mathcal S$。定义
 
@@ -714,7 +716,7 @@ $$
 
 ## C.4 对称性重数与逐因子单重性 {#sec-om-appc-symmetry-multiplicity}
 
-上面的证书检验某个指定算子的谱。当算子与非阿贝尔对称性可交换时，全谱与表示重数空间上的谱回答不同的单重性问题。以下有限论证均为手工证明；算术比较保留局部解析假设。
+上面的证书检验某个指定算子的谱。当算子与非阿贝尔对称性可交换时，全谱与表示重数空间上的谱回答不同的单重性问题。除逐处给出的冻结引用外，以下有限论证均为手工证明；算术比较保留局部解析假设。
 
 **两类循环探针。** 设有限群 $G$ 酉作用于非零有限维复希尔伯特空间 $H$，自伴算子 $A$ 与此作用可交换。按互不等价的复不可约表示分解，Schur 引理给出
 
@@ -748,7 +750,7 @@ $$
 A=R_u+2R_v,\qquad C=R_u+R_v+R_w.
 $$
 
-两者都是与全部 $L_g$ 可交换的自伴整数矩阵。正则表示的平凡与符号扇区各出现一次，二维标准表示出现两次。在标准重数空间上，$u,v$ 为对合，$uv$ 是三循环，故 $uv+(uv)^{-1}=-I$。于是 $(u+2v)^2=3I$，且其迹为零。此重数空间上的本征值为 $\sqrt3,-\sqrt3$，各一次；平凡与符号值为 $3,-3$。对 $C$，中心的换位类和在三个不可约表示上的标量依次为 $3,-3,0$，其中标准标量为 $3\chi_{\mathrm{std}}((12))/2=0$。因此
+两者都是与全部 $L_g$ 可交换的自伴整数矩阵。正则表示的平凡与符号扇区各出现一次，二维标准表示出现两次。在标准重数空间上，$u,v$ 为对合，$uv$ 是三循环，故 $uv+(uv)^{-1}=-I$。于是 $(u+2v)^2=3I$，且其迹为零。此重数空间上的本征值为 $\sqrt3,-\sqrt3$，各一次；平凡与符号值为 $3,-3$。对 $C$，中心的换位类和在三个不可约表示上的标量依次为 $3,-3,0$，其中标准标量为 $3\chi_{\mathrm{std}}((12))/2=0$。因此得到[两个特征多项式](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.transposition_sums_characteristic_polynomials)与各自的种子数
 
 $$
 \begin{aligned}
@@ -785,7 +787,7 @@ $$
 \end{aligned}
 $$
 
-最后一式要求 $z$ 不在谱上；热迹式对实数 $t$ 成立。因而连完整热迹或计数重数的预解迹也无法区分两种因子单重性。问题在表示标签丢失，不在截断或舍入。
+最后一式要求 $z$ 不在谱上；热迹式对实数 $t$ 成立。[$X$、$Y$ 的特征多项式相同，$X_\alpha$、$Y_\alpha$ 每个幂的迹相同，而 $QX=X$、$QY=0$](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.equal_traces_of_different_blocks)，这三点已由 Lean 在清分母后的整数矩阵上验证；热迹与预解迹由谱得到，仍是手工推导。因而连完整热迹或计数重数的预解迹也无法区分两种因子单重性。问题在表示标签丢失，不在截断或舍入。
 
 **用字符分辨的迹恢复重数块。** 对本节已给定的有限维分解，令 $p_{\chi,k}=\operatorname{Tr}(B_\chi^k)$、$T_k(g)=\operatorname{Tr}(U(g)A^k)$。张量积与直和的迹公式给出 $T_k(g)=\sum_\chi\chi(g)p_{\chi,k}$。乘以共轭字符并在群上平均，字符正交性立即给出
 
@@ -805,7 +807,7 @@ w_k&=\frac{E_k-C_k}{3},&a^k&=\frac{E_k+2C_k+3F_k}{6},&b^k&=\frac{E_k+2C_k-3F_k}{
 \end{aligned}
 $$
 
-$k=0$ 仍按恒等算子处理，得到 $w_0=2$ 及两个一维块的矩各为 $1$。若标准块的实本征值为 $r,s$，则
+第二行乘过 $3$ 与 $6$ 以后，是[任意交换环上的恒等式](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.block_moments_from_three_traces)。$k=0$ 仍按恒等算子处理，得到 $w_0=2$ 及两个一维块的矩各为 $1$。若标准块的实本征值为 $r,s$，则[同样有恒等式](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.block_discriminant_from_traces)
 
 $$
 6(E_2-C_2)-(E_1-C_1)^2
@@ -841,7 +843,7 @@ R(p,q):=\det S(p,q)&=\prod_{i,j}(\lambda_i-\mu_j),\\
 \end{aligned}
 $$
 
-这里判别式定义为所有无序根对之差的平方乘积。第二式只需按块内、块间拆分根对。为证明第一式且允许块内重根，在目标空间用基 $1,x,\ldots,x^{d-1},p,xp,\ldots,x^{e-1}p$；因 $p$ 首一，其换基行列式为一。矩阵成为块三角形，对角块是模 $p$ 乘以 $q$ 的映射及恒等映射。在 $\mathbb R[x]/(p)$ 中，首一基 $b_0=1$、$b_j=\prod_{i=1}^j(x-\lambda_i)$ 满足 $xb_j=\lambda_{j+1}b_j+b_{j+1}$，其中 $b_d=0$。故乘以 $x$ 的矩阵为三角形，对角元为 $\lambda_i$，乘以 $q$ 的对角元为 $q(\lambda_i)$；取行列式即得根差乘积。因此 $R\ne0$ 恰好排除块间碰撞；若两块内部也单重，则 $pq$ 单重。带权乘积 $p^aq^b$ 还须另保留权：例如 $a>1$ 已强制每个 $p$ 根在乘积中重现。
+这里判别式定义为所有无序根对之差的平方乘积。第二式只需按块内、块间拆分根对；把 $R$ 换成根差乘积，它[在任意交换环上成立](lean:D5/S3/Algebra/RootDifferenceProducts.discriminant_of_two_lists)。为证明第一式且允许块内重根，在目标空间用基 $1,x,\ldots,x^{d-1},p,xp,\ldots,x^{e-1}p$；因 $p$ 首一，其换基行列式为一。矩阵成为块三角形，对角块是模 $p$ 乘以 $q$ 的映射及恒等映射。在 $\mathbb R[x]/(p)$ 中，首一基 $b_0=1$、$b_j=\prod_{i=1}^j(x-\lambda_i)$ 满足 $xb_j=\lambda_{j+1}b_j+b_{j+1}$，其中 $b_d=0$。故乘以 $x$ 的矩阵为三角形，对角元为 $\lambda_i$，乘以 $q$ 的对角元为 $q(\lambda_i)$；取行列式即得根差乘积。因此 $R\ne0$ 恰好排除块间碰撞；若两块内部也单重，则 $pq$ 单重。带权乘积 $p^aq^b$ 还须另保留权：例如 $a>1$ 已强制每个 $p$ 根在乘积中重现。
 
 不要混淆两种核维数。若 $g=\gcd(p,q)$ 的次数为 $r$，写 $p=gp_1,q=gq_1$。互素性使 $qu+pv=0$ 的全部解恰为 $u=p_1w,v=-q_1w$、$\deg w<r$，所以 $S$ 的零度为 $\sum_t\min(m_A(t),m_B(t))$。而 $X\mapsto AX-XB$ 在本征向量矩阵单位上逐项乘以 $\lambda_i-\mu_j$，其零度为 $\sum_t m_A(t)m_B(t)$。对 $p=x^2,q=x^3$，两者分别为 $2,6$。
 
@@ -861,7 +863,7 @@ $$
 |R(p,q)-\det S(\widehat p,\widehat q)|\le\mathcal B.
 $$
 
-所以完全由报告算出的严格条件 $|\det S(\widehat p,\widehat q)|>\mathcal B$ 足以认证两块谱不相交。报告多项式本身无需实根；所有混合及高次误差项都保留。这是充分证书，不声称给出了到整个碰撞集合的精确距离。
+对有理矩阵，[这类误差界](lean:D5/S3/LinearAlgebra/Matrix/DeterminantErrorBounds.determinant_error_bound)与[由它得到的非零判据](lean:D5/S3/LinearAlgebra/Matrix/DeterminantErrorBounds.determinant_nonzero_of_error_bound)已由 Lean 在清分母后的整数矩阵上验证；Sylvester 行列式等于根差乘积，仍是上面的手工推导。所以完全由报告算出的严格条件 $|\det S(\widehat p,\widehat q)|>\mathcal B$ 足以认证两块谱不相交。报告多项式本身无需实根；所有混合及高次误差项都保留。这是充分证书，不声称给出了到整个碰撞集合的精确距离。
 
 **相同的四个读数，线性与平方两种尺度。** 取 $0<h\le1/4$，令
 
@@ -873,7 +875,7 @@ R(p_h,q_h)&=-4h(4+h)(2-h),&|R(p_h,q_h)|&\ge119h/4.
 \end{aligned}
 $$
 
-各块在 $h=0$ 也内部单重，唯一的块间碰撞发生于 $1$；对 $h>0$，最小块间间隙为 $2h$。分别读取两块的前两阶迹，或读取直和的前四阶普通迹，得到同样各含四个实数的列表
+$h$ 为有理数时，最后一行对[根差乘积](lean:D5/S3/Algebra/RootDifferenceProducts.split_pair_difference_product)已由 Lean 验证，下面两列读数的[八个幂和](lean:D5/S3/Algebra/RootDifferenceProducts.split_pair_power_sums)也是。各块在 $h=0$ 也内部单重，唯一的块间碰撞发生于 $1$；对 $h>0$，最小块间间隙为 $2h$。分别读取两块的前两阶迹，或读取直和的前四阶普通迹，得到同样各含四个实数的列表
 
 $$
 \begin{aligned}

@@ -72,6 +72,8 @@ $$
 $z=\bar z$ 迫使 $z$ 是标量，所以核恰为 $K^\times$。$w\bar w=1$ 时 $w\overline{(1+w)}=w+1$，故 $1+w$ 一旦可逆，它的像就是 $w$；判别式非零时，除 $-1$ 以外的范数一元素都使 $1+w$ 可逆。最后 $\omega-\bar\omega$ 的平方是 $\Delta$，所以可逆，而它的共轭是自己的相反数，像为 $-1$。完整证明由 Lean 内核检查。
 :::
 
+所引声明建立在 Mathlib 上。同样的内容另有两条声明 [`units_and_norm_one`](lean:D5/S3/Algebra/QuadraticNormOne/CayleyQuotient.units_and_norm_one) 与 [`cayley_quotient`](lean:D5/S3/Algebra/QuadraticNormOne/CayleyQuotient.cayley_quotient)，它们在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，$K$ 的载体取在最低宇宙层 `Type`。前一条说，$z$ 可逆当且仅当 $N(z)\ne0$，$N(z)=1$ 当且仅当 $z\bar z=1$。后一条说，$z\mapsto z/\bar z$ 在可逆元上保持乘法，值的范数为一，两个可逆元的值相等当且仅当它们相差非零标量倍，而 $1+w$ 与 $\omega-\bar\omega$ 就是框中所写的原像。其中只有“每个范数一的元素都有原像”这一句以“$K$ 中每个元素或为零，或不为零”为前提。有理数满足它；按经典逻辑，每个域都满足它。
+
 取 $K=\mathbb{Q}$、$a=-1$、$b=0$，$\omega$ 就是 $i$，$\Delta=-4$。这时 $N(q+ip)=p^2+q^2$ 只在零对处为零，所以 $L^\times/\mathbb{Q}^\times$ 就是整条 $\mathbb{QP}^1$，$U$ 就是 $S^1(\mathbb{Q})$，逆映射读作
 
 $$
@@ -93,6 +95,8 @@ $$
 ::: {.proof}
 写 $z=x+y\omega$，$z=\bar z$ 等价于 $by=0$ 且 $2y=0$，第 1 款由此读出。第 2 款中，$1+w$ 可逆时它自己就是原像；$\Delta\ne0$ 时 $-1$ 来自 $\omega-\bar\omega$，$2=0$ 时 $-1=1$ 是单位元的像；其余情形逐一排除。第 3 款再看哪些范数一的元素落在这个值域之外。完整证明由 Lean 内核检查。
 :::
+
+所引四条声明建立在 Mathlib 上。同样的三款另有三条声明 [`kernel_iff`](lean:D5/S3/Algebra/QuadraticNormOne/CayleyKernelRange.kernel_iff)、[`range_iff`](lean:D5/S3/Algebra/QuadraticNormOne/CayleyKernelRange.range_iff) 与 [`surjective_iff`](lean:D5/S3/Algebra/QuadraticNormOne/CayleyKernelRange.surjective_iff)，它们在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，$K$ 的载体取在最低宇宙层 `Type`，并且都以“$K$ 中每个元素或为零，或不为零”为前提。
 
 两种例外都能手算（`手工推导`）。取 $K=\mathbb{Q}$、$a=b=0$，则 $\omega^2=0$，$\Delta=0$。范数一的元素是 $\pm1+t\omega$，而 $\kappa(x+y\omega)=1+\frac{2y}{x}\omega$，于是 $-1+t\omega$ 这一整支都够不到。取特征 2 且 $b=0$，共轭就是恒等映射，所有可逆元都被送到 1；这时 $\kappa$ 是满射，只能是因为 $U$ 里除 1 之外没有别的元素，这恰好发生在 $a$ 不是平方元的时候。
 
@@ -123,8 +127,8 @@ $$
 
 省去 $\pi$ 的代价也应说清楚（`手工推导`）。$S^1(\mathbb{Q})$ 只收有理点，$60^\circ$ 对应的 $(\frac12,\frac{\sqrt3}2)$ 不在其中。原因是自然数 $b\ne0$ 时 $a^2=3b^2$ 无解（冻结声明 [`square_ne_three_mul_square`](lean:D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.square_ne_three_mul_square)，严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`）：若 $(\frac12,y)$ 是圆上的有理点，则 $y^2=\frac34$，写 $\lvert y\rvert=a/b$，其中 $a,b$ 为自然数且 $b\ne0$，便得 $(2a)^2=3b^2$，矛盾。群里能转回原处的点也很少。这件事同样不限于高斯整数：系数域只要特征为零、又不含整数以外的代数整数，二次代数的有限阶元素就能逐个列出。
 
-::: {.theorem #thm-om-appd-quadratic-finite-order title="判别式的相反数为平方时的全部有限阶元素" lean="D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr"}
-设 $K$ 是域，$\mathbb{Z}$ 在 $K$ 中整闭，即不同的整数在 $K$ 中仍不相同，且 $K$ 中每个首一整系数多项式的根都是整数。设 $a,b\in K$，沿用 [@thm-om-appd-quadratic-cayley-torus] 的记号 $L=K[\omega]$、$\omega^2=a+b\omega$、$\Delta=b^2+4a$。若 $s\in K$ 满足 $s\ne0$ 且 $s^2=-\Delta$，则对每个 $z\in L$，
+::: {.theorem #thm-om-appd-quadratic-finite-order title="判别式的相反数为平方时的全部有限阶元素" lean="D5/S3/Algebra/QuadraticNormOne/FiniteOrders.finite_order_iff_square_neg_discriminant"}
+设 $K$ 是域（载体取在最低宇宙层，即 Lean 中的 `Type`），$\mathbb{Z}$ 在 $K$ 中整闭，即不同的整数在 $K$ 中仍不相同，且 $K$ 中每个首一整系数多项式的根都是整数。设 $a,b\in K$，沿用 [@thm-om-appd-quadratic-cayley-torus] 的记号 $L=K[\omega]$、$\omega^2=a+b\omega$、$\Delta=b^2+4a$。若 $s\in K$ 满足 $s\ne0$ 且 $s^2=-\Delta$，则对每个 $z\in L$，
 
 $$
 z\ \text{是有限阶元素}\iff z\in\{1,\,-1,\,J,\,-J\},\qquad J=\frac{2\omega-b}{s}.
@@ -137,11 +141,11 @@ $$
 记迹 $T(z)=z+\bar z$。$z$ 为有限阶时 $\bar z$ 也是，所以 $T(z)$ 与 $N(z)$ 都是代数整数，由整闭性都是整数。幂次的增长再限制它们的大小：除 $\pm1$ 外，$(N,T)$ 只能是 $(-1,0)$、$(1,-1)$、$(1,0)$、$(1,1)$。对 $z=x+y\omega$ 有 $(sy)^2=4N-T^2$，四种情形的右边依次为 $-4,3,4,3$。$sy$ 的平方是整数，由整闭性 $sy$ 自己也是整数，而这四个数里只有 $4$ 是整数的平方，于是 $y=\pm2/s$，$z=\pm J$。完整证明由 Lean 内核检查。
 :::
 
-回到本章的圆（`手工推导`）。既约分数若是首一整系数多项式的根，分母只能是 $\pm1$，所以 $\mathbb{Z}$ 在 $\mathbb{Q}$ 中整闭。取 $K=\mathbb{Q}$、$a=-1$、$b=0$、$s=2$，则 $-\Delta=4=s^2$，$J=\omega=i$。定理列出的是整个 $\mathbb{Q}(i)$ 的有限阶元素，只有 $\pm1$ 与 $\pm i$；它们的范数都是 1，全在子群 $S^1(\mathbb{Q})$ 里，所以也就是圆群的全部有限阶元素。$1,-1,i,-i$ 依次来自第二章的四个点 $[0:1]$、$[1:0]$、$[1:1]$、$[-1:1]$。其余每个有理点反复自乘都不会回到起点。
+回到本章的圆。既约分数若是首一整系数多项式的根，分母只能是 $\pm1$，所以 $\mathbb{Z}$ 在 $\mathbb{Q}$ 中整闭。取 $K=\mathbb{Q}$、$a=-1$、$b=0$、$s=2$，则 $-\Delta=4=s^2$，$J=\omega=i$，整个 $\mathbb{Q}(i)$ 的有限阶元素只有 $\pm1$ 与 $\pm i$（[`rational_finite_order_lists`](lean:D5/S3/Algebra/QuadraticNormOne/FiniteOrders.rational_finite_order_lists)，其中也包括 $\mathbb{Z}$ 在 $\mathbb{Q}$ 中整闭）。它们的范数都是 1（以下为 `手工推导`），全在子群 $S^1(\mathbb{Q})$ 里，所以也就是圆群的全部有限阶元素。$1,-1,i,-i$ 依次来自第二章的四个点 $[0:1]$、$[1:0]$、$[1:1]$、$[-1:1]$。其余每个有理点反复自乘都不会回到起点。
 
-换一条二次曲线，能转回原处的点会变，可选的阶却很有限。在上述系数域上，$L$ 中有限阶元素的阶只能是 $1,2,3,4,6$，而且范数为 1、迹为 $-1,0,1$ 的元素恰好分别是全部 3 阶、4 阶、6 阶元素（[`orderOf_classification`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.orderOf_classification)）。哪些阶真的出现由判别式决定：有 4 阶元素当且仅当 $-\Delta$ 是 $K$ 中非零元的平方，有 3 阶元素、有 6 阶元素都当且仅当 $-3\Delta$ 是非零元的平方，有 $-1$ 以外的 2 阶元素当且仅当 $\Delta$ 是非零元的平方（[`exists_orderOf_iff`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.exists_orderOf_iff)）。
+换一条二次曲线，能转回原处的点会变，可选的阶却很有限。在上述系数域上，$L$ 中有限阶元素的阶只能是 $1,2,3,4,6$，而且范数为 1、迹为 $-1,0,1$ 的元素恰好分别是全部 3 阶、4 阶、6 阶元素（[`order_classification`](lean:D5/S3/Algebra/QuadraticNormOne/FiniteOrders.order_classification)；系数换成加法无挠、$\mathbb{Z}$ 在其中整闭的交换环时同样成立）。哪些阶真的出现由判别式决定：有 4 阶元素当且仅当 $-\Delta$ 是 $K$ 中非零元的平方，有 3 阶元素、有 6 阶元素都当且仅当 $-3\Delta$ 是非零元的平方，有 $-1$ 以外的 2 阶元素当且仅当 $\Delta$ 是非零元的平方（[`order_exists_iff`](lean:D5/S3/Algebra/QuadraticNormOne/FiniteOrders.order_exists_iff)）。
 
-$60^\circ$ 的点转六次回到原处。在 $\mathbb{Q}(i)$ 中 $-3\Delta=12$ 不是有理数的平方：若有理数 $x$ 满足 $x^2=12$，写 $\lvert x\rvert=a/b$，其中 $a,b$ 为自然数且 $b\ne0$，通分得 $a^2=12b^2=3(2b)^2$，而 $2b\ne0$，已被上面的同一条声明排除（化到自然数的这一步为 `手工推导`）。所以没有 6 阶元素。改取 $a=-1$、$b=1$，则 $\omega^2=\omega-1$，$\omega=\frac{1+\sqrt{-3}}2$ 正是 $60^\circ$ 的点，$\Delta=-3$，$-3\Delta=9=3^2$。由 [`isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_three_mul_discr)，此时有限阶元素恰有六个：$\pm1$、$\pm\omega$、$\pm(\omega-1)$，它们都在范数一曲线 $x^2+xy+y^2=1$ 上，坐标 $(x,y)$ 为 $\pm(1,0)$、$\pm(0,1)$、$\pm(-1,1)$（代入为 `手工推导`）。可见 $60^\circ$ 属于另一条有理曲线的群。因此 $S^1(\mathbb{Q})$ 精确地处理有理圆弧的合成，而不能替代整个实圆。
+$60^\circ$ 的点转六次回到原处。在 $\mathbb{Q}(i)$ 中 $-3\Delta=12$ 不是有理数的平方：若有理数 $x$ 满足 $x^2=12$，写 $\lvert x\rvert=a/b$，其中 $a,b$ 为自然数且 $b\ne0$，通分得 $a^2=12b^2=3(2b)^2$，而 $2b\ne0$，已被上面的同一条声明排除（化到自然数的这一步为 `手工推导`）。所以没有 6 阶元素。改取 $a=-1$、$b=1$，则 $\omega^2=\omega-1$，$\omega=\frac{1+\sqrt{-3}}2$ 正是 $60^\circ$ 的点，$\Delta=-3$，$-3\Delta=9=3^2$。此时有限阶元素恰有六个：$\pm1$、$\pm\omega$、$\pm(\omega-1)$（[`rational_finite_order_lists`](lean:D5/S3/Algebra/QuadraticNormOne/FiniteOrders.rational_finite_order_lists)；一般的域见 [`finite_order_iff_square_neg_three_discriminant`](lean:D5/S3/Algebra/QuadraticNormOne/FiniteOrders.finite_order_iff_square_neg_three_discriminant)），它们都在范数一曲线 $x^2+xy+y^2=1$ 上，坐标 $(x,y)$ 为 $\pm(1,0)$、$\pm(0,1)$、$\pm(-1,1)$（换成坐标为 `手工推导`）。可见 $60^\circ$ 属于另一条有理曲线的群。因此 $S^1(\mathbb{Q})$ 精确地处理有理圆弧的合成，而不能替代整个实圆。
 
 ## 23.2 八面体上的势、梯度与旋度 {#sec-om-appd-octahedral-complex}
 
@@ -230,7 +234,9 @@ $$
 
 三款依次就是所引的三条冻结定义，其中只要求棱集有限。它们建立在 Mathlib 上，没有严格端记录：`curl` 与 `closedOff` 的声明行记有标准三公理，`linked` 的为空。
 
-::: {.theorem #thm-om-appd-curl-range-relations title="旋度的值域、面约束的全部关系与删面分类" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.mem_range_curl_iff D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.curl_relation_iff D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_classification"}
+下面五个定理盒在严格端都有对应的声明，这些声明只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`。[@thm-om-appd-curl-range-relations]、[@thm-om-appd-bipyramid] 的旋度公式与前三款，以及 [@thm-om-appd-signed-first-cohomology-count] 直接引用它们。[@thm-om-appd-connected-face-removal]、[@thm-om-appd-bipyramid] 第 4 款与 [@thm-om-appd-signed-second-cohomology] 引用建立在 Mathlib 上的声明，严格端的声明写在盒后。严格端的声明要求棱集有限，棱的相等与面的相等可以判定；系数群的相等可以是任意一种与运算相容的等价关系。在官方端，两条计数声明记有 `propext` 与 `Quot.sound`，其余九条不记公理。
+
+::: {.theorem #thm-om-appd-curl-range-relations title="旋度的值域、面约束的全部关系与删面分类" lean="D5/S3/HomologicalAlgebra/SurfaceCurl/CurlRange.curl_range_iff_class_sums_zero D5/S3/HomologicalAlgebra/SurfaceCurl/CurlRange.annihilates_curls_iff_constant_on_classes D5/S3/HomologicalAlgebra/SurfaceCurl/CurlRange.curl_classifies_removed_faces"}
 在 [@def-om-appd-linked-faces] 中设 $F$ 有限。
 
 1. **值域**：面赋值 $v:F\to A$ 是某个棱赋值的旋度，当且仅当 $v$ 在每个相连类上的总和为零。
@@ -260,9 +266,11 @@ $$
 其余被删面上的旋度可以任意指定，$f_0$ 上的值由总和为零定出。若它们全为零，$f_0$ 上也为零，$c$ 就处处无旋。完整证明由 Lean 内核检查。
 :::
 
+在严格端，[`curl_coordinates_on_removed_faces`](lean:D5/S3/HomologicalAlgebra/SurfaceCurl/ConnectedFaceRemoval.curl_coordinates_on_removed_faces) 给出同一个同构，前提是 $S$ 由布尔函数给出，也就是可以逐面判定。
+
 还差一步：无旋赋值是否都是梯度。这取决于顶点怎样安放。八面体可以看作两个极点加一圈赤道，赤道上放四个顶点；圈上的顶点数换成任意 $n$，结论不变。
 
-::: {.theorem #thm-om-appd-bipyramid title="双棱锥的正合性与删面上同调" lean="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"}
+::: {.theorem #thm-om-appd-bipyramid title="双棱锥的正合性与删面上同调" lean="D5/S3/HomologicalAlgebra/SurfaceCurl/BipyramidCohomology.curl_at_faces D5/S3/HomologicalAlgebra/SurfaceCurl/BipyramidCohomology.kernels_and_ranges D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"}
 设 $n\ge1$，$A$ 是任意加法交换群。双棱锥有两个极点 $N,N'$ 与赤道顶点 $u_i$（$i\in\mathbb{Z}/n$），有向棱为 $u_i\to u_{i+1}$、$N\to u_i$、$N'\to u_i$，面为 $(N,i)$ 与 $(N',i)$，分别由极点与棱 $u_iu_{i+1}$ 张成，共 $3n$ 条棱、$2n$ 个面。梯度是终点值减起点值，旋度为
 
 $$
@@ -282,6 +290,8 @@ $$
 每个极点与每个赤道顶点都有棱相连，所以梯度为零的势是常值。给定无旋的 $c$，令 $\varphi(N)=0$、$\varphi(u_i)=c(Nu_i)$；绕赤道一圈，各面旋度为零保证从任何 $u_i$ 读出的 $\varphi(N')=c(Nu_i)-c(N'u_i)$ 都相同，这就造出了势。所有的面彼此相连，第 3、4 款随即来自 [@thm-om-appd-curl-range-relations] 与 [@thm-om-appd-connected-face-removal]。完整证明由 Lean 内核检查。
 :::
 
+第 4 款在严格端由 [`cohomology_with_removed_faces`](lean:D5/S3/HomologicalAlgebra/SurfaceCurl/BipyramidCohomology.cohomology_with_removed_faces) 给出，前提是 $S$ 由布尔函数给出。
+
 取 $n=4$、$A=\mathbb{F}_2$，令 $u_0,u_1,u_2,u_3$ 为 $+X,+Y,-X,-Y$，$N=+Z$，$N'=-Z$，正负号消失，就是 [@def-om-appd-octahedral-cochains] 的八面体。于是立刻读出：
 
 - $\ker d_0$ 只含两个常值势，$\lvert\operatorname{im}d_0\rvert=2^6/2=32$，闭合球壳上的无旋赋值恰有这 32 条。
@@ -295,7 +305,7 @@ $$
 
 以上旋度让每条棱对左面贡献 $+c(e)$、对右面贡献 $-c(e)$，要求相邻两面沿公共棱走向相反。不可定向的曲面做不到处处如此。把一个圆盘的边界沿同一条棱走两遍，得到只有一个顶点、一条棱、一个面的射影平面。这条棱的两侧是同一个面，走向又相同，旋度应为 $c+c=2c$，而不是 $c-c=0$。给每条棱添一个符号，就能同时处理两种曲面。
 
-::: {.definition #def-om-appd-signed-surface title="带符号旋度、可定向的相连类与棱图" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.signedCurl D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.curlOff D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.Orients D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.OrientableComponent D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.NonorientableComponent D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.gradient"}
+::: {.definition #def-om-appd-signed-surface title="带符号旋度、可定向的相连类与棱图"}
 在 [@def-om-appd-linked-faces] 的数据上，再给每条棱 $e$ 指定一个符号 $\sigma(e)\in\{1,-1\}$。面的相连与 $\sigma$ 无关。
 
 1. 棱赋值 $c:E\to A$ 的**带符号旋度**是 $(\operatorname{curl}_\sigma c)(f)=\sum_{l(e)=f}c(e)-\sum_{r(e)=f}\sigma(e)\,c(e)$。$\sigma$ 恒为 $1$ 时它就是 $\operatorname{curl}c$。对 $S\subseteq F$，令 $Z_S^\sigma$ 为带符号旋度在 $S$ 以外处处为零的棱赋值构成的群。
@@ -303,7 +313,7 @@ $$
 3. 若另有顶点集 $V$，每条棱 $e$ 有起点 $t(e)$ 与终点 $h(e)$，则顶点势 $\varphi:V\to A$ 的**梯度**是 $(\operatorname{grad}\varphi)(e)=\varphi(h(e))-\varphi(t(e))$。以 $V$ 为顶点、$E$ 为棱的图称为**棱图**。
 :::
 
-所引的冻结定义与各款这样对应：`signedCurl` 是带符号旋度，`curlOff` 把它限制到 $S$ 以外的面，核就是 $Z_S^\sigma$；`Orients` 说一组符号是 $q$ 的定向，`OrientableComponent` 与 `NonorientableComponent` 是 $\mathcal{P}_S$ 与 $\mathcal{N}_S$；`gradient` 是梯度。棱图没有单独的定义，计数定理直接使用由棱相连的顶点类。六条定义都建立在 Mathlib 上，没有严格端记录：前两条的声明行记有标准三公理，`gradient` 记有 `propext` 与 `Quot.sound`，其余三条只记 `propext`。
+各款对应的冻结定义如下：[`signedCurl`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.signedCurl) 是带符号旋度，[`curlOff`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.curlOff) 把它限制到 $S$ 以外的面，核就是 $Z_S^\sigma$；[`Orients`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.Orients) 说一组符号是 $q$ 的定向，[`OrientableComponent`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.OrientableComponent) 与 [`NonorientableComponent`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.NonorientableComponent) 是 $\mathcal{P}_S$ 与 $\mathcal{N}_S$；[`gradient`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.gradient) 是梯度。棱图没有单独的定义，计数定理直接使用由棱相连的顶点类。六条定义都建立在 Mathlib 上，没有严格端记录：前两条的声明行记有标准三公理，`gradient` 记有 `propext` 与 `Quot.sound`，其余三条只记 `propext`。
 
 ::: {.theorem #thm-om-appd-signed-second-cohomology title="带符号曲面删面后的二阶上同调" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology"}
 在 [@def-om-appd-signed-surface] 中设 $F$ 有限，$A$ 是任意加法交换群，$S\subseteq F$ 是任意一组面。为每个 $q\in\mathcal{P}_S$ 取定一个定向 $\varepsilon_q$。记 $B_S\subseteq A^{F\setminus S}$ 为全部带符号旋度限制到 $F\setminus S$ 所成的子群，$2A=\{2x:x\in A\}$。则存在群同构
@@ -323,9 +333,11 @@ $$
 让带符号的面 $(l(e),s)$ 与 $(r(e),\sigma(e)s)$ 经棱 $e$ 相连，沿一串这样的面传递，可以造出只在首尾两面取 $sx$ 与 $-tx$ 的旋度，$s,t$ 是首尾的符号。于是一类中各面的值都能搬到同一个面上：类中有被删的面，就由它吸收；类有定向，剩下的恰是定向和，至多差一个符号；类没有定向，某一串面从 $(f,1)$ 回到 $(f,-1)$，在 $f$ 上造出 $2x$，只剩总和模 $2A$。反过来，在不含被删面的类上，每条棱对定向和的两份贡献抵消，对总和的贡献是 $0$ 或 $2c(e)$，所以这些量在商群上确有定义。完整证明由 Lean 内核检查。
 :::
 
+在严格端，[`class_sums_classify`](lean:D5/S3/HomologicalAlgebra/SurfaceCurl/SignedSecondCohomology.class_sums_classify) 用同样的求和给出这个同构，前提是对每个相连类都已知它含有 $S$ 中的面，或者不含。$S$ 由布尔函数给出时，这一前提成立。它把二阶上同调写成全体面赋值，两个赋值在 $S$ 以外相差一个带符号旋度时视为相等；$S$ 由布尔函数给出时，这个群与 $A^{F\setminus S}/B_S$ 同构（[`restriction_to_remaining_faces`](lean:D5/S3/HomologicalAlgebra/SurfaceCurl/SignedSecondCohomology.restriction_to_remaining_faces)）。
+
 含有被删面的相连类在右边不出现，对二阶上同调没有贡献。一阶的大小随之由计数得出。
 
-::: {.theorem #thm-om-appd-signed-first-cohomology-count title="带符号曲面删面后一阶上同调的计数" lean="D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.card_first_cohomology"}
+::: {.theorem #thm-om-appd-signed-first-cohomology-count title="带符号曲面删面后一阶上同调的计数" lean="D5/S3/HomologicalAlgebra/SurfaceCurl/SignedFirstCohomologyCount.gradients_curl_free_iff_count D5/S3/HomologicalAlgebra/SurfaceCurl/SignedFirstCohomologyCount.counts_exist"}
 在 [@def-om-appd-signed-surface] 中设 $F$、$V$、$A$ 都有限，$S\subseteq F$ 是任意一组面。记 $\kappa$ 为棱图的连通分支数，$A[2]=\{x\in A:2x=0\}$。则每个顶点势的梯度都属于 $Z_S^\sigma$，当且仅当
 
 $$
@@ -336,6 +348,8 @@ $$
 ::: {.proof}
 梯度为零的势恰在棱图的每个连通分支上取常值，所以 $\lvert\operatorname{im}\operatorname{grad}\rvert=\lvert A\rvert^{\lvert V\rvert-\kappa}$。[@thm-om-appd-signed-second-cohomology] 给出 $B_S$ 的大小，从而给出 $\lvert Z_S^\sigma\rvert$；有限群中 $\lvert A/2A\rvert=\lvert A[2]\rvert$。约去公共因子，等式化为 $\lvert\operatorname{im}\operatorname{grad}\rvert=\lvert Z_S^\sigma\cap\operatorname{im}\operatorname{grad}\rvert$，也就是梯度全部落在 $Z_S^\sigma$ 中。完整证明由 Lean 内核检查。
 :::
+
+所引的 [`gradients_curl_free_iff_count`](lean:D5/S3/HomologicalAlgebra/SurfaceCurl/SignedFirstCohomologyCount.gradients_curl_free_iff_count) 把公式中的各个数作为前提给出，顶点的相等可以判定。系数、面与顶点都有限，且 $S$ 可以逐面判定时，这些数都存在（[`counts_exist`](lean:D5/S3/HomologicalAlgebra/SurfaceCurl/SignedFirstCohomologyCount.counts_exist)）。
 
 条件成立时，等式左边的商群就是删去 $S$ 后的一阶上同调 $H^1=Z_S^\sigma/\operatorname{im}\operatorname{grad}$。
 
@@ -468,7 +482,7 @@ $$
 
 **文献来源（`文献结果`）。** 用反对称矩阵的有理式给出正交变换，见 A. Cayley（"Sur quelques propriétés des déterminants gauches", *J. Reine Angew. Math.* **32**, 119–123, 1846, [10.1515/crll.1846.32.119](https://doi.org/10.1515/crll.1846.32.119)），二维情形给出本章的圆坐标，只缺 $(-1,0)$ 一点。以平方量代替长度与角度的有理三角学见 N. J. Wildberger（*Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg, 2005）。用边界关系定义同调，并由此定义各维的贝蒂数，见 H. Poincaré（"Analysis Situs", *J. Éc. Polytech.* (2) **1**, 1895），链与上链的对偶见 J. W. Alexander（"On the chains of a complex and their duals", *Proc. Natl. Acad. Sci. USA* **21**(8), 509–511, 1935, [10.1073/pnas.21.8.509](https://doi.org/10.1073/pnas.21.8.509)）。在网格上以上链实现外微分的系统处理见 A. N. Hirani（*Discrete Exterior Calculus*, 加州理工学院博士论文, 2003, [10.7907/ZHY8-V329](https://doi.org/10.7907/ZHY8-V329)）。可定向与不可定向的闭连通流形，顶阶同调之别是经典结果，见 A. Hatcher（*Algebraic Topology*, Cambridge University Press, 2002, [第 3 章](https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf)，定理 3.26，第 236 页）；不可定向连通闭曲面二阶上同调的 $A/2A$ 由同章推论 3.28（第 238 页）与万有系数定理 3.2（第 195 页）合并得到。[@thm-om-appd-signed-second-cohomology] 是它们在有限组合数据上的对应形式，并允许多个相连类与任意删面。
 
-**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条、正文行内所引的第九章三条、`square_ne_three_mul_square`，以及八面体、环筒与四维正轴体上所引的十条（包括 [@thm-om-appd-tripartite-exactness] 与 [@thm-om-appd-antipodal-three-edges]）在严格端记录为 `strict_omega.axioms: []`，后十条在官方端除 `repair_ratio_iff` 记有 `propext` 外也都是 `[]`；其余所引声明没有严格端记录：凯莱环面、二次代数的有限阶元素、曲面删面与带符号曲面的上同调四组的声明行记有官方 `axioms`，都在标准三公理之内。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，把有限阶元素的分类代入圆群与曲线 $x^2+xy+y^2=1$ 的步骤、三种复形的对照、球壳二阶的障碍，以及把 $60^\circ$ 点与 $12$ 的有理数问题化到自然数的两步，也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
+**本章的界线。** 带 `lean` 链接的句子以所引声明为准。其中 [@thm-om-appd-rational-circle-group] 所引的七条、正文行内所引的第九章三条、`square_ne_three_mul_square`，以及八面体、环筒与四维正轴体上所引的十条（包括 [@thm-om-appd-tripartite-exactness] 与 [@thm-om-appd-antipodal-three-edges]）在严格端记录为 `strict_omega.axioms: []`，后十条在官方端除 `repair_ratio_iff` 记有 `propext` 外也都是 `[]`。二次代数有限阶元素的各条，两个凯莱定理盒之后所引的 `units_and_norm_one`、`cayley_quotient`、`kernel_iff`、`range_iff` 与 `surjective_iff`，以及曲面一节的十一条严格端声明，严格端记录同样为 `[]`。在官方端，有限阶元素的五条声明记有 `propext`，其中 `finite_order_iff_square_neg_discriminant`、`finite_order_iff_square_neg_three_discriminant` 与 `rational_finite_order_lists` 还记有 `Quot.sound`；曲面一节的两条计数声明记有 `propext` 与 `Quot.sound`；曲面一节的其余九条与凯莱定理盒之后的五条不记公理。其余所引声明没有严格端记录：两个凯莱定理盒，以及 [@thm-om-appd-connected-face-removal]、[@thm-om-appd-bipyramid] 第 4 款与 [@thm-om-appd-signed-second-cohomology] 所引的三条声明，声明行都记有 `propext`、`Classical.choice` 和 `Quot.sound`；[@def-om-appd-linked-faces] 与 [@def-om-appd-signed-surface] 处九条定义的记录写在定义盒之后。[@rem-om-appd-octahedral-cohomology] 的论证在本章写全，由有限阶元素的清单读出圆群与曲线 $x^2+xy+y^2=1$ 上各点的步骤、三种复形的对照、球壳二阶的障碍，以及把 $60^\circ$ 点与 $12$ 的有理数问题化到自然数的两步，也在正文给出，都属于 `手工推导`；达到最少棱数的六个代表由枚举得到，属于 `NUM`。八面体与环筒上的具体计数全部以 $\mathbb{F}_2$ 为系数，一般闭曲面的计数公式对任意有限加法交换群成立。
 :::
 
 两半合起来看，圆群里没有丢失任何东西，凯莱映射一一对应；八面体上则可以准确说出丢失了什么，只逐面检查六个保留面的旋度，就看不见绕洞一圈的那一个比特。[下一章](ch24-divided-power-jets.md)转向局部，在幂零射流环里读出一个多项式在一点附近的全部二阶信息。

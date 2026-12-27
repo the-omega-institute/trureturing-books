@@ -370,7 +370,7 @@ $x\sqcup \kappa_6(x)=63$ 逐轴要求状态为 `00` 或 `11`，所以恰对 $\{0
 
 - **布尔运算。** 在 $\mathcal B_8$ 上，$(a,0)\vdash(a',0)$ 恰好说每根轴上 $a_i\le a'_i$，即像的包含，$\neg$ 把它颠倒。$\mathcal B_8$ 的交与并就是两个字逐点按位的最小与最大。
 - **状态的否定。** 在常值字上它是状态的按位序，也就是上表的真值序：从假到真，既非真也非假与亦真亦假并列居中。$\kappa_6$ 在每根轴上交换两位再逐位取反，把它颠倒。
-- **复合。** 右乘任何字 $L$ 都保持它，因为 $T_{H\star L}(x)=T_H(T_L(x))$。左乘 $L$ 保持它，当且仅当 $T_L$ 按位单调。逐轴检查 $x\mapsto(a\odot_4x)\oplus b$ 的十六种情形，单调的恰是四个常值与恒等，所以这样的 $L$ 恰是 $125$ 枚幂等字。
+- **复合。** 右乘任何字 $L$ 都保持它，因为 $T_{H\star L}(x)=T_H(T_L(x))$。左乘 $L$ 保持它，当且仅当 $T_L$ 按位单调：单调时逐点比较即可，反过来取 $H$、$K$ 为常值字。逐轴检查 $x\mapsto(a\odot_4x)\oplus b$ 的十六种情形，单调的恰是四个常值与恒等，所以这样的 $L$ 恰是 $125$ 枚幂等字。
 
 真值序因此与复合相容，但能从左边作用而不破坏它的只有断言。两个否定仍是两个运算：字 $0$ 既是 $\mathcal B_8$ 的底，又是状态 $0$ 的常值字，$\neg$ 把它送到 $1344$，$\kappa_6$ 把它送到常值 $63$。
 :::
@@ -409,4 +409,4 @@ $$
 “以幂等操作取代集合容器”是 `MODEL`。它在本章的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::
 
-因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用一个后承关系。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，以及这套构造在带载荷余代数一侧的幂对象，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
+因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用一个后承关系。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，以及不借用外部幂集，把由带载荷余代数组装的范畴扩充成带有幂对象的范畴，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
