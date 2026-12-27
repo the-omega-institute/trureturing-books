@@ -33133,6 +33133,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/NativeMomentDisks.balanced_law_disks": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/NativeMomentDisks",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.NativeMomentDisks.balanced_law_disks",
+      "kind": "theorem",
+      "statement_id": "sha256:34e827857870eca324c67c69443c64f497c1675cfc8548f3998988265f04738b",
+      "line": 150,
+      "signature": "theorem balanced_law_disks (c d r : ℝ) (hc : 0 ≤ c) (hd : 0 < d) (hr : 0 ≤ r) (hunit : c^2 + d^2 = 1) : let valid",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration.correlated_phase_bell_calibration": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBellCalibration.correlated_phase_bell_calibration",
@@ -39976,6 +39989,19 @@
       "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
       "line": 213,
       "signature": "theorem xor_shift_iff (f : (Fin n → Cell) → Cell) : (∃ t : Term (Fin n), ∀ x, shift t x = f x) ↔ ∃ a b, ∀ x, f x = affineSum a b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness.representable_iff_axis_local": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermCompleteness.representable_iff_axis_local",
+      "kind": "theorem",
+      "statement_id": "sha256:d84f00f65b211cf9926ab7347b3e5c4c5e43bca304713bbc27668120dbf90ef3",
+      "line": 137,
+      "signature": "theorem representable_iff_axis_local (n : ℕ) (f : (Fin n → Affine) → Affine) : (∃ t : WordTerm (Fin n), withoutXor t ∧ ∀ u, t.eval u = f u) ↔ ∀ (k : Fin 3) (u v : Fin n → Affine), (∀ x, axisPair k (u x) = axisPair k (v x)) → axisPair k (f u) = axisPair k (f v)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
