@@ -451,7 +451,7 @@ $$
 
 `NUM` 取 $H=23$ 和四个 $1/50$ 间隔。窗内两个正纵坐标分别在 $[14.134724,14.134726]$ 和 $[21.022039,21.022041]$，均为单零点。可将各复振幅除以相应的制备振幅，此时 $P$ 取带权均值，$Q$ 扣除该均值。逐步乘相位并作这两个投影，把末次通过的各历史的范数平方相加，得到末次差 $[0.000913154,0.000913179]$，全通过差 $[0.001437473,0.001437481]$。两种读法都区分路线，数值差不同。[双纵坐标窗](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time) · [区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342420795)
 
-`ARGUED` 固定总相位时间 $T>0$，令非空截高 $H_n$ 满足 $H_n\log n/n\to\lambda\in[0,\infty)$。在经典 RH 与计重零点计数律下，
+`ARGUED` 固定总相位时间 $T>0$，令非空截高 $H_n$ 满足 $H_n\log n/n\to\lambda\in[0,\infty)$。由经典 RH 与计重零点计数律，有
 
 $$
 g_n\ \longrightarrow\ u\exp\!\left(-\frac{\lambda T^2}{2\pi Z}\right),

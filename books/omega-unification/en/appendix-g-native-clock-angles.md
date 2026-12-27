@@ -841,7 +841,7 @@ $$
 2\sum_{p\le x,\ p\equiv1\pmod4}\log p
 =\sum_{2<p\le x}\log p+\sum_{2<p\le x}\chi_{-4}(p)\log p,
 $$
-where $\chi_{-4}$ is the nontrivial character modulo four. The pinned ordinary Riemann hypothesis controls the first sum through the ordinary prime explicit formula. A square-root estimate for the second sum requires a separate twisted estimate, for example from the explicit formula for $L(s,\chi_{-4})$ under its Riemann hypothesis. This locates the analytic input needed to count the parity generators quantitatively.
+where $\chi_{-4}$ is the nontrivial character modulo four. The pinned ordinary Riemann hypothesis controls the first sum through the ordinary prime explicit formula. A square-root estimate for the second sum requires a separate twisted estimate, for example from the explicit formula for $L(s,\chi_{-4})$, with its critical-line zeros supplied by the [frozen Dirichlet GRH](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re). This locates the analytic input needed to count the parity generators quantitatively.
 
 ### Recovering bounded norm parity from two Hopf clocks
 

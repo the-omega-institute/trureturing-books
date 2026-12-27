@@ -169,7 +169,7 @@ $$
 $$
 在平衡折叠处，已建立的 $r=-yz$ 切向量的平方范数为 $99/7$，相对虚部方向为 $(-5\sqrt7/7,2-3\sqrt7/7,2+3\sqrt7/7)$。局部制备参数的正则变换对 $c,b_n$ 施加相同尺度因子，故经校准的 $j$ 探针给出精确直径系数 $2c/b_j=\sqrt{99/[2(62+12\sqrt7)]}$。两个直径结论均针对带折叠中心报告的指定局部固定赔率比族。
 
-`MODEL / ARGUED` 在导入 RH 的条件下，完整偶对称背景修正算术核 $K$ 的成对权重为正的 $a_\gamma=2/(\gamma^2+1/4)$，总质量为 $M=K(0)>0$。对对称抖动分布 $\nu$，令 $\phi(\omega)=\int\cos(\omega x)\,d\nu(x)$，谱平滑偏差为
+`MODEL / ARGUED` 以导入的经典 RH [@thm-ou-ch03-imported-rh] 为输入，完整偶对称背景修正算术核 $K$ 的成对权重为正的 $a_\gamma=2/(\gamma^2+1/4)$，总质量为 $M=K(0)>0$。对对称抖动分布 $\nu$，令 $\phi(\omega)=\int\cos(\omega x)\,d\nu(x)$，谱平滑偏差为
 $$
 D_\nu(h)=\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))=M-\int K(hx)\,d\nu(x).
 $$

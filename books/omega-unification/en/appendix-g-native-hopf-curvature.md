@@ -58,7 +58,7 @@ Now let $R$ be a proper signed permutation. At every endpoint $p\in Hq$, the rel
 
 ## A native realization at one lag and a two-interval obstruction
 
-Use the [Gaussian prime clock](ch03-prime-clock-orientation.md) with RH for its prime interpretation. For one lag $h$ let $c=C(h)$ and $M_c=\operatorname{diag}(1,c,c)$ in the $i,j,k$ basis. Put $T(q)=iq\bar b$ with $b=(1+i+j+k)/2$, $q_r=T^r(1)$ for $0\le r<6$, and $H_u(q)=qu\bar q$. Require a random word $G$ with one law independent of input to satisfy
+Use the [Gaussian prime clock](ch03-prime-clock-orientation.md) with classical RH [@thm-ou-ch03-imported-rh] as the input to its prime interpretation. For one lag $h$ let $c=C(h)$ and $M_c=\operatorname{diag}(1,c,c)$ in the $i,j,k$ basis. Put $T(q)=iq\bar b$ with $b=(1+i+j+k)/2$, $q_r=T^r(1)$ for $0\le r<6$, and $H_u(q)=qu\bar q$. Require a random word $G$ with one law independent of input to satisfy
 
 $$
 \mathbb E H_u(Gq_r)=M_c H_u(q_r)
@@ -389,7 +389,7 @@ $$
 \sum_{0<\gamma\le H}p_\gamma e^{\sigma^2\gamma^2/2}
 \sim H\log H/(2\pi Z),
 $$
-where $Z$ is the original Gaussian normalizer, by the Riemann–von Mangoldt formula. This fixes $Z$ and therefore every multiplicity. Under RH these data specify the nontrivial zeros for the prime explicit formula. The local weighted error estimate does not bound analytic continuation from noisy data.
+where $Z$ is the original Gaussian normalizer, by the Riemann–von Mangoldt formula. This fixes $Z$ and therefore every multiplicity. By classical RH the nontrivial zeros are $1/2\pm i\gamma$, so these data specify them for the prime explicit formula. The local weighted error estimate does not bound analytic continuation from noisy data.
 
 ### What finite noisy regret readings determine
 

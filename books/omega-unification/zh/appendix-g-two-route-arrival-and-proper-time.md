@@ -491,7 +491,7 @@ $$
 
 下界只需取两种路线的偏移、基线与增益相同。令 $\beta=s_0+b$，均值差除以共同增益后为 $f_h(\gamma)=(1-\cos(h\gamma))\cos(\beta\gamma)$，其中不影响平方的整体符号已省略。设 $Q_h=h^4Y^3\log Y$。在 $[\epsilon Y,RY]$ 外的原始平方信号在极限上至多为 $C(\epsilon^3+1/R)Q_h$，其中 $0<\epsilon<1<R$。下端用 $(1-\cos(h\gamma))^2=O(h^4\gamma^4)$，上端用逆平方尾界。当 $Y=H$ 时上端为空。条件期望在 $L^2$ 中收缩，故只需再估计中间高度段。
 
-固定 $\epsilon,R$。把每个标签与该段相交，得到区间 $I$，长度为 $\ell$。令 $a_h=(hY)^2$。对主计数密度，在 $I$ 上对 $e^{i\beta x}$ 分部积分，得到带符号加权和 $O_{\epsilon,R}(a_h\log Y/Y^2)$。Carneiro、Chandee 与 Milinovich 在 RH 下的零点计数余项为 $O(\log Y/\log\log Y)$，端点按单侧极限处理。对 $x^{-2}(1-\cos(hx))e^{i\beta x}$ 作 Stieltjes 分部积分，余项至多为 $O_{\epsilon,R}(a_h(1+\ell)\log Y/(Y^2\log\log Y))$。若 $\ell\ge L\ge1$，该段质量与 $\ell\log Y/Y^2$ 同阶，故段内条件信号至多为 $C_{\epsilon,R}a_h(1/L+1/\log\log Y)$。以完整标签质量为分母只会减小该段对投影平方能量的贡献。[短区间零点计数与单侧极限](ch12-shared-arithmetic-clock.md)
+固定 $\epsilon,R$。把每个标签与该段相交，得到区间 $I$，长度为 $\ell$。令 $a_h=(hY)^2$。对主计数密度，在 $I$ 上对 $e^{i\beta x}$ 分部积分，得到带符号加权和 $O_{\epsilon,R}(a_h\log Y/Y^2)$。由经典 RH [@thm-ou-ch03-imported-rh]，Carneiro、Chandee 与 Milinovich 的零点计数余项为 $O(\log Y/\log\log Y)$，端点按单侧极限处理。对 $x^{-2}(1-\cos(hx))e^{i\beta x}$ 作 Stieltjes 分部积分，余项至多为 $O_{\epsilon,R}(a_h(1+\ell)\log Y/(Y^2\log\log Y))$。若 $\ell\ge L\ge1$，该段质量与 $\ell\log Y/Y^2$ 同阶，故段内条件信号至多为 $C_{\epsilon,R}a_h(1/L+1/\log\log Y)$。以完整标签质量为分母只会减小该段对投影平方能量的贡献。[短区间零点计数与单侧极限](ch12-shared-arithmetic-clock.md)
 
 若共有 $M$ 个标签，长度小于 $L$ 的段总质量至多为 $C_{\epsilon,R} M(L+1)\log Y/Y^2$。于是中间段的标签投影平方能量除以 $Q_h$，至多为 $C_{\epsilon,R}[M(L+1)/Y+(1/L+1/\log\log Y)^2]$。若 $M=o(Y)$，先令 $Y$ 趋于无穷，再令 $L$ 趋于无穷。最后取小 $\epsilon$ 和大 $R$，可得全信号投影能量为 $o(Q_h)$。标签在两种路线中的概率相同，故每次二值试验的 KL 散度由该投影能量控制。共同概率余量及 Pinsker 不等式排除了用 $O(Q_h^{-1})$ 次试验达到固定误判目标。该界对区间端点的选取一致。
 
