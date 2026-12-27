@@ -12,6 +12,23 @@ After reflection, subtract the oriented root offset from all rows. Each offset d
 
 At odd radius in the wall-free rectangle of §38.48.2, suppose feasible signs exist, $D\ge k$, every cover row is feasible, every feasible positive set contains a cover row, and an attainable tick exists at width $r+1$. Let $s$ be the real optimum and $p_*$ the exact grid optimum. The integer witnesses are feasible in the real box, so $0\le s-p_*\le3$. The exact tick numerator $2(r+1)D-kr+p_*$ is even. Dividing by two and taking the nonnegative floor can therefore make the real estimate at most one tick later than the least attainable tick. If all row offsets agree modulo four, $s-p_*\le1$ makes the two ticks equal.
 
+## Exact scores with one exceptional pattern
+
+Assume the designated pattern differs from the root row somewhere in the order. Reflect the counts of patterns absent from the root row. Let $p$ be the parity of the reflected root offset, let $a_i$ be half the difference between row $i$'s reflected offset and $p$, and let $c$ be the capacity of the designated pattern.
+
+For the [real optimum](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima.grouped_real_optimum_one_exception), assign height offset $a_i/2$ to each row. A pair costs the sum of its height offsets plus the capacities of the regular patterns on which both rows agree with the root. Rows may repeat in a pair. Let $L,N,R$ be the minimum costs for pairs with zero, one, and two rows disagreeing with the root on the designated pattern. At fixed designated count $z$, the three bounds are $L+z,N,R-z$. Optimizing over $0\le z\le c$ gives
+$$
+s=p+2\min\{N,L+c,R,(L+R)/2\}.
+$$
+
+The [grid optimum](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima.grouped_integer_optimum_one_exception) additionally uses a complete listing of the cover. In residue $e\in\{0,1\}$, use height offsets $\lfloor(a_i-e)/2\rfloor$ and form the same three minima $L_e,N_e,R_e$. The greatest integer threshold is
+$$
+p+2\max_{e\in\{0,1\}}\bigl[e+\min\{N_e,L_e+c,R_e,\lfloor(L_e+R_e)/2\rfloor\}\bigr].
+$$
+At a fixed integer $z$, the remaining interval problem has an integral optimizer. The midpoint term is floored because $z$ is integral. These formulas evaluate the two score optima. To compare the physical ticks, keep the rectangle and cover hypotheses above.
+
+## The five-axis example
+
 The one-tick bound is attained with mixed residues. Take five axes, radius three, left margins all one, right margins $(3,4,4,6,2)$, and distance $13$. Checking the 32 positive sets gives the minimal winning rows $012,13,23,034$ for weights $(2,3,3,5,1)$ and quota eight. Their membership columns change $(2,1,3,1,1)$ times in that order.
 
 The sum of the four row scores at labels $x$ is $2(x_3-x_4)\le4$, and labels $(1,2,2,3,1)$ give score one in every row. If a grid point achieved one on every row or more, all four scores would have to equal one, with $x_3=3$ and $x_4=1$. Comparing the scores of rows $13$ and $23$ gives $x_1=x_2$. Substituting this into row $13$ gives $x_0=1$, and row $012$ then gives $x_1=x_2=2$. The grid labels are odd, so its best score is at most minus one. Labels $(1,1,1,3,1)$ attain minus one. The exact grid timing formula gives $44$, whereas flooring the real-score formula gives $45$.
