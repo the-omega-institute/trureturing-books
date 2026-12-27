@@ -16,7 +16,7 @@
 独立分支的完整联合分布是共同路径律与同一标记律的乘积，在两个输入下相同。以概率 $\alpha$ 混入共享分支，联合总变差至多为 $\alpha$。事件 $B=1$ 达到此界。按标量读数的符号分类，即得等先验时的最优成功率。
 :::
 
-此处共用标架指同一次试验内，标记和路径共用一次随机抽样。在独立分支中，即使 $\alpha=0$，两次抽得的标架也可能偶然一致。同时重新命名三根坐标轴不改变 $B$。[完整联合分布复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4cf5e5427dd0306f12a1e8381dea031c8761da9b/experiments/ch39-omega-research/replay/route-readout-certificates/tangent_shared_marker.py) · [书面证明来源](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437397853)
+此处共用标架指同一次试验内，标记和路径共用一次随机抽样。在独立分支中，即使 $\alpha=0$，两次抽得的标架也可能偶然一致。在 [@prop-ou-shared-frame-marker] 中，同时重新命名三根坐标轴不改变 $B$。[完整联合分布复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4cf5e5427dd0306f12a1e8381dea031c8761da9b/experiments/ch39-omega-research/replay/route-readout-certificates/tangent_shared_marker.py)
 
 若路径响应为实矩阵 $A$，还可在标记与路径确实共用标架时分别实施三种线性读数。令 $S$ 为 $A$ 的对称零对角分量，令 $K=(A-A^\top)/2$。这里采用的循环标记对角恒为零。在此设置下，对同一个固定的实 $3\times3$ 矩阵 $A$，除标量读数外还测普通均值 $M_sA=\mathbb E[U^\top A U]$。由四分之一转平均，其反对称部分为 $K/2$。取该实测部分的两倍即可确定每项标量中要扣除的反对称贡献，剩余未知数为 $(S_{12},S_{23},S_{31})$。用符号分别为 $(+,+,+),(+,-,-),(-,+,-)$ 的三个对角矩阵对 $C$ 作共轭，每个非对角元因而乘上相应的两个坐标符号。每项实测标量均为所选带符号循环标记 $C_j$ 与 $A$ 的内积 $\langle C_j,A\rangle_F$。扣除 $\langle C_j,K\rangle_F$ 后，所得系数行为 $(1,1,1),(-1,1,-1),(-1,-1,1)$，行列式为 $4$。三个标量读数即可恢复整个分量，在该三维空间上少于三项线性读数必有非零核。
 
@@ -65,7 +65,7 @@ $$
 
 当 $n=3$ 时，四种结果的读数给出 $39/100$。若能读取整个局部方向，最优边界为 $s\approx0.506614033$，全变差为 $V_3\approx0.390079297$。当 $n=7$ 时，精确角区 $s\le3/7$ 的继承概率为 $36/49$，重新抽样概率为 $9/49$，故 $V_7=27/49$。上面的显式渐近速率采用均匀平面照明。对于中央子胞，密度正比于 $\lVert y-b_0\rVert^\alpha$（$\alpha>0$）的例子说明了固定点正性条件的作用。这些密度在 $b_0$ 处为零，经过中央重启后仍保有原归一化分布。[来源说明](https://github.com/the-omega-institute/trureturing/blob/61d9cb2b64edf343828d7d5e8e3ca92feb8ef82e/Library/QuantumGeometry/loning2026octantrestart.md)
 
-若只读后三位，还能辨别多少差异？继续采用均匀照明，沿用本章的编号，令 $0$ 表示标记角胞，$3$ 表示中央子胞。若某个后缀三角形三个顶点的径向坐标为 $s_1,s_2,s_3$，将 $U_n$ 作用于面积公式里的三列齐次坐标，得到该胞继承面积与新抽样面积之比 $(n+1)^2/\prod_i(1+ns_i)$。除 $000$ 外，另外 $63$ 胞中比值最大者为 $003$，三个径向坐标为 $(1/3,1/4,1/4)$。同父的另两个角胞坐标为 $(1/3,1/3,1/4)$，父胞外的顶点均满足 $s\ge1/3$。因此，单独观察 $000$ 达到全部 $64$ 门的最优全变差，当且仅当 $(1+n/3)(1+n/4)^2\ge(n+1)^2$，即 $n^2\ge37n+56$。满足条件的最小整数为 $39$。此后全变差为 $((n+1)/(n+4))^2-1/16$，极限为 $15/16$。若能观察全部局部方向，极限为一。在 $n=3$ 和 $n=7$ 时，对门概率差的正部求和，分别得到 $39/100$ 和 $2563/4655$。[有限分辨率证明](https://github.com/the-omega-institute/trureturing-requests/issues/1594#issuecomment-7436145709) · [64 门精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/afa9b80987a635b781d4e133acc63e2555605e6d/experiments/ch39-omega-research/replay/route-readout-certificates/corner_return_variation.py)
+若只读后三位，还能辨别多少差异？继续采用均匀照明，沿用本章的编号，令 $0$ 表示标记角胞，$3$ 表示中央子胞。若某个后缀三角形三个顶点的径向坐标为 $s_1,s_2,s_3$，将 $U_n$ 作用于面积公式里的三列齐次坐标，得到该胞继承面积与新抽样面积之比 $(n+1)^2/\prod_i(1+ns_i)$。除 $000$ 外，另外 $63$ 胞中比值最大者为 $003$，三个径向坐标为 $(1/3,1/4,1/4)$。同父的另两个角胞坐标为 $(1/3,1/3,1/4)$，父胞外的顶点均满足 $s\ge1/3$。因此，单独观察 $000$ 达到全部 $64$ 门的最优全变差，当且仅当 $(1+n/3)(1+n/4)^2\ge(n+1)^2$，即 $n^2\ge37n+56$。满足条件的最小整数为 $39$。单元 $000$ 是角区 $s\le1/4$。按 loning 的面积计算，重新抽样的面积为 $1/16$，继承面积为 $((n+1)/(n+4))^2$。两者相减给出阈值后的全变差，极限为 $15/16$。若能观察全部局部方向，极限为一。在 $n=3$ 和 $n=7$ 时，对门概率差的正部求和，分别得到 $39/100$ 和 $2563/4655$。[64 门精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/afa9b80987a635b781d4e133acc63e2555605e6d/experiments/ch39-omega-research/replay/route-readout-certificates/corner_return_variation.py)
 
 ## 继承截面与闭合弧
 

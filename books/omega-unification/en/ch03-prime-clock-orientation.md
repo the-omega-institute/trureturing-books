@@ -4,7 +4,7 @@
 
 We vary the window of the [prime frequency clock](ch03-s04-s04-prime-frequency-clock-filters.md).
 
-Assume RH for the prime interpretation of the pole- and gamma-subtracted explicit formula. Put $C(t)=R_{\sigma^2}(t)/R_{\sigma^2}(0)$. This is the mean of $\cos(t\gamma)$ on positive ordinates with multiplicity and weights $\exp(-\sigma^2\gamma^2/2)$. The following spectral estimates use only ordinate counting. The model uses commuting planar phases and unrestricted history orientations. It does not establish equality of native gate records.
+By classical RH [@thm-ou-ch03-imported-rh] the zeros lie on the critical line, and the pole- and gamma-subtracted explicit formula supplies the prime interpretation. Put $C(t)=R_{\sigma^2}(t)/R_{\sigma^2}(0)$. This is the mean of $\cos(t\gamma)$ on positive ordinates with multiplicity and weights $\exp(-\sigma^2\gamma^2/2)$. The following spectral estimates use only ordinate counting. The model uses commuting planar phases and unrestricted history orientations. It does not establish equality of native gate records.
 
 Draw one common ordinate for six slots and an independent mask $M$. Each selected slot contributes $h\gamma$ plus $\pi$ if masked. For histories $S,S'$ put $H=S\triangle S'$ and $j=|S|-|S'|$. A signed mass change $f$ changes the real overlap by
 $$
@@ -370,7 +370,7 @@ Check $p^2+h^2<2r^2$ through $67$. From $66$ the difference $p^2+q^2-2r^2$ is ne
 
 ### Stable order and movable event locations {#ou-prime-movable}
 
-Assume RH. Multiply each Gaussian weight by $1+u_\gamma$, constant across windows. For sufficiently small $\|u\|_\infty$ the four events on $[1,80]$ retain their order and types. Yet all four locations can be prescribed independently in a neighborhood of their original values, even with any fixed finite list of cosine readings at positive windows outside the four original event windows held exactly fixed. This changes the observation law only.
+With classical RH as input, multiply each Gaussian weight by $1+u_\gamma$, constant across windows. For sufficiently small $\|u\|_\infty$ the four events on $[1,80]$ retain their order and types. Yet all four locations can be prescribed independently in a neighborhood of their original values, even with any fixed finite list of cosine readings at positive windows outside the four original event windows held exactly fixed. This changes the observation law only.
 
 Indeed Gaussian domination gives uniform control in $C^1$ on compact rectangles. At either tie the first root and both recovery crossings are simple, all inactive tests are strict and the distance difference crosses transversely. At either handoff the two competing crossings are simple and their slopes differ, with a strict distance preference. Locally take the farther of the two competing thresholds on that side. Away from these neighborhoods the strict margins persist by compactness. In detail, remove small neighborhoods of the first root and nearest crossings, where the derivative signs control the branches. On the remaining closed intervening intervals the third moment before its first zero is positive, and between the root and either recovery the minimum absolute moment minus the target is negative. Each applicable strict inequality has uniform margin. A finite cover in the window parameter suffices.
 
@@ -387,7 +387,7 @@ The resulting equations are linear in the multipliers. By local stability these 
 
 To see full rank at the original windows, within each window strip the common Gaussian. The central rows span frequencies $0,r,3r$ in units of $\sigma$. In row one $5l>3r>h>r$ by the tie brackets. In row two the fifth power has frequency $l<r$ and the sixth has at least one of $2l,4l,6l$ outside the central set. In row three $r<h<3r$ since $F_1(3r)=-3F_1(r)$ and $h$ is the first crossing of $-F_1(r)$ after $r$. Here $6h$ is largest. In row four remove the largest frequency $6h$ first, then at least one of $2l,4l,6l$ is new.
 
-For distinct windows order the Gaussian rates increasingly. After division by the slowest Gaussian, its cosine polynomial must tend to zero along the ordinates in any vanishing relation. Landau's fixed-argument formula under RH gives
+For distinct windows order the Gaussian rates increasingly. After division by the slowest Gaussian, its cosine polynomial must tend to zero along the ordinates in any vanishing relation. Landau's fixed-argument formula and classical RH give
 $$
 \sum_{0<\gamma\le T}e^{it\gamma}=O_t(T)\qquad(t\ne0)
 $$
@@ -864,7 +864,7 @@ The optimal value decreases strictly with $r$. On the crossing branch the common
 
 ### A common prime clock before the sign quotient
 
-Use the Gaussian ordinate law at the start of this chapter, assuming RH for its prime interpretation. As an additional observation rule, rotate each vector around the same unit axis $n$ through $\pm h\gamma$ with equal sign probabilities independent of the ordinate. Average the vector before taking any sign quotient, without renormalizing. With $c=C(h)$ the clock correlation, Rodrigues' formula gives the mean operator $P_n+c(I-P_n)$, where $P_n=nn^\top$. Every difference or sum $v=p_i\pm p_j$ therefore has squared output length
+Use the Gaussian ordinate law at the start of this chapter, with classical RH as the input to its prime interpretation. As an additional observation rule, rotate each vector around the same unit axis $n$ through $\pm h\gamma$ with equal sign probabilities independent of the ordinate. Average the vector before taking any sign quotient, without renormalizing. With $c=C(h)$ the clock correlation, Rodrigues' formula gives the mean operator $P_n+c(I-P_n)$, where $P_n=nn^\top$. Every difference or sum $v=p_i\pm p_j$ therefore has squared output length
 
 $c^2\|v\|^2+(1-c^2)(n\cdot v)^2$.
 

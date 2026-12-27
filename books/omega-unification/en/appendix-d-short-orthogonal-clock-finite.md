@@ -4,7 +4,7 @@ For the equal-angle right-joined paths from the [short-leg comparison](ch03-s04-
 $$
 \delta_5(\alpha)=s^2\bigl(\sqrt[3]{c^3+2c}-c\bigr).
 $$
-For $0.997\le c<1$, the six-leg overlap minimum and the five- and six-leg logarithmic minima are determined by the root equations below. Under the conditional RH height chart with common ordinate $\gamma$, $c=(4\gamma^2-1)/(4\gamma^2+1)$. The finite-angle interval includes $\gamma\ge13$.
+For $0.997\le c<1$, the six-leg overlap minimum and the five- and six-leg logarithmic minima are determined by the root equations below. In the Cayley height chart at a common zero ordinate $\gamma$, with the zero placed on the critical line by classical RH [@thm-ou-ch03-imported-rh], $c=(4\gamma^2-1)/(4\gamma^2+1)$. The finite-angle interval includes $\gamma\ge13$.
 
 ## Transported tangent comparison
 

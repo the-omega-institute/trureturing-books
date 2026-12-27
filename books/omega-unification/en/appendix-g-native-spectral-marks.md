@@ -657,7 +657,7 @@ P_{\lfloor J/k\rfloor},\qquad P_{\lfloor J/(2k)\rfloor}.
 $$
 Indeed the geometric bounds limit the spectral alphabet including discard, and the corresponding product encodings transmit every such alphabet. Unused symbols may be omitted.
 
-Under the RH window assumptions let $J\to\infty$ and $J^2R_*\to0$. The loss across the transition satisfies
+In the RH window, let $J\to\infty$ and $J^2R_*\to0$. The loss across the transition satisfies
 $$
 \frac{\sqrt\lambda}{D\ell\sqrt\epsilon}
 \left(P_{\lfloor J/k\rfloor}-P_{\lfloor J/(2k)\rfloor}\right)=\Theta(J^{-2}).

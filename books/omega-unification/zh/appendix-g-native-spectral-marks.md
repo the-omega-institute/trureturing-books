@@ -657,7 +657,7 @@ P_{\lfloor J/k\rfloor},\qquad P_{\lfloor J/(2k)\rfloor}.
 $$
 这是因为几何界限制了含丢弃符号的谱字母表大小，而对应的乘积编码可传递任一这样的字母表。未使用的符号可以省略。
 
-在 RH 窗口假设下，令 $J\to\infty$ 且 $J^2R_*\to0$。跨越阈值产生的损失满足
+在 RH 窗口内，令 $J\to\infty$ 且 $J^2R_*\to0$。跨越阈值产生的损失满足
 $$
 \frac{\sqrt\lambda}{D\ell\sqrt\epsilon}
 \left(P_{\lfloor J/k\rfloor}-P_{\lfloor J/(2k)\rfloor}\right)=\Theta(J^{-2}).

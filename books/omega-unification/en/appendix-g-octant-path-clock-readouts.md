@@ -249,14 +249,14 @@ For $n\ge3$, the unique fixed delay distribution minimizing the worst-case Frobe
 :::
 
 ::: {.proof #pf-ou-positive-lag-frame}
-Write $f(\theta)=\sum p_k\cos(k\theta)$. Expanding the squared geometric sum for the stated triangular weights gives
+Write $f(\theta)=\sum p_k\cos(k\theta)$. In loning's weight calculation, the squared geometric sum has $n+1-k$ ordered index pairs with difference $k$. Combining differences $k$ and $-k$ gives
 $$
 \frac1n+f(\theta)=\frac{1}{n(n+1)}
  \left|\sum_{j=0}^n e^{ij\theta}\right|^2 .
 $$
 Taking the expectation at $\theta=\gamma s$ gives $G_p(s)\ge-1/n$. In this range the smallest gain is $(1+2G_p)/3$ and the largest is one. For arbitrary weights, put equal mass on the $n$ nonidentity $(n+1)$-st roots of unity. One can realize these phases at a fixed nonzero delay with sign-symmetric ordinates. Their first $n$ cosine moments all equal $-1/n$, giving the lower bound on worst-case conditioning. This construction kills the symmetric off-diagonal gain for $n=2$. For $n=1$ use a symmetric phase pair with cosine $-1/2$.
 
-If another set of weights also attains the optimum, symmetric two-point clock laws realize every value of $f(\theta)$. Starting from $f(0)=1$, continuity requires $f(\theta)\ge-1/n$ throughout, since a smaller value already gives worse conditioning before reaching $-1/2$. The average of $f$ over the nonidentity roots is $-1/n$. Hence $f+1/n$ vanishes at every one of these roots, and nonnegativity makes its derivative vanish there too. With $z=e^{i\theta}$, multiplication by $z^n$ yields a polynomial of degree at most $2n$ with $n$ distinct double roots. It is a constant multiple of $(1+z+\cdots+z^n)^2$. The value $f(0)=1$ fixes the constant and all the weights. For the actual width-one law at $s\ne0$, the fixed-base Landau result used above gives positive mass to phases where the squared sum is strictly positive. This makes the bound strict. [Weight calculation and rational replay](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437418946)
+If another set of weights also attains the optimum, symmetric two-point clock laws realize every value of $f(\theta)$. Starting from $f(0)=1$, continuity requires $f(\theta)\ge-1/n$ throughout, since a smaller value already gives worse conditioning before reaching $-1/2$. The average of $f$ over the nonidentity roots is $-1/n$. Hence $f+1/n$ vanishes at every one of these roots, and nonnegativity makes its derivative vanish there too. With $z=e^{i\theta}$, multiplication by $z^n$ yields a polynomial of degree at most $2n$ with $n$ distinct double roots. It is a constant multiple of $(1+z+\cdots+z^n)^2$. The value $f(0)=1$ fixes the constant and all the weights. For the actual width-one law at $s\ne0$, the fixed-base Landau result used above gives positive mass to phases where the squared sum is strictly positive. This makes the bound strict.
 :::
 
 <a id="ou-prime-delay-audit"></a>

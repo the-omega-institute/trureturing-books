@@ -338,7 +338,7 @@ $$
 
 `ARGUED` **整体标架的障碍。** 由 $j\ge5$ 的 $\operatorname{ch}_j$ 生成的高阶特征理想，其最优统一幂零指数为七。较低阶特征的乘积可使任意高阶的整系数 Chern 类非零。透镜空间族的总 Chern 类可以为一，而约化稳定类可有任意指定的有限阶 $n\ge2$。非零高阶特征、非零正阶 Chern 类和非零稳定挠类各自阻碍整个正谱丛取得全局标架。上文的等变截面是其行列式线的截面。Q2 还要求测度流满足与体积无关的空间局域界。参数族的构造及有理恒等式的混合生成元检验见附录。[普通 Wilson 参数族的计算](appendix-a-periodic-wilson-holonomy.md#ou-ordinary-wilson-characteristics)
 
-`ARGUED` **混合系数与 Borel 参数。** 普通特征检验中，$y_{g,I}$ 是重构特征类 $g\in\{u,b,c,d\}$ 中 $x_I$ 的混合系数，其中 $x_I$ 为空间一次生成元的有序乘积，$0<|I|<\deg g$。Newton 多项式 $T_m$ 由这些特征类给出 $\operatorname{ch}_m(\mathcal W)$。Borel 参数族容许非平凡站点丛，并从这些丛中得到纯参数类。指标中的站点项使 Borel 特征的非零阶数和幂次即使在固定体积上也可超过普通情形的界。[Borel 站点项与特征检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+`ARGUED` **混合系数与 Borel 参数。** 普通特征检验中，$y_{g,I}$ 是重构特征类 $g\in\{u,b,c,d\}$ 中 $x_I$ 的混合系数，其中 $x_I$ 为空间一次生成元的有序乘积，$0<|I|<\deg g$。Newton 多项式 $T_m$ 由这些特征类给出 $\operatorname{ch}_m(\mathcal W)$。Borel 参数族容许非平凡站点丛，并从这些丛中得到纯参数类。指标中的站点项使 Borel 特征的非零阶数和幂次即使在固定体积上也可超过普通情形的界。[Borel 站点项与特征检验](appendix-a-periodic-wilson-holonomy.md#ou-borel-wilson-site-characters)
 
 **三个阿贝尔场与任意弱链。** `ARGUED` 取周期自旋边界条件。设 $J=\{(\operatorname{diag}(z_1,z_2,z_3),V):z_1z_2z_3\det V=1\}$，三个物理标量链为 $(a,b,d)=(z_1,z_2,z_1z_2z_3)$。在乘积覆盖中取 $t^2=d$，映射为
 $$

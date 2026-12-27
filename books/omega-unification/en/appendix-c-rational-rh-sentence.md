@@ -144,7 +144,7 @@ and the sufficient condition is met.
 
 On the classical stack $S_{\mathrm{GRH}}$ is therefore a theorem, resting on the frozen critical-line theorem, the hand derivation of C.13.3 and the literature inputs listed there; the converse direction shows that it is as strong as the Dirichlet part of [@thm-ou-ch03-imported-rh]. For $\zeta$, both steps have frozen declarations at the pinned commit (the Schoenfeld-type bound cited in C.13.1 and the [integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)); the explicit bound in arithmetic progressions and the excursion theorem for characters have none, so both directions stop at `ARGUED` here. `CERT` The verification program checks, in interval arithmetic, $D_1\ge m$ and $\psi(m)\le D_1$ on the finite range, and every numerical constant used in this subsection and the next. [Verification program](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/dirichlet-grh-sentence-certificate.py)
 
-## C.13.3 An explicit bound in arithmetic progressions under GRH, uniform in the modulus {#ou-explicit-grh-progression-bound}
+## C.13.3 An explicit bound in arithmetic progressions from Dirichlet GRH, uniform in the modulus {#ou-explicit-grh-progression-bound}
 
 $S_{\mathrm{GRH}}$ places no restriction on $q$, which may be far larger than $m$. The bound it needs must therefore be uniform in the modulus and come with constants that can be compared with $D$ directly.
 

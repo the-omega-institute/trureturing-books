@@ -582,7 +582,7 @@ $$
 h=(1-2y^4)+2xy^3(I+J)-2x^2y^2K.
 $$
 
-反射 $K$ 坐标交换两条路线。旋转轴在此反射下还要乘行列式，所以第二条路线的半步乘积 $h'$ 反转 $I,J$ 项，保留 $K$ 项。也可直接得到 $h'=P^{-1}QPQ^{-1}$。两条连续有符号提升的内积为 $1-16x^2y^6>0$。标架的相对主旋转角为 $4\arcsin(2\sqrt2\,xy^3)$，有符号 Ω 核为 $1-8x^2y^6$。相对旋转轴落在 $I,J$ 平面，登记的 $K$ 探针达到最大向量差。采用条件临界线的 Cayley 角 $\alpha=2\arctan(1/(2\gamma))$ 时，角差为 $\sqrt2/\gamma^3+O(\gamma^{-5})$，核损失为 $1/(8\gamma^6)+O(\gamma^{-8})$。
+反射 $K$ 坐标交换两条路线。旋转轴在此反射下还要乘行列式，所以第二条路线的半步乘积 $h'$ 反转 $I,J$ 项，保留 $K$ 项。也可直接得到 $h'=P^{-1}QPQ^{-1}$。两条连续有符号提升的内积为 $1-16x^2y^6>0$。标架的相对主旋转角为 $4\arcsin(2\sqrt2\,xy^3)$，有符号 Ω 核为 $1-8x^2y^6$。相对旋转轴落在 $I,J$ 平面，登记的 $K$ 探针达到最大向量差。由经典 RH [@thm-ou-ch03-imported-rh]，零点在临界线上，取其 Cayley 角 $\alpha=2\arctan(1/(2\gamma))$ 时，角差为 $\sqrt2/\gamma^3+O(\gamma^{-5})$，核损失为 $1/(8\gamma^6)+O(\gamma^{-8})$。
 
 若从有理准备出发，有一个方回返由原生门词实现，则其反射中点离开该轨道。设共同坐标为 $Q_0,Q_1,Q_2,Q_3$，约分后 $c=a/b$。反射中点为 $Q'_2=2c(Q_1+Q_3)-2c^2Q_0-Q_2$。直角两步的 $c^2$ 是有理单位四元数的实部，故 $c$ 的二进估值非负，$b>1$ 为奇数。原生门和逆门均为二进有理矩阵，保持每个奇素数 $p$ 的最小坐标估值。设公共估值为 $k$，取 $d=\nu_p(b)>0$。反射式中间项的估值为 $k-2d$，严格低于另两项。反射点恰有这个较低估值，无法留在同一原生轨道。对整体互素的整数代表，要同时放入反射点，公共坐标需乘 $b^2$。反射公式说明该倍数足够，每个分母素数的估值说明它也必要。[研究案 #4090](https://github.com/the-omega-institute/trureturing-books/issues/4090)
 
@@ -827,7 +827,7 @@ $$
 
 原生门位于 24 个赫维茨单位的双侧作用群中。在单位四元数上的作用核是两个同步中心符号，所以该群有 $288$ 个作用。同一个原生轨道内的端点都能写为 $q_i=h_iq_0$，其中 $h_i$ 属于这个群，两种射影符号均可取。记 $d=2\sin(\alpha/2)$。每个 $h_i$ 及其逆使 $q_0$ 移动的弦长至多为 $4d$。它们生成的子群中的任何元素最多使用 $287$ 个这样的因子，因而使 $q_0$ 移动至多 $1148d$。因子数的上界来自子群 Cayley 图中不重复顶点的最短路径。
 
-若 $1148d<\sqrt2$，轨道上的每个像与 $q_0$ 的内积都为正。它们的平均是非零不动向量。五个端点与该向量的内积必须相同，这与仿射张成矛盾。在以 RH 为条件的 Cayley 准备中，$d=2/\sqrt{4\gamma^2+1}<1/\gamma$。所以 $\gamma>1148/\sqrt2$ 时，两种六腿最优构形的前四腿端点都无法置于同一个原生轨道，相邻端点之间允许多枚门时也如此。最优的角度阈值仍待确定。[64 个双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+若 $1148d<\sqrt2$，轨道上的每个像与 $q_0$ 的内积都为正。它们的平均是非零不动向量。五个端点与该向量的内积必须相同，这与仿射张成矛盾。在由经典 RH [@thm-ou-ch03-imported-rh] 给出零点位置的 Cayley 准备中，$d=2/\sqrt{4\gamma^2+1}<1/\gamma$。所以 $\gamma>1148/\sqrt2$ 时，两种六腿最优构形的前四腿端点都无法置于同一个原生轨道，相邻端点之间允许多枚门时也如此。最优的角度阈值仍待确定。[64 个双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ## 奇数直角回返的分母深度 {#ou-odd-right-return-denominator-bounds}
 
@@ -851,13 +851,13 @@ $$
 
 有理直角接点的二进整性使 $c$ 的最简分母 $D$ 为奇数，故奇数回返要求 $D^3\mid N$。在精确有理 Cayley 标定 $\tan(\alpha/2)=r/s$ 中，取互素的 $r,s$，并令 $\gamma=s/(2r)$。这时 $c$ 的最简分母至少为 $(r^2+s^2)/2>2\gamma^2$，因此 $N>8\gamma^6$。
 
-在 RH 条件下取真实正零点高度 $\gamma>1/2$，令目标交叠为 $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$。若有理交叠为 $c'$ 的精确奇数回返在相对容差 $\eta\ge0$ 内匹配每腿目标钟 $T_\gamma=-\log c_\gamma$，则 $c'\ge c_\gamma^{1+\eta}$。凸性给出 $1-c'\le(1+\eta)(1-c_\gamma)$，而 $c'$ 的最简分母至少为 $1/(1-c')$，故
+由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，零点在临界线上；取真实正零点高度 $\gamma>1/2$，令目标交叠为 $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$。若有理交叠为 $c'$ 的精确奇数回返在相对容差 $\eta\ge0$ 内匹配每腿目标钟 $T_\gamma=-\log c_\gamma$，则 $c'\ge c_\gamma^{1+\eta}$。凸性给出 $1-c'\le(1+\eta)(1-c_\gamma)$，而 $c'$ 的最简分母至少为 $1/(1-c')$，故
 
 $$
 N\ge\left(\frac{4\gamma^2+1}{2(1+\eta)}\right)^3.
 $$
 
-这一条件比较允许无理目标零点高度。有理路线各腿可共用钟 $-\log c'$，载体仍须承担上述算术代价。满足分母深度后，有理奇数回返的存在性仍为开放问题。[Cayley 临界线判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
+这一比较允许无理目标零点高度。有理路线各腿可共用钟 $-\log c'$，载体仍须承担上述算术代价。满足分母深度后，有理奇数回返的存在性仍为开放问题。[Cayley 临界线判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
 
 ## 对跖闭合的交叠界与转角误差 {#ou-antipodal-right-return-stability}
 
