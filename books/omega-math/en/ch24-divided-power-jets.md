@@ -263,6 +263,12 @@ Carry out the substitution row by row to see where the third slot comes from.
 
 Finite fields also warn against two overstatements (manual derivation). First, a jet reads the **polynomial**, not its table of values on $R$. At all four points of $\mathbb{F}_4$ the polynomials $X^4$ and $X$ agree, yet their jets are $(x,0,0)$ and $(x,1,0)$. Second, truncation at order two has blind spots of its own: in characteristic $2$ we have $4=\binom42=0$, so the jet of $X^4$ is $(x^4,0,0)$, the same as that of a constant. To see $X^4$, the truncation must be raised so that $\eta^4\neq0$: for $n=4$, by [@thm-om-appd-jet-taylor], the coefficient of $\eta^4$ reads $P^{[4]}=1$.
 
+The film below retells where the third slot comes from, first reading $21$ over the integers and then moving to the field with four elements, where $1+1=0$.
+
+::: {.film src="twenty-one-not-forty-two"}
+**The third slot counts pairs; the second derivative counts every pair twice.** The coefficients of the quartic enter a three-slot ladder row by row. Gray vertical arrows multiply by $x$, cyan diagonal arrows add the old value on the left, and the last row reads $(21,25,21)$ ([@ex-om-appd-quartic-jet]). Picking two of four factors $x+\eta$ gives $6$ amber pairs, or $12$ white picks when order matters; at $x=2$ these lead to $21$ and $42$. Column $k$ of Pascal's triangle holds the weights of slot $k$ ([@thm-om-appd-jet-taylor]). At the end the same ladder over the four-element field reads $(\omega,1,\omega+1)$, while the magenta $P''(1)$ is $0$ ([@ex-om-appd-f4-jet]).
+:::
+
 ## 24.5 Denominators: Invert Once {#sec-om-appd-jets-inverse}
 
 Polynomials need only addition and multiplication. Division enters for the first time with fractions, and all of it is concentrated in the constant term.
