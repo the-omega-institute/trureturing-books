@@ -101,7 +101,7 @@ $$
 - $d = 4$：$\kappa(1 - \kappa)$ 是三个有理数的平方和，即写 $\kappa = a/b$ 时整数 $a(b - a)$ 不形如 $4^k(8m + 7)$，与 $\psi$ 无关（$\psi^\perp$ 正是全体纯四元数右乘 $\psi$，长度平方乘以 $N$）；
 - $d \ge 5$：没有限制，因为 $\psi^\perp$ 上至少四元的正定有理二次型表示一切正有理数。实验卡的八维载体因此对每个 $1 \le M \le 7$ 与每个有理态都能读到 $[0, 1] \cap \mathbb{Q}$ 的全部份额。
 
-四维的限制最值得记住：既约分数 $a/b$ 只要 $8 \mid b$，就有 $a(b - a) \equiv -a^2 \equiv 7 \pmod 8$，任何有理窗都读不到它。所以 $\mathbb{Q}^4$ 上的二进份额恰为 $0, \tfrac14, \tfrac12, \tfrac34, 1$，且对每个非零 $\psi$ 与每个 $1 \le M \le 3$ 五个都出现；[§38.12.6](#sec-ch38-12-memory-window-composition) 中 $1/8$ 所遇的三平方障碍就是它的一例。窗须为有理子空间，实子空间没有这一限制。$M = 1$ 的情形问的是有理向量能张成哪些夹角，以 $\kappa = \cos^2\theta$ 对照 $\kappa(1 - \kappa) = \kappa^2\tan^2\theta$，各维格点夹角的全体由 M. Beeson 定出（*Triangles with vertices on lattice points*, Amer. Math. Monthly 99, 243–252, 1992，此处据 Yamamoto 的转述），固定一个向量的情形见 K. Yamamoto, *On exceptionality of dimension three in terms of lattice angles*, Int. J. Number Theory 21, 113–132 (2025), [arXiv:2304.02299](https://arxiv.org/abs/2304.02299)，定理 1.3、命题 2.3 与引理 2.4（`文献结果，未在本书形式化`）。
+四维的限制最值得记住：既约分数 $a/b$ 只要 $8 \mid b$，就有 $a(b - a) \equiv -a^2 \equiv 7 \pmod 8$，任何有理窗都读不到它。所以 $\mathbb{Q}^4$ 上的二进份额恰为 $0, \tfrac14, \tfrac12, \tfrac34, 1$，且对每个非零 $\psi$ 与每个 $1 \le M \le 3$ 五个都出现；[§38.12.6](#sec-ch38-12-memory-window-composition) 中 $1/8$ 所遇的三平方障碍就是它的一例。$d=2,3,4$ 与 $d\ge5$ 四档也出自同一个计数：$0<\kappa<1$ 时，$\psi$ 与 $z$ 的格拉姆矩阵是秩二的 $\operatorname{diag}(N,\kappa(1-\kappa)N)$，条件就是 [@rem-ch38-rational-gram-coordinates] 对它给出的 $2+e\le d$（有理反射可把实现中的第一个向量送到 $\psi$）。窗须为有理子空间，实子空间没有这一限制。$M = 1$ 的情形问的是有理向量能张成哪些夹角，以 $\kappa = \cos^2\theta$ 对照 $\kappa(1 - \kappa) = \kappa^2\tan^2\theta$，各维格点夹角的全体由 M. Beeson 定出（*Triangles with vertices on lattice points*, Amer. Math. Monthly 99, 243–252, 1992，此处据 Yamamoto 的转述），固定一个向量的情形见 K. Yamamoto, *On exceptionality of dimension three in terms of lattice angles*, Int. J. Number Theory 21, 113–132 (2025), [arXiv:2304.02299](https://arxiv.org/abs/2304.02299)，定理 1.3、命题 2.3 与引理 2.4（`文献结果，未在本书形式化`）。
 
 审视上表与三态相变实验卡，并结合内核冻结的**富比尼—施图迪正交记录翻转最短时间下界** [`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound)（在能量速度界前提 $\theta_{\mathrm{FS}}(a, m_i) \le E\tau/\hbar$ 与 $E > 0,\; \hbar > 0$ 下，从单位初态 $a$ 区分正交单位记录对 $m_0 \perp m_1$ 必耗费 $\tau \ge \frac{\pi\hbar}{4E}$）、**幸存环境副本阻断局域相干逆转定理** [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)（在有限副本集上其余副本 $l \neq k$ 满足单位模重叠 $\overline{o_l(i,j)}\,o_l(i,j) = 1$ 而幸存副本 $k$ 满足 $o_k(i,j) \neq 1$ 时阻断恢复 $\rho_{ij} \neq 0$）与**可观测克雷洛夫子空间一旦单步稳定即永久稳定定理** [`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)，三条贯通物理学与序列架构的推论水落石出：
 
@@ -308,7 +308,7 @@ $$
 R=\begin{pmatrix}A&B\\B^\top&B^\top A^+ B\end{pmatrix}.
 $$
 
-令 $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$，则 $R=VV^\top$。由 $BB^\top=A(I-A)$，$V^\top V$ 是到 $\operatorname{ran}A$ 的投影，故 $R$ 幂等。实数辅助空间最小维数是缺陷矩阵秩。讨论有理实现时，在 $K\oplus L$ 中固定标准正交坐标，假设 $A$ 的元素有理，并要求 $R$ 在这些坐标中的元素有理。由有理满秩分解得 $A^+$ 也有理，此时最小辅助维数等于有理 Gram 因子的最少列数。有理 $LDL^\top$ 分解将缺陷矩阵化为正有理主元。对正整数 $a,b$ 所给的主元 $a/b$，把 $ab$ 写成四个整数平方之和，再除以 $b^2$，每个主元至多用四列，故有理最小维数至多是实数最小维数的四倍。$A=1/8$ 时四倍达到：此时 $A(I-A)=7/64$，可用 $(2,1,1,1)/8$ 的四个有理平方表示；若能用三个平方表示，乘以 $8^2$ 后 $7$ 就是三个有理平方之和，而三个有理平方之和能表示的自然数恰是不具有 $4^a(8b+7)$ 形式的那些（[`rational_ternary_iff`](lean:D5/S3/QuadraticForms/LegendreThreeSquares.rational_ternary_iff)，`LEAN ✓`），这是不可能的。先投影到 $e_1$，再投影到有理射线 $(1,2,1,1,1)$，即在首坐标射线得到 $1/8$ 的能量（参见 [§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)）。
+令 $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$，则 $R=VV^\top$。由 $BB^\top=A(I-A)$，$V^\top V$ 是到 $\operatorname{ran}A$ 的投影，故 $R$ 幂等。实数辅助空间最小维数是缺陷矩阵秩。讨论有理实现时，在 $K\oplus L$ 中固定标准正交坐标，假设 $A$ 的元素有理，并要求 $R$ 在这些坐标中的元素有理。由有理满秩分解得 $A^+$ 也有理，此时最小辅助维数等于有理 Gram 因子的最少列数。有理 $LDL^\top$ 分解将缺陷矩阵化为正有理主元。对正整数 $a,b$ 所给的主元 $a/b$，把 $ab$ 写成四个整数平方之和，再除以 $b^2$，可知每个主元至多用四列。$A=1/8$ 时四列一列也不能少：此时 $A(I-A)=7/64$，可用 $(2,1,1,1)/8$ 的四个有理平方表示；若能用三个平方表示，乘以 $8^2$ 后 $7$ 就是三个有理平方之和，而三个有理平方之和能表示的自然数恰是不具有 $4^a(8b+7)$ 形式的那些（[`rational_ternary_iff`](lean:D5/S3/QuadraticForms/LegendreThreeSquares.rational_ternary_iff)，`LEAN ✓`），这是不可能的。先投影到 $e_1$，再投影到有理射线 $(1,2,1,1,1)$，即在首坐标射线得到 $1/8$ 的能量（参见 [§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)）。
 
 ::: {.theorem #thm-ch38-window-compression-gram title="投影压缩与缺陷矩阵的 Gram 因子" lean="D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.compression_gram_iff D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.real_projection_dimension"}
 设 $A$ 是线性有序域上以有限集合 $I$ 编号的对称矩阵。对任一有限辅助指标集 $J$，在 $I$ 与 $J$ 的不交和上存在以 $A$ 为 $I\times I$ 块的对称幂等矩阵，当且仅当存在 $I\times J$ 矩阵 $B$ 使 $BB^\top=A(1-A)$。在实数域上，若正半定序下 $0\le A\le 1$，则辅助维数为 $n$ 的扩张存在，当且仅当 $\operatorname{rank}(A(1-A))\le n$。
@@ -322,7 +322,7 @@ $$
 
 手工推导表明，记 $r=\operatorname{rank}(A(I-A))>0$，最小有理辅助维数至多为 $r+3$，且每个正秩都可达到这个上界。在缺陷的有理 $LDL^\top$ 分解中，设正对角部分为 $r$ 阶矩阵 $H$。二次型 $\langle1\rangle^{r+3}\oplus(-H)$ 的签名为 $(r+3,r)$。Meyer 定理保证维数至少五的不定有理二次型有非零有理各向同性向量。每去掉一个有理双曲平面，剩余签名为 $(r+3-j,r-j)$，最后一次之前恰为 $(4,1)$。这 $r$ 条两两正交的各向同性方向张成一个子空间。它到负分量的投影是单射，因为正分量没有非零各向同性向量。因此该子空间是有理线性映射 $J$ 的图，满足 $J^\top J=H$，进而给出列数至多 $r+3$ 的缺陷有理 Gram 因子。
 
-取 $r$ 阶 $A=\operatorname{diag}(1/2,\ldots,1/2,1/8)$，则缺陷为 $\operatorname{diag}(1/4,\ldots,1/4,7/64)$。任一 Gram 因子的前 $r-1$ 行乘二后是两两正交的有理单位向量。有理 Householder 反射把它们依次送到前 $r-1$ 个坐标轴，保持长度与内积。由 $7/64$ 的三平方障碍，最后一行在其余坐标中至少需要四维，故任何有理因子至少有 $r+3$ 列。该 $A$ 由双窗块直和产生。对各 $1/2$ 块先作坐标投影，再投影到 $(1,1)$。末块的第二个投影取射线 $(1,2,1,1,1)$。
+取 $r$ 阶 $A=\operatorname{diag}(1/2,\ldots,1/2,1/8)$，则缺陷为 $\operatorname{diag}(1/4,\ldots,1/4,7/64)$，下面的定理说明它恰需 $r+3$ 维。该 $A$ 由双窗块直和产生。对各 $1/2$ 块先作坐标投影，再投影到 $(1,1)$。末块的第二个投影取射线 $(1,2,1,1,1)$。
 
 ::: {.theorem #thm-ch38-window-rational-sharp-family title="有理对角矩阵族的精确辅助维数" lean="D5/S3/ObserverMemory/Dynamics/RationalCompressionDilation.RationalCompressionDilation.sharp_projection_dimension"}
 对任意 $m,n\in\mathbb N$，设 $A$ 是 $(m+1)\times(m+1)$ 有理对角矩阵，前 $m$ 个对角元素是 $1/2$，末项是 $1/8$。存在以 $A$ 为左上块、辅助维数为 $n$ 的有理对称幂等矩阵，当且仅当 $m+4\le n$。
@@ -331,6 +331,27 @@ $$
 ::: {.proof}
 投影判据将问题化为对角缺陷矩阵的 Gram 分解。前 $m$ 行缩放为单位向量后，可用有理反射把它们送到坐标向量。末行还需四个坐标，因为 $7/64$ 可以写成四个有理平方之和，却无法写成三个有理平方之和。完整证明由 Lean 内核检查。
 :::
+
+这只定出最坏情形。给定一个 $A$，究竟要在 $r$ 之外多付几维？一个对角元 $1/8$ 要多付三维，四个并排又要多付几维？
+
+::: {.remark #rem-ch38-rational-gram-coordinates title="一个格拉姆矩阵恰需几个有理坐标（手工推导）"}
+设 $G$ 是秩 $r>0$ 的有理半正定矩阵，$a_1,\dots,a_r$ 是它的有理 $LDL^\top$ 分解中的正主元，$d=a_1\cdots a_r$。对素数 $p$ 与非零有理数 $a,b$，若 $ax^2+by^2=1$ 在 $p$ 进数域 $\mathbb Q_p$ 中有解，记希尔伯特符号 $(a,b)_p=1$，否则记 $(a,b)_p=-1$。令 $T$ 为满足 $(d,-1)_p\prod_{i<j}(a_i,a_j)_p=-1$ 的素数 $p$ 的集合，它总是有限集。存在 $n$ 列的有理矩阵 $X$ 使 $G=XX^\top$，当且仅当 $n\ge r+e$，其中 $e$ 由以下四种情形确定。
+
+- $e=0$：$T$ 为空，$d$ 是有理数的平方。
+- $e=1$：$T$ 为空，$d$ 不是有理数的平方。
+- $e=2$：$T$ 非空，且 $-d$ 在每个 $p\in T$ 处都不是 $\mathbb Q_p$ 中的平方。
+- $e=3$：$-d$ 在某个 $p\in T$ 处是 $\mathbb Q_p$ 中的平方。
+
+四种情形在每个秩 $r\ge1$ 都出现。若有理对称矩阵 $A$ 满足 $0\le A\le I$ 且不是投影，取 $G=A(I-A)$，则 $r+e$ 就是 $A$ 的最小有理辅助维数。特别地，当 $A$ 是由 $k\ge0$ 个 $1/2$ 与 $\ell\ge1$ 个 $1/8$ 组成的对角矩阵时，它等于 $k+4\lceil\ell/4\rceil$；上面的定理是 $\ell=1$ 的情形。
+:::
+
+证明的想法是看补空间。$n$ 列的有理因子就是把 $G$ 的二次型等距放进 $\mathbb Q^n$，它的 $n-r$ 维正交补因此有两样东西早已定死：行列式模平方为 $d$，希尔伯特符号之积恰在 $T$ 中为 $-1$。零维的补空间要求 $d$ 为平方且 $T$ 为空，一维仍要求 $T$ 为空，二维只在 $-d$ 为局部平方处要求符号之积为 $1$，三维起再无限制；哈塞—闵可夫斯基定理保证这些条件也充分。
+
+一阶的 $A=1/2,1/3,1/4,1/8$ 依次走遍四档：缺陷 $1/4,2/9,3/16,7/64$ 最少要写成一、二、三、四个有理平方之和（$2/9$ 不是平方，$3$ 不是两个有理平方之和）。末项给出 $T=\{2,7\}$，而 $-7\equiv1\pmod8$ 是 $2$ 进平方，故 $e=3$。四个 $1/8$ 并排却一维也不多付：把 $(2,-1,-1,-1)$、$(1,2,-1,1)$、$(1,1,2,-1)$、$(1,-1,1,2)$ 各除以 $8$，四行两两正交，长度平方都是 $7/64$。于是一、二、三、四个 $1/8$ 依次多付三、二、一、零维。障碍属于全体输入方向，不能逐个相加。
+
+多付的维数只为“精确”与“有理”而付：用实数坐标，或只求任意精度的近似，$r$ 维就够（见[本节末小节](#sec-ch38-12-memory-window-budget)）。若 $G$ 只须定到一个正有理倍数，还可能更省：长度平方为 $1$ 与 $3$ 的一对正交有理向量要四个坐标，长度平方同乘以 $2$ 后，$(1,1,0)$ 与 $(1,-1,2)$ 只用三个。秩二且倍数可选时，最少坐标数只会是二、三或五（`手工推导`）。乘以 $\lambda>0$ 不改变 $d$ 的平方类，只把定义 $T$ 的那个乘积在每个 $p$ 处乘以 $(\lambda,-d)_p$。$-d$ 是 $\mathbb Q_p$ 中的平方时，这个因子恒为 $1$，所以 $e=3$ 消不掉。其余情形总有一个 $\lambda$ 使 $T$ 变空，$e$ 便是 $0$ 或 $1$。因此[附录 J.7 的表](appendix-j-s07-klein64-preparation-rank-sampling.md#prop-ch39-klein64-payload-multiplicity)中三、四两行相同。
+
+判据只断言因子存在，不直接给出 $X$。它实质上是经典的，可由局部与整体的表示定理推出（O. T. O'Meara, *Introduction to Quadratic Forms*, Springer, 1963，定理 63:21 与 66:3，[doi:10.1007/978-3-642-62031-7](https://doi.org/10.1007/978-3-642-62031-7)）；上界 $r+3$ 见 L. J. Mordell, *On the Representation of a Binary Quadratic Form as a Sum of Squares of Linear Forms*, *Math. Z.* **35**, 1–15, 1932，[doi:10.1007/BF01186544](https://doi.org/10.1007/BF01186544)（均为`文献结果，未在本书形式化`）。这个上界不能改进，见 C. Ko, *Note on the Representation of a Quadratic Form as a Sum of Squares of Linear Forms*, *Quart. J. Math.* **9**, 32–33, 1938，[doi:10.1093/qmath/os-9.1.32](https://doi.org/10.1093/qmath/os-9.1.32)；上面的 [@thm-ch38-window-rational-sharp-family] 也在每个秩给出一例。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2af907c0c87c9a8f1c58bc3206773040143d7618/experiments/quantum-geometry/ch38-structure-theorems/rational-gram-coordinates.md)
 
 ### 原生门字的最小深度与均匀转移谱 {#sec-ch38-12-memory-native-uniform-gate-walk}
 
@@ -425,9 +446,9 @@ $$
 
 手工推导表明，设 $A=P_KPQP|_K$ 是实输入空间 $K$ 上的双窗保留能量读数。把其特征值到 $\{0,1\}$ 的距离按重数递减排序为 $d_1\ge\cdots\ge d_n$，末尾补零。在 $K\oplus\mathbb R^k$ 上，单窗投影对 $K$ 中单位输入的最佳一致误差为 $d_{k+1}$。
 
-正收缩 $C$ 能作为这类投影的压缩，当且仅当 $\operatorname{rank}(C(I-C))\le k$。左上块的幂等关系给出维数下界，谱 Gram 因子达到它。若 $\|A-C\|\le e$，Weyl 不等式使两组按序配对的特征值相差至多 $e$。$A$ 中距两个端点都超过 $e$ 的特征值必配到 $C$ 的严格内点，而这样的内点至多有 $k$ 个。要达到 $d_{k+1}$，就在 $A$ 的特征基内保留离端点最远的 $k$ 个特征值，将其余取为较近端点。双窗使用整个输入空间时 $A=PQP$。若 $s_j$ 是 $PQ(I-P)$ 的递减奇异值，缺陷恒等式给出 $d_j=(1-\sqrt{1-4s_j^2})/2$。
+正收缩 $C$ 能作为这类投影的压缩，当且仅当 $\operatorname{rank}(C(I-C))\le k$。左上块的幂等关系给出维数下界，谱 Gram 因子达到它。若 $\|A-C\|\le\varepsilon$，Weyl 不等式使两组按序配对的特征值相差至多 $\varepsilon$。$A$ 中距两个端点都超过 $\varepsilon$ 的特征值必配到 $C$ 的严格内点，而这样的内点至多有 $k$ 个。要达到 $d_{k+1}$，就在 $A$ 的特征基内保留离端点最远的 $k$ 个特征值，将其余取为较近端点。双窗使用整个输入空间时 $A=PQP$。若 $s_j$ 是 $PQ(I-P)$ 的递减奇异值，缺陷恒等式给出 $d_j=(1-\sqrt{1-4s_j^2})/2$。
 
-在标准有理坐标下，下确界仍为 $d_{k+1}$。用有理的满列秩矩阵 $V$ 逼近任一实投影像空间的基，投影矩阵 $V(V^\top V)^{-1}V^\top$ 随 $V$ 连续变化。对 $A=1/8$ 且 $1\le k\le3$，下确界为零。由 $7/64$ 的三平方障碍，有理投影无法达到它。
+在标准有理坐标下，下确界仍为 $d_{k+1}$。用有理的满列秩矩阵 $V$ 逼近任一实投影像空间的基，投影矩阵 $V(V^\top V)^{-1}V^\top$ 随 $V$ 连续变化。设 $A$ 有理且不是投影，$r$ 与 $e$ 是 [@rem-ch38-rational-gram-coordinates] 对 $A(I-A)$ 给出的秩与多付的维数。当 $r\le k<r+e$ 时，下确界为零，却没有有理投影达到它。例如 $A=1/8$ 且 $1\le k\le3$ 时，障碍就是 $7/64$ 不能写成三个有理平方之和。
 
 在该标量例中，把单窗限制为高度至多 $H$ 的本原整数射线 $(q,p_1,\ldots,p_k)$。误差为 $|7q^2-\sum_i p_i^2|/[8(q^2+\sum_i p_i^2)]$，当 $1\le k\le3$ 时至少是 $1/[8(k+1)H^2]$。匹配的上界取 $p_j+q_j\sqrt7=(8+3\sqrt7)^j$，其余辅助坐标置零。射线高度为 $p_j$，且 $p_{j+1}<16p_j$，误差恰为 $1/[8(p_j^2+q_j^2)]$。因此 $1\le k\le3$ 时最优误差是 $H^{-2}$ 量级，而 $k=4$ 时高度二的射线 $(1,2,1,1,1)$ 即给出精确读数。
 

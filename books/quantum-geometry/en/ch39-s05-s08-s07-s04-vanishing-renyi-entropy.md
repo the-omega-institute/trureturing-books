@@ -248,7 +248,7 @@ For the variational problem one may impose $\nu(dx)+\nu(-dx)=2\omega_1(dx)$ on t
 $$
  b\int g\,d\mu_1-\iint \log\frac{x+y}{|x-y|}\,g(x)g(y)\,d\mu_1(x)d\mu_1(y).
 $$
-For $b=b(c)\ge0$ a maximizing choice fills the region $0<x\le c$ with $g_c(x)=1$ and has $g_c(x)=(2/\pi)\arcsin(c/x)$ on $c<x\le2$. To verify it let $U_c$ be its potential under the displayed kernel. Its derivative at $x\in(0,2)$ away from $c$ equals $-(2/\pi)\operatorname{Re}C(x^2+i0)$ in the principal-value sense, where $C(z)=\int_0^4 [g_c(\sqrt t)/\sqrt{4-t}](z-t)^{-1}dt$. Write $L=c^2$. For $z>4$ and by continuation,
+For $b=b(c)\ge0$ a maximizing choice fills the region $0<x\le c$ with $g_c(x)=1$ and has $g_c(x)=(2/\pi)\arcsin(c/x)$ on $c<x\le2$. To verify it let $U_c$ be its potential under the displayed kernel. Its derivative at $x\in(0,2)$ away from $c$ equals $-(2/\pi)\operatorname{Re}C(x^2+i0)$ in the principal-value sense, where $C(z)=\int_0^4 [g_c(\sqrt t)/\sqrt{4-t}]\,(z-t)^{-1}dt$. Write $L=c^2$. For $z>4$ and by continuation,
 $$
  C(z)=\frac{2\sqrt L-\int_0^L\sqrt{L-t}\,(z-t)^{-1}dt}{\sqrt{(z-L)(z-4)}}
      =\frac{2\arctan\sqrt{L/(z-L)}}{\sqrt{z-4}}.

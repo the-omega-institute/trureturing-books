@@ -63,7 +63,7 @@ host_paths = [
   "template.toml", "template-manifest.json", ".chrono-harness/filemap.*.json",
   "docs/project/WORKFLOW.md", "docs/project/RESEARCH-DIRECTIONS.md", "publishing/compact-pages.mjs",
   "skills/local-*/SKILL.md", "skills/local-*/agents/openai.yaml", "skills/local-*/references/*.md",
-  "skills/local-omega-migration/omega_inventory.py",
+  "skills/local-omega-migration/omega_inventory.py", "skills/local-omega-migration/test_omega_inventory.py",
   "books/*/book.toml", "books/*/.gitignore", "books/*/zh/**/*.md", "books/*/en/**/*.md",
   "books/*/assets/.gitkeep", "books/*/assets/**/*.png", "books/*/assets/**/*.jpg", "books/*/assets/**/*.jpeg",
   "books/*/assets/**/*.svg", "books/*/assets/**/*.webp", "books/*/assets/**/*.avif", "books/*/assets/**/*.gif",

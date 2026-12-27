@@ -54,7 +54,7 @@ $$
 
 2. **支持子空间上的代数解码与全空间迹保持信道的区分**：$\mathrm{syndromeDecoding}(S, \cdot) = \sum_{i \in s} S_i^* (\cdot) S_i$ 是在可纠综合征支持集 $\mathcal{W} = \bigoplus_{i \in s} \operatorname{range}(S_i)$ 上定义的解码代数式。由于 $s$ 个 $d$ 维正交房间占用的总维数为 $|s|d \le n$，当 $|s|d < n$（即 $\sum_{i \in s} S_i S_i^* \neq I_n$）时，不能无条件声称仅由 $\{S_i^*\}_{i \in s}$ 构成的映射已在整个 $n$ 维物理空间 $M_n(\mathbb{C})$ 上定义了一个迹保持（CPTP）量子信道；若要延拓为全空间上的迹保持信道，还必须把支持子空间正交补 $I_n - \sum_{i \in s} S_i S_i^*$ 上的附加 Kraus 算子补齐。
 
-### 与综合征分布相容的逻辑相干项 {#sec-repetition-syndrome-inverse}
+## 与综合征分布相容的逻辑相干项 {#sec-repetition-syndrome-inverse}
 
 在三比特重复码中，一个单比特翻转与它的互补双比特翻转有同一个综合征。若三个物理比特分别经历 $X$ 旋转，这两个翻转模式的振幅就进入同一个解码分支。综合征概率给出各分支的范数平方。我们可以求出与这四个概率相容的全部解码信道，从而读出综合征数据对逻辑相干项的约束。
 
