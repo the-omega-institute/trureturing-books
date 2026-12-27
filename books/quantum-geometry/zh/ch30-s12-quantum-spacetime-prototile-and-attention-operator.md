@@ -793,11 +793,11 @@ $$
 
 所有补零端点的标尺至少为 $C\ln Y$，除数比至多为 $H(q'_t)$。补 $k=\lceil\log_{64}t\rceil$ 帧时，两者分别距这两个界 $O(\ln t/t)$ 和 $O(1/t)$。因此三条替换射线的最小余量依次为 $C\ln Y-h_i+o(1)$，其中 $h_i=2D(g)$ 依次等于 $16/7,16/7,62/25$。
 
-同一个深度 $t-1$ 的父地址 $b$ 有 $64$ 个可能的子地址 $q_s=64b+s$。取 $S=\{1,8,57,26\}$，记 $m(q)$ 为从 $q$ 补零所得整条射线的最低 Robin 余量，$A_t=e^\gamma\ln(t\ln64)$。在任意给定的有限前缀内选择同一个 $b$，四条射线中最高的余量最低点可以降到哪里？当 $t\to\infty$，有 $A_t-\min_b\max_{s\in S}m(q_s)\sim(505856\,A_t/25725)^{1/4}$。四个门差共有的奇素因子决定常数，其余小素数可用中国剩余定理分配到四个子地址。[四胞首项的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430850779)
+同一个深度 $t-1$ 的父地址 $b$ 有 $64$ 个可能的子地址 $q_s=64b+s$。取 $S=\{1,8,57,26\}$，记 $m(q)$ 为从 $q$ 补零所得整条射线的最低 Robin 余量，$A_t=e^\gamma\ln(t\ln64)$。在任意给定的有限前缀内选择同一个 $b$，四条射线中最高的余量最低点可以降到哪里？当 $t\to\infty$，有 $A_t-\min_b\max_{s\in S}m(q_s)\sim(505856\,A_t/25725)^{1/4}$。四个门差共有的奇素因子决定常数，其余小素数可用中国剩余定理分配到四个子地址。[四胞首项的书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/5f79aa5e7affb544333953f250106b7fde56d1bf/experiments/quantum-geometry/ch30-s12-notes/sibling-gate-margins.md)
 
 一次方向测量给出另一种读法。沿一个固定标号记录每层的实际父地址，再为这个父地址计算全部 $64$ 个可能子址的 $X_s=A_t-m(q_s)$ 和 $W_s=A_t-R(q_s)$。方向每层只进入其中一个子胞。对每个固定 Bloch 输入及几乎每条测得的方向，若 $s\ne v$，截至第 $T$ 层的乘积均值在 $T\to\infty$ 时趋于 $6\sum_{d\mid\mathrm{odd}(|s-v|)}d^{-3}$，其中 $\mathrm{odd}$ 表示奇部。例如门 $8,26$ 给出 $1514/243$，门 $1,8$ 给出 $6(1+7^{-3})$。若 $64$ 个通道曾被同一个未知置换打乱，$W_s$ 的均值可识别零门及各非零门的二进尾零数，与零门的 $X$ 乘积均值则确定门号的奇部。这能恢复全部门号，即使每次读数都承受绝对值至多 $2^{-22}$ 的误差。[§39.11 的原胞蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [逐方向校准与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430927825)
 
-若只记录实际走过的门名，从第 $3$ 帧起再独立给出实际地址的有理余量读数，误差至多 $1/1024$，也能作有限证书。读者从哨兵 $1$ 按每张候选表重算实际地址，只在余量的有理区间与读数严格不相容时排除该表，对每个固定 Bloch 输入都几乎必然只剩真表。最短可签的记录恰为 $63$ 帧，而任何可靠读者的签发表时刻 $\tau$ 对每个输入态都有 $\mathbb E[\tau^2]=\infty$。 [实际轨迹上的有限签发](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [最短记录与签发时间](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431098676)
+若只记录实际走过的门名，从第 $3$ 帧起再独立给出实际地址的有理余量读数，误差至多 $1/1024$，也能作有限证书。读者从哨兵 $1$ 按每张候选表重算实际地址，只在余量的有理区间与读数严格不相容时排除该表，对每个固定 Bloch 输入都几乎必然只剩真表。最短可签的记录恰为 $63$ 帧，而任何可靠读者的签发表时刻 $\tau$ 对每个输入态都有 $\mathbb E[\tau^2]=\infty$。 [实际轨迹上的有限签发](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [最短记录与签发时间](https://github.com/the-omega-institute/trureturing-experiments/blob/5f79aa5e7affb544333953f250106b7fde56d1bf/experiments/quantum-geometry/ch30-s12-notes/shortest-calibration-record.md)
 
 ### 用同一条蓝图控制三个奇模余数 {#robin-three-label-short-control}
 
