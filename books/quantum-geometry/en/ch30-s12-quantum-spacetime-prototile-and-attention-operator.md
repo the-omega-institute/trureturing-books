@@ -564,7 +564,7 @@ The proof swaps blueprint gates $0$ and $1$ in the prefix. Their vertex offsets 
 $$
 \lim_{T\to\infty}\frac{\max_{3\le t\le T}X_t}{C\ln\ln T}=1.
 $$
-The same full-measure set of directions works for every initial Bloch state conditioned on the root octant. [Proof of the residue estimates and running maxima](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
+The same full-measure set of directions works for every initial Bloch state conditioned on the root octant. [Proof of the residue estimates and running maxima](https://github.com/the-omega-institute/trureturing-experiments/blob/9d68df4e1d66719836a406d4baaa4805c585ce2c/experiments/quantum-geometry/ch30-s12-notes/running-divisor-maximum.md)
 
 ### Direction-by-direction averages of the three odd-part products {#robin-joint-odd-part-moments}
 

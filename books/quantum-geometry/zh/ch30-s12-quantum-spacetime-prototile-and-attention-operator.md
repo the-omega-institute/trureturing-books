@@ -564,7 +564,7 @@ $$
 $$
 \lim_{T\to\infty}\frac{\max_{3\le t\le T}X_t}{C\ln\ln T}=1.
 $$
-这适用于任意初始 Bloch 态在根八分球上的条件方向律。 [模读数、素因子界与运行最大值的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
+这适用于任意初始 Bloch 态在根八分球上的条件方向律。 [模读数、素因子界与运行最大值的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/9d68df4e1d66719836a406d4baaa4805c585ce2c/experiments/quantum-geometry/ch30-s12-notes/running-divisor-maximum.md)
 
 ### 三标号奇部乘积的逐方向平均 {#robin-joint-odd-part-moments}
 
