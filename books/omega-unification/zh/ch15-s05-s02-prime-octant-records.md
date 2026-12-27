@@ -49,7 +49,7 @@ $$
 
 <a id="ou-spectre-prime-stopping-boundary"></a>
 
-**按到达类型计数的 Landau 边界。** `MODEL` 沿用两类型槽表，从 $S$ 及登记数 $1$ 起步。每个字由两个有序的三位槽号组成。两槽都走通才重置到到达子胞，登记数在到达 $S$ 时乘 $2$，到达 $M$ 时乘 $3$。历史在首个遇空的帧结束，终帧保留完整六位，首槽已空也逐个计入八种预写的第二槽，登记数保持原值。令 $a_N$ 计数首次失败时登记为 $N$ 的完整历史，每条历史权重为一。$N=2^p3^q$ 唯一确定成功深度 $p+q$，所以每个 $a_N$ 有限。对实数 $X\ge1$，令 $V(X)=\sum_{N\le X}a_N$。[两素数停帧模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886) · [同一帧字的格指数读数](#ou-spectre-lattice-index-clock)
+**按到达类型计数的 Landau 边界。** `MODEL` 按 loning 的停帧模型，沿用两类型槽表，从 $S$ 及登记数 $1$ 起步。每个字由两个有序的三位槽号组成。两槽都走通才重置到到达子胞，登记数在到达 $S$ 时乘 $2$，到达 $M$ 时乘 $3$。历史在首个遇空的帧结束，终帧保留完整六位，首槽已空也逐个计入八种预写的第二槽，登记数保持原值。令 $a_N$ 计数首次失败时登记为 $N$ 的完整历史，每条历史权重为一。$N=2^p3^q$ 唯一确定成功深度 $p+q$，所以每个 $a_N$ 有限。对实数 $X\ge1$，令 $V(X)=\sum_{N\le X}a_N$。[完整终帧的整数复算](#ou-spectre-terminal-word-replay) · [同一帧字的格指数读数](#ou-spectre-lattice-index-clock)
 
 `ARGUED` 矩阵的列记起始类型，行记到达类型。成功列和对 $64$ 取补得到失败行 $f=(1,9)$。令 $x=2^{-s},\ y=3^{-s}$，$e_S=(1,0)^{\mathsf T}$，在绝对收敛域内对成功深度求矩阵几何和，得
 
@@ -61,7 +61,7 @@ $$
 
 `CERT` 从 $S$ 起步，零次成功后有 $a_1=1$。一次成功分别贡献 $a_2=55$、$a_3=8\cdot9=72$。两次成功的次序 $SM$ 后有 $55\cdot8\cdot9=3960$ 条首败历史，$MS$ 后有 $8\cdot48\cdot1=384$ 条，合为 $a_6=4344$。[完整终帧的整数复算](#ou-spectre-terminal-word-replay)
 
-`ARGUED` 实参数上，正矩阵 $H(s)$ 的 Perron 根严格递减，因 $H(5)$ 的左上元 $55/32>1$，其 Perron 根大于 $1$，而 $H(6)$ 的两列和均小于 $1$。因此有唯一的 $\sigma\in(5,6)$ 使 Perron 根等于 $1$。此处另一特征值为 $6^{-\sigma}$，将 $x,y$ 取在 $s=\sigma$ 处可得 $D'(\sigma)=(55-y)x\log 2+(7-x)y\log 3>0$，实极点为单极点。逐项取模后，正矩阵 $H(\Re s)$ 的几何和控制 $\Re s>\sigma$ 的绝对收敛。正系数与实极点给出 $\Re s\le\sigma$ 时绝对和发散，因此 $\sigma$ 是绝对收敛横坐标。若 $H(\sigma+it)z=z$ 有非零解，取模得到 $|z|\le H(\sigma)|z|$。用正左 Perron 向量配对迫使等号，矩阵正性使 $|z|$ 的两分量均非零。各行三角等号于是迫使两条自环相位满足 $2^{-it}=3^{-it}=1$。素因数唯一分解给出 $t=0$，故延拓函数在整条边界线上只有实点这一极点。[矩阵几何和与边界等号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+`ARGUED` 实参数上，正矩阵 $H(s)$ 的 Perron 根严格递减，因 $H(5)$ 的左上元 $55/32>1$，其 Perron 根大于 $1$，而 $H(6)$ 的两列和均小于 $1$。因此有唯一的 $\sigma\in(5,6)$ 使 Perron 根等于 $1$。此处另一特征值为 $6^{-\sigma}$，将 $x,y$ 取在 $s=\sigma$ 处可得 $D'(\sigma)=(55-y)x\log 2+(7-x)y\log 3>0$，实极点为单极点。逐项取模后，正矩阵 $H(\Re s)$ 的几何和控制 $\Re s>\sigma$ 的绝对收敛。正系数与实极点给出 $\Re s\le\sigma$ 时绝对和发散，因此 $\sigma$ 是绝对收敛横坐标。若 $H(\sigma+it)z=z$ 有非零解，取模得到 $|z|\le H(\sigma)|z|$。用正左 Perron 向量配对迫使等号，矩阵正性使 $|z|$ 的两分量均非零。各行三角等号于是迫使两条自环相位满足 $2^{-it}=3^{-it}=1$。素因数唯一分解给出 $t=0$，故延拓函数在整条边界线上只有实点这一极点。
 
 `ARGUED` 令 $U(t)=0$（$t<0$），$U(t)=V(e^{t/\sigma})$（$t\ge0$）。它非降且右连续，在 $t=0$ 有质量 $a_1$ 的原子。含此原子的 Laplace–Stieltjes 变换为 $F(\sigma z)$。减去 $C/(z-1)$ 后，它在 $\Re z=1$ 的每一点解析延拓。由 Wiener–Ikehara 定理，沿实数 $X\to\infty$ 有
 
@@ -69,9 +69,9 @@ $$
 V(X)\sim CX^\sigma,\qquad C=\frac{1+65\,3^{-\sigma}}{\sigma D'(\sigma)}>0 .
 $$
 
-[Korevaar（2006），Wiener–Ikehara 定理 5.1](https://pure.uva.nl/ws/files/3884512/41210_S0002_9939_05_pdf#page=9) · [累计主项推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+[Korevaar（2006），Wiener–Ikehara 定理 5.1](https://pure.uva.nl/ws/files/3884512/41210_S0002_9939_05_pdf#page=9)
 
-`NUM` 对 $D$ 的实零点二分并计算导数，得到 $\sigma\approx5.798700972,\ C\approx0.2745598503$。[实根与留数的数值](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+`NUM` 在 $[5,6]$ 上对 $D$ 二分五十次，取所得区间的中点代入上式的 $C$，得 $\sigma\approx5.798700972,\ C\approx0.2745598503$。
 
 `ARGUED` 只数至少走通两帧的首败历史时，对每个实数 $X\ge3$，恰去掉零次和一次成功的 $1+55+72=128$ 条，故仍有同一主项。这给出深类中已经首败的完整历史的单位权主项。固定长度的单端记录还把截断时仍存活的前缀归入深类。[浅类的精确首败计数](#ou-spectre-terminal-word-replay) · [单端钟的三类合同](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
 
@@ -81,7 +81,7 @@ $$
 F(s)-\frac{Cs}{s-\sigma}=s\int_1^\infty (V(x)-Cx^\sigma)x^{-s-1}\,dx
 $$
 
-给出 $\Re s>\sigma-\delta$ 的全纯延拓，与这些极点矛盾。[近共振极点与 Mellin 积分](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+给出 $\Re s>\sigma-\delta$ 的全纯延拓，与这些极点矛盾。
 
 `ARGUED` 用 $\ell=(1,48\,2^{-\sigma}/(1-7\,3^{-\sigma}))$ 把 $H(\sigma)$ 变成列随机矩阵 $P_{ij}=\ell_iH(\sigma)_{ij}/\ell_j$。从 $S$ 启动，令 $W_j$ 数前 $j$ 步到达 $M$ 的次数。展开矩阵中的槽字重数，逐帧相乘得到每条成功前缀的链质量 $\ell_iN^{-\sigma}$，其中 $i$ 是末态。由 $\sigma>5$ 得 $\ell_M<2$，故两类末态均有 $f_i/\ell_i\ge1$。乘入完整终帧数 $f_i$，得 $a_NN^{-\sigma}\ge\Pr(W_j=v)$，其中 $N=2^{j-v}3^v$。二态链的第二特征值为 $\rho=6^{-\sigma}$。相隔 $h$ 步的到达指示量的协方差等于 $\rho^h$ 乘较早指示量的方差，所以 $\operatorname{Var}(W_j)\le j(1+\rho)/(4(1-\rho))<j/3$。切比雪夫不等式把至少 $2/3$ 的质量放在距均值不超过 $\sqrt j$ 的区间内，区间至多有 $2\sqrt j+1$ 个整数。于是每个 $j\ge1$ 都有某个 $v\in\{0,\ldots,j\}$ 的点质量至少为 $2/(9\sqrt j)$。由 $\log N\ge j\log 2$ 和成功深度的唯一性，无穷多个不同的整数 $N$ 满足
 
@@ -111,11 +111,11 @@ $$
 
 对实际素幂阶梯 $\psi(X)=\sum_{n\le X}\Lambda(n)$，同一经典 RH 定理另给出 Schoenfeld 界的 RH 参数。对每个实数 $X\ge5000$，有 $|\psi(X)-X|\le(7/8)\sqrt X\log^2 X$。[Schoenfeld 的实截止界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
 
-`ARGUED` 单位权停帧计数的主项和余项使用两类型槽表、正系数及其转移矩阵。 [单位权停帧计数的输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+`ARGUED` 单位权停帧计数的主项和余项使用两类型槽表、正系数及其转移矩阵。见[按到达类型计数的 Landau 边界](#ou-spectre-prime-stopping-boundary)。
 
 <a id="ou-spectre-terminal-word-replay"></a>
 
-**完整终帧的整数复算。** `CERT` 复算程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [完整失败字约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+**完整终帧的整数复算。** `CERT` 复算程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [停帧模型的完整字约定](#ou-spectre-prime-stopping-boundary)
 
 [复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/terminal-octant-slot-counts.py)
 
