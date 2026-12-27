@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47425ea95a08a636ea806a2e1c8e29e9455125d4",
-  "pinned_at": "2026-12-27T10:18:47Z",
+  "commit": "0b47c0f751dfe70e084ccae569ec56804569a079",
+  "pinned_at": "2026-12-27T13:05:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1254,6 +1254,32 @@
       "line": 236,
       "signature": "theorem terminates (Γ : List Ty) (t : Term) (a : Ty) : HasType Γ t a → ∃ n u, advance n t = some u ∧ step? u = none ∧ HasType Γ u a",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKTerminal.terminal_run": {
+      "module": "D5/S0/Rewriting/TypedSKTerminal",
+      "name": "D5.S0.Rewriting.TypedSKTerminal.terminal_run",
+      "kind": "theorem",
+      "statement_id": "sha256:daf58814a15d6833dc82f94f13c239a175b15daf0bd99af0f9e3aaa59b200595",
+      "line": 130,
+      "signature": "theorem terminal_run (Γ : List Ty) (t : Term) : Correct Γ t (observe Γ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKWordProgress.word_progress": {
+      "module": "D5/S0/Rewriting/TypedSKWordProgress",
+      "name": "D5.S0.Rewriting.TypedSKWordProgress.word_progress",
+      "kind": "theorem",
+      "statement_id": "sha256:23fb25eae2e5cb4404e86c9219c135b128aba0fbbc8b342070ca758f631eb056",
+      "line": 382,
+      "signature": "theorem word_progress (Γ : List Ty) (t : Term) : Correct Γ t (load (encodeInput Γ t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
@@ -14995,6 +15021,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionTightRows.tight_exception_rows": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionTightRows",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionTightRows.tight_exception_rows",
+      "kind": "theorem",
+      "statement_id": "sha256:6de9a529613698ac449e5e2408a3f5e0514afe5a0bd851b140f7107793e2370e",
+      "line": 120,
+      "signature": "theorem tight_exception_rows {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (gap : (p : ℝ) + 2 ≤ s) (x : ↥(groups M) → ℝ) (hx : ∀ g, 0 ≤ x g ∧ x g ≤ (groupCapacity r g : ℝ)) (hxrows : ∀ i, s ≤ originalRows (groupMember rows) (rowOffset M r (fun j => (rows j).val)) x i) : ∀ ea eb : Bool, ∃ i, groupMember rows i a = ea ∧ groupMember rows i b = eb ∧ originalRows (grou",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/IntervalGroupedScore.grouped_best_eq_residue_max": {
       "module": "D5/S3/Combinatorics/Polycubes/IntervalGroupedScore",
       "name": "D5.S3.Combinatorics.Polycubes.IntervalGroupedScore.grouped_best_eq_residue_max",
@@ -15210,6 +15249,19 @@
       "statement_id": "sha256:52b1aa5d89610e8a87680f73f6086d065e80517cbb832960d7a5a21add53c83c",
       "line": 662,
       "signature": "theorem multi_gap_fill {d k : ℕ} {left right : Fin d → ℕ} (e : Fin k ≃ Axis left right) (he : Monotone (marginGap left right ∘ e)) (D : ℕ) (hA : (signFamily left right D).Nonempty) (hk : (bilateralAxes left right).card ≤ D) : ∃ n : ℕ, ∃ m g : Fin n → ℕ, ∃ b : (Σ j, Fin (m j)) ≃ Fin k, StrictMono g ∧ (∀ j, 0 < m j) ∧ (∀ j, Monotone fun i : Fin (m j) => b ⟨j, i⟩) ∧ (∀ j i, marginGap left right (e (b ⟨j, i⟩)) = g j) ∧ ((∏ j, (m j+1)) ≤ 2^k ∧ ((∃ j, 2 ≤ m j) → (∏ j, (m j+1)) < 2^k)) ∧ let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/NaturalThresholdTwoExceptionRefutation.refutes_natural_threshold_two_exception_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/NaturalThresholdTwoExceptionRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.NaturalThresholdTwoExceptionRefutation.refutes_natural_threshold_two_exception_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:7902b5abb5e6c550286e33d9e4d129ed006cdbde8acca9e895555b9e48fa1902",
+      "line": 226,
+      "signature": "theorem refutes_natural_threshold_two_exception_floor : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
