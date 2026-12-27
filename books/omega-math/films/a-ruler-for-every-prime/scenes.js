@@ -5,7 +5,7 @@
               computed here); the bars are drawn on a log scale; "primes as curvature-recovery nuclei" is the
               chapter's MODEL reading (argued).
      closure  the product |n|∞ ∏ |n|_p = 1 for 2 … 6 and the escape witness 31 (example ex-ch14-adelic-nucleation-audit,
-              recomputed here); thm-ch14-adelic-product-formula (LEAN, rational_padic_product_formula) and
+              recomputed here); thm-ch14-adelic-product-formula (LEAN, product_is_one_iff_list_covers) and
               thm-ch14-prime-log-independence (LEAN, prime_log_rational_independence).
      spinor   (1 + 2i)(1 − 2i) = 5 and the six canonical spinors S₅ (definition def-ch14-hurwitz-prime-spinors, computed
               here); thm-ch14-lps-norm-five (LEAN, lps_norm_five: normSq 5, κ = 1/5); the 3-4-5 rotation 5R(1 + 2i)
@@ -26,7 +26,7 @@
 'use strict';
 
 const RP_LEAN = {
-  adele: 'D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula',
+  adele: 'D5/S3/Factorization/PrimeExponents/RatioProductFormula.product_is_one_iff_list_covers',
   logs: 'D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence',
   norm5: 'D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five',
   rank1: 'D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one',
