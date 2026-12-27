@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5e2d06133bfc4b6d1fb837360f8a722bd989a11b",
-  "pinned_at": "2026-12-27T14:15:00Z",
+  "commit": "872a5cba144f439110c8b3e652d75407f437c397",
+  "pinned_at": "2026-12-27T19:56:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -539,7 +539,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagSource.decode_loaded",
       "kind": "theorem",
-      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "statement_id": "sha256:f2062a31f516560d7aaf1a27519e2cc81aa4a5bac043ee962e0ac42168c68be4",
       "line": 315,
       "signature": "theorem decode_loaded {q h : Nat} (p : Input q h) : decodeRight q h (load p).tape.right = some (dataword p)",
       "axioms": [
@@ -552,7 +552,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagSource.initial_spec",
       "kind": "theorem",
-      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "statement_id": "sha256:f2062a31f516560d7aaf1a27519e2cc81aa4a5bac043ee962e0ac42168c68be4",
       "line": 103,
       "signature": "theorem initial_spec {q h : Nat} (p : Input q h) : InitialSpec p (loadInitial p)",
       "axioms": [
@@ -564,7 +564,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagSource.source_step_spec",
       "kind": "theorem",
-      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "statement_id": "sha256:f2062a31f516560d7aaf1a27519e2cc81aa4a5bac043ee962e0ac42168c68be4",
       "line": 70,
       "signature": "theorem source_step_spec {q h : Nat} (p : Input q h) : StepSpec p (sourceStep p)",
       "axioms": [
@@ -615,7 +615,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.decode_output",
       "kind": "theorem",
-      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "statement_id": "sha256:6a2cb7c3e41626b431a5113030de60c563598ecd0e9910910162d69cdfcdc4b6",
       "line": 233,
       "signature": "theorem decode_output {right : List Alphabet} {y : Nat} (h : mainTrack (ListBlank.mk right) = ListBlank.mk ((trList [y]).map some).reverse) : decodeOutput right = some y",
       "axioms": [
@@ -628,7 +628,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.fixed_single_tape",
       "kind": "theorem",
-      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "statement_id": "sha256:6a2cb7c3e41626b431a5113030de60c563598ecd0e9910910162d69cdfcdc4b6",
       "line": 168,
       "signature": "theorem fixed_single_tape : ∃ u : ToPartrec.Code, (letI",
       "axioms": [
@@ -789,7 +789,7 @@
       "module": "D5/S0/Computability/WordNetwork/TerminalOnlyObstruction",
       "name": "D5.S0.Computability.WordNetwork.TerminalOnlyObstruction.result",
       "kind": "theorem",
-      "statement_id": "sha256:471d2230e9c25214e356a04bda5ea8abdb4cb66f3abf685ad727a6902f68d487",
+      "statement_id": "sha256:987e6b45a04033a209097ed4d79a7436f2730233a17daa74dbd582b1398412ee",
       "line": 98,
       "signature": "theorem result : ¬ claim",
       "axioms": [
@@ -1181,7 +1181,7 @@
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.checkInput_encodeInput",
       "kind": "theorem",
-      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "statement_id": "sha256:96a2743cc7255d96c127ee191c18edd21290e4bfd597ccb06b992278dc8b5a23",
       "line": 418,
       "signature": "theorem checkInput_encodeInput (Γ : List Ty) (t : Term) : checkInput (encodeInput Γ t) = match infer Γ t with | none => .rejected | some a => .accepted a",
       "axioms": [
@@ -1193,7 +1193,7 @@
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.decodeInput_exact",
       "kind": "theorem",
-      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "statement_id": "sha256:96a2743cc7255d96c127ee191c18edd21290e4bfd597ccb06b992278dc8b5a23",
       "line": 318,
       "signature": "theorem decodeInput_exact (input : Bits) (Γ : List Ty) (t : Term) : decodeInput input = some (Γ, t) ↔ input = encodeInput Γ t",
       "axioms": [
@@ -1205,7 +1205,7 @@
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.decodeResult_exact",
       "kind": "theorem",
-      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "statement_id": "sha256:96a2743cc7255d96c127ee191c18edd21290e4bfd597ccb06b992278dc8b5a23",
       "line": 451,
       "signature": "theorem decodeResult_exact (output : Bits) (result : Result) : decodeResult output = some result ↔ output = encodeResult result",
       "axioms": [
@@ -14976,6 +14976,19 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss.single_exception_residue_loss": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OneExceptionResidueLoss.single_exception_residue_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:f5b081e1d69ec603343eb214769182a091fbac653dfb14bdc3428679d5d485c3",
+      "line": 21,
+      "signature": "theorem single_exception_residue_loss {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (s : ℝ) (hs : s ∈ realScores M r rows) : let off",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
