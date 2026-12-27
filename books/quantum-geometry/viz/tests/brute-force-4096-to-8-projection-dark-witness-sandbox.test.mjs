@@ -306,8 +306,21 @@ for (const lang of ['zh', 'en']) {
   await page.click('[data-lang-set="' + lang + '"]');
   await settle(page);
   equal(lang + ' switch keeps the card and operator', [(await state()).card, (await state()).n], [cards[4], 2730]);
-  equal(lang + ' title', await page.locator('#title').textContent(), lang === 'zh' ? '64 支箭头 · x → H ⋆ x' : '64 arrows · x → H ⋆ x');
+  const title = lang === 'zh' ? '64 态映射 · x → H ⋆ x' : '64 state transitions · x → H ⋆ x';
+  equal(lang + ' title', await page.locator('#title').textContent(), title);
   check(lang + ' result', (await result()).endsWith(lang === 'zh' ? '经典可见' : 'Visible'));
+  for (const h of [1344, 42]) {
+    await pressStop('[data-tick="' + h + '"]');
+    const label = lang + ' H = ' + h, legend = await page.locator('#legend').textContent();
+    equal(label + ' operator and title', [(await state()).n, await page.locator('#title').textContent()], [h, title]);
+    check(label + ' legend describes the destination', legend.includes(lang === 'zh' ? '落在 Δ₈ 之外' : 'Lands outside Δ₈') &&
+      !legend.includes('Leaves Δ₈') && !legend.includes('64 arrows'), legend);
+    const canvas = stage.locator('canvas:visible'), caption = await page.locator('#caption').textContent();
+    equal(label + ' visible canvas label references', await canvas.getAttribute('aria-labelledby'), 'title caption');
+    check(label + ' visible canvas is named by the title and caption',
+      await canvas.and(page.getByRole('img', { name: title + ' ' + caption, exact: true })).isVisible());
+  }
+  await pressStop('[data-tick="2730"]');
   await page.click('#infoBtn');
   const drawer = page.locator('#drawer'), close = page.locator('#close'), last = drawer.locator('footer a:visible').last();
   check(lang + ' drawer focuses Close and makes the background inert', await page.evaluate(() => {

@@ -46,7 +46,9 @@ function lockState(k, veto) {
 }
 
 const branchings = [2, 3, 4, 5, 6, 7, 8];
-const renorm = (p, b) => (1 - (1 - p) ** 3) ** b;
+// 1 − (1 − p)³ expanded, so a tiny p does not cancel to 0.
+const or3 = p => p * (3 - 3 * p + p * p);
+const renorm = (p, b) => or3(p) ** b;
 function critical(b) {
   let lo = 0.01, hi = 0.99;
   for (let i = 0; i < 80; i++) {
@@ -60,12 +62,23 @@ function flow(b, steps = 6) {
   for (let k = 0; k < steps; k++) out.push(renorm(out[k], b));
   return out;
 }
+// The same flow as ln p_K, which stays finite after p_K underflows.
+function logFlow(b, steps = 6) {
+  let lp = Math.log(0.5);
+  const out = [lp];
+  for (let k = 0; k < steps; k++) {
+    const p = Math.exp(lp);
+    lp = b * (lp + Math.log(3 - 3 * p + p * p));
+    out.push(lp);
+  }
+  return out;
+}
 function basin(b) {
   let p = 0.5;
   for (let k = 0; k < 60; k++) p = renorm(p, b);
   return Math.round(p);
 }
-const rg = branchings.map(b => ({ b, num: 7 ** b, den: 8 ** b, pc: critical(b), path: flow(b), basin: basin(b) }));
+const rg = branchings.map(b => ({ b, num: 7 ** b, den: 8 ** b, pc: critical(b), path: flow(b), logPath: logFlow(b), basin: basin(b) }));
 
 const ROTOR = 2730;
 const inner = [106, 107];
@@ -143,8 +156,11 @@ const tuple = row => '(' + row.join(', ') + ')';
 const hex = h => '0x' + h.toString(16).toUpperCase();
 const big = v => v.toLocaleString('en-US');
 const fixed = (v, d = 4) => v.toFixed(d);
-// A positive share never prints as 0.000.
-const share3 = v => v > 0 && v < 0.0005 ? '< 0.001' : fixed(v, 3);
+// A positive share, given by its logarithm, never prints as 0.000.
+const shareLog = lp => {
+  const v = Math.exp(lp);
+  return Number.isFinite(lp) && v < 0.0005 ? '< 0.001' : fixed(v, 3);
+};
 const value = i => card === RG ? branchings[i] : card === TREE ? i + 1 : card === LOOP ? ['48 × 48', '32 × 32', '[107, 105]', '[106, 104]'][i] : i;
 const param = () => L(...presets[card].param);
 function readouts(result, rows, insight, plot) {
@@ -191,7 +207,7 @@ function describe() {
       ['p_c(' + r.b + ')', '≈ ' + fixed(r.pc)],
       [L('起点与临界点', 'Start versus critical'), '1/2 ' + (r.pc < 0.5 ? '>' : '<') + ' ' + fixed(r.pc)],
       [L('流向 · K → ∞', 'Basin · K → ∞'), flip],
-      ['p₀ … p₆', r.path.map(share3).join(' ')]],
+      ['p₀ … p₆', r.logPath.map(shareLog).join(' ')]],
     L('R_b(p) = (1 − (1 − p)³)ᵇ：三支取或，再在 b 支上取与。起点在临界点哪一侧，就流向哪一端。' +
       (r.basin ? '' : '“0 · 稀疏见证”是 K → ∞ 的极限：lim p_K = 0，但每个有限的 K 都有 p_K > 0。'),
       'R_b(p) = (1 − (1 − p)³)ᵇ takes an OR over three branches, then an AND over b. The start flows to the end on its side of the critical point.' +

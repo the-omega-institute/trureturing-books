@@ -152,7 +152,7 @@ function describe() {
       [L('盲抽命中', 'Blind hits'), over(hits.length, asked.length)],
       [L('已取探点', 'Probes read'), asked.join(', ') || '—'],
       ['P(E)', over(event.length, 64)],
-      [L('余数 r₀ … r_k · 盒内格数', 'Residues r₀ … r_k · cells in box'), path.slice(0, box.depth + 1).map(p => p.residue).join(', ') + ' · ' + box.size + (box.depth ? ' = ' + bits(box.residue, box.depth) + '₂' : '')],
+      [L('余数 r₀ … r_k · 盒内格数', 'Residues r₀ … r_k · cells in box'), path.slice(0, box.depth + 1).map(p => p.residue).join(', ') + (box.depth ? ' (' + bits(box.residue, box.depth) + '₂)' : '') + ' · ' + box.size],
       ['P(E | w ≡ r_k)', path.slice(0, box.depth + 1).map(p => over(p.count, p.size)).join(' → ')],
       [L('自归约输出', 'Self-reduction output'), answer]],
     event.length ? L('第 k 步固定低 k 位，先问 1 分支 w ≡ r + 2^(k−1) (mod 2^k) 上概率是否为正。为正就取它，否则 0 分支 w ≡ r 必为正，不必再问。', 'Step k fixes the low k bits. It first asks whether the 1-branch w ≡ r + 2^(k−1) (mod 2^k) keeps positive probability. If so it takes that branch; otherwise the 0-branch w ≡ r must be positive and needs no second question.') :

@@ -271,6 +271,22 @@ for (const [i, card] of cards.entries()) {
       check(kind + (load ? ' bends all rays' : ' keeps all rays straight'), offsets.length === 8 &&
         offsets.every(d => load ? d > 1e-6 : d < 1e-9), JSON.stringify(offsets));
     }
+    for (const lang of ['zh', 'en']) {
+      await page.click('[data-lang-set="' + lang + '"]');
+      await settle(page);
+      for (const kind of ['gauge', 'dark']) {
+        await pressStop('[data-kind="' + kind + '"]');
+        const label = lang + ' ' + kind, gauge = kind === 'gauge';
+        equal(label + ' loop buttons', await page.locator('[data-compare="loop"] button[data-tick]').allTextContents(),
+          gauge ? ['2405', '0', '2550', '1334'] : ['292', '2113', '439', '3447']);
+        const note = await page.locator('#presetNote').textContent();
+        equal(label + ' tour matches the preset note', await page.locator('#tour .tour-note').textContent(), note);
+        const terms = gauge ? ['im d₀', '2405', '1334', lang === 'zh' ? '始终是 84' : 'stays 84']
+          : ['[2113]', '292', '3447', lang === 'zh' ? '始终是 21' : 'stays 21'];
+        check(label + ' note describes the active class and invariant rate', terms.every(t => note.includes(t)), note);
+        if (gauge) check(label + ' note drops the dark rate', !/stays 21|始终是 21/.test(note), note);
+      }
+    }
   } else if (i === 2) {
     for (const [k, row] of [[0, '120, 60, 30, 20, 15, 6, 2, 1'], [42, '162, 102, 72, 62, 57, 48, 44, 43']]) {
       await pressStop('[data-tick="' + k + '"]');

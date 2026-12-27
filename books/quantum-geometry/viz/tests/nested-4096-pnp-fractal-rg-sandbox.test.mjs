@@ -273,8 +273,15 @@ for (const [i, card] of cards.entries()) {
   } else if (i === 2) {
     for (const [k, b] of [2, 3, 4, 5, 6, 7, 8].entries()) {
       await press('[data-tick="' + k + '"]');
-      const [num, den] = first(b);
-      equal('Branching ' + b, [(await read())[0], (await read())[4]], [num + '/' + den, limit(b) ? '1 · SAT' : '0 · rare witness']);
+      const [num, den] = first(b), rows = await read();
+      equal('Branching ' + b, [rows[0], rows[4]], [num + '/' + den, b >= 6 ? '0 · rare witness' : '1 · SAT']);
+      // The space inside "< 0.001" belongs to a single finite probability.
+      const probabilities = rows[5].split(/(?<!<) /);
+      equal('b = ' + b + ' shows p₀ through p₆', probabilities.length, 7);
+      check('b = ' + b + ' keeps every finite probability positive', probabilities.every(p =>
+        p === '< 0.001' || (/^[01]\.\d{3}$/.test(p) && p !== '0.000')), rows[5]);
+      if (b === 7) equal('b = 7 at K = 6', probabilities[6], '< 0.001');
+      if (b === 8) equal('b = 8 at K = 5, 6', probabilities.slice(5), ['< 0.001', '< 0.001']);
     }
   } else if (i === 3) {
     const totals = ['2304 / 4096', '1024 / 4096', '0 / 64', '32 / 64'];

@@ -244,11 +244,15 @@ for (const [i, card] of cards.entries()) {
         await slide('#slider', t);
         const hits = stride.slice(0, t).filter(w => e.includes(w)).length, path = paths[m].slice(0, t + 1);
         const { residue, depth, size } = path.at(-1), rows = await read();
-        const box = path.map(s => s.residue).join(', ') + ' · ' + size + (depth ? ' = ' + text(residue).slice(-depth) + '₂' : '');
+        const box = path.map(s => s.residue).join(', ') + (depth ? ' (' + text(residue).slice(-depth) + '₂)' : '') + ' · ' + size;
         equal('Readouts for {' + e + '} after ' + t + ' questions', [rows[0], ...rows.slice(2)],
           [hits + '/' + t, e.length + '/64', box, path.map(s => s.count + '/' + s.size).join(' → '),
             !e.length ? 'none' : t < 6 ? '…' : 'w* = ' + residue]);
         if (!e.length && t === 0) equal('∅ stops at the root', [rows[4], rows[5]], ['0/64', 'none']);
+        if (m === 1 && t === 6) {
+          equal('{42} at t = 6 shows the binary residue before the cell count', rows[3], '0, 0, 2, 2, 10, 10, 42 (101010₂) · 1');
+          check('{42} does not equate one cell with the binary residue', !rows[3].includes('1 = 101010'), rows[3]);
+        }
       }
     }
   } else if (i === 1) {

@@ -99,7 +99,7 @@ const presets = {
     title: ['4096 晶体 · 小岛与溢出', '4096 crystal · islands and overflow'],
     caption: ['每个小方块是一个算子。品红从外向内剥去，青色小岛留下。', 'Each block is one operator. Magenta peels away from the outside and the cyan island stays.'],
     note: ['切换小岛再剥开外壳。只有 64 个算子把经典态全留在 Δ₈ 里。', 'Switch islands and peel the shell. Only 64 operators keep every classical state in Δ₈.'],
-    legend: [['cy', '小岛', 'Island'], ['mg', '溢出', 'Overflow'], ['am', '剥离深度', 'Peeling depth']],
+    legend: [['cy', '小岛', 'Island'], ['mg', 'Δ₈ 溢出', 'Δ₈ overflow'], ['am', '剥离深度', 'Peeling depth']],
     draw: cloudScene,
   },
   [DARKNESS]: {
@@ -130,10 +130,10 @@ const presets = {
   [INSPECT]: {
     stop: 'operator', still: 42, start: 42, max: 4095, rate: 1.4, view: [0.36, 0.3],
     param: ['算子编码 H', 'Operator code H'], plot: ['x 与 H ⋆ x', 'x and H ⋆ x'],
-    title: ['64 支箭头 · x → H ⋆ x', '64 arrows · x → H ⋆ x'],
+    title: ['64 态映射 · x → H ⋆ x', '64 state transitions · x → H ⋆ x'],
     caption: ['八个角是 Δ₈。圆圈套住不动点。', 'The eight corners are Δ₈. Rings mark the fixed points.'],
     note: ['比较 42 与 2730。前者汇到内部一点，后者只留下角上的 63。', 'Compare 42 with 2730. One converges on an inner point. The other fixes only corner 63.'],
-    legend: [['cy', 'Δ₈ · 落在其中', 'Δ₈ · stays inside'], ['mg', '离开 Δ₈', 'Leaves Δ₈'], ['am', '不动点，无则 H ⋆ 0', 'Fixed point, else H ⋆ 0']],
+    legend: [['cy', 'Δ₈ · 落在其中', 'Δ₈ · stays inside'], ['mg', '落在 Δ₈ 之外', 'Lands outside Δ₈'], ['am', '不动点，无则 H ⋆ 0', 'Fixed point, else H ⋆ 0']],
     draw: operatorScene,
   },
 };

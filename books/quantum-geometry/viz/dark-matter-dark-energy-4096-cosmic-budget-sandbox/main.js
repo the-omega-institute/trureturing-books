@@ -90,7 +90,7 @@ const presets = {
     param: ['暗环路码', 'Dark loop code'], plot: ['32 个环路的帧率', 'Frame rate of the 32 loops'],
     title: ['暗环路 · 六面无旋', 'Dark loops · no visible curl'],
     caption: ['品红弧翻转。六个可见面旋度为零，经过的光线却向内弯。', 'Magenta arcs are flipped. The six visible faces show no curl, yet passing rays bend inward.'],
-    note: ['比较 292 与 3447。翻转的弧从 3 段增到 9 段，裸帧率从 21 降到 8，规范不变的 Δτ_top 始终是 21。', 'Compare 292 with 3447. The flipped arcs grow from 3 to 9 and the raw rate drops from 21 to 8, while the gauge-invariant Δτ_top stays 21.'],
+    note: ['暗环路 [2113]：比较 292 与 3447。翻转的弧从 3 段增到 9 段，裸帧率从 21 降到 8，规范不变的 Δτ_top 始终是 21。', 'Dark loops [2113]: compare 292 with 3447. Flipped arcs grow from 3 to 9 and raw rate drops from 21 to 8, while gauge-invariant Δτ_top stays 21.'],
     legend: [['cy', '静止的弧', 'Resting arcs'], ['mg', '翻转的弧', 'Flipped arcs'], ['ik', '光线与波前', 'Rays and wavefronts']],
     draw: loopScene,
   },
@@ -133,6 +133,12 @@ const loopCaption = () => kind === 'gauge'
 const loopPlot = () => kind === 'gauge'
   ? L('裸帧率 Δτ_raw · im d₀ · 规范不变 Δτ_top = 84', 'Raw rate Δτ_raw · im d₀ · gauge-invariant Δτ_top = 84')
   : L('裸帧率 Δτ_raw · [2113] · 规范不变 Δτ_top = 21', 'Raw rate Δτ_raw · [2113] · gauge-invariant Δτ_top = 21');
+const loopNote = () => kind === 'gauge'
+  ? ['纯梯度 im d₀（各按钮取暗环路 ⊕ 2113）：0 无翻转弧（裸帧率 84），2405 与 1334 各翻 6 段弧（裸帧率 12），规范不变的 Δτ_top 始终是 84。', 'Gradients im d₀ (buttons pair by ⊕ 2113): 0 flips 0 arcs (raw rate 84), 2405 and 1334 flip 6 arcs (raw rate 12), while gauge-invariant Δτ_top stays 84.']
+  : presets[LOOPS].note;
+// Shared with kit.cards. The loop entry follows the active class.
+const cardNotes = Object.fromEntries(Object.entries(presets).map(([key, p]) => [key, p.note]));
+let cards;
 const percent = (a, b, digits = 2) => (100 * a / b).toFixed(digits) + '%';
 const signed = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
 // Units of the budget identified after k layers of the witness cube.
@@ -590,6 +596,10 @@ function update() {
     const { kind: key, tick } = button.dataset;
     button.setAttribute('aria-pressed', key ? key === kind : +tick === n);
   }
+  for (const button of stops.querySelectorAll('[data-compare="loop"] button[data-tick]')) {
+    const { tick } = button.dataset;
+    button.textContent = String(kind === 'dark' ? loops[+tick] : loops[+tick] ^ WITNESS);
+  }
   $('tick').value = n;
   $('slider').value = n;
   $('tick').setAttribute('aria-valuetext', value(n));
@@ -660,6 +670,8 @@ document.addEventListener('DOMContentLoaded', iconTitles);
 TRV.onLang(iconTitles);
 function localize() {
   const p = presets[card];
+  cardNotes[LOOPS] = loopNote();
+  if (cards) cards.mark(card);
   $('caption').innerHTML = starred(card === LOOPS ? loopCaption() : L(...p.caption));
   $('parameter').textContent = param();
   $('plotTitle').innerHTML = starred(card === LOOPS ? loopPlot() : L(...p.plot));
@@ -676,9 +688,9 @@ function reset() {
   sc.view([...presets[card].view, 1], 0);
 }
 let opening = true;
-const cards = kit.cards($('presets'), {
+cards = kit.cards($('presets'), {
   presets, noteEl: $('presetNote'), tour: $('tour'),
-  notes: Object.fromEntries(Object.entries(presets).map(([key, p]) => [key, p.note])),
+  notes: cardNotes,
   onPick(id) {
     clock.pause();
     card = id;
