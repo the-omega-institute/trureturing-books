@@ -1,6 +1,6 @@
 # Appendix B Classical-to-OmegaMath Dictionary and Evidence Ledger
 
-This appendix provides four rapid-reference ledgers for the six volumes and the Continuation: a symbol-and-concept dictionary translating classical ZFC + real analysis into the zero-axiom rational framework $\mathbf{Math}_\Omega$, a six-tier epistemic evidence stratification ledger, a map of the 3D interactive laboratories together with all static figures and the overview presentation deck, and the live monograph verification statistics compiled automatically from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the strict-library modules behind the six volumes, the paired axiom records of their core D5 theorems, and the empty-kernel replay checklist, see [Appendix A](appendix-a.md). The frozen theorems and definitions cited in the Continuation are all listed, with their axiom records, in its [Continuation index](appendix-a.md#sec-om-appa-continuation-index).
+This appendix provides four rapid-reference ledgers for the six volumes and the Continuation: a symbol-and-concept dictionary translating classical ZFC + real analysis into the zero-axiom rational framework $\mathbf{Math}_\Omega$, a six-tier epistemic evidence stratification ledger, a map of the interactive laboratories together with all static figures and the overview presentation deck, and the live monograph verification statistics compiled automatically from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the strict-library modules behind the six volumes, the paired axiom records of their core D5 theorems, and the empty-kernel replay checklist, see [Appendix A](appendix-a.md). The frozen theorems and definitions cited in the Continuation are all listed, with their axiom records, in its [Continuation index](appendix-a.md#sec-om-appa-continuation-index).
 
 ## B.1 Classical-to-OmegaMath Symbol and Concept Translation Dictionary {#sec-om-appb-dictionary}
 
@@ -60,9 +60,9 @@ $$
 
 The matrix identity and the step from it to the lower bound are manual derivations; the annihilation relations for the jets at the zeros, the Gram limits and the target-correlation limits are literature results of Burnol. None of this is checked by Lean. The bound shows that a multiple zero raises the cost of approximation, but no conflicting upper bound is available, so it does not show that the zeros are simple. The full argument, with its finite-scale error budget, is in [How a Rational Matrix Records Squared Zero Multiplicity](appendix-b-hilbert-multiplicity.md#sec-om-appb-hilbert-multiplicity).
 
-## B.3 Interactive 3D Laboratories and Media Coverage Map {#sec-om-appb-media-map}
+## B.3 Interactive Laboratories and Media Coverage Map {#sec-om-appb-media-map}
 
-The six volumes are paired with **3D interactive laboratories**, **bespoke static figures (one for the Prelude and one for each of Chapters 1–24)**, and the **bilingual `overview` presentation deck**. The Continuation proceeds through text, worked examples, tables and one static figure per chapter, and has no paired interactive laboratory. The first table below summarizes the laboratories and the overview deck, and the second maps the static figures chapter by chapter alongside their paired interactive laboratories:
+The book is paired with **interactive laboratories**, **bespoke static figures (one for the Prelude and one for each of Chapters 1–24)**, and the **bilingual `overview` presentation deck**. Chapter 1 and the six chapters of the Continuation share one interactive laboratory on a flat stage, with one card per chapter. The five laboratories hold 23 cards in all. The first table below summarizes the laboratories and the overview deck, and the second maps the static figures chapter by chapter alongside their paired interactive laboratories:
 
 | Media Code and Directory ID | Format | Core Themes and Experimental Cards | Primary Chapters |
 | :--- | :--- | :--- | :--- |
@@ -70,12 +70,13 @@ The six volumes are paired with **3D interactive laboratories**, **bespoke stati
 | **`OMEGA//LAB`** (`omega-math-workbench`) | 3D interactive lab | Bargmann–Gram triads (`bargmann-gram-triad`), second-order osculating jets (`jet2-osculating-sphere`), $\pi$-free Haar moments and spin shells (`pi-free-haar-peter-weyl`), norm-$5$ Hecke jumps and $\Omega$-FRACTRAN gates (`hecke-p5-and-omega-fractran`) | [Ch 6](ch06-bargmann-gram-spherical-trigonometry.md), [Ch 7](ch07-second-order-jet-calculus.md), [Ch 11](ch11-pi-free-haar-integration.md), [Ch 15](ch15-rational-hecke-ramanujan-spectrum.md), [Ch 18](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
 | **`OMEGA//JET`** (`dfinite-algebraic-schur-lab`) | 3D interactive lab | D-finite Cayley unification and Machin brackets, coarse simplicial cone homotopy, Peter–Weyl even Chebyshev spin shells, zero-axiom quadratic fields and rational Schur complements | [Ch 8](ch08-dfinite-jets-and-cayley-unification.md), [Ch 9](ch09-telescoping-stokes-and-arc-manifold.md), [Ch 10](ch10-peter-weyl-rational-spin-shells.md), [Ch 12](ch12-algebraic-extensions-and-schur-positivity.md) |
 | **`OMEGA//ARC`** (`adelic-arithmetic-observer-lab`) | 3D interactive lab | Euclid prime escape and finite continued fractions, Adelic product closure and Hurwitz free group $F_3$, the halting scalar FRACTRAN trace and `Mat2` Cayley–Hamilton, observer static-canvas memory splits | [Ch 13](ch13-computable-arithmetic-horizon.md), [Ch 14](ch14-adelic-closure-and-hurwitz-primes.md), [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md), [Ch 17](ch17-observer-universe-and-single-gradient.md) |
+| **`OMEGA//WORD`** (`omega-word-stream-lab`) | 2D interactive lab | Finite projective horizon (`finite-horizon`), two 12-bit words in both orders (`swap-two-words`), the sixteen maps of one axis (`second-pass`), five residue channels and a carry (`five-rings-one-carry`), Pell intervals (`pell-squeeze`), octahedral edge values and two holes (`two-holes`), the third component of a jet (`third-slot`) | [Ch 1](ch01-axiom-omega-and-cic.md), [Ch 19](ch19-closed-4096-and-throat42-coinduction.md), [Ch 20](ch20-idempotent-projections-and-boolean-kernel.md), [Ch 21](ch21-crt-2730-and-limb-streams.md), [Ch 22](ch22-pell-interval-streams.md), [Ch 23](ch23-rational-circle-and-octahedral-cochains.md), [Ch 24](ch24-divided-power-jets.md) |
 | **`overview`** (`slides/overview`) | Bilingual slide deck (`zh` / `en`) | Executive panoramic briefing: three hidden bills, six-volume rational spine, empty-kernel audit and one-way shadow bridge, epistemic tiers, and reading paths | [Coda](coda.md) |
 
 | Prelude / Chapter | Bespoke Static Figure Focus (One per Chapter) | Paired Lab / Deck |
 | :--- | :--- | :--- |
 | [Prelude](README.md) | Six-volume roadmap from bare CIC and $\mathrm{AXIOM}\text{-}\Omega$ to empty-kernel auditing and the real shadow | `overview` deck |
-| [Ch 1](ch01-axiom-omega-and-cic.md) | Bare CIC kernel firewall, classical-axiom isolation, and computable `OmegaSpace` typeclass design | `overview` deck |
+| [Ch 1](ch01-axiom-omega-and-cic.md) | Bare CIC kernel firewall, classical-axiom isolation, and computable `OmegaSpace` typeclass design | `OMEGA//WORD`, `overview` deck |
 | [Ch 2](ch02-homogeneous-projective-line.md) | Homogeneous projective circle $\mathbb{QP}^1$, antipodal pole $[1:0]$ closure, and rational Cayley image | `OMEGA//SPIN` |
 | [Ch 3](ch03-canonical-ternion-manifold.md) | Three-dimensional locking of canonical integer ternions $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ and non-commutativity | `OMEGA//SPIN` |
 | [Ch 4](ch04-heaps-and-lie-triple-curvature.md) | Origin-free heap transport $[a,b,c]$, Lie triple curvature, and the $720^\circ$ signed spinor double cover | `OMEGA//SPIN` |
@@ -93,12 +94,12 @@ The six volumes are paired with **3D interactive laboratories**, **bespoke stati
 | [Ch 16](ch16-omega-fractran-and-nonabelian-stack.md) | Non-Abelian $\Omega$-FRACTRAN spinor divisibility gate passing `XY` and blocking `YX` | `OMEGA//ARC`, `OMEGA//LAB` |
 | [Ch 17](ch17-observer-universe-and-single-gradient.md) | Self-contained static canvas, legless ternion sphere, and orthogonal memory split $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$ | `OMEGA//ARC` |
 | [Ch 18](ch18-zero-axiom-kernel-and-shadow-bridge.md) | Three-layer zero-axiom firewall, `OmegaInit`/`OmegaMath` empty-kernel replay, and one-way shadow functor $\Pi_{\mathbb{R}}$ | `OMEGA//LAB`, `overview` |
-| [Ch 19](ch19-closed-4096-and-throat42-coinduction.md) | One 12-bit word ($2^{12}=4096$ values) and one throat stream (`MODEL`), with the later Continuation chapters that each of them feeds | — |
-| [Ch 20](ch20-idempotent-projections-and-boolean-kernel.md) | Arrow diagrams of the sixteen affine maps $x\mapsto(a\odot_4 x)\oplus b$ on one axis, exactly five of which are idempotent | — |
-| [Ch 21](ch21-crt-2730-and-limb-streams.md) | The sum $777+2026$ split into the five channels modulo $2,3,5,7,13$, added channel by channel and reassembled as $73 \pmod{2730}$ | — |
-| [Ch 22](ch22-pell-interval-streams.md) | The Pell intervals $I_0$ to $I_3$ nested under successive magnification, each one trapping $\sqrt2$ | — |
-| [Ch 23](ch23-rational-circle-and-octahedral-cochains.md) | Facewise curl of two 1-cochains on the unfolded octahedron: the gradient $2313$ vanishes on every face, while $2113$ equals 1 on two faces | — |
-| [Ch 24](ch24-divided-power-jets.md) | The three components $21,25,21$ of a quartic at $2+\eta$, where the third component is half the second derivative $42$ | — |
+| [Ch 19](ch19-closed-4096-and-throat42-coinduction.md) | One 12-bit word ($2^{12}=4096$ values) and one throat stream (`MODEL`), with the later Continuation chapters that each of them feeds | `OMEGA//WORD` |
+| [Ch 20](ch20-idempotent-projections-and-boolean-kernel.md) | Arrow diagrams of the sixteen affine maps $x\mapsto(a\odot_4 x)\oplus b$ on one axis, exactly five of which are idempotent | `OMEGA//WORD` |
+| [Ch 21](ch21-crt-2730-and-limb-streams.md) | The sum $777+2026$ split into the five channels modulo $2,3,5,7,13$, added channel by channel and reassembled as $73 \pmod{2730}$ | `OMEGA//WORD` |
+| [Ch 22](ch22-pell-interval-streams.md) | The Pell intervals $I_0$ to $I_3$ nested under successive magnification, each one trapping $\sqrt2$ | `OMEGA//WORD` |
+| [Ch 23](ch23-rational-circle-and-octahedral-cochains.md) | Facewise curl of two 1-cochains on the unfolded octahedron: the gradient $2313$ vanishes on every face, while $2113$ equals 1 on two faces | `OMEGA//WORD` |
+| [Ch 24](ch24-divided-power-jets.md) | The three components $21,25,21$ of a quartic at $2+\eta$, where the third component is half the second derivative $42$ | `OMEGA//WORD` |
 
 ## B.4 Live Monograph Formalization Statistics {#sec-om-appb-live-stats}
 

@@ -48,6 +48,14 @@ The five idempotent maps match the two kinds of assertion one can make about an 
 
 The table uses only one fact: $a\odot_4 a=a$ forces $a=0$ or $a=1$. Every integral domain has this property, since $a(a-1)=0$ has no other solutions. The classification therefore owes nothing to the three axes or the twelve bits, and it is not confined to the four-element field. This one property is exactly the condition under which it holds.
 
+Choose another cell and apply its map twice to see what this condition selects.
+
+::: {.viz src="omega-word-stream-lab" preset="second-pass" height="520"}
+**Only five of the sixteen cells have a second pass that moves no point.** Each cell on the left is a map $x\mapsto(a\odot_4x)\oplus b$, and its number counts the points that the second pass still moves. All five cyan cells show $0$. On the right the chosen map is applied twice. Here $a=0,b=2$. The first pass sends all four points to $2$, and the cyan arrow of the second pass stays in place (`NUM`; the criterion is [@thm-om-appd-idempotent-classification]).
+:::
+
+For the three axes together, see the [idempotent-projection card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=idempotent-125-flats-and-boolean-8-lattice&lang=en) of §38.59 in the companion volume. It draws each of the $125$ idempotent words as a projection on the $64$ lattice points.
+
 First widen the stage. Let $K$ be any ring with $1$, not necessarily commutative, and let $\mathcal I$ be an index set with one axis for each index. For $a,b\in K^{\mathcal I}$ the operation $P=(a,b)$ acts axis by axis as $T_P(x)=ax+b$, and composition is $(a,b)\star(c,d)=(ac,\;ad+b)$, so that again $T_{P\star Q}=T_P\circ T_Q$ ([`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)). Call $P$ an idempotent operation if $P\star P=P$, and call the elements of $K$ with $e^2=e$ **idempotent scalars**. The twelve-bit words of this chapter are the case $K=\mathbb F_4$ with three axes.
 
 ::: {.theorem #thm-om-appd-idempotent-classification title="A Criterion for Idempotent Axiswise Affine Operations" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff"}
