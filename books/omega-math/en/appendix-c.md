@@ -1,6 +1,6 @@
 # Appendix C Finite Trace Precision and Simple-Spectrum Certificates
 
-[Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes) separates two questions: whether an exact trace prefix determines a spectrum of known dimension, and whether the same data with errors can exclude repeated roots. This appendix supplies a positive certificate for the second question. Its mechanism is concrete: propagate each trace error to the characteristic coefficients, then preserve opposite signs on either side of every candidate root. Apart from the frozen citations given where they are used, all arguments are manual derivations, with no new Lean verification; the finite rational example concerns no actual zeta zeros.
+[Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes) separates two questions: whether an exact trace prefix determines a spectrum of known dimension, and whether the same data with errors can exclude repeated roots. This appendix supplies a positive certificate for the second question. Its mechanism is concrete: propagate each trace error to the characteristic coefficients, then preserve opposite signs on either side of every candidate root. Apart from the frozen citations given where they are used, all arguments are manual derivations, with no new Lean verification; the finite rational example concerns no actual zeta zeros. The citations that use only `OmegaInit` and `OmegaMath` cover only the algebraic and counting steps stated where they are used. The identities for determinants, difference arrays, the discriminant of two lists of roots and the three traces hold over every commutative ring (with carrier in the lowest universe, `Type` in Lean). The error bounds, the counting threshold, the explicit $S_3$ matrices and the example with paired roots concern integer data and rational data after clearing denominators. The origin of the spectra, the analytic estimates and the error bounds for real data remain manual derivations. The axiom record of these citations is `[]` at the strict end. At the official end it is also `[]` for the quotient determinant, difference arrays, the discriminant of two lists of roots and the identities from three traces, while the others record `propext`.
 
 Beyond power moments, the [Cauchy acquisition study](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition) compares complete trace resolvents with labelled graph readings. Total mass enters a Pick matrix as a constant feature row, but only a complete counting source lets full rank certify simplicity. An [optimal fixed bank](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes) uses complete unit counts and known compact support to reconstruct the counting polynomial, for $M\ge2$, from $\lceil M/2\rceil$ designed complex readings; every smaller prescribed bank admits simple/repeated ambiguity. A separate [bad-bank construction](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-counting-probe-ambiguity) shows that more probes need not make every bank good. The [clustered precision proof](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision) gives matching worst-case order $\Delta^M$ at fixed heights, connecting Newton power-moment counterexamples to resolvent readings. Complete manual proofs, explicit separation margins and actual collision sources distinguish exact probe counts, direct rank certificates and noisy simplicity.
 
@@ -34,6 +34,8 @@ $$
 |P(x)-\widehat P(x)|\le F(x).
 $$
 
+For rational data Lean verifies [the coefficient bound](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.coefficient_error_bound) and [the evaluation bound](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.value_error_bound). The declarations are stated for integers. Multiplying $x$ by a common denominator $N$, and $p_k$, $c_k$ and their bounds by $N^k$, reduces rational data to this case. There $B_k$ need only satisfy $kB_k\ge\sum_{i=1}^k\varepsilon_iB_{k-i}$, and any upper bound may replace $\lvert\widehat c_k\rvert$, so rounding up along the way is allowed.
+
 **Proof.** Put $\delta_i=p_i-\widehat p_i$, and define $D_k$ by $D_0=1$ and $kD_k=-\sum_{i=1}^k\delta_iD_{k-i}$. Induction and the triangle inequality give $|D_k|\le B_k$. The finite convolution satisfies
 
 $$
@@ -42,7 +44,7 @@ $$
 
 Indeed, call the right side $C_k$. In $kC_k$, split $k=(k-j)+j$, apply the recurrences for $\widehat c$ and $D$ respectively, and regroup the finite sums to obtain $kC_k=-\sum_{i=1}^k(\widehat p_i+\delta_i)C_{k-i}$. Since $C_0=1$, triangular uniqueness gives $C_k=c_k$. Subtracting the convolution's $j=0$ term proves the coefficient bound; polynomial evaluation and the triangle inequality prove the evaluation bound. At $x=0$, evaluate the constant term in the usual polynomial sense.
 
-No first-order approximation replaces the errors. For example,
+No first-order approximation replaces the errors. [The first two bounds](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.first_two_bounds) are
 
 $$
 E_1=\varepsilon_1,\qquad
@@ -50,7 +52,7 @@ E_2=|\widehat c_1|\varepsilon_1+
 \frac{\varepsilon_1^2+\varepsilon_2}{2}.
 $$
 
-Taking $\widehat c_1=\widehat c_2=0$, $\delta_1=\varepsilon_1$ and $\delta_2=0$ attains coefficient error $\varepsilon_1^2/2$; deleting this term invalidates a general coefficient bound. Rational reports, error bounds and guard points require only finitely many rational operations and comparisons.
+Taking $\widehat c_1=\widehat c_2=0$, $\delta_1=\varepsilon_1$ and $\delta_2=0$ attains coefficient error $\varepsilon_1^2/2$; deleting this term invalidates a general coefficient bound. [The coefficient bounds are attained in every degree](lean:D5/S3/Algebra/NewtonRecursionErrorBounds.coefficient_bounds_attained): when every report is zero and the true power sums are $-\varepsilon_i$, the coefficient error equals $E_k$ for each $1\le k\le d$. The polynomial with these power sums need not have only real roots. Rational reports, error bounds and guard points require only finitely many rational operations and comparisons.
 
 ## C.2 From Strict Sign Guards to Simple Real Roots {#sec-om-appc-sign-certificate}
 
@@ -302,7 +304,7 @@ $$
 \text{ are distinct}.
 $$
 
-If any multiplicity is at least two, then $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$; equivalently, one repeated pair contributes two ordered off-diagonal terms equal to one. Conversely, if the positions are distinct, put $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$. Finite summation gives
+If any multiplicity is at least two, then $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$; equivalently, one repeated pair contributes two ordered off-diagonal terms equal to one. Hence [the positive integers $m_\ell$ are all one if and only if $\sum_\ell m_\ell^2<\sum_\ell m_\ell+2$](lean:D5/S3/Combinatorics/Partitions/UnitMultiplicitySquareSum.multiplicities_one_iff_square_sum_lt), and with a single two and otherwise ones the two sides are equal. Conversely, if the positions are distinct, put $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$. Finite summation gives
 
 $$
 0\le\mathcal S_h-M\le8h^2Q.
@@ -381,7 +383,7 @@ $$
 \frac{(-y_n-x_j)(y_n-y_j)}{(x_j+y_n)(-y_n+y_j)}=1.
 $$
 
-Induction gives constant one. This is a rational-function identity, hence a polynomial identity after clearing denominators. The general formula is also a frozen declaration, [`det_cauchyMatrix`](lean:D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix), valid over any field for two variable lists with every $x_i+y_j\ne0$, with repetitions within a list allowed; the substitution and simplification below remain manual derivations. Substitute $x_j=h-i\lambda_j$, $y_j=h+i\lambda_j$; every denominator has real part $\alpha>0$. Numerators pair into squared gaps, while the denominator is $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$. The scaling factor $\alpha^n$ in $\det C$ cancels it, proving the first identity, including repetitions. Finally, write $H=VV^\mathsf T$ with $V_{rj}=\lambda_j^r$; the Vandermonde determinant proves the second.
+Induction gives constant one. This is a rational-function identity, hence a polynomial identity after clearing denominators. The general formula is also a frozen declaration, [`det_cauchyMatrix`](lean:D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix), valid over any field for two variable lists with every $x_i+y_j\ne0$, with repetitions within a list allowed. The strict end adds [`quotient_matrix_determinant`](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.quotient_matrix_determinant), which replaces the field by a commutative ring, requires only that every $x_i+y_j$ be invertible, and states the identity after multiplication by all denominators. The substitution and simplification below remain manual derivations. Substitute $x_j=h-i\lambda_j$, $y_j=h+i\lambda_j$; every denominator has real part $\alpha>0$. Numerators pair into squared gaps, while the denominator is $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$. The scaling factor $\alpha^n$ in $\det C$ cancels it, proving the first identity, including repetitions. Finally, write $H=VV^\mathsf T$ with $V_{rj}=\lambda_j^r$; the Vandermonde determinant proves the second. The product formula used here holds with weights over a commutative ring: [the matrix $\bigl(\sum_jb_{ij}w_jb'_{kj}\bigr)$ with $n$ rows, summed over $n$ points, has determinant $\det b\,\det b'^{\mathsf T}\prod_jw_j$, and with more rows than points the determinant is zero](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.weighted_gram_determinant).
 
 Thus the rank of $C$ is exactly the number of distinct occurrence values: repeated values give duplicate rows, whereas selecting one representative of each distinct value gives a principal matrix with strictly positive determinant. Together with the preceding positive semidefiniteness, this proves that $C$ is positive definite exactly when every occurrence is distinct. It has the same collision locus as the finite trace-Hankel matrix above. This does not overturn the infinite-dimensional counterexample with strict interior kernels and repeated boundary zeros.
 
@@ -469,14 +471,14 @@ $$
 
 Repeated occurrences are allowed. The complex matrix uses calibrated feature phases; independent unknown phases would replace it by $UC(\lambda)U^*$ for a diagonal unitary $U$, a different information model. The squared-modulus matrix is unchanged by that transformation. The scalar phase energy does not automatically supply the complete matrix readings used below.
 
-First decide whether data belong to this source class. For a complex matrix $Z$ with every entry nonzero, put $W_{jk}=1/Z_{jk}$, an entrywise reciprocal rather than a matrix inverse. The exact necessary and sufficient conditions are
+First decide whether data belong to this source class. For a complex matrix $Z$ with every entry nonzero, put $W_{jk}=1/Z_{jk}$, an entrywise reciprocal rather than a matrix inverse. [The exact necessary and sufficient conditions](lean:D5/S3/LinearAlgebra/Matrix/DifferenceArrays.reciprocal_array_iff) are
 
 $$
 \operatorname{Re}W_{jk}=1,\qquad
 W_{jk}+W_{k\ell}-W_{j\ell}=1.
 $$
 
-The conditions hold for all indices. Necessity follows from $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$. Conversely, taking three equal indices in the second condition gives $W_{jj}=1$. Fix a reference label $r$ and set $\lambda_j=-\alpha\operatorname{Im}W_{jr}$; taking $\ell=r$ in that condition and subtracting imaginary parts reconstructs the displayed $W_{jk}$, whose reciprocal gives $Z=C(\lambda)$. The source is therefore unique up to common translation; Hermitian symmetry, unit diagonal and positive semidefiniteness follow. Those properties alone do not characterize the class: the correlation witness above has $1/Q_{12}=(4+3i)/5$, with real part different from one. Even pairwise satisfaction of the real-part condition need not give additive differences: gaps $1,1,3$ violate the three-index condition.
+The conditions hold for all indices. Necessity follows from $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$. Conversely, taking three equal indices in the second condition gives $W_{jj}=1$. Fix a reference label $r$ and set $\lambda_j=-\alpha\operatorname{Im}W_{jr}$; taking $\ell=r$ in that condition and subtracting imaginary parts reconstructs the displayed $W_{jk}$, whose reciprocal gives $Z=C(\lambda)$. The source is therefore unique up to common translation. Over every commutative ring, [an array consists of the differences of one family of numbers if and only if the three-index additivity holds, and the family is unique up to a common translation](lean:D5/S3/LinearAlgebra/Matrix/DifferenceArrays.array_of_differences_iff). Hermitian symmetry, unit diagonal and positive semidefiniteness follow. Those properties alone do not characterize the class: the correlation witness above has $1/Q_{12}=(4+3i)/5$, with real part different from one. Even pairwise satisfaction of the real-part condition need not give additive differences: gaps $1,1,3$ violate the three-index condition.
 
 Squared moduli also admit a complete realizability criterion. Let a real symmetric matrix $Z$ satisfy $Z_{jj}=1$ and $0<Z_{jk}\le1$, and put
 
@@ -575,7 +577,7 @@ $$
 
 Indeed, the three original denominators multiply to $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$, with squared modulus $D$; taking its reciprocal proves the formulas. The imaginary part is nonzero exactly when the three values differ, and reflection $\lambda\mapsto-\lambda$ reverses its sign.
 
-Sparse acquisition needs its own geometry and error budget. The [companion section](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy) retains the complete two-anchor reconstruction, real-source orbit criterion and tree collision obstruction. It then proves oriented recovery from sparse triangle products, full noisy separation bounds and a matching cubic simplicity-precision scale for a specified five-label family. All these additions are manual; the frozen real-rephasing theorem cited there supplies only its stated criterion.
+Sparse acquisition needs its own geometry and error budget. The [companion section](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy) retains the complete two-anchor reconstruction, real-source orbit criterion and tree collision obstruction. It then proves oriented recovery from sparse triangle products, full noisy separation bounds and a matching cubic simplicity-precision scale for a specified five-label family. Apart from the frozen citations given where they are used, these additions are manual. Each cited theorem supplies only the finite algebraic step it states, and the frozen real-rephasing theorem supplies only its stated criterion.
 
 **Collision distance with unknown phases.** Let the true source be distinct, with $g=\min_{i<j}|\lambda_i-\lambda_j|>0$ and $L=\max_i\lambda_i-\min_i\lambda_i$, retaining the repeated-source set $\mathcal S$. Define
 
@@ -714,7 +716,7 @@ These certificates connect finite traces, coefficient errors and finite spectral
 
 ## C.4 Symmetry Multiplicity and Factorwise Simplicity {#sec-om-appc-symmetry-multiplicity}
 
-The preceding certificates test the spectrum of one specified operator. When that operator commutes with a nonabelian symmetry, its full spectrum and its spectrum on a representation multiplicity space answer different simplicity questions. The following finite arguments are manual proofs; the arithmetic comparison retains its local analytic hypotheses.
+The preceding certificates test the spectrum of one specified operator. When that operator commutes with a nonabelian symmetry, its full spectrum and its spectrum on a representation multiplicity space answer different simplicity questions. Apart from the frozen citations given where they are used, the following finite arguments are manual proofs; the arithmetic comparison retains its local analytic hypotheses.
 
 **Two kinds of cyclic probe.** Let a finite group $G$ act unitarily on a nonzero finite-dimensional complex Hilbert space $H$, and let the self-adjoint $A$ commute with that action. In the decomposition into inequivalent complex irreducibles, Schur's lemma gives
 
@@ -748,7 +750,7 @@ $$
 A=R_u+2R_v,\qquad C=R_u+R_v+R_w.
 $$
 
-Both are self-adjoint integer matrices commuting with every $L_g$. The regular representation has trivial and sign sectors once each and the two-dimensional standard representation twice. On the standard multiplicity space, $u,v$ are involutions, and $uv$ is a three-cycle, so $uv+(uv)^{-1}=-I$. Thus $(u+2v)^2=3I$ and its trace is zero. The eigenvalues on this multiplicity space are $\sqrt3,-\sqrt3$, each once; the trivial and sign values are $3,-3$. For $C$, the central transposition class sum is $3,-3,0$ on the three irreducibles, respectively: its standard scalar is $3\chi_{\mathrm{std}}((12))/2=0$. Consequently
+Both are self-adjoint integer matrices commuting with every $L_g$. The regular representation has trivial and sign sectors once each and the two-dimensional standard representation twice. On the standard multiplicity space, $u,v$ are involutions, and $uv$ is a three-cycle, so $uv+(uv)^{-1}=-I$. Thus $(u+2v)^2=3I$ and its trace is zero. The eigenvalues on this multiplicity space are $\sqrt3,-\sqrt3$, each once; the trivial and sign values are $3,-3$. For $C$, the central transposition class sum is $3,-3,0$ on the three irreducibles, respectively: its standard scalar is $3\chi_{\mathrm{std}}((12))/2=0$. This gives [the two characteristic polynomials](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.transposition_sums_characteristic_polynomials) and the respective seed counts
 
 $$
 \begin{aligned}
@@ -785,7 +787,7 @@ $$
 \end{aligned}
 $$
 
-The last identity requires $z$ outside the spectrum; the heat-trace identity holds for real $t$. Even complete heat traces or resolvent traces counting multiplicity cannot distinguish the two factor-simplicity patterns. The loss concerns representation labels, independently of truncation or rounding.
+The last identity requires $z$ outside the spectrum; the heat-trace identity holds for real $t$. Lean verifies, for integer matrices after clearing denominators, that [$X$ and $Y$ have the same characteristic polynomial, that all powers of $X_\alpha$ and $Y_\alpha$ have equal traces, and that $QX=X$ while $QY=0$](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.equal_traces_of_different_blocks). The heat and resolvent traces come from the spectra and remain manual derivations. Even complete heat traces or resolvent traces counting multiplicity cannot distinguish the two factor-simplicity patterns. The loss concerns representation labels, independently of truncation or rounding.
 
 **Recovering multiplicity blocks with character-resolved traces.** For the specified finite-dimensional decomposition in this section, put $p_{\chi,k}=\operatorname{Tr}(B_\chi^k)$ and $T_k(g)=\operatorname{Tr}(U(g)A^k)$. Tensor-product traces and direct-sum additivity give $T_k(g)=\sum_\chi\chi(g)p_{\chi,k}$. Multiplying by the conjugate character and averaging over the group, character orthogonality immediately gives
 
@@ -805,7 +807,7 @@ w_k&=\frac{E_k-C_k}{3},&a^k&=\frac{E_k+2C_k+3F_k}{6},&b^k&=\frac{E_k+2C_k-3F_k}{
 \end{aligned}
 $$
 
-At $k=0$, identity powers again give $w_0=2$ and moment $1$ for each one-dimensional block. If the standard block has real eigenvalues $r,s$, then
+Multiplied by $3$ and $6$, the second line consists of [identities in every commutative ring](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.block_moments_from_three_traces). At $k=0$, identity powers again give $w_0=2$ and moment $1$ for each one-dimensional block. If the standard block has real eigenvalues $r,s$, then [there is likewise the identity](lean:D5/S3/LinearAlgebra/Matrix/ThreeLetterRegularTraces.block_discriminant_from_traces)
 
 $$
 6(E_2-C_2)-(E_1-C_1)^2
@@ -841,7 +843,7 @@ R(p,q):=\det S(p,q)&=\prod_{i,j}(\lambda_i-\mu_j),\\
 \end{aligned}
 $$
 
-Here the discriminant is the product of squared differences over all unordered root pairs. The second identity partitions those pairs within and between blocks. To prove the first while allowing internal repetitions, use the target basis $1,x,\ldots,x^{d-1},p,xp,\ldots,x^{e-1}p$. Since $p$ is monic, its change-of-basis determinant is one. The matrix becomes block triangular, with diagonal blocks multiplication by $q$ modulo $p$ and the identity. In $\mathbb R[x]/(p)$ the monic basis $b_0=1$, $b_j=\prod_{i=1}^j(x-\lambda_i)$ satisfies $xb_j=\lambda_{j+1}b_j+b_{j+1}$, with $b_d=0$. Multiplication by $x$ is triangular with diagonal $\lambda_i$, so multiplication by $q$ has diagonal $q(\lambda_i)$; taking determinants proves the root-difference product. Thus $R\ne0$ excludes exactly cross-block collisions; if both blocks are internally simple, $pq$ is simple. A weighted product $p^aq^b$ requires keeping its weights separately: for example, $a>1$ already repeats every $p$-root in the product.
+Here the discriminant is the product of squared differences over all unordered root pairs. The second identity partitions those pairs within and between blocks; with the product of root differences in place of $R$ it [holds over every commutative ring](lean:D5/S3/Algebra/RootDifferenceProducts.discriminant_of_two_lists). To prove the first while allowing internal repetitions, use the target basis $1,x,\ldots,x^{d-1},p,xp,\ldots,x^{e-1}p$. Since $p$ is monic, its change-of-basis determinant is one. The matrix becomes block triangular, with diagonal blocks multiplication by $q$ modulo $p$ and the identity. In $\mathbb R[x]/(p)$ the monic basis $b_0=1$, $b_j=\prod_{i=1}^j(x-\lambda_i)$ satisfies $xb_j=\lambda_{j+1}b_j+b_{j+1}$, with $b_d=0$. Multiplication by $x$ is triangular with diagonal $\lambda_i$, so multiplication by $q$ has diagonal $q(\lambda_i)$; taking determinants proves the root-difference product. Thus $R\ne0$ excludes exactly cross-block collisions; if both blocks are internally simple, $pq$ is simple. A weighted product $p^aq^b$ requires keeping its weights separately: for example, $a>1$ already repeats every $p$-root in the product.
 
 Two kernel dimensions must remain distinct. If $g=\gcd(p,q)$ has degree $r$, write $p=gp_1,q=gq_1$. Coprimality makes all solutions of $qu+pv=0$ precisely $u=p_1w,v=-q_1w$, with $\deg w<r$, so the nullity of $S$ is $\sum_t\min(m_A(t),m_B(t))$. By contrast, $X\mapsto AX-XB$ multiplies eigenvector matrix units by $\lambda_i-\mu_j$, giving nullity $\sum_t m_A(t)m_B(t)$. For $p=x^2,q=x^3$ the counts are $2,6$.
 
@@ -861,7 +863,7 @@ $$
 |R(p,q)-\det S(\widehat p,\widehat q)|\le\mathcal B.
 $$
 
-The strict test $|\det S(\widehat p,\widehat q)|>\mathcal B$, computed entirely from reports, therefore certifies disjoint block spectra. The reported polynomials need not themselves be real-rooted. Every mixed and higher-order error term remains. This is a sufficient certificate, with no claim to give the exact distance to the entire collision set.
+For rational matrices Lean verifies [this kind of error bound](lean:D5/S3/LinearAlgebra/Matrix/DeterminantErrorBounds.determinant_error_bound) and [the criterion for a nonzero determinant that follows from it](lean:D5/S3/LinearAlgebra/Matrix/DeterminantErrorBounds.determinant_nonzero_of_error_bound), stated for integer matrices after clearing denominators. That the Sylvester determinant equals the product of root differences remains the manual derivation above. The strict test $|\det S(\widehat p,\widehat q)|>\mathcal B$, computed entirely from reports, therefore certifies disjoint block spectra. The reported polynomials need not themselves be real-rooted. Every mixed and higher-order error term remains. This is a sufficient certificate, with no claim to give the exact distance to the entire collision set.
 
 **The same four readings, with linear and quadratic scales.** For $0<h\le1/4$, take
 
@@ -873,7 +875,7 @@ R(p_h,q_h)&=-4h(4+h)(2-h),&|R(p_h,q_h)|&\ge119h/4.
 \end{aligned}
 $$
 
-Each block stays internally simple at $h=0$, where the only cross-block collision is at $1$; for $h>0$ the minimum cross-block gap is $2h$. Reading the first two traces of each block, or the first four ordinary traces of their direct sum, gives two lists of four real scalars each:
+For rational $h$ Lean verifies the last line for [the product of root differences](lean:D5/S3/Algebra/RootDifferenceProducts.split_pair_difference_product), and also [the eight power sums](lean:D5/S3/Algebra/RootDifferenceProducts.split_pair_power_sums) in the two lists of readings below. Each block stays internally simple at $h=0$, where the only cross-block collision is at $1$; for $h>0$ the minimum cross-block gap is $2h$. Reading the first two traces of each block, or the first four ordinary traces of their direct sum, gives two lists of four real scalars each:
 
 $$
 \begin{aligned}

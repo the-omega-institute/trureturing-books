@@ -2,7 +2,7 @@
 
 The [representation-multiplicity comparison](appendix-c.md#sec-om-appc-symmetry-multiplicity) shows that complete regular traces can still lose factor labels. Arithmetic supplies a richer family of readings: the Dedekind functions of every intermediate field of one finite Galois extension. Can they separate the zero orders of individual Artin factors? The exact answer is controlled by cyclotomic Galois orbits of complex irreducible characters. We first see recovery for $S_3$, then prove its precise information boundary. Adding every cyclic twisted reading subsequently recovers individual labels. The classical Heilbronn-character argument shows how actual arithmetic constraints exclude hidden poles at total order zero or one, while these observations alone remain insufficient at total order two. All subgroup twists then give an exact integer positivity monoid; five selected Hecke readings separate integral reconstruction from the divisor comparisons still needed.
 
-Everything below is a **manual derivation, not checked in Lean**. It reconstructs from supplied exact orders, rather than acquiring noisy readings. Character averaging and orthogonality use the standard finite-group representation theory of J.-P. Serre, *Linear Representations of Finite Groups* (1977, Sections 2–3 and 12, [10.1007/978-1-4684-9458-7](https://doi.org/10.1007/978-1-4684-9458-7)). The reconstruction and its intermediate steps are given here without counting the written argument as new kernel verification.
+Apart from the frozen citations given where they are used, everything below is a **manual derivation**. It reconstructs from supplied exact orders, rather than acquiring noisy readings. The frozen declarations on coefficients and readings concern only integer vectors, given integer rows and given costs of the rows; how rows and costs arise from subgroups of $A_5$ remains a manual derivation. At the strict end these declarations use only `OmegaInit` and `OmegaMath`, and their axiom record is `[]`. At the official end the two statements that fewer than five rows fail and that the least total cost is $29$ record `propext` and `Quot.sound`, the independence of the seven conditions records no axiom, and the others record `propext`. Character averaging and orthogonality use the standard finite-group representation theory of J.-P. Serre, *Linear Representations of Finite Groups* (1977, Sections 2–3 and 12, [10.1007/978-1-4684-9458-7](https://doi.org/10.1007/978-1-4684-9458-7)). The reconstruction and its intermediate steps are given here without counting the written argument as new kernel verification.
 
 ## From one product to subfield readings
 
@@ -296,7 +296,22 @@ This proves equivalence for all integer coefficients, and gives $m\ge0$, without
 | $W,W'$ | $(1,1,0,-1,1)$; $(1,0,1,-1,1)$ | $5$ |
 | $Z$ | $(2,1,1,-2,1)$ | $5$ |
 
-Every vector in $M$ is a nonnegative integer combination of these thirteen vectors, and they are exactly its nonzero indecomposable elements. Thus they form the unique minimal Hilbert basis of this integral monoid. Decompositions need not be unique, and the thirteen atoms are not being identified with extremal rays of the real cone. The following complete manual proof uses no search bound.
+Every vector in $M$ is a nonnegative integer combination of these thirteen vectors, and they are exactly its nonzero indecomposable elements. Together with the positivity cone above this gives the following theorem, which involves only integer vectors and the seventeen given rows.
+
+::: {.theorem #thm-om-appc-seven-inequalities title="Thirteen vectors generate the integer solutions of the seven inequalities" lean="D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.seventeen_readings_iff_seven D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.seven_conditions_independent D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.admissible_iff_sum_of_thirteen D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.thirteen_are_the_indecomposables"}
+Let $v=(a,b,c,d,e)\in\mathbb Z^5$, let $R_0,\ldots,R_6$ be the seven readings defined above, and let $M$ consist of the integer vectors whose seven readings are all nonnegative.
+
+1. The dot products of $v$ with the seventeen rows of the subgroup table are all nonnegative if and only if $v\in M$.
+2. None of the seven conditions can be dropped: for each $j$ some integer vector has $R_j=-1$ while its other six readings are nonnegative.
+3. $v\in M$ if and only if $v$ is a nonnegative integer combination of $E_1,E_3,E_3',E_4,E_5,T,U,U',V,V',W,W',Z$. The coefficients can be computed from the coordinates of $v$ by an explicit formula, but $v$ does not determine them: two combinations with different coefficients of $E_4$ give the same vector.
+4. These thirteen vectors are exactly the indecomposable elements of $M$, that is, the nonzero vectors of $M$ that are not a sum of two nonzero vectors of $M$. Any subset of $M$ whose finite sums give every vector of $M$ contains all thirteen.
+:::
+
+::: {.proof}
+Item 1 follows from the table of identities above, in which each reading is a nonnegative integer combination of $R_0,\ldots,R_6$. For item 3, first remove the negative part of $b$ or $c$ with $U,U',V,V'$, then reduce the case $d<0$ to a slice of finite thickness. Item 4 compares the total order $m$, which is a positive integer on every nonzero vector of $M$. The full proof is checked by the Lean kernel.
+:::
+
+Thus the thirteen atoms form the unique minimal Hilbert basis of this integral monoid; they are not being identified with extremal rays of the real cone. The complete manual proof of items 3 and 4 that follows uses no search bound.
 
 **Generation: first take $d\ge0$.** Substitution verifies all seven inequalities for every proposed generator. If $b,c\ge0$, the five coordinate vectors suffice. Otherwise $s\ge0$ allows at most one negative coefficient. Suppose $b=-r<0$; then $c\ge r$ and $d+e\ge r$. Set
 
@@ -351,19 +366,19 @@ $$
 
 already exhausts the total degree on that summand, leaving no other nonzero summand. All thirteen vectors are therefore indecomposable. Conversely, generation expresses every other nonzero vector as a sum of at least two generators, so no atom is missing.
 
-**Low-order boundaries follow directly from the classification.** For $m\le2$ one has only $v=mE_1$; at $m=3$ the possibilities are exactly $3E_1,E_3,E_3',T$. The sole vector with a negative coefficient is
+**Low-order boundaries follow directly from the classification.** [For $m\le2$ one has only $v=mE_1$, and at $m=3$ the possibilities are exactly $3E_1,E_3,E_3',T$](lean:D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.solutions_of_low_order). The sole vector with a negative coefficient is
 
 $$
 n_3=T,\qquad \Theta_3=1+\chi_3+\chi_3'-\chi_4.
 $$
 
-If $a=0$, no decomposition can use $E_1,T,W,W',Z$. The resulting monoid has exactly the eight atoms $E_3,E_3',E_4,E_5,U,U',V,V'$. Its first signed total order is consequently four, with equality precisely at
+If $a=0$, no decomposition can use $E_1,T,W,W',Z$. The resulting monoid has exactly the eight atoms $E_3,E_3',E_4,E_5,U,U',V,V'$. Consequently [its first signed total order is four](lean:D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.solutions_with_first_coordinate_zero), with equality precisely at
 
 $$
 n_4=U,\qquad \Theta_4=\chi_4+\chi_3'-\chi_3,
 $$
 
-or $U'$, obtained by exchanging $b,c$. The seven readings of $n_3,n_4$ are respectively $(1,0,0,2,1,0,0)$ and $(0,0,1,0,1,0,2)$. This retains and explains every signed equality case at thresholds $3$ and $4$. The face $e=0$ likewise has exactly the seven atoms $E_1,E_3,E_3',E_4,T,U,U'$.
+or $U'$, obtained by exchanging $b,c$. The seven readings of $n_3,n_4$ are respectively $(1,0,0,2,1,0,0)$ and $(0,0,1,0,1,0,2)$. With $a$ unrestricted, exactly four vectors of total order at most four have a negative coefficient, namely $T$, $T+E_1$, $U$ and $U'$, again by the low-order declaration cited above. This retains and explains every signed equality case at thresholds $3$ and $4$. On the face $e=0$ [the vectors are exactly the nonnegative integer combinations of $E_1,E_3,E_3',E_4,T,U,U'$](lean:D5/S3/Combinatorics/IntegerCones/ThirteenGenerators.solutions_with_last_coordinate_zero), and these seven are all the atoms of that face.
 
 **Higher-dimensional proper-subgroup probes add no conditions.** Let $\eta$ be the degree-three irreducible of $A_4$, with $\omega,\omega^{-1}$ its nontrivial linear characters; let $\sigma$ be the degree-two standard character of $S_3$, and $\tau_1,\tau_2$ the degree-two irreducibles of $D_5$, labelled so that $\chi_3|_{D_5}=\varepsilon+\tau_1$. Inner products with the actual character table give
 
@@ -396,7 +411,7 @@ Local germs still realize the two order models $n_3,n_4$ exactly. Set $F_\chi(t)
 
 ## Exact pole depths at fixed base-field order {#sec-om-appc-exact-a5-pole-depths}
 
-The first signed total order does not decide whether each prescribed multiplicity permits a pole. Integrality leaves isolated gaps: when the base-field order is zero, total orders four and five admit signed models, but total order six does not. The following complete manual derivation concerns the same seven inequalities and is not new Lean verification.
+The first signed total order does not decide whether each prescribed multiplicity permits a pole. Integrality leaves isolated gaps: when the base-field order is zero, total orders four and five admit signed models, but total order six does not. The following complete manual derivation concerns the same seven inequalities. The criteria for the two kinds of negative coefficients, for feasibility, for forced nonnegativity and for $x=3,6$ are also verified in Lean, as linked where they are stated.
 
 Fix nonnegative integers $a,x$, with $x=m-a=3s+4d+5e$ and $s=b+c$. Every vector to be constructed must satisfy
 
@@ -406,7 +421,7 @@ $$
 
 Every vector satisfying these conditions does have $x\ge0$: this is immediate for $d\ge0$, and follows from the depth bound below for $d<0$. First fix each potentially negative degree-three or degree-four coefficient, then combine the results.
 
-**Degree-three coefficients.** For a fixed integer $p\ge1$, such a vector with $b=-p$ exists if and only if
+**Degree-three coefficients.** For a fixed integer $p\ge1$, [such a vector with $b=-p$ exists if and only if](lean:D5/S3/Combinatorics/IntegerCones/PrescribedCoordinates.second_or_third_coordinate_negative_iff)
 
 $$
 \begin{cases}
@@ -439,7 +454,7 @@ Here $d\ge0$, and substitution gives all seven nonnegative readings and the pres
 
 Each row has $s,d,e\ge0$ and $d+e\ge1$, verifying all seven inequalities.
 
-**Degree-four coefficients.** For a fixed integer $k\ge1$, such a vector with $d=-k$ exists if and only if $a\ge k$ and
+**Degree-four coefficients.** For a fixed integer $k\ge1$, [such a vector with $d=-k$ exists if and only if](lean:D5/S3/Combinatorics/IntegerCones/PrescribedCoordinates.fourth_coordinate_negative_iff) $a\ge k$ and
 
 $$
 \begin{cases}
@@ -487,7 +502,7 @@ $$
 
 Since $h\ge2$, we have $0\le e\le h$, $s\ge k$, $s+2e\ge2k$ and $3s-4k+5e=L+r+3q=x$. Every permitted input therefore has a witness, without a bounded enumeration. For prescribed $a\ge k$, the minimum total order is $a+\lceil3k/2\rceil$; the full conditions also retain the small-depth gaps above that minimum.
 
-**Which multiplicities force all coefficients nonnegative?** First, the input $a,x\ge0$ itself is feasible exactly when
+**Which multiplicities force all coefficients nonnegative?** First, [the input $a,x\ge0$ itself is feasible exactly when](lean:D5/S3/Combinatorics/IntegerCones/PrescribedCoordinates.solution_exists_iff)
 
 $$
 x=0;\qquad\text{or}\quad x=2,\ a\ge1;\qquad\text{or}\quad x\ge3.
@@ -495,7 +510,7 @@ $$
 
 If $d\ge0$, the expression $x=3s+4d+5e$ cannot equal one or two. If $d=-k<0$, the depth bound excludes one, and $x=2$ forces $k=1,a\ge1$. Realize zero with $aE_1$ and two with $(a-1)E_1+T$. Every $x\ge3$ is $3u+4v+5w$ for nonnegative integers $u,v,w$: choose the representative $3,4$ or $5$ in its residue class modulo three and add multiples of three. Thus $aE_1+uE_3+vE_4+wE_5$ realizes every remaining input.
 
-Among these feasible inputs, every vector satisfying the seven inequalities is a genuine $A_5$ character with nonnegative coefficients if and only if
+Among these feasible inputs, every vector satisfying the seven inequalities is a genuine $A_5$ character with nonnegative coefficients, that is, [no solution has a negative coefficient, if and only if](lean:D5/S3/Combinatorics/IntegerCones/PrescribedCoordinates.nonnegative_coordinates_forced_iff)
 
 $$
 x=0;\qquad\text{or}\quad a\in\{0,1\},\quad x\in\{3,6\}.
@@ -503,7 +518,7 @@ $$
 
 Combine the two exact existence conditions for negative coefficients. The coefficients $a,e$ are already nonnegative; a degree-three coefficient can be negative exactly when $x\ge4,x\ne6$. The remaining feasible values are $x=0,2,3,6$. A negative degree-four coefficient requires exactly $a\ge1$ at two, or $a\ge2$ at three or six, and is impossible at zero. This proves both directions, with an earlier signed witness for every excluded feasible input. No vacuous conclusion at an infeasible input is counted.
 
-In the cases forcing nonnegativity, $x=3$ requires $d=e=0$ and $(b,c)=(1,0)$ or $(0,1)$; $x=6$ requires $d=e=0$ and
+In the cases forcing nonnegativity [the solutions for $x=3$ and $x=6$ can be listed](lean:D5/S3/Combinatorics/IntegerCones/PrescribedCoordinates.solutions_of_excess_three_and_six): $x=3$ requires $d=e=0$ and $(b,c)=(1,0)$ or $(0,1)$; $x=6$ requires $d=e=0$ and
 
 $$
 (b,c)=(2,0),\ (1,1),\ (0,2).
@@ -513,7 +528,7 @@ Indeed, the nonnegative degree sum $3b+3c+4d+5e=x$ admits no degree-four or degr
 
 ## Integral recovery and its single parity obstruction {#sec-om-appc-integral-hecke}
 
-Rational recovery of each label does not imply integral recovery. Retain the actual $A_5$ characters in the table, now allowing $n=(a,b,c,d,e)\in\mathbb Q^5$; a reading is still the dot product of a restriction-multiplicity row with $n$. Let $L\subseteq\mathbb Z^5$ be the integer span of all cyclic-subgroup linear-character rows. Then exactly
+Rational recovery of each label does not imply integral recovery. Retain the actual $A_5$ characters in the table, now allowing $n=(a,b,c,d,e)\in\mathbb Q^5$; a reading is still the dot product of a restriction-multiplicity row with $n$. Let $L\subseteq\mathbb Z^5$ be the integer span of all cyclic-subgroup linear-character rows. Then [exactly](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.cyclic_rows_span_iff_even)
 
 $$
 L=\{x\in\mathbb Z^5:x_0+x_1+x_2+x_4\equiv0\pmod2\}.
@@ -542,7 +557,7 @@ $$
 
 If $x$ satisfies the parity condition, $k=(x_4+x_0-x_1-x_2)/2$ is an integer and $x=x_0A+x_1B+x_2C+x_3D+kE$. Thus these five rows already generate all of $L$. The parity homomorphism onto $\mathbb Z/2\mathbb Z$ is surjective, so $L$ has rank five and index exactly two.
 
-The dual gives the complete obstruction for arbitrary rational coefficients: every cyclic reading is an integer if and only if
+The dual gives the complete obstruction for arbitrary rational coefficients: [every cyclic reading is an integer if and only if](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.integer_cyclic_readings_iff)
 
 $$
 n\in\mathbb Z^5\ \cup\ (h+\mathbb Z^5),\qquad
@@ -560,7 +575,7 @@ b&=q-t-e,&c&=q-r-e,&a&=v-r-t-e.
 \end{aligned}
 $$
 
-Thus integer readings come from integer coefficients exactly when $v-u$ is even. The remaining three cyclic rows are $u+2r+2t$, $u+2r+2t-v$ and $u+2r+2t-2q$, respectively for the trivial subgroup, the $C_2$ sign character and the trivial $C_3$ character; a full cyclic array must also satisfy these identities.
+Thus integer readings come from integer coefficients exactly when $v-u$ is even. The remaining three cyclic rows are $u+2r+2t$, $u+2r+2t-v$ and $u+2r+2t-2q$, respectively for the trivial subgroup, the $C_2$ sign character and the trivial $C_3$ character; a full cyclic array must also satisfy these identities. [Eight integers are the cyclic readings of an integer vector if and only if $v-u$ is even and all three identities hold](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.cyclic_arrays_iff), and that integer vector is unique.
 
 **An integer inverse from five Hecke readings.** Allow noncyclic subgroups and select
 
@@ -586,6 +601,20 @@ Substitution makes both compositions the identity, so every five integer reading
 Five is the minimum number of fixed scalar linear observations. Fewer than five rational rows have a nonzero rational kernel; clearing denominators gives a nonzero integer kernel vector $z$, so $0,z$ have identical readings. The lower bound holds even when recovery is required only on the seven-inequality monoid $M$. The vector $w=(1,1,1,1,1)$ is strictly positive on all seven rows, so a sufficiently large positive integer $N$ puts both $Nw,Nw+z$ in $M$, still indistinguishable. This does not assume that every vector in $M$ is arithmetically realizable.
 
 This bank also minimizes **the sum of the relative degrees over the base field of the fields carrying the individual Hecke factors, counting repeated use of a field once per factor**. Its five degrees are $1,5,5,6,12$, summing to $29$. The complete subgroup table proves optimality: every row except a nontrivial $C_5$ row has equal $\chi_3,\chi_3'$ coordinates. A full-rank bank must contain at least one such degree-$12$ reading and at least four other distinct rows. The four smallest remaining degrees are $1,5,5,6$, attained here. Repeated rows add no rank, and further rows only increase the positive degree sum. This is an exact algebraic cost for the specified observation class, not an estimate of runtime, conductors or actual acquisition cost.
+
+The parts of these three paragraphs that involve only integers combine into the following theorem. The costs of the rows are given numbers here, chosen as the degrees $[A_5:H]$ of the corresponding fields.
+
+::: {.theorem #thm-om-appc-five-readings title="An integer inverse from five readings and the least total cost" lean="D5/S3/Combinatorics/IntegerCones/LinearReadings.five_readings_integer_inverse D5/S3/Combinatorics/IntegerCones/LinearReadings.fewer_than_five_readings_fail D5/S3/Combinatorics/IntegerCones/LinearReadings.least_total_cost_is_twenty_nine"}
+Let $v=(a,b,c,d,e)\in\mathbb Z^5$, and let $M$ be as in [@thm-om-appc-seven-inequalities]. The reading of $v$ by an integer row is its dot product with $v$. A list of rows separates $M$ if any two vectors of $M$ with the same reading in every row are equal.
+
+1. For any integers $A,H,P,J,R$ exactly one integer vector satisfies $a=A$, $e=H$, $a+d=P$, $b+c=J$ and $b+d+e=R$, and it is $(A,\ R-P+A-H,\ J-R+P-A+H,\ P-A,\ H)$.
+2. Fewer than five integer rows do not separate $M$, whether or not the rows are taken from the subgroup table: two different vectors of $M$ have the same readings in every row. Separating $M$ therefore takes at least five rows.
+3. Give the seventeen rows of the subgroup table, in order, the costs $60,30,30,20,20,12,12,12,15,15,10,10,6,6,5,5,1$. Choose any number of rows from the table, where a row may be repeated and is paid for each time. If the chosen rows separate $M$, their total cost is at least $29$. The five rows that read $a$, $e$, $a+d$, $b+c$ and $b+d+e$ separate $M$ and cost exactly $29$.
+:::
+
+::: {.proof}
+Item 1 is a direct substitution. For item 2 take a nonzero integer vector $z$ on which every row reads zero, and add the same sufficiently large multiple of $(1,1,1,1,1)$ to $0$ and to $z$; both vectors then lie in $M$. For item 3, only two rows, each of cost $12$, have different coefficients for $b$ and $c$, and one of them is needed. At least four other distinct rows are needed as well, and the four smallest costs are $1,5,5,6$. The full proof is checked by the Lean kernel.
+:::
 
 ## Returning to actual arithmetic orders
 
