@@ -14,15 +14,17 @@ $$
 |r|_p := p^{-v_p(r)} \in \mathbb{Q}_{>0}.
 $$
 
+它只取决于 $r$ 的值，与分数的写法无关，并且保持乘法，$|xy|_p = |x|_p\,|y|_p$（[`padic_size_laws`](lean:D5/S3/Factorization/PrimeExponents/RatioProductFormula.padic_size_laws)；严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`）。
+
 与平直绝对值截然不同，$|r|_p$ 服从**超度量强三角不等式** $|x + y|_p \le \max\{|x|_p, |y|_p\}$：在任意素数通道内叠加任意多步，误差绝不会线性累积膨胀，反而随着整除阶数 $v_p(r)$ 的升高按 $p^{-k}$ 指数坍缩。每当平直绝对值 $|r|_\infty$ 因引入素因子 $p$ 而放大 $p$ 倍，第 $p$ 号超度量通道立刻以 $p^{-1}$ 的收缩倍率将其精准抵消。
 
 从母公理几何诠释（`MODEL`）看，这一配平赋予了[第十三章](ch13-computable-arithmetic-horizon.md)欧几里得素数逃逸律一幅极为鲜明的物理图景：**素数是紧致宇宙在平直步进跌入既有周期共同盲区时，被迫凝结出的本原曲率回收核。** 让平直步进从 $2$ 起逐个走过整数，沿途每遇一颗素数就打开它的通道，并记 $S$ 为走到 $N$ 之前已开通道的集合。每当合数 $N$（如 $4 = 2^2$ 或 $6 = 2 \cdot 3$）落入旧素数通道的高次谐波或交叉回声之中，既有超度量通道便可联手将 $|N|_\infty$ 完整收回至 $1$；当且仅当步进落到所有既有素数集体失明的位置（$|N|_p = 1$ 对一切 $p \in S$ 成立）时，全局乘积守恒定律才强制新开一道前所未有的素数收缩通道，此时 $N$ 本身就是新素数。若 $S$ 换成任意有限素数集，集体失明仍足以迫使新通道出现，见证 $N_S$ 正是如此；反向则不再成立，例如 $S = \{2, 3, 5\}$ 时 $14$ 并非全盲，却仍需要 $7$ 号通道（`手工推导`）。
 
 ## 14.2 有理阿代尔乘积归元与素数对数线性无关
 
-在所钉 `trureturing` 冻结库中，上述全局模长守恒律以纯粹的有理有限乘积形态严格成立——它既不需要引入实数域 $\mathbb{R}$，也不需要构造 $p$-进完备域 $\mathbb{Q}_p$，所有因子都是既约正有理数，且除有限个素数外其余因子恒等于 $1$。所引两条声明都建立在 Mathlib 上，冻结记录列出的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
+在所钉 `trureturing` 冻结库中，上述全局模长守恒律以纯粹的有理有限乘积形态严格成立——它既不需要引入实数域 $\mathbb{R}$，也不需要构造 $p$-进完备域 $\mathbb{Q}_p$，所有因子都是既约正有理数，且除有限个素数外其余因子恒等于 $1$。所引两条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。声明把乘积写成一张有限素数表上的乘积，并且多证了一点：表中素数互不相同时，$|r|_\infty$ 与表上各 $|r|_p$ 的乘积等于 $1$，当且仅当表中含有每一个使 $|r|_p \neq 1$ 的素数。
 
-::: {.theorem #thm-ch14-adelic-product-formula title="有理数域的阿代尔乘积归元恒等式" lean="D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_norm_hasFiniteMulSupport"}
+::: {.theorem #thm-ch14-adelic-product-formula title="有理数域的阿代尔乘积归元恒等式" lean="D5/S3/Factorization/PrimeExponents/RatioProductFormula.finitely_many_sizes_differ_from_one D5/S3/Factorization/PrimeExponents/RatioProductFormula.product_is_one_iff_list_covers"}
 对任意非零有理数 $r \in \mathbb{Q}^\times$，仅有有限多个素数 $p \in \mathbb{P}$ 满足 $|r|_p \neq 1$，且其通常绝对值 $|r|_\infty := |r| \in \mathbb{Q}_{>0}$ 与全体素数指标下的 $p$-进范数 $|r|_p := \operatorname{padicNorm}(p, r) \in \mathbb{Q}_{>0}$ 的有限支集乘积精确归于 $1$：
 
 $$
@@ -31,7 +33,7 @@ $$
 :::
 
 ::: proof
-将非零有理数 $r$ 写成规范既约形式 $r = \operatorname{num}(r) / \operatorname{den}(r)$，其中 $\operatorname{num}(r) \in \mathbb{Z} \setminus \{0\}$ 且 $\operatorname{den}(r) \in \mathbb{N}_{>0}$。首先对任意正整数 $n \ge 1$，当素数 $p \nmid n$ 时 $v_p(n) = 0$ 故 $|n|_p = 1$，从而有限支集乘积收缩为有限集 $n.\mathrm{primeFactors}$ 上的普通连乘 $\prod_{p \mid n} p^{-v_p(n)} = \bigl(\prod_{p \mid n} p^{v_p(n)}\bigr)^{-1} = n^{-1}$；再由 $|-z|_p = |z|_p$ 将其推广至一切非零整数 $z \in \mathbb{Z} \setminus \{0\}$，得 $\prod_p^{\mathrm{fin}} |z|_p = |z|^{-1}$。最后利用 $p$-进范数对商的乘法性 $|r|_p = |\operatorname{num}(r)|_p / |\operatorname{den}(r)|_p$ 及有限支集乘积的商分配律，立得
+将非零有理数 $r$ 写成规范既约形式 $r = \operatorname{num}(r) / \operatorname{den}(r)$，其中 $\operatorname{num}(r) \in \mathbb{Z} \setminus \{0\}$ 且 $\operatorname{den}(r) \in \mathbb{N}_{>0}$。首先对任意正整数 $n \ge 1$，当素数 $p \nmid n$ 时 $v_p(n) = 0$ 故 $|n|_p = 1$，从而有限支集乘积收缩为 $n$ 的有限个素因子上的普通连乘 $\prod_{p \mid n} p^{-v_p(n)} = \bigl(\prod_{p \mid n} p^{v_p(n)}\bigr)^{-1} = n^{-1}$；再由 $|-z|_p = |z|_p$ 将其推广至一切非零整数 $z \in \mathbb{Z} \setminus \{0\}$，得 $\prod_p^{\mathrm{fin}} |z|_p = |z|^{-1}$。最后利用 $p$-进范数对商的乘法性 $|r|_p = |\operatorname{num}(r)|_p / |\operatorname{den}(r)|_p$ 及有限支集乘积的商分配律，立得
 
 $$
 |r|_\infty \prod_{p \in \mathbb{P}}^{\mathrm{fin}} |r|_p
@@ -255,7 +257,7 @@ $$
 5^L R(w) = M_{g_1} M_{g_2} \cdots M_{g_L} \;\equiv\; \Lambda(w)\, u_{g_1} v_{g_L}^\top \;\not\equiv\; 0 \pmod 5.
 $$
 
-然而当 $L \ge 1$ 时，$5^L I_3 \equiv 0 \pmod 5$。因此绝不可能有 $R(w) = I_3$！这不但严格证明了 $\langle A, B, C \rangle \cong F_3 \hookrightarrow \mathrm{SO}(3, \mathbb{Q})$，还同步证出整矩阵 $5^L R(w)$ 永远不能被 $5$ 整除——任何既约词的精确既约分母恒为 $5^L$，不存在一丝 $5$-进约分塌缩！
+这个同余式对一切非空词都成立，而 $\Lambda(w)$ 非零恰好等价于 $w$ 既约（冻结声明 [`scaled_rotation_rank_one`](lean:D5/S3/Quantum/AURICOmega/Hurwitz/WordRotationDenominator.scaled_rotation_rank_one)）。然而当 $L \ge 1$ 时，$5^L I_3 \equiv 0 \pmod 5$。因此绝不可能有 $R(w) = I_3$！这不但严格证明了 $\langle A, B, C \rangle \cong F_3 \hookrightarrow \mathrm{SO}(3, \mathbb{Q})$，还同步证出整矩阵 $5^L R(w)$ 永远不能被 $5$ 整除——任何既约词的精确既约分母恒为 $5^L$，不存在一丝 $5$-进约分塌缩！反过来，这个分母也认得出既约词：长度为 $L$ 的词 $w$（含空词）既约，当且仅当使 $d\,R(w)$ 为整数矩阵的自然数 $d$ 恰为 $5^L$ 的倍数（冻结声明 [`reduced_iff_exact_denominator`](lean:D5/S3/Quantum/AURICOmega/Hurwitz/WordRotationDenominator.reduced_iff_exact_denominator)）。
 :::
 
 下面的静态图把第 14.2 节的标量阿代尔乘积配平与刚刚由零公理定理 [@thm-ch14-reduced-word-non-scalar]、[@thm-ch14-reduced-words-adjoint-injective] 推出的模 $5$ 秩一自由群嵌入并置对照，直观展示素数如何一边在所有有理度量通道中把平直拉伸精确收回至 $1$，一边在有理旋转群 $\mathrm{SO}(3,\mathbb Q)$ 中沿 $S_5$ 展开为永不回撞的六度自由树 $F_3$。
@@ -318,7 +320,7 @@ $$
 :::
 
 ::: {.remark #rem-ch14-literature-and-model-boundary title="雅可比四平方和、赫维茨整环分解与阿代尔几何诠释的证据边界"}
-本章的证据按三层严格划界：[@thm-ch14-adelic-product-formula]、[@thm-ch14-prime-log-independence] 与 [@thm-ch14-six-axis-open-cover] 锚定于所钉 `trureturing` 经典阴影冻结声明，而 [@thm-ch14-lps-norm-five]、[@thm-ch14-hurwitz-mod5-splitting]、[@thm-ch14-reduced-word-non-scalar] 与 [@thm-ch14-reduced-words-adjoint-injective] 全部冻结于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`），完整覆盖模方 $5$ 六生成元、赫维茨十二射影单位核、$\mathrm{Mat}_2(\mathbb{F}_5)$ 秩一外积分裂、任意既约词的 $5$-本原性与非标量性，以及推出 $S_5$ 自由生成 $F_3 \hookrightarrow \mathrm{SO}(3, \mathbb{Q})$ 的双轴伴随单射定理（从单射到群嵌入的组合为 `手工推导`）；第 14.4 节在 $3\times 3$ 伴随表示 $\mathrm{Mat}_3(\mathbb{F}_5)$ 中的补充显式外积核验（[@ex-ch14-mod5-rank1-free-group]）以及字长表与比特高度率 $\frac{1}{2}\log_2 5$ 为完整初等代数论证（`手工推导`）；将素数解读为平直切线发散下的超度量曲率回收核属本书概念诠释（`MODEL`）。**文献结果，未在本书形式化**：正整数四平方和表法数 $r_4(n) = 8\sum_{4 \nmid d \mid n} d$ 源于 C. G. J. Jacobi（*Fundamenta Nova*, 1829）；极大四元整环 $\mathcal{H}(\mathbb{Z})$ 的带余除法与素元分解源于 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 1896, pp. 313–340）；绕两条垂直轴作等角旋转、转角余弦为有理数且不等于 $0, \pm\frac{1}{2}, \pm 1$ 时（$(3,4,5)$ 旋转的 $-\frac{3}{5}$ 即属此列），两旋转自由生成 $F_2$，这一定理属于 S. Świerczkowski（“A class of free rotation groups”, *Indag. Math.* (N.S.) **5**, 221–226, 1994, [doi:10.1016/0019-3577(94)90026-4](https://doi.org/10.1016/0019-3577%2894%2990026-4)），此处的陈述转引自 C. Radin 与 L. Sadun（“Subgroups of SO(3) Associated with Tilings”，推论 3 后的注，[arXiv:math/9601202](https://arxiv.org/abs/math/9601202)）；一般素数 $p \equiv 1 \pmod 4$ 的 $S_p$ 自由生成秩 $(p+1)/2$ 的自由群，见 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）。另需注意，[@thm-ch14-six-axis-open-cover] 的六条轴位于三维空间 $\mathbb{R}^3$ 并共享模方 $5$ 的 $(1, \pm 2)$ 整系数构型，它与四维四元数旋子集 $S_5 \subset \mathbb{Z}^4$ 分属不同维度载体，切勿混同。
+本章的证据按三层严格划界：[@thm-ch14-prime-log-independence] 与 [@thm-ch14-six-axis-open-cover] 锚定于所钉 `trureturing` 经典阴影冻结声明，而 [@thm-ch14-adelic-product-formula]、[@thm-ch14-lps-norm-five]、[@thm-ch14-hurwitz-mod5-splitting]、[@thm-ch14-reduced-word-non-scalar] 与 [@thm-ch14-reduced-words-adjoint-injective] 全部冻结于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`），完整覆盖有理乘积公式、模方 $5$ 六生成元、赫维茨十二射影单位核、$\mathrm{Mat}_2(\mathbb{F}_5)$ 秩一外积分裂、任意既约词的 $5$-本原性与非标量性，以及推出 $S_5$ 自由生成 $F_3 \hookrightarrow \mathrm{SO}(3, \mathbb{Q})$ 的双轴伴随单射定理（从单射到群嵌入的组合为 `手工推导`）；第 14.4 节在 $3\times 3$ 伴随表示 $\mathrm{Mat}_3(\mathbb{F}_5)$ 中的补充核验（[@ex-ch14-mod5-rank1-free-group]）里，整词的秩一同余、衔接标量乘积的非零判据与精确分母 $5^L$ 也引自冻结声明（严格端公理记录为 `[]`，官方端记有 `propext`），六枚整矩阵、三十六个衔接标量的逐项数值，以及字长表与比特高度率 $\frac{1}{2}\log_2 5$ 为完整初等代数论证（`手工推导`）；将素数解读为平直切线发散下的超度量曲率回收核属本书概念诠释（`MODEL`）。**文献结果，未在本书形式化**：正整数四平方和表法数 $r_4(n) = 8\sum_{4 \nmid d \mid n} d$ 源于 C. G. J. Jacobi（*Fundamenta Nova*, 1829）；极大四元整环 $\mathcal{H}(\mathbb{Z})$ 的带余除法与素元分解源于 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 1896, pp. 313–340）；绕两条垂直轴作等角旋转、转角余弦为有理数且不等于 $0, \pm\frac{1}{2}, \pm 1$ 时（$(3,4,5)$ 旋转的 $-\frac{3}{5}$ 即属此列），两旋转自由生成 $F_2$，这一定理属于 S. Świerczkowski（“A class of free rotation groups”, *Indag. Math.* (N.S.) **5**, 221–226, 1994, [doi:10.1016/0019-3577(94)90026-4](https://doi.org/10.1016/0019-3577%2894%2990026-4)），此处的陈述转引自 C. Radin 与 L. Sadun（“Subgroups of SO(3) Associated with Tilings”，推论 3 后的注，[arXiv:math/9601202](https://arxiv.org/abs/math/9601202)）；一般素数 $p \equiv 1 \pmod 4$ 的 $S_p$ 自由生成秩 $(p+1)/2$ 的自由群，见 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）。另需注意，[@thm-ch14-six-axis-open-cover] 的六条轴位于三维空间 $\mathbb{R}^3$ 并共享模方 $5$ 的 $(1, \pm 2)$ 整系数构型，它与四维四元数旋子集 $S_5 \subset \mathbb{Z}^4$ 分属不同维度载体，切勿混同。
 :::
 
 下面的短片沿本章主线走一遍：从每个素数一把尺，到六枚素旋子织出的自由树，再到六轴球面覆盖。

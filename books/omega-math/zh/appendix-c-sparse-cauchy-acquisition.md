@@ -1,6 +1,6 @@
 # 稀疏 Cauchy 采集与单重性三次精度 {#sec-om-appc-sparse-cauchy}
 
-[C.2 的完整 Cauchy 矩阵](appendix-c.md#sec-om-appc-sign-certificate)保留的信息多于一个观测图。本节先比较两锚点平方模与稀疏复三角形读数，再比较完整迹 resolvent 的采集方式：后者把未知谱值放在 Cauchy 矩阵的列中，以复探针作为行。以下均为**手工推导，未经 Lean 检查**。图观测部分固定 $n\ge3$、$\alpha>0$ 及完整的带标签实出现列表 $\lambda_0,\ldots,\lambda_{n-1}$，允许重复。在观测边上取
+[C.2 的完整 Cauchy 矩阵](appendix-c.md#sec-om-appc-sign-certificate)保留的信息多于一个观测图。本节先比较两锚点平方模与稀疏复三角形读数，再比较完整迹 resolvent 的采集方式：后者把未知谱值放在 Cauchy 矩阵的列中，以复探针作为行。除逐处给出的冻结引用外，以下均为**手工推导**。其中关于行列式与差商的声明在任意交换环上成立（载体取在最低宇宙层，即 Lean 中的 `Type`），关于距离与窗口的声明只处理有理位置与有理报告，陈述时先通分为整数位置。这些声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端在商式行列式与差商恒等式两条上也记为 `[]`，其余各条记有 `propext`。图观测部分固定 $n\ge3$、$\alpha>0$ 及完整的带标签实出现列表 $\lambda_0,\ldots,\lambda_{n-1}$，允许重复。在观测边上取
 
 $$
 C_{ij}=\frac{\alpha}{\alpha-i(\lambda_i-\lambda_j)},\qquad Z_{ij}=u_iC_{ij}\overline{u_j},\qquad |u_i|=1.
@@ -20,13 +20,13 @@ t_i&=\frac{D_{pi}+d-D_{qi}}{2d}\quad(i\ne p,q),\\
 \end{aligned}
 $$
 
-证明是展开平方：置 $b=\lambda_q-\lambda_p$、$x=\lambda_i-\lambda_p$，分子为 $x^2+b^2-(x-b)^2=2bx$，故 $t_i=x/b$，包括两个锚点。所有带标签的碰撞类由此恢复，无须平方根。同读数的另一真实源具有相同的 $d,t_i$，锚点差只能为 $b$ 或 $-b$，所以恰相差平移或反射。平方模不能选择定向；若有第三个不同值，C.2 循环积公式中的三角形 $T_{pqi}$ 的虚部非零，额外知道其符号即可选定定向。这里不声称边数最优。
+证明是展开平方：置 $b=\lambda_q-\lambda_p$、$x=\lambda_i-\lambda_p$，分子为 $x^2+b^2-(x-b)^2=2bx$，故 $t_i=x/b$，包括两个锚点。所有带标签的碰撞类由此恢复，无须平方根。同读数的另一真实源具有相同的 $d,t_i$，锚点差只能为 $b$ 或 $-b$，所以恰相差平移或反射。源值为有理数时，[两锚点给出全部平方距离](lean:D5/S3/Geometry/Distances/LineAnchorDistances.distances_from_two_anchors)，以及[源唯一到平移或反射](lean:D5/S3/Geometry/Distances/LineAnchorDistances.positions_up_to_shift_and_reflection)，都已由 Lean 验证。平方模不能选择定向；若有第三个不同值，C.2 循环积公式中的三角形 $T_{pqi}$ 的虚部非零，额外知道其符号即可选定定向。这里不声称边数最优。
 
 因此，有至少三个不同值时，同轨道的源恰相差共同平移；至多两个不同值时，反射也在同一轨道，因为全部三角形均实且模不变，根三角形判据适用。全相等情形亦包括在内。已有冻结声明 [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)针对某一行没有零元素的 Hermitian 矩阵：它可重相位为实矩阵，当且仅当全部三点循环积为实；这里的手工特化是：Cauchy 源可如此重相位，当且仅当至多有两个不同值。本节与 C.2 的定量界不属于该声明。
 
 这也给出精确源成员判据。对候选的逐元素非零 Hermitian 单位对角 $Z$，先对 $|Z_{ij}|^2$ 应用[C.2 的中心化秩一距离判据](appendix-c.md#sec-om-appc-sign-certificate)；若通过，重建源的两个可能定向，再逐项比较根三角形。至少一个定向通过，当且仅当 $Z$ 属于某个真实源轨道。近似满足等式不提供带噪稳定重建。
 
-**连通树仍会丢失碰撞信息。** 在任意至少三个顶点的树上选路径 $p-v-q$，给互异源在三点赋值 $0,1,2$，其余点赋不同且避开这三值的整数。删边 $vq$ 后，把含 $q$ 的分量内所有源值改为 $2-\lambda_i$。分量内边长不变，唯一跨边 $vq$ 的长度也不变，却有 $\nu_p=\nu_q=0$。两源的观测平方模完全相同。复边读数也不能补救未知的顶点一致相位：对等模非零 Hermitian 边场 $Z,W$，从根相位一递归取 $\overline{u_w}=Z_{vw}/(u_vW_{vw})$；每个比值模为一，树无额外环约束，故全部观测边满足 $Z_{vw}=u_vW_{vw}\overline{u_w}$。例如 $\alpha=1$、$\lambda=(0,1,2)$、$\nu=(0,1,0)$，在边 $01,12$ 上用 $U=\operatorname{diag}(1,1,i)$ 即得相等。仅观测限制等价；完整 Cauchy 矩阵的秩不同。校准相位时，连通树可从复元素恢复有符号间距，属于另一信息模型。
+**连通树仍会丢失碰撞信息。** 在任意至少三个顶点的树上选路径 $p-v-q$，给互异源在三点赋值 $0,1,2$，其余点赋不同且避开这三值的整数。删边 $vq$ 后，把含 $q$ 的分量内所有源值改为 $2-\lambda_i$。分量内边长不变，唯一跨边 $vq$ 的长度也不变，却有 $\nu_p=\nu_q=0$。两源的观测平方模完全相同。[每棵至少有三个顶点的树，都有这样一对整数源](lean:D5/S3/Geometry/Distances/LineAnchorDistances.tree_distances_hide_repetition)：一个各值互异，一个有重复，而沿每条边的平方距离相同。复边读数也不能补救未知的顶点一致相位：对等模非零 Hermitian 边场 $Z,W$，从根相位一递归取 $\overline{u_w}=Z_{vw}/(u_vW_{vw})$；每个比值模为一，树无额外环约束，故全部观测边满足 $Z_{vw}=u_vW_{vw}\overline{u_w}$。例如 $\alpha=1$、$\lambda=(0,1,2)$、$\nu=(0,1,0)$，在边 $01,12$ 上用 $U=\operatorname{diag}(1,1,i)$ 即得相等。仅观测限制等价；完整 Cauchy 矩阵的秩不同。校准相位时，连通树可从复元素恢复有符号间距，属于另一信息模型。
 
 ## 稀疏三角形恢复有向坐标
 
@@ -137,11 +137,13 @@ $$
 \lambda=\delta(0,1,2,3,-1),\qquad\nu=\delta(0,1,2,-3,1),\qquad\delta>0.
 $$
 
-第一源单重，最小间距为 $\delta$；第二源重复出现 $\delta$。六条观测边的平方模全部精确相同。第二个三角形被反射，其循环积互为共轭，且
+第一源单重，最小间距为 $\delta$；第二源重复出现 $\delta$。[六条观测边上的平方距离全部相同](lean:D5/S3/Geometry/Distances/LineAnchorDistances.triangle_distances_hide_repetition)，平方模因此也精确相同。第二个三角形被反射，其循环积互为共轭，且
 
 $$
 \operatorname{Im}T_{034}(\lambda)=-\frac{12\alpha^3\delta^3}{D},\qquad D=(\alpha^2+9\delta^2)(\alpha^2+16\delta^2)(\alpha^2+\delta^2).
 $$
+
+$\alpha,\delta$ 为有理数时，算出虚部的一步是[冻结声明](lean:D5/S3/Geometry/Distances/LineAnchorDistances.triangle_orientation_of_third_order)：沿第二个三角形把三个因子 $\alpha+i(\lambda_k-\lambda_l)$ 相乘，两源的虚部分别为 $-12\delta^3$ 与 $12\delta^3$，实部相同；$0\le\delta\le\alpha/4$ 时还有 $\alpha^6\le D\le\tfrac{425}{128}\alpha^6$。
 
 记 $d_G(\lambda,\nu)$ 为对第二源施加对角酉重相位后，六条边复元素最大差的下确界。模至多一的三因子乘积逐项相减，给出下界 $d_G\ge2|\operatorname{Im}T_{034}|/3$。上界取 $u_0=1$、$u_j=\overline{C(\lambda)_{0j}/C(\nu)_{0j}}$。根边等模使这些相位模为一，四条根边完全对齐。标签 $1,2$ 的相位为一，故边 $12$ 亦相同。仅边 $34$ 有残差；三角形乘积之差除以共同根边乘积，得
 
@@ -231,7 +233,7 @@ G=\begin{pmatrix}W&f^*\\f&K\end{pmatrix},\qquad
 V_{ij}=\frac1{\lambda_j-z_i}.
 $$
 
-直接相减给出 $K=V\operatorname{diag}(w_j)V^*$。给 $V$ 添加常数首行 $1$ 得矩阵 $B$，则 $G=B\operatorname{diag}(w_j)B^*$。特别地 $K_{ii}=\operatorname{Im}f_i/\operatorname{Im}z_i$，且
+[直接相减](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.weighted_quotients_divided_difference)给出 $K=V\operatorname{diag}(w_j)V^*$。给 $V$ 添加常数首行 $1$ 得矩阵 $B$，则 $G=B\operatorname{diag}(w_j)B^*$。特别地 $K_{ii}=\operatorname{Im}f_i/\operatorname{Im}z_i$，且
 
 $$
 \operatorname{rank}K=\min(q,r),\qquad
@@ -240,7 +242,7 @@ $$
 
 秩公式不预设未知支撑已分离可测。为证明它，取 $Q(x)=\prod_{i=1}^q(x-z_i)$。$B$ 的第 $j$ 列乘以非零数 $Q(\lambda_j)$ 后，各行成为 $Q(x)$ 及 $Q(x)/(x-z_i)$ 在支撑处的取值。后 $q$ 个多项式次数小于 $q$，且在 $z_k$ 处求值只留下第 $k$ 个，其值为 $Q'(z_k)\ne0$；它们线性无关。加上首一 $q$ 次多项式 $Q$，得到次数至多 $q$ 的一组基。在 $q+1$ 个互异实点求值可逆，因为非零的至多 $q$ 次多项式不能有 $q+1$ 个根。支撑更少时仅取常数行及所需探针行，支撑更多时取任意 $q+1$ 列。正权的 Gram 分解保持秩。去掉常数行后，同样清分母证明普通 Cauchy 秩公式；$q=0$ 时 $G=[W]$。
 
-当 $r=q+1$ 时，还得到明确的行列式
+当 $r=q+1$ 时，还得到[明确的行列式](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.bordered_weighted_determinant)
 
 $$
 \det G=
@@ -249,7 +251,7 @@ $$
      {\displaystyle\prod_{i,j}|\lambda_j-z_i|^2}.
 $$
 
-常数可由上述多项式基算出：后 $q$ 行的系数行列式模方为探针 Vandermonde 模方，因为在全部 $z_i$ 求值时成为对角矩阵，其行列式是 $\prod_iQ'(z_i)$；除以求值 Vandermonde 后，模方恰为 $\prod_{i<k}|z_i-z_k|^2$。首一最高次行贡献模一，支撑求值贡献实 Vandermonde 平方，清列分母给出分母。空乘积也包括在内。
+常数可由上述多项式基算出：后 $q$ 行的系数行列式模方为探针 Vandermonde 模方，因为在全部 $z_i$ 求值时成为对角矩阵，其行列式是 $\prod_iQ'(z_i)$；除以求值 Vandermonde 后，模方恰为 $\prod_{i<k}|z_i-z_k|^2$。首一最高次行贡献模一，支撑求值贡献实 Vandermonde 平方，清列分母给出分母。空乘积也包括在内。所引声明在交换环上对两组探针 $z_i$、$z_i'$ 陈述，要求各 $\lambda_j-z_i$ 与 $\lambda_j-z_i'$ 可逆，这里取 $z_i'=\overline{z_i}$。没有常数行而 $r=q$ 时，$\det V$ 就是 [Cauchy 行列式](lean:D5/S3/LinearAlgebra/Matrix/WeightedGramDeterminants.quotient_matrix_determinant)。
 
 现在要求源是完整的 $M\ge1$ 次出现计数测度，权为正整数且 $W=M$。用 $q=M-1$ 个探针，$G$ 为 $M$ 阶半正定矩阵，所以
 
@@ -600,7 +602,7 @@ $$
 
 ### 自适应二分：只细分尚未通过的窗口 {#sec-om-appc-adaptive-scalar-certificate}
 
-预定网格在没有峰的地方也付出细网格成本。上峰证书却允许先查询宽窗口，只把尚未通过的窗口一分为二。以下是完整的**手工推导，未经 Lean 检查**。源仍为完整有限实出现列表 $\lambda_1,\ldots,\lambda_N$，每次权重一，允许重复及 $N=0$；$N$ 不是算法输入。测试闭区间 $I=[A,B]$，宽 $W=B-A>0$。每次查询返回实报告 $\widehat U$ 及已证明的误差 $e$，满足
+预定网格在没有峰的地方也付出细网格成本。上峰证书却允许先查询宽窗口，只把尚未通过的窗口一分为二。以下是完整的**手工推导**；数据为有理数时，其中的可靠性与给定深度时的两种结局另由 Lean 验证，见逐处的链接，无界深度的终止、深度界与查询计数仍是手工推导。源仍为完整有限实出现列表 $\lambda_1,\ldots,\lambda_N$，每次权重一，允许重复及 $N=0$；$N$ 不是算法输入。测试闭区间 $I=[A,B]$，宽 $W=B-A>0$。每次查询返回实报告 $\widehat U$ 及已证明的误差 $e$，满足
 
 $$
 |\widehat U-U_h(c)|\le e,\qquad 0\le e\le\frac1{10}.
@@ -612,9 +614,9 @@ $$
 \widehat U+e<\frac85
 $$
 
-时接受该窗口；否则以两个闭半窗替代它。所有窗口都接受后返回“$I$ 内单重”。也可给定有限深度预算：最深层仍有未通过窗口就返回“无结论”。有理端点、报告及误差界使窗口、探针与严格比较均为有理运算；实际变换读数仍由采集契约供应。
+时接受该窗口；否则以两个闭半窗替代它。所有窗口都接受后返回“$I$ 内单重”。也可给定有限深度预算，过程便总会结束：[要么 $I$ 的每个位置都落在某个接受窗口中，要么最深层有一个窗口未被接受](lean:D5/S3/Analysis/PeakWindowBisection.halving_ends_with_cover_or_refusal)，后一情形返回“无结论”。有理端点、报告及误差界使窗口、探针与严格比较均为有理运算；实际变换读数仍由采集契约供应。
 
-**可靠性与端点。** $J$ 内每次出现都有 $|\lambda-c|\le\ell/2$，故对 $U_\ell(c)$ 至少贡献 $4/5$。两次出现，不论其值相等还是不同，都迫使 $U_\ell(c)\ge8/5$。于是每个接受窗口至多含一次出现，按完整列表计重数。有限接受覆盖排除 $I$ 中任何重复值；只有另知全源支撑在 $I$ 内，才认证全源单重性。两个闭半窗在中点重叠不会破坏覆盖或推论：单次出现可被两窗覆盖，重复端点却不能落在任何接受窗口中。
+**可靠性与端点。** $J$ 内每次出现都有 $|\lambda-c|\le\ell/2$，故对 $U_\ell(c)$ 至少贡献 $4/5$。两次出现，不论其值相等还是不同，都迫使 $U_\ell(c)\ge8/5$。于是[每个接受窗口至多含一次出现](lean:D5/S3/Analysis/PeakWindowBisection.at_most_one_occurrence)，按完整列表计重数。[有限接受覆盖排除 $I$ 中任何重复值](lean:D5/S3/Analysis/PeakWindowBisection.successful_run_excludes_repetition)；只有另知全源支撑在 $I$ 内，才认证全源单重性。两个闭半窗在中点重叠不会破坏覆盖或推论：单次出现可被两窗覆盖，重复端点却不能落在任何接受窗口中。
 
 严格不等式还保护更强的“窗内至多一次”不变量：恰有两次出现分别位于窗口两端时，精确读数等于 $8/5$，不能接受。未通过不是重根证据，因为两个不同近值也可失败。单位正出现、完整读数及已证明误差仍不可省略。
 

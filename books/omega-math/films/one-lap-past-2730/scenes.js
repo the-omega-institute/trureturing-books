@@ -5,7 +5,7 @@
      sum       777 + 2026 and 2 · 3 · 5 · 7 · 13 = 2730 (computed here).
      split     the third pair of example ex-om-appd-crt-three-pairs: the residue tuples and their channelwise sum.
      glue      the switches of example ex-om-appd-crt-ring-iso and the reconstruction 19183 = 7 · 2730 + 73 (computed
-               here); part 1 of thm-om-appd-crt-gluing (LEAN, finite_crt_gluing).
+               here); part 1 of thm-om-appd-crt-gluing (LEAN, finite_gluing).
      lap       2803 = 2730 + 73 has the residue tuple of 73 (computed here); 73 < 777 shows that a lap was passed.
      limbs     example ex-om-appd-limb-worked: the limbs 820, 2616, 405, 49 of 10¹² (computed here); no carry between
                channels, carries between limbs, as the end of sec-om-appd-limb-expansion says.
@@ -14,7 +14,7 @@
    window.FILM_ERRORS, which stops the render. */
 'use strict';
 
-const LAP_LEAN = 'D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing';
+const LAP_LEAN = 'D5/S3/Arith/EuclideanDivision/CongruenceSystems.finite_gluing';
 
 /* ---------------- exact integer arithmetic (all numbers on screen come from here) ---------------- */
 const PR = [2, 3, 5, 7, 13], M = PR.reduce((s, p) => s * p, 1), A = 777, B = 2026, SUM = A + B;

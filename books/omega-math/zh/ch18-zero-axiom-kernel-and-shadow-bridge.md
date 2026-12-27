@@ -14,7 +14,7 @@
    - 在严格后端 `OmegaInit` $+$ `OmegaMath` 两个库根的导入闭包中，每个源文件均以 `module` 与 `prelude` 开篇，彻底关闭对官方 `Init` 的隐式导入，审计也拒收闭包内任何指向官方 `Init` 的导入；`Omega.Nat`、`Omega.Int`、`Omega.Ratio` 与 `Omega.IntRatio` 用正分母前驱存储有限比值、以交叉相乘定义等价 `IntRatio.Equivalent` 并将零分母传递为 `undefined`，全程不触碰任何商类型公理 `Quot.sound`；
    - 基于 `Init` 的反射算例用最大公约数约分 `QRat` 整数对。本节原型的 `ProjTernion` 存储四个原始整数，包含零元组和未约分的倍数。第 3 章对非零射线除去公因子并令首个非零分量为正，由此取得 `CanonProjTernion` 的规范代表。
 2. **第 1 层 · 用类型类字段表达模型定律**
-   第 1 章的 `OmegaSpace` 示意接口列出三元消去律、结合律，以及读数的自反性、对称性和左右不变性。完整的 AXIOM-Ω 模型还须给出读数分离性、非负性、格拉姆正性、可趋零性与非交换见证，并指定判断最小性的比较类。第 3 章在规范代表上给出手工推导。姊妹卷的 `QRat` 原型核验有限个算例的合取。要构造 `OmegaSpace` 实例，还须给出各全称字段的证明。
+   第 1 章的 `OmegaSpace` 示意接口列出三元消去律、结合律，以及读数的自反性、对称性和左右不变性。完整的 AXIOM-Ω 模型还须给出读数分离性、非负性、格拉姆正性、可趋零性与非交换见证，并指定判断最小性的比较类。规范代表上的唯一性、封闭性、消去律与结合律已有冻结声明（[`canonical_representative_unique`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CanonicalRay.canonical_representative_unique)、[`canonical_triad_laws`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CanonicalRay.canonical_triad_laws)），读数的各项性质仍是第 3 章的手工推导。姊妹卷的 `QRat` 原型核验有限个算例的合取。要构造 `OmegaSpace` 实例，还须给出各全称字段的证明。
 3. **第 2 层：通往 `Mathlib` 的单向阴影函子 $\Pi_{\mathbb{R}} : \mathbf{OmegaMath} \to \mathbf{Mathlib}$**：
    例如，严格端的圆周定理证明整数比值的恒等式，`OmegaShadowBridge` 再将其传递到实数上。附录 A 给出核心定理的严格端与官方端公理记录，以及桥接定理的官方端记录。
 

@@ -18,11 +18,11 @@
   ],
   "lean": [
     "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity",
-    "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape",
-    "D5/S1/Depth/ContinuedFractions/FiniteRationalConvergentsLength.convergents_length_log",
-    "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant",
-    "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime",
-    "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound",
+    "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos",
+    "D5/S3/Arith/ContinuedFractions/RationalExpansion.convergent_length_bounds",
+    "D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_product",
+    "D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_coprime",
+    "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff",
     "D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound"
   ],
   "outputs": {

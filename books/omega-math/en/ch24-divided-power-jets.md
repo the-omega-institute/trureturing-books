@@ -27,30 +27,32 @@ $$
 Write $\eta:=(0,1,0)$ and identify $c\in R$ with $(c,0,0)$. The set of all second-order jets is denoted $\mathcal{J}_2(R)$.
 :::
 
-The cited `Jet` is the jet of arbitrary order $n$, taken here with $n=2$, and `Jet.increment` is $\eta$; general $n$ appears in [Section 24.3](#sec-om-appd-jets-taylor). `Jet.instAdd` and `Jet.instMul` are the componentwise addition and the truncated Cauchy product, and the two rules in the box are these written out for $n=2$; the embedding of constants comes from the same module. That module is built on Mathlib, has no strict-side record and is not counted as axiom-free: of the four definitions cited on the box, the rows of `Jet`, `Jet.increment` and the addition list no axioms, and the row of the multiplication lists the three standard ones.
+The cited `Jet` is the jet of arbitrary order $n$, taken here with $n=2$, and `Jet.increment` is $\eta$; general $n$ appears in [Section 24.3](#sec-om-appd-jets-taylor). `Jet.instAdd` and `Jet.instMul` are the componentwise addition and the truncated Cauchy product, and the two rules in the box are these written out for $n=2$; the embedding of constants comes from the same module. That module is built on Mathlib, has no strict-backend record and is not counted as axiom-free: of the four definitions cited on the box, the rows of `Jet`, `Jet.increment` and the addition list no axioms, and the row of the multiplication lists the three standard ones. `OmegaMath` has jets of arbitrary order as well, and [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule] are stated for them. With $n=2$, keeping the first three coefficients gives exactly the triples of the box, and addition, multiplication, constants and $\eta$ correspond one by one ([`order_two_jets_are_second_order_jets`](lean:D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.order_two_jets_are_second_order_jets), with the axiom record `[]` in both backends).
 
 The multiplication rule involves only addition and multiplication, never division, so nothing in it has to change with the coefficient ring.
 
-::: {.remark #rem-om-appd-jet-ring title="The second-order jet ring over an arbitrary commutative ring (manual derivation)"}
+::: {.remark #rem-om-appd-jet-ring title="The second-order jet ring over an arbitrary commutative ring"}
 Let $R$ be a commutative ring with identity. The addition and multiplication of [@def-om-appd-second-order-jets] make $\mathcal{J}_2(R)$ a commutative ring with zero $(0,0,0)$ and identity $(1,0,0)$, and
 
 $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
 
-This ring is the ring of truncated polynomials: fixing the elements of $R$ and sending $T$ to $\eta$ gives a ring isomorphism
+Lean verifies these statements ([`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws), with the axiom record `[]` in both backends). The same declaration shows that two constants are equal as jets if and only if they are equal in $R$. The cited declarations define a jet directly by its three coefficients, with the same formulas for addition and multiplication as [@def-om-appd-second-order-jets].
+
+This ring is the ring of truncated polynomials: fixing the elements of $R$ and sending $T$ to $\eta$ gives a ring isomorphism (manual derivation)
 
 $$
 R[T]/(T^3)\;\cong\;\mathcal{J}_2(R).
 $$
 
-The argument runs as follows. Consider the map that keeps only the first three coefficients,
+The argument for the isomorphism runs as follows. Consider the map that keeps only the first three coefficients,
 
 $$
 \pi\colon R[T]\to\mathcal{J}_2(R),\qquad \pi\Bigl(\sum_kc_kT^k\Bigr)=(c_0,c_1,c_2).
 $$
 
-It preserves addition, is surjective, and satisfies $\pi(1)=(1,0,0)$. The $n$-th coefficient of a product of two polynomials is $\sum_{i+j=n}c_id_j$; for $n\le2$ it uses only the first three coefficients of each factor, and written out it is exactly the three slots of the definition, so $\pi(fg)=\pi(f)\pi(g)$. Associativity, commutativity, distributivity and the identity law are equations that hold in $R[T]$. Choose preimages of the given triples and carry each equation across by $\pi$; it then holds in $\mathcal{J}_2(R)$.
+It preserves addition, is surjective, and satisfies $\pi(1)=(1,0,0)$. The $n$-th coefficient of a product of two polynomials is $\sum_{i+j=n}c_id_j$; for $n\le2$ it uses only the first three coefficients of each factor, and written out it is exactly the three slots of the definition, so $\pi(fg)=\pi(f)\pi(g)$. This also makes the ring laws plain. Associativity, commutativity, distributivity and the identity law are equations that hold in $R[T]$. Choose preimages of the given triples and carry each equation across by $\pi$; it then holds in $\mathcal{J}_2(R)$.
 
 The kernel of $\pi$ consists of the polynomials with $c_0=c_1=c_2=0$, which are precisely the multiples of $T^3$, so $\ker\pi=(T^3)$, and the first isomorphism theorem gives the stated isomorphism. Finally, $\pi(T)=\eta$ yields $\eta^3=\pi(T^3)=0$, and the image of $a_0+a_1T+a_2T^2$ yields the second identity.
 :::
@@ -141,16 +143,16 @@ $$
 **The third slot reads $21$, exactly half of the second derivative $42$.** Substitute $2+\eta$ into $P=X^4-3X^2+5X+7$. The three groups of bars add up the terms in front of $1$, $\eta$ and $\eta^2$, with cyan added and magenta subtracted. The three violet bars are the sums $21,25,21$: the value, the first derivative and the second divided-power derivative ([@ex-om-appd-quartic-jet], [@def-om-appd-second-divided-derivative]). The separate bar on the right is the second derivative $P''(2)=42$, stacked from two blocks of $21$. The dashed line shows that the third slot is as tall as one block.
 :::
 
-Replace "choose two of the $m$ factors" by "choose $k$ of them" and the same bookkeeping still works. For a natural number $k$, let the **divided-power derivative of order $k$**, $P\mapsto P^{[k]}$, be the additive map that sends $cX^m$ to $\binom mk c\,X^{m-k}$, and to zero when $m<k$. Thus $P^{[0]}=P$ and $P^{[1]}=P'$, and $k=2$ is [@def-om-appd-second-divided-derivative]. The theorems [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule] below are stated for Mathlib's [`Polynomial.hasseDeriv`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Polynomial/HasseDeriv.lean#L60), which is defined by exactly this formula. It is a definition of Mathlib, not a frozen declaration. Jets keep correspondingly more slots. Not even subtraction is needed here, so the coefficients may come from a commutative semiring $R$, which is like a commutative ring with identity except that negatives need not exist; the natural numbers $\mathbb{N}$ are an example. A **jet of order $n$** over $R$ is $a=(a_0,\dots,a_n)$. Addition is componentwise, and multiplication is the Cauchy product truncated at degree $n$:
+Replace "choose two of the $m$ factors" by "choose $k$ of them" and the same bookkeeping still works. For a natural number $k$, let the **divided-power derivative of order $k$**, $P\mapsto P^{[k]}$, be the additive map that sends $cX^m$ to $\binom mk c\,X^{m-k}$, and to zero when $m<k$. Thus $P^{[0]}=P$ and $P^{[1]}=P'$, and $k=2$ is [@def-om-appd-second-divided-derivative]. The theorems [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule] below are stated for the divided-power derivative of `OmegaMath`, whose coefficient in degree $i$ is exactly $\binom{i+k}{k}c_{i+k}$ ([`derivative_coefficients`](lean:D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule.derivative_coefficients)). Jets keep correspondingly more slots. Not even subtraction is needed here, so the coefficients may come from a commutative semiring $R$, which is like a commutative ring with identity except that negatives need not exist; the natural numbers $\mathbb{N}$ are an example. A **jet of order $n$** over $R$ is $a=(a_0,\dots,a_n)$. Addition is componentwise, and multiplication is the Cauchy product truncated at degree $n$:
 
 $$
 (ab)_k=\sum_{i=0}^{k}a_i\,b_{k-i}\qquad(0\le k\le n).
 $$
 
-A subscript on a jet always takes the coefficient in that degree. The set of all jets of order $n$ is denoted $\mathcal{J}_n(R)$. An element $r\in R$ is identified with the jet whose constant term is $r$ and whose other terms are zero, and $\eta$ is the jet with a $1$ in degree one and zeros elsewhere (for $n=0$ there is no degree one, and $\eta=0$). When $R$ is a ring and $n=2$, this is [@def-om-appd-second-order-jets].
+A subscript on a jet always takes the coefficient in that degree. The set of all jets of order $n$ is denoted $\mathcal{J}_n(R)$ and is again a commutative semiring ([`jet_semiring`](lean:D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.jet_semiring)). An element $r\in R$ is identified with the jet whose constant term is $r$ and whose other terms are zero, and $\eta$ is the jet with a $1$ in degree one and zeros elsewhere (for $n=0$ there is no degree one, and $\eta=0$). When $R$ is a ring and $n=2$, this is [@def-om-appd-second-order-jets].
 
-::: {.theorem #thm-om-appd-jet-taylor title="Jet substitution of any order reads the divided-power derivatives" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_increment D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_jet D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"}
-Let $R$ be a commutative semiring, $n\in\mathbb{N}$ and $P\in R[X]$. All evaluations below take place in $\mathcal{J}_n(R)$, and $k$ ranges over $0\le k\le n$.
+::: {.theorem #thm-om-appd-jet-taylor title="Jet substitution of any order reads the divided-power derivatives" lean="D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.increment_substitution D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.jet_substitution_iff"}
+Let $R$ be a commutative semiring and $n\in\mathbb{N}$, and let $P$ range over $R[X]$. All evaluations below take place in $\mathcal{J}_n(R)$, and $k$ ranges over $0\le k\le n$.
 
 1. **At the increment**, the coefficient of $P$ in degree $k$ is read:
 
@@ -158,11 +160,13 @@ Let $R$ be a commutative semiring, $n\in\mathbb{N}$ and $P\in R[X]$. All evaluat
    P(\eta)_k=\operatorname{coeff}_k(P).
    $$
 
-2. **At an arbitrary jet**: let $r\in R$ and $d\in\mathcal{J}_n(R)$ with $d_0=0$. Then
+2. **At an arbitrary jet**: let $d\in\mathcal{J}_n(R)$. The equation
 
    $$
-   P(r+d)_k=\sum_{j=0}^{k}P^{[j]}(r)\,(d^{\,j})_k .
+   P(r+d)_k=\sum_{j=0}^{k}P^{[j]}(r)\,(d^{\,j})_k
    $$
+
+   holds for all $P$, all $r\in R$ and all $0\le k\le n$ if and only if $d_0=0$.
 
 3. **Taylor readout**: for every $x\in R$,
 
@@ -172,12 +176,12 @@ Let $R$ be a commutative semiring, $n\in\mathbb{N}$ and $P\in R[X]$. All evaluat
 :::
 
 ::: {.proof}
-The map $R[X]\to\mathcal{J}_n(R)$ that keeps the first $n+1$ coefficients preserves addition, multiplication and constants, and sends $X$ to $\eta$. It is therefore evaluation at $\eta$, which is part 1. Translate $P$ to $P(X+r)$; by the binomial expansion, its coefficient in degree $j$ is exactly $P^{[j]}(r)$. Now evaluate at $d$. Since $d$ has no constant term, $d^{\,j}$ starts only in degree $j$, so the coefficient in degree $k$ receives contributions only from $j\le k$, which is part 2. Applying part 1 to the translated polynomial gives part 3. The full proof is checked by the Lean kernel.
+The map $R[X]\to\mathcal{J}_n(R)$ that keeps the first $n+1$ coefficients preserves addition, multiplication and constants, and sends $X$ to $\eta$. It is therefore evaluation at $\eta$, which is part 1. Translate $P$ to $P(X+r)$; by the binomial expansion, its coefficient in degree $j$ is exactly $P^{[j]}(r)$. If $d_0=0$, then $d^{\,j}$ starts only in degree $j$, so on evaluating at $d$ the coefficient in degree $k$ receives contributions only from $j\le k$, which is the equation of part 2. Conversely, for $P=X$, $r=0$ and $k=0$ the left side is $d_0$ and the right side is $0$, so if the equation holds for all $P$ and $r$, then $d_0=0$. Applying part 1 to the translated polynomial gives part 3. The full proof is checked by the Lean kernel.
 :::
 
-Part 2 in fact covers every jet: given $v$, take $r=v_0$ and let $d$ be $v$ with its constant term replaced by zero, so that $v=r+d$. The condition $d_0=0$ cannot be dropped: for $P=X$ and $k=0$ the left side is $r+d_0$ and the right side is $r$.
+Part 2 in fact covers every jet: given $v$, take $r=v_0$ and let $d$ be $v$ with its constant term replaced by zero, so that $v=r+d$.
 
-Take $n=2$ to return to three slots. For $v=(v_0,v_1,v_2)$ we have $d=(0,v_1,v_2)$ and $d^2=(0,0,v_1^2)$, hence
+Take $n=2$ to return to three slots. For $v=(v_0,v_1,v_2)$ we have $d=(0,v_1,v_2)$ and $d^2=(0,0,v_1^2)$, hence ([`order_two_substitution`](lean:D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.order_two_substitution))
 
 $$
 P(v)=\bigl(P(v_0),\;P'(v_0)\,v_1,\;P'(v_0)\,v_2+P^{[2]}(v_0)\,v_1^2\bigr),
@@ -195,7 +199,7 @@ The third component of the jet is therefore always $P^{[2]}$; "half the second d
 
 Compositions can be read in the same way. Substitute $X+\eta$ into $Q$ first, and then substitute the resulting jet into $P$. The higher part of the inner jet consists of the divided-power derivatives of $Q$, and the outer substitution collects coefficients from its powers.
 
-::: {.theorem #thm-om-appd-hasse-chain-rule title="Chain rule for divided-power derivatives of any order" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.hasseDeriv_comp_eq_sum"}
+::: {.theorem #thm-om-appd-hasse-chain-rule title="Chain rule for divided-power derivatives of any order" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule.chain_rule"}
 Let $R$ be a commutative semiring, $P,Q\in R[X]$ and $k\in\mathbb{N}$. In $R[X]$,
 
 $$
@@ -209,7 +213,7 @@ where $T$ is a new indeterminate over the coefficient ring $R[X]$ and $\operator
 Work with coefficients in $R[X]$ and substitute $X+\eta$ into $P\circ Q$ in the jets of order $k$. Substituting directly, part 3 of [@thm-om-appd-jet-taylor] shows that the coefficient in degree $k$ is $(P\circ Q)^{[k]}$. Substituting into $Q$ first gives a jet with constant term $Q$ and higher part $\sum_{i=1}^kQ^{[i]}\eta^i$; substituting that into $P$, part 2 reads off the right side. Both orders produce the same jet. The full proof is checked by the Lean kernel.
 :::
 
-No factorial appears in a denominator, so characteristic $2$ is no exception. For $k=2$ and $k=3$,
+No factorial appears in a denominator, so characteristic $2$ is no exception. For $k=2$ and $k=3$ it reads ([`chain_rule_low_orders`](lean:D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule.chain_rule_low_orders))
 
 $$
 \begin{aligned}
@@ -273,14 +277,14 @@ The film below retells where the third slot comes from, first reading $21$ over 
 
 Polynomials need only addition and multiplication. Division enters for the first time with fractions, and all of it is concentrated in the constant term.
 
-::: {.remark #rem-om-appd-jet-inverse title="Invertibility criterion and inverse formula for second-order jets (manual derivation)"}
+::: {.remark #rem-om-appd-jet-inverse title="Invertibility criterion and inverse formula for second-order jets"}
 Let $R$ be a commutative ring with identity and $b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$. Then $b$ is invertible if and only if $b_0$ is invertible in $R$, and in that case the inverse is unique and equals
 
 $$
 b^{-1}=b_0^{-1}\Bigl(1-b_0^{-1}b_1\,\eta+\bigl(b_0^{-2}b_1^2-b_0^{-1}b_2\bigr)\eta^2\Bigr).
 $$
 
-The argument runs as follows. If $bc=1$, comparing constant terms gives $b_0c_0=1$, so $b_0$ is invertible. Conversely, let $b_0$ be invertible, factor it out, and write $b=b_0(1+u)$ with
+Lean verifies this ([`jet_inverse_criterion`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_inverse_criterion), with the axiom record `[]` in both backends). The argument runs as follows. If $bc=1$, comparing constant terms gives $b_0c_0=1$, so $b_0$ is invertible. Conversely, let $b_0$ be invertible, factor it out, and write $b=b_0(1+u)$ with
 
 $$
 u=b_0^{-1}b_1\,\eta+b_0^{-1}b_2\,\eta^2,\qquad u^2=b_0^{-2}b_1^2\,\eta^2,\qquad u^3=0 .
@@ -289,9 +293,9 @@ $$
 Then $(1+u)(1-u+u^2)=1+u^3=1$, so $b_0^{-1}(1-u+u^2)$ is an inverse of $b$; substituting $u$ and $u^2$ gives the formula. Inverses in a commutative ring are unique.
 :::
 
-For $R=\mathbb{Q}$, part 2 of [@thm-ch07-jet2-algebra-and-chain] ([`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)) already supplies this right inverse when all three coefficients are finite and the constant term is nonzero. (The carrier of rationals used there also contains an "undefined" value, which is why finiteness is stated.) Over a general ring the formula stays exactly the same; what has to change is the wording of the criterion. In a field, nonzero and invertible mean the same thing; in a general ring the condition has to say invertible. Over $\mathbb{Z}$ the jet $2+\eta$ has a nonzero constant term but no inverse with integer coefficients.
+For $R=\mathbb{Q}$, part 2 of [@thm-ch07-jet2-algebra-and-chain] ([`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)) already supplies this right inverse when all three coefficients are finite and the constant term is nonzero. (The carrier of rationals used there also contains an "undefined" value, which is why finiteness is stated.) Over a general ring the formula stays exactly the same; what has to change is the wording of the criterion. In a field, nonzero and invertible mean the same thing; in a general ring the condition has to say invertible. Over $\mathbb{Z}$ a jet is invertible if and only if its constant term is $1$ or $-1$ ([`integer_jet_inverse_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.integer_jet_inverse_iff), with axioms `[]` in the strict backend and `propext` in the official one), so $2+\eta$ has a nonzero constant term but no inverse with integer coefficients.
 
-Rational functions now have exact readings (manual derivation). Let $A,B\in R[X]$ with $B(x)$ invertible in $R$, and write $A(x+\eta)=(a_0,a_1,a_2)$ and $B(x+\eta)=(b_0,b_1,b_2)$. The jet of $f=A/B$ is $A(x+\eta)\,B(x+\eta)^{-1}$, with components
+Rational functions now have exact readings. Let $A,B\in R[X]$ with $B(x)$ invertible in $R$, and write $A(x+\eta)=(a_0,a_1,a_2)$ and $B(x+\eta)=(b_0,b_1,b_2)$. The jet of $f=A/B$ is $A(x+\eta)\,B(x+\eta)^{-1}$, with components
 
 $$
 f_0=b_0^{-1}a_0,\qquad
@@ -299,7 +303,7 @@ f_1=b_0^{-1}(a_1-f_0b_1),\qquad
 f_2=b_0^{-1}(a_2-f_1b_1-f_0b_2).
 $$
 
-The whole computation performs one inversion, that of the scalar $b_0$; everything else is addition, subtraction and multiplication. If $AB_1=A_1B$ and both denominators are invertible at $x$, the two representations give the same jet, because $A(x+\eta)B_1(x+\eta)=A_1(x+\eta)B(x+\eta)$ and both denominator jets can be cancelled.
+These three slots are the only solution of $B(x+\eta)\,f=A(x+\eta)$ ([`jet_quotient_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_iff), valid for any two jets as soon as the constant term of the denominator is invertible). The whole computation performs one inversion, that of the scalar $b_0$; everything else is addition, subtraction and multiplication. When both denominators have invertible constant terms, two quotients of jets $a/b$ and $c/d$ are equal if and only if $ad=cb$ ([`jet_quotient_eq_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_eq_iff)). So if $AB_1=A_1B$ and both denominators are invertible at $x$, the two representations give the same jet: substituting $x+\eta$ respects products ([@thm-om-appd-jet-taylor]), hence $A(x+\eta)B_1(x+\eta)=A_1(x+\eta)B(x+\eta)$. The two declarations on quotients have the axiom record `[]` in both backends.
 
 ::: {.example #ex-om-appd-rational-jet title="An integer fraction and an inverse over the four-element field (manual derivation)"}
 **Over $\mathbb{Z}$.** Take $f=\dfrac{x^4-3x^2+5x+7}{x^2-3}$. At $x=2$ the denominator is $1$, which is invertible in $\mathbb{Z}$. The denominator jet is $(1,4,1)$, with inverse $(1,-4,16-1)=(1,-4,15)$. Multiplying by the jet $(21,25,21)$ found above:
@@ -346,9 +350,9 @@ For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\
 ## 24.7 Where This Algebra Stops {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="Scope, computability and literature"}
-**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this chapter gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule], which build on Mathlib and depend on the three standard axioms. The isomorphism between second-order jets and truncated polynomials, the invertibility criterion, the counting formula and the readings of rational functions are manual derivations in this chapter. This is the algebraic part of calculus, not the whole of it.
+**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this chapter gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule]. The ring laws of second-order jets, the invertibility criterion and the formulas for quotients of jets are given by the declarations cited in [@rem-om-appd-jet-ring], in [@rem-om-appd-jet-inverse] and in the text after it; the readings of rational functions apply the quotient formulas to the jets of two polynomials. In the strict backend all these declarations use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official records are `[]` as well, except that the criterion for integer jets, `integer_jet_inverse_iff`, and the right inverse over the rationals, `mul_inv`, record `propext`. The isomorphism between second-order jets and truncated polynomials and the counting formula are manual derivations in this chapter. This is the algebraic part of calculus, not the whole of it.
 
-**What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. Integration, completeness and convergence of solutions of differential equations do not follow from this chapter. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to join formal jets to interval streams with error bounds in one closed calculus of derivatives, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open) gives the reference and the precise statements.
+**What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet by itself come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. For polynomials with rational coefficients this estimate has an exact form. The value $P(x+h)$ minus the prediction of the second-order jet is exactly $h^3$ times the Taylor quotient of order three, an explicit polynomial in $x$ and $h$ ([`jet_prediction_error`](lean:D5/S3/Analysis/PolynomialTaylorIncrement.jet_prediction_error)). If the interval $J$ contains $P^{[3]}$ at every rational point between $x$ and $x+h$, this difference lies in $h^3J$ ([`jet_prediction_enclosure`](lean:D5/S3/Analysis/PolynomialTaylorIncrement.jet_prediction_enclosure)). The same holds for truncation at every order ([`taylor_error_enclosure`](lean:D5/S3/Analysis/PolynomialTaylorIncrement.taylor_error_enclosure)). The requirement on $J$ cannot be relaxed: this error bound holds for all points and all nonzero steps within an interval with distinct endpoints if and only if $J$ contains the divided-power derivative of that order at every rational point of the interval ([`taylor_error_enclosure_iff`](lean:D5/S3/Analysis/PolynomialTaylorIncrement.taylor_error_enclosure_iff)). In the strict backend these declarations use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official backend records `propext`. Integration, completeness and convergence of solutions of differential equations do not follow from this chapter. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to extend such readings with error bounds from polynomials to a calculus of derivatives closed under elementary and special functions, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open) gives the reference and the precise statements.
 
 **Computability.** The readout by substitution and the chain rule hold for every commutative semiring, the ring structure and the invertibility criterion hold for every commutative ring with identity, and the counting formula additionally requires only that $R$ be finite; none of them requires $R$ to be effectively presented. Only when a machine is to carry out the computation must sums and products in $R$ be computable; reading a fraction also requires computing $b_0^{-1}$, and checking a result requires deciding equality. These are conditions for execution, not mathematical hypotheses.
 
