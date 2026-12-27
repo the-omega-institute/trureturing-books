@@ -23,14 +23,14 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 重数 | 2 | 2 | 2 | 3 | 1 | 1 |
 
-逐项相乘得 $n=9$ 和 $UU^{\mathsf T}=33I_3$。十六槽取 $(1,\pm2,\pm2)$ 的四种选择各三次，再取四列 $(3,0,0)$，得 $n=9$ 与 $UU^{\mathsf T}=48I_3$。两例后都可添任意组 $3e_1,3e_2,3e_3$，覆盖 $11+3r$ 和 $16+3r$ 的全部槽数（$r\ge0$）。[完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426221522)
+逐项相乘得 $n=9$ 和 $UU^{\mathsf T}=33I_3$。十六槽取 $(1,\pm2,\pm2)$ 的四种选择各三次，再取四列 $(3,0,0)$，得 $n=9$ 与 $UU^{\mathsf T}=48I_3$。两例后都可添任意组 $3e_1,3e_2,3e_3$，覆盖 $11+3r$ 和 $16+3r$ 的全部槽数（$r\ge0$）。
 :::
 
 Casazza、Lynch、Tremain 与 Woodland 已在《Integer Frames》推论 4.13 排除五列。他们在问题 4.14 中进一步询问七列、十列、十一列等槽数的存在性，也单独问了任意三列均线性无关的条件。上面的分类回答第一个问题。[原文第 10 页](https://arxiv.org/pdf/1307.4328#page=10)
 
 ## 七槽留下哪一个有理度量？
 
-::: {.proposition #prop-seven-slot-ternary-metric title="一般七槽投影的整数度量" status="written-proof" proof="pf-seven-slot-ternary-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426116584" request="https://github.com/the-omega-institute/trureturing-requests/issues/1500"}
+::: {.proposition #prop-seven-slot-ternary-metric title="一般七槽投影的整数度量" status="written-proof" proof="pf-seven-slot-ternary-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, An integer metric for unrestricted seven-slot projections" request="https://github.com/the-omega-institute/trureturing-requests/issues/1500"}
 令 $Q=\operatorname{diag}(1,7,7)$。存在对角元恒为 $3/7$ 的七阶有理正交投影，当且仅当存在正整数 $n$ 和七个整数列组成的矩阵 $U$，满足
 $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 此时 $P=3U^{\mathsf T}QU/(7n)$ 给出该投影的一个解。
@@ -41,14 +41,14 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 
 若 $q$ 在奇素数 $p$ 处各向异性，局部对角化后可把形式写成单位块与 $p$ 乘单位块的正交直和。每个非空块的约化都各向异性，否则其非零零点由 Hensel 引理提升。三维非退化剩余型总有非零零点，故 $p$ 倍块必非空。每块取值的赋值在单位块为该块坐标最小赋值的两倍，在 $p$ 倍块则再加一。奇偶相异，故单位列的所有坐标都属于 $\mathbb Z_p$。对系数为 $p\epsilon$ 的坐标取行平方和，紧性给出 $7/(3p\epsilon)$，仅当 $p=7$ 才是整数。
 
-三元型的相似类由偶 Clifford 四元数代数确定，其分歧处正是型各向异性的地方。由实正定性及分歧处有偶数个，只剩 $\{\infty,2\}$ 或 $\{\infty,7\}$。对应的四元数代数分别为 $(-1,-1)$ 和 $(-1,-7)$，纯四元数范数分别为 $I_3$ 和 $Q$。有理相似换基并清所有列的共同分母，把尺度吸收到平方长 $n$ 中。前面的定理排除了标准度量的七列情形。反过来，直接代入所列 $P$ 得 $P^{\mathsf T}=P$、$P^2=P$，且每个对角元为 $3/7$。[三元型与四元数](https://doi.org/10.1007/978-3-030-56694-4_5) · [分歧分类](https://doi.org/10.1007/978-3-030-56694-4_14) · [归约证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426116584)
+三元型的相似类由偶 Clifford 四元数代数确定，其分歧处正是型各向异性的地方。由实正定性及分歧处有偶数个，只剩 $\{\infty,2\}$ 或 $\{\infty,7\}$。对应的四元数代数分别为 $(-1,-1)$ 和 $(-1,-7)$，纯四元数范数分别为 $I_3$ 和 $Q$。有理相似换基并清所有列的共同分母，把尺度吸收到平方长 $n$ 中。前面的定理排除了标准度量的七列情形。反过来，直接代入所列 $P$ 得 $P^{\mathsf T}=P$、$P^2=P$，且每个对角元为 $3/7$。[三元型与四元数](https://doi.org/10.1007/978-3-030-56694-4_5) · [分歧分类](https://doi.org/10.1007/978-3-030-56694-4_14)
 :::
 
 ### 固定一个平方长度能实现哪些槽数？
 
 把七列推广为 $m$ 列，紧性等式便成为 $3UU^{\mathsf T}=mnQ^{-1}$。度量中出现的系数七同时约束整个标架的槽数。
 
-::: {.proposition #prop-twisted-ternary-frame-cardinalities title="扭转度量的槽数与平方长 4032" status="written-proof" proof="pf-twisted-ternary-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426771064" request="https://github.com/the-omega-institute/trureturing-requests/issues/1506"}
+::: {.proposition #prop-twisted-ternary-frame-cardinalities title="扭转度量的槽数与平方长 4032" status="written-proof" proof="pf-twisted-ternary-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Frame sizes for the twisted metric at squared norm 4032" request="https://github.com/the-omega-institute/trureturing-requests/issues/1506"}
 对 $m\ge1$ 和 $Q=\operatorname{diag}(1,7,7)$，若 $m$ 个整数列组成紧标架且具有共同的正平方长度，则 $7\mid m$。取共同平方长度 $n=4032$ 时，这样的标架存在当且仅当 $7\mid m$ 且 $m\ge14$。
 :::
 
@@ -64,29 +64,29 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 
 有 $e$ 个非零坐标的生成列贡献 $2^{e-1}$ 列，交叉项成对抵消。两行各自的 $7t^2+y^2+z^2$ 分别为 $36$ 和 $576$，经上述缩放均给出 $n=4032$。因此可直接拼接这两组见证。每个整数 $r\ge2$ 都有 $r=2a+3b$，其中 $a,b$ 为非负整数，故 $m=7r$ 均可实现。
 
-还须排除同一平方长度的七槽。因 $v_7(4032)=1$，所有 $x_j$ 都被七整除，各 $y_j^2+z_j^2$ 模七都是同一非零值。在 $\mathbb F_{49}=\mathbb F_7[i]$（$i^2=-1$）中将 $y_j+iz_j$ 除以第一项，得到七个范数一元素。两平面行正交且等长，故七个平方的和为零。这些平方均属 $\{1,-1,i,-i\}$。实部和虚部的正负项数差都被七整除，两差若都为零则总项数为偶数。因此七项全相同，第一项使它们都等于一。所有 $(y_j,z_j)$ 模七遂共线，$s_j=-z_1y_j+y_1z_j$ 都被七整除。但 $\sum s_j^2=(n/3)(y_1^2+z_1^2)$ 的七进赋值为一，矛盾。[固定范数壳的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426771064)
+还须排除同一平方长度的七槽。因 $v_7(4032)=1$，所有 $x_j$ 都被七整除，各 $y_j^2+z_j^2$ 模七都是同一非零值。在 $\mathbb F_{49}=\mathbb F_7[i]$（$i^2=-1$）中将 $y_j+iz_j$ 除以第一项，得到七个范数一元素。两平面行正交且等长，故七个平方的和为零。这些平方均属 $\{1,-1,i,-i\}$。实部和虚部的正负项数差都被七整除，两差若都为零则总项数为偶数。因此七项全相同，第一项使它们都等于一。所有 $(y_j,z_j)$ 模七遂共线，$s_j=-z_1y_j+y_1z_j$ 都被七整除。但 $\sum s_j^2=(n/3)(y_1^2+z_1^2)$ 的七进赋值为一，矛盾。
 :::
 
 ### 哪些平方长允许七槽框架在每个完备化上存在？
 
 平方长 $4032$ 的七列已经在七进处受阻。固定度量 $Q=\operatorname{diag}(1,7,7)$ 后，可行平方长由两个有限素处与实处符号决定。记 $V_n$ 为七列 $U=(u_1,\ldots,u_7)$ 满足 $u_i^{\mathsf T}Q u_i=n$ 及 $UU^{\mathsf T}=(7n/3)Q^{-1}$ 所成的空间。
 
-::: {.proposition #prop-seven-slot-adelic-shell title="七槽范数壳的局部平方类" status="written-proof" proof="pf-seven-slot-adelic-shell" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427191735" request="https://github.com/the-omega-institute/trureturing-requests/issues/1509"}
+::: {.proposition #prop-seven-slot-adelic-shell title="七槽范数壳的局部平方类" status="written-proof" proof="pf-seven-slot-adelic-shell" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Local square classes for a seven-slot norm shell" request="https://github.com/the-omega-institute/trureturing-requests/issues/1509"}
 对于 $n\in\mathbb Q^\times$，$V_n$ 有阿代尔点当且仅当 $n>0$、$n/3$ 在 $\mathbb Q_2$ 中为平方且 $n$ 在 $\mathbb Q_7$ 中为平方。每个其他素数 $p$ 处的非零 $p$ 进范数全都可实现。满足这些有理局部条件的最小正整数为 $11$，最小的三的正倍数为 $51$。
 :::
 
 ::: {.proof #pf-seven-slot-adelic-shell}
-对 $p\ge17$，模 $p$ 的非退化三元型各向同性，其零圆锥可取射影参数 $(1,t,t^2)$。选七个不同的 $t_i$，令 $F(T)=\prod_i(T-t_i)$。若某个 $s$ 使七个 $(s-t_i)/F'(t_i)$ 同属一个非零平方类，可将它们同乘一个标量而写成 $h_i^2$。拉格朗日插值给 $\sum_i t_i^j/F'(t_i)=0$（$0\le j\le5$），因此 $\sum_i h_i^2t_i^j=0$（$0\le j\le4$）。于是七列 $h_i(1,t_i,t_i^2)$ 的范数与六个行内积全为零。对 $p>110000$ 取 $t_i=0,\ldots,6$；Weil 特征和界给所需 $s$ 的个数至少 $(p-321\sqrt p-896)/128>0$。其余素数由有限的二次剩余检验覆盖。[特征和界](https://doi.org/10.1016/j.jnt.2017.11.012) · [有限素数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426927515)
+对 $p\ge17$，模 $p$ 的非退化三元型各向同性，其零圆锥可取射影参数 $(1,t,t^2)$。选七个不同的 $t_i$，令 $F(T)=\prod_i(T-t_i)$。若某个 $s$ 使七个 $(s-t_i)/F'(t_i)$ 同属一个非零平方类，可将它们同乘一个标量而写成 $h_i^2$。拉格朗日插值给 $\sum_i t_i^j/F'(t_i)=0$（$0\le j\le5$），因此 $\sum_i h_i^2t_i^j=0$（$0\le j\le4$）。于是七列 $h_i(1,t_i,t_i^2)$ 的范数与六个行内积全为零。对 $p>110000$ 取 $t_i=0,\ldots,6$；Weil 特征和界给所需 $s$ 的个数至少 $(p-321\sqrt p-896)/128>0$。其余素数由有限的二次剩余检验覆盖。[特征和界](https://doi.org/10.1016/j.jnt.2017.11.012) · [有限素数证书：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/shell-local-conditions.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/shell-local-conditions.py)
 
 该零范数解是光滑初值。列长及行 Gram 方程间的微分关系可写成 $(B+c_iQ)u_i=0$，其中 $B$ 对称。因此 $Q^{-1}B$ 的特征线包含七个圆锥点。任三点的代表构成一组基，第四个代表在该基下各坐标非零，故 $Q^{-1}B$ 为标量。唯一关系来自取迹，删去一个冗余方程后雅可比秩为十二。对指定 $n$，取 $k\ge0$ 使 $n'=p^{2k}n\in p\mathbb Z_p$，以同一初值用多元 Hensel 引理提升到 $V_{n'}(\mathbb Z_p)$，将各列除以 $p^k$ 即可。
 
-对 $p=3,11$，可直接在特征零的局部域取六个互异的圆锥参数，使五个权 $c/F'(t_i)$ 为平方，第六个是两项非零平方之和，故总共得到七列。对 $p=5,13$，取三条不同零线上的代表 $v_j$，每条放入 $v_j,\sqrt{-1}\,v_j$ 两列使行 Gram 为零。自伴算子若保持这三条线，由于任两条的内积非零，它在三条上的特征值相等。六列的约束因此只有迹关系。另取范数为 $n$ 的第七列，将其缩到充分小，用局部反函数定理调节前六列的范数与行 Gram，再撤销缩放。这便覆盖了七以外的所有奇素数。[四个小奇素数的节点与权](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427010881)
+对 $p=3,11$，可直接在特征零的局部域取六个互异的圆锥参数，使五个权 $c/F'(t_i)$ 为平方，第六个是两项非零平方之和，故总共得到七列。对 $p=5,13$，取三条不同零线上的代表 $v_j$，每条放入 $v_j,\sqrt{-1}\,v_j$ 两列使行 Gram 为零。自伴算子若保持这三条线，由于任两条的内积非零，它在三条上的特征值相等。六列的约束因此只有迹关系。另取范数为 $n$ 的第七列，将其缩到充分小，用局部反函数定理调节前六列的范数与行 Gram，再撤销缩放。这便覆盖了七以外的所有奇素数。[四个小奇素数的节点与权](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/shell-local-conditions.md)
 
-七进处整体缩放至整且本原。若 $v_7(n)=1$，前述七槽在 $\mathbb F_{49}$ 内的计数与行二阶矩矛盾。若 $7\mid x_i$ 且 $49\mid n$，由 $-1$ 模七非平方得每列也有 $7\mid y_i,z_i$。故本原解的范数为单位，由 $n\equiv x_i^2\pmod7$ 得它是七进平方。反过来，平方长一的光滑解可缩放到任意非零平方。[七进单位解](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426828451)
+七进处整体缩放至整且本原。若 $v_7(n)=1$，前述七槽在 $\mathbb F_{49}$ 内的计数与行二阶矩矛盾。若 $7\mid x_i$ 且 $49\mid n$，由 $-1$ 模七非平方得每列也有 $7\mid y_i,z_i$。故本原解的范数为单位，由 $n\equiv x_i^2\pmod7$ 得它是七进平方。反过来，平方长一的光滑解可缩放到任意非零平方。[七进单位解](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/shell-local-conditions.md)
 
-二进处令 $P$ 为七槽投影，$d=3/7$。在其像空间取饱和行格 $L$。该格的 Smith 因子给 $2P$ 整，且 $P$ 的分母恰为二。若 $P$ 整，$E=I-P$ 模二的每行重量必为四。其补图邻接矩阵 $J+I+E\bmod2$ 二正则且幂等，因而每个圈只能是三角形，与七个顶点矛盾。模二的 $2P$ 的各行则生成二维二元线性码，三个非零码字各有四个非零坐标；任取两基字，$10,01,11$ 各出现两次，$00$ 恰有一次。[Smith 因子与分母上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427090089)
+二进处令 $P$ 为七槽投影，$d=3/7$。在其像空间取饱和行格 $L$。该格的 Smith 因子给 $2P$ 整，且 $P$ 的分母恰为二。若 $P$ 整，$E=I-P$ 模二的每行重量必为四。其补图邻接矩阵 $J+I+E\bmod2$ 二正则且幂等，因而每个圈只能是三角形，与七个顶点矛盾。模二的 $2P$ 的各行则生成二维二元线性码，三个非零码字各有四个非零坐标；任取两基字，$10,01,11$ 各出现两次，$00$ 恰有一次。[Smith 因子与分母上界](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/shell-local-conditions.md)
 
-令 $j$ 为 $00$ 所在的槽。$w=Pe_j$ 整、$w\cdot w=d$，故 $L=\mathbb Z_2w\perp N$，而 $N$ 中的向量第 $j$ 坐标为零。$N$ 的 Gram 为 $2H$，其中 $H$ 是偶幺模二元型。把 $L$ 上的点积乘 $1/d$ 得到 $Q/n$，故 $n$ 的平方类为 $\det H$，其模八为三或七。若为七，$H$ 分裂，于是 $N$ 有各向同性整基 $u,v$，且 $u\cdot v=2b$、$b$ 为单位。投影的对角等式给 $u_i v_i=bd(1-(w_i/d)^2)$。每个 $i\ne j$ 若 $u_i$ 偶，则 $v_i$ 奇，由此式得 $w_i/d$ 奇，再得 $8\mid u_i$。由于 $u_j=0$ 而 $u$ 有四个奇坐标，$u\cdot u\equiv4\pmod8$，矛盾。故只许三的平方类。范数三的二进解由两组三角形给出，其单位度量 $\langle1,1,3\rangle$ 与 $Q/3$ 都各向同性且行列式平方类相同。实处正定性迫 $n>0$，这时三个正交基向量与四个正四面体顶点给出实解。[二进平方类的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427191735) · [局部三角形](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-seven-slot-hasse)
+令 $j$ 为 $00$ 所在的槽。$w=Pe_j$ 整、$w\cdot w=d$，故 $L=\mathbb Z_2w\perp N$，而 $N$ 中的向量第 $j$ 坐标为零。$N$ 的 Gram 为 $2H$，其中 $H$ 是偶幺模二元型。把 $L$ 上的点积乘 $1/d$ 得到 $Q/n$，故 $n$ 的平方类为 $\det H$，其模八为三或七。若为七，$H$ 分裂，于是 $N$ 有各向同性整基 $u,v$，且 $u\cdot v=2b$、$b$ 为单位。投影的对角等式给 $u_i v_i=bd(1-(w_i/d)^2)$。每个 $i\ne j$ 若 $u_i$ 偶，则 $v_i$ 奇，由此式得 $w_i/d$ 奇，再得 $8\mid u_i$。由于 $u_j=0$ 而 $u$ 有四个奇坐标，$u\cdot u\equiv4\pmod8$，矛盾。故只许三的平方类。范数三的二进解由两组三角形给出，其单位度量 $\langle1,1,3\rangle$ 与 $Q/3$ 都各向同性且行列式平方类相同。实处正定性迫 $n>0$，这时三个正交基向量与四个正四面体顶点给出实解。[二进平方类的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/shell-local-conditions.md) · [局部三角形](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-seven-slot-hasse)
 
 要在几乎所有素处取得整点，引入齐次坐标 $h$，将固定右端都乘 $h^2$。在 $\mathbb P^{21}$ 内，上述 $h=0$ 的光滑有理点确定唯一一个定义在 $\mathbb F_p$ 上的九维几何不可约分支。十二个方程在此处对 $h$ 的导数都为零，因而存在 $dh\ne0$ 的切向量，此分支伸入 $h\ne0$ 处。删去 $h=0$ 与一个在初值非零的十二阶雅可比子式的零集，只去掉有界次数、至多八维的集合。Lang–Weil 估计给整支 $p^9+O(p^{17/2})$ 个点，删去的点为 $O(p^8)$，常数与 $p$ 无关。于是充分大的 $p$ 都在 $h=1$ 图上留下光滑点，再提升即得整点。[Lang–Weil 定理](https://doi.org/10.2307/2372655)
 :::
@@ -99,7 +99,7 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 $$T=\tfrac73I-\sum_{i=1}^4 v_iv_i^{\mathsf T}q.$$
 此算子对 $q$ 自伴且迹为三。写 $S=\operatorname{tr}((T-I)^2)/2$，$C=\det(T-I)/2$。
 
-::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7428177265 and 7428651118" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
+::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Rational completions of four fixed columns" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
 若 $T$ 正定、谱简单且 $C\ne0$，这四列只有有限多个有理有序三列补全。每个补全的三个带符号内积 $(x,y,z)$ 落在光滑亏格四曲线
 $$x^2+y^2+z^2=S,\qquad xyz=C$$
 的仿射部分。其 Jacobian 在 $\mathbb Q$ 上同源于 $E_0\times E_1^3$，其中
@@ -112,24 +112,24 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 在射影坐标 $[x:y:z:w]$ 中，两曲面由 $x^2+y^2+z^2=Sw^2$ 与 $xyz=Cw^3$ 给出。简单谱保证 $S^3-27C^2\ne0$。在仿射图中，若两梯度相关，则 $x^2=y^2=z^2$，与判别式矛盾。在无穷远处的六个几何点中，$x,y,z$ 恰有一个为零，两个梯度线性无关。这个光滑 $(2,3)$ 完全交在代数闭包上连通，因而几何整。伴随公式给出典范线丛 $\mathcal O(1)$，次数六，故亏格为四。Faltings 定理给出有理点有限。它本身不给枚举这些点的高度界。[Faltings 定理](https://doi.org/10.1007/BF01388432)
 
-寻找有理内积之前，可以先查曲线在各处是否有仿射点。实处的条件是 $S>0$ 且 $S^3>27C^2$，令 $x=y>0$、$z=C/x^2$ 即得充分性。当 $p\equiv1\pmod4$，光滑无穷远点 $(1:\sqrt{-1}:0:0)$ 附近已有仿射点。其余只须检验 $2$、小于 $67$ 且模四余三的素数，以及 $S,C$ 的既约分子或分母中的惰性素数 $p\equiv3\pmod4$。在这份清单外，模 $p$ 的光滑曲线由亏格四的 Hasse–Weil 界得到仿射点。若模 $p$ 后曲线奇异，缩放可得 $(S,C)=(3,1)$，由 $v^2+w^2=-2$ 的 $p+1$ 个解仍能构造光滑点。两种情形都可提升。清单内的素数由赋值和有限剩余类判定。例如 $S,C$ 若都是二进单位，曲线有二进点当且仅当 $v_2(S^3-27C^2)$ 是至少六的偶数。[逐素充要条件与有限证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428651118)
+寻找有理内积之前，可以先查曲线在各处是否有仿射点。实处的条件是 $S>0$ 且 $S^3>27C^2$，令 $x=y>0$、$z=C/x^2$ 即得充分性。当 $p\equiv1\pmod4$，光滑无穷远点 $(1:\sqrt{-1}:0:0)$ 附近已有仿射点。其余只须检验 $2$、小于 $67$ 且模四余三的素数，以及 $S,C$ 的既约分子或分母中的惰性素数 $p\equiv3\pmod4$。在这份清单外，模 $p$ 的光滑曲线由亏格四的 Hasse–Weil 界得到仿射点。若模 $p$ 后曲线奇异，缩放可得 $(S,C)=(3,1)$，由 $v^2+w^2=-2$ 的 $p+1$ 个解仍能构造光滑点。两种情形都可提升。清单内的素数由赋值和有限剩余类判定。例如 $S,C$ 若都是二进单位，曲线有二进点当且仅当 $v_2(S^3-27C^2)$ 是至少六的偶数。[逐素充要条件与有限证书：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.py)
 
-平方长 $n=204=4\cdot51$ 通过七槽壳的局部检验。取四列 $(1,-5,-2),(8,-4,2),(8,2,4),(13,1,2)$，各列都是 $q$-单位列。$Tq^{-1}$ 正定，行列式为 $168^2$，且 $T$ 的迹为三，故能在实数上补全。令 $(X,Y,Z)=102(x,y,z)$，计算得 $X^2+Y^2+Z^2=12067$、$XYZ=171249$。三进处若最小赋值为负，一项或两项最低平方在模三不能抵消，三项同取负赋值又与乘积整矛盾。因此三数都整。乘积的三进赋值恰为一，迫使两项为单位，平方和应模三余二，而 $12067\equiv1\pmod3$。选定这四列后，三进障碍已排除有理补全。[四列的计算与实补全](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+平方长 $n=204=4\cdot51$ 通过七槽壳的局部检验。取四列 $(1,-5,-2),(8,-4,2),(8,2,4),(13,1,2)$，各列都是 $q$-单位列。$Tq^{-1}$ 正定，行列式为 $168^2$，且 $T$ 的迹为三，故能在实数上补全。令 $(X,Y,Z)=102(x,y,z)$，计算得 $X^2+Y^2+Z^2=12067$、$XYZ=171249$。三进处若最小赋值为负，一项或两项最低平方在模三不能抵消，三项同取负赋值又与乘积整矛盾。因此三数都整。乘积的三进赋值恰为一，迫使两项为单位，平方和应模三余二，而 $12067\equiv1\pmod3$。选定这四列后，三进障碍已排除有理补全。[四列的计算与实补全](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.md)
 
-平方长 $396$ 的四列 $(5,7,2),(9,-3,-6),(9,-3,6),(12,0,6)$ 给出更细的区分。将内积乘 $-66$ 后，参数为 $(3142,11250)$。相关系数曲线处处有仿射点，但椭圆商 $E_0$ 的三个有理点都在仿射像外。原度量下，三根单位列在二进和七进处可以补出，三进处则受本征线范数平方类阻碍。[相关曲线与三进本征线](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428816637) · [二进与七进的补全](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428852459)
+平方长 $396$ 的四列 $(5,7,2),(9,-3,-6),(9,-3,6),(12,0,6)$ 给出更细的区分。将内积乘 $-66$ 后，参数为 $(3142,11250)$。相关系数曲线处处有仿射点，但椭圆商 $E_0$ 的三个有理点都在仿射像外。原度量下，三根单位列在二进和七进处可以补出，三进处则受本征线范数平方类阻碍。[相关曲线与三进本征线](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.md) · [二进与七进的补全](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.md)
 
-即使每一处都能补出真正的三根列，整体仍可失败。取平方长 $7884$ 及四列 $(4,32,10),(24,-12,30),(25,14,29),(88,2,-4)$。对两种行列式符号，实数和每个 $p$ 进域中都有补全。有限个素数由正交矩阵的光滑提升覆盖，其余素数由[亏格十三定向覆盖](#prop-seven-slot-oriented-quartic-cover)的 Hasse–Weil 界覆盖。整体障碍可在模 $79$ 看见。相关曲线的每个点给出 $E_1$ 上的三个循环点，而模 $79$ 的全部 $72$ 个有序三元组都使三点在 $E_1(\mathbb F_{79})/2E_1(\mathbb F_{79})$ 中张成二维。全局二 Selmer 群只有一维，故这些局部类无法同时来自有理数。由此，相关曲线及两条定向补全曲线都有阿代尔点，Brauer–Manin 集均为空。[四列与局部证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429213835) · [二下降及 Brauer–Manin 证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429230990)
+即使每一处都能补出真正的三根列，整体仍可失败。取平方长 $7884$ 及四列 $(4,32,10),(24,-12,30),(25,14,29),(88,2,-4)$。对两种行列式符号，实数和每个 $p$ 进域中都有补全。有限个素数由正交矩阵的光滑提升覆盖，其余素数由[亏格十三定向覆盖](#prop-seven-slot-oriented-quartic-cover)的 Hasse–Weil 界覆盖。整体障碍可在模 $79$ 看见。相关曲线的每个点给出 $E_1$ 上的三个循环点，而模 $79$ 的全部 $72$ 个有序三元组都使三点在 $E_1(\mathbb F_{79})/2E_1(\mathbb F_{79})$ 中张成二维。全局二 Selmer 群只有一维，故这些局部类无法同时来自有理数。由此，相关曲线及两条定向补全曲线都有阿代尔点，Brauer–Manin 集均为空。[四列与局部证书](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.md) · [二下降及 Brauer–Manin 证明](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-four-column-completion.md)
 
 两个椭圆模型的三次式判别式分别为 $16C^2(S^3-27C^2)$ 与 $4(S^3-27C^2)$，各有一个有理无穷点。取 $u=1/x$，则 $(u,(y-z)/x)$ 与 $(-u,(y+z)/x)$ 均落在 $E_1$。反过来，若 $(u,v),(-u,h)\in E_1$ 且 $u\ne0$，则 $x=1/u$、$y=(h+v)/(2u)$、$z=(h-v)/(2u)$。循环置换三坐标得到三个到 $E_1$ 的映射；$(1/x^2,(y^2-z^2)/x^2)$ 给出到 $E_0$ 的映射。这些映射在光滑射影曲线上延拓。置 $\omega=dx/[2x(y^2-z^2)]$。微分两条曲线方程可知 $\omega$ 在坐标循环下不变。从 $E_0$ 与三个 $E_1$ 拉回 $du/V$，依次得 $-4\omega$、$-2(y+z)\omega$、$-2(z+x)\omega$、$-2(x+y)\omega$。系数是 $1,x,y,z$ 的可逆线性组合，且完全交不含于任何平面，故这四条正则微分线性无关。诱导的 Jacobian 同态在微分上同构，从而给出所述同源。
 
 对候选内积构造 $B$ 后，同一简单特征多项式给出有理可逆矩阵 $L$ 满足 $TL=LB$。$T$ 的自伴性使 $L^{\mathsf T}qL$ 与 $B$ 交换。$B$ 的中心化子为三次可分代数 $\mathbb Q[B]$，其中的矩阵都是对称的。因此全部补全恰为 $X=LF$，其中 $F\in\mathbb Q[B]$ 且 $F^2=(L^{\mathsf T}qL)^{-1}B$。这些等式同时给出 $X^{\mathsf T}qX=B$ 和 $XX^{\mathsf T}q=T$。有限个数域的直积中可逆元素至多有八个平方根。
 
-最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。由七槽范数壳的局部条件，平方长在 $\mathbb Q_7$ 中为平方，故可把各列同乘一个七进标量使范数为一。由于 $-1$ 模七非平方，此时 $x^2+7(y^2+z^2)=1$ 迫使首坐标为单位、其余坐标为整，任两列的内积模七等于两首坐标之积。故三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-seven-slot-stabilizer)
 :::
 
 现在让余列的单位代表取实数，只要求最后的地址概率有理。四锚不动时，可能出现多少张不同的表？
 
-::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434929227, 7435836670 and 7439586481" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
+::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Counts of rational tables with four fixed anchors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
 在 $c=97/195$ 固定七个带标号的非平槽与其谱比例。四条锚线在一个正定有理三元度量中有有理代表。设任三锚独立，将四锚分成两对所得的三个交叉 Gram 子式均非零，按单位代表计算的余算子 $T$ 正定且有单谱，$C=\det(T-I)/2\ne0$。带标号的全有理表数只能为零、六、十二或可数无穷。若有一张，则其数目等于下列椭圆曲线的有理点数，其中 $S=\operatorname{tr}((T-I)^2)/2$。
 
 $$
@@ -144,19 +144,19 @@ $$
 :::
 
 ::: {.proof #pf-seven-slot-direction-table-count}
-余列的正交度量记为 $H$，令 $K=q-H$。第一条余线满足 $K=0$。在其 $H$-正交平面中，限制型的 $H$-迹为零，且限制型非零，否则 $K$ 的秩至多二，与 $C\ne0$ 矛盾。因此平面上恰有两条不同的实零线，相互正交。第一条线及其余两线的次序构成光滑的方向曲线 $W$，它是 $J$ 的倍二覆盖。[方向曲线及其 Jacobian](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+余列的正交度量记为 $H$，令 $K=q-H$。第一条余线满足 $K=0$。在其 $H$-正交平面中，限制型的 $H$-迹为零，且限制型非零，否则 $K$ 的秩至多二，与 $C\ne0$ 矛盾。因此平面上恰有两条不同的实零线，相互正交。第一条线及其余两线的次序构成光滑的方向曲线 $W$，它是 $J$ 的倍二覆盖。[方向曲线及其 Jacobian：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-table-count.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-table-count.py)
 
 若两个单位代表有相同的四个锚平方读数，它们的和与差分别垂直于两组锚，且和与差相互正交。一组含三个锚就确定了射影线；两组各含两个锚时，两个法向若正交则相应的交叉子式为零。故射影线唯一。有理读数给代数坐标，唯一的射影线在共轭下不变，因而有有理代表。反之，有理方向归一化后给出有理平方律。于是所求表与 $W(\mathbf Q)$ 一一对应。有一有理点即可用它作原点，把 $W$ 识别为 $J$。重排三条相互正交的余线给出六种不同的带标号表。秩零时有理挠群的阶因而被六整除，Mazur 的分类只留下六或十二。[有理挠群分类，定理 8](https://www.numdam.org/item/PMIHES_1977__47__33_0/)
 
 三循环在实椭圆曲线上按非零三挠点平移，因为保原点的实自同构只有正负恒等。一个换位共轭此平移为逆平移，故作 $P\mapsto s-P$，其中 $s$ 有理。它在实有序方向上没有不动点，所以 $s$ 在 $2J(\mathbf R)$ 之外。若秩为正，任一非挠有理点的偶倍生成的子群在实单位圆分量上稠密，平移 $s$ 达到另一分量。
 
-若三根余线的范数类为 $a,b,c$，将它们的单位投影相加后取行列式，得 $abc=\delta$。锚的非正交图连通，每条余线又与某个锚非正交，沿边的带号 Gram 元可以依次恢复所有范数平方根，故 $L=F(\sqrt a,\sqrt b)$。有理换基只使 $\det D$ 乘以平方，更换单位锚只使范数类与 $\delta$ 同乘 $A$ 中的元素。要把一条余线的范数类指定为 $s$，在 $W$ 上加入 $q(v)=s z^2$。在代数闭包上取 $H=I$，使 $K$ 对角化，三个互异特征值和为零。锥 $K(v)=0$ 与 $q(v)=H(v)=0$ 横截于四点。在这些点，$W$ 的分歧二次式非零，因为三个特征值的 Vandermonde 行列式非零。四点各有两个原像，所以二覆盖有八个简单分歧点，几何连通且亏格五。Faltings 定理使每个固定 $s$ 只对应有限张表。若次数下降，或与 $E$ 的交扩大，$a,b,c$ 之一便落入由锚、$\delta$ 和 $E$ 的有限多个二次子域确定的有限平方类集。在三对正交槽的参数化中取 $(1:2),(1:4),(1:8)$，固定中心与每对的首线。此时 $F=\mathbf Q(\sqrt{15},\sqrt{19},\sqrt{31},\sqrt{79})$ 为十六次。该纤维有一张有理表，Jacobian 有无限阶点。与某个锚正交在第一余线锥上至多给两点，故删去含零读数的有限张后，仍有无穷多张达到次数 $64$。[分歧计算与全正六十四次的整数射线证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435836670)
+若三根余线的范数类为 $a,b,c$，将它们的单位投影相加后取行列式，得 $abc=\delta$。锚的非正交图连通，每条余线又与某个锚非正交，沿边的带号 Gram 元可以依次恢复所有范数平方根，故 $L=F(\sqrt a,\sqrt b)$。有理换基只使 $\det D$ 乘以平方，更换单位锚只使范数类与 $\delta$ 同乘 $A$ 中的元素。要把一条余线的范数类指定为 $s$，在 $W$ 上加入 $q(v)=s z^2$。在代数闭包上取 $H=I$，使 $K$ 对角化，三个互异特征值和为零。锥 $K(v)=0$ 与 $q(v)=H(v)=0$ 横截于四点。在这些点，$W$ 的分歧二次式非零，因为三个特征值的 Vandermonde 行列式非零。四点各有两个原像，所以二覆盖有八个简单分歧点，几何连通且亏格五。Faltings 定理使每个固定 $s$ 只对应有限张表。若次数下降，或与 $E$ 的交扩大，$a,b,c$ 之一便落入由锚、$\delta$ 和 $E$ 的有限多个二次子域确定的有限平方类集。在三对正交槽的参数化中取 $(1:2),(1:4),(1:8)$，固定中心与每对的首线。此时 $F=\mathbf Q(\sqrt{15},\sqrt{19},\sqrt{31},\sqrt{79})$ 为十六次。该纤维有一张有理表，Jacobian 有无限阶点。与某个锚正交在第一余线锥上至多给两点，故删去含零读数的有限张后，仍有无穷多张达到次数 $64$。[分歧计算与全正六十四次的整数射线证书](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-table-count.md)
 
 取一张有理表作原点。[三根线的循环置换](#prop-seven-slot-four-cycle-rational-table)是沿 $U$ 或 $-U$ 平移，故忘去第一根线的选择就是 $\phi$。点 $P'\in J'(\mathbf Q)$ 的任一原像 $P$ 给出特征 $\sigma\mapsto\sigma P-P\in\langle U\rangle$。更换原像保持特征，恰有有理原像时特征为零。给循环三元组指定第一根线即可恢复标号，故特征核的不动域分裂三根线。两个非零特征同核恰当它们互为非零倍数。由此得到三次域的个数，各特征共同给出的伽罗瓦群是这个 $d$ 维空间的对偶。
 
 令 $y=Y-SX-4C^2$，$a=2S$，$b=8C^2$，则 $J$ 的方程为 $y(y+aX+b)=X^3$。光滑三次 $m^3-t^3-a m t e-b e^3=0$ 以 $[m:t:e]=[1:1:0]$ 为原点。在 $e=1$ 上，$(m,t)\mapsto (mt,t^3)$ 是到 $J$ 的三同源，其在 $U$ 与无穷远点上的纤维之差为 $t/e$ 的除子。因此其对偶核为 $\langle U\rangle$，该映射就是 $\psi:J'\to J$。它的三个无穷远原像中只有一个有理，故 $J'(\mathbf Q)/\phi J(\mathbf Q)\simeq\psi J'(\mathbf Q)/3J(\mathbf Q)$。当表数为六或十二时，$J(\mathbf Q)/3J(\mathbf Q)$ 由 $U$ 生成且阶为三。$U$ 的原像满足 $t=0,\ m^3=b$，所以 $d=1$ 恰当 $C$ 为立方，其余情形 $d=0$。
 
-取 $v=(2,1,-1)^t$ 与中心线 $(1,1,1)^t$。另六列分别为 $v$ 和 $w$ 的三个循环坐标置换，各自归一化。当 $w=(-2,17,-1)^t/7$，依序将中心、$v$ 和 $v$ 的第一次循环置换留作余列，所得 $J$ 的极小模型系数为 $[1,0,0,-1196,15760]$。当 $w=(-2,7,1)^t/3$，将中心、$v$ 和 $w$ 的第一次循环置换留作余列，系数为 $[1,0,0,-4393456,-140558080]$。这里的置换是 $(x,y,z)\mapsto(z,x,y)$。两例的秩均为零，挠群分别为六阶循环群、六阶循环群与二阶群之积。第二例沿余算子的有理本征线作轴对称给出两组不同的无序补全，各自六种排序都有正读数。出处逐项核对紧性、锚子式、非零读数及秩的上下界。[尖锐性实例与复算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434929227)
+取 $v=(2,1,-1)^t$ 与中心线 $(1,1,1)^t$。另六列分别为 $v$ 和 $w$ 的三个循环坐标置换，各自归一化。当 $w=(-2,17,-1)^t/7$，依序将中心、$v$ 和 $v$ 的第一次循环置换留作余列，所得 $J$ 的极小模型系数为 $[1,0,0,-1196,15760]$。当 $w=(-2,7,1)^t/3$，将中心、$v$ 和 $w$ 的第一次循环置换留作余列，系数为 $[1,0,0,-4393456,-140558080]$。这里的置换是 $(x,y,z)\mapsto(z,x,y)$。两例的秩均为零，挠群分别为六阶循环群、六阶循环群与二阶群之积。第二例沿余算子的有理本征线作轴对称给出两组不同的无序补全，各自六种排序都有正读数。证明笔记的程序逐项核对紧性、锚子式、非零读数与挠群；两条曲线的秩零由二下降给出。[尖锐性实例与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-table-count.md)
 
 六表例中 $C=-1/27$，其方向三次式 $8x^3-618x^2+307x-34$ 模三不可约，判别式为 $62426^2$，根域判别式为 $91^2$。它给出唯一的非平凡分裂域。十二表例中 $C=-7/81$，故每个有理循环三元组都有有理标号。
 :::
@@ -194,7 +194,7 @@ $s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^
 
 对原号 $(3,4)$，取本原整四次式 $f$ 的符号使 $\det(Dq)$ 的平方类为 $219f(t)$。秩二约化和结式把正平方自由代表的素因子限制在十六个素数内。在 $2,3,7,11,23,73,331$ 检验扭转的局部点和首条余线锥，$2^{16}$ 个正因子中只留下十六个。相应 Jacobian 的有理扭群均平凡。二下降给出十二条扭转的秩上界为一，另两条的秩上界为二，最后两条的秩为零。秩零的两条若有有理点，双覆盖对合将给出第二个有理点，因为四次式不可约、有理分歧点不存在。这与平凡的有理 Jacobian 群矛盾。十六条行列式曲线在实处及每个素处均有点，故这两条各给出一个非平凡的二挠 Tate–Shafarevich 类。对各自的 Jacobian $J_d$，二 Selmer 群与 Cassels 配对的秩均为二。有理点群平凡，故 $\operatorname{Sha}(J_d)[2]$ 的维数为二，且其中没有可被二除的非零类。因此 $\operatorname{Sha}(J_d)[2^\infty]\simeq(\mathbf Z/2)^2$。另六条扭转各与一个处处局部可解的二覆盖配对为 $1/2$，因而也没有有理点。余下至多八条的秩上界均至多二，代入格点计数便得 $O(1+\log B)$。其中能否补出三条有理方向仍须判定。[行列式的局部筛与十六条秩证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7432130374) · [另六条扭转的配对证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434002689)
 
-在 $H(t)\le2000$ 的 $72\,995\,280$ 个带标号参数中，对行列式齐次四次值除尽坏素因子后，余数须为平方。除十二条原号圆共有的原锚外，仅三个有限参数通过此筛。$(2,3,1/106)$ 的第一余线锥在 $13$ 处无点，$(4,2,-14/25)$ 的方向四次在 $5$ 处无点，所有无穷参数也各有局部障碍。原锚已有全局障碍。剩下的 $(4,3,57/1762)$ 在每个完备化都有补全。其补全曲线是秩一 Jacobian 的二覆盖，与另一个处处局部可解的二覆盖的 Cassels–Tate 配对为 $1/2$，故它在有理数上无点。固定有理首线后，其余两线可在实二次域上共轭，五条已定线各自到这对共轭线给出两条无理边，合计二十个有向读数。没有有理首线时，三组平方读数的消元给出至少二十四个。[十五族的筛选与端点](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7433756195) · [原锚的障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429842181) · [Cassels–Tate 配对与秩一证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7433833468)
+在 $H(t)\le2000$ 的 $72\,995\,280$ 个带标号参数中，对行列式齐次四次值除尽坏素因子后，余数须为平方。除十二条原号圆共有的原锚外，仅三个有限参数通过此筛。$(2,3,1/106)$ 的第一余线锥在 $13$ 处无点，$(4,2,-14/25)$ 的方向四次在 $5$ 处无点，所有无穷参数也各有局部障碍。原锚已有全局障碍。剩下的 $(4,3,57/1762)$ 在每个完备化都有补全。其补全曲线是秩一 Jacobian 的二覆盖，与另一个处处局部可解的二覆盖的 Cassels–Tate 配对为 $1/2$，故它在有理数上无点。固定有理首线后，其余两线可在实二次域上共轭，五条已定线各自到这对共轭线给出两条无理边，合计二十个有向读数。没有有理首线时，三组平方读数的消元给出至少二十四个。[十五族的筛选与端点](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7433756195) · [原锚的障碍：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/direction-quartic-reciprocity.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/direction-quartic-reciprocity.py) · [Cassels–Tate 配对与秩一证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7433833468)
 :::
 
 在同一条叶圆上，第一条余线有时能通过一个素数处的检验，另两条却无法同时补进。把参数按高度排列，可以数出这种情形通常会遇到多少个素数。
@@ -235,7 +235,7 @@ $$d_*=-\det Q\det((4/3)I-A),\qquad e_*=\det Q\det((7/3)I-A).$$
 
 把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
 
-::: {.proposition #prop-seven-slot-quartic-cover title="四次分裂覆盖与完整实自同构群" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428904496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-quartic-cover title="四次分裂覆盖与完整实自同构群" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, The quartic splitting cover and its full real automorphism group" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 在 $S>0,\ C\ne0,\ S^3>27C^2$ 时，令 $L=x^2y^2+y^2z^2+z^2x^2$。相关系数曲线到 $L$ 直线的覆盖是下列四次式的 $S_4$ 分裂覆盖，其次数为 $24$。
 $$s^4-2Ss^2-8Cs+S^2-4L.$$
 顶点置换给出的这 $24$ 个变换也是光滑射影曲线的全部实代数自同构。
@@ -246,7 +246,7 @@ $$s^4-2Ss^2-8Cs+S^2-4L.$$
 
 由伴随公式，上述射影嵌入是正则嵌入，其唯一二次曲面为 $Q=x^2+y^2+z^2-Sw^2$ 的零集。曲线的有限实自同构群保持此 Lorentz 型，因而作用于 $Q=-1,\ w>0$ 的双曲面。任取一点，把它的群轨道求和并归一化，便得到共同固定点。偶换号群的共同固定点只能在 $w$ 轴上，所以每个自同构均可写成 $(v,w)\mapsto(Av,w)$，其中 $A\in O(3)$。令 $p(v)=v_1v_2v_3$。由完全交的理想，
 $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
-比较含 $w^2v_i,\ wv_i^2,\ w^3$ 的系数，得 $b=d=0,\lambda=1$。故 $A$ 保持三个坐标平面的并集，必须是符号乘积为正的带符号置换矩阵。[四次覆盖的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428904496)
+比较含 $w^2v_i,\ wv_i^2,\ w^3$ 的系数，得 $b=d=0,\lambda=1$。故 $A$ 保持三个坐标平面的并集，必须是符号乘积为正的带符号置换矩阵。
 :::
 
 四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
@@ -260,7 +260,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 ::: {.proof #pf-seven-slot-oriented-quartic-cover}
 令 $a,b,c$ 为 $f(s)=s^3-Ss-2C$ 的根。以 $x$ 为底坐标，内积曲线开出 $y\pm z$，即 $g_\pm=S-x^2\pm2C/x$ 的平方根。在 $T$ 的本征坐标中，Gram 矩阵减去单位矩阵所得 $B$ 满足 $B_{23}=x$。伴随矩阵表明，$a$ 的谱投影在首个对角位置为 $(a^2-x^2)/f'(a)$。选择该平方根即可从谱投影的第一列恢复单位本征向量；对 $b$ 重复，第三根由定向确定。于是定向补全再开出 $a^2-x^2,b^2-x^2$ 的平方根。
 
-四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。
 
 在原锚上，忘去归一列的符号给出另一张四重覆盖，底是亏格一的有序射影方向曲线 $W$。其三个非平凡惯性群分别同时翻转一对列，各有四个分支点。把第一方向 $l$ 的圆锥参数化为 $\mathbf P^1$，记 $N$ 为它的平方长，$B$ 为区分另两根线的判别式，略去平方因子。这两个四次式各有四个单根，零点互不相交。令 $E_B,E_N,A$ 分别表示 $z^2=B,N,BN$ 的 Jacobian。每个字符的中间曲线从 $W$ 开出相应列的范数平方根；在该列的圆锥上，这就是双二次覆盖。由三个字符的微分空间可得 $J(Y)\sim_{\mathbf Q}E_B\times E_N^3\times A^3$。残差特征线的三个偶换号在其分裂域上又将 $A$ 分为三条椭圆曲线，由特征根的 $S_3$ 置换。在 $181,457$ 两处的普通约化中，五种椭圆因子各给五个不同的虚二次自同态域，两处的域集也没有交点。这既区别了五种几何同源类型，又排除了复乘。
 
@@ -304,7 +304,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 现在考虑有理 $x,y$ 的方向纤维。把后一对锚除以 $\sqrt r$。此时用有理坐标表示四锚 $a_i$，其度量为 $q$，平方长为 $n_i=1,1,1/r,1/r$。保留 $q$ 及 $D=(7/3)q^{-1}-\sum_i a_i a_i^\mathsf T/n_i$ 均正定的实锚，置 $H=D^{-1}$，$K=q-H$。四锚的平方读数恢复各条射影方向。反之，第一条方向 $\ell$ 的 $H$-正交平面上还有两条 $K$-零线可在有理数上取到，恰当判别式为平方。因此所求纤维在 $\mathbf P^3$ 中为
 $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
-这些有理锚的正则性检验保证两二次曲面的交光滑。其有理点给出三条有理方向，按实范数归一便得到全部平方读数有理的补全。到平方内积椭圆商的映射是倍二映射的扭转，故通用周期整除二。原比例、原符号下若有有理截面，真性会使它在已知无有理方向的光滑原纤维处延拓，故周期恰为二。[纤维、Jacobian 与通用周期](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+这些有理锚的正则性检验保证两二次曲面的交光滑。其有理点给出三条有理方向，按实范数归一便得到全部平方读数有理的补全。到平方内积椭圆商的映射是倍二映射的扭转，故通用周期整除二。原比例、原符号下若有有理截面，真性会使它在已知无有理方向的光滑原纤维处延拓，故周期恰为二。[纤维、Jacobian 与通用周期：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-table-count.md) · [原锚方向曲线无有理点](https://github.com/the-omega-institute/trureturing-experiments/blob/90332592f3cb6770c460ca5efef8f93e9aa35f96/experiments/quantum-geometry/appendix-j-tight-frames/direction-quartic-reciprocity.md)
 
 给三根线依循环次序排好，只遗忘从哪一根开始。记有序曲线为 $W$，这样的循环商为 $Z$，第一方向锥为 $L$。在锥上取二次参数 $\ell(t)$，令 $h(t,s)=\ell(t)^\mathsf T H\ell(s)$。前两根线给出的 $(2,2)$ 曲线 $h(t,s)=0$ 与 $W$ 双有理，算术亏格同为一，故光滑。三根若重合，$h(t,s)$ 在对角线上同时对两个变量的一阶导数为零，与光滑性矛盾。因此 $W\to Z$ 是三次无分歧覆盖。这个论证可在代数闭包上取参数。
 
@@ -518,7 +518,7 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
 
-::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Least degree of a generic affine point" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 设 $t$ 为不定元。曲线 $x^2+y^2+z^2=xyz=t$ 的射影模型指标为二，仿射点所需的最小扩张次数为四。
 :::
 
@@ -527,5 +527,5 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 写 $k=\mathbf Q(t)$。椭圆因子 $E_1:Y^2=X^3+tX^2-4t^2$ 满足 $E_1(k)=0$。确实，$c_4=16t^2,\ \Delta=256t^4(t-27)$；在 $0,27,\infty$ 处的极小纤维分别为 $\mathrm{IV},\mathrm I_1,\mathrm I_1^*$。这是几何 Picard 数为十的有理椭圆曲面，故 Shioda–Tate 公式给出 $\overline{\mathbf Q}(t)$ 上的秩 $10-2-2-5=1$。两个加性纤维的分量群阶分别为三和四，扭子注入两者，故为零。复共轭将非零截面 $(0,2it)$ 变为其负，因而秩一群上没有非零不变点。[椭圆曲面的纤维与秩公式](https://arxiv.org/abs/0907.0298)
 
-在二次扩张中，一个仿射点的三个循环椭圆像与各自的共轭相加均为零，所以横坐标 $-2t/x,-2t/y,-2t/z$ 全在 $k$ 中。这将给出已被排除的 $k$ 上仿射点。四次扩张的见证取 $z=1$，则 $(x+y)^2=3t-1,\ (x-y)^2=-t-1$。两个平方类有不同的简单零点，因此它们生成的双二次扩张次数恰为四。[泛型点的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428809250)
+在二次扩张中，一个仿射点的三个循环椭圆像与各自的共轭相加均为零，所以横坐标 $-2t/x,-2t/y,-2t/z$ 全在 $k$ 中。这将给出已被排除的 $k$ 上仿射点。四次扩张的见证取 $z=1$，则 $(x+y)^2=3t-1,\ (x-y)^2=-t-1$。两个平方类有不同的简单零点，因此它们生成的双二次扩张次数恰为四。
 :::
