@@ -199,7 +199,7 @@ $s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^
 
 在同一条叶圆上，第一条余线有时能通过一个素数处的检验，另两条却无法同时补进。把参数按高度排列，可以数出这种情形通常会遇到多少个素数。
 
-::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7431448502 and 7432270734" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Obstructing primes for one ray and for three" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 在平方长 $7884$ 的十五条有理叶圆中固定一条。从其高度至多 $B$ 的正则有理参数中均匀取 $t$。以 $\omega_1(t)$ 计第一条余线在 $\mathbb Q_p$ 上不存在的素数，以 $\omega_3(t)$ 计三条有序余线在 $\mathbb Q_p$ 上无法同时补全的素数。令 $\Delta_1=1,\ \Delta_3=3/2$。当 $B\to\infty$ 时，对 $i=1,3$ 各有
 $$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightarrow\ N(0,1).$$
 因此，允许第一条余线而阻碍整组三线的素数个数，除以 $\log\log B$ 后依概率趋于 $1/2$。
@@ -210,23 +210,23 @@ $$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightar
 ::: {.proof #pf-seven-slot-leaf-local-primes}
 记 $Q$ 为三锚度量，$D$ 为残差，$H=D^{-1}$，$K=Q-H$。第一余线落在锥 $\ell^{\mathsf T}K\ell=0$ 上，三条有序余线再要求 $-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell$ 为平方。Loughran–Sofos 的局部可解性定理把正态分布的常数写成各闭点的贡献之和。每处贡献等于剩余 Galois 群中未固定任何重数一几何分支的元素比例。[Loughran–Sofos 定理 1.2](https://doi.org/10.1007/s00029-021-00645-2)
 
-设 $f,c$ 分别为 $\det(DQ),\det(DQ-I)$ 的四次分子。十五组中它们都是相异的不可约四次式。第一锥的四元数类恰在这两个闭点有非平凡留数，两个二次分裂域各给贡献 $1/2$。完整三线在 $f$ 处只允许偶分歧指数，贡献为一。在 $c$ 处，锥分成两条共轭线，方向方程的平方根也在同一二次域分裂。交换两线的元素无法固定重数一分支，因为锥节点的局部方程 $xy=\pi$ 迫以节点为中心的分支重数至少为二。故此处仍贡献 $1/2$。在叶参数分母的零点，剩余矩阵 $-H\operatorname{adj}(K)H$ 给出剩余域上一个一次式的平方，两个分支均已定义。其余纤维有 Galois 保持的重数一分支。将两个常数代入分布定理，再将两个计数除以 $\log\log B$ 取差，即得结论。[十五组留数与纤维的复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431448502)
+设 $f,c$ 分别为 $\det(DQ),\det(DQ-I)$ 的四次分子。十五组中它们都是相异的不可约四次式。第一锥的四元数类恰在这两个闭点有非平凡留数，两个二次分裂域各给贡献 $1/2$。完整三线在 $f$ 处只允许偶分歧指数，贡献为一。在 $c$ 处，锥分成两条共轭线，方向方程的平方根也在同一二次域分裂。交换两线的元素无法固定重数一分支，因为锥节点的局部方程 $xy=\pi$ 迫以节点为中心的分支重数至少为二。故此处仍贡献 $1/2$。在叶参数分母的零点，剩余矩阵 $-H\operatorname{adj}(K)H$ 给出剩余域上一个一次式的平方，两个分支均已定义。其余纤维有 Galois 保持的重数一分支。将两个常数代入分布定理，再将两个计数除以 $\log\log B$ 取差，即得结论。[十五组留数与纤维：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/leaf-circle-residues.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/leaf-circle-residues.py)
 
-在 $f$ 的根圆盘，秩二约化引理排除奇赋值。反过来，在曲面上 $f$ 的零纤维都是二倍光滑纤维，极点阶四。添入 $\sqrt f$ 的正规化因而是有限 étale 二覆盖，在新基曲线 $y^2=f(t)$ 的四个分歧点上，纤维都光滑、几何连通且亏格为一。将这个模型、覆盖对合及四处纤维的光滑性展开到 $\mathbf Z[1/N]$。在其余奇素数处，按单位 $d$ 同时扭转曲面和基曲线是未分歧下降，保留这些光滑纤维。若赋值为偶，选择 $d$ 使参数提升到 $d y^2=f(t)$，再将有限域纤维上的点提升到局部域即可。齐次式 $F$ 在 $b=0$ 也有定义，排除首系数的素因子后，无穷远属于良圆盘。
+在 $f$ 的根圆盘，秩二约化引理排除奇赋值。反过来，若 $v_p(F(a,b))=2m>0$，整可逆变换把 $D$ 写成 $D_2\oplus p^{2m}u$，其中 $D_2$ 酉模、$u$ 为单位。把余线的第三个坐标按 $p^m$ 缩放后，$H$ 合同于酉模型，新的 $H^{-1}K$ 与 $DQ-I$ 相似。它的三个剩余本征值互异、非零且和为零，故平方也互异，两个二次式的约化是光滑的亏格一曲线。这条曲线在剩余域上有点，可以提升；第二式只差一个平方因子。齐次式 $F$ 在 $b=0$ 也有定义，排除首系数的素因子后，无穷远属于良圆盘。
 
-在 $c$ 的根圆盘，若两线不分裂，第一锥的剩余点只能在 $K$ 的核上，而第二式在核上取非平方值。若两线分裂，则有同时满足两式的光滑剩余点。活动列的分母为零处有分裂的锥分量，$I_1$ 纤维有光滑点，其余良纤维由有限域上的亏格一曲线给点。排除有限多个使这些约化改变的素数，光滑提升即得判据。[重纤维与逐素数证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7432270734)
+在 $c$ 的根圆盘，若两线不分裂，第一锥的剩余点只能在 $K$ 的核上，而第二式在核上取非平方值。若两线分裂，则有同时满足两式的光滑剩余点。活动列的分母为零处有分裂的锥分量，$I_1$ 纤维有光滑点，其余良纤维由有限域上的亏格一曲线给点。排除有限多个使这些约化改变的素数，光滑提升即得判据。[秩二约化引理与逐素数判据](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/leaf-circle-residues.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/leaf-circle-residues.py)
 :::
 
 对给定的叶参数，还可以直接判断第一条余线能否取为有理方向。所需的两个变量只是残差在谱值零与一处的行列式。
 
-::: {.proposition #prop-seven-slot-leaf-norm title="叶圆上第一条有理余线的范数判据" status="written-proof" proof="pf-seven-slot-leaf-norm" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7431663119" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-norm title="叶圆上第一条有理余线的范数判据" status="written-proof" proof="pf-seven-slot-leaf-norm" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, A norm test for the first rational ray on a leaf circle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 对上述十五条叶圆中的任一条，写 $G=\det(DQ),\ U=\det(DQ-I)$，以 $A$ 表示三个固定锚的帧算子。置
 $$d_*=-\det Q\det((4/3)I-A),\qquad e_*=\det Q\det((7/3)I-A).$$
 存在常数四元数类 $B_0$，使第一余线锥的 Brauer 类为 $B_0+(G/d_*,U/e_*)$。椭圆扭转 $w^2=G/d$ 恰在 $d=d_*$（模有理平方）时消去第一锥的所有留数。十五条这样选出的椭圆曲线分别在一个奇素数处无点。
 :::
 
 ::: {.proof #pf-seven-slot-leaf-norm}
-令 $D_0=((7/3)I-A)Q^{-1}$，$K_0=Q-D_0^{-1}$。加入叶列 $v$ 后，$D=D_0-vv^{\mathsf T}$。置 $u=D_0^{-1}v$，$l=G/\det(D_0Q)$。对角块为 $K_0,l$、非对角块为 $u$ 的同一个四元型，分别按两种顺序取 Schur 补，得到 $K\perp\langle l\rangle\simeq K_0\perp\langle m\rangle$，其中 $m=U/\det(D_0Q-I)$。写 $\delta=\det K_0$，比较两边的 Hasse 不变量可得两锥的偶 Clifford 类相差 $(-\delta l,\delta m)=(G/d_*,U/e_*)$，这给出 $B_0=[C(K_0)]$。在 $U=0$ 处，该符号的留数是 $G/d_*$ 的非平凡平方类。每个 $U$ 的四次分子都有伽罗瓦群 $S_4$，其一个根生成的域不含二次子域。因此 $w^2=G/d$ 在 $U=0$ 处消去留数迫 $d/d_*$ 在有理数中已是平方。在 $G=0$ 处的二重分歧自动消去留数。原号叶 $1,2,3,4$ 对应的特殊扭转分别由素数 $43,23,23,5$ 排除。三条反号叶圆依 $(1,2),(3,4),(4,3)$ 分别由 $181,19,241$ 排除，检验覆盖四次齐次式的两个局部坐标图。[留数、常数类与模素数幂的证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431663119)
+令 $D_0=((7/3)I-A)Q^{-1}$，$K_0=Q-D_0^{-1}$。加入叶列 $v$ 后，$D=D_0-vv^{\mathsf T}$。置 $u=D_0^{-1}v$，$l=G/\det(D_0Q)$。对角块为 $K_0,l$、非对角块为 $u$ 的同一个四元型，分别按两种顺序取 Schur 补，得到 $K\perp\langle l\rangle\simeq K_0\perp\langle m\rangle$，其中 $m=U/\det(D_0Q-I)$。写 $\delta=\det K_0$，比较两边的 Hasse 不变量可得两锥的偶 Clifford 类相差 $(-\delta l,\delta m)=(G/d_*,U/e_*)$，这给出 $B_0=[C(K_0)]$。在 $U=0$ 处，该符号的留数是 $G/d_*$ 的非平凡平方类。每个 $U$ 的四次分子都有伽罗瓦群 $S_4$，其一个根生成的域不含二次子域。因此 $w^2=G/d$ 在 $U=0$ 处消去留数迫 $d/d_*$ 在有理数中已是平方。在 $G=0$ 处的二重分歧自动消去留数。原号叶 $1,2,3,4$ 对应的特殊扭转分别由素数 $43,23,23,5$ 排除。三条反号叶圆依 $(1,2),(3,4),(4,3)$ 分别由 $181,19,241$ 排除，检验覆盖四次齐次式的两个局部坐标图。[留数、唯一扭转与局部证书：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/leaf-circle-residues.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/leaf-circle-residues.py)
 :::
 
 具体地，在一个正则有理参数处取 $d$ 为 $G$ 的平方类。若 $B_0$ 的某个分歧处在 $F=\mathbb Q(\sqrt{d/d_*})$ 中分裂，第一条有理余线就已被排除。若每个分歧处在 $F$ 中均不分裂，可写 $B_0=(d/d_*,b_0)$，第一余线有理恰好要求 $U/(e_*b_0)$ 是 $F$ 到 $\mathbb Q$ 的范数。
@@ -251,7 +251,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
 
-::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752. Issue 7798, comment 7438899335" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, The degree-96 cover of oriented completions" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 设 $T$ 可逆、自伴且有简单谱，$C\ne0$。在特征零代数闭域上，固定行列式的三列补全曲线 $Y$ 是亏格十三曲线。其到相关系数曲线的映射是无分歧的四重覆盖，到 $L$ 直线的几何甲板群为 $V_4\times S_4$，覆盖次数为 $96$。
 
 对平方长 $7884$ 的原锚，曲线的全部几何自同构正好是这 $96$ 个，有理自同构群为列上的 $S_4$。其 Jacobian 的几何自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^4$，有理自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^2$。使全部几何自同构或全部几何自同态有定义的最小域，均为残差算子的三次特征多项式的分裂域。
@@ -264,7 +264,7 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 在原锚上，忘去归一列的符号给出另一张四重覆盖，底是亏格一的有序射影方向曲线 $W$。其三个非平凡惯性群分别同时翻转一对列，各有四个分支点。把第一方向 $l$ 的圆锥参数化为 $\mathbf P^1$，记 $N$ 为它的平方长，$B$ 为区分另两根线的判别式，略去平方因子。这两个四次式各有四个单根，零点互不相交。令 $E_B,E_N,A$ 分别表示 $z^2=B,N,BN$ 的 Jacobian。每个字符的中间曲线从 $W$ 开出相应列的范数平方根；在该列的圆锥上，这就是双二次覆盖。由三个字符的微分空间可得 $J(Y)\sim_{\mathbf Q}E_B\times E_N^3\times A^3$。残差特征线的三个偶换号在其分裂域上又将 $A$ 分为三条椭圆曲线，由特征根的 $S_3$ 置换。在 $181,457$ 两处的普通约化中，五种椭圆因子各给五个不同的虚二次自同态域，两处的域集也没有交点。这既区别了五种几何同源类型，又排除了复乘。
 
-只有 $E_B$ 在分解中重数为一。因此 $\operatorname{Hom}(J(Y),J(W))$ 秩为一，任一自同构作用于此格都只差一个符号，它下降为 $W$ 的一个自同构，允许平移。保持十二个分支点的平移群阶数至多十二，定原点的部分至多二，再乘四重覆盖的甲板群得到上界 $96$。列的定向带号置换在有理数上定义，特征线的三个非平凡偶换号则由 $S_3$ 置换。由此也可读出这两种自同构群的定义域。[两个四重商、约化证书与自同构证明](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7438899335)
+只有 $E_B$ 在分解中重数为一。因此 $\operatorname{Hom}(J(Y),J(W))$ 秩为一，任一自同构作用于此格都只差一个符号，它下降为 $W$ 的一个自同构，允许平移。保持十二个分支点的平移群阶数至多十二，定原点的部分至多二，再乘四重覆盖的甲板群得到上界 $96$。列的定向带号置换在有理数上定义，特征线的三个非平凡偶换号则由 $S_3$ 置换。由此也可读出这两种自同构群的定义域。[两个四重商、约化与自同构：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/oriented-quartic-cover.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/10340af5253dc223958e3c54feaff2d01b21b730/experiments/quantum-geometry/appendix-j-tight-frames/oriented-quartic-cover.py)
 :::
 
 平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
