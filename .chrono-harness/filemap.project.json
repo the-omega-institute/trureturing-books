@@ -1390,7 +1390,7 @@
     {"path": "books/quantum-geometry/films/chebyshev-blocks/poster.jpg", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/films/chebyshev-blocks/scenes.js", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/films/chebyshev-blocks/script.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/quantum-geometry/films/chsh-45-degrees/film.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/quantum-geometry/films/chsh-45-degrees/film.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/films/chsh-45-degrees/poster.jpg", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/films/chsh-45-degrees/scenes.js", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/films/chsh-45-degrees/script.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
