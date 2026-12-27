@@ -346,7 +346,7 @@ $$
 
 记 $W_0=W_{0,0,f}$。两种读数对同一个低位字施用同一个开关。
 
-::: {.theorem #thm-ch04-weighted-digit-heap-agreement title="奇数倍位权保留逐点流群一致性" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switch_agrees_iff"}
+::: {.theorem #thm-ch04-weighted-digit-heap-agreement title="奇数倍位权保留逐点流群一致性" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OddWeightDigits.agreement_iff"}
 对上述任意 $m,a,c,f$ 和任意三个字 $x,y,z$，令 $h=x\oplus y\oplus z$ 为逐位异或。以 $W=W_{a,c,f}$ 记读数，则下列两个模 $2^{m+1}$ 的同余式等价：
 
 $$
@@ -361,12 +361,12 @@ $$
 偏移 $c$ 在两端相消。在低位 $i$，四个比特的差 $x_i+z_i-y_i-h_i$ 只可能是 $0$ 或 $\pm2$。若最先出现非零差的位置是 $i<m-1$，这一项恰含 $i+1$ 个因子 $2$，更高位连同开关项都被 $2^{i+2}$ 整除。两种读数因此都无法通过检验。若所有这些低位的差都为零，最后一个低位的贡献是 $0$ 或 $\pm 2^m(2a_{m-1}+1)$，模 $2^{m+1}$ 只取决于乘数的奇偶性。开关在两种读数中贡献相同。$m=0$ 时低位和为空，抵消偏移后只剩开关项。完整证明由 Lean 内核检查。
 :::
 
-::: {.corollary #cor-ch04-weighted-digit-heap-score title="有限样本中的一致次数" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switchScore_eq"}
-给定上述 $m,a,c,f$，在任意有序三元组的有限集合 $S$ 中，用 $W_{a,c,f}$ 通过流群一致性检验的三元组数等于用 $W_0$ 通过检验的三元组数。$S$ 可以是空集、单元素集或全部有序三元组的集合。
+::: {.corollary #cor-ch04-weighted-digit-heap-score title="有限样本中的一致次数" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OddWeightDigits.score_eq"}
+给定上述 $m,a,c,f$，任取有限多个有序三元组作样本，允许重复，重复的三元组按出现次数计。样本中用 $W_{a,c,f}$ 通过流群一致性检验的个数等于用 $W_0$ 通过检验的个数。样本可以为空，可以只含一个三元组，也可以由全部有序三元组各取一次组成。
 :::
 
 ::: {.proof}
-由 [@thm-ch04-weighted-digit-heap-agreement]，对 $S$ 中每个三元组，两次检验的结果都相同。筛选所留下的子集相同，因而基数也相同。完整证明由 Lean 内核检查。
+由 [@thm-ch04-weighted-digit-heap-agreement]，对样本中每个三元组，两次检验的结果都相同。逐个计数，通过的个数因而相等。完整证明由 Lean 内核检查。
 :::
 
 审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款：递推式 $x_{n+1}=[x_n,x_{n-1},x_n]$ 不用坐标、角度、求导或外部原点，就把单步关系延拓成精确幂轨道 $b^0,b^1,b^2,\dots$。在单位四元数的球面模型中，它还给出沿同一大圆的等步长离散测地轨道。此处须区分三个层次：有号有理单位四元数以 $[a,b,c]=a\bar bc$ 严格满足流群等式，正负号也计入（[`signed_group_and_heap_laws`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/SignedGroup.signed_group_and_heap_laws)，严格端公理为 `[]`，官方端记有 `propext`）；`ProjTernion` 以同一公式的射影类计算，消去与外结合按射线等价理解（见 [@thm-ch03-quaternion-norm-and-heap-laws]）；未归一化的非零整数代表元则只保证乘积仍非零，其整数计算满足 $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$，不能据此把代表元层面的等价写成相等。

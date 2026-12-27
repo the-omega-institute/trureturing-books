@@ -346,7 +346,7 @@ $$
 
 Write $W_0=W_{0,0,f}$. Both readings apply the same switch to a given low word.
 
-::: {.theorem #thm-ch04-weighted-digit-heap-agreement title="Odd Multipliers Preserve Pointwise Heap Agreement" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switch_agrees_iff"}
+::: {.theorem #thm-ch04-weighted-digit-heap-agreement title="Odd Multipliers Preserve Pointwise Heap Agreement" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OddWeightDigits.agreement_iff"}
 For every $m,a,c,f$ as above and every three words $x,y,z$, let $h=x\oplus y\oplus z$ be their bitwise XOR. With $W=W_{a,c,f}$, the following two congruences modulo $2^{m+1}$ are equivalent.
 
 $$
@@ -361,12 +361,12 @@ $$
 The offset $c$ cancels. At low bit $i$, the difference $x_i+z_i-y_i-h_i$ is $0$ or $\pm2$. If the first nonzero difference occurs at $i<m-1$, its weighted contribution contains exactly $i+1$ factors of $2$. Every higher contribution, including the switch term, is divisible by $2^{i+2}$. Both readings therefore fail the test. If all these differences vanish, the last low bit contributes $0$ or $\pm 2^m(2a_{m-1}+1)$, which depends only on the multiplier's parity modulo $2^{m+1}$. The switch contributes the same term to both readings. When $m=0$, the low sum is empty and only the switch term remains after cancellation. The full proof is checked by the Lean kernel.
 :::
 
-::: {.corollary #cor-ch04-weighted-digit-heap-score title="Agreement Counts on a Finite Sample" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switchScore_eq"}
-Fix $m,a,c,f$ as above. For every finite set $S$ of ordered triples of words, the number passing the heap agreement test under $W_{a,c,f}$ equals the number passing under $W_0$. The sample may be empty, a singleton, or the full set of ordered triples.
+::: {.corollary #cor-ch04-weighted-digit-heap-score title="Agreement Counts on a Finite Sample" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OddWeightDigits.score_eq"}
+Fix $m,a,c,f$ as above and take any finite sample of ordered triples of words. Repetitions are allowed, and a repeated triple is counted as often as it occurs. The number of entries that pass the heap agreement test under $W_{a,c,f}$ equals the number that pass under $W_0$. The sample may be empty, may contain a single triple, or may contain every ordered triple once.
 :::
 
 ::: {.proof}
-By [@thm-ch04-weighted-digit-heap-agreement], both tests give the same answer on each triple in $S$. Filtering $S$ therefore gives the same subset in both cases, with the same cardinality. The full proof is checked by the Lean kernel.
+By [@thm-ch04-weighted-digit-heap-agreement], both tests give the same answer on each triple of the sample. Counting entry by entry therefore gives the same number. The full proof is checked by the Lean kernel.
 :::
 
 Part 2 of [@thm-ch04-anchored-heap-and-reflection] gives an exact power orbit $b^0,b^1,b^2,\dots$ from the recurrence $x_{n+1}=[x_n,x_{n-1},x_n]$, without coordinates, angles, derivatives, or an external origin. In the unit-quaternion sphere model it also gives equally spaced steps along one great circle. Three levels must be distinguished here. Signed rational unit quaternions satisfy the heap identities strictly under $[a,b,c]=a\bar bc$, signs included ([`signed_group_and_heap_laws`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/SignedGroup.signed_group_and_heap_laws), with axioms `[]` in the strict backend and `propext` in the official one). The same formula computes projective classes in `ProjTernion`, where cancellation and outer associativity are understood as ray equivalence (see [@thm-ch03-quaternion-norm-and-heap-laws]). Unnormalized nonzero integer representatives only guarantee that the product remains nonzero: integer arithmetic gives $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$, which does not turn equivalence of representatives into equality.

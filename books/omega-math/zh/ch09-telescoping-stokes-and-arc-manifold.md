@@ -167,10 +167,10 @@ $$
 **粗网格内边伸缩相消与无选择公理顶点锥同伦。** 左侧呈现四顶点双面元圆盘（[@ex-ch09-coarse-two-plaquette-stokes]）上的内部对角线 $(1,3)$ 与锚定边 $0\to1$。以该边锚定第二面，按 $\mathbf{W}_1\widetilde{\mathbf{W}}_2$ 相乘，逆元相邻消去，得到青色外边界的和乐；右侧呈现以显式基点 $b$ 为锥顶的单纯形锥同伦算子 $e(x, y) = (H_2 b\, F)(x, y) = F(b, x, y)$（[@def-ch09-cone-homotopy]），直观展现闭 $2$-上链经 $\delta_1(H_2 b\, F) = F$ 构造性还原为精确边势（[@thm-ch09-cone-homotopy-exactness]）。
 :::
 
-而在不预先指定基点 $b$、仅假定有限非空顶点集 `[Fintype V]`、`[Nonempty V]` 的一般情形下，上述正合性判据及其面向**非闭合上链**的定量缺陷计数双侧界，已由所钉内核的另一条冻结定理严格验证：
+而在不预先指定基点 $b$、仅假定顶点集有限且非空的一般情形下，上述正合性判据及其面向**非闭合上链**的定量缺陷计数双侧界，已由所钉内核的另一条冻结定理严格验证：
 
-::: {.theorem #thm-ch09-simplex-cochain-repair title="完全有序单纯形四面体缺陷计数、最优锚点界与边势正合充要判据" lean="D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness"}
-设 $V$ 为有限非空顶点集（`[Fintype V]`、`[Nonempty V]`），$A$ 为加法交换群（`[AddCommGroup A]`），$F : V \to V \to V \to A$ 为任意三元 $2$-上链。分别记 $r$-锚定面误差数、四面体上边缘缺陷总数及给定边势 $\mathrm{edge} : V \to V \to A$ 的面误差数为
+::: {.theorem #thm-ch09-simplex-cochain-repair title="完全有序单纯形四面体缺陷计数、最优锚点界与边势正合充要判据" lean="D5/S3/Combinatorics/SimplicialComplexes/TriangleCochainRepair.defect_count_and_repair"}
+设 $V$ 为有限非空顶点集，$A$ 为加法交换群，$F : V \to V \to V \to A$ 为任意三元 $2$-上链。分别记 $r$-锚定面误差数、四面体上边缘缺陷总数及给定边势 $\mathrm{edge} : V \to V \to A$ 的面误差数为
 
 $$
 \begin{aligned}
@@ -197,7 +197,7 @@ $$
 :::
 
 ::: {.remark #rem-ch09-choice-free-boundary title="显式基点零公理正合性与抽象有限集定量修复的公理边界"}
-请对照本节两条内核认证定理的公理边界：[@thm-ch09-cone-homotopy-exactness] 接收显式基点 $b \in V$ 作为输入，对**任意**顶点类型 $V$（无须有限性，非空性已由 $b$ 给出）均以空公理闭包认证锥同伦恒等式与二阶正合性，完全免除 `Classical.choice`；而 [@thm-ch09-simplex-cochain-repair] 则在未指定基点的抽象 `[Fintype V]`、`[Nonempty V]` 上，由有限非空集上的函数必取到最小值而得到最优参考锚点 $r \in V$，将结论推进至非闭合 $2$-上链的定量近似修复双侧界。后者的公理记录为 `[propext, Classical.choice, Quot.sound]`：在其源码中，三个计数定义借经典逻辑判定 $A$ 中两个元素是否相等，第 4 款又用 `Classical.choice` 取了一枚任意锚点。
+请对照本节两条内核认证定理的公理边界：[@thm-ch09-cone-homotopy-exactness] 接收显式基点 $b \in V$ 作为输入，对**任意**顶点类型 $V$（无须有限性，非空性已由 $b$ 给出）均以空公理闭包认证锥同伦恒等式与二阶正合性，完全免除 `Classical.choice`；而 [@thm-ch09-simplex-cochain-repair] 则在未指定基点的抽象有限非空顶点集 $V$ 上，由有限非空集上的函数必取到最小值而得到最优参考锚点 $r \in V$，将结论推进至非闭合 $2$-上链的定量近似修复双侧界。后者在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext` 与 `Quot.sound`；前者两端的公理记录都是 `[]`。后者的声明把三个计数作为前提给出。顶点可以编号、且 $A$ 的每个元素或为零或不为零时，这些计数都存在（[`counts_exist`](lean:D5/S3/Combinatorics/SimplicialComplexes/TriangleCochainRepair.counts_exist)）；框中各式的正负号由 [`alternating_signs`](lean:D5/S3/Combinatorics/SimplicialComplexes/TriangleCochainRepair.alternating_signs) 逐项写出。
 
 有限性只为计数界而设。单就“闭合等价于恰当”而言，只要 $V$ 非空，有限或无限都成立，也不需要选择公理（手工推导）：待证的是命题，可直接取一点作基点并代入 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)。$V$ 为空时，两侧都自动成立。
 :::

@@ -154,8 +154,8 @@ $$
 
   两次读数究竟能相差多远？先把 $x,y$ 的相互读数固定为 $3/5$，让第三点 $z$ 对它们分别读出 $4/5$ 和 $0$。对三个点依次赋予有理权重 $u,v,w$，格拉姆二次型恰为 $(v+3u/5)^2+(w+4u/5)^2$。因此这组三点读数确实可实现。式中的 $3^2+4^2=5^2$ 提示我们把相互读数与探测读数之差放进同一个平方和。
 
-::: {.theorem #thm-ch01-three-reading-contrast title="三点格拉姆读数差的精确范围" lean="D5/S3/Quantum/AURICOmega/ThreeReadingContrast.exists_nonnegative_readings_iff"}
-给定 $r,d\in\mathbb Q$。存在非负有理数 $a,b$，使 $a-b=d$ 且对一切 $u,v,w\in\mathbb Q$ 都有
+::: {.theorem #thm-ch01-three-reading-contrast title="三点格拉姆读数差的精确范围" lean="D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.three_point_contrast_iff"}
+设 $R$ 为线性有序交换环，其中 $0<1$，且正元素之积为正。给定 $r,d\in R$。存在非负的 $a,b\in R$，使 $a-b=d$ 且对一切 $u,v,w\in R$ 都有
 
 $$
 Q(u,v,w)=u^2+v^2+w^2+2(ruv+auw+bvw)\ge 0,
@@ -177,14 +177,14 @@ $$
 
 **有限整数权重的算例（手工推导）。** 取 $r=d=3/4$、$a=d$、$b=0$，则 $r^2+d^2=9/8$，已经越过单位圆。若三个整数权重的绝对值都至多为 $2$，能测出这点吗？同时反号不改变格拉姆和，可令 $u=-m$。当 $m=0$ 时，和为 $v^2+w^2$。当 $m=1,2$ 时，由上面的平方和公式，让 $v,w$ 都取最接近 $3m/4$ 的整数便得到最小值。在 $m=1$ 时取 $(v,w)=(1,1)$，在 $m=2$ 时仍可取 $(1,1)$，两次最小值都为零。这组读数通过了全部 $125$ 项检验。把权重上限提高到 $3$，$(u,v,w)=(-3,2,2)$ 便给出 $Q=-1$。
 
-三点判据与下面的五点判据都使用 Mathlib 的有理数与序结构，两条 Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。在法则 II 中，$r$ 还须非负。
+三点判据在每个线性有序交换环上都成立，本章用到的是有理数情形。它与下面的五点判据在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有五点判据记有 `propext`。在法则 II 中，$r$ 还须非负。
 
 在三点判据中取 $r=1$，便有 $d=0$。若仪器只允许绝对值至多为正整数 $B$ 的整数权重，一次单位重合读数还能把两行区分到什么精度？记前两点对第三点的读数为 $a,b$，并写
 $$
 Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
 $$
 
-::: {.theorem #thm-ch01-capped-gram-readings title="有界整数权重下的两读数判据" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.integer_gram_nonneg_iff"}
+::: {.theorem #thm-ch01-capped-gram-readings title="有界整数权重下的两读数判据" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_iff"}
 设 $R$ 为线性序交换环，其中 $0<1$，且正元素之积为正。取整数 $B\ge1$ 与读数 $a,b\in R$，在 $Q_1$ 中将整数权重视为 $R$ 的元素。令 $x=\max(a,b)$、$y=\min(a,b)$、$d=x-y$。对所有满足 $|p|,|q|,|h|\le B$ 的整数 $p,q,h$ 都有 $Q_1(p,q,h)\ge0$，当且仅当 $2Bd\le1$、$Bd\le1-y$ 且 $Bd\le1+x$。
 :::
 
@@ -196,7 +196,7 @@ $$
 
 哪一个通道可以加大权重，也会改变可见的读数。取 $a=3/4,b=1/4$。当 $|p|,|q|\le1$ 时，两个读数通过检验。只把第二个上限提高到 $2$，对每个整数 $h$ 仍然有 $Q_1\ge0$。若改为允许 $|p|\le2,|q|\le1$，取 $(p,q,h)=(-2,1,1)$ 就读出 $2+2(-3/2+1/4)=-1/2$（手工推导）。
 
-::: {.corollary #cor-ch01-capped-gram-gap title="有限检验可容许的读数差" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff"}
+::: {.corollary #cor-ch01-capped-gram-gap title="有限检验可容许的读数差" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_difference_iff"}
 在同一环 $R$ 中，取整数 $B\ge1$ 与 $d\in R$。存在 $0\le a,b\le1$，使 $|a-b|=d$ 且 $Q_1$ 对上述全部整数权重非负，当且仅当 $0\le d$ 且 $2Bd\le1$。
 :::
 
@@ -207,9 +207,9 @@ $$
 对本章的有理数读数，允许的差值区间为 $[0,1/(2B)]$。若同一对有理数读数在每个正整数上限下都通过检验，让 $B$ 增大便得到 $a=b$。
 
 
-两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。上面两条有界整数权重的结果与下面的判据都建立在 Mathlib 的有序环结构上，三条 Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
+两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。上面两条有界整数权重的结果与下面的判据都在线性有序交换环上陈述。三条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。
 
-::: {.theorem #thm-ch01-unequal-gram-caps title="两个通道上限下的三个整数检验" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff"}
+::: {.theorem #thm-ch01-unequal-gram-caps title="两个通道上限下的三个整数检验" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.separate_bounds_iff"}
 设 $R$ 为线性序交换环，其中 $0<1$，正元之积仍为正。取 $x,y\in R$ 且 $x\ge y$，非负整数 $P,Q$ 满足 $P+Q\ge1$。令 $d=x-y$、$t=\min(P,Q)$、$u=\min(P,Q+1)$、$v=\min(Q,P+1)$。对所有整数 $p,q,h$，只要 $|p|\le P$、$|q|\le Q$ 就有 $(p+q)^2+h^2+2h(px+qy)\ge0$，当且仅当
 
 $$
@@ -225,8 +225,8 @@ $$
 取有理读数 $x=3/4,y=1/4$。从 $(P,Q)=(1,1)$ 出发，只增加第一通道的上限，权重 $(-2,1,1)$ 给出 $-1/2$。只增加第二通道的上限，$(P,Q)=(1,2)$ 仍对每个整数 $h$ 通过。两次实验的读数相同，能施加较大权重的通道不同。
 回到 $3/5$ 的算例。把两枚迁移点 $w=[x,y,z]$ 与 $v=[y,x,z]$ 也纳入样本。迁移不变性给出 $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$，以及 $\kappa(x,w)=b$、$\kappa(y,v)=a$，其中 $a=\kappa(x,z)$，$b=\kappa(y,z)$。原来 $4/5$ 的读数差还能保住吗？当 $t=3/5$ 时，下述判据给出五点矩阵允许的最大差值 $13/20$。代入 $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ 即得一个达到上界的有理半正定矩阵（手算见证）。
 
-::: {.theorem #thm-ch01-five-point-transported-contrast title="两枚迁移点给出的读数差范围" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
-给定 $t,d\in\mathbb Q$，$0\le t\le1$。在标签顺序 $(x,y,z,w,v)$ 下，存在非负有理数 $a,b,c,e,r$，使 $a-b=d$ 且矩阵
+::: {.theorem #thm-ch01-five-point-transported-contrast title="两枚迁移点给出的读数差范围" lean="D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.five_point_contrast_iff"}
+给定 $t,d\in\mathbb Q$，$t\ge0$。在标签顺序 $(x,y,z,w,v)$ 下，存在非负有理数 $a,b,c,e,r$，使 $a-b=d$ 且矩阵
 
 $$
 G=\begin{pmatrix}
@@ -254,22 +254,25 @@ $$
 同时交换 $x,y$ 和 $w,v$ 可将 $d$ 变号，故只需考虑 $a\ge b$。先删去 $v$。把前四点的权重按同时交换 $x,z$ 和 $y,w$ 分为对称与反对称两部分，得到两个二元二次型。它们的行列式约束给出分段上界。反过来，各段都可选取有理的四点读数，使 $c=0$、$b<1$。让第五点在 $y,z$ 上的投影分别给出所需读数 $a,t$。取投影系数 $(a-bt)/(1-b^2)$ 和 $(t-ba)/(1-b^2)$，四点二次型保证把第五个对角元补到 $1$ 所需的余量非负。完整证明由 Lean 内核检查。
 :::
 
-先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。下面的判别式定理建立在 Mathlib 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。
+当 $t>1$ 时，两边都不成立：权重 $(1,-1,0,0,0)$ 给出 $2-2t<0$，右侧的上界落在第三段，也是负数。把分母乘掉以后，同一判据在每个线性有序域上都成立（[`five_point_contrast_iff_of_inverses`](lean:D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.five_point_contrast_iff_of_inverses)），这条一般形式两端的公理记录都是 `[]`。
 
-::: {.theorem #thm-ch01-binary-difference-discriminant title="正首项与非正判别式" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
-设 $R$ 为线性有序交换环，$a,b,c\in R$。若 $a>0$ 且 $b^2-4ac\le0$，则对所有 $u,v\in R$ 都有 $q(u,v)=au^2+buv+cv^2\ge0$。
+先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。这样的二元二次型何时处处非负？下面的定理给出准确条件，所引的两条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，两端的公理记录都是 `[]`。
+
+::: {.theorem #thm-ch01-binary-difference-discriminant title="二元二次型处处非负的判别式条件" lean="D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_discriminant D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_coefficients"}
+设 $R$ 为线性有序交换环，$a,b,c\in R$，$q(u,v)=au^2+buv+cv^2$。
+
+1. 若 $a>0$，则 $q(u,v)\ge0$ 对所有 $u,v\in R$ 成立，当且仅当 $b^2-4ac\le0$。
+2. 对任意系数，$q(u,v)\ge0$ 对所有 $u,v\in R$ 成立，当且仅当 $a\ge0$、$c\ge0$ 且 $b^2\le4ac$。
 :::
 
 ::: {.proof}
-配方给出 $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$。右侧两项均非负，且 $4a>0$，所以 $q(u,v)\ge0$。完整证明由 Lean 内核检查。
+配方给出 $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$。当 $a>0$ 且 $b^2\le4ac$ 时，右侧两项均非负，所以 $q(u,v)\ge0$。当 $a=0$ 时，条件 $b^2\le0$ 迫使 $b=0$，于是 $q=cv^2\ge0$。反过来，两条坐标轴的方向给出 $a,c\ge0$。当 $a>0$ 时取 $(u,v)=(-b,2a)$，得到 $a(4ac-b^2)\ge0$。当 $a=0$ 时取 $(u,v)=(-(c+1),b)$，得到 $q=-b^2$，因此 $b=0$。完整证明由 Lean 内核检查。
 :::
-
-**有理系数的充要条件。** 对有理系数 $a,b,c$，二次型 $au^2+buv+cv^2$ 在一切有理 $u,v$ 上非负，当且仅当 $a,c\ge0$ 且 $b^2\le4ac$。这是 [`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients) 把中间系数取作 $b/2$ 的情形，该声明的严格端公理为 `[]`，官方端记有 `propext`。必要性可以这样看：两条坐标轴给出 $a,c\ge0$；当 $a>0$ 时，取 $(u,v)=(-b,2a)$，得到 $a(4ac-b^2)\ge0$；当 $a=0$ 时，若 $b\ne0$，取 $v=1$、$u=-(c+1)/b$ 便得 $q=-1$。
 
 五点表允许在 $t=3/5$ 时取 $d=13/20$。若这些读数来自同一迁移空间，再取反射点 $w'=[x,z,y]$。左迁移 $[x,z,\cdot]$ 把 $(z,y)$ 送到 $(x,w')$，右迁移 $[\cdot,z,y]$ 把 $(z,x)$ 送到 $(y,w')$。由法则 I 的消去律、法则 II 的迁移不变性与读数的对称性，$\kappa(x,w')=\kappa(y,z)$ 且 $\kappa(y,w')=\kappa(x,z)$。把四点按 $(x,y,z,w')$ 排列，反射关系会把三个系数化成读数差。
 
 ::: {.remark #rem-ch01-reflected-four-point-contrast title="反射四点表的两个差分"}
-设 $G$ 是有理对称四阶矩阵，以 $0,1,2,3$ 为指标，对角元均为一，且 $G_{03}=G_{12}$、$G_{13}=G_{02}$。记 $A=1-G_{01}$、$C=1-G_{23}$、$d=G_{02}-G_{12}$。对权重向量 $(u,-u,v,-v)^{\mathsf T}$，展开二次型得到 $2Au^2+4duv+2Cv^2$（手工推导）。以 $(2A,2d,2C)$ 代入 [`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients)，其对所有 $u,v\in\mathbb Q$ 非负，当且仅当 $A,C\ge0$ 且 $d^2\le AC$。
+设 $G$ 是有理对称四阶矩阵，以 $0,1,2,3$ 为指标，对角元均为一，且 $G_{03}=G_{12}$、$G_{13}=G_{02}$。记 $A=1-G_{01}$、$C=1-G_{23}$、$d=G_{02}-G_{12}$。对权重向量 $(u,-u,v,-v)^{\mathsf T}$，展开二次型得到 $2Au^2+4duv+2Cv^2$（手工推导）。由 [@thm-ch01-binary-difference-discriminant] 第 2 款，它对所有 $u,v\in\mathbb Q$ 非负，当且仅当 $A,C\ge0$ 且 $d^2\le AC$。
 :::
 
 在上述迁移空间中，$A=1-t$ 且 $C=1-\kappa(z,w')$。法则 II 给出四点格拉姆正性与非负读数，因此 $C\le1$，从而 $d^2\le1-t$。在 $t=3/5$ 时，$(13/20)^2=169/400>2/5$，原五点表允许的端点无法在全空间实现。这个检验只用了两对点各自取相反权重的方向。给定整张表时，其他方向也会约束延拓。
@@ -290,7 +293,9 @@ $$
 设 $t,d\in\mathbb Q$，$0\le t$ 且 $d^2\le1-t$。存在非交换群 $G$、对称核 $K:G\times G\to\mathbb Q$ 以及 $y,z\in G$，使 $K(1,y)=t$、$K(1,z)=(1+d)/2$、$K(y,z)=(1-d)/2$。两个探针读数之和为一，之差为 $d$。核的值在 $[0,1]$ 内，恰在对角线上取 $1$，对某个 $p\in G$ 有 $K(1,p)=0$。同时左乘或同时右乘任一群元均保持读数。对任一线序域 $F$ 和任意有限样本 $x_1,\ldots,x_n\in G$，将核值视为 $F$ 的元素后，对所有 $w_i\in F$ 都有 $\sum_{i,j}w_iK(x_i,x_j)w_j\ge0$。
 :::
 
-构造允许四元数代数随数据选取。给定有理权重 $A,B>0$，令 $i^2=-A$、$j^2=-B$、$ij=-ji$。乘法范数 $N$ 的四个坐标权重是 $1,A,B,AB$。在 $N(p)=1$ 的群上，$K(p,q)=N(p+q)/4$ 且 $1-K(p,q)=N(p-q)/4$，因而左、右平移都保持读数。参数的作用也可从算例看出：当 $t<1$，要使探针给出差 $d$，它沿 $1-y$ 的投影须占去平方范数 $d^2/(1-t)$。余量为正时，可把它选为第二个虚轴的权重 $B$，沿该轴添一个有理坐标 $1$；余量为零时，投影本身已是单位探针。探针的实部为 $d$，故 $K(1,z)=(1+d)/2$。$t=1$ 时，条件迫使 $d=0$。在通常的有理四元数代数中，取 $y=1$、$z=j$，两个读数均为 $1/2$。
+除最后一句外，这条定理在严格端由 [`group_with_prescribed_readings`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.group_with_prescribed_readings) 给出。最后一句对应 [`quadratic_forms_nonnegative`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.quadratic_forms_nonnegative)，前提是 $F$ 的序由布尔函数判定，且 $F$ 属于最低一层宇宙 `Type`。两条在严格端都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`；下面讲构造时所引的三条也是如此。
+
+构造允许四元数代数随数据选取。给定有理权重 $A,B>0$，令 $i^2=-A$、$j^2=-B$、$ij=-ji$。乘法范数 $N$ 的四个坐标权重是 $1,A,B,AB$。在 $N(p)=1$ 的群上，$K(p,q)=N(p+q)/4$ 且 $1-K(p,q)=N(p-q)/4$（[`kernel_is_quarter_norm`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_is_quarter_norm)），因而左、右平移都保持读数。对每一对正权重，这个群都不交换，$K$ 也都具有定理所列的各条性质（[`kernel_on_unit_group`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_on_unit_group)）。参数的作用也可从算例看出：当 $t<1$，要使探针给出差 $d$，它沿 $1-y$ 的投影须占去平方范数 $d^2/(1-t)$。余量为正时，可把它选为第二个虚轴的权重 $B$，沿该轴添一个有理坐标 $1$；余量为零时，投影本身已是单位探针。探针的实部为 $d$，故 $K(1,z)=(1+d)/2$。$t=1$ 时，条件迫使 $d=0$。在这些群中，$0\le t$ 与 $d^2\le1-t$ 也是必要的：存在正权重与单位四元数 $y,z$ 给出上述三个读数，当且仅当两条都成立（[`readings_exist_iff`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.readings_exist_iff)）。在通常的有理四元数代数中，取 $y=1$、$z=j$，两个读数均为 $1/2$。
 
 若还要求群有限，这个四元数构造能覆盖的等号边界会缩到哪些点？记 $t=K(1,g)$、$d=K(1,h)-K(g,h)$。在六元循环群上，取 $K(a,b)=f(b-a)$，其中 $f$ 按余数排列为 $(1,3/4,1/4,0,1/4,3/4)$。当 $(g,h)=(1,5)$ 时，$d=3/4-1/4=1/2$，正好有 $d^2=1-t$。上面的群核实现（[@thm-ch01-rational-group-contrast]）、下面的有限群判据及其证明所引的带符号边界定理，以及随后解释其系数时引用的有限阶算子结果，都建立在 Mathlib 上，公理记录均为 `propext`、`Classical.choice` 和 `Quot.sound`。
 
@@ -425,7 +430,7 @@ $$
 
 这两张三元迁移表在任意换标下究竟能有多接近？先固定 $S_4$ 的每个旋转，只允许交换它的两个提升。在这 $2^{24}$ 种换标中，有四种使差异最小：它们在偶旋转上共用一个符号，在奇旋转上共用另一个独立选择的符号。每种选择都使 $48^3$ 个有序三元组中的 $27648$ 个输出不同，恰占四分之一（`NUM`）。
 
-::: {.theorem #thm-ch01-heap-discrepancy-quarter title="二阶元素数与三元运算的差异" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_quarter"}
+::: {.theorem #thm-ch01-heap-discrepancy-quarter title="二阶元素数与三元运算的差异" lean="D5/S3/FiniteGroups/HeapDiscrepancy/InvolutionCountBounds.quarter_bound"}
 设 $G,H$ 是有限群，$p\colon G\to H$ 是双射。令 $D(p)$ 为满足
 
 $$
@@ -441,9 +446,9 @@ $$
 把两列写作 $y,yg$，令 $R_g(u)=p(u)^{-1}p(ug)$。两列不同等价于 $R_g(y)\ne R_g(hy)$。再独立均匀选一个 $x$，这个事件要求两端至少有一个与 $R_g(x)$ 不同。两个比较的失败概率均为 $D(p)/n^3$，因为 $R_g(x)\ne R_g(y)$ 正是三元组 $(x,y,yg)$ 的失败条件，而 $hy$ 和 $y$ 同为均匀分布。于是 $1/2\le2D(p)/n^3$。完整证明由 Lean 内核检查。
 :::
 
-两个覆盖分别有十三个和一个二阶元素。因此，即使任意打乱旋转标号，差异也至少为 $48^3/4=27648$。前面的四个换标恰好达到它。四分之一下界、下面的数差下界，以及后面关于二进制标号的三条定理，都建立在 Mathlib 上，Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
+两个覆盖分别有十三个和一个二阶元素。因此，即使任意打乱旋转标号，差异也至少为 $48^3/4=27648$。前面的四个换标恰好达到它。两条下界的声明把二阶元素个数与失败的三元组个数作为前提给出，而有限群之间的双射总有这些数（[`counts_exist`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/InvolutionCountBounds.counts_exist)）。四分之一下界、下面的数差下界，以及后面关于二进制标号的三条定理，在严格端都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`。在官方端，前两条与 `counts_exist` 记有 `propext` 与 `Quot.sound`，后三条只记有 `propext`。
 
-::: {.theorem #thm-ch01-heap-involution-gap title="二阶元素数差给出的下界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap"}
+::: {.theorem #thm-ch01-heap-involution-gap title="二阶元素数差给出的下界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/InvolutionCountBounds.involution_gap_bound"}
 仍设 $p:G\to H$ 为有限群之间的双射，记 $n=|G|=|H|$，$\Delta$ 为两群二阶元素个数之差的绝对值。则 $2D(p)\ge n^2\Delta$。
 :::
 
@@ -457,7 +462,7 @@ $$
 
 换一套标号，各有多少吻合？在位宽 $j$ 上记标号为 $q_j$，记 $A(q_j)$ 为满足 $q_j(x-y+z)=q_j(x)\oplus q_j(y)\oplus q_j(z)$ 的有序三元组数，左式在模 $2^j$ 的循环群里运算。删掉最高位以后标号仍相符，称为相邻标号相容。同一短字上方的两个字有不同标号，称这次提升分离纤维。
 
-::: {.theorem #thm-ch01-heap-two-lifts title="相邻两次提升的吻合数" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_succ_bounds"}
+::: {.theorem #thm-ch01-heap-two-lifts title="相邻两次提升的吻合数" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.two_lift_bounds"}
 取位宽 $j,j+1,j+2$，记 $N=2^j$，中层、顶层的标号分别为 $Q,R$。若两次提升都相容且分离纤维，则
 $$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
 :::
@@ -466,9 +471,9 @@ $$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
 固定三个低位字。若中层吻合，传出进位的奇偶性与一个布尔仿射函数在八个中间位三元组中的两个、四个或六个上相等。每次相等都留下八种最新位选择。低位字满足 $x=y$ 或 $y=z$ 时，传入进位为零，中层八项全都吻合，传出检验恰有六项通过。这样的块有 $2N^2-N$ 个，每块比一般下界多出 $48-2\cdot8=32$。将各块相加即得。完整证明由 Lean 内核检查。
 :::
 
-从四字层开始，设往上的每次提升都相容且分离纤维。要沿各层控制吻合数，四字标号只需区分一对对跖字。设四个标号依次为 $a,b,c,d$。有 $32$ 项总是吻合，$a=c$ 和 $b=d$ 时各再加 $8$ 项，四个标号异或为零时再加 $16$ 项。因此两对对跖字只要有一对标号不同，吻合数便至多是 $48$。取 $(a,b,c,d)=(0,0,0,1)$，得到 $40$ 项。它的八字相容分离提升都有 $4\cdot40+96=256$ 项（手工推导）。
+从四字层开始，设往上的每次提升都相容且分离纤维。要沿各层控制吻合数，四字标号只需区分一对对跖字。设四个标号依次为 $a,b,c,d$。有 $32$ 项总是吻合，$a=c$ 和 $b=d$ 时各再加 $8$ 项，四个标号异或为零时再加 $16$ 项。因此两对对跖字只要有一对标号不同，吻合数便至多是 $48$。取 $(a,b,c,d)=(0,0,0,1)$，得到 $40$ 项。吻合数的这个公式对任意四个标号成立（[`four_label_count`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.four_label_count)）。八字相容分离提升的吻合数是四字的四倍加 $96$（[`lift_to_width_three_count`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.lift_to_width_three_count)），所以上例的每个这样的提升都有 $4\cdot40+96=256$ 项（手工推导）。这两条声明两端的公理记录都是 `[]`。
 
-::: {.theorem #thm-ch01-heap-finite-tower title="有限位宽的吻合上界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_prefix_le"}
+::: {.theorem #thm-ch01-heap-finite-tower title="有限位宽的吻合上界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.tower_bound"}
 设 $m\ge0$，标号给到位宽 $m+1$。若有两位字，要求 $q_2(0)\ne q_2(2)$ 或 $q_2(1)\ne q_2(3)$。从每个 $2\le j\le m$ 的位宽向上提升时，要求相容且分离纤维。则 $A(q_{m+1})\le8\cdot6^m$。
 :::
 
@@ -478,7 +483,7 @@ $$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
 
 普通二进制标号给出了达到每个位宽上界的同一族运算表。
 
-::: {.theorem #thm-ch01-heap-digit-count title="普通二进制标号达到上界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_digits"}
+::: {.theorem #thm-ch01-heap-digit-count title="普通二进制标号达到上界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.identity_labeling_count"}
 对每个 $m\ge0$，$m+1$ 位字上的恒等标号满足 $A(\mathrm{id})=8\cdot6^m$。
 :::
 

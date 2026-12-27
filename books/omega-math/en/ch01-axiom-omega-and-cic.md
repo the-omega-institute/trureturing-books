@@ -154,14 +154,14 @@ Pause to notice how sparse these laws are. Not a single $\pi$, $e$, $\varphi$, r
 
   How far apart can two probe readings be? Fix the mutual reading of $x$ and $y$ at $3/5$, and let a third point $z$ read $4/5$ against $x$ and zero against $y$. For rational weights $u,v,w$ on the three points in that order, the Gram form is $(v+3u/5)^2+(w+4u/5)^2$. These readings are therefore attainable on three points. The identity $3^2+4^2=5^2$ suggests testing the mutual reading and the difference between the probe readings in a single sum of squares.
 
-::: {.theorem #thm-ch01-three-reading-contrast title="Exact range of a three-point Gram reading contrast" lean="D5/S3/Quantum/AURICOmega/ThreeReadingContrast.exists_nonnegative_readings_iff"}
-Fix $r,d\in\mathbb Q$. There exist nonnegative rationals $a,b$ such that $a-b=d$ and
+::: {.theorem #thm-ch01-three-reading-contrast title="Exact range of a three-point Gram reading contrast" lean="D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.three_point_contrast_iff"}
+Let $R$ be a linearly ordered commutative ring with $0<1$ in which products of positive elements are positive, and fix $r,d\in R$. There exist nonnegative $a,b\in R$ such that $a-b=d$ and
 
 $$
 Q(u,v,w)=u^2+v^2+w^2+2(ruv+auw+bvw)\ge 0
 $$
 
-for all $u,v,w\in\mathbb Q$ if and only if $r^2+d^2\le 1$.
+for all $u,v,w\in R$ if and only if $r^2+d^2\le 1$.
 :::
 
 ::: {.proof}
@@ -177,14 +177,14 @@ For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof 
 
 **A finite integer-weight example (hand derivation).** Take $r=d=3/4$, $a=d$ and $b=0$. Since $r^2+d^2=9/8$, these readings lie outside the unit disk. Can integer weights of absolute value at most $2$ detect this? Simultaneously reversing all signs preserves the Gram form, so write $u=-m$. For $m=0$ the form is $v^2+w^2$. For $m=1,2$ the completed squares above show that the minimum occurs when $v$ and $w$ are each nearest to $3m/4$. The choice $(v,w)=(1,1)$ attains the minimum in both cases, and both minima are zero. The readings pass all $125$ tests. Raising the cap to $3$ admits $(u,v,w)=(-3,2,2)$, which gives $Q=-1$.
 
-The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
+The three-point criterion holds over every linearly ordered commutative ring; this chapter uses it for the rational numbers. At the strict end this criterion and the five-point criterion below use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; at the official end only the five-point criterion records an axiom, `propext`. Law II also requires $r\ge0$.
 
 At $r=1$ the three-point criterion gives $d=0$. How closely must the two rows agree if the instrument accepts only integer weights of absolute value at most a positive integer $B$? Write $a,b$ for the readings of the first two points against the third, and put
 $$
 Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
 $$
 
-::: {.theorem #thm-ch01-capped-gram-readings title="Two readings under bounded integer weights" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.integer_gram_nonneg_iff"}
+::: {.theorem #thm-ch01-capped-gram-readings title="Two readings under bounded integer weights" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_iff"}
 Let $R$ be a linearly ordered commutative ring with $0<1$ in which products of positive elements are positive. Take an integer $B\ge1$ and readings $a,b\in R$, and view integer weights as elements of $R$ in $Q_1$. Write $x=\max(a,b)$, $y=\min(a,b)$ and $d=x-y$. The inequality $Q_1(p,q,h)\ge0$ holds for every integer triple with $|p|,|q|,|h|\le B$ if and only if $2Bd\le1$, $Bd\le1-y$ and $Bd\le1+x$.
 :::
 
@@ -196,7 +196,7 @@ The three inequalities also bound the readings. Since $d\le Bd$, we have $x=y+d\
 
 Which channel can carry more weight also matters. Take $a=3/4$ and $b=1/4$. The pair passes at $|p|,|q|\le1$. Raising only the second cap to $2$ still gives $Q_1\ge0$ for every integer $h$. Raising the first cap instead gives the admissible triple $(-2,1,1)$ and the negative reading $2+2(-3/2+1/4)=-1/2$ (hand derivation).
 
-::: {.corollary #cor-ch01-capped-gram-gap title="Reading gaps admitted by a finite test" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff"}
+::: {.corollary #cor-ch01-capped-gram-gap title="Reading gaps admitted by a finite test" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_difference_iff"}
 In the same ring $R$, take an integer $B\ge1$ and a gap $d\in R$. There exist $0\le a,b\le1$ with $|a-b|=d$ for which $Q_1$ is nonnegative on every allowed integer triple if and only if $0\le d$ and $2Bd\le1$.
 :::
 
@@ -207,9 +207,9 @@ The first inequality of the two-reading criterion bounds every attainable gap. C
 For the rational readings of this chapter, the gap interval is $[0,1/(2B)]$. If the same rational pair passes at every positive integer cap, increasing $B$ forces $a=b$.
 
 
-The two channels may have different weight limits. Suppose the first two points have mutual reading one and their readings against the third point are $x,y$. The cap $P$ belongs to the channel measuring $x$ and $Q$ to the channel measuring $y$. Exchanging the readings also exchanges their caps. The two bounded-weight results above and the criterion below all use Mathlib’s ordered rings, and all three Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`.
+The two channels may have different weight limits. Suppose the first two points have mutual reading one and their readings against the third point are $x,y$. The cap $P$ belongs to the channel measuring $x$ and $Q$ to the channel measuring $y$. Exchanging the readings also exchanges their caps. The two bounded-weight results above and the criterion below are stated over linearly ordered commutative rings. At the strict end the three declarations use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official end records `propext`.
 
-::: {.theorem #thm-ch01-unequal-gram-caps title="Three integer tests with unequal channel caps" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff"}
+::: {.theorem #thm-ch01-unequal-gram-caps title="Three integer tests with unequal channel caps" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.separate_bounds_iff"}
 Let $R$ be a linearly ordered commutative ring with $0<1$ in which products of positive elements are positive. Take $x,y\in R$ with $x\ge y$ and nonnegative integers $P,Q$ with $P+Q\ge1$. Put $d=x-y$, $t=\min(P,Q)$, $u=\min(P,Q+1)$ and $v=\min(Q,P+1)$. The inequality $(p+q)^2+h^2+2h(px+qy)\ge0$ holds for all integers $p,q,h$ with $|p|\le P$ and $|q|\le Q$ if and only if
 
 $$
@@ -225,8 +225,8 @@ At $h=1$ the pairs $(p,q)=(-t,t),(-u,u-1),(1-v,v)$ give the three necessary ineq
 Take the rational readings $x=3/4,y=1/4$. Both caps initially equal one. Raising the first cap to two admits the weights $(-2,1,1)$ and gives a Gram value of $-1/2$. Raising the second cap instead gives $(P,Q)=(1,2)$, which passes for every integer $h$. The readings agree in the two experiments. The channel that can carry the larger weight determines the outcome.
 Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. Invariance under transport gives $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$ and $\kappa(x,w)=b$, $\kappa(y,v)=a$, where $a=\kappa(x,z)$ and $b=\kappa(y,z)$. Can the original difference of $4/5$ survive? At $t=3/5$ the criterion below gives $13/20$ as the largest contrast allowed by the five-point matrix. A positive semidefinite rational matrix attaining this bound is given by $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ (computed witness).
 
-::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
-Fix $t,d\in\mathbb Q$ with $0\le t\le1$. In the order $(x,y,z,w,v)$, there exist nonnegative rationals $a,b,c,e,r$ with $a-b=d$ such that the matrix
+::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.five_point_contrast_iff"}
+Fix $t,d\in\mathbb Q$ with $t\ge0$. In the order $(x,y,z,w,v)$, there exist nonnegative rationals $a,b,c,e,r$ with $a-b=d$ such that the matrix
 
 $$
 G=\begin{pmatrix}
@@ -254,22 +254,25 @@ $$
 Exchanging $x,y$ and $w,v$ simultaneously reverses the sign of $d$, so take $a\ge b$. First omit $v$. Split the four weights into their symmetric and antisymmetric parts under the simultaneous exchange of $x,z$ and $y,w$. This gives two binary quadratic forms whose determinant bounds yield the three cases. Conversely, in each case one can choose rational four-point readings with $c=0$ and $b<1$. To give the fifth point readings $a,t$ against $y,z$, take its projection onto their span with coefficients $(a-bt)/(1-b^2)$ and $(t-ba)/(1-b^2)$. The four-point form guarantees that the slack needed to bring the fifth diagonal entry up to $1$ is nonnegative. The full proof is checked by the Lean kernel.
 :::
 
-Start with the two differences $p=e_0-e_1$ and $r=e_2-e_3$. For any four-point table $G$, assigning opposite weights within each pair gives the vector $up+vr$. Its quadratic form retains three coefficients, $a=p^{\mathsf T}Gp$, $b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$ and $c=r^{\mathsf T}Gr$. Even for a nonsymmetric table, adding both mixed readings gives the coefficient of $uv$. The discriminant theorem below rests on Mathlib. Its frozen record contains no axiom measurement; the three standard axioms `propext`, `Classical.choice`, and `Quot.sound` are the permitted upper bound.
+For $t>1$ neither side holds. The weights $(1,-1,0,0,0)$ give $2-2t<0$, and the bound on the right falls into the third case, where it is negative as well. With the denominators cleared, the same criterion holds over every linearly ordered field ([`five_point_contrast_iff_of_inverses`](lean:D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.five_point_contrast_iff_of_inverses)), and both ends record the axioms `[]` for this general form.
 
-::: {.theorem #thm-ch01-binary-difference-discriminant title="A positive leading coefficient and a nonpositive discriminant" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
-Let $R$ be a linearly ordered commutative ring and $a,b,c\in R$. If $a>0$ and $b^2-4ac\le0$, then $q(u,v)=au^2+buv+cv^2\ge0$ for every $u,v\in R$.
+Start with the two differences $p=e_0-e_1$ and $r=e_2-e_3$. For any four-point table $G$, assigning opposite weights within each pair gives the vector $up+vr$. Its quadratic form retains three coefficients, $a=p^{\mathsf T}Gp$, $b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$ and $c=r^{\mathsf T}Gr$. Even for a nonsymmetric table, adding both mixed readings gives the coefficient of $uv$. When is such a binary form nonnegative everywhere? The theorem below gives the exact condition. At the strict end the two declarations it cites use only `OmegaInit` and `OmegaMath`, and both ends record the axioms `[]`.
+
+::: {.theorem #thm-ch01-binary-difference-discriminant title="The discriminant condition for a binary form to be nonnegative everywhere" lean="D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_discriminant D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_coefficients"}
+Let $R$ be a linearly ordered commutative ring, $a,b,c\in R$ and $q(u,v)=au^2+buv+cv^2$.
+
+1. If $a>0$, then $q(u,v)\ge0$ for all $u,v\in R$ if and only if $b^2-4ac\le0$.
+2. For arbitrary coefficients, $q(u,v)\ge0$ for all $u,v\in R$ if and only if $a\ge0$, $c\ge0$ and $b^2\le4ac$.
 :::
 
 ::: {.proof}
-Completing the square gives $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$. Both terms on the right are nonnegative. Since $4a>0$, it follows that $q(u,v)\ge0$. The full proof is checked by the Lean kernel.
+Completing the square gives $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$. For $a>0$ and $b^2\le4ac$ both terms on the right are nonnegative, so $q(u,v)\ge0$. For $a=0$ the condition $b^2\le0$ forces $b=0$, and $q=cv^2\ge0$. Conversely, the two coordinate directions give $a,c\ge0$. For $a>0$ the choice $(u,v)=(-b,2a)$ gives $a(4ac-b^2)\ge0$. For $a=0$ the choice $(u,v)=(-(c+1),b)$ gives $q=-b^2$, so $b=0$. The full proof is checked by the Lean kernel.
 :::
-
-**The rational criterion.** For rational coefficients $a,b,c$, the form $au^2+buv+cv^2$ is nonnegative at all rational $u,v$ exactly when $a,c\ge0$ and $b^2\le4ac$. This is [`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients) with middle coefficient $b/2$, with axioms `[]` in the strict backend and `propext` in the official one. Necessity is easy to see. The two axes give $a,c\ge0$. For $a>0$, the choice $(u,v)=(-b,2a)$ gives $a(4ac-b^2)\ge0$. For $a=0$, any $b\ne0$ would give $q=-1$ at $v=1$, $u=-(c+1)/b$.
 
 The five-point table allows $d=13/20$ at $t=3/5$. If the readings come from a common transport space, take the reflected point $w'=[x,z,y]$. Left translation by $[x,z,\cdot]$ sends $(z,y)$ to $(x,w')$, and right translation by $[\cdot,z,y]$ sends $(z,x)$ to $(y,w')$. By cancellation in Law I, invariance in Law II and symmetry of the readings, $\kappa(x,w')=\kappa(y,z)$ and $\kappa(y,w')=\kappa(x,z)$. In the order $(x,y,z,w')$, the reflection identities express the three coefficients in terms of differences of readings.
 
 ::: {.remark #rem-ch01-reflected-four-point-contrast title="Two differences in a reflected four-point table"}
-Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diagonal entries one, $G_{03}=G_{12}$ and $G_{13}=G_{02}$. Write $A=1-G_{01}$, $C=1-G_{23}$ and $d=G_{02}-G_{12}$. At the weight vector $(u,-u,v,-v)^{\mathsf T}$ the quadratic form expands to $2Au^2+4duv+2Cv^2$ (hand derivation). Applying [`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients) to $(2A,2d,2C)$ shows that it is nonnegative for every $u,v\in\mathbb Q$ exactly when $A,C\ge0$ and $d^2\le AC$.
+Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diagonal entries one, $G_{03}=G_{12}$ and $G_{13}=G_{02}$. Write $A=1-G_{01}$, $C=1-G_{23}$ and $d=G_{02}-G_{12}$. At the weight vector $(u,-u,v,-v)^{\mathsf T}$ the quadratic form expands to $2Au^2+4duv+2Cv^2$ (hand derivation). By part 2 of [@thm-ch01-binary-difference-discriminant] it is nonnegative for every $u,v\in\mathbb Q$ exactly when $A,C\ge0$ and $d^2\le AC$.
 :::
 
 In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
@@ -290,7 +293,9 @@ If we prescribe only the overlap $t$ of two points and the difference $d$ betwee
 Let $t,d\in\mathbb Q$ satisfy $0\le t$ and $d^2\le1-t$. There exist a nonabelian group $G$, a symmetric kernel $K:G\times G\to\mathbb Q$, and $y,z\in G$ such that $K(1,y)=t$, $K(1,z)=(1+d)/2$, and $K(y,z)=(1-d)/2$. The probe readings sum to one and differ by $d$. The kernel takes values in $[0,1]$, equals $1$ exactly on the diagonal, and satisfies $K(1,p)=0$ for some $p\in G$. Simultaneous left or right multiplication of both arguments by any group element preserves the reading. For every linearly ordered field $F$ and every finite sample $x_1,\ldots,x_n\in G$, viewing the kernel values in $F$ gives $\sum_{i,j}w_iK(x_i,x_j)w_j\ge0$ for all $w_i\in F$.
 :::
 
-The construction lets the quaternion algebra depend on the data. For positive rational weights $A,B$, take $i^2=-A$, $j^2=-B$, and $ij=-ji$. The multiplicative norm $N$ has coordinate weights $1,A,B,AB$. On the group with $N(p)=1$ we have $K(p,q)=N(p+q)/4$ and $1-K(p,q)=N(p-q)/4$, so both left and right translation preserve the reading. The example also explains the choice of weights. For $t<1$, a probe giving difference $d$ must spend $d^2/(1-t)$ of its squared norm on its projection along $1-y$. When the remainder is positive, we can use it as the weight $B$ of the second imaginary axis and add a rational coordinate of $1$ along that axis. When the remainder vanishes, the projection itself is already a unit probe. The real coordinate of the probe is $d$, giving $K(1,z)=(1+d)/2$. At $t=1$ the hypothesis forces $d=0$. In the ordinary rational quaternion algebra, $y=1$ and $z=j$ then give two readings of $1/2$.
+At the strict end [`group_with_prescribed_readings`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.group_with_prescribed_readings) gives this theorem without its last sentence. The last sentence corresponds to [`quadratic_forms_nonnegative`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.quadratic_forms_nonnegative), under the premises that the order of $F$ is decided by a Boolean function and that $F$ lies in the lowest universe `Type`. At the strict end both use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official end records `propext`. The same holds for the three declarations cited in the construction below.
+
+The construction lets the quaternion algebra depend on the data. For positive rational weights $A,B$, take $i^2=-A$, $j^2=-B$, and $ij=-ji$. The multiplicative norm $N$ has coordinate weights $1,A,B,AB$. On the group with $N(p)=1$ we have $K(p,q)=N(p+q)/4$ and $1-K(p,q)=N(p-q)/4$ ([`kernel_is_quarter_norm`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_is_quarter_norm)), so both left and right translation preserve the reading. For every pair of positive weights this group is noncommutative and $K$ has all the properties listed in the theorem ([`kernel_on_unit_group`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_on_unit_group)). The example also explains the choice of weights. For $t<1$, a probe giving difference $d$ must spend $d^2/(1-t)$ of its squared norm on its projection along $1-y$. When the remainder is positive, we can use it as the weight $B$ of the second imaginary axis and add a rational coordinate of $1$ along that axis. When the remainder vanishes, the projection itself is already a unit probe. The real coordinate of the probe is $d$, giving $K(1,z)=(1+d)/2$. At $t=1$ the hypothesis forces $d=0$. Within these groups the conditions $0\le t$ and $d^2\le1-t$ are also necessary: positive weights and unit quaternions $y,z$ with the three readings above exist if and only if both hold ([`readings_exist_iff`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.readings_exist_iff)). In the ordinary rational quaternion algebra, $y=1$ and $z=j$ then give two readings of $1/2$.
 
 How much of the quaternion boundary survives when the group must be finite? Write $t=K(1,g)$ and $d=K(1,h)-K(g,h)$. On the cyclic group of order six, take $K(a,b)=f(b-a)$ with $f=(1,3/4,1/4,0,1/4,3/4)$ in residue order. At $(g,h)=(1,5)$ the contrast is $3/4-1/4=1/2$, giving $d^2=1-t$. The group realization above ([@thm-ch01-rational-group-contrast]), the finite-group criterion below and the signed-boundary theorem cited in its proof, and the finite-order operator results cited afterward to explain its coefficients all rest on Mathlib, with recorded axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -425,7 +430,7 @@ The faithful row also has a geometric interpretation. Both choices of carry give
 
 How closely can the two ternary transport tables agree after relabeling? Fix every rotation in $S_4$ and allow its two lifts to be exchanged. Four of the $2^{24}$ choices minimize the discrepancy. Each uses a common sign on even rotations and an independently chosen common sign on odd rotations. In each case exactly $27648$ of the $48^3$ ordered triples have different outputs, a quarter of the table (`NUM`).
 
-::: {.theorem #thm-ch01-heap-discrepancy-quarter title="Involution counts and ternary discrepancy" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_quarter"}
+::: {.theorem #thm-ch01-heap-discrepancy-quarter title="Involution counts and ternary discrepancy" lean="D5/S3/FiniteGroups/HeapDiscrepancy/InvolutionCountBounds.quarter_bound"}
 Let $G,H$ be finite groups and $p\colon G\to H$ a bijection. Let $D(p)$ count the ordered triples $(x,y,z)\in G^3$ for which
 
 $$
@@ -441,9 +446,9 @@ Write $n=|G|$. Use $p^{-1}$ if necessary so that the source has more involutions
 Write the columns as $y,yg$ and set $R_g(u)=p(u)^{-1}p(ug)$. The columns disagree exactly when $R_g(y)\ne R_g(hy)$. Choose an independent uniform $x$. If the endpoints differ, at least one differs from $R_g(x)$. Each comparison fails with probability $D(p)/n^3$, since $R_g(x)\ne R_g(y)$ is exactly the failure condition for the triple $(x,y,yg)$, and $hy$ is uniform just as $y$ is. Hence $1/2\le2D(p)/n^3$. The full proof is checked by the Lean kernel.
 :::
 
-The two covers have thirteen and one involution, respectively. Even an arbitrary relabeling therefore gives at least $48^3/4=27648$ failures. The four choices above attain this bound. The quarter bound, the count-gap bound below, and the three later theorems on binary labels all rest on Mathlib, and their Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`.
+The two covers have thirteen and one involution, respectively. Even an arbitrary relabeling therefore gives at least $48^3/4=27648$ failures. The four choices above attain this bound. The declarations of the two bounds take the numbers of involutions and of failing triples as hypotheses, and a bijection between finite groups always has these numbers ([`counts_exist`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/InvolutionCountBounds.counts_exist)). At the strict end the quarter bound, the count-gap bound below, and the three later theorems on binary labels all use only `OmegaInit` and `OmegaMath` and record the axioms `[]`. At the official end the first two and `counts_exist` record `propext` and `Quot.sound`, and the other three record only `propext`.
 
-::: {.theorem #thm-ch01-heap-involution-gap title="A lower bound from the involution-count gap" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FiniteGroupHeapDiscrepancy.heap_discrepancy_involution_gap"}
+::: {.theorem #thm-ch01-heap-involution-gap title="A lower bound from the involution-count gap" lean="D5/S3/FiniteGroups/HeapDiscrepancy/InvolutionCountBounds.involution_gap_bound"}
 Let $p:G\to H$ again be a bijection of finite groups of common order $n$. If $\Delta$ is the absolute difference between their numbers of elements of order two, then $2D(p)\ge n^2\Delta$.
 :::
 
@@ -457,7 +462,7 @@ The ternary operation table on eight words has $8^3=512$ entries. Its $224$ disc
 
 How does the count change if we relabel the words? For a labeling $q_j$ on words of width $j$, let $A(q_j)$ count the ordered triples satisfying $q_j(x-y+z)=q_j(x)\oplus q_j(y)\oplus q_j(z)$, with cyclic arithmetic modulo $2^j$ on the left. Two adjacent labelings are compatible when dropping the top bit commutes with relabeling. A lift separates its fibers when the two words over each shorter word receive distinct labels.
 
-::: {.theorem #thm-ch01-heap-two-lifts title="Agreement across two adjacent lifts" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_succ_bounds"}
+::: {.theorem #thm-ch01-heap-two-lifts title="Agreement across two adjacent lifts" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.two_lift_bounds"}
 Take widths $j,j+1,j+2$ and write $N=2^j$. Let $Q,R$ be the middle and top labelings. If both lifts are compatible and separate their fibers, then
 $$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
 :::
@@ -466,9 +471,9 @@ $$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
 Fix three low words. In an agreeing middle block, the outgoing carry parity matches an affine Boolean function on two, four or six of the eight middle-bit triples. Each match leaves eight choices for the newest bits. When the low words satisfy $x=y$ or $y=z$, the incoming carry is zero. All eight middle triples agree, and exactly six pass the outgoing test. There are $2N^2-N$ such blocks, each contributing $48-2\cdot8=32$ above the general lower estimate. Summing the blocks gives the bounds. The full proof is checked by the Lean kernel.
 :::
 
-Suppose every lift from the four-word layer onward is compatible and separates its fibers. To bound the agreement count throughout the sequence, the four-word labeling only needs to distinguish one antipodal pair. Write the four labels as $a,b,c,d$ in cyclic order. There are $32$ automatic agreements, eight more for each equality $a=c$ or $b=d$, and sixteen more if all four labels XOR to zero. The count is at most $48$ whenever either antipodal pair has distinct labels. The labels $(0,0,0,1)$ give $40$ agreements. Every compatible fiber-separating eight-word lift then gives $4\cdot40+96=256$ (hand derivation).
+Suppose every lift from the four-word layer onward is compatible and separates its fibers. To bound the agreement count throughout the sequence, the four-word labeling only needs to distinguish one antipodal pair. Write the four labels as $a,b,c,d$ in cyclic order. There are $32$ automatic agreements, eight more for each equality $a=c$ or $b=d$, and sixteen more if all four labels XOR to zero. The count is at most $48$ whenever either antipodal pair has distinct labels. The labels $(0,0,0,1)$ give $40$ agreements. The formula for the count holds for any four labels ([`four_label_count`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.four_label_count)). A compatible fiber-separating eight-word lift agrees at four times the four-word count plus $96$ entries ([`lift_to_width_three_count`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.lift_to_width_three_count)), so every such lift of the last example has $4\cdot40+96=256$ agreements (hand derivation). Both ends record the axioms `[]` for these two declarations.
 
-::: {.theorem #thm-ch01-heap-finite-tower title="An agreement bound at finite width" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_prefix_le"}
+::: {.theorem #thm-ch01-heap-finite-tower title="An agreement bound at finite width" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.tower_bound"}
 Let $m\ge0$ and take labelings through width $m+1$. If the two-bit layer occurs, assume $q_2(0)\ne q_2(2)$ or $q_2(1)\ne q_2(3)$. Assume each lift from a width $2\le j\le m$ is compatible and separates its fibers. Then $A(q_{m+1})\le8\cdot6^m$.
 :::
 
@@ -478,7 +483,7 @@ At one bit there are only eight ordered triples. The four-word count gives the t
 
 Ordinary binary labels give a single family of operation tables attaining the bound at every width.
 
-::: {.theorem #thm-ch01-heap-digit-count title="Ordinary binary labels attain the bound" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_digits"}
+::: {.theorem #thm-ch01-heap-digit-count title="Ordinary binary labels attain the bound" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryWordAgreement.identity_labeling_count"}
 For every $m\ge0$, the identity labeling of words of width $m+1$ satisfies $A(\mathrm{id})=8\cdot6^m$.
 :::
 
