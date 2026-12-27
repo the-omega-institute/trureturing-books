@@ -333,4 +333,4 @@ $$
 
 subtwo_cyclic_path_claim 与 subtwo_finite_group_claim 是源文件中的谓词定义。冻结定理 not_subtwo_finite_group 证明后者不成立。80 点团五群见证、滚动树的严格分支 Banach 反例、带符号星的严格小于 2 上界、团大小上限从 $5$ 到 $10$ 的 Hilbert 与 $L_1$ 界反转，以及 $\mathrm{SU}(2)$ 的 $689/200$ 改进，均放在 Lean 验证定理框之外。
 
-本页对应 trureturing PR #35073 合并成果中的冻结 ChordalBanachExactStrata 声明。书中只引用 34 个公共定理锚点，开放问题仍保持开放状态。
+本页引用 `ChordalBanachExactStrata` 中的 34 条冻结定理。两种有限阿贝尔见证排除严格小于 $2$ 的拟合，见 [@thm-appe-chordal-exact-group-subtwo]。

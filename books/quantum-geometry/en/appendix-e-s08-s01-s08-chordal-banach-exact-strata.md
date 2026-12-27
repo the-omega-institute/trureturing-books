@@ -333,4 +333,4 @@ Project old and new face coordinates onto pair routings at each cap and slab sid
 
 subtwo_cyclic_path_claim and subtwo_finite_group_claim are predicate definitions in the source file. The frozen theorem not_subtwo_finite_group proves that the latter is false. The 80-vertex clique-five group witness, strict-branching Banach disproofs for rolling trees, signed-star upper bounds below 2, Hilbert–$L_1$ reversals at clique cutoffs $5$ through $10$, and the $689/200$ $\mathrm{SU}(2)$ improvement remain outside Lean-verified theorem boxes.
 
-This page corresponds to the frozen ChordalBanachExactStrata declarations from the merge recorded in trureturing PR #35073. The book cites only the 34 public theorem anchors, while open problems retain their open status.
+This page cites 34 frozen theorems from `ChordalBanachExactStrata`. For the two finite abelian witnesses excluding a fit with error strictly below $2$, see [@thm-appe-chordal-exact-group-subtwo].
