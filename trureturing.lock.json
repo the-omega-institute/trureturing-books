@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d754405f9f4d650084a326f15f01ac50ee195a74",
-  "pinned_at": "2026-12-27T02:05:32Z",
+  "commit": "c8c45c1b77e2a3d0e54cdeaaefb47a6ef32bd165",
+  "pinned_at": "2026-12-27T03:57:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14557,13 +14557,13 @@
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdTenTick.threshold_equal_floored_tick_through_ten": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdTenTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdTenTick.threshold_equal_floored_tick_through_ten",
+    "D5/S3/Combinatorics/Polycubes/ThresholdTwelveTick.threshold_equal_floored_tick_through_twelve": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdTwelveTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdTwelveTick.threshold_equal_floored_tick_through_twelve",
       "kind": "theorem",
-      "statement_id": "sha256:3cbe3d72201a86b34ff0beab2b8d4602342137c2729e64e679bb6b3ba6ea186b",
-      "line": 195,
-      "signature": "theorem threshold_equal_floored_tick_through_ten {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 10) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:3b2c48303de3b5ca7e3d722d0f36dbe1ec5f2a667466e04089d1c03d13afd183",
+      "line": 230,
+      "signature": "theorem threshold_equal_floored_tick_through_twelve {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 12) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39952,6 +39952,19 @@
       "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
       "line": 213,
       "signature": "theorem xor_shift_iff (f : (Fin n → Cell) → Cell) : (∃ t : Term (Fin n), ∀ x, shift t x = f x) ↔ ∃ a b, ∀ x, f x = affineSum a b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness.representable_iff_axis_local": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermCompleteness.representable_iff_axis_local",
+      "kind": "theorem",
+      "statement_id": "sha256:d84f00f65b211cf9926ab7347b3e5c4c5e43bca304713bbc27668120dbf90ef3",
+      "line": 137,
+      "signature": "theorem representable_iff_axis_local (n : ℕ) (f : (Fin n → Affine) → Affine) : (∃ t : WordTerm (Fin n), withoutXor t ∧ ∀ u, t.eval u = f u) ↔ ∀ (k : Fin 3) (u v : Fin n → Affine), (∀ x, axisPair k (u x) = axisPair k (v x)) → axisPair k (f u) = axisPair k (f v)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
