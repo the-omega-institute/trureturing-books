@@ -565,9 +565,9 @@ $$
 
 $$
 \begin{aligned}
-B&=A^{-1},\
-K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\
-F&=K_t c,\
+B&=A^{-1},\\
+K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\\
+F&=K_t c,\\
 N&=F-K_te_x F_x/(K_t)_{xx}.
 \end{aligned}
 $$

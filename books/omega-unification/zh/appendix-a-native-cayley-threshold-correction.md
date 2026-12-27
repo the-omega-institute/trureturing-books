@@ -883,7 +883,7 @@ $$
 \begin{aligned}
  &\exists\,(A_f,B_f)\in SO(3)^2 \quad M_z(A_f,B_f)=y,\\
  &\nexists\,(\widetilde A,\widetilde B)\in SO(3)^2
-                 \quad M_z(\widetilde A,\widetilde B)<y .
+                 \quad M_z(\widetilde A,\widetilde B)< y .
 \end{aligned}
 $$
 

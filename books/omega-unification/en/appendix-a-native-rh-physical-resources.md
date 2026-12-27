@@ -293,26 +293,26 @@ The finite rotation facts and original address witness are checked by native-wor
 
 ### A lower bound from the signed Hurwitz overlap levels
 
-For every strictly regular acute native word \(W\), the signed edge deficits \(D_j=1-\langle q_{j-1},q_j\rangle\) satisfy
-\[
+For every strictly regular acute native word $W$, the signed edge deficits $D_j=1-\langle q_{j-1},q_j\rangle$ satisfy
+$$
 \sum_j D_j\ \ge\ \frac{1-\langle q_0,q_{\rm end}\rangle}{67}.
-\]
-Consequently \(C_{\rm native}\ge C_{\rm arc}/67>0.00485\). In the short-span stationary model above, the expected actual length is at least \(H C_{\rm arc} B_H(\delta)/67\).
+$$
+Consequently $C_{\rm native}\ge C_{\rm arc}/67>0.00485$. In the short-span stationary model above, the expected actual length is at least $H C_{\rm arc} B_H(\delta)/67$.
 
-Write each bilateral action as a real orthogonal matrix \(G\). The 288 actions give exactly 135 distinct symmetric parts \((G+G^\mathsf T)/2\). The zero form occurs, and the nonzero forms occur in opposite pairs. The replay verifies the count with integer columns for \(4G\). For any fixed \(q_0\) this gives at most 67 positive values of \(\langle q_0,Gq_0\rangle\), including \(1\). The distinct angular levels \(\arccos\langle q_0,Gq_0\rangle\) include \(0,\pi/2,\pi\), are symmetric about \(\pi/2\), and give at most 67 gaps on the first half.
+Write each bilateral action as a real orthogonal matrix $G$. The 288 actions give exactly 135 distinct symmetric parts $(G+G^\mathsf T)/2$. The zero form occurs, and the nonzero forms occur in opposite pairs. The replay verifies the count with integer columns for $4G$. For any fixed $q_0$ this gives at most 67 positive values of $\langle q_0,Gq_0\rangle$, including $1$. The distinct angular levels $\arccos\langle q_0,Gq_0\rangle$ include $0,\pi/2,\pi$, are symmetric about $\pi/2$, and give at most 67 gaps on the first half.
 
-Let \(\theta\) be the endpoint angular level. Every gap in \([0,\theta]\) is crossed by at least one edge of the word. The spherical triangle inequality bounds the change of level across an edge by its angle. Since \(f(s)=1-\cos s\) is increasing and superadditive on the acute interval, the deficit of that edge bounds the sum of \(f(\lambda)\) over the gaps of widths \(\lambda\) it crosses. Thus the edge deficit sum bounds the sum of \(f(\lambda)\) over all gaps in \([0,\theta]\).
+Let $\theta$ be the endpoint angular level. Every gap in $[0,\theta]$ is crossed by at least one edge of the word. The spherical triangle inequality bounds the change of level across an edge by its angle. Since $f(s)=1-\cos s$ is increasing and superadditive on the acute interval, the deficit of that edge bounds the sum of $f(\lambda)$ over the gaps of widths $\lambda$ it crosses. Thus the edge deficit sum bounds the sum of $f(\lambda)$ over all gaps in $[0,\theta]$.
 
-If \(\theta\le\pi/2\), there are at most 67 gaps. Convexity of \(f\) and concavity of sine give \(\sum_\lambda f(\lambda)\ge m f(\theta/m)\ge f(\theta)/m\) for \(m\) gaps. For \(\theta>\pi/2\), a crossed gap of width at least \(1/4\) contributes more than \(2/67\), which suffices. Otherwise on all crossed gaps \(f(\lambda)\ge(99/100)\lambda^2/2\). Put \(x=\theta-\pi/2\). The gaps from \(0\) to \(\pi/2-x\) occur once, while those from \(\pi/2-x\) to \(\pi/2\) occur again in reflection. Weighted Cauchy–Schwarz with the at most 67 first-half gaps yields
-\[
+If $\theta\le\pi/2$, there are at most 67 gaps. Convexity of $f$ and concavity of sine give $\sum_\lambda f(\lambda)\ge m f(\theta/m)\ge f(\theta)/m$ for $m$ gaps. For $\theta>\pi/2$, a crossed gap of width at least $1/4$ contributes more than $2/67$, which suffices. Otherwise on all crossed gaps $f(\lambda)\ge(99/100)\lambda^2/2$. Put $x=\theta-\pi/2$. The gaps from $0$ to $\pi/2-x$ occur once, while those from $\pi/2-x$ to $\pi/2$ occur again in reflection. Weighted Cauchy–Schwarz with the at most 67 first-half gaps yields
+$$
 \sum_{\lambda\subset[0,\theta]}\lambda^2
 \ \ge\ \frac{(\pi/2+(\sqrt2-1)x)^2}{67}.
-\]
-The tangent bound \(\sin x\le(1+x-\pi/4)/\sqrt2\) on \([0,\pi/2]\) gives
-\[
+$$
+The tangent bound $\sin x\le(1+x-\pi/4)/\sqrt2$ on $[0,\pi/2]$ gives
+$$
 \frac{99}{100}\bigl(\pi/2+(\sqrt2-1)x\bigr)^2\ge 2(1+\sin x)=2f(\theta).
-\]
-The replay checks a rational quadratic lower bound for this inequality by its negative discriminant and positive leading coefficient. This proves the deficit bound. The single-arc estimate \(L_j\ge C_{\rm arc}D_j\) then gives the actual-length bound.
+$$
+The replay checks a rational quadratic lower bound for this inequality by its negative discriminant and positive leading coefficient. This proves the deficit bound. The single-arc estimate $L_j\ge C_{\rm arc}D_j$ then gives the actual-length bound.
 
 ## Continuous native trajectories for the corrected RH kernel
 
@@ -386,35 +386,35 @@ The same bounds hold for the infimum over all synchronized continuous native pat
 ### The squared overlap sum strengthens the native length bound
 
 Every strictly regular acute native word satisfies
-\[
+$$
 \sum_j(1-\langle q_{j-1},q_j\rangle)\ \ge\ \frac{1-\langle q_0,q_{\rm end}\rangle}{49}.
-\]
-Thus \(C_{\rm native}\ge C_{\rm arc}/49>0.00663\). In the continuous and stationary short-span costs this supplies an explicit lower bound for the coefficient \(C_{\rm native}\).
+$$
+Thus $C_{\rm native}\ge C_{\rm arc}/49>0.00663$. In the continuous and stationary short-span costs this supplies an explicit lower bound for the coefficient $C_{\rm native}$.
 
-Let \(\mathcal F\) be the 135 distinct signed overlap forms \(Q\mapsto Q^\mathsf T GQ\) for the bilateral Hurwitz actions. Exact multiplication of the rational matrix coefficients gives
-\[
+Let $\mathcal F$ be the 135 distinct signed overlap forms $Q\mapsto Q^\mathsf T GQ$ for the bilateral Hurwitz actions. Exact multiplication of the rational matrix coefficients gives
+$$
 \sum_{f\in\mathcal F} f(Q)^2=\frac{73}{2}(Q^\mathsf T Q)^2.
-\]
-The nonzero forms occur in opposite pairs. Hence for a unit \(q_0\) the squared sum of the distinct positive overlaps is at most \(73/4\).
+$$
+The nonzero forms occur in opposite pairs. Hence for a unit $q_0$ the squared sum of the distinct positive overlaps is at most $73/4$.
 
-Use the angular levels and gap crossing inequality from the signed overlap bound. Denote the sum of edge deficits by \(E\), the endpoint angle by \(\theta\), and the endpoint deficit by \(D=1-\cos\theta\). Write \(f_0(\lambda)=1-\cos\lambda\). For a gap \([a,b]\) in the first half of the angle range, with width \(\lambda\) and midpoint \(m\), the exact identity
-\[
+Use the angular levels and gap crossing inequality from the signed overlap bound. Denote the sum of edge deficits by $E$, the endpoint angle by $\theta$, and the endpoint deficit by $D=1-\cos\theta$. Write $f_0(\lambda)=1-\cos\lambda$. For a gap $[a,b]$ in the first half of the angle range, with width $\lambda$ and midpoint $m$, the exact identity
+$$
 \int_a^b\cos t\,dt=\sqrt{2f_0(\lambda)}\cos m
-\]
-allows Cauchy–Schwarz without a small-angle approximation. If \(\theta\le\pi/2\), sum over the gaps up to \(\theta\). The squared cosines of the midpoints sum to at most \(73/4\), by comparison to their left endpoints. Thus \(E\ge 2\sin^2\theta/73\ge 2D/73\).
+$$
+allows Cauchy–Schwarz without a small-angle approximation. If $\theta\le\pi/2$, sum over the gaps up to $\theta$. The squared cosines of the midpoints sum to at most $73/4$, by comparison to their left endpoints. Thus $E\ge 2\sin^2\theta/73\ge 2D/73$.
 
-Suppose \(\theta>\pi/2\) and put \(x=\theta-\pi/2\). Assign weight \(1\) to each first-half gap before \(\pi/2-x\) and weight \(2\) to each later first-half gap. The second occurrence is its reflected gap in the second half. The crossing inequality gives \(E\ge\sum w f_0(\lambda)\). The weighted integral with weight \(\sqrt w\) is
-\[
+Suppose $\theta>\pi/2$ and put $x=\theta-\pi/2$. Assign weight $1$ to each first-half gap before $\pi/2-x$ and weight $2$ to each later first-half gap. The second occurrence is its reflected gap in the second half. The crossing inequality gives $E\ge\sum w f_0(\lambda)$. The weighted integral with weight $\sqrt w$ is
+$$
 V=\int_0^{\pi/2-x}\cos t\,dt+\sqrt2\int_{\pi/2-x}^{\pi/2}\cos t\,dt
 =\sqrt2-(\sqrt2-1)\cos x.
-\]
+$$
 The midpoint square sum improves here because the complete half range is covered. On each gap
-\[
+$$
 \cos^2m=\frac{\cos^2 a+\cos^2 b}{2}
 +\tfrac12\cos(a+b)f_0(\lambda).
-\]
-The endpoint mean telescopes to the left-endpoint square sum minus \(1/2\). The correction is at most \(E/2\). Consequently Cauchy–Schwarz gives
-\[
+$$
+The endpoint mean telescopes to the left-endpoint square sum minus $1/2$. The correction is at most $E/2$. Consequently Cauchy–Schwarz gives
+$$
 E(71/2+E)\ \ge\ V^2.
-\]
-The replay verifies \(V^2/(1+\sin x)>73/100\) on the full range, using dyadic intervals in \(\sin x\) and monotonicity of \(V\). If \(E<D/49\), then \(D\le2\) gives \(E(71/2+E)<D(71/2+2/49)/49<73D/100\), contradicting the preceding estimate. This proves the stated bound for the entire signed range.
+$$
+The replay verifies $V^2/(1+\sin x)>73/100$ on the full range, using dyadic intervals in $\sin x$ and monotonicity of $V$. If $E<D/49$, then $D\le2$ gives $E(71/2+E)<D(71/2+2/49)/49<73D/100$, contradicting the preceding estimate. This proves the stated bound for the entire signed range.

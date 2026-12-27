@@ -89,7 +89,7 @@ For the asymmetric example at times $(1,3,4,5)$, the certificate $(a,b,\lambda)=
 
 ## The optimum at a fixed slope
 
-For a nonempty finite family and a fixed slope $b$, put $r_i=F_i-bt_i$, $R=max_i r_i$, $d_i=R-r_i$, and $M=\rho/2$. A nonnegative cutoff $\tau$ gives the intercept $a=R-\tau/2$ and budget multiplier $\lambda=\tau/2$. The resulting certificate is
+For a nonempty finite family and a fixed slope $b$, put $r_i=F_i-bt_i$, $R=\max_i r_i$, $d_i=R-r_i$, and $M=\rho/2$. A nonnegative cutoff $\tau$ gives the intercept $a=R-\tau/2$ and budget multiplier $\lambda=\tau/2$. The resulting certificate is
 $$
 H_b(\tau)=M\tau+\sum_i h_i\max(0,d_i-\tau).
 $$
@@ -97,7 +97,7 @@ Given any feasible intercept and multiplier at this slope, take $\tau=\max(0,R-a
 
 The cutoff minimizes the certificate at the fixed slope exactly when
 $$
-\sum_{d_i>\tau}h_i\le M,qquad
+\sum_{d_i>\tau}h_i\le M,\qquad
 \tau=0\quad\text{or}\quad M\le\sum_{d_i\ge\tau}h_i.
 $$
 The left and right slopes of $H_b$ are $M-\sum_{d_i\ge\tau}h_i$ and $M-\sum_{d_i>\tau}h_i$, respectively, with only the right slope needed at zero. This accounts for tied deficits, zero weights and zero budget. A minimum exists on $[0,\max_i d_i]$ because the cost is continuous and is nondecreasing beyond that interval. Minimizing over slopes with qualifying cutoffs attains the capped two-moment maximum. [Lean cutoff criterion and attained minimum](https://github.com/the-omega-institute/trureturing/blob/ba56bd9292e268d1882648d9de9f0c9c244abee0/D5/S3/Geometry/ProbabilityTransport/JointCappedCutoff.lean#L300)

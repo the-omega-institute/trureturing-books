@@ -393,19 +393,17 @@ Hence $R_1(\eta)\ll(\log X+1)/X$. The fixed-difference bound gives at most $p^2D
 
 Let $E_{p,\le D}(\eta)$ be the part of $E_p(\eta)$ with at most $D$ residual occurrences on each side, where $0\le D\le p$. Every such pair shares at least $p-D$ occurrences. Write $W=\sum_jw_j$ and $V=\sum_jw_j^2>0$. For nonnegative weights, dropping the frequency condition and applying the common-count bound gives
 
-$
+$$
 E_{p,\le D}(\eta)\le\binom pD^{\!2}W^{2D}D_{p-D}.
-
-$
+$$
 
 Thus a bound at the single degree $k=p-D$ suffices. If $D_{p-D}\le A e^{-c(p-D)}(p-D)!V^{p-D}$, cancel one binomial factor against $p!$, and bound the other by $p^D/D!$. With $x=p e^c W^2/V$ this gives
 
-$
+$$
 \frac{E_{p,\le D}(\eta)}{p!V^p}
 \le A e^{-cp}\frac{x^D}{(D!)^2}
 \le A e^{-cp}\rho^{-D}\exp(2\sqrt{\rho x}),\qquad \rho>0 .
-
-$
+$$
 
 The last inequality follows by retaining the degree-$D$ term of the exponential series at $\sqrt{\rho x}$ and squaring. The frequency resolution does not enter either bound. [Lean proof of the common-count bound](lean:D5/S3/Fourier/Concentration/FiniteMultinomialOverlap.weighted_overlap_le_diagonal)
 

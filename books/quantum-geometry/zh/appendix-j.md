@@ -27,7 +27,7 @@
 [轨道和基与乘积坐标](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts.orbit_basis_with_multiplication) · [六类读出的标架不变性](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant)
 :::
 
-::: {.theorem #thm-klein64-support-rank-covers title="用选胞概率的支撑判定密度秩" status="written-proof" proof="pf-klein64-support-rank-covers" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439862778" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+::: {.theorem #thm-klein64-support-rank-covers title="用选胞概率的支撑判定密度秩" status="written-proof" proof="pf-klein64-support-rank-covers" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Density rank from the support of address probabilities" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
 在正交地址基中只记录哪些无序端点类的质量为正。对只在四个锥点处分歧的连通覆盖，能够由这种记录推出密度秩至少为 $r$ 的最小覆盖次数，当 $r=1,2,\ldots,8$ 时依次为 $1,1,3,4,6,12,24,24$。给定一种可行记录，从其最小秩到正对角类所含的地址总数之间的每个整数秩都能实现。
 
 所需的每叶最小负锥曲率质量，在 $r=1,\ldots,4$ 时为 $4\pi$，在 $r=5,6$ 时为 $20\pi/3$，在 $r=7,8$ 时为 $8\pi$。固定叶数时，按[覆盖的单值群表](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#thm-klein64-global-holonomy-spectrum)的顺序，各群可迫使的最大秩下界为 $8,6,6,4,3,4,5,4,3,2,2$；只取指数整除叶数且能达到目标秩的行即可。例如秩四在四叶时需要每叶 $8\pi$，六叶时只需 $4\pi$。
@@ -68,7 +68,7 @@ $$
 [三类合并质量的可达区域](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff) · [单角集中的纯态充要条件](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff)
 :::
 
-::: {.theorem #thm-klein64-interior-boundaries title="六类地址读数的混态可达边界" status="written-proof" proof="pf-klein64-interior-boundaries" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439387361" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-interior-boundaries title="六类地址读数的混态可达边界" status="written-proof" proof="pf-klein64-interior-boundaries" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Mixed-state boundaries for the six address readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 设 $x,y,z>0$，记 $c=z/(2\sqrt{xy})$。两个同侧类和跨侧类的同角份额分别记作 $\alpha,\beta,\gamma$。
 
 1. 若 $\alpha=1/4$，必有 $\gamma=1/4$。所有 $\beta\in[1/4,1]$ 与 $0<c\le1$ 均可实现。$c=1$ 时最小秩为一，其余为二。
@@ -101,7 +101,7 @@ $$
 取最大值处的 $w$，令 $A=e_1e_1^*$、$C=\sqrt M e_1e_1^*$，并取 $B=M e_1e_1^*+ss^*$，其中 $|s_i|^2=(v,w,w,w)$。舒尔补为 $ss^*$，$B$ 的对角平方和为 $\beta$，非对角平方和为 $1-\beta$。当 $\beta<1$ 且 $0<c<M$ 时，记 $q=s/\|s\|$，改取 $C=\sqrt c e_1e_1^*$、$B=c e_1e_1^*+hqq^*$，$h$ 为 $c^2+2ch|q_1|^2+h^2=1$ 的正根。减小 $c$ 会增大 $h$，故对角平方和 $1-h^2(1-\sum|q_i|^4)$ 至多为原来的 $\beta$。将 $q$ 连续变到 $e_1$，同时按此式选取 $h$，终点对角平方和为一，中途必取到 $\beta$。舒尔补始终秩一，整体秩为二。$\beta=1$ 已由第二种情形覆盖。若纯态使 $A$ 对角且跨侧完全同角，则低侧也只占一角，故所述秩均最小。
 :::
 
-::: {.theorem #thm-klein64-all-matching-radius title="近均匀布居下全部跨侧同角份额的共同可达半径" status="written-proof" proof="pf-klein64-all-matching-radius" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-all-matching-radius title="近均匀布居下全部跨侧同角份额的共同可达半径" status="written-proof" proof="pf-klein64-all-matching-radius" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Access to every cross-corner reading near uniformity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 记 $\alpha=1/4+e_A$、$\beta=1/4+e_B$。令 $R$ 为使所有 $0<c\le r$ 与所有同角份额 $\gamma\in[0,1]$ 都能在给定的两侧份额下实现的最大 $r$。当正数 $e_A,e_B$ 以任意相对速率趋于零时，
 $$
 R=(64/9+o(1))e_Ae_B .
@@ -117,7 +117,7 @@ $$
 给定 $\gamma$，置 $x=e_1$、$y=(\sqrt\gamma,\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3})^T$。两者都是分量非负的单位向量，分量之和至少为一，故对 $l=x,y$ 均有 $\|Pl\|^2\le3/4$。取沿 $Pl$ 的单位向量 $z$，若 $Pl=0$ 则取 $u^\perp$ 中任一单位向量。使用主块 $A_l=(uu^*+hzz^*)/\sqrt{1+h^2}$。其对角平方和为 $(1/4+h/2+h^2\sum|z_i|^4)/(1+h^2)$，故可取 $h=2e+O(e^2)$ 达到给定超额 $e$，误差对所有 $z$ 一致。以所得主块作 $A,B$，令 $C=txy^*$，取 $t^2=1/[(x^*A^+x)(y^*B^+y)]$，其中 $+$ 表示摩尔–彭若斯广义逆。整体分块矩阵为半正定。每个广义逆因子至多为 $(3/4+O(h))/h$，故 $c=t^2\ge(64/9-o(1))e_Ae_B$，对所有 $\gamma$ 一致。实际同角份额恰为 $\gamma$，缩小 $t$ 即可得到每个更小的正 $c$。
 :::
 
-::: {.corollary #cor-klein64-near-uniform-matching-window title="给定跨侧同角份额时的最大粗粒余弦" status="written-proof" proof="pf-klein64-near-uniform-matching-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.corollary #cor-klein64-near-uniform-matching-window title="给定跨侧同角份额时的最大粗粒余弦" status="written-proof" proof="pf-klein64-near-uniform-matching-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Largest coarse cosine at a prescribed corner overlap" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 设 $\alpha=1/4+e_A,\ \beta=1/4+e_B$，两侧超额均为充分小的正数。固定同角份额 $\gamma$ 时，可实现的正粗粒余弦组成区间 $(0,c_{\max}]$。下表的比较常数对两侧超额以及 $\gamma$ 一致。
 
 | 跨侧同角份额 | 最大粗粒余弦 |
@@ -139,7 +139,7 @@ $$
 在下半区，取实单位向量 $l\perp u$，用 $Z=tQ+xlu^*\pm yul^*$，其中 $t^2+x^2+y^2=1,\ xy=2\delta$。对角平方和恰为 $1/4\pm\delta$。可设 $h_A\le h_B$，并记 $r=\sqrt{h_A/h_B}$。若 $2\delta(r+1/r)\le1$，取 $x^2=2\delta r,\ y^2=2\delta/r$。否则取 $t=0,\ x\le y$，则 $x^2\le8\delta^2,\ r\le4\delta$。这两种情形的分母算子范数平方均为 $O(1+x^2/h_A+y^2/h_B)$。当 $\gamma=1/4$ 时，在均匀布居上分别加 $\sqrt{e_A}l_1,\sqrt{e_B}l_2$，其中 $l_1,l_2$ 是两个分量和为零的正交实单位向量。这两组布居可由纯态实现，内积为 $1/4$。按比例缩小跨块可保持 $\gamma$ 并实现每个更小的正余弦，紧致性给出最大值。
 :::
 
-::: {.theorem #thm-klein64-pure-corner-overlap title="六类地址质量的完整纯态判据" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-pure-corner-overlap title="六类地址质量的完整纯态判据" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, A pure-state test for all six address masses" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 对上一定理中均为正的三组质量 $x,y,z$，纯态能实现六类质量，当且仅当 $z=2\sqrt{xy}$ 且跨侧事件中角标相同的比例 $\gamma$ 落入下表。两侧各自四个条件角标概率的平方和为 $\alpha,\beta$，可交换两侧使 $1/4\le\alpha\le\beta\le1$。令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$、$L=1/4-rs$、$U=1/4+rs$，并对 $t\ge1/2$ 记 $m(t)=(1+\sqrt{2t-1})/2$。
 
 | 两侧角标概率的平方和 | $\gamma$ 的全部可达值 |
@@ -171,7 +171,7 @@ $$
 对 $z=2\sqrt{xy}$ 上的混态，取分两侧的 Gram 行向量。粗质量的 Hilbert–Schmidt 界取等，故两侧的行外积之和成比例。将两族分别缩放为正半定矩阵 $S_i,T_i$，使它们都以 $H$ 为和且 $\operatorname{tr}(H^2)=1$。三个份额依次是 $\sum_i\operatorname{tr}(S_i^2)$、$\sum_i\operatorname{tr}(T_i^2)$ 和 $\sum_i\operatorname{tr}(S_iT_i)$。两组四元组都减去 $H/4$，即得 $|\gamma-1/4|\le rs$；正性还给出 $\gamma\ge0$。因此当纯态区间达到 $L$ 时，它已经给出了这条粗质量边界上全部混态的可达区间。两侧概率平方和都不小于 $1/2$ 时，秩二构造补足所有空隙，混态的可达区间恰为 $[0,U]$。
 :::
 
-::: {.theorem #thm-klein64-mixed-overlap-band title="给定粗余弦的跨侧重叠区间" status="written-proof" proof="pf-klein64-mixed-overlap-band" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439457581" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-mixed-overlap-band title="给定粗余弦的跨侧重叠区间" status="written-proof" proof="pf-klein64-mixed-overlap-band" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Cross-side overlap at a prescribed coarse cosine" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 设三组质量均为正，粗余弦为 $c=z/(2\sqrt{xy})$。已知两侧的同角份额 $\alpha,\beta\in[1/4,1/2]$，令 $r=\sqrt{1/(2\alpha)-1}$、$s=\sqrt{1/(2\beta)-1}$。若 $|c\sqrt{(1+r^2)(1+s^2)}-1|\le rs$，则跨侧同角份额 $\gamma$ 的全部可达值为
 $$
 \left|\gamma-\tfrac14\right|\le\frac{\sqrt{(\alpha-1/4)(\beta-1/4)}}{c}.
@@ -211,7 +211,7 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-klein64-six-mass-stability title="由有误差的六个地址读数估计最大本征值" status="written-proof" proof="pf-klein64-six-mass-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438486537" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-six-mass-stability title="由有误差的六个地址读数估计最大本征值" status="written-proof" proof="pf-klein64-six-mass-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, A spectral bound from six imperfect address readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 设三组质量 $x,y,z$ 均为正，各组角标相同的份额为 $\alpha,\beta,\gamma$。记 $c=z/(2\sqrt{xy})$、$d=\sqrt{2(1-c)}$。任取 $0<t<1$，令
 $$
 D=\beta-1/4+t^2(\alpha-1/4)-2tc(\gamma-1/4),\qquad
@@ -238,7 +238,7 @@ $$
 [六读数的分离界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.reading_separation) · [单次观测的相对熵上界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.kl_le_quartic) · [由交换测量恢复物理读数](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.signed_class_recovers_readout) · [交换测量的拒绝概率](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.reject_probability)
 :::
 
-::: {.corollary #cor-klein64-six-mass-boundary-stability title="精确粗质量边界上的线性稳定性" status="written-proof" proof="pf-klein64-six-mass-boundary-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438747589" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.corollary #cor-klein64-six-mass-boundary-stability title="精确粗质量边界上的线性稳定性" status="written-proof" proof="pf-klein64-six-mass-boundary-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Linear stability on the exact coarse boundary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 若制备精确满足 $z=2\sqrt{xy}$，则在 $m_0$ 附近最优稳定性界改善为 $O(\delta)$，类别抽样的最优样本数为 $\Theta(\eta^{-2}\log(1/\xi))$。
 :::
 
@@ -298,7 +298,7 @@ $$
 反向在四维构造中将低侧尾行乘以 $\sqrt v$。因 $F'(1)<0$，隐函数定理可同时实现 $\theta=\eta$ 和 $(1-c)/\theta^2=\kappa_*-g$，且 $\varepsilon=O(\eta)$、$v-1=O(\eta+g)$，对零附近的 $g\ge0$ 一致。首行与尾行之间的残差为 $O(\sqrt\varepsilon(|v-1|+\varepsilon))$，其余块为 $O(\varepsilon)$，故六个质量的偏差至多为 $O(\eta^2+\eta g^2)$。对远离零的 $g$ 可用精确粗边界上的秩二族。对 $\kappa\ge\kappa_*$ 可直接使用临界态。
 :::
 
-::: {.theorem #thm-klein64-rank-leakage title="六叶与十二叶覆盖上低秩态的最小禁类质量" status="written-proof" proof="pf-klein64-rank-leakage" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7440183380" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+::: {.theorem #thm-klein64-rank-leakage title="六叶与十二叶覆盖上低秩态的最小禁类质量" status="written-proof" proof="pf-klein64-rank-leakage" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Minimum forbidden mass for low-rank states on six and twelve sheets" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
 使用正交地址基。每条无序非对角边的质量包括端点的两种次序。取两侧相对的双地址组 $A,B$ 和另一对 $C,D$。六叶非传递四元群同时交换 $A,B$ 的两个成员，并可独立交换 $C,D$ 的两个成员。要求 $B,C$ 各自的内部边、$A$–$B$ 与 $C$–$D$ 的匹配类以及 $A$–$D$ 类各有至少 $t$ 的质量。把两组错配及所有 $A$–$C,B$–$C,B$–$D$ 类的质量之和记为 $\varepsilon$。
 
 在十二叶双换位覆盖上，四个双组同步互换。要求 $B,C,D$ 各自的内部边及各组与 $A$ 的匹配类分别至少为 $t$。此时 $\varepsilon$ 是它们与 $A$ 的错配质量以及 $B,C,D$ 中各组之间的质量之和。给定上述信号下限，两种覆盖的结果如下。最后一列是从独立的类标签检验 $\varepsilon=0$ 对表中低秩备择时的最优观测次数，两个假设的误判概率均至多为 $0<\xi\le1/4$。
@@ -325,7 +325,7 @@ $$
 
 ### 逐级角标的可逆乘法
 
-::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, The corner cycle determines the rational algebra of invertible words" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
 每级细分以 $\mathbb F_2^2$ 的零元标中心，其余三元标三个角。深度 $L\ge1$ 的字空间是 $V=(\mathbb F_2^2)^L$，角点三旋 $T$ 逐位作用。考虑有理含幺结合代数 $A=\bigoplus_{x\in V}\mathbb Q u_x$，其中 $A_0=\mathbb Q1$，各 $u_x$ 可逆，$A_xA_y=A_{x+y}$，中心为 $\mathbb Q$。若某个代数自同构把每条 $A_x$ 送至 $A_{Tx}$，则 $A\cong\mathbb H_{\mathbb Q}^{\otimes L}$，其中 $\mathbb H_{\mathbb Q}=(-1,-1)_{\mathbb Q}$。矩阵单位的箭头乘法保留首尾匹配规则，这里的字乘法使每两条基线的乘积均非零。深度三给出 $M_4(\mathbb H_{\mathbb Q})$，最小非零有理模维数为 $16$，扩到 $\mathbb Q(i)$ 后分裂成八阶全矩阵代数。
 :::
 
@@ -335,7 +335,7 @@ $$
 在模型的一位取 $1,i,j,k$。置换三虚单位时，对奇置换再同时乘 $-1$，就得到提升整个角点 $S_3$ 的代数自同构。张量字含偶数个虚单位时平方为正；三级有 $28$ 条正平方线（含单位）及 $36$ 条负平方线。四元数范数在 $\mathbb Q$ 上各向异性，且 $\mathbb H\otimes\mathbb H^{\mathrm{op}}\cong\operatorname{End}_{\mathbb Q}(\mathbb H)$，四元数共轭识别相反代数。故三重张量是 $M_4(\mathbb H)$。在 $\mathbb Q(i)$ 上，用 $\operatorname{diag}(i,-i)$ 和 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ 即可分裂一个四元数因子。
 :::
 
-::: {.corollary #cor-klein64-graded-word-holonomy title="无向坐标轴输运的平行字算子" status="written-proof" proof="pf-klein64-graded-word-holonomy" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437211297" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+::: {.corollary #cor-klein64-graded-word-holonomy title="无向坐标轴输运的平行字算子" status="written-proof" proof="pf-klein64-graded-word-holonomy" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Parallel word operators under transport of the unoriented axes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
 在三级模型中，将展开输运投到三根无向坐标轴的置换，再在各四元数因子上采用上述带符号提升。所得 $64$ 维平坦系统延拓越过原曲面的四个锥点，其全局平行算子代数为 $\mathbb Q(\sqrt{-2})\oplus M_3(\mathbb Q)$，有理维数 $11$。
 :::
 
@@ -343,7 +343,7 @@ $$
 轴置换 $S_4\to S_3$ 的核为偶数次坐标换号组成的 Klein 四元群，包含所有锥点子午环的输运，因为锥角为 $3\pi$，子午环把标架绕一根坐标轴转半圈。取 $r=-(1+i+j+k)/2$、$t=j-k$，其共轭给出三旋与带符号换位；令 $R=r^{\otimes3}$、$S=t^{\otimes3}/2$，则 $R^3=1$、$S^2=-2$、$SRS^{-1}=R^{-1}$。在复分裂的八维表示中，$r$ 在每个二维因子上的特征值为 $\omega,\omega^2$，故 $R$ 的 $1,\omega,\omega^2$ 重数为 $2,3,3$，其中 $\omega$ 是本原三次单位根。幂等元 $p=(1+R+R^2)/3$ 与 $1-p$ 的角代数分别为 $\mathbb H$、$M_3(\mathbb H)$。与 $R$ 对易使算子按这两块分解。第一块中 $pS$ 的中心化子为 $\mathbb Q(\sqrt{-2})$。第二块中 $R^2+R+1=0$；$R,S$ 的关系至多张成四维，而 $r,t$ 在 $\mathbb H$ 中实现同一关系并生成该除代数。因此第二块生成的代数为 $\mathbb H$，它在 $M_3(\mathbb H)$ 中的中心化子为 $M_3(\mathbb Q)$。
 :::
 
-::: {.theorem #thm-klein64-word-sign-lifts title="同一角点置换的八种有理符号提升" status="written-proof" proof="pf-klein64-word-sign-lifts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437383445" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+::: {.theorem #thm-klein64-word-sign-lifts title="同一角点置换的八种有理符号提升" status="written-proof" proof="pf-klein64-word-sign-lifts" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Eight rational sign lifts of the corner permutations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
 保持三级字的六十四条有理直线及几何群 $S_4=K\rtimes S_3$ 对它们的置换，$K\cong V_4$ 是偶数次坐标换号群。按逐条固定字线的代数自同构共轭，作用提升到 $A=\mathbb H_{\mathbb Q}^{\otimes3}$ 的群同态恰有八种，对应三个有标号位置的子集。允许交换位置时由子集大小 $k$ 分类。记 $\mathbb H=\mathbb H_{\mathbb Q}$，三种固定代数如下。
 
 | $k$ | 一个子午环固定的代数 | 越过全部锥点的最大平坦纤维 | 全局平行代数 |
@@ -364,7 +364,7 @@ $k=0$ 的全局代数已在上文求出。$k=1$ 时其余两个因子为 $\opera
 
 **探针成本（手工推导）。** 经标定的子午环在选中的各位置作用同一未知 Pauli 轴。三轴都可能时，要用一程确切辨认子集，闲置辅助系统的最小维数是八。任一非恒等三位 Pauli 字都是两个不同候选子集在两候选轴下的相对算子：取字中出现的轴和另一个轴，用两子集的局部隶属情形表示恒等、第一轴、第二轴或第三轴。正交性迫使探针约化态的 $63$ 个非平凡 Pauli 期望全为零，故它等于 $I_8/8$，纯探针的 Schmidt 秩为八。混合探针若能确切辨认，它的每个纯分量用同一读出也能确切辨认，下界不变。三个 Bell 对达到此界。无辅助系统时，对同一个固定子午环用新的 $Z$、$X$ 基乘积探针分别走一程，取两次翻转位置的并就能确定子集。
 
-::: {.theorem #thm-klein64-global-hamilton-frames title="四元数因子标架的全局输运" status="written-proof" proof="pf-klein64-global-hamilton-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7437770832 and 7438640053" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+::: {.theorem #thm-klein64-global-hamilton-frames title="四元数因子标架的全局输运" status="written-proof" proof="pf-klein64-global-hamilton-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Global Hamilton factor frames" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
 在三个位置各取 $1,i,j,k$ 且角标置换同时作用于三处的上述模型中，把三级字空间分成三个两两正交、非退化、在角点三旋下稳定的二元平面，每个平面给出一个带分次的 Hamilton 因子。无序分解恰有四种。允许所有保三旋、保交换型的线性换字，四种分解上的像是 $A_4$。沿曲面的角标输运，其中两种无序分解在每条闭路后都保持原样，且只有坐标分解中的三个因子都能逐个保持。在角标置换的符号二重覆盖上，四种分解的每个因子都能逐个保持；该覆盖在锥点也无分歧。八种符号提升给出同一标架置换。
 :::
 

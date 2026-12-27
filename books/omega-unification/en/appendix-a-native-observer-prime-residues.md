@@ -589,7 +589,7 @@ Use the full signed prime-power measure from [the prime frequency filters](ch03-
 $$
  \sigma=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
  (\delta_{\log n}+\delta_{-\log n}),\qquad
- P_v=\sigma*g_v,quad
+ P_v=\sigma*g_v,\quad
  g_v(y)=(2\pi v)^{-1/2}e^{-y^2/(2v)}.
 $$
 The scalar mean of an increment law is $F_{\mu,v}(t)=\int P_v(t-x)d\mu(x)$. Fix $m$ probe settings $(v_j,t_j)$ with positive known variance, $r$ additional continuous linear calibration means, and $0<h<\log(3/2)/2$. Put $k=m+r$.

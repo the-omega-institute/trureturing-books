@@ -8,21 +8,18 @@
 
 $$
 f_\pm(v)=\frac{v^{k-1}e^{-(b+x_1+h^2)v}}3\bigl(2e^{\mp u}+e^{-du^2\pm2u}\bigr),\qquad u=h\sqrt v,\quad d=(x_2-x_1)/h^2 .
-
 $$
 
 在 $b>-\min(x_1,x_2)-h^2$ 的每个紧区间，指数衰减支配各阶体积矩，$k>0$ 保证低体积端可积。记 $Z_\pm=\int f_\pm$、$p_\pm=f_\pm/Z_\pm$、$L=\log(Z_+/Z_-)$、$D=L'=m_--m_+$，则
 
 $$
 m_\pm'=-\operatorname{Var}_\pm(V),\qquad D'=\operatorname{Var}_+(V)-\operatorname{Var}_-(V).
-
 $$
 
 记 $r=f_+/f_-$，$E=e^{du^2}$。提出共同径向权后，$(\log r)'$ 关于 $u$ 的符号等于 $G(u)=\cosh(3u)-2du\sinh(3u)-2E+E^{-1}$ 的符号。若 $d\le0$，$G>0$。对 $d>0$，写 $G(u)=\sum_{n\ge1}9^na_nu^{2n}/(2n)!$，其中
 
 $$
 a_n=1-\frac{4dn}{3}-(2-(-1)^n)c_n,\qquad c_n=\frac{(2n)!d^n}{9^n n!}.
-
 $$
 
 若 $d\ge1/2$，$a_1=1-2d\le0$，其余系数为负。单调密度比使 $D$ 与 $r$ 的单调方向相反，因为 $(Z_+/Z_-)'=-\operatorname{Cov}_{p_-}(V,r)$。协方差的符号由两个独立样本的差积确定。
@@ -33,7 +30,6 @@ $$
 
 $$
 D'(b)=\int (v-v_1)(v-v_2)q(v)\,dv<0 .
-
 $$
 
 当 $b\downarrow-x_1-h^2$，正支各矩仍有有限极限，负支的配分函数由于慢分量含 $e^{h\sqrt v}$ 而发散，其归一质量逸出每个有界体积区间，故 $D>0$。下面的三次首项给出大 $b$ 时 $D<0$。连续性给出一个交叉，且所有零点都严格向下，因此交叉唯一。
@@ -43,14 +39,12 @@ $$
 $$
 h^2D=\tau^{-5/2}F(e,t),\quad t=\tau^{-1},\qquad F(e,t)=-A e+B t+O(e t+t^2),\qquad
 A=\frac{2\Gamma(k+3/2)}{\Gamma(k)},\quad B=\frac{5\Gamma(k+5/2)}{18\Gamma(k)} .
-
 $$
 
 $F$ 解析，$\partial_tF=B+O(e+t)$。隐函数定理给出 $t_*=(A/B)e+O(e^2)>0$，由唯一性知它对应 $b_*$。在根点，乘积求导中的 $F$ 项消失。于是
 
 $$
 e\tau_*=\frac{5(k+3/2)}{36}+O(e),\qquad h^4\bigl(\operatorname{Var}_--\operatorname{Var}_+\bigr)(b_*)=B\,\tau_*^{-9/2}(1+O(e)).
-
 $$
 
 若每支的均值误差至多 $\epsilon$，减法在逐项最大范数下的算子范数为 $2$。令 $\delta=(\operatorname{Var}_--\operatorname{Var}_+)(b_*)$。逆映射在根点的局部增益为 $1/\delta$。在 $D'<-\delta/2$ 的根邻域内，报告均值相合的位置距根至多 $4\epsilon/\delta$。对精确根点的两种独立方差报告，每支绝对误差小于 $\delta/2$ 时保证可辨，容差到达 $\delta/2$ 时两报告区间有共同中点。
