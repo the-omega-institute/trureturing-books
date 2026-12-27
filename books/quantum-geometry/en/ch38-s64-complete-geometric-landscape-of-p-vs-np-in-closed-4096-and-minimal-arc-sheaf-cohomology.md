@@ -129,7 +129,7 @@ The table below synthesizes local slice curvature, cycle/nerve topology and hype
 ### 38.64.3.2 Ten-Channel Float-Free Audit Ledger, Four-Tier Epistemic Accounting, and Open Sheaf-Cohomology Frontiers {#sec-ch38-64-3-2}
 
 ::: {.example #ex-ch38-pnp-geometric-sheaf-ten-channel-audit title="Ten-Channel Float-Free Verification Ledger for Closed-4096 Affine-Flat Slices, the Chair7 One-Step Affine-Hull Illusion, Four-Quadrant Holonomy and Stokes 41 / 64 Contraction, and Equatorial S¹ Sheaf Obstruction (Manual Derivation / NUM)"}
-All ten finite slice-closure checks, one-step affine-hull expansions, loop-holonomy fixed-point sets, acyclic collar-vector transfers, and equatorial $S^1$ presheaf-cohomology counts in this section are verified by float-free exact arithmetic (`manual derivation` / `NUM`):
+All ten finite slice-closure checks, one-step affine-hull expansions, loop-holonomy fixed-point sets, acyclic collar-vector transfers, and equatorial $S^1$ presheaf-cohomology counts in this section are verified by float-free exact arithmetic (`manual derivation` / `NUM`); a [replay program](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s64-num-audit.py) recomputes the finite statements of this section from the definitions on this page, and the [recomputation note](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md) lists what was compared and what was not checked:
 
 | Verification Channel | Explicit Geometric or Sheaf-Cohomology Object and Exhaustive Domain | Exact Float-Free Verified Result |
 | :--- | :--- | :--- |

@@ -125,7 +125,7 @@ $$
 ### 38.66.3.2 十通道零浮点核验总账、四层认识论封账与多原胞暗见证开放前沿 {#sec-ch38-66-3-2}
 
 ::: {.example #ex-ch38-brute-force-4096-to-8-ten-channel-audit title="闭合 4096 向经典 2³（8）暴力投影概率谱与暗见证的十通道零浮点精确核验总表（手工推导 / NUM）"}
-本节从经典孤岛占比、相干溢出率、一步平直绿洲、`(7 / 13)³` 条件可见率、`1854` 暗见证到 `512 : 1` 粗粒化贝叶斯极值的全部十项整数与有理恒等式，均经零浮点精确算术完备核实（`手工推导` / `NUM`）：
+本节从经典孤岛占比、相干溢出率、一步平直绿洲、`(7 / 13)³` 条件可见率、`1854` 暗见证到 `512 : 1` 粗粒化贝叶斯极值的全部十项整数与有理恒等式，均经零浮点精确算术完备核实（`手工推导` / `NUM`）；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s66-num-audit.py)按本页的定义逐条重算本节的有限陈述，[重算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md)列出对照范围与未核实的部分：
 
 | 核验通道 | 显式有限代数集合、不动点方程或粗粒化投影算式 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |
