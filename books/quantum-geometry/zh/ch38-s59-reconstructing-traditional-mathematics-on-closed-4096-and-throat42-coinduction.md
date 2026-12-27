@@ -110,6 +110,14 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 [每个选定的后继都保类型](lean:D5/S0/Rewriting/TypedSKNormalization.step_preserves)。这个结论用于检验实际求值器是否执行相同的策略。逐步字带对应、整带读回与从执行证据验收指定证明仍需各自的证明。
 
+<a id="ch38-typed-sk-word-execution"></a>
+
+**带标注 SK 的字带执行。** 固定正规化机采用五寄存器的 home 布局，原 $\Gamma$ 与项的输入码位于寄存器零，其他四个寄存器为空。共享控制表在栈层有 305 个标签。原单带控制经四符号闭包得到 4127 个状态，逐一核对 16508 个状态—符号指令项，停机项保留停机位，继续项保留写入、移动及后继等价类，再压紧到 3596 个状态。它有 14384 项二字指令，ROM 共 28768 个 12 位字，余 500 个状态码。扫描、定位、K/S 改写与原码次序恢复均由这张固定表执行。
+
+[逐步同步定理](lean:D5/S0/Rewriting/TypedSKWordProgress.word_progress) 给每个选定源归约 $t\to u$ 一个正有限的实际字带步数，其间各拍都继续执行，最后回到与 $\Gamma,u$ 同步的 home 配置。同步允许带外缘保留额外空白格。对每个良型输入，[物理停机定理](lean:D5/S0/Rewriting/TypedSKTerminal.terminal_run) 给出原策略的唯一正规形 $u$、正栈步数 $s$ 和正物理阈值 $\tau$。停机仍保持原类型，完整输出码解回 $(\Gamma,u)$。当预算小于 $\tau$ 时返回无结果，达到或超过 $\tau$ 时返回同一真停机与完整终带。若原输入长 $m$，物理阈值满足
+$\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
+有限的同步段与正规化结论共同给出了良型输入的整机进展。
+
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。能读整带或单独证书的类型编译器，仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
@@ -171,6 +179,16 @@ $$
 [一次共享轴交换的固定电路](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.controlWords_eq_table)提供原码两字指令，逐项复算为 112 次复合、31 次半字交换和 1 次跨轴交换。该电路的门深为 30，共 26 种固定字常量。按源码顺序先算下一状态，再算操作。每个输出按 3、2、1、0、5、4 的顺序计算三次多项式，操作数一齐便合并。每门先写结果，再释放末次使用的操作数，该调度最多需要 9 枚临时字。这个计数另列输入、常量和两枚输出，带的扩展及调度也单列。
 
 三种短运行可以检查这些边界。空带上写入码 `2` 后左移，得到显式右表 `[0,2]`。停机指令交回本拍开始时的带。若右表为 `[1,4]`，且合法状态在读到 `1` 时写回 `1` 并右移，第一拍成功推进。第二拍扫描到非法码 `4` 后返回符号故障。
+
+<a id="ch38-bitag-same-axis-controller"></a>
+
+**同轴换码给出另一种 24 行实现。** 把四位原码 $n=u+4v$ 写成 $E(n)=u+64v$，其中 $0\le u,v<4$。这把两个数位放在轴 0 的低半和高半。扫描记号保留原码。输入为 $E(q)$ 和记号 $s$，输出为 $E(q')$ 和 $E(o)$。[同轴查找](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.lookup_correct) 对固定六态表的 24 行逐一给这两个完整字。真停机行 $q=5,s=0$ 给 $(0,193)$，逆码还原 $(0,13)$。
+
+[部分逆码](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.decode_eq_some_iff) 恰好接收 $E$ 的 16 个合法字。两个[独立转换器](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_circuits) 各用一次 $T_{01}$。原码 $0,4$ 在输入轴 0 相同而换码后不同，换码的两字在输入轴 1 相同而逆码后不同，因此[任一独立转换都至少跨轴一次](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_requires_exchange)。共用门只计一次，字面量深度为零。同轴查找用 364 次复合、241 次换半、零次交换，深度 44。原码入口和两个原码出口的直接串接用 376 次复合、250 次换半、三次交换，深度 54。三次是此串接的上界。
+
+两个独立转换各用四次复合、三次换半、一次跨轴交换，门深均为 5。边界算例为 $E(0)=0$、$E(3)=3$、$E(4)=64$、$E(13)=193$、$E(15)=195$。编码器的输入只允许小于 16 的索引。将算术公式外推至 16 得到 256，会被部分逆码拒绝。
+
+固定核心使用八种常量字（四种数字字、四种平移字）。直连含转换器，常量共九种。按逐行调度，保留状态低位、高位和记号的十个指示量、四个数字累加器、当前行标志和当前格掩码。每次更新先写结果、再释放末次读取的操作数，额外至多需要两枚结果字。核心和直连的峰值均为 18 字，计入保留的输出，输入及固定常量另列。上述计数针对这一显式调度。原表占 48 字，电路连线、调度和扩展带的存储另行计量。
 
 <a id="ch38-bitag-circuit-tick"></a>
 
