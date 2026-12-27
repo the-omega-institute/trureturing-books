@@ -295,10 +295,10 @@ $$
  K''(t)=\frac{\mathbb E_t[(X-K'(t)T_*)^2]}{\mathbb E_t T_*}>0 .
 $$
 For strict positivity, from the reset take $(0,1)$ and then either
-$
+$$
  [(5,5),(2,2),(7,2),(4,5)]\quad\text{or}\quad
  [(4,2),(2,9),(7,2),(4,5)] .
-$
+$$
 Both paths then finish with $(4,2),(4,12),(3,3)$, hitting the mark for the first time at step eight. The two middle portions earn $2b$ and $3b$ by the detached, dimer and outer $BAB$ rewards. Their common last pair $(4,5)$ fixes both full response pairs by the scalar table and its reflection, so the finishing scores agree. Each return has positive tilted weight. Their equal lengths and unequal scores imply the strict inequality, and centering gives $K'(0)=0$. Each first-return word $w$ has original probability $p(w)=\Lambda^{-|w|}$ by telescoping the interval widths.
 
 For an interior point of a depth-$m$ joint cylinder choose the sign of $h$ towards its more distant boundary and $|h|$ one quarter of its width. The graph has finitely many positive widths and the primitive interpolation error is $O_\rho(\Lambda^{-m})$. The exact two-sided slope at $u$ therefore forces the centered joint reward divided by $m$ to tend to $a u\log\Lambda$. Cylinder endpoints are countable. On $(x-r,x+r)$ each such limit differs from $z$ by at most $|a|r\log\Lambda$. Every depth-$m$ cylinder has unnormalized length comparable to $\Lambda^{-m}$. Applying the moment bound with the signed tilt $t$ to the eventual reward constraint bounds the covering exponent by $1+[K(t)-tz+|ta|r\log\Lambda]/\log\Lambda$, after sending the tolerance in the eventual constraint to zero. Let $r$ tend to zero.

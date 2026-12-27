@@ -728,7 +728,7 @@ The estimate allows every real offset $W$ and both pure weight splits. It contro
 ::: {.theorem #thm-app-m-nyman-finite-scale-localization title="Uniform finite-scale localization of near-minimizing samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization"}
 Use the same cap, weights and domain as in [@thm-app-m-nyman-finite-scale-infimum]. Let $y_*=y(W)>0$ be the optimizer of the centered profile, with minimum $P(W)>0$. For an admissible sample with Hessian value $H$, put
 $$
-g=(v-u)/2,qquad m=(u+v)/2,qquad m_*=1-t\max(W,y_*),
+g=(v-u)/2,\qquad m=(u+v)/2,\qquad m_*=1-t\max(W,y_*),
 \qquad \Delta=|c-\rho|+t+\frac{H-Q(c,t,s)}{t^2P(W)}.
 $$
 There exist $C\ge0$ and $\eta>0$ such that for $\Delta<\eta$,
@@ -757,7 +757,7 @@ m=1-g,\qquad d=(1,-1)/\sqrt2
 $$
 gives a feasible sample with depths $u=m-g$ and $v=m+g$. For this sample, with actual Hessian $H$ and infimum $Q(\rho,t,0)$, there is a constant $C\ge0$ such that
 $$
-0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,qquad
+0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,\qquad
 \left|\frac{g}{t z}-1\right|=\frac{|m-(1-t z)|}{t z}=\varepsilon .
 $$
 :::

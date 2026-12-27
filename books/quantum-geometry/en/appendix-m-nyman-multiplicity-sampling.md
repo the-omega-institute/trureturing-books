@@ -586,8 +586,7 @@ Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\la
 
 **Lattice correction at two independent scales.** Add a second linear rate to obtain $[1-\lambda/k,e^{\alpha/k},e^{\beta/k},e^{\gamma/k},1-\rho/k]$, where $k\ge1$ and $0\le\lambda,\rho\le k$. On the coordinate four-simplex $T_4^{\mathrm{coord}}$, use barycentric coordinates $h_1,h_2,x,y,z$ with $h_1,h_2$ assigned to the two linear rates and $z$ determined by their total sum being one. Write $Z$ for the barycentric weighted sum of the rates, $A=\alpha x+\beta y+\gamma z-\lambda h_1-\rho h_2$, and $Q=(\alpha^2x+\beta^2y+\gamma^2z-A^2)/2$.
 
-Let $P_k$ be the order-$k$ positive remainder of the five rates at zero spectral argument. Set $I=\int_{T_4^{\mathrm{coord}}}e^A$, $L=\int_{T_4^{\mathrm{coord}}}e^A(10+Q)$, and $N_k=(k+1)(k+2)(k+3)(k+4)/k^4$. Write $R=N_kZ^k-e^A(1+(10+Q)/k)$ and $W=e^{-(\lambda h_1+
-ho h_2)/2}$. All integrals use coordinate volume. A constant $C\ge0$ depending only on the three fixed exponents satisfies
+Let $P_k$ be the order-$k$ positive remainder of the five rates at zero spectral argument. Set $I=\int_{T_4^{\mathrm{coord}}}e^A$, $L=\int_{T_4^{\mathrm{coord}}}e^A(10+Q)$, and $N_k=(k+1)(k+2)(k+3)(k+4)/k^4$. Write $R=N_kZ^k-e^A(1+(10+Q)/k)$ and $W=e^{-(\lambda h_1+\rho h_2)/2}$. All integrals use coordinate volume. A constant $C\ge0$ depending only on the three fixed exponents satisfies
 
 $$
 \left|P_k/k^4-I-L/k\right| \le

@@ -128,7 +128,7 @@ For the small actual one-join and two-join family at path scale $h$, the common 
 
 Write $A=A_{X,h}$ and $B_i=AR_i$ for the polarized matrix of either actual equal-clock route. When $A$ is positive definite, the full matrix for one route determines its registered return directly. In the left polar decomposition,
 $$
- (B_i B_i^*)^{1/2}=A,qquad (B_i B_i^*)^{-1/2}B_i=R_i .
+ (B_i B_i^*)^{1/2}=A,\qquad (B_i B_i^*)^{-1/2}B_i=R_i .
 $$
 This uses the same clock and polarizations as above and dispenses with the separate identity exposure. Use a common orthonormal frame for the two route matrices. A common change of frame conjugates the recovered returns and preserves their operator norm gap. Signed spin returns use the full coherent signed spin frame, in which the two lifts give opposite matrices.
 

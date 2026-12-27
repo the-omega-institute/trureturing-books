@@ -341,10 +341,10 @@ Actual interiors drop the assigned half seed of each parity. The normalized cost
 For a rectangle $(i,j)$ use a subcollar $a<i<j<b$. Let $L$ and $R$ be the smaller of the two parity sums on tiles $a,\ldots,i-1$ and $j+1,\ldots,b$, respectively. Let $S$ sum both parities on $a,\ldots,b$, and put $P_{ij}=\sum_{p=0}^1 m_{i,p}m_{j,1-p}$. After diagonal congruence the segment has unit hopping and imaginary weights $\tau_\ell=t d_\ell^{-2}$, with half weights at its outer seeds. The exterior adds nonnegative imaginary weights at these seeds by the Schur recursion, including the unassigned halves. A missing exterior contributes zero before adding that half. Normalize the two nonnegative boundary vectors independently in Euclidean norm. Their normalization cancels in the continuant ratio. With $u=tM'_k$ and $A(\tau)=\left(\begin{smallmatrix}\tau&1\\1&0\end{smallmatrix}\right)$, the denominator is the contraction of the full transfer product between those unit vectors, so it is at most $e^{u(S+o(1))/2}$ by $\|A(\tau)\|\le e^{\tau/2}$. The numerator is the product of the leading coordinates of the two transfers up to the measured sites, excluding the sites themselves. Pair the factors from each measured end, leaving any unpaired factor at the outer seed. Each pair dominates the identity plus its two off-diagonal weights, and a leftover factor dominates the coordinate swap. The paired portions contain the entire buffer interiors, so the two coordinates of each transfer are bounded below by $\min(1,u(L-o(1)))$ or $\min(1,u(R-o(1)))$, respectively.
 
 For physical sites $\ell<h$, the positive path continuants give the inverse entry a constant phase $\mathrm i^{1+\ell-h}$ at every $t>0$. Opposite parities therefore have fixed real sign in the physical sign integral. Negative frequencies give the same real part by conjugation. Returning to the physical coordinates and integrating $0\le u\le2$ bounds the magnitude of each opposite-parity sign entry from below by
-$
+$$
  \frac{2d_\ell^{-1}d_h^{-1}}{\pi M'_k}
  \left[\int_0^2\min(1,uL)\min(1,uR)e^{-uS/2}\,du-o(1)\right].
-$
+$$
 The fixed entry signs allow frequency intervals of different rectangles or scales to overlap. Squaring these bounds and summing over opposite parities cancels $M'_k$ against the two interior masses. If $Z$ is the cross block of the physical sign, concavity of $y\mapsto\phi(\sqrt y)$ on $[0,1]$ gives $E_s(n)\ge(\log2)\|Z\|_{\rm HS}^2$. The resulting bound is
 $$
  C_*\ \ge\ \frac{4\log2}{\pi^2}\int_0^{1/5}
