@@ -79,7 +79,7 @@ $$
 
 其中 $|x|$ 是汉明重量。相位平均只依赖重量之差，正是[共用纵标的 Toeplitz Gram 规则](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)在重量指标上的应用。
 
-::: {.theorem #thm-ou-klein64-shared-phase-recovery title="共用对称相位时的三份参考比特判别" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7433140470" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
+::: {.theorem #thm-ou-klein64-shared-phase-recovery title="共用对称相位时的三份参考比特判别" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix D.5, Three-copy reference-bit discrimination with a shared symmetric phase" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
 对上述等先验、条件乘积制备，有限份数的公式适用于任意对称的纵标概率律。令 $f=F(t)$、$g=F(3t)$。在每批共用一次抽样时，用 $k$ 份参考比特判别 $s$ 的最优成功率为
 
 $$
@@ -106,7 +106,7 @@ $$
 
 差矩阵的非零特征值是 $C$ 的非零奇异值及其相反数。两个奇异值之和的平方为 $\operatorname{Tr}(CC^*)+2|\det C|$，代入即得 $P_3$。
 
-给定 $\gamma,s$，单份 $X$ 读数的均值为 $s\cos(\gamma t)$。三份读数乘积的均值在取谱平均后为 $s(3f+g)/4$，由 $\cos(3u)=4\cos^3u-3\cos u$ 得出。把乘积乘以 $\operatorname{sgn}(3f+g)$ 作为所猜的符号，可达 $1/2+|3f+g|/8$，零均值时任猜。当 $f=0$ 或 $g<f<0$ 时，根号内的式子恰为 $(3f+g)^2$。逐比特独立重抽时，平均态是 $[(I+s f X)/2]^{\otimes k}$，在 $f=0$ 时两种制备都给出 $I/2^k$。[有限份数的源文推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+给定 $\gamma,s$，单份 $X$ 读数的均值为 $s\cos(\gamma t)$。三份读数乘积的均值在取谱平均后为 $s(3f+g)/4$，由 $\cos(3u)=4\cos^3u-3\cos u$ 得出。把乘积乘以 $\operatorname{sgn}(3f+g)$ 作为所猜的符号，可达 $1/2+|3f+g|/8$，零均值时任猜。当 $f=0$ 或 $g<f<0$ 时，根号内的式子恰为 $(3f+g)^2$。逐比特独立重抽时，平均态是 $[(I+s f X)/2]^{\otimes k}$，在 $f=0$ 时两种制备都给出 $I/2^k$。
 :::
 
 `CERT` 用 Odlyzko 表的前 $10142$ 个正纵标，各取 $3\cdot10^{-9}$ 的包络半径，并沿用上文由配对 $\xi$ 乘积得到的总质量区间 $0.04613592806046257535<Z<0.04613592806046257537$。记 $w_\gamma=2/(1+\gamma^2)$，表内质量和为 $Z_n$。对任意实参数，余下全部余弦分子项的绝对和至多为 $\sup Z-\inf Z_n$，因为每项的绝对值至多为该项的正权重。用该尾界向两侧扩张表内分子区间，再除以同一个总质量区间。以这些输入作 Arb 区间计算得 $F(0.062)>0.0046$ 与 $F(0.065)<-0.0020$，对 $[0.062,0.065]$ 的 $32$ 个等分区间逐个计算则得 $F(3t)<-0.16$。有限总质量给出余弦级数的一致收敛，故 $F$ 连续。介值定理给出至少一个 $t_*\in(0.062,0.065)$ 满足 $F(t_*)=0$。在这样的根处，一份和两份都只有 $1/2$ 的成功率。三份共用纵标时只测各自的 $X$，以乘积的反号判决，最优成功率高于 $0.52$。独立重抽在此处仍给出完全混合态。[全谱尾界与根的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470) · [纵标表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
@@ -126,7 +126,7 @@ $$
 
 **只读实部时，怎样对每个未知相位都辨认出路径符号？** `MODEL` 在前面的 Klein64 参考比特实验中，给定路径符号 $s\in\{-1,1\}$ 和本次共用的相位 $\theta=\gamma t$。现在允许把相位乘以选定的正整数 $k$。读取泡利 $X$ 得到 $\pm1$，其条件均值为 $s\cos(k\theta)$。这一增益是测量模型的设定。我们先比较同一制备下各增益的精确均值，再给出每次至多读三个比特的判别方法。
 
-::: {.proposition #prop-ou-dyadic-route-sign title="实余弦读数的路径符号分离" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Issue #6142, comment 7433492871" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
+::: {.proposition #prop-ou-dyadic-route-sign title="实余弦读数的路径符号分离" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Omega Unification, Appendix D.5, Separation of route signs by real cosine readings" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
 取非空有限正整数增益集 $K$，记 $v_2(k)$ 为 $k$ 含有的因子 $2$ 的个数。令 $M=\{(\cos(k\theta))_{k\in K}:\theta\in\mathbb R\}$。两种符号的均值集合 $M$ 和 $-M$相交，当且仅当 $K$ 中出现至多两个不同的 $v_2(k)$。对 $K=\{1,2,4\}$，两集合在最大范数下的距离为 $r$，其中 $r$ 是 $[0,1/2]$ 内方程 $-4r^4+4r^3+9r^2+r-2=0$ 的唯一根。
 :::
 
@@ -142,7 +142,7 @@ $$
 
 **方向标签要有多可靠，两个增益才分得清正负号？** 在上文的实余弦读数上再记录正交分量。设方向标签取值 $\pm1$，与相位独立，判对概率为 $(1+\beta)/2$。同一未知相位 $\theta$ 在增益 $k=1,2$ 上给出总体复均值 $s(\cos k\theta+i\beta\sin k\theta)$，其中 $s=\pm1$。每个均值允许落入同样大的欧氏误差圆盘。判别符号时，两个候选可以使用不同的隐藏相位。
 
-::: {.proposition #prop-ou-dyadic-orientation-margin title="带不完全方向标签的双增益抗噪半径" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Issue #6142, comment 7434282552" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
+::: {.proposition #prop-ou-dyadic-orientation-margin title="带不完全方向标签的双增益抗噪半径" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Omega Unification, Appendix D.5, Two-gain noise radius with an imperfect orientation label" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
 令 $b=\beta^2$，$0\le\beta\le1$，并令 $b_*=(9+\sqrt{33})/24$。用两个复读数误差模长的最大值作距离，正负符号像之间的半距为
 $$
 D(\beta)=
@@ -236,7 +236,7 @@ $$
 $F_k(t)=\mathbb E\cos(kt\gamma)$，则参考比特的 Pauli $X$ 条件均值是
 $s\cos(kt\gamma)$，平均读数是 $y_k=uF_k(t)$。[本书采用的经典 RH 结论][ou-full-clock-rh]
 
-::: {.proposition #prop-ou-full-clock-transport-sign title="全谱零点钟的符号与标定" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Issue #6142, comments 7434023840 and 7434047808" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
+::: {.proposition #prop-ou-full-clock-transport-sign title="全谱零点钟的符号与标定" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Omega Unification, Appendix D.5, Transport sign and calibration on the full zero clock" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
 对任意对称相位概率律，令 $F_k$ 为其实余弦矩，$F_0=1$。
 正偶数 $K$ 给出 $n=K+1=2q-1$。在指标 $0,\ldots,K$ 上，
 归一化 Toeplitz Gram 矩阵为 $G_{ab}=F_{|a-b|}$。
@@ -279,7 +279,6 @@ $\cos((a-b)\theta)=\cos(a\theta)\cos(b\theta)+\sin(a\theta)\sin(b\theta)$。
 后者至多是最大的 $q-2j$ 个特征值的均值，故至多为 $n\delta/(q-2j)$。
 对任意可数纯原子纵标律，固定 $j$，令偶数 $K$ 趋于无穷，右端趋于
 $2\delta$。再增大 $j$ 使 $\delta$ 趋于零，便得到与时长无关的一致收敛。
-[全谱反转与尾界][ou-full-clock-tail]
 
 令 $n=K+1$，把非负 Fejér 核
 $L_n(x)=|\sum_{a=0}^{n-1}e^{iax}|^2/n$ 的中心移到该原子。
@@ -295,7 +294,6 @@ $1+2c\sum_{k=1}^{K}(1-k/n)=1+Kc$，即得下界。
 $\varepsilon/c$。恒估为零给出误差上界 $1$。反过来，令
 $m=\min(1,\varepsilon/c)$，则 $u=\pm m$ 都允许观测向量为零。
 任何估计在这两个值中至少对一个误差不小于 $m$。
-[Fejér 下界与标定误差][ou-clock-calibration]
 :::
 
 `CERT` 取 $K=4$、$t=1/8$，全谱中位值 $\lambda_3(G)>1.15495$，
@@ -349,7 +347,7 @@ $K=40{,}568$、$j=4{,}307$ 时，$\lambda_q(G)<0.038174$，
 
 **三次读数能消去同一随机相位，同时保留输运符号吗？** `MODEL` 在 [Klein64 参考位实验](#ou-klein64-shared-phase-recovery)中，令两条路线的符号 $s=\pm1$ 等可能，可见度大小为 $0\le v\le1$。每次试验共用一个隐藏相位 $\theta$，在给定 $s,\theta$ 时独立制备各参考位。正整数增益 $k$ 在试验前选定，该位沿泡利 $X,Y$ 轴的读数均值分别为 $sv\cos(k\theta)$、$sv\sin(k\theta)$，沿 $Z$ 轴的均值为零。先想象增益 $1,1,2$ 的三个钟面。前两根指针的角度相加，恰好追上第三根指针。怎样用每根指针一次二值读数检验这个关系？
 
-::: {.proposition #prop-ou-klein64-resonant-phase-readout title="共用相位的三参考位共振判别" status="written-proof" proof="pf-ou-klein64-resonant-phase-readout" source="Issue #6142, comment 7434243963" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1577"}
+::: {.proposition #prop-ou-klein64-resonant-phase-readout title="共用相位的三参考位共振判别" status="written-proof" proof="pf-ou-klein64-resonant-phase-readout" source="Omega Unification, Appendix D.5, Resonant sign discrimination with three common-phase reference bits" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1577"}
 固定三个正整数增益。允许任意联合测量，先对两种符号的正确率取平均，再取所有相位中的下确界。若重排后 $c=a+b$，这个最坏正确率的最大值为 $1/2+v^3/8$。其余三元组以及任何一个或两个正增益的最大值均为 $1/2$。
 :::
 
@@ -396,7 +394,7 @@ $$
 
 **时钟之间的成对关系相同，分处两间实验室的观察者还能读出什么？** `MODEL` 在 [Klein64 参考位实验](#ou-klein64-shared-phase-recovery)中，比较等先验的两种制备。制备 I 以 $1/3$ 的概率让三个位共用一个时钟，其余试验中三次独立抽样。制备 II 每次等概率选一对共用，余下一位独立抽样。任意指定的一对在两种制备下都以 $1/3$ 的概率共用。每次试验另抽一个独立公平的路线符号 $s=\pm1$ 并隐藏。对可见度 $0<v\le1$，各位在给定符号和纵坐标后独立制备，其密度矩阵的对角元均为 $1/2$，右上元为 $sv e^{-it\Gamma}/2$。各独立抽样使用同一个对称谱律。增加第四位时，让它复用第三位的纵坐标，并独立制备其量子态。
 
-::: {.proposition #prop-ou-clock-sharing-separable title="隐藏路线符号后辨别时钟共用的最优正确率" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Issue #6142, comment 7434628734" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+::: {.proposition #prop-ou-clock-sharing-separable title="隐藏路线符号后辨别时钟共用的最优正确率" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Omega Unification, Appendix D.5, Optimal discrimination of clock sharing with a hidden route sign" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
 只用原三个位，最优正确率为 $1/2$。令 $F(t)=\mathbb E\cos(t\Gamma)$，以 $c,e,f,g$ 依次表示 $F(t),F(2t),F(3t),F(4t)$，并置
 $$
  A=(1-e)(1+e-2c^2),\qquad B=c(2ce-c-f),\qquad C=g-e^2-2cf+2c^2e .
@@ -434,7 +432,7 @@ $$
 
 **时延缩短时，四份参考比特能分辨什么？** `MODEL` 沿用[四比特时钟共用实验](#prop-ou-clock-sharing-separable)，第四个时钟复用第三次抽样。可见度 $0<v\le1$ 在整个实验中固定。每次试验独立抽取一个公平隐藏符号，由四个比特共用。记 $P_{\rm joint}$ 为联合测量所能达到的最大成功率，每一种两实验室分割都有协议达到该值。记 $P_{\rm sep}$ 为四个位点采用完全可分测量时的最大成功率。所辨别的标签是时钟的共用方式。
 
-::: {.proposition #prop-ou-short-time-clock-cutoff title="短时二分优势与移动截断边界" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+::: {.proposition #prop-ou-short-time-clock-cutoff title="短时二分优势与移动截断边界" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix D.5, Short-time bipartite advantage and moving-cutoff boundary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
 前述[四比特判别命题](#prop-ou-clock-sharing-separable)给出 $P_{\rm joint}-P_{\rm sep}=v^4(G-L)/96$。其中 $A,B,C$ 由 $F(t),F(2t),F(3t),F(4t)$ 决定。下文的 $C_H$ 将同一公式应用于重新归一后的截断时钟。
 
 对完整的成对零点钟，正纵标按重数计数，权重为 $2/((1+\gamma^2)Z)$，其中 $Z=\xi'(3/2)/\xi(3/2)$。当 $t\downarrow0$ 时，
@@ -534,7 +532,22 @@ $$
 \frac{1}{\pi Zy}-\frac{\log(729/256)}{2Z}.
 $$
 
-同一组估计还给出 $A_H\sim t^2\ell^2/Z^2>0$ 与 $B_H\sim-t\ell/Z<0$。因此 $C_H$ 的符号决定相等判据，从而得到阈值 $y_*$。在分界值处，更细的项和振荡边界项可沿子列交替改变符号，详见[移动截断来源](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686)。
+同一组估计还给出 $A_H\sim t^2\ell^2/Z^2>0$ 与 $B_H\sim-t\ell/Z<0$。因此 $C_H$ 的符号决定相等判据，从而得到阈值 $y_*$。
+
+在分界值处，记 $y(t)=Ht/\ell$，它趋于 $y_*$。此时 $C/t=-1/(\pi Zy_*)+O(t\ell^2)$，$D/t=1/(\pi Zy(t))+O(\log\ell/\ell)$，$R_k/t=O(1/\ell)$，故
+
+$$
+\frac{C_H}{t}=\frac1{\pi Z}\left(\frac1{y(t)}-\frac1{y_*}\right)+O\!\left(\frac{\log\ell}{\ell}\right).
+$$
+
+取 $y(t)=y_*(1-\ell^{-1/2})$，则对充分小的 $t$ 有 $C_H>0$，两种最优值相等。取 $y(t)=y_*(1+\ell^{-1/2})$，则 $C_H<0$，联合测量严格占优。同一条截断曲线也能在两种结论之间反复交替。令 $H$ 为方程 $tH=y_*[\log(H/(2\pi))+1]$ 的较大解，$D$ 的主项便恰好抵消完整时钟的首项，剩下边界振荡项
+
+$$
+\frac{C_H}{t}=\frac{1}{\pi Zy_*^2\ell}\left[2\sin u-\tfrac23\sin(3u)+\tfrac14\sin(4u)\right]+o\!\left(\frac1\ell\right),
+\qquad u=tH.
+$$
+
+当 $t\downarrow0$ 时，$u$ 连续地趋于无穷。方括号在 $u\equiv\pi/2$ 与 $u\equiv3\pi/2\pmod{2\pi}$ 处分别等于 $8/3$ 与 $-8/3$，所以两种符号都在任意小的 $t$ 处出现。
 :::
 
 [完整时钟与有限谱的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434740119) · [移动截断推导](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686)
@@ -578,7 +591,7 @@ $$
 
 **零点表之外的概率放在哪里，会改变两间实验室看到的结果吗？** `MODEL` 在 Klein64 的四比特时钟实验中，一次实验的时延为 $t$。记书中宽度为一的配对零点钟为 $F(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$，其中 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$，重零点按重数计算。实测只用高度 $H$ 以下（含 $H$）的零点，照原权重保留。把余下的概率 $D$ 平分给相位圆上的五次单位根。每点带 $D/5$，五支单位矢量绕一周相加为零，升到二、三、四次幂也一样。因此总概率恰为一，仪器所读的前四个谐波恰等于原表的部分和。五点随本次观测的相位坐标指定。关于同一组三比特怎样共享时钟，用第四比特复用第三个时钟作参照，见[实验与判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)。
 
-::: {.proposition #prop-ou-five-point-clock-tail title="配对零点钟的五点补全与截断高度" status="written-proof" proof="pf-ou-five-point-clock-tail" source="Issue #6142, comment 7435058754" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1587"}
+::: {.proposition #prop-ou-five-point-clock-tail title="配对零点钟的五点补全与截断高度" status="written-proof" proof="pf-ou-five-point-clock-tail" source="Omega Unification, Appendix D.5, Five-point completion and the cutoff height of the paired zero clock" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1587"}
 使一至四阶复傅里叶矩同时为零的离散正概率测度，在相位圆上至少需要五个不同点。恰有五个点时，测度是旋转后的正五边形上的均匀分布。对上述补全，记前四个余弦矩为 $c,e,f,g$，依次对应 $t,2t,3t,4t$，令 $C=g-e^2-2cf+2c^2e$。取 $y>0$，按 $H=y\sqrt{\ell}/t$ 截断，$\ell=\log(1/t)$，$\tau=tH$。令
 
 $$

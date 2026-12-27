@@ -1,0 +1,48 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "say": {"Lean": "Leen"},
+ "music": {"bpm": 86, "progression": "a-minor"},
+ "scenes": [
+  {"id": "sum", "name": "ONE SUM, FIVE CLOCKS", "lead": 2.6, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1],
+   "lines": [
+    ["Seven hundred seventy-seven plus two thousand twenty-six. Let's hand it to five small clocks that never talk to each other.", "777 加 2026。把这道题交给五只互不通气的小钟。"],
+    ["Their dials have two, three, five, seven and thirteen marks. Multiply those together: two thousand seven hundred thirty.", "钟面各有 2、3、5、7、13 个刻度，乘在一起是 2730。"]
+   ]},
+  {"id": "split", "name": "SPLIT AND ADD", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.7, 0.2, 0.3],
+   "cues": [{"line": 3, "at": 0.2, "kind": "chime"}],
+   "lines": [
+    ["Each clock keeps only a remainder. Seven hundred seventy-seven reads one, zero, two, zero, ten.", "每只钟只留下余数。777 读作 1、0、2、0、10。"],
+    ["Two thousand twenty-six reads zero, one, one, three, eleven.", "2026 读作 0、1、1、3、11。"],
+    ["Now each clock adds on its own. On the last dial, ten plus eleven is twenty-one, and that comes round to eight.", "现在各加各的。最后一只钟上，10 加 11 是 21，绕过一圈落在 8。"],
+    ["One, one, three, three, eight. No clock had to wait for another.", "结果是 1、1、3、3、8。没有一只钟需要等另一只。"]
+   ]},
+  {"id": "glue", "name": "BACK TO ONE NUMBER", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.6, 0.2, 0.3],
+   "cues": [{"line": 2, "at": 0.6, "kind": "stamp"}],
+   "lines": [
+    ["To come back, give every clock a switch: a number that reads one on its own dial and zero on the other four.", "要拼回去，给每只钟配一个开关：它在自己的钟上读作 1，在另外四只上读作 0。"],
+    ["Multiply each remainder by its switch, and add: nineteen thousand one hundred eighty-three. Take off seven laps of twenty-seven thirty, and seventy-three is left.", "余数乘以各自的开关再相加，得 19183。减去七圈 2730，剩下 73。"],
+    ["Lean checks the general rule: when the moduli are pairwise coprime, the remainders fix exactly one class modulo their product.", "Lean 内核验证了一般规则：模数两两互素时，余数恰好定出模乘积的一个剩余类。"]
+   ]},
+  {"id": "lap", "name": "THE LAP NOBODY SAW", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.7, 0.3, 0.4],
+   "cues": [{"line": 0, "at": 0.6, "kind": "impact"}, {"line": 2, "at": 2.0, "kind": "chime"}],
+   "lines": [
+    ["But the true sum is twenty-eight oh three: one full lap of twenty-seven thirty, and then seventy-three.", "可是真正的和是 2803：先走满一圈 2730，再走 73。"],
+    ["On the five clocks, seventy-three and twenty-eight oh three look exactly alike. The lap leaves no trace.", "在五只钟上，73 与 2803 的读数完全相同。那一圈没有留下痕迹。"],
+    ["So write the lap down separately. The lowest limb holds seventy-three, and the next limb holds one.", "所以这一圈要另记。最低一节写 73，下一节写 1。"]
+   ]},
+  {"id": "limbs", "name": "FOUR LIMBS", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.4, 0.4],
+   "cues": [{"line": 2, "at": 5.0, "kind": "stamp"}],
+   "lines": [
+    ["Bigger numbers just take more limbs. Divide by twenty-seven thirty, keep the remainder, and pass the quotient on.", "更大的数，多取几节就行：除以 2730，余数留作一节，商交给下一节。"],
+    ["Try one trillion, ten to the twelfth. The first limb is eight hundred twenty.", "拿一万亿，也就是 10¹² 来试。第一节是 820。"],
+    ["Then twenty-six sixteen, then four hundred five, then forty-nine. The quotient is zero, and we stop. Four limbs.", "接着是 2616、405、49。商已经是 0，停下。一共四节。"],
+    ["Inside a limb, the five clocks pass nothing to each other. Between limbs, a carry still has to be handed on.", "一节之内，五只钟互不进位；节与节之间，进位仍要往下传。"]
+   ]},
+  {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2],
+   "cues": [{"line": 0, "at": 0.3, "kind": "chime"}],
+   "lines": [
+    ["Omega Math: the ring modulo twenty-seven thirty, and limb streams.", "《OMEGA MATH》· 模 2730 的余数环与肢节流"]
+   ]}
+ ]
+}

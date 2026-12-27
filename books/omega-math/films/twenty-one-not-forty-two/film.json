@@ -1,0 +1,28 @@
+{
+  "title": "Twenty-One, Not Forty-Two",
+  "title_zh": "是 21，不是 42",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-27",
+  "duration": "1:47",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · a three-slot ladder worked coefficient by coefficient, pairs picked from four factors, Pascal's triangle with one column lit, the same ladder over the field with four elements",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-math_twenty-one-not-forty-two_720p_narrated.mp4",
+    "cover": "omega-math_twenty-one-not-forty-two_cover.jpg"
+  },
+  "summary": "Put 2 + η, with η³ = 0, into x⁴ − 3x² + 5x + 7 and three slots come out: 21, 25, 21 (computed). The second derivative there is 42. The third slot counts unordered pairs of factors, 6 for x⁴, where two differentiations count ordered ones, 12, so the half is taken in whole numbers before any division. Lean checks the general reading over every commutative semiring: slot k of P(x + η) is the k-th divided derivative of P at x. When 1 + 1 = 0 every second derivative vanishes, yet over the field with four elements X³ + ωX² + 1 at x = 1 still reads (ω, 1, ω + 1) (computed).",
+  "summary_zh": "把 2 + η（η³ = 0）代入 x⁴ − 3x² + 5x + 7，读出三格：21、25、21（屏幕计算），而那里的二阶导数是 42。第三格数的是不计次序的两个因子，x⁴ 有 6 对；求两次导数数的是有先后的，共 12 种。所以那个一半在整数里就已取好，不需要除法。Lean 内核检验了任意交换半环上的一般读法：P(x + η) 的第 k 格就是 P 在 x 处的 k 阶除幂导数。当 1 + 1 = 0 时，二阶导数全部归零，而四元域上的 X³ + ωX² + 1 在 x = 1 处仍读出 (ω, 1, ω + 1)（屏幕计算）。"
+}

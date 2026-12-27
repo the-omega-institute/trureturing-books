@@ -62,7 +62,7 @@ $$
 
 对一个量子比特，自旋翻转把三个非恒等厄米 Pauli 矩阵都变号。对三个量子比特，记 $P_x$ 为 $I,X,Y,Z$ 的三重张量积。每个八分片的三级细分给出 $64$ 个三字母词，把中心记为 $I$，三个角分别记为 $X,Y,Z$。其中 $36$ 个词有奇数个非恒等字母。正交 Pauli 展开给出一种选胞规则：将每个展开系数的平方除以全部系数的平方和。它所需的基和[正交矩阵槽读出](appendix-j.md#sec-klein64-finite-structure)各有明确定义。字的乘法与符号见 [@thm-klein64-graded-word-quaternions]。
 
-::: {.theorem #thm-klein64-word-parity-readout title="奇字质量、纯度与两副本测量" status="written-proof" proof="pf-klein64-word-parity-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437211032" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
+::: {.theorem #thm-klein64-word-parity-readout title="奇字质量、纯度与两副本测量" status="written-proof" proof="pf-klein64-word-parity-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.6, Odd-word mass, purity and a two-copy measurement" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
 对三个量子比特的密度矩阵 $\rho$，令 $P=\operatorname{tr}(\rho^2)$，$w=\sum_{x\text{ 奇}}|\operatorname{tr}(P_x\rho)|^2/(8P)$。二者的全部可达值恰为
 $$
 0\le w\le\tfrac12,\qquad \frac{1}{8(1-w)}\le P\le\frac{1}{2(1-w)} .
@@ -78,7 +78,7 @@ $$
 单副本若不能恢复全部密度矩阵，测量映射的核含某个非零无迹厄米矩阵 $H$。$I/8$ 与足够小的 $I/8+tH$ 给出同一分布，纯度却相差 $t^2\operatorname{tr}(H^2)$。所以结果单纯形至少有 $63$ 维。对 $63$ 个非恒等厄米 Pauli 字 $A_i$，取效应 $(I+\epsilon A_i)/64$ 及 $(I-\epsilon\sum_i A_i)/64$，其中 $0<\epsilon<1/63$，即可恢复全态。对任意有限 $n$，在 $I/8$ 附近取正交归一的无迹偶、奇 Pauli 方向 $A,B$。对小的正 $s,t$，态 $I/8+sA+tB$ 满足 $P=1/8+s^2+t^2$ 与 $Pw=t^2$。这两个量区分一个开方形中的每一点。二结果测量的单个独立概率连续，无法将方形内的一条圆周连续单射到实线。对 $n>2$ 只测前两份即达界。
 :::
 
-::: {.theorem #thm-klein64-parallel-word-readout title="平行字算子的两副本概率边界" status="written-proof" proof="pf-klein64-parallel-word-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437315384" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
+::: {.theorem #thm-klein64-parallel-word-readout title="平行字算子的两副本概率边界" status="written-proof" proof="pf-klein64-parallel-word-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.6, The two-copy probability boundary for parallel word operators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
 对三级四元数字，用三个无向坐标轴的置换作输运，并在每个四元数因子上采用带符号的角置换自同构。要求密度矩阵绕每一条闭路输运后保持不变。令 $E=P(1-w),F=Pw$。平行态恰好实现
 $$
 \frac18\le E\le\frac12,\qquad 0\le F\le E-\frac{\max(0,1-\sqrt{24E-3})^2}{32}.

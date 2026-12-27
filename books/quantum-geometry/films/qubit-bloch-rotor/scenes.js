@@ -625,7 +625,7 @@ function qbRotorAngle(S) {
 SCENES.rotor = S => {
   const u = S.u, a = clamp(u / 0.5) * clamp((S.d - u) / 0.5);
   if (a <= 0) return;
-  badgeQ(S, [[0, null, 'computed'], [0, 'half the angle', 'lean'], [1, 'The axis', 'computed']]);
+  badgeQ(S, [[0, null, 'computed']]);
   const al = qbRotorAngle(S);
   const V = qbView(540, 510, 280, -2.2 + 0.05 * u, 0.32);
   const fo = { axisHi: Q(S, 1, 'The axis', 0.6) * (1 - Q(S, 2, 'The plane', 0.6)), planeHi: Q(S, 2, 'The plane', 0.6) };

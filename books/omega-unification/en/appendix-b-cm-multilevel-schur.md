@@ -713,24 +713,24 @@ This excludes a $17/2$ lower bound for the auxiliary whole-line form on the zero
 **Clipping the twisted circle multiplier.** A different test keeps the original support. Center the interval at $I=(-5,5)$, extend tests by zero to a centered interval of length $20$, and impose the boundary relation $F(x+20)=e^{i\theta}F(x)$. No wrapped shift meets $I$, since each shift has magnitude less than $10$. Thus all signed shifts have the exact circle symbol $\ell(t)$ above. Replace this symbol on the circle by $\min(\ell(t),d)$, with $d>17/2$, and retain the entire correction from the circle Gamma form to the interval Gamma form.
 
 The individual Gamma kernel $e^{-a|x-y|}$, $a=j+1/2$, has an image correction
-$
+$$
 c_a e^{ax}e^{-ay}+\overline{c_a}e^{-ax}e^{ay},
 \qquad
 c_a=\frac{e^{-20a+i\theta}}{1-e^{-20a+i\theta}} .
-$
+$$
 It enters the interval form with a plus sign because the line and circle Gamma forms each subtract their corresponding kernel. For even tests its quadratic value is $2\operatorname{Re}(c_a)|\langle e^{a\cdot},f\rangle|^2$. The real part is nonnegative when $\cos\theta\ge e^{-10}$, which includes the periodic choice. For cells of width $h=10/m$, the squared norm ratio of the projected exponential is
-$
+$$
 \frac{\|Q_m e^{\pm a\cdot}\|^2}{\|e^{\pm a\cdot}\|^2}
 =1-\frac{\tanh(ah/2)}{ah/2}\le\frac{a^2h^2}{12}.
-$
+$$
 Direct cell integration gives the equality, and $\tanh v\ge v-v^3/3$ for $v\ge0$ gives the inequality. Summing the absolute corrections on $Q_{256}$ bounds them by $h^2e^{-5}(1+e^{-10})/[24(1-e^{-10})^3]<43/10^8$ on unit vectors. The sum also converges in operator norm before projection, since the terms are bounded by $e^{-10a}/[a(1-e^{-20a})]$.
 
 For $k=370688$, take the even unit vector $f(x)=\sqrt{2/10}\cos(2\pi kx/10)$ on $I$. Each $2048$-cell contains $181$ complete periods, so $Q_{2048}f=Q_{256}f=f$. The circle grid splits into two orthonormal exponential bases on $I$, each carrying half the weight on the zero extension. In the basis shifted by $q=\theta/(4\pi)$ in units of $2\pi/10$, the coefficients at indices $\pm k$ have values
-$
+$$
 \frac{\operatorname{sinc}(\pi q)+\operatorname{sinc}(\pi(q\pm2k))}{\sqrt2},
 \qquad
 \operatorname{sinc}(z)=\frac{\sin z}{z},\quad \operatorname{sinc}(0)=1 .
-$
+$$
 The lower bound $1-(\pi q)^2/6$ on the first term and $|q|/(2k-|q|)<10^{-6}$ on the second term's magnitude give the squared coefficient bounds in the table. The frequencies have absolute values $t_*\pm|\theta|/20$.
 
 | Phase range | Samples used | Squared coefficient lower bound | Symbol upper bound | Ceiling for $d$ | Negative margin at the ceiling |

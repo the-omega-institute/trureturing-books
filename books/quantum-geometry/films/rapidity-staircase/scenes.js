@@ -1,19 +1,19 @@
 /* Film · From the mutual lock to the rapidity staircase · 从互指锁死到快度阶梯
-   (book quantum-geometry, part IX, chapters 33–36). Scenes for theme/film/engine.js.
+   (book quantum-geometry, part IX, chapters 34–35). Scenes for theme/film/engine.js.
 
    The mathematics, as in the chapters and the lab pages mutual-observer-attractors (cards "alone", "round")
    and forgetting-rebirth-attractor (cards "erase_reset", "staircase", "cayley"):
-     ch. 33, ex-ch33-mutual-cosine-monotonic-lock (an application of known results: the Dottie endpoint theorem of
-       chapter 24 with real analysis, items 14, 17, 20, 21, 24; the decimals are independent numerics, computed here):
+     ch. 34, ex-ch33-mutual-cosine-monotonic-lock (an application of known results: the Dottie endpoint theorem of
+       chapter 24 with real analysis, items 1–3; the decimals are independent numerics, item 4, computed here):
        alone   x_{k+1} = cos x_k, fixed point θ* = cos θ* ≈ 0.739085, slope f'(θ*) = −sin θ* ≈ −0.674,
                so the error changes sign at every step;
        mutual  ψ_A = cos ψ_B, ψ_B = cos ψ_A; one round of two readings is g = cos ∘ cos, g'(x) = sin(cos x) sin x > 0
                on (0, π/2), g'(θ*) = sin²θ* ≈ 0.454; with the same start, y_k = x_{2k} approaches θ* from one side.
-     ch. 36, ex-ch36-inverse-gudermannian-discrete-staircase (literature result; the reading is the book's MODEL):
+     ch. 35, ex-ch36-inverse-gudermannian-discrete-staircase (literature result; the reading is the book's MODEL):
        the outside angle ruler θ ↦ θ + Δθ with Δθ = θ₁ − θ* hits 90° in finitely many steps;
        the rapidity dη = dθ / cos θ gives η(θ) = ln tan(θ/2 + π/4), sin θ = tanh η, cos θ = sech η, η(θ*) ≈ 0.817;
        the staircase η_k = η(θ*) + k (Δη = 1) has θ_k = 2 arctan(e^{η_k}) − π/2 < 90° and gap 1 − tanh η_k > 0.
-     ch. 36, thm-ch36-taylor-tail-and-cayley-boundary (Lean, film.json "lean"):
+     ch. 35, thm-ch36-taylor-tail-and-cayley-boundary (Lean, film.json "lean"):
        CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line: ‖(s − 1)/s‖ = 1 ↔ Re s = 1/2.
        On screen (computed): the line Re s = c goes to the circle with centre 1 − 1/(2c) and radius 1/(2c), tangent
        to the unit circle at w = 1; its far point is 1 − 1/c, at distance 2 − 1/c from −1.
@@ -74,7 +74,7 @@ FILM.init.push(() => {
     if (r.short !== short) fail(`${gid} resolves to ${r.name}, expected ${short}`);
   }
 
-  /* 1. the cosine iterations (chapter 33) */
+  /* 1. the cosine iterations (chapter 34) */
   const th = RM.th;
   if (!near(Math.cos(th), th) || th.toFixed(3) !== '0.739') fail('θ*');
   if (rsN(-Math.sin(th)) !== '−0.674') fail('the slope at θ*');
@@ -95,7 +95,7 @@ FILM.init.push(() => {
   }
   if (RS_ROUND.slice(1, 4).map(v => v.toFixed(3)).join(' ') !== '0.544 0.656 0.702') fail('round values');
 
-  /* 2. the rapidity (chapter 36) */
+  /* 2. the rapidity (chapter 35) */
   for (let d = 0; d < 90; d += 0.5) {
     const t = d * RS_DEG, e = RM.eta(t);
     if (!near(Math.tanh(e), Math.sin(t), 1e-12) || !near(RM.sech(e), Math.cos(t), 1e-12) || !near(RM.gd(e), t, 1e-12)) fail(`tanh/sech/gd at ${d}°`);
@@ -161,7 +161,7 @@ function rsLean(x, y, short, a, size = 20) {
 }
 const RS_PX = 1010, RS_PY = 190, RS_PW = 790;           // the right-hand panel
 
-/* ---- chapter 33: the cobweb of x ↦ cos x ---- */
+/* ---- chapter 34: the cobweb of x ↦ cos x ---- */
 const RS_WEB = () => rsPlot(200, 210, 600, 560, 0, 1.1, 0, 1.1);
 function rsWeb(P, a, n) {
   /* n steps drawn, the fractional part animating the current one: (x_k, x_k) → (x_k, x_{k+1}) → (x_{k+1}, x_{k+1}) */
@@ -190,7 +190,7 @@ function rsWebBase(P, a) {
   txt('θ*', P.X(RM.th) + 16, P.Y(RM.th) - 14, { size: 26, fam: F.math, w: 700, c: C.white, a });
 }
 
-/* ---- chapter 36: the curve θ = gd(η) with its wall at 90° ---- */
+/* ---- chapter 35: the curve θ = gd(η) with its wall at 90° ---- */
 /* The staircase as a solid, with the objects of the lab page forgetting-rebirth-attractor (viz/forgetting-rebirth-
    attractor/model.js, QG_SAMSARA): the lit hyperboloid t² − x² − y² = 1 of unit rapidity vectors, cut open towards the
    viewer, inside the glass light cone t = √(x² + y²). The steps η_k = η(θ*) + k walk out along one meridian of the
@@ -365,8 +365,8 @@ SCENES.round = S => {
   txt('一轮 = 两次求值：', x + 530, y + 500, { size: 22, fam: F.zh, w: 700, c: C.white, a: q4 });
   txt('平稳，不是更快', x + 530, y + 534, { size: 22, fam: F.zh, w: 700, c: C.white, a: q4 });
   const q5 = Q(S, 4, 'apply existing results', 0.6) * a;
-  txt('application of existing results: example clauses 14, 21, 24', x + 32, y + 590, { size: 17, fam: F.mono, w: 700, c: C.argued, a: q5 });
-  txt('既有结果的应用：例 ex-ch33 第 14、21、24 项；小数为屏幕计算', x + 32, y + 620, { size: 17, fam: F.zh, w: 700, c: C.argued, a: q5 });
+  txt('application of existing results: §34.3 example, items 1–3', x + 32, y + 590, { size: 17, fam: F.mono, w: 700, c: C.argued, a: q5 });
+  txt('既有结果的应用：34.3 节例第 1–3 项；小数为屏幕计算', x + 32, y + 620, { size: 17, fam: F.zh, w: 700, c: C.argued, a: q5 });
 };
 
 /* ======================================================================= */

@@ -1,15 +1,15 @@
 /* Film · p = *p: pointers, page tables and 720° · p = *p：指针、页表与 720°
-   (book quantum-geometry, part X, chapters 37–39). Scenes for theme/film/engine.js.
+   (book quantum-geometry, chapters 36 and 38). Scenes for theme/film/engine.js.
 
    What the film shows, and on what footing:
-     REGRESS  a page table that is itself in memory needs another table to be read ........ model (chapter 38, MODEL)
+     REGRESS  a page table that is itself in memory needs another table to be read ........ model (chapter 36, MODEL)
      WALK     the chapter's N = 4 recursive page directory (ex-ch38-recursive-page-table-dereference): P at 0x1000,
               P[0] = 0x1000 (its own address), P[i] = addr T_i, T_1[j] = 0x7000 + 0x1000 j. The walk
               Walk(b, [i₁, …, i_L]) = Walk(Mem[b][i₁], [i₂, …]) is computed here; the paging scheme itself is a
               literature result (rem-ch38-x86-recursive-page-table-literature), so the scene is badged NUM.
      DIAG     (read beside the self-address loop, which meets the first theorem only when a whole row captures the
-              diagonal, as chapter 38 says) the diagonal d(f, g)(a) = f(g(a, a)) on a 4 × 4 table of values in Z/4 (computed here), and the two
-              Lean theorems of chapter 38 (thm-ch38-self-mapped-diagonal-fixed-point, also cited in chapter 39):
+              diagonal, as chapter 36 says) the diagonal d(f, g)(a) = f(g(a, a)) on a 4 × 4 table of values in Z/4 (computed here), and the two
+              Lean theorems of chapter 36 (thm-ch38-self-mapped-diagonal-fixed-point, also cited in chapter 38):
                 EscapeCount.diagonal_landing_fixed:          g a₀ = diagonal f g  →  f (g a₀ a₀) = g a₀ a₀
                 QualitativeEscape.self_application_fragment_package: if f has no fixed point, diagonal f h ∉ range h
                   for every table h (no finiteness assumed).
@@ -22,7 +22,7 @@
               self-sustaining-spinor-flow, from the same model (viz/self-sustaining-spinor-flow/model.js), its centre
               line the circle of z and the flag of ψ the lift w; labels fade where the band hides their point.
      SEAM     square roots chosen continuously every 30° (each the root nearest the last) come back reversed:
-              CircleDoubleCoverNoSection.no_continuous_global_section (same theorem box of chapter 39).
+              CircleDoubleCoverNoSection.no_continuous_global_section (same theorem box of chapter 38).
    On load, FILM.init recomputes every number printed on screen and checks the citations; any disagreement is pushed
    to window.FILM_ERRORS, which stops the render. */
 'use strict';
@@ -36,7 +36,7 @@ const PT_LEAN = {
 };
 
 /* ======================================================================= */
-/*                    the page directory of chapter 38 (N = 4)               */
+/*                    the page directory of chapter 36 (N = 4)               */
 /* ======================================================================= */
 const PT = (() => {
   const N = 4, P = 0x1000;

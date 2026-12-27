@@ -126,7 +126,7 @@ holds something no single side can see: the oriented volume spanned by the three
 For an ordered triple of unit Bloch vectors, let $u,v,t$ be the squared overlaps along its three successive edges. Given $z=x+iy$, put $S=1+2x$ and $w=x^2+y^2$. A triple with trace $z$ and labeled weights $(u,v,t)$ exists exactly when
 
 $$
-u,v,t\in[0,1],qquad u+v+t=S,qquad uvt=w.
+u,v,t\in[0,1],\qquad u+v+t=S,\qquad uvt=w.
 $$
 
 A triple with trace $z$ and prescribed first weight $u$ exists exactly when
@@ -147,7 +147,7 @@ $$
 Set $k=\sqrt{1-a^2}$. When $k>0$, place the first vector at the north pole and the second on a fixed meridian. The three vectors can be taken as
 
 $$
-(0,0,1),qquad(k,0,a),qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
+(0,0,1),\qquad(k,0,a),\qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
 $$
 
 The sum-of-squares identity makes the last vector a unit vector. The oriented volume is $d$, so the construction preserves the sign of $y$. For $k=0$, the identity forces $b=ac$ and $d=0$, and one can take the third vector to be $(\sqrt{1-c^2},0,c)$.

@@ -48,6 +48,14 @@ The five idempotent maps match the two kinds of assertion one can make about an 
 
 The table uses only one fact: $a\odot_4 a=a$ forces $a=0$ or $a=1$. Every integral domain has this property, since $a(a-1)=0$ has no other solutions. The classification therefore owes nothing to the three axes or the twelve bits, and it is not confined to the four-element field. This one property is exactly the condition under which it holds.
 
+Choose another cell and apply its map twice to see what this condition selects.
+
+::: {.viz src="omega-word-stream-lab" preset="second-pass" height="520"}
+**Only five of the sixteen cells have a second pass that moves no point.** Each cell on the left is a map $x\mapsto(a\odot_4x)\oplus b$, and its number counts the points that the second pass still moves. All five cyan cells show $0$. On the right the chosen map is applied twice. Here $a=0,b=2$. The first pass sends all four points to $2$, and the cyan arrow of the second pass stays in place (`NUM`; the criterion is [@thm-om-appd-idempotent-classification]).
+:::
+
+For the three axes together, see the [idempotent-projection card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=idempotent-125-flats-and-boolean-8-lattice&lang=en) of §38.59 in the companion volume. It draws each of the $125$ idempotent words as a projection on the $64$ lattice points.
+
 First widen the stage. Let $K$ be any ring with $1$, not necessarily commutative, and let $\mathcal I$ be an index set with one axis for each index. For $a,b\in K^{\mathcal I}$ the operation $P=(a,b)$ acts axis by axis as $T_P(x)=ax+b$, and composition is $(a,b)\star(c,d)=(ac,\;ad+b)$, so that again $T_{P\star Q}=T_P\circ T_Q$ ([`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)). Call $P$ an idempotent operation if $P\star P=P$, and call the elements of $K$ with $e^2=e$ **idempotent scalars**. The twelve-bit words of this chapter are the case $K=\mathbb F_4$ with three axes.
 
 ::: {.theorem #thm-om-appd-idempotent-classification title="A Criterion for Idempotent Axiswise Affine Operations" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff"}
@@ -77,6 +85,12 @@ In a field $e(e-1)=0$ has only the solutions $0$ and $1$. Taking $K=\mathbb F_4$
 $$
 4^3=64,\qquad 3\cdot4^2=48,\qquad 3\cdot4=12,\qquad 1.
 $$
+
+The film below starts by counting among the sixteen maps on one axis and ends with these $125$.
+
+::: {.film src="twice-is-the-same-as-once"}
+**Exactly five maps on one axis change nothing the second time, and three axes together give $125$.** The film first runs $x\mapsto0\odot_4x\oplus2$, $x\mapsto1\odot_4x\oplus1$ and $x\mapsto2\odot_4x\oplus0$ twice each; the second pass still moves $0$, $4$ and $3$ points. In the table of sixteen, the five cyan cells pass the two tests $a\odot_4a=a$ and $a\odot_4b=0$, and each of them either keeps the whole axis or pins it to a point. The five $5\times5$ slabs that follow show every choice on three axes, colored by the number of axes kept: $64$, $48$, $12$ and $1$ cells. The green label lights only for the criterion over a general ring ([@thm-om-appd-idempotent-classification]) and for the total count (part 2 of [@thm-om-appd-idempotent-count]). All other numbers are computed on screen (`NUM`).
+:::
 
 Having only the idempotent scalars $0$ and $1$ is weaker than being an integral domain. The ring $\mathbb Z/4\mathbb Z$ has the zero divisor $2$, but the squares of $0,1,2,3$ are $0,1,0,1$, so only $0$ and $1$ equal their own squares and the axiswise classification still holds. It fails for $\mathbb Z/6\mathbb Z$. Over $\mathbb Z/6\mathbb Z$ take $a=3$ and $b=2$. Then $a^2=9=3$ and $ab=6=0$, so $x\mapsto3x+2$ is an idempotent map that neither keeps the axis nor collapses it to a point; its image is the pair $\{2,5\}$ (`manual derivation`).
 
@@ -176,7 +190,7 @@ On one four-element axis, two idempotent assertions fail to share a point only w
 Whether or not a pair commutes, $P\star P=P$ and $P\star Q\star P=P\star Q$ always hold in $\mathcal E_{125}$. Semigroup theory calls a semigroup with these two properties a left regular band (`Literature`; K. S. Brown, “Semigroups, Rings, and Markov Chains,” *J. Theoret. Probab.* **13**(3), 871–938, 2000, [10.1023/A:1007822931408](https://doi.org/10.1023/A:1007822931408)).
 :::
 
-The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps (`manual derivation`: for $P=(a,b)$ and $Q=(a',b')$, $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$, and the first gives $ab'=aa'b'=0$ automatically). Two assertions with the same multiplier always meet this condition, as the parallel planes do. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
+The puzzle of the parallel planes is now solved. The empty set is not among the $125$ images, so no word can stand for the conjunction of two contradictory assertions. Composition then gives priority to the left, axis by axis: the left assertion decides every axis it pins, and the right one is heard only on the axes the left leaves free. Hence for two assertions, that is, two idempotent words $P$ and $Q$, $P\star Q=P$ exactly when $Q$ keeps every axis that $P$ keeps (`manual derivation`: for $P=(a,b)$ and $Q=(a',b')$, $P\star Q=P$ amounts to $aa'=a$ and $ab'=0$, and the first gives $ab'=aa'b'=0$ automatically). Two assertions with the same multiplier always meet this condition, as the parallel planes do. If the right assertion pins some further axis, the result is a third assertion: $1030=(16,6)$ asserts $x_1=2$ and $x_2=1$, while $1280\star1030=1028=(16,4)$ asserts $x_1=0$ and $x_2=1$. For full Boolean operations, all the assertions involved should share at least one point.
 
 ## 20.5 The Eight Assertions Through the Origin {#sec-om-appd-boolean-kernel}
 

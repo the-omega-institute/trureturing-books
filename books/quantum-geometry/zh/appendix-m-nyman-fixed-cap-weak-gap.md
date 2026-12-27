@@ -757,7 +757,7 @@ m=1-g,\qquad d=(1,-1)/\sqrt2 .
 $$
 深度 $u=m-g$ 和 $v=m+g$ 给出可行样本。记该样本的实际 Hessian 为 $H$，下确界为 $Q(\rho,t,0)$，则存在常数 $C\ge0$，使得
 $$
-0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,qquad
+0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,\qquad
 \left|\frac{g}{t z}-1\right|=\frac{|m-(1-t z)|}{t z}=\varepsilon .
 $$
 :::

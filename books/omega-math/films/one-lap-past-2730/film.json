@@ -1,0 +1,28 @@
+{
+  "title": "One Lap Past 2730",
+  "title_zh": "越过 2730 的那一圈",
+  "summary": "Add 777 and 2026 on five small clocks that never talk to each other, and put the remainders back together: 73. The true sum is 2803, one lap of 2730 further on. The clocks cannot see that lap, so it gets a limb of its own, and four limbs are enough for ten to the twelfth.",
+  "summary_zh": "把 777 加 2026 交给五只互不通气的小钟，再把余数拼回来，得到 73。真正的和是 2803，多走了 2730 一整圈。小钟看不见这一圈，于是另开一节来记；写下 10¹² 也只要四节。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-27",
+  "duration": "2:09",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · five residue rings of 2, 3, 5, 7 and 13 marks, the switch table and the reconstruction 19183 = 7 · 2730 + 73, a ruler with one lap marked, the four limbs of ten to the twelfth",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-math_one-lap-past-2730_720p_narrated.mp4",
+    "cover": "omega-math_one-lap-past-2730_cover.jpg"
+  }
+}

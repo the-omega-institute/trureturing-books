@@ -18,17 +18,17 @@ $$
 ## 压缩预解算子与正亏损
 
 ::: {.theorem #thm-ou-complete-resolvent-remainder title="完全希尔伯特空间上的压缩预解算子余项" lean="D5/S3/Quantum/Dynamics/ResolventCompression/CompleteResolventRemainder.compressed_resolvent_gram_remainder"}
-设 \(F:\mathcal H\to\mathcal E\) 为同一实或复数域上的完全希尔伯特空间之间的有界线性算子，满足 \(FF^*=1\)。设 \(S\) 为 \(\mathcal H\) 上的有界自伴算子，\(S\ge a1\) 且 \(a>0\)，取 \(u\ge0\)。定义
-\[
+设 $F:\mathcal H\to\mathcal E$ 为同一实或复数域上的完全希尔伯特空间之间的有界线性算子，满足 $FF^*=1$。设 $S$ 为 $\mathcal H$ 上的有界自伴算子，$S\ge a1$ 且 $a>0$，取 $u\ge0$。定义
+$$
 \begin{aligned}
 Q&=1-F^*F,&R&=(S+u1)^{-1},&R_{\mathcal E}&=(FSF^*+u1)^{-1},\\
 J&=QSF^*R_{\mathcal E},&D&=FRF^*-R_{\mathcal E}.
 \end{aligned}
-\]
-则 \(D=J^*RJ\)、\(0\le D\)，且 \(\|D\|\le\|QSF^*\|^2/(a+u)^3\)。
+$$
+则 $D=J^*RJ$、$0\le D$，且 $\|D\|\le\|QSF^*\|^2/(a+u)^3$。
 :::
 
-对概率窗取 \(F\) 为限制到单位窗的算子。其伴随是零延拓，\(F^*F=P\)。在定理中令 \(S=K_A+t1\)、\(a=t>0\)、\(u=0\)。此时 \(QF^*=0\)，因此越窗因子只含 \(K_A\)。窗外块 \(R_{QQ}(t)\) 取自全线逆算子。
+对概率窗取 $F$ 为限制到单位窗的算子。其伴随是零延拓，$F^*F=P$。在定理中令 $S=K_A+t1$、$a=t>0$、$u=0$。此时 $QF^*=0$，因此越窗因子只含 $K_A$。窗外块 $R_{QQ}(t)$ 取自全线逆算子。
 
 令 $K_A$ 为全实线上的角频率傅里叶乘子算子，符号为 $a_A(s)=\mathbf1_{\{s\ge0\}}e^{-2s/A}$。用 $P$ 表示到单位窗的正交投影，$Q=I-P$。在保留子空间上 $B=PK_AP=X_A$，而 $PK_A^\alpha P=X_{A/\alpha}$。记 $C=QK_AP$、$R_B(t)=(B+tI)^{-1}$，并以 $R_{QQ}(t)$ 表示全线预解算子 $(K_A+tI)^{-1}$ 的窗外块。所用的正余项有因式分解
 $$
@@ -44,270 +44,270 @@ $$
 
 ## 端点的对数深度 {#sec-ou-gaussian-tail-fractional-depth}
 
-在亏损态 \(\eta_A\) 的空间读出 \(u\) 下，令 \(d=1-|u|\)，\(U_A=\log(1/d)/\log A\)。当 \(A\to\infty\) 时，\(U_A\) 的分布函数在整条实线上一致趋于 \([0,1]\) 均匀分布的分布函数。共轭反射 \(f(u)\mapsto\overline{f(-u)}\) 保持亏损算子，在每个有限 \(A\) 上使每个给定深度集合的质量由两侧平分。
+在亏损态 $\eta_A$ 的空间读出 $u$ 下，令 $d=1-|u|$，$U_A=\log(1/d)/\log A$。当 $A\to\infty$ 时，$U_A$ 的分布函数在整条实线上一致趋于 $[0,1]$ 均匀分布的分布函数。共轭反射 $f(u)\mapsto\overline{f(-u)}$ 保持亏损算子，在每个有限 $A$ 上使每个给定深度集合的质量由两侧平分。
 
-设 \(S_q=\{u:d\le q\}\)，\(M_{S_q}\) 为相应的乘法投影。由比较态的空间律均匀及上述混合恒等式，得到
-\[
+设 $S_q=\{u:d\le q\}$，$M_{S_q}$ 为相应的乘法投影。由比较态的空间律均匀及上述混合恒等式，得到
+$$
 \frac{\operatorname{Tr}\bigl(M_{S_q}(\sigma_A-\rho_A)\bigr)}{\delta_A}
  =
 1-\min\!\left(1,\frac{\log(1/q)}{\log A}\right)-q+o(1),
 \qquad 0<q\le1 .
-\]
-误差对 \(q\) 一致。取 \(q=A^{-\theta}\) 且 \(0<\theta<1\)，两端条带合起来读出渐近比例 \(1-\theta\) 的领先概率差。对于随 \(A\) 变化的宽度 \(q_A\)，达到全部领先概率差恰好要求 \(q_A\to0\) 且 \(\log(1/q_A)=o(\log A)\)。
+$$
+误差对 $q$ 一致。取 $q=A^{-\theta}$ 且 $0<\theta<1$，两端条带合起来读出渐近比例 $1-\theta$ 的领先概率差。对于随 $A$ 变化的宽度 $q_A$，达到全部领先概率差恰好要求 $q_A\to0$ 且 $\log(1/q_A)=o(\log A)$。
 
-证明在距单端点 \(q\) 到 \(2q\) 的条带上按 \(q\) 缩放坐标。若 \(q\to0\) 且 \(Aq\to\infty\)，频率乘子趋于正频率投影，空间窗趋于半直线。用光滑截断控制越窗核及交换子，在每个固定 \(t>0\) 上得到局部预解算子余项的 Hilbert–Schmidt 范数平方极限。积分取 \(t\ge\varepsilon>0\) 时，外侧深度是内侧深度两倍的各条带得到同一个极限质量。先固定 \(\varepsilon\) 对条带计数，再令 \(\varepsilon\downarrow0\) 并控制略去的迹，最后由总迹系数归一化，即得上述均匀分布。 [对数深度的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7581606832)
+证明在距单端点 $q$ 到 $2q$ 的条带上按 $q$ 缩放坐标。若 $q\to0$ 且 $Aq\to\infty$，频率乘子趋于正频率投影，空间窗趋于半直线。用光滑截断控制越窗核及交换子，在每个固定 $t>0$ 上得到局部预解算子余项的 Hilbert–Schmidt 范数平方极限。积分取 $t\ge\varepsilon>0$ 时，外侧深度是内侧深度两倍的各条带得到同一个极限质量。先固定 $\varepsilon$ 对条带计数，再令 $\varepsilon\downarrow0$ 并控制略去的迹，最后由总迹系数归一化，即得上述均匀分布。 [对数深度的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7581606832)
 
-## 阶数 \(1\) 处的态差导数 {#sec-ou-gaussian-tail-order-one-derivative}
+## 阶数 $1$ 处的态差导数 {#sec-ou-gaussian-tail-order-one-derivative}
 
-在任一固定紧区间 \(\mathcal I\subset(0,2)\) 上，可将正亏损写成同一个连续族。记 \(K=K_A\)，\(B=X_A\)，并令
-\[
+在任一固定紧区间 $\mathcal I\subset(0,2)$ 上，可将正亏损写成同一个连续族。记 $K=K_A$，$B=X_A$，并令
+$$
 G_r=\frac{PK^rP-B^r}{r-1}\quad(r\ne1),
 \qquad
 G_1=P(K\log K)P-B\log B .
-\]
-两侧的幂积分以及 \(r=1\) 的对数积分都给出 \(G_r=k(r)\int_0^\infty t^r\Delta_A(t)\,dt\)。这里 \(\Delta_A(t)=P(K+tI)^{-1}P-(B+tI)^{-1}\) 作用于保留子空间，\(k(r)=\sin(\pi(r-1))/(\pi(r-1))\)，\(k(1)=1\)。归一化的 \(G_r\) 仍给出均匀对数深度极限，且分布函数的误差对阶数和深度一致。
+$$
+两侧的幂积分以及 $r=1$ 的对数积分都给出 $G_r=k(r)\int_0^\infty t^r\Delta_A(t)\,dt$。这里 $\Delta_A(t)=P(K+tI)^{-1}P-(B+tI)^{-1}$ 作用于保留子空间，$k(r)=\sin(\pi(r-1))/(\pi(r-1))$，$k(1)=1$。归一化的 $G_r$ 仍给出均匀对数深度极限，且分布函数的误差对阶数和深度一致。
 
-将 \(\rho_A,\sigma_A\) 中的 \(\alpha\) 替换为 \(r\)，记为 \(\rho_r,\sigma_r\)。在每个固定 \(A\) 上，\((\sigma_r-\rho_r)/(r-1)\) 有迹范数极限
-\[
+将 $\rho_A,\sigma_A$ 中的 $\alpha$ 替换为 $r$，记为 $\rho_r,\sigma_r$。在每个固定 $A$ 上，$(\sigma_r-\rho_r)/(r-1)$ 有迹范数极限
+$$
 D_1=\left.\frac{d}{dr}(\sigma_r-\rho_r)\right|_{r=1}
    =\frac{G_1-e_1\sigma_1}{A/(2\pi)},
 \qquad e_1=\operatorname{Tr}(G_1).
-\]
-在 \(r=1\) 时两态相同。它们的有符号差的导数满足
-\[
+$$
+在 $r=1$ 时两态相同。它们的有符号差的导数满足
+$$
 \frac12\|D_1\|_1\sim\frac{\pi}{6}\frac{\log A}{A}.
-\]
-宽度 \(1/\log A\) 的两端条带达到这个领先值。精确的熵恒等式是 \(e_1/(A/(2\pi))=S_1(A)-\log(A/(2\pi))-1\)。因此空间测量读出的领先系数也出现在冯·诺依曼熵的修正项中。 [跨越阶数一的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7583089487)
+$$
+宽度 $1/\log A$ 的两端条带达到这个领先值。精确的熵恒等式是 $e_1/(A/(2\pi))=S_1(A)-\log(A/(2\pi))-1$。因此空间测量读出的领先系数也出现在冯·诺依曼熵的修正项中。 [跨越阶数一的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7583089487)
 
-## 从两侧趋近阶数 \(2\) {#sec-ou-gaussian-tail-order-two-bridge}
+## 从两侧趋近阶数 $2$ {#sec-ou-gaussian-tail-order-two-bridge}
 
-令 \(h=r-2\)，记平方亏损为 \(G_2=C^*C\)，并写 \(e_i=\operatorname{Tr}(G_i)\)（\(i=1,2\)）。平方亏损是大 \(t\) 时 \(t^3\Delta_A(t)\) 的迹范数极限。把这项从积分中提取出来，得到同一条两侧界
-\[
+令 $h=r-2$，记平方亏损为 $G_2=C^*C$，并写 $e_i=\operatorname{Tr}(G_i)$（$i=1,2$）。平方亏损是大 $t$ 时 $t^3\Delta_A(t)$ 的迹范数极限。把这项从积分中提取出来，得到同一条两侧界
+$$
   \|G_{2+h}-G_2\|_1\le |h|(2e_1+16e_2),
   \qquad |h|\le \tfrac12 .
-\]
-小 \(t\) 部分由阶数 \(1\) 的正积分控制，大 \(t\) 部分由 \(\|t^3\Delta_A(t)-G_2\|_1\le 3e_2/t\) 控制。由于 \(e_1,e_2\) 同为 \(\log A\) 阶，归一化亏损在阶数 \(2\) 附近相差 \(O(|h|)\) 的迹范数。结合[平方亏损的深度律](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)，任一固定 \([a,2]\)（\(0<a\le2\)）上的对数深度分布函数一致趋于均匀分布。
+$$
+小 $t$ 部分由阶数 $1$ 的正积分控制，大 $t$ 部分由 $\|t^3\Delta_A(t)-G_2\|_1\le 3e_2/t$ 控制。由于 $e_1,e_2$ 同为 $\log A$ 阶，归一化亏损在阶数 $2$ 附近相差 $O(|h|)$ 的迹范数。结合[平方亏损的深度律](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)，任一固定 $[a,2]$（$0<a\le2$）上的对数深度分布函数一致趋于均匀分布。
 
-对任意 \(r(A)\to2\)，包括从 \(2\) 上方趋近，\(G_r/e_r\) 的有符号深度读出有同一极限。若 \(S_A\) 是两端宽为 \(1/\log A\) 的条带并集，则
-\[
+对任意 $r(A)\to2$，包括从 $2$ 上方趋近，$G_r/e_r$ 的有符号深度读出有同一极限。若 $S_A$ 是两端宽为 $1/\log A$ 的条带并集，则
+$$
   \operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
   \sim \tfrac12\|\sigma_r-\rho_r\|_1
   \sim \frac{2}{\pi}\frac{\log A}{A}.
-\]
-这里 \(\rho_r,\sigma_r\) 均为量子态。上方阶数的论证用迹范数同时控制亏损算子的正负部分。 [跨越阶数二的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)
+$$
+这里 $\rho_r,\sigma_r$ 均为量子态。上方阶数的论证用迹范数同时控制亏损算子的正负部分。 [跨越阶数二的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)
 
 ## 固定阶数大于二 {#sec-ou-gaussian-tail-fixed-above-two}
 
-固定 \(r>2\)，沿用相同的单位窗算子、态和先取截断极限的约定。记 \(E_r=PK_A^rP-B^r=(r-1)G_r\)，\(E_2=C^*C\)。定义
-\[
+固定 $r>2$，沿用相同的单位窗算子、态和先取截断极限的约定。记 $E_r=PK_A^rP-B^r=(r-1)G_r$，$E_2=C^*C$。定义
+$$
 h_r(x)=\frac{1-x^{r-1}}{1-x},\qquad h_r(1)=r-1,\qquad
 c_r=\int_0^1 h_r(s)\,ds .
-\]
+$$
 书面证明给出正算子逼近
-\[
+$$
 \left\|E_r-h_r(B)^{1/2}E_2h_r(B)^{1/2}\right\|_1=o(\log A).
-\]
-因此负部分的迹为 \(o(\log A)\)。把 \(E_r\) 除以其迹，所得有符号空间测度的对数深度累积分布仍一致趋于 \([0,1]\) 上的均匀分布。共轭反射仍使每个深度集合的质量在两侧精确平分。
+$$
+因此负部分的迹为 $o(\log A)$。把 $E_r$ 除以其迹，所得有符号空间测度的对数深度累积分布仍一致趋于 $[0,1]$ 上的均匀分布。共轭反射仍使每个深度集合的质量在两侧精确平分。
 
-两端宽为 \(1/\log A\) 的条带并集 \(S_A\) 满足
-\[
+两端宽为 $1/\log A$ 的条带并集 $S_A$ 满足
+$$
 \operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
 \sim \tfrac12\|\sigma_r-\rho_r\|_1
 \sim\frac{r c_r}{\pi}\frac{\log A}{A}.
-\]
-例如 \(r=3\) 时 \(c_3=3/2\)，领先系数为 \(9/(2\pi)\)。
+$$
+例如 $r=3$ 时 $c_3=3/2$，领先系数为 $9/(2\pi)$。
 
 两个已冻结的 Hilbert–Schmidt 乘积结论是迹范数估计的基础。把越窗映射零延拓，便可视为同一完备复 Hilbert 空间上的自映射。
 
 ::: {.theorem #thm-ou-gaussian-hs-product-class title="Hilbert–Schmidt 乘积是迹类算子" lean="D5/S3/Quantum/Analysis/TraceClass/GeneralProduct.isTraceClass_mul_of_isHilbertSchmidt"}
-若 \(R,S\) 是完备复 Hilbert 空间上的 Hilbert–Schmidt 算子，则 \(RS\) 是迹类算子。
+若 $R,S$ 是完备复 Hilbert 空间上的 Hilbert–Schmidt 算子，则 $RS$ 是迹类算子。
 :::
 
 ::: {.theorem #thm-ou-gaussian-hs-product-bound title="Hilbert–Schmidt 乘积的迹范数界" lean="D5/S3/Quantum/Analysis/TraceClass/IdealNorm.traceNorm_mul_le_of_isHilbertSchmidt"}
-设 \(R,S\) 是完备复 Hilbert 空间上的 Hilbert–Schmidt 算子，且 \(RS\) 是迹类算子。对任意 Hilbert 基 \((b_i)\)，
-\[
+设 $R,S$ 是完备复 Hilbert 空间上的 Hilbert–Schmidt 算子，且 $RS$ 是迹类算子。对任意 Hilbert 基 $(b_i)$，
+$$
 \|RS\|_1\le \left(\sum_i\|Rb_i\|^2\right)^{1/2}\left(\sum_i\|Sb_i\|^2\right)^{1/2}.
-\]
+$$
 :::
 
 ::: {.theorem #thm-ou-complete-trace-power-defect title="压缩幂亏损的迹范数界" lean="D5/S3/Quantum/Dynamics/PowerCompression/CompleteTracePowerDefect.compressed_power_defect_traceNorm_le"}
-设 \(P\) 为完备复 Hilbert 空间上的正交投影，\(S=S^*\)、\(\|S\|\le1\)，越窗算子 \(L=(1-P)SP\) 是 Hilbert–Schmidt 算子。任取 Hilbert 基 \((b_i)\) 和整数 \(n\ge0\)，算子 \(D_n\) 是迹类并满足
-\[
+设 $P$ 为完备复 Hilbert 空间上的正交投影，$S=S^*$、$\|S\|\le1$，越窗算子 $L=(1-P)SP$ 是 Hilbert–Schmidt 算子。任取 Hilbert 基 $(b_i)$ 和整数 $n\ge0$，算子 $D_n$ 是迹类并满足
+$$
 D_n=PS^nP-(PSP)^nP,\qquad
 \|D_n\|_1\le\binom n2\sum_i\|L b_i\|^2.
-\]
+$$
 :::
 
-当 \(n=0\) 时，角域中的恒等算子零延拓为 \(P\)，故亏损为零。正阶幂中末尾的 \(P\) 可省略。对于下文二项级数，取 \(S=1-K_A\)，则 \(L=-C\)，而 \(PSP\) 在窗内等于 \(1-B\)。压缩幂亏损零延拓到全空间时保留迹范数，因此每个整数阶项都有统一的二项系数界。
+当 $n=0$ 时，角域中的恒等算子零延拓为 $P$，故亏损为零。正阶幂中末尾的 $P$ 可省略。对于下文二项级数，取 $S=1-K_A$，则 $L=-C$，而 $PSP$ 在窗内等于 $1-B$。压缩幂亏损零延拓到全空间时保留迹范数，因此每个整数阶项都有统一的二项系数界。
 
-证明首先利用幂的越窗核 \(C_n=QK_A^nP\) 与 \(C\) 的 Hilbert–Schmidt 差一致有界。逐幂压缩的递推式得到多项式亏损的迹范数逼近，二项级数则推广到每个固定实数 \(r>2\)。采用正平方亏损的多项式加权逼近，再用局部越窗核与交换子的 Hilbert–Schmidt 极限，对二倍深度条带计数即可得到深度分布。平方亏损的总迹计算沿用[平方态](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)中的冻结平方核积分。 [固定高阶的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
+证明首先利用幂的越窗核 $C_n=QK_A^nP$ 与 $C$ 的 Hilbert–Schmidt 差一致有界。逐幂压缩的递推式得到多项式亏损的迹范数逼近，二项级数则推广到每个固定实数 $r>2$。采用正平方亏损的多项式加权逼近，再用局部越窗核与交换子的 Hilbert–Schmidt 极限，对二倍深度条带计数即可得到深度分布。平方亏损的总迹计算沿用[平方态](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)中的冻结平方核积分。 [固定高阶的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
 
 ## 谱区间与端点深度的联合分布 {#sec-ou-gaussian-tail-spectral-depth}
 
-沿用固定实阶数 \(r>2\)，制备态 \(H_r/\operatorname{Tr}(H_r)\)，其中 \(H_r=h_r(B)^{1/2}E_2h_r(B)^{1/2}\) 是上一节的正算子逼近。取 \([0,1]\) 上固定的有限不交区间划分 \((J_k)\)，记 \(F_k=\mathbf1_{J_k}(B)\)。先用 Lüders 测量读取所属的谱区间，得到结果 \(k\) 时的未归一化态为 \(F_kH_rF_k/\operatorname{Tr}(H_r)\)。再读出端点侧别 \(\varepsilon\) 与深度 \(U_A\)。
+沿用固定实阶数 $r>2$，制备态 $H_r/\operatorname{Tr}(H_r)$，其中 $H_r=h_r(B)^{1/2}E_2h_r(B)^{1/2}$ 是上一节的正算子逼近。取 $[0,1]$ 上固定的有限不交区间划分 $(J_k)$，记 $F_k=\mathbf1_{J_k}(B)$。先用 Lüders 测量读取所属的谱区间，得到结果 $k$ 时的未归一化态为 $F_kH_rF_k/\operatorname{Tr}(H_r)$。再读出端点侧别 $\varepsilon$ 与深度 $U_A$。
 
-记 \(S_{\varepsilon,t}=\{u:\operatorname{side}(u)=\varepsilon,\ U_A(u)\le t\}\)，并令 \(F(t)=\min(1,\max(0,t))\)。书面证明给出
-\[
+记 $S_{\varepsilon,t}=\{u:\operatorname{side}(u)=\varepsilon,\ U_A(u)\le t\}$，并令 $F(t)=\min(1,\max(0,t))$。书面证明给出
+$$
 \frac{\operatorname{Tr}(M_{S_{\varepsilon,t}}F_kH_rF_k)}{\operatorname{Tr}H_r}
 \longrightarrow \frac{F(t)}{2c_r}\int_{J_k}h_r(s)\,ds,
-\]
-且对 \(t\in\mathbb R\) 一致收敛。极限中的谱区间、侧别和对数深度相互独立。谱区间的权重由密度 \(h_r(s)/c_r\) 决定，两侧的概率各为 \(1/2\)。当 \(r=3\) 时，谱的下半区间和上半区间的极限概率分别为 \(5/12\) 和 \(7/12\)。
+$$
+且对 $t\in\mathbb R$ 一致收敛。极限中的谱区间、侧别和对数深度相互独立。谱区间的权重由密度 $h_r(s)/c_r$ 决定，两侧的概率各为 $1/2$。当 $r=3$ 时，谱的下半区间和上半区间的极限概率分别为 $5/12$ 和 $7/12$。
 
-对实系数多项式 \(p\)，在 \(q\to0\)、\(Aq\to\infty\) 时，单侧距端点 \(q\) 至 \(2q\) 的深度条带的未归一化质量趋于 \((\log 2)/(4\pi^2)\int_0^1p(s)^2\,ds\)。将多项式 \(-s(1-s)p(s)^2\) 代入固定多项式的压缩迹公式，即可确定该系数。对任意多项式权重应用同一迹公式可知，正谱测度 \(J\mapsto\operatorname{Tr}(E_2\mathbf1_J(B))/\log A\) 弱收敛到 \(ds/(2\pi^2)\)，其极限在区间端点处的质量为零。利用端点附近的连续截断和 Hilbert–Schmidt 乘积估计，可将一致深度极限推广至每个精确的谱区间。
+对实系数多项式 $p$，在 $q\to0$、$Aq\to\infty$ 时，单侧距端点 $q$ 至 $2q$ 的深度条带的未归一化质量趋于 $(\log 2)/(4\pi^2)\int_0^1p(s)^2\,ds$。将多项式 $-s(1-s)p(s)^2$ 代入固定多项式的压缩迹公式，即可确定该系数。对任意多项式权重应用同一迹公式可知，正谱测度 $J\mapsto\operatorname{Tr}(E_2\mathbf1_J(B))/\log A$ 弱收敛到 $ds/(2\pi^2)$，其极限在区间端点处的质量为零。利用端点附近的连续截断和 Hilbert–Schmidt 乘积估计，可将一致深度极限推广至每个精确的谱区间。
 
-以 \(E_r/\operatorname{Tr}(E_r)\) 作有符号迹配对，得到相同的联合极限。对谱区间、侧别和深度的任意绝对值不超过一的有界实函数，相应的顺序测量算子的算子范数不超过一。根据[已冻结的迹配对不等式](appendix-h-gaussian-airy-operator.md#thm-ou-gaussian-tail-airy-trace-pairing)，有符号读出与制备态读出之间的差至多为 \(2\|E_r-H_r\|_1/\operatorname{Tr}(E_r)=o(1)\)，并且对上述函数一致成立。[联合分布的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9721#issuecomment-7593310926)
+以 $E_r/\operatorname{Tr}(E_r)$ 作有符号迹配对，得到相同的联合极限。对谱区间、侧别和深度的任意绝对值不超过一的有界实函数，相应的顺序测量算子的算子范数不超过一。根据[已冻结的迹配对不等式](appendix-h-gaussian-airy-operator.md#thm-ou-gaussian-tail-airy-trace-pairing)，有符号读出与制备态读出之间的差至多为 $2\|E_r-H_r\|_1/\operatorname{Tr}(E_r)=o(1)$，并且对上述函数一致成立。[联合分布的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9721#issuecomment-7593310926)
 
 ## 分箱记录的全变差极限 {#sec-ou-gaussian-tail-depth-variation}
 
-对相同的固定有限谱区间划分，上一节的联合极限可以加强为全变差范数收敛。这里 \(\|\nu\|_{\mathrm{var}}=\sup_{|f|\le1}|\int f\,d\nu|\)，上确界取遍相应的有界可测实函数。记正逼近制备态的记录为 \(\mathbb P_A\)，归一化幂亏损的有符号记录为 \(\mathbb S_A\)。极限乘积记录 \(\Pi\) 的各分量为
-\[
+对相同的固定有限谱区间划分，上一节的联合极限可以加强为全变差范数收敛。这里 $\|\nu\|_{\mathrm{var}}=\sup_{|f|\le1}|\int f\,d\nu|$，上确界取遍相应的有界可测实函数。记正逼近制备态的记录为 $\mathbb P_A$，归一化幂亏损的有符号记录为 $\mathbb S_A$。极限乘积记录 $\Pi$ 的各分量为
+$$
 \Pi(k,\varepsilon,V)=\frac{\int_{J_k}h_r(s)\,ds}{2c_r}\,|V\cap[0,1]|,
-\]
-其中 \(|\cdot|\) 为 Lebesgue 测度。则
-\[
+$$
+其中 $|\cdot|$ 为 Lebesgue 测度。则
+$$
 \|\mathbb P_A-\Pi\|_{\mathrm{var}}\to0,
 \qquad \|\mathbb S_A-\Pi\|_{\mathrm{var}}\to0.
-\]
-因此，即使深度测试函数随 \(A\) 变化，该极限也控制每个有界测试。
+$$
+因此，即使深度测试函数随 $A$ 变化，该极限也控制每个有界测试。
 
-在重新缩放的半直线模型中，实系数多项式 \(p\) 加权的越窗算子的局部迹测度在正伸缩下不变。取对数便得到平移不变的局部有限测度。用向内坐标 \(x\) 表示，其密度为
-\[
+在重新缩放的半直线模型中，实系数多项式 $p$ 加权的越窗算子的局部迹测度在正伸缩下不变。取对数便得到平移不变的局部有限测度。用向内坐标 $x$ 表示，其密度为
+$$
 \frac{1}{4\pi^2}\left(\int_0^1p(s)^2\,ds\right)\frac{dx}{x}.
-\]
+$$
 每个缩放条带内的整个局部越窗算子在 Hilbert–Schmidt 范数下收敛，因此其 Gram 算子在迹范数下收敛，并控制条带内所有可测子集。对内部深度条带求和，以总质量控制剩余部分，再应用谱截断逼近，就得到全变差极限。
 
-若将固定分箱换成逐个谱值的测量，则出现一个精确的阻碍。有限窗的压缩算子是紧算子，因而精确谱读出只有可数支撑。连续的极限谱密度在该支撑上的质量为零。在归一化记录有定义的每个有限宽度上，逐个谱值的记录与连续乘积测度的全变差距离均为 \(2\)。对有符号亏损记录也成立，因为标量谱 Jensen 不等式保证每个单独特征空间上的亏损压缩非负。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9735#issuecomment-7595197984)
+若将固定分箱换成逐个谱值的测量，则出现一个精确的阻碍。有限窗的压缩算子是紧算子，因而精确谱读出只有可数支撑。连续的极限谱密度在该支撑上的质量为零。在归一化记录有定义的每个有限宽度上，逐个谱值的记录与连续乘积测度的全变差距离均为 $2$。对有符号亏损记录也成立，因为标量谱 Jensen 不等式保证每个单独特征空间上的亏损压缩非负。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9735#issuecomment-7595197984)
 
 ## 反转两次区间测量的顺序 {#sec-ou-gaussian-tail-reverse-depth}
 
-沿用 \(r>2\)、固定有限谱区间划分与正算子态 \(T=H_r/\operatorname{Tr}H_r\)。记 \(F=\mathbf1_J(B)\) 为谱区间投影，\(M=M_{\{\operatorname{side}=\varepsilon,\ U_A\in V\}}\) 为空间侧别及深度区间 \(V\) 对应的投影。两次 Lüders 投影在先测谱区间时给出分支算子 \(MFTFM\)，在先测空间区间时给出 \(FMTMF\)。两者的迹权重有相同的渐近值
-\[
+沿用 $r>2$、固定有限谱区间划分与正算子态 $T=H_r/\operatorname{Tr}H_r$。记 $F=\mathbf1_J(B)$ 为谱区间投影，$M=M_{\{\operatorname{side}=\varepsilon,\ U_A\in V\}}$ 为空间侧别及深度区间 $V$ 对应的投影。两次 Lüders 投影在先测谱区间时给出分支算子 $MFTFM$，在先测空间区间时给出 $FMTMF$。两者的迹权重有相同的渐近值
+$$
 \frac{1}{2c_r}\left(\int_J h_r(s)\,ds\right)|V\cap[0,1]|+o(1).
-\]
-该误差对两侧及所有深度区间一致成立，包括端点随 \(A\) 变化的区间。深度区间数量固定时，两种有限记录趋于相同的乘积分布。端点变化时，乘积分布的权重采用当前宽度对应的区间。
+$$
+该误差对两侧及所有深度区间一致成立，包括端点随 $A$ 变化的区间。深度区间数量固定时，两种有限记录趋于相同的乘积分布。端点变化时，乘积分布的权重采用当前宽度对应的区间。
 
-令 \(X=C h_r(B)^{1/2}\)，于是 \(H_r=X^*X\)。书面证明得到加权交换子估计
-\[
+令 $X=C h_r(B)^{1/2}$，于是 $H_r=X^*X$。书面证明得到加权交换子估计
+$$
 \|X[M,F]\|_2=o(\sqrt{\log A}).
-\]
-对每个累积深度截断作光滑逼近，可使其 \(1/2\) 阶分数 Sobolev 半范数一致有界。Cauchy 核由此控制光滑截断与 \(B\) 的 Hilbert–Schmidt 交换子。精确截断与光滑截断的差支撑在数量有界的深度条带及内部区域。结合局部越窗估计、多项式逼近与谱边界截断，便得到对 \(V\) 一致成立的上述估计。
+$$
+对每个累积深度截断作光滑逼近，可使其 $1/2$ 阶分数 Sobolev 半范数一致有界。Cauchy 核由此控制光滑截断与 $B$ 的 Hilbert–Schmidt 交换子。精确截断与光滑截断的差支撑在数量有界的深度条带及内部区域。结合局部越窗估计、多项式逼近与谱边界截断，便得到对 $V$ 一致成立的上述估计。
 
-利用 \(XMF\) 与 \(XFM\) 的 Gram 算子，通过 Hilbert–Schmidt 乘积的迹范数界，可进一步得到
-\[
+利用 $XMF$ 与 $XFM$ 的 Gram 算子，通过 Hilbert–Schmidt 乘积的迹范数界，可进一步得到
+$$
 \|FMTMF-MFTFM\|_1=o(1).
-\]
-以 \(T=E_r/\operatorname{Tr}E_r\) 作有符号输入时也成立。分支算子保留各自的结果权重。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9747#issuecomment-7596609215)
+$$
+以 $T=E_r/\operatorname{Tr}E_r$ 作有符号输入时也成立。分支算子保留各自的结果权重。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9747#issuecomment-7596609215)
 
 ## 不读取谱区间测量结果时的态扰动 {#sec-ou-gaussian-tail-unread-spectral-pinching}
 
-将 \([0,1]\) 划分为 \(m_A\) 个不交区间 \(J_k\)，令 \(F_k=\mathbf1_{J_k}(B)\)。读出所属区间后丢弃测量结果，对算子的作用是 \(\Pi_A(X)=\sum_k F_k X F_k\)。此映射保持迹并压缩迹范数，且精确保留 \(B\) 的谱边缘分布。
+将 $[0,1]$ 划分为 $m_A$ 个不交区间 $J_k$，令 $F_k=\mathbf1_{J_k}(B)$。读出所属区间后丢弃测量结果，对算子的作用是 $\Pi_A(X)=\sum_k F_k X F_k$。此映射保持迹并压缩迹范数，且精确保留 $B$ 的谱边缘分布。
 
 ::: {.theorem #thm-ou-complete-finite-pinching title="有限正交压缩的迹范数界" lean="D5/S3/Quantum/Analysis/TraceClass/FinitePinching.norm_sum_compress_eq_and_le"}
-设 \(X\) 是完备复 Hilbert 空间上的任意迹类算子，\((F_k)\) 是有限族两两正交的自伴投影。各压缩块及其有限和均为迹类，且
-\[
+设 $X$ 是完备复 Hilbert 空间上的任意迹类算子，$(F_k)$ 是有限族两两正交的自伴投影。各压缩块及其有限和均为迹类，且
+$$
 \left\|\sum_{k}F_k X F_k\right\|_1
 =\sum_k\|F_k X F_k\|_1\le\|X\|_1.
-\]
+$$
 :::
 
 该定理允许投影族不覆盖整个空间，也允许空族。对这里的谱区间划分，各投影之和为恒等算子，因此也由迹的循环性得到保迹性。
 
-记 \(T_2=E_2/\operatorname{Tr}E_2\)、\(\nu_A(J)=\operatorname{Tr}(T_2\mathbf1_J(B))\)，并定义
-\[
+记 $T_2=E_2/\operatorname{Tr}E_2$、$\nu_A(J)=\operatorname{Tr}(T_2\mathbf1_J(B))$，并定义
+$$
 d_A=\sup_{0\le s\le1}|\nu_A([0,s])-s|,\qquad
 \epsilon_A=\|[B,T_2]\|_1.
-\]
-前面的谱测度极限给出 \(d_A\to0\)，越窗核差的 Hilbert–Schmidt 界给出 \(\epsilon_A=O((\log A)^{-1/2})\)。令 \(N_\delta\) 为所有区间端点及 \(0,1\) 的闭 \(\delta\) 邻域在 \([0,1]\) 中的并集。书面证明得到常数 \(M<\infty\)，使每个 \(\delta>0\) 均满足
-\[
+$$
+前面的谱测度极限给出 $d_A\to0$，越窗核差的 Hilbert–Schmidt 界给出 $\epsilon_A=O((\log A)^{-1/2})$。令 $N_\delta$ 为所有区间端点及 $0,1$ 的闭 $\delta$ 邻域在 $[0,1]$ 中的并集。书面证明得到常数 $M<\infty$，使每个 $\delta>0$ 均满足
+$$
 \|\Pi_A(T_2)-T_2\|_1\le 4\sqrt{\nu_A(N_\delta)}+2M\epsilon_A/\delta.
-\]
-对 \(e^{itB}T_2e^{-itB}\) 作频域支撑受限的正概率平均，可去掉谱间距超过 \(\delta\) 的矩阵元，代价至多 \(M\epsilon_A/\delta\)。再移去所有端点邻域的谱投影，剩余不同区间之间的矩阵元为零。Hilbert–Schmidt 乘积界控制移去端点邻域所造成的迹范数误差。
+$$
+对 $e^{itB}T_2e^{-itB}$ 作频域支撑受限的正概率平均，可去掉谱间距超过 $\delta$ 的矩阵元，代价至多 $M\epsilon_A/\delta$。再移去所有端点邻域的谱投影，剩余不同区间之间的矩阵元为零。Hilbert–Schmidt 乘积界控制移去端点邻域所造成的迹范数误差。
 
-由 \(\nu_A(N_\delta)\le\min\{1,2(2m_A+2)(\delta+d_A)\}\)，只要 \(m_A=o(\sqrt{\log A})\) 且 \(m_A d_A\to0\)，上述迹范数趋于零，且与端点的选择无关。特别地，任意固定数量的谱区间均可随 \(A\) 移动。因 \(h_r(B)^{1/2}\) 与所有谱投影交换，正逼近态 \(H_r/\operatorname{Tr}H_r\) 也有此性质。再由 \(\|E_r-H_r\|_1=o(\log A)\) 及迹范数压缩性，结论推广到有符号算子 \(E_r/\operatorname{Tr}E_r\)（固定 \(r>2\)）。
+由 $\nu_A(N_\delta)\le\min\{1,2(2m_A+2)(\delta+d_A)\}$，只要 $m_A=o(\sqrt{\log A})$ 且 $m_A d_A\to0$，上述迹范数趋于零，且与端点的选择无关。特别地，任意固定数量的谱区间均可随 $A$ 移动。因 $h_r(B)^{1/2}$ 与所有谱投影交换，正逼近态 $H_r/\operatorname{Tr}H_r$ 也有此性质。再由 $\|E_r-H_r\|_1=o(\log A)$ 及迹范数压缩性，结论推广到有符号算子 $E_r/\operatorname{Tr}E_r$（固定 $r>2$）。
 
 原来的两宽度态差满足
-\[
+$$
 \|\Pi_A(\sigma_r-\rho_r)-(\sigma_r-\rho_r)\|_1=o(\log A/A),
-\]
-因为 \(\Pi_A\) 精确固定 \(B^r\)，而 \(\operatorname{Tr}(PK_A^rP)=A/(2\pi r)\)。因此原有迹距离及端点条带测量的领先系数保持不变。
+$$
+因为 $\Pi_A$ 精确固定 $B^r$，而 $\operatorname{Tr}(PK_A^rP)=A/(2\pi r)$。因此原有迹距离及端点条带测量的领先系数保持不变。
 
-对于抽象的近似交换态和连续极限谱测度，任意精细谱划分会有实质障碍。取 \(2n\) 个均匀中点谱值，将每对相邻基向量的等权叠加态以权重 \(1/n\) 混合。交换子的迹范数为 \(1/(2n)\)，谱累积分布误差为 \(1/(4n)\)。把每对拆成两个区间会造成恰为 \(1\) 的迹范数扰动。对二进制细分序列，固定的两个 Borel 集也能拆开这些对。此反例确定了抽象前提的适用边界。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9785#issuecomment-7601891289)
+对于抽象的近似交换态和连续极限谱测度，任意精细谱划分会有实质障碍。取 $2n$ 个均匀中点谱值，将每对相邻基向量的等权叠加态以权重 $1/n$ 混合。交换子的迹范数为 $1/(2n)$，谱累积分布误差为 $1/(4n)$。把每对拆成两个区间会造成恰为 $1$ 的迹范数扰动。对二进制细分序列，固定的两个 Borel 集也能拆开这些对。此反例确定了抽象前提的适用边界。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9785#issuecomment-7601891289)
 
 ## 空间深度测量的精确分辨率阈值 {#sec-ou-gaussian-tail-sharp-spatial-pinching}
 
-固定实阶数 \(r\ge2\)，沿用先取高斯截断极限的约定。对单位窗的有限空间区间划分 \(\mathscr P\)，定义不读取测量结果的压缩 \(\Pi_{\mathscr P}(X)=\sum_{D\in\mathscr P}M_D X M_D\)，并记 \(\mathcal D_{\mathscr P}(X)=\|X-\Pi_{\mathscr P}(X)\|_1\)。设 \(k\) 为允许的内部切分点数量。令
-\[
+固定实阶数 $r\ge2$，沿用先取高斯截断极限的约定。对单位窗的有限空间区间划分 $\mathscr P$，定义不读取测量结果的压缩 $\Pi_{\mathscr P}(X)=\sum_{D\in\mathscr P}M_D X M_D$，并记 $\mathcal D_{\mathscr P}(X)=\|X-\Pi_{\mathscr P}(X)\|_1$。设 $k$ 为允许的内部切分点数量。令
+$$
 Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}H_r},\qquad Z_{E,r}=\frac{E_r}{\operatorname{Tr}E_r}.
-\]
-书面证明得到以下最坏情形的同阶估计。对每个 \(Z\in\{Z_2,Z_{H,r},Z_{E,r}\}\)，
-\[
+$$
+书面证明得到以下最坏情形的同阶估计。对每个 $Z\in\{Z_2,Z_{H,r},Z_{E,r}\}$，
+$$
 \sup_{\mathscr P}\mathcal D_{\mathscr P}(Z)\asymp_r\min\{1,k/\log A\},\qquad k\ge1.
-\]
-两侧采用相同的至多 \(m\ge2\) 个深度区间时，估计中的 \(k\) 换成 \(m\)，同阶结论仍成立。上下界常数独立于切分点位置及其随 \(A\) 的变化。因而对所有这些划分一致消失的充要条件为允许的区间数量 \(o(\log A)\)。
+$$
+两侧采用相同的至多 $m\ge2$ 个深度区间时，估计中的 $k$ 换成 $m$，同阶结论仍成立。上下界常数独立于切分点位置及其随 $A$ 的变化。因而对所有这些划分一致消失的充要条件为允许的区间数量 $o(\log A)$。
 
 将越窗核的分离矩形写成可积的秩一 Laplace 积分，可把单个空间切分的非对角块迹范数一致控制在常数内。再用光滑乘子交换子及二项级数的局部递推，将此估计推广到正逼近态和有符号亏损。连续执行各二分测量，利用[有限正交压缩定理](#thm-ou-complete-finite-pinching)的迹范数压缩性，累加各切分的代价。
 
 
 ::: {.theorem #thm-ou-localized-trace-power-difference title="局部化算子幂差的迹范数界" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference.traceNorm_localized_power_difference_le"}
-设 \(S,T\) 是完备复 Hilbert 空间上的有界压缩算子（\(\|S\|,\|T\|\le1\)），\(W\) 为任意有界算子。若 \(D=(S-T)W\) 和 \(H=TW-WT\) 属于迹类，则对每个自然数 \(n\)，\((S^n-T^n)W\) 属于迹类，且
-\[
+设 $S,T$ 是完备复 Hilbert 空间上的有界压缩算子（$\|S\|,\|T\|\le1$），$W$ 为任意有界算子。若 $D=(S-T)W$ 和 $H=TW-WT$ 属于迹类，则对每个自然数 $n$，$(S^n-T^n)W$ 属于迹类，且
+$$
 \|(S^n-T^n)W\|_1\le n\|D\|_1+\binom n2\|S-T\|\,\|H\|_1.
-\]
+$$
 :::
 
-取 \(S=1-K_A\)，\(T=PSP+QSQ\)，\(W=\psi\) 为支撑在窗内的光滑乘子。分离矩形和光滑交换子估计提供两项局部迹类前提。左乘 \(P\) 后，利用 \(\|S-T\|\le2\)，得到空间切分证明的有限幂次估计。
+取 $S=1-K_A$，$T=PSP+QSQ$，$W=\psi$ 为支撑在窗内的光滑乘子。分离矩形和光滑交换子估计提供两项局部迹类前提。左乘 $P$ 后，利用 $\|S-T\|\le2$，得到空间切分证明的有限幂次估计。
 
-下界来自真实半线极限。选择位于 \([A^{-3/4},A^{-1/4}]\) 内的二倍深度条带。半线亏损在固定条带上的压缩是非零正迹类算子，必存在一个切分使其两侧非对角块非零。把条带内相应的两支单位测试向量缩放回每个互不相交的条带，利用一致的局部极限累加非对角配对。每增加一个这样选择的切分便得到常数量级的未归一化下界。
+下界来自真实半线极限。选择位于 $[A^{-3/4},A^{-1/4}]$ 内的二倍深度条带。半线亏损在固定条带上的压缩是非零正迹类算子，必存在一个切分使其两侧非对角块非零。把条带内相应的两支单位测试向量缩放回每个互不相交的条带，利用一致的局部极限累加非对角配对。每增加一个这样选择的切分便得到常数量级的未归一化下界。
 
-记原两宽度态差 \(\Xi_r=\sigma_r-\rho_r\)。其迹范数扰动也有精确的最坏情形尺度
-\[
+记原两宽度态差 $\Xi_r=\sigma_r-\rho_r$。其迹范数扰动也有精确的最坏情形尺度
+$$
 \sup_{\mathscr P}\mathcal D_{\mathscr P}(\Xi_r)\asymp_r\frac{\log A}{A}\min\{1,k/\log A\}.
-\]
+$$
 任意有限可测空间划分都精确保留乘法观测量的期望，包括端点条带的质量差。由该条带的领先系数与迹范数压缩性进一步得到，对所有这样的空间划分一致成立
-\[
+$$
 \tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
-\]
+$$
 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9828#issuecomment-7607729896)
 
 ## 分数阶空间测量的精确阈值 {#sec-ou-gaussian-tail-fractional-spatial-pinching}
 
-阶数 \(1<r\le2\) 时，亏损 \(E_r=PK_A^rP-B^r\) 为正迹类算子，记 \(e_r=\operatorname{Tr}E_r\)，\(Z_r=E_r/e_r\)。对于固定的紧阶数区间 \(J=[1+\delta,2]\)（\(0<\delta\le1\)），书面证明给出对 \(r\in J\) 一致的最坏情形估计
-\[
+阶数 $1<r\le2$ 时，亏损 $E_r=PK_A^rP-B^r$ 为正迹类算子，记 $e_r=\operatorname{Tr}E_r$，$Z_r=E_r/e_r$。对于固定的紧阶数区间 $J=[1+\delta,2]$（$0<\delta\le1$），书面证明给出对 $r\in J$ 一致的最坏情形估计
+$$
 \begin{aligned}
 \sup_{\mathscr P}\mathcal D_{\mathscr P}(Z_r)&\asymp_J\min\{1,k/\log A\},\\
 \sup_{\mathscr P}\mathcal D_{\mathscr P}(\Xi_r)&\asymp_J\frac{\log A}{A}\min\{1,k/\log A\}.
 \end{aligned}
-\]
-上确界遍及至多 \(k\ge1\) 个内部切分点的区间划分。对每个 \(A,r,k\)，同一个划分达到两项下界的量级。两侧采用相同的至多 \(m\ge2\) 个深度区间时，\(m\) 替代 \(k\)；一致消失的阈值仍为 \(o(\log A)\)。
+$$
+上确界遍及至多 $k\ge1$ 个内部切分点的区间划分。对每个 $A,r,k$，同一个划分达到两项下界的量级。两侧采用相同的至多 $m\ge2$ 个深度区间时，$m$ 替代 $k$；一致消失的阈值仍为 $o(\log A)$。
 
 ::: {.theorem #thm-ou-truncated-localized-trace-power-difference title="局部幂差的截断求和界" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifferenceTruncated.traceNorm_localized_power_difference_truncated_le"}
-在完备复 Hilbert 空间上，设 \(S,T\) 为范数至多为一的有界算子，\(W\) 为任意有界算子。若 \(D=(S-T)W\) 与 \(H=TW-WT\) 属于迹类，则对每个自然数 \(n\)，\((S^n-T^n)W\) 属于迹类，且
-\[
+在完备复 Hilbert 空间上，设 $S,T$ 为范数至多为一的有界算子，$W$ 为任意有界算子。若 $D=(S-T)W$ 与 $H=TW-WT$ 属于迹类，则对每个自然数 $n$，$(S^n-T^n)W$ 属于迹类，且
+$$
 \|(S^n-T^n)W\|_1
 \le n\|D\|_1+\left(\sum_{i=0}^{n-1}\min\{2,i\|S-T\|\}\right)\|H\|_1.
-\]
+$$
 :::
 
-当 \(n\ge1\) 时，零次项为零，其余各项至多为二，因而交换子系数至多为 \(2(n-1)\)。二项系数 \(a_n(r)=(-1)^n\binom rn\) 满足 \(\sum_{n\ge1}n|a_n(r)|=2r\)。因此每个空间切分对未归一化亏损的迹范数扰动存在与 \(A\) 和 \(1<r\le2\) 无关的常数上界。真实半线极限的非零正迹类条带压缩提供跨切分配对，在紧阶数区间取有限组测试向量，再在分离的二倍深度条带中累加配对，给出匹配的下界。
+当 $n\ge1$ 时，零次项为零，其余各项至多为二，因而交换子系数至多为 $2(n-1)$。二项系数 $a_n(r)=(-1)^n\binom rn$ 满足 $\sum_{n\ge1}n|a_n(r)|=2r$。因此每个空间切分对未归一化亏损的迹范数扰动存在与 $A$ 和 $1<r\le2$ 无关的常数上界。真实半线极限的非零正迹类条带压缩提供跨切分配对，在紧阶数区间取有限组测试向量，再在分离的二倍深度条带中累加配对，给出匹配的下界。
 
 任意有限可测空间划分仍精确保留空间边缘分布。利用跨过阶数一的归一化深度律与阶数二的迹范数过渡估计，可得
-\[
+$$
 \tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
-\]
-这里的相对渐近等价对所有 \(1<r\le2\) 与有限可测空间划分一致成立，包括随 \(A\) 趋近阶数一的情形。阶数一处的算子导数需要进一步的迹类控制，书面证明给出了抽象对角反例。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9851#issuecomment-7610095595)
+$$
+这里的相对渐近等价对所有 $1<r\le2$ 与有限可测空间划分一致成立，包括随 $A$ 趋近阶数一的情形。阶数一处的算子导数需要进一步的迹类控制，书面证明给出了抽象对角反例。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9851#issuecomment-7610095595)
 
 ## 跨阶数一的空间测量阈值 {#sec-ou-gaussian-tail-entropy-spatial-pinching}
 
-取固定紧区间 \(J\subset(0,2]\)。记除差亏损为 \(G_r=(PK_A^rP-B^r)/(r-1)\)，并在 \(r=1\) 处取 \(G_1=P(K_A\log K_A)P-B\log B\)。令 \(g_r=\operatorname{Tr}G_r\)、\(\eta_r=G_r/g_r\)，并令 \(D_r=(G_r-g_r\sigma_r)/T_r\) 为两宽度态差的除差，在阶数一处为迹范数意义下的导数。
+取固定紧区间 $J\subset(0,2]$。记除差亏损为 $G_r=(PK_A^rP-B^r)/(r-1)$，并在 $r=1$ 处取 $G_1=P(K_A\log K_A)P-B\log B$。令 $g_r=\operatorname{Tr}G_r$、$\eta_r=G_r/g_r$，并令 $D_r=(G_r-g_r\sigma_r)/T_r$ 为两宽度态差的除差，在阶数一处为迹范数意义下的导数。
 
-令 \(\Lambda=1+\log A\)，\(A>1\)。在至多 \(k\ge1\) 个切分点的空间区间划分中，书面证明得到一致于 \(r\in J\) 的两项最坏情形估计
-\[
+令 $\Lambda=1+\log A$，$A>1$。在至多 $k\ge1$ 个切分点的空间区间划分中，书面证明得到一致于 $r\in J$ 的两项最坏情形估计
+$$
 \begin{aligned}
 \sup_{\mathscr P}\mathcal D_{\mathscr P}(\eta_r)&\asymp_J\min\{1,k/\Lambda\},\\
 \sup_{\mathscr P}\mathcal D_{\mathscr P}(D_r)&\asymp_J\frac{\Lambda}{A}\min\{1,k/\Lambda\}.
 \end{aligned}
-\]
-同一个划分给出两项下界。两侧共用至多 \(m\ge2\) 个深度区间时，以 \(m\) 替代 \(k\)。在宽窗极限，阈值仍为 \(o(\log A)\)。
+$$
+同一个划分给出两项下界。两侧共用至多 $m\ge2$ 个深度区间时，以 $m$ 替代 $k$。在宽窗极限，阈值仍为 $o(\log A)$。
 
 ::: {.theorem #thm-ou-right-localized-resolvent-trace-norm title="右局部化预解算子亏损的迹范数界" lean="D5/S3/Quantum/Dynamics/ResolventCompression/LocalizedResolventTraceNorm.localized_resolvent_trace_norm"}
 在复 Hilbert 空间 $\mathcal H$ 上，设 $K\ge0$ 为有界算子，$P=P^*=P^2$，$W=PWP$ 为有界算子，$t>0$。以下各式均在 $\mathcal H$ 上取算子，特别地，$1$ 是全空间的恒等算子。假设 $J=(KW-WK)P$ 属于迹类，并记
@@ -334,7 +334,7 @@ $$
 
 书面证明另行估计 $[D,M_\phi]$ 以及 $DM_\phi$ 的小移位行为。取 $0<p<\min(1,\inf J)$，小移位迹范数为 $O(t^{-1-p})$，因此除差积分也适用于阶数一和更低的正阶数。半线极限的跨切分测试给出宽窗下界，有限宽度用连续性和共同切分补足。
 
-任意有限或可数的可测空间划分精确保留乘法观测量的期望，并保留 \(D_r\) 的领先半迹范数。其系数为 \(r\mathcal J(F_r)/\pi\)，乘以 \(\log A/A\)，其中 \(F_r(s)=(s^r-s)/(1-r)\)，\(F_1(s)=-s\log s\)，\(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\)。阶数一的系数是 \(\pi/6\)。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
+任意有限或可数的可测空间划分精确保留乘法观测量的期望，并保留 $D_r$ 的领先半迹范数。其系数为 $r\mathcal J(F_r)/\pi$，乘以 $\log A/A$，其中 $F_r(s)=(s^r-s)/(1-r)$，$F_1(s)=-s\log s$，$\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds$。阶数一的系数是 $\pi/6$。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
 
 ## 阶数二的临界对数深度格点 {#sec-ou-gaussian-tail-critical-depth-lattice}
 
@@ -352,7 +352,7 @@ $$
 
 这里 $D_2$ 也是前文的两宽度态差除差，因为 $2-1=1$。
 
-::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="阶数二在固定对数深度间距下的扰动" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9881, comment 7614230672, Theorem (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
+::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="阶数二在固定对数深度间距下的扰动" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Order-two disturbance at fixed logarithmic-depth spacing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
 在上述模型中取 $A>2$，并固定与 $A$ 无关的 $\ell>0$。令 $s=-\log(1-|u|)$，其中 $\log$ 为自然对数。用以下任一种取整约定
 
 $$
@@ -451,7 +451,7 @@ $$
 
 格宽变小时，单格压缩接近常数方向上的秩一算子。其权重与扭相 Fourier 主模的权重相等处，决定了迹范数亏量中对数项的尺度。
 
-::: {.theorem #thm-ou-order-two-small-spacing-expansion title="阶数二对数深度格点系数的小间距展开" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9949, comment 7624567041, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
+::: {.theorem #thm-ou-order-two-small-spacing-expansion title="阶数二对数深度格点系数的小间距展开" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
 沿用 [@thm-ou-order-two-critical-depth-disturbance] 的全权重单载波 Cauchy 模型。先在固定物理半宽 $A$ 和固定窗中心时取高斯截断极限，再对每个固定的深度间距 $\ell>0$ 取 $A\to\infty$，得到全迹范数系数 $d_\ell$。深度格数可取 $\lfloor\log(A/2)/\ell\rfloor$ 或 $\lfloor\log A/\ell\rfloor$，两侧各保留一个尾格。对任一约定，令 $L=\log(1/\ell)$，随后取 $\ell\downarrow0$，则
 
 $$
@@ -640,7 +640,7 @@ $$
 $$
 :::
 
-::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="阶数二小间距的一致有限宽度比较" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
+::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="阶数二小间距的一致有限宽度比较" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Uniform finite-width comparison at order two for small spacing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
 在每个固定物理半宽 $A$ 和中心先取高斯截断极限，沿用去载波后的单支、全权重正 Cauchy 协方差及 [@thm-ou-order-two-critical-depth-disturbance] 的格点和符号。设 $A\ge 2e^2$、$H=\log A$、$0<\ell\le1$，并取 $n=\lfloor\log(A/2)/\ell\rfloor$ 或 $n=\lfloor H/\ell\rfloor$。以 $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$ 记全迹范数扰动，则有同时适用于两种取整的绝对常数 $c$，使
 
 $$
@@ -790,7 +790,7 @@ $$
 则 $D(Y)$ 属迹类，且 $\|D(Y)\|_1=2\|Y\|_1$。
 :::
 
-::: {.theorem #thm-ou-order-two-large-spacing-hankel title="阶数二的大间距 Hankel 系数" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
+::: {.theorem #thm-ou-order-two-large-spacing-hankel title="阶数二的大间距 Hankel 系数" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, The large-spacing Hankel coefficient at order two" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
 沿用 [@thm-ou-order-two-critical-depth-disturbance] 的核 $k$、含相位 $e^{im\theta}$ 的符号 $L_\ell(\theta)$ 及归一化均值 $d_\ell$。令 $H$ 为 $L^2(0,\infty)$ 上相对于 Lebesgue 测度、核为 $k(x+y)$ 的 Hankel 算子。则 $H$ 自伴、属迹类，且正、负谱部分均非零。其迹及迹范数满足
 
 $$
