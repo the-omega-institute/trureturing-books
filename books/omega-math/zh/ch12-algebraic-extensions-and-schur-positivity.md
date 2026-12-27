@@ -225,7 +225,7 @@ $$
 a x^2 + 2 b x y + c y^2 \;=\; \left(a - \frac{b^2}{c}\right)x^2 \;+\; c\!\left(y + \frac{b}{c}x\right)^2.
 $$
 
-这一行初等配方同时完成了两件大事：第一，它把二次型拆成了两个完全平方的加权和，从而**在 $c > 0$ 的前提下，半正定当且仅当有理不等式 $S := a - b^2/c \ge 0$ 成立，正定当且仅当 $S > 0$**，根本不需要求解特征多项式的无理根。其余情形也有定论：$c = 0$ 时，半正定当且仅当 $b = 0$ 且 $a \ge 0$；$c < 0$ 时不可能半正定；而正定必有 $c > 0$（[`form_nonnegative_iff`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff)、[`form_positive_iff`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_positive_iff)，严格端公理为 `[]`，官方端记有 `propext`）；第二，由于 $c > 0$ 且平方项非负，对固定边界变量 $x$，内部变量 $y$ 跑遍全域时的精确最小值无条件落在唯一消元点 $y^* = -\frac{b}{c}x$ 处，最小取值恰等于舒尔补二次型 $S x^2 = (a - b^2/c)x^2$！
+这一行初等配方同时完成了两件大事：第一，它把二次型拆成了两个完全平方的加权和，从而**在 $c > 0$ 的前提下，半正定当且仅当有理不等式 $S := a - b^2/c \ge 0$ 成立，正定当且仅当 $S > 0$**，根本不需要求解特征多项式的无理根。其余情形也有定论：$c = 0$ 时，半正定当且仅当 $b = 0$ 且 $a \ge 0$；$c < 0$ 时不可能半正定；而正定必有 $c > 0$（[`form_nonnegative_iff`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff)、[`form_positive_iff`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_positive_iff)）。半正定的几种情形还能并成一句，连分母都不出现：当且仅当 $a \ge 0$、$c \ge 0$ 且 $b^2 \le ac$（[`form_nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/ScalarSchurCriterion.form_nonnegative_iff_coefficients)；三条声明的严格端公理为 `[]`，官方端记有 `propext`）；第二，由于 $c > 0$ 且平方项非负，对固定边界变量 $x$，内部变量 $y$ 跑遍全域时的精确最小值无条件落在唯一消元点 $y^* = -\frac{b}{c}x$ 处，最小取值恰等于舒尔补二次型 $S x^2 = (a - b^2/c)x^2$！
 
 这整套纯有理正定与极小化引擎——涵盖任意有限有理坐标对序列的拉格朗日—格拉姆恒等式与柯西—施瓦茨不等式，以及任意非零主元的标量舒尔配方与正主元全局可达极小值——均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中直接对 `Omega.FiniteRatio` 证成：
 
