@@ -77,10 +77,10 @@ $$
 **一个分裂处的 Hecke 系数能区分这两型吗？** 记第一组类型为 $c_+$，将各处标量取逆所得的类型为 $c_-$。固定任意有限排除集，纳入所选处、辅助扭曲处及其共轭处。选一个在 $g_0$ 上方的所选处 $w_0$，要求 $\alpha\equiv\zeta_N$，在排除集的其余各处要求 $\alpha\equiv1$。中国剩余定理给出模这些素理想之积的单位剩余类 $a$。经典射线类素理想定理给出 $(a)$ 所在射线类中的素理想有正密度（文献结果，未在本书形式化）。绝对剩余次数大于一的素理想密度为零，故可在该类中取未分歧的一次素理想 $w=(\alpha)$。射线类等价保证可选择满足上述剩余条件的生成元 $\alpha$，并且 $w\ne\bar w$。
 
 令 $z=\alpha/\bar\alpha$。取分裂标量阿代尔元 $b$，其在 $w$ 为 $\varpi_w I$，在 $\bar w$ 为共轭逆，在其余处为单位元。于是 $zI=bk$，其中 $k\in K_0$ 为中心元。在所选处约化后，$k$ 在 $w_0$ 为 $\zeta_N I$，在其余所选处为单位元。最高项 Hecke 算子 $T_{w,r}$ 的双陪集只有一个右陪集，故在球面向量上就是 $b$ 的右平移。对代数形式，有理点左协变性给出 $f(gb)=f(zIgk^{-1})$。记 $\chi_\infty(z)$ 为 $zI$ 在共同系数表示 $W$ 上的标量。$k^{-1}$ 的右平移在两型上分别取所选标量特征的逆。因此
-$
+$$
 T_{w,r}|_{c_\pm}=\chi_\infty(z)\zeta_N^{\mp1} I,\qquad
 \frac{\lambda_+}{\lambda_-}=\zeta_N^{-2}\ne1 .
-$
+$$
 这里 $\lambda_\pm$ 是两个本征值。共同的单位模因子为 $\chi_\infty(z)=\prod_\tau\overline{\Phi_\tau(z)}^{\nu_\tau}$，其中 $\nu_\tau$ 为 $\tau$ 处的行权重之和。可在任意上述有限排除集之外取得这样的分离。数值素位和本征值须指定具体算术数据后计算。[分裂处 Hecke 归一化](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.lean#L38-L45) · [代数形式的右平移](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/AlgebraicForms.lean#L103-L114)
 
 从两型各取一个实际的单位本征形式 $x_\pm$，施加 $W_m$ 上固定的辅助提升。排除集已包含扭曲处，故所得分裂处对源端和目标端均适用。两个源 Hecke 多项式的最高次系数不同，提升公式中的共同因子和非零缩放保留该差异，故混合 Gram 项恰为 $\langle Lx_+,Lx_-\rangle=0$。由提升的单射性，两项对角元均为正。若用等距制备把两个实际零点坐标分配给 $x_+,x_-$，则对角酉凯莱钟保持这个二维窗口的提升范数。Gram 迹仍由两个待算的对角元决定。 所选级别中心特征的投影见[中心特征子页](appendix-b-hecke-central-characters.md)。

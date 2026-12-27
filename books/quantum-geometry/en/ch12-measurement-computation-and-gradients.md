@@ -195,18 +195,18 @@ Take a unit height axis $p$, a unit starting point and $\eta>0$. Both poles are 
 For any $\eta>1$, let $r_*=\arccos(1/\eta)$ and $H(r)=r-A(r)$ on $[r_*,\pi]$. This branch is an increasing bijection onto $[0,\pi]$. Thus $b_0=0$ and $b_{j+1}=H^{-1}(b_j)$ define an increasing sequence tending to $\pi$, with $b_1=r_*$. A nonpolar starting point reaches $-p$ in finitely many steps exactly when its initial radius is $b_j$ for some $j\ge1$. It first arrives at step $j$.
 
 A starting radius in $(b_j,b_{j+1})$ enters the interval $(0,r_*)$ at step $j$ and the iterates change meridian side on every subsequent step. For $\eta>2$ put $c=\operatorname{criticalHeight}(\eta)$ as above. If $u$ is the initial transverse unit direction, the even and odd iterates converge respectively to
-\[
+$$
 cp+(-1)^j\sqrt{1-c^2}\,u,\qquad cp-(-1)^j\sqrt{1-c^2}\,u .
-\]
+$$
 :::
 
 ::: {.proof #pf-spherical-height-forward-basins}
 Write a point on the chosen meridian as $-\cos r\,p+\sin r\,u$. The tangent increment has length $\eta\sin r$ and points toward the south pole. Radial normalization therefore gives new radius $|r-A(r)|$. For $\eta\le2$ this is smaller than $r$ at each nonpolar point. The limit must be a fixed radius, so it is zero. For $\eta>1$, $A(r)>r$ exactly on $(0,r_*)$, and $A$ increases there to $r_*$. This interval is invariant under $A(r)-r$. Outside the interval, $H$ strictly increases and lowers every interior radius. Pulling back zero along $H$ gives the arrival latitudes and the intervals of fixed entry time.
 
 Above step size 2, let $q=\arccos(-c)$. In the invariant interval the height comparison tells us that $A(r)-r$ moves toward $q$ in the order on the meridian. The strict increase of $A$ also controls an overshoot because
-\[
+$$
 |A(r)-r-q|^2-|r-q|^2=(A(r)-2r)(A(r)-2q).
-\]
+$$
 The factors have opposite signs away from $q$ and the pole. If a radius $r_N$ lies in $(0,q)$, put $d=q-r_N$. All later radii stay in $[q-d,q+d]\subset(0,r_*)$, since $2q=A(q)<A(r_*)=r_*$. Their distances to $q$ decrease to a limit. Take a subsequence of radii converging to $v$ in that compact interval. By continuity, the shifted subsequence converges to $A(v)-v$. Both subsequences have the same limiting distance to $q$, so strict decrease away from $q$ forces $v=q$. The limiting distance is therefore zero. An orbit that stays at or above $q$ decreases to a fixed radius at or above $q$, which must be $q$. Before entry, $H(r)>0$, so the original transverse direction is still $u$ at step $j$. The sign at step $m\ge j$ is therefore $(-1)^{m-j}$. Continuity of $-\cos r\,p+\sin r\,u$ in the radial and signed transverse coordinates gives the two stated limits.
 :::
 
@@ -214,7 +214,7 @@ At the south pole, the step size also controls how fast a trajectory converges. 
 
 ::: {.theorem #thm-spherical-height-convergence-rates title="Exact convergence rates at the south pole" lean="D5/S3/Geometry/Riemannian/SphericalHeightRates.south_convergence_rates"}
 In a real inner-product space, take a unit height axis $p$, a unit start $x_0\ne p$, and a fixed step $0<\eta\le2$ for the normalized step above. If the orbit reaches $-p$ at a finite step, its error is zero thereafter. For an orbit that never reaches $-p$,
-\[
+$$
 \begin{aligned}
 \lim_{n\to\infty}\frac{e_{n+1}}{e_n}&=|1-\eta|,
   &&0<\eta\le2,\\
@@ -223,22 +223,22 @@ In a real inner-product space, take a unit height axis $p$, a unit start $x_0\ne
 \lim_{n\to\infty}n e_n^2&=\frac16,
   &&\eta=2.
 \end{aligned}
-\]
+$$
 :::
 
 ::: {.proof #pf-spherical-height-convergence-rates}
 Write $h=1+\langle p,x\rangle=e^2/2$, $u=1-h$, and $q=1-u^2$. The raw step has southward component $B=u+\eta q$ and norm $D=\sqrt{1+\eta^2q}$. The next height error is $h^+=1-B/D$. For an orbit that lands, the fixed-point property keeps every later point at $-p$. Otherwise $h_n>0$ and $D+B$ tends to $2$. For all sufficiently late steps, the identity $D^2-B^2=q(1-\eta u)^2$ gives
-\[
+$$
 \frac{h^+}{h}=\frac{(2-h)(1-\eta+\eta h)^2}{D(D+B)}.
-\]
+$$
 The basin theorem gives $h_n\to0$, and the denominator tends to $2$. Taking the nonnegative square root gives the norm ratio. At $\eta=1$, the last squared factor is $h^2$, so $h^+/h^3\to1$. Substitution of $e^2=2h$ yields the cubic constant.
 
 At $\eta=2$, write the height drop as
-\[
+$$
 \frac{h-h^+}{h^2}
 =\frac{2(2-h)}{D(D+1)}
  \left(2+\frac{4(2-h)}{D+1}\right)\longrightarrow12.
-\]
+$$
 This follows from $D-1=4h(2-h)/(D+1)$. Since $h^+/h\to1$, the consecutive reciprocal differences $1/h_{n+1}-1/h_n$ tend to $12$. Summing and dividing by $n$ gives $1/(nh_n)\to12$, hence $ne_n^2\to1/6$.
 :::
 
@@ -278,9 +278,9 @@ For steps above two, the rate of convergence to the two-cycle depends on the ste
 Take a unit height axis $p$, a unit start $x_0\ne p$, and a fixed step $\eta>2$. Assume the initial radius lies in an open band $(b_k,b_{k+1})$ from the basin classification. Write $r_n$ for the angular distance from $x_n$ to the south pole and $e_n=r_n-q$ for the signed error at the critical radius $q$.
 
 If some $r_N=q$, then $x_{N+1}\ne x_N$, $x_{N+2}=x_N$, and the radius remains $q$ at every later step. Otherwise, let
-\[
+$$
 s=\frac{1+\sqrt{1+2\eta^2}}{2},\qquad m(\eta)=\frac{s}{(s-1)^2}-1.
-\]
+$$
 Then $e_{n+1}/e_n\to m(\eta)$. The multiplier decreases strictly as $\eta>2$ increases, lies in $(-1,1)$, and vanishes at the single step $\eta_*=\sqrt{4+2\sqrt5}$. Write $\varphi=(1+\sqrt5)/2$ and $K=\sqrt\varphi\bigl(1+1/(2\varphi^2)\bigr)$. At $\eta_*$, the sharper limit is $e_{n+1}/e_n^2\to-K$.
 
 For an orbit that never reaches $q$ and for $j\in\{0,1\}$, let $d_n$ be the norm distance from $x_{2n+j}$ to its corresponding limit point in the two-cycle. For either fixed parity, $d_{n+1}/d_n\to m(\eta)^2$ at $\eta\ne\eta_*$. At $\eta_*$, $d_{n+1}/d_n^4\to K^3$.

@@ -224,7 +224,7 @@ $$
  \begin{cases}
   \dfrac{\nu(1-r)}{\alpha-r}\alpha^n, & \alpha>r,\\[4pt]
   \nu(1-r)n r^{n-1}, & \alpha=r,\\[4pt]
-  \mathbb E_T[r^{-K}]\,r^n, & \alpha<r .
+  \mathbb E_T[r^{-K}]\,r^n, & \alpha< r .
  \end{cases}
 $$
 这里 $\mathbb E_T$ 在固定输入 $T$ 时对切向仪器的结果取平均。精确尾部为 $r^n+(1-r)\sum_{j=1}^n r^{j-1}F_{n-j}(T)$。若 $\alpha>r$，除以 $\alpha^n$，以几何级数控制各项，并使用 $F_k(T)\sim\nu\alpha^k$。若 $\alpha=r$，除以 $(1-r)nr^{n-1}$，取 $F_k(T)/r^k$ 的 Cesàro 平均。若 $\alpha<r$，条件于 $K$，尾部除以 $r^n$ 等于 $\mathbb E_T[r^{-K}\mathbf 1_{\{K\le n\}}]+r^{-n}\Pr(K>n)$，收敛到所示有限矩。若只有一个门且与切向对齐，使 $\alpha=0$，则 $K=1$，也包含在最后一类中。

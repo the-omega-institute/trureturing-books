@@ -30,13 +30,13 @@ $$
 
 从截面径向投到单位球的面积雅可比为 $1/(\sqrt3\|x\|^3)\le3$。根截面面积为 $\sqrt3/2$，根球面胞 $O$ 的面积和向量面积分别为 $\pi/2$ 和 $(\pi/4)(1,1,1)$。对任意输入 Bloch 向量 $\mathbf s$，玻恩权 $1+\mathbf s\cdot\omega$ 至多为 $2$，在 $O$ 上的积分至少为 $\pi(2-\sqrt3)/4$。由此根胞条件玻恩概率至多是归一化平面概率的 $12\sqrt3/[\pi(2-\sqrt3)]<25$ 倍。所选尾胞因此合计至多有 $150/r$ 的条件概率。
 
-记第 $t$ 帧的哨兵地址为 $q_t$，零门端点为 $n=64^kq_t>5040$，余量为 $R(n)=C\ln\ln n-D(n)$，其中 $C=e^\gamma$、$D(n)=\sigma(n)/n$。取 $P=\lfloor(\ln t)^3\rfloor$，以 $M$ 表示 $\operatorname{lcm}(1,\ldots,P)$ 的奇部。若 $M\nmid q_t$，某个奇素数幂 $p^b\le P$ 不整除任何零门端点。写 $e=v_p(n)<b$，则 $D(pn)=(1+\delta)D(n)$，其中 $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$。令 $y=\ln\ln n$、$y'=\ln\ln(pn)$。[Axler 的定理 1.1](https://doi.org/10.1017/S0004972717000624) 给出
+记第 $t$ 帧的哨兵地址为 $q_t$，零门端点为 $n=64^kq_t>5040$，余量为 $R(n)=C\ln\ln n-D(n)$，其中 $C=e^\gamma$、$D(n)=\sigma(n)/n$。取 $P=\lfloor(\ln t)^3\rfloor$，以 $M$ 表示 $\operatorname{lcm}(1,\ldots,P)$ 的奇部。若 $M\nmid q_t$，某个奇素数幂 $p^b\le P$ 不整除任何零门端点。写 $e=v_p(n)<b$，则 $D(pn)=(1+\delta)D(n)$，其中 $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$。令 $y=\ln\ln n$、$y'=\ln\ln(pn)$。[Axler 的定理 2](https://doi.org/10.1007/s11139-022-00683-0) 给出
 
 $$
-R(n)\ge\frac{C\delta y-C(y'-y)-0.1209/(y')^2}{1+\delta}.
+R(n)\ge\frac{C\bigl(\delta y-(y'-y)-0.0094243/(y')^2\bigr)}{1+\delta}.
 $$
 
-当 $t$ 充分大时，$y\ge\ln(t\ln64)>\ln t$。故 $P\le y^3$ 且 $y'-y\le (\ln p)e^{-y}\le3(\ln y)e^{-y}$。因为 $0.1209/C<1/3$，误差 $C(y'-y)+0.1209/(y')^2$ 小于 $C/(3y^2)\le Cy/(3P)$。代回得 $R(n)>Cy/(4P)>C/(4\ln^2 t)$，对同一射线上的所有合法端点同时成立。
+当 $t$ 充分大时，$y\ge\ln(t\ln64)>\ln t$。故 $P\le y^3$ 且 $y'-y\le (\ln p)e^{-y}\le3(\ln y)e^{-y}$。因为 $0.0094243<1/3$，误差 $C(y'-y)+0.0094243\,C/(y')^2$ 小于 $C/(3y^2)\le Cy/(3P)$。代回得 $R(n)>Cy/(4P)>C/(4\ln^2 t)$，对同一射线上的所有合法端点同时成立。
 
 取 $r=\lfloor\log_{64}M\rfloor$。素数定理给出 $\ln M\sim P$，故 $r$ 与 $(\ln t)^3$ 同阶，且最终 $r<t$。固定父前缀后，$r$ 帧的算术后缀给出连续的 $64^r$ 个地址，蓝图换标与这些后缀一一对应。因为 $64^r\le M$，每个父胞至多有一个尾胞使 $M\mid q_t$。因此第 $t$ 层有端点余量未超过 $C/(4\ln^2 t)$ 的概率为 $O((\ln t)^{-3})$，常数与输入态无关。
 
@@ -73,13 +73,13 @@ $$
 
 Loning 用[整帧映射的有界失真论证](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-long-zero-threshold)推出方向频率。对不变集中正测度的纤维，取有无穷多个平衡整帧前缀的柱密度点。有界失真将其中一列前缀映到同一个满测度终态纤维。再用短控制字给出的满分支，每个状态的纤维都为满测度。因此联合映射遍历。沿几乎每条根胞方向，各状态的访问频率为 $\gcd(M,9)/M^3$。乘积律也给出当前余数状态与未来几何后缀的独立性。
 
-取 $M=9$，指定一个坐标为零剩下九种状态，指定两个剩下一种，三个同时为零无解。$81$ 种状态中恰有 $57,21,3$ 种各含零个、一个、两个零坐标。整除筛由此可在 $19/27$ 的深度认证全部三条射线。若 $n>5040$ 且 $9\nmid n$，则 $D(3n)\ge(13/12)D(n)$，其中 $D(n)=\sigma(n)/n$。令 $C=e^\gamma$、$y=\ln\ln n$、$y'=\ln\ln(3n)$，有 $y>21/10$、$y'-y<11/85$、$C>7/4$。由 Axler 不等式，
+取 $M=9$，指定一个坐标为零剩下九种状态，指定两个剩下一种，三个同时为零无解。$81$ 种状态中恰有 $57,21,3$ 种各含零个、一个、两个零坐标。整除筛由此可在 $19/27$ 的深度认证全部三条射线。若 $n>5040$ 且 $9\nmid n$，则 $D(3n)\ge(13/12)D(n)$，其中 $D(n)=\sigma(n)/n$。令 $C=e^\gamma$、$y=\ln\ln n$、$y'=\ln\ln(3n)$，有 $y>21/10$、$y'-y<11/85$。由 Axler 不等式，
 $$
 \frac{D(n)}{Cy}
-<\frac{12}{13}\left(1+\frac{11/85+0.1209/((7/4)(21/10)^2)}{21/10}\right)
+<\frac{12}{13}\left(1+\frac{11/85+0.0094243/(21/10)^2}{21/10}\right)
 <\frac{99}{100}.
 $$
-补零帧保留 $3$ 的赋值，所以这条射线上每个大于 $5040$ 的端点都满足 $R(n)>C\ln\ln n/100$。 [Axler 定理 1.1](https://doi.org/10.1017/S0004972717000624)
+补零帧保留 $3$ 的赋值，所以这条射线上每个大于 $5040$ 的端点都满足 $R(n)>C\ln\ln n/100$。 [Axler 定理 2](https://doi.org/10.1007/s11139-022-00683-0)
 
 ### 平方深度上的有号终端 {#klein64-robin-square-depth}
 
@@ -106,9 +106,9 @@ $$
 
 几何读者每拍需要一个有序地址，密度读者则要保留读完 $k\ge1$ 拍后的相干帧。设帧源可独立重备未知的归一化实 $8\times8$ 纯化 $B$。已读的地址可以决定下一拍的保留率 $c\in[0,1]$。从 $P_0=B$ 出发，每拍将前帧乘以其转置，再把乘积的非对角元乘以 $c$，得到该节点的帧 $P$。要求每个输入都有正成功率。给定输入、整批成功和已读地址，下一地址 $t$ 的条件概率须为 $P_t^2/\|P\|_F^2$，最后交付所走路径的纯帧 $P/\|P\|_F$。在深度 $j$ 上，只计对某些输入有正概率的历史。将其中用过的 $j$ 个保留率依次写下，写到第一个零为止，因为完全去相干后各拍只把对角元平方。用 $m_j$ 表示所得不同序列的个数。最小固定批次是 $n_{\min}=\sum_{j=1}^{k-1}2^j m_j+2^{k+1}m_k$。每个序列用 $2^j$ 份初始纯化制一帧，末层每个序列制两帧。等各组独立制备都成功后，按已读地址选择每拍要测的帧，并交付末组保留的另一帧，就达到此数。[J.3 的逐拍制备](appendix-j-s03-klein64-closed-frames.md#sec-klein64-closed-frames)
 
-若各拍强度预定，则 $m_j=1$，故须 $L=3\cdot2^k-2$ 份。取只占两个对角槽的纯化，振幅正比于 $x,y>0$。第 $j$ 拍的振幅正比于 $x^{2^j},y^{2^j}$。把交付的末帧也测一次，整批成功且全部读数同在第一槽或同在第二槽的概率之比就是 $(x/y)^{2L}$。若至多用 $n$ 份，把两事件的概率乘以 $(x^2+y^2)^n$，得到两个 $2n$ 次齐次多项式 $f_0,f_1$。由 $y^{2L}f_0=x^{2L}f_1$，非零的 $f_0$ 须被 $x^{2L}$ 整除，故 $n\ge L$。两拍时，预定强度需 $10$ 份。若首拍保留部分相干，其地址可在两种不同的次拍强度之间作选择，则 $m_2=2$，须 $18$ 份。一般反馈树上，不同有效序列的帧范数平方两两互素，每个可达序列都给共同成功概率的多项式带来相应的次数下界。[固定强度的两槽推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419786676) · [一般反馈树的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7420232067)
+若各拍强度预定，则 $m_j=1$，故须 $L=3\cdot2^k-2$ 份。取只占两个对角槽的纯化，振幅正比于 $x,y>0$。第 $j$ 拍的振幅正比于 $x^{2^j},y^{2^j}$。把交付的末帧也测一次，整批成功且全部读数同在第一槽或同在第二槽的概率之比就是 $(x/y)^{2L}$。若至多用 $n$ 份，把两事件的概率乘以 $(x^2+y^2)^n$，得到两个 $2n$ 次齐次多项式 $f_0,f_1$。由 $y^{2L}f_0=x^{2L}f_1$，非零的 $f_0$ 须被 $x^{2L}$ 整除，故 $n\ge L$。两拍时，预定强度需 $10$ 份。若首拍保留部分相干，其地址可在两种不同的次拍强度之间作选择，则 $m_2=2$，须 $18$ 份。一般反馈树上，不同有效序列的帧范数平方两两互素，每个可达序列都给共同成功概率的多项式带来相应的次数下界。[一般反馈树上最小批次的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/382943529b8f45e1e043d1863405ab1cbacc8d3b/experiments/quantum-geometry/klein64-path-sampling-notes/feedback-tree-copies.md#2-the-smallest-batch)
 
-备足最小批次，一次成功的机会有多大？以预定强度的两拍为例，三帧共用十份输入。记 $s_j=\|P_j\|_F^2$。在这个最小批次上，每台精确仪器的成功概率都是 $\gamma s_1s_2^2$，常数 $\gamma$ 与输入无关。单槽纯化 $B=E_{00}$ 给出 $s_1=s_2=1$。八槽平坦纯化 $B_0=I/\sqrt8$ 则给出 $s_1=1/8$、$s_2=1/8^3$，故它的成功率只有单槽的 $1/8^7$。[最小批次上的成功概率](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423397791)
+备足最小批次，一次成功的机会有多大？以预定强度的两拍为例，三帧共用十份输入。记 $s_j=\|P_j\|_F^2$。在这个最小批次上，每台精确仪器的成功概率都是 $\gamma s_1s_2^2$，常数 $\gamma$ 与输入无关。单槽纯化 $B=E_{00}$ 给出 $s_1=s_2=1$。八槽平坦纯化 $B_0=I/\sqrt8$ 则给出 $s_1=1/8$、$s_2=1/8^3$，故它的成功率只有单槽的 $1/8^7$。[最小批次上成功概率的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/382943529b8f45e1e043d1863405ab1cbacc8d3b/experiments/quantum-geometry/klein64-path-sampling-notes/feedback-tree-copies.md#2-the-smallest-batch)
 
 若可保存已成功的帧和读数，就能沿已走到的地址只重试当前制备，直至交付完整记录与末帧。设 $T$ 为总共调用初始纯化源的次数，要求在每个实输入上几乎必然交付。考虑 $B_0$ 附近的小对角扰动，第 $j$ 拍的振幅正比于各对角元的 $2^j$ 次方。沿单位切向将一槽调高、另一槽调低，读数分布的导数放大 $2^j$ 倍，Fisher 信息便放大 $4^j$ 倍。把 $k$ 个地址和末帧的一次读数相加，得到 $\mathbb E_{B_0}T\ge\sum_{j=1}^k4^j+4^k$。沿实际地址路径用先导测量选择滤波器，能在保留率只取 $0,1$ 时达到同一量级。因此在深度 $k$ 的二值反馈树上，最坏输入的最优期望调用数为 $\Theta(4^k)$。
 
@@ -134,7 +134,7 @@ $$u_0\prod_{i=1}^j\ell_i^{-1}=t_j\prod_{i=1}^{j-1}\frac{t_i}{u_i}\le d\left(\fra
 
 在反馈回路中取 $x_i=\|P_i\|_{\rm op}$、$A_i=P_i/x_i$（$i\ge1$）、$\ell_i=x_i/x_{i-1}^2$ 和 $u_0=\|B\|_F^2/x_0^2$。首拍保留的是 $BB^{\mathsf T}$ 的迹，所以这个取法也适用于非对称的 $B$。$j=1$ 时中间乘积为空，取值为 $1$。把这个前缀界代入复扰动与极化估计，再沿实际地址重试，便得到期望调用数的书面上界。
 
-对一般实纯化，已证的最坏期望界为 $\Omega(4^k)$ 和 $O((2+4\sqrt2)^k)$，最优增长率仍开放。若行边缘 $BB^{\mathsf T}$ 在 $\mathbb F_2^3$ 的八个平移下不变，Walsh 基中的计算对任意保留率都给出 $O(4^k)$，且恒取 $c_i=1$ 即可达到这一最坏量级。[对角灵敏度与下界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [一般实纯化的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [平移不变行边缘的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
+对一般实纯化，已证的最坏期望界为 $\Omega(4^k)$ 和 $O((2+4\sqrt2)^k)$，最优增长率仍开放。若行边缘 $BB^{\mathsf T}$ 在 $\mathbb F_2^3$ 的八个平移下不变，Walsh 基中的计算对任意保留率都给出 $O(4^k)$，且恒取 $c_i=1$ 即可达到这一最坏量级。[对角灵敏度与下界的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/382943529b8f45e1e043d1863405ab1cbacc8d3b/experiments/quantum-geometry/klein64-path-sampling-notes/feedback-tree-copies.md#3-a-lower-bound-for-repeated-trials) · [三种上界的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/382943529b8f45e1e043d1863405ab1cbacc8d3b/experiments/quantum-geometry/klein64-path-sampling-notes/feedback-tree-copies.md#4-upper-bounds-for-repeated-trials)
 
 ## 允许无结论的三标号整除读者 {#klein64-heralded-divisibility}
 
@@ -497,11 +497,11 @@ $$
 $$
 的大根。按整数顶点积分并逐胞比较，得到 §39.11.1 的三枚极大门。因而即使输入态取决于全部既往记录，连续 $s$ 枚指定门的条件概率也至多为 $\beta^s$，其中 $\beta=10709/100000$。
 
-令 $C=e^\gamma$、$D(n)=\sigma(n)/n$、$y=\ln\ln n$，余量为 $R(n)=Cy-D(n)$。若奇素数幂 $p^b\le P$ 不整除 $n$，令 $e=v_p(n)<b$。乘入 $p$ 使除数比增加比例 $\delta=p^{-e-1}/D(p^e)\ge2/(3P)$，且 $\delta\le1/3$。写 $y'=\ln\ln(pn)$。Axler 定理 1.1 给出
+令 $C=e^\gamma$、$D(n)=\sigma(n)/n$、$y=\ln\ln n$，余量为 $R(n)=Cy-D(n)$。若奇素数幂 $p^b\le P$ 不整除 $n$，令 $e=v_p(n)<b$。乘入 $p$ 使除数比增加比例 $\delta=p^{-e-1}/D(p^e)\ge2/(3P)$，且 $\delta\le1/3$。写 $y'=\ln\ln(pn)$。Axler 定理 2 给出
 $$
-(1+\delta)R(n)/C>\delta y-(y'-y)-0.1209/(C(y')^2).
+(1+\delta)R(n)/C>\delta y-(y'-y)-0.0094243/(y')^2.
 $$
-若 $y\ge\max(8,P^{1/3})$，则 $y'-y\le3\ln(y)e^{-y}$，且 $3y^2\ln(y)e^{-y}+0.1209/C<1/3$。代入得 $R(n)>Cy/(4P)$。Morrill 与 Platt 的定理 5 覆盖 $n>5040$ 且 $y\le30$。若 $y>30$ 且缺失素数 $5\le p\le300000$，则 $\delta=1/p$，而 $(y'-y)/y+0.1209/(Cy(y')^2)<13e^{-30}/30+0.1209/(1.7\cdot30^3)<1/300000$，同样给出严格正余量。补零保持奇素数赋值，故可在原始地址上作这些检验。 [Axler，定理 1.1](https://doi.org/10.1017/S0004972717000624) · [Morrill–Platt，定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
+若 $y\ge\max(8,P^{1/3})$，则 $y'-y\le3\ln(y)e^{-y}$，且 $3y^2\ln(y)e^{-y}+0.0094243<1/3$。代入得 $R(n)>Cy/(4P)$。Morrill 与 Platt 的定理 5 覆盖 $n>5040$ 且 $y\le30$。若 $y>30$ 且缺失素数 $5\le p\le300000$，则 $\delta=1/p$，而 $(y'-y)/y+0.0094243/(y(y')^2)<13e^{-30}/30+0.0094243/30^3<1/300000$，同样给出严格正余量。补零保持奇素数赋值，故可在原始地址上作这些检验。 [Axler，定理 2](https://doi.org/10.1007/s11139-022-00683-0) · [Morrill–Platt，定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
 
 固定前缀后，长度 $s$ 的算术后缀组成连续的 $64^s$ 个地址。若 $64^s\le M$，其中至多一个地址是 $M$ 的倍数。蓝图换标对给定前缀是双射，故此事件的条件概率至多为 $\beta^s$。以 $5$ 至 $300000$ 的素数积为模数时可取 $s=71905$，更浅的地址均小于该模数。对增长的模数，令 $P_i=\lfloor(\ln i)^3\rfloor$，取 $M_i$ 为 $\operatorname{lcm}(1,\ldots,P_i)$ 的奇部。若 $M_i\nmid q_i$，在充分大的深度 $i$，每个合法后代都有 $y\ge\ln(i\ln64)>\ln i$，从而 $R(n)>C/(4\ln^2 i)$。素数定理给出 $\ln M_i\sim(\ln i)^3$。此时取 $s=\lfloor\log_{64}M_i\rfloor$，所得界比任意负幂下降得快，故最后异常深度的所有正阶矩有限。
 

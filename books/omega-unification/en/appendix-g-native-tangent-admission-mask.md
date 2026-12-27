@@ -224,7 +224,7 @@ $$
  \begin{cases}
   \dfrac{\nu(1-r)}{\alpha-r}\alpha^n, & \alpha>r,\\[4pt]
   \nu(1-r)n r^{n-1}, & \alpha=r,\\[4pt]
-  \mathbb E_T[r^{-K}]\,r^n, & \alpha<r .
+  \mathbb E_T[r^{-K}]\,r^n, & \alpha< r .
  \end{cases}
 $$
 Here $\mathbb E_T$ averages the tangent instrument's outcomes at the fixed input $T$. The exact tail is $r^n+(1-r)\sum_{j=1}^n r^{j-1}F_{n-j}(T)$. For $\alpha>r$, divide by $\alpha^n$ and use the geometric majorant and $F_k(T)\sim\nu\alpha^k$. For $\alpha=r$, divide by $(1-r)nr^{n-1}$ and take the Cesàro mean of $F_k(T)/r^k$. For $\alpha<r$, condition on $K$. Then the tail divided by $r^n$ is $\mathbb E_T[r^{-K}\mathbf 1_{\{K\le n\}}]+r^{-n}\Pr(K>n)$ and tends to the stated finite moment. If a single aligned guard gives $\alpha=0$, then $K=1$, which is covered by this last case.

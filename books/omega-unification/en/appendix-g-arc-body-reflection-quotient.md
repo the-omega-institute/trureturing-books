@@ -29,6 +29,44 @@ $$
 $$
 Indeed the report quotient arclength is $2\arcsin(D/2)$, and the two extremal disk points have full representatives on a common meridian for $\delta\le1$. Their body distance attains the radial stretch bound. Thus the reflection-invariant projection preserves the exact classes and has a square-root inverse modulus at the waist. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304837015)
 
+**How much of the RH projection criterion survives reflection?** `MODEL` First place the [two rational rays of §15.5.1](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1) on a common meridian. Take $e=i\cos\phi+j\sin\phi$, write $q(t)=(1+te)/\sqrt{1+t^2}$ and set $A=q(n)$, $B=q(u_n)$. Here $u_n$ is the rational approximation constructed from the least common multiple in that section and $D_n$ is the normalized Gram determinant. The azimuth $\phi$ is arbitrary.
+
+`ARGUED` Set $\alpha=\arctan n$ and $\beta=\arctan u_n$. By the line element, every joining path has length at least $|\alpha-\beta|/\sqrt2$. A monotone meridian arc attains the bound. Also $\bar A B=\cos(\beta-\alpha)+e\sin(\beta-\alpha)$. Use the [memory window of §15.5.2](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2) and take $\operatorname{span}_{\mathbb R}\{A,Aj\}$ for the second window $M_j$. This gives
+
+$$
+\begin{aligned}
+D_n&=\sin^2(\sqrt2\,d_{\mathrm{body}}(A,B)),\\
+1-M_i(A,B)&=D_n\sin^2\phi,\\
+1-M_j(A,B)&=D_n\cos^2\phi.
+\end{aligned}
+$$
+
+Along $i$ the first window misses the difference. The losses always sum to $D_n=|H_k(A)-H_k(B)|^2/4$. How can one fixed memory plane read both terms? Put $h=(1+i+j+k)/2$. The [bilateral gate of §15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) $T(q)=\bar h qh$ sends $(i,j,k)$ to $(k,i,j)$. Given a preparation of the relative spinor $R=\bar A B$, reading $R,T(R)$ in the same memory plane $\operatorname{span}_{\mathbb R}\{1,i\}$ gives $M_i(A,B),M_j(A,B)$ respectively. Here the gate acts on real unit spinors and can leave the original meridian plane.
+
+Now keep only the disk reports and compare their radii, writing $\delta_n=\bigl||P(A)|-|P(B)|\bigr|$. At $n=2$ we have $u_2=1/2$. The points are reflections of each other, so $\delta_2=0$ despite $D_2=9/25$. For $n\ge3$ the least common multiple is nondecreasing, so $u_n\ge u_3=5/4$. Both points lie on the same side of the waist. Reflecting one cannot shorten the distance, hence $d_I([A],[B])=d_{\mathrm{body}}(A,B)$. The disk radii are $\sin(2\alpha)$ and $\sin(2\beta)$, giving
+
+$$
+\begin{aligned}
+\delta_n&=|\sin(2\alpha)-\sin(2\beta)|
+=2\sqrt{D_n}\,|\cos(\alpha+\beta)|,\\
+\frac{22}{\sqrt{410}}\sqrt{D_n}&\le\delta_n\le2\sqrt{D_n}\qquad(n\ge3).
+\end{aligned}
+$$
+
+The angle sum is nondecreasing in $(\pi/2,\pi)$. At $n=3$ we have $|\cos(\alpha+\beta)|=11/\sqrt{410}$, giving equality on the left. Since $L_n\ge n$, we have $u_n\to\infty$ and the angle sum tends to $\pi$. At every multiple of $6$, $L_{n-1}=L_n$. Two different integers then share an approximation, so at least one Gram determinant in each such pair is nonzero. This makes the upper constant sharp as well.
+
+We can also prepare the two endpoints separately. Since $T^2$ sends $i,j$ to $j,k$, the same window reads $m(t)=M_i(1,T^2(q(t)))=1/(1+t^2)$. Twice the geometric mean of the memory share and its complement is exactly the disk radius $2\sqrt{m(t)(1-m(t))}$. Reflection exchanges the shares and preserves the radius.
+
+For $n\ge3$ both original slopes exceed $1$, so $m(t)$ is the smaller share even if the pair is unordered. With $p=m(n),\,q=m(u_n)$, the sine subtraction formula recovers
+
+$$
+D_n=\bigl(\sqrt{p(1-q)}-\sqrt{q(1-p)}\bigr)^2.
+$$
+
+Even when the two endpoints differ in azimuth by $\eta$, both radii and the sharp bounds stay the same. The cosine rule gives the squared distance between the reports as $\delta_n^2+2\sin(2\alpha)\sin(2\beta)(1-\cos\eta)$.
+
+Thus replacing $n^3D_n\le C h_n^4$ in §15.5.1 by $n^3\delta_n^2\le C' h_n^4$ gives an equivalent criterion, allowing a new constant and starting index. The bound must hold for every sufficiently large integer. A finite set of disk readings cannot replace the analytic argument in that section. With the frame orientation unknown, [three memory windows](appendix-a-rational-arc-clock-classification.md#ou-actual-body-memory-axes) can still recover $D_n$ from endpoints on a common meridian for $n\ge4$.
+
 ## Proper time of a timed reflection quotient {#ou-actual-body-quotient-proper-time}
 
 `ARGUED` Use the static product metric in units $c=1$ and an absolutely continuous lift $q$ with $|\dot q|_g\le1$ almost everywhere. With exact continuous timed reports, the reflection quotient determines its proper time. At any body point $x$ fixed by $I$, the quotient distance to a nearby point is exactly the body distance. At $x\ne Ix$ the same holds for all $y$ with $d_{\rm body}(x,y)<d_{\rm body}(x,Ix)/2$ by the triangle inequality. Thus an absolutely continuous lift has the same metric speed almost everywhere as its quotient path, and its proper time is the integral of $\sqrt{1-|\dot{\pi q}|^2}$ along the timed quotient.

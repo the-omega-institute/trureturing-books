@@ -61,7 +61,19 @@ $$
 To check this from $39$: $T_{2730}(39)=19$ and $T_{1282}(19)=18=T_{2602}(39)$. In the other order, $T_{1282}(39)=38$ and $T_{2730}(38)=17=T_{2601}(39)$.
 :::
 
+Taken axis by axis, the two orders differ only on the first axis. The word $1282$ rewrites it to $2$ whatever it was: applied last, it leaves $2$ there; applied first, its $2$ is then turned into $1$ by $2730$.
+
+::: {.viz src="omega-word-stream-lab" preset="swap-two-words" height="520"}
+**One starting point, two words, and the order decides where it lands.** The upper row applies $H=2730$ and then $K=1282$; the lower row reverses them. Each block of squares shows the three axes, with the lit square giving the value on that axis. From $39$ the upper row lands on $18$ and the lower on $17$. The two cyan axes agree and the magenta first axis differs (`NUM`, [@ex-om-appd-word-by-hand]). Click a digit of a word to change $a$ or $b$, or a square to move the starting point.
+:::
+
 The lowest 64 words $(0,x)$ have a useful property: $(a,b)\star(0,x)=\bigl(0,T_{(a,b)}(x)\bigr)$. The datum $x$ is itself a word, and applying an operation to it is the same computation as composing two words. The companion volume reads this as data and operation sharing one form. Here it is simply the case $c=0$ of the formula above.
+
+The film below starts at $39$, works through both orders digit by digit, and then folds two words into one.
+
+::: {.film src="two-orders-two-landings"}
+**The same two words, and changing the order changes the landing.** The film cuts $39$, $2730$ and $1282$ into two-bit symbols on three axes and then computes axis by axis: with $2730$ first the landing is $18$, and with $1282$ first it is $17$. The last two axes, in cyan, land alike in both orders. Only the magenta first axis differs, because a $2$ written last stays, while a $2$ written first is turned into $1$. The closing part multiplies out $a\odot_4\bigl((c\odot_4 x)\oplus d\bigr)\oplus b$ to reach the composition formula of [@def-om-appd-carrier], and computes $2602$ and $2601$. The numbers in the film are computed on screen (`NUM`), and the expansion of the formula is a manual derivation.
+:::
 
 One convention should be fixed now. Later chapters use other operations on the same set $\{0,\dots,4095\}$ or on part of it, namely the negation $\kappa_6$ with bitwise AND and bitwise OR on six-bit words, addition and multiplication modulo $2730$, and bitwise exclusive or on twelve edges. They share an encoding with $\star$, but they are different algebras. "The same carrier" means the same collection of code words. It does not mean that all five pillars are derived from $\star$.
 

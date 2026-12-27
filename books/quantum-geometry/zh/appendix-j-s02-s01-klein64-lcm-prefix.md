@@ -57,7 +57,7 @@ $$
 :::
 
 ::: {.remark #rem-klein64-robin-mirrored-minimum title="取补与复制两族的最低 Robin 余量"}
-令 $h=\ln64$、$C=e^\gamma$、$D(n)=\sigma(n)/n$、$t=2\ell-1$。对 $M=64^\ell-1$ 与 $M=64^\ell+1$ 分别取 $q\in[64^t,2\cdot64^t)\cap M\mathbb Z$。当 $\ell\to\infty$，$C\ln\ln(64^kq)-D(64^kq)$ 在所有这些 $q$ 及整数 $k\ge0$ 上的最小值趋于 $C\ln2$。每层父址有限，且沿每条补零射线 $D(64^kq)$ 有界而 $C\ln\ln(64^kq)	o\infty$，所以最小值可以取到。以下书面论证整理自 loning 的证明。所用素数定理为 $\vartheta(x)\sim x$ 与 $\psi(x)\sim x$，并用 $P(x)=\prod_{p\le x}p/(p-1)=C\ln x+o(1)$。[素数定理](https://dlmf.nist.gov/25.16.E3) · [Dusart，《Explicit estimates of some functions over primes》，定理 5.9](https://doi.org/10.1007/s11139-016-9839-4)
+令 $h=\ln64$、$C=e^\gamma$、$D(n)=\sigma(n)/n$、$t=2\ell-1$。对 $M=64^\ell-1$ 与 $M=64^\ell+1$ 分别取 $q\in[64^t,2\cdot64^t)\cap M\mathbb Z$。当 $\ell\to\infty$，$C\ln\ln(64^kq)-D(64^kq)$ 在所有这些 $q$ 及整数 $k\ge0$ 上的最小值趋于 $C\ln2$。每层父址有限，且沿每条补零射线 $D(64^kq)$ 有界而 $C\ln\ln(64^kq)\to\infty$，所以最小值可以取到。以下书面论证整理自 loning 的证明。所用素数定理为 $\vartheta(x)\sim x$ 与 $\psi(x)\sim x$，并用 $P(x)=\prod_{p\le x}p/(p-1)=C\ln x+o(1)$。[素数定理](https://dlmf.nist.gov/25.16.E3) · [Dusart，《Explicit estimates of some functions over primes》，定理 5.9](https://doi.org/10.1007/s11139-016-9839-4)
 
 写 $q=Mu$，则 $\ln u=ht/2+O(1)$。固定 $B>1$。每个 $p\mid M$ 的乘法阶 $d=\operatorname{ord}_p(2)$ 都整除 $12\ell$。对 $d\le\sqrt t$，同阶素数的积整除 $2^d-1$，所以它们的对数和至多 $\sqrt t\ln2$。对 $d>\sqrt t$，由 $p\equiv1\bmod d$，每个阶至多有 $B\sqrt t$ 个 $p\le Bt$，对数和为 $O_B(\sqrt t\ln t)$。$12\ell$ 的约数个数为 $t^{o(1)}$，因此 $M$ 的这些小素因子只贡献 $o_B(t)$。
 

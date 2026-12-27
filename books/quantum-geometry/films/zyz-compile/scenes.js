@@ -1,10 +1,10 @@
 /* Film · Compiling a rotation into three turns: ZYZ and the sandwich action · 把一个旋转编译成三段：ZYZ 与夹心作用
-   (book quantum-geometry, chapter 26). Scenes for the shared engine theme/film/engine.js.
+   (book quantum-geometry, Forge and Sanctuary: single-qubit rotor compilation). Scenes for the shared engine theme/film/engine.js.
 
    What is on screen, and where it comes from:
      HALF ANGLE   the elementary rotor R_z(θ) = cos(θ/2) − sin(θ/2) e₁e₂ and the sandwich v ↦ R v R̃ on
                   v = (√3/2, 0, 1/2): the shadow ½e₃ commutes with e₁e₂ and stays, the in-plane part anticommutes
-                  and turns by θ = θ/2 + θ/2 (chapter 26, section "even rotor sandwich action"). Computed here.
+                  and turns by θ = θ/2 + θ/2 (that page, section "even rotor sandwich action"). Computed here.
      THREE TURNS  R(α, β, γ) = R_z(α) R_y(β) R_z(γ) at (0.37, −0.81, 0.52), applied to the tripod e₁, e₂, e₃: about
                   the fixed z axis by γ, then y by β, then z by α. Computed here.
      ONE ROTOR    the product 0.829592 − 0.395635 e₁e₂ − 0.392911 e₁e₃ + 0.029524 e₂e₃ (example ex-zyz-compilation-trace),
@@ -14,7 +14,7 @@
                   φ = 2 arccos s of this rotor are computed here, and the single turn is checked against the three.
      T AND H      R_T = cos(π/8) − sin(π/8) e₁e₂ for (π/4, 0, 0) and R_H = −(e₁e₂ + e₂e₃)/√2 for (0, π/2, π), with
                   R_H e₁ R̃_H = e₃, R_H e₂ R̃_H = −e₂, R_H e₃ R̃_H = e₁. Computed here.
-     ON THE SPHERE  the four frozen theorems of chapter 26 (film.json "lean"), applied to ρ = blochMatrix(1, v):
+     ON THE SPHERE  the four frozen theorems of that page (film.json "lean"), applied to ρ = blochMatrix(1, v):
                   blochMatrix_trace (Tr = a), bloch_blochMatrix (bloch ∘ blochMatrix = id),
                   bloch_geometry_of_isHermitian (Hermitian ⇒ reconstruction; Tr M = 1 → M·M = M → ‖bloch M‖ = 1),
                   norm_bloch_le_trace_of_posSemidef (PSD ⇒ ‖bloch M‖ ≤ Re Tr M). That ρ is idempotent along the
