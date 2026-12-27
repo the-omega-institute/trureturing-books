@@ -165,6 +165,8 @@
    \underbrace{\bigl(\{0,1,2,3\}^3 \setminus \{2,3\}^3\bigr)}_{\textbf{余下 }7/8\text{ 本体 }\mathcal{C}^{(2)}\text{（56 态）}} \;=\; \underbrace{\bigl(\{1,2\}^3 \setminus \{(2,2,2)\}\bigr)}_{\mathbf{1}\text{ 座中心 Chair（7 态）}} \;\sqcup\; \bigsqcup_{\boldsymbol{\epsilon} \in \{0,1\}^3 \setminus \{(1,1,1)\}} \underbrace{\bigl(O_{\boldsymbol{\epsilon}} \setminus \{(1+\epsilon_x, 1+\epsilon_y, 1+\epsilon_z)\}\bigr)}_{\mathbf{7}\text{ 座外围 Chair（}7 \times 7 = 49\text{ 态）}} \quad (\mathbf{8 \times 7 = 56}). \tag{38.32.3}
    $$
 
+   [@thm-ch38-bare-chair-subdivision] 先取定了八个位置，其实没有别的位置可选。把这 $56$ 格分成占整格的七格椅，缺口朝哪个角都行，仍只有上面这一种分法（[`isTiling_bareChair_iff`](lean:D5/S3/Combinatorics/Polycubes/KeystoneDissection/ChairAddresses.isTiling_bareChair_iff)，`LEAN ✓`）。任意维、任意级的情形见 [@rem-ch38-chair-dissection-uniqueness]。
+
 2. **无修饰七连方代换骨架与带浮雕的 Chair44**
    依循[§30.9.3](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3)的严格边界，我们把式（38.32.3）的两层几何事实区分清楚：
    - **体素骨架层**：无表面浮雕的七连方多立方体 $C_3$ 是线性膨胀因子为 $2$ 的三维自相似 $8$-重铺砖（$8\text{-rep-tile}$，即分裂为 $8$ 枚半尺度全等副本），以原点为锚的倍增代换 $S : C_3 \mapsto 8\text{ 座 }C_3$ 有限迭代 $L$ 次在**非负第一卦限** $[0, 2^{L+1})^3 \setminus [2^L, 2^{L+1})^3$ 内生成含 $8^L$ 枚砖的有限代换补丁（`手工推导` / `NUM`）；由有限补丁延拓出铺满全空间 $\mathbb{R}^3$ 的非周期代换铺砌则需围绕原点配置跨八个卦限的中心种子或将补丁重中心化平移后取紧致铺砌闭包极限（`文献结果`，Lee & Moody 2001，§7；Baake & Grimm 2013 §6.4 与 §6.7 例 6.8）；此外，若不施加代换层级或表面接触约束，无修饰多立方体 $C_3$ 单独亦可沿指标为 $7$ 的平移子格 $\Lambda_7 = \{(a,b,c)\in\mathbb{Z}^3 \mid a + 2b + 4c \equiv 0 \pmod 7\}$ 直接周期满铺整个 $\mathbb{Z}^3 = C_3 \oplus \Lambda_7$。每个格点唯一写成 $t+u$，其中 $t\in\Lambda_7$、$u\in C_3$，且 $(7,0,0)$ 是一个非零周期。见 [唯一铺砌](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling)及[周期刻画](lean:D5/S3/Combinatorics/Polycubes/BareChair.BareChair.periods)。
