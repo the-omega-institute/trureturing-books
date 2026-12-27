@@ -135,9 +135,9 @@ $$
 
 将 $w_0$ 关于接点奇反射、$o_0$ 偶反射，便得到端点自由时全程配平的剖面。它满足速率和变速率上限，但 $w_0(0)=-1/6$。若端点纤维静止，则在出发段有 $o\le s$，因此 $|w|\le W=\sqrt{s^2-D/3}$。在 $0\le s\le1/5$ 上取 $w=\max(w_0,-W)$、$o=\min(o_0,s)$，到达段作同样的奇、偶反射，中间保留自由解。端段的 $0\le W'\le1$，且 $o_0(1/5)<1/5$，所以两处接合连续，两路仍为 $1$-Lipschitz，并逐点保持反演前的同钟关系。
 
-在必须截取的出发段内点，$W<-w_0$。固定 $r=|w|\le W$ 时，取 $w=-r$ 使 $Y_S$ 最小，同时 $Y_O$ 不变。此时 $A=B/2-Cr>a_*$，所以 $\lambda(Y_O)-\lambda(Y_S)>0$。对 $r$ 求导，其符号由 $r(1-\lambda(Y_S)/\lambda(Y_O))-2CA$ 决定，在内部截取段为负，故 $r=W$ 达到该站的最小钟率差。到达段由反射得到同样的界，其余站位的差为零。这一对剖面同时达到各站的下界，故其全程最大钟率差就是极小极大值 $2\eta_*$。[变速率界、导数符号与取等推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7390187460)
+在必须截取的出发段内点，$W<-w_0$。固定 $r=|w|\le W$ 时，取 $w=-r$ 使 $Y_S$ 最小，同时 $Y_O$ 不变。此时 $A=B/2-Cr>a_*$，所以 $\lambda(Y_O)-\lambda(Y_S)>0$。对 $r$ 求导，其符号由 $r(1-\lambda(Y_S)/\lambda(Y_O))-2CA$ 决定，在内部截取段为负，故 $r=W$ 达到该站的最小钟率差。到达段由反射得到同样的界，其余站位的差为零。这一对剖面同时达到各站的下界，故其全程最大钟率差就是极小极大值 $2\eta_*$。[变速率界、导数符号与取等推导](https://github.com/the-omega-institute/trureturing-experiments/blob/0d4848d3cedda9779069d365d304e065bc9a6233/experiments/omega-unification/endpoint-rest-clock/README.md#pointwise-minimizing-controls)
 
-**NUM。** 在同一同步站位，两路可有共同加性偏移，各路另有绝对值至多为 $\eta$ 的确定性误差。偏移在作差时消去，两个误差最多抵消 $2\eta$。在反演前逐点同钟的容许控制对中，存在一对能给出共同的全程反演后报告恰当 $\eta\ge\eta_*$，等号由上述两条理想钟率迹的逐点中点实现。取出发段上 $\sin s=281/2500$ 的站位给出下界，有理区间覆盖全段给出上界，得到 $1.060890\times10^{-6}<\eta_*<1.060901\times10^{-6}$。该阈值针对保留站位和反演标签的瞬时钟率，积分后的到站固有时是另一种读数。[区间包围与数值见证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7390187460)
+**NUM。** 在同一同步站位，两路可有共同加性偏移，各路另有绝对值至多为 $\eta$ 的确定性误差。偏移在作差时消去，两个误差最多抵消 $2\eta$。在反演前逐点同钟的容许控制对中，存在一对能给出共同的全程反演后报告恰当 $\eta\ge\eta_*$，等号由上述两条理想钟率迹的逐点中点实现。取出发段上 $\sin s=281/2500$ 的站位给出下界，有理区间覆盖全段给出上界，得到 $1.060890\times10^{-6}<\eta_*<1.060901\times10^{-6}$。该阈值针对保留站位和反演标签的瞬时钟率，积分后的到站固有时是另一种读数。[区间包围与数值见证](https://github.com/the-omega-institute/trureturing-experiments/blob/0d4848d3cedda9779069d365d304e065bc9a6233/experiments/omega-unification/endpoint-rest-clock/README.md#continuous-bound-and-replay)
 
 ### 记忆读数与素数旋子轨道 {#ou-throat-memory-gram-rotor-orbits}
 
