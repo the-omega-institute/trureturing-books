@@ -108,10 +108,6 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 在任意有限上下文 $\Gamma$ 中，若带标注的项 $t$ 有类型 $A$，上述策略经有限个选定步骤到达无后继的 $u$，且 $u$ 在 $\Gamma$ 中仍有类型 $A$。步数可以为零，例如上下文中已有类型的变量。
 :::
 
-::: proof
-在原子类型处，可约性就是完整上下文归约关系下的可达性（accessibility），即每个一步后继也递归地具有该性质。在函数类型处，可约性要求对每个可约实参作应用后，所得项在结果类型上仍可约。按类型归纳可证，可约项具有可达性，且若一个中性项的所有一步归约项均可约，则该中性项可约。对具有可达性的实参归纳可证带标注的 K 和 S 均可约。再按定型推导归纳，得到整个项可约。沿可达性证明跟随选定的后继，并逐步保类型，便得到一条通往无后继项的有限路径。完整证明由 Lean 内核检查。
-:::
-
 [每个选定的后继都保类型](lean:D5/S0/Rewriting/TypedSKNormalization.step_preserves)。这个结论用于检验实际求值器是否执行相同的策略。逐步字带对应、整带读回与从执行证据验收指定证明仍需各自的证明。
 
 <a id="ch38-word-network-type-observation"></a>
@@ -190,7 +186,7 @@ $$
 
 **把原码控制电路接回同一字带。** [逐拍等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitTick_eq_tick) 对任意带配置成立。执行先查状态，再查扫描格。两者合法时，由一次共享交换的原码电路发出下一状态和操作两个完整字，再用原指令解码及带更新函数。若状态字为 6 且扫描字为 4，先报状态故障。状态字为 0 而扫描字为 4 时，报记号故障。状态字为 5 且扫描字为空白时，返回真停机并原样保留两侧带。
 
-[有限燃料等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitRun_eq_run) 对任意预算和初始配置保留故障、停机位与完整终带。零燃料返回无结果。例如状态 0 的右带以 3、4 开头，执行先越过分隔符，再在下一拍报告记号故障。对于终止标记后跟一个字母、无非终止产生式的装载反例，电路执行在任意有限燃料预算下均返回无结果。bi-tag 的宏步和终带解码仍由下一节各自的条件给出。
+[有限燃料等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitRun_eq_run) 对任意预算和初始配置保留故障、停机位与完整终带。零燃料返回无结果。例如状态 0 的右带以 3、4 开头，执行先越过分隔符，再在下一拍报告记号故障。对于终止标记后跟一个字母、无非终止产生式的装载反例，电路执行在任意有限燃料预算下均返回无结果。bi-tag 的宏步和终带解码见下文各自的条件。
 
 二值对照机用相邻两位表示一个记号，其中 `00` 表示空白。头从块的首位开始，有限控制记住首位并移向次位，读写次位并移回，再写首位。源指令左移或右移时，从首位向同一方向走两步，第一步同时写首位。若要留在本块，则先向右再移回。停机时读完次位就留在次位，带不改写，该位仍属于同一源块。按完成一条指令时的块布局计，每个已表示的源格占两个二值格，每条源指令至多用四个二值步。二值控制还要记录中间阶段和暂存位。
 
@@ -204,7 +200,13 @@ $$
 
 **把源步和可装载的输入域写清。** 数据字至少含一个字母和恰好一个标签。[源步](lean:D5/S0/Computability/WordNetwork/BiTagSource.source_step_spec)把队首字母移到末尾。若队首是非终止标签，则移去它和随后的字母，按产生表把一或两个字母及新标签添到尾部。若队首是终止标签，则返回当前数据字。继续步保留同一产生表及间隔参数。
 
-[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块。数据字编码从读头所在格开始向右排列，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。宏步恢复和停机读回仍待证明。
+[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块。数据字编码从读头所在格开始向右排列，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。宏步恢复以及允许输入的源停机能否到达下文的分隔终带布局，仍待证明。
+
+<a id="ch38-bitag-universal-inputs"></a>
+
+**顺时针指令表与固定部分求值器。** 顺时针指令用一个或两个字母替换头下字母。原环还有别的字母时，读头移到原来的顺时针后继。原环只有一个字母时，下一次扫描第一个新写字母。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
+
+[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
 
 <a id="ch38-bitag-terminal-readout"></a>
 
@@ -213,12 +215,6 @@ $$
 [终态解码定理](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.decode_terminal)适用以下布局。读头扫到空白。从右带远端向读头扫描，跳过最外侧的空白，先读三个零和一个分隔符。接着依次读取零串。沿扫描方向，每个字母零串之后都有一个分隔符。两个相邻分隔符右侧的正长度零串标记载荷的起点。对这个布局，解码结果是终止标签 $h-1$ 和按原顺序排列的字母。
 
 [观察等价](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff)让字带机从参考配置的编码出发。在每个固定燃料预算下，参考机以 `true` 停机且其停机带解码为指定载荷，当且仅当字带机以 `true` 停机且其停机带解码为同一载荷。上述布局保证能解码。要证明所有允许输入的源停机都到达该布局，仍需宏步和停机对应。
-
-<a id="ch38-bitag-universal-inputs"></a>
-
-**顺时针指令表与固定部分求值器。** 非终止状态的顺时针指令用一个或两个字母替换头下字母。原环还有别的字母时，读头移到原来的顺时针后继。原环只有一个字母时，下一次扫描第一个新写字母。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
-
-[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
