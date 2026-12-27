@@ -31,16 +31,16 @@ $$
 :::
 
 在连续角度的分解中，还可以数清第二个转动圆需要用几次。设 $a,b$ 是不共线的单位轴，$A,B$ 是对应的转动圆，并记
-\[
+$$
 \delta=\arccos|\langle a,b\rangle|,\qquad \beta=\arccos\langle a,Ra\rangle .
-\]
+$$
 每个因子都按选用的转动圆标记，恒等因子也一样。
 
 ::: {.theorem #thm-two-axis-exact-aba title="一次第二轴转动的精确判据" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff"}
 设 $R$ 保向。存在 $T,U\in A$ 和 $S\in B$ 使 $R=TSU$，当且仅当
-\[
+$$
 \langle a,Ra\rangle\ge 2\langle a,b\rangle^2-1,
-\]
+$$
 也就是 $\beta\le 2\delta$。
 :::
 
@@ -50,9 +50,9 @@ $$
 
 ::: {.theorem #thm-two-axis-second-axis-minimum title="第二轴字母的最少次数" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count"}
 分解 $R$ 所需的最少 $B$ 标签数为
-\[
+$$
 n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
-\]
+$$
 达到下界的分解有 $n$ 个 $B$ 标签和 $n+1$ 个 $A$ 标签位置，其中允许恒等因子。
 :::
 
@@ -64,9 +64,9 @@ n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
 
 ::: {.theorem #thm-two-axis-alternating-length title="指定交替轴序列的判据" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff"}
 当 $\ell\ge3$ 时，保向转动 $R$ 可以按给定轴序列分解，当且仅当
-\[
+$$
 \angle(y,Rx)\le(\ell-1)\delta.
-\]
+$$
 两个位置的判据是 $\angle(y,Rx)=\delta$。一个位置要求 $Rx=x$，空字表示恒等转动。
 :::
 

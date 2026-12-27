@@ -29,16 +29,16 @@ The strict inequality $\langle a, b\rangle_{\mathbb{R}}^2 < \norm{a}^2 \norm{b}^
 :::
 
 For the continuous factorization, we can count how many times the second circle is used. Let $a,b$ be nonparallel unit vectors, let $A$ and $B$ be their axis circles, and put
-\[
+$$
 \delta=\arccos|\langle a,b\rangle|,\qquad \beta=\arccos\langle a,Ra\rangle .
-\]
+$$
 Each letter is labeled by the circle selected for that factor, including any factor equal to the identity.
 
 ::: {.theorem #thm-two-axis-exact-aba title="Exactly when one second-axis rotation suffices" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff"}
 For a proper rotation $R$, there exist $T,U\in A$ and $S\in B$ with $R=TSU$ if and only if
-\[
+$$
 \langle a,Ra\rangle\ge 2\langle a,b\rangle^2-1,
-\]
+$$
 or equivalently $\beta\le 2\delta$.
 :::
 
@@ -48,9 +48,9 @@ Orient $b$ so $c=\langle a,b\rangle\ge0$. This leaves $B$ unchanged. Write $a=cb
 
 ::: {.theorem #thm-two-axis-second-axis-minimum title="The minimum number of second-axis letters" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count"}
 The minimum number of letters labeled $B$ in a word for $R$ is
-\[
+$$
 n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
-\]
+$$
 An attaining word has $n$ letters labeled $B$ and $n+1$ slots labeled $A$, including any identity factors.
 :::
 
@@ -62,9 +62,9 @@ If both axis circles cost one per use, a shortest word can alternate between the
 
 ::: {.theorem #thm-two-axis-alternating-length title="A prescribed alternating schedule" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff"}
 For $\ell\ge 3$, a proper rotation $R$ fits this schedule exactly when
-\[
+$$
 \angle(y,Rx)\le(\ell-1)\delta.
-\]
+$$
 For two slots the criterion is $\angle(y,Rx)=\delta$. A single slot requires $Rx=x$, and the empty word represents the identity.
 :::
 

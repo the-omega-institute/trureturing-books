@@ -98,43 +98,43 @@ Since $\sin a\sin b=\sin^2(s/2)-\sin^2(d/2)$, this proves $R^2<\sin^4(s/2)$ when
 
 #### Local square optimality at the four-edge half-turn threshold
 
-For every budget \(0<\rho\le8\), the square is a strict local minimum, modulo common spatial rotations, of the signed quaternion scalar among all closed spatial four-edge error words at that budget. In particular, the threshold square at \(\rho_0=8\arcsin(2^{-1/4})\) has a neighborhood of normalized shapes containing no half-turn at nearby smaller budgets.
+For every budget $0<\rho\le8$, the square is a strict local minimum, modulo common spatial rotations, of the signed quaternion scalar among all closed spatial four-edge error words at that budget. In particular, the threshold square at $\rho_0=8\arcsin(2^{-1/4})$ has a neighborhood of normalized shapes containing no half-turn at nearby smaller budgets.
 
-Write \(x=\rho/8\) and \(S=\sin^2 x\). Split the word into two consecutive pairs with half-edge lengths
+Write $x=\rho/8$ and $S=\sin^2 x$. Split the word into two consecutive pairs with half-edge lengths
 $$
  (a,b)=(x+h+t_1,x+h-t_1),\qquad
  (c,d)=(x-h+t_2,x-h-t_2).
 $$
-The Euclidean diagonal in the half-edge vectors has length \(D\), and \(D=\sqrt2 x\) at the square. The pair products have scalar coefficients \(\alpha_1,\alpha_2\), axial coefficients \(\beta_1,\beta_2\) along their own sums, and transverse lengths \(R_1,R_2\). With \(\phi\) the angle from alignment of the transverse vectors, the signed scalar is
+The Euclidean diagonal in the half-edge vectors has length $D$, and $D=\sqrt2 x$ at the square. The pair products have scalar coefficients $\alpha_1,\alpha_2$, axial coefficients $\beta_1,\beta_2$ along their own sums, and transverse lengths $R_1,R_2$. With $\phi$ the angle from alignment of the transverse vectors, the signed scalar is
 $$
  F=\alpha_1\alpha_2+\beta_1\beta_2-R_1R_2\cos\phi .
 $$
-These five variables \(h,t_1,t_2,D,\phi\) are smooth shape coordinates near the square. Align the first pair sum to a fixed axis and its nonzero transverse quaternion coefficient to a fixed direction around that axis. Both triangles are nondegenerate, and their sides determine each pair up to a rotation about its sum. The remaining relative rotation is \(\phi\).
+These five variables $h,t_1,t_2,D,\phi$ are smooth shape coordinates near the square. Align the first pair sum to a fixed axis and its nonzero transverse quaternion coefficient to a fixed direction around that axis. Both triangles are nondegenerate, and their sides determine each pair up to a rotation about its sum. The remaining relative rotation is $\phi$.
 
-The first four coordinate derivatives vanish at the square by symmetry in each length difference, exchange of the two pairs, and the stationary diagonal calculation below. The twist derivative vanishes at \(\phi=0\). The Hessian is diagonal in these coordinates. The pair invariants are even in each \(t_i\), exchange sends \(h\) to \(-h\) with \(t_1=t_2=0\), and the twist enters through its cosine.
+The first four coordinate derivatives vanish at the square by symmetry in each length difference, exchange of the two pairs, and the stationary diagonal calculation below. The twist derivative vanishes at $\phi=0$. The Hessian is diagonal in these coordinates. The pair invariants are even in each $t_i$, exchange sends $h$ to $-h$ with $t_1=t_2=0$, and the twist enters through its cosine.
 
-With \(h=t_1=t_2=\phi=0\), put \(C_D=D^2/(2x^2)-1\). Then \(F=1-2S^2(1-C_D^2)\), so the quadratic coefficient in \(D-\sqrt2 x\) is \(4S^2/x^2\). The twist coefficient is \(S^2/2\).
+With $h=t_1=t_2=\phi=0$, put $C_D=D^2/(2x^2)-1$. Then $F=1-2S^2(1-C_D^2)$, so the quadratic coefficient in $D-\sqrt2 x$ is $4S^2/x^2$. The twist coefficient is $S^2/2$.
 
-For either length-difference coefficient, first vary \(t_1=t_2=t\) and keep \(h=0,D=\sqrt2 x,\phi=0\). The matched-pair identity gives \(F=1-2R_1^2\). Write \(f(y)=\log(\operatorname{sinc} y)\) and \(j(y)=-\frac{d}{dy}(y\cot y)\). The transverse formula gives
+For either length-difference coefficient, first vary $t_1=t_2=t$ and keep $h=0,D=\sqrt2 x,\phi=0$. The matched-pair identity gives $F=1-2R_1^2$. Write $f(y)=\log(\operatorname{sinc} y)$ and $j(y)=-\frac{d}{dy}(y\cot y)$. The transverse formula gives
 $$
  R_1^2=S^2\left(1+\left[2f''(x)+\frac{4(j(x)^2-1)}{D^2}\right]t^2+O(t^4)\right).
 $$
-Indeed, the squared sinc-product contributes \(2f''(x)\), and the two remaining factors are \(1-4t^2/D^2\) and \(1+4j(x)^2t^2/D^2+O(t^4)\). Here \(f''(x)=1/x^2-\csc^2x<0\). Also \(j>0\) and \(j'=2\csc^2x(1-x\cot x)>0\) on \(0<x\le1\), with \(j(1)<1\) by \(\tan 1>1\). Therefore both identical length-difference coefficients of \(F\) are positive.
+Indeed, the squared sinc-product contributes $2f''(x)$, and the two remaining factors are $1-4t^2/D^2$ and $1+4j(x)^2t^2/D^2+O(t^4)$. Here $f''(x)=1/x^2-\csc^2x<0$. Also $j>0$ and $j'=2\csc^2x(1-x\cot x)>0$ on $0<x\le1$, with $j(1)<1$ by $\tan 1>1$. Therefore both identical length-difference coefficients of $F$ are positive.
 
-For the pair-sum imbalance \(h\), fix \(D=\sqrt2x\) and \(t_1=t_2=\phi=0\). At either equal pair length \(y=x\pm h\), the three coefficients are
+For the pair-sum imbalance $h$, fix $D=\sqrt2x$ and $t_1=t_2=\phi=0$. At either equal pair length $y=x\pm h$, the three coefficients are
 $$
  \alpha(y)=1-\frac{D^2\sin^2 y}{2y^2},\qquad
  \beta(y)=\frac{D\sin(2y)}{2y},\qquad
  R(y)=\frac{D\sqrt{4y^2-D^2}\sin^2 y}{2y^2}.
 $$
-The identity \(\alpha^2+\beta^2+R^2=1\) gives the quadratic coefficient of \(F\) in \(h\) as \(-2(\alpha'^2+\beta'^2+RR'')\) at \(y=x\). Differentiation at fixed \(D\) gives \(R''(x)=2\cos(2x)-4S/x^2\) and
+The identity $\alpha^2+\beta^2+R^2=1$ gives the quadratic coefficient of $F$ in $h$ as $-2(\alpha'^2+\beta'^2+RR'')$ at $y=x$. Differentiation at fixed $D$ gives $R''(x)=2\cos(2x)-4S/x^2$ and
 $$
  \alpha'^2+\beta'^2+RR''
  =2\cos x\left(\cos x(1+(\sin x/x)^2)-2\sin x/x\right)<0 .
 $$
-For \(0<x\le1\) one has \(0<\cos x<\sin x/x\le1\), which gives the strict sign. This proves positivity in the remaining mode.
+For $0<x\le1$ one has $0<\cos x<\sin x/x\le1$, which gives the strict sign. This proves positivity in the remaining mode.
 
-The Hessian is therefore positive definite on the five shape coordinates. Its coefficients vary continuously near \(\rho_0\), so one can choose a common neighborhood of the normalized square shapes for all nearby budgets. Below \(\rho_0\) the square scalar \(1-2\sin^4(\rho/8)\) is positive, hence every shape in that neighborhood has positive scalar as well. A global lower bound in the unmatched-length class still requires control away from the square.
+The Hessian is therefore positive definite on the five shape coordinates. Its coefficients vary continuously near $\rho_0$, so one can choose a common neighborhood of the normalized square shapes for all nearby budgets. Below $\rho_0$ the square scalar $1-2\sin^4(\rho/8)$ is positive, hence every shape in that neighborhood has positive scalar as well. A global lower bound in the unmatched-length class still requires control away from the square.
 
 #### The three-edge threshold and a short-edge exclusion
 
@@ -620,7 +620,7 @@ Solve the two transverse component equations $H_2=H_3=0$ near either choice $g_0
 For a uniform estimate near each branch let $w=(\tau,g)$, $w_*=(\tau_*,g_*)$ and $H_\perp=(H_2,H_3)$. On a small convex parameter ball the transverse derivative is uniformly within half the smallest singular value of its limiting matrix $\operatorname{diag}(1/2,g_0)$. Integrating on the segment from $w_*$ to $w$ gives $|w-w_*|\le C|H_\perp(L,t,w)|$. The axial component is uniformly Lipschitz in $w$. Thus
 $$
  c_0|t|\le |H_1(L,t,w_*)|
- le |H_1(L,t,w)|+C'|H_\perp(L,t,w)|
+ \le |H_1(L,t,w)|+C'|H_\perp(L,t,w)|
 $$
 with $c_0>0$. Multiplication by $L^2t^4$ and the smallest singular value of the waist curvature map gives the stated signed angle bound. The reflection acts on this mounted family because $e_1,e_2$ are angular. Other initial directions at the waist still require a separate analysis.
 

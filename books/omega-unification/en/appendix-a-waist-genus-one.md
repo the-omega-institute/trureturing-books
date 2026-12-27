@@ -316,12 +316,12 @@ If prescribed marked curves on the full body are admitted, the same synchronized
 The initial tangents also obstruct every shared right continuation confined to the waist after the two signed transports have been matched. On an oriented round waist, let $P$ denote tangent parallel transport along an entire path, and let $u$ be its initial unit tangent. Along a minor geodesic the running unit tangent is parallel. At a right join it rotates by $+\pi/2$ or $-\pi/2$. Oriented tangent transport commutes with these rotations, so the terminal tangent is $J^k P u$ for some integer $k$, with $J$ the positive quarter-turn at the terminal point. Equality of the signed waist lifts implies equality of the tangent transports. Thus, if two paths have the same signed transport, the angle between their final tangent lines modulo $\pi/2$ equals the initial angle modulo $\pi/2$. The same conclusion holds when one assumes equality after a shared suffix, since its signed transport is invertible.
 
 For the three-leg path against the four one-turn alternatives, the initial unit tangent dot products in short-first negative, short-first positive, long-first negative, long-first positive order are
-$
+$$
 -\frac{161}{289},\qquad
 -\frac{6274359}{15770441},\qquad
 -\frac{68172}{80053},\qquad
 -\frac{42292}{56933}.
-$
+$$
 For a unit tangent leaving $A$ toward $W$, the replay uses $(W-(A\cdot W)A)/\sqrt{1-(A\cdot W)^2}$. Each cosine $c$ satisfies $\min(c^2,1-c^2)\ge (6274359/15770441)^2>0$. Therefore the angle between the final unoriented tangent lines is at least $\arcsin(6274359/15770441)$, even after independent waist continuations that match the signed transport. No waist tangent is perpendicular to both.
 
 ### A common intrinsic return needs more than a meridian and one geodesic
@@ -365,15 +365,15 @@ python3 experiments/ch39-omega-research/replay/waist-reflected-clock-band.py
 At the pinned value $z=11/24$, each of the two routes in every reflected pair has its own rational waist return to $D$ with three acute edges and right joins. The witnesses are independent. Their reset products differ, so these particular returns separate rational reachability from synchronization at $D$.
 
 Pull back through $R$. The reflected endpoint becomes $A$, the target remains $D$, and the incoming tangent line is that of an original departure. Let $u$ be the corresponding original unit tangent at $A$. Put $w=A\times u$, $H=A\cdot D$, $\chi=w\cdot D$, and $\nu=u\cdot D$. These are rational for the pinned pair. The return has first vertex $Y=\cos a\,A+\sigma\sin a\,w$, where $0<a<\pi/2$ and $\sigma=\pm1$. Set $x=D\cdot Y$ and $r=\sqrt{x^2+\nu^2}$. If $x>0$, $\nu\ne0$, and $r<1$, the second vertex
-$
+$$
 Z=\frac{xY+\nu u}{r}
-$
+$$
 makes the three acute edges $A\to Y\to Z\to D$. The first seam is right because $Y\cdot u=0$. The two internal joins follow from $A\cdot Z=\cos a\,(Y\cdot Z)$ and $Y\cdot D=(Y\cdot Z)(Z\cdot D)$. The successive cosines are $\cos a,x/r,r$. The reset overlap is $\cos a\,x$, and the corresponding sines are $\sin a,|\nu|/r,|\sigma\chi\cos a-H\sin a|$. Thus the total angle phase $e^{i(a+b+c)}$ of any rational return of this form is a product of three explicit rational complex units. Equality of total angles requires equality of these units' products and is equivalent to it for three acute edges.
 
 For rational marks, each such completion is found by testing
-$
+$$
 y^2=\big[H(1-t^2)+2\sigma\chi t\big]^2+\nu^2(1+t^2)^2,\qquad t=\tan(a/2)\in(0,1),
-$
+$$
 with $y=r(1+t^2)>0$. Conversely any three acute right edges from the prescribed incoming line have this form. Their first direction must be $\pm w$, the plane of the second leg is $\operatorname{span}(Y,u)$, and the final right join forces its penultimate vertex to be the normalized projection onto that plane.
 
 For the three-leg original departure use $t=35/86,\sigma=+1$ in all four pairs. The last cosine is $2784/3145$. For the one-turn original departure, use the following values.
@@ -392,9 +392,9 @@ The arm paired with the three-leg original departure requires at least three rat
 ### Three edges per arm cannot synchronize reset and length
 
 Reduction modulo $211$ excludes both short-first mountings. Reduction modulo $283$ excludes both long-first mountings. The certificate compares the attainable triples $(\rho,\cos L,\sin L)$, where $\rho=\cos a\,x$ and $L=a+b+c$. Put $C=\cos a$, $S=\sin a$, and $k=\sigma\chi C-HS$. The triple is calculated by
-$
+$$
 \rho=Cx,\qquad e^{iL}=(C+iS)(x+i|\nu|)(r+i|k|)/r .
-$
+$$
 For the three-leg original departure, $(\chi,|\nu|)=(735/11849,201696/296225)$. The two-leg original departure gives $(\pm3/5,336/1025)$ in the short-first cases and $(\pm84/205,561/1025)$ in the long-first cases.
 
 For either prime $p$, all these fixed fractions are $p$-integral and $\nu\ne0\bmod p$. Reduce the first-leg half-angle parameter using primitive projective coordinates $t=m/n$. Because $p\equiv3\pmod4$, $m^2+n^2$ never vanishes at a projective residue. Thus $C,S,x$ are $p$-integral. The identity $r^2=x^2+\nu^2$ makes $r$ a $p$-adic unit, since $-1$ is a nonsquare. The replay visits every $t\in\mathbb P^1(\mathbb F_p)$, both first directions, both nonzero roots for $r$, and both signs for $k$ in the role of $|k|$. It collects $380$ triples against $421$ modulo $211$, and $593$ against $613$ modulo $283$. Both intersections are empty. The four mountings therefore admit no pair of three-edge rational waist suffixes matching total length and reset, even with arbitrary signed transports. As each arm already needs at least three edges, a synchronized rational waist return would need at least four edges on one arm.
@@ -404,16 +404,16 @@ For either prime $p$, all these fixed fractions are $p$-integral and $\nu\ne0\bm
 Each displayed three-edge witness also excludes every four-edge rational waist return on its opposite arm that shares both reset and signed transport. The first angles of both arms may vary in the unrestricted three-versus-four problem.
 
 To derive the four-edge condition, pull both paths through $R$ and write the four-edge path as $A\to Y\to Z\to W\to D$. For its incoming tangent line use the frame $(A,w,-u)$, where $w=A\times u$. Along an edge, transport this frame by the shortest-arc rotation and use a signed angle to choose the direction of motion. At each right join replace the tangent frame $(v,n)$ by $(n,-v)$ before the next edge. Thus the components of the transported $u$ change by $(a,b)\mapsto(b,-a)$. Starting with $(0,-1)$, three joins give $(1,0)$. Let $P$ be the tangent transport of the fixed three-edge witness, and put $p=P u$. For any matching four-edge path, $p$ is therefore its final reference tangent. The first and last signed angles $a,d\in(-\pi/2,\pi/2)$ give
-$
+$$
 Y=\cos a\,A+\sin a\,w,\quad W=\cos d\,D-\sin d\,p,
 \quad T_1=-\sin a\,A+\cos a\,w,\quad T_4=\sin d\,D+\cos d\,p.
-$
+$$
 The second and third edge planes have unit normals $T_1,T_4$. The join at $Z$ forces $T_1\cdot T_4=0$. Then $(T_1,T_4,Z)$ is an orthonormal frame up to orientation. Since $Y\perp T_1$ and $W\perp T_4$, the two middle-edge cosines multiply to $Y\cdot W$. Hence the four-edge reset overlap is $\cos a\cos d\,(Y\cdot W)$.
 
 Let $s=\tan a$. Define $M=(w-sA)\cdot D$, $N=(w-sA)\cdot p$, $E=(A+sw)\cdot D$, and $F=(A+sw)\cdot p$. In the pinned witnesses $M,N$ have no common zero, as certified by their nonzero determinant modulo the primes below. Thus $T_1\cdot T_4=0$ requires $M\ne0$ and $\tan d=-N/M$. Matching the reset $\rho$ of the fixed witness gives the quartic
-$
+$$
 M(ME+NF)-\rho(1+s^2)(M^2+N^2)=0 .
-$
+$$
 All coefficients are rational. The replay computes $P$ by rational shortest-arc rotation matrices and checks the homogenized quartic on every projective residue. The primes for the four mountings are as follows.
 
 | Mounting | Fixed $35/86$ witness | Fixed opposite witness |
@@ -426,9 +426,9 @@ All coefficients are rational. The replay computes $P$ by rational shortest-arc 
 There are no projective roots in any of the eight tests. Equality of signed transport implies equality of $P$, so this excludes the displayed three-edge witnesses from forming a synchronized pair with any four-edge rational return, independently of its physical length.
 
 The four-edge exclusion holds on an infinite family around each displayed witness. For $\mu=1-\nu^2$, use the projective return curve
-$
+$$
 x^2+k^2=\mu v^2,\qquad r^2+k^2=v^2 .
-$
+$$
 In the affine chart $v=1$, the values $\cos a=(Hx+\chi k)/\mu$ and $\sin a=(\chi x-Hk)/\mu$ recover the signed first angle. The two square roots over the $k$-line have distinct branch pairs $\{\pm\sqrt\mu\}$ and $\{\pm1\}$. They give a connected degree-four cover with eight simple ramification contributions, so the smooth projective curve has genus one. It has a rational base point from each displayed witness.
 
 The map to $E_\nu\colon Y_E^2=X_E(X_E-1)(X_E-\mu)$ is $X_E=k^2/v^2,\ Y_E=kxr/v^3$. It becomes an isogeny after translating the image of the base point to the origin. For the three values $|\nu|=201696/296225,\ 336/1025,\ 561/1025$, good-prime counts are respectively $(8,16)$ at $(7,13)$, $(16,24)$ at $(11,23)$, and $(8,24)$ at $(7,19)$. Prime-to-characteristic torsion reduction at the two primes bounds the torsion order by eight in each case. The full rational two-torsion and the halves of $(1,0)$ already supply eight points. The halves have $X_E=1\pm|\nu|$, as one finds by intersecting the cubic with the lines $Y_E=(1\pm|\nu|)(X_E-1)$. The displayed witness images have $0<X_E<\mu$ and $X_E\ne1-|\nu|$, so they have infinite order and the return curves have positive rank.
@@ -444,16 +444,16 @@ python3 experiments/ch39-omega-research/replay/waist-independent-return.py
 Each of the four reflected pairs at $z=11/24$ admits a synchronized right-join waist return to $D$ using three acute edges on one arm and four on the other. Either arm can have the three edges. The marked normals are algebraic. The matching includes physical length, unit-gain reset and full signed transport. The initial clock stays defined and its terminal value follows from the common endpoint.
 
 For each pair, pull back both suffixes by the same $R$ so they begin at $A$. Use the three-edge projection formula above with signed first angle $\alpha$. For its transport $P$, put $p=P u$, where $u$ is the incoming reference tangent of the other arm. Choose the four-edge signed first angle $\beta$. It gives $Y,T_1$ as in the four-edge calculation above. Write $m=T_1\cdot D,\ n=T_1\cdot p$. In the boxes below, $m\ne0$. Set
-$
+$$
 \cos d=\frac{|m|}{\sqrt{m^2+n^2}},\qquad
 \sin d=\frac{-\operatorname{sgn}(m)n}{\sqrt{m^2+n^2}} .
-$
+$$
 Then $W=\cos d\,D-\sin d\,p$ and $T_4=\sin d\,D+\cos d\,p$. The middle vertex is the sign of $T_1\times T_4$ that gives positive dot product with $Y$. The joins are right by the perpendicular edge planes, and the last tangent line is $\mathbb R p$.
 
 Take the vector $f(\alpha,\beta)$ of the two differences in reset products and total angular lengths. On each closed box of coordinate radius $10^{-8}$, the replay computes an enclosure of the full Jacobian $J$ by differentiating the edge formulas with Arb interval arithmetic. It chooses an invertible dyadic matrix $B$ from the inverse of the center Jacobian. If $c$ is the center and $s=10^{-8}$, the checked inequality in each coordinate is
-$
+$$
 |(Bf(c))_i|+s\sum_j\sup_{\text{box}}|(I-BJ)_{ij}|<s .
-$
+$$
 Consequently $x\mapsto x-Bf(x)$ is a contraction of the box into itself. Its unique fixed point makes both differences zero.
 
 | Original order and mounting | Three-edge suffix on the arm with original three-edge departure, $(\alpha,\beta)$ | Three-edge suffix on the other arm, $(\alpha,\beta)$ |
@@ -472,40 +472,40 @@ The constructions are pairwise for the four reflected comparisons. They leave op
 ### The first three-edge mark is irrational in each certified box
 
 Write $t=\tan(\alpha/2)$, $s=\tan(\beta/2)$. For the three-edge arm use the signed-angle frame $Y=\cos\alpha\,A+\sin\alpha\,w_3$, $T=-\sin\alpha\,A+\cos\alpha\,w_3$, and let $x=Y\cdot D,\ k=T\cdot D,\ \nu=u_3\cdot D,\ r^2=x^2+\nu^2$. For the other arm put $p_0=rP u_4$. Parallel transport in the successive right-join frames gives
-$
+$$
 p_0=-(u_4\cdot w_3)\{k(xY+\nu u_3)-r^2T\}+(u_4\cdot u_3)(xu_3-\nu Y).
-$
+$$
 In particular this numerator is rational in $t$. To see the formula, start with the tangent frame $(w_3,-u_3)$. After two right joins the transported components change sign. The last reference tangent is $k(xY+\nu u_3)/r-rT$, and its reference normal is $(xu_3-\nu Y)/r$.
 
 For the four-edge arm put $m=T_1\cdot D,\ n_0=T_1\cdot p_0,\ q^2=m^2r^2+n_0^2,\ \ell_0=T_1\cdot(D\times p_0)$, and $Z_0=T_1\times(-n_0D+mp_0)$. The last three length factors for this arm have cosine-sine pairs represented by
-$
+$$
 \frac{|Y_4\cdot Z_0|+i|u_4\cdot Z_0|}{q},\qquad
 \frac{|\ell_0|+i q}{r},\qquad
 \frac{|m|r+i|n_0|}{q}.
-$
+$$
 The first factor uses the plane $\operatorname{span}(Y_4,u_4)$. For the middle factor, $T_1\cdot W$ has magnitude $q/r$ and gives the sine. The last uses the normalized pair for $d$ above.
 
 Set $A_3=(\cos\alpha+i|\sin\alpha|)(x+i|\nu|)$ and $A_4=(\cos\beta+i|\sin\beta|)(|Y_4\cdot Z_0|+i|u_4\cdot Z_0|)$. Writing $A_3q^2/A_4=B_\mathrm{re}+iB_\mathrm{im}$, $K=|k|,\ M=|m|,\ N=|n_0|,\ \Lambda=|\ell_0|$, the length equation is
-$
+$$
 (B_\mathrm{re}+iB_\mathrm{im})(r+iK)=(\Lambda+i q)(Mr+iN).
-$
+$$
 Eliminating $q$ between the real and imaginary parts gives $C+Dr=0$, where
-$
+$$
 C=\Lambda q^2-B_\mathrm{re}(Mr^2+KN),\qquad D=B_\mathrm{im}(MK-N).
-$
+$$
 Thus $C^2-D^2r^2=0$ is necessary. Both it and the common-reset equation are rational in $(t,s)$ after fixing the absolute-value signs. The reset formula uses
-$
+$$
 \rho_4=\cos\beta\,m\frac{m(D\cdot Y_4)+n_0(p_0\cdot Y_4)/r^2}{m^2+n_0^2/r^2}.
-$
+$$
 
 The replay encloses every sign throughout the respective box, clears denominators, and computes the exact resultant eliminating $s$. In each of the eight boxes the resultant in $t$ has degree $352$. It multiplies the factors back to check exact reconstruction and gives each factor a prime with no projective root. A rational $t$ would reduce to a projective root of a factor at that prime. Thus $t$ is irrational in each box. Since a rational first mark $Y$ would give $t=(w_3\cdot Y)/(1+A\cdot Y)\in\mathbb Q$, each certified solution contains an irrational first mark on its three-edge arm.
 
 ### A common early exposure distinguishes the synchronized histories
 
 All synchronized terminal quantities in these eight constructions agree within each pair. Sample both routes at angular progress $s_*=2\arctan(1/128)$ after the reflected point $E$, at the same physical time on the two paths. Their original and reflected-prefix lengths agree. The first edge of every suffix has angle greater than $1/64>s_*$ throughout its certified box. In the pullback frame the clock overlap on an arm whose signed first direction is $w$ is
-$
+$$
 F_w=(E\cdot A)\cos s_*+(E\cdot w)\sin s_*.
-$
+$$
 The formulas use rational $A,E,w$ and rational $(\cos s_*,\sin s_*)=(16383,256)/16385$. Hence the certified sign of the first angle suffices to read this overlap without computing the isolated root further.
 
 The replay checks $1/2<F_w<1$ for both arms. If $\delta$ is the difference of their fixed-start clock readings, the logarithm derivative gives $|F_1-F_2|\le|\delta|\le2|F_1-F_2|$. Use the frozen critical-line input and the first marked zero $1/2+i\gamma_1$, with $14<\gamma_1<15$. The normalized phase mark $e^{i\gamma_1 C}$ at clock reading $C$ gives chord $2|\sin(\gamma_1\delta/2)|$. Because $|F_1-F_2|\le2\sin s_*$, its phase difference has magnitude less than $60\sin s_*<1$. The chord is therefore at least $2\gamma_1|\delta|/\pi$, which is greater than $98|F_1-F_2|/11$. The least of these rational lower bounds is $23395739136/6726183492925>0.0034$. Any readout depending only on the synchronized terminal quantities gives identical values on the two routes. The common-time interior clock and the registered critical-line phase distinguish them in all eight cases. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [First-ordinate clock calibration](appendix-a-waist-genus-one.md#ou-waist-pinned-spin-gap)
@@ -536,31 +536,31 @@ python3 experiments/ch39-omega-research/replay/waist-four-three-rational-scan.py
 ## A Gaussian prime contrast at height 15 {#ou-waist-gaussian-early-contrast}
 
 Use the two fixed-start clock readings at the common early exposure established for the eight algebraic synchronized pairs. Put $\delta=C_1-C_2$. For the existing centered Gaussian prime observer
-$
+$$
 R_v(c)=-2\sum_{\gamma>0}m_\gamma e^{-v\gamma^2/2}\cos(c\gamma)
-$
+$$
 define $V_{v,H}(\delta)=R_{v,H}(\delta)-R_{v,H}(0)$, with $R_{v,H}$ retaining $0<\gamma\le H$. The full $V_v$ uses the absolutely convergent Gaussian series, by the $O(T\log(T+2))$ zero count. The same-ordinate squared chord identity gives
-$
+$$
 V_{v,H}(\delta)=\sum_{0<\gamma\le H}m_\gamma e^{-v\gamma^2/2}
        |e^{i\gamma C_1}-e^{i\gamma C_2}|^2 .
-$
+$$
 Every term is nonnegative. At $v=1/64,\ H=15$ the first marked ordinate alone gives $V_{v,15}(\delta)>e^{-225/128}q_*^2$, where $q_*=23395739136/6726183492925$ is the uniform early chord bound. For $x=225/128$, the exponential is bounded above by $\sum_{j=0}^6 x^j/j!+x^7/(7!(1-x/8))<6$. Hence $V_v(\delta)\ge V_{v,15}(\delta)>q_*^2/6>1/500000$ in all eight cases. At the synchronized terminal readings $\delta=0$ and both contrasts vanish.
 
 In the prime formula, $V_v(\delta)$ evaluates the same centered observer at the signed clock difference and at zero. Equivalently it compares the two route phases at a common registered ordinate. The imported critical-line theorem places the nontrivial zeros on the critical line. The explicit formula for the Gaussian observer pairs the phases of conjugate zeros. Applying the contrast requires a device that retains that common phase reference or supplies the interior clock difference to the existing observer. [Gaussian prime observer](ch03-s04-s04-prime-frequency-clock-filters.md) · [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 On the whole interval $0\le d\le1/15$, termwise differentiation of the finite sum gives $V_{1/64,15}'(d)>40d$ for $d>0$. Each retained derivative is nonnegative since $\gamma d\le1$, and the first supplies the bound using $\sin(\gamma_1d)\ge2\gamma_1d/\pi$, $\gamma_1>14$, and $e^{-225/128}>1/6$. It follows that
-$
+$$
 |V_{1/64,15}(d_1)-V_{1/64,15}(d_2)|\ge20|d_1^2-d_2^2|.
-$
+$$
 Thus the contrast determines the clock-gap magnitude on this interval with a quadratic lower sensitivity at zero. Each of the eight early comparisons lies in the interval.
 
 The relative clock also has an exact finite prime-power representation. The two early overlaps are rational, so write $F_2/F_1=N_+/N_-$ in lowest terms. Then
-$
+$$
 \delta=\log(F_2/F_1)
  =\sum_p v_p(N_+)\log p-\sum_p v_p(N_-)\log p,\qquad
 e^{i\gamma\delta}=\prod_p e^{i\gamma\log(p^{v_p(N_+)})}
                         \prod_p e^{-i\gamma\log(p^{v_p(N_-)})},
-$
+$$
 where each product uses its nonzero valuations. For the eight comparisons the replay verifies both factorizations, with at most nine signed prime-power factors per pair and maximum individual prime power $701020794319$. This bound is on the integer factors used to represent the clock difference. The spectral cutoff in the contrast remains $15$. If each unit factor has chord error at most $\varepsilon$, telescoping the products gives an error at most $9\varepsilon$ in the relative unit phase.
 
 Across the eight rows there are $31$ distinct primes. A registered phase table can assign each prime the two symbols $e^{i\gamma\log p}$ and $e^{-i\gamma\log p}$. These use $62$ labels. Including the identity uses $63$ of the $64$ available labels. Repeating a symbol according to its exponent realizes each relative phase using at most ten symbols. The assignment requires those prime phases as the registered symbol actions.
@@ -568,13 +568,13 @@ Across the eight rows there are $31$ distinct primes. A registered phase table c
 ### An isolated prime window reads the early overlap
 
 Let $L=\log2$, $d=\log(9/8)$, and $g=d/8$. For $a>0$, put $T_a(x)=(1-|x|/a)_+/a$, the triangular probability density on $[-a,a]$, and set $K=T_d*T_g$. Calibrate the input overlap $F\in[-1,1]$ to the center $\ell(F)=L+d/2+dF/4$. Define
-$
+$$
 M(F)=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}K(\log n-\ell(F)).
-$
+$$
 For $x=\ell(F)-L\in[d/4,3d/4]$, every $x-y$ with $|y|\le g$ is on the positive linear part of $T_d$. The zero mean of $T_g$ gives $K(x)=(d-x)/d^2$. The union of the prime windows over $F\in[-1,1]$ is $[L-7d/8,L+15d/8]$, inside $(0,\log3)$, by $2^8 8^7>9^7$ and $2^8 9^{15}<3^8 8^{15}$. Thus its only prime-power term is $n=2$, and
-$
+$$
 M(F)=\kappa(2-F),\qquad \kappa=\frac{\log2}{4d\sqrt2}.
-$
+$$
 The inverse has Lipschitz constant $1/\kappa$. At the eight early comparisons $|F_1-F_2|\ge2626052352/6726183492925$, so $|M(F_1)-M(F_2)|>0.0004061649$.
 
 For the spectral formula write $w_a(t)=\operatorname{sinc}^2(at/2)$ and $h_\ell(t)=w_d(t)w_g(t)\cos(\ell t)/\pi$. Its angular Fourier transform is $K(u-\ell)+K(u+\ell)$. It is even and entire with fourth-power decay on horizontal strips. The book's Guinand–Weil formula then gives $M(F)=\pi[A(h_\ell)-\sum_\gamma h_\ell(\gamma)]$, with the specified pole and gamma background $A$ and both signed ordinates. The arithmetic side has one term. The formula's spectral sum is the full one. [Fourier and explicit-formula normalization](appendix-c.md#ou-overlapping-prime-power-windows)
@@ -584,11 +584,11 @@ Each initial overlap $F(s)$ on the waist has $|F'(s)|\le1$ in angular arclength.
 ### A signed phase distinguishes both departure directions
 
 For each pinned mounting, consider arbitrary suffixes starting along the two prescribed right-join lines and with first edges longer than $s_*=2\arctan(1/128)$. In the pullback frame put $w_i=A\times u_i$ for the two reference directions. At the common exposure the four choices of signs $\sigma_0,\sigma_1\in\{-1,1\}$ give rational overlap ratios
-$
+$$
 R_{\sigma_0,\sigma_1}=
 \frac{(E\cdot A)\cos s_*+\sigma_1(E\cdot w_1)\sin s_*}
      {(E\cdot A)\cos s_*+\sigma_0(E\cdot w_0)\sin s_*}.
-$
+$$
 In every mounting the four ratios are distinct, with pairwise distance greater than $1/1250$. At the first zero the phase values $e^{i\gamma_1\log R_{\sigma_0,\sigma_1}}$ have pairwise chord distance greater than $1/100$. Thus a signed relative phase measurement with registered first-zero reference and chord error below $1/200$ recovers both signs. The test uses no edges after the common exposure.
 
 ~~~sh
@@ -600,10 +600,10 @@ python3 experiments/ch39-omega-research/replay/waist-gaussian-early-contrast.py
 For each boxed algebraic three-versus-four synchronization, the field over $\mathbb Q$ generated by all marked normals has degree exactly $48$. Let $t,s$ be the signed first half-angle tangents of the two arms. The replay computes both resultants of the reset and phase polynomials over $\mathbb Q$. In each coordinate box, interval Horner evaluation excludes every irreducible factor except one of degree $48$. Thus $t$ and $s$ both have degree $48$ over $\mathbb Q$.
 
 To show that $s\in K=\mathbb Q(t)$, the replay specializes the two polynomials in $s$ at a simple root of the minimal polynomial of $t$ modulo a prime $p$. In the order of the two columns within each row of the earlier box table, the prime and residue pairs are
-$
+$$
 (29,16),\ (61,46),\ (19,2),\ (67,32),\
 (31,13),\ (31,8),\ (43,35),\ (61,33).
-$
+$$
 Hensel lifting gives an embedding of $K$ into $\mathbb Q_p$ with $t$ in that residue class. The replay checks that both leading coefficients in $s$ are $p$-adic units. After division by these coefficients the two polynomials are monic and integral. A monic common factor is integral and reduces in the same degree, since its roots are integral over $\mathbb Z_p$. The two reduced polynomials have gcd of degree one. The minimal polynomial of the actual $s$ over $K$ divides both, so it has degree one.
 
 All quantities in the phase elimination except the radii $r,q$ are now in $K$. The coefficient $D=B_\mathrm{im}(MK-N)$ is bounded away from zero on each root box. The unsquared relation $C+Dr=0$ therefore puts $r$ in $K$. The real part of the phase equation gives $q=((\Lambda M-B_\mathrm{re})r+B_\mathrm{im}K)/N$, with $N>0$ by the acute last edge. This puts $q$ and all marked normals in $K$. Conversely the first mark of the three-edge arm recovers $t$ by rational projection and normalization, so the marks generate $K$.
@@ -630,19 +630,19 @@ Pull the suffixes back through the shared reflection to $A$. Fix $P_0$, the ordi
 All edge overlaps lie in $(0,1)$ and all reflected overlaps with the fixed starting clock are positive on these boxes. Each relative rotation with respect to the direct transport preserves the line of $p$. Strict positivity of its signed quaternion numerator dot product with the direct numerator then selects the direct lift. Replacing the angular equations by equality of the corresponding complex phases gives a rational semialgebraic system in first half-angle tangents and the positive normalization roots. The certified length difference has modulus less than one on each box. As in the three-versus-four construction, the isolated solution is algebraic.
 
 For rational exclusion, $p=P_0u$ is rational on each arm. On a four-edge arm with signed first angle $a$, put $m=T_1\cdot D,\ n=T_1\cdot p,\ q^2=m^2+n^2,\ \ell=T_1\cdot(D\times p)$, and $Z_0=T_1\times(-nD+mp)$. For $b_0=Y\cdot Z_0$ and $b_1=u\cdot Z_0$, the length phase is
-$
+$$
 e^{iL}=B(\Lambda+iq),\qquad
 B=\frac{(\cos a+i|\sin a|)(|b_0|+i|b_1|)(|m|+i|n|)}{q^2},\qquad \Lambda=|\ell|.
-$
+$$
 The formula follows from the three last-edge factors with $r=1$. For the two arms let $T=B_1/B_2$. Equality of the phases implies
-$
+$$
 (\operatorname{Re}(T)\Lambda_1-\Lambda_2)^2
  -(\operatorname{Im}(T))^2q_1^2=0 .
-$
+$$
 It accompanies the equality of the two rational reset products
-$
+$$
 \rho=\cos a\,m\frac{m(Y\cdot D)+n(Y\cdot p)}{m^2+n^2}.
-$
+$$
 For a rational return, $m\ne0$ by the short-return nonresidues used above. In particular $q>0$. The two middle edges are acute, so $\operatorname{sgn} b_0=-\operatorname{sgn}m\,\operatorname{sgn}\ell$, with no zero signs.
 
 As before, flipping both signs in either of the pairs $(m,n)$, $(b_0,b_1)$ and also flipping $\Lambda$ sends $B$ and $\Lambda$ both to their negatives. The eliminated phase equation stays invariant for a flip on either arm and the raw reset equation is independent of the sign choices. Normalize the polynomial choices for $m,b_0$ to positive and for $\ell$ to negative on each arm. Conjugating both $B$'s changes the sign of $\operatorname{Im}(T)$ only, so one first-sine choice can also be fixed. The replay traverses the $32$ remaining formal choices, without imposing extra inequalities on the normalized coordinates.
@@ -672,10 +672,10 @@ On any smooth projective matching curve finite over the transport line, the fibr
 ### The real phase-ratio curve has five elliptic factors
 
 In the real-ratio branch, equality of the length phases forces the ratio to be $1$ and the positive third-edge factors to agree. At fixed ordinary transport, put $\kappa_i=u_i\cdot(D\times P_\tau u_i)$ for arms $i=1,2$. If $\kappa_1^2,\kappa_2^2,1$ are nonzero and distinct, the common value $q$ of the third-edge sine is constrained by
-$
+$$
 y_0^2=f_0(q^2),\quad y_1^2=f_1(q^2),\quad y_2^2=f_2(q^2),
 \qquad (f_0(x),f_1(x),f_2(x))=(1-x,x-\kappa_1^2,x-\kappa_2^2).
-$
+$$
 These square roots recover the third-edge cosine and the two other coordinates in the first-angle planes. The smooth normalization has genus five. Its degree-eight map to the $q$-line has four simple ramification points over each of the six distinct values $\pm1,\pm\kappa_1,\pm\kappa_2$, and no ramification at infinity.
 
 For each pair $i<j$, the map $(x,v)=(q^2,q y_i y_j)$ gives the elliptic quotient $v^2=x f_i(x)f_j(x)$. The two remaining quotients are $v^2=f_0 f_1 f_2$ via $v=y_0y_1y_2$ and $v^2=x f_0 f_1 f_2$ via $v=q y_0y_1y_2$. The five pullbacks of $dx/v$ are respectively $2\,dq/(y_i y_j)$, $2q\,dq/(y_0y_1y_2)$, and $2\,dq/(y_0y_1y_2)$. The sign changes of the three square roots separate the three pair characters and the triple character. Within the triple character the functions $1$ and $q$ are independent. The pullbacks span the five-dimensional space of regular differentials, so the map of Jacobians to the product of these elliptic curves is an isogeny. For a fixed transport, any elliptic factor of rank zero gives a finite list of rational $q^2$ values from its torsion. Every surviving value still has to satisfy the reset and signed transport tests.
@@ -712,9 +712,9 @@ The replay writes $Z,W$ as rational numerator vectors divided by $q$. It checks 
 ### The reflected reversal has no rational marks
 
 Put $h=S(u_1)$ and $\delta=|u_3\cdot h|$. Since $D\times p=-h$ and $T_1$ is a unit vector perpendicular to $u_3$, the two rational quantities $\ell=T_1\cdot(D\times p)$ and $k=T_1\cdot(u_3\times h)$ satisfy $\ell^2+k^2=1-\delta^2$. This follows by projecting $h$ onto $u_3^\perp$ and taking its perpendicular there. The four-edge formula also gives $\ell^2+q^2=1$. The norm $q$ is positive as $\delta>0$. If the vertices were rational then $T_1$ would be rational, and any nonzero coordinate of $W$ in its rational numerator formula would give $q\in\mathbb Q$. Thus rational marking requires a rational point of
-$
+$$
 L^2+K^2=R T^2,\qquad L^2+Q^2=d^2 T^2,\qquad \delta=a/d,\quad R=d^2-a^2.
-$
+$$
 The affine coordinates for $T=1$ are $(L,Q,K)=(d\ell,dq,dk)$. This smooth intersection is the two-covering with class $(1,-1,-1)$ for $E:y^2=x(x-d^2)(x-R)$, using this order of roots for the descent. A rational point on it would put the class in the image of $E(\mathbb Q)/2E(\mathbb Q)$, in the left kernel of the Cassels pairing. In fact it belongs to the two-Selmer group and has pairing $-1$ with another class in each of the four cases. [Cassels, *Second descents for elliptic curves*](https://doi.org/10.1515/crll.1998.001)
 
 | Original order and mounting | $a/d$ | Size of the two-Selmer group | First two square classes of pairing witness | Places with local factor $-1$ |
@@ -735,10 +735,10 @@ For any rational right-join arm between these endpoints, the common square class
 If an angular length is a rational multiple of $\pi$, its phase must be one of $\{1,-1,i,-i\}$ because every edge has rational sine and cosine. The first pair requires the norm class to be trivial and the second requires class $2$. Therefore the only possible finite $\tau$ for such angular lengths satisfy $1+\tau^2\in (2\cdot41\cdot197)\mathbb Q^{\times 2}$ or $1+\tau^2\in (41\cdot197)\mathbb Q^{\times 2}$, respectively. Both conics of possible transports can be parametrized from rational points, using $2\cdot41\cdot197=5^2+127^2$ and $41\cdot197=66^2+61^2$. The relative half-turn has norm class $2\cdot41\cdot197$ and cannot give a rational period.
 
 Let $P$ be the ordinary transport of the suffix on the $u_3$ arm, of any positive number of acute edges, with each interior join right. Its reflected reversal has the required initial right join only if the final arc normal is parallel to $h=S(u_1)$. On each edge transport takes the departure tangent to the arrival tangent and preserves the arc normal. At a right join these two lines exchange their roles for the next edge. The first arc has normal line $u_3$. Thus $P(u_3)=\pm h$ for odd edge count and $P(u_3)=\pm(D\times h)$ for even edge count. For each of the four mountings and each of the four possibilities $v=P(u_3)$, exact rational substitution gives
-$
+$$
 v_{41}(1+\operatorname{tr}P)=-1,\qquad
 1+\operatorname{tr}P=1+A\cdot D+u_3\cdot v+(A\times u_3)\cdot(D\times v)>0.
-$
+$$
 
 With rational marks, the first departure frame is rational. Inductively each edge has rational cosine and sine because its signed displacement along the rational unit departure tangent is rational. The next departure line is the transported arc normal, again rational and of unit length. Write $c_j,s_j$ for the cosine and positive sine of edge angle $\theta_j$. The complex product $\prod_j(1+c_j+i s_j)=X+iY$ has norm square $N=X^2+Y^2=\prod_j2(1+c_j)$ and normalized phase $e^{iL/2}$ with $L=\sum_j\theta_j$. The product of quaternion edge numerators has the same norm square $N$ and rational coefficients. The trace identity above therefore forces $v_{41}(N)$ odd, since $1+\operatorname{tr}P$ is four times the square of the normalized quaternion's real part.
 
