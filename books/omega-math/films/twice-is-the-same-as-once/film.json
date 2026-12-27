@@ -1,0 +1,30 @@
+{
+  "title": "Twice Is the Same as Once",
+  "title_zh": "做两遍等于做一遍",
+  "summary": "Some maps do nothing new the second time. On one axis with four points, exactly five of the sixteen maps x → a·x + b behave this way: each keeps the axis or pins it to a point. Three axes give 5 × 5 × 5 = 125.",
+  "summary_zh": "有些映射第二遍什么也不改变。四个点的一根轴上，十六个映射 x → a·x + b 里恰有五个如此：要么保留整根轴，要么把它钉在一点。三根轴合起来，5 × 5 × 5 = 125。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-27",
+  "duration": "2:15",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · points pressed to a floor, three maps run twice on four points, a four-by-four table of maps with the five idempotent ones lit, five slabs of twenty-five choices",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff",
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff",
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff"
+  ],
+  "outputs": {
+    "narrated_720p": "omega-math_twice-is-the-same-as-once_720p_narrated.mp4",
+    "cover": "omega-math_twice-is-the-same-as-once_cover.jpg"
+  }
+}
