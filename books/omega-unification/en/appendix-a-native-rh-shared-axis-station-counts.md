@@ -40,7 +40,7 @@ $$
 \mathbb E\exp\big(x(G\cdot B)^2/2+yH/2\big)
 =(1-y)^{-1}\left(1-x\left(1+(1-c^2)\frac{y}{1-y}\right)\right)^{-1/2}.
 $$
-This follows by first tilting the Gaussian by $yH/2$, which multiplies the variances along the first two axes by $(1-y)^{-1}$. The coefficient of $x^s$ is proportional to $(1-y)^{-1}(1+(1-c^2)y/(1-y))^s$. Extracting $y^r$ gives the binomial sum because $[y^{r-j}](1-y)^{-1-j}=\binom rj$. The prefactor is the aligned value at $c=1$, where the two projections of the one station are two coordinates of a uniform sphere point. This derives the polynomial on real $c$ and justifies evaluation by $L$.
+This follows by first tilting the Gaussian by $yH/2$, which multiplies the variances along the first two axes by $(1-y)^{-1}$. The coefficient of $x^s$ is proportional to $(1-y)^{-1}(1+(1-c^2)y/(1-y))^s$. Extracting $y^r$ gives the binomial sum because $[y^{r-j}]\,(1-y)^{-1-j}=\binom rj$. The prefactor is the aligned value at $c=1$, where the two projections of the one station are two coordinates of a uniform sphere point. This derives the polynomial on real $c$ and justifies evaluation by $L$.
 
 Applying $L$ replaces each power $(1-c^2)^j$ by $4^j-1$. In the balanced case $s=r$, the aligned value is of order $4^{-r}/r$ by Stirling's formula. The sum $\sum_j\binom rj^2 4^j$ equals $9^r$ times the collision probability of two independent binomial variables with $r$ trials and success probability $2/3$. This probability is of order $r^{-1/2}$. The upper bound follows from the largest binomial atom, and the lower bound follows from Chebyshev's inequality on an interval of $O(\sqrt r)$ integers and Cauchy–Schwarz. The subtracted sum is $\binom{2r}{r}$ and is exponentially smaller. For $s=r+1$, each positive summand weakly increases while the aligned prefactor is multiplied by $(2r+1)/(4r+3)$. Dividing the resulting order $(9/4)^r r^{-3/2}$ lower bound by $C''\alpha^k/(k+1)$ gives the claimed gain since $\alpha^4=4/3$.
 
@@ -538,7 +538,7 @@ If the two target rows have disjoint station sets and use at most five stations 
 \]
 Wick expansion of a raw reading uses the matchings with each edge internal to one raw axis. For a matching with \(j\) edges internal to the marked slots, the generating polynomial for assigning eight of the sixteen edges to the second raw axis is
 $$
-[z^8](1+zy^2)^j(1+zy)^{8-2j}(1+z)^{8+j}.
+[z^8]\,(1+zy^2)^j(1+zy)^{8-2j}(1+z)^{8+j}.
 $$
 The sum of its \(y^h\) coefficients against \(w_h\) equals one for \(j=4\) and zero for \(j=0,1,2,3\). This leaves all four marked pairs internal. Each has inner product one, and the eight marks have \(7!!\) internal matchings. The residual matchings give the single-axis degree-24 reading \(M\) on the other slots. Gaussian radial separation gives
 \[

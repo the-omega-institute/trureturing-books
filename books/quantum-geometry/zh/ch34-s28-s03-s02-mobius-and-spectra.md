@@ -198,7 +198,7 @@ $$
 令按倒数加权的前缀为 $S(x)=\sum_{1\le n\le x}\mu(n)/n$。无零点条件保证能量 $\int_1^\infty S(x)^2 x^{-\alpha}\,dx$ 有限。在整数 $N\ge2$ 取 $H=|S(N)|$。此后每次跳变的大小至多为 $1/N$，所以在实区间 $N<x\le N+HN/2$ 上有 $|S(x)|\ge H/2$。该区间上的能量控制 $H^3N^{1-\alpha}$。分部求和把所得逐点界传给普通前缀，而 $N=1$ 可吸收到常数中。
 :::
 
-应用 [@conj-riemann-hypothesis]，可取 $\theta=1/2$、$\alpha=1/4$。所得 $N^{3/4}$ 界为素数尾窗证明的近区提供消去。逆对数尾窗界还需远区谱估计及其到两个实数端点的转移。 [逆对数尾窗问题](https://github.com/the-omega-institute/trureturing/issues/33096)
+应用 [@conj-riemann-hypothesis]，可取 $\theta=1/2$、$\alpha=1/4$。所得 $N^{3/4}$ 界为素数尾窗证明的近区提供消去。再结合远区谱估计及其到两个实数端点的转移，便得到 [@thm-ch31-prime-window-inverse-log] 的逆对数尾窗界。
 
 ::: {.theorem #thm-ch31-mobius-short-average title="无零半平面给出的逐点 Möbius 前缀界" lean="D5/S3/Weil/ZetaPntBounds/MobiusShortAverage.ordinary_mobius_prefix_of_zero_free"}
 设实数 $\tfrac12\le\theta<1$，并假定在每个满足 $\operatorname{Re}z>\theta$ 且 $z\ne1$ 的点上有 $\zeta(z)\ne0$。对每个 $\varepsilon>0$，存在 $C>0$，使所有整数 $N\ge1$ 都满足
@@ -902,7 +902,7 @@ $$
 
 取 $\beta<\kappa<\alpha<\sqrt{1-\varepsilon}$，以 $X=T^\alpha$ 截取首段，并取 $c>0$ 使 $\alpha^2<1-\varepsilon-3c$。由 $W(X)/W(T)\to\alpha^2$，首段质量最终至多为 $(1-\varepsilon-3c)W(T)$。对 $(\gamma-1,\gamma]$ 的局部零点计数给出 $m_\gamma=O(\log(\gamma+2))$。因此存在 $C>0$，使每个尾段权重至多为 $CT^{-\kappa}$，从而 $V\le CT^{-\kappa}W(T)$。取 $\delta=cW(T)$ 与 $h=cr/T$，则网格点数最终至多为 $\exp(2T^\beta)$。若 $V>0$，因为 $\kappa>\beta$ 且最终 $W(T)\ge1$，Hoeffding 指数 $\delta^2/(2V)$ 最终超过 $2T^\beta$。网格点之间的误差至多为 $h(T/r)W(T)=cW(T)$。所以 $M<(1-\varepsilon)W(T)$，可取 $B=(1-\varepsilon)W(T)$ 应用有限定理。 [调和质量极限](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootWeightedSine.lean) · [局部计数](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Weil/ZeroData/ZetaSpectrumLocalCount.lean) · [相关有限集中估计，定理 3.1](https://doi.org/10.1007/s13398-022-01369-4)
 
-在有效线性无关猜想下，若 $0<\beta<1$，统一命中的上界和缺失窗口从两侧确定阈值 $1-\beta^2$。有效线性无关蕴含普通线性无关，因为每个固定的整数关系最终都会进入它所控制的系数盒。[研究问题](https://github.com/the-omega-institute/trureturing/issues/33477)
+在有效线性无关猜想下，若 $0<\beta<1$，统一命中的上界和缺失窗口从两侧确定阈值 $1-\beta^2$。有效线性无关蕴含普通线性无关，因为每个固定的整数关系最终都会进入它所控制的系数盒。
 
 ::: {.theorem #thm-ch31-critical-missing-window title="临界质量比例处的缺失窗口" lean="D5/S3/Analytic/Oscillation/SpectrumCriticalMissingWindow.eventual_critical_missing_window"}
 沿用 [@thm-ch31-zeta-cutoff-recurrence] 中包含端点的质量 $W(T)$ 和正弦得分 $S(T,v)$。假设频率在有理数上独立，且权重非负。假设 $W(Y)=a_0\log^2Y+O(1+\log Y)$，其中 $a_0>0$。再假设对每个 $\eta>0$，当 $X$ 充分大时，对所有 $T\ge X$ 都有
@@ -929,7 +929,7 @@ $$
 
 应用 [@conj-riemann-hypothesis]，对实际 ζ 零点，已有质量误差界给出 $a_0=1/(4\pi)$。尾段平方和的改进来自 $m_\gamma=o(\log\gamma)$，其中 $m_\gamma$ 是解析重数。固定 $\epsilon>0$，取 $s=e^{-4/\epsilon}/2$。对零点 $\rho=1/2+i\gamma$，取 $c=\rho+s/4$ 并令 $g(z)=\zeta(c+z/4)/\zeta(c)$。圆盘上的 ζ 增长界与圆心处的倒数界给出 $|g(z)|\le C\gamma^2$，其中 $|z|\le1/2$。对零点 $z=-s$ 用 Jensen 估计，当 $\gamma$ 充分大时，得到 $m_\gamma\le\log(C\gamma^2)/\log((1/2)/s)\le\epsilon\log\gamma$。Goldston 与 Gonek 给出了更强的 $O(\log\gamma/\log\log\gamma)$ 阶。 [Goldston 与 Gonek，推论 1](https://arxiv.org/pdf/math/0511092#page=2)
 
-将 $X$ 以上分成二进区间，由 $N(Y)=O(Y\log Y)$ 得到 $m_\gamma\log\gamma/\gamma^2$ 的尾和为 $O(\log^2 X/X)$。由 $w_\gamma^2\le m_\gamma^2/\gamma^2$ 和重数的次对数界，得出所需的统一小 $o$ 界。因此在互异正纵坐标有理线性无关的假设下，当 $T$ 充分大时，任意晚都有长度为 $\exp(T^\beta)$ 的窗口，其全段亏损严格大于 $1-\beta^2+\log T/W(T)$。再结合有效线性无关假设下的 [@thm-ch31-zeta-local-average]，等号处仍存在错过所求相位对齐的窗口。[等号情形研究](https://github.com/the-omega-institute/trureturing/issues/33482)
+将 $X$ 以上分成二进区间，由 $N(Y)=O(Y\log Y)$ 得到 $m_\gamma\log\gamma/\gamma^2$ 的尾和为 $O(\log^2 X/X)$。由 $w_\gamma^2\le m_\gamma^2/\gamma^2$ 和重数的次对数界，得出所需的统一小 $o$ 界。因此在互异正纵坐标有理线性无关的假设下，当 $T$ 充分大时，任意晚都有长度为 $\exp(T^\beta)$ 的窗口，其全段亏损严格大于 $1-\beta^2+\log T/W(T)$。再结合有效线性无关假设下的 [@thm-ch31-zeta-local-average]，等号处仍存在错过所求相位对齐的窗口。
 
 ::: {.theorem #thm-ch31-logarithmic-missing-window title="临界等待指数的对数增益" lean="D5/S3/Analytic/Oscillation/SpectrumLogarithmicMissingWindow.eventual_logarithmic_missing_window"}
 沿用 [@thm-ch31-critical-missing-window] 中正频谱、非负权重、有理线性无关性及质量假设。设有常数 $C>0$，使对每个充分大的 $X$ 和所有 $T\ge X$，

@@ -228,7 +228,7 @@ A strictly positive radial gain minus the deficit proves the full physical compa
 
 When both long arcs have the same monotone direction, compare their densities on their common height interval. Put $X=a-dc$ and $Y=b-qc$. The exact difference of their amplitudes can be evaluated with the small factors preserved:
 $$
-P_d-P_2=\frac{[(q-d)c-(b-a)](X+Y)}{1-d^2}
+P_d-P_2=\frac{[(q-d)c-(b-a)]\,(X+Y)}{1-d^2}
 -\frac{Y^2(q-d)(q+d)}{(1-q^2)(1-d^2)}.
 $$
 The matched density integrand is $(P_d-P_2)\rho(r)^2/[(P_d-h^2)(P_2-h^2)(S_{P_d}+S_{P_2})]$. Bound its positive weight from below for positive amplitude difference and from above for negative amplitude difference. The signs of the short arc's endpoint height derivatives identify its monotone or turning case. The total radial variation of the short arc equals its endpoint radial difference plus twice the excess to a turning height. If $R,A$ are its total meridional and angular length components, Minkowski's inequality gives its length at least $\sqrt{R^2+A^2}$. Thus the radial variation can be supplemented by $A^2/(\sqrt{R^2+A^2}+R)$, using a lower bound for $A$ and an upper bound for $R$. This controls the piece of the fold outside the matched interval.
