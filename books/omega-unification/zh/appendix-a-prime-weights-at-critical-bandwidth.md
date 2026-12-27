@@ -106,7 +106,7 @@ $$
 
 [素数频率与时钟筛选中的主结论](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
-::: {.proposition #prop-ou-poisson-tail-prime-cube title="泊松高尾 Gram 矩阵与六素数立方体" status="written-proof" proof="pf-ou-poisson-tail-prime-cube" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436040105" request="https://github.com/the-omega-institute/trureturing-requests/issues/1597"}
+::: {.proposition #prop-ou-poisson-tail-prime-cube title="泊松高尾 Gram 矩阵与六素数立方体" status="written-proof" proof="pf-ou-poisson-tail-prime-cube" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix D, Poisson tail Gram matrices and the six-prime cube" request="https://github.com/the-omega-institute/trureturing-requests/issues/1597"}
 固定宽度 $a>0$，在实际 $\zeta$ 零点的正负纵坐标上按重数赋予权重 $(a^2+\gamma^2)^{-1}$，归一化得到全谱泊松律。将它条件化于 $|\gamma|>H$，记所得余弦均值为 $F_H(s)=\mathbb E[\cos(s\gamma)\mid |\gamma|>H]$。对任意固定的两两不同的实数时刻 $t_1,\ldots,t_d$，令 $K_H(i,j)=F_H(t_i-t_j)$。记 $L_H=\log(H/(2\pi))+1$，取 $B_{ii}=0$，并令 $B_{ij}=b(t_i-t_j)$（$i\ne j$），其中 $b(s)=\Lambda(e^{|s|})e^{-|s|/2}$，$\Lambda$ 在整数素数幂以外取零。则在算子范数下
 
 $$
@@ -146,7 +146,7 @@ $$
 
 固定时滞时 $r_s=O(H^{-1})$，在 $0<a\le A$ 上可用 $A$ 代入余项界。对角恰为 $1$。对称余项矩阵的最大绝对行和至多为 $(d-1)\max_s r_s$，其中最大值取遍网格的非零时滞。这给出算子范数界，单点网格则直接成立。全谱 Gram 是相位向量的外积平均，其二次型下界为正的尾概率乘以 $K_H$ 的二次型。因 $K_H\to I$，充分大的 $H$ 使 $K_H$ 的最小特征值至少为 $1/2$，故全谱 Gram 严格正定。
 
-两地址的较大整数乘积除以较小者。由唯一分解，这个比值恰在两个子集只差一个素数 $p_i$ 时为整数素数幂，且此时比值就是 $p_i$。因此 $B=\sum_{i=1}^6[(\log p_i)/\sqrt{p_i}]X_i$，其中 $X_i$ 翻转第 $i$ 位。每个位给出 $32$ 条无向边。归一 Walsh 特征向量 $S\mapsto 2^{-3}\prod_{i\in S}\epsilon_i$ 在 $X_i$ 下的特征值为 $\epsilon_i$。两个不同符号组的向量内积在其符号不同的一个坐标上求和即为零。这些向量构成正交归一基，给出上述极限谱。对每个 $\log p$，取反双曲正切级数的前 $140$ 项并用几何尾界包围余项，再用整数平方根包围 $\sqrt p$。有理算术将全部符号和的区间排序，验证其互不重叠，再对相邻区间作差，严格包围最小间距。[原始证明、完整余项常数与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+两地址的较大整数乘积除以较小者。由唯一分解，这个比值恰在两个子集只差一个素数 $p_i$ 时为整数素数幂，且此时比值就是 $p_i$。因此 $B=\sum_{i=1}^6[(\log p_i)/\sqrt{p_i}]X_i$，其中 $X_i$ 翻转第 $i$ 位。每个位给出 $32$ 条无向边。归一 Walsh 特征向量 $S\mapsto 2^{-3}\prod_{i\in S}\epsilon_i$ 在 $X_i$ 下的特征值为 $\epsilon_i$。两个不同符号组的向量内积在其符号不同的一个坐标上求和即为零。这些向量构成正交归一基，给出上述极限谱。对每个 $\log p$，取反双曲正切级数的前 $140$ 项并用几何尾界包围余项，再用整数平方根包围 $\sqrt p$。有理算术将全部符号和的区间排序，验证其互不重叠，再对相邻区间作差，严格包围最小间距。[最小间距的有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/omega-unification/written-proof-certificates/six-prime-clocks.py)
 
 在 $H\ge2\pi$、前缀余项界有效且 $E_0<h$ 时，若 $63 L_H\max_s r_s<\Delta/2$，则 $L_H(I-K_H)$ 的有序特征值与 $B$ 的对应特征值之差至多为 $63 L_H\max_s r_s$。这是实对称矩阵的 Weyl 扰动界，因而有限高度的特征值区间互不相交。也可用已经证实的间距下端点代替此充分条件中的 $\Delta$。
 :::
@@ -836,7 +836,7 @@ $$
 
 固定 $a>0$。在实际 $\zeta$ 零点的带号纵坐标 $|\gamma|>H$ 上，按解析重数以 $(a^2+\gamma^2)^{-1}$ 加权并归一化，得到泊松高尾律。对 $p_j=2,3,5,7,11,13$，把第 $j$ 位制备为 $(\lvert0\rangle+e^{i\Gamma_j\log p_j}\lvert1\rangle)/\sqrt2$。共钟制备的六位使用同一次抽样 $\Gamma_j=\Gamma$，独立制备的六位分别从同一概率律重抽。两种制备先验各半。给定抽样值时状态是六个比特的乘积，两种平均态均完全可分。共用的是驱动参考位的随机纵坐标。
 
-::: {.proposition #prop-ou-shared-prime-clock-readout title="六素数钟的局部与联合判别" status="written-proof" proof="pf-ou-shared-prime-clock-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436162030" request="https://github.com/the-omega-institute/trureturing-requests/issues/1603"}
+::: {.proposition #prop-ou-shared-prime-clock-readout title="六素数钟的局部与联合判别" status="written-proof" proof="pf-ou-shared-prime-clock-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix D, Local and collective discrimination of six-prime clocks" request="https://github.com/the-omega-institute/trureturing-requests/issues/1603"}
 采用上面的制备及书中的经典黎曼假设输入 [@thm-ou-ch03-imported-rh]。记 $L=\log(H/(2\pi))+1$、$b_j=(\log p_j)/\sqrt{p_j}$。逐位测量泡利 $X$，对任意 $k=2,\ldots,6$ 个不同参考位组成的集合 $S$，共钟读数的联合累积量为
 
 $$
@@ -863,7 +863,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-shared-prime-clock-readout}
-记尾律的余弦均值为 $F_H(s)=\mathbb E\cos(s\Gamma)$。由经典 RH 输入，将本页的固定频率兰道尾估计用于次幂 $m=2$。把 $\gamma^{-2}$ 换成 $(a^2+\gamma^2)^{-1}$ 的正尾总误差为 $O_a(H^{-3}\log H)$，这是由逐项差至多 $a^2\gamma^{-4}$ 和零点计数得到的。对正纵坐标的计数作分部求和，主密度 $\log(u/(2\pi))/(2\pi)$ 给出尾质量 $L/(2\pi H)+O_a(H^{-2}\log H)$。正负两侧的因子 $2$ 在归一化时消去。因此对固定的 $s\ne0$，$F_H(s)=-\Lambda(e^{|s|})e^{-|s|/2}/L+O_{s,a}(H^{-1})$，其中 $\Lambda$ 在整数素数幂以外取零。 [固定频率兰道尾估计](#ou-app-prime-pair-signed-tail) · [高尾计算及余项](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+记尾律的余弦均值为 $F_H(s)=\mathbb E\cos(s\Gamma)$。由经典 RH 输入，将本页的固定频率兰道尾估计用于次幂 $m=2$。把 $\gamma^{-2}$ 换成 $(a^2+\gamma^2)^{-1}$ 的正尾总误差为 $O_a(H^{-3}\log H)$，这是由逐项差至多 $a^2\gamma^{-4}$ 和零点计数得到的。对正纵坐标的计数作分部求和，主密度 $\log(u/(2\pi))/(2\pi)$ 给出尾质量 $L/(2\pi H)+O_a(H^{-2}\log H)$。正负两侧的因子 $2$ 在归一化时消去。因此对固定的 $s\ne0$，$F_H(s)=-\Lambda(e^{|s|})e^{-|s|/2}/L+O_{s,a}(H^{-1})$，其中 $\Lambda$ 在整数素数幂以外取零。 [固定频率兰道尾估计](#ou-app-prime-pair-signed-tail) · [@prop-ou-poisson-tail-prime-cube]
 
 给定纵坐标，各位的 $X$ 读数条件独立，均值为 $\cos(\Gamma_j\log p_j)$。共钟的单点均值为 $m_j=F_H(\log p_j)=-b_j/L+O(H^{-1})$。两个或更多不同素数的余弦乘积展开为频率 $\sum_{j\in S}\pm\log p_j$ 上的余弦。由唯一分解，$e^{|s|}$ 在这些频率上既不为一也不是整数素数幂，故共钟的多位乘积矩为 $O(H^{-1})$。累积量按集合分拆对乘积矩求和，只有全为单点的分拆能给出超过该误差阶的项，其系数 $(-1)^{k-1}(k-1)!$ 乘以 $\prod_{j\in S}m_j$ 就得到所述负首项。独立制备的读数独立，故混合累积量为零。
 
@@ -877,7 +877,7 @@ $$
 
 等先验下，给定记录 $x$，选择使该记录更可能出现的制备，给出 $P_X=1/2+\|D\|_1/4$，其中 $\|\cdot\|_1$ 是迹范数。任意二元测量用一个效应 $0\le M\le I$ 判共钟，成功率为 $1/2+\operatorname{Tr}(M\delta)/2$。取 $\delta$ 的正谱投影使其最大，得 $P_{\rm joint}=1/2+\|\delta\|_1/4$。
 
-有理复算包围各 $b_j$ 并遍历 $64$ 个符号组，得到 $\min_x|e_2(x)|>0.0674954$ 及上列系数区间。因此在充分大的 $H$ 时，$D_{xx}$ 的符号为 $-\operatorname{sign}(e_2(x))$，且 $|D|\succeq cL^{-2}I$，其中 $c>0$。求绝对值后将 $x$ 与 $-x$ 配对，奇数阶项抵消，留下 $C_2,C_4,C_6$。 [源证明与完整有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436162030)
+有理复算包围各 $b_j$ 并遍历 $64$ 个符号组，得到 $\min_x|e_2(x)|>0.0674954$ 及上列系数区间。因此在充分大的 $H$ 时，$D_{xx}$ 的符号为 $-\operatorname{sign}(e_2(x))$，且 $|D|\succeq cL^{-2}I$，其中 $c>0$。求绝对值后将 $x$ 与 $-x$ 配对，奇数阶项抵消，留下 $C_2,C_4,C_6$。 [六素数读数的有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/omega-unification/written-proof-certificates/six-prime-clocks.py)
 
 对 Hermitian 矩阵 $A$ 和正定 $Y$，对 $Y^{1/2}$ 与 $Y^{-1/2}|A|$ 用 Hilbert–Schmidt 柯西–施瓦茨不等式，再用 $2uv\le u^2+v^2$，得 $2\operatorname{Tr}|A|\le\operatorname{Tr}Y+\operatorname{Tr}(A^2Y^{-1})$。取 $A=D+E$、$Y=|D|$。因 $E$ 的对角为零，迹中的线性项消失。于是
 

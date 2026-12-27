@@ -122,6 +122,14 @@ From condition 3 to condition 2: now $c=Db^2-a^2$ and all denominators are posit
 
 Condition 3 does not mention $n$, so if one stage holds, every stage holds. The Pell machine has $D=2,\ a=b=1$, and the condition is $1<2$. Read off the chain of inequalities at stage $n$: $I_{2n}=[x_{2n},x_{2n+1}]$, $I_{2n+1}=[x_{2n+2},x_{2n+1}]$ and $I_{2n+2}=[x_{2n+2},x_{2n+3}]$. Each strictly contains the next, every left endpoint has square below $2$, and every right endpoint has square above $2$. The same conclusion holds for any $D\ge2$ with $a=b=1$. When the condition fails, this strict squeeze fails with it. For example, $D=2,\ a=2,\ b=1$ gives $2,\ 3/2,\ 10/7,\dots$, all on the same side of $\sqrt2$.
 
+Advance $k$ and watch the two ends move inward in turn.
+
+::: {.viz src="omega-word-stream-lab" preset="pell-squeeze" height="520"}
+**Each step replaces one end, left and right in turn, with $\sqrt2$ always between them.** The top row is the current interval $I_k$, and the rows below are the next few levels. Cyan ends have square below $2$, magenta ends have square above $2$, and the amber ring marks the end replaced at this step. Here $k=5$ and the interval is $[239/169,\,99/70]$, of width $1/11830$. The view is magnified afresh at every step, so the funnel always looks the same size (`NUM`, [@thm-om-appd-pell-norm], [@thm-om-appd-pell-nesting]).
+:::
+
+The [contracting-tunnel card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=throat42-pell-sqrt2-contraction-stream&lang=en) of §38.59 in the companion volume does not rescale. It sets the eight levels from $k=0$ to $7$ on a logarithmic scale, as a tunnel that keeps narrowing.
+
 What remains is the speed of the contraction. The denominator of the width is $q_kq_{k+1}$, and it is caught between two geometric sequences.
 
 ::: {.theorem #thm-om-appd-pell-width-bounds title="Two-Sided Geometric Bounds for Products of Consecutive Denominators, with Equality Cases" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound"}

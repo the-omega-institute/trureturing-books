@@ -195,6 +195,8 @@ Subtraction works the same way. For example, the channelwise difference for $42-
 
 The second product can be read off without computing. Since $1365=e_2$ is the switch for channel $2$, multiplying by $1999$ reads only the parity of $1999$, so the product must be $1365$ or $0$; since $1999$ is odd, it is $1365$.
 
+All three pairs can be checked on the [five-gear card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=crt-2730-five-prime-carryfree-gears&lang=en) of §38.59 in the companion volume, where two hands on each gear mark the sum and the product.
+
 For all $2730^2=7{,}452{,}900$ ordered pairs, computing first and then taking channels was compared with taking channels first and then computing. Addition, subtraction and multiplication agree without exception (`NUM`). This exhaustive run is an independent check of [@ex-om-appd-crt-ring-iso]; the theorem does not depend on it.
 
 ## 21.5 Where the Saved Cost Goes {#sec-om-appd-crt-cost}
@@ -284,6 +286,10 @@ Both numbers have lowest limb $820$, and this is no coincidence. The residue tup
 :::
 
 Residue channels and limbs can be combined, but carries return between limbs. In $1365+1999$ the lowest limb is $634$ and a carry of $1$ must go to the next limb. As [explained above](#sec-om-appd-crt-cost), that $1$ cannot be read directly from the five output channels; it requires a comparison or extra stored information. The accurate statement is: **within a limb, addition, subtraction and multiplication carry nothing between channels; between limbs, carries remain.**
+
+::: {.viz src="omega-word-stream-lab" preset="five-rings-one-carry" height="520"}
+**The five rings still give $634$, and the lap past $2730$ is recorded only on the ruler below.** Each ring is one residue channel. The hollow point is the residue of $1365$, and the cyan arc is the number of steps taken when $1999$ is added, with full turns omitted. On the ruler, gray is $1365$, cyan and magenta together are $1999$, and magenta is the $634$ that lies past the end of the limb. The rings read exactly as they do for $634$ itself, so the carry of $1$ must be kept separately (`NUM`). Drag the amber sum to watch it cross $2730$.
+:::
 
 ::: {.remark #rem-om-appd-limb-coalgebra title="The Limb Coalgebra and the Potential-Infinity Reading (MODEL)"}
 Write "output one limb, then stop or continue" as a single map. Take the output set $O=\{0,\dots,2729\}$ and the endofunctor $F_O(X)=O\times(\mathbf1\sqcup X_{42})$ of Chapter 19, and define

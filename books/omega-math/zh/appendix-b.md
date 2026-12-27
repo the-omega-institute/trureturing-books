@@ -1,6 +1,6 @@
 # 附录 B 传统数学与 OMEGA MATH 对照词典与证据总账
 
-本附录为六卷正文与续编提供四张速查总表：传统 ZFC $+$ 实分析符号到零公理有理体系 $\mathbf{Math}_\Omega$ 的逐项对照词典、全书六层认识论证据分层总账、三维交互实验室与全书静态图／演示文稿索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。六卷的严格库模块清单、核心 D5 定理的双端公理记录与空内核重放步骤见 [附录 A](appendix-a.md)；续编引用的冻结定理与冻结定义连同各自的公理记录，都列在其中的[续编索引](appendix-a.md#sec-om-appa-continuation-index)。
+本附录为六卷正文与续编提供四张速查总表：传统 ZFC $+$ 实分析符号到零公理有理体系 $\mathbf{Math}_\Omega$ 的逐项对照词典、全书六层认识论证据分层总账、交互实验室与全书静态图／演示文稿索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。六卷的严格库模块清单、核心 D5 定理的双端公理记录与空内核重放步骤见 [附录 A](appendix-a.md)；续编引用的冻结定理与冻结定义连同各自的公理记录，都列在其中的[续编索引](appendix-a.md#sec-om-appa-continuation-index)。
 
 ## B.1 传统数学到 OMEGA MATH 符号与概念对照词典 {#sec-om-appb-dictionary}
 
@@ -60,9 +60,9 @@ $$
 
 其中矩阵恒等式与由它推出下界的一步是手工推导，零点处射流的消去关系、格拉姆极限与目标相关极限取自 Burnol 的文献结果，都没有经 Lean 检查。这条下界说明重零点会抬高逼近代价，但没有与它冲突的上界，所以不能据此断言零点都是单重的。完整论证连同有限尺度的误差预算见[《有理矩阵如何记录零点重数的平方》](appendix-b-hilbert-multiplicity.md#sec-om-appb-hilbert-multiplicity)。
 
-## B.3 交互三维实验室与全书视觉媒体索引 {#sec-om-appb-media-map}
+## B.3 交互实验室与全书视觉媒体索引 {#sec-om-appb-media-map}
 
-六卷正文与**交互三维实验室**、**定制语义静态图（序曲与第 1–24 章每章一幅）**以及**双语六卷概览演示文稿 `overview`** 相配；续编各章以正文、算例、表格与每章一幅静态图展开，没有配套的交互实验室。下面第一张表总览各座交互实验室与演示文稿的职责分工，第二张表逐章索引这些静态图及其配套交互实验室：
+全书与**交互实验室**、**定制语义静态图（序曲与第 1–24 章每章一幅）**以及**双语六卷概览演示文稿 `overview`** 相配；第一章与续编六章合用一座平面交互实验室，每章一张实验卡；五座实验室合计 23 张卡。下面第一张表总览各座交互实验室与演示文稿的职责分工，第二张表逐章索引这些静态图及其配套交互实验室：
 
 | 媒体代号与目录标识 | 类型 | 核心主题与实验卡覆盖 | 对应章节入口 |
 | :--- | :--- | :--- | :--- |
@@ -70,12 +70,13 @@ $$
 | **`OMEGA//LAB`**（`omega-math-workbench`） | 三维交互实验室 | 巴格曼—格拉姆三角（`bargmann-gram-triad`）、二阶射流贴圆（`jet2-osculating-sphere`）、无 $\pi$ 哈尔积分与自旋壳（`pi-free-haar-peter-weyl`）、模方 $5$ 赫克谱与 $\Omega$-FRACTRAN 门（`hecke-p5-and-omega-fractran`） | [第 6 章](ch06-bargmann-gram-spherical-trigonometry.md)、[第 7 章](ch07-second-order-jet-calculus.md)、[第 11 章](ch11-pi-free-haar-integration.md)、[第 15 章](ch15-rational-hecke-ramanujan-spectrum.md)、[第 18 章](ch18-zero-axiom-kernel-and-shadow-bridge.md) |
 | **`OMEGA//JET`**（`dfinite-algebraic-schur-lab`） | 三维交互实验室 | D-有限射流凯莱统一与马青包络、粗单纯形锥同伦上边缘、彼得—魏尔偶次切比雪夫自旋壳、零公理二次扩张与有理舒尔补 | [第 8 章](ch08-dfinite-jets-and-cayley-unification.md)、[第 9 章](ch09-telescoping-stokes-and-arc-manifold.md)、[第 10 章](ch10-peter-weyl-rational-spin-shells.md)、[第 12 章](ch12-algebraic-extensions-and-schur-positivity.md) |
 | **`OMEGA//ARC`**（`adelic-arithmetic-observer-lab`） | 三维交互实验室 | 欧几里得素数逃逸与有限连分数、阿代尔乘积归元与赫维茨自由群 $F_3$、标量 FRACTRAN 停机轨迹与 `Mat2` 凯莱—哈密顿、观察者静止画布记忆切分 | [第 13 章](ch13-computable-arithmetic-horizon.md)、[第 14 章](ch14-adelic-closure-and-hurwitz-primes.md)、[第 16 章](ch16-omega-fractran-and-nonabelian-stack.md)、[第 17 章](ch17-observer-universe-and-single-gradient.md) |
+| **`OMEGA//WORD`**（`omega-word-stream-lab`） | 平面交互实验室 | 有限射影视界（`finite-horizon`）、两枚 12 位字的次序（`swap-two-words`）、单轴十六个映射（`second-pass`）、五条余数通道与进位（`five-rings-one-carry`）、佩尔区间（`pell-squeeze`）、八面体棱赋值与两个洞（`two-holes`）、射流的第三分量（`third-slot`） | [第 1 章](ch01-axiom-omega-and-cic.md)、[第 19 章](ch19-closed-4096-and-throat42-coinduction.md)、[第 20 章](ch20-idempotent-projections-and-boolean-kernel.md)、[第 21 章](ch21-crt-2730-and-limb-streams.md)、[第 22 章](ch22-pell-interval-streams.md)、[第 23 章](ch23-rational-circle-and-octahedral-cochains.md)、[第 24 章](ch24-divided-power-jets.md) |
 | **`overview`**（`slides/overview`） | 双语演示文稿（`zh` / `en`） | 六卷全景汇报：三笔隐账、六卷有理骨架、零公理内核审计与单向阴影桥、认识论边界与阅读路线 | [终章](coda.md) |
 
 | 序曲／章节 | 定制静态图核心图景（每章一幅） | 配套交互实验室／演示 |
 | :--- | :--- | :--- |
 | [序曲](README.md) | 六卷全景路线图：从裸 CIC 与 $\mathrm{AXIOM}\text{-}\Omega$ 至空内核审计与单向实数阴影 | `overview` 演示文稿 |
-| [第 1 章](ch01-axiom-omega-and-cic.md) | 裸 CIC 内核防火墙、三类经典公理隔离与可计算类型类 `OmegaSpace` 架构 | `overview` 演示文稿 |
+| [第 1 章](ch01-axiom-omega-and-cic.md) | 裸 CIC 内核防火墙、三类经典公理隔离与可计算类型类 `OmegaSpace` 架构 | `OMEGA//WORD`、`overview` 演示文稿 |
 | [第 2 章](ch02-homogeneous-projective-line.md) | 齐次射影闭环 $\mathbb{QP}^1$、对径北极 $[1:0]$ 有限闭合与有理凯莱圆周 | `OMEGA//SPIN` |
 | [第 3 章](ch03-canonical-ternion-manifold.md) | 规范整三元流形 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 的三维锁定与非交换见证 | `OMEGA//SPIN` |
 | [第 4 章](ch04-heaps-and-lie-triple-curvature.md) | 无原点流群搬运 $[a,b,c]$、利雅三元曲率与 $720^\circ$ 有号旋量双覆叠 | `OMEGA//SPIN` |
@@ -93,12 +94,12 @@ $$
 | [第 16 章](ch16-omega-fractran-and-nonabelian-stack.md) | 非阿贝尔 $\Omega$-FRACTRAN 旋子整除闸门对 `XY` 放行与 `YX` 阻断 | `OMEGA//ARC`、`OMEGA//LAB` |
 | [第 17 章](ch17-observer-universe-and-single-gradient.md) | 自包含观察者静止画布、无腿三元球与记忆窗口正交切分 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} = 1$ | `OMEGA//ARC` |
 | [第 18 章](ch18-zero-axiom-kernel-and-shadow-bridge.md) | 三层零公理防火墙、`OmegaInit`/`OmegaMath` 空内核重放与单向阴影函子 $\Pi_{\mathbb{R}}$ | `OMEGA//LAB`、`overview` |
-| [第 19 章](ch19-closed-4096-and-throat42-coinduction.md) | 一枚 12 位字（$2^{12}=4096$ 个取值）与一条喉口流（`MODEL`）各自接到续编后五章的哪几章 | — |
-| [第 20 章](ch20-idempotent-projections-and-boolean-kernel.md) | 单轴十六个仿射映射 $x\mapsto(a\odot_4 x)\oplus b$ 的箭头图，其中恰有五个做两遍等于做一遍 | — |
-| [第 21 章](ch21-crt-2730-and-limb-streams.md) | $777+2026$ 拆进模 $2,3,5,7,13$ 五条通道分别相加，再拼回 $73 \pmod{2730}$ | — |
-| [第 22 章](ch22-pell-interval-streams.md) | 佩尔区间 $I_0$ 到 $I_3$ 逐层放大的嵌套，每一层都夹住 $\sqrt2$ | — |
-| [第 23 章](ch23-rational-circle-and-octahedral-cochains.md) | 摊平的八面体上两条 1-上链的逐面旋度：梯度 $2313$ 处处为 0，$2113$ 在两个面上为 1 | — |
-| [第 24 章](ch24-divided-power-jets.md) | 四次多项式在 $2+\eta$ 处的三个分量 $21,25,21$，第三分量是二阶导数 $42$ 的一半 | — |
+| [第 19 章](ch19-closed-4096-and-throat42-coinduction.md) | 一枚 12 位字（$2^{12}=4096$ 个取值）与一条喉口流（`MODEL`）各自接到续编后五章的哪几章 | `OMEGA//WORD` |
+| [第 20 章](ch20-idempotent-projections-and-boolean-kernel.md) | 单轴十六个仿射映射 $x\mapsto(a\odot_4 x)\oplus b$ 的箭头图，其中恰有五个做两遍等于做一遍 | `OMEGA//WORD` |
+| [第 21 章](ch21-crt-2730-and-limb-streams.md) | $777+2026$ 拆进模 $2,3,5,7,13$ 五条通道分别相加，再拼回 $73 \pmod{2730}$ | `OMEGA//WORD` |
+| [第 22 章](ch22-pell-interval-streams.md) | 佩尔区间 $I_0$ 到 $I_3$ 逐层放大的嵌套，每一层都夹住 $\sqrt2$ | `OMEGA//WORD` |
+| [第 23 章](ch23-rational-circle-and-octahedral-cochains.md) | 摊平的八面体上两条 1-上链的逐面旋度：梯度 $2313$ 处处为 0，$2113$ 在两个面上为 1 | `OMEGA//WORD` |
+| [第 24 章](ch24-divided-power-jets.md) | 四次多项式在 $2+\eta$ 处的三个分量 $21,25,21$，第三分量是二阶导数 $42$ 的一半 | `OMEGA//WORD` |
 
 ## B.4 全书动态形式化统计 {#sec-om-appb-live-stats}
 

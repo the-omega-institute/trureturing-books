@@ -383,11 +383,17 @@ As an 8-bit integer the curl is $2^0+2^7=129$.
 Where does an attempt to build a potential break down? With $\varphi(+X)=0$ we get $\varphi(+Y)=1$, $\varphi(-Y)=0$, $\varphi(+Z)=0$ and $\varphi(-Z)=1$. Edge $1$ is 0, which requires $\varphi(-X)=\varphi(+Y)=1$. Edge $2$ is 0, which requires $\varphi(-X)=\varphi(-Y)=0$. The two routes give different answers.
 :::
 
-The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 into face 1, cross edge $11$ into face 3, and cross edge $6$ into face 7. Each crossing flips one sign. The cochain records a shortest corridor joining the two openings. Every face along the way is entered once and left once, so its curl cancels, and a 1 survives only at each end.
-
 ::: {.figure src="ch23-octahedral-cochains"}
 **A gradient cancels around every face, while $2113$ leaves a 1 on each of two faces.** Both pictures show the same octahedron laid flat, with face 0 at the center and face 7 the whole outermost ring. Thick cyan edges have value 1, and the circled number is the edge number; the remaining thin edges have value 0. The bold number beside each face label is the sum of its three edge values modulo 2, which is the curl on that face. On the left every vertex shows its potential, which is 1 only at $+X$, and the gradient $2313$ sums to 0 on all eight faces. On the right $2113$ has value 1 on edges $0,6,11$. The magenta faces 0 and 7 sum to 1 and the other six sum to 0, as listed face by face in [@ex-om-appd-curl-2113].
 :::
+
+The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 into face 1, cross edge $11$ into face 3, and cross edge $6$ into face 7. Each crossing flips one sign. The cochain records a shortest corridor joining the two openings. Every face along the way is entered once and left once, so its curl cancels, and a 1 survives only at each end.
+
+::: {.viz src="omega-word-stream-lab" preset="two-holes" height="520"}
+**A curl of $1$ walks along the corridor and stops at the two openings.** The card lights edges $0,11,6$ in turn. The magenta faces change from 0 and 1 to 0 and 3, then to 0 and 7. The fourth step removes those two faces (hatched), and the curl is $0$ on all six that remain. The assignment is still not a gradient, because its four values around the $XY$ great circle add up to $1$ (`NUM`, [@thm-om-appd-bipyramid]). Click any edge to change its value, and the numbers on the eight faces follow.
+:::
+
+The [sphere-and-belt card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=octahedral-4096-cochain-and-wormhole-h1&lang=en) of §38.59 in the companion volume draws the same twelve arcs on a sphere that can be turned to see the two holes facing each other.
 
 Could the corridor be shorter? For any pair of antipodal faces the answer is no, and a corridor of three edges can always be written down.
 

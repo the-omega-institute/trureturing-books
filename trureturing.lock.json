@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d5f14bf3b3f9fea35321287bcbbb8b3b210ed4eb",
-  "pinned_at": "2026-12-27T07:44:15Z",
+  "commit": "ecb9975d96fe9a2cbc4ca5d01666efa1d68d04dc",
+  "pinned_at": "2026-12-27T08:32:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14937,6 +14937,19 @@
       "statement_id": "sha256:ee2c409cbf77386c6efc72e662cb3580d5cd6cabab6c7887f16754c66a87e445",
       "line": 706,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionHalfGrid.half_grid_of_two_point_gap": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionHalfGrid",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionHalfGrid.half_grid_of_two_point_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:8447078815e4be5c40a56dc402627971e4c5a873c3dfcb9a71c74eeea5418bcd",
+      "line": 205,
+      "signature": "theorem half_grid_of_two_point_gap {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) (gap : (p : ℝ) + 2 ≤ s) : ∃ z : ↥(groups M) → ℤ, (∀ g, 0 ≤ z g ∧ z g ≤ 2 * groupCapacity r g) ∧ ∀ i, s ≤ originalRows (groupMember rows) (rowOffset M r (fun j => (rows j).val)) (fun g => (z g : ℝ) / 2) i",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
