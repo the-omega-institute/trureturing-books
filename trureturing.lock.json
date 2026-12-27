@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5e2d06133bfc4b6d1fb837360f8a722bd989a11b",
-  "pinned_at": "2026-12-27T14:15:00Z",
+  "commit": "fc6af209b11b40f51d7728493eb93886c46201a3",
+  "pinned_at": "2026-12-27T17:35:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -535,11 +535,127 @@
         "propext"
       ]
     },
+    "D5/S0/Computability/WordNetwork/BiTagMacroSimulation.encoded_halt_payload": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagMacroSimulation",
+      "name": "D5.S0.Computability.WordNetwork.BiTagMacroSimulation.encoded_halt_payload",
+      "kind": "theorem",
+      "statement_id": "sha256:9474a351257621ebffe657893a304fb1b86bf4c821f61633535b1113f6bae093",
+      "line": 201,
+      "signature": "theorem encoded_halt_payload {q n : Nat} (p : Input q (n + 2)) (ticks : Nat) (decision : Bool) (tape : WordNetwork.Tape) (ran : WordNetwork.run (WordNetwork.compile biTagReference (by decide)) ticks (WordNetwork.encodeConfig biTagReference (by decide) (load p)) = some (.inr (decision, tape))) : decision = true ∧ ∃ remaining tag letters, runSource sourceStep remaining p = some ([], tag, letters) ∧ BiTagTerminalReadout.decodeWords q (n + 2) tape = some (tag, letters)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagMacroSimulation.encoded_load_observation_iff": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagMacroSimulation",
+      "name": "D5.S0.Computability.WordNetwork.BiTagMacroSimulation.encoded_load_observation_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:9474a351257621ebffe657893a304fb1b86bf4c821f61633535b1113f6bae093",
+      "line": 180,
+      "signature": "theorem encoded_load_observation_iff {q n : Nat} (p : Input q (n + 2)) (tag : Fin (n + 2)) (letters : List (Fin q)) : (∃ fuel, runSource sourceStep fuel p = some ([], tag, letters)) ↔ ∃ ticks tape, WordNetwork.run (WordNetwork.compile biTagReference (by decide)) ticks (WordNetwork.encodeConfig biTagReference (by decide) (load p)) = some (.inr (true, tape)) ∧ BiTagTerminalReadout.decodeWords q (n + 2) tape = some (tag, letters)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagMacroSimulation.machine_halt_payload": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagMacroSimulation",
+      "name": "D5.S0.Computability.WordNetwork.BiTagMacroSimulation.machine_halt_payload",
+      "kind": "theorem",
+      "statement_id": "sha256:9474a351257621ebffe657893a304fb1b86bf4c821f61633535b1113f6bae093",
+      "line": 121,
+      "signature": "theorem machine_halt_payload {q n : Nat} (p : Input q (n + 2)) (c : Complexity.Config biTagReference) (sync : Synchronized p c) (fuel : Nat) (decision : Bool) (tape : Complexity.Tape) (ran : Complexity.run biTagReference fuel c = some (decision, tape)) : decision = true ∧ ∃ remaining tag letters, runSource sourceStep remaining p = some ([], tag, letters) ∧ BiTagTerminalReadout.decode q (n + 2) tape = some (tag, letters)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagMacroSimulation.source_continuation": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagMacroSimulation",
+      "name": "D5.S0.Computability.WordNetwork.BiTagMacroSimulation.source_continuation",
+      "kind": "theorem",
+      "statement_id": "sha256:9474a351257621ebffe657893a304fb1b86bf4c821f61633535b1113f6bae093",
+      "line": 29,
+      "signature": "theorem source_continuation {q h : Nat} (p next : Input q h) (c : Complexity.Config biTagReference) (admitted : 2 ≤ h) (transition : sourceStep p = .inr next) (sync : Synchronized p c) : ∃ fuel after, 0 < fuel ∧ afterMoves fuel c = some after ∧ Synchronized next after ∧ ∀ n, n ≤ fuel → Complexity.run biTagReference n c = none",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagMacroSimulation.source_observation_iff": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagMacroSimulation",
+      "name": "D5.S0.Computability.WordNetwork.BiTagMacroSimulation.source_observation_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:9474a351257621ebffe657893a304fb1b86bf4c821f61633535b1113f6bae093",
+      "line": 162,
+      "signature": "theorem source_observation_iff {q n : Nat} (p : Input q (n + 2)) (c : Complexity.Config biTagReference) (sync : Synchronized p c) (tag : Fin (n + 2)) (letters : List (Fin q)) : (∃ fuel, runSource sourceStep fuel p = some ([], tag, letters)) ↔ ∃ ticks tape, Complexity.run biTagReference ticks c = some (true, tape) ∧ BiTagTerminalReadout.decode q (n + 2) tape = some (tag, letters)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagPhasePrimitives.load_synchronized": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagPhasePrimitives",
+      "name": "D5.S0.Computability.WordNetwork.BiTagPhases.load_synchronized",
+      "kind": "theorem",
+      "statement_id": "sha256:ef95f1ab1e0e577b71986982aae65a6d8e1c7df127b2ebb4b57ce1db9ce4b893",
+      "line": 106,
+      "signature": "theorem load_synchronized {q h : Nat} (p : Input q h) : Synchronized p (load p)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagPhaseRotation.synchronized_rotation": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagPhaseRotation",
+      "name": "D5.S0.Computability.WordNetwork.BiTagPhases.synchronized_rotation",
+      "kind": "theorem",
+      "statement_id": "sha256:3b88da8317aaf1ab8b0b0dbc6a9b51a9fdce9b7dd687c581c6ba5de2711b2168",
+      "line": 604,
+      "signature": "theorem synchronized_rotation {q h : Nat} (p : Input q h) (c : Configuration) (a : Fin q) (tail : List (Fin q)) (tags : 2 ≤ h) (before : p.beforeTag = a :: tail) (sync : Synchronized p c) : let next",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagPhaseTerminal.synchronized_terminal_halts": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagPhaseTerminal",
+      "name": "D5.S0.Computability.WordNetwork.BiTagPhases.synchronized_terminal_halts",
+      "kind": "theorem",
+      "statement_id": "sha256:b3f6bda044a61feca67b50c5a36db5784644a35b87b5a2447dcdef68d00829a6",
+      "line": 354,
+      "signature": "theorem synchronized_terminal_halts {q h : Nat} (p : Input q h) (c : Configuration) (tags : 2 ≤ h) (atHead : p.beforeTag = []) (terminal : p.tag.val + 1 = h) (sync : Synchronized p c) : ∃ fuel tape earlier spacers padding, Complexity.run biTagReference fuel c = some (true, tape) ∧ tape.right = (.blank :: b :: b :: (earlier ++ [sep, sep] ++ List.replicate (8 * q * (h + 1) + 5 + 2 * spacers) b ++ [sep] ++ p.afterTag.flatMap aData ++ [b, b, b])) ++ List.replicate padding .blank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagPhases.nonterminal_tag_step": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagPhases",
+      "name": "D5.S0.Computability.WordNetwork.BiTagPhases.nonterminal_tag_step",
+      "kind": "theorem",
+      "statement_id": "sha256:0f28128e32352ccfb7b573889eb16845ce5a7bd359415243e2e485a9f71509c8",
+      "line": 548,
+      "signature": "theorem nonterminal_tag_step {q h : Nat} (p : Input q h) (c : Configuration) (e : Fin (h - 1)) (a : Fin q) (tail : List (Fin q)) (atHead : p.beforeTag = []) (tagIndex : p.tag.val = e.val) (letters : p.afterTag = a :: tail) (sync : Synchronized p c) : let next",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded": {
       "module": "D5/S0/Computability/WordNetwork/BiTagSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagSource.decode_loaded",
       "kind": "theorem",
-      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "statement_id": "sha256:f2062a31f516560d7aaf1a27519e2cc81aa4a5bac043ee962e0ac42168c68be4",
       "line": 315,
       "signature": "theorem decode_loaded {q h : Nat} (p : Input q h) : decodeRight q h (load p).tape.right = some (dataword p)",
       "axioms": [
@@ -552,7 +668,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagSource.initial_spec",
       "kind": "theorem",
-      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "statement_id": "sha256:f2062a31f516560d7aaf1a27519e2cc81aa4a5bac043ee962e0ac42168c68be4",
       "line": 103,
       "signature": "theorem initial_spec {q h : Nat} (p : Input q h) : InitialSpec p (loadInitial p)",
       "axioms": [
@@ -564,10 +680,23 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagSource.source_step_spec",
       "kind": "theorem",
-      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "statement_id": "sha256:f2062a31f516560d7aaf1a27519e2cc81aa4a5bac043ee962e0ac42168c68be4",
       "line": 70,
       "signature": "theorem source_step_spec {q h : Nat} (p : Input q h) : StepSpec p (sourceStep p)",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSourceAdapter.admitted_input": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSourceAdapter",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSourceAdapter.admitted_input",
+      "kind": "theorem",
+      "statement_id": "sha256:de58cdb86d9e0bb84103a8a86e28aa8ea53c72764b4fbd31404071d030c65275",
+      "line": 57,
+      "signature": "theorem admitted_input {q n : Nat} (table : Table q n) (c : BiTagClockwise.Config q n) : 2 ≤ n + 2 ∧ (encode table c).afterTag ≠ [] ∧ BiTagSource.loadInitial (encode table c) = some (BiTagInput.load (encode table c)) ∧ BiTagSource.decodeRight q (n + 2) (BiTagInput.load (encode table c)).tape.right = some ([], c.state, c.ring)",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
@@ -611,11 +740,89 @@
         "propext"
       ]
     },
+    "D5/S0/Computability/WordNetwork/BiTagTerminalSuffix.decode_ordinary_suffix": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagTerminalSuffix",
+      "name": "D5.S0.Computability.WordNetwork.BiTagTerminalSuffix.decode_ordinary_suffix",
+      "kind": "theorem",
+      "statement_id": "sha256:e357e9743ae4028fedf461f50aefa9e1fe19573d58224287b9392fd202f5de8c",
+      "line": 70,
+      "signature": "theorem decode_ordinary_suffix {q : Nat} (h marker : Nat) (hh : 0 < h) (hm : 0 < marker) (padding : Nat) (left earlier : List Complexity.Symbol) (letters : List (Fin q)) : decode q h ⟨left, (.blank :: (earlier ++ [sep, sep] ++ List.replicate marker b ++ [sep] ++ letters.flatMap aData ++ [b, b, b])) ++ List.replicate padding .blank⟩ = some (⟨h - 1, by omega⟩, letters)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_budget": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalReduction",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalReduction.source_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:bd6faa17012f67e9bd1ae6b372fef7983faaa852183d1a559d42b4efec4bf185",
+      "line": 197,
+      "signature": "theorem source_budget (p : PartrecCode) (x steps : Nat) (out : TapeLists (Fin 1250)) (run : BiTagTM0Ring.NativeHalt (alphabetIndex default) labels.numberedMachine steps labels.numberedStart (TapeLists.load (alphabetIndex default) (numberedInput (query p x))) out) : let cells",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_halt_yields_value": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalReduction",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalReduction.source_halt_yields_value",
+      "kind": "theorem",
+      "statement_id": "sha256:bd6faa17012f67e9bd1ae6b372fef7983faaa852183d1a559d42b4efec4bf185",
+      "line": 155,
+      "signature": "theorem source_halt_yields_value (p : PartrecCode) (x fuel : Nat) (word : BiTagClockwise.TagWord sourceLetters (sourceControl + 2)) (raw : BiTagClockwise.runSource BiTagSource.sourceStep fuel (translate p x) = some word) : ∃ output value, execute fuel p x = some output ∧ readNumbered output = some value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_terminates_iff": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalReduction",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalReduction.source_terminates_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bd6faa17012f67e9bd1ae6b372fef7983faaa852183d1a559d42b4efec4bf185",
+      "line": 133,
+      "signature": "theorem source_terminates_iff (p : PartrecCode) (x : Nat) : (p.eval x).Dom ↔ ∃ fuel tape, execute fuel p x = some tape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_value_iff": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalReduction",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalReduction.source_value_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bd6faa17012f67e9bd1ae6b372fef7983faaa852183d1a559d42b4efec4bf185",
+      "line": 100,
+      "signature": "theorem source_value_iff (p : PartrecCode) (x value : Nat) : value ∈ p.eval x ↔ ∃ fuel tape, execute fuel p x = some tape ∧ readNumbered tape = some value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_value_within_budget": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalReduction",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalReduction.source_value_within_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:bd6faa17012f67e9bd1ae6b372fef7983faaa852183d1a559d42b4efec4bf185",
+      "line": 219,
+      "signature": "theorem source_value_within_budget (p : PartrecCode) (x value : Nat) (computed : value ∈ p.eval x) : let cells",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output": {
       "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.decode_output",
       "kind": "theorem",
-      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "statement_id": "sha256:6a2cb7c3e41626b431a5113030de60c563598ecd0e9910910162d69cdfcdc4b6",
       "line": 233,
       "signature": "theorem decode_output {right : List Alphabet} {y : Nat} (h : mainTrack (ListBlank.mk right) = ListBlank.mk ((trList [y]).map some).reverse) : decodeOutput right = some y",
       "axioms": [
@@ -628,7 +835,7 @@
       "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
       "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.fixed_single_tape",
       "kind": "theorem",
-      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "statement_id": "sha256:6a2cb7c3e41626b431a5113030de60c563598ecd0e9910910162d69cdfcdc4b6",
       "line": 168,
       "signature": "theorem fixed_single_tape : ∃ u : ToPartrec.Code, (letI",
       "axioms": [
@@ -789,9 +996,21 @@
       "module": "D5/S0/Computability/WordNetwork/TerminalOnlyObstruction",
       "name": "D5.S0.Computability.WordNetwork.TerminalOnlyObstruction.result",
       "kind": "theorem",
-      "statement_id": "sha256:471d2230e9c25214e356a04bda5ea8abdb4cb66f3abf685ad727a6902f68d487",
+      "statement_id": "sha256:987e6b45a04033a209097ed4d79a7436f2730233a17daa74dbd582b1398412ee",
       "line": 98,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.run_after_moves": {
+      "module": "D5/S0/Computability/WordNetwork/TerminalOnlyObstruction",
+      "name": "D5.S0.Computability.WordNetwork.TerminalOnlyObstruction.run_after_moves",
+      "kind": "theorem",
+      "statement_id": "sha256:987e6b45a04033a209097ed4d79a7436f2730233a17daa74dbd582b1398412ee",
+      "line": 42,
+      "signature": "theorem run_after_moves {n : Nat} {c last : Complexity.Config biTagReference} (more : Nat) (h : afterMoves n c = some last) : Complexity.run biTagReference (n + more) c = Complexity.run biTagReference more last",
       "axioms": [
         "Quot.sound",
         "propext"
