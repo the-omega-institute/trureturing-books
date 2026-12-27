@@ -2,7 +2,7 @@
 
 本附录以所钉的 trureturing 提交 [{commit}](trureturing:) 为准，列出严格库的主要模块、D5 冻结定理、单向桥接与经典对照。随后分别给出严格库的空内核重放入口和 D5 的双后端核对入口，文末按模块列出续编第 19–24 章引用的冻结定理与冻结定义。全书形式化验证统计见 [附录 B §B.4](appendix-b.md#sec-om-appb-live-stats)。
 
-D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立仓库 [omegamath](https://github.com/the-omega-institute/omegamath/tree/0d2d0fc1f4a0091bf1d9fd515037641808b72ab3)，由 trureturing 的 `lake-manifest.json` 钉定，本附录对应其中的提交 `0d2d0fc1f4a0091bf1d9fd515037641808b72ab3`（v0.4.0）。Lake 把它检出到 `.lake/packages/omegamath/`。A.1 与 A.2 的路径都相对于该 omegamath 提交的根目录。
+D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立仓库 [omegamath](https://github.com/the-omega-institute/omegamath/tree/4c4e845e628f5b407d11700faf2b040c238c1c92)，由 trureturing 的 `lake-manifest.json` 钉定，本附录对应其中的提交 `4c4e845e628f5b407d11700faf2b040c238c1c92`（v0.6.0-rc.1）。Lake 把它检出到 `.lake/packages/omegamath/`。A.1 与 A.2 的路径都相对于该 omegamath 提交的根目录。
 
 ## A.1 OmegaInit 严格基础库索引 {#sec-om-appa-omegainit}
 
@@ -438,13 +438,13 @@ D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立�
 
 ## A.6 严格库重放与 D5 双后端核对 {#sec-om-appa-audit-checklist}
 
-两类核对分属两个仓库。严格库的空内核重放在 omegamath 仓库进行。检出 trureturing 所钉的提交 [`0d2d0fc1`](https://github.com/the-omega-institute/omegamath/tree/0d2d0fc1f4a0091bf1d9fd515037641808b72ab3)，按该仓 [架构与核验说明](https://github.com/the-omega-institute/omegamath/blob/0d2d0fc1f4a0091bf1d9fd515037641808b72ab3/src/README.zh-CN.md) 备好工具后，从它的根目录运行：
+两类核对分属两个仓库。严格库的空内核重放在 omegamath 仓库进行。检出 trureturing 所钉的提交 [`4c4e845e`](https://github.com/the-omega-institute/omegamath/tree/4c4e845e628f5b407d11700faf2b040c238c1c92)，按该仓 [架构与核验说明](https://github.com/the-omega-institute/omegamath/blob/4c4e845e628f5b407d11700faf2b040c238c1c92/src/README.zh-CN.md) 备好工具后，从它的根目录运行：
 
 ```sh
 lake test -- OmegaMath.Projective.Circle
 ```
 
-测试驱动 `omegaAudit` 调用 `tools/audit/src/check.rs`，选取 `OmegaMath.Projective.Circle` 的严格库导入闭包。`src/OmegaChecks/Audit.lean` 核对实际闭包与选定模块集合、库层之间的导入方向以及移植声明的官方归属。审计对闭包中每条声明运行 `collectAxioms`，拒绝非空公理依赖、公理声明、`partial` 声明，以及 `UnsafeRuntime.isOriginal` 认可范围以外的不安全声明。内核商原语（`.quotInfo`）只准出现在 `OmegaInit.Prelude`，并须与所钉工具链的官方声明逐项一致。审计随后从 `mkEmptyEnvironment` 开始，用 `toKernelEnv.replay` 重放该闭包，再逐一装入获准的不安全接口。可换用其他严格库根，或用 `lake test -- OmegaInit OmegaMathlib OmegaMath` 选择三个库根的联合闭包。
+测试驱动 `omegaAudit` 调用 `tools/audit/src/check.rs`，选取 `OmegaMath.Projective.Circle` 的严格库导入闭包。`src/OmegaChecks/Audit.lean` 核对实际闭包与选定模块集合、库层之间的导入方向以及移植声明的官方归属。审计用 `axiomDependencies` 把闭包遍历一次，算出其中每条声明依赖的公理，拒绝非空公理依赖、公理声明、`partial` 声明，以及 `UnsafeRuntime.isOriginal` 认可范围以外的不安全声明。内核商原语（`.quotInfo`）只准出现在 `OmegaInit.Prelude`，并须与所钉工具链的官方声明逐项一致。审计随后从 `mkEmptyEnvironment` 开始，用 `toKernelEnv.replay` 重放该闭包，再逐一装入获准的不安全接口。可换用其他严格库根，或用 `lake test -- OmegaInit OmegaMathlib OmegaMath` 选择三个库根的联合闭包。
 
 D5 消费模块由双端编译与导出对照检查，入口在 trureturing 仓库所钉提交 [{commit}](trureturing:) 的 `src/D5Checks/portable.py`。该仓用 `make formalization-setup` 准备 Lean 构建运行时和 Reg 接口清单。运行下面的命令前，还须让已安装的 `trureturing-interface-inventory` 位于 `PATH` 中（例如激活该仓的 mise 环境），或用环境变量 `TRURETURING_INTERFACE_INVENTORY` 给出它的路径。对表中圆周模块，从该仓根目录调用：
 
