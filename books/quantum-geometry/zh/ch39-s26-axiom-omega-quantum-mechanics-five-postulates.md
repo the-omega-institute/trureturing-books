@@ -240,7 +240,7 @@ $$
 给定两列标记比特射线，在由其逐站重叠构造的代数上取典范乘积态对。两者的 GNS 表示酉等价当且仅当 $\sum_k\theta_k^2$ 收敛。两表示不相交当且仅当该级数发散。
 :::
 
-例如，只在一处取正交射线，其余各处完全相同，则越过该处的任何尾积都等于一。若每一处都取同一个非零角，平方角之和发散。把可数模型接到折叠几何时，还需在所有有限切面上给出相容的站点嵌入、态制备和观测量。[复合规则的开放问题](https://github.com/the-omega-institute/trureturing-books/issues/8449)
+例如，只在一处取正交射线，其余各处完全相同，则越过该处的任何尾积都等于一。若每一处都取同一个非零角，平方角之和发散。把可数模型接到折叠几何时，还需在所有有限切面上给出相容的站点嵌入、态制备和观测量。
 
 ::: {.remark #rem-ch39-axiom-omega-composites-round-trip title="复合系统中的往返律：纠缠被迫出现，仪器来自辅助系统，单次结果不由结构给出"}
 **往返律延续到复合系统时纠缠被迫出现（手工推导）。** 以下三条都是模型假设：复合系统有一个只带单一时钟的核空间；选定相容的复时钟定向，并假设乘积构型的复振幅相乘，从而独立射线检验的概率相乘；复合系统也满足干涉律，即态集合含全体乘积单位向量，且对任意两态 $x, w$ 都有一个态 $s_x(w)$ 对一切乘积检验态 $y$ 满足 §39.1 的干涉律 $c(y, s_x w) + c(y, w) = 2c(w, x)\,c(y, x)$，这相当于一条受限的叠加原理。则 $s_x(w) = 2c(x, w)\,x - w$，全部单位向量都是态，纯态构成 $\mathbb{CP}^{2^N - 1}$，这些反射生成 $\mathrm{O}(V_N)$（$s_x$ 是关于直线 $\mathbb{R}x$ 的反射；有限维实内积空间中，一个线性等距属于全体直线反射 $w \mapsto 2\langle\hat{v}, w\rangle\hat{v} - w$ 生成的群，当且仅当维数为偶数或它的行列式为一，[`mem_closure_lineReflections_iff`](lean:D5/S3/Quantum/Algebra/Comparison/LineReflectionGeneration.mem_closure_lineReflections_iff)；$V_N \cong \mathbb{C}^{2^N}$ 的实维数 $2^{N+1}$ 是偶数，所以生成的群是整个 $\mathrm{O}(V_N)$），其中与复合时钟对易者构成 $\mathrm{U}(2^N)$：每个幺正变换都是往返反射的乘积。例：$N = 2$、$x = \lvert 00\rangle$、$w = \lvert{+}{+}\rangle$ 时 $s_x(w) = \frac{1}{2}(\lvert 00\rangle - \lvert 01\rangle - \lvert 10\rangle - \lvert 11\rangle)$，共生度为 $1$，即最大纠缠；逐分量反射给出乘积态 $\lvert{-}{-}\rangle$，而 $\kappa_2(w, \lvert{-}{-}\rangle) = \frac{1}{2} \ne \frac{1}{4} = c_2(w, x)^2$，违反往返律。$N \ge 3$ 时，第三条假设里的“含全体乘积单位向量”可以减弱为“是闭集，并含每个因子四个态的全部乘积”，这四个态如 [@rem-ch39-round-trip-root-systems-or-spheres] 第 2 款所取。反号不必另设：由该款，每个单位向量 $x$ 与 $-x$ 中至少有一个是态，取 $x\perp w$，就得到态 $s_x(w)=-w$。
