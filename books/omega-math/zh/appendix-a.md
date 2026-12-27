@@ -469,9 +469,10 @@ python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCi
 | 7 | `D5/S3/Analysis/IntervalStreams/Inverse` | 第 22 章 | 2 | `propext, Classical.choice, Quot.sound` | 有序域上区间流的求逆法则与收敛模 |
 | 8 | `D5/S3/Analysis/IntervalStreams/CommonReal` | 第 22 章 | 2 | `propext, Classical.choice, Quot.sound` | 保界的有理区间流两两重叠当且仅当共含一个实数，以及收缩的等价刻画 |
 | 9 | `D5/S3/Analysis/IntervalStreams/RealArithmetic` | 第 22 章 | 2 | `propext, Classical.choice, Quot.sound` | 有理区间流上的运算对应其中实数的运算；正则流各含唯一实数，每个实数都有正则流 |
-| 10 | `D5/S3/Algebra/QuadraticCayleyTorus` | 第 23 章 | 5 | `propext, Classical.choice, Quot.sound` | 任意域上二次代数的凯莱映射：核、像、满射条件与商群同构 |
-| 11 | `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval` | 第 23 章 | 2 | `propext, Classical.choice, Quot.sound` | 任意两面相连时，去掉若干面之后新增的闭上链，以及去掉双锥的面之后的第一上同调 |
-| 12 | `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` | 第 23 章 | 1 | `propext, Classical.choice, Quot.sound` | 带符号胞腔曲面去面之后的第二上同调 |
+| 10 | `D5/S3/Algebra/QuadraticAlgebraTorsion` | 第 23 章 | 1 | `propext, Classical.choice, Quot.sound` | $\mathbb Z$ 在其中整闭的任意域上，判别式的相反数是非零元的平方时，二次代数的全部有限阶元素 |
+| 11 | `D5/S3/Algebra/QuadraticCayleyTorus` | 第 23 章 | 5 | `propext, Classical.choice, Quot.sound` | 任意域上二次代数的凯莱映射：核、像、满射条件与商群同构 |
+| 12 | `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval` | 第 23 章 | 2 | `propext, Classical.choice, Quot.sound` | 任意两面相连时，去掉若干面之后新增的闭上链，以及去掉双锥的面之后的第一上同调 |
+| 13 | `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` | 第 23 章 | 1 | `propext, Classical.choice, Quot.sound` | 带符号胞腔曲面去面之后的第二上同调 |
 
 以下按模块列出这些定理的声明链接。
 
@@ -484,6 +485,7 @@ python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCi
 - `D5/S3/Analysis/IntervalStreams/Inverse`（2 条）：[`inverse_laws`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_laws)、[`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_modulus)。
 - `D5/S3/Analysis/IntervalStreams/CommonReal`（2 条）：[`overlap_iff_common_real`](lean:D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real)、[`shrinking_tfae`](lean:D5/S3/Analysis/IntervalStreams/CommonReal.shrinking_tfae)。
 - `D5/S3/Analysis/IntervalStreams/RealArithmetic`（2 条）：[`lies_in_operations`](lean:D5/S3/Analysis/IntervalStreams/RealArithmetic.lies_in_operations)、[`regular_streams_are_reals`](lean:D5/S3/Analysis/IntervalStreams/RealArithmetic.regular_streams_are_reals)。
+- `D5/S3/Algebra/QuadraticAlgebraTorsion`（1 条）：[`isOfFinOrder_iff_of_sq_eq_neg_discr`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr)。
 - `D5/S3/Algebra/QuadraticCayleyTorus`（5 条）：[`cayley_ker_eq_scalars_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff)、[`cayley_quotient_equiv`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv)、[`cayley_surjective_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_surjective_iff)、[`mem_ker_cayley_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.mem_ker_cayley_iff)、[`mem_range_cayley_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.mem_range_cayley_iff)。
 - `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval`（2 条）：[`bipyramid_removed_faces`](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces)、[`removed_faces_equiv`](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_equiv)。
 - `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology`（1 条）：[`second_cohomology`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology)。

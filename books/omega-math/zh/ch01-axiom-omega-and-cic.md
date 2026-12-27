@@ -155,7 +155,7 @@ $$
   两次读数究竟能相差多远？先把 $x,y$ 的相互读数固定为 $3/5$，让第三点 $z$ 对它们分别读出 $4/5$ 和 $0$。对三个点依次赋予有理权重 $u,v,w$，格拉姆二次型恰为 $(v+3u/5)^2+(w+4u/5)^2$。因此这组三点读数确实可实现。式中的 $3^2+4^2=5^2$ 提示我们把相互读数与探测读数之差放进同一个平方和。
 
 ::: {.theorem #thm-ch01-three-reading-contrast title="三点格拉姆读数差的精确范围" lean="D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.three_point_contrast_iff"}
-设 $R$ 为线性有序交换环，其中 $0<1$，且正元素之积为正。给定 $r,d\in R$。存在非负的 $a,b\in R$，使 $a-b=d$ 且对一切 $u,v,w\in R$ 都有
+设 $R$ 为线性有序交换环（载体取在最低宇宙层，即 Lean 中的 `Type`），其中 $0<1$，且正元素之积为正。给定 $r,d\in R$。存在非负的 $a,b\in R$，使 $a-b=d$ 且对一切 $u,v,w\in R$ 都有
 
 $$
 Q(u,v,w)=u^2+v^2+w^2+2(ruv+auw+bvw)\ge 0,
@@ -177,14 +177,14 @@ $$
 
 **有限整数权重的算例（手工推导）。** 取 $r=d=3/4$、$a=d$、$b=0$，则 $r^2+d^2=9/8$，已经越过单位圆。若三个整数权重的绝对值都至多为 $2$，能测出这点吗？同时反号不改变格拉姆和，可令 $u=-m$。当 $m=0$ 时，和为 $v^2+w^2$。当 $m=1,2$ 时，由上面的平方和公式，让 $v,w$ 都取最接近 $3m/4$ 的整数便得到最小值。在 $m=1$ 时取 $(v,w)=(1,1)$，在 $m=2$ 时仍可取 $(1,1)$，两次最小值都为零。这组读数通过了全部 $125$ 项检验。把权重上限提高到 $3$，$(u,v,w)=(-3,2,2)$ 便给出 $Q=-1$。
 
-三点判据在每个线性有序交换环上都成立，本章用到的是有理数情形。它与下面的五点判据在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有五点判据记有 `propext`。在法则 II 中，$r$ 还须非负。
+三点判据不限于有理数，本章用到的是有理数情形。它与下面的五点判据在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有五点判据记有 `propext`。在法则 II 中，$r$ 还须非负。
 
 在三点判据中取 $r=1$，便有 $d=0$。若仪器只允许绝对值至多为正整数 $B$ 的整数权重，一次单位重合读数还能把两行区分到什么精度？记前两点对第三点的读数为 $a,b$，并写
 $$
 Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
 $$
 
-::: {.theorem #thm-ch01-capped-gram-readings title="有界整数权重下的两读数判据" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_iff"}
+::: {.theorem #thm-ch01-capped-gram-readings title="有界整数权重下的两读数判据" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.integer_gram_nonneg_iff"}
 设 $R$ 为线性序交换环，其中 $0<1$，且正元素之积为正。取整数 $B\ge1$ 与读数 $a,b\in R$，在 $Q_1$ 中将整数权重视为 $R$ 的元素。令 $x=\max(a,b)$、$y=\min(a,b)$、$d=x-y$。对所有满足 $|p|,|q|,|h|\le B$ 的整数 $p,q,h$ 都有 $Q_1(p,q,h)\ge0$，当且仅当 $2Bd\le1$、$Bd\le1-y$ 且 $Bd\le1+x$。
 :::
 
@@ -196,7 +196,7 @@ $$
 
 哪一个通道可以加大权重，也会改变可见的读数。取 $a=3/4,b=1/4$。当 $|p|,|q|\le1$ 时，两个读数通过检验。只把第二个上限提高到 $2$，对每个整数 $h$ 仍然有 $Q_1\ge0$。若改为允许 $|p|\le2,|q|\le1$，取 $(p,q,h)=(-2,1,1)$ 就读出 $2+2(-3/2+1/4)=-1/2$（手工推导）。
 
-::: {.corollary #cor-ch01-capped-gram-gap title="有限检验可容许的读数差" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_difference_iff"}
+::: {.corollary #cor-ch01-capped-gram-gap title="有限检验可容许的读数差" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnitFidelity.exists_integer_gram_gap_iff"}
 在同一环 $R$ 中，取整数 $B\ge1$ 与 $d\in R$。存在 $0\le a,b\le1$，使 $|a-b|=d$ 且 $Q_1$ 对上述全部整数权重非负，当且仅当 $0\le d$ 且 $2Bd\le1$。
 :::
 
@@ -207,9 +207,9 @@ $$
 对本章的有理数读数，允许的差值区间为 $[0,1/(2B)]$。若同一对有理数读数在每个正整数上限下都通过检验，让 $B$ 增大便得到 $a=b$。
 
 
-两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。上面两条有界整数权重的结果与下面的判据都在线性有序交换环上陈述。三条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。
+两个通道可以有不同的权重上限。设前两点的相互读数为一，它们对第三点的读数依次为 $x,y$。上限 $P$ 配给 $x$，$Q$ 配给 $y$。交换读数时，也要交换它们的上限。上面两条有界整数权重的结果与下面的判据都建立在 Mathlib 的有序环结构上，三条 Lean 证明均依赖 `propext`、`Classical.choice` 和 `Quot.sound`。同样的三条判据另有严格端声明 [`equal_bound_iff`](lean:D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_iff)、[`equal_bound_difference_iff`](lean:D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.equal_bound_difference_iff) 与 [`separate_bounds_iff`](lean:D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.separate_bounds_iff)，前提是环的载体取在最低宇宙层 `Type`。它们在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。
 
-::: {.theorem #thm-ch01-unequal-gram-caps title="两个通道上限下的三个整数检验" lean="D5/S3/LinearAlgebra/Matrix/IntegerWeightGram.separate_bounds_iff"}
+::: {.theorem #thm-ch01-unequal-gram-caps title="两个通道上限下的三个整数检验" lean="D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff"}
 设 $R$ 为线性序交换环，其中 $0<1$，正元之积仍为正。取 $x,y\in R$ 且 $x\ge y$，非负整数 $P,Q$ 满足 $P+Q\ge1$。令 $d=x-y$、$t=\min(P,Q)$、$u=\min(P,Q+1)$、$v=\min(Q,P+1)$。对所有整数 $p,q,h$，只要 $|p|\le P$、$|q|\le Q$ 就有 $(p+q)^2+h^2+2h(px+qy)\ge0$，当且仅当
 
 $$
@@ -254,25 +254,24 @@ $$
 同时交换 $x,y$ 和 $w,v$ 可将 $d$ 变号，故只需考虑 $a\ge b$。先删去 $v$。把前四点的权重按同时交换 $x,z$ 和 $y,w$ 分为对称与反对称两部分，得到两个二元二次型。它们的行列式约束给出分段上界。反过来，各段都可选取有理的四点读数，使 $c=0$、$b<1$。让第五点在 $y,z$ 上的投影分别给出所需读数 $a,t$。取投影系数 $(a-bt)/(1-b^2)$ 和 $(t-ba)/(1-b^2)$，四点二次型保证把第五个对角元补到 $1$ 所需的余量非负。完整证明由 Lean 内核检查。
 :::
 
-当 $t>1$ 时，两边都不成立：权重 $(1,-1,0,0,0)$ 给出 $2-2t<0$，右侧的上界落在第三段，也是负数。把分母乘掉以后，同一判据在每个线性有序域上都成立（[`five_point_contrast_iff_of_inverses`](lean:D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.five_point_contrast_iff_of_inverses)），这条一般形式两端的公理记录都是 `[]`。
+当 $t>1$ 时，两边都不成立：权重 $(1,-1,0,0,0)$ 给出 $2-2t<0$，右侧的上界落在第三段，也是负数。把分母乘掉以后，只要域的载体取在最低宇宙层 `Type`，同一判据在每个线性有序域上都成立（[`five_point_contrast_iff_of_inverses`](lean:D5/S3/LinearAlgebra/Matrix/NonnegativeReadingContrast.five_point_contrast_iff_of_inverses)），这条一般形式两端的公理记录都是 `[]`。
 
-先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。这样的二元二次型何时处处非负？下面的定理给出准确条件，所引的两条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，两端的公理记录都是 `[]`。
+先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。这样的二元二次型何时处处非负？下面的判别式定理先给出一个充分条件。它建立在 Mathlib 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界。
 
-::: {.theorem #thm-ch01-binary-difference-discriminant title="二元二次型处处非负的判别式条件" lean="D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_discriminant D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_coefficients"}
-设 $R$ 为线性有序交换环，$a,b,c\in R$，$q(u,v)=au^2+buv+cv^2$。
-
-1. 若 $a>0$，则 $q(u,v)\ge0$ 对所有 $u,v\in R$ 成立，当且仅当 $b^2-4ac\le0$。
-2. 对任意系数，$q(u,v)\ge0$ 对所有 $u,v\in R$ 成立，当且仅当 $a\ge0$、$c\ge0$ 且 $b^2\le4ac$。
+::: {.theorem #thm-ch01-binary-difference-discriminant title="正首项与非正判别式" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
+设 $R$ 为线性有序交换环，$a,b,c\in R$。若 $a>0$ 且 $b^2-4ac\le0$，则对所有 $u,v\in R$ 都有 $q(u,v)=au^2+buv+cv^2\ge0$。
 :::
 
 ::: {.proof}
-配方给出 $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$。当 $a>0$ 且 $b^2\le4ac$ 时，右侧两项均非负，所以 $q(u,v)\ge0$。当 $a=0$ 时，条件 $b^2\le0$ 迫使 $b=0$，于是 $q=cv^2\ge0$。反过来，两条坐标轴的方向给出 $a,c\ge0$。当 $a>0$ 时取 $(u,v)=(-b,2a)$，得到 $a(4ac-b^2)\ge0$。当 $a=0$ 时取 $(u,v)=(-(c+1),b)$，得到 $q=-b^2$，因此 $b=0$。完整证明由 Lean 内核检查。
+配方给出 $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$。右侧两项均非负，且 $4a>0$，所以 $q(u,v)\ge0$。完整证明由 Lean 内核检查。
 :::
+
+$a>0$ 时，判别式非正也是必要的。环 $R$ 的载体取在最低宇宙层，即 Lean 中的 `Type` 时，另有两条严格端声明给出充要条件。$a>0$ 时，$q(u,v)\ge0$ 对所有 $u,v\in R$ 成立，当且仅当 $b^2-4ac\le0$（[`nonnegative_iff_discriminant`](lean:D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_discriminant)）。对任意系数，这当且仅当 $a\ge0$、$c\ge0$ 且 $b^2\le4ac$（[`nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_coefficients)）。两条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，两端的公理记录都是 `[]`。两条坐标轴的方向给出 $a,c\ge0$。当 $a>0$ 时取 $(u,v)=(-b,2a)$，得到 $a(4ac-b^2)\ge0$。当 $a=0$ 时取 $(u,v)=(-(c+1),b)$，得到 $q=-b^2$，因此 $b=0$；反过来，$b=0$ 时 $q=cv^2\ge0$。
 
 五点表允许在 $t=3/5$ 时取 $d=13/20$。若这些读数来自同一迁移空间，再取反射点 $w'=[x,z,y]$。左迁移 $[x,z,\cdot]$ 把 $(z,y)$ 送到 $(x,w')$，右迁移 $[\cdot,z,y]$ 把 $(z,x)$ 送到 $(y,w')$。由法则 I 的消去律、法则 II 的迁移不变性与读数的对称性，$\kappa(x,w')=\kappa(y,z)$ 且 $\kappa(y,w')=\kappa(x,z)$。把四点按 $(x,y,z,w')$ 排列，反射关系会把三个系数化成读数差。
 
 ::: {.remark #rem-ch01-reflected-four-point-contrast title="反射四点表的两个差分"}
-设 $G$ 是有理对称四阶矩阵，以 $0,1,2,3$ 为指标，对角元均为一，且 $G_{03}=G_{12}$、$G_{13}=G_{02}$。记 $A=1-G_{01}$、$C=1-G_{23}$、$d=G_{02}-G_{12}$。对权重向量 $(u,-u,v,-v)^{\mathsf T}$，展开二次型得到 $2Au^2+4duv+2Cv^2$（手工推导）。由 [@thm-ch01-binary-difference-discriminant] 第 2 款，它对所有 $u,v\in\mathbb Q$ 非负，当且仅当 $A,C\ge0$ 且 $d^2\le AC$。
+设 $G$ 是有理对称四阶矩阵，以 $0,1,2,3$ 为指标，对角元均为一，且 $G_{03}=G_{12}$、$G_{13}=G_{02}$。记 $A=1-G_{01}$、$C=1-G_{23}$、$d=G_{02}-G_{12}$。对权重向量 $(u,-u,v,-v)^{\mathsf T}$，展开二次型得到 $2Au^2+4duv+2Cv^2$（手工推导）。由 [`nonnegative_iff_coefficients`](lean:D5/S3/LinearAlgebra/Matrix/OrderedRingBinaryForm.nonnegative_iff_coefficients)，它对所有 $u,v\in\mathbb Q$ 非负，当且仅当 $A,C\ge0$ 且 $d^2\le AC$。
 :::
 
 在上述迁移空间中，$A=1-t$ 且 $C=1-\kappa(z,w')$。法则 II 给出四点格拉姆正性与非负读数，因此 $C\le1$，从而 $d^2\le1-t$。在 $t=3/5$ 时，$(13/20)^2=169/400>2/5$，原五点表允许的端点无法在全空间实现。这个检验只用了两对点各自取相反权重的方向。给定整张表时，其他方向也会约束延拓。

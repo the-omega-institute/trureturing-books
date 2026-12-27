@@ -469,9 +469,10 @@ The other theorems have no strict measurement. The table below lists them in cha
 | 7 | `D5/S3/Analysis/IntervalStreams/Inverse` | Ch 22 | 2 | `propext, Classical.choice, Quot.sound` | Inversion laws and moduli for interval streams over an ordered field |
 | 8 | `D5/S3/Analysis/IntervalStreams/CommonReal` | Ch 22 | 2 | `propext, Classical.choice, Quot.sound` | Rational interval streams that keep their bounds overlap pairwise exactly when they share a real number, with equivalent forms of shrinking |
 | 9 | `D5/S3/Analysis/IntervalStreams/RealArithmetic` | Ch 22 | 2 | `propext, Classical.choice, Quot.sound` | Operations on rational interval streams compute those on the reals they contain; each regular stream contains a unique real, and every real has a regular stream |
-| 10 | `D5/S3/Algebra/QuadraticCayleyTorus` | Ch 23 | 5 | `propext, Classical.choice, Quot.sound` | The Cayley map of a quadratic algebra over any field: kernel, range, surjectivity, and the quotient isomorphism |
-| 11 | `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval` | Ch 23 | 2 | `propext, Classical.choice, Quot.sound` | Closed cochains gained by removing faces when any two faces are linked, and the first cohomology of the bipyramid after faces are removed |
-| 12 | `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` | Ch 23 | 1 | `propext, Classical.choice, Quot.sound` | Second cohomology of a signed cell surface with faces removed |
+| 10 | `D5/S3/Algebra/QuadraticAlgebraTorsion` | Ch 23 | 1 | `propext, Classical.choice, Quot.sound` | All elements of finite order in a quadratic algebra over any field in which $\mathbb Z$ is integrally closed, when minus the discriminant is the square of a nonzero element |
+| 11 | `D5/S3/Algebra/QuadraticCayleyTorus` | Ch 23 | 5 | `propext, Classical.choice, Quot.sound` | The Cayley map of a quadratic algebra over any field: kernel, range, surjectivity, and the quotient isomorphism |
+| 12 | `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval` | Ch 23 | 2 | `propext, Classical.choice, Quot.sound` | Closed cochains gained by removing faces when any two faces are linked, and the first cohomology of the bipyramid after faces are removed |
+| 13 | `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` | Ch 23 | 1 | `propext, Classical.choice, Quot.sound` | Second cohomology of a signed cell surface with faces removed |
 
 These theorems are linked below in module order.
 
@@ -484,6 +485,7 @@ These theorems are linked below in module order.
 - `D5/S3/Analysis/IntervalStreams/Inverse` (2): [`inverse_laws`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_laws), [`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_modulus).
 - `D5/S3/Analysis/IntervalStreams/CommonReal` (2): [`overlap_iff_common_real`](lean:D5/S3/Analysis/IntervalStreams/CommonReal.overlap_iff_common_real), [`shrinking_tfae`](lean:D5/S3/Analysis/IntervalStreams/CommonReal.shrinking_tfae).
 - `D5/S3/Analysis/IntervalStreams/RealArithmetic` (2): [`lies_in_operations`](lean:D5/S3/Analysis/IntervalStreams/RealArithmetic.lies_in_operations), [`regular_streams_are_reals`](lean:D5/S3/Analysis/IntervalStreams/RealArithmetic.regular_streams_are_reals).
+- `D5/S3/Algebra/QuadraticAlgebraTorsion` (1): [`isOfFinOrder_iff_of_sq_eq_neg_discr`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr).
 - `D5/S3/Algebra/QuadraticCayleyTorus` (5): [`cayley_ker_eq_scalars_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff), [`cayley_quotient_equiv`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv), [`cayley_surjective_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_surjective_iff), [`mem_ker_cayley_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.mem_ker_cayley_iff), [`mem_range_cayley_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.mem_range_cayley_iff).
 - `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval` (2): [`bipyramid_removed_faces`](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces), [`removed_faces_equiv`](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_equiv).
 - `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` (1): [`second_cohomology`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology).
