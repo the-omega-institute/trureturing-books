@@ -1,0 +1,48 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "say": {"Lean": "Leen"},
+ "music": {"bpm": 80, "progression": "d-minor"},
+ "scenes": [
+  {"id": "floor", "name": "THE FLOOR", "lead": 2.6, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1],
+   "lines": [
+    ["Press some points down to the floor. Press them again, and nothing moves.", "把几个点压到地板上。再压一次，谁也不动。"],
+    ["For this action, twice is the same as once. How many maps behave like that?", "对这个动作来说，做两遍等于做一遍。这样的映射有多少个？"]
+   ]},
+  {"id": "three", "name": "ONE AXIS, THREE TRIALS", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.5, 0.1, 0.2],
+   "lines": [
+    ["Take one axis with four points, zero to three, and the maps a x plus b. Plus is exclusive or.", "取一根轴，上面有 0 到 3 四个点，看映射 ax + b。这里的加法是按位异或。"],
+    ["With a zero and b two, every point lands on two. The second pass leaves it there.", "a = 0、b = 2：每个点都落到 2，第二遍原地不动。"],
+    ["With a one and b one, neighbours swap. The second pass swaps them back. That is undone, not unchanged.", "a = 1、b = 1：相邻的点互换，第二遍又换回来。这是撤销，不是不变。"],
+    ["With a two and b zero, one, two and three chase each other in a circle. The second pass moves them on.", "a = 2、b = 0：1、2、3 轮转一圈，第二遍还在继续走。"]
+   ]},
+  {"id": "sixteen", "name": "FIVE OF SIXTEEN", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.6, 0.2, 0.3],
+   "cues": [{"line": 3, "at": 0.2, "kind": "chime"}],
+   "lines": [
+    ["Four choices of a and four of b make sixteen maps. Run one twice: the multiplier becomes a a, and the shift becomes a b plus b.", "a 有四种，b 有四种，共十六个映射。做两遍，乘子变成 aa，平移变成 ab + b。"],
+    ["Nothing new the second time means two tests: a a equals a, and a b equals zero.", "第二遍没有新变化，就是要通过两道检验：aa = a，并且 ab = 0。"],
+    ["Zero passes with every shift. One passes only with shift zero. Two and three fail the first test.", "a = 0 配任何平移都通过；a = 1 只有平移为 0 才通过；2 与 3 在第一道就被挡下。"],
+    ["Four plus one: five of the sixteen. Each one either keeps the whole axis, or pins it to a single point.", "四加一，十六个里恰有五个。每一个要么保留整根轴，要么把它钉在一点。"]
+   ]},
+  {"id": "lean", "name": "KEEP OR PIN", "lead": 0.5, "tail": 0.6, "music": [1.0, 0.7, 0.6, 0.3, 0.3],
+   "cues": [{"line": 0, "at": 0.6, "kind": "stamp"}],
+   "lines": [
+    ["Lean checks that these two tests decide it over any ring, on any number of axes: a a equals a, and a b equals zero, on every axis.", "Lean 内核验证：任意环、任意多根轴，判据都是每根轴上 aa = a 且 ab = 0。"],
+    ["Lean also checks when keep or pin is the whole story: exactly when zero and one are the only scalars equal to their own squares.", "Lean 内核还验证：只剩“保留或钉死”，当且仅当平方等于自身的只有 0 与 1。"],
+    ["Our four numbers qualify. Arithmetic modulo six does not: three is its own square, and three x plus two lands on two points.", "我们的四个数符合条件。模 6 就不行：3 的平方仍是 3，映射 3x + 2 落在两个点上。"]
+   ]},
+  {"id": "count", "name": "ONE HUNDRED TWENTY-FIVE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.8, 0.7, 0.4, 0.4],
+   "cues": [{"line": 0, "at": 5.0, "kind": "impact"}, {"line": 2, "at": 0.6, "kind": "stamp"}],
+   "lines": [
+    ["Put three axes together. They never mix, so the choices multiply: five times five times five is one hundred twenty-five.", "把三根轴合在一起。它们互不干扰，选择数相乘：5 × 5 × 5 = 125。"],
+    ["Sort them by how many axes they keep: none, one, two or three. Sixty-four, forty-eight, twelve, and one.", "按保留几根轴来分，零、一、二、三根依次有 64、48、12、1 个。"],
+    ["Lean checks the count over any finite ring: it is one plus the size, to the number of axes, exactly when the ring is not zero and only zero and one equal their own squares.", "Lean 内核对任意有限环验证：总数等于“1 加环的大小”的轴数次方，当且仅当环非零，且平方等于自身的只有 0 与 1。"],
+    ["Here: one hundred twenty-five, out of four thousand ninety-six.", "在这里就是：4096 个操作里的 125 个。"]
+   ]},
+  {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.4, "music": [1.0, 0.6, 0.5, 0.3, 0.2],
+   "cues": [{"line": 0, "at": 0.3, "kind": "chime"}],
+   "lines": [
+    ["Omega Math: idempotent projections.", "《OMEGA MATH》· 幂等投影"]
+   ]}
+ ]
+}
