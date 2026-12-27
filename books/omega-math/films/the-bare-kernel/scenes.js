@@ -15,13 +15,18 @@
               recomputed here (computed).
      laws     def-ch01-axiom-omega (MODEL, argued): the two primitives and the three Mother Laws; the transport
               picture is schematic.
-     free     1.3: κ ≤ 1 from the Gram form with weights (1, −1), and the local group x ⋆ₒ z = [x, o, z],
-              x⁻¹ = [o, x, o] (the chapter's three-line derivations, argued).
+     free     1.3: κ ≤ 1 from the Gram form with weights (1, −1) (LEAN, reading_le_one_iff), and the local group
+              x ⋆ₒ z = [x, o, z], x⁻¹ = [o, x, o] (LEAN, anchored_group_laws).
      klass    1.4: a contradictory axiom, a blocked Nat match and an erasable Prop proof, the schematic class, and the
               chapter's Q₈ example with constant κ = 1 (argued; the Q₈ checks are recomputed here, computed).
    On load, FILM.init recomputes every number on screen by a second route; any disagreement is pushed to
    window.FILM_ERRORS, which stops the render. */
 'use strict';
+
+const BK_LEAN = {
+  gram: 'D5/S3/LinearAlgebra/Matrix/UnitDiagonalPairForm.reading_le_one_iff',
+  home: 'D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws'
+};
 
 /* ---------------- exact integer arithmetic ---------------- */
 const bkGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
@@ -75,7 +80,8 @@ const kapConst = () => 1;                              // the chapter's constant
 FILM.init.push(() => {
   const E = window.FILM_ERRORS;
   const check = (ok, m) => { if (!ok) E.push('the-bare-kernel film: ' + m); };
-  check((DATA.lean || []).length === 0, 'unexpected Lean citation in this film\'s evidence table');
+  check((DATA.lean || []).length === 2, 'two cited theorems');
+  for (const gid of Object.values(BK_LEAN)) { const r = leanCite(gid); check(r && r.kind === 'theorem', `${gid} is not a cited theorem`); }
   /* horizon: count by Euler's totient, gap by brute force over all pairs */
   let phi = 0;
   for (let b = 1; b <= 12; b++) for (let a = 1; a <= b; a++) if (bkGcd(a, b) === 1) phi++;
@@ -136,6 +142,15 @@ function tag(x, y, s, col, a) {
   const w = tw(s, 18, F.zh, 700, 1) + 22;
   box(x, y - 22, w, 32, col, a, 1.5, 'rgba(0,0,0,0.5)');
   txt(s, x + 11, y, { size: 18, fam: F.zh, w: 700, c: col, a, ls: 1 });
+}
+/* LEAN ✓ chip and the declaration's short name; only declarations film.json cites get one */
+function leanChip(x, y, gid, a, size = 20) {
+  const r = leanCite(gid);
+  if (a <= 0.003 || !r) return;
+  const head = STR.en.lean || 'LEAN ✓', hs = size * 0.8, wh = tw(head, hs, F.mono, 700, 1) + 18;
+  fillBox(x, y - size, wh, size * 1.35, C.lean, a);
+  txt(head, x + 9, y - size * 0.1, { size: hs, fam: F.mono, w: 700, c: C.bg, a, ls: 1 });
+  txt(r.name.split('.').pop(), x + wh + 12, y, { size, fam: F.mono, w: 700, c: C.lean, a });
 }
 /* a struck-through token: something the kernel or the laws do not contain */
 function struck(s, x, y, a, size = 44) {
@@ -438,7 +453,7 @@ const ABSENT = ['π', 'e', 'φ', 'ℝ', '+', '1', '3'];
 SCENES.free = S => {
   const a = bkFade(S);
   if (a <= 0) return;
-  badgeQ(S, [[0, null, 'argued']]);
+  badgeQ(S, [[0, null, 'argued'], [1, null, 'lean']]);
   const ta = a * at(S, 0, 0.6);
   ABSENT.forEach((s, i) => struck(s, 300 + i * 120, 260, ta * clamp(at(S, 0, 2.4) * 7 - i), 50));
   txt('not in the laws · 法则里没有', 1180, 250, { size: 24, fam: F.zh, w: 700, c: C.mag, a: ta });
@@ -447,7 +462,7 @@ SCENES.free = S => {
   const ga = a * at(S, 1, 0.6);
   if (ga > 0.003) {
     const cl = curLine(S);
-    panel(140, 330, 800, 500, ga, cl === 1 ? C.now : C.argued, 'κ ≤ 1 FOR FREE · 上界白得');
+    panel(140, 330, 800, 500, ga, cl === 1 ? C.now : C.lean, 'κ ≤ 1 FOR FREE · 上界白得');
     txt('n = 2,   (c₁, c₂) = (1, −1)', 180, 410, { size: 30, fam: F.math, w: 700, c: C.white, a: ga });
     const mx = 220, my = 450;
     txt('G =', mx - 40, my + 70, { size: 32, fam: F.math, w: 700, c: C.white, a: ga });
@@ -458,13 +473,14 @@ SCENES.free = S => {
     const ea = a * Q(S, 1, 'two minus two kappa', 0.5);
     txt('1·1 + 1·1 − 2κ = 2 − 2κ ≥ 0', 180, 670, { size: 34, fam: F.math, w: 700, c: C.white, a: ea });
     const fa = a * Q(S, 1, 'kappa is at most one', 0.5);
-    txt('⟹  κ(x, y) ≤ 1', 180, 760, { size: 44, fam: F.math, w: 700, c: C.now, a: fa, ab: 2 });
+    txt('⟺  κ(x, y) ≤ 1', 180, 742, { size: 44, fam: F.math, w: 700, c: C.now, a: fa, ab: 2 });
+    leanChip(180, 802, BK_LEAN.gram, fa);
   }
   /* right: any point is home */
   const ha = a * at(S, 2, 0.6);
   if (ha > 0.003) {
     const cl = curLine(S);
-    panel(980, 330, 800, 500, ha, cl >= 2 ? C.now : C.argued, 'ANY POINT IS HOME · 任一点皆可为家');
+    panel(980, 330, 800, 500, ha, cl >= 2 ? C.now : C.lean, 'ANY POINT IS HOME · 任一点皆可为家');
     const R0 = [1380, 492], rr = 84, n = 6;
     const hop = at(S, 3, Math.max(0.5, lineAt(S, 3).e - lineAt(S, 3).s - 0.6), 0.4);
     const home = Math.floor(hop * 5.999);
@@ -478,7 +494,8 @@ SCENES.free = S => {
     txt('x ⋆ₒ z := [x, o, z]', 1010, 640, { size: 32, fam: F.math, w: 700, c: C.white, a: d1 });
     txt('x⁻¹ := [o, x, o]', 1430, 640, { size: 32, fam: F.math, w: 700, c: C.white, a: d2 });
     txt('x ⋆ₒ x⁻¹ = [[x, o, o], x, o] = [x, x, o] = o', 1010, 712, { size: 28, fam: F.math, w: 700, c: C.cyan, a: d3 });
-    txt('[o, o, z] = z   ·   [x, o, o] = x   ·   identity o', 1010, 770, { size: 24, fam: F.math, w: 700, c: C.dim, a: d3 });
+    txt('[o, o, z] = z   ·   [x, o, o] = x   ·   identity o', 1010, 756, { size: 24, fam: F.math, w: 700, c: C.dim, a: d3 });
+    leanChip(1010, 806, BK_LEAN.home, d3);
   }
 };
 
@@ -554,8 +571,8 @@ SCENES.klass = S => {
 SCENES.close = S => {
   closingCard(S, { from: 0.1, y: 330 });
   const a = clamp((S.u - 2.0) / 0.8) * clamp((S.d - S.u) / 1.2);
-  txt('On screen: computed examples, models and written arguments', W / 2, 720, { size: 22, fam: F.disp, w: 700, align: 'center', c: C.dim, a });
-  txt('片中依据 · 可复算的例子、模型与书面论证', W / 2, 758, { size: 22, fam: F.zh, w: 700, align: 'center', c: C.dim, a });
+  txt('On screen: two Lean theorems, computed examples, models and written arguments', W / 2, 800, { size: 22, fam: F.disp, w: 700, align: 'center', c: C.dim, a });
+  txt('片中依据 · 两条 Lean 定理、可复算的例子、模型与书面论证', W / 2, 838, { size: 22, fam: F.zh, w: 700, align: 'center', c: C.dim, a });
 };
 
 /* ======================================================================= */
