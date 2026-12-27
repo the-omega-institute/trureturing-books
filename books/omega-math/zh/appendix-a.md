@@ -183,7 +183,7 @@ D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立�
 | 128 | `D5/S3/Analysis/IntervalStreams/PointedIntervalMachines` | 续编第 19、22 章 | 8 | `OmegaInit, OmegaMath` / `[]` | 第 $k$ 步输出宽度至多 $2^{-k}$ 的嵌套有理区间的机器：由到达的状态判定，和、积、逆与改换读取步数后仍属这一类，逐级相交是等价关系，由至多 $n$ 个状态生成的序列就是这样多状态的机器的读出，以及二次根式机器的起始条件 |
 | 129 | `D5/S3/Analysis/IntervalStreams/PolynomialEvaluation` | 续编第 19 章 | 4 | `OmegaInit, OmegaMath` / `[]` | 沿收缩的有理区间序列对多项式及其各阶除幂导数求值，结果与逐级相交相容，一阶导数的区间值含有差商，以及点与步长只由区间给出时带误差项的泰勒公式 |
 | 130 | `D5/S3/Analysis/PolynomialTaylorIncrement` | 续编第 19、24 章 | 6 | `OmegaInit, OmegaMath` / `[]` | 有理系数多项式在有限步长处的泰勒误差：恰为步长的幂乘一个显式多项式，落在步长的幂与包含该阶除幂导数的区间之积内，且对区间的这个要求不能放宽；另有由系数算出的误差界，以及中心二阶差商与二阶导数之差的界 |
-| 131 | `D5/S3/Analysis/IntervalIntegral/ExtensionIntegrals` | 续编第 19 章 | 7 | `OmegaInit, OmegaMath` / `[]` | 带显式收敛速率的区间扩张的积分是宽度至多 $2^{-k}$ 的嵌套有理区间序列；它单调，在逐级重叠的意义下保持线性运算与区间拼接，且只取决于函数在有理点的值；另有各层之和的嵌套与宽度界 |
+| 131 | `D5/S3/Analysis/IntervalIntegral/ExtensionIntegrals` | 续编第 19 章 | 7 | `OmegaInit, OmegaMath` / `[]` | 带宽度模的区间延拓的积分是宽度至多 $2^{-k}$ 的嵌套有理区间序列；它单调，在逐级相交的意义下保持线性运算与区间拼接，且只取决于函数在有理点的值；另有各层之和的嵌套与宽度界 |
 | 132 | `D5/S3/Analysis/IntervalIntegral/ComputedIntegrals` | 续编第 19 章 | 6 | `OmegaInit, OmegaMath` / `[]` | 有理系数多项式的积分：区间序列中唯一的公共有理数是原函数在两端的差，换用别的延拓也不变；利普希茨函数与 $1/x$ 的积分，以及各层的宽度 |
 | 133 | `D5/S3/Analysis/IntervalStreams/PolynomialZeros` | 续编第 19 章 | 5 | `OmegaInit, OmegaMath` / `[]` | 有理系数多项式零点的二分区间序列与精确宽度，导数在有理点上同号时任意两列逐级相交；二次多项式变号的判据、左右两列零点区间，以及两列分开的充要条件 |
 | 134 | `D5/S3/LinearAlgebra/Matrix/RationalEigenvalueEnclosures` | 续编第 19 章 | 6 | `OmegaInit, OmegaMath` / `[]` | 二阶有理矩阵的有理特征值的判据，判别式非负时两个特征值的区间序列与近似特征向量，对称时每级的宽度与两者间距的下界；三阶有理矩阵在给出三个依次变号的区间之后，三个特征值的区间序列 |
