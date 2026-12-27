@@ -17,13 +17,13 @@
     "en"
   ],
   "lean": [
-    "D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul",
-    "D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow",
+    "D5/S3/Algebra/Heap/AnchoredGroup.anchored_group_laws",
+    "D5/S3/Algebra/Heap/ReflectionAndFolding.reflection_iff_powers",
     "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_jacobi",
     "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_sectional_ratio",
     "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.quadratic_kernel",
     "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit",
-    "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf",
+    "D5/S3/Quantum/Algebra/Comparison/RingRayKernel.two_ray_kernel_eq_hopf",
     "D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq"
   ],
   "outputs": {

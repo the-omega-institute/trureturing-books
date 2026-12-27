@@ -5,7 +5,7 @@
      corners   the gradient 2313 of the potential 1 at +X (computed here); every face sums to zero because each corner
                is counted twice (the chapter's hand derivation, argued).
      converse  the edge pattern 2405 and its corner numbers +X = −Y = 1 (computed here); thm-om-appd-tripartite-exactness
-               (LEAN, ker_d1_eq_im_d0); 32 of 4096 (computed here by running through all of them).
+               (LEAN, zero_curl_iff_gradient); 32 of 4096 (computed here by running through all of them).
      holes     faces 0 and 7 open, 2113 = 1 + 64 + 2048, the six remaining faces, the two routes to −X
                (ex-om-appd-curl-2113, computed here).
      bit       the XY circle meets one lit edge (hand derivation, argued); 64 of 4096 (computed here);
@@ -15,7 +15,7 @@
    window.FILM_ERRORS, which stops the render. */
 'use strict';
 
-const LEAN_EXACT = 'D5/S3/Combinatorics/Graph/TripartiteH1Repair.ker_d1_eq_im_d0';
+const LEAN_EXACT = 'D5/S3/Combinatorics/BinaryCochains/TripartiteGradient.zero_curl_iff_gradient';
 const LEAN_REMOVE = 'D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces';
 
 /* ---------------- the octahedron, numbered as in the chapter ---------------- */
