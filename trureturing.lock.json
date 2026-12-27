@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dc8293abcf8dee4e214723bdf4fedbc739f271a3",
-  "pinned_at": "2026-12-26T22:20:08Z",
+  "commit": "5295f176093167ce1c56058d5b883b2047e1c627",
+  "pinned_at": "2026-12-26T23:30:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14114,26 +14114,26 @@
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdEightTick.threshold_equal_floored_tick_through_eight": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdEightTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdEightTick.threshold_equal_floored_tick_through_eight",
+    "D5/S3/Combinatorics/Polycubes/ThresholdNineTick.threshold_equal_floored_tick_through_nine": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdNineTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdNineTick.threshold_equal_floored_tick_through_nine",
       "kind": "theorem",
-      "statement_id": "sha256:6bd1938d0ee57621d2cac12a9405bd3db32ffac416888aa7776bdf0dd58a3995",
-      "line": 202,
-      "signature": "theorem threshold_equal_floored_tick_through_eight {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 8) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:4c117203136b58228d0e8b792f26b4ab30d22a2e56b1a0ae08f988f6838ee905",
+      "line": 191,
+      "signature": "theorem threshold_equal_floored_tick_through_nine {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 9) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdNineTick.threshold_equal_floored_tick_through_nine": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdNineTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdNineTick.threshold_equal_floored_tick_through_nine",
+    "D5/S3/Combinatorics/Polycubes/ThresholdTenTick.threshold_equal_floored_tick_through_ten": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdTenTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdTenTick.threshold_equal_floored_tick_through_ten",
       "kind": "theorem",
-      "statement_id": "sha256:c55d3667d72aae479aee5ad306bc8e1c09aca34d7efaa362c60a907e74e6c2ce",
-      "line": 191,
-      "signature": "theorem threshold_equal_floored_tick_through_nine {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 9) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:3cbe3d72201a86b34ff0beab2b8d4602342137c2729e64e679bb6b3ba6ea186b",
+      "line": 195,
+      "signature": "theorem threshold_equal_floored_tick_through_ten {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 10) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -56051,6 +56051,19 @@
       "statement_id": "sha256:9958063b5ecf2d312730fb325987d7c0b4b95d66f9285d8c60ef242b8f1f42d9",
       "line": 141,
       "signature": "theorem fixed_mixture_probability_gap {n : ℕ} (w : Fin n → ℝ) (q : Fin 5 → Fin n → EuclideanSpace ℝ (Fin 4)) (p : Fin 5 → Fin 5 → Fin n → EuclideanSpace ℝ (Fin 4)) (hw : ∀ t, 0 ≤ w t) (hw1 : ∑ t, w t = 1) (hq : ∀ i t, ‖q i t‖ = 1) (hp : ∀ i j, i < j → ∀ t, ‖p i j t‖ = 1) (δ : ℝ) (errors : ∀ i j, i < j → |comparison w (q i) (q j) - 1 / 2| ≤ δ ∧ |comparison w (q i) (p i j) - (1 + √2 / 2) / 2| ≤ δ ∧ |comparison w (q j) (p i j) - (1 + √2 / 2) / 2| ≤ δ) : 5 / (80 * (1 + √2) ^ 2 * (2 + 4 * √2)) ≤ δ"
+    },
+    "D5/S3/Quantum/Rotors/GluedRotorFirstLevel.glued_first_level": {
+      "module": "D5/S3/Quantum/Rotors/GluedRotorFirstLevel",
+      "name": "D5.S3.Quantum.Rotors.GluedRotorFirstLevel.glued_first_level",
+      "kind": "theorem",
+      "statement_id": "sha256:7339ee91ba5a660296a3a3802a25f00f954c5e5c8799f76f1f1ba347e2aba230",
+      "line": 182,
+      "signature": "theorem glued_first_level (ha : ∀ i, 0 < a i) (D : Set (Fin N → ZMod 2)) : (∀ k : Fin N → ℕ, 3 * weight a (parity k) ≤ energy a k ∧ (energy a k = 3 * weight a (parity k) ↔ k = lift (parity k))) ∧ (∀ k : Fin N → ℕ, k ≠ 0 → parity k = 0 → 8 * minScale a ≤ energy a k ∧ (energy a k = 8 * minScale a ↔ ∃ i, a i = minScale a ∧ k = Pi.single i 2)) ∧ ((∃ e, IsLeast (positiveLevels a D) e) ↔ D.Nonempty) ∧ ∀ e : ℝ, (IsLeast (positiveLevels a D) e ↔ IsLeast (candidates a D) e) ∧ (IsLeast (positiveLevels a D) e → (∀ k : Fin N → ℕ, (parity k ∈ D ∧ energy a k = e) ↔ (0 ∈ D ∧ 8 * minScale a = e ∧ ∃ i, a i = m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Rotors/ProductBranchLevels.first_two_positive_levels": {
       "module": "D5/S3/Quantum/Rotors/ProductBranchLevels",

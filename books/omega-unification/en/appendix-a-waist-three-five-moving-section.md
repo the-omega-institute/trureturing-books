@@ -1,10 +1,10 @@
 # Rational Moving Targets for Three-to-Five Returns
 
-### A dense family of rational targets with four algebraic replies
+## A dense family of rational targets with four algebraic replies
 
 Fix the first two prefix half-angle tangents at $1/18,1/21$. Near the reference prefix with third tangent $11/24$ and comparison radicals $(87/40,-29/120)$, vary the third tangent and a three-edge mark independently. There is a dense set of rational prefix–mark pairs with exactly four strictly acute real replies, in directions $11,14,15,27$. All four match the actual length, signed Spin and the positive clock readings. Each first reply half-angle tangent has degree 20 over $\mathbb Q$, and none of these targets has a rational five-edge reply. The construction also gives infinitely many distinct rational mark sections with this degree-20 property for all but finitely many rational prefixes on each section.
 
-#### The mark curve and its reduction
+### The mark curve and its reduction
 
 Let $B$ be the prefix curve with third half-angle tangent $t$ and comparison radicals $U_\pm$. With $(k_0,u_0,v_0,m)=(416/425,71816/71825,471/1105,39/377)$, its equations are
 \[
@@ -19,7 +19,7 @@ has degree four. Translating its value at $Z$ to zero makes it an isogeny. In th
 
 Modulo $27697$ the marking generator $P$ is $(19625,4700)$ on the curve with $d=3742$ and has order 580. The translated image of $S$ is a nonzero integer multiple of $P$ over $\mathbb Q$. At each rational prefix whose reduction is the reference point at this prime, $P$ is nontorsion by good reduction and Mazur's torsion bound. Thus $S$, with $Z$ as origin, has infinite order there.
 
-#### Full reply groups on infinitely many sections
+### Full reply groups on infinitely many sections
 
 At $1009$ the fixed prefix parameters and the marked section $S$ give a certificate for the 32 normalized degree-20 reply projections. The 142 test points on $B$ lie in one class modulo twice its finite elliptic group. They arise as residual points of plane sections $2Q_0+O+R_0$ through a fixed $O$. The 32 discriminant-character differences have rank 32, and 96 cycle witnesses give a derangement, a 19-cycle and an isolatable prime cycle in each of the 32 projections. The witnesses imply that each group contains $A_{20}$.
 
@@ -40,7 +40,7 @@ For a connected unramified intermediate cover of the genus-one base, a choice of
 
 The test fibres at $1009$ give 81 distinct smooth values of $d$ and 16 distinct group orders. The order at the reference fibre modulo $27697$ is $27840$. The group orders are those of $E$ because the mark curve with its origin is isogenous to $E$. Let $N=441543425323450130448768000$, the least common multiple of these orders and two. The rational sections $S_j=S+[jN]S$ have the same reductions as $S$ at all the test fibres. Multiplication and translation on the smooth elliptic models give the required sections locally at those places. The rank and cycle arguments apply to every $S_j$, and each has its own finite exceptional set of rational prefixes.
 
-#### Density and the four physical replies
+### Density and the four physical replies
 
 The prefix curve orders at $1009,27697$ are $1044,27504$. Translate the reference point by multiples of $797616$ times itself. This point is nontorsion on $B$, and the even congruence step lies in the real identity component and in both reduction kernels. The resulting rational prefixes are dense on the real component near the reference point. At each of them $S$ is nontorsion as above, and the even multiples of $[N]S$ give a dense set of rational marks on its real component. In any chosen open mark interval in that component, one can first choose a section entering the interval at such a prefix. Continuity then gives a smaller prefix interval where the section stays in the mark interval. Removing its finite exceptional set preserves density there. This proves density in the local real prefix and mark coordinates together.
 
