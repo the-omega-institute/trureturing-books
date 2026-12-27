@@ -168,12 +168,16 @@ function islandName(key) {
     wormhole: L('穿孔无旋场', 'Curl-free on 6 faces'), classical: L('保持 Δ₈', 'Preserves Δ₈'),
     flats: L('一步幂等 H⋆H = H', 'One-step H⋆H = H') }[key];
 }
+// "Δ₈ overflow" names only the complement of the Δ₈ island (64 vs 4032).
+// Other islands have a plain complement: the codes outside the selected set.
+const restName = () => island === 'classical' ? L('Δ₈ 溢出', 'Δ₈ overflow') : L('所选集之外', 'Outside selected set');
 function describe() {
-  $('title').innerHTML = starred(L(...presets[card].title));
+  $('title').innerHTML = starred(card === CLOUD && island !== 'classical'
+    ? L('4096 晶体 · 小岛与所选集之外', '4096 crystal · island and the rest') : L(...presets[card].title));
   if (card === CLOUD) {
     const size = islands[island].length, rest = codes.length - size, pairs = codes.length * classical.length;
-    readouts(islandName(island) + ' ' + size + ' / 4096 · ' + L('溢出 ', 'overflow ') + rest, [
-      [islandName(island), share(size, 4096, 4)], [L('溢出', 'Overflow'), share(rest, 4096, 4)],
+    readouts(islandName(island) + ' ' + size + ' / 4096 · ' + restName() + ' ' + rest, [
+      [islandName(island), share(size, 4096, 4)], [restName(), share(rest, 4096, 4)],
       ...Object.keys(islands).filter(key => key !== island).map(key => [islandName(key), share(islands[key].length, 4096, 4)]),
       ['|Δ₈| / |Ω₆₄|', reduced(classical.length, 64) + ' · ' + L('其余 ', 'others ') + reduced(64 - classical.length, 64)],
       [L('全部经典起点中落回 Δ₈', 'Classical starts that land in Δ₈'), census.landings + ' / ' + pairs + ' = ' + reduced(census.landings, pairs)]],
@@ -193,15 +197,15 @@ function describe() {
   } else if (presets[card].window) {
     const w = windows[presets[card].window], sat = w.sat[n], other = 512 - sat, guess = sat > other;
     const name = guess ? L('有解', 'solvable') : 'UNSAT';
-    readouts(L('桶 ', 'Bucket ') + n + ' · ' + sat + L(' 有解 · ', ' solvable · ') + other + ' UNSAT → ' + L('猜 ', 'guess ') + name, [
-      [L('桶 ', 'Bucket ') + n + ' · ' + L('有解 : 无解', 'solvable : UNSAT'), sat + ' : ' + other], [bitNames(w), w.bits.map((_, i) => bit(n, i)).join('')], [L('多数猜法', 'Majority guess'), name + ' · ' + share(Math.max(sat, other), 512)],
+    readouts(L('桶 ', 'Bucket ') + n + ' · ' + sat + L(' 有解 · ', ' solvable · ') + other + ' UNSAT → ' + L('多数票判别 ', 'majority decision ') + name, [
+      [L('桶 ', 'Bucket ') + n + ' · ' + L('有解 : 无解', 'solvable : UNSAT'), sat + ' : ' + other], [bitNames(w), w.bits.map((_, i) => bit(n, i)).join('')], [L('多数票判别', 'Majority decision'), name + ' · ' + share(Math.max(sat, other), 512)],
       [L('八桶有解数', 'Solvable in all buckets'), list(w.sat)], [L('有解总数', 'Total solvable'), total(w.sat)],
       [L('贝叶斯最优命中', 'Bayes-optimal hits'), share(w.hits, 4096)],
       [L('窗口内无法分辨', 'Irreducible ambiguity'), share(4096 - w.hits, 4096)],
-      [L('不看窗口的盲猜', 'Blind guess'), share(Math.max(census.sat, census.unsat), 4096)],
+      [L('不看窗口的多数票判别', 'Majority decision without the window'), share(Math.max(census.sat, census.unsat), 4096)],
       [L('42 与 2730 的桶', 'Buckets of 42 and 2730'), w.of[42] + ' · ' + w.of[2730]]],
-    card === STATE ? L('偏移窗口比盲猜只多命中 ', 'The shift window adds only ') + (w.hits - census.sat) + L(' 个宇宙。', ' hits to a blind guess.')
-      : L('相位窗口比盲猜多命中 ', 'The phase window adds ') + (w.hits - census.sat) + L(' 个宇宙。乘子的高位更能决定是否有解。', ' hits to a blind guess. The high multiplier bits say more about solvability.'), sat + ' / 512');
+    card === STATE ? L('按桶多数票判别，偏移窗口比不看窗口只多命中 ', 'Deciding by the bucket majority, the shift window adds only ') + (w.hits - census.sat) + L(' 个宇宙。', ' hits over the majority decision without the window.')
+      : L('按桶多数票判别，相位窗口比不看窗口多命中 ', 'Deciding by the bucket majority, the phase window adds ') + (w.hits - census.sat) + L(' 个宇宙。乘子的高位更能决定是否有解。', ' hits over the majority decision without the window. The high multiplier bits say more about solvability.'), sat + ' / 512');
   } else {
     const h = n, loop = Object.entries(cycles(h)).map(([size, times]) => times + ' × ' + size).join(' + ');
     readouts('H = ' + h + ' · Fix = ' + solutions(h) + ' · ' + verdictName(verdicts[h]), [
@@ -550,7 +554,7 @@ function localize() {
   $('parameter').textContent = param();
   $('plotTitle').innerHTML = starred(L(...p.plot));
   $('legend').innerHTML = p.legend.map(([c, zh, en]) =>
-    '<span><i class="sw box ' + c + '"></i>' + starred(L(zh, en)) + '</span>').join('');
+    '<span><i class="sw box ' + c + '"></i>' + starred(card === CLOUD && c === 'mg' ? restName() : L(zh, en)) + '</span>').join('');
   // One language only: a hidden description is read with all its text.
   $('controlsHelp').textContent = L('拖动圆环调节选值。拖动画布或按 A D W S 旋转，+/− 缩放，R 复位。',
     'Drag the ring to adjust the value. Drag the canvas or use A D W S to orbit, +/− to zoom and R to reset.');
@@ -596,7 +600,8 @@ stops.onclick = event => {
   if (key) island = key;
   else n = +tick;
   clock.set(n, true);
-  update();
+  // A new island renames the magenta complement in the legend.
+  if (key) localize(); else update();
   if (event.detail) stage.focus({ preventScroll: true });
 };
 $('prev').onclick = () => clock.stepBy(-1);

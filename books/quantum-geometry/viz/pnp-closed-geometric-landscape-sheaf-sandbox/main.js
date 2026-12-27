@@ -227,19 +227,20 @@ function describe() {
       all.length + ' / 64');
     }
   } else if (card === TREE) {
-    const key = n < 3 ? 'm' + '₀₁₂'[n] + ' = ' + tuple(messages[n]) : 'Σ = ' + contracted + ' = ' + bulk.length + ' / 64';
+    // A count and a share are different things: Σ = 41 states, P = 41/64.
+    const key = n < 3 ? 'm' + '₀₁₂'[n] + ' = ' + tuple(messages[n]) : 'Σ = ' + contracted + ' · P = ' + bulk.length + '/64';
     readouts(key, [
       [L('当前接口', 'Current collar'), key],
       ['m₀ → m₁ → m₂', messages.slice(0, 3).map(tuple).join(' → ')],
       ['m₃', tuple(messages[3])],
-      [L('收缩总数 · 逐一检查', 'Contracted · direct count'), contracted + ' · ' + bulk.length],
+      [L('收缩总数 · 逐一检查', 'Contracted · direct count'), 'Σ = ' + contracted + ' · ' + bulk.length + ' · P = ' + bulk.length + '/64'],
       [L('挖去的角', 'Removed corners'), '111 · 010 · 101 · 000']],
     L('图块排成树，接口只有两位。每一步只处理 4 个计数，不必回头。',
       'The charts form a tree with two-bit collars. Each step handles four counts and never looks back.'),
     'Σ m' + '₀₁₂₃'[n] + ' = ' + messages[n].reduce((a, b) => a + b, 0));
   } else if (card === S1) {
     const list = sections(n), mask = maskOf(list);
-    const key = n === 0 ? '0 / 64 · H¹ ≠ 0' : n === 5 ? 'w* = 42 · 1 << 42' : list.length + ' / 64 · H¹ = 0';
+    const key = n === 0 ? '0 / 64 · H¹(C₄) ≠ 0' : n === 5 ? 'w* = 42 · 1 << 42' : list.length + ' / 64 · H¹ = 0';
     readouts(key, [
       [L('当前读数', 'Current reading'), key],
       [L('局部截面', 'Local sections'), tuple(local.map(l => l.length))],
@@ -248,8 +249,8 @@ function describe() {
       [L('剪开一张', 'One chart cut'), tuple(sectionCounts.slice(1, 5))],
       [L('截面掩码', 'Section mask'), n === 5 ? '1 << 42 = ' + hex(mask) : hex(mask)],
       [L('空腔数', 'Cavities'), n === 5 ? cavities + ' = 3 × 2 + 5' : (n === 0 ? 8 : 6)]],
-    L('每一对相邻图块都能拼上，障碍只在绕整圈时出现。剪开一处，它就变成无环收缩。',
-      'Every adjacent pair glues. The obstruction appears only around the whole loop. One cut turns it into an acyclic contraction.'),
+    L('每一对相邻图块都能拼上，障碍只在绕整圈时出现：这是一维赤道 4 图块环上的 H¹(C₄) ≠ 0（b₁(C₄) = 1），不是整个 S² 变量支撑神经的上同调。剪开一处，它就变成无环收缩。',
+      'Every adjacent pair glues. The obstruction appears only around the whole loop: it is H¹(C₄) ≠ 0 (b₁(C₄) = 1) on the one-dimensional ring of four equatorial charts, not the cohomology of the full S² variable-support nerve. One cut turns it into an acyclic contraction.'),
     list.length + ' / 64');
   } else {
     const w = W(), counts = cells.map(c => ticks(c.sheets, w));
@@ -347,6 +348,33 @@ function label(key, point, text, side, level, color, cls) {
   }
   el.hidden = true;
 }
+// A tag pinned to a projected point. It keeps its natural offset unless its box
+// comes within 26 px of the handle center, leaves the free band between the
+// HUD blocks or meets a label already placed; then it moves to the nearest
+// clear offset around the point, or hides when none fits.
+const HANDLE_CLEAR = 26;
+const tagOffsets = [[0, 0], ...[18, 30, 44, 60, 80, 104, 132].flatMap(r =>
+  [[0, -1], [0, 1], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1]].map(([x, y]) => [x * r, y * r]))];
+function pinnedTag(key, point, text, cls, dy0 = 0) {
+  const opts = (dx, dy) => ({ dx, dy });
+  const full = cls + ' pin-' + key;
+  sc.tag(key, point, text, full, opts(0, dy0));
+  const el = stage.querySelector('.tags > .pin-' + key);
+  if (!el || TRV.thumbMode) return;
+  const w = el.offsetWidth / 2, h = el.offsetHeight / 2, [u, v] = sc.p(point);
+  const handleAt = handleBox && [(handleBox[0] + handleBox[2]) / 2, (handleBox[1] + handleBox[3]) / 2];
+  for (const [ox, oy] of tagOffsets) {
+    const x = u + ox, y = v + dy0 + oy, box = [x - w, y - h, x + w, y + h];
+    if (box[0] < 4 || box[2] > sc.W - 4 || box[1] < band.top + 2 || box[3] > band.bottom - 2) continue;
+    if (handleAt && Math.hypot(kit.clamp(handleAt[0], box[0], box[2]) - handleAt[0],
+      kit.clamp(handleAt[1], box[1], box[3]) - handleAt[1]) < HANDLE_CLEAR) continue;
+    if (placedLabels.some(([l, t, r, b]) => box[2] + 4 > l && box[0] - 4 < r && box[3] + 4 > t && box[1] - 4 < b)) continue;
+    sc.tag(key, point, text, full, opts(ox, dy0 + oy));
+    placedLabels.push(box);
+    return;
+  }
+  el.hidden = true;
+}
 
 const lattice = words.map(x => lanes(x).map(q => q - 1.5));
 function latticeScene() {
@@ -409,7 +437,7 @@ function loopScene() {
     const p = at(scale(poleDirs[path[i]], 1.06));
     if (flat) {
       sc.bead(p, { key: 'letter-' + i, color: ink, r: 5 });
-      sc.tag('letter' + i, p, String(loops[mode][i]), 'num backed c-cy', { dy: -16 });
+      pinnedTag('letter' + i, p, String(loops[mode][i]), 'num backed c-cy', -16);
     }
     else {
       // A pole holds b_v. Cyan for a positive literal reached, magenta for a negated one.
@@ -417,7 +445,7 @@ function loopScene() {
       const pos = seen.some(l => !(l & 1)), neg = seen.some(l => l & 1);
       sc.bead(p, { key: 'pole-' + i, color: pos ? cyan : P.violet, r: 6 });
       if (neg) sc.ring(front(p, 2), { key: 'neg-' + i, color: magenta, r: 12 });
-      sc.tag('letter' + i, p, 'b' + '₀₁₂₃'[i], 'num backed c-cy', { dy: -18 });
+      pinnedTag('letter' + i, p, 'b' + '₀₁₂₃'[i], 'num backed c-cy', -18);
     }
   }
   const tip = at(scale(here, 1.06));
@@ -498,8 +526,8 @@ function phaseScene() {
       { color: amber, width: 1.6, alpha: 0.85 });
   }
   blocks('plates', plates, at);
-  cells.forEach((c, i) => sc.tag('cell' + i, at([c.pos[0] * 0.95, c.pos[1] * 0.95 - 0.62, 0]),
-    [L('平直', 'Flat'), 'Chair7'][c.pos[1] > 0 ? 1 : 0] + ' · H¹ ' + (c.pos[0] > 0 ? '≠' : '=') + ' 0', 'num backed c-cy', {}));
+  cells.forEach((c, i) => pinnedTag('cell' + i, at([c.pos[0] * 0.95, c.pos[1] * 0.95 - 0.62, 0]),
+    [L('平直', 'Flat'), 'Chair7'][c.pos[1] > 0 ? 1 : 0] + ' · H¹ ' + (c.pos[0] > 0 ? '≠' : '=') + ' 0', 'num backed c-cy'));
   label('phase', at([0.95, 0.95, thick * Math.min(16, w)]), '⌈16 / W⌉ = ' + ticks(16, w), 1, 0.1, magenta, 'c-mg');
   return at(windowEdge);
 }

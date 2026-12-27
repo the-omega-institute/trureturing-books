@@ -162,7 +162,7 @@
         <p>Δτ = ⌊4096 / L⌋<br>L = 64 → [64, 64, 64, 64]<br>L = 64ᴷ → [64, 1, 0, 0]</p>
         <span class="zh">负载在 K = 2 时达到 4096，固有时率降到 1。再深一层，率取整为 0，模型把它记作冻结的 42 黑洞。</span><span class="en">At K = 2 the load reaches 4096 and the proper-time rate falls to 1. One level deeper it rounds down to 0. The model calls this a frozen 42 black hole.</span></li>
       <li><span class="zh">把 42 设为不动点的闭合类时曲线预言机让 41 和 42 落到同一处。43 失去原像，像集只剩 63 个态，映射不可逆。</span><span class="en">A closed-timelike-curve oracle that fixes 42 sends both 41 and 42 there. State 43 loses its preimage. The image has 63 states, so the map cannot be reversed.</span>
-        <p>f(w) = w + 1 (mod 64)<br>f(42) = 42</p>
+        <p>f(w) = w + 1 (mod 64) · w ≠ 42<br>f(42) = 42</p>
         <span class="zh">可逆冷却把系统与辐射浴交换，再各自异或 42。浴从 0 开始时，系统总到 42，初态的差别全部写进辐射。连用两次回到原处。</span><span class="en">Reversible cooling swaps the system with its radiation bath and applies XOR 42 to both. From a bath at 0 the system always reaches 42. The radiation records every difference in the initial state. Apply it twice to return.</span>
         <p>Φ(w, r) = (r ⊕ 42, w ⊕ 42)<br>Φ² = 1<br>Φ(w, 0) = (42, w ⊕ 42)<br>wt(w ⊕ 42) = E(w)</p></li>
       <li><span class="zh">每次试一个候选，辐射浴也走一格。从 (0, 0) 出发，第 42 步同时到达 w = 42 和 r = 42。</span><span class="en">Each trial of a candidate also advances the bath by one. Starting at (0, 0), step 42 reaches both w = 42 and r = 42.</span>

@@ -198,11 +198,17 @@ const avoid = (ops, x) => ops.every(h => act(h, x) !== 42);
 const count = ops => list(64).filter(x => avoid(ops, x)).length;
 const shared = outer => list(64).filter(x => avoid([106, 107], x) && avoid(outer, act(2730, x))).length;
 equal('Decoupled, dual-plane, frustrated and aligned counts',
-  [count([106]) ** 2, count([106, 107]) ** 2, count([106, 107]), count([107, 105]), shared([107, 105]), shared([106, 104])],
+  [count([106]) * count([298]), count([106, 107]) ** 2, count([106, 107]), count([107, 105]), shared([107, 105]), shared([106, 104])],
   [2304, 1024, 32, 32, 0, 32]);
 equal('Page loop audit', audit.loops.map(l => [l.x, l.y, l.pull, l.total, l.space]), [
-  [[106], [106], pull([106]), 2304, 4096], [[106, 107], [106, 107], pull([106, 107]), 1024, 4096],
+  [[106], [298], pull([298]), 2304, 4096], [[106, 107], [106, 107], pull([106, 107]), 1024, 4096],
   [[106, 107], [107, 105], [169, 171], 0, 64], [[106, 107], [106, 104], [168, 170], 32, 64]]);
+const single = audit.loops[0];
+equal('Independent planes leave 48 × 48 = 2304 pairs', [single.sx, single.sy, single.total], [48, 48, 2304]);
+// Reusing 106 on both axes preserves the total but reverses these two decisions.
+const survives = (x, y) => avoid(single.x, x) && avoid(single.y, y);
+equal('(1, 1) is rejected because 298 ⋆ 1 = 42', [act(298, 1), survives(1, 1)], [42, false]);
+equal('(1, 4) survives both planes', [act(106, 1), act(298, 4), survives(1, 4)], [43, 46, true]);
 equal('K-layer states and foveated slots', audit.tree.map(r => [r.states, r.slots]),
   [1, 2, 3, 4].map(K => [64 ** K, 63 * K + 1]));
 equal('K = 4', [64 ** 4, 63 * 4 + 1], [16777216, 253]);
@@ -275,17 +281,21 @@ for (const [i, card] of cards.entries()) {
     const pulls = ['48 × 48 = 2304', '32 × 32 = 1024', '[169, 171]', '[168, 170]'];
     for (const k of list(4)) {
       await press('[data-tick="' + k + '"]');
-      equal('Coupling ' + k, [(await read())[0], (await read())[3]], [totals[k], pulls[k]]);
+      const rows = await read();
+      equal('Coupling ' + k, [rows[0], rows[3]], [totals[k], pulls[k]]);
+      if (k === 0) equal('Single-plane operators x and y', rows.slice(1, 3), ['[106]', '[298]']);
     }
   } else {
     for (const k of list(4)) {
       await press('[data-tick="' + k + '"]');
-      equal('Layers ' + (k + 1), [(await read())[0], (await read())[1]], [(64 ** (k + 1)).toLocaleString('en-US'), String(63 * (k + 1) + 1)]);
+      const rows = await read();
+      equal('Layers ' + (k + 1), rows.slice(0, 2), [(64 ** (k + 1)).toLocaleString('en-US'), String(63 * (k + 1) + 1)]);
+      if (k === 0) equal('K = 1 has width zero and 64 entries', rows.slice(2, 5), ['Chain · 0', '64', '64 / 64']);
     }
     await press('#loopy');
-    equal('Loop table at K = 4', (await read())[3], '16,777,216');
+    equal('Loop table at K = 4', (await read()).slice(2, 5), ['Loop · 3', '16,777,216', '4,096 / 16,777,216']);
     await press('#loopy');
-    equal('Chain table at K = 4', (await read())[3], '4,096');
+    equal('Chain table at K = 4', (await read()).slice(2, 4), ['Chain · 1', '4,096']);
   }
 }
 await stop();

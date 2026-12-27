@@ -57,6 +57,9 @@ const gradients = [...new Set(words.map(gradient))].sort((a, b) => a - b);
 const loops = codes.filter(w => !visibleEmCurl6(w) && !gradients.includes(w)).sort((a, b) => popcnt(a) - popcnt(b) || a - b);
 const WITNESS = 2113; // pairs each loop with a gradient
 const frameRate = load => Math.floor(84 / (1 + load));
+// Gauge-invariant load: the fewest flipped arcs left after adding a gradient.
+// It is 3 on the whole coset [2113] and 0 on im d₀, whatever the representative.
+const topLoad = w => Math.min(...gradients.map(g => popcnt(w ^ g)));
 
 // Third card. The enclosed mass is 120 + κr, so v² = (120 + κr) / r.
 const MASS = 120, radii = [1, 2, 4, 6, 8, 20, 60, 120];
@@ -84,10 +87,10 @@ const presets = {
   },
   [LOOPS]: {
     stop: 'loop', still: 5, max: 31, rate: 3, view: [-0.18, 0.3],
-    param: ['暗环路编码', 'Dark loop code'], plot: ['32 个环路的帧率', 'Frame rate of the 32 loops'],
+    param: ['暗环路码', 'Dark loop code'], plot: ['32 个环路的帧率', 'Frame rate of the 32 loops'],
     title: ['暗环路 · 六面无旋', 'Dark loops · no visible curl'],
     caption: ['品红弧翻转。六个可见面旋度为零，经过的光线却向内弯。', 'Magenta arcs are flipped. The six visible faces show no curl, yet passing rays bend inward.'],
-    note: ['比较 292 与 3447。翻转的弧从 3 段增到 9 段，帧率从 21 降到 8。', 'Compare 292 with 3447. The flipped arcs grow from 3 to 9 and the frame rate drops from 21 to 8.'],
+    note: ['比较 292 与 3447。翻转的弧从 3 段增到 9 段，裸帧率从 21 降到 8，规范不变的 Δτ_top 始终是 21。', 'Compare 292 with 3447. The flipped arcs grow from 3 to 9 and the raw rate drops from 21 to 8, while the gauge-invariant Δτ_top stays 21.'],
     legend: [['cy', '静止的弧', 'Resting arcs'], ['mg', '翻转的弧', 'Flipped arcs'], ['ik', '光线与波前', 'Rays and wavefronts']],
     draw: loopScene,
   },
@@ -124,7 +127,12 @@ let card = BUDGET, n = presets[BUDGET].still, kind = 'dark';
 const starred = text => text.replaceAll('⋆', '<i class="star">⋆</i>');
 const field12 = () => kind === 'dark' ? loops[n] : loops[n] ^ WITNESS;
 const value = i => card === BUDGET ? i + ' / ' + 2 * EDGE : card === LOOPS ? kind === 'dark' ? loops[i] : loops[i] ^ WITNESS : i;
-const param = () => card === LOOPS && kind === 'gauge' ? L('梯度编码', 'Gradient code') : L(...presets[card].param);
+const param = () => card === LOOPS && kind === 'gauge' ? L('纯梯度码', 'Gradient code') : L(...presets[card].param);
+const loopCaption = () => kind === 'gauge'
+  ? L('六个可见面旋度为零，纯梯度可清零，光线直行。', 'No visible curl; pure gradients clear to zero and rays stay straight.') : L(...presets[LOOPS].caption);
+const loopPlot = () => kind === 'gauge'
+  ? L('裸帧率 Δτ_raw · im d₀ · 规范不变 Δτ_top = 84', 'Raw rate Δτ_raw · im d₀ · gauge-invariant Δτ_top = 84')
+  : L('裸帧率 Δτ_raw · [2113] · 规范不变 Δτ_top = 21', 'Raw rate Δτ_raw · [2113] · gauge-invariant Δτ_top = 21');
 const percent = (a, b, digits = 2) => (100 * a / b).toFixed(digits) + '%';
 const signed = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
 // Units of the budget identified after k layers of the witness cube.
@@ -158,16 +166,19 @@ function describe() {
     L('最后一行依次是暗能量、暗物质、可见物质与尚未拆开的缺陷，总和始终是 6656。', 'The last row lists dark energy, dark matter, visible matter and unsplit defects. It always sums to 6656.'),
     k ? 'n / 6656' : 'n / 4096');
   } else if (card === LOOPS) {
-    const w = field12(), load = popcnt(w), rate = frameRate(load), arcsOn = indices(12).filter(i => bit(w, i));
-    const least = Math.min(...gradients.map(g => popcnt(w ^ g)));
-    readouts(w + ' · d₁ = ' + visibleEmCurl6(w) + ' · ' + L('翻转 ', 'flipped ') + load + ' · Δτ = ' + rate, [
+    const w = field12(), load = popcnt(w), raw = frameRate(load), arcsOn = indices(12).filter(i => bit(w, i));
+    const least = topLoad(w), rate = frameRate(least);
+    readouts(w + ' · d₁ = ' + visibleEmCurl6(w) + ' · ℓ_top = ' + least + ' · Δτ_top = ' + rate, [
       [kind === 'dark' ? L('暗环路 ', 'Dark loop ') + (n + 1) + ' / 32' : L('配对的梯度', 'Paired gradient'), w],
       [L('六个可见面的旋度', 'Curl on six visible faces'), visibleEmCurl6(w)], [L('两个喉口的环量', 'Circulation at the two throats'), throatCurl(w).join(' · ')],
-      [L('翻转的弧', 'Flipped arcs'), load ? '{' + arcsOn.join(', ') + '} · ' + load : '∅ · 0'], ['Δτ = ⌊84 / (1 + ' + load + ')⌋', rate],
-      [L('比空处慢', 'Slower than empty space'), +(84 / rate).toFixed(2) + ' ×'], [L('改变顶点势后最少剩下', 'Fewest arcs after a gauge change'), least],
+      [L('翻转的弧 · 裸权重', 'Flipped arcs · raw weight'), load ? '{' + arcsOn.join(', ') + '} · ' + load : '∅ · 0'],
+      [L('裸帧率 Δτ_raw = ⌊84 / (1 + ', 'Raw rate Δτ_raw = ⌊84 / (1 + ') + load + ')⌋', raw],
+      [L('比空处慢 · 84 / Δτ_top', 'Slower than empty space · 84 / Δτ_top'), +(84 / rate).toFixed(2) + ' ×'],
+      [L('ℓ_top · 改变顶点势后最少剩下', 'ℓ_top · fewest arcs after a gauge change'), least],
+      [L('规范不变 Δτ_top = ⌊84 / (1 + ', 'Gauge-invariant Δτ_top = ⌊84 / (1 + ') + least + ')⌋', rate],
       ['|ker d₁|', gradients.length + loops.length + ' = ' + gradients.length + ' + ' + loops.length]],
-    kind === 'dark' ? L('改变顶点势清不掉它，至少有 3 段弧一直翻转，所以帧率总低于 84。', 'No gauge change clears it. At least 3 arcs stay flipped, so the frame rate is always below 84.')
-      : L('梯度能靠改变顶点势清零。清零后帧率回到 84，光线变直。', 'A gauge change can clear a gradient. The frame rate then returns to 84 and the rays straighten.'), 'Δτ = ' + rate + ' / 84');
+    kind === 'dark' ? L('改变顶点势清不掉它：32 个暗环路的 ℓ_top 都是 3，Δτ_top = 21 < 84，光线向内弯。裸帧率 {21, 14, 10, 8} 随代表元变化。', 'No gauge change clears it. All 32 dark loops have ℓ_top = 3, so Δτ_top = 21 < 84 and rays bend inward. The raw rates {21, 14, 10, 8} depend on the representative.')
+      : L('梯度能靠改变顶点势清零：32 个梯度的 ℓ_top 都是 0，Δτ_top = 84，光线直行。这一代表元的裸帧率是 ' + raw + '。', 'A gauge change clears a gradient. All 32 gradients have ℓ_top = 0, so Δτ_top = 84 and rays stay straight. This representative has raw rate ' + raw + '.'), 'Δτ_top = ' + rate + ' / 84');
   } else if (card === HALO) {
     const row = radii.map(r => speed2(n, r)), kepler = [1, 6, 120].map(r => speed2(0, r));
     readouts('κ = ' + n + ' · v²(120) = ' + row[7] + (n ? '' : L(' · 只有可见物质', ' · visible matter only')), [
@@ -369,7 +380,8 @@ function trace(rate) {
 }
 const poles = axes.flatMap(v => [scale(v, -1), v]);
 function loopScene() {
-  const w = field12(), path = trace(frameRate(popcnt(w)));
+  // Rays follow the gauge-invariant rate: 21 on [2113], 84 (straight) on im d₀.
+  const w = field12(), path = trace(frameRate(topLoad(w)));
   const ray = (angle, [x, r]) => [x, r * Math.cos(angle), r * Math.sin(angle)];
   // The bright ray runs along the upper rim, tilted a little towards the viewer.
   const main = 1.9, index = Math.round((path.length - 1) * n / 31), anchor = ray(main, path[index]);
@@ -530,11 +542,18 @@ function trend() {
       }
     });
   } else if (card === LOOPS) {
-    const g = kit.plot(canvas, { x: [0, 32], y: [0, 24], pad: [8, 8, 6, 6] });
-    loops.forEach((w, i) => {
-      g.rect(i + 0.1, 0, i + 0.9, frameRate(popcnt(w)), i === n ? amber : magenta, { alpha: i === n ? 0.85 : 0.42 });
-    });
-    for (const [load, x] of [[3, 3], [5, 9], [7, 21], [9, 31]]) g.text(Math.min(x, 30.6), 3.4, String(frameRate(load)), sigma, { align: 'center' });
+    // Bars: raw rates of the active coset. Line: its gauge-invariant rate.
+    const coset = loops.map(w => kind === 'dark' ? w : w ^ WITNESS), raws = coset.map(w => frameRate(popcnt(w)));
+    const top = frameRate(topLoad(coset[0])), yMax = kind === 'dark' ? 24 : 96;
+    const g = kit.plot(canvas, { x: [0, 32], y: [0, yMax], pad: [8, 8, 6, 6] });
+    raws.forEach((v, i) => g.rect(i + 0.1, 0, i + 0.9, v, i === n ? amber : magenta, { alpha: i === n ? 0.85 : 0.42 }));
+    g.line([[0, top], [32, top]], cyan, { width: 1.5 });
+    if (kind === 'dark') {
+      for (const [load, x] of [[3, 3], [5, 9], [7, 21], [9, 31]]) g.text(Math.min(x, 30.6), 3.4, String(frameRate(load)), sigma, { align: 'center' });
+    } else {
+      const seen = new Set();
+      raws.forEach((v, i) => { if (!seen.has(v)) { seen.add(v); g.text(Math.min(i + 0.5, 30.6), v + 5, String(v), sigma, { align: 'center' }); } });
+    }
   } else if (card === HALO) {
     const lx = r => Math.log2(r), g = kit.plot(canvas, { x: [-0.25, lx(120) + 0.25], y: [0, 170], pad: [8, 8, 6, 6] });
     const curve = kappa => samples(80, t => [t * lx(120), speed2(kappa, 2 ** (t * lx(120)))]);
@@ -641,9 +660,9 @@ document.addEventListener('DOMContentLoaded', iconTitles);
 TRV.onLang(iconTitles);
 function localize() {
   const p = presets[card];
-  $('caption').innerHTML = starred(L(...p.caption));
+  $('caption').innerHTML = starred(card === LOOPS ? loopCaption() : L(...p.caption));
   $('parameter').textContent = param();
-  $('plotTitle').innerHTML = starred(L(...p.plot));
+  $('plotTitle').innerHTML = starred(card === LOOPS ? loopPlot() : L(...p.plot));
   $('legend').innerHTML = p.legend.map(([c, zh, en]) =>
     '<span><i class="sw box ' + c + '"></i>' + starred(L(zh, en)) + '</span>').join('');
   // One language only: a hidden description is read with all its text.
@@ -690,7 +709,8 @@ stops.onclick = event => {
   if (key) kind = key;
   else n = +tick;
   clock.set(n, true);
-  update();
+  // A new coset relabels the parameter, the caption and the plot title at once.
+  if (key) localize(); else update();
   if (event.detail) stage.focus({ preventScroll: true });
 };
 $('prev').onclick = () => clock.stepBy(-1);

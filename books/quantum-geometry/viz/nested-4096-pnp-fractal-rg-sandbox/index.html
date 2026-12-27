@@ -164,8 +164,8 @@
         <p>R_b(p) = (1 − (1 − p)³)ᵇ p₀ = 1/2 p₁ = 7ᵇ / 8ᵇ<br>b = 3 343/512 1 − p₁ = 169/512<br>b = 5 16807/32768 &gt; 1/2 &gt; p_c(5) ≈ 0.4893 → 1<br>b = 6 117649/262144 &lt; 1/2 &lt; p_c(6) ≈ 0.5393 → 0</p></li>
       <li><span class="zh">两层各 64 格。各自独立时幸存数相乘；经旋子 y = 2730 ⋆ x 共享回路时，外层约束拉回到内层。</span><span class="en">Each layer has 64 cells. Independent layers multiply their survivors. With the shared loop y = 2730 ⋆ x, the outer constraints pull back to the inner layer.</span>
         <p>48 × 48 = 2304 32 × 32 = 1024 = 4096 / 4<br>[107, 105] ⋆ 2730 = [169, 171] 0 / 64<br>[106, 104] ⋆ 2730 = [168, 170] 32 / 64</p></li>
-      <li><span class="zh">K 层嵌套有 64ᴷ 个态，经 42 喉口逐层展开只需 63K + 1 个槽。链状耦合的树宽为 1，精确消元的表长 64²；层层互连时树宽为 K − 1，表长涨到 64ᴷ。</span><span class="en">K nested layers have 64ᴷ states, but unfolding through throat 42 needs only 63K + 1 slots. A chain has treewidth 1 and an exact elimination table of 64² entries. Coupling every pair of layers gives treewidth K − 1 and a table of 64ᴷ entries.</span>
-        <p>K = 4 16,777,216 vs 253</p></li>
+      <li><span class="zh">K 层嵌套有 64ᴷ 个态，经 42 喉口逐层展开只需 63K + 1 个槽。K = 1 是孤立的一层，树宽 0，表长 64。K ≥ 2 的链状耦合树宽为 1，精确消元的表长 64² = 4096。层层互连时树宽为 K − 1，表长 64ᴷ：K = 1、2 时与链持平，K ≥ 3 起超过 64²。</span><span class="en">K nested layers have 64ᴷ states, but unfolding through throat 42 needs only 63K + 1 slots. K = 1 is a single isolated layer with treewidth 0 and a 64-entry table. A chain with K ≥ 2 has treewidth 1 and an exact elimination table of 64² = 4096 entries. Coupling every pair of layers gives treewidth K − 1 and a table of 64ᴷ entries, which ties the chain at K = 1 and 2 and exceeds 64² from K ≥ 3.</span>
+        <p>K = 1 : 64 · K ≥ 2 : 64² = 4096<br>K = 4 16,777,216 vs 253</p></li>
     </ol>
     <div class="drawer-evidence"></div>
     <footer>

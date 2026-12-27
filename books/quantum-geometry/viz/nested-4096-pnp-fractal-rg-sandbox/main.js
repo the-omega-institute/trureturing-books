@@ -70,7 +70,7 @@ const rg = branchings.map(b => ({ b, num: 7 ** b, den: 8 ** b, pc: critical(b), 
 const ROTOR = 2730;
 const inner = [106, 107];
 const loops = [
-  { kind: 'decoupled', x: [106], y: [106] },
+  { kind: 'decoupled', x: [106], y: [298] },
   { kind: 'decoupled', x: [106, 107], y: [106, 107] },
   { kind: 'shared', x: inner, y: [107, 105] },
   { kind: 'shared', x: inner, y: [106, 104] },
@@ -104,7 +104,7 @@ const presets = {
     stop: 'lock', still: 9, max: 9, rate: 1.1, view: [-0.64, 0.39],
     param: ['反向约束数 k', 'Constraints k'], plot: ['幸存格数', 'Surviving cells'],
     title: ['九个平面 · 锁住 42', 'Nine planes · locking 42'],
-    caption: ['每个约束挖去一个 16 格平面，品红是刚挖去的。', 'Each constraint removes a plane of 16 cells. Magenta marks the latest one.'],
+    caption: ['每个约束在 64 格中禁掉一个 16 格平面，品红是这一步新淘汰的幸存格。', 'Each constraint forbids a 16-cell plane of the 64. Magenta marks the survivors it newly eliminates.'],
     note: ['看幸存数经过 48 与 32。单个字的像只有 1、4、16、64 个点。', 'Watch the survivors pass 48 and 32. A single forward image has 1, 4, 16 or 64 points.'],
     legend: [['cy', '幸存', 'Survivors'], ['mg', '刚挖去', 'Just removed'], ['am', '42', '42']],
     draw: lockScene,
@@ -123,7 +123,7 @@ const presets = {
     param: ['耦合方式', 'Coupling'], plot: ['幸存比例', 'Surviving share'],
     title: ['两层 64 × 64 · 共享回路', 'Two layers 64 × 64 · shared loop'],
     caption: ['左层是 x，右层是 y。连线表示 y = 2730 ⋆ x。', 'The left layer is x and the right is y. Lines join y = 2730 ⋆ x.'],
-    note: ['边缘都是 32/64。共享回路让真实幸存数变成 0 或 32。', 'Both marginals are 32/64. The shared loop makes the true count 0 or 32.'],
+    note: ['解耦单平面时边缘是 48/64；两平面与共享回路时边缘都是 32/64，共享回路让真实幸存数变成 0 或 32。', 'With one plane per layer the marginals are 48/64. With two planes, and in the shared loops, both marginals are 32/64, and the shared loop makes the true count 0 or 32.'],
     legend: [['cy', '幸存', 'Survivors'], ['mg', '被回路挖去', 'Lost to the loop'], ['am', 'x = 42', 'x = 42']],
     draw: loopScene,
   },
@@ -132,7 +132,7 @@ const presets = {
     param: ['嵌套层数 K', 'Layers K'], plot: ['log₁₀ · 态数 / 槽数 / 消元表', 'log₁₀ · states / slots / table'],
     title: ['42 喉口 · 树宽与边界', 'Throat 42 · treewidth and boundary'],
     caption: ['青色管经 42 串起各层；品红管让每两层互连。', 'Cyan tubes chain the layers through 42. Magenta tubes couple every pair.'],
-    note: ['切换链与回路，看消元表从 64² 涨到 64ᴷ。', 'Switch between chain and loop to watch the table grow from 64² to 64ᴷ.'],
+    note: ['K = 1 只有孤立一层：树宽 0，表长 64。K ≥ 2 的链树宽 1，表长 64²。切换到回路，K ≥ 3 时表长 64ᴷ 超过 64²。', 'K = 1 is one isolated layer: width 0, a 64-entry table. A chain with K ≥ 2 has width 1 and a 64² table. Switch to the loop: from K ≥ 3 its 64ᴷ table exceeds 64².'],
     legend: [['cy', '喉口链', 'Throat chain'], ['mg', '回路', 'Loops'], ['am', '末层喉口', 'Last throat']],
     draw: treeScene,
   },
@@ -143,6 +143,8 @@ const tuple = row => '(' + row.join(', ') + ')';
 const hex = h => '0x' + h.toString(16).toUpperCase();
 const big = v => v.toLocaleString('en-US');
 const fixed = (v, d = 4) => v.toFixed(d);
+// A positive share never prints as 0.000.
+const share3 = v => v > 0 && v < 0.0005 ? '< 0.001' : fixed(v, 3);
 const value = i => card === RG ? branchings[i] : card === TREE ? i + 1 : card === LOOP ? ['48 × 48', '32 × 32', '[107, 105]', '[106, 104]'][i] : i;
 const param = () => L(...presets[card].param);
 function readouts(result, rows, insight, plot) {
@@ -177,8 +179,8 @@ function describe() {
       [L('单个前向像？', 'A single forward image?'), single ? '4ʳ ∈ {' + forwardSizes.join(', ') + '}' : '∉ {' + forwardSizes.join(', ') + '}'],
       [L('孤立见证', 'Lone witness'), alive.length === 1 ? 'x* = ' + alive[0] : alive.length ? '—' : 'UNSAT'],
       [L('第十个约束 104', 'Tenth constraint 104'), veto ? L('已加', 'On') : L('未加', 'Off')]],
-    L('前向合成只能给出 4ʳ 个点；反向约束一次删 16 格，交出的集合可以是笛卡尔积大小 cₓcᵧc₂（突破 4ʳ 限制）。',
-      'Forward composition yields 4ʳ points only. A backward constraint deletes 16 cells at a time, so the intersection can have Cartesian product sizes cₓcᵧc₂ beyond 4ʳ.'),
+    L('前向合成只能给出 4ʳ 个点。每个反向约束都在 64 格中禁掉一个 16 格平面；平面相互重叠，新淘汰的幸存格依次是 16、4、1 格。交出的集合可以是笛卡尔积大小 c_x · c_y · c_z（突破 4ʳ 限制）。',
+      'Forward composition yields 4ʳ points only. Each backward constraint forbids a 16-cell plane of the 64. The planes overlap, so the survivors newly eliminated number 16, then 4, then 1. The intersection can have Cartesian product sizes c_x · c_y · c_z beyond 4ʳ.'),
     alive.length + ' / 64');
   } else if (card === RG) {
     const r = rg[n];
@@ -188,10 +190,12 @@ function describe() {
       ['1 − p₁', (r.den - r.num) + '/' + r.den],
       ['p_c(' + r.b + ')', '≈ ' + fixed(r.pc)],
       [L('起点与临界点', 'Start versus critical'), '1/2 ' + (r.pc < 0.5 ? '>' : '<') + ' ' + fixed(r.pc)],
-      [L('流向', 'Basin'), flip],
-      ['p₀ … p₆', r.path.map(p => fixed(p, 3)).join(' ')]],
-    L('R_b(p) = (1 − (1 − p)³)ᵇ：三支取或，再在 b 支上取与。起点在临界点哪一侧，就流向哪一端。',
-      'R_b(p) = (1 − (1 − p)³)ᵇ takes an OR over three branches, then an AND over b. The start flows to the end on its side of the critical point.'),
+      [L('流向 · K → ∞', 'Basin · K → ∞'), flip],
+      ['p₀ … p₆', r.path.map(share3).join(' ')]],
+    L('R_b(p) = (1 − (1 − p)³)ᵇ：三支取或，再在 b 支上取与。起点在临界点哪一侧，就流向哪一端。' +
+      (r.basin ? '' : '“0 · 稀疏见证”是 K → ∞ 的极限：lim p_K = 0，但每个有限的 K 都有 p_K > 0。'),
+      'R_b(p) = (1 − (1 − p)³)ᵇ takes an OR over three branches, then an AND over b. The start flows to the end on its side of the critical point.' +
+      (r.basin ? '' : ' “0 · rare witness” is the limit K → ∞: lim p_K = 0, while every finite K has p_K > 0.')),
     'b = ' + r.b);
   } else if (card === LOOP) {
     const m = loops[n];
@@ -216,8 +220,10 @@ function describe() {
       [L('消元表 64^(tw + 1)', 'Elimination table 64^(tw + 1)'), big(table(tw))],
       [L('链 / 回路', 'Chain / loop'), big(table(row.chainTw)) + ' / ' + big(table(row.loopTw))],
       [L('态数 / 槽数', 'States / slots'), big(Math.round(row.states / row.slots))]],
-    L('喉口只把 42 一个格传给下一层，链上每次消元只看 64² 项；层层互连后边界要记住所有层。',
-      'The throat passes only cell 42 to the next layer, so each elimination on the chain sees 64² entries. When every pair is coupled the boundary must remember every layer.'),
+    L((row.K === 1 ? 'K = 1 只有孤立一层，树宽 0，表长 64。' : '喉口只把 42 一个格传给下一层，K ≥ 2 的链树宽 1，每次消元只看 64² = 4096 项。') +
+      '层层互连后边界要记住所有层，表长 64ᴷ 在 K = 1、2 时与链持平（64、4096），K ≥ 3 时超过 64²。',
+      (row.K === 1 ? 'K = 1 is one isolated layer with width 0 and a 64-entry table. ' : 'The throat passes only cell 42 to the next layer, so a chain with K ≥ 2 has width 1 and each elimination sees 64² = 4096 entries. ') +
+      'When every pair is coupled the boundary must remember every layer. The 64ᴷ table ties the chain at K = 1 and 2 (64 and 4096) and exceeds 64² from K ≥ 3.'),
     'K = ' + row.K);
   }
 }

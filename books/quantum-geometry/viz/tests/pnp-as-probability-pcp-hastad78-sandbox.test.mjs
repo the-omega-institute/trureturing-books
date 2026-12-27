@@ -22,13 +22,12 @@ const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, 
 const ledger = lang => '../' + lang + '/appendix-a-s03-verbatim-ledger.html#a222';
 const section = lang => '../' + lang + '/ch38-s63-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths.html#sec-ch38-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths';
 const entry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url))).visualizations.find(v => v.id === id);
-// viz-validate reports a page directory without a registry entry.
-if (entry) {
-  equal('§38.63 registry entry', [entry.code, entry.chapter, entry.section, entry.lean, entry.presets],
-    ['OMEGA//PNP-PROB-7OF8', 38, '38.63', [], cards]);
-  equal('Both editions link to §38.63 then A222', entry.theory.map(t => [t.label, t.href, t.href_en]),
-    [['§38.63', section('zh'), section('en')], ['A222', ledger('zh'), ledger('en')]]);
-} else T.warn('The page has no entry in visualizations.json yet');
+check('§38.63 is registered', !!entry);
+if (!entry) await T.finish();
+equal('§38.63 registry entry', [entry.code, entry.status, entry.chapter, entry.section, entry.lean, entry.presets],
+  ['OMEGA//PNP-PROB-7OF8', 'live', 38, '38.63', [], cards]);
+equal('Both editions link to §38.63 then A222', entry.theory.map(t => [t.label, t.href, t.href_en]),
+  [['§38.63', section('zh'), section('en')], ['A222', ledger('zh'), ledger('en')]]);
 
 await T.goto(book, id, '?lang=en');
 await settle(page);
@@ -130,20 +129,23 @@ check('Eight distinct uniform probes miss one needle with probability 7/8', (() 
   return 8n * numerator === 7n * denominator;
 })());
 function reduce(event) {
-  const count = prefix => event.filter(w => text(w).startsWith(prefix)).length;
-  const path = [['', event.length, 64]];
-  if (!event.length) return path;
-  for (let prefix = ''; prefix.length < 6;) {
-    prefix += count(prefix + '0') > 0 ? '0' : '1';
-    path.push([prefix, count(prefix), 2 ** (6 - prefix.length)]);
+  const path = [{ residue: 0, depth: 0, size: 64, count: event.length }];
+  // Eq. (38.63.2) tests the 1-branch of the next low bit first.
+  let residue = 0;
+  for (let depth = 1; event.length && depth <= 6; depth++) {
+    const modulus = 2 ** depth, one = residue + 2 ** (depth - 1);
+    if (event.some(w => w % modulus === one)) residue = one;
+    const count = event.filter(w => w % modulus === residue).length;
+    path.push({ residue, depth, size: 64 / modulus, count });
   }
   return path;
 }
 const paths = events.map(reduce);
-equal('Self-reduction paths', audit.paths.map(p => p.map(s => [s.depth ? s.prefix.toString(2).padStart(s.depth, '0') : '', s.count, s.size])), paths);
-equal('{42} halves 64 → 1 with probability 1/64 → 1/1', paths[1].map(([, c, size]) => [c, size]),
+equal('Self-reduction by low-bit congruence', audit.paths, paths);
+equal('Residue trajectories in Eq. (38.63.2)', audit.paths.map(p => p.map(s => s.residue)),
+  [[0], [0, 0, 2, 2, 10, 10, 42], [0, 1, 1, 5, 5, 21, 21]]);
+equal('{42} halves 64 → 1 with probability 1/64 → 1/1', audit.paths[1].map(({ count, size }) => [count, size]),
   [64, 32, 16, 8, 4, 2, 1].map(size => [1, size]));
-equal('Outputs none, 42 and the least solution 21', paths.map(p => p.length === 7 ? parseInt(p[6][0], 2) : null), [null, 42, 21]);
 
 const count = tests => list(64).filter(w => tests.every(t => t(w))).length;
 const unequal = (i, j) => w => at(w, i) !== at(w, j), same = (i, j) => w => at(w, i) === at(w, j);
@@ -238,13 +240,15 @@ for (const [i, card] of cards.entries()) {
   if (i === 0) {
     for (const [m, e] of events.entries()) {
       await setMode(m);
-      for (const t of [0, 1, 3, 6, 8]) {
+      for (const t of [...list(7), 8]) {
         await slide('#slider', t);
-        const hits = stride.slice(0, t).filter(w => e.includes(w)).length, path = paths[m], step = path[Math.min(t, path.length - 1)];
-        const rows = await read();
-        equal('Readouts for {' + e + '} after ' + t + ' questions', [rows[0], rows[2], rows[4], rows[5]],
-          [hits + '/' + t, e.length + '/64', path.slice(0, step[0].length + 1).map(([, c, s]) => c + '/' + s).join(' → '),
-            !e.length ? 'none' : t < 6 ? '…' : 'w* = ' + Math.min(...e)]);
+        const hits = stride.slice(0, t).filter(w => e.includes(w)).length, path = paths[m].slice(0, t + 1);
+        const { residue, depth, size } = path.at(-1), rows = await read();
+        const box = path.map(s => s.residue).join(', ') + ' · ' + size + (depth ? ' = ' + text(residue).slice(-depth) + '₂' : '');
+        equal('Readouts for {' + e + '} after ' + t + ' questions', [rows[0], ...rows.slice(2)],
+          [hits + '/' + t, e.length + '/64', box, path.map(s => s.count + '/' + s.size).join(' → '),
+            !e.length ? 'none' : t < 6 ? '…' : 'w* = ' + residue]);
+        if (!e.length && t === 0) equal('∅ stops at the root', [rows[4], rows[5]], ['0/64', 'none']);
       }
     }
   } else if (i === 1) {

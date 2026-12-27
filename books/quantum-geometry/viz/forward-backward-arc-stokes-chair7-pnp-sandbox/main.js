@@ -129,9 +129,9 @@ const presets = {
     stop: 'family', still: 2, max: 2, rate: 1.4, view: [-0.64, 0.42],
     param: ['子句数 k', 'Clauses k'], plot: ['朴素估计与精确计数', 'Naive estimate and exact count'],
     title: ['64 个状态 · 3-SAT 子句', '64 states · 3-SAT clauses'],
-    caption: ['青色状态满足全部子句，品红是最新一条子句刺掉的 8 个。', 'Cyan states satisfy every clause. Magenta marks the 8 states the latest clause removes.'],
+    caption: ['青色状态满足全部子句，品红是最新子句禁掉的 8 态。', 'Cyan states satisfy every clause. Magenta marks the 8 states forbidden by the latest clause.'],
     note: ['先看不相交的两条，再换成共轴的八条。', 'Start with two disjoint clauses, then switch to eight on shared axes.'],
-    legend: [['cy', '满足', 'Satisfied'], ['mg', '新刺掉', 'Just removed'], ['vi', '已刺掉', 'Removed']],
+    legend: [['cy', '满足', 'Satisfied'], ['mg', '最新子句禁掉的 8 态', 'Excluded by latest clause'], ['vi', '已刺掉', 'Removed']],
     draw: satScene,
   },
   [PIN]: {
@@ -212,9 +212,13 @@ function describe() {
       [L('精确比例', 'Exact share'), (exact / 64 * 100).toFixed(2) + '%']];
     if (family === 'disjoint') rows.push(['49 × 64 = 56 × 56', 49 * 64 + ' = ' + 56 * 56]);
     else rows.push([L('共用变量', 'Shared variables'), '{0, 1, 2}']);
+    // The latest clause always forbids 8 states; only those still alive count as a new drop.
+    const prev = n ? survivors(list, n - 1).length : exact, drop = prev - exact;
+    const latest = n ? L('最新子句禁掉 8 态，幸存数只少 ' + prev + ' − ' + exact + ' = ' + drop + (drop < 8 ? '，其余 ' + (8 - drop) + ' 态已被前面的子句刺掉。' : '。'),
+      'The latest clause forbids 8 states, and the survivors drop by ' + prev + ' − ' + exact + ' = ' + drop + (drop < 8 ? '. The other ' + (8 - drop) + ' were already removed by earlier clauses.' : '.')) : '';
     readouts((backward ? L('精确 ', 'Exact ') : L('朴素 ', 'Naive ')) + shown + ' · ' + exact + '/64', rows,
-      family === 'disjoint' ? L('两条子句不共用变量，比例相乘：7/8 × 7/8 = 49/64。', 'The two clauses share no variable, so the shares multiply: 7/8 × 7/8 = 49/64.')
-        : L('八条子句共用 {0, 1, 2}，各刺掉一个图样，合起来一个不剩。', 'Eight clauses share {0, 1, 2} and each removes one pattern, so together they remove everything.'),
+      (family === 'disjoint' ? L('两条子句不共用变量，比例相乘：7/8 × 7/8 = 49/64。', 'The two clauses share no variable, so the shares multiply: 7/8 × 7/8 = 49/64. ')
+        : L('八条子句共用 {0, 1, 2}，各禁掉一个图样，合起来一个不剩。', 'Eight clauses share {0, 1, 2} and each forbids one pattern, so together they remove everything. ')) + latest,
     family === 'disjoint' ? '49/64' : '0/64');
   } else {
     const live = survivors(PINS, n), ok = passes(candidate, n);

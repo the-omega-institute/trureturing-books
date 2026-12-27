@@ -85,7 +85,7 @@ $$
 Equation `(38.64.5)` confirms that `4`-state boundary-collar contraction yields **`41`** global sections, matching full `64`-state bulk enumeration and inclusion-exclusion $64 - 4\times 8 + (0+2+1+4+2+0) - 0 = 41$ with zero error (`NUM`).
 
 ::: {.viz src="pnp-closed-geometric-landscape-sheaf-sandbox" preset="quadrant3-acyclic-tree-stokes-collar-contraction" height="500"}
-Quadrant III two-pole Stokes collar contraction across an acyclic `4`-chart `Chair7` path (`NUM` / `MODEL`): as amber "Current chart" steps along $T_0\text{--}T_1\text{--}T_2\text{--}T_3$ (excising magenta "Removed corner" patterns `111, 010, 101, 000`), each step passes only four cyan "Collar counts" `[2, 2, 2, 1] -> [4, 1, 4, 3] -> [5, 7, 4, 7]` across its two-bit collar, summing to `41 / 64` global sections with zero backtracking.
+Quadrant III two-pole Stokes collar contraction across an acyclic `4`-chart `Chair7` path (`NUM` / `MODEL`): as amber "Current chart" steps along $T_0\text{--}T_1\text{--}T_2\text{--}T_3$ (excising magenta "Removed corner" patterns `111, 010, 101, 000`), the four cyan "Collar counts" propagate along `(2,2,2,1) -> (4,1,4,3) -> (5,7,4,7)` and contract at final chart $T_3$ to `(7,11,12,11)`, summing to total section count `41` (normalized share `41 / 64`) with zero backtracking.
 :::
 
 ### 38.64.2.2 Quadrant IV (Non-Convex `Chair7` $\otimes$ Equatorial $S^1$ Sheaf Obstruction), Piercing Unique Witness `w* = 42`, and the Fourfold `P / NP / co-NP / Time` Synthesis {#sec-ch38-64-2-2}

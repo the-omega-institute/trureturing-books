@@ -223,7 +223,7 @@ async function press(sel, p = page) {
   await settle(p);
 }
 const maxima = [124, 6, 3, 5, 15], stills = [audit.flats.indexOf(1034), 4, 3, 5, 3];
-const keys = ['1034 · 4 / 64 · x ⊕ y ⊕ x₀ ✓', '2730 ⋆ 1344 ⋆ 4053 ⋆ 2730 = 2730', 'Σ = 41 = 41 / 64', 'w* = 42 · 1 << 42', 'W = 4 · ticks [1, 1, 1, 4]'];
+const keys = ['1034 · 4 / 64 · x ⊕ y ⊕ x₀ ✓', '2730 ⋆ 1344 ⋆ 4053 ⋆ 2730 = 2730', 'Σ = 41 · P = 41/64', 'w* = 42 · 1 << 42', 'W = 4 · ticks [1, 1, 1, 4]'];
 const handle = page.locator('#stageHandle');
 for (const [i, card] of cards.entries()) {
   const scene = 'Scene ' + (i + 1);
@@ -286,7 +286,7 @@ for (const [i, card] of cards.entries()) {
       await press('[data-tick="' + k + '"]');
       shown.push((await read())[0]);
     }
-    equal('Closed, cut and throat readings', shown, ['0 / 64 · H¹ ≠ 0', ...Array(4).fill('16 / 64 · H¹ = 0'), keys[3]]);
+    equal('Closed, cut and throat readings', shown, ['0 / 64 · H¹(C₄) ≠ 0', ...Array(4).fill('16 / 64 · H¹ = 0'), keys[3]]);
     equal('Static S¹ rows', (await read()).slice(1, 5), ['[48, 48, 48, 48]', '[32, 32, 32, 32]', '[0xF, 0xF, 0xF, 0xF]', '[16, 16, 16, 16]']);
   } else {
     const shown = [];
@@ -325,23 +325,59 @@ for (const lang of ['zh', 'en']) {
   await modalChecks(page, lang);
 }
 
-// Every card on a phone and a book frame: no sideways scroll, ring inside the stage band.
-for (const [i, card] of cards.entries()) {
-  const figure = await T.open(book, id, '?lang=en&embed=figure&preset=' + card, { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
+async function checkClearance(figure, name, mode, tick) {
+  const report = await figure.evaluate(() => {
+    const ring = document.querySelector('#stageHandle').getBoundingClientRect();
+    const tags = [...document.querySelectorAll('#stage .tags .tag')].filter(tag =>
+      tag.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+    const hits = tags.filter(tag => {
+      const r = tag.getBoundingClientRect();
+      return r.left < ring.right && r.right > ring.left && r.top < ring.bottom && r.bottom > ring.top;
+    }).map(tag => tag.textContent);
+    const { mode, n } = PNPGEOM_DEBUG.state;
+    return { mode, n, handle: ring.width > 0 && ring.height > 0, tags: tags.length, hits };
+  });
+  check(name + ' tags clear the handle', report.mode === mode && report.n === tick &&
+    report.handle && report.tags > 0 && !report.hits.length, JSON.stringify(report));
+}
+
+// Check the actual book frame, including every projected handle position on cards 2 and 5.
+for (const [i, card] of cards.entries()) for (const lang of (i === 1 || i === 4 ? ['en', 'zh'] : ['en'])) {
+  const figure = await T.open(book, id, '?lang=' + lang + '&embed=figure&preset=' + card, { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });
+  await figure.evaluate(() => document.fonts.ready);
   await settle(figure);
-  equal('Figure ' + (i + 1) + ' opens on its card at the still', [(await state(figure)).card, (await state(figure)).n], [card, stills[i]]);
+  equal(lang + ' figure ' + (i + 1) + ' opens on its card at the still',
+    [await figure.evaluate(() => TRV.lang()), (await state(figure)).card, (await state(figure)).n], [lang, card, stills[i]]);
   for (const [width, height] of [[334, 500], [740, 500]]) {
     await figure.setViewportSize({ width, height });
     await settle(figure);
-    equal('Figure ' + (i + 1) + ' ' + width + ' has no horizontal overflow', await overflowX(figure), 0);
-    check('Figure ' + (i + 1) + ' ' + width + ' ring sits on the amber mark inside the stage', await figure.evaluate(() => {
+    const name = lang + ' figure ' + (i + 1) + ' ' + width + '×' + height;
+    equal(name + ' has no horizontal overflow', await overflowX(figure), 0);
+    check(name + ' ring sits on the amber mark inside the stage', await figure.evaluate(() => {
       const mark = TRV.solids[0].marks().find(m => m.key === 'active');
       const ring = document.getElementById('stageHandle').getBoundingClientRect(), st = document.getElementById('stage').getBoundingClientRect();
       return !!mark && Math.hypot((ring.left + ring.right) / 2 - mark.x, (ring.top + ring.bottom) / 2 - mark.y) < 1 &&
         ring.left >= st.left && ring.right <= st.right && ring.top >= st.top && ring.bottom <= st.bottom;
     }));
+    if (i === 1) {
+      for (const mode of ['loopA', 'loopB', 'even', 'odd']) {
+        await press('[data-mode="' + mode + '"]', figure);
+        for (const k of list(7)) {
+          await slide('#slider', k, figure);
+          await checkClearance(figure, name + ' ' + mode + ' k=' + k, mode, k);
+        }
+      }
+      await press('[data-mode="loopA"]', figure);
+      await slide('#slider', stills[i], figure);
+    } else if (i === 4) {
+      for (const k of [0, 3, 7, 15]) {
+        await press('[data-tick="' + k + '"]', figure);
+        await checkClearance(figure, name + ' W=' + (k + 1), null, k);
+      }
+      await press('[data-tick="3"]', figure);
+    }
   }
-  equal('Figure ' + (i + 1) + ' English only', await cjkLeftovers(figure), []);
+  if (lang === 'en') equal('Figure ' + (i + 1) + ' English only', await cjkLeftovers(figure), []);
   await figure.context().close();
 }
 

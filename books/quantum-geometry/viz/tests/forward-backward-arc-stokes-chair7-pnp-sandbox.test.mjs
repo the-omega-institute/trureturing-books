@@ -30,15 +30,12 @@ const stop = () => T.results.some(r => !r.ok) && T.finish();
 const section = lang => '../../' + lang + '/ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.html#sec-ch38-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp';
 const ledger = lang => '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#a219';
 
-// The registry entry is added together with the chapter. Check it once it exists.
 const entry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url))).visualizations.find(v => v.id === id);
-if (entry) {
-  equal('§38.60 registry entry', [entry.code, entry.chapter, entry.section, entry.lean, entry.presets],
-    ['OMEGA//PROB-ARC-DUALITY', 38, '38.60', [], cards]);
-  equal('Registry card titles', cards.map(k => [entry.preset_titles[k].zh, entry.preset_titles[k].en]), titles);
-} else {
-  T.warn('No registry entry yet', 'add ' + id + ' to visualizations.json with the chapter');
-}
+check('§38.60 is registered', !!entry);
+await stop();
+equal('§38.60 registry entry', [entry.code, entry.status, entry.chapter, entry.section, entry.lean, entry.presets],
+  ['OMEGA//PROB-ARC-DUALITY', 'live', 38, '38.60', [], cards]);
+equal('Registry card titles', cards.map(k => [entry.preset_titles[k].zh, entry.preset_titles[k].en]), titles);
 
 await T.goto(book, id, '?lang=en');
 equal('Shared screen tokens and local aliases', await page.evaluate(screen => {
@@ -301,6 +298,11 @@ for (const [i, card] of cards.entries()) {
     equal('Five-prime ring', (await read()).slice(4), ['2 · 3 · 5 · 7 · 13', '2154', '2730 − 576 = 2154']);
   } else if (i === 3) {
     equal('Disjoint exact product', (await read()).slice(0, 4).concat((await read())[4]), ['49 / 64', '2 / 2', '76.56%', '76.56%', '3136 = 3136']);
+    equal('Magenta identifies all states forbidden by the latest clause',
+      await page.locator('#legend span:has(.mg)').textContent(), 'Excluded by latest clause');
+    const insight = await page.locator('#insight').textContent();
+    check('Eight forbidden states include one already removed', insight.includes('forbids 8 states') &&
+      insight.includes('56 − 49 = 7'), insight);
     await press('[data-family="frustrated"]');
     equal('Eight shared-axis clauses are unsatisfiable', (await read()).slice(0, 4), ['0 / 64', '8 / 8', '34.36%', '0.00%']);
     await slide('#slider', 1);
@@ -370,6 +372,7 @@ for (const [i, card] of cards.entries()) {
   await figure.context().close();
   const still = await openStill(T, book, id, card, 'zh');
   equal('Still ' + (i + 1) + ' readout', (await read(still))[0], keys[i]);
+  if (i === 3) equal('Latest clause legend in Chinese', await still.locator('#legend span:has(.mg)').textContent(), '最新子句禁掉的 8 态');
   await still.context().close();
 }
 await page.setViewportSize({ width: 1440, height: 900 });

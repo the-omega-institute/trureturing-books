@@ -30,15 +30,12 @@ const stopOnFailure = async () => { if (T.results.some(r => !r.ok)) await T.fini
 const section = lang => '../../' + lang + '/ch38-s66-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses.html#sec-ch38-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses';
 const ledger = lang => '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#a225';
 
-// The registry entry is added together with the chapter. Check it once it exists.
 const entry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url))).visualizations.find(v => v.id === id);
-if (entry) {
-  equal('§38.66 registry entry', [entry.code, entry.chapter, entry.section, entry.lean, entry.presets],
-    ['OMEGA//PROJ-4096-TO-8', 38, '38.66', [], cards]);
-  equal('Registry card titles', cards.map(k => [entry.preset_titles[k].zh, entry.preset_titles[k].en]), titles);
-} else {
-  T.warn('No registry entry yet', 'add ' + id + ' to visualizations.json with the chapter');
-}
+check('§38.66 is registered', !!entry);
+await stopOnFailure();
+equal('§38.66 registry entry', [entry.code, entry.status, entry.chapter, entry.section, entry.lean, entry.presets],
+  ['OMEGA//PROJ-4096-TO-8', 'live', 38, '38.66', [], cards]);
+equal('Registry card titles', cards.map(k => [entry.preset_titles[k].zh, entry.preset_titles[k].en]), titles);
 
 await T.goto(book, id, '?lang=en');
 await settle(page);
@@ -224,6 +221,10 @@ for (const [i, card] of cards.entries()) {
       await pressStop('[data-island="' + key + '"]');
       const rows = await read();
       check('Island ' + key, rows[0].startsWith(size + ' / 4096') && rows[0].endsWith(text) && rows[1].startsWith(4096 - size + ' / 4096'), rows.slice(0, 2).join(' | '));
+      const complement = key === 'classical' ? 'Δ₈ overflow' : 'Outside selected set';
+      equal('Island ' + key + ' complement in legend, readouts and result',
+        [await page.locator('#legend span:has(.mg)').textContent(), await page.locator('#readouts dt').nth(1).textContent(),
+          (await result()).split(' · ').at(-1)], [complement, complement, complement + ' ' + (4096 - size)]);
     }
     equal('Overflow and state shares', (await read()).filter((_, k) => k === 1 || k > 5), ['4032 / 4096 = 63/64 = 98.4375%', '1/8 · others 7/8', '4096 / 32768 = 1/8']);
     const drawn = () => page.evaluate(() => TRV.solids[0].faces);
@@ -252,7 +253,7 @@ for (const [i, card] of cards.entries()) {
     for (const k of list(8)) {
       await pressStop('[data-tick="' + k + '"]');
       const guess = sat[k] > 256 ? 'solvable' : 'UNSAT', rows = await read();
-      equal('Bucket ' + k, [await result(), rows[0], rows[1], rows[3]], ['Bucket ' + k + ' · ' + sat[k] + ' solvable · ' + (512 - sat[k]) + ' UNSAT → guess ' + guess,
+      equal('Bucket ' + k, [await result(), rows[0], rows[1], rows[3]], ['Bucket ' + k + ' · ' + sat[k] + ' solvable · ' + (512 - sat[k]) + ' UNSAT → majority decision ' + guess,
         sat[k] + ' : ' + (512 - sat[k]), list(3).map(j => Math.floor(k / 2 ** j) % 2).join(''), '[' + sat.join(', ') + ']']);
       check('Bayes hits at bucket ' + k, rows[5].startsWith(hits + ' / 4096') && rows[6].startsWith(4096 - hits + ' / 4096'), rows.slice(5, 7).join(' | '));
     }
@@ -382,6 +383,12 @@ for (const [i, card] of cards.entries()) {
     const still = await openStill(T, book, id, card, lang);
     equal(name + ' declared still', (await state(still)).n, stills[i]);
     if (lang === 'en') equal(name + ' still readout', (await read(still))[0], keys[i]);
+    if (i === 2 || i === 3) {
+      const sat = audit.windows[i === 2 ? 'state' : 'phase'].sat[stills[i]];
+      const decision = sat > 256 ? (lang === 'zh' ? '有解' : 'solvable') : 'UNSAT';
+      equal(name + ' majority decision', [(await result(still)).split(' → ').at(-1), await still.locator('#readouts dt').nth(2).textContent()],
+        lang === 'zh' ? ['多数票判别 ' + decision, '多数票判别'] : ['majority decision ' + decision, 'Majority decision']);
+    }
     await still.context().close();
     const figure = await T.open(book, id, '?lang=' + lang + '&embed=figure&preset=' + card,
       { viewport: { width: 334, height: 500 }, reducedMotion: 'reduce' });

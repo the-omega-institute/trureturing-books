@@ -55,7 +55,7 @@
           <span class="code">03 / H¹ = 0 · 41</span><span class="cn zh">沿树逐片收缩</span><span class="cn en">Contract a tree chart by chart</span>
         </button>
         <button class="preset" data-preset="quadrant4-equatorial-s1-sheaf-cohomology-and-42-section" aria-pressed="false">
-          <span class="code">04 / H¹ ≠ 0 · 0 → 42</span><span class="cn zh">赤道上的层障碍</span><span class="cn en">A sheaf obstruction on the equator</span>
+          <span class="code">04 / H¹(C₄) ≠ 0 · 0 → 42</span><span class="cn zh">赤道上的层障碍</span><span class="cn en">A sheaf obstruction on the equator</span>
         </button>
         <button class="preset" data-preset="two-by-two-phase-diagram-and-observer-window-time" aria-pressed="false">
           <span class="code">05 / 2 × 2 · W</span><span class="cn zh">相图与观察窗口</span><span class="cn en">Phase diagram and window</span>
@@ -164,8 +164,8 @@
       <li><span class="zh">象限 I：沿环路逐个合成。2730 ⋆ 1344 ⋆ 4053 ⋆ 2730 = 2730 固定 {63}，2730 ⋆ 4053 ⋆ 1386 = 1386 没有不动点。象限 II：b ≠ b′ 的二元约束给出蕴含弧，偶环一致，奇环把 b₀ 与 ¬b₀ 连进同一个 6 圈。</span><span class="en">Quadrant I composes along a loop. 2730 ⋆ 1344 ⋆ 4053 ⋆ 2730 = 2730 fixes {63}, while 2730 ⋆ 4053 ⋆ 1386 = 1386 has no fixed point. Quadrant II turns each constraint b ≠ b′ into implication arcs. An even cycle is consistent. An odd cycle joins b₀ and ¬b₀ in one 6-cycle.</span>
         <p>C₄ : 8 / 64 ∋ 42, 21<br>C₃ : b₀ → ¬b₁ → b₂ → ¬b₀ → b₁ → ¬b₂ → b₀ · 0 / 64</p></li>
       <li><span class="zh">象限 III：四张图块 T₀(0,1,2)、T₁(1,2,3)、T₂(2,3,4)、T₃(3,4,5) 排成一条路径，各挖去一个角 111、010、101、000。沿两位接口传递计数：</span><span class="en">Quadrant III: four charts T₀(0,1,2), T₁(1,2,3), T₂(2,3,4), T₃(3,4,5) form a path and remove the corners 111, 010, 101 and 000 in turn. Pass counts through each two-bit collar:</span>
-        <p>[2, 2, 2, 1] → [4, 1, 4, 3] → [5, 7, 4, 7] → [7, 11, 12, 11] · Σ = 41 = 41 / 64</p></li>
-      <li><span class="zh">象限 IV：图块 U₀(1,2,3)、U₁(0,2,3)、U₂(0,1,3)、U₃(0,1,2) 围成赤道 S¹，各挖去一对对径角。每块有 48 个局部截面，相邻两块的交有 32 个，并投满两位接口。四块同时成立时没有整体截面；剪开任一块得到 16 个。剪开 U₃ 并加入 5 个喉口 Chair7 角，11 个空腔只留下 w* = 42。</span><span class="en">Quadrant IV: charts U₀(1,2,3), U₁(0,2,3), U₂(0,1,3), U₃(0,1,2) close the equator S¹, each removing an antipodal pair of corners. Every chart has 48 local sections. Adjacent overlaps have 32 and cover their two-bit collars. With all four there is no global section. Cutting any one chart leaves 16. Cut U₃ and add 5 throat Chair7 corners, and the 11 cavities leave only w* = 42.</span>
+        <p>[2, 2, 2, 1] → [4, 1, 4, 3] → [5, 7, 4, 7] → [7, 11, 12, 11] · Σ = 41 · P = 41/64</p></li>
+      <li><span class="zh">象限 IV：图块 U₀(1,2,3)、U₁(0,2,3)、U₂(0,1,3)、U₃(0,1,2) 围成赤道 S¹，各挖去一对对径角。每块有 48 个局部截面，相邻两块的交有 32 个，并投满两位接口。四块同时成立时没有整体截面，这是赤道 4 图块环上的 H¹(C₄) ≠ 0（b₁(C₄) = 1），不是整个 S² 变量支撑神经的上同调；剪开任一块得到 16 个。剪开 U₃ 并加入 5 个喉口 Chair7 角，11 个空腔只留下 w* = 42。</span><span class="en">Quadrant IV: charts U₀(1,2,3), U₁(0,2,3), U₂(0,1,3), U₃(0,1,2) close the equator S¹, each removing an antipodal pair of corners. Every chart has 48 local sections. Adjacent overlaps have 32 and cover their two-bit collars. With all four there is no global section. This is H¹(C₄) ≠ 0 (b₁(C₄) = 1) on the ring of four equatorial charts, not the cohomology of the full S² variable-support nerve. Cutting any one chart leaves 16. Cut U₃ and add 5 throat Chair7 corners, and the 11 cavities leave only w* = 42.</span>
         <p>[48, 48, 48, 48] · [32, 32, 32, 32] · [0xF, 0xF, 0xF, 0xF]<br>[16, 16, 16, 16] · 0 · 1 &lt;&lt; 42</p></li>
       <li><span class="zh">把同时记住的状态数当作分支层数：平直切片 1，环路的合成元 1，树的接口向量 4，环上的接口转移矩阵 4 × 4 = 16。窗口 W 一次容纳 W 层，节拍数为 ⌈层数 / W⌉。</span><span class="en">Count the states held at once as sheets: one for a flat slice, one composed element for a loop, four for a tree collar vector and 4 × 4 = 16 for a collar transfer matrix around a loop. A window W holds W sheets at once, so the ticks number ⌈sheets / W⌉.</span></li>
     </ol>

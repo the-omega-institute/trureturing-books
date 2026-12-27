@@ -13,20 +13,22 @@ const bits = (w, n = 6) => w.toString(2).padStart(n, '0');
 // Blind sampling reads a fixed stride and never sees the event itself.
 const probes = indices(8).map(k => (9 * k + 3) % 64);
 const events = [[], [42], [21, 42]];
-// Self-reduction keeps a prefix only while the event has positive
-// probability inside it. Each step asks one question, about appending 0.
+// Self-reduction (38.63.2) fixes the low bits: w ≡ r (mod 2^k). Each step
+// asks one question, about the 1-branch r + 2^(k−1). If the event keeps
+// positive probability there, take it; otherwise the 0-branch r must hold it.
+const lowBits = (w, depth) => w & ((1 << depth) - 1);
 function descend(event) {
-  const inside = (prefix, depth) => event.filter(w => w >> (6 - depth) === prefix).length;
-  const path = [{ prefix: 0, depth: 0, size: 64, count: event.length }];
+  const inside = (residue, depth) => event.filter(w => lowBits(w, depth) === residue).length;
+  const path = [{ residue: 0, depth: 0, size: 64, count: event.length }];
   if (!event.length) return path;
   for (let depth = 1; depth <= 6; depth++) {
-    const zero = 2 * path[depth - 1].prefix;
-    const prefix = inside(zero, depth) ? zero : zero + 1;
-    path.push({ prefix, depth, size: 64 >> depth, count: inside(prefix, depth) });
+    const keep = path[depth - 1].residue, one = keep + (1 << (depth - 1));
+    const residue = inside(one, depth) ? one : keep;
+    path.push({ residue, depth, size: 64 >> depth, count: inside(residue, depth) });
   }
   return path;
 }
-const inBox = (w, { prefix, depth }) => w >> (6 - depth) === prefix;
+const inBox = (w, { residue, depth }) => lowBits(w, depth) === residue;
 
 // A constraint [i, j, s] asks for bᵢ ⊕ bⱼ = s. The two loops agree on
 // every constraint except the last one.
@@ -57,7 +59,7 @@ const [BLIND, PARITY, PEAK, FIBER, LOOP] = [...$('presets').children].map(b => b
 const presets = {
   [BLIND]: {
     stop: 'blind', mode: 1, from: 0, still: 8, max: 8, rate: 1.4, view: [-0.52, 0.36],
-    param: ['已问次数 t', 'Questions asked t'], plot: ['前缀概率与探点', 'Prefix odds and probes'],
+    param: ['已问次数 t', 'Questions asked t'], plot: ['余数类条件概率与探点', 'Residue-class odds and probes'],
     title: ['盲抽 · 自归约', 'Blind probes · self-reduction'],
     caption: ['一边固定步长取点，另一边每问一次留下一半。', 'One cube is probed at a fixed stride. The other keeps one half per question.'],
     note: ['比较 ∅ 与 {42}。盲抽都报 0/8，正性却在六步内锁住 42。', 'Compare ∅ with {42}. Blind probes report 0/8 for both, while positivity locks 42 in six steps.'],
@@ -144,16 +146,16 @@ function describe() {
   $('title').textContent = L(...presets[card].title);
   if (card === BLIND) {
     const { event, path, asked, hits, box } = blindState();
-    const found = box.depth === 6, answer = !event.length ? 'none' : found ? 'w* = ' + box.prefix : '…';
-    const prefix = box.depth ? bits(box.prefix, box.depth) : 'ε';
-    readouts(L('盲抽 ', 'Blind ') + over(hits.length, asked.length) + ' · P(E | ' + prefix + ') = ' + over(box.count, box.size) + ' → ' + answer, [
+    const found = box.depth === 6, answer = !event.length ? 'none' : found ? 'w* = ' + box.residue : '…';
+    const given = box.depth ? 'w ≡ ' + box.residue + ' (mod ' + (1 << box.depth) + ')' : 'Ω₆₄';
+    readouts(L('盲抽 ', 'Blind ') + over(hits.length, asked.length) + ' · P(E | ' + given + ') = ' + over(box.count, box.size) + ' → ' + answer, [
       [L('盲抽命中', 'Blind hits'), over(hits.length, asked.length)],
       [L('已取探点', 'Probes read'), asked.join(', ') || '—'],
       ['P(E)', over(event.length, 64)],
-      [L('前缀 · 盒内格数', 'Prefix · cells in box'), prefix + ' · ' + box.size],
-      ['P(E | ' + L('前缀', 'prefix') + ')', path.slice(0, box.depth + 1).map(p => over(p.count, p.size)).join(' → ')],
+      [L('余数 r₀ … r_k · 盒内格数', 'Residues r₀ … r_k · cells in box'), path.slice(0, box.depth + 1).map(p => p.residue).join(', ') + ' · ' + box.size + (box.depth ? ' = ' + bits(box.residue, box.depth) + '₂' : '')],
+      ['P(E | w ≡ r_k)', path.slice(0, box.depth + 1).map(p => over(p.count, p.size)).join(' → ')],
       [L('自归约输出', 'Self-reduction output'), answer]],
-    event.length ? L('每一步只问补 0 之后概率是否为正。为正就取 0，否则取 1。', 'Each step asks only whether the probability stays positive after appending 0. If so take 0, otherwise 1.') :
+    event.length ? L('第 k 步固定低 k 位，先问 1 分支 w ≡ r + 2^(k−1) (mod 2^k) 上概率是否为正。为正就取它，否则 0 分支 w ≡ r 必为正，不必再问。', 'Step k fixes the low k bits. It first asks whether the 1-branch w ≡ r + 2^(k−1) (mod 2^k) keeps positive probability. If so it takes that branch; otherwise the 0-branch w ≡ r must be positive and needs no second question.') :
       L('根上的概率为 0，第一问就返回 none。八次盲抽却看不出它与 {42} 的区别。', 'The root probability is 0, so the first question returns none. Eight blind probes cannot tell this from {42}.'), 't = ' + n);
   } else if (card === PARITY) {
     const { d, sides: [a, b] } = parityState();
@@ -165,7 +167,7 @@ function describe() {
       [L('三阶', 'Order 3') + ' · ' + names, a.triple + ' / ' + b.triple],
       [L('矛盾组', 'Frustrated'), a.used.map(relation).join(', ')],
       [L('相容组', 'Coherent'), b.used.map(relation).join(', ')]],
-    d < 3 ? L('32/64 = 1/2，16/64 = 1/2 × 1/2。到这一阶为止，两边的表一模一样。', '32/64 = 1/2 and 16/64 = 1/2 × 1/2. Up to this order the two tables are identical.') :
+    d < 3 ? L('两边通过的格数相同：d = 1 时都是 32，d = 2 时都是 16（32/64 = 1/2，16/64 = 1/2 × 1/2）。到 d = 3 才分成 0 与 16。', 'Both sides pass the same number of cells: 32 at d = 1 and 16 at d = 2 (32/64 = 1/2, 16/64 = 1/2 × 1/2). Only at d = 3 do they split into 0 and 16.') :
       L('局部表完全相同，全局联合却是 0 与 16。相容的局部概率不保证有整体的解。', 'The local tables agree, yet the global joint is 0 against 16. Consistent local odds do not guarantee a global solution.'), over(a.kept.length, 64) + ' · ' + over(b.kept.length, 64));
   } else if (card === PEAK) {
     const row = scores[mode], score = row[n], best = Math.max(...row);
@@ -326,7 +328,7 @@ function blindScene() {
   } else frame(right, [2, 2, 2].map(x => x * 0.95), at, { color: magenta, width: 2 });
   const last = asked[asked.length - 1] ?? probes[0];
   label('blind', at(add(left, lattice[last])), L('盲抽 ', 'Blind ') + over(asked.filter(w => event.includes(w)).length, asked.length), -1, 0.94, magenta, 'c-mg');
-  const answer = !event.length ? 'none' : box.depth === 6 ? 'w* = ' + box.prefix : 'P = ' + over(box.count, box.size);
+  const answer = !event.length ? 'none' : box.depth === 6 ? 'w* = ' + box.residue : 'P = ' + over(box.count, box.size);
   label('zoom', at(inside.length ? anchor : right), answer, 1, portrait() ? 0.06 : 0.94, sigma, '');
   return at(anchor);
 }

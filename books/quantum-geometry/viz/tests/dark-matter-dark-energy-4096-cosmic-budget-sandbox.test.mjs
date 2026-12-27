@@ -30,15 +30,12 @@ const stopOnFailure = async () => { if (T.results.some(r => !r.ok)) await T.fini
 const section = lang => '../../' + lang + '/ch38-s68-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus.html#sec-ch38-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus';
 const ledger = lang => '../../' + lang + '/appendix-a-s03-verbatim-ledger.html#a227';
 
-// The registry entry is added together with the chapter. Check it once it exists.
 const entry = JSON.parse(readFileSync(new URL('../visualizations.json', import.meta.url))).visualizations.find(v => v.id === id);
-if (entry) {
-  equal('§38.68 registry entry', [entry.code, entry.chapter, entry.section, entry.lean, entry.presets],
-    ['OMEGA//COSMIC-6656', 38, '38.68', [], cards]);
-  equal('Registry card titles', cards.map(k => [entry.preset_titles[k].zh, entry.preset_titles[k].en]), titles);
-} else {
-  T.warn('No registry entry yet', 'add ' + id + ' to visualizations.json with the chapter');
-}
+check('§38.68 is registered', !!entry);
+await stopOnFailure();
+equal('§38.68 registry entry', [entry.code, entry.status, entry.chapter, entry.section, entry.lean, entry.presets],
+  ['OMEGA//COSMIC-6656', 'live', 38, '38.68', [], cards]);
+equal('Registry card titles', cards.map(k => [entry.preset_titles[k].zh, entry.preset_titles[k].en]), titles);
 
 await T.goto(book, id, '?lang=en');
 await settle(page);
@@ -189,6 +186,22 @@ async function pressStop(sel, p = page) {
   await p.locator('#stops ' + sel + ':visible').click();
   await settle(p);
 }
+// Inspect the eight rays sent to the renderer. Wavefronts have constant x,
+// and label leaders have only two endpoints.
+async function rayOffsets() {
+  return page.evaluate(() => {
+    const sc = TRV.solids[0], drawLine = sc.line, offsets = [];
+    sc.line = (points, style) => {
+      if (points.length > 2 && points.at(-1)[0] > points[0][0]) {
+        const [, y, z] = points[0];
+        offsets.push(Math.max(...points.map(([, a, b]) => Math.hypot(a - y, b - z))));
+      }
+      return drawLine(points, style);
+    };
+    try { TRV.kit.flush(); } finally { sc.line = drawLine; }
+    return offsets;
+  });
+}
 const stills = [26, 5, 42, 4, 1], maxima = [26, 31, 42, 4, 2];
 const keys = ['4459 / 6656 ≈ 66.99%', '2113', '43', '253', '14'];
 const handle = page.locator('#stageHandle');
@@ -237,13 +250,27 @@ for (const [i, card] of cards.entries()) {
       await slide('#slider', j);
       const cells = await read(), load = weight(w);
       const marks = await page.evaluate(() => TRV.solids[0].marks().map(m => m.key).filter(k => k?.startsWith('arc-')));
-      equal('Dark loop ' + (j + 1), [cells[0], cells[1], cells[2], cells[4], marks], [String(w), '0', '1 · 1', String(Math.floor(84 / (1 + load))),
+      equal('Dark loop ' + (j + 1), [cells[0], cells[1], cells[2], cells[4], cells[6], cells[7], marks],
+        [String(w), '0', '1 · 1', String(Math.floor(84 / (1 + load))), '3', '21',
         list(12).filter(k => on(w, k)).map(k => 'arc-' + k)]);
     }
     await pressStop('[data-tick="5"]');
     await pressStop('[data-kind="gauge"]');
     equal('The gradient paired with 2113 is zero', [(await read())[0], (await read())[4], (await read())[6]], ['0', '84', '0']);
-    await pressStop('[data-kind="dark"]');
+    // Use a nonzero gradient so a ray drawn with the raw rate would bend.
+    await pressStop('[data-tick="31"]');
+    for (const [kind, w, load, rate] of [['gauge', 3447 ^ 2113, 0, 84], ['dark', 3447, 3, 21]]) {
+      if (kind === 'dark') await pressStop('[data-kind="dark"]');
+      const cells = await read(), title = await page.locator('#plotTitle').textContent();
+      equal(kind + ' raw and gauge-invariant rates', [cells[4], cells[6], cells[7], await result()],
+        [String(Math.floor(84 / (1 + weight(w)))), String(load), String(rate),
+          w + ' · d₁ = 0 · ℓ_top = ' + load + ' · Δτ_top = ' + rate]);
+      check(kind + ' plot tracks the active class', title.includes(kind === 'gauge' ? 'im d₀' : '[2113]') &&
+        title.endsWith('Δτ_top = ' + rate), title);
+      const offsets = await rayOffsets();
+      check(kind + (load ? ' bends all rays' : ' keeps all rays straight'), offsets.length === 8 &&
+        offsets.every(d => load ? d > 1e-6 : d < 1e-9), JSON.stringify(offsets));
+    }
   } else if (i === 2) {
     for (const [k, row] of [[0, '120, 60, 30, 20, 15, 6, 2, 1'], [42, '162, 102, 72, 62, 57, 48, 44, 43']]) {
       await pressStop('[data-tick="' + k + '"]');
