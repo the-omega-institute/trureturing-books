@@ -204,7 +204,15 @@ $$
 - [删去三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route)，各轴只能看到本轴。原码 $0$ 与 $16$ 的输入轴 $0$ 相同，$P$ 将原轴 $2$ 送到输出轴 $0$，两者因而可区分。
 - [用交换两半各自的轴 $0$ 与轴 $1$ 的 $T_{01}$ 代替三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange)，轴 $2$ 仍然隔离。原码 $0$ 与 $4$ 的输入轴 $2$ 相同，$P$ 将原轴 $1$ 送到输出轴 $2$，两者因而可区分。
 
-前三个见证排除了从这组三种操作中删去任一项后仍能实现所有整字函数。要证明完整集合能表示任意有限元数的整字函数，还需要另给构造。
+::: {.theorem #thm-ch38-axis-routing-completeness title="三轴循环下的任意有限元整字函数完备性" lean="D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness.representable_with_cycle"}
+令字空间为 $W=(\mathbb F_4^2)^3$，$P(x_0,x_1,x_2)=(x_2,x_0,x_1)$ 作用于两半各自的轴。对任意有限 $n\ge 0$ 与任意函数 $f:W^n\to W$，允许任意固定字常量时，存在一个由 $\star$、$R$ 与 $P$ 构成的固定有限项，对每组输入都恰好计算 $f$。
+:::
+
+::: proof
+将第 $j$ 个输入 $u_j$ 展成 $P^r(u_j)$（$r=0,1,2$），共有 $3n$ 个临时输入。对输出轴 $k$，记临时赋值为 $v$，令 $D_k(v)_j$ 的第 $i$ 个轴对取自 $v_{k-i,j}$ 的第 $k$ 个轴对，轴编号模 $3$。这样 $D_k$ 只读取本轴，且对真实展开输入 $v_{r,j}=P^r(u_j)$ 有 $D_k(v)=u$。定义扩充函数的第 $k$ 个轴对为 $f(D_k(v))$ 的第 $k$ 个轴对。它在整个扩充输入域上逐轴局部，故由 [逐轴完备性](#thm-ch38-axis-term-completeness) 有一个仅含 $\star$、$R$ 和固定常量的项。把其每个临时变量替换为相应的 $P^r(u_j)$ 即得所需的项。$n=0$ 时输入族为空，任意输出字由一个固定常量给出。完整证明由 Lean 内核检查。
+:::
+
+结合上述三项删除反例，$\{\star,R,P\}$ 是任意固定字常量下的极小完备原语集。$T_{01}$ 使轴 $2$ 隔离，故仅以它替代 $P$ 不能实现全部函数。这里的完备性量化有限元固定字函数，字带增长、执行调度和通用机的实现是 §38.59 另行讨论的问题。
 
 六态机的两字指令表给出一个具体检验。输入是一枚状态字和一枚记号字，保留原码。令 $q=0,\ldots,5$、$s=0,\ldots,3$，四个记号依次为空白、位 0、位 1 和分隔符。每行同时比较下一状态和操作的两个完整字，停机行 $(5,0)$ 的输出为 $(0,13)$。
 

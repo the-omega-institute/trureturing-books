@@ -845,9 +845,9 @@ $$\Pr(X_{j+1}=X_j)=\frac{\operatorname{tr}((1-t)T+tT^2)}{48}=\frac{15}{512}-\fra
 对一般复密度态，门的位置会改变最少设置数。若先编码，再用原生门置换有向标签，与空参考臂干涉，三种设置足够；任意两种至多给出 15 个实线性方向，完整厄米矩阵有 16 个。若先让一臂的四个坐标通过门，再对两臂使用同一个 $W$ 读出，两种设置就足够。在对一切整数坐标均能整除的 32 枚门中，496 对不同设置里恰有 96 对满秩。上述最少次数要求各设置共用已知参考相位 $(3+4i)/5$，并保留完整输出。若允许逐设置改变参考相位，编码后分别取 $(3+4i)/5$ 和 $(5+12i)/13$，两种不同轴的旋子也可达到秩 16。**ARGUED / CERT** [两种门序的可观测秩与整除检验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410867119)
 
 **相位漂移时，可以把算术标记夹在两条实测读数之间。** 对同一个素数幂 $n$，令 $t=n/X$，四元数前两项为 $C=(1-t^2)/(1+t^2)$ 和 $V=2t/(1+t^2)$。记 $J=C^2$，目标信号为 $H=J(1-J)$。循环旋子把输出分成两组，每组概率恰为一半。第一组的条件端口差是 $(2J-1)\cos\phi$，第二组直接读出参考值 $\cos\phi$。这一分组只要求两坐标布居保持，允许退相干。每个 $n$ 独立制备两份，对两臂装置分别使用共同附加相移 $0$ 和 $\pi/2$。在每种相移下，记 $U$ 为两份都落入第一组且端口不同的**无条件**概率的两倍，$T$ 为第二组的对应量。令 $B=U_0+U_{\pi/2}-1/4$、$R=T_0+T_{\pi/2}-1/4$，则
-\[
+$$
 R=\frac{1-\mathbb E\cos(\phi_1-\phi_2)}4,\qquad B=H+(1-4H)R,\qquad B-R\le H\le B.
-\]
+$$
 同一对制备若经历相同漂移，便有 $B=H$。两份漂移的联合分布须在两种附加相移下相同，且每份制备的参考相位在各输出标签上共用。**MODEL / ARGUED / CERT** [条件独立、无条件计数与参考相位](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410867119)
 
 取第一份相位为零、第二份余弦为 $1-2J$，让漂移随素数幂变化。按实际冯·曼戈尔特质量平均，在 $X=4096$ 窗的模型期望上下界约为 $0.01915347$ 和 $0.02986227$，中间的理想值约为 $0.02064093$。固定单个 $n$ 可用 $(B-R)/(1-4R)$ 校准。先汇总再取商会受协方差影响，在 $4096$ 和 $65536$ 两窗分别低估约 $0.00063030$ 和 $0.00065320$。将两条实测界乘回同一窗口的原始质量，它们就夹住上文由冻结经典 RH 控制的同一个算术和。因而足够高的实测下界或足够低的实测上界，只要在全部充分大的实尺度达到平方根余项，都能应用前文的兰道判据。**ARGUED / CERT** [两窗区间、加权协方差与冻结输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410867119)
@@ -859,9 +859,9 @@ R=\frac{1-\mathbb E\cos(\phi_1-\phi_2)}4,\qquad B=H+(1-4H)R,\qquad B-R\le H\le B
 <a id="ou-octarcon-dephasing"></a>
 
 **八分弧元的 $56+8$ 分账，能读出多少方向信息？** 在[四坐标编码](#ou-quaternion-octant-frame)中，记 $W_s=(1,s_1,s_2,s_3)/\sqrt8$，$\rho=W\sigma W^\mathsf T$。观测者以强度 $\eta$ 将非对角项乘上 $1-\eta$。用投影 $P=WW^\mathsf T$ 检查输出是否仍在编码子空间，落在外部的概率恰为 $\eta/2$，对每个输入态都成立。另一个可观测量是两次独立测量得到相同卦限的概率。写 $d_s=\rho_{ss}$，符号正交性给出
-\[
+$$
 D=\sum_s d_s^2=\frac18+\frac12\sum_{i<j}(\operatorname{Re}\sigma_{ij})^2,\qquad \frac18\leq D\leq\frac5{16}.
-\]
+$$
 坐标态取下界，等幅四元数 $(1,1,1,1)/2$ 取上界。因而这类纯态经完全去相干后的线性熵 $1-D$ 从 $11/16$ 到 $7/8$。这个范围取决于实际制备。**MODEL / ARGUED / CERT** [两端取等的有理原胞态与解码后的密度矩阵](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7411553203)
 
 在《量子几何》§30.10 的根八分球，正走或倒走 $\mathbf e_1\to\mathbf e_2\to[1:1:1]\to\mathbf e_1$，曲率份额都是 $1/3$，贝里相位分别为 $-\pi/12$ 与 $+\pi/12$。用干涉仪把两种方向的相位分别编码为四元数的两个实坐标，第一根霍普夫轴对这两态给出相同读数。观察卦限符号 $s_1$ 却可在等先验下以 **$3/4$** 的最优单次成功率辨向，直至完全去相干。若先将参考相位转过四分之一圈，再作同样的去相干，保留完整输出时的最优成功率降为 $1/2+(1-\eta)/4$。在完全去相干处，两种设置分别给出 $3/4$ 与 $1/2$。这是同一个回路的方向信息如何依赖读出切面的例子。把相位转换为钟表时间还需要动力学标定。**MODEL / ARGUED / CERT** [带方向的两态、参考相位与精确谱](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7411553203)
@@ -877,9 +877,9 @@ D=\sum_s d_s^2=\frac18+\frac12\sum_{i<j}(\operatorname{Re}\sigma_{ij})^2,\qquad 
 **沿同一局部地址继续走，能保留根原胞的辨向率吗？** 在根八分球，枢轴 $[2:2:1]$ 的正、反贝里回路可用有理射线 $[7:\pm1:0:0]$ 制备，单次最优辨向率为 $16/25$。保留前三次切割实际产生的度量，将顶点列记为 $a,b,c$，在子胞内用同一个局部地址 $v=2a+2b+c$。对附录 G 的 64 个有序地址逐一计算，最低成功率约为 **0.50076889**，最高约为 **0.50719613**。两端各有两个地址取到。这里沿用前面的实相位参考、等先验和完整卦限记录。主动重新制备正交根胞会恢复根胞实验的数值。**MODEL / ARGUED / CERT** [继承度量、64 个地址和两端的精确比较](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412289930)
 
 更一般地，取 $v=m(a+b)+nc$，其中 $t=n/m>0$ 为有理数。令 $A=a\cdot a, B=b\cdot b,V=v\cdot v,N=n\det[a,b,c]$，则
-\[
+$$
 S=\sqrt{ABV}+(a\cdot b)\sqrt V+(b\cdot v)\sqrt A+(v\cdot a)\sqrt B,\qquad y=\tan|\beta|=N/S.
-\]
+$$
 归一化格拉姆行列式 $N^2/(ABV)$ 仍为有理数。对这 64 个地址，辨向率 $F=(1+y)^2/[2(1+y^2)]$ 对**每个正有理 $t$** 都是无理数。54 个地址有两个独立的平方类，已足以排除 $S$ 满足有理辨向率所要求的二次方程。另八个地址的两个锚点具有相同非平凡平方类，余下两个地址各有一根有理长度的锚。对这十种情况，取共轭后只需检验一元整系数多项式有无正有理根。这项结论固定了回路族、锚点列序和测量方式。**ARGUED / CERT** [平方类证明与例外地址的符号核验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412289930)
 
 有理制备仍能夹住同一个算术读数。令 $j=\lfloor 2^k y\rfloor$，分别以斜率 $j/2^k$ 和 $(j+1)/2^k$ 制备两条射线。它们的辨向率夹住 $F$，宽度至多为 $2^{-k}$。以同一素数幂窗口的原始冯·曼戈尔特质量加权，取 $k\ge\lceil(\log_2 X)/2\rceil$，两条界的总宽度为 $O(\sqrt X)$。例如 $X=4096$、地址 000 时，12 位制备给出的概率下界约为 $0.51207170$，理想值约为 $0.51219868$。固定地址的 $F(t)$ 随 $t$ 严格增加，其正窗核在 $\operatorname{Re}s>0$ 的梅林变换无零点，于是可在相同主项上应用仓库冻结经典 RH 的余项和兰道单侧判据。这里衡量的是方向识别；把概率换算成固有时仍需物理标定。**ARGUED / CERT** [有理制备、逐素数分母与两个窗口的复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412289930)
@@ -931,10 +931,10 @@ S=\sqrt{ABV}+(a\cdot b)\sqrt V+(b\cdot v)\sqrt A+(v\cdot a)\sqrt B,\qquad y=\tan
 <a id="ou-octarcon-paired-depth-signal"></a>
 
 **怎样把深层原胞的微弱方向信号从素数计数本身的波动中读出来？** 沿[佩尔回返原胞](#ou-octarcon-pell-frames)，设成功率 $F_r(t)=1/2+b_r(t)$，$t=n/X$，$r$ 为连续保留第三角的次数。把成功率乘以原始冯·曼戈尔特权后，扣去**同一窗口实际总质量** $[\psi(GX)-\psi(X)]/2$。余下的正是方向优势的加权和。若扣去平滑背景 $(G-1)X/2$，在 $X=4096$ 一窗就会额外留下约 $-14.30018592$ 的背景偏差。由仓库冻结经典 RH 对切比雪夫函数的界，对方向优势在自身主项处有
-\[
+$$
 \left|\sum_{X<n\le GX}\Lambda(n)b_r(n/X)-X\int_1^G b_r(t)\,dt\right|
 =O\!\left(r^{-3}\sqrt X\log^2(2X)\right).
-\]
+$$
 这里 $b_r$ 和它在窗口内的导数同时按 $r^{-3}$ 衰减。对每个窗口固定所选帧，该式允许不同窗口使用不同深度。**ARGUED / CERT** [同源扣除、分部求和与两窗原始读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7414917225)
 
 所选深度也可进入单侧判据。若所有充分大的实数 $X$ 都取 $r(X)\ge cX^\epsilon$，$c,\epsilon>0$，则 $r^3 b_r(t)$ 连同一阶导数以 $O(1/r)$ 趋近 $t/(24\sqrt6)$。在深度自己的主项处，归一化方向信号只要有平方根乘对数平方的单侧余项，便可转移到这一固定极限权。每次转移把已有的素数余项幂指数 $q$ 改进为 $\max(1/2,q-\epsilon)$。固定权的梅林乘子在右半平面无零点，有限次使用兰道判据与截断显式公式即可到达临界线。**ARGUED** [变深度估计、非负性与指数迭代](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7414917225)

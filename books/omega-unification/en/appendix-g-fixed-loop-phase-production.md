@@ -808,7 +808,7 @@ If the calibrated $t$ is below $L^3$, use the common reference local weights. Th
 
 The registered heap gives the normal numerator $n(q)=[-s+b,q,1]$ for a unit endpoint $q=(a,b)$ with $s=|b|$. Its first slot depends on the endpoint. In the real-ray or Choi encoding, take the regular endpoints $q_A=(4/5,3/5,0,0)$ and $q_B=(4/5,9/25,12/25,0)$. Their dot product is $107/125$. The normal rays have representatives $(-1,7,0,0)$ and $(-5,21,28,0)$ with normalized dot product $76/125$. Their squared trace distance is $9849/15625$, higher than the endpoint value $4176/15625$. Contractivity rules out a fixed deterministic channel that maps one unknown endpoint copy to its normal on the full chart. [Registered Gauss normal](appendix-a-actual-body-transport.md#ou-normal-clock-selection)
 
-The required number of endpoint copies also grows near the collapsed tip. For $0<s<1/sqrt2$ and a unit imaginary $v$, use endpoints $sqrt{1-s^2}pm sv$. Their dot product is $1-2s^2$, so $k$ copies have trace distance at most $2ssqrt{k}$. The same heap formula gives normal representatives proportional to $exp(pm(3pi/4-arcsin s)v)$. Their dot product is $-2ssqrt{1-s^2}$ and their trace distance is $1-2s^2$. A channel producing either normal with trace-distance error at most $e$ therefore needs $2ssqrt{k}ge1-2s^2-2e$. For fixed $e<1/2$ this gives $k=Omega(s^{-2})$ as $s	o0$. The bound concerns copy-only access to an unknown endpoint over this chart. A repeatable shutter instrument supplies a different input.
+The required number of endpoint copies also grows near the collapsed tip. For $0<s<1/\sqrt2$ and a unit imaginary $v$, use endpoints $\sqrt{1-s^2}\pm sv$. Their dot product is $1-2s^2$, so $k$ copies have trace distance at most $2s\sqrt{k}$. The same heap formula gives normal representatives proportional to $\exp(\pm(3\pi/4-\arcsin s)v)$. Their dot product is $-2s\sqrt{1-s^2}$ and their trace distance is $1-2s^2$. A channel producing either normal with trace-distance error at most $e$ therefore needs $2s\sqrt{k}\ge1-2s^2-2e$. For fixed $e<1/2$ this gives $k=\Omega(s^{-2})$ as $s\to0$. The bound concerns copy-only access to an unknown endpoint over this chart. A repeatable shutter instrument supplies a different input.
 
 ### A forward qubit process for the shutter normal
 
@@ -820,7 +820,7 @@ When that channel acts coherently on every reachable probe and reference state, 
 
 Supply independent copies of the actual encoded endpoint $J(q_i)$ at a chosen common shutter, conditional on the route and retained mark. Here $q_i$ is the normalized spinor in the regular body chart. The controller knows the two candidate rays and the two target conditional gate-word laws $\boldsymbol w_2,\boldsymbol w_3$. For an arbitrary calibrated joint measurement set
 $$
-c=|\langle J(q_2),J(q_3)\rangle|,qquad F_w=\sum_j\sqrt{w_{2j}w_{3j}}.
+c=|\langle J(q_2),J(q_3)\rangle|,\qquad F_w=\sum_j\sqrt{w_{2j}w_{3j}}.
 $$
 For $0<c,F_w<1$, the exact minimum number of copies at this shutter is $\lceil\log(F_w)/\log(c)\rceil$. If the laws agree, use their common law directly.
 
@@ -836,7 +836,7 @@ These matrices are positive semidefinite. Their sum is the input Gram matrix, wh
 
 For adaptive use of copies, let $c_*>0$ be a lower bound on the absolute overlap of the two endpoint rays at every allowed common shutter. Let $Q$ be the number of copies, with the next request and its shutter chosen by a classical record. Compare the two record-and-memory states at each request. On a classical history $h$, appending the fresh copy multiplies that block's subnormalized square-root fidelity by the corresponding overlap $c_h\ge c_*$. The sum of the fidelities of currently requesting blocks is at most $\sqrt{\Pr_2(Q\ge j)\Pr_3(Q\ge j)}$ at request $j$, by bounding each block by the geometric mean of its two trace masses and applying Cauchy–Schwarz. Between requests the common operations can only increase fidelity. With $m$ allowed copies the total remaining fidelity is at least $c_*^m$. For almost-sure termination, first impose a finite execution horizon and append a timeout outcome. Summing the possible fidelity losses and taking the limit gives
 $$
-1-F_w\ le\ (1-c_*)\sum_{j\ge1}\sqrt{\Pr_2(Q\ge j)\Pr_3(Q\ge j)}
+1-F_w\ \le\ (1-c_*)\sum_{j\ge1}\sqrt{\Pr_2(Q\ge j)\Pr_3(Q\ge j)}
 \ \le\ (1-c_*)\sqrt{\mathbb E_2 Q\,\mathbb E_3 Q}.
 $$
 This bound allows quantum memory between the classically announced requests.

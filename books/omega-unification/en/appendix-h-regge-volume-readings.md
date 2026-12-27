@@ -8,21 +8,18 @@ Which rate moments and curvature signs can volume means determine? Starting from
 
 $$
 f_\pm(v)=\frac{v^{k-1}e^{-(b+x_1+h^2)v}}3\bigl(2e^{\mp u}+e^{-du^2\pm2u}\bigr),\qquad u=h\sqrt v,\quad d=(x_2-x_1)/h^2 .
-
 $$
 
 On each compact subinterval of $b>-\min(x_1,x_2)-h^2$, exponential decay controls every volume moment, and $k>0$ ensures integrability near zero. Write $Z_\pm=\int f_\pm$, $p_\pm=f_\pm/Z_\pm$, $L=\log(Z_+/Z_-)$, and $D=L'=m_--m_+$. Then
 
 $$
 m_\pm'=-\operatorname{Var}_\pm(V),\qquad D'=\operatorname{Var}_+(V)-\operatorname{Var}_-(V).
-
 $$
 
 Set $r=f_+/f_-$ and $E=e^{du^2}$. After canceling the common radial weight, the derivative of $\log r$ in $u$ has the sign of $G(u)=\cosh(3u)-2du\sinh(3u)-2E+E^{-1}$. If $d\le0$, then $G>0$. For $d>0$, write $G(u)=\sum_{n\ge1}9^na_nu^{2n}/(2n)!$, where
 
 $$
 a_n=1-\frac{4dn}{3}-(2-(-1)^n)c_n,\qquad c_n=\frac{(2n)!d^n}{9^n n!}.
-
 $$
 
 For $d\ge1/2$, $a_1=1-2d\le0$ and all later coefficients are negative. When the density ratio is monotone, $D$ has the opposite sign to its direction of change, since $(Z_+/Z_-)'=-\operatorname{Cov}_{p_-}(V,r)$. The covariance sign follows by taking the product of differences of two independent samples.
@@ -33,7 +30,6 @@ If $D(b)=0$, the zeroth and first moments of $q=p_+-p_-$ both vanish. Its sign f
 
 $$
 D'(b)=\int (v-v_1)(v-v_2)q(v)\,dv<0 .
-
 $$
 
 As $b\downarrow-x_1-h^2$, the positive branch has finite limiting moments. The negative partition function diverges because its slow component contains $e^{h\sqrt v}$, and its normalized mass escapes every bounded volume interval. Thus $D>0$ near the left endpoint. The cubic term below gives $D<0$ at large $b$. Continuity gives a crossing, and every zero is strictly downward, so there is exactly one.
@@ -43,14 +39,12 @@ Write $\tau=(b+x_1+h^2)/h^2$, $z=\tau^{-1/2}$, and $e=1/2-d$. Let $Q_\pm$ be the
 $$
 h^2D=\tau^{-5/2}F(e,t),\quad t=\tau^{-1},\qquad F(e,t)=-A e+B t+O(e t+t^2),\qquad
 A=\frac{2\Gamma(k+3/2)}{\Gamma(k)},\quad B=\frac{5\Gamma(k+5/2)}{18\Gamma(k)} .
-
 $$
 
 Here $F$ is analytic and $\partial_tF=B+O(e+t)$. The implicit function theorem gives $t_*=(A/B)e+O(e^2)>0$. By uniqueness it corresponds to $b_*$, where the product-rule term proportional to $F$ vanishes. Therefore
 
 $$
 e\tau_*=\frac{5(k+3/2)}{36}+O(e),\qquad h^4\bigl(\operatorname{Var}_--\operatorname{Var}_+\bigr)(b_*)=B\,\tau_*^{-9/2}(1+O(e)).
-
 $$
 
 If each reported mean has error at most $\epsilon$, subtraction has operator norm $2$ in the maximum norm. Put $\delta=(\operatorname{Var}_--\operatorname{Var}_+)(b_*)$. The inverse map has local gain $1/\delta$ at the root. In a neighborhood where $D'<-\delta/2$, reported equality locates the root to within $4\epsilon/\delta$. At the exact root, separate variance reports determine the branch if each absolute error is smaller than $\delta/2$. At $\delta/2$ the two report intervals share their midpoint.

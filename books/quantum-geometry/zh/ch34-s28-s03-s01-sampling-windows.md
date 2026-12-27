@@ -110,21 +110,21 @@ RH 成立，当且仅当对每个实数 $\eta>0$ 和每个自然数 $A$，都存
 正向蕴含中，[@thm-ch31-quartic-mass-log] 对充分大的 $k$ 给出 $M(k^3,k^4)<k^{-3}+\ln k$，可由 $k^\eta$ 控制。反过来，若有实部 $\beta>1/2$ 的零点，取 $\eta=4(\beta-1/2)$。[@thm-ch31-quartic-mass-zero] 以损失 $\varepsilon=\eta$ 给出最终下界 $k^{3\eta}$，与任意晚整数块上的上界矛盾。由临界带的反射对称性得到 RH。完整证明由 Lean 内核检查。
 :::
 
-参考库与本书共同使用的外部 Lean 环境还给出了同一宿主的有限检验。在 `samples Y Z` 中，依次枚举 $0\le n\le\lfloor\sqrt{\sqrt Z}\rfloor$，保留窗内的 $n^4$ 并加入两端，得到上述有限集。固定 $b>1$，对每个 $\kappa>0$，先选 $\varepsilon>0$ 及实常数 $e_D,e_L,K,c_{HH},e_K$，满足 $(e_D+e_L+7)\varepsilon\le\kappa$。此后对任意起点下界取一个更晚的窗。窗中每个采样点 $t$ 可选自己的框架、宿主 $H$ 和有限集 $T$，要求该点的 `EAtH`（模一特征标，系数 $4$）与 `CoreAtH` 使用同一个 $H,T$。`of_unit_family` 从 `FamilyClassConnected ((GChi PChar.one).cls b)` 导出这些数据，`rh_of_finite_hosts` 由它们推出 RH。每个窗的检验点有限；给定每一组固定损失后，算术假设仍须提供任意晚的窗口及其见证。[同一宿主的逐点比较](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061455789) · [有限采样与宿主推论的内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061515678)
+下面几段说明参考库的算术如何接到本节的冻结判据。这些衔接按手工推导陈述：用来衔接的 Lean 模块既未在 `trureturing` 冻结，也未以可供引用的固定版本归档，本书不把它们计为 Lean 验证。同一宿主的条件也可以只在有限个点上检验。在 `samples Y Z` 中，依次枚举 $0\le n\le\lfloor\sqrt{\sqrt Z}\rfloor$，保留窗内的 $n^4$ 并加入两端，得到上述有限集。固定 $b>1$，对每个 $\kappa>0$，先选 $\varepsilon>0$ 及实常数 $e_D,e_L,K,c_{HH},e_K$，满足 $(e_D+e_L+7)\varepsilon\le\kappa$。此后对任意起点下界取一个更晚的窗。窗中每个采样点 $t$ 可选自己的框架、宿主 $H$ 和有限集 $T$，要求该点的 `EAtH`（模一特征标，系数 $4$）与 `CoreAtH` 使用同一个 $H,T$。`of_unit_family` 从 `FamilyClassConnected ((GChi PChar.one).cls b)` 导出这些数据，`rh_of_finite_hosts` 由它们推出 RH。每个窗的检验点有限；给定每一组固定损失后，算术假设仍须提供任意晚的窗口及其见证。
 
-在 $b=3/2$ 的模一设计中，原构造取 $C_{\mathrm{abs}}=2$、$C_0=3$，并指定 $e_D=2$、$e_L=0$。接口 `TopG` 只记录两个指数的存在性。Lean 4.33.1 的证明从原始伽罗瓦行出发，在应用设计定理时用 `BookDesignIntegerBlocks.of_design` 保留这两个指定值，得到无额外假设的 `BookFixedReference.unit_family`。其推论 `BookFixedReference.fixed_integer_blocks` 给出某个 $\varepsilon_1>0$。对每个 $0<\varepsilon<\varepsilon_1$，先固定 $K,c_{HH},e_K$，再对每个自然数下界 $A$ 取得 $k\ge\max\{A,2\}$。对所有 $k^3\le n\le k^4$ 的自然数 $n$，`EAtH` 与 `CoreAtH` 在 $x=n^4$ 处共用同一宿主和有限集。比较所得幂指数为 $1/2+(2+0+7)\varepsilon=1/2+9\varepsilon$。给定 $\kappa>0$，取足够小的 $\varepsilon$ 使 $9\varepsilon\le\kappa$，便满足 [@thm-ch31-quartic-integer-blocks] 的条件。[固定指数的原设计](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061662378) · [从伽罗瓦行取得固定指数整数块的内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7064831569)
+在 $b=3/2$ 的模一设计中，原构造取 $C_{\mathrm{abs}}=2$、$C_0=3$，并指定 $e_D=2$、$e_L=0$。接口 `TopG` 只记录两个指数的存在性。参考证明从原始伽罗瓦行出发，在应用设计定理时用 `BookDesignIntegerBlocks.of_design` 保留这两个指定值，得到无额外假设的 `BookFixedReference.unit_family`。其推论 `BookFixedReference.fixed_integer_blocks` 给出某个 $\varepsilon_1>0$。对每个 $0<\varepsilon<\varepsilon_1$，先固定 $K,c_{HH},e_K$，再对每个自然数下界 $A$ 取得 $k\ge\max\{A,2\}$。对所有 $k^3\le n\le k^4$ 的自然数 $n$，`EAtH` 与 `CoreAtH` 在 $x=n^4$ 处共用同一宿主和有限集。比较所得幂指数为 $1/2+(2+0+7)\varepsilon=1/2+9\varepsilon$。给定 $\kappa>0$，取足够小的 $\varepsilon$ 使 $9\varepsilon\le\kappa$，便满足 [@thm-ch31-quartic-integer-blocks] 的条件。
 
 Alpöge 原证明的声明是 `riemannHypothesis : RiemannHypothesis`，其右端为 Mathlib 的定义。Sutherland 公布的审计日志列出该声明的三个公理 `propext`、`Classical.choice`、`Quot.sound`。本节参考算术模块所钉的 `ddf1d5f8` 与登记公开核验的 `6977b88c` 有相同的 `src` 源码树、Lean 工具链与 Lake 锁文件。[原证明公理审计](https://math.mit.edu/~drew/grh/audit.log) · [公开核验文件](https://math.mit.edu/~drew/grh/)
 
 2026 年 11 月 21 日，Lean 与 Mathlib 社群发表了由 Lean FRO 和 Mathlib Initiative 背书的联合声明，认证 Alpöge 对经典黎曼假设的命题与证明均正确。两种独立工具 `comparator` 和 `con-leche --compare` 均确认库中所证命题与仅导入 Mathlib 时陈述的 `RiemannHypothesis` 完全一致。[Lean 与 Mathlib 社群联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-整数块路线的局部模块 `DesignIntegerBlocks` 和 `RawDesignIntegerBlocks` 各有定向重放。在 Lean 4.35.0 中，`BookNativeDesign.rh_of_unit_design` 以平滑扭曲设计的存在性、两个族类包含关系和九项闭合估计为输入。模一特征标的族类给出 `HypV`。`topDesWin` 的构造保留给定的 $e_D,e_L$。给定目标损失 $\kappa>0$，先取充分小的 $\varepsilon>0$ 使 $(e_D+e_L+7)\varepsilon\le\kappa$，再取 $k$ 达到比较估计 `core_gm` 的起点。于是块内每个 $n^4\ge k$ 都处于估计范围内，[@thm-ch31-quartic-integer-blocks] 即给出 RH。[设计条件与冻结整数块判据的内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7064767463)
+在整数块路线中，条件定理 `BookNativeDesign.rh_of_unit_design` 以平滑扭曲设计的存在性、两个族类包含关系和九项闭合估计为输入。模一特征标的族类给出 `HypV`。`topDesWin` 的构造保留给定的 $e_D,e_L$。给定目标损失 $\kappa>0$，先取充分小的 $\varepsilon>0$ 使 $(e_D+e_L+7)\varepsilon\le\kappa$，再取 $k$ 达到比较估计 `core_gm` 的起点。于是块内每个 $n^4\ge k$ 都处于估计范围内，[@thm-ch31-quartic-integer-blocks] 即给出 RH。
 
-在同一 Lean 4.35.0 环境中，设 `C` 为族类。算术构造把有理矩阵有限群的 Minkowski 整除界 `minkowski_bound_rat` 代入 `MinkDiv → DesignChoices C 3 cT`，得到所需的族选择。薄尺度估计 `GlobalTheory.ThinScaleLiterature.litThin` 给出 `chosenThin_closed`。若另有两个在 `C` 上闭合的条件，即每个族 `Fm` 的尺寸估计 `cT ε Fm.CYL ≤ Fm.CTu → TuSize Fm` 和特征标条件 `ChosenProviso Fm 3`，则 `designExists_of_choices` 给出 `DesignExists C 3`。
+设 `C` 为族类。算术构造把有理矩阵有限群的 Minkowski 整除界 `minkowski_bound_rat` 代入 `MinkDiv → DesignChoices C 3 cT`，得到所需的族选择。薄尺度估计 `GlobalTheory.ThinScaleLiterature.litThin` 给出 `chosenThin_closed`。若另有两个在 `C` 上闭合的条件，即每个族 `Fm` 的尺寸估计 `cT ε Fm.CYL ≤ Fm.CTu → TuSize Fm` 和特征标条件 `ChosenProviso Fm 3`，则 `designExists_of_choices` 给出 `DesignExists C 3`。
 
-具体应用取决于族类。`BookNativeRawDesign.arithmetic_design_of_reference_choice` 把原库在 `GlobalTheory.EX.DC.WithTw 𝒜` 上的扭曲选择提升到 `WithTw (WithSm (Enriched 𝒜))`，并在上述两个条件对该增广族类闭合时得到其设计存在性。`BookNativeRawDesign.rh_of_arithmetic_choices` 则以 `C = WithTw (WithSm 𝒞')` 上的选择和相应的两个闭合条件为输入，取 $C_{\mathrm{abs}}=2,C_0=3,e_D=2,e_L=0$。加上两个族类包含关系和九项闭合估计，冻结的整数块判据即给出 RH。[算术选择、薄尺度估计与两条条件定理的内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7065062798)
+具体应用取决于族类。`BookNativeRawDesign.arithmetic_design_of_reference_choice` 把原库在 `GlobalTheory.EX.DC.WithTw 𝒜` 上的扭曲选择提升到 `WithTw (WithSm (Enriched 𝒜))`，并在上述两个条件对该增广族类闭合时得到其设计存在性。`BookNativeRawDesign.rh_of_arithmetic_choices` 则以 `C = WithTw (WithSm 𝒞')` 上的选择和相应的两个闭合条件为输入，取 $C_{\mathrm{abs}}=2,C_0=3,e_D=2,e_L=0$。加上两个族类包含关系和九项闭合估计，冻结的整数块判据即给出 RH。
 
-对参考族，特征标条件中的格秩输入可以写成一次维数计数。外部 Lean 4.35.0 研究源码中的 `BookNativeLowestSpace.rank_iff_eventual_dimension` 给出如下等价。对每个参考族 `Fm`，`RankTiesF Fm` 成立，当且仅当存在一个实数门槛 $x_0$，使每个 $x\ge x_0$、每个指标 $i\in\mathrm{Fm.Ix}(x)$ 和相应数据 $D=\mathrm{Fm.D}(x,i)$ 的每个字 $u$ 都满足
+对参考族，特征标条件中的格秩输入可以写成一次维数计数。`BookNativeLowestSpace.rank_iff_eventual_dimension` 把它写成如下等价。对每个参考族 `Fm`，`RankTiesF Fm` 成立，当且仅当存在一个实数门槛 $x_0$，使每个 $x\ge x_0$、每个指标 $i\in\mathrm{Fm.Ix}(x)$ 和相应数据 $D=\mathrm{Fm.D}(x,i)$ 的每个字 $u$ 都满足
 
 $$
 \dim_{\mathbb C}\mu_0(D,u)
@@ -134,23 +134,23 @@ $$
 
 左边是最低空间的复维数。右边把零层类的个数乘以各 $\rho$ 处的局部因子。参考数据保证两个宿主素数和 $u$ 的层素数都在宿主的全实域中完全分裂。从秩条件出发，把其门槛增至 $\max\{x_0,3,x_1+1\}$（$x_1=\mathrm{Fm.x1}$），便同时得到 `GBig` 和层数据。此时各列的稳定子平凡，秩条件即给出所列等式。反过来，若等式在某一门槛后成立，在该门槛上配合已知分裂即可恢复秩条件。
 
-局部定理 `BookNativeLowestSpace.design_of_lowest_dimension` 接受原扭曲族类上的算术选择，并要求三个条件在增广族类 `WithTw (WithSm (Enriched 𝒜))` 上闭合，即上文的尺寸条件、对每个 $x>x_1$ 和每个指标成立的类数公式 `ClassNumberFormula₂`，以及上述最终维数等式。它们给出该族类在参数 $3$ 的设计存在性。[最低空间秩等价与条件设计的源码及内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7065658421)
+局部定理 `BookNativeLowestSpace.design_of_lowest_dimension` 接受原扭曲族类上的算术选择，并要求三个条件在增广族类 `WithTw (WithSm (Enriched 𝒜))` 上闭合，即上文的尺寸条件、对每个 $x>x_1$ 和每个指标成立的类数公式 `ClassNumberFormula₂`，以及上述最终维数等式。它们给出该族类在参数 $3$ 的设计存在性。
 
-在外部 Lean 4.35.0 的格论构造中，对任意数据 `D : D7` 和层 `Lv : LevelData D`，`GlobalTheory.ColClassNumber.classNumber_all` 用自对偶上格和稳定子层指数公式证明 `ClassNumberFormula₂ D Lv`。公式中的计数等式在其大素数与分裂条件下成立。给定 `TwistSelection 𝒜`，`tied_families_of_choice_alt` 直接给出第二陈类相容性，`second_chern_linked_closed_rank_ties` 再给出闭合的格秩条件。这一步由扭曲选择本身提供所需数据，无须另设 `Duty` 假设。
+在格论构造中，对任意数据 `D : D7` 和层 `Lv : LevelData D`，`GlobalTheory.ColClassNumber.classNumber_all` 用自对偶上格和稳定子层指数公式证明 `ClassNumberFormula₂ D Lv`。公式中的计数等式在其大素数与分裂条件下成立。给定 `TwistSelection 𝒜`，`tied_families_of_choice_alt` 直接给出第二陈类相容性，`second_chern_linked_closed_rank_ties` 再给出闭合的格秩条件。这一步由扭曲选择本身提供所需数据，无须另设 `Duty` 假设。
 
-于是 `BookNativeClosedLattice.design_from_twist_selection` 只用原扭曲族类上的选择提供者、上述在增广族类上闭合且带族门槛的尺寸估计 `cT ε Fm.CYL ≤ Fm.CTu → TuSize Fm`，以及 `TwistSelection 𝒜`，便得到 `DesignExists (WithTw (WithSm (Enriched 𝒜))) 3`。取 $C_0=3$、令设计的底类 $\mathcal C'$ 为 `Enriched 𝒜`，便得到上文原生 RH 定理所需的设计。该定理还使用两个族类包含关系和九项闭合估计，最后应用本书冻结的整数块判据。[从扭曲选择构造设计的研究源码与内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7065978544)
+于是 `BookNativeClosedLattice.design_from_twist_selection` 只用原扭曲族类上的选择提供者、上述在增广族类上闭合且带族门槛的尺寸估计 `cT ε Fm.CYL ≤ Fm.CTu → TuSize Fm`，以及 `TwistSelection 𝒜`，便得到 `DesignExists (WithTw (WithSm (Enriched 𝒜))) 3`。取 $C_0=3$、令设计的底类 $\mathcal C'$ 为 `Enriched 𝒜`，便得到上文 RH 条件定理所需的设计。该定理还使用两个族类包含关系和九项闭合估计，最后应用本书冻结的整数块判据。
 
-模一特化将这两个包含关系化为投影。给定底类 $B$，取 $\mathcal A$ 为 $B$ 与窗指数 $3/2$ 的模一族类的交。从 `Enriched 𝒜` 取出 $\mathcal A$ 的两个分量，便分别得到 $B$ 和模一族条件。`BookUnitDesignConnection.twist_selection_iff` 还给出扭曲选择存在的等价条件。对 $\mathcal A$ 的每个族 `Fm`，存在属于该族的实数门槛 $x_0$，使每个满足 $x>x_1$、$x\ge x_0$ 的尺度和每个指标 $i$ 都有一份 `ExtraDataRecursive` 记录。反向证明对每个这样的指标选一份记录，组成该族的扭曲选择。[模一族的投影与逐族递归记录](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7066410252)
+模一特化将这两个包含关系化为投影。给定底类 $B$，取 $\mathcal A$ 为 $B$ 与窗指数 $3/2$ 的模一族类的交。从 `Enriched 𝒜` 取出 $\mathcal A$ 的两个分量，便分别得到 $B$ 和模一族条件。`BookUnitDesignConnection.twist_selection_iff` 还给出扭曲选择存在的等价条件。对 $\mathcal A$ 的每个族 `Fm`，存在属于该族的实数门槛 $x_0$，使每个满足 $x>x_1$、$x\ge x_0$ 的尺度和每个指标 $i$ 都有一份 `ExtraDataRecursive` 记录。反向证明对每个这样的指标选一份记录，组成该族的扭曲选择。
 
-原库的 `UpperTheory.Top.designS` 已在 Lean 4.35.0 中重放。在 `BookUnitKits.rh_of_unit_kits` 中，底类 `Linked Q` 要求存在参数 $\kappa$，使该族既与 $\kappa$ 相连，又满足 $Q(\kappa)$ 对应的点类条件。在模一特化下，`designS` 把逐点算术条件 `KitCPW` 与已证的 Minkowski 整除界合起来，给出原扭曲族类上的选择。这个原生 RH 入口仍使用四组输入，即模一的 `KitCPW`、增广平滑扭曲族类上带门槛的闭合尺寸估计、相连模一族的最终递归记录，以及 `Des (Linked Q) 3` 上的九项闭合估计。`UpperTheory.Top.kitS` 又可从模一窗口的宿主条件 `DC.HostWW` 和逐指标的算术对象条件 `ObjCP` 构造所需的 `KitCPW`。[从逐点条件构造选择](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7066607957) · [从窗口宿主和算术对象构造逐点条件](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7067228472)
+原库提供构造 `UpperTheory.Top.designS`。在 `BookUnitKits.rh_of_unit_kits` 中，底类 `Linked Q` 要求存在参数 $\kappa$，使该族既与 $\kappa$ 相连，又满足 $Q(\kappa)$ 对应的点类条件。在模一特化下，`designS` 把逐点算术条件 `KitCPW` 与已证的 Minkowski 整除界合起来，给出原扭曲族类上的选择。这条 RH 条件定理仍使用四组输入，即模一的 `KitCPW`、增广平滑扭曲族类上带门槛的闭合尺寸估计、相连模一族的最终递归记录，以及 `Des (Linked Q) 3` 上的九项闭合估计。`UpperTheory.Top.kitS` 又可从模一窗口的宿主条件 `DC.HostWW` 和逐指标的算术对象条件 `ObjCP` 构造所需的 `KitCPW`。
 
-对模一窗口，`UpperTheory.Top.hostWW` 从窗口的存在条件 `DC.HostExQW`、算术对象的存在性和闭合权重估计 `DC.WClosed` 构造 `DC.HostWW`。这里的算术对象可由上文的 `ObjCP` 提供。在 Lean 4.35.0 原生移植中，对每个族类，`signs_closed` 给出族参数 `Fm.GK.La` 为正、`Fm.cX.Ce` 非负的闭合条件，`family_log_bound_closed` 给出该族的窗口对数界。`Closed.and` 合并两者的门槛，得到同时适用的估计。[模一窗口宿主的输入](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7067345972) · [符号与窗口对数界的内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7068431330)
+对模一窗口，`UpperTheory.Top.hostWW` 从窗口的存在条件 `DC.HostExQW`、算术对象的存在性和闭合权重估计 `DC.WClosed` 构造 `DC.HostWW`。这里的算术对象可由上文的 `ObjCP` 提供。对每个族类，`signs_closed` 给出族参数 `Fm.GK.La` 为正、`Fm.cX.Ce` 非负的闭合条件，`family_log_bound_closed` 给出该族的窗口对数界。`Closed.and` 合并两者的门槛，得到同时适用的估计。
 
-原生定理 `GlobalTheory.EX.G4.w_of` 把逐族第一定理估计、$\mathrm{La}>0$ 和窗口对数界合起来，为该族给出一个门槛 $x_0$。在每个 $x\ge x_0$ 的尺度上，该族的每个指标都有一个权重向量。于是，`BookRangeOneWeights.closed_weights_of_range_one` 只需范围一的统一估计就能推出 `DC.WClosed`。具体地，存在 $T_0>0$ 以及函数 $T_2,C$，使每个 $C_0\ge T_0$ 都满足 $T_2(C_0)>0$、$C(C_0)>0$，且对所有 $CH\ge T_2(C_0)$ 和每个 `D : D7`，都有 `flipOneThree.Conclusion2 D C₀ CH (C C₀)`。Lean 4.33.1 参考证明中的 `GlobalTheory.EX.RangeOne.rangeOne_abs` 给出这项估计。原生入口 `BookRangeOneWeights.rh_of_unit_range_one` 以它为前提，还用到宿主存在性、算术对象、闭合的规模界、在所有充分晚的尺度上提供的递归记录，以及九项联结估计。[从范围一估计构造权重的内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7068577494)
+定理 `GlobalTheory.EX.G4.w_of` 把逐族第一定理估计、$\mathrm{La}>0$ 和窗口对数界合起来，为该族给出一个门槛 $x_0$。在每个 $x\ge x_0$ 的尺度上，该族的每个指标都有一个权重向量。于是，`BookRangeOneWeights.closed_weights_of_range_one` 只需范围一的统一估计就能推出 `DC.WClosed`。具体地，存在 $T_0>0$ 以及函数 $T_2,C$，使每个 $C_0\ge T_0$ 都满足 $T_2(C_0)>0$、$C(C_0)>0$，且对所有 $CH\ge T_2(C_0)$ 和每个 `D : D7`，都有 `flipOneThree.Conclusion2 D C₀ CH (C C₀)`。Lean 4.33.1 参考证明中的 `GlobalTheory.EX.RangeOne.rangeOne_abs` 给出这项估计。条件定理 `BookRangeOneWeights.rh_of_unit_range_one` 以它为前提，还用到宿主存在性、算术对象、闭合的规模界、在所有充分晚的尺度上提供的递归记录，以及九项联结估计。
 
-原库和本书的整数块路线共用原始伽罗瓦行。原库先证明 `EveryCharacter`，即所有正整数模的狄利克雷特征标在 $\operatorname{Re}(s)>1/2$ 的 $L$ 函数非消失性（主特征标除去 $s=1$），再由 `rh_of_every` 得到 RH。本书从该算术行取出模一族，再由 `BookIntegerHostBlocks.of_reference` 得到整数块。其算术模块只向这一论证提供 `TopG`。在参考库的 Lean 4.33.1 环境中，`leanchecker` 已分别重放算术模块、最终结论模块与独立审计模块。审计文件 `IntegerBlockAudit.lean` 确认声明 `BookReference.riemannHypothesis_via_integer_blocks` 的类型为 Mathlib 的 `RiemannHypothesis`，其闭合证明项由 `UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter` 经 `BookReference.integer_blocks_of_row` 送入 `BookIntegerHostBlocks.rh_of_blocks` 复合而成。[原库从全体特征标推出 RH 的声明](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Supplements/Kernels/MainTheorems.lean#L7-L9)
+原库和本书的整数块路线共用原始伽罗瓦行。原库先证明 `EveryCharacter`，即所有正整数模的狄利克雷特征标在 $\operatorname{Re}(s)>1/2$ 的 $L$ 函数非消失性（主特征标除去 $s=1$），再由 `rh_of_every` 得到 RH。本书从该算术行取出模一族，再由 `BookIntegerHostBlocks.of_reference` 得到整数块。其算术模块只向这一论证提供 `TopG`。按这条衔接，`UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter` 经 `BookReference.integer_blocks_of_row` 送入 `BookIntegerHostBlocks.rh_of_blocks`，得到 Mathlib 的 `RiemannHypothesis`。[原库从全体特征标推出 RH 的声明](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Supplements/Kernels/MainTheorems.lean#L7-L9)
 
-在 Lean 4.33.1 中，本书引用已由多方重放的参考算术，模一整数块路线由此给出无附加假设的 RH 证明。上文所列的算术输入属于 Lean 4.35.0 原生移植的条件定理。该闭合声明的公理仅为 `propext`、`Classical.choice` 和 `Quot.sound`，入口未导入原库的 `Main` 与 `MainConclusion`。本节四次幂窗口判据的冻结声明来自书库所引的 Lean 4.35 环境。[参考证明的公开重放](https://github.com/the-omega-institute/riemann-hypothesis/blob/1ef6c4e2e944fb2784ecf3168a84810bf50ca6db/README.md#public-kernel-replay-results) · [完整整数块证明与内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7063096204)
+参考算术已由多方独立重放。借助它，上文的模一整数块路线无须附加假设即可推出 RH；上文所列的算术输入是其中条件定理的前提。本节四次幂窗口判据的冻结声明来自书库所引的 Lean 4.35 环境。[参考证明的公开重放](https://github.com/the-omega-institute/riemann-hypothesis/blob/1ef6c4e2e944fb2784ecf3168a84810bf50ca6db/README.md#public-kernel-replay-results)
 
 同一个参考伽罗瓦行还给出两个共用见证的上界。对任意实数 $\eta>0$ 和自然数 $A$，`BookArithmeticWeightedBlocks.joint_window_from_reference_arithmetic` 给出一个整数 $k\ge\max\{A,2\}$，使
 
@@ -160,18 +160,18 @@ $$
 U(x)\le x^{1/2+\eta}\quad (k^{12}\le x\le k^{16}).
 $$
 
-求和遍历整块内的整数，第二个界对闭区间内每个实数 $x$ 成立，含两个端点。证明取 $\kappa=\min\{\eta/32,1/2\}$，将采样上界除以 $n^3$ 后用调和和估计，另用同一块上的四次幂插值控制实窗。两个比较所需的门槛可由同一个 $k$ 满足。这里的加权和正是 [@thm-ch31-quartic-mass-rh] 中的 $M(k^3,k^4)$。[从参考算术直接推出同一块的两个界](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7067180276)
+求和遍历整块内的整数，第二个界对闭区间内每个实数 $x$ 成立，含两个端点。证明取 $\kappa=\min\{\eta/32,1/2\}$，将采样上界除以 $n^3$ 后用调和和估计，另用同一块上的四次幂插值控制实窗。两个比较所需的门槛可由同一个 $k$ 满足。这里的加权和正是 [@thm-ch31-quartic-mass-rh] 中的 $M(k^3,k^4)$。
 
-上述双上界的第一项就足以闭合另一条 Lean 4.33.1 证明。给定 $\eta>0$，参考算术提供任意晚的 $k$，使 $M(k^3,k^4)\le k^\eta$。在 [@thm-ch31-quartic-prime-mass] 的比较式中取 $a=k^3$、$b=k^4$，略去左边非负的末端项，得到
+仅用上述双上界的第一项，也可以推出 RH。给定 $\eta>0$，参考算术提供任意晚的 $k$，使 $M(k^3,k^4)\le k^\eta$。在 [@thm-ch31-quartic-prime-mass] 的比较式中取 $a=k^3$、$b=k^4$，略去左边非负的末端项，得到
 
 $$
 \int_{k^{12}}^{k^{16}}\frac{\max\{-Q_\vartheta(x),0\}}{\sqrt{x}}\,dx
 \le 135M(k^3,k^4)+C\ln k\le (k^{12})^\eta
 $$
 
-其中 $C\ge0$ 与 $k$ 无关，第二个不等式对所选的充分晚的块成立。取 $Y=k^{12}$，则 $Y^{4/3}=k^{16}$，故 [@thm-ch31-prime-window-rh] 的素数窗口判据给出 RH。外部声明 `BookPrimeMass433.riemannHypothesis_via_weighted_samples` 的类型就是 Mathlib 的 `RiemannHypothesis`，其闭合证明项由 `BookPrimeMass433.rh_of_weighted_samples` 直接作用在 `BookArithmeticWeightedBlocks.subpower_from_reference_arithmetic` 上给出。
+其中 $C\ge0$ 与 $k$ 无关，第二个不等式对所选的充分晚的块成立。取 $Y=k^{12}$，则 $Y^{4/3}=k^{16}$，故 [@thm-ch31-prime-window-rh] 的素数窗口判据给出 RH。按这条路线，`BookPrimeMass433.rh_of_weighted_samples` 作用在 `BookArithmeticWeightedBlocks.subpower_from_reference_arithmetic` 上，得到 Mathlib 的 `RiemannHypothesis`。
 
-这一证明从参考伽罗瓦行取得加权和上界。仅用本书的素数估计独立推出该上界，仍是开放的算术问题。[加权和、素数窗口与闭合证明项的内核回执](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7068410601)
+这一证明从参考伽罗瓦行取得加权和上界。仅用本书的素数估计独立推出该上界，仍是开放的算术问题。
 
 **单调性本身对负部窗口给出什么限制？**
 
@@ -266,9 +266,9 @@ $$
 
 Levent Alpöge 提出的证明在模 $1$ 使用外部算术输入构造这族整窗。在该路线中，外库用 $\theta$ 提升、伽罗瓦表示、余体积界与局部匹配构造 `HypsAlt`，再取得 `TopG`。取 $\lambda=3/2$，构造中固定的损失为 $e_D=2,e_L=0$。每个充分小的 $\varepsilon>0$ 都在同一族中给出任意远的整窗、统一误差界和 `ChainTied` 条件。提高起点下限后，模 $1$ 的算术估计在整窗上给出 $U(x)\le x^{1/2+9\varepsilon}$。这一步发生在应用无零点判据之前。取 $9\varepsilon\le\min(\eta/3,1/4)$，上段的积分便在这族窗口上给出 $A_\vartheta(Y)\le Y^\eta$（`手工推导`）。据此得到的窗口存在性以外库的这些算术输入为前提。[外库对证明的说明](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/README.md#L1-L5) · [构造 HypsAlt 的算术输入](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean#L44-L68) · [从 HypsAlt 到 TopG](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean#L12-L15) · [损失参数](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean#L48-L54) · [同一族的三个条件](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean#L19-L33) · [窗内的算术估计](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/PrimitiveCosets/LevelGmLeOnFamilyScales.lean#L28-L30)
 
-针对上述手工衔接，已有一次条件性的外部 Lean 内核复核。固定在参考库的 Lean 4.33.1 环境中，`rh_of_family_and_unit_host` 从族输入 `TopG` 和模一特征标的宿主输入 `HostExW (3/2) (GChi PChar.one).req` 推出黎曼猜想。对每个 $\kappa>0$，两个输入共同给出任意远的 $[Y,Y^{3/2}]$，使同一族在窗内每个实数 $x$ 处都有 $\mathrm{Gz}(x)\le x^{1/2+\kappa}$。这里 $\mathrm{Gz}(x)=U(x)$ 正是本书的完整 Mangoldt 余项，故可应用上文的素数窗口判据。此次内核重放以这两个输入为假设，参考库中提供它们的构造在重放范围之外。复现记录给出兼容补丁及成功的内核重放，其中 `PinnedTop`、`WindowConsumer` 和 `UnifiedWindowRH` 核验这条条件推论，`PinnedMesh` 核验另一条固定特征标的窗口判据。[固定环境中的条件推论与复现源码](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7059461340)
+上述手工衔接也可以写成参考库 Lean 4.33.1 环境中的条件推论：`rh_of_family_and_unit_host` 从族输入 `TopG` 和模一特征标的宿主输入 `HostExW (3/2) (GChi PChar.one).req` 推出黎曼猜想。对每个 $\kappa>0$，两个输入共同给出任意远的 $[Y,Y^{3/2}]$，使同一族在窗内每个实数 $x$ 处都有 $\mathrm{Gz}(x)\le x^{1/2+\kappa}$。这里 $\mathrm{Gz}(x)=U(x)$ 正是本书的完整 Mangoldt 余项，故可应用上文的素数窗口判据。这条推论以这两个输入为假设，参考库中提供它们的构造不在其中。与上文各段相同，这条 Lean 衔接既未冻结，也未以可供引用的固定版本归档，本书不把它计为 Lean 验证。
 
-外部参考库的均方定理 `QH.pairEx` 给出了同时覆盖内窗的素数对。取模数 $1$、$0<\varepsilon<1/52$ 与 $A\ge1$。对每个充分大的 $Y$，存在一对素数 $q,d$ 满足 `PairGood 1 ε Y (Y^A) q d`，其中 `WinPair` 的大小、同余与分裂条件都在固定尺度 $Y$ 处计算。对三组扭转指标 $(i,j)=(1,0),(0,1),(1,1)$，诱导相应二次扭转的每个本原特征标 $\chi$ 在整个 $Y\le y\le Y^A$ 上同时满足 $|g_\chi(y)|\le y^{1/2+\varepsilon/2}$ 与 $|D_\chi|\le4\log y$；对于导子整除 $8$ 的实本原基特征标，定义还要求这三组扭转的本原诱导特征标在指定矩形内无零点。这里选择 $q,d$ 只用参考库已核验的均方定理。[固定素数对与外窗的量词](https://github.com/the-omega-institute/trureturing/issues/32627#issuecomment-7059642097)
+外部参考库的均方定理 `QH.pairEx` 给出了同时覆盖内窗的素数对。取模数 $1$、$0<\varepsilon<1/52$ 与 $A\ge1$。对每个充分大的 $Y$，存在一对素数 $q,d$ 满足 `PairGood 1 ε Y (Y^A) q d`，其中 `WinPair` 的大小、同余与分裂条件都在固定尺度 $Y$ 处计算。对三组扭转指标 $(i,j)=(1,0),(0,1),(1,1)$，诱导相应二次扭转的每个本原特征标 $\chi$ 在整个 $Y\le y\le Y^A$ 上同时满足 $|g_\chi(y)|\le y^{1/2+\varepsilon/2}$ 与 $|D_\chi|\le4\log y$；对于导子整除 $8$ 的实本原基特征标，定义还要求这三组扭转的本原诱导特征标在指定矩形内无零点。这里选择 $q,d$ 只用参考库的均方定理。
 
 从内窗到模一宿主另用上同调输入 `VWinAt PChar.one`，记其截断指数为 $C$。对每个上述 $\varepsilon$ 以及每个在 $x\ge1$ 满足 $x^{2+8\varepsilon}\le2^{e(x)}\le2x^{2+8\varepsilon}$ 的秩指数函数 $e\colon\mathbb R\to\mathbb N$，该输入给出 $J\ge1$ 与起点。对于起点以后的每个 $X$ 以及每对满足 `WinPair ε (X^(1/J)) q d` 的素数，它给出共同子窗 $[W,W^2]\subseteq[X^{1/J},X]$。子窗内每个 $x$ 的估计适用于匹配该特征标、$e(x),q,d$ 的每个数域（`IsChiField`）。固定这样的数域、任意代数闭包，以及一族按素数 $\ell$ 编号的局部系数数据，令 $t=\lfloor x^C\rfloor$。对于每个素数 $\ell$ 与 $1\le j<t$，上同调长度 $\operatorname{shaLen}(\ell,j)$ 都有限，且对每个有限素数集 $S$ 有
 
@@ -276,11 +276,11 @@ $$
 \sum_{\ell\in S}\log\ell\sum_{1\le j<t}\operatorname{shaLen}(\ell,j)\le\sqrt{\exp(x^\varepsilon)}.
 $$
 
-取 $C=401$ 时，共同子窗的构造先选好 $Y,q,d$，再量化外窗 $[Z,Z^{3/2}]$ 内的实点。`supplyChi` 给出上段所需的模一宿主。同一外部 Lean 环境由此核验了 `TopG → VWinAt PChar.one 401 → RiemannHypothesis`。[上同调窗口的条件推论](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7059734329)
+取 $C=401$ 时，共同子窗的构造先选好 $Y,q,d$，再量化外窗 $[Z,Z^{3/2}]$ 内的实点。`supplyChi` 给出上段所需的模一宿主。由此得到条件推论 `TopG → VWinAt PChar.one 401 → RiemannHypothesis`。
 
-模一特征标 $\chi$ 生成的群只有一个元素。数域构造给出 $1\le c\le|\langle\chi\rangle|$，所以宿主构造中的阶 $c2^e$ 等于 $2^e$，直接满足上述秩估计。这使模一情形的截断指数可以从 $401$ 降到 $400$，求和只用 $1\le j<\lfloor x^{400}\rfloor$。在指数 $400$ 的窗口假设下，`fixed_of_400` 对每个上述 $\varepsilon$ 给出 $J\ge1$，使得超过任意给定起点都能找到外窗 $[Z,Z^{3/2}]$ 与一组共同的 $Y,q,d$，其中 $Y\le Z\le Z^{3/2}\le Y^J$。这对素数在 $[Y,Y^J]$ 上满足 `PairGood`，外窗内每个 $x$ 又有与之匹配的 $e(x)$ 和上述长度界。同一外部环境核验了 `TopG → VWinAt PChar.one 400 → RiemannHypothesis`。族输入与这个较弱的模一窗口输入都是该推论的假设。[指数 400 的源码与内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7059864808)
+模一特征标 $\chi$ 生成的群只有一个元素。数域构造给出 $1\le c\le|\langle\chi\rangle|$，所以宿主构造中的阶 $c2^e$ 等于 $2^e$，直接满足上述秩估计。这使模一情形的截断指数可以从 $401$ 降到 $400$，求和只用 $1\le j<\lfloor x^{400}\rfloor$。在指数 $400$ 的窗口假设下，`fixed_of_400` 对每个上述 $\varepsilon$ 给出 $J\ge1$，使得超过任意给定起点都能找到外窗 $[Z,Z^{3/2}]$ 与一组共同的 $Y,q,d$，其中 $Y\le Z\le Z^{3/2}\le Y^J$。这对素数在 $[Y,Y^J]$ 上满足 `PairGood`，外窗内每个 $x$ 又有与之匹配的 $e(x)$ 和上述长度界。由此得到条件推论 `TopG → VWinAt PChar.one 400 → RiemannHypothesis`。族输入与这个较弱的模一窗口输入都是该推论的假设。
 
-在模一上同调窗口中，参考库还在同一外部 Lean 环境重放了正特征子空间的计数归约。模一的例外素数集恰为 $\{3,7\}$。参考证明给出情形 IV，并由主特征标的消失定理推出情形 Z。情形 I 归结到判别式 $-7$ 的虚二次数域 $\mathbb Q(\sqrt{-7})$ 上的一项轨道估计。测试素数可以固定为 $11,13$，当选窗的两个辅助素数 $q,d$ 均大于 $13$ 时，这一对测试对同一宿主同时适用。轨道估计仍要求一个实常数对所有相容的有理数域代数闭包、允许的指数、模数、特征标轨道、系数数据与有限素数集统一有效。[模一的例外素数集](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060326962) · [计数 I、IV、Z 与条件推论](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061140456)
+在模一上同调窗口中，正特征子空间的计数可以如下归约。模一的例外素数集恰为 $\{3,7\}$。参考证明给出情形 IV，并由主特征标的消失定理推出情形 Z。情形 I 归结到判别式 $-7$ 的虚二次数域 $\mathbb Q(\sqrt{-7})$ 上的一项轨道估计。测试素数可以固定为 $11,13$，当选窗的两个辅助素数 $q,d$ 均大于 $13$ 时，这一对测试对同一宿主同时适用。轨道估计仍要求一个实常数对所有相容的有理数域代数闭包、允许的指数、模数、特征标轨道、系数数据与有限素数集统一有效。
 
 情形 V 的两个高导子计数只用扭转指标 $e=1$。令 $c_2(\psi)$ 为宿主特征标 $\psi$ 在素数 $2$ 处局部分量的导子中 $2$ 的指数。去掉 $2$ 处分量后，剩余特征标的平方为主特征标。于是对 $\ell=3,7$，定义中的阶数 $f_0$ 都等于 $\ell$ 模 $4$ 的乘法阶 $2$。门槛 $R_1=16\ell^2\,4^{v_2(\ell^2-1)}$ 在 $\ell=3$ 处等于 $9216$，在 $\ell=7$ 处等于 $200704$。把 $R_1$ 与 $2^{c_2(\psi)}$ 比较就得到确切分界。
 
@@ -289,9 +289,9 @@ $$
 | $3$ | $3$ | $c_2(\psi)\ge14$ | $c_2(\psi)\le13$ |
 | $7$ | $4$ | $c_2(\psi)\ge18$ | $c_2(\psi)\le17$ |
 
-`unit_countV_iff` 表明，模一的情形 V 等价于存在一个共同的自然数指数 $A$，使上述两个高导子族都满足参考库的 `VLe` 界 $(\ell N)^A$，其中 $N$ 是宿主模数。该界量化每个模一宿主、满足 `h.Big t` 的 $t>1$、每个允许的代数闭包与系数系统，以及这种宿主在扭转 $1$ 处的每个合格特征标。表中的数字给出被计入的条件；每个具体宿主提供哪些特征标由其自身决定。[两项高导子计数的等价式与内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061244097)
+`unit_countV_iff` 表明，模一的情形 V 等价于存在一个共同的自然数指数 $A$，使上述两个高导子族都满足参考库的 `VLe` 界 $(\ell N)^A$，其中 $N$ 是宿主模数。该界量化每个模一宿主、满足 `h.Big t` 的 $t>1$、每个允许的代数闭包与系数系统，以及这种宿主在扭转 $1$ 处的每个合格特征标。表中的数字给出被计入的条件；每个具体宿主提供哪些特征标由其自身决定。
 
-把这两项计数作为假设代入 `rh_of_one_orbit_estimate`，还须给定算术族 `TopG`、模一几何窗口 `UnitB K 400`、奇素数界 `Odd.PrimeBound`、上述固定域轨道估计和模一情形 II。情形 Vs 所用的输入为 Poitou–Tate 对偶、局部有限性、局部 Tate 对偶，以及某个实数 $C_K$ 对应的次数估计 `LemmaK`。在这些假设下，外部内核复核的推论由本章的 Mangoldt 窗口判据得到 RH。
+把这两项计数作为假设代入 `rh_of_one_orbit_estimate`，还须给定算术族 `TopG`、模一几何窗口 `UnitB K 400`、奇素数界 `Odd.PrimeBound`、上述固定域轨道估计和模一情形 II。情形 Vs 所用的输入为 Poitou–Tate 对偶、局部有限性、局部 Tate 对偶，以及某个实数 $C_K$ 对应的次数估计 `LemmaK`。在这些假设下，上述条件推论由本章的 Mangoldt 窗口判据得到 RH。
 
 **怎样让同一个判别式在几个素数处都分裂？** 对奇素数 $p$，记 $J(-d,p)=\bigl(\frac{-d}{p}\bigr)$。值为 $1$ 的意思是 $t^2\equiv-d\pmod p$ 有非零解。取 $B=3$，要检查的小奇素数只有 $3$。素数 $d=23$ 满足 $d\equiv7\pmod{16}$ 及 $-23\equiv1\pmod3$。再取素数 $q=59\equiv3\pmod8$，有 $-23\equiv36=6^2\pmod{59}$。这一对满足所需的两个分裂条件。下面的构造用特定剩余类一次保证所有有限条件，这些剩余类只占可用素数的一部分。
 

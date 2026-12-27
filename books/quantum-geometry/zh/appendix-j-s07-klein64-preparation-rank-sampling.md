@@ -225,7 +225,7 @@ $$
 | 514 | 164,096 | 311,172 | $41024/77793$ |
 | 516 | 116,080 | 278,644 | $29020/69661$ |
 
-::: {.corollary #cor-ch39-klein64-closed-output title="加入椭圆边界时的秩二比例" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1540, closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+::: {.corollary #cor-ch39-klein64-closed-output title="加入椭圆边界时的秩二比例" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, Rank-two sampling on the closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
 固定正整数深度 $n$ 和有理保留率 $0<r\le1$，记累计保留率为 $r^n=p/q$，其中 $p,q$ 为正整数。在输出椭圆 $(qX/p)^2+Z^2\le1$ 中，对最小共同分母恰为 $D$ 的有理点各取一次。用 $F_D$ 和 $\bar F_D$ 分别表示开椭圆和闭椭圆中最小制备秩为二的点所占比例。当 $pD\ge2q$ 时，
 $$
 0\le F_D-\bar F_D\le\frac{384q^2}{p^2D}.
