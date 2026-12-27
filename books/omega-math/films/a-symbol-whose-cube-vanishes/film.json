@@ -19,8 +19,8 @@
   "lean": [
     "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv",
     "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule",
-    "D5/S3/Calculus/QuaternionArcStep.arc_step_norm_one_iff",
-    "D5/S3/Calculus/QuaternionArcStep.arc_step_cayley_iff",
+    "D5/S3/Algebra/CommutativeAlgebra/QuaternionArcStep.arc_step_norm_one_iff",
+    "D5/S3/Algebra/CommutativeAlgebra/QuaternionArcStep.arc_step_cayley_iff",
     "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet",
     "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one",
     "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_secant_discrepancy",

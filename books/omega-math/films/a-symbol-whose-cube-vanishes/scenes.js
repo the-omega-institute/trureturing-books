@@ -34,8 +34,8 @@ const JT_P = 'D5/S3/Quantum/AURICOmega/';
 const JT_LEAN = {
   inv: JT_P + 'OmegaJetCalculus.mul_inv',
   chain: JT_P + 'OmegaJetCalculus.chain_rule',
-  arc: 'D5/S3/Calculus/QuaternionArcStep.arc_step_norm_one_iff',
-  cayley: 'D5/S3/Calculus/QuaternionArcStep.arc_step_cayley_iff',
+  arc: 'D5/S3/Algebra/CommutativeAlgebra/QuaternionArcStep.arc_step_norm_one_iff',
+  cayley: 'D5/S3/Algebra/CommutativeAlgebra/QuaternionArcStep.arc_step_cayley_iff',
   jet: JT_P + 'OmegaJetCalculus.kappa_jet',
   one: JT_P + 'OmegaJetCalculus.kappa_jet_one',
   secant: JT_P + 'OmegaJetCalculus.kappa_secant_discrepancy',
