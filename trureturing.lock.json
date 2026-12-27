@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dc8293abcf8dee4e214723bdf4fedbc739f271a3",
-  "pinned_at": "2026-12-26T22:20:08Z",
+  "commit": "8ad6bb3e94bb5eb7db407d39bcaff411e14bf398",
+  "pinned_at": "2026-12-27T00:02:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -277,6 +277,110 @@
       "signature": "public theorem boolean_swap_carries_diagonal_escape (sigma : Bool → Bool) : let swap",
       "axioms": []
     },
+    "D5/S0/Computability/GuardedRules/ComputedFunctions.computed_by_commuting_iff": {
+      "module": "D5/S0/Computability/GuardedRules/ComputedFunctions",
+      "name": "D5.S0.Computability.GuardedRules.ComputedFunctions.computed_by_commuting_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:eb9bf78cd7ed99e36ca4b3206c7acd4677b353e09a37d5273048c96668dab3bd",
+      "line": 591,
+      "signature": "theorem computed_by_commuting_iff (f : (Fin p → ℕ) → ℕ) : ((∃ P : Program p, P.Commuting ∧ P.Computes f) ↔ IsFloorSum f ∨ IsInputRemainder f ∨ IsConstantRemainder f) ∧ ((∃ P : Program p, P.Commuting ∧ P.Computes f) → ∃ c B : ℕ, ∀ x, f x ≤ c + B * ∑ i, x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/FiringSequences.maximal_firing_sequences": {
+      "module": "D5/S0/Computability/GuardedRules/FiringSequences",
+      "name": "D5.S0.Computability.GuardedRules.FiringSequences.maximal_firing_sequences",
+      "kind": "theorem",
+      "statement_id": "sha256:1303c77902173243794b4ac6d9593f2911396a1c0dc43722ba0480f967787b98",
+      "line": 540,
+      "signature": "theorem maximal_firing_sequences [DecidableEq J] (h : Pairwise fun j t => ∀ i, (r j).disp i ≠ 0 → (r t).d i ≤ min ((r j).a i) ((r j).d i)) (s : I →₀ ℕ) : (∑' j, maxFirings (r j) s ≠ ⊤ → (¬ ∃ σ, IsInfiniteFiring r s σ) ∧ (∀ w, IsMaximalWord r s w ↔ ∀ j, (w.count j : ℕ∞) = maxFirings (r j) s) ∧ {w | IsMaximalWord r s w}.ncard * ∏ᶠ j, (maxFirings (r j) s).toNat ! = (∑' j, maxFirings (r j) s).toNat ! ∧ ∀ w, IsMaximalWord r s w → (w.length : ℕ∞) = ∑' j, maxFirings (r j) s ∧ ∀ i, (run r w s i : ℤ) = s i + ∑ᶠ j, ((maxFirings (r j) s).toNat : ℤ) * (r j).disp i) ∧ (∑' j, maxFirings (r j) s = ⊤ → (∀ w, ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/FractionCommutation.advance_commute_iff": {
+      "module": "D5/S0/Computability/GuardedRules/FractionCommutation",
+      "name": "D5.S0.Computability.GuardedRules.FractionCommutation.advance_commute_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:17d9344bea77052c58e84811da3094612b8a17ae937c2bc637044ecb3e717618",
+      "line": 121,
+      "signature": "theorem advance_commute_iff {ρ σ : Omega.Fractran.Rule} (hρ : ρ.numerator.Coprime ρ.denominator) (hσ : σ.numerator.Coprime σ.denominator) : (Function.Commute (advance (.cons ρ .nil)) (advance (.cons σ .nil)) ↔ ρ = σ ∨ (ρ.denominator.Coprime σ.denominator ∧ ρ.numerator.Coprime σ.denominator ∧ σ.numerator.Coprime ρ.denominator)) ∧ (ρ ≠ σ → ∀ p : ℕ, p.Prime → p ∣ ρ.denominator.gcd σ.denominator * ρ.numerator.gcd σ.denominator * σ.numerator.gcd ρ.denominator → advance (.cons ρ .nil) (advance (.cons σ .nil) (ρ.denominator * σ.denominator / p)) ≠ advance (.cons σ .nil) (advance (.cons ρ .nil) (ρ.den",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/ReducedSchedules.halts_of_commuting": {
+      "module": "D5/S0/Computability/GuardedRules/ReducedSchedules",
+      "name": "D5.S0.Computability.GuardedRules.ReducedSchedules.halts_of_commuting",
+      "kind": "theorem",
+      "statement_id": "sha256:901e90aadf855c4ce4f61a6635ce541b3faff6fcc1e77bcfa35b2894ebe132db",
+      "line": 367,
+      "signature": "theorem halts_of_commuting [DecidableEq J] (hred : ∀ j, (r j).Reduced) (hinj : Function.Injective r) (hcomm : Pairwise fun j t => Function.Commute (r j).T (r t).T) : ((∃ s w, IsMaximalWord r s w) ↔ ∀ j, (r j).d ≠ 0) ∧ ((∀ j, (r j).d ≠ 0) → ∀ s : I →₀ ℕ, {j | firingCount (r j) s ≠ 0}.Finite ∧ ∑ᶠ j, firingCount (r j) s ≤ s.sum (fun _ n => n) ∧ (¬ ∃ σ, IsInfiniteFiring r s σ) ∧ (∃ w, IsMaximalWord r s w) ∧ (∀ w, IsMaximalWord r s w ↔ ∀ j, w.count j = firingCount (r j) s) ∧ ∀ w, IsMaximalWord r s w → w.length = ∑ᶠ j, firingCount (r j) s ∧ ∀ i, (run r w s i : ℤ) = finalState r s i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/ReducedSchedules.rounds_of_commuting": {
+      "module": "D5/S0/Computability/GuardedRules/ReducedSchedules",
+      "name": "D5.S0.Computability.GuardedRules.ReducedSchedules.rounds_of_commuting",
+      "kind": "theorem",
+      "statement_id": "sha256:901e90aadf855c4ce4f61a6635ce541b3faff6fcc1e77bcfa35b2894ebe132db",
+      "line": 465,
+      "signature": "theorem rounds_of_commuting (hred : ∀ j, (r j).Reduced) (hd : ∀ j, (r j).d ≠ 0) (hinj : Function.Injective r) (hcomm : Pairwise fun j t => Function.Commute (r j).T (r t).T) (s : I →₀ ℕ) : (∀ j, j ∈ enabledSet r s ↔ (r j).d ≤ s) ∧ ∑ j ∈ enabledSet r s, (r j).d ≤ s ∧ (∀ n, RoundsFirable r (greedy r n s) s ∧ (Halted r (runRounds r (greedy r n s) s) ↔ ⨆ j, firingCount (r j) s ≤ n)) ∧ (∀ Ws, RoundsFirable r Ws s → Halted r (runRounds r Ws s) → ⨆ j, firingCount (r j) s ≤ Ws.length ∧ ∀ i, (runRounds r Ws s i : ℤ) = finalState r s i) ∧ (∀ ws : List (List J), (∀ w ∈ ws, w.Nodup) → IsMaximalWord r s ws.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/ScheduleCharacterisation.commuting_tfae": {
+      "module": "D5/S0/Computability/GuardedRules/ScheduleCharacterisation",
+      "name": "D5.S0.Computability.GuardedRules.ScheduleCharacterisation.commuting_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:3267ffa9a1f73c2c8652004700503b664b27d4927345efa0924eda4bfb877323",
+      "line": 475,
+      "signature": "theorem commuting_tfae [DecidableEq J] (hred : ∀ j, (r j).Reduced) : List.TFAE [ (∀ j, (r j).d ≠ 0) ∧ Pairwise (Disjoint on fun j => (r j).d.support) ∧ ∀ j t, Disjoint (r j).d.support (r t).a.support, (∀ j, (r j).d ≠ 0) ∧ Injective r ∧ Pairwise fun j t => Function.Commute (r j).T (r t).T, ∀ s, (¬ ∃ σ, IsInfiniteFiring r s σ) ∧ ∀ w, IsMaximalWord r s w ↔ ∀ j, w.count j = firingCount (r j) s, ∀ s, {j | firingCount (r j) s ≠ 0}.Finite ∧ (¬ ∃ σ, IsInfiniteFiring r s σ) ∧ ∀ w, IsMaximalWord r s w → ∀ i, (run r w s i : ℤ) = finalState r s i, ∀ s, {j | firingCount (r j) s ≠ 0}.Finite ∧ (∀ i, 0 ≤ fina",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/ScheduleIndependence.agreement_without_commuting": {
+      "module": "D5/S0/Computability/GuardedRules/ScheduleIndependence",
+      "name": "D5.S0.Computability.GuardedRules.ScheduleIndependence.agreement_without_commuting",
+      "kind": "theorem",
+      "statement_id": "sha256:d5d27628d3e07f50ee5de60363347273b98c2497cb420efcdf5b25601b780b40",
+      "line": 183,
+      "signature": "theorem agreement_without_commuting : (∃ r : Fin 2 → Rule (Fin 3), (∀ j, (r j).Reduced) ∧ (∀ j, (r j).d ≠ 0) ∧ (∀ s, (¬ ∃ σ, IsInfiniteFiring r s σ) ∧ ∃ (t : Fin 3 →₀ ℕ) (c : Fin 2 → ℕ), ∀ w, IsMaximalWord r s w → run r w s = t ∧ ∀ j, w.count j = c j) ∧ ¬ Pairwise fun j t => Function.Commute (r j).T (r t).T) ∧ ∃ r : Fin 4 → Rule (Fin 3), (∀ j, (r j).Reduced) ∧ (∀ j, (r j).d ≠ 0) ∧ (∀ s, (¬ ∃ σ, IsInfiniteFiring r s σ) ∧ ∀ w, IsMaximalWord r s w → w.length = ∑ j, firingCount (r j) s) ∧ ¬ Pairwise fun j t => Function.Commute (r j).T (r t).T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/GuardedRules/ScheduleIndependence.commuting_class_strict": {
+      "module": "D5/S0/Computability/GuardedRules/ScheduleIndependence",
+      "name": "D5.S0.Computability.GuardedRules.ScheduleIndependence.commuting_class_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:d5d27628d3e07f50ee5de60363347273b98c2497cb420efcdf5b25601b780b40",
+      "line": 255,
+      "signature": "theorem commuting_class_strict : (∃ P : Program 1, (∀ j, (P.rule j).Reduced) ∧ (∀ j, (P.rule j).d ≠ 0) ∧ Function.Injective P.rule ∧ P.Computes fun x => x 0 + x 0 / 2) ∧ ¬ ∃ P : Program 1, P.Commuting ∧ P.Computes fun x => x 0 + x 0 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct": {
       "module": "D5/S0/Computability/PhysicalDivider/Positive",
       "name": "Lax51Proofs.RamToTM.divMachine_positive_correct",
@@ -284,6 +388,123 @@
       "statement_id": "sha256:fa09ccd021983ff7cfe6429d3cfcaad6d777c9176c187311a81b10fdd7d771af",
       "line": 35,
       "signature": "theorem divMachine_positive_correct (w a d : ℕ) (ha : a < 2 ^ w) (hd0 : 0 < d) (hd : d < 2 ^ w) : ((fun o : Option divMachine.Cfg => o.bind divMachine.step)^[ divPositiveRunTime w]) (some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))) = some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms.exists_program_exceeding_degree": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.CollatzPrograms.exists_program_exceeding_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:ea99d26be57660073021cfba635d0b725585b6404ebe6eb220525d55d1d0a314",
+      "line": 334,
+      "signature": "theorem exists_program_exceeding_degree {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) (γ : ℝ) : ∃ q₁ q₂ : ℍ[ℚ], IsProgram p [q₁, q₂] ∧ 0 < height p q₁ ∧ 0 < height p q₂ ∧ ∀ C : ℝ, ∃ Ψ ∈ hurwitz, Ψ ≠ 0 ∧ ∃ T : ℕ, haltingTime (step [q₁, q₂]) Ψ = T ∧ C * (1 + height p Ψ) ^ γ < T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms.haltingTime_collatz": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.CollatzPrograms.haltingTime_collatz",
+      "kind": "theorem",
+      "statement_id": "sha256:ea99d26be57660073021cfba635d0b725585b6404ebe6eb220525d55d1d0a314",
+      "line": 194,
+      "signature": "theorem haltingTime_collatz (D : SplitDatum p r π ν) (hp : p.Prime) {d : ℕ} (hd : 0 < d) (A ρ₀ : ℕ) (b : ℕ → ℕ) (ε : hurwitzˣ) (X : ℕ) : IsProgram p (collatzProgram π ν d A ρ₀ b) ∧ normSq (π ^ (-(d : ℤ)) * star π ^ A) = (p : ℚ) ^ ((r : ℤ) * (A - d)) ∧ (∀ ρ : ℕ, normSq (ν * π ^ b ρ * star π ^ (-(ρ : ℤ))) = (p : ℚ) ^ ((r : ℤ) * (b ρ - ρ))) ∧ (haltingTime (step (collatzProgram π ν d A ρ₀ b)) (((ε : hurwitz) : ℍ[ℚ]) * π ^ X) ≠ ⊤ ↔ ∃ n, (collatzMap d A b)^[n] X % d < ρ₀) ∧ ∀ n, (∀ t < n, ρ₀ ≤ (collatzMap d A b)^[t] X % d) → (collatzMap d A b)^[n] X % d < ρ₀ → haltingTime (step (collatzProgram π ν d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms.haltingTime_power": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/CollatzPrograms",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.CollatzPrograms.haltingTime_power",
+      "kind": "theorem",
+      "statement_id": "sha256:ea99d26be57660073021cfba635d0b725585b6404ebe6eb220525d55d1d0a314",
+      "line": 257,
+      "signature": "theorem haltingTime_power (D : SplitDatum p r π ν) (hp : p.Prime) {A : ℕ} (hA : Odd A) (ε : hurwitzˣ) (n : ℕ) : IsProgram p [π ^ (-2 : ℤ) * star π ^ A, ν * π ^ (A - 1) * star π ^ (-1 : ℤ)] ∧ normSq (π ^ (-2 : ℤ) * star π ^ A) = (p : ℚ) ^ ((r : ℤ) * (A - 2)) ∧ normSq (ν * π ^ (A - 1) * star π ^ (-1 : ℤ)) = (p : ℚ) ^ ((r : ℤ) * (A - 2)) ∧ height p (((ε : hurwitz) : ℍ[ℚ]) * π ^ (2 ^ n - 1)) = r * (2 ^ n - 1) ∧ haltingTime (step [π ^ (-2 : ℤ) * star π ^ A, ν * π ^ (A - 1) * star π ^ (-1 : ℤ)]) (((ε : hurwitz) : ℍ[ℚ]) * π ^ (2 ^ n - 1)) = ((∑ j ∈ Finset.range n, A ^ j * 2 ^ (n - 1 - j) + (A ^ n - 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/CounterReduction.exists_splitDatum": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/CounterReduction",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.CounterReduction.exists_splitDatum",
+      "kind": "theorem",
+      "statement_id": "sha256:a76d799426c67e377532a10e723dcc9b2d1a6520694e60d7d0a3184fbb123c28",
+      "line": 179,
+      "signature": "theorem exists_splitDatum {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) : ∃ (a₀ a₁ a₂ : ℤ) (r : ℕ), (r = 1 ∨ r = 2) ∧ a₀ ^ 2 + a₁ ^ 2 + a₂ ^ 2 = (p : ℤ) ^ r ∧ ¬(p : ℤ) ∣ a₀ ∧ ¬(a₁ = 0 ∧ a₂ = 0) ∧ SplitDatum p r ⟨a₀, a₁, a₂, 0⟩ ⟨0, 0, 0, 1⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/CounterReduction.haltingTime_eq_counter": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/CounterReduction",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.CounterReduction.haltingTime_eq_counter",
+      "kind": "theorem",
+      "statement_id": "sha256:a76d799426c67e377532a10e723dcc9b2d1a6520694e60d7d0a3184fbb123c28",
+      "line": 499,
+      "signature": "theorem haltingTime_eq_counter {p r : ℕ} {π ν : ℍ[ℚ]} (D : SplitDatum p r π ν) (hp : p.Prime) (L : List (Bool × ℤ × ℤ)) (ε : hurwitzˣ) (u w : ℕ) : IsProgram p (L.map (ruleOf π ν)) ∧ (∀ c, normSq (ruleOf π ν c) = (p : ℚ) ^ ((r : ℤ) * (c.2.1 + c.2.2))) ∧ height p (((ε : hurwitz) : ℍ[ℚ]) * π ^ u * star π ^ w) = r * (u + w) ∧ haltingTime (step (L.map (ruleOf π ν))) (((ε : hurwitz) : ℍ[ℚ]) * π ^ u * star π ^ w) = haltingTime (counterStep L) ((u : ℤ), (w : ℤ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo.exists_computable_halting_two": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.PrimeTwo.exists_computable_halting_two",
+      "kind": "theorem",
+      "statement_id": "sha256:91bd13d76a142afc69eff86b2e73795dcc8868b5d0ffc8759d73a291a71e67a9",
+      "line": 259,
+      "signature": "theorem exists_computable_halting_two : (∀ x ∈ hurwitzAway 2, ∃ d, dyadic d = x) ∧ ∃ f : List ((ℤ × ℤ × ℤ × ℤ) × ℕ) → Bool, Computable f ∧ ∀ L, IsProgram 2 (L.map dyadic) → ∀ Ψ ∈ hurwitz, Ψ ≠ 0 → (f L = true ↔ haltingTime (step (L.map dyadic)) Ψ ≠ ⊤)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo.haltingTime_two": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.PrimeTwo.haltingTime_two",
+      "kind": "theorem",
+      "statement_id": "sha256:91bd13d76a142afc69eff86b2e73795dcc8868b5d0ffc8759d73a291a71e67a9",
+      "line": 173,
+      "signature": "theorem haltingTime_two {Q : List ℍ[ℚ]} (hQ : IsProgram 2 Q) {Ψ : ℍ[ℚ]} (hΨ : Ψ ∈ hurwitz) (h0 : Ψ ≠ 0) : (∀ q ∈ Q, Ψ * q ∈ hurwitz ↔ 0 ≤ height 2 Ψ + height 2 q) ∧ (haltingTime (step Q) Ψ ≠ ⊤ ↔ ∀ q ∈ Q, height 2 q < 0) ∧ (haltingTime (step Q) Ψ ≠ ⊤ → haltingTime (step Q) Ψ ≤ ((height 2 Ψ).toNat : ℕ∞))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo.mem_hurwitz_iff_normSq": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/PrimeTwo",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.PrimeTwo.mem_hurwitz_iff_normSq",
+      "kind": "theorem",
+      "statement_id": "sha256:91bd13d76a142afc69eff86b2e73795dcc8868b5d0ffc8759d73a291a71e67a9",
+      "line": 117,
+      "signature": "theorem mem_hurwitz_iff_normSq {x : ℍ[ℚ]} (hx : x ∈ hurwitzAway 2) : x ∈ hurwitz ↔ ∃ n : ℤ, normSq x = n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/SinglePrimeQuaternion/QuadraticTimes.haltingTime_quadratic": {
+      "module": "D5/S0/Computability/SinglePrimeQuaternion/QuadraticTimes",
+      "name": "D5.S0.Computability.SinglePrimeQuaternion.QuadraticTimes.haltingTime_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:79995775a7211ee9eeb856c3105784fb4adc0f57404edf0dd6cdbf9d30f8ca5b",
+      "line": 98,
+      "signature": "theorem haltingTime_quadratic (D : SplitDatum p r π ν) (hp : p.Prime) (ε : hurwitzˣ) (u w : ℕ) : IsProgram p [star π ^ 2 / (p : ℍ[ℚ]) ^ r, ν * star π / (p : ℍ[ℚ]) ^ r] ∧ normSq (star π ^ 2 / (p : ℍ[ℚ]) ^ r) = 1 ∧ normSq (ν * star π / (p : ℍ[ℚ]) ^ r) = (p : ℚ) ^ (-(r : ℤ)) ∧ height p (((ε : hurwitz) : ℍ[ℚ]) * π ^ u * star π ^ w) = r * (u + w) ∧ haltingTime (step [star π ^ 2 / (p : ℍ[ℚ]) ^ r, ν * star π / (p : ℍ[ℚ]) ^ r]) (((ε : hurwitz) : ℍ[ℚ]) * π ^ u * star π ^ w) = ((u + (u + w) * (u + w + 1) / 2 : ℕ) : ℕ∞)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2157,6 +2378,110 @@
       "statement_id": "sha256:bf89349ddb03ce7eddd5e9d2494040b2108b336239ff5c3f8f5c00e3617cce6a",
       "line": 980,
       "signature": "theorem sedenion_statistics : (∀ i j : Index 3, let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/PairNullity.nu_closed_form": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/PairNullity",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.PairNullity.nu_closed_form",
+      "kind": "theorem",
+      "statement_id": "sha256:9d8780ec096b4673f627256c7d3da304a28a42e539d2b913c630a54272d2d20d",
+      "line": 687,
+      "signature": "theorem nu_closed_form {n a b : ℕ} : (¬ Indep a b → nu n a b = 0) ∧ (a < 2 ^ n → b < 2 ^ n → Indep a b → ∃ r ≤ n, IsLeast {r | Indep (a % 2 ^ r) (b % 2 ^ r)} r ∧ nu n a b = 4 * ∑ s ∈ Finset.Ico 3 n, 2 ^ (n - 1 - s) * digitXor (a ^^^ b) (max s r) n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/PairNullity.nu_recursion": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/PairNullity",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.PairNullity.nu_recursion",
+      "kind": "theorem",
+      "statement_id": "sha256:9d8780ec096b4673f627256c7d3da304a28a42e539d2b913c630a54272d2d20d",
+      "line": 667,
+      "signature": "theorem nu_recursion (n a b : ℕ) : ((a < 2 ^ n ↔ b < 2 ^ n) → nu (n + 1) a b = 2 * nu n (a % 2 ^ n) (b % 2 ^ n)) ∧ (¬ (a < 2 ^ n ↔ b < 2 ^ n) → Indep (a % 2 ^ n) (b % 2 ^ n) → (nu (n + 1) a b : ℤ) = 2 ^ n - 4 - 2 * nu n (a % 2 ^ n) (b % 2 ^ n)) ∧ (¬ (a < 2 ^ n ↔ b < 2 ^ n) → ¬ Indep (a % 2 ^ n) (b % 2 ^ n) → nu (n + 1) a b = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/SingularValues.singularValues_two_term": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/SingularValues",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.SingularValues.singularValues_two_term",
+      "kind": "theorem",
+      "statement_id": "sha256:5267e87d0ef46fb4c4458b4e0f02f60f82bd7318cd5855ed50ffa51ac9cc1692",
+      "line": 271,
+      "signature": "theorem singularValues_two_term {n a b : ℕ} (ha : a < 2 ^ n) (hb : b < 2 ^ n) (hab : a ≠ b) (α β : ℝ) : 2 * nu n a b ≤ 2 ^ n ∧ (∀ i, i < nu n a b → leftSingularValues n (α • e (std ℝ) n a + β • e (std ℝ) n b) i = |α| + |β|) ∧ (∀ i, nu n a b ≤ i → i < 2 ^ n - nu n a b → leftSingularValues n (α • e (std ℝ) n a + β • e (std ℝ) n b) i = √(α ^ 2 + β ^ 2)) ∧ (∀ i, 2 ^ n - nu n a b ≤ i → i < 2 ^ n → leftSingularValues n (α • e (std ℝ) n a + β • e (std ℝ) n b) i = |(|α| - |β|)|)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/TwoTermRank.finrank_ker_standard": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/TwoTermRank",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.TwoTermRank.finrank_ker_standard",
+      "kind": "theorem",
+      "statement_id": "sha256:902dffc624e0fc06b486f8356b0dad9ed39db0ef3024362b4a3196f7cddc0a76",
+      "line": 305,
+      "signature": "theorem finrank_ker_standard {n a b : ℕ} (h2 : (2 : F) ≠ 0) (ha : a < 2 ^ n) (hb : b < 2 ^ n) (hab : a ≠ b) {s : F} (hs : s = 1 ∨ s = -1) : Module.finrank F (LinearMap.ker (LinearMap.mulLeft F (e (std F) n a + s • e (std F) n b))) = nu n a b ∧ Module.finrank F (LinearMap.ker (LinearMap.mulRight F (e (std F) n a + s • e (std F) n b))) = nu n a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/TwoTermRank.finrank_ker_two_term": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/TwoTermRank",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.TwoTermRank.finrank_ker_two_term",
+      "kind": "theorem",
+      "statement_id": "sha256:902dffc624e0fc06b486f8356b0dad9ed39db0ef3024362b4a3196f7cddc0a76",
+      "line": 286,
+      "signature": "theorem finrank_ker_two_term {n a b : ℕ} (hg : ∀ t < n, g t ≠ 0) (h2 : (2 : F) ≠ 0) (ha : a < 2 ^ n) (hb : b < 2 ^ n) (hab : a ≠ b) {α β : F} (hαβ : α ≠ 0 ∨ β ≠ 0) {L : CD g n →ₗ[F] CD g n} (hL : IsMulBy (α • e g n a + β • e g n b) L) : (α ^ 2 * nrm g n a = β ^ 2 * nrm g n b → Module.finrank F (LinearMap.ker L) = nu n a b) ∧ (α ^ 2 * nrm g n a = -(β ^ 2 * nrm g n b) → Module.finrank F (LinearMap.ker L) + nu n a b = 2 ^ (n - 1)) ∧ (α ^ 2 * nrm g n a ≠ β ^ 2 * nrm g n b → α ^ 2 * nrm g n a ≠ -(β ^ 2 * nrm g n b) → Module.finrank F (LinearMap.ker L) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/ZeroDivisors.opposite_half_distribution": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/ZeroDivisors",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.ZeroDivisors.opposite_half_distribution",
+      "kind": "theorem",
+      "statement_id": "sha256:4bfcc4f8fa7b2f3dd74f5b1adb83fc20ca3f3236e75ba070f49bd5b1cb1b51c6",
+      "line": 90,
+      "signature": "theorem opposite_half_distribution {m : ℕ} (h2 : (2 : F) ≠ 0) (hm : 3 ≤ m) {s : F} (hs : s = 1 ∨ s = -1) : {p : ℕ × ℕ | p.1 < 2 ^ m ∧ p.2 < 2 ^ m ∧ ∃ y, y ≠ 0 ∧ (e (std F) (m + 1) p.1 + s • e (std F) (m + 1) (2 ^ m + p.2)) * y = 0}.ncard = (2 ^ m - 1) * (2 ^ m - 2) ∧ {p : ℕ × ℕ | p.1 < 2 ^ m ∧ p.2 < 2 ^ m ∧ ¬ ∃ y, y ≠ 0 ∧ (e (std F) (m + 1) p.1 + s • e (std F) (m + 1) (2 ^ m + p.2)) * y = 0}.ncard = 3 * 2 ^ m - 2 ∧ {d | d ≠ 0 ∧ ∃ i < 2 ^ m, ∃ j < 2 ^ m, Module.finrank F (LinearMap.ker (LinearMap.mulLeft F (e (std F) (m + 1) i + s • e (std F) (m + 1) (2 ^ m + j)))) = d} = {d | ∃ x < 2 ^ (m - 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/ZeroDivisors.two_mul_ncard_zero_divisor_pairs": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/ZeroDivisors",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.ZeroDivisors.two_mul_ncard_zero_divisor_pairs",
+      "kind": "theorem",
+      "statement_id": "sha256:4bfcc4f8fa7b2f3dd74f5b1adb83fc20ca3f3236e75ba070f49bd5b1cb1b51c6",
+      "line": 413,
+      "signature": "theorem two_mul_ncard_zero_divisor_pairs (n : ℕ) (h2 : (2 : F) ≠ 0) : 2 * {z : Sym2 (Sym2 (Fin (2 ^ (n + 1)))) | ∃ a b c d : Fin (2 ^ (n + 1)), a ≠ b ∧ c ≠ d ∧ z = s(s(a, b), s(c, d)) ∧ ∃ s t : F, (s = 1 ∨ s = -1) ∧ (t = 1 ∨ t = -1) ∧ (e (std F) (n + 1) a + s • e (std F) (n + 1) b) * (e (std F) (n + 1) c + t • e (std F) (n + 1) d) = 0}.ncard = (2 ^ n - 1) * (2 ^ n - 2) * (2 ^ n - 4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/CayleyDicksonNullity/ZeroDivisors.zero_divisor_iff": {
+      "module": "D5/S3/Algebra/CayleyDicksonNullity/ZeroDivisors",
+      "name": "D5.S3.Algebra.CayleyDicksonNullity.ZeroDivisors.zero_divisor_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4bfcc4f8fa7b2f3dd74f5b1adb83fc20ca3f3236e75ba070f49bd5b1cb1b51c6",
+      "line": 48,
+      "signature": "theorem zero_divisor_iff {n a b t : ℕ} (h2 : (2 : F) ≠ 0) (ha : a < 2 ^ n) (hb : b < 2 ^ n) (ht : a.testBit t ≠ b.testBit t) (hmax : ∀ u, t < u → a.testBit u = b.testBit u) {s : F} (hs : s = 1 ∨ s = -1) : ((∃ y, y ≠ 0 ∧ (e (std F) n a + s • e (std F) n b) * y = 0) ↔ 3 ≤ t ∧ Indep (a % 2 ^ t) (b % 2 ^ t)) ∧ ((∃ y, y ≠ 0 ∧ y * (e (std F) n a + s • e (std F) n b) = 0) ↔ 3 ≤ t ∧ Indep (a % 2 ^ t) (b % 2 ^ t))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -8937,6 +9262,71 @@
         "propext"
       ]
     },
+    "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.content_mul": {
+      "module": "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine",
+      "name": "D5.S3.Arith.Lattices.PadicTree.HurwitzMachine.content_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:8fc28a386983cea85f46623ee851c2565cbfc9127880347426c4e343174e9b3b",
+      "line": 102,
+      "signature": "theorem content_mul (hφ : IsIntegralSplitting φ) {Ψ : ℍ[ℚ]} (hΨ : Ψ ∈ hurwitzAway p) (hΨ0 : Ψ ≠ 0) (q : ℍ[ℚ]ˣ) (hq : (q : ℍ[ℚ]) ∈ hurwitzAway p) : vertex φ (Ψ * q) = treeMul φ q (vertex φ Ψ) ∧ content p (Ψ * q) = content p Ψ + content p q + commonEdges (latticeGraph p) (rootVertex p) (vertex φ Ψ) ((treeMul φ q).symm (rootVertex p)) ∧ (Ψ * q ∈ hurwitz ↔ -content p q - commonEdges (latticeGraph p) (rootVertex p) (vertex φ Ψ) ((treeMul φ q).symm (rootVertex p)) ≤ content p Ψ) ∧ (-content p q ≤ content p Ψ → ∀ Q : List ℍ[ℚ], step (q :: Q) Ψ = some (Ψ * q))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.dist_rootVertex_vertex": {
+      "module": "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine",
+      "name": "D5.S3.Arith.Lattices.PadicTree.HurwitzMachine.dist_rootVertex_vertex",
+      "kind": "theorem",
+      "statement_id": "sha256:8fc28a386983cea85f46623ee851c2565cbfc9127880347426c4e343174e9b3b",
+      "line": 65,
+      "signature": "theorem dist_rootVertex_vertex (hφ : IsIntegralSplitting φ) {x : ℍ[ℚ]} (hx : x ∈ hurwitzAway p) (hx0 : x ≠ 0) : ((latticeGraph p).dist (rootVertex p) (vertex φ x) : ℤ) = height p x - 2 * content p x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.firedRule_congr": {
+      "module": "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine",
+      "name": "D5.S3.Arith.Lattices.PadicTree.HurwitzMachine.firedRule_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:8fc28a386983cea85f46623ee851c2565cbfc9127880347426c4e343174e9b3b",
+      "line": 161,
+      "signature": "theorem firedRule_congr (hφ : IsIntegralSplitting φ) {Q : List ℍ[ℚ]} (hQ : ∀ q ∈ Q, q ∈ hurwitzAway p ∧ q ≠ 0) {M : ℤ} {R : ℕ} (hM : ∀ q ∈ Q, -content p q ≤ M) (hR : ∀ q ∈ Q, height p q - 2 * content p q ≤ R) {Ψ Ψ' : ℍ[ℚ]} (hΨ : Ψ ∈ hurwitzAway p) (hΨ' : Ψ' ∈ hurwitzAway p) (h0 : Ψ ≠ 0) (h0' : Ψ' ≠ 0) (hc : min (content p Ψ) M = min (content p Ψ') M) {P : (latticeGraph p).Walk (rootVertex p) (vertex φ Ψ)} {P' : (latticeGraph p).Walk (rootVertex p) (vertex φ Ψ')} (hP : P.IsPath) (hP' : P'.IsPath) (hPP' : ∀ k ≤ R, P.getVert k = P'.getVert k) : firedRule Q Ψ = firedRule Q Ψ'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine.run_congr": {
+      "module": "D5/S3/Arith/Lattices/PadicTree/HurwitzMachine",
+      "name": "D5.S3.Arith.Lattices.PadicTree.HurwitzMachine.run_congr",
+      "kind": "theorem",
+      "statement_id": "sha256:8fc28a386983cea85f46623ee851c2565cbfc9127880347426c4e343174e9b3b",
+      "line": 218,
+      "signature": "theorem run_congr (hφ : IsIntegralSplitting φ) {Q : List ℍ[ℚ]} (hQ : ∀ q ∈ Q, q ∈ hurwitzAway p ∧ q ≠ 0) {Ψ Ψ' : ℍ[ℚ]} (hΨ : Ψ ∈ hurwitzAway p) (hΨ' : Ψ' ∈ hurwitzAway p) (h0 : Ψ ≠ 0) (h0' : Ψ' ≠ 0) (hv : vertex φ Ψ = vertex φ Ψ') (hc : content p Ψ = content p Ψ') : (∀ n, (run (step Q) n Ψ).map (fun x => (vertex φ x, content p x, firedRule Q x)) = (run (step Q) n Ψ').map (fun x => (vertex φ x, content p x, firedRule Q x))) ∧ haltingTime (step Q) Ψ = haltingTime (step Q) Ψ'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/PadicTree/LatticeTree.isTree_latticeGraph": {
+      "module": "D5/S3/Arith/Lattices/PadicTree/LatticeTree",
+      "name": "D5.S3.Arith.Lattices.PadicTree.LatticeTree.isTree_latticeGraph",
+      "kind": "theorem",
+      "statement_id": "sha256:2dde7efb19b9e9be49517df92647a4d32462e862941fa257e6de062782e9bbad",
+      "line": 773,
+      "signature": "theorem isTree_latticeGraph : (latticeGraph p).IsTree ∧ (∀ v : LatticeVertex p, ∃ M : Matrix (Fin 2) (Fin 2) ℚ_[p], M.det ≠ 0 ∧ vertexOf M = v) ∧ (∀ M N : Matrix (Fin 2) (Fin 2) ℚ_[p], M.det ≠ 0 → N.det ≠ 0 → ((latticeGraph p).dist (vertexOf M) (vertexOf N) : ℤ) = (N * M⁻¹).det.valuation - 2 * matContent (N * M⁻¹)) ∧ ∀ N : GL (Fin 2) ℚ_[p], (∀ M : Matrix (Fin 2) (Fin 2) ℚ_[p], M.det ≠ 0 → translate N (vertexOf M) = vertexOf (M * N.1)) ∧ (∀ (M : GL (Fin 2) ℚ_[p]) (v : LatticeVertex p), translate N (translate M v) = translate (M * N) v) ∧ ∀ v w : LatticeVertex p, (latticeGraph p).dist (translate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/McKeanTodaPrimes/Result.denominatorFormula": {
       "module": "D5/S3/Arith/McKeanTodaPrimes/Result",
       "name": "D5.S3.Arith.McKeanTodaPrimes.Result.denominatorFormula",
@@ -12360,6 +12750,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Hamming/EightWordPuncturedCover.result": {
+      "module": "D5/S3/Combinatorics/Hamming/EightWordPuncturedCover",
+      "name": "D5.S3.Combinatorics.Hamming.EightWordPuncturedCover.result",
+      "kind": "theorem",
+      "statement_id": "sha256:80f1131cd55380cf2dd49577e776006b62855bd553d78cbaabe0c93bede7660e",
+      "line": 739,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one": {
       "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
       "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_one",
@@ -14114,26 +14517,26 @@
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdEightTick.threshold_equal_floored_tick_through_eight": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdEightTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdEightTick.threshold_equal_floored_tick_through_eight",
+    "D5/S3/Combinatorics/Polycubes/ThresholdNineTick.threshold_equal_floored_tick_through_nine": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdNineTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdNineTick.threshold_equal_floored_tick_through_nine",
       "kind": "theorem",
-      "statement_id": "sha256:6bd1938d0ee57621d2cac12a9405bd3db32ffac416888aa7776bdf0dd58a3995",
-      "line": 202,
-      "signature": "theorem threshold_equal_floored_tick_through_eight {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 8) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:4c117203136b58228d0e8b792f26b4ab30d22a2e56b1a0ae08f988f6838ee905",
+      "line": 191,
+      "signature": "theorem threshold_equal_floored_tick_through_nine {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 9) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdNineTick.threshold_equal_floored_tick_through_nine": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdNineTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdNineTick.threshold_equal_floored_tick_through_nine",
+    "D5/S3/Combinatorics/Polycubes/ThresholdTenTick.threshold_equal_floored_tick_through_ten": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdTenTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdTenTick.threshold_equal_floored_tick_through_ten",
       "kind": "theorem",
-      "statement_id": "sha256:c55d3667d72aae479aee5ad306bc8e1c09aca34d7efaa362c60a907e74e6c2ce",
-      "line": 191,
-      "signature": "theorem threshold_equal_floored_tick_through_nine {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 9) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:3cbe3d72201a86b34ff0beab2b8d4602342137c2729e64e679bb6b3ba6ea186b",
+      "line": 195,
+      "signature": "theorem threshold_equal_floored_tick_through_ten {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 10) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14291,6 +14694,149 @@
       "statement_id": "sha256:9573e81344ff251dea8a8c4b1e53e1fd510ddb18c1ebc831bb367d5e3753736c",
       "line": 135,
       "signature": "theorem uniform_remaining_name_hit [Fintype V] [Fintype N] (K : Finset V) (A : Finset N) (knownNames : K ↪ N) (hsep : ∀ x, knownNames x ∉ A) (h : Nonempty (Candidates K A knownNames)) : let availableCount"
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/AttainedValues.exists_visibleDim_eq_iff": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/AttainedValues",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.AttainedValues.exists_visibleDim_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:fa0e7cffce914b90480d4c4c2ebcec0a6948378a6c92671a5efdfdfaacd8bd75",
+      "line": 301,
+      "signature": "theorem exists_visibleDim_eq_iff (r : ℕ) {m : ℕ} [NeZero m] (hm : Odd m) (v : ℕ) : (∃ K : Matrix ((Fin r → ZMod 2) × ZMod m) ((Fin r → ZMod 2) × ZMod m) ℝ, K.IsSymm ∧ (∀ g x y, K (g + x) (g + y) = K x y) ∧ ∀ x, visibleDim K x = v) ↔ 1 ≤ v ∧ 2 * v ≤ 2 ^ r * (m + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/AttainedValues.extremalWeight_attains": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/AttainedValues",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.AttainedValues.extremalWeight_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:fa0e7cffce914b90480d4c4c2ebcec0a6948378a6c92671a5efdfdfaacd8bd75",
+      "line": 290,
+      "signature": "theorem extremalWeight_attains (r : ℕ) {m : ℕ} [NeZero m] (hm : Odd m) : ((∀ i : Fin r, extremalWeight r m (Pi.single i 1, 0) = 3 * 2 ^ (i : ℕ)) ∧ (3 ≤ m → extremalWeight r m (0, 1) = 1 ∧ extremalWeight r m (0, -1) = 1) ∧ ∀ z, (∀ i : Fin r, z ≠ (Pi.single i 1, 0)) → (3 ≤ m → z ≠ (0, 1) ∧ z ≠ (0, -1)) → extremalWeight r m z = 0) ∧ ∀ x, 2 * visibleDim (translationMatrix (extremalWeight r m)) x = 2 ^ r * (m + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/ExtremalClassification.extremal_classification": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/ExtremalClassification",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.ExtremalClassification.extremal_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:c5418c632cf5c66b3646e9003647494358199792dd69673fb92572fb943aee2a",
+      "line": 569,
+      "signature": "theorem extremal_classification {K : Matrix X X ℝ} (hK : K.IsSymm) [MulAction.IsPretransitive (autGroup K) X] {r m : ℕ} (hm : Odd m) (hN : Fintype.card X = 2 ^ r * m) {x : X} (hx : 2 * visibleDim K x = 2 ^ r * (m + 1)) : ∃ (A : Type u) (_ : AddCommGroup A) (_ : Fintype A), Fintype.card A = m ∧ (PermIso (autGroup K) (typeA A r) ∨ ∃ s, r = s + 1 ∧ PermIso (autGroup K) (typeB A s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/ExtremalRealization.exists_extremal": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/ExtremalRealization",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.ExtremalRealization.exists_extremal",
+      "kind": "theorem",
+      "statement_id": "sha256:5ef5b4189226eb12dce69d8b2bb8c3312ce73211ce79e520a79ac70f23508b0b",
+      "line": 413,
+      "signature": "theorem exists_extremal (hA : Odd (Fintype.card A)) : (∀ r, ∃ K : Matrix (A × (Fin r → ZMod 2)) (A × (Fin r → ZMod 2)) ℝ, K.IsSymm ∧ autGroup K = typeA A r ∧ ∀ x, 2 * visibleDim K x = 2 ^ r * (Fintype.card A + 1)) ∧ ∀ s, ∃ K : Matrix (A × (Fin (s + 1) → ZMod 2)) (A × (Fin (s + 1) → ZMod 2)) ℝ, K.IsSymm ∧ autGroup K = typeB A s ∧ ∀ x, 2 * visibleDim K x = 2 ^ (s + 1) * (Fintype.card A + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/FullVisibility.fullVisibility_group": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/FullVisibility",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.FullVisibility.fullVisibility_group",
+      "kind": "theorem",
+      "statement_id": "sha256:b9f54ae0f4abf45563b58327379fc76bdfb0f5bb0eadd53bd85080bd9a238a72",
+      "line": 237,
+      "signature": "theorem fullVisibility_group {K : Matrix X X ℝ} (hK : K.IsSymm) (hG : ∀ (g : G) (x y : X), K (g • x) (g • y) = K x y) {x₀ : X} (h : visibleDim K x₀ = Fintype.card X) : ∃ (r : ℕ) (e : X ≃ (Fin r → ZMod 2)) (w : (Fin r → ZMod 2) → ℝ), Fintype.card X = 2 ^ r ∧ (∀ x y, K x y = w (e x + e y)) ∧ Function.Injective (walsh w) ∧ (∀ σ, σ ∈ autGroup K ↔ ∃ t, ∀ x, e (σ x) = t + e x) ∧ ∀ σ ∈ autGroup K, ∃ g : G, ∀ x, g • x = σ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/FullVisibility.fullVisibility_tfae": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/FullVisibility",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.FullVisibility.fullVisibility_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:b9f54ae0f4abf45563b58327379fc76bdfb0f5bb0eadd53bd85080bd9a238a72",
+      "line": 215,
+      "signature": "theorem fullVisibility_tfae {K : Matrix X X ℝ} (hK : K.IsSymm) (hG : ∀ (g : G) (x y : X), K (g • x) (g • y) = K x y) (x : X) : [visibleDim K x = Fintype.card X, ∀ μ ∈ spectrum ℝ K, mult K μ = 1, ∃ (r : ℕ) (e : X ≃ (Fin r → ZMod 2)) (w : (Fin r → ZMod 2) → ℝ), Fintype.card X = 2 ^ r ∧ (∀ x y, K x y = w (e x + e y)) ∧ Function.Injective (walsh w)].TFAE",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/IrreducibleLength.visibleDim_le_card_orbits": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/IrreducibleLength",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.IrreducibleLength.visibleDim_le_card_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:99f8fb33f87a32d0629a9681a001e5c0cfebdf857759954bfe85c72ed9a3d90a",
+      "line": 491,
+      "signature": "theorem visibleDim_le_card_orbits {K : Matrix Y Y ℝ} (hG : ∀ (g : G) (x y : Y), K (g • x) (g • y) = K x y) (y : Y) : visibleDim K y ≤ Nat.card (MulAction.orbitRel.Quotient (MulAction.stabilizer G y) Y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SignCharacters.visibleDim_bound": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SignCharacters",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.SignCharacters.visibleDim_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:e69010d750721d3f045f30ccc11493116191580c809e610dc06e5b954f36ff40",
+      "line": 284,
+      "signature": "theorem visibleDim_bound {K : Matrix X X ℝ} (hK : K.IsSymm) (hG : ∀ (g : G) (x y : X), K (g • x) (g • y) = K x y) {r m : ℕ} (hm : Odd m) (hN : Fintype.card X = 2 ^ r * m) (x : X) : ∃ k, k ≤ r ∧ Nat.card (signChars G X) = 2 ^ k ∧ 2 ^ k ∣ Fintype.card X ∧ (simpleEigenvalues K).ncard ≤ 2 ^ k ∧ 2 * visibleDim K x ≤ Fintype.card X + 2 ^ k ∧ 2 * visibleDim K x ≤ 2 ^ r * (m + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SignCharacters.visibleDim_eq_max_iff": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SignCharacters",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.SignCharacters.visibleDim_eq_max_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e69010d750721d3f045f30ccc11493116191580c809e610dc06e5b954f36ff40",
+      "line": 311,
+      "signature": "theorem visibleDim_eq_max_iff {K : Matrix X X ℝ} (hK : K.IsSymm) (hG : ∀ (g : G) (x y : X), K (g • x) (g • y) = K x y) {r m : ℕ} (hm : Odd m) (hN : Fintype.card X = 2 ^ r * m) (x : X) : 2 * visibleDim K x = 2 ^ r * (m + 1) ↔ (simpleEigenvalues K).ncard = 2 ^ r ∧ ∀ μ ∈ spectrum ℝ K, mult K μ = 1 ∨ mult K μ = 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SpectralDecomposition.visibleDim_eq_card_spectrum": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SpectralDecomposition",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.SpectralDecomposition.visibleDim_eq_card_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:a68820dc6e8c8ca746df6f85b41d06fc5f3eb28fddd75b316c5473be17e23825",
+      "line": 285,
+      "signature": "theorem visibleDim_eq_card_spectrum {K : Matrix X X ℝ} (hK : K.IsSymm) (hG : ∀ (g : G) (x y : X), K (g • x) (g • y) = K x y) (x : X) : visibleDim K x = (spectrum ℝ K).ncard",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/TranslationMatrices.walsh_injective_iff_of_support_basis": {
+      "module": "D5/S3/Combinatorics/SpectralGraph/VisibleDimension/TranslationMatrices",
+      "name": "D5.S3.Combinatorics.SpectralGraph.VisibleDimension.TranslationMatrices.walsh_injective_iff_of_support_basis",
+      "kind": "theorem",
+      "statement_id": "sha256:a0ae2191d420e932a8ce1ddf32ba23deaaf70930b08ef4416e7e632bb579b668",
+      "line": 339,
+      "signature": "theorem walsh_injective_iff_of_support_basis {ι : Type*} [Fintype ι] (b : Basis ι (ZMod 2) V) {w : V → ℝ} (hw : ∀ t, t ≠ 0 → t ∉ Set.range b → w t = 0) : Function.Injective (walsh w) ↔ ∀ e : ι → ℤ, (∀ i, e i = -1 ∨ e i = 0 ∨ e i = 1) → ∑ i, e i * w (b i) = 0 → e = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/SubsetSpectrum/HalfIntegerOccupancy.mixed_half_weights_bound": {
       "module": "D5/S3/Combinatorics/SubsetSpectrum/HalfIntegerOccupancy",
@@ -15389,6 +15935,110 @@
       "statement_id": "sha256:f00b7d323674b623c27df08472bc3ac49bffd60c95d045e398ad4941cab2b34b",
       "line": 105,
       "signature": "theorem realizes_iff (B : I → Set X) (N : P → Set X) : (∃ F : (X → Bool) → P → Bool, Local N F ∧ (∀ x, (∀ p, F x p = true) ↔ target B x)) ↔ HoleCondition B N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocality.holeRadius_iff_localityRadius_le": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocality.holeRadius_iff_localityRadius_le",
+      "kind": "theorem",
+      "statement_id": "sha256:8817e8d743ac92be7805227d79f2bff0ed0b54681e3ec89e8767a1f2a6f25645",
+      "line": 310,
+      "signature": "theorem holeRadius_iff_localityRadius_le (r : ℕ) : HoleRadius n d r ↔ localityRadius n d ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocality.realizable_iff_holeRadius": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocality",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocality.realizable_iff_holeRadius",
+      "kind": "theorem",
+      "statement_id": "sha256:8817e8d743ac92be7805227d79f2bff0ed0b54681e3ec89e8767a1f2a6f25645",
+      "line": 290,
+      "signature": "theorem realizable_iff_holeRadius (r : ℕ) : Realizable n d r ↔ HoleRadius n d r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityBounds.delta_isGreatest": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityBounds",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocalityBounds.delta_isGreatest",
+      "kind": "theorem",
+      "statement_id": "sha256:36d6382298b4fa0b8977bddee7de08d1da6d14862900ba3d1ac8a62e4f082dd8",
+      "line": 183,
+      "signature": "theorem delta_isGreatest (hn : 2 ≤ n) (hd : 0 < d) : IsGreatest {k : ℤ | ∃ A : Fin d → Fin d → ℤˣ, ∀ s : Fin d → ℤ, (∀ j, Odd (s j) ∧ |s j| ≤ (n : ℤ) - 1) → ∃ i, k ≤ ∑ j, (A i j : ℤ) * s j} (delta n d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityBounds.pairBound_le_localityRadius": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityBounds",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocalityBounds.pairBound_le_localityRadius",
+      "kind": "theorem",
+      "statement_id": "sha256:36d6382298b4fa0b8977bddee7de08d1da6d14862900ba3d1ac8a62e4f082dd8",
+      "line": 358,
+      "signature": "theorem pairBound_le_localityRadius (hn : 0 < n) (hd : 2 ≤ d) : pairBound n d ≤ localityRadius n d ∧ (Odd n → localityRadius n d = pairBound n d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.delta_values": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocalityValues.delta_values",
+      "kind": "theorem",
+      "statement_id": "sha256:7287a0a76eafe69a53c9f427bfb6d57b9f5da4dda8678fd5c121783d9a9f142e",
+      "line": 473,
+      "signature": "theorem delta_values (hn : 2 ≤ n) : delta n 2 = 0 ∧ delta n 3 = 1 ∧ delta n 4 = 2 ∧ delta n 5 = 1 ∧ delta n 6 = 2 ∧ delta n 7 = 3 ∧ delta n 8 = 2 ∧ delta n 9 = 3 ∧ delta n 12 = 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.localityRadius_eq_pairBound_iff": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocalityValues.localityRadius_eq_pairBound_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7287a0a76eafe69a53c9f427bfb6d57b9f5da4dda8678fd5c121783d9a9f142e",
+      "line": 604,
+      "signature": "theorem localityRadius_eq_pairBound_iff (hn : 0 < n) (hd : 2 ≤ d) : localityRadius n d = pairBound n d ↔ Odd n ∨ d = 2 ∨ d = 3 ∨ d = 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.localityRadius_even_values": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocalityValues.localityRadius_even_values",
+      "kind": "theorem",
+      "statement_id": "sha256:7287a0a76eafe69a53c9f427bfb6d57b9f5da4dda8678fd5c121783d9a9f142e",
+      "line": 537,
+      "signature": "theorem localityRadius_even_values (hn : Even n) (hn0 : 0 < n) : localityRadius n 2 = 2 * n - 1 ∧ 2 * localityRadius n 3 = 5 * n - 2 ∧ localityRadius n 4 = 3 * n - 1 ∧ 2 * localityRadius n 5 = 7 * n - 4 ∧ localityRadius n 6 = 4 * n - 2 ∧ 2 * localityRadius n 7 = 9 * n - 4 ∧ localityRadius n 8 = 5 * n - 3 ∧ 2 * localityRadius n 9 = 11 * n - 6 ∧ localityRadius n 12 = 7 * n - 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.localityRadius_sub_pairBound": {
+      "module": "D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues",
+      "name": "D5.S3.ConceptDynamics.Sufficiency.OrthantLocalityValues.localityRadius_sub_pairBound",
+      "kind": "theorem",
+      "statement_id": "sha256:7287a0a76eafe69a53c9f427bfb6d57b9f5da4dda8678fd5c121783d9a9f142e",
+      "line": 675,
+      "signature": "theorem localityRadius_sub_pairBound (hn : Even n) (hn0 : 0 < n) : (∀ j : ℕ, 2 ^ j ≤ d → j % 2 = d % 2 → (j : ℤ) - ((d % 2 : ℕ) : ℤ) ≤ 2 * ((localityRadius n d : ℤ) - pairBound n d)) ∧ (∀ B : ℕ, 2 * 4 ^ B ≤ d → pairBound n d + B ≤ localityRadius n d)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -27396,6 +28046,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/FaceSymmetry.face_symmetry": {
+      "module": "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/FaceSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.EdgeSumSubdivision.FaceSymmetry.face_symmetry",
+      "kind": "theorem",
+      "statement_id": "sha256:94ea4affb4e0e2bb585a8833fbf74dd2c8f9d0fc807d42cb445a5ceac594e6d0",
+      "line": 160,
+      "signature": "theorem face_symmetry (w : List (Option ι)) : let F : Set (ι → ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/GapLaw.weaklyTame_gap": {
+      "module": "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/GapLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.EdgeSumSubdivision.GapLaw.weaklyTame_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:bbf21a1137cd08fbb11d5002efd1db2cdd57ad44e3db07cc74c3b9b9db20d049",
+      "line": 493,
+      "signature": "theorem weaklyTame_gap {v : ι → E} (hv : WeaklyTame v) (w : List (Option ι)) (i j : ι) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/GapSharpness.isLUB_gap_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/GapSharpness",
+      "name": "D5.S3.Geometry.UnitQuaternions.EdgeSumSubdivision.GapSharpness.isLUB_gap_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6fcc1928a255b209e4e52664ca2ef317fa3b3c670b3c10c712ac966db1db810b",
+      "line": 365,
+      "signature": "theorem isLUB_gap_iff (t : ℕ) : let G : Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/IntegralEdgeLaw.form_edge_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/IntegralEdgeLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.EdgeSumSubdivision.IntegralEdgeLaw.form_edge_law",
+      "kind": "theorem",
+      "statement_id": "sha256:c50017b97d2c648a5e3f2bfd16ae472491d80732536d0cdc7ea87a99aaec3044",
+      "line": 98,
+      "signature": "theorem form_edge_law (t : ℕ) (w : List (Option ι)) {i j : ι} (hij : i ≠ j) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/OctantDegreeCensus.octant_radical_degrees": {
+      "module": "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/OctantDegreeCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.EdgeSumSubdivision.OctantDegreeCensus.octant_radical_degrees",
+      "kind": "theorem",
+      "statement_id": "sha256:87ee1d91c6ff561fbd6e4a3672850d55b6851d87cc985270259d8969a3e91b76",
+      "line": 146,
+      "signature": "theorem octant_radical_degrees (m : ℕ) : (∀ w : Fin m → Digit, Module.finrank ℚ (faceField (asTriangle (octantFace w))) = 2 ^ min 2 (List.ofFn w).reduceOption.toFinset.card) ∧ ([1, 2, 4].map fun d => ((faces m root).filter fun t => Module.finrank ℚ (faceField t) == d).length) = [1, 3 * (2 ^ m - 1), (2 ^ m - 1) * (2 ^ m - 2)]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.calibration": {
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.InverseFrameReturn.calibration",
@@ -29908,6 +30623,227 @@
         "propext"
       ]
     },
+    "D5/S3/LatticeGauge/KleinGrid/ChiralIndex.graph_index": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/ChiralIndex",
+      "name": "D5.S3.LatticeGauge.KleinGrid.ChiralIndex.graph_index",
+      "kind": "theorem",
+      "statement_id": "sha256:80b7ba593d8e8a15698b5ff88e3211980fc4a374d0cc01605de2f47ac8aa754c",
+      "line": 376,
+      "signature": "theorem graph_index {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] (src tgt : E → V) (c : V → Bool) (hc : ∀ e, c (src e) ≠ c (tgt e)) (w w' : E → ℂ) : graphHop src tgt w w' * colourParity c = -(colourParity c * graphHop src tgt w w') ∧ ∀ h : graphHop src tgt w w' * colourParity c = -(colourParity c * graphHop src tgt w w'), (plusToMinus _ _ h).index = ((univ.filter fun p => c p = true).card : ℤ) - (univ.filter fun p => c p = false).card ∧ 4 * (plusToMinus _ _ h).index = (∑ p ∈ univ.filter (fun p => c p = true), (4 - (edgeDegree src tgt p : ℤ))) - ∑ p ∈ univ.filter (fun p => c p = false)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/ChiralIndex.grid_index": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/ChiralIndex",
+      "name": "D5.S3.LatticeGauge.KleinGrid.ChiralIndex.grid_index",
+      "kind": "theorem",
+      "statement_id": "sha256:80b7ba593d8e8a15698b5ff88e3211980fc4a374d0cc01605de2f47ac8aa754c",
+      "line": 516,
+      "signature": "theorem grid_index [NeZero n] [NeZero m] (hn : Even n) (hm : Even m) : (∀ s : KleinWeight n m, s.D * kleinParity hn hm = -(kleinParity hn hm * s.D) ∧ ∀ h : s.D * kleinParity hn hm = -(kleinParity hn hm * s.D), (plusToMinus s.D (kleinParity hn hm) h).index = 0) ∧ ∀ s : TorusWeight n m, s.D * torusParity hn hm = -(torusParity hn hm * s.D) ∧ ∀ h : s.D * torusParity hn hm = -(torusParity hn hm * s.D), (plusToMinus s.D (torusParity hn hm) h).index = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/ChiralIndex.index_normal_operator": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/ChiralIndex",
+      "name": "D5.S3.LatticeGauge.KleinGrid.ChiralIndex.index_normal_operator",
+      "kind": "theorem",
+      "statement_id": "sha256:80b7ba593d8e8a15698b5ff88e3211980fc4a374d0cc01605de2f47ac8aa754c",
+      "line": 260,
+      "signature": "theorem index_normal_operator {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] (D P : Module.End ℂ V) (hD : LinearMap.adjoint D * D = D * LinearMap.adjoint D) (hP : P * P = 1) (h : D * P = -(P * D)) : ∃ hN : ∀ x ∈ LinearMap.ker D, P x ∈ LinearMap.ker D, LinearMap.trace ℂ _ (P.restrict hN) = ((plusToMinus D P h).index : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/HoppingOperator.grid_hermitian": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/HoppingOperator",
+      "name": "D5.S3.LatticeGauge.KleinGrid.HoppingOperator.grid_hermitian",
+      "kind": "theorem",
+      "statement_id": "sha256:f444a4f8a82bda5f40c74d5fcd6aafd69db107c55e2f7e3d18cffefc11dee950",
+      "line": 410,
+      "signature": "theorem grid_hermitian (n m : ℕ) : (∀ (s : KleinWeight n m) (h κ : ℂ), ‖h‖ = 1 → ‖κ‖ = 1 → ∀ f g : kleinSpace n m h κ, boxInner n m f (s.op h κ g) = boxInner n m (s.op h κ f) g) ∧ ∀ (s : TorusWeight n m) (h h' : ℂ), ‖h‖ = 1 → ‖h'‖ = 1 → ∀ f g : torusSpace n m h h', boxInner n m f (s.op h h' g) = boxInner n m (s.op h h' f) g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/KleinGap.klein_real_gap": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/KleinGap",
+      "name": "D5.S3.LatticeGauge.KleinGrid.KleinGap.klein_real_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:56b419330c57661fca8debb098c2b379bf3f4bc852abf31a22eba91d3b86977f",
+      "line": 693,
+      "signature": "theorem klein_real_gap [NeZero n] [NeZero m] (s : KleinFluxWeight n m) (hs : IsRealSign s.hor s.ver) (hn : Even n) (hm : Even m) (hns : LinearMap.ker s.D = ⊥) : (4 ≤ n → IsLeast {r : ℝ | ∃ ν : ℂ, s.D.HasEigenvalue ν ∧ r = ‖ν‖} (2 * Real.sin (π / n)) ∧ Module.finrank ℂ (s.D.eigenspace ((2 * Real.sin (π / n) : ℝ) : ℂ)) = 2 ∧ Module.finrank ℂ (s.D.eigenspace ((-(2 * Real.sin (π / n)) : ℝ) : ℂ)) = 2) ∧ (n = 2 → IsLeast {r : ℝ | ∃ ν : ℂ, s.D.HasEigenvalue ν ∧ r = ‖ν‖} (if colHol m s.ver = (-1) ^ (m / 2) then 2 else 2 * √(1 + Real.sin (π / m) ^ 2)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/KleinSpectrum.klein_spectrum": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/KleinSpectrum",
+      "name": "D5.S3.LatticeGauge.KleinGrid.KleinSpectrum.klein_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:4fd30676fd0bd5a49352886009204b512e61ef2bad644fb9e8704afa8f8a7490",
+      "line": 420,
+      "signature": "theorem klein_spectrum [NeZero n] [NeZero m] (s : KleinFluxWeight n m) (hnm : Even (n * m)) {α : ℝ} (hα : colHol m s.ver = Complex.exp (α * Complex.I)) : ((s.D ^ 2).charpoly.roots = (range (2 * m)).val.bind fun k => (theta n (rowHol n s.hor 0) k).val.map fun θ => ((4 * Real.cos θ ^ 2 + 4 * Real.cos (phi m α k) ^ 2 : ℝ) : ℂ)) ∧ (Even n → s.D.charpoly.roots = ((range (2 * m)).val.bind fun k => ((theta n (rowHol n s.hor 0) k).filter fun θ => θ < π / 2).val.bind fun θ => {((2 * √(Real.cos θ ^ 2 + Real.cos (phi m α k) ^ 2) : ℝ) : ℂ), ((-(2 * √(Real.cos θ ^ 2 + Real.cos (phi m α k) ^ 2)) : ℝ) : ℂ)})",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/KleinZeroModes.klein_nullity": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/KleinZeroModes",
+      "name": "D5.S3.LatticeGauge.KleinGrid.KleinZeroModes.klein_nullity",
+      "kind": "theorem",
+      "statement_id": "sha256:b4b549a1f6d81960d99f78602df449a0829809987092dfcc7e246c3d9a333e48",
+      "line": 530,
+      "signature": "theorem klein_nullity [NeZero n] [NeZero m] (s : KleinFluxWeight n m) (hnm : Even (n * m)) : Module.finrank ℂ (LinearMap.ker s.D) = (if Even n ∧ rowHol n s.hor 0 = (-1) ^ (n / 2) ∧ colHol m s.ver ^ 2 = (-1) ^ m then 2 else 0) ∧ (IsRealSign s.hor s.ver → Module.finrank ℂ (LinearMap.ker s.D) = if Even n ∧ Even m ∧ rowHol n s.hor 0 = (-1) ^ (n / 2) then 2 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/KleinZeroModes.klein_zero_modes": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/KleinZeroModes",
+      "name": "D5.S3.LatticeGauge.KleinGrid.KleinZeroModes.klein_zero_modes",
+      "kind": "theorem",
+      "statement_id": "sha256:b4b549a1f6d81960d99f78602df449a0829809987092dfcc7e246c3d9a333e48",
+      "line": 599,
+      "signature": "theorem klein_zero_modes [NeZero n] [NeZero m] (s : KleinFluxWeight n m) (hn : Even n) (hh : rowHol n s.hor 0 = (-1) ^ (n / 2)) : (Even m → colHol m s.ver = (-1) ^ (m / 2) → ∃ ψ₀ ψ₁ : kleinSpace n m 1 1, LinearMap.ker s.D = Submodule.span ℂ {ψ₀, ψ₁} ∧ (∀ u v, ‖(ψ₀ : ℤ → ℤ → ℂ) u v‖ = if Even u ∧ Even v then 1 else 0) ∧ ∀ u v, ‖(ψ₁ : ℤ → ℤ → ℂ) u v‖ = if Even u ∧ Odd v then 1 else 0) ∧ (Even m → colHol m s.ver = -(-1) ^ (m / 2) → ∃ ψ₀ ψ₁ : kleinSpace n m 1 1, LinearMap.ker s.D = Submodule.span ℂ {ψ₀, ψ₁} ∧ (∀ u v, ‖(ψ₀ : ℤ → ℤ → ℂ) u v‖ = if Odd u ∧ Odd v then 1 else 0) ∧ ∀ u v, ‖(ψ₁ : ℤ → ℤ → ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/PinStructures.pin_structures": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/PinStructures",
+      "name": "D5.S3.LatticeGauge.KleinGrid.PinStructures.pin_structures",
+      "kind": "theorem",
+      "statement_id": "sha256:b99c26d8235ab52e19d9def8e7f8706ee3149994ec9f4bd92d45ab62d54242ad",
+      "line": 281,
+      "signature": "theorem pin_structures (hγ : IsCliffordPair γ₁ γ₂) {σ : ℂ} (hσ : σ ≠ 0) : (∀ T G : Matrix (Fin 2) (Fin 2) ℂ, IsPinStructure γ₁ γ₂ σ T G ↔ ∃ ε c : ℂ, (ε = 1 ∨ ε = -1) ∧ c ^ 2 = σ ∧ T = ε • 1 ∧ G = c • γ₂) ∧ {p : Matrix (Fin 2) (Fin 2) ℂ × Matrix (Fin 2) (Fin 2) ℂ | IsPinStructure γ₁ γ₂ σ p.1 p.2}.ncard = 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/Quadrangulation.exists_quadrangulation": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/Quadrangulation",
+      "name": "D5.S3.LatticeGauge.KleinGrid.Quadrangulation.exists_quadrangulation",
+      "kind": "theorem",
+      "statement_id": "sha256:b301d909c1deb78a1fd2009146a64571e6f3acabe3dd9e46eb1bfc6f2a14948b",
+      "line": 636,
+      "signature": "theorem exists_quadrangulation (d : ℤ) : (∀ g : ℕ, ∃ (F : Type) (_ : Finite F) (Q : BipartiteQuadrangulation F), Q.Connected ∧ Q.Orientable ∧ Q.eulerChar = 2 - 2 * g ∧ (Nat.card Q.BlackVertex : ℤ) - Nat.card Q.WhiteVertex = d) ∧ ∀ k : ℕ, 1 ≤ k → ∃ (F : Type) (_ : Finite F) (Q : BipartiteQuadrangulation F), Q.Connected ∧ ¬ Q.Orientable ∧ Q.eulerChar = 2 - k ∧ (Nat.card Q.BlackVertex : ℤ) - Nat.card Q.WhiteVertex = d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/SpinDirac.dirac_equiv": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/SpinDirac",
+      "name": "D5.S3.LatticeGauge.KleinGrid.SpinDirac.dirac_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:9157157cbd888c9ba2631e83a6c52b7958612dd1cff5d03e2bb90e2d014e0527",
+      "line": 473,
+      "signature": "theorem dirac_equiv (hγ : IsCliffordPair γ₁ γ₂) (hn : Even n) {ε c : ℂ} (s s' : KleinFluxWeight n m) (hh : rowHol n s.hor 0 = ε * (-1) ^ (n / 2)) (hh' : rowHol n s'.hor 0 = ε * (-1) ^ (n / 2)) (hκ : colHol m s.ver = c * Complex.I ^ (-(m : ℤ))) (hκ' : colHol m s'.ver = -(-1) ^ m * (c * Complex.I ^ (-(m : ℤ)))) : ∃ Φ : (kleinSpace n m 1 1 × kleinSpace n m 1 1) ≃ₗ[ℂ] spinorSpace n m γ₂ ε c, (∀ f u v, ∑ i, ‖(Φ f : ℤ → ℤ → Fin 2 → ℂ) u v i‖ ^ 2 = ‖(f.1 : ℤ → ℤ → ℂ) u v‖ ^ 2 + ‖(f.2 : ℤ → ℤ → ℂ) u v‖ ^ 2) ∧ ∀ f, dirac hγ n m ε c (Φ f) = Φ (s.D f.1, s'.D f.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/SpinDirac.dirac_zero_modes": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/SpinDirac",
+      "name": "D5.S3.LatticeGauge.KleinGrid.SpinDirac.dirac_zero_modes",
+      "kind": "theorem",
+      "statement_id": "sha256:9157157cbd888c9ba2631e83a6c52b7958612dd1cff5d03e2bb90e2d014e0527",
+      "line": 533,
+      "signature": "theorem dirac_zero_modes [NeZero n] [NeZero m] (hγ : IsCliffordPair γ₁ γ₂) (hn : Even n) {ε c : ℂ} (hc : ‖c‖ = 1) : Module.finrank ℂ (LinearMap.ker (dirac hγ n m ε c)) = if ε = 1 ∧ c ^ 2 = 1 then 4 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/TorusModes.torus_zero_modes": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/TorusModes",
+      "name": "D5.S3.LatticeGauge.KleinGrid.TorusModes.torus_zero_modes",
+      "kind": "theorem",
+      "statement_id": "sha256:88c4c0b00eed71ec448d1c33fe733a84f694a54ef673b7e5ec80c7bf29e36fef",
+      "line": 325,
+      "signature": "theorem torus_zero_modes [NeZero n] [NeZero m] (s : TorusFluxWeight n m) (hn : Even n) (hm : Even m) : Module.finrank ℂ (LinearMap.ker s.D) = (if rowHol n s.hor 0 = (-1) ^ (n / 2) ∧ colHol m s.ver = (-1) ^ (m / 2) then 4 else 0) ∧ (rowHol n s.hor 0 = (-1) ^ (n / 2) → colHol m s.ver = (-1) ^ (m / 2) → ∃ b : Module.Basis (Fin 2 × Fin 2) ℂ (LinearMap.ker s.D), ∀ (a : Fin 2 × Fin 2) (u v : ℤ), ‖((b a : torusSpace n m 1 1) : ℤ → ℤ → ℂ) u v‖ = if u % 2 = ((a.1 : ℕ) : ℤ) ∧ v % 2 = ((a.2 : ℕ) : ℤ) then 1 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/WeightClasses.card_real_classes": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/WeightClasses",
+      "name": "D5.S3.LatticeGauge.KleinGrid.WeightClasses.card_real_classes",
+      "kind": "theorem",
+      "statement_id": "sha256:53a838d478dd2719b0cbd69188039fdcfd801f9e79b266b7c84b03f39ec75b6a",
+      "line": 515,
+      "signature": "theorem card_real_classes (n m : ℕ) [NeZero n] [NeZero m] : Nat.card (Quotient (kleinSetoid signs n m)) = (if Even (n * m) then 4 else 0) ∧ Nat.card (Quotient (torusSetoid signs n m)) = (if Even (n * m) then 4 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/WeightClasses.klein_classes": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/WeightClasses",
+      "name": "D5.S3.LatticeGauge.KleinGrid.WeightClasses.klein_classes",
+      "kind": "theorem",
+      "statement_id": "sha256:53a838d478dd2719b0cbd69188039fdcfd801f9e79b266b7c84b03f39ec75b6a",
+      "line": 350,
+      "signature": "theorem klein_classes (S : Set ℂ) [hS : IsPhaseGroup S] (n m : ℕ) [NeZero n] [NeZero m] : (∀ (s : KleinFluxWeight n m) (v : ℤ), rowHol n s.hor v = (-1) ^ ((n : ℤ) * v) * rowHol n s.hor 0) ∧ ∃ e : Quotient (kleinSetoid S n m) ≃ {h : S // (h : ℂ) ^ 2 = (-1) ^ (n * m)} × S, ∀ s, ((e (Quotient.mk _ s)).1 : ℂ) = rowHol n s.1.hor 0 ∧ ((e (Quotient.mk _ s)).2 : ℂ) = colHol m s.1.ver",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/WeightPerturbation.klein_dimerised_gap": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/WeightPerturbation",
+      "name": "D5.S3.LatticeGauge.KleinGrid.WeightPerturbation.klein_dimerised_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:9b3dab74a72c6f28ce3becbc1c25ed334ff97aa1661ad03dcaba52cc82242b9e",
+      "line": 357,
+      "signature": "theorem klein_dimerised_gap [NeZero n] [NeZero m] (s : KleinFluxWeight n m) (hm : Even m) (hs : LinearMap.ker s.D ≠ ⊥) (d : ℝ) : IsLeast {r : ℝ | ∃ ν : ℂ, (dimerise s.toKleinWeight hm d).D.HasEigenvalue ν ∧ r = ‖ν‖} (2 * min |d| 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LatticeGauge/KleinGrid/WeightPerturbation.klein_generic_invertible": {
+      "module": "D5/S3/LatticeGauge/KleinGrid/WeightPerturbation",
+      "name": "D5.S3.LatticeGauge.KleinGrid.WeightPerturbation.klein_generic_invertible",
+      "kind": "theorem",
+      "statement_id": "sha256:9b3dab74a72c6f28ce3becbc1c25ed334ff97aa1661ad03dcaba52cc82242b9e",
+      "line": 257,
+      "signature": "theorem klein_generic_invertible [NeZero n] [NeZero m] : (Function.Bijective fun s : {s : KleinWeight n m // IsRealWeight s} => edgeCoord s.1) ∧ ∃ p : MvPolynomial ((Fin n × Fin m) ⊕ (Fin n × Fin m)) ℝ, p ≠ 0 ∧ ∀ s : KleinWeight n m, IsRealWeight s → (MvPolynomial.eval (edgeCoord s) p ≠ 0 ↔ IsUnit s.D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.bargmann_triple_scale": {
       "module": "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant",
       "name": "D5.S3.LinearAlgebra.Matrix.BargmannGramDeterminant.bargmann_triple_scale",
@@ -29938,6 +30874,136 @@
       "line": 56,
       "signature": "theorem gram_triple_value (a b c : Quad4) (ha : Omega.Not (Omega.Eq a Quad4.zero)) (hb : Omega.Not (Omega.Eq b Quad4.zero)) (hc : Omega.Not (Omega.Eq c Quad4.zero)) : IntRatio.Equivalent (detGram3 a b c) (IntRatio.value (((((a.dot a).mul (b.dot b)).mul (c.dot c)).add (Omega.Int.two.mul (((a.dot b).mul (b.dot c)).mul (c.dot a)))).sub ((((Omega.Int.square (a.dot b)).mul (c.dot c)).add ((Omega.Int.square (b.dot c)).mul (a.dot a))).add ((Omega.Int.square (c.dot a)).mul (b.dot b)))) ((a.normSq.mul b.normSq).mul c.normSq))",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.centreSwapGroup_eq_top_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CentreStepGroup.centreSwapGroup_eq_top_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7d25540d623df9366c0a8804a5ecdc79d1ed41f91bed3afed456324b04bc1ad1",
+      "line": 572,
+      "signature": "theorem centreSwapGroup_eq_top_iff {i j : Fin n} (hij : i ≠ j) : centreSwapGroup n R i j = ⊤ ↔ n = 2 ∨ n = 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.mem_centreGroup_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CentreStepGroup.mem_centreGroup_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7d25540d623df9366c0a8804a5ecdc79d1ed41f91bed3afed456324b04bc1ad1",
+      "line": 430,
+      "signature": "theorem mem_centreGroup_iff (g : GL (Fin n) R) : g ∈ centreGroup n R ↔ (∃ t : ℤ, GeneralLinearGroup.det g = ((-1) ^ (n + 1) * pivotUnit n R) ^ t) ∧ ∀ he : Even n, ∃ σ : Equiv.Perm (Fin (n + 2)), g.1.map (residueTwo he R) = (labelRep he σ).1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.mem_centreSwapGroup_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CentreStepGroup.mem_centreSwapGroup_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7d25540d623df9366c0a8804a5ecdc79d1ed41f91bed3afed456324b04bc1ad1",
+      "line": 477,
+      "signature": "theorem mem_centreSwapGroup_iff {i j : Fin n} (hij : i ≠ j) (g : GL (Fin n) R) : g ∈ centreSwapGroup n R i j ↔ (∃ t : ℤ, GeneralLinearGroup.det g = pivotUnit n R ^ t ∨ GeneralLinearGroup.det g = -pivotUnit n R ^ t) ∧ ∀ he : Even n, ∃ σ : Equiv.Perm (Fin (n + 2)), g.1.map (residueTwo he R) = (labelRep he σ).1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel.congruenceSubgroup_le_cornerGroup_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CongruenceLevel.congruenceSubgroup_le_cornerGroup_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6dc4285a1131424f6dbf07153cddd3286ba94c605ca9621b2698c1db24ae9277",
+      "line": 59,
+      "signature": "theorem congruenceSubgroup_le_cornerGroup_iff (n : ℕ) (d : ℤ) : congruenceSubgroup d ≤ cornerGroup n ↔ n ≤ 2 ∨ 2 * ((n : ℤ) - 1) ∣ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel.map_reduction_cornerGroup": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CongruenceLevel.map_reduction_cornerGroup",
+      "kind": "theorem",
+      "statement_id": "sha256:6dc4285a1131424f6dbf07153cddd3286ba94c605ca9621b2698c1db24ae9277",
+      "line": 166,
+      "signature": "theorem map_reduction_cornerGroup (n q : ℕ) : ((cornerGroup n).map (reduction q) = ⊤ ↔ n ≤ 2 ∨ q.Coprime (2 * (n - 1))) ∧ (q ≠ 0 → (Submonoid.closure (Set.range (cornerStep (n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerIndex.index_cornerGroup": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerIndex",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CornerIndex.index_cornerGroup",
+      "kind": "theorem",
+      "statement_id": "sha256:6bf23139408db4c1f12076a375fcfea63c7dfc793b11947db95a2fd328df79a3",
+      "line": 320,
+      "signature": "theorem index_cornerGroup {n r m : ℕ} (hm : Odd m) (h : n - 1 = 2 ^ r * m) : (n + 1).factorial ∣ Nat.card SL(n, ZMod 2) ∧ ((cornerGroup n).index : ℝ) = (Nat.card SL(n, ZMod 2) / (n + 1).factorial : ℕ) * 2 ^ (r * n) * J n m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer.exists_permutation_action": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CornerStabilizer.exists_permutation_action",
+      "kind": "theorem",
+      "statement_id": "sha256:a816ac825d9ba4ba75bd1c414daf4360bdc139f6ccdad8faa0a78e5ab531e003",
+      "line": 355,
+      "signature": "theorem exists_permutation_action (hn : 2 ≤ n) : ∃ π : cornerGroup n →* Equiv.Perm (Fin (n + 1)), Function.Surjective π ∧ (∀ k, π ⟨cornerStep k, Subgroup.subset_closure ⟨k, rfl⟩⟩ = Equiv.swap 0 k.succ) ∧ (∀ (g : cornerGroup n) i, (reduction (2 * (n - 1)) g.1).1 *ᵥ target n i = target n (π g i)) ∧ π.ker.map (cornerGroup n).subtype = cornerGroup n ⊓ congruenceSubgroup (2 : ℤ) ∧ ∀ g : SL(n, ℤ), g ∈ cornerGroup n ⊓ congruenceSubgroup (2 : ℤ) ↔ g ∈ congruenceSubgroup (2 : ℤ) ∧ (reduction (2 * (n - 1)) g).1 *ᵥ 1 = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer.mem_cornerGroup_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CornerStabilizer.mem_cornerGroup_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a816ac825d9ba4ba75bd1c414daf4360bdc139f6ccdad8faa0a78e5ab531e003",
+      "line": 234,
+      "signature": "theorem mem_cornerGroup_iff (g : SL(n, ℤ)) : g ∈ cornerGroup n ↔ (fun v => (reduction (2 * (n - 1)) g).1 *ᵥ v) '' Set.range (target n) = Set.range (target n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerTransposeGroup.cornerTransposeGroup_eq_top_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerTransposeGroup",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.CornerTransposeGroup.cornerTransposeGroup_eq_top_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0e46271d639bee9bf4a522ddc69de47febee0cc1462486bc1660a080858518a2",
+      "line": 197,
+      "signature": "theorem cornerTransposeGroup_eq_top_iff (n : ℕ) : cornerTransposeGroup n = ⊤ ↔ n ≤ 2 ∨ Odd n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/CornerSteps/LabelRepresentation.centreStep_mul_cornerStep": {
+      "module": "D5/S3/LinearAlgebra/Matrix/CornerSteps/LabelRepresentation",
+      "name": "D5.S3.LinearAlgebra.Matrix.CornerSteps.LabelRepresentation.centreStep_mul_cornerStep",
+      "kind": "theorem",
+      "statement_id": "sha256:1665f8b551bd9b92c5ba5cfbd6d5340f39492e4f7b73b4580dfcf3ab48c0a987",
+      "line": 61,
+      "signature": "theorem centreStep_mul_cornerStep (k : Fin n) : centreStep n ℤ * (cornerStep k).1 = (cornerStep k).1ᵀ * centreStep n ℤ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
@@ -56051,6 +57117,19 @@
       "statement_id": "sha256:9958063b5ecf2d312730fb325987d7c0b4b95d66f9285d8c60ef242b8f1f42d9",
       "line": 141,
       "signature": "theorem fixed_mixture_probability_gap {n : ℕ} (w : Fin n → ℝ) (q : Fin 5 → Fin n → EuclideanSpace ℝ (Fin 4)) (p : Fin 5 → Fin 5 → Fin n → EuclideanSpace ℝ (Fin 4)) (hw : ∀ t, 0 ≤ w t) (hw1 : ∑ t, w t = 1) (hq : ∀ i t, ‖q i t‖ = 1) (hp : ∀ i j, i < j → ∀ t, ‖p i j t‖ = 1) (δ : ℝ) (errors : ∀ i j, i < j → |comparison w (q i) (q j) - 1 / 2| ≤ δ ∧ |comparison w (q i) (p i j) - (1 + √2 / 2) / 2| ≤ δ ∧ |comparison w (q j) (p i j) - (1 + √2 / 2) / 2| ≤ δ) : 5 / (80 * (1 + √2) ^ 2 * (2 + 4 * √2)) ≤ δ"
+    },
+    "D5/S3/Quantum/Rotors/GluedRotorFirstLevel.glued_first_level": {
+      "module": "D5/S3/Quantum/Rotors/GluedRotorFirstLevel",
+      "name": "D5.S3.Quantum.Rotors.GluedRotorFirstLevel.glued_first_level",
+      "kind": "theorem",
+      "statement_id": "sha256:7339ee91ba5a660296a3a3802a25f00f954c5e5c8799f76f1f1ba347e2aba230",
+      "line": 182,
+      "signature": "theorem glued_first_level (ha : ∀ i, 0 < a i) (D : Set (Fin N → ZMod 2)) : (∀ k : Fin N → ℕ, 3 * weight a (parity k) ≤ energy a k ∧ (energy a k = 3 * weight a (parity k) ↔ k = lift (parity k))) ∧ (∀ k : Fin N → ℕ, k ≠ 0 → parity k = 0 → 8 * minScale a ≤ energy a k ∧ (energy a k = 8 * minScale a ↔ ∃ i, a i = minScale a ∧ k = Pi.single i 2)) ∧ ((∃ e, IsLeast (positiveLevels a D) e) ↔ D.Nonempty) ∧ ∀ e : ℝ, (IsLeast (positiveLevels a D) e ↔ IsLeast (candidates a D) e) ∧ (IsLeast (positiveLevels a D) e → (∀ k : Fin N → ℕ, (parity k ∈ D ∧ energy a k = e) ↔ (0 ∈ D ∧ 8 * minScale a = e ∧ ∃ i, a i = m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Rotors/ProductBranchLevels.first_two_positive_levels": {
       "module": "D5/S3/Quantum/Rotors/ProductBranchLevels",

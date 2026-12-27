@@ -1,6 +1,6 @@
 # Noise in prefix gate and height readouts
 
-### Flip noise and one bit of zero-height information {#ou-actual-prefix-flip-height-transition}
+## Flip noise and one bit of zero-height information {#ou-actual-prefix-flip-height-transition}
 
 Use the calibrated equal-clock two- and three-leg paths with their common elapsed fraction $s$ before either first join. The prefix lag is $u=|\kappa(C_3(sL)-C_2(sL))|\sim |\kappa b_s|L^2$ for $b_s\ne0$. At each trial draw a fresh positive ordinate $\gamma\le T$ from the width-$1/2$ Poisson spectrum, with weights proportional to $m_\gamma/(\gamma^2+1/4)$ where $m_\gamma$ is its multiplicity. A coherent comparison with a calibrated reference gives dark-click probabilities zero and $p_\gamma=\sin^2(u\gamma/2)$ under the two candidates. Let each reported bit flip independently with known probability $0\le r<1/2$. Thus the reported click has probabilities $r$ and $r+a p_\gamma$ with $a=1-2r$. The ordinate distribution is common to both candidates. [Exact geometry and nonzero prefix lag](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [Actual-arc RH phase law](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
 
@@ -38,7 +38,7 @@ For a tag $J$ write $X=\mathbb E_T[p_\gamma\mid J]$. Its second moment $\mathbb 
 
 Under the dark-null law a trial has likelihood ratio $1+V$ with $V=aX(Y-r)/[r(1-r)]$, where $Y$ is the reported click. It has mean zero, variance $v_J=a^2\mathbb E_T X^2/[r(1-r)]$, and $|V|\le aP/r\to0$. When $nv_J\to I_J\in(0,\infty)$, Taylor expansion of $\log(1+V)$ and the bounded triangular-array central limit theorem give limiting log-likelihood laws $\mathcal N(-I_J/2,I_J)$ and $\mathcal N(I_J/2,I_J)$. For the second law use change of measure by $1+V$ in each trial, which reverses the limiting mean and preserves the limiting variance. The likelihood-ratio threshold at zero gives risk $\Phi(-\sqrt{I_J}/2)$. Zero limiting information gives risk $1/2$ by the affinity inequalities above. This proves the optimal risk and the trial-count ratio. [Poisson normalization and ordinate counting](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
 
-### Optimal binary gate tag under flip noise {#ou-actual-equal-clock-noisy-native-gate-tag}
+## Optimal binary gate tag under flip noise {#ou-actual-equal-clock-noisy-native-gate-tag}
 
 On the 24 calibrated admissible gates, the exact dyadic prefix label is the source $i$ for the three-leg route and the target $j$ for the two-leg route. Under uniform admissible-gate sampling, each ordered pair of distinct labels occurs with probability $1/6$. Encode the selected gate by one bit and flip that bit independently with probability $r\in[0,1/2]$. The decoder receives the reported bit and the exact prefix label. With prior $\pi$ on the three-leg route and $q=\min(\pi,1-\pi)$, the optimal error is
 $$
