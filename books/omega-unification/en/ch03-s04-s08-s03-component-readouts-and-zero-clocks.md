@@ -79,7 +79,7 @@ $$
 
 where $|x|$ is Hamming weight. The phase average depends only on the difference in weights, applying the [shared-ordinate Toeplitz Gram rule](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) with weights as channel indices.
 
-::: {.theorem #thm-ou-klein64-shared-phase-recovery title="Three-copy reference-bit discrimination with a shared symmetric phase" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7433140470" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
+::: {.theorem #thm-ou-klein64-shared-phase-recovery title="Three-copy reference-bit discrimination with a shared symmetric phase" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix D.5, Three-copy reference-bit discrimination with a shared symmetric phase" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
 For the equal-prior conditional product preparation above, the finite-copy formulas apply to any symmetric probability law for the ordinate. Let $f=F(t)$ and $g=F(3t)$. With one draw shared across the batch, the optimal success probabilities for identifying $s$ from $k$ reference bits are
 
 $$
@@ -106,7 +106,7 @@ $$
 
 The nonzero eigenvalues of the difference are the nonzero singular values of $C$ and their negatives. The square of the sum of the two singular values is $\operatorname{Tr}(CC^*)+2|\det C|$, yielding $P_3$.
 
-Conditional on $\gamma,s$, one $X$ outcome has mean $s\cos(\gamma t)$. The product of three outcomes then has mean $s(3f+g)/4$ after spectral averaging, by $\cos(3u)=4\cos^3u-3\cos u$. Multiplying the product by $\operatorname{sgn}(3f+g)$ yields a success probability of $1/2+|3f+g|/8$, with either guess allowed at zero mean. For $f=0$ or $g<f<0$, the radicand is exactly $(3f+g)^2$. With independent redraws the averaged state is $[(I+s f X)/2]^{\otimes k}$, which equals $I/2^k$ for both signs at $f=0$. [Source derivation for finite copy counts](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+Conditional on $\gamma,s$, one $X$ outcome has mean $s\cos(\gamma t)$. The product of three outcomes then has mean $s(3f+g)/4$ after spectral averaging, by $\cos(3u)=4\cos^3u-3\cos u$. Multiplying the product by $\operatorname{sgn}(3f+g)$ yields a success probability of $1/2+|3f+g|/8$, with either guess allowed at zero mean. For $f=0$ or $g<f<0$, the radicand is exactly $(3f+g)^2$. With independent redraws the averaged state is $[(I+s f X)/2]^{\otimes k}$, which equals $I/2^k$ for both signs at $f=0$.
 :::
 
 `CERT` Use the first $10142$ positive ordinates from Odlyzko's table with radius $3\cdot10^{-9}$ for each entry, and the total-mass enclosure $0.04613592806046257535<Z<0.04613592806046257537$ from the paired $\xi$ product above. Write $w_\gamma=2/(1+\gamma^2)$ and let $Z_n$ be the sum of the tabulated weights. At any real argument, the sum of the absolute values of all omitted cosine numerator terms is at most $\sup Z-\inf Z_n$, since each is bounded by its positive weight. Widen the tabulated numerator interval by this tail bound and divide by the same total-mass enclosure. With these inputs, the Arb calculation gives $F(0.062)>0.0046$ and $F(0.065)<-0.0020$. Evaluating on each of $32$ equal subintervals of $[0.062,0.065]$ gives $F(3t)<-0.16$ throughout. Finite total mass gives uniform convergence of the cosine series and hence continuity of $F$. The intermediate value theorem gives at least one $t_*\in(0.062,0.065)$ with $F(t_*)=0$. At such a root, one or two bits give success $1/2$. With three bits sharing the ordinate, measure $X$ on each and guess the negative of their product to attain the optimum above $0.52$. Independent redraws still yield a maximally mixed state. [Full-spectrum tail bound and root certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470) · [Ordinate table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
@@ -126,7 +126,7 @@ Thus $g<f<0$. Even a joint measurement on two bits sharing the draw has success 
 
 **Can real-valued measurements distinguish the two routes at every hidden phase?** `MODEL` In the preceding Klein64 reference-bit experiment, fix the route sign $s\in\{-1,1\}$ and the phase $\theta=\gamma t$ shared within one preparation. We now allow a positive integer gain $k$ to multiply the phase. Reading Pauli $X$ gives $\pm1$ with conditional mean $s\cos(k\theta)$. This gain is part of the measurement model. We first compare the exact conditional means and then give a decision using at most three bits per trial.
 
-::: {.proposition #prop-ou-dyadic-route-sign title="Separation of route signs by real cosine readings" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Issue #6142, comment 7433492871" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
+::: {.proposition #prop-ou-dyadic-route-sign title="Separation of route signs by real cosine readings" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Omega Unification, Appendix D.5, Separation of route signs by real cosine readings" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
 Let $K$ be a nonempty finite set of positive integer gains, and let $v_2(k)$ count the factors of two in $k$. The mean vectors $(\cos(k\theta))_{k\in K}$ and their negatives form two sets as $\theta$ varies. The sets intersect exactly when $K$ has at most two distinct values of $v_2(k)$. For $K=\{1,2,4\}$ their distance in the maximum norm is the unique root $r\in[0,1/2]$ of $-4r^4+4r^3+9r^2+r-2=0$.
 :::
 
@@ -142,7 +142,7 @@ Put $T(x)=2x^2-1$ and $V(x)=(x,T(x),T(T(x)))$. The distance is the minimum of $\
 
 **How reliable must an orientation label be for two gains to distinguish the sign?** Add a quadrature measurement to the preceding real cosine readout. An orientation label takes values $\pm1$, independently of the phase, and is correct with probability $(1+\beta)/2$. One hidden phase $\theta$ gives the population means $s(\cos k\theta+i\beta\sin k\theta)$ at gains $k=1,2$, with $s=\pm1$. Each mean admits a Euclidean error disk of the same radius. The two competing signs may use different hidden phases.
 
-::: {.proposition #prop-ou-dyadic-orientation-margin title="Two-gain noise radius with an imperfect orientation label" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Issue #6142, comment 7434282552" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
+::: {.proposition #prop-ou-dyadic-orientation-margin title="Two-gain noise radius with an imperfect orientation label" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Omega Unification, Appendix D.5, Two-gain noise radius with an imperfect orientation label" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
 Put $b=\beta^2$ with $0\le\beta\le1$, and let $b_*=(9+\sqrt{33})/24$. Measure two-readout errors by the larger of their complex moduli. The half-distance of the two sign images is
 $$
 D(\beta)=
@@ -238,7 +238,7 @@ $F_k(t)=\mathbb E\cos(kt\gamma)$. The reference-bit Pauli $X$ mean conditional
 on $s,\gamma$ is $s\cos(kt\gamma)$, so the average is $y_k=uF_k(t)$.
 [The book's classical RH input][ou-full-clock-rh]
 
-::: {.proposition #prop-ou-full-clock-transport-sign title="Transport sign and calibration on the full zero clock" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Issue #6142, comments 7434023840 and 7434047808" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
+::: {.proposition #prop-ou-full-clock-transport-sign title="Transport sign and calibration on the full zero clock" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Omega Unification, Appendix D.5, Transport sign and calibration on the full zero clock" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
 Let $F_k$ be the real cosine moments of a symmetric phase probability law,
 with $F_0=1$. For even $K>0$, set $n=K+1=2q-1$. The normalized Toeplitz Gram
 matrix on indices $0,\ldots,K$ has entries $G_{ab}=F_{|a-b|}$.
@@ -284,7 +284,7 @@ The latter is bounded by the average of the largest $q-2j$ tail eigenvalues,
 which is at most $n\delta/(q-2j)$. For any countable purely atomic ordinate
 law, fix $j$ and let even $K$ tend to infinity. The bound tends to $2\delta$.
 Then increase $j$ to make $\delta$ arbitrarily small, giving convergence
-uniformly in time. [Full-spectrum reversal and tail bound][ou-full-clock-tail]
+uniformly in time.
 
 Put $n=K+1$ and center the nonnegative Fejér kernel
 $L_n(x)=|\sum_{a=0}^{n-1}e^{iax}|^2/n$ at the atom. Its integral is at least
@@ -300,7 +300,7 @@ Take a coordinate with $|F_k|=c$. Divide its measured mean by $F_k$ and clip
 to $[-1,1]$ for error at most $\varepsilon/c$. Estimating zero gives error
 at most $1$. Conversely, both $u=\pm m$ with $m=\min(1,\varepsilon/c)$
 admit the same all-zero data. Any estimate must err by at least $m$ for one
-of those values. [Fejér bound and calibration error][ou-clock-calibration]
+of those values.
 :::
 
 `CERT` At $K=4$ and $t=1/8$, the full median $\lambda_3(G)>1.15495$, so the
@@ -360,7 +360,7 @@ Two parallel uses can distinguish the evolutions perfectly. Write $|\pm\rangle=(
 
 **Can three readings cancel a shared random phase and retain the transport sign?** `MODEL` In the [Klein64 reference-bit experiment](#ou-klein64-shared-phase-recovery), the two route signs $s=\pm1$ have equal priors and visibility magnitude $0\le v\le1$. A trial uses one hidden phase $\theta$. Prepare the bits independently conditional on $s,\theta$, choosing their positive integer gains before the trial. At gain $k$, the Pauli $X$ and $Y$ readings have means $sv\cos(k\theta)$ and $sv\sin(k\theta)$, and the $Z$ mean is zero. Picture three dials with gains $1,1,2$. The sum of the first two angles tracks the third. How can one binary reading on each dial test this relation?
 
-::: {.proposition #prop-ou-klein64-resonant-phase-readout title="Resonant sign discrimination with three common-phase reference bits" status="written-proof" proof="pf-ou-klein64-resonant-phase-readout" source="Issue #6142, comment 7434243963" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1577"}
+::: {.proposition #prop-ou-klein64-resonant-phase-readout title="Resonant sign discrimination with three common-phase reference bits" status="written-proof" proof="pf-ou-klein64-resonant-phase-readout" source="Omega Unification, Appendix D.5, Resonant sign discrimination with three common-phase reference bits" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1577"}
 Fix three positive integer gains. Allow any joint measurement, average the probability of a correct guess over the two signs, then take the infimum over phases. The maximum of this worst-phase success is $1/2+v^3/8$ if the gains can be ordered so that $c=a+b$. It is $1/2$ for all other triples and for any one or two positive gains.
 :::
 
@@ -407,7 +407,7 @@ For $k\to\infty$ take $L=n/\sqrt k$. Writing the ordinate as $Ly$ gives single-b
 
 **When every pair of clocks agrees in law, what can two laboratories still read?** `MODEL` Compare two equally likely preparations in the [Klein64 reference-bit experiment](#ou-klein64-shared-phase-recovery). Preparation I shares a single clock draw across three bits with probability $1/3$ and otherwise draws all three independently. Preparation II always shares exactly one pair, chosen uniformly, with an independent draw for the remaining bit. Under both preparations any given pair shares with probability $1/3$. Each trial also has an independent, fair, hidden route sign $s=\pm1$. Given the sign and ordinates, prepare the bits independently with visibility $0<v\le1$, diagonal entries $1/2$, and upper-right entry $sv e^{-it\Gamma}/2$. Independent clock draws use the same symmetric law. Add a fourth bit that reuses the third ordinate and has an independent conditional preparation.
 
-::: {.proposition #prop-ou-clock-sharing-separable title="Optimal discrimination of clock sharing with a hidden route sign" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Issue #6142, comment 7434628734" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+::: {.proposition #prop-ou-clock-sharing-separable title="Optimal discrimination of clock sharing with a hidden route sign" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Omega Unification, Appendix D.5, Optimal discrimination of clock sharing with a hidden route sign" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
 The optimal success on the original three bits is $1/2$. Write $F(t)=\mathbb E\cos(t\Gamma)$ and let $c,e,f,g$ stand for $F(t),F(2t),F(3t),F(4t)$ respectively. Put
 $$
  A=(1-e)(1+e-2c^2),\qquad B=c(2ce-c-f),\qquad C=g-e^2-2cf+2c^2e .
@@ -445,7 +445,7 @@ Indeed, $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$ gives $\mathbb E_H\gamma^2=2N(H
 
 **How does a short delay change what the four reference bits can distinguish?** `MODEL` Use the [four-bit clock-sharing experiment](#prop-ou-clock-sharing-separable). The fourth clock repeats the third draw. The visibility $0<v\le1$ is fixed throughout the experiment. Each trial draws one independent fair hidden sign shared by all four bits. Write $P_{\rm joint}$ for the maximum success over joint measurements, attainable by a protocol for every partition into two laboratories, and $P_{\rm sep}$ for the maximum with a fully separable POVM across all four bits. The label being inferred is the clock-sharing preparation.
 
-::: {.proposition #prop-ou-short-time-clock-cutoff title="Short-time bipartite advantage and moving-cutoff boundary" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+::: {.proposition #prop-ou-short-time-clock-cutoff title="Short-time bipartite advantage and moving-cutoff boundary" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix D.5, Short-time bipartite advantage and moving-cutoff boundary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
 The preceding [four-bit discrimination proposition](#prop-ou-clock-sharing-separable) gives $P_{\rm joint}-P_{\rm sep}=v^4(G-L)/96$. Its $A,B,C$ depend on $F(t),F(2t),F(3t),F(4t)$. Below, $C_H$ is that same coefficient computed with the normalized retained law.
 
 For the complete paired zero clock, positive ordinates are counted with multiplicity and have weights
@@ -551,7 +551,22 @@ $$
 \frac{C_H}{t}\longrightarrow
 \frac{1}{\pi Zy}-\frac{\log(729/256)}{2Z}.
 $$
-The same estimates give $A_H\sim t^2\ell^2/Z^2>0$ and $B_H\sim-t\ell/Z<0$. Therefore the sign of $C_H$ selects the equality criterion, producing the threshold $y_*$. At the dividing value, finer terms and the oscillatory boundary terms can alternate the sign along subsequences, as recorded in the [moving-cutoff source](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686).
+The same estimates give $A_H\sim t^2\ell^2/Z^2>0$ and $B_H\sim-t\ell/Z<0$. Therefore the sign of $C_H$ selects the equality criterion, producing the threshold $y_*$.
+
+At the dividing value, write $y(t)=Ht/\ell$, which tends to $y_*$. Then $C/t=-1/(\pi Zy_*)+O(t\ell^2)$, $D/t=1/(\pi Zy(t))+O(\log\ell/\ell)$ and $R_k/t=O(1/\ell)$, so
+
+$$
+\frac{C_H}{t}=\frac1{\pi Z}\left(\frac1{y(t)}-\frac1{y_*}\right)+O\!\left(\frac{\log\ell}{\ell}\right).
+$$
+
+With $y(t)=y_*(1-\ell^{-1/2})$, $C_H>0$ for all sufficiently small $t$ and the two optima agree. With $y(t)=y_*(1+\ell^{-1/2})$, $C_H<0$ and the joint measurement is strictly better. One cutoff curve can also alternate between the two outcomes. Let $H$ be the larger solution of $tH=y_*[\log(H/(2\pi))+1]$. The main term of $D$ then cancels the leading term of the complete clock exactly, and the boundary oscillation remains:
+
+$$
+\frac{C_H}{t}=\frac{1}{\pi Zy_*^2\ell}\left[2\sin u-\tfrac23\sin(3u)+\tfrac14\sin(4u)\right]+o\!\left(\frac1\ell\right),
+\qquad u=tH.
+$$
+
+As $t\downarrow0$, $u$ tends to infinity continuously. The bracket equals $8/3$ at $u\equiv\pi/2$ and $-8/3$ at $u\equiv3\pi/2\pmod{2\pi}$, so both signs occur at arbitrarily small $t$.
 :::
 
 [Complete-clock derivation and finite-catalogue comparison](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434740119) · [Moving-cutoff derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686)
@@ -595,7 +610,7 @@ With known $Z$, two distinct nonzero absolute durations determine $c,v$. Take $0
 
 **Where should a clock put the probability missing from a finite zero table?** `MODEL` Consider a trial of the four-bit Klein64 experiment at delay $t$. The book's paired width-one Poisson clock has $F(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$ with $Z=\sum_{\gamma>0}2/(1+\gamma^2)$, counting zeros with multiplicity. Keep every ordinate through height $H$ with its original weight. Divide the remaining probability $D$ equally among the fifth roots of unity on the phase circle. The five arrows of weight $D/5$ sum to zero, as do their second, third and fourth harmonics. The completed law has mass one, and its first four harmonics equal the corresponding partial sums. The five phases are specified at the delay of the trial. A fourth reference bit reuses the third clock to distinguish two ways of sharing a clock among the first three bits. [Experiment and optimality criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
 
-::: {.proposition #prop-ou-five-point-clock-tail title="Five-point completion and the cutoff height of the paired zero clock" status="written-proof" proof="pf-ou-five-point-clock-tail" source="Issue #6142, comment 7435058754" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1587"}
+::: {.proposition #prop-ou-five-point-clock-tail title="Five-point completion and the cutoff height of the paired zero clock" status="written-proof" proof="pf-ou-five-point-clock-tail" source="Omega Unification, Appendix D.5, Five-point completion and the cutoff height of the paired zero clock" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1587"}
 A discrete positive probability measure on the phase circle with vanishing complex Fourier moments of orders one through four needs at least five distinct points. At equality it is uniform on a rotated regular pentagon. For the completion above, write $c,e,f,g$ for its first four cosine moments at harmonics $t,2t,3t,4t$ and put $C=g-e^2-2cf+2c^2e$. Fix $y>0$ and use the cutoff $H=y\sqrt{\ell}/t$, where $\ell=\log(1/t)$ and $\tau=tH$. Define
 
 $$

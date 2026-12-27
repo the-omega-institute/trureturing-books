@@ -352,7 +352,7 @@ $$
 
 这里 $D_2$ 也是前文的两宽度态差除差，因为 $2-1=1$。
 
-::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="阶数二在固定对数深度间距下的扰动" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9881, comment 7614230672, Theorem (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
+::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="阶数二在固定对数深度间距下的扰动" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Order-two disturbance at fixed logarithmic-depth spacing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
 在上述模型中取 $A>2$，并固定与 $A$ 无关的 $\ell>0$。令 $s=-\log(1-|u|)$，其中 $\log$ 为自然对数。用以下任一种取整约定
 
 $$
@@ -451,7 +451,7 @@ $$
 
 格宽变小时，单格压缩接近常数方向上的秩一算子。其权重与扭相 Fourier 主模的权重相等处，决定了迹范数亏量中对数项的尺度。
 
-::: {.theorem #thm-ou-order-two-small-spacing-expansion title="阶数二对数深度格点系数的小间距展开" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9949, comment 7624567041, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
+::: {.theorem #thm-ou-order-two-small-spacing-expansion title="阶数二对数深度格点系数的小间距展开" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
 沿用 [@thm-ou-order-two-critical-depth-disturbance] 的全权重单载波 Cauchy 模型。先在固定物理半宽 $A$ 和固定窗中心时取高斯截断极限，再对每个固定的深度间距 $\ell>0$ 取 $A\to\infty$，得到全迹范数系数 $d_\ell$。深度格数可取 $\lfloor\log(A/2)/\ell\rfloor$ 或 $\lfloor\log A/\ell\rfloor$，两侧各保留一个尾格。对任一约定，令 $L=\log(1/\ell)$，随后取 $\ell\downarrow0$，则
 
 $$
@@ -640,7 +640,7 @@ $$
 $$
 :::
 
-::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="阶数二小间距的一致有限宽度比较" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
+::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="阶数二小间距的一致有限宽度比较" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Uniform finite-width comparison at order two for small spacing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
 在每个固定物理半宽 $A$ 和中心先取高斯截断极限，沿用去载波后的单支、全权重正 Cauchy 协方差及 [@thm-ou-order-two-critical-depth-disturbance] 的格点和符号。设 $A\ge 2e^2$、$H=\log A$、$0<\ell\le1$，并取 $n=\lfloor\log(A/2)/\ell\rfloor$ 或 $n=\lfloor H/\ell\rfloor$。以 $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$ 记全迹范数扰动，则有同时适用于两种取整的绝对常数 $c$，使
 
 $$
@@ -790,7 +790,7 @@ $$
 则 $D(Y)$ 属迹类，且 $\|D(Y)\|_1=2\|Y\|_1$。
 :::
 
-::: {.theorem #thm-ou-order-two-large-spacing-hankel title="阶数二的大间距 Hankel 系数" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
+::: {.theorem #thm-ou-order-two-large-spacing-hankel title="阶数二的大间距 Hankel 系数" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, The large-spacing Hankel coefficient at order two" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
 沿用 [@thm-ou-order-two-critical-depth-disturbance] 的核 $k$、含相位 $e^{im\theta}$ 的符号 $L_\ell(\theta)$ 及归一化均值 $d_\ell$。令 $H$ 为 $L^2(0,\infty)$ 上相对于 Lebesgue 测度、核为 $k(x+y)$ 的 Hankel 算子。则 $H$ 自伴、属迹类，且正、负谱部分均非零。其迹及迹范数满足
 
 $$
