@@ -283,14 +283,14 @@ $$
 1. **单热点路由精确性**：对任意地址 $a, i : \mathrm{Address}\,n$ 与使能位 $e : \mathrm{Bool}$，有 `leaf n (route n a (clean n e)) i = if i = a then e else false`；
 2. **一般线路可逆读出**：对任意线路状态 $w$ 与目标寄存器 $r \in G$，有 `query n D (a, w, r) = (a, w, r + readAmount n D (route n a w))`，其中 `readAmount` 按地址次序把已置位叶子上的表值相加；按相反次序减去同样表值的 `unquery` 与 `query` 在每个状态上互为逆运算；
 3. **干净工作区零背景改写查询**：`query n D (a, clean n true, r) = (a, clean n true, r + D a)`，查询前后静态数组 $D$、地址指针 $a$ 与干净工作区 `clean n true` 均分毫不改；使能位为 `false` 时，`query n D (a, clean n false, r) = (a, clean n false, r)`；
-4. **振幅上的可逆相干作用**：设 $\psi$ 给每个状态 $(a, w, r)$ 指定一个振幅，取值于任意类型；查询把每个状态的振幅搬到它的像上，记所得函数为 $Q\psi$。则 `unquery` 的搬动与 $Q$ 逐点互逆，在干净工作区上有 $(Q\psi)(a, \mathrm{clean}, r) = \psi(a, \mathrm{clean}, r - D(a))$；若 $\psi$ 在干净工作区以外恒取某个值，例如复振幅的 $0$，则 $Q\psi$ 也如此。
+4. **振幅上的可逆相干作用**：设 $\psi$ 给每个状态 $(a, w, r)$ 指定一个振幅，取值于任意类型；查询把每个状态的振幅搬到它的像上，记所得函数为 $Q\psi$。则 `unquery` 的搬动与 $Q$ 逐点互逆，在干净工作区 `clean n true`（下式记作 $\mathrm{clean}$）上有 $(Q\psi)(a, \mathrm{clean}, r) = \psi(a, \mathrm{clean}, r - D(a))$；若 $\psi$ 在干净工作区以外恒取某个值，例如复振幅的 $0$，则 $Q\psi$ 也如此。
 :::
 
 ::: {.proof}
 对路由树深度 $n$ 归纳证明单热点路由将唯一使能位送达叶子 $a$ 并保持其余叶子清零；叶子上的受控加法把读数写入寄存器，再逐门逆行路由网络（uncompute）使工作区复原，静态数组 $D$ 全程只作控制数据而不被写入。每一步都有逆，所以查询是状态集合上的双射；振幅随状态一起搬动，便得第 4 项。完整证明由 Lean 内核检查。
 :::
 
-若 $G$ 是有限交换群而振幅取复数，这次搬动还是一个幺正矩阵：查询矩阵 $Q := \mathrm{queryMatrix}\,n\,D$ 满足 $Q^{\mathsf{H}} Q = Q Q^{\mathsf{H}} = 1$，并对一切复振幅 $\psi : \mathrm{Address}\,n \times G \to \mathbb{C}$ 有 $Q *_{\mathrm{v}} \mathrm{initialized}(n, \psi) = \mathrm{initialized}(n, \lambda s \mapsto \psi(s_1, s_2 - D(s_1)))$。这一条由冻结声明 [`ReversibleQram.correctness`](lean:D5/S3/Quantum/Routing/ReversibleQram.correctness)给出，它建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界。
+若 $G$ 是元素相等可判定的有限交换群而振幅取复数，这次搬动还是一个幺正矩阵：查询矩阵 $Q := \mathrm{queryMatrix}\,n\,D$ 满足 $Q^{\mathsf{H}} Q = Q Q^{\mathsf{H}} = 1$，并对一切复振幅 $\psi : \mathrm{Address}\,n \times G \to \mathbb{C}$ 有 $Q *_{\mathrm{v}} \mathrm{initialized}(n, \psi) = \mathrm{initialized}(n, \lambda s \mapsto \psi(s_1, s_2 - D(s_1)))$。这一条由冻结声明 [`ReversibleQram.correctness`](lean:D5/S3/Quantum/Routing/ReversibleQram.correctness)给出，它建立在 Mathlib 上，冻结记录没有公理测量，以三条标准公理为许可上界。
 
 那么，在各向同性、未贴任何“秒”或“米”标签的静止画布上，时间与空间的分野从何而来？答案在于观察者有限容量的**记忆子空间窗口 $\mathcal{W}_M$**（`MODEL` + 精确正交代数 `手工推导`）。设单拍归一化总比较预算恒为 $1$，由记忆窗正交投影 $P_{\mathcal{W}_M}$ 与正交补投影 $P_{\mathcal{W}_M^\perp} = I - P_{\mathcal{W}_M}$ 将同一段无标签圆弧（或单一梯度 $\nabla\kappa$）零损耗正交切分为两项份额：
 

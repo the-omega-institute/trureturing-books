@@ -23,7 +23,7 @@ The strict implementation lives in `strict/OmegaInit.lean` and `strict/OmegaInit
 
 ## A.2 Core OmegaMath Modules across the Six Volumes {#sec-om-appa-omegamath}
 
-The table groups the main entry points and implementation modules in `src/OmegaMath.lean` and `src/OmegaMath/` of the same omegamath commit by volume, with the Continuation in the last row. Consult the pinned sources and audit output for modules outside the umbrella and for the audited import closure. These library modules have no frozen state files of their own. The frozen results are the D5 theorems in [§A.3](#sec-om-appa-frozen-registry) that import them.
+The table groups the main entry points and implementation modules in `src/OmegaMath.lean` and `src/OmegaMath/` of the same omegamath commit by volume, with the Continuation in the last two rows. Consult the pinned sources and audit output for modules outside the umbrella and for the audited import closure. These library modules have no frozen state files of their own. The frozen results are the D5 theorems in [§A.3](#sec-om-appa-frozen-registry) that import them.
 
 | Volume & Chapters | Source Paths (under `src/OmegaMath/`) | Zero-Axiom Constructions |
 | :--- | :--- | :--- |

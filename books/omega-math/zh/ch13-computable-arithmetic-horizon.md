@@ -141,7 +141,7 @@ $$
 
 :::
 
-这组 $2 \times 2$ 整矩阵乘积立刻暴露出连分数最深层的几何刚性：每一枚单步转移矩阵的行列式恒为 $\det(M_k) = a_k \cdot 0 - 1 \cdot 1 = -1$。对包含 $k = m + 1$ 项整数部分商的列表 `coeffs`（长度记为 `coefficientCount coeffs`）执行递推，其渐近矩阵对 `convergentPair coeffs` 的行列式随系数个数逐拍翻号而面积绝对值恒守为 $1$。这一**欧拉—沃利斯渐近行列式恒等式**及其推论**渐近分数自动互素性**均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由内核锁死，而且部分商取任何整数都成立，零与负数也不例外：
+这组 $2 \times 2$ 整矩阵乘积立刻暴露出连分数最深层的几何刚性：每一枚单步转移矩阵的行列式恒为 $\det(M_k) = a_k \cdot 0 - 1 \cdot 1 = -1$。对包含 $k = m + 1$ 项整数部分商的列表 `coeffs`（长度记为 `coefficientCount coeffs`；在下面两个定理所引声明的源码里，长度写作 `coeffs.length`，渐近矩阵对写作 `continuants coeffs`）执行递推，其渐近矩阵对 `convergentPair coeffs` 的行列式随系数个数逐拍翻号而面积绝对值恒守为 $1$。这一**欧拉—沃利斯渐近行列式恒等式**及其推论**渐近分数自动互素性**均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由内核锁死，而且部分商取任何整数都成立，零与负数也不例外：
 
 ::: {.theorem #thm-ch13-cf-convergent-determinant title="有限连分数渐近行列式恒等式" lean="D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_product"}
 所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。对任意有限整数部分商列表 $\mathrm{coeffs}$，其欧拉—沃利斯渐近对 $\operatorname{convergentPair}(\mathrm{coeffs})$ 等于各枚单步转移矩阵按表中次序从左到右的乘积（空表给出单位阵），其整数行列式精确等于
