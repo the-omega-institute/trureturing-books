@@ -55,7 +55,7 @@ $$
 \begin{aligned}
 N_{\mathrm{global}} &\;:=\; \lvert\mathcal{S}_{\mathrm{gl}}\rvert \;=\; 13^3 \;=\; \mathbf{2197} \quad \Bigl(\frac{2197}{4096} \approx 53.6377\%\Bigr), \qquad N_{\mathrm{unsat}} \;:=\; 4096 - 2197 \;=\; \mathbf{1899} \quad \Bigl(\frac{1899}{4096} \approx 46.3623\%\Bigr), \\
 N_{\mathrm{classical}} &\;:=\; \lvert\mathcal{S}_{\mathrm{cl}}\rvert \;=\; 7^3 \;=\; \mathbf{343} \quad \Bigl(\frac{343}{4096} \approx 8.3740\%\Bigr), \qquad 2730 \star \mathbf{63} \;=\; \mathbf{63} \;\in\; \Delta_8, \\
-P\bigl(x \in \Delta_8\text{ 见证存在} \;\bigm\vert\; x \in \Omega_{64}\text{ 见证存在}\bigr) &\;=\; \frac{343}{2197} \;=\; \left(\frac{\mathbf{7}}{\mathbf{13}}\right)^{\!3} \;\approx\; \mathbf{15.6122\%}, \qquad N_{\mathrm{dark}} \;:=\; 2197 - 343 \;=\; \mathbf{1854} \quad \Bigl(\frac{1854}{2197} \approx \mathbf{84.3878\%}\Bigr), \\
+P\bigl(x \in \Delta_8\text{ 见证存在} \;\mid\; x \in \Omega_{64}\text{ 见证存在}\bigr) &\;=\; \frac{343}{2197} \;=\; \left(\frac{\mathbf{7}}{\mathbf{13}}\right)^{\!3} \;\approx\; \mathbf{15.6122\%}, \qquad N_{\mathrm{dark}} \;:=\; 2197 - 343 \;=\; \mathbf{1854} \quad \Bigl(\frac{1854}{2197} \approx \mathbf{84.3878\%}\Bigr), \\
 42 \star \mathbf{42} &\;=\; \mathbf{42} \;\notin\; \Delta_8, \qquad 2709 \star \mathbf{42} \;=\; \mathbf{42} \;\notin\; \Delta_8, \qquad P_{\mathrm{direct}}(\Delta_8 \equiv \Omega_{64}) \;=\; \frac{1899 + 343}{4096} \;=\; \frac{\mathbf{2242}}{4096} \;=\; \frac{\mathbf{1121}}{2048} \;\approx\; \mathbf{54.7363\%}.
 \end{aligned} \tag{38.66.3}
 $$
