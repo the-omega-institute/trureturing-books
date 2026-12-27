@@ -177,7 +177,7 @@ $$
 第 1 条成立时，乘子可以在乘积里自由换位，其余各条都由此算出。反过来，若幂等标量 $e$ 与某个 $x$ 不可交换，则用 $e+ex(1-e)$ 一类的幂等标量可以造出违反其余各条的操作。完整证明由 Lean 内核检查。
 :::
 
-交换环自动满足第 1 条，所以五条对 $\mathcal E_{125}$ 全部成立。第 1 条确实可能落空。只要环中有 $e\ne f$ 满足 $ef=f$、$fe=e$，把每个坐标乘以 $e$ 与把每个坐标乘以 $f$ 就是两个幂等操作。它们的像相同，复合的像也等于两个像的交，却不可交换（[`same_image_without_commuting`](lean:D5/S3/Algebra/AxisAffineMaps/CommutingMaps.same_image_without_commuting)）。[@thm-om-appd-commuting-ranges] 第 1 款里关于乘子的条件因此不能去掉。二元域上的 $2\times2$ 矩阵环里就有这样一对（`手工推导`）。取单独一根轴，令
+交换环自动满足第 1 条，所以五条对 $\mathcal E_{125}$ 全部成立。第 1 条确实可能落空。至少有一根轴时，只要环中有 $e\ne f$ 满足 $ef=f$、$fe=e$，把每个坐标乘以 $e$ 与把每个坐标乘以 $f$ 就是两个幂等操作。它们的像相同，复合的像也等于两个像的交，却不可交换（[`same_image_without_commuting`](lean:D5/S3/Algebra/AxisAffineMaps/CommutingMaps.same_image_without_commuting)）。[@thm-om-appd-commuting-ranges] 第 1 款里关于乘子的条件因此不能去掉。二元域上的 $2\times2$ 矩阵环里就有这样一对（`手工推导`）。取单独一根轴，令
 
 $$
 p=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
@@ -267,7 +267,7 @@ $64$ 个有序对中，$27$ 对支撑不相交，此时和是直和。像的并�
 幂等标量居中时，有公共不动点的幂等操作两两可交换。两两可交换的一族在每根轴上只涉及有限多个幂等标量，逐个施行便得到一个公共不动点 $c$，整族落在 $\mathcal B(c)$ 里。$\mathcal B(c)$ 含有把一切压到 $c$ 的常值操作，因此它读得出 $c$，也不能再扩大。若有幂等标量不居中，则由 [@thm-om-appd-central-idempotents]，有两个过同一点 $c$ 的幂等操作不可交换，$\mathcal B(c)$ 便不是可交换族。完整证明由 Lean 内核检查。
 :::
 
-所引声明建立在 Mathlib 上。环与轴都有限、族由布尔函数给出时，同一等价在严格库中另有声明 [`boolean_maximal_families_iff`](lean:D5/S3/Algebra/AxisAffineMaps/MaximalCommutingFamilies.boolean_maximal_families_iff)，它已经够下面的例子使用。环与轴可以无限时，另一条声明 [`located_maximal_families_iff`](lean:D5/S3/Algebra/AxisAffineMaps/MaximalCommutingFamilies.located_maximal_families_iff) 要求可以逐轴选点，并且只考虑这样的族：对每根轴与每个幂等标量，族中或有成员在这根轴上以它为乘子，或没有。按经典逻辑与选择公理，这两条总成立。
+所引声明建立在 Mathlib 上。环与轴都有限、族由布尔函数给出时，同一等价在严格库中另有声明 [`boolean_maximal_families_iff`](lean:D5/S3/Algebra/AxisAffineMaps/MaximalCommutingFamilies.boolean_maximal_families_iff)，它已经够下面的例子使用。环与轴可以无限、幂等标量仍如定理所设只有有限多个时，另一条声明 [`located_maximal_families_iff`](lean:D5/S3/Algebra/AxisAffineMaps/MaximalCommutingFamilies.located_maximal_families_iff) 要求可以逐轴选点，并且只考虑这样的族：对每根轴与每个幂等标量，族中或有成员在这根轴上以它为乘子，或没有。按经典逻辑与选择公理，这两条总成立。
 
 ::: {.example #ex-om-appd-sixty-four-kernels title="每个点都有自己的八元核（手工推导）"}
 取 $K=\mathbb F_4$ 与三根轴，$\mathcal E_{125}$ 的极大可交换子集便恰是 $64$ 个 $\mathcal B(c)$，每个点一份。每根轴只能取恒等或常值 $c_i$，所以每份有八个元素；底元是 $c$，顶元仍是 $1344$，而 $\mathcal B(0)=\mathcal B_8$。
@@ -317,7 +317,7 @@ $\kappa_6$ 的点对合 $\sigma$ 对调同一根轴的两个位置。它没有�
 
 $X$ 有限、子集由布尔函数给出时，两款在严格库中另有声明 [`fixed_iff`](lean:D5/S3/Algebra/InclusionReversingInvolutions.fixed_iff) 与 [`fixed_count_sq_iff`](lean:D5/S3/Algebra/InclusionReversingInvolutions.fixed_count_sq_iff)。那里还给出个数本身（[`fixed_count`](lean:D5/S3/Algebra/InclusionReversingInvolutions.fixed_count)）：$X$ 有 $n$ 个元素且上述条件成立时，$n=2h$ 为偶数，不动的子集恰有 $2^h$ 个；条件不成立时一个也没有。取 $n=6$，便得 $\kappa_6$ 的不动点恰有 $2^3=8$ 个。
 
-$X$ 无限时，[@thm-om-appd-demorgan-involution] 与上面第 1 款也有一条合并的声明 [`shape_and_fixed_iff_of_selection`](lean:D5/S3/Algebra/InclusionReversingInvolutions.shape_and_fixed_iff_of_selection)。它以三样布尔函数为前提：判定两点是否相等，给任意两个不同的点排定先后，从每行都有真值的布尔表中逐行选出一个真值。按经典逻辑与选择公理，每个集合都有这三样。
+$X$ 无限、子集仍由布尔函数给出时，[@thm-om-appd-demorgan-involution] 与上面第 1 款也有一条合并的声明 [`shape_and_fixed_iff_of_selection`](lean:D5/S3/Algebra/InclusionReversingInvolutions.shape_and_fixed_iff_of_selection)。它另以三样布尔函数为前提：判定两点是否相等，给任意两个不同的点排定先后，从每行都有真值的布尔表中逐行选出一个真值。按经典逻辑与选择公理，每个集合都有这三样。
 
 ::: {.remark #rem-om-appd-kappa-fixed-points title="$\kappa_6$ 的德摩根律与不动点清单"}
 记 $\sqcap$、$\sqcup$ 为按位与、按位或，即子集的交与并。原像保持交与并，补集把两者互换，所以对一切六位字 $x,y$，
@@ -409,4 +409,4 @@ $$
 “以幂等操作取代集合容器”是 `MODEL`。它在本章的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::
 
-因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用一个后承关系。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，以及不借用外部幂集，把由带载荷余代数组装的范畴扩充成带有幂对象的范畴，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
+因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用一个后承关系。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个由两枚投影、乘法与同一个否定写成的固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，以及不借用外部幂集，把由带载荷余代数组装的范畴扩充成带有幂对象的范畴，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。

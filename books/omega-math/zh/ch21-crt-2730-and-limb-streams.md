@@ -213,7 +213,7 @@ $$
 
 第一是**比较大小**。$1365$ 与 $1366$ 相邻，余数组却是 $(1,0,0,0,0)$ 与 $(0,1,1,1,1)$，五条通道全部不同。余数组不按大小排列，逐通道对照判断不出谁大谁小；要比较，就得先把五个余数合起来换算成有大小次序的写法，例如重构出整数。
 
-第二是**察觉溢出**。$1365+1999=3364$ 与 $634$ 的余数组完全一样，仅凭五条结果通道看不出这次加法是否越过了 $2730$。只读两个加数的一部分通道也不行。设两个加数都小于 $2730$，读到的余数能判定它们的和是否越过 $2730$，当且仅当读到的通道之积不小于 $2730$（[`overflow_is_readable_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.overflow_is_readable_iff)），也就是五条全读。反例很具体（[`partial_reading_misses_overflow`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.partial_reading_misses_overflow)）：设读到的通道之积为 $P<2730$，则 $0$ 与 $P$ 在这些通道上读数相同，可是分别加上 $2730-P$ 后，前者没有越界，后者恰好越界。
+第二是**察觉溢出**。$1365+1999=3364$ 与 $634$ 的余数组完全一样，仅凭五条结果通道看不出这次加法是否达到或超过 $2730$。只读两个加数的一部分通道也不行。设两个加数都小于 $2730$，读到的余数能判定它们的和是否达到或超过 $2730$，当且仅当读到的通道之积不小于 $2730$（[`overflow_is_readable_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.overflow_is_readable_iff)），也就是五条全读。反例很具体（[`partial_reading_misses_overflow`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.partial_reading_misses_overflow)）：设读到的通道之积为 $P<2730$，则 $0$ 与 $P$ 在这些通道上读数相同，可是分别加上 $2730-P$ 后，前者没有越界，后者恰好越界。
 
 第三是**检错能力**。五条通道恰好够用，没有冗余：少掉任何一条，就有两个数分不清。一般地，一组正模数的余数能分清 $0,\dots,N-1$，当且仅当 $N$ 不超过它们的最小公倍数（[`separates_iff_lcm`](lean:D5/S3/Arith/EuclideanDivision/ResidueWindows.separates_iff_lcm)）；这个界能换成模数之积，当且仅当模数两两互素（[`coprime_iff_window_is_product`](lean:D5/S3/Arith/EuclideanDivision/ResidueWindows.coprime_iff_window_is_product)）。不同素数的幂便是如此（[`prime_power_window_iff`](lean:D5/S3/Arith/EuclideanDivision/ResidueWindows.prime_power_window_iff)），五个素数是指数全为 $1$ 的情形。另一方面，任何一条的余数错成同一通道的另一个余数，得到的必是另一个合法数的余数词（[`single_change_is_a_word`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.single_change_is_a_word)），因为每一种余数组合都已对应一个数。下面的定理对一般的互素模数给出相应的精确计数与最小距离。本节所引的声明在严格端都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。
 
@@ -226,7 +226,7 @@ $$
 4. 存在 $0\le x<y<M$，使 $w(x)$ 与 $w(y)$ 恰在一个坐标上不同。
 :::
 
-任选一部分通道，它们分不清 $\{0,\dots,M-1\}$ 中的数，当且仅当所选模数之积小于 $M$（[`selection_is_blind_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.selection_is_blind_iff)）。用本章的五个素数看：删去通道 $13$，剩下四条通道的积只有 $210$，于是 $0$ 与 $210$ 不可区分；而 $0$ 与 $1365$ 的余数词只在通道 $2$ 上不同，这条通道翻转一位，$0$ 就变成 $1365$，没有任何迹象。若以“是否为 $N$ 以内某个数的余数词”作检验，那么有余数词通不过，当且仅当 $N$ 小于全部模数之积（[`every_word_passes_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.every_word_passes_iff)）。要检错，必须缩小所用的数值范围，或另加通道而不扩大范围。
+任选一部分通道，它们不能把 $\{0,\dots,M-1\}$ 中的数全部分清，当且仅当所选模数之积小于 $M$（[`selection_is_blind_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.selection_is_blind_iff)）。用本章的五个素数看：删去通道 $13$，剩下四条通道的积只有 $210$，于是 $0$ 与 $210$ 不可区分；而 $0$ 与 $1365$ 的余数词只在通道 $2$ 上不同，这条通道翻转一位，$0$ 就变成 $1365$，没有任何迹象。若以“是否为某个小于 $N$ 的数的余数词”作检验，那么有余数词通不过，当且仅当 $N$ 小于全部模数之积（[`every_word_passes_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.every_word_passes_iff)）。要检错，必须缩小所用的数值范围，或另加通道而不扩大范围。
 
 ## 21.6 哪些数可以做除法 {#sec-om-appd-crt-units}
 

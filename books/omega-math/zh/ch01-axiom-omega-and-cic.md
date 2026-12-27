@@ -3,7 +3,7 @@
 > *“不要修改验证器的内核，更不要用 `axiom` 关键字硬塞任何未经检验的教条；把母公理写成可计算的类型类，再用一枚不含商公理、不含选择公理的纯整数结构去亲手实现它，相容性与可执行性便一举两得。”*
 
 重建一套零公理有理数学，第一个必须回答的不是“数怎么写”，而是**“我们脚下的逻辑地板究竟是什么”**。如果一出发就站在传统集合论 ZFC 与实数连续统之上，哪怕口头上宣称排斥实无穷与超越数，底层证明引擎仍会在暗处悄悄注入选择公理与商集公理。本章把整座大厦的地基摊开在阳光下：第一，剖开 Lean 4 的纯归纳构造演算（CIC）裸内核，看清它为何天生没有实无穷与选择公理；第二，以有限有理精度契约 $\varepsilon_{\mathrm{self}} = 1/M$ 取代静态无穷集合；第三，立起无原点母公理 `AXIOM-Ω` 的三条法则；第四，用教学接口说明如何把运算与分项证书一起交给内核。
-本书的“零公理内核验证”指严格 Omega 后端的空公理记录。源码链接所指的官方版本有独立的冻结公理记录。例如，第三章的射线左消去在严格后端公理为空，在官方后端依赖 `propext`。
+本书的“零公理内核验证”指严格 Omega 后端的空公理记录。源码链接所指的官方版本由官方后端核验，另有自己的冻结公理记录。两个后端下文简称严格端与官方端。例如，第三章的射线左消去在严格端公理为空，在官方端依赖 `propext`。
 
 ## 1.1 纯归纳构造演算裸内核与三类隐藏公理 {#sec-ch01-bare-cic}
 
@@ -177,7 +177,7 @@ $$
 
 **有限整数权重的算例（手工推导）。** 取 $r=d=3/4$、$a=d$、$b=0$，则 $r^2+d^2=9/8$，已经越过单位圆。若三个整数权重的绝对值都至多为 $2$，能测出这点吗？同时反号不改变格拉姆和，可令 $u=-m$。当 $m=0$ 时，和为 $v^2+w^2$。当 $m=1,2$ 时，由上面的平方和公式，让 $v,w$ 都取最接近 $3m/4$ 的整数便得到最小值。在 $m=1$ 时取 $(v,w)=(1,1)$，在 $m=2$ 时仍可取 $(1,1)$，两次最小值都为零。这组读数通过了全部 $125$ 项检验。把权重上限提高到 $3$，$(u,v,w)=(-3,2,2)$ 便给出 $Q=-1$。
 
-三点判据不限于有理数，本章用到的是有理数情形。它与下面的五点判据在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有五点判据记有 `propext`。在法则 II 中，$r$ 还须非负。
+三点判据不限于有理数，本章用到的是有理数情形。它与下面的五点判据在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有五点判据记有 `propext`。本章关于线性有序交换环的严格端声明都要求次序由布尔函数判定；有理数满足这一点。在法则 II 中，$r$ 还须非负。
 
 在三点判据中取 $r=1$，便有 $d=0$。若仪器只允许绝对值至多为正整数 $B$ 的整数权重，一次单位重合读数还能把两行区分到什么精度？记前两点对第三点的读数为 $a,b$，并写
 $$
@@ -294,7 +294,7 @@ $$
 
 除最后一句外，这条定理在严格端由 [`group_with_prescribed_readings`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.group_with_prescribed_readings) 给出。最后一句对应 [`quadratic_forms_nonnegative`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.quadratic_forms_nonnegative)，前提是 $F$ 的序由布尔函数判定，且 $F$ 属于最低一层宇宙 `Type`。两条在严格端都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`；下面讲构造时所引的三条也是如此。
 
-构造允许四元数代数随数据选取。给定有理权重 $A,B>0$，令 $i^2=-A$、$j^2=-B$、$ij=-ji$。乘法范数 $N$ 的四个坐标权重是 $1,A,B,AB$。在 $N(p)=1$ 的群上，$K(p,q)=N(p+q)/4$ 且 $1-K(p,q)=N(p-q)/4$（[`kernel_is_quarter_norm`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_is_quarter_norm)），因而左、右平移都保持读数。对每一对正权重，这个群都不交换，$K$ 也都具有定理所列的各条性质（[`kernel_on_unit_group`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_on_unit_group)）。参数的作用也可从算例看出：当 $t<1$，要使探针给出差 $d$，它沿 $1-y$ 的投影须占去平方范数 $d^2/(1-t)$。余量为正时，可把它选为第二个虚轴的权重 $B$，沿该轴添一个有理坐标 $1$；余量为零时，投影本身已是单位探针。探针的实部为 $d$，故 $K(1,z)=(1+d)/2$。$t=1$ 时，条件迫使 $d=0$。在这些群中，$0\le t$ 与 $d^2\le1-t$ 也是必要的：存在正权重与单位四元数 $y,z$ 给出上述三个读数，当且仅当两条都成立（[`readings_exist_iff`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.readings_exist_iff)）。在通常的有理四元数代数中，取 $y=1$、$z=j$，两个读数均为 $1/2$。
+构造允许四元数代数随数据选取。给定有理权重 $A,B>0$，令 $i^2=-A$、$j^2=-B$、$ij=-ji$。乘法范数 $N$ 的四个坐标权重是 $1,A,B,AB$。在 $N(p)=1$ 的群上，$K(p,q)=N(p+q)/4$ 且 $1-K(p,q)=N(p-q)/4$（[`kernel_is_quarter_norm`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_is_quarter_norm)），因而左、右平移都保持读数。对每一对正权重，这个群都不交换；除指定读数与最后一句外，$K$ 也都具有定理所列的各条性质（[`kernel_on_unit_group`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.kernel_on_unit_group)）。参数的作用也可从算例看出：当 $t<1$，要使探针给出差 $d$，它沿 $1-y$ 的投影须占去平方范数 $d^2/(1-t)$。余量为正时，可把它选为第二个虚轴的权重 $B$，沿该轴添一个有理坐标 $1$；余量为零时，投影本身已是单位探针。探针的实部为 $d$，故 $K(1,z)=(1+d)/2$。$t=1$ 时，条件迫使 $d=0$。在这些群中，$0\le t$ 与 $d^2\le1-t$ 也是必要的：存在正权重与单位四元数 $y,z$ 给出上述三个读数，当且仅当两条都成立（[`readings_exist_iff`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/UnitGroupReadings.readings_exist_iff)）。在通常的有理四元数代数中，取 $y=1$、$z=j$，两个读数均为 $1/2$。
 
 若还要求群有限，这个四元数构造能覆盖的等号边界会缩到哪些点？记 $t=K(1,g)$、$d=K(1,h)-K(g,h)$。在六元循环群上，取 $K(a,b)=f(b-a)$，其中 $f$ 按余数排列为 $(1,3/4,1/4,0,1/4,3/4)$。当 $(g,h)=(1,5)$ 时，$d=3/4-1/4=1/2$，正好有 $d^2=1-t$。上面的群核实现（[@thm-ch01-rational-group-contrast]）、下面的有限群判据及其证明所引的带符号边界定理，以及随后解释其系数时引用的有限阶算子结果，都建立在 Mathlib 上，公理记录均为 `propext`、`Classical.choice` 和 `Quot.sound`。
 
