@@ -200,7 +200,7 @@ D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立�
 | 145 | `D5/S3/Arith/EuclideanDivision/CongruenceSystems` | 续编第 21 章 | 4 | `OmegaInit, OmegaMath` / `[]` | 有限个同余式的拼合：互素模与一般模的解及其唯一性，每组余数都有解当且仅当模两两互素，以及在模的乘积或最小公倍数之下的唯一解 |
 | 146 | `D5/S3/Arith/EuclideanDivision/ResidueChannelRing` | 续编第 21 章 | 3 | `OmegaInit, OmegaMath` / `[]` | 两两互素模的取余给出环同构，任意一组开关给出逆映射，这些开关是正交幂等元且和为一 |
 | 147 | `D5/S3/Arith/EuclideanDivision/FiveResidueChannels` | 续编第 21 章 | 3 | `OmegaInit, OmegaMath` / `[]` | 模 $2730$ 的五条素数通道：环同构、由五个余数合成原数的公式，以及五个正交幂等元 |
-| 148 | `D5/S3/Arith/EuclideanDivision/ResidueWindows` | 续编第 21 章 | 3 | `OmegaInit, OmegaMath` / `[]` | 一族余数在 $\{0,\dots,N-1\}$ 上能分辨各数，当且仅当 $N$ 不超过模的最小公倍数；这个界等于模的乘积，当且仅当模两两互素；素数幂情形 |
+| 148 | `D5/S3/Arith/EuclideanDivision/ResidueWindows` | 续编第 21 章 | 3 | `OmegaInit, OmegaMath` / `[]` | 一族正模的余数在 $\{0,\dots,N-1\}$ 上能分辨各数，当且仅当 $N$ 不超过模的最小公倍数；这个界等于模的乘积，当且仅当模两两互素；素数幂情形 |
 | 149 | `D5/S3/Arith/Coding/ResidueWordRedundancy` | 续编第 21 章 | 6 | `OmegaInit, OmegaMath` / `[]` | 满量程的余数编码没有冗余：不能分辨各数的通道选择及其最大个数，最小距离为一，任何余数字都合法的充要条件，以及加法溢出能否由部分通道读出 |
 | 150 | `D5/S3/Factorization/PrimeExponents/SquarefreeTotient` | 续编第 21 章 | 2 | `OmegaInit, OmegaMath` / `[]` | 欧拉函数数的是与 $n$ 互素的余数；正整数 $d$ 无平方因子，当且仅当 $\varphi(d)=\prod_{p\mid d}(p-1)$ |
 | 151 | `D5/S3/Algebra/QuadraticNormOne/FiniteOrders` | 续编第 23 章 | 5 | `OmegaInit, OmegaMath` / `[]` | 基环无加法挠且 $\mathbb Z$ 在其中整闭时，二次代数的有限阶元素只有 $1,2,3,4,6$ 阶，由迹与范数判定；系数取在域中时各阶出现的条件，以及有理系数下 $i^2=-1$ 与 $\omega^2=\omega-1$ 两种情形的完整清单 |
@@ -210,10 +210,10 @@ D5 模块和冻结状态片在 trureturing 仓库。严格库的源码在独立�
 | 155 | `D5/S3/HomologicalAlgebra/SurfaceCurl/ConnectedFaceRemoval` | 续编第 23 章 | 1 | `OmegaInit, OmegaMath` / `[]` | 任意两面都相连时，新增的棱函数以去掉的面上的旋度为坐标，其中一面除外 |
 | 156 | `D5/S3/HomologicalAlgebra/SurfaceCurl/BipyramidCohomology` | 续编第 23 章 | 3 | `OmegaInit, OmegaMath` / `[]` | 双锥上的旋度公式，闭双锥上梯度与旋度的正合性，以及去掉若干面之后的第一上同调 |
 | 157 | `D5/S3/HomologicalAlgebra/SurfaceCurl/SignedSecondCohomology` | 续编第 23 章 | 2 | `OmegaInit, OmegaMath` / `[]` | 带符号胞腔曲面去面之后的第二上同调由各相连类上的和分类，并可只在剩余的面上读出 |
-| 158 | `D5/S3/HomologicalAlgebra/SurfaceCurl/SignedFirstCohomologyCount` | 续编第 23 章 | 2 | `OmegaInit, OmegaMath` / `[]` | 系数有限时，梯度的带符号旋度在剩余面上为零，当且仅当第一上同调的阶满足所给的计数公式；顶点与面也有限时，式中各数都存在 |
+| 158 | `D5/S3/HomologicalAlgebra/SurfaceCurl/SignedFirstCohomologyCount` | 续编第 23 章 | 2 | `OmegaInit, OmegaMath` / `[]` | 系数有限时，梯度的带符号旋度在剩余面上为零，当且仅当第一上同调的阶满足所给的计数公式；顶点与面也有限，且去掉的面可以逐面判定时，式中各数都存在 |
 | 159 | `D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution` | 续编第 24 章 | 5 | `OmegaInit, OmegaMath` / `[]` | 任意交换半环上的 $n$ 阶射流构成交换半环；代入 $x+\eta$ 读出各阶除幂导数，一般代入公式成立当且仅当常数项为零，二阶情形与三元组射流一致 |
 | 160 | `D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule` | 续编第 24 章 | 3 | `OmegaInit, OmegaMath` / `[]` | 任意交换半环上多项式的除幂导数的系数、任意阶的链式法则，以及前三阶的显式写法 |
-| 161 | `D5/S3/Algebra/NewtonRecursionErrorBounds` | 附录 C | 4 | `OmegaInit, OmegaMath` / `[]` | 由带误差的幂和经牛顿递推算出的系数与多项式值的误差界；系数界在每一次都能取到 |
+| 161 | `D5/S3/Algebra/NewtonRecursionErrorBounds` | 附录 C | 4 | `OmegaInit, OmegaMath` / `[]` | 由带误差的幂和经牛顿递推算出的系数与多项式值的误差界；每一阶的系数界都能取到 |
 | 162 | `D5/S3/Algebra/RootDifferenceProducts` | 附录 C | 4 | `OmegaInit, OmegaMath` / `[]` | 两组根合并后的判别式；算例中两对根的差积与幂和；取值误差的任何正预算都容许一个双根 |
 | 163 | `D5/S3/Combinatorics/Partitions/UnitMultiplicitySquareSum` | 附录 C | 1 | `OmegaInit, OmegaMath` / `[]` | 正整数重数全为一，当且仅当它们的平方和小于总和加二；二不能换成更大的数 |
 | 164 | `D5/S3/LinearAlgebra/Matrix/DifferenceArrays` | 附录 C | 2 | `OmegaInit, OmegaMath` / `[]` | 一个数表何时由差 $s_j-s_k$ 组成，以及它的倒数形式；同一差表的两组数相差一个常数 |
@@ -472,7 +472,7 @@ python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCi
 | 10 | `D5/S3/Algebra/QuadraticAlgebraTorsion` | 第 23 章 | 1 | `propext, Classical.choice, Quot.sound` | $\mathbb Z$ 在其中整闭的任意域上，判别式的相反数是非零元的平方时，二次代数的全部有限阶元素 |
 | 11 | `D5/S3/Algebra/QuadraticCayleyTorus` | 第 23 章 | 5 | `propext, Classical.choice, Quot.sound` | 任意域上二次代数的凯莱映射：核、像、满射条件与商群同构 |
 | 12 | `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval` | 第 23 章 | 2 | `propext, Classical.choice, Quot.sound` | 任意两面相连时，去掉若干面之后新增的闭上链，以及去掉双锥的面之后的第一上同调 |
-| 13 | `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` | 第 23 章 | 1 | `propext, Classical.choice, Quot.sound` | 带符号胞腔曲面去面之后的第二上同调 |
+| 13 | `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology` | 第 23 章 | 2 | `propext, Classical.choice, Quot.sound` | 带符号胞腔曲面去面之后的第二上同调，以及有限系数下第一上同调的阶 |
 
 以下按模块列出这些定理的声明链接。
 
@@ -488,7 +488,7 @@ python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCi
 - `D5/S3/Algebra/QuadraticAlgebraTorsion`（1 条）：[`isOfFinOrder_iff_of_sq_eq_neg_discr`](lean:D5/S3/Algebra/QuadraticAlgebraTorsion.isOfFinOrder_iff_of_sq_eq_neg_discr)。
 - `D5/S3/Algebra/QuadraticCayleyTorus`（5 条）：[`cayley_ker_eq_scalars_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_ker_eq_scalars_iff)、[`cayley_quotient_equiv`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_quotient_equiv)、[`cayley_surjective_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.cayley_surjective_iff)、[`mem_ker_cayley_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.mem_ker_cayley_iff)、[`mem_range_cayley_iff`](lean:D5/S3/Algebra/QuadraticCayleyTorus.mem_range_cayley_iff)。
 - `D5/S3/HomologicalAlgebra/SurfaceFaceRemoval`（2 条）：[`bipyramid_removed_faces`](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces)、[`removed_faces_equiv`](lean:D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.removed_faces_equiv)。
-- `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology`（1 条）：[`second_cohomology`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology)。
+- `D5/S3/HomologicalAlgebra/SignedSurfaceCohomology`（2 条）：[`card_first_cohomology`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.card_first_cohomology)、[`second_cohomology`](lean:D5/S3/HomologicalAlgebra/SignedSurfaceCohomology.second_cohomology)。
 
 第二张表列出续编所引的 36 条冻结定义，含结构类型与运算实例，分布在 8 个模块。前三行的 14 条在严格端只用 `OmegaInit` 与 `OmegaMath`，两端的公理记录都是 `[]`。其余 22 条所在的模块建立在 Mathlib 上，只有官方端记录，因此官方端记为 `[]` 的也不计入零公理：10 条为 `[]`，6 条只有 `propext`，1 条是 `propext` 与 `Quot.sound`，5 条是三条标准公理。定义框不显示公理徽章，各条的记录以此表为准。
 

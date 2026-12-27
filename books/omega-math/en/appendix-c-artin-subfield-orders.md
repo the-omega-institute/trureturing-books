@@ -528,7 +528,7 @@ Indeed, the nonnegative degree sum $3b+3c+4d+5e=x$ admits no degree-four or degr
 
 ## Integral recovery and its single parity obstruction {#sec-om-appc-integral-hecke}
 
-Rational recovery of each label does not imply integral recovery. Retain the actual $A_5$ characters in the table, now allowing $n=(a,b,c,d,e)\in\mathbb Q^5$; a reading is still the dot product of a restriction-multiplicity row with $n$. Let $L\subseteq\mathbb Z^5$ be the integer span of all cyclic-subgroup linear-character rows. Then [exactly](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.cyclic_rows_span_iff_even)
+Rational recovery of each label does not imply integral recovery. Retain the actual $A_5$ characters in the table, now allowing $n=(a,b,c,d,e)\in\mathbb Q^5$; a reading is still the dot product of a restriction-multiplicity row with $n$. Let $L\subseteq\mathbb Z^5$ be the integer span of all cyclic-subgroup linear-character rows. Then [$L$ consists exactly of the integer vectors whose first, second, third and fifth coordinates have an even sum](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.cyclic_rows_span_iff_even):
 
 $$
 L=\{x\in\mathbb Z^5:x_0+x_1+x_2+x_4\equiv0\pmod2\}.

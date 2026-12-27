@@ -528,7 +528,7 @@ $$
 
 ## 整数恢复与唯一的奇偶障碍 {#sec-om-appc-integral-hecke}
 
-逐标签的有理恢复不等于整数恢复。沿用上表的实际 $A_5$ 特征，现允许 $n=(a,b,c,d,e)\in\mathbb Q^5$；读数仍是限制重数行与 $n$ 的点积。令 $L\subseteq\mathbb Z^5$ 为全部循环子群一维读数行的整数张成，则[精确地有](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.cyclic_rows_span_iff_even)
+逐标签的有理恢复不等于整数恢复。沿用上表的实际 $A_5$ 特征，现允许 $n=(a,b,c,d,e)\in\mathbb Q^5$；读数仍是限制重数行与 $n$ 的点积。令 $L\subseteq\mathbb Z^5$ 为全部循环子群一维读数行的整数张成，则[$L$ 恰由第一、二、三、五个坐标之和为偶数的整向量组成](lean:D5/S3/Combinatorics/IntegerCones/LinearReadings.cyclic_rows_span_iff_even)，即
 
 $$
 L=\{x\in\mathbb Z^5:x_0+x_1+x_2+x_4\equiv0\pmod2\}.
