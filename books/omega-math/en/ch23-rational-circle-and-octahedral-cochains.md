@@ -419,6 +419,12 @@ Two more points deserve mention. First, an assignment on the annulus that is cur
 
 A different numbering changes none of this. The octahedron experiment card in [§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) of *Geometric Intuition of Quantum Computing* writes the third great circle as $ZX$ and keeps the same order of signs. The edge $\{+X,-Z\}$ then has number $9$ instead of $11$, and the same cochain is written $1+64+512=577=\mathtt{0x241}$.
 
+The film below walks through this section once: first why a gradient has zero curl everywhere, then how, with two opposite faces open, $2113$ gets past the six that remain.
+
+::: {.film src="two-holes-in-an-octahedron"}
+**Every face passes, yet one lap around the waist is odd.** The octahedron opens into a flat map with face 7 as the whole outer ring. Corners carry 0 or 1, an edge lights up cyan when its ends differ, and the number on a face is the mod-2 sum of its three edges. When all eight faces read 0, the edge values come from corner numbers ([@thm-om-appd-tripartite-exactness]); $32$ of the $4096$ patterns do (computed on screen). Hatching marks the open faces 0 and 7. The cochain $2113$ reads 0 on the other six, but two routes to $-X$ demand 1 and 0. The amber lap follows edges $0,1,2,3$, of which only one is lit. Now $64$ patterns pass (computed on screen), and the green panel states the general count after removing any set of faces ([@thm-om-appd-bipyramid]).
+:::
+
 ## 23.3 Why the Cone Homotopy Stops Here {#sec-om-appd-cone-comparison}
 
 [Chapter 9](ch09-telescoping-stokes-and-arc-manifold.md#sec-ch09-simplicial-cone-homotopy) proves an exactness result that looks stronger. Placing the two objects side by side makes the difference clear.

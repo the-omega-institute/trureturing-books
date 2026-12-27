@@ -419,6 +419,12 @@ $$
 
 换一种编号不改变这些事实。《量子计算的几何直觉》[§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) 的八面体实验卡把第三个大圆写成 $ZX$，仍按同样的符号次序排列，于是棱 $\{+X,-Z\}$ 的编号由 $11$ 变为 $9$，同一条上链记作 $1+64+512=577=\mathtt{0x241}$。
 
+下面的短片把这一节走成一遍：先看梯度为什么处处无旋，再看打开两个对面以后，$2113$ 怎样骗过剩下的六个面。
+
+::: {.film src="two-holes-in-an-octahedron"}
+**逐面检查都通过，绕腰一圈却是奇数。** 八面体摊平成图，面 7 成为最外的整圈；顶点放 0 或 1，两端不同的棱亮成青色，面上的数是三条棱值模 2 的和。八个面全为 0 时，棱值恰好来自某组顶点数（[@thm-om-appd-tripartite-exactness]），$4096$ 种里有 $32$ 种（屏幕计算）。斜线标出打开的面 0 与面 7，$2113$ 在其余六个面上都为 0，走到 $-X$ 的两条路却要求 1 与 0。琥珀色的一圈是棱 $0,1,2,3$，其中只有一条亮着。此时通过的有 $64$ 种（屏幕计算）；绿色面板写出删去任意一组面后的一般计数（[@thm-om-appd-bipyramid]）。
+:::
+
 ## 23.3 锥同伦为什么在这里停下 {#sec-om-appd-cone-comparison}
 
 [第九章](ch09-telescoping-stokes-and-arc-manifold.md#sec-ch09-simplicial-cone-homotopy)证明过一个看起来更强的正合性。把两处的对象并排，差别便清楚了。
