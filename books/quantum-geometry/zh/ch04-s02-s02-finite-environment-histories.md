@@ -4,7 +4,7 @@
 > 漏出去的振幅不回来，不是因为它消失了，而是因为迎面来的环境永远是新的。
 
 ::: {.remark #rem-arbitrary-density-prefix title="任意初始环境密度的精确前缀界（手工应用推导）"}
-**手工应用推导，未在本书形式化。** 全时间回返并不排除有限窗口；但若两个纯态始终不动、它们之间的相干严格按等比数列衰减，窗口长度也会受到固定环境维数的限制。以下沿用[源理论卷 §§9–10，Theorem 10.1 的证明](https://github.com/the-omega-institute/trureturing/blob/3476ce98dd3c4326181683b37fc2ddad3e33a743/docs/develop/theory/RECURSIVE_RELATIONAL_OBSERVATION_MINIMAL_RECORD_DILATIONS.md#L980-L1058)。源定理针对平衡十维信道：它在固定坐标变换中找到正交态 $h_+,h_-$，验证两个纯投影不变、相干乘子为 $\lambda=1-4p$ 且 $|\lambda|<1$，再作分支历史与有限 Prony 消去。这里以 $a,b$ 对应 $h_+,h_-$，将同一段证明用于满足相同二态条件的模型；下述通用二态表述是应用整理，源定理本身仍是该十维信道的结论。相关研究入口为 [trureturing #31041](https://github.com/the-omega-institute/trureturing/issues/31041)。
+**手工应用推导，未在本书形式化。** 全时间回返并不排除有限窗口；但若两个纯态始终不动、它们之间的相干严格按等比数列衰减，窗口长度也会受到固定环境维数的限制。以下沿用[源理论卷 §§9–10，Theorem 10.1 的证明](https://github.com/the-omega-institute/trureturing/blob/3476ce98dd3c4326181683b37fc2ddad3e33a743/docs/develop/theory/RECURSIVE_RELATIONAL_OBSERVATION_MINIMAL_RECORD_DILATIONS.md#L980-L1058)。源定理针对平衡十维信道：它在固定坐标变换中找到正交态 $h_+,h_-$，验证两个纯投影不变、相干乘子为 $\lambda=1-4p$ 且 $|\lambda|<1$，再作分支历史与有限 Prony 消去。这里以 $a,b$ 对应 $h_+,h_-$，将同一段证明用于满足相同二态条件的模型；下述通用二态表述是应用整理，源定理本身仍是该十维信道的结论。
 
 固定整数 $m\ge2,d\ge1$、自然数 $N$、实数 $-1<\lambda<1$，以及 $\mathbb C^m$ 中的正交单位向量 $a,b$。令 $E=\mathbb C^d$，环境初态 $\sigma\in M_d(\mathbb C)$ 半正定且 $\Tr\sigma=1$，允许任意秩及任意基下的相干。一个固定酉算子 $W$ 作用于 $\mathbb C^m\otimes E$，实际约化映射为
 
@@ -290,7 +290,7 @@ $$
 
 **已知标量方法与实现的边界。** 节点 $1,x_+,x_-$ 及权重 $p,(1-p)w,(1-p)(1-w)$ 与 Poisson–Chebyshev 矩的三节点 Gauss–Radau 端点求积相联系：这三个节点匹配所有次数不超过四的多项式矩。这是已知的标量矩方法；这里的证据是上面的直接公式与 $1+2$ 块实现，而不是引用一条未经核对的求积定理。任意标量求积节点和权重未必都能由固定维数的共同酉幂实现。有关已知方法可参看 [Radau 求积的说明](https://mathworld.wolfram.com/RadauQuadrature.html)；本构造不承担全球数学新颖性声明。
 
-结合 [@rem-arbitrary-density-prefix] 中仍未形式化的任意密度必要界，$N=4$ 时 $5\le d^2$ 排除 $d\le2$，本构造达到 $d=3$。因此，在这里精确定义的自主单比特去相位模型中，对每个 $-1<\lambda<1$，允许选择任意初始环境密度的四步最小环境维数在普通书面推导层面为 $3$；这不是 Lean 最小性结论。完整信道及参考恒等式尚未形式化；现有 Lean 检查只覆盖部分参数、矩阵与迹恒等式，不能替代完整结论。构造来源与部分形式证据见 [trureturing #31054 的结果说明](https://github.com/the-omega-institute/trureturing/issues/31054#issuecomment-6903256672)。
+结合 [@rem-arbitrary-density-prefix] 中对一般 $\lambda$ 仍未形式化的任意密度必要界，$N=4$ 时 $5\le d^2$ 排除 $d\le2$，本构造达到 $d=3$。因此，在这里精确定义的自主单比特去相位模型中，对每个 $-1<\lambda<1$，允许选择任意初始环境密度的四步最小环境维数在普通书面推导层面为 $3$。$\lambda=0$ 时，这个最小维数已由 [@thm-complete-dephasing-prefix] 给出，那里用的是另一组矩阵；对其余 $\lambda$，它不是 Lean 最小性结论。本构造的完整信道恒等式及参考恒等式尚未形式化，依据是上面的书面推导。
 
 继续同一递推到 $T_5=16x^5-20x^3+5x$，得到
 
@@ -301,7 +301,7 @@ f_5-\lambda^5&=1-\lambda^2>0.
 \end{aligned}
 $$
 
-所以这组矩阵不能继续实现第五步；换一组三能级矩阵与另一个初态，[@rem-general-density-saturated-window] 对每个 $0<|\lambda|<1$ 把窗口一直续到第八步。更长的窗口与其余维数上，一般窗口的精确最小维数、一般相容迹矩的实现以及完整近似资源—误差权衡仍未解决；下一个注记保存的是小泄漏下的加权历史接口。本构造不延伸到源理论卷的平衡十维信道，不给出保留环境的完整联合历史或插入干预的过程张量恒等式，也不提供实验支持或模型普适性结论。
+所以这组矩阵不能继续实现第五步；换一组三能级矩阵与另一个初态，[@rem-general-density-saturated-window] 对每个 $0<|\lambda|<1$ 把窗口一直续到第八步。更长的窗口上，同一注记对充分小的 $|\lambda|$ 给出直到 $224$ 步的精确最小环境维数；$|\lambda|$ 不小时四能级以上环境的精确最小维数、一般相容迹矩的实现以及完整近似资源—误差权衡仍未解决；下一个注记保存的是小泄漏下的加权历史接口。本构造不延伸到源理论卷的平衡十维信道，不给出保留环境的完整联合历史或插入干预的过程张量恒等式，也不提供实验支持或模型普适性结论。
 
 **有限酉膨胀仍缺哪一步。** 文献结果，未在本书形式化。Farenick 的[有限幂酉膨胀定理，Corollary 3.2](https://doi.org/10.1007/s44146-024-00170-6)给出同一个酉算子来实现任意收缩算子的有限幂窗。给定 $H$ 上的收缩算子 $T$ 和正整数 $d$，存在包含 $H$ 的空间 $K$ 及其上的酉算子 $U$，使得对每个 $1\le k\le d$，都有 $T^k=P_HU^k|_H$，其中 $P_H$ 是到 $H$ 的正交投影。若 $H$ 有限维，$K$ 也可取有限维。该定理允许选择膨胀空间，没有把它固定为这里的三维环境，也没有提供同一对分支酉矩阵与同一个半正定初态。所以有限幂可膨胀性本身不回答第五步问题：需要一个同时满足这些条件的共同实现，[@rem-general-density-saturated-window] 对每个 $0<|\lambda|<1$ 直接构造了它，没有用到膨胀定理。
 
@@ -309,7 +309,7 @@ $$
 
 ::: {.remark #rem-weighted-history-stability title="小泄漏下的固定酉加权历史界（书面推导）"}
 
-**普通书面推导，未在本书形式化。** 把联合演化看成在两条系统分支之间转动：压回原分支的部分会缩短，漏出的部分仍留在实际联合历史中，之后可能返回。极分解把这次压缩拆成“正的缩短”与“酉的转动”；即使压缩有零方向，也能在原环境空间内补齐那次转动。下面用同一固定转动逐步跟随真实历史，误差按步数相加。这里保存的是[已有完整普通论证](https://github.com/the-omega-institute/trureturing/issues/31078#issuecomment-6904102516)，不是新的形式化结论。
+**普通书面推导，未在本书形式化。** 把联合演化看成在两条系统分支之间转动：压回原分支的部分会缩短，漏出的部分仍留在实际联合历史中，之后可能返回。极分解把这次压缩拆成“正的缩短”与“酉的转动”；即使压缩有零方向，也能在原环境空间内补齐那次转动。下面用同一固定转动逐步跟随真实历史，误差按步数相加。以下论证是完整的书面推导，不是形式化结论。
 
 **对象、范数与完整量词。** 任取整数 $d,N\ge1$、作用于 $\mathbb C^2\otimes\mathbb C^d$ 的酉矩阵 $W\in M_{2d}(\mathbb C)$，以及任意半正定单位迹矩阵 $\sigma\in M_d(\mathbb C)$。星号表示共轭转置。对任意矩形复矩阵 $M$，希尔伯特—施密特范数与算子范数分别约定为
 
@@ -477,7 +477,7 @@ $$
 
 ::: {.remark #rem-maxmixed-saturation-obstruction title="最大混合初态下的饱和矩容量障碍（普通推导）"}
 
-**普通书面推导，未在本书形式化。** 前面的维数必要界允许样本数恰好达到矩阵空间的维数，却不保证这个边界可达。直观的障碍是容量：接近一的一阶矩要求几乎全部概率挤进单位圆上一段很短的弧；饱和的矩条件却使这段弧至多容纳两个节点，而最大混合初态又限制每个节点能承载的概率。下面从[原始结果及其边界](https://github.com/the-omega-institute/trureturing/issues/31099#issuecomment-6904917000)完整展开这个有限维论证。
+**普通书面推导，未在本书形式化。** 前面的维数必要界允许样本数恰好达到矩阵空间的维数，却不保证这个边界可达。直观的障碍是容量：接近一的一阶矩要求几乎全部概率挤进单位圆上一段很短的弧；饱和的矩条件却使这段弧至多容纳两个节点，而最大混合初态又限制每个节点能承载的概率。下面完整展开这个有限维论证。
 
 **对象与要排除的饱和条件。** 固定整数 $d\ge2$、实数 $0<r<1$，令 $m=d^2$。任取两套作用于同一个 $\mathbb C^d$ 的酉矩阵 $A,B\in U(d)$，不要求它们交换。定义共同幂的归一化迹序列，并暂设它匹配到饱和窗口：
 
@@ -721,17 +721,18 @@ $$
 
 展开并用 $u+v=2$ 消去 $st(u+v)$，得到 $us+vt+st+3-3(s+t)=0$。这正是 [@thm-positive-interior-grid-algebraic-obstruction] 的另一个复等式。
 
-这里的 Lean 引用覆盖从约化方程到矛盾这一步。从同一对三阶酉矩阵的迹矩推出饱和节点、网格与约化方程仍属书面推导。任意初始密度与较短窗口的可行性需要各自的论证。[上游证明与适用范围](https://github.com/the-omega-institute/trureturing/pull/31199)
+这里的 Lean 引用覆盖从约化方程到矛盾这一步。从同一对三阶酉矩阵的迹矩推出饱和节点、网格与约化方程仍属书面推导。任意初始密度与较短窗口的可行性需要各自的论证。
 
 ::: {.remark #rem-general-density-saturated-window title="一般初始密度下的饱和窗口（书面推导与计算机辅助的证明）"}
 
-**书面推导与计算机辅助的证明，未在本书形式化。** [@rem-maxmixed-saturation-obstruction] 与 [@thm-positive-interior-grid-algebraic-obstruction] 表明，初态取最大混合时三能级环境走不到第八步。那里的障碍出在权重上：最大混合初态的谱权重是正的概率，九个节点因此被钉在一条求积公式上，排不成网格。换一个初态，权重可以是复数，节点只需让每一行、每一列的权重和是实数。下面先证明素数维、小参数时饱和窗口可达，再对三能级环境写出由两个旋转构成的实现。
+**书面推导与计算机辅助的证明，未在本书形式化。** [@rem-maxmixed-saturation-obstruction] 与 [@thm-positive-interior-grid-algebraic-obstruction] 表明，初态取最大混合时三能级环境走不到第八步。那里的障碍出在权重上：最大混合初态的谱权重是正的概率，九个节点因此被钉在一条求积公式上，排不成网格。换一个初态，权重可以是复数，节点只需让每一行、每一列的权重和是实数。下面先给出一个判据：只要有一个亏量为零的 $d$ 阶复阿达马矩阵，小参数时饱和窗口就可达。素数阶的傅里叶矩阵与七个合数阶的矩阵满足它；四阶时判据用不上，另作一个实构造。三能级环境上还有由两个旋转构成的实现，它对全部 $0<|\lambda|<1$ 有效。
 
-**记号与结论。** 记 $f_n=\operatorname{Tr}(A^n\sigma B^{-n})$，其中 $A,B\in U(d)$，$\sigma$ 是任意密度矩阵，$-1<\lambda<1$；$\sigma=I_d/d$ 时它就是 [@rem-maxmixed-saturation-obstruction] 的迹矩。说窗口到第 $N$ 步，指 $f_n=\lambda^n$ 对 $0\le n\le N$ 成立。
+**记号与结论。** 记 $f_n=\operatorname{Tr}(A^n\sigma B^{-n})$，其中 $A,B\in U(d)$，$\sigma$ 是任意密度矩阵，$-1<\lambda<1$；$\sigma=I_d/d$ 时它就是 [@rem-maxmixed-saturation-obstruction] 的迹矩。说窗口到第 $N$ 步，指 $f_n=\lambda^n$ 对 $0\le n\le N$ 成立。称 $d$ 阶复矩阵 $H$ 为复阿达马矩阵，若每个 $|H_{jk}|=1$ 且 $HH^*=dI_d$。对这样的 $H$，在 $d$ 阶厄米矩阵 $Z$ 上定义实线性映射 $W_H(Z)=\operatorname{Im}\bigl((HZ)\circ\overline H\bigr)$，$\circ$ 是逐元乘积；它的秩不超过 $(d-1)^2$（见第 1 款第二步），秩等于 $(d-1)^2$ 时说 $H$ 的亏量为零。
 
-1. 设 $d$ 是素数。存在 $\varepsilon>0$，使得对每个 $|\lambda|<\varepsilon$ 都有正定的 $\sigma$ 与 $A,B\in U(d)$，窗口到第 $d^2-1$ 步（`手工推导`）。[@rem-arbitrary-density-prefix] 的必要界 $N+1\le d^2$ 在这些参数上取到。
+1. 设存在亏量为零的 $d$ 阶复阿达马矩阵。则存在 $\varepsilon>0$，使得对每个 $|\lambda|<\varepsilon$ 都有正定的 $\sigma$ 与 $A,B\in U(d)$，窗口到第 $d^2-1$ 步（`手工推导`）；[@rem-arbitrary-density-prefix] 的必要界 $N+1\le d^2$ 在这些参数上取到。$d$ 是素数时傅里叶矩阵的亏量为零（`手工推导`）；$d=6,8,9,10,12,14,15$ 时各有一个亏量为零的矩阵，列在“第 1 款：亏量为零的矩阵”一段（计算机辅助的证明：两个不共用代码的程序用精确算术验证所列矩阵是复阿达马矩阵，并证明 $W_H$ 的秩等于 $(d-1)^2$）。
 2. 取 $d=3$。对每个满足 $0<|\lambda|<1$ 的 $\lambda$，存在实正交矩阵 $A,B$ 与实对称正定的 $\sigma$，窗口到第八步（计算机辅助的证明：两个不共用代码的程序用向外舍入的区间算术，在整段参数区间上证明“第 2 款”一段所列的方程有解、所列的不等式成立）。
-3. 因此对每个 $-1<\lambda<1$，五步到八步窗口的最小环境维数都恰为 $3$，其中 $\lambda=0$ 用 [@thm-complete-dephasing-prefix]；[@rem-four-step-qutrit] 的矩阵续不到的第五步，换一组三能级矩阵与另一个初态可以实现。$d\ge4$ 时，在第 1 款与 $\lambda=0$ 之外必要界是否取到未定。
+3. 取 $d=4$。存在 $\varepsilon>0$，使得对每个 $|\lambda|<\varepsilon$ 都有实正交矩阵 $A,B$ 与实对称正定的 $\sigma$，窗口到第十五步（`手工推导`）。四阶的复阿达马矩阵亏量都为正，第 1 款在这里用不上；依据见“第 3 款”一段。
+4. 因此对每个 $-1<\lambda<1$，五步到八步窗口的最小环境维数都恰为 $3$，其中 $\lambda=0$ 用 [@thm-complete-dephasing-prefix]；[@rem-four-step-qutrit] 的矩阵续不到的第五步，换一组三能级矩阵与另一个初态可以实现。由第 1、3 款，存在 $\varepsilon_0>0$，使得 $|\lambda|<\varepsilon_0$ 时，对每个 $1\le N\le224$，$N$ 步窗口的最小环境维数恰为 $\lceil\sqrt{N+1}\rceil$：下界是必要界，上界取 $d=\lceil\sqrt{N+1}\rceil\le15$ 的饱和窗口的前 $N$ 步。$d\ge4$ 而 $|\lambda|$ 不小时必要界是否取到未定；$d\ge16$ 为合数时本注记没有给出亏量为零的矩阵，小参数的情形也未定。
 
 **谱权重。** 取 $A$ 的本征基为计算基，$A=\operatorname{diag}(a_j)$，$B=V\operatorname{diag}(b_k)V^*$，$V$ 酉。把迹展开，
 
@@ -767,14 +768,65 @@ $$
 
 其中 $X=\sum_jx_j$，$Y=\sum_ky_k$。全部权重之和恒为 $1$，所以 $d$ 个行和的虚部相加为零，列和也是；只需让 $j,k\ge1$ 的 $2d-2$ 个虚部为零，未知量是 $x_1,\dots,x_{d-1},y_1,\dots,y_{d-1}$。上式给出的雅可比矩阵是分块对角的，两块为 $\frac12(J-dI)$ 与 $\frac12(dI-J)$，$J$ 是 $d-1$ 阶全一矩阵；特征值分别是 $-\frac12,-\frac d2$ 与 $\frac12,\frac d2$，都不为零。隐函数定理给出 $0$ 附近光滑的 $x(\lambda),y(\lambda)$，使 $M(\lambda)=(m_{jk})$ 的全部行和、列和为实数，且 $M(0)$ 的每个元都是 $1/n_0$。
 
-**第 1 款，第二步：把权重实现出来。** 记 $K(\sigma,V)=(\sigma V)\circ\overline V$，$\circ$ 是逐元乘积，定义在迹为一的厄米矩阵与酉矩阵上。由上一段的三个和式，它取值于实仿射空间 $\mathcal A$：行和、列和都是实数且总和为一的复矩阵。$2d^2$ 个实坐标受 $2d-1$ 个独立的虚部条件与一个总和条件约束，$\dim_{\mathbb R}\mathcal A=2d^2-2d$。取傅里叶矩阵 $F_{jk}=\xi^{\,jk}/\sqrt d$，$\xi=e^{2\pi\mathrm i/d}$，则 $K(I_d/d,F)=M(0)$。$K$ 在 $(I_d/d,F)$ 处的微分的像由两部分相加而成。
+**第 1 款，第二步：把权重实现出来。** 记 $K(\sigma,V)=(\sigma V)\circ\overline V$，定义在迹为一的厄米矩阵与酉矩阵上。由上一段的三个和式，它取值于实仿射空间 $\mathcal A$：行和、列和都是实数且总和为一的复矩阵。$2d^2$ 个实坐标受 $2d-1$ 个独立的虚部条件与一个总和条件约束，$\dim_{\mathbb R}\mathcal A=2d^2-2d$。设 $H$ 是亏量为零的复阿达马矩阵，$V_0=H/\sqrt d$ 是酉矩阵，$K(I_d/d,V_0)=M(0)$。$K$ 在 $(I_d/d,V_0)$ 处的微分的像由两部分相加而成。
 
-- 变动 $\sigma$：厄米、迹零的 $\delta\sigma$ 给出 $(\delta\sigma F)\circ\overline F$，其 $(j,k)$ 元为 $\frac1d\sum_m\delta\sigma_{j,j+m}\xi^{\,mk}$，下标模 $d$。这是逐行的离散傅里叶变换，是单射，像的实维数为 $d^2-1$。
-- 变动 $V$：沿 $V=Fe^{K_0}$（$K_0$ 反厄米）得到 $\frac1d\delta|V_{jk}|^2$。取 $K_0=\kappa E_{lk}-\overline\kappa E_{kl}$（$l\ne k$），它等于 $\frac2{d^2}u\otimes(e_k-e_l)$，$u_j=\operatorname{Re}(\xi^{\,j(l-k)}\kappa)$。固定 $m=l-k\not\equiv0$：$\kappa$ 取遍复数时 $u$ 取遍 $\cos(2\pi jm/d)$ 与 $\sin(2\pi jm/d)$ 的实线性组合；$d$ 是素数，$e_k-e_{k+m}$（$k$ 取遍 $\mathbb Z_d$）张成全部分量和为零的向量。再对 $m$ 求和，像是全部行和、列和都为零的实矩阵，维数 $(d-1)^2$。
+- 变动 $\sigma$：厄米、迹零的 $\delta\sigma$ 给出 $(\delta\sigma V_0)\circ\overline{V_0}$。$V_0$ 没有零元，这个映射是单射，像的实维数为 $d^2-1$。
+- 变动 $V$：沿 $V=V_0e^{\mathrm iZ}$（$Z$ 厄米）得到 $\frac1d\delta|V_{jk}|^2=-\frac2{d^2}W_H(Z)_{jk}$。$W_H(Z)$ 的第 $j$ 行之和是 $\operatorname{Im}(HZH^*)_{jj}=0$，第 $k$ 列之和是 $\operatorname{Im}(H^*HZ)_{kk}=d\operatorname{Im}Z_{kk}=0$，所以 $W_H$ 的像落在行和、列和都为零的实矩阵里，这个空间的维数是 $(d-1)^2$；亏量为零说的是像等于整个空间。
 
-两部分只交于零。设 $(\delta\sigma F)\circ\overline F$ 是行和、列和都为零的实矩阵。对每个 $j$，$k\mapsto\sum_m\delta\sigma_{j,j+m}\xi^{\,mk}$ 取实值，故 $\delta\sigma_{j,j-m}=\overline{\delta\sigma_{j,j+m}}=\delta\sigma_{j+m,j}$：把两个下标同时加 $m$ 不改变 $\delta\sigma_{p,p-m}$。$d$ 是素数，所以对每个 $m\not\equiv0$ 它与 $p$ 无关；行和为零给出 $\delta\sigma_{jj}=0$。于是矩阵各行相同，列和为零迫使它为零，由单射得 $\delta\sigma=0$。维数相加，$d^2-1+(d-1)^2=2d^2-2d=\dim_{\mathbb R}\mathcal A$：微分是满射，$M(0)$ 在 $\mathcal A$ 中的一个邻域里的每个矩阵都形如 $K(\sigma,V)$，且 $(\sigma,V)$ 可取在 $(I_d/d,F)$ 附近，此时 $\sigma$ 正定。
+再看 $W_H$ 的核。对实对角矩阵 $D,D'$，$Z=D+H^*D'H$ 满足 $(HZ)_{jk}\overline{H_{jk}}=D_k+dD'_j$，是实数，所以这样的 $Z$ 都在核里；$D+H^*D'H=0$ 当且仅当 $D=c_0I_d$、$D'=-\frac{c_0}dI_d$，它们构成 $2d-1$ 维的空间 $\mathcal G$。厄米矩阵的空间是 $d^2$ 维的，亏量为零时核的维数是 $d^2-(d-1)^2=2d-1$，核就是 $\mathcal G$。
 
-$|\lambda|$ 充分小时，节点仍两两不同，$M(\lambda)$ 落在这个邻域里。取这样的 $(\sigma,V)$，令 $A=\operatorname{diag}(a_j)$、$B=V\operatorname{diag}(b_k)V^*$，由“谱权重”一段即得 $f_n=\lambda^n$（$0\le n\le d^2-1$）。第 1 款证毕。素数性只用在第二步的两处；$d$ 为合数时这个论证不适用。
+两部分只交于零。设 $(\delta\sigma V_0)\circ\overline{V_0}$ 是行和、列和都为零的实矩阵。令 $Z'=H^*\delta\sigma H$，它是厄米矩阵，$(HZ')\circ\overline H=d^2(\delta\sigma V_0)\circ\overline{V_0}$ 是实矩阵，故 $Z'\in\mathcal G$，$(HZ')_{jk}\overline{H_{jk}}=D_k+dD'_j$。各行和为零，$D'_j$ 与 $j$ 无关；各列和为零，$D_k$ 与 $k$ 无关；于是 $D=c_0I_d$、$D'=-\frac{c_0}dI_d$，$Z'=0$，$\delta\sigma=0$。维数相加，$d^2-1+(d-1)^2=2d^2-2d=\dim_{\mathbb R}\mathcal A$：微分是满射，$M(0)$ 在 $\mathcal A$ 中的一个邻域里的每个矩阵都形如 $K(\sigma,V)$，且 $(\sigma,V)$ 可取在 $(I_d/d,V_0)$ 附近，此时 $\sigma$ 正定。
+
+$|\lambda|$ 充分小时，节点仍两两不同，$M(\lambda)$ 落在这个邻域里。取这样的 $(\sigma,V)$，令 $A=\operatorname{diag}(a_j)$、$B=V\operatorname{diag}(b_k)V^*$，由“谱权重”一段即得 $f_n=\lambda^n$（$0\le n\le d^2-1$）。判据证毕。
+
+**第 1 款：亏量为零的矩阵。** $d$ 是素数时取傅里叶矩阵 $H_{jk}=\xi^{\,jk}$，$\xi=e^{2\pi\mathrm i/d}$。对 $l\ne k$ 与复数 $\kappa$ 取 $Z=-\mathrm i(\kappa E_{lk}-\overline\kappa E_{kl})$，则 $W_H(Z)=u\otimes(e_l-e_k)$，$u_j=\operatorname{Re}(\xi^{\,j(l-k)}\kappa)$。固定 $m=l-k\not\equiv0$：$\kappa$ 取遍复数时 $u$ 取遍 $\cos(2\pi jm/d)$ 与 $\sin(2\pi jm/d)$ 的实线性组合；$d$ 是素数，$e_k-e_{k+m}$（$k$ 取遍 $\mathbb Z_d$）张成全部分量和为零的向量。再对 $m$ 求和，像是全部行和、列和都为零的实矩阵，亏量为零。素数性只用在 $e_k-e_{k+m}$ 的张成这一处。
+
+这里的亏量为零与 W. Tadej、K. Życzkowski，*Defect of a unitary matrix*，Linear Algebra Appl. **429**, 447–481 (2008)，DOI [10.1016/j.laa.2008.02.036](https://doi.org/10.1016/j.laa.2008.02.036) 的定义一致：该文把酉矩阵 $U$ 的亏量定义为 $(d-1)^2$ 减去映射 $U\mapsto(|U_{jk}|^2)$ 在 $U$ 处的微分的像的维数，而 $U=V_0$ 时沿 $V_0e^{\mathrm iZ}$ 的导数是 $-\frac2dW_H(Z)$，所以它等于 $(d-1)^2-\operatorname{rank}W_H$。`文献结果`：同文 Theorem 5.3 证明 $N$ 阶傅里叶矩阵的亏量是 $\sum_{l=1}^{N-1}(\gcd(N,l)-1)$，合数阶时为正，所以合数阶要换别的矩阵。
+
+合数阶上，下面七个矩阵的亏量为零。这是计算机辅助的证明：两个不共用代码的程序各自用精确算术验证每个 $|H_{jk}|=1$ 与 $HH^*=dI_d$，并证明 $\operatorname{rank}W_H=(d-1)^2$；秩的下界由分圆域或 $\mathbb Q(\sqrt2)$ 上的精确消元、或模一个素数的约化给出，上界见第二步。$S_6,S_9,S_{10},L_{12},L_{14A}$ 的元是 $e^{2\pi\mathrm i\,e_{jk}/q}$，下面逐行列出指数，每个数字是一个 $e_{jk}$。
+
+- $S_6$，$q=3$：$000000$、$001122$、$010221$、$012012$、$022101$、$021210$。
+- $S_9$，$q=6$：$000000000$、$024024402$、$042042420$、$000222444$、$024240240$、$042204204$、$022400533$、$040424131$、$004442113$。
+- $S_{10}$，$q=5$：$0000000000$、$0123440123$、$0241313024$、$0314214203$、$0432143210$、$0322301441$、$0204432311$、$0131024342$、$0013122434$、$0440231132$。
+- $L_{12}$，$q=6$：$000000000000$、$000002233344$、$000234400233$、$004321524402$、$022505544222$、$024042402420$、$024240235140$、$024414202053$、$040325142420$、$042044220402$、$042242053104$、$042412420035$。
+- $L_{14A}$，$q=4$：$00000000000000$、$00022032213210$、$00111303232022$、$00133321120132$、$00302123001222$、$01232231032010$、$01310223323101$、$02002111233302$、$02031202311133$、$02120022002331$、$02201320210320$、$02323013121013$、$03210101023223$、$03223200201201$。
+
+$A_8$ 的元取自 $\pm1,\pm\theta,\pm\overline\theta,\pm\theta^2$，其中 $|\theta|=1$；$S_{15}$ 的元是 $e^{2\pi\mathrm i\,e_{jk}/30}$，指数矩阵 $(e_{jk})$ 列在 $A_8$ 之后。
+
+$$
+A_8=\begin{pmatrix}
+1&1&1&1&1&1&1&1\\
+1&-\theta^2&-1&\theta^2&\theta&-\theta&-\theta&\theta\\
+1&-1&-1&-\theta&\overline\theta&1&-\overline\theta&\theta\\
+1&\theta^2&-\theta&\theta&-1&\theta&-\theta&-\theta^2\\
+1&\theta&\overline\theta&-1&1&-1&-\overline\theta&-\theta\\
+1&-\theta&1&\theta&-1&\overline\theta&-\overline\theta&-1\\
+1&-\theta&-\overline\theta&-\theta&-\overline\theta&-\overline\theta&1&-\theta\\
+1&\theta&\theta&-\theta^2&-\theta&-1&-\theta&\theta^2
+\end{pmatrix},\qquad \theta=\frac{1-2\sqrt2\,\mathrm i}3 .
+$$
+
+$$
+(e_{jk})=\begin{pmatrix}
+0&0&0&0&0&0&0&0&0&0&0&0&0&0&0\\
+0&6&12&18&24&18&24&0&6&12&24&0&6&12&18\\
+0&12&24&6&18&12&24&6&18&0&6&18&0&12&24\\
+0&18&6&24&12&12&0&18&6&24&6&24&12&0&18\\
+0&24&18&12&6&18&12&6&0&24&24&18&12&6&0\\
+0&24&6&6&24&25&13&7&7&13&5&17&23&23&17\\
+0&6&0&12&12&19&1&19&13&13&23&11&23&29&29\\
+0&18&24&18&0&1&7&19&7&1&17&11&29&11&17\\
+0&0&18&24&18&1&1&7&19&7&17&17&11&29&11\\
+0&12&12&0&6&19&13&13&19&1&23&29&29&23&11\\
+0&12&18&18&12&5&11&29&29&11&10&28&22&22&28\\
+0&18&0&6&6&29&23&29&17&17&16&28&16&10&10\\
+0&24&12&24&0&11&23&17&23&11&4&10&22&10&4\\
+0&0&24&12&24&11&11&23&17&23&4&4&10&22&10\\
+0&6&6&0&18&29&17&17&29&23&16&10&10&16&28
+\end{pmatrix}.
+$$
+
+出处：$S_6$ 见 T. Tao，*Math. Res. Lett.* **11**, 251–258 (2004)，DOI [10.4310/MRL.2004.v11.n2.a8](https://doi.org/10.4310/MRL.2004.v11.n2.a8)；$A_8$ 出自 W. Bruzda，*Math. Comput. Sci.* **12**, 459–464 (2018)，DOI [10.1007/s11786-018-0379-8](https://doi.org/10.1007/s11786-018-0379-8)；$S_9$、$S_{10}$、$S_{15}$ 出自 D. McNulty 与 S. Weigert，*J. Math. Phys.* **53**, 122202 (2012)，DOI [10.1063/1.4764884](https://doi.org/10.1063/1.4764884)，其中 $S_{15}$ 按该文的分块公式写出，再把首行首列化为 $1$；$L_{14A}$ 出自 P. H. J. Lampio、F. Szöllősi 与 P. R. J. Östergård，*Discrete Math.* **313**, 189–206 (2013)，DOI [10.1016/j.disc.2012.10.001](https://doi.org/10.1016/j.disc.2012.10.001)；$L_{12}$ 是 P. H. J. Lampio、P. R. J. Östergård 与 F. Szöllősi 的数据集 *Dataset for Orderly Generation of Butson Hadamard Matrices*（Zenodo，2019，DOI [10.5281/zenodo.2585766](https://doi.org/10.5281/zenodo.2585766)）中文件 `matrices/BH-12-6.txt` 的第 8159 行。`文献结果`：$S_6$、$S_9$、$S_{15}$、$L_{14A}$ 的亏量为零，在上述文献或 W. Tadej、K. Życzkowski，*A concise guide to complex Hadamard matrices*，Open Syst. Inf. Dyn. **13**, 133–177 (2006)，DOI [10.1007/s11080-006-8220-2](https://doi.org/10.1007/s11080-006-8220-2) 中已有陈述；本款的依据是上面两个程序。
 
 **第 2 款：三能级的旋转形式。** 取实数 $\alpha,\beta$，使 $1,e^{\pm\mathrm i\alpha},e^{\pm\mathrm i\beta},e^{\pm\mathrm i(\alpha+\beta)},e^{\pm\mathrm i(\alpha-\beta)}$ 两两不同，令 $a=(e^{\mathrm i\alpha},1,e^{-\mathrm i\alpha})$、$\overline b=(e^{\mathrm i\beta},1,e^{-\mathrm i\beta})$，$M=(L_{jk}(\lambda))$。节点网格关于共轭对称，所以 $M_{4-j,4-k}=\overline{M_{jk}}$，$w=M_{22}$ 是实数。记 $p=M_{11}$、$q=M_{12}$、$r=M_{13}$、$t=M_{21}$，并设
 
@@ -822,7 +874,38 @@ $$
 
 所以对每个 $-1<\lambda<0$，$\sigma$ 正定；正的 $\lambda$ 由上面的换号得到。例如 $\lambda=-\frac12$ 时 $\alpha\approx39.1131^\circ$、$\beta\approx124.9708^\circ$、$c\approx0.4581$（$\gamma\approx62.7346^\circ$），$\sigma$ 的三个顺序主子式约为 $0.3544,\ 0.1022,\ 0.0216$。
 
-**从迹矩到实际信道，以及适用边界。** 取联合酉 $\mathcal W=E_{00}\otimes A+E_{11}\otimes B$，环境初态为上面的 $\sigma$。与 [@rem-maxmixed-saturation-obstruction] 中的计算相同，$\Psi_n(E_{00})=E_{00}$、$\Psi_n(E_{11})=E_{11}$、$\Psi_n(E_{01})=f_nE_{01}$、$\Psi_n(E_{10})=\overline{f_n}E_{10}$；窗口内 $f_n=\lambda^n$ 是实数，所以 $\Psi_n=\mathcal D_\lambda^n$ 对窗口内的每个 $n$、每个系统矩阵以及带未触碰参考的输入成立。环境只制备一次，全程使用同一个联合酉。第 1 款没有给出 $\varepsilon$ 的数值。窗口之外没有结论：必要界要求第 $d^2$ 步的迹矩不等于 $\lambda^{d^2}$。
+**第 3 款：四能级的实构造。** 记 $Q(\phi)=\begin{pmatrix}\cos\phi&-\sin\phi\\ \sin\phi&\cos\phi\end{pmatrix}$。$A$ 在 $(e_1,e_2)$ 上是 $Q(\alpha_1)$、在 $(e_3,e_4)$ 上是 $Q(\alpha_2)$；$B_0$ 在 $(e_1,e_3)$ 上是 $Q(\beta_1)$、在 $(e_2,e_4)$ 上是 $Q(\beta_2)$；$B=CB_0C^{\mathsf T}$，$C=\exp\bigl(g_1(E_{41}-E_{14})+g_2(E_{23}-E_{32})\bigr)$；$\sigma$ 是实对称、迹为一的矩阵。$A$ 的本征向量是 $u_{1\pm}=(e_1\mp\mathrm ie_2)/\sqrt2$、$u_{2\pm}=(e_3\mp\mathrm ie_4)/\sqrt2$，本征值 $e^{\pm\mathrm i\alpha_1}$、$e^{\pm\mathrm i\alpha_2}$；$B_0$ 的是 $v_{1\pm}=(e_1\mp\mathrm ie_3)/\sqrt2$、$v_{2\pm}=(e_2\mp\mathrm ie_4)/\sqrt2$，本征值 $e^{\pm\mathrm i\beta_1}$、$e^{\pm\mathrm i\beta_2}$。行、列下标都按 $1+,1-,2+,2-$ 排列。在 $A$ 的本征基下，“谱权重”一段的酉矩阵是 $V_{jk}=\langle u_j,Cv_k\rangle$，节点是 $e^{\mathrm i(s\alpha_i-s'\beta_l)}$，$s,s'=\pm1$ 是行、列下标的符号；$C=I_4$ 时
+
+$$
+V_0=\frac12\begin{pmatrix}1&1&\mathrm i&\mathrm i\\1&1&-\mathrm i&-\mathrm i\\-\mathrm i&\mathrm i&1&-1\\-\mathrm i&\mathrm i&-1&1\end{pmatrix}.
+$$
+
+记 $\iota$ 为把下标里的 $+$ 与 $-$ 对换的置换。复共轭把 $u_j$ 变成 $u_{\iota j}$、把 $v_k$ 变成 $v_{\iota k}$，而 $\sigma$ 与 $C$ 是实的，所以 $M_{\iota j,\iota k}=\overline{M_{jk}}$；节点满足 $\omega_{\iota j,\iota k}=\overline{\omega_{jk}}$，于是 $L_{\iota j,\iota k}(\lambda)=\overline{L_{jk}(\lambda)}$。
+
+先选节点。取 $\alpha_1=\frac\pi{16}+x_1$、$\alpha_2=\frac{3\pi}{16}+x_2$、$\beta_1=\frac\pi4+y_1$、$\beta_2=\frac{3\pi}4+y_2$。$x=y=0$ 时十六个节点恰是 $z^{16}=-1$ 的全部根，$\lambda=0$ 处每个权重都是 $\frac1{16}$。第 1 款第一步里 $\operatorname{Im}\delta m_a$ 的公式在这里照样成立，$n_0=16$：那里的推导只用到 $\omega_a/\omega_b$（$b\ne a$）取遍 $1$ 以外的 $n_0$ 次单位根。节点的相位偏移是 $sx_i-s'y_l$，全部偏移之和为零，$i+$ 行上的偏移之和是 $4x_i$，$l+$ 列上的是 $-4y_l$，所以 $i+$ 行之和的虚部的一阶变化是 $-2x_i$，$l+$ 列之和的是 $2y_l$；$i-$ 行、$l-$ 列之和是它们的共轭。雅可比矩阵 $\operatorname{diag}(-2,-2,2,2)$ 可逆，隐函数定理给出 $0$ 附近光滑的 $x(\lambda),y(\lambda)$，使 $M(\lambda)$ 的全部行和、列和为实数。
+
+再把权重实现出来。在这组实数据上 $K$ 取值于 $\mathcal A_{\mathbb R}=\{M\in\mathcal A:\ M_{\iota j,\iota k}=\overline{M_{jk}}\}$：$1+$、$2+$ 两行的八个复数是它的坐标，受两个行和、两个列和的虚部条件与一个总和条件约束，$\dim_{\mathbb R}\mathcal A_{\mathbb R}=16-5=11$。$\sigma=I_4/4$、$C=I_4$ 时 $K=M(0)$，这一点处微分的像仍由两部分相加而成。实对称、迹零的 $\delta\sigma=(\sigma'_{mn})$ 在 $A$ 的本征基下是下面的 $T$；$\delta C=g_1(E_{41}-E_{14})+g_2(E_{23}-E_{32})$ 给出 $\delta V=\mathrm iV_0Z$：
+
+$$
+\begin{aligned}
+T&=\begin{pmatrix}t_0&t_1&\mu&\nu\\ \overline{t_1}&t_0&\overline\nu&\overline\mu\\ \overline\mu&\nu&-t_0&t_2\\ \overline\nu&\mu&\overline{t_2}&-t_0\end{pmatrix},\qquad
+Z=\begin{pmatrix}0&0&h_1&h_2\\0&0&-h_2&-h_1\\h_1&-h_2&0&0\\h_2&-h_1&0&0\end{pmatrix},\\
+t_0&=\tfrac12(\sigma'_{11}+\sigma'_{22}),\qquad t_1=\tfrac12(\sigma'_{11}-\sigma'_{22})+\mathrm i\sigma'_{12},\qquad t_2=\tfrac12(\sigma'_{33}-\sigma'_{44})+\mathrm i\sigma'_{34},\\
+\mu&=\tfrac12\bigl(\sigma'_{13}+\sigma'_{24}+\mathrm i(\sigma'_{23}-\sigma'_{14})\bigr),\qquad \nu=\tfrac12\bigl(\sigma'_{13}-\sigma'_{24}+\mathrm i(\sigma'_{14}+\sigma'_{23})\bigr),\\
+h_1&=\tfrac12(g_1-g_2),\qquad h_2=-\tfrac12(g_1+g_2).
+\end{aligned}
+$$
+
+$t_0$ 是实数，$t_1,t_2,\mu,\nu$ 是任意复数，共九个实参数。记 $\chi_0=(1,1,1,1)$、$\chi_1=(1,1,-1,-1)$、$\chi_2=(1,-1,1,-1)$、$\chi_3=(1,-1,-1,1)$。
+
+- 变动 $\sigma$ 给出 $(TV_0)\circ\overline{V_0}$；它的四倍的 $1+$、$2+$ 两行是 $t_0\chi_0+t_1\chi_1-\mathrm i\mu\chi_2-\mathrm i\nu\chi_3$ 与 $-t_0\chi_0+t_2\chi_1+\mathrm i\overline\mu\chi_2+\mathrm i\nu\chi_3$。$V_0$ 没有零元，这部分是单射，维数 $9$。
+- 变动 $C$ 给出 $-\frac12\operatorname{Im}\bigl((V_0Z)\circ\overline{V_0}\bigr)$；$4\operatorname{Im}\bigl((V_0Z)\circ\overline{V_0}\bigr)$ 的 $1+$、$2+$ 两行是 $h_1\chi_3+h_2\chi_2$ 与 $h_1\chi_3-h_2\chi_2$，这部分维数 $2$。
+
+两部分的其余两行都由对称 $M_{\iota j,\iota k}=\overline{M_{jk}}$ 确定。若第一部分的一个元等于第二部分的一个元，比较 $1+$、$2+$ 两行里 $\chi_0,\chi_1,\chi_2,\chi_3$ 的系数。第二部分里没有 $\chi_0$ 与 $\chi_1$，所以 $t_0=t_1=t_2=0$。$\chi_3$ 的系数在第二部分的两行里相同，所以 $-\mathrm i\nu=\mathrm i\nu$，$\nu=0$。$\chi_2$ 的系数在第二部分的两行里是一对相反的实数，所以 $-\mathrm i\mu$ 是实数，且 $\mathrm i\overline\mu=\mathrm i\mu$；$\mu$ 既是纯虚数又是实数，$\mu=0$。两部分只交于零，$9+2=11=\dim_{\mathbb R}\mathcal A_{\mathbb R}$，微分是满射。所以 $|\lambda|$ 充分小时，有 $I_4/4$ 附近的实对称正定矩阵 $\sigma$ 与 $I_4$ 附近的 $C$ 使 $K=M(\lambda)$；$A$ 与 $B=CB_0C^{\mathsf T}$ 是实正交矩阵，$f_n=\lambda^n$（$0\le n\le15$）。
+
+第 1 款在四阶用不上。`文献结果`：每个四阶复阿达马矩阵都可经行列置换与行列乘单位模常数化为单参数族 $F_4^{(1)}(a)$ 的成员（上引 *A concise guide to complex Hadamard matrices*，§5.4），亏量在这些变换下不变（上引 *Defect of a unitary matrix*，Lemma 3.1、3.2）。族中矩阵的首行首列都是 $1$，其余元的相位随 $a$ 线性变化，所以 $\partial_aH=\mathrm iR\circ H$，$R$ 是首行首列为零的非零实矩阵。对 $HH^*=4I_4$ 求导知 $(R\circ H)H^*$ 是厄米矩阵，$Z=H^*(R\circ H)$ 也是；$(HZ)\circ\overline H=4R$ 是实矩阵，故 $Z\in\ker W_H$。若 $Z\in\mathcal G$，则 $4R_{jk}=D_k+4D'_j$，首行首列为零迫使 $R=0$。所以 $\ker W_H\ne\mathcal G$，族中每个矩阵的亏量为正（`手工推导`）。
+
+**从迹矩到实际信道，以及适用边界。** 取联合酉 $\mathcal W=E_{00}\otimes A+E_{11}\otimes B$，环境初态为上面的 $\sigma$。与 [@rem-maxmixed-saturation-obstruction] 中的计算相同，$\Psi_n(E_{00})=E_{00}$、$\Psi_n(E_{11})=E_{11}$、$\Psi_n(E_{01})=f_nE_{01}$、$\Psi_n(E_{10})=\overline{f_n}E_{10}$；窗口内 $f_n=\lambda^n$ 是实数，所以 $\Psi_n=\mathcal D_\lambda^n$ 对窗口内的每个 $n$、每个系统矩阵以及带未触碰参考的输入成立。环境只制备一次，全程使用同一个联合酉。第 1、3 款没有给出 $\varepsilon$ 的数值。窗口之外没有结论：必要界要求第 $d^2$ 步的迹矩不等于 $\lambda^{d^2}$。
 
 :::
 

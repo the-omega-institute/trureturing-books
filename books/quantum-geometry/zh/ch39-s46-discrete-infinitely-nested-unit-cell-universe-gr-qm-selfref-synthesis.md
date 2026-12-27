@@ -196,29 +196,29 @@ $$
 
 半径四由两个孔位逼出来：半径三的球无法同时看到它们。换一个维数、换一种块宽，两个孔位还够用吗？
 
-::: {.remark #rem-ch39-block-update-radius title="任意维数与块宽下每格要看多远（手工推导；八维的值由计算机辅助）"}
+::: {.remark #rem-ch39-block-update-radius title="任意维数与块宽下每格要看多远"}
 设 $d\ge2$、$n\ge1$。把立方体 $X=\{0,\ldots,2n-1\}^d$ 沿每根轴在 $n$ 处切开，得到 $2^d$ 个边长为 $n$ 的块，每块恰有 $d$ 个共面邻接块。各格全为 $1$ 的块称为满。要求 $\{0,1\}^X$ 上的一条更新规则对任意输入都做到：更新后一块为满，当且仅当更新前它自己或它的某个邻接块为满；并且每格的新值只取决于与它的 Manhattan 距离不超过 $r$ 的格，各格所用的规则可以不同。记 $r(n,d)$ 为能做到的最小 $r$，并令
 
 $$
 P=\left\lceil\frac{(d+2)(n-1)}{2}\right\rceil+1 .
 $$
 
-1. 总有 $r(n,d)\ge P$，等号成立当且仅当 $n$ 为奇数或 $d\in\{2,3,5\}$。
-2. 设 $n$ 为偶数，$d=2,3,4,5,6,7,8,9,12$，并依次取 $\delta=0,1,2,1,2,3,2,3,4$，则 $r(n,d)=\frac{(d+2)(n-1)+\delta}{2}+1$。其中 $d=8$ 的上界靠计算机穷举（计算机辅助）。
+1. 总有 $r(n,d)\ge P$（[`pairBound_le_localityRadius`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityBounds.pairBound_le_localityRadius)），等号成立当且仅当 $n$ 为奇数或 $d\in\{2,3,5\}$（[`localityRadius_eq_pairBound_iff`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.localityRadius_eq_pairBound_iff)）。
+2. 设 $n$ 为偶数，$d=2,3,4,5,6,7,8,9,12$，并依次取 $\delta=0,1,2,1,2,3,2,3,4$，则 $r(n,d)=\frac{(d+2)(n-1)+\delta}{2}+1$（[`localityRadius_even_values`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.localityRadius_even_values)）。
 3. 设 $n$ 为偶数，$d\ge3$，则
 
 $$
 \frac14\sqrt{d-3}\;\le\;r(n,d)-\frac{(d+2)(n-1)}{2}-1\;\le\;3\sqrt{d+1}+\frac12 .
 $$
 
-上界用到 J. Spencer 的定理（`文献结果`，出处见下文）。
+这两个界是`手工推导`，上界用到 J. Spencer 的定理（`文献结果`，出处见下文）。超出 $P$ 的部分没有上限，这一点由 Lean 内核验证：$n$ 为偶数而 $d\ge2\cdot4^B$ 时，$r(n,d)\ge P+B$（[`localityRadius_sub_pairBound`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.localityRadius_sub_pairBound)）。
 :::
 
-体素砖是 $n=2$、$d=3$ 的情形，那里 $P=4$；$d=3$ 而块宽任意时，就是 [@thm-ch38-wide-octant-voxel-radius]。由局部实现判据，问题化为摆孔位：在目标块与它的每个邻接块中各放一个孔位，$r(n,d)$ 是使目标块中总有一格能看到全部孔位的最小半径。两个孔位至多相距 $(d+2)(n-1)+2$，由三角不等式得到 $P$；无论怎样摆，两个孔位也逼不出比 $P$ 更大的半径。$n$ 为奇数时，目标块的中心格到每个孔位的距离都不超过 $P$。$n$ 为偶数时没有中心格，每个坐标离中心都差半个奇数。把孔位放在邻接块离目标块最远一面的角上，它就给这 $d$ 个偏差配上一组正负号，到该格的距离等于 $\frac{(d+2)(n-1)}{2}+1$ 加上这个带符号的和。符号由摆孔位的一方挑选。在第 2 条的各个维数里，总能挑得使目标块的每一格都至少有一个和不小于 $\delta/2$；更大的数就保证不了。
+体素砖是 $n=2$、$d=3$ 的情形，那里 $P=4$；$d=3$ 而块宽任意时，就是 [@thm-ch38-wide-octant-voxel-radius]。由局部实现判据，问题化为摆孔位：在目标块与它的每个邻接块中各放一个孔位，$r(n,d)$ 是使目标块中总有一格能看到全部孔位的最小半径（[`realizable_iff_holeRadius`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocality.realizable_iff_holeRadius)，[`holeRadius_iff_localityRadius_le`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocality.holeRadius_iff_localityRadius_le)）。两个孔位至多相距 $(d+2)(n-1)+2$，由三角不等式得到 $P$；无论怎样摆，两个孔位也逼不出比 $P$ 更大的半径。$n$ 为奇数时，目标块的中心格到每个孔位的距离都不超过 $P$。$n$ 为偶数时没有中心格，每个坐标离中心都差半个奇数。把孔位放在邻接块离目标块最远一面的角上，它就给这 $d$ 个偏差配上一组正负号，到该格的距离等于 $\frac{(d+2)(n-1)}{2}+1$ 加上这个带符号的和。符号由摆孔位的一方挑选。在第 2 条的各个维数里，总能挑得使目标块的每一格都至少有一个和不小于 $\delta/2$；更大的数就保证不了（[`delta_isGreatest`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityBounds.delta_isGreatest)，[`delta_values`](lean:D5/S3/ConceptDynamics/Sufficiency/OrthantLocalityValues.delta_values)）。
 
 取 $d=4$、$n=2$，这时 $P=4$。在目标块 $\{0,1\}^4$ 的四个邻接块中放孔位 $(3,0,1,0)$、$(1,3,0,1)$、$(0,0,3,0)$、$(0,1,0,3)$。对目标块中的格 $p$ 令 $s_k=2p_k-1$，$u=-s_1$，$v=s_2-s_3+s_4$，则四个距离依次为 $4+\frac{u+v}{2}$、$4+\frac{u-v}{2}$、$4-\frac{u-v}{2}$、$4-\frac{u+v}{2}$，最大的是 $4+\frac12(\lvert u\rvert+\lvert v\rvert)$。$u$ 与 $v$ 都是奇数，所以它至少是 $5$。其中任意两个孔位，却总有一格离二者都不超过 $4$。这里两个孔位不够，答案是 $r(2,4)=5$。
 
-所以 $4$ 不是三维独有的常数，而是公式的一个值。$n$ 为偶数时，$d=10,11,14$ 的值还可由已发表的覆盖码界得出，第一个未定的维数是 $13$（`OPEN`）。这些界见 G. Kéri 与 P. R. J. Östergård（*On the minimum size of binary codes with length 2R+4 and covering radius R*, *Des. Codes Cryptogr.* 48, 165–169, 2008，[doi:10.1007/s10623-007-9156-4](https://doi.org/10.1007/s10623-007-9156-4)）和 G. Kéri 的表（[*Tables for bounds on covering codes*](https://old.sztaki.hu/~keri/codes/index.htm)）。$d=8$ 的上界也可由 U. Blass 与 S. Litsyn（*The smallest covering code of length 8 and radius 2 has 12 words*, *Ars Combin.* 52, 309–318, 1999）推出，第 3 条的上界用到 J. Spencer（*Six standard deviations suffice*, *Trans. Amer. Math. Soc.* 289, 679–706, 1985，[doi:10.1090/S0002-9947-1985-0784009-0](https://doi.org/10.1090/S0002-9947-1985-0784009-0)）。这四处引用均为`文献结果`。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch39-structure-theorems/coarse-update-voxel-radius.md)
+所以 $4$ 不是三维独有的常数，而是公式的一个值。$n$ 为偶数时，$d=10,11,14$ 的值还可由已发表的覆盖码界得出，第一个未定的维数是 $13$（`OPEN`）。这些界见 G. Kéri 与 P. R. J. Östergård（*On the minimum size of binary codes with length 2R+4 and covering radius R*, *Des. Codes Cryptogr.* 48, 165–169, 2008，[doi:10.1007/s10623-007-9156-4](https://doi.org/10.1007/s10623-007-9156-4)）和 G. Kéri 的表（[*Tables for bounds on covering codes*](https://old.sztaki.hu/~keri/codes/index.htm)）。$d=8$ 的上界归结为：任取 $\{0,1\}^8$ 中的八个字与一个字 $\sigma$，总有一个异于 $\sigma$ 的字，与这八个字的汉明距离都不小于 $3$（[`result`](lean:D5/S3/Combinatorics/Hamming/EightWordPuncturedCover.result)）；它也可由 U. Blass 与 S. Litsyn（*The smallest covering code of length 8 and radius 2 has 12 words*, *Ars Combin.* 52, 309–318, 1999）推出，第 3 条的上界用到 J. Spencer（*Six standard deviations suffice*, *Trans. Amer. Math. Soc.* 289, 679–706, 1985，[doi:10.1090/S0002-9947-1985-0784009-0](https://doi.org/10.1090/S0002-9947-1985-0784009-0)）。这四处引用均为`文献结果`。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d388cc9a45f8e5062645c1eb0f21078fa44adc3f/experiments/quantum-geometry/ch39-structure-theorems/coarse-update-voxel-radius.md)
 
 回到 $4\times4\times4$ 的砖，半径四的两条定理给出单枚无障碍有限体素砖上任意状态的对易条件。式 (39.16.2) 的半径二扩张只需在配对状态的较小输入域上对易，半径四的构造则采用另一非线性更新规则，未推出已有扩张算子在两拍内实现该规则。跨砖传输与连续动力学极限仍属开放问题。
 

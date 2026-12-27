@@ -915,7 +915,7 @@ $$
 每对点都在一条遗漏直线上。将点写为 $(x,y)\in\mathbb F_3^2$，锚取原点。十二条线的零和方程使每个归一化点势恰为 $u(x,y)=ax+by$，其中 $a,b\in\mathbb F_3$ 任取。于是 $d=2$，而 $\binom{7}{2}-12=9$。两个三阶因子来自这两个斜率。完整证明由 Lean 内核检查。
 :::
 
-直接使用 72 个基坐标、36 条删点方程和 126 条扩张方程，也得到相同的两个读数。模三核的维数为 11，其中可提升到模九核的子空间维数为 9。[有限计算](https://github.com/the-omega-institute/trureturing/issues/33440#issuecomment-7088695650)
+直接使用 72 个基坐标、36 条删点方程和 126 条扩张方程，也得到相同的两个读数。模三核的维数为 11，其中可提升到模九核的子空间维数为 9。[有限计算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c03cb3e19c212103b8263d1e75060c69a009328e/experiments/quantum-geometry/ch04-ch39-single-citations/affine-plane-lifting-kernel.py)
 
 ::: {.theorem #thm-joint-circuit-ternary-divisibility title="三阶因子的整除界" lean="D5/S3/Combinatorics/Matroids/RankThreeOmissionPotentialFibers.rank_three_lifting_obstruction_divisibility"}
 设秩三核心有 $n>3$ 个点，每个平行类只有一个点。基为除 $m$ 个遗漏三元组以外的所有三元组，且每对不同点至多属于一个遗漏三元组。其整提升障碍是 $\binom{n-2}{2}-m$ 个 $n$ 阶循环因子与 $d$ 个三阶循环因子的直和，其中 $3^d$ 整除 $n$。

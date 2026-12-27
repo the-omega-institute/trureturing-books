@@ -98,11 +98,11 @@
 
 卡上外层主珠最多读到 $13$ 维中的 $4$ 维，中心主珠最多读到 $2$ 维。这是这张小网的偶然，还是网的通例？不妨直接问：一颗珠反复收取全网混合过的信号，最多能看见几维，什么样的网能让它看全？
 
-::: {.remark #rem-ch38-visible-dimension-transitive-nets title="各点等价的网里一颗珠能看见几维：看全只在 2 的幂个节点上可能（手工推导与文献结果）"}
-**手工推导；单重本征值至多 $2^r$ 个，以及第 3 款中 $N = 2^r$ 的必要性，是已知结果，出处见盒末。** 网有 $N = 2^r m$ 个节点，$m$ 为奇数，节点间的权重排成实对称矩阵 $K$。记 $\delta_x$ 为只点亮节点 $x$ 的信号。$\delta_x, K\delta_x, K^2\delta_x, \dots$ 张成的空间的维数记作 $v_x(K)$，称为 $x$ 的**可见维数**。保持全部权重的节点置换组成群 $\operatorname{Aut}(K)$；若它能把任一节点搬到任一节点，就称这张网**各点等价**。
+::: {.theorem #rem-ch38-visible-dimension-transitive-nets title="各点等价的网里一颗珠能看见几维：看全只在 2 的幂个节点上可能" lean="D5/S3/Combinatorics/SpectralGraph/VisibleDimension/IrreducibleLength.visibleDim_le_card_orbits,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SpectralDecomposition.visibleDim_eq_card_spectrum,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SignCharacters.visibleDim_bound,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/SignCharacters.visibleDim_eq_max_iff,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/AttainedValues.exists_visibleDim_eq_iff,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/FullVisibility.fullVisibility_tfae,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/FullVisibility.fullVisibility_group,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/ExtremalClassification.extremal_classification,D5/S3/Combinatorics/SpectralGraph/VisibleDimension/ExtremalRealization.exists_extremal"}
+网有 $N = 2^r m$ 个节点，$m$ 为奇数，节点间的权重排成实对称矩阵 $K$。记 $\delta_x$ 为只点亮节点 $x$ 的信号。$\delta_x, K\delta_x, K^2\delta_x, \dots$ 张成的空间的维数记作 $v_x(K)$，称为 $x$ 的**可见维数**。保持全部权重的节点置换组成群 $\operatorname{Aut}(K)$；若它能把任一节点搬到任一节点，就称这张网**各点等价**。
 
 1. 对任何网，固定 $x$ 的那些对称置换把节点分成若干轨道，能互相搬到的节点归入同一条。$v_x(K)$ 不超过轨道的条数。
-2. 在各点等价的网里，$v_x(K)$ 与 $x$ 无关，等于 $K$ 的不同本征值的个数，记作 $v(K)$，并且
+2. 在各点等价的网里，$v_x(K)$ 与 $x$ 无关，等于 $K$ 的不同本征值的个数，记作 $v(K)$。$K$ 至多有 $2^r$ 个单重本征值，并且
 
    $$
    v(K) \;\le\; 2^{r-1}(m + 1) \;=\; \frac{N + 2^r}{2}.
@@ -110,14 +110,18 @@
 
    等号成立，当且仅当 $K$ 恰有 $2^r$ 个单重本征值而其余都是二重。对每个 $N$，从 $1$ 到这个上界的整数都是某张各点等价的网的 $v(K)$。
 3. 各点等价的网里节点能看全，即 $v(K) = N$，当且仅当 $N = 2^r$，并且可以用 $\mathbb{F}_2^r$（长为 $r$ 的 $0$、$1$ 串，逐位相加，不进位）给节点编号，使 $K(x, y) = w(x + y)$ 对某个实函数 $w$ 成立，且 $2^r$ 个本征值 $\hat{w}(\xi) = \sum_t w(t)(-1)^{\xi\cdot t}$ 两两不同。这里 $\xi, t \in \mathbb{F}_2^r$，$\xi\cdot t$ 是两串同为 $1$ 的位数。这时 $\operatorname{Aut}(K)$ 恰由 $2^r$ 个平移 $x \mapsto x + t$ 组成。
-4. 在第 3 款的网里，若不同节点之间的权重都是整数，每个节点通向其余节点的权重绝对值之和至少是 $2^r - 1$。取等当且仅当 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，绝对值按某个次序为 $1, 2, 4, \dots, 2^{r-1}$。因此各点等价的网，若节点间权重只取 $0$ 与 $\pm1$，多于 $2$ 个节点就看不全。
-
-对允许环与重边的图，单重本征值至多 $2^r$ 个以及全部本征值单重的情形出自 H. Sachs 与 M. Stiebitz（*Studia Sci. Math. Hungar.* **17**, 77–90, 1982），此处据 X. Liu 与 S. Zhou 的综述（*Electron. J. Combin.* **29**(2), P2.9, 2022, DOI [10.37236/8569](https://doi.org/10.37236/8569)；[arXiv:1809.09829](https://arxiv.org/abs/1809.09829) 的定理 8 与 12）引述。权重非负时第 4 款的取等情形见 A. Haily 与 D. Harzalla（*Intelligent Information Management* **7**, 80–92, 2015, DOI [10.4236/iim.2015.72008](https://doi.org/10.4236/iim.2015.72008)，定理 4）。
+4. 各点等价的网若达到第 2 款的上界，则有一个 $m$ 阶交换群 $A$，使节点可以用 $(u, e)$ 编号，$u \in A$，$e \in \mathbb{F}_2^r$，而 $\operatorname{Aut}(K)$ 恰为下面两个置换群之一，其中 $a$ 取遍 $A$，$b$ 取遍 $\mathbb{F}_2^r$。第一个群由全部 $(u, e) \mapsto (a + u,\, b + e)$ 与 $(u, e) \mapsto (a - u,\, b + e)$ 组成。第二个群只在 $r \ge 1$ 时有，它由同样形状的置换组成，但 $b$ 的第一位为 $0$ 时只取 $a + u$，为 $1$ 时只取 $a - u$。反过来，对每个奇数阶交换群 $A$ 与每个 $r$，这两个群都是某张达到上界的网的 $\operatorname{Aut}(K)$。
 :::
 
-证明的关键是一个正负号。每个对称置换把单重本征值的本征向量搬成自己或自己的相反数，所以在各点等价的网里，这个本征向量除倍数外由一个取值 $\pm1$ 的群同态确定，而且该同态在固定节点的置换上取 $1$。这类同态的个数是 $2$ 的幂且整除 $N$，单重本征值便至多 $2^r$ 个，其余每个至少占两维，上界随之得出。若本征值全是单重，对称便两两交换、平方为恒等，节点只能排成 $\mathbb{F}_2^r$。
+::: proof
+证明的关键是一个正负号。每个对称置换把单重本征值的本征向量搬成自己或自己的相反数，所以在各点等价的网里，这个本征向量除倍数外由一个取值 $\pm1$ 的群同态确定，而且该同态在固定节点的置换上取 $1$。这类同态的个数是 $2$ 的幂且整除 $N$，单重本征值便至多 $2^r$ 个，其余每个至少占两维，上界随之得出。若本征值全是单重，对称便两两交换、平方为恒等，节点只能排成 $\mathbb{F}_2^r$。达到上界时，本征空间不是直线就是平面，对称在每个平面上是旋转或翻转。在全部本征空间上行列式都为 $1$ 的对称组成 $m$ 阶交换群 $A$，其余每个对称或者与 $A$ 的元素都交换，或者把它们都变成逆，第 4 款的两种群由此得出。完整证明由 Lean 内核检查。
+:::
 
-四颗珠可以手算。节点编号为 $00, 01, 10, 11$，翻第一位的键权重取 $a$，翻第二位的键取 $b$，本征值就是 $\pm a \pm b$。$a = b = 1$ 时得 $2, 0, 0, -2$，每颗珠见 $3$ 维；$a = 1$、$b = 2$ 时得 $3, 1, -1, -3$，每颗珠见全 $4$ 维。处处可作中心，只保证每颗珠看得一样多：在 [§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md) 的六十四个节点上只连相差一位的节点，六种翻转等权时每颗珠见 $7$ 维，权重换成 $1, 2, 4, 8, 16, 32$ 就见全 $64$ 维。
+对允许环与重边的图，单重本征值至多 $2^r$ 个以及全部本征值单重的情形出自 H. Sachs 与 M. Stiebitz（*Studia Sci. Math. Hungar.* **17**, 77–90, 1982），此处据 X. Liu 与 S. Zhou 的综述（*Electron. J. Combin.* **29**(2), P2.9, 2022, DOI [10.37236/8569](https://doi.org/10.37236/8569)；[arXiv:1809.09829](https://arxiv.org/abs/1809.09829) 的定理 8 与 12）引述。
+
+看全需要多大的权重？在第 3 款的网里，若不同节点之间的权重都是整数，每个节点通向其余节点的权重绝对值之和至少是 $2^r - 1$。取等当且仅当 $t \ne 0$ 处非零的 $w(t)$ 恰好落在 $\mathbb{F}_2^r$ 的一组基上，绝对值按某个次序为 $1, 2, 4, \dots, 2^{r-1}$。因此各点等价的网，若节点间权重只取 $0$ 与 $\pm1$，多于 $2$ 个节点就看不全（`手工推导`）。权重非负时的取等情形见 A. Haily 与 D. Harzalla（*Intelligent Information Management* **7**, 80–92, 2015, DOI [10.4236/iim.2015.72008](https://doi.org/10.4236/iim.2015.72008)，定理 4）。
+
+四颗珠可以手算（`手工推导`）。节点编号为 $00, 01, 10, 11$，翻第一位的键权重取 $a$，翻第二位的键取 $b$，本征值就是 $\pm a \pm b$。$a = b = 1$ 时得 $2, 0, 0, -2$，每颗珠见 $3$ 维；$a = 1$、$b = 2$ 时得 $3, 1, -1, -3$，每颗珠见全 $4$ 维。处处可作中心，只保证每颗珠看得一样多：在 [§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md) 的六十四个节点上只连相差一位的节点，六种翻转等权时每颗珠见 $7$ 维，权重换成 $1, 2, 4, 8, 16, 32$ 就见全 $64$ 维。不同节点间的非零权重只落在 $\mathbb{F}_2^r$ 的一组基上时，第 3 款要求的 $\hat{w}$ 各值不同等价于一句话：给这组基上的 $r$ 个权重各乘 $-1$、$0$ 或 $1$ 再相加，除非全乘 $0$，和总不为零（[`walsh_injective_iff_of_support_basis`](lean:D5/S3/Combinatorics/SpectralGraph/VisibleDimension/TranslationMatrices.walsh_injective_iff_of_support_basis)，`LEAN ✓`）。权重 $1, 2, 3$ 就不合格，因为 $1 + 2 - 3 = 0$。
 
 十三珠网里，各珠的位置并不等价：中心珠有 $12$ 个邻居，外层珠只有 $6$ 个。这里比的是珠子在网中的位置，不是它们的局域纤维。固定一颗外层珠，节点分成五条轨道：它自己、它的 $5$ 颗外层邻珠、对面珠的 $5$ 颗外层邻珠、对面珠、中心珠。对称允许它看见 $5$ 维，卡上为什么只有 $4$ 维？
 
@@ -129,7 +133,7 @@ $$
 1, \qquad \frac{\sqrt5}{5 + c}, \qquad \frac{-\sqrt5}{5 + c}, \qquad \frac{-1}{5 + c}, \qquad \frac{-c}{5 + c}.
 $$
 
-卡上 $c = 1$，最后两个重合。这可以手算：一个信号在中心取 $6$、在外层各取 $-1$；另一个在一对相对的外层珠上各取 $5$、在其余十颗外层珠上各取 $-1$、在中心取 $0$。用游走矩阵作用一次，两个信号都恰好乘上 $-\frac{1}{6}$。$c = \sqrt5$ 时，最后一个与 $\frac{-\sqrt5}{5 + c}$ 重合，外层珠也只见 $4$ 维。$c$ 取其他正值时，五个数互不相同，外层珠见 $5$ 维。中心珠的信号只碰到第一个和最后一个，总见 $2$ 维。每步保留一份原信号，只是把每个本征值 $\lambda$ 换成 $1 - \varepsilon + \varepsilon\lambda$，所以 $\varepsilon > 0$ 取多少都不改变这些维数。倘若十三颗珠的位置彼此等价，上限也只有 $\frac{13 + 1}{2} = 7$ 维。
+卡上 $c = 1$，最后两个重合。这可以手算：一个信号在中心取 $6$、在外层各取 $-1$；另一个在一对相对的外层珠上各取 $5$、在其余十颗外层珠上各取 $-1$、在中心取 $0$。用游走矩阵作用一次，两个信号都恰好乘上 $-\frac{1}{6}$。$c = \sqrt5$ 时，最后一个与 $\frac{-\sqrt5}{5 + c}$ 重合，外层珠也只见 $4$ 维。$c$ 取其他正值时，五个数互不相同，外层珠见 $5$ 维。中心珠的信号只碰到第一个和最后一个，总见 $2$ 维。每步保留一份原信号，只是把每个本征值 $\lambda$ 换成 $1 - \varepsilon + \varepsilon\lambda$，所以 $\varepsilon > 0$ 取多少都不改变这些维数。倘若十三颗珠的位置彼此等价，上限也只有 $\frac{13 + 1}{2} = 7$ 维。这个上限达得到：十三颗珠排成一圈，只给相邻两颗连上等权的键，每颗就见 $7$ 维（[`extremalWeight_attains`](lean:D5/S3/Combinatorics/SpectralGraph/VisibleDimension/AttainedValues.extremalWeight_attains) 取 $r = 0$、$m = 13$，`LEAN ✓`）。十三颗珠的网只要各点等价又见到 $7$ 维，对称群就只能是正十三边形的 $26$ 个旋转与翻转，因为 $13$ 阶群都是循环群，而 $r = 0$ 时第 4 款只剩第一个群（`手工推导`）。
 
 这里数的是一个信号在一个固定的实对称混合下张成的维数。各点等价的前提不能省：以 $(0,1,0)$、$(1,0,1)$、$(0,1,1)$ 为行的三节点矩阵没有非平凡对称，三个节点却都见全 $3$ 维，而 $3$ 不是 $2$ 的幂。支柱 B 允许动用整个局域算子代数，回答的是另一个问题；这条计数也不为本节的模型诠释作证。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aaf64d5ebf47c5ddc109c7963272223111f5973d/experiments/quantum-geometry/ch38-structure-theorems/visible-dimension-transitive-nets.md)
 
