@@ -128,9 +128,9 @@ For $|t|,|t'|\le T$ and $T>0$, the ratio of chord length to height difference li
 
 On the equator, fix a height window $[T,2T]$ with $T>0$ and use the normalized reading $q(t)$. For a given height separation $d\in[0,T]$, the denominator in the chord formula grows with the two positive heights. The smallest reading chord is therefore attained at $2T-d,2T$. Write this strictly increasing chord length as
 
-$
+$$
 G_T(d)=\frac{d}{\sqrt{D(2T)D(2T-d)}} .
-$
+$$
 
 If the complex reading has Euclidean error at most $\eta$, the readings of any two feasible true heights are at distance at most $2\eta$. The midpoint of the greatest and least feasible heights has worst absolute error at most $\tfrac12G_T^{-1}(\min(2\eta,G_T(T)))$. The midpoint of the two extremal readings can arise from either true height under that same noise budget, so the bound is optimal. At fixed $T$ and small $\eta$, the leading error is $(4T^2+1/4)\eta$. When the true height belongs to a finite catalogue, take half the largest height difference within the catalogue whose readings are at distance at most $2\eta$. The estimate can still be any real height. (Hand derivation.)
 

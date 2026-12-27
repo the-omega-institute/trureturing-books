@@ -41,11 +41,11 @@ These are geometric comparisons on one history. Using a Riemann-zero or native-g
 **Can two preparations agree in mean and differ in memory variance?** Choose $d\ge2$ independent uniform native gates and retain the words that preserve preparation-side clock equivalence. The right composite is uniform over the four even sign changes. Independently the left composite is uniform over signs conditional on its cyclic shift, whose zero residue has probability $[1+2(-1/2)^d]/3$. To see the uniformity, condition on a sequence of shifts. Each new independent uniform sign factor multiplies a permutation of the preceding signs within the same four-element group.
 
 Let a rank-two memory projector be $P=I/2+\sum_{r,s}a_{rs}L_{e_r}R_{e_s}$, where $e_r,e_s$ run through $i,j,k$. The other six nonconstant basis operators are skew, so they have zero coefficient in $P$. Orthogonality of this basis and $\operatorname{tr}[(P-I/2)^2]=1$ give $\sum a_{rs}^2=1/4$. Write $M=R_q$ for a unit preparation $q$. The expectation of $L_{e_r}R_{e_s}$ on $q$ is $-M_{rs}$. The independent left and right signs cancel every mixed term in the variance. Averaging the remaining squared entry over the left shifts uses the unit norm of its column, giving
-$
+$$
 \operatorname{Var}\bigl(\|P A q\bar B\|^2\mid\text{compatible}\bigr)
  =\frac1{12}+\left(-\frac12\right)^d
  \left(\sum_{r,s}a_{rs}^2M_{rs}^2-\frac1{12}\right).
-$
+$$
 The mean is $1/2$ for every input. For $P=(I-L_jR_j)/2$, the preparations $1$ and $(1+i)/\sqrt2$ have the same Hopf direction $i$ and respective entries $M_{jj}=1,0$. Their two-step variances are $1/8$ and $1/16$. This fixed transverse probe detects a difference in the preparations.
 
 Taking the nine projectors $(I-L_{e_r}R_{e_s})/2$ recovers all nine squares $M_{rs}^2$ from their variances. These squares classify the exact equivalence of all rank-two variance readings. Indeed, when two orthogonal matrices have the same entry squares, the squared complementary entry fixes the square of each two-by-two minor and hence the signed product around each rectangle of nonzero entries. Relative signs agree around every rectangle. In the bipartite graph of the common support, a chordless six-cycle would leave adjacent rows sharing exactly one nonzero entry, contradicting orthogonality. Every cycle is therefore a sum of rectangles, so the relative edge signs factor into row and column signs. For two rotations their sign matrices have equal determinants, and simultaneous negation makes both even if needed. For spinors the variance equivalence is the two-sided $Q_8$ orbit.
@@ -153,7 +153,7 @@ $$
 x_0=\frac{2-h_0}{1+\sqrt{1+2h_0-h_0^2}},\qquad
 t=\sqrt{\frac{1-x_0}{1+x_0}},\qquad d=\sqrt{\frac{1-c^2}{1+t^2}}.
 $$
-These are the original positive parameters and give $A=(1,-dt,d)/\sqrt{1+\delta}$. The registered orientation and $phi=2\arctan(J/[(1+a)(1+b)])$ then specify the relative rotation in the common frame. The inversion assumes the fixed one-parameter family and its mounting. [Waist family and clock products](appendix-a-waist-rational-closure.md#ou-waist-rational-matched-small)
+These are the original positive parameters and give $A=(1,-dt,d)/\sqrt{1+\delta}$. The registered orientation and $\phi=2\arctan(J/[(1+a)(1+b)])$ then specify the relative rotation in the common frame. The inversion assumes the fixed one-parameter family and its mounting. [Waist family and clock products](appendix-a-waist-rational-closure.md#ou-waist-rational-matched-small)
 
 At short length the exact formulas give $C=\delta+\delta^2+O(\delta^3)$ and $\phi=\delta+O(\delta^3)$. For the second expansion use $a=(1+\delta)^{-1/2}$, $b=a(c-\delta)$ and $J=a^2\delta(1+c)$. Both the ratio defining the clock and the half-angle tangent are regular at zero. It follows that $C-\phi=C^2+O(C^3)$. The cubic margin has lower-envelope constant $1/\sqrt2$ in units of $C^{3/2}$ since $C\sim16v^2$. Also, the best chord with both denominators at least two has order $C^{3/2}+\inf_D|C-\theta_D|$. Indeed replacing $\phi$ by $C$ changes the angular distance to the Pell set by at most $O(C^2)$, which is smaller than the cubic term. The exact clock centers are $C_D=C(v_D)=\theta_D+\theta_D^2+O(\theta_D^3)$.
 

@@ -757,7 +757,7 @@ $$
 
 在 $s$ 处用左平移后的球面坐标 $w=\operatorname{Im}(\bar s N)$，取 $\bar s N$ 的正实部。圆度量在 $w=0$ 处到一阶是欧氏度量。初始坐标为 $(-\varepsilon,-\varepsilon^2,\varepsilon)/(1+\varepsilon^2)$。每个生成元在 $w$ 上精确施加右四面体旋转。因而首阶与二阶的系数对为 $((-1,0,1),(0,-1,0))$ 在两向量上同时施加同一整数旋转所得的轨道。该轨道有十二个元素，首阶向量彼此不同。
 
-记 $S(p)=p_1+p_2+p_3$，$B(p,q)=p\cdot q-S(p)S(q)/3$。置 $D(\lambda)=(1/\sqrt2-\sec\lambda/2)^2$，逆 Gauss 拉回度量为 $g=Dg_{\rm round}+(1/2-D)d\lambda^2$。在 $w=0$ 处 $lambda=\pi/6$，$d\lambda(p)=-S(p)/\sqrt3$，而圆纬度度量给出 $\operatorname{Hess}\lambda(p,q)=-B(p,q)/\sqrt3$。从而
+记 $S(p)=p_1+p_2+p_3$，$B(p,q)=p\cdot q-S(p)S(q)/3$。置 $D(\lambda)=(1/\sqrt2-\sec\lambda/2)^2$，逆 Gauss 拉回度量为 $g=Dg_{\rm round}+(1/2-D)d\lambda^2$。在 $w=0$ 处 $\lambda=\pi/6$，$d\lambda(p)=-S(p)/\sqrt3$，而圆纬度度量给出 $\operatorname{Hess}\lambda(p,q)=-B(p,q)/\sqrt3$。从而
 $$
 \begin{aligned}
  g_0(p,q)&=(5/6-\sqrt6/3)B(p,q)+S(p)S(q)/6,\\
