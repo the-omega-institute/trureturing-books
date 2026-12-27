@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a834b050567f73d8ab69036c36c240fad84a3b74",
-  "pinned_at": "2026-12-27T21:44:28Z",
+  "commit": "fba333e8681ad4aa4415cbbdb68461034b239cdf",
+  "pinned_at": "2026-12-27T23:06:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17055,6 +17055,32 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionPeriod.actual_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionPeriod.actual_period",
+      "kind": "theorem",
+      "statement_id": "sha256:92123c29ebab1935b9ecbd616781f5ed26752f0341fba35c75967dea10cb8f36",
+      "line": 368,
+      "signature": "theorem actual_period (h : ℕ) (positive : 1 ≤ h) : groupedBest cover (2*h+1) order = some ((h : ℤ) - if h % 2 = 0 then 1 else 2) ∧ IsGreatest (realScores cover (2*h+1) order) (h : ℝ) ∧ ∃ n : ℕ, IsLeast {n | AttainableBy L R (2*h+2) 13 n} n ∧ ⌊(2 * (((2*h+1 : ℕ) : ℝ) + 1) * 13 - (5 : ℝ) * ((2*h+1 : ℕ) : ℝ) + (h : ℝ)) / 2⌋.toNat = n + h % 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionPeriod.refutes_one_exception_odd_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionPeriod.refutes_one_exception_odd_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:92123c29ebab1935b9ecbd616781f5ed26752f0341fba35c75967dea10cb8f36",
+      "line": 439,
+      "signature": "theorem refutes_one_exception_odd_floor : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
