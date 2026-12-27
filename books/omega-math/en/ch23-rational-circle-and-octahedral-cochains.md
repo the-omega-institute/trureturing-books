@@ -383,11 +383,17 @@ As an 8-bit integer the curl is $2^0+2^7=129$.
 Where does an attempt to build a potential break down? With $\varphi(+X)=0$ we get $\varphi(+Y)=1$, $\varphi(-Y)=0$, $\varphi(+Z)=0$ and $\varphi(-Z)=1$. Edge $1$ is 0, which requires $\varphi(-X)=\varphi(+Y)=1$. Edge $2$ is 0, which requires $\varphi(-X)=\varphi(-Y)=0$. The two routes give different answers.
 :::
 
-The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 into face 1, cross edge $11$ into face 3, and cross edge $6$ into face 7. Each crossing flips one sign. The cochain records a shortest corridor joining the two openings. Every face along the way is entered once and left once, so its curl cancels, and a 1 survives only at each end.
-
 ::: {.figure src="ch23-octahedral-cochains"}
 **A gradient cancels around every face, while $2113$ leaves a 1 on each of two faces.** Both pictures show the same octahedron laid flat, with face 0 at the center and face 7 the whole outermost ring. Thick cyan edges have value 1, and the circled number is the edge number; the remaining thin edges have value 0. The bold number beside each face label is the sum of its three edge values modulo 2, which is the curl on that face. On the left every vertex shows its potential, which is 1 only at $+X$, and the gradient $2313$ sums to 0 on all eight faces. On the right $2113$ has value 1 on edges $0,6,11$. The magenta faces 0 and 7 sum to 1 and the other six sum to 0, as listed face by face in [@ex-om-appd-curl-2113].
 :::
+
+The three edges of $2113$ were not picked at random. Cross edge $0$ from face 0 into face 1, cross edge $11$ into face 3, and cross edge $6$ into face 7. Each crossing flips one sign. The cochain records a shortest corridor joining the two openings. Every face along the way is entered once and left once, so its curl cancels, and a 1 survives only at each end.
+
+::: {.viz src="omega-word-stream-lab" preset="two-holes" height="520"}
+**A curl of $1$ walks along the corridor and stops at the two openings.** The card lights edges $0,11,6$ in turn. The magenta faces change from 0 and 1 to 0 and 3, then to 0 and 7. The fourth step removes those two faces (hatched), and the curl is $0$ on all six that remain. The assignment is still not a gradient, because its four values around the $XY$ great circle add up to $1$ (`NUM`, [@thm-om-appd-bipyramid]). Click any edge to change its value, and the numbers on the eight faces follow.
+:::
+
+The [sphere-and-belt card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=octahedral-4096-cochain-and-wormhole-h1&lang=en) of §38.59 in the companion volume draws the same twelve arcs on a sphere that can be turned to see the two holes facing each other.
 
 Could the corridor be shorter? For any pair of antipodal faces the answer is no, and a corridor of three edges can always be written down.
 
@@ -412,6 +418,12 @@ This also gives a test for whether a curl-free assignment $e$ on the annulus is 
 Two more points deserve mention. First, an assignment on the annulus that is curl-free but not a gradient has nonzero curl exactly on faces 0 and 7, so by [@thm-om-appd-antipodal-three-edges] every representative of this class uses at least three edges. Exactly six representatives use three, one for each order in which the three signs can be flipped (`NUM`); $2113$ and $532$ are two of them. Second, by Part 4 of [@thm-om-appd-bipyramid], the extra class does not depend on the holes being antipodal. With one face removed the kernel still has 32 elements, and with any two removed it has 64. The first opening creates no new class; from the second on, each further opening adds one bit.
 
 A different numbering changes none of this. The octahedron experiment card in [§38.33](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s33-triad-radix-hexadecimal-4096-yilin-superoperator-and-von-staudt-2730.md) of *Geometric Intuition of Quantum Computing* writes the third great circle as $ZX$ and keeps the same order of signs. The edge $\{+X,-Z\}$ then has number $9$ instead of $11$, and the same cochain is written $1+64+512=577=\mathtt{0x241}$.
+
+The film below walks through this section once: first why a gradient has zero curl everywhere, then how, with two opposite faces open, $2113$ gets past the six that remain.
+
+::: {.film src="two-holes-in-an-octahedron"}
+**Every face passes, yet one lap around the waist is odd.** The octahedron opens into a flat map with face 7 as the whole outer ring. Corners carry 0 or 1, an edge lights up cyan when its ends differ, and the number on a face is the mod-2 sum of its three edges. When all eight faces read 0, the edge values come from corner numbers ([@thm-om-appd-tripartite-exactness]); $32$ of the $4096$ patterns do (computed on screen). Hatching marks the open faces 0 and 7. The cochain $2113$ reads 0 on the other six, but two routes to $-X$ demand 1 and 0. The amber lap follows edges $0,1,2,3$, of which only one is lit. Now $64$ patterns pass (computed on screen), and the green panel states the general count after removing any set of faces ([@thm-om-appd-bipyramid]).
+:::
 
 ## 23.3 Why the Cone Homotopy Stops Here {#sec-om-appd-cone-comparison}
 

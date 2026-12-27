@@ -20,9 +20,9 @@
              on no row (item 3 of the fragment package again). Matches and mismatches are computed here.
      cosine  θ_{k+1} = cos θ_k from θ₀ = 1 (ch. 24 example ex-dottie-and-golden-iterations); θ* by Newton's method
              here. Existence, uniqueness among positive reals and 0 < θ* < 1
-             ..... DottieInverseSeries.rational_inverse_endpoint (ch. 24, LEAN). The asymptotic rate −sin θ* ≈ −0.674
-             and "no step lands exactly" are literature results (remarks rem-banach-dottie-hairy-ball-literature and
-             rem-dottie-convergent-residual-literature; ARGUED); (θ*)² + sin²θ* = 1 is cos² + sin² = 1 at θ*.
+             ..... DottieInverseSeries.rational_inverse_endpoint (ch. 24, LEAN). The asymptotic rate −sin θ* ≈ −0.674,
+             for an orbit that never lands on θ*, is item 4 of thm-dottie-iterate-tendsto (§24.4); that the orbit of 1
+             never lands is a hand derivation (cos is injective on [0, 1], §24.4), so the line is badged ARGUED; (θ*)² + sin²θ* = 1 is cos² + sin² = 1 at θ*.
 
    On load, FILM.init checks DATA.lean against the four theorems and re-derives every number shown on screen by an
    independent route. Any disagreement is pushed to window.FILM_ERRORS, which stops the render. */
@@ -480,7 +480,7 @@ function cobweb(steps, a, o = {}) {
 }
 SCENES.cosine = S => {
   const u = S.u, out = clamp((S.d - u) / 0.6);
-  badgeQ(S, [[0, null, 'computed'], [2, 'Lean checks', 'lean'], [3, 'once close', 'argued']]);
+  badgeQ(S, [[0, null, 'computed'], [2, 'Lean checks', 'lean'], [3, null, 'argued']]);
   const L1 = lineAt(S, 1);
   const steps = 0.02 + 11.98 * clamp((u - L1.s - 0.2) / Math.max(1, (L1.e - L1.s) * 1.1)) + 8 * at(S, 2, 6);
   const ca = at(S, 0, 0.8, -0.3) * out;
@@ -502,14 +502,14 @@ SCENES.cosine = S => {
   txt('∃ θ*, 0 < θ* < 1 ∧ cos θ* = θ*', rx, 600, { size: 30, fam: F.math, w: 700, c: C.white, a: q2 });
   txt('∀ t > 0, cos t = t → t = θ*', rx, 644, { size: 30, fam: F.math, w: 700, c: C.white, a: Q(S, 2, 'exactly one positive', 0.6) * out * (1 - 0.7 * at(S, 4, 0.6)) });
   leanRef(rx, 700, 'rational_inverse_endpoint', Q(S, 2, 'exactly one positive', 0.6, 0.4) * out, 22);
-  /* the rate: δ_{k+1}/δ_k → −sin θ* (literature) */
+  /* the rate: δ_{k+1}/δ_k → −sin θ* (the theorem of §24.4) */
   const q3 = at(S, 3, 0.6) * out * (1 - at(S, 4, 0.6));
   const kk = Math.min(Math.floor(20 * at(S, 3, Math.max(1, lineAt(S, 3).e - lineAt(S, 3).s - 1))), Math.max(0, Math.floor(steps) - 1));
   const ratio = (SB.it[kk + 1] - SB.star) / (SB.it[kk] - SB.star);
   panel(1380, 200, 420, 240, q3, C.argued, 'RATE · 收敛率');
   txt(`δ${sb(kk + 1)}/δ${sb(kk)} = ${ratio.toFixed(4).replace('-', '−')}`, 1410, 290, { size: 28, fam: F.math, w: 700, c: C.white, a: q3 });
   txt(`→ −sin θ* = −${fx(SB.lam, 4)}`, 1410, 340, { size: 28, fam: F.math, w: 700, c: C.argued, a: q3 });
-  txt('literature · 文献结果', 1410, 400, { size: 18, fam: F.mono, c: C.dim, a: q3 });
+  txt('theorem · 定理见 24.4 节', 1410, 400, { size: 20, fam: F.zh, w: 700, c: C.dim, a: q3 });
   /* the unit circle: θ* is the line, λ = sin θ* the height */
   const q4 = at(S, 4, 0.6) * out * (1 - at(S, 5, 0.6));
   if (q4 > 0) {

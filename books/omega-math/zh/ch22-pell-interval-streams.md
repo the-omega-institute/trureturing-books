@@ -122,6 +122,14 @@ $$
 
 第 3 条里没有 $n$，所以只要有一层成立，每一层就都成立。佩尔机器取 $D=2,\ a=b=1$，条件是 $1<2$。把第 $n$ 层的不等式链逐个读出来：$I_{2n}=[x_{2n},x_{2n+1}]$，$I_{2n+1}=[x_{2n+2},x_{2n+1}]$，$I_{2n+2}=[x_{2n+2},x_{2n+3}]$，每一个都严格包含下一个，而且左端点的平方小于 $2$，右端点的平方大于 $2$。同一结论对任何 $D\ge2$ 与 $a=b=1$ 也成立。条件不满足时，这种严格夹逼就不成立。例如 $D=2,\ a=2,\ b=1$ 给出 $2,\ 3/2,\ 10/7,\dots$，全都在 $\sqrt2$ 的同一侧。
 
+推进 $k$，可以看着两端轮流向内换。
+
+::: {.viz src="omega-word-stream-lab" preset="pell-squeeze" height="520"}
+**每一步只换一端，左右轮流，$\sqrt2$ 始终夹在中间。** 最上面一行是当前的区间 $I_k$，下面几行是随后的几级。青色端点的平方小于 $2$，品红端点的平方大于 $2$，琥珀圈标出这一步换上的端点。图中 $k=5$，区间是 $[239/169,\,99/70]$，宽 $1/11830$。画面每一步都重新放大，所以漏斗看上去总是一样大（`NUM`，[@thm-om-appd-pell-norm]、[@thm-om-appd-pell-nesting]）。
+:::
+
+姊妹卷 §38.59 的[收缩隧道实验卡](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=throat42-pell-sqrt2-contraction-stream&lang=zh)不重新放大，把 $k=0$ 到 $7$ 的八级按对数尺度排成一条越走越窄的隧道。
+
 剩下的是缩得多快。宽度的分母是 $q_kq_{k+1}$，它被两个等比数列夹在中间。
 
 ::: {.theorem #thm-om-appd-pell-width-bounds title="相邻分母乘积的两侧等比界与取等条件" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound"}
@@ -169,6 +177,12 @@ $$
 每一拍只移动一个端点，两拍之后两端都已向内移动，因此 $I_{k+2}$ 落在 $I_k$ 的开内部。
 
 这些区间在有理数里最终什么也没有套住。设 $r=m/n$（$n\ge1$）属于每一个 $I_k$，则 $r^2$ 与 $2$ 同在 $I_k$ 两端点平方之间。两个端点都不超过 $3/2$，因此 $\lvert r^2-2\rvert\le3/(2\cdot5^k)$；而 $m^2\ne2n^2$ 使 $\lvert r^2-2\rvert\ge1/n^2$。只要 $2\cdot5^k>3n^2$，两者就矛盾（`手工推导`）。每个分数都会在一个可以事先算出的深度被逐出，$\sqrt2$ 不是藏在某处的一个有理数，它就是这串收缩的读数本身。
+
+下面的短片从 $(1,1)$ 走起，把翻号、夹逼与收缩连成一条线，最后回到任意的 $D,a,b$。
+
+::: {.film src="squeezing-root-two"}
+**两个整数，每步两次加法，区间一次换一端。** $p^2-2q^2$ 在 $-1$ 与 $+1$ 之间来回跳，平方小于 $2$ 的分数画成青色，大于 $2$ 的画成品红（屏幕计算）；绿色面板写出 [@thm-om-appd-pell-norm]。随后四个区间逐行放大到同样宽，琥珀圈标出刚换上的端点（[@thm-om-appd-pell-nesting]）。宽度 $1/2,1/10,1/60,1/348,1/2030$ 按同一比例画成横条，走到 $k=4$ 时已小于 $1/1000$（[@thm-om-appd-pell-width-bounds]）。片尾三条数轴对照 $1+\sqrt2$、$1+\sqrt3$ 与 $2+\sqrt2$：前两列在目标两侧交替，后一列全在一侧。
+:::
 
 ## 22.3 从一台机器到一类机器 {#sec-om-appd-stream-class}
 

@@ -48,6 +48,14 @@ $$
 
 表中的论证只用到一件事：$a\odot_4 a=a$ 迫使 $a=0$ 或 $a=1$。任何整环都有这条性质，因为 $a(a-1)=0$ 没有别的解。分类因此与三根轴、十二位都无关，也不限于四元域；这条性质恰好就是它成立的条件。
 
+换一格，再做两遍，就能看见这个条件在挑什么。
+
+::: {.viz src="omega-word-stream-lab" preset="second-pass" height="520"}
+**第二遍不动任何点的，十六格里只有五格。** 左边每一格是一个映射 $x\mapsto(a\odot_4x)\oplus b$，格里的数字是第二遍还在动的点数，青色的五格都是 $0$。右边把选中的映射做两遍。图中 $a=0,b=2$，第一遍四个点都落到 $2$，第二遍的青色箭头原地不动（`NUM`，判据见 [@thm-om-appd-idempotent-classification]）。
+:::
+
+三根轴合在一起的样子，见姊妹卷 §38.59 的[幂等投影实验卡](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=idempotent-125-flats-and-boolean-8-lattice&lang=zh)，那里把 $125$ 枚幂等字逐枚画成 $64$ 个格点上的投影。
+
 先把舞台放宽。设 $K$ 为任意含幺环，乘法不必交换；$\mathcal I$ 为指标集，每个指标是一根轴。对 $a,b\in K^{\mathcal I}$，操作 $P=(a,b)$ 逐轴作用为 $T_P(x)=ax+b$，复合为 $(a,b)\star(c,d)=(ac,\;ad+b)$，仍有 $T_{P\star Q}=T_P\circ T_Q$（[`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)）。$P\star P=P$ 时称 $P$ 为幂等操作，$K$ 中满足 $e^2=e$ 的元素称为**幂等标量**。本章的十二位字是 $K=\mathbb F_4$、三根轴的情形。
 
 ::: {.theorem #thm-om-appd-idempotent-classification title="逐轴仿射操作的幂等判据" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff"}
@@ -77,6 +85,12 @@ $$
 $$
 4^3=64,\qquad 3\cdot4^2=48,\qquad 3\cdot4=12,\qquad 1.
 $$
+
+下面的影片从一根轴上的十六个映射数起，一直数到这 $125$ 个。
+
+::: {.film src="twice-is-the-same-as-once"}
+**第二遍什么也不改变的映射，一根轴上恰有五个，三根轴合起来 $125$ 个。** 影片先把 $x\mapsto0\odot_4x\oplus2$、$x\mapsto1\odot_4x\oplus1$、$x\mapsto2\odot_4x\oplus0$ 各做两遍，第二遍还在动的点依次有 $0,4,3$ 个。十六格的表里，青色的五格通过 $a\odot_4a=a$ 与 $a\odot_4b=0$ 两道检验，每格要么保留整根轴，要么把它钉在一点。随后的五片 $5\times5$ 方格是三根轴的全部选择，按保留的轴数着色，依次有 $64,48,12,1$ 格。绿色标签只在说到一般环上的判据（[@thm-om-appd-idempotent-classification]）与总数（[@thm-om-appd-idempotent-count] 第 2 条）时亮起，其余数字都是屏幕上的计算（`NUM`）。
+:::
 
 “幂等标量只有 $0$ 与 $1$”这个条件比整环宽：$\mathbb Z/4\mathbb Z$ 有零因子 $2$，但 $0,1,2,3$ 的平方依次是 $0,1,0,1$，平方等于自身的只有 $0$ 与 $1$，逐轴分类照样成立。换成 $\mathbb Z/6\mathbb Z$ 就不行了。在 $\mathbb Z/6\mathbb Z$ 上取 $a=3$、$b=2$，则 $a^2=9=3$、$ab=6=0$，得到一个既不保留轴、也不把轴压成一点的幂等映射 $x\mapsto3x+2$，它的像是两个点 $\{2,5\}$（`手工推导`）。
 

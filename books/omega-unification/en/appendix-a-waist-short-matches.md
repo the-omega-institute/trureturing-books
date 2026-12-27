@@ -5,19 +5,19 @@
 Fix any of the displayed rational three-edge returns at $z=11/24$, on either arm of any reflected pair. No rational five-edge return on the opposite arm simultaneously matches its physical length, reset product and common ordinary transport. [Rational three-edge target construction](appendix-a-waist-genus-one.md#ou-waist-independent-rational-return)
 
 Pull back to $A\to D$. For the other arm let $u$ be its incoming reference tangent, $p=P u$ the transport of $u$ along the fixed three-edge return, $w=A\times u$, and $v=D\times p$. After four right joins the transported incoming reference is normal to the last edge plane. Hence signed first and last angles $a,d$ give
-$
+$$
 Y=\cos a\,A+\sin a\,w,\quad T=-\sin a\,A+\cos a\,w,\quad
 W=\cos d\,D-\sin d\,v,\quad U=\sin d\,D+\cos d\,v.
-$
+$$
 The sign chosen for the last tangent orientation is included in $d$. The second and fourth edge planes have normals $T,U$. The middle edge plane contains both, since its tangent at each middle join is perpendicular to the adjoining edge tangent.
 
 Put $c=T\cdot U,\ q=1-c^2,\ B=Y\cdot U,\ F=u\cdot U,\ E=T\cdot W,\ G=T\cdot p$. If $T,U$ are parallel, the middle edge has collinear endpoints. If $c=0$, the middle edge has angle $\pi/2$. Both are excluded by strict acuteness. The two middle vertices are therefore the normalized projections of $U$ and $T$ off each other, with their signs fixed by $B,E$. Their mutual cosine is $k=-\operatorname{sgn}(B)\operatorname{sgn}(E)c>0$, and the sine is $\sqrt q$. The reset product and length phase are
-$
+$$
 \rho_5=-\frac{\cos a\cos d\,cBE}{q},\qquad
 e^{iL_5}=H_5(k+i\sqrt q)/q,\quad
 H_5=(\cos a+i|\sin a|)(\cos d+i|\sin d|)
           (|B|+i|F|)(|E|+i|G|).
-$
+$$
 Here $B^2+F^2=E^2+G^2=q$. Thus for rational outer controls, rationality of the interior marks is equivalent to rationality of the length phase. In particular, matching the rational target phase $U_3=e^{iL_3}$ gives $\operatorname{Re}(U_3\overline{H_5})=kq$ and $\operatorname{Im}(U_3\overline{H_5})>0$. The latter two conditions also recover $\sqrt q=\operatorname{Im}(U_3\overline{H_5})/q$ exactly.
 
 The real-part equation and $\rho_5=\rho_3$ already suffice for the exclusion. Because $cBE<0$, the sign choices for $(B,F,c)$, or independently $(E,G,c)$, can be reversed together without changing the necessary equality. Normalize the sign multipliers for $B,E$ to positive and that of $c$ to negative. The remaining four bits give $16$ formal sign choices. No sign inequalities are added to the polynomial systems. Clearing denominators produces polynomials in $t=\tan(a/2)$ and $s=\tan(d/2)$. At an acute candidate all removed factors are nonzero. For each of the eight displayed targets, every resultant eliminating $s$ is nonzero, and all rational linear roots lie outside $(-1,1)$. The first edge is acute, so its signed half-angle tangent lies in that interval. This excludes the five-edge match to each fixed target. The rational family of possible three-edge targets remains available to the general three-versus-five problem.
@@ -61,10 +61,10 @@ The rank-two base curve gives another fixed target in the long-first negative mo
 At a fixed three-edge target let $P$ be its ordinary transport and $p=P u$ for the other incoming unit tangent $u$. On a matching six-edge arm five right turns exchange tangent and normal lines an odd number of times. The final tangent line must therefore be that of $p$. Use signed outer angles $\alpha,\beta$ and points $Y=\cos\alpha\,A+\sin\alpha(A\times u)$ and $W=\cos\beta\,D-\sin\beta\,p$. Let $T$ be the signed reference arrival tangent at $Y$, obtained by the ordinary rotation $P_1$ on the first edge from $A$ to $Y$. Let $P_6$ be the ordinary rotation from $W$ to $D$ on the last edge. The required middle transport is $P_6^{-1} P P_1^{-1}$. It maps $T=P_1(A\times u)$ to $D\times p$, since the last edge preserves that normal.
 
 The four-edge formula now applies from $Y$ to $W$ with incoming $T$ and terminal reference $D\times p$. The outer angle choices and the signed first angle of this middle path give three rational half-angle controls. A collapse of the middle normalization root would make the two vertices of its third edge collinear, which strict acuteness excludes. With nonzero positive root $q_M$, the rational middle phase data are $B_M$ and $\Lambda_M$ in the earlier four-edge formula $e^{iL_M}=B_M(\Lambda_M+i q_M)$. If $\xi_\alpha,\xi_\beta$ are the two rational outer edge phases, equality with the target phase $U_3$ forces
-$
+$$
 \operatorname{Re}(U_3/(\xi_\alpha\xi_\beta B_M))=\Lambda_M,\qquad
 q_M=\operatorname{Im}(U_3/(\xi_\alpha\xi_\beta B_M))>0.
-$
+$$
 These identities recover the middle radical from the three rational controls. The reset product of the middle path is multiplied by $\cos\alpha\cos\beta$. Checking that product, the signs and inequalities of the marked path, and the rational $J$ with its winding count gives an exact test for a fixed-target three-versus-six candidate.
 
 At the eight displayed targets the reset alone excludes six-edge arms whose two outer half-angle tangents both have reduced denominator at most 24. For each fixed pair of outer controls the middle reset equation, after clearing the positive denominators, has degree at most eight in the signed first half-angle of the middle path. The replay computes all $128164$ nonzero reset polynomials for each target and finds no rational root compatible with a strict first angle and a positive middle normalization. The middle half-angle has no height restriction in this calculation.
@@ -145,22 +145,22 @@ python3 experiments/ch39-omega-research/replay/waist-three-six-octant-exclusion.
 Take the short-first negative one-turn target with signed first half-angle tangent $-615/748$ and last cosine $4/5$. There is no strictly acute six-edge reply with positive fixed-start clock, matching ordinary transport, equal reset, and equal actual length in the entire control octant $a<0,\ b>0,\ c>0$. The three controls are the first and last outer angles and the first interior angle, respectively, and all three magnitudes are less than $\pi/2$.
 
 Use $u$ for the reply departure normal and $p$ for its target transport. With $w=A\times u$, $H=D\times p$, set
-$
+$$
 Y=\cos a\,A+\sin a\,w,\quad
 V=\cos c\,Y-\sin c\,u,\quad
 U=-\sin c\,Y-\cos c\,u,
 \qquad
 W=\cos b\,D-\sin b\,p,\quad
 L=W\times H.
-$
+$$
 Define $\ell=U\cdot L$, $m=U\cdot W$, $n=U\cdot H$, $q=\sqrt{m^2+n^2}$, $Z=(L-\ell U)/q$, and $F=(mW+nH)/q$. The four middle sign choices give vertices $A,Y,V,e_zZ,e_fF,W,D$.
 
 Ordinary transport fixes $u$ on the first edge, sends it to $-U$ on the second edge, and fixes $-U$ on the third edge. The identities $L=qZ+\ell U$ and $F=qU-\ell Z$ show that the fourth edge sends $-U$ to $e_ze_f L$. The fifth fixes that result and the last sends $L$ to $-p$. Thus the transported vector is $-e_ze_f p$. The same-sign choices are excluded by transport. The fixed-start clock estimate $K\cdot Z<-1/50$ excludes every occurrence of $+Z$ in the specified octant. Its proof also gives $q\ge|K\cdot(L-\ell U)|>1/50$, and the lower quadratic forms apply to the closed octant.
 
 For the remaining choice $(-Z,F)$ put $g=-V\cdot L$. Its actual edge cosines are
-$
+$$
 \cos a,\quad \cos c,\quad g/q,\quad \ell,\quad m/q,\quad \cos b.
-$
+$$
 The reset equation after multiplication by $q^2$ is $\cos a\cos b\cos c\,g\ell m=\rho_3 q^2$, where $\rho_3=135596692/961172225$. The length is the sum of the six principal arccosines, with target cosines $(181279/937729,187/205,4/5)$. Both lengths are measured in the same waist-radius unit.
 
 The interval replay bisects the half-angle box $[-1,0]\times[0,1]\times[0,1]$ in cyclic coordinate order using exact dyadic endpoints. It evaluates the displayed formulas with outward real ball bounds. It discards a box if an edge cosine or clock overlap cannot be positive, or if the interval for the cleared reset or actual length difference omits zero. The length test first bounds each admissible cosine within $[0,1]$, then uses monotonicity of arccosine on that interval. The lower bound for $q$ makes every division valid. The replay exhausted 4582 boxes, with 41 excluded by acuteness, 95 by the clock, 1774 by the reset and 2672 by length.
@@ -174,16 +174,16 @@ python3 experiments/ch39-omega-research/replay/waist-three-six-physical-octant.p
 For the same target, both signs of each of the three controls can be included. No strictly acute positive-clock six-edge reply matches the target's ordinary transport, reset product and actual length.
 
 The middle edge plane contains both $U$ and $L$ by the right joins. If these vectors are parallel, both middle vertices lie on its line in $U^\perp$, which makes a strictly acute middle edge impossible. Hence $q>0$. For the matching sign choices put $s=e_f=-e_z$. The two middle vertices are
-$
+$$
 F_s=MW+NH,\qquad Z_s=\ell F_s-sqL,\qquad (M,N)=s(m,n)/q.
-$
+$$
 Their cosine is $\ell$ and the fifth edge cosine is $M$. Write $g=-s V\cdot L$. The third edge cosine is $g/q$ and also $V\cdot Z_s=\ell V\cdot F_s+qg$. This last formula is regular at $q=0$ in the variables $(q,M,N)$.
 
 Let $C=\cos a\cos b\cos c$, $R=\rho_3/C$, and let $P$ be the product of the third and fifth cosines. A reply has $C\ge\rho_3$, $\ell P=R$, and $C\ell g s m=\rho_3q^2$. The line perpendicular to both $U$ and $L$ is the common perpendicular to $Z_s$ in $U^\perp$ and to $F_s$ in $L^\perp$. Resolving $V$ and $W$ in these two planes gives
-$
+$$
 \sin\gamma_3\sin\gamma_5=|V\cdot W-R|,\qquad
 \cos(\gamma_3+\gamma_5)=P-|V\cdot W-R|,
-$
+$$
 where $\gamma_3,\gamma_5$ are the respective acute edge angles. Thus the total length can be bounded without dividing by $q$. Since $\gamma_3+\gamma_5\in(0,\pi)$, its principal arccosine is the actual sum.
 
 Positivity restricts the first half-angle tangent to $[-1/2,1]$ and the last to $[-1,1/2]$. The replay verifies $0<K\cdot A<(4/3)K\cdot w$ and $0<K\cdot D<(4/3)K\cdot p$ over the rationals. For a half-angle tangent $a_*\le-1/2$, the numerator of $K\cdot Y$ is $(1-a_*^2)K\cdot A+2a_*K\cdot w<0$. For $b_*\ge1/2$ the numerator of $K\cdot W$ is negative by the second inequality. The remaining control spans $[-1,1]$ in half-angle coordinates. Closed sign boxes cover every positive-clock acute candidate.
@@ -215,10 +215,10 @@ python3 experiments/ch39-omega-research/replay/waist-three-six-real-existence.py
 Use the signed half-angle coordinates $(a_*,b_*,c_*)$ of the real certificates. Write $D_0=(1+a_*^2)(1+b_*^2)(1+c_*^2)$. Let $E,M,N,G,T$ be the polynomial numerators over $D_0$ of $\ell,m,n,-V\cdot L,V\cdot(U\times L)$, respectively. In particular $V\times U=\sin(a)A-\cos(a)w$ is independent of $c$, simplifying the numerator $T$. The polynomial $Q=M^2+N^2$ also equals $G^2+T^2=D_0^2-E^2$. The replay checks these norm identities directly over $\mathbb Q$.
 
 The unnormalized product of the signed outer phases is $O$ with $|O|^2=D_0^2$. When the signs of $T,N$ are fixed, put $H=(sG+i|T|)(sM+i|N|)$. Denote the exact rational target length phase by $\Phi$. For a matching acute path,
-$
+$$
 \Phi=\frac{OH(E+i\sqrt Q)}{D_0^2 Q},\qquad
 C_a C_b C_c EGM=\rho_3D_0^2 Q,
-$
+$$
 where $C_j$ are the outer cosine numerators. The phase equality implies $\operatorname{Re}(\Phi\overline{OH})=EQ$ since $|H|^2=Q^2$. The conjugated imaginary part gives $Q\sqrt Q$. Thus the phase and reset supply polynomial equations of degrees six and eight in each control.
 
 For each of the four certified points the replay fixes the phase signs on the rational box and takes the exact resultant eliminating $c_*$. It recovers the characteristic-zero coefficients by the Chinese remainder theorem using a Sylvester determinant coefficient bound, then factors and verifies the product. Interval evaluation excludes every factor except one of bidegree $(20,20)$ on each box. The argument also holds in a neighborhood of each point when $c_*$ varies, by continuity of the strict sign and interval exclusions.
@@ -246,11 +246,11 @@ The two witnesses with first tangents $-45/112$ and $-69/85$ both have ordinary 
 For a fixed arm the real part of the Jacobi covering with $q>0$ is a circle. Indeed $(\ell,k)$ ranges over $\ell^2+k^2=1-\delta^2$ and $q=\sqrt{1-\ell^2}$ is strictly positive there. Select a rational point on this component as origin. The covering is isogenous to its elliptic model, so it has positive rank. The even multiples of a point of infinite order lie in the identity component and are dense there. Hence rational marks are dense on the $q>0$ circle. Near the algebraic synchronization at $\tau=-121/315$, the four-edge reconstruction is continuous and all acute and clock conditions are strict. In a sufficiently small interval the reconstructed ordinary transport stays equal to $P_\tau$, since the only other transport with the same terminal tangent line is a half-turn away. The signed lift also remains the one of the algebraic witness by continuity. Thus there are rational pairs with exact endpoint, right joins, equal signed Spin and terminal fixed-start clock, with physical length and reset discrepancies arbitrarily small.
 
 On its first-angle box let $F(a,b)$ be the two discrepancies in reset product and angular length, and let $(a_*,b_*)$ be the certified zero. The same interval replay gives $\|D F\|_\infty<2$ and an approximate inverse $M$ with $\|M\|_\infty<65/4$ and $\|I-M D F\|_\infty<10^{-4}$ throughout the box. Integration along the segment to the zero gives
-$
+$$
 \frac1{17}\|(a,b)-(a_*,b_*)\|_\infty
 \le \|F(a,b)\|_\infty
 \le 2\|(a,b)-(a_*,b_*)\|_\infty .
-$
+$$
 At the fixed transport the exact rational obstruction prevents either residual pair being identically zero. The estimate quantifies how discrepancies contract as the rational marks approach the algebraic match.
 
 For a finite replay, take the $85$th and $481$st multiples of the two displayed elliptic witnesses. Choose the signs of $(\ell,k)$ as $(+,-)$ and $(+,+)$ respectively. The reconstructed marks have exact common signed transport and fixed-start overlap greater than $1/10$ on both arms. Their reset products differ by less than $1/2400$ and their angular lengths differ by less than $1/500$, certified directly at these rational marks.
@@ -258,9 +258,9 @@ For a finite replay, take the $85$th and $481$st multiples of the two displayed 
 ### A rank-one four-edge target family in every mounting
 
 On the original three-leg departure arm keep its first half-angle tangent $35/86$ and vary its terminal reference $p$. With $T$ the first signed arrival tangent, $m=T\cdot D$ has absolute value $1463/3145$. Write $n=T\cdot p$ and $\ell=T\cdot(D\times p)$. A rational four-edge path requires the two quadrics $\ell^2+n^2=1-m^2$ and $\ell^2+q^2=1$. Conversely on the admissible real neighborhood, rational $(\ell,n,q)$ give a rational terminal reference
-$
+$$
 p=\frac{n(T-mD)-\ell D\times(T-mD)}{1-m^2}
-$
+$$
 and rational turning marks by the four-edge formula.
 
 This Jacobi cover is given by the class $(1,-1,-1)$ on the integral elliptic model with roots $0,3145^2,2784^2$. The exact two-Selmer group has order eight. On the elliptic model $P=(3771450,9583254450)$ is non-torsion, by good reduction orders $16,24$ at $13,23$ and by the non-root coordinate of $2P$. Thus the rank is one. Translating $2P$ by $(2784^2,0)$ and choosing the displayed coordinate signs gives the rational Jacobi point $(\ell,q,n)=(34944,70433,-60192)/78625$. The replay verifies that this same choice gives acute angles, right joins, and fixed-start clock overlap above $9/50$ in every mounting. Nearby rational points on the Jacobi cover give infinitely many four-edge targets.
@@ -279,9 +279,9 @@ python3 experiments/ch39-omega-research/replay/waist-four-five-fixed-four.py
 ### The three-edge target curves have rational points of infinite order
 
 For the three-edge arm let $\delta=|u\cdot D|=a/b$, $r=b^2-a^2$, $w=A\times u$, and let $\theta$ be the signed first angle. Put $H=A\cdot D$, $\chi=w\cdot D$, $k=H\cos\theta+\chi\sin\theta$, and $\ell=-H\sin\theta+\chi\cos\theta$. The last-edge cosine $q$ satisfies
-$
+$$
 k^2+\ell^2=1-\delta^2,\qquad q^2+\ell^2=1.
-$
+$$
 The arithmetic base of the three-edge problem is thus the class $(1,-1,-1)$ on $E:y^2=x(x-b^2)(x-r)$, using $x=(b\ell)^2$, $y=b^3\ell qk$.
 
 | Departure line on the three-edge arm | $\delta$ | Two-Selmer size | Mordell–Weil rank |

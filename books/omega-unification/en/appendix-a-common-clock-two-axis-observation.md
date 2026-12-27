@@ -893,7 +893,7 @@ This gives a uniform lower bound for the two-cutoff menu at the scale of its mea
 
 For an explicit menu, cutoffs $4597.82$ and $4597.83$ bracket the $4096$th zero ordinate. Ball arithmetic encloses that ordinate and its two neighbors on the required sides of the cutoffs and verifies that the 32 folded density levels of that ordinate differ by more than $1/500$.
 
-At these concrete cutoffs each cumulative folded law also identifies the rotation on its own. Summing the enclosed contributions of the first $4095$ and $4096$ zeros gives pair-level gaps greater than $3.7cdot10^{-6}$ and $1.6cdot10^{-6}$, respectively. Thus an equality of either observed law forces preservation of every cell pair and hence the identity relative rotation.
+At these concrete cutoffs each cumulative folded law also identifies the rotation on its own. Summing the enclosed contributions of the first $4095$ and $4096$ zeros gives pair-level gaps greater than $3.7\cdot10^{-6}$ and $1.6\cdot10^{-6}$, respectively. Thus an equality of either observed law forces preservation of every cell pair and hence the identity relative rotation.
 
 ## Directional resolution of the calibrated line readout
 

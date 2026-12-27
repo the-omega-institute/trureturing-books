@@ -1,0 +1,52 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "music": {"bpm": 82, "progression": "a-minor"},
+ "scenes": [
+  {"id": "start", "name": "SAME START", "lead": 2.6, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1],
+   "lines": [
+    ["Take the number thirty-nine, and two instructions: twenty-seven thirty, and twelve eighty-two.", "取一个数 39，再取两枚字：2730 与 1282。每枚字是一道操作。"],
+    ["Run them in one order, and you land on eighteen. Swap the order, and you land on seventeen.", "按一种次序施行，落在 18；换个次序，落在 17。"],
+    ["Let's work out both by hand, and find the place where they part.", "下面把两种次序都手算一遍，找出它们在哪里分开。"]
+   ]},
+  {"id": "words", "name": "READING A WORD", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.5, 0.4, 0.1, 0.2],
+   "lines": [
+    ["The starting point is six bits: three pairs, one pair for each axis. Thirty-nine reads three, one, two.", "起点是六位：三对，每对管一根轴。从低位读起，39 是 (3, 1, 2)。"],
+    ["A word is twelve bits, cut in the middle. The high half multiplies, and the low half shifts.", "一枚字是十二位，从中间切开：高半是乘子 a，低半是平移 b。"],
+    ["Twenty-seven thirty says the same thing on every axis: times two, then plus two.", "2730 对每根轴说同一句话：先乘 2，再加 2。"],
+    ["Twelve eighty-two says: write two on the first axis, and leave the other two alone.", "1282 说的是：把第一轴改写为 2，另外两轴不动。"]
+   ]},
+  {"id": "rules", "name": "FOUR NUMBERS", "lead": 0.5, "tail": 0.6, "music": [0.8, 0.6, 0.6, 0.2, 0.2],
+   "lines": [
+    ["Each axis knows only four numbers. Plus is exclusive or, so any number plus itself is zero.", "每根轴只认四个数。加法是按位异或，所以任何数加自己都得 0。"],
+    ["For times, zero and one behave as usual. Three products are new: two twos make three, two threes make one, three threes make two.", "乘法里 0 与 1 照旧，只需记住三个积：2 乘 2 得 3，2 乘 3 得 1，3 乘 3 得 2。"]
+   ]},
+  {"id": "first", "name": "2730 GOES FIRST", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.6, 0.7, 0.2, 0.3],
+   "cues": [{"line": 2, "at": 3.6, "kind": "chime"}],
+   "lines": [
+    ["First order: twenty-seven thirty goes first.", "第一种次序：先做 2730。"],
+    ["Two times three is one, plus two is three. Two times one is two, plus two is zero. Two times two is three, plus two is one.", "2 乘 3 得 1，加 2 得 3；2 乘 1 得 2，加 2 得 0；2 乘 2 得 3，加 2 得 1。"],
+    ["That is nineteen. Now twelve eighty-two writes two on the first axis, and we stand on eighteen.", "这是 19。再做 1282，把第一轴改写为 2，便站在 18 上。"]
+   ]},
+  {"id": "second", "name": "1282 GOES FIRST", "lead": 0.5, "tail": 0.6, "music": [0.9, 0.7, 0.7, 0.3, 0.3],
+   "cues": [{"line": 1, "at": 5.6, "kind": "chime"}],
+   "lines": [
+    ["Second order: twelve eighty-two goes first. The first axis becomes two, and we stand on thirty-eight.", "第二种次序：先做 1282。第一轴改写为 2，站到 38 上。"],
+    ["Then twenty-seven thirty: two times two is three, plus two is one. The other axes move just as before. Seventeen.", "再做 2730：2 乘 2 得 3，加 2 得 1。另外两轴的变化与刚才相同。落点是 17。"],
+    ["Only the first axis differs. Written last, the two stays. Written first, it still gets changed.", "差别只在第一根轴。最后才写下的 2 留得住；先写下的 2，后面还要被改掉。"]
+   ]},
+  {"id": "compose", "name": "TWO WORDS INTO ONE", "lead": 0.5, "tail": 0.8, "music": [1.0, 0.7, 0.6, 0.3, 0.3],
+   "cues": [{"line": 3, "at": 0.8, "kind": "stamp"}],
+   "lines": [
+    ["Two words in a row can be folded into one. Run the word c, d first, and then the word a, b.", "接连两枚字可以并成一枚。先做 (c, d)，再做 (a, b)。"],
+    ["Multiply out: the new multiplier is a times c. The new shift is a times d, plus b.", "乘开整理：新的乘子是 a 乘 c，新的平移是 a 乘 d 再加 b。"],
+    ["Multipliers can trade places. Shifts cannot: d is multiplied on its way through, and b is not.", "乘子换位不要紧，平移却不行：d 在途中被乘了一次，b 没有。"],
+    ["So our pair folds into twenty-six oh two one way, and twenty-six oh one the other. From thirty-nine: eighteen, and seventeen.", "于是这两枚字，一种次序并成 2602，另一种并成 2601。从 39 出发，正是 18 与 17。"]
+   ]},
+  {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2],
+   "cues": [{"line": 0, "at": 0.3, "kind": "chime"}],
+   "lines": [
+    ["Omega Math: the closed four thousand ninety-six.", "《OMEGA MATH》· 闭合 4096"]
+   ]}
+ ]
+}

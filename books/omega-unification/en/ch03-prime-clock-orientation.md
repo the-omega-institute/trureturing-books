@@ -130,7 +130,7 @@ With exactly $n+1$ heights each lies within $O(q)$ of its own node. Constants de
 
 Indeed translation and normalization preserve the moment orders by the binomial formula. The nonnegative sine product above has simple endpoint zeros and double interior zeros. Its integral is $O(q)$, so it controls every second moment and both endpoint absolute first moments by compactness. Taylor expansion of the imaginary moments now gives
 $$
-\sum_{j=0}^n(-1)^j a_j^k b_j=O(q),\qquad 0\le k<n .
+\sum_{j=0}^n(-1)^j a_j^k b_j=O(q),\qquad 0\le k< n .
 $$
 Since $b_0=O(q)$, Vandermonde inversion gives the other first moments. Expanding the real parts gives the same system for the masses, with total mass one fixing the binomial solution up to $O(q)$. In particular $|b_n|\ge(n\pi-W)p_n^*$, proving the width bound. Every cell has positive mass for small windows, so the minimum count forces one point per cell.
 
@@ -150,7 +150,7 @@ where $\Delta$ is the forward difference. In particular all spacings equal $W/n+
 
 Indeed the moment criterion is equivalent to the tail bound by the two directions of the exponential expansion. Translation and its inverse preserve the orders. Put $w_j=2^{-n}\binom nj$ and consider
 $$
-\sum_j(-1)^jw_j(1+\eta_j)e^{i\delta_j}(j\pi+\delta_j)^k=O(q^{n-k}),\qquad 0\le k<n .
+\sum_j(-1)^jw_j(1+\eta_j)e^{i\delta_j}(j\pi+\delta_j)^k=O(q^{n-k}),\qquad 0\le k< n .
 $$
 Under the difference bounds both sequences are $O(q)$ since $\delta_0=0$ and $\sum w_j\eta_j=0$. In the Newton basis $\binom jr$ their degree $r$ coefficients are $O(q^r)$. Expand the exponential through order $n-1$. A product of total Newton degree $d$ from the perturbations has size $O(q^d)$ and after including the unperturbed powers has polynomial degree at most $d+k$. Thus terms with $d<n-k$ cancel and the rest have the required order.
 

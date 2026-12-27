@@ -1,0 +1,26 @@
+{
+  "title": "Two Orders, Two Landings",
+  "title_zh": "两种次序，两个落点",
+  "summary": "Start at 39 and apply two twelve-bit words, 2730 and 1282. One order lands on 18, the other on 17. The film works both out digit by digit and then folds two words into one with a single composition formula.",
+  "summary_zh": "从 39 出发，施行两枚十二位字 2730 与 1282：一种次序落在 18，另一种落在 17。影片逐位手算两种次序，再用一条复合公式把两枚字并成一枚。",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-27",
+  "duration": "2:20",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · three rows of four squares, the words 2730 and 1282 cut into two-bit pairs, both orders worked out axis by axis from 39, the composition formula and the composite words 2602 and 2601",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "omega-math_two-orders-two-landings_720p_narrated.mp4",
+    "cover": "omega-math_two-orders-two-landings_cover.jpg"
+  }
+}

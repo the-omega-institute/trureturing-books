@@ -15,7 +15,7 @@
       ["Index zero, zero: every hop comes home. The address and what it holds are one number. p equals star p.", "索引 [0, 0]：每一跳都回到原处。地址与它存着的内容是同一个数：p = *p。"]
     ], "cues": [{"line": 3, "at": 2.2, "kind": "chime"}]},
     {"id": "diag", "name": "DIAGONAL", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.8, 0.8, 0.5, 0.4], "lines": [
-      ["Chapter thirty-eight reads this beside a theorem on tables. Take a table g and a map f; read the diagonal and apply f: a new row.", "第 38 章把它与一条关于表的定理并读：取一张表 g、一个映射 f，沿对角线读下来再作用 f，得到新的一行。"],
+      ["Chapter thirty-six reads this beside a theorem on tables. Take a table g and a map f; read the diagonal and apply f: a new row.", "第 36 章把它与一条关于表的定理并读：取一张表 g、一个映射 f，沿对角线读下来再作用 f，得到新的一行。"],
       ["If f moves every value, as flipping a bit does, the new row differs from row a at entry a. It escapes every table.", "若 f 处处挪动取值（比如翻转一个比特），新行在第 a 格就与第 a 行不同：它逃出每一张表。"],
       ["If instead some row a-nought is the diagonal, then the cell a-nought, a-nought is a fixed point of f.", "反过来，若某一行 a₀ 正是这条对角线，那么格子 (a₀, a₀) 就是 f 的不动点。"],
       ["Lean has checked both statements, for any types, finite or not.", "这两条都已由 Lean 内核检验，对任意类型成立，有限无限都一样。"]
@@ -32,7 +32,7 @@
       ["Lean has checked it: the squaring cover of the circle has no continuous global section.", "这一条已由 Lean 内核检验：圆周的平方覆叠没有连续的全局截面。"]
     ], "cues": [{"line": 1, "at": 4.6, "kind": "impact"}, {"line": 2, "at": 0.6, "kind": "stamp"}]},
     {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.2, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
-      ["Geometric Intuition of Quantum Computing, part ten, chapters thirty-eight and thirty-nine.", "《量子计算的几何直觉》· 第十部 · 第三十八、三十九章"]
+      ["Geometric Intuition of Quantum Computing, chapters thirty-six and thirty-eight.", "《量子计算的几何直觉》· 第三十六、三十八章"]
     ], "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]}
   ]
 }
