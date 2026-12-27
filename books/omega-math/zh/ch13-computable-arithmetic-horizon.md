@@ -31,7 +31,7 @@ $$
 对第二参数 $b$ 作强归纳。当 $b = 0$ 时，$\gcd(a, 0) = a$，直接取 $(x, y) = (1, 0)$ 即得 $a \cdot 1 + 0 \cdot 0 = a$。当 $b > 0$ 时，由欧几里得带余除法写出 $a = q b + r$ 且 $0 \le r < b$，并有 $\gcd(a, b) = \gcd(b, r)$；对严格更小的余数 $r < b$ 施用归纳假设，得到整数 $x', y'$ 满足 $b x' + r y' = \gcd(b, r)$。将 $r = a - q b$ 回代，即得 $a y' + b (x' - q y') = \gcd(a, b)$，取 $x = y'$、$y = x' - q y'$ 即完成零公理构造。完整证明由 Lean 内核检查。
 :::
 
-欧几里得带余除法与 [@thm-ch13-bezout-identity] 已经足够支撑整个初等算术地基：若素数 $p$ 整除乘积 $a b$ 且 $p \nmid a$，则 $\gcd(p, a) = 1$，由 $p x + a y = 1$ 两边同乘 $b$ 得 $p (b x) + (a b) y = b$，从而立得 $p \mid b$（欧几里得引理，完全无需实无穷或选择公理）。这条性质还恰好刻画素数：自然数 $p$ 是素数，当且仅当 $p > 1$，并且对任意自然数 $a$、$b$，只要 $p \mid ab$ 就有 $p \mid a$ 或 $p \mid b$（冻结声明 [`prime_iff_dvd_mul`](lean:D5/S3/Arith/EuclideanDivision/PrimeCharacterization.prime_iff_dvd_mul)，严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`）。
+欧几里得带余除法与 [@thm-ch13-bezout-identity] 已经足够支撑整个初等算术地基：若素数 $p$ 整除乘积 $a b$ 且 $p \nmid a$，则 $\gcd(p, a) = 1$，由 $p x + a y = 1$ 两边同乘 $b$ 得 $p (b x) + (a b) y = b$，从而立得 $p \mid b$（欧几里得引理，完全无需实无穷或选择公理）。这条性质还恰好刻画素数：自然数 $p$ 是素数，当且仅当 $p > 1$，并且对任意自然数 $a$、$b$，只要 $p \mid ab$ 就有 $p \mid a$ 或 $p \mid b$（冻结声明 [`prime_iff_dvd_mul`](lean:D5/S3/Arith/EuclideanDivision/PrimeCharacterization.prime_iff_dvd_mul)）。因数再多也一样：素数整除一个有限列表的乘积，当且仅当它整除其中某一项（冻结声明 [`prime_dvd_prod_iff`](lean:D5/S3/Arith/EuclideanDivision/PrimeCharacterization.prime_dvd_prod_iff)）。[@thm-ch13-euclid-prime-escape] 找到的素数整除“乘积加一”，便不整除乘积，因而不仅不在表中，也不整除表中任何一项。两条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。
 
 同一条恒等式还能把几个互素模数的余数拼回原数。例如 $210$ 与 $13$ 互素，证书 $210\cdot7-13\cdot113=1$ 表明 $1470=210\cdot7$ 除以 $13$ 余 $1$，而它显然被 $2,3,5,7$ 整除：这是一枚只对模 $13$ 作出反应的开关。五枚这样的开关把模 $2730=2\cdot3\cdot5\cdot7\cdot13$ 的加、减、乘拆成五条互不传递进位的余数通道；带余除法再把更大的数按需切成一节一节的 $2730$ 进制肢节，每次切分都在有限步内停止。完整手算与代价见[第二十一章](ch21-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730)。
 
@@ -248,6 +248,8 @@ $$
 :::
 
 这条定理把“有限素因子覆盖”直接转化为抽象代数中的精确周期发现器：例如在模 $13$ 乘法群 $(\mathbb{Z}/13\mathbb{Z})^\times$ 中，已知 $x = 3$ 满足 $3^{12} \equiv 1 \pmod{13}$，覆盖 $12 = 2^2 \cdot 3$ 的素因子清单为 $P = [2, 3]$：剥离 $p = 2$ 时，检验 $3^6 \equiv 729 \equiv 1 \pmod{13}$ 放行至 $6$，再检验 $3^3 \equiv 27 \equiv 1 \pmod{13}$ 放行至 $3$；剥离 $p = 3$ 时，$3^1 \equiv 3 \not\equiv 1 \pmod{13}$ 终止，立刻输出精确阶 $M = 3 = \operatorname{orderOf}(3)$（`手工推导`）。
+
+覆盖全部素因子是充分条件，却不总是必要的。表中的数都是素数时，剥离出的 $M$ 就是 $x$ 的阶，当且仅当表中含有每个满足 $p\mid m$ 且 $x^{m/p}=1$ 的素数 $p$（冻结声明 [`stripped_exponent_is_order_iff`](lean:D5/S3/FiniteGroups/Cyclic/StrippedExactOrder.stripped_exponent_is_order_iff)，其余设定与两端的公理记录同 [@thm-ch13-strip-factors-correct]）。换言之，漏掉一个素数会不会出错，只需在起点 $m$ 处检验一次幂。上例中 $3^{12/2}\equiv1$，而 $3^{12/3}=81\equiv3\not\equiv1\pmod{13}$，所以 $2$ 不能少，$3$ 可以不列：只用 $P=[2]$ 照样从 $12$ 剥到 $3$。
 
 ## 13.5 四分深度整数预算与无极限实数转移
 

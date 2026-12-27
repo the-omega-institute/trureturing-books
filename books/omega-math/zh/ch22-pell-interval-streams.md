@@ -182,7 +182,7 @@ $$
 
 每一拍只移动一个端点，两拍之后两端都已向内移动，因此 $I_{k+2}$ 落在 $I_k$ 的开内部。
 
-这些区间在有理数里最终什么也没有套住。设 $r=m/n$（$n\ge1$）属于每一个 $I_k$，则 $r^2$ 与 $2$ 同在 $I_k$ 两端点平方之间。两个端点都不超过 $3/2$，因此 $\lvert r^2-2\rvert\le3/(2\cdot5^k)$；而 $m^2\ne2n^2$（冻结声明 [`nonsquare_iff_no_fraction`](lean:D5/S3/Arith/EuclideanDivision/ReducedFractions.nonsquare_iff_no_fraction)）使 $\lvert r^2-2\rvert\ge1/n^2$。只要 $2\cdot5^k>3n^2$，两者就矛盾，$r$ 已不在 $I_k$ 中；$n<q_k$ 时也是如此，因而 $n\le k$ 时总是如此（冻结声明 [`rational_leaves`](lean:D5/S3/Arith/DiophantineApproximation/PellIntervalStream.rational_leaves)）。每个分数都会在一个可以由分母事先算出的深度被逐出，$\sqrt2$ 不是藏在某处的一个有理数，它就是这串收缩的读数本身。
+这些区间在有理数里最终什么也没有套住。设 $r=m/n$（$n\ge1$）属于每一个 $I_k$，则 $r^2$ 与 $2$ 同在 $I_k$ 两端点平方之间。两个端点都不超过 $3/2$，因此 $\lvert r^2-2\rvert\le3/(2\cdot5^k)$；而 $m^2\ne2n^2$（冻结声明 [`nonsquare_iff_no_fraction`](lean:D5/S3/Arith/EuclideanDivision/ReducedFractions.nonsquare_iff_no_fraction)）使 $\lvert r^2-2\rvert\ge1/n^2$。只要 $2\cdot5^k>3n^2$，两者就矛盾，$r$ 已不在 $I_k$ 中；$n<q_k$ 时也是如此，因而 $n\le k$ 时总是如此（冻结声明 [`rational_leaves`](lean:D5/S3/Arith/DiophantineApproximation/PellIntervalStream.rational_leaves)）。分母小于 $q_k$ 的分数进不了 $I_k$，这一点不限于佩尔机器：在 [@rem-om-appd-pell-nesting] 中取 $c=1$，$I_k$ 里每个分数的分母都不小于 $q_k$，而端点 $p_k/q_k$ 恰好取到（冻结声明 [`least_denominator_in_interval`](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerWidths.least_denominator_in_interval)）。每个分数都会在一个可以由分母事先算出的深度被逐出，$\sqrt2$ 不是藏在某处的一个有理数，它就是这串收缩的读数本身。
 
 下面的短片从 $(1,1)$ 走起，把翻号、夹逼与收缩连成一条线，最后回到任意的 $D,a,b$。
 
