@@ -149,6 +149,12 @@ $$
 
 三种短运行可以检查这些边界。空带上写入码 `2` 后左移，得到显式右表 `[0,2]`。停机指令交回本拍开始时的带。若右表为 `[1,4]`，且合法状态在读到 `1` 时写回 `1` 并右移，第一拍成功推进。第二拍扫描到非法码 `4` 后返回符号故障。
 
+<a id="ch38-bitag-circuit-tick"></a>
+
+**把原码控制电路接回同一字带。** [逐拍等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitTick_eq_tick) 对任意带配置成立。执行先查状态，再查扫描格。两者合法时，由一次共享交换的原码电路发出下一状态和操作两个完整字，再用原指令解码及带更新函数。若状态字为 6 且扫描字为 4，先报状态故障。状态字为 0 而扫描字为 4 时，报记号故障。状态字为 5 且扫描字为空白时，返回真停机并原样保留两侧带。
+
+[有限燃料等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitRun_eq_run) 对任意预算和初始配置保留故障、停机位与完整终带。零燃料返回无结果。例如状态 0 的右带以 3、4 开头，执行先越过分隔符，再在下一拍报告记号故障。对于终止标记后跟一个字母、无非终止产生式的装载反例，电路执行在任意有限燃料预算下均返回无结果。bi-tag 的宏步和终带解码仍由下一节各自的条件给出。
+
 二值对照机用相邻两位表示一个记号，其中 `00` 表示空白。头从块的首位开始，有限控制记住首位并移向次位，读写次位并移回，再写首位。源指令左移或右移时，从首位向同一方向走两步，第一步同时写首位。若要留在本块，则先向右再移回。停机时读完次位就留在次位，带不改写，该位仍属于同一源块。按完成一条指令时的块布局计，每个已表示的源格占两个二值格，每条源指令至多用四个二值步。二值控制还要记录中间阶段和暂存位。
 
 **把参照带和 12 位字网络放在同一拍上比较。** 使用编译后的固定转移表、至多 4096 个状态，头两侧每个源记号各占一字。从编码后的构型开始，[参照机的每条指令对应字网络的一拍](lean:D5/S0/Computability/WordNetwork/Simulation.tick_encode)，停机指令也如此。对任意有限燃料，[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)给出同样的停机决定位和完整编码带，或同样用尽燃料。[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)还原源机的完整带，可沿用对该带的任何既定观察。[位串初始化](lean:D5/S0/Computability/WordNetwork/Simulation.initial_encode)与源机一致，[构型编码](lean:D5/S0/Computability/WordNetwork/Simulation.encode_config_valid)保持合法。

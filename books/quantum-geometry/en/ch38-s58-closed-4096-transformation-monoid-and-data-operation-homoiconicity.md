@@ -193,6 +193,17 @@ Write the word space as $W=(\mathbb F_4^2)^3$. Each axis has one component from 
 Necessity follows from preservation of agreement on an axis. For the converse, each axis has its own finite table from $n$ component pairs to one pair. For ordinary words $D(x)=(0,x)$, the expression $R(D(x))\star D(y)$ gives $D(xy)$ with coordinatewise multiplication. Over $\mathbb F_4$, the indicator $1+(x+a)^3$ picks out digit $a$. Multiplying these indicators picks out one row of the local input table. Weight each row by the required output digit on its axis and sum. Assemble the two halfwords into a word, then eliminate the XOR operations in the construction using composition and the half swap. The axes may select different rows. When $n=0$, the empty tuple is the sole local input and the function is constant. The full proof is checked by the Lean kernel.
 :::
 
+<a id="ch38-axes-routing-deletions"></a>
+
+**Each of the three word operations has a separate role.** Allow all fixed word literals. Consider fixed terms with binary composition $\star$, the half swap $R$, and the cycle $P(x_0,x_1,x_2)=(x_2,x_0,x_1)$. The cycle acts on both halves and may be repeated.
+
+- [Without composition](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.xor_not_represented_without_comp), every internal operation is unary. A term depends on at most one variable. Placing the word coded $1$ in either input while the other stays zero shows that binary full-word XOR needs both inputs.
+- [Without the half swap](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.swap_not_represented_without_swap), composition and $P$ preserve equality of the high half. Codes $0$ and $1$ have identical high halves, which differ after the half swap.
+- [Without the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route), each axis can read only itself. Codes $0$ and $16$ agree on input axis $0$. The cycle takes input axis $2$ to output axis $0$, where the two words then differ.
+- [With the exchange $T_{01}$ of axes 0 and 1 on both halves replacing the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange), axis $2$ remains isolated. Codes $0$ and $4$ agree on input axis $2$. The cycle takes input axis $1$ to output axis $2$, where the two words then differ.
+
+The first three witnesses rule out implementing every word function after any single deletion. Showing that the complete set represents every finite-arity word function requires a separate construction.
+
 The six-state machine provides a concrete test with its two-word instruction table. Keep the original codes for the input state and symbol words. Let $q=0,\ldots,5$ and $s=0,\ldots,3$, with symbols blank, bit 0, bit 1 and separator in that order. A row counts only when both complete output words agree with the next-state word and the operation word. The halt row $(5,0)$ returns $(0,13)$.
 
 ::: {.theorem #thm-ch38-bi-tag-axis-match title="An axis-local circuit matches at most eight rows in the original encoding" lean="D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.score_le_eight"}

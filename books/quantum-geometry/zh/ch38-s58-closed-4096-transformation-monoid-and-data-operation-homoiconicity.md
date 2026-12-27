@@ -193,6 +193,17 @@ $$
 必要性由固定项保持同轴相等得到。逆向时，每条轴各有一张从 $n$ 个分量对到一个分量对的有限表。普通字 $D(x)=(0,x)$ 满足 $R(D(x))\star D(y)=D(xy)$，其中乘法逐轴进行。用 $1+(x+a)^3$ 在 $\mathbb F_4$ 上挑出数位 $a$，相乘便可挑出一行局部输入。给每行乘上该轴所需的输出数位，再将各行相加。分别合成两个半字并装回完整字，最后用复合和换半消去构造中的异或。各轴可以命中不同的行。$n=0$ 时局部输入只有空元组，所得函数就是常值。 完整证明由 Lean 内核检查。
 :::
 
+<a id="ch38-axes-routing-deletions"></a>
+
+**整字项的三种操作各有用途。** 允许全部固定字常量。考虑由二元复合 $\star$、半字交换 $R$ 和循环 $P(x_0,x_1,x_2)=(x_2,x_0,x_1)$ 组成的固定项。$P$ 同时作用于两半，可以重复使用。
+
+- [删去复合](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.xor_not_represented_without_comp)，余下的内部节点都是一元操作。项最多依赖一个变量。零字和字码 $1$ 可分别放在任一输入上，说明二元整字 XOR 需要两个输入。
+- [删去半字交换](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.swap_not_represented_without_swap)，复合与 $P$ 都保持高半字相等。原码 $0$ 与 $1$ 的高半相同，交换两半后高半不同。
+- [删去三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route)，各轴只能看到本轴。原码 $0$ 与 $16$ 的输入轴 $0$ 相同，$P$ 将原轴 $2$ 送到输出轴 $0$，两者因而可区分。
+- [用交换两半各自的轴 $0$ 与轴 $1$ 的 $T_{01}$ 代替三循环](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange)，轴 $2$ 仍然隔离。原码 $0$ 与 $4$ 的输入轴 $2$ 相同，$P$ 将原轴 $1$ 送到输出轴 $2$，两者因而可区分。
+
+前三个见证排除了从这组三种操作中删去任一项后仍能实现所有整字函数。要证明完整集合能表示任意有限元数的整字函数，还需要另给构造。
+
 六态机的两字指令表给出一个具体检验。输入是一枚状态字和一枚记号字，保留原码。令 $q=0,\ldots,5$、$s=0,\ldots,3$，四个记号依次为空白、位 0、位 1 和分隔符。每行同时比较下一状态和操作的两个完整字，停机行 $(5,0)$ 的输出为 $(0,13)$。
 
 ::: {.theorem #thm-ch38-bi-tag-axis-match title="原码逐轴电路最多命中八行" lean="D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.score_le_eight"}

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c8c45c1b77e2a3d0e54cdeaaefb47a6ef32bd165",
-  "pinned_at": "2026-12-27T03:57:50Z",
+  "commit": "8aafb5bda40550da0ed0136d960ab29a06812fba",
+  "pinned_at": "2026-12-27T05:08:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14544,26 +14544,13 @@
         "propext"
       ]
     },
-    "D5/S3/Combinatorics/Polycubes/ThresholdElevenTick.threshold_equal_floored_tick_through_eleven": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdElevenTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdElevenTick.threshold_equal_floored_tick_through_eleven",
+    "D5/S3/Combinatorics/Polycubes/ThresholdOddRadiusTick.threshold_equal_floored_tick_at_odd_radius": {
+      "module": "D5/S3/Combinatorics/Polycubes/ThresholdOddRadiusTick",
+      "name": "D5.S3.Combinatorics.Polycubes.ThresholdOddRadiusTick.threshold_equal_floored_tick_at_odd_radius",
       "kind": "theorem",
-      "statement_id": "sha256:9e28ab943b2946c9d3a456b7215d7afeca428ba1b29d9b494ba774e0918d1722",
-      "line": 225,
-      "signature": "theorem threshold_equal_floored_tick_through_eleven {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 11) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Combinatorics/Polycubes/ThresholdTwelveTick.threshold_equal_floored_tick_through_twelve": {
-      "module": "D5/S3/Combinatorics/Polycubes/ThresholdTwelveTick",
-      "name": "D5.S3.Combinatorics.Polycubes.ThresholdTwelveTick.threshold_equal_floored_tick_through_twelve",
-      "kind": "theorem",
-      "statement_id": "sha256:3b2c48303de3b5ca7e3d722d0f36dbe1ec5f2a667466e04089d1c03d13afd183",
-      "line": 230,
-      "signature": "theorem threshold_equal_floored_tick_through_twelve {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (radius : 3 ≤ r) (odd : r % 2 = 1) (width : k ≤ r + 12) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
+      "statement_id": "sha256:ed11c8738aed3afd08c6149a29f93dbd9128e023b6945e0bcf61fa8b9eebda91",
+      "line": 681,
+      "signature": "theorem threshold_equal_floored_tick_at_odd_radius {k m r : ℕ} (w : Fin k → ℕ) (q D : ℕ) {M : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (threshold : ∀ S, S ∈ M ↔ minimalWinner w q S) (bound : ∀ g, (changes (groupMember rows) g).card ≤ 2) (odd : r % 2 = 1) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39958,6 +39945,58 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.cycle_not_represented_with_first_two_exchange",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 177,
+      "signature": "theorem cycle_not_represented_with_first_two_exchange (t : Term Unit) : ¬ ∀ a : Affine, t.eval exchangeFirstTwo (fun _ => a) = cycleAxes a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.cycle_not_represented_without_route",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 140,
+      "signature": "theorem cycle_not_represented_without_route (t : Term Unit) (h : t.omits .route) : ¬ ∀ a : Affine, t.eval cycleAxes (fun _ => a) = cycleAxes a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.swap_not_represented_without_swap": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.swap_not_represented_without_swap",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 116,
+      "signature": "theorem swap_not_represented_without_swap (t : Term Unit) (h : t.omits .swap) : ¬ ∀ a : Affine, t.eval cycleAxes (fun _ => a) = swap a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.xor_not_represented_without_comp": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.xor_not_represented_without_comp",
+      "kind": "theorem",
+      "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
+      "line": 73,
+      "signature": "theorem xor_not_represented_without_comp (t : Term (Fin 2)) (h : t.omits .comp) : ¬ ∀ a : Fin 2 → Affine, t.eval cycleAxes a = wordXor (a 0) (a 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness.representable_iff_axis_local": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTermCompleteness.representable_iff_axis_local",
@@ -40030,6 +40069,32 @@
       "statement_id": "sha256:01655e99a3434d2a262414d05b2ab7c907ba9f32eafd24733075ce8ca4674331",
       "line": 139,
       "signature": "theorem score_le_eight (c : Circuit) : score c ≤ 8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitRun_eq_run": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CircuitTick.circuitRun_eq_run",
+      "kind": "theorem",
+      "statement_id": "sha256:aa473d4861c8ce99adc96009d5b5e3932177d4f875f580c4ca79ba475da7b19b",
+      "line": 80,
+      "signature": "theorem circuitRun_eq_run (fuel : Nat) (c : Config) : circuitRun fuel c = run reference fuel c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitTick_eq_tick": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.CircuitTick.circuitTick_eq_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:aa473d4861c8ce99adc96009d5b5e3932177d4f875f580c4ca79ba475da7b19b",
+      "line": 56,
+      "signature": "theorem circuitTick_eq_tick (c : Config) : circuitTick c = tick reference c",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
