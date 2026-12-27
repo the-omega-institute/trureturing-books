@@ -80,7 +80,7 @@ $$
 第 1 条把幂等操作对应到“保留轴的集合，加上其余轴的取值”。第 2 条逐轴计数：$1+\lvert K\rvert$ 个操作 $(1,0)$ 与 $(0,b)$ 在非零环上两两不同，每多一个幂等标量 $e$ 就多出 $(e,0)$，总数随之变大；零环则只有一个操作。完整证明由 Lean 内核检查。
 :::
 
-第 1 条里的对应本身用不着有限（[`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)）。只要 $0\ne1$ 且幂等标量只有这两个，$K$ 可以无限。轴也可以有无穷多根，只要能用一个函数为所有轴同时选定布尔值。有限性只在数个数时才用到。框中两条声明把有限写成输入，即轴的编号与 $K$ 的元素个数。建立在 Mathlib 上的版本不要这份输入：[`card_idempotents_of_rank`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank) 与 [`card_idempotents_eq_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff) 只要求轴的类型有限，后一条还要求 $K$ 有限；前一条允许 $K$ 无限，此时按无限集的个数记作 $0$ 的约定来读。
+第 1 条里的对应本身用不着有限（[`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)）。只要 $0\ne1$ 且幂等标量只有这两个，$K$ 可以无限。轴也可以有无穷多根，只要能用一个函数为所有轴同时选定布尔值。有限性只在数个数时才用到。框中两条声明把有限写成输入，即轴的编号与 $K$ 的元素个数。建立在 Mathlib 上的版本不要这份输入：[`card_idempotents_of_rank`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank) 与 [`card_idempotents_eq_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff) 只要求轴的类型有限，后一条还要求至少有一根轴且 $K$ 有限；前一条允许没有轴，也允许 $K$ 无限，此时按无限集的个数记作 $0$ 的约定来读。
 
 域中 $e(e-1)=0$ 只有 $0$ 与 $1$ 两解。取 $K=\mathbb F_4$、$n=3$ 即得：$\mathcal M_{4096}$ 有 $(1+4)^3=125$ 个幂等元，秩 $0,1,2,3$ 的个数（[`idempotent_word_counts`](lean:D5/S3/Algebra/ThreeAxisIdempotentWords.idempotent_word_counts)）依次为
 
