@@ -30,13 +30,13 @@ where $l\ge1$. The root and cells ending in a center cut have $\kappa\le2$. For 
 
 Radial projection onto the unit sphere has area Jacobian $1/(\sqrt3\|x\|^3)\le3$. The root planar triangle has area $\sqrt3/2$, while the root spherical octant $O$ has area $\pi/2$ and vector area $(\pi/4)(1,1,1)$. For any input Bloch vector $\mathbf s$, the weight $1+\mathbf s\cdot\omega$ is at most $2$, and its integral over $O$ is at least $\pi(2-\sqrt3)/4$. Thus root-conditioned Born probability is bounded by $12\sqrt3/[\pi(2-\sqrt3)]<25$ times normalized planar probability. The selected tails together have conditional probability at most $150/r$.
 
-Let $q_t$ be the sentinel address after $t$ frames. A zero-gate endpoint $n=64^kq_t>5040$ has margin $R(n)=C\ln\ln n-D(n)$, where $C=e^\gamma$ and $D(n)=\sigma(n)/n$. Put $P=\lfloor(\ln t)^3\rfloor$ and let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,P)$. If $M\nmid q_t$, some odd prime power $p^b\le P$ fails to divide every zero-gate endpoint. With $e=v_p(n)<b$, we have $D(pn)=(1+\delta)D(n)$ for $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$. Write $y=\ln\ln n$ and $y'=\ln\ln(pn)$. [Axler's Theorem 1.1](https://doi.org/10.1017/S0004972717000624) gives
+Let $q_t$ be the sentinel address after $t$ frames. A zero-gate endpoint $n=64^kq_t>5040$ has margin $R(n)=C\ln\ln n-D(n)$, where $C=e^\gamma$ and $D(n)=\sigma(n)/n$. Put $P=\lfloor(\ln t)^3\rfloor$ and let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,P)$. If $M\nmid q_t$, some odd prime power $p^b\le P$ fails to divide every zero-gate endpoint. With $e=v_p(n)<b$, we have $D(pn)=(1+\delta)D(n)$ for $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$. Write $y=\ln\ln n$ and $y'=\ln\ln(pn)$. [Axler's Theorem 2](https://doi.org/10.1007/s11139-022-00683-0) gives
 
 $$
-R(n)\ge\frac{C\delta y-C(y'-y)-0.1209/(y')^2}{1+\delta}.
+R(n)\ge\frac{C\bigl(\delta y-(y'-y)-0.0094243/(y')^2\bigr)}{1+\delta}.
 $$
 
-For sufficiently large $t$, we have $y\ge\ln(t\ln64)>\ln t$. Hence $P\le y^3$ and $y'-y\le(\ln p)e^{-y}\le3(\ln y)e^{-y}$. Since $0.1209/C<1/3$, the error $C(y'-y)+0.1209/(y')^2$ is smaller than $C/(3y^2)\le Cy/(3P)$. Substitution yields $R(n)>Cy/(4P)>C/(4\ln^2 t)$ for every admissible endpoint on the ray.
+For sufficiently large $t$, we have $y\ge\ln(t\ln64)>\ln t$. Hence $P\le y^3$ and $y'-y\le(\ln p)e^{-y}\le3(\ln y)e^{-y}$. Since $0.0094243<1/3$, the error $C(y'-y)+0.0094243\,C/(y')^2$ is smaller than $C/(3y^2)\le Cy/(3P)$. Substitution yields $R(n)>Cy/(4P)>C/(4\ln^2 t)$ for every admissible endpoint on the ray.
 
 Take $r=\lfloor\log_{64}M\rfloor$. The prime number theorem gives $\ln M\sim P$, so $r$ is of order $(\ln t)^3$ and eventually $r<t$. For a fixed parent prefix, the arithmetic suffixes of length $r$ give $64^r$ consecutive addresses. The blueprint recoding puts those suffixes in bijection with the tail cells. Since $64^r\le M$, at most one tail per parent has $M\mid q_t$. The probability of some endpoint with margin at most $C/(4\ln^2 t)$ at depth $t$ is therefore $O((\ln t)^{-3})$, uniformly over input states.
 
@@ -73,13 +73,13 @@ Use the [short control words in §30.12](ch30-s12-quantum-spacetime-prototile-an
 
 Loning derives the directional frequencies using the [bounded-distortion argument for the frame map](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-long-zero-threshold). A positive invariant fiber contains a density point with infinitely many balanced frame prefixes. Bounded distortion maps a subsequence of those prefixes to one state fiber of full measure. The full branches from the control argument then give full measure in every state fiber. Thus the joint map is ergodic. Along almost every root direction each state has frequency $\gcd(M,9)/M^3$. The product law also gives independence of the current residue state and the geometric suffix.
 
-For $M=9$, fixing one coordinate to zero leaves nine states, fixing two leaves one, and three cannot be zero. Among the $81$ states, $57,21,3$ have zero, one and two zero coordinates, respectively. In particular the divisibility test certifies all three rays at a fraction $19/27$ of the depths. If $n>5040$ and $9\nmid n$, then $D(3n)\ge(13/12)D(n)$ for $D(n)=\sigma(n)/n$. With $C=e^\gamma$, $y=\ln\ln n$, $y'=\ln\ln(3n)$, we have $y>21/10$, $y'-y<11/85$ and $C>7/4$. Axler's inequality gives
+For $M=9$, fixing one coordinate to zero leaves nine states, fixing two leaves one, and three cannot be zero. Among the $81$ states, $57,21,3$ have zero, one and two zero coordinates, respectively. In particular the divisibility test certifies all three rays at a fraction $19/27$ of the depths. If $n>5040$ and $9\nmid n$, then $D(3n)\ge(13/12)D(n)$ for $D(n)=\sigma(n)/n$. With $C=e^\gamma$, $y=\ln\ln n$, $y'=\ln\ln(3n)$, we have $y>21/10$ and $y'-y<11/85$. Axler's inequality gives
 $$
 \frac{D(n)}{Cy}
-<\frac{12}{13}\left(1+\frac{11/85+0.1209/((7/4)(21/10)^2)}{21/10}\right)
+<\frac{12}{13}\left(1+\frac{11/85+0.0094243/(21/10)^2}{21/10}\right)
 <\frac{99}{100}.
 $$
-Zero frames preserve the exponent of $3$, so the margin bound $R(n)>C\ln\ln n/100$ holds at every endpoint above $5040$ on the ray. [Axler, Theorem 1.1](https://doi.org/10.1017/S0004972717000624)
+Zero frames preserve the exponent of $3$, so the margin bound $R(n)>C\ln\ln n/100$ holds at every endpoint above $5040$ on the ray. [Axler, Theorem 2](https://doi.org/10.1007/s11139-022-00683-0)
 
 ### A signed terminal at square depth {#klein64-robin-square-depth}
 
@@ -497,11 +497,11 @@ $$
 $$
 Integrating over the integer-vertex cells and comparing all the roots gives the three maximizing gates in §39.11.1. The conditional probability of any prescribed sequence of $s$ consecutive gates is thus at most $\beta^s$, where $\beta=10709/100000$, even when the input states depend on the entire history.
 
-Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $y=\ln\ln n$, so that $R(n)=Cy-D(n)$. If an odd prime power $p^b\le P$ fails to divide $n$, let $e=v_p(n)<b$. Multiplying by $p$ increases the divisor ratio by the fraction $\delta=p^{-e-1}/D(p^e)\ge2/(3P)$, with $\delta\le1/3$. Put $y'=\ln\ln(pn)$. Axler's Theorem 1.1 gives
+Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $y=\ln\ln n$, so that $R(n)=Cy-D(n)$. If an odd prime power $p^b\le P$ fails to divide $n$, let $e=v_p(n)<b$. Multiplying by $p$ increases the divisor ratio by the fraction $\delta=p^{-e-1}/D(p^e)\ge2/(3P)$, with $\delta\le1/3$. Put $y'=\ln\ln(pn)$. Axler's Theorem 2 gives
 $$
-(1+\delta)R(n)/C>\delta y-(y'-y)-0.1209/(C(y')^2).
+(1+\delta)R(n)/C>\delta y-(y'-y)-0.0094243/(y')^2.
 $$
-If $y\ge\max(8,P^{1/3})$, then $y'-y\le3\ln(y)e^{-y}$ and $3y^2\ln(y)e^{-y}+0.1209/C<1/3$. It follows that $R(n)>Cy/(4P)$. Morrill and Platt's Theorem 5 covers $n>5040$ with $y\le30$. For $y>30$ and a missing prime $5\le p\le300000$, we have $\delta=1/p$ and $(y'-y)/y+0.1209/(Cy(y')^2)<13e^{-30}/30+0.1209/(1.7\cdot30^3)<1/300000$, again giving a strictly positive margin. Zero extensions preserve odd prime valuations, so these tests can use the original address. [Axler, Theorem 1.1](https://doi.org/10.1017/S0004972717000624) · [Morrill–Platt, Theorem 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
+If $y\ge\max(8,P^{1/3})$, then $y'-y\le3\ln(y)e^{-y}$ and $3y^2\ln(y)e^{-y}+0.0094243<1/3$. It follows that $R(n)>Cy/(4P)$. Morrill and Platt's Theorem 5 covers $n>5040$ with $y\le30$. For $y>30$ and a missing prime $5\le p\le300000$, we have $\delta=1/p$ and $(y'-y)/y+0.0094243/(y(y')^2)<13e^{-30}/30+0.0094243/30^3<1/300000$, again giving a strictly positive margin. Zero extensions preserve odd prime valuations, so these tests can use the original address. [Axler, Theorem 2](https://doi.org/10.1007/s11139-022-00683-0) · [Morrill–Platt, Theorem 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
 
 For a fixed prefix, arithmetic suffixes of length $s$ give a consecutive interval of $64^s$ addresses. If $64^s\le M$, at most one of them is divisible by $M$. The blueprint recoding is bijective once the prefix is fixed, so the conditional probability of divisibility is at most $\beta^s$. Taking $M$ to be the product of primes from $5$ through $300000$ gives $s=71905$. Every address at a smaller depth is less than $M$. For a growing modulus, let $P_i=\lfloor(\ln i)^3\rfloor$ and take $M_i$ to be the odd part of $\operatorname{lcm}(1,\ldots,P_i)$. If $M_i\nmid q_i$, then at sufficiently large $i$ every admissible extension has $y\ge\ln(i\ln64)>\ln i$, giving $R(n)>C/(4\ln^2 i)$. The prime number theorem gives $\ln M_i\sim(\ln i)^3$. Taking $s=\lfloor\log_{64}M_i\rfloor$ gives a bound that decays faster than every inverse power. The last exceptional depth consequently has finite moments of every positive order.
 
