@@ -175,7 +175,7 @@ The inverse is analytic at zero because the first map has derivative one there. 
 
 ### Optimal additive clock with its direct reading fixed
 
-Assume the Riemann hypothesis and use the normalized signed occurrence kernel $C(t)=K(t)/M$, where $M=K(0)$. Work in the established short window where $C$ is positive and the clock $\tau(t)=-\log C(t)$ is strictly increasing and strictly concave. For three positive spans $t_1,t_2,t_3$ of sum $T$, write $u_i=\tau(t_i)$, $W=\tau(T)$, $D=\sum_i u_i-W$ and $B_i=u_i+\tau(T-t_i)-W$ for $i=1,3$.
+With the Riemann hypothesis as input, use the normalized signed occurrence kernel $C(t)=K(t)/M$, where $M=K(0)$. Work in the established short window where $C$ is positive and the clock $\tau(t)=-\log C(t)$ is strictly increasing and strictly concave. For three positive spans $t_1,t_2,t_3$ of sum $T$, write $u_i=\tau(t_i)$, $W=\tau(T)$, $D=\sum_i u_i-W$ and $B_i=u_i+\tau(T-t_i)-W$ for $i=1,3$.
 
 Among positive additive legs $\ell_i$ of sum $W$, the least maximum absolute error over all contiguous blocks is
 
@@ -189,7 +189,7 @@ $$\left|R-\frac{T}{2M}\max\{H/3,h(p_1)/2,h(p_3)/2\}\right|\le\frac32\left(\frac{
 
 Indeed the remainder for each $\tau(t)$ after its logarithmic cusp and linear term is bounded by the parenthesized expression, using $0\le -\log(1-z)-z\le z^2$ for $z=1-C(t)\le1/2$. The common linear term cancels in $D$ and $B_i$. At limiting gap ratios $1:2:1$, proportional fitting pays an additional $T\log 2/(8M)+o(T)$ above this optimum.
 
-The rational replay `rh-endpoint-fixed-log-clock.py` checks the optimizer on the 13 vertices of its affine regions. It also checks a periodic physical-clock example at $V=3/5$ in which the exact proper-time discrepancy closes and the normalized linear projection is at least $4787/2187$. The RH input supplies the occurrence-kernel representation and its signed Gram interpretation. [RH hypothesis declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+The rational replay `rh-endpoint-fixed-log-clock.py` checks the optimizer on the 13 vertices of its affine regions. It also checks a periodic physical-clock example at $V=3/5$ in which the exact proper-time discrepancy closes and the normalized linear projection is at least $4787/2187$. The RH input supplies the occurrence-kernel representation and its signed Gram interpretation. [RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ### Native attainment and the error at fixed spacing
 
@@ -219,7 +219,7 @@ Each branch determines one positive small scale from $W$, since its analytic dir
 
 ### Exact fixed-endpoint logarithmic fit at five stations
 
-Assume RH and take the positive, strictly positive-definite overlap matrix $G$ of five distinct stations in the short kernel window. For five real unit quaternions, minimize the maximum absolute log-overlap error with the direct overlap $G_{04}$ prescribed. This problem has an exact test using sixteen determinant polynomials.
+With RH as input, take the positive, strictly positive-definite overlap matrix $G$ of five distinct stations in the short kernel window. For five real unit quaternions, minimize the maximum absolute log-overlap error with the direct overlap $G_{04}$ prescribed. This problem has an exact test using sixteen determinant polynomials.
 
 For each sign vector $s\in\{\pm1\}^5$ with $s_0=1$, form $H_s(u)$ by retaining the diagonal and direct entry of $G$ and replacing every other off-diagonal entry by $G_{ij}u^{-s_i s_j}$. Let $u_*>1$ be the smallest root above one of any of the determinants. The minimum log error is $\log u_*$. Multiplying the matrix by $u$ clears the denominators. A root exists because for a sign vector separating an adjustable pair, its two-by-two minor becomes negative as $u$ increases.
 
@@ -237,7 +237,7 @@ At $\log u=tA_h$ the first-order perturbation of each vertex on the zero-sum sub
 
 ### Six stations with the exact direct reading
 
-Assume RH and write $A_h=h\log(1/h)/(2M)$, so that on the six-station equal grid $G_{ij}=1-A_h|i-j|+o(A_h)$. Let $E_6(h)$ be the minimum maximum absolute log-overlap error over six real unit quaternions with direct overlap exactly $G_{05}$. Then
+Keep the occurrence kernel $K$, with the frozen RH as input, and write $A_h=h\log(1/h)/(2M)$, so that on the six-station equal grid $G_{ij}=1-A_h|i-j|+o(A_h)$. Let $E_6(h)$ be the minimum maximum absolute log-overlap error over six real unit quaternions with direct overlap exactly $G_{05}$. Then
 $$
 \lim_{h\downarrow0}\frac{E_6(h)}{A_h}
 =\min_{\substack{x_0=0,\ \|x_5\|^2=5\\x_1,\ldots,x_5\in\mathbb R^3}}
@@ -330,7 +330,7 @@ The leftover time fits the two connectors at $c_\ell$, and any remaining time is
 
 ### Seven stations with the exact direct reading {#ou-rh-seven-station-fixed-endpoint}
 
-Assume RH and retain the same small-spacing scale $A_h=h\log(1/h)/(2M)$. On the seven-station grid the target overlaps satisfy $G_{ij}=1-A_h(j-i)+o(A_h)$ for $i<j$. Fix the direct overlap to $G_{06}$. The compactness and lifting argument for six stations applies with squared endpoint distance $6$. The leading maximum absolute log-overlap error is therefore $\Lambda_7 A_h$, where
+Retain the occurrence kernel $K$, with the frozen RH as input, and the same small-spacing scale $A_h=h\log(1/h)/(2M)$. On the seven-station grid the target overlaps satisfy $G_{ij}=1-A_h(j-i)+o(A_h)$ for $i<j$. Fix the direct overlap to $G_{06}$. The compactness and lifting argument for six stations applies with squared endpoint distance $6$. The leading maximum absolute log-overlap error is therefore $\Lambda_7 A_h$, where
 
 $$
 \Lambda_7=\min_{\substack{x_0=0,\ \|x_6\|^2=6\\x_i\in\mathbb R^3}}

@@ -707,7 +707,7 @@ $$
 $$
 For a fixed $b\ge0$, needing more than $b$ bits restricts $\ln(6t/M)$ to the interval centered at $\ln(256/(21U))$ with radius $2^{-b}$, up to $o(1)$ shifts at the ends. This interval is inside $(0,\ln64)$. The normalized $1/t$-weighted Riemann sum gives a limiting weight of $2^{1-b}/\ln64$. This fixed-threshold limit uses the prime number theorem and Mertens' asymptotic formula.
 
-To average the number of bits, use the [square-root prime estimates under RH in §22.4](ch22-s04-critical-line-and-rh.md#rem-rh-grh-direct-consequences). On every layer $X\le q<2X$, apply $\psi(q)=q+O(\sqrt q\,\ln^2q)$, partial summation of the prime-counting error, and truncation of the prime powers in the odd Euler product. This gives
+To average the number of bits, use the [square-root prime estimates derived from the proved RH in §22.4](ch22-s04-critical-line-and-rh.md#rem-rh-grh-direct-consequences). On every layer $X\le q<2X$, apply $\psi(q)=q+O(\sqrt q\,\ln^2q)$, partial summation of the prime-counting error, and truncation of the prime powers in the odd Euler product. This gives
 $$
 \ln Q(q)=\ln\!\left(\frac{21}{256}\frac{q}{X}\frac{\ln q}{M\ln2}\right)+O(t^2 8^{-t}).
 $$

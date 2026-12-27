@@ -483,7 +483,7 @@ $$
 N(x,y)\ge\frac{(y-x)\log x}{8\pi}.
 $$
 
-[短区间计数下界](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.short_window_count_lower) 这两个估计均无须 RH 前提。在正纵坐标谱的 RH 接口下，后一个估计给出了移动对数宽度区间的实际解析重数计数下界。要用这些计数建立更长时间区域的统一傅里叶相位亏损界，还需估计有利相位区间及其联合加权贡献。
+[短区间计数下界](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.short_window_count_lower) 这两个估计均无须 RH 前提。把临界线定理用于正纵坐标，后一个估计给出了移动对数宽度区间的实际解析重数计数下界。要用这些计数建立更长时间区域的统一傅里叶相位亏损界，还需估计有利相位区间及其联合加权贡献。
 
 ### 倒对数时间区间上的相反相位弧
 
