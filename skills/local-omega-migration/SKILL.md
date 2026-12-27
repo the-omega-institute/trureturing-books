@@ -37,6 +37,12 @@ python3 skills/local-omega-migration/omega_inventory.py --book quantum-geometry
 
 签名没有命中实数或复数、而同模块源码命中时，条目按签名留在 `C-exact` 或 `B-structural`，同时标为“须看定义”，不计入待迁候选数：陈述用到的定义仍可能取实数值，例如 `TernaryComparisonProduct.kappa_le_one` 的签名没有 ℝ，`kappa` 却取实数值。取不到签名的条目也标“须看定义”。脚本不展开定义，也不读其他模块；没有这个标记的候选同样要按第 2 节读定义。
 
+分层规则与报告清单的测试在同目录的 `test_omega_inventory.py`，不读 trureturing 检出，也不启动 `git`。改动脚本后运行：
+
+```bash
+python3 skills/local-omega-migration/test_omega_inventory.py
+```
+
 ## 2. 复核候选
 
 逐条读被引声明的完整 Lean 陈述（含它用到的定义）与书中定理框：
