@@ -494,7 +494,7 @@ $$
 **独立样本（手工推导，`ARGUED`）。** 以 $s=q_{PQ}$ 和 $p=q/s$ 为坐标。由 Hadamard 不等式，允许锥上每个 $p_e$ 都在 $[1/16,16]$ 内。自适应地对分这个九维盒，并在每个小盒上给出 $w_0$ 的显式上界。关键是 $F_\sigma$ 沿一条平方边 $q_{ab}$ 的二阶导。由施莱夫利恒等式，
 
 $$
-\frac{\partial^2F_\sigma}{\partial q_{ab}^2}=-\sum_{h=abx}\left[\Bigl(\frac{2\pi}{n_h}-\theta_h\Bigr)\frac{q_{ax}q_{bx}}{8t_h^{3/2}}+\frac{\partial\theta_h}{\partial q_{ab}}\,\frac{q_{ax}+q_{bx}-q_{ab}}{8\sqrt{t_h}}\right],\qquad t_h=4|h|^2,
+\frac{\partial^2F_\sigma}{\partial q_{ab}^2}=-\sum_{h=abx}\left[\left(\frac{2\pi}{n_h}-\theta_h\right)\frac{q_{ax}q_{bx}}{8t_h^{3/2}}+\frac{\partial\theta_h}{\partial q_{ab}}\,\frac{q_{ax}+q_{bx}-q_{ab}}{8\sqrt{t_h}}\right],\qquad t_h=4|h|^2,
 $$
 
 其中 $|\partial\theta_h/\partial q_{ab}|\le\frac12\sqrt{(b_a-q_{bx}/t_h)(b_b-q_{ax}/t_h)}$，$b_a,b_b$ 是顶点 $a,b$ 的高的平方的倒数。设 $M_e\ge0$ 是盒上 $-\partial^2F_\sigma/\partial q_e^2$ 的一个上界，$w_e$ 是盒宽。任取仿射函数 $\ell$，$F_\sigma-\ell$ 在盒上不超过它在角点的最大值加 $\frac18\sum_eM_ew_e^2$。行列式、三角形面积与各高在盒上的界由凹性或凸性给出。于是可在每个盒上以强度 $\nu$ 乘上界投放 Poisson 点，再按 $w_0$ 与上界之比接受。接受的点构成强度为 $\nu w_0$ 的 Poisson 过程：点数给出 $B_0$ 的界，点本身是独立样本，两两配对给出 $\mathbb EX$ 的界。
