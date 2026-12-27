@@ -412,10 +412,9 @@ function mount() {
   const { TRV } = window;
   const { kit, L } = TRV;
   const $ = (id) => document.getElementById(id);
-  const state = { preset: positId, mode: 'parity', step: 0, sample: 42, gate: 6, lens: 'num', expanded: false };
+  const state = { preset: positId, mode: 'parity', step: 0, sample: 42, gate: 6, lens: 'num' };
   const audit = mathAudit();
   const stage = $('stage');
-  const handle = $('stageHandle');
   const sceneOptions = { canvas: $('cv'), radius: 0.30, cy: 0.53, wheel: false,
     onPick: () => !scene.active(), onChange: () => paint() };
   const scene = kit.solid(stage, sceneOptions);
@@ -444,7 +443,7 @@ function mount() {
       const el = stage.querySelector(selector);
       return el.offsetTop + el.offsetHeight;
     })) + 10;
-    const bottom = TRV.thumbMode ? H - 12 : Math.min($('legend').offsetTop, handle.offsetTop) - 8;
+    const bottom = TRV.thumbMode ? H - 12 : $('legend').offsetTop - 8;
     const span = bottom - top;
     const x = f => W * f, y = f => top + span * f;
     const size = W < 480 || span < 280 ? 12 : W < 700 ? 14 : 16;
@@ -999,17 +998,24 @@ function mount() {
     $('gate').value = String(state.gate);
     $('probe').textContent = result;
     $('stageTitle').textContent = L(...cardsData[preset].title);
-    $('stageSub').textContent = (mode === 'routes' ? 'MODEL · ' : 'NUM · ') + detail;
-    $('readouts').previousElementSibling.querySelector('.aside').textContent = mode === 'routes' ? 'MODEL' : 'NUM';
+    const readoutKind = mode === 'routes' ? 'MODEL' : 'NUM';
+    $('readoutKind').textContent = readoutKind;
+    $('stageSub').textContent = readoutKind + ' · ' + detail;
     const workload = mode === 'routes' ? step : PRESETS.indexOf(preset);
     $('legend').textContent = lens === 'model' ? 'MODEL · ' + route(workload) : legend;
     $('readouts').replaceChildren(...rows.map(([label, value], index) => {
       const div = document.createElement('div');
-      if (index === 0) div.className = 'key';
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
       dt.textContent = label;
-      dd.textContent = value;
+      if (index === 0) {
+        div.className = 'key';
+        dd.appendChild(document.createElement('b')).textContent = value;
+      } else {
+        div.className = index === 1 ? 'c' : index === 2 ? 'm' : 'v';
+        if (String(value).length > 14) div.classList.add('wide');
+        dd.textContent = value;
+      }
       div.append(dt, dd);
       return div;
     }));
@@ -1165,40 +1171,43 @@ function mount() {
     return setStep(nearest.step);
   });
 
-  function updateHandle() {
-    handle.setAttribute('aria-expanded', String(state.expanded));
-    handle.setAttribute('aria-label', state.expanded ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.firstElementChild.textContent = state.expanded ? '↙' : '⛶';
-  }
-  function expand(value) {
-    state.expanded = value;
-    stage.classList.toggle('is-expanded', value);
-    updateHandle();
-    scene.refresh();
-  }
-  handle.addEventListener('click', () => expand(!state.expanded));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && state.expanded) {
-      expand(false);
-      handle.focus({ preventScroll: true });
-    }
-  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
 
-  const drawer = TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
+  for (const group of $('evidence').querySelectorAll(':scope > .basis')) {
+    $('drawerEvidence').append(group.cloneNode(true));
+  }
+  for (const box of $('evidence').querySelectorAll(':scope > .lean')) {
+    $('drawerNotes').append(box.cloneNode(true));
+  }
+  TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('closeInfo') });
   $('infoBtn').addEventListener('click', () => clock.pause());
-  $('drawer').addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab' || !drawer.isOpen()) return;
-    const controls = [...$('drawer').querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
-    if (event.shiftKey && document.activeElement === controls[0]) {
-      event.preventDefault();
-      controls.at(-1).focus();
-    } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
-      event.preventDefault();
-      controls[0].focus();
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    appEl.inert = !drawerEl.hidden;
+    if (!drawerEl.hidden) {
+      appEl.setAttribute('aria-hidden', 'true');
+    } else {
+      appEl.removeAttribute('aria-hidden');
+      // The shell tries to focus the opener before the observer clears inert.
+      if (wasInert) $('infoBtn').focus();
     }
-  });
-  TRV.onLang(() => { updateModes(); updateHandle(); content(); });
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+
+  const drawerControls = 'a[href], button, input, select, textarea, [tabindex]';
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const items = [...drawerEl.querySelectorAll(drawerControls)].filter(el =>
+      el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+    const first = items[0], last = items.at(-1);
+    if (!items.length || !drawerEl.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first)?.focus();
+    }
+  }, true);
+  TRV.onLang(() => { updateModes(); content(); });
   if (TRV.still) stage.classList.add('still');
   setPreset(cards.initial(positId));
 

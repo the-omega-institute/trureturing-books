@@ -137,8 +137,8 @@
      "可是单个数记不住次序：先乘 3 再乘 5，等于先乘 5 再乘 3。"
     ],
     [
-     "Scalar programs fake a call stack with extra flag primes, like traffic lights.",
-     "标量程序只好额外花掉一批标志素数，像红绿灯一样模拟调用栈。"
+     "Scalar programs usually fake a call stack with extra flag primes, like traffic lights.",
+     "标量程序通常会额外花掉一批标志素数，像红绿灯一样模拟调用栈。"
     ],
     [
      "The chapter's model: make the state an integer quaternion, whose squared length keeps the prime registers.",

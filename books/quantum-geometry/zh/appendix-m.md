@@ -40,7 +40,7 @@ $$
 |S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
 $$
 
-移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，该半平面内 ζ 的非极点都不为零。倒数在 ζ 的极点处解析延拓，因此移线只跨越 Perron 核在移线变量 $z=0$ 的极点。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
+移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，该半平面内 ζ 的非极点都不为零。倒数在 ζ 的极点处解析延拓，因此移线只跨越 Perron 核在移线变量 $z=0$ 的极点。[移线误差界的 Lean 证明](lean:D5/S3/Weil/Analytic/NymanDampedMobiusRiesz.weighted_mobius_error)
 
 对固定 $0<\epsilon\le1/4$，取 $\delta=1/16$。右侧 ζ 增长界在大高度给出指数 $1/16$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。常数可以依赖 $\epsilon$ 和 $b$。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
 
@@ -111,7 +111,7 @@ $$
 \frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
 $$
 
-去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。
 
 在固定正 Poisson 尺度下，连续改变权重所得的首项系数可以恢复重数权重。[重数反演与有限取样](appendix-m-nyman-multiplicity-sampling.md) 给出整条曲线的反演、有限支撑的取样判据和反演误差。
 
@@ -152,13 +152,13 @@ $$
 \end{aligned}
 $$
 
-这里的两谱给出边界读数在总变差距离下的反演误差。纵标与重数的恢复和两条渐近式为书面推导。 [推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293075249)
+这里的两谱给出边界读数在总变差距离下的反演误差。纵标与重数的恢复和两条渐近式为书面推导。
 
-**最少有限取样与输运距离。** 已知总计数和倒平方质量，若每谱至多有 $m$ 个不同正纵标，$2m-2$ 个不同的正实尺度已足以识别。每个谱差至多有 $2m$ 个活跃节点，此时非零分子的根数要求至少 $2m+1$ 个节点。对 $m\ge2$，取 $2m-3$ 个不同的正有理平方尺度，交替构造恰好给出两侧各 $m$ 个节点。若 $m=1$，非空谱的唯一 $u$ 直接等于质量除以计数。
+**最少有限取样与输运距离（书面推导）。** 已知总计数和倒平方质量，若每谱至多有 $m$ 个不同正纵标，$2m-2$ 个不同的正实尺度已足以识别。每个谱差至多有 $2m$ 个活跃节点，此时非零分子的根数要求至少 $2m+1$ 个节点。对 $m\ge2$，取 $2m-3$ 个不同的正有理平方尺度，交替构造恰好给出两侧各 $m$ 个节点。若 $m=1$，非空谱的唯一 $u$ 直接等于质量除以计数。
 
-对于等距奇偶谱，计数概率在 $u_k,u_{k+1}$ 之间的累计差绝对值为 $2^{1-n}\binom{n-1}{k}$。两边 $\nu$ 各自除以质量 $3A/2$ 后，相应累计差绝对值为 $\tfrac23\,2^{1-n}[\binom{n-1}{k}+\binom{n-2}{k-1}]$，以零补负指标。两式由交替二项和得到，各自关于 $k$ 的和为一。一维 $W_1$ 是累计差绝对值的积分，两种概率谱因此都有 $W_1=A/n$。全窗宽误差按 $8^{-n}$ 乘以 $n$ 的幂衰减，所以在允许谱规模增长的这些归一化谱上，不存在常数与谱规模无关的正指数 Hölder 界。 [取样下界与输运复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293207509)
+对于等距奇偶谱，计数概率在 $u_k,u_{k+1}$ 之间的累计差绝对值为 $2^{1-n}\binom{n-1}{k}$。两边 $\nu$ 各自除以质量 $3A/2$ 后，相应累计差绝对值为 $\tfrac23\,2^{1-n}[\binom{n-1}{k}+\binom{n-2}{k-1}]$，以零补负指标。两式由交替二项和得到，各自关于 $k$ 的和为一。一维 $W_1$ 是累计差绝对值的积分，两种概率谱因此都有 $W_1=A/n$。全窗宽误差按 $8^{-n}$ 乘以 $n$ 的幂衰减，所以在允许谱规模增长的这些归一化谱上，不存在常数与谱规模无关的正指数 Hölder 界。
 
-**固定窗宽区间的对数模连续。** 设两归一化谱测度支撑于 $[0,R]$，在一个固定正 $x$ 区间上的 $T$ 读数一致差为 $\delta$。取其中的闭子区间 $x=x_0+ht$，$-1\le t\le1$，缩小 $h$ 使 $r=hR/(1+x_0R)<1/3$。令 $v=hu/(1+x_0u)$，将两测度之差先乘 $(1+x_0u)^{-1}$，再推前到 $[0,r]$，记为 $\eta$。读数差为 $\sum_{j\ge0}(-t)^jm_j$，其中 $m_j=\int v^j\,d\eta$。截到 $M$ 次的几何尾为 $O(r^M)$。在 $[-1,1]$ 上取 Chebyshev 展开，各系数至多为多项式一致范数的两倍。由 Chebyshev 递推，第 $j$ 个基多项式的幂系数绝对和至多 $3^j$，因此
+**固定窗宽区间的对数模连续（书面推导）。** 设两归一化谱测度支撑于 $[0,R]$，在一个固定正 $x$ 区间上的 $T$ 读数一致差为 $\delta$。取其中的闭子区间 $x=x_0+ht$，$-1\le t\le1$，缩小 $h$ 使 $r=hR/(1+x_0R)<1/3$。令 $v=hu/(1+x_0u)$，将两测度之差先乘 $(1+x_0u)^{-1}$，再推前到 $[0,r]$，记为 $\eta$。读数差为 $\sum_{j\ge0}(-t)^jm_j$，其中 $m_j=\int v^j\,d\eta$。截到 $M$ 次的几何尾为 $O(r^M)$。在 $[-1,1]$ 上取 Chebyshev 展开，各系数至多为多项式一致范数的两倍。由 Chebyshev 递推，第 $j$ 个基多项式的幂系数绝对和至多 $3^j$，因此
 
 $$
 \max_{0\le j\le M}|m_j|\le C3^M(\delta+r^M).
@@ -166,17 +166,17 @@ $$
 
 取任意一阶 Lipschitz 测试函数 $f$，由等质量可设 $f(0)=0$。变换后的 $g(v)=(1+x_0u(v))f(u(v))$ 有一致的幅度和 Lipschitz 界，因为 $u(v)=v/(h-x_0v)$ 在 $[0,r]$ 上的分母有正下界。[Jackson 逼近](https://doi.org/10.1090/S0002-9947-1912-1500930-2)给出次数至多 $N$、误差 $O(1/N)$ 的多项式。它可由 $g(r(1+\cos\theta)/2)$ 与归一化的 $\bigl(\sin(m\theta/2)/\sin(\theta/2)\bigr)^4$ 卷积得到。核的归一化前质量为 $\Theta(m^3)$，一阶绝对矩为 $O(m^2)$，所得偶三角多项式的次数为 $2m-2$。重标度 $t=2v/r-1$ 后，Chebyshev 估计使该逼近的幂系数绝对和至多为 $CL^N$，其中 $L=3(1+2/r)$。
 
-把多项式对 $\eta$ 的积分用上述矩界控制，再加上逼近误差，得到 $C/N+CL^N3^M(\delta+r^M)$。取 $M=kN$ 且 $L(3r)^k<1$，再取 $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$。两项附加误差分别被 $\sqrt\delta$ 和一个关于 $N$ 的指数衰减量控制。[Kantorovich–Rubinstein 对偶](https://doi.org/10.1090/gsm/058)给出 $W_1\le C/\log(1/\delta)$。当 $\delta=0$，由解析唯一性两谱相等。奇偶整数谱在全部窗宽上已实现指数小的读数差，因而同样给出任意固定正窗口上的对数阶下界。上下界适用于归一化后、规模可增长的谱类。 [对数模连续的推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293339333)
+把多项式对 $\eta$ 的积分用上述矩界控制，再加上逼近误差，得到 $C/N+CL^N3^M(\delta+r^M)$。取 $M=kN$ 且 $L(3r)^k<1$，再取 $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$。两项附加误差分别被 $\sqrt\delta$ 和一个关于 $N$ 的指数衰减量控制。[Kantorovich–Rubinstein 对偶](https://doi.org/10.1090/gsm/058)给出 $W_1\le C/\log(1/\delta)$。当 $\delta=0$，由解析唯一性两谱相等。奇偶整数谱在全部窗宽上已实现指数小的读数差，因而同样给出任意固定正窗口上的对数阶下界。上下界适用于归一化后、规模可增长的谱类。
 
-**有限窗宽样本。** 在同一子区间取 $d$ 个 Chebyshev–Gauss 节点 $t_i=\cos((2i+1)\pi/(2d))$，$0\le i<d$。若 $M<d$，截断多项式与任一 Chebyshev 基函数的乘积次数至多 $2d-2$，故在节点上用离散正交即可求出系数。每个系数至多是节点最大模值的两倍，原矩界仍成立。令 $N$ 还满足 $kN<d$，得到
+**有限窗宽样本（书面推导）。** 在同一子区间取 $d$ 个 Chebyshev–Gauss 节点 $t_i=\cos((2i+1)\pi/(2d))$，$0\le i<d$。若 $M<d$，截断多项式与任一 Chebyshev 基函数的乘积次数至多 $2d-2$，故在节点上用离散正交即可求出系数。每个系数至多是节点最大模值的两倍，原矩界仍成立。令 $N$ 还满足 $kN<d$，得到
 
 $$
 W_1\le C\left(\frac1d+\frac1{1+\log_+(1/\delta)}\right).
 $$
 
-当 $\delta=0$，第二项取零。当次数不足时直接用 $W_1\le R$。将平方窗宽替换为误差至多 $e^{-cd}$ 的互异正有理数。每个归一化转移在正轴上是 $R$-Lipschitz 的，所以新旧样本差只引入 $2Re^{-cd}$，上界仍为同阶。
+当 $\delta=0$，第二项取零。当次数不足时直接用 $W_1\le R$。将平方窗宽替换为误差至多 $e^{-cd}$ 的互异正有理数。每个归一化转移在正轴上是 $R$-Lipschitz 的，所以新旧样本差只引入 $2Re^{-cd}$。再把 $N$ 限制在 $d$ 的足够小的固定倍数以内，使 $L^N3^{kN}\le e^{cd/2}$，这个附加误差放大后仍至多为 $O(e^{-cd/2})$，上界保持同阶。
 
-对任意预先固定的 $d$ 个不同正有理平方窗宽，在 $[A,2A]\subset[0,R]$ 等距选取 $d+3$ 个 $u_j$。部分分式构造的两组整数谱在全部样本上读数相等。把两谱除以共同的倒平方质量后，任何输运至少跨一个网格距 $A/(d+2)$。再结合全窗宽的对数噪声下界，上式量级对固定设计是锐的。 [有限采样推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293443137)
+对任意预先固定的 $d$ 个不同正有理平方窗宽，在 $[A,2A]\subset[0,R]$ 等距选取 $d+3$ 个 $u_j$。部分分式构造的两组整数谱在全部样本上读数相等。把两谱除以共同的倒平方质量后，任何输运至少跨一个网格距 $A/(d+2)$。再结合全窗宽的对数噪声下界，上式量级对固定设计是锐的。
 
 **固定节点上限时的锐指数。** 设两个归一化谱均支撑于固定区间 $[A,R]\subset(0,\infty)$，各至多有 $m\ge2$ 个正纵标，并有相同的计数不变量 $\int u^{-1}\,d\nu$。在 $d=2m-2$ 个不同正平方尺度上记读数最大差为 $\delta$。对足够小的读数差和谱内分离度 $\sigma$，允许的最坏 $W_1$ 误差量级为
 
@@ -190,7 +190,7 @@ $$
 
 令 $n=2m-1$，将二项奇偶整数谱放在 $u_j=U+(j-n/2)h$ 上。两谱原始计数都为 $2^{n-1}$，倒平方质量都为 $2^{n-1}U$。在固定正尺度上，读数差由有限差分式给出 $\Theta(h^n)$。累计质量差求和给出 $W_1=h$。该族达到碰撞指数。
 
-为同时控制两个参数，在 $[A,R]$ 内放置交错的成对节点 $U+jS$、$U+jS+\tau$，$0\le j<m$，其中 $S$ 取与 $\max(\sigma,\delta^{1/n})$ 同阶且 $S\ge\sigma$，$\tau$ 取足够小的常数倍 $\delta S^{-(n-1)}$。使用分子 $x\prod_{i=1}^{d-1}(x-x_i)$ 的部分分式。每个留数分母含一个量级为 $\tau$ 的节点差，其余差量级为 $S$。归一化后末样本的差为 $O(\tau S^{n-1})$，前 $d-1$ 个样本相等。任意跨支撑输运至少走 $\tau$，得到匹配下界。选有理节点和有理平方窗宽可清分母得到整数重数，计数与质量在每对谱内相同。两种误差界均为书面推导。 [有限谱稳定性推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4698#issuecomment-7293706305)
+为同时控制两个参数，在 $[A,R]$ 内放置交错的成对节点 $U+jS$、$U+jS+\tau$，$0\le j<m$，其中 $S$ 取与 $\max(\sigma,\delta^{1/n})$ 同阶且 $S\ge\sigma$，$\tau$ 取足够小的常数倍 $\delta S^{-(n-1)}$。使用分子 $x\prod_{i=1}^{d-1}(x-x_i)$ 的部分分式。每个留数分母含一个量级为 $\tau$ 的节点差，其余差量级为 $S$。归一化后末样本的差为 $O(\tau S^{n-1})$，前 $d-1$ 个样本相等。任意跨支撑输运至少走 $\tau$，得到匹配下界。选有理节点和有理平方窗宽可清分母得到整数重数，计数与质量在每对谱内相同。两种误差界均为书面推导。
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
@@ -932,7 +932,7 @@ $$
 
 这里用到 $\log H+1\le2\sqrt H$（$H\ge1$），将 $\overline U_H$ 的三项分别上界为 $8A/\sqrt H$、$4B/H$、$2C/H^2$，每项至多 $\eta/3$。此条件只控制线性重数尾项，不控制平方重数尾项。
 
-**与有限尺度证书比较。** 使用[配套卷的混合深度 Burnol 证书](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-b.md#rem-om-appb-hilbert-multiplicity)，保留同一全空间中的实际湮灭关系。取共轭封闭的有限非空零点族 $F\subseteq\{\rho:14\le|\operatorname{Im}\rho|\le H\}$，选择 $n_\rho\in\{1,2\}$ 且 $n_\rho\le m_\rho$、$n_{\bar\rho}=n_\rho$；令
+**与有限尺度证书比较。** 使用[配套卷的混合深度 Burnol 证书](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-b-hilbert-multiplicity.md#rem-om-appb-hilbert-multiplicity)，保留同一全空间中的实际湮灭关系。取共轭封闭的有限非空零点族 $F\subseteq\{\rho:14\le|\operatorname{Im}\rho|\le H\}$，选择 $n_\rho\in\{1,2\}$ 且 $n_\rho\le m_\rho$、$n_{\bar\rho}=n_\rho$；令
 
 $$
 \begin{aligned}
@@ -973,3 +973,4 @@ $$
 - [M.3 Mangoldt 临界差额与特征窗口](ch34-s28-s03-s03-mangoldt-and-characters.md)
 - [M.4 晚期窗口质量、簇值与谱误差](ch34-s28-s03-s04-late-window-clusters.md)
 - [M.5 Nyman 投影配平与有理证书](appendix-m-nyman-gram-certificates.md)
+- [截断显式公式的核：窄核的最优常数与宽核的 $N\log N$ 阶](appendix-m-explicit-truncation-kernels.md)

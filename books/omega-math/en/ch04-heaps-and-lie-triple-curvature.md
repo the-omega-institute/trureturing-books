@@ -2,15 +2,15 @@
 
 > *"What a curved sphere rejects is never algebraic rigor, but the flat obsession with a privileged origin and parallelogram addition; once binary addition yields to origin-free ternary transport, and unsigned overlap yields to the signed spinor cover, curvature and spin cease to be coordinate patches and emerge as the native skeleton of algebra itself."*
 
-How many independent reading directions and how many states does a noncommutative comparison structure satisfying Laws I and II require? Among **all finite nonempty rational models whose operations stay entirely within the carrier**, this chapter gives exact answers: the full Gram matrix has rational rank at least $5$, the carrier has at least $6$ points, and the matching-image readout on the permutation group $S_3$ attains both bounds. The eight symmetries of a square also attain rank $5$, so minimum rank does not select a unique carrier. This comparison turns “minimal” into a mathematical question with explicit quantifiers, attainment, and equality cases; the complete argument is in the [finite closed comparison](#sec-ch04-finite-closed-comparison). Here $S_3$ is the six-element group, distinct from the three-sphere $S^3$ used later.
+How many independent reading directions and how many states does a noncommutative comparison structure satisfying Laws I and II require? Among **all finite nonempty rational models whose operations stay entirely within the carrier**, this chapter gives exact answers: the full Gram matrix has rational rank at least $5$, the carrier has at least $6$ points, and the matching-image readout on the permutation group $S_3$ attains both bounds. The eight symmetries of a square also attain rank $5$, so minimum rank does not select a unique carrier. This comparison turns "minimal" into a mathematical question with explicit quantifiers, attainment, and equality cases; the complete argument is in the [finite closed comparison](#sec-ch04-finite-closed-comparison). Here $S_3$ is the six-element group, distinct from the three-sphere $S^3$ used later.
 
-In Volume I ([Chapter 1](ch01-axiom-omega-and-cic.md) through [Chapter 3](ch03-canonical-ternion-manifold.md)), we built a zero-axiom, infinity-free, transcendental-free arithmetic from bare CIC using homogeneous projective pairs and canonical integer quaternions. Yet the moment one tries to do algebra directly on this curved three-dimensional carrier, two habits inherited from flat linear algebra break down. First, vector addition $\mathbf{a} + \mathbf{b}$ silently presupposes a privileged origin $\mathbf{0}$ and flat tangent superposition: adding two points on the unit sphere immediately pierces the shell. Second, the projective reading on integer quaternions identifies $p$ and $-p$. It therefore loses the $720^\circ$ period of a signed spinor.
+In Volume I ([Chapter 1](ch01-axiom-omega-and-cic.md) through [Chapter 3](ch03-canonical-ternion-manifold.md)), we built a zero-axiom, infinity-free, transcendental-free arithmetic from bare CIC using homogeneous projective pairs and canonical integer quaternions. Yet the moment one tries to do algebra directly on this curved three-dimensional carrier, two habits inherited from flat linear algebra break down. First, vector addition $\mathbf{a} + \mathbf{b}$ silently presupposes a privileged origin $\mathbf{0}$ and flat tangent superposition: adding two points on the unit sphere immediately pierces the shell unless the angle between them is exactly $120^\circ$. Second, the projective reading on integer quaternions identifies $p$ and $-p$. It therefore loses the $720^\circ$ period of a signed spinor.
 
-This chapter resolves both obstructions and lays the nonlinear rational foundation of Volume II. We abolish origin-dependent flat addition in favor of origin-free heaps and their anchored group decompositions; we pass from first-order commutators to the second-order "relation of relations"—the Lie triple system bracket—locking its three algebraic axioms (antisymmetry, Jacobi/Bianchi, and ternary derivation) and constant unit sectional curvature $K \equiv +1$ via zero-axiom kernel theorems in `OmegaInit` and `OmegaMath` without Christoffel symbols or charts; we establish the exact algebraic separation between projective ray feature rank $10$ and signed primitive Pythagorean spinor (`PythSpinor`) feature rank $5$, certifying the Pythagorean norm closure of the stereographic Cayley lift, the universal quadratic kernel bridge, and the six-beat $720^\circ$ double-cover orbit witness of `g120_spin` as zero-axiom kernel theorems; and we close by anchoring the spinor ray kernel, Hopf projection, and bilateral two-point homogeneity to frozen classical-shadow kernel theorems.
+This chapter resolves both obstructions and lays the nonlinear rational foundation of Volume II. We abolish origin-dependent flat addition in favor of origin-free heaps and their anchored group decompositions, together with the unique displacement formula that converts readings between base points, in which the order of multiplication matters; we pass from first-order commutators to the second-order "relation of relations"—the Lie triple system bracket—locking its three algebraic axioms (antisymmetry, Jacobi/Bianchi, and ternary derivation) and constant unit sectional curvature $K \equiv +1$ via zero-axiom kernel theorems in `OmegaInit` and `OmegaMath` without Christoffel symbols or charts; we establish the exact algebraic separation between projective ray feature rank $10$ and signed primitive Pythagorean spinor (`PythSpinor`) feature rank $5$, certifying the five-square form of the signed spinor kernel, the Pythagorean norm closure of the stereographic Cayley lift, the universal quadratic kernel bridge, and the six-beat $720^\circ$ double-cover orbit witness of `g120_spin` as zero-axiom kernel theorems; and we close by anchoring the spinor ray kernel, Hopf projection, and bilateral two-point homogeneity to frozen classical-shadow kernel theorems, and by writing down integer bilateral rotors that turn one nonzero integer quaternion into any other of the same length that is not its antipode.
 
 ## 4.1 Abolishing Flat Addition: Origin-Free Heaps and Anchored Groups
 
-In flat Euclidean space $\mathbb{R}^n$, binary addition $\mathbf{a} + \mathbf{b}$ is treated as primitive. Yet without first pinning down an external origin $\mathbf{0}$, the sum $\mathbf{a} + \mathbf{b}$ has no geometric meaning: shifting the origin by $\mathbf{t}$ shifts the sum by $2\mathbf{t}$. Only the ternary affine combination $\mathbf{a} - \mathbf{b} + \mathbf{c}$ is invariant under arbitrary translation, because it extracts the relative displacement from $\mathbf{b}$ to $\mathbf{a}$ and transports it onto $\mathbf{c}$.
+In flat Euclidean space $\mathbb{R}^n$, binary addition $\mathbf{a} + \mathbf{b}$ is treated as primitive. Yet without first pinning down an external origin $\mathbf{0}$, the sum $\mathbf{a} + \mathbf{b}$ has no geometric meaning: moving the origin by $\mathbf{t}$ moves the sum point of the same two points by $-\mathbf{t}$. Only combinations whose coefficients sum to $1$ are independent of the choice of origin. If the coefficients may only be $\pm1$, two points can never reach the sum $1$; at least three are needed, and with exactly three the only choice, up to relabeling the points, is $\mathbf{a} - \mathbf{b} + \mathbf{c}$. It extracts the relative displacement from $\mathbf{b}$ to $\mathbf{a}$ and transports it onto $\mathbf{c}$.
 
 On a curved noncommutative three-sphere, flat subtraction and addition disappear, replaced by the **origin-free heap** (or torsor) developed by H. Prüfer (1924), R. Baer (1929), and J. Certaine (1943). Without any external base point, the primitive operation is ternary comparison transport $[\mathbf{a}, \mathbf{b}, \mathbf{c}]$: taking $\mathbf{b}$ as a local relay bridge, it transfers the curved relation of $\mathbf{a}$ relative to $\mathbf{b}$ losslessly onto $\mathbf{c}$.
 
@@ -24,7 +24,9 @@ $$
 If $\mathcal{M}$ is further equipped with a symmetric map $\kappa : \mathcal{M}^2 \to \mathbb{R}$ satisfying extensional separation $\kappa(x, y) = 1 \iff x = y$, nonnegativity $\kappa(x, y) \ge 0$, bilateral transport invariance $\kappa([x, u, v], [y, u, v]) = \kappa([u, v, x], [u, v, y]) = \kappa(x, y)$, and Gram positive semidefiniteness $\sum_{i,j} c_i c_j \kappa(x_i, x_j) \ge 0$ for all finite tuples and real coefficients, then $(\mathcal{M}, [-, -, -], \kappa)$ is called a **ternary comparison structure**.
 :::
 
-This ternary syntax eliminates every privilege attached to an identity element $\mathbf{1}$: all points of $\mathcal{M}$ stand on equal footing. Only when an observer designates a temporary anchor $o \in \mathcal{M}$ does the heap induce an ordinary group `groupAt o`, in which both the ternary operation and iterated heap reflections collapse into exact algebraic identities.
+The ternary comparison structure in this definition corresponds to the frozen Lean structure [`TernaryComparison`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison). The cancellation laws, outer associativity, and every requirement on the readout agree item by item, except that the Lean structure does not require the carrier to be nonempty. It is built on Mathlib with real-valued readouts, and its frozen record lists the three axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+This ternary syntax eliminates every privilege attached to an identity element $\mathbf{1}$: all points of $\mathcal{M}$ stand on equal footing. Only when an observer designates a temporary anchor $o \in \mathcal{M}$ does the heap induce an ordinary group `groupAt o`, in which both the ternary operation and iterated heap reflections collapse into exact algebraic identities. In the theorem below, “unconditionally” means that no extra hypothesis is placed on the elements. Both cited declarations are built on the real-valued structure above, and their frozen records list the same three axioms, so they do not belong to the zero-axiom layer.
 
 ::: {.theorem #thm-ch04-anchored-heap-and-reflection title="Anchored Group Decomposition and Iterated Heap Reflection Powers" lean="D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul D5/S3/Quantum/AURICOmega/TernaryComparisonReflection.reflectionSeq_eq_pow"}
 Let $(\mathcal{M}, [-, -, -], \kappa)$ be a ternary comparison structure and choose any anchor $o \in \mathcal{M}$. Define $x \star_o z := [x, o, z]$ and $x^{-1_o} := [o, x, o]$. Then $(\mathcal{M}, \star_o, o)$ is a group with identity $o$ (denoted `groupAt o`), and two identities hold unconditionally:
@@ -67,6 +69,58 @@ $$
 
 The full proof is checked by the Lean kernel.
 :::
+
+The anchored decomposition says that every base point computes the same ternary transport. Now ask the converse question. Two observers each keep a base point of their own. How do their readings of one point convert into each other? Take a group $G$ with the heap $[x,y,z]=xy^{-1}z$. The observer at $p$ reads the point $x$ as $f_p(x):=p^{-1}x$, so that the observer's own position reads as the identity. The observer at $q$ reads $f_q(x)=q^{-1}x$. Move the point from $x$ to $xa$ by a right translation, and require $q$ to read at the new position what $p$ read at the old one. From $q^{-1}xa=p^{-1}x$, the displacement can only be $a=f_q(x)^{-1}f_p(x)$.
+
+::: {.example #ex-ch04-base-change-s3 title="Changing Base Points in the Permutations of Three Letters, Where Order Matters"}
+Compose permutations in $S_3$ from right to left, and take $p=e$, $q=(12)$, and $x=(23)$. The two readings are $f_p(x)=(23)$ and $f_q(x)=(12)(23)=(123)$.
+
+1. **The correct order**: $a=f_q(x)^{-1}f_p(x)=(132)(23)=(13)$ moves the point to $xa=(23)(13)=(123)$. There $f_q(xa)=(12)(123)=(23)$, which is $f_p(x)$.
+2. **The order reversed**: $f_p(x)f_q(x)^{-1}=(23)(132)=(12)$ moves the point to $(23)(12)=(132)$, where the reading is $(12)(132)=(13)\ne(23)$.
+3. **The displacement depends on the point**: for $x=(13)$, $f_q(x)=(12)(13)=(132)$ and the displacement becomes $(123)(13)=(23)$.
+:::
+
+The recipe does not require the group to act on itself. Below, $X$ may be any type and may contain many orbits.
+
+::: {.theorem #thm-ch04-base-change-transfer title="Unique Displacement, Composition, and Round Trip Between Readings" lean="D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse"}
+Let $A$ be a group, not assumed commutative, with identity $e$. Let $X$ be any type and $(x,a)\mapsto x\cdot a$ any map $X\times A\to X$. Call a map $f:X\to A$ a **reading** if $f(x\cdot a)=f(x)a$ for all $x\in X$ and $a\in A$. For arbitrary maps $f,g:X\to A$ put
+
+$$
+T_{f\to g}(x):=x\cdot\bigl(g(x)^{-1}f(x)\bigr).
+$$
+
+1. **Unique displacement** ([`transfer_unique`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_unique)): if $g$ is a reading and $f$ is any map, then for all $x\in X$ and $a\in A$,
+
+   $$
+   g(x\cdot a)=f(x)\iff a=g(x)^{-1}f(x)\iff x\cdot a=T_{f\to g}(x).
+   $$
+
+The next three parts also assume $(x\cdot a)\cdot b=x\cdot(ab)$ for all $x,a,b$. They do not assume $x\cdot e=x$.
+
+2. **Composition** ([`transfer_comp`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_comp)): if $g,h$ are readings and $f$ is any map, then $T_{g\to h}\bigl(T_{f\to g}(x)\bigr)=T_{f\to h}(x)$.
+3. **Equivariance** ([`transfer_equivariant`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_equivariant)): if $f,g$ are readings, then $T_{f\to g}(x)\cdot a=T_{f\to g}(x\cdot a)$.
+4. **Round trip** ([`transfer_reverse`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reverse)): if $f,g$ are readings, then $T_{g\to f}\bigl(T_{f\to g}(x)\bigr)=x\cdot e$.
+:::
+
+::: {.proof}
+Since $g(x\cdot a)=g(x)a$, solving $g(x)a=f(x)$ in the group gives part 1. Each of the other parts compares the readings of its two sides and then identifies the endpoints by the uniqueness in part 1. The full proof is checked by the Lean kernel.
+:::
+
+Taking $a=g(x)^{-1}f(x)$ in part 1 gives $g\bigl(T_{f\to g}(x)\bigr)=f(x)$ ([`transfer_reads`](lean:D5/S3/FiniteGroups/HeapDiscrepancy/OrbitReadingTransport.transfer_reads)). Back in the heap above, $T_{f_p\to f_q}(x)=x(q^{-1}x)^{-1}(p^{-1}x)=qp^{-1}x=[q,p,x]$ (hand derivation). The ternary transport is itself the change of base point. Composition becomes $[r,q,[q,p,x]]=[r,p,x]$, in which the relay $q$ cancels, and the round trip becomes $[p,q,[q,p,x]]=x$. The right displacement is $x^{-1}(qp^{-1})x$. In a commutative group it equals $qp^{-1}$ everywhere; without commutativity it can vary with $x$, as in the example.
+
+A displacement also needs a starting point. When $X$ has several orbits, the reading $f(x)$ gives only the position within an orbit. Moving back along $f(x)^{-1}$ to the point that reads as the identity records the orbit as well. Take two copies of $S_3$, one blue and one red, with a reading that ignores color. A blue $x$ returns to the blue identity and a red $x$ to the red one, and each has a unique description as a starting point plus a displacement.
+
+::: {.theorem #thm-ch04-fixed-reading-coordinates title="An Identity-Reading Origin and a Displacement Form Unique Coordinates" lean="D5/S3/FiniteGroups/HeapDiscrepancy/FixedReadingCoordinates.fixed_coordinates_iff"}
+Keep $A$, $X$, and the map $(x,a)\mapsto x\cdot a$ of [@thm-ch04-base-change-transfer]. Assume $(x\cdot a)\cdot b=x\cdot(ab)$ throughout, let $f:X\to A$ be a reading, and put $o_f(x):=x\cdot f(x)^{-1}$. Then for all $x,z\in X$ and $a\in A$,
+
+$$
+\bigl(z\cdot e=z,\quad f(z)=e,\quad z\cdot a=x\cdot e\bigr)
+\iff
+\bigl(z=o_f(x),\quad a=f(x)\bigr).
+$$
+:::
+
+If the identity moves no point, so that $x\cdot e=x$, this equivalence says that $x\mapsto(o_f(x),f(x))$ is a bijection from $X$ onto the pairs of an identity-reading point and a group element (hand derivation). In the heap of a single group, $o_{f_p}(x)=p$, so the origin is the observer's own position. The strict records of these six declarations use only `OmegaInit` and `OmegaMath` with axioms `[]`. Their official records use `Init` and `OmegaMath`, again with axioms `[]`. The anchored decomposition is built on Mathlib and belongs to a different layer; neither layer is a premise of the other.
 
 ### 4.1.1 The Finite Closed Comparison: Class, Question, and Exact Answer {#sec-ch04-finite-closed-comparison}
 
@@ -313,11 +367,11 @@ Fix $m,a,c,f$ as above. For every finite set $S$ of ordered triples of words, th
 By [@thm-ch04-weighted-digit-heap-agreement], both tests give the same answer on each triple in $S$. Filtering $S$ therefore gives the same subset in both cases, with the same cardinality. The full proof is checked by the Lean kernel.
 :::
 
-Part 2 of [@thm-ch04-anchored-heap-and-reflection] gives an exact power orbit $b^0,b^1,b^2,\dots$ from the recurrence $x_{n+1}=[x_n,x_{n-1},x_n]$, without coordinates, angles, derivatives, or an external origin. In the unit-quaternion sphere model it also gives equally spaced steps along one great circle. Three levels must be distinguished here. Signed rational unit quaternions satisfy the heap identities strictly under $[a,b,c]=a\bar bc$. The same formula computes projective classes in `ProjTernion`, where cancellation is understood as ray equivalence. Unnormalized nonzero integer representatives only guarantee that the product remains nonzero: integer arithmetic gives $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$, which does not turn equivalence of representatives into equality.
+Part 2 of [@thm-ch04-anchored-heap-and-reflection] gives an exact power orbit $b^0,b^1,b^2,\dots$ from the recurrence $x_{n+1}=[x_n,x_{n-1},x_n]$, without coordinates, angles, derivatives, or an external origin. In the unit-quaternion sphere model it also gives equally spaced steps along one great circle. Three levels must be distinguished here. Signed rational unit quaternions satisfy the heap identities strictly under $[a,b,c]=a\bar bc$. The same formula computes projective classes in `ProjTernion`, where cancellation and outer associativity are understood as ray equivalence (see [@thm-ch03-quaternion-norm-and-heap-laws]). Unnormalized nonzero integer representatives only guarantee that the product remains nonzero: integer arithmetic gives $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$, which does not turn equivalence of representatives into equality.
 
-On the signed unit layer, $\mathbf i=(0,1,0,0)$, $\mathbf j=(0,0,1,0)$, and $\mathbf1=(1,0,0,0)$ give $[\mathbf i,\mathbf1,\mathbf j]=+\mathbf k\ne-\mathbf k=[\mathbf j,\mathbf1,\mathbf i]$. The projective layer identifies these two outputs, so this triple does not witness projective noncommutativity. There take $a=1+\mathbf i,c=1+\mathbf j$ instead: the two integer outputs are $(1,1,1,1)$ and $(1,1,1,-1)$, which are not nonzero scalar multiples and therefore define different projective classes. Origin-freedom and noncommutativity have exact meanings on both layers, with different equality relations.
+On the signed unit layer, $\mathbf i=(0,1,0,0)$, $\mathbf j=(0,0,1,0)$, and $\mathbf1=(1,0,0,0)$ give $[\mathbf i,\mathbf1,\mathbf j]=+\mathbf k\ne-\mathbf k=[\mathbf j,\mathbf1,\mathbf i]$. The projective layer identifies these two outputs, so this triple does not witness projective noncommutativity. There take $a=1+\mathbf i,c=1+\mathbf j$ instead: the two integer outputs are $(1,1,1,1)$ and $(1,1,1,-1)$, which are not nonzero scalar multiples and therefore define different projective classes (see [@thm-ch03-phalf-qhalf-noncommutative]). Origin-freedom and noncommutativity have exact meanings on both layers, with different equality relations.
 
-The power law also tells us when an attitude error grows with the number of reflections. Let $A,B\in\mathrm{SO}(3)$ be the two initial readings and compute every subsequent reflection exactly. For $n\ge1$ the output is $(BA^{-1})^{n-1}B$. If a common frame offset multiplies both initial readings on the left by $H$, the output is multiplied on the left by $H$ just once. Its angular error is independent of $n$. Now take $A=I$ and let $B$ be a rotation through $E$ about a fixed axis. Give the two initial readings angular offsets of $-\delta$ and $+\delta$ about that axis. The signed error at the output is $(2n-1)\delta$, which equals the shortest rotation angle as long as $(2n-1)\delta\le\pi$. Left and right multiplication and inversion preserve rotation distance. Counting the $n$ copies of $B$ and the $n-1$ copies of $A^{-1}$ therefore gives the same upper bound for arbitrary initial errors of at most $\delta$ each. The same recurrence thus preserves a common frame offset and accumulates opposing axial errors. [Axial, transverse, and common-frame errors for rotations](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7273335275)
+The power law also tells us when an attitude error grows with the number of reflections (hand derivation). Let $A,B\in\mathrm{SO}(3)$ be the two initial readings and compute every subsequent reflection exactly. For $n\ge1$ the output is $(BA^{-1})^{n-1}B$. If a common frame offset multiplies both initial readings on the left by $H$, the output is multiplied on the left by $H$ just once. Its angular error is independent of $n$. Now take $A=I$ and let $B$ be a rotation through $E$ about a fixed axis. Give the two initial readings angular offsets of $-\delta$ and $+\delta$ about that axis. The signed error at the output is $(2n-1)\delta$, which equals the shortest rotation angle as long as $(2n-1)\delta\le\pi$. Left and right multiplication and inversion preserve rotation distance. Counting the $n$ copies of $B$ and the $n-1$ copies of $A^{-1}$ therefore gives the same upper bound for arbitrary initial errors of at most $\delta$ each. The same recurrence thus preserves a common frame offset and accumulates opposing axial errors.
 
 ## 4.2 From First-Order Commutators to Lie Triple Curvature
 
@@ -407,7 +461,7 @@ The cited D5 declarations record `strict_omega.axioms: []`. Define the integer s
 :::
 
 ::: {.proof}
-Expanding the bracket directly gives $\langle\{\mathbf{u}, \mathbf{v}, \mathbf{u}\}, \mathbf{v}\rangle = \langle\langle\mathbf{u}, \mathbf{u}\rangle\mathbf{v} - \langle\mathbf{v}, \mathbf{u}\rangle\mathbf{u},\, \mathbf{v}\rangle = \langle\mathbf{u}, \mathbf{u}\rangle\langle\mathbf{v}, \mathbf{v}\rangle - \langle\mathbf{u}, \mathbf{v}\rangle^2 = \operatorname{gramAreaSq}(\mathbf{u}, \mathbf{v})$, while swapping the last two slots gives $\langle\{\mathbf{u}, \mathbf{v}, \mathbf{v}\}, \mathbf{u}\rangle = \langle\mathbf{u}, \mathbf{v}\rangle^2 - \langle\mathbf{v}, \mathbf{v}\rangle\langle\mathbf{u}, \mathbf{u}\rangle = -\operatorname{gramAreaSq}(\mathbf{u}, \mathbf{v})$; both integer identities close in one step by multivariate polynomial normalization (`PolyVec.sound` and `Eq.refl`). For part 3, both the curvature contraction and the squared Gram area are quadratic in each input and share the strictly positive denominator $(u.\mathrm{den}\cdot v.\mathrm{den})^2$; substituting part 1 identifies the numerator of `rationalCurvatureNumerator u v` with `gramAreaSq u.num v.num`, and the nondegeneracy hypothesis $\operatorname{gramAreaSq}(u.\mathrm{num}, v.\mathrm{num}) \neq 0$ triggers `IntRatio.mul_inv_cancel` to conclude equivalence with $1$ in `Omega.IntRatio.Equivalent` with zero axioms. The full proof is checked by the Lean kernel.
+Expanding the bracket directly gives $\langle\{\mathbf{u}, \mathbf{v}, \mathbf{u}\}, \mathbf{v}\rangle = \langle\langle\mathbf{u}, \mathbf{u}\rangle\mathbf{v} - \langle\mathbf{v}, \mathbf{u}\rangle\mathbf{u},\, \mathbf{v}\rangle = \langle\mathbf{u}, \mathbf{u}\rangle\langle\mathbf{v}, \mathbf{v}\rangle - \langle\mathbf{u}, \mathbf{v}\rangle^2 = \operatorname{gramAreaSq}(\mathbf{u}, \mathbf{v})$, while swapping the last two slots gives $\langle\{\mathbf{u}, \mathbf{v}, \mathbf{v}\}, \mathbf{u}\rangle = \langle\mathbf{u}, \mathbf{v}\rangle^2 - \langle\mathbf{v}, \mathbf{v}\rangle\langle\mathbf{u}, \mathbf{u}\rangle = -\operatorname{gramAreaSq}(\mathbf{u}, \mathbf{v})$; both integer identities close in one step by multivariate polynomial normalization (`Expr.sound` and `Eq.refl`). For part 3, both the curvature contraction and the squared Gram area are quadratic in each input and share the strictly positive denominator $(u.\mathrm{den}\cdot v.\mathrm{den})^2$; substituting part 1 identifies the numerator of `rationalCurvatureNumerator u v` with `gramAreaSq u.num v.num`, and the nondegeneracy hypothesis $\operatorname{gramAreaSq}(u.\mathrm{num}, v.\mathrm{num}) \neq 0$ triggers `IntRatio.mul_inv_cancel` to conclude equivalence with $1$ in `Omega.IntRatio.Equivalent` with zero axioms. The full proof is checked by the Lean kernel.
 :::
 
 Geometrically, setting $\mathbf{w} = \mathbf{u}$ produces $\{\mathbf{u}, \mathbf{v}, \mathbf{u}\} = \lVert\mathbf{u}\rVert^2\mathbf{v} - \langle\mathbf{u}, \mathbf{v}\rangle\mathbf{u}$, projecting out the component collinear with $\mathbf{u}$ to isolate the pure transverse geodesic deflection; the next example audits [@thm-ch04-lie-triple-axioms] and [@thm-ch04-lie-triple-sectional-curvature] explicitly on two non-orthogonal integer vectors.
@@ -426,6 +480,50 @@ Take two non-orthogonal integer tangent vectors $\mathbf{u} = (1, 1, 0)$ and $\m
 3. **Algebraic Bianchi cancellation**: computing $\{\mathbf{v}, \mathbf{w}, \mathbf{u}\} = 1\cdot(0, 1, 1) - 1\cdot(1, 0, 2) = (-1, 1, -1)$ and $\{\mathbf{w}, \mathbf{u}, \mathbf{v}\} = 2\cdot(1, 1, 0) - 1\cdot(0, 1, 1) = (2, 1, -1)$, the cyclic sum is $(-1-1+2, -2+1+1, 2-1-1) = (0, 0, 0)$.
 4. **Rational sectional curvature**: $\{\mathbf{u}, \mathbf{v}, \mathbf{u}\} = 2(1, 0, 2) - 1(1, 1, 0) = (1, -1, 4)$, whose inner product with $\mathbf{v}$ is $1 + 0 + 8 = 9$, while the squared area is $\lVert\mathbf{u}\rVert^2\lVert\mathbf{v}\rVert^2 - \langle\mathbf{u}, \mathbf{v}\rangle^2 = 2\cdot 5 - 1^2 = 9$; their ratio is identically $K(\mathbf{u}, \mathbf{v}) = \frac{9}{9} = 1$, with neither charts nor Christoffel symbols anywhere in sight.
 :::
+
+The commutator records the area of a small loop. Why does area appear first, rather than the sum of the steps? Going around once makes the steps cancel end to end. Integers alone can test this, without a limit. Among the integer points of four-dimensional space take a sequence on one sphere, $n_i=b+gv_i$, where the base $b$ and the offsets $v_i$ are integer quaternions, the step size $g$ is an integer, and $\lVert n_i\rVert^2=M$ for $0\le i\le\ell$, with $\ell\ge1$. Encode the step from $n_i$ to $n_{i+1}$ as the factor $F_i:=M+\bar n_{i+1}n_i$, with later steps multiplied on the left. Since $\bar n_in_i=M$,
+
+$$
+F_i=2M+g\,(\bar v_{i+1}-\bar v_i)\,n_i .
+$$
+
+With $M$ held fixed, the coefficient of $g$ in the product is therefore $(2M)^{\ell-1}$ times the sum of the offset differences, with the common right factor $b$. This is $(2M)^{\ell-1}(\bar v_\ell-\bar v_0)\,b$, which vanishes when the loop closes (hand derivation).
+
+::: {.theorem #thm-ch04-closed-word-congruence title="First-Order Terms of a Closed Word Cancel, Leaving a Multiple of the Squared Step" lean="D5/S3/Quantum/AURICOmega/ClosedNormalWordCongruence.closed_normal_word_congruence"}
+Let $b$ be an integer quaternion, $g\in\mathbb Z$, $M,\ell\in\mathbb N$, let $v_0,v_1,\dots$ be a sequence of integer quaternions, and put $n_i:=b+gv_i$. Assume $\lVert n_i\rVert^2=M$ for $0\le i\le\ell$ and $v_\ell=v_0$. Write $F_i:=M+\bar n_{i+1}n_i$ and form the following product, with $W=1$ when $\ell=0$:
+
+$$
+W:=F_{\ell-1}\cdots F_1F_0 .
+$$
+
+Then there is an integer quaternion $\rho$ with
+
+$$
+W=(2M)^\ell+g^2\rho .
+$$
+:::
+
+::: {.example #ex-ch04-closed-word-triangle title="Integer Accounts of the Three-Step Loop i, j, k"}
+Take $b=1$, $g=3$, and offsets $\mathbf i,\mathbf j,\mathbf k,\mathbf i$. The points $1+3\mathbf i$, $1+3\mathbf j$, $1+3\mathbf k$, and $1+3\mathbf i$ all have squared norm $M=10$, so $2M=20$. Multiply step by step:
+
+| Step | Factor $F_i$ | Running product | Its imaginary part mod $9$ |
+| :---: | :---: | :---: | :---: |
+| $\mathbf i\to\mathbf j$ | $(11,3,-3,9)$ | $(11,3,-3,9)$ | $(3,6,0)$ |
+| $\mathbf j\to\mathbf k$ | $(11,9,3,-3)$ | $(130,150,-90,30)$ | $(6,0,3)$ |
+| $\mathbf k\to\mathbf i$ | $(11,-3,9,3)$ | $(2600,1800,720,-360)$ | $(0,0,0)$ |
+
+Partway around, the imaginary parts are divisible only by $3$. The closing step makes all of them divisible by $9$. The scalar part agrees as well: $2600-20^3=-5400=9\cdot(-600)$. Hence $\rho=(-600,200,80,-40)$.
+:::
+
+The imaginary part of the remainder is the turning left by the loop. Traversing the same loop backward replaces each factor by its conjugate, and the product becomes $\bar W=(2600,-1800,-720,360)$ with every imaginary component reversed. Scalars commute with all quaternions, so the commutator of $W$ with any integer quaternion $u$ is $[W,u]=g^2[\rho,u]$ (hand derivation). Its size comes from the same area formula as before. Writing $\operatorname{Im}$ for the imaginary part, all integer quaternions $r,u,v$ satisfy ([`commutator_imaginary_gram`](lean:D5/S3/Quantum/AURICOmega/RegisteredNormalProbeGram.commutator_imaginary_gram))
+
+$$
+\bigl\langle[r,u],[r,v]\bigr\rangle
+=4\Bigl(\lVert\operatorname{Im}r\rVert^2\langle\operatorname{Im}u,\operatorname{Im}v\rangle
+-\langle\operatorname{Im}r,\operatorname{Im}u\rangle\langle\operatorname{Im}r,\operatorname{Im}v\rangle\Bigr).
+$$
+
+For $u=v$ the right side is $4\operatorname{gramAreaSq}(\operatorname{Im}r,\operatorname{Im}u)$, the squared area of part 1 of [@thm-ch04-lie-triple-sectional-curvature]. In the example with $u=\mathbf i$, $[W,\mathbf i]=(0,0,-720,-1440)$ has squared norm $2592000$, and $4g^4\operatorname{gramAreaSq}\bigl((200,80,-40),(1,0,0)\bigr)=4\cdot81\cdot8000=2592000$. The strict records of both declarations have axioms `[]`. Their official records list `propext`, and the theorem badge reads the official record.
 
 ## 4.3 Exact Separation of Projective Rank 10 and Signed Spinor Rank 5
 
@@ -461,7 +559,7 @@ $$
 
 The matrix $G^{\mathrm{proj}}_{10}$ is still rational. Any rational matrix has the same rank over $\mathbb Q$ and $\mathbb R$, because rank is the size of a largest nonzero minor, and a rational determinant is zero over one field exactly when it is zero over the other. Thus the real orthonormal-basis calculation proves rational rank ten as well. Independence can also be checked directly in the rational basis $E_{ii},E_{ij}+E_{ji}$.
 
-Appending an eleventh ray $p_{11} = (1, 1, 1, 1)$ satisfies the exact rational linear relation $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$, forcing $\det G^{\mathrm{proj}}_{11} = 0$. The projective ray kernel therefore has exact feature rank $10$.
+Appending an eleventh ray $p_{11} = (1, 1, 1, 1)$ satisfies the exact rational linear relation $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$, forcing $\det G^{\mathrm{proj}}_{11} = 0$. The projective ray kernel of `ProjTernion` therefore has exact feature rank $10$ (hand derivation). The corresponding result on the real carrier is verified in Lean: on real unit quaternions modulo $\pm1$, the reading $\langle x,y\rangle^2$ is an inner product of $r$-dimensional Euclidean features if and only if $r\ge10$ ([`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)).
 
 ### 4.3.2 Primitive Pythagorean Spinors, Stereographic Cayley Lift, and Rank 5
 
@@ -489,15 +587,55 @@ The projective kernel has rank $10$ because $\kappa_{\mathrm{proj}}$ is quadrati
    $$
 :::
 
-The polynomial identity $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^2 s = (a^2 + s)^2$ guarantees that every image $\Phi(a, b, c, d)$ lies on $S^3(\mathbb{Q})$. Conversely, any spinor $(w, x, y, z;\, r)$ other than the south pole $(-1, 0, 0, 0;\, 1)$ has $r + w > 0$; feeding $(a, b, c, d) = (r + w, x, y, z)$ gives $s = r^2 - w^2 = (r - w)(r + w)$, hence $a^2 - s = 2w(r + w)$ and $a^2 + s = 2r(r + w)$, which reduces back to $(w, x, y, z;\, r)$. Every nonzero input with $a = 0$ maps to the south pole $(-1, 0, 0, 0;\, 1)$, so $\Phi$ surjects onto all of $S^3(\mathbb{Q})$.
+The polynomial identity $(a^2 - s)^2 + 4a^2(b^2 + c^2 + d^2) = (a^2 - s)^2 + 4a^2 s = (a^2 + s)^2$ guarantees that every image $\Phi(a, b, c, d)$ lies on $S^3(\mathbb{Q})$. Conversely, any spinor $(w, x, y, z;\, r)$ other than the south pole $(-1, 0, 0, 0;\, 1)$ has $r + w > 0$; feeding $(a, b, c, d) = (r + w, x, y, z)$ gives $s = r^2 - w^2 = (r - w)(r + w)$, hence $a^2 - s = 2w(r + w)$ and $a^2 + s = 2r(r + w)$, which reduces back to $(w, x, y, z;\, r)$. Every nonzero input with $a = 0$ maps to the south pole $(-1, 0, 0, 0;\, 1)$, so $\Phi$ surjects onto all of $S^3(\mathbb{Q})$ (hand derivation).
 
 Writing $v_i = p_i / r_i \in S^3(\mathbb{Q})$, the signed spinor kernel is immediately a linear inner product in five-dimensional rational space $\mathbb{Q}^5$:
 
 $$
-\kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5},
+\kappa_{\mathrm{spin}}(u_1, u_2) = \frac{1}{2}\bigl\langle (1, v_1),\, (1, v_2)\bigr\rangle_{\mathbb{Q}^5}.
 $$
 
-capping the rank of every finite spinor Gram matrix universally at **$5$**. Because $p_i \cdot p_i = r_i^2$, the linear rescale $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ squares directly to the projective kernel without square roots, establishing the **universal quadratic kernel bridge**:
+Let $(1, v_i)$ be row $i$ of a matrix $V$. The Gram matrix of any finite family of spinors is then $\frac{1}{2}VV^{\top}$. Since $V$ has only five columns, the rank of every such Gram matrix is at most **$5$** (one further hand step from the five-dimensional formula; for the five-dimensional feature representation of the same reading on all real unit quaternions, see [`quaternionModel_hasFeatureRank_five`](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_hasFeatureRank_five)).
+
+The same factorization turns every weighted energy into a sum of squares. Take the three spinors $\mathbf 1, -\mathbf 1, \mathbf i$ with weights $1, 1, -2$. Adding pair by pair, the diagonal gives $1 + 1 + 4 = 6$, the reading between $\pm\mathbf 1$ is $0$, and each of them reads $\frac{1}{2}$ against $\mathbf i$, so those two pairs contribute $-4$ in total. The energy is $2$. The sum of squares needs only five totals: the weights, the scalar parts, the $\mathbf j$ parts and the $\mathbf k$ parts all add to $0$, and the $\mathbf i$ parts add to $-2$, giving $\frac{1}{2}(-2)^2 = 2$. Now split the weight of $\mathbf i$ into $-1$ on each of $\pm\mathbf i$. All five totals vanish, and so does the energy. Nonzero weights can produce zero energy, but never negative energy.
+
+::: {.theorem #thm-ch04-spinor-five-squares title="Five Squares, Nonnegative Gram Energy, and Six Rational Coordinates of the Signed Spinor Kernel" lean="D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin"}
+Here a `PythSpinor` consists of an integer quaternion numerator $\mathbf{p}$ and a positive integer radius $r$ with $\lVert\mathbf{p}\rVert^2 = r^2$; it need not be in lowest terms. For $u = (\mathbf{p};\, r)$ write $(w_u, x_u, y_u, z_u) := \mathbf{p}/r$.
+
+1. **Five squares** ([`kappa_spin_five_squares`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_five_squares)): for all $u, t : \mathrm{PythSpinor}$,
+
+   $$
+   \kappa_{\mathrm{spin}}(u, t) = K(u, t) := \frac{1}{2}\bigl(1 + w_u w_t + x_u x_t + y_u y_t + z_u z_t\bigr);
+   $$
+
+   and for every sequence of spinors $u_0, u_1, \dots$, all rational weights $c_0, c_1, \dots$ and every $n \in \mathbb{N}$, with all sums over $0 \le i, j < n$,
+
+   $$
+   \sum_{i, j} c_i c_j K(u_i, u_j) = \frac{1}{2}\left[\Bigl(\sum_i c_i\Bigr)^2 + \Bigl(\sum_i c_i w_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i x_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i y_{u_i}\Bigr)^2 + \Bigl(\sum_i c_i z_{u_i}\Bigr)^2\right].
+   $$
+
+2. **Nonnegative energy** ([`kappa_spin_gram_nonnegative`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.kappa_spin_gram_nonnegative)): for the same arbitrary $u_i$, $c_i$ and $n$,
+
+   $$
+   \sum_{i, j} c_i c_j\, \kappa_{\mathrm{spin}}(u_i, u_j) \ge 0.
+   $$
+
+3. **Six rational coordinates** ([`feature_dot_eq_kappa_spin`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.feature_dot_eq_kappa_spin)): set
+
+   $$
+   F(u) := \Bigl(\tfrac{1}{2},\, \tfrac{1}{2},\, \tfrac{w_u + x_u}{2},\, \tfrac{w_u - x_u}{2},\, \tfrac{y_u + z_u}{2},\, \tfrac{y_u - z_u}{2}\Bigr) \in \mathbb{Q}^6.
+   $$
+
+   Then the ordinary dot product satisfies $F(u) \cdot F(t) = \kappa_{\mathrm{spin}}(u, t)$ for all $u, t : \mathrm{PythSpinor}$.
+:::
+
+::: {.proof}
+Substituting $\mathbf{p}/r$ gives the first formula of part 1. The kernel $K$ is half a sum of five products, and the weighted double sum of each product is the square of one total. This gives the second formula, and the energy is therefore nonnegative. Part 3 uses $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$ and $\frac{a + b}{2}\cdot\frac{c + d}{2} + \frac{a - b}{2}\cdot\frac{c - d}{2} = \frac{1}{2}(ac + bd)$. The full proof is checked by the Lean kernel.
+:::
+
+Part 3 removes the factor $\frac{1}{2}$ in front of the five-dimensional formula at the cost of one more coordinate, and that cost cannot be avoided (hand derivation). If some map $f:\mathrm{PythSpinor}\to\mathbb{Q}^5$ gave $\kappa_{\mathrm{spin}}(u, t) = f(u)\cdot f(t)$ for all $u, t$, the Gram determinant of any five spinors would be the square of a rational number. The five spinors of [@ex-ch04-rank10-rank5-and-720-orbit] have determinant $\frac{1}{32}$, which is not a rational square. Fewer coordinates reduce to five by padding with zeros. Six is therefore the least number of coordinates when both spinors use the same rational coordinate map and the ordinary dot product gives the reading for all $u, t$. Five coordinates suffice under each of three relaxations: with different maps on the two sides, take $\frac{1}{2}(1, v)$ and $(1, v)$; with real coordinates, take $\frac{1}{\sqrt2}(1, v)$ on both sides; with a weighted dot product, the five-dimensional formula itself serves. The feature rank is still $5$. The strict records of these three declarations use only `OmegaInit` and `OmegaMath` with axioms `[]`. Their official records list `propext`, and the theorem badge reads the official record.
+
+Now turn to the projective layer. Because $p_i \cdot p_i = r_i^2$, the linear rescale $2\kappa_{\mathrm{spin}}(u_1, u_2) - 1 = \frac{\langle p_1, p_2\rangle}{r_1 r_2}$ squares directly to the projective kernel without square roots, establishing the **universal quadratic kernel bridge**:
 
 $$
 \kappa_{\mathrm{proj}}(p_1, p_2) = \frac{\langle p_1, p_2\rangle^2}{r_1^2 r_2^2} = \bigl(2\kappa_{\mathrm{spin}}(u_1, u_2) - 1\bigr)^2.
@@ -534,6 +672,8 @@ For part 1, factoring the three imaginary squares yields $(2ab)^2 + (2ac)^2 + (2
 :::
 
 In particular, whenever $(a, b, c, d)$ is nonzero, $\operatorname{liftRadius}(a, b, c, d)$ is strictly positive, so part 1 of [@thm-ch04-pythspinor-lift-and-quadratic-bridge] guarantees directly that the stereographic Cayley lift $\Phi(a, b, c, d)$ lands identically on $S^3(\mathbb{Q})$, while part 2 links the signed rank-$5$ spinor kernel to the projective rank-$10$ ray kernel without touching a single classical axiom.
+
+The stereographic Cayley lift also accommodates the closed words of Section 4.2. There $W$ has integer coordinates, but its length is often not an integer. For example, $\lVert W\rVert^2=10648000$ is not a perfect square, so normalizing $W$ would introduce a square root. Traversing the loop twice avoids this. For every nonzero $W$ in [@thm-ch04-closed-word-congruence], the lift of its four coordinates has, before reduction, numerator exactly $W^2$ and radius exactly $\lVert W\rVert^2$, and there is an integer quaternion $\rho'$ with $W^2=\lVert W\rVert^2+g^2\rho'$ ([`repeated_closed_normal_word`](lean:D5/S3/Quantum/AURICOmega/RepeatedClosedNormalWord.repeated_closed_normal_word), with strict axioms `[]` and `propext` in the official record). In the example, $W=40\,(65,45,18,-9)$ reduces to the primitive spinor $(359,1170,468,-234;\,1331)$, where $359-1331=-972$ and the three imaginary parts are all divisible by $g^2=9$.
 
 ::: {.example #ex-ch04-rank10-rank5-and-720-orbit title="Rank-5 Spinor Gram Witness (det = 1/32) and the Six-Beat 720° Orbit of $g_{120}$"}
 Exact integer arithmetic verifies both the rank-$5$ ceiling of `PythSpinor` and its $720^\circ$ double-cover periodicity:
@@ -598,7 +738,7 @@ The static figure below contrasts the rank-$5$ linear spinor layer `PythSpinor` 
 
 ## 4.4 The Spinor Ray Kernel, Hopf Projection, and Bilateral Homogeneity
 
-Embedding `PythSpinor` into the continuous unit quaternion group $\mathrm{Sp}(1) = \{q \in \mathbb{H} : \lVert q\rVert = 1\}$ links these rational structures directly to complex two-component spinors, the Hopf map onto the Bloch sphere, and the full bilateral isometry group of $S^3$. The next frozen theorem locks all three bridges inside the kernel.
+Embedding `PythSpinor` into the continuous unit quaternion group $\mathrm{Sp}(1) = \{q \in \mathbb{H} : \lVert q\rVert = 1\}$ links these rational structures directly to complex two-component spinors, the Hopf map onto the Bloch sphere, and the full bilateral isometry group of $S^3$. The next frozen theorem locks all three bridges inside the kernel. All three are built on Mathlib’s real quaternions and lie outside the zero-axiom layer. The frozen records of the declarations cited in parts 1 and 2 list `propext`, `Classical.choice`, and `Quot.sound`; the record for part 3 has no axiom measurement, so these three standard axioms serve only as the permitted upper bound.
 
 ::: {.theorem #thm-ch04-ray-kernel-hopf-and-homogeneity title="Spinor Born Weight, Hopf Inner Product, and Bilateral Two-Point Homogeneity" lean="D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_mul_mul_eq_of_kappa_eq"}
 On the unit quaternion group $\mathrm{Sp}(1) \subset \mathbb{H}$ with standard real inner product $\langle -, -\rangle$ and spinor comparison readout $\kappa(x, y) := \frac{1 + \langle x, y\rangle}{2}$, define the Hopf image $h(x) := x\,\mathbf{i}\,\bar{x}$, the two-term ray kernel
@@ -627,11 +767,60 @@ and the real-linear isometric bijection $s : \mathbb{H} \to \mathbb{C}^2$ by $s(
 Parts 1 and 2 follow from direct polynomial expansion in quaternion coordinates. Since $2\kappa(x, y) - 1 = \langle x, y\rangle$, we have $R(x, y) = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2$; checking components verifies $s(q\mathbf{i}) = \hat{\mathbf{i}}\,s(q)$, $\lvert\langle s(x), s(y)\rangle_{\mathbb{C}}\rvert^2 = \langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \operatorname{Tr}(P_{s(y)} P_{s(x)})$, and the homogeneous identity $\langle x, y\rangle^2 + \langle x, y\mathbf{i}\rangle^2 = \frac{1}{2}(\lVert x\rVert^2\lVert y\rVert^2 + \langle x\mathbf{i}\bar{x}, y\mathbf{i}\bar{y}\rangle)$, which yields the Hopf formula on unit norm. For part 3, set $u := \bar{x}y$ and $u' := \bar{x}'y'$. Equal $\kappa$ gives $\operatorname{Re}(u) = \langle x, y\rangle = \langle x', y'\rangle = \operatorname{Re}(u')$, hence $\lVert\operatorname{Im}(u)\rVert = \lVert\operatorname{Im}(u')\rVert$. Transitivity of the adjoint rotation action on spheres in $\operatorname{Im}\mathbb{H}$ provides $c \in \mathrm{Sp}(1)$ with $c u \bar{c} = u'$; setting $p := x' c \bar{x}$ and $q := \bar{c}$ gives $p x q = x' c \bar{c} = x'$ and $p y q = x' c u \bar{c} = x' u' = y'$. The full proof is checked by the Lean kernel.
 :::
 
+The converse of part 3 also holds: every bilateral translation $z \mapsto pzq$ preserves $\kappa$ ([`kappa_mul_mul`](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul), likewise built on Mathlib, with no axiom measurement in its frozen record and the three standard axioms as the permitted upper bound). Thus $\kappa(x, y) = \kappa(x', y')$ if and only if some bilateral translation carries $x$ to $x'$ and $y$ to $y'$ simultaneously, so the value of $\kappa$ completely classifies the orbits of point pairs under bilateral translations.
+
+On rational unit spinors the bilateral action can be carried out directly on the six coordinates of [@thm-ch04-spinor-five-squares]. Given any $h \in \mathbb{Q}^6$, keep the first two coordinates. Recover a rational quaternion $q$ from the last four by taking the sum and difference of each pair, replace $q$ by $a q \bar b$, and write it back as half the sum and half the difference of each pair. Call this operation $A_{a, b}$. For all $a, b, u : \mathrm{PythSpinor}$ and all $h, h' \in \mathbb{Q}^6$ ([`bilateral_action_preserves_dot`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/FeatureGram.bilateral_action_preserves_dot)),
+
+$$
+A_{a, b}F(u) = F(a u \bar b), \qquad A_{a, b}h \cdot A_{a, b}h' = h \cdot h' .
+$$
+
+For example, $a = \mathbf i$ and $b = \mathbf j$ send $u = \mathbf 1$ to $-\mathbf k$. The coordinates change from $\bigl(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, 0, 0\bigr)$ to $\bigl(\frac{1}{2}, \frac{1}{2}, 0, 0, -\frac{1}{2}, \frac{1}{2}\bigr)$, and each vector has dot product $1$ with itself. The second identity holds for all rational six-vectors, including those that are not coordinates of a spinor. Together with part 3 of [@thm-ch04-spinor-five-squares], the two identities give $\kappa_{\mathrm{spin}}(a u \bar b, a t \bar b) = \kappa_{\mathrm{spin}}(u, t)$ (hand derivation). The strict record of this declaration has axioms `[]`, and its official record lists `propext`. It concerns rational spinors only and stands beside `kappa_mul_mul` on the real carrier above.
+
 Explore the stereographic Cayley lift $\Phi(a, b, c, d)$ and the full six-beat $720^\circ$ double-cover orbit of `g120_spin = (1, 1, 1, 1; 2)` ([@thm-ch04-g120-spin-six-beat-orbit]) live in the interactive card below: tune the integer inputs $(a, b, c, d)$ to watch every lifted spinor satisfy $w^2 + x^2 + y^2 + z^2 = r^2$ identically, then step beat by beat through $g^n$ to see $\kappa_{\mathrm{spin}}$ drop to $0$ at beat $3$ ($360^\circ$) even as the quadratic bridge $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$ snaps back to $1$, closing genuinely at beat $6$ ($720^\circ$).
 
 ::: {.viz src="ternion-cayley-lab" preset="pythspinor-720-double-cover" height="520"}
 **Interactive stereographic Cayley lift $\Phi(a, b, c, d)$ and six-beat $720^\circ$ orbit of `g120_spin = (1, 1, 1, 1; 2)`.** Vary integer inputs $(a, b, c, d)$ to verify exact Pythagorean closure on $S^3(\mathbb{Q})$, and step along `g120_spin` to compare the signed spinor kernel sequence $\kappa_{\mathrm{spin}} = \frac{3}{4}, \frac{1}{4}, 0, \frac{1}{4}, \frac{3}{4}, 1$ against the quadratic projective bridge $\kappa_{\mathrm{proj}} = (2\kappa_{\mathrm{spin}} - 1)^2$; the proofs are in [@thm-ch04-pythspinor-lift-and-quadratic-bridge] and the worked orbit table in [@ex-ch04-rank10-rank5-and-720-orbit].
 :::
+
+Two-point homogeneity asserts only that some bilateral translation moves the pair of points, and its two factors are real unit quaternions. To turn one integer quaternion $n$ toward another integer quaternion $p$, the rotor can be written down outright, with integer numerators and a single integer denominator $D$. Provided $D\ne0$, when the two have equal length it carries $n$ exactly to $p$. Otherwise the image of $n$ differs from $p$ by an exact remainder along $n+p$. Two mirrors suffice. Reflect first in the hyperplane perpendicular to $n$, then in the hyperplane perpendicular to $n+p$. Together the reflections form a rotation in the plane spanned by $n$ and $n+p$, through twice the angle between them; if the two are collinear, the result is the identity. When $n$ and $p$ have equal length, $n+p$ bisects their angle, so the rotation carries $n$ exactly to $p$. Assume $n\ne0$ and $n+p\ne0$. In quaternions the two reflections become $q\mapsto(n+p)\,\bar n\,q\,\bar n\,(n+p)/D$ with $D=\lVert n\rVert^2\lVert n+p\rVert^2$ (hand derivation). The left and right factors are $L$ and $\Lambda$ below.
+
+::: {.theorem #thm-ch04-integer-normal-rotor title="Integer Bilateral Rotors: Isometry, Endpoint Defect, and Tangent Directions" lean="D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot"}
+For arbitrary integer quaternions $n,p$ put
+
+$$
+\begin{aligned}
+L&:=\lVert n\rVert^2+p\bar n,\qquad \Lambda:=\lVert n\rVert^2+\bar np,\\
+D&:=\lVert n\rVert^2\bigl(\lVert n\rVert^2+2\langle n,p\rangle+\lVert p\rVert^2\bigr),\qquad N(q):=L\,q\,\Lambda .
+\end{aligned}
+$$
+
+Then for all integer quaternions $q,r$:
+
+1. **Factor norms** ([`rotor_factor_norms`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_factor_norms)): $\lVert L\rVert^2=\lVert \Lambda\rVert^2=D$.
+2. **Inner products scale by $D^2$** ([`rotor_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_dot)): $\langle N(q),N(r)\rangle=D^2\langle q,r\rangle$.
+3. **Exact endpoint defect** ([`rotor_normal_defect`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal_defect)):
+
+   $$
+   N(n)=D\,p+\lVert n\rVert^2\bigl(\lVert n\rVert^2-\lVert p\rVert^2\bigr)(n+p).
+   $$
+
+4. **Tangent directions** ([`rotor_tangent_dot`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_tangent_dot)): if $\lVert n\rVert^2=\lVert p\rVert^2$ and $D\ne0$, then $\langle p,N(q)\rangle=D\langle n,q\rangle$.
+:::
+
+::: {.proof}
+Here $L=(n+p)\bar n$ and $\Lambda=\bar n(n+p)$, so multiplicativity of the squared norm gives the first two parts. Put $m=n+p$. Then $N(n)=\lVert n\rVert^2\,m\bar nm$, and substituting $m\bar nm=2\langle m,n\rangle m-\lVert m\rVert^2n$ and $2\langle m,n\rangle=\lVert m\rVert^2+\lVert n\rVert^2-\lVert p\rVert^2$ gives part 3. For equal lengths $N(n)=Dp$; taking one vector in part 2 to be $n$ and cancelling $D$ gives part 4. The full proof is checked by the Lean kernel.
+:::
+
+For equal lengths the defect in part 3 vanishes and $N(n)=D\,p$ ([`rotor_normal`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.rotor_normal)). The value $D=0$ occurs exactly when $n=0$ or $p=-n$. In the second case infinitely many planes turn $n$ into its antipode, and the formula has no way to choose one. When $D\ne0$, the map $q\mapsto N(q)/D$ is an isometry with rational coefficients, and for equal lengths it carries tangent directions at $n$ to tangent directions at $p$ (hand derivation).
+
+::: {.example #ex-ch04-integer-normal-rotor title="Turning (2,1,0,0) into (0,1,2,0), Then a Pair of Unequal Length"}
+1. **Equal lengths**: for $n=(2,1,0,0)$ and $p=(0,1,2,0)$, both squared norms are $5$ and $\langle n,p\rangle=1$, so $D=5(5+2+5)=60$. Direct multiplication gives $L=(6,2,4,2)$ and $\Lambda=(6,2,4,-2)$, each of squared norm $36+4+16+4=60$, and $N(n)=(0,60,120,0)=60\,p$. Normalizing $L$ or $\Lambda$ alone means dividing by the irrational $\sqrt{60}$. The two sides together divide only by $60$.
+2. **Tangent directions**: $q=(1,-2,0,0)$ is orthogonal to $n$, and $N(q)=(100,-80,40,0)$ has inner product $-80+80=0$ with $p$. Its squared norm is $18000=60^2\cdot5$, so lengths scale by the same factor. The direction $\mathbf k$, perpendicular to both $n$ and $p$, stays fixed: $N(\mathbf k)=60\,\mathbf k$.
+3. **Unequal lengths**: for $n=(1,0,0,0)$ and $p=(1,1,1,0)$, the squared norms are $1$ and $3$, and $D=6$. Here $N(n)=(2,4,4,0)=6p+1\cdot(1-3)(2,1,1,0)$. Dividing by $6$ gives $\bigl(\frac13,\frac23,\frac23,0\bigr)$, still of unit length but not in the direction of $p$. The unit vector along $p$ involves $\sqrt3$, and no rational isometry reaches it.
+:::
+
+The factor $\Lambda$ is conjugate to the single-step factor of Section 4.2: for the step from $n$ to $p$, $\bar \Lambda=\lVert n\rVert^2+\bar pn$. A closed word there multiplies such rotor factors along the loop. The axiom records of these five declarations match those of the two in Section 4.2: `[]` on the strict side and `propext` on the official side. They work with integer coordinates, alongside the homogeneity theorem for real unit quaternions above, and each result stands on its own.
 
 ::: {.remark #rem-ch04-double-cover-summary title="Three Nested Kernels and Bridge to Chapter 5"}
 The signed kernel $\kappa_{\mathrm{spin}}=(1+\langle v_1,v_2\rangle)/2$ distinguishes $+v$ from $-v$ and has rank $5$ on rational unit spinors. The squared kernel $\kappa_{\mathrm{proj}}=(2\kappa_{\mathrm{spin}}-1)^2$ identifies the rays of the spinors and extends to all rational projective rotations, with rank $10$. The Hopf projection and bilateral two-point homogeneity in this section use real unit quaternions. On that carrier, summing the two phase-shifted squares gives the Hopf–Born kernel on $S^2$. Chapter 5 returns to rational coordinates to develop the ordinary Cayley chart and the dual-chart product for rational unit spinors. See [Chapter 5](ch05-rational-cayley-rotations.md).

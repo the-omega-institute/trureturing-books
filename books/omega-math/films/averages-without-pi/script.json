@@ -85,8 +85,8 @@
    ],
    "lines": [
     [
-     "The circle cancels pi but is commutative; the two-sphere keeps a root pi and is no group.",
-     "圆周上 π 也会对消，但它是交换群；二维球面留下一个 √π，而且根本不是群。"
+     "The circle cancels pi but is commutative; the two-sphere cancels it too but is no group.",
+     "圆周上 π 会对消，但它是交换群；二维球面上 π 也对消，可它根本不是群。"
     ],
     [
      "Only the three-sphere is a non-commutative group whose pi cancels into whole factorials.",

@@ -610,7 +610,8 @@ function row(id, label, value) {
   const name = document.createElement('dt');
   const output = document.createElement('dd');
   name.textContent = L(...label);
-  output.textContent = value;
+  if (entry.className === 'key') output.append(document.createElement('b'));
+  (output.firstChild || output).textContent = value;
   output.dataset.readout = id;
   entry.append(name, output);
   return entry;
@@ -928,6 +929,8 @@ stripCanvas.addEventListener('click', event => {
 });
 
 const space = $('space');
+if (TRV.figure) $('trace').prepend(document.querySelector('label[for="universe"]'), $('universe'));
+if (TRV.still) stage.classList.add('still');
 const camera = { canvas: $('cv'), onChange: () => paint() };
 let lastPanel;
 const paint = kit.painter(() => {
@@ -937,6 +940,7 @@ const paint = kit.painter(() => {
   if (panel !== lastPanel) {
     lastPanel = panel;
     stage.dataset.scene = paired ? 'paired' : matrix ? 'matrix' : 'graph';
+    $('ctlPanel').hidden = preset !== FLAT && !graphPreset();
     $('macroControls').hidden = preset !== FLAT;
     $('graphControls').hidden = !graphPreset();
     $('trace').hidden = !graphPreset();
@@ -1036,7 +1040,7 @@ stage.addEventListener('keydown', event => {
 });
 
 const cards = kit.cards($('presets'), {
-  notes, presets, tour: $('tour'),
+  notes, presets, noteEl: $('presetNote'), tour: $('tour'),
   onPick(id) {
     clock.pause();
     const wasGraph = graphPreset();
@@ -1115,7 +1119,7 @@ $('resetView').addEventListener('click', resetView);
 document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
 
 const drawer = $('drawer');
-let previousFocus, axiomMeasurement;
+let axiomMeasurement;
 async function showAxiomProvenance() {
   const scope = $('axiomScope');
   scope.setAttribute('aria-busy', 'true');
@@ -1143,28 +1147,51 @@ async function showAxiomProvenance() {
   }
 }
 
-function openEvidence() {
-  if (TRV.figure || TRV.still || drawer.open) return;
-  clock.pause();
-  previousFocus = document.activeElement;
-  drawer.hidden = false;
-  drawer.showModal();
-  axiomMeasurement ??= showAxiomProvenance();
+// Copy only the evidence boxes, preserving the publisher's pinned links.
+function copyBox(box) {
+  const copy = box.cloneNode(true);
+  copy.removeAttribute('id');
+  for (const child of copy.querySelectorAll('[id]')) child.removeAttribute('id');
+  return copy;
 }
+for (const box of $('evidence').querySelectorAll('.lean')) $('drawerBasis').append(copyBox(box));
+for (const box of drawer.querySelectorAll('[data-featured]')) $('evidence').append(copyBox(box));
 
-function closeEvidence() {
-  drawer.close();
-  drawer.hidden = true;
-  previousFocus?.focus({ preventScroll: true });
+const theory = TRV.drawer({ drawer, open: $('infoBtn'), close: $('closeInfo') });
+const appEl = $('app');
+function syncDrawerModal() {
+  if (!drawer.hidden) {
+    appEl.inert = true;
+    appEl.setAttribute('aria-hidden', 'true');
+    clock.pause();
+    axiomMeasurement ??= showAxiomProvenance();
+  } else {
+    // TRV.drawer first tries to focus the opener while its parent is still inert.
+    const wasInert = appEl.inert;
+    appEl.inert = false;
+    appEl.removeAttribute('aria-hidden');
+    if (wasInert) $('infoBtn').focus({ preventScroll: true });
+  }
 }
-$('infoBtn').addEventListener('click', openEvidence);
-$('closeInfo').addEventListener('click', closeEvidence);
-drawer.addEventListener('cancel', event => {
-  event.preventDefault();
-  closeEvidence();
+new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+drawer.addEventListener('keydown', event => {
+  event.stopPropagation();
+  if (event.key.toLowerCase() === 'e') theory.close();
 });
-drawer.addEventListener('click', event => { if (event.target === drawer) closeEvidence(); });
-kit.keys({ e: openEvidence });
+document.addEventListener('keydown', event => {
+  if (drawer.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const targets = [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+    .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+      el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+  const first = targets[0], last = targets.at(-1), active = document.activeElement;
+  if (!targets.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+  if (!drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}, true);
+kit.keys({ e: () => { if (!TRV.figure && !TRV.still) theory.open(); } });
 
 buildMatrix();
 TRV.onLang(buildMatrix);

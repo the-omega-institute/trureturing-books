@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { openStill, session, settle, solidPixels, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
+const { screen } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const BOOK = 'quantum-geometry';
 const ID = 'fractal-homoiconic-ca-vs-classical-ca-rule110-sandbox';
 const presets = [
@@ -150,8 +152,25 @@ async function evidence(page, tag, expected = true) {
   equal(tag + ' gates all eight axiom-free badges and the commit disclosure on the frozen lock',
     [await drawer.locator('#axiomProvenance').isVisible(), await drawer.locator('.axiom-badge:visible').count(), new Set(linkedCommits).size, commit],
     [expected, expected ? 8 : 0, 1, expected ? linkedCommits[0] : '']);
+  const appState = () => page.locator('#app').evaluate(el => [el.inert, el.getAttribute('aria-hidden')]);
+  equal(tag + ' makes the background inert and hidden', await appState(), [true, 'true']);
+  check(tag + ' opens a centered modal dialog', await page.evaluate(() => {
+    const sheet = document.querySelector('div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]');
+    if (!sheet?.checkVisibility()) return false;
+    const r = sheet.getBoundingClientRect();
+    return Math.abs(r.left + r.right - innerWidth) <= 2 && Math.abs(r.top + r.bottom - innerHeight) <= 2;
+  }));
+  const focused = element => element.evaluate(el => document.activeElement === el);
+  const close = page.locator('#drawer #closeInfo');
+  check(tag + ' focuses Close on opening', await focused(close));
+  await page.keyboard.press('Shift+Tab');
+  check(tag + ' Shift+Tab wraps to the last visible drawer link', await focused(page.locator('#drawer a[href]:visible').last()));
+  await page.keyboard.press('Tab');
+  check(tag + ' Tab wraps back to Close', await focused(close));
   await page.keyboard.press('Escape');
-  equal(tag + ' closes evidence and restores focus', await page.locator('#infoBtn').evaluate(b => document.activeElement === b), true);
+  equal(tag + ' Escape closes the drawer and restores the app and opener focus',
+    [await page.locator('#drawer').isHidden(), ...await appState(), await focused(page.locator('#infoBtn'))],
+    [true, false, null, true]);
 }
 
 async function solidCheck(page, tag) {
@@ -258,11 +277,19 @@ async function pickNode(page, tag, target, touch) {
   await settle(page);
   const point = await page.evaluate(id => {
     const [x, y] = FRACTAL_CA_DEBUG.state.geo[id];
-    const stage = TRV.solids[0].el.querySelector('#cv').getBoundingClientRect();
+    const stage = document.querySelector('#cv').getBoundingClientRect();
     return [stage.left + x, stage.top + y];
   }, target);
-  if (touch) await page.touchscreen.tap(...point);
-  else await page.mouse.click(...point);
+  if (touch) {
+    // T.open installs slow frames but does not expose hasTouch for touchscreen.tap.
+    const input = await page.context().newCDPSession(page);
+    try {
+      await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: point[0], y: point[1] }] });
+      await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } finally {
+      await input.detach();
+    }
+  } else await page.mouse.click(...point);
   await settle(page);
   const selected = await state(page);
   equal(tag + ' ray-picks a real 3D universe node', [selected.universe, selected.tick], [target, 0]);
@@ -376,10 +403,12 @@ async function exerciseControls(page, lang, size, touch) {
   equal(tag + ' keeps the selected universe when toggling back to 23 Eden states',
     [(await state(page)).universe, await read(page, 'eden')], [37, '23']);
 
-  await page.locator('#tour [data-tour="next"]').click();
+  if (touch) await page.locator('#tour [data-tour="next"]').click();
+  else await card(page, 3);
   await settle(page);
   equal(tag + ' tours forward to the reversible card', (await state(page)).preset, presets[3]);
-  await page.locator('#tour [data-tour="next"]').click();
+  if (touch) await page.locator('#tour [data-tour="next"]').click();
+  else await card(page, 4);
   await settle(page);
   equal(tag + ' tours forward to the interactive four-by-five matrix',
     [(await state(page)).preset, await page.locator('#matrix button').count()], [presets[4], 20]);
@@ -428,17 +457,41 @@ try {
   const page = await T.goto(BOOK, ID, '?lang=en');
   await settle(page);
   await verifyModels(page);
+  equal('The root uses the shared screen colors', await page.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    const keys = ['void', 'stage', 'panel-solid', 'sheet', 'ink', 'dim', 'cyan', 'magenta', 'amber', 'ok', 'warn', 'violet', 'sigma'];
+    return keys.filter(key => root.getPropertyValue('--tr-' + key).trim() !== tokens[key]);
+  }, screen), []);
+  equal('The lab has the required header, controls, stage and readouts', await page.evaluate(() => [
+    '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.langs [data-lang-set="zh"] .zh',
+    'aside.col.deck #presets', '#stage .scan', '#stage .vig', '#tour', 'aside.col.side dl.ro',
+  ].filter(selector => !document.querySelector(selector))), []);
+  equal('The stage has four corner brackets', await page.locator('#stage .bracket').count(), 4);
+  check('The sidebar shows evidence', await page.locator('aside.col.side .lean:visible').count() > 0);
+  check('The lab is in standalone mode', await page.evaluate(() => !TRV.embed));
+  equal('The standalone lab has exactly one #infoBtn', await page.locator('[id="infoBtn"]').count(), 1);
+  equal('The theory button is in the sidebar evidence panel', await page.locator('aside.col.side #evidence #infoBtn').count(), 1);
+  equal('No palette, paper theme or expanded stage', await page.locator('#palette, .tr-paper, #stage.is-expanded').count(), 0);
+  check('The sidebar exposes the evidence tiers and links also available in the theory sheet', await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    const links = [...document.querySelectorAll('.side #evidence [data-lean-gid]')];
+    const sheet = document.querySelector('#drawer[hidden] .sheet[role="dialog"]');
+    return new Set(ids).size === ids.length && links.length > 0 && links.every(a =>
+      a.checkVisibility() && [...sheet.querySelectorAll('[data-lean-gid]')].some(b =>
+        a.dataset.leanGid === b.dataset.leanGid && a.href === b.href)) &&
+      ['num', 'model', 'argued', 'open'].every(tier => document.querySelector('#evidence .lean.' + tier)?.checkVisibility());
+  }));
   await stageFirstChecks(T, BOOK, ID, { solid: true });
   for (const lang of ['zh', 'en']) {
     await compactFigures(lang);
     for (const [size, width, height, touch] of [['desktop', 1440, 900, false], ['mobile', 390, 844, true]]) {
-      const context = await T.browser.newContext({ viewport: { width, height }, hasTouch: touch });
-      const view = await context.newPage();
-      view.on('pageerror', error => T.errors.push(error.message));
-      await T.goto(BOOK, ID, '?lang=' + lang, view);
-      await settle(view);
-      await exerciseControls(view, lang, size, touch);
-      await context.close();
+      const view = await T.open(BOOK, ID, '?lang=' + lang, { viewport: { width, height } });
+      try {
+        await settle(view);
+        await exerciseControls(view, lang, size, touch);
+      } finally {
+        await view.context().close();
+      }
     }
   }
   const unverified = await T.open(BOOK, ID, '?lang=en');

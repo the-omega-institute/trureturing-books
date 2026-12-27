@@ -77,7 +77,7 @@ $$
 \gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
 $$
 
-左端严格递增并取遍实数。比较相位斜率的倒数，得到 $z/|z|=q(\gamma')$，且 $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$。因此这个归一读数在移高后的连续赤道坐标上有精确对应，也会把每个固定高度的 $\delta$ 两种符号合并。若独立知道 $\gamma$，记 $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$。由反正切差角公式，相位降幅为 $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$。上面的原始凯莱平方模则在 $\delta$ 的一阶就有变化。对以归一相位驱动的半角旋子，相位相同会在任意门深下给出相同的末端角分布。若采用零点目录，容许高度还须满足该目录的约束。 [精确相位纤维与门角标定](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+左端严格递增并取遍实数。左、右两端分别是 $q(\gamma')$ 与 $z$ 的相位余切（实部除以虚部）：$z$ 的相位余切为 $\gamma-1/(4\gamma)+\delta^2/\gamma$，而 $q(\gamma')$ 的归一值具有 $\gamma'^2-1/4+i\gamma'$ 的相位，余切为 $\gamma'-1/(4\gamma')$。两者虚部同为正，故 $z/|z|=q(\gamma')$。两侧相减得 $(\gamma'-\gamma)\bigl(1+1/(4\gamma\gamma')\bigr)=\delta^2/\gamma$，即 $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$。因此这个归一读数在移高后的连续赤道坐标上有精确对应，也会把每个固定高度的 $\delta$ 两种符号合并。若独立知道 $\gamma$，记 $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$。由反正切差角公式及 $(\gamma^2-1/4)^2+\gamma^2=(\gamma^2+1/4)^2$，相位降幅精确为 $\theta_0(\gamma)-\theta_\delta(\gamma)=\arctan\!\bigl(\gamma\delta^2/((\gamma^2+1/4)^2+(\gamma^2-1/4)\delta^2)\bigr)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$。上面的原始凯莱平方模则在 $\delta$ 的一阶就有变化。对以归一相位驱动的半角旋子，相位相同会在任意门深下给出相同的末端角分布。若采用零点目录，容许高度还须满足该目录的约束。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/equator-reading-identities.py)核对了这些恒等式。
 
 **四阶凯莱矩与两点判据（手工推导）。** 谱高相位 $q(t)$ 按定义落在单位圆上。若要检验径向偏差，必须保留实际零点的凯莱值 $z_\rho=1-1/\rho$。对所有非平凡零点按重数求和，取四阶权得到
 $$
@@ -91,9 +91,9 @@ $$
 $$
 v^{\mathsf T}T(a)v+\eta\left[c_0(v)+2\sum_{k=1}^L |c_k(v)|\right]\ge0 .
 $$
-误差盒和半正定锥的分离给出对半正定检验矩阵的判据。实 Fejér–Riesz 分解把该矩阵的对角线和化为一个实向量的自相关，得到同一个预算。两点子式可能全部通过，完整记录仍可排除校正。例如 $(1,3/4,-3/4)$ 需要至少 $\eta=1/6$。用 $v=(1,-1,1)$ 得下界，用 $(1/6,-1/6,1/6)$ 校正可达到。 [有限矩的精确噪声界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270521528)
+误差盒和半正定锥的分离给出对半正定检验矩阵 $Y$ 的判据。判据只经由 $Y$ 的各条对角线和进入，而这些和是一个非负余弦多项式的系数。实 Fejér–Riesz 分解把该多项式写成一个实向量 $v$ 的自相关，于是 $Y$ 可换成 $vv^{\mathsf T}$，得到同一个预算。两点子式可能全部通过，完整记录仍可排除校正。例如 $(1,3/4,-3/4)$ 需要至少 $\eta=1/6$。用 $v=(1,-1,1)$ 得下界：$v^{\mathsf T}T(a)v=-3/2$，括号内的预算系数为 $9$。用 $(1/6,-1/6,1/6)$ 校正可达到，校正后的矩阵为 $\tfrac74(I-vv^{\mathsf T}/3)$。完整论证见[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.md)第 2 节。
 
-对固定正预算 $\eta$，可在质量有统一上限的正背景上加入一个合成共轭反射四元组。若离线点为 $1/2-\delta+it$，其中 $0<\delta<1/2$ 固定，固定整数 $r\ge1$，令每个谱点的权为 $[\rho(1-\rho)]^{-r}$。首次不可修复所需的最大滞后为 $(2r/\delta)t^2\log t+O(t^2)$。下界来自噪声可逐滞后抵消整个四元组。上界在相隔约 $\pi t/2$ 的两条滞后中挑出一个外侧相位贡献，超出背景质量和噪声的总预算。四阶差分的情形取 $r=2$。由临界线定理得到的真实正谱截断尾界可以计入观测预算。 [高谱尺度与合成谱复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+对固定正预算 $\eta$，可在质量有统一上限的正背景上加入一个合成共轭反射四元组。若离线点为 $1/2-\delta+it$，其中 $0<\delta<1/2$ 固定，固定整数 $r\ge1$，令每个谱点的权为 $[\rho(1-\rho)]^{-r}$。首次不可修复所需的最大滞后为 $(2r/\delta)t^2\log t+O(t^2)$（手工推导）。下界来自噪声可逐滞后抵消整个四元组。上界在相隔约 $\pi t/2$ 的两条滞后中挑出一个外侧相位贡献，超出背景质量和噪声的总预算。四阶差分的情形取 $r=2$。由临界线定理得到的真实正谱截断尾界可以计入观测预算。[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.md)第 4 节给出完整证明，所用展开式 $\log R=\delta/t^2+O(t^{-4})$、$\arg z=1/t+O(t^{-3})$ 与 $|w|=t^{-2r}(1+O(t^{-2}))$ 由[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.py)在若干高度上数值核对。
 
 **原始李系数上的误差（手工推导）。** 若仪器先读 $\lambda_j$ 再作中心差分，令 $D_r$ 为从原始系数到矩的线性映射。固定 $\lambda_0=0$，负指标按 $\lambda_{-j}=\lambda_j$ 折回。对 $\|e\|_\infty\le\eta$ 的原始误差，证人 $v$ 的修正预算为 $\eta\|D_r^{\mathsf T}d(v)\|_1$，其中 $d(v)=(c_0(v),2c_1(v),\ldots,2c_L(v))$。用这项替换上式的误差项，仍得到精确的半正定修复判据。重叠差分进入同一个原始坐标的贡献先相加，再取绝对值。例如四阶差分、$L=1$ 时，$v=(1,1)$ 对应的原始系数权为 $(2,4,-2)$。矩记录 $(5/8,-7/8)$ 所需的原始系数修正半径恰为 $1/16$，由原始修正 $(1,1,-1)/16$ 达到。
 
@@ -101,13 +101,13 @@ $$
 $$
 T_L(m^{(r+1)})=G^{\mathsf T}T_{L+1}(m^{(r)})G,
 $$
-其中 $G$ 的列为 $e_j-e_{j+1}$。因此在原始系数的最大指标相同、两阶共用可选的原始修正和截断时，高阶判据拒绝半正定修复，低阶判据也会拒绝。提高差分阶数可减小谱尾，同时把低阶矩阵的检验限制到 $G$ 的像。 [共同误差、截断条件和取等复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276428505)
+其中 $G$ 的列为 $e_j-e_{j+1}$。因此在原始系数的最大指标相同、两阶共用可选的原始修正和截断时，高阶判据拒绝半正定修复，低阶判据也会拒绝。提高差分阶数可减小谱尾，同时把低阶矩阵的检验限制到 $G$ 的像。逐零点看，$-(z-1)^2/z=2-z-1/z=1/(\rho(1-\rho))$，故 $m^{(r+1)}_n=2m^{(r)}_n-m^{(r)}_{n+1}-m^{(r)}_{n-1}$，这正是 $G^{\mathsf T}T_{L+1}(m^{(r)})G$ 的条目。由二项式系数的帕斯卡关系，同一恒等式对带噪的原始系数按偶延拓同样成立；而 $G^{\mathsf T}XG$ 保持半正定，由此得到上述蕴含（手工推导，[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.md)第 3 节）。
 
 若合成离轴谱有两个同偏移的四元组，高度分别为 $t,t+b$，其增长项可近乎反相。固定 $\delta$、逐滞后正误差预算和背景质量上界，让 $0\le b\le B$，其中 $B>0$ 固定。四阶权下最坏情形的首次不可修复滞后为
 $$
 \frac{t^2}{\delta}\left(4\log t+\log\log t\right)+O(t^2).
 $$
-取 $b\sim\pi\delta/(4\log t)$，可让两个增长项在目标滞后反相。在此前 $xt^2$ 个滞后，合并的信号至多为 $O(xe^{-\delta x/2})+o(1)$，因而整段较早记录都可在预算内修复。反方向可在相隔 $O(t^2)$ 的两个短窗中寻找载波峰值，其中一个保留至少 $1/\log t$ 阶的增长振幅。若 $b$ 有固定正下界，保留的比例有正常数下界，此时无需额外的 $\log\log t$ 项。 [双四元组的统一界与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276761775)
+取 $b\sim\pi\delta/(4\log t)$，可让两个增长项在目标滞后反相。在此前 $xt^2$ 个滞后，合并的信号至多为 $O(xe^{-\delta x})+o(1)$，因而整段较早记录都可在预算内修复。反方向可在相隔 $O(t^2)$ 的两个短窗中寻找载波峰值，其中一个保留至少 $1/\log t$ 阶的增长振幅。若 $b$ 有固定正下界，保留的比例有正常数下界，此时无需额外的 $\log\log t$ 项。（手工推导；这是下一段 $P=1+z$、$m=1$ 的情形，见[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.md)第 5 节。）
 
 对一串等距高度，把四元组的重数写成固定非零多项式 $P(z)=\sum_j c_jz^j$，其中 $c_j$ 是放在 $t+jb$ 的四元组个数。**手工推导。** 在同一偏移、误差预算和背景质量上界下，对固定 $B>0$ 允许 $0\le b\le B$，最坏首次不可修复滞后为
 $$
@@ -115,7 +115,7 @@ $$
 $$
 其中 $m$ 是 $P$ 在单位圆上的最大根重数。若无单位圆根，则 $m=0$。误差项对允许的 $b$ 和背景一致。
 
-外侧凯莱因子的相角从高度 $t$ 到 $t+b$ 的变化记为 $\Delta$。临界尺度上，增长项的复振幅含有 $P(e^{in\Delta})$。若 $m>0$，调节 $b$ 使目标滞后的相位落在一个 $m$ 重根上，便可在此前足够早的整个前缀内把残差压进预算。若 $m=0$，直接用 $P$ 在单位圆上的有界性。若零阶质量须精确保留，可用等质量的均匀圆周测度代替四元组簇。反方向，若相位步长太小，振幅便留在 $P(1)>0$ 附近。其余间隔可在两个相隔 $O(t^2)$ 的短窗中选一个远离全部根的载波峰值，保留至少 $(\log t)^{-m}$ 阶的振幅。于是 $1+z+z^2$ 有与双四元组相同的一倍 $\log\log t$ 项，而 $(1+z+z^2)^2$ 有两倍。这些离轴簇用于检验有限滞后的分辨代价。由 [@conj-riemann-hypothesis] 确定真实零点的位置，上文的正圆周测度与对各滞后量一致的尾界随之成立。 [根重数、前缀修复及统一上界的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277184702)
+外侧凯莱因子的相角从高度 $t$ 到 $t+b$ 的变化记为 $\Delta$。临界尺度上，增长项的复振幅含有 $P(e^{in\Delta})$。若 $m>0$，调节 $b$ 使目标滞后的相位落在一个 $m$ 重根上，便可在此前足够早的整个前缀内把残差压进预算。若 $m=0$，直接用 $P$ 在单位圆上的有界性。若零阶质量须精确保留，可用等质量的均匀圆周测度代替四元组簇。反方向，若相位步长太小，振幅便留在 $P(1)>0$ 附近。其余间隔可在两个相隔 $O(t^2)$ 的短窗中选一个远离全部根的载波峰值，保留至少 $(\log t)^{-m}$ 阶的振幅。于是 $1+z+z^2$ 有与双四元组相同的一倍 $\log\log t$ 项，而 $(1+z+z^2)^2$ 有两倍。这些离轴簇用于检验有限滞后的分辨代价。由 [@conj-riemann-hypothesis] 确定真实零点的位置，上文的正圆周测度与对各滞后量一致的尾界随之成立。完整证明见[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.md)第 5 节，[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/finite-lag-toeplitz-repair.py)核对了相位步长 $\Delta=-(b/t^2)(1+O(1/t))$ 和上述多项式的单位圆根重数。
 
 同一截面上的欧氏弦长可以直接衡量这次读出的精度。令 $D(t)=t^2+1/4$。将两个 $q$ 的倒数项通分，得到
 
@@ -132,13 +132,13 @@ $
 G_T(d)=\frac{d}{\sqrt{D(2T)D(2T-d)}} .
 $
 
-若复数读数可受欧氏误差至多 $\eta$，所有可行真高度的读数两两相距至多 $2\eta$。取可行高度的最大值与最小值的中点，最坏绝对误差至多为 $\tfrac12G_T^{-1}(\min(2\eta,G_T(T)))$。把达到最大间隔的两个真读数取中点，恰能在同一噪声预算下同时产生这两个真高度，故这也是最优最坏误差。固定 $T$ 并令噪声趋于零，误差首项为 $(4T^2+1/4)\eta$。只允许有限目录内的真高度时，公式改用目录内读数距离不超过 $2\eta$ 的最大高度间隔的一半，估计值仍可取实数。 [误差推导与目录复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7266986544)
+若复数读数可受欧氏误差至多 $\eta$，所有可行真高度的读数两两相距至多 $2\eta$。取可行高度的最大值与最小值的中点，最坏绝对误差至多为 $\tfrac12G_T^{-1}(\min(2\eta,G_T(T)))$。把达到最大间隔的两个真读数取中点，恰能在同一噪声预算下同时产生这两个真高度，故这也是最优最坏误差。固定 $T$ 并令噪声趋于零，误差首项为 $(4T^2+1/4)\eta$。只允许有限目录内的真高度时，公式改用目录内读数距离不超过 $2\eta$ 的最大高度间隔的一半，估计值仍可取实数。（手工推导）
 
-将太极 S 弧的平面中心反演沿此坐标图的两个横向坐标延伸，得到 $(u,w)\mapsto(1-u,-w)$。谱反射 $(u,t)\mapsto(1-u,t)$ 则保留 $w=h(u)q(t)$，所以两种读出相距 $2h(u)$。在赤道上，即使允许从同一正谱高带另选一个高度，两类读出的最小距离也是 $h(1/2)\sqrt{4-C_T^2}$，其中 $C_T=|q(T)-q(2T)|$。这是因为 $|q(t)+q(t')|^2=4-|q(t)-q(t')|^2$，而单调的凯莱幅角在带端点给出最大弦长。两类读出共用一个欧氏误差预算时，半个最小距离恰为能产生共同观测的阈值。 [太极 S 弧中心反演](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2) · [距离推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267347622)
+将太极 S 弧的平面中心反演沿此坐标图的两个横向坐标延伸，得到 $(u,w)\mapsto(1-u,-w)$。谱反射 $(u,t)\mapsto(1-u,t)$ 则保留 $w=h(u)q(t)$，所以两种读出相距 $2h(u)$。在赤道上，即使允许从同一正谱高带另选一个高度，两类读出的最小距离也是 $h(1/2)\sqrt{4-C_T^2}$，其中 $C_T=|q(T)-q(2T)|$。这是因为 $|q(t)+q(t')|^2=4-|q(t)-q(t')|^2$，而单调的凯莱幅角在带端点给出最大弦长。两类读出共用一个欧氏误差预算时，半个最小距离恰为能产生共同观测的阈值。 [太极 S 弧中心反演](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)（手工推导）
 
-若横向只读出对径等价类 $[q]=\{q,-q\}$，两种反射的读出相同。整个紧化谱轴上，每个类把 $t$ 与 $-1/(4t)$ 配成一对，零与无穷远也配成一对。给定正谱高带 $[T,2T]$ 时，每个类至多有一个带内代表。由于 $4D(T)D(2T)-9T^2=(4T^2-1/2)^2$，带内原弦长至多 $2/3$，所以商弦长 $\min(|q(t)-q(t')|,|q(t)+q(t')|)$ 与原弦长处处相等。允许带噪读数取任意复平面对径类时，两个真读数仍在其商弦长至多为 $2\eta$ 时共享观测。因此带内的最优最坏谱高误差保持原式。 [商弦长与误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267387791)
+若横向只读出对径等价类 $[q]=\{q,-q\}$，两种反射的读出相同。整个紧化谱轴上，每个类把 $t$ 与 $-1/(4t)$ 配成一对，零与无穷远也配成一对。给定正谱高带 $[T,2T]$ 时，每个类至多有一个带内代表。由于 $4D(T)D(2T)-9T^2=(4T^2-1/2)^2$，带内原弦长至多 $2/3$，所以商弦长 $\min(|q(t)-q(t')|,|q(t)+q(t')|)$ 与原弦长处处相等。允许带噪读数取任意复平面对径类时，两个真读数仍在其商弦长至多为 $2\eta$ 时共享观测。因此带内的最优最坏谱高误差保持原式。（手工推导；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/equator-reading-identities.py)核对了上述弦长恒等式）
 
-若进一步把 $\arg q(t)=2\arctan(1/(2t))$ 指定为弧面体的步长，当 $t\to\infty$，[§29.5](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-2) 的时间线奇异值渐近于 $1/(2\sqrt2\,t^2)$。这里，谱高误差来自复数读数，时间线误差来自同一标定框架中的两枚旋转矩阵。两项有限估计独立于 AXIOM-Ω。RH 将实际零点的凯莱像放到所用单位圆上，步长指定和共同框架仍是模型条件。 [凯莱步长标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267022581)
+若进一步把 $\arg q(t)=2\arctan(1/(2t))$ 指定为弧面体的步长 $\epsilon$，可以比较 [§29.5.1](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1) 的两枚旋转：由 $A$ 直达 $C$ 的大圆旋转 $X$，以及沿两面墙走两步的乘积 $Y$。两者经四元数共轭作用于 $\mathbb R^4$，分别为 $\hat X=1\oplus X$ 与 $\hat Y=1\oplus Y$，都固定实轴，这条实轴称为时间线。把 $\hat X-I$ 与 $\hat Y-I$ 上下叠成 $8\times4$ 矩阵，其核恰为时间线，最小非零奇异值记为时间线奇异值 $\Gamma$。由于转角为 $\theta$、转轴为 $n$ 的旋转满足 $(R-I)^{\mathsf T}(R-I)=2(1-\cos\theta)(I-nn^{\mathsf T})$，$\Gamma^2$ 是 $x^2-(\alpha+\beta)x+\alpha\beta\sin^2\psi=0$ 的较小根，其中 $\alpha=2\sin^2\epsilon$，$\beta=4(1-\cos^4(\epsilon/2))$，$\psi$ 为两转轴的夹角，$\sin^2\psi=2\sin^2(\epsilon/2)/\bigl((1+\cos^2\epsilon)(1+\cos^2(\epsilon/2))\bigr)$。于是 $\Gamma\sim\epsilon^2/(2\sqrt2)$；而 $\epsilon\sim1/t$，故当 $t\to\infty$，时间线奇异值渐近于 $1/(2\sqrt2\,t^2)$（手工推导，[证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/time-line-singular-value.md)与[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a6043f1870e8521a5e7f219afd6197e3cbeed288/experiments/quantum-geometry/appendix-j-s07-and-ch31-s09-notes/time-line-singular-value.py)）。这里，谱高误差来自复数读数，时间线误差来自同一标定框架中的两枚旋转矩阵。两项有限估计独立于 AXIOM-Ω。RH 将实际零点的凯莱像放到所用单位圆上，步长指定和共同框架仍是模型条件。
 
 两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
 
@@ -328,10 +328,10 @@ $$
 
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 
-如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨正定、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
+如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨半正定判据、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
 
 ::: {.theorem #thm-ch31-arc-rh-critical-adelic-explicit-anchors title="完备 ξ 读数反射与端点值、凯莱单位圆中线与幂和托普利茨圆周判据、无条件积分显式公式与 RH 平方根幂次门槛、有理阿代尔乘积公式及黎曼猜想与狄利克雷 GRH 定理组" lean="D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta D5/S3/Zeros/CompletedZeta.xi_reading_reflection D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
-在完备黎曼 $\xi$ 函数、凯莱中线几何、积分显式公式、有理数阿代尔嵌入、托普利茨矩阵正定与狄利克雷 $L$ 函数零点框架下，以下五组十项冻结命题严格成立：
+在完备黎曼 $\xi$ 函数、凯莱中线几何、积分显式公式、有理数阿代尔嵌入、托普利茨矩阵半正定与狄利克雷 $L$ 函数零点框架下，以下五组十项冻结命题严格成立：
 
 1. **完备 $\xi$ 读数展开、全平面反射对称与两极有理端点值**（[`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta)、[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)、[`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）：对一切满足 $s \neq 0$ 且 $s \neq 1$ 的 $s \in \mathbb{C}$，$\operatorname{xiReading}(s) = \frac{1}{2}s(s - 1)\operatorname{completedZetaReading}(s)$；对一切 $s \in \mathbb{C}$ 恒有 $\operatorname{xiReading}(1 - s) = \operatorname{xiReading}(s)$；且两端点精确取有理值 $\operatorname{xiReading}(0) = \frac{1}{2}$ 与 $\operatorname{xiReading}(1) = \frac{1}{2}$；
 
@@ -371,7 +371,7 @@ $$
 
 在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
 
-八分球地址给出了一个可精确核验的正系数模型。给长度 $L$ 的地址 $w$ 赋权 $D(w)^{-t}$，其中 $t\ge0$，$D(w)$ 是三个本原列的格指数。将同层权重全部记在整数 $n=4^L$ 上，其余系数取零。每层的三个角分支保持指数，一个中心分支使指数加倍，故 $a_{4^L}=(3+2^{-t})^L$。在收敛半平面，狄利克雷级数为 $1/[1-(3+2^{-t})4^{-s}]$，实收敛横坐标 $\log_4(3+2^{-t})$ 处确有简单极点。这个地址模型同时满足系数非负和整数格体积下界，横坐标严格大于 $1/2$。实际素数余项的半平面控制还用到上文的单侧估计。[地址系数与极点计算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
+八分球地址给出了一个可精确核验的正系数模型。给长度 $L$ 的地址 $w$ 赋权 $D(w)^{-t}$，其中 $t\ge0$，$D(w)$ 是三个本原列的格指数。将同层权重全部记在整数 $n=4^L$ 上，其余系数取零。每层的三个角分支保持指数，一个中心分支使指数加倍，故 $a_{4^L}=(3+2^{-t})^L$。在收敛半平面，狄利克雷级数为 $1/[1-(3+2^{-t})4^{-s}]$，实收敛横坐标 $\log_4(3+2^{-t})$ 处确有简单极点。这个地址模型同时满足系数非负和整数格体积下界，横坐标严格大于 $1/2$。实际素数余项的半平面控制还用到上文的单侧估计。（手工推导：[§30.7.3](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3) 给出中心胞次数为 $k$ 的地址有 $\binom{L}{k}3^{L-k}$ 个、格指数为 $2^k$，由二项式定理 $\sum_k\binom{L}{k}3^{L-k}2^{-kt}=(3+2^{-t})^L$；因 $3+2^{-t}>2$，横坐标大于 $1/2$。）
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
 **朗道单侧正性斜坡平滑核对比平直阶跃与菱形 $90^\circ$ 折角实验卡（`landau-ramp-smoothing-vs-diamond-crease`）。** 左台并置半透明品红色外切光锥小菱形 $\diamondsuit$ 在 `u = 1/2` 处的品红色 $90^\circ$ 折角环（$\Delta w' = -2$）与紫色极小圆弧体 $\mathcal{B}_\Omega$ 的青色光滑腰环（$\Delta w' = 0$），右板对照品红色阶跃虚线 $1[t \ge 1]$、青色连续斜坡 $(t - 1)_+$ 与墨色插值核；将琥珀色手柄由 $\lambda = 0$ 推至 $\lambda = 1$，折角斜率跳变 $-2(1-\lambda)$ 与 $t = 1$ 处品红色尖刺高 $1 - \lambda$ 同步归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。

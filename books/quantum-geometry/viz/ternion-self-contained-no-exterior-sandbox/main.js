@@ -1,4 +1,4 @@
-/* TERNION//NO-EXTERIOR · 自包含三元数与“至大无外”沙盘 · The self-contained ternion and nothing outside (Chapter 39, §39.4)
+/* TERNION//NO-EXTERIOR · 三元数的场、波、粒读法与“没有之外”的条件 · Field, wave and particle readings and the conditions for no exterior (Chapter 39, §39.4)
    World (kit.solid): z up. The ternion 𝕋₃ ≅ S³(1) ⊂ ℝ⁴ seen from its centre point (1, 0, 0, 0): a point
    q = (x₀, x₁, x₂, x₃) is drawn at LC + (x₁, x₂, x₃) when x₀ ≥ 0 (the left ball B_in, the hemisphere around the centre)
    and at RC + (−x₁, x₂, x₃) when x₀ < 0 (the right ball B_out, around the antipode, mirrored in x so that the two balls

@@ -1,6 +1,7 @@
 'use strict';
 const { kit, L, palette: P } = window.TRV;
 const $ = id => document.getElementById(id);
+const stops = $('stops');
 const stage = $('stage'), handle = $('stageHandle');
 const indices = n => Array.from({ length: n }, (_, i) => i);
 const words = indices(64);
@@ -186,7 +187,7 @@ let band = { top: 0, bottom: 0 };
 function measure() {
   const above = $('caption').parentElement, below = $('legend').parentElement;
   band = TRV.thumbMode ? { top: 0, bottom: sc.H } :
-    { top: above.offsetTop + above.offsetHeight, bottom: below.offsetTop };
+    { top: Math.max(above.offsetTop + above.offsetHeight, stops.offsetTop + stops.offsetHeight), bottom: below.offsetTop };
   stage.style.setProperty('--above', band.top + 'px');
   stage.style.setProperty('--below', sc.H - band.bottom + 'px');
 }
@@ -290,7 +291,8 @@ function cube() {
     }
   }
   // Draw the 64 polyhedra as one mesh. Shade by the z digit.
-  const layers = ['#544494', '#6958ba', '#8170e0', P.violet];
+  const layers = [0.55, 0.7, 0.85, 1].map(light =>
+    'rgb(' + TRV.rgb.violet.map(c => Math.round(255 * c * light)).join(',') + ')');
   blocks(lattice.map((p, w) => [p, nodes.has(w) ? 0.21 : 0.19,
     nodes.get(w) || (probeMode && (w === 0 || w === 21) ? P.sigma : layers[w >> 4])]), at);
   // Lift each route along the sightline so the inner states remain readable.
@@ -429,7 +431,7 @@ function trend() {
   }
 }
 function update() {
-  for (const b of $('stops').querySelectorAll('[data-compare]:not([hidden]) button:not(#swap)')) {
+  for (const b of stops.querySelectorAll('[data-compare]:not([hidden]) button:not(#swap)')) {
     b.setAttribute('aria-pressed', b.dataset.pair ? b.dataset.pair === [h2, h1].join(',') : +b.dataset.tick === n);
   }
   $('tick').value = $('slider').value = n;
@@ -450,6 +452,7 @@ function update() {
 
 const paint = kit.painter(() => {
   trend();
+  TRV.hudFit();
   sc.begin();
   measure();
   const anchor = card === RANK ? pyramid() : card === DUAL ? dual() : cube();
@@ -457,12 +460,12 @@ const paint = kit.painter(() => {
   // The dark rim separates amber and cyan at antialiased edges.
   const [x, y, depth] = sc.p(anchor);
   const marker = add(anchor, scale(sc.facing(), 4 - depth));
-  sc.ring(marker, { color: '#20174c', r: 13 });
+  sc.ring(marker, { color: P.void, r: 13 });
   sc.bead(marker, { key: 'active', color: P.amber, r: 10, glow: 0.1 });
   handle.style.left = x + 'px';
   handle.style.top = y + 'px';
   sc.end();
-}, [stage, $('trend'), $('caption').parentElement, $('legend').parentElement]);
+}, [stage, stops, $('trend'), $('caption').parentElement, $('legend').parentElement]);
 const sc = kit.solid(stage, { canvas: $('cv'), onChange: paint });
 // kit.solid inserts its WebGL canvas as a child of the stage and removes it
 // when the context rests. Name the canvas that shows and hide the other.
@@ -533,7 +536,7 @@ const cards = kit.cards($('presets'), {
     clock.pause();
     card = id;
     const p = presets[id];
-    for (const group of $('stops').children) group.hidden = p.stop !== group.dataset.compare;
+    for (const group of stops.children) group.hidden = p.stop !== group.dataset.compare;
     h2 = rotor;
     h1 = card === RANK ? 104 : absorber;
     const play = !TRV.still && !TRV.reduceMotion && (!opening || TRV.figure);
@@ -551,7 +554,7 @@ const cards = kit.cards($('presets'), {
     opening = false;
   },
 });
-$('stops').onclick = event => {
+stops.onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
   clock.pause();
@@ -619,22 +622,42 @@ stage.addEventListener('keydown', e => {
 });
 
 const drawer = $('drawer');
-$('infoBtn').onclick = () => {
-  clock.pause();
-  drawer.hidden = false;
-  drawer.showModal();
-};
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-  $('infoBtn').focus({ preventScroll: true });
+const info = $('infoBtn');
+info.addEventListener('click', () => clock.pause());
+TRV.drawer({ drawer, open: info, close: $('close') });
+// The open drawer is a modal dialog. The page behind it is inert and Tab stays inside the sheet.
+const appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawer.hidden) { appEl.inert = true; appEl.setAttribute('aria-hidden', 'true'); return; }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, which has no effect. Repeat it now.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawer.contains(active))) info.focus();
 }
-$('close').onclick = closeDrawer;
-drawer.onkeydown = e => e.stopPropagation();
-drawer.onclick = e => { if (e.target === drawer) closeDrawer(); };
-drawer.oncancel = e => { e.preventDefault(); closeDrawer(); };
+new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', e => {
+  if (drawer.hidden || e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  // Links in the inactive language have no client rects.
+  const list = [...drawer.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!list.length) { e.preventDefault(); $('close').focus(); return; }
+  const first = list[0], last = list[list.length - 1], active = document.activeElement;
+  if (e.shiftKey && (active === first || !drawer.contains(active))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (active === last || !drawer.contains(active))) { e.preventDefault(); first.focus(); }
+}, true);
+function copyEvidence() {
+  const copy = drawer.querySelector('.drawer-evidence');
+  copy.replaceChildren(...Array.from($('evidence').querySelectorAll('.lean'), box => box.cloneNode(true)));
+  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');
+}
 TRV.onLang(localize);
+TRV.onLang(copyEvidence);
 cards.pick(cards.initial(COMPOSE));
+copyEvidence();
 window.TRV_THUMB = async () => { await kit.ready(); paint.now(); };
 window.CLOSED_4096_DEBUG = Object.freeze({
   get state() { return { card, n, h1, h2, t: clock.t, playing: clock.playing }; },

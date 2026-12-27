@@ -186,8 +186,8 @@ section: "第五卷"
 <div class="body">
   <h2 class="t">有限算术视界与<em>阿代尔乘积闭合</em></h2>
   <p class="lead">有限连分数把逼近写成逐步可核对的证书。素数逃逸则从任意有限清单之外构造见证。</p>
-  <TheoremCard class="compact mt" label="定理13.3" title="欧几里得素数逃逸" cite="thm-ch13-euclid-prime-escape" gid="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape">
-    <p>设 <Tex t="s" /> 是乘积 <Tex t="P>0" /> 的有限自然数列表。存在素数 <Tex t="p" />，使 <Tex t="p\mid(P+1)" /> 且 <Tex t="p\notin s" />。</p>
+  <TheoremCard class="compact mt" label="定理13.3" title="欧几里得素数逃逸" cite="thm-ch13-euclid-prime-escape" gid="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos">
+    <p>设有限自然数列表 <Tex t="s" /> 的乘积为 <Tex t="P" />。存在素数 <Tex t="p" /> 使 <Tex t="p\mid(P+1)" /> 且 <Tex t="p\notin s" />，当且仅当 <Tex t="P>0" />。</p>
   </TheoremCard>
   <div class="card mt">
     <h4>阿代尔乘积 · 第 14 章</h4>
@@ -236,10 +236,10 @@ layout: cover
 
 <h2 class="t">空内核<em>审计</em></h2>
 <p class="sm muted">审计器在全新空内核中重放选定的严格库导入闭包，并逐条检查传递公理。</p>
-<p class="sm mt-s">附录 A.3 的 127 条 D5 定理经过双端编译对照。各声明行的 <code>strict_omega.axioms</code> 给出严格端公理，<code>axioms</code> 给出官方端公理。</p>
+<p class="sm mt-s">附录 A.3 所列的 D5 定理都经过双端编译对照。各声明行的 <code>strict_omega.axioms</code> 给出严格端公理，<code>axioms</code> 给出官方端公理。</p>
 <p class="sm mt-s"><code>OmegaShadowBridge</code> 将核心构造单向接到经典实数层。</p>
 <p class="sm mt-s"><b>四座 3D 交互实验室</b> · <a :href="readingLink('viz/omega-math-workbench/')">OMEGA//LAB</a> · <a :href="readingLink('viz/ternion-cayley-lab/')">OMEGA//SPIN</a> · <a :href="readingLink('viz/dfinite-algebraic-schur-lab/')">OMEGA//JET</a> · <a :href="readingLink('viz/adelic-arithmetic-observer-lab/')">OMEGA//ARC</a></p>
-<p class="sm mt-s"><b>阅读路线</b> · <a :href="readingLink('zh/ch01-axiom-omega-and-cic.html')">第 1 章 基础</a> · <a :href="readingLink('zh/ch18-zero-axiom-kernel-and-shadow-bridge.html')">第 18 章 审计</a> · <a :href="readingLink('zh/coda.html')">终章 六卷对照</a> · 19 幅双语静态图 · <a :href="readingLink('zh/appendix-a.html')">附录 A 冻结索引</a> · <a :href="readingLink('zh/appendix-b.html')">附录 B 证据总账</a></p>
+<p class="sm mt-s"><b>阅读路线</b> · <a :href="readingLink('zh/ch01-axiom-omega-and-cic.html')">第 1 章 基础</a> · <a :href="readingLink('zh/ch18-zero-axiom-kernel-and-shadow-bridge.html')">第 18 章 审计</a> · <a :href="readingLink('zh/coda.html')">终章 六卷对照</a> · 25 幅双语静态图 · <a :href="readingLink('zh/appendix-a.html')">附录 A 冻结索引</a> · <a :href="readingLink('zh/appendix-b.html')">附录 B 证据总账</a></p>
 
 <script setup>
 import { useNav } from '@slidev/client'

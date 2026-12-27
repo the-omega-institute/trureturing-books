@@ -262,7 +262,7 @@ $$
 3. **[§31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md)**：导出零 $\epsilon^2$ 截断双壳恒等式 $\Delta_\epsilon^{\mathrm{HB}} \equiv \epsilon\frac{\partial}{\partial u}\lvert\xi\rvert^2$，锁定埃尔米特—比勒径向单调与模散射无极点带；
 4. **[§31.4](ch39-s31-real-error-axis-and-prime-adelic-closure.md)**：揭破平直实数轴切空间误差放大律 $1 + x^2 = \frac{1}{\kappa}$，以素数超度量回收镜守住阿代尔总模长 $\lvert x\rvert_\infty\prod_p\lvert x\rvert_p = 1$；
 5. **[§31.5](ch39-s32-holographic-arc-manifold-and-solenoid-unity.md)**：在全息圆弧流形与阿代尔螺线管 $\mathcal{M}_\Omega$ 上光滑统一加、除、乘三维李流与无折角素数闭合环；
-6. **[§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md)**：以二阶三元吻合球冠配 $\sigma \equiv \frac{1}{2}$ 托普利茨正定谱胶，完成黎曼 1854 流形演说与 1859 临界线通信的双璧合龙；
+6. **[§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md)**：以二阶三元吻合球冠配 $\sigma \equiv \frac{1}{2}$ 托普利茨半正定谱胶，完成黎曼 1854 流形演说与 1859 临界线通信的双璧合龙；
 7. **[§31.7](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)**：破译素数正交硬件寄存器与零点全局暗态驻波对偶，确立梅滕斯熵流、三元球哈尔等分布与去 $\pi$ 绕相圈数双均匀律；
 8. **[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)**：证伪固定单周期合数墙，建立素数阶乘轮平方视界零误差律、有理游标分辨率与 $\varepsilon_{\mathrm{self}}$ 有限寄存器封顶；
 9. **[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)**：建立极小圆弧时空体 $\mathcal{B}_\Omega$ 与临界线的 `0 · 1/2 · 1` 同构及 $X = 64,\; m_* = 8$ 平方根拉锯平衡与离轴撕裂审计；

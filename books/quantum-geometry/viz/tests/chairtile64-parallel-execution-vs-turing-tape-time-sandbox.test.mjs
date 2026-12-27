@@ -1,6 +1,68 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { resolveBook, vizCitations } from '../../../../tools/node/viz-common.mjs';
+import { resolveBook, vizCitations, TOKENS_JSON } from '../../../../tools/node/viz-common.mjs';
 import { openStill, playsAfter, session, settle, solidPixels, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+
+async function shellChecks() {
+  await settle(page);
+  const { screen } = JSON.parse(readFileSync(TOKENS_JSON, 'utf8'));
+  const shell = await page.evaluate(tokens => {
+    const css = getComputedStyle(document.documentElement);
+    const required = [
+      '.app.lab > header.top', '.app.lab > aside.col.deck', '.app.lab > main.center',
+      '.app.lab > aside.col.side', '.app.lab > footer.rail',
+      '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+      '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+      '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+      '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+    ];
+    const evidence = [...document.querySelectorAll('aside.col.side #evidence .lean')];
+    return {
+      mismatches: Object.keys(tokens).filter(key => css.getPropertyValue('--tr-' + key).trim() !== tokens[key]),
+      missing: required.filter(selector => !document.querySelector(selector)),
+      standalone: !TRV.embed,
+      infoButtonCount: document.querySelectorAll('[id="infoBtn"]').length,
+      sideInfoButtonCount: document.querySelectorAll('aside.col.side #evidence #infoBtn').length,
+      forbidden: document.querySelectorAll('#stage.is-expanded, #palette, .tr-paper').length,
+      visible: evidence.length > 0 && evidence.every(el => {
+        const style = getComputedStyle(el);
+        return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+      })
+    };
+  }, screen);
+  check('All 22 screen tokens match the theme', Object.keys(screen).length === 22 && !shell.mismatches.length, shell.mismatches.join(', '));
+  check('The canonical lab shell is complete', !shell.missing.length, shell.missing.join(', '));
+  if (shell.standalone) {
+    check('The standalone lab has exactly one #infoBtn in the sidebar evidence',
+      shell.infoButtonCount === 1 && shell.sideInfoButtonCount === 1,
+      'infoBtn=' + shell.infoButtonCount + ', side=' + shell.sideInfoButtonCount);
+  }
+  check('No expanded stage, palette or paper layer', shell.forbidden === 0);
+  check('All sidebar evidence boxes are visible', shell.visible);
+
+  await page.locator('#infoBtn').click();
+  check('The drawer opens with the lab inert', await page.evaluate(() => {
+    const app = document.querySelector('#app');
+    return !document.querySelector('#drawer').hidden && app.inert && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement === document.querySelector('#closeInfo');
+  }));
+  check('The sheet is centered on both axes and at most 760 px wide plus borders', await page.locator('.drawer .sheet').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 && r.width > 0 && r.width <= 760 + 2;
+  }));
+  await page.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps to the last visible drawer link', await page.locator('#drawer a[href]:visible').last()
+    .evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  check('Tab wraps to the close button', await page.locator('#closeInfo').evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  check('Escape closes the drawer and restores the lab and opener', await page.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden && !app.inert && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
 
 const BOOK = 'quantum-geometry';
 const ID = 'chairtile64-parallel-execution-vs-turing-tape-time-sandbox';
@@ -300,13 +362,18 @@ async function controlChecks(label, lang) {
   await page.locator('#rew').click();
   equal(label + ' rewind pauses playback', await page.locator('#play').getAttribute('aria-pressed'), 'false');
 
-  const expand = page.locator('#stageHandle');
-  await expand.click();
-  equal(label + ' expands the stage', await expand.getAttribute('aria-expanded'), 'true');
-  await page.keyboard.press('Escape');
-  equal(label + ' collapses the stage', await expand.getAttribute('aria-expanded'), 'false');
   await page.locator('#infoBtn').click();
   const drawer = page.locator('#drawer');
+  check(label + ' theory dialog mirrors visible evidence without duplicate IDs', await page.evaluate(() => {
+    const side = [...document.querySelectorAll('#evidence .lean')];
+    const dialog = document.querySelector('#drawer .sheet[role="dialog"]');
+    const copies = [...dialog.querySelectorAll('#drawerNotes .lean, #drawerEvidence .lean')];
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    return dialog.checkVisibility() && new Set(ids).size === ids.length &&
+      side.length === copies.length && side.every((box, i) => box.checkVisibility() &&
+        box.className === copies[i].className && box.innerText === copies[i].innerText &&
+        box.querySelector('a')?.href === copies[i].querySelector('a')?.href);
+  }));
   const gids = await drawer.locator('[data-lean-gid]').evaluateAll(links => links.map(link => link.dataset.leanGid));
   equal(label + ' evidence drawer groups 22 distinct declarations and the OPEN boundary', [
     await drawer.isVisible(), new Set(gids).size, gids.length,
@@ -351,6 +418,7 @@ async function stillChecks(lang) {
 
 try {
   await T.goto(BOOK, ID, '?lang=en');
+  await shellChecks();
   await exactChecks();
   if (T.results.every(result => result.ok)) {
     const citations = vizCitations(resolveBook(BOOK), ID);

@@ -4,7 +4,7 @@
 
 The very first object handed to us in classical analysis is the open real line $\mathbb{R}$. Familiar as it looks, it carries two structural defects. First, as a ray rotates toward $90^\circ$, its affine slope $t = P/Q$ stretches wildly, magnifying tiny directional changes into runaway numerical amplification. Second, the instant $Q = 0$, the single-number slope crashes into division by zero; the line tears apart at both ends, forcing us to glue on an alien symbol $\infty$ that breaks ordinary arithmetic.
 
-In this chapter we abolish the open real line atop our bare CIC floor and replace one-dimensional scales with the **homogeneous projective line $\mathbb{QP}^1$**. Replacing the single denominator $Q$ with the sum of integer squares $P^2 + Q^2$ makes fidelity $\kappa$, spread $s$, and rational Cayley circle coordinates globally finite, singularity-free, and radical-free. Every one of the six theorems proved in this chapter cites a frozen D5 declaration whose strict record lists `OmegaInit` and `OmegaMath` and reports `strict_omega.axioms: []`.
+In this chapter we abolish the open real line atop our bare CIC floor and replace one-dimensional scales with the **homogeneous projective line $\mathbb{QP}^1$**. Replacing the single denominator $Q$ with the sum of integer squares $P^2 + Q^2$ makes fidelity $\kappa$, spread $s$, and rational Cayley circle coordinates globally finite, singularity-free, and radical-free. Every one of the seven theorems proved in this chapter cites a frozen D5 declaration whose strict record lists `OmegaInit` and `OmegaMath` and reports `strict_omega.axioms: []`.
 
 ## 2.1 From the Open Real Line to the Homogeneous Projective Line $\mathbb{QP}^1$ {#sec-ch02-qp1-construction}
 
@@ -43,10 +43,10 @@ Suppose the slopes and allowed readings are reduced fractions in $[0,1]$ with de
 At the larger finite horizon $M=\lceil z^4\rceil$ with $z=2^{25}+7/16$, exact integer enumeration gives a rational error budget that guarantees distinguishability.
 
 $$
-E=\frac{z^2+(8/5)z}{M^3}.
+E=\frac{z^2+(5/3)z}{M^3}.
 $$
 
-At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. [Finite exclusion proof, integer census and common-reading witness](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
+At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. The finite exclusion and the shared-reading witness are given in [@ex-ch02-finite-fidelity-radius].
 
 For these readouts to belong intrinsically to the projective point $[p : q]$ rather than to an arbitrary representative, the first check is **scale invariance**: rescaling both coordinates by a common nonzero factor must leave the reading unchanged. We begin with positive natural rescaling—a zero-axiom theorem in `OmegaInit`/`OmegaMath` with empty axiom closure:
 
@@ -140,7 +140,7 @@ $$
 Because $p \neq 0$, the squared norm $d := \operatorname{normSq}(p, 0) = p^2$ is a strictly positive natural number. Substituting $q = 0$ directly into the four definitions gives $\kappa(p, 0) = 0/d \equiv 0$, $\operatorname{spread}(p, 0) = p^2/d = d/d \equiv 1$, $\operatorname{cayleyX}(p, 0) = (-p^2)/d \equiv -1$, and $\operatorname{cayleyY}(p, 0) = 0/d \equiv 0$, with no zero denominator ever encountered. The full proof is checked by the Lean kernel.
 :::
 
-Start at $[0 : 1]$, pass $[1 : 1]$ and the antipode $[1 : 0]$, then return through $[-1 : 1]$ to $[0 : 1]$. Homogeneous coordinates keep the readings finite even at the antipode. For any rational unit point $(X,Y)\ne(-1,0)$, take the inverse parameter $p/q=Y/(1+X)$ and clear denominators to get a nonzero integer pair. The point $[1:0]$ supplies $(-1,0)$, so every rational unit point is covered.
+Start at $[0 : 1]$, pass $[1 : 1]$ and the antipode $[1 : 0]$, then return through $[-1 : 1]$ to $[0 : 1]$. Homogeneous coordinates keep the readings finite even at the antipode. For any rational unit point $(X,Y)\ne(-1,0)$, take the inverse parameter $p/q=Y/(1+X)$ and clear denominators to get a nonzero integer pair. The point $[1:0]$ supplies $(-1,0)$, so every rational unit point is covered ([`cayley_surjective`](lean:D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_surjective)).
 
 In the topology inherited from the real circle, $S^1(\mathbb{Q})$ is noncompact (hand derivation). Choose rational $t_n\to\sqrt{2}$, for example $t_n=\lfloor 10^n\sqrt{2}\rfloor/10^n$. The rational Cayley images tend to $(-1/3,2\sqrt{2}/3)$, whose irrational second coordinate puts it outside the rational circle. The real circle is Hausdorff, so a compact subset would be closed. The figure traces the ambient real circle and marks specific anchors with homogeneous readouts.
 
@@ -158,6 +158,36 @@ The table below collects five fundamental projective anchors and their exact rat
 | $[1 : 0]$ | $1$ | $0$ | $1$ | $(-1, 0)$ | Future antipodal pole (taming $\infty$) |
 | $[-1 : 1]$ | $2$ | $1/2$ | $1/2$ | $(0, -1)$ | Southern self-dual mirror of Present |
 
+The table's $\kappa$ uses the single reference $[0:1]$, so $[1:1]$ and $[-1:1]$ both read $\frac{1}{2}$ and cannot be told apart. Does a second reference ray suffice? For two nonzero integer pairs, write the overlap reading as
+
+$$
+\kappa(p,q;r,s)=\frac{(pr+qs)^2}{(p^2+q^2)(r^2+s^2)},
+$$
+
+so that $\kappa(p,q)=\kappa(p,q;0,1)$. Add the reference $[1:1]$, and the second readings of those two rays are $1$ and $0$, which separates them at once. Add instead $[0:2]$, parallel to $[0:1]$: it is the same ray, and both readings are still $\frac{1}{2}$. Add the perpendicular $[1:0]$: since $\kappa(p,q;1,0)=\frac{p^2}{p^2+q^2}=1-\kappa(p,q)$, the second reading is always $1$ minus the first, and $[1:1]$ and $[-1:1]$ again both read $(\frac{1}{2},\frac{1}{2})$.
+
+A second reference suffices as long as it is neither parallel nor perpendicular to the first; the two failures just seen are the only ones:
+
+::: {.theorem #thm-ch02-two-probe-injectivity title="When Two Reference Overlaps Determine a Rational Ray" lean="D5/S3/Quantum/AURICOmega/ProjectiveCircle/TwoProbeOverlap.two_probe_injective_iff"}
+Let $(p,q)$ and $(r,s)$ be two signed integer pairs, neither equal to $(0,0)$. The following are equivalent:
+
+1. For any two signed integer pairs $(a,b)$ and $(c,d)$, neither equal to $(0,0)$, if the fractions satisfy
+
+   $$
+   \kappa(a,b;p,q)=\kappa(c,d;p,q)\quad\text{and}\quad\kappa(a,b;r,s)=\kappa(c,d;r,s)
+   $$
+
+   in value, then $ad=cb$; that is, $(a,b)$ and $(c,d)$ are proportional and represent the same rational ray.
+
+2. $ps-qr\ne0$ and $pr+qs\ne0$.
+:::
+
+::: {.proof}
+Two distinct rays have equal readings against $(p,q)$ exactly when they are mirror images in the line through $(p,q)$. If their readings against $(r,s)$ also agree, the mirrors in the two reference lines send the same ray to the same place, which forces the references to be parallel or perpendicular. Conversely, when $ps=qr$ or $pr+qs=0$, the pairs $(p+q,q-p)$ and $(p-q,p+q)$ are not proportional, yet both read $\frac{1}{2}$ against each reference. The full proof is checked by the Lean kernel.
+:::
+
+On the strict side this theorem uses only `OmegaInit` and `OmegaMath`, with axioms `[]`; the official record lists `propext`. Once rays can be distinguished, the next question is how precisely one reference reads a slope.
+
 ### The optimal reference direction for a spread reading {#ou-projective-spread-optimal-reference}
 
 `ARGUED` Let an unknown slope $u$ lie in $[L,U]$ with $1\le L<U$. Relative to a fixed ray at angle $\theta$, its spread reading is $D_\theta(u)=\sin^2(\arctan u-\theta)$. Since $|D_\theta'(u)|\le(1+u^2)^{-1}$, the smallest absolute derivative over the interval is at most $(1+U^2)^{-1}$ for every reference.
@@ -169,7 +199,7 @@ $$
 $$
 The bracket is at least $2u$ because $u\ge1$. The minimum slope derivative is therefore exactly $(1+U^2)^{-1}$, attained at $u=U$.
 
-If a reading has absolute error at most $\delta$, clipping it to the attainable range and inverting gives worst-case slope error at most $(1+U^2)\delta$. Hold the interval fixed and let $\delta\downarrow0$. For any $0<\varepsilon<1$ set $h=2(1-\varepsilon)(1+U^2)\delta$. By the uniform derivative bound on $[U-h,U]$, the two endpoints have readings that differ by at most $2\delta$ for every reference when $\delta$ is sufficiently small. Returning their midpoint at each query makes the two observation histories identical, forcing worst-case error at least $h/2$. Letting $\varepsilon\downarrow0$ gives the exact leading coefficient $1+U^2$. [Optimal rational reference derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353298783)
+If a reading has absolute error at most $\delta$, clipping it to the attainable range and inverting gives worst-case slope error at most $(1+U^2)\delta$. Hold the interval fixed and let $\delta\downarrow0$. For any $0<\varepsilon<1$ set $h=2(1-\varepsilon)(1+U^2)\delta$. By the uniform derivative bound on $[U-h,U]$, the two endpoints have readings that differ by at most $2\delta$ for every reference when $\delta$ is sufficiently small. Returning their midpoint at each query makes the two observation histories identical, forcing worst-case error at least $h/2$. Letting $\varepsilon\downarrow0$ gives the exact leading coefficient $1+U^2$.
 
 ## 2.3 Homogeneous Circle Multiplication, Norm Multiplicativity, and Finite Farey Horizons {#sec-ch02-circle-multiplication}
 
@@ -204,7 +234,7 @@ $$
 Expanding the two squares on the right produces $p_1^2 q_2^2 + q_1^2 p_2^2 + 2p_1 q_1 p_2 q_2$ and $q_1^2 q_2^2 + p_1^2 p_2^2 - 2p_1 q_1 p_2 q_2$. The cross terms $\pm 2p_1 q_1 p_2 q_2$ cancel identically, and the remaining four terms factor as $(p_1^2 + q_1^2)(p_2^2 + q_2^2)$; injectivity of the natural-to-integer embedding transfers the equality directly to `Omega.Nat`. In particular, whenever both input pairs are nonzero, both squared norms are at least $1$, so their product is at least $1$ and the composed pair never vanishes. The full proof is checked by the Lean kernel.
 :::
 
-This single identity turns transcendental angle addition into mental integer arithmetic. Let us verify three concrete cases by hand.
+The Cayley map carries this product to multiplication on the unit circle ([`cayley_compose`](lean:D5/S3/Quantum/AURICOmega/ProjectiveCircle/CayleyGroupLaw.cayley_compose)), so transcendental angle addition becomes mental integer arithmetic. Let us verify three concrete cases by hand.
 
 ::: {.example #ex-ch02-hand-calculations title="Pi-Free Angle Addition, Antipodal Round Trips, and Finite Farey Horizons by Hand (NUM)"}
 1. **Euler's arctangent identity by two integer multiplications**: take $[1 : 2]$ ($\operatorname{normSq} = 5$, Cayley point $(3/5, 4/5)$) and $[1 : 3]$ ($\operatorname{normSq} = 10$, Cayley point $(4/5, 3/5)$). Homogeneous circle multiplication yields
@@ -226,7 +256,7 @@ This single identity turns transcendental angle addition into mental integer ari
 3. **Finite Farey horizon counts**: coupling $\mathbb{QP}^1$ with the precision contract $\varepsilon_{\mathrm{self}} = 1/M$ from [Chapter 1](ch01-axiom-omega-and-cic.md), the horizon $M = 1$ contains exactly the $4$ cardinal anchors $\{[0:1], [1:1], [1:0], [-1:1]\}$, while $M = 2$ contains exactly $8$ coprime points $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$. In general, writing $\Phi(M) = \sum_{j=1}^M \varphi(j)$ for the totient summatory function, $\mathbb{QP}^1_{\le M}$ contains exactly $4\Phi(M)$ rational points—exactly $184$ points at $M = 12$ (`ARGUED`).
 :::
 
-One structure lies behind the first two calculations. Changing the sign of the first coordinate, $[-p:q]$ undoes $[p:q]$, while $[0:1]$ changes nothing. The product $\odot$ therefore makes the whole projective line a commutative group, and the rational Cayley map carries it one-to-one onto multiplication of the rational points of the unit circle. Appendix D supplies [the inverse map, the isomorphism argument and further hand calculations](appendix-d-rational-circle-and-octahedral-cochains.md#sec-om-appd-circle-group). Multiplication itself loses no precision. Ambiguity arises once readings carry an error and are confined to bounded denominators, and the next example finds the error at which it starts.
+One structure lies behind the first two calculations. Changing the sign of the first coordinate, $[-p:q]$ undoes $[p:q]$, while $[0:1]$ changes nothing. The product $\odot$ therefore makes the whole projective line a commutative group, and the rational Cayley map carries it one-to-one onto multiplication of the rational points of the unit circle. Chapter 23 supplies [the inverse map, the isomorphism argument and further hand calculations](ch23-rational-circle-and-octahedral-cochains.md#sec-om-appd-circle-group). Multiplication itself loses no precision. Ambiguity arises once readings carry an error and are confined to bounded denominators, and the next example finds the error at which it starts.
 
 ::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
 Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
@@ -237,15 +267,23 @@ $$
 \kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
 $$
 
-At the lower endpoint below, the difference formula reduces the search to $|ad-bc|=1$ and readings $1-1/q$ with $q\le M$. The exact integer search excludes all candidate pairs at that radius. Two explicit slopes sharing a reading give the upper bound.
+At the lower endpoint below, the difference formula reduces the search to $|ad-bc|=1$ and readings $1-1/q$ with $q\le M$. Take $a<c$, set $\sigma=ad-bc$, $\ell=c-a$, $K=d-b$ and $\delta=M^{-1/4}$, and write the three denominators as $b=M(1-B\delta)$, $d=M(1-D\delta)$, $q=M(1-Q\delta)$. The error bound gives $B+D+Q/2\le5/3+\delta$ and $\ell\delta=B-D+O(\delta)$, so the integer $\varepsilon=\sigma\bigl(K^2-(q-1)\ell^2-2\sigma\ell\bigr)=\ell\delta(B+D-2Q)+O(\delta)$ satisfies $|\varepsilon|\le2$. If $\varepsilon=0$, coprimality forces $\ell=1$ and the error exceeds the bound (hand derivation). The four remaining cases all lie in $5778074\le\ell\le55928527$. Solving $K^2\equiv\varepsilon\sigma\pmod\ell$ and the remaining divisibility conditions for each $\ell$ yields $242$ integer candidates. Only six have denominators in the range allowed by the error bound, and all six have errors above this radius. The exact integer search therefore excludes all candidate pairs. The following two slopes and shared reading give the upper bound.
 
 $$
-\left(1+\frac{31}{20(z+1)}\right)^2
+\begin{aligned}
+t_1&=\frac{1125899934509287}{1267650637648595324605718963767},\qquad
+t_2=\frac{1125899952588949}{1267650658004485186842879520686},\\
+r&=1-\frac{1}{1267650612769174381871473890812}.
+\end{aligned}
+$$
+
+$$
+\left(1+\frac{5}{3(z+1)}\right)^2
 < M^5\rho_M^2
-< \left(1+\frac{18197}{10000z}\right)^2.
+< \left(1+\frac{17292}{10000z}\right)^2.
 $$
 
-This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [Integer exclusion at the stated bound](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [Reproduce the calculation](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
+This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$.
 :::
 
 ::: {.film src="the-line-that-closes"}
@@ -258,12 +296,12 @@ Try testing this singularity-free circle arithmetic live in the interactive card
 **Interactive rational circle closure on $\mathbb{QP}^1$.** Drag the integer sliders for $[P : Q]$ through $[0 : 1]$, $[1 : 1]$, and the antipodal pole $[1 : 0]$ to watch exact fraction arithmetic hold $\kappa(P, Q) + s(P, Q) = 1$ and $X^2 + Y^2 = 1/1$ identically (with $X = \operatorname{cayleyX}(P, Q)$ and $Y = \operatorname{cayleyY}(P, Q)$), with zero division by zero and no square roots; see the proofs in [@thm-ch02-kappa-add-spread], [@thm-ch02-cayley-unit], and [@thm-ch02-antipodal-closure].
 :::
 
-The homogeneous projective circle is already remarkably complete: zero actual infinity, zero transcendentals, zero division by zero, and six zero-axiom theorems locked in the bare kernel. Could we stop here and build all of mathematics and physics on the one-dimensional ring $\mathbb{QP}^1$?
+The homogeneous projective circle is already remarkably complete: zero actual infinity, zero transcendentals, zero division by zero, and seven zero-axiom theorems locked in the bare kernel. Could we stop here and build all of mathematics and physics on the one-dimensional ring $\mathbb{QP}^1$?
 
 The answer is **no**. Look once more at the formula for `projectiveMul`:
 
 ::: {.remark #rem-ch02-abelian-limit title="Why the One-Dimensional Projective Circle Remains Commutative (ARGUED)"}
-Swap $(p_1, q_1)$ and $(p_2, q_2)$ in `projectiveMul`: the first component $p_2 q_1 + q_2 p_1 = p_1 q_2 + q_1 p_2$ is unchanged, and the second component $q_2 q_1 - p_2 p_1 = q_1 q_2 - p_1 p_2$ is unchanged as well. Consequently, defining ternary transport on $\mathbb{QP}^1$ by $[a, b, c] := a \odot \bar{b} \odot c$ (with $\bar{b} = (-p_b, q_b)$) satisfies Laws I and II of `AXIOM-Ω` from [Chapter 1](ch01-axiom-omega-and-cic.md), yet identically obeys $[a, b, c] = [c, b, a]$—**failing Law III's order sensitivity**. A single circle holds only one rotation plane, so operations always commute.
+Swap $(p_1, q_1)$ and $(p_2, q_2)$ in `projectiveMul`: the first component $p_2 q_1 + q_2 p_1 = p_1 q_2 + q_1 p_2$ is unchanged, and the second component $q_2 q_1 - p_2 p_1 = q_1 q_2 - p_1 p_2$ is unchanged as well. Consequently, defining ternary transport on $\mathbb{QP}^1$ by $[a, b, c] := a \odot \bar{b} \odot c$ (with $\bar{b} = (-p_b, q_b)$) and fidelity by $\kappa(a, b) := \kappa(a \odot \bar{b})$ satisfies Laws I and II of `AXIOM-Ω` from [Chapter 1](ch01-axiom-omega-and-cic.md), yet identically obeys $[a, b, c] = [c, b, a]$—**failing Law III's order sensitivity**. A single circle holds only one rotation plane, so operations always commute.
 :::
 
 For order to leave a real geometric difference—so that turning by $A$ then $B$ lands elsewhere than turning by $B$ then $A$—we must leave the one-dimensional circle. Surprisingly, two dimensions cannot twist either: algebraic rigidity locks minimal noncommutativity directly onto three degrees of freedom and canonical homogeneous integer ternions. That is the task of [Chapter 3](ch03-canonical-ternion-manifold.md).

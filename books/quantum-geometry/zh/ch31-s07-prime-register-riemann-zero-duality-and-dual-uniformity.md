@@ -129,7 +129,7 @@ $$
 | **平直坐标系下的失真假象** | 实轴 $x$ 因 $1+x^2$ 拉伸愈发稀疏 $\sim \frac{1}{\ln x}$；裸对数轴 $\ell$ 因体积 $e^\ell$ 指数拥挤 | 线性频率轴 $t$ 忽略 $\Gamma$ 相位加速缠绕而愈发密集，平均间距压缩为 $\sim \frac{2\pi}{\ln(t/2\pi)}$ |
 | **真正严格均匀的内禀标尺** | **梅滕斯熵标尺 $\sum_{p\le X}\frac{\ln p}{p} = \ln X + \mathcal{O}(1)$（斜率 $\mathbf{1}$）** 与 **$S^3$ 结补/哈尔体积** | **去 $\pi$ 绕相圈数 $\tilde{u}_n = \frac{\vartheta(\gamma_n)}{\pi}+\frac{3}{2} = n - S(\gamma_n)$（均值间距 $\langle\Delta u_n\rangle \to \mathbf{1}$）** |
 | **涨落刚性与群论对称测度** | 模 $q$ 互素槽严格 $\frac{1}{\varphi(q)}$ 均分，RH/狄利克雷 GRH 锁死 $\mathcal{O}(\sqrt{X})$ 余项 | 支集 $\lvert\alpha\rvert < 1$ 合于 $\mathrm{U}(N)$ 哈尔 GUE；全支集 $\operatorname{Var}\sim\frac{1}{\pi^2}\ln L$ 仍属**开放问题** |
-| **跨侧全息互锁作用** | 全体素数环叠加反射自对偶并锁定凯莱单位圆正定托普利茨谱胶 | 藤井圆周对一切 $q\neq 1$ 等分布，朗道和 $-\frac{2\pi}{T}\sum\cos(\gamma_n\ln q)$ 唯在 $p^{\pm m}$ 立峰 |
+| **跨侧全息互锁作用** | 全体素数环叠加反射自对偶并锁定凯莱单位圆半正定托普利茨谱胶 | 藤井圆周对一切 $q\neq 1$ 等分布，朗道和 $-\frac{2\pi}{T}\sum\cos(\gamma_n\ln q)$ 唯在 $p^{\pm m}$ 立峰 |
 
 ::: {.viz src="prime-zero-duality-uniformity-sandbox" preset="modular-totient-and-duality-ledger" height="540"}
 **模 $q$ 欧拉互素通道均分与素数—零点全息对偶总账卡（`modular-totient-and-duality-ledger`）。** 切换模数 $q \in \{5, 7, 8, 12\}$ 检视全体 $\varphi(q)$ 条互素同余通道 $a \in (\mathbb{Z}/q\mathbb{Z})^\times$ 如何按有理份额 $\frac{1}{\varphi(q)}$ 等权均分素数流（循环群帕塞瓦尔恒等式、带号素数账本同构与冻结狄利克雷 GRH 列于依据栏），并同台汇总素数硬件寄存器侧与黎曼零点暗态谱侧的六维对偶均匀账本。

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>OMEGA//CLOSED-4096-STAR · 4096 个变换的闭合幺半群与数据—操作同像性</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -23,23 +26,24 @@
   <script src="../assets/kit.js"></script>
 </head>
 <body data-viz-id="closed-4096-transformation-monoid-homoiconicity-sandbox">
-<div class="app lab">
+<div class="app lab" id="app">
   <header class="top">
     <div class="brand">
       <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
-      <h1>OMEGA<span>//</span>CLOSED-4096-STAR</h1>
-      <p class="tagline"><span class="zh">同一个编码，换到乘号另一边，作用就变了。</span><span class="en">Move a code across the star and its role changes.</span></p>
+      <h1 class="logo" data-text="OMEGA//CLOSED-4096-STAR">OMEGA<b>//</b>CLOSED-4096-STAR</h1>
+      <div class="tagline"><span class="zh">4096 个变换的闭合幺半群与数据—操作同像性 · <em>同一个编码，换到乘号另一边，作用就变了。</em></span><span class="en">The closed monoid of 4096 transformations and data–operation homoiconicity · <em>Move a code across the star and its role changes.</em></span></div>
     </div>
     <div class="status">
-      <span>§38.58 / A217</span>
+      <span class="pill hot">§38.58</span><span class="pill">A217</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button data-lang-set="zh" aria-label="简体中文" data-aria-en="Chinese">ZH</button><button data-lang-set="en" aria-label="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-  <aside class="deck" id="rail" aria-label="实验" data-aria-en="Experiments">
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
     <section class="panel sec">
-      <h2><span class="zh">实验</span><span class="en">Experiments</span></h2>
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
       <div class="presets cards" id="presets">
         <button class="preset" data-preset="h2-star-h1-closed-composition-and-role-swap" aria-pressed="false">
           <span class="code">01 / H₂ ⋆ H₁</span><span class="cn zh">交换两个操作</span><span class="cn en">Swap the operations</span>
@@ -59,55 +63,8 @@
       </div>
       <p class="note" id="presetNote"></p>
     </section>
-  </aside>
-  <main class="center">
-    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="64 态变换的三维实验" data-aria-en="3D transformations on 64 states" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
-      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas>
-      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
-      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
-      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
-    </div>
-    <div class="strip" id="trendStrip">
-      <section class="panel">
-        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
-        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
-      </section>
-    </div>
-    <div class="strip" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
-      <div data-compare="compose" hidden>
-        <button data-pair="2730,42">2730 ⋆ 42</button>
-        <button id="swap"><span class="zh">⇄ 交换</span><span class="en">⇄ Swap</span></button>
-        <button data-pair="2730,2730">2730 ⋆ 2730</button>
-      </div>
-      <div data-compare="probe" hidden>
-        <span>H</span>
-        <button data-tick="0">0</button><button data-tick="42">42</button>
-        <button data-tick="1344">1344</button><button data-tick="2730">2730</button><button data-tick="4095">4095</button>
-      </div>
-      <div data-compare="atom" hidden>
-        <span>x</span>
-        <button data-tick="0">0</button><button data-tick="21">21</button>
-        <button data-tick="42">42</button><button data-tick="63">63</button>
-      </div>
-      <div data-compare="rank" hidden>
-        <button data-tick="0">R3 · 2730</button><button data-tick="1">R2 · 1282</button>
-        <button data-tick="2">R1 · 104</button><button data-tick="3">R0 · 42</button>
-      </div>
-      <div data-compare="dual" hidden>
-        <button data-tick="0">2730 ∘ 2730</button><button data-tick="1">42 ⋆ H</button>
-        <button data-tick="2"><span class="zh">接通</span><span class="en">Match</span></button>
-        <button data-tick="3"><span class="zh">反向</span><span class="en">Reverse</span></button>
-      </div>
-    </div>
-    <nav class="tour" id="tour" aria-label="导览" data-aria-en="Experiment tour">
-      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
-      <div class="what"></div>
-      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
-    </nav>
-  </main>
-  <aside class="side">
-    <section class="panel sec" id="evidence">
-      <button class="chip" id="infoBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">原理与依据</span><span class="en">Method and evidence</span></button>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
       <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
       <input type="range" id="slider" min="0">
       <div id="leftControl">
@@ -120,10 +77,78 @@
       </div>
       <p hidden id="controlsHelp"></p>
     </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="64 态变换的三维实验" data-aria-en="3D transformations on 64 states" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="compose" hidden>
+          <button class="chip" data-pair="2730,42">2730 ⋆ 42</button>
+          <button class="chip" id="swap"><span class="zh">⇄ 交换</span><span class="en">⇄ Swap</span></button>
+          <button class="chip" data-pair="2730,2730">2730 ⋆ 2730</button>
+        </div>
+        <div data-compare="probe" hidden>
+          <span>H</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="42">42</button>
+          <button class="chip" data-tick="1344">1344</button><button class="chip" data-tick="2730">2730</button><button class="chip" data-tick="4095">4095</button>
+        </div>
+        <div data-compare="atom" hidden>
+          <span>x</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="21">21</button>
+          <button class="chip" data-tick="42">42</button><button class="chip" data-tick="63">63</button>
+        </div>
+        <div data-compare="rank" hidden>
+          <button class="chip" data-tick="0">R3 · 2730</button><button class="chip" data-tick="1">R2 · 1282</button>
+          <button class="chip" data-tick="2">R1 · 104</button><button class="chip" data-tick="3">R0 · 42</button>
+        </div>
+        <div data-compare="dual" hidden>
+          <button class="chip" data-tick="0">2730 ∘ 2730</button><button class="chip" data-tick="1">42 ⋆ H</button>
+          <button class="chip" data-tick="2"><span class="zh">接通</span><span class="en">Match</span></button>
+          <button class="chip" data-tick="3"><span class="zh">反向</span><span class="en">Reverse</span></button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
     <section class="panel sec">
-      <h2><span class="zh">读数</span><span class="en">Readouts</span> · NUM</h2>
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
       <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p id="counts"></p>
+        <p>1344 = (21, 0)  2730 = 0xAAA = (42, 42)<br>
+          2730 ⋆ 2730 = 4053 = (63, 21)  2730 ⋆ 4053 = 1344<br>
+          2730 ⋆ 42 = 21 ≠ 42 = 42 ⋆ 2730<br>
+          2730 ∘ 2730 = 2730  (63 ← 42) ∘ (42 ← 21) = (63 ← 21)</p>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">数据与操作同像，指求值和复合共用 ⋆。可逆旋转与投影降秩都在同一张表里。这里用像集缩小模拟退相干。</span><span class="en">Homoiconicity here means that evaluation and composition share ⋆. Reversible rotations and rank-lowering projections occupy one table. The shrinking image models decoherence.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">有限集上的全变换在复合下构成幺半群。这里逐轴的仿射形式在代入后保持不变，因此给出一个子幺半群。双侧单位元唯一，因为任意两个单位元的积必须同时等于二者。变换半群参见 Clifford 与 Preston（1961），群胚参见 Brandt（1927），符号表示参见 McCarthy（1960）。</span><span class="en">All maps of a finite set to itself form a monoid under composition. Substitution preserves the affine form on each axis, giving a submonoid. Two two-sided identities must coincide since their product equals both. See Clifford and Preston (1961) on transformation semigroups, Brandt (1927) on groupoids and McCarthy (1960) on symbolic representation.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-closed-4096-quantum-superposition-and-multi-cell-tensor"><span class="ok">OPEN</span><span>
+        <span class="zh">超越 2197 维商表示像的有理幺半群代数内生振幅动力学、与多尺度重整化相容的多原胞耦合及降秩热耗散下界仍待解决。</span><span class="en">Endogenous rational amplitude dynamics beyond the 2197-dimensional quotient image, renormalization-compatible multi-cell coupling, and rank-drop heat bounds remain open.</span>
+      </span></div>
     </section>
   </aside>
   <footer class="rail">
@@ -131,16 +156,17 @@
       <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
       <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
       <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
     </div>
     <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
-    <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
   </footer>
 </div>
-<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
-  <section class="sheet">
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="row">
       <h2 id="drawerTitle"><span class="zh">两种复合律</span><span class="en">Two laws of composition</span> · §38.58 / A217</h2>
-      <button class="chip" id="close" autofocus><span class="zh">关闭</span><span class="en">Close</span></button>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
     </div>
     <p class="lede"><span class="zh">这幅图不是证明。拖动圆环改变选值，拖动画布旋转。每个格点有三条轴，每轴占两位。</span><span class="en">This visualization is not a proof. Drag the ring to change the selection or the canvas to orbit. Each lattice point has three two-bit coordinates.</span></p>
     <ol>
@@ -156,28 +182,13 @@
         r(H₂ ⋆ H₁) = |supp(a₂) ∩ supp(a₁)| ≤ min(r₂, r₁)</li>
       <li><span class="zh">局部群胚把同样的 12 位读作箭头 64y + x = (y ← x)。仅当右箭头的终点等于左箭头的起点时才可连接。64 个对角码 65x 是各自的单位箭头。</span><span class="en">The local groupoid reads the same 12 bits as an arrow 64y + x = (y ← x). The right target must equal the left source. The 64 diagonal codes 65x are local identities.</span></li>
     </ol>
-    <div class="lean num"><span class="ok">NUM</span><div>
-      <p id="counts"></p>
-      <p>1344 = (21, 0)  2730 = 0xAAA = (42, 42)<br>
-        2730 ⋆ 2730 = 4053 = (63, 21)  2730 ⋆ 4053 = 1344<br>
-        2730 ⋆ 42 = 21 ≠ 42 = 42 ⋆ 2730<br>
-        2730 ∘ 2730 = 2730  (63 ← 42) ∘ (42 ← 21) = (63 ← 21)</p>
-    </div></div>
-    <div class="lean model"><span class="ok">MODEL</span><span>
-      <span class="zh">数据与操作同像，指求值和复合共用 ⋆。可逆旋转与投影降秩都在同一张表里。这里用像集缩小模拟退相干。</span><span class="en">Homoiconicity here means that evaluation and composition share ⋆. Reversible rotations and rank-lowering projections occupy one table. The shrinking image models decoherence.</span>
-    </span></div>
-    <div class="lean argued"><span class="ok">ARGUED</span><span>
-      <span class="zh">有限集上的全变换在复合下构成幺半群。这里逐轴的仿射形式在代入后保持不变，因此给出一个子幺半群。双侧单位元唯一，因为任意两个单位元的积必须同时等于二者。变换半群参见 Clifford 与 Preston（1961），群胚参见 Brandt（1927），符号表示参见 McCarthy（1960）。</span><span class="en">All maps of a finite set to itself form a monoid under composition. Substitution preserves the affine form on each axis, giving a submonoid. Two two-sided identities must coincide since their product equals both. See Clifford and Preston (1961) on transformation semigroups, Brandt (1927) on groupoids and McCarthy (1960) on symbolic representation.</span>
-    </span></div>
-    <div class="lean open" id="prob-ch38-closed-4096-quantum-superposition-and-multi-cell-tensor"><span class="ok">OPEN</span><span>
-      <span class="zh">超越 2197 维商表示像的有理幺半群代数内生振幅动力学、与多尺度重整化相容的多原胞耦合及降秩热耗散下界仍待解决。</span><span class="en">Endogenous rational amplitude dynamics beyond the 2197-dimensional quotient image, renormalization-compatible multi-cell coupling, and rank-drop heat bounds remain open.</span>
-    </span></div>
+    <div class="drawer-evidence"></div>
     <footer>
       <span class="zh"><a target="_top" href="../../zh/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.html#sec-ch38-closed-4096-transformation-monoid-and-data-operation-homoiconicity">§38.58 · 闭合 4096 变换代数</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">附录 A.3 · 原始命题总账</a></span>
       <span class="en"><a target="_top" href="../../en/ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.html#sec-ch38-closed-4096-transformation-monoid-and-data-operation-homoiconicity">§38.58 · Closed 4096 monoid</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">Appendix A.3 · Verbatim ledger</a></span>
     </footer>
-  </section>
-</dialog>
+  </div>
+</div>
 <script src="main.js"></script>
 </body>
 </html>

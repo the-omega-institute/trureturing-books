@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { openStill, session, settle, solidPixels, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
+const { screen } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const BOOK = 'quantum-geometry';
 const ID = 'imperative-to-oqr64-spatial-compiler-sandbox';
 const PRESETS = [
@@ -273,6 +274,9 @@ async function bilingualChecks(lang) {
       await still.context().close();
     }
   }
+  check('The lab is in standalone mode', await page.evaluate(() => !TRV.embed));
+  equal('The standalone lab has exactly one #infoBtn', await page.locator('[id="infoBtn"]').count(), 1);
+  equal('The theory button is in the sidebar evidence panel', await page.locator('aside.col.side #evidence #infoBtn').count(), 1);
   await page.locator('#infoBtn').click();
   const groups = await page.locator('#drawer [data-lean-gid]').evaluateAll(anchors =>
     anchors.map(anchor => [Boolean(anchor.closest('[data-axiom-free]')), anchor.dataset.leanGid]));
@@ -291,23 +295,52 @@ async function bilingualChecks(lang) {
     (await provenance.textContent()).includes(lang === 'zh' ? '官方 Lean 4 内核后端' : 'official Lean 4 kernel') &&
     (await provenance.textContent()).includes('declarations[gid].axioms = []') &&
     (await provenance.textContent()).includes(lang === 'zh' ? '仅覆盖相应冻结定理' : 'covers its linked frozen theorem'));
+  const appState = () => page.locator('#app').evaluate(el => [el.inert, el.getAttribute('aria-hidden')]);
+  equal(lang + ' makes the background inert and hidden', await appState(), [true, 'true']);
+  check(lang + ' opens a centered modal dialog', await page.evaluate(() => {
+    const sheet = document.querySelector('div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]');
+    if (!sheet?.checkVisibility()) return false;
+    const r = sheet.getBoundingClientRect();
+    return Math.abs(r.left + r.right - innerWidth) <= 2 && Math.abs(r.top + r.bottom - innerHeight) <= 2;
+  }));
+  const focused = element => element.evaluate(el => document.activeElement === el);
+  const close = page.locator('#drawer #closeInfo');
+  check(lang + ' focuses Close on opening', await focused(close));
+  await page.keyboard.press('Shift+Tab');
+  check(lang + ' Shift+Tab wraps to the last visible drawer link', await focused(page.locator('#drawer a[href]:visible').last()));
+  await page.keyboard.press('Tab');
+  check(lang + ' Tab wraps back to Close', await focused(close));
   await page.keyboard.press('Escape');
+  equal(lang + ' Escape closes the drawer and restores the app and opener focus',
+    [await page.locator('#drawer').isHidden(), ...await appState(), await focused(page.locator('#infoBtn'))],
+    [true, false, null, true]);
 
   const other = lang === 'zh' ? 'en' : 'zh';
   await choose('lang-set', other);
   equal(lang + ' can switch language on the active dispatch card', [
     ...await fields(['stageTitle']), await page.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset'),
   ], [titles[other][4], PRESETS[4]]);
-  const stageHandle = page.locator('#stageHandle');
-  await stageHandle.click();
-  equal(lang + ' expands the stage and updates the control', [
-    await stageHandle.getAttribute('aria-expanded'), await page.locator('#stage.is-expanded').count(),
-  ], ['true', 1]);
-  await page.keyboard.press('Escape');
-  equal(lang + ' Escape collapses the stage and restores focus', [
-    await stageHandle.getAttribute('aria-expanded'), await page.locator('#stage.is-expanded').count(),
-    await page.locator(':focus').getAttribute('id'),
-  ], ['false', 0, 'stageHandle']);
+  equal('The root uses the shared screen colors', await page.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    const keys = ['void', 'stage', 'panel-solid', 'sheet', 'ink', 'dim', 'cyan', 'magenta', 'amber', 'ok', 'warn', 'violet', 'sigma'];
+    return keys.filter(key => root.getPropertyValue('--tr-' + key).trim() !== tokens[key]);
+  }, screen), []);
+  equal('The lab has the required header, controls, stage and readouts', await page.evaluate(() => [
+    '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.langs [data-lang-set="zh"] .zh',
+    'aside.col.deck #presets', '#stage .scan', '#stage .vig', '#tour', 'aside.col.side dl.ro',
+  ].filter(selector => !document.querySelector(selector))), []);
+  equal('The stage has four corner brackets', await page.locator('#stage .bracket').count(), 4);
+  check('The sidebar shows evidence', await page.locator('aside.col.side .lean:visible').count() > 0);
+  equal('No palette, paper theme or expanded stage', await page.locator('#palette, .tr-paper, #stage.is-expanded').count(), 0);
+  check('The sidebar exposes the evidence tiers and links also available in the theory sheet', await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    const links = [...document.querySelectorAll('.side #evidence [data-lean-gid]')];
+    const sheet = document.querySelector('#drawer[hidden] .sheet[role="dialog"]');
+    return new Set(ids).size === ids.length && links.length > 0 && links.every(a =>
+      a.checkVisibility() && [...sheet.querySelectorAll('[data-lean-gid]')].some(b =>
+        a.dataset.leanGid === b.dataset.leanGid && a.href === b.href)) &&
+      ['num', 'model', 'argued', 'open'].every(tier => document.querySelector('#evidence .lean.' + tier)?.checkVisibility());
+  }));
 
   const frame = await T.open(BOOK, ID, '?embed=1&lang=' + lang + '&preset=' + PRESETS[2],
     { viewport: { width: 334, height: 500 } });
@@ -316,6 +349,8 @@ async function bilingualChecks(lang) {
     const active = () => frame.locator('[data-preset][aria-pressed="true"]').getAttribute('data-preset');
     const next = frame.locator('[data-tour="next"]');
     const toggle = frame.locator('#inspectBtn');
+    check(lang + ' leaves space to scrub beside the extra button in the narrow figure',
+      await frame.locator('.clock input').evaluate(input => input.clientWidth >= 80));
     const inspector = frame.locator('#inspector');
     const inputs = async (...ids) => {
       await toggle.click();

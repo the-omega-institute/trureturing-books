@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import {
   cjkLeftovers, overflowX, playsAfter, session, settle, solidPixels, stageFirstChecks, until,
@@ -13,6 +14,7 @@ const CARDS = [
   { id: 'von-staudt-0xaaa-2730-lock', scene: 'staudt', lambda: 1, note: /0xAAA = 2730/u },
 ];
 
+const { font } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const T = await session();
 const { page, check } = T;
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
@@ -238,7 +240,10 @@ async function framing(lang) {
 
 const external = new Set();
 T.context.on('request', (request) => {
-  if (new URL(request.url()).origin !== T.origin) external.add(request.url());
+  const url = request.url();
+  // routeLocalFonts fulfills these requests offline.
+  if (url === font['google-fonts-css'] || url.startsWith('https://fonts.gstatic.com/')) return;
+  if (new URL(url).origin !== T.origin) external.add(url);
 });
 try {
   for (const lang of ['zh', 'en']) {

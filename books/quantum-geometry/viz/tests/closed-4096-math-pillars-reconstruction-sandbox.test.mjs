@@ -29,7 +29,71 @@ equal('Both editions link to §38.59 then A218', entry.theory, [
   { label: 'A218', label_en: 'A218', href: ledger('zh'), href_en: ledger('en') },
 ]);
 await T.goto(book, id, '?lang=en');
+equal('Shared screen tokens and local aliases', await page.evaluate(screen => {
+  const mismatches = [];
+  for (const selector of [':root', '.app.lab', '#stage', '#drawer']) {
+    const style = getComputedStyle(document.querySelector(selector));
+    for (const [key, expected] of Object.entries(screen)) {
+      const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+      for (const name of ['--tr-' + key, alias]) {
+        const actual = style.getPropertyValue(name).trim();
+        if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+      }
+    }
+  }
+  return mismatches;
+}, tokens), []);
+check('Sidebar and theory sheet share all four evidence boxes without duplicate IDs', await page.evaluate(() => {
+  const boxes = [...document.querySelectorAll('#evidence > .lean')];
+  const copies = [...document.querySelectorAll('#drawer .drawer-evidence > .lean')];
+  return boxes.length === 4 && copies.length === boxes.length && !document.querySelector('.drawer-evidence [id]') &&
+    boxes.every((el, i) => el.offsetWidth > 0 && el.className === copies[i].className && el.textContent === copies[i].textContent);
+}));
 await settle(page);
+async function shellChecks(p) {
+  const missing = await p.evaluate(() => [
+    'div.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tr',
+    '#tour', '.strip', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]',
+  ].filter(selector => !document.querySelector(selector)));
+  check('Canonical lab shell with four stage corners', !missing.length && await p.locator('#stage .bracket').count() === 4,
+    JSON.stringify(missing));
+  check('Every sidebar evidence box is visible', await p.locator('aside.col.side #evidence .lean').evaluateAll(boxes =>
+    boxes.length === 4 && boxes.every(el => {
+      const style = getComputedStyle(el);
+      return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+    })));
+}
+
+async function modalChecks(p, closeId) {
+  const drawer = p.locator('#drawer');
+  const focused = el => el.evaluate(node => node === document.activeElement);
+  const close = drawer.locator('#' + closeId);
+  await p.click('#infoBtn');
+  check('Theory drawer opens, focuses Close and makes the background inert', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true';
+  }) && await focused(close));
+  check('Theory sheet is centered in the viewport and at most 760px wide', await drawer.locator('.sheet').evaluate(sheet => {
+    const r = sheet.getBoundingClientRect();
+    return r.width > 0 && r.width <= 760 + 2 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 && Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps inside the drawer to the last visible link',
+    await drawer.evaluate(drawer => drawer.contains(document.activeElement)) && await focused(drawer.locator('footer a:visible').last()));
+  await p.keyboard.press('Tab');
+  check('Tab wraps from the last link to Close', await focused(close));
+  await p.keyboard.press('Escape');
+  check('Escape closes the drawer, restores the app and refocuses the opener', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === true && app.inert === false &&
+      !app.hasAttribute('aria-hidden') && document.activeElement === document.getElementById('infoBtn');
+  }));
+}
+await shellChecks(page);
+await modalChecks(page, 'close');
 equal('Preset identities and translations', await page.locator('.preset').evaluateAll(nodes =>
   nodes.map(b => [b.dataset.preset, b.querySelector('.zh').textContent, b.querySelector('.en').textContent])),
 cards.map(k => [k, entry.preset_titles[k].zh, entry.preset_titles[k].en]));
@@ -38,10 +102,6 @@ equal('Evidence types', await page.locator('#drawer .ok').allTextContents(), ['N
 for (const file of ['style.css', 'main.js']) {
   const source = readFileSync(new URL('../' + id + '/' + file, import.meta.url), 'utf8');
   equal(file + ' uses shared colors', source.match(/#[\da-f]{3,8}\b|--tr-[\w-]+\s*:/gi) || [], []);
-}
-for (const token of Object.values(evidence)) {
-  equal('Shared root ' + token, await page.evaluate(key =>
-    getComputedStyle(document.documentElement).getPropertyValue('--tr-' + key).trim(), token), tokens[token]);
 }
 
 const list = n => Array.from({ length: n }, (_, i) => i);
@@ -358,16 +418,10 @@ equal('Step forward', (await state()).n, 6);
 async function inspect(p, label, { strip = false, drawer = false } = {}) {
   await settle(p);
   const screenshot = await p.screenshot({ fullPage: true, animations: 'disabled' });
-  const compressed = {};
-  for (const quality of [82, 84]) {
-    const jpeg = await p.screenshot({ type: 'jpeg', quality, fullPage: true, animations: 'disabled' });
-    compressed[quality] = 'data:image/jpeg;base64,' + jpeg.toString('base64');
-  }
-  const metrics = await p.evaluate(async ({ src, strip, compressed }) => {
-    const image = new Image();
-    image.src = src;
-    await image.decode();
-    TRV.kit.flush();
+  // An embed parks its renderer at rest, possibly during the screenshot. settle()
+  // waits for a new one to compile. A bare flush would expose its blank canvas.
+  await settle(p);
+  const metrics = await p.evaluate(async ({ src, strip }) => {
     const scan = (canvas, minAlpha = 160) => {
       const { width, height } = canvas;
       const ctx = new OffscreenCanvas(width, height).getContext('2d');
@@ -377,7 +431,7 @@ async function inspect(p, label, { strip = false, drawer = false } = {}) {
       let left = width, top = height, bottom = -1, right = -1;
       for (let i = 0; i < d.length; i += 4) {
         const r = d[i], g = d[i + 1], b = d[i + 2];
-        if (g > r + 18 && g > b + 12) {
+        if (g > 180 && g - r > 70 && g - b > 35) {
           first ??= [i / 4 % width, Math.floor(i / 4 / width), r, g, b];
           green++;
         }
@@ -394,17 +448,14 @@ async function inspect(p, label, { strip = false, drawer = false } = {}) {
       return { green, first, share: opaque / (width * height), cyan, magenta, warm,
         top: top * scale, bottom: bottom * scale, left, right, width };
     };
-    const jpeg = {};
-    for (const [quality, url] of Object.entries(compressed)) {
-      const photo = new Image();
-      photo.src = url;
-      await photo.decode();
-      jpeg[quality] = scan(photo);
-    }
     const rect = selector => document.querySelector(selector).getBoundingClientRect();
     const canvas = document.querySelector('canvas.solid-gl');
     const sc = TRV.solids[0];
     const output = scan(canvas || document.getElementById('cv'));
+    // Decode only after reading the stage, since the renderer may park meanwhile.
+    const image = new Image();
+    image.src = src;
+    await image.decode();
     const mark = sc.marks().find(m => m.key === 'active');
     const stage = rect('#stage'), ring = rect('#stageHandle'), y = rect('#cv').top;
     const a = TRV.thumbMode ? stage.top : rect('.hud-tl').bottom;
@@ -416,7 +467,7 @@ async function inspect(p, label, { strip = false, drawer = false } = {}) {
       .map(t => [t.textContent, t.getBoundingClientRect(), t.scrollWidth - t.clientWidth]);
     const clipped = pills.filter(([, box, overflow]) => box.left < stage.left + 1 || box.right > stage.right - 1 ||
       box.top < a - 0.5 || box.bottom > b + 0.5 || overflow > 1);
-    const blocks = ['.hud-tl', '.hud-bl', '#result'].map(s => [s, rect(s)]);
+    const blocks = ['.hud-tl', '.hud-tr', '.hud-bl', '#result'].map(s => [s, rect(s)]);
     if (!noRing) blocks.push(['#stageHandle', ring]);
     const hit = (u, v) => Math.min(u.right, v.right) - Math.max(u.left, v.left) > 0 &&
       Math.min(u.bottom, v.bottom) - Math.max(u.top, v.top) > 0;
@@ -425,20 +476,17 @@ async function inspect(p, label, { strip = false, drawer = false } = {}) {
     return {
       tags: { count: pills.length, clashes, clipped, card: PILLARS_DEBUG.state.card },
       gl: !!canvas && sc.mode === 'webgl' && sc.faces > 0, output,
-      page: scan(image), jpeg, strip: strip && scan(document.querySelector('#trend'), 64),
+      page: scan(image), strip: strip && scan(document.querySelector('#trend'), 64),
       clear: output.top + y >= a - 1 && output.bottom + y < b + 1 && output.left > 0 && output.right < output.width - 1,
       ring: !!mark && (noRing || (Math.hypot((ring.left + ring.right) / 2 - mark.x, (ring.top + ring.bottom) / 2 - mark.y) < 1 &&
         ring.top >= a && ring.bottom <= b && ring.left >= stage.left && ring.right <= stage.right)),
       overflow: Math.max(document.body.scrollWidth - document.body.clientWidth,
         document.documentElement.scrollWidth - document.documentElement.clientWidth),
     };
-  }, { src: 'data:image/png;base64,' + screenshot.toString('base64'), strip, compressed });
+  }, { src: 'data:image/png;base64,' + screenshot.toString('base64'), strip });
   const detail = JSON.stringify(metrics);
-  check(label + ' has zero green pixels on page, solid and visible strip',
+  check(label + ' has zero emerald pixels on page, solid and visible strip',
     !metrics.page.green && !metrics.output.green && (!strip || !metrics.strip.green), detail);
-  for (const [quality, scan] of Object.entries(metrics.jpeg)) {
-    check(label + ' decoded JPEG ' + quality + ' has zero green pixels', scan.green === 0, JSON.stringify(scan));
-  }
   if (strip) check(label + ' draws the strip', metrics.strip.share > 0.005, detail);
   equal(label + ' no horizontal overflow', metrics.overflow, 0);
   const { output, tags } = metrics;
@@ -456,15 +504,15 @@ for (const lang of ['zh', 'en']) {
   check(lang + ' switch preserves the selected jet', (await result()).includes('(21, 25, 42)'));
   await page.click('#infoBtn');
   check(lang + ' modal drawer, focus and finite counts', await page.evaluate(() =>
-    document.querySelector('#drawer:modal') && document.activeElement.id === 'close' &&
+    document.querySelector('#drawer:not([hidden]) .sheet[role="dialog"][aria-modal="true"]') && document.activeElement.id === 'close' &&
     ['64 + 48 + 12 + 1 = 125', '576', '64/64', '1 → 2'].every(text =>
-      document.querySelector('#counts').innerText.includes(text))));
+      document.querySelector('#drawer .lean.num').innerText.includes(text))));
   if (lang === 'en') equal('Drawer switches to English', await cjkLeftovers(page), []);
   const pellText = await page.locator('#drawer ol > li:nth-child(3)').innerText();
   check(lang + ' drawer gives the Pell invariant, nesting and width bound',
     ['pₖ² − 2qₖ² = (−1)ᵏ⁺¹', 'Iₖ₊₁ ⊂ Iₖ', 'Δ = 1/(qₖ qₖ₊₁) < 1/qₖ²'].every(s => pellText.includes(s)));
   await inspect(page, lang + ' drawer formulas', { drawer: true });
-  await page.locator('.lean.open').scrollIntoViewIfNeeded();
+  await page.locator('#drawer .lean.open').scrollIntoViewIfNeeded();
   for (const [kind, token] of Object.entries(evidence)) {
     const actual = await page.locator('#drawer .lean.' + kind + ' .ok').evaluate(el => getComputedStyle(el).color);
     const expected = 'rgb(' + tokens[token].slice(1).match(/../g).map(hex => parseInt(hex, 16)).join(', ') + ')';

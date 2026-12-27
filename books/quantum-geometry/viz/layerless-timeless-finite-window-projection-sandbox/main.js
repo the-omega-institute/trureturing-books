@@ -91,6 +91,8 @@ function allocateObserverRegister24(K) {
 const { kit, L, palette: P } = window.TRV;
 const { add, scale } = kit.v3;
 const $ = id => document.getElementById(id);
+const stops = $('stops');
+stops.addEventListener('pointerdown', e => e.stopPropagation());
 const text = (id, s) => { $(id).textContent = s; };
 const hex = w => '0x' + w.toString(16).toUpperCase().padStart(6, '0');
 const stage = $('stage'), handle = $('stageHandle');
@@ -157,7 +159,7 @@ const topBand = stage.querySelector('.hud-tl'), bottomBand = stage.querySelector
 let anchor;
 function frame() {
   const w = sc.W;
-  const top = TRV.thumbMode ? 0 : topBand.offsetTop + topBand.offsetHeight + 7;
+  const top = TRV.thumbMode ? 0 : Math.max(topBand.offsetTop + topBand.offsetHeight, stops.offsetTop + stops.offsetHeight) + 7;
   const bottom = TRV.thumbMode ? sc.H : bottomBand.offsetTop - 7;
   const h = bottom - top;
   stage.style.setProperty('--scene-top', top + 'px');
@@ -175,13 +177,16 @@ function frame() {
   }
   function finish(pin) {
     anchor = pin;
-    sc.bead(pin, { color: P.amber, r: 6 });
+    // Lift the marker along the viewing ray so the dark rim clears the model.
+    const front = add(pin, scale(sc.facing(), size(Math.max(w, h)) - sc.p(pin)[2]));
+    sc.bead(front, { color: P.stage, r: 9 });
+    sc.bead(add(front, scale(sc.facing(), 9 * sc.lw / sc.unit)), { color: P.amber, r: 6 });
     const [x, y] = sc.p(pin);
     const margin = handle.offsetWidth / 2 + 6;
     const hx = kit.clamp(x, margin, w - margin), hy = kit.clamp(y, top + margin, bottom - margin);
     handle.style.left = hx + 'px';
     handle.style.top = hy + 'px';
-    if (hx !== x || hy !== y) wire(pin, at(hx, hy - top), P.amber);
+    if (hx !== x || hy !== y) wire(pin, at(hx, hy - top), P.ink);
     const placed = [[hx, hy, margin, margin]];
     for (const item of labels) {
       const { id, x, y, name } = item;
@@ -294,19 +299,19 @@ function crystal({ w, h, at, size, tag }) {
   const cell = j => add(base, [(j - 3.5) * pitch, 0, 0]);
   for (let j = 0; j < 8; j++) {
     const p = cell(j);
-    block('plate' + j, p, [pitch * .84, pitch * .2, b * .83], P.cyan, .22);
+    block('plate' + j, p, [pitch * .84, pitch * .2, b * .83], j === index ? P.amber : P.cyan, .22);
     const [clockValue, target] = orbit.rows[j];
     [clockValue, target].forEach((word, line) => {
       const center = add(p, [0, -.12 * pitch, (.5 - line) * b * .42]);
       tag('pair' + j + '-' + line, center, word, 0, 0, 'raw clock-pair');
     });
-    if (j < 7) sc.arrow(add(p, [.38 * pitch, 0, 0]), add(cell(j + 1), [-.38 * pitch, 0, 0]), { color: P.cyan, headSize: 5 });
+    if (j < 7) sc.arrow(add(p, [.38 * pitch, 0, 0]), add(cell(j + 1), [-.38 * pitch, 0, 0]), { color: P.ink, headSize: 5 });
   }
   const focus = cell(index);
   const border = [[-1, 1], [1, 1], [1, -1], [-1, -1], [-1, 1]].map(([x, z]) =>
     add(focus, [x * pitch * .49, -pitch * .15, z * b * .47]));
-  sc.line(border, { color: P.amber, width: 3 });
-  for (const corner of border.slice(0, 2)) sc.line([nodes[index], corner], { color: P.amber, dash: [4, 4], alpha: .65 });
+  sc.line(border, { color: P.ink, width: 3 });
+  for (const corner of border.slice(0, 2)) sc.line([nodes[index], corner], { color: P.ink, dash: [4, 4], alpha: .65 });
   return add(focus, [0, -.15 * pitch, .47 * b]);
 }
 
@@ -348,13 +353,13 @@ function laboratory({ w, h, at, size, tag }) {
       const color = conflict ? P.magenta : orbit.period === 1 ? P.violet : active ? P.amber : k === 0 ? P.cyan : P.violet;
       block('cell' + i + '-' + k, p, [.84 * dx, .36 * dz, .69 * dz], color, active ? .94 : .54);
       tag('cell' + i + '-' + k, p, v);
-      if (i && k < 3) wire(cell(i - 1, k + 1), p, P.cyan, .32);
+      if (i && k < 3) wire(cell(i - 1, k + 1), p, P.ink, .32);
       if (i && k === 3) wire(cell(i - 1, 0), p, P.magenta, .4);
     });
   });
   const top = cell(0, 0), last = cell(orbit.period - 1, 0);
   const offset = [-.72 * dx, .22 * dz, 0];
-  sc.line([last, add(last, offset), add(top, offset), top], { color: P.cyan, width: 2 });
+  sc.line([last, add(last, offset), add(top, offset), top], { color: P.ink, width: 2 });
   return add(cell(phase(), 0), offset);
 }
 
@@ -388,6 +393,7 @@ function trend() {
   g.hline(0, P.dim, { alpha: .6 });
   if (values.length > 1) g.line(values.map((v, i) => [i, v]), color, { width: 2 });
   values.forEach((v, i) => {
+    if (i === current) g.dot(i, v, P.stage, 7);
     g.dot(i, v, i === current ? P.amber : color, i === current ? 5 : 3);
     g.text(i, 0, String(labels[i]), P.ink, { dy: 13, align: 'center' });
   });
@@ -404,6 +410,7 @@ function buildStops() {
   $('options').replaceChildren(...labels.map((label, i) => {
     const b = document.createElement('button');
     b.type = 'button';
+    b.className = 'chip';
     b.textContent = label;
     b.title = L('选择', 'Select ') + label;
     b.setAttribute('aria-label', b.title);
@@ -507,12 +514,13 @@ const paint = kit.painter(() => {
   trend();
   // A context compiling offscreen still needs its final frame before it can park.
   if (!inView && sc.parked()) return;
+  TRV.hudFit();
   sc.begin();
   const view = frame();
   view.finish(scenes[card](view, clock.t));
   sc.end();
   if (!inView) sc.park();
-}, [stage, $('trend'), topBand, bottomBand]);
+}, [stage, stops, $('trend'), topBand, bottomBand]);
 const sc = kit.solid(stage, { canvas: $('cv'), ...camera, onChange: paint });
 // kit.cards and kit.chips call refresh on release. Use the guarded painter
 // without setting kit.solid's flag that forces a parked renderer awake.
@@ -615,6 +623,8 @@ const cards = kit.cards($('presets'), {
     opening = false;
   }
 });
+// Cited figures omit the deck, so keep the orbit selector with the comparisons.
+if (TRV.figure) stops.append($('phase'));
 for (const m of seq(8)) $('phase').add(new Option('m=' + m, m));
 $('phase').onchange = () => {
   clock.pause();
@@ -671,33 +681,54 @@ stage.addEventListener('keydown', e => {
 });
 
 const drawer = $('drawer');
-function openDrawer() {
-  if (drawer.open || TRV.figure) return;
-  clock.pause();
-  drawer.hidden = false;
-  drawer.showModal();
+const info = $('infoBtn');
+info.addEventListener('click', () => clock.pause());
+const theory = TRV.drawer({ drawer, open: info, close: $('closeInfo') });
+// The open drawer is a modal dialog. The page behind it is inert and Tab stays inside the sheet.
+const appEl = $('app');
+function syncDrawerModal() {
+  const wasInert = appEl.inert;
+  if (!drawer.hidden) { appEl.inert = true; appEl.setAttribute('aria-hidden', 'true'); return; }
+  appEl.inert = false;
+  appEl.removeAttribute('aria-hidden');
+  // The shell focuses #infoBtn while #app is still inert, which has no effect. Repeat it now.
+  const active = document.activeElement;
+  if (wasInert && (!active || active === document.body || drawer.contains(active))) info.focus();
 }
-$('infoBtn').onclick = openDrawer;
-function closeDrawer() {
-  drawer.close();
-  drawer.hidden = true;
-}
-$('closeInfo').onclick = closeDrawer;
-drawer.addEventListener('cancel', e => { e.preventDefault(); closeDrawer(); });
-drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+syncDrawerModal();
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', e => {
+  if (drawer.hidden || e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  // Links in the inactive language have no client rects.
+  const list = [...drawer.querySelectorAll(DRAWER_FOCUSABLE)]
+    .filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  if (!list.length) { e.preventDefault(); $('closeInfo').focus(); return; }
+  const first = list[0], last = list[list.length - 1], active = document.activeElement;
+  if (e.shiftKey && (active === first || !drawer.contains(active))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (active === last || !drawer.contains(active))) { e.preventDefault(); first.focus(); }
+}, true);
 drawer.addEventListener('keydown', e => {
-  if (e.key.toLowerCase() === 'e' || e.key === 'Escape') closeDrawer();
-  e.stopPropagation();
+  if (e.key.toLowerCase() === 'e') {
+    e.stopPropagation();
+    theory.close();
+  }
 });
+function copyEvidence() {
+  const copy = drawer.querySelector('.drawer-evidence');
+  copy.replaceChildren(...Array.from($('evidence').querySelectorAll('.lean'), box => box.cloneNode(true)));
+  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');
+}
 kit.keys(Object.fromEntries([
   ...Object.keys(presets).map((key, i) => [String(i + 1), () => cards.pick(key)]),
   [' ', clock.toggle], ['ArrowLeft', () => seek(index - 1)], ['ArrowRight', () => seek(index + 1)],
   ['Home', () => seek(0)], ['End', () => seek(clock.max)],
-  ['e', openDrawer]
+  ['e', () => { if (!TRV.figure) info.click(); }]
 ]));
 TRV.onLang(localize);
 document.addEventListener('DOMContentLoaded', syncTitles);
 cards.pick(cards.initial(TOWER));
+copyEvidence();
 window.TRV_THUMB = async () => {
   cards.pick(TOWER);
   await kit.ready();

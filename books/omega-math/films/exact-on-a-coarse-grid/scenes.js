@@ -2,7 +2,7 @@
    Scenes for the shared engine theme/film/engine.js.
 
    What each scene shows, and where it rests:
-     hook    fine slicing h → 0 with an O(h²) residue (the classical picture the chapter overturns, argued);
+     hook    fine slicing h → 0 with an O(h²) quadrature residue (the classical picture the chapter overturns, argued);
              a coarse two-triangle grid with nothing left over (argued, the chapter's thesis).
      fold    the heap law I [y, x, x] = y (definition def-ch09-heap-line-integral); the fold
              I(x₀, …, x_{k+1}) = [x_{k+1}, x_k, I(x₀, …, x_k)] collapses to x_n, and in a group
@@ -24,7 +24,7 @@
              Möbius gluing (definition def-ch09-osculating-manifold, MODEL, ARGUED; the ellipse and its osculating
              circle are a schematic picture whose radius a²/b is computed); the solenoid thread z_{mn}ⁿ = z_m and
              logarithmicCharge(z) = ln‖z₁‖ = 0 ⇔ ∀ m, ‖z_m‖ = 1 ..... logarithmicCharge_eq_zero_iff (LEAN);
-             the drifting row |z₁| = 2, |z_m| = 2^(1/m) is computed (angles schematic).
+             the row |z₁| = 2, |z_m| = 2^(1/m) (every level outside the circle) is computed (angles schematic).
      ledger  the Volume III table of section 9.4 (argued: the book's synthesis), the M_Ω row marked MODEL.
 
    On load, FILM.init checks DATA.lean against the five theorems and re-derives every number shown on screen by an
@@ -175,7 +175,7 @@ FILM.init.push(() => {
     check(d2(CF2)(0, 1, 2, 3) === 1, 'δ₂F′(0, 1, 2, 3) = 1');
   }
 
-  /* 5. CAPS: the osculating circle of the drawn ellipse, the drifting thread */
+  /* 5. CAPS: the osculating circle of the drawn ellipse, the thread outside the circle */
   {
     const a = CP_EA, b = CP_EB, R = a * a / b, t = Math.PI / 2, h = 1e-4;
     /* curvature of (a cos t, b sin t) at t = π/2 by finite differences */
@@ -279,7 +279,7 @@ SCENES.hook = S => {
   for (let i = 0; i <= 120; i++) { const x = 200 + 660 * i / 120; i ? ctx.lineTo(x, curveY(x)) : ctx.moveTo(x, curveY(x)); }
   ctx.stroke(); ctx.restore();
   txt(`h = 1/${n}   →   0`, 530, 740, { size: 32, fam: F.math, w: 700, align: 'center', c: C.white, a: fa });
-  txt('residue O(h²) · 截断余项', 530, 785, { size: 26, fam: F.zh, w: 700, align: 'center', c: C.mag, a: fa * Q(S, 0, 'still leaves a residue', 0.6) });
+  txt('quadrature residue O(h²) · 求积余项', 530, 785, { size: 26, fam: F.zh, w: 700, align: 'center', c: C.mag, a: fa * Q(S, 0, 'still leaves a residue', 0.6) });
   /* right: a coarse grid of two triangles */
   const ra = a * at(S, 1, 0.6);
   panel(1000, 200, 780, 600, ra, C.cyan, 'THIS CHAPTER · 粗网格');
@@ -566,7 +566,7 @@ SCENES.caps = S => {
   if (ta > 0.003) {
     rich([['zₘₙⁿ = zₘ', C.white], ['   for all m, n ≥ 1', C.dim]], 950, 255, { size: 30, a: ta });
     const r0 = 46, cols = CP_MS.map((m, i) => 1060 + i * 205);
-    const rows = [{ y: 385, r: 2, col: C.mag, lab: '|z₁| = 2: charge ln 2 ≠ 0 · 发散' }, { y: 600, r: 1, col: C.cyan, lab: '|z₁| = 1: charge 0 · 锁在单位圆上' }];
+    const rows = [{ y: 385, r: 2, col: C.mag, lab: '|z₁| = 2: charge ln 2 ≠ 0 · 每层都在圆外' }, { y: 600, r: 1, col: C.cyan, lab: '|z₁| = 1: charge 0 · 锁在单位圆上' }];
     const vals = ['2', '√2', '∛2', '⁴√2'];
     rows.forEach((row, ri) => {
       const ra = ri === 0 ? ta : a * Q(S, 3, 'every level sits on the unit circle', 0.6);
@@ -596,7 +596,7 @@ const LG_ROWS = [
   ['derivatives · 导数', 'ε-δ limits, lim h → 0', 'nilpotent jets ℚ[η]/(η³)'],
   ['sphere stepping · 球面演化', 'explicit Euler tangent step', 'midpoint Cayley step α = 1/2'],
   ['transcendentals, π · 超越数', 'infinite series, real π and e', 'D-finite jets, rational recurrences'],
-  ['integration, Stokes · 积分', 'h → 0 Riemann sums, O(h²)', 'heap telescoping, holonomy, cone'],
+  ['integration, Stokes · 积分', 'h → 0, O(h²) quadrature error', 'heap telescoping, holonomy, cone'],
   ['manifold · 流形', 'flat plates, C∞ bump patches', 'osculating caps, Möbius gluing (MODEL)']
 ];
 SCENES.ledger = S => {

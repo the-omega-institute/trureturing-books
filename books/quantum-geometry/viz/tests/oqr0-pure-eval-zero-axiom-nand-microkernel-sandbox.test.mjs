@@ -17,7 +17,7 @@ const BASIS_WORDS = [
 ];
 const ZERO = '0x0000000000000000';
 const ONES = '0xFFFFFFFFFFFFFFFF';
-const { screen, paper } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
+const { screen } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 
 const T = await session();
 const { page, check } = T;
@@ -340,35 +340,49 @@ async function stillChecks(lang) {
 
 async function controlChecks(lang) {
   const en = lang === 'en';
-  await T.goto(BOOK, ID, '?lang=' + lang + (en ? '&theme=light' : ''));
-  equal(lang + ' opens with all five cards and the requested palette', [
+  await T.goto(BOOK, ID, '?lang=' + lang);
+  equal(lang + ' opens with all five cards', [
     await page.locator('html').getAttribute('lang'),
     await page.locator('[data-preset]').evaluateAll(buttons => buttons.map(button => button.dataset.preset)),
-    await selectedPreset(), await page.locator('html').getAttribute('data-theme'),
-  ], [en ? 'en' : 'zh-CN', PRESETS, PRESETS[0], en ? 'light' : 'dark']);
-
-  const cubeHistograms = [];
-  for (const theme of [en ? 'light' : 'dark', en ? 'dark' : 'light']) {
-    const light = theme === 'light';
-    const tokens = light ? paper : screen;
-    equal(lang + ' applies ' + theme + ' styles and palette control', await page.evaluate(() => [
-      document.documentElement.dataset.theme, getComputedStyle(document.documentElement).colorScheme,
-      getComputedStyle(document.documentElement).getPropertyValue('--stage-bg').trim(),
-      getComputedStyle(document.documentElement).getPropertyValue('--cyan').trim(),
-      document.querySelector('#palette').getAttribute('aria-pressed'),
-    ]), [theme, theme, tokens.stage, tokens.cyan, String(light)]);
-    for (const [i, id] of PRESETS.entries()) {
-      await preset(i);
-      equal(lang + ' ' + theme + ' selects ' + id, await selectedPreset(), id);
-      await settle(page);
-      const pixels = await solidPixels(page);
-      check(lang + ' ' + theme + ' draws a shaded canvas for ' + id,
-        pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
-      if (i === 0) cubeHistograms.push(pixels?.hist);
-    }
-    await press('#palette');
+    await selectedPreset(),
+  ], [en ? 'en' : 'zh-CN', PRESETS, PRESETS[0]]);
+  equal(lang + ' uses the shared dark screen tokens throughout the lab', await page.evaluate(keys => {
+    const css = getComputedStyle(document.querySelector('#stage'));
+    const value = name => css.getPropertyValue('--' + name).trim();
+    return [css.colorScheme, value('stage-bg'), value('cyan'), ...keys.map(key => value('tr-' + key))];
+  }, Object.keys(screen)), ['dark', screen.stage, screen.cyan, ...Object.values(screen)]);
+  equal('The root uses the shared screen colors', await page.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    const keys = ['void', 'stage', 'panel-solid', 'sheet', 'ink', 'dim', 'cyan', 'magenta', 'amber', 'ok', 'warn', 'violet', 'sigma'];
+    return keys.filter(key => root.getPropertyValue('--tr-' + key).trim() !== tokens[key]);
+  }, screen), []);
+  equal('The lab has the required header, controls, stage and readouts', await page.evaluate(() => [
+    '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.langs [data-lang-set="zh"] .zh',
+    'aside.col.deck #presets', '#stage .scan', '#stage .vig', '#tour', 'aside.col.side dl.ro',
+  ].filter(selector => !document.querySelector(selector))), []);
+  equal('The stage has four corner brackets', await page.locator('#stage .bracket').count(), 4);
+  check('The sidebar shows evidence', await page.locator('aside.col.side .lean:visible').count() > 0);
+  check('The lab is in standalone mode', await page.evaluate(() => !TRV.embed));
+  equal('The standalone lab has exactly one #infoBtn', await page.locator('[id="infoBtn"]').count(), 1);
+  equal('The theory button is in the sidebar evidence panel', await page.locator('aside.col.side #evidence #infoBtn').count(), 1);
+  equal('No palette, paper theme or expanded stage', await page.locator('#palette, .tr-paper, #stage.is-expanded').count(), 0);
+  check('The sidebar exposes the evidence tiers and links also available in the theory sheet', await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    const links = [...document.querySelectorAll('.side #evidence [data-lean-gid]')];
+    const sheet = document.querySelector('#drawer[hidden] .sheet[role="dialog"]');
+    return new Set(ids).size === ids.length && links.length > 0 && links.every(a =>
+      a.checkVisibility() && [...sheet.querySelectorAll('[data-lean-gid]')].some(b =>
+        a.dataset.leanGid === b.dataset.leanGid && a.href === b.href)) &&
+      ['num', 'model', 'argued', 'open'].every(tier => document.querySelector('#evidence .lean.' + tier)?.checkVisibility());
+  }));
+  for (const [i, id] of PRESETS.entries()) {
+    await preset(i);
+    equal(lang + ' selects ' + id, await selectedPreset(), id);
+    await settle(page);
+    const pixels = await solidPixels(page);
+    check(lang + ' draws a shaded canvas for ' + id,
+      pixels && pixels.share > 0.01 && pixels.spread > 0.01, JSON.stringify(pixels));
   }
-  check(lang + ' switches the WebGL truth cube palette with the page', !isDeepStrictEqual(...cubeHistograms));
 
   await preset(0);
   const title = en ? 'Six wires · 64-state truth cube' : '六线 · 64 态真值立方体';
@@ -385,10 +399,17 @@ async function controlChecks(lang) {
   await press('#reset');
   equal(lang + ' reset stops playback', [await text('#tick'), await page.locator('#play').getAttribute('aria-pressed')],
     ['0 / 6', 'false']);
-  await press('#stageHandle');
-  equal(lang + ' expands the stage', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'true');
-  await page.keyboard.press('Escape');
-  equal(lang + ' collapses the stage with Escape', await page.locator('#stageHandle').getAttribute('aria-expanded'), 'false');
+  const camera = () => page.evaluate(() => ({ ...TRV.solids[0].cam }));
+  const initial = await camera();
+  await page.evaluate(() => TRV.solids[0].view([1.4, 0.6, 1.3], 0));
+  await settle(page);
+  check(lang + ' rotates the camera', !isDeepStrictEqual(await camera(), initial));
+  await page.locator('#resetView').press('Space');
+  await settle(page);
+  const restored = await camera();
+  check(lang + ' resets the camera with the keyboard while keeping time at zero',
+    Object.keys(initial).every(axis => Math.abs(restored[axis] - initial[axis]) < 1e-10) &&
+    await page.locator('#timeline').inputValue() === '0', JSON.stringify(restored));
 
   await press('#infoBtn');
   const drawer = page.locator('#drawer');
@@ -400,16 +421,30 @@ async function controlChecks(lang) {
   const chapter = readFileSync(new URL('../../' + lang + '/ch38-s46-oqr0-pure-evaluation-zero-axiom-nand-microkernel.md', import.meta.url), 'utf8');
   const expectedGroups = [...chapter.matchAll(/\blean="([^"]+)"/g)].map(match => match[1].split(','));
   equal(lang + ' drawer shows the chapter’s 8 zero-axiom and 14 general GIDs in order', [
-    await drawer.isVisible(), await page.locator('#closeInfo').evaluate(button => document.activeElement === button),
+    await drawer.isVisible(),
     await drawer.locator('.open .ok').textContent(),
     ...await drawer.locator('#leanAnchors .lean').evaluateAll(boxes => [true, false].map(axiomFree =>
       boxes.filter(box => box.hasAttribute('data-axiom-free') === axiomFree).map(box => box.querySelector('a').dataset.leanGid))),
-  ], [true, true, 'OPEN', ...expectedGroups]);
+  ], [true, 'OPEN', ...expectedGroups]);
+  const appState = () => page.locator('#app').evaluate(el => [el.inert, el.getAttribute('aria-hidden')]);
+  equal(lang + ' makes the background inert and hidden', await appState(), [true, 'true']);
+  check(lang + ' opens a centered modal dialog', await page.evaluate(() => {
+    const sheet = document.querySelector('div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]');
+    if (!sheet?.checkVisibility()) return false;
+    const r = sheet.getBoundingClientRect();
+    return Math.abs(r.left + r.right - innerWidth) <= 2 && Math.abs(r.top + r.bottom - innerHeight) <= 2;
+  }));
+  const focused = element => element.evaluate(el => document.activeElement === el);
+  const close = page.locator('#drawer #closeInfo');
+  check(lang + ' focuses Close on opening', await focused(close));
   await page.keyboard.press('Shift+Tab');
-  equal(lang + ' keeps backward tab focus inside the drawer', await drawer.locator('a').last().evaluate(a => a === document.activeElement), true);
+  check(lang + ' Shift+Tab wraps to the last visible drawer link', await focused(page.locator('#drawer a[href]:visible').last()));
+  await page.keyboard.press('Tab');
+  check(lang + ' Tab wraps back to Close', await focused(close));
   await page.keyboard.press('Escape');
-  equal(lang + ' closes the drawer and returns focus', [await drawer.isVisible(), await page.locator('#infoBtn').evaluate(b => b === document.activeElement)],
-    [false, true]);
+  equal(lang + ' Escape closes the drawer and restores the app and opener focus',
+    [await page.locator('#drawer').isHidden(), ...await appState(), await focused(page.locator('#infoBtn'))],
+    [true, false, null, true]);
 }
 
 try {

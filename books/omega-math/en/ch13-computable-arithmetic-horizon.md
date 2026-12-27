@@ -2,9 +2,9 @@
 
 Having constructed rational harmonic analysis on the three-sphere across Volume IV — from the integer-coefficient Chebyshev character kernels of [Chapter 10](ch10-peter-weyl-rational-spin-shells.md) and the $\pi$-free factorial Haar integral of [Chapter 11](ch11-pi-free-haar-integration.md) to the zero-axiom quadratic extensions and rational Schur positivity of [Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md) — we now enter Volume V: **Adelic Arithmetic and Rational Hecke–Riemann Spectral Theory**.
 
-Classical number theory routinely begins from a Platonic premise: that the natural numbers $\mathbb{N}$ form a completed infinite totality and that the primes $\mathbb{P}$ sit already laid out along an infinite number line. Analytic number theory then layers on the real completion $\mathbb{R}$, infinite limits, and the transcendental logarithm $\ln x$. In zero-axiom rational mathematics without infinity or transcendentals (`OmegaMath`), we face a foundational challenge before touching a single spectrum: **if we reject completed infinities, limits, and transcendental functions, can the three workhorses of arithmetic — the inexhaustibility of primes, best rational approximation, and geometric error-decay budgets — be rebuilt entirely as finite, terminating, executable integer constructions?**
+Classical number theory routinely begins from a Platonic premise: that the natural numbers $\mathbb{N}$ form a completed infinite totality and that the primes $\mathbb{P}$ sit already laid out along an infinite number line. Analytic number theory then layers on the real completion $\mathbb{R}$, infinite limits, and the transcendental logarithm $\ln x$. In zero-axiom rational mathematics without infinity or transcendentals (`OmegaMath`), we face a foundational challenge before touching a single spectrum: **if we reject completed infinities, limits, and transcendental functions, can the three workhorses of arithmetic — the inexhaustibility of primes, finite continued-fraction approximation of rationals, and geometric error-decay budgets — be rebuilt entirely as finite, terminating, executable integer constructions?**
 
-This chapter delivers three affirmative answers and anchors all core integer pillars in D5 on the strict backend (`strict_omega.axioms: []`). First, we formalize Bézout's identity and the **Euclid Prime-Escape theorem** with literal zero axioms, replacing the static claim of infinitely many primes with a constructive proof that every finite natural-number list of positive product carries a blind-spot witness $N_S = 1 + \prod S$ birthing a fresh prime outside the list. Second, we anchor the **Euler–Wallis convergent determinant** and automatic convergent coprimality in zero axioms, pairing them with classical Layer-2 Lean theorems on reduced denominators, logarithmic convergent length, and executable prime-factor order stripping in decidable monoids. Third, we certify the **quarter-depth integer budget inequality** in literal zero axioms and contrast it with the Layer-2 real-shadow bridge onto classical real majorants.
+This chapter delivers three affirmative answers and anchors all core integer pillars in D5 on the strict backend (`strict_omega.axioms: []`). First, we formalize Bézout's identity and the **Euclid Prime-Escape theorem** with literal zero axioms, replacing the static claim of infinitely many primes with a constructive proof that every finite natural-number list of positive product carries a blind-spot witness $N_S = 1 + \prod S$ birthing a fresh prime outside the list; Section 13.2 also gives a diagonal escape that does not require a finite table: when rows and columns share one index type and the values admit a transformation without fixed points, some row is always missing. Second, we anchor the **Euler–Wallis convergent determinant** and automatic convergent coprimality in zero axioms, pairing them with classical Layer-2 Lean theorems on reduced denominators, logarithmic convergent length, and executable prime-factor order stripping in decidable monoids. Third, we certify the **quarter-depth integer budget inequality** in literal zero axioms and set it beside the parallel classical integer theorem in Layer-2 `Mathlib`, from which the error bound for real majorants follows without limits.
 
 ## 13.1 From Completed Infinite Sets to the Computable Arithmetic Horizon
 
@@ -31,9 +31,9 @@ $$
 The proof proceeds by strong induction on the second argument $b$. In the base case $b = 0$, we have $\gcd(a, 0) = a$ and the choice $(x, y) = (1, 0)$ satisfies $a \cdot 1 + 0 \cdot 0 = a$. When $b > 0$, Euclidean division yields $a = q b + r$ with $0 \le r < b$ and $\gcd(a, b) = \gcd(b, r)$. Applying the inductive hypothesis to the strictly smaller remainder $r < b$ produces integers $x', y'$ with $b x' + r y' = \gcd(b, r)$. Substituting $r = a - q b$ gives $a y' + b (x' - q y') = \gcd(a, b)$, so setting $x = y'$ and $y = x' - q y'$ completes the zero-axiom construction. The full proof is checked by the Lean kernel.
 :::
 
-Euclidean division together with [@thm-ch13-bezout-identity] already unlocks the core of elementary arithmetic: whenever a prime $p$ divides a product $a b$ and $p \nmid a$, we have $\gcd(p, a) = 1$, and multiplying $p x + a y = 1$ by $b$ yields $p (b x) + (a b) y = b$, forcing $p \mid b$ (Euclid's lemma, proved purely constructively with no completed infinity or choice; the frozen declaration [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul) records `strict_omega.axioms: []`).
+Euclidean division together with [@thm-ch13-bezout-identity] already unlocks the core of elementary arithmetic: whenever a prime $p$ divides a product $a b$ and $p \nmid a$, we have $\gcd(p, a) = 1$, and multiplying $p x + a y = 1$ by $b$ yields $p (b x) + (a b) y = b$, forcing $p \mid b$ (Euclid's lemma, proved purely constructively with no completed infinity or choice; the frozen declaration [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul) records `strict_omega.axioms: []`, with the ported library `OmegaMathlib` among its dependencies besides `OmegaInit` and `OmegaMath`).
 
-The same identity also reassembles a number from its remainders under coprime moduli. For example, $210$ and $13$ are coprime, and the certificate $210\cdot7-13\cdot113=1$ shows that $1470=210\cdot7$ leaves remainder $1$ on division by $13$, while it is plainly divisible by $2,3,5,7$: it is a switch that responds only to the modulus $13$. Five such switches split addition, subtraction and multiplication modulo $2730=2\cdot3\cdot5\cdot7\cdot13$ into five residue channels that pass no carries to one another. Euclidean division then cuts larger numbers, on demand, into base-$2730$ limbs, and each such cutting stops after finitely many steps. For the full hand computation and its costs, see the [modulo-2730 section of Appendix D](appendix-d-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730).
+The same identity also reassembles a number from its remainders under coprime moduli. For example, $210$ and $13$ are coprime, and the certificate $210\cdot7-13\cdot113=1$ shows that $1470=210\cdot7$ leaves remainder $1$ on division by $13$, while it is plainly divisible by $2,3,5,7$: it is a switch that responds only to the modulus $13$. Five such switches split addition, subtraction and multiplication modulo $2730=2\cdot3\cdot5\cdot7\cdot13$ into five residue channels that pass no carries to one another. Euclidean division then cuts larger numbers, on demand, into base-$2730$ limbs, and each such cutting stops after finitely many steps. For the full hand computation and its costs, see [Chapter 21](ch21-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730).
 
 ## 13.2 Euclidean Division, Bézout's Identity, and the Euclid Prime-Escape Mechanism
 
@@ -56,20 +56,20 @@ $$
 
 This construction needs no non-constructive existence principle, and its full prime-escape law is formally anchored in D5 on the strict backend (`strict_omega.axioms: []`):
 
-::: {.theorem #thm-ch13-euclid-prime-escape title="Euclid Prime-Escape Theorem" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape"}
-The cited D5 declarations record `strict_omega.axioms: []`. Let $s$ be any finite natural-number list (`s : NatList`) with strictly positive product ($0 < s.\mathrm{prod}$). Then there exists a natural number $p$ satisfying simultaneously
+::: {.theorem #thm-ch13-euclid-prime-escape title="Euclid Prime-Escape Theorem" lean="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos"}
+The cited D5 declaration records `strict_omega.axioms: []` on the strict side and `propext` on the official side. Let $s$ be any finite natural-number list (`s : NatList`; its entries may be any natural numbers, and the empty list has product $1$). Then a prime that divides $s.\mathrm{prod} + 1$ and is absent from the list exists if and only if the product of the list is positive:
 
 $$
-\operatorname{IsPrime}(p) \;\wedge\; \bigl(p \mid (s.\mathrm{prod} + 1)\bigr) \;\wedge\; p \notin s.
+\Bigl(\exists\, p \in \mathbb{N},\;\; \operatorname{IsPrime}(p) \;\wedge\; p \mid (s.\mathrm{prod} + 1) \;\wedge\; p \notin s\Bigr) \iff 0 < s.\mathrm{prod}.
 $$
 
 :::
 
 ::: {.proof}
-From $0 < s.\mathrm{prod}$ we have $s.\mathrm{prod} \ge 1$, so the witness $N_s := s.\mathrm{prod} + 1$ satisfies $N_s \ge 2$. Within the finite range $\{2, \dots, N_s\}$, $N_s$ divides itself, so bounded smallest-divisor search returns a least divisor $p$ with $2 \le p \le N_s$ and $p \mid N_s$. Any proper divisor $1 < a < p$ of $p$ would divide $N_s$ by transitivity, contradicting minimality; hence $\operatorname{IsPrime}(p)$ holds. For escape, if $p \in s$ then $p \mid s.\mathrm{prod}$; combined with $p \mid (s.\mathrm{prod} + 1)$ this forces $p \mid 1$ (mirrored arithmetically by remainder $1$ and the Bézout certificate $1 \cdot N_s - M_p \cdot p = 1$), contradicting primality ($p \ge 2$). Therefore $p \notin s$. The full proof is checked by the Lean kernel.
+From left to right, if $s.\mathrm{prod} = 0$ then $s.\mathrm{prod} + 1 = 1$, whose only divisor is $1$; a prime is greater than $1$, so no such $p$ exists. From right to left, $0 < s.\mathrm{prod}$ gives $s.\mathrm{prod} \ge 1$, so the witness $N_s := s.\mathrm{prod} + 1$ satisfies $N_s \ge 2$. Within the finite range $\{2, \dots, N_s\}$, $N_s$ divides itself, so bounded smallest-divisor search returns a least divisor $p$ with $2 \le p \le N_s$ and $p \mid N_s$. Any proper divisor $1 < a < p$ of $p$ would divide $N_s$ by transitivity, contradicting minimality; hence $\operatorname{IsPrime}(p)$ holds. For escape, if $p \in s$ then $p \mid s.\mathrm{prod}$; combined with $p \mid (s.\mathrm{prod} + 1)$ this forces $p \mid 1$ (mirrored arithmetically by remainder $1$ and the Bézout certificate $1 \cdot N_s - M_p \cdot p = 1$), contradicting primality ($p \ge 2$). Therefore $p \notin s$. The full proof is checked by the Lean kernel.
 :::
 
-One classic misconception must be guarded against: **the witness $N_S$ itself need not be prime.** [@thm-ch13-euclid-prime-escape] guarantees that $N_S$ possesses a prime divisor outside $S$ (such as the bounded smallest divisor $q = \operatorname{minPrimeDiv}(N_S)$), not that $N_S$ stays indivisible. The worked ledger below exhibits the exact threshold where $N_S$ first splits.
+One classic misconception must be guarded against: **the witness $N_S$ itself need not be prime.** [@thm-ch13-euclid-prime-escape] guarantees that $N_S$ possesses a prime divisor outside $S$ (such as the bounded smallest divisor $q = \operatorname{minPrimeDiv}(N_S)$), not that $N_S$ stays indivisible. Nor can the positive-product hypothesis be dropped: if the list contains $0$, the witness is $1$ and has no prime divisor, which is the left-to-right half of the theorem. The worked ledger below exhibits the exact threshold where $N_S$ first splits.
 
 ::: {.example #ex-ch13-euclid-escape-chain title="Worked Constructive Prime-Escape Chain: From Empty List to 30031 = 59 × 509"}
 Starting from the empty list, compute $N_S$, its remainder modulo every $p \in S$, and its smallest prime divisor $q = \operatorname{minPrimeDiv}(N_S)$ for the initial prime prefixes (illustrating [@thm-ch13-euclid-prime-escape] and [@thm-ch13-bezout-identity]):
@@ -84,8 +84,36 @@ Starting from the empty list, compute $N_S$, its remainder modulo every $p \in S
 | $[2, 3, 5, 7, 11]$ | $2310$ | $2311$ | all $1$ | $2311$ | $2311$ (prime) |
 | $[2, 3, 5, 7, 11, 13]$ | $30030$ | $30031$ | all $1$ | $59$ | $59 \times 509$ (composite) |
 
-Across the first six rows, $N_S$ happens to be prime itself; at the seventh row $S = [2, 3, 5, 7, 11, 13]$, $N_S = 30031$ first factors into the composite product $59 \times 509$. Even so, $30031$ leaves remainder $1$ upon division by each of $2, 3, 5, 7, 11, 13$, bounded trial division captures the fresh prime $q = 59 \notin S$ on the spot, and explicit Bézout identities such as $1 \cdot 30031 - 2310 \cdot 13 = 1$ certify in pure integer arithmetic that no prior prime can divide $N_S$.
+Across the first six rows, $N_S$ happens to be prime itself; at the seventh row $S = [2, 3, 5, 7, 11, 13]$, $N_S = 30031$ first factors into the composite product $59 \times 509$. Even so, $30031$ leaves remainder $1$ upon division by each of $2, 3, 5, 7, 11, 13$ (by the frozen declaration [`remainder_succ_prod_eq_one`](lean:D5/S3/Arith/EuclideanDivision/EscapeAndDepth.remainder_succ_prod_eq_one), dividing $\prod S + 1$ by any member of the list $S$ that is greater than $1$ leaves remainder $1$, for every finite natural-number list $S$; the member need not be prime and the product need not be positive, and the strict axiom list is `[]`), bounded trial division captures the fresh prime $q = 59 \notin S$ on the spot, and explicit Bézout identities such as $1 \cdot 30031 - 2310 \cdot 13 = 1$ certify in pure integer arithmetic that no prior prime can divide $N_S$.
 :::
+
+Prime escape builds a number missing from a list. If each entry of the list is a whole row of values instead of a single number, can the list itself still supply a missing row? It can, and we need not know in advance how long the list is. Take a table of $0$s and $1$s with three rows and three columns, read off the diagonal, and flip each entry:
+
+| | Column $1$ | Column $2$ | Column $3$ |
+| :--- | :---: | :---: | :---: |
+| Row $1$ | $\mathbf{0}$ | $1$ | $1$ |
+| Row $2$ | $1$ | $\mathbf{1}$ | $0$ |
+| Row $3$ | $0$ | $0$ | $\mathbf{0}$ |
+| Flipped diagonal | $1$ | $0$ | $1$ |
+
+The new row differs from row $1$ in column $1$, from row $2$ in column $2$, and from row $3$ in column $3$ (`by direct algebraic derivation`). Neither the number three nor the restriction to two values plays any role in the argument. All it uses is that flipping changes every value:
+
+::: {.theorem #thm-ch13-relative-diagonal-escape title="Relative Diagonal Escape" lean="D5/S0/Diagonal/Naturality/RelativeDiagonalEscape.relative_diagonal_escape"}
+The cited D5 declaration records `strict_omega.axioms: []`. Let $A$ and $Y$ be arbitrary types and let $L : A \to A \to Y$ be any function, with $L(a)$ called row $a$. Let $\tau : Y \to Y$ have no fixed point, meaning $\tau(y) \ne y$ for every $y \in Y$. Then the transformed diagonal is not a row of $L$:
+
+$$
+\neg\,\exists\, a \in A,\quad L(a) = \bigl(b \mapsto \tau(L(b)(b))\bigr).
+$$
+
+:::
+
+::: {.proof}
+If row $a$ were equal to this function, evaluating at $b = a$ would give $L(a)(a) = \tau(L(a)(a))$, contradicting the absence of fixed points. The full proof is checked by the Lean kernel.
+:::
+
+The two escapes differ in what they need and what they deliver. Euclid's witness requires a finished product, so its list must be finite, and in return it yields a prime. The diagonal allows $A$ to be all the natural numbers, and yields only a row the table lacks. Taking $Y = \{0, 1\}$ shows that any rule assigning a sequence of $0$s and $1$s to each natural number misses some sequence, and this step never treats the sequences as a completed totality. If $L$ and $\tau$ can be computed entry by entry, so can the missing sequence: its entry $b$ takes one evaluation of $L(b)(b)$ and one application of $\tau$ (`by direct algebraic derivation`).
+
+The absence of fixed points cannot be dropped. If $\tau(y_0) = y_0$, fill the whole table with $y_0$: the transformed diagonal is still $y_0$ everywhere and agrees with every row. For nonempty $A$, then, $\tau$ sends the diagonal of every table outside that table if and only if $\tau$ has no fixed point (`by direct algebraic derivation`). With only two values, flipping is the sole transformation that qualifies: for a Boolean operation $\sigma$, the equation $\sigma(V(h)(h)) = V(h)(h)$ fails for every type $H$ (a `Type` in Lean), every $V : H \to H \to \{0, 1\}$ and every $h \in H$ if and only if $\sigma$ agrees pointwise with negation (frozen declaration [`boolean_swap_carries_diagonal_escape`](lean:D5/S0/Computability/Diagonalization/BooleanSwapLoad.boolean_swap_carries_diagonal_escape)). Both this declaration and the theorem above use only `OmegaInit` on the strict backend and only `Init` on the official backend, and both backends record the axiom list `[]`. [Chapter 17](ch17-observer-universe-and-single-gradient.md#sec-om-ch17-observer-pentad-and-structural-time) applies the same argument to published predictions, with predictors in place of rows.
 
 ## 13.3 Finite Continued Fractions, the Euler–Wallis Determinant, and the Logarithmic Length Bound
 
@@ -104,7 +132,7 @@ $$
 p_n = a_n p_{n-1} + p_{n-2}, \qquad q_n = a_n q_{n-1} + q_{n-2} \qquad (0 \le n \le m).
 $$
 
-Writing $M_k := \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$, every stage $0 \le n \le m$ satisfies the matrix product identity
+Writing $M_k := \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$, every stage $0 \le n \le m$ satisfies the matrix product identity (one inductive step in $n$, `by direct algebraic derivation`)
 
 $$
 \begin{pmatrix} p_n & p_{n-1} \\ q_n & q_{n-1} \end{pmatrix}
@@ -174,6 +202,8 @@ where $\lfloor\log_2 d\rfloor$ denotes the natural base-$2$ floor logarithm (`Na
 The proof proceeds by strong induction on $d = \operatorname{den}(x)$. When $\operatorname{fract}(x) = 0$, the list has length $1 \le 2\lfloor\log_2 d\rfloor + 1$. Otherwise set $t = \operatorname{fract}(x)^{-1}$, whose denominator satisfies $\operatorname{den}(t) < d$; if $\operatorname{fract}(t) = 0$, then $d \ge 2$ forces $\lfloor\log_2 d\rfloor \ge 1$ and the list has length $2 \le 3 \le 2\lfloor\log_2 d\rfloor + 1$. If $\operatorname{fract}(t) \neq 0$, put $u = \operatorname{fract}(t)^{-1}$. Because $\lfloor t \rfloor \ge 1$, the key lemma `second_den_sum_le` establishes $\operatorname{den}(u) + \operatorname{den}(t) \le d$; combined with $\operatorname{den}(u) < \operatorname{den}(t)$ this yields $2\operatorname{den}(u) \le d$, so the denominator halves at least once every two Euclidean stages ($\lfloor\log_2 \operatorname{den}(u)\rfloor + 1 \le \lfloor\log_2 d\rfloor$). Applying the inductive hypothesis to $u$ completes the bound (counting complete-quotient stages, not bit operations). The full proof is checked by the Lean kernel.
 :::
 
+The list is exact: a rational $z$ occurs in $\operatorname{convergents}(x)$ if and only if $z$ is a classical convergent of $x$ at some stage (frozen declaration [`mem_convergents_iff`](lean:D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.mem_convergents_iff)).
+
 ::: {.example #ex-ch13-fibonacci-convergents title="Worked Verification: Euler–Wallis Determinants and Length Bound for 34/21"}
 Take the ratio of consecutive Fibonacci numbers $x = \frac{34}{21}$ (the worst-case growth profile for Euclidean stages). Checking [@thm-ch13-reduced-den] first on a reducible fraction, $\gcd(12, 30) = 6$ gives $\operatorname{den}(\operatorname{reduced}(12, 30)) = 30 / 6 = 5$; for $x = 34/21$, $\gcd(34, 21) = 1$ gives $\operatorname{den}(34/21) = 21$. Expanding $\frac{34}{21} = [1; 1, 1, 1, 1, 1, 2]$ produces all $7$ convergents and their Euler–Wallis determinants (illustrating [@thm-ch13-cf-convergent-determinant] and [@thm-ch13-cf-convergent-coprime], with row $n$ matching the prefix of coefficient count $k = n + 2$):
 
@@ -190,15 +220,15 @@ Take the ratio of consecutive Fibonacci numbers $x = \frac{34}{21}$ (the worst-c
 Every convergent is certified coprime by [@thm-ch13-cf-convergent-coprime]. Testing [@thm-ch13-convergents-length-log]: since $2^4 = 16 \le 21 < 32 = 2^5$, we have $\lfloor\log_2 21\rfloor = 4$, giving upper bound $2 \times 4 + 1 = 9 \ge 7$. At every double step the Fibonacci sum confirms the halving inequality directly: $8 + 13 = 21 \le 21$ and $3 + 5 = 8 \le 8$.
 :::
 
-The static figure below places the chapter's three zero-axiom arithmetic pillars side by side: the Euclid prime-escape chain through $30031 = 59 \times 509$ ([@thm-ch13-euclid-prime-escape], [@ex-ch13-euclid-escape-chain]), the Euler–Wallis alternating determinant chain for $34/21$ ([@thm-ch13-cf-convergent-determinant], [@thm-ch13-cf-convergent-coprime], [@ex-ch13-fibonacci-convergents]), and a preview of the base-$4$ quarter-depth integer budget $70 < 128$ formalized in Section 13.5 ([@thm-ch13-omega-quarter-depth-integer], [@ex-ch13-quarter-depth-worked]).
+The static figure below places the chapter's three zero-axiom arithmetic pillars in one view: at upper left, the Euclid prime-escape chain through $30031 = 59 \times 509$ ([@thm-ch13-euclid-prime-escape], [@ex-ch13-euclid-escape-chain]); at lower left, the seven convergents of $34/21$ with their alternating Euler–Wallis determinants ([@thm-ch13-cf-convergent-determinant], [@thm-ch13-cf-convergent-coprime], [@ex-ch13-fibonacci-convergents]); and on the right, a preview of the base-$4$ quarter-depth integer budget $70 < 128$ formalized in Section 13.5 ([@thm-ch13-omega-quarter-depth-integer], [@ex-ch13-quarter-depth-worked]).
 
 ::: {.figure src="ch13-euclid-cf-depth"}
-**Prime escape, finite continued fractions, and quarter-depth budgets.** The figure juxtaposes the Euclid witness sequence $N_S = 1 + \prod S$ reaching its first composite split at $30031 = 59 \times 509$ ([@thm-ch13-euclid-prime-escape]), the seven Euler–Wallis convergents of $34/21$ preserving alternating unit determinant $p_{n+1}q_n - p_n q_{n+1} = (-1)^n$ and automatic coprimality ([@thm-ch13-cf-convergent-determinant], [@thm-ch13-cf-convergent-coprime]), and the limit-free integer budget $70 < 2 \cdot 4^3 = 128$ certified at sharp depth $N = 2$ for majorant $7/2$ and tolerance $1/10$ ([@thm-ch13-omega-quarter-depth-integer]).
+**Prime escape, finite continued fractions, and quarter-depth budgets.** The figure juxtaposes the Euclid witness sequence $N_S = 1 + \prod S$ reaching its first composite split at $30031 = 59 \times 509$ ([@thm-ch13-euclid-prime-escape]), the seven Euler–Wallis convergents of $34/21$ preserving alternating unit determinant $p_{n+1}q_n - p_n q_{n+1} = (-1)^n$ and automatic coprimality ([@thm-ch13-cf-convergent-determinant], [@thm-ch13-cf-convergent-coprime]), and the staircase $2 \cdot 4^{N+1}$ first rising above $c q = 70$ at the sharp depth $N = 2$, which certifies the limit-free integer budget $70 < 2 \cdot 4^3 = 128$ ([@thm-ch13-omega-quarter-depth-integer]).
 :::
 
 ## 13.4 Executable Prime-Factor Stripping in Decidable Monoids
 
-Finite arithmetic algorithms extend well beyond fraction reduction. Suppose an operator or rotation $x$ in a monoid $G$ with decidable equality returns to the identity after $m > 0$ steps ($x^m = 1$), and we wish to find its **exact minimal period (order)** $\operatorname{orderOf}(x)$. We do not need to scan all $m$ exponents: given any finite list $P$ covering the prime divisors of $m$, repeatedly testing whether dividing the current exponent by $p \in P$ preserves $x^{n/p} = 1$ strips away every extraneous factor and lands squarely on $\operatorname{orderOf}(x)$.
+Finite arithmetic algorithms extend well beyond fraction reduction. Suppose an operator or rotation $x$ in a monoid $G$ with decidable equality returns to the identity after $m > 0$ steps ($x^m = 1$), and we wish to find its **exact minimal period (order)** $\operatorname{orderOf}(x)$. We do not need to scan all $m$ exponents: given any finite list $P$ covering the prime divisors of $m$, repeatedly testing whether dividing the current exponent by $p \in P$ preserves $x^{n/p} = 1$ strips away every extraneous factor and lands squarely on $\operatorname{orderOf}(x)$. Like the reduced-denominator formula and the length bound in the previous section, the theorem below rests on `Mathlib`. For all three, the frozen records contain no axiom measurement; the three standard axioms `propext`, `Classical.choice`, and `Quot.sound` are the permitted upper bound.
 
 ::: {.theorem #thm-ch13-strip-factors-correct title="Correctness of Executable Prime-Factor Stripping for Element Order" lean="D5/S3/FiniteGroups/Cyclic/VerifiedPrimeFactorStripping.stripFactors_correct"}
 Let $G$ be a monoid with decidable equality (`DecidableEq`), let $x \in G$, and let $m \in \mathbb{N}$ satisfy $0 < m$ and $x^m = 1$. Let $P : \mathrm{List}\,\mathbb{N}$ be any finite list covering all prime divisors of $m$ (for every prime $p$, $p \mid m \implies p \in P$; duplicates and extra naturals are permitted). Define $\operatorname{stripFactor}(x, p, n)$ to recurse on $n/p$ whenever $1 < p$, $0 < n$, $p \mid n$, and $x^{n/p} = 1$, returning $n$ otherwise, and let $M := \operatorname{stripFactors}(x, P, m)$ fold $\operatorname{stripFactor}$ over $P$. Then
@@ -222,31 +252,29 @@ Analytic number theory and spectral estimates abound with arguments that appear 
 Yet the moment we bound the majorant by a rational fraction $C \le c/d$ and express the tolerance rationally as $\varepsilon = p/q$, the entire geometric budget collapses into a single total function of natural numbers:
 
 $$
-\operatorname{quarterDepth}(c, d, p, q) := \left\lfloor \log_4 \left\lfloor \frac{c q}{d p} \right\rfloor \right\rfloor.
+\operatorname{quarterDepth}(c, d, p, q) := \left\lfloor \log_4 \left\lfloor \frac{c q}{d p} \right\rfloor \right\rfloor \qquad (d, p > 0),
 $$
 
-In the pinned `trureturing` library, this budget exhibits the monograph's cleanest separation between the **zero-axiom integer core** and the **Layer-2 real shadow**. First, the integer strict inequality itself is proved with **literal zero axioms (`strict_omega.axioms: []`)** in the strict build of D5 using `OmegaInit` and `OmegaMath`, importing neither Lean's standard `Init` nor `Mathlib`:
+with the value taken to be $0$ when the inner quotient is $0$. The function of the same name in the zero-axiom library performs no division and counts repeated multiplications by $4$ instead. For $d, p > 0$ the two procedures give the same value, by the manual derivation later in this section.
 
-::: {.theorem #thm-ch13-omega-quarter-depth-integer title="Strict Integer Inequality for the Quarter-Depth Budget" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"}
-The cited D5 declarations record `strict_omega.axioms: []`. For all natural numbers $c, d, p, q, N \in \mathbb{N}$ (`Omega.Nat`) satisfying $0 < d$, $0 < p$, and $\operatorname{quarterDepth}(c, d, p, q) \le N$, the exact integer strict inequality holds:
+In the pinned `trureturing` library, this budget exhibits the monograph's cleanest separation between the **zero-axiom integer core** and the **Layer-2 real shadow**. First, the equivalence between the depth bound and the integer strict inequality is proved with **literal zero axioms (`strict_omega.axioms: []`)** in the strict build of D5 using `OmegaInit` and `OmegaMath`, importing neither Lean's standard `Init` nor `Mathlib`:
+
+::: {.theorem #thm-ch13-omega-quarter-depth-integer title="Necessary and Sufficient Condition for the Quarter-Depth Integer Budget" lean="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff"}
+The cited D5 declaration records `strict_omega.axioms: []` on the strict side and `propext` on the official side. For natural numbers $c, d, p, q$ (`Omega.Nat`), $\operatorname{quarterDepth}(c, d, p, q)$ starts from the threshold $4dp$, multiplies it by $4$ until it exceeds $c q$, with at most $c q$ multiplications allowed, and returns the number of multiplications made. If $0 < d$ and $0 < p$, then for every natural number $N$,
 
 $$
-c \cdot q < (d \cdot p) \cdot 4^{N + 1}.
+\operatorname{quarterDepth}(c, d, p, q) \le N \iff c \cdot q < (d \cdot p) \cdot 4^{N + 1}.
 $$
 
 :::
 
 ::: {.proof}
-From $0 < d$ and $0 < p$ we have $d \cdot p > 0$. Set $m := \lfloor (c \cdot q) / (d \cdot p) \rfloor$ using zero-axiom natural Euclidean division in `Omega.Nat`. By the discrete base-$4$ construction of `quarterDepth`, the bound $\operatorname{quarterDepth}(c, d, p, q) \le N$ implies $m < 4^{N + 1}$, hence $m + 1 \le 4^{N + 1}$. Writing $c \cdot q = (d \cdot p) m + r$ with strict remainder bound $r < d \cdot p$ gives directly
-
-$$
-c \cdot q = (d \cdot p) m + r < (d \cdot p)(m + 1) \le (d \cdot p) \cdot 4^{N + 1},
-$$
-
-using only inductive natural-number arithmetic inside `OmegaInit` and `OmegaMath` with empty axiom closure. The full proof is checked by the Lean kernel.
+After $k$ multiplications the threshold is $4dp \cdot 4^k = (d p) \cdot 4^{k + 1}$. Since $d, p > 0$, we have $c q < 4^{c q} \le 4dp \cdot 4^{c q}$, so the cap never cuts the search short, and when the search stops the threshold really does exceed $c q$. If the returned value is at most $N$, then, because the thresholds increase, the threshold $(d p) \cdot 4^{N + 1}$ after $N$ multiplications also exceeds $c q$. Conversely, if $c q < (d p) \cdot 4^{N + 1}$, the search stops after at most $N$ multiplications, so the returned value is at most $N$. The full proof is checked by the Lean kernel.
 :::
 
-When classical analytic Weil–Burnol estimates require transferring this integer budget onto a real majorant $C \in \mathbb{R}$, the Layer-2 `Mathlib` module `BurnolRationalDepthBudget` provides the parallel `Init`/`Mathlib` integer certificate (`rationalQuarterDepth_integer_sound`) together with the one-way, limit-free real-shadow transfer (`rationalQuarterDepth_real_sound`):
+Both sides use only multiplication and comparison of natural numbers. The right-hand side holds when $N$ is the depth itself and fails for every smaller $N$. So `quarterDepth` returns exactly the least $N$ with $c q < (d p) \cdot 4^{N + 1}$.
+
+When classical analytic Weil–Burnol estimates require transferring this integer budget onto a real majorant $C \in \mathbb{R}$, the Layer-2 `Mathlib` module `BurnolRationalDepthBudget` provides the parallel `Init`/`Mathlib` integer certificate (`rationalQuarterDepth_integer_sound`, which states only the half that derives the inequality from the depth bound) together with the one-way, limit-free real-shadow transfer (`rationalQuarterDepth_real_sound`). Both declarations rest on `Mathlib`. Their frozen records contain no axiom measurement; the three standard axioms `propext`, `Classical.choice`, and `Quot.sound` are the permitted upper bound:
 
 ::: {.theorem #thm-ch13-quarter-depth-integer title="Exact Integer Strict Inequality for the Quarter-Depth Budget" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound"}
 For natural numbers $c, d, p, q \in \mathbb{N}$, define the computable integer depth
@@ -270,7 +298,7 @@ $$
 c q = (d p) m + r < (d p)(m + 1) \le (d p) \cdot 4^{N + 1}.
 $$
 
-Not a single real number, logarithm, or floating-point rounding step appears anywhere in the proof. The full proof is checked by the Lean kernel.
+The proof uses only natural-number multiplication, division, and the discrete integer logarithm, with no real completion and no floating-point approximation. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ch13-quarter-depth-real title="Limit-Free Real Transfer of the Quarter-Depth Integer Budget" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound"}
@@ -285,6 +313,16 @@ $$
 ::: {.proof}
 Casting the exact integer inequality $c q < (d p) \cdot 4^{N + 1}$ from [@thm-ch13-quarter-depth-integer] into $\mathbb{R}$ and dividing both sides by the strictly positive product $d q \cdot 4^{N + 1}$ gives $\frac{c / d}{4^{N + 1}} < \frac{p}{q}$. Dividing $C \le \frac{c}{d}$ by $4^{N + 1} > 0$ and chaining the inequalities yields $(1/4)^{N + 1} C \le \frac{c / d}{4^{N + 1}} < \frac{p}{q}$. The full proof is checked by the Lean kernel.
 :::
+
+The real theorem rests directly on the parallel `Mathlib` integer theorem; the pinned frozen library contains no declaration transferring it from the zero-axiom version. The correspondence can be completed by hand. The readout `toStdNat` sends zero to $0$ and successor to successor, and it preserves addition and multiplication ([@thm-ch18-omega-shadow-bridge]). It is therefore a bijection onto $\mathbb{N}$ that preserves and reflects strict order, so the inequality $c q < (d p) \cdot 4^{N + 1}$ is true in one version of the natural numbers exactly when it is true in the other.
+
+It remains to compare the two depth functions. By [@thm-ch13-omega-quarter-depth-integer], for $d, p > 0$ we have $\operatorname{quarterDepth}(c, d, p, q) \le N$ if and only if $c q < (d p) \cdot 4^{N + 1}$. The `Mathlib` version first takes the quotient $m = \lfloor c q / (d p) \rfloor$ and then the logarithm: $\operatorname{Nat.log}\; 4\; m \le N$ if and only if $m < 4^{N+1}$, while every positive integer $K$ satisfies $m < K$ if and only if $c q < (d p) K$, so $K = 4^{N+1}$ gives the same condition:
+
+$$
+\operatorname{rationalQuarterDepth}(c, d, p, q) \le N \iff c q < (d p) \cdot 4^{N + 1}.
+$$
+
+The two depth functions therefore take the same values, and the logarithm formula at the start of this section also holds for the zero-axiom version (`by direct algebraic derivation`).
 
 ::: {.example #ex-ch13-quarter-depth-worked title="Worked Example: Sharp Depth N = 2 for Majorant 7/2 and Error Budget 1/10"}
 Take the rational majorant $\frac{c}{d} = \frac{7}{2}$ ($c = 7, d = 2$) and target error budget $\frac{p}{q} = \frac{1}{10}$ ($p = 1, q = 10$), and evaluate [@thm-ch13-omega-quarter-depth-integer] and [@thm-ch13-quarter-depth-real] by hand (`by direct algebraic derivation`). The cross products are $c q = 7 \times 10 = 70$ and $d p = 2 \times 1 = 2$, yielding natural quotient $\lfloor 70 / 2 \rfloor = 35$. Since $4^2 = 16 \le 35 < 64 = 4^3$, the computable depth is exactly
@@ -305,13 +343,13 @@ Conversely, reducing the depth to $N = 1$ fails both tests immediately: $(d p) \
 :::
 
 ::: {.remark #rem-ch13-zero-axiom-horizon title="The Strict Integer Core and the Classical Real Shadow"}
-Stepping back across the chapter's ten frozen theorems reveals a razor-sharp axiomatic boundary. Bézout's identity ([@thm-ch13-bezout-identity]), Euclid prime escape ([@thm-ch13-euclid-prime-escape]), the Euler–Wallis convergent determinant ([@thm-ch13-cf-convergent-determinant]), convergent coprimality ([@thm-ch13-cf-convergent-coprime]), and the integer quarter-depth inequality ([@thm-ch13-omega-quarter-depth-integer]) are all formally verified in the strict build of D5 using `OmegaInit` and `OmegaMath` with **literal zero axioms (`strict_omega.axioms: []`)**, touching neither classical choice, quotient axioms, nor real completeness. Meanwhile, [@thm-ch13-reduced-den], [@thm-ch13-convergents-length-log], [@thm-ch13-strip-factors-correct], and the classical `BurnolRationalDepthBudget` pair ([@thm-ch13-quarter-depth-integer] and [@thm-ch13-quarter-depth-real]) supply the Layer-2 `Mathlib` bridge whenever classical analytic Weil–Burnol majorants are needed — exemplifying the one-way shadow architecture audited across the full monograph in [Chapter 18](ch18-zero-axiom-kernel-and-shadow-bridge.md).
+Stepping back across the chapter's eleven theorem boxes reveals a razor-sharp axiomatic boundary. Bézout's identity ([@thm-ch13-bezout-identity]), Euclid prime escape ([@thm-ch13-euclid-prime-escape]), relative diagonal escape ([@thm-ch13-relative-diagonal-escape]), the Euler–Wallis convergent determinant ([@thm-ch13-cf-convergent-determinant]), convergent coprimality ([@thm-ch13-cf-convergent-coprime]), and the integer quarter-depth inequality ([@thm-ch13-omega-quarter-depth-integer]) are all formally verified in the strict build of D5 using `OmegaInit` and `OmegaMath` with **literal zero axioms (`strict_omega.axioms: []`)**, touching neither classical choice, quotient axioms, nor real completeness. Meanwhile, [@thm-ch13-reduced-den], [@thm-ch13-convergents-length-log], and [@thm-ch13-strip-factors-correct] are general Layer-2 `Mathlib` theorems on rationals and monoids, while the classical `BurnolRationalDepthBudget` pair ([@thm-ch13-quarter-depth-integer] and [@thm-ch13-quarter-depth-real]) is stated in parallel with the zero-axiom integer theorem and serves classical analytic Weil–Burnol majorants — exemplifying the layered pattern of a zero-axiom rational core with a one-way classical shadow, audited across the full monograph in [Chapter 18](ch18-zero-axiom-kernel-and-shadow-bridge.md).
 :::
 
 The film below follows the chapter's hand-worked examples, threading Euclidean division, prime escape, finite continued fractions, and the quarter-depth budget into a single line.
 
 ::: {.film src="euclids-escape"}
-**A division that always stops is enough to make primes escape, fractions close in, and error budgets land in integers (2 min 45 s).** A cyan bar cuts $30031$ into $2310$ blocks of $13$ plus a magenta remainder $1$, and the amber certificate $1 \cdot 30031 - 2310 \cdot 13 = 1$ leads to the green Bézout identity ([@thm-ch13-bezout-identity]). In the escape ledger the first six witnesses $2, 3, 7, 31, 211, 2311$ are prime; at $30031$ bounded trial division stops at the amber $59$, $30031 = 59 \times 509$, and the green tag points to [@thm-ch13-euclid-prime-escape]. Euclid's ladder unfolds $34/21$ as $[1; 1, 1, 1, 1, 1, 2]$, and the Euler–Wallis convergents $1/1$ through $34/21$ meet the length bound $7 \le 2 \cdot 4 + 1 = 9$ ([@thm-ch13-convergents-length-log]); the step determinant $-1$, the determinant $(-1)^7$ of $M(1)^6 M(2)$, and the neighbouring cross products $\pm 1$ correspond to [@thm-ch13-cf-convergent-determinant] and [@thm-ch13-cf-convergent-coprime], while the alternating gaps $1/(q_n q_{n+1})$ on the number line are a violet hand derivation. Finally, majorant $7/2$ and tolerance $1/10$ give $\lfloor 70/2 \rfloor = 35$ and depth $2$; the green integer inequality $70 < 128$ ([@thm-ch13-omega-quarter-depth-integer]) sits beside the classical shadow $7/128 < 1/10$ ([@thm-ch13-quarter-depth-real]), and depth $1$ fails. All worked numbers are computed on screen; "strict backend, zero axioms" appears only on the five theorems the chapter records that way.
+**A division that always stops is enough to make primes escape, fractions close in, and error budgets land in integers (2 min 45 s).** A cyan bar cuts $30031$ into $2310$ blocks of $13$ plus a magenta remainder $1$, and the amber certificate $1 \cdot 30031 - 2310 \cdot 13 = 1$ leads to the green Bézout identity ([@thm-ch13-bezout-identity]). In the escape ledger the first six witnesses $2, 3, 7, 31, 211, 2311$ are prime; at $30031$ bounded trial division stops at the amber $59$, $30031 = 59 \times 509$, and the green tag points to [@thm-ch13-euclid-prime-escape]. Euclid's ladder unfolds $34/21$ as $[1; 1, 1, 1, 1, 1, 2]$, and the Euler–Wallis convergents $1/1$ through $34/21$ meet the length bound $7 \le 2 \cdot 4 + 1 = 9$ ([@thm-ch13-convergents-length-log]); the step determinant $-1$, the determinant $(-1)^7$ of $M(1)^6 M(2)$, and the neighbouring cross products $\pm 1$ correspond to [@thm-ch13-cf-convergent-determinant] and [@thm-ch13-cf-convergent-coprime], while the alternating gaps $1/(q_n q_{n+1})$ on the number line are a violet hand derivation. Finally, majorant $7/2$ and tolerance $1/10$ give $\lfloor 70/2 \rfloor = 35$ and depth $2$; the green integer inequality $70 < 128$ ([@thm-ch13-omega-quarter-depth-integer]) sits beside the classical shadow $7/128 < 1/10$ ([@thm-ch13-quarter-depth-real]), and depth $1$ fails. All worked numbers are computed on screen; "strict backend, zero axioms" appears only on five theorem boxes: Bézout's identity, prime escape, the convergent determinant, convergent coprimality, and the integer budget.
 :::
 
 Before moving on to global adelic closure, you can test all three finite integer constructions interactively in the lab card below: step through the prime-escape chain up to $30031 = 59 \times 509$, trace the Euler–Wallis alternating determinants on $34/21$, and vary the rational majorant and tolerance to inspect the sharp quarter-depth threshold $70 < 128$.
@@ -320,4 +358,4 @@ Before moving on to global adelic closure, you can test all three finite integer
 **Prime escape, continued fractions, and quarter-depth budget lab card (`euclid-cf-quarter-depth`).** Step interactively through finite prime lists and the Euclid witness $N_S = 1 + \prod S$ up to the composite split $30031 = 59 \times 509$ ([@thm-ch13-euclid-prime-escape]), inspect the Euler–Wallis convergents and alternating unit determinants $\pm 1$ for $34/21$ ([@thm-ch13-cf-convergent-determinant], [@thm-ch13-cf-convergent-coprime]), and verify the integer inequality $c q = 70 < (d p)\cdot 4^{N+1} = 128$ at sharp depth $N = 2$ for majorant $c/d = 7/2$ and tolerance $p/q = 1/10$ alongside its limit-free real shadow ([@thm-ch13-omega-quarter-depth-integer], [@thm-ch13-quarter-depth-real]).
 :::
 
-Finite arithmetic now guarantees that primes emerge on demand whenever stepping escapes all prior periods. Two deeper questions immediately arise: **across all metrics on $\mathbb{Q}$, how does flat archimedean stretching balance against every prime contraction? And when an odd prime leaves the commutative line to split into non-commuting integer spinors on the three-sphere $\mathbb{T}_3(\mathbb{Q})$, what free geometric labyrinth does it build?** We turn to these questions in [Chapter 14](ch14-adelic-closure-and-hurwitz-primes.md).
+Finite arithmetic now guarantees that primes emerge on demand whenever stepping escapes all prior periods. Two deeper questions immediately arise: **across all metrics on $\mathbb{Q}$, how does flat archimedean stretching balance against every prime contraction? And when an odd prime leaves the commutative line to split into non-commuting integer spinors on the three-sphere, what free geometric labyrinth does it build?** We turn to these questions in [Chapter 14](ch14-adelic-closure-and-hurwitz-primes.md).

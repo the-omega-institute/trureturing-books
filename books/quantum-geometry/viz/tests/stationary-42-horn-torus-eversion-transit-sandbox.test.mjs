@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers } from '../../../../tools/node/viz-testkit.mjs';
 
+const screen = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
 const BOOK = 'quantum-geometry';
 const ID = 'stationary-42-horn-torus-eversion-transit-sandbox';
 const PRESETS = [
@@ -15,10 +17,81 @@ const { page, check } = T;
 const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, expected),
   JSON.stringify({ actual, expected }).slice(0, 350));
 
+async function shellChecks(p, closeId) {
+  const mismatches = await p.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    return Object.entries(tokens).filter(([key, value]) => root.getPropertyValue('--tr-' + key).trim() !== value);
+  }, screen);
+  check('All 22 screen tokens reach the page', Object.keys(screen).length === 22 && !mismatches.length, JSON.stringify(mismatches));
+  const missing = await p.evaluate(() => [
+    '.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+    '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+  ].filter(selector => !document.querySelector(selector)));
+  check('Standalone shell is complete', !missing.length, missing.join(' | '));
+  check('The lab has exactly five direct children in order', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    const expected = ['header.top', 'aside.col.deck', 'main.center', 'aside.col.side', 'footer.rail'];
+    return document.querySelectorAll('#app.app.lab').length === 1 && app.childElementCount === 5 &&
+      [...app.children].map(el => el.tagName.toLowerCase() + '.' + [...el.classList].join('.'))
+        .every((name, i) => name === expected[i]);
+  }));
+
+  const uniqueIds = () => {
+    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+    return document.querySelectorAll('[id="infoBtn"]').length === 1 &&
+      document.querySelectorAll('aside.col.side #evidence #infoBtn').length === 1 &&
+      ids.length === new Set(ids).size;
+  };
+  check('One sidebar info button and unique IDs before opening the drawer', await p.evaluate(uniqueIds));
+  await p.click('#infoBtn');
+  check('One sidebar info button and unique IDs while the drawer is open', await p.evaluate(uniqueIds));
+  check('Info opens a centered modal and disables the page behind it', await p.evaluate(id => {
+    const drawer = document.querySelector('#drawer'), app = document.querySelector('#app');
+    const r = drawer.querySelector('.sheet').getBoundingClientRect();
+    return drawer.hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement.id === id && Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 &&
+      r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }, closeId));
+  const lastLink = p.locator('#drawer a[href]:visible').last();
+  for (const blur of [false, true]) {
+    const mode = blur ? ' after focus loss' : '';
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Shift+Tab');
+    check('Shift+Tab reaches the last visible drawer link' + mode, await lastLink.evaluate(el => el === document.activeElement));
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Tab');
+    check('Tab returns to Close' + mode, await p.evaluate(id => document.activeElement.id === id, closeId));
+  }
+  await p.keyboard.press('Escape');
+  check('Escape restores the app and opener focus', await p.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden === true && app.inert === false && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
+
 await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[0] } });
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
-const LITERATURE = ['Dupin', 'Hopf', 'Penrose', 'Page', 'Wootters', 'Hawking', 'Gamow', 'Gurney', 'Condon', 'Weisskopf', 'Wigner'];
+T.check('Visible sidebar evidence matches the drawer without duplicate IDs', await page.evaluate(() => {
+  const side = [...document.querySelectorAll('aside.col.side .lean')];
+  const copy = document.querySelectorAll('#drawer .drawer-evidence .lean');
+  return side.length > 0 && side.length === copy.length && !document.querySelector('.drawer-evidence [id]') &&
+    side.every((box, i) => {
+      const rect = box.getBoundingClientRect();
+      const css = getComputedStyle(box);
+      return box.closest('#evidence') && rect.width > 0 && rect.height > 0 &&
+        css.visibility === 'visible' && css.display !== 'none' && Number(css.opacity) > 0 &&
+        box.className === copy[i].className && box.textContent === copy[i].textContent;
+    });
+}));
+equal('Drawer opens its details with the numerical-model notice',
+  await page.locator('#drawer .sheet p.lede:has(+ #exact) > span').evaluateAll(spans => spans.map(s => [s.className, s.textContent])),
+  [['zh', '本页是数值演示模型，不是证明。'], ['en', 'This page is a numerical model, not a proof.']]);
+const LITERATURE =['Dupin', 'Hopf', 'Penrose', 'Page', 'Wootters', 'Hawking', 'Gamow', 'Gurney', 'Condon', 'Weisskopf', 'Wigner'];
 const BOUNDARIES = {
   zh: ['Hawking 热谱', '冯·诺依曼熵的 Page 曲线', '指数衰变率', '连续 3+1 维约化'],
   en: ['Hawking thermal spectrum', 'von Neumann Page curve', 'exponential decay rates', 'continuous 3+1 reduction'],
@@ -191,8 +264,22 @@ await page.focus('#stage');
 await page.keyboard.press('d');
 await settle(page);
 check('Keyboard rotation changes the projected view', await page.evaluate(yaw => TRV.solids[0].cam.yaw !== yaw, initial.yaw));
+check('Reset view is a chip on the stage', await page.locator('#stage > .hud-tr.chips > button.chip#resetView').isVisible());
 await click('resetView');
 equal('Reset camera', await page.evaluate(() => ({ ...TRV.solids[0].cam })), initial);
+const handle = page.locator('#stageHandle');
+await handle.press('Home');
+await handle.press('ArrowRight');
+await settle(page);
+equal('Projected handle drives the timeline', [await page.inputValue('#lam'), await handle.getAttribute('aria-valuenow')], ['1', '1']);
+const grip = await handle.boundingBox();
+await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+await page.mouse.down();
+await page.mouse.move(grip.x + grip.width / 2 + 95, grip.y + grip.height / 2);
+await page.mouse.up();
+await settle(page);
+check('Dragging changes the beat without orbiting', Number(await page.inputValue('#lam')) > 1 &&
+  await page.evaluate(yaw => TRV.solids[0].cam.yaw === yaw, initial.yaw));
 await click('infoBtn');
 equal('Eight structural anchors and fourteen general theorems', await page.evaluate(() =>
   ['axiomLinks', 'generalLinks'].map(id => document.querySelectorAll('#' + id + ' [data-lean-gid]').length)), [8, 14]);
@@ -200,11 +287,16 @@ await click('closeInfo');
 await page.focus('#infoBtn');
 await page.keyboard.press('Enter');
 check('Keyboard opens the drawer with focus inside', await page.locator('#drawer :focus').count() === 1);
+await page.keyboard.press('Shift+Tab');
+check('Reverse Tab stays in the drawer', await page.locator('#drawer a:focus').isVisible());
+await page.keyboard.press('Tab');
+check('Tab returns to Close', await page.locator('#closeInfo:focus').isVisible());
 await page.keyboard.press('2');
 equal('Card shortcuts are inactive in the drawer', (await state()).preset, PRESETS[0]);
 await page.keyboard.press('Escape');
 await settle(page);
 equal('Escape returns keyboard focus to the opener', await page.evaluate(() => document.activeElement.id), 'infoBtn');
+await shellChecks(page, 'closeInfo');
 await select('seed', 42);
 await slide('lam', 5);
 equal('Stationary focus survives stepping', await read('pair', 'stationary'), ['(42, 42)', '2730 · 0xAAA']);
@@ -265,6 +357,15 @@ for (const [seed, token] of [[43, 'cyan'], [46, 'magenta'], [58, 'violet']]) {
 await choose(1);
 equal('Collapsed screen has eight sites', await read('sites'), ['8']);
 equal('Eight visible voxel beads', (await marks()).length, 8);
+// Send the same tap over voxel 0 from the chip and from the canvas.
+equal('Only the canvas tap picks a voxel', await page.evaluate(() => {
+  const { x, y } = TRV.solids[0].marks().find(m => m.key === 'word-0');
+  return ['#resetView', '#cv'].map(target => {
+    for (const type of ['pointerdown', 'pointerup']) document.querySelector(target).dispatchEvent(
+      new PointerEvent(type, { pointerId: 9, isPrimary: true, clientX: x, clientY: y, bubbles: true }));
+    return EVERSION42_DEBUG.state.voxel;
+  });
+}), [7, 0]);
 for (const [g, fiber] of groups.entries()) {
   await select('voxel', g);
   equal('Inspect voxel ' + g, await read('preimage'), [fiber.join(' · ')]);
@@ -277,6 +378,7 @@ equal('64 physical beads in the lattice', (await marks()).length, 64);
 await choose(2);
 equal('Clock stage announces only timeline controls', await page.locator('#stage').getAttribute('aria-keyshortcuts'),
   'ArrowLeft ArrowRight Space');
+check('Clock stage hides the camera chip', await page.locator('#stage > .hud-tr').isHidden());
 await slide('lam', 18);
 for (const [i, d] of [0, 1, 2, 5].entries()) {
   await select('load', d);
@@ -346,6 +448,7 @@ for (const [i, preset] of PRESETS.entries()) {
   const still = await openStill(T, BOOK, ID, preset, 'en');
   const [id, value] = stills[i];
   equal('Still frame for ' + preset, await still.locator('#' + id).textContent(), value);
+  check('Still hides the camera chip for ' + preset, await still.locator('#stage > .hud-tr').isHidden());
   const phone = await T.open(BOOK, ID, '?lang=zh&preset=' + preset, { viewport: { width: 390, height: 844 } });
   await settle(phone);
   for (const [lang, view] of [['en', still], ['zh', phone]]) {

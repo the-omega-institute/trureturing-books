@@ -317,7 +317,7 @@ $$
 \end{aligned}
 $$
 
-对 $\rho_{BC}$ 的本征值与均匀分布应用 Pinsker 不等式，以自然对数计，有 $\log D-S(\rho_{BC})\ge\eta^2/2\ge 1/186050$。在 $(2k,5k,2k,5k)$ 上，两个方形 Gram 矩阵 $F^*F$ 与 $FF^*$ 同为 $D$ 阶，非零谱相同，故两侧归一化态均有此熵隙。见论文二附录 *Tensor-network results used for cap entropies* 中的 *Uniform entropy gap for width-three bridges*。一般维数下，若宽度三的流 $F\ne0$ 且 $q=\operatorname{QMinCut}(a,b,c,d)<D=bc$，则 $1\le R=\operatorname{rank}F\le q$。设 $p_i$ 为 $\rho_{BC}$ 的非零本征值，由 Cauchy–Schwarz 不等式得 $\sum_i p_i^2\ge1/R\ge1/q$，故
+对 $\rho_{BC}$ 的本征值与均匀分布应用 Pinsker 不等式，以自然对数计，有 $\log D-S(\rho_{BC})\ge\eta^2/2\ge 1/186050$。在 $(2k,5k,2k,5k)$ 上，两个方形 Gram 矩阵 $F^*F$ 与 $FF^*$ 同为 $D$ 阶，非零谱相同，故两侧归一化态均有此熵隙。一般维数下，若宽度三的流 $F\ne0$ 且 $q=\operatorname{QMinCut}(a,b,c,d)<D=bc$，则 $1\le R=\operatorname{rank}F\le q$。设 $p_i$ 为 $\rho_{BC}$ 的非零本征值，由 Cauchy–Schwarz 不等式得 $\sum_i p_i^2\ge1/R\ge1/q$，故
 
 $$
 \lVert D\rho_{BC}-I_D\rVert_{\mathrm F}^2 =D^2\sum_i p_i^2-D\ge\frac{D(D-q)}{q}.

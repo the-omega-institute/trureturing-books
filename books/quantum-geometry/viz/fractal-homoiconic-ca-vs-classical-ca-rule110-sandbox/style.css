@@ -1,58 +1,42 @@
-.fractal .brand h1 {
-  color: var(--ink);
-  font: 700 28px/1 var(--font-display);
-  letter-spacing: 0;
-  margin: 4px 0;
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code, .tour .what b, .strip .head h2, .chip { text-transform: none; }
+.preset, dl.ro dt, .sheet, .lean, .strip .head { overflow-wrap: anywhere; }
+.col > .panel { flex: none; }
+#stage { container-type: size; isolation: isolate; }
+.hud-tl, .hud-tr, .hud-bl { z-index: 3; }
+.hud-tl .big { color: var(--sigma); }
+.stage.still .hud-tr, [data-thumb-mode] .hud-tr, [data-shot] .hud-tr { display: none; }
+dl.ro dd { white-space: pre-line; }
+dl.ro .key dd { color: var(--cyan); font-size: 16px; }
+.basis { display: grid; gap: 6px; }
+.lean[data-featured] { display: grid; gap: 3px; }
+.lean a { min-width: 0; }
+.lean .ok { flex: none; }
+.lean[data-axiom-free] .ok, .lean[data-featured] .ok { white-space: normal; }
+.sheet .row button { flex: none; }
+@container (max-width: 520px) {
+  .hud-tl .big { letter-spacing: 0.04em; }
+  .hud-bl { gap: 2px 8px; }
 }
-.fractal .brand h1 > span { color: var(--cyan); }
-.fractal .status { flex-wrap: wrap; justify-content: flex-end; }
-.fractal .reference { color: var(--dim); font: 500 11px var(--font-data); white-space: nowrap; }
-.fractal .center { grid-template-rows: minmax(380px, 1fr) auto auto; }
-.fractal .tour { display: grid; }
-.fractal .strip {
-  grid-auto-flow: row;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 126px;
-  gap: 5px;
-  padding: 9px 12px;
-  border-block: 1px solid var(--panel-edge);
-  background: var(--panel);
-}
-.fractal .strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-.fractal .strip h2 { margin: 0; color: var(--ink); font: 600 12px/1.3 var(--font-display); letter-spacing: 0; }
-.fractal .strip output { color: var(--cyan); font: 500 12px/1.3 var(--font-data); }
-.fractal .strip canvas { width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
-.fractal .readouts.ro { grid-template-columns: 1fr; }
-.fractal .readouts.ro .key { padding: 9px 10px; background: var(--panel); border-color: var(--cyan); }
-.fractal .readouts.ro .key dd { color: var(--cyan); font: 600 21px/1.3 var(--font-display); }
-.fractal .readouts.ro div:not(.key) { border: none; padding-block: 3px; }
-.fractal .readouts.ro dd { font-size: 14px; }
+
 #numbers { margin-top: 12px; font-size: 12px; }
 #numbers summary { cursor: pointer; color: var(--cyan); }
-.fractal .presets.cards { grid-template-columns: minmax(0, 1fr); }
-.fractal .preset { min-height: 46px; }
 .fractal .stage {
-  container-type: size;
   display: grid;
   grid-template-rows: var(--header, 60px) minmax(0, 1fr) auto auto;
-  background: var(--stage-bg);
 }
 #space {
   position: relative;
-  grid-row: 2;
+  grid-area: 2 / 1;
   overflow: hidden;
 }
 #space > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fractal .hud-tr .chip { min-height: 34px; padding-inline: 9px; }
-.fractal .hud-tl .big { font-size: 17px; letter-spacing: 0; color: var(--sigma); }
-.fractal .hud-tl .sub { font: 500 13px/1.4 var(--font-data); }
 .fractal .hud-bl {
   position: static;
   grid-row: 4;
   justify-content: center;
   margin: 9px 10px 12px;
   gap: 4px 16px;
-  font-size: 12px;
 }
 .fractal .hud-bl:empty { display: none; }
 .fractal .lane-labels {
@@ -93,10 +77,8 @@
 .fractal #space .tag { letter-spacing: 0; pointer-events: none; }
 .fractal .stage[data-scene="paired"] #space { background: linear-gradient(var(--panel-edge),var(--panel-edge)) center / 1px 85% no-repeat; }
 .fractal .sw.blue { background: var(--tr-blue); }
-.fractal .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); box-shadow: none; color: var(--on-accent); }
-.fractal .side { min-width: 0; }
-.fractal .side label { display: block; color: var(--ink); font-size: 12px; }
-.fractal .side select {
+#ctlPanel label { display: block; color: var(--ink); font-size: 12px; }
+#ctlPanel select {
   width: 100%;
   min-height: 34px;
   margin-block: 5px;
@@ -109,23 +91,6 @@
 .fractal .bitset, .fractal .rule-controls { display: flex; flex-wrap: wrap; gap: 4px; }
 .fractal .bitset .chip { flex: 1; min-width: 24px; min-height: 32px; padding-inline: 3px; }
 .fractal #graphRules { margin-bottom: 12px; }
-.fractal #infoBtn { min-height: 36px; }
-.fractal .readouts { margin: 0; }
-.fractal .readouts div { border-top: 1px solid var(--panel-edge); padding-block: 5px; }
-.fractal .readouts div:first-child { border-top: 0; }
-.fractal .readouts dt { font-size: 11px; color: var(--dim); line-height: 1.3; }
-.fractal .readouts dd {
-  margin: 2px 0 0;
-  color: var(--ink);
-  font: 500 12px/1.4 var(--font-data);
-  overflow-wrap: anywhere;
-}
-.fractal .transport { display: flex; gap: 5px; }
-.fractal .transport .chip { min-width: 38px; min-height: 36px; }
-.fractal .rail { grid-template-columns: auto minmax(0, 1fr); }
-.fractal .rail .clock { grid-template-columns: auto minmax(0, 1fr); min-width: 0; }
-.fractal .rail .tau { font-variant-numeric: tabular-nums; min-width: 7ch; white-space: nowrap; }
-
 .fractal [data-scene="matrix"] { cursor: default; touch-action: auto; }
 .fractal [data-scene="matrix"] #space, .fractal .matrix { grid-area: 2 / 1; }
 .fractal .matrix {
@@ -147,36 +112,7 @@
 #matrixTable button:hover { border-color: var(--line-hot); }
 #matrixTable button[aria-pressed="true"] { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 7%, transparent); }
 #matrixDetail { font-size: 14px; line-height: 1.35; min-height: 2.8em; }
-.fractal :focus-visible, .ca-drawer :focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-
-.ca-drawer {
-  width: min(720px, calc(100% - 20px));
-  max-height: calc(100% - 20px);
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--line-hot);
-  color: var(--ink);
-  background: var(--panel-solid);
-  display: block;
-  overflow: auto;
-}
-.ca-drawer::backdrop { background: color-mix(in srgb, var(--void) 85%, transparent); }
-.ca-drawer .sheet { background: var(--panel-solid); padding: 12px; max-height: none; overflow: visible; border: 0; }
-.ca-drawer .sheet-header { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
-.ca-drawer :is(h2, h3) { color: var(--ink); margin: 6px 0; }
-.ca-drawer .lean { margin: 4px 0; }
-.ca-drawer .evidence-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-.ca-drawer .evidence-list .lean { min-width: 0; display: grid; gap: 3px; margin: 0; }
-.ca-drawer .evidence-list code, #axiomProvenance code { overflow-wrap: anywhere; }
-.ca-drawer .axiom-badge { color: var(--tr-blue); }
-#axiomProvenance { font-size: 12px; }
-
 @container (max-width: 560px) {
-  .fractal .hud-tl { left: 10px; max-width: calc(100% - 20px); }
-  .fractal .hud-tl .big { font-size: 14px; }
-  .fractal .hud-tl .sub { font-size: 11px; }
-  .fractal .hud-tr { right: 10px; }
-  .fractal .hud-tr .chip { font-size: 11px; }
   .fractal .hud-bl { gap: 3px 9px; font-size: 11px; margin: 5px 4px 8px; }
   .fractal .hud-bl .sw { width: 8px; height: 8px; margin-right: 4px; }
   .fractal .lane-labels span { font-size: 11px; }
@@ -191,24 +127,10 @@
 @container (max-height: 380px) {
   #matrixDetail { font-size: 11px; line-height: 1.25; }
 }
-@media (max-width: 1080px) {
-  :root:not([data-embed]) .fractal .center { grid-template-rows: max(365px, 53vh) auto auto; }
-  :root:not([data-embed]) .fractal .presets.cards { grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr)); }
-}
-@media (max-width: 600px) {
-  .fractal .top { align-items: center; display: grid; grid-template-columns: 1fr auto; }
-  .fractal .brand { min-width: 0; }
-  .fractal .brand h1 { font-size: 19px; }
-  .fractal .brand .tagline { display: none; }
-  .fractal .status { flex-direction: column; gap: 4px; }
-  .app.fractal > footer.rail { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
-  .fractal .rail .clock { gap: 5px; }
-  .fractal .rail .tau { font-size: 13px; }
-  .ca-drawer .evidence-list { grid-template-columns: minmax(0, 1fr); }
-  .fractal .strip { height: 124px; padding-inline: 6px; }
-  .fractal .strip :is(h2, output) { font-size: 11px; }
-}
-:root[data-embed]:not([data-figure]) .fractal .center { grid-template-rows: clamp(265px, calc(100vh - 170px), 510px) auto; gap: 6px; }
-:root[data-embed]:not([data-figure]) .fractal .strip { display: none; }
 :root[data-thumb-mode] .fractal .hud-bl, :root[data-shot] #trace :is(label, select) { display: none; }
 :root[data-thumb-mode] .fractal .lane-labels, :root[data-shot] .fractal .hud-tr { display: none; }
+#stage :is(.scan, .vig, .bracket) { z-index: 1; }
+#stripCanvas { cursor: crosshair; touch-action: pan-y; }
+#exact { grid-template-columns: minmax(0, 1fr); }
+.axiom-badge { color: var(--tr-axiom-free); }
+.evidence-list { display: grid; gap: 4px; }

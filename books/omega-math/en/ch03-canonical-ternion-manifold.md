@@ -7,11 +7,11 @@
 1. **Why does a Lie algebra with a positive invariant form need at least three dimensions to be non-Abelian?** And why does the cross product emerge in dimension three?
 2. **How do we build this three-dimensional manifold over pure integers with zero axioms, zero square roots, and zero quotient postulates?** We construct the canonical homogeneous integer ternion manifold $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ and draw the exact completion line separating it from its classical real shadow.
 
-Throughout this chapter we keep our epistemic boundary razor-sharp: the **four classical shadow anchor theorems** in Sections 3.1 and 3.4 live on the `Mathlib` real/complex side (under the official backend’s permitted axiom ceiling `{propext, Classical.choice, Quot.sound}`; individual closures are unreported) and provide external rigidity benchmarks, whereas the **eight zero-axiom kernel theorems** in Sections 3.2 and 3.3 (packaged into three green theorem boxes depending solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure) directly lock down Euler–Lagrange four-square multiplicativity, the projective heap laws, the four-dimensional Lagrange identity, the unit bound $\kappa \le 1$, heap-translation invariance of projective fidelity, and the explicit projective ternary noncommutativity witness for quarter-turns about perpendicular axes over pure integers; canonical GCD reduction, the feature-rank split, and the remaining five-anchor hand calculations in Section 3.3 remain explicitly marked at their respective tiers (`ARGUED` / `NUM`).
+Throughout this chapter we keep our epistemic boundary razor-sharp: the **four classical shadow anchor theorems** in Sections 3.1 and 3.4 live on the `Mathlib` real/complex side (under the official backend’s permitted axiom ceiling `{propext, Classical.choice, Quot.sound}`; the official record of the isomorphism theorem lists exactly these three, while the other three declaration rows carry no axiom field and only this ceiling can be stated) and provide external rigidity benchmarks, whereas the **eight zero-axiom kernel theorems** in Sections 3.2 and 3.3 (packaged into three green theorem boxes depending solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure) directly lock down Euler–Lagrange four-square multiplicativity, the projective heap laws, the four-dimensional Lagrange identity, the unit bound $\kappa \le 1$, heap-translation invariance of projective fidelity, and the explicit projective ternary noncommutativity witness for quarter-turns about perpendicular axes over pure integers; canonical GCD reduction, the feature-rank split, and the remaining five-anchor hand calculations in Section 3.3 remain explicitly marked at their respective tiers (`ARGUED` / `NUM`). Section 3.4 closes with two further theorem boxes, axiom-free on the strict side: one giving, for every pair of integers, four integer quaternions of equal length with a common pairwise inner product, the other showing that not even three vertices of a regular tetrahedron can be rational unit vectors in dimension three.
 
 ## 3.1 Low-Dimensional Collapse and the Three-Dimensional Lock: Classical Shadow Anchors {#sec-ch03-dimension-lock}
 
-Begin with a two-line algebraic fact (`ARGUED`): **in dimensions one and two, any nondegenerate invariant bilinear form chokes off noncommutativity completely.**
+Begin with a two-line algebraic fact (frozen on the classical side as [`isLieAbelian_of_finrank_le_two`](lean:D5/S3/Quantum/Algebra/InvariantMetric/LowDimensionInvariantMetric.isLieAbelian_of_finrank_le_two)): **in dimensions one and two, any nondegenerate invariant bilinear form chokes off noncommutativity completely.**
 
 Let $L$ be a finite-dimensional Lie algebra over a field $K$ carrying a bilinear form $\Phi : L \times L \to K$ (not even assumed symmetric) that is invariant:
 
@@ -58,8 +58,10 @@ Equip the four-dimensional real spin-factor carrier $E = \mathbb{R} \times \math
 :::
 
 ::: {.proof}
-Directed two-label Gram positivity `P2 D` forces skew-symmetry, proportional vanishing, and zero rows without any assumed regularity. Combining `P2 D` with phase-square balance `PB D` fixes a single global orientation $\varepsilon \in \{\mathrm{plus}, \mathrm{minus}\}$ on pure vectors and extends it across all scalar-plus-vector inputs. Realizing the two orientations by standard and opposite $2 \times 2$ Pauli matrix products then certifies every finite Gram table and matrix interface at once. This declaration lives on the classical `Mathlib` shadow side; the full proof is checked by the Lean kernel.
+Directed two-label Gram positivity `P2 D` forces skew-symmetry, proportional vanishing, and zero rows without any assumed regularity. Combining `P2 D` with phase-square balance `PB D` fixes a single global orientation $\varepsilon \in \{\mathrm{plus}, \mathrm{minus}\}$ on pure vectors and extends it across all scalar-plus-vector inputs. Realizing the orientations $\mathrm{plus}$ and $\mathrm{minus}$ by the opposite product $BA$ and the standard product $AB$ of $2 \times 2$ Hermitian matrices, respectively, then certifies every finite Gram table and matrix interface at once. This declaration lives on the classical `Mathlib` shadow side; the full proof is checked by the Lean kernel.
 :::
+
+The converse also holds (frozen on the classical side as [`complete_classification`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_classification)): `P2 D` and `PB D` hold together if and only if $D=\operatorname{crossD}(\varepsilon)$ for some orientation $\varepsilon$.
 
 The figure pairs the invariant-form constraint in low-dimensional Lie algebras with an integer quaternion witness to noncommutativity in three-dimensional rational rotations.
 
@@ -78,10 +80,10 @@ The cure is the exact three-dimensional upgrade of [Chapter 2](ch02-homogeneous-
 1. Compute $g = \gcd(\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert) \ge 1$ and divide all four entries by $g$ to obtain coprime $(w', x', y', z')$.
 2. Multiply by $s \in \{+1, -1\}$ so that the **first nonzero entry is strictly positive**.
 
-The resulting subtype `CanonProjTernion` is pure integer data, inherits zero-axiom `DecidableEq` (via Hedberg's theorem from [Chapter 1](ch01-axiom-omega-and-cic.md)), and automatically squares away every radical from both observable fidelities and three-dimensional rotations!
+The resulting subtype `CanonProjTernion` is pure integer data. Equality of its four integer entries is decidable, and the canonicity predicate lands in `Prop`, where any two proofs are definitionally equal, so the subtype has zero-axiom decidable equality. It also automatically squares away every radical from both observable fidelities and three-dimensional rotations!
 
 ::: {.definition #def-ch03-canonical-ternion title="Canonical Homogeneous Integer Ternions, Ternary Transport, and Radical-Free Fidelity (ARGUED)"}
-Define the **canonical homogeneous integer ternion manifold** $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ (written here as the canonical subtype `CanonProjTernion`) as the set of integer quadruples satisfying $\operatorname{IsCanonical}(w, x, y, z)$: $(w, x, y, z) \neq (0, 0, 0, 0)$, $\gcd(\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert) = 1$, and the first nonzero coordinate is strictly positive. Write $\operatorname{norm}$ for this GCD-and-sign normalization operator. For integer quadruples $\mathbf{a} = (a_w, a_x, a_y, a_z)$ and $\mathbf{b} = (b_w, b_x, b_y, b_z)$, define:
+Define the **canonical homogeneous integer ternion manifold** $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ (written here as the canonical subtype `CanonProjTernion`) as the set of integer quadruples satisfying $\operatorname{IsCanonical}(w, x, y, z)$: $(w, x, y, z) \neq (0, 0, 0, 0)$, $\gcd(\lvert w\rvert, \lvert x\rvert, \lvert y\rvert, \lvert z\rvert) = 1$, and the first nonzero coordinate is strictly positive. Write $\operatorname{norm}$ for this GCD-and-sign normalization operator. For integer quadruples $\mathbf{a} = (a_w, a_x, a_y, a_z)$ and $\mathbf{b} = (b_w, b_x, b_y, b_z)$ (with $\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{p}$ all nonzero in items 2 through 4), define:
 
 1. **Pure-integer Hamilton product and conjugate**: $\bar{\mathbf{b}} := (b_w, -b_x, -b_y, -b_z)$ and
 
@@ -109,7 +111,7 @@ Define the **canonical homogeneous integer ternion manifold** $\mathbb{T}_3(\mat
 4. **Radical-free three-dimensional rational adjoint rotation**: for any pure vector $\mathbf{v} = (0, v_x, v_y, v_z) \in \mathbb{Q}^3$,
 
    $$
-   \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathrm{SO}(3, \mathbb{Q}).
+   \operatorname{Ad}(\mathbf{p})(\mathbf{v}) \;:=\; \frac{\mathbf{p}\,\mathbf{v}\,\bar{\mathbf{p}}}{\lVert\mathbf{p}\rVert^2} \;\in\; \mathbb{Q}^3, \qquad \operatorname{Ad}(\mathbf{p}) \;\in\; \mathrm{SO}(3, \mathbb{Q}).
    $$
 :::
 
@@ -183,7 +185,7 @@ Then in bare CIC (relying solely on `OmegaInit` and `OmegaMath`, with zero axiom
 :::
 
 ::: {.proof}
-For part 1, polynomial expansion in the eight integer coordinates cancels all four diagonal terms $a_i^2 b_i^2$ and regroups the remaining twelve terms into the six squared $2 \times 2$ minors $(a_i b_j - a_j b_i)^2$. For part 2, every squared integer minor is nonnegative, so $\operatorname{minorSquares}(\mathbf{a}, \mathbf{b}) \ge 0$, whence part 1 yields $\langle\mathbf{a}, \mathbf{b}\rangle^2 \le \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$; because $\mathbf{a}$ and $\mathbf{b}$ are nonzero, the denominator $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ is strictly positive, directly certifying `IntRatio.Le (kappa a b) 1`. For part 3, set $\mathbf{p} := \bar{\mathbf{u}}\mathbf{v}$; nonvanishing of $\mathbf{u}$ and $\mathbf{v}$ makes $\mathbf{p}$ nonzero with positive norm $n := \lVert\mathbf{p}\rVert^2 > 0$. By associativity, $\operatorname{triad}(\mathbf{a}, \mathbf{u}, \mathbf{v}) = \mathbf{a}\mathbf{p}$. Right multiplication scales the dot product by $\langle\mathbf{a}\mathbf{p}, \mathbf{b}\mathbf{p}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\,n$ (multiplying its square by $n^2$) and, via part 1 of [@thm-ch03-quaternion-norm-and-heap-laws], scales the denominator by $\lVert\mathbf{a}\mathbf{p}\rVert^2\lVert\mathbf{b}\mathbf{p}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\,n^2$; this common nonzero natural factor $n^2$ cancels identically in `IntRatio.Equivalent` (and preserves `undefined` if either $\mathbf{a}$ or $\mathbf{b}$ is zero). This declaration depends solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure. The full proof is checked by the Lean kernel.
+For part 1, polynomial expansion in the eight integer coordinates cancels all four diagonal terms $a_i^2 b_i^2$ and regroups the remaining twelve squares $a_i^2 b_j^2$ ($i \ne j$) and six cross terms $-2a_i a_j b_i b_j$ ($i < j$) into the six squared $2 \times 2$ minors $(a_i b_j - a_j b_i)^2$. For part 2, every squared integer minor is nonnegative, so $\operatorname{minorSquares}(\mathbf{a}, \mathbf{b}) \ge 0$, whence part 1 yields $\langle\mathbf{a}, \mathbf{b}\rangle^2 \le \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$; because $\mathbf{a}$ and $\mathbf{b}$ are nonzero, the denominator $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ is strictly positive, directly certifying `IntRatio.Le (kappa a b) 1`. For part 3, set $\mathbf{p} := \bar{\mathbf{u}}\mathbf{v}$; nonvanishing of $\mathbf{u}$ and $\mathbf{v}$ makes $\mathbf{p}$ nonzero with positive norm $n := \lVert\mathbf{p}\rVert^2 > 0$. By associativity, $\operatorname{triad}(\mathbf{a}, \mathbf{u}, \mathbf{v}) = \mathbf{a}\mathbf{p}$. Right multiplication scales the dot product by $\langle\mathbf{a}\mathbf{p}, \mathbf{b}\mathbf{p}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\,n$ (multiplying its square by $n^2$) and, via part 1 of [@thm-ch03-quaternion-norm-and-heap-laws], scales the denominator by $\lVert\mathbf{a}\mathbf{p}\rVert^2\lVert\mathbf{b}\mathbf{p}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\,n^2$; this common nonzero natural factor $n^2$ cancels identically in `IntRatio.Equivalent` (and preserves `undefined` if either $\mathbf{a}$ or $\mathbf{b}$ is zero). This declaration depends solely on `OmegaInit` and `OmegaMath` with empty transitive axiom closure. The full proof is checked by the Lean kernel.
 :::
 
 The Lean carrier `Omega.Ternion.ProjTernion` requires only that the representative have positive squared norm. Its ternary product keeps the raw result, so $p_{\mathrm{Half}}\overline{p_{\mathrm{Half}}}\,p_0=2p_0=(2,0,0,0)$ lies on the ray of $p_0$ and has different coordinates. Right cancellation gives the same witness, $p_0\overline{p_{\mathrm{Half}}}\,p_{\mathrm{Half}}=2p_0$. Raw ternary associativity holds as an entrywise equality by `triad_assoc_eq`.
@@ -212,9 +214,9 @@ To count the agreements, set $C_e(t)=\sum_{a\bmod 3}s_e(a)s_e(a+t)$. Each input 
 
 Always $C_e(0)=3$. A constant $s_e$ gives $C_e(1)=C_e(2)=3$, and any other choice gives $C_e(1)=C_e(2)=-1$. The four sections with a constant sign in each parity class agree on $162$ of the $216$ ordered triples. The other sixty sections each agree on $130$.
 
-**Exact enumeration of sections on the octahedral rays.** The quarter turn $t=1+\mathbf{i}$ from this section gives a finite count of such failures. Let $G$ be the group of twenty-four units generated by $\{\pm1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$ and $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$. Conjugation by $t$ preserves $G$, and $t^2=2\mathbf{i}$, so $G$ and $Gt$ give a group of forty-eight classes modulo positive rational scaling. Their squared norms are $1$ and $2$ respectively, in distinct rational square classes. Identifying opposite signs then gives twenty-four octahedral rotation rays, twelve in each coset.
+**Exact enumeration of sections on the octahedral rays (`NUM`).** The quarter turn $t=1+\mathbf{i}$ from this section gives a finite count of such failures. Let $G$ be the group of twenty-four units generated by $\{\pm1,\pm\mathbf{i},\pm\mathbf{j},\pm\mathbf{k}\}$ and $r=-(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$. Conjugation by $t$ preserves $G$, and $t^2=2\mathbf{i}$, so $G$ and $Gt$ give a group of forty-eight classes modulo positive rational scaling. Their squared norms are $1$ and $2$ respectively, in distinct rational square classes. Identifying opposite signs then gives twenty-four octahedral rotation rays, twelve in each coset.
 
-For each ordered triple, integer Hamilton multiplication gives the product sign $\sigma$ relative to the fixed output lift. Multiply $\sigma$ by the section signs at the three inputs and the output. A result of $+1$ records an agreement. Group the counts by the set of indices that occur an odd number of times in those four positions. An integer Walsh transform then gives the agreement count for each of the $2^{24}$ sections. The maximum on each same-coset block is $1080/1728$. A section attaining both maxima preserves at most $5616/10368$ mixed triples. The mixed maximum is $5888/10368$, and each of its $2304$ maximizing sections preserves $1000$ triples in each same-coset block. These are exactly the sections attaining the overall maximum of $7888/13824$. The fractions give exact agreement probabilities for uniform samples of ordered triples from the indicated blocks. [Section histogram and integer replay](https://github.com/the-omega-institute/trureturing-books/issues/1961#issuecomment-7254548851)
+For each ordered triple, integer Hamilton multiplication gives the product sign $\sigma$ relative to the fixed output lift. Multiply $\sigma$ by the section signs at the three inputs and the output. A result of $+1$ records an agreement. Group the counts by the set of indices that occur an odd number of times in those four positions. An integer Walsh transform then gives the agreement count for each of the $2^{24}$ sections. The maximum on each same-coset block is $1080/1728$. A section attaining both maxima preserves at most $5616/10368$ mixed triples. The mixed maximum is $5888/10368$, and each of its $2304$ maximizing sections preserves $1000$ triples in each same-coset block. These are exactly the sections attaining the overall maximum of $7888/13824$. The fractions give exact agreement probabilities for uniform samples of ordered triples from the indicated blocks.
 
 On the $24$ octahedral rotation rays, two choices of signed lifts can be compared after independently flipping either of two cosets. Here a signed lift identifies representatives up to positive rational scaling. Each coset contains $12$ rays, distinguished by whether their squared norms have rational square class $1$ or $2$. If two choices disagree at $m_0,m_1$ rays in the respective cosets, the fewest individual sign changes is $\min(m_0,12-m_0)+\min(m_1,12-m_1)$. Applying the same signed left multiplication, right multiplication, or inversion to both choices permutes the rays and preserves or interchanges the two cosets, so it preserves the distance.
 
@@ -224,14 +226,14 @@ From any member of either larger orbit, the numbers of members of the smaller or
 
 The signed unit spinors give a second carrier with a different reading (hand derivation).
 
-- **Projective quotient carrier `CanonProjTernion` ($\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$)**: first-nonzero sign locking identifies $+\mathbf{a}$ with $-\mathbf{a}$, matching three-dimensional rational rotations one-to-one; its ray kernel $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$ (with rank-$1$ symmetric projectors $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$) has **feature rank $10$**.
+- **Projective quotient carrier `CanonProjTernion` ($\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$)**: first-nonzero sign locking identifies $+\mathbf{a}$ with $-\mathbf{a}$, matching three-dimensional rational rotations one-to-one; its ray kernel $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$ (with rank-$1$ symmetric projectors $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$) has **feature rank $10$**. On real unit quaternions modulo sign, the same reading $\langle u,v\rangle^2$ has feature rank exactly $10$ by the frozen classical declaration [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten).
 - **Signed unit spinors ($S^3(\mathbb{Q}) \subset \mathrm{Sp}(1)$)** retain the distinction between $+u$ and $-u$, with reading $\kappa_{S^3}(u,v)=(1+\langle u,v\rangle)/2$. The adjoint map has kernel $\{\pm1\}$ and covers the subgroup of rotations with rational unit lifts two-to-one. This subgroup is proper in $\mathrm{SO}(3,\mathbb{Q})$, as shown in [Chapter 5](ch05-rational-cayley-rotations.md). Chapter 4 computes the signed kernel’s feature rank of $5$ using integer quintuples.
 
 Place two perpendicular pointers on the frame. A quarter turn about $\mathbf k$ carries the first from $\mathbf i$ to $\mathbf j$. The rational unit spinor $(1+\mathbf k)(1-\mathbf i)/2$ gets that pointer into place. Require the second pointer to move from $\mathbf j$ to $-\mathbf i$ as well, and the rotation is uniquely determined. Every quaternion realizing it is a scalar multiple of $1+\mathbf k$, whose squared norm is $2$. No rational scalar makes it a unit. A second quarter turn gives the ray $(1+\mathbf k)^2=2\mathbf k$, with rational unit representative $\mathbf k$.
 
-The two pointers also give a measure of finite precision. Write a rational unit spinor in reduced coordinates as $(A,B,C,D)/H$ and measure the error of the entire frame by the operator norm of the difference of its rotation matrices. Relative to the quarter turn above, the squared error times $H^2$ equals $2(A-D)^2+4B^2+4C^2$. Raising the denominator limit from $2$ to $3$ lowers the smallest error from $\sqrt2$ to $2/3$. The spinor $(2,1,0,2)/3$ attains it by tilting the axis slightly. At a limit of $5$ the spinor $(4,0,0,3)/5$ rotates about the original axis and reduces the error to $\sqrt2/5$. If the phase of the first positive zeta-zero ordinate supplies the clock, the same frame experiment occurs at $\gamma_1t=\pi/2$. [Optimal denominators and integer enumeration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264210249)
+The two pointers also give a measure of finite precision. Write a rational unit spinor in reduced coordinates as $(A,B,C,D)/H$ and measure the error of the entire frame by the operator norm of the difference of its rotation matrices. Relative to the quarter turn above, the squared error times $H^2$ equals $2(A-D)^2+4B^2+4C^2$. The minima below come from a finite integer enumeration (`NUM`). Raising the denominator limit from $2$ to $3$ lowers the smallest error from $\sqrt2$ to $2/3$. The spinor $(2,1,0,2)/3$ attains it by tilting the axis slightly. At a limit of $5$ the spinor $(4,0,0,3)/5$ rotates about the original axis and reduces the error to $\sqrt2/5$. If the phase of the first positive zeta-zero ordinate supplies the clock, the same frame experiment occurs at $\gamma_1t=\pi/2$.
 
-A second reading at twice the time compares $U^2$ with the target half turn $R^2$ using the same rotor $U$. At denominator budget $10$, the axial choice $(3,0,0,4)/5$ and the tilted choice $(7,1,1,7)/10$ give the same first squared error, $2/25$. What breaks the tie on the second reading? With $x=1-2|AD|/H^2$, the squared error for the half turn is $4x(2-x)$. The axial rotor has $x=1/25$ and squared error $196/625$. The tilted rotor has $x=1/50$ and squared error $99/625$, attaining the smallest possible worst squared error over the two readings at this budget. [Optimal denominator records for the shared calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264899409)
+A second reading at twice the time compares $U^2$ with the target half turn $R^2$ using the same rotor $U$. At denominator budget $10$, the axial choice $(3,0,0,4)/5$ and the tilted choice $(7,1,1,7)/10$ give the same first squared error, $2/25$. What breaks the tie on the second reading? With $x=1-2|AD|/H^2$, the squared error for the half turn is $4x(2-x)$. The axial rotor has $x=1/25$ and squared error $196/625$. The tilted rotor has $x=1/50$ and squared error $99/625$, attaining the smallest possible worst squared error over the two readings at this budget (`NUM`, finite integer enumeration).
 
 The two appearances of a repeated ray can be given independent signs. For example, $\mathbf{i}\overline{(-\mathbf{i})}\,1=1\bar{\mathbf{i}}(-\mathbf{i})=-1$. In both absorption calculations the two representatives of the repeated input have opposite signs, which reverses the output sign. Ray equivalence allows negative scales, so both expressions give the identity ray in the projective quotient.
 
@@ -264,19 +266,19 @@ Compute every observable directly in integers:
    \end{aligned}
    $$
 
-   together with mutual equatorial overlap $\kappa_{\mathrm{proj}}(p_{\mathrm{Half}}, q_{\mathrm{Half}}) = \frac{1^2}{2 \cdot 2} = \frac{1}{4}$.
+   together with the mutual fidelity of the two quarter-turn anchors about perpendicular axes, $\kappa_{\mathrm{proj}}(p_{\mathrm{Half}}, q_{\mathrm{Half}}) = \frac{1^2}{2 \cdot 2} = \frac{1}{4}$.
 
 2. **Exact integer $90^\circ$ adjoint rotation without $\sqrt{2}$**: even though $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ is not a square, evaluating $(1 + \mathbf{i})(x\mathbf{i} + y\mathbf{j} + z\mathbf{k})(1 - \mathbf{i}) = 2x\mathbf{i} - 2z\mathbf{j} + 2y\mathbf{k}$ and dividing by $\lVert p_{\mathrm{Half}}\rVert^2 = 2$ yields the pure integer rotation
 
    $$
-   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y) \;\in\; \mathrm{SO}(3, \mathbb{Z}),
+   \operatorname{Ad}(p_{\mathrm{Half}})(x, y, z) \;=\; (x,\; -z,\; y), \qquad \operatorname{Ad}(p_{\mathrm{Half}}) \;\in\; \mathrm{SO}(3, \mathbb{Z}),
    $$
 
    an exact right-handed quarter-turn about the $x$-axis ($\mathbf{j} \mapsto \mathbf{k}$, $\mathbf{k} \mapsto -\mathbf{j}$). Moreover, doubling Present produces $[p_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}] = \operatorname{norm}\bigl((1 + \mathbf{i})\cdot 1 \cdot (1 + \mathbf{i})\bigr) = \operatorname{norm}(0, 2, 0, 0) = (0, 1, 0, 0) = p_{\mathrm{Inf}}$, embedding the antipodal circle closure of [Chapter 2](ch02-homogeneous-projective-line.md) directly inside three dimensions.
 
 3. **Three-beat projective closure of `g120 = (1, 1, 1, 1)` and left cancellation**: iterating $g_{120}$ ($\lVert g_{120}\rVert^2 = 4$) at basepoint $p_0$:
    - Beat 2: raw square $(1 + \mathbf{i} + \mathbf{j} + \mathbf{k})^2 = (-2, 2, 2, 2)$ (norm check: $4 + 4 + 4 + 4 = 16 = 4 \times 4$); dividing by $\gcd = 2$ gives $(-1, 1, 1, 1)$, and flipping the leading negative sign yields $g_2 = (1, -1, -1, -1)$.
-   - Beat 3: raw product $(1 - \mathbf{i} - \mathbf{j} - \mathbf{k})(1 + \mathbf{i} + \mathbf{j} + \mathbf{k}) = (4, 0, 0, 0)$ (norm check: $16 = 4 \times 4$); dividing by $\gcd = 4$ lands squarely back on $g_3 = (1, 0, 0, 0) = p_0$. (Without sign locking on the spinor double cover, beat 3 gives $(-1, 1, 1, 1)(1, 1, 1, 1) = (-4, 0, 0, 0) \to (-1, 0, 0, 0)$, requiring $6$ beats to return to $(+1, 0, 0, 0)$.)
+   - Beat 3: raw product $(1 - \mathbf{i} - \mathbf{j} - \mathbf{k})(1 + \mathbf{i} + \mathbf{j} + \mathbf{k}) = (4, 0, 0, 0)$ (norm check: $16 = 4 \times 4$); dividing by $\gcd = 4$ lands squarely back on $g_3 = (1, 0, 0, 0) = p_0$. (Without sign locking on the spinor double cover, beat 3 gives $(-1, 1, 1, 1)(1, 1, 1, 1) = (-4, 0, 0, 0) \to (-1, 0, 0, 0)$, requiring $6$ beats to return to $(+1, 0, 0, 0)$; see [@thm-ch04-g120-spin-six-beat-orbit].)
    - Left cancellation check: $[p_{\mathrm{Half}}, p_{\mathrm{Half}}, g_{120}] = \operatorname{norm}\bigl((1+\mathbf{i})(1-\mathbf{i})(1+\mathbf{i}+\mathbf{j}+\mathbf{k})\bigr) = \operatorname{norm}(2, 2, 2, 2) = (1, 1, 1, 1) = g_{120}$.
 
 4. **One-step integer noncommutativity witness**: composing $p_{\mathrm{Half}}$ and $q_{\mathrm{Half}}$ at $p_0$ in both orders yields
@@ -288,10 +290,12 @@ Compute every observable directly in integers:
    \end{aligned}
    $$
 
+   The unreduced product $(1 + \mathbf{i})(1 + \mathbf{j}) = (1, 1, 1, 1)$ in the first line is proved over the integer quaternions by the frozen declaration [`two_half_beat_closure`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.two_half_beat_closure), whose axiom record is empty in both the official and the strict backend. The reversed product in the second line lies outside that declaration and rests on the hand computation above.
+
    They split explicitly in the fourth coordinate ($+1 \neq -1$), with mutual fidelity $\frac{(1 + 1 + 1 - 1)^2}{4 \cdot 4} = \frac{1}{4}$. Three lines of integer multiplication witness noncommutativity in the canonical model.
 :::
 
-These anchors generate the cube rotation group of $24$ rays, with two cosets distinguished by whether the rotation preserves one fixed regular tetrahedron on alternating cube vertices. Modulo positive rational scaling, each ray has two signed lifts. Choose one per ray and count the ordered ternary products whose signed output agrees with the chosen lift on its ray. Record the counts with all three inputs in the first coset, all in the second, and across both cosets, in that order. Exact enumeration with integer quaternions (NUM) identifies choices that differ by an overall sign in either coset. Among these normalized choices, those attaining $(1080,1080,5616)$ split into three orbits of sizes $192$, $192$, and $64$ under left and right translation and inversion. The choices attaining $(1000,1000,5888)$ form one orbit of size $576$. Translations preserve the ternary product, and inversion exchanges the two outer inputs in the corresponding inverted product. A symmetry can also exchange the two same-coset counts. [Integer census, normalized masks and orbit replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774806)
+These anchors generate the cube rotation group of $24$ rays, with two cosets distinguished by whether the rotation preserves one fixed regular tetrahedron on alternating cube vertices. Modulo positive rational scaling, each ray has two signed lifts. Choose one per ray and count the ordered ternary products whose signed output agrees with the chosen lift on its ray. Record the counts with all three inputs in the first coset, all in the second, and across both cosets, in that order. Exact enumeration with integer quaternions (NUM) identifies choices that differ by an overall sign in either coset. Among these normalized choices, those attaining $(1080,1080,5616)$ split into three orbits of sizes $192$, $192$, and $64$ under left and right translation and inversion. The choices attaining $(1000,1000,5888)$ form one orbit of size $576$. Translations preserve the ternary product, and inversion exchanges the two outer inputs in the corresponding inverted product. A symmetry can also exchange the two same-coset counts.
 
 Item 4 above is not merely a hand check (`NUM`): without GCD reduction or `Quot.sound`, the next zero-axiom theorem frozen in `OmegaInit` and `OmegaMath` certifies noncommutativity directly on the projective ray equivalence `Ternion.RayEquiv`:
 
@@ -369,7 +373,7 @@ F_k(\rho)=\frac{A_k+\sum_{h=1}^{m}(\rho^h+\rho^{-h})
 -e_k(\rho^k+\rho^{-k})}{D_k}.
 $$
 
-When both coordinates of $\rho$ are rational, this is the rational value formula of the [native normalized Laurent kernel](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33), at parameter $n=k-2$ and relative point $\rho=\bar z w$. Here the same finite expression is extended to the whole complex unit circle; the classical analysis below is outside the native kernel verification.
+When both coordinates of $\rho$ are rational, this is the rational value formula of the [native normalized Laurent kernel](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33), at parameter $n=k-2$ and relative point $\rho=\bar z w$. For any two rational unit points $z,w$, Lean verifies that this reading lies in $[0,1]$ ([`kernel_bounds`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_bounds)) and that it equals $1$ if and only if $z=w$ ([`kernel_eq_one_iff`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_eq_one_iff)). For example, with $k=2$, $z=1$ and $w=(3+4i)/5$, the reading is $104/125$. Here the same finite expression is extended to the whole complex unit circle; the classical analysis below is outside the native kernel verification.
 
 Write $d=|1-\rho|^2$ and $B_k=(4m)^{-1}\sum_{h=1}^{m}h^2=k(2k-1)/24$. For every $\rho\in S^1$ and every $k\ge2$, the uniform comparison is
 
@@ -421,13 +425,21 @@ $$
 
 For $-1\le c<1$, this vanishes only at $c=-1$, namely $\rho=-1$. The minimum is therefore attained at a rational unit point. Finally restore $\rho=1$: normalization gives $F_k(1)=1$, so equality in the undivided lower bound holds there for every $k$.
 
-For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identity and use $d_h\le h^2d$. The coefficient $B_k$ is the same one used by the [native kernel's existing finite-square-sum bound](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentKernelRange.lean#L265). The two-sided comparison and sharp lower bound here remain supported by this paper argument.
+For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identity and use $d_h\le h^2d$. When $z,w$ are rational unit points and $\rho=\bar zw$, a Lean-verified two-sided bound holds for each fixed $k\ge2$ (lower bound [`kernel_coercivity`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_coercivity), upper bound [`kernel_gap_upper_bound`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_gap_upper_bound)):
 
-For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
+$$
+\frac{d}{5(k-1)}\ \le\ 1-F_k(\rho)\ \le\ \frac{1^2+2^2+\cdots+(k-1)^2}{4(k-1)}\,d.
+$$
+
+Take $k=2$ and $\rho=(3+4i)/5$ again. Then $d=4/5$, and the three terms are $4/25$, $21/125$ and $1/5$. The coefficient on the right is $B_k$; its closed form $k(2k-1)/24$ follows by hand from the sum-of-squares formula. The coefficient on the left is $1/5$ at $k=2$, better than the uniform constant $75/608$, and $R_2=(9-c)/40$ shows that it cannot be increased (hand derivation). For $k\ge3$ it is at most $1/10$, weaker than $75/608$. The two-sided comparison on the real circle, the uniform constant $75/608$ and its equality cases remain supported by this paper argument.
+
+This section cites six declarations about the rational kernel, all from one module. On the strict side their axioms are `[]`, and their libraries are `OmegaInit`, `OmegaMath` and the ported library `OmegaMathlib`, which supplies the binomial coefficients in the kernel's definition. The official record of each lists `propext`.
+
+For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. For sequences of rational unit points, both directions follow from the rational two-sided bound above by squeezing (hand derivation). This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
 
 **A three-point Gram obstruction on a small Cayley arc.**
 
-**Paper argument (ARGUMENT; not Lean verified).** The preceding sharp chord bound controls separation. The local calculation below follows the [three-chord paper argument](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7401623726). For the original $k=2$ reading, three distinct points on a sufficiently short arc already give a negative Gram determinant. Work in the declared real-circle extension, with
+**Paper argument (ARGUMENT; not Lean verified).** The preceding sharp chord bound controls separation. For the original $k=2$ reading, three distinct points on a sufficiently short arc already give a negative Gram determinant. Work in the declared real-circle extension, with
 
 $$
 \begin{aligned}
@@ -449,6 +461,8 @@ f_2(x)&=\frac{(1+x)(11-x)}{20}\ge0,\\
 $$
 
 Thus each off-diagonal entry lies in $[0,1]$, and the two-point determinant is nonnegative.
+
+This is the case $k=2$ of a general fact. Lean verifies that for every $k\ge2$, if there are $N\le k$ rational unit points $z_i$, then $\sum_{i,j}w_iw_jF_k(\bar z_iz_j)\ge0$ for rational weights $w_i$ of any sign, and the nodes may repeat ([`energy_nonnegative`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.energy_nonnegative)). For example, at $k=2$ take as nodes $1$ and the imaginary unit $i$, with weights $1,-1$: since $F_2(i)=11/20$, the energy is $2-11/10=9/10$. Rational unit points are dense in the real circle and $F_k$ is continuous, so real unit points with real weights satisfy the same inequality (hand derivation). The three-point obstruction below shows that at $k=2$ the limit of $2$ nodes cannot be raised to $3$.
 
 Now take three unit-circle points $z_0,z_1,z_2$, and let $K_{ij}=f_2(\operatorname{Re}(\overline{z_i}z_j))$. Write
 
@@ -521,20 +535,30 @@ $$
 \end{aligned}
 $$
 
-The [RH-to-line lemma](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146) supplies the stated real part under that input; the [existing Cayley identity](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393) supplies the relative-point formula. Distinct heights, rather than repeated multiplicity labels, are required. Any catalogue containing such a triple therefore has least Gram-failure arity three. On the same actual nodes, continuity of the quadratic form gives rational-weight approximations retaining strict negativity; the nodes and matrix entries need not be rational.
+The [RH-to-line lemma](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146) supplies the stated real part, its explicit `RiemannHypothesis` argument being provided by the frozen theorem just cited; the [existing Cayley identity](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393) supplies the relative-point formula. Distinct heights, rather than repeated multiplicity labels, are required. Any catalogue containing such a triple therefore has least Gram-failure arity three. On the same actual nodes, continuity of the quadratic form gives rational-weight approximations retaining strict negativity; the nodes and matrix entries need not be rational.
 
-The existing [large-height zero-window theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557) supplies constants $R>0,T_0$ and an actual zero ordinate within $R$ of every $T\ge T_0$. For $H=5/2$, choose $B=\max(T_0,H+R+1)$ and centers $B+j(2R+1)$ for $j=0,1,2,\ldots$. Their disjoint windows supply arbitrarily many distinct ordinates above $H$; no numerical first-zero claim is needed. This supply does not require RH; RH is used above to put the selected zeros on the line. The determinant conclusion remains a paper argument.
+The existing [large-height zero-window theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557) supplies constants $R>0,T_0$ and an actual zero ordinate within $R$ of every $T\ge T_0$. For $H=5/2$, choose $B=\max(T_0,H+R+1)$ and centers $B+j(2R+1)$ for $j=0,1,2,\ldots$. Their disjoint windows supply arbitrarily many distinct ordinates above $H$; no numerical first-zero claim is needed. This supply does not depend on the classical RH theorem, which is used above only to place the selected zeros on the critical line. The determinant conclusion remains a paper argument.
 
-The general $2k$-point Lagrange-interpolation witness belongs to the [original construction](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500). The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
+For every $k\ge2$, $F_k$ has a failure witness on $2k$ points (manual derivation): take all $2k$-th roots of unity $\zeta^j$ with $\zeta=e^{i\pi/k}$ and weights $(-1)^j$. The weighted sums $\sum_j(-1)^j\zeta^{jh}$ vanish for $0\le h<k$ and equal $2k$ at $h=k$, so the Gram energy is exactly $-8k^2e_k/D_k<0$. At $k=2$, for example, the energy is $-2/5$.
 
-**Paper argument (ARGUMENT; not Lean verified).** A fixed correction on the state diagonal gives another positive kernel on the actual-zero catalogue, with different geometric consequences. Under the separate RH input, put $\rho=1/2+i\gamma$ and $z_\gamma=(\rho-1)/\rho$ for distinct positive actual ordinates. Then
+At $k=2$ these four roots, $\pm1$ and $\pm i$, are rational points. For $k\ge3$ some of the roots have irrational coordinates (hand derivation: the only roots of unity in $\mathbb{Q}(i)$ are $\pm1$ and $\pm i$). Rational unit points alone also give a failure witness on $2k$ points for every $k\ge2$. Take $z_j=q(j)=(1+ij)/(1-ij)$, where $i$ is the imaginary unit, with integer weights $w_j=(-1)^j\binom{2k-1}{j}(1+j^2)^{k-1}$ for $0\le j<2k$. Lean verifies that these points all lie on the unit circle and are pairwise distinct, and that their energy is exactly ([`witness_energy_negative`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.witness_energy_negative))
+
+$$
+-\,\frac{e_k\,4^{2k-1}\,\bigl((2k-1)!\bigr)^2}{2(k-1)\prod_{j=0}^{2k-1}(1+j^2)}\ <\ 0.
+$$
+
+At $k=2$ the four points are $1,\ i,\ (-3+4i)/5,\ (-4+3i)/5$, the weights are $1,-6,15,-10$, and the energy is $-72/125$. At $k=3$ the energy is $-4608/4199$. On the rational unit circle, then, the energy is always nonnegative with at most $k$ nodes, and with $2k$ nodes it can already be negative.
+
+The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
+
+**Paper argument (ARGUMENT; not Lean verified).** A fixed correction on the state diagonal gives another positive kernel on the actual-zero catalogue, with different geometric consequences. By [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), every actual nontrivial zero has the form $\rho=1/2+i\gamma$. Put $z_\gamma=(\rho-1)/\rho$ for distinct positive ordinates. Then
 
 $$
 D=\sum_{\gamma>0}|z_\gamma-1|^2
 =\sum_{\gamma>0}\frac1{1/4+\gamma^2}<\infty.
 $$
 
-Here each distinct height occurs once. The [existing weighted inverse-square summability theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268) supplies finiteness: each multiplicity is at least one, and $1/(1/4+\gamma^2)\le1/\gamma^2$. The preceding window theorem makes this catalogue infinite; its positive summands also give $D>0$. No rationality of the zero images or value for this sum is assumed. The following [catalogue repair calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402177328) concerns the same real-circle extension of $F_k$.
+Here each distinct height occurs once. The [existing weighted inverse-square summability theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268) supplies finiteness: each multiplicity is at least one, and $1/(1/4+\gamma^2)\le1/\gamma^2$. The preceding window theorem makes this catalogue infinite; its positive summands also give $D>0$. No rationality of the zero images or value for this sum is assumed. The following catalogue repair calculation concerns the same real-circle extension of $F_k$.
 
 For $k\ge2$, set $m=k-1$, $a=e_k/(2m)$ and $b=1/(2m)$. For finitely supported real weights indexed by distinct catalogue states, put $s=\sum_iw_i$, $M_h=\sum_iw_iz_i^h$ and $U=M_k-s$. Expanding the finite Fourier formula gives
 
@@ -565,9 +589,9 @@ $$
 1-R_{k,\lambda}(x,y)\ge\frac{\lambda}{1+\lambda}>0.
 $$
 
-Since $D<\infty$, any injective enumeration tends to $1$ and is chord-Cauchy, whereas repaired-reading-Cauchy sequences are exactly the eventually constant sequences. This changes the Cauchy structure; the original catalogue can already be a discrete topological subspace. The result is a finite-support PSD certificate on the stated catalogue. It supplies neither a bounded infinite Gram operator on $\ell^2$ nor a finite-rank circle or quaternion completion. The combined repair and these limits remain paper arguments.
+Since $D<\infty$, any injective enumeration tends to $1$ and is chord-Cauchy, whereas repaired-reading-Cauchy sequences are exactly the eventually constant sequences. This changes the Cauchy structure; the original catalogue is already a discrete topological subspace, since its points accumulate only at $1$, which lies outside it. The result is a finite-support PSD certificate on the stated catalogue. It supplies neither a bounded infinite Gram operator on $\ell^2$ nor a finite-rank circle or quaternion completion. The combined repair and these limits remain paper arguments.
 
-**Paper argument (ARGUMENT; not Lean verified).** The obstruction concerns the original reading. A nonlinear change of its scalar output recovers an existing positive reading. The following [paper calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701) independently verifies the recovery of this existing reading; it introduces no new model. This changes the Gram entries; the preceding negative determinant still applies to the unchanged original reading. For unit vectors $q,r\in\mathbb R^d$, put $c=q\cdot r\in[-1,1]$ and $y=f_2(c)$. Then
+**Paper argument (ARGUMENT; not Lean verified).** The obstruction concerns the original reading. A nonlinear change of its scalar output recovers an existing positive reading. The following paper calculation only recovers this existing reading; it introduces no new model. This changes the Gram entries; the preceding negative determinant still applies to the unchanged original reading. For unit vectors $q,r\in\mathbb R^d$, put $c=q\cdot r\in[-1,1]$ and $y=f_2(c)$. Then
 
 $$
 \begin{aligned}
@@ -603,9 +627,9 @@ $$
 
 Thus pairwise readings approach one exactly when the chords approach zero. The original and recovered readings have the same Cauchy sequences on the given carrier. This comparison does not establish density or add states.
 
-On a circle the features reduce to $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$. Any three distinct circle points are noncollinear, so their recovered Gram rank is exactly three; a catalogue containing them also has exact rank three. Here exact rank means the largest rank of its finite Gram matrices, rather than merely an upper bound from a feature map. The [existing signed quaternion model](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L54) on the full unit-quaternion sphere has the [five-coordinate feature realization](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166). Its five states $1,-1,i,j,k$ give Gram determinant $1/8$, hence exact rank five. This is the classical real-quaternion model. Under the separate RH input, actual zero images $(\rho-1)/\rho$ remain in one complex circle: three distinct images give rank three. They do not supply the full sphere, a new action, catalogue closure or a physical identification.
+On a circle the features reduce to $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$. Any three distinct circle points are noncollinear, so their recovered Gram rank is exactly three; a catalogue containing them also has exact rank three. Here exact rank means the largest rank of its finite Gram matrices, rather than merely an upper bound from a feature map. The [existing signed quaternion model](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L72) on the full unit-quaternion sphere has the [five-coordinate feature realization](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166). Its five states $1,-1,i,j,k$ give Gram determinant $1/8$, hence exact rank five. This is the classical real-quaternion model. By the frozen classical RH theorem, actual zero images $(\rho-1)/\rho$ remain in one complex circle: three distinct images give rank three. They do not supply the full sphere, a new action, catalogue closure or a physical identification.
 
-For native rational arithmetic, decode only the certified actual image. On that certified image, the recovered value is the unique rational $u\in[0,1]$ satisfying $5y=u(6-u)$ on this branch. The input must come from the actual rational carrier's image; rationality and membership in the interval alone do not supply that certificate. This graph does not provide a general rational square-root operation: for example, $\Phi(3/5)=3-\sqrt6$ is irrational. Actual RH ordinates need not be rational.
+For native rational arithmetic, decode only the certified actual image. On that certified image, the recovered value is the unique rational $u\in[0,1]$ satisfying $5y=u(6-u)$ on this branch. The input must come from the actual rational carrier's image; rationality and membership in the interval alone do not supply that certificate. This graph does not provide a general rational square-root operation: for example, $\Phi(3/5)=3-\sqrt6$ is irrational. The ordinates of actual zeros need not be rational either.
 
 **Paper argument (ARGUMENT; not Lean verified).** Certification of a rational image also has a joint aspect: realizing every pair of readings by rational-coordinate unit quaternions does not guarantee one shared assignment of such states to all labels. This can fail even when the whole table is compatible over the reals. Write $e_1,e_2,e_3,e_4$ for the coordinate unit vectors. For three labels $0,1,2$, prescribe the inner-product matrix $C$ and put $Y_{ij}=f_2(C_{ij})$:
 
@@ -656,6 +680,69 @@ This is impossible. Clear denominators to obtain integers $A=2Da$, $B=2Db$ and a
 Since $f_2$ is strictly increasing on $[-1,1]$, any unit states realizing the same $f_2$ inner-product formula with table $Y$ must have the original matrix $C$; another inverse branch cannot avoid the obstruction. Thus this entirely rational reading table has separate rational pair witnesses and a joint real witness, but no joint rational four-dimensional witness. Among symmetric unit-diagonal correlation arrays that are pairwise realizable in $\mathbb Q^4$ and jointly realizable in $\mathbb R^4$, the least number of states at which joint realization in $\mathbb Q^4$ can fail is exactly three: one unit state is realized by $e_1$, while for two states the pairwise hypothesis already supplies the joint realization.
 
 Finally, this is the signed reading: antipodes have $K_\Phi(q,-q)=0$. The projective reading $(q\cdot r)^2=(2K_\Phi-1)^2$ identifies antipodes and is a different kernel.
+
+**The rational tetrahedron: in three dimensions four rays fit, three unit directions do not.**
+
+The three inner products in the table above are not all equal. Ask for the most symmetric arrangement instead, with the same inner product between every two vectors. How many rational vectors can still fit? In ordinary three-dimensional space the four vertex directions of a regular tetrahedron form such a set, with every inner product equal to $-1/3$. The answer depends on whether the vectors live in four dimensions or three and, in three dimensions, on whether their lengths must be scaled to $1$.
+
+First build four points. Take integers $u,v$ and place the signs $+++$, $+--$, $-+-$, $--+$ on the three imaginary coordinates of a quaternion:
+
+$$
+\begin{aligned}
+P_0&=(u,v,v,v), & P_1&=(u,v,-v,-v),\\
+P_2&=(u,-v,v,-v), & P_3&=(u,-v,-v,v).
+\end{aligned}
+$$
+
+For $u=1,v=4$ we get $P_0=(1,4,4,4)$ and $P_1=(1,4,-4,-4)$. The squared norm is $1+3\cdot16=49=7^2$ and the inner product is $1+16-16-16=-15$. Dividing everything by $7$ gives four unit quaternions with rational coordinates and pairwise inner product $-15/49$, only $4/147$ away from $-1/3$. For $u=v=1$ the inner product becomes $0$, and dividing by $2$ gives a rational orthonormal basis containing the vector $(1,1,1,1)/2$ used above.
+
+::: {.theorem #thm-ch03-tetrahedral-four-points title="Common Norm and Common Inner Product of Four Integer Quaternions" lean="D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.four_common_norms D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.six_common_dots"}
+For all integers $u,v$, the four integer quaternions $P_0,P_1,P_2,P_3$ above satisfy
+
+$$
+\begin{aligned}
+\langle P_i,P_i\rangle&=u^2+3v^2 && (0\le i\le3),\\
+\langle P_i,P_j\rangle&=u^2-v^2 && (0\le i<j\le3).
+\end{aligned}
+$$
+:::
+
+Write $n=u^2+3v^2$ and $c=u^2-v^2$. The same module settles three further accounts. The four points add up to the scalar $4u$, with all imaginary parts cancelling ([`preparation_sum`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.preparation_sum)). The six products $P_i\overline{P_j}$ with $i<j$ all have scalar part $c$. One designated imaginary coordinate is identically zero, and the other two have absolute values $\lvert p\rvert$ and $\lvert m\rvert$, where $p=2uv+2v^2$ and $m=2uv-2v^2$ ([`six_ordered_products`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.six_ordered_products) records every position and sign). These numbers satisfy $c^2+p^2+m^2=n^2$ ([`product_norm_formula`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.product_norm_formula)). In the example, $P_0\overline{P_1}=(-15,0,-24,40)$ and $225+576+1600=2401=49^2$.
+
+Another identity constrains the common inner product within this family: $(n-c)(n+3c)=16(uv)^2$ for all integers $u,v$ ([`preparation_field_square`](lean:D5/S3/Quantum/AURICOmega/TetrahedralSquarePreparation.preparation_field_square)). In the example this reads $64\cdot4=256=16^2$. When $n\ne0$, dividing by $n^2$ shows that the ratio $r=c/n$ makes $(1-r)(1+3r)$ a rational square.
+
+The condition reaches beyond this family. For every rational $r<1$ the following three statements are equivalent (hand derivation, `ARGUED`): $\mathbb Q^4$ contains four nonzero vectors of equal length whose pairwise inner products all equal $r$ times the squared length; $\mathbb Q^4$ contains four unit vectors with all pairwise inner products equal to $r$; and $(1-r)(1+3r)$ is the square of a rational number. The second plainly implies the first. Necessity comes from the Gram determinant. At squared length $\ell$ it is the square of the coordinate determinant and also equals $\ell^4(1-r)^3(1+3r)$; divide by the nonzero square $\ell^4(1-r)^2$. Conversely, if $(1-r)(1+3r)=q^2$, choose integers with $u:v=q:(1-r)$, and the four points above have common ratio $r$, since $v\ne0$ and $(u^2-v^2)/(u^2+3v^2)=4r/4=r$. The length can always be scaled to $1$ as well: right multiplication by $\overline{P_0}$ multiplies every inner product by $n$, so the $P_i\overline{P_0}/n$ are four rational unit quaternions whose pairwise inner products are still $c/n=r$.
+
+Thus $r=1/2$ is impossible, because $5/4$ is not a rational square. The three rational vectors $(1,1,0,0)$, $(1,0,1,0)$, $(1,0,0,1)$ meet pairwise at $60^\circ$, and no fourth rational vector in $\mathbb Q^4$ can join them.
+
+Now take $u=0$ and $v=1$. The four points drop into the three-dimensional pure imaginary space as $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$. Their squared length is $3$, their inner products are $-1$, and the ratio is exactly $-1/3$. All four **directions** of a regular tetrahedron are therefore rational rays. Could some other orientation stay in three dimensions and also have its lengths scaled to $1$? States on the Bloch sphere are precisely such three-dimensional unit vectors, and there not even three vertices fit.
+
+::: {.theorem #thm-ch03-no-rational-bloch-triangle title="No Three Rational Bloch Unit Vectors with Pairwise Inner Product Minus One Third" lean="D5/S3/Quantum/AURICOmega/RationalBlochTetrahedron.no_rational_bloch_tetrahedral_triangle"}
+There are no positive integer $D$ and integer quaternions $a,b,c$ with zero scalar part that satisfy simultaneously
+
+$$
+\begin{aligned}
+\langle a,a\rangle&=\langle b,b\rangle=\langle c,c\rangle=D^2,\\
+3\langle a,b\rangle&=3\langle b,c\rangle=3\langle c,a\rangle=-D^2.
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+From $3\langle a,b\rangle=-D^2$ write $D^2=3t$ with $t$ a positive integer, so all three inner products are $-t$. The vectors have only three coordinates that can be nonzero, hence their Gram determinant is the square of an integer $\delta$. Direct expansion gives $\delta^2=16t^3$. Then $(3\delta)^2=3(4tD)^2$, but three times the square of a nonzero integer is never a square. The full proof is checked by the Lean kernel.
+:::
+
+After division by the common denominator $D$, the theorem says that $\mathbb Q^3$ contains no three unit vectors with pairwise inner product $-1/3$. The two theorems do not conflict. The four-point formula lets the common squared length be any $u^2+3v^2$. At $u=0$ this is $3v^2$, and the length $\sqrt3\,\lvert v\rvert$ is irrational. The Bloch theorem requires a rational length and confines the vectors to three dimensions.
+
+The restriction on dimension cannot be dropped either (hand derivation). In four dimensions, take $u=0$ and $v=1$ again. The quaternions $P_i\overline{P_0}/3$ above are, in order,
+
+$$
+(1,0,0,0),\quad \tfrac13(-1,0,2,-2),\quad \tfrac13(-1,-2,0,2),\quad \tfrac13(-1,2,-2,0).
+$$
+
+They are all rational unit vectors with pairwise inner product exactly $-1/3$. The second and third, for example, have inner product $(1-4)/9$. So the $-1/3$ table and the earlier table $C$ pose different problems. Their determinants $16/27$ and $3/4$ are both $3$ times a rational square, so neither table can be realized in $\mathbb Q^3$. In $\mathbb Q^4$ the determinant no longer imposes this restriction. The $-1/3$ table has the solution above, while $C$ is still blocked by $a^2+b^2=3/4$.
+
+On the strict side, the seven declarations cited in this rational-tetrahedron passage use only `OmegaInit` and `OmegaMath` and have an empty axiom record. The official record of each lists `propext`, and the badges on the theorem boxes follow the official side.
 
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
 

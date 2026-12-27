@@ -3,7 +3,7 @@
 固定 $d,r\ge 1$，令 $q=3^d$。点集为 $\mathbb F_3^d\times\mathbb Z/(3r)\mathbb Z$，每个 $x\in\mathbb F_3^d$ 对应一行。保留所有跨行提升三元组，即第一坐标互异且在乘积群中和为零的三元组。我们可以在同一行内补上若干三元组，但每个三元组的三点须互异，任意两个不同的点至多同属一个三元组。[@thm-joint-circuit-internal-dimension]
 
 ::: {.theorem #thm-joint-circuit-minimum-internal-lower-bound title="增加一个点势维度的下界" lean="D5/S3/Combinatorics/Matroids/RankThreeMinimumInternalAdditions.internal_additions_lower_bound"}
-在上述条件下，若归一化点势空间的维数增至 $d+1$，则至少需新增 $qr^2$ 个同行三元组。
+在上述条件下，若新增后同行未覆盖点对的循环坐标差与同行三元组的循环坐标和模三均为零，则至少新增了 $qr^2$ 个同行三元组。由另一定理 [@thm-joint-circuit-internal-dimension]，这个条件恰是归一化点势空间的维数增至 $d+1$。
 :::
 
 ::: proof
@@ -232,13 +232,13 @@ $$
 
 Pasch 的总数给出共同达到各对最大值的充分条件。设原 Steiner 环有限且中心平凡，二元纤维的维数为 $d\ge3$，并把每个 Pasch 的四块集合只计一次。若 $P\le 2^{d+1}-1$，就有一张归一化标号表，在每一对不同的非单位枢轴的零提升处都达到该对的最大成功起点数。
 
-取由所有四块 Pasch 的二元关联向量组成的集合 $S$。在任何极大的避让子空间 $K$ 上取商时，商空间的每个非零向量都来自 $S$，因为遗漏一个非零向量就能沿它再增加一维。若 $|S|<2^{d+1}-1$，商空间的维数因此至多为 $d$。若恰好等于这个数，$S$ 与零的并集不能构成子空间。否则它含有一个四维二元子空间，其中十五个非零向量的重量总和为 $60$，但每个坐标对总和的贡献是 $0$ 或 $8$。因此 $S$ 中有两个向量的和非零且落在 $S$ 外。沿这个和生成的直线取商，使这两个向量的像重合，同时保留所有像非零，在这个商空间中，再取避开所有像的极大子空间。非零像的数目已严格小于阈值，所剩商空间的维数至多为 $d$。把所得商空间嵌入纤维，就能让每个避开单位元的方格都产生非零回返。每个枢轴对于是取得各自的最大值。 [有限几何中的避让问题](https://arxiv.org/pdf/2201.07193v1#page=5) · [证明及适用范围](https://github.com/the-omega-institute/trureturing/issues/33915) · [共同最优的冻结声明](lean:D5/S3/Combinatorics/Matroids/Steiner/SteinerPaschThreshold.common_maximum_of_pasch_count)
+取由所有四块 Pasch 的二元关联向量组成的集合 $S$。在任何极大的避让子空间 $K$ 上取商时，商空间的每个非零向量都来自 $S$，因为遗漏一个非零向量就能沿它再增加一维。若 $|S|<2^{d+1}-1$，商空间的维数因此至多为 $d$。若恰好等于这个数，$S$ 与零的并集不能构成子空间。否则它含有一个四维二元子空间，其中十五个非零向量的重量总和为 $60$，但每个坐标对总和的贡献是 $0$ 或 $8$。因此 $S$ 中有两个向量的和非零且落在 $S$ 外。沿这个和生成的直线取商，使这两个向量的像重合，同时保留所有像非零，在这个商空间中，再取避开所有像的极大子空间。非零像的数目已严格小于阈值，所剩商空间的维数至多为 $d$。把所得商空间嵌入纤维，就能让每个避开单位元的方格都产生非零回返。每个枢轴对于是取得各自的最大值。 [有限几何中的避让问题](https://arxiv.org/pdf/2201.07193v1#page=5) · [共同最优的冻结声明](lean:D5/S3/Combinatorics/Matroids/Steiner/SteinerPaschThreshold.common_maximum_of_pasch_count)
 
-严格不等式的商空间论证在二维纤维中保证至多六个 Pasch 时可以共同最优。七个 Pasch 已能使共同最优失效。一个含 19 个点、57 个块的 Steiner 三元系包含一个 Fano 平面，整个系统的七个 Pasch 都位于该平面内。加上单位元得到的环中心平凡。给这七个 Pasch 取三个生成的回返量，其余四个分别是三个两两和与三者之和。二维纤维中，三个生成量必有一个非空子集的和为零，所以任意标号表都在某个避开单位元的方格上失去成功起点。为这一对枢轴另选一张表，便能取得严格更大的计数。 [19 点构造与核验](https://github.com/the-omega-institute/trureturing/issues/33933) · [七个 Pasch 的冻结反例](lean:D5/S3/Combinatorics/Matroids/Steiner/SteinerSevenPasch.result)
+严格不等式的商空间论证在二维纤维中保证至多六个 Pasch 时可以共同最优。七个 Pasch 已能使共同最优失效。一个含 19 个点、57 个块的 Steiner 三元系包含一个 Fano 平面，整个系统的七个 Pasch 都位于该平面内。加上单位元得到的环中心平凡。给这七个 Pasch 取三个生成的回返量，其余四个分别是三个两两和与三者之和。二维纤维中，三个生成量必有一个非空子集的和为零，所以任意标号表都在某个避开单位元的方格上失去成功起点。为这一对枢轴另选一张表，便能取得严格更大的计数。 [七个 Pasch 的冻结反例](lean:D5/S3/Combinatorics/Matroids/Steiner/SteinerSevenPasch.result)
 
 固定大小的非平凡二元纤维在足够大的幂中也会漏掉某对枢轴的最大值。固定一个非平凡的有限无中心斯坦纳环 $Q$，并取 $t\ne 1_Q$。在 $Q^n$ 中只将第 $i,j$ 个坐标设为 $t$，得到点 $x_{ij}$。这些点的乘法对应支撑集的对称差，所以任意三个坐标 $i,j,k$ 的三个边点 $x_{ij},x_{ik},x_{jk}$ 组成原三元系的一个块。按该块在 $A$ 中的标签给坐标三元组着色。$n$ 足够大时，有限拉姆齐定理保证有四个坐标，它们的四个三元组都同色。 [Ramsey，1930](https://doi.org/10.1112/plms/s2-30.1.264)
 
-这六个边点上的四块形成 Pasch，相对的两个枢轴可取 $x_{ij},x_{kl}$。对应交替四圈的四个标签相同，总和为零，因此给定标签表在该圈上没有成功起点。而这对枢轴的单独最大值包含所有不经过单位元的四圈的贡献，所以另一个标签表可得到更多成功起点。拉姆齐定理给出的幂次数上界取决于 $|A|$，未达最大值的枢轴对可随标签表变化。 [证明与适用范围](https://github.com/the-omega-institute/trureturing/issues/33898#issuecomment-7137999178) · [拉姆齐反例的 Lean 证明](lean:D5/S3/Combinatorics/Matroids/Steiner/SteinerRamseyObstruction.noCommonMaximumInSomePower)
+这六个边点上的四块形成 Pasch，相对的两个枢轴可取 $x_{ij},x_{kl}$。对应交替四圈的四个标签相同，总和为零，因此给定标签表在该圈上没有成功起点。而这对枢轴的单独最大值包含所有不经过单位元的四圈的贡献，所以另一个标签表可得到更多成功起点。拉姆齐定理给出的幂次数上界取决于 $|A|$，未达最大值的枢轴对可随标签表变化。 [拉姆齐反例的 Lean 证明](lean:D5/S3/Combinatorics/Matroids/Steiner/SteinerRamseyObstruction.noCommonMaximumInSomePower)
 
 同一个核也决定每对枢轴的成功起点数。在所有三元组的坐标空间里选一个核 $K$，其余维至多为 $\dim_{\mathbb F_2} A$。对第 $j$ 对枢轴，令 $g_j(x)=p_j(q_jx)$。商顶点 $x$ 的所有提升都成功，恰当且仅当 $g_j^2(x)\ne x$，或通过 $x$ 的返回行不属于 $K$。因为 $p_j\ne q_j$，$g_j$ 没有不动点。当 $g_j^2(x)=x$ 时，商图的第一次返回恰好在两轮后发生。提升在两轮后回到原点，恰当且仅当其返回行的像为零。因而每对枢轴的成功数等于选中的商顶点数乘以 $|A|$。任意满足余维条件的 $K$ 都给出一套共同标签，实现这一整组计数。枢轴都不等于单位元时，去掉同一个扩张的单位元并给其余点统一编号，就能在一套完备三元系中同时读出这些计数。扩张的中心恰是单位元上方的纤维。所得标签的线性映射以指定的 $K$ 为核，因此同一个三元系中的每一条返回行在 $K$ 中时返回零，在 $K$ 外时返回非零。 对给定商环，可以逐个计算满足余维条件的核所产生的计数组合，再将重复组合合并。四圈返回行之间的依赖约束哪些组合能同时实现。 [同时计数的证明](lean:D5/S3/Combinatorics/Matroids/SteinerSwitchSupport.commonSwitchCounts) · [统一编号的证明](lean:D5/S3/Combinatorics/Matroids/SteinerSwitchSupport.labelledCommonSwitchCounts)
 

@@ -1,8 +1,8 @@
 # 附录 C 有限迹精度与单谱证书
 
-[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)区分了两件事：已知维数时，前若干阶精确迹能否唯一确定谱；带误差的同样数据能否排除重根。本附录给出第二问的正向证书。机制很具体：先把每个迹的误差传到特征多项式系数，再在每个候选根两侧保住相反符号。全部论证均为手工推导，不是新增的 Lean 验证；有限有理算例也不涉及实际 ζ 零点。
+[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)区分了两件事：已知维数时，前若干阶精确迹能否唯一确定谱；带误差的同样数据能否排除重根。本附录给出第二问的正向证书。机制很具体：先把每个迹的误差传到特征多项式系数，再在每个候选根两侧保住相反符号。除逐处给出的冻结引用外，全部论证均为手工推导，不是新增的 Lean 验证；有限有理算例也不涉及实际 ζ 零点。
 
-幂矩之外，[Cauchy 采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)比较完整迹 resolvent 与带标签的图读数：总质量作为常数特征行接入 Pick 矩阵，但只有完整计数源才能把满秩读成单重性。[最优固定组](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes)利用完整单位计数与已知紧支撑，由 $\lceil M/2\rceil$ 个精心设计的复读数恢复计数多项式；每个更小的预定组都存在单重／重根歧义。另一个[坏组构造](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-counting-probe-ambiguity)说明较多探针也不保证每个组都好。[聚簇精度证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision)给出固定高度下匹配的最坏情形 $\Delta^M$ 阶，连接牛顿幂矩反例与 resolvent 读数。完整手工证明、显式分离裕量与真实碰撞源将精确探针数、直接秩证书和带噪单重性区分开来。
+幂矩之外，[Cauchy 采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)比较完整迹 resolvent 与带标签的图读数：总质量作为常数特征行接入 Pick 矩阵，但只有完整计数源才能把满秩读成单重性。[最优固定组](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes)利用完整单位计数与已知紧支撑，对 $M\ge2$ 由 $\lceil M/2\rceil$ 个精心设计的复读数恢复计数多项式；每个更小的预定组都存在单重／重根歧义。另一个[坏组构造](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-counting-probe-ambiguity)说明较多探针也不保证每个组都好。[聚簇精度证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision)给出固定高度下匹配的最坏情形 $\Delta^M$ 阶，连接牛顿幂矩反例与 resolvent 读数。完整手工证明、显式分离裕量与真实碰撞源将精确探针数、直接秩证书和带噪单重性区分开来。
 
 相对固定高度，[近实轴标量证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-near-real-scalar-certificate)利用正峰与完整发生次数上界，直接证明每个不交窗口恰有一次出现；它不要求预先取得简单参考谱。完整手工论证同时给出单位峰高尺度的容限、真实重根对照与名义探针位置误差，明确缩小高度所增加的采集要求。 [预定上峰网格](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-count-free-grid)进一步在局部认证中去掉计数与源中心输入；另加完整源间距承诺，才能保证每份报告都通过。其完整证明给出匹配的非自适应查询阶及无计数位置登记界，并区分正外部项与带符号误差。 [自适应二分证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-adaptive-scalar-certificate)随后只细分未通过窗口，以逐层峰值计费取得更少查询；它严格区分无计数／间距输入的半判定与设计深度下的有限承诺判别，保留定位及完整尾项要求。
 
@@ -268,7 +268,7 @@ P_h^{\mathrm{tar}}(t)&=\sum_{j=1}^M\frac{h^2}{(t-\lambda_j)^2+h^2},\\
 \end{aligned}
 $$
 
-积分绝对收敛，因为有限和在紧集上有界，在无穷远为 $O(t^{-2})$。取第一变量线性的复内积，函数 $q_j(x)=\sqrt{2h}e^{-hx}e^{i\lambda_jx}$ 在 $L^2(0,\infty)$ 中的格拉姆矩阵正是 $C$：积分指数 $e^{-(2h-i(\lambda_j-\lambda_k))x}$，无穷远端由 $h>0$ 消失。因此 $C$ 为 Hermitian 半正定矩阵，$C_{jj}=1$，并且
+积分绝对收敛，因为有限和在紧集上有界，在无穷远为 $O(t^{-2})$。取第一变量线性的复内积，函数 $q_j(x)=\sqrt{2h}e^{-hx}e^{i\lambda_jx}$ 在 $L^2(0,\infty)$ 中的格拉姆矩阵正是 $C$：积分指数 $e^{-(2h-i(\lambda_j-\lambda_k))x}$，无穷远端由 $h>0$ 消失。冻结定理 [`weightedEnergy_eq_gram`](lean:D5/S3/Analytic/ExponentialGramWeightedEvaluation.weightedEnergy_eq_gram) 取权 $2h$ 时，给出的正是相应的二次型恒等式：$\int_0^\infty e^{-2hx}\lvert\sum_ja_je^{i\lambda_jx}\rvert^2\,dx=\frac1{2h}\sum_{j,k}\overline{a_j}\,C_{kj}a_k$。因此 $C$ 为 Hermitian 半正定矩阵，$C_{jj}=1$，并且
 
 $$
 \operatorname{Tr}C=M,\qquad
@@ -381,7 +381,7 @@ $$
 \frac{(-y_n-x_j)(y_n-y_j)}{(x_j+y_n)(-y_n+y_j)}=1.
 $$
 
-归纳得常数为一；这是有理函数恒等式，清除分母后也是多项式恒等式。代入 $x_j=h-i\lambda_j$、$y_j=h+i\lambda_j$，分母实部均为 $\alpha>0$。分子成对给出平方差，分母为 $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$，而 $\det C$ 的缩放因子 $\alpha^n$ 将它抵消，证明第一式，包括重复出现的情形。再以 $V_{rj}=\lambda_j^r$ 写 $H=VV^\mathsf T$，Vandermonde 行列式给出第二式。
+归纳得常数为一；这是有理函数恒等式，清除分母后也是多项式恒等式。这一般公式已有冻结声明 [`det_cauchyMatrix`](lean:D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant.det_cauchyMatrix)，对任意域及所有 $x_i+y_j\ne0$ 的两组变量成立，允许组内重复；以下代入与化简仍为手工推导。代入 $x_j=h-i\lambda_j$、$y_j=h+i\lambda_j$，分母实部均为 $\alpha>0$。分子成对给出平方差，分母为 $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$，而 $\det C$ 的缩放因子 $\alpha^n$ 将它抵消，证明第一式，包括重复出现的情形。再以 $V_{rj}=\lambda_j^r$ 写 $H=VV^\mathsf T$，Vandermonde 行列式给出第二式。
 
 因此 $C$ 的秩恰为互异出现值的个数：重复值产生重复行，而从每个互异值取一个代表得到的主子矩阵有严格正行列式。结合上面的半正定性，$C$ 正定当且仅当全部出现互异。这与前面的有限迹 Hankel 矩阵有相同的碰撞零点集；它没有推翻无限维严格内部核仍可带边界重根的反例。
 
@@ -675,7 +675,7 @@ $$
 \end{aligned}
 $$
 
-这里没有交换无限和与积分。对 $\Xi(z)=\xi(1/2+iz)$，本章所引[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供实零点定位；Hadamard 乘积给出上述 $a=0$ 的情形，Riemann–von Mangoldt 公式给出 $N(T)=T\log(T/(2\pi))/(2\pi)-T/(2\pi)+O(\log T)$。后两项是文献输入，见 Titchmarsh，*The Theory of the Riemann Zeta-Function*，Heath-Brown 修订第 2 版（Oxford，1986），§2.12 的 $\xi$ 乘积与第 9 章的零点计数。由 $N(T)/T\to\infty$，每个固定 $h>0$ 的任意有限全局上界都不可能，即使全部零点单重。更定量地，对每个固定 $L$，上述上确界除以 $\log T$ 的下极限至少为 $h\arctan L/\pi$；让固定参数 $L$ 任意大，系数趋近 $h/2$，但区间也随 $L$ 改变。
+这里没有交换无限和与积分。对 $\Xi(z)=\xi(1/2+iz)$，本章所引[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供实零点定位；Hadamard 乘积给出上述 $a=0$ 的情形，这是文献输入，见 Titchmarsh，*The Theory of the Riemann Zeta-Function*，Heath-Brown 修订第 2 版（Oxford，1986），§2.12。此处所需的 $P_h$ 零点和也可不经乘积公式取得：对冻结的[归一化预解式展开](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)作[反射相减](appendix-c-actual-xi-acquisition.md#sec-om-appc-xi-scalar-identity)（手工推导），即得没有 $2ah^2$ 项的公式。计数只用主项：冻结定理 [`zeta_cumulative_count_coarse`](lean:D5/S3/Weil/ZeroData/ZetaOrdinatePhaseStiffness.zeta_cumulative_count_coarse) 无条件给出常数 $U>1$、$D\ge0$，使 $T\ge U$ 时按重数计的 $N(T)$ 满足 $\lvert N(T)-T\log T/(2\pi)\rvert\le DT$。更精细的 $N(T)=T\log(T/(2\pi))/(2\pi)-T/(2\pi)+O(\log T)$ 见同书第 9 章，下面不需要。由 $N(T)/T\to\infty$，每个固定 $h>0$ 的任意有限全局上界都不可能，即使全部零点单重。更定量地，对每个固定 $L$，上述上确界除以 $\log T$ 的下极限至少为 $h\arctan L/\pi$；让固定参数 $L$ 任意大，系数趋近 $h/2$，但区间也随 $L$ 改变。
 
 因此读数目标是带完整误差的有限区间自适应证书。使用已给出的 RH 实零点输入不会形成另一条独立 RH 证明；这里没有取得实际 $\Xi$ 的上界或单重性。下一节在明确碰撞族上定量比较另一类证书的迹精度。
 
@@ -740,7 +740,7 @@ $$
  \overline{U_\chi(g)_{ab}}\,U_\chi(g)=E_{ab}.
 $$
 
-施加 $E_{ra}$ 即恢复每个 $e_r\otimes w_{j,a}$，证明张成性及最小值。这是对所选复种子的有限维存在性结论，不声称无限谱实现或带噪恢复。单个群轨道种子只要求 $n_{\chi,\gamma}\le d_\chi$，当 $d_\chi>1$ 时仍允许 $B_\chi$ 有重本征值。每个 $B_\chi$ 的普通循环性是逐因子单重性的一个有限充分检验。整个 $A$ 的普通循环性则要求 $m_\gamma=1$，连对称性强制的重数也会排除。
+施加 $E_{ra}$ 即恢复每个 $e_r\otimes w_{j,a}$，证明张成性及最小值。这是对所选复种子的有限维存在性结论，不声称无限谱实现或带噪恢复。单个群轨道种子只要求 $n_{\chi,\gamma}\le d_\chi$，当 $d_\chi>1$ 时仍允许 $B_\chi$ 有重本征值。每个 $B_\chi$ 都普通循环，当且仅当逐因子单重性成立；这是一个充分且必要的有限检验。整个 $A$ 的普通循环性则要求 $m_\gamma=1$，连对称性强制的重数也会排除。
 
 **两枚显式的 $S_3$ 算子。** 在 $\mathbb C[S_3]$ 上，取左平移 $L_g\delta_h=\delta_{gh}$ 与右平移 $R_g\delta_h=\delta_{hg^{-1}}$，二者可交换。令 $u=(12)$、$v=(23)$、$w=(13)$，置
 

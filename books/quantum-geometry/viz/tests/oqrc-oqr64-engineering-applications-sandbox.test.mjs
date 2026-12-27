@@ -1,5 +1,68 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { openStill, playsAfter, routeLocalFonts, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+import { TOKENS_JSON } from '../../../../tools/node/viz-common.mjs';
+
+async function shellChecks() {
+  await settle(page);
+  const { screen } = JSON.parse(readFileSync(TOKENS_JSON, 'utf8'));
+  const shell = await page.evaluate(tokens => {
+    const css = getComputedStyle(document.documentElement);
+    const required = [
+      '.app.lab > header.top', '.app.lab > aside.col.deck', '.app.lab > main.center',
+      '.app.lab > aside.col.side', '.app.lab > footer.rail',
+      '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+      '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+      '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+      '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+    ];
+    const evidence = [...document.querySelectorAll('aside.col.side #evidence .lean')];
+    return {
+      mismatches: Object.keys(tokens).filter(key => css.getPropertyValue('--tr-' + key).trim() !== tokens[key]),
+      missing: required.filter(selector => !document.querySelector(selector)),
+      standalone: !TRV.embed,
+      infoButtonCount: document.querySelectorAll('[id="infoBtn"]').length,
+      sideInfoButtonCount: document.querySelectorAll('aside.col.side #evidence #infoBtn').length,
+      forbidden: document.querySelectorAll('#stage.is-expanded, #palette, .tr-paper').length,
+      visible: evidence.length > 0 && evidence.every(el => {
+        const style = getComputedStyle(el);
+        return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+      })
+    };
+  }, screen);
+  check('All 22 screen tokens match the theme', Object.keys(screen).length === 22 && !shell.mismatches.length, shell.mismatches.join(', '));
+  check('The canonical lab shell is complete', !shell.missing.length, shell.missing.join(', '));
+  if (shell.standalone) {
+    check('The standalone lab has exactly one #infoBtn in the sidebar evidence',
+      shell.infoButtonCount === 1 && shell.sideInfoButtonCount === 1,
+      'infoBtn=' + shell.infoButtonCount + ', side=' + shell.sideInfoButtonCount);
+  }
+  check('No expanded stage, palette or paper layer', shell.forbidden === 0);
+  check('All sidebar evidence boxes are visible', shell.visible);
+
+  await page.locator('#infoBtn').click();
+  check('The drawer opens with the lab inert', await page.evaluate(() => {
+    const app = document.querySelector('#app');
+    return !document.querySelector('#drawer').hidden && app.inert && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement === document.querySelector('#closeInfo');
+  }));
+  check('The sheet is centered on both axes and at most 760 px wide plus borders', await page.locator('.drawer .sheet').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 && r.width > 0 && r.width <= 760 + 2;
+  }));
+  await page.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps to the last visible drawer link', await page.locator('#drawer a[href]:visible').last()
+    .evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  check('Tab wraps to the close button', await page.locator('#closeInfo').evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  check('Escape closes the drawer and restores the lab and opener', await page.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden && !app.inert && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
 
 const BOOK = 'quantum-geometry';
 const ID = 'oqrc-oqr64-engineering-applications-sandbox';
@@ -248,7 +311,10 @@ async function exactChecks() {
       check(mode + ' has no signed transform', !(await page.locator('#legend').innerText()).includes('ZigZag'));
     }
   }
+  const badge = page.locator('aside.col.side h2 .aside#readoutKind');
+  equal('Numeric readouts start with NUM', await badge.innerText(), 'NUM');
   await select('experiment', 'routes');
+  equal('Dual dispatch changes the Readouts badge to MODEL', await badge.innerText(), 'MODEL');
   const oqr = await snapshot();
   for (const i of bits(8)) {
     await scrub(i);
@@ -271,9 +337,11 @@ async function exactChecks() {
     for (const [i, name] of workloads.entries()) {
       await scrub(i);
       equal(lang + ' ' + name + ' takes its dedicated track', (await readouts()).slice(0, 2), [track(i), name]);
+      if (name === 'GEMM') equal(lang + ' GEMM keeps the MODEL badge', await badge.innerText(), 'MODEL');
       await checkModel(i, 'routes');
     }
     await select('experiment', 'hub');
+    equal(lang + ' leaving Dual dispatch restores NUM', await badge.innerText(), 'NUM');
     await checkModel(4, 'hub');
     for (const [i, preset] of PRESETS.entries()) {
       await choose('preset', preset);
@@ -298,27 +366,35 @@ async function exactChecks() {
 }
 
 async function additionTapChecks() {
-  const touchContext = await T.browser.newContext({ viewport: { width: 640, height: 280 }, hasTouch: true, locale: 'en-US' });
-  await routeLocalFonts(touchContext, T.origin);
-  const touch = await touchContext.newPage();
-  await T.goto(BOOK, ID, '?lang=en&preset=' + PRESETS[2], touch);
-  await settle(touch);
-  await touch.locator('#experiment').selectOption('addition');
-  await settle(touch);
-  await touch.locator('#stageHandle').tap();
-  await settle(touch);
-  const canvas = touch.locator('#stage.is-expanded #cv');
-  const targets = await touch.evaluate(() => window.__VIZ_API__.getTargets());
-  equal('Short landscape exposes all nine addition arrows', targets.length, 9);
-  for (const [i, { x, y }] of targets.entries()) {
-    await canvas.tap({ position: { x, y } });
-    await settle(touch);
-    const step = i + 1;
-    equal('Short landscape arrow ' + step + ' selects its pool',
-      [await touch.locator('#lam').inputValue(), JSON.parse(await touch.locator('#readouts .key dd').textContent())],
-      [String(step), [Math.max(4 - step, 0), Math.min(5, 9 - step), step]]);
+  // T.open applies slow frames and error tracking but does not forward hasTouch.
+  const { browser } = T, newContext = browser.newContext;
+  let touch;
+  browser.newContext = options => newContext.call(browser, { ...options, hasTouch: true });
+  try {
+    touch = await T.open(BOOK, ID, '?lang=en&preset=' + PRESETS[2], {
+      viewport: { width: 640, height: 280 }, locale: 'en-US'
+    });
+  } finally {
+    browser.newContext = newContext;
   }
-  await touchContext.close();
+  try {
+    await settle(touch);
+    await touch.locator('#experiment').selectOption('addition');
+    await settle(touch);
+    const canvas = touch.locator('#stage #cv');
+    const targets = await touch.evaluate(() => window.__VIZ_API__.getTargets());
+    equal('Short landscape exposes all nine addition arrows', targets.length, 9);
+    for (const [i, { x, y }] of targets.entries()) {
+      await canvas.tap({ position: { x, y } });
+      await settle(touch);
+      const step = i + 1;
+      equal('Short landscape arrow ' + step + ' selects its pool',
+        [await touch.locator('#lam').inputValue(), JSON.parse(await touch.locator('#readouts .key dd').textContent())],
+        [String(step), [Math.max(4 - step, 0), Math.min(5, 9 - step), step]]);
+    }
+  } finally {
+    await touch.context().close();
+  }
 }
 
 async function stillChecks() {
@@ -405,19 +481,21 @@ async function controlChecks(label, lang) {
   await scrub(2);
   equal(label + ' scrubber moves to step two', await page.locator('#tau').textContent(), '2 / 4');
 
-  const handle = page.locator('#stageHandle');
-  await handle.click();
-  equal(label + ' stage handle expands the stage',
-    [await handle.getAttribute('aria-expanded'), await page.locator('#stage.is-expanded').count()], ['true', 1]);
-  await page.keyboard.press('Escape');
-  equal(label + ' Escape collapses the stage',
-    [await handle.getAttribute('aria-expanded'), await page.locator('#stage.is-expanded').count()], ['false', 0]);
-
   const drawer = page.locator('#drawer');
   await page.locator('#infoBtn').click();
+  check(label + ' theory dialog mirrors visible evidence without duplicate IDs', await page.evaluate(() => {
+    const side = [...document.querySelectorAll('#evidence .lean')];
+    const dialog = document.querySelector('#drawer .sheet[role="dialog"]');
+    const copies = [...dialog.querySelectorAll('#drawerNotes .lean, #drawerEvidence .lean')];
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    return dialog.checkVisibility() && new Set(ids).size === ids.length &&
+      side.length === copies.length && side.every((box, i) => box.checkVisibility() &&
+        box.className === copies[i].className && box.innerText === copies[i].innerText &&
+        box.querySelector('a')?.href === copies[i].querySelector('a')?.href);
+  }));
   const gids = await drawer.locator('[data-lean-gid]').evaluateAll(links => links.map(link => link.dataset.leanGid));
   equal(label + ' evidence dialog shows 22 distinct Lean links, eight axiom-free markers and OPEN questions',
-    [await drawer.isVisible(), await drawer.getAttribute('role'), gids.length, new Set(gids).size,
+    [await drawer.isVisible(), await drawer.locator('.sheet').getAttribute('role'), gids.length, new Set(gids).size,
       await drawer.locator('[data-axiom-free] [data-lean-gid]').count(),
       await drawer.locator('.open .ok').textContent()], [true, 'dialog', 22, 22, 8, 'OPEN']);
   await page.keyboard.press('Escape');
@@ -426,6 +504,7 @@ async function controlChecks(label, lang) {
 
 try {
   await T.goto(BOOK, ID, '?lang=en');
+  await shellChecks();
   await exactChecks();
   if (T.results.every(result => result.ok)) {
     await stageFirstChecks(T, BOOK, ID, { solid: { preset: PRESETS[3] } });

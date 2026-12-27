@@ -1,10 +1,11 @@
 /* 舞台尺寸与语义色沿用共享主题。 */
-#stage { container-type: inline-size; }
+#stage { container-type: size; }
 /* 只有三维体积砖可拖动转视角；平面卡片让触摸滚动穿过画布。 */
 .stage:not(.still) #cv { cursor: grab; touch-action: none; }
 .stage:not(.still) #cv:active { cursor: grabbing; }
 .stage.still #cv { cursor: default; touch-action: auto; }
 .hud-tl .big, .hud-tl .sub, .tau, .tag { text-transform: none; }
+.tagline em { color: var(--cyan); }
 .hud-tl .big { color: var(--sigma); }
 :root:not([data-figure]):not([data-shot]):not([data-thumb-mode]) .lab .center > #stage { min-height: max(400px, var(--hud-min-height, 0px), var(--plot-min-height, 0px)); }
 .hud-tl { max-width: calc(100% - 32px); }

@@ -10,7 +10,7 @@
 
 ## 30.11.1 名义孔径、二阶射流与手性胞的初现 {#sec-ch30-11-1}
 
-我们先将支撑三阶射流幂零截断、正交角胞曲率余量、FRACTRAN 单步确定性与停机后稳定、赫维茨晶核模方与单纯上链精确拼接的八条严格零公理定理（在本版锁文件解析出的提交上满足 `axioms = []`）正式定格，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+我们先将支撑三阶射流幂零截断、正交角胞格拉姆余量、FRACTRAN 单步确定性与停机后稳定、赫维茨晶核模方与单纯上链精确拼接的八条严格零公理定理（在本版锁文件解析出的提交上满足 `axioms = []`）正式定格，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch30-lmax-three-omega-axiom-free-anchors title="零公理二阶射流三阶幂零与腰环二阶射流、正交三射线四分之一余量与赫维茨晶核、FRACTRAN 步进确定性与停机延步稳定及单纯二上链正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
 在 `OmegaMath` 零公理二阶射流微积分、四元数巴格曼合成、赫维茨与 FRACTRAN 自动机及单纯上边缘模块中，以下四组八项无公理命题严格成立：
@@ -218,9 +218,9 @@ $$
 
 **角步给出的对数首现层（文献定理的应用）。** 记 $d_1(\ell)$ 为素数 $\ell$ 恰好一次整除顶点模方的首次层深。则 $d(\ell)$ 和 $d_1(\ell)$ 同为 $\Theta(\log\ell)$。上面的最大模方同时给出两者的下界。为得上界，将第 $i$ 个角步写成对三列矩阵右乘 $A_i=I+X_i$，其中 $X_i=\sum_{j\ne i}E_{ij}$。正向角步字的第一列就是对应深度的一个顶点。三个 $A_i$ 生成的群在 $\mathrm{SL}_3$ 中 Zariski 稠密。因为 $X_i^2=0$，整数幂沿 $I+tX_i$ 取到无穷多个点，故其闭包的 Lie 代数含 $X_i$。取三个 $X_i$、三个 $[X_i,X_j]$（$i<j$）、$[X_1,[X_2,X_3]]$ 及 $[X_2,[X_1,X_3]]$。逐行展开各矩阵并去掉 $(3,3)$ 元，以这八个向量为行的行列式为 $32$，故它们张成 $\mathfrak{sl}_3$。
 
-对称步 $A_i^{\pm1}$ 的同余像有统一谱隙 $\epsilon>0$。除有限多个素数外，模 $\ell^2$ 的像群 $G$ 是整个 $\mathrm{SL}_3(\mathbb Z/\ell^2\mathbb Z)$。为把对称步的界用于角步，令 $T$ 为在 $I,A_1,A_2,A_3$ 中均匀取一步的算符。$T^*T$ 给六个对称步各至少 $1/16$ 的权重，其余部分仍是平移的非负组合。所以在零均值子空间，$\lVert Tf\rVert_2^2\le(1-3\epsilon/8)\lVert f\rVert_2^2$。从单位元出发，经过 $O(\log |G|)$ 步后，每个点的概率与 $1/|G|$ 相差小于 $1/|G|$，故每个元素都有这么长的正向字。删去单位步，且 $|G|\le\ell^{18}$，得到 $O(\log\ell)$ 的角步长度。[Bourgain 与 Varjú，定理 1](https://doi.org/10.1007/s00222-011-0345-4)
+对称步 $A_i^{\pm1}$ 的同余像有统一谱隙 $\epsilon>0$。对每个奇素数 $\ell$，模 $\ell^2$ 的像群 $G$ 是整个 $\mathrm{SL}_3(\mathbb Z/\ell^2\mathbb Z)$（[`map_reduction_cornerGroup`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel.map_reduction_cornerGroup) 取 $n=3$、$q=\ell^2$）。为把对称步的界用于角步，令 $T$ 为在 $I,A_1,A_2,A_3$ 中均匀取一步的算符。$T^*T$ 给六个对称步各至少 $1/16$ 的权重，其余部分仍是平移的非负组合。所以在零均值子空间，$\lVert Tf\rVert_2^2\le(1-3\epsilon/8)\lVert f\rVert_2^2$。从单位元出发，经过 $O(\log |G|)$ 步后，每个点的概率与 $1/|G|$ 相差小于 $1/|G|$，故每个元素都有这么长的正向字。删去单位步，且 $|G|\le\ell^{18}$，得到 $O(\log\ell)$ 的角步长度。[Bourgain 与 Varjú，定理 1](https://doi.org/10.1007/s00222-011-0345-4)
 
-最后，对奇素数 $\ell$ 取 $a^2+b^2+1=0\bmod\ell$ 的解。$a,b$ 中至少一项模 $\ell$ 非零，在该项上加 $\ell$ 会使模方在模 $\ell^2$ 下改变非零倍的 $\ell$。原向量与提升向量中至少有一个 $v=(a',b',1)$ 的模方恰好被 $\ell$ 整除一次。以 $v,e_1,e_2$ 为列的矩阵行列式为一，故可用上述正向字在模 $\ell^2$ 下实现。该字的第一列即给出所需顶点。有限多个例外素数沿用前面的显式构造，可并入统一常数。
+最后，对奇素数 $\ell$ 取 $a^2+b^2+1=0\bmod\ell$ 的解。$a,b$ 中至少一项模 $\ell$ 非零，在该项上加 $\ell$ 会使模方在模 $\ell^2$ 下改变非零倍的 $\ell$。原向量与提升向量中至少有一个 $v=(a',b',1)$ 的模方恰好被 $\ell$ 整除一次。以 $v,e_1,e_2$ 为列的矩阵行列式为一，故可用上述正向字在模 $\ell^2$ 下实现。该字的第一列即给出所需顶点。例外的 $\ell=2$ 沿用前面的显式构造，可并入统一常数。
 
 **从窗口判定实际缺口（手工推导）。** 若素数 $q\equiv3\pmod4$ 大于 $X_L/2$，则唯一可能不超过 $X_L$ 的正倍数是 $q$ 本身，而它的余数排除了顶点模方。因此若另有 $p\in\mathcal P_L$ 且 $p>q$，$q$ 就是实际缺口。第四层取 $q=47$。此时 $X_4=86$，$47$ 的首个合乎模方同余条件的倍数 $94$ 已超过上界，而顶点 $(1,4,6)$ 的模方为素数 $53$。
 

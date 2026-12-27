@@ -1,35 +1,30 @@
-.lab .presets { grid-template-columns: minmax(0, 1fr); }
-.preset { padding: 9px 10px; }
-.preset .code, .tour .what b { text-transform: none; }
+.tagline em, .sheet li b { color: var(--cyan); }
+.preset .code { text-transform: none; }
+.preset { overflow-wrap: anywhere; }
+.hud-tl .big { color: var(--sigma); overflow-wrap: anywhere; }
+.hud-tl .sub { overflow-wrap: anywhere; }
+.tour .what b { text-transform: none; }
+.lean { overflow-wrap: anywhere; }
+.lean[data-axiom-free] { border-left: 2px solid var(--tr-axiom-free); }
+.lean[data-axiom-free] .ok { color: var(--tr-axiom-free); }
+.drawer { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.drawer .sheet { min-width: 0; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.sheet .row button { flex-shrink: 0; }
+
 .lens-toggle .chip[aria-pressed="true"] {
   color: var(--on-accent);
   background: var(--amber);
   border-color: var(--amber);
 }
-.lab .center > .stage { min-height: max(350px, var(--hud-min-height, 0px)); }
-:root[data-embed] .lab .center > .stage { min-height: max(240px, var(--hud-min-height, 0px)); }
-:root[data-figure] .lab .center > .stage { min-height: var(--hud-min-height, 0px); }
+
+dl.ro .v dd { color: var(--violet); }
+dl.ro dd { white-space: pre-line; }
 .hud-tl, .hud-bl { z-index: 2; }
 .hud-tl .sub, .hud-bl { font-family: var(--font-data); }
 .hud-tr { z-index: 3; }
-.hud-tr .chip { min-height: 32px; text-transform: none; }
-.hud-bl { right: 57px; }
-#stageHandle {
-  position: absolute;
-  right: 10px;
-  bottom: 9px;
-  z-index: 3;
-  min-width: 34px;
-  min-height: 34px;
-  line-height: 1;
-  font-size: 16px;
-  background: var(--stage-bg);
-}
-#stage.is-expanded { position: fixed; inset: 0; z-index: 15; }
-:root:has(#stage.is-expanded) { overflow: hidden; }
-:root:is([data-thumb-mode], [data-shot]) #stageHandle { display: none; }
+.hud-tr .chip { text-transform: none; }
 
-.inputs, .readouts { display: grid; gap: 10px; margin: 0; }
+.inputs { display: grid; gap: 10px; margin: 0; }
 .inputs label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
 .inputs input {
   max-width: 8.5em;
@@ -39,27 +34,9 @@
   color: var(--ink);
   font: 12px var(--font-data);
 }
-.readouts div + div { border-top: 1px solid var(--panel-edge); padding-top: 8px; }
-.inputs label, .readouts dt { color: var(--dim); font-size: 12px; }
-.readouts dd {
-  margin: 3px 0 0;
-  color: var(--ink);
-  font: 12px/1.5 var(--font-data);
-  overflow-wrap: anywhere;
-  white-space: pre-line;
-}
-.readouts div:first-child dd { color: var(--cyan); font-size: 14px; }
-.basis { display: grid; gap: 6px; }
-.lean a { overflow-wrap: anywhere; }
-.lean[data-axiom-free] { border-left: 2px solid var(--tr-axiom-free, var(--cyan)); }
-.lean[data-axiom-free] .ok { color: var(--tr-axiom-free, var(--cyan)); }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-
+.inputs label { color: var(--dim); font-size: 12px; }
 @media (max-width: 480px) {
-  .logo { font-size: clamp(17px, 5.4vw, 23px); }
   .hud-tr { right: 10px; }
   .hud-stack .hud-tr, .stage .hud-tl, .stage .hud-bl { left: 10px; }
   .hud-tl .big { letter-spacing: 0.05em; }
-  .hud-tl .sub, .hud-bl { font-size: 11px; }
-  .tour .tour-note { font-size: 11px; }
 }

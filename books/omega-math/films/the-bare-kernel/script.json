@@ -38,8 +38,8 @@
      "导入任何经典库之前，Lean 的内核是裸 CIC：纯归纳构造演算。"
     ],
     [
-     "Three building blocks: dependent functions, universes, inductive types. Four rules: beta, delta, iota, zeta.",
-     "三种构件：依值函数、宇宙层级、有限归纳定义；四条归约规则：β、δ、ι、ζ。"
+     "Three core blocks: dependent functions, universes, inductive types. Four main rules: beta, delta, iota, zeta.",
+     "三种核心构件：依值函数、宇宙层级、有限归纳定义；四条主要归约：β、δ、ι、ζ。"
     ],
     [
      "Three is successor, successor, successor of zero: a finite tree, no infinite bag behind it.",

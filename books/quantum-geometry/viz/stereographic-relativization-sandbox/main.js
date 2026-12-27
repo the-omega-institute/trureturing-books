@@ -72,8 +72,42 @@
   });
   $('rew').addEventListener('click', () => { clock.pause(); clock.set(0); });
   // 抽屉在散文之后镜像右栏的全部依据框；开放问题只在抽屉里。
-  $('drawerEvidence').append(...[...$('evidence').querySelectorAll(':scope > .lean')].map(node => node.cloneNode(true)));
+  for (const node of $('evidence').querySelectorAll(':scope > .lean')) {
+    const copy = node.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    $('drawerEvidence').append(copy);
+  }
   TRV.drawer({ drawer: $('drawer'), open: $('infoBtn'), close: $('drawerClose') });
+  const drawerEl = $('drawer'), appEl = $('app');
+  function syncDrawerModal() {
+    const wasInert = appEl.inert;
+    if (!drawerEl.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    // The shared drawer tries to focus the opener while the lab is still inert.
+    appEl.inert = false;
+    appEl.removeAttribute('aria-hidden');
+    const active = document.activeElement;
+    if (wasInert && (!active || active === document.body || drawerEl.contains(active))) $('infoBtn').focus();
+  }
+  new MutationObserver(syncDrawerModal).observe(drawerEl, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  const DRAWER_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const targets = [...drawerEl.querySelectorAll(DRAWER_FOCUSABLE)]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    const first = targets[0] || $('drawerClose'), last = targets.at(-1) || $('drawerClose');
+    const active = document.activeElement;
+    if (!drawerEl.contains(active) || active === (ev.shiftKey ? first : last)) {
+      ev.preventDefault();
+      (ev.shiftKey ? last : first).focus();
+    }
+  }, true);
   const keys = items => items.map(([c, t]) => `<span class="key"><i class="sw ${c}"></i>${t}</span>`).join('');
 
   function text(G) {

@@ -193,8 +193,8 @@
      "回到闭合数为 ¼ 的三元组：除以一个顶点两条邻边的展开度。"
     ],
     [
-     "At a it is one, a right angle; at b and c, two thirds, above the flat one half: that is the excess.",
-     "顶点 a 处得 1，是直角；b、c 处得 2/3，高于平面上的 ½：多出的就是球面角盈。"
+     "At a it is one, a right angle; at b and c, two thirds, above the flat one half: that shows the excess.",
+     "顶点 a 处得 1，是直角；b、c 处得 2/3，高于平面上的 ½：多出的部分显出正角盈。"
     ],
     [
      "Lean checks the rational sine law: each vertex spread over its opposite side spread is four thirds here.",

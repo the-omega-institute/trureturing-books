@@ -5,6 +5,7 @@ import {
   stageFirstChecks, stageView, STILL, stillQuery, until
 } from '../../../../tools/node/viz-testkit.mjs';
 
+const screen = JSON.parse(await readFile(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
 const BOOK = 'quantum-geometry';
 const ID = 'pure-binary-12bit-feistel-dynamics-dof-gauge-sandbox';
 const cards = [
@@ -171,8 +172,8 @@ async function controlLabels(p, lang, action) {
     }
     const labels = lang === 'en'
       ? { reset: 'Reset view', back: 'Previous experiment', rew: 'Rewind', step: 'Step forward',
-          infoBtn: 'Principles and evidence', stageHandle: 'Private rewrite' }
-      : { reset: '复位视角', back: '上一张', rew: '回到起点', step: '单步', infoBtn: '原理与依据', stageHandle: '私有改写' };
+          infoBtn: 'Theory interface', stageHandle: 'Private rewrite' }
+      : { reset: '复位视角', back: '上一张', rew: '回到起点', step: '单步', infoBtn: '理论接口', stageHandle: '私有改写' };
     for (const [id, expected] of Object.entries({ ...labels, play: action })) {
       const el = document.getElementById(id);
       if (el?.title !== expected || el.getAttribute('aria-label') !== expected) errors.push([id, el?.title, expected]);
@@ -202,7 +203,7 @@ async function initialControls() {
 async function pixels(p, label, capture = false, scale = 1) {
   const live = capture === 'live';
   const clip = live ? await p.locator('#stage').boundingBox() : undefined;
-  const png = capture ? (await p.screenshot({ clip })).toString('base64') : null;
+  const png = capture ? (await p.screenshot({ clip, type: 'png' })).toString('base64') : null;
   const stats = await p.evaluate(async png => {
     const box = document.querySelector('#stage').getBoundingClientRect();
     const mark = window.TRV.solids[0].marks().find(m => m.key === 'selected');
@@ -214,7 +215,7 @@ async function pixels(p, label, capture = false, scale = 1) {
       const ctx = cv.getContext('2d');
       ctx.drawImage(src, 0, 0);
       const rgba = ctx.getImageData(0, 0, width, height).data;
-      let ink = 0, scene = 0, green = 0, strongGreen = 0, amber = 0, selection = 0, first, top = height, bottom = -1;
+      let ink = 0, scene = 0, green = 0, amber = 0, selection = 0, first, top = height, bottom = -1;
       const style = getComputedStyle(document.getElementById('stage'));
       const lo = parseFloat(style.getPropertyValue('--top')) * devicePixelRatio;
       const hi = height - parseFloat(style.getPropertyValue('--bottom')) * devicePixelRatio;
@@ -236,11 +237,10 @@ async function pixels(p, label, capture = false, scale = 1) {
         }
         if (g > r && g > b) {
           green++;
-          if (g > r + 18 && g > b + 18) strongGreen++;
           first ??= [i / 4 % width, Math.floor(i / 4 / width), ...rgba.slice(i, i + 4)];
         }
       }
-      return { width, height, ink, scene, amber, selection, green, strongGreen, first, margin: Math.min(top - lo, hi - bottom - 1) };
+      return { width, height, ink, scene, amber, selection, green, first, margin: Math.min(top - lo, hi - bottom - 1) };
     }
     const stage = document.querySelector('#stage .solid-gl') || document.querySelector('#cv');
     const result = { stage: { ...sample(stage), webgl: stage.classList.contains('solid-gl') } };
@@ -254,7 +254,7 @@ async function pixels(p, label, capture = false, scale = 1) {
     }
     return result;
   }, png);
-  check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && !s.green && !s.strongGreen),
+  check(label + ' drawn buffers without green pixels', Object.values(stats).every(s => s.ink > 0 && !s.green),
     JSON.stringify(stats));
   if (live) {
     check(label + ' live composite has scene ink and amber at the selection',
@@ -323,22 +323,28 @@ async function layout(p, label, figure = false) {
       y1 = Math.max(y, y1);
     }
     const green = color => {
-      if (!color.startsWith('rgb') && !color.startsWith('color(srgb')) return false;
-      const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
-      return a > 0 && g > Math.max(r, b);
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      return a > 0 && g > r && g > b;
     };
     const stray = [...document.querySelectorAll('body *')].filter(el => {
       const s = getComputedStyle(el);
       return [s.color, s.backgroundColor, s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor].some(green);
     }).map(el => el.id || el.className);
-    const strip = get('main.center > .strip#stops');
+    const stops = get('#stage > .hud-tr#stops');
     const buttons = [...document.querySelectorAll('#stops button')].filter(b => b.offsetWidth);
     const cited = document.documentElement.matches('[data-embed][data-figure]');
-    const fits = cited ? !strip.height && !strip.width && !buttons.length : buttons.length > 0 && buttons.every((b, i) => {
-      const r = b.getBoundingClientRect();
-      return r.left >= strip.left && r.right <= strip.right && r.top >= strip.top && r.bottom <= strip.bottom &&
-        b.scrollWidth <= b.clientWidth && (!i || buttons[i - 1].getBoundingClientRect().right <= r.left);
-    });
+    const fits = stops.top >= box.top && stops.bottom <= bottom && stops.left >= box.left && stops.right <= box.right &&
+      buttons.length > 0 && buttons.every((b, i) => {
+        const r = b.getBoundingClientRect();
+        return r.left >= stops.left && r.right <= stops.right && r.top >= stops.top && r.bottom <= stops.bottom &&
+          b.scrollWidth <= b.clientWidth && buttons.slice(0, i).every(other => {
+            const a = other.getBoundingClientRect();
+            return a.right <= r.left || a.left >= r.right || a.bottom <= r.top || a.top >= r.bottom;
+          });
+      });
     return { size: getComputedStyle(stage).containerType, visible, inside, stray, fits, cited,
       extent: Math.max(x1 - x0, y1 - y0) / 180,
       overflow: document.documentElement.scrollWidth - innerWidth };
@@ -459,8 +465,83 @@ async function heat(p, label, erase = true) {
     erase ? [true, 32, 32, 1, '64 → 32 · 32 × (2 → 1) · 1 bit'] : [false, 64, 0, 0, '64 → 64 · 0 × (2 → 1) · 0 bit']);
 }
 
+async function shellChecks(p, closeId) {
+  const mismatches = await p.evaluate(tokens => {
+    const root = getComputedStyle(document.documentElement);
+    return Object.entries(tokens).filter(([key, value]) => root.getPropertyValue('--tr-' + key).trim() !== value);
+  }, screen);
+  check('All 22 screen tokens reach the page', Object.keys(screen).length === 22 && !mismatches.length, JSON.stringify(mismatches));
+  const missing = await p.evaluate(() => [
+    '.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br',
+    '#stage .hud-tr', '#tour', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]'
+  ].filter(selector => !document.querySelector(selector)));
+  check('Standalone shell is complete', !missing.length, missing.join(' | '));
+  check('The lab has exactly five direct children in order', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    const expected = ['header.top', 'aside.col.deck', 'main.center', 'aside.col.side', 'footer.rail'];
+    return document.querySelectorAll('#app.app.lab').length === 1 && app.childElementCount === 5 &&
+      [...app.children].map(el => el.tagName.toLowerCase() + '.' + [...el.classList].join('.'))
+        .every((name, i) => name === expected[i]);
+  }));
+
+  const uniqueIds = () => {
+    const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+    return document.querySelectorAll('[id="infoBtn"]').length === 1 &&
+      document.querySelectorAll('aside.col.side #evidence #infoBtn').length === 1 &&
+      ids.length === new Set(ids).size;
+  };
+  check('One sidebar info button and unique IDs before opening the drawer', await p.evaluate(uniqueIds));
+  await p.click('#infoBtn');
+  check('One sidebar info button and unique IDs while the drawer is open', await p.evaluate(uniqueIds));
+  check('Info opens a centered modal and disables the page behind it', await p.evaluate(id => {
+    const drawer = document.querySelector('#drawer'), app = document.querySelector('#app');
+    const r = drawer.querySelector('.sheet').getBoundingClientRect();
+    return drawer.hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement.id === id && Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4 &&
+      r.width > 0 && r.width <= 760 + 2 && r.height > 0;
+  }, closeId));
+  const lastLink = p.locator('#drawer a[href]:visible').last();
+  for (const blur of [false, true]) {
+    const mode = blur ? ' after focus loss' : '';
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Shift+Tab');
+    check('Shift+Tab reaches the last visible drawer link' + mode, await lastLink.evaluate(el => el === document.activeElement));
+    if (blur) await p.evaluate(() => document.activeElement.blur());
+    await p.keyboard.press('Tab');
+    check('Tab returns to Close' + mode, await p.evaluate(id => document.activeElement.id === id, closeId));
+  }
+  await p.keyboard.press('Escape');
+  check('Escape restores the app and opener focus', await p.evaluate(() => {
+    const app = document.querySelector('#app');
+    return document.querySelector('#drawer').hidden === true && app.inert === false && !app.hasAttribute('aria-hidden') &&
+      document.activeElement === document.querySelector('#infoBtn');
+  }));
+}
+
 async function interactions() {
+  await shellChecks(page, 'closeInfo');
+  const keys = ['cyan', 'amber', 'magenta', 'violet', 'sigma', 'ink', 'void', 'stage', 'sheet', 'ok'];
+  eq('Shared screen tokens and palette', await page.evaluate(keys => {
+    const root = getComputedStyle(document.documentElement);
+    return keys.map(key => [root.getPropertyValue('--tr-' + key).trim(),
+      root.getPropertyValue(key === 'stage' ? '--stage-bg' : '--' + key).trim(), TRV.palette[key] ?? TRV.css('--tr-' + key)]);
+  }, keys), keys.map(key => Array(3).fill(screen[key])));
   eq('No theorem links', await page.locator('[data-lean-gid]').count(), 0);
+  T.check('Visible sidebar evidence matches the drawer without duplicate IDs', await page.evaluate(() => {
+    const side = [...document.querySelectorAll('aside.col.side .lean')];
+    const copy = document.querySelectorAll('#drawer .drawer-evidence .lean');
+    return side.length > 0 && side.length === copy.length && !document.querySelector('.drawer-evidence [id]') &&
+      side.every((box, i) => {
+        const rect = box.getBoundingClientRect();
+        const css = getComputedStyle(box);
+        return box.closest('#evidence') && rect.width > 0 && rect.height > 0 &&
+          css.visibility === 'visible' && css.display !== 'none' && Number(css.opacity) > 0 &&
+          box.className === copy[i].className && box.textContent === copy[i].textContent;
+      });
+  }));
   eq('Evidence tiers', await page.locator('#drawer .lean').evaluateAll(boxes =>
     boxes.map(box => [box.className, box.querySelector('.ok')?.textContent])),
     [['lean num', 'NUM'], ['lean model', 'MODEL'], ['lean argued', 'ARGUED'], ['lean open', 'OPEN']]);
@@ -483,9 +564,13 @@ async function interactions() {
       section.split('<a id="' + anchor + '"></a>')[1]?.trimStart().startsWith('::: {.viz src="' + ID + '" height='));
     await click('[data-lang-set="' + lang + '"]');
     eq(lang + ' standalone breadcrumb', await page.locator('header.top .crumb[href="../"]:visible').allInnerTexts(),
-      [lang === 'zh' ? '◂ 可视化索引' : '◂ Visualizations']);
+      [lang === 'zh' ? '◂ 可视化索引' : '◂ VISUALIZATIONS']);
     eq(lang + ' stage keyboard shortcuts', await page.getAttribute('#stage', 'aria-keyshortcuts'), 'a d w s + - r');
     await click('#infoBtn');
+    await page.keyboard.press('Shift+Tab');
+    check('Reverse Tab stays in the drawer', await page.locator('#drawer a:focus').isVisible());
+    await page.keyboard.press('Tab');
+    check('Tab returns to Close', await page.locator('#closeInfo:focus').isVisible());
     await evidence(lang);
     if (lang === 'en') eq('English drawer', await cjkLeftovers(page), []);
     await page.keyboard.press('Escape');
@@ -842,8 +927,7 @@ async function compactWire() {
   await stage.evaluate(el => Object.assign(el.style, { minHeight: '0', height: '200px' }));
   await settle(p);
   eq('Compact stage height', (await stage.boundingBox()).height, 200);
-  eq('Cited wire hides the comparison strip', await p.locator('html[data-embed][data-figure] #stops')
-    .evaluate(el => getComputedStyle(el).display), 'none');
+  eq('Cited wire has six comparison buttons on stage', await p.locator('#stage > #stops.hud-tr button:visible').count(), 6);
   for (const zoom of [1, 1.15]) {
     if (zoom > 1) await stage.press('+');
     await settle(p);

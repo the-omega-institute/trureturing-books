@@ -1,8 +1,9 @@
 /* 球面与坐标图的局部样式；三栏版式与颜色由共享主题提供。 */
 .stage:not(.still) #cv { cursor: grab; touch-action: none; }
 .stage:not(.still) #cv:active { cursor: grabbing; }
-#stage { container-type: inline-size; }
+#stage { container-type: size; }
 .hud-tl .big, .hud-tl .sub, #plotTitle, #plotMeta, .tau, .pill { text-transform: none; }
+.tagline em { color: var(--cyan); }
 .hud-tl .big { color: var(--sigma); }
 .hud-tl .sub { line-height: 1.45; }
 .hud-bl { gap: 4px 18px; }

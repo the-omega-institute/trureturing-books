@@ -386,13 +386,50 @@ for (const speed of [0.5, 2, 1]) {
   await page.click(`#speedChips [data-speed="${speed}"]`); await settle(page);
   check(`speed ${speed}: sole pressed speed`, same(await page.$$eval('#speedChips [aria-pressed="true"]', els => els.map(e => Number(e.dataset.speed))), [speed]));
 }
+
+const screen = JSON.parse(fs.readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8')).screen;
+check('lab and drawer inherit the shared screen tokens', await page.evaluate(tokens =>
+  [':root', '#app', '#stage', '#drawer', '#drawer .sheet'].every(selector => {
+    const style = getComputedStyle(document.querySelector(selector));
+    return Object.entries(tokens).every(([key, value]) => style.getPropertyValue('--tr-' + key).trim() === value);
+  }), screen));
+check('five lab regions in order with the rail on the control deck', await page.$$eval('#app.app.lab > *', children => {
+  const regions = ['header.top', 'aside.col.deck#rail', 'main.center', 'aside.col.side', 'footer.rail'];
+  return children.length === regions.length && regions.every((selector, i) => children[i].matches(selector));
+}));
+check('stage uses both container dimensions and has all seven overlays', await page.$eval('#stage', stage =>
+  getComputedStyle(stage).containerType === 'size' && ['.scan', '.vig', '.bracket.tl', '.bracket.tr', '.bracket.bl', '.bracket.br', '.hud-tr']
+    .every(selector => stage.querySelector(selector))));
+check('one theory button directly below the evidence heading', await page.locator('#infoBtn').count() === 1 &&
+  await page.locator('aside.col.side > #evidence > h2 + button.chip#infoBtn[type="button"]').isVisible());
+check('the sidebar renders the evidence boxes', await page.$$eval('#evidence > .lean', boxes =>
+  boxes.length > 0 && boxes.every(box => box.checkVisibility({ visibilityProperty: true, opacityProperty: true }))));
+check('all document IDs are unique', await page.$$eval('[id]', nodes => new Set(nodes.map(node => node.id)).size === nodes.length));
+
+const app = page.locator('#app'), drawer = page.locator('#drawer');
 for (const lang of ['zh', 'en']) {
   await page.click(`[data-lang-set="${lang}"]`); await settle(page); await page.click('#infoBtn'); await settle(page);
   check(`drawer ${lang}: visible modal and explicit numerical disclaimer`, await page.locator('#drawer [role="dialog"]').isVisible()
     && /不是证明|not a proof/i.test(await page.locator(`#drawer .sheet > .${lang}`).innerText()));
   if (lang === 'en') check('drawer en: no CJK leftovers', (await cjkLeftovers(page)).length === 0);
+  check(`drawer ${lang}: opening the drawer focuses Close and isolates the lab`, await drawer.isVisible() &&
+    await drawer.locator('#drawerClose:focus').isVisible() &&
+    await app.evaluate(el => el.inert === true && el.getAttribute('aria-hidden') === 'true'));
+  check(`drawer ${lang}: the modal sheet is centered`, await drawer.locator('.sheet').evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return Math.abs((rect.left + rect.right) / 2 - innerWidth / 2) < 2 &&
+      Math.abs((rect.top + rect.bottom) / 2 - innerHeight / 2) < 2;
+  }));
+  await page.keyboard.press('Shift+Tab');
+  check(`drawer ${lang}: Shift+Tab wraps from Close to the last visible drawer link`, await drawer.locator('a[href]:visible').evaluateAll(links =>
+    links.findLast(link => link.tabIndex >= 0 && !link.closest('[inert]')) === document.activeElement));
+  await page.keyboard.press('Tab');
+  check(`drawer ${lang}: Tab wraps from the last link to Close`, await drawer.locator('#drawerClose:focus').isVisible());
   await page.keyboard.press('Escape'); await settle(page);
   check(`drawer ${lang}: Escape closes`, await page.locator('#drawer').evaluate(el => el.hidden));
+  check(`drawer ${lang}: Escape closes the drawer, releases the lab and refocuses the opener`, await drawer.isHidden() &&
+    await app.evaluate(el => el.inert === false && !el.hasAttribute('aria-hidden')) &&
+    await page.locator('#infoBtn:focus').isVisible());
   await page.click('#infoBtn'); await settle(page); await page.click('#drawerClose'); await settle(page);
   check(`drawer ${lang}: close button closes`, await page.locator('#drawer').evaluate(el => el.hidden));
 }

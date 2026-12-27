@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { openStill, playsAfter, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
 
@@ -18,6 +19,160 @@ const select = i => '[data-preset="' + presets[i] + '"]';
 const state = page => page.evaluate(() => window.FORMULA42_DEBUG.state);
 const range = n => Array.from({ length: n }, (_, i) => i);
 const word = n => '0x' + n.toString(16).toUpperCase().padStart(16, '0');
+
+async function shellChecks(p) {
+  const tokens = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url))).screen;
+  eq('All screen tokens are covered', Object.keys(tokens).length, 22);
+  eq('Shared screen tokens and local aliases', await p.evaluate(screen => {
+    const mismatches = [];
+    for (const selector of [':root', 'body', '#app', '#stage', '#drawer', '#drawer .sheet']) {
+      const style = getComputedStyle(document.querySelector(selector));
+      for (const [key, expected] of Object.entries(screen)) {
+        const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+        for (const name of ['--tr-' + key, alias]) {
+          const actual = style.getPropertyValue(name).trim();
+          if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+        }
+      }
+    }
+    return mismatches;
+  }, tokens), []);
+  eq('One lab root', await p.evaluate(() => document.querySelectorAll('#app.app.lab').length), 1);
+  eq('The control deck owns the rail ID', await p.locator('.app.lab#app > aside.col.deck#rail').count(), 1);
+  eq('Stage queries both dimensions', await p.evaluate(() => getComputedStyle(document.querySelector('#stage')).containerType), 'size');
+  eq('Exactly five direct children', await p.evaluate(() => document.getElementById('app').childElementCount), 5);
+  eq('Five lab regions in reading order', await p.locator('.app.lab#app > *').evaluateAll(nodes =>
+    nodes.map(el => [el.localName, ...el.classList])), [
+    ['header', 'top'], ['aside', 'col', 'deck'], ['main', 'center'], ['aside', 'col', 'side'], ['footer', 'rail'],
+  ]);
+  eq('All shell elements are present', await p.evaluate(() => [
+    'header.top .brand .crumb[href="../"]', '.brand h1.logo[data-text]', '.tagline .zh em', '.tagline .en em',
+    '.status .pill.hot', '.status .pill:not(.hot)', '.langs [data-lang-set="zh"] .zh', '.langs [data-lang-set="en"]',
+    'aside.col.deck #presets.presets.cards', 'aside.col.deck #presetNote', 'aside.col.deck #controls',
+    'main.center > #stage > canvas', '#stage .scan', '#stage .vig', '#stage .bracket.tl', '#stage .bracket.tr',
+    '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tl', '#stage .hud-tr', '#stage .hud-bl',
+    'main.center > #stage + #tour.tour > .what', '#tour [data-tour="prev"]', '#tour [data-tour="next"]',
+    'aside.col.side dl.ro', 'aside.col.side section#evidence.panel.sec #infoBtn',
+    'footer.rail .transport', 'footer.rail .clock', 'footer.rail .keys',
+    'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"][aria-labelledby="drawerTitle"]',
+  ].filter(selector => !document.querySelector(selector))), []);
+  eq('Four stage corners', await p.locator('#stage .bracket').count(), 4);
+  eq('Only the plot follows the tour', await p.locator('main.center > *').evaluateAll(nodes =>
+    nodes.map(el => el.id || el.className)), ['stage', 'tour', 'strip']);
+  eq('Two columns of compact presets', await p.locator('#presets').evaluate(el =>
+    [getComputedStyle(el).gridTemplateColumns.split(' ').length, getComputedStyle(el.querySelector('.preset')).padding]),
+    [2, '6px 8px']);
+  async function checkEvidenceIds(phase) {
+    eq('Unique IDs, one sidebar opener and correct Lean counts ' + phase, await p.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+      return {
+        duplicates: ids.filter((id, i) => ids.indexOf(id) !== i),
+        openers: document.querySelectorAll('[id="infoBtn"]').length,
+        sidebarOpeners: document.querySelectorAll('aside.col.side #evidence #infoBtn').length,
+        sidebarGids: document.querySelectorAll('#evidence [data-lean-gid]').length,
+        drawerGids: document.querySelectorAll('#drawer [data-lean-gid]').length,
+      };
+    }), { duplicates: [], openers: 1, sidebarOpeners: 1, sidebarGids: 22, drawerGids: 22 });
+  }
+  await checkEvidenceIds('before opening the drawer');
+  eq('No alternate palette, expanded stage or native dialog', await p.locator(
+    '#palette, .tr-paper, #stage.is-expanded, dialog#drawer, [data-tr-palette], [data-theme]').count(), 0);
+  check('Visible sidebar evidence is already copied when the page loads', await p.evaluate(() => {
+    const boxes = [...document.querySelectorAll('aside.col.side #evidence > .lean')];
+    const copies = document.querySelectorAll('#drawerEvidence > .lean');
+    return boxes.length === 5 && copies.length === boxes.length && !document.querySelector('#drawerEvidence [id]') &&
+      boxes.every((box, i) => {
+        const rect = box.getBoundingClientRect(), css = getComputedStyle(box);
+        return rect.width > 0 && rect.height > 0 && css.visibility === 'visible' &&
+          css.display !== 'none' && Number(css.opacity) > 0 &&
+          box.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+          box.className === copies[i].className && box.textContent === copies[i].textContent;
+      });
+  }));
+  const drawer = p.locator('#drawer');
+  check('Drawer starts hidden with the lab available', await drawer.isHidden() && await p.locator('#app').evaluate(
+    el => !el.inert && !el.hasAttribute('aria-hidden')));
+  const summary = p.locator('#evidence summary').first();
+  await summary.focus();
+  const open = () => summary.evaluate(el => el.parentElement.open);
+  const wasOpen = await open(), { playing } = await state(p);
+  await p.keyboard.press('Space');
+  eq('Space toggles sidebar evidence without changing playback', [await open(), (await state(p)).playing], [!wasOpen, playing]);
+  await p.keyboard.press('Enter');
+  eq('Enter restores the disclosure without changing playback', [await open(), (await state(p)).playing], [wasOpen, playing]);
+  await p.locator('#evidence > .lean').first().evaluate(box => {
+    const probe = document.createElement('span');
+    probe.id = 'evidenceProbe';
+    probe.hidden = true;
+    probe.textContent = 'before';
+    box.append(probe);
+  });
+  await p.locator('#infoBtn').press('Enter');
+  check('Opening the modal focuses Close and disables the lab', await drawer.isVisible() &&
+    await p.locator('#close:focus').isVisible() && await p.locator('#app').evaluate(
+      el => el.inert && el.getAttribute('aria-hidden') === 'true'));
+  await checkEvidenceIds('with the drawer open');
+  check('Opening refreshes the ID-free copy and live edits stay in sync', await p.evaluate(async () => {
+    const probe = document.getElementById('evidenceProbe');
+    const copy = () => document.querySelector('#drawerEvidence > .lean').lastElementChild;
+    const opened = !copy().hasAttribute('id') && copy().textContent === 'before';
+    probe.firstChild.data = 'after';
+    await Promise.resolve();
+    const edited = copy().textContent === 'after';
+    probe.title = 'updated';
+    await Promise.resolve();
+    const attributed = copy().title === 'updated' && !document.querySelector('#drawerEvidence [id]');
+    probe.remove();
+    await Promise.resolve();
+    return opened && edited && attributed && copy().title !== 'updated';
+  }));
+  check('Sheet is centered on both axes and fits the viewport', await drawer.locator('.sheet').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.width <= 762 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 &&
+      Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Reverse Tab wraps to the last visible drawer link', await drawer.locator('a:visible').last()
+    .evaluate(a => a === document.activeElement));
+  await p.keyboard.press('Tab');
+  check('Forward Tab wraps to Close', await p.locator('#close:focus').isVisible());
+  check('Live evidence refresh keeps focus on the corresponding drawer link', await p.evaluate(async () => {
+    const source = document.querySelector('#evidence a[data-lean-gid]');
+    const target = () => document.querySelector('#drawerEvidence a[data-lean-gid]');
+    const original = target();
+    original.focus();
+    if (document.activeElement !== original) return false;
+    // Shift the link's tab position so only its Lean ID identifies the new clone.
+    const button = document.createElement('button');
+    source.before(button);
+    await Promise.resolve();
+    const refreshed = target();
+    button.remove();
+    return refreshed !== original && refreshed.dataset.leanGid === original.dataset.leanGid &&
+      document.querySelector('#drawer').contains(document.activeElement) && document.activeElement === refreshed;
+  }));
+  check('Removing the focused summary moves focus to Close and restoring its box resyncs all evidence', await p.evaluate(async () => {
+    const source = document.getElementById('evidence');
+    const first = source.querySelector(':scope > .lean'), next = first.nextSibling;
+    const summary = document.querySelector('#drawerEvidence summary');
+    summary.focus();
+    if (document.getElementById('drawer').hidden || document.activeElement !== summary) return false;
+    first.remove();
+    await Promise.resolve();
+    const onClose = document.activeElement === document.getElementById('close');
+    source.insertBefore(first, next);
+    await Promise.resolve();
+    const boxes = [...source.querySelectorAll(':scope > .lean')];
+    const copies = document.querySelectorAll('#drawerEvidence > .lean');
+    return onClose && boxes[0] === first && copies.length === boxes.length &&
+      boxes.every((box, i) => box.className === copies[i].className && box.textContent === copies[i].textContent);
+  }));
+  await p.keyboard.press('Escape');
+  check('Escape restores the lab and returns focus to the opener', await drawer.isHidden() &&
+    await p.locator('#infoBtn:focus').isVisible() && await p.locator('#app').evaluate(
+      el => !el.inert && !el.hasAttribute('aria-hidden')));
+}
 
 async function exercise(p) {
   async function click(selector) {
@@ -45,7 +200,7 @@ async function exercise(p) {
     ]);
   }
   eq('five ordered presets', await p.locator('[data-preset]').evaluateAll(nodes => nodes.map(x => x.dataset.preset)), presets);
-  eq('two baseline groups', await p.locator('#drawer .lean:not(.num):not(.model)').evaluateAll(
+  eq('two baseline groups', await p.locator('#drawer .lean:has([data-lean-gid])').evaluateAll(
     boxes => boxes.map(b => b.querySelectorAll('[data-lean-gid]').length)), [8, 14]);
   eq('22 distinct anchors', await p.locator('#drawer [data-lean-gid]').evaluateAll(
     a => new Set(a.map(el => el.dataset.leanGid)).size), 22);
@@ -60,14 +215,6 @@ async function exercise(p) {
   await settle(p);
   check('keyboard turns the 3D stage', await yaw() > before);
   eq('initial English reset tooltip', await p.getAttribute('#reset', 'title'), 'Reset view');
-  await p.locator('#infoBtn').press('Enter');
-  check('keyboard opens the drawer on its close button', await p.locator('#drawer #close:focus').isVisible());
-  await p.keyboard.press('Shift+Tab');
-  check('reverse Tab wraps to the last drawer link', await p.locator('#drawer a:visible').last().evaluate(a => a === document.activeElement));
-  await p.keyboard.press('Tab');
-  check('forward Tab wraps to Close', await p.locator('#close:focus').isVisible());
-  await p.keyboard.press('Escape');
-  check('Escape returns focus to the opener', await p.locator('#infoBtn:focus').isVisible());
   for (let i = 0; i < presets.length; i++) {
     const s = await click(select(i));
     eq('card ' + i + ' applies', s.card, presets[i]);
@@ -154,7 +301,12 @@ async function exercise(p) {
 
   const inspect = await click(select(4));
   eq('typed round trips', inspect.passed, 42);
-  eq('four evidence levels', await p.locator('#matrix th').allTextContents(), ['LEAN ✓', 'NUM', 'MODEL', 'OPEN']);
+  eq('four evidence levels', [...new Set(await p.locator('#evidence .lean .ok:visible').allTextContents())],
+    ['LEAN ✓', 'NUM', 'MODEL', 'OPEN']);
+  eq('No separate evidence table', await p.locator('#matrix, aside.col.side table').count(), 0);
+  eq('Sidebar and drawer cite the same 22 baselines', await p.locator('#evidence [data-lean-gid]').evaluateAll(
+    nodes => nodes.map(a => [a.dataset.leanGid, a.href])), await p.locator('#drawer [data-lean-gid]').evaluateAll(
+    nodes => nodes.map(a => [a.dataset.leanGid, a.href])));
   const reference = [['kleinCell', 16], ['logicTower', 16], ['spaceBrick', 8], ['polarity', 2]]
     .flatMap(([type, n]) => range(n).map(local => ({ type, local })));
   for (const [idx, expected] of reference.entries()) {
@@ -172,6 +324,7 @@ async function exercise(p) {
 
 try {
   const page = await T.goto(book, id, '?lang=en');
+  await shellChecks(page);
   await exercise(page);
   await stageFirstChecks(T, book, id, { solid: { preset: presets[0] } });
   for (const lang of ['zh', 'en']) {

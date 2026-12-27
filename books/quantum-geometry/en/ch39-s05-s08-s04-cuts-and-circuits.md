@@ -816,11 +816,11 @@ Let $L_{\varnothing},L_H,L_J,L_{HJ}$ be the obstruction groups with neither omis
 The two exceptional orders both divide $n$ and can be incomparable under divisibility. For example, take $r=3$, $H=\{1,2,3\}$, $J=\{3,4,5\}$ and class sizes $3,3,2,2,2$ in order. Then $n=12$, $g=1$, $q_H=2$, and $q_J=3$. The cyclic decomposition gives three nontrivial factors of orders $12,2,3$. Combining the coprime factors puts the group in invariant-factor form with orders $6,12$.
 
 ::: {.theorem #thm-joint-circuit-three-omission-counterexample title="Three omitted bases can impose dependent restrictions" lean="D5/S3/Combinatorics/Matroids/ThreeOmittedCircuitRefutation.result"}
-The cyclic-factor rule obtained by treating each of three omissions independently fails even when every two omitted bases intersect in at most the rank minus two elements. Partition six elements into pairs $A,B,C$ and omit $A\cup B$, $A\cup C$ and $B\cup C$ from the rank-four bases. Give every class size one. Independent replacement predicts $\mathbb Z/6\mathbb Z$, while the joint lifting obstruction has at least four elements killed by two.
+The cyclic-factor rule obtained by treating each of three omissions independently does not hold in general, even when the rank is at least three, the number of classes is at least the rank plus two, the parallel expansion is block-ordered, and every two omitted bases intersect in at most the rank minus two elements.
 :::
 
 ::: proof
-Each allowed basis contains one complete pair and one element from each of the other pairs. Assign its coefficient in $\mathbb F_2$ to be $u,v,u+v$ according as the complete pair is $A,B,C$, and set all other coefficients to zero. Map these coefficients into the elements of $\mathbb Q/\mathbb Z$ killed by two. The signs act identically on these two values.
+For the counterexample, partition six elements into pairs $A,B,C$, omit $A\cup B$, $A\cup C$ and $B\cup C$ from the rank-four bases, and give every class size one. Each allowed basis contains one complete pair and one element from each of the other pairs. Assign its coefficient in $\mathbb F_2$ to be $u,v,u+v$ according as the complete pair is $A,B,C$, and set all other coefficients to zero. Map these coefficients into the elements of $\mathbb Q/\mathbb Z$ killed by two. The signs act identically on these two values.
 
 For a three-element face containing a complete pair, only the two extensions using the missing pair can contribute, and their coefficients agree. For a face meeting each pair once, the three possible coefficients sum to $u+v+(u+v)=0$. In a five-element set, the two deletions from either complete pair give equal coefficients. Deleting the singleton leaves an omitted basis. Hence the weighted boundaries and circuit deletion rows vanish.
 
@@ -915,7 +915,7 @@ Take a rank-three core on the nine points of $\mathrm{AG}(2,3)$ whose bases are 
 Every pair of points lies on an omitted line. Write a point as $(x,y)\in\mathbb F_3^2$ and take the origin as the anchor. The twelve zero-sum equations make each normalized potential a linear form $u(x,y)=ax+by$, with $a,b\in\mathbb F_3$ arbitrary. Thus $d=2$ and $\binom{7}{2}-12=9$. The two order-three factors come from the two slopes. The full proof is checked by the Lean kernel.
 :::
 
-A direct computation using 72 basis coordinates, 36 deletion equations and 126 extension equations gives the same counts. The kernel modulo three has dimension 11, and the subspace that lifts to the kernel modulo nine has dimension 9. [Finite computation](https://github.com/the-omega-institute/trureturing/issues/33440#issuecomment-7088695650)
+A direct computation using 72 basis coordinates, 36 deletion equations and 126 extension equations gives the same counts. The kernel modulo three has dimension 11, and the subspace that lifts to the kernel modulo nine has dimension 9. [Program for the finite computation](https://github.com/the-omega-institute/trureturing-experiments/blob/c03cb3e19c212103b8263d1e75060c69a009328e/experiments/quantum-geometry/ch04-ch39-single-citations/affine-plane-lifting-kernel.py)
 
 ::: {.theorem #thm-joint-circuit-ternary-divisibility title="A divisibility bound for the order-three factors" lean="D5/S3/Combinatorics/Matroids/RankThreeOmissionPotentialFibers.rank_three_lifting_obstruction_divisibility"}
 Take a rank-three core with $n>3$ points and singleton parallel classes. Its bases are all triples outside a family of $m$ omitted triples, with each pair of distinct points in at most one omitted triple. Its integral lifting obstruction is the direct sum of $\binom{n-2}{2}-m$ cyclic factors of order $n$ and $d$ cyclic factors of order three, where $3^d$ divides $n$.
@@ -948,17 +948,17 @@ There are $q(q-1)s^2$ ordered pairs of points from distinct fibers. Every such p
 :::
 
 ::: {.theorem #thm-joint-circuit-minimum-omissions-attained title="Lifted affine lines attain the bound" lean="D5/S3/Combinatorics/Matroids/RankThreeOmissionPairCount.exists_lifted_omission_family"}
-For each $d\ge 0$ and $s\ge 1$, a pair-unique family on $3^d s$ points has potential dimension $d$ and exactly $q(q-1)s^2/6$ triples. Thus the smallest possible size at this point count and dimension is $s^2\binom{q}{2}/3$.
+For each $d\ge 0$ and $s\ge 1$, put $q=3^d$. There exists a pair-unique family of omitted triples on $3^d s$ points with potential dimension $d$ and exactly $q(q-1)s^2/6=s^2\binom{q}{2}/3$ triples.
 :::
 
 ::: proof
 Take the points $\mathbb F_3^d\times\mathbb Z/s\mathbb Z$ and list the triples with distinct first coordinates whose sum in the product is zero. A pair from different rows uniquely determines the third point by negating its sum. A pair in the same row is uncovered, so every potential is constant on each row. The coordinate functions of the first component give $d$ independent potentials. Conversely, evaluation in a basis factors through the $q$ rows and surjects onto a ternary coordinate space, so the dimension is at most $d$. Each triple accounts for six mixed ordered pairs and every mixed pair occurs exactly once.
 :::
 
-The lifted lines use the transversal designs on the lines of the ternary quotient. Leaving all same-row pairs uncovered permits every positive row size. [Jungnickel and Tonchev, Theorems 3.7–3.8](https://arxiv.org/abs/1709.06044)
+On $3^d s$ points, every fiber of a $d$-dimensional potential space has exactly $s$ points [@thm-joint-circuit-potential-fibers], so the lower bound [@thm-joint-circuit-minimum-omissions-bound] makes this count the smallest among pair-unique families with this point count and dimension (manual derivation). The lifted lines use the transversal designs on the lines of the ternary quotient. Leaving all same-row pairs uncovered permits every positive row size. [Jungnickel and Tonchev, Theorems 3.7–3.8](https://arxiv.org/abs/1709.06044)
 
 ::: {.theorem #thm-joint-circuit-internal-potentials title="The shared cyclic term" lean="D5/S3/Combinatorics/Matroids/RankThreeInternalTriplePotentials.potential_iff_separated"}
-Let $d\ge 1$ and $s\ge 1$. Keep all mixed triples of the lifted-line construction, and add any pair-unique family of triples within rows. Every normalized potential has the form $u(x,a)=\ell(x)+g(a)$, where $\ell$ is linear on $\mathbb F_3^d$ and $g$ is an additive map from $\mathbb Z/s\mathbb Z$ to $\mathbb F_3$. The map $g$ must vanish on the differences of uncovered pairs in each row and on the cyclic-coordinate sums of listed internal triples. Every such pair $(\ell,g)$ gives a potential.
+Let $d\ge 1$ and $s\ge 1$. Keep all mixed triples of the lifted-line construction, and add any family of triples within rows, with no pair-uniqueness requirement. Every normalized potential has the form $u(x,a)=\ell(x)+g(a)$, where $\ell$ is linear on $\mathbb F_3^d$ and $g$ is an additive map from $\mathbb Z/s\mathbb Z$ to $\mathbb F_3$. The map $g$ must vanish on the differences of uncovered pairs in each row and on the cyclic-coordinate sums of listed internal triples. Every such pair $(\ell,g)$ gives a potential.
 :::
 
 ::: proof

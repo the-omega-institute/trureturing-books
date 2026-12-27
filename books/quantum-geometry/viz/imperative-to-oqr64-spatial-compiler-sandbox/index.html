@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OMEGA//OQR-COMPILER · 空间提升编译器</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="../assets/shell.js"></script>
@@ -14,69 +17,72 @@
 <div class="app lab compiler" id="app">
   <header class="top">
     <div class="brand">
-      <a class="crumb" href="../"><span class="zh">‹ 可视化索引</span><span class="en">‹ Visualizations</span></a>
-      <h1>OMEGA<span>//</span>OQR-COMPILER</h1>
-      <p class="tagline"><span class="zh">64 个格点能同时算，下一轮仍要等这一轮算完。</span><span class="en">All 64 cells can update together. The next round still needs their result.</span></p>
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//OQR-COMPILER">OMEGA<b>//</b>OQR-COMPILER</h1>
+      <div class="tagline"><span class="zh">空间提升编译器 · <em>64 个格点能同时算，下一轮仍要等这一轮算完。</em></span><span class="en">Spatial lifting compiler · <em>All 64 cells can update together. The next round still needs their result.</em></span></div>
     </div>
     <div class="status">
-      <span class="reference">§38.44 / A197 <code>TURN-206</code></span>
+      <span class="pill hot">§38.44</span><span class="pill">A197 · TURN-206</span>
       <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
-        <button type="button" data-lang-set="zh" aria-label="简体中文">ZH</button>
-        <button type="button" data-lang-set="en" aria-label="English">EN</button>
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
 
-  <aside class="deck" aria-label="编译步序" data-aria-en="Compiler passes">
-    <h2><span class="zh">编译步序</span><span class="en">Compiler passes</span></h2>
-    <div class="presets cards" id="presets">
-      <button class="preset" type="button" data-preset="cfg-spatial-lift" aria-pressed="false">
-        <kbd>1</kbd><span class="code">1–2 / CFG → u64</span><span class="cn zh">循环与分支提升</span><span class="cn en">Loop &amp; branch lifting</span>
-      </button>
-      <button class="preset" type="button" data-preset="posit-carry-save" aria-pressed="false">
-        <kbd>2</kbd><span class="code">3 / Posit[X]</span><span class="cn zh">进位暂存折叠</span><span class="cn en">Carry-save folding</span>
-      </button>
-      <button class="preset" type="button" data-preset="superop-squaring" aria-pressed="false">
-        <kbd>3</kbd><span class="code">2 / Λ<sub>f</sub></span><span class="cn zh">超算子平方</span><span class="cn en">Superoperator squaring</span>
-      </button>
-      <button class="preset" type="button" data-preset="translation-verifier" aria-pressed="false">
-        <kbd>4</kbd><span class="code">4 / SSA</span><span class="cn zh">有界翻译验证</span><span class="cn en">Bounded validation</span>
-      </button>
-      <button class="preset" type="button" data-preset="nc-pcomplete-dispatch" aria-pressed="false">
-        <kbd>5</kbd><span class="code">NC / P</span><span class="cn zh">混合派发</span><span class="cn en">Hybrid dispatch</span>
-      </button>
-    </div>
-    <p class="note" id="presetNote"></p>
-
-    <section class="panel sec controls-panel" id="controls">
-      <h2 id="inspectorTitle"><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
-      <div id="fieldControls" hidden>
-        <label class="input-row"><span class="zh">初始位板</span><span class="en">Initial field</span><select id="seed"></select></label>
-        <label class="input-row"><span class="zh">自定义位（0–63）</span><span class="en">Custom bit (0–63)</span><input id="bitIndex" type="number" min="0" max="63" step="1" value="0"></label>
-        <button class="chip" id="toggleBit" type="button"><span class="zh">翻转该位</span><span class="en">Toggle bit</span></button>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="cfg-spatial-lift" aria-pressed="false">
+          <span class="code">1–2 / CFG → u64</span><span class="cn zh">循环与分支提升</span><span class="cn en">Loop &amp; branch lifting</span>
+        </button>
+        <button class="preset" type="button" data-preset="posit-carry-save" aria-pressed="false">
+          <span class="code">3 / Posit[X]</span><span class="cn zh">进位暂存折叠</span><span class="cn en">Carry-save folding</span>
+        </button>
+        <button class="preset" type="button" data-preset="superop-squaring" aria-pressed="false">
+          <span class="code">2 / Λ<sub>f</sub></span><span class="cn zh">超算子平方</span><span class="cn en">Superoperator squaring</span>
+        </button>
+        <button class="preset" type="button" data-preset="translation-verifier" aria-pressed="false">
+          <span class="code">4 / SSA</span><span class="cn zh">有界翻译验证</span><span class="cn en">Bounded validation</span>
+        </button>
+        <button class="preset" type="button" data-preset="nc-pcomplete-dispatch" aria-pressed="false">
+          <span class="code">NC / P</span><span class="cn zh">混合派发</span><span class="cn en">Hybrid dispatch</span>
+        </button>
       </div>
-      <div id="sumControls" hidden>
-        <label class="input-row"><span class="zh">操作数三元组</span><span class="en">Operand triple</span><select id="sumSample"></select></label>
-      </div>
-      <div id="matrixControls" hidden>
-        <label class="input-row" for="horizon"><span class="zh">循环长度</span><span class="en">Loop horizon</span><output id="horizonValue" for="horizon"></output></label>
-        <input id="horizon" type="range" min="1" max="64" step="1" value="42">
-        <div class="choices" id="horizonQuick">
-          <button class="chip" type="button" data-horizon="1">T = 1</button>
-          <button class="chip" type="button" data-horizon="42">T = 42</button>
-          <button class="chip" type="button" data-horizon="64">T = 64</button>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验输入</span><span class="en">Experiment inputs</span></h2>
+      <div id="controls">
+        <div id="fieldControls" hidden>
+          <label class="input-row"><span class="zh">初始位板</span><span class="en">Initial field</span><select id="seed"></select></label>
+          <label class="input-row"><span class="zh">自定义位（0–63）</span><span class="en">Custom bit (0–63)</span><input id="bitIndex" type="number" min="0" max="63" step="1" value="0"></label>
+          <button class="chip" id="toggleBit" type="button"><span class="zh">翻转该位</span><span class="en">Toggle bit</span></button>
         </div>
-      </div>
-      <div id="verifyControls" hidden>
-        <button class="chip" id="injectBug" type="button" aria-pressed="false"><span class="zh">移除 negX 掩码</span><span class="en">Remove negX mask</span></button>
-        <label class="input-row"><span class="zh">SSA 寄存器</span><span class="en">SSA register</span><select id="register"></select></label>
-        <div class="bit-plane" id="registerPlane" role="img"></div>
-        <div class="bit-plane-key"><span>bit 0</span><span>bit 63</span></div>
-      </div>
-      <div id="dispatchControls" hidden>
-        <label class="input-row"><span class="zh">源内核</span><span class="en">Source kernel</span><select id="kernel"></select></label>
-        <label class="input-row" for="workSize"><span id="workLabel"></span><output id="workSizeValue" for="workSize"></output></label>
-        <input type="range" id="workSize" min="1" max="64" step="1" value="64">
+        <div id="sumControls" hidden>
+          <label class="input-row"><span class="zh">操作数三元组</span><span class="en">Operand triple</span><select id="sumSample"></select></label>
+        </div>
+        <div id="matrixControls" hidden>
+          <label class="input-row" for="horizon"><span class="zh">循环长度</span><span class="en">Loop horizon</span><output id="horizonValue" for="horizon"></output></label>
+          <input id="horizon" type="range" min="1" max="64" step="1" value="42">
+          <div class="choices" id="horizonQuick">
+            <button class="chip" type="button" data-horizon="1">T = 1</button>
+            <button class="chip" type="button" data-horizon="42">T = 42</button>
+            <button class="chip" type="button" data-horizon="64">T = 64</button>
+          </div>
+        </div>
+        <div id="verifyControls" hidden>
+          <button class="chip" id="injectBug" type="button" aria-pressed="false"><span class="zh">移除 negX 掩码</span><span class="en">Remove negX mask</span></button>
+          <label class="input-row"><span class="zh">SSA 寄存器</span><span class="en">SSA register</span><select id="register"></select></label>
+          <div class="bit-plane" id="registerPlane" role="img"></div>
+          <div class="bit-plane-key"><span>bit 0</span><span>bit 63</span></div>
+        </div>
+        <div id="dispatchControls" hidden>
+          <label class="input-row"><span class="zh">源内核</span><span class="en">Source kernel</span><select id="kernel"></select></label>
+          <label class="input-row" for="workSize"><span id="workLabel"></span><output id="workSizeValue" for="workSize"></output></label>
+          <input type="range" id="workSize" min="1" max="64" step="1" value="64">
+        </div>
       </div>
     </section>
   </aside>
@@ -84,38 +90,44 @@
   <main class="center">
     <div class="stage" id="stage" data-thumb tabindex="-1">
       <canvas class="fill" id="cv" role="img" aria-label="拖动旋转三维电路" data-aria-en="Drag to rotate the 3D circuit"></canvas>
-      <div class="hud-tl"><span class="pass-number" id="passNumber"></span><strong class="big" id="stageTitle"></strong>
-      <div class="lane-caption"><span id="laneA"></span><span id="laneB"></span></div></div>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong>
+        <div class="sub lane-caption"><span id="passNumber"></span><span id="laneA"></span><span id="laneB"></span></div>
+      </div>
+      <div class="hud-tr"><button class="chip" id="resetView" type="button"><span class="zh">复位视角</span><span class="en">Reset view</span></button></div>
       <div class="hud-bl" id="legend"></div>
-      <button class="chip thumb-hide" id="stageHandle" type="button" aria-controls="stage" aria-expanded="false" aria-label="展开舞台" data-aria-en="Expand stage"><span aria-hidden="true">⛶</span></button>
     </div>
-    <div class="strip compiler-strip">
+    <div class="tour" id="tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
       <section class="panel">
         <div class="head"><h2 id="plotTitle"></h2><span id="plotNow"></span></div>
         <canvas id="compilerPlot" role="img" aria-labelledby="plotTitle plotNow"></canvas>
       </section>
     </div>
-    <div class="tour" id="tour">
-      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">‹</button>
-      <div class="what"></div>
-      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">›</button>
-    </div>
   </main>
 
-  <aside class="side" id="inspector" aria-label="实验读数" data-aria-en="Experiment readouts">
-    <section class="panel sec readouts-panel">
-      <h2><span class="zh">精确读数</span><span class="en">Exact readouts</span><span class="tier num" id="readoutTier">NUM</span></h2>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside" id="readoutTier">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
+      <div class="formula-rail">
+        <div id="equation" class="equation"></div>
+        <output id="stageResult" class="stage-result"></output>
+      </div>
     </section>
-    <div class="formula-rail">
-      <div id="equation" class="equation"></div>
-      <output id="stageResult" class="stage-result"></output>
-    </div>
     <section class="panel sec" id="evidence">
-      <h2><span class="zh">核验范围</span><span class="en">Scope</span>
-      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">证据</span><span class="en">Evidence</span><kbd>E</kbd></button>
-      </h2>
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-keyshortcuts="E" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
       <p class="note" id="scopeNote"></p>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">精确位运算复算有限样本。这不是证明。编译器的普遍正确性仍须另行证明。</span><span class="en">Exact bit operations reproduce finite cases. The experiment is not a proof of general compiler correctness.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">图中连线代表数据依赖，派发计数采用各内核的成本模型。深链只是一种电路示例，不能证明复杂度下界。</span><span class="en">Edges show data dependencies. Dispatch counts use each kernel’s cost model. The deep circuit is an example and gives no complexity lower bound.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">进位暂存树见 Wallace（1964）。本书未将该文献结果形式化。</span><span class="en">Wallace (1964) describes carry-save trees. The book does not formalize that result.</span></span></div>
+      <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">真实编译器集成、硬件延迟和吞吐量仍待实测。</span><span class="en">Compiler integration, hardware latency and throughput remain open.</span></span></div>
     </section>
   </aside>
 
@@ -124,31 +136,27 @@
       <button class="tbtn" id="rew" type="button" aria-keyshortcuts="R" aria-label="重置" data-aria-en="Reset">↺</button>
       <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
       <button class="tbtn" id="step" type="button" aria-keyshortcuts="S ArrowRight" aria-label="单步" data-aria-en="Step">▸▏</button>
-    </div>
-    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" min="0" max="1" value="0" aria-label="演示进度" data-aria-en="Execution progress"></div>
-    <div class="rail-actions">
       <button class="chip" id="inspectBtn" type="button" aria-controls="inspector" aria-expanded="false"><span class="zh">输入与读数</span><span class="en">Inputs &amp; readouts</span></button>
     </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" min="0" max="1" value="0" aria-label="演示进度" data-aria-en="Execution progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">Play</span> · <kbd>E</kbd> <span class="zh">理论接口</span><span class="en">Theory interface</span></div>
   </footer>
 </div>
 
-<dialog class="evidence-drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
-  <div class="sheet">
-    <header class="sheet-header">
-      <div><p class="reference">§38.44 / A197</p><h2 id="drawerTitle"><span class="zh">证据与开放问题</span><span class="en">Evidence and open questions</span></h2></div>
-      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence" autofocus>✕</button>
-    </header>
-    <div class="basis">
-      <div><span class="tier formal">LEAN ✓</span><span class="zh">蓝色的八条零公理记录来自所钉提交 <code data-lock-commit>trureturing.lock.json</code> 在官方 Lean 4 内核后端的声明公理测量 <code>declarations[gid].axioms = []</code>。该结果仅覆盖相应冻结定理。</span><span class="en">The eight blue axiom-free badges reflect the official Lean 4 kernel’s declaration-axiom measurement <code>declarations[gid].axioms = []</code> at pinned commit <code data-lock-commit>trureturing.lock.json</code>. Each badge covers its linked frozen theorem.</span></div>
-      <div><span class="tier num">NUM</span><span class="zh">精确位运算复算有限样本。这不是证明。编译器的普遍正确性仍须另行证明。</span><span class="en">Exact bit operations reproduce finite cases. The experiment is not a proof of general compiler correctness.</span></div>
-      <div><span class="tier model">MODEL</span><span class="zh">图中连线代表数据依赖，派发计数采用各内核的成本模型。深链只是一种电路示例，不能证明复杂度下界。</span><span class="en">Edges show data dependencies. Dispatch counts use each kernel’s cost model. The deep circuit is an example and gives no complexity lower bound.</span></div>
-      <div><span class="tier open">OPEN</span><span class="zh">真实编译器集成、硬件延迟和吞吐量仍待实测。</span><span class="en">Compiler integration, hardware latency and throughput remain open.</span></div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">证据与开放问题</span><span class="en">Evidence and open questions</span></h2>
+      <button class="chip" id="closeInfo" type="button" aria-label="关闭证据" data-aria-en="Close evidence">✕</button>
+    </div>
+    <div class="basis" id="drawerBasis">
+      <div class="note"><span class="zh">蓝色的八条零公理记录来自所钉提交 <code data-lock-commit>trureturing.lock.json</code> 在官方 Lean 4 内核后端的声明公理测量 <code>declarations[gid].axioms = []</code>。该结果仅覆盖相应冻结定理。</span><span class="en">The eight blue axiom-free badges reflect the official Lean 4 kernel’s declaration-axiom measurement <code>declarations[gid].axioms = []</code> at pinned commit <code data-lock-commit>trureturing.lock.json</code>. Each badge covers its linked frozen theorem.</span></div>
     </div>
     <h3><span class="zh">本次计算的细节</span><span class="en">Calculation details</span></h3>
     <dl id="details"></dl>
     <h3><span class="zh">正文引用的 Lean 声明</span><span class="en">Lean declarations cited in the chapter</span></h3>
     <div class="evidence-list" id="leanList">
-      <div class="lean" data-axiom-free>
+      <div class="lean" data-featured data-axiom-free>
         <span class="ok">LEAN ✓ · <span class="zh">无公理</span><span class="en">Axiom-free</span></span>
         <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic" href="#" target="_blank" rel="noopener"><code>fractran_deterministic</code></a>
       </div>
@@ -204,7 +212,7 @@
         <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
         <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation" href="#" target="_blank" rel="noopener"><code>quaternion_fractran_order_separation</code></a>
       </div>
-      <div class="lean">
+      <div class="lean" data-featured>
         <span class="ok">LEAN ✓ · <span class="zh">一般冻结组</span><span class="en">General frozen group</span></span>
         <a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul" href="#" target="_blank" rel="noopener"><code>mat2_det_mul</code></a>
       </div>
@@ -238,7 +246,7 @@
       </div>
     </div>
   </div>
-</dialog>
+</div>
 <!-- KaTeX MathML templates. The simulator fills the numeric nodes at runtime. -->
 <template id="formula-cfg-spatial-lift">
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn data-value="cells"></mn><mo>×</mo><mn data-value="ticks"></mn><mo>=</mo><mn data-value="steps"></mn><mtext>  </mtext><mo>⟶</mo><mtext>  </mtext><mn data-value="ticks"></mn></mrow></math></span>

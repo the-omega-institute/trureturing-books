@@ -1,6 +1,6 @@
 # 有理失配数据的精确回放周期
 
-固定一条合法可逆门边和有效时钟。对分母为 $729$ 的有理失配实例，观测到滞后 $363$ 时，最小周期可以是 $729$ 的 $21$、$32$、$43$ 倍，也可以是任意不小于 $35$ 的整数倍。观测同一平台到滞后 $717$ 已能排除 $1458$ 刻。见证字由有限域构造。排除短周期时，折叠和二元重叠界把问题化为局部占位的有限检验。 [固定门边上的精确回放](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+固定一条合法可逆门边和有效时钟。对分母为 $729$ 的有理失配实例，观测到滞后 $363$ 时，最小周期可以是 $729$ 的 $21$、$26$、$28$、$30$、$31$、$32$ 倍，也可以是任意不小于 $35$ 的整数倍。观测同一平台到滞后 $717$ 已能排除 $1458$ 刻。见证字由有限域构造。排除短周期时，折叠和二元重叠界把问题化为局部占位的有限检验。 [固定门边上的精确回放](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 对长度为 $L$ 的循环二元字 $x$，记一的总数为 $w$，自相关为 $A_j=\sum_{i\bmod L}x_i x_{i+j}$，失配半计数为 $H_j=w-A_j$。循环移位保持重量，故失配率为 $2H_j/L$。在上述门边上，均匀初相位把这一比例乘以该边的亏损，便给出各时钟节点的平均亏损。
 
@@ -323,7 +323,7 @@ $$
 
 剩余的双长间隙等号情形，用滞后十的二进制重叠约束排除。距离二十的一对副本只有一个共同中心。若该中点是双占位，两条距离十的边就耗尽两次允许的二进制重叠，因此两个端点均为单占位。两个不同的双占位中点不能共用一条强制边，否则其中一对会有双占位端点。故至多一单位对权重能再获得第二个中心副本。设 $R_{20}=4-F_{\mathrm{fixed}}(20)$，将距离二十的起始配额从 $2R_{20}$ 改为 $R_{20}+\min(1,R_{20})$，并将端部精确校正中距离二十的基准由二改为一。已校正副本对仍取精确中心数，额外配额只计一次。
 
-21 个块按所检验的质量上界共给出 $1943$ 个第二窗分支。施加短间隙的段端点修正与双长间隙的中点修正之前，只有一个块中的六种第二窗可使上界达到 532。该块的占位及双占位掩码为 $1886388224$ 和 $538968064$，最左格为最低位。六个第二窗均为二进制字，掩码为 $733,749,1243,1466,1498,1753$。段端点修正排除短间隙情形，中点修正把双长间隙上界降至 531。最终的完整整数枚举给出最大上界 $531<532$，故滞后 718 的观测排除倍周期。原滞后 363 视窗的最小周期仍待判定。[整数枚举与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/36b222b0dfa468567fb5f6ab9e760033ce8afca6/experiments/omega-waist-lag-718/README.md)
+21 个块按所检验的质量上界共给出 $1943$ 个第二窗分支。施加短间隙的段端点修正与双长间隙的中点修正之前，只有一个块中的六种第二窗可使上界达到 532。该块的占位及双占位掩码为 $1886388224$ 和 $538968064$，最左格为最低位。六个第二窗均为二进制字，掩码为 $733,749,1243,1466,1498,1753$。段端点修正排除短间隙情形，中点修正把双长间隙上界降至 531。最终的完整整数枚举给出最大上界 $531<532$，故滞后 718 的观测排除倍周期。这一排除用到滞后 $364$ 至 $718$ 的平台观测，不适用于只观测到滞后 $363$ 的原窗口。原观测窗中所有实现字的最短周期介于 $2P$ 和 $21P$ 之间。它是否小于 $21P$，即是否存在长为 $rP$（$2\le r\le20$）的实现字，仍待判定。[整数枚举与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/36b222b0dfa468567fb5f6ab9e760033ce8afca6/experiments/omega-waist-lag-718/README.md)
 
 ## 十二格窗口在滞后 717 排除长度 1458 {#sec-waist-lag-717-folded-rank}
 
@@ -428,11 +428,11 @@ $$
 | 15 | 1,837 | 533 | 0 |
 | 16 | 310 | 无块进入此步 | 0 |
 
-小占位的不等式和全部有限情形给出 $K\le539$，与 $K=540$ 矛盾。原始滞后 $363$ 观测窗上的最小回放周期仍未确定。 [精确枚举及复现命令](https://github.com/the-omega-institute/trureturing-experiments/blob/ff81719fab19059d592021b8115f7a737a84b059/experiments/omega-waist-lag-717/README.md)
+小占位的不等式和全部有限情形给出 $K\le539$，与 $K=540$ 矛盾。这一排除用到滞后 $364$ 至 $717$ 的平台观测，不适用于只观测到滞后 $363$ 的原窗口。原观测窗中所有实现字的最短周期介于 $2P$ 和 $21P$ 之间。它是否小于 $21P$，即是否存在长为 $rP$（$2\le r\le20$）的实现字，仍待判定。 [精确枚举及复现命令](https://github.com/the-omega-institute/trureturing-experiments/blob/ff81719fab19059d592021b8115f7a737a84b059/experiments/omega-waist-lag-717/README.md)
 
 ## 原观测窗的周期构造 {#sec-waist-prime-power-period-witnesses}
 
-**ARGUED.** 回到 $0\le j\le363$。设 $m=363$。以下各表给出 $21P$、$32P$、$43P$ 以及每个整数 $r\ge35$ 的 $rP$ 作为实现字最小周期所需的有限数据。
+**ARGUED.** 回到 $0\le j\le363$。设 $m=363$。以下各表给出 $21P$、$26P$、$28P$、$30P$、$31P$、$32P$ 以及每个整数 $r\ge35$ 的 $rP$ 作为实现字最小周期所需的有限数据。
 
 对分量的宽度 $k\in\{1,7\}$，令 $h=\lceil m/k\rceil$、$D=p+1$。在 $\mathbb F_p[u]/(u^2-d)$ 中取 $G=1+gu$，用 $G^{e(t+i)}$ 的常数项作第 $i$ 位标签，其中 $0\le i<p^2-1$。标签属于 $S$ 时置一。表中 $d$ 为非平方元，$G$ 为乘法生成元，$\gcd(e,p^2-1)=1$，前 $h$ 个标签均避开 $S$。令 $a=|S|$。当 $D\nmid j$，两个时差相隔 $j$ 的标签泛函线性独立，因为相关性将迫使 $G^{ej}\in\mathbb F_p^\times$。从非零域元素取样，剔除零向量只少一个同位标签对 $(0,0)$。故普通正滞后的半计数为 $a(p-a)$。在 $j=sD$，第二个标签为第一个乘 $(G^D)^{es}$。对 $1\le s\le\lfloor h/D\rfloor$，表中的 $S$ 与其乘积像不交，故这个时差的半计数为 $pa$。
 
@@ -497,4 +497,4 @@ $$
 
 每行的宽度一系数之和为 $14r$，宽度七系数之和为 $2r$。按给出的系数接合各段，在最后接缝补表中的零。所有接缝已有长为 $m$ 的零段，故各段的半计数相加为 $rU_j$，而总长度为 $rP$。补零为正，且集中在一处，使最后接缝的零段成为唯一最长的循环零段。任何周期平移都须固定它的起点，所以最小周期为 $rP$。
 
-将两个见证的未补零分量接合，并把两份补零一并放在最后接缝，即可把倍数相加，同时保留唯一最长零段。由 $42=21+21$、$47=21+26$、$49=21+28$、$51=21+30$、$52=21+31$、$54=26+28$，表中直接行和相加行覆盖了 $35,\ldots,55$。这是连续 $21$ 个倍数，继续加 $21$ 即覆盖全部 $r\ge35$。原观测窗中所有实现字的最短周期仍待判定。
+将两个见证的未补零分量接合，并把两份补零一并放在最后接缝，即可把倍数相加，同时保留唯一最长零段。由 $42=21+21$、$47=21+26$、$49=21+28$、$51=21+30$、$52=21+31$、$54=26+28$，表中直接行和相加行覆盖了 $35,\ldots,55$。这是连续 $21$ 个倍数，继续加 $21$ 即覆盖全部 $r\ge35$。原观测窗中所有实现字的最短周期介于 $2P$ 和 $21P$ 之间。长为 $2P$ 的实现字若存在，取补使重量不超过 $P$ 之后，重量只能是 $58$ 或 $59$（[重量的范围](https://github.com/the-omega-institute/trureturing-experiments/blob/c81379b4c9d76ff545d320afa68996d14ca510f2/experiments/ch39-omega-research/replay/waist-original-window-word-weights.md)）。重量 $58$ 已经排除：把一按不超过 $6$ 的间隔分成块，同一个三点形状在相距 $7$ 至 $363$ 的两处出现会使该滞后的自相关至少为 $3$，由此得到的按块型计数的整数规划无解（[证明](https://github.com/the-omega-institute/trureturing-experiments/blob/c81379b4c9d76ff545d320afa68996d14ca510f2/experiments/ch39-omega-research/replay/waist-original-window-length-1458.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c81379b4c9d76ff545d320afa68996d14ca510f2/experiments/ch39-omega-research/replay/waist-original-window-length-1458.py)）。重量 $59$ 没有判定；已排除一个子情形：长为 $2P$、重量 $59$ 的实现字若存在，必有 $7$ 个相邻位置含至少 $5$ 个一（[证明](https://github.com/the-omega-institute/trureturing-experiments/blob/965bc38e93abbb5cd943d7cb812b256d13ed7853/experiments/ch39-omega-research/replay/waist-original-window-length-1458-weight-59.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/965bc38e93abbb5cd943d7cb812b256d13ed7853/experiments/ch39-omega-research/replay/waist-original-window-length-1458-weight-59.py)）。最短周期是否小于 $21P$，即是否存在长为 $rP$（$2\le r\le20$）的实现字，仍待判定。

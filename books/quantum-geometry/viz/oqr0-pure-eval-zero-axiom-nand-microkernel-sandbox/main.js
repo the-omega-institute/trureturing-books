@@ -236,8 +236,9 @@ function mount() {
   const { TRV } = window;
   const { kit, L } = TRV;
   const $ = (id) => document.getElementById(id);
-  const root = document.documentElement;
-  const stage = $('stage'), controls = $('stageControls'), handle = $('stageHandle');
+  const stage = $('stage');
+  const colors = TRV.palette;
+  if (TRV.figure) stage.querySelector('.hud-tr').prepend($('stageControls'));
   const camera = () => ({ yaw: 0.46, pitch: 0.22, zoom: 1 });
   let lane = 3;
   for (let m = 0; m < 64; m++) $('lane').add(new Option(String(m), String(m)));
@@ -260,12 +261,12 @@ function mount() {
     renderContent();
   }
   $('lane').addEventListener('change', e => selectLane(Number(e.target.value)));
-  controls.addEventListener('pointerdown', e => e.stopPropagation());
+
   const mp = modusPonens();
   const constantCases = [modusPonens(0, 0), modusPonens(1, 1)];
   let hunter = hunt(true, false), zipper = carrySave(64);
   let preset = CUBE, tick = 0, fault = true, wide = false;
-  let current, colors, pulse, pulseTime = 1;
+  let current, pulse, pulseTime = 1;
   let g, W, top, H;
   const sites = range(0, 64).map(m => [m & 3, (m >> 2) & 3, m >> 4]);
   const centered = p => p.map(x => x - 1.5);
@@ -295,7 +296,7 @@ function mount() {
     const axis = huntMode || isGate ? 0 : tick >> 1;
     const intersection = BASIS[0] & BASIS[1];
     const mask = huntMode ? pair.diff : isGate && pulseTime < 0.45 ? intersection : current.word;
-    const lit = huntMode ? colors.red : isGate && pulseTime < 0.45 ? colors.violet : colors.cyan;
+    const lit = huntMode ? colors.warn : isGate && pulseTime < 0.45 ? colors.violet : colors.cyan;
     const detail = !TRV.thumbMode && (huntMode || isGate || W > 480);
     const side = detail && W / H > 1.42;
     const noteH = detail && !side ? Math.min(H * 0.22, 72) : 0;
@@ -330,7 +331,7 @@ function mount() {
     const mesh = { vertices: [], faces: [] }, facets = [];
     positions.forEach((point, m) => {
       const on = bit(mask, m);
-      const color = on ? lit : isGate && (m & 3) === 3 ? colors.violet : colors.metal;
+      const color = on ? lit : isGate && (m & 3) === 3 ? colors.violet : colors.lineHot;
       const offset = mesh.vertices.length;
       for (const v of crystalVertices) mesh.vertices.push(point.map((x, j) => x + scale * v[j] * (on ? 0.205 : 0.172)));
       for (const f of faces) {
@@ -353,7 +354,7 @@ function mount() {
       g.dot(x, y, colors.amber, r, { ring: true, width: 2.5 });
       g.dot(x, y, colors.amber, r * 1.23, { ring: true, width: 1, alpha: 0.7 });
       if (huntMode) {
-        g.dot(x, y, colors.red, r * 0.54, { glow: 18 });
+        g.dot(x, y, colors.warn, r * 0.54, { glow: 18 });
         g.dot(x, y, colors.amber, r * 0.24);
       }
     }
@@ -373,14 +374,14 @@ function mount() {
       text(mid, sy - 1.42 * dy, title, colors.ink, 17, span);
       words.forEach((word, k) => {
         const y = sy + dy * k;
-        const color = k === labels.length - 1 && huntMode ? colors.red :
+        const color = k === labels.length - 1 && huntMode ? colors.warn :
           word === intersection ? colors.violet : colors.cyan;
         text(mid - 2.1 * step, y, labels[k], color, 14, step * 1.35);
         for (let i = 0; i < 4; i++) {
           const x = mid + (i - 0.85) * step;
           const on = bit(word, i << (axis * 2));
           g.dot(x, y, on ? color : colors.dim, step * 0.27, { ring: !on });
-          text(x, y, String(on), on ? colors.bg : colors.ink, Math.min(step * 0.42, 15));
+          text(x, y, String(on), on ? colors.stage : colors.ink, Math.min(step * 0.42, 15));
         }
       });
       const tail = huntMode ? (hunter.result.ok ? 'Δ = 0' : 'ctz(Δ) = ' + focus) :
@@ -486,7 +487,7 @@ function mount() {
   function drawGuard() {
     hunter.cut.forEach((wire, j) => {
       const x = (j + 0.5) * W / hunter.cut.length;
-      const c = j < 6 ? colors.cyan : colors.red;
+      const c = j < 6 ? colors.cyan : colors.warn;
       text(x,top + H*0.19,'c' + sub[j],c);
       g.line([[x,top+H*0.3],[x,top+H*0.62]],c,{width:2});
       bead(x,top+H*0.3,W/34,c,'wire-'+wire);
@@ -535,7 +536,7 @@ function mount() {
           tick > 2*i+j ? j ? colors.violet : colors.cyan : colors.dim,{alpha:0.93});
       } else if (word != null) {
         const on = bit(word,i);
-        const color = preset === HUNT ? colors.red : colors.cyan;
+        const color = preset === HUNT ? colors.warn : colors.cyan;
         plot.rect(i*dx,on ? 3 : 12,(i+0.8)*dx,19,on ? color : colors.dim,{alpha:0.92});
       }
     }
@@ -549,8 +550,8 @@ function mount() {
     g = diagram(scene.overlay());
     W = scene.W;
     const title = $('stageTitle').parentElement;
-    top = TRV.thumbMode ? 0 : Math.max(title.offsetTop + title.offsetHeight, controls.offsetTop + controls.offsetHeight) + 6;
-    const bottom = TRV.thumbMode ? 0 : Math.max(48, $('stageAudit').offsetHeight + 18);
+    top = TRV.thumbMode ? 0 : title.offsetTop + title.offsetHeight + 10;
+    const bottom = TRV.thumbMode ? 0 : Math.max(38, stage.querySelector('.hud-bl').offsetHeight + 20);
     H = Math.max(80, scene.H - top - bottom);
     switch (preset) {
       case CUBE: drawCrystal(); break;
@@ -667,6 +668,7 @@ function mount() {
     if (preset === CUBE) {
       $('laneValue').textContent = 'B₅…B₀ = ' + lane.toString(2).padStart(6, '0') + ' · u64[' + lane + '] = ' + bit(current.word, lane);
     }
+    $('cubeHelp').hidden = preset !== CUBE;
     $('basisControls').hidden = preset !== CUBE;
     $('huntControls').hidden = preset !== HUNT;
     $('zipControls').hidden = preset !== ZIP;
@@ -702,10 +704,14 @@ function mount() {
         const key = document.createElement('b');
         key.textContent = value;
         content.append(key);
-      } else content.textContent = value;
+      } else {
+        if (String(value).length > 12) row.className = 'wide';
+        content.textContent = value;
+      }
       row.append(label, content);
       return row;
     }));
+    $('resetView').hidden = preset !== CUBE && (preset !== HUNT || wide);
     TRV.hudFit();
     scene.refresh();
   }
@@ -735,7 +741,7 @@ function mount() {
   }
   let booting = true;
   const cards = kit.cards($('presets'), {
-    presets, tour: $('tour'),
+    presets, noteEl: $('presetNote'), tour: $('tour'),
     notes: Object.fromEntries(Object.entries(presets).map(([id, p]) => [id, p.note])),
     onPick(id) {
       clock.pause();
@@ -789,68 +795,59 @@ function mount() {
   }
   $('reset').addEventListener('click', reset);
   $('step').addEventListener('click', () => clock.stepBy(1));
-  function expand(value) {
-    stage.classList.toggle('is-expanded', value);
-    handle.setAttribute('aria-expanded', String(value));
-    handle.setAttribute('aria-label', value ? L('收起舞台', 'Collapse stage') : L('展开舞台', 'Expand stage'));
-    handle.textContent = value ? '↙' : '⛶';
-    scene.refresh();
-  }
-  handle.addEventListener('click', () => expand(!stage.classList.contains('is-expanded')));
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    const light = theme === 'light';
-    root.classList.toggle('tr-paper', light);
-    colors = {
-      cyan: TRV.css('--tr-cyan'), amber: TRV.css('--tr-amber'), violet: TRV.css('--tr-violet'),
-      red: TRV.css('--warn'), metal: TRV.css('--tr-line-hot'),
-      ink: TRV.css('--ink'), bg: TRV.css('--stage-bg'), dim: TRV.css('--dim')
-    };
-    $('palette').setAttribute('aria-pressed', String(light));
-    $('palette').setAttribute('aria-label', light ? L('切换暗色', 'Switch to dark') : L('切换亮色', 'Switch to light'));
-    $('palette').textContent = light ? L('暗色', 'Dark') : L('亮色', 'Light');
-    scene.refresh();
-  }
-  $('palette').addEventListener('click', () => {
-    const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    const url = new URL(location.href);
-    url.searchParams.set('theme', theme);
-    history.replaceState(history.state, '', url);
-    setTheme(theme);
+  $('resetView').addEventListener('click', () => {
+    const { yaw, pitch, zoom } = camera();
+    scene.view([yaw, pitch, zoom], 250);
   });
 
   const drawer = $('drawer');
-  let returnFocus;
-  function openEvidence() {
-    if (!drawer.hidden) return;
-    clock.pause();
-    returnFocus = document.activeElement;
-    $('app').inert = true;
-    drawer.hidden = false;
-    $('closeInfo').focus({ preventScroll: true });
+  // Copy only the evidence boxes, preserving the publisher's pinned links.
+  function copyBox(box) {
+    const copy = box.cloneNode(true);
+    copy.removeAttribute('id');
+    for (const child of copy.querySelectorAll('[id]')) child.removeAttribute('id');
+    return copy;
   }
-  function closeEvidence() {
-    drawer.hidden = true;
-    $('app').inert = false;
-    returnFocus?.focus({ preventScroll: true });
-  }
-  $('infoBtn').addEventListener('click', openEvidence);
-  $('closeInfo').addEventListener('click', closeEvidence);
-  drawer.addEventListener('click', (e) => { if (e.target === drawer) closeEvidence(); });
-  drawer.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' || e.key.toLowerCase() === 'e') {
-      e.preventDefault();
-      closeEvidence();
-    } else if (e.key === 'Tab') {
-      const first = $('closeInfo'), last = drawer.querySelector('#leanAnchors .lean:last-child a');
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  for (const box of $('evidence').querySelectorAll('.lean')) $('drawerBasis').append(copyBox(box));
+  for (const box of drawer.querySelectorAll('[data-featured]')) $('evidence').append(copyBox(box));
+
+  const theory = TRV.drawer({ drawer, open: $('infoBtn'), close: $('closeInfo') });
+  const appEl = $('app');
+  function syncDrawerModal() {
+    if (!drawer.hidden) {
+      appEl.inert = true;
+      appEl.setAttribute('aria-hidden', 'true');
+      clock.pause();
+    } else {
+      // TRV.drawer first tries to focus the opener while its parent is still inert.
+      const wasInert = appEl.inert;
+      appEl.inert = false;
+      appEl.removeAttribute('aria-hidden');
+      if (wasInert) $('infoBtn').focus({ preventScroll: true });
     }
+  }
+  new MutationObserver(syncDrawerModal).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
+  syncDrawerModal();
+  drawer.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key.toLowerCase() === 'e') theory.close();
   });
+  document.addEventListener('keydown', event => {
+    if (drawer.hidden || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const first = targets[0], last = targets.at(-1), active = document.activeElement;
+    if (!targets.length) { event.preventDefault(); $('closeInfo').focus(); return; }
+    if (!drawer.contains(active) || active === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, true);
   kit.keys({
     ...Object.fromEntries(Object.keys(presets).map((id, i) => [String(i + 1), () => cards.pick(id)])),
     r: reset, s: () => clock.stepBy(1), ArrowLeft: () => clock.stepBy(-1), ArrowRight: () => clock.stepBy(1),
-    e: openEvidence, Escape: () => expand(false)
+    e: () => theory.open()
   });
   // Space controls playback from the stage and timeline. Focused buttons keep native activation.
   document.addEventListener('keydown', (e) => {
@@ -861,9 +858,7 @@ function mount() {
     if (!e.repeat && !TRV.still) clock.toggle();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clock.pause(); });
-  TRV.onLang(() => { expand(stage.classList.contains('is-expanded')); setTheme(root.dataset.theme); renderContent(); });
-
-  setTheme(root.dataset.theme);
+  TRV.onLang(renderContent);
   if (TRV.still) stage.classList.add('still');
   cards.pick(cards.initial(CUBE));
   booting = false;
@@ -874,7 +869,7 @@ function mount() {
     setTime: (t) => { if (Number.isFinite(t)) seek(t); },
     setLang: TRV.setLang,
     getState: () => ({ preset, tick, t: clock.t, playing: clock.playing, lang: TRV.lang(),
-      theme: root.dataset.theme, width: zipper.width, fault, wide }),
+      width: zipper.width, fault, wide }),
     renderNow: () => { scene.refresh(); paint.now(); }
   });
   window.TRV_THUMB = async () => {

@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { cjkLeftovers, openStill, overflowX, session, settle, solidPixels, stageFirstChecks, until } from '../../../../tools/node/viz-testkit.mjs';
 
+const { screen } = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url), 'utf8'));
 const BOOK = 'quantum-geometry';
 const ID = 'fractal-isomorphic-hierarchy-1to2-renormalization-sandbox';
 const PRESETS = [
@@ -362,14 +364,55 @@ equal('Evidence includes exactly fourteen other declarations', await suffixes('#
 const lockGlob = '**/assets/trureturing.json';
 await T.goto(BOOK, ID, '?lang=en');
 await settle(page);
+equal('The root uses the shared screen colors', await page.evaluate(tokens => {
+  const root = getComputedStyle(document.documentElement);
+  const keys = ['void', 'stage', 'panel-solid', 'sheet', 'ink', 'dim', 'cyan', 'magenta', 'amber', 'ok', 'warn', 'violet', 'sigma'];
+  return keys.filter(key => root.getPropertyValue('--tr-' + key).trim() !== tokens[key]);
+}, screen), []);
+equal('The lab has the required header, controls, stage and readouts', await page.evaluate(() => [
+  '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.langs [data-lang-set="zh"] .zh',
+  'aside.col.deck #presets', '#stage .scan', '#stage .vig', '#tour', 'aside.col.side dl.ro',
+].filter(selector => !document.querySelector(selector))), []);
+equal('The stage has four corner brackets', await page.locator('#stage .bracket').count(), 4);
+check('The sidebar shows evidence', await page.locator('aside.col.side .lean:visible').count() > 0);
+check('The lab is in standalone mode', await page.evaluate(() => !TRV.embed));
+equal('The standalone lab has exactly one #infoBtn', await page.locator('[id="infoBtn"]').count(), 1);
+equal('The theory button is in the sidebar evidence panel', await page.locator('aside.col.side #evidence #infoBtn').count(), 1);
+equal('No palette, paper theme or expanded stage', await page.locator('#palette, .tr-paper, #stage.is-expanded').count(), 0);
+check('The sidebar exposes the evidence tiers and links also available in the theory sheet', await page.evaluate(() => {
+  const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+  const links = [...document.querySelectorAll('.side #evidence [data-lean-gid]')];
+  const sheet = document.querySelector('#drawer[hidden] .sheet[role="dialog"]');
+  return new Set(ids).size === ids.length && links.length > 0 && links.every(a =>
+    a.checkVisibility() && [...sheet.querySelectorAll('[data-lean-gid]')].some(b =>
+      a.dataset.leanGid === b.dataset.leanGid && a.href === b.href)) &&
+    ['num', 'model', 'argued', 'open'].every(tier => document.querySelector('#evidence .lean.' + tier)?.checkVisibility());
+}));
 await page.locator('#infoBtn').click();
 check('Pinned empty axiom arrays disclose the measurement', await until(page, () => !document.querySelector('#axiomProvenance').hidden));
 check('Evidence is fully localized in English', (await cjkLeftovers(page)).length === 0);
 await page.keyboard.press('ArrowRight');
 await settle(page);
 equal('The open dialog isolates timeline keys', await page.locator('#lam').inputValue(), '0');
+const appState = () => page.locator('#app').evaluate(el => [el.inert, el.getAttribute('aria-hidden')]);
+equal('The hierarchy lab makes the background inert and hidden', await appState(), [true, 'true']);
+check('The hierarchy lab opens a centered modal dialog', await page.evaluate(() => {
+  const sheet = document.querySelector('div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]');
+  if (!sheet?.checkVisibility()) return false;
+  const r = sheet.getBoundingClientRect();
+  return Math.abs(r.left + r.right - innerWidth) <= 2 && Math.abs(r.top + r.bottom - innerHeight) <= 2;
+}));
+const focused = element => element.evaluate(el => document.activeElement === el);
+const close = page.locator('#drawer #closeInfo');
+check('The hierarchy lab focuses Close on opening', await focused(close));
+await page.keyboard.press('Shift+Tab');
+check('Shift+Tab wraps to the last visible drawer link', await focused(page.locator('#drawer a[href]:visible').last()));
+await page.keyboard.press('Tab');
+check('Tab wraps back to Close', await focused(close));
 await page.keyboard.press('Escape');
-check('Escape restores focus to the evidence button', await page.locator('#infoBtn').evaluate((b) => b === document.activeElement));
+equal('Escape closes the drawer and restores the app and opener focus',
+  [await page.locator('#drawer').isHidden(), ...await appState(), await focused(page.locator('#infoBtn'))],
+  [true, false, null, true]);
 
 for (const failure of ['missing', 'nonempty', 'mismatched commit']) {
   await page.route(lockGlob, async (route) => {

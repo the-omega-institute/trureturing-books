@@ -317,7 +317,7 @@ $$
 \end{aligned}
 $$
 
-Pinsker's inequality for the eigenvalues of $\rho_{BC}$ against the uniform distribution, with natural logarithms, yields $\log D-S(\rho_{BC})\ge\eta^2/2\ge 1/186050$. On $(2k,5k,2k,5k)$, both square Grams $F^*F$ and $FF^*$ have dimension $D$ and the same nonzero spectrum, so the entropy gap holds for either normalized Gram. See *Uniform entropy gap for width-three bridges* in Paper II's appendix *Tensor-network results used for cap entropies*. In general dimensions, if the width-three flow satisfies $F\ne0$ and $q=\operatorname{QMinCut}(a,b,c,d)<D=bc$, then $1\le R=\operatorname{rank}F\le q$. For the nonzero eigenvalues $p_i$ of $\rho_{BC}$, Cauchy–Schwarz gives $\sum_i p_i^2\ge1/R\ge1/q$, so
+Pinsker's inequality for the eigenvalues of $\rho_{BC}$ against the uniform distribution, with natural logarithms, yields $\log D-S(\rho_{BC})\ge\eta^2/2\ge 1/186050$. On $(2k,5k,2k,5k)$, both square Grams $F^*F$ and $FF^*$ have dimension $D$ and the same nonzero spectrum, so the entropy gap holds for either normalized Gram. In general dimensions, if the width-three flow satisfies $F\ne0$ and $q=\operatorname{QMinCut}(a,b,c,d)<D=bc$, then $1\le R=\operatorname{rank}F\le q$. For the nonzero eigenvalues $p_i$ of $\rho_{BC}$, Cauchy–Schwarz gives $\sum_i p_i^2\ge1/R\ge1/q$, so
 
 $$
 \lVert D\rho_{BC}-I_D\rVert_{\mathrm F}^2 =D^2\sum_i p_i^2-D\ge\frac{D(D-q)}{q}.

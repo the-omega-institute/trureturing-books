@@ -430,7 +430,7 @@ $$
 \prod_{\lambda:\,\chi_\lambda(u)=1}m_\lambda.
 $$
 
-这是 Ardiyansyah、Kosta 与 Kubjas 对称群模型马尔可夫矩阵嵌入判据（定理 4.1）的初等二群特例。分布 $P$ 的转移矩阵以 $P(y-x)$ 为元素，符号矩 $m_\lambda$ 正是其特征值。令每个群元素使用独立标签，定理要求 $\log m_\lambda$ 的傅里叶逆变换在非零点取非负值。对非零 $u$ 的平移 $T_u$ 满足 $T_u^2=I$，因此速率项 $r_u(T_u-I)$ 的指数给出偏置为 $\exp(-2r_u)$ 的两点分布。平移彼此可交换，各指数相乘便得到独立二元输入的和。
+这是 Ardiyansyah、Kosta 与 Kubjas 关于对称的基于群的模型的马尔可夫矩阵嵌入判据（定理 4.1）的初等二群特例。分布 $P$ 的转移矩阵以 $P(y-x)$ 为元素，符号矩 $m_\lambda$ 正是其特征值。令每个群元素使用独立标签，定理要求 $\log m_\lambda$ 的傅里叶逆变换在非零点取非负值。对非零 $u$ 的平移 $T_u$ 满足 $T_u^2=I$，因此速率项 $r_u(T_u-I)$ 的指数给出偏置为 $\exp(-2r_u)$ 的两点分布。平移彼此可交换，各指数相乘便得到独立二元输入的和。
 
 反过来，翻转负偏置的输入位，并把它的列加到仿射偏移中，可将该位的偏置改为正值。矩的严格正性排除了非零列上的公平位。作完这些替换后，所有特征标在偏移处的取值均为 $+1$，因此偏移为零。剩余的正偏置因子给出非负速率 $-\tfrac12\log q_u$。八点情形在该文 §5.1 中有明确列式。[Ardiyansyah、Kosta 与 Kubjas](https://doi.org/10.1007/s00285-021-01656-5)
 
@@ -816,11 +816,11 @@ $$
 两个例外因子的阶都整除 $n$，但彼此未必成整除关系。例如取 $r=3$，$H=\{1,2,3\}$，$J=\{3,4,5\}$，类大小依次为 $3,3,2,2,2$。此时 $n=12$，$g=1$，$q_H=2$，$q_J=3$。循环分解给出阶为 $12,2,3$ 的三个非平凡因子，按整除关系整理后，不变因子为 $6,12$。
 
 ::: {.theorem #thm-joint-circuit-three-omission-counterexample title="三个遗漏基的约束可以相关" lean="D5/S3/Combinatorics/Matroids/ThreeOmittedCircuitRefutation.result"}
-把两个遗漏基的循环因子规则逐项推广到三个遗漏基，即使要求任意两个遗漏基的交集大小至多为秩减二，所得公式也不成立。取六个元素，分成三个二元组 $A,B,C$，并在秩四的核心中删去 $A\cup B$、$A\cup C$、$B\cup C$。每类大小都取一。独立替换公式会给出 $\mathbb Z/6\mathbb Z$，实际联合提升障碍至少有四个被二消灭的元素。
+把两个遗漏基的循环因子规则逐项推广到三个遗漏基，所得公式并不普遍成立，即使要求秩至少为三、类数至少为秩加二、平行扩张按类分块排序，且任意两个遗漏基的交集大小至多为秩减二。
 :::
 
 ::: proof
-每个保留的基含有一个完整二元组，并从另外两组各取一个元素。用 $\mathbb F_2$ 中的 $u,v,u+v$ 依次给完整组为 $A,B,C$ 的基赋系数，其余系数置零。把这些系数映入 $\mathbb Q/\mathbb Z$ 的二阶扭元。符号在这两个元素上不起作用。
+反例取六个元素，分成三个二元组 $A,B,C$，在秩四的核心中删去 $A\cup B$、$A\cup C$、$B\cup C$，每类大小都取一。每个保留的基含有一个完整二元组，并从另外两组各取一个元素。用 $\mathbb F_2$ 中的 $u,v,u+v$ 依次给完整组为 $A,B,C$ 的基赋系数，其余系数置零。把这些系数映入 $\mathbb Q/\mathbb Z$ 的二阶扭元。符号在这两个元素上不起作用。
 
 在含一个完整组的三元面上，只有补入缺失组的两个选择给出非零候选项，且这两项相等。在三组各取一元的面上，三个候选项的和为 $u+v+(u+v)=0$。在五元集合上，从同一完整组删去任一元素的两项相等，删去单独元素则得到遗漏基。因此加权边界和回路删除行都为零。
 
@@ -915,7 +915,7 @@ $$
 每对点都在一条遗漏直线上。将点写为 $(x,y)\in\mathbb F_3^2$，锚取原点。十二条线的零和方程使每个归一化点势恰为 $u(x,y)=ax+by$，其中 $a,b\in\mathbb F_3$ 任取。于是 $d=2$，而 $\binom{7}{2}-12=9$。两个三阶因子来自这两个斜率。完整证明由 Lean 内核检查。
 :::
 
-直接使用 72 个基坐标、36 条删点方程和 126 条扩张方程，也得到相同的两个读数。模三核的维数为 11，其中可提升到模九核的子空间维数为 9。[有限计算](https://github.com/the-omega-institute/trureturing/issues/33440#issuecomment-7088695650)
+直接使用 72 个基坐标、36 条删点方程和 126 条扩张方程，也得到相同的两个读数。模三核的维数为 11，其中可提升到模九核的子空间维数为 9。[有限计算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c03cb3e19c212103b8263d1e75060c69a009328e/experiments/quantum-geometry/ch04-ch39-single-citations/affine-plane-lifting-kernel.py)
 
 ::: {.theorem #thm-joint-circuit-ternary-divisibility title="三阶因子的整除界" lean="D5/S3/Combinatorics/Matroids/RankThreeOmissionPotentialFibers.rank_three_lifting_obstruction_divisibility"}
 设秩三核心有 $n>3$ 个点，每个平行类只有一个点。基为除 $m$ 个遗漏三元组以外的所有三元组，且每对不同点至多属于一个遗漏三元组。其整提升障碍是 $\binom{n-2}{2}-m$ 个 $n$ 阶循环因子与 $d$ 个三阶循环因子的直和，其中 $3^d$ 整除 $n$。
@@ -948,17 +948,17 @@ $$
 :::
 
 ::: {.theorem #thm-joint-circuit-minimum-omissions-attained title="提升仿射直线可达到下界" lean="D5/S3/Combinatorics/Matroids/RankThreeOmissionPairCount.exists_lifted_omission_family"}
-对任意 $d\ge 0$ 和 $s\ge 1$，在 $3^d s$ 个点上都存在点势维数为 $d$ 的遗漏三元组族，每对不同点至多出现一次，且三元组数恰为 $q(q-1)s^2/6$。因此在给定点数与维数下，最少需要 $s^2\binom{q}{2}/3$ 个三元组。
+对任意 $d\ge 0$ 和 $s\ge 1$，记 $q=3^d$。在 $3^d s$ 个点上都存在点势维数为 $d$ 的遗漏三元组族，每对不同点至多出现一次，且三元组数恰为 $q(q-1)s^2/6=s^2\binom{q}{2}/3$。
 :::
 
 ::: proof
 取点集 $\mathbb F_3^d\times\mathbb Z/s\mathbb Z$，列出第一坐标互异、且在乘积群中和为零的三元组。来自不同行的一对点唯一决定第三点，其值是这对点之和的负元。同一行内的点对未被覆盖，所以每个点势在每一行上恒定。第一分量的坐标函数给出 $d$ 个线性无关的点势。另一方面，在基上求值经过这 $q$ 行，并满射到一个三元坐标空间，所以点势维数至多为 $d$。每个三元组恰好计入六个跨行有序点对，而每个这样的点对恰好出现一次。
 :::
 
-这个构造在三元商空间的每条直线上使用横截设计。同行点对均不覆盖，因此行的大小可取任意正整数。[Jungnickel 与 Tonchev，定理 3.7–3.8](https://arxiv.org/abs/1709.06044)
+在 $3^d s$ 个点上，$d$ 维点势的每个纤维恰有 $s$ 个点 [@thm-joint-circuit-potential-fibers]，代入下界 [@thm-joint-circuit-minimum-omissions-bound] 可知，在给定点数与维数且每对不同点至多出现一次的族中，这个三元组数最小（手工推导）。这个构造在三元商空间的每条直线上使用横截设计。同行点对均不覆盖，因此行的大小可取任意正整数。[Jungnickel 与 Tonchev，定理 3.7–3.8](https://arxiv.org/abs/1709.06044)
 
 ::: {.theorem #thm-joint-circuit-internal-potentials title="各行共享的循环坐标项" lean="D5/S3/Combinatorics/Matroids/RankThreeInternalTriplePotentials.potential_iff_separated"}
-设 $d\ge 1$ 且 $s\ge 1$。保留提升直线构造中的全部跨行三元组，再在每一行加入任意满足点对唯一性的三元组族。每个归一化点势都可写成 $u(x,a)=\ell(x)+g(a)$，其中 $\ell$ 是 $\mathbb F_3^d$ 上的线性泛函，$g$ 是从 $\mathbb Z/s\mathbb Z$ 到 $\mathbb F_3$ 的加法映射。$g$ 必须在同行未覆盖点对的循环坐标差及同行已列三元组的循环坐标和上取零。每对满足这些条件的 $(\ell,g)$ 都给出一个点势。
+设 $d\ge 1$ 且 $s\ge 1$。保留提升直线构造中的全部跨行三元组，再在每一行加入任意三元组族，不要求点对唯一性。每个归一化点势都可写成 $u(x,a)=\ell(x)+g(a)$，其中 $\ell$ 是 $\mathbb F_3^d$ 上的线性泛函，$g$ 是从 $\mathbb Z/s\mathbb Z$ 到 $\mathbb F_3$ 的加法映射。$g$ 必须在同行未覆盖点对的循环坐标差及同行已列三元组的循环坐标和上取零。每对满足这些条件的 $(\ell,g)$ 都给出一个点势。
 :::
 
 ::: proof

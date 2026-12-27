@@ -969,7 +969,7 @@
     bundle: [['同一跨度 · 路径束', 'ONE SPAN · PATH BUNDLE'], ['最大固有时 · 双生子路径', 'MAXIMAL PROPER TIME · TWIN PATHS']],
     rotor: [['凯莱旋子 · 三射线', 'CAYLEY ROTORS · THREE RAYS'], ['驻相 · 路径积分', 'STATIONARY PHASE · PATH INTEGRAL']],
     spindle: [['开口 ν · 勾股圆', 'APERTURE ν · PYTHAGOREAN CIRCLE'], ['体积—时钟互换', 'VOLUME–CLOCK TRADE']],
-    schwarz: [['喉部体积 · 月牙相位', 'THROAT VOLUME · LUNE PHASE'], ['引力红移 · 爱因斯坦—罗森喉', 'REDSHIFT · EINSTEIN–ROSEN THROAT']],
+    schwarz: [['喉部体积 · 月牙格拉姆余量', 'THROAT VOLUME · LUNE GRAM EXCESS'], ['引力红移 · 爱因斯坦—罗森喉', 'REDSHIFT · EINSTEIN–ROSEN THROAT']],
     memory: [['记忆窗切口 𝒲<sub>M</sub>', 'MEMORY-WINDOW CUT 𝒲<sub>M</sub>'], ['延迟选择 · 观察者', 'DELAYED CHOICE · OBSERVER']]
   };
   /** An exact fraction when the state sits on a station, else a rounded decimal after ≈. */

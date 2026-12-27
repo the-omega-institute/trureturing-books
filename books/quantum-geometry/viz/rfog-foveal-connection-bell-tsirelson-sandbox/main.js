@@ -1,9 +1,9 @@
-/* OMEGA//RFOG-CORE · 有理折叠八分弧元几何动力学 · Rational Folded-Octarcon Geometrodynamics (Chapter 39, §39.12)
+/* OMEGA//RFOG-CORE · 有理折叠弧元几何动力学 · Rational Folded-Octarcon Geometrodynamics (Chapter 39, §39.12)
    World (kit.solid): z up. A unit quaternion (w, x, y, z) is drawn at its spatial part (x, y, z) inside the unit ball, so
    that |w| is given by the distance from the centre; the ring round a point gives the sign of w (cyan w ≥ 0, violet
    w < 0). Five scenes, one per card:
      atlas      the octant E1/8 (three walls, the glass cap split into 4³ = 64 cells) inside the glass carrier, with the
-                five axioms as five stations: [q] ≡ [−q], the Hilbert-90 fold Φ(u) = q <span class="ol">q</span>⁻¹, the Gram triangle
+                items I–V as five stations (I–III derived, IV–V MODEL): [q] ≡ [−q], the Hilbert-90 fold Φ(u) = q <span class="ol">q</span>⁻¹, the Gram triangle
                 detGram3(1, pHalf, qHalf) = 1/4, the 64 cells of L = 3, the observer on the waist κ* = 1/2;
      inversion  two balls, the sheets w ≥ 0 and w < 0 glued along their outer spheres: u = (2, −1, 3), v = (1, 4, −2) on
                 the w < 0 sheet and their inverses u/‖u‖², v/‖v‖² at the same places on the w ≥ 0 sheet, one chord
@@ -129,7 +129,7 @@
   /** The point of the stage for a unit quaternion: its spatial part, and whether w < 0. */
   const ballOf = (u) => ({ p: [u[1], u[2], u[3]], beyond: u[0] < -1e-12, onEdge: abs(u[0]) <= 1e-12 });
 
-  /* ---------- scene 1: the five axioms ---------- */
+  /* ---------- scene 1: the five items I–V ---------- */
   const ONE_Q = Q(1, 0, 0, 0),
     P_HALF = Q(1, 1, 0, 0),
     Q_HALF = Q(1, 0, 1, 0);
@@ -660,8 +660,8 @@
   /* ---------- words ---------- */
   const SCENE_NAME = {
     atlas: [
-      ['五条公理的精确不变量', 'Exact invariants of five axioms'],
-      ['RFOG 五公理图集', 'RFOG five-axiom atlas']
+      ['I–V 五项的精确不变量', 'Exact invariants of items I–V'],
+      ['RFOG 五项图集', 'RFOG five-item atlas']
     ],
     inversion: [
       ['反演只翻转 w', 'Inversion flips only w'],
@@ -701,7 +701,7 @@
     const lens = state.lens;
     switch (state.scene) {
       case 'atlas': {
-        if (!m.exact) return L('在两个公理站之间。', 'Between two axiom stations.');
+        if (!m.exact) return L('在两站之间。', 'Between two stations.');
         const k = m.k;
         const z = [
           [`单位四元数 q = (1, 1, 1, 1)/2 与 −q 是同一条射线：κ(q, −q) = ${fstr(SPIN.kappa)}；克莱因折叠后两者落在同一点，只差 w 的符号环。`, `The unit quaternion q = (1, 1, 1, 1)/2 and −q are one ray: κ(q, −q) = ${fstr(SPIN.kappa)}; after the Klein fold both land on one point and differ only in the ring of the sign of w.`],
@@ -710,7 +710,7 @@
           [`三次中点细分把八分体的球冠切成 ${CELLS.cells.length} 个胞，${CELLS.positive}/${CELLS.cells.length} 个行列式为正；射流 η³ = 0，分辨率停在 1/8。`, `Three midpoint splits cut the cap of the octant into ${CELLS.cells.length} cells, ${CELLS.positive}/${CELLS.cells.length} with positive determinant; the jet has η³ = 0 and the resolution halts at 1/8.`],
           [`观察者 pHalf = (1, 1, 0, 0) 站在腰上：κ(1, pHalf) = ${fstr(WAIST)}，射流 kappaJetAt(1) = ${fv(JET.one)}，一阶变化 −1/2。`, `The observer pHalf = (1, 1, 0, 0) stands on the waist: κ(1, pHalf) = ${fstr(WAIST)}, the jet kappaJetAt(1) = ${fv(JET.one)}, first-order change −1/2.`]
         ][k];
-        return lens ? L(`公理 ${['I', 'II', 'III', 'IV', 'V'][k]}（MODEL）：${z[0]}`, `Axiom ${['I', 'II', 'III', 'IV', 'V'][k]} (MODEL): ${z[1]}`) : L(...z);
+        return lens ? L(`第 ${['I', 'II', 'III', 'IV', 'V'][k]} 项（${k < 3 ? '导出' : 'MODEL'}）：${z[0]}`, `Item ${['I', 'II', 'III', 'IV', 'V'][k]} (${k < 3 ? 'derived' : 'MODEL'}): ${z[1]}`) : L(...z);
       }
       case 'inversion': {
         const head = L(`u = (2, −1, 3)、v = (1, 4, −2) 在紫色的 w &lt; 0 球里，它们的反演在青色球的同一位置：d<sub>F</sub>² = ${fstr(INV.d)} = ${fstr(INV.di)}。`, `u = (2, −1, 3) and v = (1, 4, −2) sit in the violet w &lt; 0 ball, their inverses at the same places in the cyan ball: d<sub>F</sub>² = ${fstr(INV.d)} = ${fstr(INV.di)}.`);
@@ -780,10 +780,10 @@
       case 'atlas':
         return {
           long: [
-            '一个玻璃球装下整个射影载体 T₃，里面是八分体 E<sub>1/8</sub>：三面墙与切成 64 个胞的玻璃球冠。五个公理站依次点亮：q 与 −q 落在同一点（I），q = 1 + i + j 折叠成 q <span class="ol">q</span>⁻¹（II），青色格拉姆三角形 detGram3 = 1/4（III），64 胞与 η³ = 0（IV），腰上的观察者 κ* = 1/2（V）。',
-            'One glass ball holds the whole projective carrier T₃, and inside it the octant E<sub>1/8</sub>: three walls and a glass cap cut into 64 cells. Five axiom stations light up in turn: q and −q land on one point (I), q = 1 + i + j folds to q <span class="ol">q</span>⁻¹ (II), the cyan Gram triangle has detGram3 = 1/4 (III), the 64 cells with η³ = 0 (IV), and the observer on the waist κ* = 1/2 (V).'
+            '一个玻璃球装下整个射影载体 T₃，里面是八分体 E<sub>1/8</sub>：三面墙与切成 64 个胞的玻璃球冠。五站依次点亮：q 与 −q 落在同一点（I），q = 1 + i + j 折叠成 q <span class="ol">q</span>⁻¹（II），青色格拉姆三角形 detGram3 = 1/4（III），64 胞与 η³ = 0（IV），腰上的观察者 κ* = 1/2（V）。',
+            'One glass ball holds the whole projective carrier T₃, and inside it the octant E<sub>1/8</sub>: three walls and a glass cap cut into 64 cells. Five stations light up in turn: q and −q land on one point (I), q = 1 + i + j folds to q <span class="ol">q</span>⁻¹ (II), the cyan Gram triangle has detGram3 = 1/4 (III), the 64 cells with η³ = 0 (IV), and the observer on the waist κ* = 1/2 (V).'
           ],
-          fig: ['五个公理站：腰上的观察者 κ(1, pHalf) = 1/2，青色三角形 detGram3 = 1/4。', 'Five axiom stations: the observer on the waist has κ(1, pHalf) = 1/2, the cyan triangle detGram3 = 1/4.']
+          fig: ['I–V 五站：腰上的观察者 κ(1, pHalf) = 1/2，青色三角形 detGram3 = 1/4。', 'Five stations I–V: the observer on the waist has κ(1, pHalf) = 1/2, the cyan triangle detGram3 = 1/4.']
         };
       case 'inversion':
         return {
@@ -827,7 +827,7 @@
       .map(([k, s]) => `<span><i class="sw ${k}"></i>${s}</span>`)
       .join('');
     const pill = {
-      atlas: () => [L('公理', 'Axiom'), m.exact ? ['I', 'II', 'III', 'IV', 'V'][m.k] : '—'],
+      atlas: () => [L('条目', 'Item'), m.exact ? ['I', 'II', 'III', 'IV', 'V'][m.k] : '—'],
       inversion: () => ['d<sub>F</sub>²', fstr(INV.d)],
       spinor: () => ['κ(p, t)', '3/5'],
       bell: () => ['⟨C⟩', m.row ? fstr(m.row.val) : '—'],
@@ -1152,7 +1152,7 @@
       titleEl = $('plotTitle'),
       meta = $('plotMeta');
     if (s === 'atlas') {
-      titleEl.textContent = L('五条公理各自的精确不变量：κ(q, −q) = 1、‖Φ‖² = 1、detGram3 = 1/4、ε = 1/8、κ* = 1/2', 'The exact invariant of each axiom: κ(q, −q) = 1, ‖Φ‖² = 1, detGram3 = 1/4, ε = 1/8, κ* = 1/2');
+      titleEl.textContent = L('I–V 五项各自的精确不变量：κ(q, −q) = 1、‖Φ‖² = 1、detGram3 = 1/4、ε = 1/8、κ* = 1/2', 'The exact invariant of each item: κ(q, −q) = 1, ‖Φ‖² = 1, detGram3 = 1/4, ε = 1/8, κ* = 1/2');
       meta.textContent = m.exact ? ['I', 'II', 'III', 'IV', 'V'][m.k] : '—';
       const vals = [fval(SPIN.kappa), FOLD.unit ? 1 : 0, fval(GRAM), 1 / 8, fval(WAIST)];
       const g = kit.plot(cv, { x: [0.4, 5.6], y: [0, 1.12], pad: PAD });
@@ -1332,7 +1332,7 @@
         { k, f } = split2(v);
       switch (state.scene) {
         case 'atlas':
-          return f > 0 ? `${['I', 'II', 'III', 'IV', 'V'][k]} → ${['I', 'II', 'III', 'IV', 'V'][Math.min(k + 1, 4)]}` : `${L('公理', 'axiom')} ${['I', 'II', 'III', 'IV', 'V'][Math.min(k, 4)]}`;
+          return f > 0 ? `${['I', 'II', 'III', 'IV', 'V'][k]} → ${['I', 'II', 'III', 'IV', 'V'][Math.min(k + 1, 4)]}` : `${L('条目', 'item')} ${['I', 'II', 'III', 'IV', 'V'][Math.min(k, 4)]}`;
         case 'inversion':
           return f > 0 ? `r ${approx(probeR(v), 2)}` : `r = ${PROBE_R[Math.min(k, 3)]}`;
         case 'spinor':
@@ -1340,7 +1340,7 @@
         case 'bell':
           return f > 0 ? `η ${approx(etaAt(v), 3)}` : `η = ${fstr(ETAS[Math.min(k, 3)])}`;
         default:
-          return f > 0 ? `${['I', 'II', 'III'][k]} → ${['I', 'II', 'III'][Math.min(k + 1, 2)]}` : `${L('预言', 'prediction')} ${['I', 'II', 'III'][Math.min(k, 2)]}`;
+          return f > 0 ? `${['I', 'II', 'III'][k]} → ${['I', 'II', 'III'][Math.min(k + 1, 2)]}` : `${L('方案', 'proposal')} ${['I', 'II', 'III'][Math.min(k, 2)]}`;
       }
     },
     onChange: (t, c) => {

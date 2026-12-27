@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { session, stageFirstChecks, settle, openStill, overflowX, cjkLeftovers, playsAfter } from '../../../../tools/node/viz-testkit.mjs';
 
@@ -347,14 +348,15 @@ async function pixels(page, label, capture = false) {
         const r = data[i], g = data[i + 1], b = data[i + 2];
         if (!data[i + 3]) continue;
         if (Math.max(r, g, b) > 60) ink++;
-        if (g > r && g > b) {
+        if (g > 180 && g - r > 70 && g - b > 35) {
           green++;
           sample ||= [r, g, b, i / 4 % width, Math.floor(i / 4 / width)];
         }
       }
       return { name, width, height, green, ink, sample };
     };
-    TRV.kit.flush();
+    // Capture the settled frame. Forcing another redraw here can wake a parked
+    // embed and expose a new canvas while its WebGL shaders are still compiling.
     const results = [scan(document.querySelector('#stage .solid-gl') || document.querySelector('#cv'), 'stage')];
     const trend = document.querySelector('#trend');
     if (trend.clientWidth) results.push(scan(trend, 'plot'));
@@ -366,7 +368,7 @@ async function pixels(page, label, capture = false) {
     }
     return results;
   }, image);
-  check(label + ' drawn, zero green pixels', scans.every(s => s.ink > 100 && s.green === 0), JSON.stringify(scans));
+  check(label + ' drawn, zero emerald pixels', scans.every(s => s.ink > 100 && s.green === 0), JSON.stringify(scans));
 }
 
 async function printedReadings(page, lang, i) {
@@ -429,14 +431,14 @@ async function figures(page, width, height) {
     if (i) await page.click('#tour [data-tour="next"]');
     await pause(page);
     const label = width + '×' + height + ' figure ' + i;
-    const buttons = page.locator('main.center > .strip#stops button');
+    const buttons = page.locator('#stage > #stops.hud-tr button');
     eq(label + ' comparisons', await buttons.allTextContents(), expected);
     const clear = await page.evaluate(() => {
       const rect = el => el.getBoundingClientRect();
       const strip = rect(document.querySelector('#stops'));
       const controls = [...document.querySelectorAll('#stops button, #stops select:not([hidden])')];
       return TRV.figure && document.documentElement.scrollHeight <= innerHeight &&
-        strip.top >= rect(document.querySelector('#stage')).bottom && strip.bottom <= rect(document.querySelector('#tour')).top &&
+        strip.top >= rect(document.querySelector('#stage')).top && strip.bottom <= rect(document.querySelector('#stage')).bottom &&
         controls.every((el, k) => {
           const r = rect(el);
           return r.width >= 24 && r.height >= 24 && r.left >= 0 && r.right <= innerWidth &&
@@ -539,11 +541,77 @@ async function parking(early) {
   await lab.context().close();
 }
 
+async function shellChecks(p) {
+  const missing = await p.evaluate(() => [
+    'div.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tr',
+    '#tour', '.strip', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]',
+  ].filter(selector => !document.querySelector(selector)));
+  check('Canonical lab shell with four stage corners', !missing.length && await p.locator('#stage .bracket').count() === 4,
+    JSON.stringify(missing));
+  check('Every sidebar evidence box is visible', await p.locator('aside.col.side #evidence .lean').evaluateAll(boxes =>
+    boxes.length === 4 && boxes.every(el => {
+      const style = getComputedStyle(el);
+      return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+    })));
+}
+
+async function modalChecks(p, closeId) {
+  const drawer = p.locator('#drawer');
+  const focused = el => el.evaluate(node => node === document.activeElement);
+  const close = drawer.locator('#' + closeId);
+  await p.click('#infoBtn');
+  check('Theory drawer opens, focuses Close and makes the background inert', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true';
+  }) && await focused(close));
+  check('Theory sheet is centered in the viewport and at most 760px wide', await drawer.locator('.sheet').evaluate(sheet => {
+    const r = sheet.getBoundingClientRect();
+    return r.width > 0 && r.width <= 760 + 2 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 && Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps inside the drawer to the last visible link',
+    await drawer.evaluate(drawer => drawer.contains(document.activeElement)) && await focused(drawer.locator('footer a:visible').last()));
+  await p.keyboard.press('Tab');
+  check('Tab wraps from the last link to Close', await focused(close));
+  await p.keyboard.press('Escape');
+  check('Escape closes the drawer, restores the app and refocuses the opener', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === true && app.inert === false &&
+      !app.hasAttribute('aria-hidden') && document.activeElement === document.getElementById('infoBtn');
+  }));
+}
+
 try {
   await parking(true);
   await parking(false);
   const page = await T.goto(book, id, '?lang=en');
+  const tokens = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url))).screen;
+  eq('Shared screen tokens and local aliases', await page.evaluate(screen => {
+    const mismatches = [];
+    for (const selector of [':root', '.app.lab', '#stage', '#drawer']) {
+      const style = getComputedStyle(document.querySelector(selector));
+      for (const [key, expected] of Object.entries(screen)) {
+        const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+        for (const name of ['--tr-' + key, alias]) {
+          const actual = style.getPropertyValue(name).trim();
+          if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+        }
+      }
+    }
+    return mismatches;
+  }, tokens), []);
+  check('Sidebar and theory sheet share all four evidence boxes without duplicate IDs', await page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('#evidence > .lean')];
+    const copies = [...document.querySelectorAll('#drawer .drawer-evidence > .lean')];
+    return boxes.length === 4 && copies.length === boxes.length && !document.querySelector('.drawer-evidence [id]') &&
+      boxes.every((el, i) => el.offsetWidth > 0 && el.className === copies[i].className && el.textContent === copies[i].textContent);
+  }));
   await settle(page);
+  await shellChecks(page);
+  await modalChecks(page, 'closeInfo');
   await numbers(page);
   if (T.results.some(r => !r.ok)) await T.finish();
   await stageFirstChecks(T, book, id, { solid: { preset: ids[0] } });

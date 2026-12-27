@@ -85,10 +85,84 @@ $$
 沿用[附录 E.8.1.9](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md#sec-appe-hilbert-reversal-circle-su2) 的统一系数定义，$C_{\mathrm{Hilb}}^*$ 是对所有有限简单弦图和所有实内积空间都成立的单位预算系数的下确界。由 [@thm-appe-hilbert-global-sub-jung] 得 $C_{\mathrm{Hilb}}^*\le241361/100000<2.414<1+\sqrt2$。受限系数 $C_{\mathrm{Hilb}}^{(m)}$ 只考虑每个团至多有 $m$ 个顶点的图。
 
 ::: {.problem #prob-appe-hilbert-global-optimal title="确定全局最优 Hilbert 系数"}
-求 $C_{\mathrm{Hilb}}^*$ 的精确值。
+求 $C_{\mathrm{Hilb}}^*$ 的精确值，并判定是否有某个 $m$ 使 $C_{\mathrm{Hilb}}^{(m)}=C_{\mathrm{Hilb}}^*$。
 :::
 
-词核越界见证给出全局下界 $C_{\mathrm{Hilb}}^*>1.53225$，见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。全局上界 $2.413469$ 与有限团数下的 $C_{\mathrm{Hilb}}^{(6)}<3/2$、$C_{\mathrm{Hilb}}^{(22)}<2$ 仍需各自的证据。
+词核越界见证给出全局下界 $C_{\mathrm{Hilb}}^*>1.53225$。让新顶点提前断开后，计算机辅助的证明把它提高到 $C_{\mathrm{Hilb}}^*>1.558$。两者都见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。E.8.1.10.7 节的计算机辅助的证明给出 $C_{\mathrm{Hilb}}^{(6)}<3/2$。全局上界 $2.413469$ 与 $C_{\mathrm{Hilb}}^{(22)}<2$ 仍需各自的证据。
+
+## E.8.1.10.6 有限团数的极限与逐点插入
+
+受限系数怎样趋近全局系数？下面的系数都取非负实数。
+
+**命题（手工推导）。** $C_{\mathrm{Hilb}}^{(m)}$ 随 $m$ 不减，$C_{\mathrm{Hilb}}^*=\sup_mC_{\mathrm{Hilb}}^{(m)}$。$C_{\mathrm{Hilb}}^*$ 与每个 $C_{\mathrm{Hilb}}^{(m)}$ 本身都可行。此外 $C_{\mathrm{Hilb}}^{(1)}=C_{\mathrm{Hilb}}^{(2)}=0$，$C_{\mathrm{Hilb}}^{(3)}=1$。
+
+证明。每个有限图的团数有限，所以一个系数全局可行，当且仅当它对每个 $m$ 都可行。这给出单调性与上确界等式。固定一张图与一个增益，把势投影到增益张成的有限维空间不增大残差。每个连通分支固定一点的势值后，残差有界的势组成紧集，故最小的最大残差可以取到。它不超过每个可行系数，也就不超过它们的下确界。团至多有 $2$ 个顶点的弦图是森林，增益可以精确积分。团至多有 $3$ 个顶点时，沿完全消去序逆向插入顶点，保持残差至多为 $1$。新顶点至多有两个旧邻点，两个候选值相距至多为 $2$，取中点即可。下界来自 [@thm-appe-chordal-exact-hilbert-simplex] 的 $k=2$ 情形。
+
+重建者若事先看到整张图，能否胜过逐点插入、只看当前团的规则？在固定的有限维目标中不能，而且系数不必放宽。
+
+取 $H=\mathbb R^d$、$m\ge1$ 与 $R\ge0$。一个状态是至多 $m$ 个顶点的非空集合 $K$，带斜对称的残差 $x_{ij}\in H$，满足 $\|x_{ij}\|\le R$，每个三角形的环量范数至多为 $1$。一次出题给出非空的 $K'\subseteq K$，$\lvert K'\rvert\le m-1$，一个新顶点 $a$，以及候选值 $c_i\in H$（$i\in K'$），满足 $\|x_{ij}+c_j-c_i\|\le1$。一次应答取 $p\in H$，使每个 $\|c_i-p\|\le R$。新状态是 $K'\cup\{a\}$，$x_{ia}=c_i-p$。令 $S_0$ 为全部状态。若对状态的每次出题都有应答把新状态留在 $S_n$ 中，就把该状态归入 $S_{n+1}$。记 $S_\infty=\bigcap_nS_n$。
+
+**命题（手工推导）。** 单点状态属于 $S_\infty$，当且仅当每个团至多有 $m$ 个顶点的有限弦图上，每个取值于 $H$、环量范数至多为 $1$ 的增益都有残差至多为 $R$ 的势。此时存在一条只依赖当前团的状态与候选值的应答规则，对所有这样的图都成立。
+
+证明。$S_n$ 对取非空子集封闭，且随 $n$ 递减。先证它们是闭集。$S_0$ 显然闭。设 $S_n$ 闭，$S_{n+1}$ 中的状态 $x^k$ 趋于 $x$，$(K',c)$ 是对 $x$ 的出题。令 $c^0_i$ 为 $x_{il}$ 对 $l\in K'$ 的平均，则 $x_{ij}+c^0_j-c^0_i$ 是环量的平均，其中 $l=i,j$ 两项为零，故范数严格小于 $1$。于是 $(1-\varepsilon)c+\varepsilon c^0$ 对充分大的 $k$ 也是对 $x^k$ 的合法出题。应答有界，先令 $k\to\infty$，再令 $\varepsilon\to0$，就得到对 $(K',c)$ 的合格应答。因此对 $S_\infty$ 中的状态，把新状态留在 $S_n$ 的应答组成一列递减的非空紧集，它们有公共点。这个公共点把新状态留在 $S_\infty$。
+
+设单点状态属于 $S_\infty$。沿完全消去序逆向插入顶点 $a$，它的旧邻域是团 $K'$。令 $c_i=g_{ia}+u(i)$，用刚才的规则取 $p$ 并置 $u(a)=p$。新团都含于 $K'\cup\{a\}$，所以每个团的状态始终在 $S_\infty$ 中。旧邻域为空时置 $u(a)=0$。
+
+反过来，对 $n$ 归纳证明：若 $(K,x)\notin S_n$，则有一张含团 $K$ 的有限弦图，每个团至多有 $m$ 个顶点，其增益在 $K$ 上等于 $x$，环量范数至多为 $1$，且没有在 $K$ 上为零的势使残差都至多为 $R$。$n=0$ 时无需证明。设 $(K,x)\notin S_{n+1}$，取一次出题 $(K',c)$，使每个应答 $p$ 的新状态都不在 $S_n$ 中，并由归纳假设取相应的图 $G_p$。把指向 $a$ 的增益都加上 $p$，反向的都减去 $p$，环量不变，$G_p$ 在 $K'\cup\{a\}$ 上的增益成为 $(x,c)$，而满足 $u|_{K'}=0$、$u(a)=p$ 的势都不合格。使合格势存在的 $u(a)$ 组成闭集，因为 $u(a)$ 有界时，含 $a$ 的分支上的合格势也有界，其余分支与 $u(a)$ 无关。所以这种失败在 $p$ 的一个邻域内保持。应答集紧，有限个 $G_{p_1},\dots,G_{p_k}$ 的邻域就能盖住它。把 $K\cup\{a\}$ 与这些图沿团 $K'\cup\{a\}$ 粘合，弦性保持，团仍至多有 $m$ 个顶点，任何 $u(a)$ 都失败。对单点状态用这一结论，并把势平移到在该点为零，便得到反例。
+
+## E.8.1.10.7 完全图与至多六个顶点的团
+
+整张图就是一个团时，系数有多大？
+
+**命题（`手工推导`）。** 设 $n\ge2$，实内积空间 $E\ne0$。增益取值于 $E$ 时，$K_n$ 的最小单位预算系数是 $(n-2)/n$。
+
+证明。令 $p(i)=\frac1n\sum_kg_{ki}$，其中 $g_{ii}=0$。残差 $g_{ij}+p(i)-p(j)$ 是环量 $g_{ki}+g_{ij}-g_{kj}$ 对 $k$ 的平均，$k=i$ 与 $k=j$ 两项为零，故范数至多为 $(n-2)/n$。反过来，取单位向量 $v$，对 $i<j$ 令 $g_{ij}=v$，每个环量都是 $\pm v$。沿有向圈 $1\to2\to\cdots\to n\to1$，势相消，增益之和为 $(n-2)v$，所以 $n$ 个残差中有一个范数至少为 $(n-2)/n$。
+
+完全图因此总用不到系数 $1$。更一般地，若顶点 $o$ 与其余顶点都相邻，取 $p(i)=g_{oi}$，每个残差就是含 $o$ 的三角形的环量，系数 $1$ 已经足够。所以只有当某个连通分支没有这样的顶点时，才需要大于 $1$ 的系数。团至多有六个顶点时，它能比 $1$ 大多少？
+
+**命题（计算机辅助的证明）。**
+
+$$
+C_{\mathrm{Hilb}}^{(4)}\le1.231,\qquad C_{\mathrm{Hilb}}^{(5)}\le1.383,\qquad C_{\mathrm{Hilb}}^{(6)}\le1.499<\frac32 .
+$$
+
+前两个界改进 [@thm-appe-hilbert-reversal-four-separation] 与 [@thm-appe-hilbert-reversal-five-separation] 中的 $259/200$ 与 $\sqrt{10275/4576}$。[@thm-appe-chordal-exact-hilbert-simplex] 取 $k=m-1$ 给出下界 $\sqrt{2-2/(m-1)}$，向下取整后依次为 $1.1547$、$1.2247$、$1.2649$。
+
+证明。预算为零时增益可以精确积分，故设预算为 $1$。固定 $m$ 与下表中的常数。
+
+| $m$ | $R$ | $(\gamma_3,\kappa_3)$ | $(\gamma_4,\kappa_4)$ | $(\gamma_5,\kappa_5)$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $4$ | $1.231$ | $(0.769,\,3.778)$ | | |
+| $5$ | $1.383$ | $(0.541,\,5.196)$ | $(0.688,\,9.037)$ | |
+| $6$ | $1.499$ | $(0.604,\,6.141)$ | $(0.565,\,11.212)$ | $(0.506,\,17.249)$ |
+
+对有 $s\ge3$ 个顶点、残差为 $x_{ij}$ 的团 $Q$，令
+
+$$
+\mathcal E(Q)=\sum_{\{i,j\}\subseteq Q}\|x_{ij}\|^2-\gamma_s\sum_{\{i,j,k\}\subseteq Q}\|x_{ij}+x_{jk}+x_{ki}\|^2 .
+$$
+
+沿完全消去序逆向插入顶点，并保持两条性质：每个残差的范数至多为 $R$；每个大小为 $3\le s\le m-1$ 的团满足 $\mathcal E(Q)\le\kappa_s$。新顶点没有旧邻点时无需条件。否则设它的旧邻点为 $1,\dots,n$，$1\le n\le m-1$，$c_i$ 是从 $i$ 到新顶点的增益与 $i$ 处的势之和。新残差是 $c_i-p$，环量 $x_{ij}+c_j-c_i$ 与 $p$ 无关。对非空的 $S\subseteq\{1,\dots,n\}$，$\lvert S\rvert\le m-2$，若 $S=\{i\}$，令 $F_S(p)=\|c_i-p\|^2-R^2$；否则令 $F_S(p)$ 为 $S$ 连同新顶点的能量 $\mathcal E$ 减去 $\kappa_{\lvert S\rvert+1}$。我们要找 $p$ 使全部 $F_S(p)\le0$。$n=1$ 时取 $p=c_1$ 即可。
+
+假设没有这样的 $p$。每个 $F_S$ 都是 $\lvert S\rvert\,\|p\|^2$ 加上 $p$ 的仿射函数，所以它们的最大值在数据张成的空间上是强制的凸函数，在某个 $p_*$ 处取到正的最小值。在该点，$0$ 是各起作用函数的梯度的凸组合。由此得到权 $z_S\ge0$，使 $\sum_Sz_SF_S(p)>0$ 对每个 $p$ 成立，再归一化为 $\sum_Sz_S\lvert S\rvert=1$。令 $w_i=\sum_{S\ni i}z_S$，则 $\sum_iw_i=1$。全部条件在旧顶点重新编号下不变，故可设 $w_1\ge\cdots\ge w_n$。这些 $w$ 组成一个单纯形，计算把它逐次二分成有限个小单纯形。
+
+对顶点为 $w^1,\dots,w^n$ 的每个小单纯形，证书给出满足 $\sum_iw^0_i=1$ 的有理点 $w^0$，以及 $n$ 个函数 $Y_i$。每个 $Y_i$ 是一个常数加上关于残差 $x_{ij}$ 与差 $c_i-c_1$ 的二次型。记 $m_0=\sum_iw^0_ic_i$，一切合法数据都满足
+
+$$
+F_S(m_0)\le\sum_{i\in S}Y_i\quad(\text{每个 }S),\qquad \sum_iw^v_iY_i\le0\quad(v=1,\dots,n).
+$$
+
+若 $w$ 落在这个小单纯形中，它就是各 $w^v$ 的凸组合，于是 $\sum_Sz_SF_S(m_0)\le\sum_Sz_S\sum_{i\in S}Y_i=\sum_iw_iY_i\le0$，与 $p=m_0$ 处为正矛盾。所以合格的 $p$ 存在，归纳得以继续。
+
+上面每个不等式的证书是一组非负乘子，分别对应旧条件 $\|x_{ij}\|^2\le R^2$、$\mathcal E(Q)\le\kappa_s$ 与环量范数平方的上界 $1$。取不等式的右边减左边，再减去这些条件的余量与相应乘子之积，剩下一个非负常数加一个半正定二次型，后者对任何内积空间中的向量都非负。小单纯形的个数如下。
+
+| $m$ | $n=2$ | $n=3$ | $n=4$ | $n=5$ |
+| :--- | ---: | ---: | ---: | ---: |
+| $4$ | $2$ | $49$ |  |  |
+| $5$ | $1$ | $5$ | $87$ |  |
+| $6$ | $1$ | $2$ | $6$ | $94$ |
+
+两个不共用代码的程序用精确的整数运算检查了全部乘子、半正定性与二分过程。一个直接组装系数矩阵，从中减去一个整数三角矩阵与其转置的乘积，检查差是对角占优的。另一个在整数构形上求二次型的值，用极化还原矩阵，再经整数三角合同变换来检验。三个上界只依赖上面的论证与这次计算，不使用冻结定理。
 
 [global-certificate]: https://github.com/the-omega-institute/trureturing/blob/8cb826a0a80a9e3bff77cd9126e1c3314d23e974/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertGlobalSubJungCertificate.lean#L72
 [unit-budget]: https://github.com/the-omega-institute/trureturing/blob/8cb826a0a80a9e3bff77cd9126e1c3314d23e974/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertGlobalSubJungFinite.lean#L701

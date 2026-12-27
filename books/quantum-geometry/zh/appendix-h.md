@@ -112,7 +112,7 @@ $$
 
 1. **极小忠实记忆**：取 $M_1 = \{s_0, s_1, s_2\}$，令 $r_1(0_L) = r_1(0_R) = s_0$、$r_1(1) = s_1$、$r_1(2) = s_2$。读出与更新均因子化，且唯一商映射 $\theta_1 : \operatorname{im}(r_1) \to \operatorname{CompletedState}(F', q')$ 是双射；
 2. **带冗余区分与不可达标签的记忆**：取五元记忆集 $M_2 = \{a_0, b_0, c_1, d_2, u_{\mathrm{idle}}\}$，令 $r_2(0_L) = a_0$、$r_2(0_R) = b_0$、$r_2(1) = c_1$、$r_2(2) = d_2$，诱导更新把 $a_0, b_0 \mapsto c_1 \mapsto d_2 \mapsto d_2$ 且 $u_{\mathrm{idle}} \mapsto u_{\mathrm{idle}}$，读出因子将 $a_0, b_0, c_1 \mapsto 0$、$d_2, u_{\mathrm{idle}} \mapsto 1$。此时两条因子化前提依然严格成立！但请注意两点：(i) 标签 $u_{\mathrm{idle}} \notin \operatorname{im}(r_2)$ 从未被底层状态命中，$r_2$ 对 $\theta_2$ 在 $u_{\mathrm{idle}}$ 处的取值毫无约束，因此唯一因子映射必须定义在实际像 $\operatorname{im}(r_2) = \{a_0, b_0, c_1, d_2\}$ 上而非整个 $M_2$ 上；(ii) 在 $\operatorname{im}(r_2)$ 上，$\theta_2(a_0) = \theta_2(b_0) = [0_L]$ **不是单射**——因为 $r_2$ 保留了预测无关的冗余区分 $a_0 \neq b_0$，而 $\theta_2$ 恰恰负责把这份冗余折叠到极小预测商上；
-3. **过度粗粒化的失效记忆**：取二元集 $M_3 = \{m_{01}, m_2\}$，令 $r_3(0_L) = r_3(0_R) = r_3(1) = m_{01}$、$r_3(2) = m_2$。虽然当前读出仍可因子化（$m_{01} \mapsto 0,\, m_2 \mapsto 1$），但 $r_3(F'(0_L)) = r_3(1) = m_{01} \neq m_2 = r_3(2) = r_3(F'(1))$，两个同记忆态一步之后走向不同记忆态，违反更新因子化，因而不存在到预测完备商的分解映射。
+3. **过度粗粒化的失效记忆**：取二元集 $M_3 = \{m_{01}, m_2\}$，令 $r_3(0_L) = r_3(0_R) = r_3(1) = m_{01}$、$r_3(2) = m_2$。虽然当前读出仍可因子化（$m_{01} \mapsto 0,\, m_2 \mapsto 1$），但 $r_3(F'(0_L)) = r_3(1) = m_{01} \neq m_2 = r_3(2) = r_3(F'(1))$，两个同记忆态一步之后走向不同记忆态，违反更新因子化。到预测完备商的分解映射在此也不存在，因为 $r_3(0_L) = r_3(1)$，而两者的完整未来轨迹 $(0, 0, 1, \dots)$ 与 $(0, 1, 1, \dots)$ 不同；一般地，这样的分解映射存在当且仅当 $\ker(r) \le \ker(\operatorname{completeItinerary}(F, q))$，两条因子化合起来是它的充分条件而非必要条件。
 
 记实际像 $\operatorname{im}(r) := \{m \in M \mid \exists x \in X,\; r(x) = m\}$，以及伴随满射 $\tilde{r} : X \to \operatorname{im}(r)$（$x \mapsto r(x)$）。定理 [`predictive_memory_minimal_quotient`](lean:D5/S3/ObserverMemory/RefinementClosure/PredictiveMemoryMinimalQuotient.predictive_memory_minimal_quotient) 给出了预测完备商作为一切合法预测记忆共同极小商目标的泛性质：
 
@@ -188,7 +188,7 @@ $$
 在交换加法群 $\operatorname{UniversalSolenoid}$ 上逐点定义 $k_{\alpha\beta}(u) := s_\beta(u) - s_\alpha(u)$、$k_{\beta\gamma}(u) := s_\gamma(u) - s_\beta(u)$ 与 $k_{\alpha\gamma}(u) := s_\gamma(u) - s_\alpha(u)$。由同态保减法得各差映射的投影均为零；群消去律确立加法关系与唯一性；逐点消去中间项 $-s_\beta(u) + s_\beta(u) = 0$ 即得余循环恒等式。完整证明由 Lean 内核检查。
 :::
 
-认识论边界说明：定理中的参数类型 $U$ 完全任意，不附带开覆盖或连续截面假设；隐藏差 $k_{\alpha\beta}(u)$ 是 $\ker(\operatorname{projection})$ 中的相容线程群元（按 $\mathbb{N}_+$ 索引），不能混同于单个实数辐角差。更关键的是，[@thm-apph-hidden-fiber-cocycle] 恰恰说明仅凭同一圆周投影**无法**反推出隐藏螺线管线程，且绝不能宣称任意抽象系统的预测完备商 $\operatorname{CompletedState}(F, q)$ 都会自动同构于泛螺线管。
+认识论边界说明：定理中的参数类型 $U$ 完全任意，不附带开覆盖或连续截面假设；隐藏差 $k_{\alpha\beta}(u)$ 是 $\ker(\operatorname{projection})$ 中的相容线程群元（按 $\mathbb{N}_+$ 索引），不能混同于单个实数辐角差。更关键的是，[@thm-apph-hidden-fiber-cocycle] 只断言同投影提升的差落在 $\ker(\operatorname{projection})$ 中并满足余循环恒等式，仅凭圆周投影**无法**反推出隐藏螺线管线程则是因为这个核非平凡：各 $\operatorname{realFlow}(n)$（$n \in \mathbb{Z}$）投影均为 $0$ 且两两不同（差 $\operatorname{realFlow}(d)$ 为零要求每个 $m$ 都整除 $d$），所以每个线程 $x$ 都与无穷多个 $x + \operatorname{realFlow}(n)$ 同投影（手工推导）；同时绝不能宣称任意抽象系统的预测完备商 $\operatorname{CompletedState}(F, q)$ 都会自动同构于泛螺线管。
 
 ---
 
@@ -332,7 +332,7 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 | [@thm-apph-ledger-recovery-kernel]（[`public_recovery_criterion`](lean:D5/S3/Observer/Agency/PublicRecoveryCriterion.public_recovery_criterion)） | 四个加法群及三个加法群同态 $H, K, L$（不假定交换性、范数或测度） | 值域同态恢复 $\Longleftrightarrow \ker H \le \ker K \Longleftrightarrow K(\ker H) = \{0\}$，且 $K(\ker H \cap \ker L) \le K(\ker H)$ | 严禁宣称任意历史账本必能实现完全恢复（如 [@ex-apph-unified-solenoid] 中 $2k \neq 0$ 仍逃逸），或宣称纯群同态核包含已导出热力学不可逆定律 |
 :::
 
-纵览从首坐标提取（[@thm-apph-current-readout]）、有限状态视界稳定化（[@thm-apph-finite-horizon-stability]）、极小预测商泛分解（[@thm-apph-predictive-minimal-quotient]）到螺线管隐藏纤维余循环（[@thm-apph-hidden-fiber-cocycle]）与历史账本核判据（[@thm-apph-ledger-recovery-kernel]）的五级代数阶梯，“有限观察者认识世界”的精确数学骨架已清晰呈现：在可见预测一侧，商化把一切同未来轨迹的状态无损压缩到极小记忆核上；在隐藏纤维一侧，每一本新增的历史账本都通过子群核交集把盲区向内挤压，而未被账本覆盖的高阶纤维相位则以余循环差的形式诚实地标记着已知与未知的边界。
+纵览从首坐标提取（[@thm-apph-current-readout]）、有限状态视界稳定化（[@thm-apph-finite-horizon-stability]）、极小预测商泛分解（[@thm-apph-predictive-minimal-quotient]）到螺线管隐藏纤维余循环（[@thm-apph-hidden-fiber-cocycle]）与历史账本核判据（[@thm-apph-ledger-recovery-kernel]）的五级代数阶梯，“有限观察者认识世界”的精确数学骨架已清晰呈现：在可见预测一侧，商化把一切同未来轨迹的状态无损压缩到极小记忆核上；在隐藏纤维一侧，每一本新增的历史账本都把盲区子群从 $\ker H$ 换成 $\ker H \cap \ker L$，从不扩大它，并且当且仅当 $\ker H \not\le \ker L$（账本至少分开一对公开读数相同的状态）时使它严格缩小，而未被账本覆盖的高阶纤维相位则以余循环差的形式诚实地标记着已知与未知的边界。
 
 ---
 
@@ -389,7 +389,7 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 长为 $L$ 的偶重字上，旋转的最小多项式与特征多项式都是 $b_L=(x^L+1)/(x+1)$。在 $\mathbb F_2$ 上，$(x+1)^2g_N=(x^2+1)^{N+1}+x^{N+2}+x^N$ 等于 $(x^N+1)(x^{N+2}+1)$，当且仅当 $(x^2+1)^{N+1}=x^{2N+2}+1$，即 $N+1$ 是 $2$ 的幂。所以拆分要求 $N=2^m-1$。
 
-反过来，此时 $N$ 为奇数，$b_N$ 与 $b_{N+2}$ 互素，两条带的直和也由一个向量生成，最小多项式同为 $g_N$，故与 $T$ 共轭；它的阶是互素的 $N$ 与 $N+2$ 之积。
+反过来，此时 $N$ 为奇数，$b_N$ 与 $b_{N+2}$ 互素，两条带的直和也由一个向量生成，最小多项式同为 $g_N$，故与 $T$ 共轭；它的阶是互素的 $N$ 与 $N+2$ 之积。其中“阶整除 $4^m-1$”这一半另有 Lean 验证，用到的只是 $S$ 可逆且 $S^{2^m}=S$（[`transition_pow_eq_one_of_isUnit`](lean:D5/S1/Recurrence/Periodic/SecondOrderCharTwoPeriod.transition_pow_eq_one_of_isUnit)）。
 
 ---
 
@@ -399,7 +399,8 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 - 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
 - 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
-- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种。
+- $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种；
+- 换成 $S=\{1,3\}$ 恰好细分的尺度 $\lambda^3=\lambda^2+1$（$\lambda=1.4655\ldots$，见 [@rem-ch38-exact-refinement-of-nested-grids]），上一条里的常数回到 $1$：对任何 $C<1$，都有 $l$ 与 $0\le a<b<1$，满足 $b\ge\lambda^{-l}$ 与 $\lambda^l(b-a)\ge C$，而第 $0$ 至 $l$ 级都不分开两数。
 
 把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
 
@@ -409,7 +410,37 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 
 *读数串的个数。* 各级读数都随 $x$ 不减，不同的格给出不同的读数串。$[0,1)$ 内部没有第 $0$ 级的格界，第 $l\ge 1$ 级有 $\lfloor\varphi^l\rfloor$ 条，且彼此不重合，所以第 $0$ 至 $N$ 级共有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor$ 种读数串。由 $L_l=\varphi^l+(-1/\varphi)^l$，$l$ 为奇数时 $\lfloor\varphi^l\rfloor=L_l$，$l\ge 2$ 为偶数时 $\lfloor\varphi^l\rfloor=L_l-1$；再用 $\sum_{l=1}^{N}L_l=L_{N+2}-3$ 即得 $L_{N+2}-2-\lfloor N/2\rfloor$。这个数列收录于 OEIS A020956（下标为 $N+1$）。
 
-文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956).
+*换成 $\{1,3\}$ 的尺度。* 设 $\lambda>1$ 满足 $\lambda^3=\lambda^2+1$，记 $u=1/\lambda$，则 $u^3=1-u$。多项式 $z^3+z-1$ 没有有理根，所以 $1,u,u^2$ 在 $\mathbb{Q}$ 上线性无关。和黄金情形一样，把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便是 $X=\{m\lambda^t: m\ge1,\ t\ge0\}$ 中小于 $\lambda^l$ 的点。只需证明：对任何 $0<\varepsilon<u^2$，有任意大的整数 $n$，使 $(n+\varepsilon,n+1)$ 里没有 $X$ 的点。这时取 $l$ 使 $\lambda^l>n+1$，再取 $a=(n+\varepsilon)/\lambda^l$ 与 $b=(n+1-\varepsilon)/\lambda^l$，两数在第 $0$ 至 $l$ 级都同格，而 $\lambda^l(b-a)=1-2\varepsilon$。下面 $\{\cdot\}$ 表示小数部分。
+
+*各级的判别。* 写 $u^t=a_t+b_tu+c_tu^2$，$a_t,b_t,c_t$ 为整数。由 $u^3=1-u$ 得 $(a_{t+1},b_{t+1},c_{t+1})=(c_t,\ a_t-c_t,\ b_t)$，于是 $t=2,\dots,8$ 时 $(b_t,c_t)$ 依次为 $(0,1)$、$(-1,0)$、$(1,-1)$、$(1,1)$、$(-2,1)$、$(0,-2)$、$(3,0)$，$t\le 8$ 时 $c_t=0$ 的只有 $t=0,1,3,8$。对整数 $n\ge1$ 记 $x=\{nu\}$、$y=\{nu^2\}$，则 $nu^t$ 与 $b_tx+c_ty$ 相差一个整数。设 $t\ge1$。$(n,n+1)$ 内有 $\lambda^t$ 的倍数，当且仅当有整数 $m$ 满足 $nu^t<m<nu^t+u^t$，也就是 $\{nu^t\}>1-u^t$；这样的倍数至多一个，到 $n$ 的距离是 $\lambda^t(1-\{nu^t\})$。
+
+*引理：$c_t=0$ 当且仅当 $t\in\{0,1,3,8\}$。* 由 $u^8=-2+3u=1+3(u-1)$ 得 $u^{r+8s}=\sum_{k}\binom{s}{k}3^k\,u^r(u-1)^k$。记 $d_{r,k}$ 为 $u^r(u-1)^k$ 按 $1,u,u^2$ 展开时 $u^2$ 的系数，则 $c_{r+8s}=\sum_k\binom{s}{k}3^kd_{r,k}$，特别地 $c_{r+8s}\equiv c_r\pmod 3$。$r=2,4,5,6,7$ 时 $c_r=1,-1,1,1,-2$ 不被 $3$ 整除，$c_{r+8s}\ne0$。$r=1,3$ 时 $d_{r,0}=0$，$d_{1,1}=1$，$d_{3,1}=-1$；用 $\binom{s}{k}=\frac{s}{k}\binom{s-1}{k-1}$ 得
+
+$$
+c_{r+8s}=3s\Bigl[d_{r,1}+\sum_{k\ge2}\frac{3^{k-1}}{k}\binom{s-1}{k-1}d_{r,k}\Bigr].
+$$
+
+$k\ge2$ 时 $3^{k-1}/k$ 写成既约分数，分子被 $3$ 整除而分母不被 $3$ 整除，所以 $s\ge1$ 时方括号里是 $\pm1$ 加上一个这样的有理数，不为零：$c_{r+8s}$ 只在 $s=0$ 时为零。$r=0$ 时 $d_{0,0}=d_{0,1}=0$，$d_{0,2}=1$，又由 $(u-1)^3=2u-3u^2$ 得 $d_{0,3}=-3$；用 $\binom{s}{k}=\frac{s(s-1)}{k(k-1)}\binom{s-2}{k-2}$ 得
+
+$$
+c_{8s}=\frac{9s(s-1)}{2}\Bigl[1-3(s-2)+\sum_{k\ge4}\frac{2\cdot3^{k-2}}{k(k-1)}\binom{s-2}{k-2}d_{0,k}\Bigr].
+$$
+
+$k\ge4$ 时 $\frac{2\cdot3^{k-2}}{k(k-1)}$ 的既约分子同样被 $3$ 整除、分母不被 $3$ 整除，所以 $s\ge2$ 时方括号不为零：$c_{8s}$ 只在 $s=0,1$ 时为零。
+
+*左端只留一条格界。* 记 $\delta=\varepsilon u^3$，则 $\delta<u^5$。设整数 $n$ 满足 $0<x<\delta$。第 $1$ 级：$\{nu\}=x<u^3=1-u$，格内没有 $\lambda$ 的倍数。第 $3$ 级：$\{nu^3\}=\{n-nu\}=1-x>1-u^3$，格内有一个 $\lambda^3$ 的倍数，离 $n$ 为 $\lambda^3x<\varepsilon$。第 $8$ 级：$\{nu^8\}=\{3x\}=3x<3u^3=1-u^8$，没有。其余各级 $t\ge2$ 都有 $c_t\ne0$。在带 $\{(x,y)\in[0,1)^2: 0<x<\delta\}$ 上，记 $W_t$ 为满足 $\{b_tx+c_ty\}>1-u^t$ 的点集。固定 $x$ 时，$y\mapsto\{c_ty+b_tx\}$ 保持圆周上的长度，所以 $W_t$ 在这个 $x$ 处的截口长为 $u^t$。$W_2$ 的截口是 $(1-u^2,1)$。$W_5$ 的截口 $(1-u^5-x,\,1-x)$ 落在其中，因为 $x<u^3=u^2-u^5$；$W_6$ 的截口由 $\{y-2x\}>1-u^6$ 给出，除落在 $[0,2x)$ 里的一段外也落在其中。于是带上不属于任何 $W_t$（$t\ge2$，$t\ne3,8$）的点集 $G$，在 $x$ 处的截口长至少为
+
+$$
+1-u^2-2x-u^4-u^7-\sum_{t\ge9}u^t=u^5-2x .
+$$
+
+这里 $\sum_{t\ge9}u^t=u^9/(1-u)=u^6$，而把各次幂用 $u^3=1-u$ 化到 $1,u,u^2$，即得 $1-u^2-u^4-u^6-u^7=u^5$。所以 $G$ 的面积至少为 $\delta(u^5-\delta)>0$。
+
+*取出整数。* 只用 $t<T$ 的 $W_t$ 定义的点集 $G_T\supseteq G$ 是有限个多边形的并。$1,u,u^2$ 线性无关，按 Weyl（1916）的均匀分布定理，点 $(\{nu\},\{nu^2\})$ 在 $[0,1)^2$ 中均匀分布，所以 $n\le N$ 中落进 $G_T$ 的至少有 $\bigl(\delta(u^5-\delta)-o(1)\bigr)N$ 个。另一方面，每个不超过 $N+1$ 的 $m\lambda^t$ 至多落在一格里，所以 $n\le N$ 中格内有某条 $t\ge T$ 级格界的，至多 $\sum_{t\ge T}(N+1)u^t=(N+1)u^{T-3}$ 个。取 $T$ 使 $u^{T-3}<\delta(u^5-\delta)/2$，则随 $N$ 增大，有越来越多的 $n$ 同时满足 $0<x<\delta$，且格内除那个 $\lambda^3$ 的倍数外没有别的格界。对这样的 $n$，$(n+\varepsilon,n+1)$ 里没有 $X$ 的点，结论得证。例如 $(894,895)$ 里只有 $284\lambda^3=894.0033\ldots$ 一条格界，$(41653,41654)$ 里只有 $13232\lambda^3=41653.00004\ldots$ 一条（计算机辅助的证明：两个不共用代码的程序用有理数区间逐级判别）。
+
+*其余尺度。* 尺度是 $\varphi$ 的 $g$ 次方根时（$S=\{g,2g\}$），格界包含黄金情形的全部格界，所以常数不超过 $\varphi^2/3$；是否相等未定。其余恰好细分的尺度，常数是多少未定。
+
+文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956). Weyl, H. 1916. “Über die Gleichverteilung von Zahlen mod. Eins.” *Mathematische Annalen* 77 (3): 313–352. [doi:10.1007/BF01475864](https://doi.org/10.1007/BF01475864).
 
 ## H.11 旋转不变扩散的自主投影与平衡律分类 {#sec-appendix-h-autonomous-projection}
 

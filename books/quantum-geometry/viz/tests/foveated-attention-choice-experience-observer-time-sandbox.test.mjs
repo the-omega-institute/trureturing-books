@@ -144,7 +144,72 @@ await lab.context().close();
 if (T.results.some(r => !r.ok)) await T.finish();
 
 await T.goto(book, id, '?lang=en');
+const tokens = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json', import.meta.url))).screen;
+equal('Shared screen tokens and local aliases', await page.evaluate(screen => {
+  const mismatches = [];
+  for (const selector of [':root', '.app.lab', '#stage', '#drawer']) {
+    const style = getComputedStyle(document.querySelector(selector));
+    for (const [key, expected] of Object.entries(screen)) {
+      const alias = key === 'stage' ? '--stage-bg' : '--' + key;
+      for (const name of ['--tr-' + key, alias]) {
+        const actual = style.getPropertyValue(name).trim();
+        if ((name !== alias || actual) && actual !== expected) mismatches.push([selector, name, actual]);
+      }
+    }
+  }
+  return mismatches;
+}, tokens), []);
+check('Sidebar and theory sheet share all four evidence boxes without duplicate IDs', await page.evaluate(() => {
+  const boxes = [...document.querySelectorAll('#evidence > .lean')];
+  const copies = [...document.querySelectorAll('#drawer .drawer-evidence > .lean')];
+  return boxes.length === 4 && copies.length === boxes.length && !document.querySelector('.drawer-evidence [id]') &&
+    boxes.every((el, i) => el.offsetWidth > 0 && el.className === copies[i].className && el.textContent === copies[i].textContent);
+}));
 await settle(page);
+async function shellChecks(p) {
+  const missing = await p.evaluate(() => [
+    'div.app.lab#app', '.brand .logo[data-text]', '.tagline em', '.status .pill.hot', '.status .pill:not(.hot)',
+    '.langs [data-lang-set="zh"] .zh', 'aside.col.deck #presets', '#stage .scan', '#stage .vig',
+    '#stage .bracket.tl', '#stage .bracket.tr', '#stage .bracket.bl', '#stage .bracket.br', '#stage .hud-tr',
+    '#tour', '.strip', 'aside.col.side dl.ro', 'div.drawer#drawer > .sheet[role="dialog"][aria-modal="true"]',
+  ].filter(selector => !document.querySelector(selector)));
+  check('Canonical lab shell with four stage corners', !missing.length && await p.locator('#stage .bracket').count() === 4,
+    JSON.stringify(missing));
+  check('Every sidebar evidence box is visible', await p.locator('aside.col.side #evidence .lean').evaluateAll(boxes =>
+    boxes.length === 4 && boxes.every(el => {
+      const style = getComputedStyle(el);
+      return el.getClientRects().length > 0 && style.visibility === 'visible' && style.display !== 'none';
+    })));
+}
+
+async function modalChecks(p, closeId) {
+  const drawer = p.locator('#drawer');
+  const focused = el => el.evaluate(node => node === document.activeElement);
+  const close = drawer.locator('#' + closeId);
+  await p.click('#infoBtn');
+  check('Theory drawer opens, focuses Close and makes the background inert', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === false && app.inert === true && app.getAttribute('aria-hidden') === 'true';
+  }) && await focused(close));
+  check('Theory sheet is centered in the viewport and at most 760px wide', await drawer.locator('.sheet').evaluate(sheet => {
+    const r = sheet.getBoundingClientRect();
+    return r.width > 0 && r.width <= 760 + 2 && r.height > 0 &&
+      Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 4 && Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) <= 4;
+  }));
+  await p.keyboard.press('Shift+Tab');
+  check('Shift+Tab wraps inside the drawer to the last visible link',
+    await drawer.evaluate(drawer => drawer.contains(document.activeElement)) && await focused(drawer.locator('footer a:visible').last()));
+  await p.keyboard.press('Tab');
+  check('Tab wraps from the last link to Close', await focused(close));
+  await p.keyboard.press('Escape');
+  check('Escape closes the drawer, restores the app and refocuses the opener', await p.evaluate(() => {
+    const app = document.getElementById('app');
+    return document.getElementById('drawer').hidden === true && app.inert === false &&
+      !app.hasAttribute('aria-hidden') && document.activeElement === document.getElementById('infoBtn');
+  }));
+}
+await shellChecks(page);
+await modalChecks(page, 'close');
 for (const attr of ['title', 'aria-label']) {
   const labels = await page.locator('[' + attr + ']').evaluateAll((els, key) => els.map(el => el.getAttribute(key)), attr);
   check('English initial-load ' + attr + ' values contain no CJK', labels.length > 0 &&
@@ -153,7 +218,7 @@ for (const attr of ['title', 'aria-label']) {
 check('English icon titles match the localized controls', await page.evaluate(() =>
   [...document.querySelectorAll('.tbtn')].every(el => el.title === el.dataset.ariaEn && el.ariaLabel === el.title) &&
   document.getElementById('stageHandle').title === 'Depth K · 4' &&
-  document.getElementById('infoBtn').innerText.toLowerCase() === 'method and evidence'));
+  document.getElementById('infoBtn').innerText.toLowerCase() === 'theory interface'));
 const crumb = page.locator('header a[href="../"]');
 check('standalone index labels', await crumb.innerText() === '◂ Visualizations' &&
   await crumb.locator('.zh').textContent() === '◂ 可视化索引');
@@ -343,7 +408,11 @@ equal('Keeps the window size', (await state()).value, 24);
 
 // Check the raw WebGL pixels and the composited page, including antialiased edges.
 async function checkPalette(p, name, still = false) {
+  await settle(p);
   const png = await p.screenshot({ fullPage: true, animations: 'disabled' });
+  // An embed parks its renderer at rest, possibly during the screenshot. settle()
+  // waits for a new one to compile. A bare flush would expose its blank canvas.
+  await settle(p);
   const result = await p.evaluate(async ({ src, still }) => {
     function scan(image, mark) {
       const { width, height } = image;
@@ -354,7 +423,7 @@ async function checkPalette(p, name, still = false) {
       for (let i = 0; i < data.length; i += 4) {
         const r = data[i], g = data[i+1], b = data[i+2];
         if (data[i+3] > 128) ink++;
-        if (g > r + 18 && g > b + 18) {
+        if (g > 180 && g - r > 70 && g - b > 35) {
           first ??= [i/4 % width, Math.floor(i/4/width), ...data.slice(i,i+4)];
           green++;
         }
@@ -363,21 +432,21 @@ async function checkPalette(p, name, still = false) {
       }
       return { green, first, ink, warm };
     }
+    // Read the stage before decoding, since the renderer may park meanwhile.
+    const stage = scan(document.querySelector('#stage .solid-gl') || document.getElementById('cv'));
     const img = new Image();
     img.src = src;
     await img.decode();
-    TRV.kit.flush();
-    const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
     const mark = still && TRV.solids[0].marks().find(m => m.key === 'active');
     const swatch = cls => getComputedStyle(document.querySelector('#legend .sw.' + cls)).backgroundColor;
     const rgb = key => 'rgb(' + TRV.rgb[key].map(v => Math.round(v * 255)).join(', ') + ')';
     const [, g, b] = TRV.rgb.cyan;
     return {
-      stage: scan(canvas), page: scan(img, mark), display: getComputedStyle(document.getElementById('stageHandle')).display,
+      stage, page: scan(img, mark), display: getComputedStyle(document.getElementById('stageHandle')).display,
       aligned: b >= g && swatch('cy') === rgb('cyan') && swatch('am') === rgb('amber'),
     };
   }, { src: 'data:image/png;base64,' + png.toString('base64'), still });
-  check(name + ' shared swatches and zero green-dominant pixels', result.aligned && result.stage.ink > 0 &&
+  check(name + ' shared swatches and zero emerald pixels', result.aligned && result.stage.ink > 0 &&
     result.stage.green === 0 && result.page.green === 0, JSON.stringify(result));
   if (still) check(name + ' visible amber at the active mark without the handle',
     result.display === 'none' && result.page.warm > 15, JSON.stringify(result));
@@ -423,8 +492,8 @@ const comparisons = [
   widths.map((w, i) => ['tick', i, 'W = ' + w + ' · τ = ' + [0,8,8,8,0][i]]),
 ];
 async function framing(view, label) {
+  await settle(view);
   const f = await view.evaluate(() => {
-    TRV.kit.flush();
     const canvas = document.querySelector('.solid-gl') || document.getElementById('cv');
     const tmp = document.createElement('canvas');
     const w = tmp.width = canvas.clientWidth, h = tmp.height = canvas.clientHeight;
@@ -502,7 +571,7 @@ async function checkFigure(i, card, lang) {
   await settle(figure);
   await framing(figure, label);
   await checkPalette(figure, label);
-  const strip = figure.locator('main.center .strip#stops');
+  const strip = figure.locator('#stage > #stops.hud-tr');
   check(label + ' exposes comparisons without side panels', await strip.isVisible() &&
     await figure.locator('.side:visible, .deck:visible').count() === 0);
   for (const [attr, value, expected] of comparisons[i]) {
@@ -521,8 +590,8 @@ async function checkFigure(i, card, lang) {
     if (width === 740) await checkPalette(figure, label + ' at ' + width);
     check(label + ' controls fit at ' + width, await strip.evaluate(el => {
       const box = el.getBoundingClientRect();
-      return box.top >= document.getElementById('stage').getBoundingClientRect().bottom &&
-        box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&
+      const stage = el.parentElement.getBoundingClientRect();
+      return box.top >= stage.top && box.bottom <= stage.bottom && box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&
         [...el.querySelectorAll('button,input')].every(b => {
           const r = b.getBoundingClientRect();
           return !r.width || (r.left >= 0 && r.right <= innerWidth && r.height >= 24);

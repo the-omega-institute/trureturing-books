@@ -735,8 +735,14 @@ At contact the separation is positive. The radical correction begins above degre
 
 The formula gives the coefficient for the expansion along the fixed above-contact ray, including the cancelling ray.
 
-::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray"}
-Certify the finite sum in [@thm-app-m-nyman-cutoff-coefficient-series] to decide whether $95<B_0(\lambda_*)<96$, where $\lambda_*$ is the slope that cancels the linear term.
+::: {.remark #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray"}
+**Interval evaluation (`NUM`).** Evaluate the finite sum in [@thm-app-m-nyman-cutoff-coefficient-series] at $\lambda=\lambda_*$, the slope that cancels the linear term. Interval arithmetic (outward rounding after every operation; the enclosure of the radial root comes from a sign change of the radial numerator at the two endpoints) gives
+
+$$
+3.668826<\lambda_*<3.668827,\qquad 95.60426<B_0(\lambda_*)<95.60428,
+$$
+
+so $95<B_0(\lambda_*)<96$ holds. The evaluation rebuilds each Taylor coefficient from the definitions of the frozen declarations and was run outside the repositories; a second, independently written program does not use the coefficient formulas, evaluates the original integral directly and fits the quadratic coefficient, and agrees to seven significant digits. This verdict is not formalized and is not counted as Lean-verified.
 :::
 
 ## The deficit before saturation
