@@ -202,7 +202,15 @@ Necessity follows from preservation of agreement on an axis. For the converse, e
 - [Without the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_without_route), each axis can read only itself. Codes $0$ and $16$ agree on input axis $0$. The cycle takes input axis $2$ to output axis $0$, where the two words then differ.
 - [With the exchange $T_{01}$ of axes 0 and 1 on both halves replacing the cycle](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange), axis $2$ remains isolated. Codes $0$ and $4$ agree on input axis $2$. The cycle takes input axis $1$ to output axis $2$, where the two words then differ.
 
-The first three witnesses rule out implementing every word function after any single deletion. Showing that the complete set represents every finite-arity word function requires a separate construction.
+::: {.theorem #thm-ch38-axis-routing-completeness title="Completeness at every finite arity with cyclic axis routing" lean="D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness.representable_with_cycle"}
+Let $W=(\mathbb F_4^2)^3$ and let $P(x_0,x_1,x_2)=(x_2,x_0,x_1)$ act on the axes in both halves. For every finite $n\ge 0$ and every function $f:W^n\to W$, with arbitrary fixed word literals there is one finite term using $\star$, $R$ and $P$ that computes $f$ on every assignment.
+:::
+
+::: proof
+Expand input $u_j$ into $P^r(u_j)$ for $r=0,1,2$, giving $3n$ temporary inputs. For output axis $k$, let $v$ be a temporary assignment and define the $i$-th axis pair of $D_k(v)_j$ to be the $k$-th axis pair of $v_{k-i,j}$, with axis indices taken modulo $3$. This reconstruction reads only axis $k$, and on the actual expanded assignment $v_{r,j}=P^r(u_j)$ it gives $D_k(v)=u$. Define the $k$-th output axis pair of the expanded function to be the $k$-th axis pair of $f(D_k(v))$. It is axiswise local on the entire expanded input domain. [Axiswise completeness](#thm-ch38-axis-term-completeness) therefore supplies a term using only $\star$, $R$ and fixed literals. Substitute the corresponding $P^r(u_j)$ for each temporary variable. For $n=0$, the empty input family has a single value and the output word is a fixed literal. The full proof is checked by the Lean kernel.
+:::
+
+Together with the three deletion witnesses above, $\{\star,R,P\}$ is a minimal complete primitive set with arbitrary fixed literals. The exchange $T_{01}$ leaves axis $2$ isolated, so replacing $P$ by that exchange cannot implement all functions. Completeness here quantifies fixed word functions of finite arity. Tape growth, scheduling and machine universality are separate questions considered in §38.59.
 
 The six-state machine provides a concrete test with its two-word instruction table. Keep the original codes for the input state and symbol words. Let $q=0,\ldots,5$ and $s=0,\ldots,3$, with symbols blank, bit 0, bit 1 and separator in that order. A row counts only when both complete output words agree with the next-state word and the operation word. The halt row $(5,0)$ returns $(0,13)$.
 

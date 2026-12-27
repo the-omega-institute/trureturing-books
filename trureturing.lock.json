@@ -41865,6 +41865,71 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_circuits": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.codec_circuits",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 126,
+      "signature": "theorem codec_circuits (n : Fin 16) : affineCode (encodeCircuit (affineCode.symm (raw n))) = encode n ∧ affineCode (decodeCircuit (affineCode.symm (encode n))) = raw n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_requires_exchange": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.codec_requires_exchange",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 134,
+      "signature": "theorem codec_requires_exchange (t : AxisTermLocality.WordTerm Unit) : (¬ ∀ n : Fin 16, t.eval (fun _ => affineCode.symm (raw n)) = affineCode.symm (encode n)) ∧ (¬ ∀ n : Fin 16, t.eval (fun _ => affineCode.symm (encode n)) = affineCode.symm (raw n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.decode_eq_some_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.decode_eq_some_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 31,
+      "signature": "theorem decode_eq_some_iff (w : Word) (n : Fin 16) : decode w = some n ↔ encode n = w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.lookup_correct": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.lookup_correct",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 227,
+      "signature": "theorem lookup_correct (q : Fin 6) (s : Fin 4) : some (lookup q s) = recodeWords (referenceWords q s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness.representable_with_cycle": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingCompleteness.representable_with_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:fdbb4d8a4bcc339023f212c805571e142c21becdbb9a9bdfd24cb6ea1542e5fd",
+      "line": 110,
+      "signature": "theorem representable_with_cycle (n : Nat) (f : (Fin n → Affine) → Affine) : ∃ t : Term (Fin n), ∀ u, t.eval cycleAxes u = f u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm.cycle_not_represented_with_first_two_exchange": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingTerm",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingTerm.cycle_not_represented_with_first_two_exchange",
