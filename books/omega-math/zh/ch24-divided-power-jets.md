@@ -31,26 +31,28 @@ $$
 
 乘法规则只含加法和乘法，没有任何除法，所以换系数环时不需要改动一个字。
 
-::: {.remark #rem-om-appd-jet-ring title="任意交换环上的二阶射流环（手工推导）"}
+::: {.remark #rem-om-appd-jet-ring title="任意交换环上的二阶射流环"}
 设 $R$ 为含幺交换环。[@def-om-appd-second-order-jets] 的加法与乘法使 $\mathcal{J}_2(R)$ 成为含幺交换环，零元为 $(0,0,0)$，单位元为 $(1,0,0)$，并且
 
 $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
 
-这个环就是截断多项式环：保持 $R$ 的元素不动并把 $T$ 送到 $\eta$，给出环同构
+以上由 Lean 验证（[`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws)，两端公理记录都是 `[]`）；同一声明还说明，两个常数作为射流相等，当且仅当它们在 $R$ 中相等。
+
+这个环就是截断多项式环：保持 $R$ 的元素不动并把 $T$ 送到 $\eta$，给出环同构（手工推导）
 
 $$
 R[T]/(T^3)\;\cong\;\mathcal{J}_2(R).
 $$
 
-理由如下。考虑只留前三个系数的映射
+同构的理由如下。考虑只留前三个系数的映射
 
 $$
 \pi\colon R[T]\to\mathcal{J}_2(R),\qquad \pi\Bigl(\sum_kc_kT^k\Bigr)=(c_0,c_1,c_2).
 $$
 
-它保持加法，是满射，且 $\pi(1)=(1,0,0)$。两个多项式之积的第 $n$ 个系数是 $\sum_{i+j=n}c_id_j$；当 $n\le2$ 时只用到双方的前三个系数，写出来正是定义中的三格，所以 $\pi(fg)=\pi(f)\pi(g)$。$R[T]$ 中的结合律、交换律、分配律与单位律都是等式，任取三元组的原像，把等式用 $\pi$ 送过来，便在 $\mathcal{J}_2(R)$ 中逐条成立。
+它保持加法，是满射，且 $\pi(1)=(1,0,0)$。两个多项式之积的第 $n$ 个系数是 $\sum_{i+j=n}c_id_j$；当 $n\le2$ 时只用到双方的前三个系数，写出来正是定义中的三格，所以 $\pi(fg)=\pi(f)\pi(g)$。环律也由此看得清楚：$R[T]$ 中的结合律、交换律、分配律与单位律都是等式，任取三元组的原像，把等式用 $\pi$ 送过来，便在 $\mathcal{J}_2(R)$ 中逐条成立。
 
 $\pi$ 的核由 $c_0=c_1=c_2=0$ 的多项式组成，它们恰是 $T^3$ 的倍式，即 $\ker\pi=(T^3)$；由环同态基本定理得到所述同构。最后，$\pi(T)=\eta$ 给出 $\eta^3=\pi(T^3)=0$，对 $a_0+a_1T+a_2T^2$ 取像给出第二个等式。
 :::
@@ -273,14 +275,14 @@ $$
 
 多项式只需要加法和乘法。遇到分式，除法才第一次真正出现，而且全部集中在常数项上。
 
-::: {.remark #rem-om-appd-jet-inverse title="二阶射流的可逆判据与求逆公式（手工推导）"}
+::: {.remark #rem-om-appd-jet-inverse title="二阶射流的可逆判据与求逆公式"}
 设 $R$ 为含幺交换环，$b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$。则 $b$ 可逆当且仅当 $b_0$ 在 $R$ 中可逆；此时逆元唯一，为
 
 $$
 b^{-1}=b_0^{-1}\Bigl(1-b_0^{-1}b_1\,\eta+\bigl(b_0^{-2}b_1^2-b_0^{-1}b_2\bigr)\eta^2\Bigr).
 $$
 
-理由如下。若 $bc=1$，比较常数项得 $b_0c_0=1$，故 $b_0$ 可逆。反过来设 $b_0$ 可逆，提出 $b_0$，写 $b=b_0(1+u)$，其中
+这由 Lean 验证（[`jet_inverse_criterion`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_inverse_criterion)，两端公理记录都是 `[]`）。理由如下。若 $bc=1$，比较常数项得 $b_0c_0=1$，故 $b_0$ 可逆。反过来设 $b_0$ 可逆，提出 $b_0$，写 $b=b_0(1+u)$，其中
 
 $$
 u=b_0^{-1}b_1\,\eta+b_0^{-1}b_2\,\eta^2,\qquad u^2=b_0^{-2}b_1^2\,\eta^2,\qquad u^3=0 .
@@ -289,9 +291,9 @@ $$
 于是 $(1+u)(1-u+u^2)=1+u^3=1$，所以 $b_0^{-1}(1-u+u^2)$ 是 $b$ 的逆元；代入 $u$ 与 $u^2$ 即得公式。交换环中的逆元唯一。
 :::
 
-$R=\mathbb{Q}$ 时，[@thm-ch07-jet2-algebra-and-chain] 的第二款（[`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)）已经在三系数有限、常数项非零的条件下给出了这个右逆（那里的有理数载体另含一个“未定义”值，所以要写明有限）。换到一般环，公式一字不改，要改的是判据的写法。域里“非零”与“可逆”是一回事，一般环里必须写“可逆”：在 $\mathbb{Z}$ 上，$2+\eta$ 的常数项非零，却没有整系数逆元。
+$R=\mathbb{Q}$ 时，[@thm-ch07-jet2-algebra-and-chain] 的第二款（[`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)）已经在三系数有限、常数项非零的条件下给出了这个右逆（那里的有理数载体另含一个“未定义”值，所以要写明有限）。换到一般环，公式一字不改，要改的是判据的写法。域里“非零”与“可逆”是一回事，一般环里必须写“可逆”：在 $\mathbb{Z}$ 上，射流可逆当且仅当常数项是 $1$ 或 $-1$（[`integer_jet_inverse_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.integer_jet_inverse_iff)，严格端公理为 `[]`，官方端记有 `propext`），所以 $2+\eta$ 的常数项非零，却没有整系数逆元。
 
-有理式随之有了精确的读数（手工推导）。设 $A,B\in R[X]$，且 $B(x)$ 在 $R$ 中可逆。记 $A(x+\eta)=(a_0,a_1,a_2)$、$B(x+\eta)=(b_0,b_1,b_2)$，则 $f=A/B$ 的射流是 $A(x+\eta)\,B(x+\eta)^{-1}$，三个分量为
+有理式随之有了精确的读数。设 $A,B\in R[X]$，且 $B(x)$ 在 $R$ 中可逆。记 $A(x+\eta)=(a_0,a_1,a_2)$、$B(x+\eta)=(b_0,b_1,b_2)$，则 $f=A/B$ 的射流是 $A(x+\eta)\,B(x+\eta)^{-1}$，三个分量为
 
 $$
 f_0=b_0^{-1}a_0,\qquad
@@ -299,7 +301,7 @@ f_1=b_0^{-1}(a_1-f_0b_1),\qquad
 f_2=b_0^{-1}(a_2-f_1b_1-f_0b_2).
 $$
 
-整个过程只求了一次逆，就是标量 $b_0^{-1}$；其余仍是加、减、乘。若 $AB_1=A_1B$ 且两个分母在 $x$ 处都可逆，两种写法给出同一射流，因为 $A(x+\eta)B_1(x+\eta)=A_1(x+\eta)B(x+\eta)$，而两个分母射流都可消去。
+这三格是方程 $B(x+\eta)\,f=A(x+\eta)$ 的唯一解（[`jet_quotient_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_iff)，对任意两条射流成立，只要求分母的常数项可逆）。整个过程只求了一次逆，就是标量 $b_0^{-1}$；其余仍是加、减、乘。分母的常数项都可逆时，两个射流商 $a/b$ 与 $c/d$ 相等，当且仅当 $ad=cb$（[`jet_quotient_eq_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_eq_iff)）。所以若 $AB_1=A_1B$ 且两个分母在 $x$ 处都可逆，两种写法给出同一射流：代入 $x+\eta$ 保持乘法（[@thm-om-appd-jet-taylor]），于是 $A(x+\eta)B_1(x+\eta)=A_1(x+\eta)B(x+\eta)$。两条商的声明在两端的公理记录都是 `[]`。
 
 ::: {.example #ex-om-appd-rational-jet title="一个整数分式与一个四元域逆元（手工推导）"}
 **在 $\mathbb{Z}$ 上。** 取 $f=\dfrac{x^4-3x^2+5x+7}{x^2-3}$，在 $x=2$ 处分母为 $1$，在 $\mathbb{Z}$ 中可逆。分母射流是 $(1,4,1)$，其逆为 $(1,-4,16-1)=(1,-4,15)$。与上文的 $(21,25,21)$ 相乘：
@@ -346,7 +348,7 @@ $$
 ## 24.7 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="适用范围、可计算性与文献归属"}
-**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本章给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，它们建立在 Mathlib 之上，依赖标准三公理；二阶射流环与截断多项式环的同构、可逆判据、计数公式和有理式的读数是本章的手工推导。这是微积分中代数的那一部分，不是整个微积分。
+**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本章给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，它们建立在 Mathlib 之上，依赖标准三公理。二阶射流环的环律、可逆判据与射流商的公式由 [@rem-om-appd-jet-ring]、[@rem-om-appd-jet-inverse] 及其后所引的零公理声明给出；有理式的读数是把商的公式用于两个多项式的射流。二阶射流环与截断多项式环的同构以及计数公式是本章的手工推导。这是微积分中代数的那一部分，不是整个微积分。
 
 **没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本章推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。
 

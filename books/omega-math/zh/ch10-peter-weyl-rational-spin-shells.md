@@ -131,10 +131,10 @@ $$
 
 ## 10.3 偶次切比雪夫多项式 $E_n(\kappa)$：彻底清除全部整数自旋壳的根号 {#sec-ch10-even-chebyshev-kernels}
 
-为什么第二类切比雪夫多项式会从三维三元数流群里自然长出来，而不是我们从教科书里生搬硬套进来的？因为流群的等步反射递推本身就是切比雪夫多项式的母引擎。下面这条已经 Lean 内核验证的等价定理，将四元数三次流群反射与两类切比雪夫多项式彻底锁死为同一件事。它讨论的是实四元数，属于建立在 `Mathlib` 上的经典层，公理记录为 `propext`、`Classical.choice` 和 `Quot.sound`；本节后面的整系数恒等式另有声明，严格端为零公理。
+为什么第二类切比雪夫多项式会从三维三元数流群里自然长出来，而不是我们从教科书里生搬硬套进来的？因为流群的等步反射递推本身就是切比雪夫多项式的母引擎。下面这条已经 Lean 内核验证的等价定理，将四元数三次流群反射与两类切比雪夫多项式彻底锁死为同一件事。它对坐标取自任意交换环的四元数成立，严格端与官方端的公理记录都是 `[]`；取实数坐标便是前文的实单位四元数球面，取有理数坐标则全程只有分数。同一等价式在实四元数上也有建立在 `Mathlib` 上的证明（[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)）。
 
-::: {.theorem #thm-ch10-heap-chebyshev-recurrence title="四元数流群反射递推与切比雪夫多项式的等价性" lean="D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev"}
-设 $x : \mathbb{N} \to \mathbb{H}[\mathbb{R}]$ 为实四元数序列，记首步实内积 $c := \langle x_0, x_1\rangle_{\mathbb{R}}$，并约定 $U_{-1} := 0$。则 $x$ 满足单位归一化与三次流群反射递推
+::: {.theorem #thm-ch10-heap-chebyshev-recurrence title="四元数流群反射递推与切比雪夫多项式的等价性" lean="D5/S3/Quantum/Algebra/Comparison/RingReflectionChebyshev.reflection_iff_chebyshev"}
+设 $\mathcal{A}$ 为任意交换环，$x : \mathbb{N} \to \mathbb{H}(\mathcal{A})$ 为坐标取自 $\mathcal{A}$ 的四元数序列，记首步内积 $c := \langle x_0, x_1\rangle \in \mathcal{A}$，并约定 $U_{-1} := 0$。则 $x$ 满足单位归一化与三次流群反射递推
 
 $$
 \operatorname{normSq}(x_0) = 1, \qquad \operatorname{normSq}(x_1) = 1, \qquad \forall n \in \mathbb{N},\;\; x_{n+2} = x_{n+1}\bar{x}_n x_{n+1},
@@ -143,14 +143,14 @@ $$
 当且仅当对一切 $n \in \mathbb{N}$ 同时成立：
 
 $$
-\operatorname{normSq}(x_n) = 1, \qquad x_{n+1} = U_n(c)\,x_1 - U_{n-1}(c)\,x_0, \qquad \langle x_0, x_n\rangle_{\mathbb{R}} = T_n(c),
+\operatorname{normSq}(x_n) = 1, \qquad x_{n+1} = U_n(c)\,x_1 - U_{n-1}(c)\,x_0, \qquad \langle x_0, x_n\rangle = T_n(c),
 $$
 
-其中 $T_n$ 与 $U_n$ 分别为第一类与第二类整系数切比雪夫多项式。
+其中 $T_n(c)$ 与 $U_n(c)$ 分别为第一类与第二类整系数切比雪夫多项式在 $c$ 处的值。
 :::
 
 ::: {.proof}
-在单位四元数球面上，四元数反射恒等式给出 $u \bar{v} u = 2\langle u, v\rangle_{\mathbb{R}}\,u - \operatorname{normSq}(u)\,v$。正向由归纳法先证相邻步内积恒等于常数 $c$ 且模方恒为 $1$，从而三次非线性流群递推化为二阶线性递推 $x_{n+2} = 2c\,x_{n+1} - x_n$，与 $U_n$ 的三项递推逐项重合，再取与 $x_0$ 的内积并利用 $T_n(c) = U_n(c) - c U_{n-1}(c)$ 得 $\langle x_0, x_n\rangle_{\mathbb{R}} = T_n(c)$；反向直接由切比雪夫递推还原相邻内积为 $c$ 并代回四元数反射恒等式。完整证明由 Lean 内核检查。
+在单位四元数球面上，四元数反射恒等式给出 $u \bar{v} u = 2\langle u, v\rangle\,u - \operatorname{normSq}(u)\,v$。正向由归纳法先证相邻步内积恒等于常数 $c$ 且模方恒为 $1$，从而三次非线性流群递推化为二阶线性递推 $x_{n+2} = 2c\,x_{n+1} - x_n$，与 $U_n$ 的三项递推逐项重合，再取与 $x_0$ 的内积并利用 $T_n(c) = U_n(c) - c U_{n-1}(c)$ 得 $\langle x_0, x_n\rangle = T_n(c)$；反向直接由切比雪夫递推还原相邻内积为 $c$ 并代回四元数反射恒等式。完整证明由 Lean 内核检查。
 :::
 
 [@thm-ch10-heap-chebyshev-recurrence] 揭示了一个关键事实：当步长为半角余弦 $c$ 时，$U_m(c)$ 是关于 $c$ 的整系数多项式。可是在规范齐次代表元 `CanonProjTernion` 上，不引入开方运算所能直接读出的原生有理量不是 $c = \pm\sqrt{\kappa}$，而是它的平方 $\kappa = c^2 \in \mathbb{Q} \cap [0, 1]$！如果 $U_{2n}(c)$ 里混有任何奇次幂 $c^{2k+1}$，我们就会在计算高阶自旋特征标时被迫退回无理平方根 $\sqrt{\kappa}$。幸运的是，对于**一切整数自旋** $j = n \in \mathbb{N}$，偶指标多项式 $U_{2n}(c)$ 是偶函数，只含 $c$ 的偶次幂。因此我们可以完全绕开 $c$ 与 $\sqrt{\kappa}$，直接在整系数多项式环 $\mathbb{Z}[\kappa]$ 内定义偶次切比雪夫族 $E_n(\kappa)$。

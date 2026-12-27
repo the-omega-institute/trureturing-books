@@ -31,26 +31,28 @@ The cited `Jet` is the jet of arbitrary order $n$, taken here with $n=2$, and `J
 
 The multiplication rule involves only addition and multiplication, never division, so nothing in it has to change with the coefficient ring.
 
-::: {.remark #rem-om-appd-jet-ring title="The second-order jet ring over an arbitrary commutative ring (manual derivation)"}
+::: {.remark #rem-om-appd-jet-ring title="The second-order jet ring over an arbitrary commutative ring"}
 Let $R$ be a commutative ring with identity. The addition and multiplication of [@def-om-appd-second-order-jets] make $\mathcal{J}_2(R)$ a commutative ring with zero $(0,0,0)$ and identity $(1,0,0)$, and
 
 $$
 \eta^3=0,\qquad (a_0,a_1,a_2)=a_0+a_1\eta+a_2\eta^2 .
 $$
 
-This ring is the ring of truncated polynomials: fixing the elements of $R$ and sending $T$ to $\eta$ gives a ring isomorphism
+Lean verifies these statements ([`jet_ring_laws`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_ring_laws), with the axiom record `[]` in both backends). The same declaration shows that two constants are equal as jets if and only if they are equal in $R$.
+
+This ring is the ring of truncated polynomials: fixing the elements of $R$ and sending $T$ to $\eta$ gives a ring isomorphism (manual derivation)
 
 $$
 R[T]/(T^3)\;\cong\;\mathcal{J}_2(R).
 $$
 
-The argument runs as follows. Consider the map that keeps only the first three coefficients,
+The argument for the isomorphism runs as follows. Consider the map that keeps only the first three coefficients,
 
 $$
 \pi\colon R[T]\to\mathcal{J}_2(R),\qquad \pi\Bigl(\sum_kc_kT^k\Bigr)=(c_0,c_1,c_2).
 $$
 
-It preserves addition, is surjective, and satisfies $\pi(1)=(1,0,0)$. The $n$-th coefficient of a product of two polynomials is $\sum_{i+j=n}c_id_j$; for $n\le2$ it uses only the first three coefficients of each factor, and written out it is exactly the three slots of the definition, so $\pi(fg)=\pi(f)\pi(g)$. Associativity, commutativity, distributivity and the identity law are equations that hold in $R[T]$. Choose preimages of the given triples and carry each equation across by $\pi$; it then holds in $\mathcal{J}_2(R)$.
+It preserves addition, is surjective, and satisfies $\pi(1)=(1,0,0)$. The $n$-th coefficient of a product of two polynomials is $\sum_{i+j=n}c_id_j$; for $n\le2$ it uses only the first three coefficients of each factor, and written out it is exactly the three slots of the definition, so $\pi(fg)=\pi(f)\pi(g)$. This also makes the ring laws plain. Associativity, commutativity, distributivity and the identity law are equations that hold in $R[T]$. Choose preimages of the given triples and carry each equation across by $\pi$; it then holds in $\mathcal{J}_2(R)$.
 
 The kernel of $\pi$ consists of the polynomials with $c_0=c_1=c_2=0$, which are precisely the multiples of $T^3$, so $\ker\pi=(T^3)$, and the first isomorphism theorem gives the stated isomorphism. Finally, $\pi(T)=\eta$ yields $\eta^3=\pi(T^3)=0$, and the image of $a_0+a_1T+a_2T^2$ yields the second identity.
 :::
@@ -273,14 +275,14 @@ The film below retells where the third slot comes from, first reading $21$ over 
 
 Polynomials need only addition and multiplication. Division enters for the first time with fractions, and all of it is concentrated in the constant term.
 
-::: {.remark #rem-om-appd-jet-inverse title="Invertibility criterion and inverse formula for second-order jets (manual derivation)"}
+::: {.remark #rem-om-appd-jet-inverse title="Invertibility criterion and inverse formula for second-order jets"}
 Let $R$ be a commutative ring with identity and $b=(b_0,b_1,b_2)\in\mathcal{J}_2(R)$. Then $b$ is invertible if and only if $b_0$ is invertible in $R$, and in that case the inverse is unique and equals
 
 $$
 b^{-1}=b_0^{-1}\Bigl(1-b_0^{-1}b_1\,\eta+\bigl(b_0^{-2}b_1^2-b_0^{-1}b_2\bigr)\eta^2\Bigr).
 $$
 
-The argument runs as follows. If $bc=1$, comparing constant terms gives $b_0c_0=1$, so $b_0$ is invertible. Conversely, let $b_0$ be invertible, factor it out, and write $b=b_0(1+u)$ with
+Lean verifies this ([`jet_inverse_criterion`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_inverse_criterion), with the axiom record `[]` in both backends). The argument runs as follows. If $bc=1$, comparing constant terms gives $b_0c_0=1$, so $b_0$ is invertible. Conversely, let $b_0$ be invertible, factor it out, and write $b=b_0(1+u)$ with
 
 $$
 u=b_0^{-1}b_1\,\eta+b_0^{-1}b_2\,\eta^2,\qquad u^2=b_0^{-2}b_1^2\,\eta^2,\qquad u^3=0 .
@@ -289,9 +291,9 @@ $$
 Then $(1+u)(1-u+u^2)=1+u^3=1$, so $b_0^{-1}(1-u+u^2)$ is an inverse of $b$; substituting $u$ and $u^2$ gives the formula. Inverses in a commutative ring are unique.
 :::
 
-For $R=\mathbb{Q}$, part 2 of [@thm-ch07-jet2-algebra-and-chain] ([`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)) already supplies this right inverse when all three coefficients are finite and the constant term is nonzero. (The carrier of rationals used there also contains an "undefined" value, which is why finiteness is stated.) Over a general ring the formula stays exactly the same; what has to change is the wording of the criterion. In a field, nonzero and invertible mean the same thing; in a general ring the condition has to say invertible. Over $\mathbb{Z}$ the jet $2+\eta$ has a nonzero constant term but no inverse with integer coefficients.
+For $R=\mathbb{Q}$, part 2 of [@thm-ch07-jet2-algebra-and-chain] ([`mul_inv`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.mul_inv)) already supplies this right inverse when all three coefficients are finite and the constant term is nonzero. (The carrier of rationals used there also contains an "undefined" value, which is why finiteness is stated.) Over a general ring the formula stays exactly the same; what has to change is the wording of the criterion. In a field, nonzero and invertible mean the same thing; in a general ring the condition has to say invertible. Over $\mathbb{Z}$ a jet is invertible if and only if its constant term is $1$ or $-1$ ([`integer_jet_inverse_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.integer_jet_inverse_iff), with axioms `[]` in the strict backend and `propext` in the official one), so $2+\eta$ has a nonzero constant term but no inverse with integer coefficients.
 
-Rational functions now have exact readings (manual derivation). Let $A,B\in R[X]$ with $B(x)$ invertible in $R$, and write $A(x+\eta)=(a_0,a_1,a_2)$ and $B(x+\eta)=(b_0,b_1,b_2)$. The jet of $f=A/B$ is $A(x+\eta)\,B(x+\eta)^{-1}$, with components
+Rational functions now have exact readings. Let $A,B\in R[X]$ with $B(x)$ invertible in $R$, and write $A(x+\eta)=(a_0,a_1,a_2)$ and $B(x+\eta)=(b_0,b_1,b_2)$. The jet of $f=A/B$ is $A(x+\eta)\,B(x+\eta)^{-1}$, with components
 
 $$
 f_0=b_0^{-1}a_0,\qquad
@@ -299,7 +301,7 @@ f_1=b_0^{-1}(a_1-f_0b_1),\qquad
 f_2=b_0^{-1}(a_2-f_1b_1-f_0b_2).
 $$
 
-The whole computation performs one inversion, that of the scalar $b_0$; everything else is addition, subtraction and multiplication. If $AB_1=A_1B$ and both denominators are invertible at $x$, the two representations give the same jet, because $A(x+\eta)B_1(x+\eta)=A_1(x+\eta)B(x+\eta)$ and both denominator jets can be cancelled.
+These three slots are the only solution of $B(x+\eta)\,f=A(x+\eta)$ ([`jet_quotient_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_iff), valid for any two jets as soon as the constant term of the denominator is invertible). The whole computation performs one inversion, that of the scalar $b_0$; everything else is addition, subtraction and multiplication. When both denominators have invertible constant terms, two quotients of jets $a/b$ and $c/d$ are equal if and only if $ad=cb$ ([`jet_quotient_eq_iff`](lean:D5/S3/Algebra/CommutativeAlgebra/SecondOrderJetRing.jet_quotient_eq_iff)). So if $AB_1=A_1B$ and both denominators are invertible at $x$, the two representations give the same jet: substituting $x+\eta$ respects products ([@thm-om-appd-jet-taylor]), hence $A(x+\eta)B_1(x+\eta)=A_1(x+\eta)B(x+\eta)$. The two declarations on quotients have the axiom record `[]` in both backends.
 
 ::: {.example #ex-om-appd-rational-jet title="An integer fraction and an inverse over the four-element field (manual derivation)"}
 **Over $\mathbb{Z}$.** Take $f=\dfrac{x^4-3x^2+5x+7}{x^2-3}$. At $x=2$ the denominator is $1$, which is invertible in $\mathbb{Z}$. The denominator jet is $(1,4,1)$, with inverse $(1,-4,16-1)=(1,-4,15)$. Multiplying by the jet $(21,25,21)$ found above:
@@ -346,7 +348,7 @@ For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\
 ## 24.7 Where This Algebra Stops {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="Scope, computability and literature"}
-**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this chapter gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule], which build on Mathlib and depend on the three standard axioms. The isomorphism between second-order jets and truncated polynomials, the invertibility criterion, the counting formula and the readings of rational functions are manual derivations in this chapter. This is the algebraic part of calculus, not the whole of it.
+**What has been obtained.** For polynomials, the divided-power derivatives of every order are exact outputs of finitely many additions and multiplications. For rational functions whose denominator is invertible at the sample point, this chapter gives the readings through order two, at the cost of one scalar inversion. No limit is taken anywhere, and nothing is divided by a factorial. For polynomials, the readout by substitution and the chain rule are given by the Lean declarations cited in [@thm-om-appd-jet-taylor] and [@thm-om-appd-hasse-chain-rule], which build on Mathlib and depend on the three standard axioms. The ring laws of second-order jets, the invertibility criterion and the formulas for quotients of jets are given by the zero-axiom declarations cited in [@rem-om-appd-jet-ring], in [@rem-om-appd-jet-inverse] and in the text after it; the readings of rational functions apply the quotient formulas to the jets of two polynomials. The isomorphism between second-order jets and truncated polynomials and the counting formula are manual derivations in this chapter. This is the algebraic part of calculus, not the whole of it.
 
 **What has not.** The exponential, trigonometric and arctangent functions are not polynomials. [Chapter 8](ch08-dfinite-jets-and-cayley-unification.md) writes their coefficients as D-finite jets over $\mathbb{Q}$: the exponential and trigonometric functions need $\frac1{n!}$, and the arctangent needs $\frac1{2k+1}$. The former cannot be carried over verbatim to $\mathbb{Z}$ or to $\mathbb{F}_4$, since the $\eta^2$ coefficient of $\exp(\eta)$ is already $\frac12$; the latter has $\eta^3$ coefficient $-\frac13$, which is not in $\mathbb{Z}$ either. Nor does a jet come with an error bound. It gives Taylor coefficients at a point, and the remainder at a finite step has to be estimated separately. Integration, completeness and convergence of solutions of differential equations do not follow from this chapter. Formal composition of jets of arbitrary order is already in Chapter 8, and the stability and convergence of linear difference schemes have the classical Lax–Richtmyer theory (literature result). What remains `OPEN` is to join formal jets to interval streams with error bounds in one closed calculus of derivatives, and to give explicit error bounds to the continuum solution for concrete schemes on jet grids. [Section 19.7](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open) gives the reference and the precise statements.
 

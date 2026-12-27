@@ -32,18 +32,18 @@ $$
    $$
 :::
 
-直接核对上述定义的四条纯有理结构律（手工推导；第 1、4 条在整四元数上已由 Lean 证成的部分，随条写明）：
+上述定义满足四条纯有理结构律。它们对任意维数的有理向量由 Lean 验证，声明随条写明；严格端公理都是 `[]`，官方端除 `symmetric_determinant` 为 `[]` 外均记有 `propext`：
 
-1. **尺度与符号双不变性**：令 $(\mathbf{a}, \mathbf{b}, \mathbf{c}) \mapsto (\lambda\mathbf{a}, \mu\mathbf{b}, \nu\mathbf{c})$（$\lambda, \mu, \nu \in \mathbb{Q}^\times$），$B$ 的分子与分母同乘 $\lambda^2\mu^2\nu^2 > 0$ 而精确约尽——**连三枚射线的任意负号翻转都完全不变**！因此 $B$ 与 $\det\mathbf{G}_3$ 皆为射影空间 $(\mathbb{QP}^{d-1})^3$ 上的严格良定函数。在整四元数载体 `Quad4` 上，三枚因子各取任意非零整数（正负皆可）时，[`bargmann_triple_scale`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.bargmann_triple_scale) 与 [`gram_triple_scale`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.gram_triple_scale) 分别证明 $B$ 与 $\det\mathbf{G}_3$ 不变（严格端零公理，官方端记有 `propext`）。有理因子把一枚整四元数变成另一枚时，$q\mathbf{a}' = p\mathbf{a}$ 两边都是整数倍，各用一次即得（手工推导）。
-2. **三边保真度之积的精确有理平方根**：直接平方立得
+1. **尺度与符号双不变性**：令 $(\mathbf{a}, \mathbf{b}, \mathbf{c}) \mapsto (\lambda\mathbf{a}, \mu\mathbf{b}, \nu\mathbf{c})$（$\lambda, \mu, \nu \in \mathbb{Q}^\times$），$B$ 的分子与分母同乘 $\lambda^2\mu^2\nu^2 > 0$ 而精确约尽——**连三枚射线的任意负号翻转都完全不变**！因此 $B$ 与 $\det\mathbf{G}_3$ 皆为射影空间 $(\mathbb{QP}^{d-1})^3$ 上的严格良定函数（[`loop_scale`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.loop_scale)、[`gram_scale`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.gram_scale)）。在整四元数载体 `Quad4` 上，三枚因子各取任意非零整数（正负皆可）时，[`bargmann_triple_scale`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.bargmann_triple_scale) 与 [`gram_triple_scale`](lean:D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.gram_triple_scale) 分别在整数分数的层面上证明同一不变性。
+2. **三边保真度之积的精确有理平方根**（[`loop_square`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.loop_square)）：直接平方立得
 
    $$
    B(\mathbf{a}, \mathbf{b}, \mathbf{c})^2 = \kappa(\mathbf{a}, \mathbf{b})\,\kappa(\mathbf{b}, \mathbf{c})\,\kappa(\mathbf{c}, \mathbf{a}).
    $$
 
    即便 $\sqrt{\kappa_{ab}}, \sqrt{\kappa_{bc}}, \sqrt{\kappa_{ca}}$ 各自皆为无理数，三者沿闭环相乘却自动回归有理数 $B \in \mathbb{Q}$，且保留了单独知道三条边长 $\kappa_{ab}, \kappa_{bc}, \kappa_{ca}$ 所丢失的内积乘积符号。
-3. **秩一投影巴格曼迹等同**：以[第四章](ch04-heaps-and-lie-triple-curvature.md)的秩一正交投影阵 $P(\mathbf{v}) = \frac{\mathbf{v}\mathbf{v}^\top}{\lVert\mathbf{v}\rVert^2} \in \operatorname{Sym}_d(\mathbb{Q})$ 写出三算符环路迹，立见 $\operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})P(\mathbf{c})\bigr) = B(\mathbf{a}, \mathbf{b}, \mathbf{c})$。
-4. **精确闭合展开式**：按三阶行列式萨吕法则展开 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 并同除以恒正分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 > 0$，无需对任何向量开方归一，即得**巴格曼—格拉姆闭合方程**：
+3. **秩一投影巴格曼迹等同**：以[第四章](ch04-heaps-and-lie-triple-curvature.md)的秩一正交投影阵 $P(\mathbf{v}) = \frac{\mathbf{v}\mathbf{v}^\top}{\lVert\mathbf{v}\rVert^2} \in \operatorname{Sym}_d(\mathbb{Q})$ 写出三算符环路迹，立见 $\operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})P(\mathbf{c})\bigr) = B(\mathbf{a}, \mathbf{b}, \mathbf{c})$（[`projection_loop_trace`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.projection_loop_trace)）。
+4. **精确闭合展开式**：按三阶行列式萨吕法则展开 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 并同除以恒正分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 > 0$，无需对任何向量开方归一，即得**巴格曼—格拉姆闭合方程**（[`gram_closed_form`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.gram_closed_form)）：
 
 $$
 \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) = 1 + 2B(\mathbf{a}, \mathbf{b}, \mathbf{c}) - \bigl(\kappa(\mathbf{a}, \mathbf{b}) + \kappa(\mathbf{b}, \mathbf{c}) + \kappa(\mathbf{c}, \mathbf{a})\bigr).
@@ -55,7 +55,7 @@ $$
 1 + 2B - (\kappa_{ab} + \kappa_{bc} + \kappa_{ca}) \;\equiv\; \frac{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 + 2pqr - p^2\lVert\mathbf{c}\rVert^2 - q^2\lVert\mathbf{a}\rVert^2 - r^2\lVert\mathbf{b}\rVert^2}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2}.
 $$
 
-分子正是 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 的萨吕展开，只有这一步认同仍是手工推导。拿开篇那三个顶点 $[1:0:0:0]$、$[1:1:0:0]$、$[1:0:1:0]$ 手算：三个模方为 $1, 2, 2$，$p = q = r = 1$，分子为 $4 + 2 - 2 - 1 - 2 = 1$，分母为 $4$，得 $\frac{1}{4}$。
+分子正是 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 的萨吕展开：对角元为 $x, y, z$、非对角元为 $p, q, r$ 的对称三阶行列式等于 $xyz + 2pqr - p^2z - q^2x - r^2y$，这在任意交换环上成立（[`symmetric_determinant`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.symmetric_determinant)）。拿开篇那三个顶点 $[1:0:0:0]$、$[1:1:0:0]$、$[1:0:1:0]$ 手算：三个模方为 $1, 2, 2$，$p = q = r = 1$，分子为 $4 + 2 - 2 - 1 - 2 = 1$，分母为 $4$，得 $\frac{1}{4}$。
 
 ## 6.2 普遍非负性：拉格朗日—格拉姆恒等式与柯西—比内体积平方
 
@@ -81,7 +81,7 @@ $$
 由于实数平方非负，右端恒 $\ge 0$，柯西—施瓦茨不等式随之成立。完整证明由 Lean 内核检查。
 :::
 
-平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。恒等式本身并不需要实数：把右端写成 $i < j$ 的子式平方和 $\sum_{i<j}(u_i v_j - u_j v_i)^2$，就连除以 $2$ 也省去，于是它在任意交换环上成立，这就是冻结声明 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)（严格端与官方端的公理记录均为 `[]`）。取有理坐标便是 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)（严格端零公理）。不等式则要用到序与平方非负，一般交换环上无从谈起。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
+平方和为零当且仅当每一项为零，故上述不等式取等当且仅当对一切 $i, j$ 有 $u_i v_j = u_j v_i$，即两向量线性相关（手工推导）。坐标为有理数时，这条取等判据由 Lean 验证，两种说法各有一条声明（[`equality_iff_minors_vanish`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_minors_vanish)、[`equality_iff_dependent`](lean:D5/S3/LinearAlgebra/Matrix/CauchySchwarzEquality.equality_iff_dependent)，严格端公理为 `[]`，官方端记有 `propext`）。恒等式本身并不需要实数：把右端写成 $i < j$ 的子式平方和 $\sum_{i<j}(u_i v_j - u_j v_i)^2$，就连除以 $2$ 也省去，于是它在任意交换环上成立，这就是冻结声明 [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram)（严格端与官方端的公理记录均为 `[]`）。取有理坐标便是 [`rational_lagrange_gram`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_lagrange_gram)（严格端零公理）。不等式则要用到序与平方非负，一般交换环上无从谈起。在一般维数 $d \ge 2$ 的有理空间 $\mathbb{Q}^d$ 中，只需将 $\mathbf{b}, \mathbf{c}$ 正交化到 $\mathbf{a}$ 的补空间并对所得向量施加 [@thm-ch06-lagrange-gram-identity]，即可纯多项式地推出 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \ge 0$（[`gram_nonnegative`](lean:D5/S3/LinearAlgebra/Matrix/RationalBargmannLoop.gram_nonnegative)，公理记录同上）。在三元球面整数载体 `Quad4`（$\mathbb{Z}^4$）的非零元上，这一球面有理三角基本闭合不等式彻底摆脱了实数连续统，直接落户于使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）的精确有号分数序 `Omega.IntRatio.Le` 之中：
 
 ::: {.theorem #thm-ch06-detgram3-nonneg title="四元巴格曼—格拉姆闭合行列式的普遍非负性" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"}
 设 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Z}^4$ 为 `Quad4` 中任意三枚非零整四元数（$\mathbf{a} \neq \mathbf{0}$、$\mathbf{b} \neq \mathbf{0}$、$\mathbf{c} \neq \mathbf{0}$）。在零公理有号分数类型 `Omega.IntRatio` 及其序关系 `IntRatio.Le` 下，归一化 $3 \times 3$ 巴格曼—格拉姆闭合行列式普遍非负：
@@ -307,7 +307,7 @@ $$
 并对顶点 $\mathbf{b}, \mathbf{c}$ 轮换定义 $S_b := \operatorname{vertexSpread}(\mathbf{b}, \mathbf{c}, \mathbf{a})$ 与 $S_c := \operatorname{vertexSpread}(\mathbf{c}, \mathbf{a}, \mathbf{b})$。
 :::
 
-核验 $S_a \in \mathbb{Q} \cap [0, 1]$ 仅需一行纯有理配平方（手工推导）：展开 $s_{ab} s_{ca} - \det\mathbf{G}_3 = (1 - \kappa_{ab})(1 - \kappa_{ca}) - (1 + 2B - \kappa_{ab} - \kappa_{bc} - \kappa_{ca}) = \kappa_{bc} - 2B + \kappa_{ab}\kappa_{ca}$，通分立得完全平方
+核验 $S_a \in \mathbb{Q} \cap [0, 1]$（[`vertex_spread_mem_unit`](lean:D5/S3/LinearAlgebra/Matrix/RationalVertexSpread.vertex_spread_mem_unit)）仅需一行纯有理配平方（[`spread_product_sub_gram`](lean:D5/S3/LinearAlgebra/Matrix/RationalVertexSpread.spread_product_sub_gram)）。两条声明对任意维数的非零有理向量成立，严格端公理为 `[]`，官方端记有 `propext`。展开 $s_{ab} s_{ca} - \det\mathbf{G}_3 = (1 - \kappa_{ab})(1 - \kappa_{ca}) - (1 + 2B - \kappa_{ab} - \kappa_{bc} - \kappa_{ca}) = \kappa_{bc} - 2B + \kappa_{ab}\kappa_{ca}$，通分立得完全平方
 
 $$
 s(\mathbf{a}, \mathbf{b})\,s(\mathbf{c}, \mathbf{a}) - \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) = \frac{\bigl(\lVert\mathbf{a}\rVert^2\langle\mathbf{b}, \mathbf{c}\rangle - \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{a}, \mathbf{c}\rangle\bigr)^2}{\lVert\mathbf{a}\rVert^4\,\lVert\mathbf{b}\rVert^2\,\lVert\mathbf{c}\rVert^2} \ge 0.
@@ -329,7 +329,7 @@ $$
 按原始三阶格拉姆行列式展开，分子 $\det G_{\mathrm{raw}}(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 与恒正分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2$ 在轮换 $(\mathbf{a}, \mathbf{b}, \mathbf{c}) \mapsto (\mathbf{b}, \mathbf{c}, \mathbf{a})$ 下均严格不变，故 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \equiv \det\mathbf{G}_3(\mathbf{b}, \mathbf{c}, \mathbf{a})$。由于 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 非零且三条边展开度 $s(\mathbf{a}, \mathbf{b}), s(\mathbf{b}, \mathbf{c}), s(\mathbf{c}, \mathbf{a})$ 均有限且不等价于 $0$，三者及其两两乘积在 `Omega.IntRatio` 中皆可逆；将目标比值两边同乘公分母 $s(\mathbf{a}, \mathbf{b})\,s(\mathbf{b}, \mathbf{c})\,s(\mathbf{c}, \mathbf{a})$ 后，等式精确化归为 $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \equiv \det\mathbf{G}_3(\mathbf{b}, \mathbf{c}, \mathbf{a})$。将该单步轮换恒等式分别施于 $(\mathbf{a}, \mathbf{b}, \mathbf{c})$ 与 $(\mathbf{b}, \mathbf{c}, \mathbf{a})$，即得三比轮换全等，全程零公理。完整证明由 Lean 内核检查。
 :::
 
-回到上述配平方差式。对任意整四元数 $\mathbf{a}, \mathbf{b}, \mathbf{c}$，只要 $\langle\mathbf{a}, \mathbf{a}\rangle \neq 0$，投射到 $\mathbf{a}^\perp$ 的两切向向量 $\mathbf{w} = \lVert\mathbf{a}\rVert^2\mathbf{b} - \langle\mathbf{a}, \mathbf{b}\rangle\mathbf{a}$ 与 $\mathbf{v} = \lVert\mathbf{a}\rVert^2\mathbf{c} - \langle\mathbf{a}, \mathbf{c}\rangle\mathbf{a}$ 精确正交，当且仅当分子在顶点 $\mathbf{a}$ 处归零，即满足纯整数直角条件 $\langle\mathbf{a}, \mathbf{a}\rangle\langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{a}, \mathbf{c}\rangle$（冻结声明 [`normal_right_join_iff`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_right_join_iff)，严格端零公理，官方端记有 `propext`）。在邻边展开度非零时，这恰对应球面直角 $S_a = 1$。满足直角条件时，甚至无需任何边展开度非零假设，对边保真度便直接分解为两邻边保真度之积：
+回到上述配平方差式。对任意整四元数 $\mathbf{a}, \mathbf{b}, \mathbf{c}$，只要 $\langle\mathbf{a}, \mathbf{a}\rangle \neq 0$，投射到 $\mathbf{a}^\perp$ 的两切向向量 $\mathbf{w} = \lVert\mathbf{a}\rVert^2\mathbf{b} - \langle\mathbf{a}, \mathbf{b}\rangle\mathbf{a}$ 与 $\mathbf{v} = \lVert\mathbf{a}\rVert^2\mathbf{c} - \langle\mathbf{a}, \mathbf{c}\rangle\mathbf{a}$ 精确正交，当且仅当分子在顶点 $\mathbf{a}$ 处归零，即满足纯整数直角条件 $\langle\mathbf{a}, \mathbf{a}\rangle\langle\mathbf{b}, \mathbf{c}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{a}, \mathbf{c}\rangle$（冻结声明 [`normal_right_join_iff`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRotor.normal_right_join_iff)，严格端零公理，官方端记有 `propext`）。在邻边展开度非零时，这恰对应球面直角 $S_a = 1$（[`vertex_spread_eq_one_iff`](lean:D5/S3/LinearAlgebra/Matrix/RationalVertexSpread.vertex_spread_eq_one_iff)，对任意维数的非零有理向量成立）。满足直角条件时，甚至无需任何边展开度非零假设，对边保真度便直接分解为两邻边保真度之积：
 
 ::: {.theorem #thm-ch06-rational-spherical-pythagorean title="有理球面勾股定理" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.rational_spherical_pythagorean"}
 设 $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{Z}^4$ 为 `Quad4` 中任意三枚非零整四元数（$\mathbf{a} \neq \mathbf{0}$、$\mathbf{b} \neq \mathbf{0}$、$\mathbf{c} \neq \mathbf{0}$），在顶点 $\mathbf{a}$ 处满足整数球面直角条件
@@ -349,7 +349,7 @@ $$
 由整数内积对称性 $\langle\mathbf{a}, \mathbf{c}\rangle = \langle\mathbf{c}, \mathbf{a}\rangle$ 及 $\langle\mathbf{a}, \mathbf{a}\rangle = \lVert\mathbf{a}\rVert^2$，将直角假设 $\langle\mathbf{b}, \mathbf{c}\rangle\lVert\mathbf{a}\rVert^2 = \langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{c}, \mathbf{a}\rangle$ 两边平方，立得纯整数恒等式 $\langle\mathbf{b}, \mathbf{c}\rangle^2\lVert\mathbf{a}\rVert^4 = \langle\mathbf{a}, \mathbf{b}\rangle^2\langle\mathbf{c}, \mathbf{a}\rangle^2$。再同乘正整数 $\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2$，恰好验证分数 $\kappa(\mathbf{b}, \mathbf{c}) = \frac{\langle\mathbf{b}, \mathbf{c}\rangle^2}{\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2}$ 与乘积 $\kappa(\mathbf{a}, \mathbf{b})\,\kappa(\mathbf{c}, \mathbf{a}) = \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2\langle\mathbf{c}, \mathbf{a}\rangle^2}{(\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2)(\lVert\mathbf{c}\rVert^2\lVert\mathbf{a}\rVert^2)}$ 的交叉相乘相等；因 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 均非零，各分母严格为正，从而在 `Omega.IntRatio.Equivalent` 下零公理成立。完整证明由 Lean 内核检查。
 :::
 
-以 $\kappa = 1 - s$ 代入 [@thm-ch06-rational-spherical-pythagorean]（手工推导），立得与之等价的展开度勾股律 $s(\mathbf{b}, \mathbf{c}) = s(\mathbf{a}, \mathbf{b}) + s(\mathbf{c}, \mathbf{a}) - s(\mathbf{a}, \mathbf{b})\,s(\mathbf{c}, \mathbf{a})$。下面我们在三组具体整四元数三元组上逐项检验 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 与体积平方、顶点展开度读数。
+以 $\kappa = 1 - s$ 代入 [@thm-ch06-rational-spherical-pythagorean]，立得与之等价的展开度勾股律 $s(\mathbf{b}, \mathbf{c}) = s(\mathbf{a}, \mathbf{b}) + s(\mathbf{c}, \mathbf{a}) - s(\mathbf{a}, \mathbf{b})\,s(\mathbf{c}, \mathbf{a})$。反过来，从这条律能不能推出直角？几乎可以。对任意维数的非零有理向量，它成立当且仅当 $\langle\mathbf{a}, \mathbf{a}\rangle\langle\mathbf{b}, \mathbf{c}\rangle = \pm\langle\mathbf{a}, \mathbf{b}\rangle\langle\mathbf{c}, \mathbf{a}\rangle$（[`spread_right_angle_law_iff`](lean:D5/S3/LinearAlgebra/Matrix/RationalVertexSpread.spread_right_angle_law_iff)，严格端公理为 `[]`，官方端记有 `propext`）；取正号就是直角，取负号则是展开度读不出的另一种情形，因为展开度只含内积的平方。下面我们在三组具体整四元数三元组上逐项检验 [@thm-ch06-rational-spherical-sine-law]、[@thm-ch06-rational-spherical-pythagorean] 与体积平方、顶点展开度读数。
 
 ::: {.example #ex-ch06-spherical-excess-triads title="球面三元组三联算例：[1:0:0:0], [1:1:0:0], [1:0:1:0] 给出精确 det G₃ = 1/4"}
 1. **基准直角球面三元组 $\mathbf{a} = [1:0:0:0]$、$\mathbf{b} = [1:1:0:0]$、$\mathbf{c} = [1:0:1:0]$**：
