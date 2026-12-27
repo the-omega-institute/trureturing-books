@@ -56,9 +56,9 @@ $$
 
 三根轴合在一起的样子，见姊妹卷 §38.59 的[幂等投影实验卡](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=idempotent-125-flats-and-boolean-8-lattice&lang=zh)，那里把 $125$ 枚幂等字逐枚画成 $64$ 个格点上的投影。
 
-先把舞台放宽。设 $K$ 为任意含幺环，乘法不必交换；$\mathcal I$ 为指标集，每个指标是一根轴。对 $a,b\in K^{\mathcal I}$，操作 $P=(a,b)$ 逐轴作用为 $T_P(x)=ax+b$，复合为 $(a,b)\star(c,d)=(ac,\;ad+b)$，仍有 $T_{P\star Q}=T_P\circ T_Q$（[`act_comp`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp)）。$P\star P=P$ 时称 $P$ 为幂等操作，$K$ 中满足 $e^2=e$ 的元素称为**幂等标量**。本章的十二位字是 $K=\mathbb F_4$、三根轴的情形。
+先把舞台放宽。设 $K$ 为任意含幺环，乘法不必交换；$\mathcal I$ 为指标集，每个指标是一根轴。对 $a,b\in K^{\mathcal I}$，操作 $P=(a,b)$ 逐轴作用为 $T_P(x)=ax+b$，复合为 $(a,b)\star(c,d)=(ac,\;ad+b)$，仍有 $T_{P\star Q}=T_P\circ T_Q$。复合满足结合律，两个操作相同当且仅当它们在每一点上的值相同（[`composition_of_actions`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCriterion.composition_of_actions)）。$P\star P=P$ 时称 $P$ 为幂等操作，$K$ 中满足 $e^2=e$ 的元素称为**幂等标量**。本章的十二位字是 $K=\mathbb F_4$、三根轴的情形。
 
-::: {.theorem #thm-om-appd-idempotent-classification title="逐轴仿射操作的幂等判据" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff D5/S3/Algebra/AxiswiseAffineIdempotents.keep_or_pin_iff"}
+::: {.theorem #thm-om-appd-idempotent-classification title="逐轴仿射操作的幂等判据" lean="D5/S3/Algebra/AxisAffineMaps/IdempotentCriterion.idempotent_iff D5/S3/Algebra/AxisAffineMaps/IdempotentCriterion.keep_or_pin_iff"}
 1. $P=(a,b)$ 满足 $P\star P=P$，当且仅当对每个 $i\in\mathcal I$ 有 $a_i^2=a_i$ 且 $a_ib_i=0$。
 2. 设 $\mathcal I$ 非空。“对每个 $P=(a,b)$，$P\star P=P$ 当且仅当每根轴都有 $(a_i,b_i)=(1,0)$ 或 $a_i=0$”这一分类成立，当且仅当 $K$ 的幂等标量只有 $0$ 与 $1$。
 :::
@@ -69,7 +69,7 @@ $$
 
 保留还是钉死，逐轴只有这两种选择，个数便可以数出来：先选出 $r$ 根保留的轴，再为其余每根轴选一个钉死的值。
 
-::: {.theorem #thm-om-appd-idempotent-count title="幂等操作的计数" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff"}
+::: {.theorem #thm-om-appd-idempotent-count title="幂等操作的计数" lean="D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.count_by_kept_axes D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.total_count_iff"}
 设 $K$ 为有限环，$\lvert\mathcal I\rvert=n$ 有限。
 
 1. 若 $K$ 非零且幂等标量只有 $0$ 与 $1$，则对每个自然数 $r$，恰有 $r$ 根轴满足 $a_i=1$ 的幂等操作有 $\binom nr\lvert K\rvert^{\,n-r}$ 个。
@@ -80,7 +80,9 @@ $$
 第 1 条把幂等操作对应到“保留轴的集合，加上其余轴的取值”。第 2 条逐轴计数：$1+\lvert K\rvert$ 个操作 $(1,0)$ 与 $(0,b)$ 在非零环上两两不同，每多一个幂等标量 $e$ 就多出 $(e,0)$，总数随之变大；零环则只有一个操作。完整证明由 Lean 内核检查。
 :::
 
-域中 $e(e-1)=0$ 只有 $0$ 与 $1$ 两解。取 $K=\mathbb F_4$、$n=3$ 即得：$\mathcal M_{4096}$ 有 $(1+4)^3=125$ 个幂等元，秩 $0,1,2,3$ 的个数依次为
+第 1 条里的对应本身用不着有限（[`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)）。只要 $0\ne1$ 且幂等标量只有这两个，$K$ 可以无限。轴也可以有无穷多根，只要能用一个函数为所有轴同时选定布尔值。有限性只在数个数时才用到。
+
+域中 $e(e-1)=0$ 只有 $0$ 与 $1$ 两解。取 $K=\mathbb F_4$、$n=3$ 即得：$\mathcal M_{4096}$ 有 $(1+4)^3=125$ 个幂等元，秩 $0,1,2,3$ 的个数（[`idempotent_word_counts`](lean:D5/S3/Algebra/ThreeAxisIdempotentWords.idempotent_word_counts)）依次为
 
 $$
 4^3=64,\qquad 3\cdot4^2=48,\qquad 3\cdot4=12,\qquad 1.
@@ -126,7 +128,7 @@ $$
 
 一条断言的外延就是它的像。两个不同的十二位字会不会有相同的外延？在一般的线性代数里会：把平面投到横轴，可以沿竖直方向投，也可以沿 $45^\circ$ 方向投，像相同而操作不同。逐轴的结构排除了这种自由，被压掉的方向只能是坐标轴本身。
 
-::: {.theorem #thm-om-appd-idempotent-images title="像、包含与固定若干坐标的子集" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.mem_range_act_iff D5/S3/Algebra/AxiswiseAffineIdempotents.range_subset_iff D5/S3/Algebra/AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff"}
+::: {.theorem #thm-om-appd-idempotent-images title="像、包含与固定若干坐标的子集" lean="D5/S3/Algebra/AxisAffineMaps/ImagesAndFlats.image_of_idempotent D5/S3/Algebra/AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff"}
 设 $K$ 为环，$P$、$Q$ 为 $K^{\mathcal I}$ 上的逐轴仿射操作。
 
 1. 若 $P$ 幂等，则 $x\in\operatorname{im}P$ 当且仅当 $T_P(x)=x$。
@@ -138,29 +140,30 @@ $$
 第 1 条就是本章开头关于地板的论证。第 2 条是说：$P$ 的每个像点都已被 $Q$ 固定，等价于先做 $P$ 再做 $Q$ 与只做 $P$ 相同。第 3 条中，被钉死的轴组成 $J$，钉死的值就是 $c_i$；若另有幂等标量 $e$，每根轴都是 $(e,0)$ 的操作，其像既不是整个空间，也不能靠固定若干坐标得到。完整证明由 Lean 内核检查。
 :::
 
-取 $K=\mathbb F_4$ 与三根轴，第 3 条中的子集就是 $A_1\times A_2\times A_3$，其中每个 $A_i$ 或为 $\mathbb F_4$，或为单点集。称它们为**轴平行仿射子空间**，共有 $(1+4)^3=125$ 个，与 $\mathcal E_{125}$ 中的断言一一对应。
+第 3 条所引的声明建立在 Mathlib 上。只有有限多根轴时，或者给定了一个恰在零元处取 $1$ 的函数 $K\to\{0,1\}$ 时，这一等价在严格库中另有声明 [`image_bijection_iff`](lean:D5/S3/Algebra/AxisAffineMaps/ImagesAndFlats.image_bijection_iff)，其中 $J$ 由函数 $\mathcal I\to\{0,1\}$ 给出。对环与轴不加任何条件时，同样由函数给出 $J$，取像是双射当且仅当每一族幂等标量 $(e_i)_{i\in\mathcal I}$ 都有一个函数 $\mathcal I\to\{0,1\}$，它指出哪些 $e_i$ 是 $0$，其余的 $e_i$ 都是 $1$（[`image_bijection_iff_splitting`](lean:D5/S3/Algebra/AxisAffineMaps/ImagesAndFlats.image_bijection_iff_splitting)）。
+
+取 $K=\mathbb F_4$ 与三根轴，第 3 条中的子集就是 $A_1\times A_2\times A_3$，其中每个 $A_i$ 或为 $\mathbb F_4$，或为单点集。称它们为**轴平行仿射子空间**，共有 $(1+4)^3=125$ 个，与 $\mathcal E_{125}$ 中的断言一一对应（[`idempotent_images_are_flats`](lean:D5/S3/Algebra/ThreeAxisWordImages.idempotent_images_are_flats)）。
 
 这给[第一章的可判定相等性](ch01-axiom-omega-and-cic.md#def-ch01-zero-axiom-core)提供了一个具体的样子。判断两条断言外延是否相同，本来要逐一比较 $64$ 个点；双射把它化为比较两个十二位字。外延相同推出断言相同，在这里是 [@thm-om-appd-idempotent-images] 第 3 条的内容，不是外加的约定。这个对照只涉及本模型中的断言，不改变 `propext` 在一般命题上的地位。
 
 双射也精确说明了复合在做什么。由 $T_{P\star Q}=T_P\circ T_Q$，恒有 $\operatorname{im}(P\star Q)=T_P(\operatorname{im}Q)$：先取满足 $Q$ 的点，再把它们压到 $P$ 的像里。
 
-::: {.theorem #thm-om-appd-commuting-ranges title="复合何时等于合取" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.commute_tfae"}
-设 $P=(a,b)$ 与 $Q=(a',b')$ 是环 $K$ 上的幂等操作，且每根轴上 $a_ia'_i=a'_ia_i$。则以下三条等价：
+::: {.theorem #thm-om-appd-commuting-ranges title="复合何时等于合取" lean="D5/S3/Algebra/AxisAffineMaps/CommutingMaps.commute_iff_images_meet"}
+设 $P=(a,b)$ 与 $Q=(a',b')$ 是环 $K$ 上的幂等操作。
 
-1. $P\star Q=Q\star P$；
-2. $\operatorname{im}P\cap\operatorname{im}Q\ne\varnothing$；
-3. $\operatorname{im}(P\star Q)=\operatorname{im}P\cap\operatorname{im}Q$。
+1. $P\star Q=Q\star P$，当且仅当每根轴上 $a_ia'_i=a'_ia_i$，并且 $\operatorname{im}P\cap\operatorname{im}Q\ne\varnothing$。
+2. 若每根轴上 $a_ia'_i=a'_ia_i$，则 $\operatorname{im}P\cap\operatorname{im}Q\ne\varnothing$，当且仅当 $\operatorname{im}(P\star Q)=\operatorname{im}P\cap\operatorname{im}Q$。
 :::
 
 ::: {.proof}
-可交换时，两者的复合恰好固定两个像的公共点，所以由第 1 条得第 3 条。复合的像总不空，所以由第 3 条得第 2 条。若有公共不动点 $c$，则平移部分可写成 $b=c-ac$ 与 $b'=c-a'c$，乘子可交换便使两种次序的复合相等。完整证明由 Lean 内核检查。
+两种次序的复合相等时，乘子可交换，而 $P\star Q$ 的每个像点都被 $P$ 与 $Q$ 固定，所以两个像有公共点。反过来，若有公共不动点 $c$，则平移部分可写成 $b=c-ac$ 与 $b'=c-a'c$，乘子可交换便使两种次序的复合相等，此时复合恰好固定两个像的公共点。复合的像总不空，所以第 2 款的右边推出左边。完整证明由 Lean 内核检查。
 :::
 
-四元域的乘法可交换，盒中的前提对 $\mathcal E_{125}$ 里任意两条断言都成立：有公共点，复合就是“并且”；没有公共点，两种次序便给出不同的结果。
+于是乘子可交换时，可交换、有公共点、复合的像等于两个像的交，这三件事等价。四元域的乘法可交换，$\mathcal E_{125}$ 里任意两条断言都是如此（[`idempotent_words_commute_iff`](lean:D5/S3/Algebra/ThreeAxisWordImages.idempotent_words_commute_iff)）：有公共点，复合就是“并且”；没有公共点，两种次序便给出不同的结果。
 
 换成一般的环，情形就不同了。下面的定理说明，像能决定操作、有公共点便可交换、复合保持幂等，这几件事其实是同一件事。
 
-::: {.theorem #thm-om-appd-central-idempotents title="幂等标量居中的五种说法" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.central_idempotents_tfae"}
+::: {.theorem #thm-om-appd-central-idempotents title="幂等标量居中的五种说法" lean="D5/S3/Algebra/AxisAffineMaps/CommutingMaps.central_idempotents_equivalences"}
 设 $K$ 为环，$\mathcal I$ 非空。以下五条等价：
 
 1. $K$ 的每个幂等标量与 $K$ 的一切元素可交换；
@@ -174,7 +177,7 @@ $$
 第 1 条成立时，乘子可以在乘积里自由换位，其余各条都由此算出。反过来，若幂等标量 $e$ 与某个 $x$ 不可交换，则用 $e+ex(1-e)$ 一类的幂等标量可以造出违反其余各条的操作。完整证明由 Lean 内核检查。
 :::
 
-交换环自动满足第 1 条，所以五条对 $\mathcal E_{125}$ 全部成立。第 1 条确实可能落空（`手工推导`）。取二元域上的 $2\times2$ 矩阵环与单独一根轴，令
+交换环自动满足第 1 条，所以五条对 $\mathcal E_{125}$ 全部成立。第 1 条确实可能落空。只要环中有 $e\ne f$ 满足 $ef=f$、$fe=e$，把每个坐标乘以 $e$ 与把每个坐标乘以 $f$ 就是两个幂等操作。它们的像相同，复合的像也等于两个像的交，却不可交换（[`same_image_without_commuting`](lean:D5/S3/Algebra/AxisAffineMaps/CommutingMaps.same_image_without_commuting)）。[@thm-om-appd-commuting-ranges] 第 1 款里关于乘子的条件因此不能去掉。二元域上的 $2\times2$ 矩阵环里就有这样一对（`手工推导`）。取单独一根轴，令
 
 $$
 p=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
@@ -182,7 +185,7 @@ p'=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad
 pp'=p',\quad p'p=p.
 $$
 
-$(p,0)$ 与 $(p',0)$ 是两个不同的幂等操作，由 $pp'=p'$ 与 $p'p=p$ 知它们的像相同，却不可交换。这正是沿竖直方向与沿 $45^\circ$ 方向投到同一条横轴的两种投影。
+$(p,0)$ 与 $(p',0)$ 的像因此相同，却不可交换。这正是沿竖直方向与沿 $45^\circ$ 方向投到同一条横轴的两种投影。
 
 ::: {.example #ex-om-appd-commuting-idempotents title="可交换的 2197 对与左正则带（手工推导 / NUM）"}
 在一根四元轴上，两条幂等断言没有公共点，只可能因为两者都是常值而常值不同。单轴的 $25$ 对中，含有恒等的有 $9$ 对，常值相同的有 $4$ 对，可交换的便有 $9+4=13$ 对。三轴独立，所以 $125^2=15625$ 对里有 $13^3=2197$ 对可交换。
@@ -208,16 +211,16 @@ $$
 
 $21=(1,1,1)$，所以 $a\oplus21$ 把三个开关同时拨反。
 
-这三个开关的背后是一条一般事实。交换环 $K$ 的幂等标量在
+这三个开关的背后是一条一般事实。设环 $K$ 的每个幂等标量与 $K$ 的一切元素可交换；交换环自动满足这一条。这些幂等标量在
 
 $$
 e\wedge f=ef,\qquad e\vee f=e+f-ef,\qquad e^{\mathsf c}=1-e
 $$
 
-下构成布尔代数，记作 $E(K)$；逐轴取用，$E(K)^{\mathcal I}$ 也是布尔代数。给定一点 $c$，每个 $e\in E(K)^{\mathcal I}$ 都对应一个不动 $c$ 的操作：保留 $e$ 指出的部分，其余部分压到 $c$ 上。
+下构成布尔代数，记作 $E(K)$（[`idempotent_elements_boolean`](lean:D5/S3/Algebra/AxisAffineMaps/MapsThroughPoint.idempotent_elements_boolean)）；逐轴取用，$E(K)^{\mathcal I}$ 也是布尔代数。给定一点 $c$，每个 $e\in E(K)^{\mathcal I}$ 都对应一个不动 $c$ 的操作：保留 $e$ 指出的部分，其余部分压到 $c$ 上。
 
-::: {.theorem #thm-om-appd-boolean-kernel title="过同一点的幂等操作构成布尔代数" lean="D5/S3/Algebra/AxiswiseAffineIdempotents.through_boolean"}
-设 $K$ 为交换环，$c\in K^{\mathcal I}$。对 $e\in E(K)^{\mathcal I}$ 令 $P_c(e)=(e,\;(1-e)c)$。则 $e\mapsto P_c(e)$ 是从 $E(K)^{\mathcal I}$ 到 $\{P:P\star P=P,\;T_P(c)=c\}$ 的双射，并且对一切 $e,f\in E(K)^{\mathcal I}$：
+::: {.theorem #thm-om-appd-boolean-kernel title="过同一点的幂等操作构成布尔代数" lean="D5/S3/Algebra/AxisAffineMaps/MapsThroughPoint.maps_through_point_boolean"}
+设环 $K$ 的每个幂等标量与 $K$ 的一切元素可交换，$c\in K^{\mathcal I}$。对 $e\in E(K)^{\mathcal I}$ 令 $P_c(e)=(e,\;(1-e)c)$。则 $e\mapsto P_c(e)$ 是从 $E(K)^{\mathcal I}$ 到 $\{P:P\star P=P,\;T_P(c)=c\}$ 的双射，并且对一切 $e,f\in E(K)^{\mathcal I}$：
 
 1. $P_c(e\wedge f)=P_c(e)\star P_c(f)$，且 $P_c(e^{\mathsf c})=(1-e,\;ec)$；
 2. $e\le f$ 当且仅当 $\operatorname{im}P_c(e)\subseteq\operatorname{im}P_c(f)$；
@@ -264,6 +267,8 @@ $64$ 个有序对中，$27$ 对支撑不相交，此时和是直和。像的并�
 幂等标量居中时，有公共不动点的幂等操作两两可交换。两两可交换的一族在每根轴上只涉及有限多个幂等标量，逐个施行便得到一个公共不动点 $c$，整族落在 $\mathcal B(c)$ 里。$\mathcal B(c)$ 含有把一切压到 $c$ 的常值操作，因此它读得出 $c$，也不能再扩大。若有幂等标量不居中，则由 [@thm-om-appd-central-idempotents]，有两个过同一点 $c$ 的幂等操作不可交换，$\mathcal B(c)$ 便不是可交换族。完整证明由 Lean 内核检查。
 :::
 
+所引声明建立在 Mathlib 上。环与轴都有限、族由布尔函数给出时，同一等价在严格库中另有声明 [`boolean_maximal_families_iff`](lean:D5/S3/Algebra/AxisAffineMaps/MaximalCommutingFamilies.boolean_maximal_families_iff)，它已经够下面的例子使用。环与轴可以无限时，另一条声明 [`located_maximal_families_iff`](lean:D5/S3/Algebra/AxisAffineMaps/MaximalCommutingFamilies.located_maximal_families_iff) 要求可以逐轴选点，并且只考虑这样的族：对每根轴与每个幂等标量，族中或有成员在这根轴上以它为乘子，或没有。按经典逻辑与选择公理，这两条总成立。
+
 ::: {.example #ex-om-appd-sixty-four-kernels title="每个点都有自己的八元核（手工推导）"}
 取 $K=\mathbb F_4$ 与三根轴，$\mathcal E_{125}$ 的极大可交换子集便恰是 $64$ 个 $\mathcal B(c)$，每个点一份。每根轴只能取恒等或常值 $c_i$，所以每份有八个元素；底元是 $c$，顶元仍是 $1344$，而 $\mathcal B(0)=\mathcal B_8$。
 
@@ -295,6 +300,8 @@ $$
 反序的对合把“只缺一点”的子集送成单点集，于是 $\kappa(X\setminus\{x\})=\{\sigma(x)\}$ 读出 $\sigma$；再由反序性，$\sigma(x)\in S$ 等价于 $x\notin\kappa(S)$，这就是所求的公式。反方向直接代入。完整证明由 Lean 内核检查。
 :::
 
+$X$ 有限、子集由布尔函数给出时，同一等价在严格库中另有声明 [`shape_iff`](lean:D5/S3/Algebra/InclusionReversingInvolutions.shape_iff)。
+
 $\kappa_6$ 的点对合 $\sigma$ 对调同一根轴的两个位置。它没有不动点，这一点决定了 $\kappa_6$ 有多少个不动的字。
 
 ::: {.theorem #thm-om-appd-kappa-fixed-points title="反序对合的不动集" lean="D5/S3/Algebra/DeMorganInvolutions.exists_fixed_iff D5/S3/Algebra/DeMorganInvolutions.card_fixed_sq_iff"}
@@ -308,7 +315,9 @@ $\kappa_6$ 的点对合 $\sigma$ 对调同一根轴的两个位置。它没有�
 条件 $\kappa(\{x\})\ne X\setminus\{x\}$ 说的就是 $\sigma(x)\ne x$。不动的集合恰从每一对 $\{x,\sigma(x)\}$ 中取一点；若某点被 $\sigma$ 固定，它既不能在集合里，也不能在集合外。$X$ 有限时，$\lvert X\rvert/2$ 对各有两种取法。完整证明由 Lean 内核检查。
 :::
 
-取 $\lvert X\rvert=6$，便得 $\kappa_6$ 的不动点恰有 $\sqrt{2^6}=8$ 个。
+$X$ 有限、子集由布尔函数给出时，两款在严格库中另有声明 [`fixed_iff`](lean:D5/S3/Algebra/InclusionReversingInvolutions.fixed_iff) 与 [`fixed_count_sq_iff`](lean:D5/S3/Algebra/InclusionReversingInvolutions.fixed_count_sq_iff)。那里还给出个数本身（[`fixed_count`](lean:D5/S3/Algebra/InclusionReversingInvolutions.fixed_count)）：$X$ 有 $n$ 个元素且上述条件成立时，$n=2h$ 为偶数，不动的子集恰有 $2^h$ 个；条件不成立时一个也没有。取 $n=6$，便得 $\kappa_6$ 的不动点恰有 $2^3=8$ 个。
+
+$X$ 无限时，[@thm-om-appd-demorgan-involution] 与上面第 1 款也有一条合并的声明 [`shape_and_fixed_iff_of_selection`](lean:D5/S3/Algebra/InclusionReversingInvolutions.shape_and_fixed_iff_of_selection)。它以三样布尔函数为前提：判定两点是否相等，给任意两个不同的点排定先后，从每行都有真值的布尔表中逐行选出一个真值。按经典逻辑与选择公理，每个集合都有这三样。
 
 ::: {.remark #rem-om-appd-kappa-fixed-points title="$\kappa_6$ 的德摩根律与不动点清单"}
 记 $\sqcap$、$\sqcup$ 为按位与、按位或，即子集的交与并。原像保持交与并，补集把两者互换，所以对一切六位字 $x,y$，
@@ -352,12 +361,18 @@ $$
 $x\sqcup \kappa_6(x)=63$ 逐轴要求状态为 `00` 或 `11`，所以恰对 $\{0,3,12,15,48,51,60,63\}$ 这八个字成立（同一条 [`join_full_iff`](lean:D5/S3/Algebra/SignedBitComplement.join_full_iff)）。八个字服从排中律，另外八个字被否定固定，剩下的 $48$ 个字在有的轴上取经典值，在有的轴上取不动状态。
 :::
 
-::: {.remark #rem-om-appd-paraconsistent-reading title="次协调读法的身份（MODEL 与文献结果）"}
+::: {.remark #rem-om-appd-paraconsistent-reading title="次协调读法的身份（MODEL、文献结果与手工推导）"}
 “$42$ 是一条亦真亦假的断言”是诠释（`MODEL`），[@rem-om-appd-kappa-fixed-points] 只涉及对合、德摩根律与不动点。连“亦真亦假”这个名字也取决于赋值约定：若改让 $g=1$ 表示“无人告知为假”、$p=1$ 表示“有人告知为真”，否定的公式不变，$42$ 却读成“既非真也非假”，亦真亦假的换成 $21$（`手工推导`）。
 
 单轴上的后承语义已有经典文献（`文献结果`）。取“告知为真”的状态 `10`、`11` 为指定值，要求前提都取指定值时结论也取指定值，便得到一级衍推的四值语义，见 J. M. Dunn（“Intuitive Semantics for First-Degree Entailments and ‘Coupled Trees’”, *Philos. Stud.* **29**, 149–168, 1976, [10.1007/BF00373152](https://doi.org/10.1007/BF00373152)）与 N. D. Belnap Jr.（“A Useful Four-Valued Logic”, in *Modern Uses of Multiple-Valued Logic*, Reidel, 5–37, 1977, [10.1007/978-94-010-1161-7_2](https://doi.org/10.1007/978-94-010-1161-7_2)）。它不会由矛盾推出一切：$A$ 取 `10` 时 $A$ 与 $\neg A$ 都取指定值，而另一命题 $B$ 可以取 `00`。去掉 `01` 后，三值片段给出 G. Priest 的悖论逻辑的语义（“The Logic of Paradox”, *J. Philos. Logic* **8**(1), 219–241, 1979, [10.1007/BF00258428](https://doi.org/10.1007/BF00258428)）。
 
-尚缺的是把两处否定放进同一个系统。$\neg$ 作用于高六位的投影开关，$\kappa_6$ 作用于低六位的状态，两者的定义域不同。怎样的后承关系能同时尊重 $\mathcal B_8$ 的布尔运算、$\star$ 的复合与 $\kappa_6$ 的否定，列入[第十九章的开放问题](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。
+两处否定可以放进同一个系统（`手工推导`）。$\neg$ 作用于高六位的投影开关，$\kappa_6$ 作用于低六位的状态，两者的定义域不同；把状态 $x$ 写成常值字 $(0,x)$，命题就都是 $\mathcal M_{4096}$ 中的字。规定 $H\vdash K$ 为：对每个状态 $x$，$T_H(x)$ 的每一位都不超过 $T_K(x)$ 的对应位。这是自反、传递的单前提后承关系，它同时尊重三样东西。
+
+- **布尔运算。** 在 $\mathcal B_8$ 上，$(a,0)\vdash(a',0)$ 恰好说每根轴上 $a_i\le a'_i$，即像的包含，$\neg$ 把它颠倒。$\mathcal B_8$ 的交与并就是两个字逐点按位的最小与最大。
+- **状态的否定。** 在常值字上它是状态的按位序，也就是上表的真值序：从假到真，既非真也非假与亦真亦假并列居中。$\kappa_6$ 在每根轴上交换两位再逐位取反，把它颠倒。
+- **复合。** 右乘任何字 $L$ 都保持它，因为 $T_{H\star L}(x)=T_H(T_L(x))$。左乘 $L$ 保持它，当且仅当 $T_L$ 按位单调。逐轴检查 $x\mapsto(a\odot_4x)\oplus b$ 的十六种情形，单调的恰是四个常值与恒等，所以这样的 $L$ 恰是 $125$ 枚幂等字。
+
+真值序因此与复合相容，但能从左边作用而不破坏它的只有断言。两个否定仍是两个运算：字 $0$ 既是 $\mathcal B_8$ 的底，又是状态 $0$ 的常值字，$\neg$ 把它送到 $1344$，$\kappa_6$ 把它送到常值 $63$。
 :::
 
 ## 20.7 这个模型在哪里止步 {#sec-om-appd-logic-boundary}
@@ -374,8 +389,10 @@ $\mathcal M_{4096}$ 里不幂等的操作会不会带来新的像？先看一般
 若 $a_ixa_i=a_i$，则 $a_ix$ 是幂等标量，以它为乘子、把平移中多余的部分去掉，便得到同像的幂等操作。反过来，$E$ 固定 $P$ 的一切像点；比较 $0$ 与 $1$ 处的取值，就能解出所需的 $x$。完整证明由 Lean 内核检查。
 :::
 
+所引声明建立在 Mathlib 上。只有有限多根轴时，或者能在全部轴上同时选定 $K$ 的元素时，同一等价在严格库中另有声明 [`idempotent_with_same_image_iff`](lean:D5/S3/Algebra/AxisAffineMaps/ImagesAndFlats.idempotent_with_same_image_iff)。不加这样的前提时，那里的右边是：有一族 $x\in K^{\mathcal I}$，在每根轴上满足 $a_ix_ia_i=a_i$。
+
 ::: {.example #ex-om-appd-oblique-flats title="斜交子空间与失效的分配律（手工推导 / NUM）"}
-坐标轴方向的直线有 $3\times16=48$ 条，坐标平面方向的平面有 $3\times4=12$ 张。余下的 $288$ 条直线与 $72$ 张平面都不是 $\mathcal E_{125}$ 中断言的像。放宽到 $\mathcal M_{4096}$ 的全部 $4096$ 个操作也无济于事：域中取 $x=a_i^{-1}$ 或 $x=0$，[@prop-om-appd-regular-ranges] 的条件总成立，所以任何操作的像都已是某条断言的像，恰好还是那 $125$ 个集合。
+坐标轴方向的直线有 $3\times16=48$ 条，坐标平面方向的平面有 $3\times4=12$ 张。余下的 $288$ 条直线与 $72$ 张平面都不是 $\mathcal E_{125}$ 中断言的像。放宽到 $\mathcal M_{4096}$ 的全部 $4096$ 个操作也无济于事：域中取 $x=a_i^{-1}$ 或 $x=0$，[@prop-om-appd-regular-ranges] 的条件总成立，所以任何操作的像都已是某条断言的像（[`every_image_is_idempotent_image`](lean:D5/S3/Algebra/ThreeAxisWordImages.every_image_is_idempotent_image)），恰好还是那 $125$ 个集合。
 
 斜线 $D=\{(t,t,0):t\in\mathbb F_4\}=\{0,5,10,15\}$ 显示了丢掉的是什么。记 $X=\operatorname{im}64$、$Y=\operatorname{im}256$ 为前两根坐标轴，则
 
@@ -387,9 +404,9 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="文献归属与证据分层"}
-本章的定理盒与命题盒以所链接的 Lean 冻结声明为准，这些声明在 Mathlib 上陈述，所用公理不出 `propext`、`Classical.choice` 与 `Quot.sound` 三条。盒外关于三根轴的吸收判据、$\kappa_6$ 的德摩根律、不动点与服从排中律的字，由行内链接的冻结声明给出，它们只用 `OmegaInit` 与 `OmegaMath`，严格端公理记录为 `[]`。盒外的反例与其余清单为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
+本章的定理盒与命题盒以所链接的 Lean 冻结声明为准。幂等判据、幂等操作的计数、像与包含的前两条、复合与合取、幂等标量居中的五种说法以及过一点的布尔代数，所引声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有计数的两条记有公理，即 `propext` 与 `Quot.sound`。其余各盒，即取像的双射、极大可交换族、反序对合的形状与不动集、哪些像来自幂等操作，所引声明在 Mathlib 上陈述，所用公理不出 `propext`、`Classical.choice` 与 `Quot.sound` 三条。正文行内链接的声明在严格端也都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`。在官方端，$125$ 枚幂等字的计数、极大族的布尔版本以及反序对合的四条有限版本记有 `propext` 与 `Quot.sound`，`located_maximal_families_iff`、$\kappa_6$ 的不动点清单与服从排中律的字的清单记有 `propext`，其余各条不记公理。盒外的具体反例、后承关系与其余清单为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
 
 “以幂等操作取代集合容器”是 `MODEL`。它在本章的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::
 
-因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑。用字的复合连同一个统一的否定实现斜交子空间的交与和、与两种否定相容的后承关系，以及这套构造在带载荷余代数一侧的幂对象，都留在[第十九章](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)的开放问题中。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
+因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用一个后承关系。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，以及这套构造在带载荷余代数一侧的幂对象，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
