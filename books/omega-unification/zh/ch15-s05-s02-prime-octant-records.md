@@ -41,15 +41,15 @@ $$
 
 §30.9 的膨胀矩阵把 $(S,M)$ 变为 $(7S+6M,S+M)$，两类计数中 Mystic 的极限占比为 $4-\sqrt{15}$。若固定一个规则，每步从有限长八分体记录输出一个符号，该符号的频率必在 $\tfrac14\mathbb Z+\beta\mathbb Z$ 中，因为每个被选记录对应以上述分界点为端点的区间。由盖尔丰德–施奈德定理，$\beta$ 是超越数：若 $2\beta$ 为无理代数数，取 $\log(-1)=i\pi$，则 $(-1)^{2\beta}=z_0$ 应为超越数。这个频率群不含无理代数数，从而排除了用这种规则产生上述 Mystic 占比的途径。Chair44 的八个单位立方格中占七格，计量的是原型的空间体积；相邻原型怎样拼合还取决于接触规则。这些推导依赖指定的旋子与观测规则，独立于冻结的经典黎曼猜想。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [盖尔丰德原文](https://www.mathnet.ru/eng/im4924) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e118598bfe42983eb54bc888d06330b56024e873/experiments/ch39-omega-research/replay/prime-octant-itinerary.py)
 
-把一次八分球选址的六位送给另一种层级读头，哪些信息会随它传下去？ `MODEL` 将六位分作低、高两个三位字 $u,v$，坐标 $j$ 上的四进数字取 $u_j+2v_j$，故一帧选择中心的次数是 $k=u\cdot v$。在 Chair44 的代换闭包 $Y_0$ 中，以 $u,v$ 依次作为两层低位偏移。观察者保留全部前缀，直到粗层允许的标签在当前格址上全给出同一结果。`CERT` 第一帧后全部 $64$ 个前缀仍有歧义。两帧之后，按总中心数从零至六排列，尚有歧义的前缀数为 $(117,99,105,66,9,3,1)$。`ARGUED` 将每层未解码前缀的均匀质量乘上格指数的 $-s$ 次幂，再从零帧起求和。$s=0$ 给出平均等待 $221/105$ 帧。实际子椅的转移表在每两层检查一次时只需七类状态，最大特征值在实变量 $z=2^{-s}>0$ 上为 $(3+z^3)/64$。于是未解码级数的实收敛边界恰为 $-\log_2(61)/3$，那里有简单极点。[实际子椅的标签来源](https://github.com/the-omega-institute/trureturing-books/blob/f56f3e9eaf65f613cc0f78a25b12a725b78ad77a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [带权转移与留数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371189376)
+把一次八分球选址的六位送给另一种层级读头，哪些信息会随它传下去？ `MODEL` 将六位分作低、高两个三位字 $u,v$，坐标 $j$ 上的四进数字取 $u_j+2v_j$，故一帧选择中心的次数是 $k=u\cdot v$。在 Chair44 的代换闭包 $Y_0$ 中，以 $u,v$ 依次作为两层低位偏移。观察者保留全部前缀，直到粗层允许的标签在当前格址上全给出同一结果。`CERT` 第一帧后全部 $64$ 个前缀仍有歧义。两帧之后，按总中心数从零至六排列，尚有歧义的前缀数为 $(117,99,105,66,9,3,1)$。`ARGUED` 将每层未解码前缀的均匀质量乘上格指数的 $-s$ 次幂，再从零帧起求和。$s=0$ 给出平均等待 $221/105$ 帧。实际子椅的转移表在每两层检查一次时只需七类状态，最大特征值在实变量 $z=2^{-s}>0$ 上为 $(3+z^3)/64$。于是未解码级数的实收敛边界恰为 $-\log_2(61)/3$，那里有简单极点。[实际子椅的标签来源](https://github.com/the-omega-institute/trureturing-books/blob/f56f3e9eaf65f613cc0f78a25b12a725b78ad77a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [带权转移与留数](https://github.com/the-omega-institute/trureturing-experiments/blob/7ca6e7baf2287cb36fe2e171a7668a0706ce389c/experiments/quantum-geometry/ch30-s09-notes/chair44-central-count-transfer.md)
 
-在 Spectre 的两类型替换上，可以明确指定同样六位怎样接线。每层以一个三位字从八槽中选一槽。单砖的八槽填七个单砖和一个 Mystic，Mystic 的八槽填六个单砖、一个 Mystic、一个空槽。到空槽即停。从一枚单砖起步，每两层检查一次，计入两层都走通的历史。`CERT` 说明两个 Mystic 槽和那个空槽的号码，共有 $448$ 种接线。它们的无权两层计数矩阵都等于 $\left(\begin{smallmatrix}55&48\\8&7\end{smallmatrix}\right)$，按均匀帧权重从零帧起求和都得到 $4160/129$。以同一个 $z^k$ 标记走通的帧，则有 $100$ 个不同的计数矩阵。实收敛横坐标约在 $[-0.065676,-0.057885]$ 内，两端各有三种接线达到相应极值。改变槽号保留了替换计数，却会改变格指数与走通事件的关联。将一个槽进一步指认为砖面上的具体位置，需要相应的摆位数据。[全部接线与第一正零点的两端读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+在 Spectre 的两类型替换上，可以明确指定同样六位怎样接线。每层以一个三位字从八槽中选一槽。单砖的八槽填七个单砖和一个 Mystic，Mystic 的八槽填六个单砖、一个 Mystic、一个空槽。到空槽即停。从一枚单砖起步，每两层检查一次，计入两层都走通的历史。`CERT` 说明两个 Mystic 槽和那个空槽的号码，共有 $448$ 种接线。它们的无权两层计数矩阵都等于 $\left(\begin{smallmatrix}55&48\\8&7\end{smallmatrix}\right)$，按均匀帧权重从零帧起求和都得到 $4160/129$。以同一个 $z^k$ 标记走通的帧，则有 $100$ 个不同的计数矩阵。实收敛横坐标约在 $[-0.065676,-0.057885]$ 内，两端各有三种接线达到相应极值。改变槽号保留了替换计数，却会改变格指数与走通事件的关联。将一个槽进一步指认为砖面上的具体位置，需要相应的摆位数据。[全部接线与第一正零点的两端读数](https://github.com/the-omega-institute/trureturing-experiments/blob/d25b8e6ed6c711029b00f0b540c84917882be52b/experiments/omega-unification/spectre-slot-certificates/README.md#weights-on-successful-frames)
 
-若让两个读头接收同一串六位字，两者能继续多久？只要 Chair44 的候选标签仍有多个且 Spectre 槽仍合法，就保留这条历史。依次写出单砖的 Mystic 槽、Mystic 自身的 Mystic 槽和空槽。`CERT` 两种接线 $(0,1,0),(7,6,7)$ 在两帧后均留下 $362/4096$ 的历史；若两端各自独立取字，该概率高出 $4953/1048576$。`ARGUED` 逐帧迭代联合转移矩阵可得，两种接线在各帧的首次停止时间分布相同，平均为 $10909873/5248320$ 帧。格指数却能区分它们。按 $z=2^{-s}$ 标记存活前缀，前者的正实收敛半径是 $(3969/64)^{1/3}$，后者的是 $(\sqrt{249}-1)/2$。联合计数用书中的低位优先 Chair44 前缀和从根向下的 Spectre 槽。若在枚举中反转整个字，一端用图像向前更新时，另一端须用原像检验给定根的可行性。[联合转移与两帧直接复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7372485252)
+若让两个读头接收同一串六位字，两者能继续多久？只要 Chair44 的候选标签仍有多个且 Spectre 槽仍合法，就保留这条历史。依次写出单砖的 Mystic 槽、Mystic 自身的 Mystic 槽和空槽。`CERT` 两种接线 $(0,1,0),(7,6,7)$ 在两帧后均留下 $362/4096$ 的历史；若两端各自独立取字，该概率高出 $4953/1048576$。`ARGUED` 逐帧迭代联合转移矩阵可得，两种接线在各帧的首次停止时间分布相同，平均为 $10909873/5248320$ 帧。格指数却能区分它们。按 $z=2^{-s}$ 标记存活前缀，前者的正实收敛半径是 $(3969/64)^{1/3}$，后者的是 $(\sqrt{249}-1)/2$。联合计数用书中的低位优先 Chair44 前缀和从根向下的 Spectre 槽。若在枚举中反转整个字，一端用图像向前更新时，另一端须用原像检验给定根的可行性。[联合转移与两帧直接复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ec524916f83967e16e66de75d289b16a012f2997/experiments/omega-unification/chair44-spectre-joint/README.md)
 
 <a id="ou-spectre-prime-stopping-boundary"></a>
 
-**按到达类型计数的 Landau 边界。** `MODEL` 沿用两类型槽表，从 $S$ 及登记数 $1$ 起步。每个字由两个有序的三位槽号组成。两槽都走通才重置到到达子胞，登记数在到达 $S$ 时乘 $2$，到达 $M$ 时乘 $3$。历史在首个遇空的帧结束，终帧保留完整六位，首槽已空也逐个计入八种预写的第二槽，登记数保持原值。令 $a_N$ 计数首次失败时登记为 $N$ 的完整历史，每条历史权重为一。$N=2^p3^q$ 唯一确定成功深度 $p+q$，所以每个 $a_N$ 有限。对实数 $X\ge1$，令 $V(X)=\sum_{N\le X}a_N$。[两素数停帧模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886) · [同一帧字的格指数读数](#ou-spectre-lattice-index-clock)
+**按到达类型计数的 Landau 边界。** `MODEL` 按 loning 的停帧模型，沿用两类型槽表，从 $S$ 及登记数 $1$ 起步。每个字由两个有序的三位槽号组成。两槽都走通才重置到到达子胞，登记数在到达 $S$ 时乘 $2$，到达 $M$ 时乘 $3$。历史在首个遇空的帧结束，终帧保留完整六位，首槽已空也逐个计入八种预写的第二槽，登记数保持原值。令 $a_N$ 计数首次失败时登记为 $N$ 的完整历史，每条历史权重为一。$N=2^p3^q$ 唯一确定成功深度 $p+q$，所以每个 $a_N$ 有限。对实数 $X\ge1$，令 $V(X)=\sum_{N\le X}a_N$。[完整终帧的整数复算](#ou-spectre-terminal-word-replay) · [同一帧字的格指数读数](#ou-spectre-lattice-index-clock)
 
 `ARGUED` 矩阵的列记起始类型，行记到达类型。成功列和对 $64$ 取补得到失败行 $f=(1,9)$。令 $x=2^{-s},\ y=3^{-s}$，$e_S=(1,0)^{\mathsf T}$，在绝对收敛域内对成功深度求矩阵几何和，得
 
@@ -61,7 +61,7 @@ $$
 
 `CERT` 从 $S$ 起步，零次成功后有 $a_1=1$。一次成功分别贡献 $a_2=55$、$a_3=8\cdot9=72$。两次成功的次序 $SM$ 后有 $55\cdot8\cdot9=3960$ 条首败历史，$MS$ 后有 $8\cdot48\cdot1=384$ 条，合为 $a_6=4344$。[完整终帧的整数复算](#ou-spectre-terminal-word-replay)
 
-`ARGUED` 实参数上，正矩阵 $H(s)$ 的 Perron 根严格递减，因 $H(5)$ 的左上元 $55/32>1$，其 Perron 根大于 $1$，而 $H(6)$ 的两列和均小于 $1$。因此有唯一的 $\sigma\in(5,6)$ 使 Perron 根等于 $1$。此处另一特征值为 $6^{-\sigma}$，将 $x,y$ 取在 $s=\sigma$ 处可得 $D'(\sigma)=(55-y)x\log 2+(7-x)y\log 3>0$，实极点为单极点。逐项取模后，正矩阵 $H(\Re s)$ 的几何和控制 $\Re s>\sigma$ 的绝对收敛。正系数与实极点给出 $\Re s\le\sigma$ 时绝对和发散，因此 $\sigma$ 是绝对收敛横坐标。若 $H(\sigma+it)z=z$ 有非零解，取模得到 $|z|\le H(\sigma)|z|$。用正左 Perron 向量配对迫使等号，矩阵正性使 $|z|$ 的两分量均非零。各行三角等号于是迫使两条自环相位满足 $2^{-it}=3^{-it}=1$。素因数唯一分解给出 $t=0$，故延拓函数在整条边界线上只有实点这一极点。[矩阵几何和与边界等号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+`ARGUED` 实参数上，正矩阵 $H(s)$ 的 Perron 根严格递减，因 $H(5)$ 的左上元 $55/32>1$，其 Perron 根大于 $1$，而 $H(6)$ 的两列和均小于 $1$。因此有唯一的 $\sigma\in(5,6)$ 使 Perron 根等于 $1$。此处另一特征值为 $6^{-\sigma}$，将 $x,y$ 取在 $s=\sigma$ 处可得 $D'(\sigma)=(55-y)x\log 2+(7-x)y\log 3>0$，实极点为单极点。逐项取模后，正矩阵 $H(\Re s)$ 的几何和控制 $\Re s>\sigma$ 的绝对收敛。正系数与实极点给出 $\Re s\le\sigma$ 时绝对和发散，因此 $\sigma$ 是绝对收敛横坐标。若 $H(\sigma+it)z=z$ 有非零解，取模得到 $|z|\le H(\sigma)|z|$。用正左 Perron 向量配对迫使等号，矩阵正性使 $|z|$ 的两分量均非零。各行三角等号于是迫使两条自环相位满足 $2^{-it}=3^{-it}=1$。素因数唯一分解给出 $t=0$，故延拓函数在整条边界线上只有实点这一极点。
 
 `ARGUED` 令 $U(t)=0$（$t<0$），$U(t)=V(e^{t/\sigma})$（$t\ge0$）。它非降且右连续，在 $t=0$ 有质量 $a_1$ 的原子。含此原子的 Laplace–Stieltjes 变换为 $F(\sigma z)$。减去 $C/(z-1)$ 后，它在 $\Re z=1$ 的每一点解析延拓。由 Wiener–Ikehara 定理，沿实数 $X\to\infty$ 有
 
@@ -69,11 +69,11 @@ $$
 V(X)\sim CX^\sigma,\qquad C=\frac{1+65\,3^{-\sigma}}{\sigma D'(\sigma)}>0 .
 $$
 
-[Korevaar（2006），Wiener–Ikehara 定理 5.1](https://pure.uva.nl/ws/files/3884512/41210_S0002_9939_05_pdf#page=9) · [累计主项推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+[Korevaar（2006），Wiener–Ikehara 定理 5.1](https://pure.uva.nl/ws/files/3884512/41210_S0002_9939_05_pdf#page=9)
 
-`NUM` 对 $D$ 的实零点二分并计算导数，得到 $\sigma\approx5.798700972,\ C\approx0.2745598503$。[实根与留数的数值](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+`NUM` 在 $[5,6]$ 上对 $D$ 二分五十次，取所得区间的中点代入上式的 $C$，得 $\sigma\approx5.798700972,\ C\approx0.2745598503$。
 
-`ARGUED` 只数至少走通两帧的首败历史时，对每个实数 $X\ge3$，恰去掉零次和一次成功的 $1+55+72=128$ 条，故仍有同一主项。这给出深类中已经首败的完整历史的单位权主项。固定长度的单端记录还把截断时仍存活的前缀归入深类。[浅类的精确首败计数](#ou-spectre-terminal-word-replay) · [单端钟的三类合同](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+`ARGUED` 只数至少走通两帧的首败历史时，对每个实数 $X\ge3$，恰去掉零次和一次成功的 $1+55+72=128$ 条，故仍有同一主项。这给出深类中已经首败的完整历史的单位权主项。固定记录长度 $n\ge2$，单端钟的加性误差为零。每条候选历史内的未知增益固定，各候选可分别拟合。截断时仍存活的前缀也归入深类。存在一个报告同时兼容所有深类成功帧数。[浅类的精确首败计数](#ou-spectre-terminal-word-replay) · [单端钟的三类合同](https://github.com/the-omega-institute/trureturing-experiments/blob/d25b8e6ed6c711029b00f0b540c84917882be52b/experiments/omega-unification/spectre-slot-certificates/README.md#a-single-readout-of-the-first-stop)
 
 **余项的固定幂次与跳跃。** `ARGUED` 由 $\log3/\log2$ 的无理性，取 $t_m=2\pi q_m/\log2\to\infty$，使整数 $q_m$ 满足 $q_m\log3/\log2$ 到最近整数的距离趋零。平移后的分母与分子在紧集上一致趋回原函数。在以 $\sigma$ 为中心逐次缩小的圆盘上应用 Rouché 定理，得到分子未消去的一列非实极点。绝对收敛域和边界唯一性迫使它们从左侧逼近 $\Re s=\sigma$。对任何固定 $\delta>0$，若实截止有 $V(X)-CX^\sigma=O(X^{\sigma-\delta})$，则
 
@@ -81,15 +81,14 @@ $$
 F(s)-\frac{Cs}{s-\sigma}=s\int_1^\infty (V(x)-Cx^\sigma)x^{-s-1}\,dx
 $$
 
-给出 $\Re s>\sigma-\delta$ 的全纯延拓，与这些极点矛盾。[近共振极点与 Mellin 积分](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+给出 $\Re s>\sigma-\delta$ 的全纯延拓，与这些极点矛盾。
 
-`ARGUED` 用 $\ell=(1,48\,2^{-\sigma}/(1-7\,3^{-\sigma}))$ 把 $H(\sigma)$ 变成列随机矩阵 $P_{ij}=\ell_iH(\sigma)_{ij}/\ell_j$。从 $S$ 启动，令 $W_j$ 数前 $j$ 步到达 $M$ 的次数。展开矩阵中的槽字重数，逐帧相乘得到每条成功前缀的链质量 $\ell_iN^{-\sigma}$，其中 $i$ 是末态。由 $\sigma>5$ 得 $\ell_M<2$，故两类末态均有 $f_i/\ell_i\ge1$。乘入完整终帧数 $f_i$，得 $a_NN^{-\sigma}\ge\Pr(W_j=v)$，其中 $N=2^{j-v}3^v$。二态链的第二特征值为 $\rho=6^{-\sigma}$。相隔 $h$ 步的到达指示量的协方差等于 $\rho^h$ 乘较早指示量的方差，所以 $\operatorname{Var}(W_j)\le j(1+\rho)/(4(1-\rho))<j/3$。切比雪夫不等式把至少 $2/3$ 的质量放在距均值不超过 $\sqrt j$ 的区间内，区间至多有 $2\sqrt j+1$ 个整数。于是每个 $j\ge1$ 都有某个 $v\in\{0,\ldots,j\}$ 的点质量至少为 $2/(9\sqrt j)$。由 $\log N\ge j\log 2$ 和成功深度的唯一性，无穷多个不同的整数 $N$ 满足
+`ARGUED` 按 loning 的推导，用 $\ell=(1,48\,2^{-\sigma}/(1-7\,3^{-\sigma}))$ 把 $H(\sigma)$ 变成列随机矩阵 $P_{ij}=\ell_iH(\sigma)_{ij}/\ell_j$。从 $S$ 启动，令 $W_j$ 数前 $j$ 步到达 $M$ 的次数。展开矩阵中的槽字重数，逐帧相乘得到每条成功前缀的链质量 $\ell_iN^{-\sigma}$，其中 $i$ 是末态。由 $\sigma>5$ 得 $\ell_M<2$，故两类末态均有 $f_i/\ell_i\ge1$。乘入完整终帧数 $f_i$，得 $a_NN^{-\sigma}\ge\Pr(W_j=v)$，其中 $N=2^{j-v}3^v$。二态链的第二特征值为 $\rho=6^{-\sigma}$。相隔 $h$ 步的到达指示量的协方差等于 $\rho^h$ 乘较早指示量的方差，所以 $\operatorname{Var}(W_j)\le j(1+\rho)/(4(1-\rho))<j/3$。切比雪夫不等式把至少 $2/3$ 的质量放在距均值不超过 $\sqrt j$ 的区间内，区间至多有 $2\sqrt j+1$ 个整数。于是每个 $j\ge1$ 都有某个 $v\in\{0,\ldots,j\}$ 的点质量至少为 $2/(9\sqrt j)$。由 $\log N\ge j\log 2$ 和成功深度的唯一性，无穷多个不同的整数 $N$ 满足
 
 $$
 a_N\ge\frac{2\sqrt{\log2}}9\,\frac{N^\sigma}{\sqrt{\log N}} .
 $$
 
-[逐字链权与二态方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387957573)
 
 `ARGUED` 记 $E(X)=V(X)-CX^\sigma$。在上述每个 $N$，$E(N)-E(N^-)=a_N$，故两侧至少有一侧的绝对误差不小于 $a_N/2$，左侧取极限。对于整数截止，$E(N)-E(N-1)=a_N-O(N^{\sigma-1})$，扣去的量为 $o(N^\sigma/\sqrt{\log N})$。由于 $N-1$ 与 $N$ 的归一化尺度渐近相同，实数和整数截止都满足
 
@@ -99,23 +98,22 @@ $$
 \ge\frac{\sqrt{\log2}}9,\qquad \mathcal D\in\{\mathbb R,\mathbb Z\}.
 $$
 
-[实截止两侧与整数截止](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387957573)
 
 <a id="ou-spectre-lattice-index-clock"></a>
 
-**同一组六位字的格指数钟。** `MODEL` 固定八槽接线，从 $S$ 起步，独立均匀抽取六位帧。深度 $h$ 只保留 $h$ 帧均走通的前缀，含 $h=0$ 的空前缀。每帧 $(u,v)$ 的中心选择数为 $k=\operatorname{popcount}(u\mathbin{\&}v)$，一路累计为 $K=\sum k$，对应格指数 $2^K$。每条尚存前缀对 $T(s)$ 的实际贡献是 $64^{-h}2^{-sK}$，其中 $64^{-h}$ 是原抽样的概率。令 $A(z)_{ij}$ 为从 $j$ 到 $i$ 的成功帧的 $z^k$ 之和，$z=2^{-s}$。用首个非平凡零点 $\rho_1$ 的中心化坐标 $s=\rho_1-1/2$ 作谱读数的标定。 [格指数标权与零点标定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+**同一组六位字的格指数钟。** `MODEL` 固定八槽接线，从 $S$ 起步，独立均匀抽取六位帧。深度 $h$ 只保留 $h$ 帧均走通的前缀，含 $h=0$ 的空前缀。每帧 $(u,v)$ 的中心选择数为 $k=\operatorname{popcount}(u\mathbin{\&}v)$，一路累计为 $K=\sum k$，对应格指数 $2^K$。每条尚存前缀对 $T(s)$ 的实际贡献是 $64^{-h}2^{-sK}$，其中 $64^{-h}$ 是原抽样的概率。令 $A(z)_{ij}$ 为从 $j$ 到 $i$ 的成功帧的 $z^k$ 之和，$z=2^{-s}$。用首个非平凡零点 $\rho_1$ 的中心化坐标 $s=\rho_1-1/2$ 作谱读数的标定。 [格指数标权与零点标定](https://github.com/the-omega-institute/trureturing-experiments/blob/d25b8e6ed6c711029b00f0b540c84917882be52b/experiments/omega-unification/spectre-slot-certificates/README.md#weights-on-successful-frames)
 
-`ARGUED` 对深度求和得 $T(s)=\mathbf{1}^{\mathsf T}(I-A(2^{-s})/64)^{-1}e_S$，其中虚轴上的级数绝对收敛，因为每种起始类型至多有 $63$ 个成功字。[格指数的逐帧权重与转移矩阵](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+`ARGUED` 对深度求和得 $T(s)=\mathbf{1}^{\mathsf T}(I-A(2^{-s})/64)^{-1}e_S$，其中虚轴上的级数绝对收敛，因为每种起始类型至多有 $63$ 个成功字。[格指数的逐帧权重与转移矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/d25b8e6ed6c711029b00f0b540c84917882be52b/experiments/omega-unification/spectre-slot-certificates/README.md#weights-on-successful-frames)
 
-`NUM` 取首个正零点纵坐标 $\gamma_1\approx14.134725141734694$。经典 RH 给出该零点的横坐标 $1/2$，故校准参数为 $s=i\gamma_1$。按 $S$ 的 Mystic 槽、$M$ 的 Mystic 槽、$M$ 的空槽列接线，$(0,1,0)$ 与 $(7,6,7)$ 的 $T(i\gamma_1)$ 读数分别约为 $1.097860331+0.087575967i$ 与 $1.147545063+0.078227631i$。[LMFDB 零点表](https://www.lmfdb.org/zeros/zeta/) · [两套接线及第一正零点的读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+`NUM` 取首个正零点纵坐标 $\gamma_1\approx14.134725141734694$。经典 RH 给出该零点的横坐标 $1/2$，故校准参数为 $s=i\gamma_1$。按 $S$ 的 Mystic 槽、$M$ 的 Mystic 槽、$M$ 的空槽列接线，$(0,1,0)$ 与 $(7,6,7)$ 的 $T(i\gamma_1)$ 读数分别约为 $1.097860331+0.087575967i$ 与 $1.147545063+0.078227631i$。[LMFDB 零点表](https://www.lmfdb.org/zeros/zeta/) · [两套接线及第一正零点的读数](https://github.com/the-omega-institute/trureturing-experiments/blob/d25b8e6ed6c711029b00f0b540c84917882be52b/experiments/omega-unification/spectre-slot-certificates/README.md#weights-on-successful-frames) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 对实际素幂阶梯 $\psi(X)=\sum_{n\le X}\Lambda(n)$，同一经典 RH 定理另给出 Schoenfeld 界的 RH 参数。对每个实数 $X\ge5000$，有 $|\psi(X)-X|\le(7/8)\sqrt X\log^2 X$。[Schoenfeld 的实截止界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
 
-`ARGUED` 单位权停帧计数的主项和余项使用两类型槽表、正系数及其转移矩阵。 [单位权停帧计数的输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+`ARGUED` 单位权停帧计数的主项和余项使用两类型槽表、正系数及其转移矩阵。见[按到达类型计数的 Landau 边界](#ou-spectre-prime-stopping-boundary)。
 
 <a id="ou-spectre-terminal-word-replay"></a>
 
-**完整终帧的整数复算。** `CERT` 复算程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [完整失败字约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+**完整终帧的整数复算。** `CERT` 复算程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-experiments/blob/d25b8e6ed6c711029b00f0b540c84917882be52b/experiments/omega-unification/spectre-slot-certificates/README.md#weights-on-successful-frames) · [停帧模型的完整字约定](#ou-spectre-prime-stopping-boundary)
 
 [复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/terminal-octant-slot-counts.py)
 
@@ -727,7 +725,7 @@ $$
 
 `ARGUED` 现在让观察者读取参考格的实际标签 $l$。相位几乎处处唯一决定标签。对于例外相位，可在其上任选一个合法铺砌；下文的未定前缀上界保证各种选择得到相同的极限概率。对中继点 $p$，用 $B_k(l)$ 表示按 $r-p$ 的前 $k$ 位相对地址映到 $l$ 的父标签集合，其中最浅层映射最后作用。Haar 抽样下各标签等概率。事件 $U\equiv p\pmod{2^k}$ 与标签 $l$ 同时出现的概率为 $q_k=|B_k(l)|/(168\cdot8^k)$，故该标签与亮色的联合概率为 $q_1-q_2+q_3-q_4+\cdots$。对标签 $78$，由第零级起底面原像数为 $1,7,49,168,168,\ldots$，极点原像数为 $1,1,7,0,0,\ldots$。相位标记之外也会出现该标签，尤其是标签 $78$ 与极点亮色的联合概率为 $1/10752$。给定该标签，两处亮色的条件概率分别为 $77/192$ 与 $1/64$。对所有标签求和，得到「一个标签加三个路径颜色」在两条路径上的总变差距离 $53/288$。两条路径先验等概率时，最优识别成功率为 $341/576$。[全部标签的精确计算](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-paths.md) · [置换证书](https://github.com/ioannist/six-birds-tiles/blob/d53d2245bc91c01cf81b6490a1cd6732e7f73bd3/certificates/candidate_certificate.json) · [精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-paths.py)
 
-对于 $p=2,3,5$，符号检验 $\cos(2^j\gamma\log p)<0$ 给出相应相位坐标的第 $j$ 位，最低位在先。本书的六素数结果以引入的临界线定理为输入，给出每个固定深度柱集在正零点中的 Haar 极限频率，计数含解析重数。深度 $k$ 时每个站点颜色未定的极限频率为 $8^{-k}$。把位分成互不相交的三位块，由模重合可知参考标签未定的频率至多为 $(511/512)^{\lfloor k/3\rfloor}$。因此标签无法判定的零点所占上密度为零。令 $k$ 增大，算得的联合分布因而传递到采样极限。前 $2048$ 个正零点已出现全部 $168$ 个标签。标签为 $78$ 的 $12$ 个样本中，底面中继点亮八次，极点亮零次。将这项比较用于物理观测还须给出物理量到该组配准读数的映射。[固定深度六素数定理](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [零点样本与来源](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846) · [区间重放](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-zero-sample.py)
+对于 $p=2,3,5$，符号检验 $\cos(2^j\gamma\log p)<0$ 给出相应相位坐标的第 $j$ 位，最低位在先。本书的六素数结果以引入的临界线定理为输入，给出每个固定深度柱集在正零点中的 Haar 极限频率，计数含解析重数。深度 $k$ 时每个站点颜色未定的极限频率为 $8^{-k}$。把位分成互不相交的三位块，由模重合可知参考标签未定的频率至多为 $(511/512)^{\lfloor k/3\rfloor}$。因此标签无法判定的零点所占上密度为零。令 $k$ 增大，算得的联合分布因而传递到采样极限。前 $2048$ 个正零点已出现全部 $168$ 个标签。标签为 $78$ 的 $12$ 个样本中，底面中继点亮八次，极点亮零次。将这项比较用于物理观测还须给出物理量到该组配准读数的映射。[固定深度六素数定理](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [零点样本与来源](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-paths.md#sampling-at-positive-zeta-zeros) · [区间重放](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-zero-sample.py)
 
 ### 沿路径搬运切向后，连续观测与逐样本复位有何区别？ {#ou-octant-transport-memory}
 

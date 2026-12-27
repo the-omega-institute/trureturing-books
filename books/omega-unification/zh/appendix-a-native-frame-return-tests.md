@@ -579,7 +579,7 @@ $$
 \sum_{i,j=0}^{2} O_{ji}\cos(\theta_i-\theta_{3+j}+a_i-b_j).
 $$
 
-$O$ 的每个非零条目都给出非零傅里叶系数。哪些线性观测 $H=A\theta\pmod{2\pi}$（$A$ 为整数矩阵）能使各标架下 $(H,Y)$ 的联合分布互不相同？[六素数制备与条件概率的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+$O$ 的每个非零条目都给出非零傅里叶系数。哪些线性观测 $H=A\theta\pmod{2\pi}$（$A$ 为整数矩阵）能使各标架下 $(H,Y)$ 的联合分布互不相同？[六素数制备与条件概率的推导](https://github.com/the-omega-institute/trureturing-experiments/blob/ef3e9a7b087cac078b5602ffe1c992d7fdaf7768/experiments/omega-unification/six-prime-native-event/README.md)
 
 `ARGUED` 最小秩是**四**。达到最小秩的整数行格有六种。删去六个相位中的任意一个，保留其余五个之间的全部整系数差分，即得到其中一种。例如，以这五个时钟之一为参考，记录另外四个时钟与它的相位差。
 

@@ -135,15 +135,15 @@ $$
 
 将 $w_0$ 关于接点奇反射、$o_0$ 偶反射，便得到端点自由时全程配平的剖面。它满足速率和变速率上限，但 $w_0(0)=-1/6$。若端点纤维静止，则在出发段有 $o\le s$，因此 $|w|\le W=\sqrt{s^2-D/3}$。在 $0\le s\le1/5$ 上取 $w=\max(w_0,-W)$、$o=\min(o_0,s)$，到达段作同样的奇、偶反射，中间保留自由解。端段的 $0\le W'\le1$，且 $o_0(1/5)<1/5$，所以两处接合连续，两路仍为 $1$-Lipschitz，并逐点保持反演前的同钟关系。
 
-在必须截取的出发段内点，$W<-w_0$。固定 $r=|w|\le W$ 时，取 $w=-r$ 使 $Y_S$ 最小，同时 $Y_O$ 不变。此时 $A=B/2-Cr>a_*$，所以 $\lambda(Y_O)-\lambda(Y_S)>0$。对 $r$ 求导，其符号由 $r(1-\lambda(Y_S)/\lambda(Y_O))-2CA$ 决定，在内部截取段为负，故 $r=W$ 达到该站的最小钟率差。到达段由反射得到同样的界，其余站位的差为零。这一对剖面同时达到各站的下界，故其全程最大钟率差就是极小极大值 $2\eta_*$。[变速率界、导数符号与取等推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7390187460)
+在必须截取的出发段内点，$W<-w_0$。固定 $r=|w|\le W$ 时，取 $w=-r$ 使 $Y_S$ 最小，同时 $Y_O$ 不变。此时 $A=B/2-Cr>a_*$，所以 $\lambda(Y_O)-\lambda(Y_S)>0$。对 $r$ 求导，其符号由 $r(1-\lambda(Y_S)/\lambda(Y_O))-2CA$ 决定，在内部截取段为负，故 $r=W$ 达到该站的最小钟率差。到达段由反射得到同样的界，其余站位的差为零。这一对剖面同时达到各站的下界，故其全程最大钟率差就是极小极大值 $2\eta_*$。[变速率界、导数符号与取等推导](https://github.com/the-omega-institute/trureturing-experiments/blob/0d4848d3cedda9779069d365d304e065bc9a6233/experiments/omega-unification/endpoint-rest-clock/README.md#pointwise-minimizing-controls)
 
-**NUM。** 在同一同步站位，两路可有共同加性偏移，各路另有绝对值至多为 $\eta$ 的确定性误差。偏移在作差时消去，两个误差最多抵消 $2\eta$。在反演前逐点同钟的容许控制对中，存在一对能给出共同的全程反演后报告恰当 $\eta\ge\eta_*$，等号由上述两条理想钟率迹的逐点中点实现。取出发段上 $\sin s=281/2500$ 的站位给出下界，有理区间覆盖全段给出上界，得到 $1.060890\times10^{-6}<\eta_*<1.060901\times10^{-6}$。该阈值针对保留站位和反演标签的瞬时钟率，积分后的到站固有时是另一种读数。[区间包围与数值见证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7390187460)
+**NUM。** 在同一同步站位，两路可有共同加性偏移，各路另有绝对值至多为 $\eta$ 的确定性误差。偏移在作差时消去，两个误差最多抵消 $2\eta$。在反演前逐点同钟的容许控制对中，存在一对能给出共同的全程反演后报告恰当 $\eta\ge\eta_*$，等号由上述两条理想钟率迹的逐点中点实现。取出发段上 $\sin s=281/2500$ 的站位给出下界，有理区间覆盖全段给出上界，得到 $1.060890\times10^{-6}<\eta_*<1.060901\times10^{-6}$。该阈值针对保留站位和反演标签的瞬时钟率，积分后的到站固有时是另一种读数。[区间包围与数值见证](https://github.com/the-omega-institute/trureturing-experiments/blob/0d4848d3cedda9779069d365d304e065bc9a6233/experiments/omega-unification/endpoint-rest-clock/README.md#continuous-bound-and-replay)
 
 ### 记忆读数与素数旋子轨道 {#ou-throat-memory-gram-rotor-orbits}
 
 **ARGUED。** 若把端点改用固定记忆轴 $i$ 读取，还须区分读数相等与算术可达性。对单位指针 $v$，记录 $(v_i^2,1-v_i^2)$ 与 $(i,j,v)$ 的实 Gram 秩。另以 $1\pm2i,1\pm2j,1\pm2k$ 的共轭作用定义轨道，每次共轭的分母为四元数范数平方 $5$。取 $j$、$u=(-3j+4k)/5$、$w=(32039j-6840k)/32761$。三者的记忆读数均为 $(0,1)$，Gram 秩依次为 $2,3,3$，因为行列式等于指针的 $k$ 分量平方，依次为 $0,16/25,46785600/1073283121$。
 
-$1+2i$ 一步将 $j$ 送到 $u$，所以同轨道也可改变 Gram 秩。另一方面，$u,w$ 的记忆读数和秩都相同，而从 $j$ 出发的任何有限门词只会产生既约分母为 $5$ 的幂的坐标。$w$ 的两个非零坐标的既约分母都是 $181^2$，故它不在 $u$ 的轨道内。两种等价关系由此互不蕴含。将带标签的平方份额解释为弧体的时间与空间读数，还需给出保持内积的平面对应与固定的记忆线。[两组有理反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+$1+2i$ 一步将 $j$ 送到 $u$，所以同轨道也可改变 Gram 秩。另一方面，$u,w$ 的记忆读数和秩都相同，而从 $j$ 出发的任何有限门词只会产生既约分母为 $5$ 的幂的坐标。$w$ 的两个非零坐标的既约分母都是 $181^2$，故它不在 $u$ 的轨道内。两种等价关系由此互不蕴含。将带标签的平方份额解释为弧体的时间与空间读数，还需给出保持内积的平面对应与固定的记忆线。[两组有理反例](appendix-g-waist-spin-calibration.md#ou-waist-gram-rank-rotor-orbits)
 
 ## 有速率余量时的固有时稳定性 {#ou-native-proper-time-speed-margin}
 

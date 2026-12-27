@@ -1,6 +1,6 @@
 # 素数数据间距重建的精度 {#ou-zeta-prime-quantile-precision}
 
-[间距律的直接重建](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-prime-quantiles)使用非负核 $K_A(v)=3A\operatorname{sinc}^4(Av/4)/(8\pi)$，其中 $A=\log T/\eta$、$T^{-1/2}\le\eta\le1$。在经典 RH 下从平滑计数密度 $S_A(t)=\sum_\gamma K_A(t-\gamma)$ 得到格归一化的实际联合律 $\mu_T^*$。若随机重建窗口上的累计质量具有一致绝对精度 $\sigma$，则联合 $W_1$ 期望误差为 $O(\eta+\sigma)$。对于此核，数值素数权重的独立分量相对误差幅度至多为 $\varepsilon_p$ 时，累计读数的最坏灵敏度的精确阶为 $\varepsilon_p e^{A/2}/A^4$。这量化了重建所用线性算术读数的精度。
+[间距律的直接重建](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-prime-quantiles)使用非负核 $K_A(v)=3A\operatorname{sinc}^4(Av/4)/(8\pi)$，其中 $A=\log T/\eta$、$T^{-1/2}\le\eta\le1$。经典 RH [@thm-ou-ch03-imported-rh] 把非平凡零点定位为 $1/2+i\gamma$，由平滑计数密度 $S_A(t)=\sum_\gamma K_A(t-\gamma)$ 得到格归一化的实际联合律 $\mu_T^*$。若随机重建窗口上的累计质量具有一致绝对精度 $\sigma$，则联合 $W_1$ 期望误差为 $O(\eta+\sigma)$。对于此核，数值素数权重的独立分量相对误差幅度至多为 $\varepsilon_p$ 时，累计读数的最坏灵敏度的精确阶为 $\varepsilon_p e^{A/2}/A^4$。这量化了重建所用线性算术读数的精度。
 
 ## 单调修正与分位数稳定性
 
@@ -42,7 +42,7 @@ $$
 
 ## 非负带限核的最优精度指数 {#ou-zeta-optimal-prime-readout-precision}
 
-固定两个互不相交且长度为正的正实紧区间 $J_0,J_1$，满足 $\max J_0<\min J_1$。令 $T\ge1$。称偶的非负 Schwartz 核 $K$ 为可用核，若 $\int K=1$ 且其角频率 Fourier 变换 $F(u)=\int K(v)e^{-iuv}\,dv$ 紧支撑。带宽可变，分辨率代价为 $m(K)=\int |v|K(v)\,dv$。在经典 RH 下，平滑计数在 $[U,t]$ 上质量的算术项为
+固定两个互不相交且长度为正的正实紧区间 $J_0,J_1$，满足 $\max J_0<\min J_1$。令 $T\ge1$。称偶的非负 Schwartz 核 $K$ 为可用核，若 $\int K=1$ 且其角频率 Fourier 变换 $F(u)=\int K(v)e^{-iuv}\,dv$ 紧支撑。带宽可变，分辨率代价为 $m(K)=\int |v|K(v)\,dv$。由经典 RH 与显式公式，平滑计数在 $[U,t]$ 上质量的算术项为
 $$
  -\frac1\pi\sum_{n\ge2}\frac{\Lambda(n)F(\log n)}{\sqrt n\log n}\big(\sin(t\log n)-\sin(U\log n)\big).
 $$
@@ -172,7 +172,7 @@ $$
 $$
 二者均为单重谱，且每个完整钟格恰含一个点。在外包紧区间的子区间上，其计数与 $D_T\int\rho_T$ 之差为 $O(1)$，相继缩放 $h$ 间距为 $O(1/D_T)$。第一个谱的钟间距恒为一，第二个谱的钟间距在 $3/2$ 与 $1/2$ 之间交替。在每个尺寸与 $\ell=T^{-1/2}$ 同阶的目标格上，有 $n_A\asymp D_T\ell$ 个起始出现项。由中值定理，缩放间距 $D_T(h_{j+1}-h_j)$ 等于钟间距除以中间密度 $\rho_T$，该密度在一格（包括最后的后继点）上相对变化为 $O(\ell+1/D_T)$。交替间距在每格中的比例为 $1/2+O(1/n_A)$，且钟间距均值为 $1+O(1/n_A)$。按格均值归一化及均匀 $x$ 加权后，联合律在 $W_1$ 中分别收敛到均匀 $x$ 乘以 $\delta_1$，及均匀 $x$ 乘以 $(\delta_{1/2}+\delta_{3/2})/2$。特别地，1-Lipschitz 测试 $|s-1|$ 将二者分离，差趋于 $1/2$。
 
-令 $C_A,C_B$ 为完整有限谱在纵坐标下的右连续累计计数。交错关系 $\gamma_j^A\le\gamma_j^B<\gamma_{j+1}^A$ 给出各处 $0\le C_A-C_B\le1$。对任意非负概率平滑密度 $K$，由 Fubini，完整平滑累计差等于 $(C_A-C_B)*K$，仍位于 $[0,1]$。减去其在左端点 $U$ 的值即得每个 $U\le t$ 上 $|F_A^U(t)-F_B^U(t)|\le1$。因此共同读数 $(F_A^U+F_B^U)/2$ 在每个可能窗口上均距两个准确累计函数的绝对误差至多为 $1/2$。对于利用此观测信息的任意估计器，包含随机窗口的输入联合分布在两模型中相同。三角不等式遂将最大期望 $W_1$ 损失下界为目标律距离的一半，保持正值。对于具有同样局部计数界及固定外包紧区间的有限正谱，上界论证使用相同的跨越估计：将期望端点跨越概率 $O(r/T)$ 在 $O(T\log T)$ 个出现项上求和得 $\mathbb E Q=O(\eta)$。因此半出现项阈值适用于这个未知谱模型，秩上界亦适用于 RH 下的实际带符号零点平滑。
+令 $C_A,C_B$ 为完整有限谱在纵坐标下的右连续累计计数。交错关系 $\gamma_j^A\le\gamma_j^B<\gamma_{j+1}^A$ 给出各处 $0\le C_A-C_B\le1$。对任意非负概率平滑密度 $K$，由 Fubini，完整平滑累计差等于 $(C_A-C_B)*K$，仍位于 $[0,1]$。减去其在左端点 $U$ 的值即得每个 $U\le t$ 上 $|F_A^U(t)-F_B^U(t)|\le1$。因此共同读数 $(F_A^U+F_B^U)/2$ 在每个可能窗口上均距两个准确累计函数的绝对误差至多为 $1/2$。对于利用此观测信息的任意估计器，包含随机窗口的输入联合分布在两模型中相同。三角不等式遂将最大期望 $W_1$ 损失下界为目标律距离的一半，保持正值。对于具有同样局部计数界及固定外包紧区间的有限正谱，上界论证使用相同的跨越估计：将期望端点跨越概率 $O(r/T)$ 在 $O(T\log T)$ 个出现项上求和得 $\mathbb E Q=O(\eta)$。因此半出现项阈值适用于这个未知谱模型，秩上界亦适用于实际带符号零点平滑，因为 RH 使其纵坐标均为实数。
 
 ## 精度约束下的分辨率 {#ou-zeta-prime-precision-resolution}
 
@@ -302,7 +302,7 @@ $$
 $$
 此界对两族核均成立。$g_*$ 的精确边界迹意味着 $\int x^2K_*(x)\,dx=\infty$。否则 Plancherel 给出 $g_*\in H^1(\mathbb R)$，其零延拓将满足 $|g_*(1/2-d)|\le\sqrt d(\int_{1/2-d}^{1/2}|g_*'|^2)^{1/2}=o(\sqrt d)$。故在全部缩放位移上的共同三次尾部界 $C\min(1,(r/R)^3)$ 将迫使弱重缩放极限具有有限二阶矩，产生矛盾。
 
-在经典 RH 下，使用半出现项定理中的同一随机窗口及按格归一化目标。对 $|\gamma|\le C_1T$ 的 $O(T\log T)$ 个带符号出现项，将固定位移对端点窗口平均给出跨越概率至多为 $Cr/T$。对远处出现项，固定充分大的 $C_1$ 下跨越要求 $|X_r|\ge |\gamma|/2$。全局零点计数及二进壳层给出 $\sum_{|\gamma|>C_1T}|\gamma|^{-q}\le C_q T^{1-q}\log T$，其中 $q>1$。上述尾部将全部远处跨越质量界为 $C_N r^2T^{-N-1}\log T$，故 $\mathbb E Q\le Cr\log T$。抖动耦合的代价至多为 $r$，从而半出现项秩证明对每一满足一致精度及可测性要求且 $0\le\sigma<1/2$ 的累计观测给出
+以经典 RH 为输入，使用半出现项定理中的同一随机窗口及按格归一化目标。对 $|\gamma|\le C_1T$ 的 $O(T\log T)$ 个带符号出现项，将固定位移对端点窗口平均给出跨越概率至多为 $Cr/T$。对远处出现项，固定充分大的 $C_1$ 下跨越要求 $|X_r|\ge |\gamma|/2$。全局零点计数及二进壳层给出 $\sum_{|\gamma|>C_1T}|\gamma|^{-q}\le C_q T^{1-q}\log T$，其中 $q>1$。上述尾部将全部远处跨越质量界为 $C_N r^2T^{-N-1}\log T$，故 $\mathbb E Q\le Cr\log T$。抖动耦合的代价至多为 $r$，从而半出现项秩证明对每一满足一致精度及可测性要求且 $0\le\sigma<1/2$ 的累计观测给出
 $$
  \mathbb E W_1(\widehat\mu_T,\mu_T^*)\le C\min\left(1,\frac{T^{-1/2}+r\log T}{1-2\sigma}\right).
 $$

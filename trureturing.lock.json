@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fc6af209b11b40f51d7728493eb93886c46201a3",
-  "pinned_at": "2026-12-27T17:35:37Z",
+  "commit": "872a5cba144f439110c8b3e652d75407f437c397",
+  "pinned_at": "2026-12-27T19:56:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1400,7 +1400,7 @@
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.checkInput_encodeInput",
       "kind": "theorem",
-      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "statement_id": "sha256:96a2743cc7255d96c127ee191c18edd21290e4bfd597ccb06b992278dc8b5a23",
       "line": 418,
       "signature": "theorem checkInput_encodeInput (Γ : List Ty) (t : Term) : checkInput (encodeInput Γ t) = match infer Γ t with | none => .rejected | some a => .accepted a",
       "axioms": [
@@ -1412,7 +1412,7 @@
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.decodeInput_exact",
       "kind": "theorem",
-      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "statement_id": "sha256:96a2743cc7255d96c127ee191c18edd21290e4bfd597ccb06b992278dc8b5a23",
       "line": 318,
       "signature": "theorem decodeInput_exact (input : Bits) (Γ : List Ty) (t : Term) : decodeInput input = some (Γ, t) ↔ input = encodeInput Γ t",
       "axioms": [
@@ -1424,7 +1424,7 @@
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.decodeResult_exact",
       "kind": "theorem",
-      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "statement_id": "sha256:96a2743cc7255d96c127ee191c18edd21290e4bfd597ccb06b992278dc8b5a23",
       "line": 451,
       "signature": "theorem decodeResult_exact (output : Bits) (result : Result) : decodeResult output = some result ↔ output = encodeResult result",
       "axioms": [
@@ -15195,6 +15195,19 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss.single_exception_residue_loss": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OneExceptionResidueLoss.single_exception_residue_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:f5b081e1d69ec603343eb214769182a091fbac653dfb14bdc3428679d5d485c3",
+      "line": 21,
+      "signature": "theorem single_exception_residue_loss {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (s : ℝ) (hs : s ∈ realScores M r rows) : let off",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -63391,6 +63404,14 @@
       "statement_id": "sha256:cdef8c449a8ab5e549aa1e001b09e3adbd7ab562227be2b982db974c7addf2d5",
       "line": 337,
       "signature": "theorem cusp_remainder_bound {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1 / 2) : |R t| ≤ 2 * t ^ 2"
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.exists_window_posDef": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.ActualKernelLocalPositivity.exists_window_posDef",
+      "kind": "theorem",
+      "statement_id": "sha256:a3fdc28158dd52eee79112cd70db76faf11dad80c5ecb45d90d046628ed942c7",
+      "line": 578,
+      "signature": "theorem exists_window_posDef : ∃ δ : ℝ, 0 < δ ∧ δ < Real.log 2 ∧ ∀ n : ℕ, 1 ≤ n → ∀ x : Fin n → ℝ, Function.Injective x → (∀ i j, |x i - x j| ≤ δ) → Matrix.PosDef (fun i j => (K (x i - x j) : ℂ))"
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtAtOne.completed_disk_cauchy": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtAtOne",
