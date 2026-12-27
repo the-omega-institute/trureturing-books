@@ -144,7 +144,7 @@ $$
 
 在经典栈里，$S_{\mathrm{GRH}}$ 因此是定理，它的依据是冻结的临界线定理、C.13.3 的手工推导和那里列出的文献输入；反方向说明它与 [@thm-ou-ch03-imported-rh] 的狄利克雷部分同强度。$\zeta$ 的两步在所钉提交里各有冻结声明（C.13.1 引的 Schoenfeld 型界，以及[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)）；等差数列的显式界与特征版本的偏离定理都没有，所以这里两个方向都停在 `ARGUED`。`CERT` 复算程序用区间算术核对有限段上的 $D_1\ge m$ 与 $\psi(m)\le D_1$，以及本小节、下一小节用到的全部数值常数。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/32ec6d11f9a42d7c59ecec256c9c19b7063da476/experiments/ch39-omega-research/replay/dirichlet-grh-sentence-certificate.py)
 
-## C.13.3 GRH 下对一切模一致的等差数列显式界 {#ou-explicit-grh-progression-bound}
+## C.13.3 由狄利克雷 GRH 得到的、对一切模一致的等差数列显式界 {#ou-explicit-grh-progression-bound}
 
 $S_{\mathrm{GRH}}$ 对 $q$ 没有限制，$q$ 可以远大于 $m$。它需要的界因此要对一切模一致，并带着能与 $D$ 直接比较的常数。
 

@@ -168,7 +168,7 @@ $$
 Split the theta–Mellin integral at $1/\sqrt{2fX}$, and truncate the retained Gaussian series at $\lfloor X^{1/2+a/16}\rfloor$. Multiply by $M_d$ and group terms by the product of the indices. Möbius cancellation handles the low indices. At the higher indices, estimate the square and twice-square resonances and the remaining terms separately. Combine these contributions with the below-cutoff and Gaussian truncation errors, then normalize using the uniform positive lower bound for the modulus of the Gaussian Mellin factor on $K$. The full proof is checked by the Lean kernel.
 :::
 
-**Counting bad primes in a disk from the pointwise moment (written derivation).** Take $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ and $0<r<R$, and apply the moment bound on the outer circle. Write $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$. The twists are nonprincipal, so $F_d$ is holomorphic in a neighborhood of the closed disk. For each prime with an $L$-zero in the inner disk $\overline B(c,r)$ choose one such zero $w_d$. Then $F_d(w_d)^2=1$. Sum the Cauchy formulas at these points and use $\lvert z-w_d\rvert\ge R-r$ on the outer circle to obtain
+**Counting bad primes in a disk from the pointwise moment (written derivation).** Take $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ and $0<r<R$, and apply the moment bound on the outer circle. Write $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$. The twists are nonprincipal, so $F_d$ is holomorphic in a neighborhood of the closed disk. For each prime with an $L$-zero in the inner disk $\overline B(c,r)$ choose one such zero $w_d$. Then $F_d(w_d)^2=1$. Following AlyciaBHZ's derivation, apply the Cauchy integral formula to $F_d^2$. On the outer circle $\lvert z-w_d\rvert\ge R-r$, so $\lvert F_d(w_d)\rvert^2\le \frac{R}{2\pi(R-r)}\int_0^{2\pi}\lvert F_d(c+Re^{it})\rvert^2\,dt$. Sum over the chosen primes and apply [@thm-ou-appb-twist-mollified-moment] to the compact outer circle to obtain
 
 $$
 \#\{d\in\mathcal D_X : L(\cdot,\psi\chi_d)
@@ -176,7 +176,7 @@ $$
 \le \frac{R}{R-r}\,C X^{1-a^2/2}.
 $$
 
-Each prime contributes at most once. The constant can depend on the fixed character, disk, and $a$. Applying the disk argument to general Hecke characters requires a second-moment bound for the corresponding family. [Cauchy integral derivation](https://github.com/the-omega-institute/trureturing-requests/issues/764#issuecomment-7254549489)
+Each prime contributes at most once. The constant can depend on the fixed character, disk, and $a$. Applying the disk argument to general Hecke characters requires a second-moment bound for the corresponding family.
 
 ## A Dihedral Cubic-Field Example {#sec-ou-appb-cubic-hecke}
 

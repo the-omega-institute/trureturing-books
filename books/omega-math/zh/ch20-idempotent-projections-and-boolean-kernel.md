@@ -366,14 +366,17 @@ $x\sqcup \kappa_6(x)=63$ 逐轴要求状态为 `00` 或 `11`，所以恰对 $\{0
 
 单轴上的后承语义已有经典文献（`文献结果`）。取“告知为真”的状态 `10`、`11` 为指定值，要求前提都取指定值时结论也取指定值，便得到一级衍推的四值语义，见 J. M. Dunn（“Intuitive Semantics for First-Degree Entailments and ‘Coupled Trees’”, *Philos. Stud.* **29**, 149–168, 1976, [10.1007/BF00373152](https://doi.org/10.1007/BF00373152)）与 N. D. Belnap Jr.（“A Useful Four-Valued Logic”, in *Modern Uses of Multiple-Valued Logic*, Reidel, 5–37, 1977, [10.1007/978-94-010-1161-7_2](https://doi.org/10.1007/978-94-010-1161-7_2)）。它不会由矛盾推出一切：$A$ 取 `10` 时 $A$ 与 $\neg A$ 都取指定值，而另一命题 $B$ 可以取 `00`。去掉 `01` 后，三值片段给出 G. Priest 的悖论逻辑的语义（“The Logic of Paradox”, *J. Philos. Logic* **8**(1), 219–241, 1979, [10.1007/BF00258428](https://doi.org/10.1007/BF00258428)）。
 
-两处否定可以放进同一个系统（`手工推导`）。$\neg$ 作用于高六位的投影开关，$\kappa_6$ 作用于低六位的状态，两者的定义域不同；把状态 $x$ 写成常值字 $(0,x)$，命题就都是 $\mathcal M_{4096}$ 中的字。规定 $H\vdash K$ 为：对每个状态 $x$，$T_H(x)$ 的每一位都不超过 $T_K(x)$ 的对应位。这是自反、传递的单前提后承关系，它同时尊重三样东西。
-
-- **布尔运算。** 在 $\mathcal B_8$ 上，$(a,0)\vdash(a',0)$ 恰好说每根轴上 $a_i\le a'_i$，即像的包含，$\neg$ 把它颠倒。$\mathcal B_8$ 的交与并就是两个字逐点按位的最小与最大。
-- **状态的否定。** 在常值字上它是状态的按位序，也就是上表的真值序：从假到真，既非真也非假与亦真亦假并列居中。$\kappa_6$ 在每根轴上交换两位再逐位取反，把它颠倒。
-- **复合。** 右乘任何字 $L$ 都保持它，因为 $T_{H\star L}(x)=T_H(T_L(x))$。左乘 $L$ 保持它，当且仅当 $T_L$ 按位单调：单调时逐点比较即可，反过来取 $H$、$K$ 为常值字。逐轴检查 $x\mapsto(a\odot_4x)\oplus b$ 的十六种情形，单调的恰是四个常值与恒等，所以这样的 $L$ 恰是 $125$ 枚幂等字。
-
-真值序因此与复合相容，但能从左边作用而不破坏它的只有断言。两个否定仍是两个运算：字 $0$ 既是 $\mathcal B_8$ 的底，又是状态 $0$ 的常值字，$\neg$ 把它送到 $1344$，$\kappa_6$ 把它送到常值 $63$。
 :::
+
+### 20.6.1 逐点后承与复合 {#sec-om-appd-pointwise-consequence}
+
+把状态 $x$ 看成常值字 $C_x=(0,x)$，便可在同一批字里比较投影和状态。记 $\preceq$ 为状态的逐位序，也就是一组取值为 $1$ 的位包含于另一组。定义 $H\vdash K$ 当且仅当对每个状态 $x$ 都有 $T_H(x)\preceq T_K(x)$。
+
+这个预序在 $\mathcal B_8$ 上是保留轴集合的包含序，交与并就是两个字逐点按位的最小与最大。在常值字上，它是原来的逐位序，也就是第 20.6 节表中的真值序：从假到真，既非真也非假与亦真亦假并列居中。因此，$\neg$ 与 $\kappa_6$ 各自在相应的子集上颠倒同一个预序。它们在交界处已有不同的作用。零字既是 $\mathcal B_8$ 的底元，又是 $C_0$，它在 $\neg$ 下变成恒等字，在 $\kappa_6$ 下变成 $C_{63}$。任何字上的单一运算都无法同时取这两个值。
+
+右乘任意字都保持后承，因为它只把共同的输入 $x$ 换成另一个状态。左乘 $A$ 保持后承，当且仅当 $T_A$ 保持逐位序。充分性由逐点比较得到。必要性只需在 $C_x\vdash C_y$ 上测试，因为 $A\star C_x=C_{T_A(x)}$。
+
+逐轴看，乘子为 $0$ 时，映射为常值，保持逐位序。乘子非零时，映射是四态上的双射。若它保持逐位序，就必须把最小值 $0$ 和最大值 $3$ 各送回原处。前者迫使平移为 $0$，后者迫使乘子为 $1$。因此，能左乘的恰是每轴为常值或恒等的 $125$ 枚幂等字（手工推导，参见 [@thm-om-appd-idempotent-classification]）。真值序与复合相容，但只有断言能从左边作用而不破坏它。任何后承只要在常值字上满足 $C_x\vdash C_y\iff x\preceq y$，其保序左因子就必在这 $125$ 枚字以内。
 
 ## 20.7 这个模型在哪里止步 {#sec-om-appd-logic-boundary}
 
@@ -409,4 +412,4 @@ $$
 “以幂等操作取代集合容器”是 `MODEL`。它在本章的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::
 
-因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用一个后承关系。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个由两枚投影、乘法与同一个否定写成的固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，以及不借用外部幂集，把由带载荷余代数组装的范畴扩充成带有幂对象的范畴，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
+因此，“逻辑与集合”这根支柱在有限模型内的承诺很明确：轴平行的断言可以直接执行，外延相等可以按字判定，每个选定的点都带着一份八元经典逻辑，两种否定共用[第 20.6.1 节](#sec-om-appd-pointwise-consequence)的后承，那里也划出了哪些复合保持次序。过原点的斜交子空间要改用 $3\times3$ 矩阵。给每个子空间选定一个合适的投影，两个由两枚投影、乘法与同一个否定写成的固定的词便给出任意两个子空间的交与和（[`words_give_intersection_and_sum`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_give_intersection_and_sum)）；两个投影可交换时，它们就是 $PQ$ 与 $1-(1-P)(1-Q)$，也就是本章的合取与析取（[`words_of_commuting_projections`](lean:D5/S3/LinearAlgebra/ChosenProjectionWords.words_of_commuting_projections)）。详见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。用同一个否定处理有公共点的仿射子空间，把逐轴的后承扩展到斜交投影，以及不借用外部幂集，把由带载荷余代数组装的范畴扩充成带有幂对象的范畴，仍是那里的开放问题。下一章换用同一批十二位编码的另一种代数，从[模 2730 的中国剩余环](ch21-crt-2730-and-limb-streams.md)进入算术。
