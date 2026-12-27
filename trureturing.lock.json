@@ -511,6 +511,132 @@
         "propext"
       ]
     },
+    "D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagClockwise",
+      "name": "D5.S0.Computability.WordNetwork.BiTagClockwise.macro_step",
+      "kind": "theorem",
+      "statement_id": "sha256:77b0526db82d7de245fe514d3a19722e35563b2469e75b8764b53d42e487a5f6",
+      "line": 166,
+      "signature": "theorem macro_step {q n : Nat} {table : Table q n} {step : SourceStep q n} (rules : Rules table step) (state : Fin (n + 1)) (head : Fin q) (tail : List (Fin q)) : continueFor step (charge ⟨state.castSucc, head, tail⟩ (table state head)) (encode table ⟨state.castSucc, head, tail⟩) = some (encode table (execute tail (table state head))) ∧ charge ⟨state.castSucc, head, tail⟩ (table state head) = (execute tail (table state head)).ring.length + 1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagClockwise",
+      "name": "D5.S0.Computability.WordNetwork.BiTagClockwise.run_encode",
+      "kind": "theorem",
+      "statement_id": "sha256:77b0526db82d7de245fe514d3a19722e35563b2469e75b8764b53d42e487a5f6",
+      "line": 303,
+      "signature": "theorem run_encode {q n : Nat} {table : Table q n} {step : SourceStep q n} (rules : Rules table step) (fuel : Nat) (c : Config q n) : runSource step fuel (encode table c) = (runClockwise table fuel c).map haltWord ∧ (runSource step fuel (encode table c)).bind decodeHalt = runClockwise table fuel c",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSource.decode_loaded",
+      "kind": "theorem",
+      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "line": 315,
+      "signature": "theorem decode_loaded {q h : Nat} (p : Input q h) : decodeRight q h (load p).tape.right = some (dataword p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSource.initial_spec": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSource.initial_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "line": 103,
+      "signature": "theorem initial_spec {q h : Nat} (p : Input q h) : InitialSpec p (loadInitial p)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSource.source_step_spec": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSource.source_step_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:add52aed3746a214253b14108065d0a22f384ee361f49394ee5ce613d0413fee",
+      "line": 70,
+      "signature": "theorem source_step_spec {q h : Nat} (p : Input q h) : StepSpec p (sourceStep p)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagTerminalReadout.decode_terminal": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagTerminalReadout",
+      "name": "D5.S0.Computability.WordNetwork.BiTagTerminalReadout.decode_terminal",
+      "kind": "theorem",
+      "statement_id": "sha256:7ff27e115509e1912b16f9bced06f81ac7a9400651b8ed961596fc88202226b7",
+      "line": 152,
+      "signature": "theorem decode_terminal {q : Nat} (h marker : Nat) (hh : 0 < h) (hm : 0 < marker) (outerBlankCount : Nat) (left earlier : List Complexity.Symbol) (letters : List (Letter q)) : decode q h (terminalTape h marker outerBlankCount left earlier letters) = some (⟨h - 1, by omega⟩, letters.map Letter.value)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagTerminalReadout.readLetter_length": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagTerminalReadout",
+      "name": "D5.S0.Computability.WordNetwork.BiTagTerminalReadout.readLetter_length",
+      "kind": "theorem",
+      "statement_id": "sha256:7ff27e115509e1912b16f9bced06f81ac7a9400651b8ed961596fc88202226b7",
+      "line": 37,
+      "signature": "theorem readLetter_length {q : Nat} (h : Nat) (letter : Letter q) : readLetter q h (letterLength h letter) = some letter.value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagTerminalReadout",
+      "name": "D5.S0.Computability.WordNetwork.BiTagTerminalReadout.word_observation_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7ff27e115509e1912b16f9bced06f81ac7a9400651b8ed961596fc88202226b7",
+      "line": 171,
+      "signature": "theorem word_observation_iff (q h fuel : Nat) (c : Complexity.Config biTagReference) (payload : Fin h × List (Fin q)) : (∃ tape, Complexity.run biTagReference fuel c = some (true, tape) ∧ decode q h tape = some payload) ↔ ∃ tape, WordNetwork.run (WordNetwork.compile biTagReference (by decide)) fuel (WordNetwork.encodeConfig biTagReference (by decide) c) = some (.inr (true, tape)) ∧ decodeWords q h tape = some payload",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.decode_output",
+      "kind": "theorem",
+      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "line": 233,
+      "signature": "theorem decode_output {right : List Alphabet} {y : Nat} (h : mainTrack (ListBlank.mk right) = ListBlank.mk ((trList [y]).map some).reverse) : decodeOutput right = some y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagUniversalSource",
+      "name": "D5.S0.Computability.WordNetwork.BiTagUniversalSource.fixed_single_tape",
+      "kind": "theorem",
+      "statement_id": "sha256:c3ddf0a507e4d08015bdceb3973f2f1dfe319299aae300facad038a936baea25",
+      "line": 168,
+      "signature": "theorem fixed_single_tape : ∃ u : ToPartrec.Code, (letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt": {
       "module": "D5/S0/Computability/WordNetwork/Simulation",
       "name": "D5.S0.Computability.WordNetwork.bi_tag_empty_output_at_halt",
@@ -1047,6 +1173,86 @@
       "statement_id": "sha256:041236456274e00901bfb568aed8a8cb9d0b63442b595b5c8fe1205f92777e69",
       "line": 176,
       "signature": "theorem same_type_application (Γ : List Ty) (f x : Term) : infer Γ f = infer Γ x → infer Γ (app f x) = none",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCodec.checkInput_encodeInput": {
+      "module": "D5/S0/Rewriting/TypedSKCodec",
+      "name": "D5.S0.Rewriting.TypedSKCodec.checkInput_encodeInput",
+      "kind": "theorem",
+      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "line": 418,
+      "signature": "theorem checkInput_encodeInput (Γ : List Ty) (t : Term) : checkInput (encodeInput Γ t) = match infer Γ t with | none => .rejected | some a => .accepted a",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCodec.decodeInput_exact": {
+      "module": "D5/S0/Rewriting/TypedSKCodec",
+      "name": "D5.S0.Rewriting.TypedSKCodec.decodeInput_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "line": 318,
+      "signature": "theorem decodeInput_exact (input : Bits) (Γ : List Ty) (t : Term) : decodeInput input = some (Γ, t) ↔ input = encodeInput Γ t",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCodec.decodeResult_exact": {
+      "module": "D5/S0/Rewriting/TypedSKCodec",
+      "name": "D5.S0.Rewriting.TypedSKCodec.decodeResult_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:36a976360463a1e18c29792eb585cb30ac6290b8ff421e2a4b6250157dbefe52",
+      "line": 451,
+      "signature": "theorem decodeResult_exact (output : Bits) (result : Result) : decodeResult output = some result ↔ output = encodeResult result",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKNormalization.step_none_iff": {
+      "module": "D5/S0/Rewriting/TypedSKNormalization",
+      "name": "D5.S0.Rewriting.TypedSK.Normalization.step_none_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:9fdae8b78c4fac63c881c49c1e3ec935d2ae5c8972d7053c0fe7aefd7b159c2e",
+      "line": 89,
+      "signature": "theorem step_none_iff (t : Term) : step? t = none ↔ ∀ u, ¬ Step t u",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKNormalization.step_preserves": {
+      "module": "D5/S0/Rewriting/TypedSKNormalization",
+      "name": "D5.S0.Rewriting.TypedSK.Normalization.step_preserves",
+      "kind": "theorem",
+      "statement_id": "sha256:9fdae8b78c4fac63c881c49c1e3ec935d2ae5c8972d7053c0fe7aefd7b159c2e",
+      "line": 102,
+      "signature": "theorem step_preserves (Γ : List Ty) (t u : Term) (a : Ty) : step? t = some u → HasType Γ t a → HasType Γ u a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKNormalization.step_sound": {
+      "module": "D5/S0/Rewriting/TypedSKNormalization",
+      "name": "D5.S0.Rewriting.TypedSK.Normalization.step_sound",
+      "kind": "theorem",
+      "statement_id": "sha256:9fdae8b78c4fac63c881c49c1e3ec935d2ae5c8972d7053c0fe7aefd7b159c2e",
+      "line": 47,
+      "signature": "theorem step_sound (t u : Term) : step? t = some u → Step t u",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKNormalization.terminates": {
+      "module": "D5/S0/Rewriting/TypedSKNormalization",
+      "name": "D5.S0.Rewriting.TypedSK.Normalization.terminates",
+      "kind": "theorem",
+      "statement_id": "sha256:9fdae8b78c4fac63c881c49c1e3ec935d2ae5c8972d7053c0fe7aefd7b159c2e",
+      "line": 236,
+      "signature": "theorem terminates (Γ : List Ty) (t : Term) (a : Ty) : HasType Γ t a → ∃ n u, advance n t = some u ∧ step? u = none ∧ HasType Γ u a",
       "axioms": [
         "propext"
       ]
@@ -14705,6 +14911,19 @@
       "statement_id": "sha256:5373b9b061e4eb20f1ea6f0c1bed15e9117ae15a05fb2918bdba5afd1d7a0401",
       "line": 282,
       "signature": "theorem half_grid_vertex [Nonempty κ] (l u : ι → ℤ) (a : κ → ι → ℤ) (c : κ → ℤ) (hs : ∀ j i, a j i = 1 ∨ a j i = -1) (hc : ∀ j k, (c j - c k) % 2 = 0) (hm : Fintype.card κ ≤ 4) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) (fun j i => a j i) (fun j => c j)).extremePoints ℝ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedEvenExceptionalColumn.grouped_even_tick_with_at_most_one_exception": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedEvenExceptionalColumn",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedEvenExceptionalColumn.grouped_even_tick_with_at_most_one_exception",
+      "kind": "theorem",
+      "statement_id": "sha256:8567f4e61de111f6a32d6d29f7c0fd9ce0414c7b5cd46f25fc00f6a6961d4fb3",
+      "line": 269,
+      "signature": "theorem grouped_even_tick_with_at_most_one_exception {k m r : ℕ} (D : ℕ) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (bound : ∀ g h, 2 < (changes (groupMember rows) g).card → 2 < (changes (groupMember rows) h).card → g = h) (even : r % 2 = 0) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
