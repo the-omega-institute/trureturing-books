@@ -1,5 +1,5 @@
 /* Film · Two cosines lock the third: the Gram window · 两条余弦锁住第三条：格拉姆窗口
-   (book quantum-geometry, part VIII, chapter 29). Scenes for theme/film/engine.js.
+   (book quantum-geometry, part VII, chapter 25, §25.1). Scenes for theme/film/engine.js.
 
    The geometry, as in the chapter and the lab page timeless-causal-crystal (card "window"):
      B = (0, 0, 1) at the north pole, A = (sin θ₁, 0, cos θ₁), C = (sin θ₂ cos φ, sin θ₂ sin φ, cos θ₂),
@@ -166,7 +166,7 @@ function gwFigure3(sh, g, a, o = {}) {
   if (aCirc > 0.003) QG_SPHERE.seg(sh, QG_SPHERE.circlePts([0, 0, g.c2], [0, 0, 1], g.s2, 96), { color: C.now, width: 2.4, alpha: 0.85 * aCirc, dash: [10, 9], back: 0.45 });
   /* the great circle through A and B, when the three are coplanar */
   if (o.flat > 0.003) QG_SPHERE.seg(sh, QG_SPHERE.circlePts([0, 0, 0], [0, 1, 0], 1, 120), { color: C.vio, width: 2.6, alpha: 0.75 * o.flat, back: 0.45 });
-  /* the solid the three arrows span; it flattens to nothing when the three are coplanar */
+  /* the tetrahedron on the three arrows, a sixth of the box they span; it flattens to nothing when the three are coplanar */
   const aVol = (o.aVol || 0) * clamp(Math.abs(g.vol) / 0.12);
   if (aVol > 0.003) sh.poly('vol', { vertices: [[0, 0, 0], g.A, g.B, g.C], faces: [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 2, 3]] }, { color: C.vio, alpha: 0.42 * aVol, edges: C.vio });
   /* A·B and B·C are meridians from the pole B (exact even when C = −B); A·C is a great-circle arc */
@@ -386,7 +386,7 @@ SCENES.volume = S => {
   gwNumTag(x + w - 60, y + 16, a);
   const fx = x + 28;
   gwRich([['det G = 1 − ', C.white], ...gwC('AB', C.cyan), ['² − ', C.white], ...gwC('BC', C.mag), ['² − ', C.white], ...gwC('AC', C.now), ['² + 2', C.white], ...gwC('AB', C.cyan), ...gwC('BC', C.mag), ...gwC('AC', C.now)], fx, y + 84, { size: 27, a });
-  gwRich([['= (volume of A, B, C)² = ', C.vio], [`${gwN(g.det)}`, C.vio]], fx, y + 132, { size: 27, a: a * Q(S, 0, 'Its volume squared', 0.6) });
+  gwRich([['= (box volume · 平行六面体体积)² = ', C.vio], [`${gwN(g.det)}`, C.vio]], fx, y + 132, { size: 27, a: a * Q(S, 0, 'Its volume squared', 0.6) });
   /* symmetric in the letters */
   const qs = Q(S, 1, 'Swap the letters', 0.6) * a * (1 - Q(S, 2, 'Inside', 0.5));
   if (qs > 0) {

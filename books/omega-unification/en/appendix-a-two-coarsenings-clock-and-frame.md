@@ -141,7 +141,7 @@ $$
 $$
 whose difference is $(1-t)(1+3t^2)$. On $(A,1)$ the ratio $g/f$ is increasing since $g'\ge f'$ and $f\ge g$. At $A$ it equals $(1+v/u)/4>v/(2u)$, while $f'/g'\le v/(2u)$ on this interval. Therefore $f^2-rg^2$ is decreasing there. On $[0,C]$ it is a constant times $s^4$, so its maximum is at $0$ or $C$. The value at $A$ is positive and exceeds both. Balancing the two maxima gives
 $$
- d=\frac{\kappa^2}{2}\frac{T^2(f(A)^2-g(A)^2)}{T^2+g(A)^2},qquad
+ d=\frac{\kappa^2}{2}\frac{T^2(f(A)^2-g(A)^2)}{T^2+g(A)^2},\qquad
  f(A)=4u/9,\quad g(A)=(u+v)/9.
 $$
 Thus the two-thirds and terminal readings attain the full adaptive constant for this calibrated pair. The readings are addressed by physical elapsed arclength, and the result also applies to elapsed time when both routes use the same constant speed.

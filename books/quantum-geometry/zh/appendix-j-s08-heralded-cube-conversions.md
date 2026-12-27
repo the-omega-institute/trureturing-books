@@ -4,7 +4,7 @@
 
 若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。论证如下（手工推导）。记 $d=n-m$、$s=n+m$。在下一定理中取 $p=1$，确定性转换等价于 $(a^d,b^d)\in C_s$。先看可达性。六份换六份时 $(1,1)$ 是 $C_{12}$ 的顶点。五份换一份时 $(4/9,1/9)$ 落在 $C_6$ 连接 $(1/3,1/3)$ 与 $(1,-1)$ 的边上。把输入按六份一组处理，再弃去多余的输出，就达到 $6a+b_r$。多余的输入也可以弃去，故只需排除 $n=6a+b_r-1$。$C_s$ 的纵坐标不超过一，而 $r=0$ 时 $d=-1$ 给出 $b^{-1}=\sqrt3$。$r=1,2$ 时 $d=3$，$C_s=C_5$，它在高度 $b^3$ 处的横坐标至多为 $a^3/2$。$r=3$ 时 $d=2$，$C_s=C_8$，它在高度 $1/3$ 处的横坐标至多为 $1/3<a^2$。$r=4$ 时 $d=1$，$C_s$ 是半径 $1/\sqrt3$ 的圆盘，而 $a^2+b^2=1$。$r=5$ 时 $d=0$，$C_s=C_{10}$ 的纵坐标至多为 $1/3<1$。
 
-::: {.theorem #thm-klein64-heralded-copy-frontier title="立方体对跖转换的最优成功率" status="written-proof" proof="pf-klein64-heralded-copy-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429598049" request="https://github.com/the-omega-institute/trureturing-requests/issues/1534"}
+::: {.theorem #thm-klein64-heralded-copy-frontier title="立方体对跖转换的最优成功率" status="written-proof" proof="pf-klein64-heralded-copy-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Optimal heralded cube antipode rates" request="https://github.com/the-omega-institute/trureturing-requests/issues/1534"}
 令 $a=\sqrt{2/3}$、$b=1/\sqrt3$、$g=(a^n,b^n)$、$s=n+m$。凸集 $C_k$ 以十二为周期。若 $k\equiv3\pmod6$，取以原点为圆心、半径 $1/\sqrt3$ 的闭圆盘。其余情形令 $c=\cos(k\pi/2)$，对 $\beta=c\pm\sqrt{c^2+3}$ 的两个值，取下列各点的凸包：
 $$
 \left(\frac{\pm\sqrt{3+2\beta\cos(k\pi/6)}}3,\frac\beta3\right).
@@ -70,7 +70,7 @@ $$
 
 分别制备[第 39.11 节](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code)的两个十二份码字。每个顶点带有一个四面体符号和一个四元集合中的标签。两寄存器共用一套标签；若标签可以同时作任意置换，能区分的只有两个符号和标签是否相同，共八类。测量可以回答「无法判定」，一旦作答就须在每个输入上判对整个类别。
 
-::: {.theorem #thm-klein64-eight-orbit-optimum title="八类有序地址的最优无误读出" status="written-proof" proof="pf-klein64-eight-orbit-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430368985" request="https://github.com/the-omega-institute/trureturing-requests/issues/1539"}
+::: {.theorem #thm-klein64-eight-orbit-optimum title="八类有序地址的最优无误读出" status="written-proof" proof="pf-klein64-eight-orbit-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact unambiguous readout of eight address classes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1539"}
 允许无结果时，最坏输入上的最优成功概率等于下文实对称 $2\times2$ 矩阵 $F$ 的较小特征值 $P$，且 $0.721916300268<P<0.721916300269$。
 :::
 
@@ -145,7 +145,7 @@ $$
 合并自旋零和自旋一所得的界便有 $5\sum\|h\|^2\le1$。每行只在八个顶点中的四个上有贡献，且内积模方为 $1/3$，故八顶点的平均成功率至多为 $1/30$。由正性并对纯分量取平均，同一界也适用于混合参考态。
 :::
 
-::: {.corollary #cor-klein64-full-vertex-reference title="用有限参考态识别完整顶点" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7430674315 and 7431033137" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+::: {.corollary #cor-klein64-full-vertex-reference title="用有限参考态识别完整顶点" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Identifying the full vertex with a finite reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 在共同未知旋转下，若要无误识别具体的立方体顶点，接收方已知独立的参考制备标签时，最坏成功率为正当且仅当信号数 $n\ge7$、参考比特数 $r\ge7$。当 $r=7$ 时，最优成功率为 $35(n-6)/(369(n+1))$。只允许单一固定参考态时，正成功率阈值是 $n\ge7$、$r\ge8$。在 $r=8$ 时，下述八端口协议可达到 $(n-6)/(729(n+1))$。当 $(n,r)=(7,8)$ 时，该乘积参考态达到 $1/5832$，而在所有固定参考态中优化所得的精确最优成功率为 $5/198$。
 :::
 
@@ -178,7 +178,7 @@ $$
 
 ## 无误读出全部 64 个有序地址 {#sec-klein64-full-ordered-readout}
 
-::: {.theorem #thm-klein64-ordered-address-reference title="完整有序地址的参考态与标签阈值" status="written-proof" proof="pf-klein64-ordered-address-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436336908" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+::: {.theorem #thm-klein64-ordered-address-reference title="完整有序地址的参考态与标签阈值" status="written-proof" proof="pf-klein64-ordered-address-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Reference and label thresholds for full ordered addresses" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
 把一个胞写成立方体顶点的有序对 $(v,w)$，每端各发七份相同的顶点态。两个信号寄存器和独立制备的参考态经历同一未知旋转。要求每个地址都有正概率被正确读出，允许拒答，误报概率为零。参考量子位少于 $14$ 个时，任何独立的制备标签都无法满足要求。其余三个临界值如下。
 
 | 参考量子位数 | $14$ | $15$ | $16$ |
@@ -215,7 +215,7 @@ $$
 相同、相邻、面对角和对跖四类各有 $8,12,12,4$ 对，每类的 $t_M$ 依次约为 $0.01689923,0.00920923,0.00924211,0.01025378$。在两个七次式的乘积上用总自旋 Casimir 的谱投影计算 $q_\ell$，四类的全部权重均为有理数。[可重跑的有理投影和平方根区间](https://github.com/the-omega-institute/trureturing-experiments/tree/71c94a43e70a05debd9bcece77f2fc4a46a414e1/experiments/klein64-tagged-address-readout)
 :::
 
-::: {.theorem #thm-klein64-fifteen-address-rate title="十五位参考的同时配对与对角胞极限" status="written-proof" proof="pf-klein64-fifteen-address-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436753196" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+::: {.theorem #thm-klein64-fifteen-address-rate title="十五位参考的同时配对与对角胞极限" status="written-proof" proof="pf-klein64-fifteen-address-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Simultaneous pairings and the diagonal limit with fifteen reference qubits" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
 两个有序端点各发送七份信号。允许十五个参考量子位以及读者可见的独立制备标签，要求全部 $64$ 个输入上零误报。记 $p_{15}$ 为在所有胞上最大化的最坏正确率，$p_{\rm diag}$ 为在同一零误报要求下仅对八个对角胞计算并最大化的最坏正确率。则
 $$
 \frac{19600}{34448733}\le p_{15}\le p_{\rm diag}
@@ -243,7 +243,7 @@ $$
 这些数由有限求和得到。以顶点为轴，$\hat s_i$ 在归一化 Dicke 基中的非零系数为 $(v_1,v_4,v_7)=(2\sqrt{2/7},\,-7/\sqrt{35},\,-2\sqrt2)/\sqrt{369/35}$，其中 $v_k$ 的磁量子数为 $7/2-k$。记 $p_{\ell m}=\bigl(\sum_{k+k'=7-m}\langle\tfrac72,\tfrac72-k;\tfrac72,\tfrac72-k'\mid\ell,m\rangle v_kv_{k'}\bigr)^2$，则 $w_\ell=\sum_mp_{\ell m}$、$M_\ell=\sum_mm\,p_{\ell m}$。由此得 $C(-1)\approx5.19759$、$C(1)\approx5.37462$。一条纯制备至多能报告一个对角胞，所以对角最坏率至多为单胞最优率的八分之一。均匀选取八个定向最优制备即达此界。
 :::
 
-::: {.theorem #thm-klein64-eight-label-optimum title="十五个参考比特与八种可见标签的最优读出率" status="written-proof" proof="pf-klein64-eight-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437586647" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+::: {.theorem #thm-klein64-eight-label-optimum title="十五个参考比特与八种可见标签的最优读出率" status="written-proof" proof="pf-klein64-eight-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Optimal readout with fifteen reference qubits and eight visible labels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
 两个端点各给出七份顶点信号。在共同未知旋转、零误报和恰好八种可见制备标签下，十五个参考量子比特的最优最坏胞成功率满足 $0.000720338408<p_{15,8}<0.000720338484$，四舍五入至小数点后九位为 $0.000720338$。
 :::
 
@@ -255,7 +255,7 @@ $$
 若有一个孤立标签，即使把它的对角报告免费提供，另外七个标签仍须覆盖其余 $63$ 个胞。在每一核心上取正对偶矩阵，使同一参考自旋的对角压缩之和至多为恒等。每个胞向允许报告它的端点收取最小的倒易列二次型值。相加所得总成本超过 $802.7866$，严格超过上述可达成本的四倍，故孤立情形不能改进最优率。证书用 $384$ 位区间核对正定主元和全部 $24$ 个正旋转。[八标签区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9ee359646496166b2278847b5f5187c757346ee8/experiments/klein64-tagged-address-readout/eight_labels.py)
 :::
 
-::: {.theorem #thm-klein64-any-label-optimum title="十五个参考比特与任意有限个可见标签" status="written-proof" proof="pf-klein64-any-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7437715264, 7437838873 and 7437920484" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+::: {.theorem #thm-klein64-any-label-optimum title="十五个参考比特与任意有限个可见标签" status="written-proof" proof="pf-klein64-any-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Fifteen reference qubits with any finite number of visible labels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
 两端各发送七个信号比特，共同经历同一未知旋转。要求对全部 64 个有序胞零误报，令 $p$ 为最坏胞的最优正确报告率。允许任意有限个与输入无关的可见制备标签，每个标签可使用十五比特参考混态。则 $0.000722602177<p<0.000722602254$。下述有限半定规划的精确最优值恰需十六个标签。能严格超过八标签成功率的最少标签数为九。最优值四舍五入到小数点后九位是 $0.000722602$，严格超过上文的八标签最优值。
 :::
 
@@ -389,7 +389,7 @@ $$
 
 ### 允许读出器知道制备分支时，误报能降到多少？
 
-::: {.theorem #thm-klein64-biseparable-error-floor title="任意二可分参考态的误报下界" status="written-proof" proof="pf-klein64-biseparable-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434612839" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+::: {.theorem #thm-klein64-biseparable-error-floor title="任意二可分参考态的误报下界" status="written-proof" proof="pf-klein64-biseparable-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, A wrong-report floor for every biseparable reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
 发送者均匀选择一个立方体顶点，制备七份相同的信号。独立的八比特参考态可沿任一非平凡二分割制备为乘积态，也可将这些制备混合。两个寄存器经历同一未知转动。即使读出器知道选中了哪个制备分支，正确、错误报告占全部试验的比例 $C,W$ 仍满足
 $$
 C\le0.0249+10^{15}W .
@@ -434,7 +434,7 @@ $$
 :::
 
 
-::: {.theorem #thm-klein64-noisy-preparation-tag title="制备标签串错时的两种极限" status="written-proof" proof="pf-klein64-noisy-preparation-tag" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7435460162" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+::: {.theorem #thm-klein64-noisy-preparation-tag title="制备标签串错时的两种极限" status="written-proof" proof="pf-klein64-noisy-preparation-tag" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Two limits for errors in the preparation label" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 七份相同信号编码一个立方体顶点。制备方可按独立经典标签选择八比特二可分参考态。两组比特经历同一未知转动，接收方只收到该标签经过有限经典信道后的输出。若每个发送标签都有正概率变成每个接收符号，则完全禁止误报时，最优的最坏顶点正确率为 $4/397$。
 
 对四符号对称信道，设每个标签以概率 $\epsilon$ 串错，三个错误符号等概率。记 $S(\epsilon,w)$ 为均匀顶点上的平均误报率至多为 $w$ 时可达的最优最坏顶点正确率。若 $\epsilon\downarrow0$ 且 $w=o(\epsilon)$，则 $S\to4/397$。若 $\epsilon,w\downarrow0$ 且 $w\ge(5/369)\epsilon$，则 $S\to5/369$。
@@ -459,7 +459,7 @@ $d(S)$ 由[@thm-klein64-tagged-zero-optimum]证明中的递推计算，而对其
 当 $w=o(\epsilon)$ 时，从最优协议中取一个收敛子列。先验、四个二可分参考态与四组读出器均在紧集上。对保有正权的制备标签，每个串错符号的权重为 $p_a\epsilon/3$，故极限中每个制备与读出器的组合都无误报。上段按秩一情形重配读出器的论证再次给出 $4/397$。另一种极限中，选取均匀的对跖轴，旋转同一枚六加二参考态，并按接收轴给两个极点输出重新命名。轴收到正确时，最坏顶点正确率贡献 $(1-\epsilon)5/369$。轴串错时，所有已报告的极点都属于另一轴，平均误报率为 $\epsilon\,5/369$。完美标签的读出器可以模拟此信道；由紧性，其在 $w\downarrow0$ 时的最优值趋于零误报最优值 $5/369$。这给出第二个极限。两比特制备见[@thm-klein64-tagged-zero-optimum]。
 :::
 
-::: {.theorem #thm-klein64-block-tag-exponent title="经典侧信道的最优误报指数" status="written-proof" proof="pf-klein64-block-tag-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7435919752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+::: {.theorem #thm-klein64-block-tag-exponent title="经典侧信道的最优误报指数" status="written-proof" proof="pf-klein64-block-tag-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Optimal wrong-report exponent for a classical side channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 在七份信号、八个参考量子位的立方体顶点读出中，制备者独立于顶点选取一个长度为 $n$ 的经典词，并依词制备二可分参考态。经典词经过有限字母、处处正的无记忆信道 $W$，不使用反馈。给定所发词与顶点后，信道输出与量子寄存器条件独立。接收者可以依整个输出词选择测量，也可以拒答。设 $W_x$ 为输入 $x$ 的输出分布，且至少两行不同。在最坏顶点正确率趋于 $5/369$、均匀顶点平均误报率 $w_n\to0$ 的方案中，每次信道使用的最佳指数为
 $$
 \sup\liminf_{n\to\infty}\frac{-\log w_n}{n}
@@ -478,7 +478,7 @@ $$
 
 例如比特以概率 $1/4$ 独立翻转时，一个最优列含两个零和两个一，指数为 $(\log3)/3$。把 $000,011,101,110$ 各自的每一位重复 $60$ 次。任意两词在 $120$ 位上不同。候选词与每个竞争者相异的这 $120$ 位中，收到的词都至多有 $44$ 位与候选词不符，才接受该候选。配合四个不交的物理端口对，$180$ 次信道使用保证每个顶点的正确率高于 $0.0134837$，平均误报低于 $5.18\times10^{-21}$。数值来自两个精确的有理二项和。正确候选被某个竞争者否决的概率至多为 $3\Pr\{\operatorname{Bin}(120,1/4)>44\}<0.0049$。错误候选须在与真词相异的位上通过检验，三者合计的概率至多为 $3\Pr\{\operatorname{Bin}(120,3/4)\le44\}<2.752\times10^{-18}$，再乘异轴误报率 $25/13284$ 即得第二个数。
 
-::: {.theorem #thm-klein64-feedback-tag-exponent title="反馈记录数与最优误报指数" status="written-proof" proof="pf-klein64-feedback-tag-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436168200" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+::: {.theorem #thm-klein64-feedback-tag-exponent title="反馈记录数与最优误报指数" status="written-proof" proof="pf-klein64-feedback-tag-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, How many feedback records attain the optimal wrong-report exponent?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 沿用上面的有限正信道 $W$ 和正确率目标 $p_t=5/369$。发端在传输前选好二可分参考态和发送策略，两者独立于顶点。收端根据经典输出和独立随机数回传信息，可能的完整反馈记录至多 $L$ 种，含携带信息的时刻。给定发送策略和完整记录，$n$ 个输入字母便确定。收端可根据全部经典观测选物理测量并弃答。令 $s=\lceil4/L\rceil$，$\mu$ 遍历四字母列 $\boldsymbol x\in\mathcal X^4$ 的概率分布，则均匀平均误报 $w_n$ 的最优指数为
 $$
 E_s=\max_{\mu}\min_{1\le m\le s,\ 1\le a\le4,\ a\ne m}
@@ -497,7 +497,7 @@ $$
 
 二元输入时写 $d=D(P\Vert Q)$、$e=D(Q\Vert P)$、$H=d+e$、$M=\max(d,e)$。$L=1$ 时将两行置于每种字母的列在四轴间对称化，给出 $H/3$；各列的十二个有向散度的平均至多为此值。$L=2,3$ 时对换两个待检轴，令 $r$ 为两行字母相异的列比例。两行间的平均散度为 $rH/2$，对任一外部行的向外平均至多为 $M(1-r/2)$。在两行相同的列让它们取产生 $M$ 的源字母；在相异列均匀交换两行；两种情形的外部行都取产生 $M$ 的目标字母，即可同时取等。最大值在 $r=2M/(H+M)$ 处，为 $MH/(M+H)$。$L\ge4$ 时为 $M$。所以一比特反馈严格改善指数当且仅当 $d\ne e$。翻转率为 $1/4$ 的二元对称信道在 $L=1,2,3$ 时均给出 $(\log3)/3$，四种记录给出 $(\log3)/2$。
 
-::: {.theorem #thm-klein64-hidden-feedback-exponent title="一次有噪回传的最优误报指数" status="written-proof" proof="pf-klein64-hidden-feedback-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436240258" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+::: {.theorem #thm-klein64-hidden-feedback-exponent title="一次有噪回传的最优误报指数" status="written-proof" proof="pf-klein64-hidden-feedback-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, One noisy feedback symbol with a private receipt" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 沿用上述正的无记忆前向信道 $W$、预先制备的参考态及正确率目标。现在收端可在 $n$ 次前向使用中的某个预定时刻经有限反向信道 $V$ 发一次 $b$。只有前向发端看到回执 $z$；收端知道自己发出的 $b$，可用全部前向观测选读出器。记 $S_b=\{z:V(z\mid b)>0\}$。选四个可重复的反向输入 $b_1,\ldots,b_4$，让每一列为每个轴 $a$ 和回执 $z$ 指定一个前向字母 $x_a(z)$。对回传时刻和协议优化，误报指数恰为
 $$
 \max_{b_1,\ldots,b_4}\max_{\mu}\min_{\substack{m\ne a\\ z,z'\in S_{b_m}}}
@@ -643,7 +643,7 @@ $$
 下界同时约束这枚参考态上的每一种读出。取 $t=23/4$ 和 $\epsilon=10^{-7}$，在 $n=1$ 取 $A$ 的列为 $V_i\overline{\psi_i}$，$e=(1,\ldots,1)/\sqrt8$。令 $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$，其余扇区令 $Y_n=\epsilon I$。对每个顶点及八个扇区，区间消元给出 $Y_n+tS-(1+t)\sigma_i\succ0$。分别乘报告该顶点的正效应并取迹求和，由每个扇区的效应和至多为 $I$，得到 $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$，其中 $C=\sum_i C_i/8$。代入 $C\ge1/40$ 得 $W\ge0.00202113002409\ldots$。核验程序将八个参考自旋依次与信号自旋 $7/2$ 耦合，使用 256 位球区间复算两个效应和与全部 64 个对偶不等式。[固定版本核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
 :::
 
-::: {.corollary #cor-klein64-reference-score-fidelity title="参考态制备误差下的误报下界" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434460848" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+::: {.corollary #cor-klein64-reference-score-fidelity title="参考态制备误差下的误报下界" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, A wrong-report bound under preparation error" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
 以刚才六加二分块的纯参考态 $|r\rangle$ 为制备目标。实际八比特参考态 $\rho$ 与顶点标签独立，记保真度平方为 $F=\langle r|\rho|r\rangle$。在七份信号、均匀顶点先验和共同未知转动下，若每个顶点的正确报告率至少为 $1/40$，则 $F\ge0.9999$ 时，每种转动不变读出器的平均误报率都大于 $0.0011011$。要做到零误报，必须有 $F\le206713175623/207000000000$。实际参考态可以是混态，也可以跨此分割纠缠。
 :::
 

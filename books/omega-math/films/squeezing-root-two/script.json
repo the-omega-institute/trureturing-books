@@ -1,0 +1,89 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "say": {
+  "Lean": "Leen"
+ },
+ "music": {
+  "bpm": 82,
+  "progression": "d-minor"
+ },
+ "scenes": [
+  {
+   "id": "machine",
+   "name": "TWO WHOLE NUMBERS",
+   "lead": 2.6,
+   "tail": 0.6,
+   "music": [1.0, 0.4, 0.3, 0.0, 0.1],
+   "lines": [
+    ["No fraction equals root two. Yet two whole numbers can trap it as tightly as you like.", "没有哪个分数等于 √2。可是两个整数就能把它夹住，要多紧有多紧。"],
+    ["Start with p and q, both one. The new q is p plus q. The new p is that, plus the old q.", "从 p = 1、q = 1 开始。新的 q 是 p + q；新的 p 是这个和再加旧的 q。"],
+    ["One, one. Three, two. Seven, five. Seventeen, twelve.", "(1, 1)，(3, 2)，(7, 5)，(17, 12)。"]
+   ]
+  },
+  {
+   "id": "flip",
+   "name": "PLUS OR MINUS ONE",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [0.9, 0.5, 0.5, 0.1, 0.2],
+   "lines": [
+    ["Now square p, and take away twice q squared. One minus two is minus one.", "把 p 平方，再减去 q 平方的两倍：1 − 2 = −1。"],
+    ["Nine minus eight is plus one. Forty-nine minus fifty: minus one again.", "9 − 8 = +1；49 − 50，又是 −1。"],
+    ["Lean checks this for every step: p squared and twice q squared differ by one, and they take turns being larger.", "Lean 内核检验了每一步：p² 与 2q² 总是相差 1，两边轮流占大。"]
+   ],
+   "cues": [{"line": 2, "at": 0.8, "kind": "stamp"}]
+  },
+  {
+   "id": "squeeze",
+   "name": "ONE END AT A TIME",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [0.9, 0.6, 0.7, 0.2, 0.3],
+   "lines": [
+    ["So the square of p over q falls short of two, then over, then short again, each time by less.", "于是 p/q 的平方先比 2 小，再比 2 大，然后又小，差得一次比一次少。"],
+    ["That makes a trap: one on the left, three halves on the right, root two in between.", "这就成了一个夹子：左边 1，右边 3/2，√2 在中间。"],
+    ["The next step moves only the left end, to seven fifths. The one after moves only the right, to seventeen twelfths.", "下一步只动左端，移到 7/5；再下一步只动右端，移到 17/12。"],
+    ["Lean checks it at every step: each new fraction lands strictly between the last two, on its own side of root two.", "Lean 内核检验了每一步：新分数严格落在前两个之间，并守在 √2 自己的那一侧。"]
+   ],
+   "cues": [{"line": 3, "at": 0.8, "kind": "stamp"}]
+  },
+  {
+   "id": "width",
+   "name": "HOW TIGHT",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [0.9, 0.7, 0.7, 0.3, 0.4],
+   "lines": [
+    ["How tight is it? Each width is one over the product of the two bottoms: a half, a tenth, a sixtieth.", "夹得多紧？宽度等于两个分母乘积的倒数：1/2、1/10、1/60。"],
+    ["Lean checks that this product is at least two times five to the k.", "Lean 内核检验了：这个乘积至少是 2 · 5ᵏ。"],
+    ["So the gap closes fast. For a thousandth, stop at step four: forty-one over twenty-nine, to ninety-nine over seventy.", "所以缝隙收得很快。要准到千分之一，走到第四步就够：从 41/29 到 99/70。"]
+   ],
+   "cues": [{"line": 1, "at": 0.6, "kind": "stamp"}, {"line": 2, "at": 3.0, "kind": "chime"}]
+  },
+  {
+   "id": "rule",
+   "name": "THE GENERAL RULE",
+   "lead": 0.5,
+   "tail": 0.8,
+   "music": [1.0, 0.7, 0.6, 0.3, 0.3],
+   "lines": [
+    ["Two is not special. Each step multiplied by one plus root two; take a plus b root D instead.", "2 并不特殊。刚才每一步都是乘以 1 + √2；现在换成 a + b√D。"],
+    ["Lean checks the exact condition: the trap works when a is positive and a squared is below D b squared, and only then.", "Lean 内核检验了精确条件：a 为正且 a² 小于 Db² 时夹得住，也只有这时夹得住。"],
+    ["For us that reads: one is below two. A whole-number check, and the trap never fails.", "放到我们这里，就是 1 < 2。验一次整数，夹子就永不失手。"]
+   ],
+   "cues": [{"line": 1, "at": 1.0, "kind": "stamp"}]
+  },
+  {
+   "id": "close",
+   "name": "LEDGER",
+   "lead": 0.5,
+   "tail": 3.2,
+   "music": [1.0, 0.6, 0.5, 0.3, 0.2],
+   "lines": [
+    ["Omega Math: Pell nested intervals and computable reals.", "《OMEGA MATH》· 佩尔嵌套区间流与可计算实数"]
+   ],
+   "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]
+  }
+ ]
+}

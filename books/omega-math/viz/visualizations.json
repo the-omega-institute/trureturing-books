@@ -334,6 +334,111 @@
           "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton"
         }
       ]
+    },
+    {
+      "id": "omega-word-stream-lab",
+      "code": "OMEGA//WORD",
+      "title": "一枚字、一条流 · 第 1 章与续编六章的七件有限对象",
+      "title_en": "One word, one stream · seven finite objects of Chapter 1 and the Continuation",
+      "summary": "七张卡共用一座平面舞台，手里的数据总是有限的，不够时再取一段。高度不超过 M 的有理射影点数得清，积 [9:8] 要等 M 抬到 9；两枚 12 位字换一次次序，从 39 出发落在 18 与 17；一根轴上的十六个映射里，只有五个的第二遍不动任何点；1365 + 1999 的五个余数与 634 一样，越过 2730 的那一圈记在下一节；佩尔区间左右轮流换端点，始终夹住 √2；八面体的棱上取 2113，删去两个对径面后处处无旋，却不是任何一组顶点数的差；系数换成 𝔽₄，二阶导数归零，射流的第三格仍有读数。",
+      "summary_en": "Seven cards share one flat stage. The data in hand is always finite, and more is taken only when needed. The rational projective points of height at most M can be counted, and the product [9:8] enters once M reaches 9. Two 12-bit words applied in the two orders take 39 to 18 and to 17. Of the sixteen maps of one axis, only five have a second pass that moves no point. The sum 1365 + 1999 has the same five residues as 634, and the lap past 2730 is kept in the next limb. The Pell intervals replace their left and right ends in turn around √2. The edge word 2113 on the octahedron has zero curl once two opposite faces are removed, yet it is no difference of vertex values. With coefficients in 𝔽₄ the second derivative vanishes and the third slot of the jet still has a reading.",
+      "path": "omega-word-stream-lab/",
+      "thumbnail": "omega-word-stream-lab/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-27",
+      "tags": [
+        "有限视界",
+        "12 位字",
+        "幂等映射",
+        "中国剩余",
+        "肢节流",
+        "佩尔方程",
+        "八面体上链",
+        "除幂导数"
+      ],
+      "tags_en": [
+        "finite horizon",
+        "12-bit word",
+        "idempotent maps",
+        "Chinese remainder",
+        "limb stream",
+        "Pell equation",
+        "octahedral cochains",
+        "divided derivatives"
+      ],
+      "theory": [
+        {
+          "label": "第一章 · 纯归纳构造演算与母公理 AXIOM-Ω",
+          "label_en": "Chapter 1 · Bare CIC and the Mother Axiom AXIOM-Ω",
+          "href": "../zh/ch01-axiom-omega-and-cic.html",
+          "href_en": "../en/ch01-axiom-omega-and-cic.html"
+        },
+        {
+          "label": "第十九章 · 闭合 4096 与 42 喉口余归纳：传统数学五大支柱的有限见证",
+          "label_en": "Chapter 19 · Closed 4096 and Throat-42 Coinduction: Finite Witnesses for Five Pillars of Traditional Mathematics",
+          "href": "../zh/ch19-closed-4096-and-throat42-coinduction.html",
+          "href_en": "../en/ch19-closed-4096-and-throat42-coinduction.html"
+        },
+        {
+          "label": "第二十章 · 幂等投影、布尔八元核与逻辑支柱",
+          "label_en": "Chapter 20 · Idempotent Projections, the Eight-Element Boolean Kernel, and the Logic Pillar",
+          "href": "../zh/ch20-idempotent-projections-and-boolean-kernel.html",
+          "href_en": "../en/ch20-idempotent-projections-and-boolean-kernel.html"
+        },
+        {
+          "label": "第二十一章 · 模 2730 五素数中国剩余环与肢节流",
+          "label_en": "Chapter 21 · The Five-Prime Chinese Remainder Ring Modulo 2730 and Limb Streams",
+          "href": "../zh/ch21-crt-2730-and-limb-streams.html",
+          "href_en": "../en/ch21-crt-2730-and-limb-streams.html"
+        },
+        {
+          "label": "第二十二章 · 佩尔嵌套区间流与可计算实数",
+          "label_en": "Chapter 22 · Pell Nested-Interval Streams and Computable Reals",
+          "href": "../zh/ch22-pell-interval-streams.html",
+          "href_en": "../en/ch22-pell-interval-streams.html"
+        },
+        {
+          "label": "第二十三章 · 有理圆群与八面体模 2 上链复形",
+          "label_en": "Chapter 23 · The Rational Circle Group and the Octahedral Mod-2 Cochain Complex",
+          "href": "../zh/ch23-rational-circle-and-octahedral-cochains.html",
+          "href_en": "../en/ch23-rational-circle-and-octahedral-cochains.html"
+        },
+        {
+          "label": "第二十四章 · 幂零射流环上的除幂导数",
+          "label_en": "Chapter 24 · Divided-Power Derivatives on the Nilpotent Jet Ring",
+          "href": "../zh/ch24-divided-power-jets.html",
+          "href_en": "../en/ch24-divided-power-jets.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq"
+        },
+        {
+          "gid": "D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff"
+        },
+        {
+          "gid": "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff"
+        },
+        {
+          "gid": "D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"
+        },
+        {
+          "gid": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates"
+        },
+        {
+          "gid": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff"
+        },
+        {
+          "gid": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact"
+        },
+        {
+          "gid": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"
+        },
+        {
+          "gid": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"
+        }
+      ]
     }
   ]
 }

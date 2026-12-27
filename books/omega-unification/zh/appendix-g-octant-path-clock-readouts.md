@@ -122,7 +122,7 @@ $$
 
 先从该完整律抽取 $\Gamma_1$。在 $|\Gamma_1|=\gamma_k$ 时，分别以 $d_k,c_k,r_k$ 的概率令第二只钟取 $\Gamma_1$、$-\Gamma_1$ 或从原完整律独立重抽。这三个概率之和为一，且只依赖高度。分支按制备方式计数，独立重抽偶然落在同一高度或同一纵坐标时仍计为重抽。记 $d=\sum_k w_kd_k$、$c=\sum_k w_kc_k$、$r=\sum_k w_kr_k$。
 
-::: {.proposition #prop-ou-height-dependent-angular-clock title="高度依赖的零点钟制备与对角读数" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436945249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
+::: {.proposition #prop-ou-height-dependent-angular-clock title="高度依赖的零点钟制备与对角读数" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix G.8.1, Height-dependent zero-clock preparations and diagonal readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
 1. 两只钟的带符号边缘律相同，当且仅当 $r_k=r$ 对权重 $w_k$ 几乎处处成立，即在每个正质量的不同高度上成立。此时各高度可任意分配 $d_k+c_k=1-r$。
 2. 在上述等边缘条件下，只在有限个实际零点共轭对的高度改变直接与共轭的分配，沿任意仿射延迟扫描只会给 $Y$ 加上有限三角多项式。故凡两侧斜率存在之处，斜率跳跃均相同，任取有限个跳跃坐标所得读数也相同。在 $r=0$ 时，改变按重数计的前 $10\,000$ 个正纵坐标所及的不同高度，可使两个制备的 $d$ 相差超过 $0.99416$。
 3. 假定两只钟的带符号边缘律相同。当 $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$ 时，两种对角设置 $(a,a)$ 与 $(a,-a)$ 精确给出重抽率
@@ -167,7 +167,7 @@ $$
 
 每项非负，平方因子至多为 $\min(1,4/(\gamma_1T)^2)$。因 $c=1-r-d$，解不等式 $M_T-d\le e(1-r-d)$ 并与 $0\le d\le1-r$ 合并，即得区间。因此 $T$ 趋于无穷时，$M_T$ 收敛到 $d$。若 $c=0$，则对每个 $T>0$ 都有 $M_T=d$。
 
-区间核算用 Odlyzko 零点表的前 $10\,000$ 个正纵坐标，每项以 $3\cdot10^{-9}$ 为半径，按重数用 $2/[Z(1+\gamma^2)]$ 作配对权。对数导数独立确定 $Z$，给出所列质量 $>0.99416$、未列质量 $<0.00584$。把未列质量作为余弦和的双侧误差加到 $F(a),F(2a)$ 的区间上，得到 $\Delta_a>1.0940$。首个正纵坐标的区间 $14.134725142\pm0.000000003$ 又给出 $4/(10\gamma_1)^2<0.000201$。这些界作用于标定后的总体读数。 [书面证明来源](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436945249) · [区间复算](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089) · [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+区间核算用 Odlyzko 零点表的前 $10\,000$ 个正纵坐标，每项以 $3\cdot10^{-9}$ 为半径，按重数用 $2/[Z(1+\gamma^2)]$ 作配对权。对数导数独立确定 $Z$，给出所列质量 $>0.99416$、未列质量 $<0.00584$。把未列质量作为余弦和的双侧误差加到 $F(a),F(2a)$ 的区间上，得到 $\Delta_a>1.0940$。首个正纵坐标的区间 $14.134725142\pm0.000000003$ 又给出 $4/(10\gamma_1)^2<0.000201$。这些界作用于标定后的总体读数。 [区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/omega-unification/written-proof-certificates/height-dependent-clock.py) · [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 :::
 
 <a id="ou-octant-matched-delay-packet-readout"></a>
@@ -206,7 +206,7 @@ $$
 
 **一种零点钟读数何时把两种输运看成同一个？** 固定返回点处的保定向立方正交标架 $(e_1,e_2,e_3)$。设 $A$ 是待测实 $3\times3$ 切向响应，所有输入和参考设置使用同一制备。采用本页[宽度一的零点钟](#ou-angular-prime-jump)，按重数抽取带符号纵坐标 $\gamma$。给定 $\gamma$，仪器以概率 $(1-\cos(\gamma s))/2$ 触发一次标架变化，其中 $s$ 是谱延迟。触发后，在六个带方向的坐标四分之一圈转动中独立均匀选择 $U$，否则取 $U=I$。对一个输入，同一 $U$ 用于共轭 $U^\top A U$。对每个已知立方旋转 $R$，按相同分布重复制备，测三个有符号重叠 $\langle e_i,RU^\top A Ue_i\rangle$ 的总体均值之和。这样得到 $\operatorname{tr}(R M_s A)$，其中 $M_s A=\mathbb E(U^\top A U)$。这项二值制备给出了具体的仪器模型。
 
-::: {.proposition #prop-ou-zero-controlled-tangent-frame title="零点控制的标架何时丢失三个分量，双延迟何时恢复输运" status="written-proof" proof="pf-ou-zero-controlled-tangent-frame" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437326403" request="https://github.com/the-omega-institute/trureturing-requests/issues/1616"}
+::: {.proposition #prop-ou-zero-controlled-tangent-frame title="零点控制的标架何时丢失三个分量，双延迟何时恢复输运" status="written-proof" proof="pf-ou-zero-controlled-tangent-frame" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix G.8.1, Loss of three tangent components and recovery at double delay" request="https://github.com/the-omega-institute/trureturing-requests/issues/1616"}
 记 $F(s)=\mathbb E\cos(\gamma s)$。平均响应算子 $M_s$ 仅在 $F(s)=-1/2$ 时降秩，此时恰好丢失三个非对角对称分量。任一实延迟 $s$ 和它的两倍 $2s$ 中至少有一个给出满秩算子。实际宽度一零点律在 $(182.47,182.48)$、$(182.49,182.50)$ 中各有奇异延迟。对整个 $182.47\le s\le182.50$，倍延迟算子 $M_{2s}$ 的弗罗贝尼乌斯条件数小于 $2.26$。
 :::
 
@@ -219,7 +219,7 @@ $$
 
 取书中的经典 RH [@thm-ou-ch03-imported-rh] 与固定底数兰道公式 [@thm-ou-fixed-base-landau-cutoff]。若 $s\ne0$，对每个正整数 $n$ 取底数 $\exp(n|s|)$，高度 $H$ 内的第 $n$ 阶相位和为 $O_{n,s}(H)$，而按重数计的正纵坐标数渐近于 $H\log H/(2\pi)$。由 Weyl 判据，$\gamma s$ 的相位等分布。每个零点对的钟权重都为正，故 $|F(s)|<1$ 且 $\cos(\gamma s)$ 的钟加权方差严格为正。在 $F(s)=-1/2$ 处，倍角公式给出 $1+2F(2s)=4\operatorname{Var}(\cos(\gamma s))>0$。在 $s=0$ 两个算子都是恒等。
 
-把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
+把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/ch39-omega-research/replay/route-readout-certificates/tangent_frame_clock.py)
 :::
 
 <a id="ou-singular-route-continuation"></a>
@@ -289,7 +289,7 @@ $L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p
 
 **只读几个素数寄存器，哪些组合足以稳定审计延迟？** 让每个寄存器对同一组固定的延迟概率测量 [@prop-ou-prime-delay-audit] 的归一斜率跳。设 $S$ 为所选素数集合，$x$ 为两种制备的概率差，联合读数误差取 $\max_{p\in S}\|T_{p,n}x\|_\infty$。每个有限 $n$ 的单寄存器系统都可以回代。现在问的是，当延迟档数增多时，能否一直使用同一个误差放大上界。
 
-::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
+::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix G.8.1, Minimal stable selections of the six prime registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
 在 $\{2,3,5,7,11,13\}$ 的非空子集 $S$ 上，存在一个仅依赖 $S$ 的常数 $C$，使下式对所有有限档数 $n$ 及任意两种概率制备的差 $x$ 同时成立
 
 $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
@@ -311,7 +311,7 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 
 两份区间证书用中心雅可比逆的二进有理近似 $A$ 校正 $B=(B_p)_{p\in S}$。两素数盒内 $z\mapsto z-AB(z)$ 的最大范数压缩系数小于 $0.000041$，三素数盒内小于 $0.000269$。中心位移分别小于 $5.1\cdot10^{-11}$、$3.663\cdot10^{-9}$，因此两者均将盒映入自身。证书验证 $\det A\ne0$，故不动点为共同零点。前 $160$ 项以后，用 $\sum_{m>160}m q_p^{m-1}$ 盖住函数尾，逐坐标导数的尾用 $\sum_{m>160}m^2q_p^{m-1}$ 盖住。
 
-两组见证均满足 $|\chi(k)|\le k^{-0.0001}$。截取 $x_j=\chi(j)$ 到第 $n$ 项，完全乘性将每个输出化为 $jm>n$ 的负尾和，大小至多 $(1-q_p)^{-2}n^{-0.0001}$，而 $x_1=1$。在后面平均补入总量 $-\sum_{j\le n}x_j$ 的 $n$ 项，新添的最大绝对值也是 $O(n^{-0.0001})$。所有测量输出仍趋零。将正负两部分按共同质量归一，便得到误差比无界的两种概率制备。[两寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437718405) · [三寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437828575)
+两组见证均满足 $|\chi(k)|\le k^{-0.0001}$。截取 $x_j=\chi(j)$ 到第 $n$ 项，完全乘性将每个输出化为 $jm>n$ 的负尾和，大小至多 $(1-q_p)^{-2}n^{-0.0001}$，而 $x_1=1$。在后面平均补入总量 $-\sum_{j\le n}x_j$ 的 $n$ 项，新添的最大绝对值也是 $O(n^{-0.0001})$。所有测量输出仍趋零。将正负两部分按共同质量归一，便得到误差比无界的两种概率制备。[滤波范数与共同零点的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/omega-unification/written-proof-certificates/prime-register-selection.py)
 :::
 
 <a id="ou-octant-gate-tomography"></a>
@@ -845,9 +845,9 @@ $$\Pr(X_{j+1}=X_j)=\frac{\operatorname{tr}((1-t)T+tT^2)}{48}=\frac{15}{512}-\fra
 对一般复密度态，门的位置会改变最少设置数。若先编码，再用原生门置换有向标签，与空参考臂干涉，三种设置足够；任意两种至多给出 15 个实线性方向，完整厄米矩阵有 16 个。若先让一臂的四个坐标通过门，再对两臂使用同一个 $W$ 读出，两种设置就足够。在对一切整数坐标均能整除的 32 枚门中，496 对不同设置里恰有 96 对满秩。上述最少次数要求各设置共用已知参考相位 $(3+4i)/5$，并保留完整输出。若允许逐设置改变参考相位，编码后分别取 $(3+4i)/5$ 和 $(5+12i)/13$，两种不同轴的旋子也可达到秩 16。**ARGUED / CERT** [两种门序的可观测秩与整除检验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410867119)
 
 **相位漂移时，可以把算术标记夹在两条实测读数之间。** 对同一个素数幂 $n$，令 $t=n/X$，四元数前两项为 $C=(1-t^2)/(1+t^2)$ 和 $V=2t/(1+t^2)$。记 $J=C^2$，目标信号为 $H=J(1-J)$。循环旋子把输出分成两组，每组概率恰为一半。第一组的条件端口差是 $(2J-1)\cos\phi$，第二组直接读出参考值 $\cos\phi$。这一分组只要求两坐标布居保持，允许退相干。每个 $n$ 独立制备两份，对两臂装置分别使用共同附加相移 $0$ 和 $\pi/2$。在每种相移下，记 $U$ 为两份都落入第一组且端口不同的**无条件**概率的两倍，$T$ 为第二组的对应量。令 $B=U_0+U_{\pi/2}-1/4$、$R=T_0+T_{\pi/2}-1/4$，则
-\[
+$$
 R=\frac{1-\mathbb E\cos(\phi_1-\phi_2)}4,\qquad B=H+(1-4H)R,\qquad B-R\le H\le B.
-\]
+$$
 同一对制备若经历相同漂移，便有 $B=H$。两份漂移的联合分布须在两种附加相移下相同，且每份制备的参考相位在各输出标签上共用。**MODEL / ARGUED / CERT** [条件独立、无条件计数与参考相位](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410867119)
 
 取第一份相位为零、第二份余弦为 $1-2J$，让漂移随素数幂变化。按实际冯·曼戈尔特质量平均，在 $X=4096$ 窗的模型期望上下界约为 $0.01915347$ 和 $0.02986227$，中间的理想值约为 $0.02064093$。固定单个 $n$ 可用 $(B-R)/(1-4R)$ 校准。先汇总再取商会受协方差影响，在 $4096$ 和 $65536$ 两窗分别低估约 $0.00063030$ 和 $0.00065320$。将两条实测界乘回同一窗口的原始质量，它们就夹住上文由冻结经典 RH 控制的同一个算术和。因而足够高的实测下界或足够低的实测上界，只要在全部充分大的实尺度达到平方根余项，都能应用前文的兰道判据。**ARGUED / CERT** [两窗区间、加权协方差与冻结输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410867119)
@@ -859,9 +859,9 @@ R=\frac{1-\mathbb E\cos(\phi_1-\phi_2)}4,\qquad B=H+(1-4H)R,\qquad B-R\le H\le B
 <a id="ou-octarcon-dephasing"></a>
 
 **八分弧元的 $56+8$ 分账，能读出多少方向信息？** 在[四坐标编码](#ou-quaternion-octant-frame)中，记 $W_s=(1,s_1,s_2,s_3)/\sqrt8$，$\rho=W\sigma W^\mathsf T$。观测者以强度 $\eta$ 将非对角项乘上 $1-\eta$。用投影 $P=WW^\mathsf T$ 检查输出是否仍在编码子空间，落在外部的概率恰为 $\eta/2$，对每个输入态都成立。另一个可观测量是两次独立测量得到相同卦限的概率。写 $d_s=\rho_{ss}$，符号正交性给出
-\[
+$$
 D=\sum_s d_s^2=\frac18+\frac12\sum_{i<j}(\operatorname{Re}\sigma_{ij})^2,\qquad \frac18\leq D\leq\frac5{16}.
-\]
+$$
 坐标态取下界，等幅四元数 $(1,1,1,1)/2$ 取上界。因而这类纯态经完全去相干后的线性熵 $1-D$ 从 $11/16$ 到 $7/8$。这个范围取决于实际制备。**MODEL / ARGUED / CERT** [两端取等的有理原胞态与解码后的密度矩阵](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7411553203)
 
 在《量子几何》§30.10 的根八分球，正走或倒走 $\mathbf e_1\to\mathbf e_2\to[1:1:1]\to\mathbf e_1$，曲率份额都是 $1/3$，贝里相位分别为 $-\pi/12$ 与 $+\pi/12$。用干涉仪把两种方向的相位分别编码为四元数的两个实坐标，第一根霍普夫轴对这两态给出相同读数。观察卦限符号 $s_1$ 却可在等先验下以 **$3/4$** 的最优单次成功率辨向，直至完全去相干。若先将参考相位转过四分之一圈，再作同样的去相干，保留完整输出时的最优成功率降为 $1/2+(1-\eta)/4$。在完全去相干处，两种设置分别给出 $3/4$ 与 $1/2$。这是同一个回路的方向信息如何依赖读出切面的例子。把相位转换为钟表时间还需要动力学标定。**MODEL / ARGUED / CERT** [带方向的两态、参考相位与精确谱](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7411553203)
@@ -877,9 +877,9 @@ D=\sum_s d_s^2=\frac18+\frac12\sum_{i<j}(\operatorname{Re}\sigma_{ij})^2,\qquad 
 **沿同一局部地址继续走，能保留根原胞的辨向率吗？** 在根八分球，枢轴 $[2:2:1]$ 的正、反贝里回路可用有理射线 $[7:\pm1:0:0]$ 制备，单次最优辨向率为 $16/25$。保留前三次切割实际产生的度量，将顶点列记为 $a,b,c$，在子胞内用同一个局部地址 $v=2a+2b+c$。对附录 G 的 64 个有序地址逐一计算，最低成功率约为 **0.50076889**，最高约为 **0.50719613**。两端各有两个地址取到。这里沿用前面的实相位参考、等先验和完整卦限记录。主动重新制备正交根胞会恢复根胞实验的数值。**MODEL / ARGUED / CERT** [继承度量、64 个地址和两端的精确比较](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412289930)
 
 更一般地，取 $v=m(a+b)+nc$，其中 $t=n/m>0$ 为有理数。令 $A=a\cdot a, B=b\cdot b,V=v\cdot v,N=n\det[a,b,c]$，则
-\[
+$$
 S=\sqrt{ABV}+(a\cdot b)\sqrt V+(b\cdot v)\sqrt A+(v\cdot a)\sqrt B,\qquad y=\tan|\beta|=N/S.
-\]
+$$
 归一化格拉姆行列式 $N^2/(ABV)$ 仍为有理数。对这 64 个地址，辨向率 $F=(1+y)^2/[2(1+y^2)]$ 对**每个正有理 $t$** 都是无理数。54 个地址有两个独立的平方类，已足以排除 $S$ 满足有理辨向率所要求的二次方程。另八个地址的两个锚点具有相同非平凡平方类，余下两个地址各有一根有理长度的锚。对这十种情况，取共轭后只需检验一元整系数多项式有无正有理根。这项结论固定了回路族、锚点列序和测量方式。**ARGUED / CERT** [平方类证明与例外地址的符号核验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412289930)
 
 有理制备仍能夹住同一个算术读数。令 $j=\lfloor 2^k y\rfloor$，分别以斜率 $j/2^k$ 和 $(j+1)/2^k$ 制备两条射线。它们的辨向率夹住 $F$，宽度至多为 $2^{-k}$。以同一素数幂窗口的原始冯·曼戈尔特质量加权，取 $k\ge\lceil(\log_2 X)/2\rceil$，两条界的总宽度为 $O(\sqrt X)$。例如 $X=4096$、地址 000 时，12 位制备给出的概率下界约为 $0.51207170$，理想值约为 $0.51219868$。固定地址的 $F(t)$ 随 $t$ 严格增加，其正窗核在 $\operatorname{Re}s>0$ 的梅林变换无零点，于是可在相同主项上应用仓库冻结经典 RH 的余项和兰道单侧判据。这里衡量的是方向识别；把概率换算成固有时仍需物理标定。**ARGUED / CERT** [有理制备、逐素数分母与两个窗口的复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412289930)
@@ -931,10 +931,10 @@ S=\sqrt{ABV}+(a\cdot b)\sqrt V+(b\cdot v)\sqrt A+(v\cdot a)\sqrt B,\qquad y=\tan
 <a id="ou-octarcon-paired-depth-signal"></a>
 
 **怎样把深层原胞的微弱方向信号从素数计数本身的波动中读出来？** 沿[佩尔回返原胞](#ou-octarcon-pell-frames)，设成功率 $F_r(t)=1/2+b_r(t)$，$t=n/X$，$r$ 为连续保留第三角的次数。把成功率乘以原始冯·曼戈尔特权后，扣去**同一窗口实际总质量** $[\psi(GX)-\psi(X)]/2$。余下的正是方向优势的加权和。若扣去平滑背景 $(G-1)X/2$，在 $X=4096$ 一窗就会额外留下约 $-14.30018592$ 的背景偏差。由仓库冻结经典 RH 对切比雪夫函数的界，对方向优势在自身主项处有
-\[
+$$
 \left|\sum_{X<n\le GX}\Lambda(n)b_r(n/X)-X\int_1^G b_r(t)\,dt\right|
 =O\!\left(r^{-3}\sqrt X\log^2(2X)\right).
-\]
+$$
 这里 $b_r$ 和它在窗口内的导数同时按 $r^{-3}$ 衰减。对每个窗口固定所选帧，该式允许不同窗口使用不同深度。**ARGUED / CERT** [同源扣除、分部求和与两窗原始读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7414917225)
 
 所选深度也可进入单侧判据。若所有充分大的实数 $X$ 都取 $r(X)\ge cX^\epsilon$，$c,\epsilon>0$，则 $r^3 b_r(t)$ 连同一阶导数以 $O(1/r)$ 趋近 $t/(24\sqrt6)$。在深度自己的主项处，归一化方向信号只要有平方根乘对数平方的单侧余项，便可转移到这一固定极限权。每次转移把已有的素数余项幂指数 $q$ 改进为 $\max(1/2,q-\epsilon)$。固定权的梅林乘子在右半平面无零点，有限次使用兰道判据与截断显式公式即可到达临界线。**ARGUED** [变深度估计、非负性与指数迭代](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7414917225)

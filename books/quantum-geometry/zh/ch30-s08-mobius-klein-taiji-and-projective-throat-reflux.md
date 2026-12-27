@@ -521,7 +521,7 @@ $$
 两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到维数一列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。
 :::
 
-::: {.corollary #cor-klein64-curvature-mass-count title="区分选胞概率所需的锥点曲率" status="written-proof" proof="pf-klein64-curvature-mass-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439633604" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+::: {.corollary #cor-klein64-curvature-mass-count title="区分选胞概率所需的锥点曲率" status="written-proof" proof="pf-klein64-curvature-mass-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Cone curvature needed to resolve address probabilities" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
 在附录 J 的正交地址基中，设 $\rho$ 为八地址上的密度矩阵，读数为 $p_{ab}=|\rho_{ab}|^2/\operatorname{tr}(\rho^2)$。考虑只在原四个锥点处分歧的连通覆盖。把两个端点随输运同时置换以及交换端点所得的读数合为一类，并将其中的有序概率相加。要求至少能区分 $k$ 类时，每叶最小负锥曲率质量如下。
 
 | 所需概率类数 | 每叶最小负锥曲率质量 |
@@ -656,7 +656,7 @@ $$
 用同一对 $x,y$ 将 $K$ 映入 $A_i\times B_j$。其像满射到两个因子，且在共同的 $x$ 作用下不变。若像为真子群，Goursat 引理给出两个有限二群的非平凡公共商，商同构与 $x$ 可交换。这个公共商有非零 Frattini 商，须同时为两边 Frattini 商的商模，而两边无共同单因子。故核的像是整个直积。得到的甲板群阶为 $2^{u_i+2f+j}p$，$w$ 恰为二阶，两个交叉帽均为奇数阶。由本节的单分歧点判据，此群实现 $5\pi$。各区间 $[2f+u_i,3f-1+u_i]$ 的起点之差至多为 $f$，覆盖所有 $k\ge2f$。前一推论在 $k=2f-1$ 给出严格大于 $5\pi$ 的值，故阈值精确。对 $p\mid n$，将生成元与 $C_n$ 中的 $1,-1$ 配对，提升后的 $y^p$ 生成 $C_n\to C_p$ 的核，周边仍为二阶。
 :::
 
-::: {.corollary #cor-klein64-prime-pair-curvature title="两组二元表示给出的永久曲率界" status="written-proof" proof="pf-klein64-prime-pair-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434741756" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+::: {.corollary #cor-klein64-prime-pair-curvature title="两组二元表示给出的永久曲率界" status="written-proof" proof="pf-klein64-prime-pair-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Permanent curvature from two binary representations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
 设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。当奇数部分恰为所列的素数时，下文定理给出这些指数的最小性。
 :::
 

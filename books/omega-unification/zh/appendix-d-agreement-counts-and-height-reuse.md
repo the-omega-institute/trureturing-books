@@ -745,7 +745,7 @@ $$
 
 $$
 \begin{aligned}
-F&=2b(b^2-a^2)\cos\theta\sin^3\theta,\
+F&=2b(b^2-a^2)\cos\theta\sin^3\theta,\\
 P&=-4(b^2-a^2)\cos(2\theta)\sin(2\theta).
 \end{aligned}
 $$
