@@ -1,4 +1,4 @@
-# How peak jets detect signed poles at one fixed height {#sec-appm-fixed-height-pole-certificate}
+# Signed poles at a fixed observation height {#sec-appm-fixed-height-pole-certificate}
 
 Repeated zeros with positive weights can preserve every positive Pick matrix; an uncancelled pole of a quotient instead contributes a negative weight to its logarithmic-derivative kernel. These are different observation problems. The complete manual derivation below recovers the negative direction of each negative support even against an infinite positive background, keeping every ordinary sample on one prescribed high horizontal line. The costs are derivative order, sample spacing and precision; no additional Lean verification is claimed.
 

@@ -282,7 +282,7 @@ $$
 
 Here $J$ is independent of $\rho$. The conclusion covers the entire open interval; it does not include the degenerate endpoint model at $\rho=0$.
 
-This is a paper application of the displayed window construction, full-inverse mass estimate and finite-dimensional spectral conversion, with no separate Lean verification badge; the parameter correspondence and formal sources are given in the [formalization interface](https://github.com/the-omega-institute/trureturing/issues/30166). This finite open-chain spectral bound neither constructs a many-body ground state nor determines entanglement across a spatial cut or the dimension of the Rauzy boundary.
+This is a paper application of the displayed window construction, full-inverse mass estimate and finite-dimensional spectral conversion, with no separate Lean verification badge; its full-inverse estimate is derived in [@ex-ch39-p2e-full-inverse-euclidean] from the local theorem [@thm-ch39-p2e-odd-repeat-inverse-mass], and the parameter correspondence is written out above. This finite open-chain spectral bound neither constructs a many-body ground state nor determines entanglement across a spatial cut or the dimension of the Rauzy boundary.
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-zero-energy-asymptotic title="Zero-Energy Spectral Distance for Every Even Tribonacci Open Chain"}

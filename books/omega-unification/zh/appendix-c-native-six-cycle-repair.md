@@ -2,7 +2,7 @@
 
 ## 原生六循环的实与有理正交修复界 {#native-fractran-six-rational-repair}
 
-**MODEL / ARGUED / CERT.** 记 $[a,b](q)=aq\overline b$。取 $u=(1+i+j+k)/2$、$v=(1+i+j-k)/2$，地址 $30030,6006$ 依次执行 $[u,u]$、$[v,u]$，合成为 $X=[i,u^2]$。组合商保留左因子模共同符号和右因子模 $Q_8$，$X$ 的商像阶为六。八个提升为 $[i,u^2r]$，$r\in Q_8$，六次方均为 $-I$。因为 $u^2r$ 是实部 $\pm1/2$ 的半单位，其六次方为一，而 $i^6=-1$。带符号的第六次迭代给出原有的循环提升障碍。 [正交门路径](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
+**MODEL / ARGUED / CERT.** 记 $[a,b]\,(q)=aq\overline b$。取 $u=(1+i+j+k)/2$、$v=(1+i+j-k)/2$，地址 $30030,6006$ 依次执行 $[u,u]$、$[v,u]$，合成为 $X=[i,u^2]$。组合商保留左因子模共同符号和右因子模 $Q_8$，$X$ 的商像阶为六。八个提升为 $[i,u^2r]$，$r\in Q_8$，六次方均为 $-I$。因为 $u^2r$ 是实部 $\pm1/2$ 的半单位，其六次方为一，而 $i^6=-1$。带符号的第六次迭代给出原有的循环提升障碍。 [正交门路径](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
 
 固定任一提升 $X$，给定六个界 $0\le e_j\le2$，令 $\alpha_j=2\arcsin(e_j/2)$。寻找保向正交算子 $T_j$，使有序乘积 $T_6\cdots T_1=I$，且带符号算子误差 $\|T_j-X\|_{\mathrm{op}}\le e_j$。
 

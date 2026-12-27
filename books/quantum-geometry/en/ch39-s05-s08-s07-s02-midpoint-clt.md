@@ -15,7 +15,7 @@ $$
 
 For $n$ uniform on the integers in this window, the variance of $(E_s(n)-c(\rho)\log n)/\sqrt{\log n}$ also tends to $V_\rho$, uniformly in $s$. The proof gives a convergent first-return formula for $V_\rho$.
 
-### Physical comparison and local entropy increments
+## Physical comparison and local entropy increments
 
 Set $b_0=\log 2$ and $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint bonds $s+n-1$ lie beyond the initial prefix $D_K$ of $W=D_K R^K(W)$. Here $|D_K|<3\Lambda^K$ and the three images are $R(A)=ABACABABACABA$, $R(B)=ABACABACABA$, and $R(C)=ABACABA$. The regular depth-$K$ tile containing a midpoint and both its neighbors fit in the corresponding physical chain. Every midpoint is at least $M-1\ge16\Lambda^K$, and the first regular tile ends before $5\Lambda^K$, so both neighbors are regular. Throughout the window $\log n=K\log\Lambda+O(1)$, uniformly in $s$. The O.2.8 comparison can use this common $K$ since the buffer fits and the shorter side has $n=O(\Lambda^K)$ sites. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
@@ -56,7 +56,7 @@ $$
 
 whenever the midpoint lies in that subtile. The comparison uses the true exterior in the physical estimate and holds for every such midpoint.
 
-### Address law, returns, and variance
+## Address law, returns, and variance
 
 Use the vertex $x=(X,e)$ of type $X$ and first-site parity $e$. An indexed child $i$, starting at zero, goes to $(R(X)_i,e+i\bmod 2)$ with probability $w_{R(X)_i}/(\Lambda w_X)$, where $w=(1,\beta-1,\beta^{-1})^{\mathsf T}$. Write $X_j$ for the vertex after $j$ choices and $P$ for the vertex transition. The two-step choices $(0,0),(1,0),(1,1),(0,1),(1,3),(0,3)$ reach all six vertices from each root, so $P^2$ is positive. With $v=(1,\beta^{-1},\beta^{-2})$, the stationary law is $\pi(X,e)=v_X w_X/(2vw)$. The two-sided law $\Pi$ has these starting weights and the indexed transition products on every finite interval. A full depth-$L$ tile with root $x$ gives the exact path law
 
@@ -83,7 +83,7 @@ These expectations can be taken over first-return words, each of probability $\L
 
 For a physical four-site example, the triples $ABA$ and $ACA$ both occur in $R(A)$. With outer hopping $a=\rho^2$ and central hopping $b=\rho$ or $1$, the even-to-odd hopping block has rows $(a,0)$ and $(b,a)$. Its orthogonal polar factor has diagonal $2a/\sqrt{4a^2+b^2}$, so the left two sites have entropy $2h((1-2a/\sqrt{4a^2+b^2})/2)$. The midpoint with central $C$ has strictly larger entropy at this length.
 
-### Complete-tile estimate with the endpoint weight
+## Complete-tile estimate with the endpoint weight
 
 Let $t$ be a complex moment parameter and $z$ mark the number of steps. From the reset state put $F(z,t)=\mathbb E[z^T e^{tR_T}]$, and let $B(z,t)$ have coefficient at $z^m$ equal to $\mathbb E[e^{t S_m}g(X_m);T>m]$. From an admissible initial state $\xi$ (vertex and two boundary functions), use its first mark time $D_\xi$ and define $A_\xi(z,t)=\mathbb E_\xi[z^{D_\xi}e^{tS_{D_\xi}}]$. Define $B_\xi$ as $B$ with this initial state and with $D_\xi$ in place of $T$. A state coming from a finite buffer can be continued for any number of steps by refining its grids. The local rules depend on the incoming functions and indexed edge only, and the mark makes every such continuation agree with the same reset dynamics. The generating function of the endpoint-weighted moment from $\xi$ is
 
@@ -115,7 +115,7 @@ $$
 
 For the tile normal approximation let $\sigma=\sqrt{\sigma^2}$. Use $t=iy/(\sigma\sqrt L)$ in (8). Taylor expansion of $\psi$ through order two gives a remainder at most $C_\rho|y|^3/\sqrt L$ in the centered exponent. For $|y|\le\delta\sqrt L$ with fixed sufficiently small $\delta>0$, that exponent has real part at most $-y^2/4$. Integrating the exponential along the segment between that exponent and $-y^2/2$, and using (8), bounds the characteristic function difference by $C_\rho (|y|+|y|^3)e^{-y^2/4}/\sqrt L$. Esseen's smoothing inequality bounds the Kolmogorov distance by a constant times the integral of this difference divided by $|y|$ over that interval, plus $C/(\delta\sqrt L)$ for the bounded normal density. This proves a uniform $C_\rho/\sqrt L$ bound for $(S_L-\mu L)/(\sigma\sqrt L)$.
 
-### From complete tiles to arbitrary physical windows
+## From complete tiles to arbitrary physical windows
 
 Start by subdividing the intersected depth-$K$ tiles once, so every retained root has depth at most $K-1$. Recursively subdivide only fragments straddling an endpoint of the physical window, retaining complete tiles at their first eligible depth. At most two fragments need subdivision at any depth, and each has at most thirteen children. The initial number of intersected tiles is bounded because each depth-$K$ length is comparable to $\Lambda^K$. Treat a single bond as a depth-zero tile. If $p_i$ is the fraction of sampled bonds in retained depth $L=K-i$ tiles, there are boundedly many at each depth and
 
@@ -131,7 +131,7 @@ For $L\ge K/2$, the tile estimate compares $(S_L-\mu L)/(\sigma\sqrt L)$ to $\Ph
 
 For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded mean correction is analyzed below. The order-one fluctuation law remains open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
 
-### A logarithmic cusp in the mean as the length window moves
+## A logarithmic cusp in the mean as the length window moves
 
 Write $M_j(u)=\lceil u\Lambda^j\rceil$, $20\le u\le30$, and average the residual entropy over the actual chains in that window,
 
@@ -370,7 +370,7 @@ $$
 $$
 For the upper bound, fix any $\delta>0$. At each phase in $A_q(\epsilon)$, witnessing strips meet full joint cells with signed score per step at least $20\epsilon L-\delta$ at infinitely many depths. Enlarge each selected cell by $O(\Lambda^{-m})$ and use its full width even at a clipped end. The moment bound at $qs$, $s>0$, bounds their number by $O_s(\exp(m[L+K(qs)-s(20\epsilon L-\delta)]))$. Summing the covers on compact subintervals, taking $\delta\downarrow0$ and optimizing in $s$ gives the upper bound. For the lower bound, exact levels occur in every open subinterval of $(20,\min(30,c))$ with positive local dimension. Let $x\downarrow20$ there. For the local dimension of $A_q(\epsilon)$ at $x\le c$, use the infimum of the phase neighborhood in the same cover and shrink the neighborhood to $x$. The exact level provides the matching bound $1-I(q\epsilon xL)/L$, including at $x=c$. If $20\epsilon L\ge b_q$, both sets are empty, including at equality, because every phase satisfies $u>20$. Thus the realized slopes form exactly $(-b_-/(20L),b_+/(20L))$, with the zero level of full measure. The absolute threshold is the union of the two signed sets, with the larger of their dimensions whenever at least one is nonempty. All these sets are the same for the physical limit profiles at normalized start zero, because the Lipschitz differences vanish after division of the difference quotients by $\log(1/|h|)$. The positive endpoint and its residual entropy outside these two intervals, the location of changes in the maximizing address, the negative endpoint and its rate, membership at general prescribed cutoffs, and the exact spectrum at other normalized starts remain open.
 
-### How does the variance depend on the hopping ratio?
+## How does the variance depend on the hopping ratio?
 
 The mean coefficient $c(\rho)$ and variance coefficient $V_\rho$ extend continuously to $0\le\rho\le1$ when the chain-length limit is taken first. In particular, both one-sided variance limits retain the strictly positive lower bound $\pi_A b_0^2/(2\Lambda^4\log\Lambda)$ of (9).
 
@@ -398,7 +398,7 @@ These expressions give $c(0^+)\approx0.10850868$ and $V_{0^+}\approx0.04486459$ 
 
 At $\rho\uparrow1$, the limits are given by the same first-return law with $q=1/\sqrt3$, $A_0=1/3$ and $a_4=2/\sqrt5$ in its slice rewards. The return words $4$ and $3344$ still collect $0$ and $2b_0$, respectively. This is an iterated limit of coefficients measured on the physical chains at fixed $0<\rho<1$. At exactly $\rho=1$ all microscopic hoppings equal one, and the physical comparison used for the CLT assumes fixed $0<\rho<1$. At exactly $\rho=0$ only the disjoint $C$ bonds hop. For example, on $2n$ sites containing $k$ such bonds one half-filled ground state occupies each negative-energy dimer mode and any $n-k$ isolated site orbitals. In this state the physical midpoint entropy equals $b_0$ if a $C$ dimer crosses the cut and zero otherwise, uniformly in chain length.
 
-### The first variance correction at strong modulation
+## The first variance correction at strong modulation
 
 Take the physical window limit at fixed $\rho>0$ as in (6), then let $\rho\downarrow0$. Set $\epsilon=\rho^2$ and $L=\rho^2\log(1/\rho)$. For all sufficiently small positive $\rho$, the variance lies below its endpoint value and satisfies
 
@@ -496,7 +496,7 @@ Each integral reduces to a finite matrix trace. Represent $y/x=g^*(xI+BB^*)^{-1}
 
 For $s=g^*Hg$, convexity of the reciprocal gives $y\ge x/(x+s)$. Thus the integral lies between zero and $f(s+1)-f(s)\le1+\log(1+s)$. At each update $s$ becomes $s+1$ or $1$. Under uniform choices its mean stays at most two, hence $I_{i,d}\le 2^d(1+\log3)$. This majorant justifies termwise differentiation near zero. The [integer interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/tribonacci-midpoint-quadratic.py) sums $d<9$ and bounds the two tails using the geometric series in $2p$ and its derivative. For the finite traces it bisects eigenvalues of the integer-scaled bipartite matrix product $4H$ by counting negative pivots of its Schur complement. Appending a column or transposing adds one leaf to the bipartite tree, so leaf elimination uses only integer products. The thresholds are nonintegral rationals and the corresponding integer Gram submatrices have no such eigenvalues. After division by four, each center misses its eigenvalue by at most $2^{-47}$. The bound $|f'(s)|\le36$ on $[2^{-47},16]$ and $|f(s)|\le36\cdot2^{-47}$ below that interval enclose both positive and zero centers.
 
-### Numerical intervals for the midpoint coefficients
+## Numerical intervals for the midpoint coefficients
 
 With natural logarithms, the physical coefficients satisfy
 
