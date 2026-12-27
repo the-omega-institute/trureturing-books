@@ -9,14 +9,14 @@
      lean      thm-om-appd-idempotent-classification (LEAN, idempotent_iff and keep_or_pin_iff), then the book's
                example 3x + 2 modulo 6 (computed here).
      count     5³ = 125 and the ranks 64, 48, 12, 1 (computed here); part 2 of thm-om-appd-idempotent-count (LEAN,
-               card_idempotents_eq_iff).
+               total_count_iff).
      close     the end card with the cited theorems.
    On load, FILM.init recomputes every number on screen by enumeration; any disagreement is pushed to
    window.FILM_ERRORS, which stops the render. */
 'use strict';
 
-const TW = 'D5/S3/Algebra/AxiswiseAffineIdempotents.';
-const TW_LEAN = { test: TW + 'idempotent_iff', keep: TW + 'keep_or_pin_iff', count: TW + 'card_idempotents_eq_iff' };
+const TW = 'D5/S3/Algebra/AxisAffineMaps/';
+const TW_LEAN = { test: TW + 'IdempotentCriterion.idempotent_iff', keep: TW + 'IdempotentCriterion.keep_or_pin_iff', count: TW + 'IdempotentCounts.total_count_iff' };
 
 /* ---------------- the four numbers: exact arithmetic (all numbers on screen come from here) ---------------- */
 const mul4 = (x, y) => (x && y ? ((x - 1 + y - 1) % 3) + 1 : 0);   // 1, 2, 3 are the powers 0, 1, 2 of 2
