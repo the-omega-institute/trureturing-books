@@ -122,7 +122,7 @@ The source first shows that $S$ is Hermitian: a Kronecker product of Hermitian m
 
 The preceding proposition gives spectral inclusion under the two-point hypothesis and the strict interior condition $0<N<4$. The sector argument below gives occurrence and multiplicity and treats the endpoints.
 
-#### Dimensions of the commutator sectors {#sec-chsh-sector-multiplicity}
+## Dimensions of the commutator sectors {#sec-chsh-sector-multiplicity}
 
 ::: {.theorem #thm-chsh-sector-multiplicities title="Exact multiplicities of the CHSH spectrum" lean="D5/S3/QuantumBounds/CHSHSectorMultiplicity.areaSpectrumBounds D5/S3/QuantumBounds/CHSHSectorMultiplicity.sectorDimension D5/S3/QuantumBounds/CHSHSectorMultiplicity.rootsOfArea D5/S3/QuantumBounds/CHSHSectorMultiplicity.lowerEndpoint D5/S3/QuantumBounds/CHSHSectorMultiplicity.zeroSectorTrace D5/S3/QuantumBounds/CHSHSectorMultiplicity.twoPointMultiplicity"}
 For the four Hermitian involutions above, let $D$ be the ambient dimension. Let $d(c)$ and $m(s)$ be the complex dimensions of the eigenspaces of $C$ at $c$ and of $S$ at $s$.

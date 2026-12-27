@@ -31,7 +31,7 @@ $$
 对第二参数 $b$ 作强归纳。当 $b = 0$ 时，$\gcd(a, 0) = a$，直接取 $(x, y) = (1, 0)$ 即得 $a \cdot 1 + 0 \cdot 0 = a$。当 $b > 0$ 时，由欧几里得带余除法写出 $a = q b + r$ 且 $0 \le r < b$，并有 $\gcd(a, b) = \gcd(b, r)$；对严格更小的余数 $r < b$ 施用归纳假设，得到整数 $x', y'$ 满足 $b x' + r y' = \gcd(b, r)$。将 $r = a - q b$ 回代，即得 $a y' + b (x' - q y') = \gcd(a, b)$，取 $x = y'$、$y = x' - q y'$ 即完成零公理构造。完整证明由 Lean 内核检查。
 :::
 
-欧几里得带余除法与 [@thm-ch13-bezout-identity] 已经足够支撑整个初等算术地基：若素数 $p$ 整除乘积 $a b$ 且 $p \nmid a$，则 $\gcd(p, a) = 1$，由 $p x + a y = 1$ 两边同乘 $b$ 得 $p (b x) + (a b) y = b$，从而立得 $p \mid b$（欧几里得引理，完全无需实无穷或选择公理；冻结声明 [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul)的严格端记录为 `strict_omega.axioms: []`）。
+欧几里得带余除法与 [@thm-ch13-bezout-identity] 已经足够支撑整个初等算术地基：若素数 $p$ 整除乘积 $a b$ 且 $p \nmid a$，则 $\gcd(p, a) = 1$，由 $p x + a y = 1$ 两边同乘 $b$ 得 $p (b x) + (a b) y = b$，从而立得 $p \mid b$（欧几里得引理，完全无需实无穷或选择公理；冻结声明 [`euclid_prime_dvd_mul`](lean:D5/S3/Arith/EuclidLemma.euclid_prime_dvd_mul)的严格端记录为 `strict_omega.axioms: []`，依赖库除 `OmegaInit`、`OmegaMath` 外还有移植库 `OmegaMathlib`）。
 
 同一条恒等式还能把几个互素模数的余数拼回原数。例如 $210$ 与 $13$ 互素，证书 $210\cdot7-13\cdot113=1$ 表明 $1470=210\cdot7$ 除以 $13$ 余 $1$，而它显然被 $2,3,5,7$ 整除：这是一枚只对模 $13$ 作出反应的开关。五枚这样的开关把模 $2730=2\cdot3\cdot5\cdot7\cdot13$ 的加、减、乘拆成五条互不传递进位的余数通道；带余除法再把更大的数按需切成一节一节的 $2730$ 进制肢节，每次切分都在有限步内停止。完整手算与代价见[第二十一章](ch21-crt-2730-and-limb-streams.md#sec-om-appd-crt-2730)。
 
@@ -54,22 +54,22 @@ $$
 
 :::
 
-上述构造不依赖任何非构造性存在命题，其完整的素数逃逸律已在D5 声明的严格构建中得到验证（`strict_omega.axioms: []`）：
+上述构造不依赖任何非构造性存在命题，其完整的素数逃逸律已在 D5 声明的严格构建中得到验证（`strict_omega.axioms: []`）：
 
-::: {.theorem #thm-ch13-euclid-prime-escape title="欧几里得素数逃逸定理" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape"}
-所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。设 $s$ 为任意有限自然数列表（`s : NatList`）且其元素乘积严格为正（$0 < s.\mathrm{prod}$）。则存在自然数 $p$ 同时满足
+::: {.theorem #thm-ch13-euclid-prime-escape title="欧几里得素数逃逸定理" lean="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos"}
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。设 $s$ 为任意有限自然数列表（`s : NatList`，各项可以是任意自然数，空表的乘积为 $1$）。则存在不在表中、又整除 $s.\mathrm{prod} + 1$ 的素数，当且仅当列表的乘积为正：
 
 $$
-\operatorname{IsPrime}(p) \;\wedge\; \bigl(p \mid (s.\mathrm{prod} + 1)\bigr) \;\wedge\; p \notin s.
+\Bigl(\exists\, p \in \mathbb{N},\;\; \operatorname{IsPrime}(p) \;\wedge\; p \mid (s.\mathrm{prod} + 1) \;\wedge\; p \notin s\Bigr) \iff 0 < s.\mathrm{prod}.
 $$
 
 :::
 
 ::: {.proof}
-由假设 $0 < s.\mathrm{prod}$ 得 $s.\mathrm{prod} \ge 1$，从而见证数 $N_s := s.\mathrm{prod} + 1 \ge 2$。在有限区间 $\{2, \dots, N_s\}$ 中，至少 $N_s$ 自身整除 $N_s$，故有界最小因子搜索必产出满足 $2 \le p \le N_s$ 且 $p \mid N_s$ 的最小自然数 $p$；若存在 $1 < a < p$ 使 $a \mid p$，则由整除传递性得 $a \mid N_s$，与最小性矛盾，因此 $\operatorname{IsPrime}(p)$ 成立。再证逃逸性：若反设 $p \in s$，则 $p$ 必整除列表乘积 $s.\mathrm{prod}$；结合 $p \mid (s.\mathrm{prod} + 1)$ 立得 $p \mid 1$（其显式算术依据亦体现为余数 $1$ 与裴蜀证书 $1 \cdot N_s - M_p \cdot p = 1$），这与素数满足 $p \ge 2$ 矛盾。因此必有 $p \notin s$。完整证明由 Lean 内核检查。
+先由左推右。若 $s.\mathrm{prod} = 0$，则 $s.\mathrm{prod} + 1 = 1$，它的因子只有 $1$，而素数大于 $1$，所以不存在这样的 $p$。再由右推左。由 $0 < s.\mathrm{prod}$ 得 $s.\mathrm{prod} \ge 1$，从而见证数 $N_s := s.\mathrm{prod} + 1 \ge 2$。在有限区间 $\{2, \dots, N_s\}$ 中，至少 $N_s$ 自身整除 $N_s$，故有界最小因子搜索必产出满足 $2 \le p \le N_s$ 且 $p \mid N_s$ 的最小自然数 $p$；若存在 $1 < a < p$ 使 $a \mid p$，则由整除传递性得 $a \mid N_s$，与最小性矛盾，因此 $\operatorname{IsPrime}(p)$ 成立。再证逃逸性：若反设 $p \in s$，则 $p$ 必整除列表乘积 $s.\mathrm{prod}$；结合 $p \mid (s.\mathrm{prod} + 1)$ 立得 $p \mid 1$（其显式算术依据亦体现为余数 $1$ 与裴蜀证书 $1 \cdot N_s - M_p \cdot p = 1$），这与素数满足 $p \ge 2$ 矛盾。因此必有 $p \notin s$。完整证明由 Lean 内核检查。
 :::
 
-需要格外警醒一条常见误解：**见证数 $N_S$ 本身不必是素数**；[@thm-ch13-euclid-prime-escape] 保证的是 $N_S$ 必有不在 $S$ 中的素因子（例如有界最小因子 $q = \operatorname{minPrimeDiv}(N_S)$），而非 $N_S$ 自身不可分解。正乘积条件也不可去：表中若含 $0$，见证便是 $1$，没有任何素因子；所以这样的表外素因子存在，当且仅当 $\prod S > 0$（`手工推导`）。下面的手算账本清晰呈现了这一临界转折。
+需要格外警醒一条常见误解：**见证数 $N_S$ 本身不必是素数**；[@thm-ch13-euclid-prime-escape] 保证的是 $N_S$ 必有不在 $S$ 中的素因子（例如有界最小因子 $q = \operatorname{minPrimeDiv}(N_S)$），而非 $N_S$ 自身不可分解。正乘积条件也不可去：表中若含 $0$，见证便是 $1$，没有任何素因子，这正是定理中由左推右的一半。下面的手算账本清晰呈现了这一临界转折。
 
 ::: {.example #ex-ch13-euclid-escape-chain title="构造性素数逃逸手算：从空列表到 30031 = 59 × 509"}
 从空列表出发，依次考察前缀素数列表 $S$ 对应的乘积加一见证 $N_S$、相对所有 $p \in S$ 的余数及有界最小素因子 $q = \operatorname{minPrimeDiv}(N_S)$（核验 [@thm-ch13-euclid-prime-escape] 与 [@thm-ch13-bezout-identity]）：
@@ -84,7 +84,7 @@ $$
 | $[2, 3, 5, 7, 11]$ | $2310$ | $2311$ | 全为 $1$ | $2311$ | $2311$（素数） |
 | $[2, 3, 5, 7, 11, 13]$ | $30030$ | $30031$ | 全为 $1$ | $59$ | $59 \times 509$（合数） |
 
-在前六行中，$N_S$ 恰好自身为素数；抵达第七行 $S = [2, 3, 5, 7, 11, 13]$ 时，$N_S = 30031$ 首次分裂为合数 $59 \times 509$。无论如何，$30031$ 除以 $2, 3, 5, 7, 11, 13$ 的余数恒为 $1$（经典层冻结声明 [`prime_axis_escape`](lean:D5/S3/Axis/PrimeAxisEscape.prime_axis_escape) 对任意有限素数集证明了这一同余），有界搜索在检验至 $d = 59$ 时立刻捕获新素数 $q = 59 \notin S$，同时裴蜀证书 $1 \cdot 30031 - 2310 \cdot 13 = 1$（及对其余五颗素数的同类等式）以纯整数算术封死了任何旧素数整除 $N_S$ 的可能。
+在前六行中，$N_S$ 恰好自身为素数；抵达第七行 $S = [2, 3, 5, 7, 11, 13]$ 时，$N_S = 30031$ 首次分裂为合数 $59 \times 509$。无论如何，$30031$ 除以 $2, 3, 5, 7, 11, 13$ 的余数恒为 $1$（冻结声明 [`remainder_succ_prod_eq_one`](lean:D5/S3/Arith/EuclideanDivision/EscapeAndDepth.remainder_succ_prod_eq_one)：对任意有限自然数列表，表中每个大于 $1$ 的数除 $\prod S + 1$ 都余 $1$，既不要求它是素数，也不要求乘积为正；严格端公理记录为 `[]`），有界搜索在检验至 $d = 59$ 时立刻捕获新素数 $q = 59 \notin S$，同时裴蜀证书 $1 \cdot 30031 - 2310 \cdot 13 = 1$（及对其余五颗素数的同类等式）以纯整数算术封死了任何旧素数整除 $N_S$ 的可能。
 :::
 
 素数逃逸造出的是一个不在表中的数。如果表的每一项不是一个数，而是一整行取值，也能从表本身直接造出一行不在表中的取值吗？能，而且不必先知道表有多长。取一张三行三列的 $0$、$1$ 表，读出对角线，逐格翻转：
@@ -255,30 +255,26 @@ $$
 \operatorname{quarterDepth}(c, d, p, q) := \left\lfloor \log_4 \left\lfloor \frac{c q}{d p} \right\rfloor \right\rfloor \qquad (d, p > 0),
 $$
 
-其中内层商为 $0$ 时约定函数值为 $0$。
+其中内层商为 $0$ 时约定函数值为 $0$。零公理库中的同名函数不做除法，改用逐次乘 $4$ 来计数；当 $d, p > 0$ 时两种算法取值相同，理由见本节后文的手工推导。
 
-这条预算在所钉 `trureturing` 冻结库中呈现出全书最清晰的**零公理核心 vs. 第二层实数影子**架构分层。首先，核心整数严格不等式已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**独立证毕，全程不导入官方 `Init` 或 `Mathlib`：
+这条预算在所钉 `trureturing` 冻结库中呈现出全书最清晰的**零公理核心 vs. 第二层实数影子**架构分层。首先，深度界与整数严格不等式的等价已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 严格构建中以**字面零公理（`strict_omega.axioms: []`）**独立证毕，全程不导入官方 `Init` 或 `Mathlib`：
 
-::: {.theorem #thm-ch13-omega-quarter-depth-integer title="四分深度整数预算严格不等式" lean="D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"}
-所引 D5 声明的严格端记录为 `strict_omega.axioms: []`。对任意自然数 $c, d, p, q, N \in \mathbb{N}$（`Omega.Nat`），若满足 $0 < d$、$0 < p$ 以及可执行四分深度界 $\operatorname{quarterDepth}(c, d, p, q) \le N$，则精确整数严格不等式成立：
+::: {.theorem #thm-ch13-omega-quarter-depth-integer title="四分深度整数预算的充要条件" lean="D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff"}
+所引 D5 声明的严格端记录为 `strict_omega.axioms: []`，官方端记有 `propext`。对自然数 $c, d, p, q$（`Omega.Nat`），$\operatorname{quarterDepth}(c, d, p, q)$ 从阈值 $4dp$ 起逐次乘 $4$，阈值超过 $c q$ 即停，至多乘 $c q$ 次，返回所乘的次数。若 $0 < d$ 且 $0 < p$，则对任意自然数 $N$，
 
 $$
-c \cdot q < (d \cdot p) \cdot 4^{N + 1}.
+\operatorname{quarterDepth}(c, d, p, q) \le N \iff c \cdot q < (d \cdot p) \cdot 4^{N + 1}.
 $$
 
 :::
 
 ::: {.proof}
-由前提 $0 < d$ 与 $0 < p$ 得自然数乘积 $d \cdot p > 0$。令 $m := \lfloor (c \cdot q) / (d \cdot p) \rfloor$ 为 `Omega.Nat` 中的带余除法商。按零公理四分深度函数 `quarterDepth` 的离散底 $4$ 计数构造，条件 $\operatorname{quarterDepth}(c, d, p, q) \le N$ 直接保证 $m < 4^{N + 1}$，在自然数中即 $m + 1 \le 4^{N + 1}$。结合带余除法分解 $c \cdot q = (d \cdot p) m + r$ 与严格余数界 $r < d \cdot p$，立得
-
-$$
-c \cdot q = (d \cdot p) m + r < (d \cdot p)(m + 1) \le (d \cdot p) \cdot 4^{N + 1}.
-$$
-
-全过程仅动用 `OmegaInit` 与 `OmegaMath` 中的自然数归纳算术，传递公理闭包为空集。完整证明由 Lean 内核检查。
+乘过 $k$ 次后，阈值为 $4dp \cdot 4^k = (d p) \cdot 4^{k + 1}$。由 $d, p > 0$ 得 $c q < 4^{c q} \le 4dp \cdot 4^{c q}$，所以次数上限不会截断搜索，停下时阈值确已超过 $c q$。若返回值不超过 $N$，阈值随次数增大，乘过 $N$ 次后的阈值 $(d p) \cdot 4^{N + 1}$ 也超过 $c q$。反过来，若 $c q < (d p) \cdot 4^{N + 1}$，搜索最迟在乘过 $N$ 次时停下，返回值不超过 $N$。完整证明由 Lean 内核检查。
 :::
 
-当外围分析需要将该整数预算接入经典实分析中的韦伊—布尔诺尔（Weil–Burnol）主界时，第二层经典 `Mathlib` 冻结库中的 `BurnolRationalDepthBudget` 给出了与上述零公理核心平行的 `Init`/`Mathlib` 版本（`rationalQuarterDepth_integer_sound`）及其单向无极限实数影子转移（`rationalQuarterDepth_real_sound`）。这两条声明都建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界：
+左右两边都只含自然数的乘法与比较。取 $N$ 为深度本身，右边成立；取任何更小的 $N$，右边都不成立。所以 `quarterDepth` 返回的正是使 $c q < (d p) \cdot 4^{N + 1}$ 成立的最小 $N$。
+
+当外围分析需要将该整数预算接入经典实分析中的韦伊—布尔诺尔（Weil–Burnol）主界时，第二层经典 `Mathlib` 冻结库中的 `BurnolRationalDepthBudget` 给出了与上述零公理核心平行的 `Init`/`Mathlib` 版本（`rationalQuarterDepth_integer_sound`，只陈述由深度界推出不等式的一半）及其单向无极限实数影子转移（`rationalQuarterDepth_real_sound`）。这两条声明都建立在 `Mathlib` 上，冻结记录没有公理测量，以 `propext`、`Classical.choice` 和 `Quot.sound` 三条标准公理为许可上界：
 
 ::: {.theorem #thm-ch13-quarter-depth-integer title="四分深度预算的精确整数严格不等式" lean="D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound"}
 对自然数 $c, d, p, q \in \mathbb{N}$，定义可执行整数深度函数
@@ -318,15 +314,15 @@ $$
 先由 [@thm-ch13-quarter-depth-integer] 得到整数不等式 $c q < (d p) \cdot 4^{N + 1}$，嵌入 $\mathbb{R}$ 后两边同除以严格正实数 $d q \cdot 4^{N + 1}$，得 $\frac{c / d}{4^{N + 1}} < \frac{p}{q}$。再将前提 $C \le \frac{c}{d}$ 同除以 $4^{N + 1} > 0$，串联不等式即得 $(1/4)^{N + 1} C \le \frac{c/d}{4^{N+1}} < \frac{p}{q}$。完整证明由 Lean 内核检查。
 :::
 
-实数定理直接依据的是平行的 `Mathlib` 整数定理，所钉冻结库中没有把它与零公理版本相连的传递声明。两者的对应可以手算补齐。读出映射 `toStdNat` 把零读成 $0$、把后继读成后继，又保加、保乘（[@thm-ch18-omega-shadow-bridge]），因而是到 $\mathbb{N}$ 的双射，并保持且反映严格序，把零公理结论逐项读成 $\mathbb{N}$ 中的同一个不等式。
+实数定理直接依据的是平行的 `Mathlib` 整数定理，所钉冻结库中没有把它与零公理版本相连的传递声明。两者的对应可以手算补齐。读出映射 `toStdNat` 把零读成 $0$、把后继读成后继，又保加、保乘（[@thm-ch18-omega-shadow-bridge]），因而是到 $\mathbb{N}$ 的双射，并保持且反映严格序，所以不等式 $c q < (d p) \cdot 4^{N + 1}$ 在两种自然数中同真同假。
 
-零公理的 `quarterDepth` 不做除法：它从阈值 $4dp$ 起逐次乘 $4$，直到阈值超过 $c q$，返回所乘的次数，至多乘 $c q$ 次。当 $d, p > 0$ 时，由 $c q < 4^{c q} \le 4dp \cdot 4^{c q}$，这个次数上限不会截断搜索；阈值又逐次严格增大，所以返回值正是使 $c q < (d p) \cdot 4^{N + 1}$ 成立的最小 $N$。`Mathlib` 版本先取商 $m = \lfloor c q / (d p) \rfloor$ 再取对数：$\operatorname{Nat.log}\; 4\; m \le N$ 当且仅当 $m < 4^{N+1}$，而对任意正整数 $K$，$m < K$ 当且仅当 $c q < (d p) K$，取 $K = 4^{N+1}$ 便得到同一个条件。于是当 $d, p > 0$ 时，对一切 $N$ 都有
+余下要比较两个深度函数。[@thm-ch13-omega-quarter-depth-integer] 已经说明，当 $d, p > 0$ 时，$\operatorname{quarterDepth}(c, d, p, q) \le N$ 当且仅当 $c q < (d p) \cdot 4^{N + 1}$。`Mathlib` 版本先取商 $m = \lfloor c q / (d p) \rfloor$ 再取对数：$\operatorname{Nat.log}\; 4\; m \le N$ 当且仅当 $m < 4^{N+1}$，而对任意正整数 $K$，$m < K$ 当且仅当 $c q < (d p) K$，取 $K = 4^{N+1}$ 便得到同一个条件：
 
 $$
-\operatorname{quarterDepth}(c, d, p, q) \le N \iff c q < (d p) \cdot 4^{N + 1},
+\operatorname{rationalQuarterDepth}(c, d, p, q) \le N \iff c q < (d p) \cdot 4^{N + 1}.
 $$
 
-且把左端换成 $\operatorname{rationalQuarterDepth}(c, d, p, q) \le N$ 时同样成立。两个深度函数因此取值相同，恰好给出使该整数不等式成立的最小深度（`手工推导`）。
+两个深度函数因此取值相同，本节开头的对数公式也适用于零公理版本（`手工推导`）。
 
 ::: {.example #ex-ch13-quarter-depth-worked title="定量算例：主界 7/2 与误差预算 1/10 下的锐利深度 N = 2"}
 取有理主界 $\frac{c}{d} = \frac{7}{2}$（$c = 7, d = 2$）与目标误差容差 $\frac{p}{q} = \frac{1}{10}$（$p = 1, q = 10$），对照 [@thm-ch13-omega-quarter-depth-integer] 与 [@thm-ch13-quarter-depth-real] 逐步手算（`手工推导`）。先计算交叉乘积 $c q = 7 \times 10 = 70$ 与 $d p = 2 \times 1 = 2$，取自然数整除商 $\lfloor 70 / 2 \rfloor = 35$。因为 $4^2 = 16 \le 35 < 64 = 4^3$，可执行深度精确等于

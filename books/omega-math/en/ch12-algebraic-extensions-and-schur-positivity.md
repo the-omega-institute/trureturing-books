@@ -260,6 +260,58 @@ The cited D5 declarations record `strict_omega.axioms: []`. The following four r
 Item 1 proceeds by structural induction on the finite sequence `xs`, verifying from the commutative-ring laws that adjoining a pair `(u, v)` increments `gramDet` by the sum of its squared $2 \times 2$ minors against all preceding pairs, with no division by $2$. Item 2 follows immediately because every square in `Omega.FiniteRatio` is nonnegative, forcing `minorSquares xs ≥ 0`. Item 3 expands the right-hand side using the rational inverse of the nonzero pivot $c$ and cancels $\pm (b^2/c)x^2$ under `Omega.FiniteRatio.Equivalent`. Item 4 uses $0 < c$ to certify $c(y + (b/c)x)^2 \ge 0$ for all `y`, establishing the global lower bound, and substitutes $y^* = -(b/c)x$ to annihilate the squared term and attain $(a - b^2/c)x^2$. The full proof is checked by the Lean kernel.
 :::
 
+The induction in item 1 uses only addition, subtraction, and multiplication. It never divides by $2$ and never compares sizes, so the coordinates need not be rational: [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram) proves the same identity over every commutative ring, with the squared minors for $j < k$ again on the right (its axiom record is `[]` on both the strict and the official backend).
+
+Coordinates of quantum states have imaginary parts. What should the identity look like then? Take $u = (1, \mathbf{i})$ and $v = (1, 1)$. Plain squaring gives $\sum_j u_j^2 = 1 - 1 = 0$, so a nonzero vector would have "length" zero; both sides of the identity equal $-2\mathbf{i}$, which is a true equation but carries no notion of size. Now use conjugation and the norm $N(a + b\mathbf{i}) = a^2 + b^2$. Both squared lengths are $2$, the norm of $\sum_j\overline{u_j}\,v_j = 1 - \mathbf{i}$ is $2$, and the defect is $2\cdot 2 - 2 = 2$. On the other side, the only minor is $1\cdot 1 - \mathbf{i}\cdot 1 = 1 - \mathbf{i}$, whose norm is also $2$. This is no coincidence:
+
+::: {.theorem #thm-ch12-hermitian-lagrange-gram title="Lagrange–Gram Identity with Conjugation and Cauchy–Schwarz for Rational Complex Coordinates" lean="D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_hermitian_lagrange_gram D5/S3/LinearAlgebra/Matrix/RingGramIdentity.rational_hermitian_cauchy_schwarz"}
+Let $R$ be a commutative ring (`Omega.CommRingOps` with its ring laws, where equality is the ring's own equivalence relation compatible with the operations). Write the elements of $R[\mathbf{i}]/(\mathbf{i}^2 + 1)$ as $a + b\mathbf{i}$ with $a, b \in R$, and set $\overline{a + b\mathbf{i}} = a - b\mathbf{i}$ and $N(a + b\mathbf{i}) = a^2 + b^2 \in R$. For any finitely many pairs $(u_j, v_j)$ of such elements:
+
+1. **Identity with conjugation** (`ring_hermitian_lagrange_gram`): in $R$,
+
+   $$
+   \Bigl(\sum_j N(u_j)\Bigr)\Bigl(\sum_j N(v_j)\Bigr) - N\Bigl(\sum_j \overline{u_j}\,v_j\Bigr) \;=\; \sum_{j<k} N(u_j v_k - u_k v_j).
+   $$
+
+2. **Cauchy–Schwarz for rational complex coordinates** (`rational_hermitian_cauchy_schwarz`): when $R$ is the rationals (`Omega.FiniteRatio`), under `FiniteRatio.Le`,
+
+   $$
+   N\Bigl(\sum_j \overline{u_j}\,v_j\Bigr) \;\le\; \Bigl(\sum_j N(u_j)\Bigr)\Bigl(\sum_j N(v_j)\Bigr).
+   $$
+
+:::
+
+::: {.proof}
+Item 1 is an induction on the sequence with real and imaginary parts expanded separately: each new pair of coordinates adds the same minor norms to both sides. For item 2, the right-hand side of item 1 is a sum of squares of rationals and hence nonnegative. The full proof is checked by the Lean kernel.
+:::
+
+Both declarations record `[]` as their axioms on the strict backend; on the official backend item 1 also records `[]`, and item 2 records `propext`. When every imaginary part is zero, item 1 is the identity [`ring_lagrange_gram`](lean:D5/S3/LinearAlgebra/Matrix/RingGramIdentity.ring_lagrange_gram) above, valid over every commutative ring, and item 2 is item 2 of the previous theorem. For rational $a, b$, $a^2 + b^2 = 0$ happens only when $a = b = 0$, so equality holds in item 2 if and only if every minor $u_j v_k - u_k v_j$ vanishes, that is, exactly when $u$ and $v$ are linearly dependent (manual derivation).
+
+Schur completion can likewise eliminate several internal coordinates at once. With one boundary variable $x$ and two internal coordinates, direct expansion confirms
+
+$$
+2x^2 + 2xy_1 + \frac{3}{2}y_1^2 + 2xy_2 + 3y_2^2 \;=\; x^2 + \frac{3}{2}\!\left(y_1 + \frac{2}{3}x\right)^2 + 3\!\left(y_2 + \frac{1}{3}x\right)^2,
+$$
+
+where the boundary coefficient is $2 - \frac{1}{3/2} - \frac{1}{3} = 1$: each internal coordinate subtracts its own share $b_k^2/c_k$, independently of the others. Replace the second pivot $3$ by $-3$ and the completion still holds, with boundary coefficient $2 - \frac{2}{3} + \frac{1}{3} = \frac{5}{3}$, but the remainder now contains $-3(y_2 - \frac{1}{3}x)^2$ and the form is unbounded below along $y_2$. So completing the square needs only nonzero pivots; a minimum needs positive ones. The boundary side can be a vector as well:
+
+::: {.theorem #thm-ch12-diagonal-block-schur-completion title="Rational Schur Completion for a Diagonal Internal Block" lean="D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.vector_schur_completion"}
+Let $n$ be a natural number, $x = (x_0, \dots, x_{n-1})$ a rational vector, and $a$ any rational number. Index finitely many internal coordinates by $k$. The $k$-th has an arbitrary rational coordinate $y_k$, arbitrary rational couplings $B_{ik}$ ($0 \le i < n$), and a nonzero rational pivot $c_k$ of either sign; set $\beta_k := \sum_{i<n} B_{ik}x_i$. Then, under `Omega.FiniteRatio.Equivalent`,
+
+$$
+a + \sum_k \bigl(2\beta_k y_k + c_k y_k^2\bigr) \;\equiv\; \Bigl(a - \sum_k \frac{\beta_k^2}{c_k}\Bigr) + \sum_k c_k\!\left(y_k + \frac{\beta_k}{c_k}\right)^2.
+$$
+
+:::
+
+::: {.proof}
+Complete each square separately, $2\beta_k y_k + c_k y_k^2 = c_k(y_k + \beta_k/c_k)^2 - \beta_k^2/c_k$, and sum over $k$. The full proof is checked by the Lean kernel.
+:::
+
+For a single boundary variable $x$, [`diagonal_schur_completion`](lean:D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.diagonal_schur_completion) writes this as $ax^2 + \sum_k(2b_k x y_k + c_k y_k^2) = \bigl(a - \sum_k b_k^2/c_k\bigr)x^2 + \sum_k c_k\bigl(y_k + (b_k/c_k)x\bigr)^2$; the example above is $a = 2$, $b = (1, 1)$, $c = (\frac{3}{2}, 3)$. If every pivot is positive, the remainder is nonnegative and vanishes at $y_k = -\beta_k/c_k$, so the minimum is $a - \sum_k\beta_k^2/c_k$. This corollary, together with the point that attains the minimum, is also frozen as [`vector_schur_minimum`](lean:D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.vector_schur_minimum), and in the form with one boundary variable as [`diagonal_schur_minimum`](lean:D5/S3/LinearAlgebra/Matrix/RationalSchurMinimum.diagonal_schur_minimum). All four declarations record `[]` as their axioms on the strict backend and `propext` on the official backend.
+
+With $a = x^\top A x$ for a rational symmetric matrix $A$ and $C = \operatorname{diag}(c_k)$, the first term on the right is $x^\top(A - BC^{-1}B^\top)x$. If the internal coordinates are coupled to one another, the internal block is a general rational symmetric matrix $C$. Provided $C$ is invertible, symmetric elimination finds an invertible rational change of the variables $y$ that brings $C$ to diagonal form with every pivot nonzero, which leads back to this case (both manual derivations). When $C$ is singular, its diagonal form must contain a zero pivot. The theorem above does not cover that case, and a completion of this kind may not exist at all: the form $(y_1 + y_2)^2 + 2xy_1$ has internal block $\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$, and along $y_1 = t$, $y_2 = -t$ it equals $2xt$, so for $x \neq 0$ it has neither a lower bound nor a stationary point in $y$ (manual derivation).
+
 Alongside this zero-axiom core, the classical real and complex shadow layer provides the corresponding Lean-verified theorems over arbitrary finite index sets and block complex matrices. First, the real Lagrange–Gram identity displays the Cauchy–Schwarz defect explicitly as a double sum of wedge squares:
 
 ::: {.theorem #thm-ch12-lagrange-gram title="Lagrange–Gram Sum-of-Squares Identity" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
@@ -275,7 +327,9 @@ $$
 Expand $(u_i v_j - u_j v_i)^2 = u_i^2 v_j^2 + u_j^2 v_i^2 - 2 u_i v_i u_j v_j$ inside the double sum over $s \times s$. Swapping summation indices gives $\sum_{i,j} u_j^2 v_i^2 = \sum_{i,j} u_i^2 v_j^2$, so the double sum equals $2(\sum_i u_i^2)(\sum_j v_j^2) - 2(\sum_i u_i v_i)^2$; dividing by $2$ completes the identity. The full proof is checked by the Lean kernel.
 :::
 
-The arbitrary finite-dimensional matrix generalization of two-variable square completion is the block Schur minimum theorem. The same structure governs the rational Schur innovation and the observer memory-window split in [Chapter 17](ch17-observer-universe-and-single-gradient.md), where the squared norm left after subtracting an orthogonal projection is exactly the result of minimizing over the subspace projected onto (manual derivation). Splitting a state vector into an external boundary block $x$ and an internal block $y$, whenever the internal block $C$ is positive definite, minimizing over all internal choices $y$ collapses exactly onto the boundary Schur complement $S = A - B C^{-1} B^{\mathsf{H}}$.
+This identity also follows from the commutative-ring version above by taking real coordinates: the sum over all ordered pairs is twice the sum over $i < j$, hence the factor $\frac{1}{2}$ (manual derivation).
+
+Extended to complex matrices of any finite dimension, with an internal block that need not be diagonal, this completion of squares becomes the block Schur minimum theorem. The same structure governs the rational Schur innovation and the observer memory-window split in [Chapter 17](ch17-observer-universe-and-single-gradient.md), where the squared norm left after subtracting an orthogonal projection is exactly the result of minimizing over the subspace projected onto (manual derivation). Splitting a state vector into an external boundary block $x$ and an internal block $y$, whenever the internal block $C$ is positive definite, minimizing over all internal choices $y$ collapses exactly onto the boundary Schur complement $S = A - B C^{-1} B^{\mathsf{H}}$.
 
 ::: {.theorem #thm-ch12-schur-minimum title="Block Schur Complement Quadratic Form as Exact Minimum" lean="D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least"}
 Let $m, n$ be finite index types, $A \in M_m(\mathbb{C})$ a Hermitian matrix, $B \in M_{m \times n}(\mathbb{C})$ any complex matrix, and $C \in M_n(\mathbb{C})$ a positive definite matrix. Set $S := A - B C^{-1} B^{\mathsf{H}}$. Then for every boundary vector $x \in \mathbb{C}^m$, the Schur complement value $x^* S x$ is the exact least element (`IsLeast`—attained in the range and bounding every element from below) of the set of values
@@ -297,7 +351,7 @@ $$
 Evaluating at $y^* = -C^{-1} B^{\mathsf{H}} x$ annihilates the second term, showing $x^* S x$ lies in the range; for every $y \in \mathbb{C}^n$, positivity of $C$ guarantees the second term is nonnegative, bounding all values below by $x^* S x$. The full proof is checked by the Lean kernel.
 :::
 
-The minimizer is also unique (manual derivation): since $C$ is positive definite, the remainder vanishes only when $C^{-1} B^{\mathsf{H}} x + y = 0$, so the minimum is attained at the single point $y^* = -C^{-1} B^{\mathsf{H}} x$.
+The minimizer is also unique (manual derivation): since $C$ is positive definite, the remainder vanishes only when $C^{-1} B^{\mathsf{H}} x + y = 0$, so the minimum is attained at the single point $y^* = -C^{-1} B^{\mathsf{H}} x$. When all the data are rational and $C$ is a positive diagonal matrix, the completion and the minimum used here are proved with zero axioms on the strict backend by [@thm-ch12-diagonal-block-schur-completion] and the declarations cited after it.
 
 ::: {.example #ex-ch12-schur-worked title="Worked Rational Block Schur Elimination: $A = 2,\; B = 1,\; C = 3/2$"}
 Consider the symmetric rational block matrix $K = \begin{pmatrix} A & B \\ B^\top & C \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 3/2 \end{pmatrix}$ with positive internal block $C = \frac{3}{2} > 0$. Pure rational arithmetic performs exact elimination:
@@ -359,7 +413,7 @@ For every finitely supported coefficient tuple $c$, bilinearity gives $\bigl\lVe
 :::
 
 ::: {.remark #rem-ch12-rational-sos-vs-real-shadow title="Rational Positivity on the Strict Backend and the Hilbert Shadow"}
-Observe the exact architectural division across all seven frozen theorem groups in this chapter. Among the frozen D5 results using `OmegaInit` and `OmegaMath` (`strict_omega.axioms: []`), [@thm-ch12-zero-axiom-quadpoly-qsqrt2], [@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], and [@thm-ch12-zero-axiom-lagrange-schur] establish quadratic norm multiplicativity, exact inversion, the `QSqrt2` and `QPhi` spinor/squared-Bell/Fibonacci/pentagonal Chebyshev identities, the rational Lagrange–Gram identity, Cauchy–Schwarz, and scalar Schur minimization directly in finite pair and `Omega.FiniteRatio` arithmetic with no real completeness and no eigenvalues. On the classical real and complex shadow layer, [@thm-ch12-lagrange-gram] and [@thm-ch12-schur-minimum] provide the parallel real-sum and arbitrary finite-dimensional complex block-matrix versions. If a rational certificate establishes positivity of a bounded operator $Q$ on a complex Hilbert space, [@thm-ch12-gram-realizability] yields $Q=O^\dagger O$. In a real inner product space, [@thm-ch12-gram-isometry-extension] gives a unique global linear isometry extending a specified permutation of a spanning family that preserves every pairwise Gram inner product.
+Observe the exact architectural division across all nine frozen theorem groups in this chapter. Among the frozen D5 results using `OmegaInit` and `OmegaMath` (`strict_omega.axioms: []`), [@thm-ch12-zero-axiom-quadpoly-qsqrt2], [@thm-ch12-zero-axiom-qphi-fibonacci-pentagon], [@thm-ch12-zero-axiom-lagrange-schur], [@thm-ch12-hermitian-lagrange-gram], and [@thm-ch12-diagonal-block-schur-completion] establish quadratic norm multiplicativity, exact inversion, the `QSqrt2` and `QPhi` spinor/squared-Bell/Fibonacci/pentagonal Chebyshev identities, the Lagrange–Gram identity with and without conjugation, Cauchy–Schwarz, and Schur completion and minimization for a diagonal internal block directly in finite pair and rational arithmetic (over any commutative ring for the Lagrange–Gram identities) with no real completeness and no eigenvalues. On the classical real and complex shadow layer, [@thm-ch12-lagrange-gram] and [@thm-ch12-schur-minimum] provide the parallel real-sum and arbitrary finite-dimensional complex block-matrix versions. If a rational certificate establishes positivity of a bounded operator $Q$ on a complex Hilbert space, [@thm-ch12-gram-realizability] yields $Q=O^\dagger O$. In a real inner product space, [@thm-ch12-gram-isometry-extension] gives a unique global linear isometry extending a specified permutation of a spanning family that preserves every pairwise Gram inner product.
 :::
 
 A hand calculation shows what each hypothesis does. In $\mathbb{R}^2$, $e_1,2e_2$ span the plane and have positive definite Gram matrix $\operatorname{diag}(1,4)$. Swapping them sends a vector of norm $1$ to a vector of norm $2$, so no isometry extends the swap. For the family consisting of $e_1$ alone, the identity permutation preserves its inner product, but both the identity and reflection across the $e_1$-axis extend it. Uniqueness can fail when the family does not span.

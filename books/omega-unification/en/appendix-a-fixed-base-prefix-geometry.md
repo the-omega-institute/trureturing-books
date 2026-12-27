@@ -1,6 +1,6 @@
 # Geometry of the fixed-base prefixes
 
-### Rational Taylor branches at a fixed base {#ou-actual-equal-clock-fixed-base-rational-jets}
+## Rational Taylor branches at a fixed base {#ou-actual-equal-clock-fixed-base-rational-jets}
 
 Fix a rational signed normal $B=(a,b)$ in the regular belt with $a\ne0$, $c^2=|b|^2=1-a^2$, and angular radius $f=c/\sqrt2-1/2>0$. Use the actual collapsed-middle matching family and a common physical prefix strictly inside both first legs. There exists a mounting for which both prefix normals have convergent rational Taylor coefficients in one common parameter if and only if $\sqrt{2c^2}$ is rational. The necessity holds for every nondegenerate mounting of this family. The sufficiency chooses a mounting, and rational values of the two series at a common positive scale remain an open question. [Exact endpoint, length, signed transport and clock matching](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence)
 
@@ -15,7 +15,7 @@ For existence suppose $d=c/\sqrt2$ is rational and measure length using the metr
 
 In rational half-angle coordinates centered at $B$, the inverse Gauss metric has rational Taylor series. The only square root needed for its coefficients is $\sqrt{2(1-a^2)}$, whose constant term is $2d$ and whose remaining Taylor coefficients follow by squaring. Geodesic and parallel-transport Taylor recursions preserve these rational coefficients. In the Euclidean preparation the nonzero chord and area norms at the center are $D$ and $AC/2$. The relative-transport equation can use the skew part of the near-identity relative rotation, with invertible derivative on the rotation algebra. The overlap logarithms start at overlap one. Factoring the endpoint equation by $t$ and the spin and clock equations by $t^2$ preserves the Taylor coefficient field. The center Jacobian is the one in the matching theorem, up to invertible changes under constant rescaling and the skew-part coordinate. Its clock block uses the nonzero anisotropy $2-K_t$, where $K_t=(2+1/f)^2/2>2$ in the original metric. At each order the analytic implicit solution solves the same invertible rational linear system with rational right-hand side. Thus the exact analytic solution and both marks at $t/6$ have rational Taylor coefficients. One regular off-waist example is $B=(1,2,2,0)/3$, with $d=2/3$.
 
-### Equal arc lengths and the radial period obstruction {#ou-actual-clairaut-radial-period-obstruction}
+## Equal arc lengths and the radial period obstruction {#ou-actual-clairaut-radial-period-obstruction}
 
 At the fixed base $B=(1,2,2,0)/3$, set $x=\sqrt2\cos\lambda=2f+1$ and measure arclength in the doubled physical metric. Its local expression is $dx^2/(2-x^2)+(x-1)^2d\omega^2/2$ on this latitude side. A nonmeridional geodesic stays over an angular great circle, with angle $\theta$ and conserved $J=(x-1)^2\dot\theta/2$. Put $\kappa=2J^2$ and $y=(x-1)\dot x$. At unit speed the radial and azimuth quadratures are
 $$

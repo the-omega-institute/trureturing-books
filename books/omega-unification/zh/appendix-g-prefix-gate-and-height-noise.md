@@ -1,6 +1,6 @@
 # 前缀门标签与纵坐标读数的噪声
 
-### 暗端口翻转噪声与一比特纵坐标信息 {#ou-actual-prefix-flip-height-transition}
+## 暗端口翻转噪声与一比特纵坐标信息 {#ou-actual-prefix-flip-height-transition}
 
 取已校准的二段与三段等钟路径，在两条路径的第一个连接之前注册共同的经过比例 $s$。前缀时滞为 $u=|\kappa(C_3(sL)-C_2(sL))|\sim |\kappa b_s|L^2$，其中 $b_s\ne0$。每次试验从谱宽 $1/2$ 的泊松谱独立抽取一个正纵坐标 $\gamma\le T$，权重正比于 $m_\gamma/(\gamma^2+1/4)$，$m_\gamma$ 为重数。对已校准的参照执行相干比较，两种候选的暗端口点击概率分别为零和 $p_\gamma=\sin^2(u\gamma/2)$。设每次报告独立地以已知概率 $0\le r<1/2$ 翻转。令 $a=1-2r$，则两种报告点击概率为 $r$ 与 $r+a p_\gamma$。两个候选共用同一个纵坐标分布。[精确几何与非零前缀时滞](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [实际弧的 RH 相位律](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
 
@@ -38,7 +38,7 @@ $$
 
 在理想暗点击为零的候选下，记报告的点击为 $Y$。单次试验的似然比为 $1+V$，其中 $V=aX(Y-r)/[r(1-r)]$。它的均值为零、方差为 $v_J=a^2\mathbb E_T X^2/[r(1-r)]$，且 $|V|\le aP/r\to0$。当 $nv_J\to I_J\in(0,\infty)$ 时，对 $\log(1+V)$ 作泰勒展开并应用有界三角阵中心极限定理，得到两种候选下的对数似然极限分布 $\mathcal N(-I_J/2,I_J)$ 与 $\mathcal N(I_J/2,I_J)$。第二种分布逐次以 $1+V$ 作测度变换，极限均值反号，方差保持相同。似然比检验在对数似然零点作判别，得到错误率 $\Phi(-\sqrt{I_J}/2)$。若极限信息为零，前述亲和度界给出错误率 $1/2$。这证明了最优错误率及试验次数比。[泊松归一化与纵坐标计数](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
 
-### 翻转噪声下的最优二值门标签 {#ou-actual-equal-clock-noisy-native-gate-tag}
+## 翻转噪声下的最优二值门标签 {#ou-actual-equal-clock-noisy-native-gate-tag}
 
 在已校准的 24 个允许门上，三段路径的精确前缀二进标签是源 $i$，二段路径的标签是目标 $j$。均匀选取允许门时，六个不同标签组成的有序对各以 $1/6$ 的概率出现。把选中的门编码为一个比特，并以概率 $r\in[0,1/2]$ 独立翻转此比特。解码器收取带噪比特和精确前缀标签。设三段路径的先验概率为 $\pi$，记 $q=\min(\pi,1-\pi)$，则最优错误率为
 $$

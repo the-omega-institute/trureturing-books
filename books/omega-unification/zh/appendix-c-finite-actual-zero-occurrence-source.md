@@ -400,7 +400,7 @@ $$
 
 $$
 \left\|\bigl[(\widehat{\mathcal G}\mathcal I_{\eta_S}
-       -\mathcal I_{\eta_S}\mathcal G_p)\otimes\operatorname{id}_Z\bigr](X)\right\|_1
+       -\mathcal I_{\eta_S}\mathcal G_p)\otimes\operatorname{id}_Z\bigr]\,(X)\right\|_1
 =\left(\sum_o|q_o-p_b(o)|\right)\|X\|_1.                 \tag{A25}
 $$
 
