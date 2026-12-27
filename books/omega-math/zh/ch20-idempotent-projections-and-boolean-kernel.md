@@ -70,7 +70,7 @@ $$
 保留还是钉死，逐轴只有这两种选择，个数便可以数出来：先选出 $r$ 根保留的轴，再为其余每根轴选一个钉死的值。
 
 ::: {.theorem #thm-om-appd-idempotent-count title="幂等操作的计数" lean="D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.count_by_kept_axes D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.total_count_iff"}
-设 $K$ 为有限环，$\lvert\mathcal I\rvert=n$ 有限。
+设 $K$ 为有限环，$\lvert\mathcal I\rvert=n$ 有限，并给定轴的一份编号与 $K$ 的元素个数 $\lvert K\rvert$。
 
 1. 若 $K$ 非零且幂等标量只有 $0$ 与 $1$，则对每个自然数 $r$，恰有 $r$ 根轴满足 $a_i=1$ 的幂等操作有 $\binom nr\lvert K\rvert^{\,n-r}$ 个。
 2. 若 $n\ge1$，则幂等操作的总数等于 $(1+\lvert K\rvert)^n$，当且仅当 $K$ 非零且幂等标量只有 $0$ 与 $1$。
@@ -80,7 +80,7 @@ $$
 第 1 条把幂等操作对应到“保留轴的集合，加上其余轴的取值”。第 2 条逐轴计数：$1+\lvert K\rvert$ 个操作 $(1,0)$ 与 $(0,b)$ 在非零环上两两不同，每多一个幂等标量 $e$ 就多出 $(e,0)$，总数随之变大；零环则只有一个操作。完整证明由 Lean 内核检查。
 :::
 
-第 1 条里的对应本身用不着有限（[`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)）。只要 $0\ne1$ 且幂等标量只有这两个，$K$ 可以无限。轴也可以有无穷多根，只要能用一个函数为所有轴同时选定布尔值。有限性只在数个数时才用到。上面两条计数声明把有限写成输入：轴的一份编号，与 $K$ 的元素个数。
+第 1 条里的对应本身用不着有限（[`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)）。只要 $0\ne1$ 且幂等标量只有这两个，$K$ 可以无限。轴也可以有无穷多根，只要能用一个函数为所有轴同时选定布尔值。有限性只在数个数时才用到。框中两条声明把有限写成输入，即轴的编号与 $K$ 的元素个数。建立在 Mathlib 上的版本不要这份输入：[`card_idempotents_of_rank`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank) 与 [`card_idempotents_eq_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff) 只要求轴的类型有限，后一条还要求 $K$ 有限；前一条允许 $K$ 无限，此时按无限集的个数记作 $0$ 的约定来读。
 
 域中 $e(e-1)=0$ 只有 $0$ 与 $1$ 两解。取 $K=\mathbb F_4$、$n=3$ 即得：$\mathcal M_{4096}$ 有 $(1+4)^3=125$ 个幂等元，秩 $0,1,2,3$ 的个数（[`idempotent_word_counts`](lean:D5/S3/Algebra/ThreeAxisIdempotentWords.idempotent_word_counts)）依次为
 
@@ -407,7 +407,7 @@ $$
 :::
 
 ::: {.remark #rem-om-appd-logic-literature title="文献归属与证据分层"}
-本章的定理盒与命题盒以所链接的 Lean 冻结声明为准。幂等判据、幂等操作的计数、像与包含的前两条、复合与合取、幂等标量居中的五种说法以及过一点的布尔代数，所引声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有计数的两条记有公理，即 `propext` 与 `Quot.sound`。其余各盒，即取像的双射、极大可交换族、反序对合的形状与不动集、哪些像来自幂等操作，所引声明在 Mathlib 上陈述，所用公理不出 `propext`、`Classical.choice` 与 `Quot.sound` 三条。正文行内链接的声明在严格端也都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`。在官方端，$125$ 枚幂等字的计数、极大族的布尔版本以及反序对合的四条有限版本记有 `propext` 与 `Quot.sound`，`located_maximal_families_iff`、$\kappa_6$ 的不动点清单与服从排中律的字的清单记有 `propext`，其余各条不记公理。盒外的具体反例、后承关系与其余清单为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
+本章的定理盒与命题盒以所链接的 Lean 冻结声明为准。幂等判据、幂等操作的计数、像与包含的前两条、复合与合取、幂等标量居中的五种说法以及过一点的布尔代数，所引声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端只有计数的两条记有公理，即 `propext` 与 `Quot.sound`。其余各盒，即取像的双射、极大可交换族、反序对合的形状与不动集、哪些像来自幂等操作，所引声明在 Mathlib 上陈述，所用公理不出 `propext`、`Classical.choice` 与 `Quot.sound` 三条。正文行内链接的声明，除计数在 Mathlib 上的两条记有这三条公理外，在严格端也都只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`。在官方端，$125$ 枚幂等字的计数、极大族的布尔版本以及反序对合的四条有限版本记有 `propext` 与 `Quot.sound`，`located_maximal_families_iff`、$\kappa_6$ 的不动点清单与服从排中律的字的清单记有 `propext`，其余各条不记公理。盒外的具体反例、后承关系与其余清单为 `手工推导`，有限情形同时可按 `NUM` 穷举复核。把逻辑写成类的代数演算，见 G. Boole（*An Investigation of the Laws of Thought*, 1854, [10.5962/bhl.title.29413](https://doi.org/10.5962/bhl.title.29413)），布尔代数由集合域表示的定理归属 M. H. Stone（“The Theory of Representations for Boolean Algebras”, *Trans. Amer. Math. Soc.* **40**(1), 37–111, 1936, [10.1090/S0002-9947-1936-1501865-8](https://doi.org/10.1090/S0002-9947-1936-1501865-8)）。$\mathcal B_8$ 同构于三元集的幂集，是有限情形的直接计算，用不到斯通定理。限制概括以避开罗素悖论的分离公理归属 E. Zermelo（“Untersuchungen über die Grundlagen der Mengenlehre. I”, *Math. Ann.* **65**, 261–281, 1908, [10.1007/BF01449999](https://doi.org/10.1007/BF01449999)）。
 
 “以幂等操作取代集合容器”是 `MODEL`。它在本章的数学内容是 $125$ 个轴平行子空间与 $125$ 个操作的双射，不为 ZFC 中的任意子集、幂集或无穷集合提供表示。
 :::

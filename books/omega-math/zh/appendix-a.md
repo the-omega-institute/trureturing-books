@@ -462,7 +462,7 @@ python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCi
 
 | 序号 | 冻结 D5 模块 | 引用章 | 定理数 | 官方端公理记录 | 数学内容 |
 | :---: | :--- | :---: | :---: | :--- | :--- |
-| 1 | `D5/S3/Algebra/AxiswiseAffineIdempotents` | 第 20 章 | 3 | `propext, Classical.choice, Quot.sound` | 取像与极大可交换族各自给出双射的充要条件，以及哪些逐轴仿射映射与某个幂等映射同像 |
+| 1 | `D5/S3/Algebra/AxiswiseAffineIdempotents` | 第 20 章 | 5 | `propext, Classical.choice, Quot.sound` | 取像与极大可交换族各自给出双射的充要条件，哪些逐轴仿射映射与某个幂等映射同像，以及幂等映射的计数 |
 | 2 | `D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints` | 第 19 章 | 2 | `propext, Classical.choice, Quot.sound` | 有限射影平面上配极的绝对点计数，以及对射的绝对点数所满足的整除关系 |
 | 3 | `D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements` | 第 19 章 | 2 | `propext, Classical.choice, Quot.sound` | 有限除环上，子空间格具有正交补的充要条件；维数大于 $2$ 时，每个反自同构都有自正交的一维子空间 |
 | 4 | `D5/S3/Algebra/DeMorganInvolutions` | 第 20 章 | 3 | `propext, Classical.choice, Quot.sound` | 幂集上的反序对合恰为“点对合再取补”，及其不动子集的存在与计数 |
@@ -478,7 +478,7 @@ python3 src/D5Checks/portable.py --backend both D5.S3.Quantum.AURICOmega.OmegaCi
 
 以下按模块列出这些定理的声明链接。
 
-- `D5/S3/Algebra/AxiswiseAffineIdempotents`（3 条）：[`exists_idempotent_range_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.exists_idempotent_range_iff)、[`maximal_commuting_bijOn_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.maximal_commuting_bijOn_iff)、[`range_bijOn_axis_flats_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff)。
+- `D5/S3/Algebra/AxiswiseAffineIdempotents`（5 条）：[`card_idempotents_eq_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff)、[`card_idempotents_of_rank`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank)、[`exists_idempotent_range_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.exists_idempotent_range_iff)、[`maximal_commuting_bijOn_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.maximal_commuting_bijOn_iff)、[`range_bijOn_axis_flats_iff`](lean:D5/S3/Algebra/AxiswiseAffineIdempotents.range_bijOn_axis_flats_iff)。
 - `D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints`（2 条）：[`absolute_point_count`](lean:D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.absolute_point_count)、[`correlation_absolute_point_count`](lean:D5/S3/Geometry/FiniteGeometry/PolarityAbsolutePoints.correlation_absolute_point_count)。
 - `D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements`（2 条）：[`exists_orthocomplement_iff`](lean:D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_orthocomplement_iff)、[`exists_self_orthogonal`](lean:D5/S3/Geometry/FiniteGeometry/SubspaceOrthocomplements.exists_self_orthogonal)。
 - `D5/S3/Algebra/DeMorganInvolutions`（3 条）：[`antitone_involutive_iff`](lean:D5/S3/Algebra/DeMorganInvolutions.antitone_involutive_iff)、[`card_fixed_sq_iff`](lean:D5/S3/Algebra/DeMorganInvolutions.card_fixed_sq_iff)、[`exists_fixed_iff`](lean:D5/S3/Algebra/DeMorganInvolutions.exists_fixed_iff)。

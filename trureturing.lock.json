@@ -2791,6 +2791,32 @@
         "propext"
       ]
     },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.card_idempotents_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 136,
+      "signature": "theorem card_idempotents_eq_iff [Fintype ι] [Nonempty ι] [Finite K] : Nat.card {P : ι → K × K // comp P P = P} = (1 + Nat.card K) ^ Fintype.card ι ↔ Nontrivial K ∧ ∀ e : K, IsIdempotentElem e → e = 0 ∨ e = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_of_rank": {
+      "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
+      "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.card_idempotents_of_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:2b355a28635a4ec45175e387f3b08eef68bfc40032ce5c51d903f441aa06f03d",
+      "line": 82,
+      "signature": "theorem card_idempotents_of_rank [Fintype ι] [Nontrivial K] (hK : ∀ e : K, IsIdempotentElem e → e = 0 ∨ e = 1) (r : ℕ) : Nat.card {P : ι → K × K // comp P P = P ∧ {i | (P i).1 = 1}.ncard = r} = (Fintype.card ι).choose r * Nat.card K ^ (Fintype.card ι - r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Algebra/AxiswiseAffineIdempotents.exists_idempotent_range_iff": {
       "module": "D5/S3/Algebra/AxiswiseAffineIdempotents",
       "name": "D5.S3.Algebra.AxiswiseAffineIdempotents.exists_idempotent_range_iff",
