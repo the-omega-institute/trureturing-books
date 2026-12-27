@@ -168,7 +168,7 @@ $$
 在 $1/\sqrt{2fX}$ 处分割 theta–Mellin 积分，将保留一侧的高斯级数截断到 $\lfloor X^{1/2+a/16}\rfloor$。与 $M_d$ 相乘后按指标乘积重新分组。低段使用 Möbius 消去，高段分别估计平方、二倍平方的共振项与其余项。合并下截点余项与高斯截断误差后，用高斯 Mellin 因子的模在 $K$ 上的统一正下界完成归一化。完整证明由 Lean 内核检查。
 :::
 
-**从逐点均方到圆盘上的坏素数个数（手工推导）。** 取 $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ 与 $0<r<R$，在外圆周上应用上述均方界。令 $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$。这些扭曲均为非主特征，故 $F_d$ 在闭圆盘的邻域全纯。对每枚使内盘 $\overline B(c,r)$ 中出现 $L$ 零点的素数选一个零点 $w_d$。在 $w_d$ 处有 $F_d(w_d)^2=1$。把各项的柯西公式相加，并用外圆周上的 $\lvert z-w_d\rvert\ge R-r$，得到
+**从逐点均方到圆盘上的坏素数个数（手工推导）。** 取 $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ 与 $0<r<R$，在外圆周上应用上述均方界。令 $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$。这些扭曲均为非主特征，故 $F_d$ 在闭圆盘的邻域全纯。对每枚使内盘 $\overline B(c,r)$ 中出现 $L$ 零点的素数选一个零点 $w_d$。在 $w_d$ 处有 $F_d(w_d)^2=1$。按 AlyciaBHZ 的推导，对 $F_d^2$ 用柯西积分公式。外圆周上 $\lvert z-w_d\rvert\ge R-r$，故 $\lvert F_d(w_d)\rvert^2\le \frac{R}{2\pi(R-r)}\int_0^{2\pi}\lvert F_d(c+Re^{it})\rvert^2\,dt$。对选出的素数求和，再将 [@thm-ou-appb-twist-mollified-moment] 用于外圆周这个紧集，得到
 
 $$
 \#\{d\in\mathcal D_X : L(\cdot,\psi\chi_d)
@@ -176,7 +176,7 @@ $$
 \le \frac{R}{R-r}\,C X^{1-a^2/2}.
 $$
 
-每枚素数至多计一次。常数可依赖固定的特征、圆盘与 $a$。将同一圆盘论证用于一般 Hecke 角色，还需为相应扭曲族建立均方界。[柯西公式推导](https://github.com/the-omega-institute/trureturing-requests/issues/764#issuecomment-7254549489)
+每枚素数至多计一次。常数可依赖固定的特征、圆盘与 $a$。将同一圆盘论证用于一般 Hecke 角色，还需为相应扭曲族建立均方界。
 
 ## 三次域的二面体例子 {#sec-ou-appb-cubic-hecke}
 
