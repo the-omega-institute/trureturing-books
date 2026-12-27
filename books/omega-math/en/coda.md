@@ -48,7 +48,7 @@ This work (**`Omega Math`**, code `OMEGA//MATH`) is a self-contained monograph o
 For a concise executive walkthrough of the six-volume rational architecture, key frozen theorems, and interactive laboratories, open the bilingual overview presentation deck below:
 
 ::: {.slides src="overview"}
-Six-volume overview deck: tracing the six-volume zero-axiom rational architecture from bare CIC and AXIOM-Ω through key frozen declarations, the one-way shadow functor, and four 3D interactive laboratories.
+Six-volume overview deck: tracing the six-volume zero-axiom rational architecture from bare CIC and AXIOM-Ω through key frozen declarations, the one-way shadow functor, and the four 3D interactive laboratories of the six volumes.
 :::
 
 [Appendix A](appendix-a.md) lists the main strict library modules, the paired D5 records, the one-way bridge theorems, and the verification commands. [Appendix B](appendix-b.md) contains the glossary, evidence ledger, media index, and build-generated statistics. [Appendix C](appendix-c.md) shows when finitely many traces known with errors suffice to exclude repeated roots, and derives simple-spectrum certificates by hand.

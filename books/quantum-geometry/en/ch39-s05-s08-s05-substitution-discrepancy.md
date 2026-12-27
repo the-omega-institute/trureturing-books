@@ -544,13 +544,13 @@ Let $p_i=P_i v$. At zero loss the infinite address must keep a negative sign and
 
 For $g=1$ the following finite comparison eliminates all competitors after one move. Start in each of $A,B,C,AA,AB,AC,BA,CA$ and each orientation. Set $D=1+b/2$. For each legal first pair $i,j$, let $d=D-e_1$ and discard it if $d$ is smaller than the number of positive child signs. Put $a=y_0+(p_j-p_i)/\Lambda$, where $y_0=0$ in one block and $y_0=v(X_0)$ across a boundary. With child types $X,Y$, bound $y$ by the interval
 
-$
+$$
 a+\Lambda^{-1}
 \begin{cases}
 [t-T_X,T_Y-t],&d=0,\\
 [-v(X),v(Y)],&d>0.
 \end{cases}
-$
+$$
 
 Substitution leaves 212 pairs. For 17 of them the upper endpoint is negative. For the other 195 the lower endpoint exceeds $19/100$. These strict comparisons follow by interval arithmetic with $1.839286755<\beta<1.839286756$, obtained by evaluating $f$ at the two rationals. Thus $y\beta^2>(19/100)\beta^2>0.49$ for every admissible competitor. The maximizing physical length ratio is $x_*=\kappa y_*$, giving $B_* = 24/5-4\log_\Lambda x_*$.
 
@@ -897,7 +897,7 @@ $$
 \max_{0\le r\le3}(d h_r+h_r(a)+h_r(c))>0.
 $$
 
-Here the test columns are $(1,1,1)^{\mathsf T}$, $(13,11,7)^{\mathsf T}$, $(149,125,81)^{\mathsf T}$ and $(1705,1431,927)^{\mathsf T}$. The polynomial $X^3-11X^2-5X-1$ annihilates $M$, so every length column is a nonnegative combination of the test columns. Thus the proper-offset inequalities $-h_k(a)-h_k(c)<d h_k<h_k(b)$ imply both tests. Adjoin all retained destinations until the state set closes. Keep the largest gain for each (source, label, destination). This gives 20 roots, 948 states on 32 distinct carry rows and 80,256 labelled edges. Exactly 356 states satisfy the acceptance condition $\sum_X d_X=0$ at level zero.
+Here the test columns are $(1,1,1)^{\mathsf T}$, $(13,11,7)^{\mathsf T}$, $(149,125,81)^{\mathsf T}$ and $(1705,1431,927)^{\mathsf T}$. The polynomial $X^3-11X^2-5X-1$ annihilates $M$, so every length column is a nonnegative combination of the test columns. Thus the proper-offset inequalities $-h_k(a)-h_k(c)< d h_k<h_k(b)$ imply both tests. Adjoin all retained destinations until the state set closes. Keep the largest gain for each (source, label, destination). This gives 20 roots, 948 states on 32 distinct carry rows and 80,256 labelled edges. Exactly 356 states satisfy the acceptance condition $\sum_X d_X=0$ at level zero.
 
 Let $V_n$ be the maximum of $\sum_{k=1}^n 2kw_k$ along a path from a root to an accepting state on the given address. The decomposition $W=\tau^n(W)$ and $2h_n(C)>h_n(A)$ place every interval of length $m$ in one of the root contexts, with boundary offsets assigned to the following block. Its offsets descend along retained edges. Conversely, all three offsets at level zero are zero, so the acceptance equation gives the required displacement there. Adding back the skipped prefix lengths lifts it at each level, with the recovered offsets inside the chosen children. The root row then gives length $m$ in an actual occurrence of its context. Maximizing over both root signs takes the absolute charge. Each edge retained at its largest gain has a realizing pair of children, so this maximization also justifies the edge deduplication. The recursion for $T_k=-Z_k$ above gives the leading term $2kw_k$ at level $k$ and an error of at most $4$ from the two endpoint constants. The leaf terms cost at most $2$ and the top complete blocks at most $2n+2$. Thus $|E(m)-V_n|\le6n+4$, uniformly over the length range.
 

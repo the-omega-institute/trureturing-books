@@ -126,9 +126,9 @@ For example, set $U_L=V_R=i$ and $V_L=U_R=(1+i+j+k)/2$. The four ordinary traces
 
 When all the readings carry noise, one can keep the eight normalized adjoint traces, add the three products $x_Lx_R$, $y_Ly_R$, $z_Lz_R$, and read the real and imaginary parts of the ordinary complex number
 
-$
+$$
 W=(x_L+i x_R)(y_L+i y_R)(z_L+i z_R).
-$
+$$
 
 This gives thirteen real readings. Each lift-sign change affects two of the three complex factors, so their product is invariant. The first eleven readings determine the rank-one Gram matrix of each real two-vector $(x_L,x_R)$, $(y_L,y_R)$, $(z_L,z_R)$. Let $0<\delta\le1$ be the Euclidean distance between the complete readings. Each rank-one matrix has error $O(\delta)$, so independent sign alignments give vector errors $O(\sqrt{\delta})$. An odd alignment reverses $W$ for one state. If each factor has magnitude greater than a sufficiently large constant times $\delta^{1/3}$, the aligned products differ by less than half the original product magnitude. The two original $W$ readings would then differ by more than $\delta$, contradicting the distance of the complete readings. Thus an odd alignment can be corrected by reversing a factor of size $O(\delta^{1/3})$. At zero discrepancy any required reversal has a zero factor.
 

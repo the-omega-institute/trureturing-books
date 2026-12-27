@@ -225,7 +225,7 @@ The following exact counts make the three windows visible before taking limits. 
 | 514 | 164,096 | 311,172 | $41024/77793$ |
 | 516 | 116,080 | 278,644 | $29020/69661$ |
 
-::: {.corollary #cor-ch39-klein64-closed-output title="Rank-two sampling on the closed output ellipse" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1540, closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+::: {.corollary #cor-ch39-klein64-closed-output title="Rank-two sampling on the closed output ellipse" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, Rank-two sampling on the closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
 Fix a positive integer depth $n$ and a rational retention factor $0<r\le1$. Write the cumulative retention as $r^n=p/q$ with positive integers $p,q$. In the output ellipse $(qX/p)^2+Z^2\le1$, count each rational point of least common denominator exactly $D$ once. Let $F_D$ and $\bar F_D$ be the fractions of points with minimum preparation rank two in the open and closed ellipses, respectively. When $pD\ge2q$,
 $$
 0\le F_D-\bar F_D\le\frac{384q^2}{p^2D}.

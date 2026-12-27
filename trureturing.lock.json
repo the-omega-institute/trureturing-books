@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5de34377ad71bb9762b3c97e08b7bed3d103dffa",
-  "pinned_at": "2026-12-27T06:45:44Z",
+  "commit": "47425ea95a08a636ea806a2e1c8e29e9455125d4",
+  "pinned_at": "2026-12-27T10:18:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14937,6 +14937,58 @@
       "statement_id": "sha256:ee2c409cbf77386c6efc72e662cb3580d5cd6cabab6c7887f16754c66a87e445",
       "line": 706,
       "signature": "theorem rectangle_tick_eq {d k m : Nat} (L R : Fin d → Nat) (D r n : Nat) (e : Fin k ≃ Axis L R) (hS : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (hMF : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet) (hcover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : Int) - baseCapacity L R)).image posSet, ∃ U ∈ M, U ⊆ S) (hn : AttainableBy L R (r + 1) D n) (hmin : ∀ s, AttainableBy L R (r + 1) D s → n ≤ s) : rectangleTick D r M rows = some n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionGap.midpoints_and_half_grid_of_two_point_gap": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionGap",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionGap.midpoints_and_half_grid_of_two_point_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:dc727de9d6665428137c3dc1a3b54e35d0615d011efe0399aebb36ef24ae135f",
+      "line": 381,
+      "signature": "theorem midpoints_and_half_grid_of_two_point_gap {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) (gap : (p : ℝ) + 2 ≤ s) : (∀ (x : ↥(groups M) → ℝ), (∀ g, 0 ≤ x g ∧ x g ≤ (groupCapacity r g : ℝ)) → (∀ i, s ≤ originalRows (groupMember rows) (rowOffset M r (fun j => (rows j).val)) x i) → (∃ u : ℤ, 2 * x a = 2 * (u : ℝ) + 1) ∧ (∃ v : ℤ, 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionHalfGrid.half_grid_of_two_point_gap": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionHalfGrid",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionHalfGrid.half_grid_of_two_point_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:a43c5500583108a13239740f80654e68462c51c2b7fad8b315eb7233d537f945",
+      "line": 23,
+      "signature": "theorem half_grid_of_two_point_gap {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) (gap : (p : ℝ) + 2 ≤ s) : ∃ z : ↥(groups M) → ℤ, (∀ g, 0 ≤ z g ∧ z g ≤ 2 * groupCapacity r g) ∧ ∀ i, s ≤ originalRows (groupMember rows) (rowOffset M r (fun j => (rows j).val)) (fun g => (z g : ℝ) / 2) i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusMultiples.grouped_gap_at_radius_multiples": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusMultiples",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionRadiusMultiples.grouped_gap_at_radius_multiples",
+      "kind": "theorem",
+      "statement_id": "sha256:f0351b2947e5610b6153541590b22f952e0a742b3a864e1a3abca57082bae815",
+      "line": 156,
+      "signature": "theorem grouped_gap_at_radius_multiples {k m h : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (p : ℤ) (grid : groupedBest M (2 * h) rows = some p) (optimal : IsGreatest (realScores M (2 * h) rows) ((p : ℝ) + 2)) (n : ℕ) (hn : 0 < n) : groupedBest M (2 * (n*h)) rows = some ((n : ℤ) * (p+2) - 2 * (n%2 : ℕ)) ∧ IsGreatest (realScores M (2 * (n*h)) rows) ((n : ℝ) * ((p : ℝ) + 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRefutation.refutes_two_exception_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionRefutation.refutes_two_exception_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:6259390dc5fbf438c1745ece9d66527bd622afc1eb978bbae85bcdb882d35681",
+      "line": 222,
+      "signature": "theorem refutes_two_exception_floor : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -41807,6 +41859,71 @@
       "statement_id": "sha256:4e8c96427f8af56685e29f0dc8b34abee159fb711d484c38a578e3d4b428ca7b",
       "line": 213,
       "signature": "theorem xor_shift_iff (f : (Fin n → Cell) → Cell) : (∃ t : Term (Fin n), ∀ x, shift t x = f x) ↔ ∃ a b, ∀ x, f x = affineSum a b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_circuits": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.codec_circuits",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 126,
+      "signature": "theorem codec_circuits (n : Fin 16) : affineCode (encodeCircuit (affineCode.symm (raw n))) = encode n ∧ affineCode (decodeCircuit (affineCode.symm (encode n))) = raw n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_requires_exchange": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.codec_requires_exchange",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 134,
+      "signature": "theorem codec_requires_exchange (t : AxisTermLocality.WordTerm Unit) : (¬ ∀ n : Fin 16, t.eval (fun _ => affineCode.symm (raw n)) = affineCode.symm (encode n)) ∧ (¬ ∀ n : Fin 16, t.eval (fun _ => affineCode.symm (encode n)) = affineCode.symm (raw n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.decode_eq_some_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.decode_eq_some_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 31,
+      "signature": "theorem decode_eq_some_iff (w : Word) (n : Fin 16) : decode w = some n ↔ encode n = w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.lookup_correct": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRecoding.lookup_correct",
+      "kind": "theorem",
+      "statement_id": "sha256:44207e641bc741343d92a2a8270739211d9f71c7bd4b1658279cab343532c8ce",
+      "line": 227,
+      "signature": "theorem lookup_correct (q : Fin 6) (s : Fin 4) : some (lookup q s) = recodeWords (referenceWords q s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness.representable_with_cycle": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingCompleteness.representable_with_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:fdbb4d8a4bcc339023f212c805571e142c21becdbb9a9bdfd24cb6ea1542e5fd",
+      "line": 110,
+      "signature": "theorem representable_with_cycle (n : Nat) (f : (Fin n → Affine) → Affine) : ∃ t : Term (Fin n), ∀ u, t.eval cycleAxes u = f u",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

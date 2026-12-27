@@ -303,8 +303,8 @@ In that case it can be realized at matrix budget $H=2p=A+q$. This criterion conc
 
 Indeed, write the two units as $(P,u)/(2p)$ and $(A,v)/(2q)$. Their norm and product equations are exactly
 $$
- \|u\|^2=p^2-1,qquad
- \|v\|^2=q^2+2,qquad
+ \|u\|^2=p^2-1,\qquad
+ \|v\|^2=q^2+2,\qquad
  u\cdot v=g.
 $$
 Here $P^2-3p^2=1$. The Gram determinant is $4g$ by $2p^2-2pq-q^2=-1$. If $n$ is odd, $p$ is divisible by four, so the first squared sum equals seven modulo eight, an impossibility. For even $n$, $p,q$ are odd and $P$ even. Every representation of $p^2-1$ by three integer squares has all coordinates even by reduction modulo eight, and every representation of $q^2+2$ has all coordinates odd. Moreover, $u/2$ has integer coordinates. Put $x_0=u/2$.

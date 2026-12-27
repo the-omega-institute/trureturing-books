@@ -1,0 +1,78 @@
+{
+ "voice": "af_heart",
+ "speed": 0.94,
+ "say": {
+  "Lean": "Leen",
+  "eta": "ayta"
+ },
+ "music": {
+  "bpm": 84,
+  "progression": "d-minor"
+ },
+ "scenes": [
+  {
+   "id": "ladder",
+   "name": "THREE SLOTS",
+   "lead": 2.6,
+   "tail": 0.6,
+   "music": [1.0, 0.4, 0.3, 0.0, 0.1],
+   "lines": [
+    ["Take x to the fourth, minus three x squared, plus five x, plus seven. Stand at x equals two.", "取 x⁴ − 3x² + 5x + 7，站在 x = 2 这一点上。"],
+    ["Put in two plus eta, where eta cubed is zero. Three slots are enough: plain, eta, eta squared.", "代入 2 + η，并规定 η³ = 0。三格就够用：常数、η、η²。"],
+    ["Start from the top coefficient. Each row: double every slot, add the old value on its left, then add the next coefficient.", "从最高次系数开始。每一行：各格乘 2，加上左邻的旧值，再加下一个系数。"],
+    ["Out come twenty-one, twenty-five, twenty-one.", "最后读出 21、25、21。"]
+   ],
+   "cues": [{"line": 3, "at": 0.6, "kind": "chime"}]
+  },
+  {
+   "id": "pairs",
+   "name": "PAIRS, NOT ORDERS",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [0.9, 0.6, 0.6, 0.2, 0.3],
+   "lines": [
+    ["The value is twenty-one, the slope twenty-five. But the second derivative is forty-two. Why does the third slot read half?", "函数值是 21，斜率是 25。可是二阶导数是 42，第三格为什么只读出一半？"],
+    ["Write out four factors of x plus eta. To get eta squared, pick two of them. There are six pairs.", "写出四个因子 x + η。要得到 η²，就从中挑两个，一共 6 对。"],
+    ["Differentiating twice makes the same picks in order: four, then three. Twelve. Each pair is counted twice.", "求两次导数，挑的是同样的因子，却分先后：先 4 后 3，共 12 种。每一对都数了两遍。"],
+    ["So the third slot counts pairs. Its half was taken in whole numbers, and nothing was ever divided.", "所以第三格数的是对。这个一半在整数里就取好了，从头到尾没有做过除法。"]
+   ],
+   "cues": [{"line": 2, "at": 4.0, "kind": "impact"}]
+  },
+  {
+   "id": "rule",
+   "name": "EVERY SLOT",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [1.0, 0.7, 0.6, 0.3, 0.3],
+   "lines": [
+    ["The weights sit in Pascal's triangle. Slot k uses column k: the ways to pick k factors.", "这些权重就在帕斯卡三角里。第 k 格用第 k 列：挑 k 个因子的方法数。"],
+    ["Lean checks it for every polynomial, using only addition and multiplication: slot k is the k-th divided derivative.", "Lean 内核对每个多项式检验了这一点，只用加法和乘法：第 k 格就是 k 阶除幂导数。"]
+   ],
+   "cues": [{"line": 1, "at": 0.8, "kind": "stamp"}]
+  },
+  {
+   "id": "two",
+   "name": "WHEN TWO IS ZERO",
+   "lead": 0.5,
+   "tail": 0.8,
+   "music": [0.9, 0.7, 0.7, 0.3, 0.4],
+   "lines": [
+    ["Now go where one plus one is zero. There is no half to take, and every second derivative vanishes.", "现在换到 1 + 1 = 0 的地方。那里没有一半可取，二阶导数也全部归零。"],
+    ["The ladder runs all the same. Take four numbers: zero, one, omega, omega plus one. A cubic, at x equals one.", "梯子照样能走。取四个数：0、1、ω、ω + 1，再取一个三次式，站在 x = 1。"],
+    ["It reads omega, one, omega plus one. The second derivative says zero; the third slot still answers.", "读出 ω、1、ω + 1。二阶导数说是 0，第三格仍有读数。"]
+   ],
+   "cues": [{"line": 2, "at": 0.8, "kind": "chime"}]
+  },
+  {
+   "id": "close",
+   "name": "LEDGER",
+   "lead": 0.5,
+   "tail": 3.2,
+   "music": [1.0, 0.6, 0.5, 0.3, 0.2],
+   "lines": [
+    ["Omega Math: divided-power derivatives on the jet ring.", "《OMEGA MATH》· 幂零射流环上的除幂导数"]
+   ],
+   "cues": [{"line": 0, "at": 0.3, "kind": "chime"}]
+  }
+ ]
+}
