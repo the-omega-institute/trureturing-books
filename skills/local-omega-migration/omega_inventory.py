@@ -8,9 +8,12 @@ as a non-empty subset of {OmegaInit, OmegaMath} and ``axioms`` as ``[]`` (truret
 docs/CONTRIBUTING.md, "Omega-only, zero-axiom claim"). The official build names its foundation
 ``Init``, so a D5 consumer of the Omega interface qualifies through its strict measurement; the
 report keeps both backends' ``libraries`` and ``axioms`` side by side. For every other citation
-the script gives a first-pass tier from the Lean signature and the module source. Tiers B and C
-are candidates for migration and still need a reading of the statement; tier D needs real or
-complex analysis, which strict Omega mathematics does not provide.
+the script gives a first-pass tier from the Lean signature alone. Tiers B and C are candidates for
+migration and still need a reading of the statement; tier D states something about real or complex
+analysis, which strict Omega mathematics does not provide. When only the rest of the module mentions
+real or complex numbers the row keeps its tier and is listed under "须看定义", because a definition it
+uses may still take real values; rows whose signature cannot be read are listed there too. Rows whose
+frozen record has no official ``axioms`` field get a list of their own.
 
 Reviewed decisions (planned for a batch, or excluded with a reason) are kept in the tracking issue, not in
 the repository (PROJECT.md section 11); the script only measures.
@@ -41,13 +44,14 @@ from tbook.model import load_book_models, media_cited_gids  # noqa: E402
 
 OMEGA_LIBS = {"OmegaInit", "OmegaMath"}
 
-# Tokens that need real or complex numbers, limits, measure, topology or normed spaces.
+# Tokens that need real or complex numbers, limits, measure, topology or normed spaces. `Nat.log` and
+# `Nat.dist` are functions on natural numbers and do not count.
 ANALYTIC = re.compile(
     r"ℝ|ℂ|\bReal\b|\bComplex\b|Real\.|Complex\.|\bderiv|∫|Tendsto|\bFilter\b|Measure|Continuous|Differentiable"
     r"|EuclideanSpace|InnerProductSpace|\binner\b|‖|ENNReal|NNReal|√|\bπ\b|Real\.pi|tsum|∑'|Summable|HasSum"
-    r"|PowerSeries|HilbertSpace|ContinuousLinearMap|Analytic|Holomorphic|\bexp\b|\blog\b|\bcos\b|\bsin\b"
+    r"|PowerSeries|HilbertSpace|ContinuousLinearMap|Analytic|Holomorphic|\bexp\b|(?<!\bNat\.)\blog\b|\bcos\b|\bsin\b"
     r"|DensityState|DensityMatrix|QuantumChannel|traceDistance|Bloch|Unitary|Hermitian|PosSemidef|IsSelfAdjoint"
-    r"|riemannZeta|Zeta|\bvolume\b|\bTopology\b|TopologicalSpace|Metric|dist\b|Circle\b"
+    r"|riemannZeta|Zeta|\bvolume\b|\bTopology\b|TopologicalSpace|Metric|(?<!\bNat\.)dist\b|Circle\b"
 )
 # Mathlib structures without a strict Omega counterpart yet (finite, but need infrastructure).
 STRUCTURAL = re.compile(
@@ -55,6 +59,7 @@ STRUCTURAL = re.compile(
     r"|MulAction|Equiv\.Perm|Polynomial|ZMod|Nat\.card|Finsupp|Multiset|Quaternion|GaussianInt|Zsqrtd|IsUnit"
     r"|Nat\.Prime|Nat\.Coprime|Nat\.fib|Int\.fib|Field\b|CommRing|\bRing\b|Algebra\b|Ideal|Even\b|Odd\b"
 )
+# Read against the whole module, so a hit says nothing about the cited statement itself.
 SOURCE_ANALYTIC = re.compile(r"ℝ|ℂ|\bReal\b|\bComplex\b|Mathlib\.(Analysis|Topology|MeasureTheory|Probability"
                              r"|NumberTheory\.LSeries|NumberTheory\.ZetaFunction)")
 
@@ -97,20 +102,28 @@ def omega_backends(row: dict) -> list[str]:
             if m["libraries"] and set(m["libraries"]) <= OMEGA_LIBS and m["axioms"] == []]
 
 
-def tier(row: dict | None, sig: str, src: str) -> str:
+def lacks_official_axioms(row: dict | None) -> bool:
+    """True for a frozen row that predates the official ``axioms`` measurement."""
+    return row is not None and row.get("axioms") is None
+
+
+def tier(row: dict | None, sig: str) -> str:
     if row is None:
         return "unresolved"
     if omega_backends(row):
         return "A-omega"
     if row.get("kind") != "theorem":
         return "N-definition"
+    if not sig:
+        return "U-no-signature"
     if ANALYTIC.search(sig):
         return "D-analytic"
-    if STRUCTURAL.search(sig):
-        return "B-structural" if not SOURCE_ANALYTIC.search(src) else "D-analytic"
-    if SOURCE_ANALYTIC.search(src):
-        return "D-analytic"
-    return "C-exact"
+    return "B-structural" if STRUCTURAL.search(sig) else "C-exact"
+
+
+def see_definitions(level: str, src: str) -> bool:
+    """Whether the signature does not settle the tier and the definitions behind it must be read."""
+    return level == "U-no-signature" or (level in OPEN_TIERS and bool(SOURCE_ANALYTIC.search(src)))
 
 
 # Modules that read Omega arithmetic into Mathlib on purpose; they stay outside the strict closure.
@@ -121,11 +134,25 @@ TIER_NOTE = {
     "A-omega": "已是仅 Omega · 零公理（至少一个后端的测量如此）",
     "C-exact": "候选：签名只用自然数、整数、有理数、有限对象或纯逻辑",
     "B-structural": "候选：有限结构，需先把 Mathlib 基础设施移植到 OmegaMath",
-    "D-analytic": "暂不可迁：需要实数、复数、极限或测度",
+    "D-analytic": "暂不可迁：签名需要实数、复数、极限或测度",
+    "U-no-signature": "取不到签名（如实例声明），未分层",
     "N-definition": "被引的是定义，不是定理",
     "X-bridge": "有意留在严格闭包之外的桥接（影子桥）",
     "unresolved": "在该提交上无法解析",
 }
+
+
+def candidates(rows: list[dict]) -> int:
+    """Candidate rows whose tier the signature and the module source both support."""
+    return sum(1 for r in rows if r["tier"] in OPEN_TIERS and not r["see_definitions"])
+
+
+def entry(r: dict, note: str = "") -> list[str]:
+    where = sorted({p["file"].split("/")[-1] for p in r["cited"]})
+    out = [f"- `{r['gid']}` — {note}{', '.join(where[:3])}{' …' if len(where) > 3 else ''}"]
+    if r["signature"]:
+        out.append(f"  - `{r['signature'][:240]}`")
+    return out
 
 
 def main() -> int:
@@ -163,13 +190,16 @@ def main() -> int:
                     pass
                 data = ledger.read(commit, g.source_path_for(""))
                 src = data.decode("utf-8", "replace") if data else ""
-            level = tier(row, sig, src)
+            level = tier(row, sig)
             if level not in ("A-omega", "unresolved") and g.module in BRIDGE_MODULES:
                 level = "X-bridge"
             rows.append({"gid": gid, "module": g.module, "tier": level,
+                         "module_analytic": bool(SOURCE_ANALYTIC.search(src)),
+                         "see_definitions": see_definitions(level, src),
                          "kind": row.get("kind") if row else None,
                          "libraries": row.get("libraries") if row else None,
                          "axioms": row.get("axioms") if row else None,
+                         "lacks_official_axioms": lacks_official_axioms(row),
                          "strict_omega": measurements(row).get("strict") if row else None,
                          "omega_backends": omega_backends(row) if row else [],
                          "signature": sig, "cited": places})
@@ -181,11 +211,13 @@ def main() -> int:
     lines = [f"# Omega 迁移盘点（trureturing `{commit[:12]}`）", ""]
     for slug, rows in report["books"].items():
         counts = collections.Counter(r["tier"] for r in rows)
-        remaining = sum(counts.get(t, 0) for t in OPEN_TIERS)
-        lines += [f"## {slug}：{len(rows)} 条被引声明，仅 Omega {counts.get('A-omega', 0)} 条，待迁候选 {remaining} 条",
-                  "", "| 层级 | 条数 | 含义 |", "| --- | ---: | --- |"]
+        see = [r for r in rows if r["see_definitions"]]
+        see_counts = collections.Counter(r["tier"] for r in see)
+        lines += [f"## {slug}：{len(rows)} 条被引声明，仅 Omega {counts.get('A-omega', 0)} 条，"
+                  f"待迁候选 {candidates(rows)} 条，另有须看定义 {len(see)} 条",
+                  "", "| 层级 | 条数 | 其中须看定义 | 含义 |", "| --- | ---: | ---: | --- |"]
         for t in TIER_NOTE:
-            lines.append(f"| `{t}` | {counts.get(t, 0)} | {TIER_NOTE[t]} |")
+            lines.append(f"| `{t}` | {counts.get(t, 0)} | {see_counts.get(t, 0)} | {TIER_NOTE[t]} |")
         lines.append("")
         omega = [r for r in rows if r["tier"] == "A-omega"]
         if omega:
@@ -197,21 +229,31 @@ def main() -> int:
                       f"这 {len(omega)} 条在官方端的公理："
                       + "；".join(f"{k} {v} 条" for k, v in sorted(official.items())) + "。", ""]
         for t in OPEN_TIERS:
-            pick = [r for r in rows if r["tier"] == t]
-            if not pick:
-                continue
-            lines += [f"### {t}", ""]
-            for r in pick:
-                where = sorted({p["file"].split("/")[-1] for p in r["cited"]})
-                lines.append(f"- `{r['gid']}` — {', '.join(where[:3])}{' …' if len(where) > 3 else ''}")
-                if r["signature"]:
-                    lines.append(f"  - `{r['signature'][:240]}`")
+            pick = [r for r in rows if r["tier"] == t and not r["see_definitions"]]
+            if pick:
+                lines += [f"### {t}", "", *(line for r in pick for line in entry(r)), ""]
+        if see:
+            lines += ["### 须看定义", "",
+                      "签名里没有实数或复数，但同模块别处有，或者取不到签名。先读陈述用到的定义，再决定归候选还是归暂不可迁。", ""]
+            for r in see:
+                lines += entry(r, f"`{r['tier']}`，")
+            lines.append("")
+        missing = [r for r in rows if r["lacks_official_axioms"]]
+        if missing:
+            theorems = sum(1 for r in missing if r["kind"] == "theorem")
+            lines += ["### 冻结行没有官方端 axioms 字段", "",
+                      f"共 {len(missing)} 条，其中定理 {theorems} 条。官方端的公理依赖没有测量记录，只能给出许可上界。", ""]
+            for r in missing:
+                where = "、".join(dict.fromkeys(f"{p['file'].removeprefix(f'books/{slug}/')}:{p['line']}"
+                                               for p in r["cited"]))
+                lines.append(f"- `{r['gid']}` — {where}")
             lines.append("")
     Path(args.md).write_text("\n".join(lines), encoding="utf-8")
     for slug, rows in report["books"].items():
         counts = collections.Counter(r["tier"] for r in rows)
-        remaining = sum(counts.get(t, 0) for t in OPEN_TIERS)
-        print(slug, len(rows), dict(sorted(counts.items())), "remaining", remaining)
+        print(slug, len(rows), dict(sorted(counts.items())), "remaining", candidates(rows),
+              "see definitions", sum(r["see_definitions"] for r in rows),
+              "no official axioms", sum(r["lacks_official_axioms"] for r in rows))
     print(f"wrote {args.json} and {args.md}")
     return 0
 
