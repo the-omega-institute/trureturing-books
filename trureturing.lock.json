@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8aafb5bda40550da0ed0136d960ab29a06812fba",
-  "pinned_at": "2026-12-27T05:08:10Z",
+  "commit": "74435e2d80e6b855b7c096d44112ef9bc476d656",
+  "pinned_at": "2026-12-27T06:15:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14252,6 +14252,19 @@
       "statement_id": "sha256:5373b9b061e4eb20f1ea6f0c1bed15e9117ae15a05fb2918bdba5afd1d7a0401",
       "line": 282,
       "signature": "theorem half_grid_vertex [Nonempty κ] (l u : ι → ℤ) (a : κ → ι → ℤ) (c : κ → ℤ) (hs : ∀ j i, a j i = 1 ∨ a j i = -1) (hc : ∀ j k, (c j - c k) % 2 = 0) (hm : Fintype.card κ ≤ 4) (x : Option ι → ℝ) (hx : x ∈ (boundedScore (fun i => l i) (fun i => u i) (fun j i => a j i) (fun j => c j)).extremePoints ℝ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedEvenExceptionalColumn.grouped_even_tick_with_at_most_one_exception": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedEvenExceptionalColumn",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedEvenExceptionalColumn.grouped_even_tick_with_at_most_one_exception",
+      "kind": "theorem",
+      "statement_id": "sha256:8567f4e61de111f6a32d6d29f7c0fd9ce0414c7b5cd46f25fc00f6a6961d4fb3",
+      "line": 269,
+      "signature": "theorem grouped_even_tick_with_at_most_one_exception {k m r : ℕ} (D : ℕ) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (bound : ∀ g h, 2 < (changes (groupMember rows) g).card → 2 < (changes (groupMember rows) h).card → g = h) (even : r % 2 = 0) : ∃ s : ℝ, IsGreatest (realScores M r rows) s ∧ rectangleTick D r M rows = some (⌊(2 * ((r : ℝ) + 1) * D - (k : ℝ) * r + s) / 2⌋.toNat)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
