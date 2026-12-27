@@ -27,7 +27,7 @@ $$
 记 $\eta:=(0,1,0)$，并把 $c\in R$ 视为 $(c,0,0)$。全体二阶射流记作 $\mathcal{J}_2(R)$。
 :::
 
-所引的 `Jet` 是任意阶 $n$ 的射流，框中取 $n=2$，`Jet.increment` 就是 $\eta$；一般的 $n$ 见[第 24.3 节](#sec-om-appd-jets-taylor)。`Jet.instAdd` 与 `Jet.instMul` 是逐分量加法与截断柯西乘积，框中的两条公式是它们在 $n=2$ 时的写法；常数的嵌入也取自同一模块。这个模块建立在 Mathlib 上，没有严格端记录，不计入零公理：框上所引的四条定义中，`Jet`、`Jet.increment` 与加法的声明行公理为空，乘法的声明行记有标准三公理。
+所引的 `Jet` 是任意阶 $n$ 的射流，框中取 $n=2$，`Jet.increment` 就是 $\eta$；一般的 $n$ 见[第 24.3 节](#sec-om-appd-jets-taylor)。`Jet.instAdd` 与 `Jet.instMul` 是逐分量加法与截断柯西乘积，框中的两条公式是它们在 $n=2$ 时的写法；常数的嵌入也取自同一模块。这个模块建立在 Mathlib 上，没有严格端记录，不计入零公理：框上所引的四条定义中，`Jet`、`Jet.increment` 与加法的声明行公理为空，乘法的声明行记有标准三公理。`OmegaMath` 里也有任意阶的射流，[@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 就它陈述。取 $n=2$ 并只留前三个系数，得到的正是框中的三元组，加法、乘法、常数与 $\eta$ 都逐一对应（[`order_two_jets_are_second_order_jets`](lean:D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.order_two_jets_are_second_order_jets)，两端公理记录都是 `[]`）。
 
 乘法规则只含加法和乘法，没有任何除法，所以换系数环时不需要改动一个字。
 
@@ -143,16 +143,16 @@ $$
 **第三分量读出 $21$，恰是二阶导数 $42$ 的一半。** 把 $P=X^4-3X^2+5X+7$ 在 $2+\eta$ 处代入，三组柱依次累加 $1$、$\eta$、$\eta^2$ 前的各项，青色为加，品红为减。三根紫色柱是各组的和 $21,25,21$，即函数值、一阶导数与二阶除幂导数（[@ex-om-appd-quartic-jet]、[@def-om-appd-second-divided-derivative]）。右侧单独的柱是二阶导数 $P''(2)=42$，由两段 $21$ 叠成，虚线标出第三分量与其中一段等高。
 :::
 
-“从 $m$ 个因子里挑两个”换成“挑 $k$ 个”，同一笔账照样能记。对自然数 $k$，令 **$k$ 阶除幂导数** $P\mapsto P^{[k]}$ 为可加映射，它把 $cX^m$ 送到 $\binom mk c\,X^{m-k}$，$m<k$ 时送到零；于是 $P^{[0]}=P$、$P^{[1]}=P'$，$k=2$ 就是 [@def-om-appd-second-divided-derivative]。随后的 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 就 Mathlib 的 [`Polynomial.hasseDeriv`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Polynomial/HasseDeriv.lean#L60) 陈述，它的定义正是这条公式；它是 Mathlib 的定义，不是冻结声明。射流也相应多留几格。这里连减法都用不到，所以系数可以取自交换半环 $R$：它像含幺交换环，只是不要求有相反数，自然数 $\mathbb{N}$ 便是一例。$R$ 上的 **$n$ 阶射流** 是 $a=(a_0,\dots,a_n)$，加法逐分量进行，乘法是截断到 $n$ 次的柯西乘积
+“从 $m$ 个因子里挑两个”换成“挑 $k$ 个”，同一笔账照样能记。对自然数 $k$，令 **$k$ 阶除幂导数** $P\mapsto P^{[k]}$ 为可加映射，它把 $cX^m$ 送到 $\binom mk c\,X^{m-k}$，$m<k$ 时送到零；于是 $P^{[0]}=P$、$P^{[1]}=P'$，$k=2$ 就是 [@def-om-appd-second-divided-derivative]。随后的 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 就 `OmegaMath` 的除幂导数陈述，它的 $i$ 次系数正是 $\binom{i+k}{k}c_{i+k}$（[`derivative_coefficients`](lean:D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule.derivative_coefficients)）。射流也相应多留几格。这里连减法都用不到，所以系数可以取自交换半环 $R$：它像含幺交换环，只是不要求有相反数，自然数 $\mathbb{N}$ 便是一例。$R$ 上的 **$n$ 阶射流** 是 $a=(a_0,\dots,a_n)$，加法逐分量进行，乘法是截断到 $n$ 次的柯西乘积
 
 $$
 (ab)_k=\sum_{i=0}^{k}a_i\,b_{k-i}\qquad(0\le k\le n).
 $$
 
-射流的下标总表示取那一次的系数。全体 $n$ 阶射流记作 $\mathcal{J}_n(R)$，$r\in R$ 视为常数项为 $r$、其余为零的射流，$\eta$ 是一次项为 $1$、其余为零的射流（$n=0$ 时没有一次项，$\eta=0$）。$R$ 是环且 $n=2$ 时，这就是 [@def-om-appd-second-order-jets]。
+射流的下标总表示取那一次的系数。全体 $n$ 阶射流记作 $\mathcal{J}_n(R)$，它也是交换半环（[`jet_semiring`](lean:D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.jet_semiring)）。把 $r\in R$ 视为常数项为 $r$、其余为零的射流，$\eta$ 是一次项为 $1$、其余为零的射流（$n=0$ 时没有一次项，$\eta=0$）。$R$ 是环且 $n=2$ 时，这就是 [@def-om-appd-second-order-jets]。
 
-::: {.theorem #thm-om-appd-jet-taylor title="任意阶射流代入读出除幂导数" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_increment D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_jet D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"}
-设 $R$ 为交换半环，$n\in\mathbb{N}$，$P\in R[X]$。以下各式在 $\mathcal{J}_n(R)$ 中求值，$k$ 取遍 $0\le k\le n$。
+::: {.theorem #thm-om-appd-jet-taylor title="任意阶射流代入读出除幂导数" lean="D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.increment_substitution D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.jet_substitution_iff"}
+设 $R$ 为交换半环，$n\in\mathbb{N}$，$P$ 取遍 $R[X]$。以下各式在 $\mathcal{J}_n(R)$ 中求值，$k$ 取遍 $0\le k\le n$。
 
 1. **在增量处**，读出 $P$ 的 $k$ 次系数：
 
@@ -160,11 +160,13 @@ $$
    P(\eta)_k=\operatorname{coeff}_k(P).
    $$
 
-2. **在任意射流处**：设 $r\in R$，$d\in\mathcal{J}_n(R)$ 且 $d_0=0$，则
+2. **在任意射流处**：设 $d\in\mathcal{J}_n(R)$。等式
 
    $$
-   P(r+d)_k=\sum_{j=0}^{k}P^{[j]}(r)\,(d^{\,j})_k .
+   P(r+d)_k=\sum_{j=0}^{k}P^{[j]}(r)\,(d^{\,j})_k
    $$
+
+   对一切 $P$、一切 $r\in R$ 与一切 $0\le k\le n$ 成立，当且仅当 $d_0=0$。
 
 3. **泰勒读出**：对任意 $x\in R$，
 
@@ -174,12 +176,12 @@ $$
 :::
 
 ::: {.proof}
-只留前 $n+1$ 个系数的映射 $R[X]\to\mathcal{J}_n(R)$ 保持加法、乘法与常数，并把 $X$ 送到 $\eta$，所以它就是“在 $\eta$ 处求值”，这是第一款。把 $P$ 平移为 $P(X+r)$，由二项式展开，它的 $j$ 次系数恰是 $P^{[j]}(r)$。在 $d$ 处求值时，$d$ 没有常数项，$d^{\,j}$ 从 $j$ 次才开始，所以 $k$ 次系数只收到 $j\le k$ 的贡献，这是第二款。对平移后的多项式用第一款，便得第三款。完整证明由 Lean 内核检查。
+只留前 $n+1$ 个系数的映射 $R[X]\to\mathcal{J}_n(R)$ 保持加法、乘法与常数，并把 $X$ 送到 $\eta$，所以它就是“在 $\eta$ 处求值”，这是第一款。把 $P$ 平移为 $P(X+r)$，由二项式展开，它的 $j$ 次系数恰是 $P^{[j]}(r)$。若 $d_0=0$，$d^{\,j}$ 从 $j$ 次才开始，在 $d$ 处求值时 $k$ 次系数只收到 $j\le k$ 的贡献，这就是第二款的等式。反过来，取 $P=X$、$r=0$、$k=0$，等式左边是 $d_0$，右边是 $0$，所以它对一切 $P$ 与 $r$ 成立时必有 $d_0=0$。对平移后的多项式用第一款，便得第三款。完整证明由 Lean 内核检查。
 :::
 
-第二款其实覆盖了每一个射流：任给 $v$，取 $r=v_0$，把 $v$ 的常数项换成零作为 $d$，就有 $v=r+d$。条件 $d_0=0$ 不能省：取 $P=X$、$k=0$，左边是 $r+d_0$，右边是 $r$。
+第二款其实覆盖了每一个射流：任给 $v$，取 $r=v_0$，把 $v$ 的常数项换成零作为 $d$，就有 $v=r+d$。
 
-取 $n=2$，回到三格的情形。对 $v=(v_0,v_1,v_2)$，有 $d=(0,v_1,v_2)$、$d^2=(0,0,v_1^2)$，于是
+取 $n=2$，回到三格的情形。对 $v=(v_0,v_1,v_2)$，有 $d=(0,v_1,v_2)$、$d^2=(0,0,v_1^2)$，于是（[`order_two_substitution`](lean:D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.order_two_substitution)）
 
 $$
 P(v)=\bigl(P(v_0),\;P'(v_0)\,v_1,\;P'(v_0)\,v_2+P^{[2]}(v_0)\,v_1^2\bigr),
@@ -197,7 +199,7 @@ $$
 
 复合函数也可以这样读。先把 $X+\eta$ 代入 $Q$，再把所得射流代入 $P$；内层射流的高次部分是 $Q$ 的各阶除幂导数，外层按它的幂次收集系数。
 
-::: {.theorem #thm-om-appd-hasse-chain-rule title="任意阶除幂导数的链式法则" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.hasseDeriv_comp_eq_sum"}
+::: {.theorem #thm-om-appd-hasse-chain-rule title="任意阶除幂导数的链式法则" lean="D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule.chain_rule"}
 设 $R$ 为交换半环，$P,Q\in R[X]$，$k\in\mathbb{N}$。在 $R[X]$ 中
 
 $$
@@ -211,7 +213,7 @@ $$
 以 $R[X]$ 为系数，在 $k$ 阶射流中把 $P\circ Q$ 代到 $X+\eta$ 处。直接代入，由 [@thm-om-appd-jet-taylor] 第三款，$k$ 次系数是 $(P\circ Q)^{[k]}$。先代 $Q$，则得到常数项为 $Q$、高次部分为 $\sum_{i=1}^kQ^{[i]}\eta^i$ 的射流；再代入 $P$，由第二款读出右边。两种次序给出同一个射流。完整证明由 Lean 内核检查。
 :::
 
-公式里没有阶乘作分母，所以特征 $2$ 也不例外。取 $k=2$ 与 $k=3$，
+公式里没有阶乘作分母，所以特征 $2$ 也不例外。取 $k=2$ 与 $k=3$，便是（[`chain_rule_low_orders`](lean:D5/S3/Algebra/CommutativeAlgebra/DividedPowerChainRule.chain_rule_low_orders)）
 
 $$
 \begin{aligned}
@@ -348,9 +350,9 @@ $$
 ## 24.7 这套代数到哪里为止 {#sec-om-appd-jets-boundary}
 
 ::: {.remark #rem-om-appd-jet-scope title="适用范围、可计算性与文献归属"}
-**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本章给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，它们建立在 Mathlib 之上，依赖标准三公理。二阶射流环的环律、可逆判据与射流商的公式由 [@rem-om-appd-jet-ring]、[@rem-om-appd-jet-inverse] 及其后所引的零公理声明给出；有理式的读数是把商的公式用于两个多项式的射流。二阶射流环与截断多项式环的同构以及计数公式是本章的手工推导。这是微积分中代数的那一部分，不是整个微积分。
+**已经得到的。** 对多项式，任意阶的除幂导数都是有限次加法与乘法的精确输出；对在采样点处分母可逆的有理式，本章给出二阶以内的读数，另加一次标量求逆。全程既不取极限，也不除以阶乘。多项式的代入读出与链式法则由 [@thm-om-appd-jet-taylor] 与 [@thm-om-appd-hasse-chain-rule] 所引的 Lean 声明给出，二阶射流环的环律、可逆判据与射流商的公式由 [@rem-om-appd-jet-ring]、[@rem-om-appd-jet-inverse] 及其后所引的声明给出；有理式的读数是把商的公式用于两个多项式的射流。这些声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`；官方端的记录也都是 `[]`，只有整数射流的判据 `integer_jet_inverse_iff` 记有 `propext`。二阶射流环与截断多项式环的同构以及计数公式是本章的手工推导。这是微积分中代数的那一部分，不是整个微积分。
 
-**没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流也不自带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。积分、完备性与微分方程解的收敛都不由本章推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把形式射流与带误差界的区间流接成封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。
+**没有得到的。** 指数、三角与反正切函数不是多项式。[第八章](ch08-dfinite-jets-and-cayley-unification.md)用 $\mathbb{Q}$ 上的 D-有限射流写出它们的系数：指数与三角函数需要 $\frac1{n!}$，反正切需要 $\frac1{2k+1}$。前者在 $\mathbb{Z}$ 与 $\mathbb{F}_4$ 上都不能照搬，$\exp(\eta)$ 的 $\eta^2$ 系数就已经是 $\frac12$；后者的 $\eta^3$ 系数是 $-\frac13$，也不在 $\mathbb{Z}$ 中。射流本身也不带误差界；它给出一点处的泰勒系数，有限步长处的余项须另行估计。对有理系数多项式，这个估计已有准确形式。$P(x+h)$ 减去二阶射流的预测，恰好等于 $h^3$ 乘以三阶泰勒商，后者是 $x$ 与 $h$ 的显式多项式（[`jet_prediction_error`](lean:D5/S3/Calculus/PolynomialTaylorIncrement.jet_prediction_error)）；只要区间 $J$ 包含 $x$ 与 $x+h$ 之间每个有理点处的 $P^{[3]}$，这个差就落在 $h^3J$ 中（[`jet_prediction_enclosure`](lean:D5/S3/Calculus/PolynomialTaylorIncrement.jet_prediction_enclosure)）。截断在任意阶时也是如此（[`taylor_error_enclosure`](lean:D5/S3/Calculus/PolynomialTaylorIncrement.taylor_error_enclosure)）。对 $J$ 的要求不能再放宽：一个两端不同的区间中的一切点与非零步长都有这样的误差界，当且仅当 $J$ 包含该区间中每个有理点处的那一阶除幂导数（[`taylor_error_enclosure_iff`](lean:D5/S3/Calculus/PolynomialTaylorIncrement.taylor_error_enclosure_iff)）。这几条在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。积分、完备性与微分方程解的收敛都不由本章推出。任意阶射流的形式复合已见第八章，线性差分格式的稳定性与收敛性也有经典的 Lax–Richtmyer 理论（文献结果）；仍属 `OPEN` 的，是把这种带误差界的读数从多项式推广到对初等函数与特殊函数封闭的求导演算，以及为射流网格的具体格式给出到连续解的显式误差界。二者的出处与陈述见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)。
 
 **可计算性。** 代入读出与链式法则对任意交换半环成立，环结构与可逆判据对任意含幺交换环成立，计数公式只另外要求 $R$ 有限；它们都不要求 $R$ 有“有效表示”。只有真要让机器执行时，才需要能算出 $R$ 的和与积；读分式还需要能算出 $b_0^{-1}$，核对结果则需要能判定相等。这些是运行条件，不是数学前提。
 
