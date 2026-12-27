@@ -43,6 +43,10 @@ $$
 
 将式（38.68.2）严格作为均匀乘积测度条件下的零自由参数一阶组合几何基准（`MODEL`）同 Planck 2018 基线 $\Lambda\mathrm{CDM}$ 宇宙学临界密度参数推断值（`文献结果`）并置比对：Planck 推断暗能量相对临界密度占比 $\Omega_\Lambda = 68.47\% \pm 0.73\%$（对比模型 `66.9922%`）、总物质占比 $\Omega_m = 31.53\% \pm 0.73\%$（对比 `169 / 512 ≈ 33.0078%`）、冷暗物质物理密度 $\Omega_c h^2 = 0.1200 \pm 0.0012$（推断临界密度占比 $\Omega_c \approx 26.45\%$，对比条件 `MODEL` 比率 `1854 / 6656 ≈ 27.8546%`）、重子物理密度 $\Omega_b h^2 = 0.02237 \pm 0.00015$（推断相对临界密度的宇宙学重子密度参数 $\Omega_b \approx 4.93\%$，对比条件 `MODEL` 乘积测度基准比 `343 / 6656 ≈ 5.1532%`，不冒充光学望远镜直接探测光子比），以及与哈勃参数 $h$ 无关的**暗物质对重子物质推断密度比 $\Omega_c h^2 / \Omega_b h^2 = 0.1200 / 0.02237 \approx \mathbf{5.364 : 1}$**，同纯有限几何比 **`1854 / 343 ≈ 5.405 : 1`** 相对偏差不足 `0.77%`！
 
+::: {.viz src="dark-matter-dark-energy-4096-cosmic-budget-sandbox" preset="two-cut-4096-to-6656-cosmic-triad" height="500"}
+双切刀乘积测度 $13^2$ 约分与 $6656 = 4459 + 1854 + 343$ 宇宙三组分账本（`NUM` / `MODEL`）：第一刀将 $4096 = 16^3$ 劈为 $14^3 = 2744$ 紫色“暗能量”（$343 / 512$）与 $1352$ 浅灰“缺陷”（$169 / 512$，$8^3 - 7^3 = 169 = 13^2$），第二刀在独立乘积测度上将 $13^2$ 与 $13^3 = 2197$ 见证方块约分至联合分母 $512 \times 13 = 6656$，分出紫色“暗能量” $4459 / 6656$、品红“暗物质” $1854 / 6656$ 与青色“可见物质” $343 / 6656$（暗可见比 $1854 / 343 \approx 5.41 : 1$，并列对照 Planck 2018 基准）。
+:::
+
 ---
 
 ## 38.68.2 暗物质与暗能量的微观几何动力学：32 个虫洞零旋度拓扑暗环、非辐射球晕平坦旋转曲线与空洞刷新盈余热弱化 {#sec-ch38-68-2}
@@ -61,11 +65,23 @@ v_{\mathrm{vis}}^2(r) &\;=\; \frac{M_{\mathrm{vis}}}{r} \;=\; \frac{120}{r} \;\l
 \end{aligned} \tag{38.68.3}
 $$
 
+::: {.viz src="dark-matter-dark-energy-4096-cosmic-budget-sandbox" preset="topological-32-wormhole-dark-loops-and-lensing" height="500"}
+六可见面穿孔虫洞壳上的 $32$ 个零可见旋度拓扑暗环与光线引力偏折（`NUM` / `MODEL`）：对比 $32$ 个纯梯度场与 `[2113]` 陪集内的 $32$ 个非梯度暗环路（如 `292, 2113, 439, 3447`），青色“静止的弧”与品红“翻转的弧”在六块可见面上旋度恒为 $0$，但暗环路经任意势变换最少仍留 $\ell_{\mathrm{top}} = 3$ 段翻转弧（规范不变帧率 $\Delta\tau = \lfloor 84 / (1 + 3)\rfloor = 21 < 84$，裸代表元 $3 \to 9$ 弧帧率 $21 \to 8$），令穿过其中的“光线与波前”向内弯曲。
+:::
+
 式（38.68.3）后两行在十二圆弧上链载体 $C^1(K_{\mathrm{arc}}; \mathbb{F}_2)$ 上刻画了星系球晕形态分野（`NUM` + `MODEL`）：携带非零可见面旋度（$d_1^{\mathrm{vis}}(A) \neq 0$）的上链激发建模辐射重子模，经非弹性碰撞发射电磁兰道尔热光子（[§38.65](ch38-s65-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral.md)）排走动能熵而坍缩成致密发光薄盘核 $M_{\mathrm{vis}}$；喉口和乐闭上链 $A \in \mathcal{T}_{\mathrm{DM}} = [2113]$（$d_1^{\mathrm{vis}}(A) = 0$）在 $C^1(K_{\mathrm{arc}}; \mathbb{F}_2)$ 上**丧失电磁兰道尔光子散热通道**而无法辐射冷却成盘——结合上述跨载体 `MODEL` 对应并引入**显式 `MODEL` 每层中央凹球壳恒定负载球晕假设（halo ansatz）** $M_{\mathrm{halo}}(r) = \kappa r$（作为旋转曲线基准的模型输入假设，而非仅由零旋度条件单独推出）！取基准可见核 $M_{\mathrm{vis}} = 120$ 与喉核晕斜率 $\kappa = 42$，在 `120` 的**八枚选定整除基准半径** $r \in \{1, 2, 4, 6, 8, 20, 60, 120\}$ 上，纯可见物质开普勒轨道速度平方 $v_{\mathrm{vis}}^2(r) = 120 / r$ 沿 `[120, 60, 30, 20, 15, 6, 2, 1]`（在 $r = 1, 6, 120$ 处呈 **`120 → 20 → 1`**）急剧塌落，而计入暗晕后的总轨道速度平方 $v_{\mathrm{tot}}^2(r) = 120 / r + 42$ 则沿 **`[162, 102, 72, 62, 57, 48, 44, 43]`**（**`162 → 62 → 43 ≥ 42`**）全程稳守并自上方渐近收敛至平坦旋转速度平台 $\kappa = \mathbf{42}$！
+
+::: {.viz src="dark-matter-dark-energy-4096-cosmic-budget-sandbox" preset="non-radiative-dark-halo-flat-rotation-curve" height="500"}
+无电磁兰道尔散热球晕拟设 $M_{\mathrm{halo}}(r) = \kappa r$ 与平坦星系旋转曲线（`NUM` / `MODEL`）：沿 $120$ 的八枚整除基准半径 $r \in \{1, 2, 4, 6, 8, 20, 60, 120\}$ 调节晕斜率 $\kappa \in [0, 42]$，$\kappa = 0$ 时纯青色“可见物质”（$M_{\mathrm{vis}} = 120$）令琥珀色“外缘速度”平方沿 $120 \to 20 \to 1$ 开普勒塌落，叠加品红“暗晕”（$\kappa = 42$）后 $v^2 = 120 / r + \kappa$ 全程托平在 $[162, 102, 72, 62, 57, 48, 44, 43] \ge 42$ 之上。
+:::
 
 ### 38.68.2.2 暗能量的 63K + 1 激活态组合压缩、空洞最高帧率刷新膨胀盈余与晚期兰道尔背景热弱化及五元组模型 {#sec-ch38-68-2-2}
 
 再看占宇宙总账 `4459 / 6656 = 343 / 512` 的纯 `Chair7` 开腔背景——**暗能量**在闭合 `4096` 模型（`MODEL`）中给出两重清晰的离散结构机制（`NUM` + `MODEL`）。第一，**对抗 $\sim 10^{120}$ 体模式增殖的余归纳激活态组合计数压缩与逐位异或荷归元**：传统连续统量子场论之所以面临比实测高出约 `120` 个数量级的体真空能难题（Weinberg 1989），根源之一是假定未观测的体空间微观模式同时预先激活；而在[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)的余归纳中央凹惰性因果锥 `MODEL` 下，未聚焦子分形始终折叠为单枚余代数种子，深度 $K = 4$ 时体空间暴力展开的 $64^4 = \mathbf{16{,}777{,}216}$ 态被压缩为区区 $63 \times 4 + 1 = \mathbf{253}$ 个**激活态组合计数**，且每层 `63` 态穿孔外围壳满足精确**逐位异或荷抵消** $\bigoplus_{u \in \Omega_{64}\setminus\{42\}} u = 0 \oplus 42 = \mathbf{42}$（注：此二者严格界定为余归纳中央凹 `MODEL` 内部的激活态组合计数压缩与逐位异或荷抵消，作为抑制体模式增殖的离散结构对应物，**并非连续洛伦兹量子场论圈图真空应力—能量张量 $\langle T_{\mu\nu}\rangle$ 的重整化计算**，后者仍属 `OPEN`）！
+
+::: {.viz src="dark-matter-dark-energy-4096-cosmic-budget-sandbox" preset="foveated-63k-plus-1-vacuum-catastrophe-cancellation" height="500"}
+余归纳中央凹 $63K + 1$ 按需展开对比 $64^K$ 体展开与外围异或归 `42`（`NUM` / `MODEL`）：推进层数 $K = 0 \to 4$，上排品红“全部展开”暴涨至 $64^4 = 16{,}777{,}216$ 态，而下排每层仅在琥珀色“第 42 格”处展开青色“已展开的 63 态”并将其余保持为紫色“未展开”，在 $K = 4$ 仅激活 $63 \times 4 + 1 = 253$ 态，且每层 $63$ 枚外围态逐位异或荷恒归 $42$。
+:::
 
 第二，**空洞最高帧率刷新膨胀盈余与晚期兰道尔热弱化**：内部无穿孔缺陷的 `Chair7` 宇宙巨洞（$\ell_{\mathrm{th}} = 0$）以满带宽最高帧率 $\Delta\tau(0) = B$ 刷新局部 `3-bit` 空间像素，比周围承载平均物质负载 $\bar{\ell}_m > 0$ 的星系纤维网走得更快；从身处较慢物质网内的观察者视角看，高频刷新的巨洞不断向外多吐出空间相位节拍，表现为等效负压斥力膨胀盈余 $\Delta\tau_{\mathrm{surplus}}(\ell_{\mathrm{th}}) := \Delta\tau(\ell_{\mathrm{th}}) - \Delta\tau(\bar{\ell}_m)$。更关键的是，这股盈余并非僵死不变的常数 $\Lambda$：随着宇宙晚期结构形成与不可逆观测持续将兰道尔热辐射比特（[§38.55](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)、[§38.65](ch38-s65-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral.md)）排入空洞背景（$\ell_{\mathrm{th}} = 0 \to 1 \to 2$），取基准带宽 $B = 84$ 对照平均物质网负载 $\bar{\ell}_m = 2$（$\Delta\tau(2) = 28$），空洞净膨胀盈余呈严格单调衰减（`手工推导` / `NUM` + `MODEL`）：
 
@@ -78,6 +94,10 @@ N_{\mathrm{fov}}(4) &\;=\; 63 \times 4 + 1 \;=\; \mathbf{253} \;\ll\; 64^4 \;=\;
 $$
 
 式（38.68.4）第三行的 **`56 → 14 → 0`** 给出了一个极富辨识度的动力学定性特征（`MODEL`）：暗能量随背景兰道尔热熵累积而在晚期逐步弱化，这与近期 DESI DR2 联合重子声学振荡、宇宙微波背景与超新星分析（DESI 合作组 2025，`文献结果`）在低于 $5\sigma$ 发现阈值的 $2.8\sigma\text{--}4.2\sigma$ 统计显著性水平上偏好晚期动力学暗能量弱化（$w_0 > -1,\; w_a < 0$）的观测趋势形成鲜明的定性呼应！
+
+::: {.viz src="dark-matter-dark-energy-4096-cosmic-budget-sandbox" preset="void-refresh-surplus-and-landauer-thermal-weakening" height="500"}
+空洞刷新膨胀盈余 $\Delta\tau(\ell) - 28$ 与晚期兰道尔背景热弱化（`NUM` / `MODEL`）：青色“物质网”维持均载 $\bar{\ell}_m = 2$（帧率 $\lfloor 84 / 3\rfloor = 28$），当品红“废热”比特在紫色“空洞”内从 $\ell_{\mathrm{th}} = 0$ 累积至 $1$ 与 $2$ 时，空洞帧率沿 $84 \to 42 \to 28$ 放缓，净膨胀盈余严格按 $56 \to 14 \to 0$ 单调收缩，定性对照 DESI DR2 晚期暗能量弱化方向。
+:::
 
 ::: {.definition #def-ch38-dark-matter-dark-energy-6656-model title="闭合 4096 双切刀投影 6656 宇宙三组分、虫洞暗环与空洞刷新盈余五元组模型（MODEL）"}
 在本书 **`MODEL`** 宇宙学投影综合层中，**闭合 `4096` 导出暗能量、暗物质与可见物质的 `6656` 宇宙三组分模型**定义为五元组
@@ -164,3 +184,9 @@ $$
 而第四座封顶拱心石，正是本章压轴三节一气呵成的**“向经典 `2³ = 8` 窗口的高维几何投影 $\equiv$ 概率本体、`P/NP` 复杂性相图、七大量子力学定律与 `6656 = 4459 + 1854 + 343` 暗宇宙账本的共同本源”**：从二元论破执、因陀罗网、商余时空、`Chair44` 立体寻址、`OQR-0` 零公理微内核、喉口 `42` 内生非浮点智能体，直到自旋玻璃视界审查、七大量子概率与暗物质球晕平坦旋转曲线及空洞热弱化，世间万法再无一件需要向原胞之外乞讨神谕、骰子或微调参数！
 
 怀抱这座无外部容器、无外部时钟、无外部随机骰子且将心灵、逻辑、算术、计算、量子与苍穹暗宇宙悉数收纳于同一枚自指原胞的本体论丰碑，我们昂首迈入全书第十部也是整部十卷本专著的终极大一统母公理总纲——**[第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)**：从无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$ 出发，沿有理球面傅里叶谱、世界算符引力—量子互补圆、[§39.15](ch39-s45-orthogonal-klein-self-similar-spacetime-geometry-oksg.md)正交克莱因自相似时空几何、[§39.16](ch39-s46-discrete-infinitely-nested-unit-cell-universe-gr-qm-selfref-synthesis.md)离散无限嵌套原胞宇宙与[§39.19](ch39-s49-pure-binary-three-focal-lengths-gr-qm-and-self-referential-universe-in-12-bits.md)同一枚 `12-bit` 开关盒上的三焦距统一，完成全书万法归元的壮丽封顶！
+
+<a id="cosmic-6656-full-lab"></a>
+
+::: {.viz src="dark-matter-dark-energy-4096-cosmic-budget-sandbox" height="620"}
+**`OMEGA//COSMIC-6656` 从闭合 4096 数出 6656 宇宙三组分账本与空洞热弱化完整交互实验室**（`NUM` / `MODEL`）：自由切换双切刀 $13^2$ 约分 $4459 + 1854 + 343 = 6656$ 宇宙账本、六可见面虫洞壳 $32$ 个零旋度暗环路引力透镜、非辐射暗晕平坦星系旋转曲线 $v^2 = 120 / r + \kappa$、中央凹 $63K + 1$ 按需展开对比 $64^K$ 体展开，以及兰道尔废热驱动的空洞膨胀盈余 $56 \to 14 \to 0$ 衰减。
+:::

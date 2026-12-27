@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//PNP-PHYS-4096 · Three physical guardrails in a closed 4096 spacetime">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//PNP-PHYS-4096 · 闭合 4096 时空的三道物理护栏</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'funnel-crystal-24chair7-vs-spinglass-37chair7-trap21');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="pnp-physical-4096-spinglass-horizon-ctc-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//PNP-PHYS-4096">OMEGA<b>//</b>PNP-PHYS-4096</h1>
+      <div class="tagline"><span class="zh">闭合 4096 时空的三道物理护栏 · <em>玻璃会卡住，视界会截流，擦除要留下时间戳。</em></span><span class="en">Three physical guardrails in a closed 4096 spacetime · <em>Glass gets stuck, horizons cap the load and erasure leaves timestamps.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.65</span><span class="pill">A224</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="funnel-crystal-24chair7-vs-spinglass-37chair7-trap21" aria-pressed="false">
+          <span class="code">01 / 24 · 37 → 42 · 21</span><span class="cn zh">漏斗晶体与自旋玻璃</span><span class="cn en">Funnel crystal and spin glass</span>
+        </button>
+        <button class="preset" data-preset="wave-l2-dilution-and-horizon42-blackhole-censorship" aria-pressed="false">
+          <span class="code">02 / 64ᴷ → 4096</span><span class="cn zh">视界截断并行分支</span><span class="cn en">The horizon caps branching</span>
+        </button>
+        <button class="preset" data-preset="ctc-nonbijective-collision-vs-landauer-4096-exchange" aria-pressed="false">
+          <span class="code">03 / 2 → 1 · Φ² = 1</span><span class="cn zh">撞车与可逆冷却</span><span class="cn en">Collision and reversible cooling</span>
+        </button>
+        <button class="preset" data-preset="causal-landauer-helix-0-to-2730-0xaaa" aria-pressed="false">
+          <span class="code">04 / 0 → 2730 = 0xAAA</span><span class="cn zh">四十二枚时间戳</span><span class="cn en">Forty-two timestamps</span>
+        </button>
+        <button class="preset" data-preset="three-physical-guardrails-of-closed-universe" aria-pressed="false">
+          <span class="code">05 / E · Δτ · t</span><span class="cn zh">三道物理护栏</span><span class="cn en">Three physical guardrails</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="start" hidden>
+        <label for="w0"><span><span class="zh">初态</span><span class="en">Initial state</span> w₀</span><output for="w0" id="w0Value" aria-live="off"></output></label>
+        <input type="range" min="0" max="63" id="w0">
+      </div>
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="三道物理护栏三维实验" data-aria-en="Three physical guardrails in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="land" hidden>
+          <span>w₀</span><button class="chip" data-start="21">21</button><button class="chip" data-start="18">18</button><button class="chip" data-start="20">20</button><button class="chip" data-start="0">0</button><button class="chip" data-start="63">63</button>
+        </div>
+        <div data-compare="horizon" hidden>
+          <span>K</span><button class="chip" data-tick="0">1</button><button class="chip" data-tick="1">2</button><button class="chip" data-tick="2">3</button><button class="chip" data-tick="3">4</button>
+        </div>
+        <div data-compare="ctc" hidden>
+          <span>w</span><button class="chip" data-tick="0">0</button><button class="chip" data-tick="21">21</button><button class="chip" data-tick="41">41</button><button class="chip" data-tick="42">42</button><button class="chip" data-tick="43">43</button>
+        </div>
+        <div data-compare="helix" hidden>
+          <span>t</span><button class="chip" data-tick="0">0</button><button class="chip" data-tick="21">21</button><button class="chip" data-tick="42">42</button><button class="chip" data-tick="63">63</button>
+        </div>
+        <div data-compare="guard" hidden>
+          <button class="chip" data-tick="0">E</button><button class="chip" data-tick="1">Δτ</button><button class="chip" data-tick="2">t</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">能量是被违反的 Chair7 子句数。每层分支乘 64，固有时率取 ⌊4096 / 负载⌋。视界、黑洞和闭合类时曲线都是这个有限模型里的名称。</span><span class="en">Energy counts violated Chair7 clauses. Each level multiplies branches by 64 and the proper-time rate is ⌊4096 / load⌋. Horizon, black hole and closed timelike curve are names within this finite model.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">自旋玻璃基态的 NP 难度见 Barahona（1982），擦除代价见 Landauer（1961），可逆计算见 Bennett（1973），闭合类时曲线的计算能力见 Aaronson 与 Watrous（2009）。这些文献结果未在本书形式化。</span><span class="en">See Barahona (1982) on NP-hard spin-glass ground states, Landauer (1961) on erasure, Bennett (1973) on reversible computation, and Aaronson and Watrous (2009) on computing with closed timelike curves. These results are unformalized here.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-spin-glass-tunneling-horizon-censorship-and-ctc"><span class="ok">OPEN</span><span>
+        <span class="zh">规模增大时，量子隧穿能否高效越过玻璃势垒？视界的带宽上限和因果时间戳能否从已知物理推出，并约束一切物理计算？P 与 NP 是否相等仍未解决。</span><span class="en">Can quantum tunneling cross glass barriers efficiently as systems grow? Can known physics derive the horizon bandwidth cap and causal timestamps and make them bind every physical computer? P versus NP remains open.</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">三道物理护栏</span><span class="en">Three physical guardrails</span> · §38.65 / A224</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。它把 64 个态的精确计数画成三维。拖动圆环选值，拖动画布旋转。</span><span class="en">This visualization is not a proof. It draws exact counts over 64 states in 3D. Drag the ring to select a value or the canvas to orbit.</span></p>
+    <ol>
+      <li><span class="zh">一条 Chair7 子句看三位，禁止八种取值中的一种。漏斗晶体为每一位各设四条子句，错一位恰好违反一条，能量就等于到 42 的汉明距离。</span><span class="en">A Chair7 clause reads three bits and forbids one of their eight values. The funnel crystal uses four clauses per bit. Each wrong bit violates exactly one, so energy equals Hamming distance to 42.</span>
+        <p>24 = 6 × 4<br>E(w) = wt(w ⊕ 42)</p>
+        <span class="zh">自旋玻璃在环上取六个相邻三位窗口。窗口内的三位须全部同 42 或全部同 21，每窗六条子句。最后一条子句禁止 b₀ = b₂ = b₄ = 1，使 21 比 42 高 1。</span><span class="en">The spin glass uses six windows of three adjacent bits on a ring. Six clauses per window require the bits to match all of 42 or all of 21. The last clause forbids b₀ = b₂ = b₄ = 1 and raises 21 one unit above 42.</span>
+        <p>37 = 6 × 6 + 1<br>E(42) = 0 · E(21) = 1 · E(18) = 4<br>E(w) ≥ 3 · (w ≠ 21, 42)<br>E = 0…7 : [1, 1, 0, 9, 21, 9, 22, 1]<br>Σ E = 37 × 8 = 296</p>
+        <span class="zh">每个冷却步翻转一位，选能量最低的邻态。能量不能严格下降时停住。18 的邻态能量都不低于 4，所以停在平台上。平台态共六个：9、18、27、36、45、54。</span><span class="en">Each cooling step flips one bit to reach the lowest neighbor. It stops when no flip lowers the energy. Every neighbor of 18 has energy at least 4, so 18 rests on a plateau. There are six such states: 9, 18, 27, 36, 45 and 54.</span>
+        <p>29 → 42 · 28 → 21 · 7 → E = 4</p>
+        <span class="zh">换一种下降次序，结果也逃不开陷阱。21、它的六个邻态和 13、19、22、25、37、52 总是落到 21，再加六个平台态，至少 19 个初态停在正能量上。</span><span class="en">Other downhill orders do not remove the traps. State 21, its six neighbors and 13, 19, 22, 25, 37 and 52 always fall to 21. With the six plateau states, at least 19 starts stop at positive energy.</span></li>
+      <li><span class="zh">折叠算子链每层复用同一个 64 态原胞，负载不变。空间并行每深一层多出 64 倍分支，均匀叠加时每支的强度降为 64⁻ᴷ。</span><span class="en">A folded operator chain reuses one 64-state cell at every level, so its load stays fixed. Spatial branching multiplies the load by 64 per level. In a uniform superposition each branch has intensity 64⁻ᴷ.</span>
+        <p>Δτ = ⌊4096 / L⌋<br>L = 64 → [64, 64, 64, 64]<br>L = 64ᴷ → [64, 1, 0, 0]</p>
+        <span class="zh">负载在 K = 2 时达到 4096，固有时率降到 1。再深一层，率取整为 0，模型把它记作冻结的 42 黑洞。</span><span class="en">At K = 2 the load reaches 4096 and the proper-time rate falls to 1. One level deeper it rounds down to 0. The model calls this a frozen 42 black hole.</span></li>
+      <li><span class="zh">把 42 设为不动点的闭合类时曲线预言机让 41 和 42 落到同一处。43 失去原像，像集只剩 63 个态，映射不可逆。</span><span class="en">A closed-timelike-curve oracle that fixes 42 sends both 41 and 42 there. State 43 loses its preimage. The image has 63 states, so the map cannot be reversed.</span>
+        <p>f(w) = w + 1 (mod 64)<br>f(42) = 42</p>
+        <span class="zh">可逆冷却把系统与辐射浴交换，再各自异或 42。浴从 0 开始时，系统总到 42，初态的差别全部写进辐射。连用两次回到原处。</span><span class="en">Reversible cooling swaps the system with its radiation bath and applies XOR 42 to both. From a bath at 0 the system always reaches 42. The radiation records every difference in the initial state. Apply it twice to return.</span>
+        <p>Φ(w, r) = (r ⊕ 42, w ⊕ 42)<br>Φ² = 1<br>Φ(w, 0) = (42, w ⊕ 42)<br>wt(w ⊕ 42) = E(w)</p></li>
+      <li><span class="zh">每次试一个候选，辐射浴也走一格。从 (0, 0) 出发，第 42 步同时到达 w = 42 和 r = 42。</span><span class="en">Each trial of a candidate also advances the bath by one. Starting at (0, 0), step 42 reaches both w = 42 and r = 42.</span>
+        <p>(w, r) ↦ (w + 1, r + 1) (mod 64)<br>64 × 42 + 42 = 2730 = 0xAAA<br>(42, 0) = 2688</p>
+        <span class="zh">起点所在的轨道不经过 (42, 0)，所以不能在零时间得到答案。时间戳也按 64 循环，第 64 步整条世界线回到起点。</span><span class="en">The orbit of the starting point never visits (42, 0), so the answer cannot appear in zero time. The timestamps also wrap at 64. The worldline returns to its start at step 64.</span></li>
+      <li><span class="zh">三道护栏约束三种捷径。玻璃势垒挡住直接冷却，视界带宽挡住空间并行，兰道尔时间戳挡住零时间回环。</span><span class="en">Three guardrails limit three shortcuts. Glass barriers block direct cooling, horizon bandwidth caps spatial branching and Landauer timestamps exclude a zero-time loop.</span>
+        <p>E(21) = 1 · Δτ(K ≥ 3) = 0 · t = 42</p>
+        <span class="zh">这些都是 64 态上的有限事实，不能推出规模趋于无穷时的复杂性结论。</span><span class="en">These are finite facts about 64 states. They imply nothing about complexity as the size grows without bound.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s65-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral.html#sec-ch38-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral">§38.65 · 闭合 4096 时空中的物理 P 与 NP</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a224">附录 A.3 · 原始命题总账 A224</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s65-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral.html#sec-ch38-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral">§38.65 · Physical P versus NP in a closed 4096 spacetime</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a224">Appendix A.3 · Verbatim ledger A224</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//QUANTUM-PROB-64 · Quantum probabilities from 64 cells">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//QUANTUM-PROB-64 · 64 格里的经典量子概率</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'stern-gerlach-8fiber-and-symplectic-half-split');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="canonical-quantum-probabilities-64-lagrangian-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//QUANTUM-PROB-64">OMEGA<b>//</b>QUANTUM-PROB-64</h1>
+      <div class="tagline"><span class="zh">64 格里的经典量子概率 · <em>纤维重叠几格，概率就是八分之几。</em></span><span class="en">Textbook quantum probabilities in 64 cells · <em>Count the cells two fibers share, then divide by eight.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.67</span><span class="pill">A226</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="stern-gerlach-8fiber-and-symplectic-half-split" aria-pressed="false">
+          <span class="code">01 / 8 · 4 · 2 · 1</span><span class="cn zh">数两束纤维的交集</span><span class="cn en">Count the shared cells</span>
+        </button>
+        <button class="preset" data-preset="rational-malus-arc-and-zeno-freeze" aria-pressed="false">
+          <span class="code">02 / v² / (u² + v²)</span><span class="cn zh">转动态，再频繁地看</span><span class="cn en">Turn it, then keep looking</span>
+        </button>
+        <button class="preset" data-preset="double-slit-which-way-and-quantum-eraser" aria-pressed="false">
+          <span class="code">03 / 4:0 → 2:2</span><span class="cn zh">记下路径，再擦掉</span><span class="cn en">Mark the path, then erase</span>
+        </button>
+        <button class="preset" data-preset="epr-bell-chsh-rational-arcs-and-3axis-ghz" aria-pressed="false">
+          <span class="code">04 / 3/4 &lt; 17/20</span><span class="cn zh">越过经典上限</span><span class="cn en">Beat the classical limit</span>
+        </button>
+        <button class="preset" data-preset="bose-2080-fermi-2016-and-hom-beam-splitter" aria-pressed="false">
+          <span class="code">05 / 2080 + 2016</span><span class="cn zh">交换两颗粒子</span><span class="cn en">Swap two particles</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="经典量子概率三维实验" data-aria-en="Textbook quantum probabilities in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="fiber" hidden>
+          <button class="chip" type="button" data-fiber="same"><span class="zh">复测</span><span class="en">Repeat</span></button><button class="chip" type="button" data-fiber="flip"><span class="zh">正交</span><span class="en">Opposite</span></button><button class="chip" type="button" data-fiber="x1">1 X</button><button class="chip" type="button" data-fiber="x2">2 X</button><button class="chip" type="button" data-fiber="x3">3 X</button><button class="chip" type="button" data-fiber="reset">Z → X → Z</button>
+        </div>
+        <div data-compare="malus" hidden>
+          <button class="chip" type="button" data-tick="0">[0:1]</button><button class="chip" type="button" data-tick="1">[1:3]</button><button class="chip" type="button" data-tick="2">[1:2]</button><button class="chip" type="button" data-tick="3">60°</button><button class="chip" type="button" data-tick="4">[1:1]</button><button class="chip" type="button" data-tick="5">120°</button><button class="chip" type="button" data-tick="6">[1:0]</button><span>N</span><button class="chip" type="button" data-zeno="1">1</button><button class="chip" type="button" data-zeno="2">2</button><button class="chip" type="button" data-zeno="4">4</button><button class="chip" type="button" data-zeno="10">10</button>
+        </div>
+        <div data-compare="eraser" hidden>
+          <button class="chip" type="button" data-mode="0"><span class="zh">相干</span><span class="en">Coherent</span></button><button class="chip" type="button" data-mode="1"><span class="zh">记路径</span><span class="en">Which-way</span></button><button class="chip" type="button" data-mode="2"><span class="zh">擦除</span><span class="en">Eraser</span></button>
+        </div>
+        <div data-compare="bell" hidden>
+          <button class="chip" type="button" data-reading="Z₁">Z₁</button><button class="chip" type="button" data-reading="X₁">X₁</button><button class="chip" type="button" data-reading="ZZ">ZZ</button><button class="chip" type="button" data-reading="XX">XX</button><button class="chip" type="button" data-tick="16">3-4-5</button><button class="chip" type="button" data-tick="17">20-21-29</button>
+        </div>
+        <div data-compare="swap" hidden>
+          <button class="chip" type="button" data-kind="coin"><span class="zh">硬币</span><span class="en">Coin</span></button><button class="chip" type="button" data-kind="boson"><span class="zh">玻色</span><span class="en">Boson</span></button><button class="chip" type="button" data-kind="fermion"><span class="zh">费米</span><span class="en">Fermion</span></button><span>u</span><button class="chip" type="button" data-tick="0">0</button><button class="chip" type="button" data-tick="42">42</button><button class="chip" type="button" data-tick="63">63</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">把纤维重叠的比例读作测量概率，是本页的模型。这种数格子的办法只适用于稳定子态。中间角度用有理振幅的平方来算。</span><span class="en">Reading the overlap of two fibers as a measurement probability is the model used here. Counting cells works only for stabilizer states. Angles in between use squares of rational amplitudes.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">各条概率见 Malus（1809）、Misra 与 Sudarshan（1977）、Scully 与 Drühl（1982）、Clauser 等（1969）、Tsirelson（1980）、Mermin（1990）、Hong 等（1987）。这些文献结果未在本书形式化。</span><span class="en">See Malus (1809), Misra and Sudarshan (1977), Scully and Drühl (1982), Clauser et al. (1969), Tsirelson (1980), Mermin (1990) and Hong et al. (1987). These results are unformalized here.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-qubit-wigner-negativity-tsirelson-and-fermion-spin-statistics"><span class="ok">OPEN</span><span>
+        <span class="zh">量子比特的维格纳负性怎样计入这 64 格？有噪声时，佩尔有理角还能多接近齐雷尔森上限？能否从 2080 + 2016 的交换对称推出 3 + 1 维的自旋与统计关系？</span><span class="en">How does Wigner negativity for qubits enter these 64 cells? How near the Tsirelson bound can Pell angles get with noise? Does the 2080 + 2016 swap symmetry imply the link between spin and statistics in 3 + 1 dimensions?</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">64 格里的经典量子概率</span><span class="en">Textbook quantum probabilities in 64 cells</span> · §38.67 / A226</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。每个比例都由整数算出。拖动圆环选值，拖动画布旋转。</span><span class="en">This visualization is not a proof. Every ratio is computed from integers. Drag the ring to select a value or the canvas to orbit.</span></p>
+    <ol>
+      <li><span class="zh">每条轴有一对比特 (q, p)，三条轴合成 4³ = 64 格，每格对应一个泡利算符 X<sup>q</sup>Z<sup>p</sup>。两个算符是否对易，只看辛内积 ω。</span><span class="en">Each axis carries a bit pair (q, p). Three axes give 4³ = 64 cells, one for each Pauli operator X<sup>q</sup>Z<sup>p</sup>. The symplectic product ω decides whether two of them commute.</span>
+        <p>ω(u, v) = q<sub>u</sub>·p<sub>v</sub> + p<sub>u</sub>·q<sub>v</sub> (mod 2)<br>v ≠ 0 : 32 + 32 = 64<br>P = |A ∩ B| / 8 : 8/8, 0/8, 4/8, 2/8, 1/8</p>
+        <span class="zh">制备态占 8 格。测 X 锁住 p，放开 q，纤维仍是 8 格。原来 Z 的记录因此被抹掉，再测 Z 得到 4 : 4。</span><span class="en">A prepared state fills eight cells. Measuring X locks p and frees q, and the fiber still has eight cells. The earlier Z record is gone, so a second Z measurement gives 4 : 4.</span></li>
+      <li><span class="zh">θ 是球面上的夹角，它的半角正切是 u/v。态的顶端投到竖直直径上，落点离底端的高度占直径的几分之几，概率就是几分之几。</span><span class="en">θ is the angle on the sphere, with half-angle tangent u/v. Project the tip of the state onto the vertical diameter. The height above the bottom, as a share of the diameter, is the probability.</span>
+        <p>P = cos²(θ/2) = v²/(u² + v²) = (1 + cos θ)/2<br>[1:2] ↦ 4/5 · cos 60° = 1/2 ↦ 3/4 · cos 120° = −1/2 ↦ 1/4<br>P<sub>N</sub> = (N²/(N² + 1))<sup>N</sup></p>
+        <span class="zh">60° 与 120° 的半角正切是无理数，要用余弦来算。芝诺实验每步取 [1:N]，走 N 步，每步之后都看一次。总转角在 90° 到约 114.6° 之间，并不固定。</span><span class="en">At 60° and 120° the half-angle tangent is irrational, so use the cosine. The Zeno run takes N steps of [1:N] and looks after each one. The total turn varies from 90° to about 114.6°.</span></li>
+      <li><span class="zh">路径写在 X 轴，探测器写在 Y 轴。两根指针的重叠为 c/r。重叠越小，路径记得越清，条纹越淡。</span><span class="en">The path lives on axis X and the detector on axis Y. The two pointers overlap by c/r. The smaller the overlap, the clearer the path record and the fainter the fringes.</span>
+        <p>c = r : (4, 0) → 100% : 0%<br>c = 0 : (2, 2) → 50% : 50%<br>c = 0, H<sub>Y</sub> : (2, 0, 0, 2)</p>
+        <span class="zh">擦除后屏幕总数仍是 2 : 2。按探测器读数分成两组，各组才现出 100% : 0% 与 0% : 100%。</span><span class="en">After erasure the screen totals are still 2 : 2. Sort the hits by detector reading and the two groups show 100% : 0% and 0% : 100%.</span></li>
+      <li><span class="zh">贝尔纤维取 q<sub>x</sub> = q<sub>y</sub>、p<sub>x</sub> = p<sub>y</sub>、q<sub>z</sub> = 0。单看一方是 4/8，两方对照是 8/8。</span><span class="en">The Bell fiber has q<sub>x</sub> = q<sub>y</sub>, p<sub>x</sub> = p<sub>y</sub> and q<sub>z</sub> = 0. One side alone reads 4/8. Compared with each other, the two sides agree 8/8.</span>
+        <p>CHSH : a ⊕ b = x ∧ y<br>max<sub>16</sub> = 3/4 · 17/20 · 99/116 &lt; (2 + √2)/4<br>GHZ : max<sub>64</sub> = 3/4<br>(XYY)(YXY)(YYX) = −XXX → 4/4</p>
+        <span class="zh">经典赋值中每个 y 都出现两次，乘起来消失，所以四项检验不可能全过。泡利算符按次序相乘，多出一个负号，四项就能同时成立。</span><span class="en">In a classical assignment every y appears twice and cancels, so all four tests can never pass together. Ordered Pauli products pick up an extra minus sign, and all four hold at once.</span></li>
+      <li><span class="zh">两颗粒子共有 64 × 64 个有序态。交换之后不变的组合归玻色子，变号的归费米子。</span><span class="en">Two particles have 64 × 64 ordered states. Combinations unchanged by a swap are bosonic. Those that change sign are fermionic.</span>
+        <p>64·65/2 + 64·63/2 = 2080 + 2016 = 4096<br>|u,v⟩ + |v,u⟩ · |u,v⟩ − |v,u⟩<br>u = v : |u,u⟩ − |u,u⟩ = 0</p>
+        <span class="zh">在 50:50 分束镜上，一边一颗的两条路振幅为 −1 与 +1。玻色子相加得 0，总是同出一口。费米子相减，总是各走一口。2/3 是另一件事：两模三态等权混合时的聚束比例。</span><span class="en">At a 50:50 beam splitter the two ways to exit apart have amplitudes −1 and +1. Bosons add them to 0 and always leave together. Fermions subtract them and always leave apart. The 2/3 answers another question. It is the bunched share when three two-mode states are mixed equally.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s67-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom.html#sec-ch38-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom">§38.67 · 从 64 格导出七大经典量子概率</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a226">附录 A.3 · 原始命题总账 A226</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s67-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom.html#sec-ch38-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom">§38.67 · Seven canonical quantum probabilities from 64 cells</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a226">Appendix A.3 · Verbatim ledger A226</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

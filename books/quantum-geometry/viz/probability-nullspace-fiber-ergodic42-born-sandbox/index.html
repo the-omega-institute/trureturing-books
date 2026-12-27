@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//WHAT-IS-PROBABILITY · Counting the states an observer cannot tell apart">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//WHAT-IS-PROBABILITY · 概率是什么：数一数看不见的纤维</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'foveated-window-zoom-nullspace-fiber-collapse');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="probability-nullspace-fiber-ergodic42-born-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//WHAT-IS-PROBABILITY">OMEGA<b>//</b>WHAT-IS-PROBABILITY</h1>
+      <div class="tagline"><span class="zh">概率是什么 · <em>态是确定的，比例来自观察者没读到的位。</em></span><span class="en">What is probability? · <em>The state is definite. The ratio comes from the bits the observer has not read.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.61</span><span class="pill">A220</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="foveated-window-zoom-nullspace-fiber-collapse" aria-pressed="false">
+          <span class="code">01 / 4096 → 1</span><span class="cn zh">打开窗口，纤维塌缩</span><span class="cn en">Open the window</span>
+        </button>
+        <button class="preset" data-preset="dual-observer-masks-and-chair7-bayes-slicing" aria-pressed="false">
+          <span class="code">02 / 1/8 · 1</span><span class="cn zh">同一个态，两种概率</span><span class="cn en">One state, two odds</span>
+        </button>
+        <button class="preset" data-preset="deterministic-63tick-galois-ergodic-around-42" aria-pressed="false">
+          <span class="code">03 / 63 @ 42</span><span class="cn zh">绕 42 走满一圈</span><span class="cn en">Walk once around 42</span>
+        </button>
+        <button class="preset" data-preset="minimal-arc-cayley-l2-invariant-vs-l1-drift" aria-pressed="false">
+          <span class="code">04 / x² + y² = 1</span><span class="cn zh">平方和不变，直和漂移</span><span class="cn en">Squares stay, sums drift</span>
+        </button>
+        <button class="preset" data-preset="nullspace-9bit-tag-quantum-to-classical-bridge" aria-pressed="false">
+          <span class="code">05 / 0, 4 → 2</span><span class="cn zh">翻一位标签，干涉消失</span><span class="cn en">Flip one tag bit</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="tags" hidden>
+        <div class="bits" role="group" aria-label="路径符号" data-aria-en="Path signs">
+          <button class="chip" type="button" id="sign1"></button><button class="chip" type="button" id="sign2"></button>
+        </div>
+        <span><span class="zh">零空间标签 e₂，逐位翻转</span><span class="en">Nullspace tag e₂, flip any bit</span></span>
+        <div class="bits" id="bits" role="group" aria-label="九位标签" data-aria-en="Nine tag bits"></div>
+      </div>
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="零空间纤维与概率三维实验" data-aria-en="Nullspace fibers and probability in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="window" hidden>
+          <button class="chip" type="button" data-state="2730">2730</button><button class="chip" type="button" data-state="1365">1365</button>
+          <span>W</span>
+          <button class="chip" type="button" data-tick="0">0</button><button class="chip" type="button" data-tick="1">2</button><button class="chip" type="button" data-tick="2">4</button><button class="chip" type="button" data-tick="3">6</button><button class="chip" type="button" data-tick="4">12</button>
+        </div>
+        <div data-compare="masks" hidden>
+          <button class="chip" type="button" data-state="2730">2730</button><button class="chip" type="button" data-state="1365">1365</button>
+          <button class="chip" type="button" data-tick="31">D &lt; 32</button><button class="chip" type="button" data-tick="55">D &lt; 56</button><button class="chip" type="button" data-tick="63">D &lt; 64</button>
+        </div>
+        <div data-compare="orbit" hidden>
+          <button class="chip" type="button" data-observable="0">bit₀</button><button class="chip" type="button" data-observable="1">w &lt; 56</button><button class="chip" type="button" data-observable="2">Chair44</button><button class="chip" type="button" data-observable="3">F₀</button><button class="chip" type="button" data-observable="4">F₁</button><button class="chip" type="button" data-observable="5">F₂</button>
+        </div>
+        <div data-compare="cayley" hidden>
+          <button class="chip" type="button" data-tick="0">[1:3]</button><button class="chip" type="button" data-tick="1">[1:2]</button><button class="chip" type="button" data-tick="2">[2:3]</button><button class="chip" type="button" data-tick="3">[3:4]</button>
+        </div>
+        <div data-compare="tags" hidden>
+          <button class="chip" type="button" data-sign="1">α₁ = α₂</button><button class="chip" type="button" data-sign="-1">α₁ = −α₂</button>
+          <span>δ</span>
+          <button class="chip" type="button" data-tick="0">0</button><button class="chip" type="button" data-tick="1">1</button><button class="chip" type="button" data-tick="256">256</button><button class="chip" type="button" data-tick="511">511</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">这里把概率读作相容纤维里命中事件的比例，每个未读态计一份。等权计数和九位标签都是模型的约定。</span><span class="en">Here a probability is the share of compatible states that satisfy the event, with every unread state counted once. Equal counting and the nine-bit tag are conventions of this model.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">时间平均与空间平均的一般定理见 Birkhoff（1931）。平方形式的测度见 Gleason（1957），要求维数至少为 3。这些文献结果未在本书形式化。</span><span class="en">See Birkhoff (1931) for time and space averages in general and Gleason (1957) for quadratic measures in dimension at least three. These results are unformalized here.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-multiscale-born-measure-and-macroscopic-ergodicity"><span class="ok">OPEN</span><span>
+        <span class="zh">逐层加细时，有限计数能否收敛到玻恩测度？宏观系统要满足什么条件，才会像这条 63 步轨道一样遍历？</span><span class="en">Do these finite counts converge to the Born measure as the scales are refined? Under what conditions is a macroscopic system ergodic like this 63-step orbit?</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">概率是什么</span><span class="en">What is probability?</span> · §38.61 / A220</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。五张卡都在数有限个态。拖动圆环选值，拖动画布旋转。</span><span class="en">This visualization is not a proof. All five experiments count finitely many states. Drag the ring to select a value or the canvas to orbit.</span></p>
+    <ol>
+      <li><span class="zh">态 h 有 12 位。低 6 位选定 4 × 4 × 4 底座上的一格，高 6 位是这一格上方的纤维高度。窗口读出最低 W 位，相容的态剩 2¹²⁻ᵂ 个。</span><span class="en">A state h has 12 bits. The low six choose a cell of the 4 × 4 × 4 base and the high six give the height in the fiber above it. The window reads the lowest W bits and leaves 2¹²⁻ᵂ compatible states.</span>
+        <p>E₄₂ = {h : h &amp; 0x2A = 0x2A} · S = 12 − W<br>2730 = 0xAAA = 64 × 42 + 42<br>512/4096 → 256/1024 → 128/256 → 64/64 → 1/1</p>
+        <span class="zh">换成 1365 = 0x555，读到第 1 位就排除了事件，比例从 1/8 直接落到 0/1024。</span><span class="en">For 1365 = 0x555, reading bit 1 already rules the event out. The ratio drops from 1/8 to 0/1024.</span></li>
+      <li><span class="zh">观察者 A 只读偶数位，B 只读奇数位。事件只看第 1、3、5 位，所以 A 仍有八分之七的相容态落在事件外，B 已经确定。</span><span class="en">Observer A reads only even bits and B only odd bits. The event depends on bits 1, 3 and 5, so seven eighths of the states compatible with A miss it, while B is certain.</span>
+        <p>P<sub>A</sub> = 8/64 = 1/8 · P<sub>B</sub> = 64/64 = 1<br>|D| = 56 · |H| = 32 · |D ∩ H| = 28<br>(28/56)·(56/64) = (28/32)·(32/64) = 7/16</p>
+        <span class="zh">贝叶斯公式在这里就是把同一块交集用两种次序切出来。</span><span class="en">The Bayes formula here cuts out the same intersection in two orders.</span></li>
+      <li><span class="zh">令 d = w ⊕ 42。每步在 𝔽₆₄ 中把 d 乘以 x。42 对应 d = 0，永远不动。其余 63 个态排成一个圈。</span><span class="en">Let d = w ⊕ 42. Each tick multiplies d by x in 𝔽₆₄. State 42 is d = 0 and never moves. The other 63 states form one cycle.</span>
+        <p>x⁶ + x + 1 = 0<br>0 → 61 → 4 → ⋯ → 0<br>32/63 · 55/63 · 56/63 · 21/63 = 1/3</p>
+        <span class="zh">走满一圈，每个态恰好经过一次，时间频率便等于穿孔空间里的比例。中途两者一般不等。加上 42 后，64 个态上有两个不变集。三道 F₀、F₁、F₂ 沿用 §38.50 的划分，每道 21 个态。</span><span class="en">A full cycle visits every state exactly once, so the time frequency equals the ratio in the punctured space. Partway they usually differ. With 42 included, the 64 states split into two invariant sets. Channels F₀, F₁ and F₂ follow §38.50 and hold 21 states each.</span></li>
+      <li>[u:v] ↦ (v² − u², 2uv, v² + u²)
+        <p>[1:2] ↦ (3, 4, 5)<br>(5, 0) → (3, 4)<br>9/25 + 16/25 = 1<br>3/5 + 4/5 = 7/5</p>
+        <span class="zh">把两个分量当作份额，平方和在每次旋转后都是 1，绝对值之和却随角度变化。只有平方才给出旋转不变的总量。这里比较的是这两种和。</span><span class="en">Treat the two components as shares. Their squares add up to 1 after every rotation, while their absolute values add up to something that depends on the angle. Of these two sums only the squares keep the total.</span></li>
+      <li>I = Σₑ |Σ<sub>k : eₖ = e</sub> αₖ|²
+        <p>e₁ = e₂ : (α₁ + α₂)² ∈ {0, 4}<br>e₁ ≠ e₂ : α₁² + α₂² = 2</p>
+        <span class="zh">12 位拆成 3 位宏观像素和 9 位零空间标签。标签相同的路径先相加再平方，标签不同的路径先平方再相加。差一位与差九位的结果相同。</span><span class="en">Split the 12 bits into a 3-bit macro-pixel and a 9-bit nullspace tag. Paths with equal tags add before squaring. Paths with different tags are squared first. One differing bit has the same effect as nine.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s61-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge.html#sec-ch38-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge">§38.61 · 概率是什么：零空间纤维、绕 42 的遍历与玻恩平方</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a220">附录 A.3 · 原始命题总账 A220</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s61-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge.html#sec-ch38-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge">§38.61 · What is probability?</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a220">Appendix A.3 · Verbatim ledger A220</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

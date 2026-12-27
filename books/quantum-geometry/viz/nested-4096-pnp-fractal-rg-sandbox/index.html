@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//NESTED-4096-PNP-RG · Nested 4096, P versus NP and fractal probability renormalization">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//NESTED-4096-PNP-RG · 嵌套 4096、P 与 NP 和分形概率重整化</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'monoid-chain-fold-1072-and-o1-preimage42');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="nested-4096-pnp-fractal-rg-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//NESTED-4096-PNP-RG">OMEGA<b>//</b>NESTED-4096-PNP-RG</h1>
+      <div class="tagline"><span class="zh">嵌套 4096、P 与 NP 和分形概率重整化 · <em>前向合成一步折成一个字，反向约束要逐面挖掉。</em></span><span class="en">Nested 4096, P versus NP and fractal renormalization · <em>Forward composition folds into one word. Backward constraints remove one plane at a time.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.62</span><span class="pill">A221</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="monoid-chain-fold-1072-and-o1-preimage42" aria-pressed="false">
+          <span class="code">01 / ⋆⁸ → 1072</span><span class="cn zh">八个算子折成一个字</span><span class="cn en">Fold eight operators into one word</span>
+        </button>
+        <button class="preset" data-preset="nine-rank1-punctures-lock42-vs-forward-4r-gap" aria-pressed="false">
+          <span class="code">02 / 64 → 1 @ 42</span><span class="cn zh">九个平面锁住 42</span><span class="cn en">Nine planes lock 42</span>
+        </button>
+        <button class="preset" data-preset="fractal-alternating-rg-343of512-and-b5-b6-flip" aria-pressed="false">
+          <span class="code">03 / 343/512</span><span class="cn zh">分叉数翻转流向</span><span class="cn en">Branching flips the flow</span>
+        </button>
+        <button class="preset" data-preset="decoupled-2304-vs-rotor2730-shared-loop-collapse" aria-pressed="false">
+          <span class="code">04 / 2304 vs 0</span><span class="cn zh">共享回路拆穿乘积</span><span class="cn en">A shared loop breaks the product</span>
+        </button>
+        <button class="preset" data-preset="throat42-treewidth-bandwidth-horizon" aria-pressed="false">
+          <span class="code">05 / 64ᴷ vs 63K + 1</span><span class="cn zh">树宽决定边界账本</span><span class="cn en">Treewidth sets the boundary ledger</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="嵌套 4096 三维实验" data-aria-en="Nested 4096 in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="fold" hidden>
+          <span>k</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="3">3</button><button class="chip" data-tick="4">4</button><button class="chip" data-tick="7">7</button>
+        </div>
+        <div data-compare="lock" hidden>
+          <button class="chip" data-tick="0">64</button><button class="chip" data-tick="1">48</button><button class="chip" data-tick="3">16</button><button class="chip" data-tick="9">1</button>
+          <button class="chip" id="veto">+104</button>
+        </div>
+        <div data-compare="rg" hidden>
+          <span>b</span>
+          <button class="chip" data-tick="0">2</button><button class="chip" data-tick="1">3</button><button class="chip" data-tick="2">4</button><button class="chip" data-tick="3">5</button>
+          <button class="chip" data-tick="4">6</button><button class="chip" data-tick="5">7</button><button class="chip" data-tick="6">8</button>
+        </div>
+        <div data-compare="loop" hidden>
+          <button class="chip" data-tick="0">48 × 48</button><button class="chip" data-tick="1">32 × 32</button>
+          <button class="chip" data-tick="2">[107, 105]</button><button class="chip" data-tick="3">[106, 104]</button>
+        </div>
+        <div data-compare="tree" hidden>
+          <span>K</span>
+          <button class="chip" data-tick="0">1</button><button class="chip" data-tick="1">2</button><button class="chip" data-tick="2">3</button><button class="chip" data-tick="3">4</button>
+          <button class="chip" id="loopy"><span class="zh">链</span><span class="en">Chain</span></button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">把前向合成读作 P 型计算、把反向挖面读作 NP 型约束、把分叉树读作 42 喉口的分形层级，都是本书的诠释模型。</span><span class="en">Reading forward composition as P-type computation, backward punctures as NP-type constraints and the branching tree as a fractal hierarchy at throat 42 is this book's interpretive model.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">有界树宽上的精确消元参见 Lauritzen 与 Spiegelhalter（1988），积和计数的 #P 完全性参见 Valiant（1979）。这些文献结果未在本书形式化。</span><span class="en">See Lauritzen and Spiegelhalter (1988) on exact elimination at bounded treewidth and Valiant (1979) on the #P-completeness of counting. These literature results are not formalized in this book.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-throat42-loop-treewidth-bandwidth-pnp"><span class="ok">OPEN</span><span>
+        <span class="zh">高树宽的回路约束网络能否给出多项式时间可计算、可逐片合成的多项式大小边界摘要，据此判定整体可满足性或精确计数见证？这牵涉 P 与 NP、#P，尚未解决。</span><span class="en">Does a high-treewidth loopy constraint network admit a polynomial-size boundary summary that is computable in polynomial time and composable piece by piece, deciding global satisfiability or the exact witness count? The question bears on P versus NP and #P and remains open.</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">五种有限计数</span><span class="en">Five finite counts</span> · §38.62 / A221</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。拖动圆环选值，拖动画布旋转。五张卡共用 𝔽₄³ 的 64 格与 M₄₀₉₆ 的作用。</span><span class="en">This visualization is not a proof. Drag the ring to select a value or the canvas to orbit. All five experiments share the 64 cells of 𝔽₄³ and the action of M₄₀₉₆.</span></p>
+    <ol>
+      <li><span class="zh">十二位字 H = 64a + b 作用为 x ↦ a ⊙₄ x ⊕ b。合成仍是一个十二位字。</span><span class="en">A 12-bit word H = 64a + b acts by x ↦ a ⊙₄ x ⊕ b. A composite is again one 12-bit word.</span>
+        <p>(a₂, b₂) ⋆ (a₁, b₁) = (a₂ ⊙₄ a₁, (a₂ ⊙₄ b₁) ⊕ b₂)<br>[2730, 1386, 2730, 1066, 2730, 1365, 4053, 2730] → 1072 = 0x430 = (16, 48)</p>
+        <span class="zh">42 的原像数按三条轴逐项相乘：轴上 a ≠ 0 计 1，a = 0 且 b 等于 42 的该轴值计 4，否则计 0。</span><span class="en">The number of preimages of 42 is a product over the three axes: 1 where a ≠ 0, 4 where a = 0 and b matches 42 on that axis, and 0 otherwise.</span>
+        <p>|H⁻¹(42)| = ∏ c(aᵢ, bᵢ) ∈ {0, 1, 4, 16, 64} |1072⁻¹(42)| = 0</p></li>
+      <li><span class="zh">单个字的前向像有 4ʳ 个元素，r 是 a 的非零轴数。反向约束 H ⋆ x ≠ 42 每次挖掉一个 16 格的平面。</span><span class="en">A single forward image has 4ʳ elements, where r counts the nonzero axes of a. Each backward constraint H ⋆ x ≠ 42 removes a plane of 16 cells.</span>
+        <p>[106, 107, 105, 298, 302, 294, 1066, 1082, 1050]<br>64 → 48 → 32 → 16 → 12 → 8 → 4 → 3 → 2 → 1 = {42}<br>+ 104 → 0 48, 32, 12, 8, 3, 2 ∉ {1, 4, 16, 64}</p></li>
+      <li><span class="zh">交替的反向或与前向与：三支取或，b 支取与。</span><span class="en">Alternate a backward OR over three branches with a forward AND over b branches.</span>
+        <p>R_b(p) = (1 − (1 − p)³)ᵇ p₀ = 1/2 p₁ = 7ᵇ / 8ᵇ<br>b = 3 343/512 1 − p₁ = 169/512<br>b = 5 16807/32768 &gt; 1/2 &gt; p_c(5) ≈ 0.4893 → 1<br>b = 6 117649/262144 &lt; 1/2 &lt; p_c(6) ≈ 0.5393 → 0</p></li>
+      <li><span class="zh">两层各 64 格。各自独立时幸存数相乘；经旋子 y = 2730 ⋆ x 共享回路时，外层约束拉回到内层。</span><span class="en">Each layer has 64 cells. Independent layers multiply their survivors. With the shared loop y = 2730 ⋆ x, the outer constraints pull back to the inner layer.</span>
+        <p>48 × 48 = 2304 32 × 32 = 1024 = 4096 / 4<br>[107, 105] ⋆ 2730 = [169, 171] 0 / 64<br>[106, 104] ⋆ 2730 = [168, 170] 32 / 64</p></li>
+      <li><span class="zh">K 层嵌套有 64ᴷ 个态，经 42 喉口逐层展开只需 63K + 1 个槽。链状耦合的树宽为 1，精确消元的表长 64²；层层互连时树宽为 K − 1，表长涨到 64ᴷ。</span><span class="en">K nested layers have 64ᴷ states, but unfolding through throat 42 needs only 63K + 1 slots. A chain has treewidth 1 and an exact elimination table of 64² entries. Coupling every pair of layers gives treewidth K − 1 and a table of 64ᴷ entries.</span>
+        <p>K = 4 16,777,216 vs 253</p></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s62-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization.html#sec-ch38-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization">§38.62 · 嵌套 4096、P 与 NP 和分形概率重整化</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a221">附录 A.3 · 原始命题总账 A221</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s62-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization.html#sec-ch38-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization">§38.62 · Nested 4096, P versus NP and fractal renormalization</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a221">Appendix A.3 · Verbatim ledger A221</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
