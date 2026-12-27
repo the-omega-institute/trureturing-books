@@ -30,7 +30,7 @@ $$
 
 令 $H=\log A$、$a=2/A$、$I=(-1,1)$，并将物理区间缩放到 $I$。在此处使用[分数阶迹距离与端点深度](appendix-h-gaussian-fractional-distance.md#sec-ou-gaussian-tail-critical-depth-lattice)的截断次序和算子记号。设 $P$ 是区间投影，$K_A$ 的卷积核为 $[2\pi(a-iw)]^{-1}$。写 $L_0=K_AP$、$C=(1-P)K_AP$、$X=L_0^*L_0$、$G=C^*C$，并记 $W=\operatorname{Tr}X$、$g=\operatorname{Tr}G$、$T_2=W-g$。于是 $\eta_2=G/g$、$\sigma_2=X/W$、$D_2=(g/T_2)(\eta_2-\sigma_2)$。以 $\Pi_{A,\ell}$ 表示端点深度分格后的对角块压缩，以 $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$ 表示完整迹范数扰动。
 
-::: {.theorem #thm-ou-order-two-ultrafine-contrast title="极细间距的二阶对照与一致偏差" status="written-proof" proof="pf-ou-order-two-ultrafine-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9967, comment 7628883620, opening theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1988"}
+::: {.theorem #thm-ou-order-two-ultrafine-contrast title="极细间距的二阶对照与一致偏差" status="written-proof" proof="pf-ou-order-two-ultrafine-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Ultrafine order-two contrast and uniform discrepancy" request="https://github.com/the-omega-institute/trureturing-requests/issues/1988"}
 在单一全权重的正 Cauchy 模型中，先在固定窗口移除 Gaussian 截断和载波。设 $H\ge6$，两侧各取 $n=\lfloor(H-\log 2)/\ell\rfloor$ 或 $n=\lfloor H/\ell\rfloor$ 个普通深度格，以及一个尾格。令 $d_\ell$ 为 [@thm-ou-order-two-uniform-width-small-spacing] 的亏损态系数。两种取整都满足以下估计，其中 $c$ 是绝对常数。若 $x=A\ell\in(0,1]$，则
 
 $$

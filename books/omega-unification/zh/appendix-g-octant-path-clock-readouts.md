@@ -122,7 +122,7 @@ $$
 
 先从该完整律抽取 $\Gamma_1$。在 $|\Gamma_1|=\gamma_k$ 时，分别以 $d_k,c_k,r_k$ 的概率令第二只钟取 $\Gamma_1$、$-\Gamma_1$ 或从原完整律独立重抽。这三个概率之和为一，且只依赖高度。分支按制备方式计数，独立重抽偶然落在同一高度或同一纵坐标时仍计为重抽。记 $d=\sum_k w_kd_k$、$c=\sum_k w_kc_k$、$r=\sum_k w_kr_k$。
 
-::: {.proposition #prop-ou-height-dependent-angular-clock title="高度依赖的零点钟制备与对角读数" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436945249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
+::: {.proposition #prop-ou-height-dependent-angular-clock title="高度依赖的零点钟制备与对角读数" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix G.8.1, Height-dependent zero-clock preparations and diagonal readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
 1. 两只钟的带符号边缘律相同，当且仅当 $r_k=r$ 对权重 $w_k$ 几乎处处成立，即在每个正质量的不同高度上成立。此时各高度可任意分配 $d_k+c_k=1-r$。
 2. 在上述等边缘条件下，只在有限个实际零点共轭对的高度改变直接与共轭的分配，沿任意仿射延迟扫描只会给 $Y$ 加上有限三角多项式。故凡两侧斜率存在之处，斜率跳跃均相同，任取有限个跳跃坐标所得读数也相同。在 $r=0$ 时，改变按重数计的前 $10\,000$ 个正纵坐标所及的不同高度，可使两个制备的 $d$ 相差超过 $0.99416$。
 3. 假定两只钟的带符号边缘律相同。当 $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$ 时，两种对角设置 $(a,a)$ 与 $(a,-a)$ 精确给出重抽率
@@ -167,7 +167,7 @@ $$
 
 每项非负，平方因子至多为 $\min(1,4/(\gamma_1T)^2)$。因 $c=1-r-d$，解不等式 $M_T-d\le e(1-r-d)$ 并与 $0\le d\le1-r$ 合并，即得区间。因此 $T$ 趋于无穷时，$M_T$ 收敛到 $d$。若 $c=0$，则对每个 $T>0$ 都有 $M_T=d$。
 
-区间核算用 Odlyzko 零点表的前 $10\,000$ 个正纵坐标，每项以 $3\cdot10^{-9}$ 为半径，按重数用 $2/[Z(1+\gamma^2)]$ 作配对权。对数导数独立确定 $Z$，给出所列质量 $>0.99416$、未列质量 $<0.00584$。把未列质量作为余弦和的双侧误差加到 $F(a),F(2a)$ 的区间上，得到 $\Delta_a>1.0940$。首个正纵坐标的区间 $14.134725142\pm0.000000003$ 又给出 $4/(10\gamma_1)^2<0.000201$。这些界作用于标定后的总体读数。 [书面证明来源](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436945249) · [区间复算](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089) · [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+区间核算用 Odlyzko 零点表的前 $10\,000$ 个正纵坐标，每项以 $3\cdot10^{-9}$ 为半径，按重数用 $2/[Z(1+\gamma^2)]$ 作配对权。对数导数独立确定 $Z$，给出所列质量 $>0.99416$、未列质量 $<0.00584$。把未列质量作为余弦和的双侧误差加到 $F(a),F(2a)$ 的区间上，得到 $\Delta_a>1.0940$。首个正纵坐标的区间 $14.134725142\pm0.000000003$ 又给出 $4/(10\gamma_1)^2<0.000201$。这些界作用于标定后的总体读数。 [区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/omega-unification/written-proof-certificates/height-dependent-clock.py) · [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 :::
 
 <a id="ou-octant-matched-delay-packet-readout"></a>
@@ -206,7 +206,7 @@ $$
 
 **一种零点钟读数何时把两种输运看成同一个？** 固定返回点处的保定向立方正交标架 $(e_1,e_2,e_3)$。设 $A$ 是待测实 $3\times3$ 切向响应，所有输入和参考设置使用同一制备。采用本页[宽度一的零点钟](#ou-angular-prime-jump)，按重数抽取带符号纵坐标 $\gamma$。给定 $\gamma$，仪器以概率 $(1-\cos(\gamma s))/2$ 触发一次标架变化，其中 $s$ 是谱延迟。触发后，在六个带方向的坐标四分之一圈转动中独立均匀选择 $U$，否则取 $U=I$。对一个输入，同一 $U$ 用于共轭 $U^\top A U$。对每个已知立方旋转 $R$，按相同分布重复制备，测三个有符号重叠 $\langle e_i,RU^\top A Ue_i\rangle$ 的总体均值之和。这样得到 $\operatorname{tr}(R M_s A)$，其中 $M_s A=\mathbb E(U^\top A U)$。这项二值制备给出了具体的仪器模型。
 
-::: {.proposition #prop-ou-zero-controlled-tangent-frame title="零点控制的标架何时丢失三个分量，双延迟何时恢复输运" status="written-proof" proof="pf-ou-zero-controlled-tangent-frame" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437326403" request="https://github.com/the-omega-institute/trureturing-requests/issues/1616"}
+::: {.proposition #prop-ou-zero-controlled-tangent-frame title="零点控制的标架何时丢失三个分量，双延迟何时恢复输运" status="written-proof" proof="pf-ou-zero-controlled-tangent-frame" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix G.8.1, Loss of three tangent components and recovery at double delay" request="https://github.com/the-omega-institute/trureturing-requests/issues/1616"}
 记 $F(s)=\mathbb E\cos(\gamma s)$。平均响应算子 $M_s$ 仅在 $F(s)=-1/2$ 时降秩，此时恰好丢失三个非对角对称分量。任一实延迟 $s$ 和它的两倍 $2s$ 中至少有一个给出满秩算子。实际宽度一零点律在 $(182.47,182.48)$、$(182.49,182.50)$ 中各有奇异延迟。对整个 $182.47\le s\le182.50$，倍延迟算子 $M_{2s}$ 的弗罗贝尼乌斯条件数小于 $2.26$。
 :::
 
@@ -219,7 +219,7 @@ $$
 
 取书中的经典 RH [@thm-ou-ch03-imported-rh] 与固定底数兰道公式 [@thm-ou-fixed-base-landau-cutoff]。若 $s\ne0$，对每个正整数 $n$ 取底数 $\exp(n|s|)$，高度 $H$ 内的第 $n$ 阶相位和为 $O_{n,s}(H)$，而按重数计的正纵坐标数渐近于 $H\log H/(2\pi)$。由 Weyl 判据，$\gamma s$ 的相位等分布。每个零点对的钟权重都为正，故 $|F(s)|<1$ 且 $\cos(\gamma s)$ 的钟加权方差严格为正。在 $F(s)=-1/2$ 处，倍角公式给出 $1+2F(2s)=4\operatorname{Var}(\cos(\gamma s))>0$。在 $s=0$ 两个算子都是恒等。
 
-把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
+把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/ch39-omega-research/replay/route-readout-certificates/tangent_frame_clock.py)
 :::
 
 <a id="ou-singular-route-continuation"></a>
@@ -289,7 +289,7 @@ $L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p
 
 **只读几个素数寄存器，哪些组合足以稳定审计延迟？** 让每个寄存器对同一组固定的延迟概率测量 [@prop-ou-prime-delay-audit] 的归一斜率跳。设 $S$ 为所选素数集合，$x$ 为两种制备的概率差，联合读数误差取 $\max_{p\in S}\|T_{p,n}x\|_\infty$。每个有限 $n$ 的单寄存器系统都可以回代。现在问的是，当延迟档数增多时，能否一直使用同一个误差放大上界。
 
-::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
+::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix G.8.1, Minimal stable selections of the six prime registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
 在 $\{2,3,5,7,11,13\}$ 的非空子集 $S$ 上，存在一个仅依赖 $S$ 的常数 $C$，使下式对所有有限档数 $n$ 及任意两种概率制备的差 $x$ 同时成立
 
 $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
@@ -311,7 +311,7 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 
 两份区间证书用中心雅可比逆的二进有理近似 $A$ 校正 $B=(B_p)_{p\in S}$。两素数盒内 $z\mapsto z-AB(z)$ 的最大范数压缩系数小于 $0.000041$，三素数盒内小于 $0.000269$。中心位移分别小于 $5.1\cdot10^{-11}$、$3.663\cdot10^{-9}$，因此两者均将盒映入自身。证书验证 $\det A\ne0$，故不动点为共同零点。前 $160$ 项以后，用 $\sum_{m>160}m q_p^{m-1}$ 盖住函数尾，逐坐标导数的尾用 $\sum_{m>160}m^2q_p^{m-1}$ 盖住。
 
-两组见证均满足 $|\chi(k)|\le k^{-0.0001}$。截取 $x_j=\chi(j)$ 到第 $n$ 项，完全乘性将每个输出化为 $jm>n$ 的负尾和，大小至多 $(1-q_p)^{-2}n^{-0.0001}$，而 $x_1=1$。在后面平均补入总量 $-\sum_{j\le n}x_j$ 的 $n$ 项，新添的最大绝对值也是 $O(n^{-0.0001})$。所有测量输出仍趋零。将正负两部分按共同质量归一，便得到误差比无界的两种概率制备。[两寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437718405) · [三寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437828575)
+两组见证均满足 $|\chi(k)|\le k^{-0.0001}$。截取 $x_j=\chi(j)$ 到第 $n$ 项，完全乘性将每个输出化为 $jm>n$ 的负尾和，大小至多 $(1-q_p)^{-2}n^{-0.0001}$，而 $x_1=1$。在后面平均补入总量 $-\sum_{j\le n}x_j$ 的 $n$ 项，新添的最大绝对值也是 $O(n^{-0.0001})$。所有测量输出仍趋零。将正负两部分按共同质量归一，便得到误差比无界的两种概率制备。[滤波范数与共同零点的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9db4eed870d1fdbce9e1e434148443d8c622c12b/experiments/omega-unification/written-proof-certificates/prime-register-selection.py)
 :::
 
 <a id="ou-octant-gate-tomography"></a>

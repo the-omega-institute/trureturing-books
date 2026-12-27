@@ -352,7 +352,7 @@ $$
 
 Here $D_2$ is also the divided two-width contrast used above, since $2-1=1$.
 
-::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="Order-two disturbance at fixed logarithmic-depth spacing" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9881, comment 7614230672, Theorem (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
+::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="Order-two disturbance at fixed logarithmic-depth spacing" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Order-two disturbance at fixed logarithmic-depth spacing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
 In the model above, take $A>2$ and fix $\ell>0$ independently of $A$. Let $s=-\log(1-|u|)$, with natural logarithms. Use either floor convention
 
 $$
@@ -451,7 +451,7 @@ The coefficient applies to the cutoff-first single-carrier covariance at order t
 
 As the cells narrow, the single-cell compression approaches a rank-one operator in the constant direction. The crossing of its weight with that of the central twisted Fourier mode sets the scale of the logarithmic term in the trace-norm deficit.
 
-::: {.theorem #thm-ou-order-two-small-spacing-expansion title="Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9949, comment 7624567041, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
+::: {.theorem #thm-ou-order-two-small-spacing-expansion title="Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
 Use the full-weight single-carrier Cauchy model of [@thm-ou-order-two-critical-depth-disturbance]. First take the Gaussian cutoff limit at fixed physical half-width $A$ and fixed window center. Then, for each fixed depth spacing $\ell>0$, send $A$ to infinity to obtain the full trace-norm coefficient $d_\ell$. Use either depth-cell count $\lfloor\log(A/2)/\ell\rfloor$ or $\lfloor\log A/\ell\rfloor$, with one tail cell on each side. For either convention, with $L=\log(1/\ell)$, the subsequent limit $\ell\downarrow0$ gives
 
 $$
@@ -640,7 +640,7 @@ $$
 $$
 :::
 
-::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="Uniform finite-width comparison at order two for small spacing" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
+::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="Uniform finite-width comparison at order two for small spacing" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, Uniform finite-width comparison at order two for small spacing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
 First take the Gaussian cutoff limit at each fixed physical half-width $A$ and center. Use the single, full-weight positive Cauchy covariance after carrier removal and the lattice and symbol of [@thm-ou-order-two-critical-depth-disturbance]. Suppose $A\ge 2e^2$, $H=\log A$, and $0<\ell\le1$. Take $n=\lfloor\log(A/2)/\ell\rfloor$ or $n=\lfloor H/\ell\rfloor$. For the full trace-norm disturbance $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$, an absolute constant $c$ works for both floors in
 
 $$
@@ -790,7 +790,7 @@ $$
 Then $D(Y)$ is trace class and $\|D(Y)\|_1=2\|Y\|_1$.
 :::
 
-::: {.theorem #thm-ou-order-two-large-spacing-hankel title="The large-spacing Hankel coefficient at order two" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
+::: {.theorem #thm-ou-order-two-large-spacing-hankel title="The large-spacing Hankel coefficient at order two" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.2.3, The large-spacing Hankel coefficient at order two" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
 Use the kernel $k$, the symbol $L_\ell(\theta)$ with phases $e^{im\theta}$, and the normalized phase mean $d_\ell$ from [@thm-ou-order-two-critical-depth-disturbance]. Let $H$ be the Hankel operator on $L^2(0,\infty)$ with kernel $k(x+y)$ relative to Lebesgue measure. Then $H$ is self-adjoint and trace class, with nonzero positive and negative parts. Its trace and trace norm satisfy
 
 $$

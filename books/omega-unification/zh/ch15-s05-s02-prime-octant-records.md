@@ -640,7 +640,7 @@ $$
 
 对书中黎曼猜想定理 [@thm-ou-ch03-imported-rh] 的零点纵坐标取宽度一的权重。相异正高度 $\gamma_k$ 的重数为 $n_k$，它与负高度合占质量 $w_k=2n_k/[(1+\gamma_k^2)Z]$，两侧等分。其中 $Z=\sum_{\gamma\ {\rm signed}}(1+\gamma^2)^{-1}$ 按重数对正负纵坐标求和，记 $F(v)=\sum_k w_k\cos(\gamma_kv)$。已知第一个时钟取值 $\Gamma_1=s\gamma_k$（$s=\pm1$），第二个时钟可以保留原值、取其相反数，或从全谱独立重抽。
 
-::: {.proposition #prop-ou-signed-zero-clock-contrast title="两个固定延迟给出对带号重抽偏差的统一灵敏度" status="written-proof" proof="pf-ou-signed-zero-clock-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7436992995 and 7437048272" request="https://github.com/the-omega-institute/trureturing-requests/issues/1609"}
+::: {.proposition #prop-ou-signed-zero-clock-contrast title="两个固定延迟给出对带号重抽偏差的统一灵敏度" status="written-proof" proof="pf-ou-signed-zero-clock-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Section 15.5, Two fixed delays give uniform sensitivity to signed redraw bias" request="https://github.com/the-omega-institute/trureturing-requests/issues/1609"}
 两个时钟的带号边际均为给定分布，当且仅当 $(k,s)$ 处保留、反射和重抽的概率分别为 $d_k-sb_k/2$、$c_k-sb_k/2$、$r+sb_k$，其中 $0\le r\le1$，$d_k,c_k\ge0$，$d_k+c_k=1-r$，且 $|b_k|\le\min(r,2d_k,2c_k)$。固定 $r,d_k,c_k$ 时，$K$ 的实部与 $b_k$ 无关。记乘子 $m_k(v)=F(v)-\cos(\gamma_kv)$，则虚部为 $\sum_k w_k b_k\sin(\gamma_ku)m_k(v)$。
 
 令 $a=(\log2)/3$。每一高度的 $|m_k(a)|,|m_k(2a)|$ 至少有一个大于 $0.44$。在这两个延迟下分别扫描 $u$，理想总体读数可恢复每个 $b_k$。对任意单一固定的 $v$，有 $\inf_k|m_k(v)|=0$。因此，若除去高度质量 $w_k$ 后仍要求乘子在全谱有统一正下界，第二臂恰需两个固定延迟。
