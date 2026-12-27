@@ -23,9 +23,9 @@ const CARDS = {
 };
 const [HORIZON, ADELIC, MACHINE, CANVAS] = Object.keys(CARDS);
 const GIDS = [
-  'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape',
-  'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant',
-  'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound',
+  'D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos',
+  'D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_product',
+  'D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff',
   'D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one',
   'D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic',
   'D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton'
