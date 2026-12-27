@@ -1,6 +1,6 @@
 # H.1.1 Rate Moments and Curvature Signs from Finite Volume Readings
 
-Which rate moments and curvature signs can volume means determine? Starting from the [conformal model in Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), we compare means and variances for a common two-point preparation, then examine rate-moment extrema at six fixed readings and the effects of calibrating the rate marginals.
+Which rate moments and curvature signs can volume means determine? Starting from the [conformal model in Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), we compare means and variances for a common two-point preparation, then examine rate-moment extrema at six fixed readings and the effects of calibrating the rate marginals. The last section gives a sampling certificate for the sign of the shape mean at zero coupling.
 
 ## Mean crossing and variance gap for a common two-point preparation {#sec-ou-apph-two-rate-crossing}
 
@@ -456,3 +456,53 @@ $$
 With both endpoints fixed, $\mathbb E p(U_B)=O(s^2)$, so $\alpha_1J_4(r)+\alpha_2J_4(D_*)=\eta s+O(s^2)$. Rational interval calculations put the ratios $J_5/J_4$ at $r,D_*$ between $4.49358$ and $4.49359$, and between $1.30982$ and $1.30983$, respectively. Set $\alpha_1=0$ and use $\alpha_2$, the middle $U_B$ node, and two weights as moment coordinates. The polynomial $p$ detects only the $\alpha_2$ direction in the moment Jacobian, with coefficient $J_4(D_*)>0$. The other three directions are determined by the first three moments. The cubic $u(u-r)(u-D_*)$ vanishes at the nodes and has nonzero derivative at $r$. The first two moments then determine the two weights. Solving the same alternation equations gives a feasible $\alpha_2=\eta s/J_4(D_*)+O(s^2)$ with slack at the sixth node. The weighted average argument gives $\Delta_4=\eta s+O(s^2)$ for every minimizing law here as well, and the smaller cost ratio gives the matching lower bound. Thus the coefficient of order thirteen with both endpoints fixed is $C_2+d L_5\eta J_5(D_*)/J_4(D_*)$.
 
 Rational bounds from integer square roots reproduce the sixth-node ratio and the two cost ratios. Direct integration of the original volume kernel at $h=10^{-3}$, $10^{-4}$, and $10^{-5}$ gives $(R-C_0)/h^2$ for the alternating branch of about $-1.30432313$, $-1.30432463$, and $-1.30432465$, all in units of $10^{-7}$. The remainder here is for $h\downarrow0$. The continuous shape law and radial power $1920$ of the physical periodic lattice require their own error bounds.
+
+## Sign of the shape mean at zero coupling {#sec-ou-apph-zero-coupling-sign}
+
+At zero coupling, is the shape mean $\mathbb ET$ of the periodic lattice in Chapter 10 positive or negative? We first reduce the signs of the first and third moments to a comparison of two partition functions, then bound each side with independent samples.
+
+**Criterion (hand derivation, `ARGUED`).** Let $Z(\lambda)=\int e^{-V+\lambda S_R}\,dq$ over the admissible cone. At zero coupling $V$ has the Gamma law of shape $1920$ and is independent of $T$. Write $m=\mathbb E\sqrt V$ and $a=\lambda m$. Jensen's inequality for $V$ gives
+
+$$
+\mathbb E e^{aT}\le\mathbb E e^{\lambda\sqrt V\,T}=Z(\lambda)/Z(0).
+$$
+
+Suppose the right side is at most $e^{-g}$ with $g>0$. Then $\Pr(T\ge-x)\le e^{ax-g}$ and $\mathbb ET\le-g/a$. For $T>0$ we have $T^3\le(3/a)^3e^{aT-3}$, while the negative part of $T$ has mean at least $g/a$. Hence $\mathbb ET^3\le a^{-3}(27e^{-3-g}-g^3)$, which is negative for $g\ge0.84$.
+
+**Reduction to four simplices (hand derivation, `ARGUED`).** The $256$ edges that step along the first axis only are called selected, and every four-simplex contains exactly one of them. There are $1536$ hinges of valence four that contain a selected edge. Each is surrounded by four simplices, and together these blocks cover each of the $6144$ simplices exactly once. Edges that cross one or four axes are short, and those that cross two or three axes are long. Every other short edge lies in $12$ blocks, and every long edge and every selected edge lies in $6$. A block has one selected edge, eight other short edges and ten long edges. Let $W_\sigma$ be $e^{-V_\sigma+\lambda F_\sigma}$ times the indicator that $\sigma$ is admissible, let $S$ denote the eight other short edges, and set
+
+$$
+J(S)=\int\prod_{i=1}^4W_i^6\,dq_{\mathrm{sel}}\,dq_{\mathrm{long}},\qquad I(\lambda)=\int J(S)^2\,dS .
+$$
+
+Hölder's inequality for the selected edges, followed by Finner's inequality for the long edges and then for the short ones, with exponents $1/6$, $1/6$ and $1/12$, gives $\log Z(\lambda)\le128\log I(\lambda)$.
+
+**Two independent simplices (hand derivation, `ARGUED`).** Let $PQR$ be the common hinge of the block, with $QR$ the selected edge, and let $A,B$ be adjacent vertices of the ring, so that $AP,AR,BP,BQ$ are short. Write $f=W^6$ and $t=4|PQR|^2$. Let $r_A,r_B$ be the heights of $A,B$ over the plane $PQR$ and let $Q_9$ be the largest of the nine squared lengths other than $q_{AB}$. With these nine fixed, the admissible values of $q_{AB}$ form an interval. Its length $\Lambda$ is at most $\widetilde\Lambda$, where $\widetilde\Lambda^2=(16r_A^2r_B^2-Q_9^4/t)_+$. Set
+
+$$
+N_A=\int\widetilde\Lambda^2\,dq_{AQ},\qquad N_B=\int\widetilde\Lambda^2\,dq_{BR},\qquad w_0=\frac{f^4\Lambda^3N_AN_B}{\widetilde\Lambda^4},\qquad B_0=\int w_0 .
+$$
+
+The square $J^2$ is an integral over two copies of the block that share $S$. Draw two independent simplices with density $w_0/B_0$ and use each as the base of one copy. Apart from the selected edges, their short edges together form exactly $S$. Each copy still lacks two spokes and three ring edges. Draw a spoke with density $\widetilde\Lambda^2/N$, taking the base vertex on the other side as the opposite vertex, and draw each ring edge uniformly from its admissible interval. If an admissible interval is empty, or a completed simplex is not admissible, set $X=0$. The two bases can be placed on the ring in four ways. Multiply the density of each placement by $B_0^2$ and call the results $t_1,\dots,t_4$. In their product every $\Lambda$ and every spoke density cancels, so $\prod_k t_k=(\prod f)^4$, where $\prod f$ runs over the eight simplices. Outside a null set, all four $t_k$ are positive wherever $\prod f>0$. The inequality of arithmetic and geometric means then gives
+
+$$
+X=\frac{\prod f}{\frac14(t_1+t_2+t_3+t_4)}\in[0,1].
+$$
+
+Relabeling the ring exchanges the four placements, so $I=B_0^2\,\mathbb EX$.
+
+**Independent samples (hand derivation, `ARGUED`).** Use $s=q_{PQ}$ and $p=q/s$ as coordinates. By Hadamard's inequality every $p_e$ lies in $[1/16,16]$ on the admissible cone. Bisect this nine-dimensional box adaptively and bound $w_0$ explicitly from above on every small box. The main ingredient is the second derivative of $F_\sigma$ along one squared edge $q_{ab}$. The Schläfli identity gives
+
+$$
+\frac{\partial^2F_\sigma}{\partial q_{ab}^2}=-\sum_{h=abx}\left[\Bigl(\frac{2\pi}{n_h}-\theta_h\Bigr)\frac{q_{ax}q_{bx}}{8t_h^{3/2}}+\frac{\partial\theta_h}{\partial q_{ab}}\,\frac{q_{ax}+q_{bx}-q_{ab}}{8\sqrt{t_h}}\right],\qquad t_h=4|h|^2,
+$$
+
+where $|\partial\theta_h/\partial q_{ab}|\le\frac12\sqrt{(b_a-q_{bx}/t_h)(b_b-q_{ax}/t_h)}$ and $b_a,b_b$ are the inverse squared heights of the vertices $a,b$. Let $M_e\ge0$ bound $-\partial^2F_\sigma/\partial q_e^2$ from above on the box and let $w_e$ be the box widths. For any affine function $\ell$, the values of $F_\sigma-\ell$ on the box are at most its largest corner value plus $\frac18\sum_eM_ew_e^2$. Concavity or convexity supplies the bounds of the determinant, the triangle areas and the heights on the box. On every box we can therefore scatter Poisson points with intensity $\nu$ times the bound and accept each with probability equal to the ratio of $w_0$ to the bound. The accepted points form a Poisson process of intensity $\nu w_0$. Their number bounds $B_0$, and the points are independent samples whose pairs bound $\mathbb EX$.
+
+**Readings (`NUM`).** Take $\lambda=3/2$ and $\nu=24$. By a reflection symmetry it suffices to sample one half of the region. In $1.07\times10^{10}$ trials $153006$ points were accepted, and the bound was never exceeded. The Chernoff bound for the lower Poisson tail gives $\log B_0\le9.471$. For independent variables in $[0,1]$ with mean $\mu$, $\Pr(\prod_i(1+\mu-X_i)\ge1/\varepsilon)\le\varepsilon$, and this gives $\log\mathbb EX\le-6.166$. With $\varepsilon=5\times10^{-11}$ in each step, $128\log I\le1635.3$. For the other side we use sixteen independent runs of annealed importance sampling, whose weights satisfy $\mathbb Ew=Z(0)$. The probability that at least $k$ of them are no smaller than $e^sZ(0)$ is at most $\binom{16}{k}e^{-ks}$. Splitting an error probability of $10^{-10}$ over the sixteen values of $k$ gives $\log Z(0)\ge1718.28$. The difference is $g\ge82.9$, so
+
+$$
+\mathbb ET\le-1.26,\qquad \mathbb ET^3\le-2.0,\qquad \Pr(T\ge0)\le e^{-82.9},
+$$
+
+with total error probability at most $2\times10^{-10}$. The pseudorandom numbers are treated as independent uniform variables and double-precision rounding is neglected, so this is a sampling certificate and not a proof. The two signs need only $\log I\le13.4175$, and the certificate gives $12.776$. A second estimate that uses no subdivision gives $\log B_0=9.461\pm0.028$, and a direct estimate of the thirty-dimensional integral that bypasses the reduction above gives $\log I=12.473\pm0.015$. Both agree with the certificate. By floating-point readings, the Hölder and Finner steps lose about one thousand over the whole lattice at $\lambda=3/2$. The threshold for $\Pr(T\le-27)$ needs $\lambda\approx0.1$, where it tolerates an error of only one or two units while the loss is about eight hundred. The method therefore cannot give that probability bound. [Derivation, programs and certificate records](https://github.com/the-omega-institute/trureturing-experiments/blob/f067772191e0582b881ad8bdaf4b50d29072f054/experiments/ch39-omega-research/replay/ch39-regge-zero-coupling-sign-certificate.md) · [Independent review](https://github.com/the-omega-institute/trureturing-experiments/blob/f067772191e0582b881ad8bdaf4b50d29072f054/experiments/ch39-omega-research/replay/ch39-regge-zero-coupling-sign-certificate-review.md)

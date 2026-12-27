@@ -1,6 +1,6 @@
 # H.1.1 有限体积读数的速率矩与曲率辨号
 
-体积均值能保留哪些速率矩与曲率符号？从[第 10.2.2 节的共形模型](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)出发，先比较共同两点制备的均值与方差，再检验固定六项读数时的速率矩极值，以及不同的速率边缘标定给出的辨号能力。
+体积均值能保留哪些速率矩与曲率符号？从[第 10.2.2 节的共形模型](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)出发，先比较共同两点制备的均值与方差，再检验固定六项读数时的速率矩极值，以及不同的速率边缘标定给出的辨号能力，最后给出零耦合形状均值符号的抽样证书。
 
 ## 共同两点制备的均值交叉与方差间隔 {#sec-ou-apph-two-rate-crossing}
 
@@ -456,3 +456,53 @@ $$
 若两端固定，则 $\mathbb E p(U_B)=O(s^2)$，故 $\alpha_1J_4(r)+\alpha_2J_4(D_*)=\eta s+O(s^2)$。有理区间计算给出 $J_5/J_4$ 在 $r,D_*$ 分别介于 $4.49358$ 与 $4.49359$、$1.30982$ 与 $1.30983$。令 $\alpha_1=0$，用 $\alpha_2$、$U_B$ 的中槽及两权作矩坐标。矩雅可比中 $p$ 只响应 $\alpha_2$，系数为 $J_4(D_*)>0$。其余三方向由首三矩确定，因为在 $0,r,D_*$ 消失的三次式 $u(u-r)(u-D_*)$ 的导数在 $r$ 非零，随后由前两矩反解两权。解同一交错方程，得可行的 $\alpha_2=\eta s/J_4(D_*)+O(s^2)$，第六点保持余量。对任一极小律仍可由前五点的平均逼近得到 $\Delta_4=\eta s+O(s^2)$，最小的代价比给出匹配下界。因此两端固定的十三阶系数为 $C_2+d L_5\eta J_5(D_*)/J_4(D_*)$。
 
 第六点比值与代价比可用有理整数开方夹逼重做。对 $h=10^{-3}$、$10^{-4}$、$10^{-5}$ 直接积分原体积核，交错分支的 $(R-C_0)/h^2$ 依次约为 $-1.30432313$、$-1.30432463$、$-1.30432465$，单位均为 $10^{-7}$。这里的余项针对 $h\downarrow0$。实际周期格的连续形状律和径向幂 $1920$ 需要各自的误差界。
+
+## 零耦合形状均值的符号 {#sec-ou-apph-zero-coupling-sign}
+
+零耦合时，第十章周期格的形状均值 $\mathbb ET$ 是正还是负？下面先把一阶矩与三阶矩的符号化成两个配分函数的比较，再用独立样本给两侧定界。
+
+**判据（手工推导，`ARGUED`）。** 令 $Z(\lambda)=\int e^{-V+\lambda S_R}\,dq$，积分取遍允许锥。零耦合时 $V$ 服从形状参数 $1920$ 的 Gamma 律，且与 $T$ 独立。记 $m=\mathbb E\sqrt V$、$a=\lambda m$。对 $V$ 用詹森不等式，
+
+$$
+\mathbb E e^{aT}\le\mathbb E e^{\lambda\sqrt V\,T}=Z(\lambda)/Z(0).
+$$
+
+设右端不超过 $e^{-g}$，$g>0$。则 $\Pr(T\ge-x)\le e^{ax-g}$，$\mathbb ET\le-g/a$。$T>0$ 时 $T^3\le(3/a)^3e^{aT-3}$，而 $T$ 的负部均值至少为 $g/a$，所以 $\mathbb ET^3\le a^{-3}(27e^{-3-g}-g^3)$。$g\ge0.84$ 时右端为负。
+
+**化到四个单形（手工推导，`ARGUED`）。** 只跨第一轴的边有 $256$ 条，称作选中边，每个四单形恰含一条。含选中边的四价铰链有 $1536$ 个，每个铰链周围有四个单形，合起来恰好把 $6144$ 个单形各盖一次。跨一个轴或四个轴的边称作短边，跨两个或三个轴的称作长边。每条其余短边在 $12$ 个这样的块里，每条长边与每条选中边在 $6$ 个块里。一个块含一条选中边、八条其余短边和十条长边。记 $W_\sigma$ 为 $e^{-V_\sigma+\lambda F_\sigma}$ 乘以 $\sigma$ 的允许条件，$S$ 为八条其余短边，并令
+
+$$
+J(S)=\int\prod_{i=1}^4W_i^6\,dq_{\mathrm{sel}}\,dq_{\mathrm{long}},\qquad I(\lambda)=\int J(S)^2\,dS .
+$$
+
+先对选中边用 Hölder 不等式，再依次对长边与短边用 Finner 不等式，指数为 $1/6,1/6,1/12$，得到 $\log Z(\lambda)\le128\log I(\lambda)$。
+
+**两个独立单形（手工推导，`ARGUED`）。** 设块的公共铰链为 $PQR$，$QR$ 是选中边，$A,B$ 是环上相邻的两个顶点，其中 $AP,AR,BP,BQ$ 是短边。记 $f=W^6$，$t=4|PQR|^2$，$r_A,r_B$ 为 $A,B$ 到平面 $PQR$ 的高，$Q_9$ 为除 $q_{AB}$ 外九条平方边长的最大值。固定这九条，$q_{AB}$ 的允许集是一个区间，其长度 $\Lambda$ 不超过 $\widetilde\Lambda$，其中 $\widetilde\Lambda^2=(16r_A^2r_B^2-Q_9^4/t)_+$。令
+
+$$
+N_A=\int\widetilde\Lambda^2\,dq_{AQ},\qquad N_B=\int\widetilde\Lambda^2\,dq_{BR},\qquad w_0=\frac{f^4\Lambda^3N_AN_B}{\widetilde\Lambda^4},\qquad B_0=\int w_0 .
+$$
+
+$J^2$ 是同一个块的两份副本，两份共用 $S$。从密度 $w_0/B_0$ 独立抽两个单形，各作一份副本的底。除选中边外，它们的短边合起来正好是 $S$。每份副本还缺两条辐边和三条环边。辐边按 $\widetilde\Lambda^2/N$ 抽，对侧顶点取底中的那一个；环边在允许区间上均匀抽。若某个允许区间是空的，或补出的单形不允许，就取 $X=0$。两个底在环上的位置有四种配法。把每种配法给出的密度乘以 $B_0^2$，记作 $t_1,\dots,t_4$。四式相乘时，每个 $\Lambda$ 与每个辐边密度恰好消去，于是 $\prod_k t_k=(\prod f)^4$，这里 $\prod f$ 遍历八个单形。除去一个零测集，$\prod f>0$ 处四个 $t_k$ 都为正。由算术平均与几何平均的不等式，
+
+$$
+X=\frac{\prod f}{\frac14(t_1+t_2+t_3+t_4)}\in[0,1].
+$$
+
+四种配法由重新编号互换，因此 $I=B_0^2\,\mathbb EX$。
+
+**独立样本（手工推导，`ARGUED`）。** 以 $s=q_{PQ}$ 和 $p=q/s$ 为坐标。由 Hadamard 不等式，允许锥上每个 $p_e$ 都在 $[1/16,16]$ 内。自适应地对分这个九维盒，并在每个小盒上给出 $w_0$ 的显式上界。关键是 $F_\sigma$ 沿一条平方边 $q_{ab}$ 的二阶导。由施莱夫利恒等式，
+
+$$
+\frac{\partial^2F_\sigma}{\partial q_{ab}^2}=-\sum_{h=abx}\left[\Bigl(\frac{2\pi}{n_h}-\theta_h\Bigr)\frac{q_{ax}q_{bx}}{8t_h^{3/2}}+\frac{\partial\theta_h}{\partial q_{ab}}\,\frac{q_{ax}+q_{bx}-q_{ab}}{8\sqrt{t_h}}\right],\qquad t_h=4|h|^2,
+$$
+
+其中 $|\partial\theta_h/\partial q_{ab}|\le\frac12\sqrt{(b_a-q_{bx}/t_h)(b_b-q_{ax}/t_h)}$，$b_a,b_b$ 是顶点 $a,b$ 的高的平方的倒数。设 $M_e\ge0$ 是盒上 $-\partial^2F_\sigma/\partial q_e^2$ 的一个上界，$w_e$ 是盒宽。任取仿射函数 $\ell$，$F_\sigma-\ell$ 在盒上不超过它在角点的最大值加 $\frac18\sum_eM_ew_e^2$。行列式、三角形面积与各高在盒上的界由凹性或凸性给出。于是可在每个盒上以强度 $\nu$ 乘上界投放 Poisson 点，再按 $w_0$ 与上界之比接受。接受的点构成强度为 $\nu w_0$ 的 Poisson 过程：点数给出 $B_0$ 的界，点本身是独立样本，两两配对给出 $\mathbb EX$ 的界。
+
+**读数（`NUM`）。** 取 $\lambda=3/2$、$\nu=24$。由反射对称性只需抽一半区域，共接受 $153006$ 个点，投点 $1.07\times10^{10}$ 次，上界没有一次被超过。Poisson 下尾的 Chernoff 界给出 $\log B_0\le9.471$。对 $[0,1]$ 内均值为 $\mu$ 的独立变量，$\Pr(\prod_i(1+\mu-X_i)\ge1/\varepsilon)\le\varepsilon$，由此 $\log\mathbb EX\le-6.166$。两步各取 $\varepsilon=5\times10^{-11}$，得到 $128\log I\le1635.3$。另一侧用十六遍独立的退火重要性抽样，每遍的权 $w$ 都满足 $\mathbb Ew=Z(0)$。其中至少 $k$ 个不小于 $e^sZ(0)$ 的概率至多为 $\binom{16}{k}e^{-ks}$，把错误概率 $10^{-10}$ 平分给十六个 $k$，得 $\log Z(0)\ge1718.28$。两侧相减，$g\ge82.9$，所以
+
+$$
+\mathbb ET\le-1.26,\qquad \mathbb ET^3\le-2.0,\qquad \Pr(T\ge0)\le e^{-82.9},
+$$
+
+错误概率合计至多 $2\times10^{-10}$。这里把伪随机数当作独立均匀变量，并忽略双精度舍入，因此它是抽样证书，不是证明。两个符号只需 $\log I\le13.4175$，证书给出 $12.776$。不用剖分的另一种估计给出 $\log B_0=9.461\pm0.028$，绕开上面的化简、直接对三十维积分的估计给出 $\log I=12.473\pm0.015$，两者都与证书相容。按浮点读数，$\lambda=3/2$ 处 Hölder 与 Finner 两步在整个格上损失约一千。$\Pr(T\le-27)$ 的门槛要用 $\lambda\approx0.1$，那里只容许一两个单位的误差，损失却约为八百，所以这一方法给不出那个概率界。[推导、程序与证书记录](https://github.com/the-omega-institute/trureturing-experiments/blob/f067772191e0582b881ad8bdaf4b50d29072f054/experiments/ch39-omega-research/replay/ch39-regge-zero-coupling-sign-certificate.md) · [独立复核](https://github.com/the-omega-institute/trureturing-experiments/blob/f067772191e0582b881ad8bdaf4b50d29072f054/experiments/ch39-omega-research/replay/ch39-regge-zero-coupling-sign-certificate-review.md)
