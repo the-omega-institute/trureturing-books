@@ -96,19 +96,21 @@ Part 3 asks only whether the remainder is zero, which is less than Part 2 asks, 
 
 Return to $\Phi$. The real problem is its reverse direction: given any five remainders, is there an integer $n$ that produces them, and how many are there modulo $2730$? For any finite family of moduli this question has a complete answer.
 
-::: {.theorem #thm-om-appd-crt-gluing title="Gluing a Finite Family of Congruences" lean="D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"}
+::: {.theorem #thm-om-appd-crt-gluing title="Gluing a Finite Family of Congruences" lean="D5/S3/Arith/EuclideanDivision/CongruenceSystems.finite_gluing"}
 Let $I$ be a finite index set. For each $i\in I$ let $m_i$ be a natural-number modulus and $a_i$ an integer, where $\mathbb Z/0\mathbb Z$ means $\mathbb Z$. Then:
 
 1. if the $m_i$ are pairwise coprime, there is a unique $z\in\mathbb Z/\bigl(\prod_{i\in I}m_i\bigr)\mathbb Z$ whose image in every $\mathbb Z/m_i\mathbb Z$ is the residue class of $a_i$;
 2. with no coprimality assumption, the following are equivalent: $a_i\equiv a_j\pmod{\gcd(m_i,m_j)}$ for all $i,j\in I$; there is an integer $x$ such that for every integer $y$, $y\equiv a_i\pmod{m_i}$ holds for all $i\in I$ if and only if $y\equiv x\pmod{\operatorname{lcm}_{i\in I}m_i}$;
-3. if every $m_i$ is nonzero, then for every integer $x$ there is an integer $y\ne x$ with $y\equiv x\pmod{m_i}$ for all $i\in I$.
+3. every $m_i$ is nonzero if and only if for every integer $x$ there is an integer $y\ne x$ with $y\equiv x\pmod{m_i}$ for all $i\in I$.
 :::
 
 ::: {.proof}
-In the coprime case, taking remainders identifies the residue ring modulo $\prod_im_i$ with the product of the rings $\mathbb Z/m_i\mathbb Z$, and the preimage of the tuple of residues is the unique class required. In general, start with two moduli: when the residues agree modulo the greatest common divisor, the two congruences glue into one modulo the least common multiple. Then add the remaining moduli one at a time; compatibility survives because $\gcd$ distributes over $\operatorname{lcm}$. Finally, adding the product of all the moduli to $x$ leaves every remainder unchanged but gives a different integer. The full proof is checked by the Lean kernel.
+In the coprime case, taking remainders identifies the residue ring modulo $\prod_im_i$ with the product of the rings $\mathbb Z/m_i\mathbb Z$, and the preimage of the tuple of residues is the unique class required. In general, start with two moduli: when the residues agree modulo the greatest common divisor, the two congruences glue into one modulo the least common multiple. Then add the remaining moduli one at a time; compatibility survives because $\gcd$ distributes over $\operatorname{lcm}$. Finally, when no modulus is zero, adding the product of all the moduli to $x$ leaves every remainder unchanged but gives a different integer; when some $m_i=0$, that congruence is equality and forces $y=x$. The full proof is checked by the Lean kernel.
 :::
 
-Applied to the five primes of this chapter, part 1 says that $\Phi$ is both injective and surjective. When the moduli are nonzero, the class has a unique representative in $0\le n<\prod_im_i$, so each tuple of residues belongs to exactly one bounded natural number. Part 2 shows that coprimality is not essential: $x\equiv1\pmod4$ and $x\equiv3\pmod6$ agree modulo $\gcd(4,6)=2$, and the solutions are exactly $x\equiv9\pmod{12}$. Part 3 is a reminder that residues identify a class, not a particular integer. That is why overflow goes unnoticed [later in this chapter](#sec-om-appd-crt-cost).
+Applied to the five primes of this chapter, part 1 says that $\Phi$ is both injective and surjective. When the moduli are nonzero, the class has a unique representative in $0\le n<\prod_im_i$ ([`unique_solution_below_product`](lean:D5/S3/Arith/EuclideanDivision/CongruenceSystems.unique_solution_below_product)), so each tuple of residues belongs to exactly one bounded natural number. For every tuple of residues to have a solution, coprimality is indispensable: this happens if and only if the moduli are pairwise coprime ([`every_choice_solvable_iff`](lean:D5/S3/Arith/EuclideanDivision/CongruenceSystems.every_choice_solvable_iff)).
+
+When the moduli are not coprime, part 2 says which tuples still have a solution: $x\equiv1\pmod4$ and $x\equiv3\pmod6$ agree modulo $\gcd(4,6)=2$, and the solutions are exactly $x\equiv9\pmod{12}$. As long as no modulus is zero, a compatible tuple has exactly one solution in $0\le n<\operatorname{lcm}_im_i$ ([`unique_solution_below_lcm`](lean:D5/S3/Arith/EuclideanDivision/CongruenceSystems.unique_solution_below_lcm)), here $9$. Part 3 is a reminder that residues identify a class, not a particular integer. That is why overflow goes unnoticed [later in this chapter](#sec-om-appd-crt-cost). At the strict end this theorem and the declarations linked in the rest of this section use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official end records `propext`.
 
 Knowing that exactly one $n$ exists, we still have to compute it. The way to do so is to build five switches $e_p$, where $e_p$ reads $1$ on channel $p$ and $0$ on the other four. Any residue tuple is then produced by $\sum_p r_pe_p$.
 
@@ -124,7 +126,7 @@ The switches come from Bézout's identity. The integer $M/p$ is the product of t
 
 In the first three rows $M/p$ happens to leave remainder $1$ already. Only the last two need correcting, by the factors $3$ and $7$.
 
-::: {.example #ex-om-appd-crt-ring-iso title="The Five-Channel Ring Isomorphism and Its Idempotents Modulo 2730 (by Direct Algebraic Derivation)"}
+::: {.example #ex-om-appd-crt-ring-iso title="The Five-Channel Ring Isomorphism and Its Idempotents Modulo 2730"}
 The map $\Phi$ of [@def-om-appd-crt-channels] is a ring homomorphism, and part 1 of [@thm-om-appd-crt-gluing] makes it bijective, so it is a ring isomorphism. Its inverse is
 
 $$
@@ -143,7 +145,11 @@ e_pe_q\equiv0\quad(p\ne q),\qquad
 $$
 
 The check is short. Since $M/p$ divides $e_p$ and $p$ divides $e_p-1$, the product $e_p(e_p-1)$ is divisible by $M$. For $p\ne q$, the product $e_pe_q$ is divisible by $(M/p)(M/q)$, which is a multiple of $M$. And $5461=2\cdot2730+1$.
+
+The ring isomorphism, the formula for its inverse and the three congruences all have frozen declarations ([`five_channel_ring_isomorphism`](lean:D5/S3/Arith/EuclideanDivision/FiveResidueChannels.five_channel_ring_isomorphism), [`residues_iff_combination`](lean:D5/S3/Arith/EuclideanDivision/FiveResidueChannels.residues_iff_combination), [`five_switches_are_orthogonal_idempotents`](lean:D5/S3/Arith/EuclideanDivision/FiveResidueChannels.five_switches_are_orthogonal_idempotents)). The declarations are written for integers with congruence in place of residue rings.
 :::
+
+The same holds for any finite number of pairwise coprime moduli. Taking remainders is a ring isomorphism ([`channel_ring_isomorphism`](lean:D5/S3/Arith/EuclideanDivision/ResidueChannelRing.channel_ring_isomorphism)). Switches always exist, and for any switches $e_i$ the integers with residues $a_i$ are exactly those congruent to $\sum_ia_ie_i$ modulo $\prod_im_i$ ([`switches_invert_channels`](lean:D5/S3/Arith/EuclideanDivision/ResidueChannelRing.switches_invert_channels)). For the same modulus each switch equals its square, the product of two different switches is $0$, and all of them add up to $1$ ([`switches_are_orthogonal_idempotents`](lean:D5/S3/Arith/EuclideanDivision/ResidueChannelRing.switches_are_orthogonal_idempotents)).
 
 The earliest famous instance of the same method is the problem of unknown quantity in the *Sunzi Suanjing*: counted by threes, two remain; by fives, three remain; by sevens, two remain. The three switches modulo $105$ are $70,21,15$, so
 
@@ -207,12 +213,12 @@ The cost has moved to three places.
 
 The first is **comparison**. The neighbours $1365$ and $1366$ have residue tuples $(1,0,0,0,0)$ and $(0,1,1,1,1)$, which differ on all five channels. Residue tuples are not ordered by size, and comparing them channel by channel does not show which number is larger. The five residues must first be combined into a form that does carry an order, for example by reconstructing the integer.
 
-The second is **overflow detection**. The number $1365+1999=3364$ has exactly the same residue tuple as $634$. The five output channels alone cannot tell whether an addition passed $2730$. Nor is it enough to read only some channels of the two summands (`by direct algebraic derivation`). If the channels read have product $P<2730$, then $0$ and $P$ look the same on them, yet after adding $2730-P$ to each, the first sum stays in range and the second just leaves it.
+The second is **overflow detection**. The number $1365+1999=3364$ has exactly the same residue tuple as $634$. The five output channels alone cannot tell whether an addition passed $2730$. Nor is it enough to read only some channels of the two summands. For two summands below $2730$, the residues read decide whether the sum passes $2730$ if and only if the product of the channels read is at least $2730$ ([`overflow_is_readable_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.overflow_is_readable_iff)), that is, only when all five are read. The counterexample is concrete ([`partial_reading_misses_overflow`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.partial_reading_misses_overflow)). If the channels read have product $P<2730$, then $0$ and $P$ look the same on them, yet after adding $2730-P$ to each, the first sum stays in range and the second just leaves it.
 
-The third is **error detection**. Five channels are exactly enough, with nothing to spare. Drop any one of them and some two numbers become indistinguishable, because the residues modulo finitely many distinct primes separate $0,\dots,N-1$ if and only if the product of those primes is at least $N$ (frozen declaration [`bounded_integer_crt_complete_iff`](lean:D5/S3/Factorization/PrimePowers/BoundedIntegerCrtCompleteness.bounded_integer_crt_complete_iff) with all exponents equal to $1$). Change the residue on any one channel to another residue of that channel and the result is always the residue word of another valid number, because every combination of residues already belongs to some number. For general coprime moduli, the following frozen theorem gives the corresponding exact count and minimum distance. That theorem and the declaration just cited are both built on Mathlib. Their frozen records contain no axiom measurement, so the three standard axioms are only a permitted upper bound.
+The third is **error detection**. Five channels are exactly enough, with nothing to spare: drop any one of them and some two numbers become indistinguishable. In general, the residues for a family of positive moduli separate $0,\dots,N-1$ if and only if $N$ is at most their least common multiple ([`separates_iff_lcm`](lean:D5/S3/Arith/EuclideanDivision/ResidueWindows.separates_iff_lcm)). This bound can be replaced by the product of the moduli if and only if they are pairwise coprime ([`coprime_iff_window_is_product`](lean:D5/S3/Arith/EuclideanDivision/ResidueWindows.coprime_iff_window_is_product)). Powers of distinct primes are such a family ([`prime_power_window_iff`](lean:D5/S3/Arith/EuclideanDivision/ResidueWindows.prime_power_window_iff)), and the five primes are the case in which every exponent is $1$. On the other hand, change the residue on any one channel to another residue of that channel and the result is always the residue word of another valid number ([`single_change_is_a_word`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.single_change_is_a_word)), because every combination of residues already belongs to some number. For general coprime moduli, the following theorem gives the corresponding exact count and minimum distance. At the strict end the declarations cited in this section all use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official end records `propext`.
 
-::: {.theorem #thm-om-appd-crt-no-redundancy title="Blind Channels and Minimum Distance of a Full-Range Residue Code" lean="D5/S3/Arith/Coding/FullCRTBlindCountAndDistance.full_crt_blind_count_distance_and_detection_limit"}
-Let $n\ge1$, let $2\le m_0<m_1<\dots<m_{n-1}$ be pairwise coprime natural moduli, and let $M=\prod_{i<n}m_i$. For $0\le x<M$ write $w(x)=(x\bmod m_i)_{i<n}$ for its residue word. Then:
+::: {.theorem #thm-om-appd-crt-no-redundancy title="Blind Channels and Minimum Distance of a Full-Range Residue Code" lean="D5/S3/Arith/Coding/ResidueWordRedundancy.blind_selections_and_distance"}
+Let $m_0,m_1,\dots,m_{n-1}$ be pairwise coprime natural moduli with $M=\prod_{i<n}m_i>1$. For $0\le x<M$ write $w(x)=(x\bmod m_i)_{i<n}$ for its residue word. Then:
 
 1. among index subsets $A$ with $\prod_{i\in A}m_i<M$, the largest cardinality is exactly $n-1$;
 2. the minimum Hamming distance between residue words of distinct $x,y\in\{0,\dots,M-1\}$ is exactly $1$;
@@ -220,14 +226,14 @@ Let $n\ge1$, let $2\le m_0<m_1<\dots<m_{n-1}$ be pairwise coprime natural moduli
 4. there exist $0\le x<y<M$ such that $w(x)$ and $w(y)$ differ in exactly one coordinate.
 :::
 
-For our five primes, dropping channel $13$ leaves four channels whose product is only $210$, so $0$ and $210$ become indistinguishable. Meanwhile $0$ and $1365$ differ only on channel $2$: flip that one bit and $0$ becomes $1365$ without a trace. To detect errors, one must either restrict the range of numbers used or add another channel.
+Any selection of channels fails to separate the numbers in $\{0,\dots,M-1\}$ if and only if the product of the selected moduli is below $M$ ([`selection_is_blind_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.selection_is_blind_iff)). For our five primes, dropping channel $13$ leaves four channels whose product is only $210$, so $0$ and $210$ become indistinguishable. Meanwhile $0$ and $1365$ differ only on channel $2$: flip that one bit and $0$ becomes $1365$ without a trace. Suppose we accept a word only if it is the residue word of some number below $N$. Then some residue word is rejected if and only if $N$ is smaller than the product of all the moduli ([`every_word_passes_iff`](lean:D5/S3/Arith/Coding/ResidueWordRedundancy.every_word_passes_iff)). To detect errors, one must either restrict the range of numbers used or add another channel without enlarging the range.
 
 ## 21.6 Which Numbers Can Be Divided By {#sec-om-appd-crt-units}
 
-Division also proceeds channel by channel, provided the divisor is nonzero on every channel. Euler's totient counts such divisors. The frozen declaration cited for the formula below is likewise built on Mathlib. Its row has no axiom record, so the three standard axioms are only a permitted upper bound, and it is not counted as axiom-free.
+Division also proceeds channel by channel, provided the divisor is nonzero on every channel. Euler's totient counts such divisors: $\varphi(n)$ is the number of $k$ among $0,1,\dots,n-1$ that are coprime to $n$ ([`totient_counts_coprime_numbers`](lean:D5/S3/Factorization/PrimeExponents/SquarefreeTotient.totient_counts_coprime_numbers)). When $n$ is squarefree, it is the product of the numbers of nonzero residues on the prime channels, and only then. At the strict end this declaration and the one cited for the theorem below use only `OmegaInit` and `OmegaMath` and record the axioms `[]`; the official end records `propext`.
 
-::: {.theorem #thm-om-appd-squarefree-totient title="Euler's Totient of a Squarefree Number" lean="D5/S3/PrimeGaps/SieveCoefficients.totient_eq_prod_sub_one_of_squarefree"}
-Let $d$ be a squarefree natural number. Then
+::: {.theorem #thm-om-appd-squarefree-totient title="Euler's Totient of a Squarefree Number" lean="D5/S3/Factorization/PrimeExponents/SquarefreeTotient.squarefree_iff_totient_is_product"}
+A positive integer $d$ is squarefree if and only if
 
 $$
 \varphi(d)=\prod_{\substack{p\text{ prime}\\p\mid d}}(p-1).
@@ -235,7 +241,7 @@ $$
 :::
 
 ::: {.proof}
-In general $\varphi(d)\prod_{p\mid d}p=d\prod_{p\mid d}(p-1)$. When $d$ is squarefree, $d=\prod_{p\mid d}p$, and cancelling $d$ gives the formula. The full proof is checked by the Lean kernel.
+In general $\varphi(d)\prod_{p\mid d}p=d\prod_{p\mid d}(p-1)$. The factor $\prod_{p\mid d}(p-1)$ on the right is not zero, so $\varphi(d)$ equals it if and only if $d=\prod_{p\mid d}p$, that is, if and only if $d$ is squarefree. The full proof is checked by the Lean kernel.
 :::
 
 For $d=2730$ this gives $\varphi(2730)=1\cdot2\cdot4\cdot6\cdot12=576$ (`by direct algebraic derivation`). In terms of channels, by [@ex-om-appd-crt-ring-iso] an element is invertible exactly when its five residues are all nonzero, and channel $p$ has exactly $p-1$ nonzero residues.
@@ -323,7 +329,7 @@ For a nonzero integer $n$ and $p\in\mathcal P$, channel $p$ reads $0$ exactly wh
 - $n=2$ and $n=2732=2^2\cdot683$: they differ by $2730$ and share the residue tuple $(0,2,2,2,2)$, yet $\lvert2\rvert_2=\tfrac12$ while $\lvert2732\rvert_2=\tfrac14$. The window shows whether $2$ divides $n$, but not to what order.
 - $n=31$: the residue tuple $(1,1,1,3,5)$ has no zero entry and all five norms equal $1$. The factor $\lvert31\rvert_{31}=\tfrac1{31}$ that actually balances $31$ lies outside the window.
 
-The boundary of the window can be stated exactly. With $m=2730$, [@thm-om-appd-remainder-readout] says that, for a positive integer $d$, the residue of a natural number $n$ modulo $2730$ alone can decide whether $d$ divides $n$ if and only if $d\mid2730$. The five residues and the residue modulo $2730$ also determine each other ([@ex-om-appd-crt-ring-iso], `by direct algebraic derivation`). So the five residues alone can decide whether $d\mid n$ under the same condition, if and only if $d\mid2730$ (combining the two steps is `by direct algebraic derivation`). They reveal whether $2\mid n$ and whether $42\mid n$, but not whether $4\mid n$ or $31\mid n$.
+The boundary of the window can be stated exactly. With $m=2730$, [@thm-om-appd-remainder-readout] says that, for a positive integer $d$, the residue of a natural number $n$ modulo $2730$ alone can decide whether $d$ divides $n$ if and only if $d\mid2730$. The five residues and the residue modulo $2730$ also determine each other ([@ex-om-appd-crt-ring-iso]). So the five residues alone can decide whether $d\mid n$ under the same condition, if and only if $d\mid2730$ (combining the two steps is `by direct algebraic derivation`). They reveal whether $2\mid n$ and whether $42\mid n$, but not whether $4\mid n$ or $31\mid n$.
 
 ::: {.remark #rem-om-appd-adelic-window title="Where the Finite Case Ends and the Adelic Statement Begins"}
 Let $\widehat{\mathbb Z}=\prod_p\mathbb Z_{(p)}^\wedge$ be the product, over all primes $p$, of the rings of $p$-adic integers $\mathbb Z_{(p)}^\wedge$. A standard fact (`literature result`) gives $\widehat{\mathbb Z}/2730\widehat{\mathbb Z}\cong\mathbb Z/2730\mathbb Z$, which [@ex-om-appd-crt-ring-iso] then splits into five finite fields. In this sense the five-channel ring is one finite quotient of the ring of finite integral adeles.
