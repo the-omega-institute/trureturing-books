@@ -11,7 +11,7 @@ The function $M$ is defined below by a unit-width problem and is infinite at $e\
 
 ### The unit-width problem
 
-On $[0,\ell]$ let $x,y\ge0$ be $1$-Lipschitz and vanish at the endpoints. Require $P'=x-y$, $P(0)=P(\ell)=0$ and $|P|\le1/2$. Take the closure of the possible pairs
+On $[0,\ell]$, for any length $\ell>0$, let $x,y\ge0$ be $1$-Lipschitz and vanish at the endpoints. Require $P'=x-y$, $P(0)=P(\ell)=0$ and $|P|\le1/2$. Take the closure of the possible pairs
 $$
  (e,\mu)=\left(\ell^{-1}\int_0^\ell(x^2-y^2),\ \ell^{-1}\int_0^\ell x\right).
 $$
@@ -52,15 +52,15 @@ The finite-duration estimate gives $M(e)\ge j(2j+4/3)^2$ with $3j^2+(4/3)j=e$. A
 $$
  M(e)=\frac43 e+\frac34 e^2+O(e^3).
 $$
-The transition value consequently satisfies $\kappa_c=128A\rho/9+9/(4AT)+O((AT\cdot A^2\rho T)^{-1})$ as $A^2\rho T\to\infty$. For the normalized example $A=T=\rho=1$, the transition satisfies $16.05<\kappa_c<16.49$. For the upper bound use $b=541/1000$ and a shared return height $c=47/500$. After the positive phase lower both deficits from $b$ to $c$, then ramp $x$ down to zero while $y=c$. Hold $y=c$ until the remaining return followed by the reverse ramps has area one. The return has squared loss $c+c^3/3$, total cycle duration $2(b+1)+c^{-1}-c$, and single mass $(b+1)^2$. Centering connectors and an idle interval give the witness. The replay checks those two strict inequalities and the exact-clock inverse on repeated cells.
+The transition value consequently satisfies $\kappa_c=128A\rho/9+9/(4AT)+O((AT\cdot A^2\rho T)^{-1})$ as $A^2\rho T\to\infty$. For the normalized example $A=T=\rho=1$, the transition satisfies $16.05<\kappa_c<16.49$. For the upper bound use $b=541/1000$ and a shared return height $c=47/500$. After the positive phase lower both deficits from $b$ to $c$, then ramp $x$ down to zero while $y=c$. Hold $y=c$ until the remaining return followed by the reverse ramps has area one. The return has squared loss $c+c^3/3$, total cycle duration $2(b+1)+c^{-1}-c$, and single mass $(b+1)^2$. Centering connectors and an idle interval give the witness. [Rational arithmetic](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-bracket.py) checks the numerical inequality at each end. At $2/e=16.05$ the lower bound $j(2j+4/3)^2$ exceeds $\sqrt e/2$. At $2/e=16.49$ the centered cell with idle time has mass rate below $\sqrt e/2$. The [clock replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-clock.py) takes $A=T=1$, $\kappa=16.49$ and $h=\Delta=v^3$. For $v=10^{-8},10^{-10},10^{-12}$ it proves with rational intervals and elementary estimates that repetitions of the centered cell give two speed profiles that meet the length, clock and acceleration constraints exactly, with $T(V-v)/v^2<1/2$. The six replay programs linked from this section through the small-parameter transition are described in the [replay note](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control.md).
 
 ### Sharper bounds for the transition {#ou-rh-waist-critical-clock-certified-bounds}
 
-For $A=T=\rho=1$ the transition satisfies $16.41229<\kappa_c<16.4809$. Both endpoints are certified in rational arithmetic. The lower bound uses a variable truncation height and the mass missed below a positive floor.
+For $A=T=\rho=1$ the transition satisfies $16.41229<\kappa_c<16.4809$. The numerical inequalities at both endpoints are certified in [rational arithmetic](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-bounds.py). The lower bound uses a variable truncation height and the mass missed below a positive floor.
 
 #### A floor and a superlevel truncation
 
-Fix $B>0$ and $c>0$. On a centered cell, write $s=(x-c)_+$ and apply the superlevel truncation to $s$ with discarded component area threshold $B^2$ in place of one. Call the result $r_s$ and set $r=c+r_s$. For a cell of duration $\ell$, let $j=\ell^{-1}\int(s-r_s)$ and $k=\ell^{-1}\int(c-x)_+$. Let $d=\ell^{-1}\sum_J d_J$, where $d_J$ is the assigned level measure of a plateau in the truncation proof. Then
+Fix $B>0$ and $c>0$. On a centered cell, write $s=(x-c)_+$ and apply to $s$ the superlevel truncation from the [proof of the sharp strip inequality](appendix-a-native-rh-route-retiming.md#ou-rh-waist-acceleration-spatial-coefficient) with discarded component area threshold $B^2$ in place of one. Call the result $r_s$ and set $r=c+r_s$. For a cell of duration $\ell$, let $j=\ell^{-1}\int(s-r_s)$ and $k=\ell^{-1}\int(c-x)_+$. Let $d=\ell^{-1}\sum_J d_J$, where $d_J$ is the assigned level measure of a plateau in the truncation proof. Then
 $$
  \mu\ge j+2B d+B^2d^2/j+c-k,\qquad
  k\le c(1-2j/B-2d),\qquad
@@ -74,7 +74,7 @@ $$
  2-2\lambda B-2\eta c-2\lambda B^2 z,\quad
  c+\lambda-\eta+2u .
 $$
-Indeed the three coefficients multiply $j,d,k$, all nonnegative. For the lower endpoint take $B=104463/100000$, $c=48548/10^6$, $z=39996/10^5$, $u=4367811/10^8$, $\lambda=[1-c(c+2u)]/[B+c+B^2z]$ and $\eta=c+\lambda+2u$. The resulting bound is strictly below $e=200000/1641229$ at every $\mu\le\sqrt e/2$. For the upper endpoint use the shared-height return from the periodic construction with $b=53583/10^5$ and $c=9465/10^5$. Its mass, gain and time are $m=(b+1)^2$, $G=2b+2/3-c-c^3/3$ and $L=2(b+1)-c+c^{-1}$. At $e=20000/164809$ one has $G/L>e$ and $4em^2<G^2$. Centering and idle dilution give strict improvement over the near-rest cap. The replay verifies all inequalities without floating-point comparisons.
+Indeed the three coefficients multiply $j,d,k$, all nonnegative. For the lower endpoint take $B=104463/100000$, $c=48548/10^6$, $z=39996/10^5$, $u=4367811/10^8$, $\lambda=[1-c(c+2u)]/[B+c+B^2z]$ and $\eta=c+\lambda+2u$. The resulting bound is strictly below $e=200000/1641229$ at every $\mu\le\sqrt e/2$. For the upper endpoint use the shared-height return from the periodic construction with $b=53583/10^5$ and $c=9465/10^5$. Its mass, gain and time are $m=(b+1)^2$, $G=2b+2/3-c-c^3/3$ and $L=2(b+1)-c+c^{-1}$. At $e=20000/164809$ one has $G/L>e$ and $4em^2<G^2$. Centering and idle dilution give strict improvement over the near-rest cap. The [replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-bounds.py) verifies all these numerical inequalities in exact fractions, and checks the three estimates above on five explicit cycles.
 
 #### Finite-state certificates
 
@@ -96,7 +96,7 @@ $$
 $$
 This estimate uses fixed-length blocks of a repeated cycle and is independent of the original cycle period. Taking $\delta=\tau^2$ and $H\asymp\tau^{-1/2}$ gives convergence.
 
-To remove the height bound, any cell competitive with idle for $\lambda>0$ has mean mass $\mu\le1/\lambda$, since its gain rate is at most one. Clip $U=x+y$ to $2R$ at fixed $x-y$. This preserves nonnegativity and the slope bound because $|U'|+|(x-y)'|\le2$ and $|x-y|\le\sqrt2$. The mass decreases and the gain changes by at most $\mu/R$, by integrating against the bounded primitive on the set $U>2R$. Consequently the unrestricted support function is at most $C_{2R}+1/(\lambda R)$. Each graph certificate yields $M(e)\ge [e-C_{2R}-1/(\lambda R)]/\lambda$. These lower bounds converge to $M(e)$ at every interior gain rate by taking a supporting slope of the convex function $M$, using its positive reciprocal as $\lambda$, and refining before removing the height cutoff. The replay checks the finite rational certificate on a coarse graph.
+To remove the height bound, any cell competitive with idle for $\lambda>0$ has mean mass $\mu\le1/\lambda$, since its gain rate is at most one. Clip $U=x+y$ to $2R$ at fixed $x-y$. This preserves nonnegativity and the slope bound because $|U'|+|(x-y)'|\le2$ and $|x-y|\le\sqrt2$. The mass decreases and the gain changes by at most $\mu/R$, by integrating against the bounded primitive on the set $U>2R$. Consequently the unrestricted support function is at most $C_{2R}+1/(\lambda R)$. Each graph certificate yields $M(e)\ge [e-C_{2R}-1/(\lambda R)]/\lambda$. These lower bounds converge to $M(e)$ at every interior gain rate by taking a supporting slope of the convex function $M$, using its positive reciprocal as $\lambda$, and refining before removing the height cutoff. The [replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-graph.py) takes $\delta=1/80$, $\tau=19/800$, $2R=5/2$ and $\lambda=9/4$. It checks a rational potential certificate edge by edge on a graph with $418241$ vertices and $7524319$ edges, which gives $M(e)\ge(4/9)(e-37679/57600)$. This bound is positive only for $e>37679/57600\approx0.654$. It is weaker than $4e/3$ throughout and far weaker than the exact frontier of the next section. It only illustrates the certificate format.
 
 ### The exact periodic frontier {#ou-rh-waist-critical-clock-exact-transition}
 
@@ -112,11 +112,11 @@ $$
  \kappa_c=\frac{2(3-c_*)}{c_*(c_*^2-3c_*+4)},\qquad
  73c_*^5-584c_*^4+1770c_*^3-2444c_*^2+1357c_*-108=0 .
 $$
-Here $0.09465031532071563963<c_*<0.09465031532071563964$. Exact rational evaluation gives $16.48083314679054794<\kappa_c<16.48083314679054796$.
+Here $0.09465031532071563963<c_*<0.09465031532071563964$. [Exact rational evaluation](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-frontier.py) gives $16.48083314679054794<\kappa_c<16.48083314679054796$.
 
 #### Minimizing the second deficit
 
-Shift the primitive to the strip $0\le P\le1$. Fix a periodic first deficit $x$ with nonnegative values and unit Lipschitz bound. Minimize $\int(x-P')^2$ over periodic $H^1$ primitives in the strip. A minimizer exists by weak compactness in $H^1$, uniform compactness on the period, and lower semicontinuity. Put $y=x-P'$. Upward variations where $P<1$ give distributional $y'\ge0$. Downward variations where $P>0$ give $y'\le0$. Consequently $y$ is constant on each interior strip interval. At a lower contact its one-sided limits satisfy $y_-\ge x\ge y_+$ because $P$ has a local minimum. Local monotonicity of $y$ gives the reverse order, so both limits equal $x$. At upper contacts the signs reverse and give the same equality. Thus $y$ is continuous and equals $x$ on contacts. Within each gap it is constant, and between two times the first and last intervening contacts transfer the Lipschitz bound of $x$ to $y$. It is nonnegative because each constant equals its contact values, or equals the mean of $x$ if the whole period has no contacts. This replacement reduces $\int y^2$ at fixed $x$ and preserves the constraints used for the estimate. The period is considered on a circle in this argument, so the replacing $y$ may start at any common periodic value.
+Shift the primitive to the strip $0\le P\le1$. Fix a periodic first deficit $x$ with nonnegative values and unit Lipschitz bound. Minimize $\int(x-P')^2$ over periodic $H^1$ primitives in the strip. A minimizer exists by weak compactness in $H^1$, uniform compactness on the period, and lower semicontinuity. Put $y=x-P'$. Upward variations where $P<1$ give distributional $y'\ge0$. Downward variations where $P>0$ give $y'\le0$. Consequently $y$ is constant on each interior strip interval. At a lower contact its one-sided limits satisfy $y_-\ge x\ge y_+$ because $P$ has a local minimum. Local monotonicity of $y$ gives the reverse order, so both limits equal $x$. At upper contacts the signs reverse and give the same equality. Thus $y$ is continuous and equals $x$ on contacts. Within each gap it is constant, and between two times the first and last intervening contacts transfer the Lipschitz bound of $x$ to $y$. It is nonnegative because each constant equals its contact values, or equals the mean of $x$ if the whole period has no contacts. This replacement does not increase $\int y^2$ at fixed $x$ and preserves the constraints used for the estimate. The period is considered on a circle in this argument, so the replacing $y$ may start at any common periodic value.
 
 #### The global support bound
 
@@ -141,7 +141,7 @@ $$
  =2\int\Psi(y)P'
  =2\left(\sum_{\rm up}\Psi(r)-\sum_{\rm down}\Psi(r)\right).
 $$
-The two kinds of full crossings have matching finite counts because each traverses the unit strip with bounded derivative. A same-edge interval contributes zero to the last integral. Combining the bounds leaves at most $\sup(A-\Psi)+\sup(D+\Psi)$ per pair of full crossings.
+The two kinds of full crossings alternate around the circle, so their counts agree. The counts are finite because each crossing traverses the unit strip with bounded derivative. A same-edge interval contributes zero to the last integral. Combining the bounds leaves at most $\sup(A-\Psi)+\sup(D+\Psi)$ per pair of full crossings.
 
 Up to $R$, $A-\Psi$ is a concave quadratic with maximizer $(1-s)/\lambda-1=b$. Above $R$ its slope is $2\lambda(b-R)\le0$. For $r\le1$, $D+\Psi=-r-r^3/3+sr-s/r$ is strictly concave with maximizer $\sqrt{s}=c$. If $R=b\ge1$, its derivative on $[1,R]$ is $-2-2\lambda+2\lambda r+2s\le-4\lambda<0$, and remains constant above $R$. If $R=1$, its slope above one is $-2+2s<0$. The maxima sum to $G-\lambda m-sL=0$. This gives the global bound $e-\lambda\mu\le s$. The shared-height return has equality because its positive and negative parts are the unit-slope excursions used in the estimates and its contact ramps have unit slope. For centered cells, use a one-sided tent to reach the lower edge, ramp both deficits together to $c$, and repeat the cycle. Undo the ramp and use the opposite tent to return to the strip center. The fixed connector costs vanish in the average, giving $M(G/L)=m/L$.
 
@@ -171,7 +171,7 @@ $$
  x=d_c-\frac12 d_c^2+\frac58 d_c^3+O(d_c^4),\qquad
  d_c=x+\frac12 x^2-\frac18 x^3+O(x^4).
 $$
-The inverse is analytic at zero because the first map has derivative one there. Finally $AT\kappa_c=2/(1-d_c)$ gives the claimed coefficients. The expansion concerns the parameter of the limiting cap frontier.
+The inverse is analytic at zero because the first map has derivative one there. Finally $AT\kappa_c=2/(1-d_c)$ gives the claimed coefficients. The expansion concerns the parameter of the limiting cap frontier. A [replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-asymptotics.py) checks the two-sided bounds and the expansion coefficients.
 
 ### Optimal additive clock with its direct reading fixed
 
