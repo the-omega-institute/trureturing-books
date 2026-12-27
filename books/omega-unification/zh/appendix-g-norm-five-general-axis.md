@@ -980,4 +980,4 @@ $$
 
 六字母的树结构属于 Lubotzky、Phillips、Sarnak 的范数素数四元数方法，见 [*Ramanujan graphs*](https://doi.org/10.1007/BF02126799)。这里已给出所需的范数五分解证明，不使用该文的谱隙结论。二次序的适当理想类只用于保证周期存在；模二归一化、幂的长度与固定深度计数均在本页证明。
 
-[早先的普通理想类阶结果](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-prime-axis-class-order)针对 $p\nmid D$ 的完整素数壳层；这里固定六字母及实奇虚偶的旋量，必须使用 $m$。原坐标轴解码见 [PR #7037](https://github.com/the-omega-institute/trureturing-books/pull/7037)，一般稳定子与图计数的出处见 [#6171 的算术推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7394089778)。本页补全理想周期到 $(c,\ell)=(h,m)$ 的桥梁及其全部证明依赖。
+[早先的普通理想类阶结果](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-prime-axis-class-order)针对 $p\nmid D$ 的完整素数壳层；这里固定六字母及实奇虚偶的旋量，必须使用 $m$。原坐标轴解码见 [坐标轴的尾字分类](appendix-g-finite-clock-calibration.md#ou-norm-five-hopf-word-fibers)，一般轴的稳定子与图计数见本页的[稳定条件](#ou-general-axis-necessity)和[分母图](#ou-general-axis-denominator-graph)。本页补全理想周期到 $(c,\ell)=(h,m)$ 的桥梁及其全部证明依赖。
