@@ -87,6 +87,33 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 **只读擦除后的项会丢失类型信息。** [擦除定理](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)给出同一棵 $S\,K\,K$ 语法树的三种标注。对任意 $A$ 和 $\Gamma$，项 $I(A)=S[A,A\to A,A]\,K[A,A\to A]\,K[A,A]$ 通过类型 $A\to A$ 的检查。项 $I(A\to A)$ 通过类型 $(A\to A)\to(A\to A)$ 的检查。只把 $I(A)$ 末尾的 $K$ 改成 $K[A,A\to A]$，检查器便拒绝该项。对任何只接收擦除语法树的观察函数，这三种标注都给出相同结果。字网络若要保留类型或推导证据，仍需证明编码、模拟和读出（`OPEN`）。
 
+<a id="ch38-typed-sk-codec"></a>
+**带标注检查器的精确位串接口。** 输入先编码有限上下文，再按后缀顺序编码项。每个标记有三位头。原子和变量携带以零结束的一元自然数，因此位串可以表示索引 `4096`。解析器还原全部标注，并要求恰有一个上下文和一个项。结果码 `00` 表示语法畸形，`01` 表示类型检查拒绝，`1` 后接完整的后缀类型表示接受。[精确结果解码](lean:D5/S0/Rewriting/TypedSKCodec.decodeResult_exact) 恰在读到对应的规范位串时还原该结果。
+
+::: {.theorem #thm-ch38-typed-sk-codec title="后缀检查与带标注类型推断一致" lean="D5/S0/Rewriting/TypedSKCodec.checkInput_encodeInput"}
+给定任意有限上下文 $\Gamma$ 和带标注项 $t$，检查其编码输入时，若类型推断给出 $A$，则返回携带 $A$ 的 `accepted`，若推断失败，则返回 `rejected`。
+:::
+
+::: {.proof}
+[精确输入解码](lean:D5/S0/Rewriting/TypedSKCodec.decodeInput_exact) 恰在整段输入是 $(\Gamma,t)$ 的规范编码时还原这对值。检查器读取有限的后缀指令表。变量按完整索引查阅 $\Gamma$，带标注组合子压入实例化类型。应用取出参数类型和函数类型，核对参数是否等于函数的定义域，再压入陪域。对带标注项作结构归纳可得与类型推断相同的结果，成功时恰在原栈上压入一个类型。完整证明由 Lean 内核检查。
+:::
+
+取 $A$ 为首个原子类型且 $\Gamma$ 为空，检查器接受上述两个恒等项的标注，分别给出类型 $A\to A$ 和 $(A\to A)\to(A\to A)$。同一棵树的错误标注、单个原子假设下的自应用、空上下文中索引为 `4096` 的变量均被拒绝，其结果编码都是 `01`。截断的头 `11` 得到语法畸形结果，编码为 `00`。编码和有限指令求值器给出固定字带检查器的输入与结果规格。实际字带执行、总停机及控制状态上限仍为 `OPEN`。
+
+<a id="ch38-typed-sk-normalization"></a>
+
+**先选根，再选函数侧，最后选实参侧。** 对带标注的项用这一次序[选择一个归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_sound)。若根有完整的 $K$ 或 $S$ 红式，立即收缩。否则先查函数，函数无步时再查实参，变量作头的应用也可进入实参。没有选定后继，[等价于不存在任何允许的上下文归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_none_iff)。
+
+::: {.theorem #thm-ch38-typed-sk-normalization title="确定性归约到同型正规形" lean="D5/S0/Rewriting/TypedSKNormalization.terminates"}
+在任意有限上下文 $\Gamma$ 中，若带标注的项 $t$ 有类型 $A$，上述策略经有限个选定步骤到达无后继的 $u$，且 $u$ 在 $\Gamma$ 中仍有类型 $A$。步数可以为零，例如上下文中已有类型的变量。
+:::
+
+::: proof
+在原子类型处，可约性就是完整上下文归约关系下的可达性（accessibility），即每个一步后继也递归地具有该性质。在函数类型处，可约性要求对每个可约实参作应用后，所得项在结果类型上仍可约。按类型归纳可证，可约项具有可达性，且若一个中性项的所有一步归约项均可约，则该中性项可约。对具有可达性的实参归纳可证带标注的 K 和 S 均可约。再按定型推导归纳，得到整个项可约。沿可达性证明跟随选定的后继，并逐步保类型，便得到一条通往无后继项的有限路径。完整证明由 Lean 内核检查。
+:::
+
+[每个选定的后继都保类型](lean:D5/S0/Rewriting/TypedSKNormalization.step_preserves)。这个结论用于检验实际求值器是否执行相同的策略。逐步字带对应、整带读回与从执行证据验收指定证明仍需各自的证明。
+
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。能读整带或单独证书的类型编译器，仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
@@ -149,6 +176,16 @@ $$
 
 三种短运行可以检查这些边界。空带上写入码 `2` 后左移，得到显式右表 `[0,2]`。停机指令交回本拍开始时的带。若右表为 `[1,4]`，且合法状态在读到 `1` 时写回 `1` 并右移，第一拍成功推进。第二拍扫描到非法码 `4` 后返回符号故障。
 
+<a id="ch38-bitag-same-axis-controller"></a>
+
+**同轴换码给出另一种 24 行实现。** 把四位原码 $n=u+4v$ 写成 $E(n)=u+64v$，其中 $0\le u,v<4$。这把两个数位放在轴 0 的低半和高半。扫描记号保留原码。输入为 $E(q)$ 和记号 $s$，输出为 $E(q')$ 和 $E(o)$。[同轴查找](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.lookup_correct) 对固定六态表的 24 行逐一给这两个完整字。真停机行 $q=5,s=0$ 给 $(0,193)$，逆码还原 $(0,13)$。
+
+[部分逆码](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.decode_eq_some_iff) 恰好接收 $E$ 的 16 个合法字。两个[独立转换器](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_circuits) 各用一次 $T_{01}$。原码 $0,4$ 在输入轴 0 相同而换码后不同，换码的两字在输入轴 1 相同而逆码后不同，因此[任一独立转换都至少跨轴一次](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisRecoding.codec_requires_exchange)。共用门只计一次，字面量深度为零。同轴查找用 364 次复合、241 次换半、零次交换，深度 44。原码入口和两个原码出口的直接串接用 376 次复合、250 次换半、三次交换，深度 54。三次是此串接的上界。
+
+两个独立转换各用四次复合、三次换半、一次跨轴交换，门深均为 5。边界算例为 $E(0)=0$、$E(3)=3$、$E(4)=64$、$E(13)=193$、$E(15)=195$。编码器的输入只允许小于 16 的索引。将算术公式外推至 16 得到 256，会被部分逆码拒绝。
+
+固定核心使用八种常量字（四种数字字、四种平移字）。直连含转换器，常量共九种。按逐行调度，保留状态低位、高位和记号的十个指示量、四个数字累加器、当前行标志和当前格掩码。每次更新先写结果、再释放末次读取的操作数，额外至多需要两枚结果字。核心和直连的峰值均为 18 字，计入保留的输出，输入及固定常量另列。上述计数针对这一显式调度。原表占 48 字，电路连线、调度和扩展带的存储另行计量。
+
 <a id="ch38-bitag-circuit-tick"></a>
 
 **把原码控制电路接回同一字带。** [逐拍等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitTick_eq_tick) 对任意带配置成立。执行先查状态，再查扫描格。两者合法时，由一次共享交换的原码电路发出下一状态和操作两个完整字，再用原指令解码及带更新函数。若状态字为 6 且扫描字为 4，先报状态故障。状态字为 0 而扫描字为 4 时，报记号故障。状态字为 5 且扫描字为空白时，返回真停机并原样保留两侧带。
@@ -161,9 +198,27 @@ $$
 
 **默认的二值前缀读出在停机时丢失信息。** [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9)给出六态四记号参照机。它唯一的停机发生在 $u_6$ 读到空白时，决定位为 `true`。从读写头开始读取连续二值记号，故[每次停机的决定位和前缀](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt)组成同一个二元组 `(true, [])`。例如，从 $u_6$ 开始读空白，若右表在空白后分别取两个不同的二值记号，停机带不同，默认读出却相同。
 
-**非终止产生式段为空时，装载遇到了边界。** 只设一个字母 $a_1$、一个终止标签 $e_h$，间隔块数为零。按[源系统的规则，Neary 与 Woods 定义 2.2–2.3](https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf#page=6)，bi-tag 数据字 $e_h a_1$ 立即停机。字母仍有规则 $P(a_1)=a_1$，[双侧装载器](lean:D5/S0/Computability/WordNetwork/Simulation.load_scans_data)将读头置于数据编码首部，此例省去非终止标签的产生式段。用 $c$ 表示空白、$\delta$ 表示分隔符，左侧从远到近是 $cgb\,\delta^7g^2\delta^9g^2\delta^4$，从头下起的右侧是 $b^{21}\delta b^3\delta b$。从位置 $0$ 和状态 $u_1$ 开始，按表 11 移动 960 次后，头在位置 $-28$，状态仍是 $u_1$。左边全是空白，此后每步写分隔符、左移并保持 $u_1$，因此[该输入在任意有限燃料下都没有停机观察](lean:D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.result)。这个边界属于上述装载约定。在指定输入域上建立 bi-tag 步对应，以及从停机带提取 bi-tag 结果，仍是 `OPEN`。
+**非终止产生式段为空时，装载遇到了边界。** 只设一个字母 $a_1$、一个终止标签 $e_h$，间隔块数为零。按[源系统的规则，Neary 与 Woods 定义 2.2–2.3](https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf#page=6)，bi-tag 数据字 $e_h a_1$ 立即停机。字母仍有规则 $P(a_1)=a_1$，[双侧装载器](lean:D5/S0/Computability/WordNetwork/Simulation.load_scans_data)将读头置于数据编码首部，此例省去非终止标签的产生式段。用 $c$ 表示空白、$\delta$ 表示分隔符，左侧从远到近是 $cgb\,\delta^7g^2\delta^9g^2\delta^4$，从头下起的右侧是 $b^{21}\delta b^3\delta b$。从位置 $0$ 和状态 $u_1$ 开始，按表 11 移动 960 次后，头在位置 $-28$，状态仍是 $u_1$。左边全是空白，此后每步写分隔符、左移并保持 $u_1$，因此[该输入在任意有限燃料下都没有停机观察](lean:D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.result)。这个边界属于上述装载约定。允许域上的宏步及停机对应仍为 `OPEN`。
 
+<a id="ch38-bitag-loading-domain"></a>
 
+**把源步和可装载的输入域写清。** 数据字至少含一个字母和恰好一个标签。[源步](lean:D5/S0/Computability/WordNetwork/BiTagSource.source_step_spec)把队首字母移到末尾。若队首是非终止标签，则移去它和随后的字母，按产生表把一或两个字母及新标签添到尾部。若队首是终止标签，则返回当前数据字。继续步保留同一产生表及间隔参数。
+
+[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块。数据字编码从读头所在格开始向右排列，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。宏步恢复和停机读回仍待证明。
+
+<a id="ch38-bitag-terminal-readout"></a>
+
+**从完整带读有分隔的终态。** 字母和标签的编号均从零开始，字母数为 $q$，标签数 $h>0$。[字母解码](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.readLetter_length)可从长度 $8i+3$ 的零串或加长的 $8qh+8i+5$ 零串读回字母 $i$。两种零串表示同一个字母。
+
+[终态解码定理](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.decode_terminal)适用以下布局。读头扫到空白。从右带远端向读头扫描，跳过最外侧的空白，先读三个零和一个分隔符。接着依次读取零串。沿扫描方向，每个字母零串之后都有一个分隔符。两个相邻分隔符右侧的正长度零串标记载荷的起点。对这个布局，解码结果是终止标签 $h-1$ 和按原顺序排列的字母。
+
+[观察等价](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff)让字带机从参考配置的编码出发。在每个固定燃料预算下，参考机以 `true` 停机且其停机带解码为指定载荷，当且仅当字带机以 `true` 停机且其停机带解码为同一载荷。上述布局保证能解码。要证明所有允许输入的源停机都到达该布局，仍需宏步和停机对应。
+
+<a id="ch38-bitag-universal-inputs"></a>
+
+**顺时针指令表与固定部分求值器。** 非终止状态的顺时针指令用一个或两个字母替换头下字母。原环还有别的字母时，读头移到原来的顺时针后继。原环只有一个字母时，下一次扫描第一个新写字母。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
+
+[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
