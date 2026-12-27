@@ -135,7 +135,7 @@ $$
 ### 38.63.3.2 十通道零浮点核验总表、文献归属、四层认识论封账与开放概率复杂性前沿 {#sec-ch38-63-3-2}
 
 ::: {.example #ex-ch38-pnp-as-probability-ten-channel-audit title="指数针尖采样盲区、1 + 6 步条件概率正性自归约链、二阶全同伪分布崩塌与 448 / 512 = 7 / 8（Chair7）PCP 局部核验鸿沟的十通道零浮点核验总表（手工推导 / NUM）"}
-本节全部十项跨尺度针尖测度、步长轮询计数、条件概率翻倍轨迹、一至三阶边缘—联合概率矩与 `512` 次 `(状态, 子句)` `Chair7` 抽检账本均由零浮点精确有理数与整数算术核实（`手工推导` / `NUM`）：
+本节全部十项跨尺度针尖测度、步长轮询计数、条件概率翻倍轨迹、一至三阶边缘—联合概率矩与 `512` 次 `(状态, 子句)` `Chair7` 抽检账本均由零浮点精确有理数与整数算术核实（`手工推导` / `NUM`）；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s63-num-audit.py)按本页的定义逐条重算本节的有限陈述，[重算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md)列出对照范围与未核实的部分：
 
 | 核验通道 | 显式有限事件、采样序列或约束系统定义（定义域 $\Omega_{64}$ 或 $\Omega_{64^K}$） | 零浮点精确核验结果 |
 | :--- | :--- | :--- |

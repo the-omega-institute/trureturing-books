@@ -25,7 +25,8 @@
               κ = (1 + T_n)/2 (example ex-ch05-rational-harmonic-stepping, computed); beat 20 =
               (91004468168113, −28515500892816)/5²⁰ with squared norm 1 (computed here with BigInt, and again by the cubic
               heap step x_{n+1} x̄_n x_{n+1}) ..... OmegaCayleyRotation.heap_norm_preserved (LEAN, signed spinors) and
-              QuaternionHeapRecurrence.normSq_and_chebyshev (LEAN, classical real quaternions).
+              RingReflectionChebyshev.reflection_iff_chebyshev (LEAN, quaternions over any commutative ring; the
+              narration names the rational and the real case).
      pi       t ↦ exp(tX), the continuous-ray classification φ(exp tX) = cos²(t√(h(X,X)/2)), h(X,X) = 2π²/T²
               ..... RoundTripPeriodMetric.comparison_classification_of_continuous_rays (LEAN, classical side); six norm-5
               axes and caps 2⟨x, axisᵢ⟩² > 5 ..... RationalSixAxisCover.rational_six_axis_open_cover (LEAN, classical
@@ -47,7 +48,7 @@ const RW_LEAN = {
   half: [RW_P + 'OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half', 'dual_chart_denom_ge_half'],
   addot: [RW_P + 'OmegaCayleyRotation.ad_dot', 'ad_dot'],
   heap: [RW_P + 'OmegaCayleyRotation.heap_norm_preserved', 'heap_norm_preserved'],
-  cheb: ['D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev', 'normSq_and_chebyshev'],
+  cheb: ['D5/S3/Quantum/Algebra/Comparison/RingReflectionChebyshev.reflection_iff_chebyshev', 'reflection_iff_chebyshev'],
   rays: ['D5/S3/Quantum/Algebra/Comparison/RoundTripPeriodMetric.comparison_classification_of_continuous_rays', 'comparison_classification_of_continuous_rays'],
   six: ['D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover', 'rational_six_axis_open_cover']
 };
@@ -586,7 +587,7 @@ SCENES.beats = S => {
   txt(`${neg(p[1])} ) / 5${sup(n20)}`, 1005, 735, { size: 24, fam: F.mono, w: 700, c: C.cyan, a: b3 });
   rich([['|xₙ|² = ', C.white], ['1/1', C.now]], 1530, 700, { size: 30, a: b3 });
   leanChip(1005, 790, 'heap', a * Q(S, 3, 'Lean checks', 0.6), { size: 18 });
-  leanChip(1395, 790, 'cheb', a * Q(S, 3, 'classical side', 0.6), { size: 18 });
+  leanChip(1395, 790, 'cheb', a * Q(S, 3, 'over the rationals', 0.6), { size: 18 });
 };
 
 /* ======================================================================= */

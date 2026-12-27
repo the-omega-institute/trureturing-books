@@ -537,3 +537,4 @@
   - [S.19 可逆的粗细交界面：反射、守恒、透射容量、平衡密度与可移动的交界面](appendix-s-s19-reversible-coarse-fine-interfaces.md)
   - [S.20 直线上的两符号规则在哪些边长上精确](appendix-s-s20-scale-exact-sides.md)
   - [S.21 平面上的两符号规则在哪些边长上精确](appendix-s-s21-plane-exact-sides.md)
+  - [S.22 例外模式下的填充时刻舍入](appendix-s-s22-one-exception-fill-rounding.md)

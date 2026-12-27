@@ -149,7 +149,7 @@ $$
 ### 38.64.3.2 十通道零浮点核验总表、四层认识论封账与开放层上同调前沿 {#sec-ch38-64-3-2}
 
 ::: {.example #ex-ch38-pnp-geometric-sheaf-ten-channel-audit title="闭合 4096 平直仿射切片、Chair7 一步仿射包幻象、四象限和乐与斯托克斯喉领 41 / 64 收缩及赤道 S¹ 层上同调阻碍的十通道零浮点核验总表（手工推导 / NUM）"}
-本节 `P/NP` 完整几何图景的全部十项有限切片封闭性、一步仿射包膨胀、环路和乐不动点、无环喉领向量传递与赤道 $S^1$ 预层上同调计数均由零浮点精确算术逐项核实（`手工推导` / `NUM`）：
+本节 `P/NP` 完整几何图景的全部十项有限切片封闭性、一步仿射包膨胀、环路和乐不动点、无环喉领向量传递与赤道 $S^1$ 预层上同调计数均由零浮点精确算术逐项核实（`手工推导` / `NUM`）；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s64-num-audit.py)按本页的定义逐条重算本节的有限陈述，[重算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md)列出对照范围与未核实的部分：
 
 | 核验通道 | 显式几何／层上同调对象与穷举检验域 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |

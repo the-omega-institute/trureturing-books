@@ -754,7 +754,7 @@ $$
 $$
 The third coordinate uses $YV_3=-MV_1+XV_2+O(\epsilon^4)$. Since $c+d=Y/X$, the effective denominator of $P_{\mathrm S}$ is $B-Y/X+o(1)$ in place of $L$. At $Y=M$, the product of the three imaginary squared differences contributes $2(X/Y)b_*[1+5(c+d)b_*/2+O(b_*^2)]$ after factoring out $(XM^2\epsilon^3/8)^6$. The effective denominator of $P_{\mathrm L}$ there is $B-5Y/(2X)+o(1)$, with numerator $M^{11}X^7\epsilon^{18}/131072$.
 
-There is a narrower transition at $Y=M+\delta/\log\gamma$ for bounded real $\delta$, at actual conditional ordinates $\gamma$. The product calibration gives $\epsilon\gamma\to 1/(2\sqrt{X^2+2M^2})$, hence $L/\log\gamma\to 1$. The leading axis is $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}$, with a uniform $O(\epsilon)$ error. At the axial zero,
+There is a narrower transition at $Y=M+\delta/\log\gamma$ for bounded real $\delta$, at the actual zero ordinates $\gamma$ supplied by classical RH [@thm-ou-ch03-imported-rh]. The product calibration gives $\epsilon\gamma\to 1/(2\sqrt{X^2+2M^2})$, hence $L/\log\gamma\to 1$. The leading axis is $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}$, with a uniform $O(\epsilon)$ error. At the axial zero,
 $$
 M(V_1+V_3)=(M-Y)V_3+XV_2+O(\epsilon^4),\qquad
 \frac{L(V_1+V_3)}{\epsilon^3}\longrightarrow\frac{XM}{4}(X-\delta).
@@ -766,7 +766,7 @@ $$
 $$
 In particular $Y=M$ is on the positive long-product side. At $X=M=Y=1$ the short and long coefficients are $-1/512$ and $1/131072$.
 
-An exact long-wall zero with $\chi=0$ exists for every sufficiently large conditional ordinate. To avoid assuming uniqueness of the axial zero, vary $(u,\delta)$ near $(M^2/4,X)$, with $a=\epsilon u/\log\gamma$ and $Y=M+\delta/\log\gamma$. Write $D=\sqrt{X^2+M^2+Y^2}$. The continuous pair of reports
+An exact long-wall zero with $\chi=0$ exists for every sufficiently large positive zero ordinate. To avoid assuming uniqueness of the axial zero, vary $(u,\delta)$ near $(M^2/4,X)$, with $a=\epsilon u/\log\gamma$ and $Y=M+\delta/\log\gamma$. Write $D=\sqrt{X^2+M^2+Y^2}$. The continuous pair of reports
 $$
 \left(\epsilon^{-3}\chi,
 \frac{\log\gamma}{\epsilon^3}[V_1+V_3-D\chi/M]\right)
@@ -778,7 +778,7 @@ $$
 $$
 For the second limit use $D\chi=MV_1-XV_2+YV_3+O(\epsilon^4)$, $V_2\sim \epsilon^2Xa$, and $V_3/\epsilon^3\to Xu$. Both limits follow uniformly from the shared transport estimates. The limiting map has an invertible Jacobian at $(M^2/4,X)$. Pull back a small closed ball about zero by the local inverse of this map. The identity minus the exact reports in those coordinates maps the ball into itself, since the reports are uniformly close to the identity. Brouwer's theorem gives a fixed point, hence $\chi=0$ and $V_1+V_3=0$ exactly. At that point $P_{\mathrm L}=0$, all imaginary coordinates are nonzero, and $P_{\mathrm S}<0$. The reference identity has $P_{\mathrm S}=0$.
 
-At the simultaneous zero, $(Y-M)V_3=XV_2+O(\epsilon^4)$. The component expansions then give $Y-M=X/(B+d+o(1))$, since $\epsilon B^2\to0$. Converting $L$ to the conditional ordinate gives
+At the simultaneous zero, $(Y-M)V_3=XV_2+O(\epsilon^4)$. The component expansions then give $Y-M=X/(B+d+o(1))$, since $\epsilon B^2\to0$. Converting $L$ to the zero ordinate $\gamma$ gives
 $$
 Y-M=
 \frac{X}{\log\gamma+\log\log\gamma+\log(8\sqrt{X^2+2M^2}/M)-1+M/X+o(1)}.
@@ -912,7 +912,7 @@ python3 experiments/ch39-omega-research/replay/fixed-wall-axis-depth-spectrum.py
 
 Use the direct relative projection $\chi_{\mathrm{rel}}=e\cdot V$ in the two-report comparison. Each of the two closed transport loops based at the initial endpoint is $I+O(\epsilon^2)$. The bilinear product term therefore changes the paired reading by $O(\epsilon^4)$, including one weighted latitude derivative or one shape derivative. In the normalized chart these changes are $O(\epsilon)$ and $O(\epsilon\log\gamma)$. The local existence and uniqueness of the simultaneous zero, its sharp error estimates and the logarithmic law for $Y-M$ consequently hold with $\chi_{\mathrm{rel}}$ as well. The new zero satisfies $e\cdot V=0$ and $V_1+V_3=0$ exactly.
 
-Fix $M$ and vary $t=X/M$ in a compact interval about $1$. At a sufficiently large positive conditional ordinate $\gamma$, the two shooting maps and the invertible two-report Jacobian give an analytic branch of the local simultaneous zeros in $t$. Its axis slope is
+Fix $M$ and vary $t=X/M$ in a compact interval about $1$. At a sufficiently large positive zero ordinate $\gamma$, the two shooting maps and the invertible two-report Jacobian give an analytic branch of the local simultaneous zeros in $t$. Its axis slope is
 $$
 \theta_\gamma(t)=\frac{e_3-e_1}{e_2}
 =-\frac{Y-M}{X}+O(\epsilon).
@@ -974,7 +974,7 @@ python3 experiments/ch39-omega-research/replay/native-skew-collision-spaces.py
 
 ### Noisy traces cannot decide exact axial gate preparation {#ou-body-native-arithmetic-observation}
 
-Fix one sufficiently large conditional ordinate on the analytic branch with direct axis and long-wall readings both equal to zero. Let $q(t)$ be its registered geometric spinor. Profiles admitting an infinite-order exact gate spinor on their fixed axial circle are dense, as are profiles obstructed by the nonsquare condition modulo five. The experimental traces $T_r(q(t))$ are continuous in $t$.
+Fix one sufficiently large positive zero ordinate on the analytic branch with direct axis and long-wall readings both equal to zero. Let $q(t)$ be its registered geometric spinor. Profiles admitting an infinite-order exact gate spinor on their fixed axial circle are dense, as are profiles obstructed by the nonsquare condition modulo five. The experimental traces $T_r(q(t))$ are continuous in $t$.
 
 For an absolute noise bound $\eta>0$, pick one profile of each type arbitrarily close together. For every unit probe $r$, the trace gap is bounded by $8\|q(t)-q(t')\|$, since $|\langle r,q\rangle|\le1$ on the unit sphere. Thus the entire midpoint function
 $$

@@ -1,0 +1,40 @@
+# S.22 Fill-Time Rounding with Exceptional Patterns {#sec-appendix-s-22}
+
+This appendix gives the score bounds and radius classifications used in [§38.48.2](ch38-s48-s02-frozen-anchors-elevator-and-renormalization.md#sec-ch38-48-2).
+
+::: {.theorem #thm-ch38-one-exception-residue-loss lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss.single_exception_residue_loss" title="A score bound with one exceptional membership pattern"}
+At any natural radius, fix a complete nonempty order of the cover rows and designate one occupied membership pattern. Suppose every other occupied pattern changes at most twice. For each feasible real grouped threshold $s$ there is an attainable integer grid threshold $p\ge s-3$. If the original row offsets agree modulo four, the same $p$ satisfies $p\ge s-1$.
+:::
+
+::: {.proof}
+After reflection, subtract the oriented root offset from all rows. Each offset difference is a multiple of four plus a remainder in $\{0,2\}$. Removing the remainders costs at most two score points. Round the designated count, then solve the remaining interval problem on the resulting slice. This costs at most one further point. Adding back the common offset cancels its initial subtraction. Restoring the nonnegative remainders preserves the lower bound. When the original offsets agree modulo four, the remainders are zero.
+:::
+
+At odd radius in the wall-free rectangle of §38.48.2, suppose feasible signs exist, $D\ge k$, every cover row is feasible, every feasible positive set contains a cover row, and an attainable tick exists at width $r+1$. Let $s$ be the real optimum and $p_*$ the exact grid optimum. The integer witnesses are feasible in the real box, so $0\le s-p_*\le3$. The exact tick numerator $2(r+1)D-kr+p_*$ is even. Dividing by two and taking the nonnegative floor can therefore make the real estimate at most one tick later than the least attainable tick. If all row offsets agree modulo four, $s-p_*\le1$ makes the two ticks equal.
+
+## Exact scores with one exceptional pattern
+
+Assume the designated pattern differs from the root row somewhere in the order. Reflect the counts of patterns absent from the root row. Let $p$ be the parity of the reflected root offset, let $a_i$ be half the difference between row $i$'s reflected offset and $p$, and let $c$ be the capacity of the designated pattern.
+
+For the [real optimum](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima.grouped_real_optimum_one_exception), assign height offset $a_i/2$ to each row. A pair costs the sum of its height offsets plus the capacities of the regular patterns on which both rows agree with the root. Rows may repeat in a pair. Let $L,N,R$ be the minimum costs for pairs with zero, one, and two rows disagreeing with the root on the designated pattern. At fixed designated count $z$, the three bounds are $L+z,N,R-z$. Optimizing over $0\le z\le c$ gives
+$$
+s=p+2\min\{N,L+c,R,(L+R)/2\}.
+$$
+
+The [grid optimum](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima.grouped_integer_optimum_one_exception) additionally uses a complete listing of the cover. In residue $e\in\{0,1\}$, use height offsets $\lfloor(a_i-e)/2\rfloor$ and form the same three minima $L_e,N_e,R_e$. The greatest integer threshold is
+$$
+p+2\max_{e\in\{0,1\}}\bigl[e+\min\{N_e,L_e+c,R_e,\lfloor(L_e+R_e)/2\rfloor\}\bigr].
+$$
+At a fixed integer $z$, the remaining interval problem has an integral optimizer. The midpoint term is floored because $z$ is integral. These formulas evaluate the two score optima. To compare the physical ticks, keep the rectangle and cover hypotheses above.
+
+## The five-axis example
+
+The one-tick bound is attained with mixed residues. Take five axes, radius three, left margins all one, right margins $(3,4,4,6,2)$, and distance $13$. Checking the 32 positive sets gives the minimal winning rows $012,13,23,034$ for weights $(2,3,3,5,1)$ and quota eight. Their membership columns change $(2,1,3,1,1)$ times in that order.
+
+The sum of the four row scores at labels $x$ is $2(x_3-x_4)\le4$, and labels $(1,2,2,3,1)$ give score one in every row. If a grid point achieved one on every row or more, all four scores would have to equal one, with $x_3=3$ and $x_4=1$. Comparing the scores of rows $13$ and $23$ gives $x_1=x_2$. Substituting this into row $13$ gives $x_0=1$, and row $012$ then gives $x_1=x_2=2$. The grid labels are odd, so its best score is at most minus one. Labels $(1,1,1,3,1)$ attain minus one. The exact grid timing formula gives $44$, whereas flooring the real-score formula gives $45$.
+
+## Two exceptional membership patterns
+
+For a fixed complete nonempty row order with two distinct designated occupied patterns and at most two changes in every other pattern, the [radius classification](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period) gives the gap radii as the positive odd multiples of the first such radius, when a gap exists. The [first-radius theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two) shows that this first radius is two. For a gap at radius $2h$, pairing tight rows across half the cumulative weight forces the even real optimum to be divisible by $2h$. If the cover has a two-point gap at radius two, its positive even gap radii are therefore exactly $2,6,10,\ldots$.
+
+An odd radius can also produce a discrepancy in the actual tick. The [six-axis counterexample](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionRefutation.refutes_two_exception_odd_floor) uses a wall-free rectangle with left margins all $1$, right margins $(2,2,3,3,4,4)$, and coarse distance $14$. The complete minimal winning order has bit masks $(29,30,45,46,52,51,56)$, with axis $0$ the least significant bit, and its column change counts are $(5,6,1,2,2,1)$. At radius $3$, the compressed grid labels are $1$ or $3$, and checking all $64$ vectors gives grid optimum $2$. The real labels $(1,1,2,2,3,3)$ score $4$ in every row, and the average for masks $52$ and $56$ gives the upper bound $4$. The exact grid formula gives earliest attainable tick $48$. Substituting the real optimum into the floor formula gives $49$. This counterexample refutes the odd-radius floor extension that allows two exceptional columns. For the same rectangle, the [odd-radius period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionPeriod.actual_and_real_floor_at_odd_radius) gives real optimum $4r/3$ and grid optimum $2(\lfloor2r/3\rfloor-\mathbf{1}_{3\mid r})$ for every odd radius $r\ge3$. The real-score floor is one tick later than the earliest attainable tick precisely when $r\equiv3\pmod6$. The two times agree in the remaining odd residue classes in that range. The period follows from the fixed seven-row cover and attaining grid labels in each odd residue class.

@@ -8,7 +8,7 @@ This page retains [C.7's original normalization](ch03-s04-poisson-preparations-a
 
 The [fixed-basis native-time topic](appendix-c-fixed-basis-zero-occurrence-sampling.md) uses this complete actual-family construction, builds a separate width $b_{\mathrm Q}$, and supplies total Born masses and the legal conditional-quantum-state argument. The ordinary width $b_*$ and the eight clauses on this page retain their respective scopes.
 
-Write $\mathbb N_+=\{1,2,\ldots\}$. All logarithms are natural except $\log _2$ and Shannon entropy, which use base two. Let $\gamma_k$, in nondecreasing order and with repetitions, be the positive ordinates of the analytic zeros of $\xi$. The construction below establishes this sequence effectively under RH. Its occurrence alphabet and signed heights are
+Write $\mathbb N_+=\{1,2,\ldots\}$. All logarithms are natural except $\log _2$ and Shannon entropy, which use base two. Let $\gamma_k$, in nondecreasing order and with repetitions, be the positive ordinates of the analytic zeros of $\xi$. With [RH] as input, the construction below establishes this sequence effectively. Its occurrence alphabet and signed heights are
 $$
 \mathcal O=\{-1,+1\}\times\mathbb N_+,
 \qquad \gamma_{(\sigma,k)}=\sigma\gamma_k.
@@ -93,7 +93,7 @@ $$
 $$
 All powers here use the real logarithm of $x\geq1$. Section 2 proves the effective convergence and evaluation properties required here, rather than reading them into the identity. The classical fact that $\Gamma$ has no zeros and has its poles at the nonpositive integers is [N4].
 
-**Original normalization identity.** Under RH, [P] pairs the Hadamard product and takes its logarithmic derivative, with every analytic multiplicity, to give
+**Original normalization identity.** By [RH] the zeros form conjugate pairs $1/2\pm i\gamma_k$; [P] pairs the Hadamard product accordingly and takes its logarithmic derivative, with every analytic multiplicity, to give
 $$
 Z_b(0)=\sum_{\sigma,k}\frac{b}{b^2+\gamma_k^2}
 =\frac{\xi'(1/2+b)}{\xi(1/2+b)},\qquad b>0.
@@ -284,7 +284,7 @@ $$
 $$
 All positive zeros below $a_{i-1}$ have been counted, and the entire multiplicity in the selected cell has been retained. The construction may put several distinct roots in that cell, or one multiple root; either case proves (22) for every rank assigned to the cell. It never asserts that a cell contains a single distinct root. Consequently it needs neither a test that two roots are equal nor a decision about a root's multiplicity. Repeating this total construction at each requested $m$ is a uniform Cauchy enclosure algorithm for every rank. Nested enclosures may be obtained by intersecting the finitely many returned intervals if desired.
 
-This is coverage of the actual analytic zero occurrences, not an unexplained zero enumeration. Its finite verifiers use the actual function (7), count all zeros in the specified region, and choose the correct cumulative rank under RH. No total algorithm for counting through an arbitrary prescribed zero endpoint is claimed. The finite label $(\sigma,k)$, the short enclosure (22), and a separately printed contour certificate are different outputs; only the first two are needed by the sampling construction.
+This is coverage of the actual analytic zero occurrences, not an unexplained zero enumeration. Its finite verifiers use the actual function (7), count all zeros in the specified region, and use RH to choose the correct cumulative rank. No total algorithm for counting through an arbitrary prescribed zero endpoint is claimed. The finite label $(\sigma,k)$, the short enclosure (22), and a separately printed contour certificate are different outputs; only the first two are needed by the sampling construction.
 
 ## 3. Normalization, effective parameters, and the exact parameter boundary
 
@@ -296,7 +296,7 @@ A Cauchy name in this proof is an oracle returning on request $j$ a rational $b_
 
 <a id="ou-zero-occurrence-prefixes"></a>
 
-Given a name with the domain promise $b>0$, search for $j$ with $b_j-2^{-j}>0$. This halts and supplies positive rational lower and upper bounds on $b$. Use Section 2.1 to evaluate $\xi$ and $\xi'$ at the named real $s=1/2+b$. Under RH this point has no zero, since $s>1/2$. A search through successively accurate enclosures of $\xi(s)$ therefore finds a positive lower bound for its modulus; division is then effective. Formula (8) gives a name of $Z_b(0)$. It is strictly positive by (11) and the positive occurrence summands, so another terminating nonzero-lower-bound search permits division by it. Thus
+Given a name with the domain promise $b>0$, search for $j$ with $b_j-2^{-j}>0$. This halts and supplies positive rational lower and upper bounds on $b$. Use Section 2.1 to evaluate $\xi$ and $\xi'$ at the named real $s=1/2+b$. By RH this point has no zero, since $s>1/2$. A search through successively accurate enclosures of $\xi(s)$ therefore finds a positive lower bound for its modulus; division is then effective. Formula (8) gives a name of $Z_b(0)$. It is strictly positive by (11) and the positive occurrence summands, so another terminating nonzero-lower-bound search permits division by it. Thus
 $$
 A_b=b\,\xi(1/2+b)/\xi'(1/2+b)
 \tag{23}

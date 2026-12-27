@@ -148,7 +148,7 @@ $$
 
 > 合数是素数正交轴张成的对角网格；欧拉乘积不过是把纠缠在自然数长线上的无穷和，顺着一根根互不相干的素数主轴正交投影拆解开来。
 
-## 22.3.1 素数时钟音差下界、构造性 $\tau = 2\pi$ 等待时间与 由冻结 RH 与狄利克雷 GRH 得到的临界带欧拉乘积 {#sec-ch22-3-quantitative-rh-strip}
+## 22.3.1 素数时钟音差下界、构造性 $\tau = 2\pi$ 等待时间与由冻结 RH 与狄利克雷 GRH 得到的临界带欧拉乘积 {#sec-ch22-3-quantitative-rh-strip}
 
 前文在三个节点上留有定量接口：[@ex-prime-clock-commas] 仅给出粗糙的整数分离下界而未标定真实音差的连分数尺度；前文对单只时钟已固定频闪周期 $\tau = 2\pi$，但在推广到 $K$ 只素数时钟时诉诸不可数性论证，未指明通用的具体 $\tau$ 与有限等待时间；欧拉乘积的截断余项仅停留在绝对收敛半平面 $\operatorname{Re}(s) > 1$。本小节按四条主线把这三处缺口逐一定量闭合，并接通 [@conj-riemann-hypothesis] 引用的冻结定理 `riemannHypothesis` 与狄利克雷 GRH（`LFunction_eq_zero_re : DirichletLZerosOnLine`；[外部证明入口](https://github.com/leanprover-community/riemann-hypothesis/blob/7c4ccbd64d02774b0a5b40a5f923f5b7a18e8abc/src/Main.lean#L9-L26)，两条声明均已冻结于本书所钉的 `D5/S3/Zeros/GRH` 模块）。
 

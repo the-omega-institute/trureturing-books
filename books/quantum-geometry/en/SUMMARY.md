@@ -537,3 +537,4 @@
   - [S.19 Reversible Coarse–Fine Interfaces: Reflection, Conservation, Transmission Capacity, Equilibrium Densities and Movable Interfaces](appendix-s-s19-reversible-coarse-fine-interfaces.md)
   - [S.20 The Sides at Which a Two-Symbol Rule on a Line Is Exact](appendix-s-s20-scale-exact-sides.md)
   - [S.21 The Sides at Which Two-Symbol Rules in the Plane Are Exact](appendix-s-s21-plane-exact-sides.md)
+  - [S.22 Fill-Time Rounding with Exceptional Patterns](appendix-s-s22-one-exception-fill-rounding.md)

@@ -915,7 +915,7 @@ $$
 
 角环面归一化 Haar 测度满足 $m\{|F|\le\epsilon\}=O(\epsilon(1+\log(1/\epsilon))^2)$。固定 $b,c$，括号可写作 $r\sin(2a+\phi)$，其中 $r\sin\phi=(2+st)c_c$。由 $|\sin\phi|\le |\sin(2a)|+|\sin(2a+\phi)|$，在分母非零时，$a$ 的条件测度至多为 $C\min(1,\epsilon/(|t-s|\,|s_c c_c|))$。两个分母因子有简单零点且对应独立角度。任一因子不超过 $\epsilon$ 的区域测度为 $O(\epsilon)$，其余区域对两个截断倒数积分，各得一个对数因子。在 $a=c=0$、$b=\pi/4$ 附近，三个外部因子分别简单为零，括号远离零，因此局部下界也达到这个阶。
 
-输入临界线条件，对含重数且包含右端点的实际零点截断 $(0,T]$ 使用素数相位律。取 $M=\lfloor(\log T)/(8\sum_j\log p_j)\rfloor$，在 $|k|_\infty\le M$ 上，傅里叶系数与含素数幂修正的有界密度系数之差为 $O(T^{-3/4})$。带宽 $M$ 的 Fejér 核乘积在半径 $1/M$ 的立方窗中有固定正质量。将 $1_{\{|F|\le\epsilon+C/M\}}$ 与该核卷积并乘固定常数，即逐点控制 $1_{\{|F|\le\epsilon\}}$。系数误差相加为 $O(M^3T^{-3/4})$。所得容差界的阶为 $(\epsilon+1/\log T)(1+\log(1/(\epsilon+1/\log T)))^2$。[Landau 尖截断](appendix-c.md#尖截断的陆道和)
+以临界线定理为输入，对含重数且包含右端点的实际零点截断 $(0,T]$ 使用素数相位律。取 $M=\lfloor(\log T)/(8\sum_j\log p_j)\rfloor$，在 $|k|_\infty\le M$ 上，傅里叶系数与含素数幂修正的有界密度系数之差为 $O(T^{-3/4})$。带宽 $M$ 的 Fejér 核乘积在半径 $1/M$ 的立方窗中有固定正质量。将 $1_{\{|F|\le\epsilon+C/M\}}$ 与该核卷积并乘固定常数，即逐点控制 $1_{\{|F|\le\epsilon\}}$。系数误差相加为 $O(M^3T^{-3/4})$。所得容差界的阶为 $(\epsilon+1/\log T)(1+\log(1/(\epsilon+1/\log T)))^2$。[Landau 尖截断](appendix-c.md#尖截断的陆道和)
 
 ### 配对原生轨道距离的锐容差 {#ou-native-prime-paired-orbit-tolerance}
 

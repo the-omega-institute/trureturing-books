@@ -169,7 +169,7 @@ $$
 $$
 For the balanced fold the established $r=-yz$ tangent has squared norm $99/7$ and relative imaginary direction $(-5\sqrt7/7,2-3\sqrt7/7,2+3\sqrt7/7)$. A regular change of the local preparation parameter rescales $c$ and $b_n$ equally. The calibrated $j$ probe therefore gives the exact diameter constant $2c/b_j=\sqrt{99/[2(62+12\sqrt7)]}$. Both diameter results concern the specified local fixed-ratio family with a fold-centred report.
 
-`MODEL / ARGUED` Under the imported RH input, the complete even corrected arithmetic kernel $K$ has positive paired weights $a_\gamma=2/(\gamma^2+1/4)$ and total mass $M=K(0)>0$. For symmetric jitter law $\nu$ write $\phi(\omega)=\int\cos(\omega x)\,d\nu(x)$ and the spectral smoothing bias
+`MODEL / ARGUED` With the imported classical RH [@thm-ou-ch03-imported-rh] as input, the complete even corrected arithmetic kernel $K$ has positive paired weights $a_\gamma=2/(\gamma^2+1/4)$ and total mass $M=K(0)>0$. For symmetric jitter law $\nu$ write $\phi(\omega)=\int\cos(\omega x)\,d\nu(x)$ and the spectral smoothing bias
 $$
 D_\nu(h)=\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))=M-\int K(hx)\,d\nu(x).
 $$

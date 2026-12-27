@@ -540,13 +540,13 @@ $$
 Doubling via homogeneous circle multiplication maps $(1, 5)$ to $(10, 24)$, which is equivalent to the reduced pair $(5, 12)$; doubling a second time produces $(120, 119)$; subtracting $1/239$ (homogeneous multiplication by $(-1, 239)$) yields the unreduced pair $(28561, 28561)$ with $28561 = 13^4 > 0$, which cross-multiplies directly to equivalence with `IntRatio.ofInt 1`. The full proof is checked by the Lean kernel.
 :::
 
-Building on this zero-axiom tangent chain, consecutive partial sums differ by $\lvert A_{M+1}(x) - A_M(x)\rvert = \frac{x^{2M+1}}{2M+1}$, so the bracket width has the exact closed rational form (manual derivation):
+Building on this zero-axiom tangent chain, consecutive partial sums differ by $\lvert A_{M+1}(x) - A_M(x)\rvert = \frac{x^{2M+1}}{2M+1}$, so the bracket width has the exact closed rational form ([`machin_width`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width)):
 
 $$
 W_M \;=\; U_M - L_M \;=\; \frac{16}{5^{2M+1}(2M+1)} \;+\; \frac{4}{239^{2M+1}(2M+1)} \;\in\; \mathbb{Q}_{>0}.
 $$
 
-Purely inside $\mathbb{Q}$, these intervals form a strictly nested rational sequence $L_M < L_{M+1} < U_{M+1} < U_M$: for any observer tolerance $\varepsilon_{\mathrm{self}} = p/q > 0$, finitely many integer multiplications select an index $M$ satisfying $W_M < \varepsilon_{\mathrm{self}}$, **without ever assuming a completed real constant $\pi$**. Only when projecting through the one-way shadow functor $\Pi_{\mathbb{R}}$ into classical real analysis do $\tan(4\arctan\frac{1}{5} - \arctan\frac{1}{239}) = 1$ and $0 < 4\arctan\frac{1}{5} - \arctan\frac{1}{239} < \frac{\pi}{2}$ identify the nested intersection with classical $\pi$.
+Purely inside $\mathbb{Q}$, these intervals form a strictly nested rational sequence $L_M < L_{M+1} < U_{M+1} < U_M$ ([`machin_strictly_nested`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_strictly_nested)). For any observer tolerance $\varepsilon_{\mathrm{self}} = p/q > 0$, finitely many integer multiplications select an index $M$ satisfying $W_M < \varepsilon_{\mathrm{self}}$: when $p/q \le 4$, every $M \ge \bigl\lfloor\frac{1}{4}\log_2\frac{4q}{p}\bigr\rfloor + 1$ works ([`machin_width_below`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width_below)), **without ever assuming a completed real constant $\pi$**. These three declarations hold from $M = 0$ on, with axioms `[]` in the strict backend and `propext` in the official one. They concern rational intervals only and do not mention $\pi$. Only when projecting through the one-way shadow functor $\Pi_{\mathbb{R}}$ into classical real analysis do $\tan(4\arctan\frac{1}{5} - \arctan\frac{1}{239}) = 1$ and $0 < 4\arctan\frac{1}{5} - \arctan\frac{1}{239} < \frac{\pi}{2}$ identify the nested intersection with classical $\pi$.
 
 The figure below juxtaposes both purely rational mechanisms: on the left, the canonical $J_N(\mathbb{Q})$ polynomials at $\eta = \frac{1}{2}$ converge geometrically with factor $-\frac{1}{4}$ toward the exact one-step Cayley point $(\frac{3}{5}, \frac{4}{5})$; on the right, the $\pi$-free rational Machin intervals $[L_M, U_M]$ contract steeply in exact width $W_M$.
 
@@ -555,7 +555,7 @@ The figure below juxtaposes both purely rational mechanisms: on the left, the ca
 :::
 
 ::: {.example #ex-ch08-machin-width-table title="Exact contraction of the $\pi$-free Machin rational bracket width $W_M$"}
-At $M = 1$, exact fraction arithmetic yields the closed rational interval $[L_1, U_1] = \bigl[\frac{281476}{89625},\; \frac{651864872}{204778785}\bigr]$ (endpoints rounded to six decimal places: $3.140597$ and $3.183264$), with exact width $W_1 = \frac{218431204}{5119469625} \approx 4.266676 \times 10^{-2}$. As $M$ increases, $W_M$ shrinks by a factor of more than $25$ at each step (the ratio $W_{M+1}/W_M$ stays below $\frac{1}{25}$ and tends to $\frac{1}{25}$), reaching $1.57 \times 10^{-25}$ at $M = 17$ (manual derivation and exact rational arithmetic):
+At $M = 1$, exact fraction arithmetic yields the closed rational interval $[L_1, U_1] = \bigl[\frac{281476}{89625},\; \frac{651864872}{204778785}\bigr]$ (endpoints rounded to six decimal places: $3.140597$ and $3.183264$), with exact width $W_1 = \frac{218431204}{5119469625} \approx 4.266676 \times 10^{-2}$. As $M$ increases, $W_M$ shrinks by a factor of more than $25$ at each step: the ratio $W_{M+1}/W_M$ stays below $\frac{1}{25}$ ([`machin_width_ratio`](lean:D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width_ratio), with the same axiom record) and tends to $\frac{1}{25}$ (manual derivation). At $M = 17$ it reaches $1.57 \times 10^{-25}$ (exact rational arithmetic):
 
 | Order $M$ | Base-$5$ denominator $5^{2M+1}(2M+1)$ | Exact bracket width $W_M$ (7 sig. figs.) | Equivalent decimal lock |
 | :---: | :---: | :---: | :---: |

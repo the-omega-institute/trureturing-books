@@ -161,7 +161,7 @@ $S,C$ 为前节的正弦与余弦组合。在极值点求前节的 $1/\ell$ 项�
 
 ## 预测触发截断切换的零点序号 {#ou-native-bypass-switch-ordinate}
 
-令 $N_+(T)$ 按解析重数计算截至 $T$ 的正零点，包含端点。去掉辐角项的黎曼–西格尔计数为 $N_0(T)=1+\vartheta(T)/\pi$，其中 $\vartheta(T)=\operatorname{Im}\log\Gamma(1/4+iT/2)-(T/2)\log\pi$，对数取连续分支。写 $E_+(T)=N_+(T)-N_0(T)$。在重数为 $m$ 的零点纵坐标 $\gamma$ 上，文献惯例取左右极限的平均值。本文的含端点计数满足 $N_+(\gamma)=N_{\mathrm{mid}}(\gamma)+m/2$，相应地 $E_+(\gamma)=S_{\mathrm{mid}}(\gamma)+m/2=S(\gamma+)$。在其余高度有 $E_+=S$。逐点上界延伸至右极限，积分不受这些点值影响。在 RH 下，Carneiro、Chandee 与 Milinovich 的定理 1 和定理 2 分别控制积分与逐点误差，得到 $E_+(T)=O(\log T/\log\log T)$ 和 $A(T)=\int_3^T E_+(t)\,dt=O(\log T/(\log\log T)^2)$。[辐角估计](https://arxiv.org/abs/1309.1526)
+令 $N_+(T)$ 按解析重数计算截至 $T$ 的正零点，包含端点。去掉辐角项的黎曼–西格尔计数为 $N_0(T)=1+\vartheta(T)/\pi$，其中 $\vartheta(T)=\operatorname{Im}\log\Gamma(1/4+iT/2)-(T/2)\log\pi$，对数取连续分支。写 $E_+(T)=N_+(T)-N_0(T)$。在重数为 $m$ 的零点纵坐标 $\gamma$ 上，文献惯例取左右极限的平均值。本文的含端点计数满足 $N_+(\gamma)=N_{\mathrm{mid}}(\gamma)+m/2$，相应地 $E_+(\gamma)=S_{\mathrm{mid}}(\gamma)+m/2=S(\gamma+)$。在其余高度有 $E_+=S$。逐点上界延伸至右极限，积分不受这些点值影响。冻结的经典 RH [@thm-ou-ch03-imported-rh] 提供 Carneiro、Chandee 与 Milinovich 定理 1 和定理 2 所需的假设，两条定理分别控制积分与逐点误差，得到 $E_+(T)=O(\log T/\log\log T)$ 和 $A(T)=\int_3^T E_+(t)\,dt=O(\log T/(\log\log T)^2)$。[辐角估计](https://arxiv.org/abs/1309.1526)
 
 在临界窗内取 $g_D(t)=H'(Dt+\pi)/(t^2+1/4)$ 及
 $$

@@ -274,7 +274,7 @@ $$
 
 例如保留 $0,1,2$ 时，$(R_{12}-R_{01})/(R_{12}+R_{01})=b$。任何三个标签都给出两条不同的 $\sigma$ 割线斜率，故一次已知擦除后仍能恢复带号偏移。临界值处允许的混合可清空一个标签，再擦去另一标签。若剩下 $i,j$，令 $s=(\sigma_j-\sigma_i)/(j-i)$、$\lambda_b=1-bs$、$\kappa=\beta/100$，取 $f_b(u)=i-b\sigma_i+\lambda_b(u-i)(1+\kappa(u-j))$。两路在 $i,j$ 的跳跃位置相同，增益取与 $1/\lambda_b$ 成正比即可使每个跳量相同，且两钟均有非零曲率。这个锐界允许参考报告有误差，路线数据则是精确的跳跃位置与高度，并且保留擦除标签的身份。[路线标定、二次钟构造与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325182734) · [球腰的有向闭路输运](appendix-a-actual-body-transport.md#ou-waist-central-refinement)
 
-`ARGUED` 此处的同报机制是谱混合消零与二次钟的重配。即使给末端平方投影加上实 Gram 秩，观测等价与算术旋子轨道等价仍可向两个方向分离。以轴 $i$ 及其正交平面的平方份额为记忆，以 $(i,j)$ 作实 Gram 参照，$j$、$u=(-3j+4k)/5$、$w=(32039j-6840k)/181^2$ 的记忆都是 $(0,1)$。范数五字母 $1+2i$ 将 $j$ 旋至 $u$，而秩从二变为三。$u,w$ 的实 Gram 行列式分别为 $16/25$ 与 $46785600/1073283121$，故均为秩三。从 $j$ 出发的范数五门词只产生分母整除 $5$ 的幂的坐标，而 $w$ 的约分分母为 $181^2$。这两个有限反例各击破一个蕴含。 [实 Gram 秩与旋子轨道的精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+`ARGUED` 此处的同报机制是谱混合消零与二次钟的重配。即使给末端平方投影加上实 Gram 秩，观测等价与算术旋子轨道等价仍可向两个方向分离。以轴 $i$ 及其正交平面的平方份额为记忆，以 $(i,j)$ 作实 Gram 参照，$j$、$u=(-3j+4k)/5$、$w=(32039j-6840k)/181^2$ 的记忆都是 $(0,1)$。范数五字母 $1+2i$ 将 $j$ 旋至 $u$，而秩从二变为三。$u,w$ 的实 Gram 行列式分别为 $16/25$ 与 $46785600/1073283121$，故均为秩三。从 $j$ 出发的范数五门词只产生分母整除 $5$ 的幂的坐标，而 $w$ 的约分分母为 $181^2$。这两个有限反例各击破一个蕴含。 [实 Gram 秩与旋子轨道的精确反例](appendix-g-waist-spin-calibration.md#ou-waist-gram-rank-rotor-orbits)
 
 ## 一个素数通道误报时的谱辨识 {#ou-cubic-prime-channel-fault}
 

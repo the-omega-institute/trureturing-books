@@ -25,7 +25,13 @@ const GIDS = [
   'D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one',
   'D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit',
   'D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure',
-  'D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq'
+  'D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq',
+  'D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg',
+  'D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero',
+  'D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet',
+  'D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_secant_discrepancy',
+  'D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift',
+  'D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_chi1_eigenvalue'
 ];
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 
@@ -235,11 +241,11 @@ check('opens on the triad card, parked at its still', s.preset === TRIAD && s.sc
 const declared = await page.evaluate(() => [...document.querySelectorAll('[data-preset]')].map((b) => [b.dataset.preset, b.dataset.still]));
 check('four cards, each declares its still', JSON.stringify(declared) === JSON.stringify(Object.entries(CARDS).map(([id, c]) => [id, String(c.still)])), JSON.stringify(declared));
 const green = await page.$$eval('#basis .lean:not(.num):not(.model):not(.argued):not(.open):not(.frozen) a[data-lean-gid]', (as) => as.map((a) => a.dataset.leanGid));
-check('six green boxes, one for each frozen theorem of the registry', JSON.stringify(green) === JSON.stringify(GIDS), green.join(' | '));
+check('twelve green boxes, one for each frozen theorem of the registry', JSON.stringify(green) === JSON.stringify(GIDS), green.join(' | '));
 {
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', BOOK, 'viz', 'visualizations.json'), 'utf8')),
     entry = registry.visualizations.find((v) => v.id === ID);
-  check('registry: live, the six GIDs, five chapters', !!entry && entry.status === 'live' && JSON.stringify(entry.lean.map((x) => x.gid)) === JSON.stringify(GIDS) && entry.theory.length === 5);
+  check('registry: live, the twelve GIDs, five chapters', !!entry && entry.status === 'live' && JSON.stringify(entry.lean.map((x) => x.gid)) === JSON.stringify(GIDS) && entry.theory.length === 5);
 }
 
 /* ---------- 1. Bargmann–Gram ---------- */

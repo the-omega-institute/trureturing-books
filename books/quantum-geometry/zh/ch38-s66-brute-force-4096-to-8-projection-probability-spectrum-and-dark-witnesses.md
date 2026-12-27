@@ -59,7 +59,7 @@ $$
 \begin{aligned}
 N_{\mathrm{global}} &\;:=\; \lvert\mathcal{S}_{\mathrm{gl}}\rvert \;=\; 13^3 \;=\; \mathbf{2197} \quad \Bigl(\frac{2197}{4096} \approx 53.6377\%\Bigr), \qquad N_{\mathrm{unsat}} \;:=\; 4096 - 2197 \;=\; \mathbf{1899} \quad \Bigl(\frac{1899}{4096} \approx 46.3623\%\Bigr), \\
 N_{\mathrm{classical}} &\;:=\; \lvert\mathcal{S}_{\mathrm{cl}}\rvert \;=\; 7^3 \;=\; \mathbf{343} \quad \Bigl(\frac{343}{4096} \approx 8.3740\%\Bigr), \qquad 2730 \star \mathbf{63} \;=\; \mathbf{63} \;\in\; \Delta_8, \\
-P\bigl(x \in \Delta_8\text{ 见证存在} \;\bigm\vert\; x \in \Omega_{64}\text{ 见证存在}\bigr) &\;=\; \frac{343}{2197} \;=\; \left(\frac{\mathbf{7}}{\mathbf{13}}\right)^{\!3} \;\approx\; \mathbf{15.6122\%}, \qquad N_{\mathrm{dark}} \;:=\; 2197 - 343 \;=\; \mathbf{1854} \quad \Bigl(\frac{1854}{2197} \approx \mathbf{84.3878\%}\Bigr), \\
+P\bigl(x \in \Delta_8\text{ 见证存在} \;\mid\; x \in \Omega_{64}\text{ 见证存在}\bigr) &\;=\; \frac{343}{2197} \;=\; \left(\frac{\mathbf{7}}{\mathbf{13}}\right)^{\!3} \;\approx\; \mathbf{15.6122\%}, \qquad N_{\mathrm{dark}} \;:=\; 2197 - 343 \;=\; \mathbf{1854} \quad \Bigl(\frac{1854}{2197} \approx \mathbf{84.3878\%}\Bigr), \\
 42 \star \mathbf{42} &\;=\; \mathbf{42} \;\notin\; \Delta_8, \qquad 2709 \star \mathbf{42} \;=\; \mathbf{42} \;\notin\; \Delta_8, \qquad P_{\mathrm{direct}}(\Delta_8 \equiv \Omega_{64}) \;=\; \frac{1899 + 343}{4096} \;=\; \frac{\mathbf{2242}}{4096} \;=\; \frac{\mathbf{1121}}{2048} \;\approx\; \mathbf{54.7363\%}.
 \end{aligned} \tag{38.66.3}
 $$
@@ -145,7 +145,7 @@ $$
 ### 38.66.3.2 十通道零浮点核验总账、四层认识论封账与多原胞暗见证开放前沿 {#sec-ch38-66-3-2}
 
 ::: {.example #ex-ch38-brute-force-4096-to-8-ten-channel-audit title="闭合 4096 向经典 2³（8）暴力投影概率谱与暗见证的十通道零浮点精确核验总表（手工推导 / NUM）"}
-本节从经典孤岛占比、相干溢出率、一步平直绿洲、`(7 / 13)³` 条件可见率、`1854` 暗见证到 `512 : 1` 粗粒化贝叶斯极值的全部十项整数与有理恒等式，均经零浮点精确算术完备核实（`手工推导` / `NUM`）：
+本节从经典孤岛占比、相干溢出率、一步平直绿洲、`(7 / 13)³` 条件可见率、`1854` 暗见证到 `512 : 1` 粗粒化贝叶斯极值的全部十项整数与有理恒等式，均经零浮点精确算术完备核实（`手工推导` / `NUM`）；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s66-num-audit.py)按本页的定义逐条重算本节的有限陈述，[重算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md)列出对照范围与未核实的部分：
 
 | 核验通道 | 显式有限代数集合、不动点方程或粗粒化投影算式 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |

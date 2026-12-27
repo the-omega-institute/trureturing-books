@@ -1,6 +1,6 @@
 # 概率窗的缓慢增长阶 Rényi 熵 {#sec-ou-gaussian-tail-renyi-slow}
 
-在[高斯零点尾的临界时窗](appendix-h-gaussian-clock-readout.md#ou-actual-prime-tail-critical-rms)所用的 Riemann 假设下，高斯零点尾在每个固定物理半窗宽 $A$ 上先取截断极限，得到迹为一的复概率窗积分算子 $P_A$。当 Rényi 阶数随 $A$ 增长时，可以直接比较整个谱的幂和。这里采用 $\alpha\to\infty$ 且 $\alpha\log A/A\to0$ 的范围。固定阶与 Airy 尺度的结果分别见[概率窗的 Rényi 谱熵](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-renyi)和[增长阶 Rényi 熵与 Airy 热迹](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-renyi-airy-heat)。
+与[高斯零点尾的临界时窗](appendix-h-gaussian-clock-readout.md#ou-actual-prime-tail-critical-rms)一样以经典 RH [@thm-ou-ch03-imported-rh] 为输入，高斯零点尾在每个固定物理半窗宽 $A$ 上先取截断极限，得到迹为一的复概率窗积分算子 $P_A$。当 Rényi 阶数随 $A$ 增长时，可以直接比较整个谱的幂和。这里采用 $\alpha\to\infty$ 且 $\alpha\log A/A\to0$ 的范围。固定阶与 Airy 尺度的结果分别见[概率窗的 Rényi 谱熵](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-renyi)和[增长阶 Rényi 熵与 Airy 热迹](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-renyi-airy-heat)。
 
 记 $\mu_1(A)=\|P_A\|$。用 $(U_A f)(u)=f(Au)/\sqrt2$ 将 $L^2([-A,A],dx/(2A))$ 酉移到 $L^2([-1,1],du)$，并设 $X_A=(A/(2\pi))U_AP_AU_A^*$、$D=A/\alpha$。书面推导给出
 $$

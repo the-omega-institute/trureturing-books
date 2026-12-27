@@ -85,9 +85,9 @@ $$
 
 写成带号的一条式子，就是 $p_{k+1}q_k-p_kq_{k+1}=(-1)^k\,b\,c^{k+1}$（合并一步为 `手工推导`）；佩尔机器取 $b=c=1$，右端为 $(-1)^k$。
 
-这也是[第十三章](ch13-computable-arithmetic-horizon.md)已经讲过的事。由递推两次相加，$p_{k+2}=2p_{k+1}+p_k$ 且 $q_{k+2}=2q_{k+1}+q_k$，恰是部分商全为 $2$ 的欧拉—沃利斯递推；配上 $1/1$ 与 $3/2$ 两个初值，$p_k/q_k$ 就是有限连分数 $[1;2,\dots,2]$，其中有 $k$ 个 $2$。[@thm-ch13-cf-convergent-determinant] 对含 $k+2$ 个部分商的列表给出 $(-1)^{k+2}=(-1)^k$，与上面的结果一致（对照一步为 `手工推导`）。习惯上写 $\sqrt2=[1;2,2,2,\dots]$；第十三章的定理只涉及有限前缀，这里也只用有限前缀，省略号的含义由下面的嵌套区间来承担。
+这也是[第十三章](ch13-computable-arithmetic-horizon.md)已经讲过的事。由递推两次相加，$p_{k+2}=2p_{k+1}+p_k$ 且 $q_{k+2}=2q_{k+1}+q_k$，恰是部分商全为 $2$ 的欧拉—沃利斯递推；配上 $1/1$ 与 $3/2$ 两个初值，$p_k/q_k$ 就是有限连分数 $[1;2,\dots,2]$，其中有 $k$ 个 $2$（冻结声明 [`one_plus_root_two_powers`](lean:D5/S3/Arith/ContinuedFractions/PellCompanions.one_plus_root_two_powers)）。[@thm-ch13-cf-convergent-determinant] 对含 $k+2$ 个部分商的列表给出 $(-1)^{k+2}=(-1)^k$，与上面的结果一致（对照一步为 `手工推导`）。习惯上写 $\sqrt2=[1;2,2,2,\dots]$；第十三章的定理只涉及有限前缀，这里也只用有限前缀，省略号的含义由下面的嵌套区间来承担。
 
-经典层里还有一份独立的旁证。以 $P_0=0,\ P_1=1$ 起步的佩尔数与以 $Q_0=Q_1=1$ 起步的伴随佩尔数满足 $P_{n+1}=P_n+Q_n$、$Q_{n+1}=2P_n+Q_n$（[`pell_companion_step`](lean:D5/S1/Recurrence/PellCompanionGcd.pell_companion_step)），这正是同一台机器，对应关系为 $p_k=Q_{k+1}$、$q_k=P_{k+1}$。冻结的恒等式 $P_{n+2}P_n-P_{n+1}^2=(-1)^{n+1}$（[`silverPell_determinant`](lean:D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.silverPell_determinant)）取 $n=k+1$，读作 $q_{k+2}q_k-q_{k+1}^2=(-1)^k$；再把 $q_{k+2}=p_{k+1}+q_{k+1}$ 与 $q_{k+1}=p_k+q_k$ 代入左端，便得到同一交叉行列式（换名与代入为 `手工推导`）。
+同一台机器还有另一对名字。以 $P_0=0,\ P_1=1$ 起步的佩尔数与以 $Q_0=Q_1=1$ 起步的伴随佩尔数满足 $P_{n+1}=P_n+Q_n$、$Q_{n+1}=2P_n+Q_n$，并且 $P_n$ 与 $Q_n$ 互素（冻结声明 [`companion_step`](lean:D5/S3/Arith/ContinuedFractions/PellCompanions.companion_step)）；对应关系为 $p_k=Q_{k+1}$、$q_k=P_{k+1}$，同在上面的 [`one_plus_root_two_powers`](lean:D5/S3/Arith/ContinuedFractions/PellCompanions.one_plus_root_two_powers) 之中。用这对名字，冻结声明 [`companion_determinants`](lean:D5/S3/Arith/ContinuedFractions/PellCompanions.companion_determinants) 写作 $Q_{n+1}P_n-Q_nP_{n+1}=(-1)^{n+1}$ 与 $Q_n^2-2P_n^2=(-1)^n$；取 $n=k+1$，便是同一个交叉行列式 $(-1)^k$ 与同一个范数读数 $(-1)^{k+1}$。只看分母一列也有这样的恒等式：$P_{n+2}P_n-P_{n+1}^2=(-1)^{n+1}$，而且把递推里的 $2$ 换成任意自然数，这条恒等式照样成立（冻结声明 [`recurrence_determinant`](lean:D5/S3/Arith/ContinuedFractions/PellCompanions.recurrence_determinant)）。
 
 有了交叉行列式，还要看区间朝哪里缩。把二阶递推写成
 
@@ -155,14 +155,20 @@ $$
 由 $q_{k+2}=2aq_{k+1}+cq_k$ 与 $q_{k+1}\ge2aq_k$ 得 $q_{k+2}\ge(4a^2+c)q_k$，所以乘积每拍至少乘以 $4a^2+c$，从 $q_0q_1=2ab^2$ 起归纳得下界。再展开一步，$q_{k+3}=(4a^2+c)q_{k+1}+c\cdot2aq_k\le(4a^2+2c)q_{k+1}$，从 $q_1q_2=2ab^2(4a^2+c)$ 起归纳得上界。$a,c$ 都为正时，$q_{k+1}=2aq_k$ 只在 $k=0$ 成立，取等情形由此定出。完整证明由 Lean 内核检查。
 :::
 
-::: {.remark #rem-om-appd-pell-nesting title="由分母乘积读出精确宽度（手工推导）"}
+::: {.remark #rem-om-appd-pell-nesting title="由分母乘积读出精确宽度"}
 设 $a>0$、$a^2<Db^2$，$c=Db^2-a^2$，记 $I_k=[\min(x_k,x_{k+1}),\,\max(x_k,x_{k+1})]$。把 [@thm-om-appd-pell-cross-determinant] 除以 $q_kq_{k+1}$，再代入 [@thm-om-appd-pell-width-bounds] 第 1 款，得
 
 $$
 \max I_k-\min I_k\;=\;\frac{b\,c^{k+1}}{q_kq_{k+1}}\;\le\;\frac{c}{2ab}\Bigl(\frac{c}{4a^2+c}\Bigr)^k,
 $$
 
-等号恰在 $k=0,1$ 成立。右端的公比小于 $1$，所以宽度趋于零。
+等号恰在 $k=0,1$ 成立（冻结声明 [`nested_with_exact_widths`](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerWidths.nested_with_exact_widths) 与 [`width_upper_bound`](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerWidths.width_upper_bound)）。右端的公比小于 $1$，所以宽度趋于零（`手工推导`）。代入第 2 款则得到从下一级起的下界
+
+$$
+\frac{c^2}{2ab\,(4a^2+c)}\Bigl(\frac{c}{4a^2+2c}\Bigr)^k\;\le\;\max I_{k+1}-\min I_{k+1},
+$$
+
+等号同样恰在 $k=0,1$ 成立（冻结声明 [`width_lower_bound`](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerWidths.width_lower_bound)）。
 
 佩尔机器取 $D=2,\ a=b=c=1$，此时 $q_kq_{k+1}\ge2\cdot5^k$，$q_{k+1}q_{k+2}\le10\cdot6^k$，于是
 
@@ -171,12 +177,12 @@ $$
 \frac{1}{10\cdot6^{k-1}}\;\le\;\frac{1}{q_kq_{k+1}}\quad(k\ge1).
 $$
 
-上界在 $k=0,1$ 取等号，下界在 $k=1,2$ 取等号，所以在这两种写法里，底数 $5$ 不能再大，$6$ 不能再小。实际的收缩倍数落在两者之间：由 $q_k=\bigl((1+\sqrt2)^{k+1}-(1-\sqrt2)^{k+1}\bigr)/(2\sqrt2)$，相邻两个宽度之比的倒数 $q_{k+2}/q_k$ 趋于 $(1+\sqrt2)^2=3+2\sqrt2\approx5.83$。
+精确宽度与速率 $2^{-k}$ 是冻结声明 [`dyadic_with_exact_widths`](lean:D5/S3/Arith/DiophantineApproximation/PellIntervalStream.dyadic_with_exact_widths)，两侧的界与取等条件是冻结声明 [`width_bounds`](lean:D5/S3/Arith/DiophantineApproximation/PellIntervalStream.width_bounds)：上界恰在 $k=0,1$ 取等号，下界恰在 $k=1,2$ 取等号，所以在这两种写法里，底数 $5$ 不能再大，$6$ 不能再小。实际的收缩倍数落在两者之间：由 $q_k=\bigl((1+\sqrt2)^{k+1}-(1-\sqrt2)^{k+1}\bigr)/(2\sqrt2)$，相邻两个宽度之比的倒数 $q_{k+2}/q_k$ 趋于 $(1+\sqrt2)^2=3+2\sqrt2\approx5.83$（`手工推导`）。
 :::
 
 每一拍只移动一个端点，两拍之后两端都已向内移动，因此 $I_{k+2}$ 落在 $I_k$ 的开内部。
 
-这些区间在有理数里最终什么也没有套住。设 $r=m/n$（$n\ge1$）属于每一个 $I_k$，则 $r^2$ 与 $2$ 同在 $I_k$ 两端点平方之间。两个端点都不超过 $3/2$，因此 $\lvert r^2-2\rvert\le3/(2\cdot5^k)$；而 $m^2\ne2n^2$ 使 $\lvert r^2-2\rvert\ge1/n^2$。只要 $2\cdot5^k>3n^2$，两者就矛盾（`手工推导`）。每个分数都会在一个可以事先算出的深度被逐出，$\sqrt2$ 不是藏在某处的一个有理数，它就是这串收缩的读数本身。
+这些区间在有理数里最终什么也没有套住。设 $r=m/n$（$n\ge1$）属于每一个 $I_k$，则 $r^2$ 与 $2$ 同在 $I_k$ 两端点平方之间。两个端点都不超过 $3/2$，因此 $\lvert r^2-2\rvert\le3/(2\cdot5^k)$；而 $m^2\ne2n^2$（冻结声明 [`nonsquare_iff_no_fraction`](lean:D5/S3/Arith/EuclideanDivision/ReducedFractions.nonsquare_iff_no_fraction)）使 $\lvert r^2-2\rvert\ge1/n^2$。只要 $2\cdot5^k>3n^2$，两者就矛盾，$r$ 已不在 $I_k$ 中；$n<q_k$ 时也是如此，因而 $n\le k$ 时总是如此（冻结声明 [`rational_leaves`](lean:D5/S3/Arith/DiophantineApproximation/PellIntervalStream.rational_leaves)）。分母小于 $q_k$ 的分数进不了 $I_k$，这一点不限于佩尔机器：在 [@rem-om-appd-pell-nesting] 中取 $c=1$，$I_k$ 里每个分数的分母都不小于 $q_k$，而端点 $p_k/q_k$ 恰好取到（冻结声明 [`least_denominator_in_interval`](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerWidths.least_denominator_in_interval)）。每个分数都会在一个可以由分母事先算出的深度被逐出，$\sqrt2$ 不是藏在某处的一个有理数，它就是这串收缩的读数本身。
 
 下面的短片从 $(1,1)$ 走起，把翻号、夹逼与收缩连成一条线，最后回到任意的 $D,a,b$。
 
@@ -200,13 +206,13 @@ $$
 两列区间流 $I,J$ **逐级相交**，记作 $I\sim J$，是指对每个 $k$ 都有 $I_k\cap J_k\ne\varnothing$。
 :::
 
-两种描述确实等价：给定按 $k$ 计算的程序，取 $S=\mathbb{N}$、$s_0=0$、$\gamma(k)=(I_k,k+1)$ 即可；反过来沿轨道走 $k$ 步便得到第 $k$ 个区间。嵌套与宽度只对从 $s_0$ 出发的轨道提要求，不对 $S$ 的每个状态提要求。佩尔机器取 $S=\mathbb{Z}_{>0}^2$、$s_0=(1,1)$，嵌套由 [@thm-om-appd-pell-nesting] 给出，宽度由 [@rem-om-appd-pell-nesting] 给出，满足全部条件；若从 $(1,100)$ 起步，第一个区间 $[1/100,\,201/101]$ 就宽过 $1$。
+两种描述确实等价：给定按 $k$ 计算的程序，取 $S=\mathbb{N}$、$s_0=0$、$\gamma(k)=(I_k,k+1)$ 即可；反过来沿轨道走 $k$ 步便得到第 $k$ 个区间。不问可计算性时，这对任何一列数据都成立：每一列都由这样一台机器读出，而一台机器永不停止，当且仅当它读出某一列无穷的数据，并且只读出这一列（冻结声明 [`sequences_are_readouts`](lean:D5/S3/Combinatorics/AutomataCircuits/PointedMachineReadouts.sequences_are_readouts)）。嵌套与宽度只对从 $s_0$ 出发的轨道提要求，不对 $S$ 的每个状态提要求（可计算性之外的部分是冻结声明 [`class_depends_on_reached_states`](lean:D5/S3/Analysis/IntervalStreams/PointedIntervalMachines.class_depends_on_reached_states)）。佩尔机器取 $S=\mathbb{Z}_{>0}^2$、$s_0=(1,1)$，嵌套由 [@thm-om-appd-pell-nesting] 给出，宽度由 [@rem-om-appd-pell-nesting] 给出，满足全部条件。换成 [@rem-om-appd-pell-nesting] 里的其他 $D,a,b$，嵌套仍在，宽度界 $2^{-k}$ 只需核对头两级：它对每一级成立，当且仅当 $c\le2ab$ 且 $c^2\le ab(4a^2+c)$，$D\ge2$ 时第一条就够了（冻结声明 [`dyadic_rate_iff`](lean:D5/S3/Arith/DiophantineApproximation/QuadraticPowerWidths.dyadic_rate_iff)）。例如 $a=b=1$ 时 $D=3$ 合格，$D=5$ 的第一个区间 $[1,3]$ 就太宽。初值也不能随意换。从 $(p,q)$ 起步的佩尔机器，$q>0$，读出合格的区间流，当且仅当 $\lvert p^2-2q^2\rvert\le q(p+q)$（冻结声明 [`quadratic_machine_starts`](lean:D5/S3/Analysis/IntervalStreams/PointedIntervalMachines.quadratic_machine_starts)）。从 $(1,100)$ 起步便不合格：第一个区间 $[1/100,\,201/101]$ 就宽过 $1$。
 
-每个状态都写得完，状态的总数却必须没有上限。若 $S$ 只有 $n$ 个元素（初态计入），冻结声明 [`finite_orbit_and_readout_eventually_periodic`](lean:D5/S3/ObserverMemory/Prediction/FiniteOrbitPeriodBound.finite_orbit_and_readout_eventually_periodic) 给出 $\mu\ge0$ 与 $p\ge1$，满足 $\mu+p\le n$，使轨道与输出的区间从第 $\mu$ 级起都以 $p$ 为周期；它建立在 Mathlib 上，公理的许可上界为标准三公理。嵌套的区间列一旦循环就不再变化，因为 $t\ge\mu$ 时 $I_t\supseteq I_{t+1}\supseteq I_{t+p}=I_t$；宽度又趋于零，于是至迟从第 $n-1$ 级起恒为一个点 $[r,r]$，$r$ 是有理数。反过来，每个有理数 $r$ 只需一个状态、恒输出 $[r,r]$ 即可。所以有限状态的机器恰好给出有理数（`手工推导`）。佩尔机器要夹住 $\sqrt2$，内存里的两个整数就非得一直长下去不可。
+每个状态都写得完，状态的总数却必须没有上限。若 $S$ 只有 $n$ 个元素（初态计入），冻结声明 [`orbit_and_readout_period`](lean:D5/S3/ObserverMemory/Prediction/ListedOrbitPeriod.orbit_and_readout_period) 给出 $\mu\ge0$ 与 $p\ge1$，满足 $\mu+p\le n$，使轨道与输出的区间从第 $\mu$ 级起都以 $p$ 为周期。嵌套的区间列一旦循环就不再变化，因为 $t\ge\mu$ 时 $I_t\supseteq I_{t+1}\supseteq I_{t+p}=I_t$；宽度又趋于零，于是至迟从第 $n-1$ 级起恒为一个点 $[r,r]$，$r$ 是有理数。反过来，每个有理数 $r$ 只需一个状态、恒输出 $[r,r]$ 即可。所以有限状态的机器恰好给出有理数（冻结声明 [`finite_states_iff_rational`](lean:D5/S3/Analysis/IntervalStreams/FiniteStateStreams.finite_states_iff_rational)）；宽度按 $2^{-k}$ 收缩时，这个 $r$ 还是同时落在每一级区间里的唯一一个有理数（冻结声明 [`finite_state_limit`](lean:D5/S3/Analysis/IntervalStreams/FiniteStateStreams.finite_state_limit)）。佩尔机器要夹住 $\sqrt2$，内存里的两个整数就非得一直长下去不可。
 
-级数 $n-1$ 恰好记下了状态数（`手工推导`）。不计宽度，一列嵌套有理区间能由 $n$ 个状态生成，当且仅当它从第 $n-1$ 级起不变。必要性已如上述；反过来取状态 $0,1,\dots,n-1$，让状态 $j$ 输出 $I_j$ 并走到 $\min(j+1,n-1)$ 即可。所以 $n\ge2$ 时这个界不能再小：令 $I_k=[0,2^{-k}]$（$k\le n-2$），此后恒为 $[0,0]$，它是合格的区间流，用 $n$ 个状态就能生成，直到第 $n-1$ 级才停住。由此，嵌套区间列能由有限个状态生成、终将不变、只取有限多个不同的区间，三者等价。最后一条推出前一条，是因为有限多个区间里总有一个出现无穷多次，而夹在它两次出现之间的各级都与它互相包含，只能等于它；这也是升链条件的特例，固定版本的 Mathlib 有其证明 [`WellFoundedGT.monotone_chain_condition`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Order/OrderIsoNat.lean#L253)，不计入本书的 Lean 验证。这里用到互相包含的两个区间必相等。若把端点写成不约分的分数，并把不同写法算作不同的端点，这一点就不成立：$[1/2,1/2]$ 与 $[2/4,2/4]$ 互相包含，两者交替仍是嵌套列，只有两种写法却永远在变；此时 $n$ 个状态的机器仍终将循环，但“不变”要减弱为“从第 $n-1$ 级起各区间互相包含”。
+级数 $n-1$ 恰好记下了状态数。不计宽度，一列嵌套有理区间能由 $n$ 个状态生成，当且仅当它从第 $n-1$ 级起不变（冻结声明 [`generated_iff_settled`](lean:D5/S3/Analysis/IntervalStreams/FiniteStateStreams.generated_iff_settled)）。必要性已如上述；反过来取状态 $0,1,\dots,n-1$，让状态 $j$ 输出 $I_j$ 并走到 $\min(j+1,n-1)$ 即可。这里“由 $n$ 个状态生成”说的就是机器：一列有理区间由至多 $n$ 个状态生成，当且仅当它按端点的值与某台永不停止的机器的读出相同，那台机器的状态至多 $n$ 个（冻结声明 [`finite_state_sequences_are_machine_readouts`](lean:D5/S3/Analysis/IntervalStreams/PointedIntervalMachines.finite_state_sequences_are_machine_readouts)）。级数 $n-1$ 这个界在 $n\ge2$ 时不能再小：令 $I_k=[0,2^{-k}]$（$k\le n-2$），此后恒为 $[0,0]$，它是合格的区间流，用 $n$ 个状态就能生成，直到第 $n-1$ 级才停住，少一个状态便不行（冻结声明 [`state_count_sharp`](lean:D5/S3/Analysis/IntervalStreams/FiniteStateStreams.state_count_sharp)）。由此，嵌套区间列能由有限个状态生成、终将不变、只取有限多个不同的区间，三者等价（后两条的等价是冻结声明 [`settles_iff_finitely_many_values`](lean:D5/S3/Analysis/IntervalStreams/FiniteStateStreams.settles_iff_finitely_many_values)）。最后一条推出前一条，是因为有限多个区间里总有一个出现无穷多次，而夹在它两次出现之间的各级都与它互相包含，只能等于它。这里用到互相包含的两个区间必相等，所引声明也都按值比较端点。若把端点写成不约分的分数，并把不同写法算作不同的端点，这一点就不成立：$[1/2,1/2]$ 与 $[2/4,2/4]$ 互相包含，两者交替仍是嵌套列，只有两种写法却永远在变；此时 $n$ 个状态的机器仍终将循环，但“不变”要减弱为“从第 $n-1$ 级起各区间互相包含”（`手工推导`）。
 
-宽度界选 $2^{-k}$ 只是为了统一书写。只要一列可计算的嵌套有理区间的宽度趋于零，就可以对每个 $m$ 逐项搜索第一个宽度不超过 $2^{-m}$ 的 $k\ge m$；宽度比较是有理数比较，搜索必定停下，按这些 $k$ 重新取样便满足定义（`手工推导`）。
+宽度界选 $2^{-k}$ 只是为了统一书写。只要一列可计算的嵌套有理区间的宽度趋于零，就可以对每个 $m$ 逐项搜索，找到一个宽度不超过 $2^{-m}$ 的级数 $f(m)$；宽度比较是有理数比较，搜索必定停下（`手工推导`）。再把第 $\max(f(0),\dots,f(m))$ 级取作新的第 $m$ 级，便满足定义，$f$ 本身不必递增（冻结声明 [`sampling_reaches_dyadic_rate`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.sampling_reaches_dyadic_rate)）。
 
 两台不同的机器可能在说同一个数，所以需要“逐级相交”这一关系。两个闭区间 $[a,b]$、$[c,d]$ 相交当且仅当 $a\le d$ 且 $c\le b$，每一级的检查都是两次有理数比较。自反与对称一目了然，传递性则不然：$I_k$ 碰到 $J_k$，$J_k$ 碰到 $K_k$，单看这一级，$I_k$ 与 $K_k$ 完全可以各在 $J_k$ 的一头。
 
@@ -224,7 +230,7 @@ $$
 端点有序时，最后一条就是 [@def-om-appd-interval-stream] 所说的闭区间逐级相交。
 :::
 
-所引的冻结定义对任意集合与任意关系写出，传递与两两可比是本节随后两条对一般 $X$ 陈述的定理的前提；“不困住间隙”没有单独命名，定理里用 `Traps` 直接写出这个条件。这些定义的严格端只用到 `OmegaInit`，记录为 `strict_omega.axioms: []`。
+所引的冻结定义对任意集合与任意关系写出，传递与两两可比是本节随后两条对一般 $X$ 陈述的定理的前提；“不困住间隙”没有单独命名，定理里用 `Traps` 直接写出这个条件。这些定义的严格端只用到 `OmegaInit`，记录为 `strict_omega.axioms: []`；官方端也为 `[]`。
 
 保界比嵌套宽松：它允许端点小幅后退，只要求每个严格的界最终重新成立。嵌套流总是保界的，从第 $k$ 级起界就一直成立。
 
@@ -293,7 +299,7 @@ $$
 
 对嵌套且端点有序的 $J$，第 1 条经典地说就是宽度趋于零。所以宽度趋零不是为了方便而加的条件：对这样的有理流，恰好是它使相交关系可以经由 $J$ 传递。端点有序不能省：下端点恒为 $1$、上端点恒为 $0$ 的流保界，也让相交关系传递，宽度却恒为 $-1$（`手工推导`）。第 1 条写成“没有正的下界”，并不直接交出一个足够窄的级数。两种说法经典地等价，但若能对每列端点有序的嵌套流都从传递性构造出那一级，就会得到马尔可夫原理：给定一列不可能全为 $0$ 的 $0,1$，令下端点恒为 $0$，上端点在出现第一个 $1$ 之前取 $1$、之后取 $0$。这列流嵌套且端点有序，宽度不可能恒为 $1$，所以第 1 条成立，传递性随之成立；此时找到宽度小于 $1$ 的一级，就等于找到了一个 $1$（`手工推导`）。这也是 [@def-om-appd-interval-stream] 要求显式收敛模的理由：它直接写明走到哪一级才够窄。
 
-以上四条定理所引声明的严格端只用到 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`，论证中不出现实数。
+以上四条定理所引声明的严格端只用到 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`；官方端，[@thm-om-appd-stream-equivalence] 与 [@thm-om-appd-stream-shrinking] 所引的声明记有 `propext`，另两条为 `[]`。论证中不出现实数。
 
 有了这条关系，“区间流的读数”就可以像 `Omega.FiniteRatio.Equivalent` 之于分数那样使用：带着等价关系计算，不必构造商类型。
 
@@ -301,14 +307,14 @@ $$
 
 代数里的 $\delta$ 满足 $\delta^2=2$。现在可以问，佩尔机器的读数平方之后是不是 $2$，并且只用有理数回答。
 
-::: {.example #ex-om-appd-stream-square title="佩尔流的平方与常值流 2 逐级相交（手工推导）"}
+::: {.example #ex-om-appd-stream-square title="佩尔流的平方与常值流 2 逐级相交"}
 记佩尔区间 $I_k=[a_k,b_k]$，其中 $1\le a_k<b_k\le3/2$。逐端点平方得到嵌套区间 $[a_k^2,b_k^2]$，宽度为
 
 $$
 b_k^2-a_k^2\;=\;(b_k+a_k)(b_k-a_k)\;\le\;\frac{3}{2\cdot5^k}.
 $$
 
-第 $0$ 级是 $[1,\,9/4]$，宽 $5/4$，超过了定义允许的 $1$。把编号后移一格就好：令 $S_k=[a_{k+1}^2,\,b_{k+1}^2]$，宽度至多 $\dfrac{3}{10\cdot5^k}\le2^{-k}$，于是 $S$ 是合格的区间流。由 [@thm-om-appd-pell-nesting]，每个 $I_k$ 的左端点平方小于 $2$、右端点平方大于 $2$，故 $2$ 属于每个 $S_k$，所以 $S$ 与常值流 $[2,2],[2,2],\dots$ 逐级相交。例如 $S_0=[49/25,\,9/4]$，$S_1=[49/25,\,289/144]$，都含有 $2$。
+第 $0$ 级是 $[1,\,9/4]$，宽 $5/4$，超过了定义允许的 $1$。把编号后移一格就好：令 $S_k=[a_{k+1}^2,\,b_{k+1}^2]$，宽度至多 $\dfrac{3}{10\cdot5^k}\le2^{-k}$，于是 $S$ 是合格的区间流，而不移就不合格。由 [@thm-om-appd-pell-nesting]，每个 $I_k$ 的左端点平方小于 $2$、右端点平方大于 $2$，故 $2$ 属于每个 $S_k$，所以 $S$ 与常值流 $[2,2],[2,2],\dots$ 逐级相交（冻结声明 [`square_meets_two`](lean:D5/S3/Arith/DiophantineApproximation/PellIntervalStream.square_meets_two)）。例如 $S_0=[49/25,\,9/4]$，$S_1=[49/25,\,289/144]$，都含有 $2$（`NUM`）。
 :::
 
 第十二章用规则规定了 $\delta^2=2$，这里则是一串区间算出来的 $2$。后移一格也预告了一般情形：区间相加时误差相加，区间相乘时误差还要乘上端点的大小，因此一般要先把输入多展开几级，才能交出合格的输出；求倒数则还需要一份证据，表明分母的某一级区间不含零。要展开几级，怎样的证据才够，下一节对任意两列流给出答案。
@@ -335,7 +341,7 @@ $X$ 是有序域时，再令 $(I^{-1})_k=[1/b_k,\;1/a_k]$，并约定除以零�
 - $I$ **每级避零**，是指每一级的两个端点同为正或同为负。
 :::
 
-逐级相交、端点有序、嵌套与保界，沿用 [@def-om-appd-overlap-streams] 的说法；相交指的始终是那两个不等式。本节与下节新引的定理，除本节末尾列出的有理版本外，都建立在 Mathlib 上，冻结记录的公理为 `propext`、`Classical.choice` 与 `Quot.sound`，不属于第 22.3 节的严格库结果。[@def-om-appd-stream-operations] 所引的定义同在这些模块里，也没有严格端记录：乘法、幅值与收敛模的声明行公理为 `propext`，其余各条为空。
+逐级相交、端点有序、嵌套与保界，沿用 [@def-om-appd-overlap-streams] 的说法；相交指的始终是那两个不等式。本节与下节新引的定理，除本节末尾列出的有理版本、速率 $2^{-k}$ 的收敛模判据与讲重新编号时所引的声明外，都建立在 Mathlib 上，冻结记录的公理为 `propext`、`Classical.choice` 与 `Quot.sound`，不属于第 22.3 节的严格库结果。[@def-om-appd-stream-operations] 所引的定义同在这些模块里，也没有严格端记录：乘法、幅值与收敛模的声明行公理为 `propext`，其余各条为空。
 
 第一件事最要紧。同一个数可以由不同的流表示，运算必须不在乎换了哪一列。
 
@@ -402,7 +408,14 @@ $$
 和的宽度是宽度之和，两项各占一半误差。积的宽度不超过 $m_k(I)\,v+m_k(J)\,u$，用 $A,B$ 代替幅值后同样各占一半；某个上界为零时，对应的一项本来就是零。完整证明由 Lean 内核检查。
 :::
 
-嵌套且端点有序时，幅值逐级不增，$A,B$ 取第 $0$ 级的幅值即可。要回到 [@def-om-appd-interval-stream] 规定的速率 $2^{-k}$，还须重新编号：和的第 $k$ 级取自两个输入的第 $k+1$ 级；若 $A,B\le2^s$，$s$ 为自然数，积的第 $k$ 级取自第 $k+s+1$ 级（`手工推导`）。佩尔流的幅值不超过 $3/2$，按这条通用规则须后移两格；它自己缩得比 $2^{-k}$ 快，所以上一节只移了一格。
+嵌套且端点有序时，幅值逐级不增，$A,B$ 取第 $0$ 级的幅值即可。收敛模也有现成的：$\mu$ 对每一列宽度的绝对值不超过 $2^{-k}$ 的有理流都是收敛模，当且仅当对每个 $\varepsilon>0$ 都有 $2^{-\mu(\varepsilon)}\le\varepsilon$；$\varepsilon$ 写成分母为 $n$ 的分数时，取 $\mu(\varepsilon)=n-1$ 即可（冻结声明 [`dyadic_rate_moduli`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.dyadic_rate_moduli)）。
+
+要让运算的结果回到 [@def-om-appd-interval-stream] 规定的速率 $2^{-k}$，还须重新编号。对该定义下的区间流 $I,J$，每种运算要多展开几级都有准确的答案。
+
+- **和**的第 $k$ 级取自两个输入的第 $k+1$ 级；常值流与取负不必移动。哪一个加数都不能不移：把 $[0,2^{-k}]$ 与自己相加，只要有一个加数停在第 $k$ 级或更浅，不论另一个取到多深，和都宽过 $2^{-k}$（冻结声明 [`sum_level_shift`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.sum_level_shift)）。
+- **积**的一个因子要移多少，看的是另一个因子有多大。若 $I$ 的幅值不超过 $2^s$，$J$ 的幅值不超过 $2^t$，$s,t$ 为自然数，则积的第 $k$ 级由 $I$ 的第 $k+t+1$ 级与 $J$ 的第 $k+s+1$ 级相乘而得；幅值只需在 $I$ 的第 $t+1$ 级与 $J$ 的第 $s+1$ 级核对，合适的 $s,t$ 总能从两列的第 $0$ 级读出（冻结声明 [`product_level_shift`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.product_level_shift)）。这两个级数也不能再小：对每一组 $s,t$，流 $[2^s-2^{-k},\,2^s]$ 与 $[2^t-2^{-k},\,2^t]$ 都满足上述幅值界，而除去 $k=s=t=0$，只要前者停在第 $k+t$ 级或更浅，或者后者停在第 $k+s$ 级或更浅，不论另一个因子取到多深，积都宽过 $2^{-k}$（冻结声明 [`product_shift_sharp`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.product_shift_sharp)）。
+
+重新编号不妨碍换流：两列逐级相交的嵌套流，各按任意一组级数取样，仍逐级相交（冻结声明 [`overlap_after_sampling`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.overlap_after_sampling)）。佩尔流的幅值不超过 $3/2$，可取 $s=t=1$，按这条通用规则须后移两格；它自己缩得比 $2^{-k}$ 快，所以上一节只移了一格。
 
 剩下求逆。端点取倒数会对调次序，而含有零的区间，只要不是 $[0,0]$，逆就一定翻成反序：$[-1,1]$ 的逆是 $[1,-1]$，$[0,2]$ 的逆是 $[1/2,0]$。每级避零正好排除这些情形。
 
@@ -419,11 +432,11 @@ $$
 在同号的数之间取倒数恰好颠倒次序，两个端点又随之对调，于是各条性质保持；再求一次逆便回到原来的流，所以反方向也成立。至于第 2 款，只要有一个端点不为零，它与自己的倒数之积就是 $1$，恰是四个端点积之一。完整证明由 Lean 内核检查。
 :::
 
-第 2 款有点出人意料：$[-1,1]$ 与它的反序“逆”相乘得 $[-1,1]$，照样含有 $1$。所以“乘起来碰到 $1$”不能证明求逆有意义，避零才是那份证据。它的强弱还决定代价：[`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_modulus) 说，若 $\mu$ 是 $I$ 的收敛模，$\delta>0$，并且从第 $N$ 级起两端点的绝对值都不小于 $\delta$，则 $\varepsilon\mapsto\max\bigl(N,\,\mu(\delta^2\varepsilon)\bigr)$ 是 $I^{-1}$ 的收敛模。离零越近，要多展开的级数越多。
+第 2 款有点出人意料：$[-1,1]$ 与它的反序“逆”相乘得 $[-1,1]$，照样含有 $1$。所以“乘起来碰到 $1$”不能证明求逆有意义，避零才是那份证据。它的强弱还决定代价：[`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/Inverse.inverse_modulus) 说，若 $\mu$ 是 $I$ 的收敛模，$\delta>0$，并且从第 $N$ 级起两端点的绝对值都不小于 $\delta$，则 $\varepsilon\mapsto\max\bigl(N,\,\mu(\delta^2\varepsilon)\bigr)$ 是 $I^{-1}$ 的收敛模。离零越近，要多展开的级数越多。对 [@def-om-appd-interval-stream] 的嵌套有理区间流，这笔代价同样有准确的数：若第 $N$ 级整个在零的一侧，离零至少 $2^{-t}$，则取 $I$ 的第 $\max(N,k+2t)$ 级求逆作为第 $k$ 级，得到的流每级避零，速率也合格；只知道第 $N$ 级避零时，合适的 $t$ 可以从那一级的两个端点算出（冻结声明 [`inverse_level_shift`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.inverse_level_shift)）。这个 $2t$ 也省不掉：流 $[2^{-t},\,2^{-t}+2^{-k}]$ 每一级都离零 $2^{-t}$，而 $k+t\ge2$ 时，它在第 $k+2t$ 级之前的每一级，逆都宽过 $2^{-k}$（冻结声明 [`inverse_shift_sharp`](lean:D5/S3/Analysis/IntervalStreams/DyadicLevelShifts.inverse_shift_sharp)）。
 
 佩尔流是最省事的情形。它的端点都不小于 $1$，取 $N=0$、$\delta=1$，收敛模原封不动，一格也不用移。第 $0$ 级的逆是 $[2/3,1]$，宽 $1/3$；它与 $[1,3/2]$ 的积是 $[2/3,3/2]$，含有 $1$（`手工推导`）。
 
-上面各条对一般的有序环与有序域陈述。本书用来计算的流，端点都是有理数；对这一情形，同样的结论在严格库中另有证明：论证不经过实数；分数按写出的分子与分母保存，值相等的分数不靠商并成一个，两条流相等，指每一级的两个端点分别是值相等的分数。加、取负、乘与求逆照 [@def-om-appd-stream-operations] 的公式对分数逐级写成 [`add`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.add)、[`neg`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.neg)、[`mul`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.mul) 与 [`inv`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inv)，宽度、幅值、收敛模与避零写成 [`width`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.width)、[`magnitude`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude)、[`Modulus`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.Modulus) 与 [`AvoidsZero`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.AvoidsZero)。与逐级相交的相容性、运算律与分配律见 [`overlap_congruence`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.overlap_congruence)、[`ring_laws`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.ring_laws) 与 [`distributivity`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.distributivity)；乘积的值域、幅值与宽度见 [`product_range`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_range) 与 [`magnitude_width_mul`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude_width_mul)；结构的保持、乘积保界与次序条件不可去见 [`structure_preserved`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.structure_preserved)、[`product_keeps_bounds`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_keeps_bounds) 与 [`order_not_removable`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.order_not_removable)；和与积的收敛模见 [`explicit_moduli`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.explicit_moduli)；求逆各款与逆的收敛模见 [`inverse_laws`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_laws) 与 [`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_modulus)。收敛模在这里是分数写法的函数，不要求在值相等的分数上取同一个值。这八条定义与十一条定理的严格端只用到 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`；证明写在 OmegaMath 库里，这里的定理逐条套用它们。
+上面各条对一般的有序环与有序域陈述。本书用来计算的流，端点都是有理数；对这一情形，同样的结论在严格库中另有证明：论证不经过实数；分数按写出的分子与分母保存，值相等的分数不靠商并成一个，两条流相等，指每一级的两个端点分别是值相等的分数。加、取负、乘与求逆照 [@def-om-appd-stream-operations] 的公式对分数逐级写成 [`add`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.add)、[`neg`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.neg)、[`mul`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.mul) 与 [`inv`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inv)，宽度、幅值、收敛模与避零写成 [`width`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.width)、[`magnitude`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude)、[`Modulus`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.Modulus) 与 [`AvoidsZero`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.AvoidsZero)。与逐级相交的相容性、运算律与分配律见 [`overlap_congruence`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.overlap_congruence)、[`ring_laws`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.ring_laws) 与 [`distributivity`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.distributivity)；乘积的值域、幅值与宽度见 [`product_range`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_range) 与 [`magnitude_width_mul`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.magnitude_width_mul)；结构的保持、乘积保界与次序条件不可去见 [`structure_preserved`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.structure_preserved)、[`product_keeps_bounds`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.product_keeps_bounds) 与 [`order_not_removable`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.order_not_removable)；和与积的收敛模见 [`explicit_moduli`](lean:D5/S3/Analysis/IntervalStreams/RationalArithmetic.explicit_moduli)；求逆各款与逆的收敛模见 [`inverse_laws`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_laws) 与 [`inverse_modulus`](lean:D5/S3/Analysis/IntervalStreams/RationalInverse.inverse_modulus)。收敛模在这里是分数写法的函数，不要求在值相等的分数上取同一个值。这八条定义与十一条定理的严格端只用到 `OmegaInit` 与 `OmegaMath`，记录为 `strict_omega.axioms: []`；官方端，定理记有 `propext`，定义为 `[]`。证明写在 OmegaMath 库里，这里的定理逐条套用它们。速率 $2^{-k}$ 的收敛模判据与讲重新编号时所引的声明也是如此。
 
 ## 22.6 这个模型装得下什么，装不下什么 {#sec-om-appd-stream-boundary}
 
@@ -484,6 +497,6 @@ $$
 
 出处如下。可计算实数，以及停机问题这类不可判定性结果的源头，见 A. M. Turing，*On Computable Numbers, with an Application to the Entscheidungsproblem*（1936，*Proc. London Math. Soc.* (2) 42，230–265，[10.1112/plms/s2-42.1.230](https://doi.org/10.1112/plms/s2-42.1.230)），以及随后的 *A Correction*（1938，同刊 43，544–546，[10.1112/plms/s2-43.6.544](https://doi.org/10.1112/plms/s2-43.6.544)）。停机概率 $\Omega$ 及其随机性见 G. J. Chaitin，*A Theory of Program Size Formally Identical to Information Theory*（1975，*J. ACM* 22(3)，329–340，[10.1145/321892.321894](https://doi.org/10.1145/321892.321894)）。无可计算极限的有界单调序列见 E. Specker，*Nicht konstruktiv beweisbare Sätze der Analysis*（1949，*J. Symb. Logic* 14(3)，145–158，[10.2307/2267043](https://doi.org/10.2307/2267043)）。以带收敛模的有理逼近系统地建立实分析，见 E. Bishop，*Foundations of Constructive Analysis*（McGraw-Hill，1967）。
 
-还剩一件没有做完的事。区间流的加法、乘法以及带远离零证据的求逆，数学上早已清楚，毕晓普的书就在有理逼近列上建立了实数的算术。[第 22.5 节](#sec-om-appd-stream-arithmetic)在两个层次上给出了形式化：一般有序环、有序域上的定理建立在 Mathlib 上，用到标准三公理；有理端点的版本留在 `OmegaInit` 与 `OmegaMath` 之内，运算逐级写出，与 $\sim$ 相容，运算律、收敛模与避零求逆各款齐备，严格端的记录不含公理，分数与流都不取商。[@ex-om-appd-stream-square] 是其中最小的一个手算样本。把流读成实数的 [@thm-om-appd-stream-regular-reals] 谈的是经典实数，仍属使用标准三公理的外层。尚缺的是再往后的部分：按 [@def-om-appd-interval-stream] 规定的速率重新编号、把运算落到喉口余代数上，以及只用流与 $\sim$ 建立积分与谱理论，并且都在同一严格库内完成。这部分在本书标为 `OPEN`，列在第十九章的 [@prob-om-appd-open-frontiers] 第 2 项。
+还剩一件没有做完的事。区间流的加法、乘法以及带远离零证据的求逆，数学上早已清楚，毕晓普的书就在有理逼近列上建立了实数的算术。[第 22.5 节](#sec-om-appd-stream-arithmetic)在两个层次上给出了形式化：一般有序环、有序域上的定理建立在 Mathlib 上，用到标准三公理；有理端点的版本在严格端留在 `OmegaInit` 与 `OmegaMath` 之内，运算逐级写出，与 $\sim$ 相容，运算律、收敛模与避零求逆各款齐备，按 [@def-om-appd-interval-stream] 规定的速率重新编号时该取哪一级也已定出，公理记录为 `[]`，官方端记有 `propext`，分数与流都不取商。[@ex-om-appd-stream-square] 是其中最小的一个手算样本。把流读成实数的 [@thm-om-appd-stream-regular-reals] 谈的是经典实数，仍属使用标准三公理的外层。同一严格库内还完成了几步：运算已经落到带起点的机器上，只是编码有限、转移可计算这一条不在定理之内；有理系数多项式在有理端点之间的积分、它在每个两端变号的区间里的一个零点，以及判别式非负的二阶有理矩阵的特征值，都已写成有理区间流（见[第 19.7 节](ch19-closed-4096-and-throat42-coinduction.md#sec-om-appd-open)）。尚缺的是再往后的部分：机器的编码与转移可计算的形式化证明，在有理点取无理值的函数的积分，端点由流给出的积分，以及任意阶矩阵乃至算子的谱理论，并且都只用流与 $\sim$，在同一严格库内完成。这部分在本书标为 `OPEN`，列在第十九章的 [@prob-om-appd-open-frontiers] 第 2 项。
 
 回头看，两种 $\sqrt2$ 各有分工。需要精确相等、求逆或极值时，用第十二章的有序对，一步到位；需要与别的数比大小，或交给仪器一个读数时，才开动佩尔机器，要几级就展开几级。连接两者的，是同一个等于 $-1$ 的范数。

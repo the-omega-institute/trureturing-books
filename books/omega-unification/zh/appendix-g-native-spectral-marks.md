@@ -234,7 +234,7 @@ $$
 $$
 黎曼–冯·曼戈尔特公式的余项为 $O(\log t)$，故在 $\arccos(c(p))/D$ 的充分大固定距离内存在纵坐标。其余弦偏差为 $O(D)$，而最大点一阶导数为零，邻域内二阶导数一致有界。
 
-## 最坏相位附近的标记
+## 最坏相位附近的标记 {#ou-native-mark-window}
 
 沿用[移动峰值](#ou-native-mark-noise)及归一化带符号泊松律。设 $\epsilon\downarrow0$、$D=o(\sqrt\epsilon)$、$p=o(1)$、$TD\to\infty$。令 $c_*=c(0)$、$K=-f_{cc}(c_*,0)$。则
 $$
@@ -299,7 +299,7 @@ $$
 
 负峰与正峰密度比为 $q<1$。前述 $\lambda,K,c_*$ 的界给出 $F_3<1+q$ 和 $F_2>1$。故将三个输出集中在任何一侧都不及分配到两侧，且 $F_2+q>1+qF_2$。分配与极限得证。
 
-## 任意固定输出数的有限分割
+## 任意固定输出数的有限分割 {#ou-native-mark-finite}
 
 沿用[两位标记的记号](#ou-native-mark-two-bits)，令 $\tau=\kappa/\lambda$。在任一峰处将缩放位移再乘 $\sqrt\lambda$。将 $[-4,4]$ 分给 $m$ 个标签和一个丢弃标签，记选中标签的最大总长度为 $L_m$。每个非空选中标签在其区间并集上的均匀长度分布须满足
 $$
@@ -329,7 +329,7 @@ b>\frac{2}{\sqrt{\tau+1/3}}+0.00023.
 $$
 因此 $L_3\ge2b>L_2+0.00046$。该增益已验证，此分割的最优性尚未确定。
 
-## 最优标签的二次上包络
+## 最优标签的二次上包络 {#ou-native-mark-envelope}
 
 对[有限分割问题](#ou-native-mark-finite)，当 $m\ge1$ 时，存在最优解填满一个包含零的区间，连续段数至多为 $2m-1$。每个使用的标签的损失恰为一。
 
@@ -657,7 +657,7 @@ P_{\lfloor J/k\rfloor},\qquad P_{\lfloor J/(2k)\rfloor}.
 $$
 这是因为几何界限制了含丢弃符号的谱字母表大小，而对应的乘积编码可传递任一这样的字母表。未使用的符号可以省略。
 
-在 RH 窗口假设下，令 $J\to\infty$ 且 $J^2R_*\to0$。跨越阈值产生的损失满足
+在 RH 窗口内，令 $J\to\infty$ 且 $J^2R_*\to0$。跨越阈值产生的损失满足
 $$
 \frac{\sqrt\lambda}{D\ell\sqrt\epsilon}
 \left(P_{\lfloor J/k\rfloor}-P_{\lfloor J/(2k)\rfloor}\right)=\Theta(J^{-2}).

@@ -63,7 +63,7 @@ $$
 - **唯有三维球面 $S^3 \cong \mathrm{Sp}(1)$（$n = 4$）**：它是**唯一既非阿贝尔又是紧李群的球面**，同时四维坐标使 $\Gamma(\frac{1}{2})^4 = \pi^2$ 与 $\sigma(S^3) = 2\pi^2$ 无根号精确对消，且径向伽马因子 $\Gamma(m + 2) / \Gamma(2) = (m + 1)!$ 直接化为纯整数阶乘！
 
 ::: {.remark #rem-ch11-shadow-vs-intrinsic title="经典高斯推导与内生阶乘定义（文献结果与代数重构）"}
-借助高斯积分与伽马函数计算球面单项式积分的经典技巧见 G. B. Folland（*Amer. Math. Monthly* **108**(5), 446–448, 2001，文献结果）。在 `OmegaMath` 的零公理体系中，上述推导扮演的是**阴影对齐验证**的角色：它向熟悉经典实分析的读者解释“为何 $\pi$ 必定消失”；而在零公理内核内部，我们根本不需要先构造 $\mathbb{R}$、$\pi$ 或勒贝格测度，而是直接把阶乘公式作为有理线性泛函的内生定义，并仅凭整数四则运算验明其归一性、坐标置换对称性，以及 $\kappa$ 多项式上的特征标正交性！齐次不变性则由第 11.2 节的整数阶乘约分给出（手工推导）。
+借助高斯积分与伽马函数计算球面单项式积分的经典技巧见 G. B. Folland（*Amer. Math. Monthly* **108**(5), 446–448, 2001，文献结果）。在 `OmegaMath` 的零公理体系中，上述推导扮演的是**阴影对齐验证**的角色：它向熟悉经典实分析的读者解释“为何 $\pi$ 必定消失”；而在零公理内核内部，我们根本不需要先构造 $\mathbb{R}$、$\pi$ 或勒贝格测度，而是直接把阶乘公式作为有理线性泛函的内生定义，并仅凭整数四则运算验明其归一性、坐标置换对称性、齐次不变性，以及 $\kappa$ 多项式上的特征标正交性！其中齐次不变性由第 11.2 节的整数阶乘约分给出。
 :::
 
 ---
@@ -87,19 +87,19 @@ $$
 
 这套纯有理定义要成为良定义的球面泛函，必须通过一道最锋利的内部一致性检验：同一有理函数写成 $\frac{P(q)}{\lVert q\rVert^{2m}}$ 与分子分母同乘 $\lVert q\rVert^2 = w^2 + x^2 + y^2 + z^2$ 写成 $\frac{(w^2 + x^2 + y^2 + z^2)P(q)}{\lVert q\rVert^{2m + 2}}$ 时，泛函给出的数值必须分毫不差地相等！
 
-用不到三行纯整数阶乘约分，就能不借任何积分或极限将其证毕。对任意 $(a, b, c, d) \in \mathbb{N}^4$（$m = a + b + c + d$），将 $a$ 递增 $1$ 后阶乘比值立得：
+用不到三行纯整数阶乘约分，就能不借任何积分或极限将其证毕。对任意 $(a, b, c, d) \in \mathbb{N}^4$（$m = a + b + c + d$），矩 $H(a, b, c, d)$ 是正数，将 $a$ 递增 $1$ 后阶乘比值立得（[`haar_moment_step`](lean:D5/S3/Quantum/AURICOmega/HaarMoments/StepLaw.haar_moment_step)，四枚坐标各有同样的比值）：
 
 $$
 \frac{H(a + 1, b, c, d)}{H(a, b, c, d)} \;=\; \frac{(2a + 2)(2a + 1)}{4\,(a + 1)\,(m + 2)} \;=\; \frac{2a + 1}{2\,(m + 2)}.
 $$
 
-由于公式对四枚坐标完全对称，将四项分子直接相加：
+由于公式对四枚坐标完全对称，将四项分子直接相加（[`haar_moment_direction_sum`](lean:D5/S3/Quantum/AURICOmega/HaarMoments/StepLaw.haar_moment_direction_sum)）：
 
 $$
 \frac{H(a + 1, b, c, d) + H(a, b + 1, c, d) + H(a, b, c + 1, d) + H(a, b, c, d + 1)}{H(a, b, c, d)} \;=\; \frac{(2a + 1) + (2b + 1) + (2c + 1) + (2d + 1)}{2\,(m + 2)} \;=\; \frac{2m + 4}{2\,(m + 2)} \;\equiv\; 1.
 $$
 
-这一行恒等式（手工推导）堪称零公理代数之玉：**无需面积微元、无需极坐标雅可比行列式，单纯凭 $(2a + 1) + (2b + 1) + (2c + 1) + (2d + 1) = 2(m + 2)$ 这条小学加法，就证明了 $H(a, b, c, d)$ 在球面关系 $w^2 + x^2 + y^2 + z^2 = \lVert q\rVert^2$ 下严格良定义，且自然满足归一化 $H(0, 0, 0, 0) = 1$**。作为顺手交叉检验，取二次幂展开 $(w^2 + x^2 + y^2 + z^2)^2$ 的四项纯四次方与十二项交叉平方项：由 $H(2, 0, 0, 0) = \frac{4!}{4^2 \cdot 2! \cdot 3!} = \frac{1}{8}$ 与 $H(1, 1, 0, 0) = \frac{2! \cdot 2!}{4^2 \cdot 1! \cdot 1! \cdot 3!} = \frac{1}{24}$，立即核对 $4 \times \frac{1}{8} + 12 \times \frac{1}{24} = \frac{1}{2} + \frac{1}{2} = 1$。这两个四次矩在实数一侧另有建立在 Mathlib 上的 Lean 证明：[`fourth_orthonormal`](lean:D5/S3/Topology/Measures/NormalizedGaussianFourthMoment.fourth_orthonormal) 指出，$n$ 维标准高斯向量（$n\ge1$）归一化为单位方向后，它在标准正交基下的四次矩等于三组克罗内克配对之和除以 $n(n+2)$。取 $n=4$ 即得 $\frac{3}{24}=\frac18$ 与 $\frac1{24}$。高斯方向服从 $S^3$ 上的归一化哈尔测度，这一步来自第 11.1 节的极坐标分解（手工推导）。
+这一行恒等式堪称零公理代数之玉：**无需面积微元、无需极坐标雅可比行列式，单纯凭 $(2a + 1) + (2b + 1) + (2c + 1) + (2d + 1) = 2(m + 2)$ 这条小学加法，就证明了 $H(a, b, c, d)$ 在球面关系 $w^2 + x^2 + y^2 + z^2 = \lVert q\rVert^2$ 下严格良定义，且自然满足归一化 $H(0, 0, 0, 0) = 1$**。良定性对全部有理系数单项式和成立：乘以 $\lVert q\rVert^2$ 的任意次幂不改变期望；若 $P\lVert q\rVert^{2j}$ 与 $Q\lVert q\rVert^{2l}$ 的系数相同，则 $P$ 与 $Q$ 的期望相同（[`haar_expectation_norm_invariant`](lean:D5/S3/Quantum/AURICOmega/HaarMoments/StepLaw.haar_expectation_norm_invariant)）。同一个有理函数的两种写法交叉相乘后，在全部有理点上取值相同，系数因而相同，正好满足这个前提（手工推导）。`haar_moment_step`、`haar_moment_direction_sum` 与 `haar_expectation_norm_invariant` 三条声明的严格端公理为 `[]`，官方端记有 `propext`。作为顺手交叉检验，取二次幂展开 $(w^2 + x^2 + y^2 + z^2)^2$ 的四项纯四次方与十二项交叉平方项：由 $H(2, 0, 0, 0) = \frac{4!}{4^2 \cdot 2! \cdot 3!} = \frac{1}{8}$ 与 $H(1, 1, 0, 0) = \frac{2! \cdot 2!}{4^2 \cdot 1! \cdot 1! \cdot 3!} = \frac{1}{24}$，立即核对 $4 \times \frac{1}{8} + 12 \times \frac{1}{24} = \frac{1}{2} + \frac{1}{2} = 1$。这两个四次矩在实数一侧另有建立在 Mathlib 上的 Lean 证明：[`fourth_orthonormal`](lean:D5/S3/Topology/Measures/NormalizedGaussianFourthMoment.fourth_orthonormal) 指出，$n$ 维标准高斯向量（$n\ge1$）归一化为单位方向后，它在标准正交基下的四次矩等于三组克罗内克配对之和除以 $n(n+2)$。取 $n=4$ 即得 $\frac{3}{24}=\frac18$ 与 $\frac1{24}$。高斯方向服从 $S^3$ 上的归一化哈尔测度，这一步来自第 11.1 节的极坐标分解（手工推导）。
 
 现在把上述步进比值特化到保真度 $\kappa = w^2 / \lVert q\rVert^2$ 的纯幂次，即令 $a = k$、$b = c = d = 0$（于是 $m = k$），记第 $k$ 阶无 $\pi$ 标量矩为 $\mathbb{E}_{\mathrm{SU}(2)}[\kappa^k] = H(k, 0, 0, 0) = \frac{(2k)!}{4^k\,k!\,(k + 1)!}$（零阶初值由定义立得 $\mathbb{E}_{\mathrm{SU}(2)}[\kappa^0] = 1$）。相邻两阶有理矩之间的精确阶乘比递推律已在 `OmegaInit` 与 `OmegaMath` 的严格后端上对一切自然数 $k \in \mathbb{N}$ 严格证成：
 

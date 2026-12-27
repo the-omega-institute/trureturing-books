@@ -754,7 +754,7 @@ $$
 $$
 第三项使用 $YV_3=-MV_1+XV_2+O(\epsilon^4)$。由 $c+d=Y/X$，短墙积的分母可由 $L$ 精细到 $B-Y/X+o(1)$。在 $Y=M$ 时，提取因子 $(XM^2\epsilon^3/8)^6$ 后，三个虚坐标平方差的乘积为 $2(X/Y)b_*[1+5(c+d)b_*/2+O(b_*^2)]$。此处长墙积的分母精细到 $B-5Y/(2X)+o(1)$，分子为 $M^{11}X^7\epsilon^{18}/131072$。
 
-在条件纵坐标 $\gamma$ 上，取 $Y=M+\delta/\log\gamma$ 且 $\delta$ 有界，可分辨更窄的过渡区。乘积标定给出 $\epsilon\gamma\to 1/(2\sqrt{X^2+2M^2})$，故 $L/\log\gamma\to1$。端点轴首项为 $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}$，带有一致 $O(\epsilon)$ 误差。在轴向零点，
+在经典 RH [@thm-ou-ch03-imported-rh] 给出的实际零点纵坐标 $\gamma$ 上，取 $Y=M+\delta/\log\gamma$ 且 $\delta$ 有界，可分辨更窄的过渡区。乘积标定给出 $\epsilon\gamma\to 1/(2\sqrt{X^2+2M^2})$，故 $L/\log\gamma\to1$。端点轴首项为 $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}$，带有一致 $O(\epsilon)$ 误差。在轴向零点，
 $$
 M(V_1+V_3)=(M-Y)V_3+XV_2+O(\epsilon^4),\qquad
 \frac{L(V_1+V_3)}{\epsilon^3}\longrightarrow\frac{XM}{4}(X-\delta).
@@ -766,7 +766,7 @@ $$
 $$
 特别地，$Y=M$ 属于正长墙积一侧。$X=M=Y=1$ 的短墙、长墙系数分别为 $-1/512$、$1/131072$。
 
-每个充分大的条件纵坐标上都存在 $\chi=0$ 且长墙积精确为零的路线。为避免预设轴向零点唯一，在 $(M^2/4,X)$ 附近改变 $(u,\delta)$，令 $a=\epsilon u/\log\gamma$、$Y=M+\delta/\log\gamma$，并记 $D=\sqrt{X^2+M^2+Y^2}$。连续读数对
+每个充分大的正零点纵坐标上都存在 $\chi=0$ 且长墙积精确为零的路线。为避免预设轴向零点唯一，在 $(M^2/4,X)$ 附近改变 $(u,\delta)$，令 $a=\epsilon u/\log\gamma$、$Y=M+\delta/\log\gamma$，并记 $D=\sqrt{X^2+M^2+Y^2}$。连续读数对
 $$
 \left(\epsilon^{-3}\chi,
 \frac{\log\gamma}{\epsilon^3}[V_1+V_3-D\chi/M]\right)
@@ -778,7 +778,7 @@ $$
 $$
 第二项由 $D\chi=MV_1-XV_2+YV_3+O(\epsilon^4)$、$V_2\sim\epsilon^2Xa$ 与 $V_3/\epsilon^3\to Xu$ 得出，两条极限都使用同一组一致输运估计。极限映射在 $(M^2/4,X)$ 的雅可比可逆。用其局部逆将零点附近的闭球拉回参数域。精确读数在闭球坐标中一致接近恒等映射，恒等映射减去读数所得的映射把闭球映入自身。由布劳威尔定理有不动点，故精确满足 $\chi=0$、$V_1+V_3=0$。于是 $P_{\mathrm L}=0$，三个虚坐标均非零且 $P_{\mathrm S}<0$。参考恒等输运满足 $P_{\mathrm S}=0$。
 
-两读数同时为零时，$(Y-M)V_3=XV_2+O(\epsilon^4)$。由分量展开和 $\epsilon B^2\to0$，有 $Y-M=X/(B+d+o(1))$。换成条件纵坐标，
+两读数同时为零时，$(Y-M)V_3=XV_2+O(\epsilon^4)$。由分量展开和 $\epsilon B^2\to0$，有 $Y-M=X/(B+d+o(1))$。换成零点纵坐标 $\gamma$，
 $$
 Y-M=
 \frac{X}{\log\gamma+\log\log\gamma+\log(8\sqrt{X^2+2M^2}/M)-1+M/X+o(1)}.
@@ -912,7 +912,7 @@ python3 experiments/ch39-omega-research/replay/fixed-wall-axis-depth-spectrum.py
 
 在两读数的比较中改用直接相对投影 $\chi_{\mathrm{rel}}=e\cdot V$。以共同起点为基点的两条闭路输运均为 $I+O(\epsilon^2)$。因此双线性乘积项使配对轴读数改变 $O(\epsilon^4)$，且保一次带权纬度导数或一次形状导数。正规化坐标图中的两项变化分别为 $O(\epsilon)$ 与 $O(\epsilon\log\gamma)$。故联立零点的局部存在唯一性、锐误差估计及 $Y-M$ 的对数律在采用 $\chi_{\mathrm{rel}}$ 时仍成立。新零点精确满足 $e\cdot V=0$ 和 $V_1+V_3=0$。
 
-固定 $M$，让 $t=X/M$ 在 $1$ 附近的紧区间变化。对任一充分大的正条件纵坐标 $\gamma$，两个射击映射和可逆的两读数雅可比给出联立局部零点关于 $t$ 的解析支。轴斜率为
+固定 $M$，让 $t=X/M$ 在 $1$ 附近的紧区间变化。对任一充分大的正零点纵坐标 $\gamma$，两个射击映射和可逆的两读数雅可比给出联立局部零点关于 $t$ 的解析支。轴斜率为
 $$
 \theta_\gamma(t)=\frac{e_3-e_1}{e_2}
 =-\frac{Y-M}{X}+O(\epsilon).
@@ -974,7 +974,7 @@ python3 experiments/ch39-omega-research/replay/native-skew-collision-spaces.py
 
 ### 带噪迹对精确轴向门制备的判别障碍 {#ou-body-native-arithmetic-observation}
 
-在直接轴向与长墙读数都为零的解析分支上，固定一个充分大的条件纵坐标。记登记的几何旋子为 $q(t)$。轴向圆允许无限阶精确门旋子的比例稠密，受模五非平方阻碍的比例也稠密。实验迹 $T_r(q(t))$ 随 $t$ 连续。
+在直接轴向与长墙读数都为零的解析分支上，固定一个充分大的正零点纵坐标。记登记的几何旋子为 $q(t)$。轴向圆允许无限阶精确门旋子的比例稠密，受模五非平方阻碍的比例也稠密。实验迹 $T_r(q(t))$ 随 $t$ 连续。
 
 给定绝对噪声界 $\eta>0$，从两类各取一个任意邻近的比例。由于单位球面上 $|\langle r,q\rangle|\le1$，对每个单位探针 $r$，迹差都由 $8\|q(t)-q(t')\|$ 控制。因此整个中点函数
 $$

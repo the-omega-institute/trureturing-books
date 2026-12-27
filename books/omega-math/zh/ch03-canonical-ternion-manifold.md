@@ -7,7 +7,7 @@
 1. **为什么配备正定不变型的李代数至少要有三维才能非交换？** 在三维，这一条件又如何锁定叉积？
 2. **如何把这颗三维本原流形零公理、零根号、免商集地建在纯整数之上**——构造规范齐次整三元数载体 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$，并精确划清它与经典实阴影完备化之间的边界？
 
-在认识论分层上，本章清晰区分两条轨道：第一节与第四节的**四条经典阴影锚点定理**位于 `Mathlib` 实/复分析侧（官方后端允许的公理上界为 `{propext, Classical.choice, Quot.sound}`，其中同构定理的官方端记录恰为这三条，其余三条的声明行没有公理字段，只能给出这一上界），为三维刚性锁定与完备化边界提供外部对照基准；第二节与第三节的**八条零公理内核定理**（汇总为三个绿色定理盒，仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集）则在纯整数与精确分数上直接锁死了欧拉—拉格朗日四平方乘性、射线流群三元公理、四维拉格朗日恒等式、保真度上界 $\kappa \le 1$、流群平移不变性与绕正交轴各转四分之一圈的锚点的射影三元非交换见证；规范代表元约分、特征秩对照与第三节的其余整锚手算则按对应层级标明（`ARGUED` / `NUM`）。第四节末尾另有两个严格端零公理的定理盒：一个对每对整数给出四个等长且两两内积相同的整四元数，一个证明三维有理单位向量中连正四面体的三个顶点都放不下。
+在认识论分层上，本章清晰区分两条轨道：第一节与第四节的**四条经典阴影锚点定理**位于 `Mathlib` 实/复分析侧（官方后端允许的公理上界为 `{propext, Classical.choice, Quot.sound}`，其中同构定理的官方端记录恰为这三条，其余三条的声明行没有公理字段，只能给出这一上界），为三维刚性锁定与完备化边界提供外部对照基准；第二节与第三节的**八条零公理内核定理**（汇总为三个绿色定理盒，仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集）则在纯整数与精确分数上直接锁死了欧拉—拉格朗日四平方乘性、射线流群三元公理、四维拉格朗日恒等式、保真度上界 $\kappa \le 1$、流群平移不变性与绕正交轴各转四分之一圈的锚点的射影三元非交换见证；规范代表元的唯一性与逐分量定律、射影核与有号核的特征秩 $10$ 和 $5$，在第三节随文引用各自的冻结声明，规范代表元的读数性质与其余整锚手算则按对应层级标明（`ARGUED` / `NUM`）。第四节末尾另有两个严格端零公理的定理盒：一个对每对整数给出四个等长且两两内积相同的整四元数，一个证明三维有理单位向量中连正四面体的三个顶点都放不下。
 
 ## 3.1 低维退化与三维非阿贝尔锁定：经典阴影侧的冻结锚点 {#sec-ch03-dimension-lock}
 
@@ -190,9 +190,9 @@ $$
 
 实际 Lean 载体 `Omega.Ternion.ProjTernion` 只要求代表元的平方范数为正。其三元积保留原始乘积，因此 $p_{\mathrm{Half}}\overline{p_{\mathrm{Half}}}\,p_0=2p_0=(2,0,0,0)$ 与 $p_0$ 共射线，代表元却不同。右消去 $p_0\overline{p_{\mathrm{Half}}}\,p_{\mathrm{Half}}$ 同样得到 $2p_0$。原始外结合律本身已有分量等式，见底层的 `triad_assoc_eq`。
 
-规范模型的桥接是另一步手工推导（`ARGUED`）。若两个互素四元组共射线，写成 $\mathbf{b}=(m/n)\mathbf{a}$，其中 $m,n$ 互素且 $n>0$。则 $n$ 整除 $\mathbf{a}$ 的每个分量，故 $n=1$，再由 $\mathbf{b}$ 互素得 $\lvert m\rvert=1$。首个非零分量取正便强制 $m=1$。三元积对每个槽位的非零缩放只会改变整体标量，因此中间是否约分都得到同一条射线。对最终代表元施以 $\operatorname{norm}$，射线消去律变成逐分量等式，原始外结合律也传到规范模型。
+规范模型的桥接由四条冻结声明完成。每条非零整四元数的有理射线上恰有一个规范代表元，即四个分量互素且首个非零分量为正的那一个（[`canonical_representative_unique`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CanonicalRay.canonical_representative_unique)）。唯一性的理由很短：若两个互素四元组共射线，写成 $\mathbf{b}=(m/n)\mathbf{a}$，其中 $m,n$ 互素且 $n>0$，则 $n$ 整除 $\mathbf{a}$ 的每个分量，故 $n=1$，再由 $\mathbf{b}$ 互素得 $\lvert m\rvert=1$，首个非零分量取正便强制 $m=1$。于是两个非零整四元数共射线，当且仅当它们的规范代表元逐分量相等（[`ray_iff_canonical_eq`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CanonicalRay.ray_iff_canonical_eq)）。三元积对每个槽位的非零缩放只会改变整体标量，因此先把三个输入约分再相乘，最终的规范代表元不变（[`canonical_triad_reduction`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CanonicalRay.canonical_triad_reduction)）。对最终代表元施以 $\operatorname{norm}$，射线消去律变成逐分量等式，外结合律也传到规范模型，结果仍是规范代表元（[`canonical_triad_laws`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/CanonicalRay.canonical_triad_laws)）。这四条声明的严格端公理为 `[]`，官方端记有 `propext`。
 
-读数在缩放下不变。六个子式同时为零当且仅当两非零向量共射线，因此 [@thm-ch03-lagrange-and-kappa-invariance] 也给出规范模型的分离。读数平方保证非负，$1$ 与 $\mathbf{i}$ 给出零读数。共同左乘与右乘都让内积和平方范数按同一个正因子伸缩。有限格拉姆半正定性则来自下述投影坐标，二次型等于 $\sum_{i,j}(\sum_k c_k P(\mathbf{a}_k)_{ij})^2$。
+规范代表元上的读数性质仍由手工推导给出（`ARGUED`）。读数在缩放下不变。六个子式同时为零当且仅当两非零向量共射线，因此 [@thm-ch03-lagrange-and-kappa-invariance] 也给出规范模型的分离。读数平方保证非负，$1$ 与 $\mathbf{i}$ 给出零读数。共同左乘与右乘都让内积和平方范数按同一个正因子伸缩。有限格拉姆半正定性则来自下述投影坐标，二次型等于 $\sum_{i,j}(\sum_k c_k P(\mathbf{a}_k)_{ij})^2$。
 
 **保留符号的四射线手算（`ARGUED`）。** 若只按正有理数缩放取等价类，每条射影射线都有两个提升。给 $1,\mathbf{i},\mathbf{j},\mathbf{k}$ 的射线各选一个提升，以 $s(x)$ 表示所选单位代表元。无论怎样选，$[\mathbf{i},1,\mathbf{i}]$ 所在的射影射线是 $1$ 的射线，而提升后的乘积 $s(\mathbf{i})\overline{s(1)}s(\mathbf{i})=-s(1)$，落在相反的正比例等价类。因而任何统一的选符号规则都无法保全这四条射线上的三元积。
 
@@ -224,10 +224,10 @@ $$
 
 从前两个轨道各任取一个元素，数出第三个轨道在距离 $3,6,7,8,9,10,11,12$ 处的元素数目，两次都得到 $2,6,6,12,18,12,6,2$，其余距离的计数为零。直接比较掩码 $0$ 和 $43$ 与目标轨道的固定符号代表元时，普通汉明距离超过 $12$ 的计数分别为 $14$ 和 $16$。允许陪集整体翻号后，两组完整的距离分布相同。
 
-另一种做法是保留有号单位旋量。两种载体及其读数的区别如下（手工推导）。
+另一种做法是保留有号单位旋量。两种载体及其读数的区别如下，没有附声明的步骤为手工推导。
 
-- **射影商载体 `CanonProjTernion`（$\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$）**：锁定首非零项为正，把 $+\mathbf{a}$ 与 $-\mathbf{a}$ 粘成同一射线，伴随旋转 $\operatorname{Ad}(\mathbf{p})$ 一一对应有理三维旋转群；其射线核 $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$（其中 $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$）的特征秩为 **$10$**。在实单位四元数模正负号的载体上，同式读数 $\langle u,v\rangle^2$ 的特征秩恰为 $10$，已由经典侧冻结声明 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten) 给出。
-- **有号单位旋量（$S^3(\mathbb{Q}) \subset \mathrm{Sp}(1)$）**：保留 $+u$ 与 $-u$ 的区别，承载有号核 $\kappa_{S^3}(u,v)=(1+\langle u,v\rangle)/2$。伴随作用以 $\{\pm1\}$ 为核，二对一覆盖能提升为有理单位旋量的旋转子群。该子群是 $\mathrm{SO}(3,\mathbb{Q})$ 的真子群，见[第五章](ch05-rational-cayley-rotations.md)。第四章用整五元组计算有号核的特征秩 $5$。
+- **射影商载体 `CanonProjTernion`（$\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$）**：锁定首非零项为正，把 $+\mathbf{a}$ 与 $-\mathbf{a}$ 粘成同一射线，伴随旋转 $\operatorname{Ad}(\mathbf{p})$ 一一对应有理三维旋转群，即有理矩阵是特殊正交矩阵，当且仅当它是某个非零整四元数的伴随矩阵，而给出同一矩阵的非零整四元数恰好组成一条有理射线（[`special_orthogonal_iff_unique_ray`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/QuaternionRay.special_orthogonal_iff_unique_ray)）；其射线核 $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$（其中 $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$）的特征秩为 **$10$**，它能写成 $m$ 项有理值函数乘积之和 $\sum_k f_k(\mathbf{a})g_k(\mathbf{b})$，当且仅当 $m\ge10$（[`projective_fidelity_rank_ten`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/KernelRank.projective_fidelity_rank_ten)）。在实单位四元数模正负号的载体上，同式读数 $\langle u,v\rangle^2$ 的特征秩恰为 $10$，已由经典侧冻结声明 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten) 给出。
+- **有号单位旋量（$S^3(\mathbb{Q}) \subset \mathrm{Sp}(1)$）**：保留 $+u$ 与 $-u$ 的区别，承载有号核 $\kappa_{S^3}(u,v)=(1+\langle u,v\rangle)/2$。伴随作用以 $\{\pm1\}$ 为核，二对一覆盖能提升为有理单位旋量的旋转子群。该子群是 $\mathrm{SO}(3,\mathbb{Q})$ 的真子群，见[第五章](ch05-rational-cayley-rotations.md)。有号核在同样的意义上秩为 **$5$**（[`signed_fidelity_rank_five`](lean:D5/S3/Quantum/AURICOmega/RationalSpinor/KernelRank.signed_fidelity_rank_five)），第四章用整五元组作出达到它的格拉姆见证。
 
 用两根相互垂直的指针可以看出这个真子群。绕 $\mathbf k$ 转 $90^\circ$ 时，第一根指针从 $\mathbf i$ 指向 $\mathbf j$。有理单位旋量 $(1+\mathbf k)(1-\mathbf i)/2$ 能使第一根指针到位。若还要求第二根从 $\mathbf j$ 指向 $-\mathbf i$，两根指针就唯一确定了旋转。所有实现它的四元数都是 $1+\mathbf k$ 的标量倍数，而它的平方范数为 $2$，有理标量无法把它化为单位。再转一个直角，射线 $(1+\mathbf k)^2=2\mathbf k$ 就有了有理单位代表 $\mathbf k$。
 

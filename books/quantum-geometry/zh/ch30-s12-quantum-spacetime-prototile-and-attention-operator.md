@@ -707,7 +707,7 @@ $$
 $$
 对任一固定 $b\ge0$，超过 $b$ 位要求 $\ln(6t/M)$ 落在以 $\ln(256/(21U))$ 为中心、半径 $2^{-b}$ 的区间内，端点容许 $o(1)$ 的偏差。该区间在 $(0,\ln64)$ 内。按 $1/t$ 加权并归一化的黎曼和给出极限比例 $2^{1-b}/\ln64$。这一固定阈值结论使用素数定理和 Mertens 渐近。
 
-为对位数求均值，采用 [§22.4 在黎曼猜想下的平方根素数估计](ch22-s04-critical-line-and-rh.md#rem-rh-grh-direct-consequences)。在每层 $X\le q<2X$，由 $\psi(q)=q+O(\sqrt q\,\ln^2q)$、素数计数误差的部分求和及奇部欧拉积的幂次截断，得
+为对位数求均值，采用 [§22.4 由已证的黎曼猜想得到的平方根素数估计](ch22-s04-critical-line-and-rh.md#rem-rh-grh-direct-consequences)。在每层 $X\le q<2X$，由 $\psi(q)=q+O(\sqrt q\,\ln^2q)$、素数计数误差的部分求和及奇部欧拉积的幂次截断，得
 $$
 \ln Q(q)=\ln\!\left(\frac{21}{256}\frac{q}{X}\frac{\ln q}{M\ln2}\right)+O(t^2 8^{-t}).
 $$
