@@ -14982,6 +14982,32 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionPeriod.actual_and_real_floor_at_odd_radius": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusTwoExceptionPeriod.actual_and_real_floor_at_odd_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:10e504c2e10697b217ee4c7cc7de50abe6fe556943acfe7aa2545da74726ffa3",
+      "line": 322,
+      "signature": "theorem actual_and_real_floor_at_odd_radius (r : ℕ) (odd : r % 2 = 1) (large : 3 ≤ r) : groupedBest cover r order = some (2 * (2 * (r : ℤ) / 3 - if r % 3 = 0 then 1 else 0)) ∧ ∃ n : ℕ, IsLeast {n | AttainableBy L R (r+1) 14 n} n ∧ IsGreatest (realScores cover r order) (4*(r : ℝ)/3) ∧ (⌊(2 * ((r : ℝ) + 1) * 14 - (6 : ℝ) * r + 4*(r : ℝ)/3) / 2⌋).toNat = n + (if r % 3 = 0 then 1 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionRefutation.refutes_two_exception_odd_floor": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusTwoExceptionRefutation.refutes_two_exception_odd_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:cb49af27635b694d75c18a93325830cb49379bb0887b3435590c62ad96383b56",
+      "line": 328,
+      "signature": "theorem refutes_two_exception_odd_floor : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss.single_exception_residue_loss": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionResidueLoss",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OneExceptionResidueLoss.single_exception_residue_loss",
@@ -14989,6 +15015,19 @@
       "statement_id": "sha256:f5b081e1d69ec603343eb214769182a091fbac653dfb14bdc3428679d5d485c3",
       "line": 21,
       "signature": "theorem single_exception_residue_loss {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (s : ℝ) (hs : s ∈ realScores M r rows) : let off",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two",
+      "kind": "theorem",
+      "statement_id": "sha256:c2b3e29d62df47f44637b9c30544a16de78f29871d94b7acb054496f7162cafa",
+      "line": 633,
+      "signature": "theorem gap_iff_odd_half_radius_and_gap_at_two {k m h : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (regular : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (positive : 0 < h) : (∃ p : ℤ, groupedBest M (2 * h) rows = some p ∧ (p : ℝ) + 2 ∈ realScores M (2 * h) rows) ↔ h % 2 = 1 ∧ ∃ q : ℤ, groupedBest M 2 rows = some q ∧ IsGreatest (realScores M 2 rows) ((q : ℝ) + 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15015,6 +15054,19 @@
       "statement_id": "sha256:a43c5500583108a13239740f80654e68462c51c2b7fad8b315eb7233d537f945",
       "line": 23,
       "signature": "theorem half_grid_of_two_point_gap {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) (gap : (p : ℝ) + 2 ≤ s) : ∃ z : ↥(groups M) → ℤ, (∀ g, 0 ≤ z g ∧ z g ≤ 2 * groupCapacity r g) ∧ ∀ i, s ≤ originalRows (groupMember rows) (rowOffset M r (fun j => (rows j).val)) (fun g => (z g : ℝ) / 2) i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedTwoExceptionRadiusClass.gap_period",
+      "kind": "theorem",
+      "statement_id": "sha256:7d36e63d3564dec912014cfef39c388887274af54a5cab9e2f0711d460b63e09",
+      "line": 194,
+      "signature": "theorem gap_period {k m : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (a b : ↥(groups M)) (ab : a ≠ b) (regular : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (base : ℝ) (best : IsGreatest (realScores M 2 rows) base) : (∀ h, 0 < h → ¬ twoPointGap M rows base h) ∨ ∃ d : ℕ, IsLeast {j : ℕ | 0 < j ∧ evenScale base j} d ∧ ∀ h, 0 < h → (twoPointGap M rows base h ↔ ∃ n : ℕ, h = n*d ∧ n % 2 = 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
