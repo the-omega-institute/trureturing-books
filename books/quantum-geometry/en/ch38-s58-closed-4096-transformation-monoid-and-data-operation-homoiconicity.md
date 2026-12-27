@@ -185,6 +185,14 @@ where: (1) $\mathcal{M}_{4096} \cong (\mathbb{F}_4 \rtimes_{\odot_4} \mathbb{F}_
 
 **[Halfword exchange preserves axis locality](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr).** Compare two assignments to the same fixed term, with both components on axis $i$ equal at every variable. A fixed literal agrees on that axis automatically. Composition, XOR and the half swap compute that axis from the corresponding input components. Thus the two outputs agree on axis $i$. The [exchange of axes 0 and 1](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented) breaks this invariant. Codes `0` and `4` agree on the input pair on axis 0. After the exchange, codes `0` and `1` differ on that axis. The [eight-cell couplings](#ch38-original-eight-cell-transport) instead act on a separate carrier of eight cells.
 
+::: {.theorem #thm-ch38-axis-term-completeness title="Axiswise completeness for fixed word terms" lean="D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness.representable_iff_axis_local"}
+Write the word space as $W=(\mathbb F_4^2)^3$. Each axis has one component from each halfword. Let $n\ge 0$ and $f:W^n\to W$. With arbitrary fixed word literals, a single term using global composition $\star$ and the half swap $R$ computes $f$ on every assignment if and only if $f$ is axiswise local. For each axis, whenever two assignments agree on the pair of components of every variable on that axis, their outputs agree on that pair.
+:::
+
+::: proof
+Necessity follows from preservation of agreement on an axis. For the converse, each axis has its own finite table from $n$ component pairs to one pair. For ordinary words $D(x)=(0,x)$, the expression $R(D(x))\star D(y)$ gives $D(xy)$ with coordinatewise multiplication. Over $\mathbb F_4$, the indicator $1+(x+a)^3$ picks out digit $a$. Multiplying these indicators picks out one row of the local input table. Weight each row by the required output digit on its axis and sum. Assemble the two halfwords into a word, then eliminate the XOR operations in the construction using composition and the half swap. The axes may select different rows. When $n=0$, the empty tuple is the sole local input and the function is constant. The full proof is checked by the Lean kernel.
+:::
+
 The six-state machine provides a concrete test with its two-word instruction table. Keep the original codes for the input state and symbol words. Let $q=0,\ldots,5$ and $s=0,\ldots,3$, with symbols blank, bit 0, bit 1 and separator in that order. A row counts only when both complete output words agree with the next-state word and the operation word. The halt row $(5,0)$ returns $(0,13)$.
 
 ::: {.theorem #thm-ch38-bi-tag-axis-match title="An axis-local circuit matches at most eight rows in the original encoding" lean="D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.score_le_eight"}

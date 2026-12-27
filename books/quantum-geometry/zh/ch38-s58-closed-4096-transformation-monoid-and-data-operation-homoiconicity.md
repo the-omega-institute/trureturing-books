@@ -185,6 +185,14 @@ $$
 
 **[交换两半保持逐轴局部性](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.eval_axis_congr)。** 对同一固定项的两组赋值，假设每个变量在第 $i$ 轴上的两分量相同。固定常量在该轴上自然相同。复合、异或和半字交换只用对应的输入分量计算第 $i$ 轴，因此两次输出在该轴上相同。[交换第 0、1 轴](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTermLocality.exchange_not_represented)会打破此不变量。输入字码 `0`、`4` 在第 0 轴上的分量对相同，交换后字码 `0`、`1` 在该轴上有别。[八原胞耦合](#ch38-original-eight-cell-transport)作用在另一个含八个原胞的载体上。
 
+::: {.theorem #thm-ch38-axis-term-completeness title="固定字项的逐轴完备性" lean="D5/S3/Quantum/Algebra/AffineWalsh/AxisTermCompleteness.representable_iff_axis_local"}
+把字空间写成 $W=(\mathbb F_4^2)^3$，每轴的两个分量分别来自高、低半字。令 $n\ge 0$，$f:W^n\to W$。允许任意固定字常量时，存在一个只用全局复合 $\star$ 与换半 $R$ 的固定项，在所有赋值上给出 $f$，当且仅当 $f$ 逐轴局部。也就是说，对每条轴，只要两组赋值的每个变量在该轴的分量对相同，两次输出在该轴的分量对就相同。
+:::
+
+::: proof
+必要性由固定项保持同轴相等得到。逆向时，每条轴各有一张从 $n$ 个分量对到一个分量对的有限表。普通字 $D(x)=(0,x)$ 满足 $R(D(x))\star D(y)=D(xy)$，其中乘法逐轴进行。用 $1+(x+a)^3$ 在 $\mathbb F_4$ 上挑出数位 $a$，相乘便可挑出一行局部输入。给每行乘上该轴所需的输出数位，再将各行相加。分别合成两个半字并装回完整字，最后用复合和换半消去构造中的异或。各轴可以命中不同的行。$n=0$ 时局部输入只有空元组，所得函数就是常值。 完整证明由 Lean 内核检查。
+:::
+
 六态机的两字指令表给出一个具体检验。输入是一枚状态字和一枚记号字，保留原码。令 $q=0,\ldots,5$、$s=0,\ldots,3$，四个记号依次为空白、位 0、位 1 和分隔符。每行同时比较下一状态和操作的两个完整字，停机行 $(5,0)$ 的输出为 $(0,13)$。
 
 ::: {.theorem #thm-ch38-bi-tag-axis-match title="原码逐轴电路最多命中八行" lean="D5/S3/Quantum/Algebra/AffineWalsh/BiTagAxisMatch.score_le_eight"}

@@ -373,7 +373,7 @@ F_k(\rho)=\frac{A_k+\sum_{h=1}^{m}(\rho^h+\rho^{-h})
 -e_k(\rho^k+\rho^{-k})}{D_k}.
 $$
 
-当 $\rho$ 的实部、虚部均为有理数时，这就是[原生归一化 Laurent 核](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33)在参数 $n=k-2$、两点相对值 $\rho=\bar z w$ 处的有理值公式。这里把同一个有限式延伸到整个复单位圆，所用的经典分析论证不属于原生内核验证。
+当 $\rho$ 的实部、虚部均为有理数时，这就是[原生归一化 Laurent 核](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33)在参数 $n=k-2$、两点相对值 $\rho=\bar z w$ 处的有理值公式。对任意两个有理单位点 $z,w$，已由 Lean 验证：这个读数总在 $[0,1]$ 之内（[`kernel_bounds`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_bounds)），并且等于 $1$ 当且仅当 $z=w$（[`kernel_eq_one_iff`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_eq_one_iff)）。例如 $k=2$、$z=1$、$w=(3+4i)/5$ 时，读数为 $104/125$。这里把同一个有限式延伸到整个复单位圆，所用的经典分析论证不属于原生内核验证。
 
 写 $d=|1-\rho|^2$，并令 $B_k=(4m)^{-1}\sum_{h=1}^{m}h^2=k(2k-1)/24$。对所有 $\rho\in S^1$ 与所有 $k\ge2$，有统一比较
 
@@ -425,9 +425,17 @@ $$
 
 在 $-1\le c<1$ 上，此式仅于 $c=-1$ 为零，即 $\rho=-1$。这也说明最小值由一枚有理单位点取得。最后补回 $\rho=1$：归一化给出 $F_k(1)=1$，未除以 $d$ 的左侧等号对所有 $k$ 都成立。
 
-上界只需在亏量恒等式中舍去非正项 $-e_kd_k$，并用 $d_h\le h^2d$；它与[原生核已有的有限平方和上界](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentKernelRange.lean#L265)使用同一系数 $B_k$。这里的两侧比较及锐下界仍以本段书面论证为依据。
+上界只需在亏量恒等式中舍去非正项 $-e_kd_k$，并用 $d_h\le h^2d$。当 $z,w$ 为有理单位点、$\rho=\bar zw$ 时，每个固定的 $k\ge2$ 都有经 Lean 验证的两侧界（下界 [`kernel_coercivity`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_coercivity)，上界 [`kernel_gap_upper_bound`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.kernel_gap_upper_bound)）：
 
-对任意单位圆点列 $(z_j)$ 与每个固定 $k$，代入 $\rho=\bar z_jz_\ell$ 可知：$1-F_k(\bar z_jz_\ell)\to0$ 当且仅当 $|z_j-z_\ell|\to0$（$j,\ell\to\infty$）。因此，该读数的柯西条件与弦距柯西条件相同。这项比较不赋予核任意有限阶格拉姆半正定性，也不使有理单位圆成为完备空间；有理单位点的弦距柯西列仍可趋向无理单位点。
+$$
+\frac{d}{5(k-1)}\ \le\ 1-F_k(\rho)\ \le\ \frac{1^2+2^2+\cdots+(k-1)^2}{4(k-1)}\,d.
+$$
+
+仍取 $k=2$、$\rho=(3+4i)/5$，则 $d=4/5$，三项依次为 $4/25$、$21/125$、$1/5$。右侧系数就是 $B_k$，闭式 $k(2k-1)/24$ 由平方和公式手工推出。左侧系数在 $k=2$ 时为 $1/5$，胜过统一常数 $75/608$，由 $R_2=(9-c)/40$ 又知它不能再加大（手工推导）。当 $k\ge3$ 时，它至多为 $1/10$，不及 $75/608$。实圆上的两侧比较、统一常数 $75/608$ 及其等号条件仍以本段书面论证为依据。
+
+本节引用的有理核声明共六条，都来自同一模块。它们在严格端的公理为 `[]`，依赖库为 `OmegaInit`、`OmegaMath` 与移植库 `OmegaMathlib`，后者供应核的定义所用的二项式系数。官方端各记有一条 `propext`。
+
+对任意单位圆点列 $(z_j)$ 与每个固定 $k$，代入 $\rho=\bar z_jz_\ell$ 可知：$1-F_k(\bar z_jz_\ell)\to0$ 当且仅当 $|z_j-z_\ell|\to0$（$j,\ell\to\infty$）。因此，该读数的柯西条件与弦距柯西条件相同。对有理单位点列，把上面的有理两侧界夹逼取极限，就得到这两个方向（手工推导）。这项比较不赋予核任意有限阶格拉姆半正定性，也不使有理单位圆成为完备空间；有理单位点的弦距柯西列仍可趋向无理单位点。
 
 **小段凯莱圆弧上的三点格拉姆障碍。**
 
@@ -453,6 +461,8 @@ f_2(x)&=\frac{(1+x)(11-x)}{20}\ge0,\\
 $$
 
 因此每个非对角元都在 $[0,1]$ 内，二点行列式非负。
+
+这是一般事实在 $k=2$ 时的情形。经 Lean 验证，对每个 $k\ge2$，只要有理单位点 $z_i$ 的个数 $N\le k$，则对任意符号的有理权重 $w_i$ 都有 $\sum_{i,j}w_iw_jF_k(\bar z_iz_j)\ge0$，节点允许重复（[`energy_nonnegative`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.energy_nonnegative)）。例如 $k=2$ 时取 $1$ 与虚数单位 $i$ 为节点，权重为 $1,-1$，由 $F_2(i)=11/20$ 得能量 $2-11/10=9/10$。有理单位点在实圆上稠密，$F_k$ 又连续，所以实单位点与实权重也满足同一不等式（手工推导）。下面的三点障碍表明，$k=2$ 时个数上限 $2$ 不能放宽到 $3$。
 
 现取三个单位圆点 $z_0,z_1,z_2$，令 $K_{ij}=f_2(\operatorname{Re}(\overline{z_i}z_j))$，并记
 
@@ -529,7 +539,17 @@ $$
 
 现有的[高处零点窗口定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557)给出常数 $R>0,T_0$，使每个 $T\ge T_0$ 附近距离不超过 $R$ 的窗口内都有实际零点纵坐标。取 $H=5/2$、$B=\max(T_0,H+R+1)$，再取窗口中心 $B+j(2R+1)$，其中 $j=0,1,2,\ldots$。这些互不相交的窗口给出任意多个大于 $H$ 的不同纵坐标，无需声称首个零点的数值。这一零点供应不依赖经典黎曼猜想的定理；上文只用该定理把所选零点放在临界线上。行列式结论仍由这里的书面论证负责。
 
-对每个 $k\ge2$，$F_k$ 都有一个 $2k$ 点的失败见证（手工推导）：取全部 $2k$ 次单位根 $\zeta^j$（$\zeta=e^{i\pi/k}$），配权重 $(-1)^j$，则 $0\le h<k$ 的各阶加权和 $\sum_j(-1)^j\zeta^{jh}$ 都为零，$h=k$ 时等于 $2k$，格拉姆能量恰为 $-8k^2e_k/D_k<0$。这里的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
+对每个 $k\ge2$，$F_k$ 都有一个 $2k$ 点的失败见证（手工推导）：取全部 $2k$ 次单位根 $\zeta^j$（$\zeta=e^{i\pi/k}$），配权重 $(-1)^j$，则 $0\le h<k$ 的各阶加权和 $\sum_j(-1)^j\zeta^{jh}$ 都为零，$h=k$ 时等于 $2k$，格拉姆能量恰为 $-8k^2e_k/D_k<0$。例如 $k=2$ 时能量为 $-2/5$。
+
+当 $k=2$ 时，这四个单位根 $\pm1,\pm i$ 都是有理点。当 $k\ge3$ 时，其中必有坐标无理的点（手工推导，$\mathbb{Q}(i)$ 里的单位根只有 $\pm1,\pm i$）。只用有理单位点，也能对每个 $k\ge2$ 造出 $2k$ 点的失败见证。取 $z_j=q(j)=(1+ij)/(1-ij)$，$i$ 为虚数单位，权重取整数 $w_j=(-1)^j\binom{2k-1}{j}(1+j^2)^{k-1}$，其中 $0\le j<2k$。经 Lean 验证，这些点都在单位圆上，两两不同，能量恰为（[`witness_energy_negative`](lean:D5/S3/LinearAlgebra/Matrix/RationalLaurentKernel.witness_energy_negative)）
+
+$$
+-\,\frac{e_k\,4^{2k-1}\,\bigl((2k-1)!\bigr)^2}{2(k-1)\prod_{j=0}^{2k-1}(1+j^2)}\ <\ 0.
+$$
+
+当 $k=2$ 时，四个点为 $1,\ i,\ (-3+4i)/5,\ (-4+3i)/5$，权重为 $1,-6,15,-10$，能量为 $-72/125$。当 $k=3$ 时，能量为 $-4608/4199$。所以在有理单位圆上，$k$ 个节点以内能量必非负，到 $2k$ 个节点就已经可以为负。
+
+上文的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
 
 **书面论证（ARGUMENT，未经 Lean 验证）。** 在状态对角线上加入固定修正，还能在实际零点目录上得到一个正核，但几何后果有所不同。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个实际非平凡零点可写成 $\rho=1/2+i\gamma$。对不同的正纵坐标令 $z_\gamma=(\rho-1)/\rho$，则
 

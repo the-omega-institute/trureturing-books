@@ -18,7 +18,7 @@ $$
 
 这三笔首尾相衔的极小圆弧同时具备三项使它**本身即成“场”**的充要几何品格（`手工推导` + `文献结果` + `LEAN ✓`）：
 
-1. **同载体旋度自闭合（[§32.1](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md#sec-ch39-10-3)）**：一阶切向流 $\Lambda^1$ 与二阶涡旋面 $\Lambda^2$ 仅在 $d = 3$ 处满足 $\binom{d}{2} = d = 3$，使 $\mathbf{e}_1$ 与 $\mathbf{e}_2$ 的非对易换位环流直接折返为同载体内的第三支方向 $\mathbf{e}_3$（对应 [`complete_consequences`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences) 在自旋因子上唯一锁定的三维叉乘，`LEAN ✓`），无需向第四维外部容器借道；
+1. **同载体旋度自闭合（[§32.1](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md#sec-ch39-10-3)）**：一阶切向流 $\Lambda^1$ 与二阶涡旋面 $\Lambda^2$ 仅在 $d = 3$ 处满足 $\binom{d}{2} = d = 3$，使 $\mathbf{e}_1$ 与 $\mathbf{e}_2$ 的非对易换位环流直接折返为同载体内的第三支方向 $\mathbf{e}_3$（对应 [`complete_consequences`](lean:D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences) 在自旋因子上按某一定向 $\varepsilon \in \{+1, -1\}$ 给出的三维叉乘，`LEAN ✓`），无需向第四维外部容器借道；
 2. **无头无尾的紧致零边界闭合（$\partial S^3 = \varnothing$）**：三元数指数流形 $S^3$ 是紧致无边界三维流形，其三阶外代数体元（`1—3—3—1` 回文中的 $\Lambda^3$）处处均匀饱和；在离散模型中，当四面体二上边缘缺陷为零时二上链精确还原为一维边势上微分（[@thm-ch39-ternion-field-composition-and-hilbert-reprojection] 第 8 款 `tetra_defects_incidence_repair_and_exactness`），而在平面球面旋转图上反向半边面边界精确落入闭链核（[`face_cycle_exact`](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationBoundary.face_cycle_exact)，`LEAN ✓`）；
 3. **全局平行化左不变标架**：在 $S^3$ 的每一点 $g$ 处，左平移推送出的三支毛雷尔—嘉当（Maurer–Cartan）圆弧标架 $g\mathbf{e}_1, g\mathbf{e}_2, g\mathbf{e}_3$ 在李代数不变内积 $\langle\mathbf{e}_a, \mathbf{e}_b\rangle_{\mathfrak{su}(2)} = -2\operatorname{Tr}(\mathbf{e}_a\mathbf{e}_b) = \delta_{ab}$ 下处处正交归一（在外嵌 $\mathbb{R}^4$ 欧氏诱导度量下模长恒为 $\frac{1}{2}$）且永不归零（欧拉示性数 $\chi(S^3) = 0$）。
 

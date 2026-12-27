@@ -282,7 +282,7 @@ $$
 
 这里 $J$ 与 $\rho$ 无关；结论覆盖整个开区间，不把端点 $\rho=0$ 的退化模型纳入假设。
 
-这是所列窗口构造、完整逆矩阵质量估计与有限维谱转换的纸面应用推导，不带独立 Lean 验证徽章；其参数对应与形式化来源见[形式化接口](https://github.com/the-omega-institute/trureturing/issues/30166)。有限开链的这一谱界不构造多体基态，也不确定空间切口的纠缠熵或劳齐边界的维数。
+这是所列窗口构造、完整逆矩阵质量估计与有限维谱转换的纸面应用推导，不带独立 Lean 验证徽章；其中的完整逆矩阵估计由 [@ex-ch39-p2e-full-inverse-euclidean] 从局部定理 [@thm-ch39-p2e-odd-repeat-inverse-mass] 推出，参数对应已在上文写出。有限开链的这一谱界不构造多体基态，也不确定空间切口的纠缠熵或劳齐边界的维数。
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-zero-energy-asymptotic title="任意偶数 Tribonacci 开链的零能谱距离"}

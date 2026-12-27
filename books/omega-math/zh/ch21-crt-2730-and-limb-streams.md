@@ -76,7 +76,25 @@ $$
 右端按分量做加法与乘法。
 :::
 
-因为每个 $p$ 都整除 $M$，$\Phi$ 与代表元的选取无关；取余数与加、减、乘相容，所以 $\Phi$ 是环同态。真正要解决的是反方向：任意给出五个余数，有没有这样的 $n$，有几个？这个问题对任意有限个模数都有完整答案。
+因为每个 $p$ 都整除 $M$，$\Phi$ 与代表元的选取无关；取余数与加、减、乘相容，所以 $\Phi$ 是环同态。
+
+整除这个条件不能放宽。拿不整除 $2730$ 的 $4$ 来试：$0$ 与 $2730$ 模 $2730$ 的余数都是 $0$，模 $4$ 的余数却是 $0$ 与 $2$。因此没有任何规则能从模 $2730$ 的余数得出模 $4$ 的余数，连 $4$ 是否整除这个数也判断不了。对任意两个正模数，界线都恰好画在整除上：
+
+::: {.theorem #thm-om-appd-remainder-readout title="一个余数何时决定另一个余数" lean="D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.remainder_determined_iff_dvd D5/S3/Arith/EuclideanDivision/DivisibilityObstructions.zero_remainder_testable_iff_dvd"}
+设 $m,d$ 为正整数。下面三件事等价：
+
+1. $d\mid m$；
+2. 存在函数 $f:\mathbb N\to\mathbb N$，使得对每个自然数 $t$ 都有 $f(t\bmod m)=t\bmod d$；
+3. 存在自然数上的谓词 $A$，使得对每个自然数 $t$，$A(t\bmod m)$ 成立当且仅当 $t\bmod d=0$。
+:::
+
+::: {.proof}
+若 $d\mid m$，则 $(t\bmod m)\bmod d=t\bmod d$，再取一次余数就得到所求的 $f$ 与 $A$。反过来，$0$ 与 $m$ 模 $m$ 的余数都是 $0$，所以 $f$ 或 $A$ 对二者给出同样的回答；而 $d\mid0$，于是 $d\mid m$。完整证明由 Lean 内核检查。
+:::
+
+第 3 款只要求回答“余数是不是零”，比第 2 款要求得少，条件却没有放宽。所引两条声明在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。用在素数上，能由模 $2730$ 的余数得出其余数的素模数，恰好就是 $\mathcal P$ 中的五个（由 $2730$ 的素因子分解得出，`手工推导`）。
+
+回到 $\Phi$。真正要解决的是它的反方向：任意给出五个余数，有没有整数 $n$ 恰好给出它们，在模 $2730$ 下有几个？这个问题对任意有限个模数都有完整答案。
 
 ::: {.theorem #thm-om-appd-crt-gluing title="有限族同余的粘合" lean="D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"}
 设 $I$ 为有限指标集，对每个 $i\in I$ 给定自然数模数 $m_i$ 与整数 $a_i$，其中 $\mathbb Z/0\mathbb Z$ 理解为 $\mathbb Z$。则：
@@ -292,6 +310,8 @@ $$
 - $n=42$：通道 $2,3,7$ 读作零，恰对应 $\lvert42\rvert_2=\tfrac12$、$\lvert42\rvert_3=\tfrac13$、$\lvert42\rvert_7=\tfrac17$，它们与平直绝对值 $42$ 相乘得 $1$。
 - $n=2$ 与 $n=2732=2^2\cdot683$：两者相差 $2730$，余数组都是 $(0,2,2,2,2)$，而 $\lvert2\rvert_2=\tfrac12$、$\lvert2732\rvert_2=\tfrac14$。窗口只能看出 $2$ 是否整除 $n$，定不出整除的阶数。
 - $n=31$：余数组 $(1,1,1,3,5)$ 无零分量，五个范数全为 $1$；真正与 $31$ 配平的 $\lvert31\rvert_{31}=\tfrac1{31}$ 落在窗口之外。
+
+窗口的边界可以准确写出。取 $m=2730$，[@thm-om-appd-remainder-readout] 说明，对正整数 $d$，只凭自然数 $n$ 模 $2730$ 的余数能判定 $d$ 是否整除 $n$，当且仅当 $d\mid2730$。五个余数与模 $2730$ 的余数又互相决定（[@ex-om-appd-crt-ring-iso]，`手工推导`），所以只凭五个余数能判定 $d\mid n$，同样当且仅当 $d\mid2730$（两步合起来为 `手工推导`）。看得出 $2\mid n$ 与 $42\mid n$，看不出 $4\mid n$ 与 $31\mid n$。
 
 ::: {.remark #rem-om-appd-adelic-window title="有限特例与阿代尔陈述之间的界线"}
 设 $\widehat{\mathbb Z}=\prod_p\mathbb Z_{(p)}^\wedge$ 为全体 $p$-进整数环 $\mathbb Z_{(p)}^\wedge$ 之积，其中 $p$ 遍历一切素数。标准事实（`文献结果`）给出 $\widehat{\mathbb Z}/2730\widehat{\mathbb Z}\cong\mathbb Z/2730\mathbb Z$，再由 [@ex-om-appd-crt-ring-iso] 分成五个有限域。在这个意义下，五通道环是有限阿代尔整环的一个有限商。

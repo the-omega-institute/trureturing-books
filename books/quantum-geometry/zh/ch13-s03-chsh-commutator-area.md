@@ -122,7 +122,7 @@ $$
 
 上面的命题在两点谱假设和严格条件 $0<N<4$ 下给出谱的包含关系。下面的扇区论证进一步确定哪些特征值出现、各有几重，并处理两个端点。
 
-#### 换位子谱扇区的维数 {#sec-chsh-sector-multiplicity}
+## 换位子谱扇区的维数 {#sec-chsh-sector-multiplicity}
 
 ::: {.theorem #thm-chsh-sector-multiplicities title="CHSH 谱的精确重数" lean="D5/S3/QuantumBounds/CHSHSectorMultiplicity.areaSpectrumBounds D5/S3/QuantumBounds/CHSHSectorMultiplicity.sectorDimension D5/S3/QuantumBounds/CHSHSectorMultiplicity.rootsOfArea D5/S3/QuantumBounds/CHSHSectorMultiplicity.lowerEndpoint D5/S3/QuantumBounds/CHSHSectorMultiplicity.zeroSectorTrace D5/S3/QuantumBounds/CHSHSectorMultiplicity.twoPointMultiplicity"}
 对上述四个厄米对合算子，记总维数为 $D$。令 $d(c)$ 与 $m(s)$ 分别表示 $C$ 在 $c$ 处和 $S$ 在 $s$ 处的复特征空间维数。
