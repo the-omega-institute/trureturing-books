@@ -216,7 +216,7 @@ $d>0$ 时，$c$ 严格介于零与一之间。两矩稳定性给出的两个理�
 
 [相位间隔的方差界](lean:D5/S3/Fourier/Concentration/CyclicGridMomentGap.phase_separation_variance_bound) · [循环网格上的傅里叶矩界](lean:D5/S3/Fourier/Concentration/CyclicGridMomentGap.cyclic_grid_fourier_gap)
 
-对实际 ζ 纵坐标，可按前一节在 $X=e^{-D}T^\beta$ 以上截取尾段，并取 $\delta=\log T$、$g_\gamma=\gamma/r$。给定 $H=\exp(cT^\beta\log T)$，可取 $N=\lfloor HT^2/r\rfloor_++1$，使网格误差不超过 $rB/(2T^2)$。要得到有限的起点范围，还需在某个 $L=L(T)$ 上证明相应的严格预算 $KNE_p(2/L)<(\log T)^{2p}$。目标阶数 $p$ 随 $T^\beta\log T$ 增长。对固定的有限尾段和固定 $p$，随着 $L$ 增大，$E_p(2/L)$ 最终等于精确碰撞质量 $E_p(0)$。若要量化 $L$，仍须控制正分辨率下的加权近碰撞。Tao、Trudgian 与 Yang 的定义 7 计数的是单位尺度的无权四元组，定理 64 的估计适用于固定的 $\sigma\ge7/10$。临界线尾段的增长阶数加权界仍待证。 [定义 7 与定理 64](https://arxiv.org/html/2501.16779v1) · [研究问题](https://github.com/the-omega-institute/trureturing/issues/33519)
+对实际 ζ 纵坐标，可按前一节在 $X=e^{-D}T^\beta$ 以上截取尾段，并取 $\delta=\log T$、$g_\gamma=\gamma/r$。给定 $H=\exp(cT^\beta\log T)$，可取 $N=\lfloor HT^2/r\rfloor_++1$，使网格误差不超过 $rB/(2T^2)$。要得到有限的起点范围，还需在某个 $L=L(T)$ 上证明相应的严格预算 $KNE_p(2/L)<(\log T)^{2p}$。目标阶数 $p$ 随 $T^\beta\log T$ 增长。对固定的有限尾段和固定 $p$，随着 $L$ 增大，$E_p(2/L)$ 最终等于精确碰撞质量 $E_p(0)$。若要量化 $L$，仍须控制正分辨率下的加权近碰撞。Tao、Trudgian 与 Yang 的定义 7 计数的是单位尺度的无权四元组，定理 64 的估计适用于固定的 $\sigma\ge7/10$。临界线尾段的增长阶数加权界仍待证。 [定义 7 与定理 64](https://arxiv.org/html/2501.16779v1)
 
 设 $x=e^{s/r}>1$，则时间 $s$ 处的单频项是 $x^{i\gamma}$。Ford 与 Zaharescu 的显式公式给出 $t>1$ 时的累积和 $\sum_{0<\gamma\le t}x^\rho$。令 $n_x$ 为最接近 $x$ 的素数幂，$\theta=\log(x/n_x)$。主项等于 $-\Lambda(n_x)/(2\pi)$ 乘以 $\int_0^t e^{i\theta u}\,du$。应用 [@conj-riemann-hypothesis]，除以 $\sqrt{x}$ 后的累积和就是按重数计入的纵坐标相位和。 [Ford 与 Zaharescu，引理 1](https://arxiv.org/pdf/math/0405459)
 
@@ -892,7 +892,7 @@ p_q(c)=\frac{t-h^{-2}(1-c^2)-\beta_q(1-c)}{Z},
 $$
 以 $C$ 为根，另一个根 $\rho_q$ 满足 $(1-\rho_q)/h^2\to t/2$。因式分解将证书正部限制在原点附近的固定窗口内，因此可在该窗口逐项求和余弦的四阶展开。激活端点上，边界格点的原权重为零。扰动后的正部平方为 $O(h^4)$，对 $h^2$ 阶系数没有贡献。[余弦级数](https://dlmf.nist.gov/4.19.E2)
 
-配方给出任意可行权重的能量下界。为在 $h^2$ 阶达到该界，调整零点及其两个邻点的权重，在最靠近对径的余弦层补入质量，并令两个矩约束同时取等。原点附近的改变量为 $O(h^2)$，补入的质量渐近于 $3mh^2/4$。任一固定正预算下，三个调整点的极限权重均为正，因此在充分大的模数上该构造可行，也涵盖激活端点。此结论适用于固定预算下的有限循环模型。实际 ζ 零点纵坐标的加权高阶算术估计仍开放。[推导与条件](https://github.com/the-omega-institute/trureturing/issues/33993#issuecomment-7146572104)
+配方给出任意可行权重的能量下界。为在 $h^2$ 阶达到该界，调整零点及其两个邻点的权重，在最靠近对径的余弦层补入质量，并令两个矩约束同时取等。原点附近的改变量为 $O(h^2)$，补入的质量渐近于 $3mh^2/4$。任一固定正预算下，三个调整点的极限权重均为正，因此在充分大的模数上该构造可行，也涵盖激活端点。此结论适用于固定预算下的有限循环模型。实际 ζ 零点纵坐标的加权高阶算术估计仍开放。
 
 [奇偶能量修正的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.cyclic_parity_correction)
 
@@ -902,7 +902,7 @@ $$
 
 在这些候选点上，把权重表示成 $1$、$1-c$ 和 $(1-c^2)/h^2$ 的线性组合，其中 $c=\cos(jh)$，$h=2\pi/q$。质量和两个亏量给出三个方程。原点、相邻格点和对径附近一个格点的特征向量在极限中线性无关。平方端点处，原点窗口二阶矩的变化对 $\pm N$ 权重的一阶改变量有正贡献，与 $1$ 和 $j^2$ 正交的首一二次多项式也给出非负贡献。二次证书在两侧第一个被排除的余弦层上都为负。凸性将这一符号传给二者之间的余弦层，再用配方验证全循环群上的唯一最优解。设最优权重为 $v$。任意可行权重 $w$ 都满足 $E(w)-E(v)\ge\sum_i(w_i-v_i)^2$。
 
-所需模数下界随固定预算而变。这里的支撑结论适用于两个指定的余弦约束。[支撑与稳定性的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.cyclic_eventual_exact_support) · [精确证书与端点计算](https://github.com/the-omega-institute/trureturing/issues/34004#issuecomment-7147550923)
+所需模数下界随固定预算而变。这里的支撑结论适用于两个指定的余弦约束。[支撑与稳定性的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.cyclic_eventual_exact_support)
 
 ### 有限循环上的前部支撑切换
 
@@ -921,7 +921,7 @@ $$
 $$
 \frac{r_N V}{T-\bar x}=K+\frac{m_4-m_N^2}{3}.
 $$
-阈值偏移系数是这个比值的相反数。对称有限和给出 $m_4=(N^2-1)(3N^2-5)/35$，代入即得上式的显式系数。渐近式固定 $N$，较小模数下其他对径层也能带有正权重。[切换与缩放偏移的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicActivationShift.cyclic_activation_shift) · [推导与有限核对](https://github.com/the-omega-institute/trureturing/issues/34016#issuecomment-7148575133)
+阈值偏移系数是这个比值的相反数。对称有限和给出 $m_4=(N^2-1)(3N^2-5)/35$，代入即得上式的显式系数。渐近式固定 $N$，较小模数下其他对径层也能带有正权重。例如 $N=3$、$q=16$ 且 $m=8/5$ 时，唯一最优解的支撑由 $|j|\le3$ 与距对径点至多两步的五个格点组成（有限数值核对，不属于下引 Lean 声明）。[切换与缩放偏移的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicActivationShift.cyclic_activation_shift)
 
 格点半径增长引出矩误差的一致控制与对径精确支撑的问题。[增长尺度下的循环支撑分析](ch34-s28-s03-s02-growing-cyclic-support.md)讨论这一情形。
 
@@ -951,7 +951,7 @@ $$
 
 因而严格阈值条件等价于 $3R^2/4<B<3(R+1)^2/4$。边界极限保证两个窗口最后纳入的格点上拟合权重为正，紧邻的第一个未纳入格点带符号值为负。拟合多项式关于采样余弦为凸函数，四个边界符号由此控制整个循环格点。精确格点对应将拟合矩方程转移至循环群，有限最优性证书给出上述平方距离不等式。
 
-若 $q/N^{5/2}\to\gamma>0$，则 $Q=3\pi^2/(5\gamma^2)$。偶周期第一对新增对径格点在 $\gamma<2\pi/\sqrt5$ 时激活，奇周期相应条件为 $\gamma<\pi/\sqrt5$。同一公式分类全部后续跃迁中严格偏离阈值的情形。在等号处，对应对径层的极限带符号值为零，激活状态仍需判定。 [Lean 内核核验的证明](lean:D5/S3/Fourier/Asymptotics/CyclicGrowingSupport.eventual_strict_support_away_from_thresholds) · [研究与证明](https://github.com/the-omega-institute/trureturing/issues/34029)
+若 $q/N^{5/2}\to\gamma>0$，则 $Q=3\pi^2/(5\gamma^2)$。偶周期第一对新增对径格点在 $\gamma<2\pi/\sqrt5$ 时激活，奇周期相应条件为 $\gamma<\pi/\sqrt5$。同一公式分类全部后续跃迁中严格偏离阈值的情形。在等号处，对应对径层的极限带符号值为零，激活状态仍需判定。 [Lean 内核核验的证明](lean:D5/S3/Fourier/Asymptotics/CyclicGrowingSupport.eventual_strict_support_away_from_thresholds)
 
 ## 局部统计在截点变化下的误差
 

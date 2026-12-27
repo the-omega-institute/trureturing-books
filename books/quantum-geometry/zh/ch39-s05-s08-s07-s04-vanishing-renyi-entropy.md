@@ -248,7 +248,7 @@ $$
 $$
  b\int g\,d\mu_1-\iint\log\frac{x+y}{|x-y|}\,g(x)g(y)\,d\mu_1(x)d\mu_1(y).
 $$
-对 $b=b(c)\ge0$，在 $0<x\le c$ 取 $g_c(x)=1$，在 $c<x\le2$ 取 $g_c(x)=(2/\pi)\arcsin(c/x)$，便能达到最大值。为验证它，将 $g_c\,d\mu_1$ 对上式积分核产生的势记为 $U_c$。在 $0<x<2$ 且 $x\ne c$ 处，其导数按主值等于 $-(2/\pi)\operatorname{Re}C(x^2+i0)$，其中 $C(z)=\int_0^4[g_c(\sqrt t)/\sqrt{4-t}](z-t)^{-1}dt$。写 $L=c^2$。在 $z>4$ 计算，再作解析延拓，有
+对 $b=b(c)\ge0$，在 $0<x\le c$ 取 $g_c(x)=1$，在 $c<x\le2$ 取 $g_c(x)=(2/\pi)\arcsin(c/x)$，便能达到最大值。为验证它，将 $g_c\,d\mu_1$ 对上式积分核产生的势记为 $U_c$。在 $0<x<2$ 且 $x\ne c$ 处，其导数按主值等于 $-(2/\pi)\operatorname{Re}C(x^2+i0)$，其中 $C(z)=\int_0^4[g_c(\sqrt t)/\sqrt{4-t}]\,(z-t)^{-1}dt$。写 $L=c^2$。在 $z>4$ 计算，再作解析延拓，有
 $$
  C(z)=\frac{2\sqrt L-\int_0^L\sqrt{L-t}\,(z-t)^{-1}dt}{\sqrt{(z-L)(z-4)}}
      =\frac{2\arctan\sqrt{L/(z-L)}}{\sqrt{z-4}}.
