@@ -532,7 +532,7 @@ $$
 
 当自由帧数缩短到 $s=(\ln t)^{a+o(1)}\ge1$，$a\ge0$，还可以量出相对于主标尺节省的第二项。仍从同一单比特测量方向读前 $t-s$ 帧，用门 $4,8$ 填写末段并指定最后一门。这次在全部这些续写和所有补零数中取最小余量 $m_t$。令 $A_t=e^\gamma\ln(t\ln64)$。对几乎每个方向，$(A_t-m_t)/(e^\gamma\ln\ln t)$ 的下极限为 $a$，上极限为 $\max(1,a)$。例如留下 $\lfloor\sqrt{\ln t}\rfloor$ 帧时，每层可达到的第二项与偶尔出现的峰值分别给出 $1/2$ 和 $1$；留下 $\lfloor(\ln t)^2\rfloor$ 帧时，该比值趋于 $2$。不留自由帧、只在实际地址上补零时，下、上极限分别为 $0,1$。
 
-这个尺度来自地址奇部的约数比。写 $D(n)=\sigma(n)/n$，则 $A_t-m_t=2\max_h D(\operatorname{odd}(h))+O((\ln t)/t)$；取约 $\log_{64}(t\ln t)$ 个零帧已足以达到此精度。在非空后缀中固定末门 $e$ 而只读原始地址，第二项的系数还要乘 $1-2^{-(v_2(e)+1)}$。上界把[§30.7 的面积论证](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)中的素数区间从 $(\ln t)^\eta$ 开始。在列权平衡的深度，短距离内反复出现命中奇最小公倍数的机会，给出上极限中的 $1$。[双对数尺度、稀疏层与峰值命中证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406732561)
+这个尺度来自地址奇部的约数比。写 $D(n)=\sigma(n)/n$，则 $A_t-m_t=2\max_h D(\operatorname{odd}(h))+O((\ln t)/t)$；取约 $\log_{64}(t\ln t)$ 个零帧已足以达到此精度。在非空后缀中固定末门 $e$ 而只读原始地址，第二项的系数还要乘 $1-2^{-(v_2(e)+1)}$。上界把[§30.7 的面积论证](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)中的素数区间从 $(\ln t)^\eta$ 开始。在列权平衡的深度，短距离内反复出现命中奇最小公倍数的机会，给出上极限中的 $1$。[双对数尺度、稀疏层与峰值命中证明](https://github.com/the-omega-institute/trureturing-experiments/blob/2fb69190354397256fd56016f83a692de3d5e555/experiments/quantum-geometry/ch30-s12-notes/completion-second-scale.md)
 
 ### 同一方向的滑动窗与三标号极限集 {#robin-sliding-window-cover}
 
@@ -560,11 +560,11 @@ $$
 
 在给定深度 $t$，读一次方向并沿它逐帧细分，实际地址 $q_t$ 的哪部分足以估计约数比？取 $a>0$、$z=(\ln t)^a$、$L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$。只需知道 $q_t\bmod L_z$ 即可求得 $g_t=\gcd(q_t,L_z)$。几乎每条路径上，$D(q_t)/D(g_t)$ 的下极限为 $1$，上极限为 $\max(1,1/a)$；将分子、分母的地址都换成奇部也成立。在 $a=1$ 时，这个余数占 $(1+o(1))\log_2 t$ 位，$2D(\operatorname{odd}(g_t))$ 估计整条零射线节省量 $A_t-m_t$ 的相对误差趋于零。这里 $m_t$ 取实际地址的零射线最小余量。
 
-证明在前段交换蓝图门 $0$ 和 $1$。这两门保持相同的顶点偏移，在固定的前后文中换一门使平面胞面积至多相差 $54$ 倍。这样的门位占正比例，由此可控制大素因子：每个 $\delta>0$ 都有 $\sum_{p\mid q_t,\;p>(\ln t)^{1+\delta}}1/p\to0$。小素数的贡献由 Mertens 乘积控制。另一方面，在每个充分大的深度区间 $[100^{j-1},100^j]$，从列高平衡的胞做不重叠试验，几乎必然至少一次命中 $1$ 至 $\lfloor\ln(100^j)/10\rfloor$ 的完整最小公倍数。于是对原始约数比 $X_t=D(q_t)$、饱和值 $X_t=2D(\operatorname{odd}(q_t))$ 和节省量 $X_t=A_t-m_t$，同一满测度方向集合上均有
+证明在前段交换蓝图门 $0$ 和 $1$。这两门保持相同的顶点偏移，在固定的前后文中，门 $0$ 与门 $1$ 的平面胞面积之比介于 $2/27$ 与 $27/4$ 之间。这样的门位占正比例，由此可控制大素因子：每个 $\delta>0$ 都有 $\sum_{p\mid q_t,\;p>(\ln t)^{1+\delta}}1/p\to0$。小素数的贡献由 Mertens 乘积控制。另一方面，在每个充分大的深度区间 $[100^{j-1},100^j]$，从列高平衡的胞做不重叠试验，几乎必然至少一次命中 $1$ 至 $\lfloor\ln(100^j)/10\rfloor$ 的完整最小公倍数。于是对原始约数比 $X_t=D(q_t)$、饱和值 $X_t=2D(\operatorname{odd}(q_t))$ 和节省量 $X_t=A_t-m_t$，同一满测度方向集合上均有
 $$
 \lim_{T\to\infty}\frac{\max_{3\le t\le T}X_t}{C\ln\ln T}=1.
 $$
-这适用于任意初始 Bloch 态在根八分球上的条件方向律。 [模读数、素因子界与运行最大值的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
+这适用于任意初始 Bloch 态在根八分球上的条件方向律。 [模读数、素因子界与运行最大值的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/9d68df4e1d66719836a406d4baaa4805c585ce2c/experiments/quantum-geometry/ch30-s12-notes/running-divisor-maximum.md)
 
 ### 三标号奇部乘积的逐方向平均 {#robin-joint-odd-part-moments}
 
@@ -594,9 +594,9 @@ $$
 
 取 $f(x)=\max(0,\min(1,4-3x/2))$、$h(x)=\tfrac12(1-\prod_i(1-2f(x_i)))$，并记 $p=\mathbb E f(X_i^*)$。当 $3$ 进赋值为正时，$f$ 为零。记单位处的条件均值为 $s$，则 $p=2s/3$。共同模型中三个余数都是单位的概率为 $18/81$，故三项 $f$ 的乘积均值为 $(2/9)s^3=(3/4)p^3$。独立边缘样本的三积均值为 $p^3$。展开 $h$，一次与两两项相同，独立样本的 $h$ 均值比共同记录高 $p^3$。单位处的其他奇因子乘积均值为 $\pi^2/9$，从 $f(2z)\ge4-3z$ 得 $p\ge(2/3)(4-\pi^2/3)$。每模型逐坐标误差至多 $\epsilon$ 时，$h$ 的误差至多 $9\epsilon/2$，因为 $f$ 的 Lipschitz 常数为 $3/2$，$h$ 对每个 $f$ 的斜率绝对值至多一。两模型均值之差至少为 $p^3-9\epsilon$，取 $\epsilon=2^{-7}$ 仍大于 $0.03579$。
 
-若观察深度从未预告，同一台读者必须在每一帧给出估计。设时钟免费，只计两帧之间保留的经典或量子记忆。对几乎每条方向记录，若估计射线最小余量的绝对误差除以 $C\ln\ln t$ 后的上极限要严格小于 $1/2$，读完 $j$ 帧就必须保留 $64^j$ 个互相正交的记忆态，即至少 $6j$ 个经典位或量子位。任意两个不同前缀即使随后收到完全相同的蓝图门，它们的射线最低余量仍会在无穷多个深度相差 $(1+o(1))C\ln\ln t$。一个可复现两者未来读数的物理系统，因而须能完全区分两段历史。允许上极限等于 $1/2$ 时，仅凭时钟给出 $C\ln(t\ln64)-(C/2)\ln\ln t$ 就达到该界。这里的误差指单次运行产生的数值估计，也适用于逐帧独立制备 $I_8/8$ 的均匀门流。[共同蓝图后缀、记忆下界与等号情形](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413698324)
+若观察深度从未预告，同一台读者必须在每一帧给出估计。设时钟免费，只计两帧之间保留的经典或量子记忆。对几乎每条方向记录，若估计射线最小余量的绝对误差除以 $C\ln\ln t$ 后的上极限要严格小于 $1/2$，读完 $j$ 帧就必须保留 $64^j$ 个互相正交的记忆态，即至少 $6j$ 个经典位或量子位。任意两个不同前缀即使随后收到完全相同的蓝图门，它们的射线最低余量仍会在无穷多个深度相差 $(1+o(1))C\ln\ln t$。一个可复现两者未来读数的物理系统，因而须能完全区分两段历史。允许上极限等于 $1/2$ 时，仅凭时钟给出 $C\ln(t\ln64)-(C/2)\ln\ln t$ 就达到该界。这里的误差指单次运行产生的数值估计，也适用于逐帧独立制备 $I_8/8$ 的均匀门流。[共同蓝图后缀、记忆下界与等号情形](https://github.com/the-omega-institute/trureturing-experiments/blob/f304673358ad1df234177cf0d1c375a731bd7011/experiments/quantum-geometry/ch30-s12-notes/online-reader-memory.md)
 
-若容许一部分运行达不到上述精度，设第 $j$ 帧可用的总记忆维数为 $d_j$。独立均匀门流的最优成功概率恰为 $\inf_{j\ge1}\min(1,d_j/64^j)$。读者在每层只从上一层仍保留的词延伸；任何较早的容量限制都会约束最终成功率。同一根方向的真实细分则有不同的门频率。其有序胞的几何熵率约为每帧 $4.7200655$ 比特。若空间率沿某子列严格低于这个数，长期达到半峰以下精度的概率为零。取任意较高的空间率，先完整存储有限段，再按实际胞面积保留前缀，可把整条记录的成功概率做到任意接近一。[给定容量的最优成功率与真实方向的熵界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413828345)
+若容许一部分运行达不到上述精度，设第 $j$ 帧可用的总记忆维数为 $d_j$。独立均匀门流的最优成功概率恰为 $\inf_{j\ge1}\min(1,d_j/64^j)$。读者在每层只从上一层仍保留的词延伸；任何较早的容量限制都会约束最终成功率。同一根方向的真实细分则有不同的门频率。其有序胞的几何熵率约为每帧 $4.7200655$ 比特。若空间率沿某子列严格低于这个数，长期达到半峰以下精度的概率为零。取任意较高的空间率，先完整存储有限段，再按实际胞面积保留前缀，可把整条记录的成功概率做到任意接近一。[给定容量的最优成功率与真实方向的熵界](https://github.com/the-omega-institute/trureturing-experiments/blob/f304673358ad1df234177cf0d1c375a731bd7011/experiments/quantum-geometry/ch30-s12-notes/online-reader-memory.md#3-limited-memory)
 
 为得到这些地址，对奇模数 $q$ 将频率按长 $\lceil\log_{64}q\rceil$ 的区块分组。在每块中，中心余数 $r_j$ 的整数差 $64r_j-r_{j+1}$ 记录了哪些余弦因子有统一收缩。按非零差的个数计数并用 Hölder 不等式，便将两门的余数覆盖长度降至 $O(\ln q\,\ln\ln(3q))$。取 $x=\lfloor t/(\ln t)^3\rfloor$，用此界令 $h$ 含有截至 $x$ 的奇素数幂，同时把 $3$ 的赋值恰截在 $v_3(M)$。Mertens 乘积给出奇部约数比的下界 $(C/2)\ln x+O(1)$；[§22.4 的 Gronwall 上界](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature)给出相应的最大渐近系数。比较相邻两帧的约数比增量与标尺增量，就得到上面的极小位置。[两门覆盖、约数比极值与射线极小点的完整推导](https://github.com/the-omega-institute/trureturing-experiments/blob/575a2081789e28811521fe8bb0026505edc72be3/experiments/quantum-geometry/ch30-s12-notes/two-gate-extremal-rays.md)
 
@@ -795,9 +795,9 @@ $$
 
 同一个深度 $t-1$ 的父地址 $b$ 有 $64$ 个可能的子地址 $q_s=64b+s$。取 $S=\{1,8,57,26\}$，记 $m(q)$ 为从 $q$ 补零所得整条射线的最低 Robin 余量，$A_t=e^\gamma\ln(t\ln64)$。在任意给定的有限前缀内选择同一个 $b$，四条射线中最高的余量最低点可以降到哪里？当 $t\to\infty$，有 $A_t-\min_b\max_{s\in S}m(q_s)\sim(505856\,A_t/25725)^{1/4}$。四个门差共有的奇素因子决定常数，其余小素数可用中国剩余定理分配到四个子地址。[四胞首项的书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/5f79aa5e7affb544333953f250106b7fde56d1bf/experiments/quantum-geometry/ch30-s12-notes/sibling-gate-margins.md)
 
-一次方向测量给出另一种读法。沿一个固定标号记录每层的实际父地址，再为这个父地址计算全部 $64$ 个可能子址的 $X_s=A_t-m(q_s)$ 和 $W_s=A_t-R(q_s)$。方向每层只进入其中一个子胞。对每个固定 Bloch 输入及几乎每条测得的方向，若 $s\ne v$，截至第 $T$ 层的乘积均值在 $T\to\infty$ 时趋于 $6\sum_{d\mid\mathrm{odd}(|s-v|)}d^{-3}$，其中 $\mathrm{odd}$ 表示奇部。例如门 $8,26$ 给出 $1514/243$，门 $1,8$ 给出 $6(1+7^{-3})$。若 $64$ 个通道曾被同一个未知置换打乱，$W_s$ 的均值可识别零门及各非零门的二进尾零数，与零门的 $X$ 乘积均值则确定门号的奇部。这能恢复全部门号，即使每次读数都承受绝对值至多 $2^{-22}$ 的误差。[§39.11 的原胞蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [逐方向校准与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430927825)
+一次方向测量给出另一种读法。沿一个固定标号记录每层的实际父地址，再为这个父地址计算全部 $64$ 个可能子址的 $X_s=A_t-m(q_s)$ 和 $W_s=A_t-R(q_s)$。方向每层只进入其中一个子胞。对每个固定 Bloch 输入及几乎每条测得的方向，若 $s\ne v$，截至第 $T$ 层的乘积均值在 $T\to\infty$ 时趋于 $6\sum_{d\mid\mathrm{odd}(|s-v|)}d^{-3}$，其中 $\mathrm{odd}$ 表示奇部。例如门 $8,26$ 给出 $1514/243$，门 $1,8$ 给出 $6(1+7^{-3})$。若 $64$ 个通道曾被同一个未知置换打乱，$W_s$ 的均值可识别零门及各非零门的二进尾零数，与零门的 $X$ 乘积均值则确定门号的奇部。这能恢复全部门号，即使每次读数都承受绝对值至多 $2^{-22}$ 的误差。[§39.11 的原胞蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [逐方向校准与误差界](https://github.com/the-omega-institute/trureturing-experiments/blob/2fb69190354397256fd56016f83a692de3d5e555/experiments/quantum-geometry/ch30-s12-notes/channel-moment-calibration.md#2-sibling-channels)
 
-若只记录实际走过的门名，从第 $3$ 帧起再独立给出实际地址的有理余量读数，误差至多 $1/1024$，也能作有限证书。读者从哨兵 $1$ 按每张候选表重算实际地址，只在余量的有理区间与读数严格不相容时排除该表，对每个固定 Bloch 输入都几乎必然只剩真表。最短可签的记录恰为 $63$ 帧，而任何可靠读者的签发表时刻 $\tau$ 对每个输入态都有 $\mathbb E[\tau^2]=\infty$。 [实际轨迹上的有限签发](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [最短记录与签发时间](https://github.com/the-omega-institute/trureturing-experiments/blob/5f79aa5e7affb544333953f250106b7fde56d1bf/experiments/quantum-geometry/ch30-s12-notes/shortest-calibration-record.md)
+若只记录实际走过的门名，从第 $3$ 帧起再独立给出实际地址的有理余量读数，误差至多 $1/1024$，也能作有限证书。读者从哨兵 $1$ 按每张候选表重算实际地址，只在余量的有理区间与读数严格不相容时排除该表，对每个固定 Bloch 输入都几乎必然只剩真表。最短可签的记录恰为 $63$ 帧，而任何可靠读者的签发表时刻 $\tau$ 对每个输入态都有 $\mathbb E[\tau^2]=\infty$。 [实际轨迹上的有限签发](https://github.com/the-omega-institute/trureturing-experiments/blob/2fb69190354397256fd56016f83a692de3d5e555/experiments/quantum-geometry/ch30-s12-notes/channel-moment-calibration.md#3-certifying-the-gate-table-from-one-path) · [最短记录与签发时间](https://github.com/the-omega-institute/trureturing-experiments/blob/5f79aa5e7affb544333953f250106b7fde56d1bf/experiments/quantum-geometry/ch30-s12-notes/shortest-calibration-record.md)
 
 ### 用同一条蓝图控制三个奇模余数 {#robin-three-label-short-control}
 
