@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8aafb5bda40550da0ed0136d960ab29a06812fba",
-  "pinned_at": "2026-12-27T05:08:10Z",
+  "commit": "5fd8e723fbee4e3d8179bad55b9aec09b906ca05",
+  "pinned_at": "2026-12-27T06:15:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1424,6 +1424,251 @@
       "line": 25,
       "signature": "theorem iterate_twistedShift_apply (positive : 0 < n) (twist : A → A) (word : Fin n → A) (steps : Nat) (i : Fin n) : ((twistedShift positive twist)^[steps]) word i = (twist^[(i.val + steps) / n]) (word ⟨(i.val + steps) % n, Nat.mod_lt _ positive⟩)",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification.axisRule_spec": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.LineClassification.axisRule_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:81582560025cf035884af86f2bb6dae8f200214ba9a76cfea9c8615471526143",
+      "line": 269,
+      "signature": "theorem axisRule_spec {F : ((ι → ℤ) → Bool) → (ι → ℤ) → Bool} (hF : IsCellularAutomaton F) (i : ι) : IsCellularAutomaton (axisRule F i) ∧ (∀ x : ℤ → Bool, F (fun v => x (v i)) = fun v => axisRule F i x (v i)) ∧ scaleSet F ≤ scaleSet (axisRule F i) ∧ ∀ α ∈ scaleSet F, ∀ β ∈ scaleSet F, MultIndep α β → IsWindowRule (axisRule F i) ∨ IsComplementShift (axisRule F i) ∧ Odd α ∧ Odd β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification.scaleSet_classification": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.LineClassification.scaleSet_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:81582560025cf035884af86f2bb6dae8f200214ba9a76cfea9c8615471526143",
+      "line": 194,
+      "signature": "theorem scaleSet_classification (hF : IsCellularAutomaton F) : ((scaleSet F : Set ℕ) = {b | 1 ≤ b} ↔ IsWindowRule F) ∧ ((scaleSet F : Set ℕ) = {b | Odd b} ↔ IsComplementShift F) ∧ ∃! k : Fin 4, ![(scaleSet F : Set ℕ) = {b | 1 ≤ b}, (scaleSet F : Set ℕ) = {b | Odd b}, ∃ g, 2 ≤ g ∧ scaleSet F = Submonoid.powers g, scaleSet F = ⊥] k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification.window_or_complement_of_multIndep": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/LineClassification",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.LineClassification.window_or_complement_of_multIndep",
+      "kind": "theorem",
+      "statement_id": "sha256:81582560025cf035884af86f2bb6dae8f200214ba9a76cfea9c8615471526143",
+      "line": 149,
+      "signature": "theorem window_or_complement_of_multIndep (hF : IsCellularAutomaton F) {α β : ℕ} (hα : α ∈ scaleSet F) (hβ : β ∈ scaleSet F) (hind : MultIndep α β) : IsWindowRule F ∨ IsComplementShift F ∧ Odd α ∧ Odd β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules.scaleLaw_linearRule_iff": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.LinearRules.scaleLaw_linearRule_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:98d96ff51284e0b25c48396f259b5d86124663e3d718787ad29406bd1878a886",
+      "line": 180,
+      "signature": "theorem scaleLaw_linearRule_iff {b : ℕ} (hb : 1 ≤ b) (p : R[ι → ℤ]) : ScaleLaw (linearRule p) b ↔ p ^ b = dilate R (ι → ℤ) b p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules.scaleLaw_linearRule_iff_coeff": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.LinearRules.scaleLaw_linearRule_iff_coeff",
+      "kind": "theorem",
+      "statement_id": "sha256:98d96ff51284e0b25c48396f259b5d86124663e3d718787ad29406bd1878a886",
+      "line": 426,
+      "signature": "theorem scaleLaw_linearRule_iff_coeff (l : ℕ) [Fact l.Prime] [CharP R l] (e : ℕ) (p : R[ι → ℤ]) : ScaleLaw (linearRule p) (l ^ e) ↔ ∀ v, p.coeff v ^ l ^ e = p.coeff v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules.scaleLaw_linearRule_iff_monomial": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/LinearRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.LinearRules.scaleLaw_linearRule_iff_monomial",
+      "kind": "theorem",
+      "statement_id": "sha256:98d96ff51284e0b25c48396f259b5d86124663e3d718787ad29406bd1878a886",
+      "line": 404,
+      "signature": "theorem scaleLaw_linearRule_iff_monomial [IsDomain R] {b : ℕ} (hb : 2 ≤ b) (hchar : ∀ e, b ≠ ringChar R ^ e) (p : R[ι → ℤ]) : ScaleLaw (linearRule p) b ↔ p = 0 ∨ ∃ v c, c ^ (b - 1) = 1 ∧ p = single v c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/MaxMinRules.maxMinRule_exact": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/MaxMinRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.MaxMinRules.maxMinRule_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:95a11a8a0c8670b2292df06d3efd02e1ff41a6a04c497e750d9a40455f64d146",
+      "line": 95,
+      "signature": "theorem maxMinRule_exact {i j : ι} (hij : i ≠ j) : Function.Injective (maxMinRule i j) ∧ ∀ h : ℕ, 1 ≤ h → (∀ b : ℕ, 1 ≤ b → ScaleLaw (maxMinRule i j h) b) ∧ ∀ N : Finset (ι → ℤ), (maxMinRule i j h ≠ fun x v => N.sup fun n => x (v + n)) ∧ maxMinRule i j h ≠ fun x v => N.inf fun n => x (v + n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/NestedExtrema.scaleLaw_nestedRule_iff": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/NestedExtrema",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.NestedExtrema.scaleLaw_nestedRule_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0709abba58afacf40f84497d99a373abef46ee472a869056adc3b174f0902136",
+      "line": 655,
+      "signature": "theorem scaleLaw_nestedRule_iff [Lattice A] [Nontrivial A] {b : ℕ} (hb : 2 ≤ b) (qs : List (Quantifier ι)) (hqs : (qs.map Quantifier.axis).Nodup) : ScaleLaw (nestedRule qs : ((ι → ℤ) → A) → (ι → ℤ) → A) b ↔ ∀ q ∈ outsideFirstBlock qs, q.hi = q.lo + 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ResidueLinearRules.scaleLaw_linearRule_zmod_iff_monomial": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ResidueLinearRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ResidueLinearRules.scaleLaw_linearRule_zmod_iff_monomial",
+      "kind": "theorem",
+      "statement_id": "sha256:aef0fd124cd7bc62fe12ffc3ebd7fc0572ba5b31c8fcdf6645e2593030381a77",
+      "line": 594,
+      "signature": "theorem scaleLaw_linearRule_zmod_iff_monomial (l : ℕ) [Fact l.Prime] (k : ℕ) {b : ℕ} (hb : 2 ≤ b) (hbl : ∀ e, b ≠ l ^ e) (p : (ZMod (l ^ k))[ι → ℤ]) : ScaleLaw (linearRule p) b ↔ p = 0 ∨ ∃ v c, c ^ (b - 1) = 1 ∧ p = single v c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ResidueLinearRules.scaleLaw_linearRule_zmod_iff_power": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ResidueLinearRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ResidueLinearRules.scaleLaw_linearRule_zmod_iff_power",
+      "kind": "theorem",
+      "statement_id": "sha256:aef0fd124cd7bc62fe12ffc3ebd7fc0572ba5b31c8fcdf6645e2593030381a77",
+      "line": 419,
+      "signature": "theorem scaleLaw_linearRule_zmod_iff_power (l : ℕ) [Fact l.Prime] {k e : ℕ} (he : e ≠ 0) (p : (ZMod (l ^ k))[ι → ℤ]) : ScaleLaw (linearRule p) (l ^ e) ↔ ∃ a g, p = single a 1 * g ^ l ^ (k - 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ResidueLinearRules.scaleLaw_linearRule_zmod_iff_primePow": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ResidueLinearRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ResidueLinearRules.scaleLaw_linearRule_zmod_iff_primePow",
+      "kind": "theorem",
+      "statement_id": "sha256:aef0fd124cd7bc62fe12ffc3ebd7fc0572ba5b31c8fcdf6645e2593030381a77",
+      "line": 628,
+      "signature": "theorem scaleLaw_linearRule_zmod_iff_primePow {n b : ℕ} (hn : n ≠ 0) (hb : 1 ≤ b) (p : (ZMod n)[ι → ℤ]) : ScaleLaw (linearRule p) b ↔ ∀ l ∈ n.primeFactors, ScaleLaw (linearRule (mapRingHom (ι → ℤ) (ZMod.castHom (Nat.ordProj_dvd n l) (ZMod (l ^ n.factorization l))) p)) b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ScaleSets.mul_mem_scaleSet_iff": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ScaleSets",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ScaleSets.mul_mem_scaleSet_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:93352c353ae8710f26f01d0c1f5e816fbdf7c47c162eee61b4508d83795181bd",
+      "line": 125,
+      "signature": "theorem mul_mem_scaleSet_iff {F : (V → A) → V → A} {b c : ℕ} (hb : b ∈ scaleSet F) : b * c ∈ scaleSet F ↔ c ∈ scaleSet F",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ScaleSets.scaleSet_trichotomy": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ScaleSets",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ScaleSets.scaleSet_trichotomy",
+      "kind": "theorem",
+      "statement_id": "sha256:93352c353ae8710f26f01d0c1f5e816fbdf7c47c162eee61b4508d83795181bd",
+      "line": 133,
+      "signature": "theorem scaleSet_trichotomy (F : (V → A) → V → A) : scaleSet F = ⊥ ∨ (∃ g, 2 ≤ g ∧ scaleSet F = Submonoid.powers g) ∨ ∃ a ∈ scaleSet F, ∃ b ∈ scaleSet F, 2 ≤ a ∧ 2 ≤ b ∧ MultIndep a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions.inflate_translateUnion_subset": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ShiftUnions.inflate_translateUnion_subset",
+      "kind": "theorem",
+      "statement_id": "sha256:8ff714a94a3bb81212a35d95f2e2c15b45cf28a693b996fd56cd25391c472e09",
+      "line": 78,
+      "signature": "theorem inflate_translateUnion_subset (N X : Set (ι → ℤ)) (hb : 1 ≤ b) : inflateSet b (translateUnion N X) ⊆ (translateUnion N)^[b] (inflateSet b X)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions.scaleLaw_symmetric_iff": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ShiftUnions.scaleLaw_symmetric_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8ff714a94a3bb81212a35d95f2e2c15b45cf28a693b996fd56cd25391c472e09",
+      "line": 336,
+      "signature": "theorem scaleLaw_symmetric_iff [Finite ι] {F : Set (ι → ℤ) → Set (ι → ℤ)} (hshift : ∀ p X, F ((· + p) '' X) = (· + p) '' F X) (hunion : ∀ S : Set (Set (ι → ℤ)), F (⋃₀ S) = ⋃ X ∈ S, F X) (hperm : ∀ π ε X, F (signedPerm π ε '' X) = signedPerm π ε '' F X) (hradius : F {0} ⊆ Set.Icc (-1) 1) (hb : 2 ≤ b) : SetScaleLaw F b ↔ (F = fun _ => ∅) ∨ F = id ∨ F = fun X => X + Set.Icc (-1) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions.scaleLaw_translateUnion_iff": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/ShiftUnions",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.ShiftUnions.scaleLaw_translateUnion_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8ff714a94a3bb81212a35d95f2e2c15b45cf28a693b996fd56cd25391c472e09",
+      "line": 259,
+      "signature": "theorem scaleLaw_translateUnion_iff [Finite ι] (N : Set (ι → ℤ)) (hb : 2 ≤ b) : SetScaleLaw (translateUnion N) b ↔ N = ∅ ∨ ∃ J : ι → Set ℤ, (∀ i, (J i).Nonempty) ∧ (∀ i, (J i).OrdConnected) ∧ N = Set.univ.pi J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/SquareRules.ncard_squareRule_scaleLaw": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/SquareRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.SquareRules.ncard_squareRule_scaleLaw",
+      "kind": "theorem",
+      "statement_id": "sha256:7fd74e3e3f1c196ccc5e5147e9bcefdb376ad3ac14c6f915386fd876f58e1b49",
+      "line": 658,
+      "signature": "theorem ncard_squareRule_scaleLaw : {F | ∃ g, F = squareRule g ∧ ScaleLaw F 2 ∧ ScaleLaw F 3}.ncard = 24",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/BlockInflation/SquareRules.squareRule_tfae": {
+      "module": "D5/S1/Dynamics/Symbolic/BlockInflation/SquareRules",
+      "name": "D5.S1.Dynamics.Symbolic.BlockInflation.SquareRules.squareRule_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:7fd74e3e3f1c196ccc5e5147e9bcefdb376ad3ac14c6f915386fd876f58e1b49",
+      "line": 641,
+      "signature": "theorem squareRule_tfae (g : SquareTable) : [ScaleLaw (squareRule g) 2 ∧ ScaleLaw (squareRule g) 3, ∀ b : ℕ, 1 ≤ b → ScaleLaw (squareRule g) b, g ∈ exactTables].TFAE",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/Dynamics/Symbolic/SkewProductOrbits.ncard_orbits": {
+      "module": "D5/S1/Dynamics/Symbolic/SkewProductOrbits",
+      "name": "D5.S1.Dynamics.Symbolic.SkewProductOrbits.ncard_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:4bfd4aefb4a1decf0cecd084f123cbc03ee282e1cfce81835aad635532783189",
+      "line": 350,
+      "signature": "theorem ncard_orbits [Finite A] (g : B → A → A) (b : ℤ → B) : (orbits g b).Finite ∧ (∀ k, pastImage g b k = (fun y => y k) '' orbits g b) ∧ IsGreatest (range fun k : ℤ => (pastImage g b k).ncard) (orbits g b).ncard ∧ (1 ≤ minRank g ↔ Nonempty A) ∧ minRank g ≤ (orbits g b).ncard ∧ (orbits g b).ncard ≤ Nat.card A ∧ ((orbits g b).ncard = minRank g ↔ ∀ K : ℤ, ∃ l : ℤ, ∃ n : ℕ, l + n ≤ K ∧ (range (wordMap g (block b l n))).ncard = minRank g) ∧ ((orbits g b).ncard = Nat.card A ↔ ∃ k₀ : ℤ, ∀ k < k₀, Function.Bijective (g (b k)))",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
@@ -14323,6 +14568,136 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/ChairAddresses.isTiling_bareChair_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/ChairAddresses",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.isTiling_bareChair_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:76e9a17b22fafba471bf3118fcc801d1ca5cee74de69efbc43d57720c62a776d",
+      "line": 416,
+      "signature": "theorem isTiling_bareChair_iff {τ : Set (Set (Cell 3))} : IsTiling τ {p : Cell 3 | BareChair.cell 2 (ChairTelescopingAddresses.tuple p)} ↔ τ = range fun i : Fin 8 => {p : Cell 3 | ∃ u, BareChair.cell 1 u ∧ BareChair.place 1 i u = ChairTelescopingAddresses.tuple p}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/ChairAddresses.isTiling_cell_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/ChairAddresses",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.isTiling_cell_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:76e9a17b22fafba471bf3118fcc801d1ca5cee74de69efbc43d57720c62a776d",
+      "line": 323,
+      "signature": "theorem isTiling_cell_iff (n : ℕ) (notch : Digit) {τ : Set (Set (Cell 3))} : IsTiling τ {p : Point | ChairTelescopingAddresses.cell (2 ^ n) notch p} ↔ τ = range fun w : Fin n → Digit => {p : Point | ∃ path : Digits n, valid n notch path ∧ Fin.init path = w ∧ decode n notch path = p}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/CongruentChairs.bijOn_image_solid": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/CongruentChairs",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.bijOn_image_solid",
+      "kind": "theorem",
+      "statement_id": "sha256:c2bd850ec08925e79450c06e1396ced7cf1067de00ef80efe85148b72a65016d",
+      "line": 461,
+      "signature": "theorem bijOn_image_solid {X : Set (Cell d)} (hX : ∀ p v : EuclideanSpace ℝ (Fin d), v ≠ 0 → ∃ s : ℝ, p + s • v ∉ solid X) : BijOn (image solid) {τ | IsTiling τ X} {𝒟 | IsChairDissection 𝒟 (solid X)}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/CongruentChairs.exists_notMem_solid_of_halfBounded": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/CongruentChairs",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.exists_notMem_solid_of_halfBounded",
+      "kind": "theorem",
+      "statement_id": "sha256:c2bd850ec08925e79450c06e1396ced7cf1067de00ef80efe85148b72a65016d",
+      "line": 432,
+      "signature": "theorem exists_notMem_solid_of_halfBounded {X : Set (Cell d)} (hX : ∀ i, BddBelow ((fun z : Cell d => z i) '' X) ∨ BddAbove ((fun z : Cell d => z i) '' X)) (p v : EuclideanSpace ℝ (Fin d)) (hv : v ≠ 0) : ∃ s : ℝ, p + s • v ∉ solid X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/CongruentScales.isDissection_scaledChairs_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/CongruentScales",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.isDissection_scaledChairs_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5b6f93b1e0ea13fe8ea5f6625d8a90c9ceb456b6ad931a268852fe869f8faf79",
+      "line": 194,
+      "signature": "theorem isDissection_scaledChairs_iff (hd : 0 < d) {j k : ℕ} (hjk : j ≤ k) (hk : d ≠ 2 ∨ k ≤ j + 1) {o : Cell d} (ho : o ∈ block d) {𝒟 : Set (Set (EuclideanSpace ℝ (Fin d)))} : (IsDissection 𝒟 (solid (double^[k] (notched o))) ∧ ∀ T ∈ 𝒟, ∃ φ : EuclideanSpace ℝ (Fin d) ≃ᵢ EuclideanSpace ℝ (Fin d), T = φ '' ((2 ^ j : ℝ) • solid (notched (1 : Cell d)))) ↔ 𝒟 = solid '' (double^[j] '' (dissect^[k - j] {notched o}))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/ForcedTilings.isTiling_orthant_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/ForcedTilings",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.isTiling_orthant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:405cf3173728c2246a7fcd2d4610925c5c19e5c3e4626962337f9afdb42e02e4",
+      "line": 411,
+      "signature": "theorem isTiling_orthant_iff (hd : 0 < d) (hd2 : d ≠ 2) : Monotone (fun k => dissect^[k] {notched (1 : Cell d)}) ∧ ∀ τ : Set (Set (Cell d)), IsTiling τ {x : Cell d | ∀ i, 0 ≤ x i} ↔ τ = ⋃ k, dissect^[k] {notched (1 : Cell d)}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/PlaneTilings.existsUnique_isTiling_cube_diff_singleton_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/PlaneTilings",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.existsUnique_isTiling_cube_diff_singleton_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:27b38a5080c5ce286eb5a61403f711647283f877b3923a2f3e393d06d9bfe1aa",
+      "line": 433,
+      "signature": "theorem existsUnique_isTiling_cube_diff_singleton_iff (hd : 0 < d) (k : ℕ) {y : Cell d} (hy : ∀ i, 0 ≤ y i ∧ y i < 2 ^ k) : (∃! τ, IsTiling τ ({x : Cell d | ∀ i, 0 ≤ x i ∧ x i < 2 ^ k} \\ {y})) ↔ d ≠ 2 ∨ k ≤ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/PlaneTilings.existsUnique_isTiling_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/PlaneTilings",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.existsUnique_isTiling_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:27b38a5080c5ce286eb5a61403f711647283f877b3923a2f3e393d06d9bfe1aa",
+      "line": 290,
+      "signature": "theorem existsUnique_isTiling_iff (hd : 0 < d) (k : ℕ) {o : Cell d} (ho : o ∈ block d) : (∃! τ, IsTiling τ (double^[k] (notched o))) ↔ d ≠ 2 ∨ k ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/PlaneTilings.ncard_tilings_plane": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/PlaneTilings",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.ncard_tilings_plane",
+      "kind": "theorem",
+      "statement_id": "sha256:27b38a5080c5ce286eb5a61403f711647283f877b3923a2f3e393d06d9bfe1aa",
+      "line": 275,
+      "signature": "theorem ncard_tilings_plane {o : Cell 2} (ho : o ∈ block 2) : (∀ k ≤ 1, {τ | IsTiling τ (double^[k] (notched o))}.ncard = 1) ∧ {τ | IsTiling τ (double^[2] (notched o))}.ncard = 409 ∧ ∀ k, 2 ≤ k → 409 ^ 4 ^ (k - 2) ≤ {τ | IsTiling τ (double^[k] (notched o))}.ncard",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/KeystoneDissection/UnitChairs.isTiling_double_vadd_notched_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/KeystoneDissection/UnitChairs",
+      "name": "D5.S3.Combinatorics.Polycubes.KeystoneDissection.isTiling_double_vadd_notched_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e5fea87cc60a4e10a5a93769d598a6d68d8ecef03987a70cb54bc2ee97ce3a2d",
+      "line": 840,
+      "signature": "theorem isTiling_double_vadd_notched_iff (hd : 0 < d) (w : Cell d) {o : Cell d} (ho : o ∈ block d) {τ : Set (Set (Cell d))} : (IsTiling τ (double (w +ᵥ notched o)) ↔ τ = dissect {w +ᵥ notched o}) ∧ dissect {w +ᵥ notched o} = insert (((2 : ℤ) • w + 1) +ᵥ notched o) ((fun e => ((2 : ℤ) • (w + e)) +ᵥ notched (1 - e)) '' (block d \\ {o}))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/MembershipParityFill.compressed_rectangle_scores": {
       "module": "D5/S3/Combinatorics/Polycubes/MembershipParityFill",
       "name": "D5.S3.Combinatorics.Polycubes.MembershipParityFill.compressed_rectangle_scores",
@@ -15339,6 +15714,162 @@
       "statement_id": "sha256:170079553bb422beddb39a94d980fa82fffca413e2ae217e86750c46a2d19e65",
       "line": 38,
       "signature": "theorem uniformThreshold_prefix (N K : ℕ) (hN : 0 < N) (hK : K ≤ N) : linearObjective (fun u : Fin N => if u.val < K then 1 else 0) (uniformThresholdLaw N hN).mass = (K : ℚ) / N"
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/BinaryReadouts.parity_two_to_one": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/BinaryReadouts",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.BinaryReadouts.parity_two_to_one",
+      "kind": "theorem",
+      "statement_id": "sha256:f7646d82d7a88e57f7425205e735971d2af58368128587c03eabf46b701fbbff",
+      "line": 441,
+      "signature": "theorem parity_two_to_one [Fintype I] (i₀ : I) : (∀ b, (bodyFibre i₀ parity b).ncard = 2) ∧ (signedCount i₀ (parity (I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/BinaryReadouts.periodic_towers_bool": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/BinaryReadouts",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.BinaryReadouts.periodic_towers_bool",
+      "kind": "theorem",
+      "statement_id": "sha256:f7646d82d7a88e57f7425205e735971d2af58368128587c03eabf46b701fbbff",
+      "line": 337,
+      "signature": "theorem periodic_towers_bool [Finite I] (i₀ : I) (q : (I → Bool) → Bool) : (∀ n : ℕ, 1 ≤ n → {w : ℤ → I → I → Bool | IsTower i₀ q w ∧ ∀ k, w (k + n) = w k}.Finite ∧ ({w : ℤ → I → I → Bool | IsTower i₀ q w ∧ ∀ k, w (k + n) = w k}.ncard : ℤ) = (Nat.card (Body Bool i₀) : ℤ) ^ n + signedCount i₀ q ^ n) ∧ (∀ z : ℂ, ‖z‖ < (Nat.card (Body Bool i₀) : ℝ)⁻¹ → ∃ S : ℂ, HasSum (fun k : ℕ => ({w : ℤ → I → I → Bool | IsTower i₀ q w ∧ ∀ j, w (j + (k + 1 : ℕ)) = w j}.ncard : ℂ) * z ^ (k + 1) / (k + 1)) S ∧ Complex.exp S = ((1 - Nat.card (Body Bool i₀) * z) * (1 - signedCount i₀ q * z))⁻¹) ∧ ((∃ R : ℕ, Conjuga",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/EdgeShift.zeta_towers": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/EdgeShift",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.EdgeShift.zeta_towers",
+      "kind": "theorem",
+      "statement_id": "sha256:493f54e459071def944822afe1645a70482425bce0403d53231a8e09aab34072",
+      "line": 399,
+      "signature": "theorem zeta_towers [Fintype A] [DecidableEq A] (i₀ : I) (q : (I → A) → A) : (∀ n : ℕ, 1 ≤ n → {w : ℤ → I → I → A | IsTower i₀ q w ∧ ∀ k, w (k + n) = w k}.encard = ((transfer (feed i₀ q) ^ n).trace : ℕ)) ∧ ∀ z : ℂ, ‖z‖ < (Nat.card (Body A i₀) : ℝ)⁻¹ → ∃ S : ℂ, HasSum (fun k : ℕ => ({w : ℤ → I → I → A | IsTower i₀ q w ∧ ∀ j, w (j + (k + 1 : ℕ)) = w j}.ncard : ℂ) * z ^ (k + 1) / (k + 1)) S ∧ Complex.exp S = (Matrix.det (1 - z • (transfer (feed i₀ q)).map (Nat.cast : ℕ → ℂ)))⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/LayerStacks.ncard_layerStacks": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/LayerStacks",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.LayerStacks.ncard_layerStacks",
+      "kind": "theorem",
+      "statement_id": "sha256:f4a5b346f2cefd2bc32c77bbc7ab5d17a44d9ccb01be85ef97e44916b77f4e1e",
+      "line": 326,
+      "signature": "theorem ncard_layerStacks (i₀ : I) (q : (I → A) → A) : (∀ L : ℕ, 1 ≤ L → (layerStacks i₀ q L).ncard = (persistentLetters i₀ q).ncard * (range q).ncard ^ (Nat.card I - 1) * Nat.card (Body A i₀) ^ L) ∧ (Nonempty A → (persistentLetters i₀ q).Nonempty ∧ ∀ L : ℕ, 1 ≤ L → Nat.card (Body A i₀) ^ L ≤ (layerStacks i₀ q L).ncard ∧ (layerStacks i₀ q L).ncard ≤ Nat.card A ^ Nat.card I * Nat.card (Body A i₀) ^ L ∧ ((layerStacks i₀ q L).ncard = Nat.card A ^ Nat.card I * Nat.card (Body A i₀) ^ L ↔ Function.Surjective q)) ∧ Filter.Tendsto (fun L : ℕ => Real.log (layerStacks i₀ q L).ncard / L) Filter.atTop (nh",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw.scale_law_along_towers": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.ScaleLaw.scale_law_along_towers",
+      "kind": "theorem",
+      "statement_id": "sha256:746d7f6f3ae72cd5b5c3124daffd3fad2148a4f76fd8055f46dd2667671a7eba",
+      "line": 313,
+      "signature": "theorem scale_law_along_towers (hd : 1 ≤ d) : (∃ w : ℤ → (Fin d → Fin 2) → (Fin d → Fin 2) → Bool, IsTower (fun _ => 1) (allEq true) w ∧ ∃ (k : ℤ) (t : ℕ) (J : Fin d → Fin 2), ¬ (windowVoxel J ∈ expand^[t] (ones (w k)) ↔ oct J ⊆ expand^[2 * t] (ones (w (k - 1))))) ∧ IsTower (fun _ => 1) (allEq true) (fun _ _ _ => false : ℤ → (Fin d → Fin 2) → (Fin d → Fin 2) → Bool) ∧ ∀ w : ℤ → (Fin d → Fin 2) → (Fin d → Fin 2) → Bool, (∀ k : ℤ, ∃ W : Set (Fin d → Fin 2), ones (w (k - 1)) = ⋃ J ∈ W, oct J ∧ ones (w k) = windowVoxel '' W) ↔ w = fun _ _ _ => false",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw.scale_law_iff": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/ScaleLaw",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.ScaleLaw.scale_law_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:746d7f6f3ae72cd5b5c3124daffd3fad2148a4f76fd8055f46dd2667671a7eba",
+      "line": 299,
+      "signature": "theorem scale_law_iff : (∀ S S' : Set (Fin d → Fin 4), (∀ (t : ℕ) (J : Fin d → Fin 2), windowVoxel J ∈ expand^[t] S ↔ oct J ⊆ expand^[2 * t] S') ↔ ∀ J, distTo S (windowVoxel J) = ceilHalf (⨆ u ∈ oct J, distTo S' u)) ∧ ∀ (W : Set (Fin d → Fin 2)) (t : ℕ) (J : Fin d → Fin 2), windowVoxel J ∈ expand^[t] (windowVoxel '' W) ↔ oct J ⊆ expand^[2 * t] (⋃ J' ∈ W, oct J')",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates.exists_injOn_body_and_nonconstant": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.TowerCoordinates.exists_injOn_body_and_nonconstant",
+      "kind": "theorem",
+      "statement_id": "sha256:df7853dda746a6b3c61cb0b146dc2954af6c908b47b80e4d4c05dd1d9e595a58",
+      "line": 248,
+      "signature": "theorem exists_injOn_body_and_nonconstant (hA : 2 ≤ Nat.card A) (i₀ : I) : ∃ q : (I → A) → A, InjOn (fun (w : ℤ → I → I → A) k => body i₀ (w k)) {w | IsTower i₀ q w} ∧ ∃ u : List (Body A i₀), u.length = Nat.card A - 2 ∧ ∃ a a', wordMap (feed i₀ q) u a ≠ wordMap (feed i₀ q) u a'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates.injOn_body_iff": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.TowerCoordinates.injOn_body_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:df7853dda746a6b3c61cb0b146dc2954af6c908b47b80e4d4c05dd1d9e595a58",
+      "line": 235,
+      "signature": "theorem injOn_body_iff [Finite A] (i₀ : I) (q : (I → A) → A) {n : ℕ} (hn : Nat.card A - 1 ≤ n) : (InjOn (fun (w : ℤ → I → I → A) k => body i₀ (w k)) {w | IsTower i₀ q w} ↔ ∀ u : List (Body A i₀), u.length = n → ∀ a a', wordMap (feed i₀ q) u a = wordMap (feed i₀ q) u a') ∧ (InjOn (fun (w : ℤ → I → I → A) k => body i₀ (w k)) {w | IsTower i₀ q w} ↔ ∀ w w' : ℤ → I → I → A, IsTower i₀ q w → IsTower i₀ q w' → ∀ k : ℤ, (∀ j ∈ Icc (k - Nat.card A) k, body i₀ (w j) = body i₀ (w' j)) → w k = w' k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates.invOn_assemble": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/TowerCoordinates",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.TowerCoordinates.invOn_assemble",
+      "kind": "theorem",
+      "statement_id": "sha256:df7853dda746a6b3c61cb0b146dc2954af6c908b47b80e4d4c05dd1d9e595a58",
+      "line": 164,
+      "signature": "theorem invOn_assemble (i₀ : I) (q : (I → A) → A) : BijOn (fun w : ℤ → I → I → A => ((fun k => body i₀ (w k)), fun k => q (w k i₀))) {w | IsTower i₀ q w} {p | p.2 ∈ orbits (feed i₀ q) p.1} ∧ InvOn (fun p : (ℤ → Body A i₀) × (ℤ → A) => assemble i₀ q p.1 p.2) (fun w : ℤ → I → I → A => ((fun k => body i₀ (w k)), fun k => q (w k i₀))) {w | IsTower i₀ q w} {p | p.2 ∈ orbits (feed i₀ q) p.1} ∧ ∀ b : ℤ → Body A i₀, bodyFibre i₀ q b = assemble i₀ q b '' orbits (feed i₀ q) b ∧ (bodyFibre i₀ q b).ncard = (orbits (feed i₀ q) b).ncard",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/UniversalReadouts.fibre_allEq": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/UniversalReadouts",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.UniversalReadouts.fibre_allEq",
+      "kind": "theorem",
+      "statement_id": "sha256:a258ae8ce3cf149d5df7a4b17fcd8a08c7ecbd59a54b52b8035412835cbb5dc0",
+      "line": 260,
+      "signature": "theorem fibre_allEq (c : Bool) (i₀ : I) : (∀ b : ℤ → Body Bool i₀, ((bodyFibre i₀ (allEq c) b).ncard = 2 ↔ ∃ j₀ : ℤ, ∀ k ≤ j₀, BodyFull c (b k)) ∧ ((bodyFibre i₀ (allEq c) b).ncard = 1 ↔ ¬ ∃ j₀ : ℤ, ∀ k ≤ j₀, BodyFull c (b k))) ∧ (∀ (b : ℤ → Body Bool i₀) (w w' : ℤ → I → I → Bool), w ∈ bodyFibre i₀ (allEq c) b → w' ∈ bodyFibre i₀ (allEq c) b → w ≠ w' → ∀ s : WithTop ℤ, IsLUB ((fun j : ℤ => (j : WithTop ℤ)) '' {j₀ | ∀ k ≤ j₀, BodyFull c (b k)}) s → ∀ (k : ℤ) (i j : I), w k i j ≠ w' k i j ↔ i = i₀ ∧ j = i₀ ∧ (k : WithTop ℤ) ≤ s + 2) ∧ (∀ w : ℤ → I → I → Bool, IsTower i₀ (allEq c) w → ∀ k : ℤ, w ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/UniversalReadouts.periodic_towers_allEq": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/UniversalReadouts",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.UniversalReadouts.periodic_towers_allEq",
+      "kind": "theorem",
+      "statement_id": "sha256:a258ae8ce3cf149d5df7a4b17fcd8a08c7ecbd59a54b52b8035412835cbb5dc0",
+      "line": 320,
+      "signature": "theorem periodic_towers_allEq (c : Bool) (i₀ : I) : (∀ n : ℕ, 1 ≤ n → {w : ℤ → I → I → Bool | IsTower i₀ (allEq c) w ∧ ∀ k, w (k + n) = w k}.encard = ((2 ^ (Fintype.card I * (Fintype.card I - 1))) ^ n + 1 : ℕ)) ∧ (∀ z : ℂ, ‖z‖ < ((2 : ℝ) ^ (Fintype.card I * (Fintype.card I - 1)))⁻¹ → ∃ S : ℂ, HasSum (fun k : ℕ => ({w : ℤ → I → I → Bool | IsTower i₀ (allEq c) w ∧ ∀ j, w (j + (k + 1 : ℕ)) = w j}.ncard : ℂ) * z ^ (k + 1) / (k + 1)) S ∧ Complex.exp S = ((1 - 2 ^ (Fintype.card I * (Fintype.card I - 1)) * z) * (1 - z))⁻¹) ∧ (∀ L : ℕ, 1 ≤ L → (layerStacks i₀ (allEq c) L).ncard = 2 ^ Fintype.card I * ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Coding/NestedTowers/WordTowers.word_towers": {
+      "module": "D5/S3/ConceptDynamics/Coding/NestedTowers/WordTowers",
+      "name": "D5.S3.ConceptDynamics.Coding.NestedTowers.WordTowers.word_towers",
+      "kind": "theorem",
+      "statement_id": "sha256:bd300c063112523857a75b65aa2a7f670523d49c1c34f4c026059b8af9b11c53",
+      "line": 241,
+      "signature": "theorem word_towers : Function.Bijective wordTile ∧ (∀ w : ℤ → BitVec 64, IsWordTower w ↔ IsTower (7 : Fin 8) (allEq true) fun k => wordTile (w k)) ∧ (∀ w : ℤ → BitVec 64, IsWordTower w → ∀ k : ℤ, (w k).getLsbD 63 = decide (w (k - 2) = 0xFFFFFFFFFFFFFFFF#64)) ∧ {w | IsWordTower w ∧ ∀ k, w k &&& 0x33FF33FFFFFFFFFF#64 = 0x33FF33FFFFFFFFFF#64} = {(fun _ => 0xFFFFFFFFFFFFFFFF#64 : ℤ → BitVec 64), fun _ => 0x7FFFFFFFFFFFFFFF#64} ∧ (∀ L : ℕ, 1 ≤ L → {v : Fin L → BitVec 64 | ∃ w, IsWordTower w ∧ ∃ k : ℤ, ∀ i : Fin L, v i = w (k + (i : ℕ))}.ncard = 2 ^ (56 * L + 8)) ∧ ∀ n : ℕ, 1 ≤ n → {w : ℤ → BitVec ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/ConceptDynamics/Coding/ResetNativeIntegerChart.gaussian_unit": {
       "module": "D5/S3/ConceptDynamics/Coding/ResetNativeIntegerChart",
@@ -27235,6 +27766,188 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisGeneration.cls_mem_axisGroup_iff": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisGeneration",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.AxisGeneration.cls_mem_axisGroup_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:33ee712e3d0019c09218d9d36fb1058cdf7419010d36e904fc641b99d0e17615",
+      "line": 598,
+      "signature": "theorem cls_mem_axisGroup_iff {q : ℍ[ℤ]} (hq : Primitive q) : cls q ∈ axisGroup ↔ ∀ p : ℕ, p.Prime → p % 4 = 3 → ¬ (p : ℤ) ∣ normSq q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisRotations.closure_axisRot_bounded": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisRotations",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.AxisRotations.closure_axisRot_bounded",
+      "kind": "theorem",
+      "statement_id": "sha256:76a85787648676589235beb977d9fc97f04fb0418e52ee90a7087cc063bb6b04",
+      "line": 217,
+      "signature": "theorem closure_axisRot_bounded (X : ℕ) {a b : Fin 3} (hab : a ≠ b) : (Subgroup.closure {R : SO3 | (R ∈ axisRot a ∨ R ∈ axisRot b) ∧ ∀ p : ℕ, p.Prime → p ∣ lcd R → p % 4 = 1 ∧ p ≤ X} : Set SO3) = {R : SO3 | ∀ p : ℕ, p.Prime → p ∣ lcd R → p % 4 = 1 ∧ p ≤ X}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisRotations.mem_closure_axisRot_iff": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisRotations",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.AxisRotations.mem_closure_axisRot_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:76a85787648676589235beb977d9fc97f04fb0418e52ee90a7087cc063bb6b04",
+      "line": 182,
+      "signature": "theorem mem_closure_axisRot_iff (R : SO3) : (R ∈ Subgroup.closure (⋃ b, axisRot b) ↔ ∀ p : ℕ, p.Prime → p ∣ lcd R → p % 4 = 1) ∧ ∀ a b : Fin 3, a ≠ b → (R ∈ Subgroup.closure (axisRot a ∪ axisRot b) ↔ ∀ p : ℕ, p.Prime → p ∣ lcd R → p % 4 = 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisSubgroup.axisGroup_eq_two_axes": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/AxisSubgroup",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.AxisSubgroup.axisGroup_eq_two_axes",
+      "kind": "theorem",
+      "statement_id": "sha256:8ce75c474c761b96e113b72a267a7538a65926ac76364851190a8be59d4057fc",
+      "line": 216,
+      "signature": "theorem axisGroup_eq_two_axes : (∀ a b : Fin 3, a ≠ b → torus a ⊔ torus b = axisGroup) ∧ torus 0 ⊔ Subgroup.closure {cls ⟨1, 0, 1, 0⟩} = axisGroup",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/Denominators.lcd_rotOf": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/Denominators",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.Denominators.lcd_rotOf",
+      "kind": "theorem",
+      "statement_id": "sha256:82c3b73b2171b523752d55b6c9f760a10d0fd116c7f0128c9d4a31cdaacd78d5",
+      "line": 189,
+      "signature": "theorem lcd_rotOf {q : ℍ[ℤ]} (hq : Primitive q) : Odd (lcd (rotOf (toQ q))) ∧ ∃ k ≤ 2, normSq q = 2 ^ k * lcd (rotOf (toQ q))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/GateCosets.action_coset": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/GateCosets",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.GateCosets.action_coset",
+      "kind": "theorem",
+      "statement_id": "sha256:2f1f15d7bf926dc21765f80c88b50ebe42fdc6fec9f4f66442901283996b45c3",
+      "line": 120,
+      "signature": "theorem action_coset (g : Gate) {q : ℍ[ℚ]} (hq : q ≠ 0) : (clsQ (action g q) : ProjQuat ⧸ axisGroup) = ((clsQ (rotor (left g)) * clsQ q : ProjQuat) : ProjQuat ⧸ axisGroup)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/GateCosets.isLeast_gate_invariant": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/GateCosets",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.GateCosets.isLeast_gate_invariant",
+      "kind": "theorem",
+      "statement_id": "sha256:2f1f15d7bf926dc21765f80c88b50ebe42fdc6fec9f4f66442901283996b45c3",
+      "line": 133,
+      "signature": "theorem isLeast_gate_invariant : IsLeast {r : Setoid ProjQuat | (∀ x, ∀ u ∈ torus 0, r x (x * u)) ∧ ∀ g : Gate, ∀ q q' : ℍ[ℚ], q ≠ 0 → q' ≠ 0 → r (clsQ q) (clsQ q') → r (clsQ (action g q)) (clsQ (action g q'))} (QuotientGroup.leftRel axisGroup)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/LatticeGraph.connected_and_dist": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/LatticeGraph",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.LatticeGraph.connected_and_dist",
+      "kind": "theorem",
+      "statement_id": "sha256:d73c8e6dda767a46761d8c957d81936962c0449177506034ddfbb2aad37fc660",
+      "line": 693,
+      "signature": "theorem connected_and_dist : (latticeGraph p).Connected ∧ ∀ q : ℍ[ℤ], Primitive q → (latticeGraph p).dist (stdVertex p) (actV p (cls q) (stdVertex p)) = padicValInt p (normSq q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations.denominator_thirteen_detour": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.MissedRotations.denominator_thirteen_detour",
+      "kind": "theorem",
+      "statement_id": "sha256:779acaed097f03a61663a0c465bec7d6d489c95908671f339a4b136cb3136646",
+      "line": 481,
+      "signature": "theorem denominator_thirteen_detour : rot (cls ⟨1, 2, 2, 2⟩) = rot (cls (axisZ 0 1 (-2))) * rot (cls (axisZ 1 3 2)) * rot (cls (axisZ 2 1 (-2))) ∧ rot (cls (axisZ 0 1 (-2))) ∈ axisRot 0 ∧ rot (cls (axisZ 1 3 2)) ∈ axisRot 1 ∧ rot (cls (axisZ 2 1 (-2))) ∈ axisRot 2 ∧ lcd (rot (cls (axisZ 0 1 (-2))) : Matrix (Fin 3) (Fin 3) ℚ) = 5 ∧ lcd (rot (cls (axisZ 1 3 2)) : Matrix (Fin 3) (Fin 3) ℚ) = 13 ∧ lcd (rot (cls (axisZ 2 1 (-2))) : Matrix (Fin 3) (Fin 3) ℚ) = 5 ∧ lcd (rot (cls ⟨1, 2, 2, 2⟩) : Matrix (Fin 3) (Fin 3) ℚ) = 13 ∧ rot (cls ⟨1, 2, 2, 2⟩) ∉ primeAxisGroup 13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations.diagonal_not_mem_primeAxisGroup": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.MissedRotations.diagonal_not_mem_primeAxisGroup",
+      "kind": "theorem",
+      "statement_id": "sha256:779acaed097f03a61663a0c465bec7d6d489c95908671f339a4b136cb3136646",
+      "line": 449,
+      "signature": "theorem diagonal_not_mem_primeAxisGroup {p : ℕ} (hp : p.Prime) {R : SO3} (hR : (R : Matrix (Fin 3) (Fin 3) ℚ) *ᵥ 1 = 1) (hlcd : lcd (R : Matrix (Fin 3) (Fin 3) ℚ) = p) : R ∉ primeAxisGroup p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations.primeAxisGroup_dichotomy": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/MissedRotations",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.MissedRotations.primeAxisGroup_dichotomy",
+      "kind": "theorem",
+      "statement_id": "sha256:779acaed097f03a61663a0c465bec7d6d489c95908671f339a4b136cb3136646",
+      "line": 381,
+      "signature": "theorem primeAxisGroup_dichotomy {p : ℕ} (hp : p.Prime) : (p = 2 ∨ p = 5 → (primeAxisGroup p : Set SO3) = {R : SO3 | ∀ l : ℕ, l.Prime → l ∣ lcd R → l = p}) ∧ (p ≠ 2 → p ≠ 5 → ∃ R : SO3, lcd (R : Matrix (Fin 3) (Fin 3) ℚ) = p ∧ R ∉ primeAxisGroup p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/ProjectiveQuaternions.primitive_representative": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/ProjectiveQuaternions",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.ProjectiveQuaternions.primitive_representative",
+      "kind": "theorem",
+      "statement_id": "sha256:2ca4a8fe05106f75a15f0d38e53ec28bc75df3022b84a37d8f288f094dcc092e",
+      "line": 380,
+      "signature": "theorem primitive_representative (x : ProjQuat) : ∃ q : ℍ[ℤ], Primitive q ∧ ∀ z : ℍ[ℤ], (Primitive z ∧ cls z = x) ↔ (z = q ∨ z = -q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/RotationIsomorphism.rot_isomorphism": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/RotationIsomorphism",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.RotationIsomorphism.rot_isomorphism",
+      "kind": "theorem",
+      "statement_id": "sha256:7aa0a90396a711ace6ad67428a86352024615276c14f92a71dbfb291a12c1150",
+      "line": 466,
+      "signature": "theorem rot_isomorphism : (∀ q : ℍ[ℚ], q ≠ 0 → ((rot (clsQ q) : SO3) : Matrix (Fin 3) (Fin 3) ℚ) = rotOf q) ∧ Function.Bijective rot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/RationalAxisProducts/VertexCosets.vertexMap_bijective_equivariant": {
+      "module": "D5/S3/Geometry/Rotations/RationalAxisProducts/VertexCosets",
+      "name": "D5.S3.Geometry.Rotations.RationalAxisProducts.VertexCosets.vertexMap_bijective_equivariant",
+      "kind": "theorem",
+      "statement_id": "sha256:7985c31f4548ce33b99e4d9a4264cb52ea75849176447e637ebf3cb74bba451d",
+      "line": 176,
+      "signature": "theorem vertexMap_bijective_equivariant : Function.Bijective vertexMap ∧ ∀ (g : ProjQuat) (x : ProjQuat ⧸ axisGroup) (p : BadPrime), vertexMap (g • x) p = actV p.1 g (vertexMap x p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff": {
       "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
       "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.aba_iff",
@@ -30858,6 +31571,175 @@
         "propext"
       ]
     },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CantorBases.cantor_basis_tfae": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CantorBases",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CantorBases.cantor_basis_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:855a63c38a7c90a4924fe951a7173c1333bbd3ababadc14561376899fc61e73e",
+      "line": 57,
+      "signature": "theorem cantor_basis_tfae (hn : finrank K L = n) (φ : (Fin n → K) →ₗ[K] L) : List.TFAE [ Function.Bijective φ ∧ ∀ w, φ (w + shift K n w) = φ w ^ Nat.card K, (∀ i : Fin n, (i : ℕ) = 0 → φ (Pi.single i 1) ≠ 0 ∧ φ (Pi.single i 1) ^ Nat.card K = φ (Pi.single i 1)) ∧ ∀ i j : Fin n, (j : ℕ) + 1 = i → φ (Pi.single i 1) ^ Nat.card K - φ (Pi.single i 1) = φ (Pi.single j 1), (∃ a, n = p ^ a) ∧ ∃ θ : L, Algebra.trace K L θ ≠ 0 ∧ ∀ i : Fin n, φ (Pi.single i 1) = (fun z : L => z ^ Nat.card K - z)^[n - 1 - i] θ]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CantorBases.card_linear_equivariant": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CantorBases",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CantorBases.card_linear_equivariant",
+      "kind": "theorem",
+      "statement_id": "sha256:855a63c38a7c90a4924fe951a7173c1333bbd3ababadc14561376899fc61e73e",
+      "line": 126,
+      "signature": "theorem card_linear_equivariant (hn : finrank K L = n) (ha : ∃ a, n = p ^ a) : Nat.card {φ : (Fin n → K) ≃ₗ[K] L // ∀ w, φ (w + shift K n w) = φ w ^ Nat.card K} = Nat.card K ^ n - Nat.card K ^ (n - 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes.cornerCube_shell": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CornerCubes.cornerCube_shell",
+      "kind": "theorem",
+      "statement_id": "sha256:5f3e45cd5951b33c444a29a2244c3e0d7a9195db9cc438886454c1601cbd3861",
+      "line": 186,
+      "signature": "theorem cornerCube_shell {L k : ℕ} (hk : k < L) : (cornerCube (Fin 3) L (k + 1) \\ cornerCube (Fin 3) L k).ncard = 7 * 8 ^ k ∧ ∀ u : ℤ × ℤ × ℤ, BareChair.cell (2 ^ k) u ↔ ∃ x ∈ cornerCube (Fin 3) L (k + 1) \\ cornerCube (Fin 3) L k, (x 0 : ℤ) = 2 ^ L - 2 ^ (k + 1) + u.1 ∧ (x 1 : ℤ) = 2 ^ L - 2 ^ (k + 1) + u.2.1 ∧ (x 2 : ℤ) = 2 ^ L - 2 ^ (k + 1) + u.2.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes.cornerMap_image": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CornerCubes.cornerMap_image",
+      "kind": "theorem",
+      "statement_id": "sha256:5f3e45cd5951b33c444a29a2244c3e0d7a9195db9cc438886454c1601cbd3861",
+      "line": 251,
+      "signature": "theorem cornerMap_image (φ : (Fin L → ZMod 2) →ₗ[ZMod 2] F) (hbij : Function.Bijective φ) (hφ : ∀ w, φ (w + shift (ZMod 2) L w) = φ w ^ 2) : Function.Bijective (cornerMap (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes.exists_corner_matching_iff": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CornerCubes.exists_corner_matching_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5f3e45cd5951b33c444a29a2244c3e0d7a9195db9cc438886454c1601cbd3861",
+      "line": 351,
+      "signature": "theorem exists_corner_matching_iff [Finite F] [Nonempty ι] {k : ℕ} (hk : k ≤ L) : ((∃ Ψ : (ι → Fin (2 ^ L)) → ι → F, Set.InjOn Ψ (cornerCube ι L k) ∧ ∀ x ∈ cornerCube ι L k, Ψ (cornerStep x) = Ψ x ^ 2) ↔ k ≤ ordProj[2] (finrank (ZMod 2) F)) ∧ ((∃ χ : (Fin L → ZMod 2) →ₗ[ZMod 2] F, Set.InjOn (cornerMap χ) (cornerCube ι L k) ∧ ∀ x ∈ cornerCube ι L k, cornerMap χ (cornerStep x) = cornerMap χ x ^ 2) ↔ k ≤ ordProj[2] (finrank (ZMod 2) F))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes.gray_bits": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CornerCubes",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CornerCubes.gray_bits",
+      "kind": "theorem",
+      "statement_id": "sha256:5f3e45cd5951b33c444a29a2244c3e0d7a9195db9cc438886454c1601cbd3861",
+      "line": 138,
+      "signature": "theorem gray_bits (ι : Type*) (L : ℕ) : (Function.Bijective fun x : Fin (2 ^ L) => bits L x) ∧ (∀ x < 2 ^ L, gray x < 2 ^ L ∧ bits L (gray x) = bits L x + shift (ZMod 2) L (bits L x)) ∧ (∀ x < 2 ^ L, ∀ k, (shift (ZMod 2) L ^ k) (bits L x) = 0 ↔ x < 2 ^ k) ∧ ∀ (x : ι → Fin (2 ^ L)) (i : ι), ((cornerStep x i).rev : ℕ) = gray (x i).rev",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/CyclicExtensions.ker_sub_one_pow_isField_iff": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/CyclicExtensions",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.CyclicExtensions.ker_sub_one_pow_isField_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b39d4034cc84957fadc705de5a65a408c5e6703a0cad5d6ca2dbdf9ec6491b88",
+      "line": 414,
+      "signature": "theorem ker_sub_one_pow_isField_iff (p : ℕ) [ExpChar K p] (σ : Gal(L/K)) (hσ : ∀ τ : Gal(L/K), τ ∈ Subgroup.zpowers σ) (k : ℕ) : (∃ E : IntermediateField K L, Subalgebra.toSubmodule E.toSubalgebra = LinearMap.ker ((σ.toLinearMap - 1) ^ k)) ↔ (∃ j, k = p ^ j) ∨ ordProj[p] (finrank K L) ≤ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/FrobeniusLattice.frobenius_stable_subspaces": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/FrobeniusLattice",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.FrobeniusLattice.frobenius_stable_subspaces",
+      "kind": "theorem",
+      "statement_id": "sha256:b6f5e7b75264a2b0ced282e090567036179ddd635156bf9e316eeb04e7637828",
+      "line": 217,
+      "signature": "theorem frobenius_stable_subspaces : Nat.card {V : Submodule K L // ∀ x ∈ V, x ^ Nat.card K ∈ V} = (ordProj[p] (finrank K L) + 1) ^ ∑ d ∈ (ordCompl[p] (finrank K L)).divisors, d.totient / orderOf ((Nat.card K : ℕ) : ZMod d) ∧ IsGreatest {c : ℕ∞ | ∃ C : Set (Submodule K L), (∀ V ∈ C, ∀ x ∈ V, x ^ Nat.card K ∈ V) ∧ IsChain (· ≤ ·) C ∧ C.encard = c} (ordProj[p] (finrank K L) * ∑ d ∈ (ordCompl[p] (finrank K L)).divisors, d.totient / orderOf ((Nat.card K : ℕ) : ZMod d) + 1 : ℕ) ∧ (IsChain (· ≤ ·) {V : Submodule K L | ∀ x ∈ V, x ^ Nat.card K ∈ V} ↔ ∃ a, finrank K L = p ^ a) ∧ ((∃ V : Fin (finrank K ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/FrobeniusLattice.zeros_iterate_pow_sub_self": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/FrobeniusLattice",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.FrobeniusLattice.zeros_iterate_pow_sub_self",
+      "kind": "theorem",
+      "statement_id": "sha256:b6f5e7b75264a2b0ced282e090567036179ddd635156bf9e316eeb04e7637828",
+      "line": 271,
+      "signature": "theorem zeros_iterate_pow_sub_self : (∀ k : ℕ, Nat.card {z : L // (fun z : L => z ^ Nat.card K - z)^[k] z = 0} = Nat.card K ^ min k (ordProj[p] (finrank K L))) ∧ (∀ (j : ℕ) (z : L), (fun z : L => z ^ Nat.card K - z)^[p ^ j] z = 0 ↔ z ^ Nat.card K ^ p ^ j = z) ∧ ((∃ a, finrank K L = p ^ a) ↔ ∀ z : L, algebraMap K L (Algebra.trace K L z) = (fun z : L => z ^ Nat.card K - z)^[finrank K L - 1] z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/LayerRigidity.layer_preserved_iff": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/LayerRigidity",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.LayerRigidity.layer_preserved_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0df0cfac2f3db65b1aac47a392df2dc714f763f3c67169bbab6d50ef17011533",
+      "line": 107,
+      "signature": "theorem layer_preserved_iff {n a : ℕ} (hn : finrank K L = n) (ha : n = p ^ a) (k : ℕ) : (∀ φ : (Fin n → K) ≃ L, (∀ w, φ (w + shift K n w) = φ w ^ Nat.card K) → φ '' {w | (shift K n ^ k) w = 0} = {z | (fun z : L => z ^ Nat.card K - z)^[k] z = 0}) ↔ (∃ j, k = p ^ j) ∨ n ≤ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/ShiftWords.exists_injective_equivariant_iff": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/ShiftWords",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.ShiftWords.exists_injective_equivariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0529626a4d432b69497b2d68f575ae9083378e320050eb3d8428b7f875d6bbc4",
+      "line": 321,
+      "signature": "theorem exists_injective_equivariant_iff (K L : Type*) [Field K] [Field L] [Algebra K L] [Finite L] [CharP K p] (k : ℕ) : ((∃ ψ : (Fin k → K) → L, Function.Injective ψ ∧ ∀ w, ψ (w + shift K k w) = ψ w ^ Nat.card K) ↔ k ≤ ordProj[p] (finrank K L)) ∧ ((∃ ψ : (Fin k → K) →ₗ[K] L, Function.Injective ψ ∧ ∀ w, ψ (w + shift K k w) = ψ w ^ Nat.card K) ↔ k ≤ ordProj[p] (finrank K L)) ∧ ((∃ φ : (Fin k → K) ≃ L, ∀ w, φ (w + shift K k w) = φ w ^ Nat.card K) ↔ k = finrank K L ∧ ∃ a, k = p ^ a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/StableChains.galois_stable_isChain_iff": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/StableChains",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.StableChains.galois_stable_isChain_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2fb8cd90369193e0e8dce35f04f509c01164ea101d4bb0b3adf03ffb30c49da2",
+      "line": 261,
+      "signature": "theorem galois_stable_isChain_iff (p : ℕ) [ExpChar K p] : IsChain (· ≤ ·) {V : Submodule K L | ∀ g : Gal(L/K), ∀ x ∈ V, g x ∈ V} ↔ IsCyclic Gal(L/K) ∧ ∃ a, Nat.card Gal(L/K) = p ^ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/GaloisSubspaces/StableChains.invariant_iff_exists_ker_pow": {
+      "module": "D5/S3/LinearAlgebra/GaloisSubspaces/StableChains",
+      "name": "D5.S3.LinearAlgebra.GaloisSubspaces.StableChains.invariant_iff_exists_ker_pow",
+      "kind": "theorem",
+      "statement_id": "sha256:2fb8cd90369193e0e8dce35f04f509c01164ea101d4bb0b3adf03ffb30c49da2",
+      "line": 169,
+      "signature": "theorem invariant_iff_exists_ker_pow (p : ℕ) [ExpChar K p] (σ : Gal(L/K)) (hσ : ∀ τ : Gal(L/K), τ ∈ Subgroup.zpowers σ) {a : ℕ} (ha : finrank K L = p ^ a) (V : Submodule K L) : (∀ x ∈ V, σ x ∈ V) ↔ ∃ k ≤ finrank K L, V = LinearMap.ker ((σ.toLinearMap - 1) ^ k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant.bargmann_triple_scale": {
       "module": "D5/S3/LinearAlgebra/Matrix/BargmannGramDeterminant",
       "name": "D5.S3.LinearAlgebra.Matrix.BargmannGramDeterminant.bargmann_triple_scale",
@@ -31193,6 +32075,149 @@
       "statement_id": "sha256:2f619f3f563b882d9c95c4eae72f1be17fd051f176458d95d9c7c1abe1e0ae7a",
       "line": 24,
       "signature": "public theorem feasible_iff : let feasible : ℝ × ℝ × ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/EuclideanClocks.real_orderFree_iff_log": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/EuclideanClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.EuclideanClocks.real_orderFree_iff_log",
+      "kind": "theorem",
+      "statement_id": "sha256:347ae4134c41dfeab4be2adc87576778d4f453767d820ba99e5a99c50e5f5d23",
+      "line": 421,
+      "signature": "theorem real_orderFree_iff_log (hs : B.IsSymm) (hp : ∀ x, x ≠ 0 → 0 < B x x) (ho : o ≠ 0) (hV : 3 ≤ Module.rank ℝ V) {f : ℝ → ℝ} (hf : AEMeasurable f (volume.restrict (Ioc 0 1))) : ((∀ L L' : List V, Admissible ℝ o L → L.Perm L' → clock B o f L = clock B o f L') ↔ ∃ c : ℝ, ∀ t ∈ Ioc (0 : ℝ) 1, f t = f 1 + c * Real.log t) ∧ ∀ c : ℝ, (∀ t ∈ Ioc (0 : ℝ) 1, f t = f 1 + c * Real.log t) → ∀ L : List V, Admissible ℝ o L → clock B o f L = L.length * f 1 + c * Real.log (gramRatio B o L)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/ExceptionalClocks.oddClock_eq_countP": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/ExceptionalClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.ExceptionalClocks.oddClock_eq_countP",
+      "kind": "theorem",
+      "statement_id": "sha256:aab63ca60e93f08b99a5788ee3bd462ee4e809f95eaea5437870cf41a173e3ec",
+      "line": 161,
+      "signature": "theorem oddClock_eq_countP (p : ℕ) [Fact p.Prime] (hp4 : p % 4 = 3) {L : List (Fin 3 → ℚ)} (hL : Admissible ℚ ![1, 0, 0] L) : clock (dotProductBilin ℚ ℚ) ![1, 0, 0] (oddClock p) L = L.countP (fun x => Odd (padicValRat p (x ⬝ᵥ x))) ∧ ∀ L' : List (Fin 3 → ℚ), L.Perm L' → clock (dotProductBilin ℚ ℚ) ![1, 0, 0] (oddClock p) L = clock (dotProductBilin ℚ ℚ) ![1, 0, 0] (oddClock p) L'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/ExceptionalClocks.oddClock_three_not_function_of_gramRatio": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/ExceptionalClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.ExceptionalClocks.oddClock_three_not_function_of_gramRatio",
+      "kind": "theorem",
+      "statement_id": "sha256:aab63ca60e93f08b99a5788ee3bd462ee4e809f95eaea5437870cf41a173e3ec",
+      "line": 257,
+      "signature": "theorem oddClock_three_not_function_of_gramRatio : let o : Fin 3 → ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/FourSquareClocks.attained_dotProduct_four": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/FourSquareClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.FourSquareClocks.attained_dotProduct_four",
+      "kind": "theorem",
+      "statement_id": "sha256:a91521d3b1b75b8924873c0acd105ac110949d58894dbb84dd327595099e9c22",
+      "line": 181,
+      "signature": "theorem attained_dotProduct_four {o : Fin 4 → K} (ho : o ≠ 0) : attained (dotProductBilin K K) o = {t | ∃ a b c : K, t = 1 / (1 + a ^ 2 + b ^ 2 + c ^ 2)}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/FourSquareClocks.dyadicClock_four": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/FourSquareClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.FourSquareClocks.dyadicClock_four",
+      "kind": "theorem",
+      "statement_id": "sha256:a91521d3b1b75b8924873c0acd105ac110949d58894dbb84dd327595099e9c22",
+      "line": 344,
+      "signature": "theorem dyadicClock_four {o : Fin 4 → ℚ} (ho : o ≠ 0) : let f : ℚ → ℤ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/InnovationProduct.prod_innovations": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/InnovationProduct",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.InnovationProduct.prod_innovations",
+      "kind": "theorem",
+      "statement_id": "sha256:430a006ca2c53b7b43c56b7e027895560d897fa47b99ad13f82926e70c89d142",
+      "line": 433,
+      "signature": "theorem prod_innovations (hs : B.IsSymm) (hB : ∀ x, x ≠ 0 → B x x ≠ 0) {o : V} (ho : o ≠ 0) (L : List V) : (innovations B (span K {o}) L).prod = gramRatio B o L ∧ (Admissible K o L ↔ ∀ t ∈ innovations B (span K {o}) L, t ≠ 0) ∧ (Admissible K o L ↔ gramRatio B o L ≠ 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/InnovationSum.clock_id_bounds": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/InnovationSum",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.InnovationSum.clock_id_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:def69c155f3d3d68f272251bbfa6fccdc7968fa4cbb716c49f7220862fded004",
+      "line": 235,
+      "signature": "theorem clock_id_bounds {K V : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup V] [Module K V] {B : LinearMap.BilinForm K V} {o : V} (hs : B.IsSymm) (hp : ∀ x, x ≠ 0 → 0 < B x x) (ho : o ≠ 0) (L : List V) : (clock B o id L ≤ L.length - 1 + gramRatio B o L ∧ (clock B o id L = L.length - 1 + gramRatio B o L ↔ (innovations B (span K {o}) L).countP (· ≠ 1) ≤ 1)) ∧ gramRatio B o L ≤ (clock B o id L / L.length) ^ L.length ∧ (gramRatio B o L = (clock B o id L / L.length) ^ L.length ↔ ∀ s ∈ innovations B (span K {o}) L, ∀ t ∈ innovations B (span K {o}) L, s = t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/InnovationSum.clock_id_values": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/InnovationSum",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.InnovationSum.clock_id_values",
+      "kind": "theorem",
+      "statement_id": "sha256:def69c155f3d3d68f272251bbfa6fccdc7968fa4cbb716c49f7220862fded004",
+      "line": 266,
+      "signature": "theorem clock_id_values (hs : B.IsSymm) (hp : ∀ x, x ≠ 0 → 0 < B x x) (ho : o ≠ 0) (n : ℕ) (D T : ℝ) : (∃ L : List V, L.length = n ∧ Admissible ℝ o L ∧ gramRatio B o L = D ∧ clock B o id L = T) ↔ ((n + 1 : ℕ) : Cardinal) ≤ Module.rank ℝ V ∧ D ∈ Ioc (0 : ℝ) 1 ∧ T ∈ Icc (n * D ^ (1 / n : ℝ)) (n - 1 + D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/OrderFreeClocks.clock_orderFree_tfae": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/OrderFreeClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.OrderFreeClocks.clock_orderFree_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:c75bf3eebb7ad6aa5d370f03fc4608bfad1b98060f2ad7f7cdee5a31089f76ff",
+      "line": 375,
+      "signature": "theorem clock_orderFree_tfae [AddCommGroup A] (hs : B.IsSymm) (hB : ∀ x, x ≠ 0 → B x x ≠ 0) (ho : o ≠ 0) (f : K → A) : [∀ L L' : List V, (∀ x ∈ L, x ≠ 0) → L.Perm L' → clock B o f L = clock B o f L', ∀ (y : List V) (x z : V), (∀ v ∈ y ++ [x, z], v ≠ 0) → clock B o f (y ++ [x, z]) = clock B o f (y ++ [z, x]), ∀ L L' : List V, Admissible K o L → Admissible K o L' → core K o L = core K o L' → clock B o f L = clock B o f L', ∀ a ∈ attained B o, f a = f 1, ∀ L : List V, clock B o f L = L.length • f 0 + (finrank K (core K o L) - 1) • (f 1 - f 0)].TFAE",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/RationalClocks.attained_dotProduct_rational": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/RationalClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.RationalClocks.attained_dotProduct_rational",
+      "kind": "theorem",
+      "statement_id": "sha256:0b6adebd5be9fdb175ae2a4fe867d0e0f09f55e8b5605818af49fc55cb6d5bc4",
+      "line": 496,
+      "signature": "theorem attained_dotProduct_rational (ho : o ≠ 0) : attained (dotProductBilin ℚ ℚ) o = Set.Ioc (0 : ℚ) 1 ↔ 5 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/OrderFreeInnovations/RationalClocks.rational_orderFree_iff": {
+      "module": "D5/S3/LinearAlgebra/OrderFreeInnovations/RationalClocks",
+      "name": "D5.S3.LinearAlgebra.OrderFreeInnovations.RationalClocks.rational_orderFree_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0b6adebd5be9fdb175ae2a4fe867d0e0f09f55e8b5605818af49fc55cb6d5bc4",
+      "line": 542,
+      "signature": "theorem rational_orderFree_iff (hn : 4 ≤ n) (ho : o ≠ 0) (f : ℚ → A) : ((∀ L L' : List (Fin n → ℚ), Admissible ℚ o L → L.Perm L' → clock (dotProductBilin ℚ ℚ) o f L = clock (dotProductBilin ℚ ℚ) o f L') ↔ ∃! c : Nat.Primes → A, ∀ t ∈ attained (dotProductBilin ℚ ℚ) o, f t = f 1 + ∑ᶠ p : Nat.Primes, padicValRat p t • c p) ∧ ∀ c : Nat.Primes → A, (∀ t ∈ attained (dotProductBilin ℚ ℚ) o, f t = f 1 + ∑ᶠ p : Nat.Primes, padicValRat p t • c p) → ∀ L : List (Fin n → ℚ), Admissible ℚ o L → clock (dotProductBilin ℚ ℚ) o f L = L.length • f 1 + ∑ᶠ p : Nat.Primes, padicValRat p (gramRatio (dotProductBilin ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32187,6 +33212,136 @@
       "statement_id": "sha256:4cf3267e52ab58c7901e874276d62e7877e7ec70c6a43de46d89e1c5ef023ee5",
       "line": 456,
       "signature": "theorem sharp_projection_dimension (m n : ℕ) : (∃ R : Matrix (Fin (m + 1) ⊕ Fin n) (Fin (m + 1) ⊕ Fin n) ℚ, R.transpose = R ∧ R * R = R ∧ R.toBlocks₁₁ = sharpCompression m) ↔ m + 4 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/CoupledCube.result": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/CoupledCube",
+      "name": "D5.S3.ObserverMemory.FeistelCells.CoupledCube.result",
+      "kind": "theorem",
+      "statement_id": "sha256:a0e2b30d12508e742226f725c9ef5983c2721459658314b54351f3192cacefcf",
+      "line": 131,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/CoupledCube.twinWorlds_record": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/CoupledCube",
+      "name": "D5.S3.ObserverMemory.FeistelCells.CoupledCube.twinWorlds_record",
+      "kind": "theorem",
+      "statement_id": "sha256:a0e2b30d12508e742226f725c9ef5983c2721459658314b54351f3192cacefcf",
+      "line": 115,
+      "signature": "theorem twinWorlds_record : twinWorlds.ncard = 2 ^ 8 ∧ ∀ W ∈ twinWorlds, ∀ (t : ℕ) (i : Fin 8), output (cubeTick^[t] W i) = (![(0, ![0, 1, 0]), (![0, 1, 0], ![0, 1, 0]), (![0, 1, 0], 0)] : ZMod 3 → Bits 3 × Bits 3) (t : ZMod 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/FluxOne.constantFlux_observable_iff": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/FluxOne",
+      "name": "D5.S3.ObserverMemory.FeistelCells.FluxOne.constantFlux_observable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:100db13be0e95d0d38ed023e1c15276223b72ecd82c59d3392cbb649fed7ab91",
+      "line": 459,
+      "signature": "theorem constantFlux_observable_iff (hd : 2 ≤ d) (E : Bits d) : (Function.Injective (controlledBehavior (fun (_ : Unit) => ringTick E) output) ↔ E = 1) ∧ ((∃ α : State d → State d, α ≠ id ∧ (∀ s, output (α s) = output s) ∧ ∀ s, α (ringTick E s) = ringTick E (α s)) ↔ E ≠ 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/Indistinguishability.ringCell_observable": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/Indistinguishability",
+      "name": "D5.S3.ObserverMemory.FeistelCells.Indistinguishability.ringCell_observable",
+      "kind": "theorem",
+      "statement_id": "sha256:9d268dc003155570965ed15e08ed4853dd057d4c6deb9bdcea17a987eecccbde",
+      "line": 288,
+      "signature": "theorem ringCell_observable : (∀ s s' : State d, s ≠ s' → ∃ depth ≤ 2, distinguishesAtDepth (ringTick (d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/InformationRate.information_per_tick": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/InformationRate",
+      "name": "D5.S3.ObserverMemory.FeistelCells.InformationRate.information_per_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:df6b3dfea7da9269fb2bf67bd557a2ebe4c5b406e86a1b32f75053dc2798e441",
+      "line": 251,
+      "signature": "theorem information_per_tick {𝒢 : Type*} [Fintype 𝒢] (hd : 2 ≤ d) (μ : 𝒜 × State d → ℝ) (hμ : (∀ x, 0 ≤ μ x) ∧ ∑ x, μ x = 1) (g : 𝒜 → 𝒢) (σ : 𝒜 → List (Bits d) → Bits d) : (∀ t t' : ℕ, 2 ≤ t → t < t' → t' ≤ T + 1 → mutualInformation (pushforward (fun ω => (publicPast g σ t' ω, privateWord t ω)) (mass μ T)) = d * (3 + quarterEntropy) / 4 * Real.log 2) ∧ (1 ≤ T → mutualInformation (pushforward (fun ω => (publicPast g σ (T + 1) ω, privateHistory ω)) (mass μ T)) = (∑ ω : Sample 𝒜 d T, mass μ T ω * stepBits (position σ 1 ω) + (T - 1) * (d * (3 + quarterEntropy) / 4)) * Real.log 2 ∧ |mutualInformati",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/MaskedInformation.posterior_privateWords": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/MaskedInformation",
+      "name": "D5.S3.ObserverMemory.FeistelCells.MaskedInformation.posterior_privateWords",
+      "kind": "theorem",
+      "statement_id": "sha256:c8292b160886b9663614acb1e160478ad0083b7dce2a80e07d342ec8cbd0e4c2",
+      "line": 791,
+      "signature": "theorem posterior_privateWords (μ : 𝒜 × State d → ℝ) (g : 𝒜 → 𝒢) (σ : 𝒜 → List (Bits d) → Bits d) : (∀ t t' : ℕ, 1 ≤ t → t < t' → t' ≤ T + 1 → ∀ ω : Sample 𝒜 d T, pushforward (publicPast g σ t') (mass μ T) (publicPast g σ t' ω) ≠ 0 → conditional (pushforward (fun ω => (publicPast g σ t' ω, privateWord t ω)) (mass μ T)) (publicPast g σ t' ω) = fun u => if gates u (position σ t ω) = gates (privateWord t ω) (position σ t ω) then (readingCount (position σ t ω) (gates (privateWord t ω) (position σ t ω)) : ℝ)⁻¹ else 0) ∧ ∀ ω : Sample 𝒜 d T, pushforward (publicPast g σ (T + 1)) (mass μ T) (publicPast",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/MaskedInformation.public_step_law": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/MaskedInformation",
+      "name": "D5.S3.ObserverMemory.FeistelCells.MaskedInformation.public_step_law",
+      "kind": "theorem",
+      "statement_id": "sha256:c8292b160886b9663614acb1e160478ad0083b7dce2a80e07d342ec8cbd0e4c2",
+      "line": 768,
+      "signature": "theorem public_step_law (μ : 𝒜 × State d → ℝ) (g : 𝒜 → 𝒢) (σ : 𝒜 → List (Bits d) → Bits d) : ∑ ω : Sample 𝒜 d T, mass μ T ω = ∑ x, μ x ∧ ∀ t : ℕ, 1 ≤ t → t ≤ T → (∀ x (u : Word d), pushforward (fun ω => (publicPast g σ t ω, privateWord t ω)) (mass μ T) (x, u) = pushforward (publicPast g σ t) (mass μ T) x / 4 ^ d) ∧ ∀ ω : Sample 𝒜 d T, pushforward (publicPast g σ t) (mass μ T) (publicPast g σ t ω) ≠ 0 → conditional (pushforward (fun ω => (publicPast g σ t ω, position σ (t + 1) ω)) (mass μ T)) (publicPast g σ t ω) = (fun v => (readingCount (position σ t ω) (v - (position σ (t - 1) ω + flux σ t ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/ReadingSpectrum.masked_reading_spectrum": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/ReadingSpectrum",
+      "name": "D5.S3.ObserverMemory.FeistelCells.ReadingSpectrum.masked_reading_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:7f64727ab0d91d407a41f4dbedf3513a344b8e9eed089724f333c5807105977e",
+      "line": 336,
+      "signature": "theorem masked_reading_spectrum : (∀ u : Word d, Function.Bijective fun Δ : Word d => turn fun k => u k ^^^ Δ k) ∧ ∀ (s : State d) (E E' : Bits d) (Δ' : Word d), (∀ v : Bits d, (Finset.univ.filter fun Δ : Word d => (maskedTick Δ' E' (maskedTick Δ E s)).2.1 = v).card = readingCount (s.1 + gates s.2.2 s.2.1 + E) (v - (s.2.1 + E'))) ∧ ∀ i ≤ blocks (s.1 + gates s.2.2 s.2.1 + E), (Finset.univ.filter fun v : Bits d => (Finset.univ.filter fun Δ : Word d => (maskedTick Δ' E' (maskedTick Δ E s)).2.1 = v).card = 2 ^ (d - blocks (s.1 + gates s.2.2 s.2.1 + E)) * 3 ^ (blocks (s.1 + gates s.2.2 s.2.1 + E) -",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/ReadingTime.readingTime_three": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/ReadingTime",
+      "name": "D5.S3.ObserverMemory.FeistelCells.ReadingTime.readingTime_three",
+      "kind": "theorem",
+      "statement_id": "sha256:4106fd193b73f9dcf83d33e389408a5435cd730be4bf76e890fb8881348a58ab",
+      "line": 736,
+      "signature": "theorem readingTime_three (p n : Bits 3) : (∀ E : ℕ → Bits 3, E 0 = p → E 1 = 0 → E 2 = n → Resolves gates turn (preset E) p n 4) ∧ (n = 0 → ∀ E : ℕ → Bits 3, E 0 = p + 1 → E 1 = 1 → Resolves gates turn (preset E) p n 3) ∧ IsLeast {L | ∃ σ, Resolves gates turn σ p n L} (if n = 0 then 3 else 4) ∧ IsLeast {L | ∃ E : ℕ → Bits 3, Resolves gates turn (preset E) p n L} (if n = 0 then 3 else 4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/FeistelCells/ThreeAxisRecords.threeAxis_records": {
+      "module": "D5/S3/ObserverMemory/FeistelCells/ThreeAxisRecords",
+      "name": "D5.S3.ObserverMemory.FeistelCells.ThreeAxisRecords.threeAxis_records",
+      "kind": "theorem",
+      "statement_id": "sha256:705191699f4b45f205b8a4433e650cc90715be677aef88a7f3f96fc71b657065",
+      "line": 554,
+      "signature": "theorem threeAxis_records (E : Bits 3) : (∀ s : State 3, {s' | SameRecord E s s'}.ncard = 1 ∨ {s' | SameRecord E s s'}.ncard = 2) ∧ Nat.card (ControlledCompletion (fun (_ : Unit) => ringTick E) output) = recordCount (Finset.univ.filter fun k => E k = 1).card",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
