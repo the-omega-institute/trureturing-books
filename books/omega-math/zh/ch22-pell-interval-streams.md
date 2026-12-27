@@ -122,6 +122,14 @@ $$
 
 第 3 条里没有 $n$，所以只要有一层成立，每一层就都成立。佩尔机器取 $D=2,\ a=b=1$，条件是 $1<2$。把第 $n$ 层的不等式链逐个读出来：$I_{2n}=[x_{2n},x_{2n+1}]$，$I_{2n+1}=[x_{2n+2},x_{2n+1}]$，$I_{2n+2}=[x_{2n+2},x_{2n+3}]$，每一个都严格包含下一个，而且左端点的平方小于 $2$，右端点的平方大于 $2$。同一结论对任何 $D\ge2$ 与 $a=b=1$ 也成立。条件不满足时，这种严格夹逼就不成立。例如 $D=2,\ a=2,\ b=1$ 给出 $2,\ 3/2,\ 10/7,\dots$，全都在 $\sqrt2$ 的同一侧。
 
+推进 $k$，可以看着两端轮流向内换。
+
+::: {.viz src="omega-word-stream-lab" preset="pell-squeeze" height="520"}
+**每一步只换一端，左右轮流，$\sqrt2$ 始终夹在中间。** 最上面一行是当前的区间 $I_k$，下面几行是随后的几级。青色端点的平方小于 $2$，品红端点的平方大于 $2$，琥珀圈标出这一步换上的端点。图中 $k=5$，区间是 $[239/169,\,99/70]$，宽 $1/11830$。画面每一步都重新放大，所以漏斗看上去总是一样大（`NUM`，[@thm-om-appd-pell-norm]、[@thm-om-appd-pell-nesting]）。
+:::
+
+姊妹卷 §38.59 的[收缩隧道实验卡](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=throat42-pell-sqrt2-contraction-stream&lang=zh)不重新放大，把 $k=0$ 到 $7$ 的八级按对数尺度排成一条越走越窄的隧道。
+
 剩下的是缩得多快。宽度的分母是 $q_kq_{k+1}$，它被两个等比数列夹在中间。
 
 ::: {.theorem #thm-om-appd-pell-width-bounds title="相邻分母乘积的两侧等比界与取等条件" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound"}

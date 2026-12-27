@@ -117,6 +117,8 @@ Only integer additions and multiplications occur. Evaluated point by point for $
 The last column is always twice the third component.
 :::
 
+The [quartic-curve card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=nilpotent-jet3-limitfree-quartic-calculus&lang=en) of §38.59 in the companion volume places these nine points on the curve. At the chosen point the tangent line and the quadratic approximation both hug the quartic.
+
 ## 24.3 Why $21$ and Not $42$ {#sec-om-appd-jets-taylor}
 
 Look at where the coefficient of $\eta^2$ comes from. The binomial expansion gives
@@ -253,6 +255,12 @@ The jets at the four points are
 No step divides by $2$, and no limit is available either: $\mathbb{F}_4$ has only four points, so there is no step size to send to zero.
 :::
 
+Carry out the substitution row by row to see where the third slot comes from.
+
+::: {.viz src="omega-word-stream-lab" preset="third-slot" height="520"}
+**The second derivative vanishes, and the third slot still has a reading.** From top to bottom, each row is multiplied by $x+\eta$ and the next coefficient is added. Gray arrows multiply by $x$; cyan arrows multiply by $\eta$ and move one slot to the right. Nothing is ever divided. Here the coefficients lie in $\mathbb{F}_4$, $P=X^3+\omega X^2+1$ and $x=1$, and the last row reads $(\omega,1,\omega+1)$. The magenta $P''$ is twice the third slot, which is $0$ when $1+1=0$ (`NUM`, [@ex-om-appd-f4-jet], [@thm-om-appd-jet-taylor]). With the quartic over the integers the third slot reads $21$ and $P''$ reads $42$.
+:::
+
 Finite fields also warn against two overstatements (manual derivation). First, a jet reads the **polynomial**, not its table of values on $R$. At all four points of $\mathbb{F}_4$ the polynomials $X^4$ and $X$ agree, yet their jets are $(x,0,0)$ and $(x,1,0)$. Second, truncation at order two has blind spots of its own: in characteristic $2$ we have $4=\binom42=0$, so the jet of $X^4$ is $(x^4,0,0)$, the same as that of a constant. To see $X^4$, the truncation must be raised so that $\eta^4\neq0$: for $n=4$, by [@thm-om-appd-jet-taylor], the coefficient of $\eta^4$ reads $P^{[4]}=1$.
 
 ## 24.5 Denominators: Invert Once {#sec-om-appd-jets-inverse}
@@ -342,3 +350,7 @@ For $R=\mathbb{F}_4$ the number is $3\cdot4^2=48$. There are $4^3=64$ jets in $\
 :::
 
 Return to the opening question. After the coefficient ring is changed, the ring structure, the readout by substitution and the inverse formula all survive. Only two phrases need tightening: "nonzero" becomes "invertible," and "half the second derivative" becomes "the second divided-power derivative." What Chapter 7 sees over $\mathbb{Q}$ is the case in which the members of each pair coincide. Each of the five pillars now has its witness. The [Coda](coda.md) sets the six volumes side by side with the traditional route and says how the Continuation relates to them.
+
+::: {.viz src="omega-word-stream-lab" height="620"}
+**One word, one stream, and seven finite objects to handle.** The finite horizon of Chapter 1 and the six cards of the Continuation share one laboratory. It adds dials, readings, a companion plot and the theorems behind each card.
+:::
