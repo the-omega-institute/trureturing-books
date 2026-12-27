@@ -175,7 +175,7 @@ $$
 
 ### 固定直达读数的最优加性钟
 
-以黎曼猜想为输入，使用归一化的带符号零点核 $C(t)=K(t)/M$，其中 $M=K(0)$。取已有的短窗，使 $C$ 为正且钟 $\tau(t)=-\log C(t)$ 严格递增、严格凹。对和为 $T$ 的三段正跨度 $t_1,t_2,t_3$，记 $u_i=\tau(t_i)$、$W=\tau(T)$、$D=\sum_i u_i-W$，外侧两段令 $B_i=u_i+\tau(T-t_i)-W$，$i=1,3$。
+使用归一化的带符号零点核 $C(t)=K(t)/M$，其中 $M=K(0)$。从这里到七站一节，用到 $K$ 的地方只需要它的[算术公式](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-ah-arithmetic)在短窗内给出的性质：[尖点展开](lean:D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.cusp_remainder_bound)及其[一、二阶导数界](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-ah-curvature)，以及互异点上的[严格正定](lean:D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.exists_window_posDef)。它们都不以黎曼猜想为前提。取已有的短窗，使 $C$ 为正且钟 $\tau(t)=-\log C(t)$ 严格递增、严格凹。对和为 $T$ 的三段正跨度 $t_1,t_2,t_3$，记 $u_i=\tau(t_i)$、$W=\tau(T)$、$D=\sum_i u_i-W$，外侧两段令 $B_i=u_i+\tau(T-t_i)-W$，$i=1,3$。
 
 在总和固定为 $W$ 的三条正加性腿 $\ell_i$ 中，所有连续区块的最大绝对误差的最小值为
 
@@ -187,9 +187,9 @@ $$R=\max\bigl(D/3,\ B_1/2,\ B_3/2\bigr).$$
 
 $$\left|R-\frac{T}{2M}\max\{H/3,h(p_1)/2,h(p_3)/2\}\right|\le\frac32\left(\frac{2T^2}{M}+\left[\frac{T(\log(1/T)+1)}{M}\right]^2\right).$$
 
-由 $z=1-C(t)\le1/2$ 时的 $0\le-\log(1-z)-z\le z^2$，消去对数尖点项与线性项之后的逐项余量由括号内表达式控制。公共线性项在 $D$ 与 $B_i$ 中恰好抵消。极限跨度比为 $1:2:1$ 时，比例拟合比最优值多付出 $T\log 2/(8M)+o(T)$ 的误差。
+由 $z=1-C(t)\le1/2$ 时的 $0\le-\log(1-z)-z\le z^2$，消去对数尖点项与线性项之后的逐项余量由括号内表达式控制。公共线性项在 $D$ 与 $B_i$ 中恰好抵消。极限跨度比为 $1:2:1$ 时，把 $W$ 按钟值之比 $u_1:u_2:u_3$ 分给三条腿，误差比最优值多 $T\log 2/(8M)+o(T)$。按跨度之比分配时，没有 $T$ 阶的附加误差。
 
-有理回放 `rh-endpoint-fixed-log-clock.py` 核对了仿射分区的 13 个顶点，也核对了 $V=3/5$ 的物理钟周期例。该例的精确固有时差闭合，归一化线性投影至少为 $4787/2187$。黎曼猜想用于零点核表示及其带符号 Gram 解释。[黎曼猜想声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+有理回放 [`rh-endpoint-fixed-log-clock.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c61aafb3f26e4fe6e55f29e47b9894b25378bba7/experiments/ch39-omega-research/replay/rh-periodic-clocks/rh-endpoint-fixed-log-clock.py) 核对取等构造；本节到六站尖锐系数一节点名的五个回放程序见[复算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/c61aafb3f26e4fe6e55f29e47b9894b25378bba7/experiments/ch39-omega-research/replay/rh-periodic-clocks.md)。所用不等式对 $(D,B_1,B_3)$ 是齐次的，可取 $D=1$。按 $D/3,B_1/2,B_3/2,B_1,B_3$ 的两两大小把闭域 $B_1,B_3\le D\le B_1+B_3$ 分块，共有 13 个顶点。构造在每块上仿射，不等式在顶点成立，因而在整个闭域成立。回放还核对一个物理钟周期例。取 $f(v)=1-\sqrt{1-v^2}$、$V=3/5$ 与上文的 $F$，$(x,y)$ 取 $c=1/3$ 的共用回程，其中 $b=11/9$，一周期增益为 $224/81$。两路速度亏量 $F^{-1}(wx)$ 与 $F^{-1}(wy)$ 的精确固有时差在每个周期闭合。对 $0<w\le3/25$，两者之差在一个周期上对单元时间的积分大于 $875w^2/243$，且 $w\to0$ 时二者之比趋于一，所以线性行程差不闭合。黎曼猜想用于零点核表示及其带符号 Gram 解释。[黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ### 原生词取等与固定间距误差
 
@@ -203,7 +203,7 @@ $$\frac{a}{T}=\frac14+\frac{W}{12}+o(W).$$
 
 $F(p)=\tau((1-2p)T)-\tau(pT)$ 从 $W$ 严格递减至 $-\tau(T/2)$。令 $F(p)=N-L$，即可使三个单段误差相等。$p\to1/4$ 时，连续公式里的两个补区块下界严格小于 $D/3$。对数尖点给出 $F(1/4)=W/4-W^2/32+o(W^2)$。在 $1/4$ 附近，$F$ 的一阶变化系数为 $-3W+o(W)$，且有一致余量 $o(W^2)$，由此得到 $p=a/T$ 的偏移量。
 
-固定间距时记 $m=F(1/4)-(N-L)=W^2/4+o(W^2)$。三个单段误差为 $D/3-m/3,D/3+2m/3,D/3-m/3$，补区块误差低一个量级为 $T$ 的差。可行路线的正法向角均至多为 $\arccos(e^{-W})$。短角分类在该端点将可比分支唯一确定到其对称变换，三次阶中段的分支中段钟为 $o(W)$，中段误差渐近于 $W/2$。由此得到分类内原生路线的下界。`rh-endpoint-fixed-native-attainment.py` 核验有符号词作用与二阶系数。[短角分类](appendix-g-matched-clock-prime-readouts.md)
+固定间距时记 $m=F(1/4)-(N-L)=W^2/4+o(W^2)$。三个单段误差为 $D/3-m/3,D/3+2m/3,D/3-m/3$，补区块误差低一个量级为 $T$ 的差。可行路线的正法向角均至多为 $\arccos(e^{-W})$。若某段内积为一，该段误差为 $\tau(t_i)\ge\tau(T/4)\sim W/4$，$T$ 充分小时大于已取到的 $D/3+O(W^2)=O(T)$，故最优路线的三个法向角都为正。短角分类在该端点将可比分支唯一确定到其对称变换，三次阶中段的分支中段钟为 $o(W)$，中段误差渐近于 $W/2$。由此得到分类内原生路线的下界。[`rh-endpoint-fixed-native-attainment.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c61aafb3f26e4fe6e55f29e47b9894b25378bba7/experiments/ch39-omega-research/replay/rh-periodic-clocks/rh-endpoint-fixed-native-attainment.py) 核验有符号词作用与二阶系数。[短角分类](appendix-g-matched-clock-prime-readouts.md)
 
 ### 给定带符号端点的中点检验
 
@@ -219,7 +219,7 @@ $$\lim_{W\to0}\frac{\|M_*-q_*\|}{W^{3/2}}=\begin{cases}3/16&\text{可比长度�
 
 ### 五站固定直达读数的精确对数拟合
 
-以 RH 为输入，取短窗内五个不同站点的正内积矩阵 $G$，其 Gram 矩阵严格正定。用五个实单位四元数拟合，固定直达内积 $G_{04}$，最小化对数内积的最大绝对误差。该最优值由十六个行列式多项式精确给出。
+取短窗内五个不同站点的正内积矩阵 $G$，它严格正定。用五个实单位四元数拟合，固定直达内积 $G_{04}$，最小化对数内积的最大绝对误差。该最优值由十六个行列式多项式精确给出。
 
 对每个满足 $s_0=1$ 的符号向量 $s\in\{\pm1\}^5$，保留 $G$ 的对角和直达项，将其余非对角项改为 $G_{ij}u^{-s_i s_j}$，得到 $H_s(u)$。令 $u_*>1$ 为这些行列式在一以上的最小根，则最小对数误差为 $\log u_*$。把矩阵乘以 $u$ 即可清除分母。取一个在可调边两端符号相反的 $s$，相应二阶主子式在 $u$ 足够大时变为负，因此至少有一根。
 
@@ -229,15 +229,15 @@ $u=1$ 时各矩阵均严格正定。若 $u<u_*$，对任一非零实向量 $x$ �
 
 $$177u^8-60u^7-1384u^6+644u^5+1284u^4+6u^3-245u^2+10=0.$$
 
-`rh-five-station-fixed-endpoint-log.py` 以精确有理运算重算行列式并隔离首根。同一秩限制也排除四条正腿的精确内积乘积路线，因为对应的五站乘积矩阵正定。其三角 Gram 分解的对角为 $1,\sqrt{1-c_1^2},\ldots,\sqrt{1-c_4^2}$，其中 $0<c_i<1$ 为相邻重叠。
+左边等于 $(3u^3-20u+5)(59u^5-20u^4-68u^3-17u^2+8u+2)$，$u_*$ 是不可约五次因子的根，最小对数误差 $\log u_*\approx0.2721420633$。[`rh-five-station-fixed-endpoint-log.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c61aafb3f26e4fe6e55f29e47b9894b25378bba7/experiments/ch39-omega-research/replay/rh-periodic-clocks/rh-five-station-fixed-endpoint-log.py) 以精确有理运算重算行列式并隔离首根。同一秩限制也排除四条正腿的精确内积乘积路线，因为对应的五站乘积矩阵正定。其三角 Gram 分解的对角为 $1,\sqrt{1-c_1^2},\ldots,\sqrt{1-c_4^2}$，其中 $0<c_i<1$ 为相邻重叠。
 
-对 RH 核的等距网格 $0,h,2h,3h,4h$，令 $A_h=h\log(1/h)/(2M)$。固定直达读数时，尖锐对数误差为 $A_h/6+o(A_h)$。实际上 $G=\mathbf 1\mathbf 1^{\mathsf T}-A_h D+o(A_h)$，其中 $D_{ij}=|i-j|$。在零和子空间，令 $y_k=\sum_{i=0}^k x_i$，有 $-x^{\mathsf T}Dx=2\sum_{k=0}^3 y_k^2$。取 $v_k=|y_k|$、$v_{-1}=v_4=0$ 后，可调项的扰动至多为 $2\sum_{i<j,\,(i,j)\ne(0,4)}(v_i+v_{i-1})(v_j+v_{j-1})$。回放核验该二次型的矩阵非负，行和均为 $12$。由此得到上界 $12\sum v_k^2$，在交替符号顶点及 $x=(1,-2,2,-2,1)$ 处取等。
+对 RH 核的等距网格 $0,h,2h,3h,4h$，令 $A_h=h\log(1/h)/(2M)$。固定直达读数时，尖锐对数误差为 $A_h/6+o(A_h)$。实际上 $G=\mathbf 1\mathbf 1^{\mathsf T}-A_h D+o(A_h)$，其中 $D_{ij}=|i-j|$。在零和子空间，令 $y_k=\sum_{i=0}^k x_i$，有 $-x^{\mathsf T}Dx=2\sum_{k=0}^3 y_k^2$。取 $v_k=|y_k|$、$v_{-1}=v_4=0$。对数误差为 $tA_h$ 时，可调项的一阶扰动至多为 $tA_h$ 乘以 $2\sum_{i<j,\,(i,j)\ne(0,4)}(v_i+v_{i-1})(v_j+v_{j-1})$。回放核验该二次型的矩阵非负，行和均为 $12$。由此得到上界 $12\sum v_k^2$，在交替符号顶点及 $x=(1,-2,2,-2,1)$ 处取等。
 
 当 $\log u=tA_h$ 且 $t<1/6$ 时，各顶点在零和子空间上的一阶扰动保持正定。补空间特征值趋于五，混合块为 $O(A_h)$，由 Schur 补得全矩阵仍正定。若 $t>1/6$，交替符号顶点在上述 $x$ 上给出负二次型。首次奇异公式由此给出尖锐系数。
 
 ### 六站的精确直达读数
 
-沿用以冻结的 RH 为输入的零点核 $K$，记 $A_h=h\log(1/h)/(2M)$。六站等距网格满足 $G_{ij}=1-A_h|i-j|+o(A_h)$。在六个实单位四元数中固定直达内积 $G_{05}$，以 $E_6(h)$ 表示最小最大绝对对数读数误差。则
+沿用上文的核 $K$，记 $A_h=h\log(1/h)/(2M)$。六站等距网格满足 $G_{ij}=1-A_h|i-j|+o(A_h)$。在六个实单位四元数中固定直达内积 $G_{05}$，以 $E_6(h)$ 表示最小最大绝对对数读数误差。则
 $$
 \lim_{h\downarrow0}\frac{E_6(h)}{A_h}
 =\min_{\substack{x_0=0,\ \|x_5\|^2=5\\x_1,\ldots,x_5\in\mathbb R^3}}
@@ -250,7 +250,7 @@ $$
 $$
 \frac{61803}{250000}<\Lambda_6\le\frac{\sqrt5-1}{5}.
 $$
-下界取五站 $0,2,3,4,5$。目标平方距离矩阵 $D$ 的相邻间隔为 $(2,1,1,1)$。三维空间中五点存在非零仿射依赖 $a$，故其平方距离矩阵在 $a$ 上的二次型为零。记 $y_k$ 为 $a$ 的前缀和，$0\le k<4$，则 $-a^{\mathsf T}Da=2y^{\mathsf T}Wy$，其中 $W=\operatorname{diag}(2,1,1,1)$。将 $v_k=|y_k|$ 两端补零，$Iv$ 为五个相邻和。令 $J$ 在每个可调点对处为一，对角和固定直达点对处为零。若逐项误差不超过 $t$，误差二次型的绝对值就不超过 $t v^{\mathsf T}Bv$，其中 $B=I^{\mathsf T}JI$。由 $\det(zW-B)=2z(z+2)(z^2-9z-15)$，最大广义特征值为 $(9+\sqrt{141})/2$。于是 $2y^{\mathsf T}Wy\le t v^{\mathsf T}Bv\le t(9+\sqrt{141})y^{\mathsf T}Wy/2$。
+先取五站 $0,2,3,4,5$，得到一个较弱的下界。目标平方距离矩阵 $D$ 的相邻间隔为 $(2,1,1,1)$。三维空间中五点存在非零仿射依赖 $a$，故其平方距离矩阵在 $a$ 上的二次型为零。记 $y_k$ 为 $a$ 的前缀和，$0\le k<4$，则 $-a^{\mathsf T}Da=2y^{\mathsf T}Wy$，其中 $W=\operatorname{diag}(2,1,1,1)$。将 $v_k=|y_k|$ 两端补零，$Iv$ 为五个相邻和。令 $J$ 在每个可调点对处为一，对角和固定直达点对处为零。若逐项误差不超过 $t$，误差二次型的绝对值就不超过 $t v^{\mathsf T}Bv$，其中 $B=I^{\mathsf T}JI$。由 $\det(zW-B)=2z(z+2)(z^2-9z-15)$，最大广义特征值为 $(9+\sqrt{141})/2$。于是 $2y^{\mathsf T}Wy\le t v^{\mathsf T}Bv\le t(9+\sqrt{141})y^{\mathsf T}Wy/2$。故 $\Lambda_6\ge4/(9+\sqrt{141})=(\sqrt{141}-9)/15>0.1916$，已大于五站的 $1/6$。
 
 使用全部六站检验容差 $t=61803/250000$。将平方距离矩阵写为 $D+tE$，此处 $D_{ij}=|i-j|$，$E$ 的对角与固定直达项均为零，且 $|E_{ij}|\le1$。令 $R$ 的行是 $e_{i+1}^{\mathsf T}-e_i^{\mathsf T}$。五个增量的 Gram 矩阵为 $K=I_5+(t/2)A(E)$，其中 $A(E)=-RER^{\mathsf T}$。三维实现要求 $K$ 半正定且至少有两个零特征值。在 $\bigwedge^2\mathbb R^5$ 上，映射 $L(K)(u\wedge v)=(Ku)\wedge v+u\wedge(Kv)$ 的特征值为 $K$ 的两两特征值之和，故该映射将有零特征值。
 
@@ -261,7 +261,7 @@ $$
 \frac{k^2}{5}+\left(1-\frac{\sqrt5}{5}\right)
 \frac{\sin^2(k\pi/5)}{\sin^2(\pi/5)} .
 $$
-对 $k=1,2,3,4,5$，与 $k$ 的带符号差依次为 $(-b,b,b,-b,0)$，其中 $b=(\sqrt5-1)/5$。该构造精确保留直达距离并达到所述上界。六站首项系数因此严格大于五站的 $1/6$。`rh-six-station-fixed-endpoint.py` 核验行列式和五个误差值。
+对 $k=1,2,3,4,5$，与 $k$ 的带符号差依次为 $(-b,b,b,-b,0)$，其中 $b=(\sqrt5-1)/5$。该构造精确保留直达距离并达到所述上界。六站首项系数因此严格大于五站的 $1/6$。[`rh-six-station-fixed-endpoint.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c61aafb3f26e4fe6e55f29e47b9894b25378bba7/experiments/ch39-omega-research/replay/rh-periodic-clocks/rh-six-station-fixed-endpoint.py) 核验行列式、五个误差值和上述顶点证书。
 
 #### 六站的尖锐系数
 
@@ -282,11 +282,11 @@ $$
 q=(7,-16,20,-16,7),\quad(10,29,-56,62,-45),\quad
 (45,-62,56,-29,-10).
 $$
-加性外幂映射 $L(K)$ 对 $E$ 仿射。在原盒顶点，除正五边形与四个明示例外外，$L(K)$ 均正定。正定性先在有理上界 $123607/500000$ 处精确验证，再与 $L(I_5)=2I$ 作仿射插值得到 $\tau$ 处的结果。正五边形处的半正定性由上面的傅里叶公式给出。
+加性外幂映射 $L(K)$ 对 $E$ 仿射。在原盒顶点，除正五边形与四个例外外，$L(K)$ 均正定。四个例外由正五边形顶点改变下列点对的符号得到：$\{(0,3)\}$、$\{(2,5)\}$、$\{(0,3),(2,5)\}$、$\{(0,3),(1,4),(2,5)\}$。正定性先在有理上界 $123607/500000$ 处精确验证，再与 $L(I_5)=2I$ 作仿射插值得到 $\tau$ 处的结果。正五边形处的半正定性由上面的傅里叶公式给出。
 
 交集顶点若有 $k$ 个自由误差坐标，就由 $k$ 条线性独立的截切方程确定，因此 $k\le4$。若该自由面上的盒顶点只有正定点或五边形，则由凸性和 $S\ge1/140$ 可知该交集顶点正定。否则该自由面含有四个例外之一。回放枚举这些面及独立的活动截面组合，在 $\mathbb Q(\sqrt5)$ 中解线性系统，并对每个可行候选用精确消元核验 $L(K)$ 正定。四个原盒例外都被截切不等式直接排除。故 $L(K)$ 在整个交集上正定。若 $K$ 有两个零特征值，则 $L(K)$ 有零特征值，因此该交集内不存在三维实现。
 
-容差 $\tau$ 下唯一可行的误差向量是五边形顶点，其最大误差正好是 $\tau$。这给出尖锐系数并确定唯一的最优平方距离数据。`rh-six-station-fixed-endpoint-sharp.py` 回放傅里叶计算与凸多面体核验。
+容差 $\tau$ 下唯一可行的误差向量是五边形顶点，其最大误差正好是 $\tau$。这给出尖锐系数并确定唯一的最优平方距离数据。[`rh-six-station-fixed-endpoint-sharp.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c61aafb3f26e4fe6e55f29e47b9894b25378bba7/experiments/ch39-omega-research/replay/rh-periodic-clocks/rh-six-station-fixed-endpoint-sharp.py) 回放傅里叶计算与凸多面体核验。
 
 #### 周期前沿的等号与跨越高度
 
@@ -330,7 +330,7 @@ $$
 
 ### 七站网格的精确直达读数 {#ou-rh-seven-station-fixed-endpoint}
 
-沿用以冻结的 RH 为输入的零点核 $K$ 与小间距尺度 $A_h=h\log(1/h)/(2M)$。七站网格的目标重叠在 $i<j$ 时满足 $G_{ij}=1-A_h(j-i)+o(A_h)$，直达重叠固定为 $G_{06}$。六站的紧致性与提升论证可沿用，端点平方距离改为 $6$。最大绝对对数重叠误差的首项为 $\Lambda_7 A_h$，其中
+沿用上文的核 $K$ 与小间距尺度 $A_h=h\log(1/h)/(2M)$。七站网格的目标重叠在 $i<j$ 时满足 $G_{ij}=1-A_h(j-i)+o(A_h)$，直达重叠固定为 $G_{06}$。六站的紧致性与提升论证可沿用，端点平方距离改为 $6$。最大绝对对数重叠误差的首项为 $\Lambda_7 A_h$，其中
 
 $$
 \Lambda_7=\min_{\substack{x_0=0,\ \|x_6\|^2=6\\x_i\in\mathbb R^3}}

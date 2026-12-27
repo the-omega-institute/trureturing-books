@@ -63173,6 +63173,14 @@
       "line": 337,
       "signature": "theorem cusp_remainder_bound {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1 / 2) : |R t| ≤ 2 * t ^ 2"
     },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.exists_window_posDef": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.ActualKernelLocalPositivity.exists_window_posDef",
+      "kind": "theorem",
+      "statement_id": "sha256:a3fdc28158dd52eee79112cd70db76faf11dad80c5ecb45d90d046628ed942c7",
+      "line": 578,
+      "signature": "theorem exists_window_posDef : ∃ δ : ℝ, 0 < δ ∧ δ < Real.log 2 ∧ ∀ n : ℕ, 1 ≤ n → ∀ x : Fin n → ℝ, Function.Injective x → (∀ i j, |x i - x j| ≤ δ) → Matrix.PosDef (fun i j => (K (x i - x j) : ℂ))"
+    },
     "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtAtOne.completed_disk_cauchy": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtAtOne",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.CompleteMangoldtAtOne.completed_disk_cauchy",
