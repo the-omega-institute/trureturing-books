@@ -39,6 +39,7 @@ $$
 这张地图连接本章的定位定理、[§31.3 的正性与热流比较](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md)及姊妹卷 [《OMEGA MATH》第十五章的来源与重数分析](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)。后者列出 Masullo 草稿版本、Connes（1999）、Burnol（2002）、Báez-Duarte（2003）、Conrey–Li 与 Rodgers–Tao（2020）的原始出处。上述比较不会把文献、草稿缺口或手工推导升级为冻结定理。
 
 **定位之后还有两类新问题。** 对同一个 $\zeta$ 函数，单重性还要求 $\zeta'(\rho)\ne0$；两点关联研究零点间距的二点统计，完整 GUE 纲领还涉及更高阶关联。对更大的函数族，一般 Hecke、戴德金与 Artin 的零点定位仍须分别处理，Artin 全纯性是另一问题。有限阿贝尔扩张 $K/\mathbb Q$ 的戴德金函数已由狄利克雷因子分解获得定位，不能再列为未解特例（Washington，*Introduction to Cyclotomic Fields*，第 2 版，第 4 章，[10.1007/978-1-4612-1934-7](https://doi.org/10.1007/978-1-4612-1934-7)）。其余一般性前沿保持开放；一个有限矩阵或有限零点表都不自动提供这些全局结论。
+
 - [22.1 算术正交基与因式分解消除无穷](ch22-s01-arithmetic-basis.md)
 - [22.2 极点留数、狄利克雷级数与欧拉乘积的形式化恒等式](ch22-s02-dirichlet-euler-identity.md)
 - [22.3 有限素数筛的“多面体截断余项”与相位共振手算](ch22-s03-finite-prime-sieves.md)

@@ -16,7 +16,7 @@ $$
 F(a+b)=B+ab,\qquad F(F(q))=aBq,\qquad N(F(q))=B N(q),\qquad N(q)=a^2+B.
 $$
 
-在普通射线上，已有 Omega 三元堆运算 $[b,q,1]=[b\bar q]=[B+ab]$ 实现此门，其中选取当前输入的虚部 $b$。另行交换两尖端后，这在有理边界载体上亦为射影对合。在仿射射线图 $t=b/a$ 上是有理反演 $t\mapsto t/(t\cdot t)$，紧化后交换零点与无穷点。代入原书弦斜率 $x=2m/(1+m^2)$、$y=(1-m^2)/(1+m^2)$，以 $(1-m)/(1+m)$ 替代 $m$ 恰交换两坐标。指定半拍射线 $[1+i]$、$[1+j]$ 于赤道固定，其模平方类均为二。普通有理射线的实几何读数允许代数数。塌缩纯虚尖端后，整个射影商上的连续过去—未来映射有确定定义。
+当 $q$ 为整系数四元数时，$F(F(q))=aBq$ 与 $N(F(q))=B N(q)$ 分别是冻结定理 [`meridian_reflect_twice`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_twice) 与 [`meridian_reflect_dot`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_dot)。它们两端都是坐标的四次齐次式，故对有理坐标乘公分母 $m\ne0$、套用定理、再除以 $m^4$，即得同一公式。本页所引各定理都只陈述整数或整系数四元数，严格端的冻结记录只用 `OmegaInit` 与 `OmegaMath`、公理为空，官方端记有 `propext`。一般实数坐标的情形 Lean 未覆盖，由直接展开得到，仍为 `ARGUED`。在普通射线上，已有 Omega 三元堆运算 $[b,q,1]=[b\bar q]=[B+ab]$ 实现此门，其中选取当前输入的虚部 $b$（整数情形见 [`meridian_reflect_heap`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_heap)）。每条有理射线都有整数代表，当 $a\ne0$、$B\ne0$ 时作用两次回到原射线（[`meridian_reflect_ray_twice`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_ray_twice)）。另行交换两尖端后，这在有理边界载体上亦为射影对合。在仿射射线图 $t=b/a$ 上是有理反演 $t\mapsto t/(t\cdot t)$，紧化后交换零点与无穷点。代入原书弦斜率 $x=2m/(1+m^2)$、$y=(1-m^2)/(1+m^2)$，以 $(1-m)/(1+m)$ 替代 $m$ 恰交换两坐标。指定半拍射线 $[1+i]$、$[1+j]$ 于赤道固定，其模平方类均为二。普通有理射线的实几何读数允许代数数。塌缩纯虚尖端后，整个射影商上的连续过去—未来映射有确定定义。
 
 径向等价关系有完备有理不变量。置 $J=a^2B/(a^2+B)^2=x^2y^2$。对正的平方量 $A,B,C,D$，有精确因式分解
 
@@ -24,7 +24,7 @@ $$
 AB(C+D)^2-CD(A+B)^2=(AD-BC)(BD-AC).
 $$
 
-故两个正径向比对应相等的 $J$ 当且仅当两比相等或互为倒数。结合有向横向方向，它恰识别原射线及其过去—未来反射。实际宽度由 $r=(\sqrt{1+2\sqrt J}-1)/2$ 决定，最大值 $J=1/4$ 恰在赤道取得。
+对任意整数 $A,B,C,D$，[`radial_invariant_eq_iff`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.radial_invariant_eq_iff) 证明 $AB(C+D)^2=CD(A+B)^2$ 当且仅当 $AD=BC$ 或 $BD=AC$。有理数情形可将 $(A,B)$ 与 $(C,D)$ 各乘公分母化为整数，且 $A+B,C+D\ne0$ 时左侧等式就是 $J$ 相等。平方量为正时，这两种情形即径向比的平方相等或互为倒数，而正数的平方决定其自身，故两个正径向比对应相等的 $J$ 当且仅当两比相等或互为倒数。实数情形由上述因式分解得到。结合有向横向方向，它恰识别原射线及其过去—未来反射。实际宽度由 $r=(\sqrt{1+2\sqrt J}-1)/2$ 决定，最大值 $J=1/4$ 恰在赤道取得。
 
 跨子午方向的旋量几何差异亦有精确公式。对 $q=(a,b),p=(c,d)$，置 $B=b\cdot b$、$D=d\cdot d$、$z=b\cdot d$。齐次点积为 $F(q)\cdot F(p)=BD+acz$，平方变化满足
 
@@ -32,7 +32,7 @@ $$
 (F(q)\cdot F(p))^2-BD(q\cdot p)^2=(BD-a^2c^2)(BD-z^2).
 $$
 
-除以正的 $BDN(q)N(p)$ 即为投影保真度的精确变化。同一子午线上方向因子消失。虚部方向不共线时，保真度恰在两个正径向比互为倒数时保持，增减由第一因子决定。实际欧氏边界度规另有横向尺度。置 $x=\cos\theta$、$y=\sin\theta$、$r(\theta)=(\cos\theta+\sin\theta-1)/2$。由 $U'^2+r'^2=1/2$，诱导线元为 $d\theta^2/2+r(\theta)^2d\Omega_V^2$，其中 $d\Omega_V^2$ 是单位方向球度规。它在 $\theta\mapsto\pi/2-\theta$ 下保持。恒角速度给出恒定的几何子午弧长速率。圆球旋量线元的横向因子为 $\sin^2\theta$，在此反射下通常变化。两种精确度规读数给出实际路径钟注册的几何条件。
+整系数 $q,p$ 的这一恒等式是 [`meridian_reflect_gram_change`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_gram_change)。它对 $q$ 与 $p$ 各为四次齐次，分别乘公分母再除回即得有理坐标情形，实数情形由展开得到。除以正的 $BDN(q)N(p)$ 即为投影保真度的精确变化。对 $B,D\ne0$ 的非零整系数 $q,p$，[`meridian_reflect_kappa_iff`](lean:D5/S3/Quantum/AURICOmega/HalfBeatConnector.meridian_reflect_kappa_iff) 证明保真度不变当且仅当 $BD=a^2c^2$ 或 $BD=z^2$；保真度只依赖射线，故有理射线同样适用。在 $a,c>0$ 时，前者即两个正径向比互为倒数，后者即虚部方向共线，此时方向因子消失。所以虚部方向不共线时，保真度恰在两个正径向比互为倒数时保持，增减由第一因子决定。实际欧氏边界度规另有横向尺度。置 $x=\cos\theta$、$y=\sin\theta$、$r(\theta)=(\cos\theta+\sin\theta-1)/2$。由 $U'^2+r'^2=1/2$，诱导线元为 $d\theta^2/2+r(\theta)^2d\Omega_V^2$，其中 $d\Omega_V^2$ 是单位方向球度规。它在 $\theta\mapsto\pi/2-\theta$ 下保持。恒角速度给出恒定的几何子午弧长速率。圆球旋量线元的横向因子为 $\sin^2\theta$，在此反射下通常变化。两种精确度规读数给出实际路径钟注册的几何条件。
 
 **哪些原生作用能通过这个商？** `ARGUED` 以 $\rho$ 表示上述边界注册，令 $E=\mathbb R1\oplus V$，$\dim V\ge2$。对 $E$ 的正交自同构 $L$，$\rho L$ 在塌缩纤维 $\mathbb P(V)$ 上为常值，当且仅当 $L(V)=V$。事实上，可逆线性映射将不同射线映到不同射线，故整个 $\mathbb P(V)$ 的像不能落在一个普通单点纤维内，只能仍在塌缩纤维内；维数相同给出相等。反向由唯一非单点纤维的不变性立即成立。正交性又使此条件等价于保持标量射线。若原生算子先定义在整个四元数空间上，应用此判据前还须有 $L(E)=E$。
 
@@ -898,7 +898,7 @@ $$
 n(q)=(s(s-a),(a+s)b)=[-s+b,q,1].
 $$
 
-确实 $(-s+b)\bar q=(s^2-sa)+(a+s)b$。在固定有向单位子午线 $v=b/s$ 上，若 $q_{\rm unit}=\exp(\theta v)$，归一法线为 $N=(-1+v)\bar q_{\rm unit}/\sqrt2=\exp((3\pi/4-\theta)v)$。这是子午角坐标的仿射逆向，保持该子午线的内积及堆圆弧等价，包括沿指定子午线到尖端的极限。原来半弧等价 $1\to[1+v]\to v$ 因而具有两个相等实际子午长度 $\pi/(4\sqrt2)$ 及两个相等法线对数时钟 $\frac12\log2$，两腿累积时钟为 $\log2$。尖端至尖端的单一法线内积为零，处于锐角域边界。零-$\pi$ S 弧速率律则比较实际弧长之和。
+当 $s$ 与 $q$ 的坐标为整数且 $b\cdot b=s^2$ 时，第二个等号就是 [`body_normal_heap`](lean:D5/S3/Quantum/AURICOmega/BodyNormalRegistration.body_normal_heap)。两端对 $(s,q)$ 为二次齐次，故 $s$ 与坐标都为有理数时，乘公分母 $m\ne0$ 后套用定理再除以 $m^2$ 即可。一般实数情形 Lean 未覆盖，由展开得到：$(-s+b)\bar q=(s^2-sa)+(a+s)b$。在固定有向单位子午线 $v=b/s$ 上，若 $q_{\rm unit}=\exp(\theta v)$，归一法线为 $N=(-1+v)\bar q_{\rm unit}/\sqrt2=\exp((3\pi/4-\theta)v)$。这是子午角坐标的仿射逆向，保持该子午线的内积及堆圆弧等价，包括沿指定子午线到尖端的极限。原来半弧等价 $1\to[1+v]\to v$ 因而具有两个相等实际子午长度 $\pi/(4\sqrt2)$ 及两个相等法线对数时钟 $\frac12\log2$，两腿累积时钟为 $\log2$。尖端至尖端的单一法线内积为零，处于锐角域边界。零-$\pi$ S 弧速率律则比较实际弧长之和。
 
 考虑锐角单位法线内积的有限非负函数 $F(c)$，要求所有充分短的子午—赤道直角接头具有精确单腿与双腿标量可加性。在赤道点选子午与纯横向方向，两条实际测地腿均为逆 Gauss 弧。对充分短 $\rho$，每对法线角 $\alpha,\beta\in(0,\rho)$ 均可实现，相邻法线内积为 $c_1=\cos\alpha$、$c_2=\cos\beta$，直达内积为 $c_1c_2$。故 $F(c_1c_2)=F(c_1)+F(c_2)$。令 $G(t)=F(e^{-t})$，则在测试局部区间对可容许 $x,y$ 有 $G(x+y)=G(x)+G(y)$。非负性经 $G(y)-G(x)=G(y-x)$ 给出单调性。对参考时间反复细分、相加，得有理倍数上的同一线性比率，单调实数夹逼得 $G(t)=kt$、$k\ge0$。两个测试时间求和将其扩展至全部测试内积区间 $(\cos^2\rho,1)$，故其上 $F(c)=-k\log c$。此标量律可扩展至三个法线弧均在正则法线带内的锐角逆 Gauss 法线正交接头。
 

@@ -20,19 +20,28 @@ python3 skills/local-omega-migration/omega_inventory.py                 # 全部
 python3 skills/local-omega-migration/omega_inventory.py --book quantum-geometry
 ```
 
-脚本只读 `--ref`（默认 `origin/dev`）上的冻结状态片与源码，不改上游 checkout；输出在 `build/omega/`（不提交）：`inventory.json` 给每条引用的层级、两个后端各自的 `libraries` 与 `axioms`、签名与全部被引位置（含视频、演示文稿与可视化），`inventory.md` 按层级列出候选，并写明 `A-omega` 各条在官方端的公理。
+脚本只读 `--ref`（默认 `origin/dev`）上的冻结状态片与源码，不改上游 checkout；输出在 `build/omega/`（不提交）：`inventory.json` 给每条引用的层级、两个后端各自的 `libraries` 与 `axioms`、签名与全部被引位置（含视频、演示文稿与可视化），`inventory.md` 按层级列出候选，单列“须看定义”的条目，写明 `A-omega` 各条在官方端的公理，并逐条列出冻结行没有官方端 `axioms` 字段的声明及其书中位置（对应 JSON 字段 `see_definitions` 与 `lacks_official_axioms`）。
 
 | 层级 | 判定 |
 | --- | --- |
 | `A-omega` | 冻结行某一后端的测量中，`libraries` 是 `{OmegaInit, OmegaMath}` 的非空子集，且 `axioms` 为 `[]`：已迁移。主记录是官方端，`strict_omega` 是严格端；官方端把基础库记作 `Init`，所以 D5 的 Omega 出版引用靠严格端入选 |
-| `C-exact` | 签名与模块源码只用自然数、整数、有理数、有限对象或纯逻辑：候选 |
-| `B-structural` | 用到 Mathlib 的有限结构（`Finset`、`Matrix`、`ZMod`、图、群等）：候选，需先在 OmegaMath 补基础设施 |
-| `D-analytic` | 需要实数、复数、极限、测度、拓扑或赋范空间：不迁移 |
+| `C-exact` | 签名只用自然数、整数、有理数、有限对象或纯逻辑（含 `Nat.log`、`Nat.dist`）：候选 |
+| `B-structural` | 签名用到 Mathlib 的有限结构（`Finset`、`Matrix`、`ZMod`、图、群等）：候选，需先在 OmegaMath 补基础设施 |
+| `D-analytic` | 签名需要实数、复数、极限、测度、拓扑或赋范空间：不迁移 |
+| `U-no-signature` | 取不到签名（如实例声明）：不分层，须看定义 |
 | `N-definition` | 被引的是定义：随引用它的定理处理 |
 | `X-bridge` | 有意读到 Mathlib 的桥接模块（`OmegaShadowBridge`）：不迁移 |
 | `unresolved` | 在所读提交上解析不到：先查上游冻结状态 |
 
-`A-omega`、`N-definition`、`X-bridge`、`unresolved` 由冻结字段与模块名确定；`C-exact`、`B-structural`、`D-analytic` 只是按签名与模块源码的初筛。`D-analytic` 偶有误判（陈述本身不含实数，只是同模块别处用了实数），复核时可转回候选。
+`A-omega`、`N-definition`、`X-bridge`、`unresolved` 由冻结字段与模块名确定；`C-exact`、`B-structural`、`D-analytic` 只是按签名的初筛。
+
+签名没有命中实数或复数、而同模块源码命中时，条目按签名留在 `C-exact` 或 `B-structural`，同时标为“须看定义”，不计入待迁候选数：陈述用到的定义仍可能取实数值，例如 `TernaryComparisonProduct.kappa_le_one` 的签名没有 ℝ，`kappa` 却取实数值。取不到签名的条目也标“须看定义”。脚本不展开定义，也不读其他模块；没有这个标记的候选同样要按第 2 节读定义。
+
+分层规则与报告清单的测试在同目录的 `test_omega_inventory.py`，不读 trureturing 检出，也不启动 `git`。改动脚本后运行：
+
+```bash
+python3 skills/local-omega-migration/test_omega_inventory.py
+```
 
 ## 2. 复核候选
 

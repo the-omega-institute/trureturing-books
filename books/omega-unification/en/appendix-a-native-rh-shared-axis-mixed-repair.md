@@ -1,12 +1,12 @@
 # Mixed-coordinate repairs for shared-axis recovery
 
-### Joint repair of the second degree-20 obstruction
+## Joint repair of the second degree-20 obstruction
 
 Allow the nine mixed source coordinates of \((0,1,5,2,5,7)\) and the sixteen degree-18 mixed source coordinates identified by its dual to vary. Keep the reference mass and the zero- and two-slot source readings fixed. The joint system includes the degree-18 profiles on which the changes lie and the previously certified degree-20 profiles affected by them. The cap projection of a raw row can use only station profiles in the downward closure of its clipped multidegree.
 
 Selected constraints guide the numerical fit, and the resulting changes are stored as rationals. Exact harmonic lifting and the outward trace enclosure then verify every raw row on the ten profiles in the joint system. There are 81,174 rows with clipped degree 18 and 232,365 with clipped degree 20. Their common absolute upper bound is less than \(934/1000\). This assignment includes the first joint repair and continues to satisfy both profiles of that repair. The remaining clipped profiles still require their own constraints in the full system.
 
-### Complete mixed bounds through clipped degree 18
+## Complete mixed bounds through clipped degree 18
 
 Start with the rational six-station certificate through raw degree 18. Keep its reference mass and its zero- and two-slot source readings. Apply the fifteen saved degree-18 profile repairs and the degree-18 parts of both joint repairs. The replay checks that the joint repairs start from the corresponding rational source coordinates, then lifts the assembled sources by the same harmonic relations. The trace at a station lowers its degree by an even integer. Thus on a row with clipped total degree at most 18, all trace terms can be evaluated using the assembled sources of degree at most 18.
 
@@ -16,7 +16,7 @@ For each even raw degree from 8 through 32, count the mixed rows by Burnside's l
 \]
 Direct rational evaluation agrees with all 478 sampled enclosures. This completes the mixed inequalities for the cutoff at clipped degree 18. Extending the rational assignment to the remaining clipped degrees still requires their own unit bounds.
 
-### One rational assignment for 30 degree-20 profiles
+## One rational assignment for 30 degree-20 profiles
 
 Start from the rational assignment that combines the degree-18 certificate and the accepted degree-20 profiles. The extension changes 30 mixed source coordinates of degree 18 and 29 of degree 20. The two new target profiles are \((0,3,7,2,3,5)\) and \((0,5,7,2,3,3)\). The reference mass and the zero- and two-slot coordinates retain their original values.
 
@@ -32,7 +32,7 @@ The next extension adds profile \((2,1,3,2,5,7)\). Independent rational replay r
 
 The last joint extension adds \((2,1,5,2,3,7)\) and \((2,1,7,2,3,5)\). Independent rational replay checks 965,332 rows across five affected profiles and reproduces all five maxima. Each new profile contributes 335,916 rows. The resulting common assignment covers all 30 clipped degree-20 profiles and their 2,665,490 mixed rows. Including the clipped degrees at most 18 gives 6,510,371 mixed rows through raw degree 32.
 
-### Mass cancellation at a single over-cap station
+## Mass cancellation at a single over-cap station
 
 Suppose a mixed row has a single station above its cap and that station is purely long-axis. Write \(n\) for its raw degree, \(c<n\) for its cap of the same parity, \(k\) for the long-axis degree of the other stations, and \(S\) for the total short-axis degree. With \(r=n\bmod 2\), the retained degrees form \(D=\{r,r+2,\ldots,c\}\). The reference mass coefficient \(\beta\) satisfies
 \[
@@ -54,7 +54,7 @@ The reference mass coefficient is the difference of the common-direction reading
 \]
 For these four long-axis degrees, the mixed constraint is independent of the reference mass. Exact replay checks all 256 same-parity degree/cap pairs through raw degree 32. Three degree-20 and one degree-22 fixed-prefix obstruction rows have \(k=5\). The five rows in the degree-22 joint obstruction also have \(k=5\), with raw station degrees 13 and 15 at cap 7.
 
-### A degree-22 obstruction with the degree-18 bounds imposed
+## A degree-22 obstruction with the degree-18 bounds imposed
 
 Consider the clipped profile \((0,5,5,0,5,7)\) at the saved rational prefix. Fix the zero- and two-slot readings and the mixed sources of degree below 18. The signed five-row certificate has total absolute weight one. Its coefficients on the reference mass and on all degree-20 and degree-22 mixed sources vanish. Among the degree-18 mixed sources, only the two readings of profile \((0,3,5,0,5,5)\) with splits \((0,0,0,0,2,2)\) and \((0,0,2,0,0,2)\) occur. Writing \(x,y\) for their displacements from the saved prefix, the combination evaluates to
 \[
@@ -68,7 +68,7 @@ The 118 mixed unit bounds of the degree-18 profile are affine in \(x,y\). All ar
 \]
 The five unit bounds require their signed combination to be at most one. This contradicts the degree-18 polygon even if all mixed sources from degree 18 upward and the reference mass can vary.
 
-### A necessary degree-14 displacement interval
+## A necessary degree-14 displacement interval
 
 For the same degree-22 target, reopen the selected degree-16 through degree-22 mixed directions. In the resulting thirteen-row signed certificate, the positive weights sum to one and the reference-mass coefficient vanishes. The combination at the saved prefix is greater than one. It has just one residual mixed coefficient of degree at least 14, namely \(3191771021105012500/3151260969397503617\) on the split \((0,0,0,0,2,2)\) of profile \((0,3,3,0,3,5)\).
 
@@ -85,7 +85,7 @@ t\le -\frac{105850513999273546508473617842611025033}{695493813674442512333672903
 \]
 At this upper endpoint each of the thirteen signed rows equals one, because their positive weighted average is one. The remaining affected profiles and target rows still impose their own unit bounds.
 
-### A twenty-nine-row obstruction with all mixed sources free
+## A twenty-nine-row obstruction with all mixed sources free
 
 Include the full target, its degree-14 source profile, and the three collateral profiles. The 26-row combination on the resulting 15,570-row trial leaves two mixed coefficients at degree 12. Their shared profile is \((0,3,3,0,3,3)\). Its 15 raw rows give a rational polygon with six vertices. At the saved reference mass the minimum of the combination on this polygon is greater than \(1.00232866\).
 
@@ -95,7 +95,7 @@ Add two supporting inequalities of the polygon with the signs that cancel both d
 \]
 All mixed source coefficients vanish exactly. Thus the unit bounds of these 29 rows contradict the saved zero- and two-slot source values even when the mixed sources and reference mass vary freely.
 
-### The combined thirty-six-row obstruction
+## The combined thirty-six-row obstruction
 
 A separate 14-row certificate from the larger affected-profile system is already mass-free. It leaves the same two degree-12 coordinates. On their six-vertex polygon, the maximum of the two mass-free affine combinations attains its minimum where their values agree on a supporting edge. The resulting convex mixture and the signed supporting row cancel both slopes. After combining coincident rows and normalizing the absolute weights, independent aggregate-first replay gives the lower bound
 \[
@@ -104,7 +104,7 @@ A separate 14-row certificate from the larger affected-profile system is already
 
 The reference-mass and mixed coefficients vanish. Both mass-free bounds depend on the same 36 zero-slot and 39 two-slot coordinates, with the same sign on each coordinate. With the other inputs fixed, the 36-row bound requires a maximum-norm displacement of at least \(9.1068242\times 10^{-5}\) in these coordinates.
 
-### A mass-free obstruction after moving the low-order data
+## A mass-free obstruction after moving the low-order data
 
 A common rational displacement satisfies the twenty-nine- and thirty-six-row inequalities and gives a uniform bound below \(0.721\) on all 100,270 raw zero- and two-slot readings. With those low-order data, test the eight clipped profiles supporting the thirty-six-row certificate and its two low mixed profiles. The 17,004 mixed bounds admit a new sixteen-row obstruction. Independent aggregate-first replay gives the lower bound \(1.01000085942088\ldots\) at the displaced input and cancels both the reference mass and all mixed coordinates. The resulting functional has 20 zero-slot and 22 two-slot coefficients.
 
@@ -114,7 +114,7 @@ The third inequality has value \(1.01347334209253\ldots\) at the original data. 
 \]
 The third inequality gives the lower bound by its one-norm. Assign the opposing sign on each of its coordinates, and use the common opposing sign of the first two inequalities on the other coordinates. This attains the bound and satisfies all three inequalities. The full raw unit system still imposes the other constraints.
 
-### Four low-order inequalities and their exact displacement
+## Four low-order inequalities and their exact displacement
 
 At the assignment satisfying the first three inequalities, a normalized combination of 16 signed rows from the eight mixed profiles has value $1.000465253009\ldots$. Its mass and mixed coefficients vanish exactly. The resulting fourth inequality has 20 zero-slot and 22 two-slot coefficients and has value $b_4=1.013856834275\ldots$ at the original assignment. With coefficient vector $a_4$, every displacement satisfying that inequality has maximum norm at least $(b_4-1)/\lVert a_4\rVert_1$.
 

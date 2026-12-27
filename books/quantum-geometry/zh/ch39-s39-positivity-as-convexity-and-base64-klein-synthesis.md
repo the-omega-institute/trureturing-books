@@ -4,7 +4,7 @@
 
 纵览十部三十九章，从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)将比较公理、极小圆弧、三元数与连续场熔铸为母公理 $\mathrm{AXIOM}\text{-}\Omega$，到[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)确立 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.7](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)揭示三维球面有理傅里叶变换 $\mathcal{F}_\Omega$，直至[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)完成六大支柱有理重编译与十二晶核自指闭环，一个贯穿量子测量、空间曲率、黎曼谱与观察者记忆的词始终位居枢纽——**“正性（Positivity）”**。在代数表象上，它先后化身为格拉姆矩阵半正定 $\mathbf{G}_k \succeq 0$、分块舒尔补非负、费耶尔—托普利茨圆周半正定、韦伊／李正性以及 $p = 5$ 非平凡壳上的赫克—拉马努金有理正裕度 $20 - \widehat{\lambda}^2 > 0$；而在进入本章后半段大统一综合之际，我们必须直抵它最朴素的几何字面本相：**在三元射影流形 $\mathbb{T}_3(\mathbb{Q})$ 上，“正性”究竟长什么样？为什么恰恰是这种处处向外鼓起的严格外凸性，赋予了 `64 → 64 → 64` 穿喉重整永不奇异退化的满秩通行证，并使整座宇宙彻底摆脱“无限缩微俄罗斯套娃”与外置大球容器？**
 
-本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账、等步律的确切界限 [@rem-ch39-equal-step-law-range]、面片全等定理 [@rem-ch39-edge-sum-face-congruences] 与标架群定理 [@rem-ch39-edge-sum-refinement-groups] 属手工推导与精确数值核算；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
+本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。随后将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 Auric 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)，由此贯通本章后续原胞大统一诸节与全书[终章 在所有的球之外](coda.md)。全节严格分层：在本版锁文件解析出的提交下，十条传递公理闭包严格为空的无公理定理归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入文献结果；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀、两代 `64 → 64 → 64` 穿喉算账、等步律的确切界限 [@rem-ch39-equal-step-law-range]与面片全等定理 [@rem-ch39-edge-sum-face-congruences] 属手工推导与精确数值核算；标架群定理 [@rem-ch39-edge-sum-refinement-groups] 中附引用的陈述由 Lean 内核验证，其余为手工推导；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联属本书模型综合；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／ERH／Grand RH [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格保持为开放问题。
 
 ---
 
@@ -219,6 +219,7 @@ $$
 2. **深度不超过 $7$**（计算机辅助）。深度都不超过 $7$ 的两块面片全等，当且仅当它们只差一个坐标置换。所以 $L = 0, 1, \dots, 7$ 时，全等类依次有 $1, 2, 5, 15, 51, 187, 715, 2795$ 个。$L \le 6$ 时，同一深度的不同全等类有不同的 $\det\mathbf{G}_3$；$L = 7$ 时有两个类取同一个值。只要有一块的深度超过 $7$，这个等价就可能失效：地址为 $\mathtt{122103}$（深度 $6$）与 $\mathtt{01111222}$（深度 $8$）的两块面片全等，却不能靠坐标置换互变。
 3. **从深度 $8$ 起。** 对每个 $n \ge 0$，地址为 $\mathtt{123}\,\mathtt{1}^n\,\mathtt{30211}$ 与 $\mathtt{102}\,\mathtt{1}^n\,\mathtt{23311}$ 的两块面片全等，却不能靠坐标置换互变，这里 $\mathtt{1}^n$ 是 $n$ 个连写的 $1$。并且有常数 $c > 0$，使每个深度 $L \ge 8$ 的全等类数至少比轨道数少 $c \cdot 1.38^L$。
 4. **例外的样子。** 设两块面片全等，却不能靠坐标置换互变。这时把第一块映成第二块的 $Q$ 只有一个，它的元素都是有理数，最小公分母 $N$ 是大于 $1$ 的奇数。若素数幂 $p^k$（$k \ge 1$）整除 $N$ 而 $p^{k+1}$ 不整除，则两块面片各有一个顶点，其模方被 $p^{2k}$ 整除。因此，若一块面片的三个顶点模方都没有大于 $1$ 的奇平方因子，则与它全等的面片，不论深度，都与它只差一个坐标置换。
+5. **公分母取无穷多个值。** 设正整数 $N, y$ 满足 $N^2 - 2y^2 = 1$，例如 $(N, y) = (3, 2), (17, 12), (99, 70), (577, 408)$；由一组解 $(N, y)$ 可得下一组 $(3N + 4y,\, 2N + 3y)$，所以解有无穷多组。令 $a = \frac{N + 2y - 1}{2}$，$b = N + y - 1$。那么地址为 $\mathtt{0}\,\mathtt{1}^a\,\mathtt{2}\,\mathtt{1}\,\mathtt{3}^{N-1}$ 与 $\mathtt{1}^b\,\mathtt{0}\,\mathtt{2}\,\mathtt{1}^N$ 的两块面片全等，却不能靠坐标置换互变，第 4 款中的最小公分母恰好是 $N$。所以例外的最小公分母取无穷多个不同的值。
 
 这些面片所张的锥，就是 P. Arnoux 与 S. Labbé 所研究的 Reverse 连分数算法的柱集（*On some symmetric multidimensional continued fraction algorithms*, *Ergodic Theory Dynam. Systems* **38**, 1601–1626, 2018, [DOI](https://doi.org/10.1017/etds.2016.112)）。三阶有理正交矩阵的最小公分母为奇数，是重合格点理论中的已知事实（M. Baake, *Solution of the coincidence problem in dimensions $d\le4$*, 收入 *The Mathematics of Long-Range Aperiodic Order*, Kluwer, 9–44, 1997, [DOI](https://doi.org/10.1007/978-94-015-8784-6_2)）。
 :::
@@ -233,14 +234,44 @@ $$
 
 $Q$ 把第一块的三个顶点依次送到 $\frac13(50,8,19)$、$(42,7,16)$ 与 $3\,(18,3,7)$。方向都对上了，长度却有两处差 $3$ 倍。模方一边是 $325, 2069, 3438$，另一边是 $382, 2925, 2069$，不是同一组数，所以两块不能靠坐标置换互变；而 $3438 = 9 \cdot 382$ 与 $2925 = 9 \cdot 325$，正是第 4 款所说被 $3^2$ 整除的顶点模方。走完前三步后，把 $Q$ 改写到两块面片各自的顶点坐标里，得到的矩阵与字母 $1$ 那一步的矩阵可交换，所以中间插进任意多个 $1$，两端照样对得上。
 
+第 5 款也可以手算。$\mathtt{0}\,\mathtt{1}^a\,\mathtt{2}\,\mathtt{1}$ 走到面片 $\bigl((1,a+1,a+2),\,(2,2a+1,2a+3),\,(3,3a+2,3a+3)\bigr)$，其后 $N-1$ 个 $\mathtt{3}$ 把第三个顶点的 $N-1$ 倍加到前两个顶点上；$\mathtt{1}^b\,\mathtt{0}\,\mathtt{2}$ 走到面片 $\bigl((3b+1,1,2),\,(b+1,0,1),\,(2b+2,1,1)\bigr)$，其后 $N$ 个 $\mathtt{1}$ 把第一个顶点的 $N$ 倍加到后两个顶点上。两块面片的顶点 $f_1, f_2, f_3$ 与 $g_1, g_2, g_3$ 于是为
+
+$$
+\begin{aligned}
+f_1 &= N f_3 - (2,\,2a+1,\,2a+1), & g_1 &= (3b+1,\,1,\,2),\\
+f_2 &= N f_3 - (1,\,a+1,\,a), & g_2 &= N g_1 + (b+1,\,0,\,1),\\
+f_3 &= (3,\,3a+2,\,3a+3), & g_3 &= N g_1 + (2b+2,\,1,\,1),
+\end{aligned}
+$$
+
+连接它们的矩阵取
+
+$$
+Q = \frac{1}{2N}\begin{pmatrix}2&2y&2y\\-2y&N+1&-(N-1)\\-2y&-(N-1)&N+1\end{pmatrix}.
+$$
+
+$N$ 是奇数，$N \pm 1$ 是偶数，所以 $Q$ 的元素都是整数除以 $N$。$2NQ$ 的行模方，第一行是 $4 + 8y^2$，后两行都是 $4y^2 + 2N^2 + 2$，三个数都等于 $4N^2$；第一行与另两行的内积都是 $-4y + 2y(N+1) - 2y(N-1) = 0$，后两行的内积是 $4y^2 - 2(N^2 - 1) = 0$。所以 $Q$ 是正交矩阵，用到的只有 $N^2 = 2y^2 + 1$。再用 $2a = N + 2y - 1$ 与 $b = N + y - 1$ 逐行相乘，得
+
+$$
+\begin{aligned}
+Q f_3 &= \frac1N\, g_3,\\
+Q\,(1,\,a+1,\,a) &= (b+1,\,1,\,0),\\
+Q\,(2,\,2a+1,\,2a+1) &= (2b+2,\,1,\,1).
+\end{aligned}
+$$
+
+于是 $Q f_2 = g_3 - (b+1, 1, 0) = g_2$，$Q f_1 = g_3 - (2b+2, 1, 1) = N g_1$：$Q$ 把第一块的三个顶点依次送到 $N g_1$、$g_2$ 与 $\frac1N g_3$，两块面片全等。$g_1$ 的坐标都是正数，$g_2 - N g_1$ 与 $g_3 - N g_1$ 的坐标都不是负数，所以 $f_1$ 的模方 $N^2\lvert g_1\rvert^2$ 大于 $\lvert g_1\rvert^2$，又小于 $\lvert g_2\rvert^2$ 与 $\lvert g_3\rvert^2$。它不是第二块任何一个顶点的模方，两边的模方不是同一组数，所以两块不能靠坐标置换互变。由第 4 款，$Q$ 是唯一的；它有一个元素是 $\frac1N$，所以最小公分母恰好是 $N$。$N = 3$ 时 $a = 3$、$b = 4$，两个地址是 $\mathtt{01112133}$ 与 $\mathtt{111102111}$，深度为 $8$ 与 $9$，面片是 $\bigl((7,26,29),\,(8,29,33),\,(3,11,12)\bigr)$ 与 $\bigl((13,1,2),\,(44,3,7),\,(49,4,7)\bigr)$。
+
 放回账本，第 $g$ 代网格的面片都在深度 $3(g+1)$，换列只相当于把此后地址中的 $1$ 与 $2$ 对调。`targetLeaf0` 的地址是 $\mathtt{120}$，保持字母 $1$、$2$ 不动的坐标置换只有恒等，所以 `gen1_64` 的 $64$ 块中，没有两块能靠坐标置换互变；它们在深度 $6$，由第 2 款便两两不全等。第 $0$ 代只有 $15$ 种形状，选定这片叶之后，第 $1$ 代的 $64$ 块却各有各的形状。第 $2$ 代的深度已是 $9$，第 2 款不再适用；直接精确核算，`gen2_64` 的 $64$ 块仍两两不全等（`NUM`）。
 
-第 2 款是穷举，没有说明界限为何恰好是 $7$。公分母 $N = 3, 5, 15, 35$ 各出现无穷多次，至于是否有无穷多个不同的 $N$ 出现，仍未解决（`OPEN`）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/edge-sum-face-congruences.md)
+第 2 款是穷举，没有说明界限为何恰好是 $7$。公分母 $N = 3, 5, 15, 35$ 各出现无穷多次。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/edge-sum-face-congruences.md)
+
+不同的公分母有无穷多个，这是第 5 款，上面的验算就是它的完整证明。满足 $N^2 - 2y^2 = 1$ 的 $N$ 之外还有别的公分母：九个坐标都不超过 $800$ 的面片共 $119{,}112{,}762$ 块，它们之间的例外恰好出现 $3, 5, 7, 11, 15, 21, 23, 35, 143$ 这九个公分母（计算机辅助的证明：两个不共用代码的程序各自穷举，结果相同）。是否每个大于 $1$ 的奇数都是某一对例外的公分母，未定。
 
 两代账本里，标架的行列式依次是 $1, -2, +16$，绝对值都是 $2$ 的幂。照样一代接一代地细分、换列，也允许退回上一步，标架能走到哪些矩阵，又有哪些永远走不到？
 
-::: {.remark #rem-ch39-edge-sum-refinement-groups title="细分与换列生成哪些标架：只走角步受模 4 的约束，加上中央步与换列，就生成分母与行列式绝对值都是 2 的幂的全部矩阵（手工推导）"}
-**手工推导。** 把胞写成以三个顶点为列的矩阵 $\mathbf{U}$。走进子胞或换列，都是给 $\mathbf{U}$ 右乘一个固定矩阵。进第 $k$ 个角子胞乘 $C_k$，它保留第 $k$ 列，并把这一列加到另外两列上。进中央子胞乘 $M_0$，每一列换成另外两列之和。交换前两列乘 $\tau$：
+::: {.remark #rem-ch39-edge-sum-refinement-groups title="细分与换列生成哪些标架：只走角步受模 4 的约束，加上中央步与换列，就生成分母与行列式绝对值都是 2 的幂的全部矩阵（附引用的陈述由 Lean 内核验证）"}
+**附引用的陈述由 Lean 内核验证，其中第 1 至 3 款是所引的一般定理取 $n = 3$ 的情形；其余为手工推导。** 把胞写成以三个顶点为列的矩阵 $\mathbf{U}$。走进子胞或换列，都是给 $\mathbf{U}$ 右乘一个固定矩阵。进第 $k$ 个角子胞乘 $C_k$，它保留第 $k$ 列，并把这一列加到另外两列上。进中央子胞乘 $M_0$，每一列换成另外两列之和。交换前两列乘 $\tau$：
 
 $$
 C_1 = \begin{pmatrix}1&1&1\\0&1&0\\0&0&1\end{pmatrix},\quad C_2 = \begin{pmatrix}1&0&0\\1&1&1\\0&0&1\end{pmatrix},\quad C_3 = \begin{pmatrix}1&0&0\\0&1&0\\1&1&1\end{pmatrix},\quad M_0 = \begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},\quad \tau = \begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
@@ -248,17 +279,17 @@ $$
 
 例如账本中的 $\mathbf{U}_{\mathrm{Klein}}^{(0)} = C_1C_2M_0\tau$，$\mathbf{U}_{\mathrm{Klein}}^{(1)} = \mathbf{U}_{\mathrm{Klein}}^{(0)}M_0^3\,\tau$。下文说“生成”时允许使用逆矩阵，也就是允许退回上一步。
 
-1. **只走角步。** 行列式为 $1$ 的整数矩阵 $g$ 属于 $C_1, C_2, C_3$ 生成的群，当且仅当 $g$ 在模 $4$ 下把 $(1,1,1), (-1,1,1), (1,-1,1), (1,1,-1)$ 这四个向量互相置换。这个群在 $\mathrm{SL}_3(\mathbb{Z})$ 中的指数是 $56$。
-2. **模 $q$ 的像。** 角步的乘积即使不用逆矩阵，对每个奇数 $q$ 也取遍 $\mathrm{SL}_3(\mathbb{Z}/q\mathbb{Z})$；对任何偶数 $q$ 都取不遍。
-3. **加上中央步与换列。** $C_1, C_2, C_3, M_0, \tau$ 生成整个 $\mathrm{GL}_3(\mathbb{Z}[\frac{1}{2}])$，即元素的分母为 $2$ 的幂、行列式为 $\pm 2^m$（$m \in \mathbb{Z}$）的全部矩阵。不用 $\tau$ 时，恰好得到其中行列式为正的那些。
-4. **换成 $n$ 个顶点。** 设 $n \ge 2$，角步把第 $k$ 列加到其余各列，中央步把每一列换成其余各列之和，换列交换某两列。角步生成的群由 $\mathrm{SL}_n(\mathbb{Z})$ 中那些在模 $2(n-1)$ 下置换 $n+1$ 个向量 $\mathbf{1}$ 与 $\mathbf{1} + (n-1)\mathbf{e}_k$（$1 \le k \le n$）的矩阵组成，这里 $\mathbf{1}$ 的坐标全是 $1$；$(n+1)!$ 种置换全部出现。三种步骤合起来生成整个 $\mathrm{GL}_n(\mathbb{Z}[\frac{1}{n-1}])$，只有 $n = 2$ 与 $n = 3$ 两种情形。
+1. **只走角步。** 行列式为 $1$ 的整数矩阵 $g$ 属于 $C_1, C_2, C_3$ 生成的群，当且仅当 $g$ 在模 $4$ 下把 $(1,1,1), (-1,1,1), (1,-1,1), (1,1,-1)$ 这四个向量互相置换（[`mem_cornerGroup_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer.mem_cornerGroup_iff)）。这个群在 $\mathrm{SL}_3(\mathbb{Z})$ 中的指数是 $56$（在第 4 款的指数公式中代入 $\lvert\mathrm{SL}_3(\mathbb{F}_2)\rvert = 168$，得 $\frac{168}{4!}\cdot 2^3$，`手工推导`）。
+2. **模 $q$ 的像。** 角步的乘积即使不用逆矩阵，对每个奇数 $q$ 也取遍 $\mathrm{SL}_3(\mathbb{Z}/q\mathbb{Z})$；对任何偶数 $q$ 都取不遍（[`map_reduction_cornerGroup`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel.map_reduction_cornerGroup)）。
+3. **加上中央步与换列。** $C_1, C_2, C_3, M_0, \tau$ 生成整个 $\mathrm{GL}_3(\mathbb{Z}[\frac{1}{2}])$（[`centreSwapGroup_eq_top_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.centreSwapGroup_eq_top_iff)），即元素的分母为 $2$ 的幂、行列式为 $\pm 2^m$（$m \in \mathbb{Z}$）的全部矩阵。不用 $\tau$ 时，恰好得到其中行列式为正的那些，也就是行列式为 $2^m$ 的那些（[`mem_centreGroup_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.mem_centreGroup_iff)）。
+4. **换成 $n$ 个顶点。** 设 $n \ge 2$，角步把第 $k$ 列加到其余各列，中央步把每一列换成其余各列之和，换列交换某两列。角步生成的群由 $\mathrm{SL}_n(\mathbb{Z})$ 中那些在模 $2(n-1)$ 下置换 $n+1$ 个向量 $\mathbf{1}$ 与 $\mathbf{1} + (n-1)\mathbf{e}_k$（$1 \le k \le n$）的矩阵组成，这里 $\mathbf{1}$ 的坐标全是 $1$（[`mem_cornerGroup_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer.mem_cornerGroup_iff)）；$(n+1)!$ 种置换全部出现（[`exists_permutation_action`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerStabilizer.exists_permutation_action)）。写 $n - 1 = 2^r m$，其中 $m$ 为奇数，这个群在 $\mathrm{SL}_n(\mathbb{Z})$ 中的指数是 $\frac{\lvert\mathrm{SL}_n(\mathbb{F}_2)\rvert}{(n+1)!} \cdot 2^{rn} \cdot m^n \prod_{p \mid m}(1 - p^{-n})$，$p$ 取遍 $m$ 的素因子（[`index_cornerGroup`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerIndex.index_cornerGroup)）。三种步骤合起来生成的群，由 $\mathrm{GL}_n(\mathbb{Z}[\frac{1}{n-1}])$ 中行列式为 $\pm(n-1)^t$（$t \in \mathbb{Z}$）的矩阵 $g$ 组成；$n$ 为偶数时还要求有某个 $b \in \mathbb{F}_2^n$，使 $x \mapsto gx + b$ 在模 $2$ 下把 $n+2$ 个向量 $\mathbf{0}, \mathbf{e}_1, \dots, \mathbf{e}_n, \mathbf{1}$ 互相置换（[`mem_centreSwapGroup_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.mem_centreSwapGroup_iff)）。它等于整个 $\mathrm{GL}_n(\mathbb{Z}[\frac{1}{n-1}])$，只有 $n = 2$ 与 $n = 3$ 两种情形（[`centreSwapGroup_eq_top_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CentreStepGroup.centreSwapGroup_eq_top_iff)）。
 
 $C_k$ 是 P. Arnoux 与 G. Rauzy 的连分数算法所用的矩阵（*Représentation géométrique de suites de complexité $2n+1$*, *Bull. Soc. Math. France* **119**, 199–215, 1991, [DOI](https://doi.org/10.24033/bsmf.2164)）。指数 $56$ 可能已含于 S. P. Humphries 对三个错切所生成的子群的研究（*Some subgroups of $SL(3,\mathbb{Z})$ generated by transvections*, *Comm. Algebra* **20**, 1675–1703, 1992, [DOI](https://doi.org/10.1080/00927879208824424)）；这里的证明不依赖该文。
 :::
 
-模 $4$ 的约束从哪里来？角步作用在列向量上是 $C_kx = x + (\text{另两个坐标之和})\,\mathbf{e}_k$。$C_1$ 把 $(1,1,1)$ 变成 $(3,1,1) \equiv (-1,1,1) \pmod 4$，把 $(-1,1,1)$ 变回 $(1,1,1)$，另外两个向量不动，所以四个向量只会互换。难的是反方向：对坐标之差做商为偶数的辗转相除，可以把守住这四个向量的任何矩阵一步步化回单位矩阵。中央步解除约束，靠的是 $M_0C_kM_0^{-1} = C_k^{\top}$。转置一到手，$\mathrm{SL}_3(\mathbb{Z})$ 的矩阵就全有了；再反复用 $M_0$ 共轭，分母里便出现 $2$ 的各次幂。
+模 $4$ 的约束从哪里来？角步作用在列向量上是 $C_kx = x + (\text{另两个坐标之和})\,\mathbf{e}_k$。$C_1$ 把 $(1,1,1)$ 变成 $(3,1,1) \equiv (-1,1,1) \pmod 4$，把 $(-1,1,1)$ 变回 $(1,1,1)$，另外两个向量不动，所以四个向量只会互换。难的是反方向：对坐标之差做商为偶数的辗转相除，可以把守住这四个向量的任何矩阵一步步化回单位矩阵。中央步解除约束，靠的是 $M_0C_kM_0^{-1} = C_k^{\top}$（[`centreStep_mul_cornerStep`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/LabelRepresentation.centreStep_mul_cornerStep) 对任意 $n$ 给出 $M_0C_k = C_k^{\top}M_0$）。转置一到手，$\mathrm{SL}_3(\mathbb{Z})$ 的矩阵就全有了，因为角步与它们的转置生成 $\mathrm{SL}_n(\mathbb{Z})$，当且仅当 $n \le 2$ 或 $n$ 为奇数（[`cornerTransposeGroup_eq_top_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CornerTransposeGroup.cornerTransposeGroup_eq_top_iff)）；再反复用 $M_0$ 共轭，分母里便出现 $2$ 的各次幂。
 
-有一个例子可以逐步乘出来。保持 $\mathbf{u}_1, \mathbf{u}_3$ 不动，把 $\mathbf{u}_2$ 换成 $\mathbf{u}_2 + m\mathbf{u}_1$，就是右乘 $E(m) = \mathbf{I}_3 + m\,\mathbf{e}_1\mathbf{e}_2^{\top}$。$m = 1, 3$ 时它把 $(1,1,1)$ 送出那四个向量，$m = 2$ 时把 $(1,1,-1)$ 送出，所以只走角步，连退回也算上，都做不到。$m = 4$ 就行，而有了中央步，一份也能减掉：
+有一个例子可以逐步乘出来。保持 $\mathbf{u}_1, \mathbf{u}_3$ 不动，把 $\mathbf{u}_2$ 换成 $\mathbf{u}_2 + m\mathbf{u}_1$，就是右乘 $E(m) = \mathbf{I}_3 + m\,\mathbf{e}_1\mathbf{e}_2^{\top}$。$m = 1, 3$ 时它把 $(1,1,1)$ 送出那四个向量，$m = 2$ 时把 $(1,1,-1)$ 送出，所以只走角步，连退回也算上，都做不到。$m = 4$ 就行，而且不只对 $E(m)$ 如此：$\mathrm{SL}_3(\mathbb{Z})$ 中模 $d$ 同余于 $\mathbf{I}_3$ 的矩阵全都属于角步生成的群，当且仅当 $4 \mid d$（[`congruenceSubgroup_le_cornerGroup_iff`](lean:D5/S3/LinearAlgebra/Matrix/CornerSteps/CongruenceLevel.congruenceSubgroup_le_cornerGroup_iff)；$n$ 个顶点时，条件是 $n \le 2$ 或 $2(n-1) \mid d$）。有了中央步，一份也能减掉：
 
 $$
 C_3C_2C_3^{-1}\,C_1\,C_3C_2^{-1}C_3^{-1}\,C_1 \;=\; E(4), \qquad C_1^{-1}\,C_2^{\top}\,C_1\,(C_2^{\top})^{-1} \;=\; E(-1).
@@ -315,7 +346,7 @@ $$
 
 2. **第二层——经典微分几何与拓扑文献边界（未在本书形式化）**：$\mathbb{R}^3$ 中紧致严格正高斯曲率 $C^2$ 闭曲面的卵形面嵌入与刚性定理由 J. Hadamard（*J. Math. Pures Appl.* (5) **3**, 331–387, 1897）、H. Liebmann（*Nachr. Ges. Wiss. Göttingen*, 44–55, 1899；*Math. Ann.* **53**, 81–112, 1900；*Math. Ann.* **54**, 505–517, 1901）、S. Cohn-Vossen（1927，解析情形）与 A. Wintner（*Amer. J. Math.* **74**, 198–214, 1952，$C^2$ 刚性；沿革见 M. Ghomi & J. Spruck, [arXiv:1805.02580](https://arxiv.org/abs/1805.02580) 附录 A）相继确立，高维紧致浸入全曲率凸性判据见 S.-S. Chern & R. K. Lashof（*Amer. J. Math.* **79**, 306–318, 1957）与 R. Sacksteder（1960）；完备常负曲率光滑曲面不可等距浸入 $\mathbb{R}^3$ 见 D. Hilbert（1901）；曲面曲率—角盈积分见 C. F. Gauss（1827）与 O. Bonnet（1848）；单连通 $\mathbb{R}^3 / S^3$ 中闭不可定向超曲面不可嵌入禁律见 C. Jordan（1887）、L. E. J. Brouwer（1911）、J. W. Alexander（1924）与 H. Samelson（1969）；$S^3$ 内浸入极小克莱因瓶 $\tau_{2,1}$ 见 H. B. Lawson（*Ann. of Math.* **92**, 335–374, 1970）；
 
-3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-equal-step-law-range] 给出的等步律界限是手工推导；[@rem-ch39-edge-sum-face-congruences] 对面片全等的刻画是手工推导，其中深度不超过 $7$ 的一款靠计算机作有限的精确枚举；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类是手工推导；
+3. **第三层——精确代数推导与有限算术复核**：一维弦弧外鼓拉格朗日恒等式、二维三体伪格拉姆马鞍反例（$-\frac{25}{27} < 0$ 与 $-\frac{1}{4} < 0$）、$L = 0\dots 4$ 顶点模方素数前缀 `{2..13}` 对比 $L = 4$ 的 `{31, 37, 47}` 断层核查，以及 [@ex-ch39-convex-klein64-two-generation-audit] 两代 `64 → 64 → 64` 穿喉翻面的行列式分布、`[1/1764, 1/98]` 十五类凸曲率与 $192$ 顶点模 $2$ 互素证明皆可逐字手算复现；[@rem-ch39-equal-step-law-range] 给出的等步律界限是手工推导；[@rem-ch39-edge-sum-face-congruences] 对面片全等的刻画是手工推导，其中深度不超过 $7$ 的一款，以及其后坐标不超过 $800$ 时的公分母清单，靠计算机作有限的精确枚举；[@rem-ch39-edge-sum-refinement-groups] 对任意多代标架的分类中，附引用的陈述由 Lean 内核验证，归入第一层，其余是手工推导；
 
 4. **第四层——统一模型综合与三大未闭合开放前沿**：Base-64 外凸克莱因重整引擎 $\mathfrak{K}_{64}$（[@def-ch39-base64-convex-klein-renormalization-engine]）及七环同轴总串联属本书统一模型建构，而以下三道定量物理与高阶谱前沿严格保持为开放问题：
    - **连续统四维引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）**：从离散有理比较复形严格导出连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程与牛顿引力常数 $G_N$；
