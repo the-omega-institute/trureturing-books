@@ -178,6 +178,12 @@ Each step moves only one endpoint. After two steps both ends have moved inward, 
 
 Within the rationals, these intervals end up trapping nothing at all. Suppose $r=m/n$ ($n\ge1$) belonged to every $I_k$. Then $r^2$ and $2$ would both lie between the squares of the endpoints of $I_k$. Both endpoints are at most $3/2$, so $\lvert r^2-2\rvert\le3/(2\cdot5^k)$, while $m^2\ne2n^2$ forces $\lvert r^2-2\rvert\ge1/n^2$. These are incompatible as soon as $2\cdot5^k>3n^2$ (`ARGUED`). Every fraction is expelled at a depth that can be computed in advance. So $\sqrt2$ is no rational number hiding somewhere; it is the reading delivered by this chain of contractions itself.
 
+The film below starts from $(1,1)$ and ties the alternating sign, the trap and the contraction into one line, then returns to general $D,a,b$.
+
+::: {.film src="squeezing-root-two"}
+**Two whole numbers, two additions per step, one endpoint replaced at a time.** The difference $p^2-2q^2$ bounces between $-1$ and $+1$; fractions whose square is below $2$ are cyan, those above are magenta (computed on screen), and the green panel states [@thm-om-appd-pell-norm]. Four intervals are then magnified row by row to the same width, with an amber ring on the endpoint just replaced ([@thm-om-appd-pell-nesting]). The widths $1/2,1/10,1/60,1/348,1/2030$ are drawn as bars to one scale and fall below $1/1000$ at $k=4$ ([@thm-om-appd-pell-width-bounds]). Three number lines at the end compare $1+\sqrt2$, $1+\sqrt3$ and $2+\sqrt2$: the first two alternate around their targets, the last stays on one side.
+:::
+
 ## 22.3 From One Machine to a Class of Machines {#sec-om-appd-stream-class}
 
 Three features of the Pell machine carry over unchanged: at every moment its state can be written down in finitely many bits, a program determines the next step, and the error has a bound written down in advance. Forget the particular recurrence, and what remains is a general interval stream.
