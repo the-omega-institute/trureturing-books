@@ -80,7 +80,7 @@ Let $K$ be a finite ring and let $\lvert\mathcal I\rvert=n$ be finite.
 Part 1 matches each idempotent operation with a set of axes to keep and a value for every other axis. Part 2 counts one axis at a time: over a nonzero ring the $1+\lvert K\rvert$ operations $(1,0)$ and $(0,b)$ are all different, and any further idempotent scalar $e$ adds $(e,0)$ and raises the total, while the zero ring has just one operation. The full proof is checked by the Lean kernel.
 :::
 
-The correspondence in part 1 does not itself need finiteness ([`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)). As long as $0\ne1$ and these two are the only idempotent scalars, $K$ may be infinite. There may also be infinitely many axes, provided that one function can choose a Boolean value for every axis at once. Finiteness enters only when we count.
+The correspondence in part 1 does not itself need finiteness ([`kept_axes_and_pinned_values`](lean:D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.kept_axes_and_pinned_values)). As long as $0\ne1$ and these two are the only idempotent scalars, $K$ may be infinite. There may also be infinitely many axes, provided that one function can choose a Boolean value for every axis at once. Finiteness enters only when we count. The two counting declarations above take it as input: a numbering of the axes and the number of elements of $K$.
 
 In a field $e(e-1)=0$ has only the solutions $0$ and $1$. Taking $K=\mathbb F_4$ and $n=3$, we find that $\mathcal M_{4096}$ has $(1+4)^3=125$ idempotents, and the numbers of ranks $0,1,2,3$ ([`idempotent_word_counts`](lean:D5/S3/Algebra/ThreeAxisIdempotentWords.idempotent_word_counts)) are
 
