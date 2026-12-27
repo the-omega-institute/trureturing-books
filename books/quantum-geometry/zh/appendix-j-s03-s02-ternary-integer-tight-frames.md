@@ -269,16 +269,16 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
 
-::: {.proposition #prop-seven-slot-four-cycle-finiteness title="四环读数与亏格五的行列式曲线" status="written-proof" proof="pf-seven-slot-four-cycle-finiteness" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430605198" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-four-cycle-finiteness title="四环读数与亏格五的行列式曲线" status="written-proof" proof="pf-seven-slot-four-cycle-finiteness" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Four-cycle readings and the genus-five determinant curve" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在保留率 $97/195$ 下，保留原例三个四环中的任意一个。对每个固定嵌入 $\mathbf R$ 的奇次数域，满足这四个读数的密度固定态只有有限多个。原例附近却有一段实弧，其上可实补全的有理有符号锚 Gram 矩阵稠密。预先指定任意有限组素数后，弧上还有无穷多组有理六边读数，精确保留该四环，在实数及所选各素处都有固定态，而在所有实嵌入的奇次数域中均无固定态。
 :::
 
 ::: {.proof #pf-seven-slot-four-cycle-finiteness}
-奇次域中的固定态从行和与对角恢复谱隙。谱隙在 $\mathbf Q$ 上至多二次，故为有理数，已知边的平方根又选出原七槽秩三分支。将缺边记为 $12,34$，有符号内积为 $x,y$。设从前两锚到后两锚的已知块为 $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。四锚 Gram 行列式为零，其关于 $y$ 的判别式为 $4D_1D_2$，其中 $D_1=1-x^2-a^2-c^2+2acx$，$D_2=1-x^2-b^2-d^2+2bdx$。三种删边各有两种独立符号选择，六组的 $D_1D_2$ 均无重根，故锚的参数曲线 $E:w^2=D_1D_2$ 的亏格为一。[分支与行列式的推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+奇次域中的固定态从行和与对角恢复谱隙。谱隙在 $\mathbf Q$ 上至多二次，故为有理数，已知边的平方根又选出原七槽秩三分支。将缺边记为 $12,34$，有符号内积为 $x,y$。设从前两锚到后两锚的已知块为 $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。四锚 Gram 行列式为零，其关于 $y$ 的判别式为 $4D_1D_2$，其中 $D_1=1-x^2-a^2-c^2+2acx$，$D_2=1-x^2-b^2-d^2+2bdx$。三种删边各有两种独立符号选择，六组的 $D_1D_2$ 均无重根，故锚的参数曲线 $E:w^2=D_1D_2$ 的亏格为一。[分支与锚曲线：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/6fbf903710c16a0f15930f56ab65d291afaf4b18/experiments/quantum-geometry/appendix-j-tight-frames/four-cycle-determinant-curve.md#1-setting) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6fbf903710c16a0f15930f56ab65d291afaf4b18/experiments/quantum-geometry/appendix-j-tight-frames/four-cycle-determinant-curve.py)
 
-取四锚帧算子 $T_A$，令 $h(z)=\det(zI-T_A)$。首三锚基的度量行列式是 $D_1$，余三列的帧算子为 $(7/3)I-T_A$。所以余列坐标阵 $Z$ 满足 $D_1h(7/3)=(D_1\det Z)^2$。在 $E$ 上，$D_1$ 的各处阶数皆偶，$h(7/3)$ 在四个无穷点有二重极，另有八个单零点。开平方所得二重覆盖的亏格为五。消去 $y$ 后，$h(7/3),h(4/3),\operatorname{disc}(h)$ 的三个结式分别不可约、次数为 $8,8,24$，故在奇次域中余算子可逆、有简单谱，且减去单位阵后仍可逆。Faltings 定理先给出有限多个锚，再对每个锚的两条定向亏格十三曲线给出有限多个补全。[六组结式与分歧点](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+取四锚帧算子 $T_A$，令 $h(z)=\det(zI-T_A)$。首三锚基的度量行列式是 $D_1$，余三列的帧算子为 $(7/3)I-T_A$。所以余列坐标阵 $Z$ 满足 $D_1h(7/3)=(D_1\det Z)^2$。在 $E$ 上，$D_1$ 的各处阶数皆偶，$h(7/3)$ 在四个无穷点有二重极，另有八个单零点。开平方所得二重覆盖的亏格为五。消去 $y$ 后，$h(7/3),h(4/3),\operatorname{disc}(h)$ 的三个结式分别不可约、次数为 $8,8,24$，故在奇次域中余算子可逆、有简单谱，且减去单位阵后仍可逆。Faltings 定理先给出有限多个锚，再对每个锚的两条定向亏格十三曲线给出有限多个补全。[行列式覆盖与三个结式](https://github.com/the-omega-institute/trureturing-experiments/blob/6fbf903710c16a0f15930f56ab65d291afaf4b18/experiments/quantum-geometry/appendix-j-tight-frames/four-cycle-determinant-curve.md#2-the-determinant-cover-and-the-three-resultants)
 
-原符号下 $E$ 的有理扭群阶为二，而两无穷点与原锚给出三个有理点。无穷阶点的适当倍数可同时任意逼近原锚于所选有限素处，并在其实分量中稠密。原来的局部补全可随锚移动。方阵映射 $Z\mapsto ZZ^\mathsf T$ 在可逆 $Z$ 处满秩，正交旋转对三个范数平方的导数又张满和为零的平面，因为原余列的三个非对角内积均非零。因此局部隐函数定理在各指定处都适用。对于这些有理有符号锚，六边读数若有奇次域补全，其有理行列式乘积在该域为平方，便已是有理平方。删去亏格五曲线有限多个有理点在各符号下给出的六边读数，即得所述无穷族。仅给四环时是否存在有理固定态仍待判定。[逼近与局部延拓](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+原符号下 $E$ 的有理扭群阶为二，而两无穷点与原锚给出三个有理点。无穷阶点的适当倍数可同时任意逼近原锚于所选有限素处，并在其实分量中稠密。原来的局部补全可随锚移动。方阵映射 $Z\mapsto ZZ^\mathsf T$ 在可逆 $Z$ 处满秩，正交旋转对三个范数平方的导数又张满和为零的平面，因为原余列的三个非对角内积均非零。因此局部隐函数定理在各指定处都适用。对于这些有理有符号锚，六边读数若有奇次域补全，其有理行列式乘积在该域为平方，便已是有理平方。删去亏格五曲线有限多个有理点在各符号下给出的六边读数，即得所述无穷族。仅给四环时是否存在有理固定态仍待判定。[秩、逼近与局部延拓](https://github.com/the-omega-institute/trureturing-experiments/blob/6fbf903710c16a0f15930f56ab65d291afaf4b18/experiments/quantum-geometry/appendix-j-tight-frames/four-cycle-determinant-curve.md#3-approximation-and-local-extension)
 :::
 
 若只要求四环延拓成全有理概率表，单位列可以含有无理数。两条缺边仍给出有理锚参数，余下需要恢复的是三条有序射影直线。
@@ -433,18 +433,18 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 次数八是椭圆整纤维之外的第一个临界值。一个闭点能否在曲线上连续移动，由其除子类的截面数决定。称 $h^0(\mathcal O(D))=1$ 的闭点为刚性闭点，它是其线性等价类中唯一的有效除子。
 
-::: {.proposition #prop-seven-slot-degree-eight-prym title="八次铅笔与刚性锚的剩余域" status="written-proof" proof="pf-seven-slot-degree-eight-prym" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437559337 and 7437549455" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-degree-eight-prym title="八次铅笔与刚性锚的剩余域" status="written-proof" proof="pf-seven-slot-degree-eight-prym" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.3.2, Degree-eight pencils and the residue fields of rigid anchors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在上述亏格九曲线 $B$ 上固定一个数域。将相差目标坐标变换的映射视为同一支，不经椭圆二覆盖 $p:B\to E'$ 的八次铅笔只有有限多支。除有限例外，八次闭点或者是 $p$ 的整纤维，或者是这些铅笔的纤维，或者是刚性闭点，其类落在某个无分歧商 $q_i:B\to C_i$ 的典范范数纤维的奇分量，即范数为 $K_{C_i}$、截面数为奇数的分量。
 
 若 $B$ 有有理锚，则保留 $z$ 的商 $q_1$ 的奇分量上有无穷多个刚性八次闭点。可选取一列，使两个缺边平方 $x^2,y^2$ 各自生成该点的八次剩余域，且每个剩余域的正规闭包都是与先前所有正规闭包的合成域线性无交的 $S_8$ 扩张。三个原扭转 $b=d=219$ 都满足有理锚条件。
 :::
 
 ::: {.proof #pf-seven-slot-degree-eight-prym}
-独立铅笔的两个截面在 $p$ 的一般二点纤维上独立。其推前秩二、次数零，故两截面的楔积处处非零，推前为 $\mathcal O^2$。于是截面数为二，线丛的范数固定。由 Mordell–Lang，无穷多个独立铅笔会在该范数纤维的 $W^1_8$ 中产生正维阿贝尔平移。其维数 $a$ 至少为四，而 Debarre–Fahlaoui 的界给 $2a+2\le8$。对不含完整二纤维的刚性除子，推前有子丛 $\mathcal O$ 和次数零商线丛，一般椭圆扭转无截面。于是 $W_8$ 中只能留下零维或四维平移。后者在 theta 除子的维数界上取等，分类定理给出亏格四的二次商或无分歧二覆盖的奇分量。已知 Klein 四元群的三个商亏格为 $1,5,5$，故只余两个奇分量。[八次闭点分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437559337) · [Ciliberto–Mendes Lopes–Pardini，定理 3.1](https://arxiv.org/abs/1307.4771)
+独立铅笔的两个截面在 $p$ 的一般二点纤维上独立。其推前秩二、次数零，故两截面的楔积处处非零，推前为 $\mathcal O^2$。于是截面数为二，线丛的范数固定。由 Mordell–Lang，无穷多个独立铅笔会在该范数纤维的 $W^1_8$ 中产生正维阿贝尔平移。它落在 $\operatorname{Nm}_p$ 的核中，核的单位分量同源于两个绝对单四维因子之积，故其维数 $a$ 至少为四，而 Debarre–Fahlaoui 的界给 $2a+2\le8$。若八次闭点 $D$ 有 $h^0(D)\ge2$，其完整线性系的基除子在 Galois 作用下不变，只能为空，故一般两截面给出以 $D$ 为纤维的八次铅笔；该铅笔若经 $p$，则 $D$ 是 $p$ 的整纤维。对不含完整二纤维的刚性除子，推前有子丛 $\mathcal O$ 和次数零商线丛，一般椭圆扭转无截面，故 $\mathcal O(D)+p^*J_{E'}$ 不包含于 $W_8$。Mordell–Lang 给出的阿贝尔平移因而不含椭圆因子，而 Debarre–Fahlaoui 的界给维数至多四，于是 $W_8$ 中只能留下零维或四维平移。后者在 theta 除子的维数界上取等，分类定理给出亏格四的二次商或无分歧二覆盖的奇分量。已知 Klein 四元群的三个商亏格为 $1,5,5$，故只余两个奇分量。[Debarre–Fahlaoui 的维数界](https://www.numdam.org/item/CM_1993__88_3_235_0/) · [Ciliberto–Mendes Lopes–Pardini，定理 3.1](https://arxiv.org/abs/1307.4771)
 
-令 $H$ 为 $g$ 的四个极点之和，每点计一次，则 $K_{C_1}=r_1^*H$。这四点在 $E'$ 上都由 $\mathbf Q(\sqrt{-1/b})$ 分裂。各选一个提升，其和在共轭下改变四次同一二挠点，故给有理类 $S$。$p^*S$ 有四个截面。若 $P$ 为有理锚，$s$ 为 $q_1$ 的对合，平移 $[P-sP]$ 切换到奇分量，否则有一次线丛沿无分歧二覆盖下沉，次数矛盾。奇分量是正秩绝对单 Prym 的平移，故有理点稠密。$\operatorname{Sym}^8B\to\operatorname{Sym}^8C_1$ 有限，典范线系维数为四，奇分量也四维且每类都有效。因此一般类仅有一个有效除子，其范数遍及一般典范截面。
+令 $H$ 为 $g$ 的四个极点之和，每点计一次，则 $K_{C_1}=r_1^*H$。这四点在 $E'$ 上都由 $\mathbf Q(\sqrt{-1/b})$ 分裂，因为在 $x$ 的极点 $D_1/x^2\to-1$，在 $x=\pm1$ 处 $D_1=-(a\mp c)^2\ne0$。各选一个提升，其和在共轭下改变四次同一二挠点，故给有理类 $S$，它在 $q_1$ 下的范数为 $r_1^*H=K_{C_1}$。由 $p_*\mathcal O_B=\mathcal O\oplus N^{-1}$ 且 $\deg N=8$，$p^*S$ 有四个截面，位于偶分量。若 $P$ 为有理锚，$s$ 为 $q_1$ 的对合，平移 $[P-sP]$ 切换到奇分量，否则有一次线丛沿无分歧二覆盖下沉，次数矛盾。奇分量是正秩绝对单 Prym 的平移，故有理点稠密。$\operatorname{Sym}^8B\to\operatorname{Sym}^8C_1$ 有限，典范线系维数为四，奇分量也四维且每类都有效。因此一般类仅有一个有效除子，其范数遍及一般典范截面。
 
-在一般典范超平面的八个交点上各选一个提升。单相切的超平面交换两对标号，十六标号的点关联簇不可约。沿生成树定号后，普通换位生成 $S_8$，传递性又迫使出现一次带号换位，故总单值群为 $(\mathbf Z/2)^7\rtimes S_8$。奇选择的稳定子在八点上是 $S_8$。可选相容的奇提升，使一个相切惯性仍作换位；换位的共轭生成全群，故奇分量上的正规覆盖没有非平凡无分歧子覆盖。在任何先前所得的合成域上，对同一稠密有理子群应用阿贝尔簇的整纤维定理，便得到下一项线性无交的正规闭包。曲线 $C_1$ 典范嵌入，具有相同 $x^2$ 或 $y^2$ 的点对只成一维族，通过每对的超平面余维二。因此可令两个平方的八个共轭值各自互异。[惯性与正规闭包](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437549455) · [Corvaja 等，定理 1.4](https://doi.org/10.1112/S0010437X22007746)
+在一般典范超平面的八个交点上各选一个提升。单相切的超平面交换两对标号，十六标号的点关联簇不可约。沿生成树定号后，普通换位生成 $S_8$，传递性又迫使出现一次带号换位。它与同顶点的普通换位相乘给出两对同时换号，其共轭给出全部偶数对内换号，故总单值群为 $(\mathbf Z/2)^7\rtimes S_8$。改变单个提升相当于用 $[P-sP]$ 平移，故两个轨道分属两个分量。奇选择的稳定子在八点上是 $S_8$。可选相容的奇提升，使一个相切惯性仍作换位；换位的共轭生成全群，故奇分量上的正规覆盖没有非平凡无分歧子覆盖。在任何先前所得的合成域上，对同一稠密有理子群应用阿贝尔簇的整纤维定理，便得到下一项线性无交的正规闭包。曲线 $C_1$ 典范嵌入，具有相同 $x^2$ 或 $y^2$ 的点对只成一维族，通过每对的超平面余维二。因此可令两个平方的八个共轭值各自互异。[Corvaja 等，定理 1.4](https://doi.org/10.1112/S0010437X22007746)
 :::
 
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
@@ -507,7 +507,7 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 :::
 
 ::: {.proof #pf-seven-slot-irrational-counts}
-一条有理直线使其所属组的五条边有理。另两线共轭，模 $59$ 的锥上检验保证其余十条边悉为无理。若三线都非有理，取锥的有理参数，同组五个读数都是四次有理函数。两个函数在不同共轭参数处相等，迫参数满足去掉对角因子的结式。十对函数的结式仅留下三类实二次例外，各使同一组中两条边有理，正交的其余两线各有次数四且其十条边全无理，给出 $26$ 个无理有向读数。其余情形每组至多一条有理边，至少有 $24$ 个无理有向读数。[结式与模剩余证据](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
+一条有理直线使其所属组的五条边有理。原锚的方向曲线没有有理点，故另两线不同为有理，而在一个二次域上共轭；模 $59$ 的锥上检验保证其余十条边悉为无理。若三线都非有理，取锥的有理参数，同组五个读数都是四次有理函数。两个函数在不同共轭参数处相等，迫参数满足去掉对角因子的结式。十对函数的结式仅留下三类实二次例外，各使同一组中两条边有理，正交的其余两线各有次数四且其十条边全无理，给出 $26$ 个无理有向读数。其余情形每组至多一条有理边，至少有 $24$ 个无理有向读数。[有理线、十个结式与三类例外：证明笔记](https://github.com/the-omega-institute/trureturing-experiments/blob/6fbf903710c16a0f15930f56ab65d291afaf4b18/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-irrational-counts.md) · [复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/6fbf903710c16a0f15930f56ab65d291afaf4b18/experiments/quantum-geometry/appendix-j-tight-frames/fixed-anchor-irrational-counts.py)
 
 在二覆盖 $W\to E_0$ 下，一个像点有理恰好使三根待补线之间的三个平方内积同时有理。二下降中代表有理点模二非零类的四次多项式没有实根，故其二覆盖在原点之上没有实点。相应有理点位于 $2E_0(\mathbf R)$ 以外，秩一于是给出两个实分量中的稠密性。此覆盖实局部可逆，提升后的每组恰有一条有理边，实现 $24$。要实现 $28$，取一条锚边的八次函数 $f$。其余函数均不属于 $\mathbf Q(f)$。同组由上述结式排除，异组若仅差分式线性换元，则两组的换线对合之积为保 $f$ 的三循环，与次数八矛盾。Hilbert 不可约定理与实弱逼近给出稠密的有理 $f$ 值，其纤维为单个八次闭点。避开有限个例外后，其余每个函数在该纤维上的值不全相同，由共轭传递性均无有理值。上面的固定二次域构造实现 $30$。[两个稠密族的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
 
