@@ -11,7 +11,7 @@ $$
 
 ### 单位带宽问题
 
-在 $[0,\ell]$ 上取非负的 $1$-Lipschitz 函数 $x,y$，且两端均为零。要求 $P'=x-y$、$P(0)=P(\ell)=0$ 与 $|P|\le1/2$。取下列数对的可行集合的闭包
+在任意长度 $\ell>0$ 的区间 $[0,\ell]$ 上取非负的 $1$-Lipschitz 函数 $x,y$，且两端均为零。要求 $P'=x-y$、$P(0)=P(\ell)=0$ 与 $|P|\le1/2$。取下列数对的可行集合的闭包
 $$
  (e,\mu)=\left(\ell^{-1}\int_0^\ell(x^2-y^2),\ \ell^{-1}\int_0^\ell x\right).
 $$
@@ -52,15 +52,15 @@ $$
 $$
  M(e)=\frac43 e+\frac34 e^2+O(e^3).
 $$
-因此当 $A^2\rho T\to\infty$ 时，分界为 $\kappa_c=128A\rho/9+9/(4AT)+O((AT\cdot A^2\rho T)^{-1})$。取归一化参数 $A=T=\rho=1$ 时，分界满足 $16.05<\kappa_c<16.49$。上界取 $b=541/1000$、共用回程高度 $c=47/500$。正相位完成后，两路亏量从 $b$ 同降到 $c$，随后保持 $y=c$，将 $x$ 降至零。继续保持 $y=c$，使剩余回程和反向斜坡合计补足单位面积。回程的平方损失为 $c+c^3/3$，整个周期时长为 $2(b+1)+c^{-1}-c$，单路质量为 $(b+1)^2$。居中接续和空闲时段给出该上界。复算核验两个严格不等式，并检验重复周期的精确时钟反算。
+因此当 $A^2\rho T\to\infty$ 时，分界为 $\kappa_c=128A\rho/9+9/(4AT)+O((AT\cdot A^2\rho T)^{-1})$。取归一化参数 $A=T=\rho=1$ 时，分界满足 $16.05<\kappa_c<16.49$。上界取 $b=541/1000$、共用回程高度 $c=47/500$。正相位完成后，两路亏量从 $b$ 同降到 $c$，随后保持 $y=c$，将 $x$ 降至零。继续保持 $y=c$，使剩余回程和反向斜坡合计补足单位面积。回程的平方损失为 $c+c^3/3$，整个周期时长为 $2(b+1)+c^{-1}-c$，单路质量为 $(b+1)^2$。居中接续和空闲时段给出该上界。[复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-bracket.py)用有理数核验两端的数值不等式。$2/e=16.05$ 时，上述下界 $j(2j+4/3)^2$ 大于 $\sqrt e/2$。$2/e=16.49$ 时，该周期居中并加入空闲后，质量率小于 $\sqrt e/2$。[时钟反算](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-clock.py)取 $A=T=1$、$\kappa=16.49$、$h=\Delta=v^3$，对 $v=10^{-8},10^{-10},10^{-12}$ 用有理区间和初等估计证明，重复居中后的该周期所得两条速度曲线精确满足长度、钟差与加速度约束，且 $T(V-v)/v^2<1/2$。本节到小参数分界一节链接的六个复算程序见[复算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control.md)。
 
 ### 分界的更紧上下界 {#ou-rh-waist-critical-clock-certified-bounds}
 
-对 $A=T=\rho=1$，分界满足 $16.41229<\kappa_c<16.4809$。两个端点均由有理数运算核验。下界同时利用可调的截断高度与正下限之下缺失的质量。
+对 $A=T=\rho=1$，分界满足 $16.41229<\kappa_c<16.4809$。两个端点处的数值不等式均由[有理数运算](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-bounds.py)核验。下界同时利用可调的截断高度与正下限之下缺失的质量。
 
 #### 下限与超水平截断
 
-固定 $B>0$ 和 $c>0$。在居中周期上写 $s=(x-c)_+$，并对 $s$ 作超水平截断，把舍弃分支的面积阈值由一改为 $B^2$。记结果为 $r_s$，令 $r=c+r_s$。设周期时长为 $\ell$，记 $j=\ell^{-1}\int(s-r_s)$、$k=\ell^{-1}\int(c-x)_+$ 和 $d=\ell^{-1}\sum_J d_J$，其中 $d_J$ 是截断证明中分配给平台 $J$ 的水平测度。则
+固定 $B>0$ 和 $c>0$。在居中周期上写 $s=(x-c)_+$，并按[尖锐带不等式的证明](appendix-a-native-rh-route-retiming.md#ou-rh-waist-acceleration-spatial-coefficient)中的做法对 $s$ 作超水平截断，把舍弃分支的面积阈值由一改为 $B^2$。记结果为 $r_s$，令 $r=c+r_s$。设周期时长为 $\ell$，记 $j=\ell^{-1}\int(s-r_s)$、$k=\ell^{-1}\int(c-x)_+$ 和 $d=\ell^{-1}\sum_J d_J$，其中 $d_J$ 是截断证明中分配给平台 $J$ 的水平测度。则
 $$
  \mu\ge j+2B d+B^2d^2/j+c-k,\qquad
  k\le c(1-2j/B-2d),\qquad
@@ -74,7 +74,7 @@ $$
  2-2\lambda B-2\eta c-2\lambda B^2 z,\quad
  c+\lambda-\eta+2u .
 $$
-这三个系数分别乘上非负的 $j,d,k$。核验下端点时取 $B=104463/100000$、$c=48548/10^6$、$z=39996/10^5$、$u=4367811/10^8$、$\lambda=[1-c(c+2u)]/[B+c+B^2z]$ 和 $\eta=c+\lambda+2u$。所得界对所有 $\mu\le\sqrt e/2$ 都严格小于 $e=200000/1641229$。核验上端点时用上一节的共用回程，取 $b=53583/10^5$、$c=9465/10^5$。其质量、增益、时长分别为 $m=(b+1)^2$、$G=2b+2/3-c-c^3/3$ 和 $L=2(b+1)-c+c^{-1}$。在 $e=20000/164809$ 处有 $G/L>e$ 和 $4em^2<G^2$。加上居中接续并用空闲时间调节周期比例，即可严格优于近静止上限。复算用精确分数核验全部不等式。
+这三个系数分别乘上非负的 $j,d,k$。核验下端点时取 $B=104463/100000$、$c=48548/10^6$、$z=39996/10^5$、$u=4367811/10^8$、$\lambda=[1-c(c+2u)]/[B+c+B^2z]$ 和 $\eta=c+\lambda+2u$。所得界对所有 $\mu\le\sqrt e/2$ 都严格小于 $e=200000/1641229$。核验上端点时用上一节的共用回程，取 $b=53583/10^5$、$c=9465/10^5$。其质量、增益、时长分别为 $m=(b+1)^2$、$G=2b+2/3-c-c^3/3$ 和 $L=2(b+1)-c+c^{-1}$。在 $e=20000/164809$ 处有 $G/L>e$ 和 $4em^2<G^2$。加上居中接续并用空闲时间调节周期比例，即可严格优于近静止上限。[复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-bounds.py)用精确分数核验上述全部数值不等式，并在五个具体周期上核对前面的三条估计。
 
 #### 有限状态证书
 
@@ -96,7 +96,7 @@ $$
 $$
 该界使用重复图环上的定长区块，适用于任意原始周期长度。取 $\delta=\tau^2$、$H\asymp\tau^{-1/2}$ 即得收敛。
 
-去掉高度界时，若 $\lambda>0$ 且某周期收益至少等于空闲收益，则由增益率至多为一可知 $\mu\le1/\lambda$。保持 $x-y$，把 $U=x+y$ 截至 $2R$。由 $|U'|+|(x-y)'|\le2$ 及 $|x-y|\le\sqrt2$，此操作保持非负与斜率界、降低质量。对 $U>2R$ 的部分与有界原函数分部积分，得到增益改变量至多为 $\mu/R$。故无高度界的支撑函数至多为 $C_{2R}+1/(\lambda R)$。每个图证书由此给出 $M(e)\ge[e-C_{2R}-1/(\lambda R)]/\lambda$。对凸函数 $M$ 在内部增益率选任一支撑斜率，取其正倒数为 $\lambda$，先细化网格再移去高度界，所得下界收敛到 $M(e)$。复算在一张粗网格图上核验了有理势函数证书。
+去掉高度界时，若 $\lambda>0$ 且某周期收益至少等于空闲收益，则由增益率至多为一可知 $\mu\le1/\lambda$。保持 $x-y$，把 $U=x+y$ 截至 $2R$。由 $|U'|+|(x-y)'|\le2$ 及 $|x-y|\le\sqrt2$，此操作保持非负与斜率界、降低质量。对 $U>2R$ 的部分与有界原函数分部积分，得到增益改变量至多为 $\mu/R$。故无高度界的支撑函数至多为 $C_{2R}+1/(\lambda R)$。每个图证书由此给出 $M(e)\ge[e-C_{2R}-1/(\lambda R)]/\lambda$。对凸函数 $M$ 在内部增益率选任一支撑斜率，取其正倒数为 $\lambda$，先细化网格再移去高度界，所得下界收敛到 $M(e)$。[复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-graph.py)取 $\delta=1/80$、$\tau=19/800$、$2R=5/2$ 与 $\lambda=9/4$，在 $418241$ 个顶点、$7524319$ 条边的图上逐边核验有理势函数证书，得到 $M(e)\ge(4/9)(e-37679/57600)$。该界只在 $e>37679/57600\approx0.654$ 时为正，处处弱于前面的 $4e/3$，更远弱于下节的精确前沿，只用来示范证书的格式。
 
 ### 周期控制的精确前沿 {#ou-rh-waist-critical-clock-exact-transition}
 
@@ -112,11 +112,11 @@ $$
  \kappa_c=\frac{2(3-c_*)}{c_*(c_*^2-3c_*+4)},\qquad
  73c_*^5-584c_*^4+1770c_*^3-2444c_*^2+1357c_*-108=0 .
 $$
-这里 $0.09465031532071563963<c_*<0.09465031532071563964$。由精确有理数代入得到 $16.48083314679054794<\kappa_c<16.48083314679054796$。
+这里 $0.09465031532071563963<c_*<0.09465031532071563964$。由[精确有理数代入](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-frontier.py)得到 $16.48083314679054794<\kappa_c<16.48083314679054796$。
 
 #### 最小化第二路亏量
 
-将原函数平移到条带 $0\le P\le1$。固定非负且为单位 Lipschitz 的周期第一路亏量 $x$，在带内的周期 $H^1$ 原函数上最小化 $\int(x-P')^2$。由 $H^1$ 弱紧性、在一周期上的一致紧性及下半连续性，最小点存在。置 $y=x-P'$。在 $P<1$ 处向上变分给出分布意义的 $y'\ge0$，在 $P>0$ 处向下变分给出 $y'\le0$。故 $y$ 在条带内部的每个区间上均为常值。接触下缘时，因 $P$ 在该点有局部最小值，两侧极限满足 $y_-\ge x\ge y_+$。$y$ 的局部单调性给出反向不等式，因此两极限均为 $x$。接触上缘时各符号反向，仍得到同一结论。于是 $y$ 连续且在接触处等于 $x$。在各间隙内它是常值，任意两点之间的首末接触点将 $x$ 的 Lipschitz 界传给 $y$。各常值等于非负的接触值，若整个周期都无接触，则等于 $x$ 的均值。因此替换后的 $y$ 非负，且在固定 $x$ 下减小 $\int y^2$，同时满足估计所用的约束。这里把周期视为圆周，替换后的 $y$ 可以从任意周期值开始。
+将原函数平移到条带 $0\le P\le1$。固定非负且为单位 Lipschitz 的周期第一路亏量 $x$，在带内的周期 $H^1$ 原函数上最小化 $\int(x-P')^2$。由 $H^1$ 弱紧性、在一周期上的一致紧性及下半连续性，最小点存在。置 $y=x-P'$。在 $P<1$ 处向上变分给出分布意义的 $y'\ge0$，在 $P>0$ 处向下变分给出 $y'\le0$。故 $y$ 在条带内部的每个区间上均为常值。接触下缘时，因 $P$ 在该点有局部最小值，两侧极限满足 $y_-\ge x\ge y_+$。$y$ 的局部单调性给出反向不等式，因此两极限均为 $x$。接触上缘时各符号反向，仍得到同一结论。于是 $y$ 连续且在接触处等于 $x$。在各间隙内它是常值，任意两点之间的首末接触点将 $x$ 的 Lipschitz 界传给 $y$。各常值等于非负的接触值，若整个周期都无接触，则等于 $x$ 的均值。因此替换后的 $y$ 非负，且在固定 $x$ 下不增大 $\int y^2$，同时满足估计所用的约束。这里把周期视为圆周，替换后的 $y$ 可以从任意周期值开始。
 
 #### 全局支撑界
 
@@ -141,7 +141,7 @@ $$
  =2\int\Psi(y)P'
  =2\left(\sum_{\text{向上}}\Psi(r)-\sum_{\text{向下}}\Psi(r)\right).
 $$
-两种全幅穿越次数相同且有限，因为每次都以有界导数走过单位带宽。同缘间隙对最后的积分贡献为零。合并各界后，每对全幅穿越至多贡献 $\sup(A-\Psi)+\sup(D+\Psi)$。
+两种全幅穿越在圆周上交替出现，故次数相同。每次都以有界导数走过单位带宽，故次数有限。同缘间隙对最后的积分贡献为零。合并各界后，每对全幅穿越至多贡献 $\sup(A-\Psi)+\sup(D+\Psi)$。
 
 在 $R$ 以内，$A-\Psi$ 是凹二次函数，极大点为 $(1-s)/\lambda-1=b$。超出 $R$ 后斜率为 $2\lambda(b-R)\le0$。在 $r\le1$ 时，$D+\Psi=-r-r^3/3+sr-s/r$ 严格凹，极大点为 $\sqrt{s}=c$。若 $R=b\ge1$，其在 $[1,R]$ 上的导数为 $-2-2\lambda+2\lambda r+2s\le-4\lambda<0$，超出 $R$ 后斜率恒定。若 $R=1$，超出一后的斜率为 $-2+2s<0$。两项极大值之和恰为 $G-\lambda m-sL=0$，故得到全局界 $e-\lambda\mu\le s$。共用回程的正负段均为估计中的单位斜率脉冲，接触斜坡也为单位斜率，因此达到等号。构造居中单元时，先用单路三角脉冲到下缘，再将两路亏量共同升至 $c$ 并重复周期。结束后反向降低两路亏量，并用相反的单路三角脉冲回到带中心。固定接续成本在取平均时消失，故 $M(G/L)=m/L$。
 
@@ -171,7 +171,7 @@ $$
  x=d_c-\frac12 d_c^2+\frac58 d_c^3+O(d_c^4),\qquad
  d_c=x+\frac12 x^2-\frac18 x^3+O(x^4).
 $$
-第一个映射在零点的导数为一，故逆映射在零点解析。再由 $AT\kappa_c=2/(1-d_c)$ 得到所列系数。该展开描述极限限速前沿的参数。
+第一个映射在零点的导数为一，故逆映射在零点解析。再由 $AT\kappa_c=2/(1-d_c)$ 得到所列系数。该展开描述极限限速前沿的参数。[复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c67bae9a177dc2f7357d60b09a539ad99697a3ee/experiments/ch39-omega-research/replay/rh-periodic-control/rh-periodic-control-asymptotics.py)核对两侧界与各展开系数。
 
 ### 固定直达读数的最优加性钟
 
