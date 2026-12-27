@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a834b050567f73d8ab69036c36c240fad84a3b74",
-  "pinned_at": "2026-12-27T21:44:28Z",
+  "pinned_at": "2026-12-27T22:31:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17300,6 +17300,32 @@
       "statement_id": "sha256:cb49af27635b694d75c18a93325830cb49379bb0887b3435590c62ad96383b56",
       "line": 328,
       "signature": "theorem refutes_two_exception_odd_floor : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima.grouped_integer_optimum_one_exception": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OneExceptionOptima.grouped_integer_optimum_one_exception",
+      "kind": "theorem",
+      "statement_id": "sha256:b58d9103987bbfd35aa7968cbe18eff34606574772637057a7d91919bb666ebb",
+      "line": 576,
+      "signature": "theorem grouped_integer_optimum_one_exception {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (vary : ∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) : let member",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima.grouped_real_optimum_one_exception": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionOptima",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OneExceptionOptima.grouped_real_optimum_one_exception",
+      "kind": "theorem",
+      "statement_id": "sha256:b58d9103987bbfd35aa7968cbe18eff34606574772637057a7d91919bb666ebb",
+      "line": 508,
+      "signature": "theorem grouped_real_optimum_one_exception {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (changes : ∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) : let member",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
