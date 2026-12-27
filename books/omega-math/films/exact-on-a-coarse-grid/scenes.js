@@ -5,8 +5,8 @@
      hook    fine slicing h → 0 with an O(h²) quadrature residue (the classical picture the chapter overturns, argued);
              a coarse two-triangle grid with nothing left over (argued, the chapter's thesis).
      fold    the heap law I [y, x, x] = y (definition def-ch09-heap-line-integral); the fold
-             I(x₀, …, x_{k+1}) = [x_{k+1}, x_k, I(x₀, …, x_k)] collapses to x_n, and in a group
-             (x₄x̄₃)(x₃x̄₂)(x₂x̄₁)(x₁x̄₀) = x₄x̄₀ (hand derivation, ARGUED) ..... sum_d0 (LEAN: for any vertex type
+             I(x₀, …, x_{k+1}) = [x_{k+1}, x_k, I(x₀, …, x_k)] collapses to x_n ..... chain_fold_eq_last (LEAN: every
+             heap), and in a group (x₄x̄₃)(x₃x̄₂)(x₂x̄₁)(x₁x̄₀) = x₄x̄₀ ..... chain_steps_telescope (LEAN: every group); sum_d0 (LEAN: for any vertex type
              and any commutative group, the chain sum of δ₀f is f(last) − f(first)); worked example
              f = 5, 1, 8, 3, 6: −4 + 7 − 5 + 3 = 1 = 6 − 5 (computed).
      glue    the four-vertex disk of example ex-ch09-coarse-two-plaquette-stokes with integer edge values
@@ -15,7 +15,8 @@
      order   the chapter's rational unit quaternions on the five edges; W₁ = (−1/2, 1/2, 1/2, −1/2),
              W̃₂ = (−12/125, −91/125, −12/125, −84/125), W₁W̃₂ = (31/250, −17/250, 7/10, 7/10) = Hol(∂Σ),
              W̃₂W₁ = (31/250, 7/10, −7/10, 17/250) ≠ Hol(∂Σ); the path test i(−k) = j versus i·k = −j
-             (all computed exactly in rationals on load; the peeling identity DCP = (DBP)(P⁻¹B⁻¹CP) is ARGUED).
+             (all computed exactly in rationals on load; the peeling identity DCP = (DBP)(P⁻¹B⁻¹CP)
+             ..... replace_middle_factor (LEAN: any four elements of any group).
      cone    δ₂δ₁ = 0 ..... d2_d1 (LEAN); the cone (H₂ b F)(x, y) = F(b, x, y) (definition def-ch09-cone-homotopy);
              δ₁(H₂ b F) + H₃ b (δ₂F) = F ..... d1_H2_add_H3_d2 (LEAN); closed ⇔ exact with witness H₂ b F
              ..... d2_eq_zero_iff (LEAN, empty axiom record in the lock). Worked example on the vertices 0…3 with
@@ -27,7 +28,7 @@
              the row |z₁| = 2, |z_m| = 2^(1/m) (every level outside the circle) is computed (angles schematic).
      ledger  the Volume III table of section 9.4 (argued: the book's synthesis), the M_Ω row marked MODEL.
 
-   On load, FILM.init checks DATA.lean against the five theorems and re-derives every number shown on screen by an
+   On load, FILM.init checks DATA.lean against the eight theorems and re-derives every number shown on screen by an
    independent route; any disagreement goes to window.FILM_ERRORS, which stops the render. */
 'use strict';
 
@@ -35,7 +36,11 @@
 /*                             exact quantities                             */
 /* ======================================================================= */
 const EC_SX = 'D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.';
+const EC_HP = 'D5/S3/Algebra/Heap/';
 const EC_LEAN = {
+  chain_fold_eq_last: [EC_HP + 'ReflectionAndFolding.chain_fold_eq_last', 'chain_fold_eq_last'],
+  chain_steps_telescope: [EC_HP + 'ReflectionAndFolding.chain_steps_telescope', 'chain_steps_telescope'],
+  replace_middle_factor: [EC_HP + 'OrderedCoarseGraining.replace_middle_factor', 'replace_middle_factor'],
   sum_d0: [EC_SX + 'sum_d0', 'sum_d0'],
   d2_d1: [EC_SX + 'd2_d1', 'd2_d1'],
   d1_H2_add_H3_d2: [EC_SX + 'd1_H2_add_H3_d2', 'd1_H2_add_H3_d2'],
@@ -303,7 +308,7 @@ const FD_P = [[210, 650], [350, 450], [510, 610], [670, 410], [830, 570]];
 SCENES.fold = S => {
   const a = ecFade(S), u = S.u;
   if (a <= 0) return;
-  badgeQ(S, [[0, null, 'argued'], [3, 'Lean checks', 'lean']]);
+  badgeQ(S, [[0, null, 'argued'], [2, 'its final point', 'lean']]);
   /* line 0: law I */
   const la = a * at(S, 0, 0.6);
   panel(140, 190, 780, 150, la, C.argued, 'HEAP LAW I · 流群法则 I');
@@ -344,7 +349,8 @@ SCENES.fold = S => {
     }
     const ga = ra * fade * Q(S, 2, 'a cancelling pair', 0.6);
     rich([['(x₄x̄₃)(x₃x̄₂)(x₂x̄₁)(x₁x̄₀) = ', C.white], ['x₄x̄₀', C.now]], 1010, 560, { size: 28, a: ga });
-    tierTag(1560, 300, 'BY HAND · 手工推导', C.argued, ga, 17);
+    leanTag(1500, 262, 'chain_fold_eq_last', ra * fade * Q(S, 2, 'its final point', 0.5), { size: 16 });
+    leanTag(1500, 296, 'chain_steps_telescope', ra * fade * Q(S, 2, 'its final point', 0.5), { size: 16 });
     stamp('= FINAL POINT', 1390, 470, Q(S, 2, 'its final point', 0.5) * (1 - Q(S, 3, 'commutative group', 0.4)), C.now, 34, -0.05);
   }
   /* line 3: Lean, the abelian telescope */
@@ -467,7 +473,8 @@ SCENES.order = S => {
       rich([['U₀₁ = U₁₂ = U₃₀ = 1, U₂₃ = j, U₁₃ = i:  Hol = j', C.white]], 925, 708, { size: 23, a: ba });
       rich([['via 0→1:  i · (−k) = ', C.white], ['j', C.now], ['  ✓', C.now]], 925, 752, { size: 25, a: ba });
       rich([['via 0→3→1:  i · k = ', C.white], ['−j', C.mag], ['  ✗', C.mag]], 1365, 752, { size: 25, a: a * Q(S, 3, 'j turns into minus j', 0.5) });
-      tierTag(925, 808, 'computed · peeling identity DCP = (DBP)(P⁻¹B⁻¹CP): BY HAND · 手工推导', C.argued, ba, 16);
+      txt('any group · 任意群:  DCP = (DBP)(P⁻¹B⁻¹CP)', 925, 804, { size: 20, fam: F.zh, w: 700, c: C.white, a: ba });
+      leanTag(1385, 804, 'replace_middle_factor', ba, { size: 18 });
     }
   }
 };
@@ -626,8 +633,8 @@ SCENES.ledger = S => {
 /*                               scene 8 · close                              */
 /* ======================================================================= */
 SCENES.close = S => {
-  badgeQ(S, [[0, null, 'lean']]);
-  closingCard(S, { from: 0.1, y: 290 });
+  /* no status banner here: the card's eight LEAN ✓ rows need the room under the HUD */
+  closingCard(S, { from: 0.1, y: 205 });
 };
 
 /* ======================================================================= */

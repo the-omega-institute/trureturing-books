@@ -86,6 +86,24 @@
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_secant_discrepancy"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_chi1_eigenvalue"
         }
       ]
     },
@@ -240,13 +258,28 @@
           "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.cayley_unique_at"
         },
         {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.cos_two_atan_eq_cayley"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.sin_two_atan_eq_cayley"
+        },
+        {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.machin_rational_chain"
+        },
+        {
+          "gid": "D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
         },
         {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_H2_add_H3_d2"
+        },
+        {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.even_chebyshev"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.evenChar_product_sum"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min"
@@ -316,13 +349,13 @@
       ],
       "lean": [
         {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape"
+          "gid": "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.prime_escape_iff_prod_pos"
         },
         {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant"
+          "gid": "D5/S3/Arith/ContinuedFractions/CoefficientMatrices.list_product"
         },
         {
-          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+          "gid": "D5/S3/Arith/EuclideanDivision/EscapeAndDepth.quarter_depth_le_iff"
         },
         {
           "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
@@ -415,13 +448,13 @@
           "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq"
         },
         {
-          "gid": "D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff"
+          "gid": "D5/S3/Algebra/AxisAffineMaps/IdempotentCriterion.idempotent_iff"
         },
         {
-          "gid": "D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff"
+          "gid": "D5/S3/Algebra/AxisAffineMaps/IdempotentCounts.total_count_iff"
         },
         {
-          "gid": "D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"
+          "gid": "D5/S3/Arith/EuclideanDivision/CongruenceSystems.finite_gluing"
         },
         {
           "gid": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates"
@@ -430,13 +463,13 @@
           "gid": "D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff"
         },
         {
-          "gid": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact"
+          "gid": "D5/S3/HomologicalAlgebra/SurfaceCurl/BipyramidCohomology.kernels_and_ranges"
         },
         {
           "gid": "D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces"
         },
         {
-          "gid": "D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment"
+          "gid": "D5/S3/Algebra/CommutativeAlgebra/SemiringJetSubstitution.increment_substitution"
         }
       ]
     }

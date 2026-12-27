@@ -17,8 +17,8 @@
               krylov-growth-and-stability). "Only new cycles still move the clock" is the chapter's remark after the
               theorem, about its model (ARGUED).
      canvas   the static holographic canvas and the legless ternion sphere with rational yaw u (§17.2, MODEL;
-              the contour picture is schematic) ..... ReversibleQram.correctness (LEAN; thm-om-ch17-reversible-qram),
-              clean case query n D (a, clean n true, r) = (a, clean n true, r + D a) and the one-hot leaf routing;
+              the contour picture is schematic) ..... GroupValuedQuery.query_effect (LEAN; thm-om-ch17-reversible-
+              qram, part 3), clean case query n D (a, clean n true, r) = (a, clean n true, r + D a);
               the depth-2 table D = (3, 1, 4, 1), address a = 10₂ and register r = 0 are a sample instance, its
               readout 4 computed here.
      split    the memory split κ_time + κ_space = 1 and the rational Lorentz parametrisation v = 2u/(1+u²),
@@ -41,7 +41,7 @@
 const OU_LEAN = {
   growth: ['D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound', 'observable_krylov_strict_growth_bound'],
   stable: ['D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently', 'observable_krylov_once_stable_permanently'],
-  qram: ['D5/S3/Quantum/Routing/ReversibleQram.correctness', 'correctness']
+  qram: ['D5/S3/Quantum/Routing/GroupValuedQuery.query_effect', 'query_effect']
 };
 /* rationals as [n, d], d > 0, reduced */
 const ouG = (a, b) => (b ? ouG(b, a % b) : Math.abs(a));
@@ -509,7 +509,7 @@ SCENES.canvas = S => {
   ouRich([['query(a, clean, r = ', C.white], [`${OU_R}`, C.white], [')  =  (a, clean, ', C.white], [`${OU_R} + D a = ${OU_R + OU_READ}`, C.now], [')', C.white]], 920, 668, { size: 25, a: Q(S, 4, 'adds D of a', 0.6) * qa });
   txt('table D, address a, workspace: unchanged · 表、地址、工作区不变', 920, 704, { size: 19, fam: F.zh, w: 700, c: C.white, a: Q(S, 4, 'changes nothing else', 0.6) * qa });
   txt('sample table · computed here · 样例表，屏幕计算', 1770, 238 + 0, { size: 15, fam: F.zh, w: 700, align: 'right', c: C.cyan, a: tab });
-  ouLean(920, 742, 'qram', la, { size: 18, text: 'ReversibleQram.correctness' });
+  ouLean(920, 742, 'qram', la, { size: 18, text: 'GroupValuedQuery.query_effect' });
 };
 
 /* ======================================================================= */
@@ -621,7 +621,7 @@ SCENES.tiers = S => {
   const la = a * at(S, 0, 0.6);
   ouLean(170, 580, 'growth', la, { size: 15, text: 'observable_krylov_strict_growth_bound' });
   ouLean(170, 620, 'stable', la, { size: 15, text: 'observable_krylov_once_stable_permanently' });
-  ouLean(170, 660, 'qram', la, { size: 15, text: 'ReversibleQram.correctness' });
+  ouLean(170, 660, 'qram', la, { size: 15, text: 'GroupValuedQuery.query_effect' });
   txt('every number in this film is computed here · 片中数值均为屏幕计算', W / 2, 800, { size: 20, fam: F.zh, w: 700, align: 'center', c: C.cyan, a: a * at(S, 2, 0.6, 1.0) });
 };
 

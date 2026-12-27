@@ -17,7 +17,7 @@
     "en"
   ],
   "lean": [
-    "D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula",
+    "D5/S3/Factorization/PrimeExponents/RatioProductFormula.product_is_one_iff_list_covers",
     "D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence",
     "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five",
     "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one",

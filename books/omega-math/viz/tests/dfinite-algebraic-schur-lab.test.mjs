@@ -25,9 +25,14 @@ const [JET, CONE, SHELL, QUAD] = Object.keys(CARDS);
 const GIDS = [
   'D5/S3/Quantum/AURICOmega/OmegaJetCalculus.cos_sq_add_sin_sq',
   'D5/S3/Quantum/AURICOmega/OmegaJetCalculus.cayley_unique_at',
+  'D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.cos_two_atan_eq_cayley',
+  'D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.sin_two_atan_eq_cayley',
   'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.machin_rational_chain',
+  'D5/S3/Analysis/IntervalStreams/MachinEnclosure.machin_width',
   'D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff',
+  'D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_H2_add_H3_d2',
   'D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.even_chebyshev',
+  'D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.evenChar_product_sum',
   'D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_min'
 ];
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -302,11 +307,11 @@ check('opens on the Cayley card, parked at its still N = 12', s.preset === JET &
 const declared = await page.evaluate(() => [...document.querySelectorAll('[data-preset]')].map((b) => [b.dataset.preset, b.dataset.still]));
 check('four cards with the brief’s ids, each declares its still', JSON.stringify(declared) === JSON.stringify(Object.entries(CARDS).map(([id, c]) => [id, String(c.still)])), JSON.stringify(declared));
 const green = await page.$$eval('#basis .lean:not(.num):not(.model):not(.argued):not(.open):not(.frozen) a[data-lean-gid]', (as) => as.map((a) => a.dataset.leanGid));
-check('six green boxes, exactly the six theorems of the registry entry, in order', JSON.stringify(green) === JSON.stringify(GIDS), green.join(' | '));
+check('the green boxes cite exactly the eleven theorems of the registry entry, in order', JSON.stringify(green) === JSON.stringify(GIDS), green.join(' | '));
 {
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', BOOK, 'viz', 'visualizations.json'), 'utf8')),
     entry = registry.visualizations.find((v) => v.id === ID);
-  check('registry: the entry lists the six GIDs and chapters 8, 9, 10, 12', !!entry && JSON.stringify(entry.lean.map((x) => x.gid)) === JSON.stringify(GIDS) && JSON.stringify(entry.theory.map((t) => t.href.match(/ch(\d+)/)[1])) === '["08","09","10","12"]', JSON.stringify(entry && entry.theory.map((t) => t.href)));
+  check('registry: the entry lists the eleven GIDs and chapters 8, 9, 10, 12', !!entry && JSON.stringify(entry.lean.map((x) => x.gid)) === JSON.stringify(GIDS) && JSON.stringify(entry.theory.map((t) => t.href.match(/ch(\d+)/)[1])) === '["08","09","10","12"]', JSON.stringify(entry && entry.theory.map((t) => t.href)));
 }
 check('the theory drawer and the NUM box say: not a proof', (await page.textContent('#drawer .zh .lede')).includes('不是证明') && (await page.textContent('#drawer .en .lede')).includes('not a proof') && (await page.textContent('#basis .lean.num .en')).includes('not a proof'));
 

@@ -8,11 +8,12 @@
               grade by grade: LEAN mul_inv (thm-ch07-jet2-algebra-and-chain, part 2). The worked jet a = (2, 2, 1) and
               its inverse (1/2, −1/2, 1/4) are computed here. The chain rule (g∘f)' = g'f', (g∘f)'' = g''f'² + g'f''
               at zero inner shift: LEAN chain_rule (part 3); the example g = (1, 2, 3), f = (0, 1/2, 1/4) is computed.
-     shell    the arc microstep x(η) = x0(1 + ηv − ½η²‖v‖²) of def-ch07-arc-microstep and its unit norm mod η³ (the
-              chapter's hand derivation, argued); the real step t = 1/2 with ‖v‖ = 1 (flat 1 + t² = 5/4, arc
+     shell    the arc microstep x(η) = x0(1 + ηv − ½η²‖v‖²) of def-ch07-arc-microstep: the flat step's excess
+              η²‖v‖² (argued), the unit norm mod η³ and the agreement with the Cayley rotor of ½ηv: LEAN
+              arc_step_norm_one_iff and arc_step_cayley_iff; the real step t = 1/2 with ‖v‖ = 1 (flat 1 + t² = 5/4, arc
               1 + t⁴/4 = 65/64) is computed here; the past/present/future reading of the three grades is the
               chapter's MODEL reading (argued).
-     kappa    the fidelity kernel κ(x) = 1/(1 + x²): its jet from the closed-form inverse (hand derivation, argued);
+     kappa    the fidelity kernel κ(x) = 1/(1 + x²): its jet from the closed-form inverse: LEAN kappa_jet (part 1);
               the triple (1/2, −1/2, 1/4) at x = 1: LEAN kappa_jet_one (thm-ch07-fidelity-jet-and-secant, part 2);
               the four anchors of ex-ch07-fidelity-jet-table are computed here and compared with the table.
      secant   the exact secant discrepancy E(x, h) = h(3x² + 2xh − 1)/((1 + x²)²(1 + (x + h)²)): LEAN
@@ -33,6 +34,9 @@ const JT_P = 'D5/S3/Quantum/AURICOmega/';
 const JT_LEAN = {
   inv: JT_P + 'OmegaJetCalculus.mul_inv',
   chain: JT_P + 'OmegaJetCalculus.chain_rule',
+  arc: 'D5/S3/Calculus/QuaternionArcStep.arc_step_norm_one_iff',
+  cayley: 'D5/S3/Calculus/QuaternionArcStep.arc_step_cayley_iff',
+  jet: JT_P + 'OmegaJetCalculus.kappa_jet',
   one: JT_P + 'OmegaJetCalculus.kappa_jet_one',
   secant: JT_P + 'OmegaJetCalculus.kappa_secant_discrepancy',
   drift: JT_P + 'OmegaSphericalHaarMidpoint.alpha_sampling_norm_drift',
@@ -119,7 +123,7 @@ FILM.init.push(() => {
   const E = window.FILM_ERRORS;
   const check = (ok, m) => { if (!ok) E.push('a-symbol-whose-cube-vanishes film: ' + m); };
   /* 0. the cited theorems */
-  check((DATA.lean || []).length === 7, `film.json cites ${(DATA.lean || []).length} declarations, expected 7`);
+  check((DATA.lean || []).length === 10, `film.json cites ${(DATA.lean || []).length} declarations, expected 10`);
   for (const gid of Object.values(JT_LEAN)) { const r = leanCite(gid); check(r && r.kind === 'theorem', `${gid} is not a cited theorem`); }
   /* 1. η, η², η³ */
   check(jStr(ETA2) === '(0, 0, 1)' && jStr(ETA3) === '(0, 0, 0)', `eta powers ${jStr(ETA2)} ${jStr(ETA3)}`);
@@ -351,7 +355,7 @@ const SH = { cx: 510, cy: 560, R: 250 };
 const shP = (p, q) => [SH.cx + p * SH.R, SH.cy - q * SH.R];
 SCENES.shell = S => {
   const A = fadeScene(S);
-  badgeQ(S, [[0, null, 'argued'], [2, null, 'computed'], [3, null, 'argued']]);
+  badgeQ(S, [[0, null, 'argued'], [1, 'exactly one', 'lean'], [2, null, 'computed'], [3, null, 'argued']]);
   /* the circle through x0 in the plane of x0 and v (‖v‖ = 1), drawn to scale */
   ring(SH.cx, SH.cy, SH.R, C.cyan, A * 0.55, 2);
   dotC(SH.cx, SH.cy, 4, C.dim, A);
@@ -389,7 +393,9 @@ SCENES.shell = S => {
   const r1 = A * at(S, 1, 0.6, 0.2);
   M('x(η) = x₀(1 + ηv − ½η²‖v‖²)', 940, 350, 34, C.cyan, r1, { w: 700 });
   M('‖x(η)‖² ≡ 1   (mod η³)', 940, 410, 34, C.cyan, r1 * Q(S, 1, 'exactly one'));
-  txt('= the Cayley rotor of ½ηv (chapter 5) · hand derivation', 940, 452, { size: 18, fam: F.mono, w: 700, c: C.dim, a: r1 * Q(S, 1, 'modulo') });
+  leanChip(1390, 408, JT_LEAN.arc, r1 * Q(S, 1, 'exactly one'), 18);
+  txt('= the Cayley rotor of ½ηv (chapter 5)', 940, 452, { size: 18, fam: F.mono, w: 700, c: C.dim, a: r1 * Q(S, 1, 'modulo') });
+  leanChip(1390, 452, JT_LEAN.cayley, r1 * Q(S, 1, 'modulo'), 18);
   /* line 2: the real step t = 1/2; replaced by the causal table on line 3 */
   const r2 = A * win(S, 2, 0, 3, 0);
   if (r2 > 0.003) {
@@ -440,7 +446,7 @@ function kplot(V, a) {
 const KV = { x0: -0.75, x1: 2.5, px0: 150, px1: 960, k0: -0.1, k1: 1.15, py0: 790, py1: 200, kAxis: 0, ticks: [[0, '0'], [0.5, '1/2'], [1, '1'], [2, '2']] };
 SCENES.kappa = S => {
   const A = fadeScene(S);
-  badgeQ(S, [[0, null, 'computed'], [1, null, 'argued'], [2, 'Lean checks', 'lean'], [3, null, 'computed']]);
+  badgeQ(S, [[0, null, 'computed'], [1, 'gives the exact triple', 'lean'], [3, null, 'computed']]);
   const pa = A * at(S, 0, 0.6, 0.1);
   const T = kplot(KV, pa);
   /* the anchor: 1 until line 3, then to 0 and to 2 */
@@ -465,7 +471,8 @@ SCENES.kappa = S => {
     M('1 + (x₀ + η)² = (1 + x₀², 2x₀, 1)', 1050, 345, 28, C.white, fa);
     const rows = [['η⁰', '1/(1 + x₀²)'], ['η¹', '−2x₀/(1 + x₀²)²'], ['η²', '(3x₀² − 1)/(1 + x₀²)³']];
     rows.forEach(([g, s], i) => { const q = fa * at(S, 1, 0.5, 1.2 + 0.5 * i); M(g, 1050, 410 + i * 56, 26, C.dim, q); M(s, 1130, 410 + i * 56, 30, C.cyan, q); });
-    txt('a₁² − a₀a₂ = 3x₀² − 1 · hand derivation', 1050, 560, { size: 18, fam: F.mono, w: 700, c: C.dim, a: fa * at(S, 1, 0.5, 2.6) });
+    txt('a₁² − a₀a₂ = 3x₀² − 1', 1050, 566, { size: 18, fam: F.mono, w: 700, c: C.dim, a: fa * at(S, 1, 0.5, 2.6) });
+    leanChip(1390, 566, JT_LEAN.jet, fa * Q(S, 1, 'gives the exact triple'), 20);
   }
   /* line 3: the chapter's four anchors */
   const ta = A * at(S, 3, 0.6, 0);
@@ -660,8 +667,8 @@ SCENES.halves = S => {
 /*                                 scene 8 · close                           */
 /* ======================================================================= */
 SCENES.close = S => {
-  badgeQ(S, [[0, null, 'lean']]);
-  closingCard(S, { from: 0.1, y: 255 });
+  /* no status banner here: the card's ten LEAN ✓ rows need the room under the HUD */
+  closingCard(S, { from: 0.1, y: 140 });
 };
 
 /* ======================================================================= */
