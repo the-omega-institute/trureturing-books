@@ -565,9 +565,9 @@ Put $\delta_j=(L'_j-L_j)/M$ and impose the deterministic budget $\delta_1^2/t+\s
 
 $$
 \begin{aligned}
-B&=A^{-1},\
-K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\
-F&=K_t c,\
+B&=A^{-1},\\
+K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\\
+F&=K_t c,\\
 N&=F-K_te_xF_x/(K_t)_{xx}.
 \end{aligned}
 $$

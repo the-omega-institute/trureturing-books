@@ -160,8 +160,7 @@ $d=2$ 时，用平面见证及阈值单调性。$d\ge3$ 时，以正则单纯形
 
 ## E.8.1.11.4 全指数实 $\ell_p$ 与 $L_p[0,1]$
 
-对实数 $p>1$，记阈值 $
-ho_p=2^{1/\min(p,p/(p-1))}$，并以 $p$ 对应的非负扩展实数指数 $\operatorname{ofReal}(p)\ge1$ 赋予有限坐标空间实 $\ell_p$ 范数。这里 $\ell_p(D)$ 的坐标类型为 $D$，$L_p[0,1]$ 是相对于限制在闭区间 $[0,1]$ 上的勒贝格测度、取实值并按几乎处处相等取商的空间。定理所用的指数证明均由各自的 $p$ 假设得到。
+对实数 $p>1$，记阈值 $\rho_p=2^{1/\min(p,p/(p-1))}$，并以 $p$ 对应的非负扩展实数指数 $\operatorname{ofReal}(p)\ge1$ 赋予有限坐标空间实 $\ell_p$ 范数。这里 $\ell_p(D)$ 的坐标类型为 $D$，$L_p[0,1]$ 是相对于限制在闭区间 $[0,1]$ 上的勒贝格测度、取实值并按几乎处处相等取商的空间。定理所用的指数证明均由各自的 $p$ 假设得到。
 
 ::: {.theorem #thm-appe-pinned-lp-signed-pair title="指数 $p\ge2$ 的带符号点对见证" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.lp_signed_pair_pinned_crossing"}
 对每个实数 $p\ge2$，以该假设推出的 $\operatorname{ofReal}(p)\ge1$ 赋予坐标空间范数结构。存在类型 $D$（Lean 的 Type）及其有限枚举（Fintype），使 $\mathcal C(\ell_p(D),\rho_p)$。

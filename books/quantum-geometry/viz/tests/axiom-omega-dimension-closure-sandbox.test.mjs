@@ -43,6 +43,10 @@ const GIDS = [
   'D5/S3/FiniteGroups/GroupAlgebra/CharacterKernelRank.finrank_span_sum_character_kernel',
   'D5/S3/Quantum/Analysis/CompactGroups/UnitaryRepresentationKernel.exists_unitaryRep_ker_subset',
   'D5/S3/Quantum/Analysis/CompactGroups/ContinuousKernelCompact.exists_isCompactOperator_kernel',
+  'D5/S3/Quantum/Analysis/CompactGroups/MatrixCoefficientDensity.dense_span_unitary_coefficients',
+  'D5/S3/Quantum/Analysis/CompactGroups/SchurOrthogonality.integral_dual_mul_dual_inv_eq_zero',
+  'D5/S3/Quantum/Analysis/CompactGroups/SchurOrthogonality.integral_dual_mul_dual_inv_self',
+  'D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_iff',
   'D5/S3/ConceptDynamics/ObservationTopology/PartitionTopologyKernel.partition_inseparable_iff_kernel',
   'D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization',
   'D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight',
@@ -55,17 +59,21 @@ const GIDS = [
   'D5/S3/Combinatorics/Graph/PlanarMatching/RotationBoundary.face_cycle_exact',
   'D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness'
 ];
-/* frozen theorems the text of §39.1 links inline but cites by no theorem environment: neutral FROZEN boxes, not in
-   the registry's lean list; they follow the compact-group box in the evidence panel */
-const FROZEN = [
+/* the green GIDs a theorem environment of §39.7 cites; §39.1 links them inline */
+const CITED_IN_SPHERICAL = [
   'D5/S3/Quantum/Analysis/CompactGroups/MatrixCoefficientDensity.dense_span_unitary_coefficients',
   'D5/S3/Quantum/Analysis/CompactGroups/SchurOrthogonality.integral_dual_mul_dual_inv_eq_zero',
   'D5/S3/Quantum/Analysis/CompactGroups/SchurOrthogonality.integral_dual_mul_dual_inv_self',
+  'D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_iff'
+];
+const SPHERICAL = 'ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md';
+/* frozen theorems §39.1 links inline but no theorem environment cites: a neutral FROZEN box, not in the registry's
+   lean list; it follows the box of the positivity criterion in the evidence panel */
+const FROZEN = [
   'D5/S3/FiniteGroups/GroupAlgebra/PositiveDefiniteClassFunction.exists_sum_character_of_finiteDimensional',
-  'D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_iff',
   'D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_of_nonneg'
 ];
-const FROZEN_AFTER = GIDS.indexOf('D5/S3/Quantum/Analysis/CompactGroups/ContinuousKernelCompact.exists_isCompactOperator_kernel') + 1;
+const FROZEN_AFTER = GIDS.indexOf('D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_iff') + 1;
 const CITED = [...GIDS.slice(0, FROZEN_AFTER), ...FROZEN, ...GIDS.slice(FROZEN_AFTER)];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const near = (a, b, tol = 1e-9) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= tol;
@@ -318,12 +326,17 @@ check(
 );
 const lock = readLock();
 check('every cited GID is a frozen theorem of the lock', GIDS.every((g) => lock.declarations[g] && lock.declarations[g].kind === 'theorem'));
-const chapterText = ['zh', 'en'].map((l) => fs.readFileSync(path.join(ROOT, 'books', BOOK, l, THEORY.split('#')[0].replace(/\.html$/, '.md')), 'utf8'));
+const editions = (file) => ['zh', 'en'].map((l) => fs.readFileSync(path.join(ROOT, 'books', BOOK, l, file), 'utf8'));
+const chapterText = editions(THEORY.split('#')[0].replace(/\.html$/, '.md'));
+const sphericalText = editions(SPHERICAL);
 const reEsc = (g) => g.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-check('every green GID is cited by a theorem environment of §39.1 (zh, en)', GIDS.every((g) => chapterText.every((t) => new RegExp('lean="[^"]*' + reEsc(g) + '[,"]').test(t))));
+const inEnvironment = (t, g) => new RegExp('lean="[^"]*' + reEsc(g) + '[,"]').test(t);
+check('every other green GID is cited by a theorem environment of §39.1 (zh, en)', GIDS.filter((g) => !CITED_IN_SPHERICAL.includes(g)).every((g) => chapterText.every((t) => inEnvironment(t, g))));
+check('the Peter–Weyl, Schur and positivity GIDs are cited by a theorem environment of §39.7 and linked inline by §39.1 (zh, en)',
+  CITED_IN_SPHERICAL.every((g) => GIDS.includes(g) && sphericalText.every((t) => inEnvironment(t, g)) && chapterText.every((t) => t.includes('](lean:' + g + ')'))));
 check('every FROZEN GID is a frozen theorem of the lock', FROZEN.every((g) => lock.declarations[g] && lock.declarations[g].kind === 'theorem'));
-check('every FROZEN GID is linked inline by §39.1 and cited by none of its theorem environments (zh, en)',
-  FROZEN.every((g) => chapterText.every((t) => t.includes('](lean:' + g + ')') && !new RegExp('lean="[^"]*' + reEsc(g) + '[,"]').test(t))));
+check('every FROZEN GID is linked inline by §39.1 and cited by no theorem environment of §39.1 or §39.7 (zh, en)',
+  FROZEN.every((g) => chapterText.every((t) => t.includes('](lean:' + g + ')') && !inEnvironment(t, g)) && sphericalText.every((t) => !inEnvironment(t, g))));
 check('the FROZEN GIDs are not in the registry entry', !!entry && FROZEN.every((g) => !entry.lean.some((x) => x.gid === g)));
 check('the evidence panel has argued, model and numerical boxes', ['lean argued', 'lean model', 'lean num'].every((c) => sources['index.html'].includes(`class="${c}"`)));
 check('the probe exposes state, calc and presets', /window\.AXIOM_OMEGA_DEBUG = Object\.freeze\(\{[\s\S]*get state\(\)[\s\S]*calc,[\s\S]*presets:/.test(sources['main.js']));

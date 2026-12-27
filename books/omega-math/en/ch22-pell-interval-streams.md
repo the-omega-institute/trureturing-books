@@ -122,6 +122,14 @@ From condition 3 to condition 2: now $c=Db^2-a^2$ and all denominators are posit
 
 Condition 3 does not mention $n$, so if one stage holds, every stage holds. The Pell machine has $D=2,\ a=b=1$, and the condition is $1<2$. Read off the chain of inequalities at stage $n$: $I_{2n}=[x_{2n},x_{2n+1}]$, $I_{2n+1}=[x_{2n+2},x_{2n+1}]$ and $I_{2n+2}=[x_{2n+2},x_{2n+3}]$. Each strictly contains the next, every left endpoint has square below $2$, and every right endpoint has square above $2$. The same conclusion holds for any $D\ge2$ with $a=b=1$. When the condition fails, this strict squeeze fails with it. For example, $D=2,\ a=2,\ b=1$ gives $2,\ 3/2,\ 10/7,\dots$, all on the same side of $\sqrt2$.
 
+Advance $k$ and watch the two ends move inward in turn.
+
+::: {.viz src="omega-word-stream-lab" preset="pell-squeeze" height="520"}
+**Each step replaces one end, left and right in turn, with $\sqrt2$ always between them.** The top row is the current interval $I_k$, and the rows below are the next few levels. Cyan ends have square below $2$, magenta ends have square above $2$, and the amber ring marks the end replaced at this step. Here $k=5$ and the interval is $[239/169,\,99/70]$, of width $1/11830$. The view is magnified afresh at every step, so the funnel always looks the same size (`NUM`, [@thm-om-appd-pell-norm], [@thm-om-appd-pell-nesting]).
+:::
+
+The [contracting-tunnel card](https://books.trureturing.org/quantum-geometry/viz/closed-4096-math-pillars-reconstruction-sandbox/?preset=throat42-pell-sqrt2-contraction-stream&lang=en) of §38.59 in the companion volume does not rescale. It sets the eight levels from $k=0$ to $7$ on a logarithmic scale, as a tunnel that keeps narrowing.
+
 What remains is the speed of the contraction. The denominator of the width is $q_kq_{k+1}$, and it is caught between two geometric sequences.
 
 ::: {.theorem #thm-om-appd-pell-width-bounds title="Two-Sided Geometric Bounds for Products of Consecutive Denominators, with Equality Cases" lean="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.sharp_denominator_modulus D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.denominator_product_upper_bound"}
@@ -169,6 +177,12 @@ The upper bound is an equality at $k=0,1$ and the lower bound at $k=1,2$, so for
 Each step moves only one endpoint. After two steps both ends have moved inward, so $I_{k+2}$ lies in the open interior of $I_k$.
 
 Within the rationals, these intervals end up trapping nothing at all. Suppose $r=m/n$ ($n\ge1$) belonged to every $I_k$. Then $r^2$ and $2$ would both lie between the squares of the endpoints of $I_k$. Both endpoints are at most $3/2$, so $\lvert r^2-2\rvert\le3/(2\cdot5^k)$, while $m^2\ne2n^2$ forces $\lvert r^2-2\rvert\ge1/n^2$. These are incompatible as soon as $2\cdot5^k>3n^2$ (`ARGUED`). Every fraction is expelled at a depth that can be computed in advance. So $\sqrt2$ is no rational number hiding somewhere; it is the reading delivered by this chain of contractions itself.
+
+The film below starts from $(1,1)$ and ties the alternating sign, the trap and the contraction into one line, then returns to general $D,a,b$.
+
+::: {.film src="squeezing-root-two"}
+**Two whole numbers, two additions per step, one endpoint replaced at a time.** The difference $p^2-2q^2$ bounces between $-1$ and $+1$; fractions whose square is below $2$ are cyan, those above are magenta (computed on screen), and the green panel states [@thm-om-appd-pell-norm]. Four intervals are then magnified row by row to the same width, with an amber ring on the endpoint just replaced ([@thm-om-appd-pell-nesting]). The widths $1/2,1/10,1/60,1/348,1/2030$ are drawn as bars to one scale and fall below $1/1000$ at $k=4$ ([@thm-om-appd-pell-width-bounds]). Three number lines at the end compare $1+\sqrt2$, $1+\sqrt3$ and $2+\sqrt2$: the first two alternate around their targets, the last stays on one side.
+:::
 
 ## 22.3 From One Machine to a Class of Machines {#sec-om-appd-stream-class}
 

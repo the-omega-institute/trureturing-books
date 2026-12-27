@@ -26,7 +26,7 @@ Among possible single lengths $l<L_{\rm D}$ the quantity $(L_{\rm D}-l)^2/(\math
 
 Use the retained waist waypoint $P$ for the single route. Its first leg is identical to the first double leg. Let $h$ be the repaired middle length, and let $a_{\rm D},a_{\rm S}$ be the two terminal lengths. Then
 $$
-h\sim\lambda\beta,qquad \ell=a_{\rm S}-a_{\rm D}
+h\sim\lambda\beta,\qquad \ell=a_{\rm S}-a_{\rm D}
 \sim\frac{\lambda^2\beta^2}{2\mu\alpha}>0.
 $$
 For the latter formula, on a long section of span $a\sim\alpha$ with endpoint latitudes $w_0,W=O(\beta)$, the graph bounds give $w'=(W-w_0)/a+O(\alpha\beta)$ with zero mean slope error. Expanding and integrating the length density $\sqrt{F(w)^2+\lambda^2(w')^2}$ gives $\mu a+\lambda^2(W-w_0)^2/(2\mu a)+O(\alpha\beta^2+\beta^4/\alpha^3)$. The single terminal leg climbs from zero to $W\sim\beta$. The repaired double terminal leg starts within $O(\alpha^2\beta)$ of $W$ and its angular span differs from the single span by only $O(\alpha\beta^2)$. Subtraction gives the stated positive excess.

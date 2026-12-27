@@ -65,6 +65,12 @@ Take resolution $M = 12$, corresponding to the precision contract $\varepsilon_{
 The slope gap controls direct comparisons of slopes. With the [fixed-reference fidelity from Chapter 2](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread), $\kappa(t)=1/(1+t^2)$, suppose both slopes and readings are reduced fractions in $[0,1]$ with denominator at most $M$. Two slopes share a reading when their closed error intervals contain the same allowed fraction. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At error radius $1/10$, their intervals meet at $9/10$. The allowed readings are $0,1/2,1$. The pair first shares the reading $1$ at radius $1/5$.
 :::
 
+The step that composes $[1:2]$ with $[2:5]$ can be tried by hand. Stop the horizon at $M=3$, then see how far it must rise to hold $[9:8]$.
+
+::: {.viz src="omega-word-stream-lab" preset="finite-horizon" height="520"}
+**The points inside a horizon can always be counted, and $M$ rises when they run out.** Each cyan point is a coprime integer pair $[P:Q]$, with $P$ across and $Q$ up. The amber frame is the horizon of height at most $M$ ([@def-ch01-observer-precision], `MODEL`). Here $M=9$, the frame holds $112$ points, and the product $[1:2]\odot[2:5]=[9:8]$ has just entered. For smaller $M$ it is a magenta point outside the frame (`NUM`).
+:::
+
 ::: {.example #ex-ch01-capped-fidelity-ambiguity title="Ambiguity in Fidelity Readings at Small Error (NUM)"}
 Take $M=\lceil(2^{25}+7/16)^4\rceil$ and let $\rho_M$ be the first radius at which ambiguity occurs. Integer constraints and exhaustive exact search give the lower bound. Two explicit slopes and a shared reading give the upper bound.
 

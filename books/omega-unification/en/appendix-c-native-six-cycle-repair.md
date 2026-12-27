@@ -230,10 +230,10 @@ Work with the same eligible pairs as on the first cross-fiber interval, $\arcsin
 
 Here are the equations for both branches. Use raw payload norms $\sqrt{18}$ until the final division. Put $d=(79,6,17,36)$, $w_0=d/\sqrt{7862}$, and $g=10/\sqrt{7862}$. The zero-tilt active normals, oriented so that each has dot product ten with $d$, are
 $$
-\begin{split}
+\begin{aligned}
 n_0&=(-3,-3,5,5),&n_1&=(-2,4,0,4),&n_2&=(-1,-1,-5,5),\\
 n_3&=(0,-4,2,0),&n_4&=(0,8,2,-2),&n_5&=(2,-2,-8,0).
-\end{split}
+\end{aligned}
 $$
 For a recorded direction, the local raw gap of normal $n_i$ is
 $$

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//WORD · One Word, One Stream: Seven Finite Objects of Chapter 1 and the Continuation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//WORD · 一枚字、一条流：第 1 章与续编六章的七件有限对象</title>
+<meta name="description" content="七张卡，每张都是一件可以动手的有限对象：高度不超过 M 的有理射影点、两枚 12 位字的次序、一根轴上的十六个映射、模 2730 的五个余数环与进位、夹住 √2 的佩尔区间、八面体十二条棱的旋度，以及射流的第三个分量。 Seven cards, each a finite object to handle: rational projective points of height at most M, two 12-bit words in both orders, the sixteen maps of one axis, five residue rings modulo 2730 with their carry, the Pell intervals around √2, the curl of the twelve octahedron edges, and the third component of a jet.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="omega-word-stream-lab">
+<div class="app lab" id="app">
+<header class="top">
+  <div class="brand">
+    <a class="crumb" href="../"><span class="zh">◂ 第 1、19–24 章</span><span class="en">◂ Ch. 1, 19–24</span></a>
+    <h1 class="logo" data-text="OMEGA//WORD">OMEGA<span>//</span>WORD</h1>
+    <div class="tagline"><span class="zh">一枚字、一条流 · <em>手里的数据总是有限的，不够时再取一段。</em></span><span class="en">One word, one stream · <em>the data in hand is always finite, and more is taken only when needed.</em></span></div>
+  </div>
+  <div class="status"><span class="pill" id="keyPill"><span class="zh">读数</span><span class="en">Reading</span> <strong>—</strong></span><div class="langs" role="group" aria-label="Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div></div>
+</header>
+<aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+  <section class="panel sec">
+    <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">7</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" data-preset="finite-horizon" aria-pressed="false"><span class="code">01 / H ≤ M</span><span class="cn zh">数得清的视界</span><span class="cn en">A horizon you can count</span></button>
+      <button class="preset" data-preset="swap-two-words" aria-pressed="false"><span class="code">19 / KH ≠ HK</span><span class="cn zh">两枚字换次序</span><span class="cn en">Two words, two orders</span></button>
+      <button class="preset" data-preset="second-pass" aria-pressed="false"><span class="code">20 / P ⋆ P = P</span><span class="cn zh">第二遍不再动的五格</span><span class="cn en">Five maps with a quiet second pass</span></button>
+      <button class="preset" data-preset="five-rings-one-carry" aria-pressed="false"><span class="code">21 / ℤ/2730</span><span class="cn zh">五个环，一次进位</span><span class="cn en">Five rings and one carry</span></button>
+      <button class="preset" data-preset="pell-squeeze" aria-pressed="false"><span class="code">22 / p² − 2q² = ±1</span><span class="cn zh">左右轮流夹住 √2</span><span class="cn en">Squeezing √2 from both sides</span></button>
+      <button class="preset" data-preset="two-holes" aria-pressed="false"><span class="code">23 / d₁(2113)</span><span class="cn zh">开两个洞</span><span class="cn en">Open two holes</span></button>
+      <button class="preset" data-preset="third-slot" aria-pressed="false"><span class="code">24 / R[η]/(η³)</span><span class="cn zh">第三格还在</span><span class="cn en">The third slot survives</span></button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </section>
+</aside>
+<main class="center">
+  <div class="stage" id="stage" data-thumb aria-label="当前实验的对象：青色是留下或一致的部分，品红是逃出或不同的部分，琥珀是当前选择" data-aria-en="The object of the present experiment: cyan stays or agrees, magenta escapes or differs, amber is the current choice">
+    <canvas class="fill" id="cv"></canvas><div class="scan"></div><div class="vig"></div>
+    <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+    <div class="hud-tl" id="hudTl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+    <div class="hud-tr" id="hudTr"></div>
+    <div class="hud-bl" id="legend"></div>
+  </div>
+  <div class="tour" id="tour"><button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button><div class="what"></div><button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button></div>
+  <div class="strip">
+    <section class="panel"><div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div><canvas id="plot" aria-label="对照小图，随本卡变化" data-aria-en="Companion plot of the present card"></canvas></section>
+  </div>
+</main>
+<aside class="col side" id="evidence" aria-label="参数、读数与依据" data-aria-en="Parameters, readouts and evidence">
+  <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口 · 这不是证明</span><span class="en">Theory interface · not a proof</span></button>
+  <section class="panel sec" id="ctlPanel">
+    <h2><span class="zh">本卡的旋钮</span><span class="en">Dials of the card</span></h2>
+    <div class="grp" data-scene="horizon">
+      <p class="note"><span class="zh">时间轴就是 M。也可以直接拖动舞台上的琥珀框。</span><span class="en">The rail is M. You can also drag the amber frame on the stage.</span></p>
+    </div>
+    <div class="grp" data-scene="swap" hidden>
+      <div class="field"><label for="dH"><span class="zh">字 H = (a, b)</span><span class="en">word H = (a, b)</span></label><output id="dHOut">—</output><input id="dH" type="range" min="0" max="4095" step="1" value="0"></div>
+      <div class="field"><label for="dK"><span class="zh">字 K = (a, b)</span><span class="en">word K = (a, b)</span></label><output id="dKOut">—</output><input id="dK" type="range" min="0" max="4095" step="1" value="0"></div>
+      <div class="field"><label for="dx"><span class="zh">起点 x</span><span class="en">start x</span></label><output id="dxOut">—</output><input id="dx" type="range" min="0" max="63" step="1" value="0"></div>
+    </div>
+    <div class="grp" data-scene="second" hidden>
+      <div class="field"><label for="da"><span class="zh">乘子 a</span><span class="en">factor a</span></label><output id="daOut">—</output><input id="da" type="range" min="0" max="3" step="1" value="0"></div>
+      <div class="field"><label for="db"><span class="zh">平移 b</span><span class="en">shift b</span></label><output id="dbOut">—</output><input id="db" type="range" min="0" max="3" step="1" value="0"></div>
+    </div>
+    <div class="grp" data-scene="rings" hidden>
+      <div class="field"><label for="dA"><span class="zh">A</span><span class="en">A</span></label><output id="dAOut">—</output><input id="dA" type="range" min="0" max="2729" step="1" value="0"></div>
+      <div class="field"><label for="dB"><span class="zh">B（也是时间轴）</span><span class="en">B (also the rail)</span></label><output id="dBOut">—</output><input id="dB" type="range" min="0" max="2729" step="1" value="0"></div>
+    </div>
+    <div class="grp" data-scene="pell" hidden>
+      <p class="note"><span class="zh">时间轴是步数 k。在舞台上向上拖，走得更深。</span><span class="en">The rail is the step k. Drag upwards on the stage to go deeper.</span></p>
+    </div>
+    <div class="grp" data-scene="holes" hidden>
+      <p class="note"><span class="zh">点舞台上的棱，在 0 与 1 之间切换。时间轴重放棱 0、11、6 与删面这四步。</span><span class="en">Click an edge on the stage to switch it between 0 and 1. The rail replays edges 0, 11, 6 and the removal of the two faces.</span></p>
+    </div>
+    <div class="grp" data-scene="jet" hidden>
+      <div class="field"><label for="dj"><span class="zh">点 x</span><span class="en">point x</span></label><output id="djOut">—</output><input id="dj" type="range" min="0" max="8" step="1" value="0"></div>
+    </div>
+  </section>
+  <section class="panel sec" id="readouts" aria-live="polite">
+    <h2><span class="zh">读数</span><span class="en">Readings</span><span class="aside">NUM</span></h2>
+    <dl class="ro">
+      <div class="key"><dt id="roKeyL">—</dt><dd><b><output id="roKey">—</output></b><span id="roKeySub"></span></dd></div>
+      <div class="wide" id="roRow1"><dt id="roL1">—</dt><dd><output id="roV1">—</output></dd></div>
+      <div class="wide" id="roRow2"><dt id="roL2">—</dt><dd><output id="roV2">—</output></dd></div>
+      <div class="wide" id="roRow3"><dt id="roL3">—</dt><dd><output id="roV3">—</output></dd></div>
+      <div class="wide" id="roRow4"><dt id="roL4">—</dt><dd><output id="roV4">—</output></dd></div>
+      <div class="wide" id="roRow5"><dt id="roL5">—</dt><dd><output id="roV5">—</output></dd></div>
+    </dl>
+  </section>
+  <section class="panel sec" id="basis">
+    <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 1 章的积：对整数 p₁、q₁、p₂、q₂，(p₁² + q₁²)(p₂² + q₂²) 等于 (p₁q₂ + q₁p₂, q₁q₂ − p₁p₂) 的平方范数：</span><span class="en">The product of Chapter 1: for integers p₁, q₁, p₂, q₂, (p₁² + q₁²)(p₂² + q₂²) equals the squared norm of (p₁q₂ + q₁p₂, q₁q₂ − p₁p₂): </span><a data-lean-gid="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.projective_circle_mul_normSq" href="#" target="_blank" rel="noopener"><code>projective_circle_mul_normSq</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 20 章：在任意含幺环上，逐轴操作 (a, b) 做两遍等于做一遍，当且仅当每根轴都有 a² = a 且 ab = 0：</span><span class="en">Chapter 20: over any ring with 1, doing the axiswise operation (a, b) twice equals doing it once exactly when a² = a and ab = 0 on every axis: </span><a data-lean-gid="D5/S3/Algebra/AxiswiseAffineIdempotents.idempotent_iff" href="#" target="_blank" rel="noopener"><code>idempotent_iff</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 20 章：有限环 K 上 n ≥ 1 根轴的幂等操作恰有 (1 + |K|)ⁿ 个，当且仅当 K 非零且幂等标量只有 0 与 1：</span><span class="en">Chapter 20: over a finite ring K with n ≥ 1 axes there are exactly (1 + |K|)ⁿ idempotent operations if and only if K is nonzero and its only idempotent scalars are 0 and 1: </span><a data-lean-gid="D5/S3/Algebra/AxiswiseAffineIdempotents.card_idempotents_eq_iff" href="#" target="_blank" rel="noopener"><code>card_idempotents_eq_iff</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 21 章，其中一款：有限个自然数模数两两互素时，任给一组余数，恰有一个模全体之积的剩余类给出它们：</span><span class="en">Chapter 21, one clause: for finitely many pairwise coprime natural moduli, any choice of residues comes from exactly one residue class modulo their product: </span><a data-lean-gid="D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing" href="#" target="_blank" rel="noopener"><code>finite_crt_gluing</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 22 章：自然数 D、a、b、c 满足 a² + c = Db² 时，a + b√D 的逐次幂 pₖ + qₖ√D 满足 pₖ² 与 Dqₖ² 相差 cᵏ⁺¹，两边轮流占优（页面取 D = 2，a = b = c = 1）：</span><span class="en">Chapter 22: for natural numbers with a² + c = Db², the successive powers pₖ + qₖ√D of a + b√D have pₖ² and Dqₖ² differing by cᵏ⁺¹, with the larger side alternating (the page takes D = 2, a = b = c = 1): </span><a data-lean-gid="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.norm_alternates" href="#" target="_blank" rel="noopener"><code>norm_alternates</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 22 章：对自然数 D、a、b，任何一层的严格嵌套都等价于 a &gt; 0 且 a² &lt; Db²，此时左端点的平方小于 D，右端点的平方大于 D：</span><span class="en">Chapter 22: for natural numbers D, a, b, strict nesting at any one level is equivalent to a &gt; 0 and a² &lt; Db², and then the left ends have square below D and the right ends above D: </span><a data-lean-gid="D5/S3/Arith/DiophantineApproximation/QuadraticPowerIntervals.strict_nesting_iff" href="#" target="_blank" rel="noopener"><code>strict_nesting_iff</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 23 章：在闭合的双棱锥上，系数取任意加法交换群，处处无旋的棱赋值恰是顶点势的梯度：</span><span class="en">Chapter 23: on the closed bipyramid, with coefficients in any additive commutative group, the edge values with zero curl are exactly the gradients of vertex potentials: </span><a data-lean-gid="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_exact" href="#" target="_blank" rel="noopener"><code>bipyramid_exact</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 23 章：删去面集 S 并取 f₀ ∈ S，留下的面上无旋的赋值模去梯度，同构于 S 中其余各面上的任意赋值（页面取八面体、系数 𝔽₂、两个对径面）：</span><span class="en">Chapter 23: remove a set S of faces and take f₀ ∈ S; the values with zero curl on the remaining faces, modulo gradients, are isomorphic to arbitrary values on the other faces of S (the page takes the octahedron, coefficients 𝔽₂ and two opposite faces): </span><a data-lean-gid="D5/S3/HomologicalAlgebra/SurfaceFaceRemoval.bipyramid_removed_faces" href="#" target="_blank" rel="noopener"><code>bipyramid_removed_faces</code></a></span></div>
+    <div class="lean"><span class="ok">LEAN ✓</span><span><span class="zh">第 24 章：在交换半环上的 n 阶射流里把多项式 P 代到 x + η，第 k 个分量（0 ≤ k ≤ n）恰是 k 阶除幂导数在 x 处的值：</span><span class="en">Chapter 24: evaluating a polynomial P at x + η in the n-th order jets over a commutative semiring, the k-th component (0 ≤ k ≤ n) is the k-th divided derivative at x: </span><a data-lean-gid="D5/S3/Algebra/CommutativeAlgebra/DividedPowerJets.aeval_add_increment" href="#" target="_blank" rel="noopener"><code>aeval_add_increment</code></a></span></div>
+    <div class="lean frozen"><span class="ok">FROZEN</span><span><span class="zh">第 19 章：在任意环上，(a, b) ⋆ (c, d) 的作用等于先做 (c, d)、再做 (a, b)。trureturing 中已冻结，正文未以定理环境引用：</span><span class="en">Chapter 19: over any ring, (a, b) ⋆ (c, d) acts as (c, d) followed by (a, b). Frozen in trureturing, not cited by a theorem environment of the text: </span><a data-lean-gid="D5/S3/Algebra/AxiswiseAffineIdempotents.act_comp" href="#" target="_blank" rel="noopener"><code>act_comp</code></a></span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">手工推导，见正文：2P<sup>[2]</sup> = P″ 在每个交换环上成立，2 = 0 时它只说 P″ = 0；五个余数读不出有没有越过 2730，进位要另记。</span><span class="en">Derived by hand in the text: 2P<sup>[2]</sup> = P″ holds over every commutative ring, and where 2 = 0 it says only that P″ = 0; the five residues cannot tell whether a sum went past 2730, so the carry is kept separately.</span></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">第 1 章的有限视界与“按需抬高 M”是本书的精度契约；把五件见证读作“一枚字、一条流”也是本书的读法。佩尔一卡每步重设比例尺，漏斗的斜边只连接相邻两级的端点。</span><span class="en">The finite horizon of Chapter 1 and “raise M on demand” are the precision contract of this book, and so is reading the five witnesses as one word and one stream. The Pell card resets its scale at every step; the slanted sides of the funnel only join the ends of consecutive levels.</span></span></div>
+    <div class="lean num"><span class="ok">NUM</span><span><span class="zh">打开页面时逐个枚举：4096 枚字里 H ⋆ H = H 的有 <b data-count="idempotents">—</b> 枚；64 组顶点数给出 <b data-count="gradients">—</b> 种梯度；4096 组棱赋值里，球面上处处无旋的有 <b data-count="closed">—</b> 组，删去面 0 与面 7 后有 <b data-count="belt">—</b> 组。其余读数随操作现算，都是个别实例，不是证明。</span><span class="en">Enumerated when the page opens: <b data-count="idempotents">—</b> of the 4096 words satisfy H ⋆ H = H; the 64 vertex assignments give <b data-count="gradients">—</b> gradients; of the 4096 edge assignments <b data-count="closed">—</b> have zero curl on the whole sphere and <b data-count="belt">—</b> once faces 0 and 7 are removed. The other readings are computed as you go. They are single instances, not a proof.</span></span></div>
+  </section>
+</aside>
+<footer class="rail"><div class="transport"><button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button><button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button><span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed"><button class="chip" data-speed="0.5" aria-pressed="false">0.5×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2" aria-pressed="false">2×</button></span></div><div class="clock"><span class="tau" id="tau"></span><input type="range" id="now" min="0" max="11" step="any" value="8" aria-label="时间轴：本卡的步数" data-aria-en="Rail: the step of the card"></div><div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">play or pause</span> · <kbd>←</kbd> <kbd>→</kbd> <span class="zh">逐步</span><span class="en">step</span></div></footer>
+</div>
+<div class="drawer" id="drawer" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 一枚字、一条流</span><span class="en">Theory interface · one word, one stream</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+  <div class="zh">
+    <p class="lede">这些图不是证明。页面上的数都由脚本现算，是正文定理与推导的个别实例；绿色框只写冻结的 Lean 定理自己的陈述。</p>
+    <ol>
+      <li><b>有限视界。</b>[P:Q] 取互素的一对，高度是 max(|P|, |Q|)。两点相乘用 (p₁q₂ + q₁p₂, q₁q₂ − p₁p₂)，再约去公因子。</li>
+      <li><b>两枚字。</b>12 位字 64a + b 逐轴作用：x ↦ (a ⊙ x) ⊕ b。⊙ 是四元域 𝔽₄ 的乘法，⊕ 是按位异或。K ⋆ H 表示先做 H，再做 K。</li>
+      <li><b>第二遍。</b>一根轴上有 4 × 4 = 16 个映射。第二遍不动任何点的是 a = 0 的四个，以及 a = 1、b = 0 的恒等。</li>
+      <li><b>五环与进位。</b>拼回用 1365r₂ + 910r₃ + 546r₅ + 1170r₇ + 1470r₁₃，再模 2730。</li>
+      <li><b>佩尔区间。</b>(p, q) ↦ (p + 2q, p + q)，从 (1, 1) 出发。相邻两个分数围成区间，宽度是 1/(q · q′)。</li>
+      <li><b>两个洞。</b>一个面的旋度是三条棱的值模 2 相加。棱与面的编号同第 23 章。</li>
+      <li><b>第三格。</b>(r₀, r₁, r₂) 乘以 x + η 得 (xr₀, r₀ + xr₁, r₁ + xr₂)，全程没有除法。</li>
+    </ol>
+  </div>
+  <div class="en">
+    <p class="lede">These pictures are not a proof. The script computes every number on the page as a single instance of the theorems and derivations in the text; the green boxes state only what the frozen Lean theorems say.</p>
+    <ol>
+      <li><b>The finite horizon.</b> [P:Q] is a coprime pair and its height is max(|P|, |Q|). Two points multiply by (p₁q₂ + q₁p₂, q₁q₂ − p₁p₂), and common factors are then removed.</li>
+      <li><b>Two words.</b> The 12-bit word 64a + b acts axis by axis: x ↦ (a ⊙ x) ⊕ b. Here ⊙ is multiplication in the four-element field 𝔽₄ and ⊕ is bitwise XOR. K ⋆ H means H first, then K.</li>
+      <li><b>The second pass.</b> One axis has 4 × 4 = 16 maps. The second pass moves nothing for the four with a = 0 and for the identity a = 1, b = 0.</li>
+      <li><b>Five rings and a carry.</b> The number is rebuilt as 1365r₂ + 910r₃ + 546r₅ + 1170r₇ + 1470r₁₃ modulo 2730.</li>
+      <li><b>Pell intervals.</b> (p, q) ↦ (p + 2q, p + q), starting from (1, 1). Two consecutive fractions bound an interval of width 1/(q · q′).</li>
+      <li><b>Two holes.</b> The curl of a face is the sum of its three edge values modulo 2. Edges and faces are numbered as in Chapter 23.</li>
+      <li><b>The third slot.</b> (r₀, r₁, r₂) times x + η is (xr₀, r₀ + xr₁, r₁ + xr₂), with no division anywhere.</li>
+    </ol>
+  </div>
+  <div class="drawer-evidence" id="drawerEvidence"></div>
+</div></div>
+<script src="main.js"></script>
+</body>
+</html>
