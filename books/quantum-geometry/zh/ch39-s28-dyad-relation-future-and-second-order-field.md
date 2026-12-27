@@ -4,7 +4,7 @@
 
 在 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-axiom-omega-origin-free-ternary-comparison-closure)–[§39.4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md#sec-ch39-self-contained-ternion-particle-and-no-exterior) 由无源母公理 $\mathrm{AXIOM}\text{-}\Omega$ 唯一锁死三维三元数原生流形 $\mathbb{T}_3 \cong S^3(1)$、并列整理四组各有前提的结果、在显式桥接条件 `T1–T4` 下建立量子力学五大公设的切面投影还原模型，并构建三元数无容器拓扑成粒与“至大无外”的本体闭合模型之后，全书最深处的一道静态与动态双重悬念水落石出：**为什么在静态空间结构上，明明只有“两个不共线的待比较状态方向（二元）”，却必然撑开三维三元数场（$2 + 1 = 3$）？而在动态时间因果上，为什么单凭孤立的“现在态”寸步难行，必须由“过去态经过一阶关系成为现在态”，再由“关系的关系”推演出未来态——且基础物理场论的典型运动方程为何收束于二阶“关系的关系”，而无需叠床架屋地引入反对称三阶曲率原语或非退化高阶时间导数？**
 
-本节将这两句追问铸成空间拓扑与时间因果严丝合缝合一的关系场论总纲，并保持清晰的认识论分层：将同一点不共线二元切方向配正交换位关系闭合成三维三元数场（$2 + 1 = 3$）、“状态即驻留的关系、关系即流转的状态”的主从消融、与规范联络／场强及 2-范畴的跨学科结构类比、条件于给定横向语境 $x_{\mathrm{ctx}}$ 的无源 $\mathrm{SO}(4)$ 等变单步二阶未来主方程及其二阶封顶选型属于本书的几何诠释模型；换位正交恒等式、普通李括号与半换位叉乘括号的标度换算、芝诺单点退化、双侧 $\mathrm{SO}(4)$ 等变证明、未来律与其镜像的差别、括号闭合对 $\mathfrak{su}(2)$ 的刻画、雅可比循环归零及八位小数折射实算由直接推导与数值计算给出；杨—米尔斯非阿贝尔场强、微分比安基恒等式、李三元系曲率表示、高阶 2-范畴、芝诺悖论以及奥斯特罗格拉茨基定理（严格区分爱因斯坦—希尔伯特边界散度分解与洛夫洛克／霍恩德斯基动能退化结构）出自经典文献；粗糙非阿贝尔面微积分与引力微观涌现（[@prob-ch34-rough-nonabelian-surface-calculus]、[@prob-ch34-gravity-dynamics-and-coupling]）仍属开放前沿；底层的自旋因子叉乘、平衡幺正和反自伴交叉积、拉格朗日—格拉姆恒等式、定基流群分解与四元数极分解、记忆改变判据、生成树阿贝尔和乐分类、流群反射幂次与保真等距平移、布洛赫三角和乐、单纯二上链四面体正合以及完备秩五三元比较结构向单位四元数球面的保结构双射同构由冻结的 Lean 4 定理严格锚定。**同一切空间内不共线二元方向配正交换位关系张满三维切空间并在模型诠释下闭合成三元数场；一阶关系连接过去与现在，二阶“关系之关系”经纵向流群自平行与条件于给定横向语境 $x_{\mathrm{ctx}}$ 的李三元曲率折射单步推演未来，并在比安基—雅可比反对称闭合与非退化高阶奥斯特罗格拉茨基边界的映照下收束于二阶场动力学。**
+本节将这两句追问铸成空间拓扑与时间因果严丝合缝合一的关系场论总纲，并保持清晰的认识论分层：将同一点不共线二元切方向配正交换位关系闭合成三维三元数场（$2 + 1 = 3$）、“状态即驻留的关系、关系即流转的状态”的主从消融、与规范联络／场强及 2-范畴的跨学科结构类比、条件于给定横向语境 $x_{\mathrm{ctx}}$ 的无源 $\mathrm{SO}(4)$ 等变单步二阶未来主方程及其二阶封顶选型属于本书的几何诠释模型；换位正交恒等式、普通李括号与半换位叉乘括号的标度换算、芝诺单点退化、双侧 $\mathrm{SO}(4)$ 等变证明、不分左右的切向量搬运、一般域上的括号闭合、任意三点的闭合与泄漏的大小、雅可比循环归零及八位小数折射实算由直接推导与数值计算给出；杨—米尔斯非阿贝尔场强、微分比安基恒等式、李三元系曲率表示、高阶 2-范畴、芝诺悖论以及奥斯特罗格拉茨基定理（严格区分爱因斯坦—希尔伯特边界散度分解与洛夫洛克／霍恩德斯基动能退化结构）出自经典文献；粗糙非阿贝尔面微积分与引力微观涌现（[@prob-ch34-rough-nonabelian-surface-calculus]、[@prob-ch34-gravity-dynamics-and-coupling]）仍属开放前沿；底层的自旋因子叉乘、平衡幺正和反自伴交叉积、拉格朗日—格拉姆恒等式、定基流群分解与四元数极分解、记忆改变判据、生成树阿贝尔和乐分类、流群反射幂次与保真等距平移、布洛赫三角和乐、单纯二上链四面体正合、实数上括号闭合对 $\mathfrak{su}(2)$ 的刻画、未来律在旋转与反射下的变化以及完备秩五三元比较结构向单位四元数球面的保结构双射同构由冻结的 Lean 4 定理严格锚定。**同一切空间内不共线二元方向配正交换位关系张满三维切空间并在模型诠释下闭合成三元数场；一阶关系连接过去与现在，二阶“关系之关系”经纵向流群自平行与条件于给定横向语境 $x_{\mathrm{ctx}}$ 的李三元曲率折射单步推演未来，并在比安基—雅可比反对称闭合与非退化高阶奥斯特罗格拉茨基边界的映照下收束于二阶场动力学。**
 
 ## 39.5.1 “二元 + 关系 = 三元数”：从 2 到 3 的场本体跃迁与态—关系主从等级消融 {#sec-ch39-28-1}
 
@@ -24,7 +24,7 @@
 
    等价地，在 $g_{R=2}$ 标准正交基 $\{\mathbf{E}_1, \mathbf{E}_2, \mathbf{E}_3\}$ 下普通李换位子满足 $\lVert[\mathbf{X},\mathbf{Y}]_{\mathrm{Lie}}\rVert_{g_{R=2}}^2 = \lVert\mathbf{X}\rVert_{g_{R=2}}^2\lVert\mathbf{Y}\rVert_{g_{R=2}}^2 - \langle\mathbf{X},\mathbf{Y}\rangle_{g_{R=2}}^2$。不共线的二元状态方向（$2$）加上它们之间不可压扁的正交比较关系（$+1$），当场突破二维平坦死面，唯一张成三维切空间（$=3$）。
 
-2. **态与关系的循环互生与零第四维泄漏**：一旦第三维“关系轴” $\mathbf{E}_3 = [\mathbf{E}_1, \mathbf{E}_2]_{\mathrm{Lie}}$（等价地单位球基下 $\mathbf{e}_3 = [\mathbf{e}_1, \mathbf{e}_2]_\times$）确立，三维切代数 $\mathfrak{su}(2)$ 便不会像无限阶梯那样继续向第四维逃逸（这不是李代数的通则：实李代数里，任意两支独立方向都撑出三维并就此闭合的只有 $\mathfrak{su}(2)$，见 [@rem-ch39-bracket-closure-and-three-points]）——因为将第二个状态与关系轴再作同一种换位比较，恰好严丝合缝折回第一个状态，而将关系轴与第一个状态作比较又生出第二个状态：
+2. **态与关系的循环互生与零第四维泄漏**：一旦第三维“关系轴” $\mathbf{E}_3 = [\mathbf{E}_1, \mathbf{E}_2]_{\mathrm{Lie}}$（等价地单位球基下 $\mathbf{e}_3 = [\mathbf{e}_1, \mathbf{e}_2]_\times$）确立，三维切代数 $\mathfrak{su}(2)$ 便不会像无限阶梯那样继续向第四维逃逸（这不是李代数的通则：维数至少为二的实李代数里，任意两支独立方向都撑出三维并就此闭合的只有 $\mathfrak{su}(2)$，即 [`strict_planeClosed_iff_su2`](lean:D5/S3/Algebra/PlaneClosedLie/CompactForm.strict_planeClosed_iff_su2)，`LEAN ✓`，见 [@rem-ch39-bracket-closure-and-three-points]）——因为将第二个状态与关系轴再作同一种换位比较，恰好严丝合缝折回第一个状态，而将关系轴与第一个状态作比较又生出第二个状态：
 
    $$
    [\mathbf{E}_1,\, \mathbf{E}_2]_{\mathrm{Lie}} \;=\; \mathbf{E}_3, \qquad [\mathbf{E}_2,\, \mathbf{E}_3]_{\mathrm{Lie}} \;=\; \mathbf{E}_1, \qquad [\mathbf{E}_3,\, \mathbf{E}_1]_{\mathrm{Lie}} \;=\; \mathbf{E}_2 \qquad \Bigl(\text{单位球基下 } [\mathbf{e}_i,\, \mathbf{e}_j]_\times = \varepsilon_{ijk}\mathbf{e}_k,\;\; [\mathbf{e}_i,\, \mathbf{e}_j]_{\mathrm{Lie}} = 2\varepsilon_{ijk}\mathbf{e}_k\Bigr).
@@ -39,10 +39,10 @@
 反过来问：在哪些李代数里，任意两支独立方向配上它们的换位子，总是撑出三维并且就此闭合？这句话借用了切向量，母公理却只谈点：只用点，说得出 $2 + 1 = 3$ 吗？若不闭合，又会漏出多少？
 
 ::: {.remark #rem-ch39-bracket-closure-and-three-points title="$2 + 1 = 3$ 认出什么：两支方向、任意三点与泄漏的大小"}
-**手工推导。**
+**除标有 `LEAN ✓` 的部分外，以下为手工推导。**
 
-1. **两支方向。** 设域 $K$ 的特征不是 $2$、$3$，$\mathfrak{g}$ 是 $K$ 上维数至少为二的李代数，可以无穷维。$\operatorname{span}(\mathbf{X}, \mathbf{Y}, [\mathbf{X}, \mathbf{Y}])$ 对一切线性无关的 $\mathbf{X}, \mathbf{Y} \in \mathfrak{g}$ 都是三维子代数，当且仅当 $\mathfrak{g}$ 同构于 $K$ 上某个可除四元数代数的纯虚部分，括号取 $xy - yx$。这里四元数代数由 $i^2 = a$、$j^2 = b$、$ij = -ji = k$（$a, b \in K$ 非零）给出，纯虚部分是 $i, j, k$ 的张成。$K = \mathbb{R}$ 时只有 $\mathfrak{su}(2)$，因此维数至少为二的连通李群中，切空间满足这一条件的只有 $\mathrm{SU}(2)$ 与 $\mathrm{SO}(3)$；$K = \mathbb{Q}$ 时有无穷多个，两两不同构；$K$ 是有限域或代数闭域时一个也没有。
-2. **任意三点。** 设 $M$ 是非交换、链连通、读数完备、特征秩有限的三元比较结构（[@def-ch39-ternary-comparison-structure]）。取定 $o \in M$，乘积 $[x, o, y]$ 使 $M$ 成为紧连通李群，换一个 $o$ 得到同构的群。对迁移封闭的非空子集，若在距离 $\sqrt{2 - 2\kappa(x, y)}$ 下是闭集，就是一个闭子群的平移，因而有维数。$M$ 的任意三点都落在一个这样的、至多三维的闭子集里，当且仅当这个群是 $\mathrm{SU}(2)$ 或 $\mathrm{SO}(3)$。对其余的 $M$，几乎每三点都做不到（按 $M$ 上唯一的平移不变概率测度）：由它们经迁移生成的子集在整个 $M$ 中稠密。
+1. **两支方向。** 设域 $K$ 的特征不是 $2$、$3$，$\mathfrak{g}$ 是 $K$ 上维数至少为二的李代数，可以无穷维。$\operatorname{span}(\mathbf{X}, \mathbf{Y}, [\mathbf{X}, \mathbf{Y}])$ 对一切线性无关的 $\mathbf{X}, \mathbf{Y} \in \mathfrak{g}$ 都是三维子代数，当且仅当 $\mathfrak{g}$ 同构于 $K$ 上某个可除四元数代数的纯虚部分，括号取 $xy - yx$。这里四元数代数由 $i^2 = a$、$j^2 = b$、$ij = -ji = k$（$a, b \in K$ 非零）给出，纯虚部分是 $i, j, k$ 的张成。$K = \mathbb{R}$ 时只有 $\mathfrak{su}(2)$（[`strict_planeClosed_iff_su2`](lean:D5/S3/Algebra/PlaneClosedLie/CompactForm.strict_planeClosed_iff_su2)，`LEAN ✓`），因此维数至少为二的连通李群中，切空间满足这一条件的只有 $\mathrm{SU}(2)$ 与 $\mathrm{SO}(3)$；$K = \mathbb{Q}$ 时有无穷多个，两两不同构；$K$ 是有限域或代数闭域时一个也没有。
+2. **任意三点。** 设 $M$ 是非交换、链连通、读数完备、特征秩有限的三元比较结构（[@def-ch39-ternary-comparison-structure]）。取定 $o \in M$，乘积 $[x, o, y]$ 使 $M$ 成为连通的紧群，同构于某个正交群的闭子群（[`compact_connected_group`](lean:D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.compact_connected_group)，`LEAN ✓`），因而是李群，换一个 $o$ 得到同构的群。对迁移封闭的非空子集，若在距离 $\sqrt{2 - 2\kappa(x, y)}$ 下是闭集，就是一个闭子群的平移，因而有维数。$M$ 的任意三点都落在一个这样的、至多三维的闭子集里，当且仅当这个群是 $\mathrm{SU}(2)$ 或 $\mathrm{SO}(3)$。对其余的 $M$，几乎每三点都做不到（按 $M$ 上唯一的平移不变概率测度）：由它们经迁移生成的子集在整个 $M$ 中稠密。
 3. **泄漏的大小。** 设 $\mathfrak{g}$ 是非交换的有限维实李代数，带正定内积，满足 $\langle[\mathbf{X}, \mathbf{Y}], \mathbf{Z}\rangle = -\langle\mathbf{Y}, [\mathbf{X}, \mathbf{Z}]\rangle$。对标准正交的 $\mathbf{X}, \mathbf{Y}$，记 $\delta(\mathbf{X}, \mathbf{Y})$ 为 $[\mathbf{X}, [\mathbf{X}, \mathbf{Y}]]$ 到 $\operatorname{span}(\mathbf{X}, \mathbf{Y}, [\mathbf{X}, \mathbf{Y}])$ 的距离，记 $L$ 为 $\lVert[\mathbf{X}, \mathbf{Y}]\rVert$ 在单位向量 $\mathbf{X}, \mathbf{Y}$ 上的最大值。$\mathfrak{g} \cong \mathfrak{su}(2)$ 时 $\delta$ 恒为零，否则 $\delta$ 的最大值恰为 $\frac{1}{2}L^2$，没有中间情形。
 :::
 
@@ -52,7 +52,26 @@
 
 泄漏可以手算。两份 $\mathfrak{su}(2)$ 并排就是 $\mathfrak{so}(4)$；括号用 $[\cdot, \cdot]_\times$，取六支基向量标准正交，则 $L = 1$。设 $\mathbf{X} = (\mathbf{e}_1, \mathbf{0})$、$\mathbf{Y} = \frac{1}{\sqrt{2}}(\mathbf{e}_2, \mathbf{e}_1)$，则 $[\mathbf{X}, \mathbf{Y}]_\times = \frac{1}{\sqrt{2}}(\mathbf{e}_3, \mathbf{0})$，$[\mathbf{X}, [\mathbf{X}, \mathbf{Y}]_\times]_\times = -\frac{1}{\sqrt{2}}(\mathbf{e}_2, \mathbf{0})$。在前三支向量的张成里，离最后一支最近的是 $-\frac{1}{2}\mathbf{Y}$，相距恰为 $\frac{1}{2}$。
 
-所以在实数上，$2 + 1 = 3$ 单独就选定了李代数；至于群是 $\mathrm{SU}(2)$ 还是 $\mathrm{SO}(3)$、读数取哪一个，它不作决定。以 $L^2$ 为尺，也没有哪个紧李群只差一点就闭合。第 2 款的非交换条件省不掉，三维环面就是反例；第 1 款也不能推广到特征 $3$：某些特征 $3$ 的域上，八元数给出满足同一条件的七维李代数。有限维时，第 1 款可由 K. Bowman、D. A. Towers 与 V. R. Varea（*Two generator subalgebras of Lie algebras*, *Linear Multilinear Algebra* **55**, 429–438, 2007，DOI [10.1080/03081080500472996](https://doi.org/10.1080/03081080500472996)）转述的结果与 A. Cedilnik、M. Jerman 的三维分类（*Classification of three-dimensional zeropotent algebras*, *Int. Electron. J. Algebra* **27**, 127–146, 2020，DOI [10.24330/ieja.662996](https://doi.org/10.24330/ieja.662996)）推出。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/bracket-closure-over-fields-and-generic-triples.md)
+检验一支方向就够：实李代数带正定内积，且内积满足第 3 款的不变条件时，不论维数是否有限，只要有一支 $\mathbf{X}$ 不在中心里，即至少与一个元素不交换，而 $[\mathbf{X}, [\mathbf{X}, \mathbf{Y}]]$ 对一切 $\mathbf{Y}$ 都落在 $\operatorname{span}(\mathbf{X}, \mathbf{Y}, [\mathbf{X}, \mathbf{Y}])$ 中，它就是 $\mathfrak{su}(2)$（[`su2_of_one_direction`](lean:D5/S3/Algebra/PlaneClosedLie/CompactForm.su2_of_one_direction)，`LEAN ✓`）。
+
+若只要求闭合，允许 $[\mathbf{X}, \mathbf{Y}]$ 落回前两支方向，那么带这种内积的实李代数只多出交换的一类（[`planeClosed_iff_of_posDef`](lean:D5/S3/Algebra/PlaneClosedLie/CompactForm.planeClosed_iff_of_posDef)，`LEAN ✓`）。放回只谈点的比较结构，这个条件选出哪些群？读数又能不能把它们分开？
+
+::: {.theorem #thm-ch39-plane-closed-comparison-structures title="哪些比较结构在两支方向上闭合" lean="D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.compact_connected_group,D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.comparison_planeClosed_iff,D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.su2_and_so3_occur,D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.central_involution_of_unique_reading"}
+设 $M$ 是三元比较结构（[@def-ch39-ternary-comparison-structure]），$o \in M$。以 $[x, o, y]$ 为乘积，$M$ 成为以 $o$ 为单位元的群。第 1、2 款设 $M$ 链连通、读数完备、特征秩至多为 $r$。第 1 至 3 款中的拓扑都是读数给出的拓扑：一个集合是开集，指对其中每个点 $x$，与 $x$ 的读数足够接近 $1$ 的点也都在其中。
+
+1. **群是紧的**：$M$ 是连通的紧拓扑群，并且作为拓扑群同构于某个 $\mathrm{O}(n)$ 的闭子群，$n \le r$。
+2. **闭合只有三种情形**：李代数中 $\operatorname{span}(\mathbf{X}, \mathbf{Y}, [\mathbf{X}, \mathbf{Y}])$ 对一切 $\mathbf{X}, \mathbf{Y}$ 都是子代数，当且仅当对一切三点都有 $[x, y, z] = [z, y, x]$，或者 $M$ 作为拓扑群同构于单位四元数群 $\mathrm{SU}(2)$，或者同构于 $\mathrm{SO}(3)$。这里的李代数由单参数子群的生成元组成，可以在 $M$ 到任一实巴拿赫代数可逆元群的任一连续单同态下计算。
+3. **两个群都出现**：满足第 1、2 款条件的非交换结构中，有一个的每个点恰有一个读数为 $0$ 的点，并且对每个 $o$ 都有到 $\mathrm{SU}(2)$ 的拓扑群同构 $e$，使 $\kappa(x, y) = \frac{1 + \langle e(x), e(y)\rangle}{2}$（$\langle\cdot, \cdot\rangle$ 是四元数在 $\mathbb{R}^4$ 中的标准内积）；另有一个的每个点都有不止一个读数为 $0$ 的点，并且对每个 $o$ 都有到 $\mathrm{SO}(3)$ 的拓扑群同构 $e$，使 $\kappa(x, y) = \frac{1 + \operatorname{tr}(e(x)e(y)^{-1})}{4}$。
+4. **由读数认出的点**：对任意三元比较结构，不设链连通、读数完备或特征秩有限。若 $z \ne o$，而且与 $o$ 的读数等于 $\kappa(o, z)$ 的点只有 $z$，则在以 $o$ 为单位元的群里 $z$ 的平方是单位元，$z$ 与每个元素交换，这个群不同构于 $\mathrm{SO}(3)$，不计拓扑也不同构。
+:::
+
+::: proof
+有限特征秩把 $M$ 连同距离 $\sqrt{2 - 2\kappa(x, y)}$ 一起放进 $\mathbb{R}^r$ 的单位球面，读数完备使它的像是闭集，因而是紧集；迁移保持读数，所以群可以用正交矩阵表示。正交矩阵的李代数上，$-\operatorname{tr}(\mathbf{X}\mathbf{Y})$ 是正定的不变内积，于是闭合的李代数只能是交换的或 $\mathfrak{su}(2)$。前一种情形下，连通的群也交换；后一种情形下，单位四元数群连续地映满 $M$，变为单位元的只能是 $\pm 1$，得到 $\mathrm{SU}(2)$ 自身，或者它把 $\pm q$ 看作一点所得的 $\mathrm{SO}(3)$。第 4 款中，取逆与共轭都保持同 $o$ 的读数，唯一的点只能不动，所以 $z^{-1} = z$，且 $z$ 与一切元素交换；$\mathrm{SO}(3)$ 里这样的元素只有单位元。完整证明由 Lean 内核检查。
+:::
+
+第 3 款的两种读数可以手算（`手工推导`）。单位四元数 $q$ 与 $1$ 的读数是 $\frac{1 + \operatorname{Re} q}{2}$，只在 $q = -1$ 处为零。转角为 $\alpha$ 的旋转与恒等的读数是 $\frac{1 + (1 + 2\cos\alpha)}{4} = \cos^2\frac{\alpha}{2}$，每个半圈旋转都给出零，一根轴一个，有无穷多个。所以第 2 款中的非交换结构若闭合，又有第 4 款那样的点 $z$，它的群就是 $\mathrm{SU}(2)$。
+
+所以在实数上，$2 + 1 = 3$ 单独就选定了李代数；至于群是 $\mathrm{SU}(2)$ 还是 $\mathrm{SO}(3)$、读数取哪一个，它不作决定；在 [@thm-ch39-plane-closed-comparison-structures] 第 3 款的两个例子里，把群分开的是读数为零的点有几个。以 $L^2$ 为尺，也没有哪个紧李群只差一点就闭合。[@rem-ch39-bracket-closure-and-three-points] 第 2 款的非交换条件省不掉，三维环面就是反例；该注第 1 款也不能推广到特征 $3$：某些特征 $3$ 的域上，八元数给出满足同一条件的七维李代数。有限维时，该注第 1 款可由 K. Bowman、D. A. Towers 与 V. R. Varea（*Two generator subalgebras of Lie algebras*, *Linear Multilinear Algebra* **55**, 429–438, 2007，DOI [10.1080/03081080500472996](https://doi.org/10.1080/03081080500472996)）转述的结果与 A. Cedilnik、M. Jerman 的三维分类（*Classification of three-dimensional zeropotent algebras*, *Int. Electron. J. Algebra* **27**, 127–146, 2020，DOI [10.24330/ieja.662996](https://doi.org/10.24330/ieja.662996)）推出。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4ff3da55693295fb78563091a0f62060e008ce79/experiments/quantum-geometry/ch39-structure-theorems/bracket-closure-over-fields-and-generic-triples.md)
 
 ## 39.5.2 两阶因果递推：一阶关系生“现在”，二阶“关系之关系”推“未来” {#sec-ch39-28-2}
 
@@ -126,7 +145,7 @@
 这条未来律与每个双侧平移 $z \mapsto g_L z g_R^{-1}$ 交换，而读数 $\frac{1 + \langle x, y\rangle}{2}$ 在整个 $\mathrm{O}(4)$ 下不变，反射也在内。把过去、现在与语境一起照进镜子，推出的未来还是原来那个未来的镜像吗？
 
 ::: {.remark #rem-ch39-handed-second-order-law title="未来律分左右：它的镜像律，与唯一不分左右的切向量搬运"}
-**手工推导。** 设 $x_{t-1}$ 与 $x_{\mathrm{ctx}}$ 都不是 $x_t$ 的对跖点。记 $\theta = d_{S^3}(x_{t-1}, x_t)$，$x^{\mathrm{free}} = [x_t, x_{t-1}, x_t]$，$\mathbf{\Omega} = \eta\{\boldsymbol{\omega}_{t-1\to t}, \boldsymbol{\omega}_{\mathrm{ctx}}, \boldsymbol{\omega}_{t-1\to t}\}$，$\varphi = \lVert\mathbf{\Omega}\rVert$，$\varphi > 0$ 时记 $\mathbf{n} = \mathbf{\Omega}/\varphi$。未来律就是 $F = [x^{\mathrm{free}}, x_t, \exp_{x_t}\mathbf{\Omega}]$（这里的 $F$ 是更新律，不是场强 $F_{t,\mathrm{ctx}}$）。把每个乘积 $[x, y, z]$ 换成 $[z, y, x]$，得到**镜像律** $F^{\mathrm{rev}} = [\exp_{x_t}\mathbf{\Omega}, x_t, x^{\mathrm{free}}]$。
+**除标有 `LEAN ✓` 的部分外，以下为手工推导。** 设 $x_{t-1}$ 与 $x_{\mathrm{ctx}}$ 都不是 $x_t$ 的对跖点。记 $\theta = d_{S^3}(x_{t-1}, x_t)$，$x^{\mathrm{free}} = [x_t, x_{t-1}, x_t]$，$\mathbf{\Omega} = \eta\{\boldsymbol{\omega}_{t-1\to t}, \boldsymbol{\omega}_{\mathrm{ctx}}, \boldsymbol{\omega}_{t-1\to t}\}$，$\varphi = \lVert\mathbf{\Omega}\rVert$，$\varphi > 0$ 时记 $\mathbf{n} = \mathbf{\Omega}/\varphi$。未来律就是 $F = [x^{\mathrm{free}}, x_t, \exp_{x_t}\mathbf{\Omega}]$（这里的 $F$ 是更新律，不是场强 $F_{t,\mathrm{ctx}}$）。把每个乘积 $[x, y, z]$ 换成 $[z, y, x]$，得到**镜像律** $F^{\mathrm{rev}} = [\exp_{x_t}\mathbf{\Omega}, x_t, x^{\mathrm{free}}]$。
 
 1. **只差一个符号。** 设 $\eta \neq 0$，三态 $x_{t-1}, x_t, x_{\mathrm{ctx}}$ 在 $\mathbb{R}^4$ 中线性无关。取与三态都正交的单位向量 $\boldsymbol{\nu}$，使 $\eta\det(x_{t-1}, x_t, x_{\mathrm{ctx}}, \boldsymbol{\nu}) > 0$，行列式按坐标 $(1, \mathbf{i}, \mathbf{j}, \mathbf{k})$ 计算。则
 
@@ -137,9 +156,9 @@
    \end{aligned}
    $$
 
-   三态线性相关或 $\eta = 0$ 时，$F = F^{\mathrm{rev}} = x^{\mathrm{free}}$。
-2. **反射把它变成镜像律。** 对 $g \in \mathrm{SO}(4)$，$gF(x_{t-1}, x_t, x_{\mathrm{ctx}}) = F(gx_{t-1}, gx_t, gx_{\mathrm{ctx}})$；对 $\sigma \in \mathrm{O}(4)$、$\det\sigma = -1$，$\sigma F(x_{t-1}, x_t, x_{\mathrm{ctx}}) = F^{\mathrm{rev}}(\sigma x_{t-1}, \sigma x_t, \sigma x_{\mathrm{ctx}})$。所以 $\eta \neq 0$ 时，$F$ 不与任何这样的 $\sigma$ 交换。
-3. **只用读数定义不了它。** 设映射 $G$ 把线性无关的三态送到 $S^3$，并与 $\mathrm{SO}(4)$ 交换。则 $G$ 与 $\mathrm{O}(4)$ 交换，当且仅当它的值总落在过三态的大二维球面上。$S^3$ 上保持读数的双射恰是 $\mathrm{O}(4)$ 的元素，而 $\eta \neq 0$ 时总有三态使 $F$ 离开这张球面，故这样的 $F$ 不能只凭读数定义。
+   三态线性无关时，两条律也可以写成三态与同一支有向法向的组合：它们在三个态上的系数相同，在法向上的系数相反，这些系数都是三个两两内积的显式函数（[`law_coefficients`](lean:D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.law_coefficients)，`LEAN ✓`，$\eta$ 任意）。三态线性相关或 $\eta = 0$ 时，$F = F^{\mathrm{rev}} = x^{\mathrm{free}}$。
+2. **反射把它变成镜像律。** 对 $g \in \mathrm{SO}(4)$，$gF(x_{t-1}, x_t, x_{\mathrm{ctx}}) = F(gx_{t-1}, gx_t, gx_{\mathrm{ctx}})$；对 $\sigma \in \mathrm{O}(4)$、$\det\sigma = -1$，$\sigma F(x_{t-1}, x_t, x_{\mathrm{ctx}}) = F^{\mathrm{rev}}(\sigma x_{t-1}, \sigma x_t, \sigma x_{\mathrm{ctx}})$（[`law_isometry`](lean:D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.law_isometry)，`LEAN ✓`）。在线性无关的三态处，下列各条等价：$F$ 与某一个这样的 $\sigma$ 交换；$F$ 与整个 $\mathrm{O}(4)$ 交换；$F$ 的值落在三态的张成中；$F = F^{\mathrm{rev}}$；$\varphi$ 是 $\pi$ 的整数倍（[`law_mirror_symmetric_tfae`](lean:D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.law_mirror_symmetric_tfae)，`LEAN ✓`）。使这些条件成立的线性无关三态存在，当且仅当 $\eta = 0$ 或 $\lvert\eta\rvert > \frac{1}{\pi^2}$（[`exists_mirror_symmetric_triple_iff`](lean:D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.exists_mirror_symmetric_triple_iff)，`LEAN ✓`）。所以 $0 < \lvert\eta\rvert \le \frac{1}{\pi^2}$ 时，$F$ 在任何线性无关的三态处都不与这样的 $\sigma$ 交换；对任何 $\eta \neq 0$，总有线性无关的三态满足 $0 < \varphi < \pi$，所以没有一个这样的 $\sigma$ 能在一切三态处与 $F$ 交换。
+3. **只用读数定义不了它。** 设映射 $G$ 把线性无关的三态送到 $S^3$，并与 $\mathrm{SO}(4)$ 交换。则 $G$ 与 $\mathrm{O}(4)$ 交换，当且仅当它的值总落在过三态的大二维球面上（在每一组三态处分别成立，[`isometry_equivariant_tfae`](lean:D5/S3/Geometry/Orthogonality/EquivariantTuples.isometry_equivariant_tfae)，`LEAN ✓`）。$S^3$ 上保持读数的双射恰是 $\mathrm{O}(4)$ 的元素，而 $\eta \neq 0$ 时总有三态使 $F$ 离开这张球面，故这样的 $F$ 不能只凭读数定义。
 4. **唯一不分左右的搬运。** 设对一切 $q \neq -p$ 给定线性等距 $P_{q\leftarrow p} : T_pS^3 \to T_qS^3$，它关于 $(p, q)$ 连续，$P_{p\leftarrow p}$ 为恒等，且 $\sigma P_{q\leftarrow p}\sigma^{-1} = P_{\sigma q\leftarrow\sigma p}$ 对一切 $\sigma \in \mathrm{O}(4)$ 成立。则 $P$ 必为沿最短测地线的列维—奇维塔平行移动。用它把 $\mathbf{\Omega}$ 搬到 $x^{\mathrm{free}}$ 再走指数映射，$\varphi > 0$ 时得到与 $\mathrm{O}(4)$ 交换的律
 
    $$
@@ -151,9 +170,25 @@
 
 把 $x_t$ 平移到单位元，$F$ 与 $F^{\mathrm{rev}}$ 就是 $e^{\boldsymbol{\omega}}e^{\mathbf{\Omega}}$ 与 $e^{\mathbf{\Omega}}e^{\boldsymbol{\omega}}$，其中 $\boldsymbol{\omega} = \boldsymbol{\omega}_{t-1\to t}$ 与 $\mathbf{\Omega}$ 垂直；换序相乘，只有叉乘项变号。原律其实用左平移把偏折 $\mathbf{\Omega}$ 从 $x_t$ 搬到 $x^{\mathrm{free}}$，镜像律用右平移：在与步进垂直的平面里，前者多转 $+\theta$，后者多转 $-\theta$。照镜子使这个转角变号；它在步长为零时为零、随步长连续变化，要等于自己的相反数就只能恒为零，这就是平行移动。
 
-用 §39.5.4 算例的数据手算：步进 $60^\circ$，正交语境 $45^\circ$，$\eta = 1$，$\varphi = \frac{\pi^3}{36}$。三条律的 $x^{\mathrm{free}}$ 同为 $(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 0, 0)$，偏折都在后两个坐标 $\mathbf{j}$、$\mathbf{k}$ 的平面里；从 $\mathbf{j}$ 轴转向 $\mathbf{k}$ 轴量角，$F$ 指向 $120^\circ$，$F^{0}$ 指向 $60^\circ$，$F^{\mathrm{rev}}$ 指向 $0^\circ$。于是 $F \approx (-0.3257, 0.5642, -0.3793, 0.6570)$，$F^{\mathrm{rev}} \approx (-0.3257, 0.5642, 0.7587, 0)$，两者相距 $2\sin\theta\sin\varphi \approx 1.3141$；$F$ 离过三态的大二维球面约 $41.07^\circ$，$F^{0}$ 就在这张球面上。
+用 §39.5.4 算例的数据手算：步进 $60^\circ$，正交语境 $45^\circ$，$\eta = 1$，$\varphi = \frac{\pi^3}{36}$。三条律的 $x^{\mathrm{free}}$ 同为 $(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 0, 0)$，偏折都在后两个坐标 $\mathbf{j}$、$\mathbf{k}$ 的平面里；从 $\mathbf{j}$ 轴转向 $\mathbf{k}$ 轴量角，$F$ 指向 $120^\circ$，$F^{0}$ 指向 $60^\circ$，$F^{\mathrm{rev}}$ 指向 $0^\circ$。于是 $F \approx (-0.3257, 0.5642, -0.3793, 0.6570)$，$F^{\mathrm{rev}} \approx (-0.3257, 0.5642, 0.7587, 0)$，两者相距 $2\sin\theta\sin\varphi \approx 1.3141$；$F$ 离过三态的大二维球面约 $41.07^\circ$，$F^{0}$ 就在这张球面上。把步长加大，左右之分在个别三态处会消失：$\eta = 1$ 时取两段相互垂直的弧，长度都是 $\pi^{1/3}$ 弧度，约 $83.9^\circ$，则 $\varphi = \pi$，$F = F^{\mathrm{rev}} = -x^{\mathrm{free}}$（`手工推导`）。
 
-所以选 $F$ 而不选 $F^{\mathrm{rev}}$，是母公理之外多作的一个选择：取定 $o$，映射 $x \mapsto [o, x, o]$ 保持读数而把每个乘积反序，公理对左右一视同仁。不想作这个选择，可以改用 $F^{0}$。哪一条更合物理，这里没有回答，未来律仍是模型选型（`MODEL`）。左平移、右平移与列维—奇维塔这三种联络见 É. Cartan 与 J. A. Schouten（*On the geometry of the group-manifold of simple and semi-simple groups*, *Proc. Akad. Wet. Amsterdam* **29**, 803–815, 1926），第 3 款所属的向量不变量理论见 H. Weyl（*The Classical Groups*, Princeton University Press, 1939）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/handed-second-order-law-and-bracket-closure.md)
+别的更新律呢？由三个态推出未来的律，只要与全部旋转交换，它的左右之分就只能藏在一个系数里；态更少时，连这个系数也没有。
+
+::: {.theorem #thm-ch39-rotation-commuting-maps title="与旋转交换的映射：左右之分只占一个系数" lean="D5/S3/Geometry/Orthogonality/EquivariantTuples.rotation_equivariant_iff,D5/S3/Geometry/Orthogonality/EquivariantTuples.isometry_equivariant_tfae,D5/S3/Geometry/Orthogonality/EquivariantTuples.isometry_equivariant_of_finrank_span"}
+设 $E$ 是 $m + 1$ 维欧氏空间，由一组标准正交基定向。对 $E$ 中的 $m$ 个向量 $x = (x_1, \dots, x_m)$，记 $\Gamma$ 为它们的内积矩阵，记 $*x$ 为对一切 $v \in E$ 满足 $\langle *x, v\rangle = \det(x_1, \dots, x_m, v)$ 的向量。等距指 $E$ 的线性等距 $Q$，行列式为 $1$ 时称为旋转，并记 $Qx = (Qx_1, \dots, Qx_m)$。
+
+1. **旋转允许什么**：设 $\mathcal{X}$ 是由线性无关的 $m$ 元组组成的任一集合，$G$ 是从 $\mathcal{X}$ 到 $E$ 的映射。对一切旋转 $Q$ 与一切满足 $x, Qx \in \mathcal{X}$ 的 $x$ 都有 $G(Qx) = QG(x)$，当且仅当存在 $\Gamma$ 的函数 $c_i$ 与 $\delta$，使对一切 $x \in \mathcal{X}$ 有 $G(x) = \sum_i c_i(\Gamma)x_i + \delta(\Gamma)\,{*x}$。
+2. **左右在一个系数里**：设 $G$ 对一切 $m$ 元组有定义，在线性无关的 $x$ 处对一切旋转 $Q$ 满足 $G(Qx) = QG(x)$，并写 $G(x) = \sum_i c_i x_i + \delta\,{*x}$。则对一切等距 $Q$ 都有 $G(Qx) = Q\bigl(\sum_i c_i x_i + \det Q\cdot\delta\,{*x}\bigr)$。下列各条等价：$G(Qx) = QG(x)$ 对一切等距 $Q$ 成立；它对某一个行列式为 $-1$ 的 $Q$ 成立；$\delta = 0$；$G(x)$ 落在 $x_1, \dots, x_m$ 的张成中。
+3. **自变量太少就不分左右**：设 $G$ 对 $E$ 中以同一指标集编号的一切向量族有定义，向量族 $x$ 的张成至少比 $E$ 低两维，$G$ 在 $x$ 处对一切旋转 $Q$ 满足 $G(Qx) = QG(x)$。则 $G(x)$ 落在 $x$ 的张成中，并且 $G(Qx) = QG(x)$ 对一切等距 $Q$ 成立。
+:::
+
+::: proof
+两个线性无关的 $m$ 元组若有相同的内积矩阵，总有一个旋转把一个带到另一个，所以系数只依赖 $\Gamma$。等距 $Q$ 满足 $*(Qx) = \det Q\cdot Q(*x)$，所以 $\delta$ 不变或变号。以 $x$ 的张成为镜面的反射不动 $x$，只使 $*x$ 反向，所以与一个行列式为 $-1$ 的等距交换，就迫使 $\delta = 0$。张成低两维或更多时，与张成正交的每个方向都能被某个不动 $x$ 的旋转反向；$G(x)$ 在这些旋转下不变，只能在张成中。行列式为 $-1$ 的等距，都是先作一个不动 $x$ 的反射、再作一个旋转，而这个反射也不动 $G(x)$，所以结论对一切等距成立。完整证明由 Lean 内核检查。
+:::
+
+放回 $S^3$（`手工推导`）：取 $m = 3$，三态的内积矩阵由三个两两读数决定，因为 $\langle x, y\rangle = 2\kappa(x, y) - 1$。所以在线性无关的三态上，与旋转交换的律由读数的四个函数 $c_1, c_2, c_3, \delta$ 给出，值落在 $S^3$ 上，恰等于说 $c^{\mathsf T}\Gamma c + \delta^2\det\Gamma = 1$（[`exists_unique_coefficients`](lean:D5/S3/Geometry/Orthogonality/EquivariantTuples.exists_unique_coefficients)，`LEAN ✓`）；读数管得住这四个函数，管不住 $*x$ 的朝向。与旋转交换、而只看过去与现在的律，自变量至多张成二维，比 $\mathbb{R}^4$ 低两维，所以永远不分左右；$x^{\mathrm{free}}$ 就是例子。把三态放到 $\mathbb{R}^5$ 的单位球面上，与旋转交换的律也不再分左右。
+
+所以选 $F$ 而不选 $F^{\mathrm{rev}}$，是母公理之外多作的一个选择：取定 $o$，映射 $x \mapsto [o, x, o]$ 保持读数而把每个乘积反序，公理对左右一视同仁。不想作这个选择，可以改用 $F^{0}$。哪一条更合物理，这里没有回答，未来律仍是模型选型（`MODEL`）。左平移、右平移与列维—奇维塔这三种联络见 É. Cartan 与 J. A. Schouten（*On the geometry of the group-manifold of simple and semi-simple groups*, *Proc. Akad. Wet. Amsterdam* **29**, 803–815, 1926），[@rem-ch39-handed-second-order-law] 第 3 款所属的向量不变量理论见 H. Weyl（*The Classical Groups*, Princeton University Press, 1939）。[完整证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0ab82a666c980fa3853a891bb6425b6e54c7fcc3/experiments/quantum-geometry/ch39-structure-theorems/handed-second-order-law-and-bracket-closure.md)
 
 ## 39.5.3 为什么二阶“关系的关系”足以构成场动力学骨架？比安基—雅可比反对称循环闭合与奥斯特罗格拉茨基非退化边界 {#sec-ch39-28-3}
 

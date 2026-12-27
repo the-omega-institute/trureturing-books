@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "74435e2d80e6b855b7c096d44112ef9bc476d656",
-  "pinned_at": "2026-12-27T06:51:16Z",
+  "commit": "5de34377ad71bb9762b3c97e08b7bed3d103dffa",
+  "pinned_at": "2026-12-27T06:45:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3086,6 +3086,45 @@
       "statement_id": "sha256:466c084bd6038b3759ebb37ae76bd9e013c7930fe213e3fe016d54d9eeb6cf3b",
       "line": 37,
       "signature": "theorem finite_k_iff {α : Type u} [Finite α] (app : α → α → α) : (∃ k, ∀ x y, app (app k x) y = x) ↔ Nonempty α ∧ Subsingleton α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/PlaneClosedLie/CompactForm.planeClosed_iff_of_posDef": {
+      "module": "D5/S3/Algebra/PlaneClosedLie/CompactForm",
+      "name": "D5.S3.Algebra.PlaneClosedLie.CompactForm.planeClosed_iff_of_posDef",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6b43c2cdec2882d8a677f17258f342a89d6309f0d330c89f6da90f725fda83",
+      "line": 567,
+      "signature": "theorem planeClosed_iff_of_posDef (B : 𝔤 →ₗ[ℝ] 𝔤 →ₗ[ℝ] ℝ) (hpos : ∀ x, x ≠ 0 → 0 < B x x) (hinv : ∀ x y z : 𝔤, B ⁅x, y⁆ z = -B y ⁅x, z⁆) : PlaneClosed ℝ 𝔤 ↔ (∀ X Y : 𝔤, ⁅X, Y⁆ = 0) ∨ Nonempty (𝔤 ≃ₗ⁅ℝ⁆ su2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/PlaneClosedLie/CompactForm.strict_planeClosed_iff_su2": {
+      "module": "D5/S3/Algebra/PlaneClosedLie/CompactForm",
+      "name": "D5.S3.Algebra.PlaneClosedLie.CompactForm.strict_planeClosed_iff_su2",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6b43c2cdec2882d8a677f17258f342a89d6309f0d330c89f6da90f725fda83",
+      "line": 403,
+      "signature": "theorem strict_planeClosed_iff_su2 (hdim : 2 ≤ Module.rank ℝ 𝔤) : (∀ X Y : 𝔤, LinearIndependent ℝ ![X, Y] → LinearIndependent ℝ ![X, Y, ⁅X, Y⁆] ∧ ∃ S : LieSubalgebra ℝ 𝔤, S.toSubmodule = span ℝ {X, Y, ⁅X, Y⁆}) ↔ Nonempty (𝔤 ≃ₗ⁅ℝ⁆ su2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Algebra/PlaneClosedLie/CompactForm.su2_of_one_direction": {
+      "module": "D5/S3/Algebra/PlaneClosedLie/CompactForm",
+      "name": "D5.S3.Algebra.PlaneClosedLie.CompactForm.su2_of_one_direction",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6b43c2cdec2882d8a677f17258f342a89d6309f0d330c89f6da90f725fda83",
+      "line": 484,
+      "signature": "theorem su2_of_one_direction (B : 𝔤 →ₗ[ℝ] 𝔤 →ₗ[ℝ] ℝ) (hpos : ∀ x, x ≠ 0 → 0 < B x x) (hinv : ∀ x y z : 𝔤, B ⁅x, y⁆ z = -B y ⁅x, z⁆) {X : 𝔤} (hX : ∃ Y : 𝔤, ⁅X, Y⁆ ≠ 0) (h : ∀ Y : 𝔤, ⁅X, ⁅X, Y⁆⁆ ∈ span ℝ {X, Y, ⁅X, Y⁆}) : Nonempty (𝔤 ≃ₗ⁅ℝ⁆ su2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13214,6 +13253,175 @@
       "statement_id": "sha256:8290384519fabbb47b99d637a47009c4903ac3ed57f4f1bccfa01c7a1cac221e",
       "line": 77,
       "signature": "theorem circuit_length (n : ℕ) : (circuit n).length = 2 * (n + 2)"
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/CoordinateGroups.monomial_pairs": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/CoordinateGroups",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.CoordinateGroups.monomial_pairs",
+      "kind": "theorem",
+      "statement_id": "sha256:a5ed071478020381747ba6f3ba4eda63db8adf99e52198b969ad5b980d182e76",
+      "line": 284,
+      "signature": "theorem monomial_pairs : (∀ x y : ι → K, orbit (affineGroup (monomialGroup K ι) (ι → K)) (x, y) = {p | hammingDist p.1 p.2 = hammingDist x y}) ∧ (∀ x y : ι → K, Nat.card (orbit (affineGroup (monomialGroup K ι) (ι → K)) (x, y)) = Nat.card K ^ Fintype.card ι * ((Fintype.card ι).choose (hammingDist x y) * (Nat.card K - 1) ^ hammingDist x y)) ∧ Nat.card (orbitRel.Quotient (affineGroup (monomialGroup K ι) (ι → K)) ((ι → K) × (ι → K))) = Fintype.card ι + 1 ∧ Nat.card (affineGroup (monomialGroup K ι) (ι → K)) = (Nat.card K - 1) ^ Fintype.card ι * (Fintype.card ι).factorial * Nat.card K ^ Fintype.card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/DifferenceOrbits.affineGroup_counts": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/DifferenceOrbits",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.DifferenceOrbits.affineGroup_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:933f1ff77cfa24e2d6708bd669147d24a433cc1a3384265e7c77ba5ef4a54a69",
+      "line": 98,
+      "signature": "theorem affineGroup_counts : Nat.card (affineGroup H V) * Nat.card (toPermHom H V).ker = Nat.card H * Nat.card V ∧ (∀ x y : V, Nat.card (orbit (affineGroup H V) (x, y)) = Nat.card V * Nat.card (orbit H (x - y))) ∧ Nat.card (orbitRel.Quotient (affineGroup H V) (V × V)) = Nat.card (orbitRel.Quotient H V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/DifferenceOrbits.affineGroup_counts_of_free": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/DifferenceOrbits",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.DifferenceOrbits.affineGroup_counts_of_free",
+      "kind": "theorem",
+      "statement_id": "sha256:933f1ff77cfa24e2d6708bd669147d24a433cc1a3384265e7c77ba5ef4a54a69",
+      "line": 298,
+      "signature": "theorem affineGroup_counts_of_free [Finite V] : (∀ x y : V, x ≠ y → Nat.card (orbit (affineGroup H V) (x, y)) = Nat.card V * Nat.card H) ∧ (∀ x : V, Nat.card (orbit (affineGroup H V) (x, x)) = Nat.card V) ∧ Nat.card (orbitRel.Quotient (affineGroup H V) (V × V)) = 1 + (Nat.card V - 1) / Nat.card H ∧ (Nontrivial V → Nat.card (affineGroup H V) = Nat.card V * Nat.card H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/DifferenceOrbits.invariant_iff_difference": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/DifferenceOrbits",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.DifferenceOrbits.invariant_iff_difference",
+      "kind": "theorem",
+      "statement_id": "sha256:933f1ff77cfa24e2d6708bd669147d24a433cc1a3384265e7c77ba5ef4a54a69",
+      "line": 140,
+      "signature": "theorem invariant_iff_difference {β : Type*} (f : V × V → β) : (∀ g ∈ affineGroup H V, ∀ x y, f (g x, g y) = f (x, y)) ↔ ∃ F : V → β, (∀ (h : H) (d : V), F (h • d) = F d) ∧ ∀ x y, f (x, y) = F (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/DigitLoad.difference_class_load": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/DigitLoad",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.DigitLoad.difference_class_load",
+      "kind": "theorem",
+      "statement_id": "sha256:5b80859a99e52d828628358e0572c3ea5ddf18c979095ece283161448d0ff51a",
+      "line": 116,
+      "signature": "theorem difference_class_load [DecidableEq ι] (d : ι → Scalar) : ∑ x : ι → Scalar, (X : ℕ[X]) ^ load (x, x - d) = loadPolynomial (Fintype.card ι) (oddCount d) ∧ Set.range (fun x : ι → Scalar => load (x, x - d)) = {v | ∃ j ≤ Fintype.card ι, v = oddCount d + 2 * j}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/DigitLoad.two_mul_sum_load": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/DigitLoad",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.DigitLoad.two_mul_sum_load",
+      "kind": "theorem",
+      "statement_id": "sha256:5b80859a99e52d828628358e0572c3ea5ddf18c979095ece283161448d0ff51a",
+      "line": 201,
+      "signature": "theorem two_mul_sum_load (S : Finset ((ι → Scalar) × (ι → Scalar))) (hS : ∀ u : Scalar, ∀ p ∈ S, (p.1 + fun _ => u, p.2 + fun _ => u) ∈ S) : 2 * ∑ p ∈ S, load p = 3 * Fintype.card ι * S.card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/LoadStabilisers.constant_difference_extremes": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/LoadStabilisers",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.LoadStabilisers.constant_difference_extremes",
+      "kind": "theorem",
+      "statement_id": "sha256:432b2d822a64c946540c78a84ebbd55fc6ae354d8b87a0ca0b83c699057d817a",
+      "line": 213,
+      "signature": "theorem constant_difference_extremes (x y : ι → Scalar) (u : Scalarˣ) (h : x - y = fun _ => (u : Scalar)) : {p ∈ orbit (affineGroup Scalarˣ (ι → Scalar)) (x, y) | load p = 0} = {(fun _ => ω + 1, 0)} ∧ {p ∈ orbit (affineGroup Scalarˣ (ι → Scalar)) (x, y) | load p = 3 * Fintype.card ι} = {(fun _ => 1, fun _ => ω + 1), (fun _ => ω, fun _ => ω + 1)}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/LoadStabilisers.load_invariant_iff": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/LoadStabilisers",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.LoadStabilisers.load_invariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:432b2d822a64c946540c78a84ebbd55fc6ae354d8b87a0ca0b83c699057d817a",
+      "line": 105,
+      "signature": "theorem load_invariant_iff (g : Equiv.Perm (ι → Scalar)) (hg : g ∈ affineGroup ((ι → Scalar) ≃ₗ[Scalar] (ι → Scalar)) (ι → Scalar)) : (∀ x y, load (g x, g y) = load (x, y)) ↔ ∃ σ : Equiv.Perm ι, ∀ w, g w = w ∘ σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/OrbitLoads.coordinate_orbit_load": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/OrbitLoads",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.OrbitLoads.coordinate_orbit_load",
+      "kind": "theorem",
+      "statement_id": "sha256:a749598f6c8b08e550ae5bba031d466ed899b2066c177e439bff174a8125f9c9",
+      "line": 287,
+      "signature": "theorem coordinate_orbit_load (x y : ι → Scalar) : load '' orbit (affineGroup (ι → Scalarˣ) (ι → Scalar)) (x, y) = (if x = y then {v | ∃ j ≤ Fintype.card ι, v = 2 * j} else Set.Iic (2 * Fintype.card ι + hammingDist x y)) ∧ load '' orbit (affineGroup (monomialGroup Scalar ι) (ι → Scalar)) (x, y) = load '' orbit (affineGroup (ι → Scalarˣ) (ι → Scalar)) (x, y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/OrbitLoads.scalar_orbit_full_range": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/OrbitLoads",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.OrbitLoads.scalar_orbit_full_range",
+      "kind": "theorem",
+      "statement_id": "sha256:a749598f6c8b08e550ae5bba031d466ed899b2066c177e439bff174a8125f9c9",
+      "line": 215,
+      "signature": "theorem scalar_orbit_full_range (x y : ι → Scalar) : ((0 ∈ load '' orbit (affineGroup Scalarˣ (ι → Scalar)) (x, y) ∧ 3 * Fintype.card ι ∈ load '' orbit (affineGroup Scalarˣ (ι → Scalar)) (x, y)) ↔ ∃ u : Scalarˣ, x - y = fun _ => (u : Scalar)) ∧ ((∃ u : Scalarˣ, x - y = fun _ => (u : Scalar)) → load '' orbit (affineGroup Scalarˣ (ι → Scalar)) (x, y) = {v | ∃ j ≤ Fintype.card ι, v = 2 * j ∨ v = Fintype.card ι + 2 * j}) ∧ (2 ≤ Fintype.card ι → ¬ Set.Iic (3 * Fintype.card ι) ⊆ load '' orbit (affineGroup Scalarˣ (ι → Scalar)) (x, y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/SixBitWords.digits_recentred": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/SixBitWords",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.SixBitWords.digits_recentred",
+      "kind": "theorem",
+      "statement_id": "sha256:0ed60fa3321d6de4ae633119e6ce1a71c9631cef100644b0045877bba6786b87",
+      "line": 67,
+      "signature": "theorem digits_recentred : (∀ a b : Fin 64, digits (a ^^^ b) = digits a + digits b) ∧ (∀ a w : Fin 64, digits (recentred a w) = (ω : Scalar) • (digits w - digits a) + digits a) ∧ ∀ p : Fin 64 × Fin 64, wordLoad p = load (digits p.1, digits p.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/SixBitWords.word_groups": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/SixBitWords",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.SixBitWords.word_groups",
+      "kind": "theorem",
+      "statement_id": "sha256:0ed60fa3321d6de4ae633119e6ce1a71c9631cef100644b0045877bba6786b87",
+      "line": 216,
+      "signature": "theorem word_groups : ((∀ g, g ∈ Subgroup.closure (Set.range recentred) ↔ ∃ (u : Scalarˣ) (t : Fin 3 → Scalar), ∀ w, digits (g w) = u • digits w + t) ∧ Nat.card (Subgroup.closure (Set.range recentred)) = 192 ∧ Nat.card (orbitRel.Quotient (Subgroup.closure (Set.range recentred)) (Fin 64 × Fin 64)) = 22) ∧ ((∀ g, g ∈ Subgroup.closure (Set.range recentred ∪ digitRotations) ↔ ∃ (u : Fin 3 → Scalarˣ) (t : Fin 3 → Scalar), ∀ w, digits (g w) = u • digits w + t) ∧ Nat.card (Subgroup.closure (Set.range recentred ∪ digitRotations)) = 1728 ∧ Nat.card (orbitRel.Quotient (Subgroup.closure (Set.range recent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/GroupActions/AffinePairs/SixBitWords.word_load_mean": {
+      "module": "D5/S3/Combinatorics/GroupActions/AffinePairs/SixBitWords",
+      "name": "D5.S3.Combinatorics.GroupActions.AffinePairs.SixBitWords.word_load_mean",
+      "kind": "theorem",
+      "statement_id": "sha256:0ed60fa3321d6de4ae633119e6ce1a71c9631cef100644b0045877bba6786b87",
+      "line": 282,
+      "signature": "theorem word_load_mean (Γ : Subgroup (Equiv.Perm (Fin 64))) (hΓ : ∀ a, recentred a ∈ Γ) (p : Fin 64 × Fin 64) : open Classical in 2 * ∑ q with q ∈ orbit Γ p, wordLoad q = 9 * Nat.card (orbit Γ p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/GroupWords/TwistedRotationFixedWords.card_fixed_twistedRotation": {
       "module": "D5/S3/Combinatorics/GroupWords/TwistedRotationFixedWords",
@@ -26392,6 +26600,58 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Orthogonality/EquivariantTuples.exists_unique_coefficients": {
+      "module": "D5/S3/Geometry/Orthogonality/EquivariantTuples",
+      "name": "D5.S3.Geometry.Orthogonality.EquivariantTuples.exists_unique_coefficients",
+      "kind": "theorem",
+      "statement_id": "sha256:a8368a755fe8f65511d16838e32f50e062526229117272dd9fd41126b8f3fb2e",
+      "line": 188,
+      "signature": "theorem exists_unique_coefficients {x : Fin m → E} (hx : LinearIndependent ℝ x) (v : E) : ∃ (c : Fin m → ℝ) (δ : ℝ), v = ∑ i, c i • x i + δ • cross b x ∧ ‖v‖ ^ 2 = c ⬝ᵥ gram ℝ x *ᵥ c + δ ^ 2 * (gram ℝ x).det ∧ ∀ (c' : Fin m → ℝ) (δ' : ℝ), v = ∑ i, c' i • x i + δ' • cross b x → c' = c ∧ δ' = δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/EquivariantTuples.isometry_equivariant_of_finrank_span": {
+      "module": "D5/S3/Geometry/Orthogonality/EquivariantTuples",
+      "name": "D5.S3.Geometry.Orthogonality.EquivariantTuples.isometry_equivariant_of_finrank_span",
+      "kind": "theorem",
+      "statement_id": "sha256:a8368a755fe8f65511d16838e32f50e062526229117272dd9fd41126b8f3fb2e",
+      "line": 414,
+      "signature": "theorem isometry_equivariant_of_finrank_span {ι : Type*} {x : ι → E} (hd : finrank ℝ (span ℝ (Set.range x)) + 2 ≤ finrank ℝ E) {G : (ι → E) → E} (hG : ∀ Q : E ≃ₗᵢ[ℝ] E, isoDet Q = 1 → G (Q ∘ x) = Q (G x)) : G x ∈ span ℝ (Set.range x) ∧ ∀ Q : E ≃ₗᵢ[ℝ] E, G (Q ∘ x) = Q (G x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/EquivariantTuples.isometry_equivariant_tfae": {
+      "module": "D5/S3/Geometry/Orthogonality/EquivariantTuples",
+      "name": "D5.S3.Geometry.Orthogonality.EquivariantTuples.isometry_equivariant_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:a8368a755fe8f65511d16838e32f50e062526229117272dd9fd41126b8f3fb2e",
+      "line": 360,
+      "signature": "theorem isometry_equivariant_tfae {x : Fin m → E} (hx : LinearIndependent ℝ x) {G : (Fin m → E) → E} (hG : ∀ Q : E ≃ₗᵢ[ℝ] E, isoDet Q = 1 → G (Q ∘ x) = Q (G x)) {c : Fin m → ℝ} {δ : ℝ} (hv : G x = ∑ i, c i • x i + δ • cross b x) : (∀ Q : E ≃ₗᵢ[ℝ] E, G (Q ∘ x) = Q (∑ i, c i • x i + (isoDet Q * δ) • cross b x)) ∧ [∀ Q : E ≃ₗᵢ[ℝ] E, G (Q ∘ x) = Q (G x), ∃ Q : E ≃ₗᵢ[ℝ] E, isoDet Q = -1 ∧ G (Q ∘ x) = Q (G x), δ = 0, G x ∈ span ℝ (Set.range x)].TFAE",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/EquivariantTuples.rotation_equivariant_iff": {
+      "module": "D5/S3/Geometry/Orthogonality/EquivariantTuples",
+      "name": "D5.S3.Geometry.Orthogonality.EquivariantTuples.rotation_equivariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a8368a755fe8f65511d16838e32f50e062526229117272dd9fd41126b8f3fb2e",
+      "line": 300,
+      "signature": "theorem rotation_equivariant_iff {𝒳 : Set (Fin m → E)} (hind : ∀ x ∈ 𝒳, LinearIndependent ℝ x) (G : (Fin m → E) → E) : (∀ Q : E ≃ₗᵢ[ℝ] E, isoDet Q = 1 → ∀ x ∈ 𝒳, Q ∘ x ∈ 𝒳 → G (Q ∘ x) = Q (G x)) ↔ ∃ (c : Matrix (Fin m) (Fin m) ℝ → Fin m → ℝ) (δ : Matrix (Fin m) (Fin m) ℝ → ℝ), ∀ x ∈ 𝒳, G x = ∑ i, c (gram ℝ x) i • x i + δ (gram ℝ x) • cross b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
       "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
@@ -26438,6 +26698,58 @@
       "statement_id": "sha256:eeeafc5d388504009f89b6aa1f74da33bbdefabb1f9a59ee85895c1ecea43b2a",
       "line": 127,
       "signature": "theorem rational_six_axis_open_cover : (∀ i : Fin 6, IsOpen (color i)) ∧ (∀ (i : Fin 6) (x : UnitSphere), x ∈ color i → ∀ (y : UnitSphere), y ∈ color i → inner ℝ (x : Space) (y : Space) ≠ 0) ∧ (⋃ i : Fin 6, color i) = Set.univ"
+    },
+    "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.exists_mirror_symmetric_triple_iff": {
+      "module": "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw",
+      "name": "D5.S3.Geometry.Orthogonality.SecondOrderTransferLaw.exists_mirror_symmetric_triple_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:774016a3ff2bd0fb01f6b3efacf3828761e0e4a327e5e61554ebc1b0d584ff8d",
+      "line": 561,
+      "signature": "theorem exists_mirror_symmetric_triple_iff (η : ℝ) : (∃ xm x₀ y : ℍ[ℝ], ‖xm‖ = 1 ∧ ‖x₀‖ = 1 ∧ ‖y‖ = 1 ∧ LinearIndependent ℝ ![xm, x₀, y] ∧ ∃ Q : ℍ[ℝ] ≃ₗᵢ[ℝ] ℍ[ℝ], isoDet Q = -1 ∧ law η (Q xm) (Q x₀) (Q y) = Q (law η xm x₀ y)) ↔ η = 0 ∨ 1 < |η| * π ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.law_coefficients": {
+      "module": "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw",
+      "name": "D5.S3.Geometry.Orthogonality.SecondOrderTransferLaw.law_coefficients",
+      "kind": "theorem",
+      "statement_id": "sha256:774016a3ff2bd0fb01f6b3efacf3828761e0e4a327e5e61554ebc1b0d584ff8d",
+      "line": 410,
+      "signature": "theorem law_coefficients (η : ℝ) (hm : ‖xm‖ = 1) (h0 : ‖x₀‖ = 1) (hy : ‖y‖ = 1) (hind : LinearIndependent ℝ ![xm, x₀, y]) {a b e δ : ℝ} (ha : ⟪xm, x₀⟫ = a) (hb : ⟪x₀, y⟫ = b) (he : ⟪xm, y⟫ = e) (hδ : normalCoefficient η xm x₀ y = δ) : law η xm x₀ y = (-cos ‖kick η xm x₀ y‖ + a * (a * b - e) * δ / (1 - a ^ 2)) • xm + (2 * a * cos ‖kick η xm x₀ y‖ + a * (a * e - b) * δ / (1 - a ^ 2)) • x₀ + (a * δ) • y + δ • cross quaternionBasis ![xm, x₀, y] ∧ reversedLaw η xm x₀ y = (-cos ‖kick η xm x₀ y‖ + a * (a * b - e) * δ / (1 - a ^ 2)) • xm + (2 * a * cos ‖kick η xm x₀ y‖ + a * (a * e - b) * δ / (1 - a ^",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.law_isometry": {
+      "module": "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw",
+      "name": "D5.S3.Geometry.Orthogonality.SecondOrderTransferLaw.law_isometry",
+      "kind": "theorem",
+      "statement_id": "sha256:774016a3ff2bd0fb01f6b3efacf3828761e0e4a327e5e61554ebc1b0d584ff8d",
+      "line": 185,
+      "signature": "theorem law_isometry (η : ℝ) (xm x₀ y : ℍ[ℝ]) (Q : ℍ[ℝ] ≃ₗᵢ[ℝ] ℍ[ℝ]) : (isoDet Q = 1 → law η (Q xm) (Q x₀) (Q y) = Q (law η xm x₀ y)) ∧ (isoDet Q = -1 → law η (Q xm) (Q x₀) (Q y) = Q (reversedLaw η xm x₀ y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw.law_mirror_symmetric_tfae": {
+      "module": "D5/S3/Geometry/Orthogonality/SecondOrderTransferLaw",
+      "name": "D5.S3.Geometry.Orthogonality.SecondOrderTransferLaw.law_mirror_symmetric_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:774016a3ff2bd0fb01f6b3efacf3828761e0e4a327e5e61554ebc1b0d584ff8d",
+      "line": 502,
+      "signature": "theorem law_mirror_symmetric_tfae (η : ℝ) (hm : ‖xm‖ = 1) (h0 : ‖x₀‖ = 1) (hy : ‖y‖ = 1) (hind : LinearIndependent ℝ ![xm, x₀, y]) : [∀ Q : ℍ[ℝ] ≃ₗᵢ[ℝ] ℍ[ℝ], law η (Q xm) (Q x₀) (Q y) = Q (law η xm x₀ y), ∃ Q : ℍ[ℝ] ≃ₗᵢ[ℝ] ℍ[ℝ], isoDet Q = -1 ∧ law η (Q xm) (Q x₀) (Q y) = Q (law η xm x₀ y), law η xm x₀ y ∈ span ℝ {xm, x₀, y}, law η xm x₀ y = reversedLaw η xm x₀ y, ∃ k : ℤ, ‖kick η xm x₀ y‖ = k * π].TFAE",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Polygons/BalancedPlanarClosure.result": {
       "module": "D5/S3/Geometry/Polygons/BalancedPlanarClosure",
@@ -33358,6 +33670,188 @@
       "statement_id": "sha256:76e5d66cea678b0623f64972373cdc8d142e385eb1386e44eeaeffc38ee767cc",
       "line": 24,
       "signature": "theorem has_visible_archive_decoder_through_iff (S : System X A Y) (starts : List X) (limit radius : Nat) : HasVisibleArchiveDecoderThrough S starts limit radius ↔ ∀ x ∈ starts, ∀ y ∈ starts, ∀ left right, left.length ≤ limit → right.length ≤ limit → Legal S x left → Legal S y right → visibleArchive S x left = visibleArchive S y right → clock S x left - clock S y right ≤ (radius : Int) + radius",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/DirectionCouplings.mem_hiddenSymmetries_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/DirectionCouplings",
+      "name": "D5.S3.ObserverMemory.CellNetworks.DirectionCouplings.mem_hiddenSymmetries_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:12d8d3771520f09ffc0842d506a1d7eaa8b0bccb319c9f54fe6546ccf11caf4d",
+      "line": 170,
+      "signature": "theorem mem_hiddenSymmetries_iff [Fintype ι] (hL : ∀ e, L e ≠ 1) (s : ι → Perm (ZMod 3)) (g : Relabelling 3 (Torus L)) : g ∈ hiddenSymmetries (directionNetwork L s) ↔ ∃ a : ZMod 3, g = staggered (directionSign s) a ∧ (a = 0 ∨ ∀ e, Perm.sign (s e) = -1 → Even (L e))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/DirectionCouplings.mem_symmetries_iff_affine": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/DirectionCouplings",
+      "name": "D5.S3.ObserverMemory.CellNetworks.DirectionCouplings.mem_symmetries_iff_affine",
+      "kind": "theorem",
+      "statement_id": "sha256:12d8d3771520f09ffc0842d506a1d7eaa8b0bccb319c9f54fe6546ccf11caf4d",
+      "line": 304,
+      "signature": "theorem mem_symmetries_iff_affine [Fintype ι] (hL : ∀ e, L e ≠ 1) (hL4 : ∀ e f, e ≠ f → L e = 4 → L f ≠ 2 ∧ L f ≠ 4) (s : ι → Perm (ZMod 3)) (g : Relabelling 3 (Torus L)) : g ∈ (directionNetwork L s).symmetries ↔ ∃ (P : Perm ι) (δ : ZMod 3) (hP : IsCompatible L s P δ) (ε : ι → ℤˣ) (a : Torus L) (b : ZMod 3), (b = 0 ∨ ∀ e, Perm.sign (s e) = -1 → Even (L e)) ∧ g.cells = affine P hP.length ε a ∧ ∀ x, g.axes x = rotation (2 * δ + directionSign s x • b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/HiddenRotations.balanced_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/HiddenRotations",
+      "name": "D5.S3.ObserverMemory.CellNetworks.HiddenRotations.balanced_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e2a8439fdbdf8fac809a4ac0435f1a60a5e416308c1f56637de4312b3ce5149b",
+      "line": 99,
+      "signature": "theorem balanced_iff : Balanced N ↔ ∃ θ : V → ℤˣ, ∀ i j, N.graph.Adj i j → θ i * θ j = Perm.sign (N.label i j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/HiddenRotations.exists_hidden_symmetry_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/HiddenRotations",
+      "name": "D5.S3.ObserverMemory.CellNetworks.HiddenRotations.exists_hidden_symmetry_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e2a8439fdbdf8fac809a4ac0435f1a60a5e416308c1f56637de4312b3ce5149b",
+      "line": 222,
+      "signature": "theorem exists_hidden_symmetry_iff (hc : N.graph.Connected) : ((∃ g ∈ N.symmetries, g.cells = 1 ∧ g ≠ 1) ↔ Balanced N) ∧ ∀ θ : V → ℤˣ, (∀ i j, N.graph.Adj i j → θ i * θ j = Perm.sign (N.label i j)) → ∃ e : Multiplicative (ZMod 3) ≃* hiddenSymmetries N, ∀ a : ZMod 3, (e (.ofAdd a) : Relabelling 3 V) = staggered θ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/HiddenRotations.uniform_rotation_mem_symmetries_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/HiddenRotations",
+      "name": "D5.S3.ObserverMemory.CellNetworks.HiddenRotations.uniform_rotation_mem_symmetries_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e2a8439fdbdf8fac809a4ac0435f1a60a5e416308c1f56637de4312b3ce5149b",
+      "line": 149,
+      "signature": "theorem uniform_rotation_mem_symmetries_iff {b : ZMod 3} (hb : b ≠ 0) : (⟨1, fun _ => rotation b⟩ : Relabelling 3 V) ∈ N.symmetries ↔ ∀ i j, N.graph.Adj i j → Perm.sign (N.label i j) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/Reversal.exists_controls": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/Reversal",
+      "name": "D5.S3.ObserverMemory.CellNetworks.Reversal.exists_controls",
+      "kind": "theorem",
+      "statement_id": "sha256:393e629986070dd48913d1f59c4c845e120aac5d491239839d034e9e30f5beda",
+      "line": 322,
+      "signature": "theorem exists_controls (ν : ℤ → V → Bits d) : ∃ (c : ℤ → V → Word d) (X : ℤ → V → Cell d), (∀ t, X (t + 1) = N.step (c t) (X t)) ∧ ∀ t i, (X t i).n = ν t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/Reversal.no_reversed_history": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/Reversal",
+      "name": "D5.S3.ObserverMemory.CellNetworks.Reversal.no_reversed_history",
+      "kind": "theorem",
+      "statement_id": "sha256:393e629986070dd48913d1f59c4c845e120aac5d491239839d034e9e30f5beda",
+      "line": 278,
+      "signature": "theorem no_reversed_history [Nonempty V] (N' : Network d V) (g : Relabelling d V) (c' : V → Word d) (W' : V → Cell d) : ∃ t, history N' c' W' t ≠ g.words (history N 0 zeroWorld (-t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/Reversal.no_uniform_reversal": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/Reversal",
+      "name": "D5.S3.ObserverMemory.CellNetworks.Reversal.no_uniform_reversal",
+      "kind": "theorem",
+      "statement_id": "sha256:393e629986070dd48913d1f59c4c845e120aac5d491239839d034e9e30f5beda",
+      "line": 381,
+      "signature": "theorem no_uniform_reversal [Nonempty V] (N' : Network d V) (g : Relabelling d V) (c c' : ℤ → V → Word d) : ∃ X : ℤ → V → Cell d, (∀ t, X (t + 1) = N.step (c t) (X t)) ∧ ∀ Y : ℤ → V → Cell d, (∀ t, Y (t + 1) = N'.step (c' t) (Y t)) → ∃ t, (fun i => (Y t i).n) ≠ g.words fun i => (X (-t) i).n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/Reversal.reversed_history_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/Reversal",
+      "name": "D5.S3.ObserverMemory.CellNetworks.Reversal.reversed_history_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:393e629986070dd48913d1f59c4c845e120aac5d491239839d034e9e30f5beda",
+      "line": 161,
+      "signature": "theorem reversed_history_iff (c c' : V → Word d) (W : V → Cell d) : (∃ W', ∀ t, history N c' W' t = history N c W (-t)) ↔ ∀ i, ∃ u' : Word d, ∀ s : ℤ, doors (history N c W s i) ((turnBy (c' i) ^ (-s)) u') = doors (history N c W s i) ((turnBy (c i) ^ s) (W i).u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/Reversal.time_reversal": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/Reversal",
+      "name": "D5.S3.ObserverMemory.CellNetworks.Reversal.time_reversal",
+      "kind": "theorem",
+      "statement_id": "sha256:393e629986070dd48913d1f59c4c845e120aac5d491239839d034e9e30f5beda",
+      "line": 54,
+      "signature": "theorem time_reversal (N : Network d V) (c : V → Word d) : (∀ W, mirror N (mirror N W) = W) ∧ ∀ W, mirror N ((N.step c).symm (mirror N W)) = N.tick turn.symm (fun i => turn (c i) + fun _ => (1, 0)) W",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/StaggeredCube.existsUnique_cubeNetwork_symmetry": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/StaggeredCube",
+      "name": "D5.S3.ObserverMemory.CellNetworks.StaggeredCube.existsUnique_cubeNetwork_symmetry",
+      "kind": "theorem",
+      "statement_id": "sha256:bf63efad1d89d755c0dd894818da6778f9d03e8a67ca934d104e6ff078ba9472",
+      "line": 94,
+      "signature": "theorem existsUnique_cubeNetwork_symmetry (i j : Cube) (k l : ZMod 3) : ∃! g : Relabelling 3 Cube, g ∈ cubeNetwork.symmetries ∧ g.cells i = j ∧ g.axes i k = l",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/StaggeredCube.mem_cubeNetwork_symmetries_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/StaggeredCube",
+      "name": "D5.S3.ObserverMemory.CellNetworks.StaggeredCube.mem_cubeNetwork_symmetries_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bf63efad1d89d755c0dd894818da6778f9d03e8a67ca934d104e6ff078ba9472",
+      "line": 61,
+      "signature": "theorem mem_cubeNetwork_symmetries_iff (g : Relabelling 3 Cube) : g ∈ cubeNetwork.symmetries ↔ ∃ a b, g = cubeSymmetry a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/Symmetries.mem_symmetries_iff": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/Symmetries",
+      "name": "D5.S3.ObserverMemory.CellNetworks.Symmetries.mem_symmetries_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:01dd92b1c2dbbc136b443578ccee2f020957d40a0ed614c9bae76c992f2fd87c",
+      "line": 422,
+      "signature": "theorem mem_symmetries_iff (N : Network d V) (g : Relabelling d V) : (g ∈ N.symmetries ↔ (∀ i, ∃ a, g.axes i = rotation a) ∧ (∀ i j, N.graph.Adj (g.cells i) (g.cells j) ↔ N.graph.Adj i j) ∧ ∀ i j, N.graph.Adj i j → g.axes i * N.label i j * (g.axes j)⁻¹ = N.label (g.cells i) (g.cells j)) ∧ ∀ c c' : V → Word d, (∀ W, g.world (N.step c W) = N.step c' (g.world W)) ↔ c' = g.words c ∧ g ∈ N.symmetries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/CellNetworks/SymmetryCounts.card_symmetries": {
+      "module": "D5/S3/ObserverMemory/CellNetworks/SymmetryCounts",
+      "name": "D5.S3.ObserverMemory.CellNetworks.SymmetryCounts.card_symmetries",
+      "kind": "theorem",
+      "statement_id": "sha256:6ea8b8766bd345e33d074fda67cd64227d2a47b39679ed98e8a32b57a3c9b80a",
+      "line": 394,
+      "signature": "theorem card_symmetries {ι : Type*} [DecidableEq ι] [Fintype ι] {L : ι → ℕ} (hL : ∀ e, 2 ≤ L e) (s : ι → Perm (ZMod 3)) [Decidable (∀ e, Perm.sign (s e) = -1 → Even (L e))] : Nat.card (directionNetwork L s).symmetries = (∏ e, L e) * 2 ^ Nat.card {i // 3 ≤ splitLength L i} * Nat.card {P : Perm (ι ⊕ {e : ι // L e = 4}) // ∃ δ, IsCompatible (splitLength L) (splitCoupling L s) P δ} * if ∀ e, Perm.sign (s e) = -1 → Even (L e) then 3 else 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42258,6 +42752,58 @@
       "statement_id": "sha256:2032aff891d60a3306488332b1871ebff3275d6841af9bf56eb6509b3e482462",
       "line": 92,
       "signature": "theorem mem_closure_lineReflections_iff {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (g : F ≃ₗᵢ[ℝ] F) : g ∈ Subgroup.closure {ρ : F ≃ₗᵢ[ℝ] F | ∃ v : F, v ≠ 0 ∧ ρ = (ℝ ∙ v).reflection} ↔ Even (Module.finrank ℝ F) ∨ LinearMap.det (g.toLinearEquiv : F →ₗ[ℝ] F) = 1"
+    },
+    "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.central_involution_of_unique_reading": {
+      "module": "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison",
+      "name": "D5.S3.Quantum.Algebra.Comparison.PlaneClosedComparison.central_involution_of_unique_reading",
+      "kind": "theorem",
+      "statement_id": "sha256:599c450befde30d329f0ffdcae599aea54b9dad6d3defb1815c70043d6eb0cdf",
+      "line": 301,
+      "signature": "theorem central_involution_of_unique_reading (C : TernaryComparison M) {o z : M} (hz : z ≠ o) (h : ∀ y, C.kappa o y = C.kappa o z → y = z) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.compact_connected_group": {
+      "module": "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison",
+      "name": "D5.S3.Quantum.Algebra.Comparison.PlaneClosedComparison.compact_connected_group",
+      "kind": "theorem",
+      "statement_id": "sha256:599c450befde30d329f0ffdcae599aea54b9dad6d3defb1815c70043d6eb0cdf",
+      "line": 181,
+      "signature": "theorem compact_connected_group (C : TernaryComparison M) (hC : ReadingComplete C) (hconn : C.ChainConnected) {r : ℕ} (hr : C.HasFeatureRank r) (o : M) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.comparison_planeClosed_iff": {
+      "module": "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison",
+      "name": "D5.S3.Quantum.Algebra.Comparison.PlaneClosedComparison.comparison_planeClosed_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:599c450befde30d329f0ffdcae599aea54b9dad6d3defb1815c70043d6eb0cdf",
+      "line": 275,
+      "signature": "theorem comparison_planeClosed_iff (C : TernaryComparison M) (hC : ReadingComplete C) (hconn : C.ChainConnected) {r : ℕ} (hr : C.HasFeatureRank r) (o : M) {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison.su2_and_so3_occur": {
+      "module": "D5/S3/Quantum/Algebra/Comparison/PlaneClosedComparison",
+      "name": "D5.S3.Quantum.Algebra.Comparison.PlaneClosedComparison.su2_and_so3_occur",
+      "kind": "theorem",
+      "statement_id": "sha256:599c450befde30d329f0ffdcae599aea54b9dad6d3defb1815c70043d6eb0cdf",
+      "line": 415,
+      "signature": "theorem su2_and_so3_occur : (∃ (N : Type) (C : TernaryComparison N), ReadingComplete C ∧ C.ChainConnected ∧ (∃ r, C.HasFeatureRank r) ∧ C.Noncommutative ∧ (∀ x, ∃! y, C.kappa x y = 0) ∧ ∀ o : N, letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev": {
       "module": "D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence",
