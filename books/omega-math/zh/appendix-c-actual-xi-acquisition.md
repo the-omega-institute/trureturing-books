@@ -1,6 +1,6 @@
 # 实际 ξ 标量采集与有限窗口单重性半判定 {#sec-om-appc-actual-xi-acquisition}
 
-[无限出现谱的上峰证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate)需要完整读数，不能把截断零点表当作完整源。本节对实际黎曼 ξ 函数给出这个读数的数学上可计算的供应方式：先从补偿后的零点展开取得精确标量，再用无极点的 θ 积分和有理误差包围取得报告，最后接入闭窗口二分。随后比较两种无需 RH 的机制：轮廓总计数与互不相交的单零点圆盘，以及直接排除函数与导数共同零点的有限覆盖。全部新增论证均为**手工推导，未经 Lean 检查**。这里没有实现或运行经认证的 ξ 评估器，没有取得任何实际零点窗口的单重性证书，也没有证明全高度零点单重性。
+[无限出现谱的上峰证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate)需要完整读数，不能把截断零点表当作完整源。本节对实际黎曼 ξ 函数给出这个读数的数学上可计算的供应方式：先从补偿后的零点展开取得精确标量，再用无极点的 θ 积分和有理误差包围取得报告，最后接入闭窗口二分。随后比较两种无需 RH 的机制：轮廓总计数与互不相交的单零点圆盘，以及直接排除函数与导数共同零点的有限覆盖。除[碰撞反例](#sec-om-appc-contour-collision)中所引的冻结声明外，全部新增论证均为**手工推导**；该声明只涉及两个二次式的取值与增量，不涉及 ξ。这里没有实现或运行经认证的 ξ 评估器，没有取得任何实际零点窗口的单重性证书，也没有证明全高度零点单重性。
 
 ## 实际补偿展开固定完整读数 {#sec-om-appc-xi-scalar-identity}
 
@@ -384,7 +384,7 @@ $$
 f_\varepsilon'=f_0'=2z.
 $$
 
-共同值报告 $z^2-\varepsilon^2/2$、绝对误差 $\varepsilon^2/2$ 及精确导数报告 $2z$ 同时兼容两者，连精确总计数二都相同。因此在这个解析函数类上，任意正的固定绝对值误差预算都不能普遍区分单根与双根。这个反例族不是实际 ξ 的替代实现，也不是实际 ξ 运行时间的下界。
+共同值报告 $z^2-\varepsilon^2/2$、绝对误差 $\varepsilon^2/2$ 及精确导数报告 $2z$ 同时兼容两者，连精确总计数二都相同。这一比较的代数部分是[冻结声明](lean:D5/S3/Algebra/RootDifferenceProducts.double_root_within_every_budget)：在任意交换环上（载体取在最低宇宙层，即 Lean 中的 `Type`），$z^2$ 与 $z^2-e^2$ 处处相差常数 $e^2$，增量处处相同，后者等于 $(z-e)(z+e)$；对每个正有理预算 $b$，都有正有理数 $e$ 满足 $e^2\le b$ 与 $e\ne-e$。它在严格端只用 `OmegaInit` 与 `OmegaMath`，公理记录为 `[]`，官方端记有 `propext`。因此在这个解析函数类上，任意正的固定绝对值误差预算都不能普遍区分单根与双根。这个反例族不是实际 ξ 的替代实现，也不是实际 ξ 运行时间的下界。
 
 共同裕量也保留这个二次尺度。对 $\lambda\ge\varepsilon/2$，恰有 $m_{f_\varepsilon}(K)=\varepsilon^2$。令 $r=|z|$，反三角不等式给 $J_{f_\varepsilon}(z)\ge|r^2-\varepsilon^2|+2\lambda r$。当 $r\le\varepsilon$，右侧为 $\varepsilon^2+r(2\lambda-r)\ge\varepsilon^2$；当 $r\ge\varepsilon$，它递增且至少为 $2\lambda\varepsilon\ge\varepsilon^2$。在 $z=0$ 取等号。两候选的所有正阶导数都相同，故精确导数数据也消不掉值报告的碰撞歧义。固定 $\lambda$、窗口与导数界时，前述均匀充分网格可取 $n=O(\varepsilon^{-2})$、单元数 $O(\varepsilon^{-4})$；这是该覆盖的充分成本，不是所有证书的下界。
 

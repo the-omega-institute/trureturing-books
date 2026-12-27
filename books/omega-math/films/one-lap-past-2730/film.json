@@ -19,7 +19,7 @@
     "en"
   ],
   "lean": [
-    "D5/S3/Factorization/PrimePowers/FiniteCompatibleCrt.finite_crt_gluing"
+    "D5/S3/Arith/EuclideanDivision/CongruenceSystems.finite_gluing"
   ],
   "outputs": {
     "narrated_720p": "omega-math_one-lap-past-2730_720p_narrated.mp4",

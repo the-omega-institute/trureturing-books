@@ -122,7 +122,7 @@ $$
 ### 38.60.3.2 十通道零浮点核验总表、文献归属与高树宽体—边界压缩开放问题 {#sec-ch38-60-3-2}
 
 ::: {.example #ex-ch38-forward-backward-arc-pnp-ten-channel-audit title="极小圆弧体 +270° / -90° 闭合、2^d - 1 容斥、ℤ¹² 斯托克斯 21 → 3 抵消、2730 欧拉补集 576、63 拍对比 1 拍空间挖孔与 Chair7 3-SAT 三相区的十通道零浮点核验总表（手工推导 / NUM）"}
-本节全部十项圆弧比例、容斥项数、$\mathbb{Z}^{12}$ 有向链边缘抵消、模 `2730` 筛计数、64 位无符号字位掩码权重与 `6-bit` `Chair7` 子句交集均经零浮点精确算术逐项核实（`手工推导` / `NUM`）：
+本节全部十项圆弧比例、容斥项数、$\mathbb{Z}^{12}$ 有向链边缘抵消、模 `2730` 筛计数、64 位无符号字位掩码权重与 `6-bit` `Chair7` 子句交集均经零浮点精确算术逐项核实（`手工推导` / `NUM`）；[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/replay/ch38-s60-num-audit.py)按本页的定义逐条重算本节的有限陈述，[重算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/b2603f1cee2ec7e72f6c724fe7664985ee0ce02e/experiments/quantum-geometry/ch38-closed-4096-finite-counts-audit.md)列出对照范围与未核实的部分：
 
 | 核验通道 | 显式几何、整链复形、模算术或 `64` 位掩码检验域 | 零浮点精确核验结果 |
 | :--- | :--- | :--- |

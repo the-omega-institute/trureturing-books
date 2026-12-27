@@ -9,15 +9,15 @@
                strict backend).
      escape    the ledger of example ex-ch13-euclid-escape-chain: N_S = 1 + ∏S for the prime prefixes, all prime up to
                2311, then 30031 = 59 × 509 with remainder 1 for every listed prime and the bounded divisor scan
-               d = 2 … 59 (computed here); thm-ch13-euclid-prime-escape (LEAN, euclid_prime_escape).
+               d = 2 … 59 (computed here); thm-ch13-euclid-prime-escape (LEAN, prime_escape_iff_prod_pos).
      fraction  example ex-ch13-fibonacci-convergents: Euclid's ladder of 34/21 = [1; 1, 1, 1, 1, 1, 2], the Euler–Wallis
                convergents 1/1 … 34/21 and the two-step sums 13 + 8 ≤ 21, 5 + 3 ≤ 8 (computed here);
-               thm-ch13-convergents-length-log (LEAN, convergents_length_log): 7 ≤ 2 · 4 + 1 = 9.
+               thm-ch13-convergents-length-log (LEAN, convergent_length_bounds): 7 ≤ 2 · 4 + 1 = 9.
      unit      the step matrices M(a) = [a 1; 1 0] with det −1, the product M(1)⁶ M(2) = [34 13; 21 8], the cross
                products ±1 (computed here); thm-ch13-cf-convergent-determinant and thm-ch13-cf-convergent-coprime
-               (LEAN); the gaps (−1)ⁿ / (qₙ qₙ₊₁) are the chapter's hand derivation (argued), their values computed.
+               (LEAN, list_product and list_coprime); the gaps (−1)ⁿ / (qₙ qₙ₊₁) are the chapter's hand derivation (argued), their values computed.
      depth     example ex-ch13-quarter-depth-worked: 7/2, 1/10, 70, 2, 35, ⌊log₄ 35⌋ = 2, 70 < 128, 7/128 < 1/10, and
-               N = 1 failing (computed here); thm-ch13-omega-quarter-depth-integer (LEAN, quarterDepth_integer_sound;
+               N = 1 failing (computed here); thm-ch13-omega-quarter-depth-integer (LEAN, quarter_depth_le_iff;
                the chapter records an empty axiom list on the strict backend) and thm-ch13-quarter-depth-real (LEAN,
                rationalQuarterDepth_real_sound, the classical Mathlib shadow).
      close     the end card: book, film, the seven cited theorems and the pinned commit.
@@ -25,14 +25,14 @@
    window.FILM_ERRORS, which stops the render. */
 'use strict';
 
-const EE_P = 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.';
+const EE_CF = 'D5/S3/Arith/ContinuedFractions/', EE_DIV = 'D5/S3/Arith/EuclideanDivision/EscapeAndDepth.';
 const EE_LEAN = {
-  bezout: EE_P + 'bezout_identity',
-  escape: EE_P + 'euclid_prime_escape',
-  length: 'D5/S1/Depth/ContinuedFractions/FiniteRationalConvergentsLength.convergents_length_log',
-  det: EE_P + 'cf_convergent_determinant',
-  coprime: EE_P + 'cf_convergent_coprime',
-  depth: EE_P + 'quarterDepth_integer_sound',
+  bezout: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity',
+  escape: EE_DIV + 'prime_escape_iff_prod_pos',
+  length: EE_CF + 'RationalExpansion.convergent_length_bounds',
+  det: EE_CF + 'CoefficientMatrices.list_product',
+  coprime: EE_CF + 'CoefficientMatrices.list_coprime',
+  depth: EE_DIV + 'quarter_depth_le_iff',
   real: 'D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalQuarterDepth_real_sound'
 };
 
@@ -332,7 +332,7 @@ SCENES.escape = S => {
   if (la > 0.003) {
     panel(130, 665, 1650, 160, la, C.lean, 'FROZEN THEOREM · 冻结定理');
     leanChip(160, 735, EE_LEAN.escape, la, 22);
-    txt('0 < ∏s  →  ∃ p,  IsPrime p ∧ p ∣ ∏s + 1 ∧ p ∉ s', 720, 735, { size: 34, fam: F.math, w: 700, c: C.white, a: la * Q(S, 4, 'positive product', 0.5) });
+    txt('0 < ∏s  ⟺  ∃ p,  IsPrime p ∧ p ∣ ∏s + 1 ∧ p ∉ s', 720, 735, { size: 34, fam: F.math, w: 700, c: C.white, a: la * Q(S, 4, 'positive product', 0.5) });
     tag(160, 798, 'strict backend · axioms: [ ] · 严格后端零公理', C.lean, la * Q(S, 4, 'prime factor', 0.5));
     txt('the witness itself need not be prime · 见证数本身不必是素数', 760, 798, { size: 24, fam: F.zh, w: 700, c: C.dim, a: la * Q(S, 4, 'prime factor', 0.5) });
   }
@@ -424,10 +424,10 @@ SCENES.unit = S => {
   if (la > 0.003) {
     panel(130, 530, 1650, 140, la, C.lean, 'FROZEN THEOREMS · 冻结定理');
     leanChip(160, 598, EE_LEAN.det, la, 20);
-    txt('det (convergentPair coeffs) = (−1) ^ coefficientCount', 650, 598, { size: 26, fam: F.math, w: 700, c: C.white, a: la });
+    txt('det (continuants coeffs) = (−1) ^ length coeffs', 650, 598, { size: 26, fam: F.math, w: 700, c: C.white, a: la });
     const ka = a * Q(S, 2, 'lowest terms', 0.5);
     leanChip(160, 648, EE_LEAN.coprime, ka, 20);
-    txt('d ∣ num ∧ d ∣ den  →  d = 1', 650, 648, { size: 26, fam: F.math, w: 700, c: C.white, a: ka });
+    txt('gcd (|num|, |den|) = 1', 650, 648, { size: 26, fam: F.math, w: 700, c: C.white, a: ka });
     tag(1300, 646, 'strict backend · axioms: [ ]', C.lean, ka);
   }
   /* line 3: the alternating approach on a number line (values computed, the identity argued) */
@@ -491,7 +491,7 @@ SCENES.depth = S => {
   if (la > 0.003) {
     panel(130, 540, 800, 290, la, C.lean, 'OMEGA CORE · 整数核心');
     leanChip(160, 605, EE_LEAN.depth, la, 20);
-    txt('quarterDepth c d p q ≤ N  →  c·q < d·p · 4ᴺ⁺¹', 160, 650, { size: 26, fam: F.math, w: 700, c: C.white, a: la });
+    txt('d, p > 0:  quarterDepth c d p q ≤ N  ⟺  c·q < d·p · 4ᴺ⁺¹', 160, 650, { size: 24, fam: F.math, w: 700, c: C.white, a: la });
     tag(160, 692, 'strict backend · axioms: [ ] · 严格后端零公理', C.lean, a * Q(S, 3, 'empty axiom list', 0.5));
     const ba = a * Q(S, 3, 'seventy is below', 0.5), sc = 3.2;
     fillBox(160, 722, 70 * sc * ease(ba), 26, C.cyan, ba * 0.85);

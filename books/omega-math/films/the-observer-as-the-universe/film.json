@@ -19,7 +19,7 @@
   "lean": [
     "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound",
     "D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently",
-    "D5/S3/Quantum/Routing/ReversibleQram.correctness"
+    "D5/S3/Quantum/Routing/GroupValuedQuery.query_effect"
   ],
   "outputs": {
     "narrated_720p": "omega-math_the-observer-as-the-universe_720p_narrated.mp4",

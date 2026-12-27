@@ -4,7 +4,7 @@
 
 在[第四章](ch04-heaps-and-lie-triple-curvature.md)确立了无原点流群、利雅三元曲率与有号旋量双覆叠之后，我们将目光转向动力学与空间变换的核心操作：**如何把三维切空间里的反对称旋转生成元 $X \in \mathfrak{so}(3, \mathbb{Q})$ 送入三维正交旋转群 $\mathrm{SO}(3, \mathbb{Q})$，再无损反解回来，并让离散旋转与简谐振荡在纯有理数域内永远精准闭合？**
 
-传统教科书在此毫不动摇地祭出矩阵指数 $\exp(X) = \sum_{k=0}^\infty \frac{1}{k!} X^k$、矩阵对数 $\ln\mathbf{R}$ 以及三角函数 $\cos\theta, \sin\theta$。然而固定任一截断阶数 $k \ge 1$ 后，泰勒截断多项式对非零生成元都会当场破坏正交性，例外只剩生成元平方长度的至多 $\lceil k/2\rceil - 1$ 个取值（见 5.1 节），迫使数值计算不断注入投影修补与舍入漂移。本章用四套零超越函数的纯有理算子彻底替代这套超越脚手架，并在认识论上清晰对照严格零公理层与经典实阴影层：三维**有理凯莱正逆桥**的闭合方程、恒等正交性、单位行列式与任意有限步迭代保范律，**无奇点双卡 MRP 图册**的归一化分母和为一、构造性 $\frac{1}{2}$ 下界、展开 MRP 等同与闭单位球锁定，**无根号伴随旋转** $\operatorname{Ad}(p)$ 的保内积、缩放不变、乘法同态律与纤维判据，以及有号毕达哥拉斯旋量 `PythSpinor` 的**流群递推单位模方守恒律**，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成；并与经典实阴影侧的**流群切比雪夫谐波闭式**、**连续射线分类定理**及**有理六轴球面覆盖**并置，把离散谐波与超越常数 $\pi$ 的真实出处一次讲透。
+传统教科书在此毫不动摇地祭出矩阵指数 $\exp(X) = \sum_{k=0}^\infty \frac{1}{k!} X^k$、矩阵对数 $\ln\mathbf{R}$ 以及三角函数 $\cos\theta, \sin\theta$。然而固定任一截断阶数 $k \ge 1$ 后，泰勒截断多项式对非零生成元都会当场破坏正交性，例外只剩生成元平方长度的至多 $\lceil k/2\rceil - 1$ 个取值（见 5.1 节），迫使数值计算不断注入投影修补与舍入漂移。本章用四套零超越函数的纯有理算子彻底替代这套超越脚手架，并在认识论上清晰对照严格零公理层与经典实阴影层：三维**有理凯莱正逆桥**的闭合方程、恒等正交性、单位行列式与任意有限步迭代保范律，**无奇点双卡 MRP 图册**的归一化分母和为一、构造性 $\frac{1}{2}$ 下界、展开 MRP 等同与闭单位球锁定，**无根号伴随旋转** $\operatorname{Ad}(p)$ 的保内积、缩放不变、乘法同态律与纤维判据，有号毕达哥拉斯旋量 `PythSpinor` 的**流群递推单位模方守恒律**，以及任意交换环上四元数流群递推的**切比雪夫谐波闭式**，均已在使用 `OmegaInit` 与 `OmegaMath` 的 D5 形式化（`strict_omega.axioms: []`）中由 Lean 内核直接证成；并与经典实阴影侧的**连续射线分类定理**及**有理六轴球面覆盖**并置，把离散谐波与超越常数 $\pi$ 的真实出处一次讲透。
 
 ## 5.1 废除超越指数：三维有理凯莱正逆变换
 
@@ -78,16 +78,22 @@ $$
 由于 $N > 0$，分子分母同约去 $N$、$N^2$ 与 $N^3$ 立刻在 `RatMat3.Equiv` 与 `Omega.IntRatio.Equivalent` 下证毕第 1–3 款。对第 4 款，展开逐分量乘积可见 `Cayley s` 的向量作用与非零四元数 $q = (d, x, y, z)$ 的伴随作用 $\operatorname{Ad}(q)(\mathbf{v})$ 逐位相等，结合下节 [@thm-ch05-rational-adjoint-action] 第 1 款（`ad_dot`）得知单步凯莱映射严格保持三维有理点积；以 $n = 0$ 处的等价自反性为基例对 $n \in \mathbb{N}$ 施数学归纳，即得任意有限步迭代模方恒等于 $\langle\mathbf{v}, \mathbf{v}\rangle$，全程零公理。完整证明由 Lean 内核检查。
 :::
 
-在此零公理内核基础之上，两条补充代数性质（逆变换与合成律）同样由两行初等有理矩阵代数确立（手工推导）：
+在此基础之上，还有两条补充代数性质，即逆变换与合成律。所引声明的严格端公理为 `[]`，官方端记有 `propext`：
 
-1. **精确互逆**：由 [@thm-ch05-rational-cayley-core] 第 1 款 $(\mathbf{I} - X)\mathbf{R} = \mathbf{I} + X$ 移项得 $\mathbf{R} - \mathbf{I} = X(\mathbf{R} + \mathbf{I})$。只要 $\det(\mathbf{R} + \mathbf{I}) \neq 0$，又因 $\mathbf{R} + \mathbf{I}$ 与 $\mathbf{R} - \mathbf{I}$ 皆为 $\mathbf{R}$ 的多项式而可交换，立得 $X = (\mathbf{R} - \mathbf{I})(\mathbf{R} + \mathbf{I})^{-1} = (\mathbf{R} + \mathbf{I})^{-1}(\mathbf{R} - \mathbf{I})$。
-2. **有理罗德里格斯合成与半周双步分解**：当 $1 - \mathbf{a}\cdot\mathbf{b} \neq 0$ 时，两枚凯莱旋转的矩阵积仍由纯有理分式闭合：
+1. **精确互逆**（[`cayley_transform_inverse`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/CayleyComposition.cayley_transform_inverse)）：有理矩阵 $\mathbf{R}$ 能写成 $\mathbf{R}(\boldsymbol{\sigma})$，当且仅当 $\mathbf{R} \in \mathrm{SO}(3, \mathbb{Q})$ 且 $\operatorname{tr}\mathbf{R} \neq -1$。此时 $\boldsymbol{\sigma}$ 唯一，可从反对称部分直接读出：
+
+   $$
+   \boldsymbol{\sigma} = \frac{(R_{32} - R_{23},\; R_{13} - R_{31},\; R_{21} - R_{12})}{1 + \operatorname{tr}\mathbf{R}}.
+   $$
+
+   同一个逆也有矩阵写法（手工推导）：由 [@thm-ch05-rational-cayley-core] 第 1 款 $(\mathbf{I} - X)\mathbf{R} = \mathbf{I} + X$ 移项得 $\mathbf{R} - \mathbf{I} = X(\mathbf{R} + \mathbf{I})$。只要 $\det(\mathbf{R} + \mathbf{I}) \neq 0$，又因 $\mathbf{R} + \mathbf{I}$ 与 $\mathbf{R} - \mathbf{I}$ 皆为 $\mathbf{R}$ 的多项式而可交换，立得 $X = (\mathbf{R} - \mathbf{I})(\mathbf{R} + \mathbf{I})^{-1} = (\mathbf{R} + \mathbf{I})^{-1}(\mathbf{R} - \mathbf{I})$。
+2. **有理罗德里格斯合成与半周双步分解**（[`rodrigues_composition`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/CayleyComposition.rodrigues_composition)、[`half_turn_factorization`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/CayleyComposition.half_turn_factorization)）：两枚凯莱旋转的矩阵积仍是凯莱旋转，当且仅当 $1 - \mathbf{a}\cdot\mathbf{b} \neq 0$，此时由纯有理分式闭合：
 
    $$
    \mathbf{R}(\mathbf{a})\,\mathbf{R}(\mathbf{b}) = \mathbf{R}\!\left(\frac{\mathbf{a} + \mathbf{b} + \mathbf{a} \times \mathbf{b}}{1 - \mathbf{a}\cdot\mathbf{b}}\right);
    $$
 
-   即便遭遇逆变换奇点处的 $180^\circ$ 半周旋转 $\mathbf{R}_\pi(\mathbf{n}) = \frac{2\mathbf{n}\mathbf{n}^\top}{\lVert\mathbf{n}\rVert^2} - \mathbf{I}$（$\mathbf{n} \in \mathbb{Z}^3 \setminus \{\mathbf{0}\}$），它也精确分解为两步正则有理凯莱旋转之积：$\mathbf{R}(\mathbf{n})\,\mathbf{R}(\mathbf{n}/\lVert\mathbf{n}\rVert^2) = \mathbf{R}_\pi(\mathbf{n})$。
+   即便遭遇逆变换奇点处的 $180^\circ$ 半周旋转 $\mathbf{R}_\pi(\mathbf{n}) = \frac{2\mathbf{n}\mathbf{n}^\top}{\lVert\mathbf{n}\rVert^2} - \mathbf{I}$（$\mathbf{n} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$），它也精确分解为两步正则有理凯莱旋转之积：$\mathbf{R}(\mathbf{n})\,\mathbf{R}(\mathbf{n}/\lVert\mathbf{n}\rVert^2) = \mathbf{R}_\pi(\mathbf{n})$。
 
 反观传统的指数泰勒截断 $T_k(X) = \sum_{j=0}^k \frac{1}{j!} X^j$（$k \ge 1$，手工推导）：在垂直于 $\boldsymbol{\sigma}$ 的二维旋转平面上，$X^2 = -u\mathbf{I}$（$u := \lVert\boldsymbol{\sigma}\rVert^2$），故 $T_k(X)^\top T_k(X)$ 把该平面内向量的模方乘以非恒常多项式 $M_k(u) = \bigl\lvert\sum_{j=0}^k \frac{(i\sqrt{u})^j}{j!}\bigr\rvert^2$。而 $T_k(X)$ 在 $\boldsymbol{\sigma}$ 方向恒等，故 $T_k(X)$ 正交当且仅当 $M_k(u) = 1$。其中 $M_k(u) - 1$ 次数为 $k$ 且首项系数 $\frac{1}{(k!)^2} > 0$；又因截断余项为 $O(u^{(k+1)/2})$，它的最低次项至少为 $\lfloor k/2\rfloor + 1$ 次，所以非零根至多 $\lceil k/2\rceil - 1$ 个，一、二阶截断则对每个非零生成元都失去正交性。因此**任意有限阶泰勒截断都不可能在非零生成元邻域上保持正交性**。孤立的例外确实存在：$M_3(u) = 1 - \frac{u^2}{12} + \frac{u^3}{36}$ 在 $u = 3$ 处等于 $1$，$\boldsymbol{\sigma} = (1, 1, 1)$ 的三阶截断恰好是坐标循环置换 $(x, y, z) \mapsto (z, x, y)$。
 
@@ -238,7 +244,7 @@ $$
 对任意整三维向量 $\mathbf{w} \in \mathbb{Z}^3$（嵌入为纯虚四元数），直接展开整系数多项式可知双侧共轭积 $p\,\mathbf{w}\,\bar{p}$ 的标量部恒为零，因此其纯虚部 `adjointNum p w` 在四元数环中即等于 $p\,\mathbf{w}\,\bar{p}$。由四元数左右乘的模方内积伸缩律，立得整数内积恒等式 $\langle p\,\mathbf{u}_0\,\bar{p},\, p\,\mathbf{v}_0\,\bar{p}\rangle = \langle\mathbf{u}_0, \mathbf{v}_0\rangle \cdot \lVert p\rVert^4$；因 `p.Nonzero` 保证 $\lVert p\rVert^2 > 0$，分子中的 $\lVert p\rVert^4 > 0$ 与分母 $(\lVert p\rVert^2 d_u)(\lVert p\rVert^2 d_v)$ 中的 $\lVert p\rVert^4$ 精确抵消，证毕第 1 款。对第 2 款，将 $p$ 缩放为 $kp$（$k \neq 0$）使双线性分子 `adjointNum` 与分母 $\lVert p\rVert^2$ 同乘严格正因子 $k^2 = \lvert k\rvert^2 > 0$，交叉相乘即得 `RatVec3.Equiv`。对第 3 款，由四元数结合律、共轭反同态 $\overline{pq} = \bar{q}\bar{p}$ 与 $q\,\mathbf{v}_0\,\bar{q}$ 的纯虚性得 $(pq)\mathbf{v}_0\overline{pq} = p(q\mathbf{v}_0\bar{q})\bar{p}$，再由四平方范数乘性 $\lVert pq\rVert^2 = \lVert p\rVert^2\lVert q\rVert^2$ 知两端分子与分母逐项相等，从而在 `RatVec3.Equiv` 下零公理证毕。完整证明由 Lean 内核检查。
 :::
 
-由 [@thm-ch05-rational-adjoint-action] 第 2 款立见 $\operatorname{Ad}(-p)\equiv\operatorname{Ad}(p)$。直接展开（手工推导）还有 $\operatorname{Ad}(\bar p)=\operatorname{Ad}(p)^\top$。若写 $p=(w,\mathbf{u})$，则 $w\ne0$ 时 $\operatorname{Ad}(p)=\mathbf{R}(\mathbf{u}/w)$，而 $w=0$ 时 $\operatorname{Ad}(0,\mathbf{u})=2\mathbf{u}\mathbf{u}^\top/\lVert\mathbf{u}\rVert^2-\mathbf{I}$。前一式接住了普通凯莱逆式覆盖的所有有理旋转，后一式接住了半周旋转。后者的轴可取 $\ker(R-\mathbf{I})$ 中一个非零有理向量，因为该零空间可用有理消元求得。两种情况都可清分母得到整四元组。
+由 [@thm-ch05-rational-adjoint-action] 第 2 款立见 $\operatorname{Ad}(-p)\equiv\operatorname{Ad}(p)$。对共轭还有 $\operatorname{Ad}(\bar p)=\operatorname{Ad}(p)^\top$（[`adjoint_matrix_conj`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/QuaternionRay.adjoint_matrix_conj)）。若写 $p=(w,\mathbf{u})$，则 $w\ne0$ 时 $\operatorname{Ad}(p)=\mathbf{R}(\mathbf{u}/w)$，而 $w=0$ 时 $\operatorname{Ad}(0,\mathbf{u})=2\mathbf{u}\mathbf{u}^\top/\lVert\mathbf{u}\rVert^2-\mathbf{I}$（[`adjoint_matrix_scalar_cases`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/QuaternionRay.adjoint_matrix_scalar_cases)）。前一式接住了普通凯莱逆式覆盖的所有有理旋转，后一式接住了半周旋转：$R\in\mathrm{SO}(3,\mathbb{Q})$ 是半周旋转，当且仅当 $\operatorname{tr}R=-1$，这时 $R+\mathbf{I}$ 的任一非零行都是它的轴（[`trace_neg_one_iff_half_turn`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/QuaternionRay.trace_neg_one_iff_half_turn) 给出取法，任一非零行的说法由 $R+\mathbf{I}=2\mathbf{n}\mathbf{n}^\top/\lVert\mathbf{n}\rVert^2$ 直接看出）。两种情况都可清分母得到整四元组。
 
 第 2 款说，同一射线上的四元数给出同一旋转。反过来，要断定两枚四元数在同一射线上，需要比较几条轴？一条不够：$(1,0,0,0)$ 与 $(1,1,0,0)$ 都不动 $\mathbf{e}_1$，后者却把 $\mathbf{e}_2$ 转到 $\mathbf{e}_3$。两条就够了。
 
@@ -256,7 +262,7 @@ $$
 两条轴的像相同，第三条轴的像作为它们的叉积也相同，所以 $\bar ba$ 与 $\mathbf{i},\mathbf{j},\mathbf{k}$ 都交换，只能是标量，即 $a$ 与 $b$ 成比例。反向由缩放不变性给出。完整证明由 Lean 内核检查。
 :::
 
-这条声明的严格端公理为 `[]`，官方端记有 `propext`。非零有理四元数乘以公分母便化为整四元数，因此每个有理旋转恰对应一条有理射线（手工推导）。该射线有有理单位代表元当且仅当任一代表元的平方范数是有理平方数。有单位代表元时恰有互为反号的两个。
+这条声明的严格端公理为 `[]`，官方端记有 `propext`。非零有理四元数乘以公分母便化为整四元数，每个有理旋转恰对应一条有理射线：有理矩阵属于 $\mathrm{SO}(3,\mathbb{Q})$，当且仅当它是某个非零整四元数的伴随矩阵，而给出同一矩阵的非零整四元数恰好构成一条射线（[`special_orthogonal_iff_unique_ray`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/QuaternionRay.special_orthogonal_iff_unique_ray)）。该射线有有理单位代表元当且仅当任一代表元的平方范数是有理平方数；有单位代表元时恰有互为反号的两个（[`unit_on_ray_iff`](lean:D5/S3/Quantum/AURICOmega/RationalRotation/QuaternionRay.unit_on_ray_iff)）。这两条声明的公理记录与上面相同。
 
 ::: {.example #ex-ch05-phalf-integer-rotation title="非平方模方整态 pHalf = (1, 1, 0, 0) 的精确整数 90° 旋转"}
 考察赤道正交锚态 `pHalf` $= (1, 1, 0, 0)$：其模方 $N = 1^2 + 1^2 = 2$ 并非有理平方数，若强行归一化为单位旋量则被迫写出无理数 $\frac{1 + \mathbf{i}}{\sqrt{2}}$。然而代入无根号伴随公式 $\operatorname{Ad}(p_{\mathrm{Half}})$，分母 $2$ 与分子中的公因子 $2$ 全部约尽，竟给出整系数 $90^\circ$ 旋转矩阵：
@@ -287,10 +293,10 @@ $$
 从初值对 $(a, b)$ 出发，递推每一步将相邻状态对 $(x_n, x_{n+1})$ 推进为 $(x_{n+1},\, [x_{n+1}, x_n, x_{n+1}])$；由四平方范数乘性，有号毕达哥拉斯旋量在三元流群反射下封闭，故每一拍 $p := \operatorname{heapAt}(a, b, n)$ 都继续满足毕达哥拉斯模方方程 $\lVert p_{\mathrm{num}}\rVert^2 = r^2$ 且半径 $r := p_{\mathrm{radius}} > 0$ 严格为正。于是分母 $r^2 > 0$ 且分子与之相等，直接给出 `spinorNormSq p` $= r^2 / r^2 \equiv 1$ 在 `Omega.IntRatio.Equivalent` 下零公理成立。完整证明由 Lean 内核检查。
 :::
 
-[@thm-ch05-spinor-heap-norm-preserved] 在严格零公理层将任意步数的有号旋量流群轨迹永久锁在有理单位球面之上。现在对照经典实四元数阴影侧（`Mathlib` 中的 $\mathbb{H}$）：把同一条非线性三次递推投射到实四元数上时，它进一步显露出与整系数切比雪夫多项式 $T_n, U_n \in \mathbb{Z}[X]$ 之间的精确充要等价性。
+[@thm-ch05-spinor-heap-norm-preserved] 在严格零公理层将任意步数的有号旋量流群轨迹永久锁在有理单位球面之上。把同一条非线性三次递推放到坐标取自任意交换环的四元数上，它进一步显露出与整系数切比雪夫多项式 $T_n, U_n \in \mathbb{Z}[X]$ 之间的精确充要等价性。
 
-::: {.theorem #thm-ch05-chebyshev-heap-recurrence title="四元数流群递推的模方守恒与切比雪夫闭式" lean="D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev"}
-设 $x : \mathbb{N} \to \mathbb{H}$ 为四元数序列，记首步实内积 $c := \langle x_0, x_1\rangle$，以 $T_n, U_n \in \mathbb{Z}[X]$ 记第一、二类切比雪夫多项式（并约定 $n = 0$ 时 $U_{-1} = 0$）。则以下两条陈述充要等价：
+::: {.theorem #thm-ch05-chebyshev-heap-recurrence title="四元数流群递推的模方守恒与切比雪夫闭式" lean="D5/S3/Quantum/Algebra/Comparison/RingReflectionChebyshev.reflection_iff_chebyshev"}
+设 $\mathcal{A}$ 为任意交换环（载体取在最低宇宙层，即 Lean 中的 `Type`），$x : \mathbb{N} \to \mathbb{H}(\mathcal{A})$ 为坐标取自 $\mathcal{A}$ 的四元数序列，记首步内积 $c := \langle x_0, x_1\rangle \in \mathcal{A}$，以 $T_n, U_n \in \mathbb{Z}[X]$ 记第一、二类切比雪夫多项式（并约定 $n = 0$ 时 $U_{-1} = 0$），取它们在 $c$ 处的值。则以下两条陈述充要等价：
 
 1. 首两项具单位模方且全序列满足无原点流群反射递推：
 
@@ -310,7 +316,7 @@ $$
 正向推导依托四元数反射恒等式 $a\bar{b}a = 2\langle a, b\rangle a - \operatorname{normSq}(a)\,b$。当 $\operatorname{normSq}(x_n) = \operatorname{normSq}(x_{n+1}) = 1$ 时，由模方乘性立得 $\operatorname{normSq}(x_{n+2}) = 1$，且相邻内积守恒 $\langle x_{n+1}, x_{n+2}\rangle = \langle x_{n+1}, x_{n+1}\bar{x}_n x_{n+1}\rangle = \langle x_n, x_{n+1}\rangle = c$。于是三次流群递推化为常系数二阶递推 $x_{n+2} = 2c\,x_{n+1} - x_n$，按 $n$ 归纳直接匹配 $U_{n+1}(c) = 2c\,U_n(c) - U_{n-1}(c)$，再与 $x_0$ 作内积由 $c\,U_{n-1}(c) - U_{n-2}(c) = T_n(c)$ 得 $\langle x_0, x_n\rangle = T_n(c)$。反向由切比雪夫多项式恒等式直接核验首两项模方及 $x_{n+1}\bar{x}_n x_{n+1} = 2c\,x_{n+1} - x_n = x_{n+2}$。完整证明由 Lean 内核检查。
 :::
 
-合看零公理定理 [@thm-ch05-spinor-heap-norm-preserved] 与经典阴影定理 [@thm-ch05-chebyshev-heap-recurrence]：若初值取自有理单位旋量 $x_0, x_1 \in S^3(\mathbb{Q})$（故 $c = \langle x_0, x_1\rangle \in \mathbb{Q}$），则 $x_{n+2} = 2c\,x_{n+1} - x_n$ 仅需两次有理数乘加即可永久在单位球面上步进，读数 $\kappa(x_0, x_n) = \frac{1 + T_n(c)}{2} \in \mathbb{Q} \cap [0, 1]$ 生成零能量漂移的**纯有理谐波**。
+[@thm-ch05-chebyshev-heap-recurrence] 的公理记录在严格端与官方端都是 `[]`；$\mathcal{A}$ 取有理数或实数都可以，环中的“相等”还可以换成与运算相容的等价关系。实四元数上的同一等价式也有建立在 Mathlib 上的证明（[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)）。把 [@thm-ch05-chebyshev-heap-recurrence] 与 [@thm-ch05-spinor-heap-norm-preserved] 合看：若初值取自有理单位旋量 $x_0, x_1 \in S^3(\mathbb{Q})$（故 $c = \langle x_0, x_1\rangle \in \mathbb{Q}$），则 $x_{n+2} = 2c\,x_{n+1} - x_n$ 仅需两次有理数乘加即可永久在单位球面上步进，读数 $\kappa(x_0, x_n) = \frac{1 + T_n(c)}{2} \in \mathbb{Q} \cap [0, 1]$ 生成零能量漂移的**纯有理谐波**。
 
 ::: {.example #ex-ch05-rational-harmonic-stepping title="有理种子 c = 3/5 的切比雪夫谐波前四拍实算"}
 取 $x_0 = (1, 0, 0, 0)$ 与毕达哥拉斯凯莱点 $x_1 = Q(\frac{1}{2}, 0, 0) = (\frac{3}{5}, \frac{4}{5}, 0, 0)$，于是 $c = \frac{3}{5}$、$\kappa_1 = \frac{4}{5}$。按线性流群递推 $x_{n+1} = \frac{6}{5}x_n - x_{n-1}$ 逐拍展开：
@@ -355,7 +361,7 @@ $$
 下面的短片把本章的四套无超越数机制依次串起来：一次除法的凯莱桥、双卡半界、无根号伴随旋转与切比雪夫节拍，最后停在 $\pi$ 真正进来的地方。
 
 ::: {.film src="rotation-without-exponentials"}
-**一次除法、两张坐标卡、无根号伴随与切比雪夫节拍：转动全程只用精确分数（2 分 39 秒）。** 青色的凯莱轨道把 $(0, 0, 1)$ 连转十二次，停在 $(302680, -302680, -314959)/3^{12}$，模方恰为 $1$；品红的二阶泰勒螺线每步把模方乘以 $\frac{17}{16}$，十二步后超过 $2.069$（屏幕计算，见 [@ex-ch05-cayley-vs-taylor]），绿色标签对应 [@thm-ch05-rational-cayley-core] 第 4 款。份额条显示双卡分母的归一化份额：输入 $(1, 0, 0)$ 与 $(\frac{1}{2}, \frac{1}{2}, 0)$ 时 $D_+$ 只占 $\frac{1}{6}$，阴影卡接手，结果 $(-\frac{1}{5}, 0, -\frac{2}{5})$ 落在单位闭球内（屏幕计算），绿色半界标签对应 [@thm-ch05-dual-chart-singularity-free] 第 3 款。$p_{\mathrm{Half}} = (1, 1, 0, 0)$ 的伴随矩阵约掉分母 $2$ 成为整数 $90^\circ$ 转动（屏幕计算，见 [@ex-ch05-phalf-integer-rotation]），绿色标签对应 [@thm-ch05-rational-adjoint-action] 第 1 款。单位圆上的节拍按 $x_{n+1} = \frac{6}{5}x_n - x_{n-1}$ 前进，内积为 $T_n(\frac{3}{5})$，第二十拍分母为 $5^{20}$、模方仍为 $1$（屏幕计算，见 [@ex-ch05-rational-harmonic-stepping]），两枚绿色标签对应 [@thm-ch05-spinor-heap-norm-preserved] 与经典实阴影侧的 [@thm-ch05-chebyshev-heap-recurrence]。最后一幕的连续射线公式与线框球面上的六顶帽子对应经典实阴影侧的 [@thm-ch05-continuous-ray-and-six-axis]，琥珀色帽子与点 $(2, 2, 1)/3$ 的得分 $8 > 5$ 为屏幕计算，余弦曲线为示意；紫色框中“$\pi$ 是实数时钟的代价”是 [@rem-ch05-where-pi-enters] 的解读。
+**一次除法、两张坐标卡、无根号伴随与切比雪夫节拍：转动全程只用精确分数（2 分 39 秒）。** 青色的凯莱轨道把 $(0, 0, 1)$ 连转十二次，停在 $(302680, -302680, -314959)/3^{12}$，模方恰为 $1$；品红的二阶泰勒螺线每步把模方乘以 $\frac{17}{16}$，十二步后超过 $2.069$（屏幕计算，见 [@ex-ch05-cayley-vs-taylor]），绿色标签对应 [@thm-ch05-rational-cayley-core] 第 4 款。份额条显示双卡分母的归一化份额：输入 $(1, 0, 0)$ 与 $(\frac{1}{2}, \frac{1}{2}, 0)$ 时 $D_+$ 只占 $\frac{1}{6}$，阴影卡接手，结果 $(-\frac{1}{5}, 0, -\frac{2}{5})$ 落在单位闭球内（屏幕计算），绿色半界标签对应 [@thm-ch05-dual-chart-singularity-free] 第 3 款。$p_{\mathrm{Half}} = (1, 1, 0, 0)$ 的伴随矩阵约掉分母 $2$ 成为整数 $90^\circ$ 转动（屏幕计算，见 [@ex-ch05-phalf-integer-rotation]），绿色标签对应 [@thm-ch05-rational-adjoint-action] 第 1 款。单位圆上的节拍按 $x_{n+1} = \frac{6}{5}x_n - x_{n-1}$ 前进，内积为 $T_n(\frac{3}{5})$，第二十拍分母为 $5^{20}$、模方仍为 $1$（屏幕计算，见 [@ex-ch05-rational-harmonic-stepping]），两枚绿色标签对应 [@thm-ch05-spinor-heap-norm-preserved] 与 [@thm-ch05-chebyshev-heap-recurrence]。最后一幕的连续射线公式与线框球面上的六顶帽子对应经典实阴影侧的 [@thm-ch05-continuous-ray-and-six-axis]，琥珀色帽子与点 $(2, 2, 1)/3$ 的得分 $8 > 5$ 为屏幕计算，余弦曲线为示意；紫色框中“$\pi$ 是实数时钟的代价”是 [@rem-ch05-where-pi-enters] 的解读。
 :::
 
 在进入第六章之前，不妨打开下面的交互实验卡，将本章的三套无超越数旋转机制放在同一座三维舞台上实时对照：调节有理生成元 $\boldsymbol{\sigma}$ 与迭代步数，直观比较精确锁球的 $\mathbf{R}(\boldsymbol{\sigma})$ 及无根号整系数伴随旋转 $\operatorname{Ad}(p_{\mathrm{Half}})$ 如何始终严守单位模方 $1/1$，而二阶泰勒截断 $T_2(X)$ 步步向外漂移；再把相同的有理坐标另作 MRP 输入，实时检查分母下界 $\max(D_+, D_-) \ge \frac{1}{2}$ 如何永不触零并将结果锁在三维单位闭球之内。
