@@ -31,6 +31,8 @@ $$
 
 同一成员模式的轴在每一行符号相同，所以把这些轴标签相加，得到的组标签保留了每行的分数。反过来，把组标签平均分给该组各轴，就能恢复一组可行的轴标签。格点标签的奇偶条件和单例外行序的变化次数仍须各自核对。
 
+若每条原行都包含至少一条保留行，只需考察由这些保留行组成的子覆盖。[生成子覆盖定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/RealGeneratingSubcover.real_scores_generating_subcover)表明，只要两边都有非空的完整行序，哪怕删行后各轴重新分组，两边的实数可行阈值集合也相同。因为轴标签非负，一条原行的得分至少与它所包含的保留行一样高。保留所有极小行就满足这个条件。
+
 ### 奇半径下的统一周期起点
 
 对固定行序，记覆盖中的轴数为 $k$，在奇半径 $r$ 的实数和格点最优分分别为 $s(r)$ 和 $p_*(r)$。[分数差周期定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.grouped_gap_mod_four_above)给出
