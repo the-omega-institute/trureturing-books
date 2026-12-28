@@ -46032,6 +46032,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/BiTagSixStateUniversal.word_halt_value": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/BiTagSixStateUniversal",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.BiTagSixStateUniversal.word_halt_value",
+      "kind": "theorem",
+      "statement_id": "sha256:a696b058566a16f8ae83ba34f20904ef24e04d3039034530de01af3fa29ed952",
+      "line": 190,
+      "signature": "theorem word_halt_value (p : PartrecCode) (x : Nat) : (∀ (ticks : Nat) (decision : Bool) (tape : Tape), (run (compile biTagReference (by decide)) ticks (initialConfig p x) = some (.inr (decision, tape)) ∨ CircuitTick.circuitRun ticks (initialConfig p x) = some (.inr (decision, tape))) → decision = true ∧ ∃ value, readValue tape = some value ∧ value ∈ p.eval x ∧ ∃ b tag letters out, 0 < b ∧ b ≤ ticks ∧ BiTagTerminalReadout.decodeWords sourceLetters (sourceControl + 2) tape = some (tag, letters) ∧ readNumbered out = some value ∧ ∀ k, (k < b → runSource sourceStep k (translate p x) = none ∧ execu",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitRun_eq_run": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.CircuitTick.circuitRun_eq_run",

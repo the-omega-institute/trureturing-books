@@ -214,7 +214,7 @@ $$
 
 **顺时针指令表与固定部分求值器。** 顺时针指令用一个或两个字母替换头下字母。原环还有别的字母时，读头移到原来的顺时针后继。原环只有一个字母时，下一次扫描第一个新写字母。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
 
-[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。下文的源归约构造出控制表并接入顺时针模拟。再接到六态机需要另证组合后的观察。
+[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。下文的源归约构造出控制表并接入顺时针模拟。[下文的组合观察定理](#ch38-bitag-six-state-values)将源求值器接到六态字带。
 
 <a id="ch38-bitag-effective-universal-source"></a>
 
@@ -226,7 +226,7 @@ $$
 $$
 N=s\bigl(2(m+s+2)+1\bigr)+1,
 $$
-则对给定停止轨迹，完成相应源执行的预算至多 $N(m+N+4)+1$。[有界数值重放](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_value_within_budget) 以实际值读出与该预算共同结算。这里的步数分别是原生单带指令及 bi-tag 混合产生/旋转；六态物理拍数需要宏步证明的连接。
+则对给定停止轨迹，完成相应源执行的预算至多 $N(m+N+4)+1$。[有界数值重放](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_value_within_budget) 以实际值读出与该预算共同结算。这里的步数分别是原生单带指令及 bi-tag 混合产生/旋转；[下文的六态机连接](#ch38-bitag-six-state-values)从实际停机预算推出最小源预算的上界。
 
 <a id="ch38-bitag-terminal-readout"></a>
 
@@ -253,6 +253,12 @@ $$
 [实际停机的完备载荷保证](lean:D5/S0/Computability/WordNetwork/BiTagMacroSimulation.machine_halt_payload) 还说明，从同步配置出发，参考机的每次停机都有对应的源结果。[任意预算下的字带停机](lean:D5/S0/Computability/WordNetwork/BiTagMacroSimulation.encoded_halt_payload) 都有真停机位和可读回的源终态，不要求事先知道解码结果。单标签空表的原反例仍在适用域之外。上文的[固定源归约](#ch38-bitag-effective-universal-source)给出了满足这一装载条件的输入。这里读回的是标签与完整字母列表。
 
 字带编译按每次参考机指令（包括停机）计一拍。六态表有 24 条双字指令，共 48 个程序字，另有 1 个控制字与可增长的数据带。正有限性结论逐个源步骤成立，源预算与字带预算分别计量。
+
+<a id="ch38-bitag-six-state-values"></a>
+
+**六态字带上的数值结果。** 任取自然数部分递归代码 $p$ 和输入 $x$，对 `translate p x` 使用原双侧装载器初始化机器。读取完整终带，先解出终止标签和全部字母，再从该载荷解出数值。[组合定理](lean:D5/S3/Quantum/Algebra/AffineWalsh/BiTagSixStateUniversal.word_halt_value)说明，两种实现的每次停机都报告 `true`。对任一种实现和任意自然数 $v$，$v\in p(x)$ 当且仅当存在一个有限预算，使该实现以真的决定位停机，且返回带读出 $v$。$p(x)$ 有定义当且仅当字带程序停机。在每个共同的字带预算下，固定电路与编译表返回相同的完整结果。
+
+两套预算计数的对象不同。机器在给定的 $t$ 个字带步内停机时，最小成功源预算 $b$ 满足 $1\le b\le t$。每次继续的源步消耗正数个字带步，最后一次源调用也计为一步。小于 $b$ 时，源规则运行和读出原生带的执行都返回空结果。从 $b$ 起，源规则运行返回同一终止标签和完整字母列表，后者返回同一条原生结果带并读出相同数值。上文的合法域与原双侧装载条件继续适用。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
