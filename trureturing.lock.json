@@ -1471,6 +1471,45 @@
         "propext"
       ]
     },
+    "D5/S0/Rewriting/TypedSKExecutableAcceptance.accept_sound": {
+      "module": "D5/S0/Rewriting/TypedSKExecutableAcceptance",
+      "name": "D5.S0.Rewriting.TypedSKExecutableAcceptance.accept_sound",
+      "kind": "theorem",
+      "statement_id": "sha256:a05432851a98e4318db0dfc62948697948295dbfba69b27af22bd6e6de8a037b",
+      "line": 127,
+      "signature": "theorem accept_sound (Γ : List Ty) (t : Term) (a : Ty) (e : Evidence) (ok : accept Γ t a e = .ok ()) : HasType Γ t a ∧ HasType Γ e.normal a ∧ step? e.normal = none ∧ ∃ (steps : Nat) (checkerTape normalTape : Complexity.Tape), advance steps t = some e.normal ∧ WordNetwork.run TypedSKCheckNetwork.network e.checkingFuel (WordNetwork.initial TypedSKCheckNetwork.network (encodeInput Γ t)) = some (.inr (true, WordNetwork.encodeTape checkerTape)) ∧ checkerTape.output = encodeResult (.accepted a) ∧ WordNetwork.run TypedSKSharedLoop.network e.evaluationFuel (TypedSKSharedLoop.load (encodeInput Γ t)) = ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKExecutableAcceptance.accepted_iff_type": {
+      "module": "D5/S0/Rewriting/TypedSKExecutableAcceptance",
+      "name": "D5.S0.Rewriting.TypedSKExecutableAcceptance.accepted_iff_type",
+      "kind": "theorem",
+      "statement_id": "sha256:a05432851a98e4318db0dfc62948697948295dbfba69b27af22bd6e6de8a037b",
+      "line": 171,
+      "signature": "theorem accepted_iff_type (Γ : List Ty) (t : Term) (a : Ty) : (∃ e, accept Γ t a e = .ok ()) ↔ HasType Γ t a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKExecutableAcceptance.derives_iff_acceptance": {
+      "module": "D5/S0/Rewriting/TypedSKExecutableAcceptance",
+      "name": "D5.S0.Rewriting.TypedSKExecutableAcceptance.derives_iff_acceptance",
+      "kind": "theorem",
+      "statement_id": "sha256:a05432851a98e4318db0dfc62948697948295dbfba69b27af22bd6e6de8a037b",
+      "line": 193,
+      "signature": "theorem derives_iff_acceptance (Γ : List Ty) (a : Ty) : Derives Γ a ↔ ∃ t e, accept Γ t a e = .ok ()",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Rewriting/TypedSKNormalization.step_none_iff": {
       "module": "D5/S0/Rewriting/TypedSKNormalization",
       "name": "D5.S0.Rewriting.TypedSK.Normalization.step_none_iff",
@@ -1512,6 +1551,18 @@
       "line": 236,
       "signature": "theorem terminates (Γ : List Ty) (t : Term) (a : Ty) : HasType Γ t a → ∃ n u, advance n t = some u ∧ step? u = none ∧ HasType Γ u a",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKProofAcceptance.replay_conclusions_unique": {
+      "module": "D5/S0/Rewriting/TypedSKProofAcceptance",
+      "name": "D5.S0.Rewriting.TypedSKProofAcceptance.replay_conclusions_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:c75e9d06e5b9c75896afb9771ef3706d760a1b93bbb5ce91def0ea63e5c61f18",
+      "line": 174,
+      "signature": "theorem replay_conclusions_unique {k l : Nat} (checker : Target k) (evaluator : Target l) (Γ : List Ty) (t : Term) (a a' : Ty) (e e' : Evidence) (first : accept checker evaluator Γ t a e = .ok ()) (second : accept checker evaluator Γ t a' e' = .ok ()) : a = a' ∧ e.normal = e'.normal",
+      "axioms": [
+        "Quot.sound",
         "propext"
       ]
     },
