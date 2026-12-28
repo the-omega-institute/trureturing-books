@@ -910,3 +910,39 @@ Consequently $b=0$ and the two outer chords give the entire nonzero leading loop
 The first-configuration classification for $o(\alpha)$ height errors now applies. Its middle chord is $\beta(1+o(1))$, with leading direction perpendicular to the endpoint plane and the interior radial midpoint. This gives the axial Spin magnitude $\alpha\beta/(4\sqrt2)(1+o(1))$. The continuous repair has $k(P)$ times that magnitude to leading order. The difference of axial magnitudes bounds the relative rotation from below by twice that difference asymptotically. Any sequence failing the displayed uniform bound would already have relative angle $O(\alpha\beta)=o(\alpha^2)$, so the reduction applies to it. This proves uniformity.
 
 For the finite panel use a common registered departure axis and a common choice of the transverse frame. The panel contains the three doubled coordinate rows, so a common-report radius $o(\alpha^2)$ implies a difference $o(\alpha^2)$ between its weighted Spin vectors. Both lifts are near the identity and their scalar parts tend to one. This implies $\Psi=o(\alpha^2)$, and the same reduction applies. The doubled axial row has common-report radius twice the absolute difference of the weighted axial coordinates. Its lower bound is the displayed one. On either exactly aligned tuning, competitors with radius $O(\alpha\beta)$ must again have $o(\alpha)$ height error. The leading-angle match then picks the unique native orbit and physical azimuth from the preceding analysis, and the doubled axial row attains the stated coefficient for that tuning.
+
+### Uniform proper-time separation on the body-right native clock branches {#ou-rh-thin-native-uniform-proper-time}
+
+Fix signed endpoints and a sufficiently short thin RH common profile. Compare the continuous repair retaining those four heights with any native route having both body-metric right joins, the exact full-span clock, and interior height errors $o(\alpha)$. At a common fixed ultrastatic arrival time $\mathcal T$, the native proper time exceeds the proper time of the continuous repair by
+$$
+\frac{\sqrt2\,\mu\sqrt{\lambda^2+\mu^2}}{\mathcal T}\,(k(P)-1)\alpha\beta
+  +o(\alpha\beta),
+\qquad \lambda=1/\sqrt2,\quad \mu=1/\sqrt2-1/2.
+$$
+The expansion holds along all such competitors, including logarithmically growing terminal slack. It is independent of the radial azimuth of their registered tangent planes.
+
+The first-configuration classification gives native middle angle $\beta(1+o(1))$, and the continuous repair gives middle angle $k(P)\beta(1+o(1))$. Both have middle height increment $O(\beta^2(1+\ell)/\alpha)=o(\beta)$. Their middle body lengths are accordingly $\mu\beta+o(\beta)$ and $\mu k(P)\beta+o(\beta)$. This follows by using the regular inverse-Gauss metric along the angle-parametrized normal arc. The heights there are $O(\alpha)$, and the height speed is the normalized height increment plus $O(\alpha\beta)$. Thus the speed approaches the angular coefficient uniformly.
+
+For both routes the outer angles equal $\alpha+o(\beta)$. In the native route both outer overlaps are $\sqrt{c/v}$ where $v$ is its middle overlap. That middle overlap differs from the source one by $o(\beta^2)$. In the continuous repair the bounded stretch, heading and midpoint changes in the body-right construction give outer overlap changes $O(\beta^2(1+P))$, and dividing by the outer sine gives $o(\beta)$ angle changes. The midpoint height has the form $H/2+\varepsilon$ with $\varepsilon=O(\beta(1+\ell))$. For the continuous route this follows from the original common-height estimate. For the native route it follows from the exact endpoint-frame midpoint formula and the bound on the perpendicular height-axis norm. In both routes the height difference of the middle vertices, denoted $\delta$, is $O(\beta^2(1+\ell)/\alpha)$.
+
+Let $F(t,h_0,h_1)$ be the body length of the inverse-Gauss minor arc of angle $t$ with endpoint heights $h_0,h_1$. This length depends only on these three variables, since the height as a function of normal arclength is the sine interpolation of the endpoint heights. Uniformly for $t\asymp\alpha$ and heights of order $\alpha$, $F(\alpha t_0,\alpha a,\alpha b)/\alpha$ differs from
+$$
+\sqrt{\mu^2t_0^2+(\lambda^2-\mu^2)(b-a)^2}
+$$
+by $O(\alpha^2)$ with its first two derivatives on bounded coordinate sets where $t_0$ is bounded away from zero. In fact the sine interpolation and its height speed have even expansions in $\alpha$ after the stated scaling, and the pulled-back speed is smooth and even in the height near the waist. The positive angular coefficient bounds the square-root integrand away from zero after scaling. This also bounds the original derivatives in either endpoint height by $O(1)$, in the angle by $O(1)$, and the second derivatives in the heights by $O(1/\alpha)$.
+
+Replace the two outer angles by $\alpha$, which changes their summed lengths by $o(\beta)$. The resulting sum is
+$$
+G(\varepsilon,\delta)=
+ F(\alpha,0,H/2+\varepsilon-\delta/2)
+ +F(\alpha,H/2+\varepsilon+\delta/2,H).
+$$
+The derivative in $\varepsilon$ at $(0,0)$ is $O(\alpha^2)$. The two derivatives of the flat leading norm cancel exactly since the two reference height differences are identical. The derivative in $\delta$ is bounded, and the second derivative in $\varepsilon$ is $O(1/\alpha)$. Consequently
+$$
+G(\varepsilon,\delta)-G(0,0)
+ =O\!\left(\alpha^2|\varepsilon|+\varepsilon^2/\alpha+|\delta|\right)
+ =o(\beta)
+$$
+for both routes. Their outer body-length sums therefore differ by $o(\beta)$ even when the midpoint radial directions make a fixed angle.
+
+The difference of total body lengths is thus $\mu(k(P)-1)\beta+o(\beta)$, with the continuous route longer. Each total body length is asymptotic to $\sqrt2\alpha\sqrt{\lambda^2+\mu^2}$. Rationalizing the two proper times $\sqrt{\mathcal T^2-L^2}$ gives the displayed formula. Together with the unrestricted registered Spin reduction, this applies to every native competitor whose relative rotation is $o(\alpha^2)$, even if no height condition is imposed on that competitor.
