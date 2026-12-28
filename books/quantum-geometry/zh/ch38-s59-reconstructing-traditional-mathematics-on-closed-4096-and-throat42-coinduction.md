@@ -202,19 +202,31 @@ $$
 
 **默认的二值前缀读出在停机时丢失信息。** [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9)给出六态四记号参照机。它唯一的停机发生在 $u_6$ 读到空白时，决定位为 `true`。从读写头开始读取连续二值记号，故[每次停机的决定位和前缀](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt)组成同一个二元组 `(true, [])`。例如，从 $u_6$ 开始读空白，若右表在空白后分别取两个不同的二值记号，停机带不同，默认读出却相同。
 
-**非终止产生式段为空时，装载遇到了边界。** 只设一个字母 $a_1$、一个终止标签 $e_h$，间隔块数为零。按[源系统的规则，Neary 与 Woods 定义 2.2–2.3](https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf#page=6)，bi-tag 数据字 $e_h a_1$ 立即停机。字母仍有规则 $P(a_1)=a_1$，[双侧装载器](lean:D5/S0/Computability/WordNetwork/Simulation.load_scans_data)将读头置于数据编码首部，此例省去非终止标签的产生式段。用 $c$ 表示空白、$\delta$ 表示分隔符，左侧从远到近是 $cgb\,\delta^7g^2\delta^9g^2\delta^4$，从头下起的右侧是 $b^{21}\delta b^3\delta b$。从位置 $0$ 和状态 $u_1$ 开始，按表 11 移动 960 次后，头在位置 $-28$，状态仍是 $u_1$。左边全是空白，此后每步写分隔符、左移并保持 $u_1$，因此[该输入在任意有限燃料下都没有停机观察](lean:D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.result)。这个边界属于上述装载约定。允许域上的宏步及停机对应仍为 `OPEN`。
+**非终止产生式段为空时，装载遇到了边界。** 只设一个字母 $a_1$、一个终止标签 $e_h$，间隔块数为零。按[源系统的规则，Neary 与 Woods 定义 2.2–2.3](https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf#page=6)，bi-tag 数据字 $e_h a_1$ 立即停机。字母仍有规则 $P(a_1)=a_1$，[双侧装载器](lean:D5/S0/Computability/WordNetwork/Simulation.load_scans_data)将读头置于数据编码首部，此例省去非终止标签的产生式段。用 $c$ 表示空白、$\delta$ 表示分隔符，左侧从远到近是 $cgb\,\delta^7g^2\delta^9g^2\delta^4$，从头下起的右侧是 $b^{21}\delta b^3\delta b$。从位置 $0$ 和状态 $u_1$ 开始，按表 11 移动 960 次后，头在位置 $-28$，状态仍是 $u_1$。左边全是空白，此后每步写分隔符、左移并保持 $u_1$，因此[该输入在任意有限燃料下都没有停机观察](lean:D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.result)。这个边界属于上述装载约定。下文考察至少有两枚标签可用的装载域。
 
 <a id="ch38-bitag-loading-domain"></a>
 
 **把源步和可装载的输入域写清。** 数据字至少含一个字母和恰好一个标签。[源步](lean:D5/S0/Computability/WordNetwork/BiTagSource.source_step_spec)把队首字母移到末尾。若队首是非终止标签，则移去它和随后的字母，按产生表把一或两个字母及新标签添到尾部。若队首是终止标签，则返回当前数据字。继续步保留同一产生表及间隔参数。
 
-[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块。数据字编码从读头所在格开始向右排列，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。宏步恢复以及允许输入的源停机能否到达下文的分隔终带布局，仍待证明。
+[受限装载](lean:D5/S0/Computability/WordNetwork/BiTagSource.initial_spec)要求标签数 $h\ge 2$，正好保证非终止产生式段有索引。原装载在读头左侧放入产生表与双绿间隔块。数据字编码从读头所在格开始向右排列，初始状态为 $u_1$，读头扫描 $b$。间隔可以为零。给定字母数与标签数，[初始右带的逆码](lean:D5/S0/Computability/WordNetwork/BiTagSource.decode_loaded)恢复标签及其两侧的全部字母。这个逆码甚至适用于只有一个标签的原装载。上面的 960 步反例因此仍说明，初始可逆性不足以推出源停机对应。从这里出发，要逐步恢复同步，并证明源停机时机器到达可解码的终带布局。
 
 <a id="ch38-bitag-universal-inputs"></a>
 
 **顺时针指令表与固定部分求值器。** 顺时针指令用一个或两个字母替换头下字母。原环还有别的字母时，读头移到原来的顺时针后继。原环只有一个字母时，下一次扫描第一个新写字母。若源步满足产生、轮转和终止三条规则，[精确计步的模拟](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.macro_step)消耗 $N+k$ 个继续型 bi-tag 步，其中 $N$ 是原环长，$k$ 是写入的字母数。第一步执行产生式，其余步骤轮转到下一个扫描字母。[运行对应](lean:D5/S0/Computability/WordNetwork/BiTagClockwise.run_encode)在每个按 bi-tag 步计的预算下比较两侧运行，保留燃料耗尽和完整终止环。后者可从源结果解码。
 
-[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。固定求值器的显式控制表，以及由该表经顺时针模拟接到六态机的对应，仍为开放项。
+[固定单带求值器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.fixed_single_tape)给出一个固定的部分递归程序，其单带翻译有有限且闭合的控制标签集。若给定程序在其自然数实参上返回数值，翻译后主轨就保存该数值的编码。部分结果相等也保留发散。[有限右带解码器](lean:D5/S0/Computability/WordNetwork/BiTagUniversalSource.decode_output)在主轨含有规范编码时读回数值，底格含数据时一并读入。此存在性证明给出有限支持。下文的源归约构造出控制表并接入顺时针模拟。再接到六态机需要另证组合后的观察。
+
+<a id="ch38-bitag-effective-universal-source"></a>
+
+**一个有效的固定源归约。** 取自然数部分递归代码 $p$ 与输入 $x$。查询码是语法 $\mathrm{comp}(p,\mathrm{const}(x))$ 的自然数编码，查询本身只含程序和参数。固定解释器是一个具体的 Code 表达式。它以递增的燃料预算调用有界求值器，并返回首次求值成功的数值。钉版 Mathlib 的栈机、单带机器编译与部分结果比较提供语义依据。对固定解释器枚举由实际转移闭合的控制标签，若其长度为 $k$，四轨字母表有 1250 个符号，顺时针环的字母数为 $3\cdot1250+3=3753$，工作控制槽的编号参数为 $1254k$，故标签域有 $1254k+2$ 枚标签。生成生产表与所提交的 $p,x$ 无关。查询改变的是初始数据。
+
+[装载域定理](lean:D5/S0/Computability/WordNetwork/BiTagSourceAdapter.admitted_input) 用于这张固定产生表和查询初态。译入数据字有至少两枚可用标签，标签后的字母串非空。受限装载返回与原装载相同的配置，从右带可读回空的标签前段、初始标签及查询环。对实际 bi-tag 源执行，[数值相容性](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_value_iff) 给出对每个 $y$ 的双向等价，即 $y\in p(x)$ 当且仅当某个有限源预算得到一个完整停止带且实际读出为 $y$。[定义域等价](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_terminates_iff) 与 [原始停机读出](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_halt_yields_value) 排除了缺少结果的源停机。读出沿停止环恢复实际带，再由读头及完整右带取主轨数值。
+
+[源开销](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_budget) 以原生计算的实际移动、写入步数 $s$ 与初始显式格数 $m$（含读头）计。置
+$$
+N=s\bigl(2(m+s+2)+1\bigr)+1,
+$$
+则对给定停止轨迹，完成相应源执行的预算至多 $N(m+N+4)+1$。[有界数值重放](lean:D5/S0/Computability/WordNetwork/BiTagUniversalReduction.source_value_within_budget) 以实际值读出与该预算共同结算。这里的步数分别是原生单带指令及 bi-tag 混合产生/旋转；六态物理拍数需要宏步证明的连接。
 
 <a id="ch38-bitag-terminal-readout"></a>
 
@@ -222,7 +234,25 @@ $$
 
 [终态解码定理](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.decode_terminal)适用以下布局。读头扫到空白。从右带远端向读头扫描，跳过最外侧的空白，先读三个零和一个分隔符。接着依次读取零串。沿扫描方向，每个字母零串之后都有一个分隔符。两个相邻分隔符右侧的正长度零串标记载荷的起点。对这个布局，解码结果是终止标签 $h-1$ 和按原顺序排列的字母。
 
-[观察等价](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff)让字带机从参考配置的编码出发。在每个固定燃料预算下，参考机以 `true` 停机且其停机带解码为指定载荷，当且仅当字带机以 `true` 停机且其停机带解码为同一载荷。上述布局保证能解码。要证明所有允许输入的源停机都到达该布局，仍需宏步和停机对应。
+[观察等价](lean:D5/S0/Computability/WordNetwork/BiTagTerminalReadout.word_observation_iff)让字带机从参考配置的编码出发。在每个固定燃料预算下，参考机以 `true` 停机且其停机带解码为指定载荷，当且仅当字带机以 `true` 停机且其停机带解码为同一载荷。上述布局保证能解码。下文的同步模拟证明，所有合法输入的源停机都会到达该布局。
+
+<a id="ch38-bitag-macro-correspondence"></a>
+
+**从源规则到实际六态机的同步。** [初态同步](lean:D5/S0/Computability/WordNetwork/BiTagPhasePrimitives.load_synchronized) 保持固定产生表、数据字、读头位置及成对间隔块，允许普通字母和加长字母块。[字母旋转](lean:D5/S0/Computability/WordNetwork/BiTagPhaseRotation.synchronized_rotation) 从两种编码各自查到相同字母并恢复同步。[非终止标签产生式](lean:D5/S0/Computability/WordNetwork/BiTagPhases.nonterminal_tag_step) 逐次标记实际表中的分隔格，读取指定产生式，一字母、双字母和新标签各走对应的写入分支；返回时恢复产生表，并保持新数据。终止标签写出分隔的载荷，[到达规范终带](lean:D5/S0/Computability/WordNetwork/BiTagPhaseTerminal.synchronized_terminal_halts)。对这种普通字母的前向后缀，[解码定理](lean:D5/S0/Computability/WordNetwork/BiTagTerminalSuffix.decode_ordinary_suffix) 恢复终止标签和全部字母。
+
+对任何合法 $h\ge 2$ 的同步配置，[每一源续步](lean:D5/S0/Computability/WordNetwork/BiTagMacroSimulation.source_continuation) 有正有限的机器移动次数 $m$，后继再次同步。每个不超过 $m$ 的燃料预算均无停机；[前缀运行等式](lean:D5/S0/Computability/WordNetwork/TerminalOnlyObstruction.run_after_moves) 把较长运行分解成这 $m$ 拍和后续运行。反向时，机器若停机且当前是源续步，所用燃料必严格超过 $m$，余量严格递减。
+
+::: {.theorem #thm-ch38-bitag-synchronized-observation title="合法装载域中的源和六态字带停机结果等价" lean="D5/S0/Computability/WordNetwork/BiTagMacroSimulation.encoded_load_observation_iff"}
+设标签集大小为 $h\ge 2$。任给合法源输入、标签 $e$ 和完整字母列表 $w$，存在某个源步预算使源停机并返回 $([],e,w)$，当且仅当存在某个字带预算，使固定六态字带程序从原装载配置的编码出发，以真停机位返回完整终带，且终带解码为 $(e,w)$。两个预算分别量化。
+:::
+
+::: {.proof}
+从装载同步出发，正向对源步预算归纳。每个续步接上一段正有限的机器运行，终止步给出能读回全部字母的终带。反向对机器预算作强归纳，每个续步都消耗正数拍，且这段运行内不能停机。到达终止标签时，确定性保证两次读到的是同一条终带。由此得到[参考机层的双向对应](lean:D5/S0/Computability/WordNetwork/BiTagMacroSimulation.source_observation_iff)。逐拍观察等价把它传给字带机，译码保留标签和全部字母。完整证明由 Lean 内核检查。
+:::
+
+[实际停机的完备载荷保证](lean:D5/S0/Computability/WordNetwork/BiTagMacroSimulation.machine_halt_payload) 还说明，从同步配置出发，参考机的每次停机都有对应的源结果。[任意预算下的字带停机](lean:D5/S0/Computability/WordNetwork/BiTagMacroSimulation.encoded_halt_payload) 都有真停机位和可读回的源终态，不要求事先知道解码结果。单标签空表的原反例仍在适用域之外。上文的[固定源归约](#ch38-bitag-effective-universal-source)给出了满足这一装载条件的输入。这里读回的是标签与完整字母列表。
+
+字带编译按每次参考机指令（包括停机）计一拍。六态表有 24 条双字指令，共 48 个程序字，另有 1 个控制字与可增长的数据带。正有限性结论逐个源步骤成立，源预算与字带预算分别计量。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
