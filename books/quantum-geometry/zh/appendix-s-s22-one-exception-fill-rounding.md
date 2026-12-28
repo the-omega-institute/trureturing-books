@@ -33,6 +33,12 @@ $$
 
 在标签 $x$ 处，四行分数之和是 $2(x_3-x_4)\le4$，标签 $(1,2,2,3,1)$ 使四行得分都为一。若格点的四行得分均至少为一，四行就都得一分，且 $x_3=3$、$x_4=1$。行 $13$ 与 $23$ 同分推出 $x_1=x_2$。代入行 $13$ 得 $x_0=1$，再由行 $012$ 得 $x_1=x_2=2$。格点标签为奇数，因此格点最优分数至多为负一。取标签 $(1,1,1,3,1)$ 可达到负一。格点精确时刻是 $44$，实数公式向下取整给出 $45$。
 
+[正式反例](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionPeriod.refutes_one_exception_odd_floor)表明，对自然阈值覆盖允许一个例外模式，就足以使奇半径下的计时取整公式失效。
+
+[五轴周期定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionPeriod.actual_period)给出了同一个长方体在奇半径下的完整行为。写 $r=2h+1$，其中 $h\ge1$。实数最优分为 $h$。$h$ 为偶数时格点最优分为 $h-1$，$h$ 为奇数时为 $h-2$。宽度 $2h+2$ 的最早可达时刻等于实数分数代入公式后的向下取整值减去 $h\bmod 2$。所以在这族例子里，恰在 $r\equiv3\pmod4$ 时出现一拍误差。
+
+四行得分之和为 $2(x_3-x_4)$，所以平均分至多为 $h$。取等时标签必须为 $(h,h+1,h+1,2h+1,1)$，这组标签达到实数上界。格点分数都是奇数。$h$ 为奇数时，取等会迫使某个标签取偶数 $h+1$，格点得分因此至多为 $h-2$，而 $(h,h,h,2h+1,1)$ 恰能达到。$h$ 为偶数时，$(h-1,h+1,h+1,2h+1,1)$ 达到 $h-1$。再代入精确的格点计时公式即可得到上述差值。
+
 ## 两个例外成员模式
 
 固定完整非空的覆盖行序，指定两个不同的占用成员模式，其余模式各至多变化两次。[半径分类定理](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period)说明，若存在两分差值，出现差值的正偶半径恰为首个差值半径的正奇数倍。[首个差值半径定理](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two)进一步证明首个半径必为二。若在半径 $2h$ 出现两分差值，按累积权重将紧行作半周配对，可得偶整数的实数最优分是 $2h$ 的倍数。因此半径二已有差值时，全部正偶差值半径恰为 $2,6,10,\ldots$。
