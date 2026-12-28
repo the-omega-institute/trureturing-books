@@ -249,6 +249,7 @@
         - [Fine-grid transition loss on native routes](appendix-a-native-rh-fine-transition.md)
       - [Retiming and proper time on native routes](appendix-a-native-rh-route-retiming.md)
       - [Periodic control of native route clocks](appendix-a-native-rh-periodic-clocks.md)
+      - [Exact native clock lifts at fixed endpoints](appendix-a-native-rh-clock-lifts.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)
