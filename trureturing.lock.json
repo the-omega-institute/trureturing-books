@@ -45993,6 +45993,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness.representable_iff_exchange_local": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingCompleteness.representable_iff_exchange_local",
+      "kind": "theorem",
+      "statement_id": "sha256:88221fafc7dccf4f6dfa99393b4f890ad7bc2137a013d4d8d55d15bb474e2f92",
+      "line": 191,
+      "signature": "theorem representable_iff_exchange_local (n : Nat) (f : (Fin n → Affine) → Affine) : (∃ t : Term (Fin n), ∀ u, t.eval exchangeFirstTwo u = f u) ↔ ExchangeLocal f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness.representable_with_cycle": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingCompleteness.representable_with_cycle",
