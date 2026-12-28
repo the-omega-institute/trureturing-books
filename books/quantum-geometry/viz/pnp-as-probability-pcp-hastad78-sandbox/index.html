@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//PNP-PROB-7OF8 · Is P versus NP a question about probability?">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//PNP-PROB-7OF8 · P 与 NP 是概率问题吗</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'blind-sampling-0of8-vs-condprob-6step-zoom42');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="pnp-as-probability-pcp-hastad78-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//PNP-PROB-7OF8">OMEGA<b>//</b>PNP-PROB-7OF8</h1>
+      <div class="tagline"><span class="zh">P 与 NP 是概率问题吗 · <em>抽样看见比例，判定要问比例是否为零。</em></span><span class="en">Is P versus NP about probability? · <em>Sampling sees proportions. Deciding asks whether one is zero.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.63</span><span class="pill">A222</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="blind-sampling-0of8-vs-condprob-6step-zoom42" aria-pressed="false">
+          <span class="code">01 / 0/8 · 64 → 1</span><span class="cn zh">八次盲抽，六次对半</span><span class="cn en">Eight blind probes, six halvings</span>
+        </button>
+        <button class="preset" data-preset="pseudo-distribution-parity-1half-1quarter-vs-3way-collapse" aria-pressed="false">
+          <span class="code">02 / 1/2 · 1/4 · 0</span><span class="cn zh">两两都像，三者不容</span><span class="cn en">Pairs agree, triples collapse</span>
+        </button>
+        <button class="preset" data-preset="pcp-hastad-448of512-sea-level-vs-witness42-peak" aria-pressed="false">
+          <span class="code">03 / 448/512 = 7/8</span><span class="cn zh">同一海平面，有无峰顶</span><span class="cn en">Same sea level, with or without a peak</span>
+        </button>
+        <button class="preset" data-preset="four-class-bpp-np-conp-sharpp-fiber-thresholds" aria-pressed="false">
+          <span class="code">04 / BPP · NP · co-NP · #P</span><span class="cn zh">同一根纤维，四种问法</span><span class="cn en">One fiber, four questions</span>
+        </button>
+        <button class="preset" data-preset="sos-degree-and-pcp-gap-horizon" aria-pressed="false">
+          <span class="code">05 / W &lt; L</span><span class="cn zh">窗口走完整圈才见矛盾</span><span class="cn en">The window must close the loop</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="概率与判定三维实验" data-aria-en="Probability and decision in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="blind" hidden>
+          <button class="chip" data-mode="0">∅</button><button class="chip" data-mode="1">{42}</button><button class="chip" data-mode="2">{21, 42}</button>
+        </div>
+        <div data-compare="parity" hidden>
+          <button class="chip" data-mode="0">b₀ b₁</button><button class="chip" data-mode="1">b₁ b₂</button><button class="chip" data-mode="2">b₂ b₀</button>
+        </div>
+        <div data-compare="peak" hidden>
+          <button class="chip" data-mode="0"><span class="zh">不可满足</span><span class="en">UNSAT</span></button><button class="chip" data-mode="1"><span class="zh">可满足</span><span class="en">SAT</span></button><button class="chip" data-tick="42">42</button>
+        </div>
+        <div data-compare="fiber" hidden>
+          <button class="chip" data-mode="0"><span class="zh">不可满足</span><span class="en">UNSAT</span></button><button class="chip" data-mode="1"><span class="zh">可满足</span><span class="en">SAT</span></button>
+        </div>
+        <div data-compare="loop" hidden>
+          <span>L</span><button class="chip" data-mode="0">3</button><button class="chip" data-mode="1">4</button><button class="chip" data-mode="2">5</button><button class="chip" data-mode="3">6</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">64 个格子代表六位赋值。四根柱子把复杂性类画成对同一计数的四种问法，闭环是局部窗口的玩具模型。</span><span class="en">The 64 cells are six-bit assignments. Four towers picture complexity classes as four questions about one count. The loop is a toy model of a local window.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">对每个 0 &lt; ε &lt; 1/8，区分可满足的 E3SAT 与至多满足 7/8 + ε 的公式是 NP 难的（Håstad 2001）。在困难的不可满足随机或扩张图 Tseitin 3-XOR 与 3-SAT 族上，次数 d &lt; c n 的平方和都有合法伪分布，反驳需要 d ≥ c n（Grigoriev 2001；Schoenebeck 2008）；2n 次平方和则能反驳任何不可满足的 n 变量布尔系统。文献结果，未在本书形式化。</span><span class="en">For every 0 &lt; ε &lt; 1/8, it is NP-hard to tell satisfiable E3SAT formulas from those at most 7/8 + ε satisfiable (Håstad 2001). On hard unsatisfiable random or expander Tseitin 3-XOR and 3-SAT families, sum of squares of degree d &lt; c n still admits valid pseudo-distributions, so refutation needs d ≥ c n (Grigoriev 2001; Schoenebeck 2008), while degree 2n refutes every unsatisfiable Boolean system on n variables. Literature results, not formalized in this book.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-sos-degree-pcp-gap-and-derandomization"><span class="ok">OPEN</span><span>
+        <span class="zh">P 是否等于 NP，P 是否等于 BPP？哪些公式的矛盾必须用高次平方和证明才能看见，这样的下界又能否推广到一切多项式时间算法？</span><span class="en">Does P equal NP, and does P equal BPP? Which formulas hide their contradiction from every low-degree sum-of-squares proof, and can such bounds extend to all polynomial-time algorithms?</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">概率与判定</span><span class="en">Probability and decision</span> · §38.63 / A222</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。这里的每个数都来自 64 个赋值的穷举，单个有限实例无法区分复杂性类。拖动圆环选值，拖动画布旋转。</span><span class="en">This visualization is not a proof. Every number here comes from enumerating 64 assignments. A single finite instance cannot separate complexity classes. Drag the ring to select a value or the canvas to orbit.</span></p>
+    <ol>
+      <li><span class="zh">盲抽按固定步长取八个点。解集为空与只含 42 时，八次都落空。均匀随机取八个不同的点，漏掉唯一解的概率也恰为 7/8。</span><span class="en">Blind sampling reads eight points at a fixed stride. It misses every time, both for the empty set and for {42}. Eight distinct uniform points also miss a unique solution with probability exactly 7/8.</span>
+        <p>s<sub>k</sub> = (9k + 3) mod 64<br>3, 12, 21, 30, 39, 48, 57, 2<br>C(63, 8) / C(64, 8) = 56/64 = 7/8</p>
+        <span class="zh">自归约先问根上的概率是否为正。随后按低位逐步固定余数 w ≡ r (mod 2<sup>k</sup>)：第 k 步先问 1 分支 r + 2<sup>k−1</sup> 上的概率是否为正，为正就取它，否则留在 0 分支 r。{42} 的余数链是 0, 0, 2, 2, 10, 10, 42；{21, 42} 在第 1 步就进入奇数分支，锁定 21。每一问本身就是一次可满足性判定，图中没有给出它的快速算法。</span><span class="en">Self-reduction first asks whether the root probability is positive. It then fixes the low bits w ≡ r (mod 2<sup>k</sup>) one at a time. Step k first asks whether the 1-branch r + 2<sup>k−1</sup> keeps positive probability, takes it if so and otherwise stays on the 0-branch r. For {42} the residues run 0, 0, 2, 2, 10, 10, 42. For {21, 42} the first step already enters the odd branch and locks 21. Each question is itself a satisfiability decision, and the picture offers no fast algorithm for it.</span>
+        <p>64 → 32 → 16 → 8 → 4 → 2 → 1<br>{42} : r = 0, 0, 2, 2, 10, 10, 42 · 1/64 → 1/32 → 1/16 → 1/8 → 1/4 → 1/2 → 1/1<br>{21, 42} : r = 0, 1, 1, 5, 5, 21, 21 · ∅ : 0/64 → none</p></li>
+      <li><span class="zh">两组约束只差最后一条。单条约束都通过 32 格，概率 1/2；任取两条都通过 16 格，概率 1/4 = 1/2 × 1/2。三条同时成立时，前一组为 0，后一组为 1/4。</span><span class="en">The two systems differ only in the last constraint. Every single constraint passes 32 cells, probability 1/2, and every pair passes 16, probability 1/4 = 1/2 × 1/2. All three together give 0 for the first system and 1/4 for the second.</span>
+        <p>b₀ ≠ b₁, b₁ ≠ b₂, b₂ ≠ b₀ : 0/64<br>b₀ ≠ b₁, b₁ ≠ b₂, b₂ = b₀ : 16/64</p>
+        <span class="zh">把三条不等式相加，左边模 2 为 0，右边为 1，所以前一组无解。</span><span class="en">Add the three inequalities modulo 2. The left side is 0 and the right side is 1, so the first system has no solution.</span></li>
+      <li><span class="zh">每个三变量子句恰好排除 64 个赋值中的 8 个，留下 56 个，形状是缺一格的 2 × 2 × 2 方块。八个子句合计满足 448 次，平均总是 7/8，与公式有没有解无关。</span><span class="en">A clause on three variables excludes exactly 8 of the 64 assignments and keeps 56, a 2 × 2 × 2 block with one cell missing. Eight clauses are satisfied 448 times in all. The mean is always 7/8, whether or not the formula has a solution.</span>
+        <p>8 × 56 = 448 448 / (8 × 64) = 7/8</p>
+        <span class="zh">不可满足的公式用尽 b₀、b₁、b₂ 的八种禁用模式，处处恰好满足七条。可满足的公式放过模式 010，第八条改为 b₃ ∨ b₄ ∨ b₅，禁用高三位的 000。42 等七个赋值得满分，五十个停在 7/8，另有七个降到 6/8。</span><span class="en">The unsatisfiable formula forbids all eight patterns of b₀, b₁, b₂, so every assignment satisfies exactly seven clauses. The satisfiable one spares the pattern 010 and uses b₃ ∨ b₄ ∨ b₅ as its eighth clause, which forbids 000 on the upper three bits. Seven assignments, 42 among them, score full marks. Fifty stay at 7/8 and seven drop to 6/8.</span>
+        <p>7 × 8 + 50 × 7 + 7 × 6 = 448<br>8/8 : 10, 18, 26, 34, 42, 50, 58</p></li>
+      <li><span class="zh">逐条加入子句，剩下的赋值数 |E| 是同一个数，四个类问的问题不同。抽样给出误差 ±ε 的比例。NP 问是否为正，co-NP 问是否为零，#P 要准确的计数。</span><span class="en">Add the clauses one at a time. The number |E| of remaining assignments is shared, while each class asks its own question. Sampling returns a proportion within ±ε. NP asks whether it is positive, co-NP whether it is zero, and #P wants the exact count.</span>
+        <p>|E| = 64 − |C₁ ∪ … ∪ C<sub>k</sub>| ≥ 64 − 8k</p>
+        <span class="zh">可满足的公式中，第八个空腔与前面重叠七格，所以 |E| = 7，而逐个相减只得到 0。图中取 ε = 1/8。BPP 的正式定义要求接受概率不低于 2/3 或不高于 1/3，此处的窗口只画出抽样误差。</span><span class="en">In the satisfiable formula the eighth cavity overlaps the others in seven cells, so |E| = 7 while plain subtraction gives 0. The picture uses ε = 1/8. The formal definition of BPP requires acceptance probability at least 2/3 or at most 1/3. This window shows sampling error only.</span></li>
+      <li><span class="zh">L 个变量连成一圈，前 L − 1 条约束要求相邻两位不同，最后一条决定这一圈能否合拢。窗口只看连续 W 条约束。W &lt; L 时两圈的概率相同，W = L 时前一圈变为 0。</span><span class="en">Join L variables in a loop. The first L − 1 constraints make neighbors differ, and the last decides whether the loop closes. A window sees W consecutive constraints. For W &lt; L both loops have the same probability. At W = L the frustrated loop drops to 0.</span>
+        <p>W &lt; L : 2<sup>−W</sup><br>W = L : 0 / 2<sup>−(L−1)</sup></p>
+        <span class="zh">单独一圈很容易解，沿圈传递一次即可。真正的障碍来自困难的不可满足随机或扩张图 Tseitin 3-XOR 与 3-SAT 族。那里次数 d &lt; c n 的平方和都有相容的伪分布，矛盾要到 d ≥ c n 才显现；2n 次平方和总能反驳 n 个变量的不可满足系统。Baker、Gill 与 Solovay（1975）说明，可相对化的论证无法解决 P 与 NP。</span><span class="en">A single loop is easy to solve by passing once around it. The real barrier comes from hard unsatisfiable random or expander Tseitin 3-XOR and 3-SAT families. There sum of squares of degree d &lt; c n still has consistent pseudo-distributions, and the contradiction appears only at d ≥ c n. Degree 2n always refutes an unsatisfiable system on n variables. Baker, Gill and Solovay (1975) showed that relativizing arguments cannot settle P versus NP.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s63-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths.html#sec-ch38-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths">§38.63 · P 与 NP 是概率问题吗</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a222">附录 A.3 · 原始命题总账 A222</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s63-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths.html#sec-ch38-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths">§38.63 · Is P versus NP a probability problem?</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a222">Appendix A.3 · Verbatim ledger A222</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

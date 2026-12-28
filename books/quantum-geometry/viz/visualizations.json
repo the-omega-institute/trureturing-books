@@ -18733,6 +18733,663 @@
       "lean": []
     },
     {
+      "id": "forward-backward-arc-stokes-chair7-pnp-sandbox",
+      "code": "OMEGA//PROB-ARC-DUALITY",
+      "title": "正向累加与反向补集",
+      "title_en": "Forward sums and backward complements",
+      "summary": "沿大圆走 270°，再从反向退 90°。看七个卦限的 21 段有向弧怎样抵消到只剩三段，再比较 63 拍置位、一次异或和锁定见证 42 的十四次检查。",
+      "summary_en": "Travel 270° around a great circle or step back 90°. Watch 21 oriented arcs cancel down to three, compare 63 serial ticks with one XOR, then check the fourteen clauses that isolate witness 42.",
+      "path": "forward-backward-arc-stokes-chair7-pnp-sandbox/",
+      "thumbnail": "forward-backward-arc-stokes-chair7-pnp-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.60",
+      "chapters": [],
+      "presets": [
+        "arc-great-circle-and-punctured-7of8-shortcut",
+        "stokes-z12-bulk21-vs-throat3-boundary",
+        "spacetime-63tick-serial-vs-1tick-u64-and-2730-euler",
+        "chair7-3sat-disjoint-product-vs-frustrated-unsat",
+        "pinpoint-14chair7-witness-42-boundary-check"
+      ],
+      "preset_titles": {
+        "arc-great-circle-and-punctured-7of8-shortcut": {
+          "zh": "绕远路还是退一步",
+          "en": "Go the long way or step back"
+        },
+        "stokes-z12-bulk21-vs-throat3-boundary": {
+          "zh": "七块相加只剩喉口",
+          "en": "Add seven cells, keep the throat"
+        },
+        "spacetime-63tick-serial-vs-1tick-u64-and-2730-euler": {
+          "zh": "逐拍置位与一次异或",
+          "en": "Serial ticks or one XOR"
+        },
+        "chair7-3sat-disjoint-product-vs-frustrated-unsat": {
+          "zh": "不相交相乘，共轴挫败",
+          "en": "Disjoint clauses multiply"
+        },
+        "pinpoint-14chair7-witness-42-boundary-check": {
+          "zh": "十四次检查认出 42",
+          "en": "Fourteen checks confirm 42"
+        }
+      },
+      "tags": [
+        "补集",
+        "极小圆弧",
+        "斯托克斯定理",
+        "Chair7",
+        "3-SAT"
+      ],
+      "tags_en": [
+        "Complements",
+        "Minimal arcs",
+        "Stokes’ theorem",
+        "Chair7",
+        "3-SAT"
+      ],
+      "theory": [
+        {
+          "label": "§38.60",
+          "label_en": "§38.60",
+          "href": "../zh/ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.html#sec-ch38-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp",
+          "href_en": "../en/ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.html#sec-ch38-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp"
+        },
+        {
+          "label": "A219",
+          "label_en": "A219",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a219",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a219"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "probability-nullspace-fiber-ergodic42-born-sandbox",
+      "code": "OMEGA//WHAT-IS-PROBABILITY",
+      "title": "概率是什么：数一数看不见的纤维",
+      "title_en": "Counting the states an observer cannot tell apart",
+      "summary": "逐位打开观察窗口，比较两个观察者给同一事件算出的比例。绕 42 走完 63 拍，再翻动一位路径标签，看干涉如何消失。",
+      "summary_en": "Reveal one bit at a time and compare the probabilities two observers assign to the same event. Follow a 63-step orbit around 42, then flip one path tag bit to remove interference.",
+      "path": "probability-nullspace-fiber-ergodic42-born-sandbox/",
+      "thumbnail": "probability-nullspace-fiber-ergodic42-born-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.61",
+      "chapters": [],
+      "presets": [
+        "foveated-window-zoom-nullspace-fiber-collapse",
+        "dual-observer-masks-and-chair7-bayes-slicing",
+        "deterministic-63tick-galois-ergodic-around-42",
+        "minimal-arc-cayley-l2-invariant-vs-l1-drift",
+        "nullspace-9bit-tag-quantum-to-classical-bridge"
+      ],
+      "preset_titles": {
+        "foveated-window-zoom-nullspace-fiber-collapse": {
+          "zh": "打开窗口，纤维塌缩",
+          "en": "Open the window"
+        },
+        "dual-observer-masks-and-chair7-bayes-slicing": {
+          "zh": "同一个态，两种概率",
+          "en": "One state, two odds"
+        },
+        "deterministic-63tick-galois-ergodic-around-42": {
+          "zh": "绕 42 走满一圈",
+          "en": "Walk once around 42"
+        },
+        "minimal-arc-cayley-l2-invariant-vs-l1-drift": {
+          "zh": "平方和不变，直和漂移",
+          "en": "Squares stay, sums drift"
+        },
+        "nullspace-9bit-tag-quantum-to-classical-bridge": {
+          "zh": "翻一位标签，干涉消失",
+          "en": "Flip one tag bit"
+        }
+      },
+      "tags": [
+        "零空间纤维",
+        "贝叶斯切片",
+        "遍历性",
+        "玻恩规则",
+        "退相干"
+      ],
+      "tags_en": [
+        "Nullspace fibers",
+        "Bayesian conditioning",
+        "Ergodicity",
+        "Born rule",
+        "Decoherence"
+      ],
+      "theory": [
+        {
+          "label": "§38.61",
+          "label_en": "§38.61",
+          "href": "../zh/ch38-s61-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge.html#sec-ch38-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge",
+          "href_en": "../en/ch38-s61-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge.html#sec-ch38-what-is-probability-nullspace-fiber-ratios-ergodic42-and-born-l2-bridge"
+        },
+        {
+          "label": "A220",
+          "label_en": "A220",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a220",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a220"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "nested-4096-pnp-fractal-rg-sandbox",
+      "code": "OMEGA//NESTED-4096-PNP-RG",
+      "title": "嵌套 4096、P 与 NP 和分形概率重整化",
+      "title_en": "Nested 4096, P versus NP and fractal probability renormalization",
+      "summary": "把八个算子合成 1072，再用九个平面锁定 42。把分叉数从 5 改成 6，看概率流向翻转，再接入共享回路，检查独立相乘的预测。",
+      "summary_en": "Compose eight operators into 1072 and isolate 42 with nine planes. Change the branching factor from five to six to reverse the probability flow, then connect a shared loop and test the independence assumption.",
+      "path": "nested-4096-pnp-fractal-rg-sandbox/",
+      "thumbnail": "nested-4096-pnp-fractal-rg-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.62",
+      "chapters": [],
+      "presets": [
+        "monoid-chain-fold-1072-and-o1-preimage42",
+        "nine-rank1-punctures-lock42-vs-forward-4r-gap",
+        "fractal-alternating-rg-343of512-and-b5-b6-flip",
+        "decoupled-2304-vs-rotor2730-shared-loop-collapse",
+        "throat42-treewidth-bandwidth-horizon"
+      ],
+      "preset_titles": {
+        "monoid-chain-fold-1072-and-o1-preimage42": {
+          "zh": "八个算子折成一个字",
+          "en": "Fold eight operators into one word"
+        },
+        "nine-rank1-punctures-lock42-vs-forward-4r-gap": {
+          "zh": "九个平面锁住 42",
+          "en": "Nine planes lock 42"
+        },
+        "fractal-alternating-rg-343of512-and-b5-b6-flip": {
+          "zh": "分叉数翻转流向",
+          "en": "Branching flips the flow"
+        },
+        "decoupled-2304-vs-rotor2730-shared-loop-collapse": {
+          "zh": "共享回路拆穿乘积",
+          "en": "A shared loop breaks the product"
+        },
+        "throat42-treewidth-bandwidth-horizon": {
+          "zh": "树宽决定边界账本",
+          "en": "Treewidth sets the boundary ledger"
+        }
+      },
+      "tags": [
+        "幺半群",
+        "反向穿孔",
+        "概率重整化",
+        "共享回路",
+        "树宽"
+      ],
+      "tags_en": [
+        "Monoids",
+        "Reverse punctures",
+        "Probability renormalization",
+        "Shared loops",
+        "Treewidth"
+      ],
+      "theory": [
+        {
+          "label": "§38.62",
+          "label_en": "§38.62",
+          "href": "../zh/ch38-s62-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization.html#sec-ch38-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization",
+          "href_en": "../en/ch38-s62-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization.html#sec-ch38-nested-4096-p-vs-np-expression-and-fractal-probability-renormalization"
+        },
+        {
+          "label": "A221",
+          "label_en": "A221",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a221",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a221"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pnp-as-probability-pcp-hastad78-sandbox",
+      "code": "OMEGA//PNP-PROB-7OF8",
+      "title": "P 与 NP 是概率问题吗",
+      "title_en": "Is P versus NP a question about probability?",
+      "summary": "八次盲抽都落空时，六次条件判定仍能找到 42。比较两两相同的边缘分布，再检查平均满足率同为 7/8 的两个公式中，哪一个能得满分。",
+      "summary_en": "Eight blind probes miss 42, yet six conditional checks locate it. Compare matching pairwise marginals, then find which of two formulas averaging 7/8 admits a perfect score.",
+      "path": "pnp-as-probability-pcp-hastad78-sandbox/",
+      "thumbnail": "pnp-as-probability-pcp-hastad78-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.63",
+      "chapters": [],
+      "presets": [
+        "blind-sampling-0of8-vs-condprob-6step-zoom42",
+        "pseudo-distribution-parity-1half-1quarter-vs-3way-collapse",
+        "pcp-hastad-448of512-sea-level-vs-witness42-peak",
+        "four-class-bpp-np-conp-sharpp-fiber-thresholds",
+        "sos-degree-and-pcp-gap-horizon"
+      ],
+      "preset_titles": {
+        "blind-sampling-0of8-vs-condprob-6step-zoom42": {
+          "zh": "八次盲抽，六次对半",
+          "en": "Eight blind probes, six halvings"
+        },
+        "pseudo-distribution-parity-1half-1quarter-vs-3way-collapse": {
+          "zh": "两两都像，三者不容",
+          "en": "Pairs agree, triples collapse"
+        },
+        "pcp-hastad-448of512-sea-level-vs-witness42-peak": {
+          "zh": "同一海平面，有无峰顶",
+          "en": "Same sea level, with or without a peak"
+        },
+        "four-class-bpp-np-conp-sharpp-fiber-thresholds": {
+          "zh": "同一根纤维，四种问法",
+          "en": "One fiber, four questions"
+        },
+        "sos-degree-and-pcp-gap-horizon": {
+          "zh": "窗口走完整圈才见矛盾",
+          "en": "The window must close the loop"
+        }
+      },
+      "tags": [
+        "条件概率",
+        "自归约",
+        "伪分布",
+        "PCP 定理",
+        "Håstad 界"
+      ],
+      "tags_en": [
+        "Conditional probability",
+        "Self-reduction",
+        "Pseudodistributions",
+        "PCP theorem",
+        "Håstad’s bound"
+      ],
+      "theory": [
+        {
+          "label": "§38.63",
+          "label_en": "§38.63",
+          "href": "../zh/ch38-s63-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths.html#sec-ch38-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths",
+          "href_en": "../en/ch38-s63-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths.html#sec-ch38-is-p-vs-np-a-probability-problem-self-reduction-pseudodistributions-and-hastad-seven-eighths"
+        },
+        {
+          "label": "A222",
+          "label_en": "A222",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a222",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a222"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pnp-closed-geometric-landscape-sheaf-sandbox",
+      "code": "OMEGA//PNP-GEOM-SHEAF",
+      "title": "闭合 4096 中 P 与 NP 的几何全景与极小圆弧层上同调",
+      "title_en": "The geometric landscape of P vs NP in the closed 4096 and minimal-arc sheaf cohomology",
+      "summary": "比较 125 个平直切片与 Chair7 的仿射包。沿树逐片收缩，剪开赤道环路，数一数局部允许的赋值能拼成多少个整体截面。",
+      "summary_en": "Compare 125 flat slices with the affine hull of Chair7. Contract a tree one chart at a time, cut the equatorial loop and count how many global sections fit the local constraints.",
+      "path": "pnp-closed-geometric-landscape-sheaf-sandbox/",
+      "thumbnail": "pnp-closed-geometric-landscape-sheaf-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.64",
+      "chapters": [],
+      "presets": [
+        "affine-125-flatness-vs-chair7-hull-illusion",
+        "quadrant1-and-2-holonomy-and-2sat-geodesic-loops",
+        "quadrant3-acyclic-tree-stokes-collar-contraction",
+        "quadrant4-equatorial-s1-sheaf-cohomology-and-42-section",
+        "two-by-two-phase-diagram-and-observer-window-time"
+      ],
+      "preset_titles": {
+        "affine-125-flatness-vs-chair7-hull-illusion": {
+          "zh": "平直与仿射包的错觉",
+          "en": "Flatness and the hull illusion"
+        },
+        "quadrant1-and-2-holonomy-and-2sat-geodesic-loops": {
+          "zh": "沿环路合成和蕴含",
+          "en": "Compose and imply around loops"
+        },
+        "quadrant3-acyclic-tree-stokes-collar-contraction": {
+          "zh": "沿树逐片收缩",
+          "en": "Contract a tree chart by chart"
+        },
+        "quadrant4-equatorial-s1-sheaf-cohomology-and-42-section": {
+          "zh": "赤道上的层障碍",
+          "en": "A sheaf obstruction on the equator"
+        },
+        "two-by-two-phase-diagram-and-observer-window-time": {
+          "zh": "相图与观察窗口",
+          "en": "Phase diagram and window"
+        }
+      },
+      "tags": [
+        "仿射包",
+        "2-SAT",
+        "树形约束",
+        "层上同调",
+        "整体截面"
+      ],
+      "tags_en": [
+        "Affine hulls",
+        "2-SAT",
+        "Tree constraints",
+        "Sheaf cohomology",
+        "Global sections"
+      ],
+      "theory": [
+        {
+          "label": "§38.64",
+          "label_en": "§38.64",
+          "href": "../zh/ch38-s64-complete-geometric-landscape-of-p-vs-np-in-closed-4096-and-minimal-arc-sheaf-cohomology.html#sec-ch38-complete-geometric-landscape-of-p-vs-np-in-closed-4096-and-minimal-arc-sheaf-cohomology",
+          "href_en": "../en/ch38-s64-complete-geometric-landscape-of-p-vs-np-in-closed-4096-and-minimal-arc-sheaf-cohomology.html#sec-ch38-complete-geometric-landscape-of-p-vs-np-in-closed-4096-and-minimal-arc-sheaf-cohomology"
+        },
+        {
+          "label": "A223",
+          "label_en": "A223",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a223",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a223"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pnp-physical-4096-spinglass-horizon-ctc-sandbox",
+      "code": "OMEGA//PNP-PHYS-4096",
+      "title": "闭合 4096 时空的三道物理护栏",
+      "title_en": "Three physical guardrails in a closed 4096 spacetime",
+      "summary": "从 21 开始冷却两种子句地形，观察哪一条路能到达 42。增加分支负载，比较碰撞与可逆交换，再沿因果螺旋走 42 步到达 2730。",
+      "summary_en": "Cool two clause landscapes from state 21 and see which path reaches 42. Raise the branching load, compare a collision with a reversible swap and follow the causal helix for 42 steps to 2730.",
+      "path": "pnp-physical-4096-spinglass-horizon-ctc-sandbox/",
+      "thumbnail": "pnp-physical-4096-spinglass-horizon-ctc-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.65",
+      "chapters": [],
+      "presets": [
+        "funnel-crystal-24chair7-vs-spinglass-37chair7-trap21",
+        "wave-l2-dilution-and-horizon42-blackhole-censorship",
+        "ctc-nonbijective-collision-vs-landauer-4096-exchange",
+        "causal-landauer-helix-0-to-2730-0xaaa",
+        "three-physical-guardrails-of-closed-universe"
+      ],
+      "preset_titles": {
+        "funnel-crystal-24chair7-vs-spinglass-37chair7-trap21": {
+          "zh": "漏斗晶体与自旋玻璃",
+          "en": "Funnel crystal and spin glass"
+        },
+        "wave-l2-dilution-and-horizon42-blackhole-censorship": {
+          "zh": "视界截断并行分支",
+          "en": "The horizon caps branching"
+        },
+        "ctc-nonbijective-collision-vs-landauer-4096-exchange": {
+          "zh": "撞车与可逆冷却",
+          "en": "Collision and reversible cooling"
+        },
+        "causal-landauer-helix-0-to-2730-0xaaa": {
+          "zh": "四十二枚时间戳",
+          "en": "Forty-two timestamps"
+        },
+        "three-physical-guardrails-of-closed-universe": {
+          "zh": "三道物理护栏",
+          "en": "Three physical guardrails"
+        }
+      },
+      "tags": [
+        "自旋玻璃",
+        "视界带宽",
+        "可逆计算",
+        "兰道尔原理",
+        "闭合类时曲线"
+      ],
+      "tags_en": [
+        "Spin glass",
+        "Horizon bandwidth",
+        "Reversible computing",
+        "Landauer’s principle",
+        "Closed timelike curves"
+      ],
+      "theory": [
+        {
+          "label": "§38.65",
+          "label_en": "§38.65",
+          "href": "../zh/ch38-s65-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral.html#sec-ch38-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral",
+          "href_en": "../en/ch38-s65-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral.html#sec-ch38-physical-p-vs-np-in-closed-4096-spacetime-spin-glass-horizon-censorship-and-landauer-ctc-spiral"
+        },
+        {
+          "label": "A224",
+          "label_en": "A224",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a224",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a224"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "brute-force-4096-to-8-projection-dark-witness-sandbox",
+      "code": "OMEGA//PROJ-4096-TO-8",
+      "title": "逐一清点 4096 个宇宙，看 64 态怎样投到 8 态",
+      "title_en": "Counting all 4096 universes, from 64 states down to 8",
+      "summary": "枚举 4096 个仿射算子，找出 2197 个有不动点的算子中哪些在经典八态里有解。切换偏移位和相位位，比较两种分桶方式的命中数。",
+      "summary_en": "Enumerate 4096 affine operators. Of the 2197 with fixed points, which have a solution among the eight classical states? Group them by shift bits or phase bits and compare prediction scores.",
+      "path": "brute-force-4096-to-8-projection-dark-witness-sandbox/",
+      "thumbnail": "brute-force-4096-to-8-projection-dark-witness-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.66",
+      "chapters": [],
+      "presets": [
+        "classical-8-island-and-4032-overflow-cloud",
+        "dark-witness-343-of-2197-and-2242-agreement",
+        "state-window-512to1-bayes-2301-buckets",
+        "phase-window-512to1-bayes-2795-buckets",
+        "custom-operator-42-vs-2730-fixed-point-inspector"
+      ],
+      "preset_titles": {
+        "classical-8-island-and-4032-overflow-cloud": {
+          "zh": "剥开 4096，找出小岛",
+          "en": "Peel 4096 down to its islands"
+        },
+        "dark-witness-343-of-2197-and-2242-agreement": {
+          "zh": "切开方块，找暗见证",
+          "en": "Cut the cube, find dark witnesses"
+        },
+        "state-window-512to1-bayes-2301-buckets": {
+          "zh": "偏移窗口的八只桶",
+          "en": "Eight buckets from the shift bits"
+        },
+        "phase-window-512to1-bayes-2795-buckets": {
+          "zh": "相位窗口的八只桶",
+          "en": "Eight buckets from the phase bits"
+        },
+        "custom-operator-42-vs-2730-fixed-point-inspector": {
+          "zh": "亲手检查一个算子",
+          "en": "Inspect one operator"
+        }
+      },
+      "tags": [
+        "经典投影",
+        "不动点",
+        "暗见证",
+        "粗粒化",
+        "贝叶斯判决"
+      ],
+      "tags_en": [
+        "Classical projection",
+        "Fixed points",
+        "Dark witnesses",
+        "Coarse-graining",
+        "Bayesian decisions"
+      ],
+      "theory": [
+        {
+          "label": "§38.66",
+          "label_en": "§38.66",
+          "href": "../zh/ch38-s66-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses.html#sec-ch38-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses",
+          "href_en": "../en/ch38-s66-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses.html#sec-ch38-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses"
+        },
+        {
+          "label": "A225",
+          "label_en": "A225",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a225",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a225"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "canonical-quantum-probabilities-64-lagrangian-sandbox",
+      "code": "OMEGA//QUANTUM-PROB-64",
+      "title": "64 格里的经典量子概率",
+      "title_en": "Quantum probabilities from 64 cells",
+      "summary": "数两束八格纤维的交集，转动马吕斯圆弧，标记再擦除双缝路径。比较 CHSH 与 GHZ 的读数，再看交换对称性怎样改变分束器的出口。",
+      "summary_en": "Count the overlap of two eight-cell fibers, rotate a Malus arc and erase a double-slit path marker. Compare CHSH and GHZ results, then see how exchange symmetry affects the beam splitter outputs.",
+      "path": "canonical-quantum-probabilities-64-lagrangian-sandbox/",
+      "thumbnail": "canonical-quantum-probabilities-64-lagrangian-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.67",
+      "chapters": [],
+      "presets": [
+        "stern-gerlach-8fiber-and-symplectic-half-split",
+        "rational-malus-arc-and-zeno-freeze",
+        "double-slit-which-way-and-quantum-eraser",
+        "epr-bell-chsh-rational-arcs-and-3axis-ghz",
+        "bose-2080-fermi-2016-and-hom-beam-splitter"
+      ],
+      "preset_titles": {
+        "stern-gerlach-8fiber-and-symplectic-half-split": {
+          "zh": "数两束纤维的交集",
+          "en": "Count the shared cells"
+        },
+        "rational-malus-arc-and-zeno-freeze": {
+          "zh": "转动态，再频繁地看",
+          "en": "Turn it, then keep looking"
+        },
+        "double-slit-which-way-and-quantum-eraser": {
+          "zh": "记下路径，再擦掉",
+          "en": "Mark the path, then erase"
+        },
+        "epr-bell-chsh-rational-arcs-and-3axis-ghz": {
+          "zh": "越过经典上限",
+          "en": "Beat the classical limit"
+        },
+        "bose-2080-fermi-2016-and-hom-beam-splitter": {
+          "zh": "交换两颗粒子",
+          "en": "Swap two particles"
+        }
+      },
+      "tags": [
+        "拉格朗日纤维",
+        "马吕斯定律",
+        "量子擦除",
+        "CHSH 与 GHZ",
+        "HOM 干涉"
+      ],
+      "tags_en": [
+        "Lagrangian fibers",
+        "Malus’ law",
+        "Quantum erasure",
+        "CHSH and GHZ",
+        "HOM interference"
+      ],
+      "theory": [
+        {
+          "label": "§38.67",
+          "label_en": "§38.67",
+          "href": "../zh/ch38-s67-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom.html#sec-ch38-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom",
+          "href_en": "../en/ch38-s67-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom.html#sec-ch38-canonical-quantum-probabilities-from-64-lagrangian-fibers-malus-chsh-ghz-and-hom"
+        },
+        {
+          "label": "A226",
+          "label_en": "A226",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a226",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a226"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "dark-matter-dark-energy-4096-cosmic-budget-sandbox",
+      "code": "OMEGA//COSMIC-6656",
+      "title": "从 4096 态数出的宇宙账本",
+      "title_en": "A cosmic budget counted from 4096 states",
+      "summary": "在模型中把 6656 份分给暗能量、暗物质和可见物质。调节暗晕看旋转曲线怎样变平，再增加废热负载，观察空洞的刷新盈余。",
+      "summary_en": "Divide the model’s 6656 shares among dark energy, dark matter and visible matter. Adjust the halo to flatten the rotation curve, then add waste heat and watch the void’s surplus refresh rate fall.",
+      "path": "dark-matter-dark-energy-4096-cosmic-budget-sandbox/",
+      "thumbnail": "dark-matter-dark-energy-4096-cosmic-budget-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-28",
+      "chapter": 38,
+      "section": "38.68",
+      "chapters": [],
+      "presets": [
+        "two-cut-4096-to-6656-cosmic-triad",
+        "topological-32-wormhole-dark-loops-and-lensing",
+        "non-radiative-dark-halo-flat-rotation-curve",
+        "foveated-63k-plus-1-vacuum-catastrophe-cancellation",
+        "void-refresh-surplus-and-landauer-thermal-weakening"
+      ],
+      "preset_titles": {
+        "two-cut-4096-to-6656-cosmic-triad": {
+          "zh": "两刀切出三份",
+          "en": "Two cuts, three shares"
+        },
+        "topological-32-wormhole-dark-loops-and-lensing": {
+          "zh": "不发光的环让光变弯",
+          "en": "Dark loops bend light"
+        },
+        "non-radiative-dark-halo-flat-rotation-curve": {
+          "zh": "暗晕托平转速",
+          "en": "A halo flattens rotation"
+        },
+        "foveated-63k-plus-1-vacuum-catastrophe-cancellation": {
+          "zh": "只展开看得见的一格",
+          "en": "Unfold one cell per layer"
+        },
+        "void-refresh-surplus-and-landauer-thermal-weakening": {
+          "zh": "废热压低空洞盈余",
+          "en": "Heat drains the void surplus"
+        }
+      },
+      "tags": [
+        "宇宙学模型",
+        "暗能量",
+        "暗物质",
+        "旋转曲线",
+        "空洞"
+      ],
+      "tags_en": [
+        "Cosmological model",
+        "Dark energy",
+        "Dark matter",
+        "Rotation curves",
+        "Voids"
+      ],
+      "theory": [
+        {
+          "label": "§38.68",
+          "label_en": "§38.68",
+          "href": "../zh/ch38-s68-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus.html#sec-ch38-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus",
+          "href_en": "../en/ch38-s68-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus.html#sec-ch38-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus"
+        },
+        {
+          "label": "A227",
+          "label_en": "A227",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#a227",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#a227"
+        }
+      ],
+      "lean": []
+    },
+    {
       "id": "omnipresent-light-wave-time-indras-net-sandbox",
       "code": "OMEGA//INDRA-LIGHT-64",
       "title": "光、波、时间与因陀罗网",

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//PROB-ARC-DUALITY · Forward sums and backward complements">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//PROB-ARC-DUALITY · 正向累加与反向补集</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'arc-great-circle-and-punctured-7of8-shortcut');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="forward-backward-arc-stokes-chair7-pnp-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//PROB-ARC-DUALITY">OMEGA<b>//</b>PROB-ARC-DUALITY</h1>
+      <div class="tagline"><span class="zh">正向累加与反向补集 · <em>正向要逐项相加的量，补集一步就能算出。</em></span><span class="en">Forward sums and backward complements · <em>One complement step gives what the forward sum adds term by term.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.60</span><span class="pill">A219</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="arc-great-circle-and-punctured-7of8-shortcut" aria-pressed="false">
+          <span class="code">01 / +270° · −90°</span><span class="cn zh">绕远路还是退一步</span><span class="cn en">Go the long way or step back</span>
+        </button>
+        <button class="preset" data-preset="stokes-z12-bulk21-vs-throat3-boundary" aria-pressed="false">
+          <span class="code">02 / 21 → 3</span><span class="cn zh">七块相加只剩喉口</span><span class="cn en">Add seven cells, keep the throat</span>
+        </button>
+        <button class="preset" data-preset="spacetime-63tick-serial-vs-1tick-u64-and-2730-euler" aria-pressed="false">
+          <span class="code">03 / 63 · 1 · 2154</span><span class="cn zh">逐拍置位与一次异或</span><span class="cn en">Serial ticks or one XOR</span>
+        </button>
+        <button class="preset" data-preset="chair7-3sat-disjoint-product-vs-frustrated-unsat" aria-pressed="false">
+          <span class="code">04 / 49/64 · 0/64</span><span class="cn zh">不相交相乘，共轴挫败</span><span class="cn en">Disjoint clauses multiply</span>
+        </button>
+        <button class="preset" data-preset="pinpoint-14chair7-witness-42-boundary-check" aria-pressed="false">
+          <span class="code">05 / w* = 42</span><span class="cn zh">十四次检查认出 42</span><span class="cn en">Fourteen checks confirm 42</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="candidateBox" hidden>
+        <label for="candidate"><span><span class="zh">候选见证</span><span class="en">Candidate</span> w</span><input type="number" id="candidate" min="0" max="63"></label>
+      </div>
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="正向与反向对照三维实验" data-aria-en="Forward and backward comparison in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="mode">
+          <button class="chip" data-mode="forward"><span class="zh">正向体内</span><span class="en">Forward bulk</span></button>
+          <button class="chip" data-mode="backward"><span class="zh">反向补集</span><span class="en">Backward complement</span></button>
+        </div>
+        <div data-compare="dim" hidden>
+          <span>d</span>
+          <button class="chip" data-dim="3">3</button><button class="chip" data-dim="6">6</button><button class="chip" data-dim="12">12</button>
+        </div>
+        <div data-compare="family" hidden>
+          <button class="chip" data-family="disjoint"><span class="zh">不相交</span><span class="en">Disjoint</span></button>
+          <button class="chip" data-family="frustrated"><span class="zh">共轴</span><span class="en">Shared axes</span></button>
+        </div>
+        <div data-compare="witness" hidden>
+          <span>w</span>
+          <button class="chip" data-witness="42">42</button><button class="chip" data-witness="21">21</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">把“正向逐项累加”与“反向一步补集”的对照读作寻找见证与检查见证的差别。这是本书的诠释，不是复杂度定理。</span><span class="en">The contrast between a forward term-by-term sum and a one-step backward complement is read as the gap between finding and checking a witness. This is an interpretation, not a complexity theorem.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">容斥原理参见 Ryser（1963），链复形中的 ∂∂ = 0 参见 Hatcher（2002）§2.1，3-SAT 的 NP 完全性参见 Cook（1971）。这些文献结果未在本书形式化。</span><span class="en">See Ryser (1963) for inclusion–exclusion, Hatcher (2002), §2.1, for ∂∂ = 0 on chain complexes, and Cook (1971) for the NP-completeness of 3-SAT. These results are unformalized here.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-high-treewidth-bulk-boundary-compression-pnp"><span class="ok">OPEN</span><span>
+        <span class="zh">对高树宽的子句网络，体内的满足计数能否压缩成多项式规模的边界检查？这一问题牵涉 P 与 NP，尚未解决。</span><span class="en">Can the bulk count of satisfying states of a high-treewidth clause network be compressed into a polynomial-size boundary check? The question bears on P versus NP and remains open.</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">正向累加与反向补集</span><span class="en">Forward sums and backward complements</span> · §38.60 / A219</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。拖动琥珀圆环或滑块推进，拖动画布旋转。右上角切换正向体内与反向补集。</span><span class="en">This visualization is not a proof. Drag the amber ring or the slider to advance and drag the canvas to orbit. Switch between the forward bulk and the backward complement at the top right.</span></p>
+    <ol>
+      <li><span class="zh">沿 XY 大圆从 +X 出发，正向转 +270° 要走三段四分弧，反向转 −90° 只走一段，终点都是 −Y。卦限 (+,+,+) 占球面的 1/8。</span><span class="en">On the XY great circle, start at +X. Turning +270° crosses three quarter-arcs and turning −90° crosses one. Both end at −Y. The octant (+,+,+) covers 1/8 of the sphere.</span>
+        <p>P(∪ Aᵢ) = Σ (−1)<sup>|S|+1</sup> 2<sup>−|S|</sup> (2<sup>d</sup> − 1 <span class="zh">项</span><span class="en">terms</span>)<br>= 1 − 2<sup>−d</sup> 7/8 · 63/64 · 4095/4096</p></li>
+      <li><span class="zh">极点按 +Z, +X, +Y, −Z, −X, −Y 排序，每段弧从前一个极点指向后一个。每块卦限取向外的定向。</span><span class="en">Order the poles +Z, +X, +Y, −Z, −X, −Y and orient each arc from the earlier pole to the later. Each octant takes its outward orientation.</span>
+        <p>∂[v₀, v₁, v₂] = [v₁, v₂] − [v₀, v₂] + [v₀, v₁]<br>XY 0–3 YZ 4–7 XZ 8–11 (++) → (−+) → (−−) → (+−)</p>
+        <span class="zh">七块的边界共 21 项。9 段内壁弧各出现两次且符号相反，18 项相消，只剩 3 段喉领弧。</span><span class="en">The seven cell boundaries contribute 21 terms. Each of the 9 interior arcs appears twice with opposite signs, so 18 terms cancel and 3 collar arcs remain.</span>
+        <p>Σ₇ ∂cᵢ = −∂Δ₊₊₊ = [−1, 0, 0, 0, +1, 0, 0, 0, −1, 0, 0, 0]<br>∂S² = Σ₈ ∂cᵢ = 0</p></li>
+      <li><span class="zh">在 4 × 4 × 4 的 ChairTile64 上，从 0 起逐拍置位并跳过 42 要 63 拍；一次异或只要 1 拍。</span><span class="en">On the 4 × 4 × 4 ChairTile64, setting bits one tick at a time from 0 while skipping 42 takes 63 ticks. One XOR takes one tick.</span>
+        <p>0xFFFFFFFFFFFFFFFF ⊕ (1 ≪ 42) = 0xFFFFFBFFFFFFFFFF<br>2730 = 0xAAA = 2 · 3 · 5 · 7 · 13 φ(2730) = 576<br><span class="zh">31 项容斥</span><span class="en">31 inclusion–exclusion terms</span> = 2730 − 576 = 2154</p></li>
+      <li><span class="zh">64 个状态是 6 个比特。一条 3 变量子句刺掉 8 个状态，留下 56/64 = 7/8。</span><span class="en">The 64 states are six bits. A clause on three variables removes 8 states and keeps 56/64 = 7/8.</span>
+        <p>{0, 1, 2} ⊥ {3, 4, 5}: 7/8 × 7/8 = 49/64 49 × 64 = 56 × 56 = 3136<br><span class="zh">8 条共轴子句</span><span class="en">8 clauses on shared axes</span>: (7/8)⁸ ≈ 34.36% <span class="zh">实际</span><span class="en">exact</span> 0/64</p></li>
+      <li><span class="zh">7 条子句作用在 {0, 1, 2} 上，只放过 010₂ = 2；另 7 条作用在 {3, 4, 5} 上，只放过 101₂ = 5。刺掉 63 个状态后只剩 42。</span><span class="en">Seven clauses act on {0, 1, 2} and spare only 010₂ = 2. Seven more act on {3, 4, 5} and spare only 101₂ = 5. After 63 states are removed, only 42 remains.</span>
+        <p>w* = 2 + 8 × 5 = 42 = 101010₂ 1 ≪ 42 1/64<br>42: 14/14 21: 12/14</p></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.html#sec-ch38-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp">§38.60 · 正向与反向概率、极小圆弧斯托克斯与 Chair7</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a219">附录 A.3 · 原始命题总账 A219</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.html#sec-ch38-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp">§38.60 · Forward and backward probability, arc Stokes and Chair7</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a219">Appendix A.3 · Verbatim ledger A219</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

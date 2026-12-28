@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//COSMIC-6656 · A cosmic budget counted from 4096 states">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//COSMIC-6656 · 从 4096 态数出的宇宙账本</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'two-cut-4096-to-6656-cosmic-triad');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="dark-matter-dark-energy-4096-cosmic-budget-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//COSMIC-6656">OMEGA<b>//</b>COSMIC-6656</h1>
+      <div class="tagline"><span class="zh">从 4096 态数出一本宇宙账 · <em>4459 + 1854 + 343 = 6656。</em></span><span class="en">A cosmic budget counted from 4096 states · <em>4459 + 1854 + 343 = 6656.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.68</span><span class="pill">A227</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="two-cut-4096-to-6656-cosmic-triad" aria-pressed="false">
+          <span class="code">01 / 512 × 13 = 6656</span><span class="cn zh">两刀切出三份</span><span class="cn en">Two cuts, three shares</span>
+        </button>
+        <button class="preset" data-preset="topological-32-wormhole-dark-loops-and-lensing" aria-pressed="false">
+          <span class="code">02 / d₁ = 0 · 32</span><span class="cn zh">不发光的环让光变弯</span><span class="cn en">Dark loops bend light</span>
+        </button>
+        <button class="preset" data-preset="non-radiative-dark-halo-flat-rotation-curve" aria-pressed="false">
+          <span class="code">03 / v² = (120 + κr) / r</span><span class="cn zh">暗晕托平转速</span><span class="cn en">A halo flattens rotation</span>
+        </button>
+        <button class="preset" data-preset="foveated-63k-plus-1-vacuum-catastrophe-cancellation" aria-pressed="false">
+          <span class="code">04 / 63K + 1</span><span class="cn zh">只展开看得见的一格</span><span class="cn en">Unfold one cell per layer</span>
+        </button>
+        <button class="preset" data-preset="void-refresh-surplus-and-landauer-thermal-weakening" aria-pressed="false">
+          <span class="code">05 / ⌊84 / (1 + ℓ)⌋</span><span class="cn zh">废热压低空洞盈余</span><span class="cn en">Heat drains the void surplus</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="宇宙账本三维实验" data-aria-en="Cosmic budget in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="budget" hidden>
+          <button class="chip" data-tick="0">4096</button><button class="chip" data-tick="13">2744 + 1352</button><button class="chip" data-tick="26">6656</button>
+        </div>
+        <div data-compare="loop" hidden>
+          <button class="chip" data-kind="gauge"><span class="zh">纯梯度</span><span class="en">Gradient</span></button><button class="chip" data-kind="dark"><span class="zh">暗环路</span><span class="en">Dark loop</span></button>
+          <button class="chip" data-tick="0">292</button><button class="chip" data-tick="5">2113</button><button class="chip" data-tick="12">439</button><button class="chip" data-tick="31">3447</button>
+        </div>
+        <div data-compare="halo" hidden>
+          <span>κ</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="14">14</button><button class="chip" data-tick="28">28</button><button class="chip" data-tick="42">42</button>
+        </div>
+        <div data-compare="fovea" hidden>
+          <span>K</span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="1">1</button><button class="chip" data-tick="2">2</button><button class="chip" data-tick="3">3</button><button class="chip" data-tick="4">4</button>
+        </div>
+        <div data-compare="void" hidden>
+          <span>ℓ<sub>th</sub></span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="1">1</button><button class="chip" data-tick="2">2</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">把开腔读作暗能量，把暗见证读作暗物质，把帧率读作引力与膨胀，都是模型的规定。第二刀还假设两种计数相互独立。与观测接近不等于推出了观测值。</span><span class="en">Reading open cavities as dark energy, dark witnesses as dark matter and frame rates as gravity or expansion is a modeling choice. The second cut also assumes that the two counts are independent. Lying near the observed shares does not derive them.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">手工推导：8³ − 7³ = 13²，与 13³ 约去 13²，分母成为 512 × 13。观测值取自 Planck 2018（Aghanim 等，2020，doi:10.1051/0004-6361/201833910）与 DESI DR2（2025，arXiv:2503.14738）。平坦转速见 Rubin 与 Ford（1970）。这些文献结果未在本书形式化。</span><span class="en">Derived by hand. Since 8³ − 7³ = 13², cancelling 13² against 13³ leaves the denominator 512 × 13. Observed values come from Planck 2018 (Aghanim et al. 2020, doi:10.1051/0004-6361/201833910) and DESI DR2 (2025, arXiv:2503.14738). See Rubin and Ford (1970) for flat rotation. These literature results are not formalized in this book.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-cosmic-6656-flrw-boltzmann-cmb-and-desi-wa-calibration"><span class="ok">OPEN</span><span>
+        <span class="zh">这本账怎样随红移演化？它能否经弗里德曼方程与玻尔兹曼输运算出微波背景的声学峰，并把废热负载定量换成 w₀ 与 w<sub>a</sub>？</span><span class="en">How does this budget evolve with redshift? Can the Friedmann equations and Boltzmann transport turn it into the acoustic peaks of the microwave background, and can the heat load be calibrated to w₀ and w<sub>a</sub>?</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">一本账，五种读法</span><span class="en">One budget in five experiments</span> · §38.68 / A227</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。整数计数由页面逐一枚举，物理名称是模型的读法。拖动圆环选值，拖动画布旋转。</span><span class="en">This visualization is not a proof. The page enumerates every integer count, and the physical names are a modeled reading. Drag the ring to select a value or the canvas to orbit.</span></p>
+    <ol>
+      <li>4096 = 16³ = 14³ + 1352<br>1352 / 4096 = 169 / 512 8³ − 7³ = 169 = 13²
+        <p><span class="zh">每轴 16 格，除以 8 余 7 的两格是缺陷。三轴都避开缺陷的有 14³ 态，读作暗能量。其余 169 个八态小块各分成 13 份，恰好拼成 13³ 的见证方块。</span><span class="en">Each axis has 16 slots. The two that leave remainder 7 on division by 8 are defects. The 14³ states that avoid them on all axes are read as dark energy. Each of the other 169 blocks of eight states splits into 13 units, which exactly fill the 13³ witness cube.</span></p>
+        <p>(169 / 512) × (1854 / 13³) = 1854 / 6656<br>(169 / 512) × (343 / 13³) = 343 / 6656</p>
+        <span class="zh">见证方块的每一格是一个有解的算子 H <i class="star">⋆</i> x = x。343 个在八个经典态里就有解，1854 个只在别处有解，H = 42 是其中之一。</span><span class="en">Each cell of the witness cube is an operator for which H <i class="star">⋆</i> x = x is solvable. For 343 of them one of the eight classical states is a solution. The other 1854, H = 42 among them, have solutions only elsewhere.</span></li>
+      <li>|ker d₁| = 64 = 32 + 32
+        <p><span class="zh">挖去一对对径面，剩下六个可见面。六面都无旋的场有 64 个，一半是顶点势的梯度。另一半绕每个喉口的环量都是 1，不是梯度。这 32 个环路两两只差一个梯度，因此同属一个上同调类。改变顶点势能把梯度清零，却最少给暗环路留下 3 段弧。</span><span class="en">Removing two opposite faces leaves six visible ones. Of the 64 fields with zero curl on all six, half are gradients of vertex potentials. The other half have circulation 1 around each throat, so they are not gradients. Any two of these 32 loops differ by a gradient, so they form one cohomology class. Changing the potentials can clear a gradient completely but always leaves a dark loop at least 3 arcs.</span></p>
+        <span class="zh">规范不变帧率 Δτ_top = ⌊84 / (1 + ℓ_top)⌋，ℓ_top 是改变顶点势后最少剩下的翻转弧数：32 个暗环路 [2113] 都是 ℓ_top = 3、Δτ_top = 21，32 个梯度 im d₀ 都是 ℓ_top = 0、Δτ_top = 84。条形图是各代表元的裸帧率 Δτ_raw = ⌊84 / (1 + wt_raw)⌋，[2113] 取 {21, 14, 10, 8}，im d₀ 取 {84, 16, 12, 9}。光线按 Δτ_top 由折射率追踪得出，梯度的光线直行；弯曲幅度经过缩放，只作示意。</span><span class="en">The gauge-invariant rate is Δτ_top = ⌊84 / (1 + ℓ_top)⌋, where ℓ_top is the fewest flipped arcs left after a gauge change. All 32 dark loops [2113] have ℓ_top = 3 and Δτ_top = 21. All 32 gradients im d₀ have ℓ_top = 0 and Δτ_top = 84. The bars show the raw rate Δτ_raw = ⌊84 / (1 + wt_raw)⌋ of each representative: {21, 14, 10, 8} on [2113] and {84, 16, 12, 9} on im d₀. Rays are traced with Δτ_top through a refractive index, so gradient rays stay straight. The bending strength is scaled for display.</span></li>
+      <li>v² = (120 + κr) / r = 120 / r + κ
+        <p><span class="zh">可见质量固定为 120。暗晕不辐射，不会冷却成盘，设它的累计质量随半径线性增长。于是 v² 随半径下降时停在 κ 之上。半径按对数画。</span><span class="en">The visible mass is fixed at 120. The halo does not radiate, so it does not cool into a disk. Its enclosed mass is assumed to grow linearly with radius. As the radius grows, v² then levels off above κ. Radii are drawn on a log scale.</span></p></li>
+      <li>64<sup>K</sup> → 63K + 1<br>⊕<sub>u ≠ 42</sub> u = 42
+        <p><span class="zh">逐层全展开要 64<sup>K</sup> 态。只展开第 42 格，每层新增 63 态，最后留下 1 态。0 到 63 全部异或得 0，所以去掉 42 后其余 63 个异或恰为 42。上排方块的棱长 4<sup>k</sup> 按对数画成 k。量子场论的 10¹²⁰ 差距在这里只作类比。</span><span class="en">Unfolding every cell takes 64<sup>K</sup> states. Unfolding only cell 42 adds 63 states per layer and leaves 1 at the end. The XOR of 0 through 63 is 0, so without 42 the other 63 give exactly 42. The upper cubes have edge 4<sup>k</sup>, drawn on a log scale as k. The 10¹²⁰ mismatch of quantum field theory serves only as an analogy.</span></p></li>
+      <li>Δτ(ℓ) = ⌊84 / (1 + ℓ)⌋<br>Δτ(0), Δτ(1), Δτ(2) = 84, 42, 28
+        <p><span class="zh">物质网的平均负载取 2，帧率为 28。空洞的帧率减去 28 就是盈余。废热把空洞负载从 0 抬到 2，盈余依次为 56、14、0。DESI DR2 联合数据对 w₀ &gt; −1、w<sub>a</sub> &lt; 0 的偏好为 2.8σ 至 4.2σ，这里只比较变化方向。</span><span class="en">The matter web has mean load 2 and rate 28. The surplus is the void rate minus 28. As waste heat raises the void load from 0 to 2, the surplus falls from 56 to 14 to 0. Combined DESI DR2 data prefer w₀ &gt; −1 and w<sub>a</sub> &lt; 0 at 2.8σ to 4.2σ. Only the direction of change is compared here.</span></p></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s68-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus.html#sec-ch38-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus">§38.68 · 6656 宇宙账本与空洞盈余</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a227">附录 A.3 · 原始命题总账 A227</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s68-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus.html#sec-ch38-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus">§38.68 · The 6656 cosmic budget and void surplus</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a227">Appendix A.3 · Verbatim ledger A227</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

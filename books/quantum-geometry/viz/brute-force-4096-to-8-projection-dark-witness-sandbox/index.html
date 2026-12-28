@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//PROJ-4096-TO-8 · Counting all 4096 universes, from 64 states down to 8">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA//PROJ-4096-TO-8 · 逐一清点 4096 个宇宙，看 64 态怎样投到 8 态</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The shared shell recognizes a cited figure by embed=1 and a preset.
+    const viewURL = new URL(location.href);
+    const query = viewURL.searchParams;
+    if (query.get('embed') === 'figure') {
+      if (!query.get('preset')) {
+        query.set('preset', 'classical-8-island-and-4032-overflow-cloud');
+      }
+      query.set('embed', '1');
+      history.replaceState(history.state, '', viewURL);
+    }
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="brute-force-4096-to-8-projection-dark-witness-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//PROJ-4096-TO-8">OMEGA<b>//</b>PROJ-4096-TO-8</h1>
+      <div class="tagline"><span class="zh">逐一清点 4096 个宇宙，从 64 态投到 8 态 · <em>有解的宇宙里，八成以上的解落在经典八态之外。</em></span><span class="en">All 4096 universes counted, from 64 states down to 8 · <em>Most solvable universes keep their solutions outside the eight classical states.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§38.66</span><span class="pill">A225</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="classical-8-island-and-4032-overflow-cloud" aria-pressed="false">
+          <span class="code">01 / 8 · 32 · 64 · 125</span><span class="cn zh">剥开 4096，找出小岛</span><span class="cn en">Peel 4096 down to its islands</span>
+        </button>
+        <button class="preset" data-preset="dark-witness-343-of-2197-and-2242-agreement" aria-pressed="false">
+          <span class="code">02 / 343 : 1854 : 1899</span><span class="cn zh">切开方块，找暗见证</span><span class="cn en">Cut the cube, find dark witnesses</span>
+        </button>
+        <button class="preset" data-preset="state-window-512to1-bayes-2301-buckets" aria-pressed="false">
+          <span class="code">03 / Π 1·3·5 → 2301</span><span class="cn zh">偏移窗口的八只桶</span><span class="cn en">Eight buckets from the shift bits</span>
+        </button>
+        <button class="preset" data-preset="phase-window-512to1-bayes-2795-buckets" aria-pressed="false">
+          <span class="code">04 / Π 7·9·11 → 2795</span><span class="cn zh">相位窗口的八只桶</span><span class="cn en">Eight buckets from the phase bits</span>
+        </button>
+        <button class="preset" data-preset="custom-operator-42-vs-2730-fixed-point-inspector" aria-pressed="false">
+          <span class="code">05 / H <i class="star">⋆</i> x = x</span><span class="cn zh">亲手检查一个算子</span><span class="cn en">Inspect one operator</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="slider"><span id="parameter"></span><output id="selected" for="slider" aria-live="off"></output></label>
+      <input type="range" id="slider" min="0">
+      <div id="operator" hidden>
+        <label for="code"><span><span class="zh">算子编码</span><span class="en">Operator code</span> H</span><input type="number" id="code" min="0" max="4095"></label>
+      </div>
+      <p hidden id="controlsHelp"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="4096 个宇宙的三维投影实验" data-aria-en="Projection of 4096 universes in 3D" aria-keyshortcuts="Space a d w s + - r" aria-describedby="caption result controlsHelp">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="title caption"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="title"></strong><span class="sub" id="caption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+        <div data-compare="island" hidden>
+          <button class="chip" data-island="boolean">B₈ · 8</button><button class="chip" data-island="gradient"><span class="zh">无旋</span><span class="en">Curl-free</span> · 32</button>
+          <button class="chip" data-island="wormhole"><span class="zh">穿孔</span><span class="en">Punctured</span> · 64</button><button class="chip" data-island="classical">Δ₈ · 64</button>
+          <button class="chip" data-island="flats">H <i class="star">⋆</i> H = H · 125</button>
+        </div>
+        <div data-compare="witness" hidden>
+          <span>H</span>
+          <button class="chip" data-tick="5">42</button><button class="chip" data-tick="8">1344</button><button class="chip" data-tick="10">2730</button><button class="chip" data-tick="15">1386</button>
+        </div>
+        <div data-compare="bucket" hidden>
+          <span><span class="zh">桶</span><span class="en">Bucket</span></span>
+          <button class="chip" data-tick="0">0</button><button class="chip" data-tick="1">1</button><button class="chip" data-tick="2">2</button><button class="chip" data-tick="3">3</button><button class="chip" data-tick="4">4</button><button class="chip" data-tick="5">5</button><button class="chip" data-tick="6">6</button><button class="chip" data-tick="7">7</button>
+        </div>
+        <div data-compare="operator" hidden>
+          <span>H</span>
+          <button class="chip" data-tick="42">42</button><button class="chip" data-tick="2730">2730</button><button class="chip" data-tick="1344">1344</button>
+          <button class="chip" data-tick="1386">1386</button><button class="chip" data-tick="1282">1282</button>
+        </div>
+      </div>
+      <div class="hud-bl"><output id="result" aria-live="off"></output><div id="legend"></div></div>
+      <button class="handle" id="stageHandle" role="slider" aria-valuemin="0" aria-labelledby="parameter" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><output id="plotValue" aria-live="off"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="plotTitle plotValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="insight"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><span id="counts"></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span>
+        <span class="zh">把每个仿射算子 H 叫作一个宇宙，把不动点叫作它的解。把对角子空间 Δ₈ 当作经典态，其余 56 态当作量子态。暗见证、小岛和溢出都是这些有限集合的名字。</span><span class="en">Each affine operator H is called a universe and its fixed points are its solutions. The diagonal subspace Δ₈ stands for classical states and the other 56 for quantum states. Dark witness, island and overflow name finite sets.</span>
+      </span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span>
+        <span class="zh">手工推导：三条轴各自独立。每轴 16 个数字中，只有乘子为 1 且偏移非零的 3 个没有不动点，其余 13 个里有 7 个的不动点含 0 或 3。三轴相乘得 13³ 与 7³。</span><span class="en">Derived by hand. The three axes act independently. Of the 16 digits on an axis, only the 3 with multiplier 1 and a nonzero shift lack a fixed point. Of the other 13, 7 have a fixed point at 0 or 3. The three axes give 13³ and 7³.</span>
+      </span></div>
+      <div class="lean open" id="prob-ch38-multicell-dark-witness-density-and-bayes-coarse-graining"><span class="ok">OPEN</span><span>
+        <span class="zh">把许多 4096 元胞耦合起来，暗见证的密度怎样随元胞数变化？哪些粗粒化窗口能让贝叶斯命中率保持在盲猜之上？</span><span class="en">When many 4096 cells are coupled, how does the density of dark witnesses change with their number? Which coarse-graining windows keep the Bayes hit rate above a blind guess?</span>
+      </span></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="prev" aria-label="后退" data-aria-en="Step back">−</button>
+      <button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button>
+      <button class="tbtn" id="next" aria-label="前进" data-aria-en="Step forward">+</button>
+      <button class="tbtn" id="reset" aria-label="复位视角" data-aria-en="Reset view">↺</button>
+    </div>
+    <div class="clock"><output class="tau" id="tau" for="tick" aria-live="off"></output><input id="tick" type="range" aria-label="演示进度" data-aria-en="Timeline"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">五次穷举</span><span class="en">Five exhaustive counts</span> · §38.66 / A225</h2>
+      <button class="chip" id="close"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。页面打开时逐一检查 0 到 4095 的每个编码，所有计数都由此得出。拖动圆环选值，拖动画布旋转。</span><span class="en">This visualization is not a proof. When the page opens it checks every code from 0 to 4095, and every count comes from that pass. Drag the ring to select a value or the canvas to orbit.</span></p>
+    <ol>
+      <li>H = 64a + b<br>H <i class="star">⋆</i> x = (a ⊙₄ x) ⊕ b
+        <p><span class="zh">x、a、b 各是三个四进制数字，每个数字按 𝔽₄ 相乘、按位异或相加。大方块的三条边各列一轴的 16 个组合 4aᵢ + bᵢ，次序经过重排，使各类集合聚成块。</span><span class="en">Each of x, a and b has three base-four digits. Digits multiply in 𝔽₄ and add by XOR. Each edge of the large cube lists the 16 combinations 4aᵢ + bᵢ of one axis, reordered so that each family of codes gathers into blocks.</span></p></li>
+      <li>Δ₈ = {0, 3, 12, 15, 48, 51, 60, 63}
+        <p><span class="zh">每个数字取 0 或 3 的八个态。小岛依次是偏移为零的幂等核 B₈、保持 Δ₈ 的算子，以及一步幂等的投影 H <i class="star">⋆</i> H = H。前者同时属于后两者，后两者互不包含。</span><span class="en">These are the eight states whose digits are all 0 or 3. The islands include the idempotent core B₈ with zero shift, the operators that preserve Δ₈ and the one-step projections H <i class="star">⋆</i> H = H. The first lies in both of the others, and neither of those contains the other.</span></p>
+        <p><span class="zh">另两座岛把同一个 12 位编码读作球面十二段弧上的 0/1 场。八个三角面上都无旋的场恰是顶点势的梯度。挖去一对对径面后，无旋的场加倍。</span><span class="en">Two more islands read the same 12-bit code as a 0/1 field on twelve spherical arcs. Fields with zero curl on all eight triangles are exactly the gradients of vertex potentials. Removing two opposite triangles doubles the curl-free fields.</span></p></li>
+      <li><span class="zh">H <i class="star">⋆</i> x = x 在 64 态中无解，记作 UNSAT。有解且至少一个解在 Δ₈ 中，经典投影就看得见。有解但全在 Δ₈ 之外，就是暗见证。</span><span class="en">H is UNSAT when H <i class="star">⋆</i> x = x has no solution among the 64 states. The classical projection sees a solution when at least one lies in Δ₈. If solutions exist but all lie outside Δ₈, they are dark witnesses.</span></li>
+      <li>Π<sub>offset</sub>(H) = (H₁, H₃, H₅)<br>Π<sub>phase</sub>(H) = (H₇, H₉, H₁₁)
+        <p><span class="zh">两种窗口都只读三个高位，把 512 个宇宙折进一只桶。只知道桶号时，最好的判别是桶内多数票判别，命中数是各桶 max(SAT, 512 − SAT) 之和。</span><span class="en">Each window reads three high bits and folds 512 universes into one bucket. Given only the bucket, the best rule is the majority decision within the bucket, and the hits add up max(SAT, 512 − SAT) over the buckets.</span></p></li>
+      <li><span class="zh">选定 H，看 64 态映射从 x 指向 H <i class="star">⋆</i> x，不动点原地套上圆圈。八个角正是 Δ₈。42 把一切送到 42。2730 是可逆转子，只留下角上的 63。1386 平移每一个态，没有不动点。</span><span class="en">Select H and follow the 64 state transitions from x to H <i class="star">⋆</i> x. Fixed points stay in place and are ringed. The eight corners are Δ₈. Operator 42 sends everything to 42. Operator 2730 is an invertible rotor that fixes only the corner 63. Operator 1386 shifts every state and fixes none.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s66-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses.html#sec-ch38-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses">§38.66 · 4096 到 8 的穷举投影与暗见证</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#a225">附录 A.3 · 原始命题总账 A225</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s66-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses.html#sec-ch38-brute-force-4096-to-8-projection-probability-spectrum-and-dark-witnesses">§38.66 · Exhaustive projection from 4096 to 8</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#a225">Appendix A.3 · Verbatim ledger A225</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
