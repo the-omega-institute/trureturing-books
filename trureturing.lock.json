@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ecab31af4d6a5d4d69ef7518cb1258f617e2e28a",
-  "pinned_at": "2026-12-28T09:11:46Z",
+  "commit": "0158a40cc61efe8eeb2f12c69b00605188dc87fc",
+  "pinned_at": "2026-12-28T10:36:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -37691,6 +37691,58 @@
       "statement_id": "sha256:4cf3267e52ab58c7901e874276d62e7877e7ec70c6a43de46d89e1c5ef023ee5",
       "line": 456,
       "signature": "theorem sharp_projection_dimension (m n : ℕ) : (∃ R : Matrix (Fin (m + 1) ⊕ Fin n) (Fin (m + 1) ⊕ Fin n) ℚ, R.transpose = R ∧ R * R = R ∧ R.toBlocks₁₁ = sharpCompression m) ↔ m + 4 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection.edit_bound": {
+      "module": "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection",
+      "name": "D5.S3.ObserverMemory.Dynamics.SerialBooleanCorrection.edit_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e947b16556e067119f7c8aef25ed742e59d1aab67ce7c3fa25ed22bf90777fd",
+      "line": 253,
+      "signature": "theorem edit_bound (target : I → Bool) (query : ℕ → I) (init : Tables I) (t : ℕ) : edits target query init t + potential target (run target query init t) = potential target init ∧ edits target query init t ≤ Nat.succ (Fintype.card I)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection.edit_bound_attained": {
+      "module": "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection",
+      "name": "D5.S3.ObserverMemory.Dynamics.SerialBooleanCorrection.edit_bound_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:6e947b16556e067119f7c8aef25ed742e59d1aab67ce7c3fa25ed22bf90777fd",
+      "line": 309,
+      "signature": "theorem edit_bound_attained [Nonempty I] : ∃ (target : I → Bool) (query : ℕ → I) (init : Tables I), let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection.fixed_subset_fails": {
+      "module": "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection",
+      "name": "D5.S3.ObserverMemory.Dynamics.SerialBooleanCorrection.fixed_subset_fails",
+      "kind": "theorem",
+      "statement_id": "sha256:6e947b16556e067119f7c8aef25ed742e59d1aab67ce7c3fa25ed22bf90777fd",
+      "line": 122,
+      "signature": "theorem fixed_subset_fails (target : I → Bool) (first second h₀ g₀ : Bool) (queries : List I) (h : ∃ a b, target a ≠ target b) : ∃ i, (fixedRun target first second ⟨fun _ => h₀, fun _ => g₀⟩ queries).predict i = !(target i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection.learns_iff": {
+      "module": "D5/S3/ObserverMemory/Dynamics/SerialBooleanCorrection",
+      "name": "D5.S3.ObserverMemory.Dynamics.SerialBooleanCorrection.learns_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6e947b16556e067119f7c8aef25ed742e59d1aab67ce7c3fa25ed22bf90777fd",
+      "line": 267,
+      "signature": "theorem learns_iff (target : I → Bool) (query : ℕ → I) (init : Tables I) : (∃ N, (∀ n ≥ N, run target query init n = run target query init N) ∧ ∀ i, (run target query init N).predict i = target i) ↔ ∀ i N, (∀ n ≥ N, (run target query init n).predict i = !(target i)) → ∃ n ≥ N, query n = i",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
