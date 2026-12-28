@@ -946,3 +946,42 @@ $$
 for both routes. Their outer body-length sums therefore differ by $o(\beta)$ even when the midpoint radial directions make a fixed angle.
 
 The difference of total body lengths is thus $\mu(k(P)-1)\beta+o(\beta)$, with the continuous route longer. Each total body length is asymptotic to $\sqrt2\alpha\sqrt{\lambda^2+\mu^2}$. Rationalizing the two proper times $\sqrt{\mathcal T^2-L^2}$ gives the displayed formula. Together with the unrestricted registered Spin reduction, this applies to every native competitor whose relative rotation is $o(\alpha^2)$, even if no height condition is imposed on that competitor.
+
+### Unrestricted interior heights and the proper-time obstruction {#ou-rh-thin-native-unrestricted-proper-time}
+
+At the signed endpoints of a sufficiently short thin common profile, compare the continuous double-right repair with any positive acute native three-leg route having both body-metric right joins and the same exact full-span clock. The native interior heights are free. At the same fixed ultrastatic arrival time $\mathcal T$, the absolute proper-time gap is uniformly bounded below by
+$$
+\frac{\sqrt2\,\mu\sqrt{\lambda^2+\mu^2}}{\mathcal T}(k(P)-1)\alpha\beta
+  +o(\alpha\beta).
+$$
+Each native route classified with height error $o(\alpha)$ attains this coefficient. In particular native routes with freely adjusted heights also fail to match the proper time. The proof combines the degenerate clock limits with an exact finite calculation for the nondegenerate limits.
+
+Suppose the proper-time gap along a sequence is $o(\alpha^2)$. Both paths have length $O(\alpha)$ from the full clock. Rationalizing the proper-time difference, and using the known continuous length, forces the native length divided by $\alpha$ to tend to $\sqrt2\sqrt{\lambda^2+\mu^2}$. The leading clock equation gives the native limiting displacements $a,b,d$ with sum $D_t$ of normal length $\sqrt2$ and squared normal lengths summing to two. The endpoint direction is vertical at leading order. The two limiting body-right equations take the waist inner product, whose vertical-to-horizontal squared coefficient ratio is $R_*=6+4\sqrt2$.
+
+For a limit with three nonzero chords the finite tetrahedral reduction from the registered Spin argument applies through its common fixed point. The four vertices are imaginary tangent images of a vector $v$ under $I,A,B,C$. In each word triple put
+$$
+a=(A-I)v,\quad b=(B-A)v,\quad d=(C-B)v,\quad D_t=(C-I)v.
+$$
+The homogeneous clock equation is $|a|^2+|b|^2+|d|^2-|D_t|^2=0$. The two homogeneous body-right polynomials for $(u,w)=(a,b),(b,d)$ are
+$$
+(u\cdot w)|D_t|^2+(R_*-1)(u\cdot D_t)(w\cdot D_t)=0 .
+$$
+The finite replay enumerates the 990 ordered triples of distinct nonidentity tetrahedral actions. Conjugation by coordinate signed permutations and route reversal give 28 classes. The latter replaces $(A,B,C)$ by $(BC^{-1},AC^{-1},C^{-1})$ with $Cv$ as the new seed. This preserves the clock and the two body-right conditions. The saturation variable imposes a nonzero product of the four squared norms. The calculation uses the disjoint projective charts $z=1$, $z=0,y=1$, and $z=y=0,x=1$ over $\mathbb Q(\sqrt2)$.
+
+The exact Gröbner bases leave two nonunit ideals, both in the first chart. Each has triangular shape with a univariate polynomial in $y$, and a recovered $x$ polynomial. The first polynomial has degree four and its rational norm polynomial has no real zeros. The second has degree five and its rational norm polynomial has two real zeros. Rational root isolation and interval evaluation of the original quintic eliminate the conjugate-only root. At the remaining root $-63.484<y<-63.483$, outward-rounded ball arithmetic gives the normalized length enclosure $(1.15263,1.15264)$ for
+$$
+\frac{\displaystyle\sum_{u\in\{a,b,d\}}\sqrt{|u|^2+(R_*-1)(u\cdot D_t)^2/|D_t|^2}}
+{\sqrt{R_*}\,|D_t|}.
+$$
+This quotient uses $\lambda |D_t|$ as the unit of length, which tends to one after dividing by the source scale $\alpha$. The thin target lies in $(1.04201,1.04202)$ in the same normalization, since it is $\sqrt{1+1/R_*}$. The disjoint enclosures exclude every three-nonzero-chord limit.
+
+If exactly one outer chord vanishes, the other two are perpendicular in both the round and waist products by the clock and the remaining body-right equation. The height-axis contribution to their pairing vanishes. Their horizontal components sum to zero, so one of these two chords must also vanish. A single remaining chord has normalized body length one and cannot match the thin target.
+
+The remaining case has $b=0$. Write the outer vertical components as $1/\sqrt2+h$ and $1/\sqrt2-h$, and write $u$ for the common horizontal length. The clock gives $u^2=1/2-h^2$. The squared outer body lengths have the form $A_0+C_0\pm B_0$, where
+$$
+A_0=\tfrac12(\lambda^2+\mu^2),\quad C_0=(\lambda^2-\mu^2)h^2,\quad
+B_0=\sqrt2\lambda^2 h .
+$$
+Their length sum is at most $2\sqrt{A_0}$ with equality only if $h=0$. In fact $A_0-C_0>0$ as $h^2\le1/2$, and $B_0^2-4A_0C_0=2\mu^4 h^2$. Squaring the sum of the positive square roots proves the bound and the equality condition. Matching the leading length therefore forces the native heights to match the given leading heights, with error $o(\alpha)$.
+
+The uniform proper-time expansion for those branches now applies to every sequence with proper-time gap $o(\alpha^2)$. This proves the stated uniform lower bound, since a sequence violating it would already have gap $O(\alpha\beta)=o(\alpha^2)$. When the endpoint slack is strictly below the finite limiting threshold, there is no native route with height errors $o(\alpha)$. On such profiles every native competitor has a proper-time gap at least a positive constant times $\alpha^2$.
