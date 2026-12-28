@@ -55,7 +55,13 @@ A nonempty cover's upward family can be represented by natural weights $w$ and q
 
 With at most three bilateral axes, the least natural uniform cutoff is zero. [Three-axis cutoff theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SmallOddRadiusOnset.physical_cutoff_isLeast_iff_eq_zero)
 
-Keep the cover's original groups and label intervals. Every row contains an inclusion-minimal row. Nonnegative labels make the contained row's score no larger, so the minimal row bounds suffice for the whole cover. The minimal rows form an antichain, and Sperner's theorem gives at most three of them. Parity-grid rounding loses at most one score point on these rows. A grid score is feasible in the real box, so the difference of the two optimum scores lies between zero and one. The floor of half this gap is zero, and the finite criterion gives cutoff zero. The least uniform cutoff for general axis count remains open.
+Keep the cover's original groups and label intervals. Every row contains an inclusion-minimal row. Nonnegative labels make the contained row's score no larger, so the minimal row bounds suffice for the whole cover. The minimal rows form an antichain, and Sperner's theorem gives at most three of them. Parity-grid rounding loses at most one score point on these rows. A grid score is feasible in the real box, so the difference of the two optimum scores lies between zero and one. The floor of half this gap is zero, and the finite criterion gives cutoff zero.
+
+The least natural uniform cutoff is zero with at most four bilateral axes. [Four-axis cutoff theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset.physical_cutoff_through_four_axes)
+
+For four axes, this follows from a bound valid for every natural radius, including even radii. Pass from the grouped label box to labels on individual axes. The inclusion-minimal rows then form an antichain. Its possible shapes split into families of at most three rows, single-rank families, and two complementary mixed-rank stars. In a star with one triple and three pairs, set the label on the axis outside the triple to the radius and round the common label of the other three axes up from half the radius to the grid. In each case one grid assignment reaches at least the real optimal threshold minus three halves on every minimal row. Nonnegative labels extend the score bound to all rows. The floor of half the difference between the two optima is therefore zero. [Four-axis grouped floor-gap theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset.four_axis_floorGap_eq_zero)
+
+The five-axis example below shows that five is the smallest number of axes at which a positive grouped floor gap can occur at an odd radius. A positive gap can still repeat every four radii. The least uniform cutoff for general axis count remains open.
 
 ## The five-axis example
 
