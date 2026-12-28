@@ -27,6 +27,10 @@ p+2\max_{e\in\{0,1\}}\bigl[e+\min\{N_e,L_e+c,R_e,\lfloor(L_e+R_e)/2\rfloor\}\big
 $$
 固定整数 $z$ 后，余下的区间问题存在整数最优解。由于 $z$ 必须是整数，公式中的平均值要向下取整。两式给出两个得分最优值。比较实际时刻时仍需满足上文的长方体与覆盖条件。
 
+在任意自然半径 $r$，只要行序列出覆盖中的每一行，[实数阈值等价](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/RealAxisScores.real_score_iff_axis_labels)就允许直接使用一组共同的轴标签。给每条轴取 $r\bmod 2\le x_i\le r$。覆盖行 $S$ 的分数是 $\sum_{i\in S}x_i-\sum_{i\notin S}x_i$。存在一组标签使每行的分数都至少为 $s$，恰好意味着 $s$ 在分组实数盒内可行。
+
+同一成员模式的轴在每一行符号相同，所以把这些轴标签相加，得到的组标签保留了每行的分数。反过来，把组标签平均分给该组各轴，就能恢复一组可行的轴标签。格点标签的奇偶条件和单例外行序的变化次数仍须各自核对。
+
 ### 奇半径下的统一周期起点
 
 对固定行序，记覆盖中的轴数为 $k$，在奇半径 $r$ 的实数和格点最优分分别为 $s(r)$ 和 $p_*(r)$。[分数差周期定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.grouped_gap_mod_four_above)给出

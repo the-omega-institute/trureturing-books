@@ -27,6 +27,10 @@ p+2\max_{e\in\{0,1\}}\bigl[e+\min\{N_e,L_e+c,R_e,\lfloor(L_e+R_e)/2\rfloor\}\big
 $$
 At a fixed integer $z$, the remaining interval problem has an integral optimizer. The midpoint term is floored because $z$ is integral. These formulas evaluate the two score optima. To compare the physical ticks, keep the rectangle and cover hypotheses above.
 
+At any natural radius $r$, the [real threshold equivalence](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/RealAxisScores.real_score_iff_axis_labels) lets us use a single assignment of real axis labels when the listing includes every row of the cover. Give each axis a label $r\bmod 2\le x_i\le r$. A row $S$ scores $\sum_{i\in S}x_i-\sum_{i\notin S}x_i$. A threshold $s$ is feasible in the grouped real box exactly when one assignment gives every row a score of at least $s$.
+
+Axes with the same membership pattern have the same sign in each row. Adding their labels gives the group label and preserves every row score. Conversely, distributing a group label equally among its axes gives feasible axis labels. Grid parity and the change counts for a one-exception row order require their own checks.
+
 ### A uniform cutoff for the odd-radius period
 
 For a fixed row order, let $k$ be the number of axes in the cover, and let $s(r)$ and $p_*(r)$ be the real and grid optima at odd radius $r$. The [score-gap period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.grouped_gap_mod_four_above) gives
