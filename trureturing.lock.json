@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fba333e8681ad4aa4415cbbdb68461034b239cdf",
-  "pinned_at": "2026-12-27T23:21:25Z",
+  "commit": "e4c1f8ee267d57f8491f0ed54219961b779243e2",
+  "pinned_at": "2026-12-28T02:50:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17274,6 +17274,32 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.grouped_gap_mod_four_above": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.grouped_gap_mod_four_above",
+      "kind": "theorem",
+      "statement_id": "sha256:3ed7a4799bc04bca8a8d3083081d95a438ed5add8efdfec83b638019490ceb42",
+      "line": 803,
+      "signature": "theorem grouped_gap_mod_four_above (complete : Function.Surjective rows) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (varies : ∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) (r : ℕ) (large : 32*k+48 ≤ r) (odd : r % 2 = 1) : sSup (realScores M (r+4) rows) - ((groupedBest M (r+4) rows).getD 0 : ℤ) = sSup (realScores M r rows) - ((groupedBest M r rows).getD 0 : ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_floor_mod_four_above": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.physical_floor_mod_four_above",
+      "kind": "theorem",
+      "statement_id": "sha256:3ed7a4799bc04bca8a8d3083081d95a438ed5add8efdfec83b638019490ceb42",
+      "line": 874,
+      "signature": "theorem physical_floor_mod_four_above {d k m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (reachable : (feasibleVectors L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m+1) → ↥M) (complete : Function.Surjective rows) (feasible : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet) (cover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet, ∃ W ∈ M, W ⊆ S) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (varies : ∃ i, group",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
