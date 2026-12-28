@@ -79,3 +79,35 @@ after comparison with the required $A_h$. Indeed $a\cdot D\sim3s/2$ and the corr
 The three limiting length classes give a classification away from the thresholds. In a middle-collapse limit with two nonzero outer chords, the middle relative action fixes the limiting seed axis. The diagonal-axis orbit has only equidistant distinct vertices, which cannot satisfy the leading two-chord clock. On a coordinate-axis orbit, squared distances are $2r_0^2$ or $4r_0^2$, where $r_0>0$ is the leading seed radius. The clock forces the two outer squared distances to equal $2r_0^2$ each and the direct squared distance to equal $4r_0^2$. Thus the endpoints are opposite and the middle direction perpendicular. The leading heights are the prescribed thin heights, so the terminal-slack criterion of the first configuration applies. Along with the saturated nondegenerate calculation and the one-dominant-leg analysis, this covers all native routes in the stated endpoint regime.
 
 In particular no native route exists when $L$ tends to a finite limit below $L_{\rm one}$. This includes the explicitly weighted RH profile with $L\to1/3$, even when both interior heights can vary. For $L_{\rm one}<L<L_{\rm crit}$ in the limit, only the one-dominant-leg class occurs. Its relative registered tangent rotation is $\alpha^2/2+o(\alpha^2)$, since its own leading loop area vanishes. Its proper time at fixed arrival exceeds the continuous repair's by $\alpha^2/(2R_*\mathcal T)+o(\alpha^2)$. Above $L_{\rm crit}$, the bounded-height-error branches attain the smaller proper-time gap previously derived. The nondegenerate chart enters above its separate threshold $43.92100\ldots$. These statements use strict comparisons at the limiting thresholds.
+
+## Finite-span threshold for one dominant middle leg {#ou-rh-thin-native-single-leg-threshold}
+
+Near the one-dominant-leg threshold, the smallest slack giving a strict route differs from the slack of the collapsed route at the same chart by a fourth-order term. Write $r=\sqrt{2(1-c)}/(2\sqrt2)$, and let $L_{\rm zero}(r)$ denote the slack at $u=0$ in the analytically extended equations. The least strict slack is
+$$
+L_{\min}(r)=L_{\rm zero}(r)-
+  \frac{2\gamma^2 L_{\rm one}^3}{(3\gamma-1)^2}\,r^4+O(r^6).
+$$
+For all sufficiently small positive $r$, in a fixed neighborhood of $L_{\rm one}$, this chart has zero strict routes below $L_{\min}(r)$, one at $L_{\min}(r)$, two between $L_{\min}(r)$ and $L_{\rm zero}(r)$, one at $L_{\rm zero}(r)$, and two above $L_{\rm zero}(r)$. Throughout this neighborhood the other leading classes are excluded by their larger limiting thresholds.
+
+Use the two exact, analytically divided height equations of the surviving diagonal chart. They solve for $u/r^3$ and $V$ as functions of $r,U$ near $r=U=0$. Indeed their limiting Jacobian in $u/r^3,V$ is diagonal with nonzero entries. In these height equations the first at $u=0$, after division by its chord parameter, is a nonzero constant times $U$ for fixed small $r$. The part of the first small chord linear in $u$ is entirely along the first perpendicular axis, while its projections onto the endpoint plane and the second perpendicular axis start at order $u^2$. Its required height from the normalized angle equation also starts at order $u^2$. Thus $u=0$ occurs precisely at $U=0$. The normalized $V$ there is positive and defines $L_{\rm zero}(r)$.
+
+To see the shift of the minimum, put $q=u/r$, $p=v/r$ in the clock chart. At $r=0$ the direct endpoint equation gives $t/r=1+q/2+O(q^2)$, and the clock equation gives
+$$
+p=\tfrac34 q^2-\tfrac98 q^3+O(q^4).
+$$
+Consequently $s/v=24r(1+3q/2+O(q^2)+O(r^2))$. In the prescribed height difference write
+$$
+m_3=\frac{s}{12v H}(A_*-B_*).
+$$
+The quotient $(A_*-B_*)/H^2$ has no term linear in $q$ at $r=0$. The argument $s/H^2$ starts at order $q^2$. The common normal numerator divided by $s$ starts at $-1/2+O(q^2)$ at $r=0$, using the exact clock and the ratio $(a\cdot d)/s=1+O(q^2)$. Also the middle squared chord divided by $H^2$ starts at $1+O(q^2)$. These are the three shape-dependent arguments of the height equations at this order. The endpoint-plane contribution $m_S S_3$ is $Hr(1+3q/2+O(q^2)+O(r^2))/2$, since the transverse seed coordinate in that component is $t+u-3v$. The remaining axis projection has coefficient $1+O(r^2)$. Thus the normalized $V$ has derivative $3L_{\rm one}/2$ in $q$ at $r=q=0$. Dependence on $U,V$ through the endpoint height normalization enters at $O(r^4)$, since the squared slack is $\rho^2(U^2+V^2)=O(r^4)$.
+
+Now $q=r^2(u/r^3)$ and the first solved height equation gives $\partial_U(u/r^3)=-4\gamma/[3(3\gamma-1)]+O(r^2)$. It follows that
+$$
+V(r,0)=L_{\rm one}+O(r^2),\qquad
+\partial_U V(r,0)=-\frac{2\gamma L_{\rm one}}{3\gamma-1}r^2+O(r^4).
+$$
+The equations in these scaled variables are analytic and even in $r$. The squared slack function $U^2+V(r,U)^2$ is strictly convex near zero for small $r$, because its second derivative tends to two. Its minimum occurs at
+$$
+U_*(r)=\frac{2\gamma L_{\rm one}^2}{3\gamma-1}r^2+O(r^4)>0.
+$$
+The slack at that minimum is strictly less than $V(r,0)$. Taylor expansion of the squared slack at its minimum, followed by the square root, gives the displayed fourth-order loss. There is one double root at the minimum, and both roots above it are simple. The collapsed root $U=0$ is discarded only at $L_{\rm zero}(r)$. Compactness in the leading circle equation excludes other roots for slack in a sufficiently small fixed threshold neighborhood.
