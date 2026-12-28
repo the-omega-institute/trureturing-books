@@ -257,6 +257,14 @@ $$
 
 $x^3-x^2-x-1$ 没有有理根，所以 $1,\beta,\beta^2$ 在 $\mathbb Q$ 上线性无关，$\mathbb Z[\beta]\cap\mathbb Q=\mathbb Z$。态密度测度没有原子：若它在 $E$ 处有质量 $c>0$，由平移不变性，任意 $2M+1$ 个相邻站点上 $E$ 处本征投影对角元之和的 hull 平均为 $(2M+1)c$，而 $E$ 处平方可和的解至多一维，这个和至多为 $1$。于是 IDS 连续；前文已说明其支撑恰为共同谱，故它在每条谱隙上为常数，穿过共同谱的每一点都严格增加。有理数 $0<\nu<1$ 不在 $\mathbb Z[\beta]$ 内，所以恰有一个能量 $E_\nu$ 使 IDS 等于 $\nu$；它在共同谱内，且不是任何谱隙的端点。由前文的弱收敛与 IDS 的连续性，有限链的能级计数除以 $N$ 对能量与起点一致收敛到 IDS，所以粒子数满足 $n/N\to\nu$ 时，有限链的费米能级对起点一致收敛到 $E_\nu$。因此上面的谱隙熵界不适用于任何有理密度；半填充 $\nu=1/2$ 时 $E_\nu=0$，由 [@rem-ch39-p2e-tribonacci-log-interval-entropy] 的对数上界处理。例如 $\rho=1/2$ 时，数值上 $E_{1/3}\approx-0.49941$（`NUM`）。
 
+**接近均匀链时的谱隙（`手工推导` / `NUM`）。** 上文说明每条体谱隙中的 IDS 都在 $\mathbb Z[\beta]\cap(0,1)$ 内。$\rho$ 接近 $1$ 时，反方向有下面的部分结果。把不动词记为 $W=ABACABA\cdots$，第 $j\ge0$ 条键的跃迁写成 $\rho^{\omega_j}$，$\omega_j$ 是上文的字母权重，$W_j=A,B,C$ 时依次为 $2,1,0$，并令 $\hat c(\nu)=\lim_{n\to\infty}\frac1n\sum_{j<n}\omega_je^{2\pi i\nu j}$。$\nu=\beta^{-1}$ 时，上文的 $D_U$ 随块加深而趋于 $\hat c(\nu)$ 的复共轭。固定 $\nu\in\mathbb Z[\beta]\cap(0,1)$。若 $\hat c(\nu)\ne0$，则 $\rho$ 充分接近 $1$ 时 IDS 为 $\nu$ 的体谱隙张开，宽度为 $(4\lvert\hat c(\nu)\rvert+o(1))(1-\rho)$，$\rho$ 的门槛与 $o(1)$ 都依赖 $\nu$。隙外，IDS 按平方根律离开 $\nu$。令 $\theta_\nu=\pi(1-\nu)$，$p_\nu=-2\cos\theta_\nu\,(2\beta^{-1}+\beta^{-2})$，则对每个满足 $\lvert\tau\rvert\ge2\lvert\hat c(\nu)\rvert$ 的实数 $\tau$，$\rho\to1$ 时能量 $2\cos\theta_\nu+(p_\nu+\tau)(1-\rho)$ 处的 IDS 等于
+
+$$
+\nu+\operatorname{sgn}(\tau)\,\frac{\sqrt{\tau^2-4\lvert\hat c(\nu)\rvert^2}}{2\pi\sin\theta_\nu}\,(1-\rho)+o(1-\rho),
+$$
+
+$\hat c(\nu)=0$ 时也是如此。写 $\nu\equiv a\beta^{-1}+b\beta^{-2}\pmod1$，$a,b\in\mathbb Z$。$\hat c(\nu)\ne0$ 已对 $\lvert a\rvert,\lvert b\rvert\le10^4$ 的全部 $\nu$ 证得，也已对 $\lvert\operatorname{N}(2\nu-1)\rvert\le10^6$ 的全部 $\nu$ 证得，后者有无穷多个，$\operatorname{N}$ 为 $\mathbb Q(\beta)$ 的域范数。按 $\lvert a\rvert,\lvert b\rvert\le R$ 计数，$\hat c(\nu)=0$ 的 $\nu$ 所占比例随 $R\to\infty$ 趋于零；是否一个都没有，尚未证明。推导、证书与复算见[归档说明](https://github.com/the-omega-institute/trureturing-experiments/blob/fbe3b6bb9edde4b40f90001464642b159397b957/experiments/quantum-geometry/tribonacci-periodic-limit-gaps.md)。
+
 **体谱内的化学势（手工推导）。** 化学势落在体谱内时，区间熵界可以归结为转移矩阵范数的增长。[@rem-ch39-p2e-tribonacci-half-filled-interval] 中的二进尺度迭代对任意 $\lvert\mu\rvert\le2$ 都成立：令 $\gamma>0$ 为 $\mu$ 到全链谱与到区间限制谱两个距离中的较大者，$b\le2$ 为区间的边界键数，$k=\max\{1,\lceil\log_2((2+\lvert\mu\rvert)/\gamma)\rceil\}$，则 $S(I)\le12bk$。对含 $\ell\ge2$ 个站点的区间 $J$，记 $J^-$ 为去掉右端站点所得的区间，$K\ge1$ 为 $J$ 内各键词在能量 $\mu$ 处转移矩阵范数的上界。从左端初值 $(\mu,1)$ 出发，经 $J$ 的各键得到的转移状态给出 $J$ 与 $J^-$ 的特征多项式在 $\mu$ 处的值（以跃迁之积归一化）；转移矩阵的行列式为 $1$，这个状态的范数至少是初值范数除以 $K$，所以两个值之一至少为 $\rho^2\lVert(\mu,1)\rVert/(\sqrt2K)$。在 $\lvert E-\mu\rvert\le\rho^2/(\ell K)$ 上展开转移矩阵乘积，各子乘积的范数都不超过 $eK$，所以这两个归一化特征多项式的导数至多为 $18\ell K^2\lVert(\mu,1)\rVert/\rho^2$。故 $J$ 与 $J^-$ 之一的谱到 $\mu$ 的距离至少为 $\rho^4/(26\ell K^3)$。去掉一个站点时，区间关联矩阵的本征值交错，熵至多改变 $\log2$。记 $K_\mu(m)$ 为不动词中长度至多 $m$ 的因子在 $\mu$ 处转移矩阵范数的最大值。对任意 $\lvert\mu\rvert\le2$（在体谱内与否均可）、任意实际有限开链与任意含 $\ell\ge2$ 个站点的连续区间，有
 
 $$
