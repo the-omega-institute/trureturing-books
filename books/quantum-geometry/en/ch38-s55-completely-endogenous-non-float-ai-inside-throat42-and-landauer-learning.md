@@ -121,7 +121,39 @@ $$
 
 Taking $q = 3$, $c = 0$, $B = 48$ gives the `16`-tick horizon of the closed ring below; for $q \le c$ the process can continue indefinitely. None of the derivations above is formalized, and none is counted as Lean-verified.
 
-**Which row a hidden-layer error is charged to (multiple tables, `manual derivation`; the wiring, the counting, and the teacher are `MODEL`).** Let six hidden tables read disjoint blocks of `6` bits, and let all six output tables read all the hidden bits; one context is shown per tick, and flipping one row counts as one correction. A realizable target needs at most `575` row changes, and this is attained. If instead the hidden tables all read the same `6` bits, each output table reads a chosen few of them, and the number of tables is unlimited, deciding whether $k$ row changes suffice is NP-complete even when the complete truth table is given (by reduction from vertex cover, for which see Karp, *Complexity of Computer Computations*, 85-103, 1972, `literature result`). Whenever an error occurs, at least one visited row differs from any given solution; if the teacher each time uses `4` bits to name a visited row that differs from one fixed nearest solution, the number of corrections is exactly the minimum. The teacher needs any remaining errors to recur. If the teacher supplies the target values of the visited rows and no hidden table is constant once learned, then correcting all `768` rows in a freely chosen order, through a port of `6` cells per tick and without a buffer, still takes exactly `128` ticks. If the order is imposed from outside and each row takes one zero cell at its first visit, then a buffer of `384` zero cells always suffices, and in the worst order not one of them can be spared. These multi-table arguments are outside the Lean verification.
+**Which row should change in a network of tables?** A wrong answer has passed through six hidden tables and six output tables. If the teacher says only “wrong”, the student still needs to know which table to change. Given the correct answer as well, the student can identify the incorrect output bits. How much shorter can the hint be?
+
+Fix the wiring (`MODEL`). One input arrives per tick. Inputs range over the full product of $m$ finite blocks. Hidden table $i$ reads only block $i$ and has $R_i$ one-bit rows. Each of the $n$ output tables reads all $m$ hidden bits and returns one bit of the answer. Flipping a single row counts as one edit. Several collections of tables can realize the same target function. A nearest solution is one that differs from the current tables in the fewest rows.
+
+::: {.theorem #thm-ch38-block-row-radius title="Worst-case distance to a solution" lean="D5/S3/Observer/Separation/BooleanBlockRowRadius.sharp_radius"}
+Suppose $m,n\ge 1$ and every $R_i\ge 2$. For every initial state and every realizable target, the distance to a nearest solution is at most
+$$
+\sum_{i=1}^{m}\left\lfloor R_i/2\right\rfloor+n\,2^m-1 .
+$$
+Some initial state and target attain the bound.
+:::
+
+Why does each hidden table cost at most half its rows? Complement all its bits and swap the corresponding address groups in the output tables. Every answer stays the same. The two edit counts for the hidden table add up to its row count, so choose the cheaper orientation. This accounts for the sum. Suppose every hidden table reaches this bound and every output bit differs from its initial value. For a nonconstant target, some pair of addresses differing in just one hidden bit gives different answers. Reversing that bit’s convention costs at most one extra hidden edit and saves at least two output edits. For a constant target, set each hidden table to its nearer constant and answer at just one output address.
+
+::: {.theorem #thm-ch38-block-teacher title="Hints for a single error" lean="D5/S3/Observer/Separation/BooleanBlockTeacher.hint_thresholds"}
+Suppose $n\ge 1$ and every $R_i\ge 2$. The student knows the current tables and the input and uses one decoding rule. For each current state and realizable target, the teacher first chooses one nearest solution. For every input answered incorrectly, the teacher must be able to give a hint that selects a row read during this query before the edit and differing from the same row in that solution.
+
+With only an error signal, such a scheme exists if and only if the hint alphabet has at least $m+n$ symbols. With the full correct answer also supplied, the necessary and sufficient size is at least $m+1$ symbols.
+:::
+
+Why does one symbol suffice for the entire output layer when the correct answer is available? If a hidden bit just read differs from the chosen solution, the teacher names its hidden table. Otherwise both representations visit the same output address. The teacher can say “edit the output layer” and the student can choose the first bit that differs between the two answers.
+
+::: {.theorem #thm-ch38-block-shortest-correction title="Row edits toward a fixed solution" lean="D5/S3/Observer/Separation/BooleanBlockTeacher.shortest_correction"}
+In the finite product model above, given an initial state and a realizable target, one can fix a nearest solution and use the following rule. Leave correct answers alone. On an error, select a row read before the edit that differs from the solution and flip its bit.
+
+Consider an infinite query sequence. Suppose that in every suffix, each input answered incorrectly throughout that suffix is queried at least once in it. After finitely many queries all inputs are answered correctly. The number of edits equals the distance from the initial state to the chosen solution. Every finite path from that initial state to any representation of the target costs at least as many edits.
+:::
+
+Take six hidden tables reading disjoint `6`-bit blocks and six output tables reading all the hidden bits (`manual derivation`). Each hidden table has $64$ rows, so the worst distance is $6\times32+6\times64-1=575$. The two feedback schemes require $12$ and $7$ distinct hints, respectively. Their shortest fixed-length codes use `4` and `3` bits per hint. The latter receives the six bits of the correct answer separately. The cost of finding a nearest solution and the wait for another error are outside these counts.
+
+**Two other cost questions (`manual derivation`, outside the Lean results above).** If the hidden tables all read the same `6` bits, each output table reads a chosen few of them, and the number of tables is unlimited, deciding whether $k$ row changes suffice is NP-complete even when the complete truth table is given (by reduction from vertex cover, for which see Karp, *Complexity of Computer Computations*, 85–103, 1972, `literature result`).
+
+Return to the six hidden and six output tables. If the teacher supplies the target values of the visited rows and no hidden table is constant once learned, then correcting all `768` rows in a freely chosen order, through a port of `6` cells per tick and without a buffer, still takes exactly `128` ticks. If the order is imposed from outside and each row takes one zero cell at its first visit, a buffer of `384` zero cells always suffices, and in the worst order every cell is needed.
 
 **Which row should change in two tables in series?** The hidden table returns one bit for each input. That bit selects a row of the output table. Start with both Boolean tables all zero and ask them to reproduce the input bit. Query `0` first. The answer is correct. Query `1` next. The answer is wrong. Change only row `1` of the hidden table to `1`. Both inputs have now been queried, yet the output table still reads zero everywhere. Query `1` once more. This time the lookup reaches row `1` of the output table and corrects it. Both inputs now give the right answer.
 
