@@ -291,3 +291,23 @@ $$
 The endpoint registrations give $V/r^2\to\pm\sqrt{2\ell D}$, with limit zero for the single registration at $d=0$. The exact sum of the normal numerators is $-2pk+4y(x+z)$. Here $k=(r^6/2)(1+Ar^2+O(r^4))$, so this sum divided by $\beta^2$ is $A-1+(1-3A/2+2B_1)r^2+O(r^4)$. The increment formula gives $P_r=(1-3r^2/2+O(r^4))A+(1+O(r^2))V$. Since $V=O(r^2)$, the normal sum becomes $P_r-V-1+(1+2B_1)r^2+O(r^4)$ in the same units.
 
 The sum of the height products is $\Delta[H+p(h_1-h_2)]+k[p(h_1^2+h_2^2)-Hh_2]$. The first term differs from $P_r\beta^2$ by $O(\Delta^2)$ and the second bracket is $O(r^4)$. Since $h_i=r+O(r^3)$, each metric coefficient is $R-1+\gamma_2r^2+O(r^4)$. Thus $(F_1+F_2)/\beta^2=RP_r-1-V+(1+2B_1+\gamma_2P_r)r^2+O(r^4)$. The scaled difference tends to $(R-1)[1+(\sigma\ell/2-1)/R]$. The maximum of the two absolute numerators equals half the sum of the absolute signed sum and difference. Both denominators are asymptotic to $\sqrt{R+1}\,r\beta$, so minimizing over the available transverse signs gives the formula.
+
+## Individual reset clocks and axial Spin at the height endpoint {#ou-thin-native-endpoint-clocks-spin}
+
+Keep the [prescribed-height endpoint scale](#ou-thin-native-prescribed-height-defect), so $P_r\to1/R$, $V=O(r^2)$, and $R=6+4\sqrt2$. Compare a candidate with $E=O(\beta r)$ to the canonical thin native reference with exact normal right joins. Both have exact aggregate reset product $c=1-2r^2$. Write $p,v,p$ for the three candidate overlaps and $p_{\rm ref},v_{\rm ref},p_{\rm ref}$ for the reference overlaps. With $\chi=1-1/R$, the limits are
+$$
+\frac{v-v_{\rm ref}}{r^8}\to\frac{\chi}{2},
+\qquad
+\frac{p-p_{\rm ref}}{r^8}\to-\frac{\chi}{4},
+\qquad
+\frac{|z_{\rm ref}|-|z_{\rm axial}|}{r^6}\to\frac{\chi}{8},
+$$
+where $z_{\rm axial}$ denotes the endpoint-axis component of the normalized closed Spin lift.
+
+The height increment gives $A=P_r-V+O(r^2)\to1/R$ in the first configuration, and exact normal rightness gives $A_{\rm ref}\to1$. The second configuration has body error at least of order $r$. From $y=A\beta^2/(4r)$ and $z=-r^3/2-Ar^5/4+O(r^7)$ we get $v=1-r^6/2-Ar^8/2+O(r^{10})$. The outer differences follow by differentiating $p=\sqrt{c/v}$. The three differences of the logarithmic reset readings $-\log p,-\log v,-\log p$ have the opposite leading signs and sum to zero exactly. For the raw overlaps the sum of the differences is $\chi r^{10}/2+o(r^{10})$, since the derivative of $2\sqrt{c/v}+v$ at $v_{\rm ref}$ is $1-p_{\rm ref}/v_{\rm ref}=r^2+O(r^4)$.
+
+The determinant of the ordered vertices $(w,z,x,y),(w,x,y,z),(w,x,-y,-z),(w,z,-x,-y)$ is $4w(x-z)(y^2-xz)$. The four-station Hamilton projection has magnitude
+$$
+|z_{\rm axial}|=\frac{4w(x-z)(y^2-xz)}{2\sqrt{(1-c)(1+p)^2(1+v)}}.
+$$
+The numerator is $2r^5(1+Ar^2/2+O(r^4))$ and the denominator is $8r(1-r^2/2+O(r^4))$. Thus $|z_{\rm axial}|=r^4/4+(A+1)r^6/8+O(r^8)$, which gives the stated gap. The endpoint-axis magnitude difference bounds below the Euclidean distance of the unit Spin lifts under any common endpoint registration. As both lifts tend to the identity, their relative principal rotation angle is at least twice that distance, giving a lower bound $(\chi/4+o(1))r^6$. Exact individual reset readings and exact signed full Spin of the reference are excluded at the endpoint angle scale.
