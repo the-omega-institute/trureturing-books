@@ -79,6 +79,14 @@ This periodic example leaves a comparison across five-axis covers. Can the group
 
 In the proof, both gaps are zero. At radius one the real and parity-grid label boxes are the same singleton. At radius five exact certificates combine linear inequalities to bound the real score strictly below an attainable grid score plus two. After sorting the axes by weight, the sole family of minimal rows outside the certificates forces at least two membership patterns to change three or more times in any complete listing, which violates the row-order condition. The finite-window criterion above also includes comparisons starting at the other odd radii in the window.
 
+## The first comparison on six axes
+
+The [six-axis refutation](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisFirstOddComparisonRefutation.refutes_first_odd_cutoff) puts the least natural uniform cutoff at two or higher under the one-exception hypotheses. Take natural weights $(9,4,4,2,2,1)$ and quota $13$. With axis zero as the least significant bit, the complete list of minimal winning rows is $(3,5,62,25)$. The columns change $(2,3,2,1,1,2)$ times. Axis one supplies the varying exceptional pattern, and axes three and four share a pattern.
+
+The label boxes coincide at radius one. At radius five the real labels $(5,2,2,1,1,1)$ give score two in every row. The sum of the four scores is $2(x_0-x_5)$, at most eight, so two is the real optimum. Grid scores are even. To reach two on every row, all four scores would have to equal two, forcing $x_1=x_2=2$. The single-axis grid labels are odd. The grid labels $(5,1,1,1,1,1)$ attain a minimum of zero, which is therefore the grid optimum.
+
+The grouped floor gap goes from zero to one. The exact timing identity transfers that change to the discrepancy at the two least attainable ticks for the realized rectangle. Any cutoff at most one includes the failed comparison. The least uniform cutoff on six axes remains open.
+
 ## Two exceptional membership patterns
 
 For a fixed complete nonempty row order with two distinct designated occupied patterns and at most two changes in every other pattern, the [radius classification](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period) gives the gap radii as the positive odd multiples of the first such radius, when a gap exists. The [first-radius theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two) shows that this first radius is two. For a gap at radius $2h$, pairing tight rows across half the cumulative weight forces the even real optimum to be divisible by $2h$. If the cover has a two-point gap at radius two, its positive even gap radii are therefore exactly $2,6,10,\ldots$.
