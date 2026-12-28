@@ -311,3 +311,81 @@ $$
 |z_{\rm axial}|=\frac{4w(x-z)(y^2-xz)}{2\sqrt{(1-c)(1+p)^2(1+v)}}.
 $$
 The numerator is $2r^5(1+Ar^2/2+O(r^4))$ and the denominator is $8r(1-r^2/2+O(r^4))$. Thus $|z_{\rm axial}|=r^4/4+(A+1)r^6/8+O(r^8)$, which gives the stated gap. The endpoint-axis magnitude difference bounds below the Euclidean distance of the unit Spin lifts under any common endpoint registration. As both lifts tend to the identity, their relative principal rotation angle is at least twice that distance, giving a lower bound $(\chi/4+o(1))r^6$. Exact individual reset readings and exact signed full Spin of the reference are excluded at the endpoint angle scale.
+
+## Sharp gap for the full registered Spin {#ou-rh-thin-native-full-spin-gap}
+
+Keep the signed endpoints and exact full-span clock of the explicit thin RH profile. Let $\beta$ be the source middle angle, $x_0=\sqrt{(1-c)/2}$ for direct overlap $c$, and $k=k(2/3)$ the limiting middle stretch of the continuous double-right repair. Allow free native interior heights and arbitrary normalized body-angle errors. The four waypoints may be sampled from any signed word orbit of the 64 Ω-FRACTRAN gates. For positive acute legs the infimum of the registered relative closed tangent rotation angle is
+$$
+\inf \Psi=\left(\frac{k-1}{\sqrt5}+o(1)\right)x_0\beta.
+$$
+The common direct minor arc closes both paths. The near-identity signed Spin lifts have half the relative tangent rotation angle. The minimizer at leading order has the middle chord's transverse component stretched by $b_*=(4+k)/5$. In particular the full rotation stays separated even when the two body joins can move by arbitrary angles.
+
+A competitor with $\Psi=O(x_0\beta)$ necessarily matches the leading $x_0^2$ rotation. Pass to a subsequence of fixed signed relative actions and a limiting fixed quaternion. As in the finite clock reduction, the clock excludes repeated vertices and the Klein four subgroup. The remaining actions generate the tetrahedral group and their three displacements bound the tangent seed radius by $O(x_0)$. In the leading tangent limit let $a,b,d$ be the three cumulative displacements from the initial vertex, divided by $x_0$. The clock requires $|a|^2+|b-a|^2+|d-b|^2=|d|^2$. The leading rotation bivector is half of $a\wedge b+b\wedge d$, and the target has size $|d|^2/4$ and zero axial component. The other leading equations are therefore $\det(a,b,d)=0$ and $4|a\times b+b\times d|^2=|d|^4$. For each signed triple of tetrahedral actions, the cumulative displacements are $(A_i-I)u$ for one leading imaginary seed $u$. These three homogeneous equations have rational coefficients. Saturating by $|a|^2|b-a|^2|d-b|^2|d|^2$ gives the unit ideal on each of the three disjoint projective charts for all 28 signed class representatives. The calculation uses the same coordinate normalizers and reversal as the finite body-right enumeration. This rules out three nonvanishing legs. If one leg vanishes, the clock makes the remaining two round-orthogonal and the leading area makes them equal in length. The cyclic subgroup along a diagonal axis has an equidistant orbit and cannot give this triangle. A coordinate axis has the six signed coordinate directions as its orbit. The remaining triangle has opposite endpoints and a perpendicular interior direction. The signed endpoint chart can therefore use
+$$
+A=(w,z,x,y),\qquad D_1=(w,z,-x,-y),\qquad D_2=(w,-z,-x,y)
+$$
+with the surviving interior vector $(w,x,y,z)$ and $x/x_0\to1$, $\delta^2=y^2+z^2=o(x^2)$. The half-turn fixing the leading interior direction gives the existing two middle-collapse charts. For collapse of the first leg the half-turn fixing the leading initial direction instead gives
+$$
+ B=(w,-z,x,-y),\qquad C=(w,x,y,z).
+$$
+For each of the three required leading directions the tetrahedral stabilizer has order two, so the collapsed vertex is determined and there are two choices of each noncollapsed relative action. Reflecting the third imaginary coordinate exchanges the two actions sending the initial direction to the interior direction and preserves the set of terminal actions. This accounts for the two listed charts. Collapse of the last leg reduces to collapse of the first by reversal. The two closed transports after reversal are conjugate to the inverses of the original transports by the common direct-arc transport, so their relative angle is preserved.
+
+Write $v$ for the vector part of the positive-scalar Spin lift and $T=(D-cA)/\sqrt{1-c^2}$ for the common unit departure direction. The round axial identity gives
+$$
+|v\cdot T| = (1+O(x_0^2))\frac{|\det(A,B,C,D)|}{4\sqrt{1-c^2}}.
+$$
+For first-leg collapse the two determinants divided by $4w$ are
+$$
+x^2 y-xyz-xz^2+y^2z,\qquad x^2 y+xyz-xz^2-y^2z.
+$$
+Thus $|v\cdot T|=O(x_0\beta)$ implies $|y|=O(\beta+z^2/x)$, by collecting all terms linear in $y$ and absorbing $y^2z$ using $\delta=o(x)$. The clock expansions for the two charts are
+$$
+0=x^4-2y^2-2yz-4z^2+o(x^4),\qquad
+0=x^4-2xz-4y^2-2z^2+o(x^4).
+$$
+They follow by multiplying the factors $1-|Q_{i+1}-Q_i|^2/2$ and subtracting $c$. The residual polynomials have the displayed quadratic terms, the indicated pure quartic, mixed quartic terms that are $o(x^4)$, and terms of degree six. In the first chart the positive quadratic form gives $\delta\asymp x^2$ and the determinant estimate then gives $y=O(x^3)$, $|z|\sim x^2/2$. In the second chart, $\delta/\beta$ unbounded would imply $y=o(\delta)$ and $|z|\sim\delta$, leaving $-2xz$ as the sole leading term of the clock. Therefore $\delta=O(\beta)$ and $z\sim\beta/2$ in the second.
+
+Let $M=4\|v-(v\cdot T)T\|$. As a reference let $M_0$ be its value for a single balanced triangle from $A$ to $D$ with midpoint radius $x_0$ and equal endpoint overlaps $1-x_0^2$. If $q=C-A$ and $a=B-A$, project these vectors to the tangent space at $A$. Use subscripts $T$ and $\perp$ for the longitudinal component and the component orthogonal to the endpoint plane. For first-leg collapse the transverse part of the fan cross vector, after removing the fixed quarter-turn by $T$, is
+$$
+(\sqrt{1-c^2}-a_T)q_\perp + q_T a_\perp .
+$$
+The exact fan triangle lifts have vector parts equal to their tangent cross vectors divided by $\sqrt{2(1+g_1)(1+g_2)(1+g_3)}$, where the $g_i$ are the three overlaps of that triangle. The denominator tends to four. For the large triangle its difference from the reference denominator is $O(x_0\delta+\delta^2)$ in both first-leg-collapse charts. Indeed both long chord lengths differ by $O(\delta)$ from the balanced chord lengths. Its cross magnitude is $O(x_0^2)$, and the short fan triangle has cross magnitude $O(x_0\delta)$. Changes in the denominator factors and multiplication of the near-identity triangle lifts therefore contribute $o(x_0\delta)$ to $M-M_0$. In taking the norm of the displayed vector, the linear correction from $a_\perp$ is its projection along $q_\perp$. The remaining correction is $O(\delta^2)=o(x_0\delta)$.
+
+In both first-leg-collapse charts, $a_T=O(\delta^2/x_0)$, $q_T=x_0+o(x_0)$ and $a_\perp\cdot \widehat{q_\perp}=-2z+O(\delta^2/x_0)$, where the hat denotes the unit direction. In the first chart, $\|q_\perp\|=x_0-z+O(\delta^2/x_0)$. In the second, $\|q_\perp\|=x_0+O(\delta^2/x_0)$. For the first chart the radial direction before projection is the first imaginary axis, projected off $(w,z,0,0)$ and $(0,0,x,y)$. For the second it has unit representative $(0,x,-z,0)/x_0$, orthogonal to $(w,0,0,y)$ and $(0,z,x,0)$. Taking components along these axes gives the radial terms above. The other perpendicular components are $O(\delta)$, so their effects on the radial norm and the short-chord projection are $O(\delta^2/x_0)$. It follows that
+$$
+ M-M_0=-4x_0 z+o(x_0\delta)\quad\text{or}\quad M-M_0=-2x_0 z+o(x_0\delta),
+$$
+respectively.
+
+For middle collapse write $N=(B+C)/2$ and $W=C-B$. The transverse part of the fan cross vector in the same convention is
+$$
+(\sqrt{1-c^2}+W_T)N_\perp+(\sqrt{1-c^2}/2-N_T)W_\perp.
+$$
+Here $N_T$ denotes the tangent longitudinal component of $N-A$. In the thin charts $N_T=\sqrt{1-c^2}/2+O(\beta)$ when $\delta=O(\beta)$. The middle-collapse determinants are $-4w(x-z)(xz-y^2)$ and $-4wz(x-y)(x+y)$. If the axial coordinate is $O(x_0\beta)$, they give $|z-y^2/x|=O(\beta)$ and $|z|=O(\beta)$, respectively. If $\delta/\beta$ were unbounded, the first clock would give $y+z=o(\delta)$, yielding $|z|\asymp\delta$ and $y^2/x=o(\delta)$, in conflict with the first determinant bound. The second clock instead has sole leading term $2xy$ when $z=O(\beta)$ and $|y|\asymp\delta\gg\beta$. Hence $\delta=O(\beta)$ in both. Put $a_0=2y/\beta$, $b_0=-2z/\beta$. The transverse midpoint radii are $x_0+b_0\beta/2+o(\beta)$ and $x_0+o(\beta)$, respectively. Both charts have $W_T=a_0\beta+o(\beta)$, with $a_0=b_0-1+o(1)$ in the first and $a_0=-1+o(1)$ in the second by the exact clock. The same fan denominator estimate, now with $\delta=O(\beta)$, gives
+$$
+ M-M_0=(2b_0-1)x_0\beta+o(x_0\beta)\quad\text{or}\quad
+ M-M_0=-x_0\beta+o(x_0\beta).
+$$
+For the actual continuous repair, start from the cubic-middle signed template of the thin common-height construction, with seed coordinates $(x_s,y_s,z_s)$, $x_s^2+y_s^2=x_0^2$, $y_s=O(x_s^5)$, $z_s\sim-\beta/2$, and $\beta\sim x_0^3$. Its two interior normals share midpoint $(w,x_s,0,0)$ and differ by $(0,0,-2y_s,-2z_s)$. The endpoint sum line lies along $(w,z_s,0,0)$ and the difference line along $(0,0,x_s,y_s)$. Projecting off them, the source has midpoint radius $w(x_s-z_s)/\sqrt{w^2+z_s^2}=x_0+\beta/2+o(\beta)$ and middle vector of size $\beta(1+o(1))$ perpendicular to the midpoint radius and endpoint plane to leading order. The first and last midpoint overlaps agree and differ from $(1+c)/2$ by $O(x_0\beta)$, giving $N_T=\sqrt{1-c^2}/2+O(x_0^2\beta)$ on the source. The positive-stretch repair moves the midpoint by $o(\beta)$ and replaces the middle vector by $k$ times its source value plus $o(\beta)$, by the bounded heading and midpoint corrections in the thin common-height construction. Hence the continuous repair has $\|N_\perp\|=x_0+\beta/2+o(\beta)$, $W_T=o(\beta)$ and $N_T=\sqrt{1-c^2}/2+O(\beta)$. [Thin common-height construction](appendix-a-native-rh-finite-stations.md#ou-rh-thin-all-common-clock) Its transverse magnitude therefore satisfies $M_{\rm cont}-M_0=x_0\beta+o(x_0\beta)$. Its axial magnitude is $(k/4+o(1))x_0\beta$ by the determinant of its stretched middle chord.
+
+The first outer-collapse chart is excluded from any sequence with bounded $\Psi/(x_0\beta)$, because its transverse discrepancy has order $x_0^3$. In the second outer-collapse chart and the second middle-collapse chart, the transverse discrepancy alone bounds $\Psi$ below by $(1+o(1))x_0\beta$. In the first middle-collapse chart the axial magnitude is $(|b_0|/4+o(1))x_0\beta$. For near-identity unit Spin lifts, $\Psi=(2+o(1))\|v-v_{\rm cont}\|$. The squared distance between the spin vectors is at least the sum of the squared differences of axial magnitudes and transverse magnitudes. Consequently
+$$
+\frac{\Psi}{x_0\beta}\ \ge
+\sqrt{(b_0-1)^2+\tfrac14(|b_0|-k)^2}+o(1).
+$$
+The right-hand coefficient is minimized on the positive side, since replacing a negative $b_0$ by its absolute value decreases the first squared term. Its positive minimizer is $(4+k)/5$, with minimum $(k-1)/\sqrt5<1$. This bounds every competing sequence. Conversely, use that fixed positive $b_0$ and the exact clock solution in the first middle-collapse chart. The determinant has the sign of the continuous stretched middle chord in the same oriented registration. A direct-plane preserving rotation aligns the transverse Spin directions, while interior heights are free and the physical endpoints remain fixed. The axial and transverse differences then realize the stated coefficient.
+
+### Angle budget and the registered gap
+
+For the explicit profile, impose a fixed positive upper bound $e$ on the maximum absolute body cosine $E$. Define $b_e$ by $b_e=b_*$ when $e\ge E_1(b_*)$, and otherwise as the unique solution in $(1,b_*)$ of
+$$
+E_1(b_e)=e,\qquad
+E_1(b)=\frac{R_*(b-1)}{\sqrt{(R_*+1)\left[b^2+R_*(b-1)^2\right]}} .
+$$
+The sharp coefficient for $\inf_{E\le e}\Psi/(x_0\beta)$ is
+$$
+\sqrt{(b_e-1)^2+\tfrac14(b_e-k)^2}.
+$$
+The unconstrained optimum uses $E_1(b_*)=0.6650575758\ldots$. As $e$ decreases to zero the coefficient tends to $(k-1)/2=0.9796690688\ldots$.
+
+Indeed the full-gap upper bound at $b=1$ already gives a coefficient $(k-1)/2<1$ and has $E\to0$. This excludes the other charts when minimizing with any fixed $e>0$. In the first middle-collapse chart the clock forces $2y/\beta=b-1+o(1)$. The normal angle numerators have leading term $2xy$, and the meridional correction changes this to $2R_*xy+o(x_0\beta)$. The outer speed with its angular factor removed is $(\sqrt{R_*+1}+o(1))x_0$, and the middle speed is $(\sqrt{b^2+R_*(b-1)^2}+o(1))\beta$. Thus the limit of $E$ is the displayed expression for positive $b\ge1$, with an absolute value in its numerator for other $b$. For $b<0$ the first absolute difference $|b-1|$ alone exceeds one. For $0\le b<1$ the axial difference $(k-b)/2$ exceeds the value at $b=1$. On $b\ge1$ the function $E_1(b)$ is strictly increasing because $(b-1)/b$ increases. The quadratic for the squared transport error decreases until $b_*$. This proves the lower bound. For the upper bound, approximate $b_e$ from below by feasible fixed $b\ge1$ so that the limiting angle defect is strictly below $e$, and use the exact clock construction and the aligned registration. This also covers equality at the transition. The case $E\to0$ itself achieves the limiting coefficient by the exact-clock choices $b=1$ with aligned registration.
