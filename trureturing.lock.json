@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "247028dce4ec8c50a1b6cd036d893d1766cf18bb",
-  "pinned_at": "2026-12-28T04:31:24Z",
+  "commit": "a913b15f399a2f4af46da73b4cb7f997314cb734",
+  "pinned_at": "2026-12-28T06:47:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17319,12 +17319,38 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/FiniteOddRadiusOnset.uniform_physical_cutoff_iff_finite_window": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/FiniteOddRadiusOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.FiniteOddRadiusOnset.uniform_physical_cutoff_iff_finite_window",
+      "kind": "theorem",
+      "statement_id": "sha256:a0f468f173f958b6301066b9064d6df2236f7665ed541f46e4cc1fc5ba4ff220",
+      "line": 336,
+      "signature": "theorem uniform_physical_cutoff_iff_finite_window (k cut : ℕ) : PhysicalCutoff k cut ↔ (∀ (M : Finset (Finset (Fin k))) (m : ℕ) (rows : Fin (m + 1) → ↥M) (exception : ↥(groups M)), NaturalThreshold M → m + 1 = M.card → M.card ≤ 4 * k - 2 → Function.Bijective rows → (∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) → (∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) → ∀ r, cut ≤ r → r < 32 * k + 48 → r % 2 = 1 → floorGap M rows (r + 4) = floorGap M rows r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.natural_threshold_iff_reachable_cover": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionCutoffLowerBound.natural_threshold_iff_reachable_cover",
+      "kind": "theorem",
+      "statement_id": "sha256:a3cc261e786265ea8803ef05613245dbf9822f5f4fef3e4285f9a4f2a4acb73e",
+      "line": 835,
+      "signature": "theorem natural_threshold_iff_reachable_cover {k : ℕ} (M : Finset (Finset (Fin k))) (nonempty : M.Nonempty) : (∃ (w : Fin k → ℕ) (q : ℕ), ∀ S, (∃ U ∈ M, U ⊆ S) ↔ winning w q S) ↔ ∃ (d : ℕ) (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R), (feasibleVectors L R D).Nonempty ∧ k ≤ D ∧ ∀ S, (∃ U ∈ M, U ⊆ S) ↔ S ∈ (thresholdSigns (marginGap L R ∘ e) (2 * (D : ℤ) - baseCapacity L R)).image posSet",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound",
       "kind": "theorem",
-      "statement_id": "sha256:c2d84e28dee2d61976363eb1a4241e56edcab34062ce10d497a56d75f8881f72",
-      "line": 817,
+      "statement_id": "sha256:a3cc261e786265ea8803ef05613245dbf9822f5f4fef3e4285f9a4f2a4acb73e",
+      "line": 819,
       "signature": "theorem physical_lower_bound (k : ℕ) (hk : 8 ≤ k) : Witness k (2*(k/2)-6)",
       "axioms": [
         "Classical.choice",
@@ -17336,7 +17362,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.grouped_gap_mod_four_above",
       "kind": "theorem",
-      "statement_id": "sha256:3ed7a4799bc04bca8a8d3083081d95a438ed5add8efdfec83b638019490ceb42",
+      "statement_id": "sha256:7f0f243547f49214f328f3c85d1a811de96e702abb32767778d523fc3360e759",
       "line": 803,
       "signature": "theorem grouped_gap_mod_four_above (complete : Function.Surjective rows) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (varies : ∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) (r : ℕ) (large : 32*k+48 ≤ r) (odd : r % 2 = 1) : sSup (realScores M (r+4) rows) - ((groupedBest M (r+4) rows).getD 0 : ℤ) = sSup (realScores M r rows) - ((groupedBest M r rows).getD 0 : ℤ)",
       "axioms": [
@@ -17349,9 +17375,22 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.physical_floor_mod_four_above",
       "kind": "theorem",
-      "statement_id": "sha256:3ed7a4799bc04bca8a8d3083081d95a438ed5add8efdfec83b638019490ceb42",
-      "line": 874,
+      "statement_id": "sha256:7f0f243547f49214f328f3c85d1a811de96e702abb32767778d523fc3360e759",
+      "line": 884,
       "signature": "theorem physical_floor_mod_four_above {d k m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (reachable : (feasibleVectors L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m+1) → ↥M) (complete : Function.Surjective rows) (feasible : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet) (cover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet, ∃ W ∈ M, W ⊆ S) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (varies : ∃ i, group",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:7f0f243547f49214f328f3c85d1a811de96e702abb32767778d523fc3360e759",
+      "line": 832,
+      "signature": "theorem physical_gap_eq_grouped_gap {d k m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hSign : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m+1) → ↥M) (complete : Function.Surjective rows) (feasible : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet) (cover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet, ∃ W ∈ M, W ⊆ S) (r tick : ℕ) (least : IsLeast {n | AttainableBy L R (r+1) D n} tick) : ⌊(2*((r : ℝ)+1)*D-(k : ℝ)*r+sSup (realScores M r rows))/2⌋ ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -17947,8 +17986,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/ThresholdCoverSearch",
       "name": "D5.S3.Combinatorics.Polycubes.ThresholdCoverSearch.rectangle_cover_search",
       "kind": "theorem",
-      "statement_id": "sha256:461cf8e505fb14118084a17e669da6e1b973e14996ffdcdd2e29e441896dc87e",
-      "line": 590,
+      "statement_id": "sha256:4c77a06f38ebbe2c9c52993490c6db511edec49debd28995b40b26e93144e048",
+      "line": 591,
       "signature": "theorem rectangle_cover_search {d k : ℕ} (L R : Fin d → ℕ) (D : ℕ) (number : Fin k ≃ Axis L R) : let e",
       "axioms": [
         "Classical.choice",
