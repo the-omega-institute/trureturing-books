@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2b5c5621240438466f06ab0c1ee0f11a0686a1c4",
-  "pinned_at": "2026-12-28T19:03:53Z",
+  "commit": "9c65948482fe26362a70e74259bc07f788098500",
+  "pinned_at": "2026-12-28T21:29:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17572,6 +17572,19 @@
       "statement_id": "sha256:f5b081e1d69ec603343eb214769182a091fbac653dfb14bdc3428679d5d485c3",
       "line": 21,
       "signature": "theorem single_exception_residue_loss {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (s : ℝ) (hs : s ∈ realScores M r rows) : let off",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionSubcoverOrder.retained_order_one_exception": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OneExceptionSubcoverOrder",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OneExceptionSubcoverOrder.retained_order_one_exception",
+      "kind": "theorem",
+      "statement_id": "sha256:e958df38ca9ec89bbb9b13728ef51e89f31193669c43ac545e857fc508911016",
+      "line": 19,
+      "signature": "theorem retained_order_one_exception {k m n : ℕ} {M N : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (retained : Fin (n + 1) → ↥N) (pick : Fin (n + 1) ↪o Fin (m + 1)) (subset : N ⊆ M) (row_eq : ∀ i, (retained i).val = (rows (pick i)).val) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) : (∃ image : ↥(groups N), (∀ i, groupMember retained i image = groupMember rows (pick i) exception) ∧ (∀ g, g ≠ image → (changes (groupMember retained) g).card ≤ 2) ∧ ((∀ i, groupMember retained i image = groupMember retained 0 image) → ∀ g, (changes (grou",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
