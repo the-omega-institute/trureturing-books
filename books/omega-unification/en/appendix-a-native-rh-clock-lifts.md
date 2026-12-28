@@ -111,3 +111,110 @@ $$
 U_*(r)=\frac{2\gamma L_{\rm one}^2}{3\gamma-1}r^2+O(r^4)>0.
 $$
 The slack at that minimum is strictly less than $V(r,0)$. Taylor expansion of the squared slack at its minimum, followed by the square root, gives the displayed fourth-order loss. There is one double root at the minimum, and both roots above it are simple. The collapsed root $U=0$ is discarded only at $L_{\rm zero}(r)$. Compactness in the leading circle equation excludes other roots for slack in a sufficiently small fixed threshold neighborhood.
+
+## Least body-angle defect at the explicit RH heights {#ou-rh-thin-native-angle-relaxation}
+
+Fix the signed endpoints and exact full-span reset clock of the explicit weighted thin RH profile. Write $x_0=\sqrt{(1-c)/2}$, where $c$ is the direct overlap. The outer source angle is asymptotic to $\sqrt2 x_0$, and the middle angle $\beta$ is asymptotic to $x_0^3$. The normalized terminal slack satisfies $L\to 1/3$, and $P=H(h_2-h_1)/\beta^2\to 2/3$. For the two forward joins of a positive acute three-leg native route, let $E$ be the larger absolute cosine in the inverse-Gauss body metric. The larger absolute angular error from $\pi/2$ is $\arcsin E$. The four vertices lie in one signed word orbit of the 64 Ω-FRACTRAN gates. The three legs are the minor arcs between the sampled vertices, and the product clock is evaluated on these arcs.
+
+With free interior heights, $\inf E=0$ at each sufficiently short positive span. The infimum is unattained. With the four exact RH heights, the minimum exists and is
+$$
+\min E = \left(\frac{R_*-2}{3\sqrt{R_*+1}}+o(1)\right)x_0^2,
+\qquad R_*=6+4\sqrt2 .
+$$
+This minimum has the same leading coefficient when expressed as the larger angular error in radians.
+
+For the formula for $E$, write $Q_0,Q_1,Q_2,Q_3$ for the four unit normals, $h_i$ for their heights, and $p_i=Q_{i-1}\cdot Q_i$. At join $i$ for $i=1,2$, the numerator and denominator of the signed body cosine are
+$$
+\begin{aligned}
+F_i &=p_i p_{i+1}-Q_{i-1}\cdot Q_{i+1}
+        +\gamma(h_i)(p_i h_i-h_{i-1})(h_{i+1}-p_{i+1}h_i),\\
+D_i &=\sqrt{1-p_i^2+\gamma(h_i)(p_i h_i-h_{i-1})^2}\,
+      \sqrt{1-p_{i+1}^2+\gamma(h_i)(h_{i+1}-p_{i+1}h_i)^2}.
+\end{aligned}
+$$
+Here $\gamma(h)$ is the smooth meridional correction of the waist metric, with $\gamma(0)=\gamma=R_*-1$. These expressions are the metric pairing and the product of metric speeds of $p_i Q_i-Q_{i-1}$ and $Q_{i+1}-p_{i+1}Q_i$, divided by the same angular metric coefficient.
+
+### Free heights and collapse of the outer legs
+
+Use the second diagonal rank-one chart of the one-dominant-leg analysis. Write $r=x_0/\sqrt2$ and let the seed have imaginary coordinates $(t+u+3v,t-2u,t+u-3v)$. Its first relative action is $A(x,y,z)=(y,z,x)$, its second is $B(x,y,z)=(-y,-z,x)$, and its last is $BA^{-1}$. The fixed endpoint chord is $2\sqrt2 r$. At each small positive $r$, the exact endpoint and clock equations solve analytically for $t,v$ near $t=r,u=v=0$. The endpoint determines $t$ by a square root and the clock has nonzero $v$ derivative at the collapsed point. The clock solution has $v=O_r(u^2)$ since its first derivative in $u$ vanishes there. The two exact outer squared chord lengths are $s=18u^2+54v^2$.
+
+Use the orthonormal endpoint-perpendicular frame whose first axis lies in the first two imaginary coordinates and whose second axis is the normalized projection of the third imaginary axis. Write the height axis in that frame as $\rho(U,V)$ off the endpoint plane, with $\rho=\beta/\sqrt{1-c^2}$ and $U^2+V^2=L^2$. Choose $U=0$. At $u=0$ the first derivatives of both outer chords are proportional to $(1,-1,0)$ in imaginary coordinates. They are perpendicular to the endpoint plane, the second perpendicular axis, and the limiting middle chord. Their body pairings with the middle leg therefore vanish at first order. For $u\ne0$ small, both $F_i$ are $O_r(u^2)$ and both $D_i\asymp_r |u|$. The normals stay distinct with strictly positive acute leg angles. The height axis and the two signed endpoints have the required Gram entries and admit a common orthogonal registration. This constructs $E\to0$ with exact full clock. The strict double-right exclusion at $L\to1/3$ proves nonattainment. Along this sequence the middle arc tends to the direct minor arc and the outer arcs tend to constant paths, so the signed closed Spin tends to the identity. The body length tends to the length of the direct inverse-Gauss arc. The angle infimum alone therefore permits a collapse of the loop observable.
+
+A scale-dependent minimum within this chart quantifies the degeneration. Prescribe $u\ne0$ with $u=o(r^3)$ as $r\to0$, and keep the exact endpoint, clock and slack. Minimizing over registrations in this chart gives
+$$
+\min E=\left(\frac{\gamma}{4\sqrt{R_*}}\left(L_{\rm one}-\frac13\right)+o(1)\right)\sqrt{s}\,r,
+$$
+where $L_{\rm one}=2.24779868\ldots$ is the one-dominant-leg double-right threshold. To check this coefficient, put $A_*=Hh_1/s$, $B_*=H(H-h_2)/s$. Treat $A_*,B_*$ provisionally as independent. The equations $F_i/s=0$ have a local solution $A_*^0,B_*^0\to 1/(2\gamma)$ as in the one-dominant-leg calculation. To compute their required difference, let $p$ be the common outer overlap, $q$ the middle overlap, $N$ the common normal numerator divided by $s$, and $\tau=s/H^2$. The two exact residuals $F_i/s$ are
+$$
+\begin{aligned}
+N+\gamma(h_1)p A_*[1-\tau(B_*+q A_*)],\
+N+\gamma(h_2)[q-\tau(q B_*+A_*)][H^2/2+p B_*].
+\end{aligned}
+$$
+The equality of the two normal numerators follows from the equal outer overlaps and $a\cdot b=b\cdot d$ for the three chord vectors. The Jacobian tends to $\gamma I$. Here $\tau=o(H^2)$, $p=1+o(H^2)$, $q=1-H^2/2+o(H^2)$ and $\gamma(h_2)=\gamma+\gamma_2 H^2+o(H^2)$, where $\gamma_2$ is the quadratic waist coefficient. Subtracting at the independent zero removes $N$. It gives $(A_*^0-B_*^0)/H^2\to 1/2+(\gamma_2/\gamma-1/2)/(2\gamma)=1/4+L_{\rm one}/(4\sqrt2)$. For an actual registration the difference is $12v Hm_3/s$, with $m_3$ the third imaginary coordinate of the height axis. Here $v/s\sim1/(24r)$, $H\sim2\sqrt2r$, and $m_3=Hr/2+\rho V+o(r^2)$ with $\rho\sim r^2$. Hence the actual difference divided by $H^2$ is $1/4+V/(4\sqrt2)+o(1)$.
+
+The choice $U=(u/r^3)W$ makes both scaled height gains regular near zero. Their common limit is $3/2+2W/3$. Indeed the first chord $a$ satisfies $a\cdot(Q_3-Q_0)=3s/2+o(s)$, giving the $3/2$ from the endpoint-plane component. Its first perpendicular projection is $3\sqrt2 u(1+o(1))$, giving $2W/3$, and its other perpendicular projection is $O(u^2/r)$. The actual difference $A_*-B_*$ is $O(H^2)$ uniformly for bounded $W$. These expansions have the same convergence for derivatives in $W$: the height readout is linear in $U,V$, and $V=\pm\sqrt{L^2-(u/r^3)^2 W^2}$ has derivative tending to zero on bounded $W$. Substitution into the exact products gives the limiting sum $-1+2\gamma(3/2+2W/3)$, with nonzero derivative. Thus on each sign of $V$ the sum $F_1+F_2$ can be set to zero, with both height gains positive. The denominator at each join is $\sqrt{s}\sqrt{R_*}H(1+o(1))$. More generally any competitor with $E=O(\sqrt{s}r)$ has $F_i/s=O(r^2)$ because $D_i=O(\sqrt{s}r)$. The exact products force $A_*,B_*=O(1)$ there, since each long-leg slope divided by $H$ tends to one. The two scaled height gains consequently differ from their provisional double-right values by $O(r^2)$. The linear pairing of the first chord with the perpendicular height axis then forces $U=O(u/r^3)$, so $V\to\pm 1/3$. The difference of the two scaled numerators is
+$$
+(F_1-F_2)/s=\frac{\gamma H^2}{4\sqrt2}(V-L_{\rm one})+o(H^2).
+$$
+This follows by linearizing at $A_*^0,B_*^0$ using the limiting diagonal Jacobian on the $O(r^2)$ increments. The maximum absolute cosine is at least $|F_1-F_2|/(D_1+D_2)$. Its smaller leading coefficient is at $V\to1/3$, and the sum-zero choice attains it. This estimate is for the stated positive outer-leg scale within the diagonal chart.
+
+### Four prescribed heights
+
+The explicit profile has three positive height increments at short span. At fixed span each chord therefore has a positive lower bound given by its height increment. The exact product $p_1p_2p_3=c$ and acuteness give $p_i\ge c>0$. The feasible set is compact, since there are finitely many ordered relative signed actions, the unit seed and the orthogonal registration live in compact sets, and the product and height equalities are closed. In particular $h_1$ and $H-h_2$ are both asymptotic to $x_0$, so these heights force both outer chords to be at least $(1+o(1))x_0$. This rules out the two-outer-collapse chart. The native source belongs to this set. Its two body cosines are $O(\beta/x_0)$ since the source has exact normal right joins and its height corrections are $O(\beta^2)$. It suffices to consider competitors with $E=O(\beta/x_0)$ for the lower bound.
+
+The leading tangent argument for the exact-height obstruction requires only $E=o(1)$. On the outer scale the middle height increment vanishes, so if the three leading horizontal displacements are $a,b,d$, then $a\cdot b=b\cdot d=0$ and $a+b+d=0$. Thus $b=0$. The clock makes both outer angles equivalent to the source outer angle. The finite tetrahedral reduction gives the same two configurations, with seed coordinates $x\asymp x_0$, $\delta^2=y^2+z^2=o(x^2)$, and middle overlap $1-2\delta^2$. In both charts $Q_0\cdot(Q_2-Q_1)=-2y(x+z)$. The endpoint-difference pairing with $Q_2-Q_1$ is $4y(x+z)$ in the first chart and $4xy$ in the second. Inserting these identities in the endpoint-plane projection $H(Q_3-cQ_0)/(1-c^2)$ shows that its height readout is $y(2+o(1))$. The perpendicular height projection has norm $O(x^2)$, so its contribution is $O(x^2\delta)$. Since the target height increment is $O(x^5)$, both charts satisfy $y=O(x^5+x^2\delta)$.
+
+In the second configuration the clock expands as $x^4+2xy-4y^2-2z^2+o(x^4)=0$. The height estimate gives $y=o(x^3)$ and $xy=o(x^4)$, so $\delta^2\sim x^4/2$. The sum of the two angle numerators is $-4\delta^2(1+o(1))$. Indeed its normal part is $-2(p_1+p_3)\delta^2+4xy$ and its height correction is $O(\beta^2+x^2\delta^2)$. Since $D_i=O(x\delta)$, the resulting $E$ is bounded below by a positive multiple of $x$, excluding this configuration at the candidate scale.
+
+In the first configuration the clock expands as $x^4+2x(y+z)+2yz-2y^2-4z^2+o(x^4)=0$. If $\delta/x^3$ were unbounded, the stronger height estimate would give $y=o(\delta)$, and $2xz$ would dominate all other terms. Hence $\delta=O(x^3)$, $y=O(x^5)$, and $z=-x^3/2+o(x^3)$. The endpoint equation gives $x/x_0\to1$. In the endpoint frame of this chart let $(U,V)$ denote the scaled perpendicular components of the height axis with $V$ oriented by the middle chord. With $A_0=4xy/\beta^2$ the exact height formula gives
+$$
+P=A_0+V+o(1),\qquad U^2+V^2=L^2 .
+$$
+The reflection that negates the last two seed coordinates exchanges $Q_0$ with $Q_3$ and $Q_1$ with $Q_2$. It preserves all overlaps, so the two normal numerators agree exactly. Their sum is $(A_0-1+o(1))\beta^2$ by the outer overlaps and the middle chord identity. Each metric correction is $(\gamma P/2+o(1))\beta^2$ because the prescribed outer height slopes are asymptotic to $H/2$ and the middle slopes to $h_2-h_1$. The corresponding denominators are $(\sqrt{R_*+1}+o(1))x_0\beta$. Each numerator thus has leading coefficient $(R_*P-1-V)/2$ in units of $\beta^2$. This number stays positive and is minimized asymptotically at $V=1/3$. It gives the lower bound.
+
+For attainment in the limit, choose the $V>0$ orientation. Set $y=A_0\beta^2/(4x_0)$, $x=\sqrt{x_0^2-y^2}$, $z=x_0^3 Z/2$ and $w=\sqrt{1-x_0^2-z^2}$. This fixes the endpoint overlap and seed norm exactly. The clock polynomial is $p^2v-c$, where $p=1-x_0^2-z^2+x(y+z)+yz$ and $v=1-2(y^2+z^2)$. Dividing by $x_0^4$ gives $1+Z+O(x_0^2)$ with first derivatives on a fixed bounded neighborhood of $A_0=1/3,Z=-1$. This follows by inserting the scaled coordinates and expanding the square root for $x/x_0$ at one. The nonzero $Z$ derivative gives a uniform local clock solution with $Z=-1+O(x_0^2)$ and $\partial_{A_0} Z=O(x_0^2)$. The scaled seed parameter differs from $4xy/\beta^2$ by $O(x_0^2)$ in this chart. Set $V=\sqrt{L^2-U^2}$ near $U=0$. The two scaled height readouts
+$$
+\left(\frac{h_1+h_2-H}{\beta},\frac{H(h_2-h_1)}{\beta^2}\right)
+$$
+converge with first derivatives to $(U,A_0+\sqrt{1/9-U^2})$. In the midpoint readout the endpoint-plane contribution after subtracting $H$ is $H z(x-z)/(w^2+z^2)$, which is $O(x_0^2\beta)$. Its radial contribution, divided by $\beta$, has coefficient $2w(x-z)/[\sqrt{1-c^2}\sqrt{w^2+z^2}]\to1$. The exact increment is $H y(x+z)/x_0^2+2\rho V(y^2-xz)/x_0$. Multiplying by $H/\beta^2$ yields coefficients of $A_0,V$ tending to one. Every coefficient has a bounded analytic expression after inserting $y,z$ and treating $\beta/x_0^3,L$ as external parameters. The displayed clock bounds give these same limits for derivatives in $A_0,U$. At $(U,A_0)=(0,1/3)$ this map has nonsingular Jacobian. The source readouts converge to $(0,2/3)$, since its $V$ tends to $-1/3$ and its slack tends to $1/3$. The implicit function theorem gives exact matching heights with $V\to1/3$. Substitution into the normalized angles proves the upper bound with the same coefficient.
+
+### Free heights with both outer angles at the source scale
+
+The first thin word configuration also gives a sharp local minimum when the heights are free. In its middle-collapse neighborhood, keep $L\to1/3$ and the exact clock and signed endpoints. Among sequences converging to the leading shape of this word configuration, the smallest leading defect is
+$$
+\left(\frac{R_*-1}{2\sqrt{R_*+1}}
+\left[1-\frac{\max_{U^2+V^2=1/9}(1-U/2)(1+V)}{R_*}\right]+o(1)\right)x_0\beta .
+$$
+The coefficient is $1.31836059\ldots$. These routes retain a middle chord asymptotic to $\beta$ and two outer angles asymptotic to the source outer angle. Their signed closed transport therefore retains the leading rotation at scale $\alpha^2$ from the first waypoint triangle. The statement gives the optimum in the specified configuration.
+
+For the lower bound it suffices to consider $E=O(x_0\beta)$, as the construction below attains that order. In the first configuration put $\delta^2=y^2+z^2=o(x^2)$, $x\sim x_0$. Its exact normalized speeds are $D_i=O(x\delta)$, so $F_1+F_2=O(x^5\delta)$. The angle-sum estimate from the terminal-slack calculation still gives $x|y|=O(\delta^2+x^3\delta)$, since the added $O(x^5\delta)$ term is absorbed by $O(x^3\delta)$. If $\delta/x^3$ were unbounded this would give $y=o(\delta)$ and leave the sole leading clock term $2xz$, a contradiction. Now $\delta=O(x^3)$, $y=O(x^5)$ and $z\sim-x^3/2$. In particular $A_0=4xy/\beta^2$ stays bounded. Write $P'=H(h_2-h_1)/\beta^2$, with the heights of the native competitor. The exact height formulas and the two scaled numerator identities give
+$$
+P'=A_0+V+o(1),\qquad
+(F_1+F_2)/\beta^2=R_* A_0+(R_*-1)V-1+o(1),
+$$
+and
+$$
+(F_1-F_2)/[(R_*-1)x_0^2\beta^2]=1-(1-U/2)P'+o(1).
+$$
+These are the sum and difference expansions used to count the thin body-right lifts. The assumed defect scale gives $P'=(1+V)/R_*+o(1)$. Divide the absolute numerator difference by $D_1+D_2\sim2\sqrt{R_*+1}x_0\beta$. Since $(1-U/2)(1+V)\le(7/6)(4/3)<R_*$ on the limiting circle, the difference has positive leading sign throughout it. This yields the lower bound in the formula above.
+
+For the upper bound choose the limiting maximizing $(U,V)$ and realize its direction at the exact slack. First solve the exact clock for the scaled $z$ coordinate. The normalized numerator sum depends with limiting derivative $R_*>0$ on $A_0$, so it can be set to zero at each small span. The scaled difference and the two equivalent speeds give precisely the coefficient above. The maximizer has $U<0$ and $V>0$ since the two factors are positive and favor those signs. Write $U=-\sqrt{1/9-V^2}$. The unique interior maximum satisfies $V(1+V)=\sqrt{1/9-V^2}\,(2+\sqrt{1/9-V^2})$ for $0<V<1/3$, because the left side increases strictly and the right side decreases strictly. This gives $(U,V)=(-0.17001097\ldots,0.28671829\ldots)$.
+
+### The axial Spin gap for vanishing angle errors
+
+Let $\Psi$ be the relative closed tangent rotation angle from the continuous double-right repair in the same registered frame, with the same minor return arc. Allow free native interior heights. For any sequence at the explicit RH endpoints and exact clock with $E\to0$,
+$$
+\liminf\frac{\Psi}{\alpha\beta}\ \,\ge\,\ \frac{k(2/3)-1}{2\sqrt2}.
+$$
+In particular, matching the continuous repair to $o(\alpha\beta)$ requires a defect bounded away from zero.
+
+To prove the inequality, take any subsequence where $\Psi=O(\alpha\beta)$. The leading argument for the unrestricted registered Spin obstruction uses the homogeneous waist body pairings, which also vanish when $E\to0$. Indeed each product of speeds is $O(\alpha^2)$ by the clock and bounded waist coefficients. Thus the route with this leading transport must have a collapsed middle chord at the outer scale and both outer angles equivalent to $\alpha$. The signed actions reduce to the same two word configurations. Use $x\sim x_0$ and $\delta^2=y^2+z^2=o(x^2)$. The sum of the normalized-angle numerators is $o(x\delta)$ because $D_i=O(x\delta)$. The body sum estimate with $L$ bounded gives
+$$
+4R_*xy-4\delta^2+o(x|y|+\delta^2)+O(x^3\delta)=o(x\delta).
+$$
+In both configurations this forces $y=o(\delta)$, since $\delta=o(x)$. In the first configuration the exact clock now forces $\delta=O(x^3)$ by dominance of $2xz$ if $\delta/x^3$ is unbounded. It then gives $z\sim-x^3/2$.
+
+For the second configuration the determinant of the four signed normals is $-4wz(x-y)(x+y)$ in the common-real-part chart. Its registered absolute value is unchanged. By the exact axial Spin formula, the absolute axial coordinate of the small positive-scalar lift is asymptotic to the absolute determinant divided by $4\sqrt{1-c^2}$. The continuous axial coordinate is of order $\alpha\beta$, and a relative rotation $O(\alpha\beta)$ bounds the difference of the absolute axial coordinates by the same order. Since $y=o(\delta)$ and $|z|\sim\delta$, this forces $\delta=O(\beta)$ also in the second configuration. That is impossible, since its clock residual divided by $x^4$ then tends to one.
+
+In the surviving first configuration the corresponding determinant is $-4w(x-z)(xz-y^2)$. The preceding estimates give the axial magnitude $\alpha\beta/(4\sqrt2)(1+o(1))$. The continuous magnitude is $k(2/3)$ times larger to leading order. The absolute difference of the two axial magnitudes times $2+o(1)$ bounds the relative tangent angle from below. This proves the claimed inequality on every subsequence with bounded ratio, and hence for the full limit inferior.
