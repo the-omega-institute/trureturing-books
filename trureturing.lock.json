@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e4c1f8ee267d57f8491f0ed54219961b779243e2",
-  "pinned_at": "2026-12-28T02:50:24Z",
+  "commit": "247028dce4ec8c50a1b6cd036d893d1766cf18bb",
+  "pinned_at": "2026-12-28T04:31:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17274,6 +17274,19 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:c2d84e28dee2d61976363eb1a4241e56edcab34062ce10d497a56d75f8881f72",
+      "line": 817,
+      "signature": "theorem physical_lower_bound (k : ℕ) (hk : 8 ≤ k) : Witness k (2*(k/2)-6)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -45893,7 +45906,7 @@
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisRoutingCompleteness",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisRoutingCompleteness.representable_with_cycle",
       "kind": "theorem",
-      "statement_id": "sha256:fdbb4d8a4bcc339023f212c805571e142c21becdbb9a9bdfd24cb6ea1542e5fd",
+      "statement_id": "sha256:88221fafc7dccf4f6dfa99393b4f890ad7bc2137a013d4d8d55d15bb474e2f92",
       "line": 110,
       "signature": "theorem representable_with_cycle (n : Nat) (f : (Fin n → Affine) → Affine) : ∃ t : Term (Fin n), ∀ u, t.eval cycleAxes u = f u",
       "axioms": [
