@@ -98,7 +98,23 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 [精确输入解码](lean:D5/S0/Rewriting/TypedSKCodec.decodeInput_exact) 恰在整段输入是 $(\Gamma,t)$ 的规范编码时还原这对值。检查器读取有限的后缀指令表。变量按完整索引查阅 $\Gamma$，带标注组合子压入实例化类型。应用取出参数类型和函数类型，核对参数是否等于函数的定义域，再压入陪域。对带标注项作结构归纳可得与类型推断相同的结果，成功时恰在原栈上压入一个类型。完整证明由 Lean 内核检查。
 :::
 
-取 $A$ 为首个原子类型且 $\Gamma$ 为空，检查器接受上述两个恒等项的标注，分别给出类型 $A\to A$ 和 $(A\to A)\to(A\to A)$。同一棵树的错误标注、单个原子假设下的自应用、空上下文中索引为 `4096` 的变量均被拒绝，其结果编码都是 `01`。截断的头 `11` 得到语法畸形结果，编码为 `00`。编码和有限指令求值器给出固定字带检查器的输入与结果规格。实际字带执行、总停机及控制状态上限仍为 `OPEN`。
+取 $A$ 为首个原子类型且 $\Gamma$ 为空，检查器接受上述两个恒等项的标注，分别给出类型 $A\to A$ 和 $(A\to A)\to(A\to A)$。同一棵树的错误标注、单个原子假设下的自应用、空上下文中索引为 `4096` 的变量均被拒绝，其结果编码都是 `01`。截断的头 `11` 得到语法畸形结果，编码为 `00`。编码和有限指令求值器给出固定字带检查器的输入与结果规格。下文的[实际字带检查器](#ch38-typed-sk-word-checker) 实现此规格，并给出总停机及控制状态上限。
+
+<a id="ch38-typed-sk-word-checker"></a>
+
+**实际运行的字带检查器。** 装载器将任意有限位串写入带中。固定程序先检查整个语法输入，再判定类型。对于格式正确的帧，程序按上面的后序算法使用原标注和上下文。畸形输入输出 `00`，语法正确而类型错误输出 `01`，接受时输出 `1` 加完整的后序类型码。[结果解码器](lean:D5/S0/Rewriting/TypedSKCodec.decodeResult_exact) 直接读取该编码。原子及变量索引的一元载荷可以任意长。
+
+::: {.theorem #thm-ch38-typed-sk-word-checker title="带标注检查器的全域执行" lean="D5/S0/Rewriting/TypedSKCheckNetwork.checker_network_total"}
+对于每个有限原始位串，初始化后的字带程序均在某个有限预算内停机。停机决定位和带输出与原编码的检查器一致，并区分两类拒绝。接受规范输入帧时，输出完整的推断类型。
+:::
+
+::: {.proof}
+设输入有 $m$ 位，实际栈检查器在至多 $s=4000(m+1)^2$ 条栈指令内停机。普通编译器在字带上模拟该执行，含初始化在内的预算由 `StackCompile.budget checker m s` 给出。证书对每个纳入的原状态和四种符号核对停机、写入、移动及重编号后的后继。纳入的状态包含初态，并且在转移下封闭。[任意燃料下的等式](lean:D5/S0/Rewriting/TypedSKCheckNetwork.network_run) 保持完整终带和燃料耗尽。见证给出的停机预算为 $f$ 时，显式带长至多 $m+2f$。
+:::
+
+紧凑程序占用 4,008 个控制码，4,096 个控制码中余 88 个。每态四条指令，共 16,032 个表项，每项两个字，序列化 ROM 共 32,064 字。固定程序字和可增长工作带分别计量。[机器在任意给定预算内实际返回的结果](lean:D5/S0/Rewriting/TypedSKCheckNetwork.checker_network_observation) 都有同一决定位和输出。燃料耗尽时无返回结果。本检查器与下节的正规化器共用原输入码。两者联接核验证明还需要 L3 的对应证明。
+
+对候选版本 `c4de77f041085373e8d11a8b8e8f704c47839ed1` 的有限重放检验了同一棵 SKK 树的三种标注。前两组各经 222,529 和 867,336 个字带拍，返回上述类型。第三组经 262,219 拍返回 `01`。
 
 <a id="ch38-typed-sk-normalization"></a>
 
@@ -121,6 +137,8 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。能读整带或单独证书的类型编译器，仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
+
+[带标注的字带检查器](#ch38-typed-sk-word-checker)读取原上下文和带标注的项，通过检查时返回完整的类型编码。将这一输出用于证明验收，还需 L3 的对应定理。
 
 ### 38.59.1.2 支柱二（算术与数论）：`0xAAA = 2730 = 2·3·5·7·13` 五素数零跨道进位中国剩余环与带载荷肢节余代数 {#sec-ch38-59-1-2}
 
