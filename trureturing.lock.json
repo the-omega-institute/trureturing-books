@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e1a8006df8673baae214e7c1bdf840a7630c8495",
-  "pinned_at": "2026-12-28T17:20:00Z",
+  "commit": "2b5c5621240438466f06ab0c1ee0f11a0686a1c4",
+  "pinned_at": "2026-12-28T19:03:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17585,6 +17585,19 @@
       "statement_id": "sha256:553c0f193d3b9f7dc319fe58e2ac6deaaa588ef360c8a23ea71aaef1ac232758",
       "line": 19,
       "signature": "theorem real_score_iff_axis_labels {k m : ℕ} (M : Finset (Finset (Fin k))) (r : ℕ) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (s : ℝ) : s ∈ realScores M r rows ↔ ∃ x : Fin k → ℝ, (∀ i, (↑(r % 2) : ℝ) ≤ x i ∧ x i ≤ (r : ℝ)) ∧ ∀ S ∈ M, s ≤ signedAxisScore S x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/RealGeneratingSubcover.real_scores_generating_subcover": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/RealGeneratingSubcover",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.RealGeneratingSubcover.real_scores_generating_subcover",
+      "kind": "theorem",
+      "statement_id": "sha256:3a1871a45790e44e4b95136dd6200b44b1baa50f15b5c6a47b6fe189ff5af887",
+      "line": 19,
+      "signature": "theorem real_scores_generating_subcover {k m n : ℕ} (M N : Finset (Finset (Fin k))) (r : ℕ) (rowsM : Fin (m + 1) → ↥M) (rowsN : Fin (n + 1) → ↥N) (completeM : Function.Surjective rowsM) (completeN : Function.Surjective rowsN) (subset : N ⊆ M) (generates : ∀ S ∈ M, ∃ T ∈ N, T ⊆ S) : realScores M r rowsM = realScores N r rowsN",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
