@@ -33,6 +33,8 @@ Axes with the same membership pattern have the same sign in each row. Adding the
 
 Keep a subset of the original rows so that each original row contains at least one retained row. For nonempty complete listings on both sides, the [generating-subcover theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/RealGeneratingSubcover.real_scores_generating_subcover) says that the real threshold sets agree even when the retained rows group the axes differently. Because the axis labels are nonnegative, an original row scores at least as high as a retained row it contains. Keeping all inclusion-minimal rows meets the condition.
 
+Suppose every original membership pattern except the designated one changes at most twice. Take a subcover and list its rows in the order of their selected positions in the original listing. Intersecting each old pattern with the subcover gives every new pattern. The two-change bound holds for each new pattern other than the image of the designated one. If that image is constant along the retained listing, every new pattern satisfies the bound. A row that differs from the first retained row supplies a distinguishing axis, whose new pattern can serve as the varying designation. The period theorem still requires a complete listing and a varying designation. Transporting the grid optimum requires a separate argument.
+
 ### A uniform cutoff for the odd-radius period
 
 For a fixed row order, let $k$ be the number of axes in the cover, and let $s(r)$ and $p_*(r)$ be the real and grid optima at odd radius $r$. The [score-gap period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.grouped_gap_mod_four_above) gives
