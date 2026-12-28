@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c27107f33f45fef3d47a3b3b76b623fb7a3422d4",
-  "pinned_at": "2026-12-28T12:05:10Z",
+  "commit": "8a4e4b478a8049a8668fcd15ee199972afd57d6b",
+  "pinned_at": "2026-12-28T13:37:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -37041,6 +37041,45 @@
       "statement_id": "sha256:ac2a549469152986fd28611f54c52d8b72c6c4cdae7c922673fa411a72fb20f9",
       "line": 54,
       "signature": "theorem quadratic_closure_iff (P L : E →ₗ[ℝ] E) (B : E →ₗ[ℝ] E →ₗ[ℝ] E) (hP : ∀ x, P (P x) = P x) : (∃ f : E → E, ∀ x, P (vectorField L B x) = f (P x)) ↔ (∀ b, P b = 0 → P (L b) = 0) ∧ (∀ b, P b = 0 → P (B b b) = 0) ∧ (∀ a b, P a = a → P b = 0 → P (B a b + B b a) = 0)"
+    },
+    "D5/S3/Observer/Separation/BooleanBlockRowRadius.sharp_radius": {
+      "module": "D5/S3/Observer/Separation/BooleanBlockRowRadius",
+      "name": "D5.S3.Observer.Separation.BooleanBlockRowRadius.sharp_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:cebb55ed735235f57700c68dc39158123891a5f7e7c01e311033cfebe4a207a9",
+      "line": 371,
+      "signature": "theorem sharp_radius [Nonempty I] [Nonempty J] (hsize : ∀ i, 2 ≤ Fintype.card (X i)) (k : ℕ) : ((∀ (s : Tables I X J) (f : Realized X (J → Bool)), ∃ t : Tables I X J, t.predict = f.val ∧ rowDistance s t ≤ k) ↔ rowBound X J ≤ k + 1) ∧ ∃ (s : Tables I X J) (f : Realized X (J → Bool)), ∀ t : Tables I X J, t.predict = f.val → rowBound X J ≤ rowDistance s t + 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Separation/BooleanBlockTeacher.hint_thresholds": {
+      "module": "D5/S3/Observer/Separation/BooleanBlockTeacher",
+      "name": "D5.S3.Observer.Separation.BooleanBlockTeacher.hint_thresholds",
+      "kind": "theorem",
+      "statement_id": "sha256:b5e543d77d106adf93fd5b1903993aae6fc54f50968ecb91e3f030bc3cfb07c3",
+      "line": 372,
+      "signature": "theorem hint_thresholds [Nonempty J] (hsize : ∀ i, 2 ≤ Fintype.card (X i)) (k : ℕ) : (HintFeasible (X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Separation/BooleanBlockTeacher.shortest_correction": {
+      "module": "D5/S3/Observer/Separation/BooleanBlockTeacher",
+      "name": "D5.S3.Observer.Separation.BooleanBlockTeacher.shortest_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:b5e543d77d106adf93fd5b1903993aae6fc54f50968ecb91e3f030bc3cfb07c3",
+      "line": 465,
+      "signature": "theorem shortest_correction (s : Tables I X J) (f : Realized X (J → Bool)) : ∃ t : Tables I X J, t.predict = f.val ∧ (∀ (state : ℕ → Tables I X J) (n : ℕ), state 0 = s → (state n).predict = f.val → rowDistance s t ≤ pathCost state n) ∧ ∀ (schedule : ℕ → ∀ i, X i), (∀ x N, (∀ n ≥ N, (run t s schedule n).predict x ≠ f.val x) → ∃ n ≥ N, schedule n = x) → ∃ n, (run t s schedule n).predict = f.val ∧ pathCost (run t s schedule) n = rowDistance s t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Tomography/AdaptiveQuarterObserver.trace_identifies": {
       "module": "D5/S3/Observer/Tomography/AdaptiveQuarterObserver",
