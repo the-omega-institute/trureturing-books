@@ -31,7 +31,7 @@ At any natural radius $r$, the [real threshold equivalence](lean:D5/S3/Combinato
 
 Axes with the same membership pattern have the same sign in each row. Adding their labels gives the group label and preserves every row score. Conversely, distributing a group label equally among its axes gives feasible axis labels. Grid parity and the change counts for a one-exception row order require their own checks.
 
-Keep a subset of the original rows, with at least one retained row contained in every original row. For nonempty complete listings on both sides, the [generating-subcover theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/RealGeneratingSubcover.real_scores_generating_subcover) says that the real threshold sets agree even when the retained rows group the axes differently. Because the axis labels are nonnegative, an original row scores at least as high as a retained row it contains. Keeping all inclusion-minimal rows meets the condition.
+Keep a subset of the original rows so that each original row contains at least one retained row. For nonempty complete listings on both sides, the [generating-subcover theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/RealGeneratingSubcover.real_scores_generating_subcover) says that the real threshold sets agree even when the retained rows group the axes differently. Because the axis labels are nonnegative, an original row scores at least as high as a retained row it contains. Keeping all inclusion-minimal rows meets the condition.
 
 ### A uniform cutoff for the odd-radius period
 
