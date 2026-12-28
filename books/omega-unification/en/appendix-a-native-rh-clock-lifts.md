@@ -218,3 +218,76 @@ In both configurations this forces $y=o(\delta)$, since $\delta=o(x)$. In the fi
 For the second configuration the determinant of the four signed normals is $-4wz(x-y)(x+y)$ in the common-real-part chart. Its registered absolute value is unchanged. By the exact axial Spin formula, the absolute axial coordinate of the small positive-scalar lift is asymptotic to the absolute determinant divided by $4\sqrt{1-c^2}$. The continuous axial coordinate is of order $\alpha\beta$, and a relative rotation $O(\alpha\beta)$ bounds the difference of the absolute axial coordinates by the same order. Since $y=o(\delta)$ and $|z|\sim\delta$, this forces $\delta=O(\beta)$ also in the second configuration. That is impossible, since its clock residual divided by $x^4$ then tends to one.
 
 In the surviving first configuration the corresponding determinant is $-4w(x-z)(xz-y^2)$. The preceding estimates give the axial magnitude $\alpha\beta/(4\sqrt2)(1+o(1))$. The continuous magnitude is $k(2/3)$ times larger to leading order. The absolute difference of the two axial magnitudes times $2+o(1)$ bounds the relative tangent angle from below. This proves the claimed inequality on every subsequence with bounded ratio, and hence for the full limit inferior.
+
+## Body-angle defect and midpoint feasibility at prescribed heights {#ou-thin-native-prescribed-height-defect}
+
+Fix the signed normal endpoints of overlap $c$ and heights $0,H$. Put $r=\sqrt{(1-c)/2}$ and let $\beta=r^3(1+B_1r^2+O(r^4))$ be the middle angle of the thin native reference. A candidate has three acute minor normal arcs joining four stations of a signed Hurwitz word orbit and satisfies the exact reset product $p_1p_2p_3=c$. Define
+$$
+\rho=\frac{\beta}{\sqrt{1-c^2}},\qquad
+H=\sqrt{1-c^2}\sqrt{1-\rho^2 L^2},\qquad
+M=\frac{h_1+h_2-H}{\beta},\qquad P_r=\frac{H(h_2-h_1)}{\beta^2}.
+$$
+Here $h_1,h_2$ are the prescribed interior heights and $L$ is the scaled endpoint-perpendicular component of the height axis. Write $E$ for the maximum absolute cosine of the two body-metric joins and $R=6+4\sqrt2$.
+
+If $(M,P_r,L)\to(m,P,\ell)$ with $P>0$ and $|m|<\ell<\infty$, then
+$$
+\min E=\left(\frac{\bigl|\,|RP-1|-\sqrt{\ell^2-m^2}\,\bigr|}{2\sqrt{R+1}}+o(1)\right)\frac{\beta}{r}.
+$$
+When this coefficient vanishes, the next scale satisfies
+$$
+\liminf\frac{\min E}{\beta r}\ge
+\frac{R-1}{2\sqrt{R+1}}\bigl|(m/2-1)P+1\bigr|.
+$$
+For $\ell\le1$ the latter coefficient is positive on the vanishing locus, since there $P\le2/R$ and $|m/2-1|\le3/2$.
+
+The [two-chart reduction](#ou-rh-thin-native-angle-relaxation) applies because the outer height jumps are $H/2+o(r)$, the middle jump is $O(\beta^2/r)$, and the horizontal endpoint displacement is $O(\beta)$. For a competitor with $E=O(\beta/r)$ the outer angles are asymptotic to $\sqrt2 r$ and the middle angle is $o(r)$. In the second configuration the clock gives the middle radius $\delta^2\sim r^4/2$. The sum of the two normal angle numerators is $-4\delta^2(1+o(1))$, while the total metric correction is $O(\beta^2+r^2\delta^2)$ and the denominators are $O(r\delta)$. This gives a lower bound of order $r$ on $E$ there.
+
+In the first configuration use $y=A\beta^2/(4r)$, $x=\sqrt{r^2-y^2}$, $z=r^3Z/2$, and $w=\sqrt{1-r^2-z^2}$. The reset residual divided by $r^4$ is $1+Z+O(r^2)$ with its derivatives in bounded $(A,Z)$ neighborhoods. The solution has $Z=-1+O(r^2)$ with the same bound for its $A$ derivative. Write $(U,V)$ for the scaled perpendicular coordinates of the height axis, with $U^2+V^2=L^2$. The exact midpoint and increment are
+$$
+h_N=\frac{H(w^2+xz)}{2(w^2+z^2)}
+       +\rho U\frac{w(x-z)}{\sqrt{w^2+z^2}},\qquad
+h_2-h_1=\frac{Hy(x+z)}{r^2}+\rho V\frac{2(y^2-xz)}r ,
+$$
+where $h_N=(h_1+h_2)/2$. Substitution gives $(M,P_r)=(U,A+V)+O(r^2)$ with first derivatives near either sign of $V=\pm\sqrt{L^2-U^2}$ in the interior. The limiting Jacobian in $(U,A)$ has determinant one, so both signs of $V$ give exact height matches. The prescribed height increments bound all three chords away from zero at fixed $r$. Compactness follows from the finite action list and the closed height and clock equations on the unit seed and registration spaces.
+
+The normal numerators at the two joins agree because the orthogonal map $(w,x,y,z)\mapsto(w,x,-y,-z)$ exchanges the first and last stations and the two middle stations in this configuration. The signed body numerators satisfy $F_i/\beta^2\to(RP-1-V)/2$. The long member in each speed product has normal chord $\sim\sqrt2 r$ and height numerator $\sim r$, and the short member has normal chord $\sim\beta$ and height numerator $o(\beta)$. Thus both body denominators satisfy $D_i\sim\sqrt{R+1}\,r\beta$. Taking the better sign proves the minimum formula. On the locus where its coefficient vanishes, only the sign with $V=RP-1$ achieves $E=o(\beta/r)$. Put $\Delta=h_2-h_1$ and $k=1-v$ for the middle overlap $v$. The difference of the two height products in the body correction is
+$
+\Delta\,[p(h_1+h_2)-H]+k[p h_1^2+h_2(H-p h_2)] .
+$
+Here $p(h_1+h_2)-H=(M-2+o(1))r^3$, $\Delta=P_r\beta^2/H$, and the second bracket is asymptotic to $2r^2$, with $k\sim\beta^2/2$. The waist metric factor $\gamma(h)$ is even with $\gamma(0)=R-1$, and $\gamma(h_1)-\gamma(h_2)=O(r\Delta)$. Each height product is $O(\beta^2)$, so the difference of the two factors contributes $O(\beta^4)=o(r^2\beta^2)$. It follows that $(F_1-F_2)/[(R-1)r^2\beta^2]\to(m/2-1)P+1$. Use $E\ge |F_1-F_2|/(D_1+D_2)$. The finer bound is attained along height profiles obtained by fixing $U=m$, taking the cancelling sign on the height circle, and solving $F_1+F_2=0$ for $A$. The derivative of the normalized sum tends to $R$.
+
+### Endpoints of the midpoint range
+
+Let $L$ stay in a compact subset of $(0,\infty)$ and keep $P_r$ bounded. For each $\sigma=\pm1$ the first configuration has an exact extremum near $M=\sigma L$, a maximum for the plus sign and a minimum for the minus sign. Its value and transverse coordinate satisfy
+$$
+\begin{aligned}
+M_\sigma^*&=\sigma L+(\sigma L-1)r^2+
+  \left[\frac{5\sigma L}{8}+\left(\frac{\sigma L}{4}-\frac12\right)P_r-1+B_1\right]r^4+O(r^6),\\
+V_\sigma^*&=-\sigma L\left(\frac{\sigma L}{4}-\frac12\right)r^4+O(r^6).
+\end{aligned}
+$$
+Near that endpoint, put $d=\sigma(M_\sigma^*-M)$. The first configuration has two height registrations for $d>0$, one for $d=0$, and zero for $d<0$, in the chosen representative. For positive $d$ tending to zero the two coordinates satisfy
+$$
+V=V_\sigma^*\pm\sqrt{2Ld}\,[1+O(r^2+\sqrt d)] .
+$$
+If $P_r\to P>0$, the two-chart reduction shows that all routes with $E=O(\beta/r)$ near the endpoint have these registrations up to the signed coordinate symmetries and common rigid rotations.
+
+Put $Z=-1+Z_1r^2+O(r^4)$. The coefficient of $r^6$ in the reset residual $p^2v-c$ is $A/2+Z_1$, where $p=1-r^2-z^2+x(y+z)+yz$ and $v=1-2(y^2+z^2)$. Hence $Z_1=-A/2$. The two terms in the midpoint formula now give
+$$
+M=U+(U-1)r^2+
+    [5U/8+(U/4-1/2)A-1+B_1]r^4+O(r^6).
+$$
+These expansions hold with two derivatives in the bounded chart coordinates. Write $U=\sigma\sqrt{L^2-V^2}$ and solve the increment equation for $A=P_r-V+O(r^2)$. The derivative of $M$ at $V=0$ is $-(\sigma L/4-1/2)r^4+O(r^6)$ and the second derivative near zero is $-\sigma/L+O(r^2+|V|)$. The unique critical point and its value give the displayed coefficients. Taylor expansion there factors $d$ into $(V-V_\sigma^*)^2$ times $1/(2L)+O(r^2+|V-V_\sigma^*|)$, and strict curvature gives the count. In the canonical reference $B_1=1/2$. The exact normal right joins give $A=1+O(r^2)$ and therefore $z=-r^3/2-r^5/4+O(r^7)$. Substitution into $2\arcsin\sqrt{y^2+z^2}$ gives the stated value.
+
+### Angle error at the endpoint scale
+
+Suppose $L\to\ell>0$, $M\to\sigma\ell$, $d\ge0$ with $d/r^4\to D<\infty$, and $P_r=1/R+\Pi r^2+o(r^2)$. Put $\mu=1/\sqrt2-1/2$ and $\gamma_2=R-1+R/(2\mu)$, the coefficient of $h^2$ in $\gamma(h)$. The minimum now satisfies
+$$
+\lim\frac{\min E}{\beta r}
+=\frac{\bigl|\,|R\Pi+1+2B_1+\gamma_2/R|-\sqrt{2\ell D}\,\bigr|
+      +(R-1)\bigl|1+(\sigma\ell/2-1)/R\bigr|}{2\sqrt{R+1}}.
+$$
+
+The endpoint registrations give $V/r^2\to\pm\sqrt{2\ell D}$, with limit zero for the single registration at $d=0$. The exact sum of the normal numerators is $-2pk+4y(x+z)$. Here $k=(r^6/2)(1+Ar^2+O(r^4))$, so this sum divided by $\beta^2$ is $A-1+(1-3A/2+2B_1)r^2+O(r^4)$. The increment formula gives $P_r=(1-3r^2/2+O(r^4))A+(1+O(r^2))V$. Since $V=O(r^2)$, the normal sum becomes $P_r-V-1+(1+2B_1)r^2+O(r^4)$ in the same units.
+
+The sum of the height products is $\Delta[H+p(h_1-h_2)]+k[p(h_1^2+h_2^2)-Hh_2]$. The first term differs from $P_r\beta^2$ by $O(\Delta^2)$ and the second bracket is $O(r^4)$. Since $h_i=r+O(r^3)$, each metric coefficient is $R-1+\gamma_2r^2+O(r^4)$. Thus $(F_1+F_2)/\beta^2=RP_r-1-V+(1+2B_1+\gamma_2P_r)r^2+O(r^4)$. The scaled difference tends to $(R-1)[1+(\sigma\ell/2-1)/R]$. The maximum of the two absolute numerators equals half the sum of the absolute signed sum and difference. Both denominators are asymptotic to $\sqrt{R+1}\,r\beta$, so minimizing over the available transverse signs gives the formula.
