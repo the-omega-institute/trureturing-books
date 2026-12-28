@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a913b15f399a2f4af46da73b4cb7f997314cb734",
-  "pinned_at": "2026-12-28T06:47:35Z",
+  "commit": "ae6a2bbe37909bac75d1c82ccdffcad52fb8d66d",
+  "pinned_at": "2026-12-28T08:03:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17362,8 +17362,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.grouped_gap_mod_four_above",
       "kind": "theorem",
-      "statement_id": "sha256:7f0f243547f49214f328f3c85d1a811de96e702abb32767778d523fc3360e759",
-      "line": 803,
+      "statement_id": "sha256:40af922ca70067b7507a76e24512f88982e9fc8a7a68ef9de0efd750ced4feb3",
+      "line": 804,
       "signature": "theorem grouped_gap_mod_four_above (complete : Function.Surjective rows) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (varies : ∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) (r : ℕ) (large : 32*k+48 ≤ r) (odd : r % 2 = 1) : sSup (realScores M (r+4) rows) - ((groupedBest M (r+4) rows).getD 0 : ℤ) = sSup (realScores M r rows) - ((groupedBest M r rows).getD 0 : ℤ)",
       "axioms": [
         "Classical.choice",
@@ -17375,8 +17375,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.physical_floor_mod_four_above",
       "kind": "theorem",
-      "statement_id": "sha256:7f0f243547f49214f328f3c85d1a811de96e702abb32767778d523fc3360e759",
-      "line": 884,
+      "statement_id": "sha256:40af922ca70067b7507a76e24512f88982e9fc8a7a68ef9de0efd750ced4feb3",
+      "line": 885,
       "signature": "theorem physical_floor_mod_four_above {d k m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (reachable : (feasibleVectors L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m+1) → ↥M) (complete : Function.Surjective rows) (feasible : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet) (cover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet, ∃ W ∈ M, W ⊆ S) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (varies : ∃ i, group",
       "axioms": [
         "Classical.choice",
@@ -17388,8 +17388,8 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap",
       "kind": "theorem",
-      "statement_id": "sha256:7f0f243547f49214f328f3c85d1a811de96e702abb32767778d523fc3360e759",
-      "line": 832,
+      "statement_id": "sha256:40af922ca70067b7507a76e24512f88982e9fc8a7a68ef9de0efd750ced4feb3",
+      "line": 833,
       "signature": "theorem physical_gap_eq_grouped_gap {d k m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (hSign : (signFamily L R D).Nonempty) (hk : (bilateralAxes L R).card ≤ D) (M : Finset (Finset (Fin k))) (rows : Fin (m+1) → ↥M) (complete : Function.Surjective rows) (feasible : M ⊆ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet) (cover : ∀ S ∈ (thresholdSigns (marginGap L R ∘ e) (2*(D : ℤ)-baseCapacity L R)).image posSet, ∃ W ∈ M, W ⊆ S) (r tick : ℕ) (least : IsLeast {n | AttainableBy L R (r+1) D n} tick) : ⌊(2*((r : ℝ)+1)*D-(k : ℝ)*r+sSup (realScores M r rows))/2⌋ ",
       "axioms": [
         "Classical.choice",
@@ -17482,6 +17482,19 @@
       "statement_id": "sha256:f5b081e1d69ec603343eb214769182a091fbac653dfb14bdc3428679d5d485c3",
       "line": 21,
       "signature": "theorem single_exception_residue_loss {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (s : ℝ) (hs : s ∈ realScores M r rows) : let off",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SmallOddRadiusOnset.physical_cutoff_isLeast_iff_eq_zero": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SmallOddRadiusOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SmallOddRadiusOnset.physical_cutoff_isLeast_iff_eq_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:d462af5c9115735230f10edff920e22e701d2dbc29a9dd8cc0db53c64c5bba13",
+      "line": 189,
+      "signature": "theorem physical_cutoff_isLeast_iff_eq_zero (k c : ℕ) (small : k ≤ 3) : IsLeast {t | PhysicalCutoff k t} c ↔ c = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
