@@ -1396,6 +1396,45 @@
         "propext"
       ]
     },
+    "D5/S0/Rewriting/TypedSKCheckNetwork.checker_network_observation": {
+      "module": "D5/S0/Rewriting/TypedSKCheckNetwork",
+      "name": "D5.S0.Rewriting.TypedSKCheckNetwork.checker_network_observation",
+      "kind": "theorem",
+      "statement_id": "sha256:afa23781269b19bfbc8d88591b87f29161e0d7b0d277ce47bcd06e1595b49efc",
+      "line": 709,
+      "signature": "theorem checker_network_observation (input : List Bool) (fuel : Nat) (b : Bool) (t : Tape) (run : WordNetwork.run network fuel (WordNetwork.initial network input) = some (.inr (b, WordNetwork.encodeTape t))) : b = (match TypedSKCodec.checkInput input with | .accepted _ => true | .malformed => false | .rejected => false) ∧ t.output = TypedSKCodec.encodeResult (TypedSKCodec.checkInput input)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCheckNetwork.checker_network_total": {
+      "module": "D5/S0/Rewriting/TypedSKCheckNetwork",
+      "name": "D5.S0.Rewriting.TypedSKCheckNetwork.checker_network_total",
+      "kind": "theorem",
+      "statement_id": "sha256:afa23781269b19bfbc8d88591b87f29161e0d7b0d277ce47bcd06e1595b49efc",
+      "line": 687,
+      "signature": "theorem checker_network_total (input : List Bool) : let result",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCheckNetwork.network_run": {
+      "module": "D5/S0/Rewriting/TypedSKCheckNetwork",
+      "name": "D5.S0.Rewriting.TypedSKCheckNetwork.network_run",
+      "kind": "theorem",
+      "statement_id": "sha256:afa23781269b19bfbc8d88591b87f29161e0d7b0d277ce47bcd06e1595b49efc",
+      "line": 629,
+      "signature": "theorem network_run (fuel : Nat) (input : List Bool) : WordNetwork.run network fuel (WordNetwork.initial network input) = (Complexity.runInput (Complexity.StackCompile.compile checker) fuel input).map (fun (b, t) => Sum.inr (b, WordNetwork.encodeTape t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Rewriting/TypedSKCodec.checkInput_encodeInput": {
       "module": "D5/S0/Rewriting/TypedSKCodec",
       "name": "D5.S0.Rewriting.TypedSKCodec.checkInput_encodeInput",
