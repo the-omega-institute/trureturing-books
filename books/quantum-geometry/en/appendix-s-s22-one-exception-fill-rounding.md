@@ -39,7 +39,11 @@ The [tick-period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/Odd
 $$
 E(r)=\left\lfloor\frac{2(r+1)D-kr+s(r)}{2}\right\rfloor-T(r),
 $$
-satisfies $E(r+4)=E(r)$ for odd $r\ge32k+48$. The exact grid numerator is even, so $E(r)$ is the floor of half the score gap. The cutoff $32k+48$ suffices uniformly. The least uniform cutoff as a function of $k$ remains open.
+satisfies $E(r+4)=E(r)$ for odd $r\ge32k+48$. The exact grid numerator is even, so $E(r)$ is the floor of half the score gap. The cutoff $32k+48$ suffices uniformly.
+
+The [lower bound for the onset](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound) gives, for each $k\ge8$, a reachable rectangle with natural-number threshold data whose least natural cutoff for $E(r+4)=E(r)$ at odd radii is exactly $2\lfloor k/2\rfloor-6$. The designated membership pattern changes exactly three times, and each other pattern changes at most twice.
+
+The even-dimensional construction uses an odd-sized block of axes. Alternating errors first occur when the block's capacity is large enough. The odd-dimensional construction adds one axis that every winning row must contain. This axis adds $r$ to each optimum score, canceling the extra $-r$ in the timing numerator from the additional axis. The examples therefore give a uniform lower bound in both dimension parities. For $k\ge8$, the least uniform onset lies between $2\lfloor k/2\rfloor-6$ and $32k+48$. Its exact value remains open.
 
 ## The five-axis example
 
