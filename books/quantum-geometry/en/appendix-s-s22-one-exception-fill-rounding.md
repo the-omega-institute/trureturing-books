@@ -27,6 +27,20 @@ p+2\max_{e\in\{0,1\}}\bigl[e+\min\{N_e,L_e+c,R_e,\lfloor(L_e+R_e)/2\rfloor\}\big
 $$
 At a fixed integer $z$, the remaining interval problem has an integral optimizer. The midpoint term is floored because $z$ is integral. These formulas evaluate the two score optima. To compare the physical ticks, keep the rectangle and cover hypotheses above.
 
+### A uniform cutoff for the odd-radius period
+
+For a fixed row order, let $k$ be the number of axes in the cover, and let $s(r)$ and $p_*(r)$ be the real and grid optima at odd radius $r$. The [score-gap period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.grouped_gap_mod_four_above) gives
+$$
+s(r+4)-p_*(r+4)=s(r)-p_*(r)\qquad(r\ge 32k+48,\ r\text{ odd}).
+$$
+The order must list every row of the nonempty cover. The designated occupied pattern must differ from the root row somewhere, and each other pattern may change membership at most twice. Write $r=4t+1$ or $r=4t+3$. For sufficiently large $t$, each minimum in the row-pair formulas is given by one of its finitely many affine terms. Each optimal score then varies affinely in $t$. The gap stays between zero and three, so the slopes agree within each residue class.
+
+The [tick-period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_floor_mod_four_above) transfers this period to a wall-free rectangle, with one cover axis for each bilateral axis. Suppose feasible signs exist, $D\ge k$, every cover row is feasible, and every feasible positive set contains a cover row. The earliest attainable tick $T(r)$ exists at every width $r+1$. Its difference from the floored real formula,
+$$
+E(r)=\left\lfloor\frac{2(r+1)D-kr+s(r)}{2}\right\rfloor-T(r),
+$$
+satisfies $E(r+4)=E(r)$ for odd $r\ge32k+48$. The exact grid numerator is even, so $E(r)$ is the floor of half the score gap. The cutoff $32k+48$ suffices uniformly. The least uniform cutoff as a function of $k$ remains open.
+
 ## The five-axis example
 
 The one-tick bound is attained with mixed residues. Take five axes, radius three, left margins all one, right margins $(3,4,4,6,2)$, and distance $13$. Checking the 32 positive sets gives the minimal winning rows $012,13,23,034$ for weights $(2,3,3,5,1)$ and quota eight. Their membership columns change $(2,1,3,1,1)$ times in that order.
