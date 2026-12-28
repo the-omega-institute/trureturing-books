@@ -59,7 +59,7 @@ $$
 
 双侧轴至多四条时，最小的自然数统一起点为零。[四轴起点定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset.physical_cutoff_through_four_axes)
 
-四轴估计适用于所有自然半径，包括偶数半径。把分组标签改写为各轴的标签，再取所有极小行。四轴上的极小行彼此不可比，可分为至多三行的族、所有行大小相同的族，以及两种互补的混合星形。若星形由一个三元集和三个二元集组成，把中心轴标签定为半径，其余三个轴的共同标签从半径的一半向上舍入到格点。每类都能找到同一个格点赋值，使各极小行最多损失一又二分之一分。标签非负，所以这条得分界涵盖所有原行。两最优值的差除以二再向下取整，结果为零。[四轴分组取整差定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset.four_axis_floorGap_eq_zero)
+四轴估计适用于所有自然半径，包括偶数半径。把分组标签改写为各轴的标签，再取所有极小行。四轴上的极小行彼此不可比，可分为至多三行的族、所有行大小相同的族，以及两种互补的混合星形。若星形由一个三元集和三个二元集组成，把三元集以外那条轴的标签定为半径，其余三个轴的共同标签从半径的一半向上舍入到格点。每类都能找到一个格点赋值，使所有极小行的得分都至少为实数最优阈值减去两分之三。标签非负，所以这条得分界涵盖所有原行。两最优值的差除以二再向下取整，结果为零。[四轴分组取整差定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset.four_axis_floorGap_eq_zero)
 
 下文的五轴例说明，五是奇半径下出现正分组取整差的最小轴数。正的取整差仍可以四个半径为周期。一般轴数的最小统一起点仍待确定。
 
