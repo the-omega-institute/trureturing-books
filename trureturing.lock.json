@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f97b8e0ee0a612d2448336236dc7500b0267bc7f",
-  "pinned_at": "2026-12-28T15:29:29Z",
+  "commit": "e1a8006df8673baae214e7c1bdf840a7630c8495",
+  "pinned_at": "2026-12-28T17:20:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17400,7 +17400,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.FourAxisOddRadiusOnset.four_axis_floorGap_eq_zero",
       "kind": "theorem",
-      "statement_id": "sha256:fc4e3c10319eb936243ca322e6331428e0acb2eb6c4d92f602616bf783f150f2",
+      "statement_id": "sha256:b4f359062c2acc6ec66be0ba14ccd65a6856f6e88590bb058928e216357b4d61",
       "line": 680,
       "signature": "theorem four_axis_floorGap_eq_zero {m : ℕ} (M : Finset (Finset (Fin 4))) (r : ℕ) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : floorGap M rows r = 0",
       "axioms": [
@@ -17413,7 +17413,7 @@
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.FourAxisOddRadiusOnset.physical_cutoff_through_four_axes",
       "kind": "theorem",
-      "statement_id": "sha256:fc4e3c10319eb936243ca322e6331428e0acb2eb6c4d92f602616bf783f150f2",
+      "statement_id": "sha256:b4f359062c2acc6ec66be0ba14ccd65a6856f6e88590bb058928e216357b4d61",
       "line": 713,
       "signature": "theorem physical_cutoff_through_four_axes (k c : ℕ) (small : k ≤ 4) : IsLeast {t | PhysicalCutoff k t} c ↔ c = 0",
       "axioms": [
@@ -17572,6 +17572,19 @@
       "statement_id": "sha256:f5b081e1d69ec603343eb214769182a091fbac653dfb14bdc3428679d5d485c3",
       "line": 21,
       "signature": "theorem single_exception_residue_loss {k m r : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) (s : ℝ) (hs : s ∈ realScores M r rows) : let off",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/RealAxisScores.real_score_iff_axis_labels": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/RealAxisScores",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.RealAxisScores.real_score_iff_axis_labels",
+      "kind": "theorem",
+      "statement_id": "sha256:553c0f193d3b9f7dc319fe58e2ac6deaaa588ef360c8a23ea71aaef1ac232758",
+      "line": 19,
+      "signature": "theorem real_score_iff_axis_labels {k m : ℕ} (M : Finset (Finset (Fin k))) (r : ℕ) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) (s : ℝ) : s ∈ realScores M r rows ↔ ∃ x : Fin k → ℝ, (∀ i, (↑(r % 2) : ℝ) ≤ x i ∧ x i ≤ (r : ℝ)) ∧ ∀ S ∈ M, s ≤ signedAxisScore S x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
