@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0f72ff4e91390241895e29991fa8804dfaf78cfa",
-  "pinned_at": "2026-12-29T13:55:45Z",
+  "pinned_at": "2026-12-29T14:03:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17663,6 +17663,19 @@
       "statement_id": "sha256:9c4e3e5eea24e1cac8fdca3bb844bdc717288b30dffcadcc95eeef2e31721358",
       "line": 193,
       "signature": "theorem physical_cutoff_isLeast_iff_eq_zero (k c : ℕ) (small : k ≤ 3) : IsLeast {t | PhysicalCutoff k t} c ↔ c = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SortedCoverCutoff.cutoff_window_sorted_weights": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SortedCoverCutoff",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SortedCoverCutoff.cutoff_window_sorted_weights",
+      "kind": "theorem",
+      "statement_id": "sha256:c73accff06f15f97dd7c8907156569fa06cf088c7b88eb89a64e6ed0066915b1",
+      "line": 133,
+      "signature": "theorem cutoff_window_sorted_weights (k cut : ℕ) : PhysicalCutoff k cut ↔ (∀ (M : Finset (Finset (Fin k))) (m : ℕ) (rows : Fin (m + 1) → ↥M) (exception : ↥(groups M)) (w : Fin k → ℕ) (q : ℕ), IsAntichain (· ⊆ ·) (↑M : Set (Finset (Fin k))) → Antitone w → (∀ S, (∃ U ∈ M, U ⊆ S) ↔ winning w q S) → m + 1 = M.card → M.card ≤ 4 * k - 2 → Function.Bijective rows → (∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) → (∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) → ∀ r, cut ≤ r → r < 32 * k + 48 → r % 2 = 1 → floorGap M rows (r + 4) = floorGap M rows r)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -159,3 +159,56 @@ $$
 The lower estimate uses $h\ge g$. Aligned rolls with this balancing minor coordinate attain the upper estimate. Taking the smallest correction among the allowed axis signs gives $C_J$.
 
 The archived address check supplies these maxima and minima by exact rational even factors and outward comparisons of $z_0,\tau_0$. The early-prefix leading certificate keeps all near-minimizers in the same three word classes. Their common minimum $g$ through order $x_0^4$ is achieved by the terminal-repeat geometry, so subtracting the common transverse baseline transfers each pair correction to the route infimum. The replay certifies the table and checks the direct forward and paired traces, including the zero-radius first row, for both orientations at two short spans.
+
+## Finite-span shift of the primitive height-tilt switch {#ou-rh-thin-native-primitive-slack-switch-finite}
+
+Keep the reset clock exact and fix the ratio of the cheap squared chord to the direct squared chord at $t=t_*$ from the leading primitive minimum. Write $x=x_0$, $s=x^2$, and let the height axis have transverse component of magnitude $\sigma s$. Compare the minimum body lengths over physical mountings of the terminal repeat and the larger-root split repeat. Near $\sigma=16.633190473\ldots$ their length equality is a unique analytic curve for short spans:
+$$
+\sigma_*(x)=16.63319047298\ldots+\eta x^2+O(x^4),
+\qquad -13762.672670<\eta<-13762.672668 .
+$$
+The terminal repeat is shorter just below this curve and the split repeat is shorter just above it. This comparison holds at the common fixed cheap chord ratio and exact clock.
+
+### Exact clock chart and mounting
+
+Put $p=1-2st$ and $d=[1-(1-2s)/p^3]/(2s)$, with the removable value $d(0)=1-3t$. The clock gives normalized squared chord ratios $t,d,t,t$ for the split path. Let $a=1-t-d$, $b=d-t$. Its larger-root chart uses the positive root $r$ near $0.00006049463008763$ of
+$$
+(r+a)^2(r+2a)^2+b^2r^2-r(r+2a)^2=0.
+$$
+Set $X=-a/\sqrt r$, $Y=\sqrt r+a/\sqrt r$, and $Z=-b\sqrt r/(r+2a)$. The quartic enforces $Y^2+Z^2=1$. With common scalar coordinate $\sqrt{1-s(X^2+Y^2+Z^2)}$ and spatial coordinates scaled by $x$, use the successive triples
+$$
+(X,Y,Z),\quad(-Y,-Z,X),\quad(X,-Y,-Z),\quad(-Y,Z,-X),\quad(X,-Y,-Z).
+$$
+The direct normalized squared chord is $1$. The first two normalized squared chords have sum $1-a$ and difference $b$, so they are $t,d$; the half-turn gives the last two chords. The squared chord between the two off-plane vertices in the same normalization is $1-r-2a$. The positive root is simple. Outward evaluation brackets it and verifies the derivative sign.
+
+Let $H_i$ be the longitudinal height of vertex $i$ divided by $x$, before tilting, and let $P_i$ be its endpoint-plane-orthogonal projection divided by $x$. With $w_{ij}$ the normalized squared chord between vertices, $w_{Si},w_{Fi}$ its chords from the start and finish,
+$$
+H_i=\frac{1+w_{Si}-w_{Fi}-2s w_{Si}}{\sqrt{1-s}},
+\qquad
+P_i\cdot P_j=2(w_{Si}+w_{Sj}-w_{ij})-4s w_{Si}w_{Sj}-H_iH_j .
+$$
+These formulas follow by orthogonal projection in the plane spanned by the start and finish. In an orthonormal transverse frame take the first axis along the surviving cheap midpoint projection. The normalized tilted heights are $\sqrt{1-\sigma^2s^2}\,H_i+\sigma s\,P_i\cdot n$ for a unit vector $n$. The terminal route uses the single midpoint between the expensive and cheap traversals, followed by three traversals of that cheap arc.
+
+Write $U=\sqrt{t(1-4t)}$, and let $S_a,S_d$ be the cheap and expensive slopes of the leading length with respect to height gain. In the coefficient of $s$ in length divided by $x$, the split mounting contributes $\sigma n\cdot[(S_a-S_d)P_M-2S_aP_R]$, where $M,R$ are the off-plane vertices and the vectors are evaluated at $s=0$. The terminal mounting contributes $\sigma n\cdot(S_d-3S_a)P_M$. Both are nonzero linear forms. Their minimized contributions are $-2\sigma U D_{\rm split}$ and $-2\sigma U D_{\rm term}$, where
+$$
+D_{\rm split}=\sqrt{(S_d-S_a)^2+4S_a^2+4S_a(S_d-S_a)\left(\frac r{2U^2}-1\right)},
+\qquad D_{\rm term}=|S_d-3S_a|.
+$$
+Here $r$ is evaluated at $s=0$. The planar cubic difference is $-A-D$ with the short-arc and long-arc offsets $A,D$ from the fourth-order primitive radius comparison. The interval calculation gives $D_{\rm split}>D_{\rm term}$ and isolates the zero $\sigma_0=(-A-D)/(2U(D_{\rm split}-D_{\rm term}))$.
+
+### Length expansion and exact local switch
+
+For an arc with normalized squared chord $w$, put $\theta=2\arcsin\sqrt{s w}$. If its tilted endpoint heights divided by $x$ are $h_0,h_1$, the normalized height on the arc is
+$$
+h(u)=\frac{h_0\sin((1-u)\theta)+h_1\sin(u\theta)}{\sin\theta},\qquad 0\le u\le1 .
+$$
+Write $m=1/\sqrt2$ and $\mu(u)=m-1/(2\sqrt{1-sh(u)^2})$. The exact normalized length is the integral of
+$$
+\sqrt{\frac{\theta^2}{s}\mu(u)^2+
+       \frac{(m^2-\mu(u)^2)h'(u)^2}{1-sh(u)^2}} .
+$$
+The three coefficients through $s^2$ can be integrated by the five-node weights $(7,32,12,32,7)/90$ at $u=0,1/4,1/2,3/4,1$. Each coefficient is a polynomial of degree at most four in $u$: the normalized height has degrees at most $1,3,5$ at orders $0,1,2$ and the leading squared integrand is constant and positive. The coefficient of $s^2$ needs only the first derivative of $r(s)$, because its transverse occurrence in the height is multiplied by $s$. Implicit differentiation of the quartic supplies this derivative.
+
+For $\sigma$ near $\sigma_0>0$, each route has a unique leading minimizing direction on the transverse circle, with positive angular second derivative after dividing the mounting-dependent part of the normalized length by $s$. Analytic continuation and the strict minimum on the compact circle give a unique nearby minimizing direction for short spans. Its $O(s)$ displacement leaves the $s^2$ coefficient of normalized length unchanged, by stationarity of the coefficient of $s$.
+
+The replay evaluates the difference $J_5$ of the two $s^2$ coefficients at $\sigma_0$ with outward intervals, obtaining $J_5=-82.279021895\ldots$. After division of the length difference by $x^3$, its derivative in $\sigma$ at $s=0$ is $-2U(D_{\rm split}-D_{\rm term})<0$. The implicit function theorem now gives the stated switch, with $\eta=J_5/[2U(D_{\rm split}-D_{\rm term})]$. Direct inverse-Gauss length evaluations at $x=2^{-7}$ and $2^{-9}$ independently check the sign and scale of this correction.
