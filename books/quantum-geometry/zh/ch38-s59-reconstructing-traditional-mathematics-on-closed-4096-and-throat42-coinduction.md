@@ -146,6 +146,10 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 用两张表的早期版本做有限重放，核对了擦除后相同的两项分别得到不同类型，也核对了语法正确但类型错误的标注、声称的类型或正规项不符，以及燃料不足这几种情况。
 
+<a id="ch38-typed-sk-proof-search"></a>
+
+在原子与蕴含片段，只给上下文 $\Gamma$ 与目标 $A$，可以限制搜索到 $\Gamma$ 和 $A$ 中的子公式。若去重后有 $m$ 个公式，每个搜索状态由一个子集和一个目标组成，共 $m2^m$ 个。先标记可用的假设。随后按蕴含引入与消去扩充标记，每个继续的轮次至少删除一个待定状态。没有新增标记就结束。[搜索返回真当且仅当](lean:D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives)原有序上下文中的 $\Gamma\vdash A$。正向把标记重建为使用 K、S 和分离规则的推导。反向把闭包中的上下文子集作世界，以包含为可达，并用标记定义原子真值，因而可从原推导推出根目标已标记。比如空上下文的 $A\to A$ 得真，原子 $A$ 和不同原子 $A,B$ 的 Peirce 式得假。带标注项的提取和失败后的独立反模型检验是这个判定结果的后续用途。
+
 <a id="ch38-word-network-type-observation"></a>
 
 **停机标志和位前缀不足以恢复类型。** 考察 [Neary 与 Woods §3.4 表 11](https://dna.hamilton.ie/assets/dw/NearyWoodsMCU07.pdf#page=9) 的六态四记号参照机 U6,4，将它编译到 [§38.59.2.1](#sec-ch38-59-2-1) 的字网络。唯一的停机指令在读到空白时报告 `true`。位前缀从读头起取连续的位，在第一个非位符号处结束。因此[每次成功停机都给出同一观察](lean:D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt) `(true, [])`。[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)与[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)将此结论传到从编码构型开始的字网络。假设一个保类型的接口能编码[两个通过检查的恒等项](lean:D5/S0/Rewriting/TypedSK.erasure_boundary)，并分别运行至停机。只接收这个观察对的解码器，就必须在同一输入上同时给出 $A\to A$ 和 $(A\to A)\to(A\to A)$。两者类型不同。两个项可在同一任意上下文中检查。即使部分编码器对这两个已通过检查的输入各选不同的合法初始构型和燃料，矛盾仍成立。就这张六态表而言，能读整带或单独证书的类型编译器仍需给出编码、行政步与实质归约的对应、进展及停机读出保留类型与所需推导的证明（`OPEN`）。
@@ -219,6 +223,12 @@ $$
 两个独立转换各用四次复合、三次换半、一次跨轴交换，门深均为 5。边界算例为 $E(0)=0$、$E(3)=3$、$E(4)=64$、$E(13)=193$、$E(15)=195$。编码器的输入只允许小于 16 的索引。将算术公式外推至 16 得到 256，会被部分逆码拒绝。
 
 固定核心使用八种常量字（四种数字字、四种平移字）。直连含转换器，常量共九种。按逐行调度，保留状态低位、高位和记号的十个指示量、四个数字累加器、当前行标志和当前格掩码。每次更新先写结果、再释放末次读取的操作数，额外至多需要两枚结果字。核心和直连的峰值均为 18 字，计入保留的输出，输入及固定常量另列。上述计数针对这一显式调度。原表占 48 字，电路连线、调度和扩展带的存储另行计量。
+
+<a id="ch38-private-axis-tape"></a>
+
+每条轴各有寄存器、带头和停机锁存。控制器的每个端口在一条轴上的输出只依赖该轴的输入。两个初态若在同一轴的寄存器、带和锁存上完全相同，固定控制器每一拍看到的本轴输入就相同，给出的写、移、停信号也相同。逐拍归纳可知，[在任意共同拍数，两次执行的该轴状态仍相同](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeModel.run_axis_congr)。原码 $0,4$ 在轴 0 相同而改码 $0,64$ 在该轴不同。反向的两个改码在轴 1 相同，目标原码却在该轴不同。因此两方向各自在指定的寄存器接口上都[需要跨轴信息](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeModel.run_codec_requires_crossing)。
+
+让观察轨的头跟随驱动轨的移动，就改变了接口。观察轨初态左侧只有一个 $1$，右侧为空，在旧位置同样写 $0$。驱动轨在空白处的状态 0 和状态 1 分别令头左移、右移，[新的扫描读数](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeModel.shared_head_breaks_locality)便分别为 $1$ 和 $0$。即便带头独立，若另一轴[选择取样拍数](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeModel.other_axis_stop_breaks_sampling_locality)，读数仍可能不同。一个两拍例中，该轴在两次运行分别于第 1 拍和第 2 拍首次锁存为真。被观察的轴在每个共同拍数都一致，在两个选定拍数的扫描值却分别为 0 和 2。定拍不变量对应共同拍数及各自独立的带头。
 
 <a id="ch38-bitag-circuit-tick"></a>
 
