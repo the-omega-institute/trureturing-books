@@ -61,6 +61,8 @@ $$
 
 只保留各行的首次出现，首行、成员变化条件和两个最优得分都保留。若有 $g$ 种占用模式，普通成员位合计至多变化 $2(g-1)$ 次，联合取值至多有 $2g-1$ 种。例外成员位至多使其翻倍。因为 $g\le k$，所以至多有 $4k-2$ 行。上界 $32k+48$ 约束每次比较的起始半径，$r+4$ 可以越过上界。已证明的周期覆盖从上界开始的比较。
 
+[极小覆盖定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/MinimalCoverCutoff.cutoff_window_minimal_rows)把有限检验缩到覆盖行两两不相包含的情形。保留各条极小行在原行序中的位置，向上闭包、实数最优分和格点最优分都不变。若有两条不同的保留行，按上面的行序传递选出变化的例外模式，再对这个子覆盖作同一检验。若只有一条极小行，行内各轴取上端点，其余轴取下端点。两种最优分都在这组格点标签上达到，分差恒为零，无需检验行序。六轴的最小统一起点仍待确定。
+
 非空覆盖的向上闭包可由自然数权重 $w$ 和配额 $q$ 表示，当且仅当它等于某个可达长方体的可行正集族，且该长方体的距离至少为 $k$。构造取边距 $1$ 和 $1+w_i$、距离 $k+q$。反向以边距绝对差为权重，把有符号阈值与总差相加后除以二，再向上取整并在零处截断，得到配额。最早可达时刻的恒等式把分组比较转为计时误差的比较。[覆盖可实现性](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.natural_threshold_iff_reachable_cover) · [精确误差恒等式](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap)
 
 双侧轴至多三条时，最小的自然数统一起点为零。[三轴起点定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SmallOddRadiusOnset.physical_cutoff_isLeast_iff_eq_zero)
