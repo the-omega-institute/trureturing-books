@@ -357,28 +357,27 @@ $$
 **球面上走半圈，希尔伯特空间里只走四分之一圈。** 左边从北极 $\vv{a}$ 沿球面走到南极，$\theta$ 从 $0^\circ$ 到 $180^\circ$；右边从 $\lvert\phi\rangle$ 走到与它正交的 $\lvert\phi_\perp\rangle$，$\theta/2$ 从 $0^\circ$ 到 $90^\circ$。两边的五个青色点是下面换算表的五行，右边青色的数是权重 $\cos^2(\theta/2)$：$1$、$\frac{3}{4}$、$\frac{1}{2}$、$\frac{1}{4}$、$0$；琥珀色的箭头在两边都指着 $\theta = 120^\circ$ 这一行。
 :::
 
+::: {.theorem #thm-bloch-trace-pair title="两个布洛赫矩阵的迹配对" lean="D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.bloch_trace_pair"}
+任取两个三维实向量 $\vv{a},\vv{b}\in\mathbb{R}^3$，用 [@prop-qubit-bloch-core] 的矩阵 $B$ 定义 $\rho_{\vv{a}}=\frac12(I+B(\vv{a}))$ 与 $\rho_{\vv{b}}=\frac12(I+B(\vv{b}))$。则
+
+$$
+\Tr(\rho_{\vv{a}}\rho_{\vv{b}})=\frac{1+\vv{a}\cdot\vv{b}}2.
+$$
+
+这一矩阵恒等式不要求任一向量是单位向量。
+:::
+
+::: proof
+两个矩阵乘积的主对角元中含虚数的交叉项在求迹时相消。单位矩阵贡献二，泡利部分贡献欧氏点积的两倍，归一化再除以四。完整证明由 Lean 内核检查。
+:::
+
 ::: {.example #ex-bloch-half-angle title="单比特两子丈量的半角公式推导：为何球面反向对应内积正交"}
 设单量子比特的已知准备态方向为三维单位实向量 $\vv{a} = (a_0, a_1, a_2) \in S^2$，探测快门选定的主轴方向为另一根三维单位实向量 $\vv{b} = (b_0, b_1, b_2) \in S^2$，两根实箭头在三维空间中的真实夹角为 $\theta \in [0, \pi]$，故欧氏点积为 $\vv{a} \cdot \vv{b} = a_0 b_0 + a_1 b_1 + a_2 b_2 = \cos\theta$。
 
-由 [@prop-qubit-bloch-core]，两者的秩一投影矩阵分别为 $\rho_{\vv{a}} = \frac{1}{2}(I + B(\vv{a}))$ 与 $P_{\vv{b}} = \frac{1}{2}(I + B(\vv{b}))$。完全不借助任何复列向量，直接按 [@thm-rank-one-born-pairing] 计算无坐标迹配对 $\Tr(\rho_{\vv{a}} P_{\vv{b}})$：
+由 [@prop-qubit-bloch-core]，两者的秩一投影矩阵分别为 $\rho_{\vv{a}}=\frac12(I+B(\vv{a}))$ 与 $P_{\vv{b}}=\frac12(I+B(\vv{b}))$。按 [@thm-rank-one-born-pairing]，其迹配对就是玻恩权重。用 [@thm-bloch-trace-pair] 和初等半角恒等式便得
 
 $$
-\Tr(\rho_{\vv{a}} P_{\vv{b}}) = \frac{1}{4}\Tr\bigl(I + B(\vv{a}) + B(\vv{b}) + B(\vv{a})B(\vv{b})\bigr).
-$$
-
-注意 $\Tr(I) = 2$，而由 [@prop-qubit-bloch-core] 的矩阵显式对角元 $a_2$ 与 $-a_2$ 知 $\Tr(B(\vv{a})) = \Tr(B(\vv{b})) = 0$。最后直接算出乘积 $B(\vv{a})B(\vv{b})$ 的两个主对角元：
-
-$$
-\begin{aligned}
-\bigl(B(\vv{a})B(\vv{b})\bigr)_{00} &= a_2 b_2 + (a_0 - i a_1)(b_0 + i b_1) = (a_0 b_0 + a_1 b_1 + a_2 b_2) + i(a_0 b_1 - a_1 b_0), \\
-\bigl(B(\vv{a})B(\vv{b})\bigr)_{11} &= (a_0 + i a_1)(b_0 - i b_1) + (-a_2)(-b_2) = (a_0 b_0 + a_1 b_1 + a_2 b_2) - i(a_0 b_1 - a_1 b_0).
-\end{aligned}
-$$
-
-看！当把上下两个对角元相加求迹时，带虚数 $i$ 的叉乘旋转项 $\pm i(a_0 b_1 - a_1 b_0)$ 正负相消，留下的干干净净恰好是两倍三维点积 $2(\vv{a} \cdot \vv{b})$！代回迹公式，结合倍角恒等式 $1 + \cos\theta = 2\cos^2(\theta/2)$，一气呵成得到：
-
-$$
-\Tr(\rho_{\vv{a}} P_{\vv{b}}) = \frac{1}{4}\bigl(2 + 0 + 0 + 2\,\vv{a}\cdot\vv{b}\bigr) = \frac{1 + \vv{a}\cdot\vv{b}}{2} = \frac{1 + \cos\theta}{2} = \cos^2\Bigl(\frac{\theta}{2}\Bigr).
+\Tr(\rho_{\vv{a}}P_{\vv{b}})=\frac{1+\vv{a}\cdot\vv{b}}2=\frac{1+\cos\theta}{2}=\cos^2\Bigl(\frac{\theta}{2}\Bigr).
 $$
 
 这行极其优美的等式把一切迷雾一扫而空：
@@ -570,7 +569,7 @@ $$
 p(P_{+x}) = 0.8, \qquad p(P_{+y}) = 0.5, \qquad p(P_{+z}) = 0.65 .
 $$
 
-定理保证存在密度矩阵 $\rho$ 使 $p(E) = \Tr(\rho E)$。把 $\rho$ 写成 $\frac{1}{2}\bigl(I + \vv{r}\cdot\vv{\sigma}\bigr)$，由 $\Tr\sigma_k = 0$ 与 $\Tr(\sigma_j\sigma_k) = 2\delta_{jk}$ 得 $\Tr(\rho P_{\vv{n}}) = \frac{1}{2}\bigl(1 + \vv{r}\cdot\vv{n}\bigr)$（手工推导），所以 $r_k = 2p(P_{+k}) - 1$：
+定理保证存在密度矩阵 $\rho$ 使 $p(E) = \Tr(\rho E)$。把 $\rho$ 写成 $\frac{1}{2}\bigl(I + \vv{r}\cdot\vv{\sigma}\bigr)$，由 [@thm-bloch-trace-pair] 得 $\Tr(\rho P_{\vv{n}}) = \frac{1}{2}\bigl(1 + \vv{r}\cdot\vv{n}\bigr)$，所以 $r_k = 2p(P_{+k}) - 1$：
 
 $$
 \vv{r} = (0.6,\ 0,\ 0.3), \qquad

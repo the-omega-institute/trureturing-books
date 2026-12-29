@@ -504,3 +504,66 @@ $$
 C_8=\sqrt2[-D_3+K_1(y_D^2-y_T^2)]-2UD_2 .
 $$
 Dividing by the positive fourth-order switch-slope magnitude yields $\eta_2$. The replay encloses each coefficient and directly solves the two exact matched-length equations at a common truncated tilt on two positive spans.
+
+## Separating clock and proper-time residuals at the shared-roll switch {#ou-rh-thin-native-primitive-clock-time-response}
+
+In the thin symmetric target model let $s=x_0^2$. Retain the same endpoints, physical height tilt $\sigma s$, and one shared detector roll. Prescribe a signed logarithmic reset-clock residual $\kappa s^2$ and a signed constant-speed target-length residual $\lambda x_0^3$. Thus a primitive path with overlaps $p_i$ has $\log(\prod_i p_i/(1-2s))=\kappa s^2$, and its inverse-Gauss length minus the target length is $\lambda x_0^3$. Constant-speed proper time is measured in length units.
+
+Let $C_4$ be the quartic coefficient of the optimized full raw radius at the limiting switch tilt $\sigma_0$. Let $\eta$ be the first finite-span shift of the exact terminal/split switch, so its tilt is $\sigma_0+\eta s+O(s^2)$. The changes of these two coefficients are linear in the prescribed residuals:
+$$
+\begin{pmatrix}\Delta C_4\\[2pt]\Delta\eta\end{pmatrix}
+=
+\begin{pmatrix}
+-0.0049590859157727\ldots&-1.2024796921293178\ldots\\
+-2234.788205632184\ldots&-529.0726726883941\ldots
+\end{pmatrix}
+\begin{pmatrix}\kappa\\[2pt]\lambda\end{pmatrix}.
+$$
+The determinant is enclosed in $(-2684.66371664328,-2684.66371664326)$. In particular the radius-cancelling choice $\lambda=-0.00412404961866033\ldots\,\kappa$ leaves a switch response of $-2232.60628367814\ldots\,\kappa$.
+
+### Two independent chord coordinates
+
+Write $t,d$ for the normalized cheap and long squared chords. Their leading exact-clock relation is $d_0(t)=1-3t$. With the signed clock residual the exact long overlap is
+$$
+1-2sd=\frac{(1-2s)e^{\kappa s^2}}{(1-2st)^3}.
+$$
+At fixed $t$ the first correction to $d$ changes by $-\kappa/2$. Set $H_a=1+t-d$, $H_d=1+d-t$. The two leading heights of the off-plane vertices are $H_a,H_d$, and the equal height increments in the two words are $H_a/2$ for each cheap arc and $H_d/2$ for the long arc, in the units of the leading length function
+$$
+L(t,d)=2\bigl[3\ell(t,H_a/2)+\ell(d,H_d/2)\bigr],
+\qquad
+\ell(w,v)=\sqrt{\mu^2w+(m^2-\mu^2)v^2}.
+$$
+Here $m=1/\sqrt2$, $\mu=m-1/2$, with the arc quantities of the [fourth-order primitive comparison](#ou-rh-thin-native-primitive-finite-span). Put $L_*'=d[L(t,d_0(t))]/dt$ at $t=t_*$. If $\zeta$ is the first matched cheap-chord correction in either branch at the limiting switch, the length equation gives
+$$
+\Delta\zeta=\frac{\lambda+\kappa L_d/2}{L_*'},
+$$
+where the partial $L_d$ is evaluated at $(t_*,d_0(t_*))$.
+
+The leading native transverse magnitude with independent chords is $U(t,d)=\sqrt{t-H_a^2/4}$. The first quartic coefficient changes by $-\sqrt2$ times the change of its first normalized radius correction. Writing $U_*'=d[U(t,d_0(t))]/dt$, this gives
+$$
+\Delta C_4=-\sqrt2\left(U_*'\Delta\zeta-\frac{\kappa}{2}U_d\right).
+$$
+The axial and scalar-square offsets have the same quartic terms throughout this residual scaling. Both competing branches give the same quartic value at the limiting tilt. The leading longer-word exclusions depend on the unchanged leading clock and length equations. The [strict cubic two-letter length deficit](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-spin-gap) persists near zero residual.
+
+### Switching response and local separation
+
+For independent leading chords, write $a=1-t-d$, $b=d-t$, and let $r$ be the larger quartic root as before. The shared-roll split advantage in the direction perpendicular to the surviving midpoint is determined by
+$$
+\rho^2=4t-H_a^2,\qquad
+N^2=\rho^2-\frac{(2(r+a)-H_aH_d)^2}{\rho^2},\qquad B=2S_a N .
+$$
+Here $S_a,S_d$ are the arc length derivatives with respect to longitudinal gain, and $F_a,F_d$ their height-curvature coefficients. Comparing the first and last cheap traversal positions and the two long-arc positions gives the planar cubic gap
+$$
+G=2a(S_a-S_d)-2H_dF_a+2H_aF_d .
+$$
+The height-increment corrections differ by $2a$ for a cheap traversal and $-2a$ for the long traversal. The corresponding mean squared-height differences are $-2H_d$ and $2H_a$, giving the displayed formula.
+
+The normalized cubic gap at a common $t,d$ is $G-\sigma B$. Define $\Sigma(t,d)=G/B$, write $\Sigma_*'=d[\Sigma(t,d_0(t))]/dt$, and evaluate $\Sigma_d$ at the limiting chords. The residual change of the first tilt displacement is
+$$
+\Delta\eta=\Sigma_*'\Delta\zeta-\frac{\kappa}{2}\Sigma_d .
+$$
+Indeed moving the matched chord and the independent long chord changes the zero of the cubic gap by those two derivatives. The leading physical optima in the two branches and their sixth-order angular gains depend only on the limiting chords and limiting tilt, so their contribution to $\eta$ is common for every prescribed residual. The nonzero shared-roll switch slope ensures a local exact switch for each fixed residual pair.
+
+Outward series in the independent long chord differentiate the simple split root and the length and mounting forms. They certify the displayed response matrix. Writing its entries as $R_\kappa,R_\lambda,S_\kappa,S_\lambda$ in row order, the combination $\Delta\eta-(S_\lambda/R_\lambda)\Delta C_4$ is a direct clock readout with coefficient $S_\kappa-S_\lambda R_\kappa/R_\lambda=-2232.60628367814\ldots$. For sufficiently small positive $s$, the two measured outputs are the radius change at $\sigma_0$ divided by $s^2$ and the switch tilt change divided by $s$. Their derivatives extend to the certified response matrix at $s=0$. The finite-span raw optimum at $\sigma_0$ remains on the split branch in a neighborhood of the zero residual, because the unperturbed first displacement is strictly negative. The analytic local inverse therefore determines both residuals from the two measured outputs there. The direct replay prescribes clock and proper-time residuals independently, solves both exact length equations, and checks a pure proper-time residual and a radius-cancelling combined residual at two spans.
+
+For fixed small tolerance bounds $|\kappa|\le K$ and $|\lambda|\le\Lambda$ near the switch, the optimized radius is attained at $\kappa=K,\lambda=\Lambda$ for sufficiently short spans. Both branch radius derivatives have the same strictly negative leading coefficients $R_\kappa,R_\lambda$, uniformly over the tolerance rectangle. The minimum of the branch values therefore decreases in each residual. The tolerance-constrained switch is the prescribed-residual switch at this corner.

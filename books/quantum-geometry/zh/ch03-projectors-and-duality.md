@@ -309,7 +309,7 @@ $$
 
 让我们立刻把 [@thm-complementary-pythagoras] 放到单量子比特（$|d| = 2$）的布洛赫球上算一算，看看这行定理如何一眼洞穿波粒互补性！
 
-对布洛赫向量为 $\vv{r} = (r_x, r_y, r_z) \in \mathbb{R}^3$ 的单比特态 $\rho_{\vv{r}} = \frac{1}{2}(I + B(\vv{r}))$，由[第二章](ch02-born-rule.md) [@ex-bloch-half-angle] 的迹公式（取 $\vv{a} = \vv{b} = \vv{r}$）立知纯度为 $\Tr(\rho_{\vv{r}}^2) = \frac{1 + \norm{\vv{r}}^2}{2}$，因此左端的**纯度盈余**为
+对布洛赫向量为 $\vv{r} = (r_x, r_y, r_z) \in \mathbb{R}^3$ 的单比特态 $\rho_{\vv{r}} = \frac{1}{2}(I + B(\vv{r}))$，由 [@thm-bloch-trace-pair]（取 $\vv{a} = \vv{b} = \vv{r}$）立知纯度为 $\Tr(\rho_{\vv{r}}^2) = \frac{1 + \norm{\vv{r}}^2}{2}$，因此左端的**纯度盈余**为
 
 $$
 \Tr(\rho_{\vv{r}}^2) - \frac{1}{2} = \frac{1}{2}\norm{\vv{r}}^2 = \frac{1}{2}\bigl(r_x^2 + r_y^2 + r_z^2\bigr),

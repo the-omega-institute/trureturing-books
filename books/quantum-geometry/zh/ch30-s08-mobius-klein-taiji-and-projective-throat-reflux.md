@@ -534,7 +534,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-curvature-mass-count}
-令 $f(g)$ 为剩余单值群 $H$ 的元素 $g$ 固定的四面体角数。八地址上有 $2f(g)$ 个不动点。计入相等端点和被交换的两个端点，$g$ 固定的无序对数为 $2f(g)^2+f(g^2)$。对 $H$ 取平均即得 $N$。按上表的十一行依次得到 $36,24,20,14,10,12,16,13,9,6,6$。结合前述每叶曲率公式，三个下界分别由正则四元群、单个双换位生成的群和平凡群的陪集覆盖达到，叶数分别为 $6,12,24$。
+令 $f(g)$ 为剩余单值群 $H$ 的元素 $g$ 固定的四面体角数。八地址上有 $2f(g)$ 个不动点。计入相等端点和被交换的两个端点，$g$ 固定的无序对数为 $2f(g)^2+f(g^2)$。对 $H$ 取平均即得 $N$。按上表的十一行依次得到 $36,24,20,14,10,12,16,13,9,6,6$；该计数步骤已由 [`unordered_orbit_counts`](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts.unordered_orbit_counts) 的内核检验。在这十一种显式作用中，有序类数不能确定无序类数，由 [`ordered_counts_do_not_determine_unordered`](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts.ordered_counts_do_not_determine_unordered) 验证。结合前述每叶曲率公式，三个下界分别由正则四元群、单个双换位生成的群和平凡群的陪集覆盖达到，叶数分别为 $6,12,24$。
 
 若类质量的某个线性组合恒等于 $b$，用有理正定态趋近各基投影可见所有对角类的系数都是 $b$。对任意非对角类选代表 $(i,j)$，将 $I/8$ 改为 $I/8+t(E_{ij}+E_{ji})$，其中 $0<t<1/8$ 为有理数。纯度和该类未归一化质量都恰增 $2t^2$，故此类系数也是 $b$。归一化给出唯一的仿射约束。
 
