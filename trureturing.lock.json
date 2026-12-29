@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "30d351079135d57564e8e53e447c3e61e5dd68b4",
-  "pinned_at": "2026-12-29T13:13:42Z",
+  "commit": "0f72ff4e91390241895e29991fa8804dfaf78cfa",
+  "pinned_at": "2026-12-29T14:03:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17624,6 +17624,19 @@
       "statement_id": "sha256:3a1871a45790e44e4b95136dd6200b44b1baa50f15b5c6a47b6fe189ff5af887",
       "line": 19,
       "signature": "theorem real_scores_generating_subcover {k m n : ℕ} (M N : Finset (Finset (Fin k))) (r : ℕ) (rowsM : Fin (m + 1) → ↥M) (rowsN : Fin (n + 1) → ↥N) (completeM : Function.Surjective rowsM) (completeN : Function.Surjective rowsN) (subset : N ⊆ M) (generates : ∀ S ∈ M, ∃ T ∈ N, T ⊆ S) : realScores M r rowsM = realScores N r rowsN",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffFiveRefutation.refutes_cutoff_through_five": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffFiveRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisCutoffFiveRefutation.refutes_cutoff_through_five",
+      "kind": "theorem",
+      "statement_id": "sha256:342a2e00e8cf8c5a2b3dae6256bcfad9149da9ac2e04e1f86f8de13ad9dfceb6",
+      "line": 190,
+      "signature": "theorem refutes_cutoff_through_five : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
