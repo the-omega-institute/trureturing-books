@@ -309,7 +309,7 @@ Substituting hypothesis 1 on the left and hypothesis 2 together with $\operatorn
 
 Instantiate [@thm-complementary-pythagoras] on a single qubit ($|d| = 2$) with Bloch vector $\vv{r} = (r_x, r_y, r_z) \in \mathbb{R}^3$ and watch wave–particle complementarity become elementary geometry!
 
-For $\rho_{\vv{r}} = \frac{1}{2}(I + B(\vv{r}))$, the trace computation of [Chapter 2](ch02-born-rule.md) ([@ex-bloch-half-angle] with $\vv{a} = \vv{b} = \vv{r}$) gives $\Tr(\rho_{\vv{r}}^2) = \frac{1 + \norm{\vv{r}}^2}{2}$, so the **purity excess** on the left-hand side is
+For $\rho_{\vv{r}} = \frac{1}{2}(I + B(\vv{r}))$, [@thm-bloch-trace-pair] with $\vv{a} = \vv{b} = \vv{r}$ gives $\Tr(\rho_{\vv{r}}^2) = \frac{1 + \norm{\vv{r}}^2}{2}$, so the **purity excess** on the left-hand side is
 
 $$
 \Tr(\rho_{\vv{r}}^2) - \frac{1}{2} = \frac{1}{2}\norm{\vv{r}}^2 = \frac{1}{2}\bigl(r_x^2 + r_y^2 + r_z^2\bigr),

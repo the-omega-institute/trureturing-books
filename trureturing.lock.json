@@ -45338,6 +45338,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.bloch_trace_pair": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.bloch_trace_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:f637471acb7eaa434c7be07e5ded810f6c709e0fa3f6d1ba57d0a850a72ba0f9",
+      "line": 67,
+      "signature": "theorem bloch_trace_pair (x y z u v w : ℝ) : trace (bloch x y z * bloch u v w) = (((1 + x*u + y*v + z*w)/2 : ℝ) : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.tetrahedral_limit": {
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.tetrahedral_limit",
