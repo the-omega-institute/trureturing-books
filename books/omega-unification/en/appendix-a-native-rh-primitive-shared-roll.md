@@ -299,3 +299,208 @@ in the near-aligned regime, where $z=|Z_c|$ and $\tau=w_n^2-w_c^2$. The leading 
 The independent-roll leading certificate applies as a lower bound to the shared-roll problem. An aligned, exact-length branch attains the same leading coefficient, so minimizing sequences belong to the certified leading classes. Their relative transverse angle tends to zero, since any nonvanishing angle gives a strict excess in $h$ at leading order. Uniform expansion of the exact length equation then gives the same cubic coefficient as the limiting aligned word and its chosen seed sign. The inequality $h\ge g$ bounds the resulting fourth-order optimum from below. Exact alignment, which is an analytic physical rotation near each limiting alignment, attains that order while adjusting $t$ by the simple exact-length equation.
 
 The difference of the matched $t$ corrections is $(B\sigma-G)/L_0'(t_*)$. At a common $t$, the transverse Spin radii of the two native triangles agree by their three overlaps. Their fourth-order radius difference consequently comes from the change of $t$. The derivative of the leading raw panel coefficient with respect to $t$ is $-\sqrt2\,U'(t_*)$, giving $q=\sqrt2\,U'(t_*)B/L_0'(t_*)$. The complete fourth-order minimum is the planar terminal coefficient $0.7451113611882162396\ldots$ minus $q\max(0,\sigma-\sigma_{\rm shared})$. The replay solves both exact length equations on each side of the switch and applies the same readout rotation to both Spin vectors before evaluating the archived paired and forward rows.
+
+## Sixth-order shared-roll switch and optimal physical phase {#ou-rh-thin-native-primitive-common-roll-sixth}
+
+Keep the symmetric target, the exact reset clock, the exact target proper time, and one shared detector roll of the [fourth-order switch](#ou-rh-thin-native-primitive-common-roll-switch). Write $s=x_0^2$ and $\sigma_0=\sigma_{\rm shared}$. There is a unique exact switch near $\sigma_0$ for short positive spans, with
+$$
+\sigma_{\rm opt}(x_0)=\sigma_0+\eta s+O(s^2),\qquad
+-277.413112<\eta<-277.413110 .
+$$
+At $\sigma_0$ the optimal physical azimuths measured from signed transverse alignment are $0.1698876970895\ldots\,s+O(s^2)$ for the terminal repeat and $-0.2857664735594\ldots\,s+O(s^2)$ for the split repeat. They lower their respective raw radius coefficients at order $x_0^6$ by $0.00114837840819\ldots$ and $0.00324925436274\ldots$.
+
+### Exact alignment axis
+
+Base the target loop at the midpoint of the direct arc from the start to the finish. In the standard coordinates of the symmetric model, $J=\mathrm{diag}(1,-1,1,-1)$ fixes this base, exchanges the endpoints, and exchanges the two target interior vertices. It maps the loop to its reversal, so its closed parallel transport satisfies $J R J=R^{-1}$. The skew part of $R$ changes sign under $J$. The skew component in the plane of the departure direction and $e_4$ therefore vanishes, since both directions in that plane change sign. Rebasing to the start uses the direct arc in the endpoint plane, preserving $e_3,e_4$. Thus the target transverse Spin has exactly the same axis as the outward-radial native triangle, including at positive span. The signs agree by the leading triangle orientation.
+
+### Angular minimization at exact proper time
+
+Use $\phi$ for physical native azimuth measured from alignment. The normalized length equation has a unique analytic $t(s,\sigma,\phi)$ near $t_*$ for each of the two competing classes. For the chosen split chirality the transverse component of $P_R$ toward $-e_4$ is positive at $\phi=0$. Let $U=\sqrt{t_*(1-4t_*)}$, $\gamma=r/(2U^2)-1$ for the larger split root, and $S_a,S_d$ be the cheap- and long-arc height slopes. Differentiating the cubic mounting terms at $\phi=0$ gives
+$$
+J'_T=-2\sigma U(S_d-3S_a),\qquad
+J'_D=2\sigma U(S_d-S_a+2S_a\gamma).
+$$
+In particular the cubic length term controls the angular derivative of the matched chord shift, via $-\partial_\phi J/L_0'(t_*)$.
+
+If $g=R_c-R_n$ and $h$ is the transverse vector difference, then $h^2=g^2+2R_cR_n(1-\cos\phi)$. The full raw minimax after the common detector roll is $z+\tau+\sqrt{2h^2-(z+\tau)^2}$ near the aligned branches. The real-factor corners and doubled axes supply the bound. The strict gap to the non-real even offsets near the common diagonal persists for small $\phi$, so the same balanced common roll attains it. The axial and scalar signs remain fixed. Dividing the radius by $s$ gives an analytic function with positive angular Hessian at $s=\phi=0$. Its quadratic angular coefficient and linear angular coefficient at order $s$ are
+$$
+a_*=\frac{\sqrt2\, U}{2(1-2U)},\qquad
+b_i=\kappa J'_i,\qquad \kappa=\frac{\sqrt2\,U'(t_*)}{L_0'(t_*)}.
+$$
+The first comes from the leading target and native weighted transverse magnitudes $1/2$ and $U$. The second is the radius change from the angular variation of the matched chord. The analytic minimizer has $\phi_i=-b_i s/(2a_*)+O(s^2)$ and reduces the radius by $R_i s^3+O(s^4)$, where $R_i=b_i^2/(4a_*)$. The leading shared-roll certificate forces every competing minimizer near the crossover into an aligned leading class. The strict fourth-order clearances discard the smaller root and the reversed orders there. The analytic local minimizers therefore give the branch minima for both complete panels.
+
+### Movement of the switch
+
+Let $B=4U S_a\sqrt{1-\gamma^2}$ and write $\sigma_0(t)=(-A-D)/B$ with the larger root at zero span. At $\sigma_0(t_*)$ and exact alignment, let $K_D-K_T$ be the difference of the coefficients of $s^2$ in the lengths divided by $x_0$. Let $\zeta=(J_C-J_T)/L_0'(t_*)$ be the common matched chord correction. The equality of the cubic coefficients at the switch gives
+$$
+\eta_{\rm align}=\frac{K_D-K_T}{B}+\sigma'_0(t_*)\zeta,\qquad
+\eta=\eta_{\rm align}+\frac{R_T-R_D}{\kappa B}.
+$$
+For the length jets use the five-node exact coefficient integration from the [fixed-clock finite-span comparison](#ou-rh-thin-native-primitive-slack-switch-finite). At alignment the height of $M$ has no transverse term, and the extra reflected vertex contributes $+\sigma s$ times its positive projection onto $-e_4$. Differentiating the simple quartic gives the required first derivative in $s$ and the derivative in $t$ for $\sigma'_0(t_*)$. Outward evaluation encloses $\eta_{\rm align}=-277.148676\ldots$ and the stated $\eta$.
+
+The optimized raw radius difference divided by $s^2$ is analytic, with derivative $-\kappa B<0$ in $\sigma$ at the limiting switch. The implicit function theorem gives the unique exact switch and the terminal-to-split ordering across it. The replay solves exact-length equations at two spans, evaluates both radii at alignment and at their leading optimal azimuths, and checks the reductions and the normalized movement of the switch.
+
+## Exact shared-roll prefixes on both sides of the primitive switch {#ou-rh-thin-native-primitive-common-roll-prefix}
+
+In the exact-clock, exact-matched-proper-time setting of the [phase-optimized shared roll](#ou-rh-thin-native-primitive-common-roll-sixth), the first complete-strength positive-zero prefix is still $22$ for paired traces and $118$ for forward traces. Reversing the ambient orientation in the same address convention gives forward prefix $59$. Six addresses are necessary and sufficient. The paired set is $\{5,12,13,18,19,22\}$. The forward sets are $\{12,13,18,22,79,118\}$ and $\{5,13,19,20,22,59\}$. The result holds throughout a fixed neighborhood of the limiting tilt for sufficiently short positive spans, including the exact finite-span switch.
+
+The two doubled transverse axes and four signed or paired corners in each set give the same leading word-exclusion constraints as in the [independent-roll prefix certificate](#ou-rh-thin-native-primitive-matched-prefix). This applies to any shared-roll candidate. Exact clock and length matching in the known primitive classes attains the same leading coefficient, so any minimizing sequence for these sets is confined to those classes with relative transverse angle tending to zero.
+
+Fix such a mounted candidate and put $h=\|R_c u_c-R_n u_n\|$, where $u_c,u_n$ are the transverse directions of the weighted Spin vectors. A shared roll rotates their vector difference. Let $z$ be the absolute axial gap and $\tau$ the positive scalar-square gap. The selected real-factor corners give the exact balanced lower value
+$$
+z+\tau+\sqrt{2h^2-(z+\tau)^2}
+$$
+at fixed candidate, since the common roll can put the difference direction in any quadrant. The complete panel attains this value for small physical phase by the same real-factor and non-real offset bounds as the phase-optimized full comparison. This proves equality of the optimized selected-set and full-panel radii after allowing physical mounting to vary.
+
+At balanced azimuth the larger doubled axis and one appropriate corner type attain the full value, with the other doubled axis strictly below. If a doubled axis type is missing, put the larger component on it and rotate slightly toward that axis. This decreases the corner value, and the retained doubled axis stays below the full value. If an appropriate corner type is missing, choose its quadrant and rotate slightly toward the diagonal. The remaining attaining doubled axis decreases, and the other types have strict margin. These shared rolls preserve the exact mounted paths and their nonzero relative phase. At most five rows cannot cover both doubled axes and all four required types, so every such subset permits a strict decrease. The earliest prefixes follow from the first address of each required type.
+
+The replay solves the matched length at nonzero physical phase for terminal and split examples on opposite sides. It uses common rotations to check complete-strength equality and strict losses at the previous prefix and after each single-address deletion, for all three conventions.
+
+## Sixth-order forward-prefix losses under a shared detector roll {#ou-rh-thin-native-primitive-common-roll-prefix-loss}
+
+Retain exact reset clock, exact target proper time and a shared detector roll. Put $s=x_0^2$, and write $E_\infty$ for the optimized full raw radius and $E_J$ for the optimized forward radius through zero $J\ge22$. The [fourth-order corner levels](#ou-rh-thin-native-primitive-matched-prefix) are
+$$
+m_J=\begin{cases}
+-1&22\le J\le87,\\
+1/2&88\le J\le117,\\
+1&J\ge118
+\end{cases}
+$$
+in the stated RH orientation. In the reversed orientation $m_J=-1$ through $58$ and $m_J=1$ from $59$. Write $I_J=1$ for the intermediate $m_J=1/2$ plateau and zero elsewhere.
+
+Set $t=t_*$, $U=\sqrt{t(1-4t)}$, $g_0=1/2-U$, $z_0=k/4$, and $\tau_0=1/4-U^2$. For the winning primitive class let $t(s)=t_*+\zeta s+O(s^2)$ be its matched cheap-chord ratio. The oldest real plateau and the zero-88 plateau have
+$$
+\begin{aligned}
+E_\infty-E_J={}&(1-m_J)\tau_0 s^2+\ell_J s^3+O(s^4),\\
+\ell_J={}&(1-m_J)\left[\frac12-t-5t^2+16t^3-(1-8t)\zeta\right]\\
+&+\frac{(z_0+m_J\tau_0)^2-(z_0+\tau_0)^2}{2\sqrt2\,g_0}
+ - I_J\frac{z_0}{\sqrt2}.
+\end{aligned}
+$$
+For $m_J=1$ the loss is exactly zero for sufficiently short spans. At the limiting shared-roll switch the branches have a common $\zeta$, so the two nonzero plateaus have sixth-order loss coefficients $0.28814027838171875\ldots$ and $-0.48723197781496285\ldots$, respectively.
+
+### The non-real corner at zero 88
+
+Let $L_c,L_n$ be the components of the weighted transverse vectors along the direction of their difference and $p$ their shared perpendicular component. In the winning quadrant the two active rows are the doubled larger axis and the reinforcing non-real corner at 88. Let $\theta$ be the balance angle, $c=\cos\theta+\sin\theta$ and $a=\cos\theta-\sin\theta$, taking the first axis as larger. The signed even half-gap of the non-real corner is
+$$
+\frac12(P_c^2-P_n^2-\tau),\qquad
+P_i=\frac{cL_i+a p+Z_i}{w_i}.
+$$
+This follows from the exact factor identity for row 88. Interchanging which axis is larger reverses the sign of the $ap$ term. In the shared-roll matched primitive optimum, the [physical phase](#ou-rh-thin-native-primitive-common-roll-sixth) is $O(s)$, so $p=O(s^2)$. The difference has length $h=L_c-L_n$ of order $s$, while $z+\tau/2$ is of order $s^2$. The balance gives $a=O(s)$ and $c=\sqrt2+O(s^2)$.
+
+Since $Z_c=z$ and $Z_n=0$, the axial cross term in the difference of squares is $2cL_c z+O(s^4)$. The $ap$ term contributes only at order $s^4$. Also $L_c=s/2+O(s^2)$ and $L_c^2-L_n^2=\tau+O(s^4)$. Spin scalar denominators differ from one by $O(s^2)$, giving errors of order $s^4$ here. The signed even half-gap is consequently
+$$
+\tau/2+(z_0/\sqrt2)s^3+O(s^4).
+$$
+All other corners in the winning quadrant have strict fourth-order slack, and the other quadrants have a larger fourth-order optimum. The two options for the larger doubled axis have the same expansion through $s^3$.
+
+### Optimization and the switch
+
+For the real plateaus the exact effective corner is $q=z+m_J\tau$. For the intermediate plateau it is $q=z+\tau/2+(z_0/\sqrt2)s^3+O(s^4)$. Balancing with the larger doubled axis gives $q+\sqrt{2h^2-q^2}$. Since $h=g_0s+O(s^2)$ and $q=O(s^2)$, the square-root correction is $-q^2/(2\sqrt2 h)+O(s^5)$. Subtracting the two balanced values gives the loss formula, using
+$$
+\tau=\tau_0 s^2+
+\left[\frac12-(t+5t^2-16t^3)-(1-8t)\zeta\right]s^3+O(s^4).
+$$
+Here the $s^3$ term follows from the three-overlap triangle radius and $R_c=s/2+s^2/2+O(s^3)$.
+
+The sixth-order angular quadratic and linear coefficients are common to the forward plateaus and the full panel. Indeed the difference of the balanced radii through $s^3$ is independent of the leading rescaled physical phase, because that phase changes the matched $t$ only from order $s^2$ onward. Thus every considered prefix has the same leading optimizing phases. At the limiting switch the sixth-order forward loss is also common to the two primitive branches, since they have the same $\zeta$. The first finite-span switch displacement for every $J\ge22$ is therefore the full-panel coefficient in $(-277.413112,-277.413110)$.
+
+### Axis choice at zero 88
+
+At the next order the choice of larger doubled coordinate is strict. For physical phase $\phi=s y+O(s^2)$, the common perpendicular component is $p=U y s^2/(2g_0)+O(s^3)$. In the negative horizontal quadrant the term $a p$ has opposite signs for the two choices of axis. The difference between their balanced radii, first-axis larger minus second-axis larger, is
+$$
+\frac{\sqrt2\,U(z_0+\tau_0/2)}{g_0}\,y s^4+O(s^5).
+$$
+Indeed the sign-changing even cross term at fixed angle is $a p(c h+z)$, with $a=(z_0+\tau_0/2)s/g_0+O(s^2)$ and $c h=\sqrt2\,g_0s+O(s^2)$. Rebalancing transfers a change in the corner half-gap to the radius with derivative $1+O(s)$. Near the switch, both choices have the same leading optimum $y$, so phase reoptimization on either axis only changes the displayed gap from order $s^5$ onward. The terminal repeat chooses the second axis as larger and the split repeat chooses the first.
+
+The replay checks the row-88 factor identity and both finite address histories. It solves the exact length on opposite sides of the switch with nonzero physical phase, balances the actual archived rows, and verifies the loss through order $s^3$ and the axis distinction at order $s^4$.
+
+## First prefix-dependent displacement of the shared-roll switch {#ou-rh-thin-native-primitive-common-roll-prefix-switch}
+
+Let $\sigma_F(x_0)$ be the exact shared-roll, matched-proper-time switch for the full raw panel, and $\sigma_J(x_0)$ the switch for the forward prefix ending at $J\ge22$. Write $s=x_0^2$. The [common finite-span correction](#ou-rh-thin-native-primitive-common-roll-prefix-loss) is the term of order $s$ in both switches. Their first difference has order $s^2$:
+$$
+\sigma_J(x_0)-\sigma_F(x_0)=d_J x_0^4+O(x_0^6).
+$$
+In the stated RH orientation, $d_J=0.037828958873\ldots$ for $22\le J\le87$ and $d_J=-0.99285649784\ldots$ for $88\le J\le117$. In the reversed ambient orientation the first coefficient applies to $22\le J\le58$. The switches coincide once the prefix reaches full strength.
+
+### Matched chords at the full-panel switch
+
+Use $T,D$ for terminal and larger-root split. At the full switch, take each branch at its full-panel optimal physical phase $\phi_i=y_i s+O(s^2)$. Let $M_i=a_*y_i^2$ be its angular improvement coefficient from the [sixth-order calculation](#ou-rh-thin-native-primitive-common-roll-sixth). Write $\Delta f=f_D-f_T$ for differences at this switch, $U=\sqrt{t_*(1-4t_*)}$, and $U'=U'(t_*)$.
+
+The two exact matched cheap-chord ratios have a common first correction, so $\Delta t=O(s^2)$ and $\Delta\tau=O(s^4)$. The equality of the full optimized radii implies $\Delta h=O(s^4)$: their balanced radius has derivative $\sqrt2+O(s)$ in the transverse separation $h$, bounded derivative in its corner offset, and the same target axial term $z$. To order $s^3$, the separation difference is
+$$
+\Delta h=-U's\,\Delta t+\frac{M_D-M_T}{\sqrt2}s^3+O(s^4).
+$$
+Indeed the phase contributes $a_*y_i^2s^3$ to the leading $\sqrt2 h$ term. The scalar-square gap has derivative $-2UU's^2+O(s^3)$ in the matched chord ratio. Consequently
+$$
+\Delta\tau=-\sqrt2\,U(M_D-M_T)s^4+O(s^5).
+$$
+
+### Prefix comparison at the same tilt
+
+Write $E_F,E_J$ for the full and forward-prefix radii, $m=m_J$ for the signed corner level, and $I_J=1$ only when $m=1/2$. Let $g_0=1/2-U$, $z_0=k/4$, $\tau_0=1/4-U^2$, and
+$$
+A_{88}=\frac{\sqrt2\,U(z_0+\tau_0/2)}{2g_0}.
+$$
+For a real-factor plateau, the difference between the two branches' full-minus-prefix losses is $(1-m)\Delta\tau+O(s^5)$. The derivative of the balanced radius in its corner offset is $1+O(s)$, and the two separations differ by $O(s^4)$.
+
+For the intermediate plateau, compare the row-88 even half-gaps at their balanced angles. Through $s^4$ the terms arising from $cL_c z$ and the axial-square term are common to the two branches: the target is the same, $L_c=R_c+O(s^3)$, and $c=\sqrt2+O(s^2)$. The term proportional to $a^2\tau$ also has the same coefficient, since $a/s\to(z_0+\tau_0/2)/g_0$. The remaining dependence on the branch comes from $\tau/2$ and the sign in the common perpendicular component. Choosing the better of the two axes lowers the row-88 radius by $A_{88}|y_i|s^4$ at that order. Thus
+$$
+\Delta(E_F-E_J)
+=(1-m)\Delta\tau+I_J A_{88}(|y_D|-|y_T|)s^4+O(s^5).
+$$
+It suffices to evaluate this at the full-panel optimal phases. The prefix loss has derivative $O(s^4)$ in the rescaled phase, and the full-panel phase Hessian is of order $s^3$ and positive. Reoptimizing the phase changes the prefix value from this evaluation by $O(s^5)$.
+
+Let $q=\sqrt2\,U'B/L_0'(t_*)>0$ be the fourth-order slope magnitude from the [shared-roll crossover](#ou-rh-thin-native-primitive-common-roll-switch). The derivative of the split-minus-terminal prefix radius in $\sigma$ is $-q s^2+O(s^3)$ near the full switch. At $\sigma_F$ the full difference is zero, so the root displacement is given by
+$$
+d_J=\frac{(1-m)\sqrt2\,U(M_D-M_T)-I_J A_{88}(|y_D|-|y_T|)}{q}.
+$$
+Outward arithmetic encloses the first value in $(0.037828958872,0.037828958875)$ and the intermediate value in $(-0.99285649785,-0.99285649783)$. Direct replay solves both exact matched-length equations at the same tilt $\sigma_0+\eta s$, the known approximation to $\sigma_F$, and measures the differences of the archived forward losses. The $O(s^2)$ approximation in tilt affects these coefficient measurements only beyond the order being tested.
+
+## Absolute fourth-order tilt displacement of the full shared-roll switch {#ou-rh-thin-native-primitive-common-roll-full-switch}
+
+Keep the symmetric continuous target, exact reset clock, exact matched proper time, and one shared detector roll. With $s=x_0^2$, the full-panel switch has the expansion
+$$
+\sigma_F(x_0)=\sigma_0+\eta_1 s+\eta_2 s^2+O(s^3),
+\qquad -18708.92536424166<\eta_2<-18708.92536424163 .
+$$
+Here $\sigma_0=15.05074633486828\ldots$ and $\eta_1=-277.41311099707857\ldots$ are the [preceding terms](#ou-rh-thin-native-primitive-common-roll-sixth). In the first and intermediate incomplete forward plateaus, the [relative displacements](#ou-rh-thin-native-primitive-common-roll-prefix-switch) give absolute $s^2$ coefficients $-18708.88753528277171\ldots$ and $-18709.91822073948512\ldots$.
+
+### Lengths through the seventh order in span
+
+Evaluate both physical mountings at $\sigma=\sigma_0+\eta_1s$ with azimuth $\phi_i=y_i s$, where $y_i$ is the leading optimal phase of branch $i=T,D$. The exact optimizer differs by $O(s^2)$ in phase. The radius has angular Hessian of order $s$ and is stationary at the optimizer, so fixing this leading phase changes the optimized value by $O(s^5)$ and preserves the coefficient of $s^4$.
+
+For a normalized squared chord $w$, the normalized angle square is
+$$
+\frac{\theta^2}{s}=4w+\frac43 sw^2+\frac{32}{45}s^2w^3+\frac{16}{35}s^3w^4+O(s^4).
+$$
+Use the sine-interpolation inverse-Gauss length formula of the [fixed-chord calculation](#ou-rh-thin-native-primitive-slack-switch-finite). Expanding its normalized integrand through $s^3$ gives polynomial coefficients of degree at most six in the arc parameter. The coefficient of $s^j$ in the normalized height has degree at most $2j+1$, its derivative degree at most $2j$, and the leading squared integrand is constant and positive. The closed seven-node rule on $0,1/6,\ldots,1$ with weights $(41,216,27,272,27,216,41)/840$ integrates the relevant coefficients exactly.
+
+For the split path, retain the signed transverse projections from the quartic chart. Its normalized chord between the off-plane midpoints is $1-r-2a$, with $a=1-t-d$. The reflected transverse height contribution after the physical rotation is
+$$
+\sigma s\big(P_{\rm normal}\cos\phi_D-P_{\rm radial}\sin\phi_D\big).
+$$
+The surviving midpoint contribution is $-\sigma s P_M\sin\phi_D$. The corresponding terminal midpoint uses the same formula with its terminal phase. Only the first two derivatives of $r(s)$ enter the normalized length through $s^3$, since the projected transverse heights carry the factor $s$. Successive coefficients of the simple split quartic determine those derivatives.
+
+Only the first two nonconstant terms of the target length divided by $x_0$ are needed. The outer overlaps are equal, and exact clock gives their square as $(1-2s)/(1-k^2s^3/2)$. The target outer normalized chord is therefore $1/2+s/4+(1/4-k^2/8)s^2+O(s^3)$. With $\chi=\sqrt{1-\sigma^2s^2}$, its two normalized interior heights through $s^2$ are $\chi(1-s/2-5s^2/8)\pm\sigma k s^2/2$. The central arc contributes $k\mu s-ks^2/4+O(s^3)$ to normalized length, where $\mu=1/\sqrt2-1/2$. Apply the arc integration to the two outer chords to obtain the target coefficients.
+
+### Chord displacements and the full radius
+
+Let $F_i(s,t)$ be the normalized length with the above tilt and phase, suppressing those two fixed arguments, and let $L_0(t)$ be its common leading term. Put $\lambda=L_0'(t_*)$. The terminal length equation determines $t_T=t_*+\zeta s+\xi s^2+O(s^3)$. Write $d_j$ for the coefficient of $s^j$ in $F_D(s,t_T)-F_T(s,t_T)$. The unknown cubic coefficient of $t_T$ drops out, because both lengths have the same leading function $L_0(t)$.
+
+The true chord difference has the expansion $t_D-t_T=\delta_2s^2+\delta_3s^3+O(s^4)$, with
+$$
+\delta_2=-d_2/\lambda,\qquad
+\delta_3=-(d_3+\lambda_1\delta_2)/\lambda ,
+$$
+where $\lambda_1$ is the coefficient of $s$ in $\partial_tF_D(s,t_T)$. For the planar terminal cubic $J_T(t)$ and the leading switch function $\sigma_0(t)=G(t)/B(t)$, one has $\lambda_1=L_0''(t_*)\zeta+J_T'(t_*)+B(t_*)\sigma_0'(t_*)$. This follows by differentiating the aligned split-minus-terminal cubic $G(t)-\sigma B(t)$ at $\sigma_0(t_*)$.
+
+For a surviving native triangle let $p,q,c$ denote its three overlaps, $G_3$ its Gram matrix, and $S=1+p+q+c$. Its spherical triangle transport gives the exact squared Spin-vector length $v^2=\det G_3/(S^2+\det G_3)$. This is the half-angle identity $\tan(\Omega/2)=\sqrt{\det G_3}/S$ for its spherical excess. The normalized weighted transverse radius is $N=\sqrt{v^2(1-v^2)}/s$. For $p=1-2st$, $q=1-2sd$, and $c=1-2s$, compute $\det G_3/s^2$ directly as $16t(1-s)(1-st)-4(1+t-d-2st)^2$.
+
+Write $D_2,D_3$ for the coefficients of $s^2,s^3$ in $N_D-N_T$. The target normalized weighted transverse radius is $C=1/2+s/2+O(s^2)$, and both native radii have the same constant and linear coefficients. Let $K_1$ be the coefficient of $s$ in $CN_T/[2(C-N_T)]$. Expanding the transverse separation gives the cubic coefficient of $(h_D-h_T)/s$ as $-D_3+K_1(y_D^2-y_T^2)$. The preceding switch coefficient cancels the quadratic separation coefficient. Target terms in the difference of scalar-square gaps cancel, and the coefficient of $s^3$ in $(\tau_D-\tau_T)/s$ is $-2UD_2$.
+
+In the full balanced radius $z+\tau+\sqrt{2h^2-(z+\tau)^2}$, the common axial term cancels and the derivatives in $h,z+\tau$ tend to $\sqrt2,1$. The eighth-order coefficient of the split-minus-terminal radius at the truncated switch is therefore
+$$
+C_8=\sqrt2[-D_3+K_1(y_D^2-y_T^2)]-2UD_2 .
+$$
+Dividing by the positive fourth-order switch-slope magnitude yields $\eta_2$. The replay encloses each coefficient and directly solves the two exact matched-length equations at a common truncated tilt on two positive spans.

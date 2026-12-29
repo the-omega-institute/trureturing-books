@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0f72ff4e91390241895e29991fa8804dfaf78cfa",
-  "pinned_at": "2026-12-29T14:03:22Z",
+  "commit": "35e3ab37774d1de86b803ac7e8a3c7690af1eadb",
+  "pinned_at": "2026-12-29T17:40:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17637,6 +17637,19 @@
       "statement_id": "sha256:342a2e00e8cf8c5a2b3dae6256bcfad9149da9ac2e04e1f86f8de13ad9dfceb6",
       "line": 190,
       "signature": "theorem refutes_cutoff_through_five : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffSix.six_axis_cutoff_six": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffSix",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisCutoffSix.six_axis_cutoff_six",
+      "kind": "theorem",
+      "statement_id": "sha256:a2c2e16e17692ff76d55b0cff4d1ba07b28d63fc89f1236d45f17610f2262c89",
+      "line": 853,
+      "signature": "theorem six_axis_cutoff_six : PhysicalCutoff 6 6",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -37150,7 +37163,7 @@
       "module": "D5/S3/Observer/Separation/BooleanBlockTeacher",
       "name": "D5.S3.Observer.Separation.BooleanBlockTeacher.hint_thresholds",
       "kind": "theorem",
-      "statement_id": "sha256:b5e543d77d106adf93fd5b1903993aae6fc54f50968ecb91e3f030bc3cfb07c3",
+      "statement_id": "sha256:2fd8cebaed445f32678e60f37be82a95cd47646342f8254c8a4e5177156dad10",
       "line": 372,
       "signature": "theorem hint_thresholds [Nonempty J] (hsize : ∀ i, 2 ≤ Fintype.card (X i)) (k : ℕ) : (HintFeasible (X",
       "axioms": [
@@ -37163,7 +37176,7 @@
       "module": "D5/S3/Observer/Separation/BooleanBlockTeacher",
       "name": "D5.S3.Observer.Separation.BooleanBlockTeacher.shortest_correction",
       "kind": "theorem",
-      "statement_id": "sha256:b5e543d77d106adf93fd5b1903993aae6fc54f50968ecb91e3f030bc3cfb07c3",
+      "statement_id": "sha256:2fd8cebaed445f32678e60f37be82a95cd47646342f8254c8a4e5177156dad10",
       "line": 465,
       "signature": "theorem shortest_correction (s : Tables I X J) (f : Realized X (J → Bool)) : ∃ t : Tables I X J, t.predict = f.val ∧ (∀ (state : ℕ → Tables I X J) (n : ℕ), state 0 = s → (state n).predict = f.val → rowDistance s t ≤ pathCost state n) ∧ ∀ (schedule : ℕ → ∀ i, X i), (∀ x N, (∀ n ≥ N, (run t s schedule n).predict x ≠ f.val x) → ∃ n ≥ N, schedule n = x) → ∃ n, (run t s schedule n).predict = f.val ∧ pathCost (run t s schedule) n = rowDistance s t",
       "axioms": [
