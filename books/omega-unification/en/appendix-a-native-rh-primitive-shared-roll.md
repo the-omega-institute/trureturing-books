@@ -414,3 +414,45 @@ $$
 Indeed the sign-changing even cross term at fixed angle is $a p(c h+z)$, with $a=(z_0+\tau_0/2)s/g_0+O(s^2)$ and $c h=\sqrt2\,g_0s+O(s^2)$. Rebalancing transfers a change in the corner half-gap to the radius with derivative $1+O(s)$. Near the switch, both choices have the same leading optimum $y$, so phase reoptimization on either axis only changes the displayed gap from order $s^5$ onward. The terminal repeat chooses the second axis as larger and the split repeat chooses the first.
 
 The replay checks the row-88 factor identity and both finite address histories. It solves the exact length on opposite sides of the switch with nonzero physical phase, balances the actual archived rows, and verifies the loss through order $s^3$ and the axis distinction at order $s^4$.
+
+## First prefix-dependent displacement of the shared-roll switch {#ou-rh-thin-native-primitive-common-roll-prefix-switch}
+
+Let $\sigma_F(x_0)$ be the exact shared-roll, matched-proper-time switch for the full raw panel, and $\sigma_J(x_0)$ the switch for the forward prefix ending at $J\ge22$. Write $s=x_0^2$. The [common finite-span correction](#ou-rh-thin-native-primitive-common-roll-prefix-loss) is the term of order $s$ in both switches. Their first difference has order $s^2$:
+$$
+\sigma_J(x_0)-\sigma_F(x_0)=d_J x_0^4+O(x_0^6).
+$$
+In the stated RH orientation, $d_J=0.037828958873\ldots$ for $22\le J\le87$ and $d_J=-0.99285649784\ldots$ for $88\le J\le117$. In the reversed ambient orientation the first coefficient applies to $22\le J\le58$. The switches coincide once the prefix reaches full strength.
+
+### Matched chords at the full-panel switch
+
+Use $T,D$ for terminal and larger-root split. At the full switch, take each branch at its full-panel optimal physical phase $\phi_i=y_i s+O(s^2)$. Let $M_i=a_*y_i^2$ be its angular improvement coefficient from the [sixth-order calculation](#ou-rh-thin-native-primitive-common-roll-sixth). Write $\Delta f=f_D-f_T$ for differences at this switch, $U=\sqrt{t_*(1-4t_*)}$, and $U'=U'(t_*)$.
+
+The two exact matched cheap-chord ratios have a common first correction, so $\Delta t=O(s^2)$ and $\Delta\tau=O(s^4)$. The equality of the full optimized radii implies $\Delta h=O(s^4)$: their balanced radius has derivative $\sqrt2+O(s)$ in the transverse separation $h$, bounded derivative in its corner offset, and the same target axial term $z$. To order $s^3$, the separation difference is
+$$
+\Delta h=-U's\,\Delta t+\frac{M_D-M_T}{\sqrt2}s^3+O(s^4).
+$$
+Indeed the phase contributes $a_*y_i^2s^3$ to the leading $\sqrt2 h$ term. The scalar-square gap has derivative $-2UU's^2+O(s^3)$ in the matched chord ratio. Consequently
+$$
+\Delta\tau=-\sqrt2\,U(M_D-M_T)s^4+O(s^5).
+$$
+
+### Prefix comparison at the same tilt
+
+Write $E_F,E_J$ for the full and forward-prefix radii, $m=m_J$ for the signed corner level, and $I_J=1$ only when $m=1/2$. Let $g_0=1/2-U$, $z_0=k/4$, $\tau_0=1/4-U^2$, and
+$$
+A_{88}=\frac{\sqrt2\,U(z_0+\tau_0/2)}{2g_0}.
+$$
+For a real-factor plateau, the difference between the two branches' full-minus-prefix losses is $(1-m)\Delta\tau+O(s^5)$. The derivative of the balanced radius in its corner offset is $1+O(s)$, and the two separations differ by $O(s^4)$.
+
+For the intermediate plateau, compare the row-88 even half-gaps at their balanced angles. Through $s^4$ the terms arising from $cL_c z$ and the axial-square term are common to the two branches: the target is the same, $L_c=R_c+O(s^3)$, and $c=\sqrt2+O(s^2)$. The term proportional to $a^2\tau$ also has the same coefficient, since $a/s\to(z_0+\tau_0/2)/g_0$. The remaining dependence on the branch comes from $\tau/2$ and the sign in the common perpendicular component. Choosing the better of the two axes lowers the row-88 radius by $A_{88}|y_i|s^4$ at that order. Thus
+$$
+\Delta(E_F-E_J)
+=(1-m)\Delta\tau+I_J A_{88}(|y_D|-|y_T|)s^4+O(s^5).
+$$
+It suffices to evaluate this at the full-panel optimal phases. The prefix loss has derivative $O(s^4)$ in the rescaled phase, and the full-panel phase Hessian is of order $s^3$ and positive. Reoptimizing the phase changes the prefix value from this evaluation by $O(s^5)$.
+
+Let $q=\sqrt2\,U'B/L_0'(t_*)>0$ be the fourth-order slope magnitude from the [shared-roll crossover](#ou-rh-thin-native-primitive-common-roll-switch). The derivative of the split-minus-terminal prefix radius in $\sigma$ is $-q s^2+O(s^3)$ near the full switch. At $\sigma_F$ the full difference is zero, so the root displacement is given by
+$$
+d_J=\frac{(1-m)\sqrt2\,U(M_D-M_T)-I_J A_{88}(|y_D|-|y_T|)}{q}.
+$$
+Outward arithmetic encloses the first value in $(0.037828958872,0.037828958875)$ and the intermediate value in $(-0.99285649785,-0.99285649783)$. Direct replay solves both exact matched-length equations at the same tilt $\sigma_0+\eta s$, the known approximation to $\sigma_F$, and measures the differences of the archived forward losses. The $O(s^2)$ approximation in tilt affects these coefficient measurements only beyond the order being tested.
