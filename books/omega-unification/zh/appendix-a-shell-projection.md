@@ -749,6 +749,10 @@ $$
 
 固定已知的输入四元数 $q$。每次实验重新抽取 $d\ge1$ 道独立均匀的双侧卦门，只记录 $\kappa=\operatorname{Re}(a q\bar b)^2$。在四面体群 $T=2T/\{\pm1\}$ 中，八个射影卦旋子组成 $T\setminus V$，其中 $V$ 由四条坐标轴线组成。记 $t,v$ 为 $T,V$ 上的均匀测度。单侧一步的分布是 $g=(3t-v)/2$。由于两侧独立且取逆保持 $g$，相对旋子 $\bar a b$ 的分布为 $g^{*2d}=t+4^{-d}(v-t)$。所以每个正门深给出同一个角坐标可达集。 [四面体卷积与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286880045)
 
+::: {.theorem #thm-ou-native-word-class-expectation title="实际门词的射影类与双侧期望" lean="D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords.wordRotor_classified,D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords.uniform_word_class_law,D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords.uniform_bilateral_word_expectation"}
+对正门深 $d$，独立均匀三爻标签的每个门词权重为 $8^{-d}$。按顺序合成四元数旋子（最新门最后作用），所得旋子等于其射影类代表至多差一个符号。记从八个三爻射影类的初始均匀分布再作 $d-1$ 次均匀乘法转移所得的单侧类分布为 $p$，对任意类 $j$，所有落入 $j$ 的门词权重之和为 $p(j)$。对两侧类的任意实函数 $f$，两侧独立抽取门词所得期望为 $\sum_{j,k}p(j)p(k)f(j,k)$。
+:::
+
 在角坐标 $x$ 处，记 $A_x$ 为坐标轴线数，$H_x$ 为半单位旋子线数。一步与两步角坐标分布的总变差为 $\sum_x|2A_x-H_x|/128$，至多 $1/8$。两类线在角坐标上互不相交时取等。两种分布恰在所有 $x$ 都有 $H_x=2A_x$ 时相同。比较最大绝对配对值，输入的最大绝对坐标必须等于其余三个之和。这时半单位配对含零，故输入至少一项为零。反过来，正比于 $(b+c,b,c,0)$ 且 $b,c\ge0$ 的输入，每个轴线绝对配对值都在半单位线中复制两次。允许符号及坐标置换后，这正是所有正门深给出相同角分布的输入。 [配对计数与充要条件](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286880045)
 
 对有理单位输入，总变差介于 $1/16$ 和 $1/8$，两端皆可达到。最简整数坐标的分母为奇数时，恰有一个奇数分子，轴线配对为整数而半单位配对为半整数，所以两类角坐标互不相交。分母为偶数时所有分子都为奇数，四条半单位线的配对分子为偶数，无法与任一轴线配对重合。这四条就使总变差至少为 $1/16$，有理单位输入 $(1,1,1,1)/2$ 达到此值。 [奇偶性证明与有理见证](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286880045)

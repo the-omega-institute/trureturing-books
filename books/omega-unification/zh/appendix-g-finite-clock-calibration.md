@@ -701,11 +701,19 @@ $$
 
 **同一钟位方向会遮去哪些完整素数门字？** `MODEL` 固定初始旋子 $1$、有向 Hopf 轴 $i$ 和整数 $n\ge1$。在固定标架使用六个门 $1\pm2i,1\pm2j,1\pm2k$ 的既约积 $A=g_1\cdots g_n$，相邻字母不得互为共轭。其模方为 $5^n$，观测为 $H(A)=Ai\bar A/5^n$。按此乘积约定，最右字母先作用于轴。这里固定起点 $i$；前述最短路线模型允许免费选择六个轴端之一。
 
+::: {.theorem #thm-ou-reduced-word-matrix-denominator title="完整既约门词转动矩阵的精确分母" lean="D5/S3/Quantum/AURICOmega/Hurwitz/WordRotationDenominator.scaled_rotation_rank_one,D5/S3/Quantum/AURICOmega/Hurwitz/WordRotationDenominator.reduced_iff_exact_denominator"}
+对六个模方五字母组成的长度 $n$ 的词 $w$，完整转动矩阵是分母为 $5^n$ 的整数矩阵。对非空词，其缩放分子模五等于首字母列、末字母行以及相邻接合标量之积的乘积；接合标量之积非零，当且仅当 $w$ 既约。词既约当且仅当对每个自然数乘子 $d$，完整转动矩阵乘以 $d$ 为整矩阵恰在 $5^n\mid d$ 时成立。这里讨论完整转动矩阵，而非单一输出方向的分母。
+:::
+
 `ARGUED` 长度恰为 $n$ 的 $M=6\cdot5^{n-1}$ 个字给出恰好 $5^n$ 个方向。其中 $5^{n-1}$ 个方向各有两个字，其余 $4\cdot5^{n-1}$ 个方向各有一个。去掉 $i$ 轴上的极大尾段，写成 $A=P(1\pm2i)^r$，允许 $r=0$。由既约性尾段只有一种符号，且固定 $i$。若 $P$ 的长度 $d$ 为正，其最右字母不在 $i$ 轴上，先把 $i$ 送到最小分母五。随后每步使分母指数增加一：当前方向的唯一降阶门恰好撤销前一步，而既约性排除这一门。因此观测方向的最小分母为 $5^d$，沿唯一降阶路线反推可恢复 $P$。已知总长给出 $r=n-d$，方向 $i$ 对应空前缀。[唯一分母降阶](#mirror-arc-prime-gate-exact-denominator-depth)
 
 $d=n$ 时，从非轴向的最右字母开始计数，前缀有 $4\cdot5^{n-1}$ 个，每个方向仅有一个字。$d<n$ 时每个前缀可接两种尾段符号；不同前缀的方向由降阶唯一性区分。包括空前缀在内，双字纤维恰有 $1+\sum_{d=1}^{n-1}4\cdot5^{d-1}=5^{n-1}$ 个。这也列尽了全部碰撞。在均匀字分布下，三分之一的字属于双字纤维，仅凭方向辨识的最优成功概率为 $5^n/M=5/6$。
 
 对每个双字纤维，同一个固定的 $\Omega$-FRACTRAN 整除判据就能区分两字。令 $B(A)=1$ 当且仅当 $A(1-2i)/5$ 的四个坐标均为整数，否则令 $B(A)=0$。若 $A=(a,b,c,d)$，所测四个分子明确为 $(a+2b,\ b-2a,\ c-2d,\ d+2c)$.
+
+::: {.theorem #thm-ou-reduced-word-integrality-pop title="既约词末字母精确整除守卫" lean="D5/S3/Quantum/AURICOmega/Hurwitz/ReducedWordPop.pop_iff_last_letter,D5/S3/Quantum/AURICOmega/Hurwitz/ReducedWordPop.exactly_one_pop_enabled"}
+设 $w$ 为上述六个字母的既约词，$A$ 为其整数四元数积。对字母 $g$ 和整数四元数 $Q$，$A\bar g=5Q$ 当且仅当 $w=vg$ 且词 $v$ 的积为 $Q$。所以任意非空既约词的六个除五弹栈守卫中恰有一个启用。
+:::
 
 末字母为 $1+2i$ 时，$A(1-2i)=5g_1\cdots g_{n-1}$。更一般地，模五时 $A$ 在右边湮灭的六个字母中，唯一一个是末字母的共轭。既约字的四个坐标不会同时被五整除，故 $A$ 模五非零。任意两个不同字母之差的模方为 $8$ 或 $16$，所以模五可逆。若 $A$ 同时湮灭两个字母，它也湮灭两者之差，必为零，矛盾。因此 $B(A)=1$ 恰当且仅当末字母为 $1+2i$。双字纤维的两种尾段符号遂由此一位区分，单字纤维由方向确定，故已知 $n$ 时 $(H(A),B(A))$ 对完整字单射。判据输入是控制记录另外保留的精确整数四元数 $A$；仅凭 Hopf 方向不能恢复该输入。这里把[既约字的五本原性](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch14-adelic-closure-and-hurwitz-primes.md#L166)与[整数四元数门的语义](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md#L171)用于这项书面推导。
 
