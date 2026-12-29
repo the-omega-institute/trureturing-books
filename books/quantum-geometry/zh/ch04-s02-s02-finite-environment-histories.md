@@ -3,6 +3,22 @@
 
 > 漏出去的振幅不回来，不是因为它消失了，而是因为迎面来的环境永远是新的。
 
+有限历史可以读成有限个谱频率的和。这里有一个有用的代数事实：即使权重是复数，这种和也满足递推式。
+
+::: {.lemma #lem-finite-prony-annihilation title="有限谱矩的消去递推式" lean="D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_moment_linear_recurrence"}
+设节点 $\omega_\ell$ 和权重 $\alpha_\ell$ 取值于一个域，以 $\ell=1,\ldots,K$ 编号，并令 $f_n=\sum_\ell\alpha_\ell\omega_\ell^n$（$n\ge0$）。记 $q(X)=\prod_\ell(X-\omega_\ell)$，其系数为 $q_j$。则任意 $n\ge0$ 均有
+
+$$
+\sum_{j\in\operatorname{supp}q}q_j f_{n+j}=0,
+$$
+
+其中 $\operatorname{supp}q$ 是非零系数下标的有限集合。不要求节点互异，也不要求权重为正。
+:::
+
+::: proof
+交换系数下标与节点的两重有限求和。每一项都含有 $q(\omega_\ell)=0$，故总和为零。完整证明由 Lean 内核检查。
+:::
+
 ::: {.remark #rem-arbitrary-density-prefix title="任意初始环境密度的精确前缀界（手工应用推导）"}
 **手工应用推导，未在本书形式化。** 全时间回返并不排除有限窗口；但若两个纯态始终不动、它们之间的相干严格按等比数列衰减，窗口长度也会受到固定环境维数的限制。以下沿用[源理论卷 §§9–10，Theorem 10.1 的证明](https://github.com/the-omega-institute/trureturing/blob/3476ce98dd3c4326181683b37fc2ddad3e33a743/docs/develop/theory/RECURSIVE_RELATIONAL_OBSERVATION_MINIMAL_RECORD_DILATIONS.md#L980-L1058)。源定理针对平衡十维信道：它在固定坐标变换中找到正交态 $h_+,h_-$，验证两个纯投影不变、相干乘子为 $\lambda=1-4p$ 且 $|\lambda|<1$，再作分支历史与有限 Prony 消去。这里以 $a,b$ 对应 $h_+,h_-$，将同一段证明用于满足相同二态条件的模型；下述通用二态表述是应用整理，源定理本身仍是该十维信道的结论。
 
@@ -99,7 +115,7 @@ $$
 q(z)=\prod_{\ell=1}^K(z-\omega_\ell)=\sum_{j=0}^K q_jz^j.
 $$
 
-逐项代入即得 $\sum_{j=0}^Kq_jf_j=\sum_\ell\alpha_\ell q(\omega_\ell)=0$，不需要权重为正。若 $N\ge K$，窗口内的等比值便给出 $q(\lambda)=0$；但 $q$ 的根全在单位圆上，而 $|\lambda|<1$，矛盾。因此 $N<K\le d^2$，也就是 $N+1\le d^2$。零与负的 $\lambda$ 均包含在内：第零幂始终为 $1$；在 $\lambda=0$ 时，$q(0)=(-1)^K\prod_\ell\omega_\ell\ne0$。端点 $\lambda=\pm1$ 不满足严格收缩条件，这个矛盾在那里不成立。
+在 [@lem-finite-prony-annihilation] 中取 $n=0$，以零项补齐系数支撑，得到 $\sum_{j=0}^Kq_jf_j=0$，不需要权重为正。若 $N\ge K$，窗口内的等比值便给出 $q(\lambda)=0$；但 $q$ 的根全在单位圆上，而 $|\lambda|<1$，矛盾。因此 $N<K\le d^2$，也就是 $N+1\le d^2$。零与负的 $\lambda$ 均包含在内：第零幂始终为 $1$；在 $\lambda=0$ 时，$q(0)=(-1)^K\prod_\ell\omega_\ell\ne0$。端点 $\lambda=\pm1$ 不满足严格收缩条件，这个矛盾在那里不成立。
 
 对单比特去相位取 $m=2,a=e_0,b=e_1$，对角纯态保持不动、副对角元乘以 $\lambda^n$，恰好满足以上条件。因此 $d=2$ 时 $N\le3$，任意初始环境密度都不能支持一直到第四步的精确共同前缀。这只是所述自主模型的必要界；四步窗口的三能级可达性另见 [@rem-four-step-qutrit]，界被取到的参数见 [@rem-general-density-saturated-window]。该必要界本身不提供一般窗口的精确最小环境维数、一般可达性、近似误差界或任意谱矩数据的物理实现，也不把该条件结论当作普遍物理定律。未受干预的边缘信道恒等式同样不确定保留环境的完整联合态历史或带中间干预的过程张量。上述通用应用的形式化状态仍未核定，不能因其组成结果已有验证而将它称为 Lean 已验证。
 :::
