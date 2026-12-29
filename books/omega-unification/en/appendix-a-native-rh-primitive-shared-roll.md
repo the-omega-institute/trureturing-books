@@ -212,3 +212,51 @@ The three coefficients through $s^2$ can be integrated by the five-node weights 
 For $\sigma$ near $\sigma_0>0$, each route has a unique leading minimizing direction on the transverse circle, with positive angular second derivative after dividing the mounting-dependent part of the normalized length by $s$. Analytic continuation and the strict minimum on the compact circle give a unique nearby minimizing direction for short spans. Its $O(s)$ displacement leaves the $s^2$ coefficient of normalized length unchanged, by stationarity of the coefficient of $s$.
 
 The replay evaluates the difference $J_5$ of the two $s^2$ coefficients at $\sigma_0$ with outward intervals, obtaining $J_5=-82.279021895\ldots$. After division of the length difference by $x^3$, its derivative in $\sigma$ at $s=0$ is $-2U(D_{\rm split}-D_{\rm term})<0$. The implicit function theorem now gives the stated switch, with $\eta=J_5/[2U(D_{\rm split}-D_{\rm term})]$. Direct inverse-Gauss length evaluations at $x=2^{-7}$ and $2^{-9}$ independently check the sign and scale of this correction.
+
+## Height-tilt switch at exact matched proper time {#ou-rh-thin-native-primitive-slack-switch-matched}
+
+In the symmetric continuous exact-clock model, let $x=x_0$ and let the height-axis tilt have magnitude $\sigma x^2$. Each nearby primitive candidate now adjusts its cheap squared-chord ratio to match the model's exact constant-speed proper time. Among the leading primitive classes, the terminal repeat has the largest matched cheap-chord ratio immediately below the switch, and the larger-root split repeat has it immediately above. The switch has the expansion
+$$
+\sigma_{\rm match}(x)=16.63319047298\ldots+\eta_{\rm match}x^2+O(x^4),
+\qquad -15988.037141<\eta_{\rm match}<-15988.037137 .
+$$
+
+### The exact length branches
+
+Put $s=x^2$. Write $F_T(s,t,\sigma)$ and $F_D(s,t,\sigma)$ for the mounting-minimized inverse-Gauss lengths divided by $x$ of the terminal and larger-root split repeats. Their common leading term $L_0(t)$ has $L_0'(t_*)>11$. Write $F_C(s,\sigma)$ for the continuous target length divided by $x$.
+
+The target has midpoint spatial coordinates $(0,x(1+c(s)s),\pm kx^3/2)$, where $k$ is the continuous repair stretch. Their common scalar coordinate makes both midpoints unit. Dividing the target's clock residual by $s^2$ gives the leading equation $1-2c=0$, with derivative $-2$. Consequently $c(s)$ is analytic near $s=0$. The normalized outer lengths are analytic there, and the central length divided by $x$ is $s$ times an analytic function because its angle starts at order $x^3$ with positive coefficient. The target and both primitive branches have equal leading length at $t_*$.
+
+The common leading slopes of the two target outer arcs cause any equal leading transverse height shift at the two midpoints to cancel in the cubic length coefficient. The height-axis tilt contributes to this coefficient only through those shifts. Thus the target's cubic coefficient remains
+$$
+J_C=\frac{2\mu^2}{3\ell_b}-S_b+\frac83F_b+\mu k
+$$
+with $(w_b,v_b)=(1/2,1/2)$ and the arc quantities from the [fourth-order primitive radius comparison](#ou-rh-thin-native-primitive-finite-span).
+
+The two equations $F_T=F_C$ and $F_D=F_C$ each define a unique local analytic cheap-chord ratio $t_i(s,\sigma)$. In particular $t_T(0,\sigma)=t_*$ and, at the limiting tilt $\sigma_0$, the terminal root has expansion
+$$
+t_T(s,\sigma_0)=t_*+\zeta s+O(s^2),
+\qquad
+\zeta=\frac{J_C-J_T(t_*,\sigma_0)}{L_0'(t_*)}
+=0.067751149078\ldots .
+$$
+Here $J_T$ is the coefficient of $s$ in $F_T$. The denominator is common to both equations, since the tilt vanishes at leading order.
+
+### The moving-chord correction
+
+Let $\Sigma(s,t)$ be the local tilt solving $F_D=F_T$ at a common $t$, as in the [fixed-chord switch](#ou-rh-thin-native-primitive-slack-switch-finite). The derivative of $(F_D-F_T)/s$ in $\sigma$ at the limiting crossing is strictly negative. Both ratios agree exactly when $\sigma=\Sigma(s,t_T(s,\sigma))$. Since $t_T(0,\sigma)$ is constant, implicit differentiation gives
+$$
+\eta_{\rm match}
+=\partial_s\Sigma(0,t_*)+\partial_t\Sigma(0,t_*)\,\zeta .
+$$
+The first term is the fixed-chord coefficient. To evaluate the second, differentiate the simple quartic root in $t$ and substitute in $\Sigma(0,t)=(-A-D)/(2U(D_{\rm split}-D_{\rm term}))$. Outward evaluation gives $\partial_t\Sigma(0,t_*)=-32846.150955\ldots$ and certifies the displayed interval for $\eta_{\rm match}$.
+
+For $\sigma$ below the switch, evaluating the split length at the terminal's matched ratio gives a positive length residual. The split length is strictly increasing in $t$ near $t_*$, so its matched ratio is smaller. The sign reverses above the switch.
+
+### Remaining leading classes
+
+At the limiting crossover the smaller split root has weaker mounting gain. Indeed $D_{\rm split}$ is strictly increasing in the quartic root since $S_d>S_a>0$. The cubic length disadvantage of the smaller root is greater than $0.0107$. On physical reversal the split mounting form changes sign and keeps its norm. The planar cubic disadvantage of the reversed order is $D-A>0.0862$. Moving all cheap traversals to the initial side keeps the terminal mounting benefit and gives cubic disadvantage $-3A-D>0.2851$. These positive margins persist near the switch, and each gives a smaller exact matched cheap ratio.
+
+On every bounded interval $0\le\sigma\le B$ with $B>\sigma_0$, exactly one transition occurs among these classes for sufficiently small positive $x$. The two order-reversal disadvantages are independent of $\sigma$ at cubic order. The smaller split root trails the larger one for every $\sigma>0$, and at $\sigma=0$ both split roots trail the terminal repeat. Away from a neighborhood of $\sigma_0$, the leading winning cubic difference therefore has a strict uniform gap on the compact parameter set. The length expansion is uniform over the compact mounting circle and the bounded tilt interval. The local analytic switch supplies the ordering in the remaining neighborhood.
+
+At two short positive spans, the replay solves the exact terminal length equation and evaluates the split residual at its root, using the same exact reset clock. The directly recovered normalized shift approaches the outward coefficient from the length expansion.
