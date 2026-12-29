@@ -690,3 +690,39 @@ $$
 z_o=\frac{k-\sqrt{k^2-1}}4.
 $$
 For each competing pair near the winning chart, differentiate $q+\sqrt{2g^2-q^2}$ in $q$ from $z$ to $z+\tau$. The limits $g/(x_0\beta)\to1/2$, $z/(x_0\beta)\to z_o$ and $\tau/(x_0^3\beta)\to1/2$ give this coefficient uniformly along minimizing sequences for either convention. Evaluating at odd and raw minimizers bounds the difference of the two infima from above and below by this same first correction.
+
+## The first raw correction across the matched-time forward prefixes {#ou-rh-thin-native-isoproper-forward-correction}
+
+Retain the matched constant-speed proper time, the exact reset clock and independent observation rolls. Let $E_J$ be the optimized forward-only raw radius through zero $J$, and let $E_{\rm odd}$ be the optimized inversion-odd radius of the full panel. Put $\lambda=2z_o$, $C=\sqrt{2-\lambda^2}$, $\kappa=(C^2+\lambda C-1)/2$ and $\gamma=(1-\lambda/C)/2$, with $z_o=(k-\sqrt{k^2-1})/4$. For each fixed $J\ge22$,
+$$
+E_J-E_{\rm odd}=(\gamma m_J+o(1))x_0^3\beta.
+$$
+The forward corrections are
+
+| Orientation | Prefix | $m_J$ |
+|---|---:|---:|
+| Stated RH orientation | $22\le J\le87$ | $-1$ |
+| Stated RH orientation | $88\le J\le117$ | $\kappa$ |
+| Stated RH orientation | $J\ge118$ | $1$ |
+| Reversed ambient orientation | $22\le J\le58$ | $-1$ |
+| Reversed ambient orientation | $J\ge59$ | $1$ |
+
+In particular the loss relative to the full raw panel at the last incomplete prefix is $(\gamma(1-\kappa)+o(1))x_0^3\beta$ at 117, and $(2\gamma+o(1))x_0^3\beta$ at 58 in the reversed ambient orientation.
+
+Use the same notation $g,z,\tau$ as for the exact paired panel. By 22 the four geometric corners and the two doubled transverse axes are available, so the even error estimate and the length-chart separation force any near-minimizing sequence for these prefixes or for the odd panel into the winning signed outer chart. In that chart $z/g\to\lambda\in(0,1)$ and $\tau/(x_0^3\beta)\to1/2$. Consider a fixed pair there. Write its rolled weighted transverse difference as $h e$, with $e$ a unit vector in the transverse plane. The odd minimum at length $h$ is $z+\sqrt{2h^2-z^2}$ for $h\ge g$ near $g$. This is strictly increasing in $h$. The even error is $O(x_0^2(h+z))$, so any minimizing sequence has $h/g\to1$ and angular position tending to the odd balance angle, up to quadrant and interchange of the transverse axes.
+
+This leading condition suffices to control the effect of independent rolls on the first correction. If $e_i$ are the separate transverse unit directions and $R_1>R_2$ their weighted radii, then
+$$
+h^2-g^2=R_1R_2\|e_1-e_2\|^2 .
+$$
+Hence $R_2\|e_1-e_2\|=o(g)$ and both $e_i=e+o(1)$. The unweighted Spin difference is $h e+(Z_1-Z_2)e_3+o(g)$ and the mean spin vector is $(x_0^2/2)e+o(x_0^2)$. The leading even term at the limiting angle can therefore be evaluated from these two vectors for independently rolled pairs as well as aligned pairs.
+
+In a fixed quadrant, the only active odd row types at that angle are the doubled larger transverse coordinate and the corner matching the quadrant and the axial sign. A real-factor row of this corner type shifts its positive odd half-gap by exactly $+\tau$ or $-\tau$. For a corner with neither factor real, let $\rho$ be its actual odd row and $r,s$ its scalar factors. Its vector factors are $-s\rho,-r\rho$, with $|rs|=1/4$. The signed even offset divided by $\tau$ tends to $2rs(C^2+\lambda C-1)$ times the sign of the odd half-gap. Thus the possible offsets are $-1,-\kappa,\kappa,1$ to first order. Write $m$ for the largest available offset in the chosen quadrant at prefix $J$. The other rows have a strict leading odd margin. The local objective consequently agrees up to $o(\tau)$ with
+$$
+\max(2X,2Y,X+Y+z+m\tau).
+$$
+Minimizing this expression gives $\mathcal P(g,z+m\tau)$. For the lower bound, the angular minimum is increasing with $h\ge g$ and the even expansion holds along every near-minimizing independent-roll sequence. For the upper bound, align the rolls at $h=g$ and take the angle that balances the larger doubled component and the modified corner. The quadrant with the smallest available maximum $m$ wins.
+
+The interval-certified zero addresses give the table by recording each quadrant's running largest offset. In the stated orientation the last quadrant to attain $1$ is $(-,-)$. Its opposite-offset real corner occurs by 5. The non-real corner at 88 raises its offset to $\kappa$, and the real corner at 118 raises it to $1$. The other incomplete quadrant has reached $1$ by 79. In the reversed ambient orientation the last quadrant is $(+,-)$, with opposite-offset real corners at 12 and 47 and the required real corner at 59. The same row enumeration confirms the minima for all intervening prefixes.
+
+Finally, expand $\mathcal P(g,z+m_J\tau)-\mathcal P(g,z)$ in its second argument. Its derivative tends to $1-\lambda/C$. This and the limit of $\tau/(x_0^3\beta)$ give $\gamma m_J$ for each pair approaching the winning chart. The expansion holds along both raw and odd minimizing sequences, so evaluating the two objectives on each other's minimizing sequences transfers the same correction to their route infima.
