@@ -63,6 +63,8 @@ $$
 
 [极小覆盖定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/MinimalCoverCutoff.cutoff_window_minimal_rows)把有限检验缩到覆盖行两两不相包含的情形。保留各条极小行在原行序中的位置，向上闭包、实数最优分和格点最优分都不变。若有两条不同的保留行，按上面的行序传递选出变化的例外模式，再对这个子覆盖作同一检验。若只有一条极小行，行内各轴取上端点，其余轴取下端点。两种最优分都在这组格点标签上达到，分差恒为零，无需检验行序。六轴的最小统一起点仍待确定。
 
+对剩余的反链覆盖，[排序权重判据](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SortedCoverCutoff.cutoff_window_sorted_weights)把检验缩到自然数阈值权重按不增顺序排列的情形。对每行和每种占用成员模式施加同一个轴置换，各行保留原位。每种模式包含的轴数不变，在每个位置的成员位也不变。重标轴后，配额不等式、实数可行分数集合和格点最优值都保持不变。要确定起点，仍须覆盖每种符合条件的行序和每个符合条件的奇数起始半径。
+
 非空覆盖的向上闭包可由自然数权重 $w$ 和配额 $q$ 表示，当且仅当它等于某个可达长方体的可行正集族，且该长方体的距离至少为 $k$。构造取边距 $1$ 和 $1+w_i$、距离 $k+q$。反向以边距绝对差为权重，把有符号阈值与总差相加后除以二，再向上取整并在零处截断，得到配额。最早可达时刻的恒等式把分组比较转为计时误差的比较。[覆盖可实现性](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.natural_threshold_iff_reachable_cover) · [精确误差恒等式](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap)
 
 双侧轴至多三条时，最小的自然数统一起点为零。[三轴起点定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SmallOddRadiusOnset.physical_cutoff_isLeast_iff_eq_zero)
