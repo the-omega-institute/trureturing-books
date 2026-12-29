@@ -127,7 +127,9 @@ Assigning the required axis its largest admissible label raises both optima by t
 Consider seven bilateral axes, a reachable target distance $D\geq7$, and an exact cover listed in full. One occupied membership pattern varies along the listing, and every other occupied pattern changes at most twice. For every odd radius $r\geq7$, the physical floor gaps at $r$ and $r+4$ agree at their respective least attainable ticks, provided both ticks exist.
 :::
 
-Together with the radius-five example, this makes six the least natural uniform cutoff on seven axes. To cover the finite window, project the minimal winning rows onto the distinct ordinary membership patterns. Visiting every projected row and crossing between components joined by one-bit steps requires a minimum number of changes. This excludes orders that exceed the allowance of two changes per ordinary pattern. For the remaining price profiles, check $7\to11$ directly. The endpoints on $9,13,\ldots,273$ and $11,15,\ldots,275$ give a constant floor gap along each progression by affine interpolation. The finite-window criterion extends these comparisons to all the required odd radii.
+Together with the radius-five example, this makes six the least natural uniform cutoff on seven axes. For the finite window, project the minimal winning rows onto the $g$ distinct ordinary membership patterns. Let $u$ be the number of distinct projected rows and $c$ the number of components when two rows are joined if they differ in one bit. A complete order needs at least $u-1$ steps that change a bit and at least $c-1$ steps that change two or more. Thus a necessary condition is $u+c-2\leq 2g$.
+
+For the price profiles that pass this test, check $7\to11$ directly. The endpoints on $9,13,\ldots,273$ and $11,15,\ldots,275$ give a constant floor gap along each progression by affine interpolation. The finite-window criterion extends these comparisons to all the required odd radii.
 
 ## Two exceptional membership patterns
 
