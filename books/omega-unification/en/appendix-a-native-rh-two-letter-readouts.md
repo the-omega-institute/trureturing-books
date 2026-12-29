@@ -213,3 +213,48 @@ At the fixed $\ell$ the two-letter leading coefficient is strictly smaller. Both
 If a doubled transverse axis is absent, use it as the larger coordinate at a winning balance and roll slightly toward it. The active corner decreases and the smaller doubled axis has strict slack. If a paired corner type is absent, use its quadrant. If one forward sign is absent in a quadrant, use the axis choice for which the other sign has negative signed even contribution at the full radius. The retained corner bounds there are strictly below the full value because $|B-Dz_0|>\tau_3$. Moving slightly toward the diagonal then reduces the larger doubled reading as well. All these changes use a common detector roll and preserve the physical mounting, length and clock. Hence each missing type causes a strict loss even if all other gate types are present. The first-occurrence table and the two doubled axes give the stated minimum sizes and prefix endpoints.
 
 The finite-span replay takes $\ell=0$, solves the matched length at $x_0=2^{-8}$, and compares the full table, the selected sets and the first complete prefixes. It checks strict loss for the previous prefixes and for deleting each entire required type from the full table, in all three readout conventions.
+
+## Axial readout at the two-letter alignment boundary {#ou-rh-thin-native-primitive-two-letter-alignment-prefix}
+
+Use the same clock $\kappa=0.04$, tilt $\sigma_0$ and common detector roll as in the [two-letter layer](#ou-rh-thin-native-primitive-two-letter-finite-boundary). Resolve the alignment boundary one order further by setting
+$$
+\lambda=\lambda_2+w(0)s+\eta s^2,\qquad s=x_0^2.
+$$
+Write $y_0=y_*(0)$, $\eta_0=P_3(y_0,0)=-871.327893386980798\ldots$ using the [third normalized length coefficient](#ou-rh-thin-native-primitive-two-letter-layer-correction), and $z_0=k/4$. The axial readout plateau ends at the coefficient
+$$
+\eta_{\rm ax}=\eta_0+2|w'(0)|\sqrt{z_0^2-(\kappa/4)^2}
+=-781.420732304444014\ldots .
+$$
+For each fixed $\eta<\eta_{\rm ax}$ and sufficiently short positive spans, the exact optimized raw readout is twice the target weighted axial Spin, in both the paired and the two forward conventions. The first complete-strength positive-zero prefix is **142**. The same exact prefix holds at fixed $\ell<w(0)$ in the outer layer $\lambda=\lambda_2+\ell s$.
+
+### Length matching near alignment
+
+A candidate with readout of order $s^2$ has physical phase of order $s$, because each weighted transverse radius is of order $s$ and the two doubled transverse axes bound their difference. Write its mounting as $u=sU$. The exact length equation gives $y=y_0+\sqrt{s}\,Y$ with $Y$ bounded, since the quadratic coefficient $D$ of $P_2$ in $y$ is strictly negative. At order $s^3$ in the normalized length difference, the equation becomes
+$$
+\eta=\eta_0+w'(0)U+D Y^2+o(1).
+$$
+The $y$ derivative of $P_2$ vanishes at $(y_0,0)$, and its mixed term with $u$ is of higher order. Hence the least possible limiting $|U|$ is
+$$
+U_\eta=\frac{\max(0,\eta-\eta_0)}{|w'(0)|}.
+$$
+For $\eta<\eta_0$, take $u=0$ and solve the exact length using either simple root in $Y$ of the limiting quadratic. For $\eta\ge\eta_0$, take $y=y_0$ and solve for $U$ using the nonzero derivative $w'(0)$. These solutions lift by the implicit function theorem after the indicated scaling. At fixed outer $\ell<w(0)$ the aligned witness instead follows directly from the strict two-root bracket for $P_2(y,0)=\ell$.
+
+### Readout and the first complete prefix
+
+The two weighted transverse radii differ by $(\kappa/4)s^2+O(s^3)$. Together with the mounting angle $sU+o(s)$, this gives the minimum transverse difference coefficient
+$$
+G_\eta=\sqrt{(\kappa/4)^2+U_\eta^2/4}.
+$$
+The axial coefficient is $z_0$ throughout the two-letter class, because its triangle has zero axial Spin. The raw even differences are $o(s^2)$ at these mountings. The doubled coordinate rows and four corner directions give the limiting optimized raw coefficient
+$$
+\lim_{s\to0}\frac{E}{s^2}=
+\begin{cases}
+2z_0,&G_\eta\le z_0,\\
+z_0+\sqrt{2G_\eta^2-z_0^2},&G_\eta>z_0.
+\end{cases}
+$$
+In the first regime take the transverse difference on a coordinate axis. In the second, balancing the larger doubled transverse coordinate against the matching corner gives the minimum. The first 142 addresses include all doubled axes and all leading corner directions, so the [leading word exclusions](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-seven-leg-global) apply. The longer words have readout of order at least $s$ and cannot attain the displayed coefficient.
+
+Under the strict inequality $\eta<\eta_{\rm ax}$, the exact two-letter witness has transverse difference $h$ strictly below its axial difference $z$ by a gap of order $s^2$. This also holds at fixed $\ell<w(0)$ by using the aligned witness. Put the transverse difference on one coordinate axis. Each row other than a doubled axial row then has odd magnitude at most $\max(2h,h+z)$ and even part $O(s^3)$, hence its full raw reading is strictly less than $2z$. The doubled axial row has zero even part and is independent of the common roll. Its reading $2z$ is identical for every two-letter path, and it first occurs at address 142. Therefore the full table and prefix 142 attain exactly $2z$, while the same mounted witness and roll give a strict deficit at every earlier prefix.
+
+The replay encloses the two boundary coefficients, solves the length at two positive spans on both sides of $\eta_{\rm ax}$, and checks the exact axial reading and prior-prefix deficit on the plateau in all three conventions. It also compares the raw readout to the corner balance above the plateau.
