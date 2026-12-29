@@ -116,6 +116,10 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 对候选版本 `c4de77f041085373e8d11a8b8e8f704c47839ed1` 的有限重放检验了同一棵 SKK 树的三种标注。前两组各经 222,529 和 867,336 个字带拍，返回上述类型。第三组经 262,219 拍返回 `01`。
 
+<a id="ch38-sk-value-codec"></a>
+
+把位串交给接收自然数的机器时，数值零可能来自空串、`0` 或 `00`。令 $n$ 为位串长度，按最低位在前解释出值 $v$，则[编对 $(n,v)$ 并检查 $v<2^n$](lean:D5/S0/Rewriting/TypedSKValueCodec.bitDecode_exact)，可以逐位恢复原串。把这个自然数再与源燃料编对，可以[同时恢复输入与预算](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackInput_exact)，包括零燃料。返回端用[六种标签](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackRun_exact)区分燃料耗尽、状态故障、符号故障、不可读带、拒绝和接受。后两种保留读出返回的完整位串。[输入](lean:D5/S0/Rewriting/TypedSKValueCodec.input_codec_primrec)和[结果](lean:D5/S0/Rewriting/TypedSKValueCodec.run_codec_primrec)的编码与解码均为原始递归。外层[六态机](#ch38-bitag-six-state-values)的拍数另行计算，源燃料只是被打包的输入字段。
+
 <a id="ch38-typed-sk-normalization"></a>
 
 **先选根，再选函数侧，最后选实参侧。** 对带标注的项用这一次序[选择一个归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_sound)。若根有完整的 $K$ 或 $S$ 红式，立即收缩。否则先查函数，函数无步时再查实参，变量作头的应用也可进入实参。没有选定后继，[等价于不存在任何允许的上下文归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_none_iff)。
@@ -299,6 +303,8 @@ $$
 **六态字带上的数值结果。** 任取自然数部分递归代码 $p$ 和输入 $x$，对 `translate p x` 使用原双侧装载器初始化机器。读取完整终带，先解出终止标签和全部字母，再从该载荷解出数值。[组合定理](lean:D5/S3/Quantum/Algebra/AffineWalsh/BiTagSixStateUniversal.word_halt_value)说明，两种实现的每次停机都报告 `true`。对任一种实现和任意自然数 $v$，$v\in p(x)$ 当且仅当存在一个有限预算，使该实现以真的决定位停机，且返回带读出 $v$。$p(x)$ 有定义当且仅当字带程序停机。在每个共同的字带预算下，固定电路与编译表返回相同的完整结果。
 
 两套预算计数的对象不同。机器在给定的 $t$ 个字带步内停机时，最小成功源预算 $b$ 满足 $1\le b\le t$。每次继续的源步消耗正数个字带步，最后一次源调用也计为一步。小于 $b$ 时，源规则运行和读出原生带的执行都返回空结果。从 $b$ 起，源规则运行返回同一终止标签和完整字母列表，后者返回同一条原生结果带并读出相同数值。上文的合法域与原双侧装载条件继续适用。
+
+[长度和值编码](#ch38-sk-value-codec)给带标注 SK 输入、源燃料与完整结果提供自然数接口。要用六态求值器执行固定的 SK 程序，还需要把实际检查器编成数值程序，并核验完整输出。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
