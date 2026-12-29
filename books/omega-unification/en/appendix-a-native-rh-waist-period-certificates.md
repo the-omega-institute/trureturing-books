@@ -4,6 +4,48 @@ Fix a legal reversible gate edge and an effective clock. For a rational mismatch
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
+For this fixed mismatch profile, the doubled-period exclusion extends to [lag $715$](#sec-waist-lag-715-folded-rank). The half-count at the first positive lag requires a multiple of $729$, so every realizing period on the extended window is at least $2187$.
+
+## Fourteen-site windows exclude length 1458 at lag 715 {#sec-waist-lag-715-folded-rank}
+
+**ARGUED.** For $U_j=14\min(j,1)+2\min(j,7)$, no cyclic binary word of length $1458$ realizes, at every lag $0\le j\le715$, the mismatch fraction $2U_j/729$. The proof uses local windows on a folded circle and an integer counting certificate. [Full proof and replay commands](https://github.com/the-omega-institute/trureturing-experiments/blob/48004e1aab696b9fd4aa659000a609cea71ea192/experiments/omega-waist-lag-715/README.md)
+
+Suppose a word realizes these observations. Complement it so its weight $w$ is at most $729$. The plateau half-count is $56$, so $w=56+c$ with $0\le c\le673$. The observed half-counts sum to $79912$, including both orientations. The true total is $w(1458-w)$, and each of the $27$ missing half-counts lies between $0$ and $w$. Subtracting $27\cdot56$ from the sum of the missing counts gives
+$$
+-1512\le c(1346-c)-2912\le27c.
+$$
+The lower bound rules out $c=0,1$. The concave quadratic $c(1319-c)-2912$ is positive at both $3$ and $673$, so the upper bound excludes all integers between them. Thus $w=58$.
+
+Fold the halves modulo $729$, keeping their two binary layers at each site. For circular distances $14\le d\le364$, both original overlaps equal two, so the folded overlap $F(d)$ equals four. The ordered near-pair count at radius thirteen is $K=58^2-702\cdot4=556$. Remove the $58$ self-pairs and divide by two to get $E=249$ unordered near pairs of distinct copies, including ties. At distances $14$ through $26$ there are exactly $52$ unordered pairs.
+
+### Windows, lifts, and the count bound
+
+In a fourteen-site window, a pair at distance $d$ with occupancies $u,v$ contributes at least $(u+v-2)_+$ same-layer matches. Their total at a given short distance is at most $30-4\min(d,7)$. Enumerating the local ternary occupancies gives maximum window mass $M\le16$. Pad a window attaining $M$ by thirteen sites at each end to form a block $B$. The exterior windows are separated from the central window. Each relative shift has folded overlap at most four and same- and opposite-layer overlaps at most two each. Assign singletons to one layer and doubles to both, checking all of these bounds. Tests involving a second or third window use a common layer assignment and the shared short-distance budgets.
+
+Let $h$ bound the mass of an exterior fourteen-site window, let $N$ be the exterior mass, and let $K_B$ count ordered near pairs within the block. For each exterior center copy $i$, let $r_i$ be the maximum mass of a fourteen-site window through it. If its exterior radius-thirteen neighborhood exceeds $r_i$ by $e>0$ copies, there are at least $e(e+1)/2$ pairs at distances fourteen through twenty-six. Summing with integer slope $s=1,2,3,4$ gives
+$$
+sK\le s\left(K_B+\sum_i r_i\right)+\binom{s}{2}N
++\text{common-center allowance}+\text{end scores}-\text{end slack}.
+$$
+The ordinary common-center coefficient is $\min(h-1,2(27-d))$. Deduct known long pairs within the block from the allowance and mixed long pairs from the near-pair rewards in the end strips. At each end, the neighborhoods of the first three copies contain at most zero, one, and two copies beyond their inward windows. This gives total slack $0,2,8,20$ at the four slopes. When windows attaining $h$ lie in a bounded span, use $(h-1)N$ plus the mass of a cover in place of $hN$. Every finite test retains the cases that could reach $556$.
+
+### Excluding each maximum window mass
+
+| Maximum mass $M$ | Coverage of the certificate | Bound or final contradiction |
+| ---: | --- | --- |
+| At most $7$ | Weighted rank inequality on the whole circle | $K\le526$ |
+| $8$ | An isolated window, three windows, and the two-window test on 19,883 first anchors | The isolated case gives $K\le548$. The three- and two-window bounds are $530$ and $555$ |
+| $9$ | 7,441 jointly liftable pairs with an exterior eight and all margin lists with exterior cap seven | An exterior eight gives $K\le541$. The second-anchor argument below excludes the rest |
+| $10$ | An exterior eight and 57,516 first anchors with exterior cap seven | The bounds are $K\le533$ and $K\le555$, respectively |
+| $11$ | An exterior eight and 70,759 first anchors with exterior cap seven | An exterior eight gives $K\le502$. The extreme-start cover gives $K\le553$ for the last 49 blocks |
+| $12$ through $16$ | Every compact reflection representative and its padded extensions | $K\le555$ in every branch |
+
+At $M=9$ with exterior cap seven, list the near anchor counts of the added copies on each side in outward order. The ordinary long-pair budget of $52$ leaves just $28$ pairs of margin lists able to reach $E=249$. Give a long pair with $j$ common near centers the weight $2+\mathbf1_{j\ge2}+\mathbf1_{j\ge3}$. At distance twenty-six there is only one possible center site, and a doubled center can supply a second copy to at most one long pair. At distance twenty-five the shared short budgets at twelve and thirteen permit at most two pairs with three centers. The weighted budget is therefore at most $2\cdot52+49+46=199$. With the same lists, only one configuration reaches $249$ under this budget. It has eight added copies on one side with near anchor counts $(8,7,6,5,4,3,2,1)$, and none on the other. The first exterior copy sees all eight and the second sees the first.
+
+Let $p$ be the first added position and $s,s'$ the first two exterior positions on that side. The eight additions and $s$ give mass nine in each of $[p,p+13]$ and $[s-13,s]$. The eight old anchor copies near $p$ lie in $[p-13,p-1]$. They belong to the left margins of both windows because $p-13\ge s-26$ and the cap of nine puts them before $s-13$. The cap puts $s'$ beyond both windows, and $s'\le s+13\le p+26$ puts it in both right margins. The new block therefore has at least nine added copies. The exterior-eight case has been excluded, and the ordinary budget excludes the exterior-cap-seven case with nine or more added copies. A separate full check of the mass-nine branch with exterior cap seven covers all 37,104 first anchors, with upper bound $555$ and no survivors.
+
+At the first positive lag, $16L/729$ must be an integer, so $729\mid L$. The original window already excludes $L=729$. Including the observations from $364$ through $715$ also excludes $L=1458$, giving the lower bound $2187$ on the realizing period. The least period for the original observation window remains open. [Integer checks and exact coverage by branch](https://github.com/the-omega-institute/trureturing-experiments/blob/48004e1aab696b9fd4aa659000a609cea71ea192/experiments/omega-waist-lag-715/README.md)
+
 ## Autocorrelation parity at twice an odd length {#sec-waist-autocorrelation-parity}
 
 **ARGUED.** Let $L=2M$ with $M$ odd. For a cyclically symmetric array $a_j=a_{-j\bmod L}$ over $\mathbb F_2$, put $A(z)=\sum_{j=0}^{L-1}a_jz^j$. The array is the autocorrelation modulo two of some binary word of length $L$ exactly when $a_M=0$ and every self-reciprocal irreducible factor of $z^M-1$ has even multiplicity in $\gcd(A,z^{2M}-1)$. A monic factor $f$ is self-reciprocal if $z^{\deg f}f(z^{-1})=f(z)$. If $2^r\equiv-1\bmod M$ for some $r$, all factors are self-reciprocal and the multiplicity condition says that the gcd is a square.
