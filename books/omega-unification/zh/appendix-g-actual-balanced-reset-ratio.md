@@ -77,7 +77,7 @@ $$
 
 ## 用同步原生门字计算标量旗标
 
-在有限路径和所用的有符号相干地址控制下，两种已知共轭足以计算标量旗标。记 $C_u(q)=u q\bar u$。$C_i,C_j$ 在有序坐标 $(1,i,j,k)$ 上的符号分别为 $(+,+,-,-)$、$(+,-,+,-)$。两种变换均由两拍对角原生门组成，每拍的左右卦相同。按正号位对应素因子的约定，$C_i$ 和 $C_j$ 的地址依次为 $(14,910)$ 和 $(33,462)$。地址 $(1,30030)$ 则给出同样深度的有符号恒等门字。每个选择比特相干地在两组已知地址间选择。 [原生门地址](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) · [有符号相干地址控制](appendix-g-octant-path-clock-readouts.md#ou-octant-signed-path-sum)
+在有限路径和所用的有符号相干地址控制下，两种已知共轭足以计算标量旗标。记 $C_u(q)=u q\bar u$。$C_i,C_j$ 在有序坐标 $(1,i,j,k)$ 上的符号分别为 $(+,+,-,-)$、$(+,-,+,-)$。两种变换均由两拍对角原生门组成，每拍的左右卦相同。按正号位对应素因子的约定，$C_i$ 和 $C_j$ 的地址依次为 $(14,910)$ 和 $(33,462)$。地址 $(1,30030)$ 则给出同样深度的有符号恒等门字。每个选择比特相干地在两组已知地址间选择。 [原生门地址](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) · [有符号相干地址控制](appendix-g-octant-path-clock-readouts.md#ou-octant-signed-path-sum) [精确坐标半转实现与共同区分探针](appendix-g-s-arc-guarded-phase-return.md#thm-ou-native-balanced-mask-compilation)。
 
 依次对两个干净比特各施加 Hadamard 门、相应的受控共轭和第二个 Hadamard 门。两个比特相干记录共轭的负号。标量坐标对应 $00$，而 $i,j,k$ 分别对应 $01,10,11$。用可逆零值判定仅在标量线上翻转另一旗标，再逆行两次符号提取。作用在四模载体和旗标上的联合算符为 $P_1\otimes X+(I-P_1)\otimes I$，适用于任意叠加输入。计算、翻转和清除一共调用八个受控原生字母。若旗标预备在 $X$ 的负本征态，则载体受到精确的有符号标量线反射，旗标回到输入态。
 

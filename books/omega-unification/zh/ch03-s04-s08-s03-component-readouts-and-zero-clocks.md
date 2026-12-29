@@ -798,7 +798,7 @@ Lean 构造在半径为五的圆上取十个点，并给每个点赋以下正整
 完整证明由 Lean 内核检查。
 :::
 
-因此，若将 Klein64 的每个地址等概率读成一枚有理平面单位旋子，第四谐波的实部一定非零。若所有坐标的最小公共分母为 $D$，其实部均值的绝对值至少为 $D^{-4}$。事实上 $D$ 为奇数，而整数 $D^4\sum_j\operatorname{Re}(z_j^4)$ 模 $128$ 同余于 $64$。若不限制分母，可取两组四次单位根乘以互为共轭的有理旋子，各点重复八次；当前者的转角趋于 $\pi/8$ 时，第四谐波读数可任意接近零。[有限分辨率下的读数](https://github.com/the-omega-institute/trureturing-requests/issues/1590#issuecomment-7435251770)将这个结论用于双侧门时，须指定从门到该平面相位的读数。
+因此，若将 Klein64 的每个地址等概率读成一枚有理平面单位旋子，第四谐波的实部一定非零。若所有坐标的最小公共分母为 $D$，其实部均值的绝对值至少为 $D^{-4}$。事实上 $D$ 为奇数，而整数 $D^4\sum_j\operatorname{Re}(z_j^4)$ 模 $128$ 同余于 $64$。若不限制分母，可取两组四次单位根乘以互为共轭的有理旋子，各点重复八次；当前者的转角趋于 $\pi/8$ 时，第四谐波读数可任意接近零。[有限分辨率下的读数](https://github.com/the-omega-institute/trureturing-requests/issues/1590#issuecomment-7435251770)将这个结论用于双侧门时，须指定从门到该平面相位的读数。 精确冻结结论是 64 个有理单位相位的四次幂复数和非零；上述实部及分母估计仍是独立的算术推导。[复数和非零](lean:D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth)。
 
 <a id="mirror-quarter-hopf-fixed-copy-instrument"></a>
 
@@ -873,7 +873,7 @@ $$
 \mathbb E X^k=\frac1{8^k}\sum_{j=0}^{\lfloor k/2\rfloor}\binom{k}{2j}\frac{4^{\,k-2j}7^j}{2j+1}.
 $$
 
-零阶只要求总质量为一，任意正地址数都可用区间内的速度 $C(4/7)=33/65$ 实现。若 $\nu=a/b$ 已约分，速度为 $(b^2-a^2)/(b^2+a^2)$。$a,b$ 奇偶不同时分母为奇数，两者皆奇时分母仅有一个因子 $2$ 且可约去。故均值 $1/2$ 从一阶起迫使 $N$ 为偶数。模 $3$ 时，$a^2+b^2$ 是单位，二阶矩 $55/192$ 迫使 $3\mid N$。一阶可以用 $60$ 个 $33/65$ 和 $4$ 个 $5/13=C(2/3)$ 达到。两种速度都在区间内部，均值为 $1/2$，而 $3\nmid64$。
+零阶只要求总质量为一，任意正地址数都可用区间内的速度 $C(4/7)=33/65$ 实现。若 $\nu=a/b$ 已约分，速度为 $(b^2-a^2)/(b^2+a^2)$。$a,b$ 奇偶不同时分母为奇数，两者皆奇时分母仅有一个因子 $2$ 且可约去。故均值 $1/2$ 从一阶起迫使 $N$ 为偶数。模 $3$ 时，$a^2+b^2$ 是单位，二阶矩 $55/192$ 迫使 $3\mid N$。一阶可以用 $60$ 个 $33/65$ 和 $4$ 个 $5/13=C(2/3)$ 达到。两种速度都在区间内部，均值为 $1/2$，而 $3\nmid64$。 [精确目标矩积分](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.raw_moment_integral) · [素数 2 的临界阶](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations.two_onset) · [素数 3 的临界阶](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations.three_onset)。
 
 设 $p\ge7$ 且 $p\equiv3\pmod4$。模 $p$ 时 $-1$ 无平方根，故 $a^2+b^2$ 是单位。写圆点为 $(r,q)=((b^2-a^2)/(b^2+a^2),2ab/(b^2+a^2))$。约化后令 $z=r+iq\in\mathbb F_{p^2}$，其中 $i^2=-1$。因 $i^p=-i$，有 $z^p=r-iq=z^{-1}$，故 $z^{p+1}=1$ 且 $r=(z+z^{-1})/2$。令 $m=(p+1)/2$，取第二类切比雪夫多项式 $U_j$，并设 $H(x)=(x^2-1)U_{m-1}(x)$。当 $z\ne\pm1$ 时，
 
@@ -881,7 +881,7 @@ $$
 U_{m-1}(r)=\frac{z^m-z^{-m}}{z-z^{-1}}=0.
 $$
 
-其余两点由 $x^2-1$ 消去。$H$ 的次数为 $m+1=(p+3)/2$。到此阶的目标矩都有与 $p$ 互素的分母，因为公式中 $2j+1\le(p+5)/2<p$。匹配到该阶便给出 $0\equiv N\mathbb E H(X)\pmod p$。
+其余两点由 $x^2-1$ 消去。$H$ 的次数为 $m+1=(p+3)/2$。到此阶的目标矩都有与 $p$ 互素的分母，因为公式中 $2j+1\le(p+5)/2<p$。匹配到该阶便给出 $0\equiv N\mathbb E H(X)\pmod p$。 [惰性素数处原生孔径多项式](lean:D5/S3/Quantum/AURICOmega/NativeClock/PrimeLocalCircle.inert_reduced_aperture) · [目标矩的局部整性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PrimeLocalCircle.nativeTargetMoment_prime_local)。
 
 为验算 $e_p=\mathbb E H(X)$ 的剩余类，取 $t^2=7$、$x_\pm=(4\pm t)/8$、$w=(1+x)/2$、$v=(x-1)/2$。在特征 $p$ 中，代入 $x=(z+z^{-1})/2$ 并用 $(z\pm1)^p=z^p\pm1$，得到第一类切比雪夫多项式 $T_m(x)=w^m+v^m$。由 $T_m'=mU_{m-1}$ 得到 $H$ 的一个原函数
 
@@ -895,11 +895,11 @@ $$
 e_p=2[t]\left(\frac{T_{m+2}(x_+)}{m+2}-\frac{2T_m(x_+)}m+\frac{T_{m-2}(x_+)}{m-2}\right),
 $$
 
-其中 $[t]$ 取按 $t^2=7$ 降次后的一次项系数。此式来自 $4H=U_{m+1}-2U_{m-1}+U_{m-3}$ 和 $T_j'=jU_{j-1}$。在有理系数下先取端点差并除以 $t$，再约化，故 $p=7$ 也适用。所得余数依次为 $6,8,10,50,55,15328$。于是 $e_p$ 非零，$p$ 必整除 $N$。[四种勒让德符号的计算与递推核对](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432558528)
+其中 $[t]$ 取按 $t^2=7$ 降次后的一次项系数。此式来自 $4H=U_{m+1}-2U_{m-1}+U_{m-3}$ 和 $T_j'=jU_{j-1}$。在有理系数下先取端点差并除以 $t$，再约化，故 $p=7$ 也适用。所得余数依次为 $6,8,10,50,55,15328$。于是 $e_p$ 非零，$p$ 必整除 $N$。[四种勒让德符号的计算与递推核对](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432558528) [惰性素数的地址数整除性](lean:D5/S3/Quantum/AURICOmega/NativeClock/InertMomentForcing.inert_dvd_of_address_count)。
 
-为构造正权重，取目标的 $s$ 个高斯求积节点，即次数为 $s$ 的正交多项式的根。若区间内变号根不足 $s$ 个，用这些根的一次因子之积乘该正交多项式，得到区间内同号的非零多项式，违背正交性。故节点互异且均在内部。多项式除法和正交性给出到 $2s-1$ 阶的精确性。各拉格朗日基多项式的平方积分等于相应权重，权重严格为正。只要求匹配到 $s-1$ 阶时，权重由范德蒙德方程唯一确定，节点小幅移动仍保持正权重。有理节点给出有理权重，通分后可按整数重数分配到等概率地址。
+为构造正权重，取目标的 $s$ 个高斯求积节点，即次数为 $s$ 的正交多项式的根。若区间内变号根不足 $s$ 个，用这些根的一次因子之积乘该正交多项式，得到区间内同号的非零多项式，违背正交性。故节点互异且均在内部。多项式除法和正交性给出到 $2s-1$ 阶的精确性。各拉格朗日基多项式的平方积分等于相应权重，权重严格为正。只要求匹配到 $s-1$ 阶时，权重由范德蒙德方程唯一确定，节点小幅移动仍保持正权重。有理节点给出有理权重，通分后可按整数重数分配到等概率地址。 对应冻结步骤给出内部严格正的目标求积权重、互异节点上的拉格朗日矩方程、这些权重的连续性，以及有理权重嵌入实数时的一致性。[正权重](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.positive_target_weights) · [精确矩方程](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.exact_moments) · [连续性](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.continuousAt_weight) · [有理至实权重一致性](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.weight_cast)。
 
-对上述惰性素数取 $s=m+1$。模 $p$ 的单位圆有 $p+1$ 个点。同一第一坐标对应互为相反数的两个第二坐标，第一坐标 $\pm1$ 各对应一个单点，故恰有 $s$ 个第一坐标。将它们逐一分配给高斯节点，为每个剩余类选择一个圆点及其射影参数 $[a:b]$，其中 $[1:0]$ 对应 $r=-1$。其余圆点都由反解 $a/b=q/(1+r)$ 取得。固定模 $p$ 的参数代表，取任意大的正分母 $b$ 落在指定类，再取指定类中的分子 $a$，使它与目标实参数乘以 $b$ 相差至多 $p$。约分保持射影类。由于 $C$ 将 $(0,1)$ 连续双射到 $(0,1)$，可把严格内点速度选在高斯节点附近。互异的模 $p$ 节点使范德蒙德行列式为单位，目标矩的分母也与 $p$ 互素。因此正有理权重有与 $p$ 互素的公分母，给出匹配到 $m$ 阶且 $p\nmid N$ 的地址数。
+对上述惰性素数取 $s=m+1$。模 $p$ 的单位圆有 $p+1$ 个点。同一第一坐标对应互为相反数的两个第二坐标，第一坐标 $\pm1$ 各对应一个单点，故恰有 $s$ 个第一坐标。将它们逐一分配给高斯节点，为每个剩余类选择一个圆点及其射影参数 $[a:b]$，其中 $[1:0]$ 对应 $r=-1$。其余圆点都由反解 $a/b=q/(1+r)$ 取得。固定模 $p$ 的参数代表，取任意大的正分母 $b$ 落在指定类，再取指定类中的分子 $a$，使它与目标实参数乘以 $b$ 相差至多 $p$。约分保持射影类。由于 $C$ 将 $(0,1)$ 连续双射到 $(0,1)$，可把严格内点速度选在高斯节点附近。互异的模 $p$ 节点使范德蒙德行列式为单位，目标矩的分母也与 $p$ 互素。因此正有理权重有与 $p$ 互素的公分母，给出匹配到 $m$ 阶且 $p\nmid N$ 的地址数。 [指定剩余类中的有理逼近](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.approximate_mod_class) · [局部正有理权重产生地址数](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.population_of_positive_local_weights) · [惰性素数的精确临界阶](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentInertOnset.sharp_inert_onset)。
 
 对于分裂素数 $p\equiv1\pmod4$ 和固定 $d\ge1$，取 $d+1$ 个高斯节点的小邻域。先在第一处选有理原生速度 $r_0$，令 $Y=X-r_0$，取整数 $L\ge0$，使 $v_p(r_0)$ 和各 $\mathbb E Y^k$（$1\le k\le d$）的赋值都至少为 $-L$。在其余邻域选速度 $r_j$，使 $v_p(r_j)=-a_j$，其中 $L<a_1<\cdots<a_d$ 为整数。这里 $v_p$ 是归一化赋值，$v_p(p)=1$。把 $-1$ 的一个平方根逐级提升到模 $p^{a_j}$。每一步因导数 $2\nu$ 是单位，恰有一个提升仍是根。在模 $p^{a_j+1}$ 选一个不再是根的提升。这一参数类有 $v_p(1+\nu^2)=a_j$ 且 $1-\nu^2$ 为单位。取任意大且模 $p^{a_j+1}$ 为 $1$ 的分母，再在指定类中取分子，便可在满足赋值的同时逼近目标实参数。
 
@@ -909,9 +909,9 @@ $$
 \ell_j(Y)=\frac{Y}{y_j}\prod_{\substack{1\le k\le d\\k\ne j}}\frac{1-Y/y_k}{1-y_j/y_k}.
 $$
 
-分子因子的系数在 $p$ 处整，分母因子的倒数也在 $p$ 处整，因为 $v_p(y_j/y_k)=a_k-a_j\ne0$。因此 $\ell_j$ 无常数项，各系数的赋值至少为 $a_j>L$。权重 $\mathbb E\ell_j(Y)$ 具有正赋值，余下的权重 $1-\sum_{j>0}\mathbb E\ell_j(Y)$ 是单位。所有权重都严格为正，可用与 $p$ 互素的公分母分配地址。这对任意固定阶数成立。[分裂素数构造与进制判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
+分子因子的系数在 $p$ 处整，分母因子的倒数也在 $p$ 处整，因为 $v_p(y_j/y_k)=a_k-a_j\ne0$。因此 $\ell_j$ 无常数项，各系数的赋值至少为 $a_j>L$。权重 $\mathbb E\ell_j(Y)$ 具有正赋值，余下的权重 $1-\sum_{j>0}\mathbb E\ell_j(Y)$ 是单位。所有权重都严格为正，可用与 $p$ 互素的公分母分配地址。这对任意固定阶数成立。[分裂素数构造与进制判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902) [与分裂素数互素的正可行地址数](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentSplitOnset.split_prime_population)。
 
-正有理求积保证 $\mathcal N_d$ 非空。拼接两组地址时，各阶幂和相加，故 $\mathcal N_d\cup\{0\}$ 对加法封闭。取有限个可行地址数，其最大公因数已等于 $g_d$，并各除以 $g_d$。选其中一个商 $a$。这些商的非负整数和在模 $a$ 下构成有限群的子群，又因最大公因数为 $1$ 而遍及所有剩余类。每类选一个这样的和，再加上任意倍数的 $a$，就覆盖了所有充分大的整数。因此所有充分大的 $g_d$ 的倍数都可行。如果 $g_d$ 的素因子都整除 $B$，则 $g_d\mid B^h$ 对所有充分大的 $h$ 成立。缺少任一素因子时，任何正次幂都不可行。
+正有理求积保证 $\mathcal N_d$ 非空。拼接两组地址时，各阶幂和相加，故 $\mathcal N_d\cup\{0\}$ 对加法封闭。取有限个可行地址数，其最大公因数已等于 $g_d$，并各除以 $g_d$。选其中一个商 $a$。这些商的非负整数和在模 $a$ 下构成有限群的子群，又因最大公因数为 $1$ 而遍及所有剩余类。每类选一个这样的和，再加上任意倍数的 $a$，就覆盖了所有充分大的整数。因此所有充分大的 $g_d$ 的倍数都可行。如果 $g_d$ 的素因子都整除 $B$，则 $g_d\mid B^h$ 对所有充分大的 $h$ 成立。缺少任一素因子时，任何正次幂都不可行。 [进制判据及最终每个深度均可行](lean:D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations.radix_iff)。
 
 基数 $64$ 缺少素因子 $3$，最高只能匹配到一阶。基数 $6$ 缺少 $7$，最高到四阶。基数 $42$ 缺少 $11$，最高到六阶。基数 $462$ 缺少 $19$，最高到十阶。每个上限都可在充分深的地址上达到。
 
