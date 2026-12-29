@@ -74,3 +74,40 @@ $$
   -U'\frac{J_c-J_n}{L_0'}\right]+\frac{k}{4}+\frac14-U^2 ,
 $$
 with all quantities evaluated at $t_*$. The replay encloses this coefficient and checks the exact-length and raw-trace formulas at two short positive spans.
+
+## Exact prime prefixes for the optimal matched-time primitive routes {#ou-rh-thin-native-primitive-matched-prefix}
+
+For sufficiently short positive spans at matched constant-speed proper time, the optimized primitive raw panel first attains its complete radius at positive zero 22 with both traversals, and at 118 with forward traces alone in the stated RH orientation. Reversing the ambient orientation while retaining the address convention changes the forward index to 59. The six addresses $5,12,13,18,19,22$ suffice with both traversals. The corresponding forward sets are $12,13,18,22,79,118$ and $5,13,19,20,22,59$. Six addresses are necessary in each convention.
+
+The short-prefix lower bound must apply before optimizing the route. At 22 the four unsigned geometric corners and the two doubled transverse axes yield, up to lower-order even terms, the leading norm
+$$
+\max(2X,2Y,X+Y+z),\qquad X^2+Y^2\ge g^2,
+$$
+where $g$ is the weighted transverse radial gap and $z$ the absolute axial gap. In units of $x_0^2$ a candidate yielding radius at most $e=0.635578861$ therefore satisfies
+$$
+g+z\le e,\qquad 2g^2\le e^2,\qquad
+g^2\le e^2/4+(e/2-z)^2 .
+$$
+For the third inequality, when $z\le e/2$ the maximal squared transverse length occurs at $(e/2,e/2-z)$ or its swap. When $e/2\le z\le e$, the corner yields $g\le e-z\le e/2$. These bounds use no doubled axial row. The seven-leg reduction still applies because its area constraint uses only the two transverse axes. The one- and two-leg length exclusions and the vanishing-cost limit apply unchanged. An independent outward interval replay on the same $372$ clock-conic representatives, using the three displayed inequalities and the length equation, excludes every class except the three minimizing four-leg classes. The same leading constraints apply to either selected six-row set, since its four real corners have all four geometric signs up to row reversal.
+
+All three surviving classes reduce by exact backtrack deletion to triangles with zero axial Spin. Near their matching lengths write $g=R_c-R_n>0$, $z=|Z_c|$, and $\tau=w_n^2-w_c^2>0$, with $c,n$ denoting the continuous target and native route. Then $g$ has order $x_0^2$, while $z/x_0^4\to z_0=k/4$ and $\tau/x_0^4\to\tau_0=1/4-t_*(1-4t_*)$. In particular $z_0>3\tau_0/2$. The paired corners impose $X+Y+z+\tau$ at all rolls. The four correctly signed forward corners impose the same bound, using indices through 118 or 59 according to the sign of the axial difference after ordering by transverse radius. Both horizontal doubled rows are present in each chosen set. Thus the corresponding optimized pair radius is the full balanced value $z+\tau+\sqrt{2g^2-(z+\tau)^2}$ already at these prefixes and selected sets.
+
+For strictness, take an optimal full-panel pair and align the two rolls in a quadrant with distinct nonzero transverse coordinate magnitudes. The first-axis doubled row is absent before 22. Putting the larger coordinate on that axis and rotating slightly toward it decreases the active corner and leaves positive margin for the other rows. For forward traces before the claimed exact index, the last required signed corner is missing. In its quadrant the larger doubled axis is the only attaining type still present. A small common tilt toward the diagonal strictly decreases that doubled row, with the remaining rows still below the complete value. This argument also proves the minimum number of selected addresses: omitting either horizontal doubled-axis type or any one of the four required corner types allows the corresponding strict tilt.
+
+### Fourth-order forward losses
+
+Let $E_J$ be the optimized forward radius through fixed $J\ge22$ and $E_{\mathrm p}$ the optimized full primitive radius. In the stated orientation,
+$$
+E_{\mathrm p}(x_0)-E_J(x_0)
+=(1-m_J)\tau_0 x_0^4+o(x_0^4),\qquad
+m_J=\begin{cases}
+-1,&22\le J\le87,\\
+1/2,&88\le J\le117,\\
+1,&J\ge118.
+\end{cases}
+$$
+For the reversed ambient orientation $m_J=-1$ until 58 and $m_J=1$ from 59. The fourth-order radius coefficients in the stated orientation are $0.25007789697755\ldots$, $0.62124071444850\ldots$, and $0.74496165360548\ldots$.
+
+For each pair near the optimum, the leading angular minimization gives a diagonal direction and transverse difference length $h/g\to1$. The identity $h^2-g^2=R_cR_n\|e_c-e_n\|^2$ forces the two rolled unit directions to have the same limit as the difference direction. Thus the signed even offsets of the active non-real corners are $\pm\tau/2+o(x_0^4)$, also under independent rolls. The real-factor offsets are exactly $\pm\tau$. The geometric corner with the opposite axial sign contributes at most $-z+\tau$ beyond the horizontal sum. Active rows with zero axial coordinate have even offset at most $\tau/2+o(x_0^4)$. Both are below $z-\tau$ because $z_0>3\tau_0/2$. The running largest matching corner offset in each quadrant, followed by the minimum of these maxima, gives the displayed $m_J$ by the certified address table. The non-real row at 88 supplies the intermediate value in the stated orientation.
+
+The angular minimum with effective corner shift $z+m_J\tau$ is $\sqrt2 g+z+m_J\tau+o(x_0^4)$. The lower estimate uses $h\ge g$, and aligned rolls in a winning quadrant give the upper estimate. The short-prefix certificate forces the same leading triangular geometry along minimizing sequences for either radius. Applying the expansion on both sequences transfers the difference to the route infima. The replay checks the finite certificate and the direct traces on two exact-clock, exact-length model spans.
