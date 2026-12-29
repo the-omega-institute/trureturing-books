@@ -782,3 +782,30 @@ $$
 The continuous target has two long legs with leading angle $\sqrt2 x_0$ and leading height gains $x_0$. Its limit is $2\sqrt{\lambda_b^2+\mu^2}$. The primitive expression at $s=1/40$ is strictly smaller and at $s=1/8$ strictly larger. By continuity the exact lengths match at some intermediate direction for every sufficiently short span and sufficiently large odd $N$. Taking $N$ to infinity with decreasing span gives the claim at exact proper time.
 
 Each pair of cheap backtracks has exactly identity round transport. The remaining two-leg fan has Spin vector $O(x_0^2/N)=o(x_0^2)$. The continuous target has weighted transverse radius $(1/2+o(1))x_0^2$ and axial coordinate $o(x_0^2)$. Both doubled transverse rows, present by 22, force a radius at least $(1/\sqrt2+o(1))x_0^2$. Rolling the transverse difference to a diagonal attains this leading coefficient, since the geometric corner bound and the larger doubled transverse row coincide there to leading order. The even terms are of smaller order. More generally, the vanishing-cost reduction for arbitrary primitive words erases same-line loops with total signed rotation $o(x_0^2)$ and leaves a reduced route with the same vanishing leading rotation. The same doubled-axis lower bound therefore holds throughout this sector.
+
+## A four-leg primitive improvement at matched body length {#ou-rh-thin-native-primitive-four-leg-upper}
+
+There are four-leg primitive words with the prescribed endpoints, exact reset clock and exact constant-speed proper time whose leading full raw-panel coefficient is enclosed by $(0.63557,0.63559)$ in units of $x_0^2$. Thus the sharp bound in the vanishing-cost sector is strictly above a feasible coefficient in the nonvanishing-cost sector.
+
+Use the preceding $C,B,\eta,v$ and $d_0$ and take the primitive word $C,C^{-1},C,B$. Write $A=(C-I)v$ and $W=(B-I)Cv$. The normalized cheap displacement is $a=\varepsilon A$, the expensive displacement is $d=\sqrt{1-\varepsilon^2}d_0+\varepsilon W$, and the direct chord is $D=a+d$. The limiting product-clock equation is $3|a|^2=|D|^2-|d|^2$. For $s$ near the length root it reduces, after division by $\varepsilon>0$, to
+$$
+m\varepsilon=f\sqrt{1-\varepsilon^2},\qquad
+m=6-2A\cdot W,\qquad f=2A\cdot d_0 .
+$$
+Both $m$ and $f$ are positive, and $\varepsilon=f/\sqrt{m^2+f^2}$ is a simple root. Hence the normalized exact product-clock equation has a continuous small-span solution uniformly near this root.
+
+Write $\widehat D=D/|D|$ and $\ell(e)=\sqrt{\mu^2|e|^2+(\lambda_b^2-\mu^2)(e\cdot\widehat D)^2}$. The leading body length in units of $x_0$ is $2[3\ell(a)+\ell(d)]/|D|$. Subtract the continuous leading coefficient $2\sqrt{\lambda_b^2+\mu^2}$. The difference is strictly negative at $s=0.07108843$ and strictly positive at $s=0.07108844$ by outward interval arithmetic. The exact-clock continuation thus has an exact body-length match inside that bracket for every sufficiently short span. All four legs remain acute with positive length.
+
+The first two legs cancel exactly in round transport. The remaining fan triangle has zero axial Spin and weighted transverse radius $(|a\times d|/|D|^2+o(1))x_0^2$. The continuous target has weighted transverse radius $(1/2+o(1))x_0^2$ and negligible leading axial component. The two doubled transverse rows at 13 and 22 give the leading odd lower bound. A diagonal roll also fits all the corners within that bound to leading order, and the even terms are of lower order. The leading radius coefficient $\sqrt2(1/2-|a\times d|/|D|^2)$ over the whole isolating interval lies in $(0.63557,0.63559)$, strictly below $1/\sqrt2$.
+
+### A finite word bound for improving this witness
+
+Any primitive family with a leading panel coefficient at most $0.636$ has at most $260$ legs at small spans. The vanishing-cost sector is excluded by its leading coefficient. For positive limiting minimum cost $p$, the earlier clock bound gives at most four legs when two or more are off the minimizing line. A word using only that line has vanishing Spin. In the remaining case, put $N$ for the number of cheap legs, $q$ for the expensive squared chord, and $s=\sqrt{q/p}$. Use the leading clock $|D|^2=q+Np$. Shortcutting each cheap portion to one edge gives $|D|\le\sqrt q+2\sqrt p$, hence $N\le4s+4$.
+
+Let $A$ denote the leading cross vector of the whole closed polygon in this estimate. The doubled transverse rows force $|A|/|D|^2\ge1/2-0.636/\sqrt2>1/20$. The same-line loop estimate gives
+$$
+\frac{|A|}{|D|^2}
+\le\frac{2s+1+(N+2)/(2\sqrt3)}{s^2+N}
+\le\frac{2+2/\sqrt3}{s}+\frac{1+\sqrt3}{s^2}.
+$$
+The last expression is below $1/20$ at $s=64$ and decreases thereafter. Thus $s<64$, $N<260$, and the total number of legs is at most $260$. This restricts the search for a better coefficient to a finite family of leading clock and length equations.
