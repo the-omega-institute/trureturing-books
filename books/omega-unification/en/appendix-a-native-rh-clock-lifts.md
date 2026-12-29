@@ -726,3 +726,39 @@ Minimizing this expression gives $\mathcal P(g,z+m\tau)$. For the lower bound, t
 The interval-certified zero addresses give the table by recording each quadrant's running largest offset. In the stated orientation the last quadrant to attain $1$ is $(-,-)$. Its opposite-offset real corner occurs by 5. The non-real corner at 88 raises its offset to $\kappa$, and the real corner at 118 raises it to $1$. The other incomplete quadrant has reached $1$ by 79. In the reversed ambient orientation the last quadrant is $(+,-)$, with opposite-offset real corners at 12 and 47 and the required real corner at 59. The same row enumeration confirms the minima for all intervening prefixes.
 
 Finally, expand $\mathcal P(g,z+m_J\tau)-\mathcal P(g,z)$ in its second argument. Its derivative tends to $1-\lambda/C$. This and the limit of $\tau/(x_0^3\beta)$ give $\gamma m_J$ for each pair approaching the winning chart. The expansion holds along both raw and odd minimizing sequences, so evaluating the two objectives on each other's minimizing sequences transfers the same correction to their route infima.
+
+## The independent-roll gain from the corner at zero 88 {#ou-rh-thin-native-isoproper-relative-roll}
+
+Use the stated RH orientation and retain exact constant-speed proper time and reset clock. For a fixed forward prefix $88\le J\le117$, let $E_J^{\rm align}$ require that the two weighted transverse Spin vectors share their rolled direction, and let $E_J$ allow independent rolls. With $\lambda=2z_o$ and $C=\sqrt{2-\lambda^2}$,
+$$
+E_J^{\rm align}-E_J=
+\left(\frac{\lambda^2(1-\lambda^2)^2}{8C}+o(1)\right)x_0^5\beta .
+$$
+The optimum relative roll has absolute angle $(\lambda(1-\lambda^2)+o(1))g$, where $g$ is the weighted transverse radius gap of an optimizing pair.
+
+The previous prefix correction confines both minima to the matching-sign outer chart and to the negative horizontal quadrant. The largest corner offset in this quadrant is due to the unique reinforcing non-real corner at 88. The other corners either have a strict leading odd margin or have an even offset below this corner by a positive multiple of $\tau$. Locally the only two rows that can attain the maximum are therefore this corner and the doubled larger transverse axis. Both choices of the larger axis have the same aligned minimum.
+
+For a fixed pair, order the weighted transverse radii as $R_1>R_2$ and take the first coordinate as the larger one. Set $x=x_0$ and write the transverse difference direction as $e=(-\cos\theta,-\sin\theta)$. Use $e_\perp=(\sin\theta,-\cos\theta)$. Both rolled weighted vectors have the same component $t$ along $e_\perp$. Their longitudinal components are $L_i=\sqrt{R_i^2-t^2}$, and $h=L_1-L_2$. Near the odd balance, $t=o(x^2)$, $h/g\to1$, and $a=\cos\theta-\sin\theta\to\lambda$, $c=\cos\theta+\sin\theta\to C$. The exact two competing half-gaps are
+$$
+D=2h\cos\theta,\qquad
+K=hc+z+\tfrac12(P_1^2-P_2^2-\tau),\qquad
+P_i=\frac{cL_i+at+Z_i}{w_i}.
+$$
+Indeed the oriented odd corner is $(-1,-1,1)$ and the factor scalars have a reinforcing normalized product of $1/4$. The non-real corner factors are proportional to its odd row, so the even quadratic term is the difference of the displayed squared projections and the scalar-square difference.
+
+For every small $t$ under consideration the locally optimal angle balances $D=K$. The derivative of $D$ in $\theta$ is negative, the derivative of $K$ is positive, and the derivative of their difference is $-gC+o(g)$. Write $B(t,\theta)=(P_1^2-P_2^2-\tau)/2$. At fixed angle,
+$$
+B(t,\theta)-B(0,\theta)=O(g|t|+x^2(h-g)),\qquad B_\theta=O(x^2g).
+$$
+For the first estimate, write $P_1^2-P_2^2=(P_1-P_2)(P_1+P_2)$. The change of the sum is $O(|t|)$ and the change of the difference is $O(h-g+\tau|t|)$. The balance equation then bounds the change of angle by $O((h-g)/g+|t|)$. Consequently the angular minimum increases from its aligned value by at least a positive constant times $h-g$ minus $O(g|t|)$. Since $h-g$ is bounded below by a positive constant times $gt^2/x^4$, every optimum has $t=O(x^4)$.
+
+Put $t=x^4 u$. The expansions
+$$
+h-g=(2u^2+o(1))gx^4,qquad
+B(t,\theta(t))-B(0,\theta(0))=(\lambda(C+\lambda)u+o(1))gx^4
+$$
+hold uniformly for bounded $u$. The second uses $P_1-P_2=(C+\lambda+o(1))g$ and the common displacement $at$ in both projections. The equalizing angle moves only by $O(x^4)$, which changes $B$ by $o(gx^4)$. The partial derivatives of the angular radius $q+\sqrt{2h^2-q^2}$, with respect to $h$ and $q$, tend to $2/C$ and $1-\lambda/C$. Hence the change of minimum from the aligned value, in units of $gx^4$, is
+$$
+\frac{4}{C}u^2+\frac{2\lambda(1-\lambda^2)}{C}u+o(1).
+$$
+It is minimized at $u=-\lambda(1-\lambda^2)/4+o(1)$. If the second transverse coordinate is the larger one, the linear term and $u$ reverse sign and the gain is identical. The actual angle between the two rolled transverse directions is $|\arcsin(t/R_1)-\arcsin(t/R_2)|=(4|u|+o(1))g$. Finally $g/(x_0\beta)\to1/2$ gives the claimed gain. Both the aligned and independent route minima satisfy the same chart limits, so comparing the two radii along both minimizing sequences transfers the fixed-pair expansion to their route infima.
