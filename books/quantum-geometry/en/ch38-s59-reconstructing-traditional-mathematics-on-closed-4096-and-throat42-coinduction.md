@@ -116,10 +116,6 @@ There are 4,008 control codes for the compact program, leaving 88 in the 4,096-c
 
 A finite replay of candidate `c4de77f041085373e8d11a8b8e8f704c47839ed1` tested the three annotations of the same SKK tree. The first two returned the types above after 222,529 and 867,336 tape ticks. The third returned `01` after 262,219 ticks.
 
-<a id="ch38-sk-value-codec"></a>
-
-When a machine takes a natural number, the value zero could come from the empty word, `0` or `00`. Let $n$ be the length and let $v$ be the binary value with the least significant bit first. Pairing $n$ with $v$ and checking $v<2^n$ recovers the original word bit for bit. Pairing the resulting number with the source fuel recovers both the input and the budget, including zero fuel. The return tags distinguish fuel exhaustion, state faults, symbol faults, unreadable tapes, rejection and acceptance. The last two retain the entire bitstring returned by the readout. The input and result codecs are primitive recursive in both directions. The six-state machine's elapsed ticks have their own budget. The source fuel is a field of the encoded input.
-
 <a id="ch38-typed-sk-normalization"></a>
 
 **Try the root, then the function, then the argument.** Use this order to [select a contraction of an annotated term](lean:D5/S0/Rewriting/TypedSKNormalization.step_sound). Contract a saturated $K$ or $S$ at the root as soon as one is present. Otherwise inspect the function and then the argument if the function has no step. This reaches arguments even under a variable head. The strategy returns no successor [exactly when there is no allowed contextual step](lean:D5/S0/Rewriting/TypedSKNormalization.step_none_iff).
