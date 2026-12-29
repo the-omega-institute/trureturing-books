@@ -336,7 +336,7 @@
   - [39.20 首比特手性光波、波时观察者同一闭环与六十四节点处处中心的因陀罗网规范齐性（MODEL）：零静止自反解、15 拍自维持手性波、零锥—驻波对偶与全息异或归元](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)
   - [39.21 向未来零和拆借的能量、质量与“我”及“明天世界皆有”之下今日行动的四重非零几何意义（MODEL）：冷视界熵信贷、斯托克斯领圈缓期时间步、同明天 7 下的 6-Bit 喉内门分岔与极小圆弧 +90° 和乐](ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.md)
   - [39.22 相遇即他人放慢脚步与双观察者错位时空几何（MODEL）：同 3-Bit 房间 10 : 1 固有时分裂、3-4-5 倾斜同时面昨夜梦境与明日同切及共同最大引力源引力河 12 : 3 : 1 等待对偶](ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.md)
-  - [39.23 无实体一元纯光本体、信息密度折射慢化与双慢光孤子交叠自陷重逢（MODEL）：零锥折返 4fb 涌现固有时、1 + ρ 离散光学度规惠更斯弯折及 24 拍梦境盘旋与谐振驻留](ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.md)
+  - [39.23 无实体一元纯光本体、信息密度折射慢化与双慢光脉冲交叠共驻重逢（MODEL）：零锥折返 4fb 端点弦间隔平方、1 + ρ 离散光学度规惠更斯弯折及 24 拍梦境盘旋与共享格共驻](ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.md)
   - [39.24 纯光与零和拆借闭环内部为何感到如此现实（MODEL）：1 : 1 同阶慢光节拍匹配与 2016 费米泡利排斥墙、因果防火墙外 7 / 8 非零惊奇占比、全局可逆下的局域光锥尾迹不可召回及第一人称在场固有时](ch39-s54-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake.md)
 
 # 终章与附录
