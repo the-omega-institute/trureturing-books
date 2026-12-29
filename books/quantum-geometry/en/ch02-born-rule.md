@@ -357,28 +357,27 @@ Let us now combine [@prop-qubit-bloch-core] and [@thm-rank-one-born-pairing] to 
 **Half a turn on the sphere is a quarter turn in Hilbert space.** On the left, going along the sphere from the north pole $\vv{a}$ to the south pole takes $\theta$ from $0^\circ$ to $180^\circ$; on the right, going from $\lvert\phi\rangle$ to the orthogonal $\lvert\phi_\perp\rangle$ takes $\theta/2$ from $0^\circ$ to $90^\circ$. The five cyan points on each side are the five rows of the table below, and the cyan numbers on the right are the weights $\cos^2(\theta/2)$: $1$, $\frac{3}{4}$, $\frac{1}{2}$, $\frac{1}{4}$, $0$. The amber arrows on both sides point to the row $\theta = 120^\circ$.
 :::
 
+::: {.theorem #thm-bloch-trace-pair title="Trace Pairing of Two Bloch Matrices" lean="D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.bloch_trace_pair"}
+For any two real vectors $\vv{a},\vv{b}\in\mathbb{R}^3$, put $\rho_{\vv{a}}=\frac12(I+B(\vv{a}))$ and $\rho_{\vv{b}}=\frac12(I+B(\vv{b}))$, using the matrix $B$ of [@prop-qubit-bloch-core]. Then
+
+$$
+\Tr(\rho_{\vv{a}}\rho_{\vv{b}})=\frac{1+\vv{a}\cdot\vv{b}}2.
+$$
+
+This matrix identity needs neither vector to have unit length.
+:::
+
+::: proof
+In the product of the two matrices the imaginary cross terms on the diagonal cancel in the trace. The identity contributes two, and the Pauli parts contribute twice the Euclidean dot product; normalization divides the result by four. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.example #ex-bloch-half-angle title="Deriving the Bloch Half-Angle Law: Why Antipodal Means Orthogonal"}
 Let a single qubit be prepared along the real unit vector $\vv{a} = (a_0, a_1, a_2) \in S^2$ and probed along the real unit vector $\vv{b} = (b_0, b_1, b_2) \in S^2$ at spatial angle $\theta \in [0, \pi]$, so that their Euclidean dot product is $\vv{a} \cdot \vv{b} = a_0 b_0 + a_1 b_1 + a_2 b_2 = \cos\theta$.
 
-By [@prop-qubit-bloch-core], their rank-one projectors are $\rho_{\vv{a}} = \frac{1}{2}(I + B(\vv{a}))$ and $P_{\vv{b}} = \frac{1}{2}(I + B(\vv{b}))$. Without touching a single complex ket, evaluate the trace pairing $\Tr(\rho_{\vv{a}} P_{\vv{b}})$ of [@thm-rank-one-born-pairing]:
+By [@prop-qubit-bloch-core], their rank-one projectors are $\rho_{\vv{a}}=\frac12(I+B(\vv{a}))$ and $P_{\vv{b}}=\frac12(I+B(\vv{b}))$. The trace pairing is the Born weight by [@thm-rank-one-born-pairing]. Applying [@thm-bloch-trace-pair] and the elementary half-angle identity gives
 
 $$
-\Tr(\rho_{\vv{a}} P_{\vv{b}}) = \frac{1}{4}\Tr\bigl(I + B(\vv{a}) + B(\vv{b}) + B(\vv{a})B(\vv{b})\bigr).
-$$
-
-Here $\Tr(I) = 2$, while the diagonal entries $a_2$ and $-a_2$ in [@prop-qubit-bloch-core] give $\Tr(B(\vv{a})) = \Tr(B(\vv{b})) = 0$. Computing the two diagonal entries of $B(\vv{a})B(\vv{b})$ directly gives
-
-$$
-\begin{aligned}
-\bigl(B(\vv{a})B(\vv{b})\bigr)_{00} &= a_2 b_2 + (a_0 - i a_1)(b_0 + i b_1) = (a_0 b_0 + a_1 b_1 + a_2 b_2) + i(a_0 b_1 - a_1 b_0), \\
-\bigl(B(\vv{a})B(\vv{b})\bigr)_{11} &= (a_0 + i a_1)(b_0 - i b_1) + (-a_2)(-b_2) = (a_0 b_0 + a_1 b_1 + a_2 b_2) - i(a_0 b_1 - a_1 b_0).
-\end{aligned}
-$$
-
-When we add the two diagonal entries to form the trace, the imaginary cross-product terms $\pm i(a_0 b_1 - a_1 b_0)$ cancel identically, leaving $2(\vv{a} \cdot \vv{b})$! Substituting this back and applying the half-angle identity $1 + \cos\theta = 2\cos^2(\theta/2)$ yields
-
-$$
-\Tr(\rho_{\vv{a}} P_{\vv{b}}) = \frac{1}{4}\bigl(2 + 0 + 0 + 2\,\vv{a}\cdot\vv{b}\bigr) = \frac{1 + \vv{a}\cdot\vv{b}}{2} = \frac{1 + \cos\theta}{2} = \cos^2\Bigl(\frac{\theta}{2}\Bigr).
+\Tr(\rho_{\vv{a}}P_{\vv{b}})=\frac{1+\vv{a}\cdot\vv{b}}2=\frac{1+\cos\theta}{2}=\cos^2\Bigl(\frac{\theta}{2}\Bigr).
 $$
 
 Every piece of the puzzle clicks into place:
@@ -570,7 +569,7 @@ $$
 p(P_{+x}) = 0.8, \qquad p(P_{+y}) = 0.5, \qquad p(P_{+z}) = 0.65 .
 $$
 
-The theorem guarantees a density matrix $\rho$ with $p(E) = \Tr(\rho E)$. Writing $\rho = \frac{1}{2}\bigl(I + \vv{r}\cdot\vv{\sigma}\bigr)$, the identities $\Tr\sigma_k = 0$ and $\Tr(\sigma_j\sigma_k) = 2\delta_{jk}$ give $\Tr(\rho P_{\vv{n}}) = \frac{1}{2}\bigl(1 + \vv{r}\cdot\vv{n}\bigr)$ (a manual derivation), so $r_k = 2p(P_{+k}) - 1$:
+The theorem guarantees a density matrix $\rho$ with $p(E) = \Tr(\rho E)$. Writing $\rho = \frac{1}{2}\bigl(I + \vv{r}\cdot\vv{\sigma}\bigr)$, [@thm-bloch-trace-pair] gives $\Tr(\rho P_{\vv{n}}) = \frac{1}{2}\bigl(1 + \vv{r}\cdot\vv{n}\bigr)$, so $r_k = 2p(P_{+k}) - 1$:
 
 $$
 \vv{r} = (0.6,\ 0,\ 0.3), \qquad

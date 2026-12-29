@@ -3,6 +3,22 @@
 
 > Leaked amplitude does not come back, not because it has vanished, but because the environment that meets the system is always a fresh one.
 
+Finite histories can be read as finite sums of spectral frequencies. A useful algebraic fact is that these sums always obey a recurrence, even when the weights are complex.
+
+::: {.lemma #lem-finite-prony-annihilation title="Annihilating Recurrence of Finite Spectral Moments" lean="D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_moment_linear_recurrence"}
+Let the nodes $\omega_\ell$ and weights $\alpha_\ell$ belong to a field, indexed by $\ell=1,\ldots,K$, and put $f_n=\sum_\ell\alpha_\ell\omega_\ell^n$ for $n\ge0$. Write $q(X)=\prod_\ell(X-\omega_\ell)$ and let $q_j$ be its coefficients. Then for every $n\ge0$,
+
+$$
+\sum_{j\in\operatorname{supp}q}q_j f_{n+j}=0,
+$$
+
+where $\operatorname{supp}q$ is the finite set of indices of nonzero coefficients. Distinctness of the nodes and positivity of the weights are not assumed.
+:::
+
+::: proof
+Swap the finite sum over coefficient indices with the finite sum over nodes. Each term contains $q(\omega_\ell)=0$, so the sum vanishes. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.remark #rem-arbitrary-density-prefix title="An Exact Prefix Bound for an Arbitrary Initial Environment Density (Manual Application)"}
 **Manual application, not formalized in this book.** Recurrence over all time leaves room for finite windows. Yet if two pure states remain fixed while their mutual coherence follows an exact geometric sequence with ratio of modulus less than one, the dimension of a fixed environment also limits the window. The argument below follows [the source, §§9–10, proof of Theorem 10.1](https://github.com/the-omega-institute/trureturing/blob/3476ce98dd3c4326181683b37fc2ddad3e33a743/docs/develop/theory/RECURSIVE_RELATIONAL_OBSERVATION_MINIMAL_RECORD_DILATIONS.md#L980-L1058). That theorem concerns a balanced ten-dimensional channel: in a fixed frame, it identifies orthonormal states $h_+,h_-$, verifies that their pure projectors are fixed and their coherence multiplier is $\lambda=1-4p$ with $|\lambda|<1$, and then uses branch histories and finite Prony annihilation. Here $a,b$ take the roles of $h_+,h_-$, and the same part of the proof applies to a model satisfying those two-state conditions. The generic two-state formulation below is an application of that proof; the source theorem itself concerns its ten-dimensional channel.
 
@@ -99,7 +115,7 @@ $$
 q(z)=\prod_{\ell=1}^K(z-\omega_\ell)=\sum_{j=0}^K q_jz^j.
 $$
 
-Substitution gives $\sum_{j=0}^Kq_jf_j=\sum_\ell\alpha_\ell q(\omega_\ell)=0$, without positive weights. If $N\ge K$, the geometric values within the window would give $q(\lambda)=0$. This is impossible: all roots of $q$ lie on the unit circle, whereas $|\lambda|<1$. Thus $N<K\le d^2$, or $N+1\le d^2$. Zero and negative $\lambda$ are included: the zeroth power is always $1$, and at $\lambda=0$ one has $q(0)=(-1)^K\prod_\ell\omega_\ell\ne0$. The endpoints $\lambda=\pm1$ violate strict contraction, so this contradiction does not apply there.
+By [@lem-finite-prony-annihilation] at $n=0$, padding its coefficient support by zero terms gives $\sum_{j=0}^Kq_jf_j=0$, without positive weights. If $N\ge K$, the geometric values within the window would give $q(\lambda)=0$. This is impossible: all roots of $q$ lie on the unit circle, whereas $|\lambda|<1$. Thus $N<K\le d^2$, or $N+1\le d^2$. Zero and negative $\lambda$ are included: the zeroth power is always $1$, and at $\lambda=0$ one has $q(0)=(-1)^K\prod_\ell\omega_\ell\ne0$. The endpoints $\lambda=\pm1$ violate strict contraction, so this contradiction does not apply there.
 
 For qubit dephasing take $m=2,a=e_0,b=e_1$: the diagonal pure states stay fixed and the off-diagonal entries acquire the factor $\lambda^n$, exactly as required. Consequently, at $d=2$ one has $N\le3$: no initial environment density can support an exact common prefix through the fourth step. This is a necessary bound for the stated autonomous model; qutrit attainment for four steps is given separately in [@rem-four-step-qutrit], and parameters at which the bound is attained in [@rem-general-density-saturated-window]. The bound alone supplies no exact minimum environment dimension for general windows, general attainability, approximate error bound, or physical realization of arbitrary spectral moment data, and it is not a universal physical law. Unperturbed marginal channel identities likewise do not determine the full joint-state histories of a retained environment or a process tensor with intermediate interventions. The formal status of this generic application remains unsettled; verification of its components does not make it a Lean-verified statement.
 :::

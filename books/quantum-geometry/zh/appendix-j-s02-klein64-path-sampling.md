@@ -314,18 +314,18 @@ $$
 
 ### 一份输入能实现哪些选胞概率转移？ {#sec-klein64-stochastic-readout}
 
-::: {.theorem #thm-klein64-stochastic-readout title="同维读出的随机转移" status="written-proof" proof="pf-klein64-stochastic-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, One-copy stochastic maps on cell readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1505"}
-固定 $d\ge2$ 维读出基。设完全正、迹不增的线性成功分支 $\Phi$ 输入和输出均为 $d$ 维，每个态的成功概率都为正。令 $K$ 为有序槽上的列随机矩阵，要求对每个密度矩阵 $R$ 都有 $q(\Phi(R))=Kq(R)$，其中 $q_{ij}(X)=|X_{ij}|^2/\operatorname{tr}(X^2)$。这样的设备恰有两类。一类是 $\Phi(X)=pUXU^*$，其中 $0<p\le1$ 且 $U$ 是单项式幺正。另一类是 $\Phi(X)=\operatorname{tr}(FX)\tau$，其中 $0<F\le I$，$\tau$ 是固定密度矩阵。
+::: {.theorem #thm-klein64-stochastic-readout title="同维读出的随机转移" lean="D5/S3/Quantum/AURICOmega/OneCopyReadout/ExactStochasticLaws.exact_stochastic_laws D5/S3/Quantum/AURICOmega/OneCopyReadout/FixedPreparationReadout.fixed_preparation_readout"}
+固定 $d\ge2$ 维读出基。设完全正的线性映射 $\Phi$ 输入和输出均为 $d$ 维；$K$ 为有序槽上的固定列随机矩阵。对每个密度矩阵 $R$ 都以正概率且至多概率一成功，并满足 $q(\Phi(R))=Kq(R)$，其中 $q_{ij}(X)=|X_{ij}|^2/\operatorname{tr}(X^2)$，当且仅当属于以下两类：
+
+- $\Phi(X)=pUXU^*$，其中 $0<p\le1$ 且 $U$ 是单项式幺正。去除共同的基置换后，$K$ 固定每个对角槽，在每对反向槽上各自作用块 $\bigl(\begin{smallmatrix}t&1-t\\1-t&t\end{smallmatrix}\bigr)$，其中 $0\le t\le1$，不转移到其他槽。
+- $\Phi(X)=\operatorname{tr}(FX)\tau$，其中 $0<F\le I$，$\tau$ 是固定密度矩阵。记 $v=q(\tau)$，则 $K$ 的每个对角列等于 $v$，每对反向列之和等于 $2v$。对任意这样的 $F,\tau$，固定态制备都是不依赖于 $K$ 而选定的完全正映射。
+
 :::
 
 ::: {.proof #pf-klein64-stochastic-readout}
-记 $P(X)=\operatorname{tr}(X^2)$、$P'(X)=\operatorname{tr}(\Phi(X)^2)$。对输出槽 $a$ 记 $S_a(X)=\sum_bK_{ab}|X_b|^2$。在厄米矩阵的实坐标中，交叉相乘给出四次多项式恒等式 $P|\Phi(X)_a|^2=P'S_a$。齐次性将等式推广到正定锥，因而推广到整个实向量空间。$P$ 是正定二次型，在 $d^2$ 个变量上不可约，因为实一次因子的零集会包含非零向量。若读数随输入改变，至少一个 $S_a$ 不是 $P$ 的倍数。唯一分解遂给出 $P'=cP$，其中 $c>0$。
+读数不恒定时，比较交叉相乘的纯度恒等式，迫使输入与输出的 Hilbert–Schmidt 范数成固定比例。完全正性与同维条件给出缩放幺正，而对角输入迫使其支撑为置换。读数恒定时，归一化成功输出具有相同纯度并构成凸集，故只能是一个态。用基态及每对坐标的等幅叠加态确定精确的列条件；相反方向总有相同权重。
 
-极化后二者在厄米矩阵上保持同一比例的 Hilbert–Schmidt 内积。复线性延拓给出 $\Phi^\dagger\Phi=c\,\mathrm{id}$。若 $\Phi$ 的 Kraus 算子为 $A_s$，则 $A_s^*A_t$ 是复合分支的 Kraus 算子。恒等信道的 Choi 矩阵秩一，所以每个 $A_s^*A_t$ 都是 $I$ 的标量倍数。取非零的 $A_s$，由输入输出同维可知它正比于某个幺正 $U$，其余算子也都正比于同一个 $U$。对角输入 $X=\operatorname{diag}(x_i)$ 的第 $k$ 个输出对角权重正比于 $(\sum_i|U_{ki}|^2x_i)^2$；由 $P'=cP$，它同时等于只含 $x_i^2$ 项的二次式的常数倍。比较交叉项，每行只得一个非零元素，故 $U$ 为单项式幺正。
-
-若读数恒为 $v$，归一化输出的对角布居正比于 $(\sqrt{v_{ii}})_i$。迹为一确定比例，也确定纯度。归一化成功输出的集合是凸的，因为按各自成功概率的倒数调节输入混合权重就能实现任意输出混合。平方 Hilbert–Schmidt 范数严格凸，故这个等纯度凸集只有一个态 $\tau$。取 $F=\Phi^\dagger(I)$ 即得所述分支。反过来，两种形式都给出所需转移。
-
-$K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正情形，去除共同的基置换后，对角槽固定，每对反向槽上各自作用一个 $\bigl(\begin{smallmatrix}t&1-t\\1-t&t\end{smallmatrix}\bigr)$，其中 $0\le t\le1$。在固定态情形，每个对角列等于 $v=q(\tau)$，每对反向列之和等于 $2v$。这些列条件也充分，因为相反方向总有同一权重。
+完整证明由 Lean 内核检验。
 :::
 
 ::: {.theorem #thm-klein64-finite-copy-child title="有限份输入下随机平移的最小子系统维数" lean="D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained"}

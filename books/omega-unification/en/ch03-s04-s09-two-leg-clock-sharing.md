@@ -93,23 +93,34 @@ With every positive cell at least $1/40$, a common report with deterministic abs
 
 **Can three legs with the same rate distribution share one optimal coupling at two delays?** `MODEL` Give the legs durations in the ratio $2:3:4$ and use one zero ordinate independent of the rates throughout. The normalized rate of leg $i$ is $X_i=3/4+x_i/1024$, with each $x_i$ uniform on $-6,-1,1,6$ and with arbitrary joint law. Write $W=2x_1+3x_2+4x_3$, so the effective rate is $S=3/4+W/9216$. The [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $\rho=1/2+i\gamma$ for each nontrivial zero, so the centered spectral phases along the legs add to $\gamma t S$. Put $L=\log 2$ and $J=L/\sqrt2$. For $h=-8,2$, set $q_h=3/4+h/9216$, $t_h=L/q_h$, and $\lambda_h=t_h/9216$. Both thresholds lie in $(2/3,1)$, giving $L<t_h<\log 3$ since $8<9$ implies $(3/2)\log 2<\log 3$. After subtracting the calibrated background, the prime-$2$ response divided by $J\lambda_h$ is $R_h=\mathbb E[\sinh(\lambda_h(W-h)_+)/\lambda_h]$. [Explicit formula for the first-prime term](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-first-prime-tail)
 
-`ARGUED` First use the hinge readings $C_h=\mathbb E(W-h)_+$. Every coupling has $\mathbb EW=0$, so
+::: {.theorem #thm-ou-three-leg-perturbed-hinge-obstruction title="No common optimum for the two perturbed hinge costs" lean="D5/S3/Geometry/ProbabilityTransport/ThreeLegPrimeCouplingRefutation.result"}
+Let each of three states $x_1,x_2,x_3$ have uniform marginal on $\{-6,-1,1,6\}$, with arbitrary dependence, and put $W=2x_1+3x_2+4x_3$. For every pair of real cost arrays $f,g$ on the state triples satisfying
 $$
-C_{-8}+C_2=8+\mathbb E\!\left[(-8-W)_++(W-2)_+\right].
+(W+8)_+\le f\le(W+8)_+ + 1/100,\qquad
+(W-2)_+\le g\le(W-2)_+ + 1/100
 $$
-The term in brackets is the distance of $W$ from $[-8,2]$. In the state order $-6,-1,1,6$, define three tables $a_1=(7,5,4,0)$, $a_2=(9,4,3,0)$, and $a_3=(12,9,7,0)$. At every triple this distance is at least $16-a_1(x_1)-a_2(x_2)-a_3(x_3)$. To check, fix the first two coordinates, add the three table values to the distance, subtract $16$, and take the minimum over the four values of $x_3$. The four resulting rows are $(0,2,1,0)$, $(0,0,1,1)$, $(3,0,0,0)$, and $(0,0,0,0)$. Averaging with the three fixed marginals gives a mean distance of at least $16-(16+16+28)/4=1$, so $C_{-8}+C_2\ge9$.
+pointwise, there is no nonnegative joint probability table with the given margins minimizing both $\mathbb E f$ and $\mathbb E g$ among all such tables.
+:::
 
-Coupling $P$ assigns equal probability to $(-6,-6,6),(-1,1,1),(1,6,-6),(6,-1,-1)$, yielding $W=-6,5,-4,5$ and $C_{-8}(P)=8$. Coupling $Q$ assigns equal probability to $(-6,6,-1),(-1,-6,6),(1,-1,1),(6,1,-6)$, yielding $W=2,4,3,-9$ and $C_2(Q)=3/4$. Each column of either coupling contains all four states. Since $0\le (W-h)_+\le62$ and $0<\lambda_h<2/9216$, the hyperbolic sine argument is less than one. The Taylor remainder and $\cosh(1)<2$ give $0\le\sinh u-u\le u^3/3$ for $0\le u\le1$. Hence every coupling satisfies
+The finite obstruction comes from three one-coordinate potentials: in state order $-6,-1,1,6$ they are $(7,5,4,0)$, $(9,4,3,0)$ and $(12,9,7,0)$. Their uniform marginal averages force the sum of the two unperturbed expectations to be at least $9$. The two competing couplings have unperturbed expectations $8$ and $3/4$ for their corresponding costs, so their total even after both perturbations is strictly below $9$.
+
+`ARGUED` For the calibrated spectral application, put $C_h=\mathbb E(W-h)_+$ for the hinge expectations. Since $0\le (W-h)_+\le62$ and $0<\lambda_h<2/9216$, the hyperbolic sine argument is less than one. The Taylor remainder and $\cosh(1)<2$ give $0\le\sinh u-u\le u^3/3$ for $0\le u\le1$. Hence every coupling satisfies
 $$
 0\le R_h-C_h\le\frac{4\cdot62^3}{3\cdot9216^2}<\frac1{100}.
 $$
-The two readings add to at least $9$ under any one coupling, while $R_{-8}(P)+R_2(Q)<8+3/4+2/100<9$. Thus every coupling can be strictly improved at one or both delays. This obstruction uses three identical rate marginals, fixed unequal durations, and two background-subtracted readings. The earlier example of a Fréchet class with no convex-order minimum uses three different distributions. [Bernard, Jiang, and Wang, Example 3.1](https://www.math.uwaterloo.ca/~wang/papers/2014Bernard-Jiang-Wang-IME.pdf)
+The same Taylor bound holds pointwise on every state triple, so the perturbed cost functions meet the hypotheses of [@thm-ou-three-leg-perturbed-hinge-obstruction]. No coupling is a minimizer of both spectral readings. This obstruction uses three identical rate marginals, fixed unequal durations, and two background-subtracted readings. The earlier example of a Fréchet class with no convex-order minimum uses three different distributions. [Bernard, Jiang, and Wang, Example 3.1](https://www.math.uwaterloo.ca/~wang/papers/2014Bernard-Jiang-Wang-IME.pdf)
 
 <a id="jump-clock-three-leg-address-spacing"></a>
 
 **How should the duration be split to separate all three-leg clock states?** `MODEL` Use the three rates $3/4+x_i/1024$ and one shared independent zero ordinate. Each $x_i$ is one of $-6,-1,1,6$, and the joint preparation is arbitrary. Let the duration fractions $a,b,c\ge0$ sum to one. First compare the addresses $ax_1+bx_2+cx_3$. If two different states have the same address, the minimum spacing is zero.
 
-`ARGUED` The largest minimum spacing is $2/19$, attained precisely by the ratio $2:4:13$ and its permutations. Sort the weights and multiply them by $19$, writing $A\le B\le C$. The difference set for one coordinate is exactly $D=\{0,\pm2,\pm5,\pm7,\pm12\}$, and the three differences can be chosen independently. The spacing test therefore compares $|d_1A+d_2B+d_3C|$ for all nonzero $d\in D^3$ under $A\ge0$, $A\le B\le C$, and $A+B+C=19$. At $(A,B,C)=(2,4,13)$ all $728$ integer absolute values are at least $2$, and $d=(5,-2,0)$ gives equality. The upper bound can be checked by intersecting rational half-planes. Eliminate $C=19-A-B$ and start with the triangle whose vertices are $(0,0),(0,19/2),(19/3,19/3)$. For each $d$ with positive first nonzero coordinate, intersect each remaining piece with $d_1A+d_2B+d_3C\ge2$ and separately with $d_1A+d_2B+d_3C\le-2$, retaining line segments and single points. Insert the intersections with each boundary and discard the vertices outside the half-plane. Only $(A,B)=(2,4)$ remains. The constraints use the original differences, so each one comes from a pair of actual addresses.
+Sort the weights and multiply them by $19$, writing $A\le B\le C$. The difference set for one coordinate is $D=\{0,\pm2,\pm5,\pm7,\pm12\}$; every difference choice in $D^3$ is realized independently in the three coordinates.
+
+::: {.theorem #thm-ou-three-clock-spacing-exclusion title="Exclusion of other three-clock spacing optima" lean="D5/S3/Geometry/ProbabilityTransport/ThreeClockSpacing.result"}
+Under $0\le A\le B\le C$ and $A+B+C=19$, if $|d_1A+d_2B+d_3C|\ge2$ for every nonzero $d\in D^3$, then $(A,B,C)=(2,4,13)$, and at least one of these differences has absolute value $2$.
+:::
+
+The closed-half-plane splits for actual coefficient triples exclude every other real duration, including boundary weights. `ARGUED` Attainment itself is a separate finite arithmetic check: at $(2,4,13)$ all $728$ nonzero difference triples have absolute values at least $2$, with equality at $(5,-2,0)$. Dividing by $19$ gives the optimum spacing $2/19$, attained precisely by the stated ratio and its permutations.
 
 `ARGUED` In effective clock-rate units the optimal spacing is $\delta=1/9728$. For a calibrated rate read on each trial, nearest-address decoding tolerates error strictly less than $\delta/2$. At error $\delta/2$, a closest pair of addresses can give the same midpoint reading.
 
