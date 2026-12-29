@@ -32190,6 +32190,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSharpnessWitness.six_readings_no_higher_holder_exponent": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSharpnessWitness",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSharpnessWitness.six_readings_no_higher_holder_exponent",
+      "kind": "theorem",
+      "statement_id": "sha256:160268780d50cc9d0a2fa3b6b4b0a34ae9d05e981375b44501aa9c501f4f41f4",
+      "line": 783,
+      "signature": "theorem six_readings_no_higher_holder_exponent (β K radius : ℝ) (hβ : 1/2 < β) (hK : 0 ≤ K) (radius0 : 0 < radius) : ∃ δ > 0, δ ≤ radius ∧ ∃ ρ : StateMatrix, ρ.PosSemidef ∧ ρ.trace = 1 ∧ (∀ k : Slot, |addressMass ρ k - ![(7/48 : ℝ),5/48,1/12,1/6,5/24,7/24] k| ≤ δ) ∧ ∀ P : StateMatrix, P.PosSemidef → P.trace = 1 → P*P=P → K * δ ^ β < traceNorm (ρ-P)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSharpnessWitness.six_readings_sharpness_witness": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSharpnessWitness",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSharpnessWitness.six_readings_sharpness_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:160268780d50cc9d0a2fa3b6b4b0a34ae9d05e981375b44501aa9c501f4f41f4",
+      "line": 762,
+      "signature": "theorem six_readings_sharpness_witness (ε : ℝ) (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : ∃ ρ : StateMatrix, ρ.PosSemidef ∧ ρ.trace = 1 ∧ (∀ k : Slot, |addressMass ρ k - ![(7/48 : ℝ),5/48,1/12,1/6,5/24,7/24] k| ≤ ε^2) ∧ (∃ P : StateMatrix, P.PosSemidef ∧ P.trace = 1 ∧ P * P = P ∧ traceNorm (ρ - P) / 2 = 9 * ε / (16 + 9 * ε)) ∧ ∀ P : StateMatrix, P.PosSemidef → P.trace = 1 → P * P = P → 9 * ε / (16 + 9 * ε) ≤ traceNorm (ρ - P) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.half_parameter_certificate": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSpectralStability.half_parameter_certificate",
