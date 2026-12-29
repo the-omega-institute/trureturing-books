@@ -42310,6 +42310,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/OneCopyReadout/ExactStochasticLaws.exact_stochastic_laws": {
+      "module": "D5/S3/Quantum/AURICOmega/OneCopyReadout/ExactStochasticLaws",
+      "name": "D5.S3.Quantum.AURICOmega.OneCopyReadout.OrderedReadout.exact_stochastic_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:7a94dc007b6a4c43c1b71a20b4bad6f830d1f4cc0f6088ccf009b994fe573646",
+      "line": 170,
+      "signature": "theorem exact_stochastic_laws (Φ : CompletelyPositiveMap (CStarMatrix I I ℂ) (CStarMatrix I I ℂ)) (K : I × I → I → I → ℝ) (probability : probabilityColumns K) : SuccessReadout Φ K ↔ (∃ (p : Equiv.Perm I) (α : ℝ) (U : Matrix I I ℂ), 0 < α ∧ α ≤ 1 ∧ U ∈ Matrix.unitaryGroup I ℂ ∧ (∀ r j, r ≠ p j → U r j = 0) ∧ (∀ X, canonicalAction Φ X = (α : ℂ) • (U * X * Uᴴ)) ∧ PermutationColumns (reindex p K)) ∨ (∃ E τ : Matrix I I ℂ, E.PosDef ∧ ((1 : Matrix I I ℂ) - E).PosSemidef ∧ τ.PosSemidef ∧ τ.trace = 1 ∧ (∀ X, canonicalAction Φ X = (E * X).trace • τ) ∧ FixedColumns K τ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/OneCopyReadout/FixedPreparationReadout.fixed_preparation_readout": {
+      "module": "D5/S3/Quantum/AURICOmega/OneCopyReadout/FixedPreparationReadout",
+      "name": "D5.S3.Quantum.AURICOmega.OneCopyReadout.fixed_preparation_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:1480a6a1b0a97f37cbfa9cb17e7e87b95691ecdfa36d2fda789526a1fb219162",
+      "line": 102,
+      "signature": "theorem fixed_preparation_readout [Nonempty I] (E τ : Matrix I I ℂ) (effect : E.PosDef) (bounded : ((1 : Matrix I I ℂ) - E).PosSemidef) (state : τ.PosSemidef) (output_trace : τ.trace = 1) : ∃ Φ : CompletelyPositiveMap (CStarMatrix I I ℂ) (CStarMatrix I I ℂ), (∀ X, canonicalAction Φ X = (E * X).trace • τ) ∧ (∀ K, SuccessReadout Φ K ↔ FixedColumns K τ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64OutputPlaneNormalizer.output_plane_split": {
       "module": "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64OutputPlaneNormalizer",
       "name": "D5.S3.Quantum.AURICOmega.OutputPlane.Klein64OutputPlaneNormalizer.output_plane_split",
