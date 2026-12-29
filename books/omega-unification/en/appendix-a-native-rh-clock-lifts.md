@@ -809,3 +809,88 @@ $$
 \le\frac{2+2/\sqrt3}{s}+\frac{1+\sqrt3}{s^2}.
 $$
 The last expression is below $1/20$ at $s=64$ and decreases thereafter. Thus $s<64$, $N<260$, and the total number of legs is at most $260$. This restricts the search for a better coefficient to a finite family of leading clock and length equations.
+
+## The matched-time search reduces to seven primitive legs {#ou-rh-thin-native-primitive-seven-leg-bound}
+
+At exact reset clock and matched constant-speed proper time, every primitive family with leading full-panel coefficient at most $0.636$ has at most seven legs for sufficiently short spans. The two-or-more expensive-step case still has at most four legs. With exactly one expensive step, there are at most three cheap steps if only one cheap portion has a nonzero shortcut, and at most six if both portions do.
+
+Use the positive-cost reduction from the preceding word bound. Let $N$ be the number of cheap steps, $p$ their normalized squared chord, $q$ the expensive squared chord, and $s=\sqrt{q/p}$. Write $j\in\{0,1,2\}$ for the number of nonzero shortcuts of the cheap portions. Each such shortcut has length $\sqrt p$. If $j=0$, the direct squared chord is $q$, and the leading clock would require $Np=0$. Otherwise the leading clock gives $Q=|D|^2=p(s^2+N)$ and the chord bound gives $N\le2js+j^2$.
+
+The reduced polygon has cross norm at most $j\sqrt{pq}+\binom j2p$. The deleted loops use, after adding the shortcuts, at most $N+j$ cheap edges. Their cross norm is at most $(N+j)p/(2\sqrt3)$ by the signed winding estimate on the equilateral triangle. Combined with $|A|/Q>1/20$ from the doubled-axis observations, this confines $s$ to
+$$
+s\ge\max(1,(N-j^2)/(2j)),\qquad
+\frac{s^2+N}{20}\le js+\binom j2+\frac{N+j}{2\sqrt3}.
+$$
+The second inequality gives an explicit upper endpoint for $s$.
+
+To use the length constraint, let $d$ be the expensive edge, $D$ the full chord, and $\widehat D=D/|D|$. The sum of the cheap projections onto the chord, divided by $|D|$, is
+$$
+\rho=\frac{(D-d)\cdot D}{Q}
+=\frac{Np+|D-d|^2}{2Q}\le\frac{N+j^2}{2(s^2+N)}.
+$$
+Let $\lambda_b=1/\sqrt2$, $\mu=\lambda_b-1/2$, and $B=\lambda_b^2-\mu^2$. At leading order the body length of a vector $e$ is the norm of $(\mu|e|,\sqrt B\,e\cdot\widehat D)$. Summing the cheap norms and applying the triangle inequality bounds their contribution divided by $|D|$ below by $\sqrt{\mu^2N^2/(s^2+N)+B\rho^2}$. The expensive contribution is at least $\lambda_b(1-\rho)$. The sum of these two bounds is decreasing in $\rho\ge0$, since $\sqrt B<\lambda_b$. Substitute the upper bound on $\rho$ and put $t=1/(s^2+N)$. The resulting lower bound is
+$$
+\lambda_b\left(1-\frac{N+j^2}{2}t\right)
++\sqrt{\mu^2N^2t+B\frac{(N+j^2)^2}{4}t^2}.
+$$
+It is concave in $t$, so testing the two endpoints of the interval for $s$ suffices to exclude an exact leading length match. The target normalized length is $\sqrt{\lambda_b^2+\mu^2}$.
+
+The earlier coarse bound gives $N\le259$. Outward interval evaluation over this finite range leaves cheap counts $1,2,3$ for $j=1$ and $2,3,4,5,6$ for $j=2$. For excluded counts with nonempty $s$ interval, the smallest certified excess over target length is greater than $0.00551$ for $j=1$ and $0.00292$ for $j=2$. The resulting total is at most seven legs. Removing words that fail an endpoint test only uses necessary leading constraints, so the remaining counts still require the clock, length, and signed panel comparison on their actual seed directions.
+
+## Global primitive matched-time radius enclosure {#ou-rh-thin-native-primitive-seven-leg-global}
+
+Let $E_{\mathrm p}(x_0)$ be the infimum of the full raw-panel radius over arbitrary positive acute primitive words with the prescribed thin RH endpoints, reset clock, and constant-speed proper time. Then
+$$
+0.635578860
+\ \le\ \liminf_{x_0\to0}\frac{E_{\mathrm p}(x_0)}{x_0^2}
+\ \le\ \limsup_{x_0\to0}\frac{E_{\mathrm p}(x_0)}{x_0^2}
+\ \le\ 0.635578861 .
+$$
+The upper bound is realized to this precision by the four-leg backtrack witness. The lower bound covers every primitive word length.
+
+A single primitive leg with the prescribed endpoints has leading normalized length $\lambda_b$, below the target $K_b=\sqrt{\lambda_b^2+\mu^2}$. For two legs, the leading clock makes the two chord vectors orthogonal. Write $t$ and $1-t$ for their squared lengths divided by the squared direct chord. The normalized body length is $f(t)+f(1-t)$, where $f(t)=\sqrt{\mu^2t+Bt^2}$ and $B=\lambda_b^2-\mu^2$. This is strictly concave and reaches $K_b$ only at $t=1/2$. Thus a length-matched two-leg sequence would preserve the leading transverse return after alignment. The earlier order-$\beta$ length deficit excludes this sequence at exact proper time. The vanishing-minimum-cost sector has leading radius $1/\sqrt2$. Any sequence approaching the lower threshold in the display therefore has positive limiting minimum cost and, by the seven-leg bound, admits a subsequence with a fixed word of three through seven legs.
+
+For a fixed word of rotations, write $M_i$ for the cumulative action, $M_0=I$, and let its leading displacement vectors and direct chord be $a_i=(M_i-M_{i-1})u$ and $D=(M_n-I)u$. Put $Q=|D|^2$ and let $A=\sum_{i<j}a_i\times a_j$. The exact leading conditions and the quantities relevant to the panel are
+$$
+\sum_i |a_i|^2=Q,\qquad
+\sum_i\sqrt{\mu^2|a_i|^2 Q+B(a_i\cdot D)^2}=K_b Q,\qquad
+z=\frac{|A\cdot D|}{Q^{3/2}},\quad
+g=\left|\frac{|A\times D|}{Q^{3/2}}-\frac12\right|.
+$$
+These quantities use seed units. Since $r=2x_0/|D|$ and the leading fan Spin is $r^2 A/4$, the displayed $z,g$ are the magnitude of the axial difference and the transverse radial gap in units of $x_0^2$. Any radius at most $e=0.635578860$ would require
+$$
+2z\le e,\qquad
+g^2\le(e/2)^2+(e/2-z)^2.
+$$
+Indeed the doubled axes and corners require transverse magnitudes $X,Y\le e/2$ and $X+Y\le e-z$, while $X^2+Y^2\ge g^2$. For $0\le z\le e/2$ the largest possible squared magnitude occurs at $(X,Y)=(e/2,e/2-z)$ or its swap.
+
+The finite replay forms the clock matrix with integer entries and uses exact rational congruence to diagonalize it. A definite form gives no seed. A semidefinite form can be evaluated on its kernel, which has dimension at most one in the retained list. A zero direct chord on that kernel gives a word on one line and thus no exact multi-leg clock. For an indefinite form, select the one coordinate of isolated sign. In each of the two projective charts the remaining coordinates are $1$ and $t\in[-1,1]$. Solve for the isolated coordinate by a square root with both signs. This covers every real nonzero seed of the conic, including its rank-two cases. Dyadic subdivision with outward intervals excludes a box only when the length residual has a strict sign or one of the two panel inequalities fails. The square-root enclosure uses the known nonnegativity of the radicands, including boxes at zero-length boundaries of leading legs.
+
+Conjugation by signed coordinate rotations and reversal with inverse gates preserve the clock, body lengths, and the two panel magnitudes. For three and four legs the replay takes representatives of all primitive words. For five through seven legs the previous bound leaves exactly one expensive gate and two nonzero cheap shortcuts. Conjugation puts the cheap line on the line of $C$ and the expensive gate on $B$ or $B^{-1}$. The replay handles both signs, both cheap orientations, and every interior placement. The respective representative counts are $16,102,26,64,164$. Every chart or kernel is excluded at $e$, with no uncovered interval. Any violation of the lower display would yield a leading seed in this covered list and contradict the certified exclusions.
+
+For the upper bound, narrow the four-leg length bracket to $[0.0710884335232,0.0710884335234]$. The endpoint length signs persist, and outward evaluation of the radial coefficient gives $0.635578860959$ with radius less than $3.0\cdot10^{-13}$. The simple positive clock root lifts the bracket to every sufficiently short span as before.
+
+## Exact leading matched-time primitive radius {#ou-rh-thin-native-primitive-seven-leg-minimum}
+
+The infimum over all primitive routes at exact reset clock and matched constant-speed proper time has a leading asymptotic coefficient
+$$
+\lim_{x_0\to0}\frac{E_{\mathrm p}(x_0)}{x_0^2}
+=\sqrt2\left(\frac12-\sqrt{t_*(1-4t_*)}\right)
+=0.635578860959065284836\ldots .
+$$
+Here $t_*$ is the unique root in $(0,1/4)$ of
+$$
+3\sqrt{\mu^2t+4Bt^2}
++\sqrt{\mu^2(1-3t)+B(1-2t)^2}
+=K_b,\qquad
+B=\lambda_b^2-\mu^2,\quad K_b=\sqrt{\lambda_b^2+\mu^2}.
+$$
+Exactly three word classes can give the minimizing leading coefficient under the signed-coordinate conjugations and reversed inverse words used in the finite certificate. All have four legs.
+
+Use the same representatives as in the global enclosure. Run the interval exclusion at its upper endpoint $0.635578861$. Every representative is excluded except the four-leg classes $(0,1,4,1)$, $(0,4,0,6)$, and $(0,4,1,4)$ in the replay's fixed gate ordering. The indices enumerate the eight order-three relative rotations. The three separate classes have the same leading length and panel problem.
+
+In each case two consecutive legs are mutually inverse and cancel exactly in the round return. Let $a$ be the surviving cheap displacement, $d$ the expensive one, $p=|a|^2$, $q=|d|^2$, and $Q=|a+d|^2$. All three cheap legs have squared length $p$ and the same absolute projection on $D=a+d$. For the repeated-arc representatives this is immediate. In the split representative, the two cheap backtracks are after the expensive leg. The endpoint action $M$ is a half-turn and their cheap displacement is $Ma$. Since $M^T D=-D$, their absolute longitudinal projection again agrees with that of $a$. These relations are also checked by the exact integer edge matrices.
+
+The clock is $Q=3p+q$, so $a\cdot d=p$. Put $t=p/Q$. Then $q/Q=1-3t$, $a\cdot D/Q=2t$, and $d\cdot D/Q=1-2t$. The normalized total length is the left side of the equation for $t_*$. The surviving triangle has zero axial Spin, and its weighted transverse radius divided by $x_0^2$ tends to $|a\times d|/Q=\sqrt{t(1-4t)}$. The cross identity confines $t$ to $[0,1/4]$. On this interval the length function is strictly concave. The first square-root summand is strictly concave. For the second, the quadratic under the square root has $4ac-b^2=-9\mu^4-8B\mu^2<0$ when written as $at^2+bt+c$. The length function is below $K_b$ at zero and above $K_b$ at $1/4$, yielding a unique crossing. Outward intervals isolate it near $0.002584847431000735875$.
+
+For each retained class a real clock chart has a simple isolated coordinate on a bracket where $t$ crosses $t_*$. The clock residual divided by the squared seed radius extends smoothly to the leading quadratic with nonzero derivative in that coordinate. The bracket therefore continues to the exact clock for short spans, and its two strict body-length signs persist. The exact body length follows by continuity. Conversely, any sequence approaching the infimum must eventually lie below the certified upper threshold to leading order, so its subsequential limits belong to the three retained classes. Their unique normalized length root gives the same panel coefficient. This establishes the limit and the leading optimal classes.
