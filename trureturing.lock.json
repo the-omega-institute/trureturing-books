@@ -36429,6 +36429,32 @@
         "propext"
       ]
     },
+    "D5/S3/LinearAlgebra/Matrix/TransportTableSigns.shared_mounting_all_angles_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/TransportTableSigns",
+      "name": "D5.S3.LinearAlgebra.Matrix.TransportTableSigns.shared_mounting_all_angles_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e7578939912c3dc608b1e0b93d6437dcece39709337f1c53e0e815daf8a58e7b",
+      "line": 915,
+      "signature": "theorem shared_mounting_all_angles_iff (direct broken midpoint half : Fin 2 → Rotation) (c z : Fin 2 → ℝ) (twist : ∀ n, ((direct n)⁻¹*broken n)^2≠1) (factorD : ∀ n, direct n=midpoint n*(half n)⁻¹) (factorB : ∀ n, broken n=midpoint n*half n) (block : ∀ n, (half n:Table)=twistBlock (c n) (z n)) (s x y w : ℝ) (r11 : (↑((midpoint 0)⁻¹*midpoint 1):Table) 1 1=1-2*(x^2+w^2)) (r12 : (↑((midpoint 0)⁻¹*midpoint 1):Table) 1 2=2*(y*w-s*x)) (r21 : (↑((midpoint 0)⁻¹*midpoint 1):Table) 2 1=2*(y*w+s*x)) (r22 : (↑((midpoint 0)⁻¹*midpoint 1):Table) 2 2=1-2*(x^2+y^2)) : (∃ input output : Rotation, mountedResidua",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/TransportTableSigns.squared_table_iff_endpoint_signs": {
+      "module": "D5/S3/LinearAlgebra/Matrix/TransportTableSigns",
+      "name": "D5.S3.LinearAlgebra.Matrix.TransportTableSigns.squared_table_iff_endpoint_signs",
+      "kind": "theorem",
+      "statement_id": "sha256:e7578939912c3dc608b1e0b93d6437dcece39709337f1c53e0e815daf8a58e7b",
+      "line": 195,
+      "signature": "theorem squared_table_iff_endpoint_signs {A B : Table} (hA : A∈orthogonalGroup (Fin 3) ℝ) (hB : B∈orthogonalGroup (Fin 3) ℝ) : squaredTable B=squaredTable A ↔ EndpointSigns A B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/LinearAlgebra/Matrix/UnitDiagonalPairForm.form_nonnegative_iff": {
       "module": "D5/S3/LinearAlgebra/Matrix/UnitDiagonalPairForm",
       "name": "D5.S3.LinearAlgebra.Matrix.UnitDiagonalPairForm.form_nonnegative_iff",

@@ -850,11 +850,11 @@ $$
 
 ### 几组端架读数足以辨出正交转角？ {#ou-transport-remounted-heights}
 
-`MODEL / ARGUED` 在单位球面上取初始法向 $e_1$，将折行的两条正交短边固定为 $rx,x$，其中 $r>0$。记折行与同端点的最短弧的完整输运为 $B(x),D(x)\in SO(3)$。两条路线共用输入、输出端架。用可独立调节的旋转 $U,V$ 表示两端的坐标变换后，仪器读出 $UD(x)V$ 与 $UB(x)V$ 各自的逐项平方。只测一个三角形时，可把输出端架对准两次输运的中间位置，再把相对旋转轴对准一条坐标轴。两张表于是对应绕该轴转过相反半角，所有读数相等。[单高度端架构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302635746)
+`MODEL / ARGUED` 在单位球面上取初始法向 $e_1$，将折行的两条正交短边固定为 $rx,x$，其中 $r>0$。记折行与同端点的最短弧的完整输运为 $B(x),D(x)\in SO(3)$。两条路线共用输入、输出端架。用可独立调节的旋转 $U,V$ 表示两端的坐标变换后，仪器读出 $UD(x)V$ 与 $UB(x)V$ 各自的逐项平方。只测一个三角形时，可把输出端架对准两次输运的中间位置，再把相对旋转轴对准一条坐标轴。两张表于是对应绕该轴转过相反半角，所有读数相等。[单高度端架构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302635746) 在几何实验中，取两个尺度 $x_i$，记 $D_i=D(x_i)$、$B_i=B(x_i)$，相对扭转均绕 $e_1$ 且角度在 $(0,\pi)$ 内。令 $M_i=D_i(D_i^\top B_i)^{1/2}$，平方根取主值，并记 $R=M_1^\top M_2$。若其旋转角小于 $\pi/2$，以单位四元数 $(s,X,Y,Z)$ 表示它，则 $s^2>1/2$，判据化为 $|2sX|\le Y^2+Z^2$。非退化扭转要求在两端选轴作半周转动：$M_i$ 将选定的输入切线送到选定的输出轴线，而每一端的两条线或相同、或垂直。求解由此产生的切平面二次式便得到判据。[双尺度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302879263)
 
-取两个尺度 $x_i$，记 $D_i=D(x_i),B_i=B(x_i)$，并设两次相对扭转的角度均在 $(0,\pi)$。令 $M_i=D_i(D_i^\top B_i)^{1/2}$，平方根取主值。若 $R=M_1^\top M_2$ 的转角小于 $\pi/2$，在初始坐标中以单位四元数 $(s,X,Y,Z)$ 表示 $R$，则同一对端架能使两种输运在两个尺度上均读数相等，当且仅当 $|2sX|\le Y^2+Z^2 .$
-
-双侧符号分类给出这个判据的几何含义。两张平方表相同，等价于用输入、输出的某两条坐标轴作半周转动，使两次输运吻合。将输出轴拉回起点，两条半周转轴的乘积是绕 $e_1$ 的相对扭转，因而这两条轴线都在初始切面中，夹角是相对扭转角的一半。可选择的输入切线 $v_i$ 恰须满足 $M_iv_i$ 是输出轴线。若两次使用同一输入线，小转角迫使两条输出线也相同，此时 $X=0$。若使用垂直输入线 $v=(0,\cos t,\sin t)$、$w=(0,-\sin t,\cos t)$，输出线也须互相垂直，反过来这四条轴线即可完成安装。由旋转公式，$v^\top Rw$ 是关于 $2t$ 的正弦曲线，中心为 $-2sX$，振幅为 $Y^2+Z^2$。它的零点便给出所需的两条垂线。[双尺度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302879263)
+::: {.theorem #thm-ou-transport-shared-mounting-angle-criterion title="平方输运表与共用端架判据" lean="D5/S3/LinearAlgebra/Matrix/TransportTableSigns.squared_table_iff_endpoint_signs D5/S3/LinearAlgebra/Matrix/TransportTableSigns.shared_mounting_all_angles_iff"}
+对实的 $3\times3$ 正交矩阵 $A,B$，其逐项平方表相等，当且仅当存在对角元均属于 $\{-1,1\}$ 的对角矩阵 $U,V$，使 $B=UAV$。对两个尺度 $i=1,2$，令 $D_i,B_i,M_i,S_i\in SO(3)$、$D_i=M_iS_i^{-1}$、$B_i=M_iS_i$，且 $(D_i^{-1}B_i)^2\ne I$。设 $S_i$ 的首行、首列为 $(1,0,0)$ 与其转置，切平面块两行为 $(c_i,-z_i),(z_i,c_i)$。记 $R=M_1^\top M_2$，取实数 $s,X,Y,Z$ 使其切平面块的两行为 $(1-2(X^2+Z^2),2(YZ-sX))$、$(2(YZ+sX),1-2(X^2+Y^2))$。存在固定的 $U,V\in SO(3)$，使 $UD_iV$ 与 $UB_iV$ 在两尺度处的逐项平方表均相等，当且仅当 $|2sX|\le Y^2+Z^2$ 或 $(2s^2\le1\ \text{且}\ 2X^2\le1)$。
+:::
 
 用 [@thm-ou-ch03-imported-rh] 中的临界线高度定标。取 $\kappa>0$，在 $\gamma\in[T,2T)$ 处置 $x=\kappa\gamma/(\gamma^2+1/4)$、$\epsilon=\kappa/T$。黎曼–冯·曼戈尔特计数保证可选三个高度，使 $x/\epsilon$ 分别趋于 $1/2,5/6,1$。允许看过三个高度后为这个倍频程重装一次端架。记 $g_T(U,V)$ 为三次测量中所有平方表项差的最大绝对值，则
 
