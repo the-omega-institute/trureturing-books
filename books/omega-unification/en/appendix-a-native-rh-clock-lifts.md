@@ -762,3 +762,23 @@ $$
 \frac{4}{C}u^2+\frac{2\lambda(1-\lambda^2)}{C}u+o(1).
 $$
 It is minimized at $u=-\lambda(1-\lambda^2)/4+o(1)$. If the second transverse coordinate is the larger one, the linear term and $u$ reverse sign and the gain is identical. The actual angle between the two rolled transverse directions is $|\arcsin(t/R_1)-\arcsin(t/R_2)|=(4|u|+o(1))g$. Finally $g/(x_0\beta)\to1/2$ gives the claimed gain. Both the aligned and independent route minima satisfy the same chart limits, so comparing the two radii along both minimizing sequences transfers the fixed-pair expansion to their route infima.
+
+## Long primitive words with exact clock and matched body length {#ou-rh-thin-native-primitive-backtrack-length}
+
+Keep the explicit thin RH profile, the exact full-span reset clock, and equal proper time under constant body arclength speed at the same arrival time. There are feasible primitive words with arbitrarily many legs in the short-span limit. They alternate a gate and its inverse on one diagonal line for an odd number $N$ of steps, then take one primitive step on another line. For these words the optimized raw-panel radius, already to leading order at the prefix through zero 22, is $(1/\sqrt2+o(1))x_0^2$. This is sharp within the sector in which the smallest normalized gate cost goes to zero.
+
+Take the rotation $C(a,b,d)=(b,d,a)$ and $B=SCS$ with $S=\operatorname{diag}(1,-1,-1)$. Let $\eta=(1,1,1)/\sqrt3$, and choose a unit vector $v\perp\eta$. Put $u=\sqrt{1-\varepsilon^2}\eta+\varepsilon v$. In the relative primitive orbit the first vertex has imaginary seed $r u$, the alternating part ends at $r C u$, and the last step ends at $r B C u$. Choose $r=2x_0/|BCu-u|$ to fix the signed endpoint overlap $1-2x_0^2$. An oriented endpoint mounting identifies this pair with the prescribed endpoints.
+
+Let $A=(C-I)v$, $d_0=B\eta-\eta$, and $s=A\cdot d_0/(\sqrt3|d_0|)$. Then $|A|=\sqrt3$, $|d_0|^2=8/3$ and the projection of $d_0/|d_0|$ onto $\eta^\perp$ has norm $1/\sqrt3$. Thus the direction of $v$ can be chosen continuously for any $s$ in a compact subinterval of $(0,1/\sqrt3)$. The normalized cheap squared chord is $p=3\varepsilon^2$. Write $q=|BCu-Cu|^2$ and $Q=|BCu-u|^2$. Then $Q-q=2\varepsilon A\cdot d_0+O(\varepsilon^2)$. For $L_r(a)=-2r^{-2}\log(1-r^2 a/2)$ the exact clock is
+$$
+N L_r(p)=L_r(Q)-L_r(q).
+$$
+Set $\varepsilon=t/N$, divide by $\varepsilon$, and extend at $1/N=0$ and $x_0=0$. The left side tends to $3t$ and the right side to $2\sqrt3|d_0|s$, with smooth extensions and nonzero derivative of the residual with respect to $t$. The positive root therefore persists uniformly on the chosen interval for large odd $N$ and short spans. Every leg then has positive acute angle. The $N$ cheap steps are traversals of the same minor arc in alternating directions.
+
+Let $\lambda_b=1/\sqrt2$ and $\mu=\lambda_b-1/2$ be the limiting meridional and angular body scales. The expensive step tends to the direct chord in direction, and the height axis tends to that chord. Its length divided by $x_0$ tends to $2\lambda_b$. The cheap step has longitudinal cosine tending to $s$, and $N r\sqrt3\varepsilon/x_0\to4s$ by the clock root. Using the short-span inverse-Gauss metric, the total primitive length divided by $x_0$ tends uniformly to
+$$
+2\lambda_b+4s\sqrt{\mu^2+(\lambda_b^2-\mu^2)s^2}.
+$$
+The continuous target has two long legs with leading angle $\sqrt2 x_0$ and leading height gains $x_0$. Its limit is $2\sqrt{\lambda_b^2+\mu^2}$. The primitive expression at $s=1/40$ is strictly smaller and at $s=1/8$ strictly larger. By continuity the exact lengths match at some intermediate direction for every sufficiently short span and sufficiently large odd $N$. Taking $N$ to infinity with decreasing span gives the claim at exact proper time.
+
+Each pair of cheap backtracks has exactly identity round transport. The remaining two-leg fan has Spin vector $O(x_0^2/N)=o(x_0^2)$. The continuous target has weighted transverse radius $(1/2+o(1))x_0^2$ and axial coordinate $o(x_0^2)$. Both doubled transverse rows, present by 22, force a radius at least $(1/\sqrt2+o(1))x_0^2$. Rolling the transverse difference to a diagonal attains this leading coefficient, since the geometric corner bound and the larger doubled transverse row coincide there to leading order. The even terms are of smaller order. More generally, the vanishing-cost reduction for arbitrary primitive words erases same-line loops with total signed rotation $o(x_0^2)$ and leaves a reduced route with the same vanishing leading rotation. The same doubled-axis lower bound therefore holds throughout this sector.
