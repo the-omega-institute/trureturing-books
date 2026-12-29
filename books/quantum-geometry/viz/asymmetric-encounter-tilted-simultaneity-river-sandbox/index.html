@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//ENCOUNTER-RIVER-42 · Who waits for whom?">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//ENCOUNTER-RIVER-42 · 谁在等谁？</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="asymmetric-encounter-tilted-simultaneity-river-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//ENCOUNTER-RIVER-42">OMEGA<b>//</b>ENCOUNTER-RIVER-42</h1>
+      <div class="tagline"><span class="zh">同一场相遇 · <em>换一个“现在”，谁等得更久也会变。</em></span><span class="en">One meeting · <em>Whose “now” sets the wait?</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§39.22</span><span class="pill">A229</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="same-room-pixel5-coarse-grain-10to1-clock-split" aria-pressed="false">
+          <span class="code"><kbd>1</kbd> · 10 : 1</span><span class="cn zh">同室两只钟</span><span class="cn en">One room, two clocks</span>
+        </button>
+        <button class="preset" type="button" data-preset="pure-light-zero-dwell-vs-folded-9bit-waiting" aria-pressed="false">
+          <span class="code"><kbd>2</kbd> · Δτ = 0</span><span class="cn zh">光能停留吗？</span><span class="cn en">Can light wait?</span>
+        </button>
+        <button class="preset" type="button" data-preset="tilted-simultaneity-5t-plus-3x-dreaming-vs-waiting" aria-pressed="false">
+          <span class="code"><kbd>3</kbd> · 5t + 3x</span><span class="cn zh">倾斜的现在</span><span class="cn en">Tilting the slice</span>
+        </button>
+        <button class="preset" type="button" data-preset="gullstrand-painleve-river-downstream2-upstream6" aria-pressed="false">
+          <span class="code"><kbd>4</kbd> · 2 ↔ 6</span><span class="cn zh">顺流与逆流</span><span class="cn en">River currents</span>
+        </button>
+        <button class="preset" type="button" data-preset="great-attractor-three-body-12to3to1-cascade" aria-pressed="false">
+          <span class="code"><kbd>5</kbd> · 12 : 3 : 1</span><span class="cn zh">巨引源的三级钟</span><span class="cn en">The Great Attractor</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <div class="field">
+        <label for="dial" id="dialLabel"></label><output for="dial" id="value"></output>
+        <input type="range" id="dial" min="0" max="9" step="1">
+      </div>
+      <h2><span class="zh">视角</span><span class="en">Viewpoint</span></h2>
+      <div class="chips" id="views" role="group" aria-label="相机视角" data-aria-en="Camera angle">
+        <button type="button" class="chip" data-view="orbit" aria-pressed="true"><span class="zh">立体</span><span class="en">Orbit</span></button>
+        <button type="button" class="chip" data-view="front" aria-pressed="false" id="flatLabel"></button>
+      </div>
+      <p class="note"><span class="zh">左右拖动琥珀环改变参数。拖动空白处旋转视角，滚轮或双指缩放。</span><span class="en">Drag the amber ring sideways to change the parameter. Drag the background to orbit. Scroll or pinch to zoom.</span></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="相遇与时间之河的三维实验" data-aria-en="Encounters and the river of time in 3D" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageResult"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="对照情形" data-aria-en="Compare scenarios"></div>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <button class="handle thumb-hide" id="stageHandle" type="button" role="slider" aria-orientation="horizontal" aria-valuemin="0"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="detail"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">§39.22</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">推导与假设</span><span class="en">Derivations and assumptions</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p>§38.53 · ι₃,₃,₆(p₃,n₃,u₆) = p₃ + 8n₃ + 64u₆</p>
+        <p>ℓ = wt<sub>H</sub>(p₃ ⊕ n₃) + wt<sub>H</sub>(u₆)</p>
+        <p><span class="zh">每拍耗费 1 + ℓ 个单位，预算 B 内可走 ⌊B/(1 + ℓ)⌋ 拍。</span><span class="en">A tick costs 1 + ℓ units. A budget B buys ⌊B/(1 + ℓ)⌋ ticks.</span></p>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><div>
+        <span class="zh">用刷新次数模拟固有时。巨引源算例采用跨格等效聚合负载 0、3、11，其中 11 超出单格 9 位上限。这里未求解引力场。</span>
+        <span class="en">Refreshes model proper time. The Great Attractor benchmark uses effective multi-cell aggregate loads 0, 3, and 11, where 11 exceeds a single cell's 9-bit cap. The model does not solve for a gravitational field.</span>
+      </div></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><div>
+        <span class="zh">洛伦兹变换给出同时面。古尔斯特兰德–潘勒韦坐标下，光相对局部自由落体者的速率始终为 1。</span>
+        <span class="en">The Lorentz transformation fixes each plane of simultaneity. In Gullstrand–Painlevé coordinates, a local free-fall observer measures light speed 1 in both directions.</span>
+      </div></div>
+      <div class="lean open"><span class="ok">OPEN</span><div>
+        <span class="zh">能否从离散的翻转规则推出连续的时空度规和流速分布？</span>
+        <span class="en">Can the discrete flip rules predict a continuous spacetime metric and flow profile?</span>
+      </div></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+    <span hidden id="viewHelp"></span>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">谁在等谁？</span><span class="en">Who waits for whom?</span> · §39.22 / A229</h2>
+      <button id="closeInfo" class="chip" type="button"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。试着让相遇点 M 保持不动，换一对钟上开始计时的事件。</span><span class="en">This figure is not a proof. Keep the meeting M fixed and change the pair of events where the clocks start counting.</span></p>
+    <ol>
+      <li>
+        <span class="zh"><b>先固定编码。</b> 房间只显示 n₃ = 5。同一像素下，旅人的 (5,5,0) 编成 45，住客的 (2,5,63) 编成 4074。三位异或和六位内字里，前者共 0 个 1，后者共 9 个 1。预算 10 让两只钟分别走 10 拍和 1 拍。</span>
+        <span class="en"><b>Fix the chart first.</b> The room displays only n₃ = 5. The traveler (5,5,0) has code 45 and the dweller (2,5,63) has code 4074. Count the ones in the three XOR bits and six inner bits. The traveler has none, the dweller has nine. With a budget of 10, the clocks tick ten times and once.</span>
+        <p><span class="zh">§39.19 将各轴的过去位与当前位交错编成外字，再按下式打包。同一对状态的编号随之变为 3264 和 2495，负载不变。</span><span class="en">§39.19 interleaves past and current bits by axis in the outer word. The same states get numbers 3264 and 2495, with unchanged loads.</span>
+        <br>64w<sub>out</sub> + w<sub>in</sub> · 64 × 51 + 0 = 3264 · 64 × 38 + 63 = 2495</p>
+      </li>
+      <li>
+        <span class="zh"><b>两束光只相遇一瞬。</b> 两条光线满足 Δx = ±Δt，沿各条线都有 Δτ² = Δt² − Δx² = 0。它们只在一点相交。折叠模型把九份跳跃额度逐份转给内部循环，外部速度就从 1 降到 0，折叠后的世界线才会留在房间里。</span>
+        <span class="en"><b>The rays share one event.</b> Each obeys Δx = ±Δt, so Δτ² = Δt² − Δx² = 0 along either ray. In the folding model, diverting all nine jumps to internal circulation reduces external speed from 1 to 0. The folded worldline stays in the room.</span>
+      </li>
+      <li>
+        <span class="zh"><b>交换同时面。</b> 取坐标 (t,x)。A 静止在 x = 0，B 沿 5x = 3(20 − t) 从 Q<sub>B</sub> = (−5,15) 走到 M = (20,0)。B 的速度为 −3/5，γ = 5/4，路上经过 √(25² − 15²) = 20 拍。</span>
+        <span class="en"><b>Switch slices.</b> In (t,x) coordinates A rests at x = 0. B follows 5x = 3(20 − t) from Q<sub>B</sub> = (−5,15) to M = (20,0). With velocity −3/5 and γ = 5/4, B counts √(25² − 15²) = 20 ticks.</span>
+        <p><span class="zh">在 A 的水平切片 t = −5 上，A 还要走 25 拍，仿佛 B 留下等 A。在 B 的坐标中，t′ = (5t + 3x)/4。过 Q<sub>B</sub> 的同时面 5t + 3x = 20 切到 P<sub>A</sub> = (4,0)。A 只剩 16 拍时，B 在出发处还可能在做梦。</span>
+        <span class="en">On A’s horizontal slice t = −5, A has 25 ticks left. It sounds as if B stayed to wait for A. In B’s frame t′ = (5t + 3x)/4. The plane 5t + 3x = 20 through Q<sub>B</sub> cuts A at P<sub>A</sub> = (4,0). A has just 16 ticks left while B could still be dreaming at departure.</span></p>
+        <p>Δs² = (4 − (−5))² − (0 − 15)² = 81 − 225 = −144 &lt; 0.
+          <span class="zh">两点类空分离，彼此无法传信。把远处的事件判为同时，与实际收到光信号是两件事。</span>
+          <span class="en">The events are spacelike separated. Neither can signal the other. Assigning a distant event to “now” differs from receiving its light.</span></p>
+      </li>
+      <li>
+        <span class="zh"><b>让河水流向负 x。</b> 河流度规取相反的符号约定。令光线的间隔为零，解出两条坐标速度。</span>
+        <span class="en"><b>Let the river flow toward negative x.</b> The river metric uses the opposite sign convention. Setting the light interval to zero gives two coordinate velocities.</span>
+        <p>ds² = −dt<sub>ff</sub>² + (dx + v<sub>river</sub> dt<sub>ff</sub>)² = 0<br>
+          dx/dt<sub>ff</sub> = −v<sub>river</sub> ± 1 · D = 3 · v<sub>river</sub> = 1/2<br>
+          t<sub>down</sub> = 3/(1 + 1/2) = 2 · t<sub>up</sub> = 3/(1 − 1/2) = 6</p>
+      </li>
+      <li>
+        <span class="zh"><b>比较两组负载。</b> 预算都是 12。两体局部吸引时，ℓ<sub>A</sub> = 3 &gt; ℓ<sub>B</sub> = 0，A 只走 3 拍，B 走 12 拍。共享巨引源时，A → B → M<sub>max</sub> 依次取跨格等效聚合负载 0、3、11，其中 11 超出单格 9 位上限。三只钟分别走 12、3、1 拍。B 比上游 A 慢，比下游深处的钟快。</span>
+        <span class="en"><b>Compare the load assignments.</b> Keep the budget at 12. For a local two-body pull, ℓ<sub>A</sub> = 3 &gt; ℓ<sub>B</sub> = 0, so A ticks 3 times and B ticks 12 times. With a shared Great Attractor, A → B → M<sub>max</sub> has effective multi-cell aggregate loads 0, 3, and 11, where 11 exceeds a single cell's 9-bit cap. The clocks tick 12, 3, and 1 times respectively. B runs slower than upstream A and faster than the deep downstream clock.</span>
+      </li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer><span class="zh"><a target="_top" href="../../zh/ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.html">§39.22</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A229</a></span>
+      <span class="en"><a target="_top" href="../../en/ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.html">§39.22</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A229</a></span></footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

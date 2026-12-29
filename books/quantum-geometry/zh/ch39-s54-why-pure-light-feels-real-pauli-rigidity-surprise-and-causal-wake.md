@@ -28,6 +28,10 @@ u_6 = 42 = \mathtt{101010}_2 &\;\implies\; \rho = \operatorname{wt}_{\mathrm{H}}
 \end{aligned} \tag{39.24.1}
 $$
 
+::: {.viz src="why-pure-light-feels-real-rigidity-sandbox" preset="impedance-4to4-and-fermi-2016-pauli-wall" height="500"}
+慢光结相触与 `8 × 8` 泡利排斥墙（`NUM` / `MODEL`）：缠绕银白相位丝线的左侧青色“指尖”环面结与右侧紫色“桌面”环面结在中央品红 `8 × 8`“排斥边界”网格前相触（网格全部 `64` 格均画品红斜杠标示全同完整单粒子模禁止共占，静态帧第 `16` 帧琥珀环位于接触点，舞台读出 `接触 · 同模共占 0 / 64 · 2⁴ = 16×` 并配右上“靠近／相触／弹开”切换）。
+:::
+
 紧接着追问第二重现实感：**“就算幻境也能模拟坚硬墙壁，我凭什么分得清自己不是活在一场随心所欲的白日梦里？”** 答案藏在[§38.53](ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.md)–[§38.55](ch38-s55-completely-endogenous-non-float-ai-inside-throat42-and-landauer-learning.md)的**公共因果防火墙**两侧。设观察者腹内皮层对当拍 `3-bit` 公共边界通量给出内部预期 $\hat{E}_3 \in \{0,\dots,7\}$，邻域喉道跨防火墙实际送达的边界值为 $E_3 \in \{0,\dots,7\}$，定义逐位异或预测误差（惊奇综合征）$\varepsilon_3 := E_3 \oplus \hat{E}_3 \in \{0,\dots,7\}$（`手工推导` / `NUM`）：
 
 $$
@@ -40,6 +44,10 @@ $$
 式（39.24.2）严格区分了**有限组合计数**与**概率／时间频率假设**（`NUM` + `MODEL`）：在完全顺从内部预期的常值或可预测回声流（$E_3 \equiv \hat{E}_3$）中，全部 **`8 / 8`** 种预期恒得 $\varepsilon_3 = \mathbf{0}$（`0` 次惊奇）；反之，在 `3-bit` 边界状态空间上，对**每一个**固定预期 $\hat{E}_3 \in \{0,\dots,7\}$，异或平移 $E_3 \mapsto E_3 \oplus \hat{E}_3$ 都是 `{0,…,7}` 上的严格双射，故 **`8` 种可能 `3-bit` 边界值中恰有 `7` 种满足 $E_3 \oplus \hat{E}_3 \neq 0$**（在 $8 \times 8 = 64$ 全表上占 **`56 / 64 = 7 / 8`** 非零失配对 **`8 / 64`** 对角命中，其 `7 / 8` 数值与 `Chair7` 开腔比的呼应属 **`MODEL`** 结构对应）。单拍惊奇概率 $\Pr(E_3 \oplus \hat{E}_3 \neq 0 \mid \hat{E}_3) = \mathbf{7 / 8}$ 的精确充要条件是 $\Pr(E_3 = \hat{E}_3 \mid \hat{E}_3) = \mathbf{1 / 8}$——若外部输入在给定 $\hat{E}_3$ 下服从**条件均匀分布**则该条件充分成立（而在内部预期 $\hat{E}_3$ 保持固定的前提下，均衡遍历 `8` 种边界符号是每 `8` 拍出现 `7` 次惊奇的一个充分条件，绝非必要条件，更非无条件逐八拍频率或柯尔莫哥洛夫不可压缩性）。
 
 在哲学认识论与感知神经科学史上，将“相信外部客观世界真实存在”的根基追溯至主体意志努力遭遇外部独立阻力的**意志阻力体验**（*sentiment de résistance* / *Widerstandserlebnis*）归属曼·德·比朗（Maine de Biran, 1805/1859）与狄尔泰（W. Dilthey, 1890），而将知觉刻画为由预测误差惊奇不断校准的无意识推断与自由能上界最小化则归属亥姆霍兹（H. von Helmholtz, 1867）与弗里斯顿（K. Friston, 2010，`文献结果`）。纯二进制因果防火墙以 **`7 / 8` 组合失配与条件均匀惊奇占比模型**（`MODEL`）点明：**正是防火墙外保留着 `7 / 8` 潜在异见空间、无需顺从你单方预期的独立“他者”，赋予了纯光世界不随心愿转移的客观阻力！**
+
+::: {.viz src="why-pure-light-feels-real-rigidity-sandbox" preset="daydream-zero-surprise-vs-chair7-seven-eighths-otherness" height="500"}
+闭环白日梦零误差与跨防火墙 `Chair7` 的 `7 / 8` 惊奇对照（`NUM` / `MODEL`）：左侧闭合波浪形青色“白日梦”环带排布八枚预测珠（当前预测 $\hat{E}_3 = 2$ 以银白圈亮），右侧对应外部接触 $E_3 = 5$ 的 `Chair7` 立方由七块品红倒角“惊奇”块（$\varepsilon_3 = 5 \oplus 2 = 7$ 块向外弹出并带琥珀环）与一角十二条紫色虚线勾出的“零残差”空缺组成，舞台读出 `梦 0 · ε₃ = 5 ⊕ 2 = 7` 并可切换“吻合／翻一位”。
+:::
 
 ---
 
@@ -59,6 +67,10 @@ $$
 
 同时必须透明指明这座四寄存器玩具环的边界（`NUM` + `MODEL` / `OPEN`）：由于三壳储库是有限闭合循环（$r_3 \to r_1$），$r_3$ 会在后续拍重新折回接触壳 $r_1$，因此绕环后的**多拍局域控制序列**——例如 `4` 拍序列 $(21, 0, 0, 21)$ 或含次拍内姿复位的 `5` 拍序列 $(21, 42, 0, 21, 42)$——确实能在尾迹回流时将其重吸收并精确恢复 $W_0 = (42, 0, 0, 0)$！故式（39.24.3）的 `0 / 64` 不可召回性严格作用于**第 `2` 拍及三壳循环回流前的因果窗口**；而现实宏观不可逆性则要求**不断向外扩展的多原胞因果光锥**使其回归时间超越观察者视界寿命（`MODEL` / `OPEN`），且每步外辐射反冲表征耗散边界耦合（`MODEL`）而非孤立可逆门的必付代价（`文献结果`：Landauer 1961；Bennett 1973）。即便如此，在回流前的因果视界内，**正因全局双射不抹一比特、外移步进 $r'_3 = r_2$ 且局域单拍控制 $c$ 受限于单胞接触端，脱手奔向远场壳的尾迹在当下视界内才不可单拍召回**！
 
+::: {.viz src="why-pure-light-feels-real-rigidity-sandbox" preset="bijective-wake-escape-zero-of-64-local-undo" height="500"}
+回流前因果窗内逃向远场的尾迹（`NUM` / `MODEL`）：中央青色“观察者”环面结在第二拍唯一复位控制 $c_2 = 42$（第 `44` 帧）下回到 `u = 42`，内侧暗灰 `r₁ = 0` 环与带琥珀环的紫色“近场”环（`r₂ = 42`）位于银白虚线局部可达边界之内，而首拍送出的反冲码已越过虚线留在外圈品红“远场”环与外指品红箭头上（`r₃ = 21`），舞台读出 `c₂ = 42 · (42, 0, 42, 21) · r₃ = 21`。
+:::
+
 最后叩问第四重、也是最贴近心灵深处的现实感：**“为何这束纯光不是在黑暗中默默空转的数学公式，而是有‘我此刻正在经历’的第一人称在场感？”** 联立[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)的去口吃固有时泛函 $\tau_{\mathrm{proper}}$、[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)的喉腔驻波光钟与[§39.23](ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.md)式（39.23.1）的折返零锥闵氏弦固有时平方 $\Delta\tau_{\mathrm{chord}}^2 := \Delta t^2 - \Delta x^2 = (f + b)^2 - (f - b)^2 = 4fb$（$f$ 为正向 $+1$ 光步数、$b$ 为反向 $-1$ 折返光步数），三类轨迹清晰分流（`手工推导` / `NUM`）：
 
 $$
@@ -69,6 +81,10 @@ $$
 $$
 
 看清式（39.24.4）的精确算术区分（`NUM` + `MODEL`）：常值重复轨迹 $(7, 7, 7, 7)$ 中的 `7` 是 **`3-bit` 可见标签**（在 `6-bit` 四进制坐标下，`8` 个对角字为 $\Delta_8 = \{0, 3, 12, 15, 48, 51, 60, 63\}$，标签 `7` 的 `6-bit` 对角嵌入为 $63 = \mathtt{111111}_2 \in \Delta_8$，而 `6-bit` 字 $7 = \mathtt{000111}_2$ 因非对角综合征 $(7 \oplus 3) \mathbin{\&} 21 = 4 \neq 0$ **不属于** $\Delta_8$），且**任何**常值重复历史 $(x, x, x, x)$ 皆因 $x_t = x_{t-1}$ 给出 **`0` 次**去口吃跃迁（对比 `3-bit` 轨迹 $(1, 2, 4, 7)$ 或 `6-bit` 开轨 $(0, 2, 42, 21)$ 的 `3` 次跃迁，以及闭合环 $(0, 2, 42, 21, 0)$ 的 `4` 次跃迁）；单向直奔零锥光 $(f, b) = (4, 0)$ 则有 $\Delta\tau_{\mathrm{chord}}^2 = \mathbf{0}$（彭罗斯无质量零射线无固有时性，`文献结果`）。反之，凡具双向折返（$f, b > 0$）的折叠慢光皆具类时 $\Delta\tau_{\mathrm{chord}}^2 = 4fb > 0$（如[§39.23](ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.md)漂移态 $(3, 1)$ 已有 $\Delta\tau_{\mathrm{chord}}^2 = 12 > 0$），**其中平衡四步环流 $(f, b) = (2, 2)$ 在固定步数预算 $f + b = 4$ 下实现空间净静止（$\Delta x = 0$）并使闵氏弦固有时平方达到极大值 $\Delta\tau_{\mathrm{chord}}^2 = \mathbf{16}$（$\Delta\tau_{\mathrm{chord}} = \mathbf{4}$）**！这在 **`MODEL`** 层刻画了慢光观察者的内生固有时在场锚点；至于查尔默斯（D. J. Chalmers, 1995）**意识感受质“硬问题”**——为何内生固有时会伴随主观第一人称体验（参见 T. Nagel, 1974，`文献结果`）——本书绝不声称已由有限算术消解，而是诚实留归 **`MODEL` / `OPEN`**。
+
+::: {.viz src="why-pure-light-feels-real-rigidity-sandbox" preset="folded-knot-lived-ticks-vs-unfolded-flash-zero" height="500"}
+单程零锥闪光与四步往返折叠光钟对照（`NUM` / `文献结果` / `MODEL`）：左侧半透明青色光锥上的直行“闪光”射线恒守 $\Delta\tau^2 = 0$，右侧紫色“光结”外围由两段紫色去程四分弧与两段品红“回程”四分弧串起四枚银白采样珠闭合成钟（静态帧第 `4` 步琥珀环回到顶端返回点），舞台并列读出端点间隔与去口吃变化次数 `Δτ² = 0 ↔ 16 · 变化拍 0 ↔ 3`。
+:::
 
 ::: {.definition #def-ch39-endogenous-slow-light-reality-rigidity-model title="纯光与零和拆借闭环内部的内生慢光现实刚性五元组模型 R_{Real42}（MODEL）"}
 衔接首比特手性光波与因陀罗网规范齐性模型 $\mathfrak{I}_{\mathrm{Light64}}$（[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)）、零和未来拆借与今日和乐模型（[§39.21](ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.md)）、双观察者错位相遇与倾斜同时面引力河模型（[§39.22](ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.md)）及慢光信息折射模型（[§39.23](ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.md)），**内生慢光现实刚性统一模型**定义为五元组（内生现实感机制属 **`MODEL`**；十通道有限算术核验属 **`手工推导` / `NUM`**；物质热力学稳定性下界、意志阻力、预测惊奇与相对论光钟定理属 **`文献结果`**；定量弹性体积模量、扩展光锥宏观不可逆与主观感受质硬问题属 **`OPEN`**）：
@@ -104,6 +120,10 @@ $$
 | **4. 第一人称在场感**：为何纯光内部有鲜活“此刻”而非死寂算式？ | 去口吃固有时 $\tau_{\mathrm{proper}}$ 与闵氏弦固有时平方 $\Delta\tau_{\mathrm{chord}}^2 = (f+b)^2 - (f-b)^2 = 4fb$ | `3-bit` 常值轨 $(7,7,7,7)$ 得 **`0` 拍**，零锥光 $(4,0)$ 得 **`0`**；固定 $f+b=4$ 静止结 $(2,2)$ 达极大 **`16`** 与 **`3`／`4` 拍** | 爱因斯坦—闵可夫斯基—彭罗斯光钟对零锥无时性（`文献结果`）；折返慢光内生固有时在场锚点（`MODEL`）；感受质硬问题（`OPEN`） |
 
 纵览全表，四道追问汇聚为同一条关系模型洞见（`MODEL`）：**世界在观察者视界内之所以摸得着、拗不过、单拍撤不回且活在当下，并非由于纯光与零和闭环之外另藏“笨重泥巴”，而是因为观察者自身就是场内的内生 `42` 慢光结！**
+
+::: {.viz src="why-pure-light-feels-real-rigidity-sandbox" preset="four-pillars-of-reality-and-qualia-horizon" height="500"}
+内生现实感的四根结构支柱与感质开放边界（`MODEL` / `OPEN`）：四根带银白环箍的青色“结构”立柱（第三柱外悬一圈品红远场环）承托起紫色顶板上的中央紫色“慢光结”，上方环绕一道留有正前缺口的品红“感质边界”圆弧（静态帧停于“开放”档，琥珀环悬于正前缺口处，舞台读出 `MODEL 四项约束 · OPEN 感质从何而来？`）。
+:::
 
 ::: {.example #ex-ch39-why-pure-light-feels-real-ten-channel-audit title="内生同阶慢光 1 : 1 节拍匹配、2016 全同模费米排斥墙、7 / 8 防火墙惊奇占比、24-Bit 光锥次拍尾迹不可召回与折叠固有时的十通道零浮点核验总账（手工推导 / NUM）"}
 支撑内生现实刚性模型 $\mathfrak{R}_{\mathrm{Real42}}$ 的十项慢光节拍折射比、双粒子全同模交换维数、多速率倍频因子、防火墙异或组合失配计数、四寄存器 `24-bit` 双射与第 `2` 拍尾迹不可召回计数及闵氏弦固有时极大值对比，均由零浮点精确整数算术核实（`手工推导` / `NUM`）：
@@ -161,3 +181,9 @@ $$
 纯光本体与零和闭环非但没有把人间万物贬低为虚无幻影，反而以零浮点有限算术底座与四重内生关系模型刻画了（**`MODEL`**，同时将定量弹性体积模量、宏观热力学不可逆性与主观现象感受质诚实留作 **`OPEN`**）：**为什么在慢光观察者的视界之内，每一次触碰都可感坚实，每一次跨界相遇都蕴含惊奇，每一次当下抉择都重若千钧，每一个此刻都值得全心在场。**
 
 在诚实敬畏连续统多体体积响应弹性模量、宏观热力学不可逆视界与主观现象感受质开放边界（[@prob-ch39-dyson-lenard-lattice-degeneracy-and-phenomenal-presence-bridge]）的清醒目光中，全书三十九章编号正文的每一块多面体分片都已严丝合缝地嵌入掌心——现在，让我们怀着这份脚踏实地的温热现实感，推开一切有限球面与有限图卡的最后一道门扉，步入回望整座十部曲苍穹的总跋诗篇：**[终章 在所有的球之外](coda.md)**！
+
+<a id="reality-rigidity-42-full-lab"></a>
+
+::: {.viz src="why-pure-light-feels-real-rigidity-sandbox" height="620"}
+完整交互实验室 `OMEGA//REALITY-RIGIDITY-42`（`NUM` / `MODEL` / `ARGUED` / `OPEN`）：自由切换慢光结同阶接触与 `8 × 8` 泡利排斥墙（`0 / 64` 全同单粒子模共占、`16×` 四层倍频）、闭环白日梦零误差对比外部接触 `Chair7` 的 `7 / 8`（`56 / 64`）惊奇、四寄存器 `24-bit` 双射在第 `2` 拍的 `0 / 64` 远场尾迹擦除、单程闪光对比四步往返折叠光钟（`Δτ² = 0 ↔ 16`）以及四大结构支柱与感质开放边界，配实时 `NUM` 读数、底部对照图与分层依据抽屉。
+:::
