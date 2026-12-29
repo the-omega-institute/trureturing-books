@@ -133,6 +133,10 @@ The interval certificate bounds the forward integral of the maximum of the two c
 
 ## Balanced spectral phases from native half-turns {#ou-s-arc-native-balanced-masks}
 
+::: {.theorem #thm-ou-native-balanced-mask-compilation title="Two native letters for each coordinate half-turn" lean="D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.action_pair D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.action_probe_ne D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.reflect_left"}
+For each $u\in\{i,j,k\}$ there is an ordered pair of native diagonal Hurwitz gates whose composition is $q\mapsto u q\bar u$ on every rational quaternion $q$. The fixed rational probe $(1,2,3,4)$ distinguishes each of these three actions from every single native letter. Also, for $J(q)=-\bar q$, $J(bJ(q))=q\bar b$ for arbitrary rational quaternions $b,q$. These are exact signed actions, before the coherent-control circuit and its time cost are imposed.
+:::
+
 **MODEL / ARGUED.** Register the four-mode purifier in the quaternion basis with empty scalar line $P_0$ and occupied imaginary lines $P_i,P_j,P_k$. For cyclic axes $r,s,u$ with $rs=u$, let $a'=(1+r+s-u)/2$ and $a=(1-r+s+u)/2$. The two literal factors $(a,a)(a',a')^{-1}$ give conjugation by $u$. It flips the signs of $r,s$ and fixes $1,u$. With signed coherent selection on the purifier, qubit Hadamards turn this controlled half-turn into the drive-qubit flip $W_Q=(I-Q)\otimes I+Q\otimes X$ for $Q=P_r+P_s$.
 
 Set $Q=P_i+P_j$, $Q'=P_i+P_k$, and use the retained-mark drive $D(t)=e^{-it\Gamma Z/2}$ on its own clean qubit. The product $W_{Q'}D(t)W_{P_j+P_k}D(t)W_Q$ returns that qubit to zero on every mode. On the purifier it gives exactly $e^{it\Gamma(P_i-P_0)}$. The reversed circuit gives the actual adjoint. The two drive pulses use total generator action $|t|$, which is required by the mark derivative on the selected line. The three masks take six controlled literal calls when the bilateral words are directly selectable. [Retained-mark drive](appendix-g-fixed-loop-phase-production.md#ou-actual-balanced-coherent-overlap-reflections)

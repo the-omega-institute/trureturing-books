@@ -133,6 +133,10 @@ $$
 
 ## 由原生半转实现平衡谱相位 {#ou-s-arc-native-balanced-masks}
 
+::: {.theorem #thm-ou-native-balanced-mask-compilation title="每个坐标半转由两个原生字母实现" lean="D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.action_pair D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.action_probe_ne D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.reflect_left"}
+对每个 $u\in\{i,j,k\}$，存在有序的一对原生对角 Hurwitz 门，其复合在所有有理四元数 $q$ 上都是 $q\mapsto u q\bar u$。固定有理探针 $(1,2,3,4)$ 能区分这三个半转中的任意一个与所有单字母原生门。另外，若 $J(q)=-\bar q$，则对任意有理四元数 $b,q$，有 $J(bJ(q))=q\bar b$。这些是精确的带符号作用，尚未加入相干控制电路及其时间代价。
+:::
+
 **模型 / 已论证。** 把四模纯化寄存器配准到四元数基，标量线 $P_0$ 为空，虚部的三条线 $P_i,P_j,P_k$ 被占据。取满足 $rs=u$ 的循环虚轴 $r,s,u$，令 $a'=(1+r+s-u)/2$、$a=(1-r+s+u)/2$。两个字面因子 $(a,a)(a',a')^{-1}$ 的乘积是绕 $u$ 的四元数共轭。它反转 $r,s$ 的符号，并固定 $1,u$。若能在纯化寄存器上对该有符号字相干选通，在控制比特上用 Hadamard 共轭即可得到条件翻转 $W_Q=(I-Q)\otimes I+Q\otimes X$，其中 $Q=P_r+P_s$。
 
 取 $Q=P_i+P_j$、$Q'=P_i+P_k$，在自己的净比特上使用保留标记驱动 $D(t)=e^{-it\Gamma Z/2}$。乘积 $W_{Q'}D(t)W_{P_j+P_k}D(t)W_Q$ 在每一模上都使驱动比特回到零态，并在纯化寄存器上精确给出 $e^{it\Gamma(P_i-P_0)}$。逆序执行实际逆门可得其伴随。两次脉冲的总生成元作用量为 $|t|$，选定线上的标记导数给出同一下界。若可直接相干选通双侧字，三个翻转合计六次受控字母调用。 [保留标记驱动](appendix-g-fixed-loop-phase-production.md#ou-actual-balanced-coherent-overlap-reflections)

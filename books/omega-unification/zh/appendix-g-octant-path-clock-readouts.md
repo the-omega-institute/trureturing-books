@@ -346,9 +346,9 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 
 本节的原始推导与复算由 loning 贡献。
 
-端点对 $(a,b)$ 的每一侧都在 $T/V\simeq C_3$ 上行走，单步等概率选取两个非零剩余类。第 $d$ 步剩余类为零的概率满足 $p_1=0$、$p_{d+1}=(1-p_d)/2$，解得上式的 $p$。每一陪集内部均匀。一步时两侧剩余类必均非零，$d$ 步时此事件的概率为 $(1-p)^2$。在该事件下，两种深度在 $S^2$ 上有相同的均匀条件分布。因此只要知道两侧剩余类即可达到 $U_d$。
+端点对 $(a,b)$ 的每一侧都在 $T/V\simeq C_3$ 上行走，单步等概率选取两个非零剩余类。第 $d$ 步剩余类为零的概率满足 $p_1=0$、$p_{d+1}=(1-p_d)/2$，解得上式的 $p$。每一陪集内部均匀。一步时两侧剩余类必均非零，$d$ 步时此事件的概率为 $(1-p)^2$。在该事件下，两种深度在 $S^2$ 上有相同的均匀条件分布。因此只要知道两侧剩余类即可达到 $U_d$。 精确分类保持每个实输入上的端点函数及其有理限制；非零输入的带符号商读数相等恰当且仅当输出直线相等。因此固定同一个门词，对完整端点函数作任意固定观测时，其贝叶斯猜中率恰等于独立射影类对分布的猜中率。[端点函数](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation.wordEndpoint_eq_classified) · [有理限制](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation.realEndpoint_on_rational) · [输出直线等价](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation.wordEndpoint_eq_iff_sameLine) · [门词至射影类的精确贝叶斯猜中率](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.wordSuccess_eq_classified)。
 
-将输入和输出都右乘 $u^{-1}$ 并用 $u$ 共轭右因子，首个输入便归一为恒等元，读出 $h=ab^{-1}$。在 $V$ 与 $S$ 的各自内部，两种深度的读数都等概率。读到 $h\in V$ 的概率分别为 $1/2$ 和 $p^2+(1-p)^2/2$。因 $0<p\le1/2$，读到 $V$ 时猜一步，其余猜 $d$ 步，得到 $L_d$。
+将输入和输出都右乘 $u^{-1}$ 并用 $u$ 共轭右因子，首个输入便归一为恒等元，读出 $h=ab^{-1}$。在 $V$ 与 $S$ 的各自内部，两种深度的读数都等概率。读到 $h\in V$ 的概率分别为 $1/2$ 和 $p^2+(1-p)^2/2$。因 $0<p\le1/2$，读到 $V$ 时猜一步，其余猜 $d$ 步，得到 $L_d$。 更一般地，对有限短路质量 $s_i$ 和长路质量 $a s_i+r_i$，若 $s_i,r_i\ge0$、$0\le a\le1$、$\sum_i s_i=1$、$\sum_i r_i=1-a$，任意基于观测的确定性判别在等先验下的猜中率 $P$ 满足精确差值 $2(1-a/2-P)=\sum_i c_i$，其中猜长时 $c_i=(1-a)s_i$，否则 $c_i=r_i$。在上述深度判别中，公共事件给出 $a=(1-p)^2$。故 $P\le1-a/2$，且取等恰当且仅当每个 $c_i=0$。[差值恒等式](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.successProbability_mixture_gap) · [上界](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.successProbability_le_of_mixture) · [等号判据](lean:D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.successProbability_eq_iff_zero_cost)。
 
 取 $x=vu^{-1}$，第二次读数剥去已知左因子 $h$ 后为 $bxb^{-1}$。若 $x$ 为二阶元，因商群 $C_3$ 循环置换 $V$ 中的三个非恒等元，可从此读数得到 $b$ 的剩余类，再用 $h$ 求出 $a$ 的剩余类。若 $x$ 为三阶元，映射 $b\mapsto bxb^{-1}$ 的每一条纤维都是三阶中心化子的陪集，在每个剩余类中恰取一个元素。给定 $h$ 和两侧剩余类，第二次的四种读数在两种深度下都等概率。于是这次观测对判断步数的增益恰为零。
 

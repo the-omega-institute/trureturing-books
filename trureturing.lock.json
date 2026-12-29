@@ -39574,6 +39574,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.action_pair": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeBalancedMask.action_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:8fac02853cd9662d8d533367f46581bd4e97d3f2f2da840ed99e51ffa0f3f8cd",
+      "line": 39,
+      "signature": "theorem action_pair (index : Fin 3) (q : ℍ[ℚ]) : action (second index) (action (first index) q) = twoSided (axis index) (axis index) q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.action_probe_ne": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeBalancedMask.action_probe_ne",
+      "kind": "theorem",
+      "statement_id": "sha256:8fac02853cd9662d8d533367f46581bd4e97d3f2f2da840ed99e51ffa0f3f8cd",
+      "line": 51,
+      "signature": "theorem action_probe_ne : ∀ (index : Fin 3) (gate : Gate), action gate probe ≠ twoSided (axis index) (axis index) probe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask.reflect_left": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeBalancedMask",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeBalancedMask.reflect_left",
+      "kind": "theorem",
+      "statement_id": "sha256:8fac02853cd9662d8d533367f46581bd4e97d3f2f2da840ed99e51ffa0f3f8cd",
+      "line": 58,
+      "signature": "theorem reflect_left (b q : ℍ[ℚ]) : reflectScalar (b * reflectScalar q) = q * star b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_minimax": {
       "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
       "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.native_minimax",
@@ -40444,6 +40483,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/NativeClock/InertMomentForcing.inert_dvd_of_address_count": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/InertMomentForcing",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.InertMomentForcing.inert_dvd_of_address_count",
+      "kind": "theorem",
+      "statement_id": "sha256:4e39e8149cf1920008dbf28492c62609bbb2be0f4af8c2ef5ba1d0dc146dff44",
+      "line": 907,
+      "signature": "theorem inert_dvd_of_address_count (p d N : ℕ) (hp : p.Prime) (hinert : p % 4 = 3) (h7 : 7 ≤ p) (hd : (p+3)/2 ≤ d) (hN : N ∈ addressCounts d) : p ∣ N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix": {
       "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix",
       "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleRadix.exact_native_circle_radix",
@@ -40451,6 +40503,162 @@
       "statement_id": "sha256:3841c659a8f3e4cd1983b91674e5642f4623269bf069676443212e4ec92d58c4",
       "line": 82,
       "signature": "theorem exact_native_circle_radix (d B : ℕ) (hB : 2≤B) : (∀ p : ℕ, p.Prime → (p ∣ Nat.setGcd (addressCounts d : Set ℕ) ↔ onsetReached p d)) ∧ ((∃ h : ℕ, 0<h ∧ B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → onsetReached p d → p∣B) ∧ ((∃ h₀ : ℕ, ∀ h ≥ h₀, B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → onsetReached p d → p∣B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentInertOnset.sharp_inert_onset": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentInertOnset",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeMomentInertOnset.sharp_inert_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:a552976978f67be45904329ebcfa64ff0f71d83b3af1995ea66b25e1060bfb5c",
+      "line": 293,
+      "signature": "theorem sharp_inert_onset (p d : ℕ) (hp : p.Prime) (h7 : 7 ≤ p) (hinert : p % 4 = 3) : (∀ N ∈ addressCounts d, 0 < N → p ∣ N) ↔ (p+3)/2 ≤ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations.radix_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeMomentPopulations.radix_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:37f7d9cc1d7634947a69a6b6be9af62415cb17ab816656c014820b40fd950192",
+      "line": 69,
+      "signature": "theorem radix_iff (d B : ℕ) (hB : 2 ≤ B) (hpositive : ∃ n ∈ addressCounts d, 0 < n) : ((∃ h : ℕ, 0 < h ∧ B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → p ∣ Nat.setGcd (addressCounts d : Set ℕ) → p ∣ B) ∧ ((∃ h₀ : ℕ, ∀ h ≥ h₀, B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → p ∣ Nat.setGcd (addressCounts d : Set ℕ) → p ∣ B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations.three_onset": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeMomentPopulations.three_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:37f7d9cc1d7634947a69a6b6be9af62415cb17ab816656c014820b40fd950192",
+      "line": 191,
+      "signature": "theorem three_onset : (∀ N ∈ addressCounts 2, 3 ∣ N) ∧ 64 ∈ addressCounts 1 ∧ ¬3 ∣ (64:ℕ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations.two_onset": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentPopulations",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeMomentPopulations.two_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:37f7d9cc1d7634947a69a6b6be9af62415cb17ab816656c014820b40fd950192",
+      "line": 176,
+      "signature": "theorem two_onset : (∀ N ∈ addressCounts 1, 2 ∣ N) ∧ 1 ∈ addressCounts 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.approximate_mod_class": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleResidueDensity.approximate_mod_class",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 739,
+      "signature": "theorem approximate_mod_class (M : ℕ) (hM : 0 < M) (a₀ b₀ : ℕ) {x ε : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hε : 0 < ε) : ∃ a b : ℕ, 0 < a ∧ a < b ∧ a ≡ a₀ [MOD M] ∧ b ≡ b₀ [MOD M] ∧ |(a : ℝ)/(b : ℝ)-x| < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.continuousAt_weight": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleWeightContinuity.continuousAt_weight",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 529,
+      "signature": "theorem continuousAt_weight {n : ℕ} (mom : Fin n → ℝ) (x : Fin n → ℝ) (hx : Function.Injective x) (i : Fin n) : ContinuousAt (fun y => weight mom y i) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.exact_moments": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleInterpolation.exact_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 457,
+      "signature": "theorem exact_moments (mom : Fin n → F) (x : Fin n → F) (hx : Function.Injective x) (k : Fin n) : (∑ i, weight mom x i * x i^k.val) = mom k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.population_of_positive_local_weights": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleWeightPopulation.population_of_positive_local_weights",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 681,
+      "signature": "theorem population_of_positive_local_weights (p : ℕ) (hp : p.Prime) {n d : ℕ} (x w : Fin n → ℚ) (hx : ∀ i, InteriorNative (x i)) (hw : ∀ i, 0 < w i) (hwlocal : ∀ i, w i ∈ localRationals p hp) (hexact : ∀ k ≤ d, (∑ i, w i * x i^k) = nativeTargetMoment k) : ∃ N ∈ addressCounts d, 0 < N ∧ ¬ p ∣ N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.positive_target_weights": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleGaussTarget.positive_target_weights",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 624,
+      "signature": "theorem positive_target_weights (n : ℕ) : ∃ x : Fin n → ℝ, Function.Injective x ∧ ∀ i, interior (x i) ∧ 0 < weight (fun k : Fin n => (nativeTargetMoment k.val : ℝ)) x i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.raw_moment_integral": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleUniformMoments.raw_moment_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 375,
+      "signature": "theorem raw_moment_integral (k : ℕ) : (nativeTargetMoment k : ℝ) = (1/2 : ℝ) * (∫ u : ℝ in (-1)..1, ((4+√(7:ℝ)*u)/8)^k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature.weight_cast": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleWeightContinuity.weight_cast",
+      "kind": "theorem",
+      "statement_id": "sha256:19063998a0e8c25bfda2b9efcb21f8aab88c771b35f2d18f6247afaad18b4fad",
+      "line": 539,
+      "signature": "theorem weight_cast {n : ℕ} (mom x : Fin n → ℚ) (i : Fin n) : ((weight mom x i : ℚ) : ℝ) = weight (fun j => (mom j : ℝ)) (fun j => (x j : ℝ)) i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentSplitOnset.split_prime_population": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeMomentSplitOnset",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeMomentSplitOnset.split_prime_population",
+      "kind": "theorem",
+      "statement_id": "sha256:7f42b86a1e6cdfe074a3c6416b5b0490f38751726218d11d72186a93ae50dbd8",
+      "line": 514,
+      "signature": "theorem split_prime_population (p d : ℕ) (hp : p.Prime) (hsplit : p%4=1) : ∃ N ∈ addressCounts d, 0 < N ∧ ¬p∣N",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -40659,6 +40867,32 @@
       "statement_id": "sha256:e3fa0c38b50391db0295ce85d39a44a4f5c9d4184af62cfb836a96836a9e8593",
       "line": 395,
       "signature": "theorem twoClock_classification (first second : Fin 8) (nonconstant : first ≠ 0 ∨ second ≠ 0) : OrderedCorrection (fun M => jointAverage 2 3 M first second) (↑(twoClockBias first second) : ℂ) ∧ (twoClockBias first second ≠ 0 ↔ survivingMaskPair first second) ∧ (survivingMaskPair first second → twoClockBias first second < 0 ∧ oneQueryVisible first second)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PrimeLocalCircle.inert_reduced_aperture": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PrimeLocalCircle",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PrimeLocalCircle.inert_reduced_aperture",
+      "kind": "theorem",
+      "statement_id": "sha256:cc15c078c6da96d7cde1256ea1eb2d355a06741bcdc4afb39c21fea296b79d2b",
+      "line": 165,
+      "signature": "theorem inert_reduced_aperture (p : ℕ) [Fact p.Prime] (a b : ℕ) (hinert : p % 4 = 3) (coprime : Nat.Coprime a b) : let x : ZMod p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PrimeLocalCircle.nativeTargetMoment_prime_local": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PrimeLocalCircle",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PrimeLocalCircle.nativeTargetMoment_prime_local",
+      "kind": "theorem",
+      "statement_id": "sha256:cc15c078c6da96d7cde1256ea1eb2d355a06741bcdc4afb39c21fea296b79d2b",
+      "line": 228,
+      "signature": "theorem nativeTargetMoment_prime_local (p : ℕ) (hp : p.Prime) (h7 : 7 ≤ p) (k : ℕ) (hk : k ≤ (p+3)/2) : nativeTargetMoment k ∈ localRationals p hp",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -43955,6 +44189,97 @@
       "line": 26,
       "signature": "public theorem two_probe_injective_iff (p q r s : Omega.Int) (hpq : Nonzero p q) (hrs : Nonzero r s) : Omega.Iff (∀ a b c d : Omega.Int, Nonzero a b → Nonzero c d → IntRatio.Equivalent (squaredOverlap a b p q) (squaredOverlap c d p q) → IntRatio.Equivalent (squaredOverlap a b r s) (squaredOverlap c d r s) → ProjectivelyEquivalent a b c d) (Omega.And (Omega.Not (Omega.Eq ((p.mul s).sub (q.mul r)) Omega.Int.zero)) (Omega.Not (Omega.Eq ((p.mul r).add (q.mul s)) Omega.Int.zero)))",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.successProbability_eq_iff_zero_cost": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.BayesDecision.successProbability_eq_iff_zero_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:412a6bee6d4145271e0563d22f009aea95ff6ee17cc786a0b913f8ed4d01b016",
+      "line": 69,
+      "signature": "theorem successProbability_eq_iff_zero_cost {short residual : ι → ℝ} {a : ℝ} (ha : a ≤ 1) (hshort : ∀ i, 0 ≤ short i) (hres : ∀ i, 0 ≤ residual i) (hsm : ∑ i : ι, short i = 1) (hrm : ∑ i : ι, residual i = 1-a) (observation : ι → β) (decision : β → Bool) : successProbability short (fun i => a * short i + residual i) observation decision = 1-a/2 ↔ ∀ i : ι, (if decision (observation i) then (1-a) * short i else residual i) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.successProbability_le_of_mixture": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.BayesDecision.successProbability_le_of_mixture",
+      "kind": "theorem",
+      "statement_id": "sha256:412a6bee6d4145271e0563d22f009aea95ff6ee17cc786a0b913f8ed4d01b016",
+      "line": 56,
+      "signature": "theorem successProbability_le_of_mixture {short residual : ι → ℝ} {a : ℝ} (ha : a ≤ 1) (hshort : ∀ i, 0 ≤ short i) (hres : ∀ i, 0 ≤ residual i) (hsm : ∑ i : ι, short i = 1) (hrm : ∑ i : ι, residual i = 1-a) (observation : ι → β) (decision : β → Bool) : successProbability short (fun i => a * short i + residual i) observation decision ≤ 1-a/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.successProbability_mixture_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.BayesDecision.successProbability_mixture_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:412a6bee6d4145271e0563d22f009aea95ff6ee17cc786a0b913f8ed4d01b016",
+      "line": 37,
+      "signature": "theorem successProbability_mixture_gap {short residual : ι → ℝ} {a : ℝ} (hsm : ∑ i : ι, short i = 1) (hrm : ∑ i : ι, residual i = 1-a) (observation : ι → β) (decision : β → Bool) : 2 * ((1-a/2) - successProbability short (fun i => a * short i + residual i) observation decision) = ∑ i : ι, if decision (observation i) then (1-a) * short i else residual i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision.wordSuccess_eq_classified": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/BayesDecision",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.BayesDecision.wordSuccess_eq_classified",
+      "kind": "theorem",
+      "statement_id": "sha256:412a6bee6d4145271e0563d22f009aea95ff6ee17cc786a0b913f8ed4d01b016",
+      "line": 97,
+      "signature": "theorem wordSuccess_eq_classified (n : ℕ) {β : Type*} (observe : (ℍ[ℝ] → ProjectiveReadout ℝ) → β) (decideDepth : β → Bool) : wordSuccess n observe decideDepth = successProbability (independentLaw oneStepSideLaw) (independentLaw (sideLawAfterMore (n+1))) (observe ∘ realEndpoint) decideDepth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation.realEndpoint_on_rational": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.EndpointObservation.realEndpoint_on_rational",
+      "kind": "theorem",
+      "statement_id": "sha256:fe4bfedaf3221bd5b4631e93cb0d1716e1b4be7717703b5e2a328a315e55536d",
+      "line": 97,
+      "signature": "theorem realEndpoint_on_rational (p : Side × Side) (q : ℍ[ℚ]) : realEndpoint p (realify q) = realReadoutInclusion (rationalEndpoint p q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation.wordEndpoint_eq_classified": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.EndpointObservation.wordEndpoint_eq_classified",
+      "kind": "theorem",
+      "statement_id": "sha256:fe4bfedaf3221bd5b4631e93cb0d1716e1b4be7717703b5e2a328a315e55536d",
+      "line": 111,
+      "signature": "theorem wordEndpoint_eq_classified (n : ℕ) (w : Word n × Word n) : wordEndpoint n w = realEndpoint (wordClass n w.1,wordClass n w.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation.wordEndpoint_eq_iff_sameLine": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/EndpointObservation",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.EndpointObservation.wordEndpoint_eq_iff_sameLine",
+      "kind": "theorem",
+      "statement_id": "sha256:fe4bfedaf3221bd5b4631e93cb0d1716e1b4be7717703b5e2a328a315e55536d",
+      "line": 168,
+      "signature": "theorem wordEndpoint_eq_iff_sameLine {n m : ℕ} (u : Word n × Word n) (v : Word m × Word m) {q : ℍ[ℝ]} (hq : q ≠ 0) : wordEndpoint n u q = wordEndpoint m v q ↔ ∃ c : ℝ, c ≠ 0 ∧ wordOutput n u q = c • wordOutput m v q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
