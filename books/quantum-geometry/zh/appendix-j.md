@@ -221,7 +221,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-six-mass-stability}
-取 Gram 分解中两侧各四个行向量的外积，分别缩放，使两族外积之和 $A=\sum S_i$、$B=\sum T_i$ 的 Hilbert–Schmidt 范数均为一。由此 $\operatorname{tr}(AB)=c$、$\|A-B\|_F=d$，而居中四元组 $(T_i-B/4)-t(S_i-A/4)$ 的范数平方为 $D$。选取其中一项作秩一逼近，控制 $A$ 的谱尾。$\sqrt x A+\sqrt y B$ 的谱尾 Frobenius 范数至多为 $e$，迹归一化便得到所述本征值界。到最近纯态的迹距离等于 $1-\lambda_{\max}$。在 $m_0$，残差与 $1-c$ 均为零；当 $\delta\le10^{-6}$，局部界至多为 $600\sqrt\delta$。
+取 Gram 分解中两侧各四个行向量的外积，分别缩放，使两族外积之和 $A=\sum S_i$、$B=\sum T_i$ 的 Hilbert–Schmidt 范数均为一。由此 $\operatorname{tr}(AB)=c$、$\|A-B\|_F=d$，而居中四元组 $(T_i-B/4)-t(S_i-A/4)$ 的范数平方为 $D$。选取其中一项作秩一逼近，控制 $A$ 的谱尾。$\sqrt x A+\sqrt y B$ 的谱尾 Frobenius 范数至多为 $e$，迹归一化便得到所述本征值界。到最近纯态的迹距离等于 $1-\lambda_{\max}$。在 $m_0$，取 $t=1/2$ 时，残差与 $1-c$ 均为零；当 $\delta\le10^{-6}$，局部界至多为 $600\sqrt\delta$。
 
 为证明最优性，取 $u=(0,1,-1,0)/\sqrt2$，令 $p_1=3/4-\varepsilon/8$、$q_1=1/2-\varepsilon/16$，把各侧余量均分到另外三个角。两列 Gram 向量分别为 $(\sqrt{p_i},\sqrt\varepsilon\,u_i)$ 与 $(\sqrt{q_i},\sqrt{\varepsilon/8}\,u_i)$。两侧外积之和分别是 $\operatorname{diag}(1,\varepsilon)$ 与 $\operatorname{diag}(1,\varepsilon/8)$。迹归一化密度矩阵的第二本征值为 $9\varepsilon/(16+9\varepsilon)$；形式化见证证明 $0\le\varepsilon\le1$ 时每个读数的误差均不超过 $\varepsilon^2$。因此不能提高 Hölder 指数。
 
