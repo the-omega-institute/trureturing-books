@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//FUTURE-LOAN-42 · Borrowing from the future">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//FUTURE-LOAN-42 · 向未来借</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="future-zero-sum-borrowing-and-today-holonomy-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//FUTURE-LOAN-42">OMEGA<b>//</b>FUTURE-LOAN-42</h1>
+      <div class="tagline"><span class="zh">向未来借 · <em>余额归零，今天走过的路仍留下痕迹。</em></span><span class="en">Borrowing from the future · <em>The balance returns to zero. What we do today leaves a trace.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§39.21</span><span class="pill">A228</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="zero-sum-64xor-and-energy-mass-loan" aria-pressed="false">
+          <span class="code"><kbd>1</kbd> · 64 XOR</span><span class="cn zh">六十四字归零</span><span class="cn en">64 words cancel</span>
+        </button>
+        <button class="preset" type="button" data-preset="borrowed-ego-42-aperture-and-repayment" aria-pressed="false">
+          <span class="code"><kbd>2</kbd> · 0x2A</span><span class="cn zh">借出与归还 42</span><span class="cn en">Borrow and repay 42</span>
+        </button>
+        <button class="preset" type="button" data-preset="doer-vs-waiter-public7-hidden-operator-divergence" aria-pressed="false">
+          <span class="code"><kbd>3</kbd> · n₁ = 7</span><span class="cn zh">行动与等待</span><span class="cn en">Act or wait</span>
+        </button>
+        <button class="preset" type="button" data-preset="minimal-arc-holonomy-90deg-zero-net-displacement" aria-pressed="false">
+          <span class="code"><kbd>4</kbd> · +90°</span><span class="cn zh">回到原点，箭头转向</span><span class="cn en">The arrow turns</span>
+        </button>
+        <button class="preset" type="button" data-preset="first-mover-causal-tree-and-irreversible-wake" aria-pressed="false">
+          <span class="code"><kbd>5</kbd> · ROOT</span><span class="cn zh">先行者的尾迹</span><span class="cn en">A wake in the far field</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <div class="chips" id="law" role="group" aria-label="今日穿喉行动者的掩码 Δ₀" data-aria-en="Active doer's mask Δ₀" hidden>
+        <button class="chip" type="button" data-delta="63">Δ₀ = 63</button>
+        <button class="chip" type="button" data-delta="21">Δ₀ = 21</button>
+        <button class="chip" type="button" data-delta="7">Δ₀ = 7</button>
+      </div>
+      <p class="note" id="lawNote"></p>
+      <label for="dial"><span id="dialLabel"></span><output for="dial" id="value"></output></label>
+      <input type="range" id="dial" min="0" step="1">
+      <p class="note"><span class="zh">左右拖动琥珀环调节参数。拖动背景旋转视角，滚轮缩放。</span><span class="en">Drag the amber ring sideways to adjust the value. Drag the background to orbit and scroll to zoom.</span></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="零和账本与球面平行移动" data-aria-en="Zero-sum ledger and parallel transport on a sphere" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageResult"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="对照状态" data-aria-en="Comparison states"></div>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <button class="handle thumb-hide" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-orientation="horizontal"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="detail"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p><span class="zh">逐位异或时，每一位都有 32 个 1。两笔相同的六位数也相消。</span><span class="en">Each bit is set in 32 of the 64 words. Two copies of any six-bit word also cancel under XOR.</span></p>
+        <p>§38.53 · (38.53.2)–(38.53.4)<br>H = p₃ + 8n₃ + 64u₆<br>
+          Φ<sub>E,Δ</sub>(p₃,n₃,u₆) = (n₃, p₃ ⊕ F₃(n₃,u₆) ⊕ E, R₄₂(u₆ ⊕ Δ))</p>
+        <p><span class="zh">F₃ 读取本拍原有的门字。下一拍的门字先异或 Δ，再进动。躺等者今天不翻位，保留线性循环接线门 42。今日穿喉行动者默认翻转全部 6 位，42 ⊕ 63 = 21，R₄₂(21) = 63，换成非线性通用与非门。</span>
+          <span class="en">F₃ reads the incoming gate word. To get the next word, apply XOR with Δ before precession. The passive waiter flips no bits and keeps the linear cyclic wiring at 42. By default the active doer flips all six bits. Since 42 ⊕ 63 = 21 and R₄₂(21) = 63, the new gates implement NAND, a nonlinear universal gate.</span></p>
+        <p><span class="zh">首拍 F₃(0,42) = 0，两人都读到 7。次拍 F₃(7,42) = 7，F₃(7,63) = 0。同收 3，躺等者读到 4，行动者读到 3。</span>
+          <span class="en">Both read 7 because F₃(0,42) = 0. At the next tick F₃(7,42) = 7 and F₃(7,63) = 0. With the same broadcast of 3, the waiter reads 4 and the doer reads 3.</span></p>
+        <p><span class="zh">极小圆弧体的三段弧对应三个利普希茨整数四元数，从右向左作用。</span><span class="en">Three Lipschitz integer quaternions represent the arcs of the minimal circular-arc body. They act from right to left.</span><br>
+          (1+j)(1+i)(1+k) = 2(1+i)<br>(√2)³ = 2√2<br>2(1+i) / (2√2) = (1+i) / √2<br>
+          <span class="zh">单圈和乐是绕 +X 轴转 +90°，在 SO(3) 中阶为 4。走满四圈，箭头才首次复原。</span>
+          <span class="en">The single-loop holonomy is a +90° rotation about +X. It has order 4 in SO(3). The arrow first returns to its original direction after four loops.</span></p>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><div>
+        <p><span class="zh">这里把观察者看作从无时间晶体借来的六位窗口。正静质量能与负引力束缚能等量相抵是模型假设。异或恒等式本身不能确定物理能量。</span><span class="en">The observer borrows a six-bit aperture from a timeless crystal. The model pairs positive rest energy with equal negative gravitational binding energy. XOR alone cannot determine physical energy.</span></p>
+        <p><span class="zh">先行者确定生成树的根，辐射把沿途的记录带往远处。后来者可以复现表面读数。这个模型只允许局部操作，不能借此改写远场。</span><span class="en">The first mover sets the root of the spanning tree. Radiation carries a record outward. A late adopter can reproduce the surface reading. Local operations in this model cannot rewrite the distant record.</span></p>
+      </div></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><div>
+        <span class="zh">由高斯–博内定理，在单位球面上沿正卦限边界平行移动一圈，切向量转过所围面积对应的角度 π/2。此处引用文献结果，本书未将该定理形式化。</span>
+        <span class="en">By Gauss–Bonnet, parallel transport around the positively oriented octant of the unit sphere turns a tangent vector by the enclosed area, π/2 radians. The book cites the theorem without formalizing it.</span>
+      </div></div>
+      <div class="lean open"><span class="ok">OPEN</span><div>
+        <span class="zh">如果允许接触部分远场，恢复两条路径的差别需要读回多少辐射记录？</span>
+        <span class="en">With partial access to the far field, how much of the radiation record would distinguish the two paths?</span>
+      </div></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+    <span hidden id="viewHelp"></span>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">零和账本与和乐</span><span class="en">Zero-sum ledger and holonomy</span> · §39.21 / A228</h2>
+      <button id="closeInfo" class="chip" type="button"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。两条路可以回到同一点，走完时箭头的方向却不同。</span><span class="en">This figure is not a proof. Two paths can end at the same point with their arrows facing different directions.</span></p>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html#sec-ch38-53-1">§38.53</a> · <a target="_top" href="../../zh/ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.html">§39.21</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A228</a></span>
+      <span class="en"><a target="_top" href="../../en/ch38-s53-pure-binary-12bit-feistel-dynamics-3plus3plus6-dof-and-observer-gauge-bills.html#sec-ch38-53-1">§38.53</a> · <a target="_top" href="../../en/ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.html">§39.21</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A228</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

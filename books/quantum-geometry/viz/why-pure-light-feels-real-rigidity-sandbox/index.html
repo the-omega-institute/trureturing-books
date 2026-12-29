@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//REALITY-RIGIDITY-42 · Why pure light feels real">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//REALITY-RIGIDITY-42 · 纯光为何有实感</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="why-pure-light-feels-real-rigidity-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//REALITY-RIGIDITY-42">OMEGA<b>//</b>REALITY-RIGIDITY-42</h1>
+      <div class="tagline"><span class="zh">纯光为何有实感 · <em>手指能退回，接触留下的痕迹还在。</em></span><span class="en">Why pure light feels real · <em>Pull your finger back. The trace of contact stays.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§39.24</span><span class="pill">A231</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="impedance-4to4-and-fermi-2016-pauli-wall" aria-pressed="false">
+          <span class="code"><kbd>1</kbd> · 4 ⇄ 4</span><span class="cn zh">指尖与桌面</span><span class="cn en">Finger and table</span>
+        </button>
+        <button class="preset" type="button" data-preset="daydream-zero-surprise-vs-chair7-seven-eighths-otherness" aria-pressed="false">
+          <span class="code"><kbd>2</kbd> · 7 / 8</span><span class="cn zh">意料之外</span><span class="cn en">Beyond a dream</span>
+        </button>
+        <button class="preset" type="button" data-preset="bijective-wake-escape-zero-of-64-local-undo" aria-pressed="false">
+          <span class="code"><kbd>3</kbd> · Ψc</span><span class="cn zh">逃逸的尾迹</span><span class="cn en">Escaping wake</span>
+        </button>
+        <button class="preset" type="button" data-preset="folded-knot-lived-ticks-vs-unfolded-flash-zero" aria-pressed="false">
+          <span class="code"><kbd>4</kbd> · Δτ²</span><span class="cn zh">回返的光钟</span><span class="cn en">The light clock</span>
+        </button>
+        <button class="preset" type="button" data-preset="four-pillars-of-reality-and-qualia-horizon" aria-pressed="false">
+          <span class="code"><kbd>5</kbd> · MODEL / OPEN</span><span class="cn zh">现实的四根支柱</span><span class="cn en">Four pillars of reality</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="dial"><span id="dialLabel"></span><output for="dial" id="value"></output></label>
+      <input type="range" id="dial" min="0" step="1">
+      <input type="range" id="prediction" min="0" max="7" step="1" hidden>
+      <div id="boundary" hidden>
+        <label for="contact"><span class="zh">外部接触</span><span class="en">External contact</span><output id="contactValue" for="contact"></output></label>
+        <input type="range" id="contact" min="0" max="7" step="1" value="5">
+      </div>
+      <p class="note" id="hint"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="慢光接触的三维实验" data-aria-en="Slow-light contact in 3D" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageResult"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+      </div>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <button class="handle thumb-hide" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-orientation="horizontal"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="detail"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p class="counts" id="numEvidence"></p>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><div>
+        <p><span class="zh">有限模型中，指尖与桌面两枚慢光结的折射率均为 4。相同的慢光节拍使两者在同一相互作用频带内耦合。仅凭折射率相等无法推出电磁波阻抗 Z = √(μ/ε) 相等。正入射时，阻抗匹配使反射最小。</span>
+          <span class="en">In this finite model, the finger and table are slow-light knots with index 4. Their matching tempo couples them in the same interaction band. Equal indices alone do not imply equal electromagnetic wave impedances Z = √(μ/ε). At normal incidence, matching impedance minimizes reflection.</span></p>
+        <p><span class="zh">模型用泡利排斥示意不可穿透性。反对称费米子基底有 2016 个基向量。两粒子不能共占完全相同的单粒子模式，允许的对角项为 0/64。实际硬度和主观触感超出模型范围。</span>
+          <span class="en">The model illustrates non-interpenetration through Pauli exclusion. In the 2016-state antisymmetric fermionic basis, two particles cannot occupy the same complete single-particle mode. This leaves 0/64 allowed diagonal pairs. Material hardness and felt touch lie beyond the model.</span></p>
+      </div></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><div>
+        <span class="zh">Dyson–Lenard 的物质稳定性定理与 Lieb–Thirring 的费米子动能下界提供物理背景。两项文献结果均未在本书形式化。</span>
+        <span class="en">Dyson–Lenard proved stability of matter. Lieb–Thirring bounded fermionic kinetic energy from below. Both are literature results, unformalized here.</span>
+      </div></div>
+      <div class="lean open"><span class="ok">OPEN</span><div>
+        <span class="zh">为什么触碰还有一种亲身感受？四种结构约束仍留下 Chalmers 的意识难题。</span>
+        <span class="en">Why does touch feel like anything at all? The four constraints leave Chalmers’s Hard Problem of phenomenal experience (qualia) open.</span>
+      </div></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+    <span hidden id="viewHelp"></span>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">指尖接触的四种约束</span><span class="en">Four constraints on touch</span> · §39.24 / A231</h2>
+      <button id="closeInfo" class="chip" type="button"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。拖动琥珀环，比较能在本地改变的量与仍然留下的痕迹。</span><span class="en">This figure is not a proof. Drag the amber ring to see what a local change leaves behind.</span></p>
+    <ol>
+      <li><b><span class="zh">接触</span><span class="en">Contact</span></b> · §38.67
+        <span class="zh">交换两个不同的单粒子模式，每对给出一个对称和与一个反对称差。两个模式完全相同时，反对称差为零。深度四的多速率因子仅放大模型的响应，不改变状态数。</span>
+        <span class="en">Each pair of distinct single-particle modes gives a symmetric sum and an antisymmetric difference. The difference vanishes when the complete modes coincide. Depth four amplifies the model response while leaving the state counts unchanged.</span></li>
+      <li><b><span class="zh">他者</span><span class="en">Otherness</span></b> · ε₃ = Eₑₓₜ,₃ ⊕ Ê₃
+        <span class="zh">白日梦把预测原样送回。独立接触时，对八个等可能的预测，只有一个完全吻合。Chair7 挖去的角代表零残差。</span>
+        <span class="en">A daydream feeds the prediction straight back. For each independent contact, one of eight equally weighted predictions matches. The missing corner of Chair7 represents zero residual.</span></li>
+      <li><b><span class="zh">尾迹</span><span class="en">Wake</span></b> · Ψ<sub>c</sub>(u<sub>obs</sub>, r₁, r₂, r₃) = (R<sub>ω,42</sub>(u<sub>obs</sub> ⊕ c), r₃, r₁ ⊕ c, r₂)
+        <p><span class="zh">以 42 为中心，将每对位的高低位分别排成三位字。平移后按 (p,n) ↦ (n,p ⊕ n) 旋转，再平移回去。固定 c，全局可逆。第二拍的控制只能改动 u 与 r₂，无法擦掉 r₃。</span>
+          <span class="en">XOR with 42 and split each bit pair into lower and upper planes. Rotate (p,n) ↦ (n,p ⊕ n), then XOR with 42 again. At fixed c the whole map is invertible. At tick two, c changes only u and r₂, leaving r₃ out of reach.</span></p></li>
+      <li><b><span class="zh">在场</span><span class="en">Presence</span></b> · c = 1, Δτ² = (f + b)² − (f − b)² = 4fb
+        <span class="zh">单程闪光的固有时为零。往返光钟比较发射与返回两个事件，端点间的固有时为 4。模型另计亲历的变化拍，只有相邻读数不同时才加一。</span>
+        <span class="en">The one-way flash has zero proper time. For the round trip, the proper time between emission and return is 4. The model counts lived ticks separately, adding one only when adjacent samples differ.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer><span class="zh"><a target="_top" href="../../zh/ch39-s54-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake.html">§39.24</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A231</a></span>
+      <span class="en"><a target="_top" href="../../en/ch39-s54-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake.html">§39.24</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A231</a></span></footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

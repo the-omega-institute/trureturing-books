@@ -20666,6 +20666,286 @@
           "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
         }
       ]
+    },
+    {
+      "id": "future-zero-sum-borrowing-and-today-holonomy-sandbox",
+      "code": "OMEGA//FUTURE-LOAN-42",
+      "title": "向未来借",
+      "title_en": "Borrowing from the future",
+      "summary": "把 42 借出再归还。比较同读 7 的两条路径，再看沿三条球面弧回到起点的箭头转过多少度。",
+      "summary_en": "Borrow and repay 42. Compare two paths that both read 7, then follow an arrow around three spherical arcs and measure its turn.",
+      "path": "future-zero-sum-borrowing-and-today-holonomy-sandbox/",
+      "thumbnail": "future-zero-sum-borrowing-and-today-holonomy-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-29",
+      "chapter": 39,
+      "section": "39.21",
+      "presets": [
+        "zero-sum-64xor-and-energy-mass-loan",
+        "borrowed-ego-42-aperture-and-repayment",
+        "doer-vs-waiter-public7-hidden-operator-divergence",
+        "minimal-arc-holonomy-90deg-zero-net-displacement",
+        "first-mover-causal-tree-and-irreversible-wake"
+      ],
+      "preset_titles": {
+        "zero-sum-64xor-and-energy-mass-loan": {
+          "zh": "六十四字归零",
+          "en": "64 words cancel"
+        },
+        "borrowed-ego-42-aperture-and-repayment": {
+          "zh": "借出与归还 42",
+          "en": "Borrow and repay 42"
+        },
+        "doer-vs-waiter-public7-hidden-operator-divergence": {
+          "zh": "行动与等待",
+          "en": "Act or wait"
+        },
+        "minimal-arc-holonomy-90deg-zero-net-displacement": {
+          "zh": "回到原点，箭头转向",
+          "en": "The arrow turns"
+        },
+        "first-mover-causal-tree-and-irreversible-wake": {
+          "zh": "先行者的尾迹",
+          "en": "A wake in the far field"
+        }
+      },
+      "tags": [
+        "零和账本",
+        "可逆动力学",
+        "球面和乐",
+        "因果尾迹"
+      ],
+      "tags_en": [
+        "Zero-sum ledger",
+        "Reversible dynamics",
+        "Spherical holonomy",
+        "Causal wake"
+      ],
+      "theory": [
+        {
+          "label": "§39.21",
+          "label_en": "§39.21",
+          "href": "../zh/ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.html",
+          "href_en": "../en/ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.html"
+        },
+        {
+          "label": "A228",
+          "label_en": "A228",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "asymmetric-encounter-tilted-simultaneity-river-sandbox",
+      "code": "OMEGA//ENCOUNTER-RIVER-42",
+      "title": "谁在等谁？",
+      "title_en": "Who waits for whom?",
+      "summary": "绕同一事件倾斜同时面，看谁等得更久。再比较顺逆流的光信号和巨引源模型中的三只钟。",
+      "summary_en": "Tilt the plane of simultaneity about one event and see who waits longer. Compare upstream and downstream light signals and three clocks in the Great Attractor model.",
+      "path": "asymmetric-encounter-tilted-simultaneity-river-sandbox/",
+      "thumbnail": "asymmetric-encounter-tilted-simultaneity-river-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-29",
+      "chapter": 39,
+      "section": "39.22",
+      "presets": [
+        "same-room-pixel5-coarse-grain-10to1-clock-split",
+        "pure-light-zero-dwell-vs-folded-9bit-waiting",
+        "tilted-simultaneity-5t-plus-3x-dreaming-vs-waiting",
+        "gullstrand-painleve-river-downstream2-upstream6",
+        "great-attractor-three-body-12to3to1-cascade"
+      ],
+      "preset_titles": {
+        "same-room-pixel5-coarse-grain-10to1-clock-split": {
+          "zh": "同室两只钟",
+          "en": "One room, two clocks"
+        },
+        "pure-light-zero-dwell-vs-folded-9bit-waiting": {
+          "zh": "光能停留吗？",
+          "en": "Can light wait?"
+        },
+        "tilted-simultaneity-5t-plus-3x-dreaming-vs-waiting": {
+          "zh": "倾斜的现在",
+          "en": "Tilting the slice"
+        },
+        "gullstrand-painleve-river-downstream2-upstream6": {
+          "zh": "顺流与逆流",
+          "en": "River currents"
+        },
+        "great-attractor-three-body-12to3to1-cascade": {
+          "zh": "巨引源的三级钟",
+          "en": "The Great Attractor"
+        }
+      },
+      "tags": [
+        "固有时",
+        "同时面",
+        "河流模型",
+        "巨引源"
+      ],
+      "tags_en": [
+        "Proper time",
+        "Simultaneity",
+        "River model",
+        "Great Attractor"
+      ],
+      "theory": [
+        {
+          "label": "§39.22",
+          "label_en": "§39.22",
+          "href": "../zh/ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.html",
+          "href_en": "../en/ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.html"
+        },
+        {
+          "label": "A229",
+          "label_en": "A229",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "pure-light-info-refraction-soliton-reunion-sandbox",
+      "code": "OMEGA//PURE-LIGHT-REFRACT",
+      "title": "信息密度与慢光",
+      "title_en": "Information density and slow light",
+      "summary": "改变六位字中 1 的个数，看波面怎样转向。追踪两束慢光孤子相逢，再解除负载。",
+      "summary_en": "Change the number of set bits in a six-bit word and watch the wavefront turn. Track two slow-light solitons to their meeting and explore what happens when the load clears.",
+      "path": "pure-light-info-refraction-soliton-reunion-sandbox/",
+      "thumbnail": "pure-light-info-refraction-soliton-reunion-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-29",
+      "chapter": 39,
+      "section": "39.23",
+      "presets": [
+        "micro-null-step-zitterbewegung-geon-mass",
+        "hamming-info-density-refractive-ladder-28-14-7-4",
+        "huygens-wavefront-tilt-toward-dense-knot",
+        "asymmetric-soliton-reunion-t24-x12-and-dwell7",
+        "unpinning-dispersion-back-to-c1-free-light"
+      ],
+      "preset_titles": {
+        "micro-null-step-zitterbewegung-geon-mass": {
+          "zh": "光在环内折返",
+          "en": "Light folds back"
+        },
+        "hamming-info-density-refractive-ladder-28-14-7-4": {
+          "zh": "四条慢光波导",
+          "en": "Four waveguides"
+        },
+        "huygens-wavefront-tilt-toward-dense-knot": {
+          "zh": "波面向密处偏转",
+          "en": "The wavefront tilts"
+        },
+        "asymmetric-soliton-reunion-t24-x12-and-dwell7": {
+          "zh": "两束孤子相逢",
+          "en": "Solitons reunite"
+        },
+        "unpinning-dispersion-back-to-c1-free-light": {
+          "zh": "解锁后重获光速",
+          "en": "Free light returns"
+        }
+      },
+      "tags": [
+        "信息密度",
+        "折射率",
+        "波面",
+        "慢光孤子"
+      ],
+      "tags_en": [
+        "Information density",
+        "Refractive index",
+        "Wavefront",
+        "Slow-light solitons"
+      ],
+      "theory": [
+        {
+          "label": "§39.23",
+          "label_en": "§39.23",
+          "href": "../zh/ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.html",
+          "href_en": "../en/ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.html"
+        },
+        {
+          "label": "A230",
+          "label_en": "A230",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "why-pure-light-feels-real-rigidity-sandbox",
+      "code": "OMEGA//REALITY-RIGIDITY-42",
+      "title": "纯光为何有实感",
+      "title_en": "Why pure light feels real",
+      "summary": "数出费米子不能共占的 64 个模式，比较预测与接触。试遍第二拍的局域控制，看哪一圈还留下记录。",
+      "summary_en": "Count the 64 modes that two fermions cannot share and compare predictions with contact. Try every local control at tick two and see which ring still holds a record.",
+      "path": "why-pure-light-feels-real-rigidity-sandbox/",
+      "thumbnail": "why-pure-light-feels-real-rigidity-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-29",
+      "chapter": 39,
+      "section": "39.24",
+      "presets": [
+        "impedance-4to4-and-fermi-2016-pauli-wall",
+        "daydream-zero-surprise-vs-chair7-seven-eighths-otherness",
+        "bijective-wake-escape-zero-of-64-local-undo",
+        "folded-knot-lived-ticks-vs-unfolded-flash-zero",
+        "four-pillars-of-reality-and-qualia-horizon"
+      ],
+      "preset_titles": {
+        "impedance-4to4-and-fermi-2016-pauli-wall": {
+          "zh": "指尖与桌面",
+          "en": "Finger and table"
+        },
+        "daydream-zero-surprise-vs-chair7-seven-eighths-otherness": {
+          "zh": "意料之外",
+          "en": "Beyond a dream"
+        },
+        "bijective-wake-escape-zero-of-64-local-undo": {
+          "zh": "逃逸的尾迹",
+          "en": "Escaping wake"
+        },
+        "folded-knot-lived-ticks-vs-unfolded-flash-zero": {
+          "zh": "回返的光钟",
+          "en": "The light clock"
+        },
+        "four-pillars-of-reality-and-qualia-horizon": {
+          "zh": "现实的四根支柱",
+          "en": "Four pillars of reality"
+        }
+      },
+      "tags": [
+        "泡利排斥",
+        "预测残差",
+        "因果尾迹",
+        "感质"
+      ],
+      "tags_en": [
+        "Pauli exclusion",
+        "Prediction error",
+        "Causal wake",
+        "Qualia"
+      ],
+      "theory": [
+        {
+          "label": "§39.24",
+          "label_en": "§39.24",
+          "href": "../zh/ch39-s54-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake.html",
+          "href_en": "../en/ch39-s54-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake.html"
+        },
+        {
+          "label": "A231",
+          "label_en": "A231",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
     }
   ]
 }

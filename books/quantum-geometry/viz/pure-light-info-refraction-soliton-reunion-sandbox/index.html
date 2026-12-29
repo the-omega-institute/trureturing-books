@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//PURE-LIGHT-REFRACT · Information density and slow light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//PURE-LIGHT-REFRACT · 信息密度与慢光</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="pure-light-info-refraction-soliton-reunion-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//PURE-LIGHT-REFRACT">OMEGA<b>//</b>PURE-LIGHT-REFRACT</h1>
+      <div class="tagline"><span class="zh">信息密度与慢光 · <em>光每拍走一步，绕得越多，前进越慢。</em></span><span class="en">Slow light · <em>Light takes one step per tick. More turns mean less ground covered.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§39.23</span><span class="pill">A230</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="micro-null-step-zitterbewegung-geon-mass" aria-pressed="false">
+          <span class="code"><kbd>1</kbd> · Δτ²</span><span class="cn zh">光在环内折返</span><span class="cn en">Light folds back</span>
+        </button>
+        <button class="preset" type="button" data-preset="hamming-info-density-refractive-ladder-28-14-7-4" aria-pressed="false">
+          <span class="code"><kbd>2</kbd> · 1 / n</span><span class="cn zh">四条慢光波导</span><span class="cn en">Four waveguides</span>
+        </button>
+        <button class="preset" type="button" data-preset="huygens-wavefront-tilt-toward-dense-knot" aria-pressed="false">
+          <span class="code"><kbd>3</kbd> · ΔX</span><span class="cn zh">波面向密处偏转</span><span class="cn en">The wavefront tilts</span>
+        </button>
+        <button class="preset" type="button" data-preset="asymmetric-soliton-reunion-t24-x12-and-dwell7" aria-pressed="false">
+          <span class="code"><kbd>4</kbd> · A + B</span><span class="cn zh">两束孤子相逢</span><span class="cn en">Solitons reunite</span>
+        </button>
+        <button class="preset" type="button" data-preset="unpinning-dispersion-back-to-c1-free-light" aria-pressed="false">
+          <span class="code"><kbd>5</kbd> · n → 1</span><span class="cn zh">解锁后重获光速</span><span class="cn en">Free light returns</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="dial"><span id="dialLabel"><span class="zh">微观拍数</span><span class="en">Micro-ticks</span> T</span><output id="value" for="dial"></output></label>
+      <input type="range" id="dial" min="0" step="1">
+      <div id="material" hidden>
+        <label for="density"><span id="densityLabel"></span><output for="density" id="densityValue"></output></label>
+        <input type="range" id="density" min="0" max="63" step="1">
+        <div id="bits" role="group" aria-label="切换相位位元" data-aria-en="Toggle phase bits"></div>
+        <p class="note" id="indexRule"></p>
+      </div>
+      <div id="incidence" hidden>
+        <label for="incident"><span class="zh">入射角</span><span class="en">Incidence angle</span><output id="angle" for="incident"></output></label>
+        <input type="range" id="incident" min="-30" max="30" step="1">
+      </div>
+      <p class="note"><span class="zh">左右拖动琥珀环逐拍查看。拖动背景旋转，滚轮缩放。</span><span class="en">Drag the amber ring sideways to scrub. Drag the background to orbit. Scroll to zoom.</span></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="纯光折射三维实验" data-aria-en="Pure light and refraction in 3D" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageResult"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="跳至关键拍" data-aria-en="Jump to a key tick"></div>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <button class="handle thumb-hide" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-orientation="horizontal"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="inspector" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+      <p class="note" id="detail"></p>
+    </section>
+    <section class="panel sec" id="evidence">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">§39.23</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">原理与边界</span><span class="en">Theory and limits</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p>ρ = wt<sub>H</sub>(u₆) · n = 1 + ρ<br>v<sub>eff</sub> = 1/n · X = ⌊T/n⌋</p>
+        <p><span class="zh">各卡的初始参数</span><span class="en">With the preset values</span></p>
+        <p id="witnesses" class="witnesses"></p>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><div>
+        <p><span class="zh">每多一个 1，跨格多用一拍。环面的方位表示内部相位，径向两轨表示两个位置。类时端点间隔提供静质量类比。</span><span class="en">Each set bit adds one tick per cell. Azimuth encodes internal phase on the torus. The two tracks mark two positions. Timelike endpoint separation motivates the rest-mass analogy.</span></p>
+        <p><span class="zh">波面在两侧之间平滑插值。相遇后密度相加，解锁时清零。波包的宽度与散开角仅作示意。</span><span class="en">The wavefront interpolates between edges. Densities add at reunion. Release clears the load. Packet width and spread are illustrative.</span></p>
+      </div></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><div>
+        <span class="zh">惠更斯波面与 Gordon（1923）光学度规提供折射背景。折返光环借鉴 Wheeler 的 Geon 和狄拉克理论中的颤动（Zitterbewegung）。</span>
+        <span class="en">Huygens’ wavefronts and Gordon’s optical metric (1923) motivate refraction. The folded loop draws on Wheeler’s geon and Zitterbewegung in Dirac theory.</span>
+      </div></div>
+      <div class="lean open"><span class="ok">OPEN</span><div>
+        <span class="zh">什么动力学能稳定这样的光包？怎样从微观更新推出延迟与解锁规则？</span>
+        <span class="en">What dynamics would stabilize these packets? Could microscopic updates yield the delay and release rules?</span>
+      </div></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause" aria-keyshortcuts="Space">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+    <span id="viewHelp" hidden></span>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">纯光与信息折射</span><span class="en">Pure light and refraction</span> · §39.23 / A230</h2>
+      <button class="chip" id="closeInfo" type="button"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede"><span class="zh">这幅图不是证明。可复算的是给定规则下的格数、拍数和端点间隔。</span><span class="en">This figure is not a proof. The rules let you check cell counts, ticks and endpoint intervals.</span></p>
+    <div class="drawer-evidence"></div>
+    <footer>
+      <span class="zh"><a target="_top" href="../../zh/ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.html">§39.23</a> · <a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A230</a></span>
+      <span class="en"><a target="_top" href="../../en/ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.html">§39.23</a> · <a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A230</a></span>
+    </footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

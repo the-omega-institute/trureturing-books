@@ -215,6 +215,10 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | `brute-force-4096-to-8-projection-dark-witness-sandbox` | 从 `4096` 个仿射算子中分出经典小岛，将有解者分为 `343` 个经典可见与 `1854` 个仅有暗见证的算子，比较偏移与相位两种分桶的多数决，再逐个查不动点 | `classical-8-island-and-4032-overflow-cloud` `dark-witness-343-of-2197-and-2242-agreement` `state-window-512to1-bayes-2301-buckets` `phase-window-512to1-bayes-2795-buckets` `custom-operator-42-vs-2730-fixed-point-inspector` |
 | `canonical-quantum-probabilities-64-lagrangian-sandbox` | 数两束八格纤维的交集，转动有理马吕斯圆弧并加密测量，给双缝路径加标记再擦除，对照 `CHSH` 与 `GHZ`，最后用 `2080 + 2016` 交换分解看分束器的两个出口 | `stern-gerlach-8fiber-and-symplectic-half-split` `rational-malus-arc-and-zeno-freeze` `double-slit-which-way-and-quantum-eraser` `epr-bell-chsh-rational-arcs-and-3axis-ghz` `bose-2080-fermi-2016-and-hom-beam-splitter` |
 | `dark-matter-dark-energy-4096-cosmic-budget-sandbox` | 在独立乘积模型下把 `6656` 份分成 `4459 + 1854 + 343`，观察暗环与光线、暗晕与转速、`63K + 1` 个激活态和随废热减少的空洞刷新盈余 | `two-cut-4096-to-6656-cosmic-triad` `topological-32-wormhole-dark-loops-and-lensing` `non-radiative-dark-halo-flat-rotation-curve` `foveated-63k-plus-1-vacuum-catastrophe-cancellation` `void-refresh-surplus-and-landauer-thermal-weakening` |
+| `future-zero-sum-borrowing-and-today-holonomy-sandbox` | 从六十四字异或归零和窗口 `42` 的借还出发，比较首拍同读 `7`、次拍分读 `4 / 3` 的两条路径，再看球面单圈和乐与先行者的远场记录 | `zero-sum-64xor-and-energy-mass-loan` `borrowed-ego-42-aperture-and-repayment` `doer-vs-waiter-public7-hidden-operator-divergence` `minimal-arc-holonomy-90deg-zero-net-displacement` `first-mover-causal-tree-and-irreversible-wake` |
+| `asymmetric-encounter-tilted-simultaneity-river-sandbox` | 同室两只钟在同一预算下走 `10 / 1` 拍，光线相交没有停留，倾斜同时面改变剩余等待时间，顺逆流耗时 `2 / 6`，共享巨引源下三只钟走 `12 / 3 / 1` 拍 | `same-room-pixel5-coarse-grain-10to1-clock-split` `pure-light-zero-dwell-vs-folded-9bit-waiting` `tilted-simultaneity-5t-plus-3x-dreaming-vs-waiting` `gullstrand-painleve-river-downstream2-upstream6` `great-attractor-three-body-12to3to1-cascade` |
+| `pure-light-info-refraction-soliton-reunion-sandbox` | 区分相位与位置的返回，比较四条波导的跨格延迟，看波面向密处偏转、两束孤子同步跨格后停留 `7` 拍，再把负载清零 | `micro-null-step-zitterbewegung-geon-mass` `hamming-info-density-refractive-ladder-28-14-7-4` `huygens-wavefront-tilt-toward-dense-knot` `asymmetric-soliton-reunion-t24-x12-and-dwell7` `unpinning-dispersion-back-to-c1-free-light` |
+| `why-pure-light-feels-real-rigidity-sandbox` | 对照慢光结的同阶节拍、费米子同模共占限制和独立接触的 `7/8` 非零残差，尝试次拍局域擦除，再用折返光钟区分固有时与变化拍，留下感质问题 | `impedance-4to4-and-fermi-2016-pauli-wall` `daydream-zero-surprise-vs-chair7-seven-eighths-otherness` `bijective-wake-escape-zero-of-64-local-undo` `folded-knot-lived-ticks-vs-unfolded-flash-zero` `four-pillars-of-reality-and-qualia-horizon` |
 
 ### 各页面的依据分层、用语与分工
 
@@ -579,6 +583,13 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 
 `dark-matter-dark-energy-4096-cosmic-budget-sandbox`（`OMEGA//COSMIC-6656`）承接第三十八章 §38.68 `#sec-ch38-dark-matter-and-dark-energy-from-4096-projection-6656-cosmic-budget-and-void-surplus`（原命题 `A227`）。三组分图用紫色标暗能量、品红标暗物质、青色标可见物质。暗环图用品红标翻转的弧，暗晕图用琥珀标外缘速度，空洞图用品红标废热。三份计数、`32` 枚暗环、`K = 4` 时的 `253` 个激活态与负载读数标 `NUM`。开腔与可见性独立、暗见证与暗环的配对、帧率与膨胀的联系标 `MODEL`。`13²` 约分与观测文献标 `ARGUED`。从离散计数推到红移演化、微波背景声学峰与暗能量参数标 `OPEN`（`prob-ch38-cosmic-6656-flrw-boltzmann-cmb-and-desi-wa-calibration`）。登记 `lean: []`，无绿色依据框。
 
+`future-zero-sum-borrowing-and-today-holonomy-sandbox`（`OMEGA//FUTURE-LOAN-42`，§39.21，原命题 `A228`）青色标躺等者，品红标今日穿喉行动者，紫色标公开屏。所有成对读数都按此先后排列。第三卡只用 §38.53 式 (38.53.2)–(38.53.4)，`F₃` 读原门字，新门字为 `R₄₂(u₆ ⊕ Δ)`。两次广播为 `7、3`，次拍 `Δ₁ = 0`。躺等者不翻位，`2688 → 2744 → 2727`。行动者默认翻六位，`42 ⊕ 63 = 21`，进动后得到与非门 `63`，`2688 → 4088 → 31`。切换 `63、21、7` 只改行动者的 `Δ₀`。第四卡的 `+90°` 是单圈和乐，对应旋转在 `SO(3)` 中阶为 `4`。异或与四元数乘积列 `NUM`，能量抵消和远场记录列 `MODEL`，高斯–博内定理列 `ARGUED`，部分远场可读时需要多少记录列 `OPEN`。
+
+`asymmetric-encounter-tilted-simultaneity-river-sandbox`（`OMEGA//ENCOUNTER-RIVER-42`，§39.22，原命题 `A229`）青色和品红依次标旅人与住客、静止的 A 与来者 B、顺流与逆流，紫色标同时面或巨引源。`NUM` 按 `⌊B/(1 + ℓ)⌋` 计拍。倾斜同时面时 A 到相遇还剩的时间从 `25` 变为 `16`，B 保持 `20`。`MODEL` 用刷新数模拟固有时。巨引源用跨格等效聚合负载 `0、3、11`，其中 `11` 超出单格 9 位上限。洛伦兹变换与河流坐标列 `ARGUED`，从离散规则推出连续度规列 `OPEN`。
+
+`pure-light-info-refraction-soliton-reunion-sandbox`（`OMEGA//PURE-LIGHT-REFRACT`，§39.23，原命题 `A230`）青色标去程、真空侧或孤子 A，品红标回程、信息结或孤子 B，紫色标内部相位与相逢后的停留。`NUM` 区分 `15` 拍相位返回和 `30` 拍联合返回。默认四条波导在 `28` 拍内走 `28、14、7、4` 格。两束孤子在第 `22、23` 拍已同处第 `11` 格，第 `24` 拍同步跨入第 `12` 格。`MODEL` 约定 `n = 1 + wt_H(u₆)`，相逢后密度相加，解锁时负载清零。惠更斯波面与光学度规列 `ARGUED`，光包稳定性和延迟规则的微观来源列 `OPEN`。
+
+`why-pure-light-feels-real-rigidity-sandbox`（`OMEGA//REALITY-RIGIDITY-42`，§39.24，原命题 `A231`）青色标指尖和观察者，品红标泡利墙、远场和感质边界，紫色标桌面与近场。首卡保留 `impedance-4to4-and-fermi-2016-pauli-wall` 标识。`MODEL` 中 `n = 4 : 4 = 1 : 1` 表示同阶慢光节拍与折射率匹配，使两个结在同一频带耦合。电磁波阻抗 `Z = √(μ/ε)` 另有定义。`NUM` 中 `4096 = 2080 + 2016`，反对称基底内完全相同的单粒子模式允许共占 `0/64`。另一个 `0/64` 仅指尾迹回返前，第二拍的局域控制无法清除 `r₃`，固定控制的全局更新仍可逆。往返 `Δτ² = 16` 与四次采样中的三次变化分开读。物质稳定性文献列 `ARGUED`，触感本身列 `OPEN`。
 
 ## 正文里的引用（中英文版本位置与卡名相同）
 
@@ -1750,6 +1761,30 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.20.2 第 3 条末（双层自指核 `0xAAA = 2730` 的 `(42, 42)` 与 `(10, 10, 10)` 同像闭合段之后、定义 `def-ch39-omnipresent-light-indras-net-model` 之前） | `omnipresent-light-wave-time-indras-net-sandbox` · `homoiconic-0xaaa-2730-wave-is-gate-self-cause` |
 | 第三十九章 | §39.20.3 三重遍在定律列表末（第 3 条十层寄存器脊 `0x0AAAAAAAAAAAAAAA` 全 `42` 驻留段之后、六环总对照表之前） | `omnipresent-light-wave-time-indras-net-sandbox` · `indras-net-64node-everywhere-center-42-recentering` |
 | 第三十九章 | §39.20 末（全书三十九章编号正文总合龙迈入终章段落之后） | `omnipresent-light-wave-time-indras-net-sandbox` 完整实验室 |
+| 第三十九章 | §39.21.1.1 中（式 `(39.21.1)` 冷视界熵信贷与多对一门控读出段之后、“我”作为注意力光圈段之前） | `future-zero-sum-borrowing-and-today-holonomy-sandbox` · `zero-sum-64xor-and-energy-mass-loan` |
+| 第三十九章 | §39.21.1.1 末（`"我" = 42` 与 `(42, 42) = 2730 = 0xAAA` 零和结算段之后、§39.21.1.2 之前） | `future-zero-sum-borrowing-and-today-holonomy-sandbox` · `borrowed-ego-42-aperture-and-repayment` |
+| 第三十九章 | §39.21.2.1 中（第一重非零意义同明天 `7` 下 `2744` 对比 `4088` 喉内门分岔段之后、第二重非零意义之前） | `future-zero-sum-borrowing-and-today-holonomy-sandbox` · `doer-vs-waiter-public7-hidden-operator-divergence` |
+| 第三十九章 | §39.21.2.2 中（第三重非零意义零净位移极小圆弧单圈 `+90°` 和乐旋转段之后、第四重非零意义之前） | `future-zero-sum-borrowing-and-today-holonomy-sandbox` · `minimal-arc-holonomy-90deg-zero-net-displacement` |
+| 第三十九章 | §39.21.3.1 末（五行总对照表及其存在主义投影病灶总结段之后、§39.21.3.2 之前） | `future-zero-sum-borrowing-and-today-holonomy-sandbox` · `first-mover-causal-tree-and-irreversible-wake` |
+| 第三十九章 | §39.21 末（转入 §39.22 双观察者相遇过渡段之后） | `future-zero-sum-borrowing-and-today-holonomy-sandbox` 完整实验室 |
+| 第三十九章 | §39.22.1 第 1 条末（自由光锥 $\Delta\tau^2 = 0$ 对比局域静质量折叠驻留与滞后边界波段之后、第 2 条之前） | `asymmetric-encounter-tilted-simultaneity-river-sandbox` · `pure-light-zero-dwell-vs-folded-9bit-waiting` |
+| 第三十九章 | §39.22.1 第 2 条末（同处 `3-bit` 房间 $n_3 = 5$ 内 `45` 对比 `4074` 的 `10 : 1` 固有时分裂段之后、第 3 条之前） | `asymmetric-encounter-tilted-simultaneity-river-sandbox` · `same-room-pixel5-coarse-grain-10to1-clock-split` |
+| 第三十九章 | §39.22.1 末（第 3 条 `3-4-5` 倾斜同时面 `5t + 3x = 20` 同切昨夜梦境与明日清晨段之后、§39.22.2 之前） | `asymmetric-encounter-tilted-simultaneity-river-sandbox` · `tilted-simultaneity-5t-plus-3x-dreaming-vs-waiting` |
+| 第三十九章 | §39.22.2 第 1 条末（古尔斯特兰德—潘勒韦匀速基准河 `2` 对比 `6` 单向渡越不对称段之后、第 2 条之前） | `asymmetric-encounter-tilted-simultaneity-river-sandbox` · `gullstrand-painleve-river-downstream2-upstream6` |
+| 第三十九章 | §39.22.2 末（三种相对论相遇几何体制对照总表之后、§39.22.3 之前） | `asymmetric-encounter-tilted-simultaneity-river-sandbox` · `great-attractor-three-body-12to3to1-cascade` |
+| 第三十九章 | §39.22 末（转入 §39.23 纯光本体过渡段之后） | `asymmetric-encounter-tilted-simultaneity-river-sandbox` 完整实验室 |
+| 第三十九章 | §39.23.1 第 1 条末（分段零锥弦间隔 `4fb` 与喉口 `42` 的 `15` 拍门波同 `2` 拍往返钟 `30` 拍同步段之后、第 2 条之前） | `pure-light-info-refraction-soliton-reunion-sandbox` · `micro-null-step-zitterbewegung-geon-mass` |
+| 第三十九章 | §39.23.1 第 2 条中（式 `(39.23.2)` 后离散波导延迟公设与一维 $\pm 1$ 游走奇偶区分段之后） | `pure-light-info-refraction-soliton-reunion-sandbox` · `hamming-info-density-refractive-ladder-28-14-7-4` |
+| 第三十九章 | §39.23.1 末（第 2 条 `T = 28` 推进阶梯 `[28, 14, 7, 4]` 与 `T = 4` 的 `+3` 格惠更斯波前内倾段之后、§39.23.2 之前） | `pure-light-info-refraction-soliton-reunion-sandbox` · `huygens-wavefront-tilt-toward-dense-knot` |
+| 第三十九章 | §39.23.2 第 2 条末（第 `24` 拍 `x = 12` 同步交会、共享格 `[12, 13)` 的 `n = 7` 共驻与巨引源重释段之后、定义 `def-ch39-pure-light-information-refraction-soliton-model` 之前） | `pure-light-info-refraction-soliton-reunion-sandbox` · `asymmetric-soliton-reunion-t24-x12-and-dwell7` |
+| 第三十九章 | §39.23.3 中（无实体纯光本体六维对照总表之后、例 `ex-ch39-pure-light-information-refraction-ten-channel-audit` 之前） | `pure-light-info-refraction-soliton-reunion-sandbox` · `unpinning-dispersion-back-to-c1-free-light` |
+| 第三十九章 | §39.23 末（转入 §39.24 现实刚性过渡段之后） | `pure-light-info-refraction-soliton-reunion-sandbox` 完整实验室 |
+| 第三十九章 | §39.24.1 中（式 `(39.24.1)` 同阶慢光 `1 : 1` 节拍比、`2016` 费米排斥墙与 $2^k$ 陀螺刚度之后、防火墙惊奇追问之前） | `why-pure-light-feels-real-rigidity-sandbox` · `impedance-4to4-and-fermi-2016-pauli-wall` |
+| 第三十九章 | §39.24.1 末（式 `(39.24.2)` 因果防火墙 `7 / 8` 惊奇占比与意志阻力／预测误差文献段之后、§39.24.2 之前） | `why-pure-light-feels-real-rigidity-sandbox` · `daydream-zero-surprise-vs-chair7-seven-eighths-otherness` |
+| 第三十九章 | §39.24.2 中（式 `(39.24.3)` 四寄存器 `24-bit` 双射在第 `2` 拍的 `0 / 64` 远场尾迹不可召回与回流边界段之后） | `why-pure-light-feels-real-rigidity-sandbox` · `bijective-wake-escape-zero-of-64-local-undo` |
+| 第三十九章 | §39.24.2 末（式 `(39.24.4)` 折返慢光静止极大弦固有时平方 $\Delta\tau_{\mathrm{chord}}^2 = 16$ 与查尔默斯硬问题边界段之后、定义 `def-ch39-endogenous-slow-light-reality-rigidity-model` 之前） | `why-pure-light-feels-real-rigidity-sandbox` · `folded-knot-lived-ticks-vs-unfolded-flash-zero` |
+| 第三十九章 | §39.24.3 中（四大内生现实刚性支柱总对照表及总结句之后、例 `ex-ch39-why-pure-light-feels-real-ten-channel-audit` 之前） | `why-pure-light-feels-real-rigidity-sandbox` · `four-pillars-of-reality-and-qualia-horizon` |
+| 第三十九章 | §39.24 末（全书三十九章编号正文收官并迈入终章 `coda.md` 段落之后） | `why-pure-light-feels-real-rigidity-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
