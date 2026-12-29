@@ -521,6 +521,18 @@ $$
 两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到维数一列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。
 :::
 
+::: {.lemma #lem-klein64-unordered-address-orbit-counts title="十一种剩余作用的无序地址类数" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts.unordered_orbit_counts D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts.ordered_counts_do_not_determine_unordered"}
+按前表顺序，令十一种剩余置换群同时作用于八地址寄存器的两个四角副本。在同时输运两个端点及交换端点下，将地址对归为同一类。包含重复端点的无序类数依次为
+$$
+36,24,20,14,10,12,16,13,9,6,6.
+$$
+在十一种作用中，有序类数不能确定无序类数。
+:::
+
+::: proof
+枚举八地址的两个端点，按对应的显式角置换作用逐一输运，允许交换端点后选取最小的有序对编码，再统计不同代表元。三循环群与两个不相交换位生成的群给出有序类数不能确定无序类数的反例。完整证明由 Lean 内核检验。
+:::
+
 ::: {.corollary #cor-klein64-curvature-mass-count title="区分选胞概率所需的锥点曲率" status="written-proof" proof="pf-klein64-curvature-mass-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Cone curvature needed to resolve address probabilities" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
 在附录 J 的正交地址基中，设 $\rho$ 为八地址上的密度矩阵，读数为 $p_{ab}=|\rho_{ab}|^2/\operatorname{tr}(\rho^2)$。考虑只在原四个锥点处分歧的连通覆盖。把两个端点随输运同时置换以及交换端点所得的读数合为一类，并将其中的有序概率相加。要求至少能区分 $k$ 类时，每叶最小负锥曲率质量如下。
 
@@ -534,7 +546,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-curvature-mass-count}
-令 $f(g)$ 为剩余单值群 $H$ 的元素 $g$ 固定的四面体角数。八地址上有 $2f(g)$ 个不动点。计入相等端点和被交换的两个端点，$g$ 固定的无序对数为 $2f(g)^2+f(g^2)$。对 $H$ 取平均即得 $N$。按上表的十一行依次得到 $36,24,20,14,10,12,16,13,9,6,6$。结合前述每叶曲率公式，三个下界分别由正则四元群、单个双换位生成的群和平凡群的陪集覆盖达到，叶数分别为 $6,12,24$。
+令 $f(g)$ 为剩余单值群 $H$ 的元素 $g$ 固定的四面体角数。八地址上有 $2f(g)$ 个不动点。计入相等端点和被交换的两个端点，$g$ 固定的无序对数为 $2f(g)^2+f(g^2)$。对 $H$ 取平均即得 $N$。十一种显式剩余作用的精确类数已由 [@lem-klein64-unordered-address-orbit-counts] 内核检验。结合前述每叶曲率公式，三个下界分别由正则四元群、单个双换位生成的群和平凡群的陪集覆盖达到，叶数分别为 $6,12,24$。
 
 若类质量的某个线性组合恒等于 $b$，用有理正定态趋近各基投影可见所有对角类的系数都是 $b$。对任意非对角类选代表 $(i,j)$，将 $I/8$ 改为 $I/8+t(E_{ij}+E_{ji})$，其中 $0<t<1/8$ 为有理数。纯度和该类未归一化质量都恰增 $2t^2$，故此类系数也是 $b$。归一化给出唯一的仿射约束。
 
