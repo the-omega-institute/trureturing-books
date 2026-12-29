@@ -260,3 +260,42 @@ At the limiting crossover the smaller split root has weaker mounting gain. Indee
 On every bounded interval $0\le\sigma\le B$ with $B>\sigma_0$, exactly one transition occurs among these classes for sufficiently small positive $x$. The two order-reversal disadvantages are independent of $\sigma$ at cubic order. The smaller split root trails the larger one for every $\sigma>0$, and at $\sigma=0$ both split roots trail the terminal repeat. Away from a neighborhood of $\sigma_0$, the leading winning cubic difference therefore has a strict uniform gap on the compact parameter set. The length expansion is uniform over the compact mounting circle and the bounded tilt interval. The local analytic switch supplies the ordering in the remaining neighborhood.
 
 At two short positive spans, the replay solves the exact terminal length equation and evaluates the split residual at its root, using the same exact reset clock. The directly recovered normalized shift approaches the outward coefficient from the length expansion.
+
+## Primitive raw-panel switch with a shared detector roll {#ou-rh-thin-native-primitive-common-roll-switch}
+
+In the symmetric exact-clock target model, put $s=x_0^2$ and fix the physical height axis $\sqrt{1-\sigma^2s^2}\,T-\sigma s\,e_4$, where $T$ is the departure tangent and $e_4$ is perpendicular to the target radial plane. Impose the exact target proper time. After mounting the primitive path and the target in the same endpoint frame, allow one shared detector roll on their Spin vectors.
+
+In this comparison the fourth-order switch persists, at
+$$
+15.05074633486<\sigma_{\rm shared}<15.05074633488.
+$$
+The terminal repeat wins below this slope to fourth order. The larger-root split repeat wins above it. For either complete raw panel, the split-minus-terminal difference of the optimized $x_0^4$ coefficients is
+$$
+-q(\sigma-\sigma_{\rm shared}),\qquad
+0.00794477522843<q<0.00794477522845 .
+$$
+Here $\sigma$ is fixed and finite as $x_0$ tends to zero.
+
+### Mounting constrained by the leading readout
+
+Let $t=t_*$, $U=\sqrt{t(1-4t)}$, and use $S_a$ for the cheap-arc derivative with respect to longitudinal height gain. Every retained primitive path has exactly the triangle's transport, since its extra backtrack pair cancels. The leading target transverse Spin is the signed quarter-turn of its outward radial midpoint projection. The same relation holds for the surviving midpoint of each native triangle, in the common oriented endpoint plane. Aligning the leading transverse Spins therefore puts the native surviving midpoint along the target radial direction. Its projection onto the height-tilt direction vanishes at leading order. In particular the terminal repeat's cubic length coefficient is its planar value.
+
+For the split word, let $M,R$ be the surviving and reflected off-plane vertices, and let $P_M,P_R$ be their endpoint-plane-orthogonal projections divided by $x_0$. At zero span, both have norm $2U$. Their normalized correlation is $\gamma=r/(2U^2)-1$, with $r$ the positive split quartic root. Once $P_M$ is aligned with the target radial axis, the magnitude of the component of $P_R$ perpendicular to it is $2U\sqrt{1-\gamma^2}$. The two signs of this component are realized by central inversion of the spatial seed, which commutes with every primitive gate, followed by orientation-preserving mounting to the same endpoints and radial axis.
+
+In the cubic length, the split mounting term is $\sigma n\cdot[(S_a-S_d)P_M-2S_aP_R]$ for the unit height-tilt direction $n=-e_4$. With $n\cdot P_M=0$, the best aligned mounting gives $-4\sigma U S_a\sqrt{1-\gamma^2}$. Thus the split-minus-terminal cubic difference is
+$$
+G-B\sigma,\qquad G=-A-D,\qquad B=4U S_a\sqrt{1-\gamma^2}.
+$$
+The larger root maximizes $B$, since both correlations are negative and the larger root is nearer correlation zero. The two reversed orders have the same available aligned mounting gains and the strictly worse planar offsets established in the [matched-time length comparison](#ou-rh-thin-native-primitive-slack-switch-matched). The outward computation gives $\sigma_{\rm shared}=G/B$.
+
+### Transfer to the optimized raw panel
+
+Let $h$ be the transverse difference length before the common roll and $g=R_c-R_n>0$ the difference of the weighted transverse radii. The identity $h^2-g^2=R_cR_n\|u_c-u_n\|^2$ holds for their transverse unit directions. The doubled-axis rows and all real-factor signed corners of the full panel give the [balanced raw lower bound](#ou-rh-thin-native-primitive-matched-prefix)
+$$
+z+\tau+\sqrt{2h^2-(z+\tau)^2}
+$$
+in the near-aligned regime, where $z=|Z_c|$ and $\tau=w_n^2-w_c^2$. The leading minimax is $\sqrt2h$. At exact transverse alignment, the bound with $h=g$ is attained by a single common roll, because the two transverse directions already agree. The paired upper bound also bounds forward traces, and the forward signed corners give the corresponding lower bound.
+
+The independent-roll leading certificate applies as a lower bound to the shared-roll problem. An aligned, exact-length branch attains the same leading coefficient, so minimizing sequences belong to the certified leading classes. Their relative transverse angle tends to zero, since any nonvanishing angle gives a strict excess in $h$ at leading order. Uniform expansion of the exact length equation then gives the same cubic coefficient as the limiting aligned word and its chosen seed sign. The inequality $h\ge g$ bounds the resulting fourth-order optimum from below. Exact alignment, which is an analytic physical rotation near each limiting alignment, attains that order while adjusting $t$ by the simple exact-length equation.
+
+The difference of the matched $t$ corrections is $(B\sigma-G)/L_0'(t_*)$. At a common $t$, the transverse Spin radii of the two native triangles agree by their three overlaps. Their fourth-order radius difference consequently comes from the change of $t$. The derivative of the leading raw panel coefficient with respect to $t$ is $-\sqrt2\,U'(t_*)$, giving $q=\sqrt2\,U'(t_*)B/L_0'(t_*)$. The complete fourth-order minimum is the planar terminal coefficient $0.7451113611882162396\ldots$ minus $q\max(0,\sigma-\sigma_{\rm shared})$. The replay solves both exact length equations on each side of the switch and applies the same readout rotation to both Spin vectors before evaluating the archived paired and forward rows.
