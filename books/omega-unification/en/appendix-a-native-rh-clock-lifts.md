@@ -474,3 +474,62 @@ $$
 The symmetric limit has zero first derivative at balance and is strictly concave, since $f''(t)=-[2t+(R-1)t^2]^{-3/2}$. Thus the exact two-letter length exceeds its balanced value by at most $O(x_0^3|a|)+o(\beta)=o(\beta)$. The balanced length agrees with the continuous repair's two long legs to $o(\beta)$, because their long angles differ from $\arccos\sqrt c$ by $o(\beta)$ and the opposite first-order height offsets cancel. The continuous repair also has middle body length $(\mu k+o(1))\beta$. Its total length exceeds the competing two-letter length by at least $(\mu k+o(1))\beta$ at leading Spin agreement. At fixed arrival and constant induced body speed, proper time is strictly decreasing in total body length; exact equality is impossible under this leading Spin constraint.
 
 When variable speed and waiting are allowed, the same exact-clock two-letter optimizer attains the coefficient $k/2$ even at exact proper time. Its body length is shorter than the continuous repair's by $(\mu k+o(1))\beta$. The constant moving speed followed by waiting from the preceding construction therefore attains the target proper time and leaves the two-letter closed Spin fixed.
+
+## Finite prime observations for primitive and sampled routes {#ou-rh-thin-native-primitive-prime-panel}
+
+Fix the explicit thin RH endpoints and full-span clock. Compare each native route with the continuous double-right repair. Register the departure axis and allow an independent roll about that axis for each route, common to all its prime observations. Use the archived raw trace panel, with either forward traces alone or both traversals. Write $Z_c$ for the continuous repair's signed weighted axial Spin coordinate. For every sufficiently short span the least common-report radius over all positive acute primitive words is exactly
+$$
+2|Z_c|=(k/2+o(1))x_0\beta .
+$$
+The first 142 positive zeta zeros attain this exact radius. Every earlier prefix gives a strictly smaller optimum over primitive competitors.
+
+For one sampled three-leg route in a signed word orbit, the smallest full-panel radius instead has leading coefficient $(k-1)/3$ in units $x_0\beta$. The optimal signed middle stretch is $b=(k+2)/3$. The first 142 zeros attain that leading coefficient, and every earlier prefix has a strictly smaller coefficient bound. When the two paths have exactly equal proper time under constant body speed at the common arrival time, the sampled-route full-panel coefficient rises to
+$$
+z_*+\sqrt{\tfrac12-z_*^2}=0.7492854435\ldots,
+\qquad z_*=(k-\sqrt{k^2-1})/4.
+$$
+In the primitive model with the same speed and proper-time constraints, the radius is bounded below by a positive multiple of $x_0^2$ for every feasible word.
+
+The finite panel input is the archived odd-row norm on a difference vector $(X,Y,Z)$ of weighted Spin coordinates $wv$. It is the maximum of $2|X|,2|Y|,2|Z|$ and $|X|+|Y|+|Z|$. All its extremal rows occur by zero 142, including the three doubled coordinate rows at 13, 22 and 142. The latter have exactly zero even difference. Any row strictly before 142 has axial coefficient at most one in absolute value. For near-identity lifts of vector size $O(x_0^2)$, the raw even half-difference of every gate is $O(x_0^2\|\Delta v\|)$, by the quadratic terms of the trace formula and the positive unit-quaternion normalization. Thus the even differences are negligible at the leading scale whenever the aligned vector discrepancy is $O(x_0\beta)$. These row properties apply to the specified zero-phase addresses. [Archived row norm and exact address indices](appendix-g-reflected-route-transport.md)
+
+At the exact clock every primitive return has Spin near the identity with vector size $O(x_0^2)$, uniformly even when its word length is unbounded. The fixed-point reduction gives this for bounded words with all edges $O(x_0)$. If the length is unbounded, the minimizing axis cost must tend to zero. Two other-axis steps exceed the normalized clock budget. In the one-off-axis case erase cheap triangle cycles, whose total holonomy is bounded by $O(r^2 Np)=O(x_0^2)$, using the clock. The remaining finite loop has the same bound. A single-axis loop uses one step by the exact clock. This rules out any far lift being read as near identity through a vanishing scalar factor.
+
+If the 142-prefix radius for any primitive path is $O(x_0\beta)$, the doubled rows force the weighted Spin difference to be $O(x_0\beta)$ at the attaining rolls. Near the identity this implies full registered angle $o(x_0^2)$. The primitive classification leaves precisely two letters, so the native axial coordinate is exactly zero. The doubled axial row then gives the exact lower bound $2|Z_c|$. The balanced two-letter construction has a transverse disagreement $o(x_0\beta)$ with aligned rolls, and $|Z_c|\asymp x_0\beta$. Its earlier rows and all other raw rows are bounded by $|Z_c|+o(x_0\beta)$, using the odd coefficient bound and the uniform quadratic estimate for the even contributions. Thus the doubled axial row is the sole extremal type on this attaining path and the exact radius is as stated. The same construction gives an upper bound for all prefixes through 141, uniformly strictly below $2|Z_c|$. At matched proper time with constant body speed, radius $o(x_0^2)$ would force the excluded leading rotation agreement and is therefore impossible.
+
+For sampled routes put $g$ equal to the difference of the transverse weighted radii in absolute value and $z$ equal to the absolute weighted axial difference, both normalized by $x_0\beta$. Optimal independent rolls for the odd gap yield
+$$
+\Phi(g,z)=
+\begin{cases}
+2z,&g\le z,\\
+z+\sqrt{2g^2-z^2},&g\ge z .
+\end{cases}
+$$
+To obtain this, first align the transverse directions, giving their smallest difference length $g$. The angular minimax of the odd norm is nondecreasing in this length, and the aligning azimuth is chosen by equating the larger doubled horizontal coordinate to the corner bound when $g\ge z$. For $g\le z$ aligning along a transverse coordinate axis attains $2z$. At these rolls the even terms vanish in the normalized limit. A competing full-panel radius $O(x_0\beta)$ implies the leading area and clock relations, so the same shape exhaustion as for full Spin applies.
+
+In the first middle-collapse chart $g=|b-1|/2+o(1)$ and $z\ge ||b|-k|/4+o(1)$, with equality at matching axial sign. In the second middle or outer chart $g=1/2+o(1)$, which gives $\Phi\ge1/\sqrt2+o(1)$ for any axial error. The first outer-collapse chart has a larger-scale transverse error. For the first middle chart $b<0$ gives $g\ge1/2+o(1)$, and $0\le b<1$ gives $2z\ge(k-1)/2+o(1)$. Values $b>k$ give $\Phi\ge\sqrt2g\ge(k-1)/\sqrt2+o(1)$. On $1\le b\le k$ write $g=(b-1)/2$, $z=(k-b)/4$. The axial branch decreases until $g=z$, at $b=(k+2)/3$. On the other branch the derivative of $z+\sqrt{2g^2-z^2}$ is positive, since it is $-1/4+(g+z/4)/\sqrt{2g^2-z^2}\ge -1/4+1/\sqrt2$. The minimum is $(k-1)/3$, strictly below $1/\sqrt2$, and the exact clock construction attains it to leading order. The 142-prefix gives the same lower bound, since it contains the whole odd norm. For any prefix through 141 the exact-clock choice $b=1$ gives negligible transverse gap and axial gap $(k-1)/4+o(1)$, so all earlier prefixes have strictly smaller leading strength.
+
+At exact matched length, the two permissible first middle roots from the proper-time calculation give $\Phi$ in $(1.20292,1.20293)$ and $(3.95203,3.95205)$. The second middle chart has no length-match root. In the second outer chart $g=1/2$ and the minimizing signed axial choice gives $z=z_*$, so that chart gives the smaller full-panel coefficient. The existing aligned length lift realizes it, followed by the optimal independent rolls for the observation. If variable-speed schedules with waiting are allowed, the unconstrained sampled minimum also has a length deficit. Indeed $f_1((k+2)/3)<-2.13$, so the same time-scheduling construction realizes equal proper time, leaving its smaller observation radius unchanged.
+
+### Exact sampled-route minimum near the transition
+
+In the first middle-collapse clock chart let $g(b)$ and $z(b)$ now denote the unscaled weighted gaps at matching axial sign, and write $\tau(b)=|w_n(b)^2-w_c^2|$. For each sufficiently short span the minimizing sampled stretch for the raw panel is the unique local root $b_{
+m raw}$ of $g+\tau=z$. Its exact radius is $2z(b_{
+m raw})$. For the inversion-odd panel the minimizer $b_{
+m odd}$ instead satisfies $g=z$. The shift and radius increase are
+$$
+b_{
+m raw}-b_{
+m odd}=-\left(\frac{2(k-1)}9+o(1)\right)x_0^2,
+\qquad
+E_{\rm raw}-E_{\rm odd}=\left(\frac{k-1}{9}+o(1)\right)x_0^3\beta.
+$$
+
+The previous leading minimax forces every sequence of minimizing competitors into this chart, with $b\to(k+2)/3$ and axial sign matched. At fixed endpoints the local clock solves for $2y/\beta$ as a smooth function of $b$, with limiting derivative one. The exact fan and volume formulas are analytic in those scaled seed variables. After subtracting the common balanced triangle, their transverse expansion has first derivative $(1/2+o(1))x_0\beta$ for $g$, and the volume gives $z'=-(1/4+o(1))x_0\beta$. The continuous target is held fixed in these derivatives. The scaled expansions follow from the explicit chord polynomials and the smooth positive fan denominators on a fixed neighborhood of $(k+2)/3$. In that neighborhood the weighted transverse radius for both routes is $x_0^2/2+o(x_0^2)$. Calling the two axial coordinates $Z_n,Z_c$, the unit quaternion identity is
+$$
+(R_n^2-R_c^2)+(Z_n^2-Z_c^2)
+ =(1-w_n^2-w_c^2)(w_n^2-w_c^2).
+$$
+The transverse radii satisfy $R_n-R_c=g>0$ and the axial coordinates have size $O(x_0\beta)$. It follows that $\tau=x_0^2g(1+o(1))$ and $\tau'=O(x_0^3\beta)$. The signs in all three absolute gaps stay fixed nearby. Hence both roots are unique by monotonicity, and the mean-value theorem gives the two shifts above.
+
+For the raw panel the doubled axial row and the four signed real-factor corners give the exact lower bound $\max(2z,g+z+\tau)$, also for forward-only traces since the requisite signs occur by 118. Its decreasing and increasing branches meet precisely at $b_{
+m raw}$. To attain the bound at that root, align the transverse difference along a transverse coordinate axis. Here $g/z\to1$ and $g+\tau=z$. The doubled axes have zero even difference. Active real-factor corners contribute $g+z$ from the odd part and exactly $\tau$ from the even part. For all the other rows whose odd part is asymptotic to $2z$, the archived signed-axis enumeration bounds the limiting absolute even coefficient divided by $x_0^2g$ by $1/2$. This enumeration applies because the leading mean vector is on the chosen transverse axis and the axial-to-transverse difference ratio tends to one, with either axial sign. Thus those even contributions are strictly smaller than $\tau$ at sufficiently short spans. All remaining rows have a strict leading odd margin. This attains $2z$ for the full raw panel and for the 142-prefix. Without the even term the same argument at $g=z$ attains the exact odd minimum. The shorter-prefix bound from the previous section proves that 142 is the first full-strength prefix for both exact minima.
