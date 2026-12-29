@@ -115,6 +115,16 @@ Under the one-exception hypotheses, six is the least natural uniform cutoff for 
 
 Nonincreasing weights make the winning family upward closed under prefix-count dominance. Take the inclusion-minimal rows of each candidate family. The two rows in a pair can both omit the exceptional pattern, split on it, or both contain it. The real optimum follows from four upper bounds, while the grid optimum also compares two residue layers. On each of the progressions $7,11,\ldots,243$ and $9,13,\ldots,241$, the endpoints identify a real upper bound that attains the optimum throughout, a grid layer that attains the integer score throughout, and upper bounds that exclude the next integer score. These bounds vary affinely along each progression and the floor gap stays constant there. The finite-window criterion extends the comparisons to all required odd radii.
 
+## A lower bound for the seven-axis cutoff
+
+The [seven-axis radius-five refutation](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffFiveRefutation.refutes_cutoff_through_five) also excludes every natural uniform cutoff at most five. Add axis zero to the six-axis example, give it weight ten, and raise the quota to nineteen. The other weights sum to eighteen, so every winning row must contain axis zero. Removing that axis leaves the original quota of nine. The new axis is present in every row, and the listed order preserves the original exceptional pattern and its change count.
+
+Assigning the required axis its largest admissible label raises both optima by the radius. At radius five the real and grid optima are five and three. At radius nine both are nine. The floor gap still falls from one to zero. The finite-window criterion transfers this failure to the physical uniform cutoff for seven bilateral axes.
+
+::: {.problem #prob-s22-seven-axis-cutoff-six title="Does six suffice on seven axes?"}
+Consider seven bilateral axes, a reachable target distance of at least seven, and the same exact-cover and one-exception hypotheses. For every odd radius from seven onward, does adding four to the radius preserve the physical floor gap? Evaluate each gap at its own least attainable tick, assuming that both ticks exist.
+:::
+
 ## Two exceptional membership patterns
 
 For a fixed complete nonempty row order with two distinct designated occupied patterns and at most two changes in every other pattern, the [radius classification](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period) gives the gap radii as the positive odd multiples of the first such radius, when a gap exists. The [first-radius theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two) shows that this first radius is two. For a gap at radius $2h$, pairing tight rows across half the cumulative weight forces the even real optimum to be divisible by $2h$. If the cover has a two-point gap at radius two, its positive even gap radii are therefore exactly $2,6,10,\ldots$.
