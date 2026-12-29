@@ -19,8 +19,10 @@ For $R_r=S-rW$ and $T_0=(P\otimes Q)^{\mathsf T}S(P\otimes Q)$ with $P,Q\in SO(5
 $$
 \|R_r-T_0\|_F^2-\|R_r-S\|_F^2\ge(1-2r)\|S-T_0\|_F^2.
 $$
-Thus $S$ is the unique nearest orbit matrix for $0\le r<1/2$. For $0<r<1/4$, the attained raw squared distance $d^2=\|R_r-S\|_F^2=(44/125)r^2$ and $h=5-\lambda_1(R_r)>0$ obey $125/44<d^2/h^2\le125/44+r/100$. The fixed Gram $R_r$ is positive semidefinite and product-flat for $0\le r\le1$.
+Thus $S$ is the unique nearest orbit matrix for $0\le r<1/2$. For $0<r<1/4$, the attained raw squared distance $d^2=\|R_r-S\|_F^2$ and $h=5-\lambda_1(R_r)>0$ obey $125/44<d^2/h^2\le125/44+r/100$. The fixed Gram $R_r$ is positive semidefinite and product-flat for $0\le r\le1$.
 :::
+
+The numerical value of the distance coefficient is a manual arithmetic derivation: $A_0,C_0,H$ have disjoint entry support and squared Frobenius norms $24,16,24$, respectively. Thus $\|W\|_F^2=4\cdot24/625+16/100+24/625=44/125$ and $d^2=(44/125)r^2$.
 
 The exact anchored distance for a norm-preserving real finite Gram factor with a unit eigenvector of eigenvalue $5$ is $2(19-p_5)^2/3$ in raw squared units, or $2(19-p_5)^2/1875$ for the trace-one state. The positive-$r$ ratio above concerns the leading-eigenvalue defect. [Raw anchored minimum](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_maximizer_distance) · [Trace-one minimum](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_normalized_maximizer_distance)
 

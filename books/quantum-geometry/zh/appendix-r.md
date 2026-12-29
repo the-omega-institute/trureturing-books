@@ -19,8 +19,10 @@
 $$
 \|R_r-T_0\|_F^2-\|R_r-S\|_F^2\ge(1-2r)\|S-T_0\|_F^2.
 $$
-因此 $0\le r<1/2$ 时，$S$ 是唯一最近的轨道矩阵。当 $0<r<1/4$ 时，原始平方距离的极小值 $d^2=\|R_r-S\|_F^2=(44/125)r^2$ 与 $h=5-\lambda_1(R_r)>0$ 满足 $125/44<d^2/h^2\le125/44+r/100$。当 $0\le r\le1$ 时，Gram 矩阵 $R_r$ 半正定且实乘积平坦。
+因此 $0\le r<1/2$ 时，$S$ 是唯一最近的轨道矩阵。当 $0<r<1/4$ 时，原始平方距离的极小值 $d^2=\|R_r-S\|_F^2$ 与 $h=5-\lambda_1(R_r)>0$ 满足 $125/44<d^2/h^2\le125/44+r/100$。当 $0\le r\le1$ 时，Gram 矩阵 $R_r$ 半正定且实乘积平坦。
 :::
+
+距离系数的数值为手工算术推导：$A_0,C_0,H$ 的非零矩阵元支撑互不相交，Frobenius 范数的平方分别为 $24,16,24$。故 $\|W\|_F^2=4\cdot24/625+16/100+24/625=44/125$，从而 $d^2=(44/125)r^2$。
 
 有限维实保范 Gram 因子若具有特征值 $5$ 的单位特征向量，其精确锚定距离在原始平方单位下为 $2(19-p_5)^2/3$，在迹一态的平方单位下为 $2(19-p_5)^2/1875$。上述正 $r$ 的比值使用最大特征值缺陷。 [原始锚定距离极小值](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_maximizer_distance) · [迹一态极小值](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_normalized_maximizer_distance)
 
