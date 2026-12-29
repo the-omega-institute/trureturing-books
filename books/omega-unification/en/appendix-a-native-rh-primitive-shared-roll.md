@@ -299,3 +299,43 @@ in the near-aligned regime, where $z=|Z_c|$ and $\tau=w_n^2-w_c^2$. The leading 
 The independent-roll leading certificate applies as a lower bound to the shared-roll problem. An aligned, exact-length branch attains the same leading coefficient, so minimizing sequences belong to the certified leading classes. Their relative transverse angle tends to zero, since any nonvanishing angle gives a strict excess in $h$ at leading order. Uniform expansion of the exact length equation then gives the same cubic coefficient as the limiting aligned word and its chosen seed sign. The inequality $h\ge g$ bounds the resulting fourth-order optimum from below. Exact alignment, which is an analytic physical rotation near each limiting alignment, attains that order while adjusting $t$ by the simple exact-length equation.
 
 The difference of the matched $t$ corrections is $(B\sigma-G)/L_0'(t_*)$. At a common $t$, the transverse Spin radii of the two native triangles agree by their three overlaps. Their fourth-order radius difference consequently comes from the change of $t$. The derivative of the leading raw panel coefficient with respect to $t$ is $-\sqrt2\,U'(t_*)$, giving $q=\sqrt2\,U'(t_*)B/L_0'(t_*)$. The complete fourth-order minimum is the planar terminal coefficient $0.7451113611882162396\ldots$ minus $q\max(0,\sigma-\sigma_{\rm shared})$. The replay solves both exact length equations on each side of the switch and applies the same readout rotation to both Spin vectors before evaluating the archived paired and forward rows.
+
+## Sixth-order shared-roll switch and optimal physical phase {#ou-rh-thin-native-primitive-common-roll-sixth}
+
+Keep the symmetric target, the exact reset clock, the exact target proper time, and one shared detector roll of the [fourth-order switch](#ou-rh-thin-native-primitive-common-roll-switch). Write $s=x_0^2$ and $\sigma_0=\sigma_{\rm shared}$. There is a unique exact switch near $\sigma_0$ for short positive spans, with
+$$
+\sigma_{\rm opt}(x_0)=\sigma_0+\eta s+O(s^2),\qquad
+-277.413112<\eta<-277.413110 .
+$$
+At $\sigma_0$ the optimal physical azimuths measured from signed transverse alignment are $0.1698876970895\ldots\,s+O(s^2)$ for the terminal repeat and $-0.2857664735594\ldots\,s+O(s^2)$ for the split repeat. They lower their respective raw radius coefficients at order $x_0^6$ by $0.00114837840819\ldots$ and $0.00324925436274\ldots$.
+
+### Exact alignment axis
+
+Base the target loop at the midpoint of the direct arc from the start to the finish. In the standard coordinates of the symmetric model, $J=\mathrm{diag}(1,-1,1,-1)$ fixes this base, exchanges the endpoints, and exchanges the two target interior vertices. It maps the loop to its reversal, so its closed parallel transport satisfies $J R J=R^{-1}$. The skew part of $R$ changes sign under $J$. The skew component in the plane of the departure direction and $e_4$ therefore vanishes, since both directions in that plane change sign. Rebasing to the start uses the direct arc in the endpoint plane, preserving $e_3,e_4$. Thus the target transverse Spin has exactly the same axis as the outward-radial native triangle, including at positive span. The signs agree by the leading triangle orientation.
+
+### Angular minimization at exact proper time
+
+Use $\phi$ for physical native azimuth measured from alignment. The normalized length equation has a unique analytic $t(s,\sigma,\phi)$ near $t_*$ for each of the two competing classes. For the chosen split chirality the transverse component of $P_R$ toward $-e_4$ is positive at $\phi=0$. Let $U=\sqrt{t_*(1-4t_*)}$, $\gamma=r/(2U^2)-1$ for the larger split root, and $S_a,S_d$ be the cheap- and long-arc height slopes. Differentiating the cubic mounting terms at $\phi=0$ gives
+$$
+J'_T=-2\sigma U(S_d-3S_a),\qquad
+J'_D=2\sigma U(S_d-S_a+2S_a\gamma).
+$$
+In particular the cubic length term controls the angular derivative of the matched chord shift, via $-\partial_\phi J/L_0'(t_*)$.
+
+If $g=R_c-R_n$ and $h$ is the transverse vector difference, then $h^2=g^2+2R_cR_n(1-\cos\phi)$. The full raw minimax after the common detector roll is $z+\tau+\sqrt{2h^2-(z+\tau)^2}$ near the aligned branches. The real-factor corners and doubled axes supply the bound. The strict gap to the non-real even offsets near the common diagonal persists for small $\phi$, so the same balanced common roll attains it. The axial and scalar signs remain fixed. Dividing the radius by $s$ gives an analytic function with positive angular Hessian at $s=\phi=0$. Its quadratic angular coefficient and linear angular coefficient at order $s$ are
+$$
+a_*=\frac{\sqrt2\, U}{2(1-2U)},\qquad
+b_i=\kappa J'_i,\qquad \kappa=\frac{\sqrt2\,U'(t_*)}{L_0'(t_*)}.
+$$
+The first comes from the leading target and native weighted transverse magnitudes $1/2$ and $U$. The second is the radius change from the angular variation of the matched chord. The analytic minimizer has $\phi_i=-b_i s/(2a_*)+O(s^2)$ and reduces the radius by $R_i s^3+O(s^4)$, where $R_i=b_i^2/(4a_*)$. The leading shared-roll certificate forces every competing minimizer near the crossover into an aligned leading class. The strict fourth-order clearances discard the smaller root and the reversed orders there. The analytic local minimizers therefore give the branch minima for both complete panels.
+
+### Movement of the switch
+
+Let $B=4U S_a\sqrt{1-\gamma^2}$ and write $\sigma_0(t)=(-A-D)/B$ with the larger root at zero span. At $\sigma_0(t_*)$ and exact alignment, let $K_D-K_T$ be the difference of the coefficients of $s^2$ in the lengths divided by $x_0$. Let $\zeta=(J_C-J_T)/L_0'(t_*)$ be the common matched chord correction. The equality of the cubic coefficients at the switch gives
+$$
+\eta_{\rm align}=\frac{K_D-K_T}{B}+\sigma'_0(t_*)\zeta,\qquad
+\eta=\eta_{\rm align}+\frac{R_T-R_D}{\kappa B}.
+$$
+For the length jets use the five-node exact coefficient integration from the [fixed-clock finite-span comparison](#ou-rh-thin-native-primitive-slack-switch-finite). At alignment the height of $M$ has no transverse term, and the extra reflected vertex contributes $+\sigma s$ times its positive projection onto $-e_4$. Differentiating the simple quartic gives the required first derivative in $s$ and the derivative in $t$ for $\sigma'_0(t_*)$. Outward evaluation encloses $\eta_{\rm align}=-277.148676\ldots$ and the stated $\eta$.
+
+The optimized raw radius difference divided by $s^2$ is analytic, with derivative $-\kappa B<0$ in $\sigma$ at the limiting switch. The implicit function theorem gives the unique exact switch and the terminal-to-split ordering across it. The replay solves exact-length equations at two spans, evaluates both radii at alignment and at their leading optimal azimuths, and checks the reductions and the normalized movement of the switch.
