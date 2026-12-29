@@ -105,3 +105,49 @@ $$
 The longer-word leading exclusions are unchanged in this layer, so the optimized full radius takes the smaller of the two coefficients where both classes are feasible. At the limiting length residual itself, $\ell=0$, the two-letter mounting has magnitude $v_0=0.22749283027023\ldots$ solving $w(-v_0)=0$ and a raw coefficient $0.16192666402918\ldots$ in units of $x_0^2$.
 
 The replay uses outward jets for the quadratic, evaluates three exact length mountings at two spans, and solves the exact target-length condition both at $\ell=0$ and at $\ell_{\rm raw}$. It verifies the primitive seed, clock residual, and full raw trace radius using the same shared detector roll.
+
+## Next correction to the feasibility and readout boundaries in the two-letter layer {#ou-rh-thin-native-primitive-two-letter-layer-correction}
+
+Keep $\kappa=0.04$, the fixed limiting tilt $\sigma=\sigma_0$ and the common detector roll of the [finite two-letter layer](#ou-rh-thin-native-primitive-two-letter-finite-boundary). Set $s=x_0^2$. In the normalized signed length residual $\lambda$, the feasibility and readout boundary expansions are
+$$
+\begin{aligned}
+\lambda_{\rm geom}&=\lambda_2+180.20256106249\ldots\,s+\gamma_{\rm geom}s^2+O(s^3),\\
+\lambda_{\rm raw}&=\lambda_2+118.30270725154\ldots\,s+\gamma_{\rm raw}s^2+O(s^3).
+\end{aligned}
+$$
+The replay encloses $\gamma_{\rm raw}$ in $(-3874.02815261410,-3874.02815261406)$ and $\gamma_{\rm geom}$ in $(-5291.78464125664,-5291.78464125660)$.
+
+### Third normalized length coefficient
+
+For scaled imbalance $a=sy$ and transverse height component $u$, let $P_3(y,u)$ be the coefficient of $s^3$ in the two-letter length minus target length, both divided by $x_0$. This is the next coefficient after the layer polynomial $P_2(y,u)$. For a short or long chord put $b=\kappa/2\mp y$. From the exact overlap $\sqrt{1-2s}\,e^{bs^2}$ the normalized squared chord expands as
+$$
+w=\frac12+\left(\frac14-\frac b2\right)s+
+\left(\frac14+\frac b2\right)s^2+
+\left(\frac5{16}+\frac b4-\frac{b^2}4\right)s^3+O(s^4).
+$$
+The normalized heights use the same exact projections as the layer calculation. The outer target chords have cubic coefficient $5/16+k^2/8$ from the clock relation, and the target interior scalar height uses the exact factor $\sqrt{(1-2s)/[(1-s)(1-k^2s^3/2)]}$. The central target arc length divided by $x_0$ has cubic term
+$$
+k\left(\frac1{16}+\frac{(m^2-\mu^2)\sigma_0^2}{2\mu}\right)s^3 .
+$$
+Its spatial height has square $s-s^2+O(s^3)$ and its height derivative along the short spherical arc is $-\sigma_0s+O(s^2)$, giving the angular and meridional contributions in this term. The [seven-node arc integration](appendix-a-native-rh-primitive-shared-roll.md#ou-rh-thin-native-primitive-common-roll-full-switch) then determines $P_3$.
+
+At a fixed mounting $u$, the maximizing imbalance has $y=y_*(u)+O(s)$. Its first correction does not change $P_3$ because the derivative of $P_2$ in $y$ vanishes at $y_*(u)$. The geometry endpoint remains $u=-1$ by the strict endpoint preference of the layer. Thus $\gamma_{\rm geom}=P_3(y_*(-1),-1)$.
+
+### Matching the next raw radius
+
+For a mounting of magnitude $v=|u|$ directed toward the target radial half-plane, put $e(v)=\sqrt{1-\sqrt{1-v^2}}$. The target and two-letter native weighted transverse radii divided by $s$ have expansions $1/2+s/2+O(s^2)$ and $1/2+(1/2-\kappa/4)s+O(s^2)$, respectively. At fixed $v$ their separation therefore has the leading correction multiplier $1-\kappa/4$. The raw coefficient one order above $e(v)$ is
+$$
+R_2(v)=e(v)(1-\kappa/4)+k/4 .
+$$
+For this coefficient the balancing rows are the doubled axes and the matching signed corner. As the two weighted transverse radii agree to leading order, the two vectors' longitudinal projections on their difference direction have opposite leading signs and equal magnitudes. At the leading diagonal, a non-real matching corner has vector factors proportional to this direction in the transverse plane, so its squared-projection difference has no term of order $s^2$. The real corners have even offset $O(s^3)$. Corners with the other axial sign and the zero-axial rows with matching leading transverse sum have strict margin, since their even offsets are at most $(1/2+o(1))s^2$ and $k/4>1/2$. The doubled axes have zero even part. Hence balancing yields the stated quartic coefficient after the exact physical mounting.
+
+The four-letter quartic value $R_4$ is the planar terminal coefficient at zero residual plus the [radius response](appendix-a-native-rh-primitive-shared-roll.md#ou-rh-thin-native-primitive-clock-time-response) evaluated at $(\kappa,\lambda_2(\kappa))$. This uses the four-letter charts and their common limiting length derivative. Replacing $\lambda_2$ by $\lambda_2+\ell s$ affects only higher terms in their raw radii. Near the crossing, the shortest feasible mounting of the two-letter route attains its next raw coefficient, because $e'(v_*)>0$ and the first correction $R_2(v)$ is independent of $y$. Equivalently, the exact length equation solves $v$ locally, with a nondegenerate minimum in $y$ at the maximizing length imbalance. Thus the crossover mounting magnitude is
+$$
+v=v_*+s v_1+O(s^2),\qquad
+v_1=\frac{R_4-R_2(v_*)}{e'(v_*)}.
+$$
+With $w(u)$ the maximal length polynomial, the required residual coefficient is
+$$
+\gamma_{\rm raw}=P_3(y_*(-v_*),-v_*)-w'(-v_*)v_1.
+$$
+The replay evaluates exact two-letter lengths at the geometry endpoint and the corrected crossover mounting. It matches the latter length with a four-letter primitive at the same signed clock and checks both raw radii at two positive spans.
