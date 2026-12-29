@@ -17630,6 +17630,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffFiveRefutation.refutes_cutoff_through_five": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffFiveRefutation",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisCutoffFiveRefutation.refutes_cutoff_through_five",
+      "kind": "theorem",
+      "statement_id": "sha256:ae5a2c4b5e84b46e4b0a0656739b3c354701a24dda6ac29abc78fac83b556614",
+      "line": 168,
+      "signature": "theorem refutes_cutoff_through_five : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffFiveRefutation.refutes_cutoff_through_five": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffFiveRefutation",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisCutoffFiveRefutation.refutes_cutoff_through_five",
