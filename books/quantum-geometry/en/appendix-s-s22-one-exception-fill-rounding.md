@@ -97,7 +97,15 @@ The [six-axis refutation](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/Six
 
 The label boxes coincide at radius one. At radius five the real labels $(5,2,2,1,1,1)$ give score two in every row. The sum of the four scores is $2(x_0-x_5)$, at most eight, so two is the real optimum. Grid scores are even. To reach two on every row, all four scores would have to equal two, forcing $x_1=x_2=2$. The single-axis grid labels are odd. The grid labels $(5,1,1,1,1,1)$ attain a minimum of zero, which is therefore the grid optimum.
 
-The grouped floor gap goes from zero to one. The exact timing identity transfers that change to the discrepancy at the two least attainable ticks for the realized rectangle. Any cutoff at most one includes the failed comparison. The least uniform cutoff on six axes remains open.
+The grouped floor gap goes from zero to one. The exact timing identity transfers that change to the discrepancy at the two least attainable ticks for the realized rectangle. Any cutoff at most one includes the failed comparison.
+
+## The six-axis cutoff is at least six
+
+The [radius-five refutation](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisCutoffFiveRefutation.refutes_cutoff_through_five) excludes every natural cutoff at most five. Take weights $(7,3,3,3,1,1)$ and quota $9$, with the minimal winning masks ordered as $(3,5,14,9,49)$. The pattern of axis one changes three times. Every other pattern changes at most twice, and the last two axes share a pattern.
+
+The third and fifth rows are complements, so no label vector gives both rows positive scores. At radius five the real labels $(5,2,2,3,1,1)$ attain minimum score zero. The odd grid has even row scores. To reach zero, the complementary rows force $x_0 + x_4 + x_5 = x_1 + x_2 + x_3$. The other three rows force each of $x_1,x_2,x_3$ to be at least $x_4+x_5$. Each is odd, while $x_4+x_5$ is even and at least two. The equality then forces $x_0\ge7$, beyond the radius-five bound. The grid labels $(3,1,1,1,1,1)$ attain minimum score $-2$.
+
+At radius nine the weights themselves are legal grid labels and attain zero. The floor gap thus drops from one at radius five to zero at radius nine. The finite-window criterion transfers this failure to the physical cutoff. Whether six is sufficient requires checking all eligible comparisons at odd starting radii from $7$ through $239$.
 
 ## Two exceptional membership patterns
 
