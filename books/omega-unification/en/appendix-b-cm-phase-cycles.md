@@ -888,6 +888,10 @@ Here $Q$ is a symmetric integer matrix of order thirteen. Multiplying by $2/D_0^
 
 ## A sufficient global repair: one common phase gauge
 
+::: {.theorem #thm-ou-cm-forest-edge-gauge title="Unit phase alignment along a rooted forest" lean="D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge.gauge_on_forest_edges"}
+Let $M$ be any complex matrix indexed by a common set. Assign each index either no parent or a parent $j$ and a natural height, strictly decreasing along each step to a parent. There exist complex numbers $u_i$ of modulus one, one for each index, satisfying $u_j M_{ji}\overline{u_i}=|M_{ji}|$ on every parent edge from $i$ to $j$.
+:::
+
 For a positive semidefinite Hermitian source $H$, the diagonal is nonnegative. On its nonzero off-diagonal support, regard $H_{ij}/|H_{ij}|$ as an oriented edge phase. Choose a spanning forest, fix one root phase per component, and propagate unit vertex phases along its edges so that every transformed tree edge is positive real. A chord becomes positive real exactly when the oriented phase product on its fundamental cycle is $1$. If every chord passes, one common diagonal unitary matrix $D$ satisfies
 
 $$

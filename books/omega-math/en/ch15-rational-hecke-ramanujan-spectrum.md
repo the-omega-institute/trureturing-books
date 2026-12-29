@@ -145,7 +145,25 @@ Integrality adds another layer. The appendix's [integer reconstruction](appendix
 
 Labels can also change the precision exponent at a collision. For two specified self-adjoint blocks, internal simplicity still permits a shared eigenvalue; Newton error bounds and a Sylvester determinant provide a separate certificate for disjointness, retaining every nonlinear error term. In the appendix's two positive-definite blocks of dimension two, the minimum cross-block gap is $2h$. Four labelled readings, the first two traces of each block, have linear-in-$h$ sufficient precision and common-report obstruction, whereas four ordinary traces of their direct sum have quadratic scales for both. This manual comparison concerns the specified collision family. An arithmetic application still requires a spectral correspondence preserving labels and multiplicities, with independently controlled errors.
 
-**From trace multiplicities to strict moment positivity (manual derivation).** Let $A$ be a self-adjoint $d\times d$ matrix, $d\ge1$, with real eigenvalues $\lambda_1,\ldots,\lambda_d$ listed with multiplicity and $r$ distinct values. Put $s_k=\operatorname{Tr}(A^k)$ for $k\ge0$ (so $s_0=d$), and for $n\ge1$ define the Hankel matrix $H_n=(s_{j+k})_{0\le j,k<n}$. Then
+The Hankel factorization needed for the following argument is already a frozen algebraic identity. It does not require the nodes to be distinct or even real.
+
+::: {.lemma #lem-ch15-atomic-hankel-factorization title="Finite atomic Hankel factorization" lean="D5/S3/Weil/Pick/FiniteAtomicHankelVandermonde.hankel_moment_matrix_factorization"}
+Let $I$ be a finite index set, let $w_a,z_a\in\mathbb C$ for $a\in I$, and let $n\ge0$ be an integer. Define $\mu_k=\sum_{a\in I}w_a z_a^k$, the matrix $H=(\mu_{i+j})_{0\le i,j<n}$, and the rectangular Vandermonde matrix $W_{ia}=z_a^i$ for $0\le i<n$, $a\in I$. Then
+
+$$
+H=W\operatorname{diag}(w_a)W^{\mathsf T}.
+$$
+
+The transpose is ordinary, without conjugation.
+:::
+
+::: {.proof}
+The $(i,j)$ entry of the matrix product is $\sum_{a\in I}w_a z_a^i z_a^j=\mu_{i+j}$. The full proof is checked by the Lean kernel.
+:::
+
+This declaration is built on Mathlib; the frozen record has no axiom measurement, so the three standard axioms are only a permitted upper bound.
+
+**From trace multiplicities to strict moment positivity (manual derivation with frozen algebraic ingredients).** Let $A$ be a self-adjoint $d\times d$ matrix, $d\ge1$, with real eigenvalues $\lambda_1,\ldots,\lambda_d$ listed with multiplicity and $r$ distinct values. Put $s_k=\operatorname{Tr}(A^k)$ for $k\ge0$ (so $s_0=d$), and for $n\ge1$ define the Hankel matrix $H_n=(s_{j+k})_{0\le j,k<n}$. Then
 
 $$
 \begin{aligned}
@@ -154,7 +172,7 @@ H_n&\succeq0,\qquad \operatorname{rank}H_n=\min(n,r),\\
 \end{aligned}
 $$
 
-Here is a direct proof. Combine equal eigenvalues into distinct values $\gamma_\ell$ with multiplicities $m_\ell>0$, and set $W_{j\ell}=\gamma_\ell^j$. The spectral theorem gives $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$, so it is positive semidefinite. Choosing $\min(n,r)$ distinct nodes and the same number of powers starting at $0$ gives an invertible Vandermonde submatrix, proving the stated rank. At $n=d$, retain the repeated eigenvalue list and put $V_{ji}=\lambda_i^j$, so $H_d=VV^{\mathsf T}$. The Vandermonde determinant formula gives the product, including its zero value for repeated nodes. Thus $H_d\succ0$ exactly when all eigenvalues are simple, and $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$. For example, $A=\gamma I_2$ gives $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$ with determinant $0$; replacing it by $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$, $\varepsilon>0$, gives determinant exactly $4\varepsilon^2$.
+Here is a direct proof. Combine equal eigenvalues into distinct values $\gamma_\ell$ with multiplicities $m_\ell>0$, and set $W_{j\ell}=\gamma_\ell^j$. The spectral theorem identifies the traces with the atomic moments; [@lem-ch15-atomic-hankel-factorization] then gives $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$. Since the nodes and weights are real and the weights positive, the matrix is positive semidefinite. Choosing $\min(n,r)$ distinct nodes and the same number of powers starting at $0$ gives an invertible Vandermonde submatrix: over a field, the Vandermonde matrix of pairwise distinct nodes has nonzero determinant ([`vandermonde_det_ne_zero_of_injective`](lean:D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography.vandermonde_det_ne_zero_of_injective)); transposition preserves its determinant. Positivity of the diagonal weights means the weighted Gram matrix has the same rank as $W$, proving the stated rank. At $n=d$, retain the repeated eigenvalue list and put $V_{ji}=\lambda_i^j$, so $H_d=VV^{\mathsf T}$. The Vandermonde determinant formula gives the product, including its zero value for repeated nodes. The spectral-theorem bridge, rank conclusion and determinant product are still manual deductions, not the statements of the two frozen algebraic declarations. Thus $H_d\succ0$ exactly when all eigenvalues are simple, and $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$. For example, $A=\gamma I_2$ gives $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$ with determinant $0$; replacing it by $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$, $\varepsilon>0$, gives determinant exactly $4\varepsilon^2$.
 
 **How many exact trace moments are needed?** Forming $H_d$ directly uses $s_{2d-2}$; a known dimension $d\ge3$ permits a shorter reading. For every known $d\ge1$, the first $d$ positive exact traces $s_1,\ldots,s_d$ determine the characteristic polynomial and hence whether the spectrum is simple. Write $P(X)=X^d+c_1X^{d-1}+\cdots+c_d$. Newton's identities
 

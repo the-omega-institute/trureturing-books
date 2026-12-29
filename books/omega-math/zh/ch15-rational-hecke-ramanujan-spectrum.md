@@ -145,7 +145,25 @@ $$
 
 标签也会改变碰撞分辨的精度阶。对于两个指定的自伴块，块内单重仍未排除两块拥有公共本征值；Newton 误差界与 Sylvester 行列式给出另一个保留全部非线性误差的分离证书。在附录的两枚二阶正定块中，最小块间间隙为 $2h$：各块前两阶迹的四个带标签读数具有线性于 $h$ 的充分精度和共同报告障碍，直和前四阶普通迹的四个读数则均为平方尺度。这一手工比较只针对给定碰撞族；实际算术应用仍缺保标签、保重数且误差独立受控的谱对应。
 
-**从迹重数到矩矩阵的严格正性（手工推导）。** 设 $A$ 是 $d\times d$ 自伴矩阵，$d\ge1$；按重数列出实本征值 $\lambda_1,\ldots,\lambda_d$，其中互异值有 $r$ 个。令 $s_k=\operatorname{Tr}(A^k)$、$k\ge0$（故 $s_0=d$），并对 $n\ge1$ 定义 Hankel 矩阵 $H_n=(s_{j+k})_{0\le j,k<n}$。则
+以下论证所需的 Hankel 分解已是冻结的代数恒等式，不要求节点互异，也不要求节点为实数。
+
+::: {.lemma #lem-ch15-atomic-hankel-factorization title="有限原子 Hankel 分解" lean="D5/S3/Weil/Pick/FiniteAtomicHankelVandermonde.hankel_moment_matrix_factorization"}
+设 $I$ 为有限指标集，对 $a\in I$ 给定 $w_a,z_a\in\mathbb C$，并设整数 $n\ge0$。定义 $\mu_k=\sum_{a\in I}w_a z_a^k$、矩阵 $H=(\mu_{i+j})_{0\le i,j<n}$ 和矩形 Vandermonde 矩阵 $W_{ia}=z_a^i$（$0\le i<n$、$a\in I$）。则
+
+$$
+H=W\operatorname{diag}(w_a)W^{\mathsf T}.
+$$
+
+这里是普通转置，不取共轭。
+:::
+
+::: {.proof}
+矩阵乘积的 $(i,j)$ 项为 $\sum_{a\in I}w_a z_a^i z_a^j=\mu_{i+j}$。完整证明由 Lean 内核检查。
+:::
+
+该声明基于 Mathlib；冻结记录没有公理实测，因此三个标准公理仅是允许的上界。
+
+**从迹重数到矩矩阵的严格正性（含冻结代数依据的手工推导）。** 设 $A$ 是 $d\times d$ 自伴矩阵，$d\ge1$；按重数列出实本征值 $\lambda_1,\ldots,\lambda_d$，其中互异值有 $r$ 个。令 $s_k=\operatorname{Tr}(A^k)$、$k\ge0$（故 $s_0=d$），并对 $n\ge1$ 定义 Hankel 矩阵 $H_n=(s_{j+k})_{0\le j,k<n}$。则
 
 $$
 \begin{aligned}
@@ -154,7 +172,7 @@ H_n&\succeq0,\qquad \operatorname{rank}H_n=\min(n,r),\\
 \end{aligned}
 $$
 
-证明可直接检验：合并相同本征值，记互异值为 $\gamma_\ell$、重数为 $m_\ell>0$，令 $W_{j\ell}=\gamma_\ell^j$。谱定理给出 $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$，所以它半正定。取 $\min(n,r)$ 个互异节点及从 $0$ 起的同样多个幂，得到可逆的 Vandermonde 子矩阵，故秩恰为 $\min(n,r)$。在 $n=d$ 时不合并节点，以 $V_{ji}=\lambda_i^j$ 写成 $H_d=VV^{\mathsf T}$；Vandermonde 行列式公式给出所示乘积，包括节点重复时的零值。因此 $H_d\succ0$ 当且仅当全部本征值单重，并且 $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$。例如 $A=\gamma I_2$ 给出 $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$、行列式为 $0$；换成 $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$、$\varepsilon>0$，行列式恰为 $4\varepsilon^2$。
+证明可直接检验：合并相同本征值，记互异值为 $\gamma_\ell$、重数为 $m_\ell>0$，令 $W_{j\ell}=\gamma_\ell^j$。由谱定理将迹矩识别为原子矩，再由 [@lem-ch15-atomic-hankel-factorization] 得到 $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$。节点与权重均为实数且权重为正，故它半正定。取 $\min(n,r)$ 个互异节点及从 $0$ 起的同样多个幂，得到可逆的 Vandermonde 子矩阵：在域上互异节点的 Vandermonde 行列式非零（[`vandermonde_det_ne_zero_of_injective`](lean:D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography.vandermonde_det_ne_zero_of_injective)），转置不改变行列式。对角权重为正，故加权 Gram 矩阵与 $W$ 同秩，秩恰为 $\min(n,r)$。在 $n=d$ 时不合并节点，以 $V_{ji}=\lambda_i^j$ 写成 $H_d=VV^{\mathsf T}$；Vandermonde 行列式公式给出所示乘积，包括节点重复时的零值。谱定理的桥接、秩的结论与行列式乘积仍是手工推导，并非上述两个冻结代数声明的陈述。因此 $H_d\succ0$ 当且仅当全部本征值单重，并且 $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$。例如 $A=\gamma I_2$ 给出 $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$、行列式为 $0$；换成 $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$、$\varepsilon>0$，行列式恰为 $4\varepsilon^2$。
 
 **到底需要几阶精确迹矩？** 直接组成 $H_d$ 要用到 $s_{2d-2}$；当已知维数 $d\ge3$ 时，可以缩短读数。对每个已知的 $d\ge1$，前 $d$ 个正阶精确迹矩 $s_1,\ldots,s_d$ 已决定特征多项式，因而决定谱是否单重。写 $P(X)=X^d+c_1X^{d-1}+\cdots+c_d$，牛顿恒等式
 

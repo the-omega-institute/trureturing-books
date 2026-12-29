@@ -747,6 +747,10 @@ $$
 
 ### 由平方实部辨认门深 {#sec-ou-appa-hurwitz-angular-depth}
 
+::: {.theorem #thm-ou-iid-hurwitz-side-law title="独立均匀赫维茨门单侧分布" lean="D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformSideLaw.zeroResidueMass_formula D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformSideLaw.sideLawAfterMore_formula"}
+设 $T$ 为十二个射影赫维茨类组成的四面体群，$V$ 为四条坐标轴线组成的子群。独立均匀取 $T\setminus V$ 中的字母相乘；$n\ge0$ 步的零余类质量为 $p_n=(1+2(-1/2)^n)/3$。对每个正深度 $n$，$V$ 中每个类的概率为 $p_n/4$，其余八个类各有概率 $(1-p_n)/8$。
+:::
+
 固定已知的输入四元数 $q$。每次实验重新抽取 $d\ge1$ 道独立均匀的双侧卦门，只记录 $\kappa=\operatorname{Re}(a q\bar b)^2$。在四面体群 $T=2T/\{\pm1\}$ 中，八个射影卦旋子组成 $T\setminus V$，其中 $V$ 由四条坐标轴线组成。记 $t,v$ 为 $T,V$ 上的均匀测度。单侧一步的分布是 $g=(3t-v)/2$。由于两侧独立且取逆保持 $g$，相对旋子 $\bar a b$ 的分布为 $g^{*2d}=t+4^{-d}(v-t)$。所以每个正门深给出同一个角坐标可达集。 [四面体卷积与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286880045)
 
 在角坐标 $x$ 处，记 $A_x$ 为坐标轴线数，$H_x$ 为半单位旋子线数。一步与两步角坐标分布的总变差为 $\sum_x|2A_x-H_x|/128$，至多 $1/8$。两类线在角坐标上互不相交时取等。两种分布恰在所有 $x$ 都有 $H_x=2A_x$ 时相同。比较最大绝对配对值，输入的最大绝对坐标必须等于其余三个之和。这时半单位配对含零，故输入至少一项为零。反过来，正比于 $(b+c,b,c,0)$ 且 $b,c\ge0$ 的输入，每个轴线绝对配对值都在半单位线中复制两次。允许符号及坐标置换后，这正是所有正门深给出相同角分布的输入。 [配对计数与充要条件](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286880045)

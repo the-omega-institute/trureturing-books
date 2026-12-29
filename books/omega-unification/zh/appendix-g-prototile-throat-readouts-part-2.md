@@ -79,6 +79,11 @@ $$
 
 **MODEL · 同一条正交返回路，门微分与圆弧平行输运何时一致？** 在[原生正交返回实验](#mirror-arc-qomega-octarcon-native-return-group)中，每个门将当前单位四元数轴 $u$ 送到垂直的带符号轴 $v$。在单位三维球面上用这两个实际端点之间的短大圆弧作为插值。在同一起点准备两个相同的切标记，一个按门的微分 $N$ 移动，另一个沿弧作圆度规的平行输运 $P$。圆弧将 $u$ 旋到 $v$、将 $v$ 旋到 $-u$，其余垂直方向保持不动。回到射影网点 $[i]$ 时，两个标记统一在代表元 $i$ 处比较。
 
+::: {.theorem #thm-ou-round-orthogonal-quarter-arc-transport title="正交四分之一弧上的实际圆度规平行场" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/OrthogonalTransport.round_orthogonal_arc_transport"}
+设 $p,q$ 为正交的实单位四元数，$w$ 满足 $\langle p,w\rangle=0$。取 $c(t)=p\cos t+q\sin t$、$F(t)=w-\langle q,w\rangle q+\langle q,w\rangle(-p\sin t+q\cos t)$，内积为实四元数内积。$c$ 在 $0,\pi/2$ 的端点为 $p,q$，$F$ 的两端为 $w,w-\langle q,w\rangle(p+q)$。对每个实数 $t$ 均有 $\|c(t)\|=1$、$\langle c(t),F(t)\rangle=0$ 和 $F'(t)=-\langle q,w\rangle c(t)$。
+:::
+
+
 逐步枚举得到 $96$ 对返回标架。十二种门微分与八种平行输运的每种组合都可在至多四步内实现。在 $128$ 个两步返回词中，有 $32$ 个使两标架完全相同。三个正交步的 $1024$ 个返回词中，无一使两者相同。原因也适用于开路径：每段圆弧交换两个坐标轴，每个合法原生门在四个坐标上的置换却是偶置换。因此相对作用 $P^{-1}N$ 在起点三个切坐标上的置换符号恒为 $(-1)^n$，其中 $n$ 为步数。射影端点可以重合，这项标架读数仍能区分一步与两步。四步的界来自有限状态遍历；这些计数只使用给定门和圆度规。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424635758)
 
 <a id="mirror-arc-qomega-octahedral-parity-fidelity-optimum"></a>
