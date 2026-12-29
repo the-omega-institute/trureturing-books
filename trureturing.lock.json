@@ -30819,6 +30819,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockSpacing.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockSpacing",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockSpacing.result",
+      "kind": "theorem",
+      "statement_id": "sha256:3182c2c349be04b97d05be54f8e01f5ac38f47086b68c56d380b55df3e64b0f9",
+      "line": 270,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeLegPrimeCouplingRefutation.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeLegPrimeCouplingRefutation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeLegPrimeCouplingRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:aac4e1429344acb82506b88835b50599c1fb996468c4d285b789737ca520eef7",
+      "line": 143,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation.result": {
       "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation",
       "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockCertificateRefutation.result",
