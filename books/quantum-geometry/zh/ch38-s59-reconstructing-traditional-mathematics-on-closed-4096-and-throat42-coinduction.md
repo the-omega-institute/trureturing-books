@@ -118,7 +118,7 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 <a id="ch38-sk-value-codec"></a>
 
-把位串交给接收自然数的机器时，数值零可能来自空串、`0` 或 `00`。令 $n$ 为位串长度，按最低位在前解释出值 $v$，则[编对 $(n,v)$ 并检查 $v<2^n$](lean:D5/S0/Rewriting/TypedSKValueCodec.bitDecode_exact)，可以逐位恢复原串。把这个自然数再与源燃料编对，可以[同时恢复输入与预算](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackInput_exact)，包括零燃料。返回端用[六种标签](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackRun_exact)区分燃料耗尽、状态故障、符号故障、不可读带、拒绝和接受。后两种保留读出返回的完整位串。[输入](lean:D5/S0/Rewriting/TypedSKValueCodec.input_codec_primrec)和[结果](lean:D5/S0/Rewriting/TypedSKValueCodec.run_codec_primrec)的编码与解码均为原始递归。外层六态机所用拍数另行计算，源燃料只是被打包的输入字段。
+把位串交给接收自然数的机器时，数值零可能来自空串、`0` 或 `00`。令 $n$ 为位串长度，按最低位在前解释出值 $v$，则[编对 $(n,v)$ 并检查 $v<2^n$](lean:D5/S0/Rewriting/TypedSKValueCodec.bitDecode_exact)，可以逐位恢复原串。把这个自然数再与源燃料编对，可以[同时恢复输入与预算](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackInput_exact)，包括零燃料。返回端用[六种标签](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackRun_exact)区分燃料耗尽、状态故障、符号故障、不可读带、拒绝和接受。后两种保留读出返回的完整位串。[输入](lean:D5/S0/Rewriting/TypedSKValueCodec.input_codec_primrec)和[结果](lean:D5/S0/Rewriting/TypedSKValueCodec.run_codec_primrec)的编码与解码均为原始递归。外层[六态机](#ch38-bitag-six-state-values)的拍数另行计算，源燃料只是被打包的输入字段。
 
 <a id="ch38-typed-sk-normalization"></a>
 
