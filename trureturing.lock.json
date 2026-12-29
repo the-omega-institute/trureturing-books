@@ -61382,6 +61382,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.perturbation_feasible": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveDefect.perturbation_feasible",
+      "kind": "theorem",
+      "statement_id": "sha256:1e8705ae326792f465e7da8de7e021ded713f2874b8ee140a4d03df58f861c09",
+      "line": 670,
+      "signature": "theorem perturbation_feasible {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) : (S - t • W).PosSemidef ∧ rawFlat (S - t • W)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.reference_isMaximizer": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveDefect.reference_isMaximizer",
+      "kind": "theorem",
+      "statement_id": "sha256:1e8705ae326792f465e7da8de7e021ded713f2874b8ee140a4d03df58f861c09",
+      "line": 304,
+      "signature": "theorem reference_isMaximizer : IsMaximizer ((25 : ℝ)⁻¹ • S)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_maximizer_distance": {
       "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius",
       "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveFrobenius.anchored_maximizer_distance",
@@ -61441,6 +61467,19 @@
       "statement_id": "sha256:cf1a80bcdb87fa8ed4b6356b79d98496e6a6a7b449c0434328d1edb2fd32c700",
       "line": 301,
       "signature": "theorem rank_five_readout_of_product_cap (A P : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℂ) (hA : A.IsHermitian) (htrace : A.trace = 1) (hcap : ∀ (x y : EuclideanSpace ℂ (Fin 5)), ‖x‖ = 1 → ‖y‖ = 1 → productExpectation A x y ≤ 1 / 25) (hP : P * P = P) (hRank : P.rank = 5) : (A * P).trace = (1 : ℂ) / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.raw_spectrum_of_maximal_flat_purity": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveFlatProductPurity.raw_spectrum_of_maximal_flat_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:837be18776eff3f0c272369d2d9c72810600807d2c7dc5386080915074d72b9a",
+      "line": 412,
+      "signature": "theorem raw_spectrum_of_maximal_flat_purity (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hflat : ∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (he : (B ^ 2).trace = (89 : ℝ) / 625) (i : Fin 25) : (hB.smul (show (0 : ℝ) ≤ 25 by norm_num)).isHermitian.eigenvalues₀ (Fin.cast (by decide : 25 = Fintype.card (Fin 5 × Fin 5)) i) = (([5, 4, 4, 4, 2, 2, 2, 2] : List ℝ)[(i : ℕ)]?).getD 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

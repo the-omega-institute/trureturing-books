@@ -2,15 +2,27 @@
 
 An explicit product-flat perturbation makes it possible to compare the leading-eigenvalue defect, the retained-block energy and the distance to a proper rotation orbit. Here all Frobenius distances are in raw Gram units unless normalization is stated. [Chapter 39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
 
-For the fixed octonion reference, write $S=I+A_0+C_0+H$, where $A_0=\Omega_4\Omega_4^{\mathsf T}-F_4$, $C_0=\Omega\Omega^{\mathsf T}-F-A_0$, $F$ exchanges the two factors, $\Omega=\sum_{i=1}^5e_i\otimes e_i$, and the subscript 4 restricts to the first four coordinates. The alternating four-form has entries $H_{ij,kl}=\varepsilon_{ijkl}$ with $\varepsilon_{1234}=1$ and vanishes on index 5. Put $W=2A_0/25+C_0/10+H/25$. The reference $S/25$ is a purity maximizer (manual derivation: [@thm-ch39-fixed-five-by-five-orbit-gap] at $r=0$ says that $S$ is positive semidefinite and real product flat, and direct computation gives $\operatorname{Tr}S=25$ and $\operatorname{Tr}S^2=89$, so the purity is $89/625$, the maximum in [@thm-ch39-five-by-five-flat-product-purity]).
+For the fixed octonion reference, write $S=I+A_0+C_0+H$, where $A_0=\Omega_4\Omega_4^{\mathsf T}-F_4$, $C_0=\Omega\Omega^{\mathsf T}-F-A_0$, $F$ exchanges the two factors, $\Omega=\sum_{i=1}^5e_i\otimes e_i$, and the subscript 4 restricts to the first four coordinates. The alternating four-form has entries $H_{ij,kl}=\varepsilon_{ijkl}$ with $\varepsilon_{1234}=1$ and vanishes on index 5. Put $W=2A_0/25+C_0/10+H/25$.
 
-::: {.theorem #thm-ch39-fixed-five-by-five-orbit-gap title="Attained distance for a fixed perturbation" lean="D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.all_rotations_gap D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_orbit_ratio D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_nearest_orbit_point"}
+::: {.theorem #thm-app-r-octonion-reference-maximizer title="Purity and spectrum of the fixed octonion reference" lean="D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.reference_isMaximizer D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.raw_spectrum_of_maximal_flat_purity"}
+The reference $S/25$ is a real positive semidefinite trace-one state with flat product expectations. It attains the maximum purity $89/625$ among those states. The positive eigenvalues of the raw Gram $S$, in decreasing order with multiplicity, are $(5,4,4,4,2,2,2,2)$, with the remaining seventeen eigenvalues zero.
+:::
+
+::: {.proof #pf-app-r-octonion-reference-maximizer}
+The frozen maximizer theorem uses the precise reference $S=I+A_0+C_0+H$ defined above. The maximum purity is [@thm-ch39-five-by-five-flat-product-purity]; applying the equality-spectrum theorem to this maximizing state gives the raw spectrum.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ch39-fixed-five-by-five-orbit-gap title="Attained distance for a fixed perturbation" lean="D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.all_rotations_gap D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_orbit_ratio D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_nearest_orbit_point D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.perturbation_feasible"}
 For $R_r=S-rW$ and $T_0=(P\otimes Q)^{\mathsf T}S(P\otimes Q)$ with $P,Q\in SO(5)$, every $r\ge0$ satisfies
 $$
 \|R_r-T_0\|_F^2-\|R_r-S\|_F^2\ge(1-2r)\|S-T_0\|_F^2.
 $$
-Thus $S$ is the unique nearest orbit matrix for $0\le r<1/2$. For $0<r<1/4$, the attained raw squared distance $d^2=\|R_r-S\|_F^2=(44/125)r^2$ and $h=5-\lambda_1(R_r)>0$ obey $125/44<d^2/h^2\le125/44+r/100$. The fixed Gram $R_r$ is positive semidefinite and product-flat for $0\le r\le1$.
+Thus $S$ is the unique nearest orbit matrix for $0\le r<1/2$. For $0<r<1/4$, the attained raw squared distance $d^2=\|R_r-S\|_F^2$ and $h=5-\lambda_1(R_r)>0$ obey $125/44<d^2/h^2\le125/44+r/100$. The fixed Gram $R_r$ is positive semidefinite and product-flat for $0\le r\le1$.
 :::
+
+The numerical value of the distance coefficient is a manual arithmetic derivation: $A_0,C_0,H$ have disjoint entry support and squared Frobenius norms $24,16,24$, respectively. Thus $\|W\|_F^2=4\cdot24/625+16/100+24/625=44/125$ and $d^2=(44/125)r^2$.
 
 The exact anchored distance for a norm-preserving real finite Gram factor with a unit eigenvector of eigenvalue $5$ is $2(19-p_5)^2/3$ in raw squared units, or $2(19-p_5)^2/1875$ for the trace-one state. The positive-$r$ ratio above concerns the leading-eigenvalue defect. [Raw anchored minimum](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_maximizer_distance) · [Trace-one minimum](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_normalized_maximizer_distance)
 
@@ -34,7 +46,7 @@ This equality follows from the family's explicit spectral blocks and nearest-orb
 
 The raw class consists of real positive semidefinite Grams $G$ on $\mathbb R^5\otimes\mathbb R^5$ with $(x\otimes y)^{\mathsf T}G(x\otimes y)\le\|x\|^2\|y\|^2$ for all real $x,y$. In this class the maximum leading-five sum is $19$. At equality the five leading eigenvalues, counted with multiplicity, are $(5,4,4,4,2)$, so the rank is at least $5$. The Lean theorem gives $8$ as the greatest attained rank at equality. [Sharp leading-five bound in the main text](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix) · [Lean theorem for the rank upper bound](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality)
 
-Spectral truncation of the octonion reference $S$ realizes every rank in this interval. Its positive eigenvalues in decreasing order are $(5,4,4,4,2,2,2,2)$ (manual derivation: direct computation gives $S(S-2I)(S-4I)(S-5I)=0$ and traces $25,89,349$ for $S,S^2,S^3$, which determine the multiplicities $1,3,4$ of $5,4,2$). For each $k\in\{5,6,7,8\}$, keep the $k$ largest eigenvalues with their orthonormal eigenvectors and set the others to zero to get $S_k$. Both $S_k$ and $S-S_k$ are positive semidefinite, so $S_k$ still satisfies the product cap. Its leading-five sum stays $19$ and its rank is $k$. The possible raw ranks at equality are therefore exactly $\{5,6,7,8\}$. [Lean theorem that rank eight is attained at equality](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment)
+Spectral truncation of the octonion reference $S$ realizes every rank in this interval. Use the spectrum in [@thm-app-r-octonion-reference-maximizer]. The following spectral truncation argument is a manual derivation. For each $k\in\{5,6,7,8\}$, keep the $k$ largest eigenvalues with their orthonormal eigenvectors and set the others to zero to get $S_k$. Both $S_k$ and $S-S_k$ are positive semidefinite, so $S_k$ still satisfies the product cap. Its leading-five sum stays $19$ and its rank is $k$. The possible raw ranks at equality are therefore exactly $\{5,6,7,8\}$. [Lean theorem that rank eight is attained at equality](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment)
 
 If exact product flatness is imposed, summing the $25$ diagonal readings in the standard product basis gives trace $25$. The eigenvalues after the leading five then sum to $6$ and each is at most $2$, so at least three are positive. Together with the upper bound this forces rank $8$ at equality, which $S$ attains.
 
