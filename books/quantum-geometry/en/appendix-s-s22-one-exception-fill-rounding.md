@@ -129,7 +129,7 @@ Consider seven bilateral axes, a reachable target distance $D\geq7$, and an exac
 
 Together with the radius-five example, this makes six the least natural uniform cutoff on seven axes. For the finite window, project the minimal winning rows onto the $g$ distinct ordinary membership patterns. Let $u$ be the number of distinct projected rows and $c$ the number of components when two rows are joined if they differ in one bit. A complete order needs at least $u-1$ steps that change a bit and at least $c-1$ steps that change two or more. Thus a necessary condition is $u+c-2\leq 2g$.
 
-For the price profiles that pass this test, check $7\to11$ directly. The endpoints on $9,13,\ldots,273$ and $11,15,\ldots,275$ give a constant floor gap along each progression by affine interpolation. The finite-window criterion extends these comparisons to all the required odd radii.
+The proof checks $7\to11$ directly for each surviving price profile. On each progression $9,13,\ldots,273$ and $11,15,\ldots,275$, the endpoint checks certify a common bound attaining the real optimum and a common residue layer attaining the grid optimum. They also rule out the next grid score in each layer and check that the optima grow by the same amount per step, with integer grid increments. Affine interpolation then gives a constant floor gap along each progression. The finite-window criterion extends the comparisons to all the required odd radii.
 
 ## Two exceptional membership patterns
 
