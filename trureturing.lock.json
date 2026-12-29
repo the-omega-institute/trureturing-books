@@ -40764,6 +40764,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.native_word": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction",
+      "name": "D5.S3.Quantum.AURICOmega.NativeCyclicSpinObstruction.native_word",
+      "kind": "theorem",
+      "statement_id": "sha256:c7d0e6fddcace423f18113bdd38709f049a77bd38085915bfbcf06c50d4b25aa",
+      "line": 60,
+      "signature": "theorem native_word (q : ℍ[ℚ]) : twoSided lastFlipped octant (twoSided octant octant q) = lift 0 q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.no_cyclic_section": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction",
+      "name": "D5.S3.Quantum.AURICOmega.NativeCyclicSpinObstruction.no_cyclic_section",
+      "kind": "theorem",
+      "statement_id": "sha256:c7d0e6fddcace423f18113bdd38709f049a77bd38085915bfbcf06c50d4b25aa",
+      "line": 90,
+      "signature": "theorem no_cyclic_section (representative : Fin 6 → (ℍ[ℚ] → ℍ[ℚ])) (identity : representative 0 = id) (composition : ∀ j k, representative (j + k) = representative j ∘ representative k) (candidate : ∃ index, representative 1 = lift index) : False",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.sixth_iterate": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction",
+      "name": "D5.S3.Quantum.AURICOmega.NativeCyclicSpinObstruction.sixth_iterate",
+      "kind": "theorem",
+      "statement_id": "sha256:c7d0e6fddcace423f18113bdd38709f049a77bd38085915bfbcf06c50d4b25aa",
+      "line": 70,
+      "signature": "theorem sixth_iterate (index : Fin 8) (q : ℍ[ℚ]) : (lift index)^[6] q = -q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg": {
       "module": "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector",
       "name": "D5.S3.Quantum.AURICOmega.NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg",
@@ -42411,6 +42450,19 @@
       "line": 126,
       "signature": "public theorem reduced_denominator_square_gcd (N M a b : Nat) (hb : Nat.lt Nat.zero b) (hm : Not (Eq M Nat.zero)) (hg : Eq (gcd b a) Nat.one) (h : Eq (N.mul (b.mul b)) (M.mul (a.mul a))) : Eq ((gcd M N).mul (b.mul b)) M",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Priority/TwoControlPriority.acyclic_iff_no_mutual": {
+      "module": "D5/S3/Quantum/AURICOmega/Priority/TwoControlPriority",
+      "name": "D5.S3.Quantum.AURICOmega.Priority.TwoControlPriority.acyclic_iff_no_mutual",
+      "kind": "theorem",
+      "statement_id": "sha256:9fe164ae16b417860dfaff0f4636032db8622e830171a27ac4506a80711e90f8",
+      "line": 81,
+      "signature": "public theorem acyclic_iff_no_mutual {ι : Type*} [Finite ι] (source guard : ι → ℕ × ℕ) (self : ∀ i, (guard i).1 ≤ (source i).1 ∧ (guard i).2 ≤ (source i).2) : (∀ i, ¬ TransGen (precedes source guard) i i) ↔ (∀ i j, precedes source guard i j → ¬ precedes source guard j i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
