@@ -111,3 +111,51 @@ For the reversed ambient orientation $m_J=-1$ until 58 and $m_J=1$ from 59. The 
 For each pair near the optimum, the leading angular minimization gives a diagonal direction and transverse difference length $h/g\to1$. The identity $h^2-g^2=R_cR_n\|e_c-e_n\|^2$ forces the two rolled unit directions to have the same limit as the difference direction. Thus the signed even offsets of the active non-real corners are $\pm\tau/2+o(x_0^4)$, also under independent rolls. The real-factor offsets are exactly $\pm\tau$. The geometric corner with the opposite axial sign contributes at most $-z+\tau$ beyond the horizontal sum. Active rows with zero axial coordinate have even offset at most $\tau/2+o(x_0^4)$. Both are below $z-\tau$ because $z_0>3\tau_0/2$. The running largest matching corner offset in each quadrant, followed by the minimum of these maxima, gives the displayed $m_J$ by the certified address table. The non-real row at 88 supplies the intermediate value in the stated orientation.
 
 The angular minimum with effective corner shift $z+m_J\tau$ is $\sqrt2 g+z+m_J\tau+o(x_0^4)$. The lower estimate uses $h\ge g$, and aligned rolls in a winning quadrant give the upper estimate. The short-prefix certificate forces the same leading triangular geometry along minimizing sequences for either radius. Applying the expansion on both sequences transfers the difference to the route infima. The replay checks the finite certificate and the direct traces on two exact-clock, exact-length model spans.
+
+## The leading matched-time primitive spectrum before zero 22 {#ou-rh-thin-native-primitive-early-prefix}
+
+Keep the thin RH endpoints, exact reset clock and constant-speed proper-time match. Let $t_*$ be the unique optimal four-leg length root and put $G=1/2-\sqrt{t_*(1-4t_*)}$. For the inversion-odd, forward raw, and paired raw panels, the optimized primitive radius divided by $x_0^2$ has the following limits.
+
+| Positive-zero prefix | Leading radius |
+|---|---:|
+| $1$ | $0$ |
+| $2$–$11$ | $G/\sqrt2=0.31778943047953\ldots$ |
+| $12$–$21$ | $G=0.44942212256298\ldots$ |
+| $22$ and later | $\sqrt2G=0.63557886095907\ldots$ |
+
+At index 1 one factor is a pure unit in the second transverse direction. Both its odd trace and its quadratic even trace vanish when the two rolled Spin vectors have zero second transverse coordinate. Thus the first-prefix collision radius is exactly zero, including both traversals.
+
+At 2 the two individual transverse rows imply $g\le\sqrt2E$, in units of $x_0^2$, for any radius coefficient $E$. In particular a competing coefficient at most $0.449422123/\sqrt2$ forces the normalized native cross norm $r=|A|/|D|^2$ above $1/20$, since $g=|1/2-R_n|$ with $R_n\le r$. At 12 the pure axial row and the two corners with opposite second signs imply $z\le E$ and $g^2\le E^2+z^2$. Indeed at fixed $z\le E$ the maximal transverse length is attained at transverse magnitudes $E,z$ after compatible roll signs. This follows from $|X-z|+|Y|\le E$ and $|X|,|Y|\le E$. To see that the same area floor applies, suppose first that $r\le1/4$ and write $R_n=\sqrt{r^2-z^2}$. Then
+$$
+g^2-z^2=1/4-R_n+2R_n^2-r^2\ge(1/2-r)^2,
+$$
+because the right-hand dependence on $R_n$ decreases over $[0,r]$. Thus $E\le0.449422123$ forces $r>1/20$ here as well. The case $r>1/4$ already satisfies the area floor.
+
+The area floor and matched length give the same seven-leg reduction as for the full panel. In the vanishing-cost sector $R_n,z\to0$, so the two tested prefixes cost at least $1/(2\sqrt2)$ and $1/2$, respectively. The one- and two-leg exclusions continue to use the exact length equation. The outward interval replay checks all $372$ remaining clock-conic representatives twice, with the horizontal-only constraint from 2 and the two-corner constraint from 12. In each case only the three four-leg minimizing classes survive at the displayed cutoffs. Their leading radial gap is $G$ and their leading axial gap is zero.
+
+For $2$ through $11$, opposite horizontal signs at equal magnitudes give the attainable leading radius $G/\sqrt2$. The row at 4 and the corner at 5 share the same horizontal sum, which vanishes there. At 12, using one transverse coordinate gives the attainable value $G$. Choosing the first transverse axis keeps that value through 21, including the doubled second-axis row at 13 and the remaining corners. Since raw and odd traces differ only in higher-order terms at these scales, the leading table holds in all three conventions. The replay checks twelve representative indices on two exact-clock, exact-length model spans.
+
+### The fourth-order raw spectrum before zero 22
+
+Let $z_0=k/4$, $\tau_0=1/4-t_*(1-4t_*)$, and $G_4=(0.74496165360548144264\ldots-z_0-\tau_0)/\sqrt2$. These are the axial gap, scalar-square gap, and optimized transverse-gap coefficients in units of $x_0^4$. More precisely the minimum transverse gap is $Gx_0^2+G_4x_0^4+o(x_0^4)$. For $2\le J\le21$ the optimized raw radius has fourth-order coefficient $a_JG_4+C_J$, where $a_J=1/\sqrt2$ through 11 and $a_J=1$ from 12 through 21. The table gives $C_J$.
+
+| Prefix | Paired | Forward, stated orientation | Forward, reversed ambient orientation |
+|---|---:|---:|---:|
+| $2$–$7$ | $0$ | $0$ | $0$ |
+| $8$–$9$ | $\tau_0/4$ | $0$ | $0$ |
+| $10$–$11$ | $\tau_0/2$ | $\tau_0/4$ | $\tau_0/4$ |
+| $12$–$15$ | $\tau_0$ | $\tau_0$ | $(\tau_0-z_0)/2$ |
+| $16$–$18$ | $\tau_0$ | $\tau_0$ | $0$ |
+| $19$–$21$ | $z_0+\tau_0$ | $z_0$ | $z_0$ |
+
+Consider a pair in one of the three leading optimal classes. Any sequence attaining an early-prefix minimum to leading order has $h/g\to1$, where $h$ is the length of its rolled transverse difference. For indices through 11 this follows from the two transverse rows and their diagonal minimum. From 12 onward it follows from the two corners and the axis minimum when $z/g\to0$. In either case the two rolled transverse directions converge to the same direction $e$. Thus all active even offsets can be evaluated in that direction, including for independently rolled routes. If a gate's quaternion factors are $(r,a),(s,b)$, its even term divided by $x_0^4$ tends to $2\tau_0[(a\cdot e)(b\cdot e)-rs]$. To form a forward offset, multiply the sum of this even coefficient and the signed axial odd contribution by the sign of the leading odd row. For a paired offset apply that sign only to the axial term and add the absolute even coefficient.
+
+For $2\le J\le11$, each leading active row is a single transverse coordinate in a diagonal direction. There are four allowed diagonals through 3, and the horizontal sum row at 4 leaves only the two opposite-sign diagonals. In each allowed quadrant take the largest signed offsets for the first and second coordinate. Their mean is the optimal correction in that quadrant, by balancing the two coordinates. Indeed a near-optimal roll has $h-g=O(x_0^4)$ and its angle differs from the diagonal by $O(x_0^2)$. Increasing $h$ only increases the leading transverse baseline at the correction scale. Aligned rolls and a common angular shift give the balancing upper bound.
+
+For $12\le J\le21$ the limiting direction lies on a transverse axis, and the second-axis doubled row at 13 leaves only the first axis thereafter. Near an optimal axis the two corners with opposite minor-coordinate signs force the minor coordinate to be $O(x_0^4)$. In fact they contribute at least the absolute major coordinate plus the absolute minor coordinate minus $O(x_0^4)$, while the major coordinate is $h-O(\mathrm{minor}^2/h)$. At the correction scale, orient each active row to have positive leading contribution. If $v$ is the signed minor coordinate divided by $x_0^4$, its correction has form $s v+b$ with $s\in\{-1,0,1\}$ and offset $b$ from the signed rule above. If $b_s$ is the largest offset of each slope, the minimum over $v$ of this maximum is
+$$
+\max\left(b_0,\frac{b_{-1}+b_1}{2}\right).
+$$
+The lower estimate uses $h\ge g$. Aligned rolls with this balancing minor coordinate attain the upper estimate. Taking the smallest correction among the allowed axis signs gives $C_J$.
+
+The archived address check supplies these maxima and minima by exact rational even factors and outward comparisons of $z_0,\tau_0$. The early-prefix leading certificate keeps all near-minimizers in the same three word classes. Their common minimum $g$ through order $x_0^4$ is achieved by the terminal-repeat geometry, so subtracting the common transverse baseline transfers each pair correction to the route infimum. The replay certifies the table and checks the direct forward and paired traces, including the zero-radius first row, for both orientations at two short spans.
