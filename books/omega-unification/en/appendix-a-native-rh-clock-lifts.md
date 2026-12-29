@@ -533,3 +533,71 @@ The transverse radii satisfy $R_n-R_c=g>0$ and the axial coordinates have size $
 
 For the raw panel the doubled axial row and the four signed real-factor corners give the exact lower bound $\max(2z,g+z+\tau)$, also for forward-only traces since the requisite signs occur by 118. Its decreasing and increasing branches meet precisely at $b_{
 m raw}$. To attain the bound at that root, align the transverse difference along a transverse coordinate axis. Here $g/z\to1$ and $g+\tau=z$. The doubled axes have zero even difference. Active real-factor corners contribute $g+z$ from the odd part and exactly $\tau$ from the even part. For all the other rows whose odd part is asymptotic to $2z$, the archived signed-axis enumeration bounds the limiting absolute even coefficient divided by $x_0^2g$ by $1/2$. This enumeration applies because the leading mean vector is on the chosen transverse axis and the axial-to-transverse difference ratio tends to one, with either axial sign. Thus those even contributions are strictly smaller than $\tau$ at sufficiently short spans. All remaining rows have a strict leading odd margin. This attains $2z$ for the full raw panel and for the 142-prefix. Without the even term the same argument at $g=z$ attains the exact odd minimum. The shorter-prefix bound from the previous section proves that 142 is the first full-strength prefix for both exact minima.
+
+## Sharp short-prefix radii {#ou-rh-thin-native-short-prime-prefix}
+
+In the explicit thin RH profile, keep signed endpoints and exact full-span clock. Register the common departure axis and permit a separate roll for each route. For a prefix of $J$ positive zeta zeros, minimize the common-report radius over the corresponding native route class. Divide by $x_0\beta$, where $2x_0$ is the direct endpoint chord and $\beta$ the source middle angle. The sharp leading coefficients below hold for forward raw traces, paired raw traces, and their inversion-odd panel. Put $k=k(2/3)=2.959338\ldots$.
+
+| Prefix $J$ | Primitive gate words | Three sampled arcs in a signed word orbit |
+|---|---:|---:|
+| $1$–$4$ | $0$ | $0$ |
+| $5$–$6$ | $k/8$ | $(k-1)/10$ |
+| $7$–$12$ | $k/4$ | $(k-1)/(4+2\sqrt2)$ |
+| $13$–$17$ | $k/4$ | $(k-1)/(4+\sqrt5)$ |
+| $18$ | $k/4$ | $(k-1)/(4+\sqrt2)$ |
+| $19$–$141$ | $k/4$ | $(k-1)/4$ |
+| $J\ge142$ | $k/2$ | $(k-1)/3$ |
+
+For the prefix through $J$, join each archived odd coefficient row to its negative. Write $K_J$ for the intersection of their unit half-spaces in $(X,Y,Z)$ coordinates. The odd radius is the gauge of this polytope at the weighted Spin difference. At $J=5$ the individual horizontal rows $(1,0,0)$, $(0,1,0)$ and the corner $(1,1,-1)$ span the three coordinates. From that index onward an $O(x_0\beta)$ raw radius forces the weighted difference to be $O(x_0\beta)$. In fact all exact-clock competitors have near-identity Spin of size $O(x_0^2)$. The even raw half-difference at each address is bounded by $O(x_0^2\|\Delta v\|)$, where $v$ is the Spin vector. The map $v\mapsto \sqrt{1-|v|^2}v$ has derivative uniformly close to the identity here. Thus the spanning rows control the weighted difference and the even terms can be absorbed in their norm estimate, including for forward traces. At the resulting scale the even contribution is $o(x_0\beta)$. If $J\le4$ all odd rows are horizontal. The balanced primitive route and the first sampled clock chart at stretch one both have $o(x_0\beta)$ transverse difference under aligning rolls, proving the zero coefficients.
+
+The following vertex data use positive zeros through 142. Cosine phase signs for the twelve primes through 37 are certified by outward intervals. Normalize each nonzero odd row up to sign. The rows that first occur after zero 5 and up to zero 22 are
+$$
+\begin{array}{c|rrrrrr}
+J&7&12&13&18&19&22\\\hline
+\text{row}&(0,0,1)&(1,-1,-1)&(0,2,0)&(1,1,1)&(1,-1,1)&(2,0,0).
+\end{array}
+$$
+The additional rows before 142 occur at 33, 55, 60 and 110. At 142 the row is $(0,0,2)$. On the bounded polytopes for $J\ge5$, set
+$$
+U_J=\max|Z|,\qquad V_J=\max\sqrt{X^2+Y^2},\qquad
+M_J=\max\left(\sqrt{X^2+Y^2}+2|Z|\right).
+$$
+These convex functions have maxima at vertices. Intersect each triple of independent signed row planes and retain intersections satisfying every signed inequality. Exact rational vertex enumeration and radical comparison give the following maxima. A row persists until the next change below.
+
+| First index | $U_J$ | $V_J$ | $M_J$ |
+|---|---:|---:|---:|
+| $5$ | $2$ | $\sqrt2$ | $5$ |
+| $7$ | $1$ | $\sqrt2$ | $2+\sqrt2$ |
+| $13$ | $1$ | $\sqrt5/2$ | $2+\sqrt5/2$ |
+| $18$ | $1$ | $\sqrt5/2$ | $2+\sqrt2/2$ |
+| $19$ | $1$ | $1$ | $2$ |
+| $22$ | $1$ | $\sqrt2/2$ | $2$ |
+| $142$ | $1/2$ | $\sqrt2/2$ | $3/2$ |
+
+For larger prefixes, the first 142 rows already impose the full odd norm. Its bound on the even error gives the same limiting optimal value for every such prefix.
+
+For primitive words, $O(x_0\beta)$ radius implies leading registered Spin agreement, so the arbitrary-word exhaustion leaves two letters. The normalized axial difference has absolute value $k/4+o(1)$ because a two-letter fan triangle has zero axial Spin. Thus the radius coefficient is at least $k/(4U_J)$. The balanced two-letter lift has transverse radial disagreement $o(x_0\beta)$. The two transverse radii are both asymptotic to $x_0^2/2$, so independent rolls can realize any prescribed leading difference vector of size $O(x_0\beta)$ in the transverse plane. This follows directly from the interval of possible difference lengths, from the absolute difference of the radii to their sum, and common rotation of the difference. Scaling a vertex attaining $U_J$ gives the matching upper bound.
+
+For a sampled route the shape classification again applies at $O(x_0\beta)$ radius. In the first middle-collapse chart let $b$ be the signed middle stretch. In normalized units its minimal transverse difference is $g=|b-1|/2+o(1)$, and its axial difference has absolute value $z\ge ||b|-k|/4+o(1)$, with equality at matching axial sign. For the full difference vector let $h=\sqrt{X^2+Y^2}\ge g+o(1)$. The triangle inequality gives $h+2|Z|\ge (k-1)/2+o(1)$ for either sign of $b$. Hence the gauge coefficient is at least $(k-1)/(2M_J)$. For an attaining vertex $(X_*,Y_*,Z_*)$, multiply it by $C=(k-1)/(2M_J)$ and put $h=C\sqrt{X_*^2+Y_*^2}$. Choose $b=1+2h$, which lies in $[1,k]$ and gives $(k-b)/4=C|Z_*|$. The exact-clock branch with that $b$ and matching axial sign realizes those two differences with aligning rolls. The common azimuth makes the transverse coordinates equal to the scaled vertex to leading order. Central symmetry allows the vertex sign required by the axial coordinate. This attains the lower bound with the raw even terms included.
+
+The second middle and second outer charts have $h\ge1/2+o(1)$ and coefficient at least $1/(2V_J)$. In the table $M_J>(k-1)V_J$ at every index, so those charts have strictly larger coefficient. The first outer chart has transverse difference on a larger scale. This proves the sharp minimum for each archived prefix.
+
+### Full-rank prefixes at matched constant-speed proper time
+
+Now require the same proper time at the same fixed ultrastatic arrival time, traversing each route at constant induced body arclength speed. For primitive words the radius of any prefix $J\ge5$ is bounded below by a positive multiple of $x_0^2$ on all feasible words, since the spanning rows would otherwise force the excluded leading registered Spin match. For sampled routes the following are the sharp coefficients in units $x_0\beta$. Here $b_-$ is the smaller length-matching root in the first middle-collapse chart, and $z_m=(k-b_-)/4$, $z_o=(k-\sqrt{k^2-1})/4$.
+
+| Prefix $J$ | Sampled coefficient at matched proper time |
+|---|---:|
+| $5$–$6$ | $z_m/2$ |
+| $7$–$11$ | $1/(2\sqrt2)$ |
+| $12$–$18$ | $\sqrt{1/4-z_o^2}$ |
+| $19$–$21$ | $1/2+z_o$ |
+| $J\ge22$ | $z_o+\sqrt{1/2-z_o^2}$ |
+
+The clock and equal-length expansions leave the two first middle-collapse roots and the second outer-collapse chart. In the lower middle root the transverse minimum is $g_m=(1-b_-)/2$ and the smallest axial discrepancy is $z_m$. In the other middle root the transverse minimum exceeds two. The outer chart has transverse minimum $1/2$ and smallest axial discrepancy $z_o$. The two length roots in the middle chart also lift at fixed exact clock. For each of their neighborhoods the exact length difference divided by $\mu\beta$ converges uniformly to the signed length function $f_1(b)$ from the proper-time calculation, with each root simple. Taking an oriented endpoint registration continuously in $b$, a fixed small sign bracket produces an exact length solution with the stated limit. The outer lift was constructed above. Thus the required geometries exist before choosing independent observation rolls.
+
+At $J=5$ the rows $X+Y$ and $X+Y-Z$ give radius at least $|Z|/2$. For the smaller middle root the choice $(X,Y,Z)=(z_m/2,0,z_m)$ attains it since $z_m/2>g_m$. Achieve this difference by independent rolls. The larger middle root has higher transverse cost by the vertex table, and the outer chart costs at least $1/(2\sqrt2)>z_m/2$. At $J=7$ the pure axial row excludes the smaller middle chart from any coefficient below $z_m$. The outer chart achieves $1/(2\sqrt2)$ at opposite horizontal coordinates of that magnitude and $|Z|=z_o$. The horizontal bound $V_J=\sqrt2$ proves optimality through 11.
+
+From index 12, the two corners with a common sign on $X,Z$ and opposite signs on $Y$ require $|X-z_o|+|Y|\le E$ for the smallest signed outer axial gap, after simultaneous sign reversal when necessary. The bounds $|X|,|Y|\le E$ and $E\ge z_o$ imply $X^2+Y^2\le E^2+z_o^2$. To see this, maximize on the upper envelope $|Y|=E-|X-z_o|$ for $z_o-E\le X\le E$. The squared norm is convex on each of the two linear pieces, so only their endpoints are needed. The point $(E,-z_o,z_o)$ attains the lower bound $E=\sqrt{1/4-z_o^2}$ and satisfies the new rows at 13 and 18. The opposite axial sign of the outer lift gives axial magnitude $(k+\sqrt{k^2-1})/4$ and is excluded by the pure axial row. The lower middle root still costs at least $z_m$ and the upper root remains more expensive.
+
+At index 19 all four corners impose $|X|+|Y|+|Z|\le E$. The outer chart attains $1/2+z_o$ by horizontal axis alignment. The lower middle root costs at least $g_m+z_m$, which is larger. Index 22 adds the remaining doubled horizontal row, so its sharp angular minimum on the outer chart is $z_o+\sqrt{1/2-z_o^2}$. This follows by making the larger doubled horizontal term equal to the corner bound. The later rows lie below this optimum on the attaining direction. The axial doubled row at 142 has value $2z_o$ there, and the lower middle root still has strictly larger corner bound. Each comparison uses the isolated intervals for the two length roots. The even terms are negligible at these bounded coefficients, so the same table holds for both raw conventions.
