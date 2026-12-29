@@ -33173,6 +33173,14 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/OrthogonalTransport.round_orthogonal_arc_transport": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/OrthogonalTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.StrictReunion.round_orthogonal_arc_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:66377ab12ec4cc65c0ac981e180f126a57247a036b2c3502369826a953e815a9",
+      "line": 102,
+      "signature": "theorem round_orthogonal_arc_transport {p q v : Q} (hp : Quaternion.normSq p = 1) (hq : Quaternion.normSq q = 1) (hpq : pairing p q = 0) (hvp : pairing p v = 0) : roundArc p q 0 = p ∧ roundArc p q (Real.pi/2) = q ∧ parallelField p q v 0 = v ∧ parallelField p q v (Real.pi/2) = arcEnd p q v ∧ ∀ t : ℝ, Quaternion.normSq (roundArc p q t) = 1 ∧ pairing (roundArc p q t) (parallelField p q v t) = 0 ∧ HasDerivAt (parallelField p q v) (-(pairing q v) • roundArc p q t) t"
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -39806,6 +39814,14 @@
       "line": 378,
       "signature": "theorem hellinger_minimum [Nonempty ι] (p : Matrix ι ι ℝ) (hp : ∀ i j, 0 ≤ p i j) (total : ∑ i, ∑ j, p i j = 1) : ∃ (M : Matrix ι ι ℂ) (lift : PhaseLift (symmetricRoots p) M) (Y : Matrix ι ι ℂ), Density Y ∧ hellingerSq p (physicalReadout Y) = 1 - ‖hermPosPart lift.1‖ ∧ (∀ Z : Matrix ι ι ℂ, Density Z → hellingerSq p (physicalReadout Y) ≤ hellingerSq p (physicalReadout Z)) ∧ ∀ (N : Matrix ι ι ℂ) (other : PhaseLift (symmetricRoots p) N), ‖hermPosPart other.1‖ ≤ ‖hermPosPart lift.1‖"
     },
+    "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge.gauge_on_forest_edges": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.PhaseGauge.gauge_on_forest_edges",
+      "kind": "theorem",
+      "statement_id": "sha256:78e402cb2b4519a4fded68e2a15b7a5b83f5cdacdb53689512dafe97dc54bad9",
+      "line": 51,
+      "signature": "theorem gauge_on_forest_edges (parent : ι → Option ι) (height : ι → ℕ) (decreases : ∀ i j, parent i = some j → height j < height i) (M : Matrix ι ι ℂ) : ∃ u : ι → ℂ, (∀ i, ‖u i‖ = 1) ∧ ∀ i j, parent i = some j → u j * M j i * conj (u i) = (‖M j i‖ : ℂ)"
+    },
     "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge.phase_forest_reduction": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.PhaseGauge.phase_forest_reduction",
@@ -44019,6 +44035,19 @@
       "statement_id": "sha256:2da31a677732ce46ae4f6425bca4a57effb6404bc245e4c6a38a7e340ce40dcb",
       "line": 222,
       "signature": "theorem sideLawAfterMore_by_axis (n : ℕ) (s : Side) : sideLawAfterMore n s = if isAxisClass s then zeroResidueMass (n+1) / 4 else (1-zeroResidueMass (n+1))/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformSideLaw.sideLawAfterMore_formula": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformSideLaw",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.UniformSideLaw.sideLawAfterMore_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:2da31a677732ce46ae4f6425bca4a57effb6404bc245e4c6a38a7e340ce40dcb",
+      "line": 195,
+      "signature": "theorem sideLawAfterMore_formula (n : ℕ) (s : Side) : sideLawAfterMore n s = residueWeight (zeroResidueMass (n+1)) (rotationResidue s)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
