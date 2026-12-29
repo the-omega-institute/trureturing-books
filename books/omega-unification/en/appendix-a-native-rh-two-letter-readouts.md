@@ -151,3 +151,65 @@ $$
 \gamma_{\rm raw}=P_3(y_*(-v_*),-v_*)-w'(-v_*)v_1.
 $$
 The replay evaluates exact two-letter lengths at the geometry endpoint and the corrected crossover mounting. It matches the latter length with a four-letter primitive at the same signed clock and checks both raw radii at two positive spans.
+
+## Exact zero prefixes at finite two-letter phase {#ou-rh-thin-native-primitive-two-letter-layer-prefix}
+
+Keep $s=x_0^2$, $\kappa=0.04$, $\sigma=\sigma_0$, and $\lambda=\lambda_2+\ell s$ from the [two-letter layer](#ou-rh-thin-native-primitive-two-letter-finite-boundary). Fix $w(0)<\ell<\ell_{\rm raw}$. For sufficiently small positive $s$, the first complete-strength positive-zero prefix is **446** for paired traces and **730** for forward traces in either ambient orientation. The minimum sizes of fixed address sets are respectively **six** and **ten**. These sizes are attained by
+$$
+\{13,22,48,82,88,446\},\qquad
+\{13,22,48,56,82,88,286,287,446,730\}.
+$$
+Here the full comparison is against the gate table from all pairs of the 23 distinct two-trigram quaternion factors. The ordering of addresses comes from the positive zeros, assuming RH as in the preceding sections.
+
+### Exact corner types
+
+Use detector coordinates $x,y,z$, with $z$ axial. Write $\rho$ for a corner's odd row. If the integer factor numerators at denominator four are $(a,L)$ and $(b,R)$, every non-real corner satisfies $L=-b\rho$, $R=-a\rho$ and $|ab|=4$. For Spin scalar $w_i$ and vector $v_i$, put $P_i=\rho\cdot v_i$ and $\tau=w_n^2-w_c^2$, where $c,n$ denote target and native. Expanding the two products gives the exact even half-difference
+$$
+\frac{ab}{8}(P_c^2-P_n^2-\tau).
+$$
+An odd row and its negative select the same detector quadrant. In that quadrant the first two entries of $(\rho_x\rho_y,\rho_x\rho_z,\rho_x ab/4)$ determine the direction of the row up to its overall sign, and the last entry determines the reinforcing sign in the forward readout. Thus equal signatures give equal active-corner readings at finite span. Pairing both traversals drops the last sign because it takes the absolute even part. The first occurrences are
+
+| First two signs | Last sign $-1$ | Last sign $+1$ |
+| --- | ---: | ---: |
+| $(-1,-1)$ | 82 | 286 |
+| $(-1,+1)$ | 730 | 446 |
+| $(+1,-1)$ | 88 | 287 |
+| $(+1,+1)$ | 56 | 48 |
+
+The doubled transverse axes first occur at 22 and 13. The replay checks all gate factors and encloses the prime-phase cosine signs at every zero through the last first occurrence.
+
+### Balancing at a common roll
+
+Let $h$ be the transverse difference magnitude for the weighted Spin vectors $w_i v_i$, and $z$ their absolute axial gap. For a two-letter mounting near the limiting optimum, $h/s\to h_0=\sin(|\phi|/2)>0$ and $z/s^2\to z_0=k/4$, where $\phi$ is the limiting physical phase. In coordinates parallel and perpendicular to the transverse difference, the common perpendicular component is $p=s p_0+o(s)$ with $|p_0|=\cos(\phi/2)/2$. The scalar gap is $\tau=\tau_3s^3+O(s^4)$ with $\tau_3=\kappa/4$. The two-letter layer gives $h_0<0.45$ throughout the stated interval.
+
+Away from the transverse diagonals the larger doubled coordinate has a strict leading excess. Near a diagonal let $\theta\in[0,\pi/4]$ measure the angle from the larger coordinate and put $X=h(\cos\theta-\sin\theta)/s^2$. With either choice of the larger coordinate, the odd corner baseline is $h(\cos\theta+\sin\theta)+z$. In the signed even term, the difference of the squares of the parallel components contributes $2\tau$ before the subtraction of $\tau$. The axial cross term contributes $\sqrt2 z_0 h_0s^3$ and the perpendicular cross term contributes $\pm2\sqrt2 |p_0|X s^3$. These follow by using the projections $(\cos\theta+\sin\theta)L_i\pm(\cos\theta-\sin\theta)p+Z_i$ for the weighted Spin, with $L_c-L_n=h$, $Z_n=0$, and $Z_c=z$ after orienting the row. Dividing by $w_i=1+O(s^2)$ changes the squared difference only at order $s^4$. At bounded $X$ the resulting even coefficient, up to the sign from the gate, is $B\pm D X$, where
+$$
+B=\tau_3/2+z_0 h_0/\sqrt2,\qquad D=\sqrt2|p_0|.
+$$
+Real corners have even magnitude $\tau$. Other rows have strict slack near the balance. Rows with both transverse coefficients matching but no axial contribution have leading even magnitude at most $s^2/2$: the two leading transverse vectors have equal length $s/2$, and the eigenvalue range of the symmetric form $(lr^T+rl^T)/2$ for the transverse factor vectors $l,r$ is at most $\|l\|\|r\|\le1$. The matching axial corner adds $z_0s^2$ with $z_0>1/2$. The opposite axial sign loses $2z$ in the odd term. All remaining unmatched rows have a strict transverse deficit or are the smaller doubled axis.
+
+The balances of the larger doubled axis with the corner envelope have $X\to z_0$. The minus choice has $B-Dz_0<-\tau_3$ and smaller absolute even coefficient than the plus choice, since $B>0$. To check minimization over the whole diagonal side of the balance, subtract $\sqrt2 h+z$ and divide by $s^3$. The available corners give the limiting lower functions
+$$
+-\frac{X^2}{2\sqrt2 h_0}+|B\pm D X|,\qquad 0\le X\le z_0.
+$$
+These are concave on each interval of constant sign. At the minus kink $X_*=B/D$ the minus value is strictly above its value at $z_0$, because
+$$
+\frac{z_0+X_*}{2\sqrt2 h_0}>D.
+$$
+Indeed $X_*\ge z_0 h_0/(2|p_0|)$ and $z_0>2h_0(1-h_0^2)$, which imply the inequality after substituting $2|p_0|=\sqrt{1-h_0^2}$. The value at $0$ is higher still. The plus branch has its minimum at an endpoint and both endpoint values exceed the minus balance. On the other side of the balance the larger doubled coordinate increases. Locally the corner envelope decreases with increasing $X$ at the winning balance because $z_0/(\sqrt2 h_0)>D$. The inequalities are strict, and the active row functions are analytic near the winning balance. The local crossing therefore gives the exact minimum for sufficiently small spans. The full table and each stated set have the same active functions there, and the same lower comparison over all rolls.
+
+### Longer words with the selected addresses
+
+Both sets contain the doubled transverse axes and all four leading corner directions. For a candidate with absolute axial gap $z$ and transverse radial gap $g$ in the units of the [leading word search](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-seven-leg-global), a leading bound $e$ on either selected panel requires
+$$
+z+g\le e,\qquad g^2\le (e/2)^2+(e/2-z)^2.
+$$
+Indeed if $U,V$ are the transverse coordinate magnitudes, then $U,V\le e/2$, $U+V\le e-z$, and $g^2\le U^2+V^2$. For $z\le e/2$ the greatest allowed squared sum is $(e/2)^2+(e/2-z)^2$. For $z\ge e/2$ it is at most $(e-z)^2$, which satisfies the same bound. The transverse axes still give the vanishing-cost bound $1/\sqrt2$ and the lower area bound used in the [seven-leg reduction](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-seven-leg-bound). The replay reapplies the exact clock-conic subdivision with the two displayed inequalities, without using the doubled axial row. At $e=0.635578861$ it leaves only the three four-letter classes from the [full leading search](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-seven-leg-minimum). In those classes the normalized length root gives the same transverse radial gap and zero leading axial coordinate, so the doubled transverse axes give the same leading minimum.
+
+At the fixed $\ell$ the two-letter leading coefficient is strictly smaller. Both address sets force optimizing two-letter mountings to the minimum phase magnitude. The fixed-mounting equality holds uniformly in a neighborhood of that magnitude, so it also holds after optimizing the exact length-matched paths.
+
+### Necessity of every type
+
+If a doubled transverse axis is absent, use it as the larger coordinate at a winning balance and roll slightly toward it. The active corner decreases and the smaller doubled axis has strict slack. If a paired corner type is absent, use its quadrant. If one forward sign is absent in a quadrant, use the axis choice for which the other sign has negative signed even contribution at the full radius. The retained corner bounds there are strictly below the full value because $|B-Dz_0|>\tau_3$. Moving slightly toward the diagonal then reduces the larger doubled reading as well. All these changes use a common detector roll and preserve the physical mounting, length and clock. Hence each missing type causes a strict loss even if all other gate types are present. The first-occurrence table and the two doubled axes give the stated minimum sizes and prefix endpoints.
+
+The finite-span replay takes $\ell=0$, solves the matched length at $x_0=2^{-8}$, and compares the full table, the selected sets and the first complete prefixes. It checks strict loss for the previous prefixes and for deleting each entire required type from the full table, in all three readout conventions.
