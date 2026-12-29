@@ -456,3 +456,51 @@ $$
 d_J=\frac{(1-m)\sqrt2\,U(M_D-M_T)-I_J A_{88}(|y_D|-|y_T|)}{q}.
 $$
 Outward arithmetic encloses the first value in $(0.037828958872,0.037828958875)$ and the intermediate value in $(-0.99285649785,-0.99285649783)$. Direct replay solves both exact matched-length equations at the same tilt $\sigma_0+\eta s$, the known approximation to $\sigma_F$, and measures the differences of the archived forward losses. The $O(s^2)$ approximation in tilt affects these coefficient measurements only beyond the order being tested.
+
+## Absolute fourth-order tilt displacement of the full shared-roll switch {#ou-rh-thin-native-primitive-common-roll-full-switch}
+
+Keep the symmetric continuous target, exact reset clock, exact matched proper time, and one shared detector roll. With $s=x_0^2$, the full-panel switch has the expansion
+$$
+\sigma_F(x_0)=\sigma_0+\eta_1 s+\eta_2 s^2+O(s^3),
+\qquad -18708.92536424166<\eta_2<-18708.92536424163 .
+$$
+Here $\sigma_0=15.05074633486828\ldots$ and $\eta_1=-277.41311099707857\ldots$ are the [preceding terms](#ou-rh-thin-native-primitive-common-roll-sixth). In the first and intermediate incomplete forward plateaus, the [relative displacements](#ou-rh-thin-native-primitive-common-roll-prefix-switch) give absolute $s^2$ coefficients $-18708.88753528277171\ldots$ and $-18709.91822073948512\ldots$.
+
+### Lengths through the seventh order in span
+
+Evaluate both physical mountings at $\sigma=\sigma_0+\eta_1s$ with azimuth $\phi_i=y_i s$, where $y_i$ is the leading optimal phase of branch $i=T,D$. The exact optimizer differs by $O(s^2)$ in phase. The radius has angular Hessian of order $s$ and is stationary at the optimizer, so fixing this leading phase changes the optimized value by $O(s^5)$ and preserves the coefficient of $s^4$.
+
+For a normalized squared chord $w$, the normalized angle square is
+$$
+\frac{\theta^2}{s}=4w+\frac43 sw^2+\frac{32}{45}s^2w^3+\frac{16}{35}s^3w^4+O(s^4).
+$$
+Use the sine-interpolation inverse-Gauss length formula of the [fixed-chord calculation](#ou-rh-thin-native-primitive-slack-switch-finite). Expanding its normalized integrand through $s^3$ gives polynomial coefficients of degree at most six in the arc parameter. The coefficient of $s^j$ in the normalized height has degree at most $2j+1$, its derivative degree at most $2j$, and the leading squared integrand is constant and positive. The closed seven-node rule on $0,1/6,\ldots,1$ with weights $(41,216,27,272,27,216,41)/840$ integrates the relevant coefficients exactly.
+
+For the split path, retain the signed transverse projections from the quartic chart. Its normalized chord between the off-plane midpoints is $1-r-2a$, with $a=1-t-d$. The reflected transverse height contribution after the physical rotation is
+$$
+\sigma s\big(P_{\rm normal}\cos\phi_D-P_{\rm radial}\sin\phi_D\big).
+$$
+The surviving midpoint contribution is $-\sigma s P_M\sin\phi_D$. The corresponding terminal midpoint uses the same formula with its terminal phase. Only the first two derivatives of $r(s)$ enter the normalized length through $s^3$, since the projected transverse heights carry the factor $s$. Successive coefficients of the simple split quartic determine those derivatives.
+
+Only the first two nonconstant terms of the target length divided by $x_0$ are needed. The outer overlaps are equal, and exact clock gives their square as $(1-2s)/(1-k^2s^3/2)$. The target outer normalized chord is therefore $1/2+s/4+(1/4-k^2/8)s^2+O(s^3)$. With $\chi=\sqrt{1-\sigma^2s^2}$, its two normalized interior heights through $s^2$ are $\chi(1-s/2-5s^2/8)\pm\sigma k s^2/2$. The central arc contributes $k\mu s-ks^2/4+O(s^3)$ to normalized length, where $\mu=1/\sqrt2-1/2$. Apply the arc integration to the two outer chords to obtain the target coefficients.
+
+### Chord displacements and the full radius
+
+Let $F_i(s,t)$ be the normalized length with the above tilt and phase, suppressing those two fixed arguments, and let $L_0(t)$ be its common leading term. Put $\lambda=L_0'(t_*)$. The terminal length equation determines $t_T=t_*+\zeta s+\xi s^2+O(s^3)$. Write $d_j$ for the coefficient of $s^j$ in $F_D(s,t_T)-F_T(s,t_T)$. The unknown cubic coefficient of $t_T$ drops out, because both lengths have the same leading function $L_0(t)$.
+
+The true chord difference has the expansion $t_D-t_T=\delta_2s^2+\delta_3s^3+O(s^4)$, with
+$$
+\delta_2=-d_2/\lambda,\qquad
+\delta_3=-(d_3+\lambda_1\delta_2)/\lambda ,
+$$
+where $\lambda_1$ is the coefficient of $s$ in $\partial_tF_D(s,t_T)$. For the planar terminal cubic $J_T(t)$ and the leading switch function $\sigma_0(t)=G(t)/B(t)$, one has $\lambda_1=L_0''(t_*)\zeta+J_T'(t_*)+B(t_*)\sigma_0'(t_*)$. This follows by differentiating the aligned split-minus-terminal cubic $G(t)-\sigma B(t)$ at $\sigma_0(t_*)$.
+
+For a surviving native triangle let $p,q,c$ denote its three overlaps, $G_3$ its Gram matrix, and $S=1+p+q+c$. Its spherical triangle transport gives the exact squared Spin-vector length $v^2=\det G_3/(S^2+\det G_3)$. This is the half-angle identity $\tan(\Omega/2)=\sqrt{\det G_3}/S$ for its spherical excess. The normalized weighted transverse radius is $N=\sqrt{v^2(1-v^2)}/s$. For $p=1-2st$, $q=1-2sd$, and $c=1-2s$, compute $\det G_3/s^2$ directly as $16t(1-s)(1-st)-4(1+t-d-2st)^2$.
+
+Write $D_2,D_3$ for the coefficients of $s^2,s^3$ in $N_D-N_T$. The target normalized weighted transverse radius is $C=1/2+s/2+O(s^2)$, and both native radii have the same constant and linear coefficients. Let $K_1$ be the coefficient of $s$ in $CN_T/[2(C-N_T)]$. Expanding the transverse separation gives the cubic coefficient of $(h_D-h_T)/s$ as $-D_3+K_1(y_D^2-y_T^2)$. The preceding switch coefficient cancels the quadratic separation coefficient. Target terms in the difference of scalar-square gaps cancel, and the coefficient of $s^3$ in $(\tau_D-\tau_T)/s$ is $-2UD_2$.
+
+In the full balanced radius $z+\tau+\sqrt{2h^2-(z+\tau)^2}$, the common axial term cancels and the derivatives in $h,z+\tau$ tend to $\sqrt2,1$. The eighth-order coefficient of the split-minus-terminal radius at the truncated switch is therefore
+$$
+C_8=\sqrt2[-D_3+K_1(y_D^2-y_T^2)]-2UD_2 .
+$$
+Dividing by the positive fourth-order switch-slope magnitude yields $\eta_2$. The replay encloses each coefficient and directly solves the two exact matched-length equations at a common truncated tilt on two positive spans.
