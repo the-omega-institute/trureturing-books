@@ -2,7 +2,13 @@
 
 ## 原生六循环的实与有理正交修复界 {#native-fractran-six-rational-repair}
 
-**MODEL / ARGUED / CERT.** 记 $[a,b]\,(q)=aq\overline b$。取 $u=(1+i+j+k)/2$、$v=(1+i+j-k)/2$，地址 $30030,6006$ 依次执行 $[u,u]$、$[v,u]$，合成为 $X=[i,u^2]$。组合商保留左因子模共同符号和右因子模 $Q_8$，$X$ 的商像阶为六。八个提升为 $[i,u^2r]$，$r\in Q_8$，六次方均为 $-I$。因为 $u^2r$ 是实部 $\pm1/2$ 的半单位，其六次方为一，而 $i^6=-1$。带符号的第六次迭代给出原有的循环提升障碍。 [正交门路径](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
+记 $[a,b]\,(q)=aq\overline b$、$u=(1+i+j+k)/2$、$v=(1+i+j-k)/2$、$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。
+
+::: {.theorem #thm-ou-native-six-cycle-signed-obstruction title="带符号原生六循环在八轴提升族中没有乘法提升" lean="D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.native_word D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.sixth_iterate D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.no_cyclic_section"}
+在整个有理四元数空间上，复合 $[v,u]\circ[u,u]$ 等于 $[i,u^2]$。任取 $r\in Q_8$，令 $X_r=[i,u^2r]$，则对每个有理四元数 $q$ 均有 $X_r^6(q)=-q$。不存在从六阶加法循环群到该空间自映射的保恒等元乘法映射，使生成元映为任一 $X_r$。
+:::
+
+**MODEL / ARGUED / CERT.** 地址 $30030,6006$ 依次实现上述两个半单位作用。组合商保留左因子模共同符号和右因子模 $Q_8$。$[i,u^2]$ 的商像阶为六，八个提升正是上述 $X_r$。障碍在于六步后的乘法符号为 $-1$，因为 $i^6=-1$，而半单位 $u^2r$ 的六次方均为一。有理作用恒等式也由线性性推广到实输入。[正交门路径](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
 
 固定任一提升 $X$，给定六个界 $0\le e_j\le2$，令 $\alpha_j=2\arcsin(e_j/2)$。寻找保向正交算子 $T_j$，使有序乘积 $T_6\cdots T_1=I$，且带符号算子误差 $\|T_j-X\|_{\mathrm{op}}\le e_j$。
 

@@ -2,7 +2,13 @@
 
 ## Sharp real and rational repair of a native six-cycle {#native-fractran-six-rational-repair}
 
-**MODEL / ARGUED / CERT.** Write $[a,b]\,(q)=aq\overline b$. For $u=(1+i+j+k)/2$ and $v=(1+i+j-k)/2$, the addresses $30030,6006$ act in that order as $[u,u]$ then $[v,u]$, giving $X=[i,u^2]$. The composition quotient sends $[a,b]$ to the left unit modulo sign and the right unit modulo $Q_8$. The quotient image of $X$ has order six. Its eight lifts are $[i,u^2r]$, $r\in Q_8$, all with sixth power $-I$. Indeed $u^2r$ is a half-unit with real part $\pm1/2$, hence its sixth power is one, while $i^6=-1$. The signed sixth iterate gives the original obstruction to lifting the quotient cycle. [Orthogonal gate paths](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
+Write $[a,b]\,(q)=aq\overline b$, $u=(1+i+j+k)/2$, $v=(1+i+j-k)/2$, and $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$.
+
+::: {.theorem #thm-ou-native-six-cycle-signed-obstruction title="The signed native six-cycle has no multiplicative lift in the eight-axis family" lean="D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.native_word D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.sixth_iterate D5/S3/Quantum/AURICOmega/NativeCyclicSpinObstruction.no_cyclic_section"}
+On the whole rational quaternion space the composition $[v,u]\circ[u,u]$ is $[i,u^2]$. Every $X_r=[i,u^2r]$ with $r\in Q_8$ satisfies $X_r^6(q)=-q$ for every rational quaternion $q$. No multiplicative map from the additive cyclic group of order six to the endomaps of this space can preserve the identity and send the generator to any $X_r$.
+:::
+
+**MODEL / ARGUED / CERT.** The addresses $30030,6006$ realize the two half-unit actions in this order. The composition quotient sends $[a,b]$ to the left unit modulo sign and the right unit modulo $Q_8$. The quotient image of $[i,u^2]$ has order six; its eight lifts are the $X_r$ above. The obstruction is multiplication by $-1$ after six steps, since $i^6=-1$ while each half-unit $u^2r$ has sixth power one. The rational action identity also holds for real inputs by linearity. [Orthogonal gate paths](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
 
 Fix any one of these lifts $X$ and six bounds $0\le e_j\le2$. Put $\alpha_j=2\arcsin(e_j/2)$. We seek orientation-preserving orthogonal operators $T_j$ with ordered product $T_6\cdots T_1=I$ and signed operator errors $\|T_j-X\|_{\mathrm{op}}\le e_j$.
 
