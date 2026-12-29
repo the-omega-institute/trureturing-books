@@ -488,6 +488,10 @@ $$
 三类质量可独立改变两个实参数，所以核的维数为 $189-2=187$。轨道质量确定整个掩码相位的分布，使用同一制备的后续相位查询也服从这一定律。
 :::
 
+::: {.theorem #thm-ou-shared-quarter-mask-contrast title="四阶以内共用四分之一圈掩码的对比" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.pairedMoment_eq,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.maskedMoment_eq,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.averageContrast_eq"}
+当 $|z|=1$、$0\le a,b\le4$ 时，对 $k=0,1,2,3$ 平均 $(i^kz)^a\overline{(i^kz)^b}$，在 $a=b$ 时得 $1$，在 $(4,0)$ 时得 $z^4$，在 $(0,4)$ 时得 $\overline{z^4}$，其余为零。设概率测度 $\mu,\nu$ 几乎处处支撑在 $|z|=1$ 上，记 $\Delta=\int z^4\,d\nu-\int z^4\,d\mu$。对任意复系数 $r_{ab}$，这些配对单项式加权和的平均对比中 $\nu$ 减去 $\mu$ 的差为 $\Delta r_{40}+\bar\Delta r_{04}$。
+:::
+
 这个例子给出“同一切片”的一个可操作含义。两张角向联合表可以对应不同的路径相关性，却对指定仪器的每一种相位观测给出完全相同的概率。在这个模型中，精确算术已经保留了这种不可区分性。
 
 <a id="ou-angular-cyclic-views"></a>

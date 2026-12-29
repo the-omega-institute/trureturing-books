@@ -34153,6 +34153,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.averageContrast_eq": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.QuarticPhaseMask.averageContrast_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:9d4ed5ff060d8e4f58ffab1128942e7717b35ee3f6705ebd32359f818391d63f",
+      "line": 165,
+      "signature": "theorem averageContrast_eq (μ ν : Measure ℂ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (uμ : ∀ᵐ z ∂μ, ‖z‖=1) (uν : ∀ᵐ z ∂ν, ‖z‖=1) (r : Fin 5 → Fin 5 → ℂ) : averageContrast μ ν r = (fourthMoment ν - fourthMoment μ) * r 4 0 + conj (fourthMoment ν - fourthMoment μ) * r 0 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.maskedMoment_eq": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.QuarticPhaseMask.maskedMoment_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:9d4ed5ff060d8e4f58ffab1128942e7717b35ee3f6705ebd32359f818391d63f",
+      "line": 145,
+      "signature": "theorem maskedMoment_eq (μ : Measure ℂ) [IsProbabilityMeasure μ] (unit : ∀ᵐ z ∂μ, ‖z‖ = 1) (a b : Fin 5) : maskedMoment μ a b = if a = b then 1 else if a = 4 ∧ b = 0 then fourthMoment μ else if a = 0 ∧ b = 4 then conj (fourthMoment μ) else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.pairedMoment_eq": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.QuarticPhaseMask.pairedMoment_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:9d4ed5ff060d8e4f58ffab1128942e7717b35ee3f6705ebd32359f818391d63f",
+      "line": 117,
+      "signature": "theorem pairedMoment_eq (a b : Fin 5) (z : ℂ) (unit : ‖z‖ = 1) : pairedMoment a b z = if a = b then 1 else if a = 4 ∧ b = 0 then z^4 else if a = 0 ∧ b = 4 then conj (z^4) else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.anchored_contrast_closed": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastCapacity.anchored_contrast_closed",
@@ -44067,6 +44106,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords.uniform_bilateral_word_expectation": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.UniformSideLaw.uniform_bilateral_word_expectation",
+      "kind": "theorem",
+      "statement_id": "sha256:8eff8b3b7289c7afaf8b720d1fafe8ab3ff50d69a86524c2a1f6caf0899a8db5",
+      "line": 136,
+      "signature": "theorem uniform_bilateral_word_expectation (n : ℕ) (v : Side × Side → ℝ) : (∑ w : Word n × Word n, uniformWordWeight n ^ 2 * v (wordClass n w.1,wordClass n w.2)) = ∑ j : Side × Side, independentLaw (sideLawAfterMore n) j * v j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords.uniform_word_class_law": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords",
       "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.UniformSideLaw.uniform_word_class_law",
@@ -44074,6 +44126,19 @@
       "statement_id": "sha256:8eff8b3b7289c7afaf8b720d1fafe8ab3ff50d69a86524c2a1f6caf0899a8db5",
       "line": 91,
       "signature": "theorem uniform_word_class_law (n : ℕ) (j : Side) : (∑ w : Word n, if wordClass n w = j then uniformWordWeight n else 0) = sideLawAfterMore n j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords.wordRotor_classified": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/UniformWords",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.UniformSideLaw.wordRotor_classified",
+      "kind": "theorem",
+      "statement_id": "sha256:8eff8b3b7289c7afaf8b720d1fafe8ab3ff50d69a86524c2a1f6caf0899a8db5",
+      "line": 62,
+      "signature": "theorem wordRotor_classified (n : ℕ) (w : Word n) : sameProjectiveClass (wordRotor n w) (projectiveHurwitz (wordClass n w))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

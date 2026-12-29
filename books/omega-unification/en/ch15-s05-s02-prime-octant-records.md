@@ -488,6 +488,10 @@ $$
 The three class totals can vary in two real dimensions, leaving a kernel of dimension $189-2=187$. The orbit totals determine the entire masked phase distribution and hence govern every subsequent phase query on the same preparation.
 :::
 
+::: {.theorem #thm-ou-shared-quarter-mask-contrast title="Shared quarter-turn mask through degree four" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.pairedMoment_eq,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.maskedMoment_eq,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.averageContrast_eq"}
+For $|z|=1$ and $0\le a,b\le4$, average $(i^kz)^a\overline{(i^kz)^b}$ over $k=0,1,2,3$. This equals $1$ when $a=b$, $z^4$ at $(4,0)$, $\overline{z^4}$ at $(0,4)$, and zero otherwise. For probability measures $\mu,\nu$ supported almost everywhere on $|z|=1$, write $\Delta=\int z^4\,d\nu-\int z^4\,d\mu$. For arbitrary complex coefficients $r_{ab}$, the averaged contrast of the weighted sum of these paired monomials for $\nu$ minus that for $\mu$ is $\Delta r_{40}+\bar\Delta r_{04}$.
+:::
+
 This gives an operational meaning to agreement on an observation. Two angular tables can carry different path dependence while assigning exactly the same probabilities to every phase measurement available to the specified instrument. The indistinguishability persists in exact arithmetic.
 
 <a id="ou-angular-cyclic-views"></a>
