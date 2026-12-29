@@ -116,6 +116,10 @@ There are 4,008 control codes for the compact program, leaving 88 in the 4,096-c
 
 A finite replay of candidate `c4de77f041085373e8d11a8b8e8f704c47839ed1` tested the three annotations of the same SKK tree. The first two returned the types above after 222,529 and 867,336 tape ticks. The third returned `01` after 262,219 ticks.
 
+<a id="ch38-sk-value-codec"></a>
+
+When a machine takes a natural number, the value zero could come from the empty word, `0` or `00`. Let $n$ be the length and let $v$ be the binary value with the least significant bit first. Pairing $n$ with $v$ and checking $v<2^n$ recovers the original word bit for bit. Pairing the resulting number with the source fuel recovers both the input and the budget, including zero fuel. The return tags distinguish fuel exhaustion, state faults, symbol faults, unreadable tapes, rejection and acceptance. The last two retain the entire bitstring returned by the readout. The six-state machine's elapsed ticks have their own budget. The source fuel is a field of the encoded input.
+
 <a id="ch38-typed-sk-normalization"></a>
 
 **Try the root, then the function, then the argument.** Use this order to [select a contraction of an annotated term](lean:D5/S0/Rewriting/TypedSKNormalization.step_sound). Contract a saturated $K$ or $S$ at the root as soon as one is present. Otherwise inspect the function and then the argument if the function has no step. This reaches arguments even under a variable head. The strategy returns no successor [exactly when there is no allowed contextual step](lean:D5/S0/Rewriting/TypedSKNormalization.step_none_iff).
@@ -145,6 +149,10 @@ For the same pair of programs and input $(\Gamma,t)$, [two successful replays ag
 [A type $A$ is derivable from $\Gamma$](lean:D5/S0/Rewriting/TypedSKExecutableAcceptance.derives_iff_acceptance) exactly when there exist an annotated term and evidence accepted for it at type $A$. The executable check takes that term as a supplied input. Its scope is this annotated SK language and these two word programs.
 
 A finite replay with earlier snapshots of the two tables checked the different types of two terms with the same erasure. It also checked a well-formed but ill-typed annotation, a mismatched claimed type or normal term, and a budget that ran out.
+
+<a id="ch38-typed-sk-proof-search"></a>
+
+In the fragment of atoms and implication, with only a context $\Gamma$ and target $A$, the search can use the subformulas of those inputs. If there are $m$ distinct subformulas, a state pairs a subset with a goal, giving $m2^m$ states. Mark the available assumptions and extend the markings by implication introduction and elimination. Each continuing round removes at least one pending state. The search stops when no new mark is found. It returns true exactly when $\Gamma\vdash A$ in the original ordered context. In the forward direction the marks yield a derivation using K, S and modus ponens. In the reverse direction, subsets form worlds ordered by inclusion and marks determine atomic truth. Validity of the original derivation then forces a mark at the root. From the empty context the procedure accepts $A\to A$, and rejects $A$ and Peirce's formula with distinct atoms $A,B$. Extracting an annotated term and independently checking a countermodel are downstream uses of this decision.
 
 <a id="ch38-word-network-type-observation"></a>
 
@@ -219,6 +227,12 @@ Three short runs expose the boundaries. Moving left after writing code `2` on an
 The two standalone conversions each use four compositions, three half swaps and one exchange at depth 5. The boundary examples are $E(0)=0$, $E(3)=3$, $E(4)=64$, $E(13)=193$ and $E(15)=195$. The encoder admits only indices below 16. Extending the arithmetic formula to 16 would give 256, which the partial inverse rejects.
 
 The fixed core uses eight distinct constants (four digit words and four translation words). The direct connection uses nine, including the converter constants. In the row-by-row schedule, retain the ten indicators for low state digits, high state digits and symbols, four digit accumulators, the current row flag and cell mask. An update needs at most two additional results while it allocates before releasing the last-used operands. The peak is 18 words for the core and for the direct connection, with retained outputs included and inputs and fixed constants excluded. These counts describe the explicit schedule. The original table occupies 48 words. The circuit wiring, scheduling and the growth of the tape have their own storage costs.
+
+<a id="ch38-private-axis-tape"></a>
+
+Each axis has its own register, tape head and halt latch. Each port's output on an axis depends only on that axis's inputs. When two initial configurations agree on the register, tape and latch of one axis, a fixed controller sees the same local inputs at each tick and produces the same write, move and halt signals there. Induction gives equal local states at every common tick count. Original codes $0,4$ agree on axis 0, where recoded values $0,64$ differ. In the reverse direction the recoded inputs agree on axis 1, where the desired original codes differ. Each of the two conversions therefore requires cross-axis information at the specified register interface.
+
+The interface changes if an observing track follows the movement of a driver track. Start the observing track with a single $1$ to the left and an empty right list, and write $0$ in the old position in both runs. On blank, driver states 0 and 1 move the head left and right respectively, so the next scan reads $1$ and $0$. Sampling at a time selected by a halt on another axis also requires examining the sampling rule. The fixed-tick invariant uses a common tick count and private heads.
 
 <a id="ch38-bitag-circuit-tick"></a>
 
