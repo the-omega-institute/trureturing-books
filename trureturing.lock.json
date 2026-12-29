@@ -6686,6 +6686,14 @@
       "line": 52,
       "signature": "theorem finite_moment_readout_injective {n : ℕ} {nodes : Fin n → K} (hNodes : Function.Injective nodes) : Function.Injective (finiteMomentReadout nodes)"
     },
+    "D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography.vandermonde_det_ne_zero_of_injective": {
+      "module": "D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography",
+      "name": "D5.S3.Analytic.GoldenTomography.FiniteVandermondeTomography.vandermonde_det_ne_zero_of_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:03966d9b7e7de86fafb1660341879ce3bf1fa48b16af0a7656a4c8db74e86110",
+      "line": 42,
+      "signature": "theorem vandermonde_det_ne_zero_of_injective {n : ℕ} {nodes : Fin n → K} (hNodes : Function.Injective nodes) : Matrix.det (Matrix.vandermonde nodes) ≠ 0"
+    },
     "D5/S3/Analytic/GoldenTomography/ShortMomentInvariance.short_moment_escape": {
       "module": "D5/S3/Analytic/GoldenTomography/ShortMomentInvariance",
       "name": "D5.S3.Analytic.GoldenTomography.ShortMomentInvariance.short_moment_escape",
@@ -68537,6 +68545,14 @@
       "statement_id": "sha256:01676eed1b59d4817b91d673b8822cb977c8195a4c9185fb02aa61f2d3113259",
       "line": 24,
       "signature": "theorem chebyshev_error_kernel_integrable : IntegrableOn (fun u : ℝ => (Chebyshev.psi u - u) / u ^ 2) (Ioi 1)"
+    },
+    "D5/S3/Weil/Pick/FiniteAtomicHankelVandermonde.hankel_moment_matrix_factorization": {
+      "module": "D5/S3/Weil/Pick/FiniteAtomicHankelVandermonde",
+      "name": "D5.S3.Weil.Pick.FiniteAtomicHankelVandermonde.hankel_moment_matrix_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:d74f69740716d3a10ed35449d5237e5b6aba01f9a2e22ef72723ea6158303831",
+      "line": 84,
+      "signature": "theorem hankel_moment_matrix_factorization (weight node : Atom → ℂ) (order : ℕ) : hankelMomentMatrix weight node order = vandermondeFeatureMatrix node order * atomicWeightMatrix weight * Matrix.transpose (vandermondeFeatureMatrix node order)"
     },
     "D5/S3/Weil/PrimeAddress/PrimeLogIndependence.log_two_log_three_relation_eq_zero": {
       "module": "D5/S3/Weil/PrimeAddress/PrimeLogIndependence",
