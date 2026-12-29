@@ -33914,6 +33914,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination.normalized_coefficients": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularForwardDiscrimination.normalized_coefficients",
+      "kind": "theorem",
+      "statement_id": "sha256:7326279bc1885576708df15a933cffc6094de2696368e9572db7f4084f83ef6e",
+      "line": 43,
+      "signature": "theorem normalized_coefficients (c : ForwardCircuit ι q) (queries : q ≤ 4) (unit : ∀ z : ℂ, ‖z‖ = 1 → ∑ i, normSq (c.amplitudes z i) = 1) : ∑ a : Fin 5, ∑ i, normSq (coefficients c a i) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination.normalized_short_circuit": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularForwardDiscrimination.normalized_short_circuit",
+      "kind": "theorem",
+      "statement_id": "sha256:7326279bc1885576708df15a933cffc6094de2696368e9572db7f4084f83ef6e",
+      "line": 70,
+      "signature": "theorem normalized_short_circuit (c : ForwardCircuit ι q) (queries : q < 4) (μ ν : Measure ℂ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (uμ : ∀ᵐ z ∂μ, ‖z‖=1) (uν : ∀ᵐ z ∂ν, ‖z‖=1) (obs : EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι) : probability μ ν (coeff c) obs = 1/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination.physical_attainment": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularForwardDiscrimination.physical_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:7326279bc1885576708df15a933cffc6094de2696368e9572db7f4084f83ef6e",
+      "line": 189,
+      "signature": "theorem physical_attainment (μ ν : Measure ℂ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (uμ : ∀ᵐ z ∂μ, ‖z‖=1) (uν : ∀ᵐ z ∂ν, ‖z‖=1) : ∃ c : ForwardCircuit (Fin 2) 4, physical c ∧ (∀ z : ℂ, ‖z‖=1 → (∑ i, normSq (c.amplitudes z i)) = 1) ∧ probability μ ν (coeff c) (QuarticPhaseQuery.readout (QuarticPhaseQuery.phaseFor (fourthMoment ν-fourthMoment μ))) = 1/2 + ‖fourthMoment ν-fourthMoment μ‖/4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.actual_fourth_moments": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthMoment.actual_fourth_moments",
@@ -33940,6 +33979,84 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.fourth_moment_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthMoment.fourth_moment_law",
+      "kind": "theorem",
+      "statement_id": "sha256:ee25c1089368d8e2126712f3ecf0891b03e73255ab0618f693e2bebadacf03d4",
+      "line": 176,
+      "signature": "theorem fourth_moment_law (weights : Row → Column → ℚ) (t : ℝ) (nonnegative : ∀ g h, 0 ≤ weights g h) : QuarticPhaseMask.fourthMoment (law weights t) = observedMoment weights t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.probability_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthMoment.probability_law",
+      "kind": "theorem",
+      "statement_id": "sha256:ee25c1089368d8e2126712f3ecf0891b03e73255ab0618f693e2bebadacf03d4",
+      "line": 158,
+      "signature": "theorem probability_law (weights : Row → Column → ℚ) (t : ℝ) (nonnegative : ∀ g h, 0 ≤ weights g h) (sum : (∑ g : Row, ∑ h : Column, weights g h) = 1) : IsProbabilityMeasure (law weights t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.unit_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthMoment.unit_law",
+      "kind": "theorem",
+      "statement_id": "sha256:ee25c1089368d8e2126712f3ecf0891b03e73255ab0618f693e2bebadacf03d4",
+      "line": 168,
+      "signature": "theorem unit_law (weights : Row → Column → ℚ) (t : ℝ) : ∀ᵐ z ∂law weights t, ‖z‖=1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.held_fourth": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.held_fourth",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 67,
+      "signature": "theorem held_fourth : fourthReading held = (0,0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.held_nonnegative": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.held_nonnegative",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 74,
+      "signature": "theorem held_nonnegative (g : Row) (h : Column) : 0 ≤ held g h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.held_total": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.held_total",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 82,
+      "signature": "theorem held_total : (∑ g : Row, ∑ h : Column, held g h) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.same_marginals": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.same_marginals",
@@ -33947,6 +34064,97 @@
       "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
       "line": 86,
       "signature": "theorem same_marginals : (∀ g : Row, (∑ h : Column, shuffled g h) = rowMass g) ∧ (∀ h : Column, (∑ g : Row, shuffled g h) = columnMass h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.shuffled_fourth": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.shuffled_fourth",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 70,
+      "signature": "theorem shuffled_fourth : fourthReading shuffled = (-221140365143/6575631562500,-92140796161/17177160000000)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.shuffled_nonnegative": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.shuffled_nonnegative",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 78,
+      "signature": "theorem shuffled_nonnegative (g : Row) (h : Column) : 0 ≤ shuffled g h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.shuffled_total": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.shuffled_total",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 97,
+      "signature": "theorem shuffled_total : (∑ g : Row, ∑ h : Column, shuffled g h) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.any_tie_convention_probability": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AreaReader.any_tie_convention_probability",
+      "kind": "theorem",
+      "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
+      "line": 532,
+      "signature": "theorem any_tie_convention_probability {n : ℕ} (owner : Point → Address n) (h : areaLaw owner) (decode : Address n → Phase) (p : Phase) : normalizedArea (decodedEvent owner decode p) = ENNReal.ofReal (phaseMass decode p : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.depth_cover": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AreaReader.depth_cover",
+      "kind": "theorem",
+      "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
+      "line": 464,
+      "signature": "theorem depth_cover (n : ℕ) : (⋃ w : Address n, cell w) = rootDomain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.depth_intersections_null": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AreaReader.depth_intersections_null",
+      "kind": "theorem",
+      "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
+      "line": 485,
+      "signature": "theorem depth_intersections_null {n : ℕ} (w v : Address n) (h : w ≠ v) : volume (cell w ∩ cell v) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.normalized_triangle_area": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AreaReader.normalized_triangle_area",
+      "kind": "theorem",
+      "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
+      "line": 98,
+      "signature": "theorem normalized_triangle_area (A : Frame) (hp : ∀ i, 0 < height (A i)) : normalizedArea (triangle A) = ENNReal.ofReal (area A : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -33979,6 +34187,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.branch_characteristic": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockBranchLaw.branch_characteristic",
+      "kind": "theorem",
+      "statement_id": "sha256:dcaa7eb8e0989743f005fbe724a017861a58496bcb870fbe782f9d2ce8541d3b",
+      "line": 137,
+      "signature": "theorem branch_characteristic (μ : Measure ℝ) [IsFiniteMeasure μ] (d c r : ℝ≥0) (u v : ℝ) : ∫ p, phase u v p ∂branchLaw μ d c r = (d : ℝ) * charFun μ (u-v) + (c : ℝ) * charFun μ (u+v) + (r : ℝ) * (charFun μ u * charFun μ (-v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.branch_quadrature": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockBranchLaw.branch_quadrature",
+      "kind": "theorem",
+      "statement_id": "sha256:dcaa7eb8e0989743f005fbe724a017861a58496bcb870fbe782f9d2ce8541d3b",
+      "line": 178,
+      "signature": "theorem branch_quadrature (μ : Measure ℝ) [IsFiniteMeasure μ] (d c r : ℝ≥0) (u v contrast : ℝ) (F : ℝ → ℝ) (realChar : ∀ t, charFun μ t = (F t : ℂ)) : ((contrast : ℂ) * I * ∫ p, phase u v p ∂branchLaw μ d c r).im = contrast * ((d : ℝ)*F (u-v) + (c : ℝ)*F (u+v) + (r : ℝ)*F u*F v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.labelled_branch_laws": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockBranchLaw.labelled_branch_laws",
@@ -33999,6 +34233,19 @@
       "statement_id": "sha256:dcaa7eb8e0989743f005fbe724a017861a58496bcb870fbe782f9d2ce8541d3b",
       "line": 98,
       "signature": "theorem labelled_first_draw (μ : Measure ℝ) [IsProbabilityMeasure μ] (d c r : ℝ≥0) (A : Set ℝ) (hA : MeasurableSet A) : labelledClockLaw μ d c r ({ClockBranch.direct} ×ˢ (A ×ˢ Set.univ)) = (d : ℝ≥0∞) * μ A ∧ labelledClockLaw μ d c r ({ClockBranch.conjugate} ×ˢ (A ×ˢ Set.univ)) = (c : ℝ≥0∞) * μ A ∧ labelledClockLaw μ d c r ({ClockBranch.redraw} ×ˢ (A ×ˢ Set.univ)) = (r : ℝ≥0∞) * μ A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.labelled_law_normalized": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockBranchLaw.labelled_law_normalized",
+      "kind": "theorem",
+      "statement_id": "sha256:dcaa7eb8e0989743f005fbe724a017861a58496bcb870fbe782f9d2ce8541d3b",
+      "line": 121,
+      "signature": "theorem labelled_law_normalized (μ : Measure ℝ) [IsProbabilityMeasure μ] (d c r : ℝ≥0) (total : d + c + r = 1) : IsProbabilityMeasure (labelledClockLaw μ d c r)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34044,6 +34291,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.baseline_ratio_error": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.baseline_ratio_error",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 352,
+      "signature": "theorem baseline_ratio_error {baseline measured value reading η : ℝ} (nonzero : baseline ≠ 0) (hη : η < 1) (unit : |value| ≤ 1) (baselineError : |measured - baseline| ≤ η * |baseline|) (readingError : |reading - baseline * value| ≤ η * |baseline|) : |reading / measured - value| ≤ 2*η/(1 - η)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.finite_reconstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.finite_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 341,
+      "signature": "theorem finite_reconstruction {d c r x y z plus minus : ℝ} (total : d + c + r = 1) (forwardPlus : plus = d*x + c*z + r*x*y) (forwardMinus : minus = d*z + c*x + r*x*y) (diff : z - x ≠ 0) (sum : x + z - 2*x*y ≠ 0) : d - c = (minus - plus)/(z - x) ∧ d + c = (plus + minus - 2*x*y)/(x + z - 2*x*y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.spatial_contrast": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.spatial_contrast",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 201,
+      "signature": "theorem spatial_contrast (P : Cell → ℝ) (ε : ℝ) : meanPhase (fun i => P i + ε * cycleVariation i) - meanPhase P = ((ε * (16/5) : ℝ) : ℂ) * Complex.I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.spatial_reference_cancels": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.spatial_reference_cancels",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 192,
+      "signature": "theorem spatial_reference_cancels (a b reference : ℂ) (unit : Complex.normSq reference = 1) : (a*reference)*conj (b*reference) = a*conj b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.stability": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.stability",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 407,
+      "signature": "theorem stability {d c r x y z plus minus xm ym zm pm mm e : ℝ} (total : d + c + r = 1) (hd : 0 ≤ d) (hc : 0 ≤ c) (hr : 0 ≤ r) (forwardPlus : plus = d*x + c*z + r*x*y) (forwardMinus : minus = d*z + c*x + r*x*y) (smallX : |x| ≤ 0.144) (smallY : |y| ≤ 0.147) (diffFloor : 0.225 ≤ |z-x|) (sumFloor : 0.458 ≤ |x+z-2*x*y|) (eNonneg : 0 ≤ e) (eSmall : e ≤ 2/9999) (hx : |xm-x| ≤ e) (hy : |ym-y| ≤ e) (hz : |zm-z| ≤ e) (hp : |pm-plus| ≤ e) (hm : |mm-minus| ≤ e) : let diffEstimate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.all_raw_joint_rank": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.all_raw_joint_rank",
@@ -34051,6 +34363,19 @@
       "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 360,
       "signature": "theorem all_raw_joint_rank : ((incidence rawSignature).map (Int.castRingHom ℝ)).rank = 66",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.all_raw_joint_rank_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.all_raw_joint_rank_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 323,
+      "signature": "theorem all_raw_joint_rank_lower : 66 ≤ ((incidence rawSignature).map (Int.castRingHom ℝ)).rank",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34096,6 +34421,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_joint_rank_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_joint_rank_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 452,
+      "signature": "theorem cyclic_joint_rank_lower : 66 ≤ ((incidence cyclicSignature).map (Int.castRingHom ℝ)).rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_separate_rank": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_separate_rank",
@@ -34103,6 +34441,32 @@
       "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 940,
       "signature": "theorem cyclic_separate_rank : ((separateIncidence true).map (Int.castRingHom ℝ)).rank = 27",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_separate_rank_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_separate_rank_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 489,
+      "signature": "theorem cyclic_separate_rank_lower : 27 ≤ ((separateIncidence true).map (Int.castRingHom ℝ)).rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.incidence_is_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.incidence_is_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 269,
+      "signature": "theorem incidence_is_readout {Label : Type} [DecidableEq Label] (label : Cell → Label) (x : Perturbation) (i : Cell) : (((incidence label).map (Int.castRingHom ℝ)).mulVec (fun j => x (rectangleIndex.symm j))) i = ∑ g : Fin 64, ∑ h : Fin 4, (if label (cellIndex (g,h)) = label i then (1 : ℝ) else 0) * cellChange x g h",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34135,6 +34499,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_joint_rank_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_joint_rank_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 430,
+      "signature": "theorem masked_joint_rank_lower : 65 ≤ ((incidence maskedSignature).map (Int.castRingHom ℝ)).rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_signature_eq_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_signature_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 407,
+      "signature": "theorem masked_signature_eq_iff (u v : Cell) : maskedSignature u = maskedSignature v ↔ ∀ p : Port, fourthPower (phaseCoordinates (observed p u)) = fourthPower (phaseCoordinates (observed p v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.rank_lower_of_modular_inverse": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.rank_lower_of_modular_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 134,
+      "signature": "theorem rank_lower_of_modular_inverse {m n r modulus : ℕ} [NeZero modulus] [Nontrivial (ZMod modulus)] (A : Matrix (Fin m) (Fin n) ℤ) (rows : Fin r → Fin m) (cols : Fin r → Fin n) (B : Matrix (Fin r) (Fin r) (ZMod modulus)) (witness : (A.submatrix rows cols).map (Int.castRingHom (ZMod modulus)) * B = 1) : r ≤ (A.map (Int.castRingHom ℝ)).rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.raw_signature_eq_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.raw_signature_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 214,
+      "signature": "theorem raw_signature_eq_iff (u v : Cell) : rawSignature u = rawSignature v ↔ ∀ p : Port, observed p u = observed p v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.reindex_matches": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.reindex_matches",
+      "kind": "theorem",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
+      "line": 120,
+      "signature": "theorem reindex_matches (σ : RootPermutation) (n index : ℕ) (j : Coordinate) : rename σ (frameAt n index j) = frameAt n (reindex σ n index) (σ j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.restored_joint_rank": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.restored_joint_rank",
@@ -34142,6 +34571,32 @@
       "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 859,
       "signature": "theorem restored_joint_rank : (Matrix.fromRows ((incidence maskedSignature).map (Int.castRingHom ℝ)) (fun (_ : Unit) j => (contrastCoefficient j : ℝ))).rank = 66",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.central_descendant_mass": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.FiniteReader.central_descendant_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:c4baa17aa4c4d861e330716d1316dea45d7cb1f67a9cb9ea6c0d37b045c14827",
+      "line": 346,
+      "signature": "theorem central_descendant_mass : ∀ w : Address 4, centralPrefix w → cellArea w = 1/256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.depth_three_common_denominator": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.FiniteReader.depth_three_common_denominator",
+      "kind": "theorem",
+      "statement_id": "sha256:c4baa17aa4c4d861e330716d1316dea45d7cb1f67a9cb9ea6c0d37b045c14827",
+      "line": 271,
+      "signature": "theorem depth_three_common_denominator (D : ℕ) : (∀ w : Address 3, (cellArea w).den ∣ D) ↔ 141120 ∣ D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34161,6 +34616,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.off_center_dyadic_bound": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.FiniteReader.off_center_dyadic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:c4baa17aa4c4d861e330716d1316dea45d7cb1f67a9cb9ea6c0d37b045c14827",
+      "line": 367,
+      "signature": "theorem off_center_dyadic_bound (w : Address 4) (offCenter : ¬ centralPrefix w) : ¬ 256 ∣ (cellArea w).den",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.rare_class_odd": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.FiniteReader.rare_class_odd",
+      "kind": "theorem",
+      "statement_id": "sha256:c4baa17aa4c4d861e330716d1316dea45d7cb1f67a9cb9ea6c0d37b045c14827",
+      "line": 392,
+      "signature": "theorem rare_class_odd (decode : Address 4 → Phase) (p : Phase) (h : phaseMass decode p = 25/256) : Odd (centralCount decode p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ForwardCircuit.amplitude_degree": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.ForwardCircuit.amplitude_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:1b2ea39fcbb24478b1430884099af6518d48183680b0c7f4814ab002bf318db1",
+      "line": 52,
+      "signature": "theorem ForwardCircuit.amplitude_degree {q : ℕ} (c : ForwardCircuit I q) (i : I) : (c.amplitudePolynomial i).natDegree ≤ q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ForwardCircuit.amplitude_eval": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.ForwardCircuit.amplitude_eval",
+      "kind": "theorem",
+      "statement_id": "sha256:1b2ea39fcbb24478b1430884099af6518d48183680b0c7f4814ab002bf318db1",
+      "line": 41,
+      "signature": "theorem ForwardCircuit.amplitude_eval (z : ℂ) {q : ℕ} (c : ForwardCircuit I q) (i : I) : (c.amplitudePolynomial i).eval z = c.amplitudes z i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ForwardCircuit.signed_output_depends_on_moments": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.ForwardCircuit.signed_output_depends_on_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:1b2ea39fcbb24478b1430884099af6518d48183680b0c7f4814ab002bf318db1",
+      "line": 93,
+      "signature": "theorem ForwardCircuit.signed_output_depends_on_moments {q : ℕ} (c : ForwardCircuit I q) (x : Phase → ℝ) (h : ∀ k : ℕ, k ≤ q → moment x k = 0) (i j : I) : c.signedOutput x i j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.four_queries_cannot_identify_positive_tables": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.four_queries_cannot_identify_positive_tables",
@@ -34168,6 +34688,19 @@
       "statement_id": "sha256:1b2ea39fcbb24478b1430884099af6518d48183680b0c7f4814ab002bf318db1",
       "line": 210,
       "signature": "theorem four_queries_cannot_identify_positive_tables (p : Row → Column → ℝ) (positive : ∀ g h, 0 < p g h) : ∃ q : Row → Column → ℝ, (∀ g h, 0 < q g h) ∧ (∀ g, ∑ h : Column, q g h = ∑ h : Column, p g h) ∧ (∀ h, ∑ g : Row, q g h = ∑ g : Row, p g h) ∧ labelMass q ≠ labelMass p ∧ (∀ j : ℕ, j ≤ 4 → moment (labelMass q) j = moment (labelMass p) j) ∧ ∀ (I : Type) [Fintype I] {n : ℕ} (c : ForwardCircuit I n) (_hn : n ≤ 4) (i j : I), c.signedOutput (labelMass q - labelMass p) i j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ramsey_coherence": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.ramsey_coherence",
+      "kind": "theorem",
+      "statement_id": "sha256:1b2ea39fcbb24478b1430884099af6518d48183680b0c7f4814ab002bf318db1",
+      "line": 167,
+      "signature": "theorem ramsey_coherence (p : Phase → ℝ) (j : ℕ) : (ramseyCircuit j).signedOutput p 1 0 = moment p j / 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34187,6 +34720,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics.four_harmonics_have_nonzero_kernel": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.four_harmonics_have_nonzero_kernel",
+      "kind": "theorem",
+      "statement_id": "sha256:e95fd53fe856737741fe931459e2dd9de9b0691f6c078fb1105415e433e06c9d",
+      "line": 126,
+      "signature": "theorem four_harmonics_have_nonzero_kernel : ∃ x : Phase → ℝ, x ≠ 0 ∧ ∀ j : ℕ, j ≤ 4 → moment x j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics.opposite_moment": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.opposite_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:e95fd53fe856737741fe931459e2dd9de9b0691f6c078fb1105415e433e06c9d",
+      "line": 59,
+      "signature": "theorem opposite_moment (x : Phase → ℝ) (j : ℕ) : moment x (- (j : ℤ)) = conj (moment x j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.fixed_marginals": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.fixed_marginals",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 133,
+      "signature": "theorem fixed_marginals (x : Perturbation) : (∀ g : Row, ∑ h : Column, cellChange x g h = 0) ∧ (∀ h : Column, ∑ g : Row, cellChange x g h = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.label_invisible_dimension": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.label_invisible_dimension",
@@ -34194,6 +34766,19 @@
       "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
       "line": 232,
       "signature": "theorem label_invisible_dimension : Module.finrank ℝ (LinearMap.ker observables) = 180",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.label_surjective_onto_zero_sum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.label_surjective_onto_zero_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 254,
+      "signature": "theorem label_surjective_onto_zero_sum (p : Phase → ℝ) (hz : ∑ i : Phase, p i = 0) : ∃ x : Perturbation, observables x = p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34213,6 +34798,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.observables_eq_label_mass": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.observables_eq_label_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 116,
+      "signature": "theorem observables_eq_label_mass (x : Perturbation) (i : Phase) : observables x i = labelMass (cellChange x) i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.parameterization": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.parameterization",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 159,
+      "signature": "theorem parameterization (X : Row → Column → ℝ) (rows : ∀ g : Row, ∑ h : Column, X g h = 0) (columns : ∀ h : Column, ∑ g : Row, X g h = 0) : ∃! x : Perturbation, ∀ g h, cellChange x g h = X g h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.fourth_moment_inverts_orbits": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.fourth_moment_inverts_orbits",
@@ -34220,6 +34831,32 @@
       "statement_id": "sha256:151708d87873d4c639f6dc7884546c16dae292109614b6ac8f3d108531b478d6",
       "line": 87,
       "signature": "theorem fourth_moment_inverts_orbits (q : Phase → ℝ) (h : ∑ p : Phase, q p = 1) : collapse q 0 = (625*(moment q 4).re+527)/1152 ∧ collapse q 1-collapse q 2 = (625/336)*(moment q 4).im ∧ collapse q 1+collapse q 2 = 1-collapse q 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.fourth_moment_is_class_moment": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.fourth_moment_is_class_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:151708d87873d4c639f6dc7884546c16dae292109614b6ac8f3d108531b478d6",
+      "line": 70,
+      "signature": "theorem fourth_moment_is_class_moment (q : Phase → ℝ) : moment q 4 = ∑ c : Fin 3, (collapse q c : ℂ)*fourthNode c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.masked_expectation_by_orbit": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.masked_expectation_by_orbit",
+      "kind": "theorem",
+      "statement_id": "sha256:151708d87873d4c639f6dc7884546c16dae292109614b6ac8f3d108531b478d6",
+      "line": 39,
+      "signature": "theorem masked_expectation_by_orbit (q : Phase → ℝ) (f : ℂ → ℝ) : maskedExpectation q f = ∑ c : Fin 3, collapse q c * ((∑ k : Fin 4, f (Complex.I^k.val * node (orbitRepresentative c)))/4)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34317,6 +34954,58 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.movement_attainable": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastTransport.movement_attainable",
+      "kind": "theorem",
+      "statement_id": "sha256:fa4c1e1eb47b22af28f3ea623d278a20b5168554e77fbc3f33a6dad37365c9ed",
+      "line": 292,
+      "signature": "theorem movement_attainable (p : Row → ℝ) (q : Column → ℝ) (t : ℝ) (nonneg : 0 ≤ t) (p_nonneg : ∀ i, 0 ≤ p i) (q_nonneg : ∀ j, 0 ≤ q j) (p_total : ∑ i, p i = 1) (q_total : ∑ j, q j = 1) : (∃ A, admissible p q A ∧ admissible p q (step A t)) ↔ t ≤ budget p q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.step_nonneg_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastTransport.step_nonneg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:fa4c1e1eb47b22af28f3ea623d278a20b5168554e77fbc3f33a6dad37365c9ed",
+      "line": 89,
+      "signature": "theorem step_nonneg_iff (A : Table) (A_nonneg : ∀ i j, 0 ≤ A i j) (t : ℝ) : (∀ i j, 0 ≤ step A t i j) ↔ -plusMin A ≤ t ∧ t ≤ minusMin A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.step_pos_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastTransport.step_pos_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:fa4c1e1eb47b22af28f3ea623d278a20b5168554e77fbc3f33a6dad37365c9ed",
+      "line": 122,
+      "signature": "theorem step_pos_iff (A : Table) (A_pos : ∀ i j, 0 < A i j) (t : ℝ) : (∀ i j, 0 < step A t i j) ↔ -plusMin A < t ∧ t < minusMin A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.strict_movement_attainable": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastTransport.strict_movement_attainable",
+      "kind": "theorem",
+      "statement_id": "sha256:fa4c1e1eb47b22af28f3ea623d278a20b5168554e77fbc3f33a6dad37365c9ed",
+      "line": 340,
+      "signature": "theorem strict_movement_attainable (p : Row → ℝ) (q : Column → ℝ) (t : ℝ) (nonneg : 0 ≤ t) (p_pos : ∀ i, 0 < p i) (q_pos : ∀ j, 0 < q j) (p_total : ∑ i, p i = 1) (q_total : ∑ j, q j = 1) : (∃ A, admissible p q A ∧ admissible p q (step A t) ∧ (∀ i j, 0 < A i j) ∧ (∀ i j, 0 < step A t i j)) ↔ t < budget p q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
       "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
       "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",
@@ -34356,6 +35045,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.primitive_coordinates": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.primitive_coordinates",
+      "kind": "theorem",
+      "statement_id": "sha256:d8d952530daedc1702c42e04fca6cf08c7090a09612f31156caa76272c47b40a",
+      "line": 148,
+      "signature": "theorem primitive_coordinates (x y : ℚ) (unit : x^2+y^2=1) : ∃ a b d : ℤ, 0 < d ∧ a.gcd b = 1 ∧ PythagoreanTriple a b d ∧ x = (a : ℚ)/d ∧ y = (b : ℚ)/d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.primitive_parity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.primitive_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:d8d952530daedc1702c42e04fca6cf08c7090a09612f31156caa76272c47b40a",
+      "line": 191,
+      "signature": "theorem primitive_parity {a b d : ℤ} (triple : PythagoreanTriple a b d) (coprime : a.gcd b = 1) : (d : ZMod 2) = 1 ∧ ((a+b : ℤ) : ZMod 2) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth": {
       "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth",
       "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.equal_weight_fourth",
@@ -34363,6 +35078,45 @@
       "statement_id": "sha256:9ed6331a53f6eb2238fe1f15848232b1247fec8e0ecda1d5819dcc31a4258669",
       "line": 116,
       "signature": "theorem equal_weight_fourth (x y : Fin 64 → ℚ) (unit : ∀ i, x i^2+y i^2=1) : fourthSignal x y ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/RationalPerturbation.evaluation_det_ne_zero": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/RationalPerturbation",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.evaluation_det_ne_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:a42d36d3f1cfcde0fc2596b7bd7632c587c07bffe8d227d2a5cb529c5a1cd459",
+      "line": 40,
+      "signature": "theorem evaluation_det_ne_zero {K : Type*} [Field K] [NeZero (2 : K)] {n : ℕ} {x : Fin n → K} (distinct : Injective x) : (evaluation x).det ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/RationalPerturbation.rational_perturbation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/RationalPerturbation",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.rational_perturbation",
+      "kind": "theorem",
+      "statement_id": "sha256:a42d36d3f1cfcde0fc2596b7bd7632c587c07bffe8d227d2a5cb529c5a1cd459",
+      "line": 388,
+      "signature": "theorem rational_perturbation {m : ℕ} (positive : 0 < m) : ∃ q : Fin (m+1) → ℚ, Injective (firstCoord q) ∧ (∀ j : Fin (m+1), 0 < weights (firstCoord q) j) ∧ ∀ j : Fin (m+1), j.val ≠ 0 ∧ j.val ≠ m → 0 < q j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/RationalPerturbation.weights_solve": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/RationalPerturbation",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.weights_solve",
+      "kind": "theorem",
+      "statement_id": "sha256:a42d36d3f1cfcde0fc2596b7bd7632c587c07bffe8d227d2a5cb529c5a1cd459",
+      "line": 73,
+      "signature": "theorem weights_solve {K : Type*} [Field K] {n : ℕ} (x : Fin n → K) (det : (evaluation x).det ≠ 0) (k : Fin n) : (∑ i : Fin n, (T K (k.val : ℤ)).eval (x i) * weights x i) = target k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
