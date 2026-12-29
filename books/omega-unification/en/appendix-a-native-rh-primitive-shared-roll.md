@@ -355,3 +355,62 @@ at fixed candidate, since the common roll can put the difference direction in an
 At balanced azimuth the larger doubled axis and one appropriate corner type attain the full value, with the other doubled axis strictly below. If a doubled axis type is missing, put the larger component on it and rotate slightly toward that axis. This decreases the corner value, and the retained doubled axis stays below the full value. If an appropriate corner type is missing, choose its quadrant and rotate slightly toward the diagonal. The remaining attaining doubled axis decreases, and the other types have strict margin. These shared rolls preserve the exact mounted paths and their nonzero relative phase. At most five rows cannot cover both doubled axes and all four required types, so every such subset permits a strict decrease. The earliest prefixes follow from the first address of each required type.
 
 The replay solves the matched length at nonzero physical phase for terminal and split examples on opposite sides. It uses common rotations to check complete-strength equality and strict losses at the previous prefix and after each single-address deletion, for all three conventions.
+
+## Sixth-order forward-prefix losses under a shared detector roll {#ou-rh-thin-native-primitive-common-roll-prefix-loss}
+
+Retain exact reset clock, exact target proper time and a shared detector roll. Put $s=x_0^2$, and write $E_\infty$ for the optimized full raw radius and $E_J$ for the optimized forward radius through zero $J\ge22$. The [fourth-order corner levels](#ou-rh-thin-native-primitive-matched-prefix) are
+$$
+m_J=\begin{cases}
+-1&22\le J\le87,\\
+1/2&88\le J\le117,\\
+1&J\ge118
+\end{cases}
+$$
+in the stated RH orientation. In the reversed orientation $m_J=-1$ through $58$ and $m_J=1$ from $59$. Write $I_J=1$ for the intermediate $m_J=1/2$ plateau and zero elsewhere.
+
+Set $t=t_*$, $U=\sqrt{t(1-4t)}$, $g_0=1/2-U$, $z_0=k/4$, and $\tau_0=1/4-U^2$. For the winning primitive class let $t(s)=t_*+\zeta s+O(s^2)$ be its matched cheap-chord ratio. The oldest real plateau and the zero-88 plateau have
+$$
+\begin{aligned}
+E_\infty-E_J={}&(1-m_J)\tau_0 s^2+\ell_J s^3+O(s^4),\\
+\ell_J={}&(1-m_J)\left[\frac12-t-5t^2+16t^3-(1-8t)\zeta\right]\\
+&+\frac{(z_0+m_J\tau_0)^2-(z_0+\tau_0)^2}{2\sqrt2\,g_0}
+ - I_J\frac{z_0}{\sqrt2}.
+\end{aligned}
+$$
+For $m_J=1$ the loss is exactly zero for sufficiently short spans. At the limiting shared-roll switch the branches have a common $\zeta$, so the two nonzero plateaus have sixth-order loss coefficients $0.28814027838171875\ldots$ and $-0.48723197781496285\ldots$, respectively.
+
+### The non-real corner at zero 88
+
+Let $L_c,L_n$ be the components of the weighted transverse vectors along the direction of their difference and $p$ their shared perpendicular component. In the winning quadrant the two active rows are the doubled larger axis and the reinforcing non-real corner at 88. Let $\theta$ be the balance angle, $c=\cos\theta+\sin\theta$ and $a=\cos\theta-\sin\theta$, taking the first axis as larger. The signed even half-gap of the non-real corner is
+$$
+\frac12(P_c^2-P_n^2-\tau),\qquad
+P_i=\frac{cL_i+a p+Z_i}{w_i}.
+$$
+This follows from the exact factor identity for row 88. Interchanging which axis is larger reverses the sign of the $ap$ term. In the shared-roll matched primitive optimum, the [physical phase](#ou-rh-thin-native-primitive-common-roll-sixth) is $O(s)$, so $p=O(s^2)$. The difference has length $h=L_c-L_n$ of order $s$, while $z+\tau/2$ is of order $s^2$. The balance gives $a=O(s)$ and $c=\sqrt2+O(s^2)$.
+
+Since $Z_c=z$ and $Z_n=0$, the axial cross term in the difference of squares is $2cL_c z+O(s^4)$. The $ap$ term contributes only at order $s^4$. Also $L_c=s/2+O(s^2)$ and $L_c^2-L_n^2=\tau+O(s^4)$. Spin scalar denominators differ from one by $O(s^2)$, giving errors of order $s^4$ here. The signed even half-gap is consequently
+$$
+\tau/2+(z_0/\sqrt2)s^3+O(s^4).
+$$
+All other corners in the winning quadrant have strict fourth-order slack, and the other quadrants have a larger fourth-order optimum. The two options for the larger doubled axis have the same expansion through $s^3$.
+
+### Optimization and the switch
+
+For the real plateaus the exact effective corner is $q=z+m_J\tau$. For the intermediate plateau it is $q=z+\tau/2+(z_0/\sqrt2)s^3+O(s^4)$. Balancing with the larger doubled axis gives $q+\sqrt{2h^2-q^2}$. Since $h=g_0s+O(s^2)$ and $q=O(s^2)$, the square-root correction is $-q^2/(2\sqrt2 h)+O(s^5)$. Subtracting the two balanced values gives the loss formula, using
+$$
+\tau=\tau_0 s^2+
+\left[\frac12-(t+5t^2-16t^3)-(1-8t)\zeta\right]s^3+O(s^4).
+$$
+Here the $s^3$ term follows from the three-overlap triangle radius and $R_c=s/2+s^2/2+O(s^3)$.
+
+The sixth-order angular quadratic and linear coefficients are common to the forward plateaus and the full panel. Indeed the difference of the balanced radii through $s^3$ is independent of the leading rescaled physical phase, because that phase changes the matched $t$ only from order $s^2$ onward. Thus every considered prefix has the same leading optimizing phases. At the limiting switch the sixth-order forward loss is also common to the two primitive branches, since they have the same $\zeta$. The first finite-span switch displacement for every $J\ge22$ is therefore the full-panel coefficient in $(-277.413112,-277.413110)$.
+
+### Axis choice at zero 88
+
+At the next order the choice of larger doubled coordinate is strict. For physical phase $\phi=s y+O(s^2)$, the common perpendicular component is $p=U y s^2/(2g_0)+O(s^3)$. In the negative horizontal quadrant the term $a p$ has opposite signs for the two choices of axis. The difference between their balanced radii, first-axis larger minus second-axis larger, is
+$$
+\frac{\sqrt2\,U(z_0+\tau_0/2)}{g_0}\,y s^4+O(s^5).
+$$
+Indeed the sign-changing even cross term at fixed angle is $a p(c h+z)$, with $a=(z_0+\tau_0/2)s/g_0+O(s^2)$ and $c h=\sqrt2\,g_0s+O(s^2)$. Rebalancing transfers a change in the corner half-gap to the radius with derivative $1+O(s)$. Near the switch, both choices have the same leading optimum $y$, so phase reoptimization on either axis only changes the displayed gap from order $s^5$ onward. The terminal repeat chooses the second axis as larger and the split repeat chooses the first.
+
+The replay checks the row-88 factor identity and both finite address histories. It solves the exact length on opposite sides of the switch with nonzero physical phase, balances the actual archived rows, and verifies the loss through order $s^3$ and the axis distinction at order $s^4$.
