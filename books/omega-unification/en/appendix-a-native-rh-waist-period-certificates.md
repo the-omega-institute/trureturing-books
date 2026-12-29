@@ -16,6 +16,42 @@ On each other self-reciprocal factor, inversion is a nontrivial field automorphi
 
 Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion isomorphism from the second ring to the first, an invariant pair has the form $(a,\sigma^{-1}(a))$ and is the norm of $(a,1)$. The Chinese remainder theorem assembles $X$ from the components. When $2^r\equiv-1\bmod M$, the relation $y^{-1}=y^{2^r}$ preserves every field factor, giving the square test.
 
+## Three marked triples exclude the doubled period at lag 483 {#sec-waist-lag-483-marked-triples}
+
+::: {.theorem #thm-waist-lag-483 title="The doubled period is excluded at lag 483" status="written-proof" proof="pf-waist-lag-483" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4419"}
+No cyclic binary word of length $1458$ has mismatch fraction $q_j=2(14\min(j,1)+2\min(j,7))/729$ at every lag $0\le j\le483$.
+:::
+
+::: {.proof #pf-waist-lag-483}
+Complement the word if necessary to have $w\le729$. The observed half-counts satisfy $w-A_j=28+4\min(j,7)$ for $j>0$. Write $w=56+c$ with $0\le c\le673$. Reflection and $\sum_j A_j=w^2$ give the sum $U$ of the unobserved overlaps:
+$$
+U=2912-c(855-c).
+$$
+For $4\le c\le673$, the concave quadratic $c(855-c)$ is at least its smaller endpoint value $3404$, contradicting $U\ge0$.
+
+To exclude $c=3$, put $P=729$ and fold the word to $y_i=x_i+x_{i+P}$, whose autocorrelation is $B_j=A_j+A_{j+P}$. On the $P$-cycle write $d(i)$ for distance from zero, set $h_i=d(i+120)-d(i-120)$, and put $R_j=\sum_i h_i h_{i+j}$. Then $\sum_jR_j=0$ and $R_j\le R_0$ by Cauchy–Schwarz. The missing terms of $B_j$ are $A_{j+P}$ for $|j|\le245$, with total mass $U$. Subtracting the constant plateau $2c$, which has zero contribution, gives
+$$
+0\le \sum_i\left(\sum_j h_jy_{i+j}\right)^2
+=\sum_jR_jB_j
+\le V+UR_0-cQ,
+$$
+where $V=56R_0+8\sum_{j=1}^6(7-j)R_j$ and $Q=\sum_{|j|\le245}R_j$. The values $(R_0,V,Q)=(23558480,5275602752,4662115360)$ give upper bound $-323924448$ at $c=3$ and $U=356$. Thus $A_j\le2$ for $7\le j\le483$.
+
+For each backward offset set $T=\{0,1,2\},\{0,1,3\},\{0,2,3\}$, a hit at $i$ means that all three entries $x_{i-d}$ for $d\in T$ are one. Mark the hit if none of the preceding six sites has a hit of the same type. Let $G$ be the total number of marks and set
+$$
+F=2(A_1+A_2+A_3)-A_4-A_5-A_6-2A_7-A_0.
+$$
+In a ten-bit window $b_0,\ldots,b_9$ from oldest to newest, let $g$ count marks at the last bit and put
+$$
+f=b_9\bigl(2(b_8+b_7+b_6)-b_5-b_4-b_3-2b_2-1\bigr).
+$$
+Their sums over all cyclic windows are $G$ and $F$. Regard each window as a directed edge from its nine-bit prefix $u$ to its nine-bit suffix $v$, with cost $C=17g-3f$. From the zero vector on the $512$ states, replace each $p(v)$ by the minimum of its previous value and the previous $p(u)+C$ over all incoming edges. The twenty-sixth pass is unchanged. On all $1024$ edges the reduced cost $C+p(u)-p(v)$ is nonnegative. Summing around the cyclic word cancels the potential and gives $3F\le17G$. The observed overlaps give $F=40$, requiring $G\ge8$.
+
+Two successive marks of a type cannot be one through six sites apart by definition. At offsets seven through $483$, the three aligned bits would contribute at least three to the corresponding overlap. Hence the gaps between successive marks are at least $484$, permitting at most three marks of each type. For three marks the gaps are $484$ plus three nonnegative integers summing to six. After translating the first mark to zero, test the $\binom82=28$ ordered gap lists for each type. Count the pairs on the union of the three required triples, retaining the lists whose overlaps through lag $483$ respect the cap of two at lags at least seven. The three families have sizes $19,27,27$. For each pair of distinct types, test every relative cyclic shift of each pair of retained supports. The respective $747954$, $747954$ and $1062882$ union checks all exceed the cap at some observed lag. Coincident sites in a union are counted once. For each distance tested, an unordered pair contributes once to the positive-lag overlap since the distance is strictly less than $729$. Adding the other ones of an actual word could only increase these overlaps, so at most one type has three marks. This gives $G\le7$, contradicting $G\ge8$. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b66847beaba79bfe34f8d0286800db1b3514e886/experiments/omega-waist-lag-483/README.md)
+:::
+
+The first positive lag requires $16L/729$ to be an integer, so $729\mid L$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-483]. Every realizing period through lag $483$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
+
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** Set $P=729$ and prescribe the mismatch fractions $q_j=2U_j/P$, where $U_j=14\min(j,1)+2\min(j,7)$. A binary word of length $2P$ cannot realize all observations at $0\le j\le724$.
