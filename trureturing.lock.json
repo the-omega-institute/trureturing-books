@@ -32510,6 +32510,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts.ordered_counts_do_not_determine_unordered": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressOrbitCounts.ordered_counts_do_not_determine_unordered",
+      "kind": "theorem",
+      "statement_id": "sha256:fe9314023736798c8e6d83c6f57b4cdcbcc0c2dd79bf395f5c8f83c92790fba0",
+      "line": 68,
+      "signature": "theorem ordered_counts_do_not_determine_unordered : ¬ orderedCountsDetermineUnordered",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts.unordered_orbit_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressOrbitCounts",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressOrbitCounts.unordered_orbit_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:fe9314023736798c8e6d83c6f57b4cdcbcc0c2dd79bf395f5c8f83c92790fba0",
+      "line": 60,
+      "signature": "theorem unordered_orbit_counts (h : Fin 11) : classCount h = ([36,24,20,14,10,12,16,13,9,6,6] : List Nat)[h.val]!",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/FaceSymmetry.face_symmetry": {
       "module": "D5/S3/Geometry/UnitQuaternions/EdgeSumSubdivision/FaceSymmetry",
       "name": "D5.S3.Geometry.UnitQuaternions.EdgeSumSubdivision.FaceSymmetry.face_symmetry",
