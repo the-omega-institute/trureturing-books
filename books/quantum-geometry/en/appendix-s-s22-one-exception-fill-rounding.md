@@ -204,10 +204,14 @@ For a reachable wall-free rectangle at distance $D\ge k$ with $k$ indexed bilate
 :::
 
 ::: proof
-The tight rows at a real optimum give a binary system after the labels at integer endpoints have been fixed and a reference row has been subtracted. The determinant bound $N$ yields a common integral scaling $Q$. In each residue class of the half-radius index, both optimal scores have the same increment once the bounded integer constraints admit their stable values. The [grouped score theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset) bounds this starting index by $QB$. The timing identity transfers the comparison to the two least ticks. The full proof is checked by the Lean kernel.
+At a real optimum, fix the labels at integer endpoints. Subtract each remaining tight row from a reference row and divide by two. Adjust each column by its reference-row sign to obtain a system with coefficients zero or one. The determinant bound $N$ yields a common integral scaling $Q$. In each residue class of the half-radius index, both optimal scores have the same increment once the bounded integer constraints admit their stable values. The [grouped score theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset) bounds this starting index by $QB$. The timing identity transfers the comparison to the two least ticks. The full proof is checked by the Lean kernel.
 :::
 
-For six axes, [the determinant bound gives](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$ and $Q=360{,}360$, so $720{,}720$ is a sufficient common radius shift.
+::: {.theorem #thm-s22-previous-dimension-radius-step title="A shorter step from the preceding dimension's denominator bound" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/PreviousDimensionPeriod.physical_period_at_explicit_onset"}
+Let $k\ge1$, and let $Q_j$ be the value of $Q$ above for $j$ axes. Under the same reachability, distance, and complete exact-cover conditions, take any odd radius $r\ge 2Q_kB+1$. At the least attainable ticks for widths $r+1$ and $r+2Q_{k-1}+1$, the timing errors satisfy $E(r+2Q_{k-1})=E(r)$. The bound $B$ here is the one for $k$ axes.
+:::
+
+At a homogeneous unit-box optimum, a vertex has at least one label at an endpoint, so at most $k-1$ labels are free. The lower-dimensional determinant bound clears the denominators of the optimal direction. This gives an eventual step. Advance both radii by the known common period until the shorter step applies, and carry the equality back to the original onset. For seven axes, $Q_6=360{,}360$, giving a step of $720{,}720$.
 
 To check a proposed shift $2p$, the [finite-window criterion](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window) reduces the test to nonempty inclusion-minimal covers represented by nonincreasing natural weights and a natural quota. The total weight of an axis subset reaches the quota exactly when the subset contains a row of the cover. For each such cover, choose one bijective listing and compare the grouped floor gaps at $2n+1$ and $2(n+p)+1$ for every $QB\le n<QB+Q$. This window contains one index from every residue class. The criterion asks whether $2p$ is a common eventual shift in the stated geometric scope.
 
@@ -233,10 +237,6 @@ Fix an axis count $k\ge6$ and a natural number $p$. Suppose a single index $K$ w
 Add an axis of zero threshold weight and omit it from every cover row. At an odd radius the optimal real and grid scores both decrease by one, so their floor gap is unchanged. Thus a common shift in the larger dimension must work in the smaller dimension. The six-axis classification gives the necessary factor $120$. The full proof is checked by the Lean kernel.
 :::
 
-::: {.problem #prob-s22-higher-axis-step-120 title="Step 120 above six axes"}
-For each fixed $k>6$ under the conditions of [@thm-s22-common-shift-multiple-of-120], is $120$ a common eventual radius shift?
-:::
-
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="Step 120 from the explicit starting radius" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 Under the same conditions on the six axes, reachability, distance, and complete exact cover, use $Q$ and $B$ for six axes. For every odd radius $r\ge 2QB+1$, the least attainable ticks at widths $r+1$ and $r+121$ both exist. At these ticks the errors satisfy $E(r+120)=E(r)$.
 :::
@@ -251,4 +251,22 @@ Consider every reachable wall-free rectangle with six indexed bilateral axes, di
 
 ::: proof
 After removing redundant rows and sorting the threshold weights, the proof checks all 1,172 nonempty minimal covers in the six-axis inventory. For covers with a short translation, it checks the real and grid score bounds by residue class starting at the first odd radius at least $7$. The translation lengths divide $60$ in the index $n$ of the radius $r=2n+1$, giving a common radius shift of $120$. The example with weights $(7,3,3,3,1,1)$ and quota $9$ has $E(5)=1$ and $E(125)=0$, so the equality fails at radius $5$. The full proof is checked by the Lean kernel.
+:::
+
+## Common steps on seven axes
+
+In the seven-axis unit box, an optimal vertex can be chosen with at most six free labels. The determinant of a six-by-six zero-one matrix has absolute value at most nine. This small-order bound comes from the classical maximal determinant problem. [Browne et al. (2021, §6)](https://arxiv.org/html/2104.06756v2#S6) discuss the corresponding order-seven sign matrices. The tighter bound lowers the integral scaling here to $\operatorname{lcm}(1,\ldots,9)=2520$.
+
+::: {.theorem #thm-s22-seven-axis-step-5040 title="Step 5040 works from the explicit seven-axis onset" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset"}
+Under the same reachability, distance $D\ge7$, and complete exact-cover conditions, use the original seven-axis values of $Q$ and $B$. For each odd radius $r\ge2QB+1$, compute the errors at the least attainable ticks for widths $r+1$ and $r+5041$. Then $E(r+5040)=E(r)$.
+:::
+
+::: {.theorem #prob-s22-higher-axis-step-120 title="Step 120 fails on seven axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120.refutes_step120"}
+In the seven-axis scope of [@thm-s22-common-shift-multiple-of-120], step $120$ cannot be a common eventual radius shift. For any proposed common onset, there is a larger odd radius and a reachable exact cover whose errors differ at the least attainable ticks for widths $r+1$ and $r+121$.
+:::
+
+Use the cover with weights $(7,2,2,2,2,1,1)$ and quota $9$. At radius $14h+7$, attaining the real optimum $2h+1$ would force the weight-two labels to be even. Grid labels are all odd, so every signed sum of seven labels is odd. The optimal grid score is therefore at most $2h-1$, giving an error of at least $1$. At radius $14(h+9)+1$, the grid and real optima are $2(h+9)-1$ and $2(h+9)+1/7$, giving zero error. The two radii differ by $120$, and the discrepancy holds for every $h\ge1$. [Descent by one axis](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ) also rules out step $120$ in every higher dimension.
+
+::: {.problem #prob-s22-least-seven-axis-common-step title="The least common step on seven axes"}
+What is the least positive eventual radius step in this geometric scope? It is a multiple of $120$, strictly greater than $120$, and at most $5040$.
 :::
