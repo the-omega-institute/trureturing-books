@@ -177,10 +177,12 @@ $$
 
 ## 任意固定覆盖的奇半径周期
 
+从半径三起，五轴例子在奇半径上的周期是四，六轴例子的周期是六。把覆盖固定后，即使让任意多个成员模式沿行序变化，取整分差也仍会重复。
+
 ::: {.theorem #thm-s22-fixed-cover-odd-floor-period title="固定覆盖的奇半径取整差最终周期" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/ArbitraryCoverOddPeriod.floor_gap_eventual_odd_period"}
-固定 $k$ 个双侧轴上的有限覆盖和一份完整行序。存在正整数 $q$ 和自然数 $K$，使得对所有 $n\ge K$，在奇半径 $2n+1$ 与 $2(n+q)+1$ 上，实数最优分和格点最优分之差的一半向下取整后相等。
+固定 $k$ 个双侧轴上的非空有限覆盖和一份完整行序。存在正整数 $q$ 和自然数 $K$，使得对所有 $n\ge K$，在奇半径 $2n+1$ 与 $2(n+q)+1$ 上，实数最优分和格点最优分之差的一半向下取整后相等。
 :::
 
-对可达的无墙长方体，若目标距离至少为轴数、行序列出的是精确覆盖，且两个宽度的最早可达时刻均存在，[精确误差恒等式](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap)把两处实际计时误差分别化为上面的取整分差。因此同一个 $2q$ 也是 $E(r)$ 从 $r=2K+1$ 起在奇半径上的周期。
+对可达的无墙长方体，若目标距离至少为双侧轴数，且行序列出的是精确覆盖，[填充速率定理](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate)保证各个正宽度都有最早可达时刻。[精确误差恒等式](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap)把每个宽度的计时误差 $E(r)$ 化为对应半径的取整分差。因此同一个 $2q$ 也是 $E(r)$ 从 $r=2K+1$ 起在奇半径上的周期。
 
 在单位容量箱内取一组有理最优标签。清去分母并将方向加倍，可以同步平移两种标签，同时保持格点的奇偶性。实数最优分向下取整后，与格点最优分共享同一个线性上界。两者相对于该上界的整数余量在每个余数类中只能下降，最终各自稳定。此后，两种分数每次增加相同的量，取整分差便重复。结论适用于任意数目的变化成员模式。$q$ 和 $K$ 可以依赖覆盖，最小周期和起点的数值界另待确定。

@@ -177,10 +177,12 @@ An odd radius can also produce a discrepancy in the actual tick. The [six-axis c
 
 ## Eventual odd-radius periodicity for an arbitrary fixed cover
 
+At odd radii from three onward, the five-axis example has period four and the six-axis example has period six. With the cover fixed, the floor gap still repeats when any number of membership patterns vary along the listing.
+
 ::: {.theorem #thm-s22-fixed-cover-odd-floor-period title="The odd-radius floor gap of a fixed cover eventually repeats" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/ArbitraryCoverOddPeriod.floor_gap_eventual_odd_period"}
-Fix a finite cover on $k$ bilateral axes and a complete row listing. There are a positive integer $q$ and a natural number $K$ such that, for every $n\ge K$, the floor of half the difference between the real and grid optimal scores agrees at odd radii $2n+1$ and $2(n+q)+1$.
+Fix a nonempty finite cover on $k$ bilateral axes and a complete row listing. There are a positive integer $q$ and a natural number $K$ such that, for every $n\ge K$, the floor of half the difference between the real and grid optimal scores agrees at odd radii $2n+1$ and $2(n+q)+1$.
 :::
 
-For a reachable wall-free rectangle at distance at least the number of axes, take a complete listing of an exact cover. When the least attainable ticks at both widths exist, the [exact timing identity](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap) identifies each timing error with the corresponding grouped floor gap. The same $2q$ is therefore a period for $E(r)$ at odd radii from $r=2K+1$ onward.
+For a reachable wall-free rectangle at distance at least the number of bilateral axes, take a complete listing of an exact cover. The [fill-rate theorem](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate) guarantees a least attainable tick at every positive width. The [exact timing identity](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap) identifies the timing error $E(r)$ at each width with the floor gap at the corresponding radius. The same $2q$ is therefore a period for $E(r)$ at odd radii from $r=2K+1$ onward.
 
 Take rational optimal labels in the unit box. Clearing denominators and doubling the direction lets both sets of labels move while preserving parity on the grid. The real optimum rounded down and the grid optimum share an affine upper bound. Their scaled integer deficits can only decrease in each residue class and eventually stabilize. From then on, the two scores gain the same amount at each step, and the floor gap repeats. The result allows any number of varying membership patterns. The period $2q$ and the starting index $K$ may depend on the cover. The least period and a numerical bound for the onset remain open here.
