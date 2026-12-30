@@ -657,3 +657,42 @@ At the common threshold, the real-corner panel with both transverse axes and the
 Across the four axis rays each transverse doubled type covers two rays, and each required non-real strong type covers one. After the four required real types, at least two additional addresses are therefore necessary. The first paired prefix is 22, since 13 and 22 cover all rays and the first non-real strong address is later. Each forward prefix must contain the four real signed types, whose first complete prefixes are 118 for the same-sign orientation and 59 for the opposite sign. These prefixes already contain both transverse doubled axes.
 
 The replay solves for the positive coincident clock together with the exact stationary mounting at two spans. It checks simultaneous stationarity, the equality of the two balances, and direct gate readout of both complete sets in all three conventions.
+
+## The real–mixed boundary depends on the sign of the clock {#ou-rh-thin-native-primitive-two-letter-real-mixed-boundary}
+
+At the boundary $J=|d|/2$, let $d=\pm 2z_0/\sqrt5$ and use the limiting height tilt and the preferred mounting branch of the [near-axis length chart](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). Write $h=z+Ms^3$, where $|M|\le 1$ and the imbalance tends to the chart's $y_0$. The largest non-real and real corner readings at an axis roll agree through order $s^3$. At order $s^4$ the non-real corner wins for $d<0$ and the real corner wins for $d>0$. This holds for all four axis rays and all three raw readout conventions. The interval for $M$ includes both limiting length-switch locations $\pm|d|$.
+
+### The first coefficient after the tie
+
+Write $R_t,R_n$ for the target and native weighted transverse Spin magnitudes and use the expansions
+$$
+z=z_0s^2+z_1s^3+O(s^4),\quad R_t+R_n=s+u s^2+o(s^2),\quad
+R_t-R_n=d s^2+g s^3+o(s^3).
+$$
+Let $A,B$ be the target and native scalar squares and set $\tau=B-A$. Then $\tau=(R_t^2-R_n^2+z^2)/(A+B-1)$, so $\tau=d s^3+(g+du+z_0^2)s^4+o(s^4)$. In the roll coordinates of the [mixed corner formulas](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches), put $X=(h^2+R_t^2-R_n^2)/(2h)$ and $Y=\sqrt{R_t^2-X^2}$. Their expansions $X=x_as+x_bs^2+o(s^2)$ and $Y=J s/(2z_0)+y_bs^2+o(s^2)$ have coefficients
+$$
+x_a=\frac{d}{2z_0},\qquad
+x_b=\frac{z_0}{2}+\frac{g+du}{2z_0}-\frac{d(z_1+M)}{2z_0^2},\qquad
+y_b=\frac{z_0}{J}\left(\frac{u+d}{2}-2x_ax_b\right).
+$$
+
+Write $\epsilon=\operatorname{sgn}(d)$. The axis gap between the strongest non-real and real corners, using their exact even terms, is
+$$
+\frac{\epsilon}{2}\left(\frac{(X+\epsilon Y+z)^2}{A}-\frac{(X+\epsilon Y-h)^2}{B}-\tau\right)-|\tau|.
+$$
+Here $A$ and $B$ have a common correction of order $s^2$, while $A-B=O(s^3)$. Thus their denominators affect the difference of squares only from order $s^5$. The order $s^3$ term is $J-|d|/2=0$. The order $s^4$ term is
+$$
+F_d(M)=2z_0(\epsilon x_b+y_b)+\frac{(2z_1+M)(|d|+J)}{2z_0}
+ -\frac{3\epsilon}{2}(g+du+z_0^2).
+$$
+In particular $F_d$ is affine in $M$, with slope $7|d|/(4z_0)$. The replay encloses its two endpoint values by $740< -\epsilon F_d(\pm1)<760$. The bounds are uniform on the interval by affinity. The four rays give the same formula by the signed coordinate rotations of the two reinforcing rows.
+
+### The switch at small positive span
+
+Fix $M$ and any analytic imbalance chart with $y(0,d)=y_0(d)$. At $d_0=\pm2z_0/\sqrt5$ the axis gap divided by $s^3$ extends analytically to $s=0$, with initial value $J-|d|/2$ and $d$ derivative $-5\operatorname{sgn}(d_0)/2$. The implicit function theorem gives the unique nearby switch
+$$
+d_*(s,M)=d_0+\frac{2\operatorname{sgn}(d_0)}{5}F_{d_0}(M)s+O(s^2).
+$$
+Both switches shift toward smaller signed $d$, with a coefficient strictly between $-304$ and $-296$ for $|M|\le1$.
+
+To compute the coefficients, set $x_0=\sqrt s$, $T=k^2s^3/4$ and use the exact target middle scalar square $(1-2s)/((1-s)(1-2T))$, which follows from the product clock. The skew components of the closed transport matrix are four times the weighted Spin components. For the native triangle set $r=1-2s$, $P=r\exp(4d s^2)$ and $E=\exp(y_0s^2)$. Its Gram determinant is $(1-r)(1+r-2P)-P(E-E^{-1})^2$. If this determinant is $G$ and $S=1+r+\sqrt P(E+E^{-1})$, the native weighted radius is $S\sqrt G/(S^2+G)$. The replay uses ball series for these coefficients and evaluates the original gate traces at the boundary clocks.
