@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8e1644d356dc1d98fd9242d515babf316b3d4c58",
-  "pinned_at": "2026-12-30T17:19:42Z",
+  "commit": "e3a0ceb45a5a0bc969b2dc8d5eb20d391e56847b",
+  "pinned_at": "2026-12-30T19:15:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17483,6 +17483,19 @@
       "statement_id": "sha256:c916cd0a4484a814e97a8e4de813af1c98b1fae5053efe85b9cfdfcfa5e9c8dd",
       "line": 430,
       "signature": "theorem physical_cutoff_of_succ (k cut : ℕ) : PhysicalCutoff (k+1) cut → PhysicalCutoff k cut",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.every_common_period_above_six_dvd": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.CommonPeriodAxisLift.every_common_period_above_six_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:b9b621ccd62f9a0a8c5b03f0159c330e80cac35ccfa595c73a7401c14c5c3045",
+      "line": 97,
+      "signature": "theorem every_common_period_above_six_dvd (k p : ℕ) (enough : 6 ≤ k) (common : PhysicalCommonPeriod k p) : 60 ∣ p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
