@@ -174,3 +174,15 @@ $$
 固定完整非空的覆盖行序，指定两个不同的占用成员模式，其余模式各至多变化两次。[半径分类定理](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period)说明，若存在两分差值，出现差值的正偶半径恰为首个差值半径的正奇数倍。[首个差值半径定理](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two)进一步证明首个半径必为二。若在半径 $2h$ 出现两分差值，按累积权重将紧行作半周配对，可得偶整数的实数最优分是 $2h$ 的倍数。因此半径二已有差值时，全部正偶差值半径恰为 $2,6,10,\ldots$。
 
 奇半径也会出现真实的计时偏差。[六轴反例](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionRefutation.refutes_two_exception_odd_floor)取无墙长方体的左边距全为 $1$，右边距为 $(2,2,3,3,4,4)$，粗格距离为 $14$。完整最小赢集顺序由掩码 $(29,30,45,46,52,51,56)$ 给出，最低位对应轴 $0$，各列翻转次数为 $(5,6,1,2,2,1)$。半径 $3$ 时，压缩后的格点标签限于 $1$ 或 $3$，枚举 $64$ 个向量得到最优得分 $2$。实数标签 $(1,1,2,2,3,3)$ 在七行均得 $4$，掩码 $52$ 和 $56$ 的平均得分给出上界 $4$。精确格点公式给出最早可达时刻 $48$，实数最优值代入取整公式给出 $49$。这个反例否定了允许两列例外时对所有奇半径套用实数取整公式。 对同一个长方体，[奇半径周期定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusTwoExceptionPeriod.actual_and_real_floor_at_odd_radius)给出每个奇半径 $r\ge3$ 的实数最优分数 $4r/3$，以及格点最优分数 $2(\lfloor2r/3\rfloor-\mathbf{1}_{3\mid r})$。因此实数取整时刻恰在 $r\equiv3\pmod6$ 时比最早可达时刻多一拍，其余奇半径在所述范围内两者相同。这个周期由固定的七行覆盖及三个奇余数类中的可达格点给出。
+
+## 任意固定覆盖的奇半径周期
+
+从半径三起，五轴例子在奇半径上的周期是四，六轴例子的周期是六。把覆盖固定后，即使让任意多个成员模式沿行序变化，取整分差也仍会重复。
+
+::: {.theorem #thm-s22-fixed-cover-odd-floor-period title="固定覆盖的奇半径取整差最终周期" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/ArbitraryCoverOddPeriod.floor_gap_eventual_odd_period"}
+固定 $k$ 个双侧轴上的非空有限覆盖和一份完整行序。存在正整数 $q$ 和自然数 $K$，使得对所有 $n\ge K$，在奇半径 $2n+1$ 与 $2(n+q)+1$ 上，实数最优分和格点最优分之差的一半向下取整后相等。
+:::
+
+对可达的无墙长方体，若目标距离至少为双侧轴数，且行序列出的是精确覆盖，[填充速率定理](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate)保证各个正宽度都有最早可达时刻。[精确误差恒等式](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap)把每个宽度的计时误差 $E(r)$ 化为对应半径的取整分差。因此同一个 $2q$ 也是 $E(r)$ 从 $r=2K+1$ 起在奇半径上的周期。
+
+在单位容量箱内取一组有理最优标签。清去分母并将方向加倍，可以同步平移两种标签，同时保持格点的奇偶性。实数最优分向下取整后，与格点最优分共享同一个线性上界。两者相对于该上界的整数余量在每个余数类中只能下降，最终各自稳定。此后，两种分数每次增加相同的量，取整分差便重复。结论适用于任意数目的变化成员模式。$q$ 和 $K$ 可以依赖覆盖，最小周期和起点的数值界另待确定。
