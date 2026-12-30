@@ -219,6 +219,8 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | `asymmetric-encounter-tilted-simultaneity-river-sandbox` | 同室两只钟在同一预算下走 `10 / 1` 拍，光线相交没有停留，倾斜同时面改变剩余等待时间，顺逆流耗时 `2 / 6`，共享巨引源下三只钟走 `12 / 3 / 1` 拍 | `same-room-pixel5-coarse-grain-10to1-clock-split` `pure-light-zero-dwell-vs-folded-9bit-waiting` `tilted-simultaneity-5t-plus-3x-dreaming-vs-waiting` `gullstrand-painleve-river-downstream2-upstream6` `great-attractor-three-body-12to3to1-cascade` |
 | `pure-light-info-refraction-soliton-reunion-sandbox` | 区分相位与位置的返回，比较四条波导的跨格延迟，看波面向密处偏转、两束孤子同步跨格后停留 `7` 拍，再把负载清零 | `micro-null-step-zitterbewegung-geon-mass` `hamming-info-density-refractive-ladder-28-14-7-4` `huygens-wavefront-tilt-toward-dense-knot` `asymmetric-soliton-reunion-t24-x12-and-dwell7` `unpinning-dispersion-back-to-c1-free-light` |
 | `why-pure-light-feels-real-rigidity-sandbox` | 对照慢光结的同阶节拍、费米子同模共占限制和独立接触的 `7/8` 非零残差，尝试次拍局域擦除，再用折返光钟区分固有时与变化拍，留下感质问题 | `impedance-4to4-and-fermi-2016-pauli-wall` `daydream-zero-surprise-vs-chair7-seven-eighths-otherness` `bijective-wake-escape-zero-of-64-local-undo` `folded-knot-lived-ticks-vs-unfolded-flash-zero` `four-pillars-of-reality-and-qualia-horizon` |
+| `closed-4096-shepard-descent-no-perpetual-motion-sandbox` | 沿四极势走完一圈，再看系统把占据位送入浴并取回。转动四壳窗，比较降势收益、擦除成本和有限负载。 | `closed-4096-bijection-zero-loop-sum` `sys64-bath64-six-tick-descent-and-backflow` `klein-4shell-shepard-cascade-constant-12` `szilard-bennett-zoom-erasure-zero-net-work` `punctured-arc-1153-persistent-current-vs-load` |
+| `klein-moving-attractor-rolling-credit-sandbox` | 比较固定南极与移动对跖点。跟踪一壳的结清、四壳的信用接力，以及全零穿喉后的重燃。 | `sphere-south-pole-deadlock-vs-klein-moving-horizon` `klein-zero-loan-exclusion-8-static-vs-8-active` `individual-shell-settlement-vs-stutter-sleep` `four-shell-rolling-refinancing-relay-ring` `forced-all-zero-klein-throat-reignition` |
 
 ### 各页面的依据分层、用语与分工
 
@@ -590,6 +592,10 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 `pure-light-info-refraction-soliton-reunion-sandbox`（`OMEGA//PURE-LIGHT-REFRACT`，§39.23，原命题 `A230`）青色标去程、真空侧或孤子 A，品红标回程、信息结或孤子 B，紫色标内部相位与相逢后的停留。`NUM` 区分 `15` 拍相位返回和 `30` 拍联合返回。默认四条波导在 `28` 拍内走 `28、14、7、4` 格。两束孤子在第 `22、23` 拍已同处第 `11` 格，第 `24` 拍同步跨入第 `12` 格。`MODEL` 约定 `n = 1 + wt_H(u₆)`，相逢后密度相加，解锁时负载清零。惠更斯波面与光学度规列 `ARGUED`，光包稳定性和延迟规则的微观来源列 `OPEN`。
 
 `why-pure-light-feels-real-rigidity-sandbox`（`OMEGA//REALITY-RIGIDITY-42`，§39.24，原命题 `A231`）青色标指尖和观察者，品红标泡利墙、远场和感质边界，紫色标桌面与近场。首卡保留 `impedance-4to4-and-fermi-2016-pauli-wall` 标识。`MODEL` 中 `n = 4 : 4 = 1 : 1` 表示同阶慢光节拍与折射率匹配，使两个结在同一频带耦合。电磁波阻抗 `Z = √(μ/ε)` 另有定义。`NUM` 中 `4096 = 2080 + 2016`，反对称基底内完全相同的单粒子模式允许共占 `0/64`。另一个 `0/64` 仅指尾迹回返前，第二拍的局域控制无法清除 `r₃`，固定控制的全局更新仍可逆。往返 `Δτ² = 16` 与四次采样中的三次变化分开读。物质稳定性文献列 `ARGUED`，触感本身列 `OPEN`。
+
+`closed-4096-shepard-descent-no-perpetual-motion-sandbox`（`OMEGA//NO-PERPETUAL-4096`，§39.25，原命题 `A232`）青色标下降、系统或保留面，品红标回卷、浴、擦除税与余链支撑，紫色标闭合基环、壳、喉口与负载格。琥珀只标当前选择。四极势的 256 个闭环全部结平；系统与浴在 4096 个态上双射并守恒，第 6 拍的 `2751` 回流至第 12 拍的 `1344`。四壳周期为 4，总势为 12；64 个缩放账的净功为零。余链 `1153` 在保留六面上无旋，赤道奇环流，有限负载满后停止取功。依据分为 `NUM / MODEL / ARGUED / OPEN`，开放问题锚为 `#prob-ch39-closed-4096-macroscopic-poincare-horizon-and-floquet-load`。
+
+`klein-moving-attractor-rolling-credit-sandbox`（`OMEGA//KLEIN-ATTRACTOR-CREDIT`，§39.26，原命题 `A233`）青色标异或图、活跃壳与活跃信用，品红标对跖终点、势与边界反转，紫色标喉道焦点、固定核与展期回路，灰色标静止或字零，琥珀只标当前选择。球面抵达固定南极后无下坡，移动对跖点始终在六位之外。借款通量分布为 `[8,24,24,8]`，零借款态无固定点。展期周期为 8，各壳轮流读到字 0；阶梯周期为 4，各壳轮流读到零势字 42。强制全零第 1 拍重燃，第 8 拍暂归零，第 9 拍再燃。开放问题锚为 `#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing`。
 
 ## 正文里的引用（中英文版本位置与卡名相同）
 
@@ -1785,6 +1791,18 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.24.2 末（式 `(39.24.4)` 折返慢光静止极大弦固有时平方 $\Delta\tau_{\mathrm{chord}}^2 = 16$ 与查尔默斯硬问题边界段之后、定义 `def-ch39-endogenous-slow-light-reality-rigidity-model` 之前） | `why-pure-light-feels-real-rigidity-sandbox` · `folded-knot-lived-ticks-vs-unfolded-flash-zero` |
 | 第三十九章 | §39.24.3 中（四大内生现实刚性支柱总对照表及总结句之后、例 `ex-ch39-why-pure-light-feels-real-ten-channel-audit` 之前） | `why-pure-light-feels-real-rigidity-sandbox` · `four-pillars-of-reality-and-qualia-horizon` |
 | 第三十九章 | §39.24 末（全书三十九章编号正文收官并迈入终章 `coda.md` 段落之后） | `why-pure-light-feels-real-rigidity-sandbox` 完整实验室 |
+| 第三十九章 | §39.25.1.1 末（式 `(39.25.1)` 四节点闭环零净势降恒等式与 `256` 种势赋值穷举段之后） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `closed-4096-bijection-zero-loop-sum` |
+| 第三十九章 | §39.25.1.2 末（式 `(39.25.2)` 阶为 `12` 的系统—热浴可逆交换门、第 `6` 拍满载与回流周期表段之后、§39.25.2 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `sys64-bath64-six-tick-descent-and-backflow` |
+| 第三十九章 | §39.25.2.1 中（式 `(39.25.3)` 喉道等距映射与四壳谢泼德瀑布恒定总势 `12` 段之后） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `klein-4shell-shepard-cascade-constant-12` |
+| 第三十九章 | §39.25.2.1 末（同标尺变焦降势收益与西拉德—兰道尔—贝内特出壳重置账对消段之后、§39.25.2.2 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `szilard-bennett-zoom-erasure-zero-net-work` |
+| 第三十九章 | §39.25.2.2 末（式 `(39.25.4)` 穿孔圆弧 `1153` 余链环流与六格负载边界段之后、定义 `def-ch39-closed-4096-shepard-no-perpetual-motion-model` 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `punctured-arc-1153-persistent-current-vs-load` |
+| 第三十九章 | §39.25 末（转入 §39.26 克莱因移动对跖视界与展期信贷过渡段之后） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` 完整实验室 |
+| 第三十九章 | §39.26.1 末（式 `(39.26.1)` 固定球面南极死锁对比克莱因 `384 / 384` 移动对跖视界段之后、§39.26.2 之前） | `klein-moving-attractor-rolling-credit-sandbox` · `sphere-south-pole-deadlock-vs-klein-moving-horizon` |
+| 第三十九章 | §39.26.2.1 末（式 `(39.26.2)` 全局复式异或零和、单壳字零结清与变化拍固有时段之后、§39.26.2.2 之前） | `klein-moving-attractor-rolling-credit-sandbox` · `individual-shell-settlement-vs-stutter-sleep` |
+| 第三十九章 | §39.26.2.2 第 1 条末（零借款对角态 `0 / 8` 互换排除与满通量 `Φ = 3` 克莱因固定核 `8 / 8` 段之后、第 2 条之前） | `klein-moving-attractor-rolling-credit-sandbox` · `klein-zero-loan-exclusion-8-static-vs-8-active` |
+| 第三十九章 | §39.26.2.2 第 2 条末（强制全零初态球面静止对比克莱因穿喉 `16515072` 次拍重燃与零通量扇区段之后、第 3 条之前） | `klein-moving-attractor-rolling-credit-sandbox` · `forced-all-zero-klein-throat-reignition` |
+| 第三十九章 | §39.26.2.2 第 3 条末（式 `(39.26.3)` 四壳“借新还旧”展期信用接力轨道段之后、定义 `def-ch39-klein-moving-attractor-and-rolling-credit-model` 之前） | `klein-moving-attractor-rolling-credit-sandbox` · `four-shell-rolling-refinancing-relay-ring` |
+| 第三十九章 | §39.26 末（全书三十九章编号正文总收官并迈入终章 `coda.md` 段落之后） | `klein-moving-attractor-rolling-credit-sandbox` 完整实验室 |
 
 ## 增删或修改一张卡之后
 
