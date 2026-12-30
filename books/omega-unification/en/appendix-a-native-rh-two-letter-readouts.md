@@ -625,3 +625,35 @@ Below the lower switch the corner-optimal axis roll puts all other types strictl
 Between the thresholds and at the upper equality, all four real types are necessary. Removing a type allows the other slope to decrease on an axis ray. At the upper equality the larger doubled row also decreases on that move. Above the upper threshold the full optimum is strictly larger than the corner-only optimum at its stationary mounting, so omitting either transverse axis permits a strict decrease on that ray. Omitting a real corner on an interior real-balance ray likewise lets the angle increase and the doubled row decrease; the non-real replacement has strict slack. This proves all four counts. In particular the paired prefix increases from 19 to 22 at the upper transition, while the two forward prefixes already contain both transverse doubled axes.
 
 The replay solves the two exact stationary switch equations at $\kappa=-2.8$ and compares the full gate readout to the selected real-corner addresses. It verifies the previous-prefix deficit at the axial equality and compares the measured switch separation to its leading coefficient.
+
+## The clocks where the mixed length switches coincide {#ou-rh-thin-native-primitive-two-letter-coincident-clock}
+
+In the [mixed corner regime](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches), use $s=x_0^2$, $d=\kappa/4$, and $z_0=k/4$. For each sufficiently small positive $s$, there is one exact clock near each limiting clock $d_\pm=\pm3z_0/\sqrt{13}$ at which the corner and real-panel length thresholds coincide. Write these clocks as $d_\pm(s)=d_\pm+O(s)$. Their common length threshold needs six addresses in every raw convention. Its first prefixes are 22 for paired readout, 118 for the forward orientation with the same sign as $d$, and 59 for the opposite orientation.
+
+### Exact coincidence and quadratic reopening of the length interval
+
+Use the notation $C,R,y_C,y_R,\lambda_C,\lambda_R,a,H,B$ of the mixed-clock calculation. At the length $\lambda_C(s,d)$ define the scaled difference of stationary mountings
+$$
+\Xi(s,d)=\frac{y_C(s,\lambda_C(s,d);d)-y_R(s,\lambda_C(s,d);d)}{s^3}.
+$$
+The analytic length and stationary equations make $\Xi$ analytic at $s=0$. In the local variables used for the stationary equations their derivatives are nonzero. The first three coefficients of the unscaled difference cancel, and the mixed-clock expansion gives
+$$
+\Xi(0,d)=-B(d)/H(d).
+$$
+At $d_\pm$ the coefficient $B$ has a simple zero. Indeed $B'=-y_0z_0^2/(4J^3)\ne0$ on either fixed sign branch, using $y_0\ne0$. The implicit function theorem yields the unique nearby exact zeros $d_\pm(s)$. At such a zero, the same mounting minimizes both panels and meets $C=R$, so $\lambda_C=\lambda_R$. Conversely, if the length thresholds coincide, $C(y_C)=R(y_C)$ and $C(y_R)=R(y_R)$ at the common length. Since $C$ and $R$ have unique minima, the two inequalities $C(y_C)\le C(y_R)$ and $R(y_R)\le R(y_C)$ force equality of the two mountings.
+
+Near either exact clock the two thresholds have the sharper factorization
+$$
+\lambda_R(s,d)-\lambda_C(s,d)=s^7(d-d_\pm(s))^2 W_\pm(s,d),
+\qquad
+W_\pm(0,d_\pm)=\frac{3[B'(d_\pm)]^2}{2H(d_\pm)a(d_\pm)}>0 .
+$$
+For this factorization, evaluate $C-R$ at $y_R$ and at length $\lambda_C$. Its value is the sum of the two increases from the separate stationary minima, each divisible by $(y_C-y_R)^2$. The corresponding Taylor integral factors have limits $H/2$ and $H$ after dividing by $s$. The length derivative used to convert this difference to $\lambda_R-\lambda_C$ has absolute limit $a$. Substituting the analytic factorization of $\Xi$ at its simple zero gives the formula. At the fixed limiting clock $d=d_\pm$ this proves the upper bound $O(s^9)$ for the length split.
+
+### Complete sets at coincidence
+
+At the common threshold, the real-corner panel with both transverse axes and the mixed corner panel each attain the full minimum. The former uses six addresses. Every one of the four required real types is still necessary: in a ray where that type controls the weaker slope, removing it allows a slight roll beyond the common minimum, decreasing the larger doubled coordinate and the surviving strong slope. If both the larger doubled axis and the strong non-real type of a ray are missing, the real-only corner balance on that ray is strictly below the common optimum. Indeed the scaled radial gap tends to $Q>D$ and removing the doubled axis and the stronger non-real type gives a real-corner correction of $M+D$ instead of $2M$ at $M=Q$.
+
+Across the four axis rays each transverse doubled type covers two rays, and each required non-real strong type covers one. After the four required real types, at least two additional addresses are therefore necessary. The first paired prefix is 22, since 13 and 22 cover all rays and the first non-real strong address is later. Each forward prefix must contain the four real signed types, whose first complete prefixes are 118 for the same-sign orientation and 59 for the opposite sign. These prefixes already contain both transverse doubled axes.
+
+The replay solves for the positive coincident clock together with the exact stationary mounting at two spans. It checks simultaneous stationarity, the equality of the two balances, and direct gate readout of both complete sets in all three conventions.
