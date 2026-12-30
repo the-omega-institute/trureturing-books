@@ -238,5 +238,5 @@ Consider every reachable wall-free rectangle with six indexed bilateral axes, di
 :::
 
 ::: proof
-After removing redundant rows and sorting the threshold weights, Lean checks every nonempty minimal cover in the six-axis inventory. For short translation lengths it checks the real and grid score bounds on each residue class. These lengths divide $60$ in the index $n$ of the radius $r=2n+1$, so the resulting gaps repeat after a radius shift of $120$. The example with weights $(7,3,3,3,1,1)$ and quota $9$ has $E(5)=1$ and $E(125)=0$. At radius $125$ the weights are legal grid labels with minimum row score zero, and two complementary rows give the matching real upper bound.
+After removing redundant rows and sorting the threshold weights, the proof checks all 1,172 nonempty minimal covers in the six-axis inventory. For covers with a short translation, it checks the real and grid score bounds by residue class starting at the first odd radius at least $7$. The translation lengths divide $60$ in the index $n$ of the radius $r=2n+1$, giving a common radius shift of $120$. The example with weights $(7,3,3,3,1,1)$ and quota $9$ has $E(5)=1$ and $E(125)=0$, so the equality fails at radius $5$. The full proof is checked by the Lean kernel.
 :::
