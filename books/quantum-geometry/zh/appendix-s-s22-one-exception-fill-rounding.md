@@ -204,10 +204,14 @@ $$
 :::
 
 ::: proof
-在实数最优点处，先固定已处于整数端点的标签，再从其余紧行减去同一条参考行，得到二元系数系统。行列式界 $N$ 给出公用的整化倍率 $Q$。在半径下标的每个余数类中，有界整数约束达到稳定值后，两种最优分的增量相同。[分组得分定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset)给出起始下标上界 $QB$。计时恒等式把分差的比较转移到两个最早可达时刻。完整证明由 Lean 内核检查。
+在实数最优点处，先固定已处于整数端点的标签。用参考行减去其余紧行并除以二，再按参考行的符号调整各列，得到系数为零或一的系统。行列式界 $N$ 给出公用的整化倍率 $Q$。在半径下标的每个余数类中，有界整数约束达到稳定值后，两种最优分的增量相同。[分组得分定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset)给出起始下标上界 $QB$。计时恒等式把分差的比较转移到两个最早可达时刻。完整证明由 Lean 内核检查。
 :::
 
-对六条双侧轴，[行列式上界给出](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$、$Q=360{,}360$，所以 $720{,}720$ 是一个可用的统一半径步长。
+::: {.theorem #thm-s22-previous-dimension-radius-step title="用低一维的分母界缩短步长" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/PreviousDimensionPeriod.physical_period_at_explicit_onset"}
+设 $k\ge1$，记 $Q_j$ 为用 $j$ 条轴代入上式所得的 $Q$。在上述可达性、距离和完整精确覆盖条件下，对每个奇半径 $r\ge 2Q_kB+1$，在宽度 $r+1$ 和 $r+2Q_{k-1}+1$ 各自的最早可达时刻计算误差，有 $E(r+2Q_{k-1})=E(r)$。这里的 $B$ 仍取 $k$ 轴对应的界。
+:::
+
+单位箱的齐次最优顶点至少有一个标签达到端点，因此至多有 $k-1$ 个自由标签。较低维的行列式界就足以清去最优方向的分母。这先给出一个最终步长。用已知统一周期把两个半径同时推进到稳定区，再把误差等式带回原起点。七轴时 $Q_6=360{,}360$，给出步长 $720{,}720$。
 
 若要判断给定的步长 $2p$，[有限窗口判据](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window)只需考虑由非增自然数权重和自然数配额表示的非空极小覆盖。轴的子集恰在包含覆盖的一行时达到配额。对每个这样的覆盖，选取一份双射行序，对每个满足 $QB\le n<QB+Q$ 的下标，比较半径 $2n+1$ 和 $2(n+p)+1$ 的分组取整差。窗口中每个余数类恰出现一次。判据回答的是 $2p$ 在上述几何范围内是否为统一的最终步长。
 
@@ -233,10 +237,6 @@ $$
 加一条阈值权重为零的轴，且所有覆盖行都不包含它。在奇半径处，实数最优分和格点最优分都减少一，因此取整差不变。所以较高维的共同步长在较低维也必须有效。由六轴的精确判据，步长必须被 $120$ 整除。完整证明由 Lean 内核检查。
 :::
 
-::: {.problem #prob-s22-higher-axis-step-120 title="六轴以上的步长一百二十"}
-对每个固定的 $k>6$，在 [@thm-s22-common-shift-multiple-of-120] 的条件下，$120$ 是否为共同的最终半径步长？
-:::
-
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="从显式起点起可用步长一百二十" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 在同样的六轴、可达性、距离和完整精确覆盖条件下，取六轴对应的 $Q$ 和 $B$。对每个奇半径 $r\ge 2QB+1$，宽度 $r+1$ 与 $r+121$ 的最早可达时刻均存在。在这两个时刻计算的误差满足 $E(r+120)=E(r)$。
 :::
@@ -251,4 +251,22 @@ $$
 
 ::: proof
 删去冗余行并按阈值权重排序后，证明核对六轴枚举中的全部 1,172 个非空极小覆盖。对使用短平移的覆盖，从不小于 $7$ 的第一个奇半径起，按余数类核对实数与格点得分的界。以半径 $r=2n+1$ 的下标 $n$ 计，这些平移长度都整除 $60$，因而得到共同半径步长 $120$。权重为 $(7,3,3,3,1,1)$、配额为 $9$ 的例子满足 $E(5)=1$、$E(125)=0$，所以半径 $5$ 处的等式不成立。完整证明由 Lean 内核检查。
+:::
+
+## 七轴的共同步长
+
+在七轴单位箱中，可以选取一个至多有六个自由标签的最优顶点。六阶零一矩阵的行列式绝对值至多为九。这是经典最大行列式问题中的小阶界。[Browne 等的综述（2021，第 6 节）](https://arxiv.org/html/2104.06756v2#S6)给出了相应的七阶符号矩阵背景。在这里，较紧的行列式界将整化倍率降至 $\operatorname{lcm}(1,\ldots,9)=2520$。
+
+::: {.theorem #thm-s22-seven-axis-step-5040 title="七轴从显式起点可用步长五千零四十" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset"}
+在上述可达性、距离 $D\ge7$ 和完整精确覆盖条件下，取原统一界中七轴对应的 $Q$ 和 $B$。对每个奇半径 $r\ge2QB+1$，在宽度 $r+1$ 和 $r+5041$ 的最早可达时刻计算的误差满足 $E(r+5040)=E(r)$。
+:::
+
+::: {.theorem #prob-s22-higher-axis-step-120 title="步长一百二十在七轴失效" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120.refutes_step120"}
+在 [@thm-s22-common-shift-multiple-of-120] 的七轴范围内，$120$ 无法成为共同的最终半径步长。也就是说，任取统一起点，都存在超过它的奇半径和一个可达精确覆盖，使宽度 $r+1$ 和 $r+121$ 在各自最早可达时刻的误差不同。
+:::
+
+取权重 $(7,2,2,2,2,1,1)$、配额 $9$ 的覆盖。在半径 $14h+7$ 处，达到实数最优分 $2h+1$ 会迫使权重二的标签为偶数。格点标签都是奇数，每行的七项带符号和仍是奇数，所以格点最优分至多为 $2h-1$，误差至少为 $1$。在半径 $14(h+9)+1$ 处，格点最优分为 $2(h+9)-1$，实数最优分为 $2(h+9)+1/7$，误差为零。两个半径相差 $120$，差异对每个 $h\ge1$ 都成立。[逐轴降维](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ)也排除了任意更多轴上的共同步长 $120$。
+
+::: {.problem #prob-s22-least-seven-axis-common-step title="七轴的最小共同步长"}
+满足上述物理条件的最小正共同最终半径步长是多少？它必须被 $120$ 整除，严格大于 $120$，且至多为 $5040$。
 :::

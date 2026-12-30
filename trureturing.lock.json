@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "082f60435ded6badf15160a3080f90f7b8676a78",
-  "pinned_at": "2026-12-30T19:53:14Z",
+  "commit": "b52d615a87ad6978f47b720a2b6fd0c645dc0e95",
+  "pinned_at": "2026-12-30T21:18:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17502,6 +17502,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.CommonPeriodAxisLift.physical_common_period_of_succ",
+      "kind": "theorem",
+      "statement_id": "sha256:b9b621ccd62f9a0a8c5b03f0159c330e80cac35ccfa595c73a7401c14c5c3045",
+      "line": 60,
+      "signature": "theorem physical_common_period_of_succ (k p : ℕ) : PhysicalCommonPeriod (k+1) p → PhysicalCommonPeriod k p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound.physical_cutoff_lower_bound": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.EvenAxisCutoffLowerBound.physical_cutoff_lower_bound",
@@ -17762,6 +17775,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/PreviousDimensionPeriod.physical_period_at_explicit_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/PreviousDimensionPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.PreviousDimensionPeriod.physical_period_at_explicit_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:753f17230537ec861ae80f3727bd690fa0af21be9f7aaed9b6e70df8fb06685b",
+      "line": 41,
+      "signature": "theorem physical_period_at_explicit_onset {d k m : ℕ} (positive : 0 < k) (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (reachable : (feasibleVectors L R D).Nonempty) (enough : k ≤ D) (cover : ExactCover L R D e M) (complete : Function.Surjective rows) (n : ℕ) (large : halfPeriod k * smallBound k ≤ n) (first next : ℕ) (firstLeast : IsLeast {t | AttainableBy L R (2*n+1+1) D t} first) (nextLeast : IsLeast {t | AttainableBy L R (2*(n+halfPeriod (k-1))+1+1) D t} next) : physicalGap D M rows (2*(n+halfPeriod (k-1))+1) next = physicalGap D M ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/RealAxisScores.real_score_iff_axis_labels": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/RealAxisScores",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.RealAxisScores.real_score_iff_axis_labels",
@@ -17788,6 +17814,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:a0c07e70f38430cc2cbc289419b33b139ef52f7a3608c105d528c5af3a297e5e",
+      "line": 40,
+      "signature": "theorem physical_step5040_at_explicit_onset {d m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin 7 ≃ Axis L R) (M : Finset (Finset (Fin 7))) (rows : Fin (m + 1) → ↥M) (reachable : (feasibleVectors L R D).Nonempty) (enough : 7 ≤ D) (cover : ExactCover L R D e M) (complete : Function.Surjective rows) (n : ℕ) (large : halfPeriod 7 * smallBound 7 ≤ n) (first next : ℕ) (firstLeast : IsLeast {t | AttainableBy L R (2 * n + 1 + 1) D t} first) (nextLeast : IsLeast {t | AttainableBy L R (2 * (n + 2520) + 1 + 1) D t} next) : physicalGap D M rows (2 * (n + 2520) + 1) next = physicalGap D M rows (2 * n + 1) first",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffFiveRefutation.refutes_cutoff_through_five": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffFiveRefutation",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisCutoffFiveRefutation.refutes_cutoff_through_five",
@@ -17808,6 +17847,19 @@
       "statement_id": "sha256:2c8d1171cdf6e2977d87aa6d0c14097f2598235d204dcd037b44ac63550539cc",
       "line": 132,
       "signature": "theorem seven_axis_cutoff_six : PhysicalCutoff 7 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120.refutes_step120": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisStep120.refutes_step120",
+      "kind": "theorem",
+      "statement_id": "sha256:6f5b66bd50dc05b3720d4c056c23841001f64cb19a548c10a0a14f632c65b9ee",
+      "line": 202,
+      "signature": "theorem refutes_step120 : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -17871,7 +17923,7 @@
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisExactPeriod.physicalCommonPeriod_six_iff_dvd",
       "kind": "theorem",
       "statement_id": "sha256:f43043b98c141e99e404998041b9f4211418d60b4c8628a2aec760e0a0388d9f",
-      "line": 99,
+      "line": 70,
       "signature": "theorem physicalCommonPeriod_six_iff_dvd (p : ℕ) : PhysicalCommonPeriod 6 p ↔ 60 ∣ p",
       "axioms": [
         "Classical.choice",
@@ -17884,7 +17936,7 @@
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisExactPeriod.six_axis_period_at_explicit_onset",
       "kind": "theorem",
       "statement_id": "sha256:f43043b98c141e99e404998041b9f4211418d60b4c8628a2aec760e0a0388d9f",
-      "line": 76,
+      "line": 47,
       "signature": "theorem six_axis_period_at_explicit_onset {d m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin 6 ≃ Axis L R) (M : Finset (Finset (Fin 6))) (rows : Fin (m + 1) → ↥M) (reach : (feasibleVectors L R D).Nonempty) (distance : 6 ≤ D) (exact : ExactCover L R D e M) (complete : Function.Surjective rows) (n : ℕ) (large : halfPeriod 6 * smallBound 6 ≤ n) : ∃ first next, IsLeast {t | AttainableBy L R (2 * n + 1 + 1) D t} first ∧ IsLeast {t | AttainableBy L R (2 * (n + 60) + 1 + 1) D t} next ∧ physicalGap D M rows (2 * (n + 60) + 1) next = physicalGap D M rows (2 * n + 1) first",
       "axioms": [
         "Classical.choice",
@@ -17977,19 +18029,6 @@
       "statement_id": "sha256:377de1a9dd50d33431b5e3b27a3855b1c56d5a2c1043e5eddbb79be14458ef1a",
       "line": 389,
       "signature": "theorem physical_common_period_iff_sorted_threshold_window (k p : ℕ) : PhysicalCommonPeriod k p ↔ SortedThresholdWindow k p",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period": {
-      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod",
-      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.UniformOddRadiusPeriod.six_axis_physical_period",
-      "kind": "theorem",
-      "statement_id": "sha256:377de1a9dd50d33431b5e3b27a3855b1c56d5a2c1043e5eddbb79be14458ef1a",
-      "line": 431,
-      "signature": "theorem six_axis_physical_period : PhysicalCommonPeriod 6 360360",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
