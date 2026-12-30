@@ -210,3 +210,31 @@ The tight rows at a real optimum give a binary system after the labels at intege
 For six axes, [the determinant bound gives](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$ and $Q=360{,}360$, so $720{,}720$ is a sufficient common radius shift.
 
 To check a proposed shift $2p$, the [finite-window criterion](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window) reduces the test to nonempty inclusion-minimal covers represented by nonincreasing natural weights and a natural quota. The total weight of an axis subset reaches the quota exactly when the subset contains a row of the cover. For each such cover, choose one bijective listing and compare the grouped floor gaps at $2n+1$ and $2(n+p)+1$ for every $QB\le n<QB+Q$. This window contains one index from every residue class. The criterion asks whether $2p$ is a common eventual shift in the stated geometric scope.
+
+## The least common period on six axes
+
+On six axes every common eventual shift can be classified. The errors of three covers in different residue classes determine the least shift.
+
+::: {.theorem #thm-s22-exact-six-axis-period title="Divisibility of common eventual steps on six axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.physicalCommonPeriod_six_iff_dvd"}
+Let $p$ be a natural number. A common index $K$ with the following property exists exactly when $60\mid p$. For every $n\ge K$, take any wall-free rectangle with six indexed bilateral axes and reachable target distance $D\ge6$, together with a complete listing of an exact cover. If least attainable ticks exist at widths $2n+2$ and $2(n+p)+2$, the errors at those ticks satisfy $E(2(n+p)+1)=E(2n+1)$.
+:::
+
+::: proof
+At an optimal vertex of the homogeneous unit box, at least one label is at an endpoint. At most five labels are free, so $60$ clears the denominator of an optimal direction. Translating by twice the integral direction preserves odd grid labels. The floor of the real optimum and the grid optimum eventually have the same increment. Conversely, three reachable covers require the common radius shift to be divisible by $6$, $8$, and $10$. Their least common multiple is $120$. The full proof is checked by the Lean kernel.
+:::
+
+The radius shift is $2p$, so the least positive common radius shift is $120$.
+
+::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="Step 120 from the explicit starting radius" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
+Under the same conditions on the six axes, reachability, distance, and complete exact cover, use $Q$ and $B$ for six axes. For every odd radius $r\ge 2QB+1$, the least attainable ticks at widths $r+1$ and $r+121$ both exist. At these ticks the errors satisfy $E(r+120)=E(r)$.
+:::
+
+::: proof
+Advance both radii by the known step $2Q$ until step $120$ applies. Each advance preserves the error, so the equality also holds at the original radii. The full proof is checked by the Lean kernel.
+:::
+
+**Hand derivation.** The earlier example with weights $(7,3,3,3,1,1)$ and quota $9$ gives $E(5)=1$. Those weights are legal grid labels at every odd radius $r\ge7$ and attain minimum row score zero. The complementary rows bound the real optimum above by zero. Hence $E(125)=0$, and the earliest common odd starting radius is at least $7$.
+
+::: {.problem #prob-s22-least-six-axis-period-onset title="The least starting radius for step 120 on six axes"}
+In the six-axis scope above, what is the least odd starting radius $c$ for which $E(r+120)=E(r)$ holds at every odd radius $r\ge c$?
+:::

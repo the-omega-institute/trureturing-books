@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b68322271c5bdf01145777be076216141ee23755",
-  "pinned_at": "2026-12-30T15:38:34Z",
+  "commit": "8e1644d356dc1d98fd9242d515babf316b3d4c58",
+  "pinned_at": "2026-12-30T17:19:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17847,6 +17847,32 @@
       "statement_id": "sha256:a2c2e16e17692ff76d55b0cff4d1ba07b28d63fc89f1236d45f17610f2262c89",
       "line": 853,
       "signature": "theorem six_axis_cutoff_six : PhysicalCutoff 6 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.physicalCommonPeriod_six_iff_dvd": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisExactPeriod.physicalCommonPeriod_six_iff_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:f43043b98c141e99e404998041b9f4211418d60b4c8628a2aec760e0a0388d9f",
+      "line": 99,
+      "signature": "theorem physicalCommonPeriod_six_iff_dvd (p : ℕ) : PhysicalCommonPeriod 6 p ↔ 60 ∣ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisExactPeriod.six_axis_period_at_explicit_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:f43043b98c141e99e404998041b9f4211418d60b4c8628a2aec760e0a0388d9f",
+      "line": 76,
+      "signature": "theorem six_axis_period_at_explicit_onset {d m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin 6 ≃ Axis L R) (M : Finset (Finset (Fin 6))) (rows : Fin (m + 1) → ↥M) (reach : (feasibleVectors L R D).Nonempty) (distance : 6 ≤ D) (exact : ExactCover L R D e M) (complete : Function.Surjective rows) (n : ℕ) (large : halfPeriod 6 * smallBound 6 ≤ n) : ∃ first next, IsLeast {t | AttainableBy L R (2 * n + 1 + 1) D t} first ∧ IsLeast {t | AttainableBy L R (2 * (n + 60) + 1 + 1) D t} next ∧ physicalGap D M rows (2 * (n + 60) + 1) next = physicalGap D M rows (2 * n + 1) first",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
