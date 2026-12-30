@@ -255,3 +255,49 @@ In each mask the word order is the lexicographic order of the half-angle labels 
 Use $p=180+343e\bmod 2401$ on this disk. By exhaustive rank-four matrix corrections for the two free reply digits after $f=4$, the reset residual divided by $7^4$ reduces to $4+4e$ modulo 7 in both masks. Higher digits of the preparation and reply cannot change it. The preparation reset is a product of two factors divisible by 7, and the reply reset has at least two vanishing cosine factors modulo 7. Hence digits $e=0,1,2,3,4,5$ are excluded, leaving $(p,y)=(2238,2379)\bmod 2401$ on the ordinate branch $y=27\bmod 49$.
 
 In that branch set $p=2238+2401j$ and write the free first reply coordinate as $4+7g$. After solving the matrix equations, the reset residual divided by $7^5$ is integral in these variables. Indeed the previously scaled residual is integral, vanishes modulo $7^2$ on the restricted disk, and its derivative in the free first coordinate vanishes modulo 7 at the triple root. After substitution these give divisibility of its constant and linear terms by $7^2$, with quadratic and higher terms divisible by $7^2$ from the substitution itself. Its reduction is $2+4j+6g$. The residue is affine in $g$: the possible quadratic coefficient is zero by the second derivative at the triple root. The replay matches all seven preparation digits and seven free digits, with exact full matrix and reset witnesses modulo $7^6$. Its derivative 6 is a unit, so a local reply lifts for every preparation on this surviving disk. This completes the fixed-sign local criterion on the specified disks. It concerns the signed matrix and reset over $\mathbf Q_7$.
+
+### Varying the two fixed preparation tangents
+
+The determinant and reset proof above can be applied to other initial preparation pairs. For an inert prime $p$, let $(h,T)$ run over the residue pairs from the three preparation circles. If both $T-2h$ and $T+2h$ are nonsquares, the trace-square necessity excludes quadratic irrational $U$. Otherwise evaluate the reset functions in the quadratic algebra. Since $h$ is nonzero at every strictly acute real preparation, rationality of the reset implies rationality of $F_\pm/h$. Divide out $h$ before reduction, including when $h$ is zero modulo $p$. If all remaining divisors have unit norm and the $U$ coefficients of both $F_+/h$ and $F_-/h$ are nonzero, the residue pair also excludes quadratic irrational $U$. Keep every other case.
+
+The test depends on $h$ only through $h^2$ and the unordered pair $\{T-2h,T+2h\}$. The replay constructs its table using one of $h,-h$, then evaluates every one of the $(p+1)^3$ projective triples of preparation tangents. At $p=239$ there are $3024$ ordered residue pairs $(A,B)$ for which the test excludes quadratic irrational $U$ for every third tangent residue. Thus for any rational preparation pair reducing to one of these $3024$ pairs, every rational physical reply on the stated strict acute comparison and marked bands has rational comparison phases. The count describes what the finite test certifies.
+
+There is also a two-parameter congruence family with the all-sign finiteness result. Let $(A_0,B_0)$ be the fixed CRT pair of the preceding proof, and require the rational parameters to be integral at the primes dividing
+$$
+M=7\cdot239\cdot59\cdot31\cdot43\cdot71\cdot79\cdot83\cdot103.
+$$
+At every listed prime other than 239 require congruence to $(A_0,B_0)$, and at 239 allow any of the 3024 certified pairs. Thus the family is the union of 3024 congruence classes modulo $M$. The mod-7 chart inequality and the mod-239 rationality proof both apply. Smoothness of the preparation quartic is witnessed by its smooth degree-four reduction at 31.
+
+For irreducibility use the same rational sections at 31, 43 and 59. The tangent parabola at the rational comparison boundary meets the quartic with multiplicity two at its tangent point and also meets its opposite half-angle point. Its fourth intersection defines a rational section in the two preparation parameters. The factors $A$, $2\eta$, $-1/A-A$, and the leading coefficient of the quartic minus the squared parabola are all units at these three places. The resulting section has a unit first coordinate, so its sign change and both reciprocal sections remain regular. The symmetric quartic identity $f(-1/x)=f(x)/x^4$ verifies the reciprocal formulas. Every signed target and unit-leading factorization used in the degree tests therefore has the same residue as before. Their subset-degree intersections exclude all proper degrees for each of the 24 covers.
+
+At the six ramification primes, equality modulo $p$ preserves the regular marked target, the degree and the nonzero derivatives of the central equation. In an integral local chart the equations $F=F_t=0$ have Jacobian determinant $F_xF_{tt}$, since $F_t=0$ at the residue point. The ordinate is an analytic function of $x$ there because $2y$ is a unit. Thus a nonzero determinant gives a new Hensel lift for each pencil, and that lift is simple ramification. The stored finite differences modulo $p^2$ compute this Jacobian on the reference pencil, so the parameter congruences need only be modulo $p$. On each fixed pencil, the simple ramification argument and Faltings give finitely many rational candidate preparations across the eight marked sign choices. This is a separate finiteness statement for each fixed pair. The congruences allow infinitely many rational pairs in every real neighborhood of $(A_0,B_0)$. Any use of a separately certified real window requires the pair to lie in that window. The replay recomputes all 67 factor tests and all 24 ramification checks on a second rational pair with mod-239 residues $(1,2)$, different from $(5,37)$, and which also differs modulo $p^2$ at all six ramification primes. All 21 stored nonbaseline lift pairs have changed values modulo $p^2$ while retaining the required derivatives.
+
+### A smaller residue set on the cyclic mask-14 family
+
+Use the fixed oriented mark and the preparations $R+[48n]W$. For mask 14, intersect the previously retained progression conditions with the remaining verified condition at 251, of period 17 with ten surviving indices, and the four additional tests below. The test at 311 is included, so the combined residues modulo 7 are $1,4,5,6$.
+
+| Prime | Period of the preparation orbit | Retained index residues |
+|---:|---:|---:|
+| 263 | 31 | 20 |
+| 269 | 73 | 49 |
+| 271 | 37 | 24 |
+| 277 | 71 | 54 |
+
+At each place evaluate every residue of the index. Keep every undefined target chart and every allowed projective central root, including infinity. The four new periods and period 17 are pairwise coprime and coprime to the previous combined modulus 94185. The exact count is therefore
+$$
+6912\cdot10\cdot20\cdot49\cdot24\cdot54
+=87787929600
+$$
+classes modulo $9518648511645$. The replay also retains the vacuous period four at 191, multiplying both the count and modulus by four. The proportion $278691840/30217931783$ is about $0.922273\%$. This gives a necessary condition for a rational reply on the stated fixed orbit.
+
+### Five primes exclude all signed variants on the cyclic family
+
+For the same CRT preparation curve, let $R$ be the anchor, $W$ the boundary generator, and take the preparations in
+$$
+R+[48]\mathbf Z W+[5472]E(\mathbf Q).
+$$
+At each of $31,107,131,139,1171$, the point $[48]W$ reduces to the identity. The images of multiplication by 48 on the full reduced groups have orders $1,1,3,3,38$ respectively. Thus the shift by $5472=48\operatorname{lcm}(1,1,3,3,38)$ also reduces to the identity at every one of these places. Each preparation in the displayed set reduces to $R$ at all five primes.
+
+Use the same three sign choices at every place. The base Jacobi triple with the fixed correction on its second component and the base signed chord triple are rational functions on the preparation curve. They have the same squares, and all three corresponding components are positive on the same reference interval. Hence they agree on that interval and are identical on the integral curve. The quotient formulas at 139 therefore specialize the same rational triple even when the original chord expression has a nonunit divisor.
+
+Test the eight sign triples and all four masks with the homogeneous central Cayley equation. The numbers of surviving sign-and-mask pairs after the five successive constraints are $27,16,7,3,0$. After the first four tests, only sign $(-1,1,1)$ in masks 11 and 15 and sign $(1,1,1)$ in mask 14 remain. At 1171 each of these has a degree-20 polynomial with unit leading coefficient and no root in the residue field. The leading coefficient excludes infinity. Thus the entire displayed set has no strictly acute rational marked reply with the stipulated matrix and reset, for any of the eight sign choices. In particular it contains the whole cyclic orbit. The earlier smaller-prime mask-14 density describes only the subset of places in that sieve.
