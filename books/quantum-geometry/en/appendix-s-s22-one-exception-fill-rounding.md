@@ -139,7 +139,7 @@ If a natural number is a uniform cutoff with one extra bilateral axis, it is als
 
 The finite-window criterion reduces the problem to a weighted cover. Give the extra axis weight zero and leave it out of every cover row. Its label enters every row score with a minus sign. Choosing the smallest admissible label lowers both optima by the remainder of the radius modulo two. The grid proof also covers the case where the new axis joins an existing always-absent pattern. The floor gap is preserved.
 
-Repeatedly dropping an axis carries any valid cutoff in a higher dimension down to six axes. The six-axis failure at radius five therefore gives a lower bound of six for every valid cutoff on at least six axes. Sufficiency of six on eight or more axes still requires an upper bound.
+Repeatedly dropping an axis carries any valid cutoff in a higher dimension down to six axes. The six-axis failure at radius five therefore gives a common lower bound of six for every valid cutoff on at least six axes.
 
 ## A lower bound for the cutoff in even dimension
 
