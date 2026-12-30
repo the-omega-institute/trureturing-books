@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//KLEIN-ATTRACTOR-CREDIT · Klein Moving-Horizon Attractor &amp; Rolling Credit Ring">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//KLEIN-ATTRACTOR-CREDIT · 克莱因移动灭点巨引源与展期信用环</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body id="klein-attractor-credit-full-lab" data-viz-id="klein-moving-attractor-rolling-credit-sandbox">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//KLEIN-ATTRACTOR-CREDIT">OMEGA<b>//</b>KLEIN-ATTRACTOR-CREDIT</h1>
+      <div class="tagline"><span class="zh">克莱因移动灭点巨引源与展期信用环 · <em>视界随脚步移动，局部结清后下一壳接棒。</em></span><span class="en">Klein Moving-Horizon Attractor &amp; Rolling Credit Ring · <em>The horizon moves with each step, and the next shell takes over after a local settlement.</em></span></div>
+    </div>
+    <div class="status">
+      <span class="pill hot">§39.26</span><span class="pill">A233</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language">
+        <button type="button" data-lang-set="zh" aria-pressed="true" aria-label="中文版" data-aria-en="Chinese"><span class="zh">中</span><span class="en">ZH</span></button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">PRESETS</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" type="button" data-preset="sphere-south-pole-deadlock-vs-klein-moving-horizon" aria-pressed="false">
+          <span class="code"><kbd>1</kbd> · S² · ⊕</span><span class="cn zh">会移动的对跖点</span><span class="cn en">Moving antipode</span>
+        </button>
+        <button class="preset" type="button" data-preset="klein-zero-loan-exclusion-8-static-vs-8-active" aria-pressed="false">
+          <span class="code"><kbd>2</kbd> · Φ</span><span class="cn zh">零借款与固定核</span><span class="cn en">Zero loan and fixed cores</span>
+        </button>
+        <button class="preset" type="button" data-preset="individual-shell-settlement-vs-stutter-sleep" aria-pressed="false">
+          <span class="code"><kbd>3</kbd> · w ⊕ w</span><span class="cn zh">个体结清</span><span class="cn en">Individual settlement</span>
+        </button>
+        <button class="preset" type="button" data-preset="four-shell-rolling-refinancing-relay-ring" aria-pressed="false">
+          <span class="code"><kbd>4</kbd> · C₂₄</span><span class="cn zh">四壳信用接力</span><span class="cn en">Four-shell credit relay</span>
+        </button>
+        <button class="preset" type="button" data-preset="forced-all-zero-klein-throat-reignition" aria-pressed="false">
+          <span class="code"><kbd>5</kbd> · 0 → 63</span><span class="cn zh">穿喉重燃</span><span class="cn en">Throat reignition</span>
+        </button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec" id="ctlPanel">
+      <h2><span class="zh">实验参数</span><span class="en">Parameters</span></h2>
+      <label for="dial"><span id="dialLabel"></span><output for="dial" id="value"></output></label>
+      <input type="range" id="dial" min="0" step="1">
+      <div id="control" hidden>
+        <label for="controlChoice" id="controlLabel"></label>
+        <select id="controlChoice" disabled></select>
+        <p class="note" id="controlNote"></p>
+      </div>
+      <p class="note" id="hint"></p>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="stage" id="stage" data-thumb tabindex="0" role="region" aria-label="克莱因移动灭点巨引源与展期信用环" data-aria-en="Klein Moving-Horizon Attractor &amp; Rolling Credit Ring" aria-describedby="stageCaption stageResult viewHelp" aria-keyshortcuts="a d w s + - r">
+      <canvas class="fill" id="cv" role="img" aria-labelledby="stageTitle stageResult"></canvas><div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><strong class="big" id="stageTitle"></strong><span class="sub" id="stageCaption"></span></div>
+      <div class="hud-tr" id="stops" role="group" aria-label="比较" data-aria-en="Compare">
+      </div>
+      <div class="hud-bl"><output id="stageResult"></output><div id="legend"></div></div>
+      <button class="handle thumb-hide" type="button" id="stageHandle" role="slider" aria-valuemin="0" aria-orientation="horizontal"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-labelledby="dialLabel"></button>
+    </div>
+    <div class="tour" id="tour" role="group" aria-label="实验导览" data-aria-en="Experiment tour">
+      <button class="tbtn" type="button" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" type="button" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip" id="trendStrip">
+      <section class="panel">
+        <div class="head"><h2 id="trendTitle"></h2><output id="trendValue"></output></div>
+        <canvas id="trend" role="img" aria-labelledby="trendTitle trendValue"></canvas>
+      </section>
+    </div>
+  </main>
+  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <section class="panel sec">
+      <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro" id="readouts"></dl>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
+      <div class="lean num"><span class="ok">NUM</span><div>
+        <p class="counts" id="numEvidence"></p>
+        <p><span class="zh">有限枚举复算异或距离、借款通量与三条四壳轨道。</span><span class="en">Enumeration checks XOR distances, loan flux and three four-shell orbits.</span></p>
+        <a class="reference" href="#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing">A233</a>
+      </div></div>
+      <div class="lean model"><span class="ok">MODEL</span><div>
+        <p><span class="zh">球面与 Klein 浸入图用于对照两个边界规则。信用、结算和灭点是有限模型中的读法。</span><span class="en">The sphere and immersed Klein surface compare two boundary rules. Credit, settlement and horizons describe the finite model.</span></p>
+        <a class="reference" href="#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing">A233</a>
+      </div></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><div>
+        <p><span class="zh">异或 63 是自身的逆。两位一组的交换再取反也是对合，保留每对的异同。</span><span class="en">XOR with 63 is its own inverse. Swapping and complementing each bit pair is also an involution and preserves whether the pair agrees.</span></p>
+        <a class="reference" href="#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing">A233</a>
+      </div></div>
+      <div class="lean open"><span class="ok">OPEN</span><div>
+        <p><span class="zh">宇宙全局拓扑与多观察者信用清算还需独立依据。</span><span class="en">Cosmological topology and multi-observer credit clearing remain open.</span></p>
+        <a class="reference" href="#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing">A233</a>
+      </div></div>
+    </section>
+  </aside>
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" type="button" aria-label="回到起点" data-aria-en="Rewind">↺</button>
+      <button class="tbtn" id="play" type="button" aria-keyshortcuts="Space" aria-pressed="false" aria-label="播放或暂停" data-aria-en="Play or pause">▶</button>
+      <button class="tbtn" id="step" type="button" aria-label="单步" data-aria-en="Step forward">▸▏</button>
+      <button class="tbtn" id="resetView" type="button" aria-label="复位视角" data-aria-en="Reset view" aria-keyshortcuts="r">⌖</button>
+    </div>
+    <div class="clock"><span class="tau" id="tau"></span><input id="lam" type="range" aria-label="演示进度" data-aria-en="Experiment progress"></div>
+    <div class="keys"><kbd>Space</kbd> <span class="zh">播放或暂停</span><span class="en">Play or pause</span> · <kbd>R</kbd> <span class="zh">复位视角</span><span class="en">Reset view</span></div>
+    <span hidden id="viewHelp"></span>
+  </footer>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle"><span class="zh">有限模型的账本</span><span class="en">The finite ledger</span> · §39.26 / A233</h2>
+      <button id="closeInfo" class="chip" type="button"><span class="zh">关闭</span><span class="en">Close</span></button>
+    </div>
+    <p class="lede" id="prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing"><span class="zh">这幅图不是证明。拖动琥珀环，逐拍检查账本。</span><span class="en">This figure is not a proof. Drag the amber ring to inspect the ledger one tick at a time.</span></p>
+    <ol>
+      <li><b><span class="zh">固定与移动的终点</span><span class="en">Fixed and moving targets</span></b>
+        <span class="zh">球面类比把南极固定为 63。异或图的观察者为 w 时，对跖点取 w ⊕ 63，喉道焦点取 w ⊕ 42。</span><span class="en">The spherical analogy fixes the south pole at 63. In the XOR chart, observer w has antipode w ⊕ 63 and throat focus w ⊕ 42.</span></li>
+      <li><b><span class="zh">借款通量</span><span class="en">Loan flux</span></b>
+        <span class="zh">把六位字分成三对，数出不同的位对。固定核的三对位都不同。</span><span class="en">Split the six-bit word into three pairs. Loan flux counts unequal pairs, and all three pairs differ in a fixed core.</span></li>
+      <li><b><span class="zh">三本账</span><span class="en">Three ledgers</span></b>
+        <span class="zh">全局复制账逐拍异或归零。展期轨道的各层位轮流读到字 0，阶梯轨道的各层位轮流读到势零的 42。重复样本之间没有变化拍。</span><span class="en">Matching global entries XOR to zero at each tick. Each slot in the rolling orbit visits word 0. Each slot in the stair orbit visits 42 at zero potential. Repeated samples contribute zero lived ticks.</span></li>
+      <li><b><span class="zh">接力与回卷</span><span class="en">Relay and wrap</span></b>
+        <span class="zh">向左移位，在喉口翻转出壳字。展期轨道保有四单位通量。阶梯轨道保有十二单位通量。</span><span class="en">Shift left and flip the outgoing word at the throat. The rolling orbit carries four units of flux. The stair orbit carries twelve.</span></li>
+      <li><b><span class="zh">全零重燃</span><span class="en">Reignition from zero</span></b>
+        <span class="zh">两侧球面的全零在示意规则里保持不变。Klein 边界首拍送入 63，第八拍归零，第九拍再次送入 63。</span><span class="en">The two-sided spherical model keeps the all-zero state fixed. The Klein boundary sends in 63 at tick 1, returns to zero at tick 8, then sends in 63 again at tick 9.</span></li>
+    </ol>
+    <div class="drawer-evidence"></div>
+    <footer><span class="zh"><a target="_top" href="../../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A233</a></span>
+      <span class="en"><a target="_top" href="../../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger">A233</a></span></footer>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

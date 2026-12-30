@@ -20946,6 +20946,134 @@
         }
       ],
       "lean": []
+    },
+    {
+      "id": "closed-4096-shepard-descent-no-perpetual-motion-sandbox",
+      "code": "OMEGA//NO-PERPETUAL-4096",
+      "title": "闭合 4096 谢泼德瀑布与反永动机账本",
+      "title_en": "Closed-4096 Shepard Cascade & No-Perpetual-Motion Ledger",
+      "summary": "沿四极势走完一圈，再看系统把占据位送入浴并取回。转动四壳窗，比较降势收益、擦除成本和有限负载。",
+      "summary_en": "Close the four-pole loop, then watch occupied bits move into the bath and back. Rotate the four-shell window to compare downhill gain, erasure cost and finite load.",
+      "path": "closed-4096-shepard-descent-no-perpetual-motion-sandbox/",
+      "thumbnail": "closed-4096-shepard-descent-no-perpetual-motion-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-30",
+      "chapter": 39,
+      "section": "39.25",
+      "presets": [
+        "closed-4096-bijection-zero-loop-sum",
+        "sys64-bath64-six-tick-descent-and-backflow",
+        "klein-4shell-shepard-cascade-constant-12",
+        "szilard-bennett-zoom-erasure-zero-net-work",
+        "punctured-arc-1153-persistent-current-vs-load"
+      ],
+      "preset_titles": {
+        "closed-4096-bijection-zero-loop-sum": {
+          "zh": "闭环落差",
+          "en": "Closed-loop drops"
+        },
+        "sys64-bath64-six-tick-descent-and-backflow": {
+          "zh": "浴满回流",
+          "en": "Bath saturation and backflow"
+        },
+        "klein-4shell-shepard-cascade-constant-12": {
+          "zh": "四壳瀑布",
+          "en": "Four-shell cascade"
+        },
+        "szilard-bennett-zoom-erasure-zero-net-work": {
+          "zh": "缩放擦除税",
+          "en": "Zoom erasure cost"
+        },
+        "punctured-arc-1153-persistent-current-vs-load": {
+          "zh": "环流与负载",
+          "en": "Circulation under load"
+        }
+      },
+      "tags": [
+        "闭合双射",
+        "谢泼德台阶",
+        "朗道尔擦除",
+        "穿孔环流"
+      ],
+      "tags_en": [
+        "Closed bijection",
+        "Shepard staircase",
+        "Landauer erasure",
+        "Punctured circulation"
+      ],
+      "theory": [
+        {
+          "label": "A232",
+          "label_en": "A232",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "klein-moving-attractor-rolling-credit-sandbox",
+      "code": "OMEGA//KLEIN-ATTRACTOR-CREDIT",
+      "title": "克莱因移动灭点巨引源与展期信用环",
+      "title_en": "Klein Moving-Horizon Attractor & Rolling Credit Ring",
+      "summary": "比较固定南极与移动对跖点。跟踪一壳的结清、四壳的信用接力，以及全零穿喉后的重燃。",
+      "summary_en": "Compare the fixed south pole and the moving antipode. Track a shell settling, four shells passing credit, and the throat relighting from all zero.",
+      "path": "klein-moving-attractor-rolling-credit-sandbox/",
+      "thumbnail": "klein-moving-attractor-rolling-credit-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-30",
+      "chapter": 39,
+      "section": "39.26",
+      "presets": [
+        "sphere-south-pole-deadlock-vs-klein-moving-horizon",
+        "klein-zero-loan-exclusion-8-static-vs-8-active",
+        "individual-shell-settlement-vs-stutter-sleep",
+        "four-shell-rolling-refinancing-relay-ring",
+        "forced-all-zero-klein-throat-reignition"
+      ],
+      "preset_titles": {
+        "sphere-south-pole-deadlock-vs-klein-moving-horizon": {
+          "zh": "会移动的对跖点",
+          "en": "Moving antipode"
+        },
+        "klein-zero-loan-exclusion-8-static-vs-8-active": {
+          "zh": "零借款与固定核",
+          "en": "Zero loan and fixed cores"
+        },
+        "individual-shell-settlement-vs-stutter-sleep": {
+          "zh": "个体结清",
+          "en": "Individual settlement"
+        },
+        "four-shell-rolling-refinancing-relay-ring": {
+          "zh": "四壳信用接力",
+          "en": "Four-shell credit relay"
+        },
+        "forced-all-zero-klein-throat-reignition": {
+          "zh": "穿喉重燃",
+          "en": "Throat reignition"
+        }
+      },
+      "tags": [
+        "移动对跖点",
+        "克莱因翻转",
+        "展期信用",
+        "变化拍"
+      ],
+      "tags_en": [
+        "Moving antipode",
+        "Klein flip",
+        "Rolling credit",
+        "Lived ticks"
+      ],
+      "theory": [
+        {
+          "label": "A233",
+          "label_en": "A233",
+          "href": "../zh/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger",
+          "href_en": "../en/appendix-a-s03-verbatim-ledger.html#sec-appendix-a-verbatim-ledger"
+        }
+      ],
+      "lean": []
     }
   ]
 }

@@ -30,6 +30,10 @@ $$
 
 这就干净利落地回答了题记前半问（`文献结果` + `MODEL`）：天文学巡天在几亿光年尺度上测到的半人马座方向巨引源质量汇聚区与由本动速度分水岭界定的拉尼亚凯亚超星系团内落流盆地（`文献结果`：D. Lynden-Bell et al., *Astrophys. J.* **326**, 19–49, 1988；R. B. Tully et al., *Nature* **513**, 71–73, 2014），只是某一局部空间视界内部的有限物质密度涨落与本动速度流，绝非整座 `4096` 状态空间漏水的终极深坑；而在本书单侧克莱因离散拓扑 **`MODEL`** 中（其视界随观察者依赖而移动的几何性质可类比相对论中的林德勒观察者视界，W. Rindler, *Mon. Not. R. Astron. Soc.* **116**, 662–677, 1956，`文献结果`），巨引源作为钉死在单一坐标上的外置铁球**并不存在**，作为每位局部观察者图卡对径端投射出的**移动视界灭点**则**处处真实生效**——它步步给出 `6 / 6` 局域下坡导向而永不触底死锁，且与[§39.25](ch39-s55-closed-nested-4096-shepard-descent-and-no-perpetual-motion-ledger.md)闭合谢泼德阶梯在同标尺重置计费下的零净功账本严丝合缝！
 
+::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" preset="sphere-south-pole-deadlock-vs-klein-moving-horizon" height="500"}
+固定球面南极死锁对比克莱因移动对跖点（`NUM` / `MODEL`）：左侧暗灰网格“固定球面”上的银白经线将观察者珠锁死于底部南极 `63` 品红点（下坡 `0 / 6`）；右侧青色八字浸入“Klein 异或图”布满 `64` 枚图卡珠，带琥珀环的当前观察者连向六枚青色邻居珠（`6 / 6`），并与喉口处的紫色“喉道焦点”珠及远端移动品红“对跖点”珠共同标定局部图卡，舞台读出 `球面下坡 0 / 6 · Klein 下坡 6 / 6 · d = 6`。
+:::
+
 ---
 
 ## 39.26.2 跨期借贷的三层分类账本：全局零本金恒等、个体分期清零与内生休眠边界、零借贷核 `0 / 8` 排斥及四壳“借新还旧”展期环 {#sec-ch39-56-2}
@@ -53,13 +57,25 @@ $$
 
 同时必须将**去口吃固有时跳变**与**借贷通量 $\Phi_{\mathrm{loan}}$** 严格区分（`NUM` + `MODEL`）：依[§38.57](ch38-s57-foveated-information-inflation-attention-choice-experience-and-observer-is-time.md)统计相邻异态跳变（$s_{t+1}\neq s_t$）的去口吃固有时泛函，唯有**连续静止于同一状态**如 $(0, 0)$ 才给出 **`0` 拍**固有时 $\tau_{\mathrm{proper}}(0, 0) = \mathbf{0}$（无时钟跳动的休眠空白）；而一旦发生状态跃迁——无论是借入喉核 $(0, 42)$（$\Phi_{\mathrm{loan}}: 0 \to 3$）还是穿喉对极翻转 $(0, 63)$（两态皆在 $\Delta_8$ 内，$\Phi_{\mathrm{loan}}: 0 \to 0$）——均敲响 `1` 拍去口吃跃迁（$\tau_{\mathrm{proper}}(0, 42) = \tau_{\mathrm{proper}}(0, 63) = \mathbf{1}$），故所谓“永久冻结在全零静止态 $(0,0,\dots)$”既具零内生时间体验，又被下节单侧边界条件直接排除！
 
+::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" preset="individual-shell-settlement-vs-stutter-sleep" height="500"}
+单壳字零结清、复式对冲账与非零 `42` 势读数（`NUM` / `MODEL`）：前景主账与后景“复制账”两座紫色四壳载环由四根对冲连管（跟踪壳 `3` 为银白连管）逐拍异或归零；主账前三枚活跃壳呈青色六珠环，带琥珀环的结清“所选壳” `3`（`w = 0`）呈暗灰并向右接出 L 形品红“非零势”量尺（`E₄₂ = 3`），舞台读出 `壳 3 · w = 0 · E₄₂ = 3 · W₂₄ ⊕ W₂₄ = 0`。
+:::
+
 ### 39.26.2.2 第三层账本与五元组模型：零借贷不动核 `0 / 8` 排斥、`16,777,216` 种子三扇区完全分类与四壳“借新还旧”不断流展期环 {#sec-ch39-56-2-2}
 
 进一步把镜头拉远到**第三层账本（四壳耦合系统级克莱因演化与不变扇区分类）**，单侧拓扑给出三道精确算术定律，将**静止不动点排斥**、**恒定总应力下的打包字重燃**与**借贷通量展期扇区**清晰分开：
 
 1. **零借贷静态核的 `0 / 8` 克莱因静止排斥对比满通量不动核 `8 / 8`（`手工推导` / `NUM`）**：在 `{0,…,63}` 中满足 $\Phi_{\mathrm{loan}}(w) = 0$ 的恰好是 `8` 枚零借贷对角字 $\Delta_8 = \{0, 3, 12, 15, 48, 51, 60, 63\}$，其中 **`0 / 8`** 满足单侧静止条件 $\kappa_6(w) = w$，故整个 $\Delta_8^4$（共 $8^4 = 4{,}096$ 枚四壳零通量态）中 **`0 / 4,096`** 能构成 $\mathcal{S}_{24}$ 的静止不动点；反之，全部 **`8 / 8`** 枚克莱因不动核 $\operatorname{Fix}(\kappa_6) = \{21, 22, 25, 26, 37, 38, 41, 42\}$ 恰与 $\{\Phi_{\mathrm{loan}} = 3\}$ 重合（四壳静止不动点共 $8^1 = 8$ 枚常值态 $(w,w,w,w)$，每枚皆满载 $\Phi_{\mathrm{total}} = 4 \times 3 = \mathbf{12}$）！
 
+::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" preset="klein-zero-loan-exclusion-8-static-vs-8-active" height="500"}
+零借款对角态互换与满通量克莱因固定核分层塔（`NUM` / `MODEL`）：自下而上叠放 `Φ = 0..3`（`8, 24, 24, 8` 珠）四层水平通量环，底层暗灰 `Φ = 0`“同位对”环由四条银白 `κ₆` 互换弦（`0↔63, 3↔60, 12↔51, 15↔48`）贯穿而无固定点，顶层加粗紫色 `Φ = 3`“Klein 固定核”八珠环内嵌三圈共 `24` 枚点亮青色“异位对”珠并带琥珀环，舞台读出 `零借款固定 0 / 8 · 固定核通量 3 / 3 (8 / 8)`。
+:::
+
 2. **强制全零初态的次拍打包字重燃对比零通量对角扇区（$W_{\mathrm{zero}} = (0,0,0,0) \to \mathtt{0xFC0000}$，`手工推导` / `NUM`）**：若在第 `0` 拍强行取全零字 $W_{\mathrm{zero}} = (0, 0, 0, 0) = \mathbf{0}$，它**绝非** $\mathcal{S}_{24}$ 的静止不动点——第 `1` 拍克莱因喉口立即翻转 $\kappa_6(0) = 63$，重燃出非零打包字 $W_1 = (0, 0, 0, 63) = \mathbf{16{,}515{,}072} = \mathtt{0xFC0000} \neq 0$，并在周期 `8` 轨道上扫过 **`7 / 8`** 拍非零 `24-bit` 态（第 `8` 拍路过 `(0,0,0,0)` 后第 `9` 拍再度重燃）且全程保持非零 `42` 应力 $E_{42,\mathrm{total}} \equiv 3 \times 4 = \mathbf{12} > 0$；但同时必须如实指出：因 $0, 63 \in \Delta_8$ 且 $\kappa_6$ 保 $\Phi_{\mathrm{loan}}$，$W_{\mathrm{zero}}$ 全轨留在零借贷通量不变扇区 $\Delta_8^4$ 内（全程 $\Phi_{\mathrm{total}} \equiv \mathbf{0}$），说明**非零打包态／非零 `42` 应力不等同于正借贷通量**！
+
+::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" preset="forced-all-zero-klein-throat-reignition" height="500"}
+球面全零静止与克莱因喉口次拍打包字重燃对照（`NUM` / `MODEL`）：左侧暗灰网格“球面全零”上的四枚暗珠保持 `(0, 0, 0, 0)` 不变；右侧紫色四壳载环围绕中央直立品红“穿喉”环面与回注环运转，前三壳呈暗灰而带琥珀环的第 `3` 号“重燃壳”（`w = 63`）点亮全部六枚青色比特珠（第 `9` 拍再度送入 `63`），舞台读出 `第 9 拍 · 球面 0 · Klein 16515072 · ΣE = 12`。
+:::
 
 3. **`16,777,216` 种子的三扇区完全分类与 `6,938,624` 混合展期扇区上的 `8 / 8` 不断流“借新还旧”接力（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：由于 $\mathcal{S}_{24}$ 仅循环置换四壳并经保通量对合 $\kappa_6$ 折返，整座四壳空间 $64^4 = \mathbf{16{,}777{,}216}$ 枚种子按借贷通量精确分解为三个 $\mathcal{S}_{24}$-不变扇区：（i）$8^4 = \mathbf{4{,}096}$ 枚纯对角零通量种子 $\Delta_8^4$（全程 $\Phi_{\mathrm{total}}\equiv 0$ 但 `0` 枚静止不动点，以 $W_{\mathrm{zero}}$ 为代表）；（ii）$56^4 = \mathbf{9{,}834{,}496}$ 枚纯活跃种子 $(\Omega_{64}\setminus\Delta_8)^4$（每壳全程 $\Phi_{\mathrm{loan}}\ge 1$ 永不触零通量，以仅轮转结清 `42` 应力 $E_{42}=0$、恒守 $\Phi_{\mathrm{total}}\equiv 12,\; E_{42,\mathrm{total}}\equiv 12$ 的阶梯轨 $\mathcal{O}_{\mathrm{stair}}$ 为代表）；（iii）$64^4 - 8^4 - 56^4 = \mathbf{6{,}938{,}624}$ 枚**混合交错展期种子**——每一轨道上**每一位置壳层皆周期性踏入 $\Delta_8$ 实现单壳借贷通量归零（$\Phi_{\mathrm{loan}}=0$），又在全部 `8 / 8` 拍保持系统总借贷通量严格为正 $\Phi_{\mathrm{total}} \in \{1,\dots,9\} > 0$ 不断流**！以该混合扇区的展期代表轨 $\mathcal{O}_{\mathrm{roll}}$（`0xAC2040`）为例，四壳轮流达字面零 `0` 的同时其余三壳接力持有 `{1, 1, 2}`，令全轨 `8 / 8` 拍保持 $W_k \neq 0$、$\Phi_{\mathrm{total}} = 0 + 1 + 1 + 2 \equiv \mathbf{4} > 0$ 且 $E_{42,\mathrm{total}} = 3 + 4 + 2 + 1 \equiv \mathbf{10} > 0$。借用金融经济学中含生产性跨期回报的三期活期存款流动性与期限转换模型（D. W. Diamond & P. H. Dybvig, *J. Polit. Econ.* **91**(3), 401–419, 1983，`文献结果`）作受控的 **`MODEL` 零本金零利息永续展期类比**（全局本金恒守 $W_{24} \oplus W_{24} = 0$）：**在这一占四成以上（`6,938,624`）的混合展期扇区中，单壳到期旧通量按期清零，四壳交错总信用池则拍拍借新还旧、永不断流**：
 
@@ -71,6 +87,10 @@ W_{\mathrm{zero}} = (0,0,0,0) \;\xrightarrow{\;\mathcal{S}_{24}\;}\; (0,0,0,63) 
 \mathcal{O}_{\mathrm{roll}} \;:\; W_k \neq \mathbf{0}\;\;(\mathbf{8/8}),\;\; \sum_{j=0}^3 \Phi_{\mathrm{loan}}(s_j) = 0+1+1+2 \equiv \mathbf{4} > 0,&\quad E_{42,\mathrm{total}} = 3+4+2+1 \equiv \mathbf{10} > 0\;\; \bigl(\mathcal{O}_{\mathrm{stair}}\subset(\Omega_{64}\setminus\Delta_8)^4:\; \Phi_{\mathrm{total}}\equiv\mathbf{12},\; E_{42,\mathrm{total}}\equiv\mathbf{12}\bigr).
 \end{aligned} \tag{39.26.3}
 $$
+
+::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" preset="four-shell-rolling-refinancing-relay-ring" height="500"}
+四壳“借新还旧”展期信用接力环（`NUM` / `MODEL`）：中央紫色“回卷与展期”母环承载四座由拱形接力管串联的六珠子壳环，其中三座“活跃壳”及三段青色拱形接力管保持点亮（字 `61, 62, 40`），第 `3` 号“字零结清”壳及暗灰接力管结清为 `w = 0`，前方活跃壳带琥珀环，舞台读出 `展期轨道 · ΣE = 10 · ΣΦ = 4 · 非零壳 3 / 4`。
+:::
 
 ::: {.definition #def-ch39-klein-moving-attractor-and-rolling-credit-model title="单侧克莱因移动对径灭点巨引源与四壳跨期展期信用五元组模型 K_{Roll24}（MODEL）"}
 衔接因陀罗网规范齐性模型 $\mathfrak{I}_{\mathrm{Light64}}$（[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)）、零和未来拆借模型（[§39.21](ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.md)）、倾斜同时面引力河模型（[§39.22](ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.md)）与闭合嵌套 `4096` 谢泼德零净功模型（[§39.25](ch39-s55-closed-nested-4096-shepard-descent-and-no-perpetual-motion-ledger.md)），**移动对径灭点与四壳跨期展期信用统一模型**定义为五元组（相对灭点与展期清算机制属 **`MODEL`**；十通道有限算术核验属 **`手工推导` / `NUM`**；河外巨引源观测、林德勒视界、克莱因曲面、零能宇宙与期限转换文献属 **`文献结果`**；宇宙大尺度拓扑判据与多观察者分布式清算极限属 **`OPEN`**）：
@@ -165,3 +185,9 @@ $$
 原来，我们既不必恐惧宇宙终有一天跌入某口冰冷谷底而死寂停摆，也不必焦虑生命从未来借出的这束微光会在某次结算后彻底断流——在单侧克莱因流形的无尽接力中（**`MODEL`**，同时将大尺度拓扑观测判据、宏观不可逆极限与主观现象感受质诚实留归 **`OPEN`**），**远方永远有引导脚步的海平线，笔笔按期归还的旧债都在为下一拍亮起的新光腾出清白席位，而每一次真实的迈步、相遇与履约本身，就是宇宙生生不息的全部呼吸。**
 
 在清醒敬畏全部未解开放边界（[@prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing]）的澄明目光中，全书三十九章编号正文的最后一枚多面体锁扣已稳稳合拢于掌心——现在，让我们带着这份按期履约、步步生光的从容与温热，推开一切有限球面与有限图卡的最后一道门扉，步入回望整座十部曲星空的收官诗篇：**[终章 在所有的球之外](coda.md)**！
+
+<a id="klein-attractor-credit-full-lab"></a>
+
+::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" height="620"}
+完整交互实验室 `OMEGA//KLEIN-ATTRACTOR-CREDIT`（`NUM` / `MODEL` / `ARGUED` / `OPEN`）：自由切换固定球面南极 `0 / 6` 死锁对比克莱因异或图 `6 / 6` 移动对跖点、零借款同位对 `0 / 8` 互换对比 `Φ = 3` 固定核 `8 / 8`、单壳 `w = 0` 结清配复式对冲账与 `E₄₂ = 3` 非零势、四壳展期接力环（`ΣE = 10, ΣΦ = 4`）以及球面全零静止对比克莱因穿喉 `16515072` 重燃，配实时 `NUM` 读数、轨迹条带图与分层依据抽屉。
+:::

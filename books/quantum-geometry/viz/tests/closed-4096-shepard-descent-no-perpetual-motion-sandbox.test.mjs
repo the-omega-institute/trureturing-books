@@ -1,0 +1,326 @@
+import { readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import {
+  cjkLeftovers, inkShare, openStill, playsAfter, session, settle, solidPixels, stageFirstChecks,
+} from '../../../../tools/node/viz-testkit.mjs';
+
+const book = 'quantum-geometry';
+const id = 'closed-4096-shepard-descent-no-perpetual-motion-sandbox';
+const code = 'OMEGA//NO-PERPETUAL-4096';
+const titles = ['闭合 4096 谢泼德瀑布与反永动机账本', 'Closed-4096 Shepard Cascade & No-Perpetual-Motion Ledger'];
+const anchor = 'no-perpetual-4096-full-lab';
+const chapter = '§39.25', ledger = 'A232';
+const problem = '#prob-ch39-closed-4096-macroscopic-poincare-horizon-and-floquet-load';
+const cards = [
+  ['closed-4096-bijection-zero-loop-sum',4,4,'27',
+    '闭环 · −1, −1, −1, +3 · ΣΔV = 0','Closed loop · −1, −1, −1, +3 · ΣΔV = 0'],
+  ['sys64-bath64-six-tick-descent-and-backflow',6,12,'21',
+    '第 6 拍 · h = 2751 · E₄₂ = 0 · S = 6','Tick 6 · h = 2751 · E₄₂ = 0 · S = 6'],
+  ['klein-4shell-shepard-cascade-constant-12',4,8,null,
+    '第 4 拍 · E = (6, 4, 2, 0) · ΣE = 12','Tick 4 · E = (6, 4, 2, 0) · ΣE = 12'],
+  ['szilard-bennett-zoom-erasure-zero-net-work',2,2,'21',
+    '缩放账 · 余额 = 0 · +6 −6 = 0','Zoom ledger · Balance = 0 · +6 −6 = 0'],
+  ['punctured-arc-1153-persistent-current-vs-load',8,12,'1',
+    '环流 1 · 负载 6 / 6 · 下一拍取功 0','Circulation 1 · Load 6 / 6 · Next-tick work 0'],
+];
+const T = await session();
+const { page, check } = T;
+function eq(label,actual,expected) {
+  check(label,isDeepStrictEqual(actual,expected),JSON.stringify({actual,expected}).slice(0,620));
+}
+await stageFirstChecks(T,book,id,{ solid:true });
+await T.goto(book,id,'?lang=en');
+await settle(page);
+
+const range = n => Array.from({length:n},(_,i) => i);
+const words = range(64), states = range(4096);
+const binary = (n,bits = 6) => n.toString(2).padStart(bits,'0');
+const weight = n => binary(n).replaceAll('0','').length;
+const E = n => [...binary(n)].filter((b,i) => b !== '101010'[i]).length;
+const flip = n => parseInt([...n.toString(4).padStart(3,'0')].map(d => '3120'[d]).join(''),4);
+const pack = ws => ws.reduceRight((n,w) => n*64+w,0);
+const orbit = (seed,step,n) => {
+  const xs = [seed];
+  for (let i = 0; i < n; i++) xs.push(step(xs.at(-1)));
+  return xs;
+};
+const potentials = range(256).map(w => [...w.toString(4).padStart(4,'0')].reverse().map(Number));
+const deltas = vs => vs.slice(1).concat(vs[0]).map((v,i) => v-vs[i]);
+const loopCounts = { zero:0,strict:0,count:potentials.length };
+for (const vs of potentials) {
+  const ds = deltas(vs);
+  loopCounts.zero += Number(ds.reduce((a,b) => a+b) === 0);
+  loopCounts.strict += Number(ds.every(d => d < 0));
+}
+function rotate(h,inverse = false) {
+  const a = Math.floor(h/64), b = h%64;
+  const bits = binary(b) + binary(a ^ 42);
+  const permuted = inverse ? bits.at(-1) + bits.slice(0,-1) : bits.slice(1) + bits[0];
+  return 64 * (parseInt(permuted.slice(6),2) ^ 42) + parseInt(permuted.slice(0,6),2);
+}
+function bath(h) {
+  const sys = Math.floor(h/64), bath = h%64;
+  return {h,sys,bath,E:E(sys),S:weight(bath)};
+}
+const next = states.map(h => rotate(h));
+const bathTotals = {distinct:new Set(next).size,conserved:0,ground:0,totalChange:0};
+for (const h of states) {
+  const a = bath(h), b = bath(next[h]);
+  bathTotals.conserved += Number(a.E+a.S === b.E+b.S);
+  bathTotals.ground += Number(a.E === 0);
+  bathTotals.totalChange += b.E-a.E;
+}
+const shift = ws => ws.slice(1).concat(flip(ws[0]));
+const stairs = orbit([21,37,41,42],shift,8);
+const zoom = words.map(word => ({word,outgoing:flip(word),gain:E(word),tax:-E(flip(word))}));
+const arcNames = ['XY','Yx','xy','yX','YZ','Zy','yz','zY','XZ','Zx','xz','zX'];
+const poles = 'XxYyZz';
+const triangles = ['XYz','XyZ','Xyz','xYZ','xYz','xyZ'];
+const faceArcs = triangles.map(f => arcNames.map((s,i) => [...s].every(p => f.includes(p)) ? i : -1).filter(i => i >= 0));
+const bitsOn = (w,i) => Math.floor(w / 2**i)%2;
+const curls = w => faceArcs.map(is => is.reduce((n,i) => n+bitsOn(w,i),0)%2);
+const equator = w => (w%16).toString(2).replaceAll('0','').length%2;
+const gradients = words.map(w => arcNames.reduce((mask,[a,b],i) =>
+  mask + 2**i * Math.abs(bitsOn(w,poles.indexOf(a))-bitsOn(w,poles.indexOf(b))),0));
+const kernel = states.filter(w => curls(w).every(c => c === 0));
+const arcCounts = {
+  kernel:kernel.length,image:new Set(gradients).size,exactEven:gradients.filter(w => equator(w) === 0).length,
+  minimumWeight:Math.min(...gradients.map(w => weight(w ^ 1153))),
+};
+const actual = await page.evaluate(() => {
+  const d = window.TRACK_106B_DEBUG, ws = Array.from({length:64},(_,i) => i);
+  const hs = Array.from({length:4096},(_,i) => i);
+  return {
+    loops:d.potentials.map(d.drops),loopAudit:d.loopAudit,
+    bath:hs.map(h => [d.exchange(h),d.exchange(h,true),d.exchange(d.exchange(h),true),d.bathLedger(h)]),bathAudit:d.bathAudit,
+    words:ws.map(w => [d.flip(w),d.flip(d.flip(w)),d.energy(w),d.energy(d.flip(w))]),flipAudit:d.flipAudit,
+    stairs:Array.from({length:9},(_,i) => {
+      let s = [21,37,41,42];
+      for (let j = 0; j < i; j++) s = d.shift(s);
+      return [s,d.pack(s),s.map(d.energy)];
+    }), period:d.stairPeriod, zoom:ws.map(d.ledger),
+    arc:hs.map(w => [d.curl(w),d.circulation(w)]),gradients:ws.map(d.gradient),arcAudit:d.arcAudit,
+    load:[0,1].map(c => Array.from({length:13},(_,t) => d.loadLedger(c,t))),
+  };
+});
+eq('All 256 potential assignments and loop differences',actual.loops,potentials.map(deltas));
+eq('Zero sums and strict-drop census',actual.loopAudit,loopCounts);
+eq('Exact enumeration counts and witnessed drops',[loopCounts,deltas([3,2,1,0])],
+  [{zero:256,strict:0,count:256},[-1,-1,-1,3]]);
+eq('Every 12-bit forward step, inverse and decoded ledger',actual.bath,
+  states.map(h => [next[h],rotate(h,true),h,bath(h)]));
+eq('Conservation and capacity census',actual.bathAudit,bathTotals);
+eq('Full-space totals',bathTotals,{distinct:4096,conserved:4096,ground:64,totalChange:0});
+const cold = orbit(1344,h => rotate(h),12).map(bath);
+eq('Cold seed descends for six ticks and rebounds for six',cold.map(s => s.E),[6,5,4,3,2,1,0,1,2,3,4,5,6]);
+eq('Cold seed fills the bath and returns',[cold[0],cold[6],cold[12]],[bath(1344),bath(2751),bath(1344)]);
+eq('Every Klein flip, involution and potential',actual.words,words.map(w => [flip(w),w,E(w),E(w)]));
+eq('Isometry and involution counts',actual.flipAudit,{involutions:64,isometries:64});
+eq('Shepard states, packed words and potentials',actual.stairs,stairs.map(s => [s,pack(s),s.map(E)]));
+eq('Shepard seed, least period and constant total',[pack(stairs[0]),actual.period,stairs.map(s => s.map(E).reduce((a,b) => a+b))],
+  [11180373,stairs.findIndex((s,i) => i > 0 && pack(s) === pack(stairs[0])),Array(9).fill(12)]);
+eq('Two trips across the four descending window positions',stairs.map(s => E(s[0])),[6,4,2,0,6,4,2,0,6]);
+eq('Every erasure invoice',actual.zoom,zoom);
+eq('All balances are zero',zoom.map(({gain,tax}) => gain+tax),Array(64).fill(0));
+eq('Every cochain curl and equatorial parity',actual.arc,states.map(w => [curls(w),equator(w)]));
+eq('All vertex gradients',actual.gradients,gradients);
+eq('Cochain census',actual.arcAudit,arcCounts);
+eq('Cohomology index and minimum coset representative',[arcCounts.kernel,arcCounts.image,arcCounts.kernel/arcCounts.image,arcCounts.exactEven,arcCounts.minimumWeight],
+  [64,32,2,64,3]);
+eq('Odd equatorial cocycle and its gauge representative',[curls(1153),curls(2113),equator(1153),equator(2113),1153^2113,gradients[32]],
+  [Array(6).fill(0),Array(6).fill(0),1,1,3264,3264]);
+eq('Cocycle support',arcNames.filter((_,i) => bitsOn(1153,i)),['XY','zY','xz']);
+const expectedWork = [Array(13).fill(0),[0,1,2,3,4,5,6,6,6,6,6,6,6]];
+eq('Finite coupled load saturates while unloaded work stays zero',actual.load,expectedWork.map((xs,i) =>
+  xs.map((work,t) => ({work,free:6-work,nextWork:t<6 ? i : 0}))));
+
+await choose(0);
+for (const [i,w] of [27,228,85,39].entries()) {
+  await page.selectOption('#controlChoice',String(w));
+  await seek(4);
+  eq('Four-pole potential choice '+i,await detail('Pole potentials'),'('+potentials[w].join(', ')+')');
+  eq('Each selected witness closes',await detail('Running change'),'0');
+}
+await choose(1);
+for (const s of [21,37,41,42]) {
+  await page.selectOption('#controlChoice',String(s));
+  for (const [t,{h,E,S}] of orbit(s*64,h => rotate(h),12).map(bath).entries()) {
+    await seek(t);
+    eq('Cold seed '+s+', tick '+t,await result(page),'Tick '+t+' · h = '+h+' · E₄₂ = '+E+' · S = '+S);
+  }
+}
+await choose(2);
+for (const [t,s] of stairs.entries()) {
+  await seek(t);
+  eq('Shepard packed word at tick '+t,await detail('Packed word'),String(pack(s)));
+}
+await choose(3);
+for (const w of [21,37,41,42,0,63]) {
+  await page.selectOption('#controlChoice',String(w));
+  await seek(1);
+  eq('Harvest at '+w,await detail('Current balance'),String(E(w)));
+  await seek(2);
+  eq('Erase at '+w,await detail('Current balance'),'0');
+}
+await choose(4);
+await seek(5);
+eq('Coupled with one free slot',await result(page),'Circulation 1 · Load 5 / 6 · Next-tick work 1');
+await page.locator('#stops [data-tick="6"]').click();
+eq('The full register halts extraction',await result(page),'Circulation 1 · Load 6 / 6 · Next-tick work 0');
+await page.selectOption('#controlChoice','0');
+await seek(12);
+eq('Unloaded current persists with zero extraction',await result(page),'Circulation 1 · Load 0 / 6 · Next-tick work 0');
+await choose(2);
+await choose(4);
+eq('Re-entering the load card restores the default coupling',await page.locator('#controlChoice').inputValue(),'1');
+
+async function detail(label) {
+  return page.locator('#readouts > div').filter({has:page.getByText(label,{exact:true})}).locator('dd').innerText();
+}
+
+function result(p) { return p.locator('#stageResult').innerText(); }
+async function seek(t) { await page.locator('#dial').fill(String(t)); }
+async function choose(i) {
+  const [slug,frame,end,choice] = cards[i];
+  const button = page.locator('[data-preset="' + slug + '"]');
+  check(slug+' advances the clock on selection',await playsAfter(page,() => button.click(),() => window.TRACK_106B_DEBUG.state));
+  await page.locator('#play').evaluate(b => {
+    if (b.getAttribute('aria-pressed') === 'true') b.click();
+  });
+  eq(slug+' declares its deterministic frame and timeline',[
+    await button.getAttribute('data-still'),await page.locator('#lam').getAttribute('max'),
+  ],[String(frame),String(end)]);
+  const handle = page.locator('#stageHandle');
+  await handle.press('End');
+  await handle.press('ArrowLeft');
+  eq(slug+' synchronizes the projected handle and sliders',[
+    await handle.getAttribute('aria-valuenow'),await page.locator('#dial').inputValue(),await page.locator('#lam').inputValue(),
+  ],Array(3).fill(String(end-1)));
+  await seek(frame);
+  await settle(page);
+  const control = await page.locator('#control').evaluate(el => {
+    const select = el.querySelector('select');
+    return [el.hidden,select.disabled,select.options.length,select.value,
+      el.querySelector('#controlLabel').textContent.trim(),el.querySelector('#controlNote').textContent.trim()];
+  });
+  if (choice === null) eq(slug+' hides and clears all card-specific control content',control,[true,true,0,'','','']);
+  else check(slug+' shows only its current card-specific control',!control[0] && !control[1] &&
+    control[2] > 1 && control[3] === choice && control[4] && control[5],JSON.stringify(control));
+  const stats = await solidPixels(page);
+  check(slug+' draws a shaded solid',stats?.share > .025 && stats.spread > .04,JSON.stringify(stats));
+  check(slug+' projects the active collar onto the DOM handle',await handle.evaluate(el => {
+    const m = TRV.solids[0].marks().find(mark => mark.key === 'collar' && mark.kind === 'ring');
+    const r = el.getBoundingClientRect();
+    return m && !m.hidden && Math.hypot(m.x-r.left-r.width/2,m.y-r.top-r.height/2) < 2;
+  }));
+  check(slug+' draws the timeline strip',await inkShare(page,'#trend') > 0);
+  eq(slug+' presents exact English still text in the live lab',await result(page),cards[i][5]);
+  eq(slug+' has no Chinese in the English lab',await cjkLeftovers(page),[]);
+}
+
+const screen = JSON.parse(readFileSync(new URL('../../../../theme/tokens.json',import.meta.url))).screen;
+eq('All screen tokens and their existing aliases match the shared theme',await page.evaluate(screen => {
+  const differences = [];
+  for (const selector of [':root','#app','#stage','#drawer']) {
+    const style = getComputedStyle(document.querySelector(selector));
+    for (const [token,value] of Object.entries(screen)) {
+      const alias = token === 'stage' ? '--stage-bg' : '--'+token;
+      for (const name of ['--tr-'+token,alias]) {
+        const observed = style.getPropertyValue(name).trim();
+        if ((name !== alias || observed) && observed !== value) differences.push([selector,name,observed]);
+      }
+    }
+  }
+  return differences;
+},screen),[]);
+check('Unified shell order, stage overlays and separate strip',await page.evaluate(() => {
+  const matches = (selector,order) => {
+    const els = [...document.querySelector(selector).children];
+    return els.length === order.length && order.every((name,i) => els[i].matches(name));
+  };
+  return matches('.app.lab#app',['header.top','aside.col.deck#rail','main.center','aside.col.side','footer.rail']) &&
+    matches('main.center',['#stage','#tour','.strip']) &&
+    ['canvas','#stageHandle','.scan','.vig','.bracket.tl','.bracket.tr','.bracket.bl','.bracket.br','.hud-tl','.hud-bl','.hud-tr#stops']
+      .every(selector => document.querySelector('#stage > '+selector)) &&
+    document.querySelector('#drawer').parentElement === document.body &&
+    document.querySelector('.side dl.ro#readouts');
+}));
+eq('Full-lab anchor, brand, chapter, appendix and English title',await page.evaluate(() => [
+  document.body.id,document.querySelector('.logo').dataset.text,
+  ...Array.from(document.querySelectorAll('.status .pill'),el => el.textContent),document.title,
+]),[anchor,code,chapter,ledger,code+' · '+titles[1]]);
+eq('Five registered presets in deck order',await page.locator('#presets [data-preset]').evaluateAll(buttons =>
+  buttons.map(b => b.dataset.preset)),cards.map(([key]) => key));
+eq('Desktop deck has two columns',await page.locator('#presets').evaluate(el =>
+  new Set(Array.from(el.children,b => b.offsetLeft)).size),2);
+eq('Four visibly rendered evidence badges cite the exact problem',await page.locator('#evidence .lean:visible').evaluateAll(els =>
+  els.filter(el => el.checkVisibility({ opacityProperty:true,visibilityProperty:true })).map(el =>
+    [el.querySelector('.ok').textContent,el.querySelector('a').getAttribute('href')])),
+  ['NUM','MODEL','ARGUED','OPEN'].map(badge => [badge,problem]));
+eq('No formal claim and exactly one theory button',[
+  await page.locator('[data-lean-gid]').count(),
+  await page.locator('#evidence button').evaluateAll(els => els.map(el => el.id)),
+],[0,['infoBtn']]);
+
+await seek(0);
+await settle(page);
+const collar = await page.locator('#stageHandle').boundingBox(), mx = collar.x+collar.width/2, my = collar.y+collar.height/2;
+await page.mouse.move(mx,my);
+await page.mouse.down();
+await page.mouse.move(mx+68,my);
+await page.mouse.up();
+const dragged = await page.locator('#dial').inputValue();
+check('Dragging the stage ring changes both sliders',Number(dragged) > 0 &&
+  dragged === await page.locator('#lam').inputValue());
+
+for (const [li,lang] of ['zh','en'].entries()) {
+  await page.locator('[data-lang-set="'+lang+'"]').click();
+  eq(lang+' title',await page.title(),code+' · '+titles[li]);
+  await page.locator('#infoBtn').click();
+  const modal = page.locator('#drawer > .sheet');
+  check(lang+' modal is centered, focused and isolated',await modal.evaluate(el => {
+    const r = el.getBoundingClientRect(), app = document.getElementById('app');
+    return el.getAttribute('aria-modal') === 'true' && Math.abs(r.left+r.right-innerWidth) < 8 &&
+      Math.abs(r.top+r.bottom-innerHeight) < 8 && app.inert && app.getAttribute('aria-hidden') === 'true' &&
+      document.activeElement === el.querySelector('#closeInfo');
+  }));
+  check(lang+' disclaimer', (await modal.innerText()).includes(lang === 'zh' ? '这幅图不是证明' : 'This figure is not a proof'));
+  eq(lang+' modal has no duplicate IDs',await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    return ids.length-new Set(ids).size;
+  }),0);
+  if (lang === 'en') {
+    eq('English drawer has no Chinese',await cjkLeftovers(page),[]);
+    eq('English labels, tooltips and data attributes contain no Chinese',await page.evaluate(() =>
+      [...document.querySelectorAll('*')].flatMap(el => [...el.attributes].filter(a =>
+        (a.name === 'title' || a.name === 'aria-label' || /^data-(en|.*-en)$/.test(a.name)) &&
+        /\p{Script=Han}/u.test(a.value)).map(a => a.value))),[]);
+  }
+  await page.keyboard.press('Shift+Tab');
+  check(lang+' reverse Tab wraps to the last visible link',await modal.locator('a:visible').last().evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  check(lang+' forward Tab wraps to Close',await modal.locator('#closeInfo').evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  check(lang+' Escape restores interaction and focus',await page.evaluate(() =>
+    drawer.hidden && !app.inert && !app.hasAttribute('aria-hidden') && document.activeElement === infoBtn));
+  for (const [key,frame,end,choice,zh,en] of cards) {
+    const still = await openStill(T,book,id,key,lang);
+    await still.emulateMedia({media:'print'});
+    await settle(still);
+    const label = lang+' print '+key;
+    eq(label+' keeps its exact frame and seed',await still.evaluate(() => {
+      const {card,frame,playing,choice} = window.TRACK_106B_DEBUG.state;
+      return [card,frame,playing,choice == null ? null : String(choice)];
+    }),[key,frame,false,choice]);
+    check(label+' shows the result, hides the controls and fills the sheet',await still.evaluate(() => {
+      const r = document.getElementById('stage').getBoundingClientRect();
+      return document.getElementById('stageResult').checkVisibility() && !document.getElementById('stageHandle').checkVisibility() &&
+        Math.abs(r.width-innerWidth) < 1 && Math.abs(r.height-innerHeight) < 1;
+    }));
+    eq(label+' exact result',await result(still),lang === 'zh' ? zh : en);
+    if (lang === 'en') eq(label+' has no Chinese',await cjkLeftovers(still),[]);
+    await still.context().close();
+  }
+}
+eq('No browser errors across all viewports and stills',T.errors,[]);
+await T.finish();
