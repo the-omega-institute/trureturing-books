@@ -455,13 +455,13 @@ $$
 漂移 $c(r)x$ 与协方差 $\Sigma=a(r)I+b(r)xx^{\mathsf T}$ 在 $\mathbb R^d$ 上连续，$\Sigma$ 处处正定。设 $X$ 是以 $\pi$ 为平衡律的时齐平稳马尔可夫过程，路径连续，且对每个 $\varphi\in C_c^\infty(\mathbb R^d)$，$\varphi(X_t)-\varphi(X_0)-\int_0^tL\varphi(X_s)\,ds$ 是鞅。设 $\pi$ 旋转不变，或有几乎处处为正的密度。记 $T_tg(x)=\mathbb E[g(X_t)\mid X_0=x]$。要证下面两条等价：
 
 1. 对一切 $t>0$ 与有界可测的 $g$，$T_t(g\circ P)$ 几乎处处只依赖 $Px$；
-2. $a,b,c$ 都是常数，$a>0$，$b\ge0$，$2c<b$，且 $\pi$ 在 $b=0$ 时是高斯律 $N(0,\sigma^2I)$，$\sigma^2=a/(-2c)$，在 $b>0$ 时是密度正比于 $(a+br^2)^{-(n+d)/2}$ 的 Student 律，自由度 $n=1-2c/b$。
+2. 存在常数 $a_0>0$、$b_0\ge0$、$2c_0<b_0$，使 $a(r)=a_0$ 对 $r\ge0$ 成立，且 $b(r)=b_0$、$c(r)=c_0$ 对 $r>0$ 成立。原点的 $b(0),c(0)$ 可任取：在 $x=0$ 时它们所乘的 $xx^{\mathsf T}$ 与 $x$ 都为零，因此不影响生成元。下文采用常数代表元，记为 $a=a_0$、$b=b_0$、$c=c_0$。并且 $\pi$ 在 $b=0$ 时是高斯律 $N(0,\sigma^2I)$，$\sigma^2=a/(-2c)$，在 $b>0$ 时是密度正比于 $(a+br^2)^{-(n+d)/2}$ 的 Student 律，自由度 $n=1-2c/b$。
 
-满足 2 中不等式的每组常数都出现，条件 2 又不含 $k$，所以一个投影自主演化，每个秩的正交投影便都自主演化。$X$ 可逆时，第 1 条还等价于 $PX$ 在自身历史下是马尔可夫过程，这由 [@rem-ch39-projected-diffusion-memory] 的三时刻恒等式得到。
+满足 2 中不等式的每组常数代表元都出现，条件 2 又不含 $k$，所以一个投影自主演化，每个秩的正交投影便都自主演化。$X$ 可逆时，第 1 条还等价于 $PX$ 在自身历史下是马尔可夫过程，这由 [@rem-ch39-projected-diffusion-memory] 的三时刻恒等式得到。
 
 **径向律。** 先设 $\pi$ 旋转不变，记 $m$ 为 $|x|$ 在 $(0,\infty)$ 上的分布，$A=a+br^2$，$\beta=cr+(d-1)a/(2r)$。对径向的 $\varphi$ 有 $L\varphi=\tfrac12A\varphi''+\beta\varphi'$。平稳性 $\int L\varphi\,d\pi=0$ 在分布意义下给出 $\tfrac12(Am)'-\beta m=C_0$，$C_0$ 为常数。于是 $Am$ 局部有界变差，$m$ 有局部有界的密度，$v=Am$ 局部利普希茨。取在原点附近恒为一的径向 $\varphi\in C_c^\infty(\mathbb R^d)$，得 $C_0=0$。所以 $v'=(2\beta/A)v$，$v$ 或恒为零，或处处为正。恒为零时 $\pi$ 集中于原点，而 $\int L\varphi\,d\pi=\tfrac12\Sigma(0):\nabla^2\varphi(0)$ 不恒为零，矛盾。故 $\pi$ 在原点以外有处处为正的密度 $p$，$v$ 正比于 $Ar^{d-1}p$。在 $\pi$ 的两种假设下，$\pi$ 零测集都是勒贝格零测集。
 
-**由第 1 条到常系数。** 对 $\pi$ 几乎每个起点 $x$，条件律 $\mathbb P_x$ 下上述过程对所有 $\varphi$ 同时是鞅，因为可取一族可数稠密的 $\varphi$。令 $\tau$ 为首次离 $x$ 达单位距离的时刻。取在该单位球上等于 $|w-x|^2$ 与 $|w-x|^4$ 的测试函数，球上有 $L|w-x|^2\le C$、$L|w-x|^4\le C|w-x|^2$，所以
+**由第 1 条到常系数代表元。** 对 $\pi$ 几乎每个起点 $x$，条件律 $\mathbb P_x$ 下上述过程对所有 $\varphi$ 同时是鞅，因为可取一族可数稠密的 $\varphi$。令 $\tau$ 为首次离 $x$ 达单位距离的时刻。取在该单位球上等于 $|w-x|^2$ 与 $|w-x|^4$ 的测试函数，球上有 $L|w-x|^2\le C$、$L|w-x|^4\le C|w-x|^2$，所以
 
 $$
 \mathbb E_x|X_{t\wedge\tau}-x|^2\le Ct,\qquad
@@ -470,9 +470,11 @@ $$
 
 设 $f\in C_c^\infty(\mathbb R^k)$，$F=f\circ P$，$\widetilde F\in C_c^\infty(\mathbb R^d)$ 在该球上等于 $F$。两者沿路径只在 $\tau\le t$ 时可能不同，故 $T_tF(x)-F(x)-\mathbb E_x\int_0^tL\widetilde F(X_s)\,ds=O(t^2)$，除以 $t$ 并令 $t\to0$ 得极限 $LF(x)$。沿 $t=1/j$ 取极限，第 1 条使 $LF$ 几乎处处只依赖 $y=Px$。
 
-令 $f$ 在 $|y|<1$ 上依次等于 $y_1$ 与 $y_1^2$。前者给出 $c(r)y_1$，后者减去 $2c(r)y_1^2$ 后给出 $a(r)+b(r)y_1^2$，两者在 $|y|<1$ 时几乎处处只依赖 $y$。由富比尼定理，对几乎每个 $y$，隐藏坐标改变时 $r$ 取遍 $(|y|,\infty)$ 的几乎所有值，这里用到 $k<d$。取 $y_1\ne0$ 且 $y\to0$，知 $c$ 为常数。取 $y_1^2$ 不同的两个 $y$ 相减，知 $b$ 在 $r$ 大于两者长度时为常数，$a$ 随之为常数，再令两点都趋于零。正定性给出 $a>0$、$b\ge0$。这一步对 $k=1$ 同样有效。
+令 $f$ 在 $|y|<1$ 上依次等于 $y_1$ 与 $y_1^2$。前者给出 $c(r)y_1$，后者减去 $2c(r)y_1^2$ 后给出 $a(r)+b(r)y_1^2$，两者在 $|y|<1$ 时几乎处处只依赖 $y$。由富比尼定理，对几乎每个 $y$，隐藏坐标改变时 $r$ 取遍 $(|y|,\infty)$ 的几乎所有值，这里用到 $k<d$。取 $y_1\ne0$ 且 $y\to0$，知 $c$ 在正半径上为常数。取 $y_1^2$ 不同的两个 $y$ 相减，知 $b$ 在 $r$ 大于两者长度时为常数，$a$ 随之为常数，再令两点都趋于零。这些几乎处处的等式可延拓到所有 $r>0$：因为 $d\ge2$，取 $x=re_1$，有 $a(r)=\Sigma_{22}(re_1)$、$b(r)=(\Sigma_{11}(re_1)-\Sigma_{22}(re_1))/r^2$ 及 $c(r)=(c(r)x)_1/r$，由场的连续性假设，它们在 $r>0$ 时连续。$\Sigma_{22}$ 在原点连续给出 $a(0)=a_0$。当 $x=0$ 时，$b(0)xx^{\mathsf T}$ 与 $c(0)x$ 均为零，所以两值不受约束。取其常数代表元便在全空间得到完全相同的 $L$。正定性给出 $a_0>0$、$b_0\ge0$。这一步对 $k=1$ 同样有效。
 
-**解出平衡律。** 仍设 $\pi$ 旋转不变。系数为常数时，$v'=(2\beta/A)v$ 化为 $(a+br^2)p'=(2c-(d+1)b)\,r\,p$，解正比于 $e^{cr^2/a}$（$b=0$）或 $(a+br^2)^{-(n+d)/2}$（$b>0$，$n=1-2c/b$）。前者可积当且仅当 $c<0$，后者可积当且仅当 $n>0$，合起来就是 $2c<b$。同一方程说明概率流 $cxp-\tfrac12\operatorname{div}(\Sigma p)$ 处处为零，分部积分得 $\int L\varphi\,p\,dx=0$。若 $\pi$ 在原点另有质量 $m_0$，则 $\tfrac12m_0\,\Sigma(0):\nabla^2\varphi(0)=0$ 对一切 $\varphi$ 成立，故 $m_0=0$。
+**原点边界反例（手工推导）。** 令所有半径的 $a(r)=1$，$r>0$ 时 $b(r)=0$、$c(r)=-1$，但令 $b(0)=7$、$c(0)=5$。有效协方差处处为 $I$，有效漂移处处为 $-x$，原点也不例外。这与采用常数代表元的 Ornstein–Uhlenbeck 扩散有相同的生成元，其平稳高斯律为 $N(0,\tfrac12 I)$，坐标投影也自主演化，如下文线性方程所示。此例的原始标量函数 $b,c$ 并非常数。这个边界区别涉及系数的可辨识性，并不构成对整个扩散分类已形式化验证的新主张。
+
+**解出平衡律。** 仍设 $\pi$ 旋转不变。采用常数代表元时，$v'=(2\beta/A)v$ 化为 $(a+br^2)p'=(2c-(d+1)b)\,r\,p$，解正比于 $e^{cr^2/a}$（$b=0$）或 $(a+br^2)^{-(n+d)/2}$（$b>0$，$n=1-2c/b$）。前者可积当且仅当 $c<0$，后者可积当且仅当 $n>0$，合起来就是 $2c<b$。同一方程说明概率流 $cxp-\tfrac12\operatorname{div}(\Sigma p)$ 处处为零，分部积分得 $\int L\varphi\,p\,dx=0$。若 $\pi$ 在原点另有质量 $m_0$，则 $\tfrac12m_0\,\Sigma(0):\nabla^2\varphi(0)=0$ 对一切 $\varphi$ 成立，故 $m_0=0$。
 
 **线性方程。** 设 $a>0$、$b\ge0$、$2c<b$ 为常数，取 Itô 方程 $dX=cX\,dt+\sqrt a\,dW+\sqrt b\,X\,dB$，$B$ 是独立于 $W$ 的一维布朗运动。它的生成元是 $L$，解为
 
@@ -482,12 +484,12 @@ $$
 
 给定 $B$ 时，$M_t$ 是协方差为 $a\int_0^t(E_t/E_s)^2ds\,I$ 的高斯向量，其中的积分与 $V_t=\int_0^tE_u^2du$ 同分布。因 $t^{-1}\log E_t\to c-b/2<0$，有 $E_t\to0$、$V_\infty<\infty$，所以从任意起点出发，$X_t$ 依分布收敛到 $\sqrt{aV_\infty}\,G$ 的律 $\nu$，$G$ 是独立的标准高斯向量。$\nu$ 旋转不变，且对该方程的半群 $S_t\varphi(x)=\mathbb E\,\varphi(E_tx+M_t)$ 不变，而 Itô 公式给出 $S_t\varphi-\varphi=\int_0^tS_sL\varphi\,ds$（$\varphi\in C_c^\infty$），对 $\nu$ 积分得 $\int L\varphi\,d\nu=0$，所以由上一段它就是第 2 条中的律。投影 $PX$ 满足同形的 $k$ 维方程，$S_t(g\circ P)(x)=\mathbb E\,g(E_tPx+PM_t)$ 只依赖 $Px$。
 
-**常系数时过程唯一。** 设 $\varphi\in C_c^\infty(\mathbb R^d)$ 的支撑在 $|x|\le K$ 内，$u_t=S_t\varphi$。在期望内求导，$\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$，二阶导数类似。$E_t$ 的各阶矩有限，而在 $\varphi(X_t)\ne0$ 处 $|E_tx|\le K+|M_t|$，所以 $u_t$、$\nabla u_t$、$\nabla^2u_t$、$x\cdot\nabla u_t$ 与 $\sum x_ix_j\partial_i\partial_ju_t$ 对 $x$ 有界，对有限时段内的 $t$ 一致；对 $u_t$ 用 Itô 公式，并注意 $S_hu_t=u_{t+h}$，得 $\partial_tu_t=Lu_t$。取截断 $\chi_R(x)=\chi(|x|/R)$，$\chi$ 光滑，在 $[0,1]$ 上为一、在 $2$ 以外为零，则 $L(u_t\chi_R)-\chi_RLu_t$ 对 $R$ 一致有界，且在 $|x|<R$ 上为零。
+**采用常系数代表元时过程唯一。** 设 $\varphi\in C_c^\infty(\mathbb R^d)$ 的支撑在 $|x|\le K$ 内，$u_t=S_t\varphi$。在期望内求导，$\nabla u_t=\mathbb E[E_t\nabla\varphi(X_t)]$，二阶导数类似。$E_t$ 的各阶矩有限，而在 $\varphi(X_t)\ne0$ 处 $|E_tx|\le K+|M_t|$，所以 $u_t$、$\nabla u_t$、$\nabla^2u_t$、$x\cdot\nabla u_t$ 与 $\sum x_ix_j\partial_i\partial_ju_t$ 对 $x$ 有界，对有限时段内的 $t$ 一致；对 $u_t$ 用 Itô 公式，并注意 $S_hu_t=u_{t+h}$，得 $\partial_tu_t=Lu_t$。取截断 $\chi_R(x)=\chi(|x|/R)$，$\chi$ 光滑，在 $[0,1]$ 上为一、在 $2$ 以外为零，则 $L(u_t\chi_R)-\chi_RLu_t$ 对 $R$ 一致有界，且在 $|x|<R$ 上为零。
 
 由此得两个结论。其一，对以 $L$ 为生成元的鞅问题的任一从 $x$ 出发的解，$\mathbb E_x[u_{t-s}(X_s)]$ 对 $s\in[0,t]$ 的导数是 $\mathbb E_x[(\partial_su_{t-s}+Lu_{t-s})(X_s)]=0$，所以 $\mathbb E_x\varphi(X_t)=S_t\varphi(x)$，即 $T_t=S_t$。第 2 条因而推出第 1 条。其二，对任一平稳概率 $\pi$，令 $R\to\infty$ 得 $\int Lu_t\,d\pi=0$，故 $\int S_t\varphi\,d\pi$ 与 $t$ 无关，再令 $t\to\infty$ 得 $\int\varphi\,d\pi=\int\varphi\,d\nu$，平稳律唯一。
 
 以 $\nu$ 为平衡律的这个过程还是可逆的，所以满足 §39.2 的全部条件。概率流为零，故光滑的 $g,h$ 中只要有一个具紧支撑，就有 $\int g\,Lh\,d\nu=-\tfrac12\int\nabla g\cdot\Sigma\nabla h\,d\nu$。取 $\varphi,\psi\in C_c^\infty(\mathbb R^d)$，$0\le s\le t$，记 $u=S_s\varphi$、$w=S_{t-s}\psi$，则 $\int(w\,Lu-u\,Lw)\chi_R\,d\nu=-\tfrac12\int(w\,\Sigma\nabla u-u\,\Sigma\nabla w)\cdot\nabla\chi_R\,d\nu$。由上面的有界性，右端不超过 $\nu(|x|>R)$ 的常数倍，随 $R\to\infty$ 趋于零。于是 $\int S_s\varphi\,S_{t-s}\psi\,d\nu$ 不依赖 $s$，比较 $s=0$ 与 $s=t$ 得 $\int\varphi\,S_t\psi\,d\nu=\int\psi\,S_t\varphi\,d\nu$。
 
-最后处理 $\pi$ 只有几乎处处为正的密度、未假设旋转不变的情形。常系数已由上文得到，$L$ 与旋转对易，$\pi$ 对正交群的平均仍平稳且旋转不变，由此得 $2c<b$，再由平稳律唯一得 $\pi=\nu$。证毕。
+最后处理 $\pi$ 只有几乎处处为正的密度、未假设旋转不变的情形。上文已得到常系数代表元，$L$ 与旋转对易，$\pi$ 对正交群的平均仍平稳且旋转不变，由此得 $2c<b$，再由平稳律唯一得 $\pi=\nu$。证毕。
 
 **矩。** Student 律的单个坐标在无穷远处的密度与 $|y|^{-n-1}$ 同阶，$q$ 阶绝对矩有限当且仅当 $q<n$。所以一个坐标的各阶矩都有限时，$b=0$，平衡律是高斯律。$n>4$ 时，$\mu_4/\mu_2^2=3(n-2)/(n-4)>3$。
