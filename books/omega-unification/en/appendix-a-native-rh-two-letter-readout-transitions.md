@@ -188,3 +188,28 @@ $$
 Dividing this residual by the simple $\gamma$ derivative of $\Xi/s^5$ gives the displayed shift between the two clocks. The same shift inserted in the roll equation yields the positive order-$s^3$ roll at stationary coincidence.
 
 This coincidence lies on the physical weak side of the gate envelope. At its common mounting $X=(z_0/4)s^3+o(s^3)$. The strong corner on the opposite side exceeds the weak corner on the selected side by $2z_0s^2X+o(s^5)>0$. Both stationary objectives have positive imbalance curvature, so the gate optimum and the two stationary thresholds agree at this tuned clock. The replay solves the two clock systems and verifies the gate readouts on all four rays.
+
+## Eleventh-order length gap at the exact zero-roll clock {#ou-rh-thin-native-primitive-two-letter-zero-roll-length}
+
+Fix the near-zero clock at the [exact zero-roll tuning](#ou-rh-thin-native-primitive-two-letter-near-zero-coincidence), $\gamma=\gamma_R(s)$ and $d=\gamma s$. Let $\lambda_C$ be the corner-only onset and $\lambda_N$ the stationary release of the weak-corner-plus-axis mounting. Let $a=1/(2b)$ and $H=-2D_y a>0$ be the limiting length derivatives from the two-letter chart. Then
+$$
+\lambda_N-\lambda_C=\frac{3z_0^2 y_0^2}{32Ha}s^{11}+o(s^{11})>0,
+\qquad \theta_C(\lambda_N)=\frac{y_0^2}{16H}s^7+o(s^7).
+$$
+The second formula is the actual positive-side corner roll on the release mounting. The clock stays fixed at its zero-roll value throughout the comparison.
+
+### Stationary displacement and release
+
+At the corner threshold, $X=\theta_C=0$ and the normalized slope difference has coefficient $B_R=z_0y_0/4<0$ at order $s^6$. Extend the weak-corner-plus-axis objective $N$ through the zero roll on the positive weak side, using its balance equation. At the corner-minimizing mounting the fixed-length derivative of $N$ is $-N_h$ times this slope difference. The curvature of $N$ is $2Hs+o(s)$. Thus, with $y_C,y_N$ the two stationary imbalances at the corner length,
+$$
+y_N-y_C=\frac{B_R}{H}s^5+o(s^5)<0.
+$$
+Evaluating $C-N$ on the axis stationary path at $\lambda_C$ sums the increase of $C$ and the decrease of $N$ from moving to $y_N$. The sum is $3Hs/2$ times the square of the displacement, to leading order. The derivative in length of $N-C$ along its stationary path tends to $a>0$. This gives the displayed length gap for the analytic positive-side continuation. The change in the stationary imbalances over that length gap is $O(s^{10})$, using the $O(1/s)$ length derivative of those paths.
+
+### Selection of the physical side
+
+On the transverse balance near the corner mounting, the fixed-$y$ derivative in $h$ tends to one, and the imbalance derivative at fixed $h$ is $O(s^6)$. This gives $h_N-h_C=O(s^{11})$ between the two balance mountings. As $X_y|_h=(y_0/(4z_0))s^2+o(s^2)$ there, the downward shift in imbalance gives $X_N=(y_0^2/(16H))s^7+o(s^7)>0$. The exact corner-angle equation gives the same leading coefficient for the roll. For angles of this order the strong corner on the opposite ray exceeds the weak one on the positive side by $2z_0s^2X_N+o(s^9)$. In this estimate the opposite-minus-weak difference vanishes at $X=\theta=0$, its $X$ derivative tends to $2z_0$ in units of $s^2$, and its angular derivative is $O(s^4)$.
+
+To see that the positive-side release is the full optimum, any competing mounting of at most that value must have $y-y_C=O(s^5)$ by the fixed-length corner curvature. Its corner roll is $O(s^7)$, and the increasing corner slopes of order $s^2$ force its tested roll into the same scale. For these rolls the larger doubled readout differs from $2h$ by $O(s^{16})$. The analytic positive-side objective $N$ also differs from $2h$ by $O(s^{16})$ there. Thus any competing mounting must have $y-y_N=o(s^5)$ by the curvature of $N$. In that neighborhood $X$ is strictly positive at order $s^7$, so the analytic weak-side objective is the actual one and the stationary release attains the full optimum.
+
+The replay solves the exact zero-roll clock and holds it fixed for the second stationary solve. It checks the positive-side gate comparison on all four rays and measures both limiting coefficients at two spans.
