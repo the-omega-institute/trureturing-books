@@ -628,6 +628,18 @@ $$
 $$
 The cyclic traversal forces $(d_2/d_1)^p=1$. Inversion therefore recovers the endpoint word up to cyclic origin and global sign. The midpoint graph applies directly to the reconstructed crossing set. Its use requires the stated connectivity and has no midpoint-population condition.
 
+### The same pair laws can hide two midpoint words {#sec-waist-midpoint-word-collision}
+
+**ARGUED.** A common endpoint word and all phase-resolved two-point Gram distributions can leave the midpoint word undetermined. Use the half-pair labels and consecutive widths
+$$
+(00,11,10,01,00,10,01),\qquad(32,32,335,351,22,351,335).
+$$
+On the crossing list $31,398,771,1122,1489,1521,1856,2207,2580,2915$ take midpoint labels $0101110000$ and $0000111010$. Each yields an exact integer return after $5832$ microticks, with twenty traversals and calibrated deficit $637/729$ in each phase. The common primitive endpoint word fixes the cyclic alignment and the two midpoint words also differ modulo global exchange.
+
+The two midpoint words have the same multiset of circular distances between unlike midpoint pairs. This fixes the count of deficit $4/7$ at every even lag in odd phase, including the double count at the antipodal lag. All remaining counts at even lags are then determined by the common crossing sites and the common endpoints. At odd lags the label of a midpoint does not affect its deficit to an endpoint. The mixed three-point data $F(a,b)$ also agree, since they depend only on the endpoint word and crossing positions. These readings therefore admit both midpoint words.
+
+At an odd start, read the ordered triple at offsets $(0,670,734)$. Require different midpoint types at the first two sites and any midpoint type at the third. The two counts are $0$ and $1$, with the latter occurring at coarse crossing $2580$. The [fixed proof](https://github.com/the-omega-institute/trureturing-experiments/blob/61c7a4fde7f579d42394f75d6441b0f7eebce221/experiments/omega-waist-triple-period/calibrated-clock.md#identical-pair-laws-can-hide-different-midpoint-words) gives the common distance multiset, and the [replay](https://github.com/the-omega-institute/trureturing-experiments/blob/61c7a4fde7f579d42394f75d6441b0f7eebce221/experiments/omega-waist-triple-period/calibration-replay.rs) checks both exact returns, all pair histograms, and the separating triple.
+
 ### Upper and lower bounds on attaining periods {#sec-waist-finite-spacing-exact-period-bounds}
 
 **ARGUED.** Fix the same short horizon $H$, take the effective gap $\ell$ sufficiently small, and put $m=\lceil H/\ell\rceil$. Choose a guarded edge of deficit $D$ in the reversible family above. Suppose $q_1=(u(\ell)+d_\ell)/D$ is rational with reduced denominator $Q_1$. A single zero-gain periodic path attains error $d_\ell$ over the full horizon with a period of $O_H(Q_1+m^{5/2})$ effective ticks. A real launch admits a period of $O_H(m^{5/2})$ effective ticks. Every legal periodic path attaining this error has period duration at least $2H-2d_\ell/u'(H)$.
