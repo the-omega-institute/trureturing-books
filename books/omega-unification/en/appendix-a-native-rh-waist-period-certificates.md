@@ -397,6 +397,36 @@ For noisy measurements the strict bounds at lags $6,7$ force $729\mid L$ by the 
 
 This uses $810$ positive-lag observations, $236$ fewer than a full prefix through $1046$, and requires waiting for lag $1458$. The distinction matters because positive Fourier spectrum alone leaves the dense prefix through $1045$ feasible. A symmetric rational overlap array with diagonal $117$, sum $117^2$, even diameter $2$ and cyclic triangle inequalities has every required entry through $1045$ and a strictly positive spectrum. Its even and odd lag sums match the occupancies $(59,58)$ modulo two. Its nonintegral tail provides a concrete limit of the relaxation. The existence of a binary word through $1045$ remains open. [Exact rational array and verification](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#what-the-fourier-test-leaves-possible-at-lag-1045)
 
+## Recovering the same clock from retained ticks {#sec-waist-retained-period}
+
+On a fixed reversible edge, retain the endpoint label at each integer tick and distinguish erased labels from known waits. The question is whether the record has a periodic completion with some period at most $B$. Its periods need not be least periods.
+
+::: {.theorem #thm-waist-retained-period title="Sharp retained-tick requirement" status="written-proof" proof="pf-waist-retained-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4468"}
+Let $B\ge2$. With at most $e$ mislabeled bits and $s$ known erasures, the least number of consecutive ticks that always distinguishes all lag-mismatch profiles of compatible short completions is
+$$
+T^\star(B,e,s)=
+\begin{cases}
+2B-2,& e=s=0,\\
+(2e+s+1)B,& e+s>0.
+\end{cases}
+$$
+The lower bound holds for any fixed selection of tick addresses. At this threshold a consecutive record admits at most one endpoint sequence in the bounded class. At $B=3644$, the clean, single-erasure and single-mislabel thresholds are $7286$, $7288$ and $10932$.
+:::
+
+::: {.proof #pf-waist-retained-period}
+Let two completions have periods $p\ge q$ and $g=\gcd(p,q)$. They agree everywhere if they share a clean block of length $p+q-g$. Indeed for $p>q$ its first $p-g$ entries have periods $q,p-q$. Induction makes that prefix $g$-periodic. Its length is at least $q$, and shifting back by $q$ fills the rest while preserving $g$-periodicity. The block contains a full period of each completion. If $p=q$, one full period suffices. This is the same Fine–Wilf argument used for [the mirror clock](ch03-s04-mirror-clock-resolution.md).
+
+For each first residue $i<p$, a block of $kp$ comparisons pairs its label with the second labels at $i,i+p,\ldots,i+(k-1)p$ modulo $q$. For $k\ge2$ it suffices to handle $k=2,3$, because such blocks can be joined from any starting tick. If the second labels are constant on each translation orbit, any first residue that disagrees contributes $k$ discrepancies. Otherwise pick a nonconstant orbit. With two comparisons, its starts at the two different changes of label yield two discrepancies. With three comparisons and an orbit of size at least three, two changed edges belong to at least three distinct length-three blocks. If the orbit has size two, the two starts give two discrepancies and there is at least one extra start from $q,\ldots,p-1$ on that orbit, since $g$ divides the positive difference $p-q$. Thus distinct completions have at least $k$ discrepancies on $kp$ ticks.
+
+Compatibility with the same record allows at most $2e+s$ disagreements. For the damaged lower bound use the zero word and a single marked residue in period $B$. With fewer than $(2e+s+1)B$ readings some residue is read at most $2e+s$ times. Erase up to $s$ of those positions and distribute the rest of the disagreements between the two candidates within their flip budgets. In the clean case, for periods $B,B-1$ join the two residue classes addressed by each measurement. With fewer than $2B-2$ edges the graph is disconnected. Color a component so at least one residue set has both labels. The two words then agree on the measured ticks. If their whole lag profiles agreed, they would both have periods $B$ and $B-1$, hence would both be constant. The witness for consecutive ticks one below the threshold is a single mark at residue $B-2$ in both periods. [Full derivation and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#sharp-recovery-from-a-retained-endpoint-record)
+:::
+
+If the two early readings of the same word already force $729\mid L$, the only short candidate periods are $729,1458,2187,2916$. The clean requirement falls to $4374$, the maximum of $p+q-\gcd(p,q)$ over this set. The damaged threshold is $(2e+s+1)2916$. For the clean lower bound, on periods $2916,2187$ mark tick $2186$ once in each period. The records agree for $4373$ ticks, although their lag-one fractions differ. The noisy lower bound again uses one marked residue at the largest period.
+
+A complete tick-indexed move/wait record on this edge also suffices in the clean case. Its bits $u_t=x_t\oplus x_{t+1}$ recover the labels up to a global complement, which preserves all mismatches. The clean threshold is then $2B-3$ successive move/wait slots. Under the declared period bound, the compatible sequence supplies all conditional mismatch means by counting a period. If a record has no short completion, it excludes that bounded class under the declared label-error budget. At any lag, two independent phases from that same completion yield a target-centered product with expectation equal to the squared conditional mean error. This statistic uses the identity of the retained word across the pair.
+
+The identity matters quantitatively. A law that draws a new word for each history can match the dense schedule with common length $1053$ and the sparse schedule with common length $816$. More generally the shortest common length for matching the consecutive prefix through $m\ge7$ in this model is $m+7$. Two independent phases on the same drawn word retain the between-word variance, whereas drawing the word independently for each phase loses it. [Common-length construction](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#random-histories-and-common-cycle-length) · [Second-moment bounds](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#second-moments-of-a-retained-word)
+
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** Set $P=729$ and prescribe the mismatch fractions $q_j=2U_j/P$, where $U_j=14\min(j,1)+2\min(j,7)$. A binary word of length $2P$ cannot realize all observations at $0\le j\le724$.

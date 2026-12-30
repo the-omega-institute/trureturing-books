@@ -393,6 +393,36 @@ $$
 
 该方案只需 $810$ 个正滞后读数，比逐格匹配至 $1046$ 少 $236$ 个，但须等到滞后 $1458$。稠密方案的边界也可区分：一个对称有理重叠数组的对角值为 $117$、总量为 $117^2$、直径为偶数 $2$，满足循环三角不等式以及滞后 $1045$ 以内的全部指定重叠，且频谱处处严格为正。按滞后奇偶性折叠，其总量正好对应余类占位数 $(59,58)$。它的尾部含有非整数项，具体说明了这些松弛条件的局限。二元字能否逐格匹配至 $1045$ 仍未解决。[精确有理数组与验证](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#what-the-fourier-test-leaves-possible-at-lag-1045)
 
+## 从保留的刻记录恢复同一个时钟 {#sec-waist-retained-period}
+
+固定一条可逆门边，在每个整数刻保留端点标签，并区分已擦除标签和已知的等待。问题是这段记录是否存在周期至多 $B$ 的补全。这里的周期可以不是最小周期。
+
+::: {.theorem #thm-waist-retained-period title="保留刻数的尖锐阈值" status="written-proof" proof="pf-waist-retained-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4468"}
+设 $B\ge2$，至多有 $e$ 个错标、$s$ 个已知位置的擦除。要保证区分所有相容短周期补全的时差失配曲线，最少需要以下连续刻数。
+$$
+T^\star(B,e,s)=
+\begin{cases}
+2B-2,& e=s=0,\\
+(2e+s+1)B,& e+s>0.
+\end{cases}
+$$
+任意预先选定的刻地址也满足该下界。达到阈值时，相容的有界周期端点序列至多一个。取 $B=3644$，无错、单擦除和单错标的阈值依次为 $7286$、$7288$ 和 $10932$。
+:::
+
+::: {.proof #pf-waist-retained-period}
+设两个补全的周期为 $p\ge q$，$g=\gcd(p,q)$。若它们在连续 $p+q-g$ 刻上无错地一致，则处处一致。事实上，$p>q$ 时该段的前 $p-g$ 项同时具有周期 $q,p-q$，按周期和归纳知该前缀以 $g$ 为周期。该前缀长度至少为 $q$，余下的项可向前平移 $q$ 复制，保持 $g$ 周期性。这段记录涵盖两个补全各自的一整个周期。$p=q$ 时读一个整周期即可。这与[镜时钟](ch03-s04-mirror-clock-resolution.md)使用的 Fine–Wilf 论证相同。
+
+在 $kp$ 次比较中，第一序列的每个余数位 $i<p$ 与第二序列中模 $q$ 的 $i,i+p,\ldots,i+(k-1)p$ 比较。对 $k\ge2$ 只需处理 $k=2,3$，因为可从任意起点拼接这样的块。若第二序列在平移 $p$ 的每条轨道上均为常数，一个不同的第一余数位就贡献 $k$ 次失配。否则取一条非常数轨道。比较两项时，分别从两个不同的标签变化处出发，得到至少两次失配。比较三项且轨道至少有三个位置时，两个变化边涉及至少三个不同的三项块。若轨道只有两个位置，两个起点各给一次失配；由于 $g$ 整除正差 $p-q$，$q,\ldots,p-1$ 中还有至少一个起点落在这条轨道上。故任意两个不同补全在 $kp$ 刻上至少失配 $k$ 次。
+
+与同一段记录相容的两个补全至多相差 $2e+s$ 处。含错误时，取全零字和周期 $B$ 内只标记一个余数位的字。若读数少于 $(2e+s+1)B$，总有一类余数最多读到 $2e+s$ 次。擦除至多 $s$ 处，再把其余分歧在两候选的错标预算内分摊。无错时，对周期 $B,B-1$ 的余数位画二部图，每个地址连接两侧对应的位。若边数小于 $2B-2$，图不连通。给一个连通分量标一，其余标零，可使至少一侧余数位同时出现两种标签，两个字却在观测处一致。若全时差曲线相同，它们就都具有周期 $B$ 和 $B-1$，从而必为常数。连续读数少一格的例子是在两个周期内都只标记余数位 $B-2$。[完整推导与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#sharp-recovery-from-a-retained-endpoint-record)
+:::
+
+若同一个字的两次早期读数已经推出 $729\mid L$，短候选周期只剩 $729,1458,2187,2916$。此时无错阈值为 $4374$，即该集合上 $p+q-\gcd(p,q)$ 的最大值。含错标或擦除时，阈值为 $(2e+s+1)2916$。无错下界由周期 $2916,2187$ 内分别只标记刻 $2186$ 得到，两份记录在前 $4373$ 刻一致，但滞后一的失配率不同。含错下界仍用最大周期内只标记一个余数位的构造。
+
+同一门边上，完整的无错走停记录也够用。走停位 $u_t=x_t\oplus x_{t+1}$ 可把端点标签恢复到只差全局取反，而取反保持所有失配率。因此无错时需要 $2B-3$ 个连续走停时隙。在给定周期上界下，可对相容序列的一个周期计数，得到各滞后的条件失配率。若不存在相容的短周期补全，就可在既定错标预算下排除该有界类。在任一滞后上，于同一补全中独立抽两个相位，以目标值居中的两个读数之乘积，其期望等于条件均值误差的平方。该统计量要求两次读数沿用同一个保留字。
+
+这项身份信息有定量影响。允许每条历史另抽一个循环字时，稠密读数方案的共同字长可以短至 $1053$，稀疏方案可以短至 $816$。更一般地，此模型中逐格匹配至 $m\ge7$ 的最短共同字长为 $m+7$。对同一个抽中的字独立取两个相位，会保留字与字之间的方差；每次重新抽字则会丢失这一项。[共同字长构造](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#random-histories-and-common-cycle-length) · [二阶矩下界](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#second-moments-of-a-retained-word)
+
 ## 延长观测窗排除双倍周期 {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** 固定 $P=729$ 与目标失配率 $q_j=2U_j/P$，其中 $U_j=14\min(j,1)+2\min(j,7)$。若指定全部 $0\le j\le724$ 的观测值，则长度 $2P$ 的二元字无法实现它们。
