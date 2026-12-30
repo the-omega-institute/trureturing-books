@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "83f73986eb08c711f840ec2071024974969aefc9",
-  "pinned_at": "2026-12-30T06:40:48Z",
+  "commit": "d08fa2277a630c618fbe70292afe6eeba26bc434",
+  "pinned_at": "2026-12-30T08:17:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17795,6 +17795,19 @@
       "statement_id": "sha256:cab177d8829c207034857598f5eb2f9f97b10fb37411effcec8be54ebf67c8be",
       "line": 634,
       "signature": "theorem sharp_even_least_cutoff (k : ℕ) (even : k % 2 = 0) (large : 6 ≤ k) : IsLeast {c : ℕ | PhysicalCutoff k c} (2 * k - 6)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SharpOddPhysicalCutoff.sharp_odd_least_cutoff": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SharpOddPhysicalCutoff",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SharpOddPhysicalCutoff.sharp_odd_least_cutoff",
+      "kind": "theorem",
+      "statement_id": "sha256:c19d6269b6509bc3f3af023203f69a362ee9343b6244345213a9ad204825dffd",
+      "line": 247,
+      "signature": "theorem sharp_odd_least_cutoff (k : ℕ) (odd : k % 2 = 1) (big : 7 ≤ k) : IsLeast {c : ℕ | PhysicalCutoff k c} (2 * k - 8)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

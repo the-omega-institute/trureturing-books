@@ -657,3 +657,256 @@ At the common threshold, the real-corner panel with both transverse axes and the
 Across the four axis rays each transverse doubled type covers two rays, and each required non-real strong type covers one. After the four required real types, at least two additional addresses are therefore necessary. The first paired prefix is 22, since 13 and 22 cover all rays and the first non-real strong address is later. Each forward prefix must contain the four real signed types, whose first complete prefixes are 118 for the same-sign orientation and 59 for the opposite sign. These prefixes already contain both transverse doubled axes.
 
 The replay solves for the positive coincident clock together with the exact stationary mounting at two spans. It checks simultaneous stationarity, the equality of the two balances, and direct gate readout of both complete sets in all three conventions.
+
+## The real–mixed boundary depends on the sign of the clock {#ou-rh-thin-native-primitive-two-letter-real-mixed-boundary}
+
+At the boundary $J=|d|/2$, let $d=\pm 2z_0/\sqrt5$ and use the limiting height tilt and the preferred mounting branch of the [near-axis length chart](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). Write $h=z+Ms^3$, where $|M|\le 1$ and the imbalance tends to the chart's $y_0$. The largest non-real and real corner readings at an axis roll agree through order $s^3$. At order $s^4$ the non-real corner wins for $d<0$ and the real corner wins for $d>0$. This holds for all four axis rays and all three raw readout conventions. The interval for $M$ includes both limiting length-switch locations $\pm|d|$.
+
+### The first coefficient after the tie
+
+Write $R_t,R_n$ for the target and native weighted transverse Spin magnitudes and use the expansions
+$$
+z=z_0s^2+z_1s^3+O(s^4),\quad R_t+R_n=s+u s^2+o(s^2),\quad
+R_t-R_n=d s^2+g s^3+o(s^3).
+$$
+Let $A,B$ be the target and native scalar squares and set $\tau=B-A$. Then $\tau=(R_t^2-R_n^2+z^2)/(A+B-1)$, so $\tau=d s^3+(g+du+z_0^2)s^4+o(s^4)$. In the roll coordinates of the [mixed corner formulas](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches), put $X=(h^2+R_t^2-R_n^2)/(2h)$ and $Y=\sqrt{R_t^2-X^2}$. Their expansions $X=x_as+x_bs^2+o(s^2)$ and $Y=J s/(2z_0)+y_bs^2+o(s^2)$ have coefficients
+$$
+x_a=\frac{d}{2z_0},\qquad
+x_b=\frac{z_0}{2}+\frac{g+du}{2z_0}-\frac{d(z_1+M)}{2z_0^2},\qquad
+y_b=\frac{z_0}{J}\left(\frac{u+d}{2}-2x_ax_b\right).
+$$
+
+Write $\epsilon=\operatorname{sgn}(d)$. The axis gap between the strongest non-real and real corners, using their exact even terms, is
+$$
+\frac{\epsilon}{2}\left(\frac{(X+\epsilon Y+z)^2}{A}-\frac{(X+\epsilon Y-h)^2}{B}-\tau\right)-|\tau|.
+$$
+Here $A$ and $B$ have a common correction of order $s^2$, while $A-B=O(s^3)$. Thus their denominators affect the difference of squares only from order $s^5$. The order $s^3$ term is $J-|d|/2=0$. The order $s^4$ term is
+$$
+F_d(M)=2z_0(\epsilon x_b+y_b)+\frac{(2z_1+M)(|d|+J)}{2z_0}
+ -\frac{3\epsilon}{2}(g+du+z_0^2).
+$$
+In particular $F_d$ is affine in $M$, with slope $7|d|/(4z_0)$. The replay encloses its two endpoint values by $740< -\epsilon F_d(\pm1)<760$. The bounds are uniform on the interval by affinity. The four rays give the same formula by the signed coordinate rotations of the two reinforcing rows.
+
+### The switch at small positive span
+
+Fix $M$ and any analytic imbalance chart with $y(0,d)=y_0(d)$. At $d_0=\pm2z_0/\sqrt5$ the axis gap divided by $s^3$ extends analytically to $s=0$, with initial value $J-|d|/2$ and $d$ derivative $-5\operatorname{sgn}(d_0)/2$. The implicit function theorem gives the unique nearby switch
+$$
+d_*(s,M)=d_0+\frac{2\operatorname{sgn}(d_0)}{5}F_{d_0}(M)s+O(s^2).
+$$
+Both switches shift toward smaller signed $d$, with a coefficient strictly between $-304$ and $-296$ for $|M|\le1$.
+
+To compute the coefficients, set $x_0=\sqrt s$, $T=k^2s^3/4$ and use the exact target middle scalar square $(1-2s)/((1-s)(1-2T))$, which follows from the product clock. The skew components of the closed transport matrix are four times the weighted Spin components. For the native triangle set $r=1-2s$, $P=r\exp(4d s^2)$ and $E=\exp(y_0s^2)$. Its Gram determinant is $(1-r)(1+r-2P)-P(E-E^{-1})^2$. If this determinant is $G$ and $S=1+r+\sqrt P(E+E^{-1})$, the native weighted radius is $S\sqrt G/(S^2+G)$. The replay uses ball series for these coefficients and evaluates the original gate traces at the boundary clocks.
+
+## The weak corner at the non-real–mixed boundary {#ou-rh-thin-native-primitive-two-letter-nonreal-mixed-boundary}
+
+Keep the symmetric target, limiting height tilt and preferred mounting. Put $D=|d|$, $s=x_0^2$, and $h=z+Ms^3$ with $|M|\le1$. At $J=3D/2$, the weak non-real slope and the real slope have the same cubic coefficient, while the strong non-real slope has strict clearance. At the optimized corner roll the weak non-real slope wins for $d<0$, and the weak real slope wins for $d>0$. For the negative clock we locate the transverse length threshold where the corner set ceases to suffice. For the positive clock we locate both mixed-panel stationary thresholds, with the same leading offset and a positive gap of order $s^7$.
+
+### Compare the weak slopes at the crossing roll
+
+Set $\epsilon=\operatorname{sgn}(d)$ and use $X,Y,x_a,x_b,y_b$ and $\tau$ from the [real–mixed boundary calculation](#ou-rh-thin-native-primitive-two-letter-real-mixed-boundary). In particular $X=x_as+x_bs^2+o(s^2)$, $Y=Js/(2z_0)+y_bs^2+o(s^2)$, and $\tau=d s^3+\tau_1s^4+o(s^4)$ with $\tau_1=g+du+z_0^2$. Take the positive roll angle toward the weak slope. At the roll where the weak real and strong non-real readings agree, the [mixed crossing equations](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches) give $\theta/s\to\alpha=D/(2z_0)$. The slope difference has nonzero roll derivative after division by $s^2$, so the scaled crossing angle is analytic at zero span in an analytic imbalance chart.
+
+Put $r=\cos\theta+\sin\theta$ and $t=\cos\theta-\sin\theta$. The weak non-real reading minus the real reading on the same slope is
+$$
+-\frac{\epsilon}{2}\left(\frac{(rX-\epsilon tY+z)^2}{A}
+                     -\frac{(r(X-h)-\epsilon tY)^2}{B}-\tau\right)-|\tau| .
+$$
+Its cubic coefficient is $J-3D/2$. At the boundary the fourth-order coefficient at the test roll is
+$$
+F_d(M)=-2z_0(\epsilon x_b-y_b)
+       -\frac{(2z_1+M)(D-J)}{2z_0}
+       -\frac{\alpha(3D+J)}2-\frac{\epsilon\tau_1}2.
+$$
+The roll term follows from $r=1+\alpha s+O(s^2)$ and $t=1-\alpha s+O(s^2)$. As in the axis calculation, the denominators first affect the square difference at order $s^5$. The coefficient $F_d$ is affine in $M$. Ball-series enclosures at $M=\pm1$ give $600<-\epsilon F_d(M)<700$ throughout the interval. If the weak non-real row is higher at the test roll, it meets the decreasing strong row at a smaller angle, where the weak real row is strictly lower. Otherwise the test roll itself minimizes the corners. This gives the active corner at the true optimum.
+
+For a fixed $M$ and analytic imbalance chart with $y(0,d)=y_0(d)$, let $d_0=\pm2z_0/\sqrt{13}$. The derivative of $J-3D/2$ at $d_0$ is $-13\operatorname{sgn}(d_0)/6$. The exact clock switch satisfies
+$$
+d_*(s,M)=d_0+\frac{6\operatorname{sgn}(d_0)}{13}F_{d_0}(M)s+O(s^2).
+$$
+Both signed clock thresholds move to smaller $d$.
+
+### The transverse length switch for each sign
+
+In both signs the leading transverse location is $M=J$. For $d<0$, the two strict non-real slopes give the analytic corner optimum $C$ of the [exact transverse balance](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). Let $A_T=2h\cos\theta_C$ be the larger transverse doubled reading at that optimum. On the corner-minimizing mounting, $A_T-C$ has length derivative tending to $a=J/(2bz_0)>0$. Its zero is the single local threshold where the corner set ceases to attain the full optimized value.
+
+For $d>0$ the weak real slope has strict clearance of order $s^4$. This remains true at the real-plus-axis crossing near the upper switch, since both rolls divided by $s$ tend to $\alpha$. The two objectives there are the mixed corner optimum $C$ and the real-plus-axis optimum $R$. The fixed-mounting full value is $\max(C,R)$ by the mixed balance argument. At fixed length use the stationary paths of $C$ and $R$ as in that calculation. The coefficient of the fixed-$h$ imbalance derivative of $C$ is now $B_*=5y_0/24\ne0$, obtained by substituting $J=3D/2$ in the positive-clock formula. With $H=-2D_y a>0$ from the length chart, the upper switches on those paths satisfy
+$$
+\lambda_R-\lambda_C=\frac{3B_*^2}{2Ha}s^7+o(s^7)>0.
+$$
+The replay checks the original gates on every axis ray in all three raw conventions and solves the transverse length equations at the two boundary clocks.
+
+## The two stationary length thresholds at the real–mixed boundary {#ou-rh-thin-native-primitive-two-letter-real-mixed-length}
+
+Take $J=D/2$, where $D=|d|$, at the symmetric target and the limiting height tilt. There are two nearby transverse length values associated with the stationary corner and real-plus-axis objectives. For either clock sign, the corner-only set attains the full optimum through the first value. From the second value onward the unconstrained stationary real-plus-axis mounting gives the full optimum. Between them the minimizing mounting satisfies the equality of the two objectives. This separates the onset of needing transverse axes from the length at which the minimizing mounting leaves the equality.
+
+### The fixed-mounting equality
+
+Put $q=z+|\tau|$ and $h=z+Ms^3$ as in the [real–mixed axis calculation](#ou-rh-thin-native-primitive-two-letter-real-mixed-boundary). All the transverse switches considered here have $M\to D$.
+
+For $d<0$, the strongest two corners at the crossing are a real row and a non-real row. The same-slope even gap changes by $O(s^5)$ over rolls of size $O(s^2)$, so the strict selection at the axis persists there. The original gap between the two opposing corners at the axis is $F_d(M)s^4+o(s^4)$. Their relative angular derivative has magnitude $2z_0s^2+o(s^2)$. Thus their crossing roll satisfies
+$$
+\theta_C=\frac{F_d(M)}{2z_0}s^2+o(s^2).
+$$
+Write $C=h(\cos\theta_C+\sin\theta_C)+q$ for the corner radius. Equating it to the larger doubled-axis reading $2h\cos\theta_C$ gives
+$$
+h-q=\tfrac12 F_d(D)s^4+o(s^4)>0.
+$$
+Indeed in the scaled coordinate $(h-q)/s^4$ the balance has limiting derivative one and its zero lies at $F_d(D)/2$. The real-plus-axis radius $R=q+\sqrt{2h^2-q^2}$ is therefore analytic near this balance, with the crossing roll in the positive minor direction. By the [mixed-envelope argument](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches), the full fixed-mounting value is $\max(C,R)$.
+
+For $d>0$, both real corners win near the axis and $C=h+q$. Near $h=q$ their competition with the transverse axes gives the same envelope $\max(C,R)$ with $R=q+\sqrt{2h^2-q^2}$. Here $R$ is the analytic radius formula across the equality. For $h\le q$ the actual optimum equals $C$ and the analytic formula satisfies $R\le C$. For $h>q$ the real corner meets the larger transverse axis at a positive minor angle and the optimum equals $R$. The fixed-mounting equality is exactly $h=q$.
+
+### Separation on the two stationary mounting paths
+
+Use $a=J/(2bz_0)$ and $H=-2D_y a>0$ from the length chart. Let $\lambda_C$ solve $C=R$ at the corner-minimizing mounting, and let $\lambda_R$ solve it at the mounting minimizing the analytic $R$. Their switching derivatives in length tend to $a$, since $C_h\to1$ and $R_h\to2$.
+
+Write $C_y|_h=B_*s^4+o(s^4)$. For $d<0$, averaging the two corner slopes gives the mixed coefficient $B_*=y_0/8$ at $J=D/2$. The roll and its fixed-$h$ imbalance derivative are both $O(s^2)$, so the angular terms in this derivative of the mean have higher order. For $d>0$ one has $C_y|_h=\partial_y |\tau|$. The exact Gram expansion gives $\partial_yR_n=-ys^3/2+O(s^4)$, where $R_n$ is the native weighted transverse magnitude. Since $\tau=(R_t^2-R_n^2+z^2)/(A+B-1)$ with $R_t$ the target magnitude, $B_*=y_0/2$. For both signs $R_y|_h=o(s^4)$ because the factor multiplying $q_y$ in the derivative of $R$ tends to zero.
+
+The length-constrained gap has curvature $Hs+o(s)$ in imbalance. Thus the two unique stationary mountings differ by $-(B_*/H)s^3+o(s^3)$. At $\lambda_C$, evaluating $C-R$ on the real-plus-axis stationary mounting gives the sum of two increases from the separate minima, with leading coefficients $H/2$ and $H$ after division by $s$. The length derivative converts their sum into the positive gap
+$$
+\lambda_R-\lambda_C=\frac{3B_*^2}{2Ha}s^7+o(s^7).
+$$
+The [quadratic length chart](#ou-rh-thin-native-primitive-two-letter-finite-boundary) has the same $y_0,a,H$ for the two clock signs at this boundary. Since $B_*$ differs by a factor of four, the positive-clock limiting gap coefficient is exactly sixteen times the negative-clock coefficient.
+
+In the strict interval neither individual stationary mounting minimizes the maximum. An interior minimizer with unequal objectives would have to be stationary for the larger one, so the minimizing mounting lies on $C=R$. For the positive clock it stays on $h=q$ throughout this interval. The loss of corner-only completeness already occurs to the right of $\lambda_C$.
+
+The replay solves both stationary equations for both signed clocks. It compares each measured gap with its limiting coefficient, checks the scaled radial detachment and evaluates the gate readings on all four rays in each raw convention.
+
+## The optimized readout inside the mixed length split {#ou-rh-thin-native-primitive-two-letter-mixed-gap-profile}
+
+In the mixed corner regime, keep the same RH endpoint chart and the exact length switches $\lambda_C<\lambda_R$. For a fixed span and clock, let $c(\lambda)=C(y_C)$, $p(\lambda)=R(y_R)$, and write $V(\lambda)=\min_y\max(C,R)$ for the full readout. Put $L=\lambda_R-\lambda_C$, $\eta=(\lambda-\lambda_C)/L$, and $\Delta_0=(y_R-y_C)|_{\lambda_C}$. With $a,H$ as in the mixed-clock calculation, the following limits are uniform for $0\le\eta\le1$, up to either exact coincident clock with $L>0$.
+
+The full optimum is attained at the unique intersection $y_\times$ between the two stationary mountings. In the signed mounting coordinate,
+
+$$
+t=\frac{y_\times-y_C}{y_R-y_C}=t_0(\eta)+o(1),\qquad t_0(\eta)=2-\sqrt{4-3\eta}.
+$$
+
+The full readout exceeds the larger of the two independently optimized panel values by
+
+$$
+V-\max(c,p)=Hs\Delta_0^2\left(\min\{t_0^2/2,(1-t_0)^2\}+o(1)\right).
+$$
+
+The full readout has length derivative $V'=2a/\sqrt{4-3\eta}+o(1)$ on the interval, with one-sided derivatives at its endpoints. Its limiting slope increases from $a$ to $2a$.
+
+The excess is maximized exactly at the unique length where $c=p$. This length has fraction $\eta=2/3+o(1)$. The peak excess is $(3-2\sqrt2+o(1))Hs\Delta_0^2$, or equivalently $((2a/3)(3-2\sqrt2)+o(1))L$. Near the exact clocks it is
+
+$$
+\left((3-2\sqrt2)\frac{B'(d_\pm)^2}{H(d_\pm)}+o(1)\right)s^7(d-d_\pm(s))^2.
+$$
+
+### Derivation and uniformity
+
+At the left switch, $C(y_C)=R(y_C)$, and at the right switch, $C(y_R)=R(y_R)$. On the interior the corresponding comparisons are strict, by the positive length derivative of the switch equations. Along the line from $y_C$ to $y_R$, $C$ is strictly increasing and $R$ strictly decreasing. Their crossing minimizes the maximum. Strong convexity and the localization of the two-letter chart in the preceding sections give uniqueness in the exact constrained readout problem.
+
+In the analytic length chart $y=y_0+sY$, $\lambda=\lambda_{\rm base}+s^2\xi$, both panels have a $Y$-independent leading coefficient at order $s^2$. Their first $Y$-dependent terms are of order $s^3$. Thus $C_{\lambda y},R_{\lambda y}=O(1)$ and $\partial_\lambda y_C,\partial_\lambda y_R=O(s^{-1})$, uniformly near the switch. The exact quadratic factorization gives $L=(3H/(2a)+o(1))s\Delta_0^2$. Consequently $\Delta=y_R-y_C=\Delta_0+O(\Delta_0^2)$ across the interval. This relative estimate applies even if the clock approaches the exact coincident clock faster than any power of $s$.
+
+At $\lambda_C$, Taylor's formula with integral remainder gives $p-c=-(H+o(1))s\Delta_0^2$, because the real panel has curvature $(2H+o(1))s$. The stationary length derivative of $p-c$ tends to $a$. It follows that $(p-c)/(Hs\Delta_0^2)=-1+3\eta/2+o(1)$. The two increases at mounting fraction $t$, divided by $Hs\Delta_0^2$, are $t^2/2+o(1)$ and $(1-t)^2+o(1)$. At their intersection this gives $t^2-4t+3\eta=o(1)$, with a unique limiting root in $[0,1]$. The excess over the larger panel minimum is the smaller of the two increases.
+
+For the exact peak, put $\beta=C_y/(C_y-R_y)$ at the intersection. Both $\beta$ and $1-\beta$ are bounded above and below by positive constant multiples of $t$ and $1-t$, respectively, by the two curvature bounds. In particular $\beta=t/(2-t)+o(1)$. Differentiation of $C=R$ gives $V'=(1-\beta)C_\lambda+\beta R_\lambda$, yielding the slope formula. As $R_\lambda-C_\lambda\to a>0$, the errors $C_\lambda(y_\times)-c'=O(|\Delta|t)$ and $R_\lambda(y_\times)-p'=O(|\Delta|(1-t))$ show that $V-c$ increases and $V-p$ decreases throughout the open interval. Since $p-c$ increases through zero once, their smaller value peaks there. At exact coincidence the interval collapses and the excess is zero.
+
+At $J=D/2$ the same calculation applies to the two analytic panels at either [real–mixed boundary clock](#ou-rh-thin-native-primitive-two-letter-real-mixed-length). They have the same limiting slopes and curvatures used above. The positive-clock boundary uses the analytic extension of $R$ in the maximum with $C$. The peak excess is $(3-2\sqrt2)B_*^2s^7/H+o(s^7)$ there, so the positive-to-negative peak ratio tends to sixteen.
+
+The numerical replay uses the exact matched length and direct signed readouts at a fixed mixed clock and at the limiting coincident clock. It checks the ten-address set in all three raw conventions against the full table at the interior equality mounting.
+
+## The interior real–mixed corner switch {#ou-rh-thin-native-primitive-two-letter-interior-corner-selector}
+
+Keep the symmetric RH endpoints and limiting height tilt. Write $s=x_0^2$, $d=\kappa/4$, $J=\sqrt{z_0^2-d^2}$, and $h=z+Ms^3$ on the preferred two-letter branch. Take $d_b=\pm2z_0/\sqrt5$, $D_b=|d_b|$, $\epsilon=\operatorname{sgn}(d_b)$, and let $d=d_b+s\xi+O(s^2)$. In this section $\ell=7D_b/(4z_0)$ is the slope of the [axis-gap coefficient](#ou-rh-thin-native-primitive-two-letter-real-mixed-boundary), and $F_0=F_{d_b}(0)$. Choose $\xi$ so that $M_*=(5\epsilon\xi/2-F_0)/\ell$ lies strictly between $-D_b$ and $D_b$.
+
+Within that interior range the signed clock displacement produces two exact stationary length thresholds $\lambda_A<\lambda_B$, where $A$ is the real-corner radius and $B$ is the analytic mixed-corner crossing. Their separation is
+$$
+\lambda_B-\lambda_A=\frac{2(5y_0/8)^2}{aH\ell}s^6+o(s^6),
+\qquad a=\frac{J(d_b)}{2bz_0},\qquad H=-2D_y a .
+$$
+The normalized length is the same as in the [transverse threshold calculation](#ou-rh-thin-native-primitive-two-letter-real-mixed-length). Here both doubled axes have strict slack.
+
+### Localization and the exact corner maximum
+
+The leading longer-word exclusions in the [seven-leg reduction](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-seven-leg-global) depend on the clock and length only through their leading limits. Bounded signed clock coefficients leave those limits unchanged, as in the [signed-clock calculation](#ou-rh-thin-native-primitive-two-letter-signed-clock-switches). Thus any sequence approaching an $O(s^2)$ upper witness must eventually be two-letter. The doubled transverse rows force radial alignment with $u=sU$ and bounded $U$. The uniform length expansion gives $y=y_0+\sqrt{s}\,Y$ with $Y$ bounded, and at the lengths of interest its leading displacement from the aligned length is $2bJ(d_b)$ in the next length coefficient. The [alignment equation](#ou-rh-thin-native-primitive-two-letter-alignment-prefix) therefore reads $2bJ(d_b)=w'(0)U+D_yY^2+o(1)$.
+
+Put $q=z+|\tau|$, where $\tau$ is the scalar-square gap. The real corners give a lower bound $h+q$, while the axis on the least-gap mounting gives an upper bound $2z+O(s^3)$. Since $h/s^2=\sqrt{d_b^2+U^2/4}+o(1)$, the bounds force $\limsup |U|\le 2J(d_b)$. As $w'(0)=-b<0$ and $D_y<0$, the length equation forces $U\to-2J(d_b)$ and $Y\to0$. This selects the preferred branch.
+
+On this branch $q=z+|d|s^3+O(s^4)$ uniformly for the bounded original imbalance $y$. At the least feasible gap $h_{\min}$, the largest axis corner is $h_{\min}+q_{\min}+O(s^4)$. Both doubled-axis rows lie strictly below that value, because $M\to M_*$ is interior. Comparing with the real lower bound gives $h-h_{\min}=O(s^4)$ for every competing mounting. At fixed $h$ the normalized length has curvature bounded above by a negative constant times $s$. Its maximum in $y$ grows with $h$ with bounded positive derivative. It follows that $y$ lies within $O(s^{3/2})$ of the fixed-$h$ maximizer. Its location is $y_0+O(s)$ by the differentiated length expansion. Thus the competing paths lie in a compact chart $y=y_0+sY_1$. For roll $\theta$ from the nearest axis, the real corner bound is $h(\cos\theta+|\sin\theta|)+q$. Its excess over $h+q$ is bounded below by a positive constant times $s^2|\theta|$ throughout the nearest-axis sector. The same witness forces $\theta=O(s^2)$. All these comparisons apply to minimizing sequences and are uniform on a compact interior $M$-interval around $M_*$.
+
+On each ray orient positive roll toward the weak real slope. At the axis the strong non-real row exceeds its competing real row by $G$, where
+$$
+G=s^4(F_0+\ell M-5\epsilon\xi/2)+o(s^4).
+$$
+The weak non-real row has even magnitude $o(s^3)$, below the weak real even magnitude $D_b s^3+o(s^3)$. The matching zero-slope row has even magnitude $D_b s^3/2+o(s^3)$. All other unmatched rows lose a leading component or are doubled axes. The axial and major transverse doubled rows have respective positive slack $(M+D_b)s^3+o(s^3)$ and $(D_b-M)s^3+o(s^3)$. These strict comparisons persist for $\theta=O(s^2)$. The ray symmetries of the exact signatures give the same envelope in both forward orientations and in paired readout.
+
+The weak real row increases with derivative $h(1+O(s))$, and the strong non-real row decreases with derivative $-h(1+O(s))$. Their analytic intersection is at a signed angle with the sign of $G$. Its value $B$ satisfies $B-A=(1/2+O(s))G$, where $A=h+q$. The formula follows by integrating the two slope derivatives from zero to the crossing, including when $G$ vanishes. If $G\le0$, the real lower bound is attained on the axis. If $G>0$, the intersection is at positive roll. The opposing real row there is lower by $2h\sin\theta$, and the increasing and decreasing active rows bound the value on the two sides of the intersection. Thus the exact full value at a fixed mounting is $\max(A,B)$ in the localized chart.
+
+### Stationary mountings and the maximum excess
+
+The differentiated [length chart](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality) gives $h_\lambda=a+o(1)$ and $h_{yy}=(H+o(1))s$. At fixed $h$, the two imbalance derivatives are
+$$
+A_y=(\epsilon y_0/2+o(1))s^4,\qquad B_y=(-\epsilon y_0/8+o(1))s^4 .
+$$
+The first follows from the scalar-square identity. For the second, the derivative of the mean of the two leading corner coefficients is the coefficient $y_0(3\epsilon/4-d_b/(2J(d_b)))/2=-\epsilon y_0/8$. At the $O(s^2)$ crossing the angular terms in that mean contribute at higher order. The exact even terms and the signed crossing equation have differentiated expansions after dividing out their leading powers of $s$. In particular $(B-A)_h=(\ell/2+o(1))s$, and $A_h,B_h=1+o(1)$.
+
+Consequently the length-constrained analytic functions $A,B$ have curvature $(H+o(1))s>0$ and unique stationary mountings $y_A,y_B$. At $y_A$ one has $h_y|_\lambda=O(s^4)$ by stationarity of $A$. The chain-rule correction to the derivative of $B-A$ at that point is $O(s^5)$. Hence $\Delta=y_B-y_A=(5\epsilon y_0/(8H)+o(1))s^3$. These stationary points are $O(s^3)$ from the least-gap mounting. In the analytic length coordinate $y=y_0+sY$, the first $Y$-dependent panel terms occur at order $s^3$, so $A_{\lambda y},B_{\lambda y}=O(1)$ and $dy_A/d\lambda,dy_B/d\lambda=O(1/s)$. The derivative of $B-A$ along either stationary path is $(a\ell/2+o(1))s$. Crossing signs on either side of $M_*$ give their unique roots $\lambda_A,\lambda_B$. At $\lambda_A$, Taylor expansion about each minimum gives
+$$
+(B-A)(y_B)=-(H+o(1))s\Delta^2 .
+$$
+Converting this difference by the stationary length derivative gives the stated positive split.
+
+In the strict interval the exact optimal mounting $y_\times$ is the intersection of the two panels between their separate minima. With $\eta=(\lambda-\lambda_A)/(\lambda_B-\lambda_A)$ and $t=(y_\times-y_A)/(y_B-y_A)$, one has $t=\eta+o(1)$ uniformly. Indeed, after division by $Hs\Delta^2$, the difference of the separate minima is $-1/2+\eta+o(1)$ and the respective increases to the intersection are $t^2/2+o(1)$ and $(1-t)^2/2+o(1)$. The excess over the larger separate minimum is
+$$
+\frac{Hs\Delta^2}{2}\min\{\eta^2,(1-\eta)^2\}+o(s^7).
+$$
+It peaks exactly at equality of the separate minima. To see this, implicit differentiation of the panel intersection gives a convex combination of the two length derivatives. The weight of $B_\lambda$ is bounded above and below by positive multiples of $t$, and the weight of $A_\lambda$ by positive multiples of $1-t$. The derivative difference is positive of order $s$, whereas moving either derivative from its own stationary mounting introduces errors of order $|\Delta|t$ or $|\Delta|(1-t)$. Thus the two excesses above the separate minima respectively increase and decrease. The peak fraction tends to $1/2$ and the peak height is $Hs\Delta^2/8+o(s^7)$.
+
+The replay chooses $M_*=0$ for both signed clocks, cross-checks the normalized lengths by the original arc integral, and compares the exact gate table on all four rays in each convention with the analytic local envelope.
+
+## Three competing readouts at the upper real–mixed switch {#ou-rh-thin-native-primitive-two-letter-corner-axis-triple}
+
+Keep the [tuned real–mixed switch](#ou-rh-thin-native-primitive-two-letter-interior-corner-selector) and approach its upper endpoint $M=D_b$. Let $A=h+q$ and $B$ be the two corner radii, with $B$ analytically continued to signed roll. Introduce the exact real-corner/axis radius $R=q+\sqrt{2h^2-q^2}$, analytically continued to $h<q$. Near $h=q$, the exact fixed-mounting full readout is $\max(A,B,R)$.
+
+For the length and clock of the triple equality on the least-gap mounting, the three radii have the same value. In a neighborhood of that equality the appropriate changes are $s^4$ in signed clock $d$, and $s^7$ in length measured from the curve $R=A$ on the least-gap mounting. The scaled full problem has three strictly convex quadratic objectives. Its triple ties that attain the minimum form a curve, given below.
+
+### Exact roll optimum and least-gap localization
+
+The signs of $B-A$ and $R-A$ are respectively the signs of $G$ and $h-q$. The axial doubled row has strict slack, since its difference from $A$ is $2D_b s^3+o(s^3)$. The larger transverse doubled row is $2h\cos\theta$ in an axis chart and decreases for positive roll. Orient positive roll toward the weak real slope. On that side the weak real row increases, and its crossings with the strong non-real and doubled transverse rows give $B$ and $R$ whenever those exceed $A$.
+
+If neither crossing exceeds $A$, the axis attains $A$. If one or both exceed $A$, use the later physical crossing. Its value is the larger radius, and both decreasing competitors are then at or below that value. The smaller transverse doubled row has leading slack and the remaining real corner is below the weak real row. The same two-point lower bounds for each crossing hold throughout the localized roll interval. For negative roll, the real corner/axis comparison gives at least $\max(A,R)$, and when $G>0$ the strong non-real row exceeds $B$ already at the axis and increases as roll decreases. Hence the stated maximum is exact.
+
+The leading word and mounting localization of the interior switch continues to apply at $M=D_b$. For the finer step, a least-gap mounting in the present $s^4$ neighborhood of $h=q$ has on-axis maximum $A+O(s^4)$, including the larger transverse doubled row. The lower bound from the real corners then gives $h-h_{\min}=O(s^4)$ and $\theta=O(s^2)$ as in the interior comparison. Thus the three-row reduction covers minimizing sequences of the full readout.
+
+### Clock and length coordinates at the triple equality
+
+Let $y_h$ denote the least-gap mounting at the prescribed exact normalized length and signed clock. For fixed $s,d$, the equation $(R-A)(y_h)=0$ defines a length $\lambda_T(s,d)$ with $h(y_h)=q(y_h)$. Its length derivative is $a+o(1)$, since $R_h\to2$, $A_h\to1$, and $R_y|_h,A_y|_h=O(s^4)$. Along that length curve, $(B-A)(y_h)=0$ determines a unique nearby clock
+$$
+d_T(s)=d_b+\frac{2\epsilon}{5}(F_0+\ell D_b)s+O(s^2).
+$$
+Indeed $M\to D_b$ there, and the $d$ derivative of $B-A$ along the curve is $(-5\epsilon/4+o(1))s^3$. This follows by differentiating the exact axis difference divided by $s^3$. Its leading term is $J(d)-|d|/2$, and $B-A$ multiplies it by $1/2+O(s)$. Along $h=q$ the gap coordinate $M=|d|+O(s)$ has bounded clock derivative, so its contribution is one order smaller.
+
+Define $Q_0=\epsilon y_0/H$, $E_0=H Q_0^2s^7$, $r=(y-y_h)/(Q_0s^3)$, and two exact readout offsets
+$$
+\beta=\frac{(B-A)(y_h)}{E_0},\qquad \rho=\frac{(R-A)(y_h)}{E_0}.
+$$
+These are independent local coordinates. In fact, for $d=d_T(s)+s^4D_1$ and $\lambda=\lambda_T(s,d)+s^7L_1$, their leading map is
+$$
+\beta=-\frac{5\epsilon D_1}{4H Q_0^2}+o(1),
+\qquad
+\rho=\frac{aL_1}{H Q_0^2}+o(1).
+$$
+The cross term from length in $\beta$ is one order smaller because $(B-A)_\lambda=(a\ell/2+o(1))s$ along least-gap mountings. The nonzero diagonal derivatives persist in the exact chart.
+
+### The optimized triple ties
+
+After subtracting $A(y_h)$ and dividing by $E_0$, the three objectives converge to
+$$
+\mathcal A(r)=\frac{r^2+r}{2},\qquad
+\mathcal B(r)=\frac{r^2}{2}-\frac r8+\beta,\qquad
+\mathcal R(r)=r^2+\rho .
+$$
+Here at $y_h$ the constrained gap derivative vanishes. The fixed-gap derivatives of $A,B$ have respective coefficients $\epsilon y_0/2$ and $-\epsilon y_0/8$ in units of $s^4$. For $R$ the fixed-gap derivative vanishes at $h=q$, since the coefficient of $q_y$ is $1-q/\sqrt{2h^2-q^2}$. The curvatures are $Hs,Hs,2Hs$ to leading order. For the derivative control, the geometry in $(s,d,h/s^2,y)$ is analytic after the leading powers of the transverse radii are factored from their positive square roots. The signed angular crossing is analytic by the implicit function theorem after dividing its row difference by $s^2$. The least-gap stationarity equation in $Y=(y-y_0)/s$ is analytic after division by $s^3$ when differentiated in $Y$. The two centering equations for $\lambda_T$ in the $M$ coordinate and for $d_T$ use $(R-A)/s^3$ and $(B-A)/s^3$, respectively, and have nonzero limiting derivatives. Under the substitutions for $d,\lambda,y$, each panel difference from $A(y_h)$ is analytic and has no coefficient below order $s^7$ by the offsets, stationarity and the stated Taylor coefficients. After division by $E_0$, the expressions therefore extend analytically through $s=0$. The offset map has an analytic inverse there. This gives convergence with two derivatives on compact scaled neighborhoods, also when following the exact tie curve.
+
+The scaled problem captures the optimum uniformly on compact offset sets. The witness $y=y_h$ gives $A(y_h)+O(s^7)$. On the localized interval, the real panel bounds the full value below by $A(y_h)+c s(y-y_h)^2-O(s^4|y-y_h|)$ for some $c>0$. Every minimizing sequence therefore has bounded $r$. The exact panel curvatures are each bounded below by a positive constant times $s$ on that localized interval. Their maximum is strictly convex, and an active slope hull containing zero gives the exact optimum. The maximum of the three limiting quadratics is strongly convex, so its minimizer is unique and the exact scaled optimum converges to it.
+
+At a triple tie the offsets satisfy
+$$
+\beta=\frac{5r}{8},\qquad \rho=\frac{r(1-r)}{2}.
+$$
+The active slopes are $r+1/2,\ r-1/8,\ 2r$. Their convex hull contains zero precisely for $-1/2\le r\le1/8$. Thus this interval parametrizes the optimized triple ties in the limit. The exact two equalities define a nearby curve by the nonsingular offset derivatives. The signed slopes along the curve vary continuously with their limiting affine slopes, and near either endpoint the vanishing slope has strictly positive derivative in $r$. The exact optimizing portion therefore has endpoints tending to $-1/2$ and $1/8$. Its interior has both positive and negative active slopes.
+
+The gate replay checks the real, mixed, and transverse-axis branches for both clock signs on every ray in each of the three readout conventions.
