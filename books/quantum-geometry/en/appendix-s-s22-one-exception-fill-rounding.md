@@ -255,17 +255,17 @@ After removing redundant rows and sorting the threshold weights, the proof check
 
 ## Common steps on seven axes
 
-An optimal direction in the seven-axis unit box has at most six free labels. The determinant of a six-by-six zero-one matrix has absolute value at most nine. This small-order bound comes from the classical maximal determinant problem. [Browne et al. (2021, §6)](https://arxiv.org/html/2104.06756v2#S6) discuss the corresponding order-seven sign matrices. The tighter bound lowers the integral scaling here to $\operatorname{lcm}(1,\ldots,9)=2520$.
+In the seven-axis unit box, an optimal vertex can be chosen with at most six free labels. The determinant of a six-by-six zero-one matrix has absolute value at most nine. This small-order bound comes from the classical maximal determinant problem. [Browne et al. (2021, §6)](https://arxiv.org/html/2104.06756v2#S6) discuss the corresponding order-seven sign matrices. The tighter bound lowers the integral scaling here to $\operatorname{lcm}(1,\ldots,9)=2520$.
 
 ::: {.theorem #thm-s22-seven-axis-step-5040 title="Step 5040 works from the explicit seven-axis onset" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset"}
-Under the same reachability, distance $D\ge7$, and complete exact-cover conditions, use $Q$ and $B$ for seven axes. For each odd radius $r\ge2QB+1$, compute the errors at the least attainable ticks for widths $r+1$ and $r+5041$. Then $E(r+5040)=E(r)$.
+Under the same reachability, distance $D\ge7$, and complete exact-cover conditions, use the original seven-axis values of $Q$ and $B$. For each odd radius $r\ge2QB+1$, compute the errors at the least attainable ticks for widths $r+1$ and $r+5041$. Then $E(r+5040)=E(r)$.
 :::
 
 ::: {.theorem #prob-s22-higher-axis-step-120 title="Step 120 fails on seven axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120.refutes_step120"}
 In the seven-axis scope of [@thm-s22-common-shift-multiple-of-120], step $120$ cannot be a common eventual radius shift. For any proposed common onset, there is a larger odd radius and a reachable exact cover whose errors differ at the least attainable ticks for widths $r+1$ and $r+121$.
 :::
 
-Use the cover with weights $(7,2,2,2,2,1,1)$ and quota $9$. At radius $14h+7$, attaining the real optimum would force the weight-two labels to be even, while grid labels must be odd. The error is at least $1$. At radius $14(h+9)+1$, odd labels reach a grid score with zero error. The two radii differ by $120$, and the discrepancy holds for every $h\ge1$. [Descent by one axis](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ) also rules out step $120$ in every higher dimension.
+Use the cover with weights $(7,2,2,2,2,1,1)$ and quota $9$. At radius $14h+7$, attaining the real optimum $2h+1$ would force the weight-two labels to be even. Grid labels are all odd, so every signed sum of seven labels is odd. The optimal grid score is therefore at most $2h-1$, giving an error of at least $1$. At radius $14(h+9)+1$, the grid and real optima are $2(h+9)-1$ and $2(h+9)+1/7$, giving zero error. The two radii differ by $120$, and the discrepancy holds for every $h\ge1$. [Descent by one axis](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ) also rules out step $120$ in every higher dimension.
 
 ::: {.problem #prob-s22-least-seven-axis-common-step title="The least common step on seven axes"}
 What is the least positive eventual radius step in this geometric scope? It is a multiple of $120$, strictly greater than $120$, and at most $5040$.
