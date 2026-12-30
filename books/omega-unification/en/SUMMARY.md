@@ -252,6 +252,7 @@
       - [Exact native clock lifts at fixed endpoints](appendix-a-native-rh-clock-lifts.md)
       - [Shared-Roll Readouts for Native Primitive Words](appendix-a-native-rh-primitive-shared-roll.md)
       - [Two-Letter Native Readouts and Axial Boundaries](appendix-a-native-rh-two-letter-readouts.md)
+      - [Address and Length Transitions for Native Two-Letter Readouts](appendix-a-native-rh-two-letter-readout-transitions.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)

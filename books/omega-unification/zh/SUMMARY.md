@@ -252,6 +252,7 @@
       - [固定端点下的精确原生时钟延拓](appendix-a-native-rh-clock-lifts.md)
       - [原生原始词的共用滚转读数](appendix-a-native-rh-primitive-shared-roll.md)
       - [原生两段词读数与轴向边界](appendix-a-native-rh-two-letter-readouts.md)
+      - [原生两段词读数的地址与长度过渡](appendix-a-native-rh-two-letter-readout-transitions.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
