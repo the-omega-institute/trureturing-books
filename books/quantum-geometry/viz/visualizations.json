@@ -20973,8 +20973,8 @@
           "en": "Closed-loop drops"
         },
         "sys64-bath64-six-tick-descent-and-backflow": {
-          "zh": "浴满回流",
-          "en": "Bath saturation and backflow"
+          "zh": "系统与浴",
+          "en": "System and bath"
         },
         "klein-4shell-shepard-cascade-constant-12": {
           "zh": "四壳瀑布",
@@ -20986,7 +20986,7 @@
         },
         "punctured-arc-1153-persistent-current-vs-load": {
           "zh": "环流与负载",
-          "en": "Circulation under load"
+          "en": "Circulation and load"
         }
       },
       "tags": [

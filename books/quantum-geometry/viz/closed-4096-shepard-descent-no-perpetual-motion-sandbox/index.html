@@ -37,7 +37,7 @@
           <span class="code"><kbd>1</kbd> · Σ ΔV</span><span class="cn zh">闭环落差</span><span class="cn en">Closed-loop drops</span>
         </button>
         <button class="preset" type="button" data-preset="sys64-bath64-six-tick-descent-and-backflow" aria-pressed="false">
-          <span class="code"><kbd>2</kbd> · 64 × 64</span><span class="cn zh">浴满回流</span><span class="cn en">Bath saturation and backflow</span>
+          <span class="code"><kbd>2</kbd> · 64 × 64</span><span class="cn zh">系统与浴</span><span class="cn en">System and bath</span>
         </button>
         <button class="preset" type="button" data-preset="klein-4shell-shepard-cascade-constant-12" aria-pressed="false">
           <span class="code"><kbd>3</kbd> · C₂₄</span><span class="cn zh">四壳瀑布</span><span class="cn en">Four-shell cascade</span>
@@ -46,7 +46,7 @@
           <span class="code"><kbd>4</kbd> · ΔW</span><span class="cn zh">缩放擦除税</span><span class="cn en">Zoom erasure cost</span>
         </button>
         <button class="preset" type="button" data-preset="punctured-arc-1153-persistent-current-vs-load" aria-pressed="false">
-          <span class="code"><kbd>5</kbd> · H¹</span><span class="cn zh">环流与负载</span><span class="cn en">Circulation under load</span>
+          <span class="code"><kbd>5</kbd> · H¹</span><span class="cn zh">环流与负载</span><span class="cn en">Circulation and load</span>
         </button>
       </div>
       <p class="note" id="presetNote"></p>
@@ -136,7 +136,7 @@
       <li><b><span class="zh">闭合账本</span><span class="en">Closed ledger</span></b>
         <span class="zh">每步变化是相邻势之差。在 (3, 2, 1, 0) 这组四极势中，环尾从 0 回到 3，补回前三步的总落差。</span><span class="en">Each step is a difference of adjacent potentials. For the tuple (3, 2, 1, 0), the return from 0 to 3 repays the three preceding drops.</span></li>
       <li><b><span class="zh">系统与浴</span><span class="en">System and bath</span></b>
-        <span class="zh">以 42 为中心编码系统，把浴放在高六位。将 12 位字循环左移一位前进一拍，循环右移一位还原。浴满后占据位流回系统。</span><span class="en">Center the system word at 42 and put the bath in the upper six bits. A one-bit cyclic left rotation of the 12-bit word advances one tick. A one-bit cyclic right rotation undoes it. Occupied bits flow back after the bath fills.</span></li>
+        <span class="zh">以 42 为中心编码系统，把浴放在高六位。将 12 位字循环左移一位前进一拍，循环右移一位还原。满应力初态 (21, 0) = 1344 在第六拍填满浴（6 / 6），再经六拍回流。低权重扇区的浴占用满足 S ≤ M &lt; 6；不动点 (42, 0) = 2688 每拍应力与浴占用皆为零，无位转移。</span><span class="en">Center the system word at 42 and put the bath in the upper six bits. A one-bit cyclic left rotation of the 12-bit word advances one tick. A one-bit cyclic right rotation undoes it. The full-stress seed (21, 0) = 1344 fills the bath (6 / 6) at tick 6, followed by six ticks of backflow. Lower-weight sectors obey S ≤ M &lt; 6. The fixed point (42, 0) = 2688 has zero stress and bath occupancy at every tick, with zero bit transfer.</span></li>
       <li><b><span class="zh">谢泼德窗口</span><span class="en">Shepard window</span></b>
         <span class="zh">四壳移位只在回卷处应用 Klein 翻转。翻转保持到 42 的距离。窗口的各层势形成台阶，固定层位随时间会回弹。</span><span class="en">The four-shell shift applies the Klein flip at the wrap. The flip preserves distance to 42. Potentials form a staircase across the window, and a fixed slot eventually rebounds.</span></li>
       <li><b><span class="zh">缩放账目</span><span class="en">Zoom ledger</span></b>

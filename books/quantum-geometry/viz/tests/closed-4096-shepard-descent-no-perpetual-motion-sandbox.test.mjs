@@ -155,8 +155,25 @@ for (const [w,zh,en] of poleWitnesses) {
   await page.locator('[data-lang-set="en"]').click();
 }
 await choose(1);
-for (const s of [21,37,41,42]) {
+const bathNotes = [
+  [21,'满应力初态 (21, 0)：六拍入浴至 S = 6（满载），随后六拍回流。',
+    'Full-stress seed (21, 0): six ticks fill the bath to S = 6, followed by six ticks of backflow.'],
+  [37,'初态 (37, 0) 的浴占用峰值为 S = 4（未满载），十二拍回归。',
+    'Seed (37, 0) reaches peak bath occupancy S = 4 below capacity and returns after 12 ticks.'],
+  [43,'初态 (43, 0) 的浴占用峰值为 S = 1（未满载），十二拍回归。',
+    'Seed (43, 0) reaches peak bath occupancy S = 1 below capacity and returns after 12 ticks.'],
+  [42,'零应力不动点 (42, 0)：每拍 E₄₂ = 0，S = 0，无位转移。',
+    'Zero-stress stationary fixed point (42, 0): E₄₂ = 0 and S = 0 at every tick, with zero bit transfer.'],
+];
+eq('The cold-bath selector offers exactly the four witnessed seeds',await page.locator('#controlChoice option').evaluateAll(options =>
+  options.map(option => Number(option.value))),bathNotes.map(([s]) => s));
+for (const [s,zh,en] of bathNotes) {
   await page.selectOption('#controlChoice',String(s));
+  const notes = page.locator('#presetNote, #tour .tour-note');
+  eq('English notes follow cold-bath seed '+s,await notes.allInnerTexts(),[en,en]);
+  await page.locator('[data-lang-set="zh"]').click();
+  eq('Chinese notes follow cold-bath seed '+s,await notes.allInnerTexts(),[zh,zh]);
+  await page.locator('[data-lang-set="en"]').click();
   for (const [t,{h,E,S}] of orbit(s*64,h => rotate(h),12).map(bath).entries()) {
     await seek(t);
     eq('Cold seed '+s+', tick '+t,await result(page),'Tick '+t+' · h = '+h+' · E₄₂ = '+E+' · S = '+S);
@@ -329,6 +346,22 @@ async function checkHudInset(page, label) {
     bounds.solid > 0 && bounds.clipped === 0, JSON.stringify(bounds));
 }
 
+async function checkStairShells(page, label) {
+  const rings = await page.evaluate(() => {
+    const marks = TRV.solids[0].marks();
+    return Array.from({length:4},(_,i) => {
+      const cells = marks.filter(mark => mark.key?.startsWith('shell-cell-'+i+'-'));
+      const readout = marks.find(mark => mark.key === 'shell-read-'+i);
+      if (cells.length !== 10 || !readout) return null;
+      // Opposite cells give the diameter even after the scene translates and scales the rings.
+      const [x,y,z] = cells[0].p, [oppositeX,oppositeY] = cells[5].p;
+      return { radius:Math.hypot(x-oppositeX,y-oppositeY)/2, z };
+    });
+  });
+  check(label+' presents four shells stepping inward and downward',rings.every((ring,i) =>
+    ring && (i === 0 || (rings[i-1]?.radius > ring.radius && rings[i-1]?.z > ring.z))),JSON.stringify(rings));
+}
+
 for (const [li,lang] of ['zh','en'].entries()) {
   await page.locator('[data-lang-set="'+lang+'"]').click();
   eq(lang+' title',await page.title(),code+' · '+titles[li]);
@@ -362,6 +395,7 @@ for (const [li,lang] of ['zh','en'].entries()) {
   for (const [key,frame,end,choice,zh,en] of cards) {
     const still = await openStill(T,book,id,key,lang);
     await checkHudInset(still,lang+' still '+key);
+    if (key === cards[2][0]) await checkStairShells(still,lang+' still '+key);
     await still.emulateMedia({media:'print'});
     await settle(still);
     const label = lang+' print '+key;
@@ -388,6 +422,7 @@ for (const [li,lang] of ['zh','en'].entries()) {
     await settle(embed);
     eq(lang+' embed '+key+' exact result',await result(embed),lang === 'zh' ? zh : en);
     await checkHudInset(embed,lang+' embed '+key);
+    if (key === cards[2][0]) await checkStairShells(embed,lang+' embed '+key);
     await embed.context().close();
   }
 }

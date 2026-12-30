@@ -34,7 +34,7 @@ function sequence(seed, step, length) {
   for (let i = 1; i <= length; i++) states.push(step(states[i-1]));
   return states;
 }
-const bathSeeds = [21,37,41,42];
+const bathSeeds = [21,37,43,42];
 const bathTracks = new Map(bathSeeds.map(sys => [sys, sequence(sys << 6, exchange, 12).map(bathLedger)]));
 const universe = range(4096), targets = universe.map(h => exchange(h));
 const bathAudit = {
@@ -122,10 +122,9 @@ const presets = {
   },
   [BATH]: {
     still: 6, end: 12, rate: 2.8, view: [-.23,.64,1], width: 1.55,
-    title: ['六拍下降，六拍回流','Six ticks down and six back'], caption: ['系统与浴合计占据位守恒','System and bath conserve the total occupancy'],
-    note: ['占据位转入浴，系统势下降。浴中的占据位随后转回。','Occupied bits enter the bath and lower the system potential, then rotate back.'],
+    title: ['系统与浴的交换','System–bath exchange'], caption: ['系统与浴合计占据位守恒','System and bath conserve the total occupancy'],
     legend: [['cyan','系统 E₄₂','System E₄₂'],['magenta','浴 S','Bath S'],['violet','交换管道','Exchange track']],
-    stops: [[0,'初态','Seed'],[6,'入浴','To bath'],[12,'回流','Backflow']],
+    stops: [[0,'初态','Seed'],[6,'第六拍','Tick 6'],[12,'第十二拍','Tick 12']],
     control: {
       label: ['冷浴初态','Cold-bath seed'],
       note: ['浴字固定为 0。换系统字查看交换的容量。','The bath begins at 0. Change the system word to compare occupancy.'],
@@ -147,7 +146,7 @@ const presets = {
     draw: drawBath,
   },
   [STAIR]: {
-    still: 4, end: 8, rate: 2.2, view: [-.44,.61,1], width: 1.18, height: 1.1,
+    still: 4, end: 8, rate: 2.2, view: [-.44,.42,1], width: 1.18, height: 1.1,
     title: ['四壳谢泼德瀑布','Four-shell Shepard cascade'], caption: ['窗口下行一壳，整圈势能不变','The window shifts one shell and preserves total potential'],
     note: ['零号壳位依次读到 6、4、2、0。每四拍复现整张台阶。','Watch slot zero read 6, 4, 2, 0. The whole staircase returns every four ticks.'],
     legend: [['cyan','内窗台阶','Window steps'],['magenta','回卷轨道','Wrap track'],['violet','嵌套壳','Nested shells']],
@@ -168,7 +167,7 @@ const presets = {
   [ZOOM]: {
     still: 2, end: 2, rate: 1.45, view: [-.24,.5,1], width: 1.5,
     title: ['缩放一层的擦除账','Erasure across one zoom step'], caption: ['降势收账与出壳付账','Downhill gain and outgoing-shell cost'],
-    note: ['下坡收取一笔，窗口缩进时擦除出壳字，付回同样一笔。','The descent earns a credit. Zooming inward erases the outgoing word and pays it back.'],
+    note: ['收益等于所选字的应力，缩进窗口时付回同样的擦除成本，两笔也可以都为零。','The gain equals the stress of the selected word. Zooming inward pays an equal erasure cost, including when both are zero.'],
     legend: [['cyan','降势收益','Downhill gain'],['magenta','出壳擦除成本','Outgoing erasure'],['violet','喉口','Throat']],
     stops: [[0,'起点','Start'],[1,'取功','Harvest'],[2,'擦除','Erase']],
     control: {
@@ -194,7 +193,7 @@ const presets = {
     title: ['穿孔弧体的环流与取功','Circulation and work on a punctured body'], caption: ['六面无旋，赤道奇环流','Curl-free on six faces, odd around the equator'],
     note: ['穿孔体保留奇环流。接上有限负载，六格填满后取功停止。','The punctured body carries odd circulation. A coupled load stops taking work when its six slots fill.'],
     legend: [['cyan','保留面','Retained faces'],['magenta','余链支撑','Cochain support'],['violet','负载格','Load slots']],
-    stops: [[0,'起点','Start'],[6,'满载','Full'],[12,'后续','Later']],
+    stops: [[0,'起点','Start'],[6,'第六拍','Tick 6'],[12,'后续','Later']],
     control: {
       label: ['外部负载','External load'],
       note: ['切换负载，比较同一拍的环流和取功。','Toggle coupling to compare circulation and work at the same tick.'],
@@ -269,19 +268,23 @@ function drawBath({point,size},t,{sys,bath,flux}) {
   return path[Math.round(28 * (6-Math.abs(t-6))/6)];
 }
 function drawStair({point,size},t,{values}) {
+  const radiusAt = i => .92-i*.19;
+  const angle = -.48;
+  const heightAt = i => -.53+values[i]*.17;
   const anchors = values.map((E,i) => {
-    const radius = .35+i*.19, z = -.53+E*.17, a = -.94 + i*.14;
-    torus('shell-'+i,point,radius,.062,z,P.violet);
+    const radius = radiusAt(i), z = heightAt(i);
+    torus('shell-'+i,point,radius,.045,z,P.violet);
     for (let n = 0; n < 10; n++)
-      bead('shell-cell-'+i+'-'+n,point(circle(radius,tau*(n/10-.25),z+.105)),n < E ? P.cyan : P.dim,size*.59);
-    const p = point(circle(radius,a,z+.08));
+      bead('shell-cell-'+i+'-'+n,point(circle(radius,tau*(n/10-.25),z+.13)),n < E ? P.cyan : P.dim,size*.75);
+    const p = point(circle(radius,angle,z+.16));
     bead('shell-read-'+i,p,P.cyan,size*1.6);
     return p;
   });
   tube('window',anchors,P.cyan,size*1.2);
   tube('wrap',sampleLine(32,u => {
-    const a = -.52 + u*(tau-.42), r = .92-u*.56;
-    return point(circle(r,a,-.51+(values[3]+(values[0]-values[3])*u)*.17));
+    const a = angle + u*tau;
+    const r = radiusAt(3) + u*(radiusAt(0)-radiusAt(3));
+    return point(circle(r,a,heightAt(3)+(heightAt(0)-heightAt(3))*u+.16));
   }),P.magenta,size*.7,.8);
   return anchors[0];
 }
@@ -363,16 +366,29 @@ function update() {
   if (!$('drawer').hidden) copyEvidence();
   paint();
 }
-function updateLoopNote() {
-  if (card !== LOOP) return;
+function loopNote() {
   const delta = drops(potentials[choice]);
   const steps = delta.map(d => {
     if (d < 0) return L('下降 ','down ') + Math.abs(d);
     if (d > 0) return L('上升 ','up ') + d;
     return L('持平','flat');
   }).join(L('，',', '));
-  const note = L('四步依次为'+steps+'。整圈落差之和为 ','The steps are '+steps+'. The loop sum is ') +
+  return L('四步依次为'+steps+'。整圈落差之和为 ','The steps are '+steps+'. The loop sum is ') +
     sum(delta) + L('。','.');
+}
+function bathNote() {
+  const track = bathTracks.get(choice), M = track[0].E;
+  const peak = Math.max(...track.map(({S}) => S));
+  if (M === 0) return L('零应力不动点 (42, 0)：每拍 E₄₂ = 0，S = 0，无位转移。',
+    'Zero-stress stationary fixed point (42, 0): E₄₂ = 0 and S = 0 at every tick, with zero bit transfer.');
+  if (peak === 6) return L('满应力初态 (21, 0)：六拍入浴至 S = 6（满载），随后六拍回流。',
+    'Full-stress seed (21, 0): six ticks fill the bath to S = 6, followed by six ticks of backflow.');
+  return L('初态 ('+choice+', 0) 的浴占用峰值为 S = '+peak+'（未满载），十二拍回归。',
+    'Seed ('+choice+', 0) reaches peak bath occupancy S = '+peak+' below capacity and returns after 12 ticks.');
+}
+function updateChoiceNote() {
+  if (card !== LOOP && card !== BATH) return;
+  const note = card === LOOP ? loopNote() : bathNote();
   text('presetNote',note);
   $('tour').querySelector('.tour-note').textContent = note;
 }
@@ -392,7 +408,7 @@ function localize() {
   text('controlNote',control ? L(...control.note) : '');
   select.replaceChildren(...(control?.options ?? []).map(([v,zh,en]) => new Option(L(zh,en),v)));
   if (control) select.value = choice;
-  updateLoopNote();
+  updateChoiceNote();
 
   stops.replaceChildren(...p.stops.map(([frame,zh,en]) => {
     const b = document.createElement('button');
@@ -538,7 +554,7 @@ $('controlChoice').onchange = e => {
   if (!spec().control) return;
   clock.pause();
   choice = Number(e.target.value);
-  updateLoopNote();
+  updateChoiceNote();
   update();
   sc.refresh();
 };
