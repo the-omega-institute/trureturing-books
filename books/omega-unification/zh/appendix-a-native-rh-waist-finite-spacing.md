@@ -552,7 +552,7 @@ $\mu$ 的首个正折点为 $\Delta$，斜率降幅至少为初始斜率的 $1/1
 整刻偏移保留同一步内偏移，因而事件概率乘 $N$ 即得整数次数。首个事件的末对亏损 $13/14$ 强制两个不同端点，其余两对的 $1/2$ 强制起点为中点。若起点为 $2i+1$，这两个端点位于粗步位置 $i+a,i+b$。在每次过边上，符号乘积为 $1$ 或 $-1$，后者恰由 $H(a,b)$ 计数。第二个事件的 $4/7$ 强制前两点为不同中点，$D_{02}\in\{0,4/7\}$ 再强制第三点也是中点。三个偏移将它们放在粗步位置 $i,i+a,i+b$，给出所述中点计数。
 :::
 
-固定的整数守卫回放在三个 $5832$ 微刻实例上检验这些结论，每例分别取原起点与平移一刻的起点。端点反演使用已给定的谱条件，三例分别需要 $3,4,5$ 条频域切片。已知端点和三对对跖中点标签相反后，六次计数奇偶读数恢复中点标签。重建精确到循环平移以及端点、中点各自的整体换标。原始证明还给出精确查询次数、误差预算与采样条件。其中使用冻结 RH 的校准只比较指定的一个长时差。 [固定书面证明及复算](https://github.com/the-omega-institute/trureturing-experiments/blob/556845a0639c7ad179c898df121a22841649d15e/experiments/omega-waist-triple-period/phase-blind-clock.md) · [中点计数奇偶性证明](https://github.com/the-omega-institute/trureturing-experiments/blob/0ddf1133857fb42e88d2b44e683b33b8ed30aa67/experiments/omega-waist-triple-period/midpoint-parity-proof.md)
+固定的整数守卫回放在三个 $5832$ 微刻实例上检验这些结论，每例分别取原起点与平移一刻的起点。端点反演使用已给定的谱条件，三例分别使用 $3,4,5$ 条频域切片。已知端点和三对对跖中点标签相反后，六次计数奇偶读数恢复中点标签。重建精确到循环平移以及端点、中点各自的整体换标。原始证明还给出精确查询次数、误差预算与采样条件。其中使用冻结 RH 的校准只比较指定的一个长时差。 [固定书面证明及复算](https://github.com/the-omega-institute/trureturing-experiments/blob/556845a0639c7ad179c898df121a22841649d15e/experiments/omega-waist-triple-period/phase-blind-clock.md) · [中点计数奇偶性证明](https://github.com/the-omega-institute/trureturing-experiments/blob/0ddf1133857fb42e88d2b44e683b33b8ed30aa67/experiments/omega-waist-triple-period/midpoint-parity-proof.md)
 
 ## 周期轨道的时钟网格 {#sec-waist-finite-spacing-clock-grid}
 
