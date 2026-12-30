@@ -4,6 +4,8 @@ Can a finite-range bosonic probability law on the original coordinate links and 
 
 The difficulty is to meet these three requirements in the same nonlinear probability law. The internal trace of a complete Weyl generation fixes relative costs of internal generators, but does not fix couplings between spacetime planes. The full tensor test of C339 [3, §3.3] shows that six independent coordinate-plaquette terms cannot supply the required shared-index mixed entries. Here explicit coordinate-path interactions provide the necessary area contractions. A coordinate exchange preserving the metric supplies the reflection, and compactly supported radial features express the actual crossing weights as inner products. The radial features and abstract shift-gap comparison come from C334 [1, §§2.2–2.5]; we verify their hypotheses for the changed action and skew periods. The rectangular quantum response of C340 [4] addresses a different question; its action and periods are not changed here.
 
+Source and proof: [§1, Main theorem; complete proof §§2–7](https://github.com/the-omega-institute/trureturing-books/blob/bc4627e37a86e9c169b37a9bafe687c7298e458a/books/omega-unification/en/appendix-h-native-metric-positive-law.md). The complete statement and argument of that source are retained below; the formalization request is [4491](https://github.com/the-omega-institute/trureturing-requests/issues/4491).
+
 ## 1. Fields, geometry, and the main theorem
 
 Let $a=e_1$, $b=e_2$, $c=e_3$, and $d=e_4$, where $e_i$ are the original coordinate vectors, and put
@@ -40,6 +42,8 @@ The endpoint $2M$ is identified with $0$. Both seams $t=0,M$ are fixed pointwise
 
 Let $\mathcal A_+$ be the complex algebra of all bounded Borel functions of every site direction in $X_+$ and every primitive link with both endpoints in $X_+$. It includes all shared seam variables. Set $\Theta F=\overline{F\circ r}$. The four independent signs of a real deck character $\chi:\Gamma_M\to\{1,-1\}$, and its original five-step operator, are specified in §3.
 
+::: {.theorem #thm-ou-apph-native-metric-positive-law title="Native principal geometry, uniform gaps, and bosonic reflection positivity" status="written-proof" proof="pf-ou-apph-native-metric-positive-law" source="§1, Main theorem" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/4491"}
+
 **Main theorem.** Put $c_*=1/1000$ and $d_*=c_*/32$. For every integer $M\ge9$, every collection of prescribed radii $r_x>0$, and every real deck character, the single fixed-parameter probability law of §2 has the following simultaneous properties.
 
 1. It is locally gauge invariant on the original field space, with normalization $0<Z<1$. Its positive-density set $\Omega$ is exactly the simultaneous strict-cutoff set of all displayed defects, and $\operatorname{supp}\mu=\overline\Omega$. It contains a full open set of independent nonflat curvature and relative Higgs-phase fluctuations.
@@ -53,6 +57,10 @@ $$
 $$
 
 This extends to the half-space $L^2(\mu)$ closure. Equality is characterized exactly by the feature-vector null condition in §6.
+
+:::
+
+::: {.proof #pf-ou-apph-native-metric-positive-law}
 
 This is a new finite **MODEL**, with changed interactions and declared skew periods. It retains the original coordinate links, full $S^3$, $R_{16}=D^*\oplus\Lambda^2D\oplus\mathbf1$, and the original fermionic field structure using these variables. It introduces no independent fifth edge, doubled field, or flatness constraint. The proof gives, in order, the complete law, original operator and phase conventions, support and gaps, radial features, full half-kernel integration, and tensor comparison.
 
@@ -596,6 +604,8 @@ $$
 The gauge local remainder $O(h^5)$ summed over $O(h^{-4})$ sites gives $O(h)$; the column remainder $O(h^3)$ gives $O(h^{-1})$. These are the distinct powers of the actual fixed-parameter law. If the column integral is positive, unscaled $S_H$ diverges as $h^{-2}$. If the integral is zero, nonnegativity, smoothness, and positive definiteness of $G$ force $Dn=0$; exact transport then makes every open-path mismatch zero, so $S_H=0$. Equation (47) is not a finite joint continuum action without scalar coupling choices.
 
 In metric volume $dV_g=d^4x/\sqrt5$, both integrands acquire the same constant $\sqrt5$; their spacetime tensors remain $\Lambda^2G,G$. There is no metric averaging, field-dependent spacetime change, momentum-dependent map, or sector-specific coordinate frame. At $k=0$ both homogeneous derivative symbols vanish; no quotient inverse is asserted there. The limits here control classical sampling on bounded smooth families. No probability-measure, thermodynamic, or Lorentzian limits are interchanged. This completes all four parts of the main theorem.
+
+:::
 
 ## 8. Mathematical consequence and physical boundaries
 

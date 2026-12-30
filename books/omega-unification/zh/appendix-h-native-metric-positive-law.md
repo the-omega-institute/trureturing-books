@@ -4,6 +4,8 @@
 
 问题的关键是把三个要求放在同一个非线性概率律中。完整 Weyl 代的内部迹固定内部生成元的相对代价，却不固定时空二平面之间的耦合。C339 的完整张量检验 [3, §3.3] 表明，六个独立坐标方格项不能产生所需的共享指标混合项。这里增加明确的坐标路径相互作用，使其面积张成所需收缩；选择保持该度量的坐标交换作为反射；再把实际跨缝权重写成紧支撑径向特征的内积。径向特征和抽象平移隙比较来自 C334 [1, §§2.2–2.5]，本文逐项验证它们在改变后的作用量和斜周期上所需的假设。C340 的矩形格量子响应 [4] 为不同的问题；本文不给它更换作用量或周期。
 
+源文与证明：[§1, Main theorem；完整证明 §§2–7](https://github.com/the-omega-institute/trureturing-books/blob/bc4627e37a86e9c169b37a9bafe687c7298e458a/books/omega-unification/zh/appendix-h-native-metric-positive-law.md)。以下保留该源文的完整陈述与论证；形式化请求为 [4491](https://github.com/the-omega-institute/trureturing-requests/issues/4491)。
+
 ## 1. 场、几何与主定理
 
 令 $a=e_1$、$b=e_2$、$c=e_3$、$d=e_4$，其中 $e_i$ 是原坐标基，并置
@@ -40,6 +42,8 @@ $$
 
 令 $\mathcal A_+$ 为由 $X_+$ 中全部点方向和端点都在 $X_+$ 中的全部原始链路生成的复有界 Borel 函数代数。它包括接缝上的全部共享变量。定义 $\Theta F=\overline{F\circ r}$。实甲板特征 $\chi:\Gamma_M\to\{1,-1\}$ 的四个独立符号及其原五步算子在 §3 给出。
 
+::: {.theorem #thm-ou-apph-native-metric-positive-law title="内禀主几何、一致隙与玻色反射正性" status="written-proof" proof="pf-ou-apph-native-metric-positive-law" source="§1, Main theorem" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/4491"}
+
 **主定理。** 置 $c_*=1/1000$、$d_*=c_*/32$。对每个整数 $M\ge9$、每组给定半径 $r_x>0$ 和每个实甲板特征，§2 的单一固定参数概率律有以下同时成立的性质。
 
 1. 它在上述原场空间上局部规范不变，归一化满足 $0<Z<1$。其正密度集 $\Omega$ 恰为全部所列缺陷的严格截断集，且 $\operatorname{supp}\mu=\overline\Omega$。其中存在独立非平坦曲率与相对 Higgs 相位涨落的完整开集。
@@ -53,6 +57,10 @@ $$
 $$
 
 该式延拓到半空间的 $L^2(\mu)$ 闭包，等号由 §6 的特征向量零条件精确刻画。
+
+:::
+
+::: {.proof #pf-ou-apph-native-metric-positive-law}
 
 这是改变相互作用并声明斜周期后的新有限 **MODEL**。它保持原坐标链路、完整 $S^3$、$R_{16}=D^*\oplus\Lambda^2D\oplus\mathbf1$ 及使用这些变量的原费米场结构；不增加独立第五边、双倍场或平坦约束。证明依次给出完整概率律、原算子与相位约定、支撑和隙、径向特征、完整半格核积分及张量比较。
 
@@ -596,6 +604,8 @@ $$
 规范局部余项 $O(h^5)$ 乘 $O(h^{-4})$ 个点给 $O(h)$；柱的 $O(h^3)$ 给 $O(h^{-1})$。这解释了实际固定参数律的不同次幂。若柱积分严格为正，未缩放的 $S_H$ 按 $h^{-2}$ 发散；若积分为零，非负性、光滑性和 $G$ 正定强制 $Dn=0$，精确输运使全部开路径失配为零，故 $S_H=0$。不能把 (47) 当成不经标量耦合选择的有限联合连续作用量。
 
 在度量体积 $dV_g=d^4x/\sqrt5$ 中，两积分的被积式同乘常数 $\sqrt5$；时空张量仍为 $\Lambda^2G,G$。没有度量平均、场依赖时空变换、动量依赖映射或分扇区坐标系。$k=0$ 时两个齐次导数符号均为零，不在该点断言商逆。这里只在有界光滑族上控制经典采样比较；没有交换概率测度、热力学或 Lorentzian 极限。至此主定理的四项均已证明。
+
+:::
 
 ## 8. 数学作用与物理边界
 
