@@ -118,3 +118,36 @@ $$
 In the strict interval the optimal mounting satisfies $C=N$, by the same stationary-minimum argument as at the [real–mixed boundary](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-real-mixed-length). At $J=3D/2$ the negative-clock coefficient uses $B_*=y_0/3$. Its limiting gap is $64/25$ times that of the positive-clock mixed panel, whose coefficient uses $B_*=5y_0/24$ and the same $a,H,y_0$.
 
 The replay locates both stationary thresholds for an interior nonzero clock and for the negative boundary. It verifies the complete and selected gate readouts in each raw convention and compares the measured gaps with their limits.
+
+## Ninth-order stationary release at the centered clock {#ou-rh-thin-native-primitive-two-letter-centered-length}
+
+Take the two-letter centered clock $d=0$ at the symmetric target and limiting height tilt. Let $\lambda_C$ be the transverse length where the corner-only optimum first meets the doubled axis on its stationary mounting. Let $\lambda_N$ be the length where the corner and weak-corner-plus-axis objectives agree on the stationary mounting of the latter. Their difference has a strictly positive coefficient at order $s^9$, where $s=x_0^2$.
+
+### The finite roll at zero clock
+
+Near the transverse switch write $h=z+z_0s^3+O(s^4)$, $z=z_0s^2+O(s^3)$ and let the imbalance $y$ tend to $y_0$. The weighted target and native transverse magnitudes $R_t,R_n$ have common leading term $s/2$ and difference $g(y)s^3+O(s^4)$ by the centered clock expansion. Use $X=(h^2+R_t^2-R_n^2)/(2h)$ and $p=-\sqrt{R_t^2-X^2}$. Put
+$$
+L(y)=\frac{z_0^2+g(y)}{2z_0}.
+$$
+The centered native Gram formula gives an $s^3$ coefficient $1/2-y^2/4$ in $R_n$. The target rotation product gives $1/2-3k^2/16$ in $R_t$. The latter expansion follows from the weighted transverse skew components: their squared sum is even in $k$, is at most quadratic in $k$ through order $x_0^8$, and at $k=0,1$ the $s^4$ coefficients are $3/4,9/16$. Indeed the signed middle coordinate starts at $kx_0^3$ and the first quartic term in the middle radial coordinate is of order $x_0^9$. Thus $g(y)=y^2/4-3k^2/16$ and $L(y)=y^2/(2k)-k/4$.
+
+Then $X=L(y)s^2+O(s^3)$, $p=-R_t+L(y)^2s^3+O(s^4)$ and $\tau=2z_0L(y)s^4+O(s^5)$. The ball-series coefficients give $L(y_0)>0$. The [exact corner-roll equation](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-exact-triple-equality) gives $\theta_C=L(y_0)s^2+o(s^2)$ on the positive weak side, using the same signed corner projections as for a positive nonzero clock.
+
+Let $W$ and $S$ denote the weak and strong non-real corners on this side. At equal absolute rolls near this crossing, the strong corner on the opposite side exceeds the weak corner on the chosen side by $2z_0L(y_0)s^4+o(s^4)$. To compute the difference $S(-\theta)-W(\theta)$, put $r=\cos\theta+\sin\theta$ and add the two reinforced even terms. Their squared perpendicular projections cancel up to order $s^5$. The difference to fourth order is $(rX+z)^2-r^2(X-h)^2-\tau$, which has the displayed positive coefficient. The real corners have strict cubic slack. Thus the [weak-corner-plus-axis objective](#ou-rh-thin-native-primitive-two-letter-nonreal-length) extends to the centered clock with the same envelope $\max(C,N)$. The weak corner meets the doubled axis at the nearby positive roll $\theta_N$, which has a smooth equation in the scaled angle $\theta_N/s^2$ and a nonzero derivative after dividing the balance by $s^4$.
+
+### The first stationary separation
+
+At fixed $h$ the Gram identity gives $\partial_yR_n=-ys^3/2+O(s^4)$, so $g_y=y/2$ and $L_y=y/(4z_0)$. At the corner optimum let $x_c=X\cos\theta_C-p\sin\theta_C$, $y_c=X\sin\theta_C+p\cos\theta_C$ and $x_n=x_c-h\cos\theta_C$, $y_n=y_c-h\sin\theta_C$. With target and native scalar squares $A,B$ the even term of $C$ is $x_ny_n/B-(x_c+z)y_c/A$. At centered clock $B-A=O(s^4)$ and $A_y=0$. To order $s^5$ in its fixed-$h$ imbalance derivative, only the term $-(h+z)p_y$ contributes. Indeed the numerator difference is
+$$
+-(h\cos\theta_C+z)y_c-h\sin\theta_C\,x_c+h^2\cos\theta_C\sin\theta_C,
+$$
+and both the roll and its imbalance derivative are $O(s^2)$. Since $p_y=2LL_y s^3+O(s^4)$, the resulting coefficient is
+$$
+C_y|_h=B_0s^5+o(s^5),\qquad B_0=-y_0L(y_0)\ne0.
+$$
+For $N=2h\cos\theta_N$ one has $\partial_y\theta_N|_h=O(s^2)$, by the $O(s^4)$ variation of the weak corner and the order-$s^2$ balance derivative. Therefore $N_y|_h=O(s^6)$. The length chart has $a=1/(2b)$ and curvature $Hs+o(s)$ with $H=-2D_y a>0$. The two stationary imbalances differ by $-(B_0/H)s^4+o(s^4)$. Evaluating $C-N$ on the axis stationary path at $\lambda_C$ gives the same two quadratic increases as in the [nonzero-clock argument](#ou-rh-thin-native-primitive-two-letter-nonreal-length), with sum $3Hs/2$ times the square of this displacement to leading order. The switching derivative in length tends to $a$. Hence
+$$
+\lambda_N-\lambda_C=\frac{3B_0^2}{2Ha}s^9+o(s^9)>0.
+$$
+
+The replay encloses $L(y_0)$ and $B_0$ by ball series, tests the opposing rolls and the complete and selected gate readings, and measures the two stationary lengths and fixed-gap derivatives at two spans.

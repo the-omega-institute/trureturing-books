@@ -118,3 +118,36 @@ $$
 在严格中间区间，最优安置满足 $C=N$，论证与[实与混合边界](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-real-mixed-length)相同。在 $J=3D/2$ 处，负钟的系数使用 $B_*=y_0/3$。其极限间距是正钟混合读数的 $64/25$ 倍，后者使用 $B_*=5y_0/24$ 和相同的 $a,H,y_0$。
 
 复算在一个非零内部钟值及负钟边界求出两个驻点阈值，核对每种原始约定下的完整与选定门读数，并对照实测间距和理论极限。
+
+## 零钟下的九阶驻点脱离 {#ou-rh-thin-native-primitive-two-letter-centered-length}
+
+取对称目标、极限高度倾斜下 $d=0$ 的两段零钟。记 $\lambda_C$ 为只用角点的最优值在其驻点安置上首次遇到加倍轴的横向长度，记 $\lambda_N$ 为角点目标与弱角点加轴目标在后者驻点安置上相等的长度。其中 $s=x_0^2$，两长度之差的 $s^9$ 阶系数严格为正。
+
+### 零钟的有限滚转
+
+在横向切换附近写 $h=z+z_0s^3+O(s^4)$、$z=z_0s^2+O(s^3)$，失衡 $y$ 趋于 $y_0$。按零钟展开，目标和原生加权横向模长 $R_t,R_n$ 的共同首项为 $s/2$，两者之差为 $g(y)s^3+O(s^4)$。取 $X=(h^2+R_t^2-R_n^2)/(2h)$ 与 $p=-\sqrt{R_t^2-X^2}$，置
+$$
+L(y)=\frac{z_0^2+g(y)}{2z_0}.
+$$
+零钟的原生 Gram 公式给出 $R_n$ 的 $s^3$ 系数 $1/2-y^2/4$，目标旋转乘积给出 $R_t$ 的系数 $1/2-3k^2/16$。后一个展开可由加权横向反对称分量得到：它们的平方和对 $k$ 为偶函数，到 $x_0^8$ 阶至多为 $k$ 的二次式，在 $k=0,1$ 时的 $s^4$ 系数分别为 $3/4,9/16$。带符号的中间坐标从 $kx_0^3$ 阶起，中间径向坐标中首个四次项为 $x_0^9$ 阶。故 $g(y)=y^2/4-3k^2/16$，$L(y)=y^2/(2k)-k/4$。
+
+于是 $X=L(y)s^2+O(s^3)$、$p=-R_t+L(y)^2s^3+O(s^4)$，且 $\tau=2z_0L(y)s^4+O(s^5)$。球级数夹定给出 $L(y_0)>0$。[精确角点滚转方程](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-exact-triple-equality)在正的弱侧给出 $\theta_C=L(y_0)s^2+o(s^2)$，带符号的角点投影沿用正非零钟。
+
+记 $W$、$S$ 为该侧的弱、强非实角点。在交叉附近取相同的滚转绝对值，相反方向的强角点比所选方向的弱角点高 $2z_0L(y_0)s^4+o(s^4)$。计算差 $S(-\theta)-W(\theta)$ 时，置 $r=\cos\theta+\sin\theta$，并将两个强化偶项相加。垂直投影的平方直到 $s^5$ 阶都抵消。差的四阶项由 $(rX+z)^2-r^2(X-h)^2-\tau$ 给出，其系数即上述正值。实角点有严格的三阶余量。故[弱角点加轴目标](#ou-rh-thin-native-primitive-two-letter-nonreal-length)延拓至零钟，仍得包络 $\max(C,N)$。弱角点在附近的正滚转 $\theta_N$ 处遇到加倍轴，平衡方程在缩放角 $\theta_N/s^2$ 中光滑，除以 $s^4$ 后对缩放角的导数非零。
+
+### 驻点分离的首项
+
+固定 $h$ 时，Gram 恒等式给出 $\partial_yR_n=-ys^3/2+O(s^4)$，故 $g_y=y/2$，$L_y=y/(4z_0)$。在角点最优处令 $x_c=X\cos\theta_C-p\sin\theta_C$、$y_c=X\sin\theta_C+p\cos\theta_C$，并令 $x_n=x_c-h\cos\theta_C$、$y_n=y_c-h\sin\theta_C$。目标和原生的标量平方为 $A,B$ 时，$C$ 的偶项为 $x_ny_n/B-(x_c+z)y_c/A$。零钟下 $B-A=O(s^4)$、$A_y=0$。固定 $h$ 的失衡导数在 $s^5$ 阶只有 $-(h+z)p_y$ 有贡献。分子之差为
+$$
+-(h\cos\theta_C+z)y_c-h\sin\theta_C\,x_c+h^2\cos\theta_C\sin\theta_C,
+$$
+而滚转及其失衡导数均为 $O(s^2)$。由 $p_y=2LL_y s^3+O(s^4)$ 得
+$$
+C_y|_h=B_0s^5+o(s^5),\qquad B_0=-y_0L(y_0)\ne0.
+$$
+对 $N=2h\cos\theta_N$，弱角点变化为 $O(s^4)$，平衡方程的滚转导数为 $s^2$ 阶，故 $\partial_y\theta_N|_h=O(s^2)$，从而 $N_y|_h=O(s^6)$。长度坐标给出 $a=1/(2b)$ 和曲率 $Hs+o(s)$，其中 $H=-2D_y a>0$。两个驻点失衡之差为 $-(B_0/H)s^4+o(s^4)$。在 $\lambda_C$ 处将 $C-N$ 改在轴目标的驻点路径上求值，得到与[非零钟论证](#ou-rh-thin-native-primitive-two-letter-nonreal-length)相同的两个二次增量，其总和的首项是 $3Hs/2$ 乘以该位移的平方。对长度的切换导数趋于 $a$。故
+$$
+\lambda_N-\lambda_C=\frac{3B_0^2}{2Ha}s^9+o(s^9)>0.
+$$
+
+复算用球级数夹定 $L(y_0)$ 和 $B_0$，检验相对滚转与完整、选定门读数，并在两个跨度下测量两个驻点长度和固定横向差的导数。
