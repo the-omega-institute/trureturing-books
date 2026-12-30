@@ -488,6 +488,27 @@ Let $L\le3644$ be the least period, $W$ the number of ones in a cycle, and $2C_j
 
 With that period and weight fixed, the sharp threshold for exactly one unlocated deletion and at most $e$ wrong labels is $(e+2)2916-1$, or $8747$ ticks for one error. Two nonrotational words of equal weight disagree at least twice per period in each of the straight and one-step alignments. Set $k=e+2$. If the deletion addresses are $s$ whole periods apart plus a remainder, at duration $kL-1$ the straight part supplies the disagreement count from at least $k-s-1$ periods minus one, and the shifted part supplies at least $s$ periods. Thus the distance is at least $2(k-1)-1>2e$. One tick earlier, moving a singleton mark gives two witnesses for the same corrupted record. They agree exactly through lag seven and first differ at lag eight, with $C_8$ equal to $112,113$, respectively. This duration measures the record given the calibration. Obtaining the three phase readings on the same history has a separate cost. [Decoding proof and sharp witness](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#the-exact-duration-after-calibration) · [Integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibration-replay.rs)
 
+### Period and parity from one spectral target {#sec-waist-full-kernel-calibration}
+
+**ARGUED.** At step $h=6391/25000000$ take the guarded reversible edge with launch parameter $1853/3000$ and deficit $D=35977827/35985218$. For the full RH kernel $K$ write $M=K(0)$ and use $v_j=(1-K(jh)/M)/D$ as the target mismatch fraction. Every sampled time, including $1458h$, lies below $\log2$. A single periodic history with least period $L\le3644$ whose measured fractions lie within the listed inclusive budgets of $v_j$ has least period $2916$ and even weight. Either six-lag set $\{1,2,3,5,7,1458\}$ or $\{1,2,4,5,7,1458\}$ suffices with the same budgets. The sharp duration for exactly one unlocated deletion and at most $e$ wrong labels is $(e+2)2916-1$, equal to $8747$ ticks when $e=1$. [Guarded edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-periodic-recovery) · [Full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/d44c70257a4d309d7f359b8f282311dcd1b73f32/experiments/omega-waist-triple-period/calibrated-clock.md#the-full-kernel-calibrates-both-period-and-parity)
+
+Write $S=10^7$. The kernel bounds give $Sv_j\in[a_j,b_j]$. With budget $u_j/S$, the integer half-count lies between $\lceil L(a_j-u_j)/(2S)\rceil$ and $\lfloor L(b_j+u_j)/(2S)\rfloor$. Scanning $1\le L\le3644$ leaves only $2916$ for either six-lag set. Using all eight rows yields the displayed half-counts, and both sets force $C_{1458}=1338$. The pairs of ones at the antipodal lag contribute twice to the overlap, so $C_{1458}$ and the weight have the same parity. [Rational enclosures and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d44c70257a4d309d7f359b8f282311dcd1b73f32/experiments/omega-waist-triple-period/calibration-replay.rs)
+
+| Lag $j$ | $a_j$ | $b_j$ | $u_j$ | $C_j$ |
+|---:|---:|---:|---:|---:|
+| 1 | 189784 | 189789 | 2400 | 28 |
+| 2 | 341224 | 341232 | 1900 | 50 |
+| 3 | 478207 | 478218 | 2100 | 70 |
+| 4 | 605810 | 605824 | 2400 | 88 |
+| 5 | 726445 | 726460 | 700 | 106 |
+| 6 | 841531 | 841549 | 2300 | 123 |
+| 7 | 952007 | 952027 | 1500 | 139 |
+| 1458 | 9176926 | 9177148 | 350 | 1338 |
+
+For actual histories use run multiplicities $(6,2,2,0,1,1,16)$ at widths $1,\ldots,7$. Reserve two singletons and extend the last width-seven run by $1199$. Pack the remaining runs in increasing original width, starting at projected address $40$ in a half cycle and advancing by $\max(w,7)$ for a run of actual width $w$. Place successive runs alternately in the two halves. The slots end at projected address $1421$. In each half the runs are separated by at least seven zeros, while opposite halves have disjoint projected occupancies. Place the reserved singletons at $L-10,L-2$ or $L-10,L-1$. The clipped run counts give the first seven rows and the absence of antipodal overlaps gives the last, with weight $1338$. Both words realize the enclosed budgets.
+
+Equal parity gives at least two disagreements in each of the two alignments used in the preceding upper bound. One tick below that bound, delete the moved singleton from each first cycle. Only zeros are compared across the intervening shift. In the next $e$ cycles the moved singleton gives two disagreements per cycle, which can be shared between the two error budgets. The histories differ at lag eight, with half-counts $125,126$. This proves sharpness. The duration counts the damaged record after calibration. It uses the eight spectral values as targets for actual uniform-phase readings of the same gate history, and either listed six-lag set already supplies the period and parity.
+
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** Set $P=729$ and prescribe the mismatch fractions $q_j=2U_j/P$, where $U_j=14\min(j,1)+2\min(j,7)$. A binary word of length $2P$ cannot realize all observations at $0\le j\le724$.

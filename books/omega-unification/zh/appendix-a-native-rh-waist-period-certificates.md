@@ -484,6 +484,27 @@ $$
 
 校准到该周期和重量后，允许至多 $e$ 个错读且恰有一次未知地址删除的锐阈值为 $(e+2)2916-1$，一次错读时为 $8747$ 刻。两条非平移的同重字，在同址及移一位两种对齐下，每周期各至少有两个分歧。令 $k=e+2$，若两删除地址相隔 $s$ 个整周期再加不足一周期，在长 $kL-1$ 的记录中，同址部分至少保留 $k-s-1$ 周期的分歧计数减一，移位部分至少保留 $s$ 周期的分歧计数，总计至少 $2(k-1)-1>2e$。少一刻时，移动一个孤立标记的两条见证可产生同一条损坏记录。它们精确匹配前七个滞后，到滞后八才分歧，$C_8$ 分别为 $112,113$。此处的长度计量从已知校准结果后开始，取得三项同历史的相位读数有其独立成本。 [解码证明与锐性见证](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#the-exact-duration-after-calibration) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibration-replay.rs)
 
+### 用同一个谱核标定周期和奇偶性 {#sec-waist-full-kernel-calibration}
+
+**ARGUED.** 取步长 $h=6391/25000000$，并取启动参数为 $1853/3000$、亏损为 $D=35977827/35985218$ 的合法可逆边。设 $K$ 为 RH 下的完整谱核，$M=K(0)$，以 $v_j=(1-K(jh)/M)/D$ 为目标失配率。包括 $1458h$ 在内的采样时刻均小于 $\log2$。若一条最小周期 $L\le3644$ 的历史，其实测失配率与谱目标的绝对误差均不超过表中预算，则最小周期为 $2916$，重量为偶数。保留 $\{1,2,3,5,7,1458\}$ 或 $\{1,2,4,5,7,1458\}$ 中任一组六个读数，沿用相同预算，也能得出该结论。恰有一次未知地址删除、至多 $e$ 个错读时，恢复所需原始长度的锐阈值为 $(e+2)2916-1$，一次错读时为 $8747$ 刻。 [可逆门边](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-periodic-recovery) · [完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/d44c70257a4d309d7f359b8f282311dcd1b73f32/experiments/omega-waist-triple-period/calibrated-clock.md#the-full-kernel-calibrates-both-period-and-parity)
+
+记 $S=10^7$。谱核界给出 $Sv_j\in[a_j,b_j]$。预算为 $u_j/S$ 时，整数失配半计数必须位于 $\lceil L(a_j-u_j)/(2S)\rceil$ 至 $\lfloor L(b_j+u_j)/(2S)\rfloor$ 之间。扫描 $1\le L\le3644$，任一组六个读数都只留下 $2916$。使用全部八行可得到表中的半计数，两组都强制 $C_{1458}=1338$。半周期处的一对标记给重叠贡献两次，所以 $C_{1458}$ 与重量同奇偶。 [有理数界与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d44c70257a4d309d7f359b8f282311dcd1b73f32/experiments/omega-waist-triple-period/calibration-replay.rs)
+
+| 滞后 $j$ | $a_j$ | $b_j$ | $u_j$ | $C_j$ |
+|---:|---:|---:|---:|---:|
+| 1 | 189784 | 189789 | 2400 | 28 |
+| 2 | 341224 | 341232 | 1900 | 50 |
+| 3 | 478207 | 478218 | 2100 | 70 |
+| 4 | 605810 | 605824 | 2400 | 88 |
+| 5 | 726445 | 726460 | 700 | 106 |
+| 6 | 841531 | 841549 | 2300 | 123 |
+| 7 | 952007 | 952027 | 1500 | 139 |
+| 1458 | 9176926 | 9177148 | 350 | 1338 |
+
+构造实际历史时，令长度 $1,\ldots,7$ 的游程数为 $(6,2,2,0,1,1,16)$。预留两个单标记，把最后一段长七游程延长 $1199$ 格。将两半周期投影到同一区间，其余游程按原长度递增，从投影地址 $40$ 起排列。实际长度为 $w$ 的游程占用 $\max(w,7)$ 个位置，依次交替放入两个半周期。排完后投影终点为 $1421$，同一半周期内相邻游程至少隔七个零，两半的投影占位不相交。将预留标记置于 $L-10,L-2$ 或 $L-10,L-1$。前七行由各游程截到滞后长度后的和给出。由于没有对径标记对，半周期半计数等于重量 $1338$。两个字均满足全部谱目标预算。
+
+偶重量使前述上界证明中的两种对齐每周期各至少有两个分歧。取比上界短一刻的记录，分别删去首周期内移动的标记，移位部分只比较到两个零。接下来 $e$ 个周期各留两个分歧，可把每对分歧各交给一方作为一次错读。两条历史在滞后八的半计数为 $125,126$，证明阈值是锐的。这里计量的是标定后的损坏记录长度。谱核给出同一条门历史的均匀相位观测目标，两组六滞后方案中的任一组已足以标定周期和奇偶性。
+
 ## 延长观测窗排除双倍周期 {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** 固定 $P=729$ 与目标失配率 $q_j=2U_j/P$，其中 $U_j=14\min(j,1)+2\min(j,7)$。若指定全部 $0\le j\le724$ 的观测值，则长度 $2P$ 的二元字无法实现它们。
