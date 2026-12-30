@@ -505,6 +505,10 @@ $$
 
 偶重量使前述上界证明中的两种对齐每周期各至少有两个分歧。取比上界短一刻的记录，分别删去首周期内移动的标记，移位部分只比较到两个零。接下来 $e$ 个周期各留两个分歧，可把每对分歧各交给一方作为一次错读。两条历史在滞后八的半计数为 $125,126$，证明阈值是锐的。这里计量的是标定后的损坏记录长度。谱核给出同一条门历史的均匀相位观测目标，两组六滞后方案中的任一组已足以标定周期和奇偶性。
 
+固定早期各项预算后，迟读容差有严格上界。使用全部七个早期滞后，或使用 $\{1,2,4,5,7\}$，迟读预算须小于 $3158/3441-v_{1458}$（约 $0.000048661$）才能排除所有竞争周期。使用 $\{1,2,3,5,7\}$ 时，上界为 $2678/2918-v_{1458}$（约 $0.000044080$）。两个上界的等号均有实际门历史见证。为了使最小周期 $2916$ 本身可行，迟读预算至少须达到 $v_{1458}-2676/2916$。 [迟读锐容差与见证字](https://github.com/the-omega-institute/trureturing-experiments/blob/26ecca14f42a65c7cd95782aa623e3f23bc37aa4/experiments/omega-waist-triple-period/calibrated-clock.md#how-much-accuracy-the-late-reading-needs)
+
+即使已知最小周期为 $2916$ 且满足全部七项早期预算，同一条长 $11663$ 刻的损坏记录仍可同时来自一条通过迟读检验的历史和一条未通过的历史。两个字的重量分别为 $1338,1339$，滞后八的半计数为 $127,128$。独立迟读将锐恢复长度降至 $8747$ 刻。缺少迟读时，在已知周期的条件下，从损坏记录恢复失配曲线或判定迟读检验结果的锐长度都为 $11664$ 刻。 [同记录反例与匹配上界](https://github.com/the-omega-institute/trureturing-experiments/blob/26ecca14f42a65c7cd95782aa623e3f23bc37aa4/experiments/omega-waist-triple-period/calibrated-clock.md#what-the-damaged-record-can-certify-about-calibration)
+
 ## 延长观测窗排除双倍周期 {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** 固定 $P=729$ 与目标失配率 $q_j=2U_j/P$，其中 $U_j=14\min(j,1)+2\min(j,7)$。若指定全部 $0\le j\le724$ 的观测值，则长度 $2P$ 的二元字无法实现它们。
