@@ -399,7 +399,13 @@ $$
 各段在共享端点处取值一致。至多混合两个有限的带符号置换轨道，就能达到每个最大值。
 :::
 
-令 $k$ 为一次抽样里满足 $y_i\ge t$ 的坐标数，$q=\sum_i y_i^2$。置换不变性给出 $\mathbb E k=d\,\Pr(X_i^2\ge t)$ 及 $\mathbb E q=c$。从 $k\ge1$ 个计入的坐标中各减去 $t$，把剩下的质量集中到一个坐标，就得到固定 $k$ 的最大 $q$。当 $t>1/d$ 时，把未计入坐标的质量均分，并令计入的坐标恰好等于 $t$，就得到最小 $q=L_k$。由这些端点得到对 $k$ 的分段仿射界。对相邻端点的实现向量取平方根，作带符号置换平均，再按所需的 $c$ 混合，界便可达到。
+令 $k$ 为一次抽样里满足 $y_i\ge t$ 的坐标数，$q=\sum_i y_i^2$。置换不变性给出 $\mathbb E k=d\,\Pr(X_i^2\ge t)$ 及 $\mathbb E q=c$。从 $k\ge1$ 个计入的坐标中各减去 $t$，把剩下的质量集中到一个坐标，就得到固定 $k$ 的最大 $q$。当 $t>1/d$ 时，把未计入坐标的质量均分，并令计入的坐标恰好等于 $t$，就得到最小 $q=L_k$。由这些端点得到对 $k$ 的分段仿射界。对相邻端点的实现向量取平方根，作带符号置换平均，再按所需的 $c$ 混合，界便可达到。 以下冻结子步骤把这些端点明确给出。
+
+对单纯形构型，闭尾计数不超过同时满足 $K\le d$ 和 $Kt\le1$ 的最大整数 $K$，而能量属于 $[1/d,1]$。平方坐标恒等式和置换不变期望确定能量变量。[计数上限](lean:D5/S3/Topology/Measures/SphericalFourthTail.counted_card_le) · [维数上界](lean:D5/S3/Topology/Measures/SphericalFourthTail.maxCount_le) · [阈值约束](lean:D5/S3/Topology/Measures/SphericalFourthTail.maxCount_mul) · [最大计数](lean:D5/S3/Topology/Measures/SphericalFourthTail.le_maxCount) · [能量范围](lean:D5/S3/Topology/Measures/SphericalFourthTail.energy_range) · [平方构型恒等式](lean:D5/S3/Topology/Measures/SphericalFourthTail.fourthSum_eq) · [四阶和的期望](lean:D5/S3/Topology/Measures/SphericalFourthTail.integral_fourthSum)。
+
+当 $t>1/d$ 时，计数上限严格小于 $d$。下方能量从 $1/d$ 起，相邻差值为正。每个构型的能量均不小于相应下方支撑；初始段的割线支撑所有下方节点。末段支撑的分母严格为正，上方节点满足末段端点恒等式。[上限小于维数](lean:D5/S3/Topology/Measures/SphericalFourthTail.maxCount_lt_iff) · [首节点](lean:D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_zero) · [下方支撑](lean:D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_le) · [节点差](lean:D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_sub) · [正间距](lean:D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_step_pos) · [初始仿射支撑](lean:D5/S3/Topology/Measures/SphericalFourthTail.initial_support) · [末段支撑](lean:D5/S3/Topology/Measures/SphericalFourthTail.final_support) · [正分母](lean:D5/S3/Topology/Measures/SphericalFourthTail.final_den_pos) · [末段端点](lean:D5/S3/Topology/Measures/SphericalFourthTail.final_endpoint)。
+
+下方、均匀、上方及平台起点构型达到各自规定的能量和计数。对单纯形构型取平方根并作带符号置换平均，保留其闭尾计数；轨道混合具有规定的加权四阶矩。[下方构型](lean:D5/S3/Topology/Measures/SphericalFourthTail.lower_profile) · [均匀构型](lean:D5/S3/Topology/Measures/SphericalFourthTail.uniform_profile) · [上方构型](lean:D5/S3/Topology/Measures/SphericalFourthTail.upper_profile) · [平台起点](lean:D5/S3/Topology/Measures/SphericalFourthTail.plate_profile) · [轨道计数](lean:D5/S3/Topology/Measures/SphericalFourthTail.orbit_root_count) · [混合权重](lean:D5/S3/Topology/Measures/SphericalFourthTail.mix_parameters) · [轨道混合矩](lean:D5/S3/Topology/Measures/SphericalFourthTail.orbitMix_root_moment)。
 
 以三维为例，取 $a=1/5$ 与 $t=1/2$，于是 $c=3/5$。以 $4/5$ 的概率选平方坐标为 $(1/2,1/2,0)$ 的轨道，以 $1/5$ 的概率选坐标轴轨道。第一种有两个坐标达到闭阈值，第二种有一个，因此尾概率为 $(\frac45\cdot2+\frac15\cdot1)/3=3/5$。二阶和四阶 Markov 界分别给出 $2/3$ 和 $4/5$。
 
@@ -442,7 +448,7 @@ $$
 ::: {.proof #pf-spherical-fourth-strict-tail}
 固定一个符合条件的分布，让较高阈值递减到 $t$。相应的闭事件递增到严格事件。从下连续性表明，严格尾概率不超过闭尾最优值的极限。每个较高阈值的闭尾最优分布在 $t$ 处的严格尾概率至少等于它在较高阈值处的闭尾概率，由此得到反向不等式。在 $t$ 的充分小右邻域内，闭尾计数上限为 $K$。对各仿射段取极限就得到公式。$t=c=1/d$ 时，最小四阶矩迫使每个坐标平方都等于 $1/d$，所以严格计数为零。
 
-均匀平方坐标和坐标轴上的分布分别在两个四阶矩端点取等。平台内部可取充分接近的较高阈值，使闭尾的最优计数仍为 $K$，相应分布就在严格尾概率中取等。在 $1/d$ 以上的递增段，只要严格计数为正，下方支撑不等式就是严格的。若一个分布实现正的最优平均计数，严格计数为正的构型必有正概率，因此积分后无法取等。在 $c<1$ 的末段，只要 $\sum_i X_i^4<1$，上方支撑不等式就是严格的。由于 $\mathbb{E}\sum_i X_i^4=c<1$，这些构型也有正概率。这排除了其余的取等情形。
+均匀平方坐标和坐标轴上的分布分别在两个四阶矩端点取等。平台内部可取充分接近的较高阈值，使闭尾的最优计数仍为 $K$，相应分布就在严格尾概率中取等。在 $1/d$ 以上的递增段，只要严格计数为正，下方支撑不等式就是严格的。若一个分布实现正的最优平均计数，严格计数为正的构型必有正概率，因此积分后无法取等。在 $c<1$ 的末段，只要 $\sum_i X_i^4<1$，上方支撑不等式就是严格的。由于 $\mathbb{E}\sum_i X_i^4=c<1$，这些构型也有正概率。这排除了其余的取等情形。 对有限单纯形，能量等于 $1/d$ 或 $1$ 分别刻画这两种构型。[均匀能量等号](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.energy_eq_uniform_iff) · [坐标轴能量等号](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.energy_eq_one_iff)。
 :::
 
 固定四阶矩时，最小达标概率也取决于是否把恰好位于阈值的坐标计入。
@@ -457,9 +463,15 @@ $$
 :::
 
 ::: {.proof #pf-spherical-fourth-lower-tails}
-阈值低于 $u$ 时，若有 $k\ge1$ 个达标坐标，其偏差 $y_i-t$ 之和至少为 $1-dt$。由柯西–施瓦茨不等式得 $\sum_i y_i^2\ge 2t-dt^2+(1-dt)^2/k=L_{d-k}$。通过相邻节点的直线给出计数的仿射下界，可以在指定的平均能量处取期望。对严格阈值，取 $d-k$ 个值为 $t$ 的坐标和 $k$ 个值为 $(1-(d-k)t)/k$ 的坐标，即可达到节点。对闭事件，把 $j$ 个原本等于 $t$ 的坐标改为 $s<t$，再把减少的质量均分给其余坐标。计数仍为 $d-j$，四阶能量为 $L_j(s)$。若 $L_j(t)<c\le L_{j+1}(t)$，取足够接近 $t$ 的 $s$，使 $L_j(s)<c\le L_{j+1}(s)$。混合两个扰动构型的轨道分布，给上端节点的权重为 $(c-L_j(s))/(L_{j+1}(s)-L_j(s))$。每次混合的四阶矩都精确等于 $c$，期望计数趋于所述下界。若 $c>L_{d-1}(t)$，混合能量低于 $c$ 的扰动计数一轨道与坐标轴轨道，即可达到最小值。在闭计数小于 $d$ 时，上述不等式为严格不等式。
+阈值低于 $u$ 时，若有 $k\ge1$ 个达标坐标，其偏差 $y_i-t$ 之和至少为 $1-dt$。由柯西–施瓦茨不等式得 $\sum_i y_i^2\ge 2t-dt^2+(1-dt)^2/k=L_{d-k}$。通过相邻节点的直线给出计数的仿射下界，可以在指定的平均能量处取期望。对严格阈值，取 $d-k$ 个值为 $t$ 的坐标和 $k$ 个值为 $(1-(d-k)t)/k$ 的坐标，即可达到节点。对闭事件，把 $j$ 个原本等于 $t$ 的坐标改为 $s<t$，再把减少的质量均分给其余坐标。计数仍为 $d-j$，四阶能量为 $L_j(s)$。若 $L_j(t)<c\le L_{j+1}(t)$，取足够接近 $t$ 的 $s$，使 $L_j(s)<c\le L_{j+1}(s)$。混合两个扰动构型的轨道分布，给上端节点的权重为 $(c-L_j(s))/(L_{j+1}(s)-L_j(s))$。每次混合的四阶矩都精确等于 $c$，期望计数趋于所述下界。若 $c>L_{d-1}(t)$，混合能量低于 $c$ 的扰动计数一轨道与坐标轴轨道，即可达到最小值。在闭计数小于 $d$ 时，上述不等式为严格不等式。 低阈值部分的精确子步骤如下。[低能量支撑与严格性](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_energy) · [节点间距](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.knot_spacing) · [相邻仿射支撑](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_adjacent_support) · [严格构型](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_strict_profile) · [扰动闭构型](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_closed_profile)。
 
-若 $u<t<1$，所有坐标不超过 $t$ 时的最大能量为 $M$。设有两个值严格介于零和 $t$，把较小的值转移给较大的值，直到较小者变为零或较大者达到 $t$。每次这样的转移都增加平方和。最终构型有 $K$ 个值为 $t$ 的坐标，余量为正时另加一个坐标。闭计数为零要求所有坐标严格小于 $t$，因此能量严格小于 $M$。对每次抽样均有 $\sum_i y_i^2\le M+(1-M)k$。混合均匀、上述极端或坐标轴构型，可以达到严格阈值下界。对闭阈值，用均匀构型和极端构型的凸组合逼近极端构型，再调整轨道分布的混合权重，使 $c$ 精确固定。排除构型上的严格不等式给出不能达到下界的区间。
+严格事件在相邻区间和末段均有精确带符号轨道见证。闭事件在 $L_j(t)<c\le L_{j+1}(t)$ 区间对任意正容差存在见证，使其尾概率与所述下界相差小于该容差；在 $c>L_{d-1}(t)$ 的末段存在精确见证。[严格相邻见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_adjacent_strict_orbits) · [严格末段见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_final_strict_orbits) · [闭相邻逼近](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_adjacent_closed_orbits) · [闭末段见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.low_final_closed_orbits)。
+
+若 $u<t<1$，所有坐标不超过 $t$ 时的最大能量为 $M$。设有两个值严格介于零和 $t$，把较小的值转移给较大的值，直到较小者变为零或较大者达到 $t$。每次这样的转移都增加平方和。最终构型有 $K$ 个值为 $t$ 的坐标，余量为正时另加一个坐标。闭计数为零要求所有坐标严格小于 $t$，因此能量严格小于 $M$。对每次抽样均有 $\sum_i y_i^2\le M+(1-M)k$。混合均匀、上述极端或坐标轴构型，可以达到严格阈值下界。对闭阈值，用均匀构型和极端构型的凸组合逼近极端构型，再调整轨道分布的混合权重，使 $c$ 精确固定。排除构型上的严格不等式给出不能达到下界的区间。 截断能量界及严格截断须区分：紧密构型达到 $M$，严格低于阈值的单纯形可以从下方逼近其能量。[截断能量与严格性](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.capped_energy) · [紧密构型](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.packed_cap_profile) · [截断能量小于一](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.cap_energy_lt_one) · [严格截断逼近](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.strict_cap_approximation)。
+
+高阈值严格下界由轨道混合达到；对闭事件，$c<M$ 时存在零见证，而 $M\le c\le1$ 时，对任意正容差，存在尾概率比所述下界高不到该容差的见证。[高阈值严格见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.high_strict_orbits) · [高阈值闭零见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.high_zero_closed_orbits) · [高阈值闭逼近](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.high_final_closed_orbits)。
+
+均值阈值公式以及端点情形同样有显式轨道见证。[均值严格见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.mean_strict_orbits) · [均值闭见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.mean_closed_orbits) · [均匀严格见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.uniform_strict_orbit) · [均匀闭见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.uniform_closed_orbit) · [坐标轴闭见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.axis_closed_orbit) · [终端见证](lean:D5/S3/Topology/Measures/SphericalFourthLowerTail.terminal_orbits)。
 :::
 
 若 $t=u$，均匀构型的严格计数为零，坐标轴构型的严格计数为一。取 $d=3$、$c=2/3$，给这两种构型的轨道分布各 $1/2$ 的权重。严格事件概率达到 $1/6$，而闭事件的最小概率为 $1/3$。可见在相同的四阶矩下，两种阈值约定可能具有不同的概率下端点。
