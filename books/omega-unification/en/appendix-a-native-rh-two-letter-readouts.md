@@ -421,3 +421,33 @@ It is strictly increasing in $r$. The corner-only coefficient is $-d^2/(4z_0)+r+
 When the corners control the minimum, each reinforcing type is necessary. With it removed, the other slope can decrease within the strict slack of the doubled row. When the doubled row is active, removing either transverse doubled type allows the two-corner crossing on that ray, whose reading is strictly smaller. Removing a reinforcing corner instead permits a fixed extra magnitude of the scaled minor coordinate beyond $d/2$, on the side of its deleted constraint, improving the doubled reading at order $s^4$. For the weaker slope choose $t=d/2+\epsilon$. For the stronger slope choose $t=-d/2-\epsilon$, with $0<\epsilon<J-3d/2$, so the retained corner offset at most $d$ still gives strict slack. The same address first occurrences yield the two prefixes on each strict side.
 
 The replay sets $K_s$ to $K_0\pm0.03$ directly through the exact transverse radii. At two positive spans it verifies the signed corner-minus-axis coefficient and exact balance equality with the stated address sets in all three conventions.
+
+## Three addresses are necessary on the axial plateau {#ou-rh-thin-native-primitive-axial-plateau-minimum}
+
+Keep the endpoints, signed clock $\kappa=0.04$, limiting tilt $\sigma_0$, and common detector roll of the [two-letter axial plateau](#ou-rh-thin-native-primitive-two-letter-alignment-prefix). In the strict plateau regimes certified there and in the [finer detachment layer](#ou-rh-thin-native-primitive-two-letter-axial-detachment), the first complete prefix remains 142. The minimum fixed address count is **three** for paired raw readout and for both forward orientations. The doubled coordinate addresses $\{13,22,142\}$ suffice.
+
+The three doubled coordinates have zero even part and give uniform control of the weighted Spin difference. A competing readout of order $s^2$, with $s=x_0^2$, forces a two-letter word by the [matched-length exclusions](#ou-rh-thin-native-primitive-two-letter-residual-boundary). Every two-letter path has zero native axial Spin. Thus these three addresses retain exactly the full plateau value $2z_c$, where $z_c$ is the positive target weighted axial coordinate. Any full-strength set must include a doubled axial type: the plateau witness and its balancing roll put all other gate types strictly below $2z_c$.
+
+### Six-letter signed witness
+
+In the [eight-gate ordering of the word search](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-seven-leg-minimum), use $(3,3,1,3,3,3)$. Let $u=(x,y,z)$ be its seed, $b_i=M_i u$ its cumulative spatial vertices, and $Q=|b_6-b_0|^2$. A chart on the leading clock conic is
+$$
+u=t(1,0,0)+(1/2,1,0)+q(7/6,4/3,1),\qquad q=-\sqrt{9+12t^2}.
+$$
+The outward length calculation isolates a simple root in $0.1004627735<t<0.1004627738$, with all edge norms nonzero. The leading clock quadrature has nonzero isolated-coordinate derivative. The two simple derivatives give an exact clock and length lift by the implicit function theorem for small spans. The normalized target length and clock equations of each strict plateau regime differ from their leading equations only in higher orders, so the same seed lifts on each regime. Its leading transverse radius lies between $0.01s$ and $0.03s$.
+
+For the axial sign, write each spherical vertex as $p_i=(w,r b_i)$, with $w^2=1-r^2|u|^2$ and $r=2x_0/\sqrt Q$. The rotation along the shortest edge from $p$ to $q$ is $I+2qp^T-(p+q)(p+q)^T/(1+p\cdot q)$. Include the direct return in the ordered product. Conjugating by $\operatorname{diag}(w,r,r,r)$ gives a rational matrix in $r^2$. Projecting its skew part on the oriented normal plane by the dual of $p_0\wedge p_6$ gives the weighted axial Spin. After extracting the common square-root factor and clearing the seven edge denominators, the coefficients at $(r^2)^0$ and $(r^2)^1$ vanish identically. The coefficient at $(r^2)^2$ is
+$$
+-128(x-y)(x^2-xy-xz+y^2-yz+z^2)(x^2+xy+xz-y^2-yz-z^2).
+$$
+Restoring the denominator and replacing $r^4$ by $16s^2/Q^2$ gives the native weighted axial coefficient
+$$
+-\frac{4(x-y)(x^2-xy-xz+y^2-yz+z^2)(x^2+xy+xz-y^2-yz-z^2)}{Q^{5/2}}.
+$$
+The root enclosure puts this coefficient in $(1.19,1.21)\,10^{-7}$. It has the target's signed axial orientation, so the exact doubled axial reading on the six-letter lift is strictly smaller than $2z_c$ for sufficiently short spans.
+
+### No one extra address recovers the full value
+
+The witness has a transverse gap of order $s$, whereas its axial gap is of order $s^2$. For any one extra row with a nonzero transverse component, choose the common detector roll to cancel that row's odd part. Its paired or forward readout is then the magnitude of its even part. For any unit gate factors $(a,L),(b,R)$ this even difference has magnitude at most $2(\|v_c\|^2+\|v_n\|^2)$, by $\|L\|\|R\|+|ab|\le1$ and the unit Spin identity. Its coefficient in units of $s^2$ is at most $2(1/4+0.03^2)=0.5018$, strictly below $2z_0$. If the extra row is purely axial of magnitude at most one, its odd contribution increases the bound by at most $z_0$, still strictly below $2z_0$ because $z_0=k/4>0.5018$. A second doubled axial row gives the same strictly smaller reading already obtained. Thus the doubled axial row with any one other address gives strictly less than the full plateau on a suitable roll of this exact six-letter lift. Three addresses are necessary.
+
+The replay checks the leading length root, the signed axial polynomial, and a finite exact clock and length lift. It verifies the strict two-address deficit with every possible second gate in all three readout conventions.
