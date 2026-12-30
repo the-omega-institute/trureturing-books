@@ -626,6 +626,33 @@ Thus from index two onward the deficit knots lie between $\eta/2$ and $3\eta/2$ 
 
 Let $T_{\rm per}$ be a period duration and $F$ the uniform-phase deficit. A constant path has error at least $u(H)>d_\ell$. A nonconstant path has a gate and its repeat, so $T_{\rm per}\ge\ell$. If $T_{\rm per}\le H$, then $F(T_{\rm per})=0$ while $u(T_{\rm per})\ge u(\ell)>d_\ell$ by the short-lag cusp for small $\ell$. If $H<T_{\rm per}<2H$, shifting the phase variable and exchanging the two vectors in their dot product gives $F(H)=F(T_{\rm per}-H)$. The error bound then gives $u(H)-u(T_{\rm per}-H)\le2d_\ell$. Concavity gives $u(H)-u(T_{\rm per}-H)\ge u'(H)(2H-T_{\rm per})$. This proves the duration bound, which also holds when $T_{\rm per}\ge2H$. On the effective grid it requires at least $2H/\ell-O_H(1)$ effective ticks. For a binary replay of this fixed edge with reduced $q_1=A/Q_1$, the period in effective ticks must also be a multiple of $2Q_1/\gcd(A,2)$, since the first-lag mismatch count $Pq_1$ is even.
 
+### Reconstructing the native clock from three-point laws {#sec-waist-native-clock-three-point-reconstruction}
+
+**ARGUED.** On the fixed edge, exact phase-resolved ordered three-point Gram distributions determine the normalized clock under the finite spectral conditions below. The equivalence consists of a cyclic change of coarse phase origin and independent exchanges of the two endpoint labels and the two midpoint labels. The conditions and the reconstruction hold for six actual shortest histories, each of known coarse period $p=2916$. [Fixed constructions and proof](https://github.com/the-omega-institute/trureturing-experiments/blob/8dc8583a34553123fa4657ca6cb2caf3a3b7988a/experiments/omega-waist-triple-period/calibrated-clock.md#reconstructing-the-signed-clock-from-ordered-gram-laws)
+
+The two endpoints have deficit $13/14$, the two possible crossing midpoints have deficit $4/7$, and each mixed pair has deficit $1/2$. At even tick $2i$ let the endpoint sign be $s_i\in\{1,-1\}$. At tick $2i+1$ there is a midpoint precisely when $c_i=1_{s_i\ne s_{i+1}}$, and otherwise the endpoint is held. Read an odd start followed by the endpoint positions at offsets $2a-1,2b-1$ modulo $2p$. The deficit to either endpoint detects the midpoint and the endpoint-pair deficit detects whether their signs agree. Thus the ordered Gram counts give
+$$
+F(a,b)=\sum_i c_i s_{i+a}s_{i+b}.
+$$
+Work over $\mathbb F_{58321}$ with primitive $p$-th root $r=69$. Trial division through $241$ verifies primality, and $r^p=1$ with $r^{p/2},r^{p/3}\ne1$ verifies the order. Put $S_k=\sum_i s_i r^{ki}$ and $C_k=\sum_i c_i r^{ki}$. Transforming the two lags yields
+$$
+B(k,l)=\sum_{a,b} F(a,b)r^{ka+lb}=S_kS_lC_{-k-l}.
+$$
+The identity follows by shifting the two lag sums by the start index. Every index below is cyclic modulo $p$. The conditions are that all $C_k$ are nonzero and that $I=\{k:S_k\ne0\}$ contains $1,2,3$ with no two consecutive residues excluded. The six clocks satisfy these conditions, including two for which $S_0=0$. Their spectral checks are included in the [exact replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8dc8583a34553123fa4657ca6cb2caf3a3b7988a/experiments/omega-waist-triple-period/calibration-replay.rs).
+
+For any competing word with the same data, $B(k,1)\ne0$ on $I$ forces $S'_k\ne0$. If $k\notin I$, then $k-1\in I$ and the nonzero $B(k-1,2)$ forces $C'_{-k-1}\ne0$. Now $B(k,1)=0$ forces $S'_k=0$, giving the same support. Set $U_i=S_{i+1}/S_1$ and $J=I-1$. For $i,j,i+j\in J$ the observed ratio is
+$$
+\frac{B(i+1,j+1)}{B(i+j+1,1)}=\frac{U_iU_j}{U_{i+j}}.
+$$
+The rival ratios $d_i=U'_i/U_i$ therefore satisfy $d_{i+j}=d_id_j$. The residues $0,1,2$ lie in $J$, so $d_0=1$ and $d_2=d_1^2$. Traversing $J$ cyclically by steps of one or two gives $d_i=d_1^i$ at each unwrapped index and $d_1^p=1$ on return. Hence $d_1=r^j$ for some $j$, which is a translation in the inverse transform. The undetermined common scale of the sign sequence is a global sign because its values lie in $\{1,-1\}$. The first three nonzero second-frequency slices suffice for this step. Provisionally set $U_1=1$, propagate the observed ratios, choose a root of the resulting wrap equation, and normalize the first recovered sign to one.
+
+The recovered word gives $c_i$. Let $m_a(i)$ indicate that the two odd vertices at offsets $i,i+a$ are different midpoints. Their deficit is $4/7$. Conditional on that pair, the third odd vertex is a midpoint exactly when its deficit to the first is either $0$ or $4/7$. The ordered counts give
+$$
+G_a(b)=\sum_i m_a(i)c_{i+b},\qquad
+\widehat G_a(k)=\widehat m_a(-k)C_k .
+$$
+Divide by $C_k$ and invert to obtain $m_a$. At a chosen reference crossing $i_0$, the bit $m_{j-i_0}(i_0)$ gives the midpoint label at every crossing $j$ relative to the reference. Holds are already determined. Both global label exchanges preserve all deficits, and each mapped crossing can be executed by one of its two factor orders. The replay recovers the normalized histories from the emitted integer states. The known period and geometry are inputs, and scalar tags are outside this normalized reconstruction.
+
 ### Quadratic periods and the integer launch norm {#sec-waist-finite-spacing-quadratic-periods}
 
 **ARGUED.** In the same short window, write $q_1=(u(\ell)+d_\ell)/D$ for the forced first mismatch of a fixed reversible edge of deficit $D\in(1/2,1)$. Every integer $P\ge C_Hm^2$ with $Pq_1/2\in\mathbb Z$ occurs as a period in effective ticks of a zero-gain path attaining $d_\ell$. If $q_1=A/Q_1$ is reduced, this gives a period of $O_H(Q_1+m^2)$ ticks. When $P_*=2Q_1/\gcd(A,2)\ge C_Hm^2$, the minimum period in this class is exactly $P_*$. Real launches admit a period of $O_H(m^2)$ ticks. For any attaining guarded integer trajectory with common squared launch norm $N$ and duration $T$, the stronger necessary bound is $NT=\Omega_H(\ell^{-1/3}/(\log(1/\ell))^{2/3})$. The latter applies at every gain.
