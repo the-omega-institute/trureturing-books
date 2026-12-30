@@ -297,3 +297,40 @@ Both signed non-real corners in each quadrant give the envelope coefficient $|C_
 If a doubled transverse axis is missing, choose a winning crossing with that axis larger, and move the roll toward it. The still-present active corner decreases. If a paired corner type is missing, use its quadrant and the winning value. If a forward sign is missing, choose the larger axis in that quadrant so that the remaining sign has negative even contribution. Either way the remaining corners are below the full optimum at the angle where the doubled coordinate equals the full optimum. This uses $|C_-|>d$ and the strictly negative contribution of the remaining sign in the forward case. A small move toward the diagonal then decreases the doubled-axis reading. Thus deleting any required type gives a strict loss, even with every other gate type present. The first addresses of the required types give the stated sizes and prefixes.
 
 The replay solves the exact length for $\eta=\eta_{\rm ax}+10$ at $x_0=2^{-9}$. In all three conventions it compares the selected and complete balances and checks strict loss after deletion of each required type. In particular the previous prefix misses the type whose first address ends the complete prefix.
+
+## Detachment from the axial plateau at the next scale {#ou-rh-thin-native-primitive-two-letter-axial-detachment}
+
+Keep $s=x_0^2$, $\kappa=0.04$, $\sigma_0$, and the common detector roll of the [two-letter alignment layer](#ou-rh-thin-native-primitive-two-letter-alignment-prefix). Put $d=\kappa/4$, $z_0=k/4$, $J=\sqrt{z_0^2-d^2}$ and $b=|w'(0)|$. At each small positive $s$ define $\lambda_{h=z}(s)$ as the maximum signed normalized length residual for a two-letter path with transverse gap $h$ at most its axial gap $z$, at the prescribed endpoints and exact clock. This is the local endpoint of the inversion-odd axial plateau. The raw plateau ends earlier, by
+$$
+\lambda_{\rm raw,ax}(s)-\lambda_{h=z}(s)
+=-2b z_0 s^3+o(s^3),\qquad 2b z_0=89.91537\ldots .
+$$
+More precisely, put $\lambda=\lambda_{h=z}(s)+\nu s^3$ at fixed $\nu$. For $\nu<-2b z_0$, the first exact full-strength prefix is **142** in all three raw conventions. If $-2b z_0<\nu<2b z_0$, the first exact prefixes are **446** for paired traces and **730** for either forward orientation.
+
+### Moving from the length residual to the transverse gap
+
+Near $h=z$, use the preferred physical mounting $u=-sU$ and the normalized imbalance $y$ of the alignment layer. The limiting $U$ at equality is $2J>0$. With $y$ near $y_0$, the derivative of $h/s^2$ with respect to $U$ tends to $J/(2z_0)$, by differentiating $\sqrt{d^2+U^2/4}$. The derivative of $\lambda$ with respect to $U$, divided by $s^2$, tends to $b$, by the slope $w'(0)$ of the length polynomial. The opposite mounting has strictly smaller length at the same $h$ near equality. For prescribed $h$ in this neighborhood solve for $U$ using its nonzero derivative, then maximize length in $y$. The maximizer is interior near $y_0$ and has negative second derivative after dividing the length correction by $s$, from the strict quadratic coefficient of $P_2$. Thus the maximized length has derivative with respect to $h$ tending to $2b z_0/J$. Its local inverse gives the least feasible gap, with
+$$
+\frac{h_{\min}-z}{s^3}\longrightarrow M=\frac{J}{2b z_0}\nu.
+$$
+The doubled transverse axes and four corner directions retain the [leading exclusions](#ou-rh-thin-native-primitive-two-letter-layer-prefix) of competing longer words at this readout scale. The optimized values can therefore be compared within the exact two-letter paths.
+
+### The two corner slopes near a transverse axis
+
+For a fixed exact mounting with $(h-z)/s^3\to M'$, the leading readout at scale $s^2$ is smallest on a transverse coordinate axis. The two corner directions that share its major transverse sign and axial sign force a near-optimal roll to have minor coordinate of order $s^3$. Measure this signed minor coordinate by $t s^3$. Then the doubled axial and larger doubled transverse rows have readouts $2z$ and $2z+2M's^3+o(s^3)$. Relative to $2z$, each leading opposing corner has odd coefficient $M'\pm t$ in units of $s^3$.
+
+At the axis, the difference has equal leading major transverse and axial magnitudes $z_0$ in units of $s^2$. The common leading Spin has transverse projections $d/(2z_0)$ and $\pm J/(2z_0)$ in units of $s$. The [interior corner formula](#ou-rh-thin-native-primitive-two-letter-post-axial-prefix) at $a=c=1$ gives the non-real signed magnitudes $J-d/2$ and $J+d/2$ on the two opposite slopes. Real-factor corners have even magnitude $d$. The same gate table gives a magnitude $d/2$ for the matching mixed rows of slope zero. In detail, at first order in the two projections the even coefficient for factor numerators $(a,L),(b,R)$ is
+$$
+\frac{-ab d+(L\cdot V)(R\cdot D)+(L\cdot D)(R\cdot V)}8,
+$$
+where $V$ is the common leading vector divided by $s$ and $D$ is the leading difference divided by $s^2$. Evaluating the three slope classes gives the stated bounds. Across the four axis rays, for each ambient and mounting orientation, the two reinforcing slopes in each ray exhaust the eight signed non-real corner types. With pairing they exhaust the four unsigned types.
+
+Balancing the two opposite slopes gives their common correction $M'+J$. The mixed rows have slack since $J>d/2$. The leading correction to the optimized full raw readout is consequently $\max(0,2M',M'+J)$. It is nondecreasing in the feasible gap and strictly increasing through $-J<M'<J$, so the least feasible mounting gives $\max(0,2M,M+J)$. This proves the shift of the plateau relative to $h=z$.
+
+### Exact prefixes on the two strict intervals
+
+For $M<-J$, an exact mounting near the least feasible $h$ with the balanced minor coordinate puts every gate except the doubled axial row strictly below $2z$. This row is present first at 142 and gives $2z$ for every two-letter path at any common roll. Thus 142 is complete and every earlier prefix is strictly weaker on the same mounting and roll.
+
+For $-J<M<J$, both doubled rows have strict slack at order $s^3$ at the corner intersection. The two reinforcing corner functions have opposite nonzero angular derivatives. Their nearby exact intersection gives the exact optimum in an axis chart. These comparisons hold uniformly near $M$, so optimizing the matched paths preserves the conclusion. Including all the non-real corner types and both doubled transverse axes retains the full optimum. If a required corner type is missing, choose the ray where it reinforces one slope and shift slightly to decrease the other active slope. All remaining rows have strict slack there. This reduces the value even in the full table with only the missing type removed. The [address table](#ou-rh-thin-native-primitive-two-letter-layer-prefix) therefore gives the same first occurrence thresholds 446 and 730 on the detached interval.
+
+The replay evaluates the gate coefficients as exact rational pairs in $d,J$. It constructs clock-exact mountings just below and above $M'=-J$ at two spans by setting the transverse gap directly. It checks the length displacement from the $h=z$ mounting, the two-corner balance, exact prefix equality, and the previous-prefix deficit in all three conventions.
