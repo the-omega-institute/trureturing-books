@@ -334,3 +334,36 @@ For $M<-J$, an exact mounting near the least feasible $h$ with the balanced mino
 For $-J<M<J$, both doubled rows have strict slack at order $s^3$ at the corner intersection. The two reinforcing corner functions have opposite nonzero angular derivatives. Their nearby exact intersection gives the exact optimum in an axis chart. These comparisons hold uniformly near $M$, so optimizing the matched paths preserves the conclusion. Including all the non-real corner types and both doubled transverse axes retains the full optimum. If a required corner type is missing, choose the ray where it reinforces one slope and shift slightly to decrease the other active slope. All remaining rows have strict slack there. This reduces the value even in the full table with only the missing type removed. The [address table](#ou-rh-thin-native-primitive-two-letter-layer-prefix) therefore gives the same first occurrence thresholds 446 and 730 on the detached interval.
 
 The replay evaluates the gate coefficients as exact rational pairs in $d,J$. It constructs clock-exact mountings just below and above $M'=-J$ at two spans by setting the transverse gap directly. It checks the length displacement from the $h=z$ mounting, the two-corner balance, exact prefix equality, and the previous-prefix deficit in all three conventions.
+
+## Minimum address counts on the two sides of the corner balance {#ou-rh-thin-native-primitive-two-letter-detachment-address-count}
+
+Use the [detachment layer](#ou-rh-thin-native-primitive-two-letter-axial-detachment) with $s=x_0^2$, $d=\kappa/4$, $z_0=k/4$, $J=\sqrt{z_0^2-d^2}$, and $b=|w'(0)|$. Set $\lambda=\lambda_{h=z}(s)+\nu s^3$ at fixed $\nu>-2bz_0$, where $\lambda_{h=z}(s)$ is the normalized length residual at the odd axial endpoint. Thus $(h_{\min}-z)/s^3\to M=J\nu/(2bz_0)$. The first complete-strength prefixes and minimum address counts for sufficiently small positive $s$ are
+
+| Length coefficient | Paired prefix | Forward prefix, either orientation | Minimum paired addresses | Minimum forward addresses |
+| --- | ---: | ---: | ---: | ---: |
+| $-2bz_0<\nu<2bz_0$ | 446 | 730 | 4 | 8 |
+| $\nu>2bz_0$ | 446 | 730 | 6 | 10 |
+
+The four-address set is $\{48,82,88,446\}$ and the eight-address set is $\{48,56,82,88,286,287,446,730\}$. In the second interval add the doubled transverse addresses 13 and 22 to each set.
+
+### The four or eight corners suffice in the first interval
+
+The four projective corner rows give the $\ell^1$ norm of the weighted Spin difference: for coordinates $(X,Y,Z)$, the maximum over the four rows modulo overall sign is $|X|+|Y|+|Z|$. A paired readout includes each odd magnitude. In the eight-address forward set the two addresses for each projective row have the same oriented odd term $A$ and opposite even terms $B,-B$ by the [exact signature identity](#ou-rh-thin-native-primitive-two-letter-layer-prefix). Their maximum $\max(|A+B|,|A-B|)$ also bounds $|A|$. Consequently any path with a selected readout $O(s^2)$ has weighted Spin difference $O(s^2)$. The [uniform primitive near-identity estimate](appendix-a-native-rh-clock-lifts.md#ou-rh-thin-native-primitive-prime-panel) bounds each complete-table even term by $O(s^2)$, and each complete-table odd term is at most twice the corner odd norm. The full readout on the same path and roll is therefore $O(s^2)$. The existing [leading longer-word exclusion](#ou-rh-thin-native-primitive-two-letter-residual-boundary) applies, so the four or eight corners already force a two-letter path at this scale.
+
+On each near-axis branch, the two reinforcing corner slopes among the selected addresses give the exact local optimum as in the [detachment calculation](#ou-rh-thin-native-primitive-two-letter-axial-detachment). For $-J<M<J$ all other rows have strict slack at their crossing. Thus the selected sets already give the full optimum over rolls, and both classes of minimizing paths have scaled gap tending to $M$. Removing a corner type allows a strict decrease in a branch where that type reinforces one slope. All four unsigned or all eight signed types occur among the reinforcing rows across the four axis rays. The sets therefore attain the minimum cardinalities even after allowing exact-path optimization.
+
+### The second interval restores the doubled transverse rows
+
+Fix an exact two-letter mounting with $(h-z)/s^3\to M'>J$. Use a near-axis branch and orient the signed minor coordinate $t s^3$ so that the weaker even correction $J-d/2$ belongs to the increasing slope. Relative to $2z$, the limiting scaled corner readouts are then $M'+t+J-d/2$ and $M'-t+J+d/2$. For both to stay within $2h+o(s^3)$, the limit of $t$ must belong to
+$$
+J+d/2-M'\ \le t\le\ M'-J+d/2.
+$$
+The upper endpoint $T=M'-J+d/2$ has strictly larger absolute value than the lower endpoint. The exact larger doubled reading is $2\sqrt{h^2-t^2s^6}$, or $2h-t^2s^4/z_0+o(s^4)$. Thus the roll minimum is near $t=T$ and its value is
+$$
+2h-\frac{(M'-J+d/2)^2}{z_0}s^4+o(s^4).
+$$
+At the upper endpoint the weaker corner is the only other active row. The larger doubled reading decreases there with increasing $t$, while that corner increases. Their unique nearby exact crossing gives the minimum on the branch. Angular positions away from the axes have a leading excess, positions with $t$ outside the limiting interval have a corner excess at order $s^3$, and the lower endpoint has a strictly smaller roll gain at order $s^4$. This comparison and the crossing persist uniformly near fixed $M'>J$. The complete table and the sets augmented by the two transverse axes have the same active functions on each branch. Both path optimizations approach the same scaled gap $M$ because the leading correction $2M$ is strictly increasing in $M$. Thus the fixed-mounting equalities give equality over exact paths.
+
+If a doubled transverse row is absent, choose its axis ray and balance the two corners at $t=d/2$. Their correction is $M'+J<2M'$. If a type reinforcing the weaker slope is absent, using $t=T+\epsilon$ with small fixed $\epsilon>0$ decreases the doubled-axis reading by a strict additional amount of order $s^4$. If a type reinforcing the stronger slope is absent, use $t=-T-\epsilon$. The retained corner on that slope has even correction at most $d$, so its total correction is at most $2M'-J+3d/2+\epsilon<2M'$. The opposite slope also has strict slack at this roll. The doubled-axis reading again decreases by order $s^4$. Each reinforcing type occurs on one of these rays. The losses persist uniformly near $M$ and establish necessity of both transverse axes and each required corner type.
+
+The replay uses exact-clock witnesses with $M'=0$ and $M'=J+0.1$ at $x_0=2^{-9}$. It compares the selected and full balances, checks loss when deleting each required type, and verifies the normalized doubled-axis roll gain in all three conventions.
