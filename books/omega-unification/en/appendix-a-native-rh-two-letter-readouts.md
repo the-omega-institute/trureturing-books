@@ -502,3 +502,35 @@ $$
 At the exact lower threshold the three doubled coordinates give the full radius $2z$. At this same mounting, deleting the axial type and a reinforcing corner type permits a roll that decreases the remaining active corner; both transverse doubled rows have strict slack. Every prefix before 142 has both omissions. A set of at most two addresses without an axial doubled row misses a reinforcing corner as well, and cannot give the full value. A two-address set containing that row fails by the [signed six-letter witness](#ou-rh-thin-native-primitive-axial-plateau-minimum), whose exact lift applies at the equality because the leading clock and length equations are the same. The first prefix is therefore 142 at the exact lower threshold, and the minimum cardinality there is three. Immediately above it the corner types give the 446 and 730 prefixes with counts four and eight.
 
 The replay solves the exact corner stationarity with each axis equality, then solves the stationary condition for a neighboring length on either side. It checks the closed angle against direct gate readout and checks equality of the selected and complete gate tables in all three raw conventions. At the axial equality it also verifies a strict deficit of prefix 141.
+
+## Exact near-axis switches for signed clock residuals {#ou-rh-thin-native-primitive-two-letter-signed-clock-switches}
+
+Keep the symmetric RH endpoints and the limiting height tilt $\sigma_0$. Let the signed logarithmic clock residual be $\kappa s^2$, with $s=x_0^2$, and put $d=\kappa/4$, $z_0=k/4$, $J=\sqrt{z_0^2-d^2}$. The [two exact length switches](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality) persist at each fixed signed clock in the interval
+$$
+|\kappa|<\frac{8z_0}{\sqrt{13}},\qquad\text{equivalently } J>3|d|/2.
+$$
+This includes the centered clock $\kappa=0$. The claims here concern the near-axis detachment layer, where $h-z=O(s^3)$ for the transverse and axial gaps of the weighted Spin difference. Let $\lambda_{h=z}(s;\kappa)$ be the local largest normalized length residual for which the exact clock can be matched with $h\le z$. The lower and upper thresholds satisfy
+$$
+\lambda_L(s;\kappa)=\lambda_{h=z}(s;\kappa)-2b z_0s^3+o(s^3),
+\qquad
+\lambda_T(s;\kappa)=\lambda_{h=z}(s;\kappa)+2b z_0s^3+o(s^3),
+$$
+where $b=|w'(0)|$ is independent of $\kappa$. The interval between the switches therefore has limiting width $4bz_0$ in $s^3$ units. The minimum counts and prefixes in this layer are
+
+| Length regime | Paired prefix | Forward prefix, either orientation | Minimum paired addresses | Minimum forward addresses |
+| --- | ---: | ---: | ---: | ---: |
+| $\lambda\le\lambda_L$ | 142 | 142 | 3 | 3 |
+| $\lambda_L<\lambda\le\lambda_T$ | 446 | 730 | 4 | 8 |
+| $\lambda>\lambda_T$ | 446 | 730 | 6 | 10 |
+
+### Why the clock sign leaves the threshold structure intact
+
+The [quadratic length model](#ou-rh-thin-native-primitive-two-letter-finite-boundary) has a strictly negative imbalance-square coefficient and a negative preferred-mounting slope $w'(0)$ independent of the clock. This gives the same local exact length chart at all fixed $\kappa$ in the displayed range. The two weighted transverse radii have difference $d s^2+O(s^3)$ with its sign retained. In the near-axis layer the physical mounting magnitude in units of $s$ tends to $2J$. Thus the derivative of normalized length with respect to the exact transverse gap still tends to $2bz_0/J>0$. The leading longer-word exclusion is unchanged by the signed $O(s^2)$ clock correction.
+
+At a chosen axis ray orient the minor coordinate so that the common leading transverse perpendicular component is negative. On the two opposing slopes, the non-real even coefficients before the gate sign are $d/2-J$ and $d/2+J$. Both are separated in absolute magnitude from the real-corner bound $|d|$ by $J>3|d|/2$. The matching mixed row has even magnitude $|d|/2$. The two reinforced slopes and their exact signatures therefore give the same corner envelope construction for either sign. Their mean correction in $s^3$ units is $J$ at $h=z$. At the exact corner crossing the angle divided by $s$ tends to the signed value $d/(2z_0)$. Changing the sign of the clock interchanges the weaker and stronger slopes. When $d=0$, the first tilt of the roll vanishes, and both slopes still have nonzero crossing derivatives. The exact corner angle formula applies without a division by $d$.
+
+The corner minimizer has the same nondegenerate imbalance equation as before. The lower switching function is its corner radius minus $2z$; the upper switching function is the doubled transverse reading minus the corner radius at that minimizer. Their length derivatives have the same strict positive limit $J/(2bz_0)$, including at $d=0$. The leading opposite-slope balance gives the two distinct offsets of the thresholds. At the upper threshold, the expansion of the exact corner mean depends on the signed tilt only through products of two signed factors. The selector threshold $-5d^2/(8z_0)$ therefore stays valid across the clock sign.
+
+At and below the lower switch the three doubled coordinates suffice. The [six-letter lower-count witness](#ou-rh-thin-native-primitive-axial-plateau-minimum) keeps its positive axial coefficient because its leading seed and clock conic are independent of the signed higher-order clock residual. It excludes two addresses even at the lower equality when a doubled axial type is present. Without that type, any two addresses omit a reinforcing corner and can be decreased on a ray of the two-letter witness. Between the switches, including the upper equality, the corner-only optimizer reaches the full value, and the eight signed reinforcing types remain necessary across all rays. Above the upper switch, deleting a transverse axis attains the strictly smaller corner optimum on its ray. If a corner type is missing, move beyond $|d|/2$ in the minor coordinate toward its deleted constraint; the surviving same-slope even coefficient is at most $|d|$ and $J>3|d|/2$ gives strict slack. This proves the counts, including the case where the leading outward roll gains have the same magnitude for $d=0$.
+
+The replay solves the exact stationary lower and upper switches at $\kappa=-0.4$ and $\kappa=0.4$ at a positive span, then checks the complete and selected gate readouts in the three conventions and the measured width of the interval.
