@@ -591,3 +591,37 @@ In a sufficiently small neighborhood of the transverse transition, the exact opt
 The eight corner types comprise the four required real types and the four required non-real types. The ten-address set adds the transverse axes 13 and 22. The six-address set uses only the four real types and those axes. Necessity of the real types follows by choosing a ray where the missing type gives the weak slope. Its replacement has strictly smaller even coefficient, so one can lower the remaining active constraints on that ray. When the full value is strictly larger than the corner minimum, deleting either transverse axis permits the corner optimum on the corresponding ray, so both axes are necessary. When the full value is strictly larger than the real-panel minimum, deleting a non-real type permits the real-panel optimum on a ray where that type controls the strong slope. The surviving weak slope on that ray is already real. This gives the strict deficit throughout the intervening interval and at $\lambda_C$, because $\lambda_C<\lambda_R$. On the strictly shorter side of $\lambda_C$, the same non-real type is necessary by the strict doubled-axis slack at the corner crossing. All these deletions preserve the exact mounting and path constraints.
 
 The replay evaluates the gate catalogue, solves the two exact stationary threshold equations at $\kappa=2.2$, and checks both corner and real-plus-axis sets against complete readout at both crossings. It compares the measured length split with its $s^7$ coefficient.
+
+## Exact readout switches in the real corner regime {#ou-rh-thin-native-primitive-two-letter-real-clock-switches}
+
+Use the symmetric RH endpoints and limiting height tilt $\sigma_0$. Put $s=x_0^2$, $d=\kappa/4$, $D=|d|$, $z_0=k/4$ and $J=\sqrt{z_0^2-d^2}$. The real corner regime is $0<J<D/2$, or $8z_0/\sqrt5<|\kappa|<4z_0$. In this regime both slopes near a transverse axis are controlled by real-factor corners. Consequently the first complete positive-zero prefix can decrease when the exact length passes the axial plateau endpoint.
+
+Let $\lambda_{h=z}(s)$ denote the local maximum of normalized signed length with exact clock and $h\le z$. There are two exact thresholds in the near-axis layer, with
+$$
+\lambda_L(s)=\lambda_{h=z}(s)-\frac{2b z_0D}{J}s^3+o(s^3),\qquad
+\lambda_T(s)=\lambda_{h=z}(s)+\frac{2b z_0D}{J}s^3+o(s^3),
+$$
+where $b=|w'(0)|$. In the forward columns, same and opposite sign compare the ambient orientation with the sign of $d$.
+
+| Length regime | Paired prefix | Same-sign forward prefix | Opposite-sign forward prefix | Minimum addresses in each convention |
+| --- | ---: | ---: | ---: | ---: |
+| $\lambda<\lambda_L$ | 142 | 142 | 142 | 3 |
+| $\lambda=\lambda_L$ | 19 | 118 | 59 | 3 |
+| $\lambda_L<\lambda\le\lambda_T$ | 19 | 118 | 59 | 4 |
+| $\lambda>\lambda_T$ | 22 | 118 | 59 | 6 |
+
+These comparisons are local to the detachment layer. The four paired real corners occur at $\{5,12,18,19\}$, the same-sign forward real corners at $\{12,18,79,118\}$, and the opposite-sign forward real corners at $\{5,19,20,59\}$. The six-address sets add 13 and 22. The three-address set is $\{13,22,142\}$.
+
+### Real corners and the length constraint
+
+The [near-axis gate coefficients](#ou-rh-thin-native-primitive-two-letter-axial-detachment) give real even magnitude $D$ in units of $s^3$, while the largest non-real magnitude is $J+D/2<D$. Both real signs are present for every projective row in the complete table. The [exact gate catalogue](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches) gives the first real addresses above. At a near-axis mounting put $q=z+|\tau|$, using the scalar-square gap $\tau$. In an octant the real envelope is $h(\cos\theta+\sin\theta)+q$, and the corner-only minimum is $C=h+q$ on the axis. The other gates have strict slack near the relevant balances, except the axial doubled row $2z$ and the larger transverse doubled coordinate $2h\cos\theta$. The full optimum is thus $2z$ if $C\le2z$; it is $C$ if $q\ge h$ and $C\ge2z$; otherwise balancing a real corner with the larger doubled row gives $q+\sqrt{2h^2-q^2}$.
+
+At fixed length the unique corner-optimal mounting $y_C$ follows from the nondegenerate path chart in the [exact threshold argument](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). The lower switch is $C(y_C)=2z$ and the upper switch is $2h(y_C)=C(y_C)$. The two length derivatives are positive, with limit $J/(2bz_0)$. The fixed-mounting crossings occur at $(h-z)/s^3\to -D$ and $D$. Converting the gap to length yields the two threshold coefficients. At equality in the upper switch the real corners alone attain the full value; beyond it the same real-corner set augmented by both transverse axes reproduces the fixed-mounting optimum. The leading longer-word exclusion from the real corners is the same $\ell^1$ bound as for the non-real four-type set.
+
+### What changes at the two equalities
+
+Below the lower switch the corner-optimal axis roll puts all other types strictly below $2z$. Thus only a prefix containing the axial doubled type can be complete, and 142 is first. At the lower equality the four real corners reach exactly $2z$ without that type. Any earlier prefix than the last required real address misses a real type and has no axial doubled row. On a ray where the missing type gives one of the two slopes, move slightly toward that slope to decrease the surviving corner; all other constraints are strictly below $2z$. Thus the four-corner prefix is already first at the equality, while the three doubled coordinate addresses still give the minimum cardinality. The [six-letter obstruction](#ou-rh-thin-native-primitive-axial-plateau-minimum) excludes two addresses containing the axial type, and the same missing-corner roll excludes two addresses without it.
+
+Between the thresholds and at the upper equality, all four real types are necessary. Removing a type allows the other slope to decrease on an axis ray. At the upper equality the larger doubled row also decreases on that move. Above the upper threshold the full optimum is strictly larger than the corner-only optimum at its stationary mounting, so omitting either transverse axis permits a strict decrease on that ray. Omitting a real corner on an interior real-balance ray likewise lets the angle increase and the doubled row decrease; the non-real replacement has strict slack. This proves all four counts. In particular the paired prefix increases from 19 to 22 at the upper transition, while the two forward prefixes already contain both transverse doubled axes.
+
+The replay solves the two exact stationary switch equations at $\kappa=-2.8$ and compares the full gate readout to the selected real-corner addresses. It verifies the previous-prefix deficit at the axial equality and compares the measured switch separation to its leading coefficient.
