@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3a5b640893dbffc0e4d843ba25c868fb60a22e61",
-  "pinned_at": "2026-12-29T23:15:48Z",
+  "pinned_at": "2026-12-30T00:01:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1585,6 +1585,71 @@
       "statement_id": "sha256:daf58814a15d6833dc82f94f13c239a175b15daf0bd99af0f9e3aaa59b200595",
       "line": 130,
       "signature": "theorem terminal_run (Γ : List Ty) (t : Term) : Correct Γ t (observe Γ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKValueCodec.bitDecode_exact": {
+      "module": "D5/S0/Rewriting/TypedSKValueCodec",
+      "name": "D5.S0.Rewriting.TypedSKValueCodec.bitDecode_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:d71f4841c014230c64a5193e40b36061376851f4e6176027aad8dfd7d3ac0080",
+      "line": 86,
+      "signature": "theorem bitDecode_exact (code : Nat) (bits : Bits) : bitDecode code = some bits ↔ code = bitCode bits",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKValueCodec.input_codec_primrec": {
+      "module": "D5/S0/Rewriting/TypedSKValueCodec",
+      "name": "D5.S0.Rewriting.TypedSKValueCodec.input_codec_primrec",
+      "kind": "theorem",
+      "statement_id": "sha256:d71f4841c014230c64a5193e40b36061376851f4e6176027aad8dfd7d3ac0080",
+      "line": 246,
+      "signature": "theorem input_codec_primrec : Primrec packInput ∧ Primrec unpackInput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKValueCodec.run_codec_primrec": {
+      "module": "D5/S0/Rewriting/TypedSKValueCodec",
+      "name": "D5.S0.Rewriting.TypedSKValueCodec.run_codec_primrec",
+      "kind": "theorem",
+      "statement_id": "sha256:d71f4841c014230c64a5193e40b36061376851f4e6176027aad8dfd7d3ac0080",
+      "line": 328,
+      "signature": "theorem run_codec_primrec : Primrec packRun ∧ Primrec unpackRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKValueCodec.unpackInput_exact": {
+      "module": "D5/S0/Rewriting/TypedSKValueCodec",
+      "name": "D5.S0.Rewriting.TypedSKValueCodec.unpackInput_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:d71f4841c014230c64a5193e40b36061376851f4e6176027aad8dfd7d3ac0080",
+      "line": 110,
+      "signature": "theorem unpackInput_exact (code : Nat) (input : Bits × Nat) : unpackInput code = some input ↔ code = packInput input",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKValueCodec.unpackRun_exact": {
+      "module": "D5/S0/Rewriting/TypedSKValueCodec",
+      "name": "D5.S0.Rewriting.TypedSKValueCodec.unpackRun_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:d71f4841c014230c64a5193e40b36061376851f4e6176027aad8dfd7d3ac0080",
+      "line": 185,
+      "signature": "theorem unpackRun_exact (code : Nat) (result : RunResult) : unpackRun code = some result ↔ code = packRun result",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
