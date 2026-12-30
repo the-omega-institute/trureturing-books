@@ -131,6 +131,16 @@ Together with the radius-five example, this makes six the least natural uniform 
 
 The proof checks $7\to11$ directly for each surviving price profile. On each progression $9,13,\ldots,273$ and $11,15,\ldots,275$, the endpoint checks certify a common bound attaining the real optimum and a common residue layer attaining the grid optimum. They also rule out the next grid score in each layer and check that the optima grow by the same amount per step, with integer grid increments. Affine interpolation then gives a constant floor gap along each progression. The finite-window criterion extends the comparisons to all the required odd radii.
 
+## A lower bound for the cutoff in even dimension
+
+::: {.theorem #thm-s22-even-axis-cutoff-lower title="The even-axis cutoff is at least twice the axis count minus six" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound.physical_cutoff_lower_bound"}
+Let the bilateral axis count be $k=t+4$, where $t\geq 2$ is even. If a natural number $c$ is a uniform cutoff, then $c\geq 2t+2=2k-6$. The cutoff applies to every reachable distance $D\geq k$ and every complete listing of an exact cover in which a designated membership pattern varies and every other pattern changes at most twice. At each odd radius $r\geq c$, the physical floor gaps at $r$ and $r+4$ agree at their respective least attainable ticks, provided both ticks exist.
+:::
+
+Place $t$ axes in a block with a shared membership pattern and keep four axes separate. The five rows contain axes $0,1$, axes $0,2$, axes $1,2,3$, axes $0,3$, and axis $0$ with the full block, in that order. The third and fifth rows are complements, so their scores always sum to zero. The floor gap is one at radius $2t+1$ and zero at radius $2t+5$. The earlier gap comes from grid parity. The three separate labels other than that of axis $0$ are odd, while the block total is even. If every row score were nonnegative, the label of axis $0$ would have to be at least $2t+3$, beyond the earlier radius.
+
+On eight axes, take weights $(11,5,5,5,1,1,1,1)$ and quota $15$. At radius nine the real optimum is zero and the grid optimum is $-2$. At radius thirteen the weights are admissible grid labels and both optima are zero. The uniform cutoff on eight axes is therefore at least ten. Whether ten suffices remains open.
+
 ## Two exceptional membership patterns
 
 For a fixed complete nonempty row order with two distinct designated occupied patterns and at most two changes in every other pattern, the [radius classification](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionRadiusClass.gap_period) gives the gap radii as the positive odd multiples of the first such radius, when a gap exists. The [first-radius theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedTwoExceptionFirstRadius.gap_iff_odd_half_radius_and_gap_at_two) shows that this first radius is two. For a gap at radius $2h$, pairing tight rows across half the cumulative weight forces the even real optimum to be divisible by $2h$. If the cover has a two-point gap at radius two, its positive even gap radii are therefore exactly $2,6,10,\ldots$.
