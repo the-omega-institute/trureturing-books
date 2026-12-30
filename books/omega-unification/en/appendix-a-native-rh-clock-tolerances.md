@@ -74,3 +74,55 @@ For every positive budget, a limiting optimum on its boundary is approached by t
 ### Primitive gate words
 
 For a fixed $d<k$, all exact-clock primitive competitors satisfying the length budget have relative registered angle and full-panel radius at least a positive multiple of $t^2$. Otherwise their leading Spin would match, forcing two letters. The upper bound on the length of every such two-letter path is the balanced long-leg length plus $o(\beta)$, while the continuous repair adds $(\mu k+o(1))\beta$. The gap contradicts $d<k$. For $d>k$, the balanced two-letter lift lies within budget and gives the sharp angle coefficient $k/2$, and the exact primitive full-panel radius remains $2|Z_c|$. These strict comparisons leave the finite-span behavior at the critical tolerance $d=k$ dependent on the next terms of the actual profile.
+
+## Clock and length discrepancies at full Spin agreement {#ou-rh-thin-native-spin-clock-time-gap}
+
+Keep the signed endpoints of the explicit thin RH profile. Let $t=x_0$ be half the direct chord, $\beta\sim t^3$ the source middle angle, $c=1-2t^2$ the direct overlap, and $k=k(2/3)$ the continuous middle stretch. Allow a native three-arc route with positive acute legs sampled from any signed word orbit. Write $p_i$ for its three overlaps, $L_n,L_c$ for the native and continuous body lengths, $R=6+4\sqrt2$, $\mu=1/\sqrt2-1/2$, $Q=\sqrt{R+1}$ and $q=(R-1)/Q$. The continuous repair has exact overlap product $c$. Assume the native clock differs from it by $p_1p_2p_3-c=o(t^2)$ and the full registered relative tangent angle is $o(t\beta)$. Then the list below gives all possible subsequential limits of the joint discrepancies
+$$
+\left(\frac{p_1p_2p_3-c}{t\beta},\ \frac{L_n-L_c}{\mu\beta}\right).
+$$
+Each row is attainable with exact signed Spin equality after an endpoint-preserving registration. The middle rows use the same two configurations as the clock-constrained calculation. Outer configurations include reversal.
+
+| Configuration | Clock discrepancy | Length discrepancy |
+|---|---:|---:|
+| First middle, $b=k$ | $2(1-k)$ | $\sqrt{k^2+R(k-1)^2}-k+Q(k-1)$ |
+| First middle, $b=-k$ | $2(1+k)$ | $\sqrt{k^2+R(k+1)^2}-k-Q(k+1)$ |
+| Second middle | $2$ | $\sqrt{k^2+R}-k-Q$ |
+| First outer | $1$ | $\sqrt{k^2+1/4}-k-1/Q$ |
+| Second outer | $2$ | $\sqrt{k^2+1}-k-2/Q$ |
+
+The first outer configuration minimizes both absolute discrepancies. In particular, full Spin agreement requires an overlap-product discrepancy of at least $(1+o(1))t\beta$. Its sharp least absolute body-length discrepancy is $(0.2391426796\ldots+o(1))\mu\beta$. At constant induced body speed and a common fixed arrival, exact proper-time equality and full Spin agreement to $o(t\beta)$ together require a clock change already at order $t^2$. Here the lower-order exclusion concerns near-clock-matching three-arc native paths.
+
+### Reduction without an exact product constraint
+
+The approximate clock forces every leg to have angle $O(t)$ and gives the same leading sum of squared chords. The leading registered transport still gives the coplanarity and area equations of the finite classification. If the sampled path repeats a nonadjacent vertex, its two intervening arcs backtrack, so the closed return is the identity. Those repeats are excluded by the continuous nonzero leading Spin. A cyclic subgroup gives at most three vertices. In a nonrepeating Klein four word the middle overlap equals the direct overlap, and the approximate clock would force both outer angles to be $o(t)$. Its leading Spin would also vanish. Thus the same tetrahedral reduction applies, and the projective leading-area calculation leaves the two middle-collapse and the two outer-collapse charts. Reversal gives the corresponding last-leg charts and preserves full relative angle and total body length.
+
+Write $x\sim t$, $\delta^2=y^2+z^2=o(t^2)$ in those charts, and denote by $M$ four times the transverse Spin radius. Let $M_0$ be the balanced reference triangle value at the same endpoints. The continuous repair has $M_c-M_0=t\beta+o(t\beta)$ and axial magnitude $(k/4+o(1))t\beta$. Without using the exact clock, the chart expansions for $M-M_0$ are
+$$
+2t(y-z)+o(t\delta),\qquad 2ty+o(t\delta),\qquad
+-4tz+o(t\delta),\qquad -2tz+o(t\delta),
+$$
+respectively. For the middle charts, the midpoint radius is $t-z+O(\delta^2/t)$ or $t+O(\delta^2/t)$ and the longitudinal middle vector is $2y+o(\delta)$. The longitudinal midpoint differs from half the direct tangent length by $O(\delta+t^3)$, so its product with the middle vector contributes $o(t\delta)$. The two outer-chart expansions have already been obtained from the two fan triangles. In all four cases the large fan's positive denominator differs from the reference denominator by $O(t\delta+\delta^2)$, and the small fan vector is $O(t\delta)$. This makes the denominator and quaternion product corrections negligible in the difference at the displayed scale.
+
+In the middle charts the exact axial determinant imposes $|z-y^2/x|=O(\beta)$ or $|z|=O(\beta)$. If $\delta/\beta$ were unbounded, either condition would force $z=o(\delta)$, so the transverse discrepancy would have order $t\delta$ by the displayed expansions. In the outer charts the axial determinant imposes $y=O(\beta+z^2/x)$, which would give $y=o(\delta)$ when $\delta/\beta$ is unbounded and yield the same contradiction. Hence $\delta=O(\beta)$ everywhere. Set $a=2y/\beta$ and $b=-2z/\beta$. The transverse and axial equalities give
+$$
+(a,b)=(1-b,b),\ |b|=k;qquad
+(a,b)=(1,\pm k);qquad
+(a,b)=(\pm k,1/2);qquad
+(a,b)=(\pm k,1)
+$$
+as the respective limits. The signed axial value fixes one of the signs in a given oriented frame. If the frame orientation is reversed in the endpoint registration, the corresponding axial sign reverses, so the table records both middle possibilities and the outer values shared by both signs.
+
+The two exact endpoint equations leave $a,b$ as independent scaled seed variables. In each chart the scaled transverse and signed axial formulas have a nonsingular limiting Jacobian in them. The transverse leading functions are $a+b,a,2b,b$, and the signed axial leading functions, up to a common fixed orientation sign, are $b/4,b/4,a/4,a/4$. The expansions hold with first derivatives on compact neighborhoods of the listed points. This follows by substituting $y=a\beta/2$, $z=-b\beta/2$ in the chord polynomials and smooth fan denominators, with $\beta/t^3$ treated as a parameter tending to one. The implicit function theorem therefore solves exact equality of the axial component and transverse radius with the continuous target. A common orthogonal registration fixes the endpoints and aligns the transverse Spin vectors. The near-identity lifts then agree exactly. This construction uses the actual target's established fan asymptotics, since its scaled target coordinates enter the local equations as parameters.
+
+### Clock and body length
+
+In the four charts the product residual divided by $t\beta$ tends, respectively, to $1+a-b,1+a,1,1+b$. These are the quadratic and pure quartic terms already computed for the four charts. Thus the clock column follows by substitution. Write $C$ for the normalized product discrepancy. The two long angles differ by $O(\beta)$ from the reference long angles and have summed change $-C\beta/\sqrt2+o(\beta)$. Indeed the difference of the two product logarithms is $-Ct\beta+o(t\beta)$, the short angles contribute only $O(\beta^2)$, and the derivatives of the two long log deficits are both asymptotic to $\sqrt2t$. This adds $-\mu C\beta/Q$ to the sum of the two long body lengths, by the long-leg angular derivative. The two long height gains have total change minus the short height gain up to $o(\beta)$. The gain derivative therefore adds $-\mu q a\beta$ in a middle chart and $o(\beta)$ in an outer chart, since the short outer gain is $o(\beta)$.
+
+The short middle body length divided by $\mu\beta$ tends to $\sqrt{b^2+Ra^2}$, and the short outer one to $\sqrt{a^2+b^2}$. The continuous short length has coefficient $k$. These facts follow from the waist metric expansion and the sine interpolation of height along a short normal arc. Subtracting the continuous length gives
+$$
+\sqrt{b^2+Ra^2}-k-q a-C/Q
+\quad\text{or}\quad
+\sqrt{a^2+b^2}-k-C/Q
+$$
+in the middle and outer charts. Substituting the transport matches proves the length column. Exact interval evaluation places its five signed entries in $(11.3262,11.3263)$, $(-3.2072,-3.2070)$, $(-1.9988,-1.9987)$, $(-0.23915,-0.23913)$ and $(-0.39779,-0.39776)$. This also proves the two sharp absolute lower bounds. At fixed arrival under constant speed the proper-time gap is the body-length gap multiplied asymptotically by $2\sqrt{\lambda^2+\mu^2}t/\mathcal T$, so the same nonzero length lower bound excludes exact equality when the clock change is $o(t^2)$.
