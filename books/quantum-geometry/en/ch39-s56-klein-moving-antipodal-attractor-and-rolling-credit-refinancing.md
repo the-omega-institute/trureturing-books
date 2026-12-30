@@ -189,5 +189,5 @@ Holding every open frontier in clear, honest view ([@prob-ch39-klein-cosmologica
 <a id="klein-attractor-credit-full-lab"></a>
 
 ::: {.viz src="klein-moving-attractor-rolling-credit-sandbox" height="620"}
-Full interactive laboratory `OMEGA//KLEIN-ATTRACTOR-CREDIT` (`NUM` / `MODEL` / `ARGUED` / `OPEN`): switch across fixed-sphere south-pole `0 / 6` deadlock versus the moving `6 / 6` Klein XOR antipode, `0 / 8` zero-loan pair swaps versus `8 / 8` `Φ = 3` Klein fixed cores, individual `w = 0` shell settlement with double-entry balance and `E₄₂ = 3`, the four-shell rolling credit relay (`ΣE = 10, ΣΦ = 4`), and spherical all-zero stasis versus Klein throat `16515072` reignition, complete with live `NUM` readouts, trend strip, and tiered evidence drawer.
+Full interactive laboratory `OMEGA//KLEIN-ATTRACTOR-CREDIT` (`NUM` / `MODEL` / `ARGUED` / `OPEN`): switch across fixed-sphere south-pole `0 / 6` deadlock versus the moving `6 / 6` Klein XOR antipode, `0 / 8` zero-loan fixed points (four pair swaps) versus `8 / 8` `Φ = 3` Klein fixed cores, individual `w = 0` shell settlement with double-entry balance and `E₄₂ = 3` potential gauge, the four-shell rolling credit relay (`ΣE = 10, ΣΦ = 4`), and spherical all-zero stasis versus Klein throat `16515072` reignition, complete with live `NUM` readouts, trend strip, and tiered evidence drawer.
 :::
