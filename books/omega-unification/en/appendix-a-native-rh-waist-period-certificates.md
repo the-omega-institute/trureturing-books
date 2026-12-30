@@ -19,7 +19,16 @@ Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion
 ## Three long runs exclude the doubled period at lag 453 {#sec-waist-lag-453-runs}
 
 ::: {.theorem #thm-waist-lag-453 title="The doubled period is excluded at lag 453" status="written-proof" proof="pf-waist-lag-453" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4419"}
-For a cyclic binary word of length $1458$ with mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$ at $0\le j\le363$, the smaller of the numbers of ones and zeros must be $59$. No such word matches through lag $453$.
+For a cyclic binary word of length $1458$ with mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$ at $0\le j\le363$, the smaller of the numbers of ones and zeros must be $59$. With the less frequent symbol taken as one, two copies of a four-site pattern of span at most five occur at circular distance greater than $363$. If the profile holds through $452$, the repeated copies can be chosen at least $512$ apart and
+$$
+\sum_{j=453}^e A_j\le
+\begin{cases}
+0 & e=459,\\
+1 & e=478,\\
+2 & e=487.
+\end{cases}
+$$
+In particular the word cannot continue the plateau through lag $453$.
 :::
 
 ::: {.proof #pf-waist-lag-453}
@@ -76,7 +85,36 @@ A core has score $120$ and different cores cannot interact at lags at most nine.
 $$
 p_d=-4+\sum_{j=d}^{d+6}q'_j+\sum_{j=8-d}^{6}q'_j,
 $$
-apart from pairs with other removed sites. The second sum bounds all positive interactions with the residual on that side. The possible values are $(29,21,16,14,16,20,26)$. Two removed sites on different sides have separation at least eight and give no positive contribution. On the same side, direct calculation gives $p_d+p_e+q'_{e-d}\le58$ for $1\le d<e\le7$. There are at most two such sites because $r\le c\le2$. Consequently $J(x)\le360+29c$. Direct substitution gives $J(x)=368+26c>360+29c$. This eliminates $c=0,1,2$. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/083bf76f5f6d943d8ffbe7aef11ff5bf03b92ac6/experiments/omega-waist-lag-453/README.md)
+apart from pairs with other removed sites. The second sum bounds all positive interactions with the residual on that side. The possible values are $(29,21,16,14,16,20,26)$. Two removed sites on different sides have separation at least eight and give no positive contribution. On the same side, direct calculation gives $p_d+p_e+q'_{e-d}\le58$ for $1\le d<e\le7$. There are at most two such sites because $r\le c\le2$. Consequently $J(x)\le360+29c$. Direct substitution gives $J(x)=368+26c>360+29c$. This eliminates $c=0,1,2$.
+
+**A forced repetition at weight $59$.** The observations through lag $363$ force $c=3$. Use the same mark rule with four-site sets $P\subseteq\{0,\ldots,5\}$ containing zero. Write $G_P$ for the number of marks. Order the ten masks as $(15,23,27,29,39,43,51,45,53,57)$ and give them weights $u=(13,11,10,11,9,9,7,10,9,9)$. In the window cost replace $a$ by $v=(-7,7,7,6,5,5,-3,-9,-6,-5)$ and the triple weights by these four-site weights. Omit the run term. The same iteration stabilizes on pass $30$. All $4096$ reduced costs are nonnegative, with $2045$ zeros. Summation gives
+$$
+100=\sum_{j=0}^9v_jA_j\le\sum_P u_PG_P,\qquad \sum_Pu_P=98.
+$$
+Consequently some pattern has at least two marks. The four sites must be occupied, while the other two sites are unrestricted. Their circular distance $d$ is at least seven by definition. Aligning the two copies gives $A_d\ge4$, so $d>363$.
+
+**The first missing distances.** Suppose the data agree through lag $452$. To keep track of how much each missing pair can contribute, use the squared norm above with a different integer vector. For $t=\min(i,N-i)$ put $y_0=10^{12}$ and define
+$$
+y_s=\left\lfloor\frac{y_{s-1}(355t)^2}{(113\cdot729)^2(2s)(2s-1)}\right\rfloor\quad(1\le s\le8),
+\qquad T_i=\left\lfloor10^{-6}\sum_{s=0}^8(-1)^s y_s\right\rfloor .
+$$
+Use $h_i=\lfloor 1/2+10^{-6}\sum_k b_k T_{ki\bmod N}\rfloor$ with
+$$
+\begin{aligned}
+(k,b_k)\in\{&(2,10886),(3,8737),(6,3212),(9,1827),(12,1117),\\
+&(15,660),(18,332),(23,116),(28,52)\}.
+\end{aligned}
+$$
+Write $M=\max_{453\le j\le729}R_j=36495190472$ and $D_j=2(M-R_j)$ on that interval, zero at smaller distances. The number $n_j$ of unordered pairs at distance $j$ equals $A_j$ below $729$ and $A_{729}/2$ at $729$. The missing mass is $542$. Subtracting the actual squared norm from its upper bound gives
+$$
+\sum_{j=453}^{729}n_j D_j\le
+59R_0+2\sum_{j=1}^{452} A_jR_j+542M=72155876984.
+$$
+For $e=459,478,487$ the respective minima of $D_j$ over $453\le j\le e$ are $72890705932,37095731962,24300079200$. Thus the cumulative pair counts up to those endpoints, starting at $453$, are at most $0,1,2$. In particular $A_{453}=0$ contradicts the prescribed continuation $A_{453}=3$.
+
+The repeated pattern has $d>452$ by the observed cap. For $453\le d\le511$, the two disjoint copies give sixteen distinct cross pairs, all at forward lags below $729$. The minimum of $\sum_{a,b\in P}D_{d+a-b}$ over these $59$ distances and ten shapes is $75165198900$, already above the available bound. Thus $d\ge512$. Three marks of one type would need three gaps of at least $512$, so the repeated type has exactly two marks. Even if $d=729$, the six internal positive differences of the four sites take at most five values. Each occurrence of a repeated difference $f$ contributes two cross pairs at circular distance $729-f$. Thus some overlap already exceeds three in $364$ through $728$ under the shorter prefix, and in $512$ through $728$ under the longer one.
+
+The distinction between overlap data and a common binary support matters here. The linked integer replay gives a symmetric nonnegative integral completion through lag $452$ of total mass $59^2$. Its circulant matrix is positive definite, and folding its entries modulo $18$ gives the cyclic autocorrelation of $(0,0,3,2,4,1,3,5,5,3,4,4,4,4,6,4,3,4)$. Yet it has no overlap above three at any circular distance at least seven. It therefore fails the forced repetition. This example leaves the existence of other completions by binary words open. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/01bb5870835c79b54f54cef93779c3ca966a2575/experiments/omega-waist-lag-453/README.md)
 :::
 
 The first positive lag requires $16L/729$ to be an integer, so $729\mid L$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-453]. Every realizing period through lag $453$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
