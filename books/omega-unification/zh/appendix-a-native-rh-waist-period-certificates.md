@@ -474,13 +474,14 @@ $$
 
 固定同一条可逆门边和原时长，在恰有一个未知地址被删除、至多一个保留标签错读时，周期上限 $B\ge6$ 的锐阈值为 $4B$ 个原始时刻。达到阈值时，相容的二元字都是循环平移，因而可恢复全部均匀相位失配率。$B=3644$ 时需 $14576$ 个原始时刻，得到 $14575$ 个保留标签。$B=1,2,3,4,5$ 的阈值分别为 $1,8,12,18,22$。
 
-两个候选经各自删除后能够产生同一条含错读的记录，当且仅当两条保留串的汉明距离至多为二。在 $4B-1$ 刻取全零字及只标记模 $B$ 的 $B-1$ 的字。两者都删除首个标记所在的地址。后者仍有两个标记，各候选容许一次错读就能得到同一条只含一个标记的记录，滞后一失配率分别为 $0$ 和 $2/B$。截取保留前缀可把该歧义传到每个更短的正时长，删除地址若超出原前缀则改为删去末位。
+两个候选经各自删除后能够产生同一条含错读的记录，当且仅当两条等长保留串的汉明距离至多为二。在 $4B-1$ 刻取全零字及只标记模 $B$ 的 $B-1$ 的字。两者均删除地址 $B-1$。后者仍有两个标记，各候选容许一次错读就能得到同一条只含一个标记的记录，滞后一失配率分别为 $0$ 和 $2/B$。截取保留前缀可把该歧义传到每个更短的正时长，删除地址若超出原前缀则改为删去末位。
 
-上界先排除最小周期为二或三且不整除另一周期的情形，再按较长周期排四行。删除跨度小于一行时，从每列保留三项同址比较，至多两列有分歧，按较短周期的位移轨道计数排除不同最小周期。删除跨度至少一行时，比较未被删位打断的各行，并用删除处两侧的移位约束检验两个边界行。较短周期整除较长周期时，同址或移一位的比较在整个较长周期上至少有一种完全一致。低周期剩余情形用整数枚举核对。实际解码可沿用前段余数计数，每个试探删除地址所需的最少错读数等于各余数少数标签数之和。 [四行证明](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/exact-mixed.md) · [有限复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/mixed-deletion-replay.rs)
+上界先排除最小周期为二或三且不整除另一周期的情形，再按较长周期排四行。删除跨度小于一行时，每列保留三项同址比较，至多两列保留的三项标签不全相同，按较短周期的位移轨道计数排除不同最小周期。删除跨度至少一行时，比较未被删位打断的各行，并用删除处两侧的移位约束检验两个边界行。较短周期整除较长周期时，同址或移一位的比较在整个较长周期上至少有一种完全一致。低周期剩余情形用整数枚举核对。实际解码可沿用前段余数计数，每个试探删除地址所需的最少错读数等于各余数少数标签数之和。 [四行证明](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/exact-mixed.md) · [有限复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/mixed-deletion-replay.rs)
 
 ### 用同一条历史的相位测量缩短记录
 
-设最小周期 $L\le3644$，一周期内有 $W$ 个一，滞后 $j$ 的失配率为 $2C_j/L$。若对同一条历史另行取得准确的密度 $13/324$ 和滞后六、七的失配率 $52/729,56/729$，则 $324$ 和 $729$ 都整除 $L$，从而 $L=2916$、$W=117$。在有测量误差时，对每个候选周期分别取三个计数的最近整数，得到六个不可再改进的容差边界。每个边界均有实际循环字实现，所以误差预算恰好落在边界上也可能产生另一最小周期。 [精确容差与见证](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#exact-joint-tolerances-for-the-three-readings)
+设最小周期 $L\le3644$，一周期内有 $W$ 个一，滞后 $j$ 的失配率为 $2C_j/L$。若对同一条历史另行取得准确的密度 $13/324$ 和滞后六、七的失配率 $52/729,56/729$，则 $324$ 和 $729$ 都整除 $L$，从而 $L=2916$、$W=117$。在有测量误差时，只扫描满足 $1\le L\le3644$ 且 $L
+e2916$ 的竞争周期，将三个计数分别取为最近整数。密度的绝对误差与两项滞后绝对误差的较大值给出六组互不支配的临界误差对。排除其他周期需要对六组误差对中的每一组，至少有一项预算严格小于该组的对应误差。每一组都由一个实际循环字达到。 [精确容差与见证](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#exact-joint-tolerances-for-the-three-readings)
 
 校准到该周期和重量后，允许至多 $e$ 个错读且恰有一次未知地址删除的锐阈值为 $(e+2)2916-1$，一次错读时为 $8747$ 刻。两条非平移的同重字，在同址及移一位两种对齐下，每周期各至少有两个分歧。令 $k=e+2$，若两删除地址相隔 $s$ 个整周期再加不足一周期，在长 $kL-1$ 的记录中，同址部分至少保留 $k-s-1$ 周期的分歧计数减一，移位部分至少保留 $s$ 周期的分歧计数，总计至少 $2(k-1)-1>2e$。少一刻时，移动一个孤立标记的两条见证可产生同一条损坏记录。它们精确匹配前七个滞后，到滞后八才分歧，$C_8$ 分别为 $112,113$。此处的长度计量从已知校准结果后开始，取得三项同历史的相位读数有其独立成本。 [解码证明与锐性见证](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#the-exact-duration-after-calibration) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibration-replay.rs)
 
