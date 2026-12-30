@@ -502,3 +502,92 @@ $$
 At the exact lower threshold the three doubled coordinates give the full radius $2z$. At this same mounting, deleting the axial type and a reinforcing corner type permits a roll that decreases the remaining active corner; both transverse doubled rows have strict slack. Every prefix before 142 has both omissions. A set of at most two addresses without an axial doubled row misses a reinforcing corner as well, and cannot give the full value. A two-address set containing that row fails by the [signed six-letter witness](#ou-rh-thin-native-primitive-axial-plateau-minimum), whose exact lift applies at the equality because the leading clock and length equations are the same. The first prefix is therefore 142 at the exact lower threshold, and the minimum cardinality there is three. Immediately above it the corner types give the 446 and 730 prefixes with counts four and eight.
 
 The replay solves the exact corner stationarity with each axis equality, then solves the stationary condition for a neighboring length on either side. It checks the closed angle against direct gate readout and checks equality of the selected and complete gate tables in all three raw conventions. At the axial equality it also verifies a strict deficit of prefix 141.
+
+## Exact near-axis switches for signed clock residuals {#ou-rh-thin-native-primitive-two-letter-signed-clock-switches}
+
+Keep the symmetric RH endpoints and the limiting height tilt $\sigma_0$. Let the signed logarithmic clock residual be $\kappa s^2$, with $s=x_0^2$, and put $d=\kappa/4$, $z_0=k/4$, $J=\sqrt{z_0^2-d^2}$. The [two exact length switches](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality) persist at each fixed signed clock in the interval
+$$
+|\kappa|<\frac{8z_0}{\sqrt{13}},\qquad\text{equivalently } J>3|d|/2.
+$$
+This includes the centered clock $\kappa=0$. The claims here concern the near-axis detachment layer, where $h-z=O(s^3)$ for the transverse and axial gaps of the weighted Spin difference. Let $\lambda_{h=z}(s;\kappa)$ be the local largest normalized length residual for which the exact clock can be matched with $h\le z$. The lower and upper thresholds satisfy
+$$
+\lambda_L(s;\kappa)=\lambda_{h=z}(s;\kappa)-2b z_0s^3+o(s^3),
+\qquad
+\lambda_T(s;\kappa)=\lambda_{h=z}(s;\kappa)+2b z_0s^3+o(s^3),
+$$
+where $b=|w'(0)|$ is independent of $\kappa$. The interval between the switches therefore has limiting width $4bz_0$ in $s^3$ units. The minimum counts and prefixes in this layer are
+
+| Length regime | Paired prefix | Forward prefix, either orientation | Minimum paired addresses | Minimum forward addresses |
+| --- | ---: | ---: | ---: | ---: |
+| $\lambda\le\lambda_L$ | 142 | 142 | 3 | 3 |
+| $\lambda_L<\lambda\le\lambda_T$ | 446 | 730 | 4 | 8 |
+| $\lambda>\lambda_T$ | 446 | 730 | 6 | 10 |
+
+### Why the clock sign leaves the threshold structure intact
+
+The [quadratic length model](#ou-rh-thin-native-primitive-two-letter-finite-boundary) has a strictly negative imbalance-square coefficient and a negative preferred-mounting slope $w'(0)$ independent of the clock. This gives the same local exact length chart at all fixed $\kappa$ in the displayed range. The two weighted transverse radii have difference $d s^2+O(s^3)$ with its sign retained. In the near-axis layer the physical mounting magnitude in units of $s$ tends to $2J$. Thus the derivative of normalized length with respect to the exact transverse gap still tends to $2bz_0/J>0$. The leading longer-word exclusion is unchanged by the signed $O(s^2)$ clock correction.
+
+At a chosen axis ray orient the minor coordinate so that the common leading transverse perpendicular component is negative. On the two opposing slopes, the non-real even coefficients before the gate sign are $d/2-J$ and $d/2+J$. Both are separated in absolute magnitude from the real-corner bound $|d|$ by $J>3|d|/2$. The matching mixed row has even magnitude $|d|/2$. The two reinforced slopes and their exact signatures therefore give the same corner envelope construction for either sign. Their mean correction in $s^3$ units is $J$ at $h=z$. At the exact corner crossing the angle divided by $s$ tends to the signed value $d/(2z_0)$. Changing the sign of the clock interchanges the weaker and stronger slopes. When $d=0$, the first tilt of the roll vanishes, and both slopes still have nonzero crossing derivatives. The exact corner angle formula applies without a division by $d$.
+
+The corner minimizer has the same nondegenerate imbalance equation as before. The lower switching function is its corner radius minus $2z$; the upper switching function is the doubled transverse reading minus the corner radius at that minimizer. Their length derivatives have the same strict positive limit $J/(2bz_0)$, including at $d=0$. The leading opposite-slope balance gives the two distinct offsets of the thresholds. At the upper threshold, the expansion of the exact corner mean depends on the signed tilt only through products of two signed factors. The selector threshold $-5d^2/(8z_0)$ therefore stays valid across the clock sign.
+
+At and below the lower switch the three doubled coordinates suffice. The [six-letter lower-count witness](#ou-rh-thin-native-primitive-axial-plateau-minimum) keeps its positive axial coefficient because its leading seed and clock conic are independent of the signed higher-order clock residual. It excludes two addresses even at the lower equality when a doubled axial type is present. Without that type, any two addresses omit a reinforcing corner and can be decreased on a ray of the two-letter witness. Between the switches, including the upper equality, the corner-only optimizer reaches the full value, and the eight signed reinforcing types remain necessary across all rays. Above the upper switch, deleting a transverse axis attains the strictly smaller corner optimum on its ray. If a corner type is missing, move beyond $|d|/2$ in the minor coordinate toward its deleted constraint; the surviving same-slope even coefficient is at most $|d|$ and $J>3|d|/2$ gives strict slack. This proves the counts, including the case where the leading outward roll gains have the same magnitude for $d=0$.
+
+The replay solves the exact stationary lower and upper switches at $\kappa=-0.4$ and $\kappa=0.4$ at a positive span, then checks the complete and selected gate readouts in the three conventions and the measured width of the interval.
+
+## Two distinct length switches in the mixed corner regime {#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches}
+
+Keep the symmetric RH endpoints, limiting height tilt $\sigma_0$, and common roll. Put $s=x_0^2$, $d=\kappa/4$, $D=|d|$, $z_0=k/4$, and $J=\sqrt{z_0^2-d^2}$. This section treats the mixed range $D/2<J<3D/2$ of fixed signed clocks. At a near-axis two-letter mounting the stronger corner slope is controlled by a non-real factor and the weaker slope by a real factor. Their leading even magnitudes in units of $s^3$ are $J+D/2$ and $D$. Put $Q=J/2+3D/4$. The axial endpoint remains at $(h-z)/s^3\to -Q$. The leading position of the transverse transition is $(h-z)/s^3\to Q$. At exact matched length this latter transition splits into two distinct length values for $J\ne2D/3$.
+
+### Two readout functions at a fixed mounting
+
+Orient the minor coordinate toward the weaker slope. If the minor coordinate is $t s^3$ and $(h-z)/s^3\to M$, the two leading corner corrections relative to $2z$ are
+$$
+M+t+D,\qquad M-t+J+D/2.
+$$
+Their intersection has $t\to (J-D/2)/2>0$ and correction $M+Q$. Denote the exact corner-balanced value by $C$. The selected mixed panel consists of one address for every reinforcing type across the four rays. If $M<Q$ near this transition, both corners control the optimum, with slack in the doubled transverse row. If $M>Q$, the wider roll toward the weak slope gives the optimum with a real corner and the larger doubled transverse coordinate. The opposite minor side has a smaller available absolute coordinate.
+
+Let $R$ be the optimum of the real-factor corners and the two doubled transverse coordinates alone. With $q=z+|\tau|$, where $\tau$ is the scalar-square gap, it is exactly
+$$
+R=q+\sqrt{2h^2-q^2}
+$$
+near the transverse transition, where $h>q$. The two real slopes give the same exact crossing radius on either minor side. When the doubled row is higher than $C$ at the mixed corner crossing, the weaker real slope reaches the doubled row further out and the other mixed slope is then lower. That gives $R$. When the doubled row is lower at the mixed crossing, the corner optimum $C$ already meets every doubled constraint, and $R\le C$. Consequently the optimal full readout of each exact mounting near the upper transition is $\max(C,R)$. The doubled axial row has strict slack there.
+
+### The two constrained stationary paths
+
+At exact length $\lambda$, let $y_C$ and $y_R$ minimize $C$ and $R$ respectively. They are unique in the relevant neighborhood by the same nondegenerate length chart as in the [exact near-axis analysis](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). Put $b=|w'(0)|$, let $D_y<0$ be the coefficient of $y^2$ in $P_2$, and define
+$$
+a=\frac{J}{2bz_0},\qquad H=-2D_y a>0,
+\qquad B=\frac{y_0}{2}\left(\frac34\operatorname{sgn}(d)-\frac{d}{2J}\right),
+$$
+where $y_0=y_*(0)$ is the limiting aligned imbalance. Let $\lambda_C$ be the value where $C=R$ on the corner-minimizing mounting, and $\lambda_R$ the value where $C=R$ on the real-panel minimizing mounting. Each equation has a unique local root, because the derivative of $R-C$ with respect to length on either stationary path tends to $a>0$.
+
+To determine the gap between these two roots, differentiate at fixed $h$. The exact native weighted transverse radius can be written using the Gram determinant of its triangle. For the two overlaps $p,q$, their product is independent of $y$ and their squared sum is $2pq\cosh(2s^2y)$. Hence the $y$-dependent part of the determinant begins with $-4y^2s^4$. The overlap sum in the denominator acquires $y$ dependence only at order $s^4$. This gives
+$$
+\partial_y R_n=-\tfrac12 y s^3+O(s^4).
+$$
+The effective leading signed radial gap $d$ therefore has $y$ derivative $y s/2+O(s^2)$. At the corner crossing the first even mean is $3|d|/4+J/2$. Differentiating it gives $C_y|_h=B s^4+o(s^4)$ near $y_0$. Terms from the angular change in the mean are of higher order, since the angle is $O(s)$ and its fixed-$h$ imbalance derivative is $O(s^2)$. In the real-panel formula, the factor multiplying the derivative of $|\tau|$ is $1-q/\sqrt{2h^2-q^2}=O(s)$; hence $R_y|_h=O(s^5)$.
+
+At fixed length the least-gap mounting has curvature $h_{yy}=Hs+o(s)$ from the normalized quadratic length term. Also $C_h\to1$ and $R_h\to2$. Consequently
+$$
+y_C-y_R=-\frac{B}{H}s^3+o(s^3).
+$$
+At $\lambda_C$, evaluating $C-R$ instead at $y_R$ raises $C$ by $\tfrac12Hs(y_C-y_R)^2+o(s^7)$ and lowers $R$ by $Hs(y_C-y_R)^2+o(s^7)$. Dividing their sum by the limiting length derivative gives the split
+$$
+\lambda_R-\lambda_C=\frac{3 B^2}{2Ha}s^7+o(s^7).
+$$
+The coefficient is positive for $J\ne2D/3$, since $y_0\ne0$. The two thresholds therefore have a common leading limit in the detachment layer, but separate at order $x_0^{14}$.
+
+### Exact counts across the split
+
+In a sufficiently small neighborhood of the transverse transition, the exact optimized full value is the minimum over $y$ of $\max(C,R)$. At $\lambda\le\lambda_C$ in this neighborhood it equals $C(y_C)$; at $\lambda\ge\lambda_R$ it equals $R(y_R)$. In the strict intervening interval it exceeds both separate minima, because the unique minimizing paths of the two objective functions differ and each has the other objective strictly higher. The mixed and real gate catalogues give the following first prefixes and minimum fixed counts, including the indicated endpoints, when $J\ne2D/3$. The forward column marked same sign uses ambient orientation having the same sign as $d$.
+
+| Length regime near the transverse switch | Paired prefix | Same-sign forward prefix | Opposite-sign forward prefix | Minimum addresses in each convention |
+| --- | ---: | ---: | ---: | ---: |
+| $\lambda\le\lambda_C$ | 446 | 446 | 730 | 8 |
+| $\lambda_C<\lambda<\lambda_R$ | 446 | 446 | 730 | 10 |
+| $\lambda\ge\lambda_R$ | 22 | 118 | 59 | 6 |
+
+The eight corner types comprise the four required real types and the four required non-real types. The ten-address set adds the transverse axes 13 and 22. The six-address set uses only the four real types and those axes. Necessity of the real types follows by choosing a ray where the missing type gives the weak slope. Its replacement has strictly smaller even coefficient, so one can lower the remaining active constraints on that ray. When the full value is strictly larger than the corner minimum, deleting either transverse axis permits the corner optimum on the corresponding ray, so both axes are necessary. When the full value is strictly larger than the real-panel minimum, deleting a non-real type permits the real-panel optimum on a ray where that type controls the strong slope. The surviving weak slope on that ray is already real. This gives the strict deficit throughout the intervening interval and at $\lambda_C$, because $\lambda_C<\lambda_R$. On the strictly shorter side of $\lambda_C$, the same non-real type is necessary by the strict doubled-axis slack at the corner crossing. All these deletions preserve the exact mounting and path constraints.
+
+The replay evaluates the gate catalogue, solves the two exact stationary threshold equations at $\kappa=2.2$, and checks both corner and real-plus-axis sets against complete readout at both crossings. It compares the measured length split with its $s^7$ coefficient.

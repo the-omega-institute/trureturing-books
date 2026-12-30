@@ -49,17 +49,21 @@ The [tick-period theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/Odd
 $$
 E(r)=\left\lfloor\frac{2(r+1)D-kr+s(r)}{2}\right\rfloor-T(r),
 $$
-satisfies $E(r+4)=E(r)$ for odd $r\ge32k+48$. The exact grid numerator is even, so $E(r)$ is the floor of half the score gap. The cutoff $32k+48$ suffices uniformly.
+satisfies $E(r+4)=E(r)$ for odd $r\ge32k+48$. The exact grid numerator is even, so $E(r)$ is the floor of half the score gap. Comparing the floored gaps directly gives a smaller uniform cutoff.
+
+::: {.theorem #thm-s22-parity-cutoff title="A uniform cutoff by axis parity" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/PhysicalCutoffByAxisParity.physical_cutoff_by_axis_parity"}
+Let $k$ be the number of bilateral axes, let the target distance $D\ge k$ be reachable, and let the listing contain every row of an exact cover. The designated occupied membership pattern varies, and each other pattern changes at most twice. Set $C(k)=2k+2+2(k\bmod 2)$. For every odd radius $r\ge C(k)$, if the least attainable ticks at widths $r+1$ and $r+5$ both exist, then $E(r+4)=E(r)$.
+:::
 
 The [lower bound for the onset](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound) gives, for each $k\ge8$, a reachable rectangle with natural-number threshold data whose least natural cutoff for $E(r+4)=E(r)$ at odd radii is exactly $2\lfloor k/2\rfloor-6$. The designated membership pattern changes exactly three times, and each other pattern changes at most twice.
 
-The even-dimensional construction uses an odd-sized block of axes. Alternating errors first occur when the block's capacity is large enough. The odd-dimensional construction adds one axis that every winning row must contain. This axis adds $r$ to each optimum score, canceling the extra $-r$ in the timing numerator from the additional axis. The examples therefore give a uniform lower bound in both dimension parities. For $k\ge8$, the least uniform onset lies between $2\lfloor k/2\rfloor-6$ and $32k+48$. Its exact value remains open.
+The even-dimensional construction uses an odd-sized block of axes. Alternating errors first occur when the block's capacity is large enough. The odd-dimensional construction adds one axis that every winning row must contain. This axis adds $r$ to each optimum score, canceling the extra $-r$ in the timing numerator from the additional axis. The examples therefore give a uniform lower bound in both dimension parities. For $k\ge8$, this construction and [@thm-s22-parity-cutoff] bound the least uniform cutoff between $2\lfloor k/2\rfloor-6$ and $C(k)$.
 
 ### A finite test for a proposed cutoff
 
 Fix the number $k$ of bilateral axes and a proposed natural cutoff $c$. The equality $E(r+4)=E(r)$ holds for every reachable rectangle and every complete cover listing in the class above, at every odd $r\ge c$, exactly when all the following finite tests pass. Use nonempty covers whose upward families are represented by natural weights and quota. List each row once, with at most $4k-2$ rows. The designated pattern must differ from its first-row value somewhere in the listing, and every other pattern may change membership at most twice. For each odd $c\le r<32k+48$, check whether $\lfloor(s(r+4)-p_*(r+4))/2\rfloor$ equals $\lfloor(s(r)-p_*(r))/2\rfloor$. [Finite-window theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FiniteOddRadiusOnset.uniform_physical_cutoff_iff_finite_window)
 
-Keeping first occurrences preserves the first row, the membership-change conditions and both optimal scores. If $g$ membership patterns occur, the ordinary bits change at most $2(g-1)$ times in total. Their joint value takes at most $2g-1$ values, and the exceptional bit can double that count. This gives at most $4k-2$ rows, since $g\le k$. The bound $32k+48$ limits the start of each comparison, and $r+4$ may cross it. The established period covers comparisons starting at or above the bound.
+Keeping first occurrences preserves the first row, the membership-change conditions and both optimal scores. If $g$ membership patterns occur, the ordinary bits change at most $2(g-1)$ times in total. Their joint value takes at most $2g-1$ values, and the exceptional bit can double that count. This gives at most $4k-2$ rows, since $g\le k$. Applying the finite-window theorem at the cutoff $C(k)$ from [@thm-s22-parity-cutoff] covers comparisons starting at $C(k)$ and above, so only odd starting radii $c\le r<C(k)$ need checking. Each comparison still uses $r+4$, which may lie beyond the window.
 
 The [minimal-cover theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/MinimalCoverCutoff.cutoff_window_minimal_rows) limits the finite test to covers in which no row contains another. Keep the inclusion-minimal rows in their original order. The upward family and both score optima are preserved. If two retained rows differ, use the order transfer above to choose a varying exception and apply the same test to the reduced cover. If only one minimal row remains, take the upper endpoint on the axes in that row and the lower endpoint on the other axes. Those grid labels attain both optima, so the gap is always zero and there is no order to test.
 
@@ -149,7 +153,7 @@ Let the bilateral axis count be $k=t+4$, where $t\geq 2$ is even. If a natural n
 
 Place $t$ axes in a block with a shared membership pattern and keep four axes separate. The five rows contain axes $0,1$, axes $0,2$, axes $1,2,3$, axes $0,3$, and axis $0$ with the full block, in that order. The third and fifth rows are complements, so their scores always sum to zero. The floor gap is one at radius $2t+1$ and zero at radius $2t+5$. The earlier gap comes from grid parity. The three separate labels other than that of axis $0$ are odd, while the block total is even. If every row score were nonnegative, the label of axis $0$ would have to be at least $2t+3$, beyond the earlier radius.
 
-On eight axes, take weights $(11,5,5,5,1,1,1,1)$ and quota $15$. At radius nine the real optimum is zero and the grid optimum is $-2$. At radius thirteen the weights are admissible grid labels and both optima are zero. The uniform cutoff on eight axes is therefore at least ten. Whether ten suffices remains open.
+On eight axes, take weights $(11,5,5,5,1,1,1,1)$ and quota $15$. At radius nine the real optimum is zero and the grid optimum is $-2$. At radius thirteen the weights are admissible grid labels and both optima are zero. The least uniform cutoff on eight axes is therefore between ten and eighteen. To decide whether ten suffices, apply the finite test above to the eligible covers and orders at starting radii 11, 13, 15 and 17.
 
 ## Two exceptional membership patterns
 

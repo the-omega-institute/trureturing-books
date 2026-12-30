@@ -828,7 +828,7 @@ Z=\sum_{|j|\le n}(t-j^2)>0.
 $$
 它的二阶矩恰为 $m$。区间两端分别对应 $t=n^2$ 与 $t=(n+1)^2$。在下端点，仅 $|j|\le n-1$ 的位置有正权重。越过该端点后，支撑扩到 $|j|\le n$，并保持到上端点。所有这些闭区间首尾相接，覆盖 $m\ge0$。当 $m=0$ 时，全部权重在零点。
 
-候选权重的二阶矩是有限和的比值。代入 $t$ 的两个端点，用平方和与四次方和公式得到预算的两个端点。连续性给出中间的预算。对任意非负且总质量为一的权重 $v$，设其二阶矩可和，和为 $s$。展开平方差，将交叉项分成仿射函数 $(t-j^2)/Z$ 的贡献和支撑外的修正，得到
+候选权重的二阶矩是有限和的比值。代入 $t$ 的两个端点，用平方和与四次方和公式得到预算的两个端点。连续性给出中间的预算。归一化分母的公式用到有限格点区间的精确基数和平方和；当 $n>0$ 时，矩的分子减去下端点预算乘以归一化分母，恰为 $t-n^2$ 的一个确定的正倍数。归一化分母在区间上为正。[区间基数](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.card_latticeInterval) · [平方和](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.sum_lattice_square) · [四次方和](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.sum_lattice_fourth) · [归一化分母公式](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.normalizer_formula) · [下端点矩差](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.lower_moment_difference) · [正归一化分母](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.LatticeSquareMomentActivation.normalizer_pos) · [平方窗口成员关系](lean:D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.sq_le_iff_mem)。对任意非负且总质量为一的权重 $v$，设其二阶矩可和，和为 $s$。展开平方差，将交叉项分成仿射函数 $(t-j^2)/Z$ 的贡献和支撑外的修正，得到
 $$
 \sum_j v_j^2-\sum_j w_j^2
 = \sum_j(v_j-w_j)^2+\frac{2(m-s)}{Z}
@@ -850,11 +850,11 @@ $$
 \le \sum_i v_i^2-L(m)+\frac{2t}{Z}\frac{\lambda}{q^2}.
 $$
 
-格点支撑在 $q>2R$ 时嵌入循环群。由 $1-\cos x\le x^2/2$，嵌入后两个矩的亏量分别至多为 $\lambda/(4q^2)$ 与 $\lambda/q^2$，从而可行。逆向估计要控制对径附近的权重，因为第二余弦在那里也接近 $1$。令 $\theta=2\pi\bar i/q$。在整个中心角范围内有 $\theta^2\cos\theta\le\sin^2\theta$。余弦非正时直接由符号得到。余弦为正时，对半角用 $\sin x\ge x\cos x$，再用 $\cos^4(\theta/2)\ge\cos\theta$。因此证书
+格点支撑在 $q>2R$ 时嵌入循环群。由 $1-\cos x\le x^2/2$，嵌入后两个矩的亏量分别至多为 $\lambda/(4q^2)$ 与 $\lambda/q^2$，从而可行。有限循环向格点转移时，支撑在 $[-R,R]$ 的任意实值函数在 $q>2R$ 时沿中心代表元的循环和恰等于整数格点无穷和；激活分布在该半径之外为零。[激活支撑外为零](lean:D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.activation_zero_outside) · [中心代表元求和恒等式](lean:D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.sum_centered_eq_tsum)。逆向估计要控制对径附近的权重，因为第二余弦在那里也接近 $1$。令 $\theta=2\pi\bar i/q$。中心角的绝对值不大于 $\pi$。[中心角上界](lean:D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.abs_centeredAngle_le_pi)。在整个中心角范围内有 $\theta^2\cos\theta\le\sin^2\theta$。余弦非正时直接由符号得到。余弦为正时，对半角用 $\sin x\ge x\cos x$，再用 $\cos^4(\theta/2)\ge\cos\theta$。因此证书
 $$
 P_i=\frac{t\cos\theta-(q\sin\theta/(2\pi))^2}{Z}
 $$
-逐点不超过 $w_{\bar i}$。将 $2\sum_i v_iP_i$ 写成两个余弦矩并分离 $S_1,S_2$，再把 $(t-m)/Z=L(m)$ 代入平方距离的展开式即得估计。对可行权重，$S_1,S_2$ 均非负。归一化常数 $Z$ 中零点一项为 $t$，所以 $t/Z\le1$。
+逐点不超过 $w_{\bar i}$。将 $2\sum_i v_iP_i$ 写成两个余弦矩并分离 $S_1,S_2$，再把 $(t-m)/Z=L(m)$ 代入平方距离的展开式即得估计。对可行权重，$S_1,S_2$ 均非负。归一化常数 $Z$ 中零点一项为 $t$，所以 $t/Z\le1$。[格点平方能量恒等式](lean:D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.lattice_energy_eq)。
 
 每个固定预算都落在一个有限的支撑区间中。因此 $E_q(1-\lambda/q^2)$ 沿所有整数模数趋于 $L(\lambda/(8\pi^2))$。对实际 ζ 零点高阶频率的算术估计仍有待解决。
 
@@ -888,7 +888,7 @@ $$
 p_q(c)=\frac{t-h^{-2}(1-c^2)-\beta_q(1-c)}{Z},
 \qquad \beta_q=\frac{t-h^{-2}(1-C^2)}{1-C}
 $$
-以 $C$ 为根，另一个根 $\rho_q$ 满足 $(1-\rho_q)/h^2\to t/2$。因式分解将证书正部限制在原点附近的固定窗口内，因此可在该窗口逐项求和余弦的四阶展开。激活端点上，边界格点的原权重为零。扰动后的正部平方为 $O(h^4)$，对 $h^2$ 阶系数没有贡献。[余弦级数](https://dlmf.nist.gov/4.19.E2)
+以 $C$ 为根，另一个根 $\rho_q$ 满足 $(1-\rho_q)/h^2\to t/2$。因式分解将证书正部限制在原点附近的固定窗口内，因此可在该窗口逐项求和余弦的四阶展开。激活端点上，边界格点的原权重为零。扰动后的正部平方为 $O(h^4)$，对 $h^2$ 阶系数没有贡献。[余弦级数](https://dlmf.nist.gov/4.19.E2)。对任一固定奇偶性，网格步长趋零，偏移量为模数除以二的余数再除以二。对固定偏移 $z$ 及非零 $h$，有 $1-\cos(zh)=h^2C_2(z,h)$，且 $C_2(z,h)\to z^2/2$、$(\cos(zh)-1+(zh)^2/2)/h^4\to z^4/24$。固定前部窗口嵌入后，中心整数代表元保持不变。[奇偶偏移](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.parity_offset) · [步长趋零](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.mesh_tendsto) · [二阶恒等式](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.cosineSecond_eq) · [二阶极限](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.cosineSecond_tendsto) · [四阶极限](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.cosineFourth_tendsto) · [窗口中心代表元](lean:D5/S3/Fourier/Asymptotics/CyclicParityLimit.valMinAbs_of_window)。
 
 配方给出任意可行权重的能量下界。为在 $h^2$ 阶达到该界，调整零点及其两个邻点的权重，在最靠近对径的余弦层补入质量，并令两个矩约束同时取等。原点附近的改变量为 $O(h^2)$，补入的质量渐近于 $3mh^2/4$。任一固定正预算下，三个调整点的极限权重均为正，因此在充分大的模数上该构造可行，也涵盖激活端点。此结论适用于固定预算下的有限循环模型。实际 ζ 零点纵坐标的加权高阶算术估计仍开放。
 
@@ -898,7 +898,15 @@ $$
 
 固定 $\lambda>0$，对所有充分大的模数，循环群最优权重恰好在原点附近满足 $j^2\le t$ 的格点和最靠近对径的格点上为正。偶数循环群有一个最近对径点，奇数循环群有两个。格点激活端点 $t=N^2$ 上，$\pm N$ 的极限格点权重为零，但两个有限循环群权重为正，量级为 $q^{-2}$。
 
-在这些候选点上，把权重表示成 $1$、$1-c$ 和 $(1-c^2)/h^2$ 的线性组合，其中 $c=\cos(jh)$，$h=2\pi/q$。质量和两个亏量给出三个方程。原点、相邻格点和对径附近一个格点的特征向量在极限中线性无关。平方端点处，原点窗口二阶矩的变化对 $\pm N$ 权重的一阶改变量有正贡献，与 $1$ 和 $j^2$ 正交的首一二次多项式也给出非负贡献。二次证书在两侧第一个被排除的余弦层上都为负。凸性将这一符号传给二者之间的余弦层，再用配方验证全循环群上的唯一最优解。设最优权重为 $v$。任意可行权重 $w$ 都满足 $E(w)-E(v)\ge\sum_i(w_i-v_i)^2$。
+在这些候选点上，把权重表示成 $1$、$1-c$ 和 $(1-c^2)/h^2$ 的线性组合，其中 $c=\cos(jh)$，$h=2\pi/q$。质量和两个亏量给出三个方程。原点、相邻格点和对径附近一个格点的特征向量在极限中线性无关。平方端点处，原点窗口二阶矩的变化对 $\pm N$ 权重的一阶改变量有正贡献，与 $1$ 和 $j^2$ 正交的首一二次多项式也给出非负贡献。二次证书在两侧第一个被排除的余弦层上都为负。凸性将这一符号传给二者之间的余弦层，再用配方验证全循环群上的唯一最优解。设最优权重为 $v$。任意可行权重 $w$ 都满足 $E(w)-E(v)\ge\sum_i(w_i-v_i)^2$。对固定正预算 $m$、正整数 $n$ 的半开激活区间 $n^2\le t<(n+1)^2$ 及固定奇偶性，精确冻结拟合使用以下子步骤。
+
+有限前部窗口的总质量为一，二阶矩为 $m$。在极限中，前部位置 $0$、$1$ 的特征行与非空的对径窗口使三列特征映射为单射。其 Gram 行列式非零，首阶拟合的前部权重为 $(t-j^2)/Z$，对径权重为零，矩向量为 $(1,0,m)$。[格点窗口和](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.lattice_window_sums) · [极限特征独立](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_injective) · [Gram 行列式非零](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.gram_det_ne_zero) · [首阶行读值](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.base_dot) · [首阶矩](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_leading_moments)。
+
+对 $h\ne0$，特征行是首阶行加上 $h^2$ 乘以变分行，变分行收敛到确定的极限。转置矩可拆为前部与对径窗口的求和；在变分矩阵收敛且首阶特征映射单射时，Gram 正规方程有一阶系数展开。在极限变分矩方程成立的条件下，前部变分是关于 $j^2$ 的二次式，其首项系数为 $1/(3Z)$，对径变分总量为 $3m/4$。[精确特征行分解](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.row_eq) · [变分行极限](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.variationRow_tendsto) · [前部和对径矩和](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_moment) · [Gram 一阶变分](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.gram_variation) · [有条件的变分矩恒等式](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_first_variation_moments) · [极限多项式读值](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.polynomial_tendsto)。
+
+固定奇偶性且模数充分大时，嵌入窗口有上述中心代表元，余弦采样只依赖中心指标的绝对值，最近对径层恰由中心指标绝对值为 $\lfloor q/2\rfloor$ 的点组成。所有未纳入的余弦值夹在两侧第一个未纳入层之间。[格点中心代表元](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.gridRep_centered) · [余弦的绝对指标](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.sample_eq_abs) · [对径成员关系](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.sample_antipode_iff) · [格点窗口成员关系](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.grid_mem) · [对径绝对指标](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.back_grid_natAbs) · [未纳入层夹界](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.sample_between)。
+
+有限拟合正规方程精确转化为质量为一及两个等式 $M_1=M_2=1-2mh^2$。在每种固定奇偶性下，拟合多项式最终在所有纳入点为正，在两侧第一个未纳入层为负，其两个非常数特征系数均为负。[精确格点矩转移](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.grid_fit_moments) · [每种奇偶性最终正拟合](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.grid_fit_on_parity)。
 
 所需模数下界随固定预算而变。这里的支撑结论适用于两个指定的余弦约束。[支撑与稳定性的 Lean 证明](lean:D5/S3/Fourier/Asymptotics/CyclicEventualSupport.cyclic_eventual_exact_support)
 
