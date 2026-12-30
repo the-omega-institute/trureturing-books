@@ -57,7 +57,7 @@ Let $k$ be the number of bilateral axes, let the target distance $D\ge k$ be rea
 
 The [lower bound for the onset](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionCutoffLowerBound.physical_lower_bound) gives, for each $k\ge8$, a reachable rectangle with natural-number threshold data whose least natural cutoff for $E(r+4)=E(r)$ at odd radii is exactly $2\lfloor k/2\rfloor-6$. The designated membership pattern changes exactly three times, and each other pattern changes at most twice.
 
-The even-dimensional construction uses an odd-sized block of axes. Alternating errors first occur when the block's capacity is large enough. The odd-dimensional construction adds one axis that every winning row must contain. This axis adds $r$ to each optimum score, canceling the extra $-r$ in the timing numerator from the additional axis. The examples therefore give a uniform lower bound in both dimension parities. For even $k\ge8$, the lower bound is attained by the [even-axis theorem](#thm-s22-sharp-even-axis-cutoff) below. For odd $k\ge9$, the construction and [@thm-s22-parity-cutoff] give the interval from $2\lfloor k/2\rfloor-6$ to $C(k)$.
+The even-dimensional construction uses an odd-sized block of axes. Alternating errors first occur when the block's capacity is large enough. The odd-dimensional construction adds one axis that every winning row must contain. This axis adds $r$ to each optimum score, canceling the extra $-r$ in the timing numerator from the additional axis. The examples therefore give a uniform lower bound in both dimension parities. The [even-axis theorem](#thm-s22-sharp-even-axis-cutoff) and the [odd-axis theorem](#thm-s22-sharp-odd-axis-cutoff) attain these lower bounds.
 
 ### A finite test for a proposed cutoff
 
@@ -79,7 +79,7 @@ The least natural uniform cutoff is zero with at most four bilateral axes. [Four
 
 For four axes, this follows from a bound valid for every natural radius, including even radii. Pass from the grouped label box to labels on individual axes. The inclusion-minimal rows then form an antichain. Its possible shapes split into families of at most three rows, single-rank families, and two complementary mixed-rank stars. In a star with one triple and three pairs, set the label on the axis outside the triple to the radius and round the common label of the other three axes up from half the radius to the grid. In each case one grid assignment reaches at least the real optimal threshold minus three halves on every minimal row. Nonnegative labels extend the score bound to all rows. The floor of half the difference between the two optima is therefore zero. [Four-axis grouped floor-gap theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/FourAxisOddRadiusOnset.four_axis_floorGap_eq_zero)
 
-The five-axis example below shows that five is the smallest number of axes at which a positive grouped floor gap can occur at an odd radius. A positive gap can still repeat every four radii. The five-axis cutoff and the general odd-axis cutoff beyond seven are still open in this account.
+The five-axis example below shows that five is the smallest number of axes at which a positive grouped floor gap can occur at an odd radius. A positive gap can still repeat every four radii. The least uniform cutoff on five axes requires a separate argument.
 
 ## The five-axis example
 
@@ -160,6 +160,14 @@ Let the bilateral axis count be $k=t+4$, where $t\geq 2$ is even. If a natural n
 Place $t$ axes in a block with a shared membership pattern and keep four axes separate. The five rows contain axes $0,1$, axes $0,2$, axes $1,2,3$, axes $0,3$, and axis $0$ with the full block, in that order. The third and fifth rows are complements, so their scores always sum to zero. The floor gap is one at radius $2t+1$ and zero at radius $2t+5$. The earlier gap comes from grid parity. The three separate labels other than that of axis $0$ are odd, while the block total is even. If every row score were nonnegative, the label of axis $0$ would have to be at least $2t+3$, beyond the earlier radius.
 
 On eight axes, take weights $(11,5,5,5,1,1,1,1)$ and quota $15$. At radius nine the real optimum is zero and the grid optimum is $-2$. At radius thirteen the weights are admissible grid labels and both optima are zero. The failure at radius nine rules out every cutoff below ten, and the upper bound gives ten exactly.
+
+## The least cutoff in odd dimension
+
+::: {.theorem #thm-s22-sharp-odd-axis-cutoff title="The least cutoff for an odd number of axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SharpOddPhysicalCutoff.sharp_odd_least_cutoff"}
+For odd $k\ge7$, the least natural uniform cutoff is $2k-8$. This uses the reachable-distance and complete exact cover hypotheses above, with one varying membership pattern and at most two changes in each other pattern. For every odd $r\ge2k-8$, the errors $E(r)$ and $E(r+4)$ agree whenever the least attainable ticks at widths $r+1$ and $r+5$ both exist.
+:::
+
+The first odd radius to check is $2k-7$. At that boundary, a reversal in the order of the real-price terms preserves the value after rounding down. On the grid side, a reversal large enough to change the rounded value would force two same-class row pairs to attain their largest possible deficits. A mixed pair from those rows would then violate the required minimum. The three rounded minima can therefore use the same slope, so their increments cancel in the gap when the radius increases by four. Descent to the previous even axis count gives the sharp lower bound. The least uniform cutoff on nine axes is ten. This periodicity concerns the floored timing error $E$.
 
 ## Two exceptional membership patterns
 
