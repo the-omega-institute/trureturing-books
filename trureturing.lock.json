@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a55c65750e6686bd1c280808b8bb3ba0307ffb80",
-  "pinned_at": "2026-12-29T21:42:43Z",
+  "commit": "3a5b640893dbffc0e4d843ba25c868fb60a22e61",
+  "pinned_at": "2026-12-30T00:01:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17730,6 +17730,19 @@
       "statement_id": "sha256:ae5a2c4b5e84b46e4b0a0656739b3c354701a24dda6ac29abc78fac83b556614",
       "line": 168,
       "signature": "theorem refutes_cutoff_through_five : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffSix.seven_axis_cutoff_six": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffSix",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisCutoffSix.seven_axis_cutoff_six",
+      "kind": "theorem",
+      "statement_id": "sha256:2c8d1171cdf6e2977d87aa6d0c14097f2598235d204dcd037b44ac63550539cc",
+      "line": 132,
+      "signature": "theorem seven_axis_cutoff_six : PhysicalCutoff 7 6",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

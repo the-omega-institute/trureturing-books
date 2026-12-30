@@ -121,9 +121,15 @@ The [seven-axis radius-five refutation](lean:D5/S3/Combinatorics/Polycubes/Group
 
 Assigning the required axis its largest admissible label raises both optima by the radius. At radius five the real and grid optima are five and three. At radius nine both are nine. The floor gap still falls from one to zero. The finite-window criterion transfers this failure to the physical uniform cutoff for seven bilateral axes.
 
-::: {.problem #prob-s22-seven-axis-cutoff-six title="Does six suffice on seven axes?"}
-Consider seven bilateral axes, a reachable target distance of at least seven, and the same exact-cover and one-exception hypotheses. For every odd radius from seven onward, does adding four to the radius preserve the physical floor gap? Evaluate each gap at its own least attainable tick, assuming that both ticks exist.
+## The least uniform cutoff on seven axes
+
+::: {.theorem #prob-s22-seven-axis-cutoff-six title="Six suffices on seven axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisCutoffSix.seven_axis_cutoff_six"}
+Consider seven bilateral axes, a reachable target distance $D\geq7$, and an exact cover listed in full. One occupied membership pattern varies along the listing, and every other occupied pattern changes at most twice. For every odd radius $r\geq7$, the physical floor gaps at $r$ and $r+4$ agree at their respective least attainable ticks, provided both ticks exist.
 :::
+
+Together with the radius-five example, this makes six the least natural uniform cutoff on seven axes. For the finite window, project the minimal winning rows onto the $g$ distinct ordinary membership patterns. Let $u$ be the number of distinct projected rows and $c$ the number of components when two rows are joined if they differ in one bit. A complete order needs at least $u-1$ steps that change a bit and at least $c-1$ steps that change two or more. Thus a necessary condition is $u+c-2\leq 2g$.
+
+The proof checks $7\to11$ directly for each surviving price profile. On each progression $9,13,\ldots,273$ and $11,15,\ldots,275$, the endpoint checks certify a common bound attaining the real optimum and a common residue layer attaining the grid optimum. They also rule out the next grid score in each layer and check that the optima grow by the same amount per step, with integer grid increments. Affine interpolation then gives a constant floor gap along each progression. The finite-window criterion extends the comparisons to all the required odd radii.
 
 ## Two exceptional membership patterns
 
