@@ -108,7 +108,7 @@ comprising:
 
 ---
 
-## 39.24.3 Four-Pillar Reality-Rigidity Comparison Table, Ten-Channel Float-Free Audit Ledger, Four-Tier Epistemic Accounting, and Grand Closure Into the Coda {#sec-ch39-54-3}
+## 39.24.3 Four-Pillar Reality-Rigidity Comparison Table, Ten-Channel Float-Free Audit Ledger, Four-Tier Epistemic Accounting, and Bridge to the Closed-4096 Finale {#sec-ch39-54-3}
 
 The four-row comparison table below aligns each facet of the dissolved external-spectator hologram fallacy with its endogenous pure-binary mechanism, float-free `NUM` witness, and epistemic boundary:
 
