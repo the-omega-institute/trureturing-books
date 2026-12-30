@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $717$ rule out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding and the binary overlap bounds reduce the problem to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $453$ rule out a $1458$-tick word. Finite fields give the constructions. The exclusion follows from two squared norms and a weighted count of short pairs. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -16,41 +16,70 @@ On each other self-reciprocal factor, inversion is a nontrivial field automorphi
 
 Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion isomorphism from the second ring to the first, an invariant pair has the form $(a,\sigma^{-1}(a))$ and is the norm of $(a,1)$. The Chinese remainder theorem assembles $X$ from the components. When $2^r\equiv-1\bmod M$, the relation $y^{-1}=y^{2^r}$ preserves every field factor, giving the square test.
 
-## Three marked triples exclude the doubled period at lag 483 {#sec-waist-lag-483-marked-triples}
+## Three long runs exclude the doubled period at lag 453 {#sec-waist-lag-453-runs}
 
-::: {.theorem #thm-waist-lag-483 title="The doubled period is excluded at lag 483" status="written-proof" proof="pf-waist-lag-483" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4419"}
-No cyclic binary word of length $1458$ has mismatch fraction $q_j=2(14\min(j,1)+2\min(j,7))/729$ at every lag $0\le j\le483$.
+::: {.theorem #thm-waist-lag-453 title="The doubled period is excluded at lag 453" status="written-proof" proof="pf-waist-lag-453" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4419"}
+For a cyclic binary word of length $1458$ with mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$ at $0\le j\le363$, the smaller of the numbers of ones and zeros must be $59$. No such word matches through lag $453$.
 :::
 
-::: {.proof #pf-waist-lag-483}
-Complement the word if necessary to have $w\le729$. The observed half-counts satisfy $w-A_j=28+4\min(j,7)$ for $j>0$. Write $w=56+c$ with $0\le c\le673$. Reflection and $\sum_j A_j=w^2$ give the sum $U$ of the unobserved overlaps:
+::: {.proof #pf-waist-lag-453}
+Complement every bit if necessary to make $w\le729$. Put $N=1458$ and $A_j=\sum_{i\bmod N}x_ix_{i+j}$. Since the fraction is $2(A_0-A_j)/N$, the prescribed positive lags give $w=A_0=56+c$ and $A_j=c+4(7-j)_+$, with $0\le c\le673$. By reflection and $\sum_j A_j=w^2$, the overlaps missing at horizon $m$ have sum
 $$
-U=2912-c(855-c).
+U=\sum_{j=m+1}^{N-m-1} A_j=2912-c(2m-111-c).
 $$
-For $4\le c\le673$, the concave quadratic $c(855-c)$ is at least its smaller endpoint value $3404$, contradicting $U\ge0$.
+The circular Hamming half-distance $w-A_j$ is subadditive in $j$. At $m=363$ each distance up to $729$ is a sum of at most three observed distances, each with half-distance at most $56$. Thus every missing overlap is at least $\max(0,c-112)$. The difference $U-731\max(0,c-112)$ is convex on each of $[5,112]$ and $[112,673]$. Its values at $5,112,673$ are all negative, so $c\le4$.
 
-To exclude $c=3$, put $P=729$ and fold the word to $y_i=x_i+x_{i+P}$, whose autocorrelation is $B_j=A_j+A_{j+P}$. On the $P$-cycle write $d(i)$ for distance from zero, set $h_i=d(i+120)-d(i-120)$, and put $R_j=\sum_i h_i h_{i+j}$. Then $\sum_jR_j=0$ and $R_j\le R_0$ by Cauchy–Schwarz. The missing terms of $B_j$ are $A_{j+P}$ for $|j|\le245$, with total mass $U$. Subtracting the constant plateau $2c$, which has zero contribution, gives
+For any real vector $h$ on the $N$-cycle, write $R_j=\sum_i h_i h_{i+j}$. Expanding a squared norm gives
 $$
-0\le \sum_i\left(\sum_j h_jy_{i+j}\right)^2
-=\sum_jR_jB_j
-\le V+UR_0-cQ,
+0\le \sum_i\left(\sum_j h_jx_{i+j}\right)^2
+=\sum_j A_jR_j
+\le A_0R_0 + 2\sum_{j=1}^m A_jR_j+U\max_{m<j\le729}R_j.
 $$
-where $V=56R_0+8\sum_{j=1}^6(7-j)R_j$ and $Q=\sum_{|j|\le245}R_j$. The values $(R_0,V,Q)=(23558480,5275602752,4662115360)$ give upper bound $-323924448$ at $c=3$ and $U=356$. Thus $A_j\le2$ for $7\le j\le483$.
+Use the following symmetric integer vectors. For $d=\min(i,N-i)=27k+r$ with $0\le r<27$, put $h_i=(27-r)v_k+rv_{k+1}$ from the knots $v$ below, with $h_{729}=27v_{27}$. For $m=363$ and $453$ respectively the knots are
+$$
+\begin{aligned}
+v^{(363)}={}&(21,14,7,4,2,1,-3,-3,-5,-8,-8,-12,-15,-11,\\
+&0,6,2,3,2,2,3,3,5,4,4,3,-5,-9),\\
+v^{(453)}={}&(56,49,34,20,11,3,-6,-15,-21,-26,-31,-34,-33,-31,\\
+&-28,-21,-8,9,20,19,11,6,6,8,8,8,9,10).
+\end{aligned}
+$$
+At $(m,c)=(363,4)$ we get $(U,R_0,\max R_j)=(468,50392476,13824446)$ and upper bound $-177700400$. At $(453,3)$ the values are $(536,534552282,133103268)$ and upper bound $-29704566$. Both contradict nonnegativity. It remains to exclude $c\le2$ using only the observations through lag $363$.
 
-For each backward offset set $T=\{0,1,2\},\{0,1,3\},\{0,2,3\}$, a hit at $i$ means that all three entries $x_{i-d}$ for $d\in T$ are one. Mark the hit if none of the preceding six sites has a hit of the same type. Let $G$ be the total number of marks and set
-$$
-F=2(A_1+A_2+A_3)-A_4-A_5-A_6-2A_7-A_0.
-$$
-In a ten-bit window $b_0,\ldots,b_9$ from oldest to newest, let $g$ count marks at the last bit and put
-$$
-f=b_9\bigl(2(b_8+b_7+b_6)-b_5-b_4-b_3-2b_2-1\bigr).
-$$
-Their sums over all cyclic windows are $G$ and $F$. Regard each window as a directed edge from its nine-bit prefix $u$ to its nine-bit suffix $v$, with cost $C=17g-3f$. From the zero vector on the $512$ states, replace each $p(v)$ by the minimum of its previous value and the previous $p(u)+C$ over all incoming edges. The twenty-sixth pass is unchanged. On all $1024$ edges the reduced cost $C+p(u)-p(v)$ is nonnegative. Summing around the cyclic word cancels the potential and gives $3F\le17G$. The observed overlaps give $F=40$, requiring $G\ge8$.
+**Three long runs.**
 
-Two successive marks of a type cannot be one through six sites apart by definition. At offsets seven through $483$, the three aligned bits would contribute at least three to the corresponding overlap. Hence the gaps between successive marks are at least $484$, permitting at most three marks of each type. For three marks the gaps are $484$ plus three nonnegative integers summing to six. After translating the first mark to zero, test the $\binom82=28$ ordered gap lists for each type. Count the pairs on the union of the three required triples, retaining the lists whose overlaps through lag $483$ respect the cap of two at lags at least seven. The three families have sizes $19,27,27$. For each pair of distinct types, test every relative cyclic shift of each pair of retained supports. The respective $747954$, $747954$ and $1062882$ union checks all exceed the cap at some observed lag. Coincident sites in a union are counted once. For each distance tested, an unordered pair contributes once to the positive-lag overlap since the distance is strictly less than $729$. Adding the other ones of an actual word could only increase these overlaps, so at most one type has three marks. This gives $G\le7$, contradicting $G\ge8$. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b66847beaba79bfe34f8d0286800db1b3514e886/experiments/omega-waist-lag-483/README.md)
+Use the ten backward-offset triples $T=\{0,a,b\}$ with $1\le a<b\le5$. A hit at $i$ means all three positions $i-T$ are occupied. Mark a hit if the preceding six sites have no hit of that type. Two successive marks of a type have forward gap at least $364$. Gaps $1$ through $6$ contradict the definition and gaps $7$ through $363$ align three distinct occupied pairs, exceeding the observed cap of two. If there were four marks, the gaps would be a permutation of $(364,364,365,365)$ or $(364,364,364,366)$. For each type and each gap multiset, count forward pairs between consecutive triples at lags $359$ through $363$. The four triples are disjoint and every counted pair has a different ordered pair of endpoints. For each gap $D$ the pairs have lags $D+u-v$ with $u,v\in T$. In every one of the twenty cases some observed lag has at least three pairs. Thus each type has at most three marks.
+
+Let $L$ count the maximal runs of at least seven ones. Each contributes once, at its seventh one. Use bit zero for the newest bit in an eleven-bit window $z$. The ten masks are $(7,11,13,19,21,25,35,37,41,49)$, with weights $b=(9,9,9,7,8,7,4,4,4,2)$. Set $a=(-3,6,6,6,4,1,-6,-14,-1)$ and let $g_T(z)$ indicate a mark. Each window is an edge from its ten-bit prefix to its ten-bit suffix. Its cost is
+$$
+C(z)=\sum_T b_Tg_T(z)+14[\,z\bmod256=127\,]-z_0\sum_{j=0}^8a_jz_j.
+$$
+Starting with potential zero, replace the potential of each state by the minimum of its current value and the old potential at each incoming edge's prefix plus that edge's cost. Pass 36 is unchanged. The integer check verifies that $C(z)+p(\mathrm{prefix})-p(\mathrm{suffix})$ is nonnegative for all 2048 windows. The potentials telescope on the cyclic word, so
+$$
+224-c=\sum_{j=0}^8a_j A_j\le 3\sum_T b_T+14L=189+14L.
+$$
+In particular $L\ge3$.
+
+**The short-pair budget.**
+
+Select the first seven sites in three distinct runs. Consecutive selected starts have gaps at least eight, since distinct runs have a separating zero. A gap in $[8,363]$ would align seven occupied pairs. A gap $D\in[364,367]$ gives three pairs at $D-4\in[360,363]$. Both violate the cap, so all three gaps are at least $368$.
+
+Call the selected seven-site blocks cores. Remove those blocks and the $r$ occupied sites within outward distance $1$ through $7$ of a core end. Each such site gives a distinct pair at lag $7$ with a core site. Hence $r\le c$. The residual set $S$ has no triple of span at most six. To see this, align the first site of a putative triple with each core start. Its start is at least eight sites in both directions from each core start by the deletion. A distance at most $363$ now gives three aligned pairs, so its two gaps to adjacent core starts must be at least $364$. The two other gaps are at least $368$. Their sum is at least $2\cdot364+2\cdot368=1464>1458$.
+
+For any support $Y$, define the score
+$$
+J(Y)=\sum_{j=1}^9 q'_j A_j(Y)-4|Y|,\qquad q'=(8,8,8,6,4,2,-3,-2,-1),
+$$
+with weights zero beyond lag nine. All positive pairs in $S$ join consecutive sites. Charge half the weight of each to each endpoint. When a site has short adjacent gaps $i,j\le6$, charge the pair across both gaps to that site as well. This pair has lag $i+j\ge7$, and each such pair is charged at most once because the short forward arc has just that one intermediate site. Substitution gives $q'_i+q'_j+2q'_{i+j}\le8$ for these gaps. A site with one short gap receives at most four. The uncharged pair weights are nonpositive, so $J(S)\le0$.
+
+A core has score $120$ and different cores cannot interact at lags at most nine. Core sites and residual sites have separation at least eight, so their interactions are nonpositive. A removed site at outward distance $d\in[1,7]$ from a core end contributes at most
+$$
+p_d=-4+\sum_{j=d}^{d+6}q'_j+\sum_{j=8-d}^{6}q'_j,
+$$
+apart from pairs with other removed sites. The second sum bounds all positive interactions with the residual on that side. The possible values are $(29,21,16,14,16,20,26)$. Two removed sites on different sides have separation at least eight and give no positive contribution. On the same side, direct calculation gives $p_d+p_e+q'_{e-d}\le58$ for $1\le d<e\le7$. There are at most two such sites because $r\le c\le2$. Consequently $J(x)\le360+29c$. Direct substitution gives $J(x)=368+26c>360+29c$. This eliminates $c=0,1,2$. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/86e3eb765e09f8768c7ba99c1758ec5452307efd/experiments/omega-waist-lag-453/README.md)
 :::
 
-The first positive lag requires $16L/729$ to be an integer, so $729\mid L$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-483]. Every realizing period through lag $483$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
+The first positive lag requires $16L/729$ to be an integer, so $729\mid L$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-453]. Every realizing period through lag $453$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
 
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
