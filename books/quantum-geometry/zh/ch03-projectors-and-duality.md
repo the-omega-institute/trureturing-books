@@ -130,6 +130,10 @@ $\Pi X$ 是具有这些分量质量的唯一不动点，残差 $X-\Pi X$ 与整�
 ::: proof
 分量的正权重全留在分量内，先按行、再按列求和，得到两侧大小相等。基变换矩阵在分量之间的元素为零，所以两侧张成同一子空间。$R_a$ 在两套基下都对角，故每次未读测量都保留它的迹配对。把一行读数看作加权平均，平方范数的亏损就是加权方差之和。不动点的实部和虚部都必须使这些方差为零，于是沿正权重边传播后，每个分量内的对角值恒定。按初始质量取均值就得到 $\Pi X$。残差在每个分量内的迹为零，因此与所有这些不动点正交。下面的收缩估计给出收敛。
 
+对非负重叠矩阵，连接不同分量的元素为零，因为原矩阵双随机，限定到分量的行和、列和均为一。列成员关系恰为分量成员关系；同分量顶点给出相同的列集合，含有第一套基标签的分量均非空。[跨分量为零](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.within_component) · [限定行和](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_row_sum) · [限定列和](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_col_sum) · [列成员关系](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.mem_columns) · [列集合相等](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.columns_eq) · [列数为正](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_card_pos)。
+
+两套坐标中，正权重边上的对角系数相等便给出共同对角矩阵。每次重叠作用的实部与虚部分离，沿边相等可传播到同一分量。冻结的不动点判据于是给出恰为分量常数的对角矩阵。[共同对角矩阵](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.shared_diagonal) · [重叠作用的实部](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.mulVec_re) · [重叠作用的虚部](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.mulVec_im) · [沿边传播](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_eq_of_edges) · [不动点判据](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.pair_fixed_iff) · [单轮分量质量](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_mass_preserved)。
+
 完整证明由 Lean 内核检查。
 :::
 
@@ -140,6 +144,14 @@ $\Pi X$ 是具有这些分量质量的唯一不动点，残差 $X-\Pi X$ 与整�
 ::: proof
 同一侧坐标完成一次往返时乘以 $B^{\mathsf T}B$。两侧分别投影的结果若停在第二套坐标，就在前 $n-1$ 次往返之外再乘一次 $B$。分量常数方向恰构成返回矩阵的单位特征空间。将返回矩阵限制在该空间的正交补上，算子范数为 $s^2$。正交补为零空间时，算子范数为零。由此得到两个末端的最佳因子。当 $s>0$ 时，沿对应的实对角特征方向可取到两个界。该方向在每个分量内的和为零，把它缩小后加到最大混合态，便得到正定且迹为一的取等态。当 $s=0$ 时，两个正轮数的误差因子都为零。
 
+精确坐标桥来自对角重叠读出和逆酉演化。对 $m\ge0$，$m$ 轮后的第一套基下对角元由 $(B^{\mathsf T}B)^m$ 给出；$m+1$ 轮后的读出由 $B(B^{\mathsf T}B)^m$ 在第二套基下重建。复矩阵幂是实重叠幂嵌入 $\mathbb C$ 的结果。[对角重叠](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.diagonal_overlap) · [逆酉演化](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.evolution_cancel) · [第一套基对角往返](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.first_basis_return) · [第二套基重建](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.pair_readout_power)。 [复重叠幂](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.overlap_map_pow)。
+
+返回 Gram 矩阵半正定，其幂对每个实正交归一特征向量的作用为特征值的相应幂；谱展开给出对应二次型。$m+1$ 轮后的第二套基下平方能量等于第一套基下 $2m+1$ 次幂的二次型。双随机 $B$ 的每个返回特征值不超过一。[Gram 半正定](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.gram_pos) · [特征向量幂](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.gram_power_basis) · [谱展开](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.gram_power_split) · [坐标配对](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.dot_basis) · [幂二次型](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.gram_power_form) · [半往返能量](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.half_return_form) · [特征值上界](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.return_eigenvalue_le_one)。
+
+单位模态沿正权重边相等，次单位特征向量是中心化的。在双随机假设下，实向量中心化等价于每个分量内的和为零。若最大次单位奇异值的平方为正，则某个次单位特征值达到该平方。坐标定理给出两个末端的**平方**能量最佳因子，$m+1$ 个完整轮次对应 $s$ 的幂指数 $2(2m+1)$ 与 $2(2m+2)$。[单位模态的边相等](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.unit_mode_edges) · [次单位向量中心化](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.centered_basis) · [分量和为零推出中心化](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.centered_of_zero_component_sums) · [次单位最大值达到](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.subunitSquare_attained) · [最佳坐标能量因子](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.sharp_coordinate_rates)。 [中心化推出分量和为零](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.zero_component_sums_of_centered)。
+
+对一般复矩阵 $X$，残差对角元的实部、虚部均中心化，对角能量受完整的希尔伯特–施密特范数平方控制。对角范数平方等于其实部、虚部平方能量之和，配合完整平方范数估计，给出矩阵层的桥接。中心化实对角方向的分量读出为零。[中心化残差](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.residual_centered) · [对角能量界](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.diag_energy_le) · [对角范数平方恒等式](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.hs_diagonal) · [完整矩阵平方范数界](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.pair_hilbert_schmidt_bound) · [中心化对角读出](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.component_readout_centered_diagonal)。
+
 完整证明由 Lean 内核检查。
 :::
 
@@ -148,12 +160,12 @@ $\Pi X$ 是具有这些分量质量的唯一不动点，残差 $X-\Pi X$ 与整�
 :::
 
 ::: proof
-若 $s>0$，前面的同一个取等密度态在每个有限正轮次都保留非零残差。若 $s=0$，一轮便消去所有剩余方向。比较每个对角矩阵单位在第二套基下的读数与其分量的均值，就得到各分量内的重叠值都必须为 $1/m_a$。这个条件等价于只有 $k$ 个非零奇异值。两投影相乘若等于正交投影 $\Pi$，取伴随便得到交换性。若它们可交换，其乘积就是交空间的正交投影。
+若 $s>0$，前面的同一个取等密度态在每个有限正轮次都保留非零残差。若 $s=0$，一轮便消去所有剩余方向。比较每个对角矩阵单位在第二套基下的读数与其分量的均值，就得到各分量内的重叠值都必须为 $1/m_a$。这个条件等价于只有 $k$ 个非零奇异值。两投影相乘若等于正交投影 $\Pi$，取伴随便得到交换性。若它们可交换，其乘积就是交空间的正交投影。 特别地，存在一个对所有矩阵统一有效的有限正轮次，等价于 $s=0$，也等价于对所有矩阵一轮达到极限。[统一有限轮判据](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_pairs_iff)。
 
 完整证明由 Lean 内核检查。
 :::
 
-例如，若全空间分成一个单独向量和一个两维 Hadamard 块，一轮后单独向量的概率原样保留，其余两项只留下平均值。若改用二维实旋转基，$0<\theta<\pi/2$ 时支持图连通且 $s=|\cos(2\theta)|$。在 $\theta=\pi/4$ 时一轮混匀，在 $\theta$ 接近零时则可任意慢。Kayalar 和 Weinert（1988，定理 2）给出了两个正交投影的一般误差算子范数。[^alternating-kayalar-weinert]这里的重叠图直接说明哪些方向需要从谱中移去。
+例如，若全空间分成一个单独向量和一个两维 Hadamard 块，一轮后单独向量的概率原样保留，其余两项只留下平均值。若改用二维实旋转基，$0<\theta<\pi/2$ 时支持图连通且 $s=|\cos(2\theta)|$。在 $\theta=\pi/4$ 时一轮混匀，在 $\theta$ 接近零时则可任意慢。Kayalar 和 Weinert（1988，定理 2）给出了两个正交投影的一般误差算子范数。[^alternating-kayalar-weinert]这里的重叠图直接说明哪些方向需要从谱中移去。 实平面旋转的精确公式要求正弦与余弦非零（如上面的角度）；对任意 $r<1$，存在两标签酉矩阵使所有重叠为正且 $s>r$。[平面旋转误差因子](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.plane_rotation_rate) · [两标签无统一收缩率](lean:D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.no_uniform_two_label_rate)。
 
 这些分量说明交替测量能保存哪些概率总量。接着回到一次读出，问一个有限维系统最多容纳多少条可完美区分的记录。
 
@@ -172,7 +184,7 @@ $\Pi X$ 是具有这些分量质量的唯一不动点，残差 $X-\Pi X$ 与整�
 :::
 
 ::: proof
-由前提 2，每个 $E_i$ 夹在 $0$ 与 $1$ 之间。$\Tr(E_i\rho_i) = 1 = \Tr(\rho_i)$ 给出 $\Tr\bigl((1 - E_i)\rho_i\bigr) = 0$；两个半正定矩阵乘积的迹为零时乘积本身为零，所以 $\rho_i$ 的像空间落在 $1 - E_i$ 的核里，即 $E_i$ 在其上是恒等。同理，$i \neq j$ 时 $\Tr(E_i\rho_j) = 0$ 说明 $\rho_j$ 的像空间落在 $E_i$ 的核里。每个 $\rho_i$ 迹为 $1$，故非零，可在其像空间中取非零向量 $v_i$。于是 $E_i v_i = v_i$ 而 $E_i v_j = 0$（$j \neq i$），再由 $E_i$ 厄米得 $\langle v_i, v_j\rangle = \langle E_i v_i, v_j\rangle = \langle v_i, E_i v_j\rangle = 0$。$N$ 个两两正交的非零向量线性无关，个数不超过维数 $d$。完整证明由 Lean 内核检查。
+由前提 2，每个 $E_i$ 夹在 $0$ 与 $1$ 之间。$\Tr(E_i\rho_i) = 1 = \Tr(\rho_i)$ 给出 $\Tr\bigl((1 - E_i)\rho_i\bigr) = 0$；两个半正定矩阵乘积的迹为零时乘积本身为零，所以 $\rho_i$ 的像空间落在 $1 - E_i$ 的核里，即 $E_i$ 在其上是恒等。同理，$i \neq j$ 时 $\Tr(E_i\rho_j) = 0$ 说明 $\rho_j$ 的像空间落在 $E_i$ 的核里。每个 $\rho_i$ 迹为 $1$，故非零，可在其像空间中取非零向量 $v_i$。于是 $E_i v_i = v_i$ 而 $E_i v_j = 0$（$j \neq i$），再由 $E_i$ 厄米得 $\langle v_i, v_j\rangle = \langle E_i v_i, v_j\rangle = \langle v_i, E_i v_j\rangle = 0$。$N$ 个两两正交的非零向量线性无关，个数不超过维数 $d$。完整证明由 Lean 内核检查。 此处半正定矩阵零迹的两个子步骤已有精确冻结形式。[零迹推出乘积为零](lean:D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.zero_trace_mul_eq_zero) · [像空间包含于核](lean:D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.zero_trace_support)。
 :::
 
 把前提 3 放松，还能得到一个定量版本（手工推导，未在本书形式化）。对任意满足前提 1、2 的 $\rho_i$ 与 $E_j$，由 $\rho_i \le 1$ 与 $E_i \ge 0$ 有 $\Tr(E_i\rho_i) \le \Tr(E_i)$，对 $i$ 求和：
