@@ -204,10 +204,14 @@ $$
 :::
 
 ::: proof
-在实数最优点处，先固定已处于整数端点的标签，再从其余紧行减去同一条参考行，得到二元系数系统。行列式界 $N$ 给出公用的整化倍率 $Q$。在半径下标的每个余数类中，有界整数约束达到稳定值后，两种最优分的增量相同。[分组得分定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset)给出起始下标上界 $QB$。计时恒等式把分差的比较转移到两个最早可达时刻。完整证明由 Lean 内核检查。
+在实数最优点处，先固定已处于整数端点的标签。用参考行减去其余紧行并除以二，再按参考行的符号调整各列，得到系数为零或一的系统。行列式界 $N$ 给出公用的整化倍率 $Q$。在半径下标的每个余数类中，有界整数约束达到稳定值后，两种最优分的增量相同。[分组得分定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset)给出起始下标上界 $QB$。计时恒等式把分差的比较转移到两个最早可达时刻。完整证明由 Lean 内核检查。
 :::
 
-对六条双侧轴，[行列式上界给出](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$、$Q=360{,}360$，所以 $720{,}720$ 是一个可用的统一半径步长。
+::: {.theorem #thm-s22-previous-dimension-radius-step title="用低一维的分母界缩短步长" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/PreviousDimensionPeriod.physical_period_at_explicit_onset"}
+设 $k\ge1$，记 $Q_j$ 为用 $j$ 条轴代入上式所得的 $Q$。在上述可达性、距离和完整精确覆盖条件下，对每个奇半径 $r\ge 2Q_kB+1$，在宽度 $r+1$ 和 $r+2Q_{k-1}+1$ 各自的最早可达时刻计算误差，有 $E(r+2Q_{k-1})=E(r)$。这里的 $B$ 仍取 $k$ 轴对应的界。
+:::
+
+单位箱的齐次最优顶点至少有一个标签达到端点，因此至多有 $k-1$ 个自由标签。较低维的行列式界就足以清去最优方向的分母。这先给出一个最终步长。用已知统一周期把两个半径同时推进到稳定区，再把误差等式带回原起点。七轴时 $Q_6=360{,}360$，给出步长 $720{,}720$。
 
 若要判断给定的步长 $2p$，[有限窗口判据](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window)只需考虑由非增自然数权重和自然数配额表示的非空极小覆盖。轴的子集恰在包含覆盖的一行时达到配额。对每个这样的覆盖，选取一份双射行序，对每个满足 $QB\le n<QB+Q$ 的下标，比较半径 $2n+1$ 和 $2(n+p)+1$ 的分组取整差。窗口中每个余数类恰出现一次。判据回答的是 $2p$ 在上述几何范围内是否为统一的最终步长。
 
