@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "76362935943c8a9cdf9204a85774cd0870d75f32",
-  "pinned_at": "2026-12-30T20:44:51Z",
+  "pinned_at": "2026-12-30T21:10:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17924,6 +17924,19 @@
       "statement_id": "sha256:7b7e35eeddde5c47d8c7a214baec7981a6da6cb4fe517094a113156478156baf",
       "line": 176,
       "signature": "theorem refutes_first_odd_cutoff : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisSharpOnset.physical_step120_from_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisSharpOnset",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SixAxisSharpOnset.physical_step120_from_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f44a9cb9aa8a5abe60e3dcc0559dde74997d9df1d133e5df0714863f09898f4d",
+      "line": 448,
+      "signature": "theorem physical_step120_from_iff (cutoff : ℕ) : PhysicalStep120From cutoff ↔ 6 ≤ cutoff",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

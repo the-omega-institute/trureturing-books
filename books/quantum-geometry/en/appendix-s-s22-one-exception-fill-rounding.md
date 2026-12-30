@@ -245,8 +245,10 @@ Under the same conditions on the six axes, reachability, distance, and complete 
 Advance both radii by the known step $2Q$ until step $120$ applies. Each advance preserves the error, so the equality also holds at the original radii. The full proof is checked by the Lean kernel.
 :::
 
-**Hand derivation.** The earlier example with weights $(7,3,3,3,1,1)$ and quota $9$ gives $E(5)=1$. Those weights are legal grid labels at every odd radius $r\ge7$ and attain minimum row score zero. The complementary rows bound the real optimum above by zero. Hence $E(125)=0$, and the earliest common odd starting radius is at least $7$.
+::: {.theorem #prob-s22-least-six-axis-period-onset title="The least starting radius for step 120 on six axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisSharpOnset.physical_step120_from_iff"}
+Consider every reachable wall-free rectangle with six indexed bilateral axes, distance $D\ge6$, and a complete listing of an exact cover. At each odd radius $r\ge c$, compare the errors at the least attainable ticks for widths $r+1$ and $r+121$, when both ticks exist. The equality $E(r+120)=E(r)$ holds uniformly exactly for the natural cutoffs $c\ge6$. Thus the least uniform odd starting radius is $7$.
+:::
 
-::: {.problem #prob-s22-least-six-axis-period-onset title="The least starting radius for step 120 on six axes"}
-In the six-axis scope above, what is the least odd starting radius $c$ for which $E(r+120)=E(r)$ holds at every odd radius $r\ge c$?
+::: proof
+After removing redundant rows and sorting the threshold weights, the proof checks all 1,172 nonempty minimal covers in the six-axis inventory. For covers with a short translation, it checks the real and grid score bounds by residue class starting at the first odd radius at least $7$. The translation lengths divide $60$ in the index $n$ of the radius $r=2n+1$, giving a common radius shift of $120$. The example with weights $(7,3,3,3,1,1)$ and quota $9$ has $E(5)=1$ and $E(125)=0$, so the equality fails at radius $5$. The full proof is checked by the Lean kernel.
 :::
