@@ -1,0 +1,59 @@
+# Address and Length Transitions for Native Two-Letter Readouts
+
+The two-letter problem has changes in the smallest address set that attains the full readout, as well as length thresholds where the optimizing mounting changes. This appendix treats these transitions in the offset neighborhoods and near zero signed clock.
+
+## Complete addresses around the upper triple curve {#ou-rh-thin-native-primitive-two-letter-upper-offset-addresses}
+
+Keep the compact adapted offset neighborhood of the [upper real–mixed/axis equality](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-corner-axis-triple). Write
+$$
+V_A=\min_y A,\qquad V_{AR}=\min_y\max(A,R),\qquad
+V_{AB}=\min_y\max(A,B),\qquad V=\min_y\max(A,B,R).
+$$
+These are the exact length-matched minima, using the signed analytic continuations. The address count and first complete prefix throughout the neighborhood are as follows. Take the first applicable row.
+
+| Exact comparison | Minimum addresses | Paired prefix | Same-sign forward | Opposite-sign forward |
+| --- | ---: | ---: | ---: | ---: |
+| $V=V_A$ | 4 | 19 | 118 | 59 |
+| $V=V_{AR}$ | 6 | 22 | 118 | 59 |
+| $V=V_{AB}$ | 8 | 446 | 446 | 730 |
+| $V>V_{AR}$ and $V>V_{AB}$ | 10 | 446 | 446 | 730 |
+
+The corresponding sets contain the four real types, with the two transverse doubled types and the four strong non-real types added as required. The axial doubled type has strict slack throughout this neighborhood.
+
+### Exact comparison of address sets
+
+Each listed set contains the four real projective rows. The short-path bound and the spanning odd rows in the [reduced-panel localization](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-lower-corner-axis) apply to every selected set. An $O(s^2)$ candidate for such a set has full readout $O(s^2)$, so the full leading word exclusion forces the two-letter class. The real lower bound and a least-gap axis witness localize every reduced minimizing sequence to the preferred branch with $h-h_{\min}=O(s^4)$ and roll $O(s^2)$. In each ray this gives the corresponding exact envelope. With only real rows the envelope is $A$. Adding the transverse axes gives $\max(A,R)$, adding the strong non-real rows gives $\max(A,B)$, and adding both gives $\max(A,B,R)$. The roll proofs for these reduced sets are the same opposing-slope comparisons as for the full set, with the omitted rows absent. Thus the four stated minima also hold globally for the selected sets.
+
+Every real type is necessary. On the ray where a deleted real type is weak, choose the full optimizer on the positive minor side, or at the axis if its optimal roll is zero. A small positive roll decreases every remaining active strong corner and the major doubled transverse row. At zero roll the latter decreases strictly at quadratic order. All unmatched rows have slack. This yields a strict deficit after deleting the weak type. When $V>V_A$, a set with four real types and just one extra still leaves a ray lacking both its major doubled transverse type and its strong non-real type. At the real minimizing mounting, the axis on that ray gives the smaller value $V_A$.
+
+If $V>V_{AR}$, every strong non-real type is necessary. On the ray of a missing type take the real–axis optimum, at the axis or the positive real–axis crossing. The remaining rows there give the smaller value $V_{AR}$. If $V>V_{AB}$, either missing transverse type permits the corner optimum on its major ray, giving $V_{AB}<V$. These strict deficits give the lower bounds in the table. The first-occurrence lists for the [real and mixed corner types](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches) then give the prefixes. In the paired six-address case the shorter prefix also fails because it leaves a ray with neither a major transverse type nor a strong non-real type. This applies even when both reduced panels independently attain the full value. Six takes precedence in that case.
+
+### Explicit boundaries in the scaled coordinates
+
+For the limiting polynomials $\mathcal A=(r^2+r)/2$, $\mathcal B=r^2/2-r/8+\beta$, and $\mathcal R=r^2+\rho$, the four-address region is exactly $\beta\le-5/16$ and $\rho\le-3/8$, evaluated at the real minimum $r=-1/2$.
+
+The real–axis optimizer is $r_{AR}=-1/2$ for $\rho\le-3/8$, $r_{AR}=(1-\sqrt{1-8\rho})/2$ for $-3/8<\rho<0$, and $r_{AR}=0$ for $\rho\ge0$. These follow by comparing the minimizing points of the two strictly convex functions and their crossing between those points. The full limiting minimum equals the real–axis minimum precisely when $\beta\le\beta_{AR}(\rho)$, where
+$$
+\beta_{AR}(\rho)=
+\begin{cases}
+-5/16,&\rho\le-3/8,\\
+5r_{AR}/8,&-3/8<\rho<0,\\
+\rho,&\rho\ge0.
+\end{cases}
+$$
+Indeed the inequality says that $\mathcal B$ at $r_{AR}$ does not exceed the real–axis minimum. The same argument for the corner optimizer $r_{AB}$, obtained by clamping $8\beta/5$ to $[-1/2,1/8]$, gives equality with the corner minimum precisely when $\rho\le\rho_{AB}(\beta)$, with
+$$
+\rho_{AB}(\beta)=
+\begin{cases}
+-3/8,&\beta\le-5/16,\\
+r_{AB}(1-r_{AB})/2,&-5/16<\beta<5/64,\\
+\beta-3/128,&\beta\ge5/64.
+\end{cases}
+$$
+The limiting ten-address region can therefore be written as the single strip $\beta>0,\ \rho_{AB}(\beta)<\rho<\beta$. Indeed, for $\rho<0$ a strict failure of the real–axis comparison implies the corner minimizer lies farther right than the real–axis minimizer and has $\rho_{AB}(\beta)\ge\rho$. For $\rho\ge0$, both failures require $\beta>\rho$ and $\rho>\rho_{AB}(\beta)$.
+
+Strict inequalities away from these limiting boundaries give the corresponding exact finite-span counts for small $s>0$. The unique strictly convex reduced minimizers converge in the scaled coordinates, so a strict slack at a reduced minimizer persists. Conversely a strict violation persists and precludes equality of minima. On the boundaries the finite-span count uses the exact comparisons of the first table.
+
+At finite span the two reduced-panel boundaries are also single graphs in the offset chart wherever their roots lie in its interior. Here the normalized analytic objectives converge jointly in $C^2$ in $(r,\beta,\rho)$, including the mixed parameter derivatives, by the analytic factorizations of the upper triple calculation. For the real–axis minimum, the exact minimizing $r$ is locally either one of its stationary points or the crossing between them. The two points stay separated, and the difference derivative at an intervening crossing tends to $1/2-r$, bounded away from zero there. The corresponding corner difference derivative tends to $5/8$. Thus the normalized real–axis minimizer is Lipschitz in $\beta$ with constant $o(1)$, and the normalized corner minimizer is Lipschitz in $\rho$ with constant $o(1)$. This holds across the changes of active panel, since the stationary and crossing branches agree there. Evaluating $(B-V_{AR})/E_0$ at the real–axis minimizer gives a function strictly increasing in $\beta$, with difference quotients $1+o(1)$; evaluating $(R-V_{AB})/E_0$ at the corner minimizer gives the analogous function of $\rho$. Their unique local roots locate the exact boundaries and converge to the displayed limiting graphs.
+
+The replay takes four open offset pairs, one in each case, for both clock signs. It recomputes the exact length-matched reduced optima and tests their predicted selected sets and previous-prefix deficits in all three detector conventions.
