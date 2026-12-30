@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b52d615a87ad6978f47b720a2b6fd0c645dc0e95",
-  "pinned_at": "2026-12-30T21:18:31Z",
+  "commit": "efea5bf9486b5d5e913355e8bf3e2da716a0deac",
+  "pinned_at": "2026-12-30T23:38:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -48371,6 +48371,44 @@
       "statement_id": "sha256:73971b9d5bb290e9bb03eb408308401671ffca4f37185c5e857b5f7dae0055d2",
       "line": 73,
       "signature": "theorem xor_not_represented_without_comp (t : Term (Fin 2)) (h : t.omits .comp) : ¬ ∀ a : Fin 2 → Affine, t.eval cycleAxes a = wordXor (a 0) (a 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeFeedback.action_fault_priority": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeFeedback",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTapeFeedback.action_fault_priority",
+      "kind": "theorem",
+      "statement_id": "sha256:c5f5d606821861df20df42ad0e57e38affe116c2b119932de1b65a4edada4518",
+      "line": 216,
+      "signature": "theorem action_fault_priority (current next opcode : Digits) : faultDigit current next opcode = if ¬ validState current then 1 else if ¬ validAction next opcode then 2 else 0",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeFeedback.bare_scan_no_fault_readout": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeFeedback",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTapeFeedback.bare_scan_no_fault_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:c5f5d606821861df20df42ad0e57e38affe116c2b119932de1b65a4edada4518",
+      "line": 336,
+      "signature": "theorem bare_scan_no_fault_readout : ¬ ∃ observe : (Bool → Affine) → Bool, ∀ t : Tape, observe (bareInputs t) = reportsSymbolFault (tick reference ⟨0, t⟩)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeFeedback.step_matches_tick": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeFeedback",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTapeFeedback.step_matches_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:c5f5d606821861df20df42ad0e57e38affe116c2b119932de1b65a4edada4518",
+      "line": 311,
+      "signature": "theorem step_matches_tick (q : Fin 6) (t : Tape) (scanValid : t.scan.val < 4) : Matches (initialLane q t) (tick reference ⟨Fin.castLE referenceFits q, t⟩) (step (initialLane q t))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
