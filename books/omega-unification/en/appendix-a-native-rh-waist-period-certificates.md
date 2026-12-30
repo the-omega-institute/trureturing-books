@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $453$ rule out a $1458$-tick word. Finite fields give the constructions. The exclusion follows from two squared norms and a weighted count of short pairs. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $453$ rule out a $1458$-tick word. Finite fields give the constructions. Two squared norms and a weighted count of close pairs give the doubled-period obstruction. Tracking both ends of a sliding window and testing four sets of frequencies rule out a $2187$-tick word when observations extend through lag $747$. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -194,6 +194,114 @@ Write $a_i$ for the entries of this array. Move one unit from lag $547$ to $551$
 :::
 
 On a cycle the two directions of a bit change occur equally often. For any realizing length $L'$ the first lag therefore requires $16L'/729$ to be an integer, so $729\mid L'$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-453]. Every realizing period through lag $453$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
+
+## Twenty-three more lags test the triple period {#sec-waist-triple-period}
+
+Count how often the less frequent endpoint appears in one turn of the clock. If a $2187$-tick clock matches through lag $724$, this count must be $88$. The next $23$ observations must then include a mismatch above the plateau. The signs of the departures also constrain the endpoint count.
+
+::: {.theorem #thm-waist-triple-period title="The triple clock is excluded at lag 747" status="written-proof" proof="pf-waist-triple-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4460"}
+Let a cyclic binary word of length $N=2187$ agree through lag $363$ with the target $q_j^\star=2(14\min(j,1)+2\min(j,7))/729$. Agreement through $s$ means $q_j=q_j^\star$ for all $0\le j\le s$. Write $x_i$ for the bits, taking the rarer symbol as one. Then $q_j=2(w-A_j)/N$. Put $c=w-84$ and $H_{s,m}=\sum_{j=s+1}^m(c-A_j)_+$. The following table gives necessary weights under agreement through $s$. At the tested weight, at least the displayed number of lags in $s<j\le m$ have $q_j>56/729$, and their summed excess is at least $2H_{\min}/2187$, where $H_{\min}$ is the indicated lower bound on $H_{s,m}$.
+
+| $s$ | Necessary $w$ | $m$ | Tested $w$ | $H_{\min}$ | At least this many rises |
+|---:|---:|---:|---:|---:|---:|
+| 363 | 87–92 | 453 | 91 | 13 | 2 |
+| 363 | 87–92 | 453 | 92 | 232 | 29 |
+| 453 | 87–90 | 724 | 89 | 203 | 41 |
+| 453 | 87–90 | 724 | 90 | 598 | 100 |
+| 724 | 88 | 747 | 88 | 2 | 1 |
+
+For $w=87$ agreement through $723$ forces $A_{724}\ge4$, so the mismatch there falls below the plateau. Agreement through $724$ forces $w=88$ and a summed positive excess of at least $4/2187$ at $725$ through $747$. If there is agreement through $746$, then $q_{747}\ge172/2187$. For any length $L$, agreement through $747$ implies $L\ge2916$.
+:::
+
+::: {.proof #pf-waist-triple-period}
+**From the clock to a count.** For the prescribed fractions, $w-A_j=42+6\min(j,7)$ at each observed positive lag. Thus $0\le c=A_7\le1009$ and $A_j=c+6(7-j)_+$ at the observed positive lags. At a lag on the target plateau, each unit lost from the level $c$ raises the mismatch by $2/N$. With a uniformly sampled phase the edge deficit scales this excess by a fixed factor. The period inference from deficits requires that factor to be positive.
+
+**Two end counts.** For agreement to $m\ge363$ count the ones at sites $i,\ldots,i+m$ with both end bits counted twice. Write $Q=m+3$ for the total coefficient and $Y_i$ for the weighted count. Subtracting the constant $c$ from each overlap leaves $84$ at zero and $6(7-j)_+$ on either side. The plain window contributes $336(m+1)-672$ to the residual square sum. Each endpoint row sums to $210$, and the mutual residual there vanishes. Adding $4\cdot210+2\cdot84$ gives
+$$
+\sum_iY_i=wQ,\qquad\sum_i Y_i^2=cQ^2+336(Q-1).
+$$
+For $m=363$, $\sum_i(Y_i-14)(Y_i-15)$ increases with $c$ and equals $-62982$ at $c=2$. Integer counts force $c\ge3$.
+
+**A forced dip for weight 87.** Suppose $c=3$ and the data agree through $723$. Write $d=A_{724}-3$ and assume $d\le0$. Track both ends of a moving window using
+$$
+e_i=29-\sum_{j=0}^{724}x_{i+j},\quad a_j=x_{i+j},\quad b_j=x_{i+725+j}\quad(0\le j\le5).
+$$
+The plain count gives $\sum_i e_i=348$, $\sum_i e_i^2=720+2d$, since the longest lag appears once in each direction. Thus $\sum_i e_i(e_i-1)\le372$. Each term is nonnegative, so $-18\le e_i\le19$.
+
+Encode the blocks $a,b$ as $X,Y$ with the earliest bit least significant. Use the zero-indexed array $G$ in the [integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/4fd26d28dcf699d5ce51df39197d52f0d448e80d/experiments/omega-waist-triple-period/replay.rs). The following local score $F$ cancels the two unobserved overlaps when summed around the clock.
+$$
+\begin{aligned}
+F={}&G[X]-G[Y]-1504b_0-82a_0a_1+74b_0b_2+430b_0b_3+342b_0b_4+540a_0a_5\\
+&+b_0(-2010a_1-2180a_2-1428a_3-636a_4-656a_5)\\
+&+1276a_0b_0-768a_0b_1+e_i(-59-182a_0+2044b_0-768b_1-38a_4+178a_5).
+\end{aligned}
+$$
+Write $\Sigma$ for summation over $i$. The $G$ contributions cancel by translation. The products $b_0a_j$ sum to $A_{725-j}$ for $j=1,\ldots,5$. Within the window $(\Sigma e_i a_0,\Sigma e_i a_4,\Sigma e_i a_5)=(138-d,30,18)$. Outside it the two combinations for $r=0,1$ give
+$$
+\Sigma\left(e_i b_r+a_0\sum_{j=0}^r b_j\right)
+=29\cdot87-\sum_{j=r+1}^{724}A_j .
+$$
+Multiplying these two values $225-d,264-d$ by $2044,-768$ accounts for both cross terms. Hence $\Sigma F=88122-3104d$ and
+$$
+\Sigma(119 e_i^2-F)=-2442+3342d<0.
+$$
+
+To verify the opposite sign, draw one edge for each $(e,X,Y)$ with $-18\le e,e'=e+a_0-b_0\le19$ and $0\le X,Y<64$. Its cost is $119e^2-F$, and its endpoints are
+$$
+(e,X\bmod32,Y\bmod32)\longrightarrow(e',\lfloor X/2\rfloor,\lfloor Y/2\rfloor).
+$$
+A one-step slide gives this update, so the word gives a closed walk. Start all $38912$ potentials at zero. For $27$ synchronous passes replace each value by the minimum of its old value and the old predecessor values plus the respective incoming costs. On all $153600$ edges, cost plus initial potential minus terminal potential is nonnegative, with $15715$ equalities. These are finite integer checks with the displayed score. The potentials telescope, contradicting the negative sum.
+
+**The cost of leaving the plateau.** For $363\le m\le747$, reflection and $\sum_jA_j=w^2$ give the predicted tail mass under agreement through $m$,
+$$
+U_m=2\sum_{j=m+1}^{1093}A_j=6720-(2m-167)c+c^2.
+$$
+By subadditivity of $w-A_j$, four steps of at most $363$ give $A_j\ge(c-252)_+$ through $1093$. The requirement $U_{363}\ge1460(c-252)_+$ fails on $13\le c\le1009$. Among $c\le12$, nonnegativity of $U_m$ gives $c\le9$ at $453$ and $c\le5$ at $724$.
+
+Recompute the cosine table of the doubled-period proof with $d=\min(j,N-j)$ for $0\le j<N$, replacing the numerator factor $355t$ by $710d$ and $113\cdot729$ by $113N$. Write $T_j$ for the resulting integer. The same error bound applies since the angle stays in $[0,355/113]$. With positive weights $b_k$, let $h_j=\sum_k b_kT_{kj\bmod N}$ and put
+$$
+M=\max_{m<j\le1093}h_j,\qquad
+B_m(c)=wh_0+2\sum_{j=1}^m h_j(c+6(7-j)_+)+M U_m+2w^2\sum_k b_k .
+$$
+With exact cosines the weighted transform of $A$ is a nonnegative sum of squared moduli. The scaled error is bounded by $2w^2\sum b_k$. Charging the remaining mass at the maximum gives $0\le B_m(c)$ under agreement through $m$. The first three rows violate this for every listed $c$. The last column gives the budget at the left endpoint of each row.
+
+| Observation endpoint $m$ | $c$ excluded | Frequencies $k$ in order | $B_m$ at the left endpoint |
+|---:|---:|---|---:|
+| 363 | 9–12 | $3,4,5,6$ | $-75081860826$ |
+| 453 | 7–9 | $3,4,5$ | $-197861312542$ |
+| 724 | 5 | $2$ | $-808225036$ |
+| 747 | 4 | $2,5,8,11,14,17,22,27,32,37,40$ | $-2090092223320$ |
+
+The corresponding weights follow the frequency order of each row.
+$$
+\begin{aligned}
+b^{(363)}&=(2529,3624,1888,1959),\\
+b^{(453)}&=(5101,2585,2314),\\
+b^{(724)}&=(1),\\
+b^{(747)}&=(521953,239455,130752,67263,29264,\\
+&\hspace{2em}8878,1507,502,225,136,66).
+\end{aligned}
+$$
+Agreement through $724$ thus forces $c=4$. The final row excludes this last value at $747$.
+
+To quantify the discrepancy, assume only agreement through $s$. In the actual tail mass replace $U_m$ by $U_m+2\sum_{j=s+1}^m(c-A_j)$. Restoring the observed part of the transform gives
+$$
+0\le B_m(c)+\sum_{j=s+1}^m2(M-h_j)(c-A_j).
+$$
+Each of these prices $2(M-h_j)$ is positive in the five tests of the first table. Repeat each price $c$ times and sort the combined list in decreasing order. Discarding the negative contributions can only increase the bound. The sum of the first $H_{s,m}$ prices must cover $-B_m(c)$ because one lag supplies at most $c$ deficit units. The shortest prefix reaching that gap has the length in the fifth column. Dividing by $c$ and rounding up gives the sixth column. For $725,\ldots,747$ even the largest price $1821879991570$ falls short of $2090092223320$. Two units require a mismatch of at least $2(88-2)/2187$ if only lag $747$ is left. [Proof and integer certificates](https://github.com/the-omega-institute/trureturing-experiments/blob/4fd26d28dcf699d5ce51df39197d52f0d448e80d/experiments/omega-waist-triple-period/README.md)
+:::
+
+**What to measure after lag 363.** Suppose the length is $2187$ and only the first $363$ lags are fixed. At weight $87$ some mismatch must fall below the plateau by lag $724$. Otherwise $d_j=A_j-3\le0$ throughout $364\le j\le724$. In the moving window the sum of $e_i(e_i-1)$ now equals $372+2\sum_{j=364}^{724}(725-j)d_j$, so the same graph applies. Expanding the score above gives
+$$
+\sum_i(119e_i^2-F)=-2442+\sum_{j=364}^{724}\lambda_jd_j .
+$$
+Here the square contributes $238(725-j)$ and the linear window terms contribute $-182-38+178+2044-768=1234$ through $719$. For $720,\ldots,724$ the five coefficients $\lambda_j$ including the block products are $2902,2682,3236,3750,3342$. All coefficients are positive, so the cost is negative, contradicting the graph.
+
+At every other remaining weight there must be a rise by $747$. For $91,92$ use the first two tests. For $89,90$ the prices at $m=724$ stay positive back to $364$, with minimum $2995012$. For $88$ the prices at $m=747$ on $364,\ldots,747$ range from $1103143671078$ to $2357771394808$. A single unit can cover $2090092223320$ only at lags $634$ through $710$, as one checks by comparing the same integer prices with this gap. Even the largest price minus the smallest falls short. Hence a single unit of positive excess would force exact agreement at all other lags from $364$ through $747$. Agreement through $710$ already forces at least two units through $747$, though they need not both occur after $724$.
+
+On a fixed edge with uniform phase and positive unequal-endpoint deficit $\Delta$, agreement through $724$ at length $2187$ makes the sum of positive excesses of the mean deficit over $56\Delta/729$ on the next $23$ observations at least $4\Delta/2187$.
+
+For any length $L$ matching through $747$, the number of changes from zero to one at lag one is $16L/729$. Hence $729\mid L$. Length $729$ fails at lag $729$, where its mismatch is zero. The doubled-period test [@thm-waist-lag-453] excludes $1458$ and [@thm-waist-triple-period] excludes $2187$, giving $L\ge2916$. These bounds leave open the first excluding lag at triple length and the least period through lag $363$.
 
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
