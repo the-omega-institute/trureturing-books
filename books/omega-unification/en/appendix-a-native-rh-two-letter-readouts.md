@@ -696,3 +696,40 @@ $$
 Both switches shift toward smaller signed $d$, with a coefficient strictly between $-304$ and $-296$ for $|M|\le1$.
 
 To compute the coefficients, set $x_0=\sqrt s$, $T=k^2s^3/4$ and use the exact target middle scalar square $(1-2s)/((1-s)(1-2T))$, which follows from the product clock. The skew components of the closed transport matrix are four times the weighted Spin components. For the native triangle set $r=1-2s$, $P=r\exp(4d s^2)$ and $E=\exp(y_0s^2)$. Its Gram determinant is $(1-r)(1+r-2P)-P(E-E^{-1})^2$. If this determinant is $G$ and $S=1+r+\sqrt P(E+E^{-1})$, the native weighted radius is $S\sqrt G/(S^2+G)$. The replay uses ball series for these coefficients and evaluates the original gate traces at the boundary clocks.
+
+## The weak corner at the non-real–mixed boundary {#ou-rh-thin-native-primitive-two-letter-nonreal-mixed-boundary}
+
+Keep the symmetric target, limiting height tilt and preferred mounting. Put $D=|d|$, $s=x_0^2$, and $h=z+Ms^3$ with $|M|\le1$. At $J=3D/2$, the weak non-real slope and the real slope have the same cubic coefficient, while the strong non-real slope has strict clearance. At the optimized corner roll the weak non-real slope wins for $d<0$, and the weak real slope wins for $d>0$. For the negative clock we locate the transverse length threshold where the corner set ceases to suffice. For the positive clock we locate both mixed-panel stationary thresholds, with the same leading offset and a positive gap of order $s^7$.
+
+### Compare the weak slopes at the crossing roll
+
+Set $\epsilon=\operatorname{sgn}(d)$ and use $X,Y,x_a,x_b,y_b$ and $\tau$ from the [real–mixed boundary calculation](#ou-rh-thin-native-primitive-two-letter-real-mixed-boundary). In particular $X=x_as+x_bs^2+o(s^2)$, $Y=Js/(2z_0)+y_bs^2+o(s^2)$, and $\tau=d s^3+\tau_1s^4+o(s^4)$ with $\tau_1=g+du+z_0^2$. Take the positive roll angle toward the weak slope. At the roll where the weak real and strong non-real readings agree, the [mixed crossing equations](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches) give $\theta/s\to\alpha=D/(2z_0)$. The slope difference has nonzero roll derivative after division by $s^2$, so the scaled crossing angle is analytic at zero span in an analytic imbalance chart.
+
+Put $r=\cos\theta+\sin\theta$ and $t=\cos\theta-\sin\theta$. The weak non-real reading minus the real reading on the same slope is
+$$
+-\frac{\epsilon}{2}\left(\frac{(rX-\epsilon tY+z)^2}{A}
+                     -\frac{(r(X-h)-\epsilon tY)^2}{B}-\tau\right)-|\tau| .
+$$
+Its cubic coefficient is $J-3D/2$. At the boundary the fourth-order coefficient at the test roll is
+$$
+F_d(M)=-2z_0(\epsilon x_b-y_b)
+       -\frac{(2z_1+M)(D-J)}{2z_0}
+       -\frac{\alpha(3D+J)}2-\frac{\epsilon\tau_1}2.
+$$
+The roll term follows from $r=1+\alpha s+O(s^2)$ and $t=1-\alpha s+O(s^2)$. As in the axis calculation, the denominators first affect the square difference at order $s^5$. The coefficient $F_d$ is affine in $M$. Ball-series enclosures at $M=\pm1$ give $600<-\epsilon F_d(M)<700$ throughout the interval. If the weak non-real row is higher at the test roll, it meets the decreasing strong row at a smaller angle, where the weak real row is strictly lower. Otherwise the test roll itself minimizes the corners. This gives the active corner at the true optimum.
+
+For a fixed $M$ and analytic imbalance chart with $y(0,d)=y_0(d)$, let $d_0=\pm2z_0/\sqrt{13}$. The derivative of $J-3D/2$ at $d_0$ is $-13\operatorname{sgn}(d_0)/6$. The exact clock switch satisfies
+$$
+d_*(s,M)=d_0+\frac{6\operatorname{sgn}(d_0)}{13}F_{d_0}(M)s+O(s^2).
+$$
+Both signed clock thresholds move to smaller $d$.
+
+### The transverse length switch for each sign
+
+In both signs the leading transverse location is $M=J$. For $d<0$, the two strict non-real slopes give the analytic corner optimum $C$ of the [exact transverse balance](#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). Let $A_T=2h\cos\theta_C$ be the larger transverse doubled reading at that optimum. On the corner-minimizing mounting, $A_T-C$ has length derivative tending to $a=J/(2bz_0)>0$. Its zero is the single local threshold where the corner set ceases to attain the full optimized value.
+
+For $d>0$ the weak real slope has strict clearance of order $s^4$. This remains true at the real-plus-axis crossing near the upper switch, since both rolls divided by $s$ tend to $\alpha$. The two objectives there are the mixed corner optimum $C$ and the real-plus-axis optimum $R$. The fixed-mounting full value is $\max(C,R)$ by the mixed balance argument. At fixed length use the stationary paths of $C$ and $R$ as in that calculation. The coefficient of the fixed-$h$ imbalance derivative of $C$ is now $B_*=5y_0/24\ne0$, obtained by substituting $J=3D/2$ in the positive-clock formula. With $H=-2D_y a>0$ from the length chart, the upper switches on those paths satisfy
+$$
+\lambda_R-\lambda_C=\frac{3B_*^2}{2Ha}s^7+o(s^7)>0.
+$$
+The replay checks the original gates on every axis ray in all three raw conventions and solves the transverse length equations at the two boundary clocks.
