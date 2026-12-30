@@ -168,12 +168,20 @@ for (const [t,s] of stairs.entries()) {
   eq('Shepard packed word at tick '+t,await detail('Packed word'),String(pack(s)));
 }
 await choose(3);
-for (const w of [21,37,41,42,0,63]) {
+const zoomOptions = [21,37,41,42,0,63];
+eq('Every shipped outgoing word is checked',await page.locator('#controlChoice option').evaluateAll(options =>
+  options.map(option => Number(option.value))),zoomOptions);
+for (const w of zoomOptions) {
   await page.selectOption('#controlChoice',String(w));
   await seek(1);
   eq('Harvest at '+w,await detail('Current balance'),String(E(w)));
-  await seek(2);
+  await page.locator('#stops [data-tick="2"]').click();
   eq('Erase at '+w,await detail('Current balance'),'0');
+  const equation = '+'+E(w)+' −'+E(flip(w))+' = 0';
+  eq('English erase equation for '+w,await result(page),'Zoom ledger · Balance = 0 · '+equation);
+  await page.locator('[data-lang-set="zh"]').click();
+  eq('Chinese erase equation for '+w,await result(page),'缩放账 · 余额 = 0 · '+equation);
+  await page.locator('[data-lang-set="en"]').click();
 }
 await choose(4);
 await seek(5);

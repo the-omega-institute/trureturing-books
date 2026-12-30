@@ -595,7 +595,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 
 `closed-4096-shepard-descent-no-perpetual-motion-sandbox`（`OMEGA//NO-PERPETUAL-4096`，§39.25，原命题 `A232`）青色标下降、系统或保留面，品红标回卷、浴、擦除税与余链支撑，紫色标闭合基环、壳、喉口与负载格。琥珀只标当前选择。四极势的 256 个闭环全部结平；系统与浴在 4096 个态上双射并守恒，第 6 拍的 `2751` 回流至第 12 拍的 `1344`。四壳周期为 4，总势为 12；64 个缩放账的净功为零。余链 `1153` 在保留六面上无旋，赤道奇环流，有限负载满后停止取功。依据分为 `NUM / MODEL / ARGUED / OPEN`，开放问题锚为 `#prob-ch39-closed-4096-macroscopic-poincare-horizon-and-floquet-load`。
 
-`klein-moving-attractor-rolling-credit-sandbox`（`OMEGA//KLEIN-ATTRACTOR-CREDIT`，§39.26，原命题 `A233`）青色标异或图、当前所跟踪的壳与活跃信用，品红标对跖终点、势与边界反转，紫色标喉道焦点、固定核与展期回路，灰色标静止或字零，琥珀只标当前选择。球面抵达固定南极后无下坡，移动对跖点始终在六位之外。借款通量分布为 `[8,24,24,8]`，零借款态无固定点。展期周期为 8，各壳轮流读到字 0；阶梯周期为 4，各壳轮流读到零势字 42。强制全零第 1 拍重燃，第 8 拍暂归零，第 9 拍再燃。开放问题锚为 `#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing`。
+`klein-moving-attractor-rolling-credit-sandbox`（`OMEGA//KLEIN-ATTRACTOR-CREDIT`，§39.26，原命题 `A233`）青色标异或图、活跃壳与活跃信用，品红标对跖终点、势与边界反转，紫色标喉道焦点、固定核与展期回路，灰色标静止或字零，琥珀只标当前选择。球面抵达固定南极后无下坡，移动对跖点始终在六位之外。借款通量分布为 `[8,24,24,8]`，零借款态无固定点。展期周期为 8，各壳轮流读到字 0；阶梯周期为 4，各壳轮流读到零势字 42。强制全零第 1 拍重燃，第 8 拍暂归零，第 9 拍再燃。开放问题锚为 `#prob-ch39-klein-cosmological-topology-and-multi-observer-credit-clearing`。
 
 ## 正文里的引用（中英文版本位置与卡名相同）
 

@@ -57,7 +57,7 @@ const row = (zh,en,value,cls = '') => [L(zh,en),value,cls];
 const orbitOptions = orbits.map(({label},i) => [i,...label]);
 const presets = {
   [HORIZON]: {
-    still:6, end:6, rate:1.35, view:[-.16,.26,1], width:1.82,
+    still:6, end:6, rate:1.35, view:[-.30,.33,1], width:1.82,
     title:['固定南极与移动视界','Fixed south pole and moving horizon'], caption:['球面与 Klein 异或图','Sphere and Klein XOR chart'],
     note:['球面抵达固定南极时已无下坡；Klein 图每走一步便重定对跖点。','At the fixed south pole, no downhill step remains. On the Klein chart, each step moves the antipode.'],
     legend:[['dim','固定球面','Fixed sphere'],['cyan','Klein 异或图','Klein XOR chart'],['magenta','对跖点','Antipodes'],['violet','喉道焦点','Throat focus']],
@@ -88,7 +88,7 @@ const presets = {
     draw:drawHorizon,
   },
   [STATIC]: {
-    still:3, end:3, rate:1.15, view:[-.29,.43,1], width:1.38,
+    still:3, end:3, rate:1.15, view:[-.29,.17,1], width:1.38,
     title:['零借款态与活跃固定核','Zero loan and active fixed cores'], caption:['三对位的通量普查','Flux census over three bit pairs'],
     note:['零通量的八个字两两互换。八个固定核的三对位都不同。','The eight zero-flux words exchange in pairs. All three bit pairs differ in each fixed core.'],
     legend:[['dim','同位对','Equal pairs'],['cyan','异位对','Unequal pairs'],['violet','Klein 固定核','Klein fixed cores']],
@@ -188,6 +188,7 @@ const presets = {
 const { sin,cos,PI } = Math;
 const tau = 2*PI;
 const circle = (r,a,z = 0) => [r*cos(a),r*sin(a),z];
+const shellAngle = i => -1.18+i*tau/4;
 const sampleLine = (n,fn) => range(n+1).map(i => fn(i/n));
 const tube = (key, vertices, color, width, alpha = 1) => sc.tube(key,vertices,{color,width,alpha,pick:false});
 const bead = (key,p,color,r) => sc.bead(p,{key,color,r});
@@ -210,8 +211,8 @@ function drawHorizon({point,size},t,{sphere:s,obs,target,throat}) {
   const left = v => point(add(v,[-.88,0,0])), right = v => point(add(v,[.88,0,0]));
   sphere('fixed-sphere',left,.66,P.dim,1);
   const meridian = i => {
-    const a = i*PI/6;
-    return left([.683*sin(a),-.055*sin(a),.683*cos(a)]);
+    const a = i*PI/6, r = i === 6 ? .724 : .683;
+    return left([r*sin(a),-.055*sin(a),r*cos(a)]);
   };
   tube('fixed-path',range(7).map(meridian),P.sigma,size*.84);
   bead('south',meridian(6),P.magenta,size*1.38);
@@ -219,48 +220,53 @@ function drawHorizon({point,size},t,{sphere:s,obs,target,throat}) {
 
   // Lay the 64 XOR chart points on the 8 by 8 parameter grid of the immersion.
   const node = w => {
-    const v = kleinPoint(tau*(w & 7)/8,tau*(w >> 3)/8 + .05);
+    const v = kleinPoint(tau*(w & 7)/8 - .15,tau*(w >> 3)/8 + .12);
     return right([v[0],v[1],v[2]+.023]);
   };
   sc.surface('klein', (u,v) => right(kleinPoint(u,v)), {
-    u:[0,tau],v:[0,tau],nu:72,nv:28,color:P.cyan,grid:{every:[9,7],alpha:.21},
+    u:[0,tau],v:[0,tau],nu:72,nv:28,color:P.cyan,alpha:.27,grid:{every:[9,7],alpha:.21},
   });
   const near = neighbors(obs);
-  for (const w of words) bead('chart-'+w,node(w),w === target ? P.magenta : w === throat ? P.violet : near.includes(w) ? P.cyan : P.dim,
-    w === target || w === throat ? size*1.35 : size*.47);
-  for (const [i,w] of near.entries()) tube('neighbor-'+i,[node(obs),node(w)],P.cyan,size*.55,.58);
+  for (const w of words) {
+    const neighbor = near.includes(w);
+    const color = w === target ? P.magenta : w === throat ? P.violet : w === obs ? P.sigma : neighbor ? P.cyan : P.dim;
+    const radius = w === target || w === throat ? 1.35 : w === obs || neighbor ? .8 : .42;
+    bead('chart-'+w,node(w),color,size*radius);
+  }
+  for (const [i,w] of near.entries()) tube('neighbor-'+i,[node(obs),node(w)],P.cyan,size*.65,.8);
   tube('horizon-ray',[node(obs),node(target)],P.magenta,size*.65,.8);
   return node(obs);
 }
 function drawStatic({point,size},t,{group}) {
   const radius = .4;
-  const top = i => -.56 + i*.37;
+  const top = i => -.64 + i*.44;
+  const cap = i => top(i)+(i === t ? .105 : .054)+.024;
   for (const [i,n] of histogram.entries()) {
     const r = radius + n*.019;
     torus('flux-bin-'+i,point,r,i === t ? .105 : .054,top(i),i === 3 ? P.violet : i === t ? P.cyan : P.dim);
     for (let j = 0; j < n; j++)
-      bead('flux-word-'+i+'-'+j,point(circle(r,tau*j/n,top(i)+.047)),i === 3 ? P.violet : i === 0 ? P.dim : P.cyan,size*.64);
+      bead('flux-word-'+i+'-'+j,point(circle(r,tau*j/n,cap(i))),i === 3 ? P.violet : i === 0 ? P.dim : P.cyan,size*.64);
   }
   // Pair the eight zero-loan words according to the actual throat flip.
   const base = radius + statics.length*.019;
   for (const [i,w] of statics.entries()) {
     const j = statics.indexOf(flip(w));
     if (i < j) {
-      const ends = [i,j].map(k => point(circle(base,tau*k/statics.length,top(0)+.047)));
+      const ends = [i,j].map(k => point(circle(base,tau*k/statics.length,cap(0))));
       tube('exchanged-pair-'+i,ends,P.sigma,size*.50,.67);
     }
   }
   for (const [i,w] of group.entries()) for (let b = 0; b < 3; b++) {
     const uneven = ((w >> (2*b)) ^ (w >> (2*b+1))) & 1;
     const r = radius + group.length*.019 - .085*(b+1);
-    bead('pair-'+i+'-'+b,point(circle(r,tau*i/group.length,top(t))),uneven ? P.cyan : P.dim,size*.32);
+    bead('pair-'+i+'-'+b,point(circle(r,tau*i/group.length,cap(t))),uneven ? P.cyan : P.dim,size*.32);
   }
   return point(circle(radius+group.length*.019,-1.2,top(t)+.1));
 }
 function shellRing({point,size},key,shells,center,radius) {
   const around = v => point(add(v,center));
   torus(key+'-ring',around,radius,.09,-.17,P.violet);
-  const places = range(4).map(i => circle(radius,-1.18+i*tau/4,.04));
+  const places = range(4).map(i => circle(radius,shellAngle(i),.04));
   shells.forEach((w,i) => {
     const z = places[i][2], x = places[i][0], y = places[i][1];
     const color = w ? P.cyan : P.dim;
@@ -289,8 +295,8 @@ function drawRelay(area,t,{shells,slot}) {
   const {point,size} = area;
   const places = shellRing(area,'relay',shells,[0,0,0],.76);
   for (let i = 0; i < 4; i++) {
-    const a = -1.18 + (i+.2)*tau/4;
-    const path = sampleLine(16,u => point(circle(.76,a+u*tau*.15,.11+.08*sin(PI*u))));
+    // Each source hands its word to the previous slot, including the throat wrap from 0 to 3.
+    const path = sampleLine(16,u => point(circle(.76,shellAngle(i-.2-.6*u),.11+.08*sin(PI*u))));
     const color = shells[i] ? P.cyan : P.dim;
     tube('relay-path-'+i,path,color,size*.78);
     sc.arrow(path[7],path[12],{color,width:size*.46,headSize:size*1.65});

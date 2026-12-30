@@ -159,6 +159,47 @@ for (const [i,track] of [rolling,stair].entries()) {
     const {potential,loan} = total(ws);
     eq('Relay ledger '+i+', tick '+t,await detail('Potential / loan flux'),potential+' / '+loan);
     eq('Relay words '+i+', tick '+t,await detail('Shell words'),'('+ws.join(', ')+')');
+    const geometry = await page.evaluate(() => {
+      const scene = TRV.solids[0];
+      const {tube,arrow} = scene;
+      const paths = [], arrows = [];
+      scene.tube = (key,points,options) => {
+        if (key.startsWith('relay-path-')) paths.push({key,points,color:options.color});
+        return tube(key,points,options);
+      };
+      scene.arrow = (tail,tip,options) => {
+        arrows.push({tail,tip,color:options.color});
+        return arrow(tail,tip,options);
+      };
+      try {
+        scene.refresh();
+        TRV.kit.flush();
+      } finally {
+        Object.assign(scene,{tube,arrow});
+      }
+      const marks = scene.marks();
+      const centers = Array.from({length:4},(_,slot) => {
+        const bits = marks.filter(mark => mark.key.startsWith('relay-slot-'+slot+'-bit-'));
+        return [0,1,2].map(axis => bits.reduce((sum,mark) => sum+mark.p[axis],0)/bits.length);
+      });
+      const nearest = point => centers.map(center => Math.hypot(...center.map((v,d) => v-point[d])))
+        .reduce((best,distance,slot,distances) => distance < distances[best] ? slot : best,0);
+      return {
+        arrows:arrows.length,
+        routes:paths.map(({key,points,color},j) => {
+          const {tail,tip,color:arrowColor} = arrows[j] || {};
+          const index = point => points.findIndex(p => point && p.every((v,d) => v === point[d]));
+          return [key,nearest(points[0]),nearest(points.at(-1)),index(tail) >= 0 && index(tip) > index(tail),
+            color === TRV.palette.cyan && arrowColor === color ? 'active' :
+              color === TRV.palette.dim && arrowColor === color ? 'settled' : 'wrong color'];
+        }),
+      };
+    });
+    const destinations = [3,0,1,2];
+    eq('Relay '+i+', tick '+t+' follows the next-tick transfer',geometry,{
+      arrows:4,
+      routes:ws.map((w,slot) => ['relay-path-'+slot,slot,destinations[slot],true,w ? 'active' : 'settled']),
+    });
   }
 }
 await choose(4);
@@ -179,6 +220,22 @@ async function detail(label) {
 }
 
 function result(p) { return p.locator('#stageResult').innerText(); }
+async function checkHorizonMarkers(p,label) {
+  const observer = sphere[6], adjacent = neighbors(observer);
+  const words = [observer,focus(observer),antipode(observer),...adjacent];
+  const keys = ['spherical-observer','collar',...words.map(w => 'chart-'+w)];
+  const visibility = await p.evaluate(keys => {
+    const marks = TRV.solids[0].marks();
+    const stage = document.getElementById('stage'), bounds = stage.getBoundingClientRect();
+    const top = bounds.top + parseFloat(stage.style.getPropertyValue('--scene-top'));
+    const bottom = bounds.bottom - parseFloat(stage.style.getPropertyValue('--scene-bottom'));
+    return keys.map(key => {
+      const m = marks.find(mark => mark.key === key);
+      return [key,Boolean(m && !m.hidden && m.x > bounds.left && m.x < bounds.right && m.y > top && m.y < bottom)];
+    });
+  },keys);
+  eq(label+' keeps the two observers, focus, moving antipode and six neighbors visible',visibility,keys.map(key => [key,true]));
+}
 async function seek(t) { await page.locator('#dial').fill(String(t)); }
 async function choose(i) {
   const [slug,frame,end,choice] = cards[i];
@@ -324,6 +381,17 @@ for (const [li,lang] of ['zh','en'].entries()) {
         Math.abs(r.width-innerWidth) < 1 && Math.abs(r.height-innerHeight) < 1;
     }));
     eq(label+' exact result',await result(still),lang === 'zh' ? zh : en);
+    if (key === cards[0][0]) {
+      await checkHorizonMarkers(still,label);
+      const embed = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+key,{
+        viewport:{width:740,height:500},locale:lang === 'zh' ? 'zh-CN' : lang,reducedMotion:'reduce',
+      });
+      await embed.locator('#stops [data-tick="'+frame+'"]').click();
+      await settle(embed);
+      eq(lang+' horizon embed exact result',await result(embed),lang === 'zh' ? zh : en);
+      await checkHorizonMarkers(embed,lang+' horizon embed');
+      await embed.context().close();
+    }
     if (key === cards[2][0]) {
       const active = still.locator('#legend > span').first();
       eq(label+' labels the cyan swatch as active shells',await active.innerText(),lang === 'zh' ? '活跃壳' : 'Active shells');

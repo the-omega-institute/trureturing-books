@@ -180,7 +180,7 @@ const presets = {
       const a = ledger(w), balance = (t >= 1 ? a.gain : 0) + (t === 2 ? a.tax : 0);
       return {
         ...a, result: L('缩放账','Zoom ledger') + ' · ' + L('余额','Balance') + ' = ' + balance + ' · ' +
-          (t === 2 ? signed(a.gain) + ' ' + signed(a.tax) + ' = ' + (a.gain + a.tax) : 's₀ = ' + w),
+          (t === 2 ? '+' + a.gain + ' −' + Math.abs(a.tax) + ' = ' + (a.gain + a.tax) : 's₀ = ' + w),
         rows: [row('当前余额','Current balance',balance,'key'),row('收益','Gain',signed(a.gain),'c'),
           row('擦除成本','Erasure cost',signed(a.tax),'m'),row('喉口翻转','Throat flip',w + ' → ' + a.outgoing),
           row('净功为零','Zero net work',count(flipAudit.isometries,words.length)),row('对合','Involution',count(flipAudit.involutions,words.length))],
@@ -245,9 +245,9 @@ function drawLoop({point,size},t,{v,delta}) {
     const path = sampleLine(24,u => point(circle(.8,a+u*tau/4,top(i)+(top(i+1)-top(i))*u)));
     tube('drop-'+i,path,i < t ? color : P.dim,size*(i < t ? 1.7 : .82));
     sc.arrow(path[10],path[15],{color:i < t ? color : P.dim,width:size*.42,headSize:size*1.75});
-    bead('potential-'+i,point(circle(.8,a,top(i))),P.sigma,size*1.25);
+    bead('potential-'+i,point(circle(.8,a,top(i)+.075)),P.sigma,size*1.25);
   }
-  return point(circle(.8,angle(t),top(t)));
+  return point(circle(.8,angle(t),top(t)+.075));
 }
 function drawBath({point,size},t,{sys,bath,flux}) {
   const z = .02;
@@ -271,7 +271,7 @@ function drawStair({point,size},t,{values}) {
     const radius = .35+i*.19, z = -.53+E*.17, a = -.94 + i*.14;
     torus('shell-'+i,point,radius,.062,z,P.violet);
     for (let n = 0; n < 10; n++)
-      bead('shell-cell-'+i+'-'+n,point(circle(radius,tau*n/10,z+.047)),n < E ? P.cyan : P.dim,size*.59);
+      bead('shell-cell-'+i+'-'+n,point(circle(radius,tau*(n/10-.25),z+.105)),n < E ? P.cyan : P.dim,size*.59);
     const p = point(circle(radius,a,z+.08));
     bead('shell-read-'+i,p,P.cyan,size*1.6);
     return p;
@@ -309,15 +309,15 @@ function drawArc({point,size},t,{coupled,work}) {
     }, {u:[0,PI/2],v:[0,PI/2],nu:16,nv:12,color:P.cyan,alpha:.38, grid:{every:[4,4],alpha:.13}});
   }
   arcs.forEach((path,i) => tube('arc-'+i,path.map(center),(cocycle >> i) & 1 ? P.magenta : P.dim,size*((cocycle >> i) & 1 ? 1.18 : .62)));
-  axes.forEach((axis,i) => bead('axis-'+i,center(axis),P.sigma,size*.88));
-  const phase = t % 4, pulse = center(arcs[phase][8]);
+  axes.forEach((axis,i) => bead('axis-'+i,center(scale(axis,1.065)),P.sigma,size*.88));
+  const phase = t % 4, pulse = center(scale(arcs[phase][8],1.065));
   bead('current',pulse,P.magenta,size*1.7);
   const bay = [1.0,0,0];
   column('load-hub',point,bay,-.51,.53,.21,P.violet);
   for (let i = 0; i < capacity; i++) {
     const z = -.44+i*.19, full = i < work;
     torus('load-slot-'+i, v => point(add(v,bay)),.21,.053,z,full ? P.violet : P.dim);
-    bead('load-cell-'+i,point([bay[0],-.225,z]),full ? P.sigma : P.dim,size*.87);
+    bead('load-cell-'+i,point([bay[0],-.225,z+.075]),full ? P.sigma : P.dim,size*.87);
   }
   const entry = point([.8,0,-.44]);
   tube('coupling',[center([1,0,0]),point([.64,0,-.31]),entry],coupled ? P.violet : P.dim,size*.85,coupled ? 1 : .4);
