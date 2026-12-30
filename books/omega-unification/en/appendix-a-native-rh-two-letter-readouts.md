@@ -451,3 +451,54 @@ The root enclosure puts this coefficient in $(1.19,1.21)\,10^{-7}$. It has the t
 The witness has a transverse gap of order $s$, whereas its axial gap is of order $s^2$. For any one extra row with a nonzero transverse component, choose the common detector roll to cancel that row's odd part. Its paired or forward readout is then the magnitude of its even part. For any unit gate factors $(a,L),(b,R)$ this even difference has magnitude at most $2(\|v_c\|^2+\|v_n\|^2)$, by $\|L\|\|R\|+|ab|\le1$ and the unit Spin identity. Its coefficient in units of $s^2$ is at most $2(1/4+0.03^2)=0.5018$, strictly below $2z_0$. If the extra row is purely axial of magnitude at most one, its odd contribution increases the bound by at most $z_0$, still strictly below $2z_0$ because $z_0=k/4>0.5018$. A second doubled axial row gives the same strictly smaller reading already obtained. Thus the doubled axial row with any one other address gives strictly less than the full plateau on a suitable roll of this exact six-letter lift. Three addresses are necessary.
 
 The replay checks the leading length root, the signed axial polynomial, and a finite exact clock and length lift. It verifies the strict two-address deficit with every possible second gate in all three readout conventions.
+
+## Exact length switches at the axial and transverse balances {#ou-rh-thin-native-primitive-two-letter-exact-triple-equality}
+
+Keep the [two-letter triple balance](#ou-rh-thin-native-primitive-two-letter-triple-balance), with $s=x_0^2$, $d=\kappa/4$, $z_0=k/4$, $J=\sqrt{z_0^2-d^2}$, and $b=|w'(0)|$. There is a unique local exact length threshold for sufficiently small positive $s$. At that threshold the minimum address counts are **four** for paired readout and **eight** for either forward orientation, the same as on the smaller-length side. The larger-length side needs six and ten. The first full-strength prefixes are 446 and 730 on both sides and at equality.
+
+### Closed equation for the corner crossing
+
+Use the near-axis coordinates of the triple balance, with common transverse perpendicular projection $p<0$. The corner with positive minor slope has the negative non-real even coefficient before reinforcement, and the other has the positive coefficient. Write $L_c,L_n$ for the weighted components along the transverse difference, $w_c,w_n$ for the Spin scalars, and $h,z$ for the transverse and axial gaps. At roll angle $\theta$, the unweighted projections on the two corner rows are $P_{i,\pm}=\widetilde x_i+\widetilde Z_i\pm\widetilde y_i$. The difference of the two reinforced readouts is exactly
+$$
+2h\sin\theta-2\widetilde x_c\widetilde Z_c.
+$$
+Indeed $P_{i,+}^2+P_{i,-}^2=2(\|v_i\|^2+2\widetilde x_i\widetilde Z_i)$, the native axial coordinate vanishes, and the difference of the squared norms cancels the scalar-square subtraction in the two even terms. Substituting $\widetilde x_c=(L_c\cos\theta-p\sin\theta)/w_c$ and $\widetilde Z_c=z/w_c$ gives the exact two-corner angle
+$$
+\tan\theta_C=\frac{zL_c}{h w_c^2+zp}.
+$$
+Let $C$ be the corner radius at this angle and $A=2h\cos\theta_C$ the larger doubled transverse reading there. The same two formulas hold on every axis ray after orienting the minor coordinate toward the weaker slope. The exact signature symmetries make both formulas independent of which of the three raw conventions is used. At a fixed mounting, $C$ is the optimum of the corner set. The full table attains $C$ precisely when $A\le C$. If $A>C$, the unique crossing with the weaker corner gives a strictly larger optimum.
+
+### Which mounting decides equality
+
+Let $y_C(s,\lambda)$ minimize the exact corner radius for paths of the prescribed length. The axial coefficient at the crossing must be compared on this mounting. To see that it is well defined, write $u=-sU$ on the preferred mounting and $y$ for the normalized imbalance. The length constraint has $\lambda_U/s^2\to b$, and its fixed-$U$ derivative in $y$ is $2Ds(y-y_0)+O(s^2)$, where $D<0$ is the imbalance coefficient of $P_2$. At fixed $U$, $C_y=O(s^3)$, while $C_U/s^2\to J/(2z_0)>0$. Any nearby stationary corner path thus has $y-y_0=O(s)$. The leading word exclusions and the leading corner radius confine all minimizing paths to the preferred mounting near $(y_0,2J)$, so these stationary paths are interior.
+
+Put $y=y_0+sY$ and use $\eta=(\lambda-\lambda_2-w(0)s)/s^2$ as length coordinate. Eliminating $U$ leaves an analytic local constraint. The first $Y$-dependent coefficient of $C$ is at order $s^3$. Its second derivative tends to $-2D J/(2b z_0)>0$, from the quadratic length term and the derivative of the transverse gap. Hence the analytic stationary equation $C_Y/s^3=0$ has a unique local solution, it gives the corner minimum, and $\partial_\lambda y_C=O(1/s)$.
+
+Define the exact switching function by
+$$
+\Delta_C(s,\lambda)=(A-C)(s,\lambda,y_C(s,\lambda)).
+$$
+Its zero is the desired length threshold. At fixed $h$ the first two coefficients of the normalized native transverse radius are independent of $y$, so $\partial_y C|_h=O(s^4)$ and $\partial_y(A-C)|_h=O(s^4)$. At the stationary corner path, $C_h\to1$ gives $\partial_y h|_\lambda=O(s^4)$. The exact angle formula and the coordinate expressions for $C,A$ give $(A-C)_h\to1$. Finally $\partial_\lambda h\to J/(2bz_0)$ at fixed $y$, by the [length-to-gap calculation](#ou-rh-thin-native-primitive-two-letter-axial-detachment). Combining the derivatives gives
+$$
+\partial_\lambda\Delta_C\longrightarrow J/(2b z_0)>0.
+$$
+The strict $K$ sides in the [higher-order selector](#ou-rh-thin-native-primitive-two-letter-triple-balance) supply opposite signs of $\Delta_C$. Indeed a stationary corner path differs from the least-gap path by $o(s^4)$ in transverse gap, using the fixed-$h$ derivative bound and the same local convexity. Thus the zero is unique at each sufficiently small span.
+
+### Exact equality and the necessary types
+
+If $\Delta_C\le0$, the corner-optimal mounting attains the full value. Since every full readout bounds the corner readout, the two path infima are equal. If $\Delta_C>0$, the infima are strictly separated. A hypothetical minimizing sequence attaining the corner infimum would have to converge to the unique corner-optimal mounting and one of its near-axis rolls, where the doubled reading is strictly larger. The other word classes and away-from-axis rolls have a strict leading excess, so there is no escaping sequence.
+
+For $\Delta_C>0$, deleting either transverse axis allows the corner optimum on the corresponding axis ray of the corner-optimal mounting. This proves that both axes are necessary even if an optimizing full path happens to lie at a three-way tie. Every reinforcing corner type is necessary on both sides of the switch and at the exact zero: at a minimizing mounting use the ray where the deleted type is active. If it is the weaker slope, increase the magnitude of the scaled minor coordinate beyond $d/2$ toward that slope. If it is the stronger slope, use the opposite minor direction with magnitude just beyond $d/2$. The surviving same-slope even coefficient is at most $d$, so $J>3d/2$ leaves strict slack. The larger doubled reading decreases at order $s^4$, and all retained corners then lie below the optimum. This gives a strict deficit even at the triple equality. The address table yields the stated counts and prefixes.
+
+### The exact axial equality
+
+The same corner minimizer is well defined near the lower detachment scale, where $(h-z)/s^3$ is near $-J$. At that scale the larger transverse doubled row is strictly below both the axial value and the corner crossing, so the optimized full value is $\max(2z,C(s,\lambda,y_C))$. Indeed the axial reading is constant on the two-letter paths and the corner-optimal mounting attains this maximum. The exact lower threshold $\lambda_L(s)$ solves $C(s,\lambda,y_C)=2z$. The derivative of the left side with respect to length tends to $J/(2bz_0)>0$: the contribution from the derivative of $y_C$ vanishes by corner stationarity. The strict sides of axial detachment give existence and uniqueness. Together, with $\lambda_T(s)$ denoting the transverse threshold above, the two thresholds satisfy
+$$
+\lambda_L(s)=\lambda_{h=z}(s)-2bz_0s^3+o(s^3),
+\qquad
+\lambda_T(s)=\lambda_{h=z}(s)+2bz_0s^3+o(s^3).
+$$
+
+At the exact lower threshold the three doubled coordinates give the full radius $2z$. At this same mounting, deleting the axial type and a reinforcing corner type permits a roll that decreases the remaining active corner; both transverse doubled rows have strict slack. Every prefix before 142 has both omissions. A set of at most two addresses without an axial doubled row misses a reinforcing corner as well, and cannot give the full value. A two-address set containing that row fails by the [signed six-letter witness](#ou-rh-thin-native-primitive-axial-plateau-minimum), whose exact lift applies at the equality because the leading clock and length equations are the same. The first prefix is therefore 142 at the exact lower threshold, and the minimum cardinality there is three. Immediately above it the corner types give the 446 and 730 prefixes with counts four and eight.
+
+The replay solves the exact corner stationarity with each axis equality, then solves the stationary condition for a neighboring length on either side. It checks the closed angle against direct gate readout and checks equality of the selected and complete gate tables in all three raw conventions. At the axial equality it also verifies a strict deficit of prefix 141.

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3a5b640893dbffc0e4d843ba25c868fb60a22e61",
-  "pinned_at": "2026-12-30T00:01:44Z",
+  "commit": "db31e8bc038ad622b8b629a03560e7c2c884d2be",
+  "pinned_at": "2026-12-30T03:40:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17457,6 +17457,32 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/AxisCountCutoff.physical_cutoff_of_succ": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/AxisCountCutoff",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.AxisCountCutoff.physical_cutoff_of_succ",
+      "kind": "theorem",
+      "statement_id": "sha256:c916cd0a4484a814e97a8e4de813af1c98b1fae5053efe85b9cfdfcfa5e9c8dd",
+      "line": 430,
+      "signature": "theorem physical_cutoff_of_succ (k cut : ℕ) : PhysicalCutoff (k+1) cut → PhysicalCutoff k cut",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound.physical_cutoff_lower_bound": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.EvenAxisCutoffLowerBound.physical_cutoff_lower_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:acfe505a97311c0384868cd7df3f0f04fa6771aad75825ad3d7829dcc720be93",
+      "line": 374,
+      "signature": "theorem physical_cutoff_lower_bound : ∀ t : ℕ, 2 ≤ t → t % 2 = 0 → ∀ cut : ℕ, PhysicalCutoff (t + 4) cut → 2 * t + 2 ≤ cut",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
