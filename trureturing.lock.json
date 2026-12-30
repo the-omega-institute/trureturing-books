@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d08fa2277a630c618fbe70292afe6eeba26bc434",
-  "pinned_at": "2026-12-30T08:17:24Z",
+  "commit": "182e1bb60230c563003526f2f8441c8175102ce6",
+  "pinned_at": "2026-12-30T11:44:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17457,6 +17457,19 @@
       "statement_id": "sha256:635ccd79245c6f70ea853b8bdb09ebd91e1f082356ee55d0f4542fbe33412f36",
       "line": 592,
       "signature": "theorem real_lt_grid_add_two_of_at_most_five_patterns {k m r : ℕ} (M : Finset (Finset (Fin k))) (antichain : ∀ S ∈ M, ∀ T ∈ M, S ⊆ T → S = T) (rows : Fin (m + 1) → ↥M) (onto : Function.Surjective rows) (small : (groups M).card ≤ 5) (a b : ↥(groups M)) (ab : a ≠ b) (bound : ∀ g, g ≠ a → g ≠ b → (changes (groupMember rows) g).card ≤ 2) (even : r % 2 = 0) (p : ℤ) (grid : groupedBest M r rows = some p) (s : ℝ) (hs : s ∈ realScores M r rows) : s < (p : ℝ) + 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/ArbitraryCoverOddPeriod.floor_gap_eventual_odd_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/ArbitraryCoverOddPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.ArbitraryCoverOddPeriod.floor_gap_eventual_odd_period",
+      "kind": "theorem",
+      "statement_id": "sha256:47e50a17acf282f241d630b9046e538054700da97d9c7db0723f5a6ffe8699b1",
+      "line": 371,
+      "signature": "theorem floor_gap_eventual_odd_period {k m : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : ∃ q : ℕ, 0 < q ∧ ∃ K : ℕ, ∀ n ≥ K, floorGap M rows (2*(n+q)+1) = floorGap M rows (2*n+1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
