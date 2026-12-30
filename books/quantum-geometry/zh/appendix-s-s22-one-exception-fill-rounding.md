@@ -185,4 +185,28 @@ $$
 
 对可达的无墙长方体，若目标距离至少为双侧轴数，且行序列出的是精确覆盖，[填充速率定理](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate)保证各个正宽度都有最早可达时刻。[精确误差恒等式](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap)把每个宽度的计时误差 $E(r)$ 化为对应半径的取整分差。因此同一个 $2q$ 也是 $E(r)$ 从 $r=2K+1$ 起在奇半径上的周期。
 
-在单位容量箱内取一组有理最优标签。清去分母并将方向加倍，可以同步平移两种标签，同时保持格点的奇偶性。实数最优分向下取整后，与格点最优分共享同一个线性上界。两者相对于该上界的整数余量在每个余数类中只能下降，最终各自稳定。此后，两种分数每次增加相同的量，取整分差便重复。结论适用于任意数目的变化成员模式。$q$ 和 $K$ 可以依赖覆盖，最小周期和起点的数值界另待确定。
+在单位容量箱内取一组有理最优标签。清去分母并将方向加倍，可以同步平移两种标签，同时保持格点的奇偶性。实数最优分向下取整后，与格点最优分共享同一个线性上界。两者相对于该上界的整数余量在每个余数类中只能下降，最终各自稳定。此后，两种分数每次增加相同的量，取整分差便重复。结论适用于任意数目的变化成员模式。$q$ 和 $K$ 可以依赖覆盖。仅用轴数也可以给出共同的周期与起始下标。
+
+## 固定轴数下的统一周期
+
+设双侧轴数为 $k$，并令
+$$
+\begin{aligned}
+N&=\max_{0\le d\le k}\left\lfloor\frac{\sqrt{(d+1)^{d+1}}}{2^d}\right\rfloor, &
+Q&=\operatorname{lcm}(1,\ldots,N),\\
+C&=8(k+1)Q^2, &
+B&=\bigl(2(2+2k+2^k)C+1\bigr)^{k+2^k}.
+\end{aligned}
+$$
+
+::: {.theorem #thm-s22-uniform-physical-odd-period title="固定轴数下的奇半径统一周期与起点" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_physical_onset"}
+取可达的无墙长方体，距离 $D\ge k$，并给 $k$ 个双侧轴编号。精确覆盖的行序须完整。对每个奇半径 $r\ge 2QB+1$，宽度 $r+1$ 和 $r+2Q+1$ 的最早可达时刻均存在。在各自时刻计算的计时误差满足 $E(r+2Q)=E(r)$。
+:::
+
+::: proof
+在实数最优点处，先固定已处于整数端点的标签，再从其余紧行减去同一条参考行，得到二元系数系统。行列式界 $N$ 给出公用的整化倍率 $Q$。在半径下标的每个余数类中，有界整数约束达到稳定值后，两种最优分的增量相同。[分组得分定理](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset)给出起始下标上界 $QB$。计时恒等式把分差的比较转移到两个最早可达时刻。完整证明由 Lean 内核检查。
+:::
+
+对六条双侧轴，[行列式上界给出](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$、$Q=360{,}360$，所以 $720{,}720$ 是一个可用的统一半径步长。
+
+若要判断给定的步长 $2p$，[有限窗口判据](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window)只需考虑由非增自然数权重和自然数配额表示的非空极小覆盖。轴的子集恰在包含覆盖的一行时达到配额。对每个这样的覆盖，选取一份双射行序，对每个满足 $QB\le n<QB+Q$ 的下标，比较半径 $2n+1$ 和 $2(n+p)+1$ 的分组取整差。窗口中每个余数类恰出现一次。判据回答的是 $2p$ 在上述几何范围内是否为统一的最终步长。

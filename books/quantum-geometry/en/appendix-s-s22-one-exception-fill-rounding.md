@@ -185,4 +185,28 @@ Fix a nonempty finite cover on $k$ bilateral axes and a complete row listing. Th
 
 For a reachable wall-free rectangle at distance at least the number of bilateral axes, take a complete listing of an exact cover. The [fill-rate theorem](lean:D5/S3/Combinatorics/Polycubes/ConvexFillRate.optimal_fill_rate) guarantees a least attainable tick at every positive width. The [exact timing identity](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/OddRadiusOneExceptionEventual.physical_gap_eq_grouped_gap) identifies the timing error $E(r)$ at each width with the floor gap at the corresponding radius. The same $2q$ is therefore a period for $E(r)$ at odd radii from $r=2K+1$ onward.
 
-Take rational optimal labels in the unit box. Clearing denominators and doubling the direction lets both sets of labels move while preserving parity on the grid. The real optimum rounded down and the grid optimum share an affine upper bound. Their scaled integer deficits can only decrease in each residue class and eventually stabilize. From then on, the two scores gain the same amount at each step, and the floor gap repeats. The result allows any number of varying membership patterns. The period $2q$ and the starting index $K$ may depend on the cover. The least period and a numerical bound for the onset remain open here.
+Take rational optimal labels in the unit box. Clearing denominators and doubling the direction lets both sets of labels move while preserving parity on the grid. The real optimum rounded down and the grid optimum share an affine upper bound. Their scaled integer deficits can only decrease in each residue class and eventually stabilize. From then on, the two scores gain the same amount at each step, and the floor gap repeats. The result allows any number of varying membership patterns. The period $2q$ and the starting index $K$ may depend on the cover. The number of axes alone gives a common choice of period and starting index.
+
+## A common period at a fixed axis count
+
+Let $k$ be the number of bilateral axes and set
+$$
+\begin{aligned}
+N&=\max_{0\le d\le k}\left\lfloor\frac{\sqrt{(d+1)^{d+1}}}{2^d}\right\rfloor, &
+Q&=\operatorname{lcm}(1,\ldots,N),\\
+C&=8(k+1)Q^2, &
+B&=\bigl(2(2+2k+2^k)C+1\bigr)^{k+2^k}.
+\end{aligned}
+$$
+
+::: {.theorem #thm-s22-uniform-physical-odd-period title="A common odd-radius period and starting radius for a fixed axis count" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_physical_onset"}
+For a reachable wall-free rectangle at distance $D\ge k$ with $k$ indexed bilateral axes and a complete listing of an exact cover, take any odd radius $r\ge 2QB+1$. The two least attainable ticks at widths $r+1$ and $r+2Q+1$ exist. The timing errors at these ticks satisfy $E(r+2Q)=E(r)$.
+:::
+
+::: proof
+The tight rows at a real optimum give a binary system after the labels at integer endpoints have been fixed and a reference row has been subtracted. The determinant bound $N$ yields a common integral scaling $Q$. In each residue class of the half-radius index, both optimal scores have the same increment once the bounded integer constraints admit their stable values. The [grouped score theorem](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset) bounds this starting index by $QB$. The timing identity transfers the comparison to the two least ticks. The full proof is checked by the Lean kernel.
+:::
+
+For six axes, [the determinant bound gives](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$ and $Q=360{,}360$, so $720{,}720$ is a sufficient common radius shift.
+
+To check a proposed shift $2p$, the [finite-window criterion](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window) reduces the test to nonempty inclusion-minimal covers represented by nonincreasing natural weights and a natural quota. The total weight of an axis subset reaches the quota exactly when the subset contains a row of the cover. For each such cover, choose one bijective listing and compare the grouped floor gaps at $2n+1$ and $2(n+p)+1$ for every $QB\le n<QB+Q$. This window contains one index from every residue class. The criterion asks whether $2p$ is a common eventual shift in the stated geometric scope.
