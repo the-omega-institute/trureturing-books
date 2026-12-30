@@ -17,7 +17,7 @@
 $$
 \begin{aligned}
 \sum_{h=0}^{4095} \bigl(V(F(h)) - V(h)\bigr) &\;=\; \sum_{h=0}^{4095} V(F(h)) - \sum_{h=0}^{4095} V(h) \;=\; \mathbf{0}, \qquad \oint_{\mathcal{O}} \Delta V \;:=\; \sum_{m=0}^{L-1} \bigl(V(h_{m+1}) - V(h_m)\bigr) \;=\; V(h_0) - V(h_0) \;=\; \mathbf{0}, \\
-\forall (v_0,v_1,v_2,v_3) \in \{0,1,2,3\}^4 &\;:\quad (v_1 - v_0) + (v_2 - v_1) + (v_3 - v_2) + (v_0 - v_3) = \mathbf{0}\;\;(\mathbf{256 / 256}), \qquad \#\bigl\{\forall m,\; \Delta v_m < 0\bigr\} = \mathbf{0 / 256}.
+\forall (v_0,v_1,v_2,v_3) \in \{0,1,2,3\}^4 &\;:\quad (v_1 - v_0) + (v_2 - v_1) + (v_3 - v_2) + (v_0 - v_3) = \mathbf{0}\;\;(\mathbf{256 / 256}), \qquad \#\bigl\{\forall m,\; \Delta v_m < 0\bigr\} = \mathbf{0}\;\;(\mathbf{0 / 256}).
 \end{aligned} \tag{39.25.1}
 $$
 
@@ -30,7 +30,7 @@ $$
 $$
 \begin{aligned}
 u_{12}(h) := 64\,b_6 + (s_6 \oplus 42),\quad r_{12} &:= \bigl((2\,u_{12}) \bmod 4096\bigr) + \lfloor u_{12}/2048\rfloor,\quad \mathcal{E}_{12}(h) := 64\bigl((r_{12} \bmod 64) \oplus 42\bigr) + \lfloor r_{12}/64\rfloor, \\
-\mathcal{E}_{12}^{-1}\bigl(\mathcal{E}_{12}(h)\bigr) = h,\quad E_{42}(s_6') + S_{\mathrm{bath}}(b_6') &= E_{42}(s_6) + S_{\mathrm{bath}}(b_6)\;\;(\forall h:\; \mathbf{4096 / 4096}),\quad \sum_{h=0}^{4095}\Delta E_{42}(h) = \mathbf{0},\quad \#\{E_{42}=0\} = \mathbf{64 / 4096}, \\
+\mathcal{E}_{12}^{-1}\bigl(\mathcal{E}_{12}(h)\bigr) = h,\quad E_{42}(s_6') + S_{\mathrm{bath}}(b_6') &= E_{42}(s_6) + S_{\mathrm{bath}}(b_6)\;\;(\forall h:\; \mathbf{4096 / 4096}),\quad \sum_{h=0}^{4095}\Delta E_{42}(h) = \mathbf{0},\quad \#\{E_{42}=0\} = \mathbf{64}\;\;(\mathbf{64 / 4096}), \\
 \text{第 }0..6\text{ 拍下坡}\;:\; h = [1344, 1281, 1411, 1159, 1679, 671, \mathbf{2751}],&\;\; s_6 = [21, 20, 22, 18, 26, 10, \mathbf{42}],\;\; b_6 = [0, 1, 3, 7, 15, 31, \mathbf{63}],\;\; E_{42} = [6,5,4,3,2,1,\mathbf{0}], \\
 \text{第 }7..12\text{ 拍倒灌}\;:\; h = [2814, 2684, 2936, 2416, 3424, \mathbf{1344}],&\;\; s_6 = [43, 41, 45, 37, 53, \mathbf{21}],\;\; b_6 = [62, 60, 56, 48, 32, \mathbf{0}],\;\; E_{42} = [1,2,3,4,5,\mathbf{6}].
 \end{aligned} \tag{39.25.2}

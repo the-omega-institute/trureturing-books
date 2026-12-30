@@ -55,7 +55,7 @@ Here we must also keep **stutter-free proper-time transitions** distinct from **
 
 ### 39.26.2.2 Ledger III and the Five-Tuple Model: `0 / 8` Stationary Zero-Loan Exclusion, the `16,777,216`-Seed Three-Sector Classification, and Four-Shell Rolling Refinancing {#sec-ch39-56-2-2}
 
-Zooming out to **Ledger III (Systemic Four-Shell Klein Dynamics and Invariant-Sector Classification)** establishes three exact arithmetic laws separating **stationary fixed-point exclusion**, **packed-word / stress re-ignition**, and **mixed rolling-credit refinancing**:
+Zooming out to **Ledger III (Systemic Four-Shell Klein Dynamics and Invariant-Sector Classification)** establishes three exact arithmetic laws separating **stationary fixed-point exclusion**, **packed-word re-ignition at constant total stress**, and **mixed rolling-credit refinancing**:
 
 1. **`0 / 8` Stationary Klein Exclusion of Zero-Loan States Versus `8 / 8` Maximal-Flux Fixed Cores (`manual derivation` / `NUM`)**: Across `{0,...,63}`, the `8` zero-loan diagonal states $\{\Phi_{\mathrm{loan}} = 0\}$ are $\Delta_8 = \{0, 3, 12, 15, 48, 51, 60, 63\}$, of which **`0 / 8`** satisfy $\kappa_6(w) = w$ -- hence **`0 / 4,096`** tuples in $\Delta_8^4$ can form a stationary fixed point of $\mathcal{S}_{24}$; conversely, all **`8 / 8`** Klein-fixed cores $\operatorname{Fix}(\kappa_6) = \{21, 22, 25, 26, 37, 38, 41, 42\}$ coincide with $\{\Phi_{\mathrm{loan}} = 3\}$ (giving `8` uniform fixed points $(w,w,w,w)$ of $\mathcal{S}_{24}$, each carrying $\Phi_{\mathrm{total}} = 4 \times 3 = \mathbf{12}$)!
 
