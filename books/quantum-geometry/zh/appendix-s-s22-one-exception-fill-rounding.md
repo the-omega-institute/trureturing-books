@@ -210,3 +210,31 @@ $$
 对六条双侧轴，[行列式上界给出](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period) $N=14$、$Q=360{,}360$，所以 $720{,}720$ 是一个可用的统一半径步长。
 
 若要判断给定的步长 $2p$，[有限窗口判据](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window)只需考虑由非增自然数权重和自然数配额表示的非空极小覆盖。轴的子集恰在包含覆盖的一行时达到配额。对每个这样的覆盖，选取一份双射行序，对每个满足 $QB\le n<QB+Q$ 的下标，比较半径 $2n+1$ 和 $2(n+p)+1$ 的分组取整差。窗口中每个余数类恰出现一次。判据回答的是 $2p$ 在上述几何范围内是否为统一的最终步长。
+
+## 六轴的最小共同周期
+
+六轴情形可以精确判定所有共同的最终步长。决定最小步长的是三个覆盖在不同余数类中的误差。
+
+::: {.theorem #thm-s22-exact-six-axis-period title="六轴共同最终步长的整除判据" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.physicalCommonPeriod_six_iff_dvd"}
+取自然数 $p$。存在统一下标 $K$，使得下述六轴比较对每个 $n\ge K$ 成立，当且仅当 $60\mid p$。考虑有六条编号双侧轴、目标距离 $D\ge6$ 可达的无墙长方体，取任一精确覆盖及其完整行序。若宽度 $2n+2$ 和 $2(n+p)+2$ 各有最早可达时刻，则在各自时刻计算的误差满足 $E(2(n+p)+1)=E(2n+1)$。
+:::
+
+::: proof
+齐次单位箱的最优顶点至少有一个标签达到端点。自由标签至多五个，用 $60$ 就能清去最优方向的分母。沿两倍的整数方向平移能保持奇格点，实数最优分取整后的值与格点最优分最终有相同的增量。反过来，三个可达覆盖分别要求共同半径步长被 $6$、$8$ 和 $10$ 整除，它们的最小公倍数是 $120$。完整证明由 Lean 内核检查。
+:::
+
+实际半径步长为 $2p$，所以最小的正共同半径步长为 $120$。
+
+::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="从显式起点起可用步长一百二十" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
+在同样的六轴、可达性、距离和完整精确覆盖条件下，取六轴对应的 $Q$ 和 $B$。对每个奇半径 $r\ge 2QB+1$，宽度 $r+1$ 与 $r+121$ 的最早可达时刻均存在。在这两个时刻计算的误差满足 $E(r+120)=E(r)$。
+:::
+
+::: proof
+用已知的步长 $2Q$ 同时推进两个半径，直到进入步长 $120$ 已稳定的范围。推进前后的误差相同，因此等式也在原来的两个半径上成立。完整证明由 Lean 内核检查。
+:::
+
+上文权重为 $(7,3,3,3,1,1)$、配额为 $9$ 的例子给出 $E(5)=1$。同一组权重在每个奇半径 $r\ge7$ 时都是合法格点标签，最低行得分为零。两条互补行确保实数最优分至多为零。因此 $E(125)=0$，最早的统一奇起始半径至少为 $7$。
+
+::: {.problem #prob-s22-least-six-axis-period-onset title="六轴步长一百二十的最小起点"}
+在上述六轴范围内，满足所有奇半径 $r\ge c$ 都有 $E(r+120)=E(r)$ 的最小奇起始半径 $c$ 是多少？
+:::
