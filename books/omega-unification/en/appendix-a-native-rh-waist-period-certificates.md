@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $453$ rule out a $1458$-tick word. Finite fields give the constructions. Two squared norms and a weighted count of close pairs give the doubled-period obstruction. Tracking both ends of a sliding window and testing four sets of frequencies rule out a $2187$-tick word when observations extend through lag $747$. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $453$ rule out a $1458$-tick word. Finite fields give the constructions. Two squared norms and a weighted count of close pairs give the doubled-period obstruction. Tracking both ends of a sliding window and testing four sets of frequencies rule out a $2187$-tick word when observations extend through lag $747$. At unknown length, a centered $729$-site count and two more readings give a lower bound of $3645$ ticks through lag $1046$. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -302,6 +302,66 @@ At every other remaining weight there must be a rise by $747$. For $91,92$ use t
 On a fixed edge with uniform phase and positive unequal-endpoint deficit $\Delta$, agreement through $724$ at length $2187$ makes the sum of positive excesses of the mean deficit over $56\Delta/729$ on the next $23$ observations at least $4\Delta/2187$.
 
 For any length $L$ matching through $747$, the number of changes from zero to one at lag one is $16L/729$. Hence $729\mid L$. Length $729$ fails at lag $729$, where its mismatch is zero. The doubled-period test [@thm-waist-lag-453] excludes $1458$ and [@thm-waist-triple-period] excludes $2187$, giving $L\ge2916$. These bounds leave open the first excluding lag at triple length and the least period through lag $363$.
+
+**What a candidate at lag 746 would predict.** If the length is $2187$ and agreement lasts through $746$, retaining the actual tail overlaps under the same spectral ceiling gives $\sum_{j=747}^{768}A_j\le3$. Each of the next $22$ mismatch fractions is at least $170/2187$ and at least $19$ attain $176/2187$. With nine positive frequencies one can also bracket the points shifted by $\pm746$ between consecutive minority sites, charging repeated pairs to their incident gaps. This requires at least one gap of length $117$ or more, hence a run of at least $116$ majority ticks. Both restrictions are necessary for the same word. [Exact tail and gap calculations](https://github.com/the-omega-institute/trureturing-experiments/blob/4ba7265fa1bdd92817de7cad7b387508bc853660/experiments/omega-waist-triple-period/README.md#what-the-last-surviving-prefix-would-look-like)
+
+## A two-reading test when the period is unknown {#sec-waist-terminal-probes}
+
+How much can two more readings tell us when we do not know the length? Fix a single cyclic binary word of length $L\ge1$, a uniformly sampled phase and one gate edge for all observations. The target $q_j^\star=2(14\min(j,1)+2\min(j,7))/729$ is constant at $56/729$ from lag seven on.
+
+::: {.theorem #thm-waist-two-reading-period title="An overlap budget for the last two lags" status="written-proof" proof="pf-waist-two-reading-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4464"}
+Suppose $L<3645$. If $q_j=q_j^\star$ through $1044$, then $L=2916$. Labeling the minority bit one gives $w=117$ and
+$$
+A_{1045}+A_{1046}\le6,\qquad
+\frac{q_{1045}+q_{1046}}2\ge\frac{228}{2916}.
+$$
+The target is $224/2916$. If either reading agrees, the other is at least $232/2916$. Consequently, for any $L\ge1$, agreement through $1046$ forces $L\ge3645$.
+:::
+
+::: {.proof #pf-waist-two-reading-period}
+**A 729-site count.** Since $16L/729$ counts changes in one direction at lag one, $L=729r$. The case $r=1$ fails at lag $729$. Take $2\le r\le4$ and $w=28r+c\le L/2$. Substitution in $q_j=2(w-A_j)/L$ gives $c=A_7\ge0$ and $A_j=c+2r(7-j)_+$ for $1\le j\le1044$.
+
+Let $Z_i$ count the ones in the $729$ consecutive sites starting at $i$. Over all phases we have
+$$
+\sum_i Z_i=729w,\qquad
+\sum_i Z_i^2=729^2c+112r\cdot729-224r .
+$$
+After removing the constant overlap $c$, the diagonal contributes $28r\cdot729$ and the six short distances contribute $4r\sum_{j=1}^6(729-j)(7-j)$. Centering at $29$ gives
+$$
+0\le\sum_i(Z_i-29)^2=729(729-58)(c-r)-224r .
+$$
+Thus $c\ge r+1$. For $s=\min(1044,\lfloor(L-1)/2\rfloor)$ the remaining ordered mass is
+$$
+R=w(w-1)-84r-2sc\ge0 .
+$$
+For even $L$ this includes the diameter once. The convex quadratic in $c$ gives $(-1114,-449344)$ and $(-948,-913488)$ at the endpoints of $[r+1,\lfloor L/2\rfloor-28r]$ for $r=2,3$, respectively. For $r=4$ the values at $7$ and $1346$ are $-910,-686478$. Only length $2916$ with $c=5,6$ remains.
+
+**One budget for both prices.** Use the doubled-period table with the numerator $710d$ and denominator $113L$ at distance $d=\min(j,L-j)$ after reduction. Its cosine error is still below two scaled units since the angle stays at most $355/113$. Set $h_j=\sum_k b_k T_{kj\bmod L}$ using the following frequency and weight pairs.
+$$
+\begin{aligned}
+&(2,11030),(5,4850),(8,2381),(11,920),(16,360),\\
+&(19,275),(22,120),(27,40),(30,20),(35,5).
+\end{aligned}
+$$
+As in [@thm-waist-triple-period], the exact transform against $A$ is a positive weighted sum of squared moduli. The rounding allowance is $2w^2\sum_k b_k=40002w^2$. Put $M=\max_{1047\le j\le1458} h_j$ and $D_j=2(M-h_j)$. Bounding the tail by $MR$ and charging lags $1045,1046$ at their actual values gives
+$$
+D_{1045}A_{1045}+D_{1046}A_{1046}
+\le wh_0+2\sum_{j=1}^{1044}h_j(c+8(7-j)_+)+MR+40002w^2 .
+$$
+The diameter occurs once in $R$, while each reserved lag occurs with its reflection. The peak is $7824721330$ at $1200$, and the two prices in order are $12533984410,12204748480$. For $c=6$ the right side is $-20571756388980$, impossible. For $c=5$ the budget $84988387302$ falls short of seven units at the cheaper price by $444852058$. If one overlap is five the other is at most one. Translate back using $q_j=2(117-A_j)/2916$. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/08c1d9d6a12be02db12d08cf3eda620fe3e407ee/experiments/omega-waist-triple-period/README.md#two-more-measurements-with-unknown-period)
+:::
+
+**A finite-precision readout.** Write $e_j=|q_j-q_j^\star|$. For any $L\ge1$ the following tolerances still force $L\ge3645$.
+$$
+\max(e_6,e_7)<\frac{28}{729\cdot3281},\qquad
+\max_{1\le j\le1044}e_j<\frac1{1458},\qquad
+\max(e_{1045},e_{1046})<\frac1{729}.
+$$
+Indeed, suppose $L\le3644$. Each $C_j=Lq_j/2$ is integral. Set $a=729C_6-26L$ and $b=729C_7-28L$. Both have absolute value below $14L/3281<16$. Then $13b-14a$ is divisible by $729$ and has magnitude below $432$, hence vanishes. Write $a=13d$, $b=14d$. The bound $|b|<16$ gives $|d|\le1$. Subtraction gives $d\equiv-2L\pmod{729}$. For $|d|=1$ we would have $L>3281$, yet $6564\le2L\le7288$ contains no integer congruent to $\pm1$ modulo $729$. Thus $d=0$ and $729\mid L$.
+
+Every error is now a multiple of $2/L\ge1/1458$, giving exact agreement through $1044$. By [@thm-waist-two-reading-period] $\max(e_{1045},e_{1046})\ge1/729$. For a fixed edge with positive deficit $\Delta$ between unlike endpoints, multiply all tolerances by $\Delta$ to test mean deficits. They bound the total error relative to uniform phase.
+
+The strict first threshold matters even for the divisibility step using just lags $6,7$. Concatenate nine copies of $1^7 0^7$, then $63$ copies of $1 0^7$, then $2651$ zeros. At length $3281$ the separated runs give $C_6=117,C_7=126$ and $e_6=26/(729\cdot3281),e_7=28/(729\cdot3281)$, yet $729\nmid3281$. This example tests only the two early lags. Whether the full $1044$-lag prefix is realizable at length $2916$ remains open.
 
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
