@@ -228,6 +228,7 @@
         - [Axial Spin crossover at four RH stations](appendix-a-native-rh-axial-crossover.md)
       - [Stability of native gate timing](appendix-a-native-rh-timing-stability.md)
       - [Global RH spectral realizations and observations](appendix-a-native-rh-global-observables.md)
+        - [Consecutive RH observations under an exact period cap](appendix-a-native-rh-period-cap.md)
         - [Finite Observations for the RH Synchronization Coefficients](appendix-a-native-rh-synchronization-window.md)
         - [Finite Observations on the Actual RH Zero Support](appendix-a-native-rh-actual-zero-support.md)
         - [RH Spectral Readouts from Native Gate Timing](appendix-a-native-rh-gate-timing.md)
