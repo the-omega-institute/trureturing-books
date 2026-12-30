@@ -17489,6 +17489,19 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.every_common_period_above_six_dvd": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.CommonPeriodAxisLift.every_common_period_above_six_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:b9b621ccd62f9a0a8c5b03f0159c330e80cac35ccfa595c73a7401c14c5c3045",
+      "line": 97,
+      "signature": "theorem every_common_period_above_six_dvd (k p : ℕ) (enough : 6 ≤ k) (common : PhysicalCommonPeriod k p) : 60 ∣ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound.physical_cutoff_lower_bound": {
       "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound",
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.EvenAxisCutoffLowerBound.physical_cutoff_lower_bound",

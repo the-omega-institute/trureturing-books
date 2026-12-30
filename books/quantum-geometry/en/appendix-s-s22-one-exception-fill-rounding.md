@@ -225,6 +225,18 @@ At an optimal vertex of the homogeneous unit box, at least one label is at an en
 
 The radius shift is $2p$, so the least positive common radius shift is $120$.
 
+::: {.theorem #thm-s22-common-shift-multiple-of-120 title="A necessary divisor in six or more axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.every_common_period_above_six_dvd"}
+Fix an axis count $k\ge6$ and a natural number $p$. Suppose a single index $K$ works for every wall-free rectangle with $k$ indexed bilateral axes and reachable target distance $D\ge k$, and for every complete listing of an exact cover. For each $n\ge K$, if both widths $2n+2$ and $2(n+p)+2$ have a least attainable tick, the errors at those ticks agree. Then the radius shift $2p$ is divisible by $120$.
+:::
+
+::: proof
+Add an axis of zero threshold weight and omit it from every cover row. At an odd radius the optimal real and grid scores both decrease by one, so their floor gap is unchanged. Thus a common shift in the larger dimension must work in the smaller dimension. The six-axis classification gives the necessary factor $120$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.problem #prob-s22-higher-axis-step-120 title="Step 120 above six axes"}
+For each fixed $k>6$ under the conditions of [@thm-s22-common-shift-multiple-of-120], is $120$ a common eventual radius shift?
+:::
+
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="Step 120 from the explicit starting radius" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 Under the same conditions on the six axes, reachability, distance, and complete exact cover, use $Q$ and $B$ for six axes. For every odd radius $r\ge 2QB+1$, the least attainable ticks at widths $r+1$ and $r+121$ both exist. At these ticks the errors satisfy $E(r+120)=E(r)$.
 :::
