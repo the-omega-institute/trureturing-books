@@ -233,7 +233,9 @@ Fix an axis count $k\ge6$ and a natural number $p$. Suppose a single index $K$ w
 Add an axis of zero threshold weight and omit it from every cover row. At an odd radius the optimal real and grid scores both decrease by one, so their floor gap is unchanged. Thus a common shift in the larger dimension must work in the smaller dimension. The six-axis classification gives the necessary factor $120$. The full proof is checked by the Lean kernel.
 :::
 
-For $k>6$, it remains open whether $120$ itself is a common eventual radius shift under these conditions.
+::: {.problem #prob-s22-higher-axis-step-120 title="Step 120 above six axes"}
+For each fixed $k>6$ under the conditions of [@thm-s22-common-shift-multiple-of-120], is $120$ a common eventual radius shift?
+:::
 
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="Step 120 from the explicit starting radius" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 Under the same conditions on the six axes, reachability, distance, and complete exact cover, use $Q$ and $B$ for six axes. For every odd radius $r\ge 2QB+1$, the least attainable ticks at widths $r+1$ and $r+121$ both exist. At these ticks the errors satisfy $E(r+120)=E(r)$.

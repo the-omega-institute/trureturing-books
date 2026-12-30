@@ -233,7 +233,9 @@ $$
 加一条阈值权重为零的轴，且所有覆盖行都不包含它。在奇半径处，实数最优分和格点最优分都减少一，因此取整差不变。所以较高维的共同步长在较低维也必须有效。由六轴的精确判据，步长必须被 $120$ 整除。完整证明由 Lean 内核检查。
 :::
 
-当 $k>6$ 时，在这些条件下 $120$ 本身是否为共同的最终半径步长仍是开放问题。
+::: {.problem #prob-s22-higher-axis-step-120 title="六轴以上的步长一百二十"}
+对每个固定的 $k>6$，在 [@thm-s22-common-shift-multiple-of-120] 的条件下，$120$ 是否为共同的最终半径步长？
+:::
 
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="从显式起点起可用步长一百二十" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 在同样的六轴、可达性、距离和完整精确覆盖条件下，取六轴对应的 $Q$ 和 $B$。对每个奇半径 $r\ge 2QB+1$，宽度 $r+1$ 与 $r+121$ 的最早可达时刻均存在。在这两个时刻计算的误差满足 $E(r+120)=E(r)$。
