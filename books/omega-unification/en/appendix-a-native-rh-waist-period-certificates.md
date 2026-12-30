@@ -363,6 +363,40 @@ Every error is now a multiple of $2/L\ge1/1458$, giving exact agreement through 
 
 The strict first threshold matters even for the divisibility step using just lags $6,7$. Concatenate nine copies of $1^7 0^7$, then $63$ copies of $1 0^7$, then $2651$ zeros. At length $3281$ the separated runs give $C_6=117,C_7=126$ and $e_6=26/(729\cdot3281),e_7=28/(729\cdot3281)$, yet $729\nmid3281$. This example tests only the two early lags. Whether the full $1044$-lag prefix is realizable at length $2916$ remains open.
 
+## Fewer observations with an antipodal reading {#sec-waist-antipodal-readout}
+
+Keep one uniformly phased binary cycle on the same fixed legal edge and the target $q_j^\star$ above. Consecutive observations through lag $809$ and one later observation suffice for the same period bound.
+
+::: {.theorem #thm-waist-antipodal-period title="The antipodal reading after lag 809" status="written-proof" proof="pf-waist-antipodal-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4466"}
+If $L<3645$ and the fractions match through lag $809$, then $L=2916$, the minority weight is $117$, and $|q_{1458}-56/729|\ge1/1458$. Consequently, matching at lags $1,\ldots,809$ and $1458$ requires $L\ge3645$. The same conclusion holds if
+$$
+\max(e_6,e_7)<\frac{28}{729\cdot3281},\qquad
+\max_{1\le j\le809}e_j<\frac1{1458},\qquad
+e_{1458}<\frac1{1458}.
+$$
+:::
+
+::: {.proof #pf-waist-antipodal-period}
+For a short candidate the 729-site centered count from [@thm-waist-two-reading-period] again gives $L=729r$ and $c\ge r+1$ with $w=28r+c$. Lag $729$ excludes $r=1$. With $s=\min(809,\lfloor(L-1)/2\rfloor)$, the unobserved ordered mass $w(w-1)-84r-2sc$ must be nonnegative. Checking the integer range through $\lfloor L/2\rfloor$ leaves $(r,c)=(3,4),(4,5),(4,6),(4,7),(4,8)$. The lag-$747$ test [@thm-waist-triple-period] excludes $(3,4)$.
+
+At $L=2916$ the cosine table used in [@thm-waist-two-reading-period] gives $h_j$ with the following positive frequency weights.
+$$
+\begin{aligned}
+&(2,368597),(3,278750),(6,142964),(7,113322),(10,48549),(11,33679),\\
+&(14,5286),(17,2496),(20,3222),(21,2540),(24,435),(27,161).
+\end{aligned}
+$$
+The peak $M=\max_{810\le j\le1458}h_j$ is $138212519422$. Bound the tail by $MR$ for $R=w(w-1)-336-1618c$, counting the diameter once. Fourier positivity and the table error bound require
+$$
+0\le wh_0+2\sum_{j=1}^{809} h_j\big(c+8(7-j)_+\big)+MR+2w^2\sum_k b_k.
+$$
+The right sides for $c=6,7,8$ are $-308209081504,-352665282217360,-704745926314368$. The remaining case $c=5$ has $w=117$. The shift by $1458$ is a fixed-point-free involution, so $A_{1458}$ is even. The target would require $A_{1458}=5$. Thus the error in $2(w-A_{1458})/2916$ is at least $1/1458$.
+
+For noisy measurements the strict bounds at lags $6,7$ force $729\mid L$ by the divisibility argument above. The $2/L$ grid then gives exact agreement through $809$, so the antipodal tolerance is impossible for a short length. Multiply all tolerances by $\Delta>0$ when reading the mean deficit on the fixed edge. [Integer certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#fewer-observations-with-an-antipodal-reading)
+:::
+
+This uses $810$ positive-lag observations, $236$ fewer than a full prefix through $1046$, and requires waiting for lag $1458$. The distinction matters because positive Fourier spectrum alone leaves the dense prefix through $1045$ feasible. A symmetric rational overlap array with diagonal $117$, sum $117^2$, even diameter $2$ and cyclic triangle inequalities has every required entry through $1045$ and a strictly positive spectrum. Its even and odd lag sums match the occupancies $(59,58)$ modulo two. Its nonintegral tail provides a concrete limit of the relaxation. The existence of a binary word through $1045$ remains open. [Exact rational array and verification](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#what-the-fourier-test-leaves-possible-at-lag-1045)
+
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** Set $P=729$ and prescribe the mismatch fractions $q_j=2U_j/P$, where $U_j=14\min(j,1)+2\min(j,7)$. A binary word of length $2P$ cannot realize all observations at $0\le j\le724$.

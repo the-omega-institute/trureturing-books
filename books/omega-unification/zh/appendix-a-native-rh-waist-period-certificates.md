@@ -359,6 +359,40 @@ $$
 
 只用第六、七格检验整除性时，第一处严格不等号不可放宽。把九份 $1^7 0^7$、$63$ 份 $1 0^7$ 和 $2651$ 个零依次拼接。长度为 $3281$，各段之间的间隔给出 $C_6=117,C_7=126$ 和 $e_6=26/(729\cdot3281),e_7=28/(729\cdot3281)$，但 $729\nmid3281$。这个例子只检验第六、七格。长度 $2916$ 能否匹配整个 $1044$ 格前缀仍未决定。
 
+## 用一次半周期观测减少读数 {#sec-waist-antipodal-readout}
+
+沿用同一条合法固定门边、均匀初相位的循环二元字及上文的目标 $q_j^\star$。逐格观测至 $809$，再补一次较远的观测，就能得到同一个周期下界。
+
+::: {.theorem #thm-waist-antipodal-period title="滞后 809 之后的半周期读数" status="written-proof" proof="pf-waist-antipodal-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4466"}
+若 $L<3645$ 且逐格匹配至滞后 $809$，则 $L=2916$，少数端点恰好出现 $117$ 次，且 $|q_{1458}-56/729|\ge1/1458$。因此，若在滞后 $1,\ldots,809$ 与 $1458$ 均匹配，就有 $L\ge3645$。满足以下容差时结论也成立。
+$$
+\max(e_6,e_7)<\frac{28}{729\cdot3281},\qquad
+\max_{1\le j\le809}e_j<\frac1{1458},\qquad
+e_{1458}<\frac1{1458}.
+$$
+:::
+
+::: {.proof #pf-waist-antipodal-period}
+对短周期候选，[@thm-waist-two-reading-period] 中连续 $729$ 刻的中心矩计数仍给出 $L=729r$、$c\ge r+1$，其中 $w=28r+c$。滞后 $729$ 排除 $r=1$。取 $s=\min(809,\lfloor(L-1)/2\rfloor)$，未观测的有向重叠总数 $w(w-1)-84r-2sc$ 必非负。在重量至多 $\lfloor L/2\rfloor$ 的整数范围内，只余 $(r,c)=(3,4),(4,5),(4,6),(4,7),(4,8)$。滞后 $747$ 的 [@thm-waist-triple-period] 排除 $(3,4)$。
+
+取 $L=2916$，用 [@thm-waist-two-reading-period] 的余弦表和下列正频率权重构造 $h_j$。
+$$
+\begin{aligned}
+&(2,368597),(3,278750),(6,142964),(7,113322),(10,48549),(11,33679),\\
+&(14,5286),(17,2496),(20,3222),(21,2540),(24,435),(27,161).
+\end{aligned}
+$$
+峰值 $M=\max_{810\le j\le1458}h_j$ 为 $138212519422$。令 $R=w(w-1)-336-1618c$，用 $MR$ 约束尾部，只将直径计入一次。傅里叶正性与余弦表误差界给出
+$$
+0\le wh_0+2\sum_{j=1}^{809} h_j\big(c+8(7-j)_+\big)+MR+2w^2\sum_k b_k.
+$$
+当 $c=6,7,8$，右侧依次为 $-308209081504,-352665282217360,-704745926314368$，均被排除。剩下 $c=5$，此时 $w=117$。移位 $1458$ 是无不动点的对合，每对对径重叠计两次，故 $A_{1458}$ 为偶数。目标要求 $A_{1458}=5$，所以 $2(w-A_{1458})/2916$ 的误差至少为 $1/1458$。
+
+读数有误差时，滞后 $6,7$ 的严格上界通过上文的整除性论证给出 $729\mid L$。由 $2/L$ 网格知，前缀至 $809$ 必准确匹配，短周期候选在半周期处无法满足最后一个容差。若读数为固定门边的平均亏损，则各项容差同乘 $\Delta>0$。[整数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#fewer-observations-with-an-antipodal-reading)
+:::
+
+该方案只需 $810$ 个正滞后读数，比逐格匹配至 $1046$ 少 $236$ 个，但须等到滞后 $1458$。稠密方案的边界也可区分：一个对称有理重叠数组的对角值为 $117$、总量为 $117^2$、直径为偶数 $2$，满足循环三角不等式以及滞后 $1045$ 以内的全部指定重叠，且频谱处处严格为正。按滞后奇偶性折叠，其总量正好对应余类占位数 $(59,58)$。它的尾部含有非整数项，具体说明了这些松弛条件的局限。二元字能否逐格匹配至 $1045$ 仍未解决。[精确有理数组与验证](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#what-the-fourier-test-leaves-possible-at-lag-1045)
+
 ## 延长观测窗排除双倍周期 {#sec-waist-doubled-period-obstruction}
 
 **ARGUED.** 固定 $P=729$ 与目标失配率 $q_j=2U_j/P$，其中 $U_j=14\min(j,1)+2\min(j,7)$。若指定全部 $0\le j\le724$ 的观测值，则长度 $2P$ 的二元字无法实现它们。
