@@ -92,3 +92,29 @@ $$
 Indeed the scaled offsets of the roots tend to $1/8$ and $-m(\beta_0)$, and the change in $\beta$ from varying length on this scale tends to zero.
 
 The main replay recomputes both signed clock centers, the fixed-length minimizing mountings, and the raw prefix readings at the two ends of each finite prefix range. It tests all three conventions, with fixtures where neither, either, or both prefix jumps occur. A second replay solves the finite-span equalities $L=V_A$, $L=V_{AB}$, and $B(y_A)=A(y_A)$ at separate fixtures for both clock signs, and checks the raw deficit of the prefix immediately before $p_R$ at the corner equality above detachment.
+
+## Stationary release with two non-real corners {#ou-rh-thin-native-primitive-two-letter-nonreal-length}
+
+Keep $s=x_0^2$, $D=|d|$, and the usual two-letter length chart. For $0<D$ and $J>3D/2$, let $\lambda_C$ be the [transverse threshold where corners alone cease to suffice](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). A second length $\lambda_N$ marks the release of the optimizing mounting from the fixed-mounting corner and axis equality. These lengths are distinct, and the same result holds at the [negative-clock boundary $J=3D/2$](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-nonreal-mixed-boundary). The zero clock needs a higher-order comparison.
+
+### The axis objective on the weak side
+
+Write $W(\theta)$ and $S(\theta)$ for the exact weak and strong non-real corners with the positive minor direction toward the weak slope. Near the transverse switch the roll balancing these corners satisfies $\theta_C/s\to D/(2z_0)>0$. Its corner radius is $C=W(\theta_C)=S(\theta_C)$. Solve $2h\cos\theta_N=W(\theta_N)$ on that same positive minor side, and set $N=2h\cos\theta_N$. If $T=\theta_N/s$ and $(h-z)/s^3\to M$, the axis minus weak-corner residual divided by $s^3$ tends to $M-z_0T-(J-D/2)$. Its $T$ derivative is nonzero, so $N$ extends analytically around the exact crossing at which $\theta_N=\theta_C$.
+
+At fixed mounting the full readout is $\max(C,N)$ locally. If the doubled row is at most $C$ at $\theta_C$, the corner minimizer attains the full value. If it is larger, the weak row increases until it reaches the decreasing doubled row at $\theta_N>\theta_C$. The strong row is then lower. On the opposite minor side at the same absolute roll the stronger even coefficient gives a strict excess of order $Ds^3$. A smaller absolute roll has a higher doubled reading, and a larger one on that side increases the strong corner. These comparisons use the strict non-real selection. At the negative boundary that selection has the positive fourth-order weak-corner margin at both rolls, because both scaled rolls tend to $D/(2z_0)$.
+
+### Length separation
+
+Set $a=J/(2bz_0)$ and $H=-2D_y a>0$. At fixed $h$, the mean leading even correction of the two corners is $J$ in units of $s^3$. The effective $d$ has imbalance derivative $(y/2)s+O(s^2)$ by the Gram expansion. Thus
+$$
+C_y|_h=B_*s^4+o(s^4),\qquad B_*=-\frac{dy_0}{2J}.
+$$
+The angular terms in the mean are higher order in this derivative. For $N$, the balance gives $\partial_y\theta_N|_h=O(s^2)$, since the weak-corner variation is $O(s^4)$ and the angular derivative of the balance is of order $s^2$. Consequently $N_y|_h=-2h\sin\theta_N\,\partial_y\theta_N|_h=O(s^5)$. Also $C_h\to1$, $N_h\to2$, and the gap curvature at fixed length is $Hs+o(s)$.
+
+Let $\lambda_N$ solve $C=N$ on the stationary path for $N$. The stationary mountings differ by $-(B_*/H)s^3+o(s^3)$. At $\lambda_C$, the two changes from the individual stationary minima have combined leading value $3H s/2$ times the square of that difference. The length derivative tends to $a$. It follows that
+$$
+\lambda_N-\lambda_C=\frac{3B_*^2}{2Ha}s^7+o(s^7)>0.
+$$
+In the strict interval the optimal mounting satisfies $C=N$, by the same stationary-minimum argument as at the [real–mixed boundary](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-real-mixed-length). At $J=3D/2$ the negative-clock coefficient uses $B_*=y_0/3$. Its limiting gap is $64/25$ times that of the positive-clock mixed panel, whose coefficient uses $B_*=5y_0/24$ and the same $a,H,y_0$.
+
+The replay locates both stationary thresholds for an interior nonzero clock and for the negative boundary. It verifies the complete and selected gate readouts in each raw convention and compares the measured gaps with their limits.

@@ -92,3 +92,29 @@ $$
 这是因为两根的缩放长度偏移分别趋于 $1/8$ 和 $-m(\beta_0)$，而在这个尺度上改变长度所引起的 $\beta$ 改变趋于零。
 
 主复算重新求解正负钟的中心、保长极小安置和各有限前缀区间两端的原始读数，并在三种约定下覆盖两次跳变均无、仅一次或均有的见证。另一项复算在正负钟下分别求解有限跨度等式 $L=V_A$、$L=V_{AB}$ 和 $B(y_A)=A(y_A)$，并在脱离之后的角点等值处，用原始读数核验 $p_R$ 的前一个前缀仍有严格缺口。
+
+## 两条非实角点下的驻点脱离 {#ou-rh-thin-native-primitive-two-letter-nonreal-length}
+
+沿用 $s=x_0^2$、$D=|d|$ 与两段长度坐标。在 $0<D$ 且 $J>3D/2$ 时，令 $\lambda_C$ 为[只用角点不再完备的横向长度阈值](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-exact-triple-equality)。第二个长度 $\lambda_N$ 标记最优安置离开固定安置的角点与轴等式。两个长度不同，同一结果也适用于[负钟边界 $J=3D/2$](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-nonreal-mixed-boundary)。零钟需要比较更高阶项。
+
+### 弱侧的轴目标
+
+记 $W(\theta)$ 和 $S(\theta)$ 为精确的弱、强非实角点，取朝向弱斜率的次分量方向为正。横向切换附近，两角点的平衡滚转满足 $\theta_C/s\to D/(2z_0)>0$，角点半径为 $C=W(\theta_C)=S(\theta_C)$。在同一正的次分量方向解 $2h\cos\theta_N=W(\theta_N)$，置 $N=2h\cos\theta_N$。若 $T=\theta_N/s$、$(h-z)/s^3\to M$，轴与弱角点之差除以 $s^3$ 后趋于 $M-z_0T-(J-D/2)$。其对 $T$ 的导数非零，故 $N$ 在 $\theta_N=\theta_C$ 的精确交叉附近解析延拓。
+
+固定安置时，局部完整读数为 $\max(C,N)$。若在 $\theta_C$ 处加倍轴读数至多为 $C$，角点最优滚转已达到完整值。若它较大，弱行递增，直到在 $\theta_N>\theta_C$ 处遇到递减的加倍轴行，此时强行较低。在相反的次分量方向上，滚转绝对值相同时，更强的偶系数带来 $Ds^3$ 阶严格超量。较小的滚转绝对值使加倍轴读数更大，较大的绝对值使该方向的强角点增大。上述比较使用严格的非实角点选择。在负钟边界，两种缩放滚转都趋于 $D/(2z_0)$，所以四阶弱角点余量在两种滚转处均保持为正。
+
+### 长度分离
+
+置 $a=J/(2bz_0)$ 与 $H=-2D_y a>0$。固定 $h$ 时，两角点的首阶偶部修正均值在 $s^3$ 单位下为 $J$。由 Gram 展开，有效 $d$ 对失衡的导数为 $(y/2)s+O(s^2)$。故
+$$
+C_y|_h=B_*s^4+o(s^4),\qquad B_*=-\frac{dy_0}{2J}.
+$$
+均值中的角度项对该导数是更高阶。对 $N$，弱角点变化为 $O(s^4)$，而平衡方程对滚转的导数是 $s^2$ 阶，故 $\partial_y\theta_N|_h=O(s^2)$。于是 $N_y|_h=-2h\sin\theta_N\,\partial_y\theta_N|_h=O(s^5)$。另有 $C_h\to1$、$N_h\to2$，固定长度的横向差曲率为 $Hs+o(s)$。
+
+令 $\lambda_N$ 在 $N$ 的驻点路径上满足 $C=N$。两个驻点安置相差 $-(B_*/H)s^3+o(s^3)$。在 $\lambda_C$ 处，两个值偏离各自驻点极小值的总增量，其首项为 $3H s/2$ 乘以该差的平方。对长度的导数趋于 $a$，从而
+$$
+\lambda_N-\lambda_C=\frac{3B_*^2}{2Ha}s^7+o(s^7)>0.
+$$
+在严格中间区间，最优安置满足 $C=N$，论证与[实与混合边界](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-real-mixed-length)相同。在 $J=3D/2$ 处，负钟的系数使用 $B_*=y_0/3$。其极限间距是正钟混合读数的 $64/25$ 倍，后者使用 $B_*=5y_0/24$ 和相同的 $a,H,y_0$。
+
+复算在一个非零内部钟值及负钟边界求出两个驻点阈值，核对每种原始约定下的完整与选定门读数，并对照实测间距和理论极限。
