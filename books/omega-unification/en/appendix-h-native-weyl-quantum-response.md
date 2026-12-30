@@ -37,6 +37,8 @@ $$
  \tag{4}
 $$
 
+::: {.theorem #thm-ou-apph-native-weyl-quantum-response title="Vacuum polarization of the ordered five-step Weyl field" status="written-proof" proof="pf-ou-apph-native-weyl-quantum-response" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4474"}
+
 **Theorem.** Suppose at least one common wrap sign is negative. For any fixed parameters (6) and any prescribed positive radii, the vacuum in (3) is nonzero in a disk of small real amplitudes about the reference field. The disk can be chosen uniformly over bounded smooth families of direction pairs, the allowed signs and all sufficiently fine boxes. The first variation at the reference field vanishes. For every fixed inverse length $\mu>0$ the full complex Hessian there is
 $$
 \begin{aligned}
@@ -56,6 +58,12 @@ The error is $O_b(h(1+|\log h|))$ uniformly over these signs and residues for bo
 Equation (5) is a second derivative. The coefficient of $t^2$ on a single direction is half the diagonal evaluation. For $\log\mathcal W_h$ the sign reverses. In the metric volume $dV_g=d^4x/\sqrt5$ the logarithmic Hessian coefficient per $B$ is $1/(4\pi^2)$, or $1/(12\pi^2)$ per branch, multiplying the metric contraction on independent planes. With $\log(1/(h^2|Mk|^2))$ the coefficient halves again. The induced logarithm fixes the cometric (1) up to scale. Its local divergent part is outside the span of the six coordinate-plaquette Hessians even after the common changes of variables of §8. This obstructs both representing it and compensating it in the specified family.
 
 For fully periodic signs the sterile vacuum vanishes identically and (3) is undefined. No uniform nonzero lower bound on the determinant itself, simultaneous finite-amplitude continuum limit, or integration over bosons is asserted.
+
+:::
+
+::: {.proof #pf-ou-apph-native-weyl-quantum-response}
+
+The proof follows Auric and Lexa, *Omega Unification*, [original English text, §1, Theorem, §§2–9 and Appendix A](https://github.com/the-omega-institute/trureturing-books/blob/a9662cc7f99648127ef94423a2a7d1a2ed6cf8c4/books/omega-unification/en/appendix-h-native-weyl-quantum-response.md).
 
 The phase and the physical variables come first. For the determinant calculation we adapt the separation into a momentum integral and a finite-volume difference used by Liu [11, §6 and Appendix D]. Here the two-vertex trace has three singular regions and the closing path is ordered. Subtracting the homogeneous part at each pole gives the logarithm and an integrable second derivative of the remainder. The sum minus the integral then recovers the spin and holonomy dependence. This supplies the quantum tensor needed for the comparison with [5].
 
@@ -867,6 +875,8 @@ $$
  \tag{A8}
 $$
 The contribution of $\mathcal T$ to this pair is exactly zero by reality and evenness. Thus the error of (5) cannot in general be reduced to $O_b(h)$ without accounting for this term. The result is a real mixed derivative of the prescribed negative log vacuum.
+
+:::
 
 ## Sources {#sec-ou-apph-native-response-references}
 

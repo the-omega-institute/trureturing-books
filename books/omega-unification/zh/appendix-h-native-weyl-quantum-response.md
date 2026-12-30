@@ -37,6 +37,8 @@ $$
  \tag{4}
 $$
 
+::: {.theorem #thm-ou-apph-native-weyl-quantum-response title="有序五步 Weyl 场的真空极化" status="written-proof" proof="pf-ou-apph-native-weyl-quantum-response" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4474"}
+
 **定理。** 设至少有一个共同绕回符号为负。对任意固定的 (6) 中的参数及任意指定的正半径，在以参考场为中心的实振幅小圆盘内，(3) 中的真空振幅非零。对有界的光滑变分方向对、允许的自旋符号及所有充分细的格点盒，可以统一选取这一圆盘。参考场处的一阶变分为零。对任意固定的逆长度 $\mu>0$，该处完整的复 Hessian 为
 $$
 \begin{aligned}
@@ -56,6 +58,12 @@ $$
 式 (5) 给出二阶导数。沿单一方向的 $t^2$ 系数为对角取值的一半。对 $\log\mathcal W_h$ 则符号反转。在度规体积 $dV_g=d^4x/\sqrt5$ 下，提取 $B$ 后，对数发散的 Hessian 系数为 $1/(4\pi^2)$，每个分支为 $1/(12\pi^2)$，乘在独立平面的度规收缩上。若写成 $\log(1/(h^2|Mk|^2))$，系数还要减半。诱导对数项将余度规确定为 (1)，相差一个整体尺度。其局域发散部分在六个坐标面元 Hessian 的线性张成空间之外，采用第 8 节的共同变量变换后仍然如此。因此既不能在指定的族内表示它，也不能用这个族抵消它。
 
 若各方向全为周期边界，惰性单态的真空振幅恒为零，(3) 无定义。这里不主张行列式本身有一致的正下界，也不取有限振幅与连续极限的联合极限，不对玻色场积分。
+
+:::
+
+::: {.proof #pf-ou-apph-native-weyl-quantum-response}
+
+证明遵循 Auric 与 Lexa 的 *Omega Unification* [中文原文，§1 定理、第 2–9 节及附录 A](https://github.com/the-omega-institute/trureturing-books/blob/a9662cc7f99648127ef94423a2a7d1a2ed6cf8c4/books/omega-unification/zh/appendix-h-native-weyl-quantum-response.md).
 
 先确定相位和物理变量。计算行列式时，借鉴 Liu [11, §6 及附录 D] 将动量积分与有限体积差分开处理的方法。这里双顶点迹有三个奇性区，且闭合路径有指定次序。逐个极点减去齐次部分便可算出对数项，余项的二阶导数可积。再用求和与积分之差恢复自旋结构及和乐的影响。由此得到与 [5] 作比较所需的量子张量。
 
@@ -867,6 +875,8 @@ $$
  \tag{A8}
 $$
 由于 $\mathcal T$ 为实且为偶函数，它对这对场的贡献严格为零。因此，若不计入这一项，(5) 的误差一般无法改进到 $O_b(h)$。所得结果是指定真空振幅负对数的实混合导数。
+
+:::
 
 ## 文献 {#sec-ou-apph-native-response-references}
 
