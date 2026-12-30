@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "182e1bb60230c563003526f2f8441c8175102ce6",
-  "pinned_at": "2026-12-30T11:44:55Z",
+  "commit": "b68322271c5bdf01145777be076216141ee23755",
+  "pinned_at": "2026-12-30T15:38:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17468,7 +17468,7 @@
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.ArbitraryCoverOddPeriod.floor_gap_eventual_odd_period",
       "kind": "theorem",
       "statement_id": "sha256:47e50a17acf282f241d630b9046e538054700da97d9c7db0723f5a6ffe8699b1",
-      "line": 371,
+      "line": 281,
       "signature": "theorem floor_gap_eventual_odd_period {k m : ℕ} (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (complete : Function.Surjective rows) : ∃ q : ℕ, 0 < q ∧ ∃ K : ℕ, ∀ n ≥ K, floorGap M rows (2*(n+q)+1) = floorGap M rows (2*n+1)",
       "axioms": [
         "Classical.choice",
@@ -17559,7 +17559,7 @@
       "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.MinimalCoverCutoff.cutoff_window_minimal_rows",
       "kind": "theorem",
       "statement_id": "sha256:e7ac8a5aca3900f023eab20624b2a0df98275f7bd0c565169aca80fa31140c10",
-      "line": 110,
+      "line": 111,
       "signature": "theorem cutoff_window_minimal_rows (k cut : ℕ) : PhysicalCutoff k cut ↔ (∀ (M : Finset (Finset (Fin k))) (m : ℕ) (rows : Fin (m + 1) → ↥M) (exception : ↥(groups M)), IsAntichain (· ⊆ ·) (↑M : Set (Finset (Fin k))) → NaturalThreshold M → m + 1 = M.card → M.card ≤ 4 * k - 2 → Function.Bijective rows → (∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) → (∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) → ∀ r, cut ≤ r → r < 32 * k + 48 → r % 2 = 1 → floorGap M rows (r + 4) = floorGap M rows r)",
       "axioms": [
         "Classical.choice",
@@ -17886,6 +17886,58 @@
       "statement_id": "sha256:c73accff06f15f97dd7c8907156569fa06cf088c7b88eb89a64e6ed0066915b1",
       "line": 133,
       "signature": "theorem cutoff_window_sorted_weights (k cut : ℕ) : PhysicalCutoff k cut ↔ (∀ (M : Finset (Finset (Fin k))) (m : ℕ) (rows : Fin (m + 1) → ↥M) (exception : ↥(groups M)) (w : Fin k → ℕ) (q : ℕ), IsAntichain (· ⊆ ·) (↑M : Set (Finset (Fin k))) → Antitone w → (∀ S, (∃ U ∈ M, U ⊆ S) ↔ winning w q S) → m + 1 = M.card → M.card ≤ 4 * k - 2 → Function.Bijective rows → (∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) → (∃ i, groupMember rows i exception ≠ groupMember rows 0 exception) → ∀ r, cut ≤ r → r < 32 * k + 48 → r % 2 = 1 → floorGap M rows (r + 4) = floorGap M rows r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_odd_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.UniformOddRadiusPeriod.explicit_common_odd_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:377de1a9dd50d33431b5e3b27a3855b1c56d5a2c1043e5eddbb79be14458ef1a",
+      "line": 118,
+      "signature": "theorem explicit_common_odd_onset (k : ℕ) : ∀ (M : Finset (Finset (Fin k))) (m : ℕ) (rows : Fin (m + 1) → ↥M), Function.Surjective rows → ∀ n ≥ halfPeriod k * smallBound k, floorGap M rows (2 * (n + halfPeriod k) + 1) = floorGap M rows (2 * n + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.explicit_common_physical_onset": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.UniformOddRadiusPeriod.explicit_common_physical_onset",
+      "kind": "theorem",
+      "statement_id": "sha256:377de1a9dd50d33431b5e3b27a3855b1c56d5a2c1043e5eddbb79be14458ef1a",
+      "line": 243,
+      "signature": "theorem explicit_common_physical_onset {d k m : ℕ} (L R : Fin d → ℕ) (D : ℕ) (e : Fin k ≃ Axis L R) (M : Finset (Finset (Fin k))) (rows : Fin (m + 1) → ↥M) (reachable : (feasibleVectors L R D).Nonempty) (enough : k ≤ D) (cover : ExactCover L R D e M) (complete : Function.Surjective rows) (n : ℕ) (hn : halfPeriod k * smallBound k ≤ n) : ∃ first next, IsLeast {t | AttainableBy L R (2 * n + 1 + 1) D t} first ∧ IsLeast {t | AttainableBy L R (2 * (n + halfPeriod k) + 1 + 1) D t} next ∧ physicalGap D M rows (2 * (n + halfPeriod k) + 1) next = physicalGap D M rows (2 * n + 1) first",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.UniformOddRadiusPeriod.physical_common_period_iff_sorted_threshold_window",
+      "kind": "theorem",
+      "statement_id": "sha256:377de1a9dd50d33431b5e3b27a3855b1c56d5a2c1043e5eddbb79be14458ef1a",
+      "line": 389,
+      "signature": "theorem physical_common_period_iff_sorted_threshold_window (k p : ℕ) : PhysicalCommonPeriod k p ↔ SortedThresholdWindow k p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod.six_axis_physical_period": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/UniformOddRadiusPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.UniformOddRadiusPeriod.six_axis_physical_period",
+      "kind": "theorem",
+      "statement_id": "sha256:377de1a9dd50d33431b5e3b27a3855b1c56d5a2c1043e5eddbb79be14458ef1a",
+      "line": 431,
+      "signature": "theorem six_axis_physical_period : PhysicalCommonPeriod 6 360360",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
