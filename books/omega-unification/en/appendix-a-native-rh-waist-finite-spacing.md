@@ -584,6 +584,24 @@ Multiply the block probabilities by a common denominator and use the resulting i
 
 Conversely, the first-cell line of a path attaining $d_\ell$ must end at $u(\ell)+d_\ell$. The error at $\ell$ bounds its endpoint above by that value, and the error at an interior maximizer in the formula for $d_\ell$ bounds its endpoint below by the same value. This positive endpoint requires a nonconstant path, so repeating any gate shows that the period is an integer multiple of $h$. For a guarded integer launch all vertices have the same positive integer squared norm. Since $\ell/h$ is an integer, the expected deficit at $\ell$ under uniform phase is a finite average of rational deficits. Thus $u(\ell)+d_\ell$ must be rational.
 
+### Two-point reads lose the direction of a shortest clock {#sec-waist-chiral-clock-orientation}
+
+**ARGUED.** On the fixed reversible edge of deficit $13/14$, there are two primitive clocks with $5832$ microscopic ticks and the minimum of twenty literal Hurwitz half-steps. Both have exact integer return and the calibrated signed Gram deficit $637/729$. At every lag and in each microscopic phase, their full two-point deficit distributions agree. An ordered three-point observation on the same histories distinguishes them.
+
+Use normalized endpoints from $v_0=(0,1,2,-3)$ and $v_1=(0,-2,3,1)$. The forward crossing is conjugation by $u=(1+i-j+k)/2$, split into its two original factors, and the return crossing uses its inverse. Use coarse period $p=2916$ and form a word $w$ by reading the two coordinates of the following consecutive half-pair blocks as the two halves.
+$$
+(00,11,10,01,00,10,01),\qquad(20,20,500,1,46,300,571).
+$$
+At each crossing use the left factor first, except at coarse index $p/2+19$. Use the prime-tag rule table with scalar holds. This gives ten crossings, exact return and the calibrated value in both phases at lag $1221804$, by the [fixed construction](https://github.com/the-omega-institute/trureturing-experiments/blob/5a7535b4dd2a3b6eaa79fa1da35bb196ae5fb2b8/experiments/omega-waist-triple-period/calibrated-clock.md#all-two-point-reads-can-lose-the-direction-of-time). The second clock uses $w_{-i}$ and the inverse factors in reverse order at each crossing. The same rule-table construction gives its exact return. The unique longest zero run gives primitive coarse period, and the midpoint positions occupy odd ticks only, giving primitive microscopic period in both directions.
+
+Let $x_i$ be the coarse endpoint at index $i$, and $y_i$ the site between $x_i$ and $x_{i+1}$. Write $A(k)$ for the mean coarse deficit at lag $k$, $c$ for the crossing count, and $D_e(j)$ for the mean deficit at microscopic lag $j$ starting in phase $e$. At a hold $y_i=x_i=x_{i+1}$. At a crossing, a midpoint has dot product $1/2$ with either endpoint, whereas $(x_i+x_{i+1})/2$ has dot product $15/28$ with either endpoint. Replacing that average by the actual midpoint thus adds $1/28$ to the deficit with an endpoint. Averaging yields
+$$
+D_0(2k+1)=D_1(2k+1)=\frac{A(k)+A(k+1)}{2}+\frac{c}{28p}.
+$$
+Reversing the microscopic tick map by $t\mapsto-t$ sends a two-point distribution at phase $e$ and lag $j$ to the original distribution at phase $e+j$ modulo two. For even lags this is the same phase. For odd lags the displayed means are equal, and each phase has exactly $c$ pairs at deficit $1/2$. The other deficits are $0$ and $13/14$, whose counts are fixed by the mean and the number of midpoint pairs. Thus reversal preserves each full distribution.
+
+In odd phase, count the ordered triple at ticks $(t,t+3,t+695)$ whose successive deficits are $1/2$ and $13/14$. At $t=2i+1$ this requires a crossing at $i$ and differing endpoints at $i+2$ and $i+348$. The successful forward indices are $586,1477,1997,1998,2915$. The reverse indices are $1418,2329,2896$. The probabilities $5/2916$ and $3/2916$ distinguish the histories even under a cyclic change of launch. The [integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/5a7535b4dd2a3b6eaa79fa1da35bb196ae5fb2b8/experiments/omega-waist-triple-period/calibration-replay.rs) checks the two returns, the histograms and the ordered event.
+
 ### Guarded infimum and period length {#sec-waist-finite-spacing-zero-grid-period}
 
 **ARGUED.** Keep the fixed short horizon $H$ and a sufficiently small effective gap $\ell=h\lceil\tau/h\rceil$. The infimum of the uniform error over guarded zero-gain periodic paths is always $d_\ell$. When $\ell$ varies continuously over a real interval, the gaps with exact guarded attainment form a countable dense set with dense complement. For any extra error $\varepsilon>0$, fix a rational parameter for the preceding reversible edge, with deficit $D$. With $m=\lceil H/\ell\rceil$, one period of $\max(m+1,\lceil 7Dm^2/\varepsilon\rceil)$ effective grid ticks suffices.
