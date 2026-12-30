@@ -262,6 +262,8 @@ For $k\ge2$ the sum is at most one. For $k=1$ it is $3/2$ since $\theta=\pm\pi/3
 
 Here $D_{\rm ov}=1+(b+if)/\sqrt{b^2+|f|^2}$. Diagonalizing $f$ shows that zeros occur precisely when $f=0,b<0$, and then the entire block vanishes. Exactly the three $k=0$ momenta qualify, present only for fully periodic spin. Each gives two nulls of each chirality per slot, hence six each in total per free slot. At identity links with any nontrivial twist the light map is bijective.
 
+The pointwise zero-mode classification does not determine the integrated vacuum. For the original $5^4$ gauge–Higgs law with periodic space and antiperiodic time, [@thm-ou-apph-native-integrated-vacuum] retains the original Higgs/Kato paired phase and all Haar, sphere-direction and flat-holonomy integrations. It proves that the uninserted vacuum is real at every finite real power $p\ge63$ and strictly positive at all sufficiently large finite real powers for each fixed legal positive cutoff pair. The bounded gauge-invariant insertions specified in [§6 of that result](appendix-h-native-integrated-vacuum.md#sec-ou-apph-native-integrated-vacuum-scope) can therefore be divided by this vacuum; zero-mode and unequal-rank strata still enter sourced extraction under the rules above. This normalization supplies neither a positive fieldwise fermion probability nor physical vacuum selection.
+
 ## H.4.3 All linear products at the two site gates per step {#sec-ou-apph-h16-site-products}
 
 Each side has $40000$ columns and as many rows. To test the proposed pairing we allow arbitrary mixing of rows and columns, sites and times.
