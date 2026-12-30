@@ -910,3 +910,58 @@ $$
 The active slopes are $r+1/2,\ r-1/8,\ 2r$. Their convex hull contains zero precisely for $-1/2\le r\le1/8$. Thus this interval parametrizes the optimized triple ties in the limit. The exact two equalities define a nearby curve by the nonsingular offset derivatives. The signed slopes along the curve vary continuously with their limiting affine slopes, and near either endpoint the vanishing slope has strictly positive derivative in $r$. The exact optimizing portion therefore has endpoints tending to $-1/2$ and $1/8$. Its interior has both positive and negative active slopes.
 
 The gate replay checks the real, mixed, and transverse-axis branches for both clock signs on every ray in each of the three readout conventions.
+
+## The axial plateau at the lower real–mixed triple equality {#ou-rh-thin-native-primitive-two-letter-lower-corner-axis}
+
+Keep the [tuned real–mixed switch](#ou-rh-thin-native-primitive-two-letter-interior-corner-selector) and approach its lower endpoint $M=-D_b$. Let $A=h+q$ be the real-corner reading, $B$ the signed mixed-corner continuation, and $L=2z$ the doubled axial reading. At each relevant fixed mounting the optimum is $\max(L,A,B)$. Both transverse doubled constraints have strict slack at the corner balance, because $L-2h=2D_b s^3+o(s^3)$. The real and non-real slopes give $\max(A,B)$ by the same signed-roll comparison as in the interior. The least-gap axis witness here gives $A+O(s^4)$, including the axial reading, so the localization proof still gives $h-h_{\min}=O(s^4)$ and $\theta=O(s^2)$. Since $L$ is constant throughout the two-letter class, the full optimized value is exactly $\max(L,\min_y\max(A,B))$.
+
+### Detachment and its two critical clocks
+
+Define the reference length $\lambda_0(s,d)$ by $A(y_h)=L$ at the least-gap mounting $y_h$. The gap there satisfies $h=z-|\tau|$. Along that reference length curve the root $B(y_h)=A(y_h)$ is at
+$$
+d_0(s)=d_b+\frac{2\epsilon}{5}(F_0-\ell D_b)s+O(s^2).
+$$
+As in the [upper triple calculation](#ou-rh-thin-native-primitive-two-letter-corner-axis-triple), the exact divided equations $(A-L)/s^3$ in the $M$ coordinate and $(B-A)/s^3$ in $d$ have nonzero limiting derivatives. Here the centering curve has $M=-|d|+O(s)$ with bounded derivatives.
+
+Use $Q_0=\epsilon y_0/H$, $E_0=H Q_0^2s^7$, and define $r=(y-y_h)/(Q_0s^3)$ and the exact offsets
+$$
+\beta=\frac{(B-A)(y_h)}{E_0},\qquad
+\gamma=\frac{(A-L)(y_h)}{E_0}.
+$$
+For $d=d_0(s)+s^4D_1$ and $\lambda=\lambda_0(s,d)+s^7L_1$, the leading coordinate map is $\beta=-5\epsilon D_1/(4H Q_0^2)+o(1)$, $\gamma=aL_1/(H Q_0^2)+o(1)$. The $\lambda$ derivative of $B-A$ is $O(s)$, so the length change contributes only at the next order in $\beta$. The analytic factorizations and derivative estimates of the upper triple calculation apply with the $A=L$ centering equation. After subtracting $A(y_h)$ and dividing by $E_0$, the three objectives converge with two derivatives on compact sets to
+$$
+\mathcal A(r)=\frac{r^2+r}{2},\qquad
+\mathcal B(r)=\frac{r^2}{2}-\frac r8+\beta,\qquad
+\mathcal L=-\gamma .
+$$
+The real lower bound and the $y_h$ witness force bounded $r$ on compact offset sets. Both exact corner objectives are strictly convex in the localized interval, with curvature bounded below by a positive constant times $s$. Their crossing and stationary points thus determine the exact optimized corner radius.
+
+The limiting corner minimum $m(\beta)=\min_r\max(\mathcal A,\mathcal B)$ is
+$$
+m(\beta)=
+\begin{cases}
+-1/8,&\beta\le-5/16,\\
+(r^2+r)/2,\quad r=8\beta/5,&-5/16\le\beta\le5/64,\\
+\beta-1/128,&\beta\ge5/64.
+\end{cases}
+$$
+Indeed the separate minima are at $-1/2$ and $1/8$. Their opposing slopes on the intervening interval force the crossing when $8\beta/5$ lies there. Otherwise the larger panel attains its separate minimum. The full value, when measured relative to $A(y_h)$ in units of $E_0$, tends to $\max(-\gamma,m(\beta))$. In these coordinates the detachment curve tends to $\gamma=-m(\beta)$. Triple ties on this curve occupy precisely the middle interval. A triple tie outside the optimizing corner interval lies on the plateau side, where the axial reading still makes that tied path a full minimizer.
+
+For fixed clock, the corner minimum increases strictly with length, because both panel length derivatives tend locally to $a>0$. This gives a unique exact detachment length. The real endpoint of its triple arc solves $A=L$ and $B=A$ at the real stationary mounting $y_A$. The mixed endpoint solves the same equalities at the mixed stationary mounting $y_B$. The analytic offsets and the stationary points have nondegenerate limits, so both endpoint systems continue by the implicit function theorem from $(\beta,\gamma)=(-5/16,1/8)$ and $(5/64,-9/128)$. If their signed clocks are $d_A,d_B$, then
+$$
+d_A-d_B=\frac{5\epsilon H Q_0^2}{16}s^4+o(s^4)
+        =\frac{5\epsilon y_0^2}{16H}s^4+o(s^4).
+$$
+Between the exact endpoints the optimizing corner mounting at detachment is the unique corner intersection. On the real side it is $y_A$, and on the mixed side it is $y_B$. The respective exact endpoint inequalities follow by evaluating $B-A$ at the two stationary points on the detachment curve. In the adapted offsets the detachment value of $\gamma$ is locally Lipschitz in $\beta$, with a uniform bound from the positive length slope and the bounded parameter derivatives of both corner objectives. At either stationary mounting the normalized comparison $(B-A)/E_0$ has $\beta$-derivative tending to one and $\gamma$-derivative tending to zero. Thus the comparisons are strictly increasing along detachment, including across the transition.
+
+### First complete prefixes at and below detachment
+
+The set $\{13,22,142\}$ suffices wherever the full value is $L$, including at detachment. Its three doubled coordinate rows bound the full leading Spin difference, so the two-letter exclusion applies to every minimizing sequence for this set. The axial row then equals $L$ identically. In the strict plateau, the complete optimum has a witness with strict slack in all other rows, so no prefix preceding 142 suffices.
+
+At the detachment equality, there are two cases. If $A(y_A)=L$, the four real types suffice, with first complete prefixes **19** in paired readout, **118** in same-sign forward readout, and **59** in opposite-sign forward readout. The four real projective rows span the detector coordinates. Every short matched path lies in a waist neighborhood where the body metric bounds the spherical length below by a positive multiple. Closing that path by the direct return leaves a loop of length and diameter $O(\sqrt{s})$. In a radial frame the connection is $O(\sqrt{s})$ there, so its Spin vector is $O(s)$, uniformly in the number of legs. The even differences are consequently $O(s^2)$. Any $O(s^2)$ competitor for the selected real rows must then have full weighted Spin difference $O(s^2)$ by the spanning rows, and hence full readout $O(s^2)$. The full leading exclusions force a two-letter path. The leading real-corner bound localizes it to the preferred near-axis chart, where the four selected signs furnish the exact real envelope. Its minimum is $A(y_A)=L$.
+
+For necessity in this case, the [mixed catalogue](#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches) uses each real type as the weak slope on at least one ray. If that type is absent, roll slightly toward it at $y_A$. Both opposing slopes decrease, and the weak non-real replacement has strict $s^3$ slack. The transverse axes also have slack. This works at the real endpoint $A=B=L$ as well, since both strong rows then decrease together. Every earlier real prefix omits such a type and lacks the axial row.
+
+If $A(y_A)<L$ at detachment, then $B(y_A)>L$. Otherwise a small move toward $y_B$ decreases $B$ while preserving $A<L$, contradicting the detachment value. The first complete prefix is **142** in all three conventions. At $y_A$, use an axis ray whose strong non-real type is missing below 142. Such a ray exists because the four strong non-real types in the mixed catalogue include one with first occurrence 446 in paired and same-sign forward readout, or 730 in opposite-sign forward readout. The exact type selection on this ray persists since the competing signed non-real even term and the weak non-real slope have strict cubic deficits. On that axis all retained corners are below $L$, as are both transverse axes. The same missing-type argument works for any set of at most two addresses without the axial type. On the real side, at least one of the four weak real types is missing from such a set. A set with the axial type and at most one extra address is excluded by the [signed six-letter witness](#ou-rh-thin-native-primitive-axial-plateau-minimum), whose exact lift depends only on the unchanged leading clock and length equations. Thus the minimum cardinality through the plateau and its detachment equality is **three**.
+
+The replay solves both signed pairs of critical clock equations with the original length cross-check. It verifies the real-endpoint prefix deficit and the missing-non-real witness against prefix 141 at the mixed endpoint in all three conventions.
