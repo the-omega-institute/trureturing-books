@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "db31e8bc038ad622b8b629a03560e7c2c884d2be",
-  "pinned_at": "2026-12-30T03:40:00Z",
+  "commit": "562886493b08c37dda1d59a6eb61be0f675edf3a",
+  "pinned_at": "2026-12-30T05:09:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17717,6 +17717,19 @@
       "statement_id": "sha256:e958df38ca9ec89bbb9b13728ef51e89f31193669c43ac545e857fc508911016",
       "line": 19,
       "signature": "theorem retained_order_one_exception {k m n : ℕ} {M N : Finset (Finset (Fin k))} (rows : Fin (m + 1) → ↥M) (retained : Fin (n + 1) → ↥N) (pick : Fin (n + 1) ↪o Fin (m + 1)) (subset : N ⊆ M) (row_eq : ∀ i, (retained i).val = (rows (pick i)).val) (exception : ↥(groups M)) (regular : ∀ g, g ≠ exception → (changes (groupMember rows) g).card ≤ 2) : (∃ image : ↥(groups N), (∀ i, groupMember retained i image = groupMember rows (pick i) exception) ∧ (∀ g, g ≠ image → (changes (groupMember retained) g).card ≤ 2) ∧ ((∀ i, groupMember retained i image = groupMember retained 0 image) → ∀ g, (changes (grou",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/PhysicalCutoffByAxisParity.physical_cutoff_by_axis_parity": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/PhysicalCutoffByAxisParity",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.PhysicalCutoffByAxisParity.physical_cutoff_by_axis_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:8a048c426e0e24cc21b3d1e8089b52a53951882caa841b6e4bd6e306c066caea",
+      "line": 972,
+      "signature": "theorem physical_cutoff_by_axis_parity (k : ℕ) : PhysicalCutoff k (2 * k + 2 + 2 * (k % 2))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
