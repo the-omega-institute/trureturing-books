@@ -143,14 +143,59 @@ for (const [t,words] of histogram.entries()) {
   eq('Flux bin '+t,await detail('Words at selected flux'),String(words));
 }
 await choose(2);
-for (const [i,track] of [rolling,stair].entries()) for (const slot of range(4)) {
-  const t = track.findIndex(ws => i ? energy(ws[slot]) === 0 : ws[slot] === 0);
-  const w = track[t][slot];
-  await page.selectOption('#controlChoice',String(i*4+slot));
-  await seek(t);
-  eq('Orbit '+i+', slot '+slot+', tick '+t,await detail('Shell word / potential'),w+' / '+energy(w));
-  eq('Global copy cancels while slot '+slot+' settles',await detail('Global double entry'),pack(track[t])+' ⊕ '+pack(track[t])+' = 0');
+const choiceOrder = [3,0,1,2,4,5,6,7];
+const seed = [0,'初态','Seed'], back = [8,'回返','Return'];
+const settleAt = t => [t,'结清','Settlement'];
+const zeroAt = t => [t,'零势','Zero potential'];
+const comparisonStops = [
+  [settleAt(0),[4,'零通量对跖点','Zero-flux antipode'],[8,'结清回返','Settlement return']],
+  [seed,settleAt(7),back], [seed,settleAt(6),back], [seed,settleAt(5),back],
+  [zeroAt(0),zeroAt(4),zeroAt(8)], [seed,zeroAt(3),zeroAt(7)],
+  [seed,zeroAt(2),zeroAt(6)], [seed,zeroAt(1),zeroAt(5)],
+];
+const stops = page.locator('#stops button');
+eq('The comparison offers all eight trackers in display order',
+  await page.locator('#controlChoice option').evaluateAll(options => options.map(option => Number(option.value))),choiceOrder);
+for (const [lang,labelIndex,potentialLabel,wordLabel,entryLabel] of [
+  ['zh',1,'势能量尺','当前壳字 / 势能','全局复制账'],
+  ['en',2,'Potential gauge','Shell word / potential','Global double entry'],
+]) {
+  await page.locator('[data-lang-set="'+lang+'"]').click();
+  for (const choice of choiceOrder) {
+    const slot = choice % 4, track = choice < 4 ? rolling : stair;
+    const label = lang+' comparison for choice '+choice;
+    await seek(5);
+    await page.selectOption('#controlChoice',String(choice));
+    eq(label+' labels each stop and preserves the selected tick',await stops.evaluateAll(buttons =>
+      buttons.map(b => [Number(b.dataset.tick),b.textContent,b.getAttribute('aria-pressed')])),
+    comparisonStops[choice].map(stop => [stop[0],stop[labelIndex],String(stop[0] === 5)]));
+    eq(label+' names the magenta gauge',await page.locator('#legend .magenta').locator('..').innerText(),potentialLabel);
+
+    for (const [t,shells] of track.slice(0,9).entries()) {
+      await seek(t);
+      const w = shells[slot], packed = pack(shells);
+      eq(label+' live readings at tick '+t,[await detail(wordLabel),await detail(entryLabel)],
+        [w+' / '+energy(w),packed+' ⊕ '+packed+' = 0']);
+    }
+    for (const [index,stop] of comparisonStops[choice].entries()) {
+      const [t,,en] = stop;
+      await stops.nth(index).click();
+      eq(label+' activates '+en+' at tick '+t,
+        [await page.locator('#dial').inputValue(),await stops.nth(index).getAttribute('aria-pressed')],[String(t),'true']);
+      const [w,E] = (await detail(wordLabel)).split(' / ').map(Number);
+      if (en === 'Zero-flux antipode') eq(label+' reaches the zero-flux antipode',[w,flux(w)],[63,0]);
+      if (en.startsWith('Settlement')) eq(label+' reaches word zero',w,0);
+      if (en === 'Zero potential') eq(label+' reaches zero potential',[w,E],[42,0]);
+    }
+  }
+  // Relocalize the non-default selection without resetting the tracker or its active chip.
+  const otherLang = lang === 'zh' ? 'en' : 'zh';
+  await page.locator('[data-lang-set="'+otherLang+'"]').click();
+  eq(otherLang+' localization preserves the tracker and active stop',[
+    await page.locator('#controlChoice').inputValue(),await page.locator('#stops [aria-pressed="true"]').innerText(),
+  ],['7',zeroAt(5)[otherLang === 'zh' ? 1 : 2]]);
 }
+await page.locator('[data-lang-set="en"]').click();
 await choose(3);
 for (const [i,track] of [rolling,stair].entries()) {
   await page.selectOption('#controlChoice',String(i));
@@ -214,6 +259,75 @@ await page.locator('#stops [data-tick="9"]').click();
 eq('Reignite control advances to 0xFC0000',await detail('Packed word'),'16515072 · 0xFC0000');
 await choose(2);
 eq('Re-entering the settlement card restores the default tracker',await page.locator('#controlChoice').inputValue(),'3');
+
+const tuple = xs => '('+xs.join(', ')+')';
+const orbitLabel = (i,lang) => (lang === 'zh' ? ['展期轨道','阶梯轨道'] : ['Rolling orbit','Stair orbit'])[i];
+const readoutCases = [
+  [words,(seed,t) => {
+    const observer = seed ^ sphere[t], neighbor = neighbors(observer)[t % 6];
+    return [
+      sphereDown[t]+' / 6 · 6 / 6',observer+' / '+antipode(observer),focus(observer)+' / 3',
+      distance(neighbor,antipode(observer))+' / 6','64 / 64','63 ↔ 0',
+    ];
+  }],
+  [[null],(_,t) => [tuple(histogram),histogram[t],'64 / 64',tuple(statics),tuple(fixed)]],
+  [choiceOrder,(choice,t,lang) => {
+    const i = Math.floor(choice/4), slot = choice%4, track = orbits[i], shells = track[t];
+    const w = shells[slot], packed = pack(shells), prev = track[Math.max(0,t-1)][slot];
+    return [
+      w+' / '+energy(w),orbitLabel(i,lang)+' · '+period(track),packed+' ⊕ '+packed+' = 0',Number(w !== prev),'0 / 1',
+    ];
+  }],
+  [[0,1],(i,t) => {
+    const shells = orbits[i][t], {potential,loan} = total(shells);
+    return [potential+' / '+loan,tuple(shells),period(orbits[i]),'8 / 8',tuple(shells.map(flux))];
+  }],
+  [[null],(_,t) => {
+    const shells = zero[t], packed = pack(shells);
+    return [tuple(shells),packed+' · 0x'+packed.toString(16).toUpperCase(),'7 / 8',tuple(zero[0]),'8 / 8 · 8 / 8'];
+  }],
+];
+
+for (const lang of ['zh','en']) {
+  await page.locator('[data-lang-set="'+lang+'"]').click();
+  for (const [i,[choices,expectedRows]] of readoutCases.entries()) {
+    const [preset,,end] = cards[i];
+    // Drive the shipped input handlers in one pass, without waiting for 3D repaints.
+    const samples = await page.evaluate(({preset,end}) => {
+      const $ = id => document.getElementById(id);
+      document.querySelector('#presets [data-preset="'+preset+'"]').click();
+      const select = $('controlChoice'), dial = $('dial');
+      const options = select.disabled ? [null] : [...select.options].map(o => Number(o.value));
+      return options.flatMap(choice => {
+        if (choice !== null) {
+          select.value = choice;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        return Array.from({length:end+1},(_,t) => {
+          dial.value = t;
+          dial.dispatchEvent(new Event('input',{bubbles:true}));
+          $('infoBtn').click();
+          const drawerResult = $('drawer').querySelector('.drawer-evidence .num .counts')?.textContent;
+          $('closeInfo').click();
+          return {
+            choice,t,rows:[...$('readouts').querySelectorAll('dd')].map(el => el.textContent),
+            notesAgree:$('presetNote').textContent === document.querySelector('#tour .tour-note').textContent,
+            drawerAgrees:drawerResult === $('stageResult').textContent,
+            pressed:[...$('stops').querySelectorAll('button')].every(b =>
+              b.getAttribute('aria-pressed') === String(Number(b.dataset.tick) === t)),
+          };
+        });
+      });
+    },{preset,end});
+    const label = lang+' '+preset;
+    eq(label+' covers every shipped choice and tick',samples.map(({choice,t}) => [choice,t]),
+      choices.flatMap(choice => range(end+1).map(t => [choice,t])));
+    const mismatch = samples.find(({choice,t,rows,notesAgree,drawerAgrees,pressed}) =>
+      !isDeepStrictEqual(rows,expectedRows(choice,t,lang).map(String)) || !notesAgree || !drawerAgrees || !pressed);
+    check(label+' agrees across all '+samples.length+' live readout, chip, note and drawer states',
+      !mismatch,mismatch && JSON.stringify({...mismatch,expectedRows:expectedRows(mismatch.choice,mismatch.t,lang)}));
+  }
+}
 
 async function detail(label) {
   return page.locator('#readouts > div').filter({has:page.getByText(label,{exact:true})}).locator('dd').innerText();

@@ -112,8 +112,23 @@ const presets = {
     still:5, end:8, rate:2, view:[-.23,.48,1], width:1.45,
     title:['结清、复制账与停拍','Settlement, double entry and stutter'], caption:['分别读取局部零、全局异或与变化拍','Read local zero, global XOR and lived ticks separately'],
     note:['选一个壳跟踪。字回到零可以只停一拍；全局复制账每拍都结清。','Track one shell. A zero word can last just one tick, while matching global entries cancel every tick.'],
-    legend:[['cyan','活跃壳','Active shells'],['magenta','非零势','Nonzero potential'],['violet','复制账','Double entry']],
-    stops:[[0,'初态','Seed'],[5,'结清','Settlement'],[8,'回返','Return']],
+    legend:[['cyan','活跃壳','Active shells'],['magenta','势能量尺','Potential gauge'],['violet','复制账','Double entry']],
+    stops(choice) {
+      const tray = orbits[Math.floor(choice/4)], slot = choice % 4;
+      const wordAt = t => at(tray,t)[slot];
+      const ticks = range(this.end+1), seed = [0,'初态','Seed'];
+      if (tray === stairOrbit) {
+        const zeros = ticks.filter(t => wordAt(t) === 42).map(t => [t,'零势','Zero potential']);
+        return wordAt(0) === 42 ? zeros : [seed,...zeros];
+      }
+      const settlement = ticks.find(t => wordAt(t) === 0);
+      if (settlement === 0) {
+        const inversion = ticks.find(t => wordAt(t) === 63);
+        return [[0,'结清','Settlement'],[inversion,'零通量对跖点','Zero-flux antipode'],
+          [this.end,'结清回返','Settlement return']];
+      }
+      return [seed,[settlement,'结清','Settlement'],[this.end,'回返','Return']];
+    },
     control:{
       label:['轨道 · 所选壳','Orbit and tracked shell'],
       note:['展期轨道看字 0。阶梯轨道看字 42 的零势。','Follow word 0 in the rolling orbit and zero potential at word 42 in the stair orbit.'],
@@ -355,6 +370,18 @@ function update() {
   if (!$('drawer').hidden) copyEvidence();
   paint();
 }
+function renderStops() {
+  const p = spec();
+  const frames = typeof p.stops === 'function' ? p.stops(choice) : p.stops;
+  stops.replaceChildren(...frames.map(([frame,zh,en]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.tick = frame;
+    b.textContent = L(zh,en);
+    return b;
+  }));
+}
 function localize() {
   const p = spec(), control = p.control;
   text('stageTitle',L(...p.title));
@@ -372,14 +399,7 @@ function localize() {
   select.replaceChildren(...(control?.options ?? []).map(([v,zh,en]) => new Option(L(zh,en),v)));
   if (control) select.value = choice;
 
-  stops.replaceChildren(...p.stops.map(([frame,zh,en]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.dataset.tick = frame;
-    b.textContent = L(zh,en);
-    return b;
-  }));
+  renderStops();
   $('legend').replaceChildren(...p.legend.map(([color,zh,en]) => {
     const label = document.createElement('span'), swatch = document.createElement('i');
     swatch.className = 'sw ' + color;
@@ -514,6 +534,7 @@ $('controlChoice').onchange = e => {
   if (!spec().control) return;
   clock.pause();
   choice = Number(e.target.value);
+  renderStops();
   update();
   sc.refresh();
 };

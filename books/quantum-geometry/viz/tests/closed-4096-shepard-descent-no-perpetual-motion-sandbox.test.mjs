@@ -180,9 +180,18 @@ for (const [s,zh,en] of bathNotes) {
   }
 }
 await choose(2);
-for (const [t,s] of stairs.entries()) {
-  await seek(t);
-  eq('Shepard packed word at tick '+t,await detail('Packed word'),String(pack(s)));
+for (const [lang,prefix,packed,window] of [
+  ['zh',t => '第 '+t+' 拍','打包字','窗口势能'],
+  ['en',t => 'Tick '+t,'Packed word','Window potentials'],
+]) {
+  await page.locator('[data-lang-set="'+lang+'"]').click();
+  for (const [t,shells] of stairs.entries()) {
+    await seek(t);
+    const values = shells.map(E);
+    eq(lang+' Shepard projection at tick '+t,[
+      await result(page),await detail(packed),await detail(window),
+    ],[prefix(t)+' · E = ('+values.join(', ')+') · ΣE = 12',String(pack(shells)),values.join(' → ')]);
+  }
 }
 await choose(3);
 const zoomOptions = [21,37,41,42,0,63];
@@ -211,6 +220,71 @@ eq('Unloaded current persists with zero extraction',await result(page),'Circulat
 await choose(2);
 await choose(4);
 eq('Re-entering the load card restores the default coupling',await page.locator('#controlChoice').inputValue(),'1');
+
+const tuple = xs => '('+xs.join(', ')+')';
+const signed = n => n === 0 ? '0' : (n < 0 ? '−' : '+')+Math.abs(n);
+const readoutCases = [
+  [poleWitnesses.map(([w]) => w),(w,t) => {
+    const v = potentials[w], running = v[t % v.length]-v[0];
+    return [running,tuple(v),'256 / 256','0 / 256',bathTotals.totalChange];
+  }],
+  [bathNotes.map(([w]) => w),(w,t) => {
+    const {h,sys,bath:word,E,S} = orbit(w*64,h => rotate(h),t).map(bath).at(-1);
+    return [E+' + '+S+' = '+(E+S),sys,word,rotate(h,true),bathTotals.ground,'4096 / 4096 · 4096 / 4096'];
+  }],
+  [[null],(_,t) => {
+    const shells = stairs[t];
+    return [12,tuple(shells),4,pack(shells),shells.map(E).join(' → ')];
+  }],
+  [zoomOptions,(w,t) => {
+    const {gain,tax,outgoing} = zoom[w];
+    return [t === 1 ? gain : 0,signed(gain),signed(tax),w+' → '+outgoing,'64 / 64','64 / 64'];
+  }],
+  [[1,0],(coupled,t) => [
+    tuple(curls(1153)),'1153 ↔ 2113','64 / 32 / 2','64 / 64',arcCounts.minimumWeight,6-expectedWork[coupled][t],
+  ]],
+];
+
+for (const lang of ['zh','en']) {
+  await page.locator('[data-lang-set="'+lang+'"]').click();
+  for (const [i,[choices,expectedRows]] of readoutCases.entries()) {
+    const [preset,,end] = cards[i];
+    // Drive the shipped input handlers in one pass, without waiting for 3D repaints.
+    const samples = await page.evaluate(({preset,end}) => {
+      const $ = id => document.getElementById(id);
+      document.querySelector('#presets [data-preset="'+preset+'"]').click();
+      const select = $('controlChoice'), dial = $('dial');
+      const options = select.disabled ? [null] : [...select.options].map(o => Number(o.value));
+      return options.flatMap(choice => {
+        if (choice !== null) {
+          select.value = choice;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        return Array.from({length:end+1},(_,t) => {
+          dial.value = t;
+          dial.dispatchEvent(new Event('input',{bubbles:true}));
+          $('infoBtn').click();
+          const drawerResult = $('drawer').querySelector('.drawer-evidence .num .counts')?.textContent;
+          $('closeInfo').click();
+          return {
+            choice,t,rows:[...$('readouts').querySelectorAll('dd')].map(el => el.textContent),
+            notesAgree:$('presetNote').textContent === document.querySelector('#tour .tour-note').textContent,
+            drawerAgrees:drawerResult === $('stageResult').textContent,
+            pressed:[...$('stops').querySelectorAll('button')].every(b =>
+              b.getAttribute('aria-pressed') === String(Number(b.dataset.tick) === t)),
+          };
+        });
+      });
+    },{preset,end});
+    const label = lang+' '+preset;
+    eq(label+' covers every shipped choice and tick',samples.map(({choice,t}) => [choice,t]),
+      choices.flatMap(choice => range(end+1).map(t => [choice,t])));
+    const mismatch = samples.find(({choice,t,rows,notesAgree,drawerAgrees,pressed}) =>
+      !isDeepStrictEqual(rows,expectedRows(choice,t,lang).map(String)) || !notesAgree || !drawerAgrees || !pressed);
+    check(label+' agrees across all '+samples.length+' live readout, chip, note and drawer states',
+      !mismatch,mismatch && JSON.stringify({...mismatch,expectedRows:expectedRows(mismatch.choice,mismatch.t,lang)}));
+  }
+}
 
 async function detail(label) {
   return page.locator('#readouts > div').filter({has:page.getByText(label,{exact:true})}).locator('dd').innerText();

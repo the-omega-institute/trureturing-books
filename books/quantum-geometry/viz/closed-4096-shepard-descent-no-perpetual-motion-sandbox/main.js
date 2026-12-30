@@ -157,7 +157,7 @@ const presets = {
         values, result: L('第 ' + t + ' 拍','Tick ' + t) + ' · E = ' + tuple(values) + ' · ΣE = ' + total,
         rows: [row('总势能','Total potential',total,'key'),row('四壳字','Shell words',tuple(shells),'wide'),
           row('最小周期','Minimal period',stairPeriod),row('打包字','Packed word',pack(shells)),
-          row('窗口势能','Window potentials',stair.map(energy).join(' → '),'wide')],
+          row('窗口势能','Window potentials',values.join(' → '),'wide')],
         trend: ['总势能与第零壳','Total potential and slot zero'],
         series: [[P.cyan,cascade.map(s => energy(s[0]))],[P.sigma,cascade.map(s => sum(s.map(energy)))]],
       };
