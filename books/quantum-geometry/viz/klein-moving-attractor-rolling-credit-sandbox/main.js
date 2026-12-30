@@ -112,7 +112,7 @@ const presets = {
     still:5, end:8, rate:2, view:[-.23,.48,1], width:1.45,
     title:['结清、复制账与停拍','Settlement, double entry and stutter'], caption:['分别读取局部零、全局异或与变化拍','Read local zero, global XOR and lived ticks separately'],
     note:['选一个壳跟踪。字回到零可以只停一拍；全局复制账每拍都结清。','Track one shell. A zero word can last just one tick, while matching global entries cancel every tick.'],
-    legend:[['cyan','所选壳','Tracked shell'],['magenta','非零势','Nonzero potential'],['violet','复制账','Double entry']],
+    legend:[['cyan','活跃壳','Active shells'],['magenta','非零势','Nonzero potential'],['violet','复制账','Double entry']],
     stops:[[0,'初态','Seed'],[5,'结清','Settlement'],[8,'回返','Return']],
     control:{
       label:['轨道 · 所选壳','Orbit and tracked shell'],
@@ -124,7 +124,7 @@ const presets = {
       const tray = orbits[Math.floor(choice/4)], slot = choice % 4, shells = at(tray,t), word = shells[slot];
       const packed = pack(shells), prev = at(tray,Math.max(0,t-1))[slot];
       return {
-        shells,slot, result:L('壳 ','Shell ') + slot + ' · w = ' + word + ' · E₄₂ = ' + energy(word) + ' · w₂₄ ⊕ w₂₄ = ' + (packed ^ packed),
+        shells,slot, result:L('壳 ','Shell ') + slot + ' · w = ' + word + ' · E₄₂ = ' + energy(word) + ' · W₂₄ ⊕ W₂₄ = ' + (packed ^ packed),
         rows:[row('当前壳字 / 势能','Shell word / potential',word + ' / ' + energy(word),'key'),
           row('轨道 / 周期','Orbit / period',L(...tray.label) + ' · ' + tray.period,'wide'),
           row('全局复制账','Global double entry',packed + ' ⊕ ' + packed + ' = ' + (packed ^ packed),'wide'),
@@ -601,4 +601,4 @@ const problemLink = $('evidence').querySelector('a.reference');
 if (!TRV.still && !TRV.figure && location.hash === problemLink.hash) info.click();
 window.TRV_THUMB = async () => { cards.pick(ids[0]); await kit.ready(); paint.now(); };
 Object.defineProperty(debug,'state',{ get:() => ({ card,t:clock.t,frame:tick(),playing:clock.playing,choice }) });
-window.TRACK_106B_DEBUG = Object.freeze(debug);
+window.KLEIN_ATTRACTOR_CREDIT_DEBUG = Object.freeze(debug);

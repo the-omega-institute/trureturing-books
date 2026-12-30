@@ -87,13 +87,13 @@
     </div>
   </main>
   <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
     <section class="panel sec">
       <h2><span class="zh">实时读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
       <dl class="ro" id="readouts"></dl>
     </section>
     <section class="panel sec">
       <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
-      <button class="chip" id="infoBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-keyshortcuts="E"><span class="zh">理论接口</span><span class="en">Theory interface</span></button>
       <div class="lean num"><span class="ok">NUM</span><div>
         <p class="counts" id="numEvidence"></p>
         <p><span class="zh">有限枚举复算环路、12 位交换、四壳势能与弧余链。</span><span class="en">Enumeration checks the loop, 12-bit exchange, four-shell potential and arc cochains.</span></p>
@@ -134,9 +134,9 @@
     <p class="lede" id="prob-ch39-closed-4096-macroscopic-poincare-horizon-and-floquet-load"><span class="zh">这幅图不是证明。拖动琥珀环，逐拍检查账本。</span><span class="en">This figure is not a proof. Drag the amber ring to inspect the ledger one tick at a time.</span></p>
     <ol>
       <li><b><span class="zh">闭合账本</span><span class="en">Closed ledger</span></b>
-        <span class="zh">每次落差是相邻势之差。环尾从 0 回到 3，补回前三步的总落差。</span><span class="en">Every drop is a difference of adjacent potentials. The return from 0 to 3 repays the three preceding steps.</span></li>
+        <span class="zh">每步变化是相邻势之差。在 (3, 2, 1, 0) 这组四极势中，环尾从 0 回到 3，补回前三步的总落差。</span><span class="en">Each step is a difference of adjacent potentials. For the tuple (3, 2, 1, 0), the return from 0 to 3 repays the three preceding drops.</span></li>
       <li><b><span class="zh">系统与浴</span><span class="en">System and bath</span></b>
-        <span class="zh">以 42 为中心编码系统，把浴放在高六位。左旋 12 位读出下一态，右旋还原。浴满后占据位流回系统。</span><span class="en">Center the system word at 42 and put the bath in the upper six bits. A 12-bit left rotation advances the state and a right rotation undoes it. Occupied bits flow back after the bath fills.</span></li>
+        <span class="zh">以 42 为中心编码系统，把浴放在高六位。将 12 位字循环左移一位前进一拍，循环右移一位还原。浴满后占据位流回系统。</span><span class="en">Center the system word at 42 and put the bath in the upper six bits. A one-bit cyclic left rotation of the 12-bit word advances one tick. A one-bit cyclic right rotation undoes it. Occupied bits flow back after the bath fills.</span></li>
       <li><b><span class="zh">谢泼德窗口</span><span class="en">Shepard window</span></b>
         <span class="zh">四壳移位只在回卷处应用 Klein 翻转。翻转保持到 42 的距离。窗口的各层势形成台阶，固定层位随时间会回弹。</span><span class="en">The four-shell shift applies the Klein flip at the wrap. The flip preserves distance to 42. Potentials form a staircase across the window, and a fixed slot eventually rebounds.</span></li>
       <li><b><span class="zh">缩放账目</span><span class="en">Zoom ledger</span></b>

@@ -17,7 +17,7 @@ const cards = [
   ['klein-zero-loan-exclusion-8-static-vs-8-active',3,3,null,
     '零借款固定 0 / 8 · 固定核通量 3 / 3 (8 / 8)','Zero-loan fixed 0 / 8 · Fixed-core flux 3 / 3 (8 / 8)'],
   ['individual-shell-settlement-vs-stutter-sleep',5,8,'3',
-    '壳 3 · w = 0 · E₄₂ = 3 · w₂₄ ⊕ w₂₄ = 0','Shell 3 · w = 0 · E₄₂ = 3 · w₂₄ ⊕ w₂₄ = 0'],
+    '壳 3 · w = 0 · E₄₂ = 3 · W₂₄ ⊕ W₂₄ = 0','Shell 3 · w = 0 · E₄₂ = 3 · W₂₄ ⊕ W₂₄ = 0'],
   ['four-shell-rolling-refinancing-relay-ring',5,8,'0',
     '展期轨道 · ΣE = 10 · ΣΦ = 4 · 非零壳 3 / 4','Rolling orbit · ΣE = 10 · ΣΦ = 4 · Nonzero slots 3 / 4'],
   ['forced-all-zero-klein-throat-reignition',9,9,null,
@@ -63,7 +63,7 @@ const period = xs => xs.findIndex((w,i) => i > 0 && pack(w) === pack(xs[0]));
 const sphere = range(7).map(i => parseInt('1'.repeat(i).padStart(6,'0'),2));
 const sphereDown = sphere.map(w => neighbors(w).filter(nb => distance(nb,63) < distance(w,63)).length);
 const actual = await page.evaluate(() => {
-  const d = window.TRACK_106B_DEBUG, words = Array.from({length:64},(_,i) => i);
+  const d = window.KLEIN_ATTRACTOR_CREDIT_DEBUG, words = Array.from({length:64},(_,i) => i);
   const orbits = [d.rollingOrbit,d.stairOrbit,d.zeroOrbit];
   return {
     chart:words.map(w => {
@@ -183,7 +183,7 @@ async function seek(t) { await page.locator('#dial').fill(String(t)); }
 async function choose(i) {
   const [slug,frame,end,choice] = cards[i];
   const button = page.locator('[data-preset="' + slug + '"]');
-  check(slug+' advances the clock on selection',await playsAfter(page,() => button.click(),() => window.TRACK_106B_DEBUG.state));
+  check(slug+' advances the clock on selection',await playsAfter(page,() => button.click(),() => window.KLEIN_ATTRACTOR_CREDIT_DEBUG.state));
   await page.locator('#play').evaluate(b => {
     if (b.getAttribute('aria-pressed') === 'true') b.click();
   });
@@ -253,6 +253,12 @@ eq('Five registered presets in deck order',await page.locator('#presets [data-pr
   buttons.map(b => b.dataset.preset)),cards.map(([key]) => key));
 eq('Desktop deck has two columns',await page.locator('#presets').evaluate(el =>
   new Set(Array.from(el.children,b => b.offsetLeft)).size),2);
+check('At 1440 × 900 the theory button is above the readouts in DOM and layout',await page.locator('#evidence').evaluate(rail => {
+  const button = rail.querySelector('#infoBtn'), readouts = rail.querySelector('dl.ro');
+  return innerWidth === 1440 && innerHeight === 900 && rail.firstElementChild === button &&
+    Boolean(button.compareDocumentPosition(readouts) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+    button.getBoundingClientRect().y < readouts.getBoundingClientRect().y;
+}));
 eq('Four visibly rendered evidence badges cite the exact problem',await page.locator('#evidence .lean:visible').evaluateAll(els =>
   els.filter(el => el.checkVisibility({ opacityProperty:true,visibilityProperty:true })).map(el =>
     [el.querySelector('.ok').textContent,el.querySelector('a').getAttribute('href')])),
@@ -309,7 +315,7 @@ for (const [li,lang] of ['zh','en'].entries()) {
     await settle(still);
     const label = lang+' print '+key;
     eq(label+' keeps its exact frame and seed',await still.evaluate(() => {
-      const {card,frame,playing,choice} = window.TRACK_106B_DEBUG.state;
+      const {card,frame,playing,choice} = window.KLEIN_ATTRACTOR_CREDIT_DEBUG.state;
       return [card,frame,playing,choice == null ? null : String(choice)];
     }),[key,frame,false,choice]);
     check(label+' shows the result, hides the controls and fills the sheet',await still.evaluate(() => {
@@ -318,6 +324,11 @@ for (const [li,lang] of ['zh','en'].entries()) {
         Math.abs(r.width-innerWidth) < 1 && Math.abs(r.height-innerHeight) < 1;
     }));
     eq(label+' exact result',await result(still),lang === 'zh' ? zh : en);
+    if (key === cards[2][0]) {
+      const active = still.locator('#legend > span').first();
+      eq(label+' labels the cyan swatch as active shells',await active.innerText(),lang === 'zh' ? '活跃壳' : 'Active shells');
+      check(label+' uses the cyan swatch',await active.locator('.sw.cyan').isVisible());
+    }
     if (lang === 'en') eq(label+' has no Chinese',await cjkLeftovers(still),[]);
     await still.context().close();
   }

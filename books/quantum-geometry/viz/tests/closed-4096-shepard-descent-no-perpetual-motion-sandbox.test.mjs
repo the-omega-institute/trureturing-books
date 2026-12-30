@@ -88,7 +88,7 @@ const arcCounts = {
   minimumWeight:Math.min(...gradients.map(w => weight(w ^ 1153))),
 };
 const actual = await page.evaluate(() => {
-  const d = window.TRACK_106B_DEBUG, ws = Array.from({length:64},(_,i) => i);
+  const d = window.NO_PERPETUAL_4096_DEBUG, ws = Array.from({length:64},(_,i) => i);
   const hs = Array.from({length:4096},(_,i) => i);
   return {
     loops:d.potentials.map(d.drops),loopAudit:d.loopAudit,
@@ -135,11 +135,24 @@ eq('Finite coupled load saturates while unloaded work stays zero',actual.load,ex
   xs.map((work,t) => ({work,free:6-work,nextWork:t<6 ? i : 0}))));
 
 await choose(0);
-for (const [i,w] of [27,228,85,39].entries()) {
+const poleWitnesses = [
+  [27,'下降 1，下降 1，下降 1，上升 3','down 1, down 1, down 1, up 3'],
+  [228,'上升 1，上升 1，上升 1，下降 3','up 1, up 1, up 1, down 3'],
+  [85,'持平，持平，持平，持平','flat, flat, flat, flat'],
+  [39,'下降 2，上升 1，下降 2，上升 3','down 2, up 1, down 2, up 3'],
+];
+for (const [w,zh,en] of poleWitnesses) {
   await page.selectOption('#controlChoice',String(w));
   await seek(4);
-  eq('Four-pole potential choice '+i,await detail('Pole potentials'),'('+potentials[w].join(', ')+')');
+  eq('Four-pole potential choice '+w,await detail('Pole potentials'),'('+potentials[w].join(', ')+')');
   eq('Each selected witness closes',await detail('Running change'),'0');
+  const notes = page.locator('#presetNote, #tour .tour-note');
+  const enNote = 'The steps are '+en+'. The loop sum is 0.';
+  eq('English notes follow pole choice '+w,await notes.allInnerTexts(),[enNote,enNote]);
+  await page.locator('[data-lang-set="zh"]').click();
+  const zhNote = '四步依次为'+zh+'。整圈落差之和为 0。';
+  eq('Chinese notes follow pole choice '+w,await notes.allInnerTexts(),[zhNote,zhNote]);
+  await page.locator('[data-lang-set="en"]').click();
 }
 await choose(1);
 for (const s of [21,37,41,42]) {
@@ -183,7 +196,7 @@ async function seek(t) { await page.locator('#dial').fill(String(t)); }
 async function choose(i) {
   const [slug,frame,end,choice] = cards[i];
   const button = page.locator('[data-preset="' + slug + '"]');
-  check(slug+' advances the clock on selection',await playsAfter(page,() => button.click(),() => window.TRACK_106B_DEBUG.state));
+  check(slug+' advances the clock on selection',await playsAfter(page,() => button.click(),() => window.NO_PERPETUAL_4096_DEBUG.state));
   await page.locator('#play').evaluate(b => {
     if (b.getAttribute('aria-pressed') === 'true') b.click();
   });
@@ -253,6 +266,12 @@ eq('Five registered presets in deck order',await page.locator('#presets [data-pr
   buttons.map(b => b.dataset.preset)),cards.map(([key]) => key));
 eq('Desktop deck has two columns',await page.locator('#presets').evaluate(el =>
   new Set(Array.from(el.children,b => b.offsetLeft)).size),2);
+check('At 1440 × 900 the theory button is above the readouts in DOM and layout',await page.locator('#evidence').evaluate(rail => {
+  const button = rail.querySelector('#infoBtn'), readouts = rail.querySelector('dl.ro');
+  return innerWidth === 1440 && innerHeight === 900 && rail.firstElementChild === button &&
+    Boolean(button.compareDocumentPosition(readouts) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+    button.getBoundingClientRect().y < readouts.getBoundingClientRect().y;
+}));
 eq('Four visibly rendered evidence badges cite the exact problem',await page.locator('#evidence .lean:visible').evaluateAll(els =>
   els.filter(el => el.checkVisibility({ opacityProperty:true,visibilityProperty:true })).map(el =>
     [el.querySelector('.ok').textContent,el.querySelector('a').getAttribute('href')])),
@@ -309,7 +328,7 @@ for (const [li,lang] of ['zh','en'].entries()) {
     await settle(still);
     const label = lang+' print '+key;
     eq(label+' keeps its exact frame and seed',await still.evaluate(() => {
-      const {card,frame,playing,choice} = window.TRACK_106B_DEBUG.state;
+      const {card,frame,playing,choice} = window.NO_PERPETUAL_4096_DEBUG.state;
       return [card,frame,playing,choice == null ? null : String(choice)];
     }),[key,frame,false,choice]);
     check(label+' shows the result, hides the controls and fills the sheet',await still.evaluate(() => {

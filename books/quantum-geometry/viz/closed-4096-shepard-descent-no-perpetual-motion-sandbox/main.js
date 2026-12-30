@@ -99,10 +99,9 @@ const row = (zh,en,value,cls = '') => [L(zh,en),value,cls];
 const presets = {
   [LOOP]: {
     still: 4, end: 4, rate: 1.6, view: [-.34,.68,1], width: 1.16,
-    title: ['四极闭环', 'Four-pole loop'], caption: ['沿势能柱逐步下行再回卷', 'Follow the potential posts around the loop'],
-    note: ['前三段下坡。最后一段回升，把整圈的落差补到零。','Three edges descend. The return edge brings the loop sum back to zero.'],
+    title: ['四极闭环', 'Four-pole loop'], caption: ['沿势能柱绕行一圈', 'Follow the potential posts around the loop'],
     legend: [['cyan','下降段','Drops'], ['magenta','回升段','Rise'], ['violet','闭合基环','Base ring']],
-    stops: [[0,'起点','Start'],[3,'谷底','Bottom'],[4,'回卷','Wrap']],
+    stops: [[0,'起点','Start'],[3,'第三拍','Tick 3'],[4,'回卷','Wrap']],
     control: {
       label: ['四极势','Pole potentials'],
       note: ['换一组柱高，再走完一圈。','Choose different post heights and close the loop again.'],
@@ -240,7 +239,8 @@ function drawLoop({point,size},t,{v,delta}) {
   const top = i => -.36 + .32 * v[i % 4];
   torus('base-ring',point,.8,.15,-.54,P.violet);
   for (let i = 0; i < 4; i++) {
-    const a = angle(i), color = delta[i] > 0 ? P.magenta : P.cyan;
+    const a = angle(i);
+    const color = delta[i] < 0 ? P.cyan : delta[i] > 0 ? P.magenta : P.dim;
     column('pole-'+i,point,circle(.8,a),-.54,top(i),.076,P.sigma);
     const path = sampleLine(24,u => point(circle(.8,a+u*tau/4,top(i)+(top(i+1)-top(i))*u)));
     tube('drop-'+i,path,i < t ? color : P.dim,size*(i < t ? 1.7 : .82));
@@ -361,6 +361,19 @@ function update() {
   if (!$('drawer').hidden) copyEvidence();
   paint();
 }
+function updateLoopNote() {
+  if (card !== LOOP) return;
+  const delta = drops(potentials[choice]);
+  const steps = delta.map(d => {
+    if (d < 0) return L('下降 ','down ') + Math.abs(d);
+    if (d > 0) return L('上升 ','up ') + d;
+    return L('持平','flat');
+  }).join(L('，',', '));
+  const note = L('四步依次为'+steps+'。整圈落差之和为 ','The steps are '+steps+'. The loop sum is ') +
+    sum(delta) + L('。','.');
+  text('presetNote',note);
+  $('tour').querySelector('.tour-note').textContent = note;
+}
 function localize() {
   const p = spec(), control = p.control;
   text('stageTitle',L(...p.title));
@@ -377,6 +390,7 @@ function localize() {
   text('controlNote',control ? L(...control.note) : '');
   select.replaceChildren(...(control?.options ?? []).map(([v,zh,en]) => new Option(L(zh,en),v)));
   if (control) select.value = choice;
+  updateLoopNote();
 
   stops.replaceChildren(...p.stops.map(([frame,zh,en]) => {
     const b = document.createElement('button');
@@ -521,6 +535,7 @@ $('controlChoice').onchange = e => {
   if (!spec().control) return;
   clock.pause();
   choice = Number(e.target.value);
+  updateLoopNote();
   update();
   sc.refresh();
 };
@@ -614,4 +629,4 @@ const problemLink = $('evidence').querySelector('a.reference');
 if (!TRV.still && !TRV.figure && location.hash === problemLink.hash) info.click();
 window.TRV_THUMB = async () => { cards.pick(ids[0]); await kit.ready(); paint.now(); };
 Object.defineProperty(debug,'state',{ get:() => ({ card,t:clock.t,frame:tick(),playing:clock.playing,choice }) });
-window.TRACK_106B_DEBUG = Object.freeze(debug);
+window.NO_PERPETUAL_4096_DEBUG = Object.freeze(debug);

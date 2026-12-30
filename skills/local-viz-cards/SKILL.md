@@ -1792,7 +1792,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十九章 | §39.24.3 中（四大内生现实刚性支柱总对照表及总结句之后、例 `ex-ch39-why-pure-light-feels-real-ten-channel-audit` 之前） | `why-pure-light-feels-real-rigidity-sandbox` · `four-pillars-of-reality-and-qualia-horizon` |
 | 第三十九章 | §39.24 末（全书三十九章编号正文收官并迈入终章 `coda.md` 段落之后） | `why-pure-light-feels-real-rigidity-sandbox` 完整实验室 |
 | 第三十九章 | §39.25.1.1 末（式 `(39.25.1)` 四节点闭环零净势降恒等式与 `256` 种势赋值穷举段之后） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `closed-4096-bijection-zero-loop-sum` |
-| 第三十九章 | §39.25.1.2 末（式 `(39.25.2)` 系统—热浴对合门、第 `6` 拍满载与回流周期表段之后、§39.25.2 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `sys64-bath64-six-tick-descent-and-backflow` |
+| 第三十九章 | §39.25.1.2 末（式 `(39.25.2)` 阶为 `12` 的系统—热浴可逆交换门、第 `6` 拍满载与回流周期表段之后、§39.25.2 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `sys64-bath64-six-tick-descent-and-backflow` |
 | 第三十九章 | §39.25.2.1 中（式 `(39.25.3)` 喉道等距映射与四壳谢泼德瀑布恒定总势 `12` 段之后） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `klein-4shell-shepard-cascade-constant-12` |
 | 第三十九章 | §39.25.2.1 末（同标尺变焦降势收益与西拉德—兰道尔—贝内特出壳重置账对消段之后、§39.25.2.2 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `szilard-bennett-zoom-erasure-zero-net-work` |
 | 第三十九章 | §39.25.2.2 末（式 `(39.25.4)` 穿孔圆弧 `1153` 余链环流与六格负载边界段之后、定义 `def-ch39-closed-4096-shepard-no-perpetual-motion-model` 之前） | `closed-4096-shepard-descent-no-perpetual-motion-sandbox` · `punctured-arc-1153-persistent-current-vs-load` |
