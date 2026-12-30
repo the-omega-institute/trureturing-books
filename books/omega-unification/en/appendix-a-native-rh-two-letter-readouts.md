@@ -965,3 +965,31 @@ For necessity in this case, the [mixed catalogue](#ou-rh-thin-native-primitive-t
 If $A(y_A)<L$ at detachment, then $B(y_A)>L$. Otherwise a small move toward $y_B$ decreases $B$ while preserving $A<L$, contradicting the detachment value. The first complete prefix is **142** in all three conventions. At $y_A$, use an axis ray whose strong non-real type is missing below 142. Such a ray exists because the four strong non-real types in the mixed catalogue include one with first occurrence 446 in paired and same-sign forward readout, or 730 in opposite-sign forward readout. The exact type selection on this ray persists since the competing signed non-real even term and the weak non-real slope have strict cubic deficits. On that axis all retained corners are below $L$, as are both transverse axes. The same missing-type argument works for any set of at most two addresses without the axial type. On the real side, at least one of the four weak real types is missing from such a set. A set with the axial type and at most one extra address is excluded by the [signed six-letter witness](#ou-rh-thin-native-primitive-axial-plateau-minimum), whose exact lift depends only on the unchanged leading clock and length equations. Thus the minimum cardinality through the plateau and its detachment equality is **three**.
 
 The replay solves both signed pairs of critical clock equations with the original length cross-check. It verifies the real-endpoint prefix deficit and the missing-non-real witness against prefix 141 at the mixed endpoint in all three conventions.
+
+## Complete addresses along the upper triple curve {#ou-rh-thin-native-primitive-two-letter-upper-triple-prefix}
+
+Use the exact optimizing [upper triple curve](#ou-rh-thin-native-primitive-two-letter-corner-axis-triple), with signed mounting coordinate $r=(y-y_h)/(Q_0s^3)$ and endpoints $r_-(s),r_+(s)$ tending to $-1/2,1/8$. Derivatives with respect to the mounting below hold the exact clock and length fixed. Along the curve $A=B=R$, which gives $h=q$ and zero axis gap $G$ between the real and strong non-real corners. The minimum complete address sets and first prefixes are
+
+| Portion of the exact curve | Minimum addresses | Paired prefix | Same-sign forward | Opposite-sign forward |
+| --- | ---: | ---: | ---: | ---: |
+| $r=r_-(s)$ | 4 | 19 | 118 | 59 |
+| $r_-(s)<r\le 0$ | 6 | 22 | 118 | 59 |
+| $0<r\le r_+(s)$ | 8 | 446 | 446 | 730 |
+
+Same and opposite sign compare the forward orientation with the sign of the clock, as in the [real corner catalogue](#ou-rh-thin-native-primitive-two-letter-real-clock-switches).
+
+### Sufficient address sets
+
+The four real types are the basic set. At the left endpoint $A$ is stationary and its minimum equals the full readout. On the next portion add the two transverse doubled types. At a triple tie $R_y|_h=0$ and $R_h=2$ exactly, so $R_r=2h_r$. The strict convexity of $h$ and its minimum at $r=0$ give the sign of $R_r$ exactly. For $r_-(s)<r<0$ the real slope is positive and the real/axis slope negative. At $r=0$ the real/axis panel is stationary. Hence $\max(A,R)$ alone has the full optimum throughout this portion. For $r>0$, retain the four real types and the four strong non-real types. They give $\max(A,B)$. These corner slopes bracket zero since $r$ lies in the optimizing part of the triple curve, including the right endpoint where $B$ is stationary.
+
+All three sets include the four real types. The [reduced-panel localization](#ou-rh-thin-native-primitive-two-letter-lower-corner-axis) applies to them: a small selected radius controls the full weighted Spin difference, so every relevant path is two-letter. From the real lower bound and a triple-tie witness the small-roll and least-gap localization hold with $O(s^4)$ radial slack, as in the upper triple proof. In the resulting chart the retained signs and ray directions give the respective envelopes exactly for every competing mounting. Their strictly convex local minimization therefore gives the global reduced-panel optimum.
+
+### Missing-type witnesses
+
+All four real types are necessary, even if every other gate is kept. At the triple-tie mounting choose a ray where the missing real type supplies the weak slope. Roll slightly toward it. Both strong corner rows decrease to first order. The major transverse doubled row decreases strictly quadratically from its tied axis value, and all remaining rows have strict slack. Thus deleting even one real type lowers the optimum.
+
+For $r>r_-(s)$ the real panel derivative in $r$ is positive. A set with at most five addresses and all four real types has at most one extra type. Choose a ray missing both its major transverse doubled type and its strong non-real type. A single extra transverse type covers only its two rays, and a single extra non-real type is active on only one of the four rays. At that axis, a small decrease of the signed mounting $r$ lowers $A$. The intact rows that were strictly below the triple value stay strictly below it. This proves the lower bound of six on the middle portion, also at $r=0$.
+
+For $r>0$ we have $A_r>0$ and $(2h)_r=R_r>0$ at the triple tie. If a strong non-real type is missing, use its ray and decrease the signed mounting slightly at the same clock and length. The two real rows and the major transverse doubled row then lie strictly below the full triple value. The other non-real or unmatched rows retain their prior slack. Thus all four strong non-real types are necessary, in addition to the four real types. The first-occurrence lists for the required types give the eight-address prefixes. On the middle portion an earlier paired prefix than 22 either omits a real type or lacks a major transverse axis and all strong non-real types on a ray, so the same mounting witness gives a strict loss. The forward prefixes there are already fixed by the four mandatory real types.
+
+The replay uses the real-stationary endpoint and the exact triple ties at $r=-1/4,0,1/16$, for both signed clocks. It verifies the selected gate sets on all four rays and tests the previous prefix on a changed roll or a separately length-matched mounting.
