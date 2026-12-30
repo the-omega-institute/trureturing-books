@@ -237,10 +237,6 @@ Fix an axis count $k\ge6$ and a natural number $p$. Suppose a single index $K$ w
 Add an axis of zero threshold weight and omit it from every cover row. At an odd radius the optimal real and grid scores both decrease by one, so their floor gap is unchanged. Thus a common shift in the larger dimension must work in the smaller dimension. The six-axis classification gives the necessary factor $120$. The full proof is checked by the Lean kernel.
 :::
 
-::: {.problem #prob-s22-higher-axis-step-120 title="Step 120 above six axes"}
-For each fixed $k>6$ under the conditions of [@thm-s22-common-shift-multiple-of-120], is $120$ a common eventual radius shift?
-:::
-
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="Step 120 from the explicit starting radius" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 Under the same conditions on the six axes, reachability, distance, and complete exact cover, use $Q$ and $B$ for six axes. For every odd radius $r\ge 2QB+1$, the least attainable ticks at widths $r+1$ and $r+121$ both exist. At these ticks the errors satisfy $E(r+120)=E(r)$.
 :::
@@ -255,4 +251,22 @@ Consider every reachable wall-free rectangle with six indexed bilateral axes, di
 
 ::: proof
 After removing redundant rows and sorting the threshold weights, the proof checks all 1,172 nonempty minimal covers in the six-axis inventory. For covers with a short translation, it checks the real and grid score bounds by residue class starting at the first odd radius at least $7$. The translation lengths divide $60$ in the index $n$ of the radius $r=2n+1$, giving a common radius shift of $120$. The example with weights $(7,3,3,3,1,1)$ and quota $9$ has $E(5)=1$ and $E(125)=0$, so the equality fails at radius $5$. The full proof is checked by the Lean kernel.
+:::
+
+## Common steps on seven axes
+
+An optimal direction in the seven-axis unit box has at most six free labels. The determinant of a six-by-six zero-one matrix has absolute value at most nine. This small-order bound comes from the classical maximal determinant problem. [Browne et al. (2021, §6)](https://arxiv.org/html/2104.06756v2#S6) discuss the corresponding order-seven sign matrices. The tighter bound lowers the integral scaling here to $\operatorname{lcm}(1,\ldots,9)=2520$.
+
+::: {.theorem #thm-s22-seven-axis-step-5040 title="Step 5040 works from the explicit seven-axis onset" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset"}
+Under the same reachability, distance $D\ge7$, and complete exact-cover conditions, use $Q$ and $B$ for seven axes. For each odd radius $r\ge2QB+1$, compute the errors at the least attainable ticks for widths $r+1$ and $r+5041$. Then $E(r+5040)=E(r)$.
+:::
+
+::: {.theorem #prob-s22-higher-axis-step-120 title="Step 120 fails on seven axes" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120.refutes_step120"}
+In the seven-axis scope of [@thm-s22-common-shift-multiple-of-120], step $120$ cannot be a common eventual radius shift. For any proposed common onset, there is a larger odd radius and a reachable exact cover whose errors differ at the least attainable ticks for widths $r+1$ and $r+121$.
+:::
+
+Use the cover with weights $(7,2,2,2,2,1,1)$ and quota $9$. At radius $14h+7$, attaining the real optimum would force the weight-two labels to be even, while grid labels must be odd. The error is at least $1$. At radius $14(h+9)+1$, odd labels reach a grid score with zero error. The two radii differ by $120$, and the discrepancy holds for every $h\ge1$. [Descent by one axis](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ) also rules out step $120$ in every higher dimension.
+
+::: {.problem #prob-s22-least-seven-axis-common-step title="The least common step on seven axes"}
+What is the least positive eventual radius step in this geometric scope? It is a multiple of $120$, strictly greater than $120$, and at most $5040$.
 :::

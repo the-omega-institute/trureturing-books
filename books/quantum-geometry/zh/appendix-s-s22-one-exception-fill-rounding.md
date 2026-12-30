@@ -237,10 +237,6 @@ $$
 加一条阈值权重为零的轴，且所有覆盖行都不包含它。在奇半径处，实数最优分和格点最优分都减少一，因此取整差不变。所以较高维的共同步长在较低维也必须有效。由六轴的精确判据，步长必须被 $120$ 整除。完整证明由 Lean 内核检查。
 :::
 
-::: {.problem #prob-s22-higher-axis-step-120 title="六轴以上的步长一百二十"}
-对每个固定的 $k>6$，在 [@thm-s22-common-shift-multiple-of-120] 的条件下，$120$ 是否为共同的最终半径步长？
-:::
-
 ::: {.theorem #thm-s22-six-axis-period-at-explicit-onset title="从显式起点起可用步长一百二十" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SixAxisExactPeriod.six_axis_period_at_explicit_onset"}
 在同样的六轴、可达性、距离和完整精确覆盖条件下，取六轴对应的 $Q$ 和 $B$。对每个奇半径 $r\ge 2QB+1$，宽度 $r+1$ 与 $r+121$ 的最早可达时刻均存在。在这两个时刻计算的误差满足 $E(r+120)=E(r)$。
 :::
@@ -255,4 +251,22 @@ $$
 
 ::: proof
 删去冗余行并按阈值权重排序后，证明核对六轴枚举中的全部 1,172 个非空极小覆盖。对使用短平移的覆盖，从不小于 $7$ 的第一个奇半径起，按余数类核对实数与格点得分的界。以半径 $r=2n+1$ 的下标 $n$ 计，这些平移长度都整除 $60$，因而得到共同半径步长 $120$。权重为 $(7,3,3,3,1,1)$、配额为 $9$ 的例子满足 $E(5)=1$、$E(125)=0$，所以半径 $5$ 处的等式不成立。完整证明由 Lean 内核检查。
+:::
+
+## 七轴的共同步长
+
+七轴的单位箱最优方向至多有六个自由标签。六阶零一矩阵的行列式绝对值至多为九。这是经典最大行列式问题中的小阶界。[Browne 等的综述（2021，第 6 节）](https://arxiv.org/html/2104.06756v2#S6)给出了相应的七阶符号矩阵背景。在这里，较紧的行列式界将整化倍率降至 $\operatorname{lcm}(1,\ldots,9)=2520$。
+
+::: {.theorem #thm-s22-seven-axis-step-5040 title="七轴从显式起点可用步长五千零四十" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisBinaryMinorPeriod.physical_step5040_at_explicit_onset"}
+在上述可达性、距离 $D\ge7$ 和完整精确覆盖条件下，取七轴对应的 $Q$ 和 $B$。对每个奇半径 $r\ge2QB+1$，在宽度 $r+1$ 和 $r+5041$ 的最早可达时刻计算的误差满足 $E(r+5040)=E(r)$。
+:::
+
+::: {.theorem #prob-s22-higher-axis-step-120 title="步长一百二十在七轴失效" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisStep120.refutes_step120"}
+在 [@thm-s22-common-shift-multiple-of-120] 的七轴范围内，$120$ 无法成为共同的最终半径步长。也就是说，任取统一起点，都存在超过它的奇半径和一个可达精确覆盖，使宽度 $r+1$ 和 $r+121$ 在各自最早可达时刻的误差不同。
+:::
+
+取权重 $(7,2,2,2,2,1,1)$、配额 $9$ 的覆盖。在半径 $14h+7$ 处，达到实数最优分会迫使权重二的标签为偶数，而格点标签必须为奇数，故误差至少为 $1$。在半径 $14(h+9)+1$ 处，奇标签可以达到使误差为零的格点分数。两个半径相差 $120$，差异对每个 $h\ge1$ 都成立。[逐轴降维](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ)也排除了任意更多轴上的共同步长 $120$。
+
+::: {.problem #prob-s22-least-seven-axis-common-step title="七轴的最小共同步长"}
+满足上述物理条件的最小正共同最终半径步长是多少？它必须被 $120$ 整除，严格大于 $120$，且至多为 $5040$。
 :::
