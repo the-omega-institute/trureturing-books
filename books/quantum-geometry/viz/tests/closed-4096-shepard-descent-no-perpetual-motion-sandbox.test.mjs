@@ -300,6 +300,35 @@ const dragged = await page.locator('#dial').inputValue();
 check('Dragging the stage ring changes both sliders',Number(dragged) > 0 &&
   dragged === await page.locator('#lam').inputValue());
 
+async function checkHudInset(page, label) {
+  const bounds = await page.evaluate(() => {
+    const canvas = document.querySelector('#stage .solid-gl') || document.getElementById('cv');
+    const clip = getComputedStyle(canvas).clipPath;
+    const inset = /^inset\(([\d.]+)px 0px ([\d.]+)px(?: 0px)?\)$/.exec(clip);
+    if (!inset) return { clip };
+    // Copy the backing pixels before CSS clipping, including antialiased edges and translucent solids.
+    const { width, height } = canvas;
+    const copy = Object.assign(document.createElement('canvas'), { width, height });
+    const ctx = copy.getContext('2d');
+    ctx.drawImage(canvas, 0, 0);
+    const { data } = ctx.getImageData(0, 0, width, height);
+    const scale = height / canvas.getBoundingClientRect().height;
+    const top = Math.ceil(Number(inset[1]) * scale);
+    const bottom = Math.floor(height - Number(inset[2]) * scale);
+    let solid = 0, clipped = 0;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (data[(y * width + x) * 4 + 3] === 0) continue;
+        solid++;
+        if (y < top || y >= bottom) clipped++;
+      }
+    }
+    return { clip, solid, clipped };
+  });
+  check(label + ' keeps every solid pixel inside the HUD inset',
+    bounds.solid > 0 && bounds.clipped === 0, JSON.stringify(bounds));
+}
+
 for (const [li,lang] of ['zh','en'].entries()) {
   await page.locator('[data-lang-set="'+lang+'"]').click();
   eq(lang+' title',await page.title(),code+' · '+titles[li]);
@@ -332,6 +361,7 @@ for (const [li,lang] of ['zh','en'].entries()) {
     drawer.hidden && !app.inert && !app.hasAttribute('aria-hidden') && document.activeElement === infoBtn));
   for (const [key,frame,end,choice,zh,en] of cards) {
     const still = await openStill(T,book,id,key,lang);
+    await checkHudInset(still,lang+' still '+key);
     await still.emulateMedia({media:'print'});
     await settle(still);
     const label = lang+' print '+key;
@@ -347,6 +377,18 @@ for (const [li,lang] of ['zh','en'].entries()) {
     eq(label+' exact result',await result(still),lang === 'zh' ? zh : en);
     if (lang === 'en') eq(label+' has no Chinese',await cjkLeftovers(still),[]);
     await still.context().close();
+
+    const embed = await T.open(book,id,'?embed=1&lang='+lang+'&preset='+key,{
+      viewport:{width:740,height:500},locale:lang === 'zh' ? 'zh-CN' : lang,reducedMotion:'reduce',
+    });
+    await embed.locator('#lam').evaluate((input,frame) => {
+      input.value = frame;
+      input.dispatchEvent(new Event('input'));
+    },frame);
+    await settle(embed);
+    eq(lang+' embed '+key+' exact result',await result(embed),lang === 'zh' ? zh : en);
+    await checkHudInset(embed,lang+' embed '+key);
+    await embed.context().close();
   }
 }
 eq('No browser errors across all viewports and stills',T.errors,[]);

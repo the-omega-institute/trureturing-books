@@ -147,7 +147,7 @@ const presets = {
     draw: drawBath,
   },
   [STAIR]: {
-    still: 4, end: 8, rate: 2.2, view: [-.44,.61,1], width: 1.18,
+    still: 4, end: 8, rate: 2.2, view: [-.44,.61,1], width: 1.18, height: 1.1,
     title: ['四壳谢泼德瀑布','Four-shell Shepard cascade'], caption: ['窗口下行一壳，整圈势能不变','The window shifts one shell and preserves total potential'],
     note: ['零号壳位依次读到 6、4、2、0。每四拍复现整张台阶。','Watch slot zero read 6, 4, 2, 0. The whole staircase returns every four ticks.'],
     legend: [['cyan','内窗台阶','Window steps'],['magenta','回卷轨道','Wrap track'],['violet','嵌套壳','Nested shells']],
@@ -234,7 +234,9 @@ function column(key, point, [x,y], floor, top, radius, color) {
     u:[0,tau], v:[0,1], nu:24, nv:2, color,
   });
 }
-function drawLoop({point,size},t,{v,delta}) {
+function drawLoop({point:project,size},t,{v,delta}) {
+  // Center the model between the base ring and the tallest potential post.
+  const point = ([x,y,z]) => project([x,y,z+.32]);
   const angle = i => (i-1)*tau/4 - .13;
   const top = i => -.36 + .32 * v[i % 4];
   torus('base-ring',point,.8,.15,-.54,P.violet);
@@ -461,7 +463,8 @@ function draw() {
   const up = [[1,0,0],[0,1,0],[0,0,1]].map(v => (sc.cy-sc.p(v)[1])/sc.unit);
   const center = scale(up,(sc.cy-(top+bottom)/2)/sc.unit);
   const coverInset = TRV.thumbMode ? .9 : 1;
-  const pixels = Math.max(1,Math.min((sc.W-14)/(2*spec().width),(bottom-top)*.49))*sc.cam.zoom*coverInset;
+  const { width, height = 1 } = spec();
+  const pixels = Math.max(1,Math.min((sc.W-14)/(2*width),(bottom-top)*.49/height))*sc.cam.zoom*coverInset;
   const unit = pixels/sc.unit, point = v => add(center,scale(v,unit));
   const size = kit.clamp(pixels/32,2,8);
   const active = spec().draw({ point,size },tick(),current);
