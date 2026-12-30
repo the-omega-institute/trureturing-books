@@ -242,9 +242,9 @@ $$
 
 <a id="ch38-fixed-mm0-six-state-rows"></a>
 
-**固定 MM0 的逐行转换与原请求。** 把状态 $q$ 和扫描码 $s$ 保留为原请求的两个字，用移位和逐位或构成索引 $4q+s$。固定表的三个下一状态位平面、四个操作位平面各取该索引处的一位，再拼回两个完整字。$0\le q<6$ 且 $0\le s<4$，所以取位的移位量最多为 23。全表 24 行使用 672 个原节点。例如状态 0 读空白得到 $(0,7)$，写分隔符后左移；状态 5 读空白得到 $(0,13)$，报告真停并保留整带。[同源工件](https://github.com/the-omega-institute/omega64lang/issues/404#issuecomment-8228080640)和[固定内核检查](https://github.com/the-omega-institute/omega64mm0/issues/46#issuecomment-8228411683)记录了实际输入、证明字节及两个检查器的结果。
+**固定 MM0 的逐行转换与原请求。** 把状态 $q$ 和扫描码 $s$ 保留为原请求的两个字，用移位和逐位或构成索引 $4q+s$。固定表的三个下一状态位平面、四个操作位平面各取该索引处的一位，再拼回两个完整字。$0\le q<6$ 且 $0\le s<4$，所以取位的移位量最多为 23。全表 24 行使用 672 个原节点。例如状态 0 读空白得到 $(0,7)$，写分隔符后左移；状态 5 读空白得到 $(0,13)$，报告真停并保留整带。输入和结果见[原图](https://github.com/the-omega-institute/omega64lang/blob/f6edf1b9647d26a7927ddc621cd26e0ce1e341e3/tests/six-state-controller.o64)和[期望字](https://github.com/the-omega-institute/omega64lang/blob/f6edf1b9647d26a7927ddc621cd26e0ce1e341e3/tests/six-state-controller.goal)。
 
-每个转换含 64 个 `ok` 的显式 board 前提。把第一次行选择的一个零值前驱替换成另一个零值前驱，得到不同的原图，证明流仍逐字相同，两套检查器也都通过。因此原请求的绑定还要按[规格](https://github.com/the-omega-institute/omega64mm0/blob/05dfdb5322481e192915ddcb288464fcfa9b178d/spec/judgments.md#L14)核对字面量、引用与顺序，并将调用方的期望交由[独立接收方](https://github.com/the-omega-institute/omega64mmX/issues/127)核对。跨段执行还需要完整边界，包含控制态、头位置及两侧显式带。
+每个转换含 64 个 `ok` 的显式 board 前提。节点从零编号，把节点 3 的引用由 `$1` 改为 `$0`。两个前驱的值都是零。原图随之改变，证明流仍逐字相同，[固定 Rust 检查器](https://github.com/the-omega-institute/omega64mm0/blob/05dfdb5322481e192915ddcb288464fcfa9b178d/crates/omega64mm0-cli/src/main.rs)和[MM0-C 检查器](https://github.com/digama0/mm0/blob/f5e4a27485eb932f4321b7d71fed8462958ebe7c/mm0-c/verifier.c)均通过。因此原请求的绑定还要按[规格](https://github.com/the-omega-institute/omega64mm0/blob/05dfdb5322481e192915ddcb288464fcfa9b178d/spec/judgments.md#L14)核对字面量、引用与顺序，并将调用方的期望交由[独立接收方](https://github.com/the-omega-institute/omega64mmX/blob/e567a3f632bdc059eeb580cb13830054546192f4/checks/rows/receive.rs)核对。跨段执行还需要完整边界，包含控制态、头位置及两侧显式带。
 
 
 二值对照机用相邻两位表示一个记号，其中 `00` 表示空白。头从块的首位开始，有限控制记住首位并移向次位，读写次位并移回，再写首位。源指令左移或右移时，从首位向同一方向走两步，第一步同时写首位。若要留在本块，则先向右再移回。停机时读完次位就留在次位，带不改写，该位仍属于同一源块。按完成一条指令时的块布局计，每个已表示的源格占两个二值格，每条源指令至多用四个二值步。二值控制还要记录中间阶段和暂存位。
