@@ -57,3 +57,38 @@ Strict inequalities away from these limiting boundaries give the corresponding e
 At finite span the two reduced-panel boundaries are also single graphs in the offset chart wherever their roots lie in its interior. Here the normalized analytic objectives converge jointly in $C^2$ in $(r,\beta,\rho)$, including the mixed parameter derivatives, by the analytic factorizations of the upper triple calculation. For the real–axis minimum, the exact minimizing $r$ is locally either one of its stationary points or the crossing between them. The two points stay separated, and the difference derivative at an intervening crossing tends to $1/2-r$, bounded away from zero there. The corresponding corner difference derivative tends to $5/8$. Thus the normalized real–axis minimizer is Lipschitz in $\beta$ with constant $o(1)$, and the normalized corner minimizer is Lipschitz in $\rho$ with constant $o(1)$. This holds across the changes of active panel, since the stationary and crossing branches agree there. Evaluating $(B-V_{AR})/E_0$ at the real–axis minimizer gives a function strictly increasing in $\beta$, with difference quotients $1+o(1)$; evaluating $(R-V_{AB})/E_0$ at the corner minimizer gives the analogous function of $\rho$. Their unique local roots locate the exact boundaries and converge to the displayed limiting graphs.
 
 The replay takes four open offset pairs, one in each case, for both clock signs. It recomputes the exact length-matched reduced optima and tests their predicted selected sets and previous-prefix deficits in all three detector conventions.
+
+## Complete prefix values near lower axial detachment {#ou-rh-thin-native-primitive-two-letter-lower-offset-prefix}
+
+Use the compact adapted offset neighborhood of the [lower axial detachment](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-lower-corner-axis). For a fixed span, signed clock, and matched length, put $V_A=\min_y A(y)$ and $V_{AB}=\min_y\max(A(y),B(y))$. The full radius is $V=\max(L,V_{AB})$, where $L=2z$. Let $V_N$ be the optimized radius using the first $N$ addresses. The [signed gate catalogue](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-mixed-clock-switches) gives these first occurrences.
+
+| Types now present | Paired | Same-sign forward | Opposite-sign forward |
+| --- | ---: | ---: | ---: |
+| All four real types, $p_R$ | 19 | 118 | 59 |
+| Doubled axial type | 142 | 142 | 142 |
+| All four real and four strong non-real types, $p_B$ | 446 | 446 | 730 |
+
+For all sufficiently small positive $s$, the exact prefix radius is
+$$
+V_N=\begin{cases}
+ V_A,&p_R\le N<142,\\
+ \max(L,V_A),&142\le N<p_B,\\
+ \max(L,V_{AB}),&p_B\le N.
+\end{cases}
+$$
+
+The four real rows span the odd detector coordinates. The short-loop estimate and leading word exclusion used at detachment therefore apply to any prefix with $N\ge p_R$. In the localized near-axis chart those four rows give the real envelope $A$. The axial row contributes the constant $L$ when present. The real and strong non-real rows together give the exact fixed-mounting envelope $\max(A,B)$ by the opposing-slope comparison. Each of these envelopes holds for every relevant mounting on the preferred branch. This gives the lower bound in each range.
+
+For $N<p_B$, choose a ray whose strong non-real type is missing and use the real stationary mounting $y_A$ with zero roll on that ray. The four real readings are bounded by $A(y_A)=V_A$. All remaining non-real types on this ray have a strict deficit of order $s^3$ relative to the corner at that mounting. Both transverse axes also have a strict deficit of order $s^3$ relative to $L$, since $2h=L-2D_b s^3+O(s^4)$. The corner and axial values differ by $O(s^7)$ on the compact adapted offset set, so the transverse axes lie below $V_A$ as well. The resulting prefix value is $V_A$ or $\max(L,V_A)$ according to whether address 142 has appeared. The full optimizer gives the upper bound for $N\ge p_B$. All type occurrences here include alternate addresses of the same type.
+
+Above detachment, where $V>L$, the minimum address count is four if $V_{AB}=V_A$ and eight if $V_{AB}>V_A$. All four real types are necessary. On the weak ray of a deleted real type, a sufficiently small positive roll from the full optimizer decreases the remaining active strong corners, whose derivatives are $-h+O(s^3)$. The axial and transverse rows have slack. If $V_{AB}>V_A$, deleting any strong non-real type gives the strict deficit $\max(L,V_A)<V$ by the same zero-roll witness on its ray. The four or eight listed types alone attain $V$ in the respective alternatives, by the reduced-envelope proof. The first complete prefix above detachment is therefore $p_R$ or $p_B$. The counts and first prefixes through detachment follow from the axial plateau result.
+
+In the scaled offsets the corner-versus-real comparison changes at $\beta=-5/16$. At finite span the exact equality boundary is $B(y_A)=A(y_A)$. Indeed $A$ has a unique minimizer, and $\max(A,B)$ can attain $V_A$ only there. The normalized difference at $y_A$ has $\beta$ derivative $1+o(1)$ and $\gamma$ derivative $o(1)$ by the joint $C^2$ convergence and the nondegenerate real minimum. Its zero is a single local graph over the length offset, converging to $\beta=-5/16$.
+
+The two prefix jumps are both positive precisely while $V_A<L<V_{AB}$. For a fixed signed clock, denote the local roots of $V_{AB}=L$ and $V_A=L$ by $\lambda_{AB}$ and $\lambda_A$, respectively, whenever both lie in the offset chart. The corner and real envelopes increase strictly with length by the positive length slopes of their panels. Since $V_{AB}\ge V_A$, their roots satisfy $\lambda_{AB}\le\lambda_A$. The interval of two positive jumps is exactly $(\lambda_{AB},\lambda_A)$. Its endpoints coincide precisely when $B(y_A)\le A(y_A)$ at $\lambda_A$. If the adapted clock offset tends to $\beta_0$, the width satisfies
+$$
+\frac{a}{E_0}(\lambda_A-\lambda_{AB})\;\longrightarrow\;\frac18+m(\beta_0).
+$$
+Indeed the scaled offsets of the roots tend to $1/8$ and $-m(\beta_0)$, and the change in $\beta$ from varying length on this scale tends to zero.
+
+The main replay recomputes both signed clock centers, the fixed-length minimizing mountings, and the raw prefix readings at the two ends of each finite prefix range. It tests all three conventions, with fixtures where neither, either, or both prefix jumps occur. A second replay solves the finite-span equalities $L=V_A$, $L=V_{AB}$, and $B(y_A)=A(y_A)$ at separate fixtures for both clock signs, and checks the raw deficit of the prefix immediately before $p_R$ at the corner equality above detachment.
