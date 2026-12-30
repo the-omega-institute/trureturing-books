@@ -240,6 +240,13 @@ $$
 
 [有限燃料等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitRun_eq_run) 对任意预算和初始配置保留故障、停机位与完整终带。零燃料返回无结果。例如状态 0 的右带以 3、4 开头，执行先越过分隔符，再在下一拍报告记号故障。对于终止标记后跟一个字母、无非终止产生式的装载反例，电路执行在任意有限燃料预算下均返回无结果。bi-tag 的宏步和终带解码见下文各自的条件。
 
+<a id="ch38-fixed-mm0-six-state-rows"></a>
+
+**固定 MM0 的逐行转换与原请求。** 把状态 $q$ 和扫描码 $s$ 保留为原请求的两个字，用移位和逐位或构成索引 $4q+s$。固定表的三个下一状态位平面、四个操作位平面各取该索引处的一位，再拼回两个完整字。$0\le q<6$ 且 $0\le s<4$，所以取位的移位量最多为 23。全表 24 行使用 672 个原节点。例如状态 0 读空白得到 $(0,7)$，写分隔符后左移；状态 5 读空白得到 $(0,13)$，报告真停并保留整带。输入和结果见[原图](https://github.com/the-omega-institute/omega64lang/blob/f6edf1b9647d26a7927ddc621cd26e0ce1e341e3/tests/six-state-controller.o64)和[期望字](https://github.com/the-omega-institute/omega64lang/blob/f6edf1b9647d26a7927ddc621cd26e0ce1e341e3/tests/six-state-controller.goal)。
+
+每个转换含 64 个 `ok` 的显式 board 前提。节点从零编号，把节点 3 的引用由 `$1` 改为 `$0`。两个前驱的值都是零。原图随之改变，证明流仍逐字相同，[固定 Rust 检查器](https://github.com/the-omega-institute/omega64mm0/blob/05dfdb5322481e192915ddcb288464fcfa9b178d/crates/omega64mm0-cli/src/main.rs)和[MM0-C 检查器](https://github.com/digama0/mm0/blob/f5e4a27485eb932f4321b7d71fed8462958ebe7c/mm0-c/verifier.c)均通过。因此原请求的绑定还要按[规格](https://github.com/the-omega-institute/omega64mm0/blob/05dfdb5322481e192915ddcb288464fcfa9b178d/spec/judgments.md#L14)核对字面量、引用与顺序。[独立接收方](https://github.com/the-omega-institute/omega64mmX/blob/e567a3f632bdc059eeb580cb13830054546192f4/checks/rows/receive.rs)核对原图绑定，[业务审计](https://github.com/the-omega-institute/omega64mmX/blob/e567a3f632bdc059eeb580cb13830054546192f4/checks/verdict.sh#L397)另行核对调用方的期望输出。跨段执行还需要完整边界，包含控制态、头位置及两侧显式带。
+
+
 二值对照机用相邻两位表示一个记号，其中 `00` 表示空白。头从块的首位开始，有限控制记住首位并移向次位，读写次位并移回，再写首位。源指令左移或右移时，从首位向同一方向走两步，第一步同时写首位。若要留在本块，则先向右再移回。停机时读完次位就留在次位，带不改写，该位仍属于同一源块。按完成一条指令时的块布局计，每个已表示的源格占两个二值格，每条源指令至多用四个二值步。二值控制还要记录中间阶段和暂存位。
 
 **把参照带和 12 位字网络放在同一拍上比较。** 使用编译后的固定转移表、至多 4096 个状态，头两侧每个源记号各占一字。从编码后的构型开始，[参照机的每条指令对应字网络的一拍](lean:D5/S0/Computability/WordNetwork/Simulation.tick_encode)，停机指令也如此。对任意有限燃料，[整段运行对应](lean:D5/S0/Computability/WordNetwork/Simulation.run_encode)给出同样的停机决定位和完整编码带，或同样用尽燃料。[带解码](lean:D5/S0/Computability/WordNetwork/Simulation.decode_encode_tape)还原源机的完整带，可沿用对该带的任何既定观察。[位串初始化](lean:D5/S0/Computability/WordNetwork/Simulation.initial_encode)与源机一致，[构型编码](lean:D5/S0/Computability/WordNetwork/Simulation.encode_config_valid)保持合法。
