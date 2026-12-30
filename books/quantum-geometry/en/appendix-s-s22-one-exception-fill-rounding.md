@@ -131,6 +131,16 @@ Together with the radius-five example, this makes six the least natural uniform 
 
 The proof checks $7\to11$ directly for each surviving price profile. On each progression $9,13,\ldots,273$ and $11,15,\ldots,275$, the endpoint checks certify a common bound attaining the real optimum and a common residue layer attaining the grid optimum. They also rule out the next grid score in each layer and check that the optima grow by the same amount per step, with integer grid increments. Affine interpolation then gives a constant floor gap along each progression. The finite-window criterion extends the comparisons to all the required odd radii.
 
+## Axis count and the uniform cutoff
+
+::: {.theorem #thm-s22-axis-count-cutoff title="A uniform cutoff descends by one axis" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/AxisCountCutoff.physical_cutoff_of_succ"}
+If a natural number is a uniform cutoff with one extra bilateral axis, it is also a uniform cutoff at the original axis count. In both cases a designated membership pattern varies along a complete listing of an exact cover, and every other pattern changes at most twice. The target distance is reachable and at least the bilateral axis count. For any odd radius from that cutoff onward and the radius four larger, the physical floor gaps agree at their respective least attainable ticks if both ticks exist.
+:::
+
+The finite-window criterion reduces the problem to a weighted cover. Give the extra axis weight zero and leave it out of every cover row. Its label enters every row score with a minus sign. Choosing the smallest admissible label lowers both optima by the remainder of the radius modulo two. The grid proof also covers the case where the new axis joins an existing always-absent pattern. The floor gap is preserved.
+
+Repeatedly dropping an axis carries any valid cutoff in a higher dimension down to six axes. The six-axis failure at radius five therefore gives a lower bound of six for every valid cutoff on at least six axes. Sufficiency of six on eight or more axes still requires an upper bound.
+
 ## A lower bound for the cutoff in even dimension
 
 ::: {.theorem #thm-s22-even-axis-cutoff-lower title="The even-axis cutoff is at least twice the axis count minus six" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/EvenAxisCutoffLowerBound.physical_cutoff_lower_bound"}
