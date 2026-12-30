@@ -338,6 +338,8 @@
   - [39.22 相遇即他人放慢脚步与双观察者错位时空几何（MODEL）：同 3-Bit 房间 10 : 1 固有时分裂、3-4-5 倾斜同时面昨夜梦境与明日同切及共同最大引力源引力河 12 : 3 : 1 等待对偶](ch39-s52-asymmetric-encounter-spacetime-tilted-simultaneity-and-great-attractor-river.md)
   - [39.23 无实体一元纯光本体、信息密度折射慢化与双慢光脉冲交叠共驻重逢（MODEL）：零锥折返 4fb 端点弦间隔平方、1 + ρ 离散光学度规惠更斯弯折及 24 拍梦境盘旋与共享格共驻](ch39-s53-pure-light-ontology-information-density-refraction-and-slow-light-soliton-reunion.md)
   - [39.24 纯光与零和拆借闭环内部为何感到如此现实（MODEL）：1 : 1 同阶慢光节拍匹配与 2016 费米泡利排斥墙、因果防火墙外 7 / 8 非零惊奇占比、全局可逆下的局域光锥尾迹不可召回及第一人称在场固有时](ch39-s54-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake.md)
+  - [39.25 闭合自嵌套 4096 时空的局部梯度流、谢泼德跨尺度瀑布与反永动机守恒总账（MODEL）：双射零净降与 6 拍冷浴热倒灌、克莱因 42 等距变焦擦除零净功及穿孔圆弧 1153 持续环流边界](ch39-s55-closed-nested-4096-shepard-descent-and-no-perpetual-motion-ledger.md)
+  - [39.26 克莱因单侧流形上的移动对径灭点巨引源与“借新还旧”跨期展期信用环（MODEL）：双侧球面南极死锁对比相对视界平移、零借贷静态核 0 / 8 排斥、个体分期归零与四壳展期不断流](ch39-s56-klein-moving-antipodal-attractor-and-rolling-credit-refinancing.md)
 
 # 终章与附录
 
