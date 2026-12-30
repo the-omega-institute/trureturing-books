@@ -151,3 +151,40 @@ $$
 $$
 
 复算用球级数夹定 $L(y_0)$ 和 $B_0$，检验相对滚转与完整、选定门读数，并在两个跨度下测量两个驻点长度和固定横向差的导数。
+
+## 近零钟的两个不同调谐值 {#ou-rh-thin-native-primitive-two-letter-near-zero-coincidence}
+
+取 $d=\gamma s$、$s=x_0^2$，沿用对称目标和优选两段安置。在精确横向角点与轴的平衡处，有两个相近的钟调谐值。在 $\gamma_R(s)$ 处角点滚转为零。在 $\gamma_S(s)$ 处角点目标与弱角点加轴目标具有相同的驻点安置及长度阈值。两者的共同极限为 $\gamma_0=2z_0^2-y_0^2/4$，但满足
+$$
+\gamma_S(s)-\gamma_R(s)=\frac{z_0^2}{2}s+o(s),\qquad
+\theta_C(s,\gamma_S(s))=\frac{z_0}{4}s^3+o(s^3).
+$$
+
+### 零滚转曲线
+
+在 $d=\gamma s$ 下，$R_t-R_n$ 的三阶系数变为 $g(y)+\gamma$，其中 $g(y)=y^2/4-3k^2/16$ 为[零钟系数](#ou-rh-thin-native-primitive-two-letter-centered-length)。故
+$$
+X/s^2\longrightarrow L_\gamma(y_0),\qquad
+L_\gamma(y)=\frac{z_0^2+g(y)+\gamma}{2z_0}.
+$$
+使用缩放坐标 $h=z+z_0s^3+G s^4$ 与 $y=y_0+Ys$。在固定长度的曲面上求解横向等式 $2h\cos\theta_C=C$ 与角点驻点方程。横向方程除以 $s^4$ 后对 $G$ 的导数趋于一。其对 $Y$ 的导数首阶消失，因为横向读数首个依赖失衡的项更高阶。归一化角点驻点方程对 $Y$ 的导数由[长度曲率](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-exact-triple-equality)知非零。两方程因此在 $s=0$ 处给出解析安置。再加上方程 $X/s^2=0$，它在该安置上对 $\gamma$ 的导数趋于 $1/(2z_0)$，给出附近唯一的零滚转钟值。
+
+### 使驻点重合的钟值
+
+通过带符号的滚转方程，将弱角点加轴目标 $N$ 从正的弱侧作解析延拓。在角点驻点安置上，$N$ 在同一长度下也驻定的充要条件为
+$$
+\Xi=\frac{C_y|_h}{C_h}-\frac{N_y|_h}{N_h}=0.
+$$
+[零钟导数计算](#ou-rh-thin-native-primitive-two-letter-centered-length)给出 $\Xi/s^5\to-y_0L_\gamma(y_0)$，其对 $\gamma$ 的导数趋于 $-y_0/(2z_0)$。这个极限在 $\gamma_0$ 处消失，但在精确零滚转钟值处可以计算下一阶。
+
+在 $X=\theta_C=0$ 处，有 $p=-R_t$、$p_y=0$，且 $B-A=(z^2-h^2)/(A+B-1)=O(s^5)$。轴半径的滚转为零，故 $N_y|_h=0$。对精确角点偶项 $x_ny_n/B-(x_c+z)y_c/A$ 固定 $h$ 求导，得到
+$$
+C_y|_h=p(x_c)_y(1/B-1/A)+h^2(\theta_C)_y/B+h p B_y/B^2.
+$$
+首项与末项均高于 $s^6$ 阶。此处精确滚转方程给出 $(\theta_C)_y=(y_0/(4z_0))s^2+o(s^2)$。由于 $C_h\to1$，
+$$
+\Xi(s,\gamma_R(s))=\frac{z_0 y_0}{4}s^6+o(s^6).
+$$
+将这个余量除以 $\Xi/s^5$ 对 $\gamma$ 的简单非零导数，便得到上述两个钟值的位移。将同一位移代入滚转方程，得到驻点重合处正的 $s^3$ 阶滚转。
+
+驻点重合位于门包络的实际弱侧。在共同安置处 $X=(z_0/4)s^3+o(s^3)$，反向的强角点比所选方向的弱角点高 $2z_0s^2X+o(s^5)>0$。两个驻点目标的失衡曲率均为正，故在这个调谐钟值，门读数最优值和两个驻点阈值重合。复算解出两组钟方程，并在四条轴射线上检验门读数。
