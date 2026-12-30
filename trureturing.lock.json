@@ -21505,6 +21505,22 @@
       "line": 843,
       "signature": "theorem cyclic_activation_shift (n : ℕ) (hn : 2 ≤ n) (odd : Bool) : let clip"
     },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.back_grid_natAbs": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.back_grid_natAbs",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 618,
+      "signature": "theorem back_grid_natAbs {n k : ℕ} {odd : Bool} (hk : n < k) (j : Back odd) : (gridEmbedding hk (Sum.inr j)).valMinAbs.natAbs = parityModulus odd k / 2"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.base_dot": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.base_dot",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 154,
+      "signature": "theorem base_dot (t Z d z : ℝ) (hZ : Z ≠ 0) (back : Bool) : baseRow back z ⬝ᵥ leading t Z d = if back then (d ^ 2 - z ^ 2) / Z else (t - z ^ 2) / Z"
+    },
     "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.cyclic_eventual_exact_support": {
       "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
       "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.cyclic_eventual_exact_support",
@@ -21512,6 +21528,142 @@
       "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
       "line": 922,
       "signature": "theorem cyclic_eventual_exact_support (lam : ℝ) (hlam : 0 < lam) : let clip"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.gram_det_ne_zero": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.gram_det_ne_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 32,
+      "signature": "theorem gram_det_ne_zero {ι : Type*} [Fintype ι] (F : Matrix ι (Fin 3) ℝ) (hF : Function.Injective F.mulVec) : (Fᵀ * F).det ≠ 0"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.gram_variation": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.gram_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 41,
+      "signature": "theorem gram_variation {ι : Type*} [Fintype ι] {κ : Type*} {l : Filter κ} {s : κ → ℝ} (hs : Tendsto s l (𝓝 0)) {E : κ → Matrix ι (Fin 3) ℝ} {E₀ : Matrix ι (Fin 3) ℝ} (hE : Tendsto E l (𝓝 E₀)) (F₀ : Matrix ι (Fin 3) ℝ) (hF : Function.Injective F₀.mulVec) (a₀ b₁ : Fin 3 → ℝ) : let F"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.gridRep_centered": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.gridRep_centered",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 506,
+      "signature": "theorem gridRep_centered {n : ℕ} {odd : Bool} {k : ℕ} (hk : n < k) (i : Front n ⊕ Back odd) : ((gridRep n odd k i : ℤ) : ZMod (parityModulus odd k)).valMinAbs = gridRep n odd k i"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.grid_fit_moments": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.grid_fit_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 733,
+      "signature": "theorem grid_fit_moments {n k : ℕ} {odd : Bool} (hk : n < k) (a : Fin 3 → ℝ) (m : ℝ) : let q"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.grid_fit_on_parity": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.grid_fit_on_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 789,
+      "signature": "theorem grid_fit_on_parity (m : ℝ) (hm : 0 < m) {n : ℕ} (hn : 0 < n) {t Z : ℝ} {w : ℤ → ℝ} (act : Activation m n t Z w) (hhi : t < ((n : ℝ) + 1) ^ 2) (odd : Bool) : ∀ᶠ k in atTop, ∃ hk : n < k, ∃ a : Fin 3 → ℝ, let h"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.grid_mem": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.grid_mem",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 570,
+      "signature": "theorem grid_mem {n : ℕ} {odd : Bool} {k : ℕ} (hk : n < k) (i : ZMod (parityModulus odd k)) : i ∈ (univ : Finset (Front n ⊕ Back odd)).map (gridEmbedding hk) ↔ i.valMinAbs.natAbs ≤ n ∨ sample i = sample ((↑(parityModulus odd k / 2) : ℤ) : ZMod (parityModulus odd k))"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.lattice_window_sums": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.lattice_window_sums",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 697,
+      "signature": "theorem lattice_window_sums {n : ℕ} {t Z m : ℝ} {w : ℤ → ℝ} (act : Activation m n t Z w) (hhi : t < ((n : ℝ) + 1) ^ 2) : (∑ i : Front n, (t - (i.1 : ℝ) ^ 2) / Z) = 1 ∧ (∑ i : Front n, (i.1 : ℝ) ^ 2 * ((t - (i.1 : ℝ) ^ 2) / Z)) = m"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_first_variation_moments": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.phase_first_variation_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 251,
+      "signature": "theorem phase_first_variation_moments {ι η : Type*} [Fintype ι] [Fintype η] [Nonempty η] (x : ι → ℝ) (d t Z m : ℝ) (hZ : Z ≠ 0) (hX : ∑ i, x i ^ 2 * ((t - x i ^ 2) / Z) = m) (u₀ : Fin 3 → ℝ) : let F₀"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_injective": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.phase_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 182,
+      "signature": "theorem phase_injective {ι η : Type*} [Nonempty η] (x : ι → ℝ) (d : ℝ) (i₀ i₁ : ι) (h₀ : x i₀ = 0) (h₁ : x i₁ = 1) : Function.Injective (phaseRow (η"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_leading_moments": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.phase_leading_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 221,
+      "signature": "theorem phase_leading_moments {ι η : Type*} [Fintype ι] [Fintype η] (x : ι → ℝ) (d t Z m : ℝ) (hZ : 0 < Z) (hW : ∑ i, (t - x i ^ 2) / Z = 1) (hX : ∑ i, x i ^ 2 * ((t - x i ^ 2) / Z) = m) : let F₀"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.phase_moment": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.phase_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 213,
+      "signature": "theorem phase_moment {ι η : Type*} [Fintype ι] [Fintype η] (x : ι → ℝ) (d : ℝ) (f : Bool → ℝ → Fin 3 → ℝ) (v : ι ⊕ η → ℝ) (j : Fin 3) : ((phaseRow x d f)ᵀ *ᵥ v) j = (∑ i : ι, f false (x i) j * v (Sum.inl i)) + ∑ i : η, f true d j * v (Sum.inr i)"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.polynomial_tendsto": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.polynomial_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 164,
+      "signature": "theorem polynomial_tendsto {κ : Type*} {l : Filter κ} {h : κ → ℝ} (ht : Tendsto h l (𝓝 0)) (hn : ∀ᶠ k in l, h k ≠ 0) {v : κ → Fin 3 → ℝ} {v₀ : Fin 3 → ℝ} (hv : Tendsto v l (𝓝 v₀)) (back : Bool) (z : ℝ) : Tendsto (fun k => v k 0 + v k 1 * (1 - signedCos back z (h k)) + v k 2 * ((1 - signedCos back z (h k) ^ 2) / h k ^ 2)) l (𝓝 (baseRow back z ⬝ᵥ v₀))"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.row_eq": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.row_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 132,
+      "signature": "theorem row_eq (back : Bool) (z : ℝ) {h : ℝ} (hn : h ≠ 0) : baseRow back z + (h ^ 2) • variationRow back z h = ![1, 1 - signedCos back z h, (1 - signedCos back z h ^ 2) / h ^ 2]"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.sample_antipode_iff": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.sample_antipode_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 554,
+      "signature": "theorem sample_antipode_iff {q : ℕ} [NeZero q] (i : ZMod q) : sample i = sample ((↑(q / 2) : ℤ) : ZMod q) ↔ i.valMinAbs.natAbs = q / 2"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.sample_between": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.sample_between",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 640,
+      "signature": "theorem sample_between {n : ℕ} {odd : Bool} {k : ℕ} (hk : n < k) (i : ZMod (parityModulus odd k)) (hi : i ∉ (univ : Finset (Front n ⊕ Back odd)).map (gridEmbedding hk)) : let h"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.sample_eq_abs": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.sample_eq_abs",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 549,
+      "signature": "theorem sample_eq_abs {q : ℕ} [NeZero q] (i : ZMod q) : sample i = Real.cos ((i.valMinAbs.natAbs : ℝ) * mesh q)"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicEventualSupport.variationRow_tendsto": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicEventualSupport",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicEventualSupport.variationRow_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:851e66a4d2ac42f75585a1569786b31125fe57ef48e6825fb504ebbc47fe0ab7",
+      "line": 114,
+      "signature": "theorem variationRow_tendsto {κ : Type*} {l : Filter κ} {h : κ → ℝ} (ht : Tendsto h l (𝓝 0)) (hn : ∀ᶠ k in l, h k ≠ 0) (back : Bool) (z : ℝ) : Tendsto (fun k => variationRow back z (h k)) l (𝓝 (limitRow back z))"
     },
     "D5/S3/Fourier/Asymptotics/CyclicGrowingCoupledFit.coupledFit_eventually": {
       "module": "D5/S3/Fourier/Asymptotics/CyclicGrowingCoupledFit",
@@ -21633,6 +21785,30 @@
       "line": 188,
       "signature": "theorem cyclic_negative_cosine_mass_limit (lam : ℝ) (hlam : 0 ≤ lam) (v : (k : ℕ) → ZMod k.succ → ℝ) (hv : ∀ᶠ k in atTop, v k ∈ feasible k.succ (1 - lam / (k.succ : ℝ) ^ 2) ∧ IsMinOn energy (feasible k.succ (1 - lam / (k.succ : ℝ) ^ 2)) (v k)) : let limitValue"
     },
+    "D5/S3/Fourier/Asymptotics/CyclicParityLimit.cosineFourth_tendsto": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.cosineFourth_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
+      "line": 55,
+      "signature": "theorem cosineFourth_tendsto {ι : Type*} {l : Filter ι} {h : ι → ℝ} (hh : Tendsto h l (𝓝 0)) (hn : ∀ᶠ i in l, h i ≠ 0) (x : ℝ) : Tendsto (fun i => cosineFourth x (h i)) l (𝓝 (x ^ 4 / 24))"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicParityLimit.cosineSecond_eq": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.cosineSecond_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
+      "line": 33,
+      "signature": "theorem cosineSecond_eq (x : ℝ) {h : ℝ} (hn : h ≠ 0) : 1 - Real.cos (x * h) = h ^ 2 * cosineSecond x h"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicParityLimit.cosineSecond_tendsto": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.cosineSecond_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
+      "line": 83,
+      "signature": "theorem cosineSecond_tendsto {ι : Type*} {l : Filter ι} {h : ι → ℝ} (hh : Tendsto h l (𝓝 0)) (hn : ∀ᶠ i in l, h i ≠ 0) (x : ℝ) : Tendsto (fun i => cosineSecond x (h i)) l (𝓝 (x ^ 2 / 2))"
+    },
     "D5/S3/Fourier/Asymptotics/CyclicParityLimit.cyclic_parity_correction": {
       "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
       "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.cyclic_parity_correction",
@@ -21640,6 +21816,46 @@
       "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
       "line": 886,
       "signature": "theorem cyclic_parity_correction (lam : ℝ) (hlam : 0 < lam) : let factor"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicParityLimit.mesh_tendsto": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.mesh_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
+      "line": 139,
+      "signature": "theorem mesh_tendsto (odd : Bool) : Tendsto (fun k => mesh (parityModulus odd k)) atTop (𝓝 0)"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicParityLimit.parity_offset": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.parity_offset",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
+      "line": 129,
+      "signature": "theorem parity_offset (odd : Bool) (k : ℕ) : (↑(parityModulus odd k % 2) : ℝ) / 2 = parityOffset odd"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicParityLimit.valMinAbs_of_window": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicParityLimit",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicParityLimit.valMinAbs_of_window",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef6f09d45f48b7865c26a2c2b89173b4bcac7a90fd69c6d801fda90c1241c0a",
+      "line": 225,
+      "signature": "theorem valMinAbs_of_window {q : ℕ} [NeZero q] {K : ℕ} (hq : 2 * K < q) {j : ℤ} (hj : j ∈ Icc (-(K : ℤ)) (K : ℤ)) : (j : ZMod q).valMinAbs = j"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.abs_centeredAngle_le_pi": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicToLatticeComparison.abs_centeredAngle_le_pi",
+      "kind": "theorem",
+      "statement_id": "sha256:b51fbbf4953764f7b63f369dd616d742df392a00b75583e1cbe84014eab73c74",
+      "line": 68,
+      "signature": "theorem abs_centeredAngle_le_pi {q : ℕ} [NeZero q] (i : ZMod q) : |centeredAngle i| ≤ Real.pi"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.activation_zero_outside": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicToLatticeComparison.activation_zero_outside",
+      "kind": "theorem",
+      "statement_id": "sha256:b51fbbf4953764f7b63f369dd616d742df392a00b75583e1cbe84014eab73c74",
+      "line": 154,
+      "signature": "theorem activation_zero_outside {m t Z : ℝ} {n : ℕ} {w : ℤ → ℝ} (A : Activation m n t Z w) {k : ℤ} (hk : k ∉ Icc (-(latticeSupportRadius n m : ℤ)) (latticeSupportRadius n m : ℤ)) : w k = 0"
     },
     "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.cosineMoment_eq_centered": {
       "module": "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison",
@@ -21656,6 +21872,22 @@
       "statement_id": "sha256:b51fbbf4953764f7b63f369dd616d742df392a00b75583e1cbe84014eab73c74",
       "line": 335,
       "signature": "theorem cyclic_to_lattice_comparison (q n : ℕ) (hn : 0 < n) (lam : ℝ) (hq : 2 * latticeSupportRadius n (lam / (8 * Real.pi ^ 2)) < q) (hmlo : ((n : ℝ) ^ 2 - 1) / 5 ≤ lam / (8 * Real.pi ^ 2)) (hmhi : lam / (8 * Real.pi ^ 2) ≤ (n : ℝ) * (n + 2) / 5) : letI : NeZero q"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.lattice_energy_eq": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicToLatticeComparison.lattice_energy_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:b51fbbf4953764f7b63f369dd616d742df392a00b75583e1cbe84014eab73c74",
+      "line": 184,
+      "signature": "theorem lattice_energy_eq {m t Z : ℝ} {n : ℕ} {w : ℤ → ℝ} (A : Activation m n t Z w) : (∑' k : ℤ, w k ^ 2) = (t - m) / Z"
+    },
+    "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison.sum_centered_eq_tsum": {
+      "module": "D5/S3/Fourier/Asymptotics/CyclicToLatticeComparison",
+      "name": "D5.S3.Fourier.Asymptotics.CyclicToLatticeComparison.sum_centered_eq_tsum",
+      "kind": "theorem",
+      "statement_id": "sha256:b51fbbf4953764f7b63f369dd616d742df392a00b75583e1cbe84014eab73c74",
+      "line": 167,
+      "signature": "theorem sum_centered_eq_tsum {q n : ℕ} [NeZero q] (hq : 2 * n < q) (f : ℤ → ℝ) (hf : ∀ k, k ∉ Icc (-(n : ℤ)) (n : ℤ) → f k = 0) : (∑ i : ZMod q, f i.valMinAbs) = ∑' k : ℤ, f k"
     },
     "D5/S3/Fourier/Asymptotics/FinitePairGaussianLimit.score_gaussian_envelope": {
       "module": "D5/S3/Fourier/Asymptotics/FinitePairGaussianLimit",
@@ -21705,6 +21937,22 @@
       "line": 881,
       "signature": "theorem cyclic_threshold_twelve_no_contact : let q : ℕ"
     },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.LatticeSquareMomentActivation.normalizer_pos": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.normalizer_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 132,
+      "signature": "theorem normalizer_pos (n : ℕ) (hn : 0 < n) {t : ℝ} (ht : (n : ℝ) ^ 2 ≤ t) : 0 < normalizer n t"
+    },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.card_latticeInterval": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.card_latticeInterval",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 44,
+      "signature": "theorem card_latticeInterval (n : ℕ) : ((latticeInterval n).card : ℝ) = 2 * (n : ℝ) + 1"
+    },
     "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.exists_lattice_square_moment_minimizer": {
       "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
       "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.exists_lattice_square_moment_minimizer",
@@ -21720,6 +21968,46 @@
       "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
       "line": 417,
       "signature": "theorem exists_lattice_square_moment_minimizer_on_interval (n : ℕ) (hn : 0 < n) (m : ℝ) : let lowerBound"
+    },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.lower_moment_difference": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.lower_moment_difference",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 105,
+      "signature": "theorem lower_moment_difference (n : ℕ) (t : ℝ) : momentNumerator n t - (((n : ℝ) ^ 2 - 1) / 5) * normalizer n t = (2 * (n : ℝ) + 1) * (n + 1) * (2 * n + 3) / 15 * (t - (n : ℝ) ^ 2)"
+    },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.normalizer_formula": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.normalizer_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 91,
+      "signature": "theorem normalizer_formula (n : ℕ) (t : ℝ) : normalizer n t = (2 * (n : ℝ) + 1) * t - (n : ℝ) * (n + 1) * (2 * n + 1) / 3"
+    },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.sq_le_iff_mem": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.sq_le_iff_mem",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 117,
+      "signature": "theorem sq_le_iff_mem (k : ℤ) (n : ℕ) : (k : ℝ) ^ 2 ≤ (n : ℝ) ^ 2 ↔ k ∈ latticeInterval n"
+    },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.sum_lattice_fourth": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.sum_lattice_fourth",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 75,
+      "signature": "theorem sum_lattice_fourth (n : ℕ) : (∑ k ∈ latticeInterval n, (k : ℝ) ^ 4) = (n : ℝ) * (n + 1) * (2 * n + 1) * (3 * (n : ℝ) ^ 2 + 3 * n - 1) / 15"
+    },
+    "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation.sum_lattice_square": {
+      "module": "D5/S3/Fourier/Asymptotics/LatticeSquareMomentActivation",
+      "name": "D5.S3.Fourier.Asymptotics.LatticeSquareMomentActivation.sum_lattice_square",
+      "kind": "theorem",
+      "statement_id": "sha256:dd66e094f98993776ef40f4b7dcd225983a3a2a67bd30590ad9d8a14da2bca69",
+      "line": 65,
+      "signature": "theorem sum_lattice_square (n : ℕ) : (∑ k ∈ latticeInterval n, (k : ℝ) ^ 2) = (n : ℝ) * (n + 1) * (2 * n + 1) / 3"
     },
     "D5/S3/Fourier/Asymptotics/MovingFejerCollision.exists_fejer_window_iff": {
       "module": "D5/S3/Fourier/Asymptotics/MovingFejerCollision",
