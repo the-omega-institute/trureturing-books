@@ -19,7 +19,7 @@ Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion
 ## Three long runs exclude the doubled period at lag 453 {#sec-waist-lag-453-runs}
 
 ::: {.theorem #thm-waist-lag-453 title="The doubled period is excluded at lag 453" status="written-proof" proof="pf-waist-lag-453" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4419"}
-For a cyclic binary word of length $1458$ with mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$ at $0\le j\le363$, the smaller of the numbers of ones and zeros must be $59$. Write $x_i$ for the bits after taking the rarer symbol as one, and put $A_j=\sum_{i\bmod1458}x_i x_{i+j}$. In lags $364$ through $487$ the sum of positive excesses of mismatch over $56/729$ is at least $39/729$, spread over at least $13$ lags. Writing $t_+=\max(t,0)$, we also have $\sum_{j=364}^{728}(A_j-3)_+\ge2$. Counting the type as part of the mark, there are at least two unordered pairs of same-type marks. Each pair has circular distance greater than $363$. Agreement through $452$ forces two distinct repeated types with separations at least $512$. The lower limit in the overlap sum then increases to $512$, and
+For a cyclic binary word of length $1458$ with mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$ at $0\le j\le363$, the smaller of the numbers of ones and zeros must be $59$. Write $x_i$ for the bits after taking the rarer symbol as one, and put $A_j=\sum_{i\bmod1458}x_i x_{i+j}$. In lags $364$ through $487$ the sum of positive excesses of mismatch over $56/729$ is at least $43/729$, spread over at least $15$ lags. Writing $t_+=\max(t,0)$, we also have $\sum_{j=364}^{728}(A_j-3)_+\ge2$. Counting the type as part of the mark, there are at least two unordered pairs of same-type marks. Each pair has circular distance greater than $363$. Agreement through $452$ forces two distinct repeated types with separations at least $512$. The lower limit in the overlap sum then increases to $512$, and
 $$
 \sum_{j=453}^e A_j\le
 \begin{cases}
@@ -122,17 +122,75 @@ For $d<729$ orient each mark pair along its shorter arc. Its four starting sites
 
 At least one pair must therefore be antipodal. Such a pair projects to four sites modulo $729$, each with both lifts occupied. For each projected pair $r,r+f$ with $1\le f\le5$, both lifts of $r+f$ are starts in $I_{729-f}$. A start and $f$ recover the projected pair. The six internal pairs of the quartet use at most five distances, so some $I_{729-f}$ contains two antipodal pairs. Under the assumed bound these would exhaust its four sites, which cannot fit a short quartet. Both mark pairs must therefore be antipodal. Their projections are distinct since each projected quartet recovers its short-arc endpoint and type, hence both marks. Distinct quartets share at most three sites. Together they have at least $12-3=9$ distinct internal pairs. Yet $\sum_{f=1}^5\lfloor A_{729-f}/2\rfloor\le6$, a contradiction.
 
-**How often the mismatch rises.** Return to the observations through $363$ alone. Recompute the integer vector and its correlation using $(k,b_k)=(2,108),(3,56),(5,47),(8,31),(11,15)$. Set $M'=\max_{488\le j\le729}R_j=5154645$ and $D'_j=2(M'-R_j)$. On $I=\{364,\ldots,487\}$ these prices range from $16470762$ to $25928222$. The remaining ordered mass is $1076$. Dropping the nonnegative costs beyond $487$ gives
+**Fifteen lags above the plateau.** Use only the data through $363$. Put $I=\{364,\ldots,487\}$ and $H=\sum_{j\in I}(3-A_j)_+$. Set $N=1458$. For the $59$ occupied sites take the corresponding $1458$th roots of unity $z_s$. A common rotation makes $S_1$ real and nonnegative, where
 $$
-\sum_{j\in I}D'_j A_j\le 59R_0+2\sum_{j=1}^{363}A_j R_j+1076M'=7928666228.
+S_k=\sum_s z_s^k,\qquad f_k=|S_k|,\qquad P_k=f_k^2=\sum_{j=0}^{N-1}A_j\cos(2\pi jk/N).
 $$
-Charging three per lag costs $8914660638$, so $25928222\sum_{j\in I}(3-A_j)_+\ge985994410>38\cdot25928222$. Each unit of deficit adds $1/729$ to the mismatch rate above the plateau. At least $39$ units are missing across at least $13$ lags, since one lag can lose at most three. If exactly thirteen lags rise above the plateau, each has zero overlap.
+The powers $P_k$ eliminate the phases. To bound $H$ we will also use the fact that the first and fourth moments come from the same sites.
+
+Each row below gives $\sum_k W_kP_k\ge-B$ under the indicated condition. Omitted weights are zero. The last column measures the margin over $42$ units of deficit.
+
+| Condition | $(k,W_k)$ | $B$ | $t/10^6$ | $G-42t$ |
+|---|---|---:|---:|---:|
+| $f_1\le32$ | $(1,-6),(3,1)$ | $6144$ | $9$ | $29411612$ |
+| $f_1\ge33$ | $(1,33),(2,53),(3,16),(5,5),(8,3),(11,1)$ | $-35937$ | $102$ | $632723210$ |
+| $f_4\le22$ | $(2,18),(4,-7),(8,1)$ | $3388$ | $71$ | $77806940$ |
+| $f_4\ge24$ | $(2,25),(3,35),(4,26),(5,9)$ | $-14976$ | $6$ | $41522660$ |
+| Remaining case | $(1,-601),(2,9300),(3,1950),(4,-614),(5,2016),(6,260),(7,9),(8,965),(9,27),(10,1),(11,346),(14,72),(23,2),(36,1)$ | $769933$ | $31030$ | $4392093680$ |
+
+The first four bounds follow immediately from the indicated amplitude and $P_k\ge0$. In the remaining case $32<f_1<33$ and $22<f_4<24$. Set $\eta=\overline{S_4}/f_4$, $u=\Re\eta$, and $a=(9,-1,-46,100,-109,48)$. Summing half the squared modulus of $\sum_{i=0}^5a_i(z^i+\eta z^{11-i})$ over the occupied sites gives
+$$
+0\le59\sum_i a_i^2+\sum_{k=1}^{11}\Re((p_k+\eta q_k)S_k),\qquad
+p_k=2\sum_i a_i a_{i+k},\quad q_k=\sum_{i+j=11-k}a_i a_j
+$$
+with zero extension. The terms at $1,4$ are $(p_1+u q_1)f_1$ and $(u p_4+q_4)f_4$. In particular $p_7=0$ and $q_7=2a_0a_4+2a_1a_3+a_2^2=-46$. At each other index $k\in K=\{2,3,5,6,7,8,9,10,11\}$, completing the square gives
+$$
+\Re((p_k+\eta q_k)S_k)\le W_kP_k+\frac{p_k^2+q_k^2+2u p_k q_k}{4W_k}.
+$$
+The resulting upper bound is affine in $u$. Since $q_1>0$ and $p_4<0$, its slope is at least
+$$
+32q_1+24p_4+\sum_{k\in K}\frac{p_kq_k}{2W_k}=\frac{67363867}{13650}>0.
+$$
+We may therefore use $u=1$. For $l\le f\le r$, $(f-l)(f-r)\le0$ gives $f\ge(f^2+lr)/(l+r)$. The coefficients of $f_1,f_4$ are negative. Apply this bound on the two indicated intervals, with
+$$
+h_1=(p_1+q_1)/65=-39086/65,\qquad h_4=(p_4+q_4)/46=-14137/23.
+$$
+Both $h_i\le W_i$. The constant term is
+$$
+59\sum_i a_i^2+32\cdot33h_1+22\cdot24h_4+\sum_{k\in K}\frac{(p_k+q_k)^2}{4W_k}
+=\frac{9007008150776127143}{11698443829800}<769933.
+$$
+Increasing the two coefficients to $W_1,W_4$ and adding the nonnegative terms at $14,23,36$ proves the last row.
+
+To reproduce the margins, use the table $T$ above, with $|T_i-10^6\cos(2\pi i/N)|<2$ as verified in the linked replay. In fact the angle error is below $3\cdot10^{-7}$ and the Taylor error is below $(355/113)^{18}/18!<1.4\cdot10^{-7}$. Before the final floor, the internal floors contribute at most $10^{-12}\sum_{k=0}^7(8-k)5^k<1.3\cdot10^{-7}$ since each multiplier is below five. Set
+$$
+r_j=2\sum_k W_kT_{kj\bmod N},\quad M=\max_{364\le j\le729}r_j,\quad D_j=M-r_j,\quad
+C=59r_0/2+\sum_{j=1}^{363}A_j r_j .
+$$
+The unobserved unordered counts $n_j=A_j$ for $364\le j<729$ and $n_{729}=A_{729}/2$ sum to $538$. Since $\sum_j A_j=59^2$, the scaled error is bounded by $E=6962\sum_k|W_k|$. Hence
+$$
+\sum_{j=364}^{729}n_jD_j\le C+538M+10^6B+E.
+$$
+On $I$, $A_jD_j\ge3\min(D_j,t)-t(3-A_j)_+$. All other charges are nonnegative. Thus
+$$
+tH\ge G=3\sum_{j\in I}\min(D_j,t)-C-538M-10^6B-E>42t.
+$$
+Integrality gives $H\ge43$. Each unit adds $1/729$ to the excess mismatch and each lag contributes at most three units. At least fifteen lags rise above the plateau. If exactly $15$ rise, their overlaps sum to $45-H\le2$, so at least $13$ of those lags have zero overlap.
+
+**What the common support adds.** Here is a control array with $H=39$. Keep the data through $363$. Use three on $I$ except for zeros at $364$ through $368$ and $399$ through $406$. For $488\le j\le729$ set
+$$
+\begin{aligned}
+a_j={}&2[584\le j\le621]+[j=622]-[j=594]+[j=602]\\
+&+3[664\le j\le696]+2[j=680]-2[j=688]+2[j=697]+[703\le j\le729]+[j=729].
+\end{aligned}
+$$
+Reflect the entries. The total is $59^2$ and the minimum scaled cosine transform is $366644$ at $k=8$, above the error bound $6962$. The fold modulo $18$ is the cyclic autocorrelation of $(4,5,2,2,2,5,4,6,4,6,5,2,4,2,1,2,1,2)$. Even the ten sites $\{0,1,2,3,5\}$ and their translates by $680$ taken together fit all lag and residue capacities. They include two repeated marked quartets with offsets $\{0,1,2,3\}$ and $\{0,2,3,5\}$ when all other sites are empty. Shifting either quartet back by one to six steps always leaves that set. The array passes these tests, yet the bound $H\ge43$ rules out any common binary support. This comparison tests partial placements only. The full observations through $363$ still leave the existence question open.
 
 The distinction between overlap data and a common binary support matters here. The linked proof and integer replay specify the full array and certify a scaled spectral error below $6962$. They give a symmetric nonnegative integral completion through lag $452$ of total mass $59^2$. Its circulant matrix is positive definite, and folding its entries modulo $18$ gives the cyclic autocorrelation of $(0,0,3,2,4,1,3,5,5,3,4,4,4,4,6,4,3,4)$. Yet it has no overlap above three at any circular distance at least seven. It therefore fails the forced repetition. This example leaves the existence of other completions by binary words open.
 
 Write $a_i$ for the entries of this array. Move one unit from lag $547$ to $551$ and reflect the edit. Folding is unchanged since $551\equiv-547\pmod{18}$. For $S_k=\sum_{i=0}^{1457}a_i T_{ki\bmod N}$, the minimum becomes $97140$ at $k=2$. The entries from $547$ to $555$ are now $(1,3,2,2,4,2,2,2,3)$. They accommodate the cross counts $(1,1,2,2,4,2,2,1,1)$ of $\{2,3,4,6\}$ and its translate by $551$. The eight sites also fit the short pair counts and residue capacities. Yet the entire sum of positive overlap excesses from $512$ to $728$ is one. A single repeated shape can fit the array while two forced repetitions rule it out.
 
-**Can two shapes share one support?** Start again with the first array. Move one unit each from $537$ and $561$ to $555$, and one from $562$ to $554$, reflecting all changes. The fold is unchanged, and the least scaled score is $98008$ at $k=2$. Only the proposed entry $a_{555}=5$ exceeds three on $7$ through $728$, giving excess exactly two. Each of $\{6,7,8,11\}$ and $\{6,9,10,11\}$ separately fits with its translate by $555$, both in lag counts and in residue capacities. But $a_{729}=2$ rules out an antipodal mark pair, which needs eight starts. Both forced pairs must use four starts in $I_{555}$. Their distinct quartets exhaust its five sites. They share a site, so unwrap within five steps on either side of it. Each pair of starts $u<v$ supplies a distinct occupied pair $(u,v+555)$. Thus $\sum_{j=556}^{565}A_j\ge10$, whereas $(a_{556},\ldots,a_{565})=(2,1,1,1,1,0,0,1,1,0)$ sums to eight. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c95ac0cac0e47bf9babf12927a7ac95eff5dd5c9/experiments/omega-waist-lag-453/README.md)
+**Can two shapes share one support?** Start again with the first array. Move one unit each from $537$ and $561$ to $555$, and one from $562$ to $554$, reflecting all changes. The fold is unchanged, and the least scaled score is $98008$ at $k=2$. Only the proposed entry $a_{555}=5$ exceeds three on $7$ through $728$, giving excess exactly two. Each of $\{6,7,8,11\}$ and $\{6,9,10,11\}$ separately fits with its translate by $555$, both in lag counts and in residue capacities. But $a_{729}=2$ rules out an antipodal mark pair, which needs eight starts. Both forced pairs must use four starts in $I_{555}$. Their distinct quartets exhaust its five sites. They share a site, so unwrap within five steps on either side of it. Each pair of starts $u<v$ supplies a distinct occupied pair $(u,v+555)$. Thus $\sum_{j=556}^{565}A_j\ge10$, whereas $(a_{556},\ldots,a_{565})=(2,1,1,1,1,0,0,1,1,0)$ sums to eight. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/1dd53e100e7c27ed1244f053b8f7e0ff3d548cf1/experiments/omega-waist-lag-453/README.md)
 :::
 
 On a cycle the two directions of a bit change occur equally often. For any realizing length $L'$ the first lag therefore requires $16L'/729$ to be an integer, so $729\mid L'$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-453]. Every realizing period through lag $453$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
