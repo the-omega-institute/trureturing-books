@@ -367,3 +367,57 @@ At the upper endpoint the weaker corner is the only other active row. The larger
 If a doubled transverse row is absent, choose its axis ray and balance the two corners at $t=d/2$. Their correction is $M'+J<2M'$. If a type reinforcing the weaker slope is absent, using $t=T+\epsilon$ with small fixed $\epsilon>0$ decreases the doubled-axis reading by a strict additional amount of order $s^4$. If a type reinforcing the stronger slope is absent, use $t=-T-\epsilon$. The retained corner on that slope has even correction at most $d$, so its total correction is at most $2M'-J+3d/2+\epsilon<2M'$. The opposite slope also has strict slack at this roll. The doubled-axis reading again decreases by order $s^4$. Each reinforcing type occurs on one of these rays. The losses persist uniformly near $M$ and establish necessity of both transverse axes and each required corner type.
 
 The replay uses exact-clock witnesses with $M'=0$ and $M'=J+0.1$ at $x_0=2^{-9}$. It compares the selected and full balances, checks loss when deleting each required type, and verifies the normalized doubled-axis roll gain in all three conventions.
+
+## The triple balance of two corners and a doubled axis {#ou-rh-thin-native-primitive-two-letter-triple-balance}
+
+Keep the [detachment layer](#ou-rh-thin-native-primitive-two-letter-axial-detachment), with $s=x_0^2$, $d=\kappa/4$, $z_0=k/4$, and $J=\sqrt{z_0^2-d^2}$. At the common roll write $h$ and $z$ for the transverse and axial gaps of the weighted Spin vectors, and $p$ for their common perpendicular projection in the transverse plane relative to the difference direction. For a family near the [second address-count transition](#ou-rh-thin-native-primitive-two-letter-detachment-address-count) define the observable
+$$
+K_s=\frac{h-z-|p|(h+z)}{s^4}.
+$$
+Assume $(h-z)/s^3\to J$ and $K_s\to K$ finite. The transition occurs at
+$$
+K_0=-\frac{5d^2}{8z_0}=-0.00008447834900329746\ldots .
+$$
+For strict $K<K_0$, the two corners control the exact roll minimum and four paired or eight forward addresses suffice. For strict $K>K_0$, one corner and the doubled transverse axis control it and the counts are six or ten. The first prefixes remain 446 and 730. For optimization over exact length-matched paths, use $K$ evaluated at a least-transverse-gap mounting.
+
+### Exact corner mean
+
+On a chosen axis ray, orient the minor coordinate toward the slope with the smaller even magnitude. Then $p<0$ in these coordinates. Write $L_c,L_n$ for the weighted Spin components along the transverse difference and $\theta$ for the angle from the ray. The weighted transverse coordinates are
+$$
+x_i=L_i\cos\theta-p\sin\theta,
+\qquad y_i=L_i\sin\theta+p\cos\theta.
+$$
+Orient the axial direction so $Z_c=z$ and $Z_n=0$ in the same weighted coordinates. Near the two-corner crossing the positive minor slope has negative non-real even coefficient before taking its reinforcing sign. The negative slope has positive coefficient. The exact corner mean $C$ can therefore be computed by subtracting the two quadratic projection differences. Use tildes for the unweighted coordinates. The identity is
+$$
+C=h\cos\theta+z+(\widetilde{x}_n+\widetilde{Z}_n)\widetilde{y}_n
+-(\widetilde{x}_c+\widetilde{Z}_c)\widetilde{y}_c.
+$$
+Replacing the products by weighted ones changes the difference by $O(s^5)$ because the products have size $O(s^2)$, their difference is $O(s^3)$, the common scalar-square multiplier is $1+O(s^2)$ and the scalar-square gap is $O(s^3)$.
+
+The transverse doubled row is $A=2h\cos\theta$. Using $L_c-L_n=h$, the weighted identity yields
+$$
+C-A=z-h\cos\theta-h(L_c+L_n)\cos\theta\sin\theta
+-ph\cos(2\theta)-zL_c\sin\theta-zp\cos\theta+O(s^5).
+$$
+At the two-corner crossing, $\theta/s\to d/(2z_0)$, $L_c/s\to d/(2z_0)$ and $(L_c+L_n)/s\to d/z_0$. The first of these follows by balancing the two opposite minor slopes, whose stronger offset exceeds the weaker by $d$ in units of $s^3$. The latter two follow from the two transverse radii. After removing $z-h-p(h+z)$, the remaining three terms at order $s^4$ have coefficients $d^2/(8z_0)$, $-d^2/(2z_0)$ and $-d^2/(4z_0)$. Consequently at the two-corner crossing,
+$$
+\frac{C-A}{s^4}\longrightarrow -K-\frac{5d^2}{8z_0}=K_0-K.
+$$
+
+### Exact type switch and optimization of the paths
+
+If $C>A$ strictly, the two-corner crossing gives the full minimum. If $A>C$ strictly, move toward the weaker slope until it meets the larger doubled row. This displacement in roll angle is of order $s^2$. The other corner decreases, whereas the doubled row decreases only at order $s^5$ across the displacement. The unique nearby intersection gives the exact minimum, since the larger doubled row is decreasing and the weak corner is increasing. The opposite side of the two-corner crossing has a larger doubled reading, and a roll outside these neighborhoods has a strict leading excess. All remaining gates have slack at the relevant intersections.
+
+For a fixed length residual admitting such a family, consider a least-gap mounting with $h=h_{\min}$. Any near-minimizing roll for the full panel or for the corner set has minor coordinate $O(s^3)$. The corner lower bound gives $h+z+Js^3+O(s^4)$, so a competing gap can exceed $h_{\min}$ by at most $O(s^4)$. Put $r=(h-h_{\min})/s^4\ge0$. From the exact transverse triangle relation
+$$
+|p|=\frac{\sqrt{((R_c+R_n)^2-h^2)(h^2-(R_c-R_n)^2)}}{2h}
+$$
+for the transverse radii $R_c,R_n$, its product with $h+z$ changes by $o(s^4)$ along such competitors. Indeed $h$ changes by $O(s^4)$, while the two leading coefficients of $R_n/s$ are independent of $y$. All these competitors have $y\to y_0$, so their radial difference changes by $o(s^3)$. It follows that $K_s=K+r+o(1)$. At the two-corner crossing the doubled reading is $2h-d^2s^4/(4z_0)+o(s^4)$. Hence relative to $2h_{\min}$, the optimized full coefficient at order $s^4$ is
+$$
+-d^2/(4z_0)+2r+\max(0,K_0-K-r).
+$$
+It is strictly increasing in $r$. The corner-only coefficient is $-d^2/(4z_0)+r+K_0-K$, also strictly increasing. Thus the optimizing paths of both panels approach the least gap at this scale, and strict comparisons in $K$ transfer to the exact path infima.
+
+When the corners control the minimum, each reinforcing type is necessary. With it removed, the other slope can decrease within the strict slack of the doubled row. When the doubled row is active, removing either transverse doubled type allows the two-corner crossing on that ray, whose reading is strictly smaller. Removing a reinforcing corner instead permits a fixed extra magnitude of the scaled minor coordinate beyond $d/2$, on the side of its deleted constraint, improving the doubled reading at order $s^4$. For the weaker slope choose $t=d/2+\epsilon$. For the stronger slope choose $t=-d/2-\epsilon$, with $0<\epsilon<J-3d/2$, so the retained corner offset at most $d$ still gives strict slack. The same address first occurrences yield the two prefixes on each strict side.
+
+The replay sets $K_s$ to $K_0\pm0.03$ directly through the exact transverse radii. At two positive spans it verifies the signed corner-minus-axis coefficient and exact balance equality with the stated address sets in all three conventions.
