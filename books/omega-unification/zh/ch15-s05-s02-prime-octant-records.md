@@ -431,11 +431,11 @@ $$
 :::
 
 ::: {.proof #pf-ou-nested-phase-address}
-设子胞的整数顶点为列向量 $a,b,c$，列坐标和分别为 $h_1,h_2,h_3$。各列除以其坐标和，端点都落在根平面上。以原点为顶点的子四面体与根四面体等高，因此子胞的面积份额是 $|\det(a,b,c)|/(h_1h_2h_3)$。从三个坐标轴出发，反复用本节的四组子列替换父列。三位的 $64$ 份面积的最小公分母是 $141120=2^6 3^2 5\cdot7^2$。至多读三位时，每个输出可写成这 $64$ 个子胞中若干个的并，面积无法等于 $25/256$。边界只有有限条线段，其面积为零。
+设子胞的整数顶点为列向量 $a,b,c$，列坐标和分别为 $h_1,h_2,h_3$。各列除以其坐标和，端点都落在根平面上。以原点为顶点的子四面体与根四面体等高，因此子胞的面积份额是 $|\det(a,b,c)|/(h_1h_2h_3)$。从三个坐标轴出发，反复用本节的四组子列替换父列。三位的 $64$ 份面积的最小公分母是 $141120=2^6 3^2 5\cdot7^2$。至多读三位时，每个输出可写成这 $64$ 个子胞中若干个的并，面积无法等于 $25/256$。边界只有有限条线段，其面积为零。 [归一化的平面子胞面积](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.normalized_triangle_area) · [第三层精确公分母](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.depth_three_common_denominator)。
 
-第四层在 $333$ 内的四个子胞面积各为 $1/256$，其余 $252$ 个面积的最简分母至多含七个因子 $2$。将某类输出的面积和乘以 $256$，对剩余奇分母取模二的逆元。只有 $333$ 的四个后代会各贡献一。两个面积为 $25/256$ 的类各需奇数个这样的子胞。
+第四层在 $333$ 内的四个子胞面积各为 $1/256$，其余 $252$ 个面积的最简分母至多含七个因子 $2$。将某类输出的面积和乘以 $256$，对剩余奇分母取模二的逆元。只有 $333$ 的四个后代会各贡献一。两个面积为 $25/256$ 的类各需奇数个这样的子胞。 [中心后代的质量](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.central_descendant_mass) · [非中心分母界](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.off_center_dyadic_bound) · [中心后代计数必为奇数](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.rare_class_odd)。
 
-为证四位足够，将读出的四位记为 $a,b,c,d$，按零起点取下表第 $4a+b$ 行、第 $4c+d$ 列的数字作相位编号。对 $256$ 个子胞用同一行列式公式求面积，再依编号求和，所得十个分子恰为命题中的重数，公共分母为 $2304$。[整数顶点、面积核算与两种编号的对应](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435802996)
+为证四位足够，将读出的四位记为 $a,b,c,d$，按零起点取下表第 $4a+b$ 行、第 $4c+d$ 列的数字作相位编号。对 $256$ 个子胞用同一行列式公式求面积，再依编号求和，所得十个分子恰为命题中的重数，公共分母为 $2304$。[整数顶点、面积核算与两种编号的对应](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435802996) 每层子胞覆盖根三角形，互异胞的交集面积为零，且每个在根三角形中将点分给包含该点之胞的边界分配所得标签概率恰为对应胞面积之和。[覆盖](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.depth_cover) · [零面积交集](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.depth_intersections_null) · [边界分配概率](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.any_tie_convention_probability)。
 
 ```text
 6666222200006666
@@ -468,7 +468,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-angular-observer-rank}
-单位格矩阵记为 $E_{gh}$。固定边际的扰动具有基 $E_{gh}-E_{0h}-E_{g0}+E_{00}$，其中 $1\le g\le63$、$1\le h\le3$。把各格的带符号质量按输出标签相加。略去标签 $9$ 的行后，取以下九个 $(g,h)$ 对应的列，按所列顺序得到的行列式为 $-1$，故输出差张成全部九维零和子空间。
+单位格矩阵记为 $E_{gh}$。固定边际的扰动具有基 $E_{gh}-E_{0h}-E_{g0}+E_{00}$，其中 $1\le g\le63$、$1\le h\le3$。把各格的带符号质量按输出标签相加。略去标签 $9$ 的行后，取以下九个 $(g,h)$ 对应的列，按所列顺序得到的行列式为 $-1$，故输出差张成全部九维零和子空间。 [行列质量变化为零](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.fixed_marginals) · [唯一的矩形参数化](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.parameterization) · [标签关联矩阵对应质量变化](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.observables_eq_label_mass) · [满射至全部零和标签变化](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.label_surjective_onto_zero_sum)。
 
 $$
 (4,1),(8,1),(8,2),(8,3),(17,1),(17,2),(17,3),(25,2),(60,2).
@@ -476,7 +476,7 @@ $$
 
 因此核的维数为 $189-9=180$。例如在行 $0,3$ 与列 $0,1$ 的四个交点上作交错的等量加减，四格标签均为 $6$。充分小的非零扰动保留两个边际、每个标签的概率以及严格正性。
 
-在标签相位 $z_\ell$ 上计算实矩阵，首行为全一，后续每个阶数 $j$ 加入 $\operatorname{Re}(z_\ell^j),\operatorname{Im}(z_\ell^j)$ 两行。用精确分数消元，取截至 $j=0,1,2,3,4,5$ 的行时，秩依次为 $1,3,5,7,9,10$。测量两种参考相位下的双臂干涉，可用 $j$ 次共用查询读出第 $j$ 个复矩。反过来，经过 $q$ 次正向查询，输出态幅是 $z$ 的至多 $q$ 次多项式，其平均密度矩阵只用到阶数绝对值不超过 $q$ 的矩。当 $q=4$ 时尚缺一维。上面的九列保证，严格正的联合表可以实现这个未辨方向上的充分小扰动。[整数子式、有理秩及复算](https://github.com/the-omega-institute/trureturing-requests/issues/1596#issuecomment-7436235743)
+在标签相位 $z_\ell$ 上计算实矩阵，首行为全一，后续每个阶数 $j$ 加入 $\operatorname{Re}(z_\ell^j),\operatorname{Im}(z_\ell^j)$ 两行。用精确分数消元，取截至 $j=0,1,2,3,4,5$ 的行时，秩依次为 $1,3,5,7,9,10$。测量两种参考相位下的双臂干涉，可用 $j$ 次共用查询读出第 $j$ 个复矩。反过来，经过 $q$ 次正向查询，输出态幅是 $z$ 的至多 $q$ 次多项式，其平均密度矩阵只用到阶数绝对值不超过 $q$ 的矩。当 $q=4$ 时尚缺一维。上面的九列保证，严格正的联合表可以实现这个未辨方向上的充分小扰动。[整数子式、有理秩及复算](https://github.com/the-omega-institute/trureturing-requests/issues/1596#issuecomment-7436235743) 对实的带符号标签权重，反号阶数的复矩互为共轭；四阶以内谐波映射具有非零核。冻结的正向电路结论给出多项式求值、次数界、仅依赖至 q 阶矩的输出及 Ramsey 相干项。[反号阶数复矩](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics.opposite_moment) · [四阶谐波核](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics.four_harmonics_have_nonzero_kernel) · [振幅求值](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ForwardCircuit.amplitude_eval) · [次数界](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ForwardCircuit.amplitude_degree) · [矩依赖](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ForwardCircuit.signed_output_depends_on_moments) · [Ramsey 相干项](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.ramsey_coherence)。
 
 四分之一圈掩码将每个相位均匀铺在它的四点轨道上。这十个相位的四次幂只有 $1,(-527+336i)/625,(-527-336i)/625$ 三个值。将相应总概率记为 $q_0,q_+,q_-$，观测到的复四阶矩记为 $M$。三个像点不共线，由实部和虚部可解得
 
@@ -485,7 +485,7 @@ q_0=(625\operatorname{Re}M+527)/1152,\qquad
 q_+-q_-=(625/336)\operatorname{Im}M,\qquad q_++q_-=1-q_0.
 $$
 
-三类质量可独立改变两个实参数，所以核的维数为 $189-2=187$。轨道质量确定整个掩码相位的分布，使用同一制备的后续相位查询也服从这一定律。
+三类质量可独立改变两个实参数，所以核的维数为 $189-2=187$。轨道质量确定整个掩码相位的分布，使用同一制备的后续相位查询也服从这一定律。 [掩码期望的轨道和](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.masked_expectation_by_orbit) · [四阶矩等于轨道类矩](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.fourth_moment_is_class_moment)。
 :::
 
 ::: {.theorem #thm-ou-shared-quarter-mask-contrast title="四阶以内共用四分之一圈掩码的对比" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.pairedMoment_eq,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.maskedMoment_eq,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarticPhaseMask.averageContrast_eq"}
@@ -503,13 +503,13 @@ $$
 :::
 
 ::: {.proof #pf-ou-angular-cyclic-views}
-依次生成全部 $256$ 个胞，对每个胞的三根顶点向量施加同一坐标置换，将每根向量约为本原整数射线，再按三根射线的无序组对应回原表的胞。将同一射线在所选设置中的标签组成元组。若各端口独立加均匀四分之一圈，就把每项换成其四次幂，所得元组刻画可见的相位轨道。对每个读数类 $C$，用指示函数 $I_C$ 写出它的概率对固定边际扰动的系数。第 $(g,h)$ 列为
+依次生成全部 $256$ 个胞，对每个胞的三根顶点向量施加同一坐标置换，将每根向量约为本原整数射线，再按三根射线的无序组对应回原表的胞。将同一射线在所选设置中的标签组成元组。若各端口独立加均匀四分之一圈，就把每项换成其四次幂，所得元组刻画可见的相位轨道。对每个读数类 $C$，用指示函数 $I_C$ 写出它的概率对固定边际扰动的系数。第 $(g,h)$ 列为 [实际帧的置换重索引](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.reindex_matches) · [原始签名等价](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.raw_signature_eq_iff) · [掩码签名等价](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_signature_eq_iff) · [关联矩阵计算读数](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.incidence_is_readout)。
 
 $$
  I_C(g,h)-I_C(0,h)-I_C(g,0)+I_C(0,0),\qquad 1\le g\le63,\quad 1\le h\le3.
 $$
 
-用整数消元检查各设置的分组，三个循环设置的原始联合读数有 $112$ 类，秩为 $66$。若将三个单独直方图的系数行叠在一起，秩为 $27$。全部六种置换的原始联合读数有 $130$ 类。其中 $22$ 个前三位地址的每个末位都可单独识别，共 $88$ 个单胞类。余下 $42$ 个地址各给出一个四胞类，类的总质量已由行边际给定。因此最多有 $22\cdot3=66$ 个行内差异可辨。逐一检查 $15$ 对设置，最大的秩为 $53$。六个独立相位掩码给出 $107$ 类，秩为 $65$。[逐胞编号、整数矩阵与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+用整数消元检查各设置的分组，三个循环设置的原始联合读数有 $112$ 类，秩为 $66$。若将三个单独直方图的系数行叠在一起，秩为 $27$。全部六种置换的原始联合读数有 $130$ 类。其中 $22$ 个前三位地址的每个末位都可单独识别，共 $88$ 个单胞类。余下 $42$ 个地址各给出一个四胞类，类的总质量已由行边际给定。因此最多有 $22\cdot3=66$ 个行内差异可辨。逐一检查 $15$ 对设置，最大的秩为 $53$。六个独立相位掩码给出 $107$ 类，秩为 $65$。[逐胞编号、整数矩阵与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197) 冻结的秩下界证书取整数子式的模逆矩阵，由此推出相应的实数秩下界。[模逆秩证书](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.rank_lower_of_modular_inverse) · [全部原始联合秩下界](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.all_raw_joint_rank_lower) · [掩码联合秩下界](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_joint_rank_lower) · [循环联合秩下界](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_joint_rank_lower) · [循环分开读数秩下界](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_separate_rank_lower)。
 
 令有符号扰动 $W$ 只有三行非零，四列按末位 $h=0,1,2,3$ 排列。
 
@@ -541,7 +541,7 @@ $$
 
 六格组所在的每一行都有另外三格可以单独确定，故第四格的质量差也为零。余下三对的每对质量差之和均为零，所在各行的质量差之和也为零。指定 $(51,1)$ 的质量差为 $t$ 即确定活跃行中的全部差值为 $tW$，其中 $W=1_{D_+}-1_{D_-}$。按所列顺序，两组格子上 $\operatorname{Im}(z_0\overline{z_3})$ 的取值分别为 $(4/5,0,4/5)$ 和 $(-4/5,-4/5,0)$，故对比度增加 $16t/5$。
 
-当 $t\ge0$ 时，两张端点表须分别在 $D_+$、$D_-$ 的每个格子预留 $t$，因而 $t\le T$。反过来，预留这些质量后，两表的剩余行质量 $r_g$ 和列质量 $s_h$ 相同，总质量为 $1-3t$。若剩余总质量为正，在两表的各格填入 $r_gs_h/(1-3t)$。若为零，则各填零。相减恰为 $tW$，所有掩码类的质量差都为零。边际全正且 $t<T$ 时，各格剩余量都为正。达到 $t=T>0$ 时，至少一行或一列把全部质量放进了一个格子。固定端点 $A$ 时，六格的非负条件给出命题中的区间，且 $A+tW$ 实现其中每个值。若要求每格严格为正，两个端点均被排除。
+当 $t\ge0$ 时，两张端点表须分别在 $D_+$、$D_-$ 的每个格子预留 $t$，因而 $t\le T$。反过来，预留这些质量后，两表的剩余行质量 $r_g$ 和列质量 $s_h$ 相同，总质量为 $1-3t$。若剩余总质量为正，在两表的各格填入 $r_gs_h/(1-3t)$。若为零，则各填零。相减恰为 $tW$，所有掩码类的质量差都为零。边际全正且 $t<T$ 时，各格剩余量都为正。达到 $t=T>0$ 时，至少一行或一列把全部质量放进了一个格子。固定端点 $A$ 时，六格的非负条件给出命题中的区间，且 $A+tW$ 实现其中每个值。若要求每格严格为正，两个端点均被排除。 [闭区间步长可行性](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.step_nonneg_iff) · [严格正步长可行性](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.step_pos_iff) · [非负边际下可达变动](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.movement_attainable) · [严格正表变动](lean:D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastTransport.strict_movement_attainable)。
 :::
 
 在均匀平面面积下，三行各重 $1/72$，六个特定格子各重 $1/252$，前三列每列的质量为 $15187119361/57715257600>1/72$。把整数顶点投影到坐标和为一的平面并取三角形面积即可得到这些分数。只固定平面边际时，两种制备的最大对比度差为 $2/45$。固定平面制备本身为一端时，最大差为 $4/315$。若二值探测器给出正结果的条件概率为 $(1+\operatorname{Im}(z_0\overline{z_3}))/2$，则上述两种边界情形下输出总变差分别为 $1/45$、$2/315$。[面积与对比度复算](https://github.com/the-omega-institute/trureturing-experiments/blob/02581b08e3b2792e7072093f6d6956199a97e3e2/experiments/ch39-omega-research/replay/route-readout-certificates/angular_contrast_capacity.py) · [证明来源](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436837987)
