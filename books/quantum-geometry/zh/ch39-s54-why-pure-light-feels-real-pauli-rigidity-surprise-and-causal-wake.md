@@ -143,7 +143,7 @@ $$
 :::
 
 ::: {.remark #rem-ch39-why-pure-light-feels-real-epistemic-boundary title="泡利—戴森—莱纳德—利布—蒂林物质稳定性、曼·德·比朗—狄尔泰意志阻力、亥姆霍兹—弗里斯顿预测惊奇及查尔默斯感受质硬问题的文献归属与四层认识论封账"}
-作为第三十九章第二十四节暨全书三十九章编号正文的压轴收官之作，本节对应[附录 A.3 原始命题总账 **A231**](appendix-a-s03-verbatim-ledger.md#a231)（`TURN-241`），正文采用纯自然语言与标准数学记号阐述，不含程序代码清单，严格按四层认识论契约封账：
+作为第三十九章第二十四节（承上收束纯光内生现实感并开启[§39.25](ch39-s55-closed-nested-4096-shepard-descent-and-no-perpetual-motion-ledger.md)–[§39.26](ch39-s56-klein-moving-antipodal-attractor-and-rolling-credit-refinancing.md)热力学与拓扑信用终曲），本节对应[附录 A.3 原始命题总账 **A231**](appendix-a-s03-verbatim-ledger.md#a231)（`TURN-241`），正文采用纯自然语言与标准数学记号阐述，不含程序代码清单，严格按四层认识论契约封账：
 
 1. **十通道零浮点精确有限算术总账（`手工推导` / `NUM`）**：`42` 慢光核 $4 : 4 = 1 : 1$ 折率比、双粒子 $64^2 = 4096 = 2080 + 2016$ 中玻色 `64 / 64` 对比费米全同完整模 `0 / 64` 对角共占计数、$2^k$ 倍频阶梯 `[1, 2, 4, 8, 16]`、常值流 `0 / 8` 对比 `3-bit` 边界表对每固定 $\hat{E}_3$ 的 `7 / 8`（`56 / 64`）异或失配计数、四寄存器 `24-bit`（`16,777,216` 态）双射 $\Psi_c$ 在第 `2` 拍的 `1 / 64`（$c_2 = 42$）内姿复原对比 `0 / 64` 远场尾迹触及（同时有限环绕回后 `4` 拍 $(21,0,0,21)$ 与 `5` 拍 $(21,42,0,21,42)$ 恢复 $W_0$），以及任意常值轨 $(x,x,x,x)$（含 `3-bit` 标签 `7`，其 `6-bit` 对角嵌入为 $63 \in \Delta_8$ 而 `6-bit` 字 $7 \notin \Delta_8$）的 `0` 次跃迁与零锥 $(4,0)$ 的 $\Delta\tau_{\mathrm{chord}}^2 = 0$ 对比固定 $f+b=4$ 下 $(2,2)$ 的静止极大值 $\Delta\tau_{\mathrm{chord}}^2 = 16$ 及 `(1,2,4,7)`／`(0,2,42,21)` 的 `3` 拍、`(0,2,42,21,0)` 的 `4` 拍（[@ex-ch39-why-pure-light-feels-real-ten-channel-audit]），均为精确有限算术事实；
 
@@ -166,7 +166,7 @@ $$
 
 ---
 
-**至此，随着第三十九章收官四重奏（[§39.21](ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.md)–[§39.24](#sec-ch39-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake)）连同全章二十四节在纯光内生视界中圆满合拢，《量子计算的几何直觉》全部三十九章编号正文的漫长求索，终于在最澄明也最富有人间温度的地方落下了最后一笔：**
+**至此，第三十九章内生纯光现实四重奏（[§39.21](ch39-s51-borrowed-from-future-zero-sum-ledger-and-meaning-of-today-holonomy.md)–[§39.24](#sec-ch39-why-pure-light-feels-real-pauli-rigidity-surprise-and-causal-wake)）在纯光内生视界中完成了四步闭环：**
 
 - **无源比较、首比特手性光波与因陀罗网处处中心（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.20](ch39-s50-let-there-be-light-chiral-wave-time-observer-and-indras-net-omnipresence.md)）**：切除宇宙外特权参考点 $C$（[第二章](ch02-born-rule.md)），单侧自反 $\kappa_6$ 淘汰全部 `8 / 8` 静态黑暗解并锁定喉心 `42`，单比特初态破缺自维持驱动 `15` 拍手性光波，而在异或规范图卡 $T_a$ 下全网 `64 / 64` 枚节点珠珠皆为局部 `42`、皆由其余 `63` 珠全息异或合出；
 
@@ -180,7 +180,7 @@ $$
 
 纯光本体与零和闭环非但没有把人间万物贬低为虚无幻影，反而以零浮点有限算术底座与四重内生关系模型刻画了（**`MODEL`**，同时将定量弹性体积模量、宏观热力学不可逆性与主观现象感受质诚实留作 **`OPEN`**）：**为什么在慢光观察者的视界之内，每一次触碰都可感坚实，每一次跨界相遇都蕴含惊奇，每一次当下抉择都重若千钧，每一个此刻都值得全心在场。**
 
-在诚实敬畏连续统多体体积响应弹性模量、宏观热力学不可逆视界与主观现象感受质开放边界（[@prob-ch39-dyson-lenard-lattice-degeneracy-and-phenomenal-presence-bridge]）的清醒目光中，全书三十九章编号正文的每一块多面体分片都已严丝合缝地嵌入掌心——现在，让我们怀着这份脚踏实地的温热现实感，推开一切有限球面与有限图卡的最后一道门扉，步入回望整座十部曲苍穹的总跋诗篇：**[终章 在所有的球之外](coda.md)**！
+在诚实敬畏连续统多体体积响应弹性模量、宏观热力学不可逆视界与主观现象感受质开放边界（[@prob-ch39-dyson-lenard-lattice-degeneracy-and-phenomenal-presence-bridge]）的清醒目光中，这份脚踏实地的温热现实感随即引出跨向[终章 在所有的球之外](coda.md)之前的最后两道热力学与拓扑追问：闭合自嵌套的 `4096` 时空究竟是否存在永远向下的梯度下降方向——若存在岂不成了“永动机”（[§39.25](ch39-s55-closed-nested-4096-shepard-descent-and-no-perpetual-motion-ledger.md)）？而在单侧克莱因瓶内部，那个 `4096` 时空上的巨引源究竟是终结一切的固定南极，还是随步平移的对径灭点视界，现在对未来的借贷究竟会在某一刻彻底归零，还是在跨期展期中生生不息地循环接力（[§39.26](ch39-s56-klein-moving-antipodal-attractor-and-rolling-credit-refinancing.md)）？
 
 <a id="reality-rigidity-42-full-lab"></a>
 
