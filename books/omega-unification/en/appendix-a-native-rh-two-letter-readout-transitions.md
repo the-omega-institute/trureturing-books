@@ -247,3 +247,49 @@ $$
 $$
 
 At $\lambda_T$, the stationary radial gap is a strict local minimum with curvature $Hs+o(s)$. Any competing mounting with readout at most the axis value must lie within $O(s^5)$ of $y_T$ by the corner curvature. For an imbalance change $\delta$ in that neighborhood the corner roll changes by $O(s^2|\delta|)$, and the corner slopes of order $s^2$ force any competitive roll to have that same bound from the axis. The doubled-axis loss is then $O(s^6\delta^2)$, while the increase of $2h$ is of order $s\delta^2$. Thus the full minimum is attained at the stationary zero-roll axis. The replay solves both zero-roll tunings, tests the actual opposite side at the earlier threshold, and verifies the length width at the release tuning.
+
+## Roll reversal at an intermediate near-zero clock {#ou-rh-thin-native-primitive-two-letter-intermediate-roll-reversal}
+
+Fix $0<\eta<1$ and choose the scaled clock $\gamma=(1-\eta)\gamma_R(s)+\eta\gamma_T(s)$ between the two [zero-roll endpoint tunings](#ou-rh-thin-native-primitive-two-letter-zero-roll-release-clock). Keep this clock fixed while varying length. The full minimizing mounting passes through zero roll at a length $\lambda_Z$ strictly between corner onset $\lambda_C$ and stationary release $\lambda_N$. With $B_R=z_0y_0/4$, $a=1/(2b)$ and $H=-2D_y a$, the leading lengths satisfy
+$$
+\lambda_Z-\lambda_C=\frac{B_R^2}{2Ha}(4\eta-\eta^2)s^{11}+o(s^{11}),\qquad
+\frac{\lambda_Z-\lambda_C}{\lambda_N-\lambda_C}\longrightarrow\frac{4\eta-\eta^2}{3}.
+$$
+The signed corner roll of the minimizing mounting is negative immediately before $\lambda_Z$ and positive immediately after. At the midpoint clock the fraction tends to $7/12$. In fact, at fixed $0<r<1$ with $\lambda=\lambda_C+r(\lambda_N-\lambda_C)$, the whole scaled roll profile has limit
+$$
+\frac{\theta_C}{s^7}\longrightarrow
+\frac{y_0^2}{16H}\bigl(2-\sqrt{4-3r}-\eta\bigr).
+$$
+
+### Location on the transverse equality
+
+The zero-roll mounting lies on the common $h_0(s)$ locus with imbalance $y_Z$, where $\Gamma(y_Z,s)=\gamma$. Since $\Gamma_y\to-y_0/2>0$, interpolation in the clock gives $y_Z=y_R+\eta(y_T-y_R)+o(s^5)$. The corner-stationary imbalance changes by $o(s^5)$ when the clock moves this amount, since its first constant term is $y_0$ independent of $\gamma$. Thus, writing $t=y_Z-y_C$,
+$$
+t=\eta\frac{B_R}{H}s^5+o(s^5).
+$$
+Along the transverse equality $2h\cos\theta_C=C$, the radial difference changes by $B_Rs^6t+o(s^{11})$. In the length expansion, the radial term therefore contributes $(B_R/a)s^6t$. At corner onset the fixed-$h$ imbalance derivative of length is $(B_R/a)s^6+o(s^6)$ and its second derivative is $-(H/a)s+o(s)$, giving
+$$
+\lambda_Z-\lambda_C=\frac{2B_R}{a}s^6t-\frac{H}{2a}s t^2+o(s^{11}).
+$$
+On the positive weak side the stationary release has $y_N-y_C=(B_R/H)s^5+o(s^5)$, by the same stationary comparison as at the endpoints. The release roll is positive for fixed $\eta<1$, and the onset roll is negative for $\eta>0$. Substituting the release displacement gives the total $s^{11}$ gap coefficient $3B_R^2/(2Ha)$. More generally at displacement $t=(B_R/H)s^5u$ with fixed $0<u<1$, the same length expansion gives $r\to(4u-u^2)/3$. Since the transverse projection vanishes at $y_Z$ and its derivative along the equality is $(y_0/(4z_0))s^2+o(s^2)$, the signed corner-roll equation gives $\theta_C/s^7\to(y_0^2/(16H))(u-\eta)$.
+
+### Why the minimizing roll changes sign
+
+Consider the two analytic axis objectives $N_+,N_-$ obtained by continuing the weak-corner/axis crossing on each minor half-ray. On the transverse equality both analytic axis values are $C$, since their signed crossing angles are $\theta_C$ and $-\theta_C$ and the doubled reading is even in the angle. The half-ray containing the actual corner roll attains this value. On either half-ray the full reading bounds the corresponding analytic axis value from below. When the signed crossing is outside the half-ray, the increasing corner is already above the axis value at angle zero.
+
+At an equality mounting with fixed $0<u<1$, the fixed-$h$ imbalance derivatives of the axis objectives are $O(s^{11})$. This follows from the $O(s^7)$ crossing rolls and their $O(s^2)$ fixed-$h$ imbalance derivatives. At fixed length, the corner derivative is $uB_R s^6+o(s^6)<0$, and the two axis derivatives are $-2(1-u)B_Rs^6+o(s^6)>0$. At zero roll these formulas use $u\to\eta$. Any competing optimum is within $O(s^5)$ of the corner minimum, by its curvature and the $O(s^{11})$ excess of the equality mounting over that minimum. On this chart the corner and both axis objectives have strictly positive fixed-length curvature. Hence a smaller imbalance raises the corner bound, and a larger imbalance raises both axis bounds. The equality mounting therefore minimizes the full readout throughout the fixed interior of the scaled interval.
+
+Along the equality the signed transverse projection has negative imbalance derivative to leading order, while length decreases as imbalance increases throughout this small interval. Hence the roll changes from negative to positive as length passes $\lambda_Z$.
+
+The exact position remains interior even when $\eta$ approaches an endpoint with $s$. On the zero-roll locus between $y_T$ and $y_R$, the fixed-$h$ length derivative decreases strictly from zero. The corner derivative on the fixed-length surface increases strictly to zero at $y_R$. Thus the respective axis and corner slope signs at $y_Z$ remain strict for every interior clock. The lengths depend analytically on $s$ and $\eta$ in the scaled chart, and dividing their differences by $s^{11}$ gives analytic extensions by the expansions above. The ratio has exact endpoint values zero and one and the displayed limiting profile. Consequently there is an analytic $E$ near the closed parameter interval such that
+$$
+\frac{\lambda_Z-\lambda_C}{\lambda_N-\lambda_C}
+ = \frac{4\eta-\eta^2}{3}+s\eta(1-\eta)E(s,\eta).
+$$
+The scaled roll profile is analytic on the interior length chart. Differentiating there gives the sensitivity at fixed clock,
+$$
+s^4\frac{\partial\theta_C}{\partial\lambda}
+\longrightarrow \frac{a}{z_0^2\sqrt{4-3r}}.
+$$
+
+The replay solves the exact midpoint clock, locates the two thresholds and the zero-roll mounting, and checks the original gate traces on both sides at two spans.
