@@ -213,3 +213,37 @@ On the transverse balance near the corner mounting, the fixed-$y$ derivative in 
 To see that the positive-side release is the full optimum, any competing mounting of at most that value must have $y-y_C=O(s^5)$ by the fixed-length corner curvature. Its corner roll is $O(s^7)$, and the increasing corner slopes of order $s^2$ force its tested roll into the same scale. For these rolls the larger doubled readout differs from $2h$ by $O(s^{16})$. The analytic positive-side objective $N$ also differs from $2h$ by $O(s^{16})$ there. Thus any competing mounting must have $y-y_N=o(s^5)$ by the curvature of $N$. In that neighborhood $X$ is strictly positive at order $s^7$, so the analytic weak-side objective is the actual one and the stationary release attains the full optimum.
 
 The replay solves the exact zero-roll clock and holds it fixed for the second stationary solve. It checks the positive-side gate comparison on all four rays and measures both limiting coefficients at two spans.
+
+## The clock that puts stationary release at zero roll {#ou-rh-thin-native-primitive-two-letter-zero-roll-release-clock}
+
+In the near-zero layer $d=\gamma s$, there is a third clock tuning $\gamma_T(s)$. It places zero roll at the stationary release, the later of the two transverse length thresholds. Write $\gamma_R(s)$ for the [clock putting zero roll at the earlier corner threshold](#ou-rh-thin-native-primitive-two-letter-near-zero-coincidence). With $a=1/(2b)$ and $H=-2D_y a>0$ from the two-letter chart,
+$$
+\gamma_T(s)-\gamma_R(s)=-\frac{z_0y_0^2}{8H}s^5+o(s^5).
+$$
+At $\gamma_T$, the earlier threshold has roll $-y_0^2s^7/(16H)+o(s^7)$. The length interval remains positive with limiting $s^{11}$ coefficient $3z_0^2y_0^2/(32Ha)$, the same coefficient as at the [zero-roll corner tuning](#ou-rh-thin-native-primitive-two-letter-zero-roll-length).
+
+### Two stationarity conditions on one zero-roll locus
+
+At $X=0$ the transverse equality gives a common $h_0(s)$, independent of clock and imbalance. The exact equations are
+$$
+h_0-z=R_t(h_0/B+z/A),\qquad B(1-B)=R_t^2+h_0^2.
+$$
+The first equation on the scalar branch $B\to1$ has $h_0$ derivative tending to one. At this $h_0$, the projection equation $X=0$ expresses $\gamma$ as an analytic function $\Gamma(y,s)$, with $\Gamma_y\to-y_0/2$ near $y_0$. This follows from $X_y/s^2\to y_0/(4z_0)$ and $X_\gamma/s^2\to 1/(2z_0)$.
+
+Write $\Lambda(y,s)=(\lambda_y|_h)(h_0,y,\Gamma(y,s))$, where the derivative inside the expression is taken with the clock held fixed. At the corner tuning $y_R$, stationarity gives $\Lambda(y_R,s)=\lambda_h C_y/C_h$. Put $B_R=z_0y_0/4$. By the [zero-roll corner derivative](#ou-rh-thin-native-primitive-two-letter-near-zero-coincidence), $\Lambda(y_R,s)=(B_R/a)s^6+o(s^6)$. At the release tuning, the axis objective has $N_y|_h=0$ since its roll is zero, so $y_T$ solves $\Lambda(y_T,s)=0$. Along this locus $\Lambda_y=-(H/a)s+o(s)$. The quadratic length chart gives the leading derivative, since the first clock-dependent correction to the imbalance derivative is higher order for $d=\gamma s$. The normalized equation has a simple root. Hence
+$$
+y_T-y_R=\frac{B_R}{H}s^5+o(s^5).
+$$
+Multiplying by the derivative of $\Gamma$ gives the stated separation of the two clock tunings.
+
+### The earlier length at the release tuning
+
+Hold $\gamma=\gamma_T(s)$ fixed. The corner-stationary mounting at the earlier threshold differs from $y_T$ by $y_C-y_T=-(B_R/H)s^5+o(s^5)$. On the transverse equality the corresponding difference in radial gap is $h_C-h_0=B_R s^6(y_C-y_T)+o(s^{11})$. Indeed $2h\cos\theta_C-C$ has derivative in $h$ tending to one and fixed-$h$ imbalance derivative $-B_R s^6+o(s^6)$. The projection derivative then gives $X_C=-y_0^2s^7/(16H)+o(s^7)$, with the same leading coefficient for the signed roll. The negative weak side is therefore physical at the first threshold.
+
+At the release mounting $\lambda_T$, one has $\lambda_y|_h=0$ and $\lambda_{yy}|_h=-(H/a)s+o(s)$. The two contributions to the earlier length bias are the change in radial gap and the quadratic imbalance change. They give
+$$
+\lambda_C-\lambda_T=\frac{h_C-h_0}{a}-\frac{H}{2a}s(y_C-y_T)^2+o(s^{11})
+=-\frac{3B_R^2}{2Ha}s^{11}+o(s^{11}).
+$$
+
+At $\lambda_T$, the stationary radial gap is a strict local minimum with curvature $Hs+o(s)$. Any competing mounting with readout at most the axis value must lie within $O(s^5)$ of $y_T$ by the corner curvature. For an imbalance change $\delta$ in that neighborhood the corner roll changes by $O(s^2|\delta|)$, and the corner slopes of order $s^2$ force any competitive roll to have that same bound from the axis. The doubled-axis loss is then $O(s^6\delta^2)$, while the increase of $2h$ is of order $s\delta^2$. Thus the full minimum is attained at the stationary zero-roll axis. The replay solves both zero-roll tunings, tests the actual opposite side at the earlier threshold, and verifies the length width at the release tuning.
