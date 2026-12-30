@@ -151,3 +151,40 @@ $$
 $$
 
 The replay encloses $L(y_0)$ and $B_0$ by ball series, tests the opposing rolls and the complete and selected gate readings, and measures the two stationary lengths and fixed-gap derivatives at two spans.
+
+## Two distinct near-zero clock tunings {#ou-rh-thin-native-primitive-two-letter-near-zero-coincidence}
+
+Take $d=\gamma s$ with $s=x_0^2$, and retain the symmetric target and preferred two-letter mounting. On the exact transverse corner/axis balance, there are two nearby clock tunings. At $\gamma_R(s)$ the corner roll is zero. At $\gamma_S(s)$ the corner and weak-corner-plus-axis objectives have the same stationary mounting and length threshold. They have common limit $\gamma_0=2z_0^2-y_0^2/4$, but satisfy
+$$
+\gamma_S(s)-\gamma_R(s)=\frac{z_0^2}{2}s+o(s),\qquad
+\theta_C(s,\gamma_S(s))=\frac{z_0}{4}s^3+o(s^3).
+$$
+
+### The roll-zero curve
+
+Under $d=\gamma s$, the third-order coefficient of $R_t-R_n$ becomes $g(y)+\gamma$, where $g(y)=y^2/4-3k^2/16$ is the [centered coefficient](#ou-rh-thin-native-primitive-two-letter-centered-length). Thus
+$$
+X/s^2\longrightarrow L_\gamma(y_0),\qquad
+L_\gamma(y)=\frac{z_0^2+g(y)+\gamma}{2z_0}.
+$$
+Use scaled coordinates $h=z+z_0s^3+G s^4$ and $y=y_0+Ys$. Solve the transverse equality $2h\cos\theta_C=C$ and the corner stationarity equation on the fixed-length surface. The transverse equation divided by $s^4$ has $G$ derivative tending to one. At leading order its $Y$ derivative vanishes, since the first imbalance-dependent transverse term is higher order. The normalized corner stationarity equation has nonzero $Y$ derivative by the [length curvature](appendix-a-native-rh-two-letter-readouts.md#ou-rh-thin-native-primitive-two-letter-exact-triple-equality). These two equations therefore give an analytic mounting through $s=0$. The additional equation $X/s^2=0$ has $\gamma$ derivative tending to $1/(2z_0)$ on that mounting, yielding the unique nearby roll-zero clock.
+
+### The clock for stationary coincidence
+
+Extend the weak-corner/axis objective $N$ from the positive weak side using its signed roll equation. On the corner-stationary mounting, stationarity for $N$ at the same length is equivalent to
+$$
+\Xi=\frac{C_y|_h}{C_h}-\frac{N_y|_h}{N_h}=0.
+$$
+The [centered derivative computation](#ou-rh-thin-native-primitive-two-letter-centered-length) gives $\Xi/s^5\to-y_0L_\gamma(y_0)$, with $\gamma$ derivative tending to $-y_0/(2z_0)$. Although this limit vanishes at $\gamma_0$, the next term at the exact roll-zero clock is explicit.
+
+At $X=\theta_C=0$, one has $p=-R_t$, $p_y=0$, and $B-A=(z^2-h^2)/(A+B-1)=O(s^5)$. The axis radius has $N_y|_h=0$ because its roll is zero. Differentiating the exact corner even term $x_ny_n/B-(x_c+z)y_c/A$ at fixed $h$ gives
+$$
+C_y|_h=p(x_c)_y(1/B-1/A)+h^2(\theta_C)_y/B+h p B_y/B^2.
+$$
+The first and last terms are of higher order than $s^6$. The exact roll equation gives $(\theta_C)_y=(y_0/(4z_0))s^2+o(s^2)$ there. Since $C_h\to1$,
+$$
+\Xi(s,\gamma_R(s))=\frac{z_0 y_0}{4}s^6+o(s^6).
+$$
+Dividing this residual by the simple $\gamma$ derivative of $\Xi/s^5$ gives the displayed shift between the two clocks. The same shift inserted in the roll equation yields the positive order-$s^3$ roll at stationary coincidence.
+
+This coincidence lies on the physical weak side of the gate envelope. At its common mounting $X=(z_0/4)s^3+o(s^3)$. The strong corner on the opposite side exceeds the weak corner on the selected side by $2z_0s^2X+o(s^5)>0$. Both stationary objectives have positive imbalance curvature, so the gate optimum and the two stationary thresholds agree at this tuned clock. The replay solves the two clock systems and verifies the gate readouts on all four rays.
