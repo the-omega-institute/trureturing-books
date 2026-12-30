@@ -258,3 +258,42 @@ In the first regime take the transverse difference on a coordinate axis. In the 
 Under the strict inequality $\eta<\eta_{\rm ax}$, the exact two-letter witness has transverse difference $h$ strictly below its axial difference $z$ by a gap of order $s^2$. This also holds at fixed $\ell<w(0)$ by using the aligned witness. Put the transverse difference on one coordinate axis. Each row other than a doubled axial row then has odd magnitude at most $\max(2h,h+z)$ and even part $O(s^3)$, hence its full raw reading is strictly less than $2z$. The doubled axial row has zero even part and is independent of the common roll. Its reading $2z$ is identical for every two-letter path, and it first occurs at address 142. Therefore the full table and prefix 142 attain exactly $2z$, while the same mounted witness and roll give a strict deficit at every earlier prefix.
 
 The replay encloses the two boundary coefficients, solves the length at two positive spans on both sides of $\eta_{\rm ax}$, and checks the exact axial reading and prior-prefix deficit on the plateau in all three conventions. It also compares the raw readout to the corner balance above the plateau.
+
+## Exact zero prefixes strictly above the axial plateau {#ou-rh-thin-native-primitive-two-letter-post-axial-prefix}
+
+Keep the signed clock $\kappa=0.04$, tilt $\sigma_0$ and common detector roll. In the [alignment layer](#ou-rh-thin-native-primitive-two-letter-alignment-prefix), fix any $\eta>\eta_{\rm ax}$ in $\lambda=\lambda_2+w(0)s+\eta s^2$, where $s=x_0^2$. For sufficiently small positive spans, the first complete-strength positive-zero prefix is **446** for paired raw readout and **730** for forward raw readout in either ambient orientation. The minimum fixed sets are again six and ten addresses, attained by
+$$
+\{13,22,48,82,88,446\},\qquad
+\{13,22,48,56,82,88,286,287,446,730\}.
+$$
+The thresholds use the same [eight exact non-real corner signatures](#ou-rh-thin-native-primitive-two-letter-layer-prefix). Here the physical phase is of order $s$ and the optimal roll is in the interior of an octant at leading order.
+
+### Corner coefficients at the interior balance
+
+Set $d=\kappa/4$ and $z_0=k/4$. On a near-optimal exact two-letter mounting let $G$ denote the limiting transverse gap divided by $s^2$, with $G>z_0$. The transverse radii differ by $ds^2+O(s^3)$. Write $J=\sqrt{G^2-d^2}$, so the orthogonal component of the transverse difference has limiting magnitude $J$ in the common leading radial frame. In coordinates along and perpendicular to the transverse difference, the leading common weighted projections divided by $s$ are $d/(2G)$ and $\pm J/(2G)$. The parallel projection follows from the difference-of-squares identity for the two transverse radii. The perpendicular projection follows from their common limiting radius $1/2$. The Spin scalar-square gap is $ds^3+O(s^4)$.
+
+At the leading balance of the larger doubled transverse coordinate and the matching signed corner, write
+$$
+a=\cos\theta-\sin\theta=z_0/G,\qquad
+c=\cos\theta+\sin\theta=\sqrt{2-a^2},\qquad 0<\theta<\pi/4.
+$$
+Orient the corner so that its odd contribution is positive, and denote the unweighted projections of the target and native Spin on its row by $P_c,P_n$. Then $(P_c-P_n)/s^2\to cG+z_0$ and $(P_c+P_n)/s\to(cd\pm aJ)/G$. The two signs correspond to the two choices of the larger transverse coordinate in any quadrant. Dividing by the Spin scalars, which are $1+O(s^2)$, has no effect on either limit. The [non-real factor identity](#ou-rh-thin-native-primitive-two-letter-layer-prefix) now gives the two signed even coefficients, up to the sign of the gate,
+$$
+C_\pm=\frac{(cd\pm aJ)(c+a)-d}{2}.
+$$
+Real-factor corners have even magnitude $ds^3+o(s^3)$. For all $G>z_0$,
+$$
+aJ\ge\sqrt{z_0^2-d^2}>(1+\sqrt2)d,
+\qquad C_-<-d,\qquad C_+>|C_-|.
+$$
+For the last inequality, $C_++C_-=d[c(c+a)-1]>0$.
+
+### Optimizing the exact roll and paths
+
+The leading readout on an octant is the maximum of the larger doubled transverse coordinate $2G\cos\theta$ and the matching corner $G(\cos\theta+\sin\theta)+z_0$. The doubled axial row and the other rows have strict slack at the interior leading intersection. The larger axis is strictly decreasing there and the corner is strictly increasing. Thus for a sufficiently short span the exact minimum on that octant lies at their unique nearby crossing. The excess of the exact radius due to a change in the even corner coefficient is increasing in that coefficient, since increasing the corner moves the crossing toward the larger axis. These derivative comparisons apply uniformly near a fixed $G>z_0$.
+
+Both signed non-real corners in each quadrant give the envelope coefficient $|C_\pm|$ in the full forward table. For the paired table, one of the two signs already gives that envelope, because pairing takes the absolute even term. The smaller coefficient is $|C_-|$. In each quadrant its active corner reads the same exact function as the address of the same type in the stated set. Thus the selected set and the complete table give the same optimized value at each near-optimal exact mounting. The two doubled transverse axes and the four corner directions retain the [reduced leading word exclusions](#ou-rh-thin-native-primitive-two-letter-layer-prefix) and the leading two-letter roll bound. The selected-set and full-table minimizing paths consequently approach the same strict value $G=G_\eta>z_0$ in the alignment layer. The fixed-mounting equality transfers to the infima over the exact paths.
+
+If a doubled transverse axis is missing, choose a winning crossing with that axis larger, and move the roll toward it. The still-present active corner decreases. If a paired corner type is missing, use its quadrant and the winning value. If a forward sign is missing, choose the larger axis in that quadrant so that the remaining sign has negative even contribution. Either way the remaining corners are below the full optimum at the angle where the doubled coordinate equals the full optimum. This uses $|C_-|>d$ and the strictly negative contribution of the remaining sign in the forward case. A small move toward the diagonal then decreases the doubled-axis reading. Thus deleting any required type gives a strict loss, even with every other gate type present. The first addresses of the required types give the stated sizes and prefixes.
+
+The replay solves the exact length for $\eta=\eta_{\rm ax}+10$ at $x_0=2^{-9}$. In all three conventions it compares the selected and complete balances and checks strict loss after deletion of each required type. In particular the previous prefix misses the type whose first address ends the complete prefix.

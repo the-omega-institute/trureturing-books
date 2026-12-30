@@ -68110,6 +68110,318 @@
         "propext"
       ]
     },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.axis_closed_orbit": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.axis_closed_orbit",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 774,
+      "signature": "theorem axis_closed_orbit {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) : OrbitWitness i (fun μ => tail μ i t) 1 (1 / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.cap_energy_lt_one": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.cap_energy_lt_one",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 659,
+      "signature": "theorem cap_energy_lt_one {d : ℕ} {t : ℝ} {a : Fin d → ℝ} (ha : simplex a) (hat : ∀ i, a i ≤ t) (ht₁ : t < 1) : energy a < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.capped_energy": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.capped_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 168,
+      "signature": "theorem capped_energy {d : ℕ} {t : ℝ} {y : Fin d → ℝ} (hy : simplex y) (ht : 0 < t) (ht₁ : t ≤ 1) (hcap : ∀ i, y i ≤ t) : let e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.energy_eq_one_iff": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.energy_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 323,
+      "signature": "theorem energy_eq_one_iff {d : ℕ} {y : Fin d → ℝ} (hy : simplex y) : energy y = 1 ↔ ∃ i : Fin d, y = fun j => if j = i then 1 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.energy_eq_uniform_iff": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.energy_eq_uniform_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 350,
+      "signature": "theorem energy_eq_uniform_iff {d : ℕ} (hd : 0 < d) {y : Fin d → ℝ} (hy : simplex y) : energy y = 1 / (d : ℝ) ↔ ∀ i, y i = 1 / (d : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.high_final_closed_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.high_final_closed_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 718,
+      "signature": "theorem high_final_closed_orbits {d : ℕ} (i : Fin d) {t c : ℝ} (ht : 1 / (d : ℝ) < t) (ht₁ : t < 1) (hc : c ∈ Icc (upperEnergy t (maxCount d t + 1)) 1) {ε : ℝ} (hε : 0 < ε) : ∃ p, OrbitWitness i (fun μ => tail μ i t) c p ∧ p < ((c - upperEnergy t (maxCount d t + 1)) / (1 - upperEnergy t (maxCount d t + 1))) / (d : ℝ) + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.high_strict_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.high_strict_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 669,
+      "signature": "theorem high_strict_orbits {d : ℕ} (i : Fin d) {t c : ℝ} (ht : 1 / (d : ℝ) < t) (ht₁ : t < 1) (hc : c ∈ Icc (1 / (d : ℝ)) 1) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.high_zero_closed_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.high_zero_closed_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 701,
+      "signature": "theorem high_zero_closed_orbits {d : ℕ} (i : Fin d) {t c : ℝ} (ht : 1 / (d : ℝ) < t) (hc : 1 / (d : ℝ) ≤ c) (hcM : c < upperEnergy t (maxCount d t + 1)) : OrbitWitness i (fun μ => tail μ i t) c 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.knot_spacing": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.knot_spacing",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 91,
+      "signature": "theorem knot_spacing {d j : ℕ} {t : ℝ} (hj : j + 1 < d) (hdt : (d : ℝ) * t < 1) : 0 < lowerEnergy d t (j + 1) - lowerEnergy d t j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_adjacent_closed_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_adjacent_closed_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 559,
+      "signature": "theorem low_adjacent_closed_orbits {d j : ℕ} (i : Fin d) {t c : ℝ} (ht : 0 < t) (hdt : (d : ℝ) * t < 1) (hj : j + 1 < d) (hc : c ∈ Ioc (lowerEnergy d t j) (lowerEnergy d t (j + 1))) {ε : ℝ} (hε : 0 < ε) : ∃ p, OrbitWitness i (fun μ => tail μ i t) c p ∧ p < ((d : ℝ) - j - (c - lowerEnergy d t j) / (lowerEnergy d t (j + 1) - lowerEnergy d t j)) / (d : ℝ) + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_adjacent_strict_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_adjacent_strict_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 490,
+      "signature": "theorem low_adjacent_strict_orbits {d j : ℕ} (i : Fin d) {t c : ℝ} (ht : 0 ≤ t) (hdt : (d : ℝ) * t < 1) (hj : j + 1 < d) (hc : c ∈ Icc (lowerEnergy d t j) (lowerEnergy d t (j + 1))) : OrbitWitness i (fun μ => strictTail μ i t) c (((d : ℝ) - j - (c - lowerEnergy d t j) / (lowerEnergy d t (j + 1) - lowerEnergy d t j)) / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_adjacent_support": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_adjacent_support",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 102,
+      "signature": "theorem low_adjacent_support {d j : ℕ} {t : ℝ} {y : Fin d → ℝ} (hy : simplex y) (ht : (d : ℝ) * t < 1) (hj : j + 1 < d) (s : Finset (Fin d)) (hs : ∀ i ∈ s, y i ≤ t) : let Δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_closed_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_closed_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 236,
+      "signature": "theorem low_closed_profile {d j : ℕ} {s t : ℝ} (hj : j < d) (hs : 0 ≤ s) (hst : s < t) (hdt : (d : ℝ) * t ≤ 1) (h : (d : ℝ) * t < 1 ∨ 0 < j) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = lowerEnergy d s j ∧ (counted t y).card = d - j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_energy": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 46,
+      "signature": "theorem low_energy {d : ℕ} {t : ℝ} {y : Fin d → ℝ} (hy : simplex y) (ht : (d : ℝ) * t < 1) (s : Finset (Fin d)) (hs : ∀ i ∈ s, y i ≤ t) : let e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_final_closed_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_final_closed_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 545,
+      "signature": "theorem low_final_closed_orbits {d : ℕ} (i : Fin d) {t c : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) (hdt : (d : ℝ) * t ≤ 1) (h : (d : ℝ) * t < 1 ∨ 1 < d) (hc : c ∈ Ioc (lowerEnergy d t (d - 1)) 1) : OrbitWitness i (fun μ => tail μ i t) c (1 / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_final_strict_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_final_strict_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 509,
+      "signature": "theorem low_final_strict_orbits {d : ℕ} (i : Fin d) {t c : ℝ} (ht : 0 ≤ t) (hdt : (d : ℝ) * t < 1) (hc : c ∈ Icc (lowerEnergy d t (d - 1)) 1) : OrbitWitness i (fun μ => strictTail μ i t) c (1 / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.low_strict_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.low_strict_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 216,
+      "signature": "theorem low_strict_profile {d j : ℕ} {t : ℝ} (hj : j < d) (ht : 0 ≤ t) (hdt : (d : ℝ) * t < 1) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = lowerEnergy d t j ∧ (strictCount t y).card = d - j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.mean_closed_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.mean_closed_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 762,
+      "signature": "theorem mean_closed_orbits {d : ℕ} (i : Fin d) (hd : 1 < d) {c : ℝ} (hc : c ∈ Ioc (1 / (d : ℝ)) 1) : OrbitWitness i (fun μ => tail μ i (1 / (d : ℝ))) c (1 / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.mean_strict_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.mean_strict_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 611,
+      "signature": "theorem mean_strict_orbits {d : ℕ} (i : Fin d) (hd : 1 < d) {c : ℝ} (hc : c ∈ Icc (1 / (d : ℝ)) 1) : OrbitWitness i (fun μ => strictTail μ i (1 / (d : ℝ))) c (((c - 1 / (d : ℝ)) / (1 - 1 / (d : ℝ))) / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.packed_cap_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.packed_cap_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 265,
+      "signature": "theorem packed_cap_profile {d : ℕ} {t : ℝ} (ht : 0 < t) (hdt : 1 < (d : ℝ) * t) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = upperEnergy t (maxCount d t + 1) ∧ ∀ i, y i ≤ t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.strict_cap_approximation": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.strict_cap_approximation",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 382,
+      "signature": "theorem strict_cap_approximation {d : ℕ} {a b : Fin d → ℝ} (ha : simplex a) (hb : simplex b) {t : ℝ} (hat : ∀ i, a i ≤ t) (hbt : ∀ i, b i < t) {c : ℝ} (hc : c < energy a) : ∃ y : Fin d → ℝ, simplex y ∧ c < energy y ∧ ∀ i, y i < t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.terminal_orbits": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.terminal_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 641,
+      "signature": "theorem terminal_orbits {d : ℕ} (i : Fin d) {c : ℝ} (hc : c ∈ Icc (1 / (d : ℝ)) 1) : OrbitWitness i (fun μ => strictTail μ i 1) c 0 ∧ (c < 1 → OrbitWitness i (fun μ => tail μ i 1) c 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.uniform_closed_orbit": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.uniform_closed_orbit",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 631,
+      "signature": "theorem uniform_closed_orbit {d : ℕ} (i : Fin d) {t : ℝ} (ht : t ≤ 1 / (d : ℝ)) : OrbitWitness i (fun μ => tail μ i t) (1 / (d : ℝ)) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTail.uniform_strict_orbit": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTail.uniform_strict_orbit",
+      "kind": "theorem",
+      "statement_id": "sha256:85f6de52967e03acdc786d407f0990a2df69c850dfca9b7723a265372dc30393",
+      "line": 783,
+      "signature": "theorem uniform_strict_orbit {d : ℕ} (i : Fin d) (t : ℝ) : OrbitWitness i (fun μ => strictTail μ i t) (1 / (d : ℝ)) (if t < 1 / (d : ℝ) then 1 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.boundary_exists": {
       "module": "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema",
       "name": "D5.S3.Topology.Measures.SphericalFourthLowerTailExtrema.boundary_exists",
@@ -68188,6 +68500,279 @@
         "propext"
       ]
     },
+    "D5/S3/Topology/Measures/SphericalFourthTail.counted_card_le": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.counted_card_le",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 78,
+      "signature": "theorem counted_card_le {d : ℕ} {t : ℝ} {y : Fin d → ℝ} (hy : simplex y) : (counted t y).card ≤ maxCount d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.energy_range": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.energy_range",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 89,
+      "signature": "theorem energy_range {d : ℕ} {y : Fin d → ℝ} (hy : simplex y) : energy y ∈ Icc (1 / (d : ℝ)) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.final_den_pos": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.final_den_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 362,
+      "signature": "theorem final_den_pos (d : ℕ) {t : ℝ} (ht : 0 < t) : 0 < 2*t-(maxCount d t : ℝ)*t^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.final_endpoint": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.final_endpoint",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 366,
+      "signature": "theorem final_endpoint (d : ℕ) (t : ℝ) : 1 - upperEnergy t (maxCount d t) = ((maxCount d t : ℝ)-1)*(2*t-(maxCount d t : ℝ)*t^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.final_support": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.final_support",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 187,
+      "signature": "theorem final_support {d : ℕ} {t : ℝ} {y : Fin d → ℝ} (ht : 0 < t) (hy : simplex y) : (((counted t y).card : ℝ)-1) * (2*t-(maxCount d t : ℝ)*t^2) ≤ 1-energy y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.fourthSum_eq": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.fourthSum_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 501,
+      "signature": "theorem fourthSum_eq {d : ℕ} (x : Fin d → ℝ) : fourthSum x = energy (squared x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.initial_support": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.initial_support",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 163,
+      "signature": "theorem initial_support {d j k : ℕ} {t : ℝ} (hj : j+1 < d) (hk : k < d) : ((k : ℝ)-j) * (lowerEnergy d t (j+1) - lowerEnergy d t j) ≤ lowerEnergy d t k - lowerEnergy d t j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.integral_fourthSum": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.integral_fourthSum",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 542,
+      "signature": "theorem integral_fourthSum {d : ℕ} {μ : Measure (Fin d → ℝ)} (h : SphereLaw μ) (i : Fin d) : (∫ x, fourthSum x ∂μ) = (d : ℝ)*(∫ x, (x i)^4 ∂μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.le_maxCount": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.le_maxCount",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 65,
+      "signature": "theorem le_maxCount {d j : ℕ} {t : ℝ} (hj : j ≤ d) (ht : (j : ℝ)*t ≤ 1) : j ≤ maxCount d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_le": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.lowerEnergy_le",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 105,
+      "signature": "theorem lowerEnergy_le {d : ℕ} {t : ℝ} {y : Fin d → ℝ} (ht : 1 / (d : ℝ) < t) (hK : maxCount d t < d) (hy : simplex y) : lowerEnergy d t (counted t y).card ≤ energy y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_step_pos": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.lowerEnergy_step_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 152,
+      "signature": "theorem lowerEnergy_step_pos {d j : ℕ} {t : ℝ} (hj : j+1 < d) (ht : 1 / (d : ℝ) < t) : 0 < lowerEnergy d t (j+1) - lowerEnergy d t j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_sub": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.lowerEnergy_sub",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 143,
+      "signature": "theorem lowerEnergy_sub {d j k : ℕ} {t : ℝ} (hj : j < d) (hk : k < d) : lowerEnergy d t k - lowerEnergy d t j = (1 - (d : ℝ)*t)^2 * ((k : ℝ)-j) / (((d : ℝ)-k)*((d : ℝ)-j))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.lowerEnergy_zero": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.lowerEnergy_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 359,
+      "signature": "theorem lowerEnergy_zero (d : ℕ) (t : ℝ) : lowerEnergy d t 0 = 1/(d : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.lower_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.lower_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 260,
+      "signature": "theorem lower_profile {d j : ℕ} {t : ℝ} (hj : j < d) (hjt : (j : ℝ)*t ≤ 1) (ht : 1/(d : ℝ) < t) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = lowerEnergy d t j ∧ (counted t y).card = j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.maxCount_le": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.maxCount_le",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 56,
+      "signature": "theorem maxCount_le (d : ℕ) (t : ℝ) : maxCount d t ≤ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.maxCount_lt_iff": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.maxCount_lt_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 346,
+      "signature": "theorem maxCount_lt_iff {d : ℕ} {t : ℝ} (hd : 0 < d) : maxCount d t < d ↔ 1/(d : ℝ) < t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.maxCount_mul": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.maxCount_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 60,
+      "signature": "theorem maxCount_mul (d : ℕ) (t : ℝ) : (maxCount d t : ℝ) * t ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.mix_parameters": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.mix_parameters",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 409,
+      "signature": "theorem mix_parameters {a b c : ℝ} (hc : c ∈ Icc a b) : ∃ w ∈ Icc (0 : ℝ) 1, (1-w)*a+w*b = c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.orbitMix_root_moment": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.orbitMix_root_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 783,
+      "signature": "theorem orbitMix_root_moment {d : ℕ} {a b : Fin d → ℝ} {w : ℝ} (ha : simplex a) (hb : simplex b) (hw : w ∈ Icc (0 : ℝ) 1) : let μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.orbit_root_count": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.orbit_root_count",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 762,
+      "signature": "theorem orbit_root_count {d : ℕ} {y : Fin d → ℝ} (hy : simplex y) (t : ℝ) : SphereLaw (orbit (rootProfile y)) ∧ ∀ᵐ x ∂orbit (rootProfile y), (counted t (squared x)).card = (counted t y).card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.plate_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.plate_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 336,
+      "signature": "theorem plate_profile {d : ℕ} {t : ℝ} (hd : 0 < d) (hK : maxCount d t < d ↔ 1/(d : ℝ) < t) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = plateauStart d t ∧ (counted t y).card = maxCount d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Topology/Measures/SphericalFourthTail.sharp_closed_tail": {
       "module": "D5/S3/Topology/Measures/SphericalFourthTail",
       "name": "D5.S3.Topology.Measures.SphericalFourthTail.sharp_closed_tail",
@@ -68195,6 +68780,32 @@
       "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
       "line": 794,
       "signature": "theorem sharp_closed_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) (c : ℝ) : (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → c ∈ Icc (1/(d : ℝ)) 1) ∧ (c ∈ Icc (1/(d : ℝ)) 1 → ∃ r, Boundary d t c r) ∧ ∀ r, Boundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → tail μ i t ≤ r/(d : ℝ)) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ j, (a j)^2) = 1 ∧ (∑ j, (b j)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.uniform_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.uniform_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 282,
+      "signature": "theorem uniform_profile {d : ℕ} {t : ℝ} (hd : 0 < d) (ht : t ≤ 1/(d : ℝ)) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = 1/(d : ℝ) ∧ (counted t y).card = d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.upper_profile": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.upper_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 292,
+      "signature": "theorem upper_profile {d k : ℕ} {t : ℝ} (hk : 1 ≤ k) (hkd : k ≤ d) (hkt : (k : ℝ)*t ≤ 1) (ht : 0 < t) : ∃ y : Fin d → ℝ, simplex y ∧ energy y = upperEnergy t k ∧ (counted t y).card = k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
