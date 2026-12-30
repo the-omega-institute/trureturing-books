@@ -70,7 +70,7 @@ For $P=1$ all observations are constant, and both target thresholds are two at e
 
 ### Frozen target inputs {#sec-ou-native-rh-period-cap-inputs}
 
-The proof is adapted from the [immutable Experiments statement and complete proof](https://github.com/the-omega-institute/trureturing-experiments/blob/1f0829886c2a1701653db410c834a14b9c1d7111/experiments/omega-native-rh-period-cap/README.md). The target inputs are:
+The proof is adapted from the [immutable Experiments statement and complete proof](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/README.md). The target inputs are:
 
 - [Original signed native readout and exact tagged-return model, revision `4253fd95cc467baf5aab04678f373e035f3bf17b`](https://github.com/the-omega-institute/trureturing-experiments/blob/4253fd95cc467baf5aab04678f373e035f3bf17b/experiments/omega-native-exact-tagged-return/README.md), especially equations (4), (7)–(9) and its simultaneous compiler.
 - [Complete kernel and its positive normalization, revision `8e1644d356dc1d98fd9242d515babf316b3d4c58`](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean), declarations `K`, `K_zero`, and `K_zero_pos`.
@@ -365,7 +365,7 @@ For any pair of stations define its expected deficit by $D_{ab}=1-H_{ab}$. On a 
 
 At $P=1$ every observation is constant, so two stations already exclude the target since $F(\Delta)<1$. The exact two-station error is $u_1$, while one station matches its diagonal. This conclusion holds for every positive spacing under the strict Gram input.
 
-At $P=2$, every path satisfies $Y_2=Y_0$. Thus its $(0,2)$ deficit is zero and its error on three stations is at least $u_2>0$. The two-tick orthogonal pulse has odd-lag deficit one and even-lag deficit zero, under either phase. Mix it with weight $u_1$ and a constant observation with weight $1-u_1$. For small spacing these are valid weights. Both lag-one entries match exactly and the only remaining error is $u_2$. This stationary construction proves the stated exact error for both classes. Two stations match, so both thresholds are three.
+At $P=2$, every path satisfies $Y_2=Y_0$. Thus its $(0,2)$ deficit is zero and its error on three stations is at least $u_2>0$. The two-tick orthogonal pulse has odd-lag deficit one and even-lag deficit zero, under either phase. Choose its initial phase uniformly from the two possibilities; this leaves the Gram data unchanged and makes the joint observation law stationary. Mix it with weight $u_1$ and a constant observation with weight $1-u_1$. For small spacing these are valid weights. Both lag-one entries match exactly and the only remaining error is $u_2$. This stationary construction proves the stated exact error for both classes. Two stations match, so both thresholds are three.
 
 For $P=3$, first describe all stationary competitors at the level needed here. The period-two contribution has one nonnegative odd-lag deficit, denoted $A$ after mixture weighting. For period three, stationarity and symmetry give the same weighted deficit $B\ge0$ at lags one and two. One way to see this even when phase stationarity holds only after mixing is to perform the common-cycle averaging used for (6): each cohort becomes uniform in phase without changing the Gram function. Consequently all stationary lag losses through four have the form
 
@@ -496,7 +496,7 @@ $$
 D_{01}=D_{04}+D_{14}.
 $$
 
-The target comparison forces error at least $(u_4+u_3-u_1)/3=e_5>0$. The stationary cap-three construction attaining (20) is available under cap four as well and attains that error on every five-station pair. The general arbitrary-phase construction matches exactly on four stations. Hence $T^{\mathrm{arb}}_4=5$ and $E^{\mathrm{arb}}_{4,5}=e_5$.
+The target comparison forces error at least $(u_4+u_3-u_1)/3=e_5>0$. The stationary cap-three construction attaining (20) is available under cap four as well and attains maximum error $e_5$ over all ten pairs on five stations. The three lag-two pairs have strictly smaller error $|u_4-u_2-e_5|<e_5$ for sufficiently small spacing. The general arbitrary-phase construction matches exactly on four stations. Hence $T^{\mathrm{arb}}_4=5$ and $E^{\mathrm{arb}}_{4,5}=e_5$.
 
 ### Endpoint residues through cap eight {#sec-ou-native-rh-period-cap-residues}
 
@@ -578,7 +578,7 @@ $$
 
 The denominator is strictly positive. Indeed $Q_P(1)=0$ because it includes $\Phi_1(z)=z-1$, so its nonzero coefficient vector has sum zero and at least two nonzero coefficients. Dividing (22) proves the claimed uniform positive error bound. In a stationary law the error on this window equals the maximum lag error over $1,\ldots,d(P)$, so it is also a bound on that maximum.
 
-There is a more distant simple obstruction: every permitted path satisfies $Y_L=Y_0$ at $L=\operatorname{lcm}(1,\ldots,P)$, giving error at least $1-F(L\Delta)>0$ on that pair. The polynomial $Q_P$ divides $z^L-1$, so $d(P)\le L$. For $P\ge3$, $L>P$: if $L=P$, then $P-1$ would divide $P$, impossible for $P\ge3$. Thus a primitive $L$-th root is omitted from $R_P$, and $d(P)<L$. The rank certificate uses a shorter consecutive window than the distant-return window; the distant pair remains its own valid certificate.
+There is a more distant simple obstruction: every permitted path satisfies $Y_L=Y_0$ at $L=\operatorname{lcm}(1,\ldots,P)$, giving error at least $1-F(L\Delta)>0$ on that pair. The polynomial $Q_P$ divides $z^L-1$, so $d(P)\le L$. For $P\ge3$, $L>P$: if $L=P$, then $P-1$ would divide $P$, impossible for $P\ge3$. Thus a primitive $L$-th root is omitted from $R_P$, and $d(P)<L$. The rank certificate uses $d(P)+1$ consecutive stations, strictly fewer than the $L+1$ stations of the distant-return window for $P\ge3$ and equally many for $P=1,2$; the distant pair remains its own valid certificate.
 
 For the explicit small-spacing leading term, put $d=d(P)$ and $S_k=\sum_{j=0}^{k}c_j$ for $0\le k<d$. The zero sum of the coefficients cancels the constant part of the target Gram matrix. A cut between stations $k$ and $k+1$ separates $i,j$ exactly when one lies on each side. Therefore
 
@@ -651,7 +651,7 @@ If this vanishes, its degree-at-most-$d-1$ polynomial vanishes at $d$ distinct p
 
 For each fixed cap the proofs use only finitely many native words, prime addresses, Fourier coefficients, and target lags. Their small-spacing constants may depend on that cap. No estimate above exchanges $\Delta\downarrow0$ with $P\to\infty$ or supplies a uniform-in-$P$ spacing range. For arbitrary phases and $P\ge9$, the exact consecutive threshold between $P+1$ and $d(P)+1$ remains undetermined here.
 
-The [immutable standalone Rust replay](https://github.com/the-omega-institute/trureturing-experiments/blob/1f0829886c2a1701653db410c834a14b9c1d7111/experiments/omega-native-rh-period-cap/period-cap-replay.rs) counts the linear interval and circular block windows through cap 40. It executes the literal ordered integer table for all phases of all interval patterns through cap 8 and follows two exact tagged periods. It checks the integer cyclotomic divisibility and prefix-sum identity through cap 30, the endpoint residues through cap 100, and exact rational fixtures for the small-cap minimax constructions.
+The [immutable standalone Rust replay](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/period-cap-replay.rs) counts the linear interval and circular block windows through cap 40. It executes the literal ordered integer table for all phases of all interval patterns through cap 8 and follows two exact tagged periods. It checks the integer cyclotomic divisibility and prefix-sum identity through cap 30, the endpoint residues through cap 100, and exact rational fixtures for the small-cap minimax constructions.
 
 These are the source replay’s finite ranges, not new executions in this chapter. The arbitrary fixed-cap stationary threshold and the asymptotic comparisons follow from the written proofs. The frozen Lean inputs supply the complete kernel, its normalization, classical RH, and the strict target Gram theorem; neither new result here claims matching Lean verification.
 
