@@ -844,6 +844,31 @@
         "propext"
       ]
     },
+    "D5/S0/Computability/WordNetwork/HeadReadLatency.checker_tail_latency": {
+      "module": "D5/S0/Computability/WordNetwork/HeadReadLatency",
+      "name": "D5.S0.Computability.WordNetwork.HeadReadLatency.checker_tail_latency",
+      "kind": "theorem",
+      "statement_id": "sha256:2670af63130886cf6ae9503d83369fdd0872c65443978349b4872bc6e0a0e6de",
+      "line": 210,
+      "signature": "theorem checker_tail_latency (n : Nat) : (acceptedInput n).length = n + 43 ∧ (rejectedInput n).length = n + 43 ∧ (acceptedInput n)[n + 34]? = some false ∧ (rejectedInput n)[n + 34]? = some true ∧ Agree (n + 34) (initial network (acceptedInput n)) (initial network (rejectedInput n)) ∧ (∃ fuel, observation network fuel (initial network (acceptedInput n)) = some (.inr true)) ∧ (∃ fuel, observation network fuel (initial network (rejectedInput n)) = some (.inr false)) ∧ (∀ fuel, fuel ≤ n + 34 → observation network fuel (initial network (acceptedInput n)) = none ∧ observation network fuel (initial n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/HeadReadLatency.observation_eq": {
+      "module": "D5/S0/Computability/WordNetwork/HeadReadLatency",
+      "name": "D5.S0.Computability.WordNetwork.HeadReadLatency.observation_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:2670af63130886cf6ae9503d83369fdd0872c65443978349b4872bc6e0a0e6de",
+      "line": 92,
+      "signature": "theorem observation_eq {states : Nat} (p : Program states) (fuel : Nat) (a b : Config) (same : Agree fuel a b) : observation p fuel a = observation p fuel b",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt": {
       "module": "D5/S0/Computability/WordNetwork/Simulation",
       "name": "D5.S0.Computability.WordNetwork.bi_tag_empty_output_at_halt",
