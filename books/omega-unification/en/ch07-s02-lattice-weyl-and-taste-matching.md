@@ -52,7 +52,7 @@ Turning to four-dimensional Euclidean lattices, constant fluxes share the ration
    \frac{25 - 5\sqrt{5}}{4} \;<\; m \;<\; \frac{7}{2},
    $$
 
-   the free kernel yields exactly **three same-chirality Weyl species**, with a uniform overlap gap equal to the distance from $m$ to the nearer window endpoint (attained whenever the box side length is a multiple of $30$).
+   the free kernel yields exactly **three same-chirality Weyl species**, with a uniform overlap gap equal to the distance from $m$ to the nearer window endpoint (attained whenever the box side length is a multiple of $30$). At $m=139/40$ the [first-order symbols](appendix-h-native-principal-geometry.md#sec-ou-apph-native-principal-projection) of all three light branches of the original kernel contract wave covectors with $g^{-1}=I+J$, where every entry of $J$ is one. This agrees with the flat Regge lattice. By [@thm-ou-apph-native-principal-geometry], no choice of six positive stiffnesses for the coordinate plaquettes in the bare gauge action gives that metric on all physical polarizations.
 2. **Smooth-flux Pfaffian index law**: for the strictly closed 5-step kernel (forcing the negative diagonal step to equal the inverse product of the four coordinate links) at $m = 139/40$, whenever every unit-charge plaquette principal turn is at most $2^{-29}$, the chiral index equals precisely
 
    $$
