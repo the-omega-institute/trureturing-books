@@ -483,3 +483,52 @@ is injective. No upper bound on the rank of $E_b(\mathbf Q)$ is needed.
 A $K$-rational point of a generic normalization gives a rational section over the parameter surface. Resolve its indeterminacy near $b$ by point blowups. Each exceptional geometric rational curve maps into a geometric fibre of the smooth model. Since every fibre component has genus at least two, each such rational curve maps to a point. The connected exceptional fibre maps to one point. The section descends over $b$: the closure of its graph has singleton geometric fibres near this point, and the proper birational graph projection is then finite and is an isomorphism onto the normal base there. This gives a rational specialization in $C_b(\mathbf Q)$ for every generic point. Compatibility with the elliptic projection follows by separatedness. Faltings gives a finite set $C_b(\mathbf Q)$. Injectivity on $E(K)$ bounds the possible elliptic images of $C(K)$ by a finite set, and the finite cover has only finitely many points over each image. This reasoning does not require injectivity of specialization on $C(K)$ itself.
 
 For physical replies on a nonempty real open set, comparison rationality gives a generic preparation section as above. The regular Cayley chart gives a point of one of the normalizations, except possibly at singular points of the affine cover. Those singular points and the finitely many target poles and omitted charts have only finitely many elliptic images on the generic curve. They add at most finitely many indices. Thus the proof gives finiteness of the integer preparation indices, including chart exceptions. The proof is ineffective and does not identify the finite set or assert a fixed-preparation rank.
+
+### Refinement of the preparation-index congruence
+
+The remaining generic preparation sections have the form $nW$ with $n\equiv0$ or $1\pmod{48}$. To refine the integer condition, test finite reductions for which the exact order $d$ of $W$ divides a new modulus $L$ containing 48 as a divisor. Each initial signed label lifts to $L/48$ labels, with the same sign and reply mask. At each selected residue pair the section $nW$ reduces to the multiple indexed by $n\bmod d$. The cubic and quartic must have good reduction. The replay only excludes a label at an integral signed target in a regular chart where the Cayley polynomial has exact degree 20 and is coprime to $X^p-X$. This tests all projective central tangents. It retains undefined targets, the two boundary reductions, and degree drops.
+
+| Modulus $L$ | Residue pairs | Initial labels | Retained labels |
+|---:|---:|---:|---:|
+| 96 | 8 | 128 | 64 |
+| 240 | 16 | 320 | 64 |
+| 336 | 17 | 448 | 64 |
+| 528 | 18 | 704 | 64 |
+| 624 | 18 | 832 | 64 |
+
+In each row the exact retained labels have index 0 or 1, with all eight sign triples and all four masks retained at those two residues. The individual signs remain fixed across specializations. Because all five moduli are divisible by 48, their choices of 0 or 1 must agree modulo 48 and hence agree as choices. Their least common multiple is 480480. Any physical rational-function family on the stated two-parameter marked branch therefore requires
+$$
+n\equiv0\quad\text{or}\quad n\equiv1\pmod{480480}.
+$$
+The two exact sections at $n=0,1$ fail strict preparation acuteness. Consequently any remaining integer index has $|n|\ge480479$. This is a bound on the section coefficient in the generic Mordell–Weil group. The existence of a reply at a remaining index and the enumeration of the finite exceptional set remain open.
+
+**Degree of the elliptic section.** Fix $B$ as a transcendental constant and use the minimal K3 surface over the $A$-line. Put $D=(1+A^2)^2$ and $N=Dt$. The integral model has abscissa $x_{mathrm{int}}=DX$ and coefficients $a_2=D+2N$, $a_4=N^2$. Its four $I_4$, two $I_2$, and four $I_1$ fibres give $\chi=2$. By the height calculation for $W$, the section $P=nW$ satisfies
+$$
+2n^2=4+2(P\cdot O)-\sum_v\operatorname{contr}_v(P),\qquad P\cdot O\ge n^2-2 .
+$$
+At a finite place of the $A$-line where $P$ meets the zero section with multiplicity $m$, the integral abscissa has a pole of order $2m$. Division by the polynomial $D$ cannot reduce this pole order. At infinity use the scaled abscissa $A^{-4}x_{\mathrm{int}}$ and the unit $A^{-4}D$. Summing the resulting poles of $X=x_{\mathrm{int}}/D$ gives
+$$
+\deg_A X(nW)\ge 2n^2-4\ge 461720138878 .
+$$
+Here degree means the larger of the numerator and denominator degrees after cancellation. The bound applies to the normalized elliptic abscissa for any remaining integer index.
+
+**Degree of the third preparation tangent.** Write $m$ for the degree in $A$ of the third preparation half-angle tangent, and $M$ for that of the first comparison tangent $p$. The total rotation coordinates $C,S$ and the comparison product $h$ have a common denominator of degree at most $2m+2$ in $A$, with numerators bounded by the same degree. The comparison equation is
+$$
+C(1-p^2)^2+2S p(1-p^2)-h(1+p^2)^2=0.
+$$
+After clearing that common denominator, the nonzero polynomial has $A$-degree at most $2m+2$. It is nonzero because otherwise its coefficients would give $C=S=h=0$, contradicting $C^2+S^2=1$. Writing $p=u/v$ in coprime polynomials, the primitive factor $v p_{\mathrm{var}}-u$ divides the polynomial with indeterminate $p_{\mathrm{var}}$. Additivity of $A$-degree in this product shows $M\le2m+2$.
+
+For the remaining sections $p\ne A$ identically, since the two ordinates over $A$ give $O,W$. The strictly acute first comparison angle also ensures a finite half-angle tangent. Put $\delta=p-A$, let $f$ denote the preparation quartic, and set $\lambda=f'(A)$ with differentiation in the quartic variable. The preparation cubic abscissa and the abscissa of its two-torsion point satisfy
+$$
+x=\frac{2\eta(y+\eta)}{\delta^2}+\frac{\lambda}{\delta},\qquad
+x_T=\frac{2\eta^2-A\lambda}{1+A^2},\qquad X=(x-x_T)/4 .
+$$
+The identity for $x_T$ comes from the quartic point $(-1/A,\eta/A^2)$.
+
+To bound poles, the coefficients of $f$ have pole order at most two at $A=\pm i$ and are regular everywhere else, including infinity. This follows from their formulas in the preparation vector. Its components have denominators dividing $(1+A^2)^2$ up to constants in $B$, and its squared norm is $(\cos\alpha\cos\beta)^2+\sin^2\alpha$. Thus at a point where $p$ has pole order $k$ (taking $k=0$ if it is regular), $y^2=f(p)$ bounds the pole order of $y$ by $2k+1$ at $\pm i$ and by $2k$ elsewhere. The polynomial $\eta$ has degree at most two. The pole orders of $\lambda$ are at most two at $\pm i$, at most three at infinity, and zero elsewhere. The displayed expression for $x_T$ gives the bounds three, two, and zero at the same places.
+
+At each place put $e=\max(0,\operatorname{ord}\delta)$. At a finite place other than $\pm i$, the pole order of $X$ is at most $2e$. If $p$ has a pole there then $\delta$ has the same pole and cancels the possible poles from $y$ in the first term. At $\pm i$ the same argument gives a bound $2e+3$, including subtraction of $x_T$. At infinity, when $k>1$, $\delta$ has pole order $k$ and the two terms of $x$ have poles of order at most two. When $k\le1$, the bounds on $y,\eta,\lambda$ give a pole of order at most $2e+4$. Summing gives $\deg_A X\le2\deg_A\delta+10\le2M+12\le4m+16$. Consequently any remaining rational-function family satisfies
+$$
+m\ge \left\lceil\frac{461720138878-16}{4}\right\rceil=115430034716 .
+$$
+This is a lower bound on the degree of the third preparation tangent itself.
