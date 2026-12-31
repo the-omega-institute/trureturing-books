@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "efea5bf9486b5d5e913355e8bf3e2da716a0deac",
-  "pinned_at": "2026-12-30T23:38:08Z",
+  "commit": "b238cdedf639a3291da672e6bfeb4f05407a0ee7",
+  "pinned_at": "2026-12-31T01:48:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17872,6 +17872,19 @@
       "statement_id": "sha256:2c8d1171cdf6e2977d87aa6d0c14097f2598235d204dcd037b44ac63550539cc",
       "line": 132,
       "signature": "theorem seven_axis_cutoff_six : PhysicalCutoff 7 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisExactPeriod.physical_common_period_seven_iff": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisExactPeriod",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisExactPeriod.physical_common_period_seven_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bb23464f655e662c10a4fd41454d4b209e3180183148d672bbb54ae3b0ab943a",
+      "line": 537,
+      "signature": "theorem physical_common_period_seven_iff (p : ℕ) : PhysicalCommonPeriod 7 p ↔ 2520 ∣ p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
