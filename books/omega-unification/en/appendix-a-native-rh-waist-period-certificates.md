@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $717$ rule out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding and the binary overlap bounds reduce the problem to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $26$, $28$, $30$, $31$, $32$, or any integer at least $35$. Observations of the same plateau through lag $453$ rule out a $1458$-tick word. Finite fields give the constructions. Two squared norms and a weighted count of close pairs give the doubled-period obstruction. Tracking both ends of a sliding window and testing four sets of frequencies rule out a $2187$-tick word when observations extend through lag $747$. At unknown length, a centered $729$-site count and two more readings give a lower bound of $3645$ ticks through lag $1046$. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -15,6 +15,503 @@ At $y=1$ the norm of $u+\epsilon v$ is $u^2=u$. Substituting $z=1+\epsilon$ show
 On each other self-reciprocal factor, inversion is a nontrivial field automorphism of order two, since an element of odd order that equals its inverse must be one. Write $A=a+\epsilon b$. Symmetry puts $a$ and $b$ in the fixed field. If $A=(u+\epsilon v)(u+\epsilon v)^*$ and $a=0$, then $u=0$ and hence $b=0$. The zero target is the norm of zero. For $a\ne0$, choose $uu^*=a$ and $t+t^*=b/a$, then set $v=ut$. If the fixed field has $q$ elements, the norm $u\mapsto u^{q+1}$ is onto its nonzero elements by cyclicity of the multiplicative group. The trace $t\mapsto t+t^*$ has kernel equal to the fixed field and image contained in it, hence is onto. The resulting norm is $a+\epsilon b$. In this component the other factors are units, so the factor generates the same ideal as $z^M-1=\epsilon$. The gcd exponent is zero, one or two according as $a+\epsilon b$ is a unit, a nonzero multiple of $\epsilon$ or zero. The condition therefore excludes exponent one.
 
 Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion isomorphism from the second ring to the first, an invariant pair has the form $(a,\sigma^{-1}(a))$ and is the norm of $(a,1)$. The Chinese remainder theorem assembles $X$ from the components. When $2^r\equiv-1\bmod M$, the relation $y^{-1}=y^{2^r}$ preserves every field factor, giving the square test.
+
+## Three long runs exclude the doubled period at lag 453 {#sec-waist-lag-453-runs}
+
+::: {.theorem #thm-waist-lag-453 title="The doubled period is excluded at lag 453" status="written-proof" proof="pf-waist-lag-453" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4419"}
+For a cyclic binary word of length $1458$ with mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$ at $0\le j\le363$, the smaller of the numbers of ones and zeros must be $59$. Write $x_i$ for the bits after taking the rarer symbol as one, and put $A_j=\sum_{i\bmod1458}x_i x_{i+j}$. In lags $364$ through $487$ the sum of positive excesses of mismatch over $56/729$ is at least $43/729$, spread over at least $15$ lags. Writing $t_+=\max(t,0)$, we also have $\sum_{j=364}^{728}(A_j-3)_+\ge2$. Counting the type as part of the mark, there are at least two unordered pairs of same-type marks. Each pair has circular distance greater than $363$. Agreement through $452$ forces two distinct repeated types with separations at least $512$. The lower limit in the overlap sum then increases to $512$, and
+$$
+\sum_{j=453}^e A_j\le
+\begin{cases}
+0 & e=459,\\
+1 & e=478,\\
+2 & e=487.
+\end{cases}
+$$
+In particular the word cannot continue the plateau through lag $453$.
+:::
+
+::: {.proof #pf-waist-lag-453}
+Complement every bit if necessary to make $w\le729$. Put $N=1458$ and $A_j=\sum_{i\bmod N}x_ix_{i+j}$. Since the fraction is $2(A_0-A_j)/N$, the prescribed positive lags give $w=A_0=56+c$ and $A_j=c+4(7-j)_+$, with $0\le c\le673$. For $7\le m<729$, by reflection and $\sum_j A_j=w^2$, the overlaps missing at horizon $m$ have sum
+$$
+U=\sum_{j=m+1}^{N-m-1} A_j=2912-c(2m-111-c).
+$$
+The circular Hamming half-distance $w-A_j$ is subadditive in $j$. At $m=363$ each distance up to $729$ is a sum of at most three observed distances, each with half-distance at most $56$. Thus every missing overlap is at least $\max(0,c-112)$. The difference $U-731\max(0,c-112)$ is convex on each of $[5,112]$ and $[112,673]$. Its values at $5,112,673$ are all negative, so $c\le4$.
+
+For any real vector $h$ on the $N$-cycle, write $R_j=\sum_i h_i h_{i+j}$. Expanding a squared norm gives
+$$
+0\le \sum_i\left(\sum_j h_jx_{i+j}\right)^2
+=\sum_j A_jR_j
+\le A_0R_0 + 2\sum_{j=1}^m A_jR_j+U\max_{m<j\le729}R_j.
+$$
+Use the following symmetric integer vectors. For $d=\min(i,N-i)=27k+r$ with $0\le r<27$, put $h_i=(27-r)v_k+rv_{k+1}$ from the knots $v$ below, with $h_{729}=27v_{27}$. For $m=363$ and $453$ respectively the knots are
+$$
+\begin{aligned}
+v^{(363)}={}&(21,14,7,4,2,1,-3,-3,-5,-8,-8,-12,-15,-11,\\
+&0,6,2,3,2,2,3,3,5,4,4,3,-5,-9),\\
+v^{(453)}={}&(56,49,34,20,11,3,-6,-15,-21,-26,-31,-34,-33,-31,\\
+&-28,-21,-8,9,20,19,11,6,6,8,8,8,9,10).
+\end{aligned}
+$$
+At $(m,c)=(363,4)$ we get $(U,R_0,\max R_j)=(468,50392476,13824446)$ and upper bound $-177700400$. At $(453,3)$ the values are $(536,534552282,133103268)$ and upper bound $-29704566$. Both contradict nonnegativity. It remains to exclude $c\le2$ using only the observations through lag $363$.
+
+**Three long runs.**
+
+Use the ten backward-offset triples $T=\{0,a,b\}$ with $1\le a<b\le5$. A hit at $i$ means all three positions $i-T$ are occupied. Mark a hit if the preceding six sites have no hit of that type. Two successive marks of a type have forward gap at least $364$. Gaps $1$ through $6$ contradict the definition and gaps $7$ through $363$ align three distinct occupied pairs, exceeding the observed cap of two. If there were four marks, the gaps would be a permutation of $(364,364,365,365)$ or $(364,364,364,366)$. For each type and each gap multiset, count forward pairs between consecutive triples at lags $359$ through $363$. The four triples are disjoint and every counted pair has a different ordered pair of endpoints. For each gap $D$ the pairs have lags $D+u-v$ with $u,v\in T$. In every one of the twenty cases some observed lag has at least three pairs. Thus each type has at most three marks.
+
+Let $L$ count the maximal runs of at least seven ones. Each contributes once, at its seventh one. The oldest bit needed to check a mark is at offset $5+6=11$. Use bit zero for the newest bit in a twelve-bit window $z$. The ten masks are $(7,11,13,19,21,25,35,37,41,49)$, with weights $b=(9,9,9,7,8,7,4,4,4,2)$. Set $a=(-3,6,6,6,4,1,-6,-14,-1)$ and let $g_T(z)$ indicate a mark. Each window is an edge from its eleven-bit prefix to its eleven-bit suffix. Its cost is
+$$
+C(z)=\sum_T b_Tg_T(z)+14[\,z\bmod256=127\,]-z_0\sum_{j=0}^8a_jz_j.
+$$
+Starting with potential zero, replace the potential of each state by the minimum of its current value and the old potential at each incoming edge's prefix plus that edge's cost. Pass 37 is unchanged. The integer check verifies that $C(z)+p(\mathrm{prefix})-p(\mathrm{suffix})$ is nonnegative for all 4096 windows. The potentials telescope on the cyclic word, so
+$$
+224-c=\sum_{j=0}^8a_j A_j\le 3\sum_T b_T+14L=189+14L.
+$$
+In particular $L\ge3$.
+
+**The short-pair budget.**
+
+Select the first seven sites in three distinct runs. Consecutive selected starts have gaps at least eight, since distinct runs have a separating zero. A gap in $[8,363]$ would align seven occupied pairs. A gap $D\in[364,367]$ gives three pairs at $D-4\in[360,363]$. Both violate the cap, so all three gaps are at least $368$.
+
+Call the selected seven-site blocks cores. Remove those blocks and the $r$ occupied sites within outward distance $1$ through $7$ of a core end. Each such site gives a distinct pair at lag $7$ with a core site. Hence $r\le c$. The residual set $S$ has no triple of span at most six. To see this, align the first site of a putative triple with each core start. Its start is at least eight sites in both directions from each core start by the deletion. A distance at most $363$ now gives three aligned pairs, so its two gaps to adjacent core starts must be at least $364$. The two other gaps are at least $368$. Their sum is at least $2\cdot364+2\cdot368=1464>1458$.
+
+For any support $Y$, define the score
+$$
+J(Y)=\sum_{j=1}^9 q'_j A_j(Y)-4|Y|,\qquad q'=(8,8,8,6,4,2,-3,-2,-1),
+$$
+with weights zero beyond lag nine. All positive pairs in $S$ join consecutive sites. Charge half the weight of each to each endpoint. When a site has short adjacent gaps $i,j\le6$, charge the pair across both gaps to that site as well. This pair has lag $i+j\ge7$, and each such pair is charged at most once because the short forward arc has just that one intermediate site. Substitution gives $q'_i+q'_j+2q'_{i+j}\le8$ for these gaps. A site with one short gap receives at most four. The uncharged pair weights are nonpositive, so $J(S)\le0$.
+
+A core has score $120$ and different cores cannot interact at lags at most nine. Core sites and residual sites have separation at least eight, so their interactions are nonpositive. A removed site at outward distance $d\in[1,7]$ from a core end contributes at most
+$$
+p_d=-4+\sum_{j=d}^{d+6}q'_j+\sum_{j=8-d}^{6}q'_j,
+$$
+apart from pairs with other removed sites. The second sum bounds all positive interactions with the residual on that side. The possible values are $(29,21,16,14,16,20,26)$. Two removed sites on different sides have separation at least eight and give no positive contribution. On the same side, direct calculation gives $p_d+p_e+q'_{e-d}\le58$ for $1\le d<e\le7$. There are at most two such sites because $r\le c\le2$. Consequently $J(x)\le360+29c$. Direct substitution gives $J(x)=368+26c>360+29c$. This eliminates $c=0,1,2$.
+
+**Two repeated pairs.** In the weight-$59$ case, mark each four-site pattern $P$ containing offset zero and three other offsets from $1$ through $5$ as for triples. Let $G_P$ count its marks. In mask order $(15,23,27,29,39,43,51,45,53,57)$, use $u=(44,40,38,40,36,36,32,38,36,36)$ and $v=(-23,23,23,21,19,19,-15,-13,-18,-7,-14)$. The two other sites are unrestricted. Drop the run term. Use thirteen bits, with twelve-bit states. Discard a window $z$ if it contains four or more occupied pairs at lag seven, since $A_7=3$ globally. On the remaining $7884$ edges the same iteration stabilizes at pass $33$. The potential minimum is $-186$. The reduced costs range from $0$ to $146$ with $4072$ zeros. Thus
+$$
+425=\sum_{j=0}^{10}v_j A_j\le\sum_P u_P G_P,\qquad \sum_P u_P=376.
+$$
+A mark $(P,i)$ requires all of $i-P$ occupied and no same-type hit at the preceding six sites. Window $z$ goes from $\lfloor z/2\rfloor$ to $z\bmod4096$ at cost $\sum_P u_P g_P(z)-z_0\sum_{j=0}^{10}v_j z_j$, where $g_P$ indicates a mark. If $\sum_P\binom{G_P}{2}\le1$, at most one type has two marks and the rest at most one each. This gives at most $376+44=420$. Thus there are at least two pairs counted as $(P,\{i,j\})$, possibly of the same type. Marking gives circular distance $d\ge7$. Aligning the copies gives $A_d\ge4$, so $d>363$.
+
+**The first missing distances.** Suppose the data agree through lag $452$. To keep track of how much each missing pair can contribute, use the squared norm above with a different integer vector. For $t=\min(i,N-i)$ put $y_0=10^{12}$ and define
+$$
+y_s=\left\lfloor\frac{y_{s-1}(355t)^2}{(113\cdot729)^2(2s)(2s-1)}\right\rfloor\quad(1\le s\le8),
+\qquad T_i=\left\lfloor10^{-6}\sum_{s=0}^8(-1)^s y_s\right\rfloor .
+$$
+Use $h_i=\lfloor 1/2+10^{-6}\sum_k b_k T_{ki\bmod N}\rfloor$ with
+$$
+\begin{aligned}
+(k,b_k)\in\{&(2,10886),(3,8737),(6,3212),(9,1827),(12,1117),\\
+&(15,660),(18,332),(23,116),(28,52)\}.
+\end{aligned}
+$$
+Write $M=\max_{453\le j\le729}R_j=36495190472$ and $D_j=2(M-R_j)$ on that interval, zero at smaller distances. The number $n_j$ of unordered pairs at distance $j$ equals $A_j$ below $729$ and $A_{729}/2$ at $729$. The missing mass is $542$. Subtracting the actual squared norm from its upper bound gives
+$$
+\sum_{j=453}^{729}n_j D_j\le
+59R_0+2\sum_{j=1}^{452} A_jR_j+542M=72155876984.
+$$
+For $e=459,478,487$ the respective minima of $D_j$ over $453\le j\le e$ are $72890705932,37095731962,24300079200$. Thus the cumulative pair counts up to those endpoints, starting at $453$, are at most $0,1,2$. In particular $A_{453}=0$ contradicts the prescribed continuation $A_{453}=3$.
+
+Each same-type pair has separation $d>452$ by the observed cap. For $453\le d\le511$, the two disjoint copies give sixteen distinct cross pairs, all at forward lags below $729$. The minimum of $\sum_{a,b\in P}D_{d+a-b}$ over these $59$ distances and ten shapes is $75165198900$, already above the available bound. Thus $d\ge512$. Three marks of one type would require $3\cdot512>1458$ sites around the circle. Hence at least two types repeat.
+
+**A drop in the mismatch rate.** Set $L=364$ for the original observations, or $L=512$ under agreement through $452$ by the spacing bound. In both cases
+$$
+\sum_{j=L}^{728}(A_j-3)_+\ge2.
+$$
+For $d<729$ orient each mark pair along its shorter arc. Its four starting sites belong to $I_d=\{i:x_ix_{i+d}=1\}$. They determine the mark and its type uniquely because the quartet has a unique endpoint with the other three sites at most five steps behind. If the displayed sum were at most one, at most one ordinary pair could occur, using all four sites at the unique lag with $A_d=4$.
+
+At least one pair must therefore be antipodal. Such a pair projects to four sites modulo $729$, each with both lifts occupied. For each projected pair $r,r+f$ with $1\le f\le5$, both lifts of $r+f$ are starts in $I_{729-f}$. A start and $f$ recover the projected pair. The six internal pairs of the quartet use at most five distances, so some $I_{729-f}$ contains two antipodal pairs. Under the assumed bound these would exhaust its four sites, which cannot fit a short quartet. Both mark pairs must therefore be antipodal. Their projections are distinct since each projected quartet recovers its short-arc endpoint and type, hence both marks. Distinct quartets share at most three sites. Together they have at least $12-3=9$ distinct internal pairs. Yet $\sum_{f=1}^5\lfloor A_{729-f}/2\rfloor\le6$, a contradiction.
+
+**Fifteen lags above the plateau.** Use only the data through $363$. Put $I=\{364,\ldots,487\}$ and $H=\sum_{j\in I}(3-A_j)_+$. Set $N=1458$. For the $59$ occupied sites take the corresponding $1458$th roots of unity $z_s$. A common rotation makes $S_1$ real and nonnegative, where
+$$
+S_k=\sum_s z_s^k,\qquad f_k=|S_k|,\qquad P_k=f_k^2=\sum_{j=0}^{N-1}A_j\cos(2\pi jk/N).
+$$
+The powers $P_k$ eliminate the phases. To bound $H$ we will also use the fact that the first and fourth moments come from the same sites.
+
+Each row below gives $\sum_k W_kP_k\ge-B$ under the indicated condition. Omitted weights are zero. The last column measures the margin over $42$ units of deficit.
+
+| Condition | $(k,W_k)$ | $B$ | $t/10^6$ | $G-42t$ |
+|---|---|---:|---:|---:|
+| $f_1\le32$ | $(1,-6),(3,1)$ | $6144$ | $9$ | $29411612$ |
+| $f_1\ge33$ | $(1,33),(2,53),(3,16),(5,5),(8,3),(11,1)$ | $-35937$ | $102$ | $632723210$ |
+| $f_4\le22$ | $(2,18),(4,-7),(8,1)$ | $3388$ | $71$ | $77806940$ |
+| $f_4\ge24$ | $(2,25),(3,35),(4,26),(5,9)$ | $-14976$ | $6$ | $41522660$ |
+| Remaining case | $(1,-601),(2,9300),(3,1950),(4,-614),(5,2016),(6,260),(7,9),(8,965),(9,27),(10,1),(11,346),(14,72),(23,2),(36,1)$ | $769933$ | $31030$ | $4392093680$ |
+
+The first four bounds follow immediately from the indicated amplitude and $P_k\ge0$. In the remaining case $32<f_1<33$ and $22<f_4<24$. Set $\eta=\overline{S_4}/f_4$, $u=\Re\eta$, and $a=(9,-1,-46,100,-109,48)$. Summing half the squared modulus of $\sum_{i=0}^5a_i(z^i+\eta z^{11-i})$ over the occupied sites gives
+$$
+0\le59\sum_i a_i^2+\sum_{k=1}^{11}\Re((p_k+\eta q_k)S_k),\qquad
+p_k=2\sum_i a_i a_{i+k},\quad q_k=\sum_{i+j=11-k}a_i a_j
+$$
+with zero extension. The terms at $1,4$ are $(p_1+u q_1)f_1$ and $(u p_4+q_4)f_4$. In particular $p_7=0$ and $q_7=2a_0a_4+2a_1a_3+a_2^2=-46$. At each other index $k\in K=\{2,3,5,6,7,8,9,10,11\}$, completing the square gives
+$$
+\Re((p_k+\eta q_k)S_k)\le W_kP_k+\frac{p_k^2+q_k^2+2u p_k q_k}{4W_k}.
+$$
+The resulting upper bound is affine in $u$. Since $q_1>0$ and $p_4<0$, its slope is at least
+$$
+32q_1+24p_4+\sum_{k\in K}\frac{p_kq_k}{2W_k}=\frac{67363867}{13650}>0.
+$$
+We may therefore use $u=1$. For $l\le f\le r$, $(f-l)(f-r)\le0$ gives $f\ge(f^2+lr)/(l+r)$. The coefficients of $f_1,f_4$ are negative. Apply this bound on the two indicated intervals, with
+$$
+h_1=(p_1+q_1)/65=-39086/65,\qquad h_4=(p_4+q_4)/46=-14137/23.
+$$
+Both $h_i\le W_i$. The constant term is
+$$
+59\sum_i a_i^2+32\cdot33h_1+22\cdot24h_4+\sum_{k\in K}\frac{(p_k+q_k)^2}{4W_k}
+=\frac{9007008150776127143}{11698443829800}<769933.
+$$
+Increasing the two coefficients to $W_1,W_4$ and adding the nonnegative terms at $14,23,36$ proves the last row.
+
+To reproduce the margins, use the table $T$ above, with $|T_i-10^6\cos(2\pi i/N)|<2$ as verified in the linked replay. In fact the angle error is below $3\cdot10^{-7}$ and the Taylor error is below $(355/113)^{18}/18!<1.4\cdot10^{-7}$. Before the final floor, the internal floors contribute at most $10^{-12}\sum_{k=0}^7(8-k)5^k<1.3\cdot10^{-7}$ since each multiplier is below five. Set
+$$
+r_j=2\sum_k W_kT_{kj\bmod N},\quad M=\max_{364\le j\le729}r_j,\quad D_j=M-r_j,\quad
+C=59r_0/2+\sum_{j=1}^{363}A_j r_j .
+$$
+The unobserved unordered counts $n_j=A_j$ for $364\le j<729$ and $n_{729}=A_{729}/2$ sum to $538$. Since $\sum_j A_j=59^2$, the scaled error is bounded by $E=6962\sum_k|W_k|$. Hence
+$$
+\sum_{j=364}^{729}n_jD_j\le C+538M+10^6B+E.
+$$
+On $I$, $A_jD_j\ge3\min(D_j,t)-t(3-A_j)_+$. All other charges are nonnegative. Thus
+$$
+tH\ge G=3\sum_{j\in I}\min(D_j,t)-C-538M-10^6B-E>42t.
+$$
+Integrality gives $H\ge43$. Each unit adds $1/729$ to the excess mismatch and each lag contributes at most three units. At least fifteen lags rise above the plateau. If exactly $15$ rise, their overlaps sum to $45-H\le2$, so at least $13$ of those lags have zero overlap.
+
+**What the common support adds.** Here is a control array with $H=39$. Keep the data through $363$. Use three on $I$ except for zeros at $364$ through $368$ and $399$ through $406$. For $488\le j\le729$ set
+$$
+\begin{aligned}
+a_j={}&2[584\le j\le621]+[j=622]-[j=594]+[j=602]\\
+&+3[664\le j\le696]+2[j=680]-2[j=688]+2[j=697]+[703\le j\le729]+[j=729].
+\end{aligned}
+$$
+Reflect the entries. The total is $59^2$ and the minimum scaled cosine transform is $366644$ at $k=8$, above the error bound $6962$. The fold modulo $18$ is the cyclic autocorrelation of $(4,5,2,2,2,5,4,6,4,6,5,2,4,2,1,2,1,2)$. Even the ten sites $\{0,1,2,3,5\}$ and their translates by $680$ taken together fit all lag and residue capacities. They include two repeated marked quartets with offsets $\{0,1,2,3\}$ and $\{0,2,3,5\}$ when all other sites are empty. Shifting either quartet back by one to six steps always leaves that set. The array passes these tests, yet the bound $H\ge43$ rules out any common binary support. This comparison tests partial placements only. The full observations through $363$ still leave the existence question open.
+
+The distinction between overlap data and a common binary support matters here. The linked proof and integer replay specify the full array and certify a scaled spectral error below $6962$. They give a symmetric nonnegative integral completion through lag $452$ of total mass $59^2$. Its circulant matrix is positive definite, and folding its entries modulo $18$ gives the cyclic autocorrelation of $(0,0,3,2,4,1,3,5,5,3,4,4,4,4,6,4,3,4)$. Yet it has no overlap above three at any circular distance at least seven. It therefore fails the forced repetition. This example leaves the existence of other completions by binary words open.
+
+Write $a_i$ for the entries of this array. Move one unit from lag $547$ to $551$ and reflect the edit. Folding is unchanged since $551\equiv-547\pmod{18}$. For $S_k=\sum_{i=0}^{1457}a_i T_{ki\bmod N}$, the minimum becomes $97140$ at $k=2$. The entries from $547$ to $555$ are now $(1,3,2,2,4,2,2,2,3)$. They accommodate the cross counts $(1,1,2,2,4,2,2,1,1)$ of $\{2,3,4,6\}$ and its translate by $551$. The eight sites also fit the short pair counts and residue capacities. Yet the entire sum of positive overlap excesses from $512$ to $728$ is one. A single repeated shape can fit the array while two forced repetitions rule it out.
+
+**Can two shapes share one support?** Start again with the first array. Move one unit each from $537$ and $561$ to $555$, and one from $562$ to $554$, reflecting all changes. The fold is unchanged, and the least scaled score is $98008$ at $k=2$. Only the proposed entry $a_{555}=5$ exceeds three on $7$ through $728$, giving excess exactly two. Each of $\{6,7,8,11\}$ and $\{6,9,10,11\}$ separately fits with its translate by $555$, both in lag counts and in residue capacities. But $a_{729}=2$ rules out an antipodal mark pair, which needs eight starts. Both forced pairs must use four starts in $I_{555}$. Their distinct quartets exhaust its five sites. They share a site, so unwrap within five steps on either side of it. Each pair of starts $u<v$ supplies a distinct occupied pair $(u,v+555)$. Thus $\sum_{j=556}^{565}A_j\ge10$, whereas $(a_{556},\ldots,a_{565})=(2,1,1,1,1,0,0,1,1,0)$ sums to eight. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/1dd53e100e7c27ed1244f053b8f7e0ff3d548cf1/experiments/omega-waist-lag-453/README.md)
+:::
+
+On a cycle the two directions of a bit change occur equally often. For any realizing length $L'$ the first lag therefore requires $16L'/729$ to be an integer, so $729\mid L'$. A length-$729$ word could be repeated twice without changing its mismatch rates, which excludes it by [@thm-waist-lag-453]. Every realizing period through lag $453$ is therefore at least $2187$. The shortest period for the original $363$-lag window remains open.
+
+## Twenty-three more lags test the triple period {#sec-waist-triple-period}
+
+Count how often the less frequent endpoint appears in one turn of the clock. If a $2187$-tick clock matches through lag $724$, this count must be $88$. The next $23$ observations must then include a mismatch above the plateau. The signs of the departures also constrain the endpoint count.
+
+::: {.theorem #thm-waist-triple-period title="The triple clock is excluded at lag 747" status="written-proof" proof="pf-waist-triple-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4460"}
+Let a cyclic binary word of length $N=2187$ agree through lag $363$ with the target $q_j^\star=2(14\min(j,1)+2\min(j,7))/729$. Agreement through $s$ means $q_j=q_j^\star$ for all $0\le j\le s$. Write $x_i$ for the bits, taking the rarer symbol as one. Then $q_j=2(w-A_j)/N$. Put $c=w-84$ and $H_{s,m}=\sum_{j=s+1}^m(c-A_j)_+$. The following table gives necessary weights under agreement through $s$. At the tested weight, at least the displayed number of lags in $s<j\le m$ have $q_j>56/729$, and their summed excess is at least $2H_{\min}/2187$, where $H_{\min}$ is the indicated lower bound on $H_{s,m}$.
+
+| $s$ | Necessary $w$ | $m$ | Tested $w$ | $H_{\min}$ | At least this many rises |
+|---:|---:|---:|---:|---:|---:|
+| 363 | 87–92 | 453 | 91 | 13 | 2 |
+| 363 | 87–92 | 453 | 92 | 232 | 29 |
+| 453 | 87–90 | 724 | 89 | 203 | 41 |
+| 453 | 87–90 | 724 | 90 | 598 | 100 |
+| 724 | 88 | 747 | 88 | 2 | 1 |
+
+For $w=87$ agreement through $723$ forces $A_{724}\ge4$, so the mismatch there falls below the plateau. Agreement through $724$ forces $w=88$ and a summed positive excess of at least $4/2187$ at $725$ through $747$. If there is agreement through $746$, then $q_{747}\ge172/2187$. For any length $L$, agreement through $747$ implies $L\ge2916$.
+:::
+
+::: {.proof #pf-waist-triple-period}
+**From the clock to a count.** For the prescribed fractions, $w-A_j=42+6\min(j,7)$ at each observed positive lag. Thus $0\le c=A_7\le1009$ and $A_j=c+6(7-j)_+$ at the observed positive lags. At a lag on the target plateau, each unit lost from the level $c$ raises the mismatch by $2/N$. With a uniformly sampled phase the edge deficit scales this excess by a fixed factor. The period inference from deficits requires that factor to be positive.
+
+**Two end counts.** For agreement to $m\ge363$ count the ones at sites $i,\ldots,i+m$ with both end bits counted twice. Write $Q=m+3$ for the total coefficient and $Y_i$ for the weighted count. Subtracting the constant $c$ from each overlap leaves $84$ at zero and $6(7-j)_+$ on either side. The plain window contributes $336(m+1)-672$ to the residual square sum. Each endpoint row sums to $210$, and the mutual residual there vanishes. Adding $4\cdot210+2\cdot84$ gives
+$$
+\sum_iY_i=wQ,\qquad\sum_i Y_i^2=cQ^2+336(Q-1).
+$$
+For $m=363$, $\sum_i(Y_i-14)(Y_i-15)$ increases with $c$ and equals $-62982$ at $c=2$. Integer counts force $c\ge3$.
+
+**A forced dip for weight 87.** Suppose $c=3$ and the data agree through $723$. Write $d=A_{724}-3$ and assume $d\le0$. Track both ends of a moving window using
+$$
+e_i=29-\sum_{j=0}^{724}x_{i+j},\quad a_j=x_{i+j},\quad b_j=x_{i+725+j}\quad(0\le j\le5).
+$$
+The plain count gives $\sum_i e_i=348$, $\sum_i e_i^2=720+2d$, since the longest lag appears once in each direction. Thus $\sum_i e_i(e_i-1)\le372$. Each term is nonnegative, so $-18\le e_i\le19$.
+
+Encode the blocks $a,b$ as $X,Y$ with the earliest bit least significant. Use the zero-indexed array $G$ in the [integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/4fd26d28dcf699d5ce51df39197d52f0d448e80d/experiments/omega-waist-triple-period/replay.rs). The following local score $F$ cancels the two unobserved overlaps when summed around the clock.
+$$
+\begin{aligned}
+F={}&G[X]-G[Y]-1504b_0-82a_0a_1+74b_0b_2+430b_0b_3+342b_0b_4+540a_0a_5\\
+&+b_0(-2010a_1-2180a_2-1428a_3-636a_4-656a_5)\\
+&+1276a_0b_0-768a_0b_1+e_i(-59-182a_0+2044b_0-768b_1-38a_4+178a_5).
+\end{aligned}
+$$
+Write $\Sigma$ for summation over $i$. The $G$ contributions cancel by translation. The products $b_0a_j$ sum to $A_{725-j}$ for $j=1,\ldots,5$. Within the window $(\Sigma e_i a_0,\Sigma e_i a_4,\Sigma e_i a_5)=(138-d,30,18)$. Outside it the two combinations for $r=0,1$ give
+$$
+\Sigma\left(e_i b_r+a_0\sum_{j=0}^r b_j\right)
+=29\cdot87-\sum_{j=r+1}^{724}A_j .
+$$
+Multiplying these two values $225-d,264-d$ by $2044,-768$ accounts for both cross terms. Hence $\Sigma F=88122-3104d$ and
+$$
+\Sigma(119 e_i^2-F)=-2442+3342d<0.
+$$
+
+To verify the opposite sign, draw one edge for each $(e,X,Y)$ with $-18\le e,e'=e+a_0-b_0\le19$ and $0\le X,Y<64$. Its cost is $119e^2-F$, and its endpoints are
+$$
+(e,X\bmod32,Y\bmod32)\longrightarrow(e',\lfloor X/2\rfloor,\lfloor Y/2\rfloor).
+$$
+A one-step slide gives this update, so the word gives a closed walk. Start all $38912$ potentials at zero. For $27$ synchronous passes replace each value by the minimum of its old value and the old predecessor values plus the respective incoming costs. On all $153600$ edges, cost plus initial potential minus terminal potential is nonnegative, with $15715$ equalities. These are finite integer checks with the displayed score. The potentials telescope, contradicting the negative sum.
+
+**The cost of leaving the plateau.** For $363\le m\le747$, reflection and $\sum_jA_j=w^2$ give the predicted tail mass under agreement through $m$,
+$$
+U_m=2\sum_{j=m+1}^{1093}A_j=6720-(2m-167)c+c^2.
+$$
+By subadditivity of $w-A_j$, four steps of at most $363$ give $A_j\ge(c-252)_+$ through $1093$. The requirement $U_{363}\ge1460(c-252)_+$ fails on $13\le c\le1009$. Among $c\le12$, nonnegativity of $U_m$ gives $c\le9$ at $453$ and $c\le5$ at $724$.
+
+Recompute the cosine table of the doubled-period proof with $d=\min(j,N-j)$ for $0\le j<N$, replacing the numerator factor $355t$ by $710d$ and $113\cdot729$ by $113N$. Write $T_j$ for the resulting integer. The same error bound applies since the angle stays in $[0,355/113]$. With positive weights $b_k$, let $h_j=\sum_k b_kT_{kj\bmod N}$ and put
+$$
+M=\max_{m<j\le1093}h_j,\qquad
+B_m(c)=wh_0+2\sum_{j=1}^m h_j(c+6(7-j)_+)+M U_m+2w^2\sum_k b_k .
+$$
+With exact cosines the weighted transform of $A$ is a nonnegative sum of squared moduli. The scaled error is bounded by $2w^2\sum b_k$. Charging the remaining mass at the maximum gives $0\le B_m(c)$ under agreement through $m$. The first three rows violate this for every listed $c$. The last column gives the budget at the left endpoint of each row.
+
+| Observation endpoint $m$ | $c$ excluded | Frequencies $k$ in order | $B_m$ at the left endpoint |
+|---:|---:|---|---:|
+| 363 | 9–12 | $3,4,5,6$ | $-75081860826$ |
+| 453 | 7–9 | $3,4,5$ | $-197861312542$ |
+| 724 | 5 | $2$ | $-808225036$ |
+| 747 | 4 | $2,5,8,11,14,17,22,27,32,37,40$ | $-2090092223320$ |
+
+The corresponding weights follow the frequency order of each row.
+$$
+\begin{aligned}
+b^{(363)}&=(2529,3624,1888,1959),\\
+b^{(453)}&=(5101,2585,2314),\\
+b^{(724)}&=(1),\\
+b^{(747)}&=(521953,239455,130752,67263,29264,\\
+&\hspace{2em}8878,1507,502,225,136,66).
+\end{aligned}
+$$
+Agreement through $724$ thus forces $c=4$. The final row excludes this last value at $747$.
+
+To quantify the discrepancy, assume only agreement through $s$. In the actual tail mass replace $U_m$ by $U_m+2\sum_{j=s+1}^m(c-A_j)$. Restoring the observed part of the transform gives
+$$
+0\le B_m(c)+\sum_{j=s+1}^m2(M-h_j)(c-A_j).
+$$
+Each of these prices $2(M-h_j)$ is positive in the five tests of the first table. Repeat each price $c$ times and sort the combined list in decreasing order. Discarding the negative contributions can only increase the bound. The sum of the first $H_{s,m}$ prices must cover $-B_m(c)$ because one lag supplies at most $c$ deficit units. The shortest prefix reaching that gap has the length in the fifth column. Dividing by $c$ and rounding up gives the sixth column. For $725,\ldots,747$ even the largest price $1821879991570$ falls short of $2090092223320$. Two units require a mismatch of at least $2(88-2)/2187$ if only lag $747$ is left. [Proof and integer certificates](https://github.com/the-omega-institute/trureturing-experiments/blob/4fd26d28dcf699d5ce51df39197d52f0d448e80d/experiments/omega-waist-triple-period/README.md)
+:::
+
+**What to measure after lag 363.** Suppose the length is $2187$ and only the first $363$ lags are fixed. At weight $87$ some mismatch must fall below the plateau by lag $724$. Otherwise $d_j=A_j-3\le0$ throughout $364\le j\le724$. In the moving window the sum of $e_i(e_i-1)$ now equals $372+2\sum_{j=364}^{724}(725-j)d_j$, so the same graph applies. Expanding the score above gives
+$$
+\sum_i(119e_i^2-F)=-2442+\sum_{j=364}^{724}\lambda_jd_j .
+$$
+Here the square contributes $238(725-j)$ and the linear window terms contribute $-182-38+178+2044-768=1234$ through $719$. For $720,\ldots,724$ the five coefficients $\lambda_j$ including the block products are $2902,2682,3236,3750,3342$. All coefficients are positive, so the cost is negative, contradicting the graph.
+
+At every other remaining weight there must be a rise by $747$. For $91,92$ use the first two tests. For $89,90$ the prices at $m=724$ stay positive back to $364$, with minimum $2995012$. For $88$ the prices at $m=747$ on $364,\ldots,747$ range from $1103143671078$ to $2357771394808$. A single unit can cover $2090092223320$ only at lags $634$ through $710$, as one checks by comparing the same integer prices with this gap. Even the largest price minus the smallest falls short. Hence a single unit of positive excess would force exact agreement at all other lags from $364$ through $747$. Agreement through $710$ already forces at least two units through $747$, though they need not both occur after $724$.
+
+On a fixed edge with uniform phase and positive unequal-endpoint deficit $\Delta$, agreement through $724$ at length $2187$ makes the sum of positive excesses of the mean deficit over $56\Delta/729$ on the next $23$ observations at least $4\Delta/2187$.
+
+For any length $L$ matching through $747$, the number of changes from zero to one at lag one is $16L/729$. Hence $729\mid L$. Length $729$ fails at lag $729$, where its mismatch is zero. The doubled-period test [@thm-waist-lag-453] excludes $1458$ and [@thm-waist-triple-period] excludes $2187$, giving $L\ge2916$. These bounds leave open the first excluding lag at triple length and the least period through lag $363$.
+
+**What a candidate at lag 746 would predict.** If the length is $2187$ and agreement lasts through $746$, retaining the actual tail overlaps under the same spectral ceiling gives $\sum_{j=747}^{768}A_j\le3$. Each of the next $22$ mismatch fractions is at least $170/2187$ and at least $19$ attain $176/2187$. With nine positive frequencies one can also bracket the points shifted by $\pm746$ between consecutive minority sites, charging repeated pairs to their incident gaps. This requires at least one gap of length $117$ or more, hence a run of at least $116$ majority ticks. Both restrictions are necessary for the same word. [Exact tail and gap calculations](https://github.com/the-omega-institute/trureturing-experiments/blob/4ba7265fa1bdd92817de7cad7b387508bc853660/experiments/omega-waist-triple-period/README.md#what-the-last-surviving-prefix-would-look-like)
+
+## A two-reading test when the period is unknown {#sec-waist-terminal-probes}
+
+How much can two more readings tell us when we do not know the length? Fix a single cyclic binary word of length $L\ge1$, a uniformly sampled phase and one gate edge for all observations. The target $q_j^\star=2(14\min(j,1)+2\min(j,7))/729$ is constant at $56/729$ from lag seven on.
+
+::: {.theorem #thm-waist-two-reading-period title="An overlap budget for the last two lags" status="written-proof" proof="pf-waist-two-reading-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4464"}
+Suppose $L<3645$. If $q_j=q_j^\star$ through $1044$, then $L=2916$. Labeling the minority bit one gives $w=117$ and
+$$
+A_{1045}+A_{1046}\le6,\qquad
+\frac{q_{1045}+q_{1046}}2\ge\frac{228}{2916}.
+$$
+The target is $224/2916$. If either reading agrees, the other is at least $232/2916$. Consequently, for any $L\ge1$, agreement through $1046$ forces $L\ge3645$.
+:::
+
+::: {.proof #pf-waist-two-reading-period}
+**A 729-site count.** Since $16L/729$ counts changes in one direction at lag one, $L=729r$. The case $r=1$ fails at lag $729$. Take $2\le r\le4$ and $w=28r+c\le L/2$. Substitution in $q_j=2(w-A_j)/L$ gives $c=A_7\ge0$ and $A_j=c+2r(7-j)_+$ for $1\le j\le1044$.
+
+Let $Z_i$ count the ones in the $729$ consecutive sites starting at $i$. Over all phases we have
+$$
+\sum_i Z_i=729w,\qquad
+\sum_i Z_i^2=729^2c+112r\cdot729-224r .
+$$
+After removing the constant overlap $c$, the diagonal contributes $28r\cdot729$ and the six short distances contribute $4r\sum_{j=1}^6(729-j)(7-j)$. Centering at $29$ gives
+$$
+0\le\sum_i(Z_i-29)^2=729(729-58)(c-r)-224r .
+$$
+Thus $c\ge r+1$. For $s=\min(1044,\lfloor(L-1)/2\rfloor)$ the remaining ordered mass is
+$$
+R=w(w-1)-84r-2sc\ge0 .
+$$
+For even $L$ this includes the diameter once. The convex quadratic in $c$ gives $(-1114,-449344)$ and $(-948,-913488)$ at the endpoints of $[r+1,\lfloor L/2\rfloor-28r]$ for $r=2,3$, respectively. For $r=4$ the values at $7$ and $1346$ are $-910,-686478$. Only length $2916$ with $c=5,6$ remains.
+
+**One budget for both prices.** Use the doubled-period table with the numerator $710d$ and denominator $113L$ at distance $d=\min(j,L-j)$ after reduction. Its cosine error is still below two scaled units since the angle stays at most $355/113$. Set $h_j=\sum_k b_k T_{kj\bmod L}$ using the following frequency and weight pairs.
+$$
+\begin{aligned}
+&(2,11030),(5,4850),(8,2381),(11,920),(16,360),\\
+&(19,275),(22,120),(27,40),(30,20),(35,5).
+\end{aligned}
+$$
+As in [@thm-waist-triple-period], the exact transform against $A$ is a positive weighted sum of squared moduli. The rounding allowance is $2w^2\sum_k b_k=40002w^2$. Put $M=\max_{1047\le j\le1458} h_j$ and $D_j=2(M-h_j)$. Bounding the tail by $MR$ and charging lags $1045,1046$ at their actual values gives
+$$
+D_{1045}A_{1045}+D_{1046}A_{1046}
+\le wh_0+2\sum_{j=1}^{1044}h_j(c+8(7-j)_+)+MR+40002w^2 .
+$$
+The diameter occurs once in $R$, while each reserved lag occurs with its reflection. The peak is $7824721330$ at $1200$, and the two prices in order are $12533984410,12204748480$. For $c=6$ the right side is $-20571756388980$, impossible. For $c=5$ the budget $84988387302$ falls short of seven units at the cheaper price by $444852058$. If one overlap is five the other is at most one. Translate back using $q_j=2(117-A_j)/2916$. [Proof and integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/08c1d9d6a12be02db12d08cf3eda620fe3e407ee/experiments/omega-waist-triple-period/README.md#two-more-measurements-with-unknown-period)
+:::
+
+**A finite-precision readout.** Write $e_j=|q_j-q_j^\star|$. For any $L\ge1$ the following tolerances still force $L\ge3645$.
+$$
+\max(e_6,e_7)<\frac{28}{729\cdot3281},\qquad
+\max_{1\le j\le1044}e_j<\frac1{1458},\qquad
+\max(e_{1045},e_{1046})<\frac1{729}.
+$$
+Indeed, suppose $L\le3644$. Each $C_j=Lq_j/2$ is integral. Set $a=729C_6-26L$ and $b=729C_7-28L$. Both have absolute value below $14L/3281<16$. Then $13b-14a$ is divisible by $729$ and has magnitude below $432$, hence vanishes. Write $a=13d$, $b=14d$. The bound $|b|<16$ gives $|d|\le1$. Subtraction gives $d\equiv-2L\pmod{729}$. For $|d|=1$ we would have $L>3281$, yet $6564\le2L\le7288$ contains no integer congruent to $\pm1$ modulo $729$. Thus $d=0$ and $729\mid L$.
+
+Every error is now a multiple of $2/L\ge1/1458$, giving exact agreement through $1044$. By [@thm-waist-two-reading-period] $\max(e_{1045},e_{1046})\ge1/729$. For a fixed edge with positive deficit $\Delta$ between unlike endpoints, multiply all tolerances by $\Delta$ to test mean deficits. They bound the total error relative to uniform phase.
+
+The strict first threshold matters even for the divisibility step using just lags $6,7$. Concatenate nine copies of $1^7 0^7$, then $63$ copies of $1 0^7$, then $2651$ zeros. At length $3281$ the separated runs give $C_6=117,C_7=126$ and $e_6=26/(729\cdot3281),e_7=28/(729\cdot3281)$, yet $729\nmid3281$. This example tests only the two early lags. Whether the full $1044$-lag prefix is realizable at length $2916$ remains open.
+
+## Fewer observations with an antipodal reading {#sec-waist-antipodal-readout}
+
+Keep one uniformly phased binary cycle on the same fixed legal edge and the target $q_j^\star$ above. Consecutive observations through lag $809$ and one later observation suffice for the same period bound.
+
+::: {.theorem #thm-waist-antipodal-period title="The antipodal reading after lag 809" status="written-proof" proof="pf-waist-antipodal-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4466"}
+If $L<3645$ and the fractions match through lag $809$, then $L=2916$, the minority weight is $117$, and $|q_{1458}-56/729|\ge1/1458$. Consequently, matching at lags $1,\ldots,809$ and $1458$ requires $L\ge3645$. The same conclusion holds if
+$$
+\max(e_6,e_7)<\frac{28}{729\cdot3281},\qquad
+\max_{1\le j\le809}e_j<\frac1{1458},\qquad
+e_{1458}<\frac1{1458}.
+$$
+:::
+
+::: {.proof #pf-waist-antipodal-period}
+For a short candidate the 729-site centered count from [@thm-waist-two-reading-period] again gives $L=729r$ and $c\ge r+1$ with $w=28r+c$. Lag $729$ excludes $r=1$. With $s=\min(809,\lfloor(L-1)/2\rfloor)$, the unobserved ordered mass $w(w-1)-84r-2sc$ must be nonnegative. Checking the integer range through $\lfloor L/2\rfloor$ leaves $(r,c)=(3,4),(4,5),(4,6),(4,7),(4,8)$. The lag-$747$ test [@thm-waist-triple-period] excludes $(3,4)$.
+
+At $L=2916$ the cosine table used in [@thm-waist-two-reading-period] gives $h_j$ with the following positive frequency weights.
+$$
+\begin{aligned}
+&(2,368597),(3,278750),(6,142964),(7,113322),(10,48549),(11,33679),\\
+&(14,5286),(17,2496),(20,3222),(21,2540),(24,435),(27,161).
+\end{aligned}
+$$
+The peak $M=\max_{810\le j\le1458}h_j$ is $138212519422$. Bound the tail by $MR$ for $R=w(w-1)-336-1618c$, counting the diameter once. Fourier positivity and the table error bound require
+$$
+0\le wh_0+2\sum_{j=1}^{809} h_j\big(c+8(7-j)_+\big)+MR+2w^2\sum_k b_k.
+$$
+The right sides for $c=6,7,8$ are $-308209081504,-352665282217360,-704745926314368$. The remaining case $c=5$ has $w=117$. The shift by $1458$ is a fixed-point-free involution, so $A_{1458}$ is even. The target would require $A_{1458}=5$. Thus the error in $2(w-A_{1458})/2916$ is at least $1/1458$.
+
+For noisy measurements the strict bounds at lags $6,7$ force $729\mid L$ by the divisibility argument above. The $2/L$ grid then gives exact agreement through $809$, so the antipodal tolerance is impossible for a short length. Multiply all tolerances by $\Delta>0$ when reading the mean deficit on the fixed edge. [Integer certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#fewer-observations-with-an-antipodal-reading)
+:::
+
+This uses $810$ positive-lag observations, $236$ fewer than a full prefix through $1046$, and requires waiting for lag $1458$. The distinction matters because positive Fourier spectrum alone leaves the dense prefix through $1045$ feasible. A symmetric rational overlap array with diagonal $117$, sum $117^2$, even diameter $2$ and cyclic triangle inequalities has every required entry through $1045$ and a strictly positive spectrum. Its even and odd lag sums match the occupancies $(59,58)$ modulo two. Its nonintegral tail provides a concrete limit of the relaxation. The existence of a binary word through $1045$ remains open. [Exact rational array and verification](https://github.com/the-omega-institute/trureturing-experiments/blob/ea029e06a57b95baa16c6626a1d0e66478a70894/experiments/omega-waist-triple-period/README.md#what-the-fourier-test-leaves-possible-at-lag-1045)
+
+## Recovering the same clock from retained ticks {#sec-waist-retained-period}
+
+On a fixed reversible edge, retain the endpoint label at each integer tick and distinguish erased labels from known waits. The question is whether the record has a periodic completion with some period at most $B$. Its periods need not be least periods.
+
+::: {.theorem #thm-waist-retained-period title="Sharp retained-tick requirement" status="written-proof" proof="pf-waist-retained-period" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4468"}
+Let $B\ge2$. With at most $e$ mislabeled bits and $s$ known erasures, the least number of consecutive ticks that always distinguishes all lag-mismatch profiles of compatible short completions is
+$$
+T^\star(B,e,s)=
+\begin{cases}
+2B-2,& e=s=0,\\
+(2e+s+1)B,& e+s>0.
+\end{cases}
+$$
+The lower bound holds for any fixed selection of tick addresses. At this threshold a consecutive record admits at most one endpoint sequence in the bounded class. At $B=3644$, the clean, single-erasure and single-mislabel thresholds are $7286$, $7288$ and $10932$.
+:::
+
+::: {.proof #pf-waist-retained-period}
+Let two completions have periods $p\ge q$ and $g=\gcd(p,q)$. They agree everywhere if they share a clean block of length $p+q-g$. Indeed for $p>q$ its first $p-g$ entries have periods $q,p-q$. Induction makes that prefix $g$-periodic. Its length is at least $q$, and shifting back by $q$ fills the rest while preserving $g$-periodicity. The block contains a full period of each completion. If $p=q$, one full period suffices. This is the same Fine–Wilf argument used for [the mirror clock](ch03-s04-mirror-clock-resolution.md).
+
+For each first residue $i<p$, a block of $kp$ comparisons pairs its label with the second labels at $i,i+p,\ldots,i+(k-1)p$ modulo $q$. For $k\ge2$ it suffices to handle $k=2,3$, because such blocks can be joined from any starting tick. If the second labels are constant on each translation orbit, any first residue that disagrees contributes $k$ discrepancies. Otherwise pick a nonconstant orbit. With two comparisons, its starts at the two different changes of label yield two discrepancies. With three comparisons and an orbit of size at least three, two changed edges belong to at least three distinct length-three blocks. If the orbit has size two, the two starts give two discrepancies and there is at least one extra start from $q,\ldots,p-1$ on that orbit, since $g$ divides the positive difference $p-q$. Thus distinct completions have at least $k$ discrepancies on $kp$ ticks.
+
+Compatibility with the same record allows at most $2e+s$ disagreements. For the damaged lower bound use the zero word and a single marked residue in period $B$. With fewer than $(2e+s+1)B$ readings some residue is read at most $2e+s$ times. Erase up to $s$ of those positions and distribute the rest of the disagreements between the two candidates within their flip budgets. In the clean case, for periods $B,B-1$ join the two residue classes addressed by each measurement. With fewer than $2B-2$ edges the graph is disconnected. Color a component so at least one residue set has both labels. The two words then agree on the measured ticks. If their whole lag profiles agreed, they would both have periods $B$ and $B-1$, hence would both be constant. The witness for consecutive ticks one below the threshold is a single mark at residue $B-2$ in both periods. [Full derivation and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#sharp-recovery-from-a-retained-endpoint-record)
+:::
+
+If the two early readings of the same word already force $729\mid L$, the only short candidate periods are $729,1458,2187,2916$. The clean requirement falls to $4374$, the maximum of $p+q-\gcd(p,q)$ over this set. The damaged threshold is $(2e+s+1)2916$. For the clean lower bound, on periods $2916,2187$ mark tick $2186$ once in each period. The records agree for $4373$ ticks, although their lag-one fractions differ. The noisy lower bound again uses one marked residue at the largest period.
+
+A complete tick-indexed move/wait record on this edge also suffices in the clean case. Its bits $u_t=x_t\oplus x_{t+1}$ recover the labels up to a global complement, which preserves all mismatches. The clean threshold is then $2B-3$ successive move/wait slots. Under the declared period bound, the compatible sequence supplies all conditional mismatch means by counting a period. If a record has no short completion, it excludes that bounded class under the declared label-error budget. At any lag, two independent phases from that same completion yield a target-centered product with expectation equal to the squared conditional mean error. This statistic uses the identity of the retained word across the pair.
+
+The identity matters quantitatively. A law that draws a new word for each history can match the dense schedule with common length $1053$ and the sparse schedule with common length $816$. More generally the shortest common length for matching the consecutive prefix through $m\ge7$ in this model is $m+7$. Two independent phases on the same drawn word retain the between-word variance, whereas drawing the word independently for each phase loses it. [Common-length construction](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#random-histories-and-common-cycle-length) · [Second-moment bounds](https://github.com/the-omega-institute/trureturing-experiments/blob/3ed562630fe5053cade13160cd52ac5a2a869d81/experiments/omega-waist-triple-period/README.md#second-moments-of-a-retained-word)
+
+### When the deleted address is lost
+
+::: {.theorem #thm-waist-single-deletion title="Sharp recovery after one unlocated deletion" status="written-proof" proof="pf-waist-single-deletion" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/4469"}
+Let $B\ge1$. From a binary history of period at most $B$ on a fixed reversible edge, retain the labels in order after deleting exactly one tick. The original duration $n\ge1$ is known. The least duration guaranteeing recovery of every uniform-phase lag-mismatch fraction is
+$$
+T(B)=
+\begin{cases}
+1,&B=1,\\
+4,&B=2,\\
+3B-1,&B\ge4\text{ even},\\
+3B+1,&B\ge3\text{ odd}.
+\end{cases}
+$$
+For $B\ge2$, at the threshold all compatible words are cyclic shifts. The lower bound holds even for the lag-one fraction alone.
+:::
+
+::: {.proof #pf-waist-single-deletion}
+Let compatible histories $X,Y$ have least periods $p\ge q$. We show that if $n\ge3p-1$ and they are distinct up to shift, then $p$ is odd, $q=2$, and $n\le3p$. Reverse both if necessary so $X$ has the earlier deletion. Reversal preserves shift equivalence and the cyclic mismatch fractions. Number original ticks from zero. The two histories agree before the earlier deletion and after the later deletion, and satisfy $X_{i+1}=Y_i$ from the earlier deletion up to but excluding the later one. If the unshifted strings agree on the whole record, its length at least $p+q$ lets us compare $Y_i$ and $Y_{i+p}$ for $q$ consecutive starts, so $Y$ has period $p$ and the two histories agree everywhere. Otherwise let $S=\{i:X_i\ne Y_i\}$ on the record, with first and last elements $a,b$ and span $d=b-a$. The agreement $X_{i+1}=Y_i$ still holds on $[a,b)$.
+
+If $q=1$, each $X$ residue occurs at least twice in the original record, so the constant survivors make $X$ constant. If $p=q$ and $d\ge p$, shifted agreement covers a whole period. If $p=q$ and $d<p$, the nonempty mismatch set, which is $p$-periodic within the record, would contain two occurrences of one residue separated by $p$ since $n\ge2p$. Thus assume $p>q\ge2$.
+
+**Short mismatch span $d<p$.** Write $E_i=\mathbf{1}_{i\in S}$. On $0\le i<n-q$, the bit $F_i=E_i\oplus E_{i+q}=X_i\oplus X_{i+q}$ is $p$-periodic. Each residue has at least two indices in this range, since $n-q\ge2p$. Each of $E_i,E_{i+q}$ has at most one mark per residue. Their occupied residue sets must therefore coincide, as otherwise $F$ has a single mark in a residue with at least two indices. Their total mark counts are equal, so the first and last $q$ ticks of the record contain the same number of marks of $E$. They cannot both contain a mark because their closest sites are $n-2q+1>p$ apart. Thus neither contains a mark.
+
+Now $S$ and $S-q$ have the same residues modulo $p$. With $g=\gcd(p,q)$, the entire class of $a$ modulo $g$ is represented in $[a,a+p)$ by members of $S$. In particular $a+p-g,a+p-q\in S$ and $d\ge p-g\ge q$. For any $i\in S$ with $i+q>b$, the representative of $i+q$ within $S$ is $i+q-p$. The two marks of $F$ in residue $i$ occur at $i$ and $i-p$, both valid because $S$ avoids the two tails. Periodicity excludes $i+p$ and $i-2p$ from the comparison range, giving $n-q-p\le i<2p$. At $i=a+p-q$ and $i=b$ this yields $a\ge n-2p\ge p-1$ and $b<2p$.
+
+For $a\le i<b$ we have $0\le i+1-p<a$. By the shifted agreement and the agreement before $a$, $Y_i=X_{i+1}=X_{i+1-p}=Y_{i+1-p}$. There are at least $q$ consecutive starts, so $q\mid p-1$. Now $g=1$ and $S$ fills $[a,a+p)$, with $d=p-1$. For $a\le i<b$ the equality $X_{i+1}=Y_i$ and the mismatch at $i+1$ force $Y_i\ne Y_{i+1}$. These starts cover a period of $Y$, so $Y$ alternates and has least period $2$. Since $q\mid p-1$, $p$ is odd. Finally $b=a+p-1<2p$ and $a\ge n-2p$ imply $n\le3p$.
+
+**Long mismatch span $d=p+t$.** Translate $a$ to zero and write the record as $[-l,d+r]$ with $l,r\ge0$. The shifted agreement is now on $[0,d)$. Comparing $X$ at distance $p$ gives the following equalities in the indicated half-open intervals.
+$$
+\begin{array}{c|c}
+\text{interval of }i & \text{equality}\\
+[-\min(l,p-1),0) & Y_i=Y_{i+p-1}\\
+[0,t) & Y_i=Y_{i+p}\\
+[t,t+\min(r,p)) & Y_i=Y_{i+p+1}.
+\end{array}
+$$
+The first compares $X_i,X_{i+p}$. The other two compare $X_{i+1},X_{i+p+1}$. If two shifts of $Y$ agree on $q-1$ consecutive sites, they agree on the missing site by equality of cyclic weights. Thus any row of length at least $q-1$ gives a period of $Y$. If $l\ge q-1$, the first row implies $X_0=X_p=Y_{p-1}=Y_0$, contradicting the mismatch at zero. If $t\ge q-1$, then $p$ is a period of $Y$ and shifted agreement on $p$ sites makes the histories shifts. If $r\ge q-1$, then $q\mid p+1$. For $t>0$ this gives $X_d=X_t=Y_{t-1}=Y_d$, contradicting the mismatch at $d$. For $t=0$, $p>q$ gives $p\ge2q-1$ and $r=n-p-1-l\ge2p-q\ge p+q-1$. In this suffix the histories agree, so comparing $X$ at distance $p$ gives $q-1$ equalities for $Y_i,Y_{i+p}$. Therefore $q\mid p$ as well, impossible.
+
+Consequently $l,t,r\le q-2$ and $l+t+r=n-p-1\ge2p-2\ge2q$, so $t>0$. The three intervals in the table are consecutive and cover each residue modulo $q$ at least twice, in different rows. Set $M_j$ to the majority of $Y_{j-1},Y_j,Y_{j+1}$. Two of the three equalities hold at each residue, so $M_{i+p}=Y_i$ everywhere. The majority operation flips exactly the sites whose neighbors are both opposite. Every cyclic edge crossing from the flipped set to its complement loses a transition, and every other edge keeps its transition status. Since $M$ is a rotation, neither loss nor a nonempty proper flipped set is possible. All sites cannot flip, since the nonempty middle row gives equality with the unflipped center $Y_{i+p}$ for some $i$. If none flips, $p$ is a period of $Y$, again making the histories shifts. This finishes the upper bound for the pair.
+
+For even $B\ge4$, any odd $p\le B-1$ has $3p<3B-1$. For odd $B\ge3$ use $n\ge3B+1$ to exclude every exception. For the even lower example take $n=3B-2$. Use a single one at residue $B-1$ modulo $B$ or at residue $1$ modulo $B-1$, with other bits zero. Deleting tick $B$ or tick $1$, respectively, leaves ones only at survivor indices $B-1,2B-2$. The lag-one fractions are $2/B$ and $2/(B-1)$. For odd $B\ge3$ use $n=3B$, $X_i=(i\bmod B)\bmod 2$ and $Y_i=i\bmod 2$. Deleting $X_B$ or $Y_{2B-1}$ leaves identical survivors: outside $[B,2B-1]$ the histories agree and $X_{i+1}=Y_i$ for $B\le i<2B-1$. The lag-one fractions are $(B-1)/B$ and $1$. For $B=2$, $010$ and $000$ give the same survivors after deleting the middle bit, while four consecutive ticks of an alternating word retain both labels after any single deletion. At that length two compatible alternating words are shifts, and two compatible constant words are equal. For $B=1$, all profiles have value zero. To obtain a witness at a shorter positive duration $m$, truncate both originals to length $m$ and replace each deletion address by its minimum with $m-1$. The resulting survivors are the common prefix of length $m-1$. [Proof and finite checks](https://github.com/the-omega-institute/trureturing-experiments/blob/85eebab82de69334d0e4c7e744f0bec62a403b50/experiments/omega-waist-triple-period/README.md#recovery-after-one-unlocated-deletion)
+:::
+
+For $B=3644$ the threshold is 10931 original ticks and 10930 surviving labels. One marked erasure requires 7288 original ticks. The deletion result concerns one actual history with its duration known, and the recovered fractions use uniform phase on its compatible cyclic word.
+
+For a trial period $p$, assign each retained bit to its residue under a trial deletion address. Begin with deletion at zero. Moving that address from $d$ to $d+1$ moves only survivor $d$ from residue $d+1$ to residue $d$, modulo $p$. Keep the counts of both labels in each residue and the number of residues with conflicting labels. A zero conflict count gives a completion. For $B\ge2$ at the threshold each residue occurs among the survivors, so the counts determine a candidate word and hence every mismatch fraction. Trying $p=1,\ldots,B$ takes $O(Bn)$ time and $O(B)$ working space before counting the requested lags. The compatible deletion address can remain ambiguous, as for a constant record.
+
+### When the deleted address is lost and a retained label can be wrong
+
+Fix the reversible edge and the known original duration. With exactly one deletion at an unknown address and at most one wrong retained label, the sharp threshold is $4B$ original ticks for every period cap $B\ge6$. At threshold the compatible binary words are cyclic shifts, which fixes every uniform-phase mismatch fraction. For $B=3644$ the record uses $14576$ original ticks and contains $14575$ retained labels. The thresholds for $B=1,2,3,4,5$ are $1,8,12,18,22$, respectively.
+
+Two candidates can yield the same corrupted record precisely when their equal-length deletion-only strings have Hamming distance at most two. At duration $4B-1$ take the zero word and the word marked only at residue $B-1$ modulo $B$. Delete address $B-1$ in both. The second word still has two marks, so both candidates can produce the same one-mark record with one flip each. Their lag-one mismatch fractions are $0$ and $2/B$. The ambiguity holds at every shorter positive duration by taking a retained prefix and capping each deletion address at the last original tick of that prefix.
+
+For the upper bound, first exclude the cases in which the shorter least period is two or three and does not divide the longer one. Then use four rows of the longer period. When the deletion span is shorter than one row, keep three unshifted comparisons per column. At most two columns have nonunanimous triples, and counting the shift orbits of the shorter word excludes distinct least periods. When the span covers at least one row, compare the intact rows and use shift constraints at the two deletion addresses to test the boundary rows. If the shorter period divides the longer one, at least one of the straight and one-step alignments must agree on a full cycle of the longer period. An integer replay covers the remaining short-period cases. For decoding, the residue counts above give the exact minimum flip cost for each trial deletion address by summing the minority counts. [Four-row proof](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/exact-mixed.md) · [Finite replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/mixed-deletion-replay.rs)
+
+### Shorter records using phase measurements on the same history
+
+Let $L\le3644$ be the least period, $W$ the number of ones in a cycle, and $2C_j/L$ the lag-$j$ mismatch fraction. Separate exact measurements of density $13/324$ and of the lag-six and lag-seven fractions $52/729,56/729$ on the same history force both $324$ and $729$ to divide $L$. Hence $L=2916$ and $W=117$. For noisy measurements, scan rival periods $1\le L\le3644$ with $L\ne2916$ and round each of the three counts to its nearest integer. The absolute density error and the larger absolute lag error give six nondominated error pairs. To exclude all rival periods, for each of the six pairs at least one budget must be strictly below its corresponding error. An actual cyclic word attains each pair. [Exact tolerances and witnesses](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#exact-joint-tolerances-for-the-three-readings)
+
+With that period and weight fixed, the sharp threshold for exactly one unlocated deletion and at most $e$ wrong labels is $(e+2)2916-1$, or $8747$ ticks for one error. Two nonrotational words of equal weight disagree at least twice per period in each of the straight and one-step alignments. Set $k=e+2$. If the deletion addresses are $s$ whole periods apart plus a remainder, at duration $kL-1$ the straight part supplies the disagreement count from at least $k-s-1$ periods minus one, and the shifted part supplies at least $s$ periods. Thus the distance is at least $2(k-1)-1>2e$. One tick earlier, moving a singleton mark gives two witnesses for the same corrupted record. They agree exactly through lag seven and first differ at lag eight, with $C_8$ equal to $112,113$, respectively. This duration measures the record given the calibration. Obtaining the three phase readings on the same history has a separate cost. [Decoding proof and sharp witness](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibrated-clock.md#the-exact-duration-after-calibration) · [Integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8054ad7cb8ad5e902c590a00763d22076fbb9b5f/experiments/omega-waist-triple-period/calibration-replay.rs)
+
+### Period and parity from one spectral target {#sec-waist-full-kernel-calibration}
+
+**ARGUED.** At step $h=6391/25000000$ take the guarded reversible edge with launch parameter $1853/3000$ and deficit $D=35977827/35985218$. For the full RH kernel $K$ write $M=K(0)$ and use $v_j=(1-K(jh)/M)/D$ as the target mismatch fraction. Every sampled time, including $1458h$, lies below $\log2$. A single periodic history with least period $L\le3644$ whose measured fractions lie within the listed inclusive budgets of $v_j$ has least period $2916$ and even weight. Either six-lag set $\{1,2,3,5,7,1458\}$ or $\{1,2,4,5,7,1458\}$ suffices with the same budgets. The sharp duration for exactly one unlocated deletion and at most $e$ wrong labels is $(e+2)2916-1$, equal to $8747$ ticks when $e=1$. [Guarded edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-periodic-recovery) · [Full proof](https://github.com/the-omega-institute/trureturing-experiments/blob/d44c70257a4d309d7f359b8f282311dcd1b73f32/experiments/omega-waist-triple-period/calibrated-clock.md#the-full-kernel-calibrates-both-period-and-parity)
+
+Write $S=10^7$. The kernel bounds give $Sv_j\in[a_j,b_j]$. With budget $u_j/S$, the integer half-count lies between $\lceil L(a_j-u_j)/(2S)\rceil$ and $\lfloor L(b_j+u_j)/(2S)\rfloor$. Scanning $1\le L\le3644$ leaves only $2916$ for either six-lag set. Using all eight rows yields the displayed half-counts, and both sets force $C_{1458}=1338$. The pairs of ones at the antipodal lag contribute twice to the overlap, so $C_{1458}$ and the weight have the same parity. [Rational enclosures and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d44c70257a4d309d7f359b8f282311dcd1b73f32/experiments/omega-waist-triple-period/calibration-replay.rs)
+
+| Lag $j$ | $a_j$ | $b_j$ | $u_j$ | $C_j$ |
+|---:|---:|---:|---:|---:|
+| 1 | 189784 | 189789 | 2400 | 28 |
+| 2 | 341224 | 341232 | 1900 | 50 |
+| 3 | 478207 | 478218 | 2100 | 70 |
+| 4 | 605810 | 605824 | 2400 | 88 |
+| 5 | 726445 | 726460 | 700 | 106 |
+| 6 | 841531 | 841549 | 2300 | 123 |
+| 7 | 952007 | 952027 | 1500 | 139 |
+| 1458 | 9176926 | 9177148 | 350 | 1338 |
+
+For actual histories use run multiplicities $(6,2,2,0,1,1,16)$ at widths $1,\ldots,7$. Reserve two singletons and extend the last width-seven run by $1199$. Pack the remaining runs in increasing original width, starting at projected address $40$ in a half cycle and advancing by $\max(w,7)$ for a run of actual width $w$. Place successive runs alternately in the two halves. The slots end at projected address $1421$. In each half the runs are separated by at least seven zeros, while opposite halves have disjoint projected occupancies. Place the reserved singletons at $L-10,L-2$ or $L-10,L-1$. The clipped run counts give the first seven rows and the absence of antipodal overlaps gives the last, with weight $1338$. Both words realize the enclosed budgets.
+
+Equal parity gives at least two disagreements in each of the two alignments used in the preceding upper bound. One tick below that bound, delete the moved singleton from each first cycle. Only zeros are compared across the intervening shift. In the next $e$ cycles the moved singleton gives two disagreements per cycle, which can be shared between the two error budgets. The histories differ at lag eight, with half-counts $125,126$. This proves sharpness. The duration counts the damaged record after calibration. It uses the eight spectral values as targets for actual uniform-phase readings of the same gate history, and either listed six-lag set already supplies the period and parity.
+
+With the early budgets fixed, the exact maximum admissible late budget is strict. All seven early lags or $\{1,2,4,5,7\}$ exclude every rival below $3158/3441-v_{1458}$ (about $0.000048661$). With $\{1,2,3,5,7\}$ the limit is $2678/2918-v_{1458}$ (about $0.000044080$). A genuine rival attains each equality. To admit the target period at all, the late budget must reach $v_{1458}-2676/2916$. [Sharp late-reading tolerances and witness words](https://github.com/the-omega-institute/trureturing-experiments/blob/26ecca14f42a65c7cd95782aa623e3f23bc37aa4/experiments/omega-waist-triple-period/calibrated-clock.md#how-much-accuracy-the-late-reading-needs)
+
+Even with period $2916$ already known and all seven early budgets satisfied, the damaged record alone at $11663$ ticks can fit both a history that passes the late test and one that fails it. The two words have weights $1338,1339$ and lag-eight half-counts $127,128$. An independent late reading can reduce the sharp recovery length to $8747$ ticks. With no late reading, the sharp length to determine the profile or decide the late test in the known-period class is $11664$. [Same-record obstruction and matching upper bound](https://github.com/the-omega-institute/trureturing-experiments/blob/26ecca14f42a65c7cd95782aa623e3f23bc37aa4/experiments/omega-waist-triple-period/calibrated-clock.md#what-the-damaged-record-can-certify-about-calibration)
 
 ## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
 
