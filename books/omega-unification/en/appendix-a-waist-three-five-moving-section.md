@@ -532,3 +532,109 @@ $$
 m\ge \left\lceil\frac{461720138878-16}{4}\right\rceil=115430034716 .
 $$
 This is a lower bound on the degree of the third preparation tangent itself.
+
+### Coefficient degrees and bad fibres of the generic reply cover
+
+Fix $B$ as a transcendental constant and let $k$ be an algebraic closure of $\mathbf Q(B)$ enlarged to contain $i$. Use the surface that doubly covers $\mathbf P^1_A\times\mathbf P^1_p$ with equation
+$$
+Y^2=F_{4,4}(A,p),\qquad Y=(1+A^2)y .
+$$
+A scalar depending only on $B$ can be absorbed into $Y$. The replay verifies that the cleared quartic has bidegree $(4,4)$, has no $A$-only factor, and is generically squarefree of degree four in $p$. The leading degrees rule out an entire fibre at $A=\infty$ or a horizontal component at $p=\infty$. The branch divisor is thus reduced and the double cover is normal. Its pushforward of the structure sheaf is $\mathcal O\oplus\mathcal O(-2,-2)$. In the degree calculations below all indicated line bundles on the product are pulled back to this double cover.
+
+Put $J=1+A^2$ and $G=1+p^2$. The total preparation circle has denominator $JGY$ of bidegree $(4,4)$, as follows by substituting the preparation vector and $y=Y/J$ into the reconstruction formula. The second comparison phase uses one additional $G$, and the products $h=\cos P\cos Q$ and $\nu=\sin P\cos Q$ use one further $G$. Thus these phases and products, including $w=\sin Q$ and $q=\cos Q$, have common effective pole bound $D$ given by $JG^3Y$, with class $L=(4,8)$. The third preparation phase uses one additional factor $J$ beyond the total circle. The two numerators for the frame axes then use one further factor $J$ to form the along and across expressions. These expressions have common pole bound of class $(8,4)$. Multiplying by $\nu,w$ and dividing by $1-h^2$ gives a common pole bound for the axes of class at most $(8,4)+3L$.
+
+The marked Legendre model is $y_L^2=x_L(x_L-1)(x_L-d)$, $d=1-\nu^2$, and $G_L=(w^2,whq)$. In the Weierstrass division polynomials give $x_L,y_L,a_2,a_4$ weights $2,3,2,4$. The polynomials $\psi_{39}$ and $\phi_{39}$ have weights $1520$ and $3042$. If $s_D$ is a section defining $D$, the numerator $s_D^{3042}\phi_{39}$ is regular in its bundle, and
+$$
+x_L([39]G_L)=
+\frac{s_D^{3042}\phi_{39}}{s_D^2(s_D^{1520}\psi_{39})^2}.
+$$
+Consequently its poles are bounded by twice $D_{39}=D+(s_D^{1520}\psi_{39})_0$, of class $M=1521L$. The exact square identities for $\ell,k,r$ give the common pole bound $D_{39}$ for all three. For the second marked phase, both numerator $k+i\nu$ and denominator $r$ become regular sections of this same bundle after multiplying by its defining section. Its pole bound therefore has class $M$. The first phase has class bound $M+3L$, and the third has bound $M$. Multiplying the three axis factors yields a joint effective denominator for all matrix entries of class
+$$
+T=3M+12L+3(8,4)=(18324,36612).
+$$
+The reset is the first cosine times $k$ and is also bounded by this denominator: the common bound uses $D_{39}$ twice and uses the first-phase denominator.
+
+The normalized determinant is, up to sign, the product of the three marked phases. It has a pole bound of class $3M+3L$, with an effective denominator dividing the same common denominator of class $T$. In the raw central eliminant, assign weight one to this determinant as well as to each matrix entry and the reset. The degree replay then gives total weight at most 24. The unitary normalization uses only linear combinations of the entries and a sign on the reset. For polynomial degree purposes use the unscaled Cayley homogenization, whose coefficients have joint bound $24T$. Thus in the product of the generic elliptic fibre with the central projective line the closure has central degree at most 20 and coefficient-bundle degree at most $2\cdot24\cdot36612$. Adjunction on the product gives arithmetic genus $1+(e-1)d$ for a component of central degree $e$ and coefficient degree $d$. The genus of its normalization is therefore at most $33390145$.
+
+For a component, choose a primitive parameter $z=t_{\rm cent}+\lambda Y$ with generic constant $\lambda$. The linear shift adds at most $(40,40)$ to the coefficient bounds. Any section of a pulled-back bundle of class $(a,b)$ is represented by $U+YV$, with $U,V$ of bidegrees at most $(a,b)$ and $(a-2,b-2)$, respectively. Its norm is $U^2-F_{4,4}V^2$ and has bidegree at most $(2a,2b)$. Thus the shifted norm gives a plane equation in $(A,p,z)$ with degrees at most $879632$ in $A$, $1757456$ in $p$ and 40 in $z$. Primitive squarefree factor extraction preserves the bounds and yields an equation of the chosen function field.
+
+Take the resultant of this equation and its $z$ derivative. It is nonzero and has degrees bounded by $79$ times the respective coefficient bounds. Write it as an $A$-content times horizontal factors. Remove repetitions in the horizontal factors to obtain $S(A,p)$. Away from the zeros of the content, the leading coefficient of $S$ in $p$, and $\operatorname{Res}_p(S,S_p)$, the potential finite branch points are disjoint étale over the $A$-line. Include $p=\infty$ as another branch section. The normalized cover of this projective line is smooth on these fibres. In characteristic zero this follows locally by tame normalization along the disjoint smooth branch divisor and étale descent. The leading coefficient must be included to prevent a finite branch point from escaping to infinity. For resultant bidegree bounds $(a,r)$ the excluded polynomials have combined $A$-degree at most $2ar$. Including the base point at infinity gives at most $19296105240748545$ potentially bad fibres with these bounds.
+
+These are upper bounds from the coefficient model. To use an effective height inequality on the normalized cover one still needs a bound for the vertical correction that compares the relative dualizing height with the degree of the elliptic abscissa. The displayed coarse constants alone do not eliminate the indices allowed by the congruence sieve.
+
+### The preparation degeneration at infinite middle tangent
+
+Let $v=1/B$ and work over $\mathbf Q(A)((v))$, with $n$ a fixed integer and $nW$ the preparation section. Write $c_a=\cos\alpha$, $s_a=\sin\alpha$. The normalized model has $t=2s_a^2v^2+O(v^3)$ and split multiplicative reduction of type $I_8$. Indeed $c_4$ is a unit and $\Delta=16t^4(1+4t)$ has order eight. The leading terms of $W$ are $X=-4s_a^2v^4+O(v^6)$ and $Y=-4c_a s_a^2 v^4+O(v^5)$. Doubling gives a smooth point on the nodal cubic $Y^2=X^2(X+1)$, with limiting slope $(1+c_a^2)/(2c_a)$. The nodal group coordinate $R=(Y+X)/(Y-X)$ of this doubled point is $A^4$.
+
+For an even nonzero integer $n$, specialization of multiples on the identity component gives $R(nW)=A^{2n}$. The nodal abscissa and ordinate are
+$$
+X=\frac{4R}{(R-1)^2},\qquad
+Y=\frac{4R(R+1)}{(R-1)^3}.
+$$
+Here $R$ is generically neither zero nor one. At the same limit the preparation quartic becomes $y^2=4p^2$, the origin ordinate becomes $\eta=-2A$, and the cubic chart is $(x,y_{\rm cub})=(4X,8Y)$. On the branch $y=-2p$ the chart substitution gives $p=A/R$. Consequently $p\to A^{1-2n}$ on every even section under consideration. The quartic involution takes $P$ to $W-P$, preserves $p$, and reverses $y$. For odd $n\ne1$, apply it to $(1-n)W$. This gives $p\to A^{2n-1}$ and $y\to2p$. The boundary indices $0,1$ are already excluded by the strict preparation angles.
+
+Let $z$ be the limiting first comparison phase, with cosine $c_p$ and sine $s_p$. The phase reconstruction on the quartic gives second comparison phase $(e,0)$, with $e=-1$ on the even side and $e=1$ on the odd side. The final preparation phase tends to $-e$ times $z$ multiplied by the conjugate first preparation phase. The frame formulas therefore have limiting axis pairs $(0,1),(1,0),(0,1)$. In the marked Legendre model $d=1-(\sin P\cos Q)^2$ tends to $c_p^2$, so the marked generator tends to the smooth two-torsion point $(0,0)$.
+
+The signed chord ratios have removable limits there. In a local displacement $w=\sin Q$ from this point, $G$ has leading coordinates $(w^2,wc_p)$ and $[19]G$ has leading coordinates $(19^2w^2,19wc_p)$, since odd multiplication has local derivative 19 at the two-torsion point. The tangent at $[19]G$ and the chord from $[38]G$ to $G$ have opposite leading slopes. In the prescribed chord formulas this gives $\ell/w\to39$, $k\to-e c_p$ and $r\to e$. These statements are identities of local leading terms, and also apply to a higher-order vanishing displacement $w$ by substitution. With independent mark signs $(a,b,c)$, the three signed factors have limiting phases
+$$
+(-b,0),\qquad (-bc\,c_p,c\,s_p),\qquad(ec,0)
+$$
+and limiting reset $e c_p$.
+
+**Central equation at the limit.** The three corrected frame axes are $X,Z,X$. If
+$$
+F_X(V)=\tfrac12\begin{pmatrix}1+V&V-1\\ V-1&1+V\end{pmatrix},
+$$
+the limiting target matrix is exactly
+$$
+F_X(-b)\begin{pmatrix}-bc z^{-b}&0\\0&1\end{pmatrix} F_X(ec).
+$$
+Its reset is $e c_p=e(z+z^{-1})/2$. Apply the existing signed mask normalization to this matrix and let $U$ be the central reply phase. The replay factors all 24 resulting raw degree-20 polynomials in $\mathbf Q[U,z]$, after clearing denominators and removing factors depending only on $z$. The factors with positive degree in $U$ have degrees one and nine. Every linear factor gives a phase in $\{1,-1,z,-z,z^{-1},-z^{-1}\}$.
+
+In this degeneration $z=(1+ip)/(1-ip)$ with $p=A^m$, where $m=1-2n$ for even $n$ or $m=2n-1$ for odd $n$. The remaining congruence implies $m\equiv1\pmod{960960}$. The extension $\mathbf Q(i)(p)\subset\mathbf Q(i)(A)$ has degree $|m|$. Any root of an irreducible factor over the smaller field has minimal degree dividing $|m|$. An irreducible factor of degree $d$ over $\mathbf Q(z)$ has irreducible factors of degree either $d$ or $d/2$ after adjoining $i$. A nonlinear factor has degree nine and stays irreducible over the quadratic constant extension. Its degree cannot divide $|m|$, since $m$ is prime to 3. Thus every rational-function central phase must have one of the listed linear limits.
+
+All 24 classes retain linear candidates. The full signed matrix and reset impose additional conditions on these candidates, as proved below. A rational central phase with norm one is regular and nonzero at $v=0$, since conjugation fixes $v$ and additivity of the valuation forces zero valuation from norm one. Its limiting phase is therefore a finite nonzero root of the specialized polynomial. The proof does not require strict acuteness at the limiting boundary.
+
+### Full boundary words and their first-order lifts
+
+Use the limiting target and reset $e c_p$ above, and write $c,p_1,q_1,d$ for the four normalized target entries. Distinguish the preparation tangent $p$ from the entries $p_1,q_1$. Write $\sigma=\epsilon_1\epsilon_5$, $\tau=\epsilon_1\epsilon_3$, $X=\tau z_2$ and $Y=\tau\sigma z_4$, where the $\epsilon_j$ are the five reply axis signs. With central phase $U$, put $a_0=U+1$, $b_0=U-1$. The normalized reply matrix is $\operatorname{diag}(z_1,1)K\operatorname{diag}(z_5,1)$, with
+$$
+4K=
+\begin{pmatrix}
+a_0(1+XY)+b_0(X+Y)&a_0(1-XY)+b_0(X-Y)\\
+a_0(1-XY)-b_0(X-Y)&a_0(1+XY)-b_0(X+Y)
+\end{pmatrix}.
+$$
+
+**Nonconstant central phases.** For every nonconstant linear root in the preceding list, the signed target satisfies
+$$
+(c,p_1;q_1,d)=\tfrac12(\epsilon a_0,\eta b_0;\epsilon\eta b_0,a_0),
+\qquad \epsilon,\eta\in\{\pm1\}.
+$$
+The bottom right entry gives $a_0(XY-1)=b_0(X+Y)$. Substituting this in the off-diagonal entries gives $z_1=-\eta/Y$ and $z_5=-\epsilon\eta/X$. Their cosine product, together with the other three phases, makes the physical reset
+$$
+\epsilon\sigma\cos U\bigl(\cos X\cos Y\bigr)^2.
+$$
+Here for a unit phase $V$ its cosine means $(V+V^{-1})/2$. Since $\cos U=\pm c_p$, the required reset forces the square on the right to equal $1$ or $-1$. At real regular values of $A$ the two cosines lie in $[-1,1]$. The negative value is impossible. The positive value forces $X,Y$ to be constant signs, and none of the four pairs of signs satisfies the middle equation for nonconstant $U$. Thus the full boundary word has central phase $U=1$ or $U=-1$.
+
+**The constant central phases.** Each normalized boundary target has $c=\epsilon d$, $q_1=\epsilon p_1$ for a sign $\epsilon$, with all entries nonzero generically. Write $2d=h_0(1+t_0)$ with $h_0=\pm1$ and $t_0\in\{z,-z,z^{-1},-z^{-1}\}$. For $U=1$, the middle product is $XY=2d-1$. The norm-one condition rules out $h_0=-1$, since $-2-t_0$ is not a unit phase. For $h_0=1$ the outer phases are $p_1/(1-d)$ and $q_1/(1-d)$, both constant signs. The reset condition becomes $\cos X\cos Y=\pm\cos t_0$. From $XY=t_0$ we get
+$$
+2\cos X\cos Y=\cos t_0+\cos(X/Y).
+$$
+The negative case would give $\cos(X/Y)=-3\cos t_0$, impossible as $A$ approaches a real boundary where $|\cos t_0|=1$. In the positive case $X/Y=t_0$ or $t_0^{-1}$, so $(X,Y)=(s,st_0)$ or $(st_0,s)$ for a sign $s$.
+
+For $U=-1$ the bottom right entry gives $X+Y=2d$. Conjugating and using norm one yields $XY=t_0$. Hence $\{X,Y\}=\{h_0,h_0t_0\}$, with the outer phases recovered from the two off-diagonal entries. Both are signs. In both central cases the physical reset of these candidates is $\epsilon\sigma \cos t_0$, so retain precisely the words satisfying $e c_p=\epsilon\sigma\cos t_0$. The replay checks the full matrix and reset of every retained word. Including both choices of the first mark sign, there are 144 words per parity over the four original masks and all mark signs. The independent finite-word enumeration at $A=2$ in $\mathbf F_{31}$ gives two or six words per label, with exactly the same counts. There $p=2$ for all allowed $m$ because $2$ has order five and $m\equiv1\pmod{960960}$. All 32 circle phases, including $-1$, enter the enumeration.
+
+**First-order liftability.** Put $v=1/B$ and freeze $z$ when differentiating. This subtracts the contribution of the unknown derivative of $p$ by using the exact varying-$p$ boundary word. The first-order frame velocity is
+$$
+\lambda=\frac{2(1-\cos(\arg z-\alpha))}{s_p}.
+$$
+Indeed $w=-2ev+O(v^2)$, the along component has first derivative $-2e\cos(\arg z-\alpha)$, and the across component and normal tend to $-e s_p$ and $e s_p$. The frame coordinates are $(\lambda v+O(v^2),-1+O(v^2))$. The marked ratio $\ell/w\to39$ and the square identities give derivatives of the three target phases equal to $2i(b+39a)/c_p$, $0$, and $-78iae$, respectively. Here $a$ is the first mark sign. The reset derivative is zero at fixed $z$.
+
+The replay differentiates all four complex matrix entries and the real reset in the five reply phase directions. After dividing the tangent equation by $i$, the coefficients on the left belong to $\mathbf Q(z)$, and the right side depends affinely on $L=\lambda/i$. Gaussian elimination gives an incompatible equation for 64 of the 144 words on each parity. Each recorded nonzero witness still obstructs after the substitution $p=A^m$. To see this, a witness with a nonzero coefficient of $L$ could vanish only if $L\in\mathbf Q(i)(p)$. Then $\xi=1-iLs_p/2$ would belong to that field and satisfy
+$$
+(\xi+c_p)A^2-2s_p A+(\xi-c_p)=0.
+$$
+This contradicts $[\mathbf Q(i)(A):\mathbf Q(i)(p)]=|m|>2$. The polynomial is nonzero since $s_p$ is nonzero. A witness independent of $L$ remains nonzero by the transcendence of $p$. This proves the obstruction uniformly for the stated remaining integer indices.
+
+Each parity also has 64 words of full Jacobian rank, two for every mask and mark-sign label. These words have formal lifts. Use a Cayley coordinate for each unit phase at its limiting value and the matrix Cayley chart at the target matrix. The unitary tangent space has four real coordinates, so together with the reset this is a square five-equation implicit system. The matrix normalization and division by $i$ preserve the rank after extending constants, and full rank gives an invertible Jacobian over $\mathbf Q(A)$ in these real coordinates. Formal implicit lifting produces unique series in $\mathbf Q(A)[[v]]$ in each of these charts. The argument does not make the series rational functions of $B$, and leaves the 16 compatible rank-four words per parity unclassified at higher order.
