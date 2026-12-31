@@ -929,6 +929,32 @@
         "propext"
       ]
     },
+    "D5/S0/Computability/WordNetwork/OutputCapacity.bounded_tape_card": {
+      "module": "D5/S0/Computability/WordNetwork/OutputCapacity",
+      "name": "D5.S0.Computability.WordNetwork.OutputCapacity.bounded_tape_card",
+      "kind": "theorem",
+      "statement_id": "sha256:14cd82f0ba206420542e1d2cad1a74b4e73f14f8c82b5a209543f7261ccbbdce",
+      "line": 154,
+      "signature": "theorem bounded_tape_card (capacity : Nat) : Nat.card (BoundedTape capacity) = tapeCount capacity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/OutputCapacity.faithful_capacity": {
+      "module": "D5/S0/Computability/WordNetwork/OutputCapacity",
+      "name": "D5.S0.Computability.WordNetwork.OutputCapacity.faithful_capacity",
+      "kind": "theorem",
+      "statement_id": "sha256:14cd82f0ba206420542e1d2cad1a74b4e73f14f8c82b5a209543f7261ccbbdce",
+      "line": 164,
+      "signature": "theorem faithful_capacity {Label Output : Type} [Finite Label] (capacity count : Nat) (terminal : Fin count → Label × BoundedTape capacity) (read : Label × BoundedTape capacity → Option Output) (value : Fin count → Output) (distinct : Function.Injective value) (correct : ∀ i, read (terminal i) = some (value i)) : Nat.card (Set.range terminal) = count ∧ count ≤ Nat.card Label * tapeCount capacity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Computability/WordNetwork/Simulation.bi_tag_empty_output_at_halt": {
       "module": "D5/S0/Computability/WordNetwork/Simulation",
       "name": "D5.S0.Computability.WordNetwork.bi_tag_empty_output_at_halt",

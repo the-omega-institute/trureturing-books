@@ -120,6 +120,18 @@ $125$ 枚幂等投影 $P \star P = P$ 与布尔八元核 $\mathcal{B}_8$（`NUM`
 
 **实际检查器必须读到哪一格。** 取首个原子类型 $A$，以列表 $[A\to A,A,\operatorname{atom}(n)]$ 为上下文。变量从零编号。应用 $v_0\,v_1$ 通过检查，类型是 $A$。反过来用 $v_1$ 作函数则被拒绝。原输入编码中的第三个原子用一元载荷写出，增加 $n$ 会把两个应用的首个差异一起推远。[这两族规范输入](lean:D5/S0/Computability/WordNetwork/HeadReadLatency.checker_tail_latency)各占 $N=n+43$ 个带格，从零数在 $n+34$ 首次不同，那里是最后九格的第一格。实际 4008 态检查机在至多 $n+34$ 拍的预算下都返回耗尽，两条执行最终都实际停机，分别给出接受与拒绝。因而两条执行各至少用 $n+35=N-8$ 拍，计入停机拍。此界从原位串已装载时起算，度量给定项的单头检查。证明搜索、六态装载与终带外部读回另有各自的成本。
 
+<a id="ch38-word-output-capacity"></a>
+
+**完整输出所需的带容量。** 若四符号字带至多保存 $c$ 格，其中 $n$ 格实际存在，则有四种符号选择和 $n+1$ 种头分割位置。[所有合法显式带的精确总数](lean:D5/S0/Computability/WordNetwork/OutputCapacity.bounded_tape_card) 为
+
+$$
+T(c)=\sum_{n=0}^{c}(n+1)4^n.
+$$
+
+容量为零时仅有一条空带，容量为一时有九条带。显式空白也是保存的格，头右侧为空时的隐含空白不另计。如果终态解码器还读得到 $L$ 种标记，那么[保真输出的容量界](lean:D5/S0/Computability/WordNetwork/OutputCapacity.faithful_capacity) 是至多 $LT(c)$ 个不同值。原字机的停机观察为布尔值及两列完整带，因此可见停机标记至多两种。对输出族的每个成员，必须由同一个确定性解码器仅凭完整带和可见标记正确还原。同一观察只能给出同一值。若解码器还可读取随各次运行变化的信息，须一并计入观察。这里的计数不含隐藏控制态、绝对头地址和时钟。
+
+对原 SK 规范位前缀解码，每个输出位都来自实际保存的一格；原输入布局又能以 $n$ 格保存并读出任意 $n$ 位词，因此终带和峰值带格都至少为 $n$。输入格可以原位复用。取上下文只有 $\operatorname{atom}(n)$、项为变量零的家族，[原检查器](https://github.com/the-omega-institute/trureturing/blob/97f650907fa0162a9dc1b63fa9c98b0c7eeb052c/D5/S0/Rewriting/TypedSKCheckNetwork.lean#L687)的接受类型帧有 $n+5$ 位，[正规化器](https://github.com/the-omega-institute/trureturing/blob/97f650907fa0162a9dc1b63fa9c98b0c7eeb052c/D5/S0/Rewriting/TypedSKTerminal.lean#L130)返回同一上下文和项的原帧有 $n+14$ 位。这是实际输出和峰值格数的下界。原输入长度为 $m$，检查器初带为 $m$ 格，正规化器的五寄存器布局为 $m+7$ 格；$f$ 拍的通用增长上界分别为 $m+2f$ 和 $m+7+2f$。从合法初始带在 $f$ 拍内停机时，停机前至多 $f-1$ 次继续，单次通常至多增加一格，仅从初始空带执行正拍时另允许一格。固定 ROM、额外工作格和宿主内存仍需分开计量。
+
 <a id="ch38-sk-value-codec"></a>
 
 把位串交给接收自然数的机器时，数值零可能来自空串、`0` 或 `00`。令 $n$ 为位串长度，按最低位在前解释出值 $v$，则[编对 $(n,v)$ 并检查 $v<2^n$](lean:D5/S0/Rewriting/TypedSKValueCodec.bitDecode_exact)，可以逐位恢复原串。把这个自然数再与源燃料编对，可以[同时恢复输入与预算](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackInput_exact)，包括零燃料。返回端用[六种标签](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackRun_exact)区分燃料耗尽、状态故障、符号故障、不可读带、拒绝和接受。后两种保留读出返回的完整位串。[输入](lean:D5/S0/Rewriting/TypedSKValueCodec.input_codec_primrec)和[结果](lean:D5/S0/Rewriting/TypedSKValueCodec.run_codec_primrec)的编码与解码均为原始递归。外层[六态机](#ch38-bitag-six-state-values)的拍数另行计算，源燃料只是被打包的输入字段。
