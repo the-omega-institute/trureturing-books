@@ -500,3 +500,67 @@ There is also an auxiliary finite-propagation positive operator on the cap. On e
 For each $j$ also discard the proportion tending to zero of representatives with a nontrivial Schreier stabilizer of $V$-length at most $2j$. A fixed stabilizer word requires $s(y)\phi(b)^{-1}s(y)^{-1}\in\Gamma$, with only finitely many possible values in the fixed compact difference set. These are again proper algebraic fixing loci. Select distinct shells on which the total discarded fraction tends to zero and take the direct sum $Q$ of the lazy averages compressed to the retained vertices. Its propagation is at most $L$, and the block norms tend to one by testing the constant vector on the retained set. The $2j$-th diagonal moment in block $j$ is at most $\rho^{2j}$, where $\rho<1$ is the regular lazy norm of $B_0$. Indeed short stabilizers are absent and compression only removes nonnegative paths.
 
 If $\rho<t<1$, take a continuous $\psi$ with $0\le\psi\le1$, zero on $[0,t]$ and $\psi(1)=1$. Spectral calculus bounds the block diagonals of $\psi(Q)$ by $(\rho/t)^{2j}$. Positivity gives the same decay for its entries. The operator is a noncompact ghost in the uniform Roe algebra of the fixed cap, since its block norms tend to one and it is a norm limit of finite-propagation polynomials in $Q$. The argument concerns uniform partitions and an auxiliary operator. A partition averaged against an actual singular Weyl law and the essential edge of the original adjacency remain separate problems.
+
+### Retuned degree-eleven and degree-twelve windows
+
+At total degree $10+d$ for $d=1,2$, retune the complementary seed before applying the higher-order moment cutoff. On each certified interval $[a,b]$ for $\eta$, put $x=17/16$, $\ell=xa$, $E=b^2$, and take $t=T_{7+d}(x)$ and $q=(x^2-1)U_{6+d}(x)$. In the cubic branches let $W$ be the available sixth-moment width, $\alpha$ the unweighted cubic coefficient, and $\beta$ the weighted quadratic coefficient. The upper-endpoint complement adds the term $\beta^2(\sigma-s_6)/E$ to the weighted squared norm. Its cancellation against $\alpha^2(\sigma-s_6)$ in the cubic norm is justified only after checking $t^2\alpha^2\ge q^2\beta^2/E$ with the new $t,q$. The lower-endpoint complement uses both sixth-moment slacks and the saving $W\min(t^2\alpha^2,q^2\beta_{\rm low}^2/E)$. The quadratic fallback uses order $8+d$. These calculations keep the coefficients nonnegative on the positive tail and check the endpoint eligibility anew.
+
+For each degree the two exact scans agree on the ten projection-profile minima in each of the six intervals. The resulting rational amplitudes, integer type weights, and all $648$ Schur rows give sufficient capacities $7537$ at minimum height $61$ and $15185$ at minimum height $66$, each at threshold $17\eta/16$. Both retain arbitrary induced holes and the original label multiplicities.
+
+Freeze the certified degree-twelve seed for higher orders. For $h\ge66$ put $e(h)=\lfloor(1000h-1031)/5376\rfloor-12$ and set $B'_e=T_{9+e}(17/16)/T_9(17/16)$. The derivative and tail comparison from the original order-raising argument gives the mixed-height criterion
+$$
+\sum_{v\in Y}(B'_{e_*(v)})^{-2}<\frac{302419928305783}{19914842500},
+$$
+where $e_*(v)$ is the minimum of $e$ over $v$ and its retained neighbors. At minimum height $98$ the strict inequality holds for every window on at most $1030393$ vertices. The exact replay checks twelve uniform height rows for this frozen extension. The actual escaping tail still needs a cost bound.
+
+### Uniform endpoint eligibility at all positive orders
+
+For the upper-endpoint cubic branch require $W>0$, positive weighted variance at the upper endpoint and $n/m<L=\ell^2$. The quadratic fallback only uses $m<L$ and $c<L$. Write $x=17/16$, $H_0=x^2-1=33/256$, $t_k=T_k(x)$ and $q_k=(x^2-1)U_{k-1}(x)$. The Chebyshev identity gives
+$$
+\frac{q_k^2}{t_k^2}=H_0(1-t_k^{-2}).
+$$
+The endpoint slope condition is $t_k^2\alpha^2\ge q_k^2\beta^2/E$. For $\beta\ne0$, put $r=\alpha^2 E/(H_0\beta^2)$. If $r\ge1$, every positive order is admissible. If $r<1$, the exact criterion is $T_k(x)^2\le1/(1-r)$, including equality. The eligible orders form a finite initial segment because $T_k(x)$ increases strictly to infinity. For $\beta=0$ the slope condition is automatic. In the first interval, among the $67342$ feasible pairs, $58514$ admit the upper-endpoint branch at every positive order and $58538$ admit it at order ten.
+
+Use the uniform criterion at order ten for the cubic branch and the earlier common-sixth or quadratic alternatives elsewhere. The two exact scans and the six sets of weighted Schur rows give the degree-thirteen ceiling $C=30243364745707/987017750$. This excludes norm at least $17\eta/16$ for windows of at most $30641$ vertices at minimum height $71$. Holding the coefficients fixed gives the earlier mixed-height argument with $e(h)=\lfloor(1000h-1031)/5376\rfloor-13$, amplification $T_{10+e}(x)/T_{10}(x)$, and ceiling $C$. At height $98$ the resulting sufficient capacity is $1030716$. These are bounds for the stated window tests.
+
+### A stronger degree-thirteen anchor and a clipped endpoint kernel
+
+Use the exact depth-$(6,6)$ lower bound $45085763131821622943329/3705985447955714951424$ for $\eta$ as the first interval's lower endpoint. Keep its upper endpoint and the other five intervals. Both exact first-interval scans enumerate $67342$ relaxed moment pairs and agree on all ten projection minima. The six rational Perron and Schur certificates increase the sufficient capacity at minimum height $71$ to $30644$. With the same frozen coefficient extension, the capacity at height $98$ is $1030822$. The threshold remains $17\eta/16$ for the full labelled induced windows.
+
+In the upper-endpoint cubic branch, write $R,B$ for the ordinary cubic and weighted quadratic above, with evaluations $K_3=R(\ell)$, $K_w=B(\ell)$. Use the positive Gram and variance conditions of that branch and the vanishing first, third and fifth moments. Set $x=17/16$, $t_k=T_k(x)$, $q_k=(x^2-1)U_{k-1}(x)$. If a rational $d\in[0,1]$ satisfies
+$$
+ d^2(x^2-1)\beta^2/E\le\alpha^2,
+$$
+replace the weighted term of the complementary polynomial by $d$ times that term. Indeed $q_k^2=(x^2-1)(t_k^2-1)$, so the common sixth-moment slack coefficient is nonpositive at every positive order. For $y=z/\eta$, the complementary identity bounds the norm of
+$$
+ t_k R(z)T_k(y)+d q_k B(z)(y^2-1)U_{k-1}(y)
+$$
+by squared norm $t_k^2K_3+d^2q_k^2K_w$. Its value on the positive tail $z\ge x\eta$ is at least $t_k^2K_3+dq_k^2K_w$, since the factors are positive increasing there and $x\eta\ge\ell$. The resulting lower bound on the reciprocal projection weight is
+$$
+ \frac{(t_k^2K_3+dq_k^2K_w)^2}{t_k^2K_3+d^2q_k^2K_w}.
+$$
+It increases with $d$ on $[0,1]$. A rational $d$ under the square root of $\alpha^2 E/((x^2-1)\beta^2)$ is obtained by flooring to a rational grid using integer square root. This admits some pairs that fail the $d=1$ test. The full first-interval scans give the same ten minima with and without the clipped branch, so the capacity improvements above come from the stronger anchor. The unrestricted essential edge remains open.
+
+### Optimizing both kernels over the sixth-moment interval
+
+Use the branch with moments $m,n$, variance $V=n-m^2>0$, $r_0=1-m/E>0$, $r_2=m-n/E>0$, and $L=\ell^2>n/m$. Write $D=r_2V/(mr_0)$, $c_0=r_2/r_0$, and let the sixth-moment slack lie in $0\le w_a\le W<ED$, with $W>0$. For order $k$ set $t=T_k(17/16)$, $q=(33/256)U_{k-1}(17/16)$, $a=t^2 L(L-n/m)^2$, $b=q^2(L-c_0)^2$, and $B_0=t^2K_2+q^2K_{w,1}$, where $K_2=1+L/m+(L-m)^2/V$ and $K_{w,1}=1/r_0+L/r_2$.
+
+For a tuning $0<w\le W$, evaluate the ordinary cubic and weighted quadratic reproducing kernels at the same tuned slack. Their weighted sum of endpoint values is $K(w)=B_0+a/w+b/(D-w/E)$. Their complementary squared-norm majorant at the actual slack $w_a$ is exactly $K(w)+(w-w_a)K'(w)$. To see this, use the ordinary cubic basis with last squared norm $w_a$ and the weighted quadratic basis with last squared norm $D-w_a/E$; the other norms are independent of $w_a$. Each kernel has positive increasing value on the tail. The resulting reciprocal projection bound is at least
+$$
+ \frac{K(w)^2}{K(w)+\max\{wK'(w),(w-W)K'(w)\}}.
+$$
+The minimum $K_*$ of $K$ on $0<w\le W$ occurs at $w_*=\min\{W,ED\sqrt a/(\sqrt a+\sqrt{bE})\}$. At the interior minimum the norm majorant is constant in $w_a$. At the upper endpoint its maximum occurs at $W$. Thus the tuned kernel attains denominator $K_*$. Conversely, evaluating any proposed pair of cubic and quadratic kernels at the single formal law with slack $w_*$ gives at most $K_*$ by Cauchy–Schwarz for its two Gram forms. This proves the saddle bound for the stated complementary majorant class. Exact rational tunings give bounds approaching it.
+
+At order ten, replay on $24$ inherited relaxed pairs gives $14$ strict improvements over the prior clipped branch, of which $10$ improve even its best fixed-endpoint scalar tuning. The ten old native profile minimizers retain equality with their previous denominators. Taking the maximum of valid bounds thus leaves the native minima and the sufficient capacity $30644$ unchanged.
+
+### A retuned degree-eighteen window at height 98
+
+At minimum native height $98$, the moment bound permits degree $18$. Recompute the complementary seed at order $15$ in the first separate-norm interval, using the exact depth-$(6,6)$ lower endpoint and the rational clipping condition. The two exact implementations agree on all $67342$ relaxed pairs and all ten projection-profile minima. Use fresh rational Perron and Schur rows for this interval. The other five intervals retain the authenticated frozen raising witnesses. Their combined strict count bound gives capacity $1031131$ for an actual induced signed window of norm below $17\eta/16$ at height at least $98$, an increase of $309$ over the preceding certificate. The further height table uses the same frozen extension. The $30644$ certificate at height $71$ remains available independently.
+
+### A uniform complementary envelope for orders at least fifteen
+
+Put $x=17/16$, $h=x^2-1$, $t_k=T_k(x)$ and $r_k=h(1-t_k^{-2})$. The complementary identity rewrites the normalized projection denominator in terms of $r_k\in[r_{15},h)$ for every $k\ge15$. The admitted fixed-clip branch $(a+crb)^2/(a+c^2rb)$ is nondecreasing for $a,b>0$, $0\le c\le1$. The normalized quadratic branch is likewise nondecreasing, since its two terms are positive multiples of $(x+\sqrt r)^2$ and $(h+x\sqrt r)^2$.
+
+For each of the ten local profiles use the admitted order-fifteen anchor with positive coefficients $A_p,B_p$. At order fifteen, a static comparison above $A_p+hB_p$ remains valid for all larger orders. Where the full endpoint branch is admitted uniformly, its affine comparison with $A_p+rB_p$ reduces to checking the two endpoints of $[r_{15},h]$. Two authenticated exact scans cover $67342$ relaxed pairs each, of which $67332$ satisfy the static test and ten the affine test. Thus $t_k^2(A_p+r_kB_p)$ gives a sufficient denominator throughout the first separate-norm interval when the killed-moment transfer admits degree $k+3$.
+
+The publication replay checks the scan receipts and recomputes the rational window certificates, including all $2268$ type rows. Retaining the five other norm intervals, the sufficient capacities at heights $98,104,109,125,152,206,367$ are respectively $1031131$, $2083625$, $4210465$, $34743355$, $1170704538$, $1329227865194$, and $1945610455660306221160$. For each height, actual induced windows within its capacity have norm strictly below $17\eta/16$, with holes allowed. The actual root condition S remains open.
