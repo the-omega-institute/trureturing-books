@@ -1,18 +1,20 @@
-# An integrated reflection obstruction for a finite gauge–Higgs Weyl law
+# An integrated reflection obstruction for a finite gauge–Higgs Weyl law {#sec-ou-apph-native-skew-weyl-reflection}
 
 Does reflection positivity of a finite gauge–Higgs law, with the principal geometry of its five-step Weyl operator, extend to the coupled fixed-chirality source functional under coordinate exchange? The answer is negative on the skew torus with $M=9$ and deck character $(\chi_w,\chi_v,\chi_3,\chi_4)=(+1,-1,+1,+1)$. For every prescribed collection of positive radii, the geometric constant spin exchanges descend to the actual strict-half algebras, yet one continuous closed-half bosonic coefficient times a sterile bilinear has a reflected integral with strictly negative real part for the entire spin class. The integral retains the prescribed complex phase and integrates all bosonic variables and all fermions, including the unobserved seam fermions, without division by a coupled vacuum.
 
 The sign comes from an eighteen-frequency Hankel determinant and an elementary positive integral representation. Independence of the joint strict readouts establishes reflection on the substituted algebras. A coefficient supported near identity links then carries the negative sterile value through the full bosonic integral with the original phase.
 
-## The finite law and the main theorem
+## 1. The finite law and the main theorem {#sec-ou-apph-native-skew-weyl-result}
 
 Write $a=e_1,b=e_2,c=e_3,d=e_4$, $w=a+b,v=a-b,s=a+b+c+d$, and
+
 $$
 \begin{aligned}
 \Gamma=\mathbb Z(9w)+\mathbb Z(9v)+\mathbb Z(9c)+\mathbb Z(9d),
  \qquad X=\mathbb Z^4/\Gamma,\qquad N=|X|=2\,9^4=13122.
 \end{aligned}
 $$
+
 Fix $M=9$ and the real deck character stated above. Sections satisfy
 $z(x+\gamma)=\chi(\gamma)z(x)$. Reflection $r$ exchanges coordinates 1 and
 2, and $t=x_1-x_2\pmod {18}$. The seams are $t=0,9$; positive fermion
@@ -35,6 +37,7 @@ For an ordered coordinate word $P$, $U(P;x)$ transports its endpoint to
 its base; $q_P$ is its displacement. Concatenation translates the subsequent
 path, and inversion reverses both its order and orientation. The weak block
 of a path transport is denoted by $B(P;x)$. For $y\in\mathbb R$, write $y_+=\max(y,0)$; the radial argument below is nonnegative. Put
+
 $$
 \begin{aligned}
  c_*=1/1000,\quad J=\lceil32\pi/c_*\rceil,\quad
@@ -47,8 +50,10 @@ $$
  Q_d(P;x)=-\log w_1(LD(P;x)/d_*).
 \end{aligned}                                                    \tag{1}
 $$
+
 The matrix norm in the first defect is the unnormalized Hilbert–Schmidt
 norm. With $\mathcal C(A,B)=ABA^{-1}B^{-1}$, the words are
+
 $$
 \begin{aligned}
  L_{ij}&=(i,j,-i,-j),\quad 1\le i<j\le4,\\
@@ -59,7 +64,9 @@ $$
  H^+&=(1,2,3,4),\qquad H^-=(2,1,3,4).
 \end{aligned}                                                     \tag{2}
 $$
+
 The actual costs and law are
+
 $$
 \begin{aligned}
  S_G=p\sum_x\{&\sum_{i<j}Q_a(L_{ij};x)+\tfrac12Q_a(L_o;x)
@@ -70,11 +77,13 @@ $$
  W&=e^{-S_G-S_H},\qquad Z=\int W\,d\lambda,\qquad d\mu=Z^{-1}W\,d\lambda.
 \end{aligned}                                                     \tag{3}
 $$
+
 At a hard zero this is the product of the displayed factors at powers
 $252,126,63$. No infinite-cost arithmetic is needed. There is no independent
 fifth link.
 
 Use the Pauli matrices in their usual $x,y,z$ order and exactly
+
 $$
 \begin{aligned}
  (\gamma_1,\gamma_2,\gamma_3,\gamma_4)
@@ -90,6 +99,7 @@ $$
  \qquad S_R=1-Q_R .
 \end{aligned}                                                     \tag{4}
 $$
+
 The representation $R$ in the shifts is the block under consideration. The mass is $139/40$. The singlet has the same free operator and character.
 Spin tensors and shifts in (4) act on their respective factors. Below $P,Q,S$
 mean their direct sums over the generation, unless a block is specified.
@@ -100,6 +110,7 @@ from the coordinate vector by its domain. On the path $U'_\tau$ below,
 let $P_\tau$ be the direct sum of the two charged-block projectors. The
 appended sterile projector and its transport are constant. Let $p_0,q_0$
 denote the paired volumes at the parallel endpoint, described below. Set
+
 $$
 \begin{aligned}
  S(z)=\begin{pmatrix}\bar z_2&z_1\\-\bar z_1&z_2\end{pmatrix},\quad
@@ -112,6 +123,7 @@ $$
  \sigma=(a')^{-1}\cdot(q_0\otimes p_1^\vee),\quad p_1^\vee(p_1)=1.
 \end{aligned}                                                     \tag{5}
 $$
+
 The logarithm is principal, and the dual is complex linear. The Hermitian
 inner product is linear in its second slot. More explicitly,
 there the residual group is
@@ -127,6 +139,7 @@ blocks in the order $D^*,\Lambda^2D$, use ordinary tensor products of lines,
 and append the fixed free paired singlet volume last; $\det0=\mathbb C$.
 Let $A$ be a field-direction derivative and $\rho$ the site action on the
 charged spinors. The retained connection is
+
 $$
 \begin{aligned}
 i j(A)=-\operatorname{Tr}(P_1E(A))
@@ -136,11 +149,13 @@ i j(A)=-\operatorname{Tr}(P_1E(A))
 \end{aligned}
 \tag{6}
 $$
+
 This is the prescribed phase connection [1, §3.2; 2, §§1–4].
 
 In orthonormal frames $p_F,q_F$ for $\operatorname{im}P,\operatorname{im}Q$,
 respectively, use independent odd coordinates $c,\bar c$
 and actual readouts
+
 $$
 \begin{aligned}
 \psi=p_Fc,\quad\bar\psi=\bar c q_F^\dagger,\quad
@@ -149,9 +164,11 @@ $$
 \end{aligned}
 \tag{7}
 $$
+
 Let $n_P=\operatorname{rank}P$ and
 $m=\operatorname{rank}Q=32N=419904$. Put
 $e_F=(\bigwedge q_F)\otimes(\bigwedge p_F)^\vee$. The functional is
+
 $$
 \begin{aligned}
 \mathcal I_u(T)={e_F\over\sigma(u)}
@@ -162,9 +179,11 @@ $$
 \end{aligned}
 \tag{8}
 $$
+
 This also fixes every source coefficient. With all odd coordinates ordered
 as $\zeta=(c,\bar c)$, the coefficient of increasing left sources $s_I$
 in $\exp(\sum s_i\zeta_i)$ is, before the line factor,
+
 $$
 \begin{aligned}
 (-1)^{|I|(|I|-1)/2}\operatorname{sgn}(I^c,I)
@@ -172,6 +191,7 @@ $$
 \end{aligned}
 \tag{9}
 $$
+
 Moving the sources left supplies the first sign and restoring the two
 increasing lists supplies the second. Thus (8) uses the original exterior
 product and source signs, not an ordered-history product.
@@ -185,12 +205,14 @@ coefficients with pointwise equality on the support.
 
 The constant matrix $C$ acts on the four-spin factor. The spin class and the
 cover exchange tested in the theorem are exactly
+
 $$
 \begin{aligned}
 C^\dagger=C,\quad C^2=I,\quad C\chi_sC=-\chi_s,\quad
  Cv_iC=-v_{r(i)}\ (1\le i\le5),\quad r(5)=5,
 \end{aligned}
 $$
+
 $$
 \begin{aligned}
 \Theta_Cf=\overline{f\circ r},\qquad
@@ -198,23 +220,28 @@ $$
  \Theta_C\bar q(x)=(Cq(rx))^t.
 \end{aligned}
 $$
+
 The exchange is conjugate-linear and reverses products. Representative signs
 are induced by this cover formula and the same real character, not assigned
 independently at coordinate wraps.
 
+::: {.theorem #thm-ou-apph-native-skew-weyl-reflection status="written-proof" proof="pf-ou-apph-native-skew-weyl-reflection" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem, equations (10)-(11)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4519"}
 **Theorem.** For every $r_x>0$, each stipulated constant geometric spin
 exchange descends to these actual half-algebras, interchanges them, preserves
 parity, and squares to the identity. There exist one continuous real
 nonnegative positive-half coefficient $f$ and a nonzero sterile polynomial
 $F$ of fermion degree two such that, for every such exchange,
+
 $$
 \begin{aligned}
 \operatorname{Re}\mathcal I((\Theta_C(fF))fF)<0.
 \end{aligned}
 \tag{10}
 $$
+
 The same $f,F$ work for the whole spin class. In fact, for an exact real
 number $d<0$,
+
 $$
 \begin{aligned}
 \mathcal I((\Theta_C(fF))fF)=d\,\mathcal I((\Theta_Cf)f),
@@ -222,10 +249,15 @@ $$
 \end{aligned}
 \tag{11}
 $$
+
 Consequently even a common nonzero rescaling of the functional cannot make
 all its even reflected diagonals nonnegative real.
 
-## Support, spectral gaps, and the spin class
+:::
+
+::: {.proof #pf-ou-apph-native-skew-weyl-reflection}
+
+## 2. Support, spectral gaps, and the spin class {#sec-ou-apph-native-skew-weyl-support}
 
 The support and gap results of [1, §§3–4] apply to (1)–(5) with exactly $M=9$, the stated real deck signs, the powers $252,126,63$, and arbitrary positive radii. In the present notation they give the following facts:
 
@@ -247,11 +279,13 @@ expansion is finite. Ranks are locally constant; no equality of ranks is
 assumed away from the neighborhood later used.
 
 Let
+
 $$
 \begin{aligned}
 C_0={\gamma_1-\gamma_2\over\sqrt2}={v_1-v_2\over\sqrt2}.
 \end{aligned}
 $$
+
 Clifford multiplication shows $C_0^\dagger=C_0$, $C_0^2=I$,
 $C_0\chi_sC_0=-\chi_s$, and
 $C_0v_iC_0=-v_{r(i)}$, including $i=5$. Conversely, if $C$ has the
@@ -259,12 +293,14 @@ required properties, $CC_0$ commutes with all $v_i$, hence with all four
 $\gamma_i$. Their sixteen Clifford products span the full $4\times4$
 matrix algebra (their traces give the usual orthogonal Clifford basis), so
 its commutant is scalar. Hermiticity then gives
+
 $$
 \begin{aligned}
 C\in\{C_0,-C_0\}.
 \end{aligned}
 \tag{12}
 $$
+
 The two reflections agree on even degree. Choose any orthonormal frame $E_-$
 for $S$ on spin and put $E_+=C_0E_-$ for $Q$. Write
 $q_a^-=(E_-^\dagger q)_a$ and $\bar q_a^+=(\bar qE_+)_a$. In these reduced
@@ -280,9 +316,10 @@ same real dual character. Applying the exchange twice gives $C^\dagger C=I$.
 What remains is descent through the actual projected readout relations; this
 requires the next argument.
 
-## Independence of the joint strict-half readouts
+## 3. Independence of the joint strict-half readouts {#sec-ou-apph-native-skew-weyl-readouts}
 
 We prove, uniformly on the entire support, the assertion
+
 $$
 \begin{aligned}
 Pw=0,\quad Sw=w,\quad w|_{t=0,9}=0
@@ -290,10 +327,12 @@ Pw=0,\quad Sw=w,\quad w|_{t=0,9}=0
 \end{aligned}
 \tag{13}
 $$
+
 It applies to the direct sum including the singlet. All estimates below use
 the original full projector. There is no half-compressed projector.
 
 Write $a=a_*$, $g_0=c_*/2$, and define
+
 $$
 \begin{aligned}
 A_i={T_i-T_i^\dagger\over2i},\quad
@@ -301,17 +340,20 @@ A_i={T_i-T_i^\dagger\over2i},\quad
  D_b={61\over40}-\sum_{i=1}^5B_i,\quad F_b=\sum_{i=1}^5v_iA_i.
 \end{aligned}
 $$
+
 Then $H=\chi_s(D_b+iF_b)$ and
 $H^2=D_b^2+F_b^2+i[D_b,F_b]$. The first two terms preserve chirality.
 Commuting a coordinate step past the ordered fifth step costs at most $3a$,
 by replacing its three other coordinate factors successively. Adjoints give
 the same bound. Consequently
+
 $$
 \begin{aligned}
 \|QH^2S\|\le(12+8\cdot3)a=36a.
 \end{aligned}
 \tag{14}
 $$
+
 Indeed $\|v_i\|<1$, the twelve distinct coordinate pairs cost $a$, the
 eight ordered pairs involving 5 cost $3a$, and the same-index commutators
 vanish.
@@ -320,14 +362,17 @@ Put $Y=Q|H|S$, $D_+=Q|H|Q$, $D_-=S|H|S$, with each compression
 restricted to its range. The last two are at least $g_0I$ and
 $D_+Y+YD_-=QH^2S$. Differentiating $e^{-zD_+}Ye^{-zD_-}$ and integrating
 from zero to infinity gives
+
 $$
 \begin{aligned}
 Y=\int_0^\infty e^{-zD_+}(QH^2S)e^{-zD_-}\,dz,
  \qquad \|Y\|\le18a/g_0.
 \end{aligned}
 $$
+
 For the first two conditions in (13), $Hw=-|H|w$ and $QHw=iF_bw$.
 It follows that
+
 $$
 \begin{aligned}
 \|F_bw\|\le {3\over4J}\|w\|.
@@ -336,21 +381,26 @@ $$
 $$
 
 Use the finite centered sine window
+
 $$
 \begin{aligned}
 d_J(j)=(J+1)^{-1/2}\sin{\pi(j+J+1)\over2J+2}
  \quad(-J\le j\le J),\qquad \omega(n)=\prod_{i=1}^4d_J(n_i),
 \end{aligned}
 $$
+
 zero outside its indicated range. For probability Haar measure on an
 auxiliary angle torus, put
+
 $$
 \begin{aligned}
 (\mathcal Vw)(\theta)=\sum_n\omega(n)e^{-in\cdot\theta}T^nw,
  \qquad T^n=T_1^{n_1}\cdots T_4^{n_4},
 \end{aligned}
 $$
+
 and define
+
 $$
 \begin{aligned}
 f_\theta=\sum_{i=1}^5v_i\sin\theta_i,\qquad
@@ -358,16 +408,19 @@ f_\theta=\sum_{i=1}^5v_i\sin\theta_i,\qquad
 \end{aligned}
 \tag{16}
 $$
+
 Orthogonality of distinct integer angle characters makes $\mathcal V$
 isometric even when distinct integer shifts reach the same lattice site.
 The window has norm one, and its first difference has norm
 $2\sin(\pi/(4J+4))\le\pi/(2J+2)$. For multiplication by $e^{i\theta_i}$,
 the corresponding shift error is at most
+
 $$
 \begin{aligned}
 e_i={\pi\over2J+2}+(4-i)Ja.
 \end{aligned}
 $$
+
 To see this, the coefficient at $n$ is
 $\omega(n)(T^nT_i-T^{n+e_i})+ (\omega(n)-\omega(n+e_i))T^{n+e_i}$;
 in the first term at most $(4-i)J$ coordinate factors are commuted. Here
@@ -376,6 +429,7 @@ error is the displayed $e_i$. Character orthogonality and the triangle
 inequality give the bound. Adjoint errors are equal, and replacement of the
 four factors in the fifth step costs $\sum_{i=1}^4e_i$. Equations (15)–(16)
 therefore imply
+
 $$
 \begin{aligned}
 \|f_\theta\mathcal Vw\|_2
@@ -384,10 +438,12 @@ $$
 \end{aligned}
 \tag{17}
 $$
+
 The last inequality uses $J\ge32\pi/c_*$, $\pi>3$, and $12Ja=c_*/4$.
 
 The following separation argument uses the skew geometry. On every
 nine-point angle orbit
+
 $$
 \begin{aligned}
 (\theta_1+2\pi l/9,\theta_2-2\pi l/9,\theta_3,\theta_4),
@@ -395,6 +451,7 @@ $$
 \end{aligned}
 \tag{18}
 $$
+
 at most one point has $|f_\theta|\le\delta$, where $\delta=1/400$ and
 $f_\theta^2=|f_\theta|^2I$. Put $\overline s=\frac15\sum_{i=1}^5\sin\theta_i$.
 The five-vector Gram matrix gives
@@ -404,11 +461,13 @@ $\kappa=\pi j/9$, $1\le j\le4$. The moving angles have midpoints
 $\mu_1,\mu_2$, with opposite increments. The other three sines are
 unchanged. If their mean is $m_3$, the Cauchy–Schwarz inequality for a
 zero-sum contrast gives, at either point,
+
 $$
 \begin{aligned}
 |\sin\theta_i-m_3|\le2\delta/\sqrt3\quad(i=1,2).
 \end{aligned}
 $$
+
 Thus $|\cos\mu_i|\le2\delta/(\sqrt3\sin\kappa)<9/1000 <\sin(1/100)$, using $\sin(\pi/9)>1/3$ and $\sqrt3>5/3$.
 Each midpoint is within $1/100$ of an odd multiple of $\pi/2$.
 For any unchanged sine, its difference from the average of the two values
@@ -436,6 +495,7 @@ Finally let
 $W_l(x)=(\mathcal Vw)(\theta_1+\pi l/9,\theta_2-\pi l/9,\theta_3,\theta_4)(x)$,
 $0\le l<18$. If $w$ vanishes on both seams, finite character summation
 selects shifts with endpoint on each seam and gives, at $t=t(x)$,
+
 $$
 \begin{aligned}
 \sum_l e^{-i\pi lt/9}W_l(x)=0,\qquad
@@ -443,6 +503,7 @@ $$
 \end{aligned}
 \tag{19}
 $$
+
 In fact $T^nw(x)$ reads $w$ at $t+n_1-n_2$; transport and any deck
 sign do not change its zero value there. Adding and subtracting (19) gives
 separate zero sums on the even and odd nine-point orbits. Each has at most
@@ -452,12 +513,14 @@ sum of the others. At least one ninth of the total squared norm therefore
 lies off a possible small point. Sum over sites and both orbits and integrate
 over the auxiliary angles. Translation invariance counts each integral
 eighteen times, yielding
+
 $$
 \begin{aligned}
 \|f_\theta\mathcal Vw\|_2\ge{\delta\over3}\|\mathcal Vw\|_2
  ={1\over1200}\|w\|.
 \end{aligned}
 $$
+
 This contradicts (17), since $49/128000<1/1200$, unless $w=0$.
 This proves (13).
 
@@ -485,14 +548,16 @@ cancels the minus. The source pairing is consequently preserved. The reverse
 matrix is $\bar M^{-1}$, so this source rule also squares to one. It applies
 to (9) after pullback and defines no exchange on hidden full-frame coordinates.
 
-## The exact free sterile determinant
+## 4. The exact free sterile determinant {#sec-ou-apph-native-skew-weyl-determinant}
 
 Use representatives
+
 $$
 \begin{aligned}
 x=(t+j,j,k,l),\quad 0\le t<18,\quad 0\le j,k,l<9.
 \end{aligned}
 $$
+
 The independent periods in these coordinates are $(18,0,0,0)$, with sign
 $-1$, and three length-nine spatial periods with sign $+1$. Indeed
 $18e_1=9w+9v$, so the first sign is $-1$. Reflection on the cover sends
@@ -503,6 +568,7 @@ normal antiperiodicity are accounted for, although seam fermions are unobserved.
 
 Let $L_s=9^3=729$; the subscript $\nu$ will denote the sterile singlet.
 Define the spatial-zero sterile readouts
+
 $$
 \begin{aligned}
 r_a(t)=L_s^{-1/2}\sum_{j,k,l}(E_-^\dagger q_\nu(t+j,j,k,l))_a,
@@ -510,24 +576,30 @@ r_a(t)=L_s^{-1/2}\sum_{j,k,l}(E_-^\dagger q_\nu(t+j,j,k,l))_a,
  \bar r_a(t)=L_s^{-1/2}\sum_{j,k,l}(\bar q_\nu(t+j,j,k,l)E_+)_a.
 \end{aligned}
 $$
+
 Here $a=1,2$ is a reduced spin index. Consequently
+
 $$
 \begin{aligned}
 \Theta_{C_0}r_a(t)=-\bar r_a(18-t),\qquad 1\le t\le8.
 \end{aligned}
 \tag{20}
 $$
+
 For $-C_0$ the right side has the opposite sign.
 
 In this spatial sector the four angles are
 $(\tau,-\tau,0,0)$, and the fifth is zero, with
+
 $$
 \begin{aligned}
 \tau\in\mathcal T=\{(2j+1)\pi/18:0\le j<18\}.
 \end{aligned}
 $$
+
 Write $a_0=59/40$, $c=\cos\tau$, and let $h$ denote the positive square root.
 The original symbol is
+
 $$
 \begin{aligned}
 b=-a_0-2c,\quad f=\sqrt2 C_0\sin\tau,\quad
@@ -536,6 +608,7 @@ b=-a_0-2c,\quad f=\sqrt2 C_0\sin\tau,\quad
 \end{aligned}
 \tag{21}
 $$
+
 At these frequencies $\sin\tau\ne0$, so $h+b>0$. In fact the sterile
 kinetic map is invertible at every spatial frequency, as proved in the next section.
 Use the unitary time Fourier transform with column factor
@@ -544,6 +617,7 @@ transform already specified. Use its positive-chirality coordinates
 $X=E_+^\dagger\widehat\psi_\nu$ and $\bar X=\widehat{\bar\psi}_\nu E_+$.
 In these sterile coordinates, the lower row of $H\psi=h\psi$ and the sterile
 density give
+
 $$
 \begin{aligned}
 \widehat q^-_\nu={-iE_-^\dagger fE_+\over h+b}X,
@@ -551,6 +625,7 @@ $$
 \end{aligned}
 \tag{22}
 $$
+
 As an algebraic abbreviation only, let $\omega_\nu$ be sterile top
 extraction divided by its own explicitly nonzero top coefficient. Then
 $\omega_\nu(X_i\bar X_j)=\delta_{ij}/2$,
@@ -562,6 +637,7 @@ by a charged or coupled vacuum. Equivalently every formula below can be
 multiplied by that fixed nonzero sterile coefficient.
 
 From (20)–(22), with $u,v\in\{1,3\}$,
+
 $$
 \begin{aligned}
 \omega_\nu((\Theta_{C_0}r_a(u))r_b(v))
@@ -572,6 +648,7 @@ $$
 \end{aligned}
 \tag{23}
 $$
+
 Here the row-first contraction contributes a minus, the deck reflection in
 (20) contributes a minus, and $e^{-18i\tau}=-1$ is retained in the
 Fourier covariance. More explicitly the column-row covariance at displacement
@@ -582,15 +659,18 @@ $i\sqrt2\sum e^{i\tau(u+v)}\sin\tau/[36(h+b)]$, which equals
 $-g_{u+v}/\sqrt2$. This verifies every sign in (23).
 
 Take
+
 $$
 \begin{aligned}
 F=r_1(1)r_1(3).
 \end{aligned}
 \tag{24}
 $$
+
 It is a sterile, hence gauge-invariant, even polynomial on the strict positive
 half. Its two linear factors are independent by (13) and the readout-surjectivity argument. Reflection reverses their
 order. Direct four-variable extraction gives
+
 $$
 \begin{aligned}
 \omega_\nu((\Theta_C F)F)
@@ -599,6 +679,7 @@ $$
 \end{aligned}
 \tag{25}
 $$
+
 For example the reflected order is row-at-3, row-at-1, column-at-1,
 column-at-3. The direct matching gives the positive diagonal product and the
 exchanged matching its negative. For $-C_0$ both reflected generators change
@@ -608,6 +689,7 @@ We prove $d<0$ exactly. For a function of $c=\cos\tau$ write angle brackets
 for its average over $\mathcal T$, and put
 $h_n=\langle h(c)\cos(n\tau)\rangle$. Finite character orthogonality and
 $h^2-b^2=2\sin^2\tau$ give
+
 $$
 \begin{aligned}
  g_n&=\tfrac12\langle(h+a_0+2c)
@@ -615,18 +697,22 @@ $$
  g_2&=1+h_1,\qquad g_4=g_2+h_3,\qquad g_6=g_2+h_3+h_5.
  \end{aligned}                                                    \tag{26}
 $$
+
 The last two identities use
 $\sin((n+2)\tau)/\sin\tau-\sin(n\tau)/\sin\tau =2\cos((n+1)\tau)$; all constant and $c$ terms at frequencies 3 and 5
 have zero average.
 
 Set
+
 $$
 \begin{aligned}
 A={118-\sqrt{562}\over80},\qquad B={118+\sqrt{562}\over80}.
 \end{aligned}
 $$
+
 Then $1<A<B$, $(A+B)/2=a_0$, and
 $h(c)=\sqrt2\sqrt{(c+A)(c+B)}$. For $-1\le c\le1$,
+
 $$
 \begin{aligned}
 h(c)=\sqrt2(c+a_0)-{\sqrt2\over\pi}
@@ -634,6 +720,7 @@ h(c)=\sqrt2(c+a_0)-{\sqrt2\over\pi}
 \end{aligned}
 \tag{27}
 $$
+
 One elementary derivation puts $\rho=a_0+d_0\cos\theta$,
 $d_0=(B-A)/2$. The integral without its prefactor is
 $d_0^2\int_0^\pi\sin^2\theta/(c+a_0+d_0\cos\theta)\,d\theta$.
@@ -643,6 +730,7 @@ $\cos^2\theta$ by its denominator evaluates it as
 $\pi(z-\sqrt{z^2-d_0^2})$, with $z=c+a_0>d_0$. This is (27).
 
 For $\rho>1$, put $q=\rho-\sqrt{\rho^2-1}\in(0,1)$. The Poisson series
+
 $$
 \begin{aligned}
 {1\over\rho+\cos\tau}
@@ -650,10 +738,12 @@ $$
        \sum_{m\in\mathbb Z}(-q)^{|m|}e^{im\tau}
 \end{aligned}
 $$
+
 is absolutely convergent. Since
 $\langle e^{im\tau}\rangle=0$ unless $18\mid m$, in which case it is
 $(-1)^{m/18}$, its exact finite-frequency coefficients for $1\le n<18$
 are
+
 $$
 \begin{aligned}
 R_n(\rho):=\left\langle{\cos(n\tau)\over\rho+\cos\tau}\right\rangle
@@ -662,34 +752,41 @@ R_n(\rho):=\left\langle{\cos(n\tau)\over\rho+\cos\tau}\right\rangle
 \end{aligned}
 \tag{28}
 $$
+
 This follows by summing aliases $m=18k-n$; the antiperiodic alias has its
 minus, not a periodic plus. For $n=1,3,5$, $R_n<0$, and
+
 $$
 \begin{aligned}
 q^3-q^{15}-(q^5-q^{13})=(1-q^2)(q^3+q^{13})>0.
 \end{aligned}
 $$
+
 The density in (27) is positive on $A<\rho<B$. Hence (27)–(28) imply
+
 $$
 \begin{aligned}
 h_1>0,\qquad h_3>h_5>0.
 \end{aligned}
 \tag{29}
 $$
+
 For $h_1$, the linear term contributes $\sqrt2/2>0$; for $h_3,h_5$
 it contributes zero. These are strict positive integrals on a nonempty
 interval, not numerical signs. Substitution in (26) now gives
+
 $$
 \begin{aligned}
 g_2g_6-g_4^2=g_2(h_5-h_3)-h_3^2<0,\qquad d<0.
 \end{aligned}
 \tag{30}
 $$
+
 The endpoints $A,B$ cause no singularity: $A>1$, and the numerator density
 vanishes there. The Poisson series is uniformly absolutely convergent for
 $\rho\in[A,B]$, justifying the averages and integration in (27)–(29).
 
-## A nonzero scalar with the prescribed phase and full integration
+## 5. A nonzero scalar with the prescribed phase and full integration {#sec-ou-apph-native-skew-weyl-integration}
 
 Let $u_0$ be identity links and $n_x=e_2$ at every site. Every word defect
 in (1)–(3) vanishes, so $W(u_0)=1$ and $u_0\in\Omega$. We first prove
@@ -720,18 +817,21 @@ $Q|_P$ commutes with the endpoint antiunitary $\mathcal J$. Its polar
 positive factor has strictly positive determinant. Its unitary factor takes
 paired bases to paired bases and has determinant one: nonreal eigenvalues
 pair by conjugation and real eigenspaces have even dimension. Thus
+
 $$
 \begin{aligned}
 \mathcal D(u_0):={e_F\over\sigma(u_0)}\det(q_F^\dagger p_F)>0.
 \end{aligned}
 \tag{31}
 $$
+
 This includes the fixed free paired sterile volume. The total rank is
 $n_P=m=32N$ there. Because $m$ is a multiple of four, extraction in the
 all-columns-then-all-rows order has vacuum sign
 $(-1)^{m(m-1)/2}=+1$: each term
 $-\bar c_i(D_F)_{ij}c_j$ is $c_j\bar c_i(D_F)_{ij}$, and grouping the pairs
 produces precisely that sign. Define on the support
+
 $$
 \begin{aligned}
 \mathcal D(u)=
@@ -743,6 +843,7 @@ $$
 \end{aligned}
 \tag{32}
 $$
+
 This is frame independent. Under $p_F\mapsto p_FA$, $q_F\mapsto q_FB$,
 the determinant changes by $\det A/\det B$, and $e_F$ by its reciprocal.
 The same cancellation applies to inserted coefficients in (8). At unequal
@@ -750,6 +851,7 @@ ranks a bilinear density cannot saturate the vacuum, proving the zero in
 (32), rather than dividing through it. Near $u_0$, ranks stay equal and
 (5), (7), (32) are continuous. There is consequently an open neighborhood
 $\mathcal U\subset\Omega$ of $u_0$ such that
+
 $$
 \begin{aligned}
 \operatorname{Re}\mathcal D(u)>\mathcal D(u_0)/2>0
@@ -757,6 +859,7 @@ $$
 \end{aligned}
 \tag{33}
 $$
+
 This statement uses the full complex Kato/linear-dual section at each $u$.
 It does not make the phase constant on $\mathcal U$.
 
@@ -767,6 +870,7 @@ Use any reflection-invariant maximum metric on the finitely many primitive
 matrices and directions. Let $y_+(u)$ be the tuple of closed-positive-half
 bosonic data and let $\mathscr V_+$ denote its list of primitive variables. In the positive
 half choose the continuous bump
+
 $$
 \begin{aligned}
 f(y_+)=\prod_{z\in\mathscr V_+}
@@ -774,6 +878,7 @@ f(y_+)=\prod_{z\in\mathscr V_+}
 \end{aligned}
 \tag{34}
 $$
+
 Here $z_0$ is the corresponding identity link or $e_2$, and all distances
 are ordinary matrix or vector distances. A sufficiently small *fixed*
 $\varepsilon>0$ ensures that
@@ -785,6 +890,7 @@ closed-half coefficient algebra. The theorem concerns that full even algebra
 and makes no assertion of failure on its smaller gauge-invariant even algebra.
 
 Consequently the exact scalar
+
 $$
 \begin{aligned}
 J_f:=\mathcal I((\Theta f)f)
@@ -793,6 +899,7 @@ J_f:=\mathcal I((\Theta f)f)
 \end{aligned}
 \tag{35}
 $$
+
 All factors outside $\mathcal D$ are nonnegative, (33) applies wherever
 they are nonzero, and the integrand has strictly positive real part on a
 nonempty product-open set. Haar and round probabilities have full support,
@@ -809,6 +916,7 @@ other fermion coordinates are already saturated or integrated by the single
 full coefficient extraction (8).
 
 Finally, for every even sterile insertion $T$, exact block extraction gives
+
 $$
 \begin{aligned}
 \mathcal I_u(T)=2^m\mathcal D(u)\,
@@ -816,6 +924,7 @@ $$
 \end{aligned}
 \tag{36}
 $$
+
 Here the singlet is independent of all bosonic variables and the charged
 phase remains in $\mathcal D(u)$. The sterile row rank is $2N=26244$, the
 charged row rank $30N=393660$, both multiples of four. Moving sterile
@@ -836,7 +945,9 @@ Apply (36) to $(\Theta_CF)F$, whose constant sterile value is $d<0$ by
 as their reflected integrals are nonzero. Since their diagonals are nonzero
 opposite real multiples, no nonzero common scalar can place both in $[0,\infty)$. This completes the theorem.
 
-## Boundaries, related results, and reconstruction scope
+:::
+
+## 6. Boundaries, related results, and reconstruction scope {#sec-ou-apph-native-skew-weyl-scope}
 
 The descent argument holds on all of $\operatorname{supp}\mu$, including attainable hard-cutoff boundaries, by the strict gap and closed commutator bounds of [1, §4]. Weight-zero configurations contribute zero; the support is $\overline\Omega$, without an identification with every simultaneous weak-cutoff configuration. The nonzero integral uses an open subset of the original positive-density set with its exact weight at $p=252$. Identity links establish (31), after which a fixed open neighborhood of independent primitive fluctuations is integrated. There is no conditioning on flat fields and no replacement of the weight. No power, volume, spacing, concentration, thermodynamic, or continuum limit is taken. All radii may be independently prescribed and positive: the model, path, and readouts use the full unit directions, and the rescaled reflection of $\phi$ is exactly reflection of $n$.
 
@@ -846,7 +957,7 @@ Kikukawa and Usui's *Reflection Positivity of Free Overlap Fermions* [5, §§II�
 
 For the problem of constructing an interacting chiral lattice measure [7, Open Problem 2], the consequence is precise. A native bosonic principal geometry and a positive bosonic reflection law do not give mixed reflection positivity for the retained ordered-five-step Weyl source law under the entire stipulated class of geometric constant spin exchanges. The declared bosonic family contains the member treated here. This leaves other fermionic models and reflection prescriptions undecided. Dynamical selection of three generations, action, vacuum, and scales; mirror decoupling; a positive interacting chiral continuum measure; continuum and Lorentzian reconstruction; gravity; and flavor remain open. The Riemann hypothesis is unused. The four-question common-action objective still has model-level constructions for all four questions and first-principles completion for none [7, §15.1].
 
-## References
+## 7. References {#sec-ou-apph-native-skew-weyl-references}
 
 1. *A finite gauge–Higgs law with native principal geometry and reflection positivity*, §§1–4 and §6, especially (8), (12)–(18), and (25)–(27). [Commit-pinned source](https://github.com/the-omega-institute/trureturing-books/blob/bc4627e37a86e9c169b37a9bafe687c7298e458a/books/omega-unification/en/appendix-h-native-metric-positive-law.md).
 2. *Exponential locality of the Higgs measure current on the five-step Weyl determinant line*, §§1–4, especially (2)–(6), for the prescribed phase conventions. [Commit-pinned source](https://github.com/the-omega-institute/trureturing-books/blob/6b51b9d9003aeb6e84fd4e8c44a5deb084c101f2/books/omega-unification/en/appendix-h-native-higgs-current-locality.md).
