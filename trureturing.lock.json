@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b238cdedf639a3291da672e6bfeb4f05407a0ee7",
-  "pinned_at": "2026-12-31T01:48:44Z",
+  "commit": "8bde5f5a4d7a3e7607d0159e2f42827fb6dd6b20",
+  "pinned_at": "2026-12-31T03:01:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17885,6 +17885,19 @@
       "statement_id": "sha256:bb23464f655e662c10a4fd41454d4b209e3180183148d672bbb54ae3b0ab943a",
       "line": 537,
       "signature": "theorem physical_common_period_seven_iff (p : ℕ) : PhysicalCommonPeriod 7 p ↔ 2520 ∣ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisRadiusFifteen.refutes_radius_fifteen": {
+      "module": "D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisRadiusFifteen",
+      "name": "D5.S3.Combinatorics.Polycubes.GroupedRounding.SevenAxisRadiusFifteen.refutes_radius_fifteen",
+      "kind": "theorem",
+      "statement_id": "sha256:945c6b9d0eb8505bd9ee219ed9b5d41b83fcfc6133fca2dfe11330f9a73ddc9c",
+      "line": 221,
+      "signature": "theorem refutes_radius_fifteen : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
