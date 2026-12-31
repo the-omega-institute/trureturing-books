@@ -831,3 +831,27 @@ For an outer control $t=a,b$, the function $f_t=(t-1)/(t+1)$ is a unit unless $t
 ~~~sh
 python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-seven.py
 ~~~
+
+### The sharp reset test for a six-angle length difference
+
+Assume two nonempty words have strictly acute phase angles, one with $m\le5$ angles and the other with six. Equality of signed matrices implies congruence of the two angle sums modulo $2\pi$, since the individual determinants are the phases. Assume also that the two cosine products equal a common reset $r$.
+
+If the smaller-count word has the longer sum, it must have five angles and the other sum $s$ must satisfy $0<s<\pi/2$. The five complementary angles then sum to $\pi/2-s$, so the cosine product of the word with longer sum is less than $\cos s$. The smaller sum has cosine product at least $\cos s$. Therefore any nonzero difference has the six-angle word longer, with sums $s+2\pi$ and $s$ for $0<s<\pi$.
+
+By concavity of $\log\cos$, the longer word has reset at most
+$$
+B(s)=\cos^6((2\pi+s)/6).
+$$
+For $0<s<\pi/2$, the smaller sum has cosine product at least $\cos s$, with strict inequality when $m\ge2$. This follows by iterating $\cos a\cos b-\cos(a+b)=\sin a\sin b$. There is a unique $s_*$ in $(2\pi/5,\pi/2)$ with $B(s_*)=\cos s_*$. For $s\le2\pi/5$, $B(s)\le 1/64<\cos(2\pi/5)$. Thereafter $\log(B(s)/\cos s)$ has positive derivative $\tan s-\tan((2\pi+s)/6)$ and tends to infinity. Define $r_* = B(s_*)$. For $m\ge2$ a nonzero difference requires $s>s_*$, hence $r<r_*$ by strict decrease of $B$.
+
+This threshold is sharp for the sum and reset conditions. For each $0<r<r_*$, take the unique $s\in(s_*,\pi)$ with $B(s)=r$, and take six equal angles for the longer sum. On the connected open simplex of smaller-side angles summing to $s$, the infimum of the cosine product is $\cos s$ for $s<\pi/2$ and zero otherwise, by approaching its boundary. Both bounds are strictly below $B(s)$. The maximum is $A_m(s)=\cos^m(s/m)$. For $m\ge2$, $A_m(s)\ge A_2(s)$ because $n\log\cos(s/n)$ is increasing for real $n\ge2$. With $t=(\pi-s)/6$, one has
+$$
+A_2(s)=\sin^2(3t)>\sin^6t=B(s)
+$$
+from $\sin(3t)-\sin^3t=\sin t(3-5\sin^2t)>0$. Continuity supplies strictly acute angles with exactly the desired sum and reset. For one smaller-side angle the achievable interval is $(0,r_*]$. The endpoint uses that angle equal to $s_*$ and six equal longer angles. Below the endpoint take $s=\arccos r$ and vary the six-angle product from its zero infimum to $B(s)>r$ at the fixed longer sum.
+
+The threshold is $r_*=x_*^3\approx0.0003009297221$, with $x_*$ the root in $(0.067012,0.067013)$ of
+$$
+31x^3-48x^2+18x-1=0.
+$$
+This follows by setting $x=\cos^2((2\pi+s_*)/6)$ and equating the sixth-angle cosine to $x^3$. The replay verifies this rational root isolation. In particular, reset at least $r_*$ implies actual length equality for strictly acute $3+6$ and $4+6$ signed matrix matches. The constructions below the threshold establish sharpness for phase sums and reset.

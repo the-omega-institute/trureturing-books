@@ -301,3 +301,185 @@ At each of $31,107,131,139,1171$, the point $[48]W$ reduces to the identity. The
 Use the same three sign choices at every place. The base Jacobi triple with the fixed correction on its second component and the base signed chord triple are rational functions on the preparation curve. They have the same squares, and all three corresponding components are positive on the same reference interval. Hence they agree on that interval and are identical on the integral curve. The quotient formulas at 139 therefore specialize the same rational triple even when the original chord expression has a nonunit divisor.
 
 Test the eight sign triples and all four masks with the homogeneous central Cayley equation. The numbers of surviving sign-and-mask pairs after the five successive constraints are $27,16,7,3,0$. After the first four tests, only sign $(-1,1,1)$ in masks 11 and 15 and sign $(1,1,1)$ in mask 14 remain. At 1171 each of these has a degree-20 polynomial with unit leading coefficient and no root in the residue field. The leading coefficient excludes infinity. Thus the entire displayed set has no strictly acute rational marked reply with the stipulated matrix and reset, for any of the eight sign choices. In particular it contains the whole cyclic orbit. The earlier smaller-prime mask-14 density describes only the subset of places in that sieve.
+
+### Eleven residue tests on the full rational translate
+
+Retain the fixed CRT preparation parameters and consider $R+[48]E(\mathbf Q)$. At every prime in the table, enumerate the full finite group, apply multiplication by 48, and add the reduced anchor. For each resulting preparation, test the same eight signed marks and four reply masks. The first two primes use complete finite signed word enumeration. The others use the necessary homogeneous central equation, retaining any undefined chart. At 131 the missing chord quotient is recovered by $r=-y([39]G)/(\ell k)$ with unit denominator. At 139 use the already verified regular signed Jacobi formulas.
+
+| Prime | Size of the translated image |
+|---:|---:|
+| 11 | 1 |
+| 19 | 1 |
+| 31 | 1 |
+| 107 | 1 |
+| 131 | 3 |
+| 139 | 3 |
+| 1171 | 38 |
+| 1367 | 14 |
+| 1427 | 15 |
+| 1523 | 16 |
+| 3499 | 12 |
+
+The first seven places retain 1153 of the 10944 sign, mask and preparation residue tuples in the Cartesian product. A search through the 240 primes congruent to 3 modulo 4 in $1171<p\le5000$ found exactly the four additional places in the table with full image size at most 16. Their 57 preparation rows all have regular target charts. Across the eight sign triples and four masks, the 1824 central polynomials all have degree 20. Of these, 656 have no projective root.
+
+To combine the tests, for each fixed sign and mask multiply the number of retained preparation residues at each prime, then sum over the signs and masks. This gives 9016104 retained tuples out of 441262080, or $375671/18385920\approx2.043254\%$. Twelve sign-and-mask pairs have a nonempty product. Every rational reply on the full translate must reduce to one of these tuples. The simultaneous reductions of rational points form a subset of this Cartesian product, so the percentage describes the finite tests.
+
+### What a rational reply would imply for the preparation rank
+
+On this fixed preparation curve, direct rational addition gives a nonzero two-torsion point $T=R+W=(z,0)$. Write the cubic after shifting $x$ by $z$ as $X(X^2+aX+b^2)$, with $b>0$. Here $b$ and $v=\sqrt{a-2b}$ are rational, and the point $H=(z-b,bv)$ in the original chart doubles to $T$. The replay verifies all these identities exactly. The good reductions at 7 and 11 have orders 8 and 12, so the rational torsion order divides 4. The point $H$ has order four and generates the torsion. The reductions of $W$ have orders 8 and 12, so $W$ has infinite order.
+
+At $(\ell,p)=(2,7),(3,11),(19,647)$, enumerate the full reduced group and the image of multiplication by $\ell$. Their sizes are respectively $(8,4),(12,4),(608,32)$. In each case none of the four reductions of $W+jH$, for $0\le j<4$, belongs to the image of multiplication by $\ell$. Hence the class of $W$ in the rational group modulo torsion is divisible by none of $2,3,19$.
+
+If the rational rank is one, write $W=kG+T_0$ with $G$ a generator modulo torsion and $T_0$ torsion. Then $k$ is coprime to $114=2\cdot3\cdot19$. Choose integers $u,v$ with $uk+114v=1$. Multiplication by 48 kills $T_0$, so
+$$
+[48]G=[48u]W+[5472v]G.
+$$
+Every preparation in $R+[48]E(\mathbf Q)$ then belongs to the five-prime excluded set $R+[48]\mathbf ZW+[5472]E(\mathbf Q)$. Thus a rational physical reply on the full translate requires rational rank at least two.
+
+The torsion relation has a symbolic form. In the quartic chart with origin $(A,\eta)$, the following identities hold over $\mathbf Q(A,B)$. The point $T$ is the image of $(-1/A,\eta/A^2)$ and the image of $(B,2\sin(\mathrm{first}))$ doubles to $T$. The parabola anchor satisfies $R+W=T$. The replay substitutes both rational half-angle phases into the quartic coefficients, applies the cubic chart, and verifies the three identities by exact rational-function arithmetic. These identities specialize wherever the displayed formulas are regular and the cubic is smooth. The rank-one exclusion uses the additional reduction tests on the fixed pencil.
+
+### A congruence family with the rank-one obstruction
+
+Keep the preparation pairs of the preceding congruence family and impose six further prime conditions. At every prime dividing
+$$
+N=7\cdot11\cdot31\cdot43\cdot59\cdot71\cdot79\cdot83\cdot103\cdot107\cdot131\cdot139\cdot647\cdot1171
+$$
+take the residues of the fixed CRT pair. At 239 allow any of the 3024 certified pairs. This gives 3024 classes modulo $239N=102447789846674420852214668311$. For each fixed rational pair in this family, the comparison rationality and all-sign finiteness theorems apply. Moreover, if the preparation curve has rational rank one, the full translate $R+[48]E(\mathbf Q)$ admits no strictly acute rational physical reply in any of the four masks.
+
+To see the transfer, take $H$ from the quartic point $(B,2\sin(\mathrm{first}))$ and $T=2H$. Use the anchor $R=T-W$, which agrees with the three-point parabola anchor by the rational-function identity above. In the elliptic chart written as $y^2=x^3+c_2x^2+a_4x+a_6$, the boundary point $W$ uses the denominator $4\eta^2$ in its first coordinate and $4\eta$ in its second. The chart for $H$ uses $B-A$ and $\eta$. For $R$ the difference between the first coordinates of $T$ and $W$ is a unit, and the inverse quartic chart at $R$ has a unit denominator. These facts hold at $7,11,31,107,131,139,647,1171$ by reduction. Each new pair therefore has the same reduced cubic, points and chart at the eight places.
+
+The sign labels can be fixed uniformly. Over the function field of the generic preparation quartic the signed chord and corrected Jacobi components have equal squares. The quartic is geometrically integral over the parameter field, since its smooth degree-four specialization at 31 witnesses a nonzero discriminant. Each ratio of the two corresponding components is thus a constant sign. A common positive reference interval gives the positive sign for all three, so the rational formulas agree identically. This identity specializes wherever the expressions are regular. In particular at 139 the cancelled Jacobi formulas evaluate the same signed target as the chord formulas on the other places.
+
+The reductions at 7 and 11 force the same order-four rational torsion and infinite order of $W$. The three divisibility witnesses at 7, 11 and 647 transfer because the full reduced groups and the points $W+jH$ are unchanged. At the other five primes the same 160 signed central tests on the reduced anchor apply. The proof now uses the same rank-one decomposition in each fibre. For a second rational parameter pair with residues $(1,2)$ at 239, the replay checks all eight groups and the required denominators, all three divisibility witnesses and all 160 signed tests. The rank hypothesis remains a condition on the individual curve.
+
+### A normalized cubic and explicit sections
+
+Write $\alpha=2\arctan A$ and $\beta=2\arctan B$ for the first two preparation phases. Set
+$$
+s=\frac{4A}{(1+A^2)(1+B^2)},\qquad t=s^2+s\sin(\beta-\alpha).
+$$
+If $T=(z,0)$ in the original cubic, the change $x=z+4X$, $y=8Y$ gives
+$$
+Y^2=X\bigl(X^2+(1+2t)X+t^2\bigr).
+$$
+Its discriminant is $16t^4(1+4t)$. The sections on this model are
+$$
+T=(0,0),\qquad H=(-t,t),\qquad W=(-s^2,s^2\cos(\beta-\alpha)).
+$$
+For the last point, the cubic evaluated at $X=-s^2$ becomes
+$s^4\bigl(1-((t-s^2)/s)^2\bigr)=s^4\cos^2(\beta-\alpha)$. The translation and scaling, and the coordinates of all three points, are exact identities over $\mathbf Q(A,B)$. Thus the elliptic model depends on a single rational parameter $t$, and the boundary section retains the explicit geometric data $s$ and $\beta-\alpha$.
+
+### Rank on the normalized base and the marked double cover
+
+Over $\mathbf C(t)$ the normalized cubic has discriminant $16t^4(1+4t)$ and invariant $c_4=16(t^2+4t+1)$. At infinity put $u=1/t$ and use the minimal model with coefficients $a_2=u^2+2u$, $a_4=u^2$. The valuations of $(c_4,c_6,\Delta)$ are $(2,3,7)$ there. The only singular fibres are thus of types $I_4$ at 0, $I_1$ at $-1/4$, and $I_1^*$ at infinity. The elliptic surface is rational: the equation is $Y^2-X^2=X(t+X)^2$, and the rational variables $a=Y/X$, $b=(t+X)/X$ give
+$$
+X=(a^2-1)/b^2,\qquad Y=aX,\qquad t=(b-1)X.
+$$
+The relatively minimal rational elliptic surface has Picard number ten. The root lattices of the reducible fibres are $A_3$ and $D_5$ of ranks three and five. Shioda--Tate gives geometric generic rank $10-2-3-5=0$. The trivial lattice has discriminant of magnitude 16, since each of $A_3,D_5$ has discriminant four. Unimodularity of the Néron--Severi lattice of the rational surface then gives torsion of order four. The section $H=(-t,t)$ generates it.
+
+Let $q=\tan((\beta-\alpha)/2)$, so the added comparison data satisfy
+$$
+t=s^2+2sq/(1+q^2).
+$$
+Over $K=\mathbf C(t)$ the smooth projective curve $D$ of these data has quartic model
+$$
+Z^2=t(1+q^2)^2+q^2,\qquad Z=s(1+q^2)+q .
+$$
+The boundary point defines the map $D\to E$ by $X=-s^2$, $Y=s^2(1-q^2)/(1+q^2)$. Conversely $q=s(t+X)/(Y-X)$. Hence this is the quadratic base extension obtained by adjoining $\sqrt{-X}$. The divisor of $X$ on $E$ is $2(T)-2(O)$. The divisor $(T)-(O)$ is nonprincipal on the elliptic curve, even after extending the constant field. Thus the double cover is connected and étale. Its smooth projective normalization has genus one. At $(q,Z)=(i,-i)$ the value of $s$ has a simple pole, so this point maps to $O$. Choosing that point as origin makes the degree-two map an isogeny.
+
+For this base change, the group $E(K(D))$ consists of constant points in $E(K)$ and morphisms from $D$ to $E$ taking the chosen origin to $O$. Such morphisms are elliptic homomorphisms. The nonconstant $j$ invariant of $E$ gives geometric endomorphism ring $\mathbf Z$. Since $D$ is isogenous to $E$, this homomorphism group has rank one, and the constant points have rank zero. The covering map itself is primitive in the free group because its degree is two, whereas composition with multiplication by an integer of absolute value at least two would have degree divisible by four. Therefore over the intermediate marked function field the free part has rank one and is generated by $W$.
+
+The full preparation field still contains a further extension. In terms of $q$ and $B$ one has $A=(B-q)/(1+Bq)$ and
+$$
+s=\frac{4(B-q)(1+Bq)}{(1+q^2)(1+B^2)^2}.
+$$
+This rational map has degree four in $B$ over $\mathbf C(q)$. The replay checks coprimality of numerator and denominator. The rank-one result is for the intermediate field with $s,q$ transcendental and the indicated $t$ relation. The next section determines the rank after the additional degree-four extension. The rank at fixed rational preparations remains open.
+
+### Generic rank on the full two-parameter preparation field
+
+The normalized elliptic curve has rank one over $\mathbf C(A,B)$. This concerns rational functions of the two preparation parameters. A fixed rational preparation can have additional rational points.
+
+Use $v=2B/(1+B^2)$, $w=(1-B^2)/(1+B^2)$, $c=1+w$, and $z=2A/(1-A^2)$. Write $D=1+z^2$ and $n=cz(z+v)$. The normalized parameter is $t=n/D$. The extension from $\mathbf C(B,z)$ to $\mathbf C(B,A)$ is quadratic with square class $D$, since $(1+A^2)/(1-A^2)$ is a square root and $A=z/(1+\sqrt D)$. Denote the curve over $\mathbf C(B,z)$ by $E$, and denote the $D$-twist by $E^{(D)}$.
+
+**The quotient has geometric rank zero.** For the elliptic surface over the $z$-line, the simple zeros of $n$, $D+4n$, and $D$ give two fibres of each type $I_4$, $I_1$, and $I_1^*$, respectively. The three quadratics are pairwise coprime and squarefree in projective coordinates. A global Weierstrass model uses $X_0=D^2 X,\ Y_0=D^3Y$ and coefficients $a_2=D(D+2n),\ a_4=D^2n^2$, with $D,n$ viewed as quadratic binary forms. At a zero of $D$ the invariant orders are $2,3,7$. The model is minimal, the Euler number is 24, and the resolved elliptic surface is K3. Its trivial lattice has rank $2+2\cdot3+2\cdot5=18$.
+
+Specialize first at $B=2$, then reduce modulo 13. The six projective fibre locations remain distinct in both specializations. Modulo 13 the $I_4$ fibres are at 0 and 7, the $I_1^*$ fibres at 5 and 8, and the $I_1$ fibres at 11 and infinity. At infinity $D+4n$ has a simple zero, as its homogeneous reduction is $Z(7z+Z)$. The Weierstrass models have the same rational double point types $A_3,D_5$ throughout these specializations. The simultaneous-resolution theorem for rational double points gives smooth proper models after a finite base change of the specialization traits. It applies here to the tame $A_3,D_5$ points, including in residue characteristic 13. Smooth proper specialization therefore injects geometric Néron–Severi groups after tensoring with $\mathbf Q$. See M. Artin, *Algebraic construction of Brieskorn's resolutions*, J. Algebra 29 (1974), 330–348.
+
+Over $\mathbf F_{13^m}$, the trace on the four-dimensional orthogonal complement of the trivial lattice in degree-two étale cohomology is $-\sum_z a_z$. Here $a_z=-\sum_x\chi(x((x+t)^2+x))$ in a finite-$t$ fibre, with the same formula for the two nodal fibre types. Additive fibres contribute zero. This follows by summing the fibre trace formula: degree zero contributes $1+13^m$ over the base and degree two contributes $13^m(1+13^m)$ and the trace on the extra fibre components. Their sum accounts for degrees zero and four of the surface and the trivial lattice in degree two. The replay includes $z=\infty$, with $t=c$. The traces for $m=1,2$ are $12,-220$. The second elementary symmetric coefficient is $182$. Poincaré duality pairs eigenvalues by $\lambda\mapsto 13^2/\lambda$, and the nonzero middle coefficient forces determinant $13^4$. The polynomial for the eigenvalues divided by 13 is, up to a nonzero scalar,
+$$
+13U^4-12U^3+14U^2-12U+13.
+$$
+For any root $U$, the sum $U+U^{-1}$ has irreducible polynomial $13V^2-12V-12$. Its trace $12/13$ is nonintegral, so $U$ is no root of unity. Divisor classes defined over a finite extension would give eigenvalues that become 1 after a power on the Tate-twisted cohomology. The rank of the geometric Néron–Severi group is therefore exactly 18 on the reduction and at most 18 generically. Shioda–Tate gives quotient rank zero.
+
+**The twist has rank one over $\mathbf C(B,z)$.** The twisted model is
+$$
+y^2=x\big((x+n)^2+Dx\big).
+$$
+The discriminant is $16n^4D(D+4n)$. The surface has two $I_4$ and four $I_1$ fibres, so it is a rational elliptic surface with geometric Mordell–Weil rank $10-2-2\cdot3=2$. The geometric torsion is generated by $(0,0)$. Indeed, torsion injects into the component groups of the two $I_4$ fibres by the height formula, so its exponent divides four. The other two points of order two require $\sqrt{D(D+4n)}$. A half of $(0,0)$ must have $x=\pm n$ by the duplication formula, and its squared ordinate would be $n^2(D+4n)$ or $n^2D$. Neither is a square over the geometric constant field with $z$ variable.
+
+Set $u=1+v^2$. Two explicit points are
+$$
+W'=(-c^2z^2,\ c^2z^2(w+vz)),\qquad
+P=(-uz^2,\ \sqrt u\,z^2(c-u-cvz)).
+$$
+Both have infinite order by the torsion calculation. The numerator of $u=(B^4+6B^2+1)/(1+B^2)^2$ has four simple zeros, so $u$ is not a square in $\mathbf C(B)$. The constant involution sends $P$ to $-P$ and fixes $W'$. Thus the two points are independent and span the two geometric rank directions over $\mathbf Q$. The invariant direction is precisely the rational span of $W'$. The quadratic rank decomposition now gives
+$$
+\operatorname{rank} E(\mathbf C(A,B))=0+1=1.
+$$
+The section $W'$ corresponds to the boundary point $W$. It is also possible to determine the generators over the full preparation field.
+
+**Generators on the full preparation field.** On the rational twisted surface, $W'$ is disjoint from the zero section. At $z=0$ it and $T=(0,0)$ meet component 2 of $I_4$. For $W'$, this follows in the local split node chart: the abscissa has order two, both nodal branch coordinates have order at least two, and the smoothing parameter has order four, so the orders are $(2,2)$. At $z=-v$ its abscissa is nonzero and it meets the identity component. Shioda's height formula gives $h(W')=2-1=1$, and the quadratic pullback doubles it to $h(W)=2$. The full surface has four $I_4$, two $I_2$ and four $I_1$ fibres. The $I_2$ fibres are over the two ramified poles of $t$; the original $I_1^*$ valuations $(2,3,7)$ double and minimalization subtracts $(4,6,12)$. All heights are in $\tfrac14\mathbf Z$. Thus the index of $W$ modulo torsion is either one or two. Torsion injects into the component groups and has exponent dividing four. The discriminant $1+4t=(D+4n)/D$ has simple unramified zeros of odd valuation, so $T$ is the only nonzero point of order two. The full torsion is generated by $H=(-t,t)$ of order four.
+
+It remains to rule out halves of $W+jH$. On the model with rational two-torsion at the origin, the abscissa square class is a homomorphism, with the value at $T$ given by the second coefficient $a_4$. The class of $W$ is trivial and that of $H$ is the class of $n$, which has two simple unramified zeros. This rules out the two odd shifts. On the twist over the same quadratic field, the remaining candidates are $W'$ and $W'+T$. Their abscissas are $-c^2z^2$ and $-(z+v)^2$, respectively. For a point with abscissa $x=r^2\ne0$, ordinate $y$, on $y^2=x(x^2+a x+b)$, a necessary condition for a half is that one of $a+2x\pm 2y/r$ be a square. Indeed the preimages under the dual two-isogeny have abscissas $a+2x\pm 2y/r$, obtained from the dual abscissa formula $x=(x'-2a+(a^2-4b)/x')/4$. A point coming from the forward two-isogeny has square abscissa, by its formula $x'=y_0^2/x_0^2$.
+
+Take $a=D+2n$ on the twist. For $W'$ and $W'+T$, the respective plus candidates factor as
+$$
+(1+iz)(1-iz+2cz(v+iw)),\qquad
+(1-iz)(1+iz+2(z+v)(-v+iw)).
+$$
+Replacing $i$ by $-i$ gives the minus candidates. In either pair the two candidates multiply to $D(D+4n)$. Each has exactly one simple zero of $D+4n$, away from the branch locus of adjoining $\sqrt D$, so each remains nonsquare after the quadratic extension. This rules out both even shifts and proves
+$$
+E(\mathbf C(A,B))=\mathbf Z W\oplus(\mathbf Z/4\mathbf Z)H.
+$$
+The generators are defined over $\mathbf Q(A,B)$, so the same formula holds there. The generic calculation leaves the arithmetic rank at fixed $A,B$ open.
+
+### Constraints on rational-function families of five-phase replies
+
+Let $K=\mathbf Q(A,B)$, and suppose the third preparation tangent and all five reply tangents are rational functions in $K$. Suppose they satisfy the signed matching problem on a nonempty real open set of first and middle preparation parameters, with strict acute preparation, comparison, and marked angles. The clock is the stated reset, and the return uses the degree-$[39]$ mark.
+
+**Comparison rationality over the function field.** Use $U=\cos^2 Q$, $V=\cos^2 P$ and the preparation invariants $T=U+V$, $UV=h^2$. If $U^2-TU+h^2$ is irreducible as a polynomial in $U$ over $K$, Hilbert irreducibility with weak approximation gives a rational specialization in the physical real open set and in the $239$-adic class $(A,B)=(5,37)\bmod239$ where the polynomial stays irreducible. One can avoid the proper loci where the input rational functions have poles or the discriminant vanishes. The residue certificate at 239 applies to every projective residue of the third tangent, so the rational physical reply at this specialization forces both comparison phases to be rational. This contradicts irreducibility. If the discriminant vanishes identically, the double root is already rational over $K$. Thus $U$ and $V$ belong to $K$.
+
+Apply the determinant sign argument over $K$, now inside $K(\sqrt U,i)$. If $\cos Q\notin K$, its sign involution fixes $i$ because $K(\sqrt U)$ embeds in the real analytic branches of the physical open set. It conjugates the first marked phase and negates the second and third. The marked determinant is rational over $K(i)$, so the first marked phase would be real. Its sine is strictly positive. Therefore $\cos Q\in K$, and the rational companion formulas give the remaining comparison coordinates. The perpendicular vector used in the quartic chart is generically nonzero, since it can vanish only when $\|\mathbf v\|^2=v_1$, a nonidentity in $A,B$. The reconstructed comparison consequently defines a point of the preparation elliptic curve over $K$.
+
+**Boundary sections.** The function-field generators give a unique preparation section of the form $nW+jH$ with $n\in\mathbf Z$ and $j\in\{0,1,2,3\}$. The eight exact sections with $n=0$ or $1$ are excluded by strict acuteness of the third preparation angle. In the quartic coordinate $(p,y)$, the four torsion points have coordinates
+$$
+(A,\eta),\quad (B,2\sin\alpha),\quad
+(-1/A,\eta/A^2),\quad (-1/B,2\sin\alpha/B^2)
+$$
+in order $O,H,2H,3H$. The quartic ordinate involution takes a point $P$ to $W-P$. In the four listed cases the reconstructed last phases are $(1,0),(-1,0),(1,0),(-1,0)$, and reversing the ordinate negates that phase. The symbolic replay checks the group and reconstruction identities over $K$.
+
+**Specialization of the necessary signed equation.** At each selected inert prime $p$ and residue pair $(a,b)$, the pointed quartic and the cubic have good reduction, and the order of the reduced $W$ divides 48. The check therefore depends on $(n\bmod48,j)$, the eight mark sign triples and four masks. Choose algebraically independent lifts of $a,b$ in the corresponding $p$-adic balls. Such lifts exist since the algebraic closure of any countable subfield in $\mathbf Q_p$ is countable and a residue ball is uncountable. Evaluation embeds $K$ into $\mathbf Q_p$. All rational-function identities of the assumed reply remain identities after this embedding, and its projective centre phase has a residue even when the affine tangent has a pole. Elliptic reduction commutes with multiplication and addition. Whenever the target chart has unit divisors, the degree-twenty homogeneous Cayley polynomial specializes to that chart's residue polynomial. Full affine degree excludes the point at infinity. Coprimality with $X^p-X$ excludes every finite residue, and hence excludes the whole integer section class for that sign and mask. A degree drop or undefined chart leaves the class in the test. The equations keep their signs throughout. No lower-dimensional parameter family can be inferred from this two-parameter specialization argument.
+
+Across the 35 selected good residue pairs, the root tests reduce the $48\cdot4\cdot8\cdot4=6144$ labels to 64. The first 34 checks leave 67 labels. The last pair, $(A,B)=(5,8)\bmod31$, removes the three labels with $(n,j)=(25,2)\bmod(48,4)$. Every surviving label satisfies
+$$
+j=0,\qquad n\equiv 0\ \text{or}\ 1\pmod{48}.
+$$
+The exact sections $n=0$ and $n=1$ are excluded by the earlier acuteness calculation. Other integers in these two residue classes still require a reply test. The calculation also leaves the arithmetic rank of a fixed rational preparation curve open.
+
+### Finiteness on the two-parameter function field
+
+Let $K=\mathbf Q(A,B)$. For each sign triple and each of the three distinct masks, let $C$ be the smooth proper normalization of the degree-twenty central Cayley cover of the generic preparation elliptic curve $E/K$. There are 24 such covers. Each $C(K)$ is finite. In particular, only finitely many integers $n$ can occur for physical rational-function replies on the marked branch.
+
+**Generic covers.** The parameter-neighborhood certificates give a common two-parameter congruence class on which every one of the 24 central polynomials has degree twenty and is irreducible over the function field of its specialized elliptic curve. This class is Zariski dense in the parameter plane: one may take an entire product of integral arithmetic progressions. A generic proper factorization would specialize to a proper factorization over the specialized elliptic function field on a nonempty parameter open set. Indeed one can write its monic factors and their denominators in the quartic function field, then remove the proper parameter locus where any denominator is identically zero on the elliptic fibre. The degree in the central variable of each monic factor is preserved. Density contradicts the certified irreducible specializations, so each generic cover is arithmetically irreducible.
+
+Each generic cover also has simple ramification after passing to an algebraic closure of $K$. Use the ramification incidence given by the quartic equation and by $F=F_t=0$, with $t$ the central reply tangent. At the stored finite-field witness the derivative $2y$ of the quartic equation in the signed ordinate is a unit. After eliminating the ordinate locally, the determinant for the remaining equations in $(x,t)$ is $F_x F_{tt}$, which is nonzero by the certificate. Take the integral parameter base over $\mathbf Z[1/N]$ with the chart denominators inverted and $p\nmid N$ at the selected witness. The relative Jacobian criterion makes the incidence étale over this base at the witness. The chart denominators and these derivatives remain units on a neighborhood of the witness. The image of that étale neighborhood is open and meets the generic parameter point. Thus the generic equations have a point with $F=F_t=0$, $F_xF_{tt}\ne0$. There the cover is smooth and the projection to the preparation has ramification index two. The geometric components of the normalization are permuted transitively by Galois because the generic cover is arithmetically irreducible. Hence each component ramifies. Riemann–Hurwitz over the genus-one base gives genus at least two on each component.
+
+**A common specialization.** Spread out the smooth proper normalizations and their morphisms to the elliptic family over a nonempty open subset of the rational parameter plane. Shrink this open subset so that all models are smooth proper and every component of every geometric fibre has genus at least two. One can first separate the generic components after a finite extension, spread them out with their constant genera, and shrink before descending this fibrewise property. The elliptic family and its sections $W,H$ also extend over this open. Choose a rational parameter pair in it and in the dense congruence class which retains the certified reductions of $W$ and $H$ at 7 and 11. At such a pair $b$, $H_b$ has order four and $W_b$ has infinite order, so the specialization
+$$
+E(K)=\mathbf ZW\oplus(\mathbf Z/4)H \longrightarrow E_b(\mathbf Q)
+$$
+is injective. No upper bound on the rank of $E_b(\mathbf Q)$ is needed.
+
+A $K$-rational point of a generic normalization gives a rational section over the parameter surface. Resolve its indeterminacy near $b$ by point blowups. Each exceptional geometric rational curve maps into a geometric fibre of the smooth model. Since every fibre component has genus at least two, each such rational curve maps to a point. The connected exceptional fibre maps to one point. The section descends over $b$: the closure of its graph has singleton geometric fibres near this point, and the proper birational graph projection is then finite and is an isomorphism onto the normal base there. This gives a rational specialization in $C_b(\mathbf Q)$ for every generic point. Compatibility with the elliptic projection follows by separatedness. Faltings gives a finite set $C_b(\mathbf Q)$. Injectivity on $E(K)$ bounds the possible elliptic images of $C(K)$ by a finite set, and the finite cover has only finitely many points over each image. This reasoning does not require injectivity of specialization on $C(K)$ itself.
+
+For physical replies on a nonempty real open set, comparison rationality gives a generic preparation section as above. The regular Cayley chart gives a point of one of the normalizations, except possibly at singular points of the affine cover. Those singular points and the finitely many target poles and omitted charts have only finitely many elliptic images on the generic curve. They add at most finitely many indices. Thus the proof gives finiteness of the integer preparation indices, including chart exceptions. The proof is ineffective and does not identify the finite set or assert a fixed-preparation rank.
