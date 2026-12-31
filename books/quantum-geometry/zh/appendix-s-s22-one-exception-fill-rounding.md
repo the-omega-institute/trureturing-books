@@ -267,6 +267,12 @@ $$
 
 取权重 $(7,2,2,2,2,1,1)$、配额 $9$ 的覆盖。在半径 $14h+7$ 处，达到实数最优分 $2h+1$ 会迫使权重二的标签为偶数。格点标签都是奇数，每行的七项带符号和仍是奇数，所以格点最优分至多为 $2h-1$，误差至少为 $1$。在半径 $14(h+9)+1$ 处，格点最优分为 $2(h+9)-1$，实数最优分为 $2(h+9)+1/7$，误差为零。两个半径相差 $120$，差异对每个 $h\ge1$ 都成立。[逐轴降维](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ)也排除了任意更多轴上的共同步长 $120$。
 
-::: {.problem #prob-s22-least-seven-axis-common-step title="七轴的最小共同步长"}
-满足上述物理条件的最小正共同最终半径步长是多少？它必须被 $120$ 整除，严格大于 $120$，且至多为 $5040$。
+::: {.theorem #prob-s22-least-seven-axis-common-step title="七轴的最小共同步长是 5040" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisExactPeriod.physical_common_period_seven_iff"}
+在同一七轴范围内，令 $p$ 为非负整数。对所有满足条件的矩形和覆盖，存在同一个起点，使每个达到该起点的奇半径 $r$ 都满足 $E(r+2p)=E(r)$，当且仅当 $2520\mid p$。两项误差分别在宽度 $r+1$ 和 $r+2p+1$ 的最早可达时刻计算。因此，最小正共同半径步长是 $5040$。
+:::
+
+上面的配额 $9$ 覆盖迫使半步长被 $7$ 整除。权重 $(8,7,6,5,4,3,2)$、配额 $18$ 的覆盖和权重 $(9,7,6,4,4,2,1)$、配额 $17$ 的覆盖，分别迫使半步长被 $8$ 和 $9$ 整除。在每种情形中，若半步长不满足对应的整除条件，重复平移就会从一个半径同余类走到误差不同的另一个同余类。再由六轴情形得到因子 $60$，合起来要求半步长被 $2520$ 整除。从 [@thm-s22-seven-axis-step-5040] 的显式起点反复应用误差等式，得到所有倍数的充分性。
+
+::: {.remark #prob-s22-least-seven-axis-onset title="七轴步长 5040 的统一起点"}
+步长分类使用上文给出的显式起点。最早统一起点及其适用条件见[七轴研究记录](https://github.com/the-omega-institute/trureturing-books/issues/11961#issuecomment-8240241415)。
 :::
