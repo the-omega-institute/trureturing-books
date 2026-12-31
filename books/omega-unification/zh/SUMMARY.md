@@ -228,6 +228,7 @@
         - [RH 四站路径的轴向 Spin 交叉](appendix-a-native-rh-axial-crossover.md)
       - [原生门计时的稳定性](appendix-a-native-rh-timing-stability.md)
       - [全局 RH 谱实现与观测](appendix-a-native-rh-global-observables.md)
+        - [精确周期上限下的连续 RH 观测](appendix-a-native-rh-period-cap.md)
         - [RH 同步系数的有限观测](appendix-a-native-rh-synchronization-window.md)
         - [实际 RH 零点支撑上的有限观测](appendix-a-native-rh-actual-zero-support.md)
         - [原生门计时的 RH 谱读数](appendix-a-native-rh-gate-timing.md)
