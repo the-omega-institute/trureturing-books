@@ -267,6 +267,12 @@ In the seven-axis scope of [@thm-s22-common-shift-multiple-of-120], step $120$ c
 
 Use the cover with weights $(7,2,2,2,2,1,1)$ and quota $9$. At radius $14h+7$, attaining the real optimum $2h+1$ would force the weight-two labels to be even. Grid labels are all odd, so every signed sum of seven labels is odd. The optimal grid score is therefore at most $2h-1$, giving an error of at least $1$. At radius $14(h+9)+1$, the grid and real optima are $2(h+9)-1$ and $2(h+9)+1/7$, giving zero error. The two radii differ by $120$, and the discrepancy holds for every $h\ge1$. [Descent by one axis](lean:D5/S3/Combinatorics/Polycubes/GroupedRounding/CommonPeriodAxisLift.physical_common_period_of_succ) also rules out step $120$ in every higher dimension.
 
-::: {.problem #prob-s22-least-seven-axis-common-step title="The least common step on seven axes"}
-What is the least positive eventual radius step in this geometric scope? It is a multiple of $120$, strictly greater than $120$, and at most $5040$.
+::: {.theorem #prob-s22-least-seven-axis-common-step title="The least common seven-axis step is 5040" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisExactPeriod.physical_common_period_seven_iff"}
+In the same seven-axis setting, let $p$ be a nonnegative integer. A single onset works for every rectangle and cover in this setting, so that $E(r+2p)=E(r)$ for every odd radius $r$ at or beyond that onset, if and only if $2520\mid p$. The two errors are evaluated at the least attainable ticks for widths $r+1$ and $r+2p+1$. The least positive common radius step is therefore $5040$.
+:::
+
+The quota-$9$ cover above forces the half-step to be divisible by $7$. The cover with weights $(8,7,6,5,4,3,2)$ and quota $18$ forces divisibility by $8$. The cover with weights $(9,7,6,4,4,2,1)$ and quota $17$ forces divisibility by $9$. In each case, if the half-step fails the divisibility condition, repeated shifts carry one radius residue class to another with a different error. Together with the factor $60$ from six axes, these conditions require the half-step to be divisible by $2520$. Iterating the error equality from the explicit onset in [@thm-s22-seven-axis-step-5040] proves sufficiency for every multiple.
+
+::: {.problem #prob-s22-least-seven-axis-onset title="The first common onset for seven-axis step 5040"}
+Under these conditions, what is the first odd radius from which step $5040$ works for every reachable rectangle and complete exact cover?
 :::
