@@ -964,3 +964,34 @@ Fix the base $(x,z)$, the dyadic marker $go$, and a cap $\cosh r\le B$. For two 
 In the complex gauge write $k=L_z Z^{-1}Z' L_z^{-1}$. Each endpoint has complex displacement at most $r_{\max}=\operatorname{arcosh} B$, so the operator norm of $k$ is at most $16e^{r_{\max}}\le32B$. The real quaternion coordinates are bounded by one. Cubic interpolation thus bounds every integer coefficient of $242k$ by $11616B$. For a fixed $g$ the map $g'\mapsto k$ is injective. There are at most $C(B)=(2\lfloor11616B\rfloor+1)^{12}$ distinct signed states per base and marker.
 
 A region in this complex band that visits $m$ different markers has at most $54C(B)m$ states. Since $h\le H_0$ implies the marker is in the radius-$(H_0+1)$ tree ball, the total number of such states is $O_B(4^{H_0})$. For fixed-width escaping windows the subexponential-size condition can now be checked by counting the distinct markers in each connected component.
+
+## A tighter norm bound from four directions and the B incidence tree {#ou-hopf-four-direction-upper}
+
+For the signed aligned graph, the separate norm $\eta$ and both initial relative norms are less than $13.620812$. Use the local tree frames above and retain the nearer side and the next four directions toward an infinite end. Across an A update, the continuing directions are carried by the successive integral frame changes. A step toward the retained side can expose one unrecorded direction, so every allowed continuation must enter the reciprocal-weight test. There are $9216$ A types. The base label graph splits into $200$ oriented rectangles indexed by the A edge and odd B vertex. Each such rectangle is a Cartesian product of its two sets of even B sites.
+
+When A and B states are separate, choose the end at cumulative A product $U$ to be $U\xi_0$ for one fixed $\xi_0$. For the relative signed graph at marker $go$, use the probability law on tree ends obtained from the uniform first direction and uniform nonbacktracking continuation. An A isometry carries this law to the corresponding law at the next marker. At fixed A state all the even sites incident to a lifted odd B site have the same marker, since the B double step fixes the standard vertex. Thus one can integrate the rectangle bounds using a common end on each such star.
+
+For a rectangle at odd site $j$, let $F,G$ be the sums of test values over its two incident even-site sets. Apply $2FG\le wF^2+w^{-1}G^2$ with reciprocal positive coefficients along its A edge and inverse. At fixed A type this leaves a positive quadratic form on each B incidence star. Its matrix is the sum, over the relevant rectangles, of $w$ times the outer product of the even-site indicator on that side of the rectangle. Retain the diagonal entries. The B incidence graph before compression is a union of trees by the free reduction test for signed B products. Orient each such tree from a root. For each odd star choose the stored positive vector for its parent even site and apply the positive row-ratio bound to allocate that star's quadratic form to its even sites. A nonroot site has one parent star and receives the charges from all its child stars. A root receives only child-star charges.
+
+The replay updates both the positive vectors and the rectangle weights. It checks $140800$ reciprocal cases and all $152576$ possible summed charges, including the root cases. The maximum exact charge is
+$$
+\frac{30131683684290602986782189968933393592703}
+{2212179812206886641905188165230000000000}<13.620812 .
+$$
+The quadratic form comparison, with the end law integrated in the relative graph, gives the bound including all signed states and label multiplicities. The comparison of the exact separate norm with the four-layer finite model is still open.
+
+### A limitation of two short end prefixes
+
+For a separate test, choose an end on each track, with the B end on its incidence covering tree. Retain one A direction and two B directions. One extra A direction and two extra B directions jointly determine every retained successor of a source type. Using a single extension across all outgoing labels gives $4128$ types and $39632$ allowed whole-row choices. The integer replay gives a nonzero vector supported on $3676$ types such that the largest allowed row image at every type is at least $31/2$ times its weight. Selecting a maximizing row at each type gives a nonnegative matrix with spectral radius at least $31/2$. Any Schur estimate required to hold for every row of this finite family is therefore at least $31/2$. This gives an obstruction to this entire unweighted row family.
+
+For one fixed dyadic end $\xi$, replacing the A coordinate of the separate graph by $U\xi$ gives a quotient with the same norm $\eta$. Indeed, the right action of the A-end stabilizer on signed cumulative products commutes with the native left updates. The stabilizer is amenable because in the local split representation it is upper triangular up to a change of basis. Taking the $\ell^2$ norm on each fiber gives one norm inequality. In the reverse direction, a finite test on the quotient can be spread over a finite Følner set in the stabilizer. Each retained native label acts on that set by a fixed translation when fiber representatives are chosen, so its quadratic form converges to that of the quotient. This auxiliary quotient retains the exact B products and each label multiplicity. The central A sign can act trivially on its end coordinate.
+
+### A smaller separate bound using Busemann heights
+
+On the separate graph retain the exact A cumulative product $U$ and the B vertex in its incidence tree. Fix one end on each track. On A let $a$ be the smaller Busemann height of the endpoints of $U^{-1}E_x$ relative to the fixed end, where height increases away from that end. On B let $b$ be the Busemann height of the even site. The A height change is the corresponding frame rise, flat step or descent. The B change is zero for a retraced pair, and is $2-2q$ otherwise, where $q$ is the length of the common initial segment of the B double step and the old path toward the end.
+
+Retain three directions on each arm, giving $159744$ types and $1558272$ whole-row choices. Give a vertex of type $i$ weight $w_i(7/10)^a(3/4)^b$. A row ratio weights each target by its two labelled changes in height. This is a positive weight defined on the entire separate graph, and all native rows are covered by the same common-extension comparisons. The replay checks the row ratios as exact rationals and gives
+$$
+\eta\le\frac{36719013457101019}{2765225834738640}<13.278848 .
+$$
+The two height factors use the exact separate coordinates. The relative-graph bound comes from the reciprocal rectangle certificate above.
