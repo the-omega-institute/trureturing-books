@@ -273,6 +273,6 @@ In the same seven-axis setting, let $p$ be a nonnegative integer. A single onset
 
 The quota-$9$ cover above forces the half-step to be divisible by $7$. The cover with weights $(8,7,6,5,4,3,2)$ and quota $18$ forces divisibility by $8$. The cover with weights $(9,7,6,4,4,2,1)$ and quota $17$ forces divisibility by $9$. In each case, if the half-step fails the divisibility condition, repeated shifts carry one radius residue class to another with a different error. Together with the factor $60$ from six axes, these conditions require the half-step to be divisible by $2520$. Iterating the error equality from the explicit onset in [@thm-s22-seven-axis-step-5040] proves sufficiency for every multiple.
 
-::: {.problem #prob-s22-least-seven-axis-onset title="The first common onset for seven-axis step 5040"}
-Under these conditions, what is the first odd radius from which step $5040$ works for every reachable rectangle and complete exact cover?
+::: {.remark #prob-s22-least-seven-axis-onset title="The common onset for seven-axis step 5040"}
+The period classification uses the explicit onset above. The first common onset and its assumptions are given in the [seven-axis research record](https://github.com/the-omega-institute/trureturing-books/issues/11961#issuecomment-8240241415).
 :::
