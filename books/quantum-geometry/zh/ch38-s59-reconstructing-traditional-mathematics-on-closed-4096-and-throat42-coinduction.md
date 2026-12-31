@@ -166,6 +166,20 @@ $$
 $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 有限的同步段与正规化结论共同给出了良型输入的整机进展。
 
+<a id="ch38-typed-sk-normalizer-readout"></a>
+
+**外层六态机怎样报告源燃料不足？** 将任意位串 $w$ 和源燃料 $b$ 一同编为 `packInput (w, b)`，用固定正规化程序的数值代码装载六态机。运行表或电路时另给外层拍数 $k$。一个预算限制源正规化，一个预算限制外层何时可见它的结果。
+
+::: {.theorem #thm-ch38-typed-sk-bounded-readout title="六态表与电路读回同一个完整源结果" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout.bounded_readout"}
+对每个 $w,b$，表与电路在所有外层预算 $k$ 下结果相同。令 $k_*=\operatorname{firstBudget}(w,b)$。当 $k<k_*$ 时，两者均返回无结果。在 $k_*$，两者都以真决定位停机，返回同一份完整终带。任一运行只要返回停机，就以真决定位结束，其终带按 M1 帧解出的值恰是源正规化器在 $w,b$ 上的完整有界读出，包括源运行实际返回的错误。
+:::
+
+::: {.theorem #thm-ch38-typed-sk-terminal-readout title="良型输入的正规形与两个预算" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout.terminal_readout"}
+若 $\Gamma\vdash t:A$，取 $w=\operatorname{encodeInput}(\Gamma,t)$。选定策略得到唯一正规形 $u$，且 $\Gamma\vdash u:A$。源字带有正阈值 $\tau$，受上段的共享循环预算约束。对所有源燃料 $b$，当 $b<\tau$ 时源字带无结果，当 $b\ge\tau$ 时源字带以真决定位停机并输出 $(\Gamma,u)$ 的完整编码。两种情况下，外层表与电路都在该输入的共同首停预算 $\operatorname{firstBudget}(w,b)$ 上交回同一份完整终带。前一种终带解码为 `some (.error .fuel)`，后一种解码为 `some (.ok (true, encodeInput Γ u))`。
+:::
+
+在同一个良型项上分别提交 $b=\tau-1$ 与 $b=\tau$，外层的决定位都为真。区分源燃料错误和完整正规形，要读回终带中的值。
+
 <a id="ch38-typed-sk-proof-acceptance"></a>
 
 **通过重放核验给定带类型的证明。** 验收器接收原上下文 $\Gamma$、带标注的项 $t$、所声称的类型 $A$，以及给出两个燃料预算和正规项 $u$ 的证据。它把 $(\Gamma,t)$ 的原码装入检查器的读头处，并把同一位串装入正规化器的首个寄存器。它按所交预算运行两台机器，并解码实际终带。接受要求两次执行均停机且决定位为真。检查器须返回所声称类型 $A$ 的完整接受码，求值器须返回 $(\Gamma,u)$ 的完整编码，其中包含原上下文。燃料耗尽、故障、终带无法解码、拒绝或结果不匹配都使验收失败。
@@ -306,9 +320,23 @@ $$
 
 [继续路径的整带同步](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.advance_lane_aligned)把任意 $n$ 次参考继续转移接成恰好 $n$ 次本轴继续转移。终点参考配置仍合法，头位分界和两张有限表与本轴一致，显式空白也保留。初始显式带长为 $L$ 时，终点至多有 $L+n+\mathbf{1}_{\{L=0,\ n>0\}}$ 格。状态 0 读空白时写分隔符 3 并向左移，仍处于状态 0。从两表皆空开始，前两拍的右表依次为 `[0,3]`、`[0,3,3]`。每次新到的头格又是空白，此过程可重复。
 
-[所有共同预算的完整结果](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.run_lane_eq_run)保留耗尽、故障种类以及停机的决定位和两张原样终带表。合法起点排除了故障。零拍耗尽，继续拍须见到空锁存，预算耗尽本身不构成停机。比如状态 5 在头下空白时，`([2],[0,3])` 用一拍原样返回并给出真判词。私有头和固定共同拍数保证逐轴隔离。同轴反馈承担当拍写入、移动和状态回送。最小返回拍数与停机前的峰值带长另需以停机轨迹为前提的资源论证。
+[所有共同预算的完整结果](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.run_lane_eq_run)保留耗尽、故障种类以及停机的决定位和两张原样终带表。合法起点排除了故障。零拍耗尽，继续拍须见到空锁存，预算耗尽本身不构成停机。比如状态 5 在头下空白时，`([2],[0,3])` 用一拍原样返回并给出真判词。私有头和固定共同拍数保证逐轴隔离。同轴反馈承担当拍写入、移动和状态回送。[首停与带峰](#ch38-word-tape-resource-bounds)以实际停机轨迹为前提。
 
 [装载后的值与发散](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.loaded_values_and_divergence)以给定偏递归程序和数值输入为参数。宿主用原装载器在状态 0 建成完整初带。此后任何返回的停机判词都为真，固定终带读出给出原程序的一个值。反过来，每个原程序值都可从某个有限预算的真停终带读出。原程序在该输入上无定义，当且仅当每个有限预算都耗尽。宿主转换、装载与完整终带解码各自使用外部接口，其同轴实现和成本仍是独立问题。
+
+<a id="ch38-word-tape-resource-bounds"></a>
+
+**从首停拍数到带峰。** 固定一张字带程序表和一个合法初态，状态在表内，左右两表都是四符号带。若某个预算下返回决定位和完整终带 $T$，[首停与带峰的关系](lean:D5/S0/Computability/WordNetwork/ResourceBounds.halt_cost)给出停机前恰有 $w$ 次继续转移。每次继续扫描并写一格，即使写回同一个符号。停机拍还要扫描一次，保留两侧整带。因此最小返回预算是 $w+1$，沿首停轨迹共有 $w+1$ 次扫描、$w$ 次写入。更小的预算耗尽，从 $w+1$ 起都返回同一个决定位和同一条带。
+
+每个继续前缀的显式带长都不超过 $T$ 的大小，最后一个继续前缀的带已经是 $T$。若初带有 $L$ 个显式格，精确峰值满足
+
+$$
+|T|\le L+w+\mathbf{1}_{\{L=0,\ w>0\}}.
+$$
+
+方向影响格数增长。从两侧皆空开始，写入后原地不动或右移各留下一个显式格，左移则在写格前多留一个显式空白，共两格。带一旦非空，每次继续至多增加一格。对上文的同一合法初带和对齐的同轴入口，每个参考继续前缀都有等长的本轴继续前缀，保留全带。两者在同一首停预算也返回同一完整终带。若一族输入的终带共用容量上界，再由[完整输出的带容量](#ch38-word-output-capacity)约束可区分的读出。
+
+对固定程序、装载器、长度和输入域，若每个获准的该长度位串装载后都能停机，[长度族的共同燃料](lean:D5/S0/Computability/WordNetwork/ResourceBounds.length_fuel_iff)给出使它们全都返回停机结果的最小预算。空域的预算为零。装载本身也占格。[原生产表初带下界](lean:D5/S0/Computability/WordNetwork/ResourceBounds.load_program_cells)中，$q$ 是字母数，$h$ 是标签数。左带上 $q(h-1)$ 条混合规则各至少占 $12q$ 格，故停机之前、第一拍尚未开始时，左带已至少有 $(12q)q(h-1)$ 格。这里计量的是原带的逻辑显式格。实际能否物化、接收及执行某个完整请求，以及替代表示占用的空间和时间，需要各自的运行证据。
 
 <a id="ch38-bitag-circuit-tick"></a>
 

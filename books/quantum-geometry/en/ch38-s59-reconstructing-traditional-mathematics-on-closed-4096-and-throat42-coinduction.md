@@ -166,6 +166,20 @@ In any finite context $\Gamma$, if an annotated term $t$ has type $A$, finitely 
 $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$.
 The finite synchronized segments and normalization theorem together establish end-to-end progress for well-typed inputs.
 
+<a id="ch38-typed-sk-normalizer-readout"></a>
+
+**How does the outer six-state machine report that source fuel ran out?** Pack the input bit string $w$ and the source fuel $b$ as `packInput (w, b)`, then load the six-state machine with the numerical code of the fixed normalizer. A separate tick budget $k$ drives the table or its circuit. One budget limits source normalization. The other determines when its result can be observed on the outer machine.
+
+::: {.theorem #thm-ch38-typed-sk-bounded-readout title="The six-state table and circuit read back the same complete source result" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout.bounded_readout"}
+For every $w,b$, the table and circuit agree at every outer budget $k$. Let $k_*=\operatorname{firstBudget}(w,b)$. For $k<k_*$ both return no result. At $k_*$ both halt with a true decision bit and return the same complete tape. Whenever either run returns a halt, its decision bit is true and the M1 frame on its terminal tape decodes to the complete bounded result of the source normalizer on $w,b$, including any error the source run returns.
+:::
+
+::: {.theorem #thm-ch38-typed-sk-terminal-readout title="The normal form and two budgets for a well-typed input" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout.terminal_readout"}
+Suppose $\Gamma\vdash t:A$ and set $w=\operatorname{encodeInput}(\Gamma,t)$. The chosen strategy reaches a unique normal form $u$ with $\Gamma\vdash u:A$. The source word tape has a positive threshold $\tau$ bounded by the shared-loop budget above. For every source fuel $b$, the source word tape returns no result when $b<\tau$ and halts with a true decision bit and the complete encoding of $(\Gamma,u)$ when $b\ge\tau$. In either case the outer table and circuit return the same complete tape at the common first halt budget $\operatorname{firstBudget}(w,b)$ for that input. In the first case the tape decodes to `some (.error .fuel)`. In the second it decodes to `some (.ok (true, encodeInput Γ u))`.
+:::
+
+For the same well-typed term, submit $b=\tau-1$ and $b=\tau$. Both outer runs halt with a true decision bit. Reading the value on the terminal tape distinguishes the source fuel error from the complete normal form.
+
 <a id="ch38-typed-sk-proof-acceptance"></a>
 
 **Checking a proposed typed proof by replay.** The verifier receives the original context $\Gamma$, annotated term $t$, claimed type $A$, and evidence giving two fuel budgets and a claimed normal term $u$. It loads the original code of $(\Gamma,t)$ under the checker’s tape head and loads the same bits into the normalizer’s first register. It runs both machines with their supplied budgets and decodes their actual terminal tapes. Acceptance requires both executions to halt with decision `true`. The checker must return the full accepted code of the claimed type $A$. The evaluator must return the full code of $(\Gamma,u)$, including the original context. Exhausted fuel, a fault, an unreadable tape, rejection, or a mismatched result each prevents acceptance.
@@ -306,9 +320,23 @@ With the same shared-gate count as above, lookup and action use 447 compositions
 
 [Complete tape synchronization along continuing paths](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.advance_lane_aligned) turns any $n$ reference continuing transitions into exactly $n$ local continuing transitions. The final reference configuration is still valid, and its head split and both finite lists agree with the local tape, including explicit blanks. From a tape with $L$ explicit cells, the final tape has at most $L+n+\mathbf{1}_{\{L=0,\ n>0\}}$ cells. State 0 on blank writes separator 3, moves left and stays in state 0. From two empty lists, the first two ticks produce right lists `[0,3]` and `[0,3,3]`. Each move reaches another blank, so this process can repeat.
 
-[Complete results at every common budget](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.run_lane_eq_run) preserve exhaustion, the fault kind, and the decision bit and both unmodified terminal lists on a halt. The valid starting domain excludes faults. Zero fuel is exhausted, and a continuing tick requires a clear latch. Exhaustion at one budget does not constitute a halt. For instance, state 5 scanning blank on `([2],[0,3])` returns the entire tape intact with a true decision in one tick. Private heads and a fixed common tick count keep the axes independent. The feedback circuit implements each write, move and state update. The first budget that returns a result and the peak tape length up to a halt require a separate resource argument with a halting trace as premise.
+[Complete results at every common budget](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.run_lane_eq_run) preserve exhaustion, the fault kind, and the decision bit and both unmodified terminal lists on a halt. The valid starting domain excludes faults. Zero fuel is exhausted, and a continuing tick requires a clear latch. Exhaustion at one budget does not constitute a halt. For instance, state 5 scanning blank on `([2],[0,3])` returns the entire tape intact with a true decision in one tick. Private heads and a fixed common tick count keep the axes independent. The feedback circuit implements each write, move and state update. [The first returning budget and peak tape size](#ch38-word-tape-resource-bounds) use an actual halting trace.
 
 [Values and divergence after loading](lean:D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.loaded_values_and_divergence) take a partial-recursive program and a numerical input. The host uses the original loader to build the entire initial tape in state 0. Every halt then has a true decision, and the fixed terminal tape reader supplies a value of the source program. Conversely, every source value can be read from a true halting tape at some finite budget. The source program is undefined on the given input exactly when every finite budget is exhausted. Host translation, loading and decoding of the complete terminal tape use external interfaces. Their same-axis realization and costs are separate questions.
+
+<a id="ch38-word-tape-resource-bounds"></a>
+
+**From the first halting tick to peak tape size.** Fix a word-network program and a legal start, with a state in the table and only the four tape symbols in the two lists. If some budget returns a decision bit and a complete terminal tape $T$, [the first-halt and peak bound](lean:D5/S0/Computability/WordNetwork/ResourceBounds.halt_cost) gives exactly $w$ continuing transitions before the halt. Each scans and writes one cell, even if the symbol stays the same. The halting tick scans once more and leaves both sides of the tape intact. The least returning budget is therefore $w+1$. The trace through the first halt makes $w+1$ scans and $w$ writes. Earlier budgets are exhausted. Every budget from $w+1$ onward returns the same decision bit and tape.
+
+Every continuing prefix has at most as many explicit cells as $T$, and the final continuing prefix already has tape $T$. For an initial tape with $L$ explicit cells, the exact peak satisfies
+
+$$
+|T|\le L+w+\mathbf{1}_{\{L=0,\ w>0\}}.
+$$
+
+The growth depends on direction. With both lists empty, a write followed by staying or moving right leaves one explicit cell. Moving left also stores a blank at the new head, for two cells in all. Once the tape is nonempty, each continuing transition adds at most one cell. With the same legal initial tape and the aligned same-axis input above, every reference prefix has a same-axis continuing prefix of the same length and with the same complete tape. Both also return the same complete tape at the first halting budget. If a family of terminal tapes shares a capacity bound, [the capacity for complete outputs](#ch38-word-output-capacity) bounds how many distinct values can be read.
+
+For a fixed program, loader, length and domain, suppose that every admitted bitstring of that length halts after loading. [The common budget at that length](lean:D5/S0/Computability/WordNetwork/ResourceBounds.length_fuel_iff) is the least budget at which they all return a halt. An empty domain needs zero ticks. Loading also occupies cells. In [the initial footprint of the original production table](lean:D5/S0/Computability/WordNetwork/ResourceBounds.load_program_cells), let $q$ be the alphabet size and $h$ the number of tags. Each of the $q(h-1)$ mixed rules on the left tape occupies at least $12q$ cells, so that side already contains at least $(12q)q(h-1)$ cells before the first tick. These counts refer to the explicit cells of the original logical tape. Materializing, receiving and executing a complete request and measuring the space or time of another representation require their own execution evidence.
 
 <a id="ch38-bitag-circuit-tick"></a>
 
