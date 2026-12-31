@@ -273,6 +273,8 @@ In the same seven-axis setting, let $p$ be a nonnegative integer. A single onset
 
 The quota-$9$ cover above forces the half-step to be divisible by $7$. The cover with weights $(8,7,6,5,4,3,2)$ and quota $18$ forces divisibility by $8$. The cover with weights $(9,7,6,4,4,2,1)$ and quota $17$ forces divisibility by $9$. In each case, if the half-step fails the divisibility condition, repeated shifts carry one radius residue class to another with a different error. Together with the factor $60$ from six axes, these conditions require the half-step to be divisible by $2520$. Iterating the error equality from the explicit onset in [@thm-s22-seven-axis-step-5040] proves sufficiency for every multiple.
 
-::: {.remark #prob-s22-least-seven-axis-onset title="The common onset for seven-axis step 5040"}
-The period classification uses the explicit onset above. The first common onset and its assumptions are given in the [seven-axis research record](https://github.com/the-omega-institute/trureturing-books/issues/11961#issuecomment-8240241415).
+::: {.theorem #prob-s22-least-seven-axis-onset title="Seven-axis step 5040 can change the error at radius 15" lean="D5/S3/Combinatorics/Polycubes/GroupedRounding/SevenAxisRadiusFifteen.refutes_radius_fifteen"}
+There is a reachable wall-free rectangle with exactly seven indexed bilateral axes, target distance at least seven, and a complete listing of an exact cover for which $E(5055)\ne E(15)$. The errors are evaluated at the least attainable ticks for widths $5056$ and $16$, respectively.
 :::
+
+Use the threshold cover with weights $(8,6,5,5,4,2,2)$ and quota $18$. At radius $15$, the real optimum is $15/2$ and the odd-grid optimum is $5$, so $E(15)=1$. At radius $5055$, the grid reaches at least $2527$ and the real optimum is at most $5055/2$, so $E(5055)=0$. This excludes every common cutoff at most $15$. The first possible odd radius is $17$.
