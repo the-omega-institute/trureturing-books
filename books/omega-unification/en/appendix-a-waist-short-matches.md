@@ -855,3 +855,48 @@ $$
 31x^3-48x^2+18x-1=0.
 $$
 This follows by setting $x=\cos^2((2\pi+s_*)/6)$ and equating the sixth-angle cosine to $x^3$. The replay verifies this rational root isolation. In particular, reset at least $r_*$ implies actual length equality for strictly acute $3+6$ and $4+6$ signed matrix matches. The constructions below the threshold establish sharpness for phase sums and reset.
+
+### Equal length strengthens the four-to-five signed transport test
+
+For nonzero strictly acute right-joined paths of four and five edges, suppose the actual angular lengths agree and the products of edge cosines have common value $\rho$. If $\rho\ge69/1000$, equality of ordinary transport implies equality of the signed shortest-arc lifts. The same criterion applies when equal actual length is obtained from the full-angle phase and the equal-reset no-wrap argument.
+
+Use a body frame obtained by transporting the initial frame along the preceding arcs. At a right join, the next directed axis equals the incoming tangent up to sign. Pullback by the accumulated proper rotation makes the signed axes alternate along two fixed perpendicular directions $i,j$. For a five-edge lift write its body-frame product as $e^{\pm ai}e^{\pm bj}e^{\pm ci}e^{\pm dj}e^{\pm ei}$, with $a,b,c,d,e$ the positive half-magnitudes. Right multiplication in the body frame is equivalent to left multiplication by the actual spatial lift. The scalar part is unchanged by cyclically moving the last factor to the front. If $U$ is the signed sum of $a$ and $e$, $P=\cos b\cos d$, and $Z=\pm\sin b\sin d$, the scalar is $(P-Z)\cos U\cos c-(P+Z)\sin U\sin(\pm c)$. Since $|U|\le a+e<\pi/2$ and $P>|Z|$, it is at least
+$$
+\cos(b+d)\cos(a+e)\cos c-\cos(b-d)\sin(a+e)\sin c.
+$$
+
+Put $p=\cos(2a)\cos(2e)$, $q=\cos(2b)\cos(2d)$ and $z=\cos(2c)$, so $pqz=\rho$. The identity $\cos^2(a+e)-p=\sin^2(a-e)$ and its even-edge counterpart give
+$$
+\operatorname{Re}Q_5\ge \sqrt{pq}\cos c-\sqrt{1-p}\sin c
+>\cos(t+c),\qquad t=\arccos\sqrt{pq}.
+$$
+Concavity of $\log\cos$ applied to $t,t,2c$ gives $t+c\le(3/2)\arccos(\rho^{1/3})$. This strict five-edge envelope is sharp as a supremum: the two even angles may tend to zero while the three positive odd angles remain equal at each fixed reset. For the four-edge lift the two-pair bound gives $\operatorname{Re}Q_4\ge(\sqrt\rho+2\rho^{1/4}-1)/2$. Together these two separate bounds give a positive scalar sum for $\rho\ge71/1000$. The exact threshold of this separate-envelope argument is the unique solution $\rho_*$ of
+$$
+2\arccos((1+\rho_*^{1/4})/2)+(3/2)\arccos(\rho_*^{1/3})=\pi.
+$$
+For $v=\rho_*^{1/12}$ it is isolated by the signs of $7v^{12}-4v^9-2v^6-6v^4+4v^3+1$ at $110142741107/137438953472$ and $5507137055351/6871947673600$. The root lies near $0.0701701639532$ in the $\rho$ coordinate. The five-edge envelope and its isolation are from the archived single-arm calculation. The following comparison uses the additional common-length hypothesis.
+
+It is enough now to treat $7/100\le\rho\le71/1000$. Write $L$ for the common length. First suppose $L\le39/10$. For a four-edge angle use $u=-\log\cos\theta$, $\theta(u)=\arccos(e^{-u})$ and $f(u)=(\log 2-\log(1+e^{-u}))/2$. A right-joined pair has distance $\arccos(e^{-f(u)-f(v)})$. Jensen's inequality on the two pair distances gives $\operatorname{Re}Q_4\ge2\exp(-\sum_jf(u_j))-1$. Let $k=7/200$, $u_0=-\log(13/25)$ and $g=f-k\theta$. The tangent to $g$ at $u_0$ is a global upper bound. Indeed, with $x=e^{-u}$ the ratio $f''/\theta''=(1-x)^{3/2}/(2\sqrt{1+x})$ increases from zero to $1/2$. Thus $g$ is convex and then concave, and $u_0$ is in the concave interval. The tangent has positive value at zero. On the concave interval it dominates by concavity. On the initial convex interval the difference between $g$ and this tangent is convex and nonpositive at both endpoints. Hence
+$$
+\sum_j f(u_j)\le4 f(u_0)+k(L-4\theta(u_0))+g'(u_0)(-\log\rho-4u_0)<5487/10000.
+$$
+The replay verifies the tangent intercept, the positive slope, and the last inequality by rational enclosures for logarithm, arcsine and exponential. At $\rho=7/100$ this improves the lower bound for the scalar sum to more than $7/1000$.
+
+Next suppose $L>39/10$. Jensen's inequality on odd and even angles separately shows that $q\ge19/20$ would give $L\le3\arccos((7/100)^{1/3})+2\arccos(\sqrt{19/20})<39/10$. Hence $q<19/20$. If $z\ge3/5$, the quantity $t+c=\arccos\sqrt{\rho/z}+\tfrac12\arccos z$ decreases with $z$ on this range, since the derivative has the sign of $\rho-z^3$. It also decreases with $\rho$, so its value at $\rho=7/100$, $z=3/5$ bounds the five-edge distance above. The four-edge bound and this bound give a strictly positive scalar sum by the rational replay. For $z<3/5$, write $A=pq=\rho/z>7/60$. Now
+$$
+\sqrt{1-A}-\sqrt{1-p}\ge (p-A)/2\ge A(1-q)/2>7/2400,
+\qquad \sin c>1/\sqrt5.
+$$
+Restoring this loss in the five-edge scalar bound improves the sum of the separate lower bounds by more than $7/(2400\sqrt5)$. At $\rho=7/100$ the resulting sum exceeds $1/4000$, checked by rational square-root enclosures. The separate lower bounds increase with $\rho$, so the comparison is uniform on the interval.
+
+For the stronger threshold $\rho_0=69/1000$, keep the even product $q$ and middle cosine $z$ in the same computation. The common length satisfies
+$$
+L\le3\arccos((\rho/q)^{1/3})+2\arccos\sqrt q.
+$$
+Substituting this bound into the supporting tangent gives a four-edge scalar lower bound. Take its maximum with the separate four-edge bound. The five-edge lower bound remains
+$$
+\sqrt{\rho(1+z)/(2z)}-\sqrt{(1-\rho/(qz))(1-z)/2}.
+$$
+At fixed $q,z$, all scalar lower bounds increase when $\rho$ increases, since the displayed length bound and $-\log\rho$ decrease, and the tangent slope is positive. It suffices to check $q,z\in[\rho_0,1]$ with $qz\ge\rho_0$. The exact replay bisects a rational cell until its scalar lower margin exceeds $10^{-5}$. On a cell $[q_-,q_+]\times[z_-,z_+]$, bound the odd-angle term using $q_+$ and the even-angle term using $q_-$. In the five-edge scalar bound, use $z_+$ in the positive term, and use $q_+z_+$ and $z_-$ in the two factors of the subtracted radicand. The rational enclosures certify all $1468$ covering cells with maximum depth $20$.
+
+Opposite lifts would have zero scalar sum. For the prescribed $z=11/24$ geometry, the common signed prefixes cancel and have reset product $257488/546325$. The sufficient total reset product under equal length is $2220834/68290625$ for all four mountings and either suffix assignment. Prescribed rational existence and the shortest rational length remain open.
