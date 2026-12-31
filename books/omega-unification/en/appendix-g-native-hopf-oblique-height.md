@@ -4,6 +4,8 @@ Fix one native antipodal right-factor class, represented by $\sigma\in\{-1,1\}^3
 
 ## The angle threshold and height law {#ou-native-hopf-oblique-height-law}
 
+::: {.theorem #thm-ou-native-hopf-oblique-height title="Height bounds for exact oblique Hopf matching" status="written-proof" proof="pf-ou-native-hopf-oblique-height" repository="https://github.com/the-omega-institute/trureturing-books" source="The angle threshold and height law" request="https://github.com/the-omega-institute/trureturing-requests/issues/4633"}
+
 The maximal native one-step angle $2\pi/3$ separates two quantitative regimes.
 
 1. One pool of at most seven binary launch pairs on the common 711-row table works for every real observation plane and every frozen span in the fixed right class. Its maximum sampled angle is $2\pi/3$, and its full-state height is at most $725\sqrt{132}$. Thus any strict budget greater than $2\pi/3$ suffices at this bounded height independently of the plane.
@@ -13,7 +15,11 @@ The maximal native one-step angle $2\pi/3$ separates two quantitative regimes.
    $$
    If the strict budget satisfies $\alpha_*+\delta\le 2\pi/3$, every exact law on an arbitrary original one-class table at a single frozen span has height at least $\sqrt{3(2-b)}/(4\sqrt A)$. In particular the height has sharp order $A^{-1/2}$ when $\delta$ is comparable to $A$ and the strict budget excludes $2\pi/3$. This includes $\delta=2\pi/3-\alpha_*$ as $b$ tends to $\sqrt3$ from below.
 
+:::
+
 The upper estimates here concern signed angular slack at exact readout. At $b=0$ the separate perpendicular height theorem gives the sharper order $\delta^{-1/2}$. A further result below controls the distance to the two sharp-angle contacts for near-optimal oblique laws. [Perpendicular height theorem](https://github.com/the-omega-institute/trureturing-books/blob/db079cea51004071ff8f3fb32ea5aaff1a0366d1/books/omega-unification/en/appendix-g-native-hopf-perpendicular-height.md)
+
+::: {.proof #pf-ou-native-hopf-oblique-height}
 
 ## Moment and implementation identities
 
@@ -124,3 +130,5 @@ Indeed the numerator of $z^{\mathsf T}Mz$ is $(1-b)^2(1/2-\nu)+A\nu+(1-b)h(\nu)/
 To obtain concentration at the contacts, let $v=(n-\sigma)/\sqrt{4-2b}$ and write $w=a v+p f+g z$. These are orthonormal axes. As $\sigma\cdot v\ne0$ and $\sigma\cdot f=0$, the signed constraint gives $|a-a_*|\le C_b(|c-c_*|+|g|)$, with $a_*$ the common $v$ coordinate of the endpoint pair. The norm equation gives $|p^2-p_*^2|\le C_b'(|c-c_*|+|g|)$, where $p_*=\sqrt A(3-b)/[4(2-b)]>0$ is the absolute $f$ coordinate of the contacts. Dividing by $|p|+p_*$ gives the same bound for $||p|-p_*|$ with a larger constant. Selecting the sign of $p$ therefore gives squared distance to the nearer contact bounded by a constant times $(c-c_*)^2+g^2$.
 
 Since $\mathbb E_\beta(c-c_*)\le0$ and $c-c_*\ge-\varepsilon$, we have $\mathbb E_\beta|c-c_*|\le2\varepsilon$ and $\mathbb E_\beta(c-c_*)^2\le4\varepsilon$. Also $\mathbb E_\beta g^2\le2\varepsilon/b$, by the normal-moment identity. Thus the loss-weighted mean squared distance to $\{w_+,w_-\}$ is $O_b(\varepsilon)$. The split by the sign of $p$ has mass difference $O_b(\sqrt\varepsilon)$: the function $w_e w_f/(1-c)$ takes opposite nonzero values at the two contacts and has average zero by $M_{ef}=0$. On $c\le1/2$ compare it to its value at the nearer contact with the preceding distance bound and Cauchy–Schwarz. On $c>1/2$ its absolute value is at most one by $\|w\|^2=1-c^2$, and this exceptional set has probability at most $4\varepsilon$. Hence for sufficiently small $\varepsilon$, each of the two contact labels carries at least a quarter of the loss mass and has an actual contributing pair within $O_b(\sqrt\varepsilon)$ of its corresponding contact. The constants of this stability statement may be taken uniform on compact subintervals of $0<b<\sqrt3$.
+
+:::

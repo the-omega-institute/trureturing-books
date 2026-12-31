@@ -4,6 +4,8 @@
 
 ## 角度阈值与高度律 {#ou-native-hopf-oblique-height-law}
 
+::: {.theorem #thm-ou-native-hopf-oblique-height title="精确斜向 Hopf 匹配的高度界" status="written-proof" proof="pf-ou-native-hopf-oblique-height" repository="https://github.com/the-omega-institute/trureturing-books" source="The angle threshold and height law" request="https://github.com/the-omega-institute/trureturing-requests/issues/4633"}
+
 原生单步最大转角 $2\pi/3$ 决定两种高度行为。
 
 1. 在同一张 711 行表上，只需至多七组二元初态对，就能覆盖固定右因子类中的每个实观测平面及每个冻结跨度。最大采样角为 $2\pi/3$，完整状态高度至多为 $725\sqrt{132}$。因此，只要严格角度预算大于 $2\pi/3$，便能以统一有界的高度覆盖全部平面。
@@ -13,7 +15,11 @@
    $$
    若严格预算满足 $\alpha_*+\delta\le 2\pi/3$，任意原始单类表在任一冻结跨度上的精确平稳律，其高度至少为 $\sqrt{3(2-b)}/(4\sqrt A)$。特别地，当 $\delta$ 与 $A$ 同阶且预算严格排除 $2\pi/3$ 时，高度的精确阶为 $A^{-1/2}$。这包括 $b$ 从下方趋于 $\sqrt3$ 时取 $\delta=2\pi/3-\alpha_*$ 的情形。
 
+:::
+
 这些上界衡量保持读出完全精确时所需的带符号角度余量。在 $b=0$ 处，垂直平面的高度定理给出更精确的阶 $\delta^{-1/2}$。下文还估计近最优斜向平稳律与两个最优接触点之间的距离。[垂直平面的高度定理](https://github.com/the-omega-institute/trureturing-books/blob/db079cea51004071ff8f3fb32ea5aaff1a0366d1/books/omega-unification/zh/appendix-g-native-hopf-perpendicular-height.md)
+
+::: {.proof #pf-ou-native-hopf-oblique-height}
 
 ## 矩恒等式与整数实现
 
@@ -124,3 +130,5 @@ $$
 为估计对接触点的集中程度，令 $v=(n-\sigma)/\sqrt{4-2b}$ 并写成 $w=a v+p f+g z$。这些坐标轴标准正交。由 $\sigma\cdot v\ne0$ 与 $\sigma\cdot f=0$，带符号约束给出 $|a-a_*|\le C_b(|c-c_*|+|g|)$，其中 $a_*$ 为两接触点共有的 $v$ 坐标。范数等式给出 $|p^2-p_*^2|\le C_b'(|c-c_*|+|g|)$，其中 $p_*=\sqrt A(3-b)/[4(2-b)]>0$ 是接触点 $f$ 坐标的绝对值。除以 $|p|+p_*$，放大常数后，同样的上界适用于 $||p|-p_*|$。由此可按 $p$ 的符号选择较近的接触点，到该点的距离平方由常数乘以 $(c-c_*)^2+g^2$ 控制。
 
 由 $\mathbb E_\beta(c-c_*)\le0$ 及 $c-c_*\ge-\varepsilon$，可得 $\mathbb E_\beta|c-c_*|\le2\varepsilon$ 和 $\mathbb E_\beta(c-c_*)^2\le4\varepsilon$。法向矩恒等式还给出 $\mathbb E_\beta g^2\le2\varepsilon/b$。因此，到 $\{w_+,w_-\}$ 的距离平方在亏量加权下的均值为 $O_b(\varepsilon)$。按 $p$ 的符号分组，两组的概率之差是 $O_b(\sqrt\varepsilon)$。因为 $w_e w_f/(1-c)$ 在两个接触点取互为相反数的非零值，且由 $M_{ef}=0$ 知该函数的均值为零。在 $c\le1/2$ 的区域，用前述距离界及 Cauchy–Schwarz 不等式控制函数与较近接触点取值之差。在 $c>1/2$ 的区域，由 $\|w\|^2=1-c^2$，函数绝对值至多为一，该区域的概率至多为 $4\varepsilon$。因此当 $\varepsilon$ 充分小时，每组至少占四分之一的亏量权重，并有一个实际贡献对到相应接触点的距离至多为 $O_b(\sqrt\varepsilon)$。在 $0<b<\sqrt3$ 的任一紧子区间，可统一选取这些稳定性常数。
+
+:::
