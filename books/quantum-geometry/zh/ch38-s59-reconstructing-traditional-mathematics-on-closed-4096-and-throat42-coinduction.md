@@ -204,6 +204,20 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 在任意相同的外层预算下，[六态表与电路的结果一致，任一停机都读回同一原验收判词](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_correct)。外层真决定位表示判词已经写出，成功或哪一项错误由终带的值决定。两个源预算限制实际检查和正规化，另行给出的外层预算驱动六态表或电路。这里给出外层有限预算的存在性，具体请求的物理装载和拍数仍需另行核验。
 
+<a id="ch38-typed-sk-six-state-equivalence"></a>
+
+**从一份终带判词到类型判断。** [通用首停定理](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.first_budget_at)固定同一张六态表。对任意配置，假设表与电路在每个预算下结果相等，并已有一次表真停、从完整终带读出指定判词的见证。这个见证保证至少一个外层预算有非空结果。`Nat.find` 从零起逐个试外层预算，每次用可执行的有界运行检查是否返回结果。已有返回见证保证搜索终止。更小的预算下两者均无结果。到这个预算时，表与电路都真停，返回同一份完整终带，从中读回指定判词。对每份按原方式装载的请求，N2 提供这些前提，得到[固定请求的首停结论](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.first_budget_spec)，终带读回原验收判词。
+
+给定一份请求，其中的两个源燃料和所提交的正规项都已固定。[存在读回成功判词的外层真停](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.accepts_request_iff)，恰当且仅当原字带重放接受这同一份提交。若固定的是 $\Gamma,t,A$，则[存在能被接受的证据帧、外层预算和终带](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.accepts_iff_type)，恰当且仅当 $\Gamma\vdash t:A$。这里随证据帧一起选择两个源燃料和所提交的正规项。
+
+::: {.theorem #thm-ch38-typed-sk-six-state-derivability title="六态终带上的成功见证与可推导性" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.derives_iff_six_state"}
+对任意有限上下文 $\Gamma$ 和类型 $A$，$A$ 在带标注 SK 所对应的希尔伯特演算中可由 $\Gamma$ 推出，当且仅当存在带标注项 $t$、证据帧、外层预算和完整终带，使固定六态表从该请求的原装载真停且从终带解出成功判词。在该预算下，表和电路都真停并返回同一份完整终带。
+:::
+
+逐项枚举证据并做有界验收，在存在成功见证时会找到一份。若只固定上下文和目标类型，枚举还涵盖带标注项。单份提交被拒只排除这份提交，可推导性取决于是否有任何提交能通过。
+
+取空上下文中的恒等项，提交原项为正规形，源预算分别为 222,529 和 155,971。整个原请求编码为 953 位。从原装载出发的符号证明给出符号首停拍数及完整终带，早于首停的预算均无结果，首停以后保留同一终带。同一请求的独立接收覆盖从原装载开始的两个有限窗口，分别为 512 和 7,680 个继续拍。完整带上未触及的后缀由 Lean 接回。最后一个实收窗口到达继续配置，首停与完整终带由前述证明给出。
+
 <a id="ch38-typed-sk-proof-search"></a>
 
 在原子与蕴含片段，只给上下文 $\Gamma$ 与目标 $A$，可以限制搜索到 $\Gamma$ 和 $A$ 中的子公式。若去重后有 $m$ 个公式，每个搜索状态由一个子集和一个目标组成，共 $m2^m$ 个。先标记可用的假设。随后按蕴含引入与消去扩充标记，每个继续的轮次至少删除一个待定状态。没有新增标记就结束。[搜索返回真当且仅当](lean:D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives)原有序上下文中的 $\Gamma\vdash A$。正向把标记重建为使用 K、S 和分离规则的推导。反向把闭包中的上下文子集作世界，以包含为可达，并用标记定义原子真值，因而可从原推导推出根目标已标记。比如空上下文的 $A\to A$ 得真，原子 $A$ 和不同原子 $A,B$ 的 Peirce 式得假。同一闭包可为搜索的两种结果产生可核验的证据。
@@ -422,6 +436,14 @@ $$
 两套预算计数的对象不同。机器在给定的 $t$ 个字带步内停机时，最小成功源预算 $b$ 满足 $1\le b\le t$。每次继续的源步消耗正数个字带步，最后一次源调用也计为一步。小于 $b$ 时，源规则运行和读出原生带的执行都返回空结果。从 $b$ 起，源规则运行返回同一终止标签和完整字母列表，后者返回同一条原生结果带并读出相同数值。上文的合法域与原双侧装载条件继续适用。
 
 [固定检查器的数值编译](#ch38-sk-checker-numeric)把带标注 SK 的自然数输入接到完整源读出。要在给定外预算内取得六态终带，还须核对双侧装载、实际停机和完整数值读出。
+
+<a id="ch38-sk-checker-six-state-readout"></a>
+
+**六态字带上的有界检查器。** 固定输入位串和源燃料。原双侧装载器用固定检查器代码及这两个字段的原编码建立初态。在每个外层字带预算下，[编译表和原码电路](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.circuit_eq_table)的观察均相同。任一种实现实际停机时，外层决定位为真。[完整终带](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.halt_reads)解出原有界源机的结果，保留错误标签，或保留源判词及完整位载荷。
+
+固定这两个输入字段时，[所有更小的外层预算均耗尽](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.first_budget_spec)。在共同的最小成功外层预算上，两种实现都以真决定位停机，并返回同一份完整终带。源燃料耗尽也可以是这次外层停机所携带的解码结果。对任意输入位串，[足额的源燃料](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.checker_total_readout)产生原检查器的接受、拒绝或畸形分类。编码保留分类，接受时也保留所得类型。这一定理给出原机的一个源燃料及相应的外层停机。下面对照的是源机实际读出。
+
+空串的源预算为 140 时耗尽，预算 141 时输出源假判词和 00，表示输入畸形。合法 7 位帧 1100100 提交未绑定的变量，实际源判词也为假，位载荷 01 表示类型拒绝。闭恒等项的 60 位输入在源预算 222,528 时耗尽，222,529 时返回真判词和完整的 12 位类型码。单看源的假判词无法区分两种失败。六态外层真决定位仅标记原结果已写出，须从完整终带解码。对于空位串、源燃料 0 和 141 的两份请求，Lean 核验八次继续、此前预算耗尽以及各自原后缀的接回。原生产接收器实际验证了这八次继续所共用的一份有限窗，最大单侧 18 格。只把期望观察中的终窗左首个显式格从 0 改为 1，原 K5 便拒绝。四份接收工件和实际终窗均保持原样。以上三个源例在原 U6 的完整数值首停和终带仍待实测。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 
