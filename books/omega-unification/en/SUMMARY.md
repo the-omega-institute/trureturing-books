@@ -226,6 +226,7 @@
       - [Physical overlap folds and conditioning](appendix-a-native-overlap-fold-geometry.md)
       - [Full RH spectral Gram data and native realizations](appendix-a-native-rh-spectral-realization.md)
         - [Axial Spin crossover at four RH stations](appendix-a-native-rh-axial-crossover.md)
+        - [Multileg RH clock and Gram defects](appendix-a-native-rh-multileg.md)
       - [Stability of native gate timing](appendix-a-native-rh-timing-stability.md)
       - [Global RH spectral realizations and observations](appendix-a-native-rh-global-observables.md)
         - [Finite Observations for the RH Synchronization Coefficients](appendix-a-native-rh-synchronization-window.md)

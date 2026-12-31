@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2b57480ec87b0f3aa1077fd08334948a0e81d55d",
-  "pinned_at": "2026-12-31T10:52:01Z",
+  "commit": "119040c6634f91b6d71737883ea0c5146fafe053",
+  "pinned_at": "2026-12-31T18:17:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -249,6 +249,19 @@
       "statement_id": "sha256:b492c1cae2c2945e343264ef842c60a8cc064ca38b4a4d4f26755abd36219ea6",
       "line": 97,
       "signature": "theorem injective_iff_noncommuting {α : Type u} (a b : List α) : Function.Injective (fun s : List Bool => s.flatMap (fun t => if t then b else a)) ↔ a ++ b ≠ b ++ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/DescriptionComplexity/ControllerDescription.prefix_description_capacity": {
+      "module": "D5/S0/Computability/DescriptionComplexity/ControllerDescription",
+      "name": "D5.S0.Computability.DescriptionComplexity.ControllerDescription.prefix_description_capacity",
+      "kind": "theorem",
+      "statement_id": "sha256:eae26f6988143e44fa941aa4fbe022a040f8ead0bff5ea3dbdcd3604ccb1cc61",
+      "line": 115,
+      "signature": "theorem prefix_description_capacity (keys choices width : Nat) : Nonempty (Description keys choices width) ↔ choices ^ keys ≤ 2 ^ width",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -49424,6 +49437,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Algebra/AffineWalsh/ReferenceControllerStarBound.result": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/ReferenceControllerStarBound",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.ReferenceControllerStarBound.result",
+      "kind": "theorem",
+      "statement_id": "sha256:658a132ac4fc1232503e95caca04c3e20aa2a29155cc78f9c298a4e9f8a2d480",
+      "line": 218,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Algebra/AffineWalsh/ResetWreathDivision.liftMonoid_card": {
       "module": "D5/S3/Quantum/Algebra/AffineWalsh/ResetWreathDivision",
       "name": "D5.S3.Quantum.Algebra.AffineWalsh.AffineReset.liftMonoid_card",
@@ -49482,6 +49508,58 @@
       "statement_id": "sha256:9757e40243e6dfa6382d9bf23f007ee736724c668fed126b91bb3dfcf4dbea24",
       "line": 157,
       "signature": "theorem affineTensorAlgebraEquiv_tmul (K : Type*) [Field K] [CharZero K] (x y z : axisAffineAlgebra K) : (affineTensorAlgebraEquiv K (x ⊗ₜ[K] (y ⊗ₜ[K] z)) : Matrix Cell Cell K) = (x : AxisMatrix K) ⊗ₖ ((y : AxisMatrix K) ⊗ₖ (z : AxisMatrix K))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.check_short_circuit": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateAcceptance.check_short_circuit",
+      "kind": "theorem",
+      "statement_id": "sha256:52e2ca8333c9d737829746e726ed266fcf8990658f57831d3f011f856336bb19",
+      "line": 500,
+      "signature": "theorem check_short_circuit (r : Request) (replacement : Code) (failed : readRun checkingTarget r.evidence.checkingFuel (encodeInput r.context r.subject) ≠ .ok (true, encodeResult (.accepted r.declared))) : (programWithEvaluator replacement).eval (pack r) = (programWithEvaluator (compile normalizingTarget)).eval (pack r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.request_exact": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateAcceptance.request_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:52e2ca8333c9d737829746e726ed266fcf8990658f57831d3f011f856336bb19",
+      "line": 120,
+      "signature": "theorem request_exact (n : Nat) (r : Request) : unpack n = some r ↔ n = pack r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_correct": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateAcceptance.run_correct",
+      "kind": "theorem",
+      "statement_id": "sha256:52e2ca8333c9d737829746e726ed266fcf8990658f57831d3f011f856336bb19",
+      "line": 612,
+      "signature": "theorem run_correct (r : Request) : (∀ n, CircuitTick.circuitRun n (initial r) = run table n (initial r)) ∧ (∀ n d tape, run table n (initial r) = some (.inr (d, tape)) ∨ CircuitTick.circuitRun n (initial r) = some (.inr (d, tape)) → d = true ∧ observation tape = some (accept r.context r.subject r.declared r.evidence))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_witness": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateAcceptance.run_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:52e2ca8333c9d737829746e726ed266fcf8990658f57831d3f011f856336bb19",
+      "line": 620,
+      "signature": "theorem run_witness (r : Request) : ∃ n tape, run table n (initial r) = some (.inr (true, tape)) ∧ CircuitTick.circuitRun n (initial r) = some (.inr (true, tape)) ∧ observation tape = some (accept r.context r.subject r.declared r.evidence)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

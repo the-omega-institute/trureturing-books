@@ -178,6 +178,18 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 用两张表的早期版本做有限重放，核对了擦除后相同的两项分别得到不同类型，也核对了语法正确但类型错误的标注、声称的类型或正规项不符，以及燃料不足这几种情况。
 
+<a id="ch38-typed-sk-six-state-acceptance"></a>
+
+**让一台六态机核验整份请求。** 把原上下文 $\Gamma$、带标注的项 $t$、声明类型 $A$、提交的正规项 $u$ 和两个源燃料 $b_c,b_e$ 编进同一个自然数。规范解码要求项和正规项携带同一个上下文，并且[恰在输入等于原请求的规范编码时还原该请求](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.request_exact)。
+
+固定检查器可能耗尽燃料、拒绝输入，或返回与声明不符的完整类型码。在这些情况下，[即使换上一个不返回值的正规化程序，判词也不变](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.check_short_circuit)。只有肯定判词和完整类型码都匹配，才按第二份预算正规化同一个输入。正规化燃料耗尽时交回该错误，否则比较完整正规帧，相等时接受。通用判词编码还区分两个源阶段各自的状态故障、符号故障和终带不可读，以及正规化拒绝。
+
+::: {.theorem #thm-ch38-typed-sk-six-state-acceptance title="六态表与电路交回原验收判词" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_witness"}
+对每份按上述方式装载的请求，存在一个有限的外层拍数，使六态表与其电路都以真决定位停机并返回同一份完整终带。从这份带读数并分类，恰好得到两台源字带程序按所提交燃料给出的验收结果。若实际运行的源阶段用尽所提交的燃料，外层真停会把该错误作为判词交回。
+:::
+
+在任意相同的外层预算下，[六态表与电路的结果一致，任一停机都读回同一原验收判词](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_correct)。外层真决定位表示判词已经写出，成功或哪一项错误由终带的值决定。两个源预算限制实际检查和正规化，另行给出的外层预算驱动六态表或电路。这里给出外层有限预算的存在性，具体请求的物理装载和拍数仍需另行核验。
+
 <a id="ch38-typed-sk-proof-search"></a>
 
 在原子与蕴含片段，只给上下文 $\Gamma$ 与目标 $A$，可以限制搜索到 $\Gamma$ 和 $A$ 中的子公式。若去重后有 $m$ 个公式，每个搜索状态由一个子集和一个目标组成，共 $m2^m$ 个。先标记可用的假设。随后按蕴含引入与消去扩充标记，每个继续的轮次至少删除一个待定状态。没有新增标记就结束。[搜索返回真当且仅当](lean:D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives)原有序上下文中的 $\Gamma\vdash A$。正向把标记重建为使用 K、S 和分离规则的推导。反向把闭包中的上下文子集作世界，以包含为可达，并用标记定义原子真值，因而可从原推导推出根目标已标记。比如空上下文的 $A\to A$ 得真，原子 $A$ 和不同原子 $A,B$ 的 Peirce 式得假。同一闭包可为搜索的两种结果产生可核验的证据。
@@ -253,6 +265,12 @@ $$
 六态参照表有 24 项，共 48 枚表字。[固定逐轴电路的八行上界](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md#thm-ch38-bi-tag-axis-match)说明，在原码上只用同轴运算无法替代全部 24 项。此处的带扩展、扫描故障与停机读回仍由上述逐拍规则决定。
 
 [一次共享轴交换的固定电路](lean:D5/S3/Quantum/Algebra/AffineWalsh/OneExchangeController.controlWords_eq_table)提供原码两字指令，逐项复算为 112 次复合、31 次半字交换和 1 次跨轴交换。该电路的门深为 30，共 26 种固定字常量。按源码顺序先算下一状态，再算操作。每个输出按 3、2、1、0、5、4 的顺序计算三次多项式，操作数一齐便合并。每门先写结果，再释放末次使用的操作数，该调度最多需要 9 枚临时字。这个计数另列输入、常量和两枚输出，带的扩展及调度也单列。
+
+<a id="ch38-controller-description-capacity"></a>
+
+**独立表族需要多少描述位。** 固定有序键字典和有序动作字典。若 $n$ 个键可各自从 $r$ 项可区分动作选一项，整族共有 $r^n$ 张表。[前缀描述容量](lean:D5/S0/Computability/DescriptionComplexity/ControllerDescription.prefix_description_capacity)给出精确条件 $r^n\le 2^L$，其中 $L$ 是可逆前缀码允许的最大位长。向右补零后相等的两个原码一定是同一串的两个前缀，前缀唯一性因而保证补零编码仍单射。反过来可把整张表的固定字典排名写成恰好 $L$ 位，解码时检查长度与排名范围。零键或单项选择时整个族只有一张表。零项选择而键数为正时族为空。若多个键被要求同出一项，须重新数实际可选表。
+
+例如六态机的每键可选两种停机判词，或选择写入的四种符号、三种头动作和六个下一状态，共 $2+4\cdot 3\cdot 6=74$ 种指令。把 24 项独立变化，固定字典的描述需要至少 150 位，排名也用 150 位，因为 $2^{149}<74^{24}\le 2^{150}$。原码 ROM 的 48 枚 12 位字共 576 位。作对照，两份经全部 24 行核验的具体电路，原码为 2,910 个有效位（364 字节），自然同轴码为 11,670 个有效位（1,459 字节）。这两个数使用同一拓扑格式，计入常量和接线，并沿用各自的输入编码。若还须读线路、扇出引用、常量和端口转换，应按其实际格式另计。固定六态表的[复合下界](ch38-s58-closed-4096-transformation-monoid-and-data-operation-homoiconicity.md#ch38-reference-controller-compositions)来自它自身的三行。
 
 三种短运行可以检查这些边界。空带上写入码 `2` 后左移，得到显式右表 `[0,2]`。停机指令交回本拍开始时的带。若右表为 `[1,4]`，且合法状态在读到 `1` 时写回 `1` 并右移，第一拍成功推进。第二拍扫描到非法码 `4` 后返回符号故障。
 
