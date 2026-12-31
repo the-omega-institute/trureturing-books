@@ -166,7 +166,7 @@
       - [Denominators, frequencies and signed readings of rational clock gaps](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
     - [Nine Fixed Hopf Readouts under Joint Angular Errors](appendix-g-native-hopf-nine-reads.md)
-    - [Sharp signed-quaternion arcs for whole-plane Hopf matching](appendix-g-native-hopf-lift-infimum.md)
+    - [The sharp signed-quaternion angle for whole-plane Hopf matching](appendix-g-native-hopf-lift-infimum.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
     - [Clock calibration and angular readouts for native gates](appendix-g-native-clock-angles.md)
