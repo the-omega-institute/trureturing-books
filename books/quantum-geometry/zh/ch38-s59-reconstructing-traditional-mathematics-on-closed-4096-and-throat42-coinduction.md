@@ -136,6 +136,18 @@ $$
 
 把位串交给接收自然数的机器时，数值零可能来自空串、`0` 或 `00`。令 $n$ 为位串长度，按最低位在前解释出值 $v$，则[编对 $(n,v)$ 并检查 $v<2^n$](lean:D5/S0/Rewriting/TypedSKValueCodec.bitDecode_exact)，可以逐位恢复原串。把这个自然数再与源燃料编对，可以[同时恢复输入与预算](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackInput_exact)，包括零燃料。返回端用[六种标签](lean:D5/S0/Rewriting/TypedSKValueCodec.unpackRun_exact)区分燃料耗尽、状态故障、符号故障、不可读带、拒绝和接受。后两种保留读出返回的完整位串。[输入](lean:D5/S0/Rewriting/TypedSKValueCodec.input_codec_primrec)和[结果](lean:D5/S0/Rewriting/TypedSKValueCodec.run_codec_primrec)的编码与解码均为原始递归。外层[六态机](#ch38-bitag-six-state-values)的拍数另行计算，源燃料只是被打包的输入字段。
 
+<a id="ch38-sk-checker-numeric"></a>
+
+**把固定检查器编成数值程序。** 原检查器的目标由 4,008 态字带机和 `.bits` 装载格式组成。头从首个输入位开始，空输入时扫描空白。四种符号各对应每态一条指令，ROM 共 $4008\times4=16032$ 项，每项两个字。数值程序从同一张表生成，用带长度的两列字保存头两侧的内容，近头字在前。记 $\operatorname{pair}$ 为自然数编对。输入顺序为 $\operatorname{pair}(\operatorname{pair}(n,v),b)$，其中 $(n,v)$ 是位串的长度和值，$b$ 是源字带拍数。停机结果把决策标签和输出的长度值帧按此顺序再编对。
+
+::: {.theorem #thm-ch38-sk-run-code title="完整的有界字带读出" lean="D5/S0/Rewriting/TypedSKRunCode.compile_eval"}
+对任意状态数、该状态数的目标 $T$、位串 $w$ 和自然数源燃料 $b$，数值程序 `compile T` 在输入 `packInput (w, b)` 上的 `Code.eval` 等于 `Part.some (packRun (readRun T b w))`。同一个程序保留首个停机或故障；燃料耗尽也有结果码。若停机双侧带都能解码，读出决定位和完整的右带位前缀；否则返回不可读带错误。
+:::
+
+原检查器在空输入上，以 0、1、140、141、142 拍为预算时，原字带执行和数值语义的读数均依次为 0、0、0、40、40。141 是该例的首停拍，40 编码拒绝与位串 `00`。只把状态 0 扫描空白的指令换成立即拒绝，一拍的值变为 20，编码拒绝与空位串。
+
+[@thm-ch38-sk-run-code] 中的界度量源字带拍数。有限解释器 `Code.evaln` 另有控制递归与中间整数的预算。空输入的 0 拍和 1 拍实测分别返回 `some 0` 和 `some 0`，替换指令后的一拍实测返回 `some 20`。同一有限入口尝试原首停相邻的三个预算时，宿主解释器因内存上限退出，未给出那三个读数。原带编码每加入一格，会把内部载荷 $u$ 变成至少 $u^2+1$。提高源机的拍数预算无法缩小这一层的装载整数。
+
 <a id="ch38-typed-sk-normalization"></a>
 
 **先选根，再选函数侧，最后选实参侧。** 对带标注的项用这一次序[选择一个归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_sound)。若根有完整的 $K$ 或 $S$ 红式，立即收缩。否则先查函数，函数无步时再查实参，变量作头的应用也可进入实参。没有选定后继，[等价于不存在任何允许的上下文归约步](lean:D5/S0/Rewriting/TypedSKNormalization.step_none_iff)。
@@ -168,7 +180,17 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 <a id="ch38-typed-sk-proof-search"></a>
 
-在原子与蕴含片段，只给上下文 $\Gamma$ 与目标 $A$，可以限制搜索到 $\Gamma$ 和 $A$ 中的子公式。若去重后有 $m$ 个公式，每个搜索状态由一个子集和一个目标组成，共 $m2^m$ 个。先标记可用的假设。随后按蕴含引入与消去扩充标记，每个继续的轮次至少删除一个待定状态。没有新增标记就结束。[搜索返回真当且仅当](lean:D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives)原有序上下文中的 $\Gamma\vdash A$。正向把标记重建为使用 K、S 和分离规则的推导。反向把闭包中的上下文子集作世界，以包含为可达，并用标记定义原子真值，因而可从原推导推出根目标已标记。比如空上下文的 $A\to A$ 得真，原子 $A$ 和不同原子 $A,B$ 的 Peirce 式得假。带标注项的提取和失败后的独立反模型检验是这个判定结果的后续用途。
+在原子与蕴含片段，只给上下文 $\Gamma$ 与目标 $A$，可以限制搜索到 $\Gamma$ 和 $A$ 中的子公式。若去重后有 $m$ 个公式，每个搜索状态由一个子集和一个目标组成，共 $m2^m$ 个。先标记可用的假设。随后按蕴含引入与消去扩充标记，每个继续的轮次至少删除一个待定状态。没有新增标记就结束。[搜索返回真当且仅当](lean:D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives)原有序上下文中的 $\Gamma\vdash A$。正向把标记重建为使用 K、S 和分离规则的推导。反向把闭包中的上下文子集作世界，以包含为可达，并用标记定义原子真值，因而可从原推导推出根目标已标记。比如空上下文的 $A\to A$ 得真，原子 $A$ 和不同原子 $A,B$ 的 Peirce 式得假。同一闭包可为搜索的两种结果产生可核验的证据。
+
+<a id="ch38-typed-sk-proof-certificates"></a>
+
+**从判定到可核验的证据。** 给定同一个原有序上下文与目标，搜索成功时可计算出带标注的项。[项提取恰在搜索返回真时成功](lean:D5/S0/Rewriting/TypedSKProofEvidence.extractTerm_iff_search)，[所得项在原上下文中具有目标类型](lean:D5/S0/Rewriting/TypedSKProofEvidence.extractTerm_typed)。重建按轮次使用较早标记处的项。假设取所需类型的首个位置，消去用蕴含项作用于前件项，引入对扩张上下文中新增的首槽做带类型的 SK 抽象。根项的变量位置按原上下文读回。
+
+[完整证据也恰在搜索返回真时提取成功](lean:D5/S0/Rewriting/TypedSKProofEvidence.extract_iff_search)。它给出带标注项、正规项及检查与正规化各自的重放燃料。两台原字带程序用各自的装载器读取同一个上下文与项的编码。[所得证据通过重放验收](lean:D5/S0/Rewriting/TypedSKProofEvidence.extract_valid)，任一程序若使用更少燃料就会耗尽燃料。这两项预算包含各自的首次停机拍，有限搜索的轮次另计。
+
+[反模型恰在搜索返回假时提取成功](lean:D5/S0/Rewriting/TypedSKCountermodel.extract_iff_search)。取包含投影后假设的上下文子集为世界，以包含关系为边，并从闭包标记读出原子真值。[所得反模型通过独立检查，世界数至多为 $2^m$](lean:D5/S0/Rewriting/TypedSKCountermodel.extract_valid)，其中 $m$ 是原输入的不同子公式数。检查器核对编号范围、根可达性、偏序和原子真值沿边的保持，又核对根强制全部原假设而不强制目标。判断蕴含时检查所有可达世界，包括当前世界。对任何给定模型，[只要检查通过，原请求在完整的带类型 SK 演算中就不可推导](lean:D5/S0/Rewriting/TypedSKCountermodel.check_sound)，即使推导的中间公式可超出输入子公式域。
+
+这给出了有限搜索的两种可核验输出。从只给上下文和目标的输入出发，在给定外预算内实际运行固定六态机、完成搜索并从完整终带读回相应证据，仍待实现。
 
 <a id="ch38-word-network-type-observation"></a>
 
@@ -353,7 +375,7 @@ $$
 
 两套预算计数的对象不同。机器在给定的 $t$ 个字带步内停机时，最小成功源预算 $b$ 满足 $1\le b\le t$。每次继续的源步消耗正数个字带步，最后一次源调用也计为一步。小于 $b$ 时，源规则运行和读出原生带的执行都返回空结果。从 $b$ 起，源规则运行返回同一终止标签和完整字母列表，后者返回同一条原生结果带并读出相同数值。上文的合法域与原双侧装载条件继续适用。
 
-[长度和值编码](#ch38-sk-value-codec)给带标注 SK 输入、源燃料与完整结果提供自然数接口。要用六态求值器执行固定的 SK 程序，还需要把实际检查器编成数值程序，并核验完整输出。
+[固定检查器的数值编译](#ch38-sk-checker-numeric)把带标注 SK 的自然数输入接到完整源读出。要在给定外预算内取得六态终带，还须核对双侧装载、实际停机和完整数值读出。
 
 ### 38.59.2.2 支柱四（几何与代数拓扑）：无 $\pi$ 射影有理圆弧群与 `64 → 4096 → 256 / 64` 离散外微分一阶模 `2` 上同调 {#sec-ch38-59-2-2}
 

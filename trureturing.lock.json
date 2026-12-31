@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bc37eae94b40ab5eee219109b323e5ff2de9ae4b",
-  "pinned_at": "2026-12-31T06:33:23Z",
+  "commit": "2b57480ec87b0f3aa1077fd08334948a0e81d55d",
+  "pinned_at": "2026-12-31T10:52:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1582,6 +1582,43 @@
         "propext"
       ]
     },
+    "D5/S0/Rewriting/TypedSKCountermodel.check_sound": {
+      "module": "D5/S0/Rewriting/TypedSKCountermodel",
+      "name": "D5.S0.Rewriting.TypedSKCountermodel.check_sound",
+      "kind": "theorem",
+      "statement_id": "sha256:591120994812a0428c358389474e9981710e4c49097f364990187aa2cb2e0dc1",
+      "line": 181,
+      "signature": "theorem check_sound (Γ : List Ty) (a : Ty) (m : Model) (h : check Γ a m = .ok ()) : ¬ Derives Γ a",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCountermodel.extract_iff_search": {
+      "module": "D5/S0/Rewriting/TypedSKCountermodel",
+      "name": "D5.S0.Rewriting.TypedSKCountermodel.extract_iff_search",
+      "kind": "theorem",
+      "statement_id": "sha256:591120994812a0428c358389474e9981710e4c49097f364990187aa2cb2e0dc1",
+      "line": 453,
+      "signature": "theorem extract_iff_search (Γ : List Ty) (a : Ty) : (∃ m, extract Γ a = some m) ↔ search Γ a = false",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKCountermodel.extract_valid": {
+      "module": "D5/S0/Rewriting/TypedSKCountermodel",
+      "name": "D5.S0.Rewriting.TypedSKCountermodel.extract_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:591120994812a0428c358389474e9981710e4c49097f364990187aa2cb2e0dc1",
+      "line": 441,
+      "signature": "theorem extract_valid (Γ : List Ty) (a : Ty) (m : Model) (h : extract Γ a = some m) : check Γ a m = .ok () ∧ m.size ≤ 2 ^ (formulas Γ a).length",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Rewriting/TypedSKExecutableAcceptance.accept_sound": {
       "module": "D5/S0/Rewriting/TypedSKExecutableAcceptance",
       "name": "D5.S0.Rewriting.TypedSKExecutableAcceptance.accept_sound",
@@ -1677,6 +1714,57 @@
         "propext"
       ]
     },
+    "D5/S0/Rewriting/TypedSKProofEvidence.extractTerm_iff_search": {
+      "module": "D5/S0/Rewriting/TypedSKProofEvidence",
+      "name": "D5.S0.Rewriting.TypedSKProofEvidence.extractTerm_iff_search",
+      "kind": "theorem",
+      "statement_id": "sha256:ede32399aa7b3107aafba114ea894f6a01712cf218a03322d5bced200916583a",
+      "line": 378,
+      "signature": "theorem extractTerm_iff_search (Γ : List Ty) (a : Ty) : (∃ t, extractTerm Γ a = some t) ↔ TypedSKProofSearch.search Γ a = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKProofEvidence.extractTerm_typed": {
+      "module": "D5/S0/Rewriting/TypedSKProofEvidence",
+      "name": "D5.S0.Rewriting.TypedSKProofEvidence.extractTerm_typed",
+      "kind": "theorem",
+      "statement_id": "sha256:ede32399aa7b3107aafba114ea894f6a01712cf218a03322d5bced200916583a",
+      "line": 359,
+      "signature": "theorem extractTerm_typed (Γ : List Ty) (a : Ty) (t : Term) (h : extractTerm Γ a = some t) : HasType Γ t a",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKProofEvidence.extract_iff_search": {
+      "module": "D5/S0/Rewriting/TypedSKProofEvidence",
+      "name": "D5.S0.Rewriting.TypedSKProofEvidence.extract_iff_search",
+      "kind": "theorem",
+      "statement_id": "sha256:ede32399aa7b3107aafba114ea894f6a01712cf218a03322d5bced200916583a",
+      "line": 586,
+      "signature": "theorem extract_iff_search (Γ : List Ty) (a : Ty) : (∃ result, extract Γ a = some result) ↔ TypedSKProofSearch.search Γ a = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKProofEvidence.extract_valid": {
+      "module": "D5/S0/Rewriting/TypedSKProofEvidence",
+      "name": "D5.S0.Rewriting.TypedSKProofEvidence.extract_valid",
+      "kind": "theorem",
+      "statement_id": "sha256:ede32399aa7b3107aafba114ea894f6a01712cf218a03322d5bced200916583a",
+      "line": 568,
+      "signature": "theorem extract_valid (Γ : List Ty) (a : Ty) (t : Term) (e : Evidence) (h : extract Γ a = some (t, e)) : accept Γ t a e = .ok () ∧ (∀ fuel < e.checkingFuel, readRun checkingTarget fuel (encodeInput Γ t) = .error .fuel) ∧ (∀ fuel < e.evaluationFuel, readRun normalizingTarget fuel (encodeInput Γ t) = .error .fuel)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives": {
       "module": "D5/S0/Rewriting/TypedSKProofSearch",
       "name": "D5.S0.Rewriting.TypedSKProofSearch.search_iff_derives",
@@ -1685,6 +1773,19 @@
       "line": 438,
       "signature": "theorem search_iff_derives (Γ : List Ty) (a : Ty) : search Γ a = true ↔ Derives Γ a",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKRunCode.compile_eval": {
+      "module": "D5/S0/Rewriting/TypedSKRunCode",
+      "name": "D5.S0.Rewriting.TypedSKRunCode.compile_eval",
+      "kind": "theorem",
+      "statement_id": "sha256:1912c49f90d666b8c531631e0bf6dc35ac8808666d58ab5b92880b05357c14b5",
+      "line": 759,
+      "signature": "theorem compile_eval {states : Nat} (target : Target states) (w : Bits) (b : Nat) : (compile target).eval (packInput (w, b)) = Part.some (packRun (readRun target b w))",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
