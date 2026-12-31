@@ -244,7 +244,7 @@ $$
 \frac{20}{k^2}\!\left(T:S - \frac{1}{2}\operatorname{tr}_g T\,\operatorname{tr}_g S\right) + O(1), \qquad k^2 = k^{\mathsf T} g^{-1} k.
 $$
 
-对此长波首项作标准威克（Wick）延拓至洛伦兹度规 $\eta = \operatorname{diag}(-1, 1, 1, 1)$，沿零锥动量 $k \propto (1, 0, 0, 1)$ 施加源守恒 $T^{0\nu} = T^{3\nu}$，极点留数分子精确化为
+极点分母中的逆度量 $g^{-1}=I+J$ 也出现在质量参数为 $139/40$ 的五步外尔算子的三个轻分支上。在规范场的导数主部取 $k=(1,-1,0,0)^{\mathsf T}$，由这个逆度量算得[两个横向色场偏振](appendix-h-native-principal-geometry.md#sec-ou-apph-native-principal-periodic)的代价分别为 $40$ 和 $8$。无论六类坐标元方格各取何种正刚度，裸规范作用量都给这两个偏振相同的代价 [@thm-ou-apph-native-principal-geometry]。现在回到守恒源传播子，对其长波首项作标准威克（Wick）延拓至洛伦兹度规 $\eta = \operatorname{diag}(-1, 1, 1, 1)$，沿零锥动量 $k \propto (1, 0, 0, 1)$ 施加源守恒 $T^{0\nu} = T^{3\nu}$，极点留数分子精确化为
 
 $$
 \frac{1}{2}\lvert T^{11} - T^{22}\rvert^2 + 2\lvert T^{12}\rvert^2 \ge 0.

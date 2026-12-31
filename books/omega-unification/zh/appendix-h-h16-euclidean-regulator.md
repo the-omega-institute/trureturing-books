@@ -561,7 +561,9 @@ $$
 
 对上述希格斯场对，[@thm-ou-apph-native-higgs-current-locality] 在 $\delta<2$ 且整条对齐路径有隙时完成这两项检验。按 $\nabla\sigma=i j\sigma$ 取相位 $\exp(-i\int j)$，正谱行列式在分母，规范相关的端点用逆规范变换识别。逐点 Ward 恒等式同时计入边和希格斯方向的变化。若固定 $\delta\le d_*<2$ 与路径谱隙下界 $g>0$，则投影核随两点距离指数衰减，流系数的一阶响应随两支集间距指数衰减，两种界都与体积无关，见[证明第 4、5 节](appendix-h-native-higgs-current-locality.md#pf-ou-apph-native-higgs-current-locality)。
 
-这就回答了[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection)中有限动力学壁的时间正则化问题。障碍针对指定域上的指定重叠线。改变域、边界 Wilson 问题或引入随规范变换的互补扇区，都需重新比较并由动力学证明哪些模仍轻。带荷镜像退耦、相对论性连续极限与洛伦兹对称性、三代的唯一选择及物理截止仍待解决。上述有限论证未用黎曼猜想。全书仍为模型内 4/4（MODEL），第一性原理 0/4。
+[@thm-ou-apph-native-higgs-positive-weight] 的局部规范–希格斯测度在整个支集上保证这两项余量。固定裸参数，在逐次细化的格点上取光滑场的精确平行移动，便能在该支集内部[检验传播所用的度量](appendix-h-native-principal-geometry.md#sec-ou-apph-native-principal-periodic)。同一波协向量下，两个横向色场在每个元方格上的代价都相等，按五步外尔场与平直雷吉格共用的度量计算，一个场的代价恰为另一个的五倍。分别调整六类元方格的正刚度也消不掉这一差异。
+
+这就回答了[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection)中有限动力学壁的时间正则化问题。稳定子障碍针对指定域上的指定重叠线。改变域、边界 Wilson 问题或引入随规范变换的互补扇区，都需重新比较并由动力学证明哪些模仍轻。带荷镜像退耦、相对论性连续极限与洛伦兹对称性、三代的唯一选择及物理截止仍待解决。上述有限论证未用黎曼猜想。全书仍为模型内 4/4（MODEL），第一性原理 0/4。
 
 ## H.3.3 来源与适用范围 {#sec-ou-apph-h16-sources}
 

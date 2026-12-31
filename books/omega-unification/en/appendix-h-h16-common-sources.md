@@ -262,6 +262,8 @@ For $k\ge2$ the sum is at most one. For $k=1$ it is $3/2$ since $\theta=\pm\pi/3
 
 Here $D_{\rm ov}=1+(b+if)/\sqrt{b^2+|f|^2}$. Diagonalizing $f$ shows that zeros occur precisely when $f=0,b<0$, and then the entire block vanishes. Exactly the three $k=0$ momenta qualify, present only for fully periodic spin. Each gives two nulls of each chirality per slot, hence six each in total per free slot. At identity links with any nontrivial twist the light map is bijective.
 
+The twist decides whether a finite box samples a zero exactly. Take smooth profiles near each center, with columns in $P$ and rows in $Q^*$. The [three first-order symbols](appendix-h-native-principal-geometry.md#sec-ou-apph-native-principal-projection) all give the flat Regge cometric $I+J$, where every entry of $J$ is one. Row and column normalizations absorb the branch factors. Even after a shared real linear coordinate change, no choice of six positive plaquette stiffnesses gives this metric on the physical gauge quotient [@thm-ou-apph-native-principal-geometry].
+
 ## H.4.3 All linear products at the two site gates per step {#sec-ou-apph-h16-site-products}
 
 Each side has $40000$ columns and as many rows. To test the proposed pairing we allow arbitrary mixing of rows and columns, sites and times.

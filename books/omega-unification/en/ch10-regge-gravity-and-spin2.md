@@ -244,7 +244,7 @@ $$
 \frac{20}{k^2}\!\left(T:S - \frac{1}{2}\operatorname{tr}_g T\,\operatorname{tr}_g S\right) + O(1), \qquad k^2 = k^{\mathsf T} g^{-1} k.
 $$
 
-Performing standard Wick continuation to the Lorentzian metric $\eta = \operatorname{diag}(-1, 1, 1, 1)$ and evaluating on a null four-momentum $k \propto (1, 0, 0, 1)$ with source conservation $T^{0\nu} = T^{3\nu}$, the pole-residue numerator simplifies to
+The inverse metric $g^{-1}=I+J$ in this pole also governs the three light branches of the five-step Weyl operator at mass $139/40$. In the gauge principal form at $k=(1,-1,0,0)^{\mathsf T}$ this metric assigns costs $40$ and $8$ to [two transverse color polarizations](appendix-h-native-principal-geometry.md#sec-ou-apph-native-principal-periodic). The bare coordinate plaquette action gives them equal costs for every choice of six positive stiffnesses [@thm-ou-apph-native-principal-geometry]. Returning to the conserved-source pole, we perform standard Wick continuation to the Lorentzian metric $\eta = \operatorname{diag}(-1, 1, 1, 1)$ and evaluate on a null four-momentum $k \propto (1, 0, 0, 1)$ with source conservation $T^{0\nu} = T^{3\nu}$. The pole-residue numerator simplifies to
 
 $$
 \frac{1}{2}\lvert T^{11} - T^{22}\rvert^2 + 2\lvert T^{12}\rvert^2 \ge 0.
