@@ -178,6 +178,18 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 用两张表的早期版本做有限重放，核对了擦除后相同的两项分别得到不同类型，也核对了语法正确但类型错误的标注、声称的类型或正规项不符，以及燃料不足这几种情况。
 
+<a id="ch38-typed-sk-six-state-acceptance"></a>
+
+**让一台六态机核验整份请求。** 把原上下文 $\Gamma$、带标注的项 $t$、声明类型 $A$、提交的正规项 $u$ 和两个源燃料 $b_c,b_e$ 编进同一个自然数。规范解码要求项和正规项携带同一个上下文，并且[恰在输入等于原请求的规范编码时还原该请求](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.request_exact)。
+
+固定检查器可能耗尽燃料、拒绝输入，或返回与声明不符的完整类型码。在这些情况下，[即使换上一个不返回值的正规化程序，判词也不变](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.check_short_circuit)。只有肯定判词和完整类型码都匹配，才按第二份预算正规化同一个输入。正规化燃料耗尽时交回该错误，否则比较完整正规帧，相等时接受。通用判词编码还区分两个源阶段各自的状态故障、符号故障和终带不可读，以及正规化拒绝。
+
+::: {.theorem #thm-ch38-typed-sk-six-state-acceptance title="六态表与电路交回原验收判词" lean="D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_witness"}
+对每份按上述方式装载的请求，存在一个有限的外层拍数，使六态表与其电路都以真决定位停机并返回同一份完整终带。从这份带读数并分类，恰好得到两台源字带程序按所提交燃料给出的验收结果。若实际运行的源阶段用尽所提交的燃料，外层真停会把该错误作为判词交回。
+:::
+
+在任意相同的外层预算下，[六态表与电路的结果一致，任一停机都读回同一原验收判词](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.run_correct)。外层真决定位表示判词已经写出，成功或哪一项错误由终带的值决定。两个源预算限制实际检查和正规化，另行给出的外层预算驱动六态表或电路。这里给出外层有限预算的存在性，具体请求的物理装载和拍数仍需另行核验。
+
 <a id="ch38-typed-sk-proof-search"></a>
 
 在原子与蕴含片段，只给上下文 $\Gamma$ 与目标 $A$，可以限制搜索到 $\Gamma$ 和 $A$ 中的子公式。若去重后有 $m$ 个公式，每个搜索状态由一个子集和一个目标组成，共 $m2^m$ 个。先标记可用的假设。随后按蕴含引入与消去扩充标记，每个继续的轮次至少删除一个待定状态。没有新增标记就结束。[搜索返回真当且仅当](lean:D5/S0/Rewriting/TypedSKProofSearch.search_iff_derives)原有序上下文中的 $\Gamma\vdash A$。正向把标记重建为使用 K、S 和分离规则的推导。反向把闭包中的上下文子集作世界，以包含为可达，并用标记定义原子真值，因而可从原推导推出根目标已标记。比如空上下文的 $A\to A$ 得真，原子 $A$ 和不同原子 $A,B$ 的 Peirce 式得假。同一闭包可为搜索的两种结果产生可核验的证据。
