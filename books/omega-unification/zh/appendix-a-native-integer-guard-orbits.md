@@ -159,6 +159,28 @@ $$
 
 最后，清除有理向量的分母，再除以坐标最大公因子，得到每条非零有理射线的本原整数代表 $v$。若既约分数 $a/b$ 满足 $(a/b)v\in\mathbb Z^4$，则 $b$ 整除 $v$ 的每个坐标，故 $b=1$。因此这条射线的全部整数代表恰为 $mv$，$m\in\mathbb Z\setminus\{0\}$，本原代表为 $v,-v$。若 $N(v)$ 为偶数，所有这些输入使用 $B_T$，倍乘不改变射线，可达射线集相同。若 $N(v)$ 为奇数，奇数 $m$ 使用 $B_{\mathrm{diag}}$，偶数 $m$ 使用 $B_T$，两者有严格三倍差异。这就证明了等价关系的两个方向。本原化在此用于分类输入射线，不能插入执行步骤。
 
+## G.6.1.4a 双换标的整数守卫与原生可达域 {#ou-native-double-exchange}
+
+在范数平方为 $14$ 的校准边上，端点为 $E_0=(0,1,2,-3)$、$E_1=(0,-2,3,1)$，中点为 $M_0=(2,1,3,0)$、$M_1=(-2,1,3,0)$。同时交换两个端点和两个中点，保持成对亏损和带符号四点体积。记两对差向量所张平面上的负恒等及其正交补上的恒等为 $S$。每条差向量都与另一对状态正交，同对状态等长使其和与差也正交。四个状态行列式为 $104$，所以 $S$ 是实现该置换的唯一正交算子，且两条差线同时反向使行列式为 $1$。取 $d=(3,-1,-4)$、$q_{\mathrm{ex}}=3i-j-4k$，则 $S(s,v)=(-s,v-d(d\cdot v)/13)$，亦即 $S(x)=q_{\mathrm{ex}}xq_{\mathrm{ex}}/26$。校准使用冻结的 RH 核作既定时差上的谱比较。此处的执行结论由原生门字母和四个整数载荷决定。 [校准边与读数](https://github.com/the-omega-institute/trureturing-experiments/blob/556845a0639c7ad179c898df121a22841649d15e/experiments/omega-waist-triple-period/phase-blind-clock.md#fixed-edge-and-clock-model)
+
+::: {.theorem #thm-ou-native-double-exchange title="双换标的可达平面与尺度标记" status="written-proof" proof="pf-ou-native-double-exchange" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Exact native execution on the guard lattice; The exact tag and time bounds on the edge" request="https://github.com/the-omega-institute/trureturing-requests/issues/4486"}
+$S$ 的整数守卫为指数 $13$ 的子格 $d\cdot v\equiv0\pmod{13}$。对偶范数整数输入，能由原生词实现 $Sx$ 的点恰为 $45$ 个有理二维平面内的偶范数整数点。对奇范数输入，只保留其中 $15$ 个同级作用的平面，并取其奇范数整数点。
+
+在四个校准状态上，允许规则 $X\mapsto r g X$，其中 $r$ 为正有理数，$g$ 为原字母或恒等，根据完整的带标记整数状态上的输出是否为整数，从预先固定的规则表选取首条可执行规则。起始状态为 $m x$，$m$ 为正整数标记，并在同一拍除去最终正标记，读取范数平方为 $14$ 的有向载荷 $Sx$。除去标记仅用于读数，不用于规则启用判断。任何精确实现需要至少三种起始标记。一拍实现需要四种。三标记两拍和四标记一拍均可实现。
+:::
+
+::: {.proof #pf-ou-native-double-exchange}
+$d$ 的 $j$ 分量为 $-1$，所以 $d\cdot v$ 在模 $13$ 意义下满射，守卫公式随即给出。$S$ 将该内积变号，平方为恒等。由于各原生矩阵为二进有理矩阵，而 $S$ 的 $j$ 到 $i$ 系数为 $3/13$，同一原生词即使只要求在这四个张成全空间的状态上取对值，也无法实现 $S$。
+
+对 $a,b\in T$，等式 $ax\bar b=Sx$ 等价于 $(-q_{\mathrm{ex}}a)x=x(q_{\mathrm{ex}}b)$。非零解要求两侧因子实部相等。此时虚部 $\alpha,\beta$ 等长且非零。若 $\alpha+\beta\ne0$，取 $x_0=\alpha+\beta$；否则取与 $\alpha$ 垂直的非零有理纯虚四元数。两种选取都满足 $\alpha x_0=x_0\beta$。全部解为 $x_0\operatorname{span}_{\mathbb R}\{1,\beta\}$，因为 $x_0^{-1}x$ 必须与 $\beta$ 交换。写 $A=2a,B=2b$，实部条件就是 $d\cdot\operatorname{Im}(A+B)=0$。每个 $Q_8$ 陪集的 $d\cdot\operatorname{Im}(A)$ 多重集均为 $(-8,-6,-2,0,0,2,6,8)$。每个有序陪集对给出 $6+2^2=10$ 个因子对，除去整体换号得到 $45$ 个作用，其中同级有 $15$ 个。
+
+任一共同解平面及其中的非零点 $x_0$ 决定 $x_0^{-1}$ 左乘所得平面内的纯虚直线，即 $\operatorname{span}(\operatorname{Im}(q_{\mathrm{ex}}B))$。固定源文的十二项短表给出十二条不同直线，故 $B$ 由这条直线确定至符号。选定 $B$ 后，非零解 $x_0$ 又唯一确定左因子 $-q_{\mathrm{ex}}a$。因此所数平面两两不同。前述奇偶守卫定理给出逐点原生可达域。一个守卫内的偶范数反例是 $x=(0,-5,3,2)$，其目标为 $(0,1,1,-6)$。两者绝对分量的多重集不同，而半整数矩阵的各输出分量绝对值至多为 $(5+3+2)/2=5$，故逐输入选词也无法到达此目标。 [十二条直线与群作用复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d933cd1d54ee792c6e8cbe712bb4ee4f77c368ab/experiments/omega-native-swap-guard/README.md#exact-native-execution-on-the-guard-lattice)
+
+范数平方 $14$ 无平方因子，所以任何合法原生前缀的整数载荷均本原。若 $r$ 的既约分母为 $b$，规则启用当且仅当 $b\mid m$。相同标记使规则选择和标记更新在每拍都相同，因而四态若共享标记，就必须共享一条原生词。若某算子命中一个端点，半整数情形下其第零行虚分量符号在 $E_0$ 为 $\pm(1,1,1)$，在 $E_1$ 为 $\pm(1,1,-1)$，所以两种情况下 $i,j$ 的符号均相同，故在任一中点的第零分量只能是 $\pm1$ 或 $\pm3$，而目标分量为 $\pm2$。带符号置换情形下，端点匹配会移动原中点惟一的零坐标。两个端点也不能共用一路：若算子将 $E_0$ 送到 $E_1$，其 $i$ 行或读取 $-j$ 分量，或在三个虚分量上取符号 $(+,-,+)$ 的半和。在 $E_1$ 上分别给出 $-3,-2$，目标 $E_0$ 要求 $1$。所以两个端点各占一种标记，中点至少再占一种。
+
+两个中点能共用的原生算子唯一为 $K(x)=kxk$。中点差强制标量分量变号，所以该算子是带符号置换；中点的两个非零虚分量绝对值分别为 $1$ 和 $3$，强制固定 $i,j$，行列式为正再强制变号 $k$。$K$ 的两侧因子皆为纯轴，因而一拍无法共用一种标记。两拍构造用标记转移链 $3\to11\to5$、$5\to13\to3$、$7\to17\to7$。前两链分别是正反端点字母再接尺度恒等，第三链由源文所给的两个原字母合成 $K$。一拍构造为 $3\leftrightarrow5$ 与 $7\leftrightarrow11$，各方向用一个匹配字母。转移 $m\to n$ 乘以 $n/m$，各规则源素数不同，故按同一优先表也只有预定规则可执行。例如，两拍中从 $3E_0$ 出发，到达完整的带标记整数状态 $5E_1$；仅在读数时除去最终正标记 $5$，得到范数平方为 $14$ 的有向载荷 $E_1$。 [固定因子、规则表与整数回放](https://github.com/the-omega-institute/trureturing-experiments/blob/d933cd1d54ee792c6e8cbe712bb4ee4f77c368ab/experiments/omega-native-swap-guard/README.md#the-exact-tag-and-time-bounds-on-the-edge)
+:::
+
 ## G.6.1.5 同一输入射线与同一个恒等词 {#ou-integer-guard-examples}
 
 两个最小的正整数标量输入把尺度差异直接显出。对 $x=1$，同分级 $U,V$ 满足 $UV^{-1}\in Q_8$，而每个 $q\in Q_8$ 都由 $L(q,1)$ 达到。对 $x=2$，完整群的输出为 $2UV^{-1}\in2T$，每个 $2t$ 都由 $L(t,1)$ 达到。上面的实际字母生成证明保证这些算子分别有合法词。因此
