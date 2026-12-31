@@ -169,6 +169,7 @@
     - [球冠在坐标盒中的分辨距离](appendix-g-spherical-cap-box-distance.md)
     - [原生横向探针的分辨率](appendix-a-native-transverse-probe-resolution.md)
     - [原生门的时钟标定与角度读出](appendix-g-native-clock-angles.md)
+    - [精确 Hopf 匹配的高度界与最大转角](appendix-g-native-hopf-oblique-height.md)
     - [克莱因回路、旋量标定与佩尔回流](appendix-g-klein-octant-loop-calibration.md)
     - [八分球门地址、球面面积与兰道边界](appendix-g-octant-gate-area.md)
       - [原胞喉道的截面测量与贝里相位](appendix-g-prototile-throat-readouts.md)
