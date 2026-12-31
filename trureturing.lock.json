@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b238cdedf639a3291da672e6bfeb4f05407a0ee7",
-  "pinned_at": "2026-12-31T01:48:44Z",
+  "commit": "9b26c9ec9b5a1756c93d8d5525b3d1c3168fc656",
+  "pinned_at": "2026-12-31T02:49:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -647,6 +647,66 @@
       "signature": "theorem nonterminal_tag_step {q h : Nat} (p : Input q h) (c : Configuration) (e : Fin (h - 1)) (a : Fin q) (tail : List (Fin q)) (atHead : p.beforeTag = []) (tagIndex : p.tag.val = e.val) (letters : p.afterTag = a :: tail) (sync : Synchronized p c) : let next",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSegment.replay_append": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSegment",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSegment.replay_append",
+      "kind": "theorem",
+      "statement_id": "sha256:af734193d5f454cc6efe35f14f0a57df5c29ce2234c4aed6d3bb3c847c88291f",
+      "line": 144,
+      "signature": "theorem replay_append (c : Config) (rows suffix : List Row) : replay c (rows ++ suffix) = match replay c rows with | some (.inl last) => replay last suffix | some (.inr terminal) => if suffix.isEmpty then some (.inr terminal) else none | none => none",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSegment.replay_first_halt": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSegment",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSegment.replay_first_halt",
+      "kind": "theorem",
+      "statement_id": "sha256:af734193d5f454cc6efe35f14f0a57df5c29ce2234c4aed6d3bb3c847c88291f",
+      "line": 112,
+      "signature": "theorem replay_first_halt (c : Config) (rows : List Row) (b : Bool) (t : Tape) (accepted : replay c rows = some (.inr (b, t))) : run program rows.length c = some (.inr (b, t)) ∧ run program (rows.length - 1) c = none",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSegment.replay_of_first_halt": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSegment",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSegment.replay_of_first_halt",
+      "kind": "theorem",
+      "statement_id": "sha256:af734193d5f454cc6efe35f14f0a57df5c29ce2234c4aed6d3bb3c847c88291f",
+      "line": 201,
+      "signature": "theorem replay_of_first_halt (fuel : Nat) (c : Config) (b : Bool) (t : Tape) (halted : run program fuel c = some (.inr (b, t))) (earlier : run program (fuel - 1) c = none) : ∃ rows, rows.length = fuel ∧ replay c rows = some (.inr (b, t))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSegment.replay_of_prefix": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSegment",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSegment.replay_of_prefix",
+      "kind": "theorem",
+      "statement_id": "sha256:af734193d5f454cc6efe35f14f0a57df5c29ce2234c4aed6d3bb3c847c88291f",
+      "line": 190,
+      "signature": "theorem replay_of_prefix {n : Nat} {c last : Config} (steps : Advances program n c last) : ∃ rows, rows.length = n ∧ replay c rows = some (.inl last)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/BiTagSegment.rowTick_iff": {
+      "module": "D5/S0/Computability/WordNetwork/BiTagSegment",
+      "name": "D5.S0.Computability.WordNetwork.BiTagSegment.rowTick_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:af734193d5f454cc6efe35f14f0a57df5c29ce2234c4aed6d3bb3c847c88291f",
+      "line": 46,
+      "signature": "theorem rowTick_iff (c : Config) (r : Row) (outcome : Outcome) : rowTick c r = some outcome ↔ readRow c = some r ∧ tick program c = outcome",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
