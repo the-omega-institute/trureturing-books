@@ -272,6 +272,7 @@
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
       - [Coherent sign pointers on the zero pi S routes](appendix-g-zero-pis-signed-pointer.md)
       - [Scalar Height Observations of Matched Zero π S Turns](appendix-g-zero-pis-turn-height-samples.md)
+      - [Finite Matrix Certificates for the Separate Zero π S Norm](appendix-g-zero-pis-separate-norm-cavity.md)
       - [Recovering Clocks and Readouts at the Native Seam](appendix-g-zero-pis-seam-clock-recovery.md)
       - [Recovering the relative rotation from native readings](appendix-g-native-relative-rotation.md)
     - [Fresh Calls for Equal-Time Holonomy Readout](appendix-a-holonomy-fresh-calls.md)
