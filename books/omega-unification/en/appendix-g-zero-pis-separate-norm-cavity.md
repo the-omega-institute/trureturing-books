@@ -191,3 +191,83 @@ $$
 \le \min\left(1,\frac{De^{\alpha L-\alpha s}}{\lambda-a-D(\cosh(\alpha L)-1)}\right)
 $$
 whenever the denominator is positive. For $\lambda\ge\eta+\delta$, take $R=O(\delta^{-1/2})$ so that $a\le\eta+\delta/2$. For $0<\delta\le4D$ and $L>0$, choose $\alpha=L^{-1}\sqrt{\delta/(4D)}$. Then the denominator is at least $\delta/4$. Combining the positive and negative spectral subspaces costs at most $\sqrt2$ in the bound. If $L=0$, no edges cross the radial cutoff. These estimates control escape in complex displacement. The bounded-complex, high-dyadic essential edge remains open.
+
+### A joint-prefix certificate at raw cap $31/2$
+
+For the induced actual adjacency with $\cosh r\le31/2$, the four-label-memory transfer retains only words passing the necessary pairwise displacement bounds. A fifth label makes six prefixes including the identity. With $Q_j$ the squared Frobenius forms of their update maps and $D$ the real determinant form, remove a transition if one of the nonnegative rational weight vectors of sum one gives $\sum_j w_jQ_j-31D\succ0$. This contradicts all six required cap inequalities on a determinant-one starting matrix. The native generator uses approximate tests to select candidates and removes an edge only after outward interval positivity verifies the full form. Uncertain tests retain the transition.
+
+The completed generation checks $19008488$ pairwise-admissible transitions and removes $401957$ by joint tests. The remaining $18606531$ transitions on $1683448$ states have an exact outgoing equitable quotient with $175819$ cells and $2052281$ quotient arcs. The sealed replay verifies every quotient row with arbitrary-precision integers. The minimum positive margin is $2897703290000$ at the bound $60827/5000$. Equitable lifting and the all-length walk estimate give $\|H_{\cosh r\le31/2}\|<60827/5000<\eta$. The full generation and the sealed integer row replay were both collected at exit zero.
+
+### Coupling the basewise spectral bounds
+
+For each native base $i$, retain the minimum filter denominator $k_i$ from the preceding four interval scans for its moment profile. For the spectral projection $P_\lambda$ onto $[\lambda,\infty)$, where $\lambda=17\eta/16$, this gives $P_\lambda(v,v)\le1/k_i$ at every $v$ of base $i$ and height at least $55$. Build the base transition matrix $A$ by counting all $672$ labelled edges over the $54$ bases, with their multiplicities.
+
+Suppose positive weights $w_i$ satisfy $\sum_j A_{ij}w_j/w_i\le s+tk_i$ with $t>0$. The weighted Schur inequality on the induced region $Y$ gives $\langle f,H_Yf\rangle\le\sum_v(s+tk_{i(v)})|f(v)|^2$. It follows by expanding the nonnegative edge terms $H(v,w)w_{i(v)}w_{i(w)}|f(v)/w_{i(v)}-f(w)/w_{i(w)}|^2$ for unordered distinct vertices and extending $f$ by zero outside $Y$. If $u$ is a unit vector in $\operatorname{ran}P_\lambda$, then $|u(v)|^2\le\|P_\lambda\delta_v\|^2\le1/k_{i(v)}$. Thus $\lambda\le\langle u,H_Yu\rangle\le s+t|Y|$. If $s+t|Y|<\lambda$, the positive spectral projection vanishes. For finite $Y$, the norm is therefore strictly below $\lambda$, since the adjacency is symmetric and nonnegative.
+
+The exact replay uses $s=255250889/500000000$, $t=1/300$ and $\ell=413627/32000<\lambda$. It verifies all $54$ weighted inequalities for the actual base matrix and checks the profile-to-base indices against the prior scans. The margin is $\ell-s-3724t=1506479/750000000>0$. Thus every finite induced actual region with at most $3724$ vertices and all heights at least $55$ has norm strictly below $17\eta/16$. The estimate allows arbitrary holes, parallel multiplicities and distinct signed antipodes. The original assertion $S$ for the bounded-complex escaping edge remains open.
+
+### Propagating Perron bounds before the Schur estimate
+
+Let a finite induced window $Y$ have heights at least $55$ throughout and suppose its adjacency has norm $\sigma\ge17\eta/16$. Take a nonnegative unit eigenvector $u$ at the upper spectral edge $\sigma$. Let $\ell=413627/32000<17\eta/16$. For the preceding base denominators $k_i$, choose rational $q_i>0$ with $q_i^2 k_i\ge1$, so $u(v)\le q_i$ at every vertex of type $i$. The eigenvector equation yields
+$$
+\ell u(v)\le\sigma u(v)\le\sum_j A_{ij}q_j.
+$$
+Hence $u(v)\le r_i=\min(q_i,\ell^{-1}\sum_j A_{ij}q_j)$. Missing neighbors contribute zero. This refinement applies to the selected eigenvector because it uses its eigenvector equation.
+
+The replay uses $q_i=(1+\lfloor\sqrt{\lfloor D^2/k_i\rfloor}\rfloor)/D$ with $D=10^{24}$. One propagation step lowers $16$ of the $54$ bounds. With $k'_i=1/r_i^2$, the exact affine Schur witness has $t=1/310$ and $s=10271786637303/12500000000000$. The preceding energy identity applied to $u$ gives $\sigma\le s+t\sum_v k'_{i(v)}u(v)^2\le s+t|Y|$. The exact margin $\ell-s-3752t=339067368607/387500000000000$ is positive. Therefore every such window on at most $3752$ vertices has norm strictly below $17\eta/16$. The native replay checks all $54$ outward square-root bounds, propagation expressions and weighted inequalities. The finite-window restriction is still necessary for this conclusion, and the bounded-complex escaping case of $S$ remains open.
+
+### Exponential approximation by complex caps
+
+Let $H_R$ be the compression to $r\le R$, $b=\|H\|$ and $\nu=\|H\|_{\rm ess}$. If $b>\eta$, then $0\le b-\|H_R\|=O(e^{-2\alpha R})$ for some $\alpha>0$. If $\nu>\eta$, then $0\le\nu-\|H_R\|_{\rm ess}=O(e^{-2\alpha R})$, with possibly different constants. The cap can still be infinite in the tree coordinate.
+
+Set $\beta=b$ or $\nu$ and choose a fixed $\eta<\lambda<\beta$. For $J=H$ or $-H$ the preceding localization bound gives $\|\mathbf1_{r>R}\mathbf1_{[\lambda,\infty)}(J)\|\le t_R$ with $t_R=O(e^{-\alpha R})$. Choose $0<\varepsilon<\beta-\lambda$. For a unit vector $u$ in the spectral subspace of $J$ on $[\beta-\varepsilon,\beta+\varepsilon]$, put $w=\mathbf1_{r>R}u$ and $v=u-w$. Since $\|(\beta-J)u\|\le\varepsilon$, direct expansion gives
+$$
+\langle v,(\beta-J)v\rangle\le\varepsilon(1+2t_R)+(\beta+b)t_R^2,
+\qquad \|v\|^2\ge1-t_R^2.
+$$
+When $\beta=b$, one sign $J$ has $b$ in its spectrum, giving a nonzero spectral subspace for every $\varepsilon$. Its cap vectors give $b-\|H_R\|\le2bt_R^2/(1-t_R^2)$ by letting $\varepsilon$ decrease to zero. When $\beta=\nu$, choose the sign whose upper essential edge is $\nu$. Each such spectral subspace has infinite dimension. The cap projection is bounded below on it for $t_R<1$, so its image is an infinite-dimensional closed subspace. The essential variational principle and the same bound give $\nu-\|H_R\|_{\rm ess}\le(\nu+b)t_R^2/(1-t_R^2)$. Essential norm cannot increase under compression because compact approximants compress to compact operators. Both estimates are uniform as $\varepsilon$ decreases with $R$ fixed, since the localization threshold $\lambda$ is fixed.
+
+### Raising the complementary filter order at higher markers
+
+Let $Y$ be an actual finite induced window, let $h(v)\ge55$ on $Y$, and set $x=17/16$. The signed movement labels give a nonnegative adjacency with their original multiplicities. Define
+$$
+d(v)=\left\lfloor\frac{1000h(v)-1031}{5376}\right\rfloor-10,\qquad
+B_d=\frac{T_{7+d}(x)}{T_7(x)}.
+$$
+Let $d_*(v)$ be the smallest $d$ among $v$ and its retained neighbors. With
+$$
+C_* = \frac{1209347769934261}{322273750000},
+$$
+the condition $\sum_{v\in Y}B_{d_*(v)}^{-2}<C_*$ gives $\|H_Y\|<17\eta/16$.
+
+The available root moments agree with the matching separate-carrier law through twice the degree $10+d(v)$. In an accepted degree-ten filter write $y=z/\eta$ and
+$$
+P_k(z)=A(z)T_k(y)+B(z)(y^2-1)U_{k-1}(y),\qquad k\in\{7,8\}.
+$$
+Here the coefficient polynomials $A,B$ are those of the accepted seed branch and are nonnegative on $z\ge x\eta$. The companion polynomial $Q_k=A U_{k-1}+B T_k$ gives the identity $P_k^2+(1-y^2)Q_k^2=A^2+(1-y^2)B^2$. On $[-\eta,\eta]$ this provides the same upper bound on the squared norm for $k+d$ with $A,B$ fixed. On $y=\cosh\theta\ge x$, the tail ratios of the two terms are $\cosh(d\theta)+\tanh(k\theta)\sinh(d\theta)$ and $\cosh(d\theta)+\coth(k\theta)\sinh(d\theta)$. Both are at least $B_d$ by $k\ge7$, $\theta\ge\operatorname{arcosh}(x)$ and $\coth\ge\tanh$. Nonnegativity of the coefficients therefore multiplies the seed projection denominator by at least $B_d^2$.
+
+For a nonnegative unit top eigenvector $u$ at $\sigma\ge17\eta/16$, the outward seed bounds now give $u(v)\le q_i/B_{d(v)}$ at type $i$. The eigenvector equation gives $u(v)\le r_i/B_{d_*(v)}$, with $r_i=\min(q_i,\ell^{-1}\sum_j A_{ij}q_j)$ and $\ell$ the lower threshold of the applicable interval in $\eta$. The Schur rows on the full labelled type matrix bound $\sigma$ by $s+t\sum_v r_i^{-2}u(v)^2$. This is at most $s+t\sum_v B_{d_*(v)}^{-2}$. The minimum of $(\ell-s)/t$ over the six certified intervals is $C_*$. The calculation preserves holes in $Y$ because missing neighbors give no term. For an infinite induced region satisfying the same cost criterion, finite exhaustion gives the non-strict spectral bound.
+
+When all heights are at least $55,61,66,98$, the corresponding exact sufficient capacities are $3752,7527,15156,1028444$. For a bound using heights alone, replace $d_*(v)$ by $\max(0,\lfloor(1000(h(v)-1)-1031)/5376\rfloor-10)$, using the native edge height jump at most one. The exact replay checks the six interval witnesses, fourteen height rows and a mixed-height test. Applying the cost criterion to the actual unrestricted escaping tail still requires a bound on that tail's cost.
+
+### Spectral rank and growth of the retained height levels
+
+The same seed certificates give a shape-sensitive rank bound. Fix the interval containing $\eta$, its constants $\ell,s,t$, and its type weights $w_i$. For a finite induced window $Y$ define the exact retained weighted row sum $c_Y(v)=\sum_{w\in Y}H(v,w)w_{i(w)}/w_{i(v)}$. Starting from $a_0(v)=q_{i(v)}/B_{d(v)}$, set
+$$
+a_{m+1}(v)=\min\left(a_m(v),\ell^{-1}\sum_{w\in Y}H(v,w)a_m(w)\right).
+$$
+Let $\Lambda=17\eta/16$ and take an orthonormal basis of eigenvectors of $H_Y$ at eigenvalues at least $\Lambda$. Write $U(v)$ for the vector of their values at $v$. Its squared norm is the diagonal of that spectral projection, so $\|U(v)\|\le a_0(v)$. The eigenvector equations give $\ell\|U(v)\|\le\sum_{w\in Y}H(v,w)\|U(w)\|$. Thus $\|U(v)\|\le a_m(v)$ for every $m$. Apply the weighted Schur inequality to each basis vector and sum to obtain
+$$
+\operatorname{rank}E_{[\Lambda,\infty)}(H_Y)(\Lambda-s)
+\le\sum_{v\in Y}(c_Y(v)-s)_+a_m(v)^2.
+$$
+
+For the lower tail, use the reflected complementary filter. Its norm majorant is the reflection of $A^2+(1-y^2)B^2$, of degree at most six. The transferred root moments of degrees one, three and five vanish, so this reflection has the same integral. The lower-tail projection therefore has the same initial amplitude bound, and the vector eigenfunction equation uses the absolute eigenvalues. Absolute weighted Schur gives the displayed rank bound also for $E_{(-\infty,-\Lambda]}(H_Y)$.
+
+For $m\ge1$ the cost at a vertex is at most $tB_{d_*(v)}^{-2}$. Indeed $a_m(v)\le r_i/B_{d_*(v)}$ and $c_Y(v)-s\le t/r_i^2$. Deleting vertices lowers both the retained row and the propagated amplitude at each remaining vertex. If an infinite induced region has finite total cost for some fixed $m$, all its finite compressions have uniformly bounded ranks on either tail. For any $\epsilon>0$, approximate a finite-dimensional spectral subspace above $\Lambda+\epsilon$, or below $-\Lambda-\epsilon$, by finitely supported vectors and use the min–max principle. The same bounds then hold for the corresponding full-region ranks. In particular its essential spectrum lies in $[-\Lambda,\Lambda]$.
+
+A simpler growth criterion works at a variable threshold. For $h\ge55$ put $L(h)=\lfloor(1000h-1031)/5376\rfloor$. For any $\gamma>\eta$, apply the even polynomial $T_{L(h)}(z/\eta)^2$ and the same moment equality. The root diagonal of $E_{\{|z|\ge\gamma\}}$ is at most $4e^{-2L(h)\operatorname{arcosh}(\gamma/\eta)}$. This uses the even polynomial directly. Let $n_h$ count the vertices at height $h$ in an induced region and assume each height level is finite. Write $\delta=\limsup_{h\to\infty}h^{-1}\log\max(1,n_h)$. For $2\operatorname{arcosh}(\gamma/\eta)>5376\delta/1000$, these bounds sum to a finite trace bound uniform over finite compressions. Removing the finitely many lower levels and applying min–max as above gives
+$$
+\|H_Y\|_{\mathrm{ess}}\le\eta\cosh\left(\frac{5376}{2000}\delta\right).
+$$
+Subexponential growth of the retained height levels therefore suffices for the upper edge $\eta$. This is a consequence of the inherited diagonal projection profile with the improved height cutoff. A growth bound of this strength for the unrestricted actual cap remains open.
