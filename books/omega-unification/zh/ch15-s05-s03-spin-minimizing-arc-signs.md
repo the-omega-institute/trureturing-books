@@ -14,6 +14,8 @@ $$
 
 以下为书面证明。正交群的极小测地线与主值斜对数分类见 Dolcetti–Pertici 的 Theorem 4.11 与 Theorem 3.3（DOI [10.1515/advgeom-2018-0012](https://doi.org/10.1515/advgeom-2018-0012)，开放文本 [arXiv:1611.00588](https://arxiv.org/abs/1611.00588)）。该文使用迹/Frobenius 度量；本章度量的平方长度为其一半，故极小元相同。Holmes–Paulsen 的 Proposition 2.1（DOI [10.1016/j.laa.2003.07.012](https://doi.org/10.1016/j.laa.2003.07.012)）提供 Parseval 框架的一擦除背景。下文对任意单位列直接证明半间隙上界，再用熟知的正交列和等行能量构造取等。
 
+上面的符号阈值针对中点测量。周期历史的期望 Gram 矩阵有另一条界线：最短提升下，两条正交 Hopf 轴可以与带符号读数相等，三轴相等则强制常量。末节给出两轴情形的精确滞后分类。
+
 ## 设定与中点分支 {#ou-spin-setting}
 
 写 $\mathfrak{so}(n)$ 为实斜对称矩阵，并采用
@@ -282,3 +284,48 @@ q\,\max(s,\text{最大的终端颜色类大小}),
 $$
 
 其中 $e,f$ 是前章数字模型允许的错误包数与擦除包数，$q=2e+f+1$。没有合法单点见证就不能转移下界。该转移只涉及目标匹配预算；四颜色噪声完全恢复、高维原生零点支撑及物理实现各需自身的证明。冻结的原生 RH 结论仅在其假设适用时提供此前建立的支撑条件。
+
+## 最短提升与 Hopf 读数的共同相关 {#ou-shortest-lift-hopf-correlations}
+
+固定起点的带符号四元数 $x$ 和下一时刻在 $\mathrm{SO}(3)$ 中的转动。两个代表 $y,-y$ 到 $x$ 的球面距离分别为 $\arccos c$ 与 $\arccos(-c)$，其中 $c=\langle x,y\rangle$。当且仅当 $c\ge0$ 时，所取的代表是最短的。半转对应 $c=0$，两个代表等长。这里逐对比较的是同一投影终点的两个提升。
+
+写 $\bar x y=c+w$，其中 $w$ 为纯虚部。沿单位轴 $a$ 的四元数共轭读数的相关是 $2c^2-1+2(w\cdot a)^2$。若 $a,b$ 正交，法向为 $n$，则两轴 Hopf 缺差的均值减去带符号缺差等于 $c(1-c)+(w\cdot n)^2$。在最短提升下它非负。等号情形为 $x=y$，或虚轴在 $\operatorname{span}(a,b)$ 内的半转。三条正交轴上的平均缺差为 $\frac43(1-c^2)\ge\frac43(1-c)$，所以三轴与带符号缺差相等时，必有 $x=y$ 几乎处处成立。这个结论只比较相邻样本就已成立。 [两轴构造与三轴比较](https://github.com/the-omega-institute/trureturing-experiments/blob/8deab2a3a865aa1c5cd42f45764c31c914072ae5/experiments/omega-native-shortest-lift-hopf/shortest-lifts.md)
+
+::: {.theorem #thm-ou-shortest-hopf-binary title="逐对最短提升下的精确二元滞后集合" status="written-proof" proof="pf-ou-shortest-hopf-binary" repository="https://github.com/the-omega-institute/trureturing-experiments" source="The exact lag set for two-axis matching with pairwise shortest lifts" request="https://github.com/the-omega-institute/trureturing-requests/issues/4576"}
+设 $\mathbb P$ 是沿用原生有序门整性判定的同一张原生表之周期历史上的平稳概率律，带标记周期至多为 $41$。平稳指在整数时间平移下不变；等价地，混合周期轨道，并在每条轨道上选取均匀初相。以 $X_t$、$t\in\mathbb Z$ 表示归一化的带符号四元数值。带符号读数与两个 Hopf 映射 $H_i(x)=xi\bar x$、$H_j(x)=xj\bar x$ 共用这个概率律。定义不依赖时间原点 $t$ 的期望滞后缺差
+$$
+\begin{aligned}
+d_\ell&=\mathbb E_{\mathbb P}[1-\langle X_t,X_{t+\ell}\rangle],\\
+d_\ell^a&=\mathbb E_{\mathbb P}[1-\langle H_a(X_t),H_a(X_{t+\ell})\rangle],\qquad a\in\{i,j\}.
+\end{aligned}
+$$
+另行要求逐对最短代表：$\langle X_t,X_{t+\ell}\rangle\ge0$ 对每个 $t\in\mathbb Z$ 及 $1\le\ell\le23$ 均几乎处处成立，覆盖均匀间距 $24$ 站窗口的每个相位。在这些滞后上满足 $d_\ell=d_\ell^i=d_\ell^j$ 的此类概率律，其共同向量 $(d_1,\ldots,d_{23})$ 的精确集合是周期二元词失配列的凸包
+$$
+\begin{gathered}
+m_\ell(w)=p^{-1}\#\{t\in\{0,\ldots,p-1\}:w_t\ne w_{(t+\ell)\bmod p}\},\qquad 1\le\ell\le23,\\
+w=(w_0,\ldots,w_{p-1})\in\{0,1\}^p,\qquad 1\le p\le41 .
+\end{gathered}
+$$
+这里 $p$ 是词长，不必是其二元位序列的最小周期。该凸包涵盖所有此类原生表及其平稳律。
+对站距为 $T/41$ 的冻结 Gram 目标，即 $d_\ell(T)=1-K(\ell T/41)/K(0)$，首次共同匹配的正跨度可以达到。它严格介于 $\tau_{24}+10^{-9}$ 与 $0.059999999$ 之间，其中 $\tau_{24}$ 是完整傅里叶松弛的首次匹配跨度，位于 $(0.006212,0.006214)$。
+:::
+
+::: {.proof #pf-ou-shortest-hopf-binary}
+平稳性允许在每条支撑的周期轨道上均匀平均初相。由两轴缺差之差的非负性，在几乎每条历史的每个受检相位和滞后都取等号。任意两个相位的较短循环间隔至多为 $20$。所以，任何两个相异的带符号值，其相对四元数都是位于两轴平面内的纯虚单位。
+
+若同一条历史中出现三个相异值 $x,y,z$，令 $u=\bar x y$ 及 $v=\bar x z$。两者都在这个平面内。由于 $\bar y z=u\cdot v-u\times v$ 也须为平面内的纯虚单位，便有 $u\cdot v=0$，于是 $u\times v$ 是单位法向量，矛盾。因此每条历史给出一个二元失配列或零列。
+
+反过来，以常量轨道实现零列。把每个非常量二元词分别用端点对 $(j,k)$ 和 $(k,i)$ 实现，两个副本等权。符号位变化时，两种相对转动平均为 $\operatorname{diag}(0,0,-1)$，故 $i,j$ 两轴与带符号缺差都等于失配频率。符号位不变时取恒等门，变化的两个方向都由原字母表实现。为每个相位赋不同的奇素数 $q_t$，取平方范数为 $4$ 的整数载荷 $v_t$，完整带标记状态为 $q_tv_t$。原生门连同缩放 $q_{t+1}/q_t$ 把此状态送到 $q_{t+1}v_{t+1}$，所以其指定行通过整性判定。其他行的分母素数不整除分子中的两个标签，也不可能整除两倍门像的全部坐标，因为该门像的平方范数是 $16$。对无标记状态 $1$，两倍门像的平方范数是 $4$，故同一个奇素数判定使所有带地址行都失败。末尾的恒等门给出常量轨道。不同标签保证指定的首次回返，也使这些均匀初相周期的任意有限混合可以由同一原生表实现。
+
+为得到区间，记 $b_j(T)=(K(0)-K(jT/41))/(T/41)$。傅里叶首个边界面上的 $11$ 阶频率 $5/11$ 只能来自周期 $11,22,33$。按模 $11$ 的余类统计二元词中 $1$ 的个数。重编指标使所选频率成为 $\pm1$，减去最小计数，再把所得零项移到第零坐标。这些操作保持所比较的功率不变。其余十个计数在 $0$ 到 $3$ 之间。记计数为 $n_t$，傅里叶和为 $A_h=\sum_{t=0}^{10}n_t e^{2\pi i ht/11}$，则所选频率对的功率为 $2|A_1|^2$，非常量本原频带的总功率为 $11\sum_t n_t^2-(\sum_t n_t)^2$。[整数穷举与向外余弦界](https://github.com/the-omega-institute/trureturing-experiments/blob/8deab2a3a865aa1c5cd42f45764c31c914072ae5/experiments/omega-native-shortest-lift-hopf/README.md#an-order-11-leakage-bound-for-the-binary-hull) 在全部 $4^{10}-1$ 个非零计数向量上，将所选功率界定为总功率的 $50/51$ 以下。带符号二元历史的每个非零傅里叶系数，都是二元位系数乘以同一个端点差向量，故功率比不变。设 $s$ 为所选频率对的谱质量，$e$ 为面外谱质量，便有 $e\ge s/50$；常量余类计数满足 $s=0$，且混合保持此不等式。所钉傅里叶法向 $C$ 和选频泛函 $L$ 对原生缺差 $U$ 满足 $C\cdot U\ge e/250$ 与 $L(U)\le s+2\|L\|_1e$。故 $C-L/[250(50+2\|L\|_1)]$ 在该凸包上非负。区间重放利用 $L(b(T))>1/100$，以及 $H=C\cdot b$ 的导数上界 $H'(T)<100$，使目标配对直到 $\tau_{24}+10^{-9}$ 仍为严格负值。更小的正跨度由原傅里叶法向排除。右端严格为负，故排除由连续性延伸到其右侧邻域。
+
+[1,421 行构造](https://github.com/the-omega-institute/trureturing-experiments/blob/8deab2a3a865aa1c5cd42f45764c31c914072ae5/experiments/omega-native-shortest-lift-hopf/shortest-lifts.md#an-exact-two-axis-witness) 使用 $23$ 个周期词，在整个 $[0.059999999,0.060000001]$ 上权重均为正。各周期之和为 $710$，故两个副本加上保持行共有 $2\cdot710+1=1421$ 行。原七端点对的缺差列为二元缺差列的 $6/5$ 倍。把每个周期词的概率乘以 $6/5$，再均分给两个副本。原总质量小于 $3/4$，故新总质量小于 $9/10$。正权重与常量轨道的正剩余质量，在左端点的左侧邻域仍成立。有限凸包紧致，算术目标在所得的正跨度区间上连续，因此下确界在上述严格界内达到。
+:::
+
+允许较长提升时，单步代价也可精确求得。对一个非恒等原生门 $x\mapsto ax\bar b$，写 $a=1/2+\sqrt3\,u/2$、$b=1/2+\sqrt3\,v/2$，其中 $u,v$ 为虚单位。$u$ 左乘与 $v$ 右乘给出相互交换的斜自伴矩阵 $U,V$，其平方为 $-I$。该门的对称部分是 $I/4-3UV/4$。由于 $UV$ 为自伴对合，每个相邻带符号内积满足 $-1/2\le c\le1$。恒等门的内积为一。令 $h=1-c$，则 $h^2-h\le(3/4)\mathbf1_{\{c<0\}}$。所以，对期望带符号缺差 $d$、三轴 Hopf 平均缺差 $d_H$ 和负内积步的概率 $p_-$，
+$$
+d_H=\tfrac43(2d-\mathbb E h^2)\ge\tfrac43d-p_-.
+$$
+若三轴 Hopf 读数均与带符号读数匹配，则 $p_-\ge d/3$。七端点对的概率律在二元位变化时以概率 $3/5,2/5$ 分别取 $c=0$、$c=-1/2$，其余情形取 $c=1$。它在同一个算术区间达到此界，因而该区间内负内积步的最小概率为 $(1-K(T/41)/K(0))/3$。此代价使用相邻原生门。 [尖锐代价与精确重放](https://github.com/the-omega-institute/trureturing-experiments/blob/8deab2a3a865aa1c5cd42f45764c31c914072ae5/experiments/omega-native-shortest-lift-hopf/shortest-lifts.md#sharp-probability-of-a-negative-step-in-the-original-alphabet)
+
+逐对条件不能省去。一个四周期的原生例子在每个相邻步都取最短代表，却在滞后两步处有一对对跖点。前四个滞后的共同缺差为 $(1,1,1,0)$。二元词的混合不能同时满足 $m_1=m_2=1$，因为 $m_1=1$ 强制交替，从而 $m_2=0$。 [四周期对照与重放](https://github.com/the-omega-institute/trureturing-experiments/blob/8deab2a3a865aa1c5cd42f45764c31c914072ae5/experiments/omega-native-shortest-lift-hopf/README.md#adjacent-and-pairwise-shortest-lifts)
