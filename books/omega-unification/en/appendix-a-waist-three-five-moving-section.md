@@ -806,3 +806,39 @@ $$
 Here each congruence includes integrality at the primes dividing the modulus. This class contains rational values in every nonempty real interval by weak approximation. For any such fixed $b$, comparison rationality over $\mathbf Q(A)$ follows from the same proof as over the two-parameter field, now applying Hilbert irreducibility with approximation to $A$ and retaining $A\equiv5\pmod{239}$. A fixed-middle rational-function family can therefore use only $nW+jH$.
 
 At primes 31, 43 and 59 the respective residues of $b$ are $16,22,5$. The replay keeps these residues fixed and uses 27 first-tangent reductions with good elliptic reduction and $\operatorname{ord}(W)$ dividing 48. At each reduction it tests the identical marked signed degree-twenty projective equation. An algebraically independent parameter pair is unnecessary here: a transcendental $A$ lifting the recorded first residue embeds $\mathbf Q(A)$ in the inert local field while $b$ stays fixed. The two-stage label test retains exactly the 64 labels with $j=0$ and $n\equiv0$ or $1\pmod{48}$. The same middle class preserves the earlier irreducibility and simple-ramification witnesses for the covers as $A$ varies. The index refinement and effective exclusion on this fixed-middle locus require further tests.
+
+### Effective exclusion on a fixed-middle congruence class
+
+For every rational middle tangent $b$ in the class
+$$
+b\equiv1080971217991613230091344624535466886751
+ \pmod{1702347325111197701725850734801043721169},
+$$
+there is no family of degree-39 marked signed three-to-five replies rational in $A$ on a nonempty real interval satisfying the stated strict acuteness and signed matrix and reset conditions. The class consists of rational numbers integral at the primes in its modulus. It is dense on the real line by weak approximation. In particular one can choose $0<b<1$, as required for a strictly acute middle preparation angle.
+
+**Index bounds while the middle tangent stays fixed.** This class refines the preceding rank, comparison-rationality, cover and modulo-48 conditions. Fix $b$ once throughout. The first-tangent residue can vary within each test prime, while the middle residue is the same at that prime throughout the sieve and agrees with the preserved comparison and cover certificates. At each successive modulus test the classes reducing to 0 or 1 at the preceding modulus. The chosen reductions have good elliptic reduction with order of $W$ dividing the new modulus, so the projective central tests apply to whole residue classes. Undefined charts and degree drops are retained. In each row precisely the 64 labels at residues 0 and 1 survive.
+
+| Index modulus | First-tangent fixtures |
+|---:|---:|
+| 96 | 7 |
+| 480 | 15 |
+| 3360 | 19 |
+| 36960 | 15 |
+| 480480 | 19 |
+| 8168160 | 14 |
+| 155195040 | 19 |
+| 3569485920 | 19 |
+| 103515091680 | 20 |
+| 3208967842080 | 20 |
+| 118731810156960 | 20 |
+
+The replay checks every label reduction and the common middle residue class. The exact indices 0 and 1 fail strict preparation acuteness. For the surviving indices, set $M=118731810156960$ and let $H_X$ be the degree of the normalized elliptic abscissa. At any fixed $b$ in the class, the distinct binary roots at 13 preserve the fibre configuration and $h(W)=2$. In the integral K3 model $x_{\rm int}=(1+A^2)^2X$, each intersection of $nW$ with the zero section of multiplicity $m$ gives a pole of order $2m$ in the local minimal abscissa. At infinity, with $u=1/A$, the minimal abscissa is $u^4x_{\rm int}$, and $u^4(1+A^2)^2$ is a unit. The fibre there is $I_4$. Hence the normalization retains the pole order there as well. The height formula gives
+$$
+H_X\ge2(nW\cdot O)\ge2n^2-4\ge28194485486296304712432255358.
+$$
+
+**Height upper bound after fixing $b$.** Construct the central cover and its primitive squarefree factor anew over $\mathbf Q(A)$ with $B=b$. The rational $A$ values satisfying the previously certified local cover conditions are Zariski dense on the line. If a monic proper factor existed over the preparation function field, choose one of these values away from the finitely many points where a factor coefficient denominator vanishes on the entire elliptic fibre. The factors specialize with the same degrees, contradicting the degree-20 irreducibility certificates. The preserved simple-ramification witnesses have unit Jacobian $2yF_pF_{tt}$ in the quartic ordinate and the two central ramification equations, with $p$ the first comparison tangent and $t$ the central tangent. With $A$ a free parameter these equations have an étale lift on a neighborhood of each witness. Thus the generic cover for this fixed $b$ has a simple ramification point. Arithmetic irreducibility and Galois transitivity give ramification on each geometric component. The preparation curve has genus one, so the normalized reply component has genus at least two. The equality of the central polynomials for masks 11 and 15 is preserved.
+
+The cleared preparation quartic still has bidegree $(4,4)$. For finite $A$ off $1+A^2=0$, a common zero of its coefficients would make the preparation vector equal $(1/2,0)$ with squared norm zero, violating the squared norm identity. At $A=\pm i$, the sum of its constant coefficient and half the coefficient of $p^2$ is $-8\sin^2\beta$ in the normalization that clears $(1+A^2)^2$. At $A=\infty$ the leading coefficient in $p$ has leading $A$ coefficient $\sin^2\beta$. Both are nonzero here. The good quartic residue at $(A,b)=(15,16)\pmod{31}$ proves generic squarefreeness. Consequently the same double-cover chart and degree bounds apply. The marked target and central coefficients retain the required regular charts by the preserved unit fixtures. Since $b$ is specialized before choosing the primitive parameter and factor, the new nonzero resultant has the same degree bound without a nonvanishing assumption on specialization of the old resultant. The same estimates apply to the pole degrees of the preparation ordinate and the elliptic abscissa.
+
+The singular chart and resultant loci are excluded by $H_p\ge(H_X-12)/2>69490928$. The given rational point therefore lifts to a geometrically connected normalized component. The nonconstant $j$ of the preparation forces that component to be nonisotrivial. The preceding comparison-pencil proof and Tan's inequality, now applied to its relatively minimal smooth model over the $A$-line, give the same conservative upper bound $H_X\le309263876292384573478527356$. This contradicts the section lower bound. The exclusion concerns rational-function families at fixed middle tangents in this class. Individual rational preparations with both tangents fixed remain to be classified.
