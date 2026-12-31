@@ -257,3 +257,21 @@ Put $\delta=D_{48}/48!$. Among positive integers at most $X$, only $O(X/(\log X)
 ~~~sh
 python3 experiments/ch39-omega-research/replay/waist-four-four-boundary-density.py
 ~~~
+
+## Low-genus transport bases preserve full monodromy {#ou-waist-four-four-low-genus-base}
+
+For every checked degree-$48$ main projection at $z=11/24$, any nonconstant transport map $B\to\mathbb P^1_\tau$ from a smooth projective connected geometric curve of genus at most $272$ preserves the full $S_{48}$ monodromy after base change. The bound is independent of the degree of the map. In particular, a rational or elliptic transport parameter cannot split the generic first-angle equation.
+
+Take the geometric splitting field $N$ over $K=\overline{\mathbb Q}(\tau)$. The [single-projection certificate](appendix-a-waist-genus-one.md#ou-waist-four-four-global-finiteness) gives at least $639$ distinct simple branch values with transposition inertia for each projection. Let $H<S_{48}$ be a proper subgroup of index $d$. On the $48$ sheets, join two vertices when their transposition belongs to $H$. The graph must be disconnected, since the edge transpositions of a connected graph generate the full symmetric group. At least $47$ transpositions are therefore absent from $H$. On the $d$ cosets of $H$, a transposition fixes $d|H\cap T|/1128$ cosets, where $T$ is the class of all $1128$ transpositions. Indeed each element of $H\cap T$ has the same number of conjugators. The transposition contributes half the number of moved cosets to the ramification degree, so its contribution is at least $d/48$.
+
+If $H$ does not contain $A_{48}$, the coset action of $A_{48}$ is nontrivial and hence faithful by simplicity. Its order $48!/2>47!$ forces $d\ge48$. Riemann–Hurwitz on the quotient curve gives genus at least $1-d+639d/96\ge545/2$, hence at least $273$. The remaining proper subgroup $A_{48}$ has index two and its quotient has genus at least $-1+639/2$, hence at least $319$. Thus every proper subgroup quotient has genus at least $273$.
+
+Let $L$ be the function field of $B$, embedded with $N$ in an algebraic closure of $K$. The intersection $N\cap L$ is the function field of a quotient curve dominated by $B$. Riemann–Hurwitz forces this intersection to be $K$ when $g(B)\le272$. The restriction isomorphism from $\operatorname{Gal}(NL/L)$ to $\operatorname{Gal}(N/(N\cap L))$ then gives the asserted monodromy.
+
+There is also a bound for an individual factor. If a monic factor has degree $r$, its coefficients generate the field of the $r$-subset quotient, since fixing those coefficients is equivalent to preserving the subset of roots. Its transport degree is $\binom{48}{r}$. Each simple branch value contributes $\binom{46}{r-1}$ to its ramification, by counting the subsets containing exactly one of the interchanged sheets. Hence its genus is at least
+$$
+1-\binom{48}{r}+\frac{639}{2}\binom{46}{r-1}.
+$$
+For $2\le r\le46$ this is at least $13570$, the value at $r=2$ and $46$. Indeed, for $r\le24$ the expression equals $1+\binom{48}{r}(639r(48-r)/4512-1)$ with both positive factors increasing, and complementation handles the other values. A base curve of genus at most $13569$ therefore cannot acquire a factor of degree $2$ through $46$.
+
+Over either $\overline{\mathbb Q}(\tau)$ or $\mathbb Q(\tau)$, a finite algebraic base extension whose normal closure is solvable also preserves irreducibility in arbitrary degree. Its normal closure meets the corresponding splitting field in a Galois subextension with solvable group. The subgroup of $S_{48}$ fixing that intersection contains the transitive commutator subgroup $A_{48}$. The first-angle polynomial is consequently irreducible even over the normal closure. These restrictions apply to generic transport. Isolated rational four-versus-four synchronizations remain open.
