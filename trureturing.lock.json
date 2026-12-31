@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8bde5f5a4d7a3e7607d0159e2f42827fb6dd6b20",
-  "pinned_at": "2026-12-31T03:01:13Z",
+  "commit": "bc37eae94b40ab5eee219109b323e5ff2de9ae4b",
+  "pinned_at": "2026-12-31T06:33:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -48548,6 +48548,45 @@
       "line": 132,
       "signature": "theorem shared_head_breaks_locality : ∃ track : Tape, sharedScan 0 track ≠ sharedScan 1 track",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.advance_lane_aligned": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTapeUniversal.advance_lane_aligned",
+      "kind": "theorem",
+      "statement_id": "sha256:b87bd7095cfecc9d188b0899476fb5acb4b25b3eb147f18c4de8e1c229ac23a3",
+      "line": 69,
+      "signature": "theorem advance_lane_aligned (n : Nat) (c last : Config) (lane : Lane) (valid : c.Valid 6) (aligned : Aligned c lane) (path : Advances AxisTapeFeedback.reference n c last) : ∃ after : Lane, LaneAdvances n lane after ∧ Aligned last after ∧ last.Valid 6 ∧ after.tape.size ≤ lane.tape.size + n + (if lane.tape.size = 0 ∧ n ≠ 0 then 1 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.loaded_values_and_divergence": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTapeUniversal.loaded_values_and_divergence",
+      "kind": "theorem",
+      "statement_id": "sha256:b87bd7095cfecc9d188b0899476fb5acb4b25b3eb147f18c4de8e1c229ac23a3",
+      "line": 154,
+      "signature": "theorem loaded_values_and_divergence (p : PartrecCode) (x : Nat) : (∀ (ticks : Nat) (b : Bool) (t : Tape), runLane ticks (initialLane p x) = some (.inr (b, t)) → b = true ∧ ∃ v, BiTagSixStateUniversal.readValue t = some v ∧ v ∈ p.eval x) ∧ (∀ v, v ∈ p.eval x ↔ ∃ ticks t, runLane ticks (initialLane p x) = some (.inr (true, t)) ∧ BiTagSixStateUniversal.readValue t = some v) ∧ (¬ (p.eval x).Dom ↔ ∀ ticks, runLane ticks (initialLane p x) = none)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal.run_lane_eq_run": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/AxisTapeUniversal",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.AxisTapeUniversal.run_lane_eq_run",
+      "kind": "theorem",
+      "statement_id": "sha256:b87bd7095cfecc9d188b0899476fb5acb4b25b3eb147f18c4de8e1c229ac23a3",
+      "line": 102,
+      "signature": "theorem run_lane_eq_run (fuel : Nat) (c : Config) (lane : Lane) (valid : c.Valid 6) (aligned : Aligned c lane) : runLane fuel lane = D5.S0.Computability.WordNetwork.run AxisTapeFeedback.reference fuel c",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
