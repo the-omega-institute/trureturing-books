@@ -320,6 +320,7 @@
     - [Exponential locality of the Higgs measure current on the five-step Weyl determinant line](appendix-h-native-higgs-current-locality.md)
     - [A reflection-positive gauge–Higgs measure with a uniform five-step Wilson gap](appendix-h-native-higgs-positive-weight.md)
   - [H.4 Can the Sixteen-Slot Mirror Wall and the Light Weyl Modes Share One Set of Sources?](appendix-h-h16-common-sources.md)
+    - [Integral family index of the ordered native five-step kernel](appendix-h-native-integral-family-index.md)
     - [Reflection obstructions for five-step Weyl fields on closed half-lattices](appendix-h-native-weyl-reflection-obstruction.md)
   - [H.5 Can a Quadratic Factor Split Off from the Sixteen-Slot Wall with Fixed or Dynamical Links?](appendix-h-h16-quadratic-factor.md)
   - [H.6 Pair Transport and the Connected Response of the Spectral Higgs Field on the Sixteen-Slot Wall](appendix-h-h16-spectral-higgs.md)

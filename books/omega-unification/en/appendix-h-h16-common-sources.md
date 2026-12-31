@@ -237,6 +237,8 @@ For an $m$-by-$n$ kinetic matrix of rank $l$, choose singular frames. The densit
 
 Inserting just the null variables gives modulus $\prod_i\sigma_i$ (empty product one) and has least degree $n+m-2l$. The vacuum survives exactly for $m=n=l$. The top source always survives. For the light map, every nonzero monomial test in species bases has column minus row count $-I$ specieswise. Extra paired zeros increase the least degree without changing this difference.
 
+For a fixed compact finite CW parameter space $B$ of dimension at most two, a continuously vertically smooth Hermitian connection family on a possibly nontrivial coefficient bundle $E\to B\times T$, and a fixed common scalar boundary character, [@thm-ou-apph-native-integral-family-index] identifies this same source imbalance in integral $K^0(B)$: $[Q_N]-[P_N]=-3\operatorname{Ind}_{\mathbb C}(D_E^+)$ for the oriented spin grading $\Gamma=-\chi$. One family-uniform gap and threshold work for every sufficiently fine original compatible grid with $5\mid N$. The site classes remain $[Q_N]=2[V_N]$ and $[P_N]+4[V_N]=3[P_{W,N}]$, with $V_N=\bigoplus_xE|_{B\times\{x\}}$. The actual $D_5^*,\Lambda^2D_5$ and sterile blocks are retained. The [complete argument](appendix-h-native-integral-family-index.md) connects the three free cones to this topological response; it does not identify all source coefficients, phases or interactions with three independent copies.
+
 **A free slot as a check.**
 
 For a free slot use momenta with $e^{5i\theta_i}=\eta_i$ for $i\le4$ and $\theta_5=-\sum_{i=1}^4\theta_i$. The symbol is
@@ -439,6 +441,8 @@ $$
 with the reciprocal on $\det R$. For the light line invert the $P$ return since $Q$ is constant. For endpoints identified by $k$ use $\rho(k)^{-1}V(1)$ and $\rho(k)^{-1}$ for columns and reference spaces respectively. The paired returns again cancel, now by the ratio of the two full determinants. These are Kato transport and the determinant functor in finite dimensions.
 
 On a single line, dividing transport by a smooth multiplicative path phase gives a path-independent unit from a base unit exactly when the phase agrees with the oriented return on **every** closed path. Necessity follows by returning to the base and conjugating other loops by paths. For sufficiency, concatenate one path with the reverse of its competitor. Work on each connected gapped component, choosing smooth local paths for smoothness. Gauge descent also requires the endpoint cocycle, including stabilizers and infinitesimal gauge variation. This separates the current equation and global test of Lüscher [2, §§3, 5–6, 8, especially (5.10), (6.6)]. No spacetime locality estimate follows from this linear algebra.
+
+On the smooth compact families specified in [@thm-ou-apph-native-integral-family-index], this relative line is the determinant of the integral virtual class $[Q_N]-[P_N]=-3\operatorname{Ind}_{\mathbb C}(D_E^+)$. That is the necessary determinant-line consequence of the native comparison, including torsion. A class identity supplies neither a chosen section nor equality of its Kato connection or source phases; the loop, gauge-descent and locality requirements above remain separate obligations.
 
 ## H.4.6 A species Ward obstruction with trivial gauge character {#sec-ou-apph-h16-ward}
 
