@@ -647,6 +647,14 @@ $$
 
 :::
 
+## 上限 41 时的有限跨度比较 {#sec-ou-native-rh-period-cap-finite-span}
+
+上述小间距阈值固定周期上限，再令间距趋于零。在同一平稳原生模型中固定 $P=41$，也可以比较正跨度 $T=41\Delta$ 上的精确观测。此时应区分同一张门表的可达性、所有原生门表合在一起的可达性，以及只保留谱质量非负与频率支撑约束的傅里叶放宽。
+
+**同一张门表。** 一张 1,929 行有序门表在 $[5.46\cdot10^{-9},0.000266096]$ 内精确匹配 22 站，在 $[0.00065715,0.0071]$ 内精确匹配 23 站，并在这两个窗口分别排除下一站数。全初态排除利用各原生字母对奇素数赋值的保持、完整回返的赋值平衡及行优先级，证明每个非恒定回返都只在某一个门块内循环，再在有理固定空间上检验对称滞后型。整个原生类也在第一个窗口排除 23 站。第二个窗口中，$0.00620$ 右侧直至 $0.0071$ 的排除延伸属于这张固定表。[固定表的首个匹配界和精确回放](https://github.com/the-omega-institute/trureturing-experiments/blob/a5c194e4d7ece0efbfa56c20b76a0286957978c6/experiments/omega-native-cap41-fourier-boundary/common-table-first-matches.md) · [24 站固定表排除](https://github.com/the-omega-institute/trureturing-experiments/blob/a5c194e4d7ece0efbfa56c20b76a0286957978c6/experiments/omega-native-cap41-fourier-boundary/fourier24.md)
+
+**傅里叶放宽与全类原生可达性。** 放宽类的 24 站首次精确匹配跨度 $\tau_{24}$ 在 $(0.006212,0.006214)$ 内。它是该区间内三角分离式作用于算术目标所得函数的唯一零点。恰在零点，放宽匹配要求两对 41 阶频率具有正质量，但原生回返若在这些频率上有质量，也必须有一部分质量落在支撑面之外。带上这条约束，分离延伸到 $\tau_{24}+\eta/10^7$，其中 $\eta=(4\cdot41^2)^{-80}$。另一张 529 行原生门表在 $[0.0103999,0.0104001]$ 匹配 24 站。它用原始整数守卫检查全部 528 个带标签相位，闭区间上的相位混合权重严格为正。全原生类的 24 站首次匹配下确界因此严格落在 $(\tau_{24}+\eta/10^7,0.0103999)$，确切值和是否取到仍开放。[傅里叶临界点与原生分离](https://github.com/the-omega-institute/trureturing-experiments/blob/a5c194e4d7ece0efbfa56c20b76a0286957978c6/experiments/omega-native-cap41-fourier-boundary/fourier24.md) · [原生见证与精确回放](https://github.com/the-omega-institute/trureturing-experiments/blob/a5c194e4d7ece0efbfa56c20b76a0286957978c6/experiments/omega-native-cap41-fourier-boundary/native24-match.md)
+
 ## 范围与有限重放 {#sec-ou-native-rh-period-cap-replay}
 
 对每个固定上限，证明只使用有限多个原生字、素数地址、Fourier 系数和目标滞后。小间距常数可以依赖该上限。上述估计既不交换 $\Delta\downarrow0$ 与 $P\to\infty$，也不给出关于 $P$ 一致的间距范围。对于任意相位及 $P\ge9$，介于 $P+1$ 与 $d(P)+1$ 之间的精确连续阈值在这里仍未确定。
