@@ -344,3 +344,31 @@ The chordal distance between distinct resulting tags is at least $r_j e^{-CN}$, 
 For a sufficiently deep starting marker, every path through length $n$ stays in these cones, and comparison through length $n+1$ excludes any edge between inconsistent tags. The union of the cones embeds into the end-tag comparison. The stabilizers there are amenable by triangularity in the local field, so its retained-label compression has norm at most $\eta$. Exact degree-$n$ locality and the Chebyshev projection estimate give the claimed operator bound. The same argument retains exactly the edges of an induced cap.
 
 For a compact complex region and fixed $n$, shallow markers there form a finite set, so their mass vanishes along an escaping sequence. Testing with a compact complex cutoff times the clopen cylinder indicator and then exhausting the complex coordinate gives the limiting end marginal bound. The Chebyshev estimate and interpolation give $C r^{p}$ for a cylinder of radius $r$, with $p=2\operatorname{arcosh}(\gamma/\eta)/A>0$. The bound covers vague subprobability limits. A fixed compact cap gives tightness, and the full graph uses the radial spectral tightness above $\eta$ to obtain probability limits. The slice of the essential spectrum at bounded complex coordinate and unbounded dyadic depth remains open.
+
+### The joint-prefix certificate at raw cap 16
+
+The induced actual graph on $\cosh r\le16$ has norm less than $608067/50000<\eta$. Use the original $54$ bases and $672$ labelled moves. In a five-label word, the chronological products $U_j,V_j$ act by $Z\mapsto U_j Z V_j^{-1}$. An actual cap path has a single starting matrix $Z\in\mathrm{SL}_2(\mathbb C)$ satisfying $\|U_j Z V_j^{-1}\|_F^2\le32$ at all six prefixes, including the identity. This is the determinant-one displacement formula in the raw coordinate. For the eight real coordinates of $Z$, write these quadratic forms as $Q_j$ and write $D$ for the real determinant form. Any nonnegative rational weights with sum one and $\sum_j w_j Q_j-32D\succ0$ contradict the six cap inequalities at $D(Z)=1$.
+
+The four-label-memory transfer retains the necessary pairwise displacement tests on every contiguous subword. The joint test then uses $25$ nonnegative templates, each with integer numerator sum $10^6$. Numerical estimates propose cuts, and outward interval pivots certify positive definiteness before any selected transition is removed. Native generation examined $19421536$ pairwise-admissible transitions and excluded $547033$ by the joint test. The remaining $18874503$ transitions on $1708424$ histories give an exact outgoing equitable quotient with $179822$ cells and $2071801$ arcs, counting multiplicity.
+
+The sealed replay verifies the pinned signed alphabet and checks every quotient row using a positive integer vector $v$. The minimum of $60827v_i-5000\sum_j T_{ij}v_j$ is $827>0$. A second exact check of that same vector gives $608067v_i-50000\sum_j T_{ij}v_j>0$ everywhere. Thus the quotient has spectral radius strictly less than $608067/50000$, and its row witness lifts to the full history graph by equitability. The number of length-$k$ actual cap walks from any source is bounded by the finite initial prefix count times the history transfer growth. Each projected label word determines at most one path from that source. Since the actual adjacency is symmetric, the row-sum estimate for its powers and $k$th roots give the same strict norm bound. The prior exact Rayleigh lower bound for $\eta$ exceeds this value. This computational certificate uses the reviewed interval generator and an independent integer replay of the sealed quotient.
+
+### A separate-norm lower bound at depth six on both trees
+
+The weighted suffix compression at depths $(6,6)$ has $50119968$ coordinates and $672$ native tensor-product blocks. Starting from the earlier depth-$(5,6)$ vector, a factored iteration proposed a nonnegative integer vector. Acceptance uses the pinned predecessor weights and downward-rounded applications of the two integer transfer factors, with explicit row bounds to keep intermediate products within the signed integer range. Summing with arbitrary-precision integers gives the Rayleigh lower bound
+$$
+\eta\ge
+\frac{45085763131821622943329}{3705985447955714951424}
+\ >\ 12.1656611352.
+$$
+The stored vector hash and exact rational were independently replayed. The bound is below $12.16625$, so the corresponding stronger conditional capacity at height 55 still requires a larger lower certificate.
+
+### The next raw cap and its history-transfer bracket
+
+At raw cap $\cosh r\le257/16$, apply the same four-label-memory construction and $25$ joint-prefix templates with the cap changed to $257/16$. Native generation checks $19436576$ pairwise-admissible transitions and certifies $527005$ positive-definite exclusions. The $18909571$ retained transitions on $1709152$ histories give an exact outgoing equitable quotient $T$ with $175708$ cells and $2012423$ arcs.
+
+The quotient has two integer witnesses. A nonzero nonnegative $w$ satisfies $1000Tw\ge12171w$, strictly in every coordinate where $w$ is positive. A positive $u$ satisfies $12172u-1000Tu\ge172$ in every coordinate. Iteration on the support of $w$ and on the full positive $u$ gives
+$$
+12171/1000<\rho(T)<3043/250.
+$$
+The upper row test is replayed directly from the sealed quotient. Equitability and the actual-walk injection give $\|H_{\cosh r\le257/16}\|<3043/250$. The quotient lower witness concerns the relaxed history graph, in which consecutive admissible windows need not share one actual cap state. Its lower endpoint exceeds the current certified lower bound for $\eta$. This calculation leaves the comparison of the actual larger cap with $\eta$ open.
