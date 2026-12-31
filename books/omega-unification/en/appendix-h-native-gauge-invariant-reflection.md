@@ -1,4 +1,6 @@
-# A gauge-invariant integrated reflection obstruction
+# A gauge-invariant integrated reflection obstruction {#sec-ou-apph-native-gauge-invariant-reflection}
+
+Original edition: [*A gauge-invariant integrated reflection obstruction*](https://github.com/the-omega-institute/trureturing-books/blob/872d77b0a2da926f072d4edb6b7019b2ad140ed2/books/omega-unification/en/appendix-h-native-gauge-invariant-reflection.md), Theorem, equations (15), (40)-(41), with the complete statement, proof and references reproduced below.
 
 For the original finite gauge–Higgs law of [1] and the normal-antiperiodic, ordered-five-step Weyl source functional of [3] on its $M=9$ skew torus, is reflection positivity valid on the full gauge-invariant even fixed-point algebra of strict-half readouts? It is not. For every prescribed collection of positive radii, the two stipulated geometric constant spin exchanges preserve the actual fixed-point algebras, but the same gauge-invariant observable of fermion degree two has a reflected integral with strictly negative real part for both exchanges. The integral uses the original complex-linear-dual Kato phase and the original bosonic weight. All primitive bosonic variables and all fermions, including seam fermions, are integrated.
 
@@ -6,7 +8,7 @@ The new step is an invariant localization of the scalar multiplying the sterile 
 
 The result is a finite-model obstruction for this action, algebra and spin class. It makes no continuum, all-volume or universal-reflection assertion. The four-question status remains $4/4$ MODEL and $0/4$ first principles [8]; the Riemann hypothesis is unused. This is a written proof, not a kernel-verified formalization.
 
-## 1. The unchanged question and functional
+## 1. The unchanged question and functional {#sec-ou-apph-native-gauge-invariant-functional}
 
 Write $a=e_1,b=e_2,c=e_3,d=e_4$, $w=a+b,v=a-b,s=a+b+c+d$, and
 
@@ -174,6 +176,8 @@ $$
 
 extended conjugate-linearly and with reversed products. Deck signs in representatives are those of this cover formula.
 
+::: {.theorem #thm-ou-apph-native-gauge-invariant-reflection status="written-proof" proof="pf-ou-apph-native-gauge-invariant-reflection" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem, equations (15), (40)-(41)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4550"}
+
 **Theorem.** With exactly (1)–(14), for every prescribed collection $r_x>0$, each exchange (13) gives an involutive parity-preserving anti-isomorphism $\mathcal B_+\to\mathcal B_-$. There are a continuous, real, nonnegative, gauge-invariant closed-positive-half coefficient $f$ and a nonzero sterile polynomial $F\in\mathcal B_+$ of fermion degree two such that, for both exchanges in (13),
 
 $$
@@ -185,7 +189,11 @@ $$
 
 The exact numbers $d,J_f$, including the full phase-weighted integral defining $J_f$, are given in (21), (36) below. Consequently reflection positivity fails on the entire $\mathcal B_+$. No nonzero common scalar rescaling makes all its even reflected diagonals nonnegative real.
 
-## 2. Proof: prior results and matching hypotheses
+:::
+
+::: {.proof #pf-ou-apph-native-gauge-invariant-reflection}
+
+## 2. Proof: prior results and matching hypotheses {#sec-ou-apph-native-gauge-invariant-prior-results}
 
 We use [1, §§3–4, 6] for $0<Z<1$, continuity of $W$, its strict positive set $\Omega$, and $\operatorname{supp}\mu=K=\overline\Omega$. The original kernels have gap $>c_*/2$ throughout $K$, the alignment path has gap $>c_*/4$, and transported columns stay away from the antipode. The law, support and measure are gauge and reflection invariant. Its bosonic reflection positivity includes every bounded Borel closed-half coefficient and both shared seams. Here $M=9\ge9$, the four signs are real, the words and powers are exactly (2)–(4), and no radius is zero. These are precisely its hypotheses. Its bosonic positivity is not being assumed to imply positivity of (10).
 
@@ -202,7 +210,7 @@ and proves descent of (14) to these actual half-algebras. In particular, all red
 
 We also use [3, “The exact free sterile determinant”, (20)–(30), and “A nonzero scalar with the prescribed phase and full integration”, (31)–(32), (36)] for the sterile identities recalled in §4. These use exactly the character in (1), $N=13122$, the mass $139/40$, the full generation, the paired sterile volume and the extraction order above. We will not reuse its gauge-variant localization coefficient (34). The gauge-invariant localization and the strictly positive real part of its integrated scalar are proved in §§5–7 here.
 
-## 3. Gauge action and reflection on the actual fixed-point algebra
+## 3. Gauge action and reflection on the actual fixed-point algebra {#sec-ou-apph-native-gauge-invariant-fixed-point}
 
 First the gauge action in (12) is well defined after substitution. Endpoint cancellation gives
 
@@ -235,7 +243,7 @@ These are cover identities. Periodicity of $g$ and $\chi(r\gamma)=\chi(\gamma)=\
 
 The descent established in [3] and (17) show that both sides of (18) preserve the actual null ideal, so (18) is an identity of the quotient algebras. For any class fixed by every $\alpha_g$, apply (18) with $rg$ to see that its reflected class is fixed by every $\alpha_g$. An almost-everywhere equality here is an equality of classes for each $g$; no uncountable common exceptional-set assumption is needed. Parity and the involution identity come from the descent in [3]. This proves the asserted map of the full fixed-point algebras, including expressions with compensating charged coefficients.
 
-## 4. The retained sterile observable and scalar coefficient
+## 4. The retained sterile observable and scalar coefficient {#sec-ou-apph-native-gauge-invariant-sterile}
 
 Choose an orthonormal two-column frame $E_-$ for $S$ on spin and set $E_+=C_0E_-$. In the representatives $x=(t+j,j,k,l)$, $0\le t<18$, $0\le j,k,l<9$, put
 
@@ -299,7 +307,7 @@ The all-columns/all-rows vacuum sign is $+1$ because $m$ is a multiple of four. 
 
 At identity links and $n_x=e_2$, [3, (31)] proves $\mathcal D(u_0)>0$. It verifies bijectivity of $Q|_P$ at every free frequency with the present character, not only at spatial zero momentum.
 
-## 5. Exact Haar disintegration by aligned columns
+## 5. Exact Haar disintegration by aligned columns {#sec-ou-apph-native-gauge-invariant-haar}
 
 Let $E$ be the list of all positive coordinate edges. For $A\in U(3)$ set
 
@@ -352,7 +360,7 @@ $$
 
 Where the weight is positive this is exactly $W\mathcal D$ with the original (6), not its real part or modulus. Elsewhere its zero extension is the value relevant to integration.
 
-## 6. A strictly positive fully integrated limiting scalar
+## 6. A strictly positive fully integrated limiting scalar {#sec-ou-apph-native-gauge-invariant-limiting-scalar}
 
 Write $z^0=(e_2)_{e\in E}$. At these columns all aligned links are $(A_e,D_{A_e})\in H_2$. No restriction on the $U(3)$ links $A_e$ is imposed. In particular they may have curvature. If $W(A,z^0)>0$, the phase is defined and the alignment path (6) is constant: $S(z_e)=I$, $a'=I$, $K_1=I$. Its paired volumes are precisely $p_0,q_0$.
 
@@ -376,7 +384,7 @@ $$
 
 is a strictly positive real number. This proves its sign; it is not a sign assumption about a vacuum. All residual links are integrated with their original weight, including every original loop factor.
 
-## 7. An actual invariant half coefficient and its full value
+## 7. An actual invariant half coefficient and its full value {#sec-ou-apph-native-gauge-invariant-coefficient}
 
 Let $E_+,E_-$ be the primitive edge lists of the two closed halves. Every edge belongs to their union, since a primitive step changes $t$ by $0,1$ or $-1$. Their intersection $E_0$ consists of the coordinate 3 and 4 edges on the two seams. Thus
 
@@ -492,7 +500,7 @@ The coefficient has positive width. On a sufficiently small original product-ope
 
 Finally $J_f\ne0$ and $dJ_f$ are opposite nonzero real multiples. If a nonzero scalar made both nonnegative real, its product with $J_f$ would be strictly positive and its product with $dJ_f$ strictly negative, a contradiction. This proves the rescaling assertion.
 
-## 8. Boundaries and exact scope of the integration
+## 8. Boundaries and exact scope of the integration {#sec-ou-apph-native-gauge-invariant-scope}
 
 Hard-cutoff zeros in (4) contribute zero, including those lying on $K$. The strict gap margins allow (22) and the reflection descent on every attainable support boundary. No claim that all simultaneous weak-cutoff configurations lie in $K$ is needed. The extension $H$ in §5 is a weighted zero extension, so it introduces neither a phase choice nor a projector on configurations where none is required.
 
@@ -506,7 +514,9 @@ The residual connections of §6 are not required to be flat. More importantly, t
 
 The full-even result of [3] is used with its established scope. The present additional conclusion settles the gauge-invariant-even question excluded there, for the stipulated geometric spin class. The thermal $5^4$ restricted-readout argument [4] and the earlier shared-layer and full-field obstructions [5] have different geometric or algebraic hypotheses. Kikukawa–Usui's free four-axis overlap positivity [6, §§II–IV] and Lu–Shao's full-field obstruction [7, §3.2] likewise do not decide this finite, coupled, restricted-readout fixed-point test. The present obstruction leaves other actions and reflection prescriptions, a positive interacting chiral continuum measure, generation selection and the remaining Q1–Q4 dynamics open.
 
-## References
+:::
+
+## References {#sec-ou-apph-native-gauge-invariant-references}
 
 1. *A finite gauge–Higgs law with native principal geometry and reflection positivity*, §§1–4 and 6, especially (8), (12)–(18), (25)–(27), (36)–(37). [Immutable source](https://github.com/the-omega-institute/trureturing-books/blob/bc4627e37a86e9c169b37a9bafe687c7298e458a/books/omega-unification/en/appendix-h-native-metric-positive-law.md).
 2. *Exponential locality of the Higgs measure current on the five-step Weyl determinant line*, §§1–4, especially (2)–(6), for the exact equivariant phase and paired endpoint conventions. [Immutable source](https://github.com/the-omega-institute/trureturing-books/blob/6b51b9d9003aeb6e84fd4e8c44a5deb084c101f2/books/omega-unification/en/appendix-h-native-higgs-current-locality.md).

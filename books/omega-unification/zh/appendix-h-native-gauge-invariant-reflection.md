@@ -1,4 +1,6 @@
-# 规范不变的完全积分反射障碍
+# 规范不变的完全积分反射障碍 {#sec-ou-apph-native-gauge-invariant-reflection}
+
+原版出处：[《规范不变的完全积分反射障碍》](https://github.com/the-omega-institute/trureturing-books/blob/872d77b0a2da926f072d4edb6b7019b2ad140ed2/books/omega-unification/zh/appendix-h-native-gauge-invariant-reflection.md)，定理及式 (15)、(40)–(41)；下文完整保留原版陈述、证明与参考文献。
 
 对于文献 [1] 的原始有限规范–希格斯概率律，以及文献 [3] 在其 $M=9$ 斜环面上、具有法向反周期特征标和有序五步结构的外尔源泛函，反射正性是否在严格半区读出量的完整规范不变偶不动点代数上成立？答案是否定的。对任意预先指定的正半径集合，所规定的两个由常自旋矩阵给出的几何交换都保持实际不动点代数，但同一个费米次数为二的规范不变观测量，在这两个交换下的反射积分都具有严格负实部。积分使用原来的复线性对偶 Kato 相位和原来的玻色权重。所有基本玻色变量及所有费米变量，包括接缝上的费米变量，均参与积分。
 
@@ -6,7 +8,7 @@
 
 该结果是在指定作用量、代数和自旋类别下的有限模型障碍，不作连续极限、所有体积或所有反射的断言。四问状态仍为 $4/4$ MODEL、$0/4$ 第一性原理 [8]；黎曼猜想未被使用。本文给出书面证明，而非经过内核验证的形式化证明。
 
-## 1. 原问题与原泛函
+## 1. 原问题与原泛函 {#sec-ou-apph-native-gauge-invariant-functional}
 
 记 $a=e_1,b=e_2,c=e_3,d=e_4$，$w=a+b,v=a-b,s=a+b+c+d$，并令
 
@@ -174,6 +176,8 @@ $$
 
 按共轭线性、颠倒乘积顺序的规则延拓。代表元中的覆叠符号均由该覆盖空间公式诱导。
 
+::: {.theorem #thm-ou-apph-native-gauge-invariant-reflection status="written-proof" proof="pf-ou-apph-native-gauge-invariant-reflection" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem, equations (15), (40)-(41)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4550"}
+
 **定理。** 严格采用 (1)–(14) 时，对每个预先指定的正半径集合 $r_x>0$，每个满足 (13) 的交换都给出保持奇偶性的对合反同构 $\mathcal B_+\to\mathcal B_-$。存在连续、实值、非负、规范不变的正侧闭半区系数 $f$，以及费米次数为二的非零惰性多项式 $F\in\mathcal B_+$，使得对 (13) 中的两个交换都有
 
 $$
@@ -185,7 +189,11 @@ $$
 
 精确数值 $d,J_f$，包括定义 $J_f$ 的完整相位加权积分，将在 (21)、(36) 中给出。因此，反射正性在整个 $\mathcal B_+$ 上不成立。不存在一个共同的非零标量重缩放，使其所有偶反射对角值都成为非负实数。
 
-## 2. 证明：已有结果及其假设匹配
+:::
+
+::: {.proof #pf-ou-apph-native-gauge-invariant-reflection}
+
+## 2. 证明：已有结果及其假设匹配 {#sec-ou-apph-native-gauge-invariant-prior-results}
 
 由文献 [1, §§3–4, 6]，有 $0<Z<1$，$W$ 连续，其严格正值集为 $\Omega$，且 $\operatorname{supp}\mu=K=\overline\Omega$。原核具有谱隙 $>c_*/2$，该界在整个 $K$ 上成立；对齐路径的谱隙 $>c_*/4$，输运列始终远离对跖点。概率律、支集和测度均规范不变且反射不变。其玻色反射正性包含每个有界 Borel 闭半区系数以及两条共享接缝。这里 $M=9\ge9$，四个符号均为实数，词和幂次恰为 (2)–(4)，所有半径均非零。这些条件正好匹配所引用结果的假设。这里并未假设玻色正性能推出 (10) 的正性。
 
@@ -202,7 +210,7 @@ $$
 
 第 4 节回顾的惰性恒等式也取自文献 [3，“The exact free sterile determinant”，(20)–(30)，以及 “A nonzero scalar with the prescribed phase and full integration”，(31)–(32)、(36)]。这些恒等式严格采用 (1) 的特征标、$N=13122$、质量 $139/40$、完整一代、成对惰性体积元和上述提取顺序。不复用该文献中随规范变换而改变的局部化系数 (34)。本证明的第 5–7 节将给出规范不变的局部化及其实部严格为正的积分标量。
 
-## 3. 实际不动点代数上的规范作用与反射
+## 3. 实际不动点代数上的规范作用与反射 {#sec-ou-apph-native-gauge-invariant-fixed-point}
 
 首先，规范作用 (12) 在代入后良定义。端点因子消去，给出
 
@@ -235,7 +243,7 @@ $$
 
 文献 [3] 的下降结果与 (17) 表明，(18) 两侧都保持实际零理想，因此 (18) 是商代数中的恒等式。对于被每个 $\alpha_g$ 固定的类，将 (18) 应用于 $rg$，可知其反射类也被每个 $\alpha_g$ 固定。这里的几乎处处等式，是对每个 $g$ 分别成立的类等式；不需要假设存在一个适用于不可数个变换的共同例外零测集。奇偶性及对合恒等式来自文献 [3] 的下降结果。这就证明了所断言的完整不动点代数之间的映射，包括由带电系数作补偿的表达式。
 
-## 4. 保留的惰性观测量与标量系数
+## 4. 保留的惰性观测量与标量系数 {#sec-ou-apph-native-gauge-invariant-sterile}
 
 选取一个正交归一的双列标架 $E_-$，作为自旋空间上 $S$ 的标架，并令 $E_+=C_0E_-$。采用代表元 $x=(t+j,j,k,l)$，$0\le t<18$，$0\le j,k,l<9$，定义
 
@@ -299,7 +307,7 @@ $$
 
 在单位链和 $n_x=e_2$ 处，文献 [3, (31)] 证明 $\mathcal D(u_0)>0$。它在当前特征标下的每个自由频率上验证 $Q|_P$ 的双射性，而非只验证空间零动量。
 
-## 5. 对齐列坐标下的精确 Haar 测度分解
+## 5. 对齐列坐标下的精确 Haar 测度分解 {#sec-ou-apph-native-gauge-invariant-haar}
 
 令 $E$ 为所有正向坐标边的列表。对 $A\in U(3)$，记
 
@@ -352,7 +360,7 @@ $$
 
 在权重为正处，这恰是使用原式 (6) 得到的 $W\mathcal D$，既不是其实部，也不是其模。在其他位置，其零延拓值就是积分所需的值。
 
-## 6. 严格为正的完全积分极限标量
+## 6. 严格为正的完全积分极限标量 {#sec-ou-apph-native-gauge-invariant-limiting-scalar}
 
 记 $z^0=(e_2)_{e\in E}$。在这些列处，所有对齐链均为 $(A_e,D_{A_e})\in H_2$。对 $U(3)$ 链 $A_e$ 不施加任何限制，特别是允许其具有曲率。若 $W(A,z^0)>0$，则相位有定义，且对齐路径 (6) 为常路径：$S(z_e)=I$，$a'=I$，$K_1=I$。其成对体积元正是 $p_0,q_0$。
 
@@ -376,7 +384,7 @@ $$
 
 是严格正实数。这证明了它的符号，而没有对某个真空的符号作假设。所有剩余链都按原权重参与积分，包括每一个原闭路因子。
 
-## 7. 实际的不变半区系数及其完整积分值
+## 7. 实际的不变半区系数及其完整积分值 {#sec-ou-apph-native-gauge-invariant-coefficient}
 
 令 $E_+,E_-$ 为两个闭半区的基本边列表。每条边都属于它们的并集，因为一步基本移位使 $t$ 改变 $0,1$ 或 $-1$。交集 $E_0$ 恰由两条接缝上第 3、4 个坐标方向的边组成。因此
 
@@ -492,7 +500,7 @@ $$
 
 最后，$J_f\ne0$ 与 $dJ_f$ 是符号相反的非零实倍数。若一个非零标量能使二者均为非负实数，则它与 $J_f$ 的乘积必严格为正，与 $dJ_f$ 的乘积必严格为负，矛盾。这证明了关于重缩放的断言。
 
-## 8. 边界情形与积分的精确范围
+## 8. 边界情形与积分的精确范围 {#sec-ou-apph-native-gauge-invariant-scope}
 
 (4) 的硬截断零点均贡献零，包括位于 $K$ 上的零点。严格谱隙余量保证 (22) 及反射下降在每个可达到的支集边界上都适用。不需要断言所有同时满足弱截断条件的构型都属于 $K$。第 5 节的 $H$ 是加权零延拓，因此在不需要相位或投影的构型上，既不引入相位选择，也不引入投影。
 
@@ -506,7 +514,9 @@ $$
 
 文献 [3] 关于完整偶代数的结果按其既定范围使用。本结论进一步解决该文献排除在外的规范不变偶代数问题，范围为所规定的几何自旋类别。热 $5^4$ 模型中的受限读出论证 [4]，以及此前的共享层障碍和全场障碍 [5]，具有不同的几何或代数假设。Kikukawa–Usui 的自由四轴重叠费米子正性 [6, §§II–IV] 与 Lu–Shao 的全场障碍 [7, §3.2]，同样不能判定这个有限、耦合、受限读出的不动点检验。其他作用量与反射规定、正的相互作用手征连续测度、费米子世代数的选择，以及 Q1–Q4 的其余动力学问题，仍然开放。
 
-## 参考文献
+:::
+
+## 参考文献 {#sec-ou-apph-native-gauge-invariant-references}
 
 1. *A finite gauge–Higgs law with native principal geometry and reflection positivity*，§§1–4、6，尤其是 (8)、(12)–(18)、(25)–(27)、(36)–(37)。[不可变源文](https://github.com/the-omega-institute/trureturing-books/blob/bc4627e37a86e9c169b37a9bafe687c7298e458a/books/omega-unification/en/appendix-h-native-metric-positive-law.md)。
 2. *Exponential locality of the Higgs measure current on the five-step Weyl determinant line*，§§1–4，尤其是 (2)–(6)，用于精确等变相位与成对端点约定。[不可变源文](https://github.com/the-omega-institute/trureturing-books/blob/6b51b9d9003aeb6e84fd4e8c44a5deb084c101f2/books/omega-unification/en/appendix-h-native-higgs-current-locality.md)。
