@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b7c2c9e52c28851289c241649e165f20d4e52263",
-  "pinned_at": "2026-12-31T20:30:09Z",
+  "commit": "6aafbed3737daaa48341091a91220d7eb1333394",
+  "pinned_at": "2026-12-31T21:48:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -49624,6 +49624,123 @@
       "statement_id": "sha256:52e2ca8333c9d737829746e726ed266fcf8990658f57831d3f011f856336bb19",
       "line": 620,
       "signature": "theorem run_witness (r : Request) : ∃ n tape, run table n (initial r) = some (.inr (true, tape)) ∧ CircuitTick.circuitRun n (initial r) = some (.inr (true, tape)) ∧ observation tape = some (accept r.context r.subject r.declared r.evidence)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.accepts_iff_type": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateEquivalence.accepts_iff_type",
+      "kind": "theorem",
+      "statement_id": "sha256:8bab95b7b67c4747ac026622c02ca6fb5bb942c6649fa658fd4fc9bf76b063b3",
+      "line": 137,
+      "signature": "theorem accepts_iff_type (Γ : List Ty) (t : Term) (a : Ty) : HasSubmission observation Γ t a ↔ HasType Γ t a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.accepts_request_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateEquivalence.accepts_request_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8bab95b7b67c4747ac026622c02ca6fb5bb942c6649fa658fd4fc9bf76b063b3",
+      "line": 115,
+      "signature": "theorem accepts_request_iff : SubmissionLaw observation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.derives_iff_six_state": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateEquivalence.derives_iff_six_state",
+      "kind": "theorem",
+      "statement_id": "sha256:8bab95b7b67c4747ac026622c02ca6fb5bb942c6649fa658fd4fc9bf76b063b3",
+      "line": 144,
+      "signature": "theorem derives_iff_six_state (Γ : List Ty) (a : Ty) : Derives Γ a ↔ CanSubmit observation Γ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.first_budget_at": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateEquivalence.first_budget_at",
+      "kind": "theorem",
+      "statement_id": "sha256:8bab95b7b67c4747ac026622c02ca6fb5bb942c6649fa658fd4fc9bf76b063b3",
+      "line": 74,
+      "signature": "theorem first_budget_at : FirstRunLaw observation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence.first_budget_spec": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateEquivalence",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateEquivalence.first_budget_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:8bab95b7b67c4747ac026622c02ca6fb5bb942c6649fa658fd4fc9bf76b063b3",
+      "line": 98,
+      "signature": "theorem first_budget_spec (r : Request) : (∀ n < firstBudget r, run table n (initial r) = none) ∧ ∃ tape, run table (firstBudget r) (initial r) = some (.inr (true, tape)) ∧ CircuitTick.circuitRun (firstBudget r) (initial r) = some (.inr (true, tape)) ∧ observation tape = some (accept r.context r.subject r.declared r.evidence)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.checker_total_readout": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateReadout.checker_total_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:93d72fbcd9ac9f6fd3f1deedaee007e2b06986ae1b2fa356a19951eb1035a0a4",
+      "line": 143,
+      "signature": "theorem checker_total_readout (input : Bits) : ∃ sourceFuel tape, (let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.circuit_eq_table": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateReadout.circuit_eq_table",
+      "kind": "theorem",
+      "statement_id": "sha256:93d72fbcd9ac9f6fd3f1deedaee007e2b06986ae1b2fa356a19951eb1035a0a4",
+      "line": 42,
+      "signature": "theorem circuit_eq_table (input : Bits) (sourceFuel outer : Nat) : CircuitTick.circuitRun outer (initial input sourceFuel) = run table outer (initial input sourceFuel)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.first_budget_spec": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateReadout.first_budget_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:93d72fbcd9ac9f6fd3f1deedaee007e2b06986ae1b2fa356a19951eb1035a0a4",
+      "line": 112,
+      "signature": "theorem first_budget_spec (input : Bits) (sourceFuel : Nat) : (∀ outer < firstBudget input sourceFuel, run table outer (initial input sourceFuel) = none) ∧ ∃ tape, run table (firstBudget input sourceFuel) (initial input sourceFuel) = some (.inr (true, tape)) ∧ CircuitTick.circuitRun (firstBudget input sourceFuel) (initial input sourceFuel) = some (.inr (true, tape)) ∧ decodeResult tape = some (readRun checkingTarget sourceFuel input)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout.halt_reads": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateReadout",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKSixStateReadout.halt_reads",
+      "kind": "theorem",
+      "statement_id": "sha256:93d72fbcd9ac9f6fd3f1deedaee007e2b06986ae1b2fa356a19951eb1035a0a4",
+      "line": 54,
+      "signature": "theorem halt_reads (input : Bits) (sourceFuel outer : Nat) (decision : Bool) (tape : Tape) (halted : run table outer (initial input sourceFuel) = some (.inr (decision, tape)) ∨ CircuitTick.circuitRun outer (initial input sourceFuel) = some (.inr (decision, tape))) : decision = true ∧ readValue tape = some (packRun (readRun checkingTarget sourceFuel input)) ∧ decodeResult tape = some (readRun checkingTarget sourceFuel input)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
