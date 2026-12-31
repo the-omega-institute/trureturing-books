@@ -6,6 +6,8 @@ The answer changes if we also keep sources after each hopping layer and temporal
 
 These are finite written arguments (ARGUED). We compare unnormalized functionals at fixed links before the Gauss averages. Only the magnetic example in H.4.6 and the conclusions at that field depend on two conditional inertia counts.
 
+The light sources also pose a question after integration. Multiply a reflected insertion by the original one, extract the fermionic coefficient and integrate the gauge links and Higgs directions with the [local weight of H.3](appendix-h-native-higgs-positive-weight.md). Must the result be real and nonnegative? The [closed halves](appendix-h-native-weyl-reflection-obstruction.md) share time zero. The [fixed-chirality test on strict halves](appendix-h-native-restricted-weyl-reflection.md) keeps that layer in the integral while each half reads the specified chiral components on its own two layers.
+
 ## H.4.1 The wall and independent sources on the same links {#sec-ou-apph-h16-gates}
 
 Use the slot order of [Chapter 7, §7.3.3](ch07-chiral-three-generations.md#sec-ou-ch07-smg-balanced-selection-and-leakage) and [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal). Put $D_5=V\oplus W=\mathbb C^3\oplus\mathbb C^2$ and take
@@ -261,6 +263,8 @@ $$
 For $k\ge2$ the sum is at most one. For $k=1$ it is $3/2$ since $\theta=\pm\pi/3$. For $k=0$ the choices $\theta=0,\pm2\pi/5$ give at least $5(\sqrt5-1)/4>61/40$. Thus the free kernel never closes and has two signs of each kind per momentum.
 
 Here $D_{\rm ov}=1+(b+if)/\sqrt{b^2+|f|^2}$. Diagonalizing $f$ shows that zeros occur precisely when $f=0,b<0$, and then the entire block vanishes. Exactly the three $k=0$ momenta qualify, present only for fully periodic spin. Each gives two nulls of each chirality per slot, hence six each in total per free slot. At identity links with any nontrivial twist the light map is bijective.
+
+The kinetic map and the column readout play different roles here. For the free singlet with antiperiodic time, $Q$ is bijective on the positive spectral space, yet $S$ erases the entire column at zero spatial momentum and time frequency $\pi$. Does this five-layer Fourier relation still obstruct row-column exchange when only four layers are visible? [@thm-ou-apph-native-restricted-weyl-reflection] tests separately whether exchange descends to the quotient and whether the resulting reflection form is positive.
 
 ## H.4.3 All linear products at the two site gates per step {#sec-ou-apph-h16-site-products}
 

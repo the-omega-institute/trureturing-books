@@ -6,6 +6,8 @@
 
 以下为有限维的书面论证（ARGUED）。比较均在固定链上、高斯定律的群平均之前进行，泛函不归一化。只有 H.4.6 的具体磁场例子和该背景上的推论用到两项条件性惯性读数。
 
+轻模的源还引出一个积分后的问题。把反射后的插入与原插入相乘，提取费米系数，再按 [H.3 的局部权重](appendix-h-native-higgs-positive-weight.md)对规范链和希格斯方向积分，所得的值总是非负实数吗？[闭半格](appendix-h-native-weyl-reflection-obstruction.md)共用时间零层。[严格半格的固定手征检验](appendix-h-native-restricted-weyl-reflection.md)把这一层留在积分中，每个半格只读取自己两层上的指定手征分量。
+
 ## H.4.1 同一组链上的壁与独立源 {#sec-ou-apph-h16-gates}
 
 沿用[第七章 §7.3.3](ch07-chiral-three-generations.md#sec-ou-ch07-smg-balanced-selection-and-leakage) 和 [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) 的槽次序。令 $D_5=V\oplus W=\mathbb C^3\oplus\mathbb C^2$，取
@@ -261,6 +263,8 @@ $$
 $k\ge2$ 时和至多为一，$k=1$ 时 $\theta=\pm\pi/3$，和为 $3/2$。$k=0$ 时 $\theta=0,\pm2\pi/5$，和至少为 $5(\sqrt5-1)/4>61/40$。故自由核从不闭隙，每个动量有二正二负。
 
 这里 $D_{\rm ov}=1+(b+if)/\sqrt{b^2+|f|^2}$。对角化 $f$ 可知，零点恰在 $f=0,b<0$，此时整块为零。符合的正是 $k=0$ 的三个动量，只有全周期自旋才允许。每个动量在每槽给出两种手征各两个零模，每槽合计各六个。单位链只要有一个非平凡扭转，轻模映射就是双射。
+
+这里要区分动能映射和可观测的列。对时间反周期的自由单态，$Q$ 在正谱子空间上是双射，但 $S$ 在空间动量为零、时间频率为 $\pi$ 时抹掉整列。若只能读取四个时间层，这个五层的 Fourier 关系还会妨碍行列交换吗？[@thm-ou-apph-native-restricted-weyl-reflection] 分别检验交换能否在商上定义，以及所得反射形式能否为正。
 
 ## H.4.3 每步两道单点门的全部线性分解 {#sec-ou-apph-h16-site-products}
 
