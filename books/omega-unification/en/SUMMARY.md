@@ -168,6 +168,7 @@
     - [Nine Fixed Hopf Readouts under Joint Angular Errors](appendix-g-native-hopf-nine-reads.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
+    - [The height cost of exact perpendicular Hopf matching](appendix-g-native-hopf-perpendicular-height.md)
     - [Clock calibration and angular readouts for native gates](appendix-g-native-clock-angles.md)
     - [Klein loops, spinor calibration and Pell reflux](appendix-g-klein-octant-loop-calibration.md)
     - [Octant gate addresses, spherical area and Landau boundaries](appendix-g-octant-gate-area.md)
