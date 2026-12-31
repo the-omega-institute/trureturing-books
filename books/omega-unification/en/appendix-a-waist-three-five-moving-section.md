@@ -770,3 +770,21 @@ $$
 H_X\ge204918806637909345532365179164798.
 $$
 The bounds are incompatible. Thus there is no strictly acute rational-function family in the two independent preparation parameters on this degree-39 marked three-to-five branch, for any of the eight mark signs and four reply masks. This statement leaves isolated rational preparation pairs and families restricted to lower-dimensional parameter loci to be classified. The proof uses the generic elliptic rank and the exact modular sieves, with effective height replacing the earlier ineffective finiteness argument.
+
+### Split-prime projective reductions
+
+The zero-first-tangent specialization also has useful reductions at split primes. Choose a prime $\ell\equiv1\pmod4$, a square root of $-1$ modulo $\ell$, and its Hensel lift to $\mathbf Q_\ell$. Choose a transcendental $B$ in the residue ball of the selected $b$. This embeds $\mathbf Q(i)(B)$ in $\mathbf Q_\ell$. Retain any residue for which the signed target has an undefined denominator. For a regular target, use the degree-twenty homogenization of the raw central polynomial in the phase coordinate $U$ and its homogenizing coordinate. Its coefficients are integral under this embedding. A characteristic-zero reply yields a projective point and hence a root after taking primitive $\ell$-adic coordinates and reducing.
+
+This argument uses the phase directly as a projective coordinate. Values $U=0,\infty$ are tested by the constant and leading coefficients. They correspond to the two Cayley tangents $\pm i$ at which one homogeneous phase coordinate vanishes. The Cayley point at infinity is $U=-1$, tested among the finite values. The projective argument remains valid even when the reply phase has nonzero valuation at the selected split embedding.
+
+Starting with $M_0=10122223239928800$, the following tests rule out every label except those with residue 0 or 1 for each modulus in the table. Each residue class still includes all eight sign triples and four masks. The preparation coordinates depend on the index only through parity and powers of $b^2$. Every modulus used at a prime is even and divisible by $(\ell-1)/2$, so any witness covers its entire index class. The replay reconstructs each regular target and checks full degree twenty and absence of a finite root. An independent enumeration also checks all finite phase coordinates for the recorded witnesses.
+
+| Split primes | Factor over $M_0$ | Excluded signed labels |
+|:---|---:|---:|
+| 641 | 2 | 64 |
+| 709 | 59 | 3712 |
+| 733 | 61 | 3840 |
+| 269 and 1609 | 67 | 4224 |
+| 569 | 71 | 4480 |
+
+Combining the five rows gives $n\equiv0,1\pmod{346593892024952688916800}$. These are independent local necessary conditions for the signed degree-39 marked chart. The preceding global exclusion already uses the smaller inert modulus.
