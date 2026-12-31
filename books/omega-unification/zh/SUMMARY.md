@@ -168,6 +168,7 @@
     - [公共旋转与逐次角误差下的九次固定 Hopf 读出](appendix-g-native-hopf-nine-reads.md)
     - [球冠在坐标盒中的分辨距离](appendix-g-spherical-cap-box-distance.md)
     - [原生横向探针的分辨率](appendix-a-native-transverse-probe-resolution.md)
+    - [垂直平面精确 Hopf 匹配所需的高度](appendix-g-native-hopf-perpendicular-height.md)
     - [原生门的时钟标定与角度读出](appendix-g-native-clock-angles.md)
     - [克莱因回路、旋量标定与佩尔回流](appendix-g-klein-octant-loop-calibration.md)
     - [八分球门地址、球面面积与兰道边界](appendix-g-octant-gate-area.md)
