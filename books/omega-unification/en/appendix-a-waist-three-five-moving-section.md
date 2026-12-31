@@ -655,3 +655,81 @@ $$
 For $e=-1$ take $p\to0$ along positive real $A$, and for $e=1$ take $p\to\infty$. In tangent coordinates the speed is $\lambda=2(p-A)^2/[p(1+A^2)]$. When $p=A^m$ and $|m|>2$, $|L|$ tends to infinity at both endpoints. For $p\to0$ its asymptotic is $2A^2/p$ for $m>2$ and $2/p$ for $m<-2$. For $p\to\infty$ it is $2p/A^2$ for $m>2$ and $2p$ for $m<-2$. In either case $z+e$ has a nonzero purely imaginary leading term and $L$ is purely imaginary. The real discriminant is asymptotic to $-12L^2/(z+e)^2$ and is therefore negative on an open real interval with the appropriate endpoint. A rational-function speed $T$ would be real on that interval away from its finitely many poles, which is impossible.
 
 Thus every first-order compatible rank-four word fails to lift to second order over $\mathbf Q(A)$. Each signed label retains its two full-rank formal lifts. Their global rationality remains open.
+
+### Specialization at zero first preparation tangent
+
+Keep the middle tangent $B$ transcendental and specialize the first tangent $A$ to zero. Write $c_b=\cos\beta$ and $s_b=\sin\beta$. In the normalized model $t=\sin\alpha(1+c_b)(\sin\alpha+\cos\alpha\,s_b)$ has a simple zero, while $c_4$ is a unit and $\Delta=16t^4(1+4t)$ has order four. The special cubic is $Y^2=X^2(X+1)$ with split multiplicative reduction of type $I_4$. At $W=(-s^2,s^2\cos(\beta-\alpha))$, the doubling slope tends to $-(1+c_b^2)/(2c_b)$. The doubled point is smooth and has nodal group coordinate $R=(Y+X)/(Y-X)=B^{-4}$. It follows that for even $n\ne0$ the section $nW$ has $R=B^{-2n}$.
+
+The specialized quartic is the square of $s_b(p^2-1)+2c_b p$. Use the ordinate of this sign, which contains the origin $p=0,y=-s_b$. Substitution in the cubic chart gives
+$$
+R=\frac{B-p}{B(1+Bp)},\qquad p=\frac{B(1-R)}{1+B^2R}.
+$$
+The normalized reconstruction gives $Q=\beta$ and the last preparation phase equal to the first comparison phase $P$ in their unit-circle coordinates. On the other quartic component the involution $nW\mapsto(1-n)W$ preserves $p$ and reverses $y$. Thus for odd $n\ne1$ use $R=B^{-2(1-n)}$ and the negative of the displayed ordinate. This reverses both the second comparison phase and the last preparation phase by multiplication of their unit phases by $-1$. The preparation and frame identities are checked by the symbolic replay.
+
+**Specializing the signed reply.** A rational norm-one phase over $\mathbf Q(i)(A,B)$ has zero $A$-valuation, since conjugation fixes $A$ and the sum of the conjugate valuations is zero. Hence all five reply phases specialize over $\mathbf Q(i)(B)$, and the matrix and reset equations specialize wherever the signed target is defined. Choose $B$ transcendental over $\mathbf Q$ in the $\ell$-adic ball of a selected nonzero residue $b$, for an inert prime $\ell$. This again preserves rational identities. Since $\mathbf Q_\ell(i)/\mathbf Q_\ell$ is unramified quadratic, the phases are units and their reductions lie on the whole norm-one circle. The Cayley coordinate for the central phase includes both finite tangents and infinity.
+
+Put $d=\operatorname{ord}_{\mathbf F_\ell^\times}(b^2)$. The two parity formulas for $p,y$ depend on $n$ modulo $\operatorname{lcm}(2,d)$. Use the pinned signed degree-39 mark and the physical reset equal to the first marked cosine times signed $k$. If a specialization denominator is zero, retain the label. In a regular chart the signed central eliminant gives the homogeneous degree-twenty Cayley equation. Its leading coefficient and its gcd with $X^\ell-X$ certify absence of a projective root. In particular the completeness of the exclusion does not require dividing by recovery denominators of the other reply phases.
+
+Starting from $n\equiv0,1\pmod{480480}$, the replay eliminates the displayed numbers of signed labels. Each remaining residue retains the eight mark sign triples and four masks.
+
+| Inert prime $\ell$ | Extension factor | New modulus | Eliminated labels |
+|---:|---:|---:|---:|
+| 127 | 3 | 1441440 | 128 |
+| 151 | 5 | 2402400 | 256 |
+| 163 | 9 | 4324320 | 512 |
+| 103 | 17 | 8168160 | 1024 |
+| 191 | 19 | 9129120 | 1152 |
+
+In each row the only retained residues are 0 and 1. These choices agree modulo 480480, so their least common multiple gives $n\equiv0,1\pmod{6983776800}$. The exact sections $0,1$ are outside the strictly acute preparation, leaving $|n|\ge6983776799$. This is a necessary condition for generic rational-function replies on the specified marked branch. It does not classify isolated rational preparations.
+
+### An odd-index mask exclusion on the second nodal divisor
+
+On the parameter divisor $F=A(1+B^2)+B(1-A^2)=0$, the normalized parameter $t$ vanishes. Set $s_a=\sin\alpha$, $c_a=\cos\alpha$ and $D=\cos(\beta-\alpha)$. The point $W$ is generically smooth on the nodal cubic. Its coordinate $R=(Y+X)/(Y-X)$ is
+$$
+R(W)=\frac{D-1}{D+1}=-\frac{(A-B)^2}{(1+AB)^2}.
+$$
+The quartic specializes to $y^2=[s_a(p^2-1)+2c_a p]^2$. Its origin $p=A$ lies at a node. The marked target of $nW$ is obtained by a transverse expansion of the quartic chart there.
+
+Use $\eta=-(1+A^2)(\cos\alpha\sin\beta+\sin\alpha)$ as transverse parameter, keeping $A$ fixed. Let $d$ be the derivative of the preparation quartic polynomial at $p=A$, and let $(v_0,v_1)$ be its reconstruction vector. On $F=0$ the exact limits $h=d/\eta$ and $u_j=\partial v_j/\partial\eta$ are
+$$
+\begin{aligned}
+h&=-\frac{4(A^4-2A^3 B-6A^2+2AB+1)}{(A^2-1)(A^2+1)},\\
+u_0&=-\frac{4A^2 B}{(A^2-1)(A^2+1)^2},\\
+u_1&=\frac{A^4-2A^3 B+2A^2+2AB+1}{(A^2-1)(A^2+1)^2}.
+\end{aligned}
+$$
+The original cubic has limiting equation $Y_c^2=x^2(x+4)$. For $r=R(W)^n$ substitute $x=16r/(r-1)^2$, $Y_c=32r(r+1)/(r-1)^3$. The inverse chart gives $p=A+\kappa\eta+O(\eta^2)$ and $y=\mu\eta+O(\eta^2)$, where
+$$
+\kappa=\frac{2Y_c+hx}{x^2},\qquad \mu=\frac{x\kappa^2-h\kappa-2}{2}.
+$$
+On the open chart with these denominators and $\mu$ nonzero, let $\phi(p)=(c_p,s_p)$ be the circle parametrization. The coordinates of the total phase are
+$$
+Z=\frac{1+A^2}{\mu}\left(\kappa(c_ps_p)'\big|_{p=A}-u_1,\ u_0-\kappa(c_p^2)'\big|_{p=A}\right).
+$$
+The symbolic replay checks its unit norm on the cubic over the divisor field. The comparison phases are $\phi(A)$ and $Z\overline{\phi(A)}$, and the last preparation phase is $Z\overline{\phi(A)\phi(B)}$.
+
+**Four exact fixtures.** At each recorded inert prime $\ell$, choose a transcendental $\ell$-adic $A$ lifting the specified residue. The unit derivative $F_B$ gives a Hensel lift of $B$ on the divisor. Its field embeds in $\mathbf Q_\ell$ and the recorded chart denominators are units. A rational norm-one reply also specializes to the divisor field because conjugation preserves its divisor valuation. As on the preceding inert reductions, conjugation then forces the phases to be $\ell$-adic units. At the four displayed fixtures $R(W)^{480480}=1$ after reduction, so every index $n\equiv1\pmod{480480}$ gives $r=R(W)$ in the residue field. The signed degree-39 mark and the central polynomial are evaluated in the regular chart. Each listed label for mask 27 has full degree twenty and no projective Cayley root.
+
+| $\ell$ | $A$ | $B$ | $r$ | Excluded mark signs |
+|---:|---:|---:|---:|:---|
+| 23 | 2 | 17 | 20 | $+++, ++-, -++, ---$ |
+| 23 | 2 | 19 | 11 | $--+$ |
+| 23 | 5 | 2 | 10 | $+-+, -+-$ |
+| 67 | 2 | 62 | 30 | $+--$ |
+
+The eight exclusions remove mask 27 entirely on the odd congruence class. The other masks remain possible under these tests, and when $r=1$ the transverse chart used here is singular.
+
+### Further congruences using the order-four mark
+
+At some further inert fixtures the ordinary chord formula for $r$ has a removable singularity. Suppose the reduced marking generator $G=(w^2,whq)$ has $2G=(1,0)$ on the smooth Legendre curve, with $w,h,q$ nonzero. Then $[19]G=-G$, $[38]G=(1,0)$ and $[39]G=-G$. The tangent at $-G$ and chord through $(1,0),G$ are opposite lines through $(1,0)$, in the sense that their ordinates at any common abscissa sum to zero. At the abscissae 0 and $d$ the signed chord ratios therefore give $\ell=-w$ and $k=-h$, using $d=h^2+w^2$. Their divisors are units. The identity $-\ell k r=y([39]G)=-whq$ then gives $r=q$, with a unit divisor as well. This is a regular evaluation of the same signed mark at the order-four reduction. The replay uses it only after verifying the stated point, smoothness and unit conditions, and retains any other undefined chart.
+
+Starting with the modulus $M=6983776800$, four pairs of inert primes extend the sieve. For each extension, the first prime eliminates the listed number of labels using the original chart. The two primes together eliminate the remaining labels with the regular chart. The final two residues again retain all 32 labels each.
+
+| Inert primes | Factor $L/M$ | First chart exclusions | Further exclusions |
+|:---|---:|---:|---:|
+| 47 and 139 | 23 | 1342 | 66 |
+| 59 and 523 | 29 | 1728 | 64 |
+| 83 and 739 | 41 | 2496 | 64 |
+| 107 and 743 | 53 | 3264 | 64 |
+
+Every row has precisely $n\equiv0,1\pmod L$ after the two tests. As before their choices agree because the common modulus $M$ separates 0 and 1. Thus the combined modulus is $10122223239928800$, and the smallest possible absolute index after removing $0,1$ is $10122223239928799$. These tests exclude generic rational-function replies at all other indices on the stated marked branch.
