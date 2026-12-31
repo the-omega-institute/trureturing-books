@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2b57480ec87b0f3aa1077fd08334948a0e81d55d",
-  "pinned_at": "2026-12-31T10:52:01Z",
+  "commit": "68efd15ed631446f4710e6fd5bd2e90802b0773a",
+  "pinned_at": "2026-12-31T14:39:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -249,6 +249,19 @@
       "statement_id": "sha256:b492c1cae2c2945e343264ef842c60a8cc064ca38b4a4d4f26755abd36219ea6",
       "line": 97,
       "signature": "theorem injective_iff_noncommuting {α : Type u} (a b : List α) : Function.Injective (fun s : List Bool => s.flatMap (fun t => if t then b else a)) ↔ a ++ b ≠ b ++ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/DescriptionComplexity/ControllerDescription.prefix_description_capacity": {
+      "module": "D5/S0/Computability/DescriptionComplexity/ControllerDescription",
+      "name": "D5.S0.Computability.DescriptionComplexity.ControllerDescription.prefix_description_capacity",
+      "kind": "theorem",
+      "statement_id": "sha256:eae26f6988143e44fa941aa4fbe022a040f8ead0bff5ea3dbdcd3604ccb1cc61",
+      "line": 115,
+      "signature": "theorem prefix_description_capacity (keys choices width : Nat) : Nonempty (Description keys choices width) ↔ choices ^ keys ≤ 2 ^ width",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -49418,6 +49431,19 @@
       "statement_id": "sha256:c7fbc41284ad7f261989d7b9a6747cf746ee0fc43d6b94c227b57732ab74aa47",
       "line": 357,
       "signature": "theorem rational_quarter_turn_extension (h : Cell) (hh : FullSupport h) : Algebra.adjoin ℚ forwardGenerators ≠ ⊤ ∧ ∃ R : CellMatrix, Rᵀ * R = 1 ∧ R.det = 1 ∧ walshBasisMatrixᵀ * R * walshBasisMatrix = quarterTurn h ∧ Algebra.adjoin ℚ (insert R forwardGenerators) = ⊤",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/ReferenceControllerStarBound.result": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/ReferenceControllerStarBound",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.ReferenceControllerStarBound.result",
+      "kind": "theorem",
+      "statement_id": "sha256:658a132ac4fc1232503e95caca04c3e20aa2a29155cc78f9c298a4e9f8a2d480",
+      "line": 218,
+      "signature": "theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
