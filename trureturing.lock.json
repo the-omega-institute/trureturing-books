@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "119040c6634f91b6d71737883ea0c5146fafe053",
-  "pinned_at": "2026-12-31T18:17:51Z",
+  "commit": "b7c2c9e52c28851289c241649e165f20d4e52263",
+  "pinned_at": "2026-12-31T20:30:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -964,6 +964,44 @@
       "signature": "theorem faithful_capacity {Label Output : Type} [Finite Label] (capacity count : Nat) (terminal : Fin count → Label × BoundedTape capacity) (read : Label × BoundedTape capacity → Option Output) (value : Fin count → Output) (distinct : Function.Injective value) (correct : ∀ i, read (terminal i) = some (value i)) : Nat.card (Set.range terminal) = count ∧ count ≤ Nat.card Label * tapeCount capacity",
       "axioms": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/ResourceBounds.halt_cost": {
+      "module": "D5/S0/Computability/WordNetwork/ResourceBounds",
+      "name": "D5.S0.Computability.WordNetwork.ResourceBounds.halt_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:d4df3e128b321837b1dc2b368298714ffd84f20f6b174ff13c5ae20c419472d7",
+      "line": 82,
+      "signature": "theorem halt_cost {states : Nat} (p : Program states) (fuel : Nat) (start : Config) (valid : start.Valid states) (answer : Bool) (out : Tape) (returned : run p fuel start = some (.inr (answer, out))) : ∃ writes last, Advances p writes start last ∧ tick p last = .halt answer out ∧ (∀ budget, run p budget start = if writes < budget then some (.inr (answer, out)) else none) ∧ out.size ≤ start.tape.size + writes + (if start.tape.size = 0 ∧ writes ≠ 0 then 1 else 0) ∧ ∀ k mid, Advances p k start mid → k ≤ writes ∧ mid.tape.size ≤ out.size",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/ResourceBounds.length_fuel_iff": {
+      "module": "D5/S0/Computability/WordNetwork/ResourceBounds",
+      "name": "D5.S0.Computability.WordNetwork.ResourceBounds.length_fuel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d4df3e128b321837b1dc2b368298714ffd84f20f6b174ff13c5ae20c419472d7",
+      "line": 218,
+      "signature": "theorem length_fuel_iff {states : Nat} (p : Program states) (load : List Bool → Config) (admitted : List Bool → Bool) (n : Nat) (total : ∀ bits, bits.length = n → admitted bits = true → ∃ fuel answer out, run p fuel (load bits) = some (.inr (answer, out))) (budget : Nat) : lengthFuel p load admitted n total ≤ budget ↔ ∀ bits, bits.length = n → admitted bits = true → halted (run p budget (load bits)) = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/ResourceBounds.load_program_cells": {
+      "module": "D5/S0/Computability/WordNetwork/ResourceBounds",
+      "name": "D5.S0.Computability.WordNetwork.ResourceBounds.load_program_cells",
+      "kind": "theorem",
+      "statement_id": "sha256:d4df3e128b321837b1dc2b368298714ffd84f20f6b174ff13c5ae20c419472d7",
+      "line": 281,
+      "signature": "theorem load_program_cells {q h : Nat} (p : BiTagInput.Input q h) : (12 * q) * q * (h - 1) ≤ (encodeConfig biTagReference (by decide) (BiTagInput.load p)).tape.left.length",
+      "axioms": [
         "Quot.sound",
         "propext"
       ]
@@ -49508,6 +49546,32 @@
       "statement_id": "sha256:9757e40243e6dfa6382d9bf23f007ee736724c668fed126b91bb3dfcf4dbea24",
       "line": 157,
       "signature": "theorem affineTensorAlgebraEquiv_tmul (K : Type*) [Field K] [CharZero K] (x y z : axisAffineAlgebra K) : (affineTensorAlgebraEquiv K (x ⊗ₜ[K] (y ⊗ₜ[K] z)) : Matrix Cell Cell K) = (x : AxisMatrix K) ⊗ₖ ((y : AxisMatrix K) ⊗ₖ (z : AxisMatrix K))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout.bounded_readout": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKNormalizerReadout.bounded_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:2963f6babfabf3a8938ed27385aa5e7cca2559372faeb7364524aa8b0ef36fb9",
+      "line": 84,
+      "signature": "theorem bounded_readout (w : Bits) (b : Nat) : (∀ outer, CircuitTick.circuitRun outer (initial w b) = run table outer (initial w b)) ∧ (∀ outer < firstBudget w b, run table outer (initial w b) = none) ∧ (∀ outer d tape, run table outer (initial w b) = some (.inr (d, tape)) ∨ CircuitTick.circuitRun outer (initial w b) = some (.inr (d, tape)) → d = true ∧ result tape = some (readRun normalizingTarget b w)) ∧ ∃ tape, result tape = some (readRun normalizingTarget b w) ∧ run table (firstBudget w b) (initial w b) = some (.inr (true, tape)) ∧ CircuitTick.circuitRun (firstBudget w b) (initial w b) = s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout.terminal_readout": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKNormalizerReadout",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKNormalizerReadout.terminal_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:2963f6babfabf3a8938ed27385aa5e7cca2559372faeb7364524aa8b0ef36fb9",
+      "line": 147,
+      "signature": "theorem terminal_readout (Γ : List Ty) (t : Term) (a : Ty) (typed : HasType Γ t a) : ∃ (u : Term) (time : Nat), SourceNormal Γ t a u time ∧ ∀ b, ∃ tape, result tape = normalValue Γ u time b ∧ commonHalt Γ t b tape",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
