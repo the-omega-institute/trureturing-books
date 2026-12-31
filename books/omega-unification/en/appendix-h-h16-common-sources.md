@@ -262,6 +262,8 @@ For $k\ge2$ the sum is at most one. For $k=1$ it is $3/2$ since $\theta=\pm\pi/3
 
 Here $D_{\rm ov}=1+(b+if)/\sqrt{b^2+|f|^2}$. Diagonalizing $f$ shows that zeros occur precisely when $f=0,b<0$, and then the entire block vanishes. Exactly the three $k=0$ momenta qualify, present only for fully periodic spin. Each gives two nulls of each chirality per slot, hence six each in total per free slot. At identity links with any nontrivial twist the light map is bijective.
 
+This bijective light map also permits a vacuum response test before averaging the links. For the same mass, independent rows and columns, and the prescribed Higgs/Kato section, [the native vacuum polarization](appendix-h-native-weyl-quantum-response.md#thm-ou-apph-native-weyl-quantum-response) differentiates at identity links and a parallel column on refined four-tori with at least one antiperiodic direction. It retains all three branches, computes the full complex quadratic response and finds a logarithmic tensor with the Weyl and flat Regge metric. Its mixed-plane term cannot be absorbed by six scalar plaquette stiffnesses. The finite local and winding terms, the vanishing phase variations at this vacuum, and the fully periodic exception are retained in the complete proof.
+
 ## H.4.3 All linear products at the two site gates per step {#sec-ou-apph-h16-site-products}
 
 Each side has $40000$ columns and as many rows. To test the proposed pairing we allow arbitrary mixing of rows and columns, sites and times.
