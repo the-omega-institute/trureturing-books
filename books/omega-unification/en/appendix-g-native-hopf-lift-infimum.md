@@ -1,6 +1,6 @@
-# Sharp signed-quaternion arcs for whole-plane Hopf matching
+# The sharp signed-quaternion angle for whole-plane Hopf matching
 
-For every real observation plane and every fixed native antipodal right-factor class, the lower bound in the section “Relaxed lifts: the sharp signed-quaternion arc threshold” of the immutable source [S], Eq. (6), is the infimum of exact whole-plane matches. Every strict angular slack is realized at finite full-state height by one fixed 711-row original table per class. Equality has an arithmetic criterion: after orienting the unit normal so that $n\cdot\sigma\ge0$, it is attained exactly when $n-\sigma$ has a nonzero rational direction. This answers the question left after Eq. (7) of [S], including planes with no rational normal. The proof uses finite second moments to obtain exact matching from rational launches; the launches and their heights, rather than the rows, vary with the plane and slack.
+For every real observation plane and every fixed native antipodal right-factor class, the lower bound in the section “Relaxed lifts: the sharp signed-quaternion arc threshold” of the immutable source [S], Eq. (6), is the infimum of exact whole-plane matches. Every strict angular slack is realized at finite full-state height by one fixed 711-row original table per class. Equality has an arithmetic criterion: after orienting the unit normal so that $n\cdot\sigma\ge0$, it is attained exactly when $n-\sigma$ has a nonzero rational direction. This answers the question left after Eq. (7) of [S], including planes with no rational normal. The proof uses finite second moments to obtain exact matching from rational launches. The launches and their heights vary with the plane and slack.
 
 ## Model, frozen inputs, and theorem
 
@@ -12,7 +12,7 @@ b=n\cdot\sigma\ge0,\qquad
 \alpha_*(b)=\arccos(-\nu_*(b)). \tag{1}
 $$
 
-Thus $0\le b\le\sqrt3$. A nonzero vector has a **rational direction** if it is a real multiple of a nonzero vector in $\mathbb Q^3$. A plane is rational if its normal has a rational direction; this does not require its unit normal to be rational.
+Thus $0\le b\le\sqrt3$. A nonzero vector has a **rational direction** if it is a real multiple of a nonzero vector in $\mathbb Q^3$. A plane is rational if its normal has a rational direction. Its unit normal may be irrational.
 
 An original row applies $I$ or $V\mapsto\ell V\bar r$, followed by a positive rational scale, where $\ell=(1+\alpha)/2$, $r=(1+\tau)/2$, $\alpha\in\{-1,1\}^3$, and $\tau\in\{\sigma,-\sigma\}$. The first row whose output is integral fires. The full integer state includes its phase tag, and height means its Euclidean norm. A stationary law is a mixture, with admissible real probabilities, of full-state first-return cycles of period at most 41, uniform on each cycle. We relax precisely the requirement of nonnegative signed overlap. In particular,
 
@@ -41,9 +41,11 @@ We retain the following frozen inputs from [S, “Model and prerequisites” and
 2. The 23 nonconstant binary masks have lengths $p_j\le41$ and $\sum_jp_j=710$. For their cyclic mismatch matrix $D$, the exact quantities $\mu(T)=D^{-1}d(T)$ satisfy $DD^{-1}=I$, $\mu_j(T)>0$, and $\sum_j\mu_j(T)<9/10$ throughout $\mathcal I$. These are inherited outward rational interval facts, not assertions about midpoint probabilities. The same local kernel range $23T/41<1/20<\log2$ applies.
 3. The first tag layout of [S] and [L] assigns 710 globally distinct positive tags $q_{j,t}\ge2$, with maximum 725, to those mask phases. Each cyclic pair of neighboring tags is coprime. The layout, including cyclic wraps, is fixed.
 
-These are the numerical and mask premises of the extension. The inherited angular lower bound is [S, Eqs. (5)–(6)]; its argument is reproduced below to expose the equality conditions. The separate reference-plane height lower bound in [S] is not used here.
+These are the numerical and mask premises of the extension. The inherited angular lower bound is [S, Eqs. (5)–(6)]. Reproducing the argument gives the equality conditions. The separate reference-plane height lower bound in [S] is not used here.
 
-**Theorem.** There is a single original table $\mathcal T_\sigma$ with exactly 711 rows, depending only on the fixed class and the frozen masks and tags, with the following properties.
+::: {.theorem #thm-ou-native-hopf-lift-infimum title="The sharp signed-quaternion angle for whole-plane Hopf matching" status="written-proof" proof="pf-ou-native-hopf-lift-infimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Model, frozen inputs, and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4623"}
+
+There is a single original table $\mathcal T_\sigma$ with exactly 711 rows, depending only on the fixed class and the frozen masks and tags, with the following properties.
 
 For every real plane $P=n^\perp$ and every $\delta>0$, finitely many integer launches on $\mathcal T_\sigma$, with a finite full-state height bound independent of $T\in\mathcal I$, give one stationary law $\lambda_T$ for each span such that
 
@@ -57,7 +59,11 @@ $$
 
 The angular inequality holds uniformly in $T$. Over all admissible finite-height exact matches, even allowing arbitrary original tables in the class, the infimum of this maximum angle is $\alpha_*(b)$. The same infimum holds if one takes the supremum over $T\in\mathcal I$ before the infimum over families.
 
-The infimum is attained at finite height if and only if $n-\sigma$ has a rational direction. When it is attained, the same table $\mathcal T_\sigma$ attains it simultaneously on all sampled lags and throughout $\mathcal I$. At $b=0$ it is never attained; at $b=1$ the criterion is precisely that $n$ be rational; at $b=\sqrt3$ it is always attained. Replacing $(n,\sigma)$ by $(-n,-\sigma)$ leaves the criterion unchanged. At $b=0$, either orientation of $n$ gives nonattainment.
+The infimum is attained at finite height if and only if $n-\sigma$ has a rational direction. When it is attained, the same table $\mathcal T_\sigma$ attains it simultaneously on all sampled lags and throughout $\mathcal I$. At $b=0$ it is never attained. At $b=1$ the criterion is precisely that $n$ be rational. At $b=\sqrt3$ it is always attained. Replacing $(n,\sigma)$ by $(-n,-\sigma)$ leaves the criterion unchanged. At $b=0$, either orientation of $n$ gives nonattainment.
+
+:::
+
+::: {.proof #pf-ou-native-hopf-lift-infimum}
 
 ## The lower bound and its equality conditions
 
@@ -69,7 +75,7 @@ w\cdot(\pm\sigma)=c-1,\qquad
 =2\bigl(1-c^2-(u\cdot w)^2\bigr). \tag{3}
 $$
 
-Identity steps have $c=1$. On each contributing pair we may replace $w$ by $-w$ when its right sign is $-\sigma$; this changes neither $c$ nor $ww^{\mathsf T}$. Hence use $w\cdot\sigma=c-1$ throughout the moment argument. This identity excludes $c=-1$.
+Identity steps have $c=1$. On each contributing pair we may replace $w$ by $-w$ when its right sign is $-\sigma$. Both $c$ and $ww^{\mathsf T}$ are invariant under that replacement. Hence use $w\cdot\sigma=c-1$ throughout the moment argument. This identity excludes $c=-1$.
 
 At a fixed span, reweight adjacent pairs by $(1-c)/d_1$, obtaining a probability measure because $d_1>0$. All expectations in this moment argument use this measure. Define
 
@@ -174,7 +180,7 @@ $$
 z=\frac{w+3\sigma/8}{3/4}
 $$
 
-would be a rational unit vector perpendicular to $\sigma$. No such vector exists. Sign changes reduce to $\sigma=(1,1,1)$; clearing denominators gives $z=(a,b,-a-b)/d$ with $\gcd(a,b,d)=1$ and
+would be a rational unit vector perpendicular to $\sigma$. No such vector exists. Sign changes reduce to $\sigma=(1,1,1)$. Clearing denominators gives $z=(a,b,-a-b)/d$ with $\gcd(a,b,d)=1$ and
 
 $$
 d^2=2(a^2+ab+b^2).
@@ -186,7 +192,7 @@ At $b=1$, $\nu_*=0$, and $\sigma\cdot v=-2$ shows that a rational direction for 
 
 ## Exact finite rational mixtures at every strict slack
 
-The following elementary moment fact supplies exactness, rather than a limit of approximate matches. Write
+The following moment fact gives an exact finite mixture. Write
 
 $$
 \mathcal H=\{t\in\mathbb R^3:\sigma\cdot t=-1\}.
@@ -229,7 +235,7 @@ h(\nu)/(2b\sqrt A)&0&\nu
 \end{pmatrix}. \tag{11}
 $$
 
-Its $e,n$ determinant is $-f_b(\nu)/(4b^2A)>0$; thus $M\succ0$. Direct substitution gives all the invariants (4). At $b=0$, instead take
+Its $e,n$ determinant is $-f_b(\nu)/(4b^2A)>0$, so $M\succ0$. Direct substitution gives all the invariants (4). At $b=0$, instead take
 
 $$
 \nu=1/8,\qquad M=(3/8)\Pi_P+(1/8)nn^{\mathsf T}.
@@ -283,7 +289,7 @@ $$
 r=(1+\sigma)/2,\qquad G(X)=rX\bar r.
 $$
 
-This original letter has left sign $\sigma$ and right sign $\sigma$; its inverse has both signs $-\sigma$, in the same antipodal class. Its scalar coordinate is fixed. On imaginary coordinates its matrix is
+This original letter has left sign $\sigma$ and right sign $\sigma$. Its inverse has both signs $-\sigma$, in the same antipodal class. Its scalar coordinate is fixed. On imaginary coordinates its matrix is
 
 $$
 R_\sigma=\frac{-I+\sigma\sigma^{\mathsf T}+[\sigma]_\times}{2},
@@ -292,7 +298,7 @@ $$
 
 All entries are integers: diagonal entries vanish, and off-diagonal entries are half the sum or difference of two signs. Since the matrix is orthogonal, it is a signed coordinate permutation. Thus $G,G^{-1},I$ preserve integral primitivity for every sign triple.
 
-Every rational unit quaternion $q=c+w$ with $w\cdot\sigma=c-1$ has a rational lift using this same $G$. Write $qr=1/2+U$, and $L=\sigma/2$. The scalar identity gives the displayed scalar part, and $\|U\|=\|L\|=\sqrt3/2$. If $X=L+U\ne0$, then $LX=XU$, since $L^2=U^2$. If $L+U=0$, choose any nonzero rational imaginary $X\perp L$; it again satisfies $LX=XU$. Hence
+Every rational unit quaternion $q=c+w$ with $w\cdot\sigma=c-1$ has a rational lift using this same $G$. Write $qr=1/2+U$, and $L=\sigma/2$. The scalar identity gives the displayed scalar part, and $\|U\|=\|L\|=\sqrt3/2$. If $X=L+U\ne0$, then $LX=XU$, since $L^2=U^2$. If $L+U=0$, choose any nonzero rational imaginary $X\perp L$. It again satisfies $LX=XU$. Hence
 
 $$
 rX=Xqr,\qquad Y=Xq=rX\bar r=G(X).
@@ -308,7 +314,7 @@ $$
 
 Order these 710 rows by decreasing source tag and append the unscaled identity hold. This is the promised table $\mathcal T_\sigma$. Its rows, scales, and order do not depend on the plane, slack, launches, or span.
 
-For a primitive payload $V$, a row with source tag $q$ and successor $q'$ passes on $tV$ exactly when $q\mid tq'$, because its letter preserves primitivity. Coprimality of the neighboring tags makes this equivalent to $q\mid t$. Every earlier row than the intended tag $t$ has $q>t$, so fails; the intended row fires and maps to the correct successor tagged payload. On the unit hold all addressed rows fail. This proves the actual first-passing semantics for every launch simultaneously.
+For a primitive payload $V$, a row with source tag $q$ and successor $q'$ passes on $tV$ exactly when $q\mid tq'$, because its letter preserves primitivity. Coprimality of the neighboring tags makes this equivalent to $q\mid t$. Every earlier row than the intended tag $t$ has $q>t$ and fails. The intended row fires and maps to the correct successor tagged payload. On the unit hold all addressed rows fail. This proves the actual first-passing semantics for every launch simultaneously.
 
 For a launch $(X_i,Y_i)$, the full phase state is $q_{j,t}X_i$ or $q_{j,t}Y_i$ according to the mask bit. Its coordinate gcd is exactly the tag. Thus different tags cannot give equal full states, even when the untagged word has a shorter period. At the same tag, different launches can be chosen distinct after merging duplicate $q_i$'s: equal $X_i$'s would give equal $q_i$'s, and $G$ is injective. Therefore their full first-return periods are exactly $p_j\le41$. The unit hold is separate. All full states have height at most
 
@@ -324,7 +330,7 @@ $$
 m_{j,i}(T)=\mu_j(T)\frac{\beta_i}{1-c_i}, \tag{15}
 $$
 
-uniform over its full phases, and assign all remaining probability to the hold. In the strict-slack construction $c_i<0$; in the equality construction $c_i=-\nu_*\le0$. Consequently
+uniform over its full phases, and assign all remaining probability to the hold. In the strict-slack construction $c_i<0$. In the equality construction $c_i=-\nu_*\le0$. Consequently
 
 $$
 \sum_{j,i}m_{j,i}(T)
@@ -339,7 +345,7 @@ d_s^{\lambda_T}=\sum_jD_{s,j}\mu_j(T)\sum_i\beta_i=d_s(T),
 d_s^{u,\lambda_T}=\sum_jD_{s,j}\mu_j(T)\sum_i\beta_iF_i(u)=d_s(T).
 $$
 
-Here use (13), or (8) and (3) at equality. All other sampled pairs have $c=1$. This proves (2), the uniform finite-height assertion, and sufficiency of the equality criterion. Together with the lower bound it proves both infimum statements. The real weights are permitted stationary probabilities; only row scales and launches were required to be rational and integral, respectively.
+Here use (13), or (8) and (3) at equality. All other sampled pairs have $c=1$. This proves (2), the uniform finite-height assertion, and sufficiency of the equality criterion. Together with the lower bound it proves both infimum statements. The real weights are permitted stationary probabilities. The row scales are rational and the launches are integral.
 
 ## An attaining plane with no rational normal
 
@@ -369,13 +375,15 @@ $$
 (0,4,-1,-1)\longmapsto(0,-1,4,-1).
 $$
 
-Both are primitive, have squared norm 18, and have relative scalar $-7/18$ and the displayed imaginary parts. Equal loss weights give (8). On each mask their probabilities are each $9\mu_j(T)/25$; the common 711-row table therefore attains $\arccos(-7/18)$ throughout the window, with full height $725\sqrt{18}$.
+Both are primitive, have squared norm 18, and have relative scalar $-7/18$ and the displayed imaginary parts. Equal loss weights give (8). On each mask their probabilities are each $9\mu_j(T)/25$. The common 711-row table therefore attains $\arccos(-7/18)$ throughout the window, with full height $725\sqrt{18}$.
 
 For comparison, on a rational plane the criterion reduces exactly to the attainment scope in [S]: a rational unit normal, or $P=\sigma^\perp$. Indeed write $n=t m$ with $m\in\mathbb Q^3\setminus\{0\}$. If $n-\sigma=\lambda v$ has a rational direction and $m\not\parallel\sigma$, then $tm-\lambda v=\sigma$ is a rational linear system with independent columns, so $t,\lambda$ are rational and $n$ is rational. If $m\parallel\sigma$, this is the endpoint $b=\sqrt3$. Thus the irrational example extends that earlier classification, while nonattaining rational planes, including $b=0$, now have exact finite-height matches at every strict slack.
 
+:::
+
 ## Immutable sources and dependencies
 
-- **[S]** Source code repository [`the-omega-institute/trureturing-experiments`, immutable revision `5708d75c01df4002a4f80e2142a69956b68b3607`](https://github.com/the-omega-institute/trureturing-experiments/tree/5708d75c01df4002a4f80e2142a69956b68b3607), document **“Right-factor classes for whole-plane Hopf matching”**, sections **“Model and prerequisites”**, **“Relaxed lifts: the sharp signed-quaternion arc threshold”**, Eqs. (5)–(7) and the open question following (7), and **“Exact replay and scope”**; companion `verify.py`, especially `PINS` and the first-layout replay. This is the frozen mathematical source associated with Experiments #4712.
+- **[S]** Source code repository [`the-omega-institute/trureturing-experiments`, immutable revision `5708d75c01df4002a4f80e2142a69956b68b3607`](https://github.com/the-omega-institute/trureturing-experiments/tree/5708d75c01df4002a4f80e2142a69956b68b3607), document **“Right-factor classes for whole-plane Hopf matching”**, sections **“Model and prerequisites”**, **“Relaxed lifts: the sharp signed-quaternion arc threshold”**, Eqs. (5)–(7) and the open question following (7), and **“Exact replay and scope”**. See the companion `verify.py`, especially `PINS` and the first-layout replay.
 - **[L]** Same repository, revision `5664437eebe16c59f6914798a94287f68f7400b9`, [`experiments/omega-native-hopf-same-height/README.md`, “The finite observation model” and “A smaller exact witness with composite tags”](https://github.com/the-omega-institute/trureturing-experiments/blob/5664437eebe16c59f6914798a94287f68f7400b9/experiments/omega-native-hopf-same-height/README.md#the-finite-observation-model), and [its `verify.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/5664437eebe16c59f6914798a94287f68f7400b9/experiments/omega-native-hopf-same-height/verify.py), imported in [S] as `verify_same_height.py`. These supply the first tag layout and the interval-weight prerequisites used by [S].
 - **[M]** Same repository, revision `013bdf7af07e95b0369b610e67f7bd1b57114bf3`, [`experiments/omega-native-cap41-signed-hopf-match/hopf24-masks.json`](https://github.com/the-omega-institute/trureturing-experiments/blob/013bdf7af07e95b0369b610e67f7bd1b57114bf3/experiments/omega-native-cap41-signed-hopf-match/hopf24-masks.json). The mask bytes and the two imported verifier/runtime files are digest-bound by [S, `verify.py`, `PINS`].
-- **[K]** Signed kernel: [`the-omega-institute/trureturing`, revision `8e1644d356dc1d98fd9242d515babf316b3d4c58`, `D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean`, line 80 onward](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L80); interval implementation: [`trureturing-experiments`, revision `c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1`, `experiments/omega-native-stationary-cap41/stationary-cap41-native.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py), including the runtime constant `M=K(0)` and the local signed target formula.
+- **[K]** Signed kernel: [`the-omega-institute/trureturing`, revision `8e1644d356dc1d98fd9242d515babf316b3d4c58`, `D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean`, line 80 onward](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L80). Interval implementation [`trureturing-experiments`, revision `c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1`, `experiments/omega-native-stationary-cap41/stationary-cap41-native.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py), including the runtime constant `M=K(0)` and the local signed target formula.

@@ -1,6 +1,6 @@
-# 全平面 Hopf 匹配的尖锐带符号四元数弧界
+# 全平面 Hopf 匹配的带符号四元数角度下确界
 
-对每个实观测平面及每个固定的原生对跖右因子类，不可变源文献 [S] 的“Relaxed lifts: the sharp signed-quaternion arc threshold”一节中式 (6) 的下界，都是精确全平面匹配的下确界。对任意严格的角度余量，每个类只需一张固定的 711 行原始表，就能在有限完整状态高度实现精确匹配。等号成立具有算术判据：将单位法向量定向为 $n\cdot\sigma\ge0$ 后，当且仅当 $n-\sigma$ 具有非零有理方向，才可在有限高度达到该界。这回答了 [S] 式 (7) 之后留下的问题，涵盖了不存在有理法向量的平面。证明通过有限二阶矩分解从有理初始载荷得到精确匹配；随平面和余量变化的是载荷及其高度，而不是表中的行。
+对每个实观测平面及每个固定的原生对跖右因子类，不可变源文献 [S] 的“Relaxed lifts: the sharp signed-quaternion arc threshold”一节中式 (6) 的下界，都是精确全平面匹配的下确界。对任意严格的角度余量，每个类只需一张固定的 711 行原始表，就能在有限完整状态高度实现精确匹配。等号成立具有算术判据：将单位法向量定向为 $n\cdot\sigma\ge0$ 后，当且仅当 $n-\sigma$ 具有非零有理方向，才可在有限高度达到该界。这回答了 [S] 式 (7) 之后留下的问题，涵盖了不存在有理法向量的平面。证明通过有限二阶矩分解从有理初始载荷得到精确匹配。载荷及其高度随平面和余量变化。
 
 ## 模型、冻结输入与定理
 
@@ -12,7 +12,7 @@ b=n\cdot\sigma\ge0,\qquad
 \alpha_*(b)=\arccos(-\nu_*(b)). \tag{1}
 $$
 
-因此 $0\le b\le\sqrt3$。称非零向量具有**有理方向**，若它是某个非零 $\mathbb Q^3$ 向量的实数倍。称平面为有理平面，若其法向量具有有理方向；这并不要求其单位法向量的坐标都是有理数。
+因此 $0\le b\le\sqrt3$。称非零向量具有**有理方向**，若它是某个非零 $\mathbb Q^3$ 向量的实数倍。称平面为有理平面，若其法向量具有有理方向。单位法向量仍可能是无理向量。
 
 原始行先作用 $I$ 或 $V\mapsto\ell V\bar r$，再乘以一个正有理比例，其中 $\ell=(1+\alpha)/2$、$r=(1+\tau)/2$、$\alpha\in\{-1,1\}^3$，且 $\tau\in\{\sigma,-\sigma\}$。输出首次成为整数向量的那一行执行。完整整数状态包含相位标签，其欧氏范数就是高度。平稳律以允许的实数概率混合完整状态的首次返回周期，每个周期至多为 41，并在该周期各相位上均匀分布。本文只放宽带符号重叠非负这一条件。特别地，
 
@@ -29,7 +29,7 @@ d_s=\mathbb E(1-c_{t,s}),\qquad
 d_s^u=\mathbb E\bigl(1-\langle H_u(x_t),H_u(x_{t+s})\rangle\bigr).
 $$
 
-保留 [S, “Model and prerequisites”及“Exact replay and scope”] 中的下列冻结输入；其固定版本来源为 [K]、[M] 和 [L]：
+保留 [S, “Model and prerequisites”及“Exact replay and scope”] 中的下列冻结输入。其固定版本来源为 [K]、[M] 和 [L]：
 
 1. 在 $\mathcal I=[0.059999999,0.060000001]$ 上，带符号目标为
 
@@ -41,9 +41,11 @@ $$
 2. 23 个非常数二进制掩码的长度满足 $p_j\le41$、$\sum_jp_j=710$。令 $D$ 为其循环不匹配矩阵，则精确量 $\mu(T)=D^{-1}d(T)$ 在整个 $\mathcal I$ 上满足 $DD^{-1}=I$、$\mu_j(T)>0$ 及 $\sum_j\mu_j(T)<9/10$。这些是继承的向外取整有理区间结论，并非只在区间中点计算的概率。原有局部核范围 $23T/41<1/20<\log2$ 仍然适用。
 3. [S] 与 [L] 的第一套标签布局为这些掩码相位分配了 710 个全局互异的正标签 $q_{j,t}\ge2$，最大为 725。每对循环相邻标签互素，包括周期首尾的相邻标签。该布局固定不变。
 
-以上是本推广所用的数值与掩码前提。继承的角度下界来自 [S, 式 (5)–(6)]；下文重述其证明，以明确等号条件。[S] 中另一个针对参考平面的高度下界不参与本文论证。
+以上是本推广所用的数值与掩码前提。继承的角度下界来自 [S, 式 (5)–(6)]。重述该证明可以确定等号条件。[S] 中另一个针对参考平面的高度下界不参与本文论证。
 
-**定理。** 存在一张恰有 711 行的原始表 $\mathcal T_\sigma$，它只依赖固定的类、冻结掩码和标签，且满足下列性质。
+::: {.theorem #thm-ou-native-hopf-lift-infimum title="全平面 Hopf 匹配的带符号四元数角度下确界" status="written-proof" proof="pf-ou-native-hopf-lift-infimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Model, frozen inputs, and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4623"}
+
+存在一张恰有 711 行的原始表 $\mathcal T_\sigma$，它只依赖固定的类、冻结掩码和标签，且满足下列性质。
 
 对每个实平面 $P=n^\perp$ 及每个 $\delta>0$，可在 $\mathcal T_\sigma$ 上选取有限多个整数初始载荷，并给出一个与 $T\in\mathcal I$ 无关的有限完整状态高度界，使每个跨度对应一个平稳律 $\lambda_T$，满足
 
@@ -57,7 +59,11 @@ $$
 
 角度不等式对 $T$ 一致成立。即使允许使用该类中的任意原始表，在所有容许的有限高度精确匹配中，这个最大角度的下确界仍为 $\alpha_*(b)$。若先对 $T\in\mathcal I$ 取上确界，再对平稳律族取下确界，结果也相同。
 
-当且仅当 $n-\sigma$ 具有有理方向时，该下确界能在有限高度达到。此时，同一张表 $\mathcal T_\sigma$ 在所有采样滞后及整个 $\mathcal I$ 上同时达到它。$b=0$ 时永远不可达到；$b=1$ 时判据恰为 $n$ 是有理向量；$b=\sqrt3$ 时总可达到。将 $(n,\sigma)$ 同时替换为 $(-n,-\sigma)$ 不改变判据。$b=0$ 时，$n$ 的两种定向都不可达到。
+当且仅当 $n-\sigma$ 具有有理方向时，该下确界能在有限高度达到。此时，同一张表 $\mathcal T_\sigma$ 在所有采样滞后及整个 $\mathcal I$ 上同时达到它。$b=0$ 时永远不可达到。$b=1$ 时判据恰为 $n$ 是有理向量。$b=\sqrt3$ 时总可达到。将 $(n,\sigma)$ 同时替换为 $(-n,-\sigma)$ 不改变判据。$b=0$ 时，$n$ 的两种定向都不可达到。
+
+:::
+
+::: {.proof #pf-ou-native-hopf-lift-infimum}
 
 ## 下界及其等号条件
 
@@ -69,7 +75,7 @@ w\cdot(\pm\sigma)=c-1,\qquad
 =2\bigl(1-c^2-(u\cdot w)^2\bigr). \tag{3}
 $$
 
-恒等步骤的 $c=1$。对每个有非零损失的状态对，若其右符号为 $-\sigma$，可在矩论证中将 $w$ 换成 $-w$；这不改变 $c$ 或 $ww^{\mathsf T}$。所以整个矩论证可统一使用 $w\cdot\sigma=c-1$。该恒等式排除了 $c=-1$。
+恒等步骤的 $c=1$。对每个有非零损失的状态对，若其右符号为 $-\sigma$，可在矩论证中将 $w$ 换成 $-w$。$c$ 和 $ww^{\mathsf T}$ 在这一步保持不变。所以整个矩论证可统一使用 $w\cdot\sigma=c-1$。该恒等式排除了 $c=-1$。
 
 固定一个跨度，以 $(1-c)/d_1$ 对相邻状态对重新加权。由于 $d_1>0$，这给出一个概率测度。这一矩论证中的期望均相对于该测度。定义
 
@@ -180,7 +186,7 @@ $$
 d^2=2(a^2+ab+b^2).
 $$
 
-首先 $d$ 为偶数；再模二计算，迫使 $a,b$ 都为偶数，矛盾。此外，若 $v=\lambda m$，则 $\lambda=-3/(\sigma\cdot m)\in\mathbb Q$，从而 $n$ 恰成为这种不存在的有理单位向量。所以 $b=0$ 时，等号与有理方向条件同时失败。
+首先 $d$ 为偶数。再模二计算，迫使 $a,b$ 都为偶数，矛盾。此外，若 $v=\lambda m$，则 $\lambda=-3/(\sigma\cdot m)\in\mathbb Q$，从而 $n$ 恰成为这种不存在的有理单位向量。所以 $b=0$ 时，等号与有理方向条件同时失败。
 
 当 $b=1$ 时，$\nu_*=0$，且由 $\sigma\cdot v=-2$ 可知，$v$ 具有有理方向等价于 $n\in\mathbb Q^3$。当 $b=\sqrt3$ 时，$n=\sigma/\sqrt3$、$v\parallel\sigma$、$\nu_*=1/2$。单个有理四元数 $q=-r=-1/2-\sigma/2$ 的矩为 $M=nn^{\mathsf T}/2$，达到等号。下文给出其固定字母的整数提升。至此，达到性断言的所有边界情形均已覆盖。
 
@@ -308,7 +314,7 @@ $$
 
 将这 710 行按源标签递减排序，最后添加无缩放的恒等保持行。这就是所需表 $\mathcal T_\sigma$。其行、比例和顺序都不依赖平面、余量、初始载荷或跨度。
 
-对本原载荷 $V$，源标签为 $q$、后继标签为 $q'$ 的行在 $tV$ 上通过整数检验，当且仅当 $q\mid tq'$，因为其字母保持本原性。相邻标签互素使这等价于 $q\mid t$。在预定标签 $t$ 之前的每一行均有 $q>t$，故不能通过；预定行通过，并映到正确的后继带标签载荷。对单位保持状态，所有带地址行均失败。这就同时证明了每个载荷实际的首次通过语义。
+对本原载荷 $V$，源标签为 $q$、后继标签为 $q'$ 的行在 $tV$ 上通过整数检验，当且仅当 $q\mid tq'$，因为其字母保持本原性。相邻标签互素使这等价于 $q\mid t$。在预定标签 $t$ 之前的每一行均有 $q>t$，故不能通过。预定行通过，并映到正确的后继带标签载荷。对单位保持状态，所有带地址行均失败。这就同时证明了每个载荷实际的首次通过语义。
 
 对初始载荷对 $(X_i,Y_i)$，完整相位状态按掩码位取 $q_{j,t}X_i$ 或 $q_{j,t}Y_i$。其坐标最大公约数恰为标签。因此不同标签不能给出相同完整状态，即使去掉标签后的字有更短周期也一样。合并重复的 $q_i$ 后，在同一标签处可让不同载荷对应的状态互异：若 $X_i$ 相等，其 $q_i$ 也相等，而 $G$ 又是单射。因此完整状态的首次返回周期恰为 $p_j\le41$。单位保持状态与这些状态分离。所有完整状态的高度至多为
 
@@ -324,7 +330,7 @@ $$
 m_{j,i}(T)=\mu_j(T)\frac{\beta_i}{1-c_i}, \tag{15}
 $$
 
-在其完整相位上均匀分布，并将剩余概率赋给保持状态。严格余量构造中 $c_i<0$；等号构造中 $c_i=-\nu_*\le0$。故
+在其完整相位上均匀分布，并将剩余概率赋给保持状态。严格余量构造中 $c_i<0$。等号构造中 $c_i=-\nu_*\le0$。故
 
 $$
 \sum_{j,i}m_{j,i}(T)
@@ -339,7 +345,7 @@ d_s^{\lambda_T}=\sum_jD_{s,j}\mu_j(T)\sum_i\beta_i=d_s(T),
 d_s^{u,\lambda_T}=\sum_jD_{s,j}\mu_j(T)\sum_i\beta_iF_i(u)=d_s(T).
 $$
 
-这里使用 (13)，等号情形则使用 (8) 与 (3)。其余采样状态对均有 $c=1$。这证明了 (2)、一致的有限高度断言，以及等号判据的充分性。结合下界，两个下确界断言也随之成立。实数权重是模型允许的平稳概率；需要分别为有理数和整数的，是行比例与初始载荷。
+这里使用 (13)，等号情形则使用 (8) 与 (3)。其余采样状态对均有 $c=1$。这证明了 (2)、一致的有限高度断言，以及等号判据的充分性。结合下界，两个下确界断言也随之成立。实数权重是模型允许的平稳概率。行比例为有理数，初始载荷为整数。
 
 ## 一个不存在有理法向量但能达到下界的平面
 
@@ -369,13 +375,15 @@ $$
 (0,4,-1,-1)\longmapsto(0,-1,4,-1).
 $$
 
-两对载荷均本原、范数平方均为 18，相对四元数的实部均为 $-7/18$，虚部正是上述向量。相等的损失权重给出 (8)。每个掩码上，两对载荷各自的周期概率为 $9\mu_j(T)/25$；因此同一张 711 行表在整个窗口上达到 $\arccos(-7/18)$，完整高度为 $725\sqrt{18}$。
+两对载荷均本原、范数平方均为 18，相对四元数的实部均为 $-7/18$，虚部正是上述向量。相等的损失权重给出 (8)。每个掩码上，两对载荷各自的周期概率为 $9\mu_j(T)/25$。因此同一张 711 行表在整个窗口上达到 $\arccos(-7/18)$，完整高度为 $725\sqrt{18}$。
 
-作为比较，在有理平面上，本判据恰好化为 [S] 中的达到范围：单位法向量有理，或者 $P=\sigma^\perp$。事实上，写 $n=t m$，其中 $m\in\mathbb Q^3\setminus\{0\}$。若 $n-\sigma=\lambda v$ 具有有理方向，且 $m\not\parallel\sigma$，则 $tm-\lambda v=\sigma$ 是列向量线性无关的有理线性方程组，故 $t,\lambda$ 为有理数，从而 $n$ 有理。若 $m\parallel\sigma$，就是 $b=\sqrt3$ 的端点。因此，上述无理平面实例扩展了先前分类；而不能达到等号的有理平面，包括 $b=0$，如今在任意严格余量下也都有精确的有限高度匹配。
+作为比较，在有理平面上，本判据恰好化为 [S] 中的达到范围：单位法向量有理，或者 $P=\sigma^\perp$。事实上，写 $n=t m$，其中 $m\in\mathbb Q^3\setminus\{0\}$。若 $n-\sigma=\lambda v$ 具有有理方向，且 $m\not\parallel\sigma$，则 $tm-\lambda v=\sigma$ 是列向量线性无关的有理线性方程组，故 $t,\lambda$ 为有理数，从而 $n$ 有理。若 $m\parallel\sigma$，就是 $b=\sqrt3$ 的端点。因此，上述无理平面实例扩展了先前分类。不能达到等号的有理平面，包括 $b=0$，如今在任意严格余量下也都有精确的有限高度匹配。
+
+:::
 
 ## 不可变来源与依赖
 
-- **[S]** 源代码仓库 [`the-omega-institute/trureturing-experiments`，不可变修订 `5708d75c01df4002a4f80e2142a69956b68b3607`](https://github.com/the-omega-institute/trureturing-experiments/tree/5708d75c01df4002a4f80e2142a69956b68b3607)，文档 **“Right-factor classes for whole-plane Hopf matching”**，其中 **“Model and prerequisites”**、**“Relaxed lifts: the sharp signed-quaternion arc threshold”** 一节的式 (5)–(7) 及式 (7) 之后的开放问题，以及 **“Exact replay and scope”**；配套 `verify.py`，特别是 `PINS` 与第一套布局的回放。这是 Experiments #4712 对应的冻结数学来源。
+- **[S]** 源代码仓库 [`the-omega-institute/trureturing-experiments`，不可变修订 `5708d75c01df4002a4f80e2142a69956b68b3607`](https://github.com/the-omega-institute/trureturing-experiments/tree/5708d75c01df4002a4f80e2142a69956b68b3607)，文档 **“Right-factor classes for whole-plane Hopf matching”**，其中 **“Model and prerequisites”**、**“Relaxed lifts: the sharp signed-quaternion arc threshold”** 一节的式 (5)–(7) 及式 (7) 之后的开放问题，以及 **“Exact replay and scope”**。配套 `verify.py`，特别是 `PINS` 与第一套布局的回放。
 - **[L]** 同一仓库，修订 `5664437eebe16c59f6914798a94287f68f7400b9`，[`experiments/omega-native-hopf-same-height/README.md` 的“The finite observation model”与“A smaller exact witness with composite tags”](https://github.com/the-omega-institute/trureturing-experiments/blob/5664437eebe16c59f6914798a94287f68f7400b9/experiments/omega-native-hopf-same-height/README.md#the-finite-observation-model)，及[其 `verify.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/5664437eebe16c59f6914798a94287f68f7400b9/experiments/omega-native-hopf-same-height/verify.py)，在 [S] 中以 `verify_same_height.py` 导入。这些文件提供第一套标签布局以及 [S] 使用的区间权重前提。
 - **[M]** 同一仓库，修订 `013bdf7af07e95b0369b610e67f7bd1b57114bf3`，[`experiments/omega-native-cap41-signed-hopf-match/hopf24-masks.json`](https://github.com/the-omega-institute/trureturing-experiments/blob/013bdf7af07e95b0369b610e67f7bd1b57114bf3/experiments/omega-native-cap41-signed-hopf-match/hopf24-masks.json)。掩码字节以及两个导入的验证器、运行时文件，均由 [S, `verify.py`, `PINS`] 以摘要固定。
-- **[K]** 带符号核：[`the-omega-institute/trureturing`，修订 `8e1644d356dc1d98fd9242d515babf316b3d4c58`，`D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean`，第 80 行起](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L80)；区间实现：[`trureturing-experiments`，修订 `c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1`，`experiments/omega-native-stationary-cap41/stationary-cap41-native.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py)，其中包括运行时常数 `M=K(0)` 与局部带符号目标公式。
+- **[K]** 带符号核：[`the-omega-institute/trureturing`，修订 `8e1644d356dc1d98fd9242d515babf316b3d4c58`，`D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean`，第 80 行起](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L80)。区间实现见[`trureturing-experiments`，修订 `c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1`，`experiments/omega-native-stationary-cap41/stationary-cap41-native.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py)，其中包括运行时常数 `M=K(0)` 与局部带符号目标公式。
