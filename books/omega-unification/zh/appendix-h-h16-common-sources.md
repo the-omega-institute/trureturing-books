@@ -430,7 +430,7 @@ $$
 
 对协变密度与一同输运的插入，在 $kU$ 处新场坐标为 $A_p c,\bar c A_q^\dagger$，其中 $A_p=p_j(kU)^\dagger\rho(k)p_i(U)$，$A_q$ 同理。代入新取系数式，测度乘 $\det A_q/\det A_p=\alpha_{ji}$。混合密度时这些是联合取系数中的相应因子。互补式换用 $r,s$。局部选行列式相等的两套拼接标架，分块取行列式，由环境规范矩阵相同知两组余循环互逆。任意标架下 (7) 实现同一抵消。
 
-对这里同一条实际轻模线，[@thm-ou-apph-native-uniform-admissible-line] 在一个与体积无关的严格小方面域上给出全格点群等变的光滑单位体积元；[完整证明](appendix-h-native-uniform-admissible-line.md) 保留完整 $R_{16}$、任意固定公共标量特征标及非平凡格点丛。它解决该域上体积元的整体存在性，不使作用或全部源分解，也不提供测度流的局域估计。该单位截面不必对裸 Kato 联络平行，因此仍须区分下列输运及回路条件。
+对这里同一条实际轻模线，[@thm-ou-apph-native-uniform-admissible-line] 在一个与体积无关的严格小方面域上给出全格点群等变的光滑单位体积元；[完整证明](appendix-h-native-uniform-admissible-line.md) 保留完整 $R_{16}$、任意固定公共标量特征标及非平凡格点丛。[定量联络比较](appendix-h-native-connection-comparison.md) 与 [@thm-ou-apph-native-absolute-current] 进一步构造仅依赖链路的单位截面，具有一致局域流系数、全部固定阶有序响应、无路径有限变动稳定性及每条规范识别回返。这一较强结果显式使用 Craig 在准确范围内的覆盖局部分析估计，不分解作用量或全部源，也不证明费米正性。单位截面不必对裸 Kato 联络平行；其流准确提供下述输运检验中的路径相位。
 
 沿任意分段光滑路径解 $\dot V=[\dot P,P]V,\ V(0)=1$。生成元斜自伴、无迹且等于 $[\dot R,R]$。微分投影关系得 $P\dot P P=0$ 和 $[[\dot P,P],P]=\dot P$，故 $V^\dagger P V=P(0)$ 且 $\det V=1$。每条回路上 $\det P$ 的返回因子为
 

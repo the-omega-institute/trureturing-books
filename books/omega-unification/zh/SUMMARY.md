@@ -323,6 +323,8 @@
     - [反射正的规范–希格斯测度与五步 Wilson 算子的统一谱隙](appendix-h-native-higgs-positive-weight.md)
   - [H.4 十六槽镜像壁与外尔轻模能否共用一套源？](appendix-h-h16-common-sources.md)
     - [原生相对行列式线的一致容许域](appendix-h-native-uniform-admissible-line.md)
+    - [原生联络与固定特征标的定量比较](appendix-h-native-connection-comparison.md)
+    - [原坐标商格上的绝对行列式流](appendix-h-native-absolute-current.md)
     - [五步外尔场在闭半格上的反射障碍](appendix-h-native-weyl-reflection-obstruction.md)
   - [H.5 十六槽镜像壁在冻结链与动力学链上能否分出独立二次因子？](appendix-h-h16-quadratic-factor.md)
   - [H.6 十六槽镜像壁上谱希格斯场的配对输运与连通响应](appendix-h-h16-spectral-higgs.md)
