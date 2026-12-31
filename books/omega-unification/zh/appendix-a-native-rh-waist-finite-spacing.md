@@ -746,3 +746,51 @@ $$
 扩展后，时差 $j=ak+b$、$0\le b<k$ 的半计数是扩展前时差 $a$ 的半计数乘 $k-b$ 与时差 $a+1$ 的半计数乘 $b$ 之和，$b=0$ 时只用首项。至时差 $363$，两段分别贡献 $294\min(j,1)$ 和 $42\min(j,7)$。跨越被截短零段的一位间正向距离，在截短前后都大于 $363$，因而截短保留这些计数。将上述循环中相邻一位之间每个零段的 $1+\min(\text{零段长度},363)$ 相加，得到两段的长度 $10922$ 与 $4289$。每段以 $363$ 个零开头，并在一位一处结束。
 
 取任意整数 $r\ge1$，将两段各取 $r$ 份依次相接，并在最后一处接缝补 $98r$ 个零。每处接缝至少有 $363$ 个零，所以已观测时差的半计数相加为 $21rM_j$，而总长度为 $21rP$。最后一处接缝形成全循环唯一最长的零段，长度为 $363+98r$。任一周期平移必须固定其起点，故最小周期就是全长。按前面的可逆回放构造取均匀相位，即得到指定失配率及节点之间的仿射插值。
+
+### 从三点奇偶读数恢复中点 {#sec-waist-clock-three-point-parity}
+
+构造出整数时钟周期后，再看固定可逆门边上的反问题。一个过边可把左、右两个四元数作用按不同次序执行。这两种次序到达同一端点，但可以经过不同的中点。已知端点字时，过边位置也已知。以下结果给出恢复中点所需的二值读数数目，并允许过边指示量的频谱有零点。[原生时钟校准与精确回放](https://github.com/the-omega-institute/trureturing-experiments/blob/61c7a4fde7f579d42394f75d6441b0f7eebce221/experiments/omega-waist-triple-period/calibrated-clock.md#recovering-ten-crossing-midpoints-with-six-pair-readings)
+
+设粗周期 $p=4\cdot3^m$，其中 $m\ge1$，过边支撑为 $S\subseteq\mathbb Z/p\mathbb Z$。每个过边有一个二值中点标签 $\ell_i$。粗位移 $a,b$ 对应奇相位的微步偏移 $(0,2a,2b)$，读数为
+
+$$
+G_a(b)=\#\{i:\ i,i+a,i+b\in S,\ \ell_i\ne\ell_{i+a}\}.
+$$
+
+在校准原生门边上，恰在前两态为不同中点时，二者的有符号 Gram 亏损为 $4/7$。在这一条件下，第三态为中点当且仅当第一态到第三态的亏损属于 $\{0,4/7\}$。因此 $G_a(b)$ 可以从同一条历史的相位分辨三点统计中直接取出。
+
+::: {.theorem #thm-ou-native-clock-three-point-parity title="循环时钟的三点奇偶恢复" status="written-proof" proof="pf-ou-native-clock-three-point-parity" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Three-point parity recovery on a cyclic clock, opening statement" request="https://github.com/the-omega-institute/trureturing-requests/issues/4481"}
+设 $S$ 中恰有两个或四个点在位移 $p/2$ 处没有伙伴。所有 $G_a(b)$ 的奇偶性决定 $S$ 上的标签，唯一自由度是同时交换两种标签。
+
+若已知每组对跖配对的两个标签不同，记配对和无伙伴点的总数为 $N$。仅根据 $S$ 就能选出 $N-1$ 个读数，其奇偶性足以恢复标签。对只返回一位的查询，少于 $N-1$ 次无法恢复每一种允许的标签赋值。原生校准最短时钟的粗周期为 $2916$，十个过边含三组对跖配对和四个无伙伴点，故六次读数恰好足够。
+:::
+
+::: {.proof #pf-ou-native-clock-three-point-parity}
+记 $q=3^m$，令 $c=1_S$，并在 $\mathbb F_2$ 中取两个候选标签的差 $e$，在 $S$ 外延拓为零。若所有奇偶读数相同，平移起点，使比较不同标签的是第二、第三个位置，便有
+
+$$
+\sum_i c(i)\bigl(e(i+a)c(i+b)+c(i+a)e(i+b)\bigr)=0
+$$
+
+对所有 $a,b$ 成立。写粗位置为 $\mathbb Z/4\mathbb Z\times\mathbb Z/q\mathbb Z$ 中的 $(j,r)$。在 $\mathbb F_2$ 上的 $q$ 次单位根分裂域中取本原根 $\zeta$，令 $C_k(U)=\sum_{j,r}c(j,r)U^j\zeta^{kr}$，同样以 $e$ 定义 $E_k$。对两个位移分别用 $(U,\zeta^k)$ 和 $(V,\zeta^l)$ 作变换。将两个平移后的点换作独立求和变量，原起点的两个负平移给出前因子，于是在 $U^4=V^4=1$ 的环中得到
+
+$$
+C_{-k-l}((UV)^{-1})\bigl(E_k(U)C_l(V)+C_k(U)E_l(V)\bigr)=0 .
+$$
+
+令 $t=U+1$、$s=V+1$，则 $t^4=s^4=0$。常数项非零的元素可逆。对跖两点的 $r$ 相同，$j$ 相差二，所以在 $C_k(1+t)$ 中，它们的常数项和一次项都抵消。
+
+**折叠后非零。** 将无对跖伙伴的点折叠到模 $q$，在 $\mathbb F_2$ 中相加。若所得指示多项式 $P$ 非零，其权重为二或四。圆分多项式 $\Phi_q(X)=1+X^{q/3}+X^{2q/3}$ 在 $\mathbb F_2$ 上不可约，因为 $2$ 模 $q$ 的阶为 $2\cdot3^{m-1}$，也就是本原根的 Frobenius 轨道长度。由 $2^2-1=3$ 起步，若 $2^{2\cdot3^{j-1}}-1$ 恰被 $3^j$ 整除，立方展开使这一指数恰增加一。配合欧拉阶上界即得所述阶。次数低于 $q$ 的 $\Phi_q$ 倍数由三个相同的系数块组成，权重是三的倍数。因此，凡 $3\nmid k$，均有 $C_k(1)=P(\zeta^k)\ne0$。以下称这种 $k$ 为本原频率。当 $l$ 与 $k+l$ 都是本原频率时，消去可逆的前因子，再置 $V=1$，得到 $E_k=\lambda_l C_k$，其中 $\lambda_l=E_l(1)/C_l(1)$。
+
+**折叠后为零。** 每个模 $q$ 的位置至多容纳两个无伙伴点，否则其中两个 $j$ 相差二。若容纳两个，二者的 $j$ 奇偶性不同。因此无伙伴点落在一个或两个模 $q$ 的位置，各有两个点。每个频率的 $C_k(1)$ 都为零，而 $C_k(1+t)$ 的一次系数是 $\zeta^{kr_1}$ 或 $\zeta^{kr_1}+\zeta^{kr_2}$。两位置不同，所以本原频率处的一次系数非零。当 $k+l$ 本原时，前因子是 $(t+s+ts)$ 乘一个可逆元，因为 $(UV)^{-1}+1=(UV)^{-1}(t+s+ts)$。约去可逆元并置 $V=1$，得 $tC_k(U)E_l(1)=0$。对每个 $l$ 都能选到使 $k$ 与 $k+l$ 都本原的 $k$，因为模三的两个非零类至多排除一个。比较 $t^2$ 系数即得 $E_l(1)=0$。
+
+用 $c_{k,i},e_{k,i}$ 表示 $C_k(1+t),E_k(1+t)$ 的 $i$ 次系数，记 $D_{ij}=e_{k,i}c_{l,j}+c_{k,i}e_{l,j}$。固定本原的 $l$ 与 $k+l$，比较约去可逆元后 $t^2s,t^3s$ 的系数，得 $D_{11}=D_{21}=0$。在后一个等式中取 $k=l$，此时 $2l$ 仍本原，所以 $e_{l,2}=\lambda_l c_{l,2}$，其中 $\lambda_l=e_{l,1}/c_{l,1}$。于是对于原来的 $k,l$ 也有 $D_{22}=0$。再比较 $t^3s^2$，得到 $D_{31}+D_{22}+D_{21}=0$，故 $D_{31}=0$。三个 $D_{i1}$ 都为零，给出 $E_k=\lambda_l C_k$。
+
+**排除平移歧义。** 在模三的同一非零类中任取 $k,l$，其和本原且 $C_k\ne0$，所以 $\lambda_l$ 在该类恒定。若某个 $3\mid k$ 的 $C_k$ 非零，用两类频率分别与它比较，就迫使两个比值相等。其余情形下，$C_k,E_k$ 在所有 $3\mid k$ 的频率同时为零。Frobenius 对 $U$ 的各项系数作平方并将频率加倍，故两个类的比值互为平方。若两者不同，就只能是 $\zeta^{q/3}$ 与 $\zeta^{-q/3}$。在两个非零类上乘这些比值，等价于在奇数阶坐标平移 $q/3$ 或 $-q/3$，同时保持模四坐标。另一方面，所有三倍频率为零，按阶数为 $q/3$ 的离散 Fourier 反演，每个固定 $j$ 的三点组 $r,r+q/3,r+2q/3$ 的指示量和为零。每个非空三点组恰有两点，因此任一上述平移都会把其中一个点移到 $S$ 外。这与 $e$ 的支撑冲突。
+
+两个比值于是相等并属于 $\mathbb F_2$。对奇数阶坐标反演，得到 $e=0$ 或 $e=c$。当对跖标签必须不同，固定一组的代表标签后，余下 $N-1$ 个自由位。每条三点计数的奇偶性是这些位的仿射线性式，其系数由 $S$ 给定。刚证得全部读数区分所有赋值，故系数行秩为 $N-1$，取一组基即可预先选定读数。$d$ 次二值查询即使自适应也至多有 $2^d$ 种输出记录，故至少需要 $N-1$ 次。对 $p=2916$，原生最短校准式给出三组对跖配对，且每组的两种中点不同，余下四个单点，故 $N=7$。固定校准端点字后，这三条关系就是相位修正对中点的全部约束。每个过边处的左右两种作用次序选择不同的中点，但具有同一端点作用。给各停驻段和各过边中点分配不同的奇素数标记。首个可执行的停驻规则在段内倒计时，随后两个由标记选定的规则按所选次序作用，再进入下一段。于是每种相容的中点赋值都为同一端点字给出合法的精确整数回返，包括模去全局交换后的全部 $2^6=64$ 种选择。[校准式与过边分类](https://github.com/the-omega-institute/trureturing-experiments/blob/61c7a4fde7f579d42394f75d6441b0f7eebce221/experiments/omega-waist-triple-period/calibrated-clock.md#recovering-ten-crossing-midpoints-with-six-pair-readings)
+:::
+
+若整个支撑都由对跖配对组成、每对标签不同，则起点 $i$ 与 $i+p/2$ 的贡献成双，所有奇偶读数都为零。六个无伙伴点也可能发生歧义。例如在 $p=12$ 时取 $S=\{0,1,4,5,8,9\}$，全零赋值与仅标记 $0,4$ 的赋值给出相同奇偶读数。这里 $c$ 具有周期四，上述求和式中在带有 $e$ 的位置换元后，另两个因子对位置增加四不变，所以这两处标记相消。[固定书面原证](https://github.com/the-omega-institute/trureturing-experiments/blob/0ddf1133857fb42e88d2b44e683b33b8ed30aa67/experiments/omega-waist-triple-period/midpoint-parity-proof.md)
+
+每次读取的是一个精确相位计数的奇偶性，采集时需覆盖整周期的奇起点。一次查询内部的最大时差另有约束。将三个周期位置沿最大间隙切开，保留被测试的配对和第三点的角色，任意一个查询所跨的时差至多为 $4p/3$ 个微步。对固定支撑，按时差从小到大加入独立方程，第一次达到满秩的时差就是奇偶解码的最短跨度。端点相同且完整二点统计相同的反例族说明，三点读取保留了端点作用与二点统计丢失的半步次序信息。[精确选行与回放](https://github.com/the-omega-institute/trureturing-experiments/blob/3c899c4c84c5f3601cd9425d8778b0b67a1332d8/experiments/omega-waist-triple-period/midpoint-budget.md#span-of-the-six-count-decoder) · [同二点律的反例族](https://github.com/the-omega-institute/trureturing-experiments/blob/2fc930e4fec8409fa8a051f2e945d899ca34bc0f/experiments/omega-waist-triple-period/midpoint-span.md)
