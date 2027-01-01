@@ -381,6 +381,28 @@ After E.8.2.3 the ledger still lists three items as plain inputs: the central co
 
 The algebras below are finite direct sums $\mathcal{A}=M_{n_1}(F_1)\oplus\cdots\oplus M_{n_m}(F_m)$ with $F_k\in\{\mathbb{R},\mathbb{C},\mathbb{H}\}$, $n_k\ge1$, and blockwise conjugate transpose as involution. Write $\operatorname{Sa}(\mathcal{A})=\{a:a^*=a\}$ (similarity parts), $\operatorname{Skew}(\mathcal{A})=\{a:a^*=-a\}$ (difference parts) and $U(\mathcal{A})=\{u:u^*u=uu^*=\mathbf{1}\}$ (fair elements). The splitting $a=\frac12(a+a^*)+\frac12(a-a^*)$ is the $S$ and $A$ of E.8.1.1.
 
+<a id="appe-one-clock-by-count"></a>
+
+Let the common gate group $S^3$ act continuously by $*$-automorphisms on a layer whose self-adjoint readings transform as $1\oplus3$. The classification of finite-dimensional real $C^*$-algebras gives three possibilities with four self-adjoint dimensions. There can be one $M_2(\mathbb C)$ block, one $M_2(\mathbb R)$ block and a block with one self-adjoint dimension, or four blocks with one self-adjoint dimension each. The connected group acts within each block. The one-dimensional self-adjoint part is fixed by its unit, and the connected automorphism group of $M_2(\mathbb R)$ is a circle, so a continuous homomorphism from $S^3$ acts trivially there. The layer is therefore $M_2(\mathbb C)$ with the nontrivial action given by spin-$1/2$ conjugation. [Finite-dimensional real classification, Kuzma and Singla, §2](https://arxiv.org/html/2407.21582v1#S2)
+
+Suppose $L\ge1$ unital layer algebras commute pairwise and generate $\mathcal A$. Multiplication maps their real tensor product onto $\mathcal A$. Write $i_j$ for the central imaginary unit in layer $j$. For each sign choice $\epsilon_2,\ldots,\epsilon_L\in\{-1,1\}$, the self-adjoint central projection $\prod_{j=2}^L(1-\epsilon_j i_1 i_j)/2$ selects the block where $i_j=\epsilon_j i_1$. Each block is $M_{2^L}(\mathbb C)$, and the quotient can only discard whole blocks. With $k$ blocks left there are $k4^L$ self-adjoint dimensions. The Pauli strings form a self-adjoint basis in each block, and there are $4^L$ layer products, so the products span the whole self-adjoint part precisely when $k=1$. The starting algebra allows several blocks and the count determines how many survive. [Parameter count for a single block](appendix-e-s08-s02-born-dynamics-ensembles.md#rem-appe-tomography-count)
+
+The three-layer reading representation $(1\oplus3)^{\otimes3}$ alone allows four algebras. Let $\chi$ be the complex character of the representation implementing the common gates on a block. The self-adjoint characters for real, complex and quaternionic blocks are respectively the symmetric square, $\chi^2$, and the exterior square. The target has multiplicities $(5,9,5,1)$ for spins $0,1,2,3$. The self-adjoint dimension of a block is at most 64, giving maximum matrix sizes $10,8,5$ in the three cases. The highest spin is at most $3/2$. A higher spin produces a spin above 3 in the real or complex square. In a quaternionic block the exterior square contains spin $2j-1$ for highest half-integer spin $j$, and spin $2j$ for highest integer spin $j$ because that spin has even multiplicity. Enumerate these bounded multiplicities, with even multiplicity for half-integer spins in a real representation and for integer spins in a quaternionic representation. Exact enumeration gives four sums of self-adjoint characters that match the target.
+
+$$
+\begin{gathered}
+M_8(\mathbb C),\\
+M_6(\mathbb C)\oplus M_3(\mathbb H)\oplus M_3(\mathbb C)\oplus M_2(\mathbb C),\\
+M_6(\mathbb C)\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)\oplus M_4(\mathbb R),\\
+M_4(\mathbb C)\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)\oplus
+M_3(\mathbb H)\oplus M_3(\mathbb H).
+\end{gathered}
+$$
+
+Now require the parent-model points to commute with the common gates, with reading $\tfrac12(1+\langle x,y\rangle)$ in each central component. Each of the three multiblock candidates has an $M_3(\mathbb C)$ block with irreducible spin-1 action. The unitaries commuting with the gates there are unit scalars, and their normalized trace pairing never vanishes. The parent model gives zero for antipodal points. On $M_8(\mathbb C)$ the gate representation is $[3/2]\oplus2[1/2]$. The points can be $I_4\oplus(I_2\otimes x)$, where $x$ is a unit quaternion represented by a complex two-by-two matrix, and the normalized trace gives the required reading.
+
+Retaining both sign blocks for two factors gives $M_4(\mathbb C)\oplus M_4(\mathbb C)$ with 32 self-adjoint readings. The central element $i_1 i_2$ reads out the relative orientation. The swapped involution on $\mathbb H\oplus\mathbb H$ tests positivity. With $(a,b)^*=(\bar b,\bar a)$, the self-adjoint elements $(a,\bar a)$ transform as $1\oplus3$ under simultaneous conjugation, but $(a,0)^*(a,0)=0$. The parent-model readings alone can also be realized in $M_2(\mathbb H)$, with common gates $\operatorname{diag}(u,1)$ and points $\operatorname{diag}(1,x)$. These points span the commuting algebra $\mathbb R\oplus\mathbb H$ over the reals, and the normalized real trace gives the same reading, with six self-adjoint dimensions in the full algebra.
+
 ::: {.remark #rem-appe-agreement-difference-count title="Dimensions of Similarity and Difference Parts: In a Single Matrix Algebra They Are Equal Only in the Complex Case (Manual Derivation)"}
 **Manual derivation.** Let $d=\dim_{\mathbb{R}}F\in\{1,2,4\}$. In $M_n(F)$ the diagonal entries of a self-adjoint matrix are real, those of a skew-adjoint matrix are purely imaginary ($d-1$ parameters each), and each pair $i<j$ carries one free entry of $F$ in both cases. Hence
 
