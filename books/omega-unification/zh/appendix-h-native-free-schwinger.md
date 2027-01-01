@@ -1,8 +1,8 @@
-# 原始自由投影本征场的共同度量 Schwinger 极限 {#sec-ou-apph-native-free-schwinger}
+# 原生自由投影场的共同度量 Schwinger 极限 {#sec-ou-apph-native-free-schwinger}
 
 在恒等链、质量 $139/40$ 下，不改动的有序五步理论在全部十六个内部槽中都有三个相互独立的无质量 Weyl 场的标度极限，沿用原始单纯形度量和同一个时间反射。本节证明所有固定次数联合涂抹 Schwinger 函数收敛，并证明整个极限多项式代数上的反射正性，包括两类场、奇数扇区和内部收缩。连续统断言限于无限体积 Fourier 端点。下文完整保留原始有限体积源律、行列式线定向和零模约定；不声称任意短周期商都有趋向 $\mathbb R^4$ 的极限。
 
-本征中心及其导数来自既有的[第 7.2 节](ch07-s02-lattice-weyl-and-taste-matching.md)及本征族指标工作。源约定沿用 [H.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-null)。Gaussian 外幂正性是已有数学。第 7 节具体说明各来源的贡献，不主张这些组成部分具有新颖性。
+原生中心及其导数来自既有的[第 7.2 节](ch07-s02-lattice-weyl-and-taste-matching.md)及原生族指标工作。源约定沿用 [H.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-null)。Gaussian 外幂正性是已有数学。第 7 节具体说明各来源的贡献，不主张这些组成部分具有新颖性。
 
 ## 1. 数据与精确的定理
 
@@ -252,7 +252,7 @@ $$
        \frac{-i\gamma(p)}{|p|^2}Q\quad(p\ne0).
  \tag{22}
 $$
-测度变为 $d^4k=da^4d^4p$。因而本征两点场的振幅为 $da^3R_r$；(7) 中两个正因子
+测度变为 $d^4k=da^4d^4p$。因而原生两点场的振幅为 $da^3R_r$；(7) 中两个正因子
 $\lambda_r$ 和 $a^{-3/2}$ 将其消去。这是由留数确定的场归一化，不是物理单位或耦合的预言。
 
 定理中的法向在几何上为
@@ -326,7 +326,7 @@ $$
 与全部轻中心分离的载波，或在它们附近为零的固定光滑读出，由相同估计具有为零的标度极限矩。
 因此原调制源等于其读出加上已证为零的余项，而不是在新理论中的插入。
 
-式 (18) 还直接控制接触项。$Q$ 列的本征协方差为 $Q\delta_{nm}/2$，其同味涂抹配对为
+式 (18) 还直接控制接触项。$Q$ 列的原生协方差为 $Q\delta_{nm}/2$，其同味涂抹配对为
 $$
  \frac{\lambda_r^2a^{-3}v_a^2}{2}
        \sum_n f(aAn)Qh(aAn)
@@ -496,9 +496,9 @@ $$
 
 ## 7. 来源贡献、适用条件与范围
 
-下面列出所用的确切来源及其作用。上面的证明包含实际收敛及 Gaussian 混合代数所需的依赖，不要求文献提供未陈述的本征收敛定理。
+下面列出所用的确切来源及其作用。上面的证明包含实际收敛及 Gaussian 混合代数所需的依赖，不要求文献提供未陈述的原生收敛定理。
 
-1. Auric 与 Lexa，《Omega Unification》，[修订版中的第 7.2 节](https://github.com/the-omega-institute/trureturing-books/blob/2778dd839d35ba5756f5aec8d969f47bf1c080d4/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md)，§7.2.2 及其自由 jet／味讨论：给出既有三物种窗口，并区分本征自由数据与经过修改的有限程匹配构造。这里不使用任何修改后的构造。
+1. Auric 与 Lexa，《Omega Unification》，[修订版中的第 7.2 节](https://github.com/the-omega-institute/trureturing-books/blob/2778dd839d35ba5756f5aec8d969f47bf1c080d4/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md)，§7.2.2 及其自由 jet／味讨论：给出既有三物种窗口，并区分原生自由数据与经过修改的有限程匹配构造。这里不使用任何修改后的构造。
 
 2. 同书[该修订版的 H.4.1–2 与 H.4.5](https://github.com/the-omega-institute/trureturing-books/blob/2778dd839d35ba5756f5aec8d969f47bf1c080d4/books/omega-unification/en/appendix-h-h16-common-sources.md)：给出全源符号、实际 $P,Q$、零模饱和、完整 $R_{16}$ 及线 $\det Q\otimes(\det P)^*$。式 (13)–(18) 保留并核对其精确自由特化。
 
@@ -512,9 +512,9 @@ $$
 
 7. Carl Handrack 与 Manfred Salmhofer，[*Reflection positivity in free fermionic theories*，DOI 10.1007/s11005-026-02191-4](https://doi.org/10.1007/s11005-026-02191-4)，§§2、5 及附录 A：给出从协方差到 Gaussian 外幂的已有论证，以及对内部收缩的 Wick 排序处理。其有理分类假定 $i\mathbb R$ 上无极点，§2 的基本协方差有正质量，故不把无质量极点 $1/z$ 说成该分类的直接实例。这里沿用 §5 的机制，(34)–(36) 按其附录 A 的有限 Wick 排序思路，显式证明两类场和内部收缩所需的版本；连续性条件在第 4 节证明。
 
-8. Yoshio Kikukawa 与 Kouta Usui，[*Reflection Positivity of Free Overlap Fermions*，arXiv:1005.3751v3](https://arxiv.org/html/1005.3751v3)，§§II–IV：使用标准四方向 Wilson 核、$0<m\le1$、归一化 $D=(1+X/\sqrt{X^*X})/2$、时间反周期的偶数矩形格及所规定的反射和 Weyl 读出。这些条件不同于这里的本征质量、几何、归一化及完整投影代数，不为 (4) 援用该定理。其作用量符号差异通过 (32) 直接匹配。
+8. Yoshio Kikukawa 与 Kouta Usui，[*Reflection Positivity of Free Overlap Fermions*，arXiv:1005.3751v3](https://arxiv.org/html/1005.3751v3)，§§II–IV：使用标准四方向 Wilson 核、$0<m\le1$、归一化 $D=(1+X/\sqrt{X^*X})/2$、时间反周期的偶数矩形格及所规定的反射和 Weyl 读出。这些条件不同于这里的原生质量、几何、归一化及完整投影代数，不为 (4) 援用该定理。其作用量符号差异通过 (32) 直接匹配。
 
-9. Zhiyao Lu 与 Shu-Heng Shao，[*On reflection positivity of lattice chiral fermions*，arXiv:2611.20084v1](https://arxiv.org/html/2611.20084v1)，引言及 §3.2：给出标准有限格距 overlap-Weyl 障碍，包括无限 Brillouin 表述及限制可观测量的注意事项。其引言明确未排除连续极限中涌现正性。本征[有限反射障碍来源](https://github.com/the-omega-institute/trureturing-books/blob/2778dd839d35ba5756f5aec8d969f47bf1c080d4/books/omega-unification/en/appendix-h-native-weyl-reflection-obstruction.md)，§§1–2、5–6，保留有限盒／共享层及连续全场的假设。两者都不被当作连续统反例；这里不要求也不声称有有限格距的正性提升。
+9. Zhiyao Lu 与 Shu-Heng Shao，[*On reflection positivity of lattice chiral fermions*，arXiv:2611.20084v1](https://arxiv.org/html/2611.20084v1)，引言及 §3.2：给出标准有限格距 overlap-Weyl 障碍，包括无限 Brillouin 表述及限制可观测量的注意事项。其引言明确未排除连续极限中涌现正性。原生[有限反射障碍来源](https://github.com/the-omega-institute/trureturing-books/blob/2778dd839d35ba5756f5aec8d969f47bf1c080d4/books/omega-unification/en/appendix-h-native-weyl-reflection-obstruction.md)，§§1–2、5–6，保留有限盒／共享层及连续全场的假设。两者都不被当作连续统反例；这里不要求也不声称有有限格距的正性提升。
 
 这是 Fourier 端点上的自由恒等链定理。它不提供相互作用连续统测度、镜像解耦或物理世代选择。
 Q1 仍需共同作用量、规范／重阈值、绝对单位及 Higgs 层级；Q2 仍需恰好三个相互作用手征代，以及具有镜像解耦、正性、局域、规范不变且无倍增子的连续统测度。
