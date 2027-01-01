@@ -194,6 +194,7 @@
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
     - [Reflection Quotients and Proper Time of the Arc Body](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
+    - [Equal-Time Arc-Body Holonomy with Identical Three-Circuit Laws](appendix-g-actual-holonomy-phase-relations.md)
     - [Oriented Right-Angle Diagonals on the Arc Body](appendix-g-oriented-right-angle-diagonals.md)
     - [Observer Invariance for Common-Clock Tangent Returns](appendix-a-common-clock-two-axis-observation.md)
       - [Directional Information at the Calibrated Zero Cutoffs](appendix-a-common-clock-cutoff-information.md)
