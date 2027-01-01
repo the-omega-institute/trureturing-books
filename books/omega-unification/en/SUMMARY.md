@@ -198,6 +198,7 @@
     - [Observer Invariance for Common-Clock Tangent Returns](appendix-a-common-clock-two-axis-observation.md)
       - [Directional Information at the Calibrated Zero Cutoffs](appendix-a-common-clock-cutoff-information.md)
       - [Recorded Frames and Common-Clock Equivalence](appendix-a-common-clock-frame-records.md)
+    - [One and Two Right Turns under a Common Clairaut Clock](appendix-g-clairaut-clock-right-turns.md)
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md)
         - [The exact lowest-guard Cayley profile](appendix-a-native-cayley-low-guard-profile.md)
