@@ -408,6 +408,8 @@
 - [附录 G 稳定子多面体之外：马约拉纳编码、克利福德魔性与转向](appendix-g.md)
 - [附录 H 有限视界观察者、预测深度、螺线管记忆与历史账本](appendix-h.md)
 - [附录 I 量子信息散度、逆测试可达性、子熵与近似恢复对偶](appendix-i.md)
+  - [I.18 旋转 Petz 恢复阈值与平衡 Fock 衰减器优势化障碍](appendix-i-s18-twirled-petz-and-fock-attenuator.md)
+  - [I.19 随机匹配谱隙、有限射流可观测量泄漏与 Bogoliubov 块谱界](appendix-i-s19-spectral-gaps-and-finite-jet-bounds.md)
 - [附录 J 有限环境退相干历史实现与饱和障碍](appendix-j.md)
   - [J.1 有限环境的历史实现与饱和障碍](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 独立选胞的整条历史与副本预算](appendix-j-s02-klein64-path-sampling.md)

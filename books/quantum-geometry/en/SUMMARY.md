@@ -408,6 +408,8 @@
 - [Appendix G Beyond the Stabilizer Polytope: Majorana Codes, Clifford Magic, and Steering](appendix-g.md)
 - [Appendix H Finite-Horizon Observers, Prediction Depth, Solenoid Memory, and History Ledgers](appendix-h.md)
 - [Appendix I Quantum Information Divergences, Reverse-Test Attainment, Subentropy, and Approximate Recovery Duality](appendix-i.md)
+  - [I.18 Twirled-Petz Recovery Thresholds and Balanced Fock Attenuator Majorization](appendix-i-s18-twirled-petz-and-fock-attenuator.md)
+  - [I.19 Random-Matching Spectral Gaps, Finite-Jet Observable Leakage, and Bogoliubov Block Spectra](appendix-i-s19-spectral-gaps-and-finite-jet-bounds.md)
 - [Appendix J Finite-Environment Decoherence Histories and Saturation Obstructions](appendix-j.md)
   - [J.1 Finite-environment histories and saturation obstructions](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 Independent cell draws over an infinite history](appendix-j-s02-klein64-path-sampling.md)
