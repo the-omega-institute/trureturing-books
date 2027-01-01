@@ -255,6 +255,7 @@
       - [原生两段词读数与轴向边界](appendix-a-native-rh-two-letter-readouts.md)
       - [钟容差与 Spin 匹配](appendix-a-native-rh-clock-tolerances.md)
       - [原生两段词读数的地址与长度过渡](appendix-a-native-rh-two-letter-readout-transitions.md)
+    - [Clairaut 同钟输运的精度与可观测代价](appendix-g-clairaut-observed-cost.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
