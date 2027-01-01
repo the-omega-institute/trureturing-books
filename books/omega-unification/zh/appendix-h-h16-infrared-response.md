@@ -375,14 +375,33 @@ Q_x=N_{d^c,x}+N_{e^c,x}-N_{u^c,x}-N_{\nu^c,x}.
 \tag{29}
 $$
 
-每个 $N_{R,x}$ 对物种 $R$ 的两种自旋占据求和。由于 (3) 的净荷为 $-3+3+1-1=0$，此荷与 $H_{16,x}$ 对易，也与所有保持物种的物理跳跃对易。它湮灭 $\omega_0$，且 $\|Q_x\|=8$。上夸克／中微子配对产生的荷为 $-1$，下夸克／电子配对产生的荷为 $+1$；(4) 第一希格斯列的共轭在这里不可缺少。因此
+每个 $N_{R,x}$ 对物种 $R$ 的两种自旋占据求和。按 (3) 的槽次序，各物种的单模式荷为 $(q_Q,q_{u^c},q_{d^c},q_L,q_{e^c},q_{\nu^c})=(0,-1,1,0,1,-1)$。每个 $A_x$ 单项式的净荷为 $-3+3+1-1=0$，故 $[Q_x,H_{16,x}]=0$。(14) 的空态、每槽一粒子态及全满态均有荷零，故 $Q_x\omega_0=0$；八个正荷模式与八个负荷模式还给出 $\|Q_x\|=8$。
+
+保持物种的物理跳跃一般不与单个 $Q_x$ 对易。令 $T_{xy,r}=c_{x,r}^\dagger L_r(U_{xy})c_{y,r}$，其中对物种 $r$ 的全部内部指标及两种自旋求和。由 $[Q_z,c_{x,r,i}^\dagger]=q_r\delta_{zx}c_{x,r,i}^\dagger$ 及相应的湮灭关系，逐项得到
+
+$$
+[Q_z,T_{xy,r}]=q_r(\delta_{zx}-\delta_{zy})T_{xy,r},
+\qquad Q=\sum_z Q_z,\qquad [Q,T_{xy,r}]=0.
+\tag{29a}
+$$
+
+因此，与所有物理跳跃及零源 Hamilton 算子 $H[U,0]$ 对易的是总荷 $Q$；局部荷 $Q_x$ 则生成格点协变变换及空间端点扭转。上夸克／中微子配对产生的荷为 $-1$，下夸克／电子配对产生的荷为 $+1$；(4) 第一希格斯列的共轭在这里不可缺少。对产生项及其伴随分别应用这些荷，得到
 
 $$
 O_x(e^{i\theta}\phi)=e^{i\theta Q_x}O_x(\phi)e^{-i\theta Q_x}.
 \tag{30}
 $$
 
-对单频源 $\phi_x(\tau)=s n e^{i(p\cdot x+\omega\tau)}$，其中 $n$ 是固定单位弱列，施加此精确格点标架变换后，源成为常量。跳跃获得端点相位 $e^{\pm iq_i p_j}$，$q_i\in\{0,1,-1\}$，欧氏生成元增加 $i\omega\sum_xQ_x$。当 $\omega\beta\in2\pi\mathbb Z$ 时，迹闭合不变，故首先在 Matsubara 频率证明恒等式。固定盒上，下文的孤立本征值及实部谱隙给出基态极限；趋于任意小实频率的 Matsubara 频率序列给出其连续值，恒等式再作全纯延拓。二次系数正是 (8)；在预解算子中插入荷为 $\pm1$ 的谱投影也可直接看出这一点。
+对单频源 $\phi_x(\tau)=s n e^{i(p\cdot x+\omega\tau)}$，其中 $n$ 是固定单位弱列，令 $\theta_x=p\cdot x+\omega\tau$，$\mathcal U_\theta=\exp(i\sum_x\theta_xQ_x)$。在欧氏演化中写 $\psi=\mathcal U_\theta\widetilde\psi$；(30) 使变换后的源成为常量，而 (29a) 给出
+
+$$
+\mathcal U_\theta^{-1}T_{xy,r}\mathcal U_\theta
+ =e^{iq_r(\theta_y-\theta_x)}T_{xy,r},\qquad
+\mathcal U_\theta^{-1}\partial_\tau\mathcal U_\theta=i\omega Q.
+\tag{30a}
+$$
+
+因此，对 $y=x+\hat j$，有向跳跃及其逆跳跃分别获得 $e^{iq_r p_j}$ 与 $e^{-iq_r p_j}$，欧氏生成元增加 $i\omega Q$。这是局部端点变换的结果。由于各 $Q_x$ 的谱为整数，当 $\omega\beta\in2\pi\mathbb Z$ 时 $\mathcal U_\theta(\beta)=\mathcal U_\theta(0)$，循环迹闭合不变，故首先在 Matsubara 频率证明恒等式。固定盒上，下文的孤立本征值及实部谱隙给出基态极限；趋于任意小实频率的 Matsubara 频率序列给出其连续值，恒等式再作全纯延拓。二次系数正是 (8)；在预解算子中插入荷为 $\pm1$ 的谱投影也可直接看出这一点。
 
 这里的 $Q$ 只是原源迹的精确检验手段，不增加相互作用、物理规范场或改变 Hamilton 算子。复动量与复频率仅用于 Cauchy 界。
 

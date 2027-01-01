@@ -375,14 +375,33 @@ Q_x=N_{d^c,x}+N_{e^c,x}-N_{u^c,x}-N_{\nu^c,x}.
 \tag{29}
 $$
 
-Here each $N_{R,x}$ sums the occupancies of both spins in species $R$. The charge commutes with $H_{16,x}$, because (3) has net charge $-3+3+1-1=0$, and with all species-preserving physical hoppings. It annihilates $\omega_0$, and $\|Q_x\|=8$. Up/neutrino pair creation has charge $-1$, and down/electron pair creation has charge $+1$. The conjugation of the first Higgs column in (4) is essential here. Hence
+Here each $N_{R,x}$ sums the occupancies of both spins in species $R$. In the slot order of (3), the single-mode species charges are $(q_Q,q_{u^c},q_{d^c},q_L,q_{e^c},q_{\nu^c})=(0,-1,1,0,1,-1)$. Every monomial of $A_x$ has net charge $-3+3+1-1=0$, so $[Q_x,H_{16,x}]=0$. The empty, one-per-slot, and filled components of (14) all have charge zero, giving $Q_x\omega_0=0$; the eight positive-charge and eight negative-charge modes also give $\|Q_x\|=8$.
+
+A species-preserving physical hop need not commute with an individual $Q_x$. Put $T_{xy,r}=c_{x,r}^\dagger L_r(U_{xy})c_{y,r}$, summing all internal indices and both spins of species $r$. The identities $[Q_z,c_{x,r,i}^\dagger]=q_r\delta_{zx}c_{x,r,i}^\dagger$ and their annihilation counterparts give, term by term,
+
+$$
+[Q_z,T_{xy,r}]=q_r(\delta_{zx}-\delta_{zy})T_{xy,r},
+\qquad Q=\sum_z Q_z,\qquad [Q,T_{xy,r}]=0.
+\tag{29a}
+$$
+
+Thus the summed charge $Q$ commutes with every physical hopping and with the zero-source Hamiltonian $H[U,0]$. The local charges $Q_x$ generate onsite covariance and spatial endpoint twists. Up/neutrino pair creation has charge $-1$, and down/electron pair creation has charge $+1$. The conjugation of the first Higgs column in (4) is essential here. Applying these charges to the creation terms and their adjoints gives
 
 $$
 O_x(e^{i\theta}\phi)=e^{i\theta Q_x}O_x(\phi)e^{-i\theta Q_x}.
 \tag{30}
 $$
 
-For a monochromatic source $\phi_x(\tau)=s n e^{i(p\cdot x+\omega\tau)}$, with a fixed unit weak column $n$, apply this exact onsite frame change. The source becomes constant. The hopping has endpoint phases $e^{\pm iq_i p_j}$, $q_i\in\{0,1,-1\}$, and the Euclidean generator acquires $i\omega\sum_xQ_x$. Its trace closure is unchanged when $\omega\beta\in2\pi\mathbb Z$. This proves the identity first at Matsubara frequencies. At a fixed box, the isolated eigenvalue and the gap in real part below give the ground-state limit; sequences of Matsubara frequencies tending to any real small frequency give its continuous value. The identity then extends holomorphically. The quadratic coefficients are precisely (8), as is also seen by inserting the charge-$\pm1$ spectral projections in the resolvent.
+For a monochromatic source $\phi_x(\tau)=s n e^{i(p\cdot x+\omega\tau)}$, with a fixed unit weak column $n$, put $\theta_x=p\cdot x+\omega\tau$ and $\mathcal U_\theta=\exp(i\sum_x\theta_xQ_x)$. Write $\psi=\mathcal U_\theta\widetilde\psi$ in the Euclidean evolution. Equation (30) makes the transformed source constant, while (29a) gives
+
+$$
+\mathcal U_\theta^{-1}T_{xy,r}\mathcal U_\theta
+ =e^{iq_r(\theta_y-\theta_x)}T_{xy,r},\qquad
+\mathcal U_\theta^{-1}\partial_\tau\mathcal U_\theta=i\omega Q.
+\tag{30a}
+$$
+
+Consequently, for $y=x+\hat j$, the directed hop and its reverse acquire $e^{iq_r p_j}$ and $e^{-iq_r p_j}$, respectively, and the Euclidean generator acquires $i\omega Q$. This follows from the local endpoint transformation. Each $Q_x$ has integer spectrum, so $\mathcal U_\theta(\beta)=\mathcal U_\theta(0)$ when $\omega\beta\in2\pi\mathbb Z$; cyclic trace closure is unchanged. This proves the identity first at Matsubara frequencies. At a fixed box, the isolated eigenvalue and the gap in real part below give the ground-state limit; sequences of Matsubara frequencies tending to any real small frequency give its continuous value. The identity then extends holomorphically. The quadratic coefficients are precisely (8), as is also seen by inserting the charge-$\pm1$ spectral projections in the resolvent.
 
 This use of $Q$ is an exact verification device for the original source trace. It is not an added interaction, a new physical gauge field, or a changed Hamiltonian. A complex momentum or frequency is used solely for Cauchy bounds.
 

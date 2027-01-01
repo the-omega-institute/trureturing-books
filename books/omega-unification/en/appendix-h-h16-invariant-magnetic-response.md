@@ -85,7 +85,7 @@ $$
 The subscript $a$ distinguishes differentiation probes; after $\lambda=0$ the Hamiltonian and its vacuum are identical for the two channels. At fixed box, (7) is obtained from the **ordinary physical trace** $\operatorname{Tr}_{P_G\mathcal H}e^{-\beta H_a}$ by first taking $\beta\to\infty$. No parity insertion is used.
 
 ::: {.theorem #thm-ou-apph-h16-invariant-magnetic-response title="Invariant-pair magnetic susceptibility" status="written-proof" proof="pf-ou-apph-h16-invariant-magnetic-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Invariant-pair magnetic response on the sixteen-slot wall, sections 1-7, equations (1)-(45)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4753"}
-For the law (1)–(6) at the fixed inputs (4), with the probe (12) defined below, the ground branch, energy density, and the derivatives in (7) exist on every such box for $|t|,|b|,|\lambda|\le\rho$. They have bulk limits on rectangular exhaustions with all three side lengths tending to infinity. The limits are holomorphic on the interior of that polydisk. For real $|t|\le2^{-20}\Delta$, set $v=|t|/\rho$. Then
+For the law (1)–(6) at the fixed inputs (4), with the probe (12) defined below, every such finite box has a simple gapped physical ground state for real $|t|,|b|,|\lambda|\le\rho$. Its energy $E_a^\Lambda$, rank-one Riesz projection, and eigenvector with vacuum component one extend holomorphically to a neighborhood of the complex polydisk. The normalized vector is real analytic on real parameters. On rectangular exhaustions with all three side lengths tending to infinity, the energy densities $e_a^\Lambda=E_a^\Lambda/n$ and the finite scalar derivatives in (7) have finite bulk limits, with locally uniform convergence on the interior of the polydisk and holomorphic limits. For real parameters, the ground expectations of every fixed bounded local observable also converge. They define a state on the norm closure of the local observable algebra, with pointwise (weak-*) convergence on observables. The holomorphic bulk energy assertion concerns densities and their scalar derivatives; it asserts neither a finite total-energy limit nor a norm-holomorphic infinite-volume vector. For real $|t|\le2^{-20}\Delta$, set $v=|t|/\rho$. Then
 
 $$
 \begin{split}
@@ -467,7 +467,7 @@ $$
 \tag{40}
 $$
 
-For real parameters the original operator is self-adjoint, so this is its actual ground gap. Its ground vector $e^C\Omega$ has vacuum component one. Gauge transformations and parity commute with the Hamiltonian and fix $\Omega$. Uniqueness and this component force the vector to be Gauss invariant and even. Hence its energy is **exactly** the physical energy, also when the boundary is gauged. The comparison did not project the link-matter factors before the perturbation calculation.
+For real parameters the original operator is self-adjoint, so this is its actual ground gap. Its ground vector $e^C\Omega$ has vacuum component one. Gauge transformations and parity commute with the Hamiltonian and fix $\Omega$. Uniqueness and this component force the vector to be Gauss invariant and even. Hence its energy is **exactly** the physical energy, also when the boundary is gauged. The comparison did not project the link-matter factors before the perturbation calculation. At fixed box the graph-norm convergence in (36) and the finite polynomial $e^C$ give the holomorphic continuation of this eigenvector. Integrating the resolvent over a small contour enclosing the simple eigenvalue gives the holomorphic rank-one Riesz projection. Dividing the vector by its norm on real parameters gives a real analytic normalized ground state.
 
 The scalar vacuum value in (38) obeys, from the incident count,
 
@@ -476,7 +476,7 @@ $$
 \tag{41}
 $$
 
-Thus $|e_a^\Lambda+2|<\Delta$ uniformly on the complex polydisk. The strict margins in (37) persist in a neighborhood of its closure, which justifies using $\rho$ in the Cauchy bounds.
+Here $E_a^\Lambda=-2n+\alpha_\Lambda$, so $|e_a^\Lambda+2|<\Delta$ uniformly on the complex polydisk. In particular the total energy at the origin is $-2n$; the bounded quantity used for the bulk limit is the per-cell energy, not the total eigenvalue. The strict margins in (34), (37), and (40) allow an auxiliary polydisk of slightly larger radius than $\rho$, independent of the box, where (41) still holds. This justifies using $\rho$ in the Cauchy bounds and also covers convergence on the original closed polydisk, without changing the stated physical parameter domain.
 
 ## 6. Ground traces, bulk limits, and the error bound
 
@@ -488,11 +488,57 @@ $$
 \tag{42}
 $$
 
-The same holds after the finite parameter derivatives used here. One way to see the derivative claim without interchanging a thermodynamic trace is to isolate the locally holomorphic Riesz eigenvalue at a fixed box. For real parameters near the differentiation point, the complementary heat trace and its finitely many Duhamel derivatives are bounded by a fixed positive-time heat trace times a polynomial in $\beta$ and an exponentially decaying factor from (40). The bounded perturbation derivatives cost finite box-dependent norms, which are harmless as $\beta\to\infty$ first. Equivalently Cauchy differentiation of this isolated branch gives the same ground derivatives. No assertion of a uniform-in-volume thermal limit is needed.
+To prove (42) with parameter derivatives, first extract the ground exponential. All traces in this argument are on the fixed physical space. Write $z=(\lambda,b,t)$, $E(z)=E_a^\Lambda(z)$, let $P(z)$ be the rank-one Riesz projection above, and put $D(z)=H_a(z)-E(z)$. Define the complement relative to the ground contribution by
+
+$$
+\begin{split}
+Z_\beta(z)&=\operatorname{Tr}_{\rm phys}e^{-\beta H_a(z)},\\
+r_\beta(z)&=e^{\beta E(z)}Z_\beta(z)-1
+ =\operatorname{Tr}_{\rm phys}[(1-P(z))e^{-\beta D(z)}],\\
+-\frac{\log Z_\beta(z)}{\beta n}
+ &=\frac{E(z)}n-\frac{\log(1+r_\beta(z))}{\beta n}.
+\end{split}
+\tag{42a}
+$$
+
+The last logarithm is the analytic branch near $r_\beta=0$; on real parameters, $\log Z_\beta=-\beta E+\log(1+r_\beta)$ is the real logarithm of the ordinary positive trace. Fix any admitted real point $z_0$ and put $G=61\Delta/64$. By (40), $D(z_0)$ is at least $G$ on $1-P(z_0)$. Use the auxiliary operator on the same domain
+
+$$
+\mathcal A(z)=D(z)+GP(z),\qquad
+\mathcal A_0=\mathcal A(z_0)\ge G I,\qquad
+\mathcal B(z)=\mathcal A(z)-\mathcal A_0.
+$$
+
+The difference $H_a(z)-H_a(z_0)$ is bounded and $E,P$ are holomorphic, so a closed complex polydisk $U$ around $z_0$ can be chosen with $\|\mathcal B(z)\|\le G/2$. The strict margins above allow this local choice even at a boundary point of the original parameter domain. This is an auxiliary neighborhood at a fixed box. The positive self-adjoint operator $\mathcal A_0$ has a trace-class heat operator at every positive time: $D(z_0)$ already has this property, and $GP(z_0)$ changes just one eigenvalue. For any fixed $s>0$, use the ordered heat-operator Duhamel expansion in the bounded perturbation $\mathcal B$. At order $m$ the heat intervals $s_j\ge0$ sum to $s$. Give the $j$th heat factor Schatten exponent $p_j=s/s_j$, with infinity at $s_j=0$. Their reciprocal exponents sum to one, and their norms are $(\operatorname{Tr}e^{-s\mathcal A_0})^{s_j/s}$. Schatten Hölder therefore bounds the trace norm of the whole product by $\|\mathcal B\|^m\operatorname{Tr}e^{-s\mathcal A_0}$; the integration simplex has volume $s^m/m!$. The series consequently converges locally uniformly in trace norm and gives
+
+$$
+\|e^{-s\mathcal A(z)}\|_1
+ \le e^{s\|\mathcal B(z)\|}\operatorname{Tr}e^{-s\mathcal A_0},
+\qquad
+\|e^{-s\mathcal A(z)}\|\le e^{-sG/2}.
+$$
+
+The second bound follows from the same expansion and $\|e^{-s\mathcal A_0}\|\le e^{-sG}$. Since $P$ commutes with $D$ and $DP=0$, $\mathcal A=D$ on $1-P$, and the complementary trace in (42a) is also $\operatorname{Tr}[(1-P)e^{-\beta\mathcal A}]$. Fix $\beta_0>0$ and split the semigroup into times $\beta_0$ and $\beta-\beta_0$, taking the trace norm on the first factor and the operator norm on the second. If $U'\Subset U$ has distance at least $d>0$ from each coordinate boundary, Cauchy's estimate gives, for every fixed multi-index $\mu\in\mathbb N^3$,
+
+$$
+\begin{split}
+M_{\Lambda,U,\beta_0}
+ &=\sup_{z\in U}\|1-P(z)\|\,
+ e^{\beta_0G/2}\operatorname{Tr}e^{-\beta_0\mathcal A_0}<\infty,\\
+\sup_{z\in U}|r_\beta(z)|
+ &\le M_{\Lambda,U,\beta_0}e^{-(\beta-\beta_0)G/2},\\
+\sup_{z\in U'}|\partial_z^\mu r_\beta(z)|
+ &\le \mu!d^{-|\mu|}M_{\Lambda,U,\beta_0}
+ e^{-(\beta-\beta_0)G/2},\qquad \beta\ge\beta_0.
+\end{split}
+\tag{42b}
+$$
+
+This differentiates the entire normalized complement, including the derivatives of $e^{\beta E(z)}$ and $P(z)$, rather than only the Duhamel derivatives of the unshifted heat operator. By (42b), $r_\beta\to0$ uniformly on $U$. Once its modulus is less than $1/2$, the analytic logarithm satisfies $|\log(1+r_\beta)|\le2|r_\beta|$. Cauchy's estimate then makes every fixed derivative of this logarithm exponentially small as well. Equation (42a) therefore proves (42) after any fixed finite parameter derivative, including $\partial_b^2$, $\partial_\lambda\partial_b^2$, and the finite $t$ derivatives required of them. All constants may depend on the box and differentiation neighborhood: take $\beta\to\infty$ at fixed box before the box limit below. The unnormalized complementary heat trace itself need not decay.
 
 For the bulk limit, first give each hopping edge, magnetic square, and site mark its own variable. If their interaction supports separate into disjoint components of the site-and-link factor graph, the unrestricted Hamiltonian is a tensor sum, so its simple ground energy is additive. Section 5 identifies this unrestricted ground energy with the physical one. Hence every mixed Taylor coefficient with interaction insertions in more than one disconnected component vanishes. At fixed total Taylor degree there are finitely many connected shapes of bounded diameter, independent of the box. Their translated interior coefficients are equal; unused factors add zero shifted energy. Only a boundary layer of that fixed diameter can change them. On rectangular exhaustions in all three directions its size divided by $n$ tends to zero. Each fixed coefficient of $e_a^\Lambda+2$ therefore converges.
 
-Equation (41) bounds its coefficient of $\lambda^ib^jt^k$ by $\Delta\rho^{-(i+j+k)}$, uniformly in the box. On any strictly smaller polydisk the product of the three geometric series is summable. Coefficient convergence and this majorant prove locally uniform convergence of the energy densities, and Cauchy differentiation proves convergence of all the finite derivatives in (7). This supplies the bulk/differentiation order claimed in §1.
+Equation (41) bounds its coefficient of $\lambda^ib^jt^k$ by $\Delta\rho^{-(i+j+k)}$, uniformly in the box. On any strictly smaller polydisk the product of the three geometric series is summable. Coefficient convergence and this majorant prove locally uniform convergence of the energy densities; Cauchy differentiation proves locally uniform convergence of all the finite derivatives in (7), with holomorphic scalar limits. Repeating the argument with the slightly larger auxiliary radius at the end of §5 also gives convergence on the original closed polydisk. This supplies the bulk/differentiation order claimed in §1, without taking a finite limit of the extensive energies $E_a^\Lambda$.
 
 For completeness these are also limits of a common interacting vacuum on local observables. Mark a bounded even local operator $A_Y$ on a fixed set of factors by an additional coefficient. Its column bound is at most $b_Y=2^{|Y|}\|A_Y\|$. A single transformed marked term has at most $2|Y|$ creators, with a finite majorant depending only on $Y$ and $R_*$. Differentiate (36), and use the total marked norm
 $\sum_S|S|\|\dot v_S\|$. The two incidence counts proving (35) give
@@ -504,7 +550,16 @@ $$
 \tag{43}
 $$
 
-The rightmost sum is finite uniformly in the box, since $q_*<1$. In the first term a free inverse cancels the marked output support size; in the second, the support size pays the interactions meeting the differentiated creator, exactly as in the second anchor count of §5. Differentiation of the scalar vacuum value then has a finite bound depending on $Y$, not on the box. Fixed-order connected coefficients containing $Y$ stabilize once the boundary is distant. The same Cauchy and summability argument proves convergence of $\langle A_Y\rangle$ on real parameters. Odd expectations vanish by parity. Positivity and normalization pass from the finite ground states and give consistent local states, whose norm-continuous extension is the bulk vacuum in this statement. Gauge covariance and physical invariance also pass to these local limits. No infinite tensor-product trace or infinite formal Hamiltonian is used in (7).
+The rightmost sum is finite uniformly in the box, since $q_*<1$. In the first term a free inverse cancels the marked output support size; in the second, the support size pays the interactions meeting the differentiated creator, exactly as in the second anchor count of §5. Differentiation of the scalar vacuum value then has a finite bound depending on $Y$, not on the box. This auxiliary mark is added before Gauss restriction. At zero mark we read the expectation in the original physical ground state; the marked operator need not remain gauge invariant. For self-adjoint $A_Y$ and real parameters, differentiate the normalized eigenvalue equation and pair it with the ground state. The terms containing vector derivatives cancel by the self-adjoint eigenvalue equation, giving $\partial E=\langle A_Y\rangle$. Decompose a general even operator into its self-adjoint real and imaginary parts and use linearity. Thus the scalar energy's mark derivative is the required expectation.
+
+Fixed-order connected coefficients containing $Y$ stabilize once the boundary is distant. The same Cauchy and summability argument gives locally uniform holomorphic limits of these mark derivatives; on real parameters their values are the limits of $\langle A_Y\rangle$. Odd expectations vanish by parity. Let the local algebra be generated by the CAR operators on finitely many sites and bounded operators on finitely many links, with the original graded tensor embeddings, and write $\mathfrak A$ for its norm closure. The normalized finite-box physical ground states define states $\varpi_z^\Lambda$ on local operators. For real parameters the limits above define $\varpi_z(A)$ for each fixed local $A$. Positivity, normalization, and consistency on nested supports pass to the limit, and $|\varpi_z(A)|\le\|A\|$. Hence it extends uniquely and continuously to a state on $\mathfrak A$. Extend each finite-box state to $\mathfrak A$, for example by tensoring with the reference even product vacuum outside the box. For any $A\in\mathfrak A$ and local norm approximation $A_0$,
+
+$$
+|\varpi_z^\Lambda(A)-\varpi_z(A)|
+\le 2\|A-A_0\|+|\varpi_z^\Lambda(A_0)-\varpi_z(A_0)|.
+$$
+
+Take the box limit first and then let $\|A-A_0\|\to0$ to obtain $\varpi_z^\Lambda(A)\to\varpi_z(A)$. This is weak-* convergence; it asserts neither convergence in the norm of states nor a choice of infinite-volume vectors in a common Hilbert space. Gauge covariance and physical invariance pass to these limits for each fixed local transformation. No infinite tensor-product trace or infinite formal Hamiltonian is used in (7).
 
 Sublattice sign reversal $c_x\mapsto(-1)^{x_1+x_2+x_3}c_x$ fixes the degree-sixteen, probe, electric, and magnetic terms and reverses $t$. Therefore each $\Gamma_a$ is even in $t$. At $t=0$ the site and gauge Hamiltonians decouple on the unrestricted space and have a unique physical product ground, so
 $e_a(\lambda,b,0)=e_s(\lambda)+e_G(b)$ and $\Gamma_a(0)=0$ exactly. The first possible nonzero term is order two, and §4 computes it.
