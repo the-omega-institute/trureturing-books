@@ -262,6 +262,8 @@ For $k\ge2$ the sum is at most one. For $k=1$ it is $3/2$ since $\theta=\pm\pi/3
 
 Here $D_{\rm ov}=1+(b+if)/\sqrt{b^2+|f|^2}$. Diagonalizing $f$ shows that zeros occur precisely when $f=0,b<0$, and then the entire block vanishes. Exactly the three $k=0$ momenta qualify, present only for fully periodic spin. Each gives two nulls of each chirality per slot, hence six each in total per free slot. At identity links with any nontrivial twist the light map is bijective.
 
+On the $M=9$ skew torus with the normal antiperiodic character, [@thm-ou-apph-native-skew-weyl-reflection] retains the ordered five-step kernel, the prescribed Higgs/Kato phase and all bosonic and fermionic integrations, and gives a reflection obstruction on the full even algebra for arbitrary positive radii. The same continuous closed-half bosonic coefficient times a sterile bilinear has a reflected integral with strictly negative real part for the entire stipulated class of geometric constant spin exchanges; this full algebra allows all bounded Borel closed-half bosonic coefficients.
+
 ## H.4.3 All linear products at the two site gates per step {#sec-ou-apph-h16-site-products}
 
 Each side has $40000$ columns and as many rows. To test the proposed pairing we allow arbitrary mixing of rows and columns, sites and times.
