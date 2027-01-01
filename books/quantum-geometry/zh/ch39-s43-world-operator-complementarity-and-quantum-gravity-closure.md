@@ -169,7 +169,7 @@ $B\preceq I_{dn}/\max(d,n)$ 和 $\operatorname{Tr}(B^2)\le 1/\max(d,n)$。纯度
 :::
 
 ::: proof
-将每个输入分成五维空间及其三维正交补。保范等式把五乘五压缩的原始平方迹写成三乘三正交补的原始平方迹加 $68$。三乘三情形的归一化上界为 $7/27$，对应原始上界 $21$。八元数乘法的同一组坐标压缩达到等号。[八元数压缩的精确回放](https://github.com/the-omega-institute/trureturing-experiments/blob/9ee359646496166b2278847b5f5187c757346ee8/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py#L715)
+将每个输入分成五维空间及其三维正交补。保范等式把五乘五压缩的原始平方迹写成三乘三正交补的原始平方迹加 $68$。三乘三情形的归一化上界为 $7/27$，对应原始上界 $21$。八元数乘法的同一组坐标压缩达到等号：这个五乘五压缩的原始 Gram 矩阵的正特征值为 $5,4,4,4,2,2,2,2$，平方和为 $89=21+68$（手工推导；谱与[附录 R](appendix-r.md#sec-appendix-r) 参考态的谱相同，见 [@thm-app-r-octonion-reference-maximizer]）。[八元数压缩的精确回放](https://github.com/the-omega-institute/trureturing-experiments/blob/9ee359646496166b2278847b5f5187c757346ee8/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py#L715)
 :::
 
 ::: {.theorem #thm-ch39-five-by-five-flat-product-purity title="五乘五实平坦乘积态的最大纯度" lean="D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity"}
@@ -233,7 +233,7 @@ $$
 
 只占据三条等幅路径时，三对条纹的可见度和纯度也可能完全符合标量捏合。三条路径依次把同一真空模式位移到复平面上同一圆周的三个等分点，三个非对角元沿闭环的乘积便能带上一个重新选择路径相位也消不掉的相位。当位移后的平均占据数为 $\pi/(3\sqrt{3})$ 时，模型差别最大。即使重新拟合所有路径相位和 $\eta$，最小迹距离仍为 $\frac{\sqrt{3}}{6}e^{-\pi/(2\sqrt{3})}\approx 0.116559547$，在 $1-\eta=\frac{\sqrt{3}}{2}e^{-\pi/(2\sqrt{3})}$ 时取到。用两个独立制备的拷贝测纯度，再用三个独立拷贝测循环置换的实部 $\operatorname{Tr}\rho^3$，即可检验模型。按泊松分布抽取一个经典随机整数来控制三条路径的相移，也能精确重现这个三路径态。把读数归因于引力辐射还需要独立的源与耦合校准。[三路径拟合与拷贝检验](https://github.com/the-omega-institute/trureturing-experiments/blob/3bdfca471cc2553f0feeac780675afa634aaa0bd/experiments/quantum-geometry/interior-clock-mass/tt-three-path-fit.md)
 
-物质波干涉实验中，还要分清哪一个物体走了两条路径。Overstreet 等人让铷原子波包分束，在局域放置的 1.25 kg 钨环附近测量相位。将大分束干涉仪的相移减去两台小分束干涉仪给出的中点相移估计，在钨环的两个位移 $R_x=4.31$ cm 和 $8.95$ cm 处，分别得到 $-125\pm24$ mrad 和 $-182\pm28$ mrad。这些相位来自原子两臂的干涉。在本节的双路径模型中，若引力源每次都占据一条确定路径，源态在两条路径之间的非对角元始终为零，捏合就没有可衰减的源相干项。要测量源的相干性，还须把源制备在两条路径的叠加态中，再做能分辨相位的读出。[论文图 2](https://doi.org/10.1126/science.abl7152) · [原始数据](https://doi.org/10.7910/DVN/O9IS7Y) · [相位复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba88ccc4cb5b9c62971641154128cc61a4a4bb49/experiments/quantum-geometry/replay/world-operator-gravity-phase-data.py)
+物质波干涉实验中，还要分清哪一个物体走了两条路径。Overstreet 等人让铷原子波包分束，在局域放置的 1.25 kg 钨环附近测量相位。将大分束干涉仪的相移减去两台小分束干涉仪给出的中点相移估计，在钨环的两个位移 $R_x=4$ cm 和 $9$ cm（论文正文所印数值）处，分别得到 $-125\pm24$ mrad 和 $-182\pm28$ mrad。这些相位来自原子两臂的干涉。在本节的双路径模型中，若引力源每次都占据一条确定路径，源态在两条路径之间的非对角元始终为零，捏合就没有可衰减的源相干项。要测量源的相干性，还须把源制备在两条路径的叠加态中，再做能分辨相位的读出。[论文图 2](https://doi.org/10.1126/science.abl7152) · [原始数据](https://doi.org/10.7910/DVN/O9IS7Y) · [相位复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba88ccc4cb5b9c62971641154128cc61a4a4bb49/experiments/quantum-geometry/replay/world-operator-gravity-phase-data.py)
 
 设想把同一球形薄壳相干地制备在八个平衡半径上。各分支从外部测得的引力质量相同。选好半径，使中心钟相对无穷远参考钟的八种速率等间隔。在忽略钟反作用的探针近似下，选取八个等间距钟能级，并校准保持时间 $T$，使相邻半径上八个能级的相对相位因子遍历八次单位根。把钟制备在能量叠加态中，基态概率取 $9/16$，其余每级各取 $1/16$。经过 $T$ 后，略去钟，薄壳态的每个非对角元都减半（$\eta=1/2$）。若相邻两半径的初始条纹可见度为 $1$，保留同一只钟至 $8T$，相位重新对齐，可见度回到 $1$。若每隔 $T$ 换一只独立制备的钟，可见度则为 $(1/2)^8=1/256$。固定或逐次重抽一个经典能量标签，也能重现这两种壳条纹。检验壳与钟是否纠缠，还须相干重合薄壳分支，并在两组互补基下测量壳与钟的关联。[薄壳模型与有限钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12f85d72b0e4e9f679aceecc80a73eaaa4ddec37/experiments/quantum-geometry/world-operator-shell-clock.md)
 
