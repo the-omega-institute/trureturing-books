@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4aa844b2caa6a6c27c55cfc76e4667db8c59271e",
-  "pinned_at": "2027-01-01T09:45:10Z",
+  "commit": "c7e8964b01b9f614cda45bc0386d8f3fd2f197f4",
+  "pinned_at": "2027-01-01T13:18:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1162,6 +1162,19 @@
       "line": 156,
       "signature": "theorem tally_account {states : Nat} (p : Program states) (start : Config) (n : Nat) (last : Config) : Advances p n start last ↔ ∃ e, tally p n start = some (last,e) ∧ last.tape.size = start.tape.size + e.leftEdges + e.implicitWrites ∧ last.tape.left.length + e.leftMoves = start.tape.left.length + e.rightMoves + e.leftEdges ∧ e.leftMoves + e.rightMoves ≤ n ∧ e.leftEdges ≤ e.leftMoves",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/TapeCapacityClock.assessment_spec": {
+      "module": "D5/S0/Computability/WordNetwork/TapeCapacityClock",
+      "name": "D5.S0.Computability.WordNetwork.TapeCapacityClock.assessment_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:95fb34056372236d2a7314bb34e97a2e398874fc170e723fef1d8041de81c709",
+      "line": 446,
+      "signature": "theorem assessment_spec {states : Nat} (p : Program states) (start : Config) (limit : Nat) (valid : start.Valid states) : IsCorrect p start limit (assess p limit start)",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
