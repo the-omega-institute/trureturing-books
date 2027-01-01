@@ -2,6 +2,8 @@
 
 ## 有序二点分布定理 {#ou-native-hopf-ordered-pair-theorem}
 
+::: {.theorem #thm-ou-native-hopf-ordered-pair-laws title="有序二点分布相同的三点取向" status="written-proof" proof="pf-ou-native-hopf-ordered-pair-laws" repository="https://github.com/the-omega-institute/trureturing-books" source="The ordered-pair theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4644"}
+
 固定 $\sigma=(1,1,1)$ 所代表的原生右因子符号类。对实单位法向量 $n$，令 $P=n^\perp$，并设 $0<b=|n\cdot\sigma|<\sqrt3$。记 $A=3-b^2$ 和 $\alpha_*=\arccos(-(b-1)^2/[4(2-b)])$。在冻结的 23 滞后模型中，同一张 735 行原生整数门表满足以下结论。任取 $P$、角度余量 $0<\delta\le1$ 和指定的单位时钟轴 $u$，对每个冻结跨度 $T$，都存在两个满足下列三项条件的平稳律。
 
 1. 两个平稳律都在全部 23 个滞后上精确匹配带符号目标和 $P$ 上的所有 Hopf 目标，且采样中最大的带符号角度严格小于 $\alpha_*+\delta$。
@@ -14,7 +16,11 @@ $$
 $$
 这对平稳律可以依赖 $u$。每个平稳律同时匹配 $P$ 上每根轴的 Hopf 目标；有序二点分布相同这一性质也适用于 $P$ 之外的观测。
 
+:::
+
 冻结输入为 $d_s(T)=1-K(sT/41)/K(0)$，其中 $1\le s\le23$、$T\in[0.059999999,0.060000001]$，谱核 $K$ 是前文基于 RH 冻结的谱核。23 个二元掩码共含 710 个相位。它们的循环失配矩阵 $D$ 可逆。前文证明了 $\mu(T)=D^{-1}d(T)$ 的每个分量在整个跨度区间内有正下界，且 $\sum_j\mu_j(T)<9/10$。下文沿用这些谱输入及有限掩码输入。[冻结目标与 711 行门表](https://github.com/the-omega-institute/trureturing-books/blob/a9a1f96b1d67b01400b81b100e305c1be4d64c25/books/omega-unification/en/appendix-g-native-hopf-lift-infimum.md)
+
+::: {.proof #pf-ou-native-hopf-ordered-pair-laws}
 
 ## 四面体定向边界给出的可逆二点分布
 
@@ -84,3 +90,5 @@ $$
 三个时刻的循环重编号保持每个行列式，反转次序则改变其符号。因此两个完整平稳律的期望迹虚部分别为 $-\epsilon\xi\eta\zeta$ 与 $+\epsilon\xi\eta\zeta$。[Lean 中的冻结有序迹恒等式](https://github.com/the-omega-institute/trureturing/blob/6aafbed3737daaa48341091a91220d7eb1333394/D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.lean#L52)
 
 只需选择一个 $S$，使 $u'$ 三个坐标均非零。上述扭转将 $u$ 绕 $\sigma/\sqrt3$ 旋转，给出模 $2\pi$ 互异的七个角度。半角正切为 $\sqrt3\,t$，其中 $t=0,\pm1,\pm2,\pm1/2$。若 $u$ 与旋转轴平行，它本来就没有零坐标，且右扭转固定 $u$。否则，由于每根坐标基向量在 $\sigma^\perp$ 上的投影非零，轨道中每个坐标的变化部分都是振幅非零的正弦函数。每个坐标在整个轨道上至多有两个零角。因此七个候选角度中至多六个不合用，至少一个能使给定的 $u$ 的三个坐标乘积非零。取 $n=(3,4,0)/5$ 和 $u=(12,-9,20)/25$ 时，恒等扭转就产生互为相反数的 $\pm432\epsilon/3125$。
+
+:::

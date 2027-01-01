@@ -2,6 +2,8 @@
 
 ## The ordered-pair theorem {#ou-native-hopf-ordered-pair-theorem}
 
+::: {.theorem #thm-ou-native-hopf-ordered-pair-laws title="Oriented triple traces at identical ordered pair laws" status="written-proof" proof="pf-ou-native-hopf-ordered-pair-laws" repository="https://github.com/the-omega-institute/trureturing-books" source="The ordered-pair theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4644"}
+
 Fix the original signed native right-factor class of $\sigma=(1,1,1)$. Let $P=n^\perp$ for a real unit $n$, with $0<b=|n\cdot\sigma|<\sqrt3$. Set $A=3-b^2$ and $\alpha_*=\arccos(-(b-1)^2/[4(2-b)])$. In the frozen 23-lag model, a single 735-row original integer table has the following property. For each $P$, angular slack $0<\delta\le1$, and prescribed unit clock axis $u$, there are two stationary laws for each frozen span $T$ satisfying all three conditions.
 
 1. Each law matches the signed target and all Hopf targets on $P$, at all 23 lags, with maximum sampled signed angle strictly below $\alpha_*+\delta$.
@@ -14,7 +16,11 @@ $$
 $$
 The pair of laws may depend on $u$. The same laws match the Hopf targets simultaneously for every axis in $P$; the ordered pair equality also holds for observations outside $P$.
 
+:::
+
 The frozen input is $d_s(T)=1-K(sT/41)/K(0)$ for $1\le s\le23$ and $T\in[0.059999999,0.060000001]$, with the predecessor's fixed RH spectral kernel $K$. The 23 binary masks have 710 phases in total. Their cyclic mismatch matrix $D$ is invertible, and the predecessor certifies that every entry of $\mu(T)=D^{-1}d(T)$ has a positive lower bound on the span interval and that $\sum_j\mu_j(T)<9/10$. These are the spectral and finite-mask inputs used below. [Frozen target and 711-row table](https://github.com/the-omega-institute/trureturing-books/blob/a9a1f96b1d67b01400b81b100e305c1be4d64c25/books/omega-unification/en/appendix-g-native-hopf-lift-infimum.md)
+
+::: {.proof #pf-ou-native-hopf-ordered-pair-laws}
 
 ## A reversible pair law from the oriented faces of a tetrahedron
 
@@ -84,3 +90,5 @@ $$
 Cyclic reindexing of the three times preserves each determinant. Reversing the order negates it. The imaginary expected traces of the two full laws are therefore $-\epsilon\xi\eta\zeta$ and $+\epsilon\xi\eta\zeta$. [Frozen ordered trace in Lean](https://github.com/the-omega-institute/trureturing/blob/6aafbed3737daaa48341091a91220d7eb1333394/D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.lean#L52)
 
 It remains to choose $S$ with no vanishing coordinate of $u'$. The twists above rotate $u$ about $\sigma/\sqrt3$ through seven distinct angles modulo $2\pi$, corresponding to tangent half-angles $\sqrt3\,t$ for $t=0,\pm1,\pm2,\pm1/2$. If $u$ is parallel to the axis, its coordinates are already all nonzero and the twists fix $u$. Otherwise the variable part of each coordinate of the orbit is a sinusoid with nonzero amplitude, since the projection of each coordinate basis direction on $\sigma^\perp$ is nonzero. Each coordinate has at most two zero angles around the full orbit. At most six angles are therefore forbidden, and one of the seven twists gives nonzero product for the prescribed $u$. For $n=(3,4,0)/5$ and $u=(12,-9,20)/25$, the identity twist already gives opposite means $\pm432\epsilon/3125$.
+
+:::
