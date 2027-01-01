@@ -195,6 +195,7 @@
     - [圆弧体的反射商与固有时](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
     - [圆弧体上的有向直角对角线](appendix-g-oriented-right-angle-diagonals.md)
+    - [极小圆弧体上的共同钟与不同输运](appendix-g-clairaut-full-body.md)
     - [等时切向返回的观察不变量](appendix-a-common-clock-two-axis-observation.md)
       - [校准零点截止的方向信息](appendix-a-common-clock-cutoff-information.md)
       - [标架记录与同钟等价](appendix-a-common-clock-frame-records.md)
