@@ -170,6 +170,7 @@
     - [原生横向探针的分辨率](appendix-a-native-transverse-probe-resolution.md)
     - [原生门的时钟标定与角度读出](appendix-g-native-clock-angles.md)
     - [克莱因回路、旋量标定与佩尔回流](appendix-g-klein-octant-loop-calibration.md)
+    - [有序二点分布相同的三点取向](appendix-g-native-hopf-ordered-pair-laws.md)
     - [八分球门地址、球面面积与兰道边界](appendix-g-octant-gate-area.md)
       - [原胞喉道的截面测量与贝里相位](appendix-g-prototile-throat-readouts.md)
         - [汇合处的切向输运与奇偶读数](appendix-g-prototile-throat-readouts-part-2.md)

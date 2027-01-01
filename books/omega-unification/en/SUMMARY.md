@@ -170,6 +170,7 @@
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
     - [Clock calibration and angular readouts for native gates](appendix-g-native-clock-angles.md)
     - [Klein loops, spinor calibration and Pell reflux](appendix-g-klein-octant-loop-calibration.md)
+    - [Oriented triple traces at identical ordered pair laws](appendix-g-native-hopf-ordered-pair-laws.md)
     - [Octant gate addresses, spherical area and Landau boundaries](appendix-g-octant-gate-area.md)
       - [Section measurements and Berry phase at the prototile throat](appendix-g-prototile-throat-readouts.md)
         - [Tangent transport and parity at reunion](appendix-g-prototile-throat-readouts-part-2.md)
