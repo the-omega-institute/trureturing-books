@@ -355,7 +355,7 @@ $$
 
 ## G.7 有限方向集上的链式最小值与限高复合的可达射线 {#sec-appendix-g-7}
 
-本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的三条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，只限制每一步的高度时平面上能到达的射线与它们的高度界，以及 $\mathbb{QP}^3$ 上能到达的射线与步数律。
+本节证明[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)的三条结论：每侧设置数固定时链式量 $I_n^{(1)}$ 的精确最小值，只限制每一步的高度时平面上能到达的射线、它们的高度界与步数指数，以及 $\mathbb{QP}^3$ 上能到达的射线与步数律。
 
 **链式最小值（`手工推导`）。** 设同一平面内可用的偏振方向组成有限集 $D$，对取正交方向封闭；把相差 $90^\circ$ 的方向视为同一个，得到长 $\pi/2$ 的圆周上的 $N$ 个点。从中取 $k$ 个点，相邻间隔为 $g_1,\dots,g_k$，$\sum_jg_j=\pi/2$，以 $V(k)$ 记 $\sum_j\sin^2g_j$ 在所有取法下的最小值。每侧 $n$ 个设置的链是 $D$ 中允许重复的 $2n$ 个方向 $x_0,\dots,x_{2n-1}$，$I_n^{(1)}=\sum_{i=1}^{2n-1}\sin^2(x_i-x_{i-1})+\cos^2(x_{2n-1}-x_0)$，末项是收尾一对通过的比例。要证的是：$I_n^{(1)}$ 的最小值恰为 $V(\min(2n,N))$；并且 $V(1)=1$，$N\ge2$ 时 $V(2)=1$，此后 $V(2)>V(3)>\cdots>V(N)$。
 
@@ -372,6 +372,14 @@ $$
 反过来，互素的 $P+Qi$ 分解为单位、至多一个 $1+i$ 和若干 $a\pm bi$，每个因子都是一步。$(a+bi)(a-bi)=p$ 使两个共轭因子互为逆元，而 $(1+i)^4=-4$，所以由分解唯一，全部能到达的射线构成群 $\mathbb Z/4\times\mathbb Z^r$：$[1:1]$ 生成 $\mathbb Z/4$，每个 $p\in\mathcal P(M)$ 贡献一个无限阶生成元。
 
 高度的论证如下。既约的一步 $[s:t]$ 若 $\lvert s\rvert=\lvert t\rvert$ 则 $s^2+t^2=2$，否则 $s^2+t^2\le c_M$。$M+(M-1)i$ 既约，模方 $c_M$ 为奇数；奇素数在高斯整数中没有平方因子，所以整除它的 $n$ 次幂的有理素数必整除它自身。它的 $n$ 次幂因此仍既约，等号成立。
+
+**平面步数的精确指数（`手工推导`；其中两处引用 `文献结果`）。** 沿用上文的记号，$\kappa=Q^2/(P^2+Q^2)$，$S(\varepsilon)$ 为做出 $0<\kappa\le\varepsilon$ 所需的最少步数。把 $\mathcal P(M)$ 的素数写成 $a_j^2+b_j^2$（$a_j>b_j\ge1$，$1\le j\le r$），令 $x_j=\frac4\pi\arg(a_j+b_ji)$。对整向量 $e\in\mathbb Z^r$ 记 $\lvert e\rvert=\max_j\lvert e_j\rvert$，$\lVert y\rVert$ 为 $y$ 到最近整数的距离。$\omega$ 是使 $\lVert e\cdot x\rVert\le\lvert e\rvert^{-w}$ 有无穷多个解 $e\ne0$ 的 $w$ 的上确界；$\hat\omega$ 是满足下述条件的 $w$ 的上确界：对每个充分大的 $H$，都有 $0<\lvert e\rvert\le H$ 使 $\lVert e\cdot x\rVert\le H^{-w}$。由鸽笼原理 $r\le\hat\omega\le\omega$；由[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)所引的 Baker 与 Wüstholz 定理（`文献结果`），$\omega<\infty$。要证的是：$\varepsilon\to0$ 时，$\ln S(\varepsilon)/\ln(1/\varepsilon)$ 的下极限为 $1/(2\omega)$，上极限为 $1/(2\hat\omega)$。
+
+先看 $e\ne0$ 时 $e\cdot x$ 不是整数。否则把 $e_j>0$ 的 $(a_j+b_ji)^{e_j}$ 与 $e_j<0$ 的 $(a_j-b_ji)^{-e_j}$ 相乘得到 $z$，它的辐角是 $\pi/4$ 的整数倍，$z^4$ 为实数，$z^4=\bar z^4$；但 $z$ 与 $\bar z$ 的素因子两两不相伴，与分解唯一矛盾。再看一条射线的转角。既约的 $P+Qi$ 中，$a_j+b_ji$ 与 $a_j-b_ji$ 至多出现一个，以 $e_j$ 记带符号的次数，则转角模 $\pi$ 等于 $\frac\pi4(k+e\cdot x)$，$k$ 为整数。复合时 $e$ 相加，约去公因子不改变它；一步的 $s^2+t^2\le2M^2$，奇素因子都不小于 $5$，所以 $n$ 步复合满足 $\sum_j\lvert e_j\rvert\le cn$，$c=\log_5(2M^2)$。$e=0$ 时 $\kappa$ 只取 $0$、$\frac12$、$1$；$e\ne0$ 时 $\kappa\ge\sin^2(\frac\pi4\lVert e\cdot x\rVert)$。反过来，给定 $e\ne0$，用 $\sum_j\lvert e_j\rvert$ 步 $[a_j:\pm b_j]$，再用 $[1:0]$、$[1:1]$、$[0:1]$、$[1:-1]$ 中的一步调整 $k$，便取到 $\kappa=\sin^2(\frac\pi4\lVert e\cdot x\rVert)>0$。
+
+所以 $S(\varepsilon)$ 与使 $\sin^2(\frac\pi4\lVert e\cdot x\rVert)\le\varepsilon$ 的非零 $e$ 的最小 $\lvert e\rvert$，在 $\varepsilon\to0$ 时相差至多只依赖 $M$ 的倍数。若 $w<\omega$，取无穷多个满足 $\lVert e\cdot x\rVert\le\lvert e\rvert^{-w}$ 的 $e$ 与 $\varepsilon=\sin^2(\frac\pi4\lvert e\rvert^{-w})$，得下极限不超过 $1/(2w)$；若 $w>\omega$，除有限个外 $\lVert e\cdot x\rVert>\lvert e\rvert^{-w}$，得下极限不小于 $1/(2w)$。若 $w<\hat\omega$，对小的 $\varepsilon$ 取 $H=\varepsilon^{-1/(2w)}$，得上极限不超过 $1/(2w)$；若 $w>\hat\omega$，有任意大的 $H$，使 $0<\lvert e\rvert\le H$ 时总有 $\lVert e\cdot x\rVert>H^{-w}$，取 $\varepsilon=\sin^2(\frac\pi4H^{-w})$，得上极限不小于 $1/(2w)$。证毕。
+
+因此 $S(\varepsilon)=\varepsilon^{-1/(2r)+o(1)}$ 当且仅当 $\omega=r$。上、下极限相等也只有这一种情形：$1,x_1,\dots,x_r$ 在有理数上线性无关，而 $\hat\omega>r$ 时 $\omega>\hat\omega$（A. Marnat 与 N. Moshchevitin，*Mathematika* **66**，818–854，2020，定理 1，[10.1112/mtk.12045](https://doi.org/10.1112/mtk.12045)，`文献结果`）。$\omega=r$ 对几乎所有 $x\in\mathbb R^r$ 成立，对这里的 $x$ 没有判定。$M=2$ 时 $r=1$，$x=\frac4\pi\arctan\frac12$。设 $q_k$ 为它的渐近分数的分母，$0<q<q_{k+1}$ 时 $\lVert qx\rVert\ge\lVert q_kx\rVert>1/(2q_{k+1})$，所以 $\hat\omega=1$，上极限恒为 $\frac12$；下极限为 $1/(2(\mu-1))$，$\mu$ 是 $x$ 的无理性指数。
 
 **$\mathbb{QP}^3$ 上的限高复合（`手工推导`；其中三处引用 `文献结果`）。** 射线 $[w:x:y:z]$ 由坐标互素的整四元数 $q=w+xi+yj+zk$ 表示，差一个符号；记 $N(q)=w^2+x^2+y^2+z^2$，高度为坐标绝对值的最大值。复合是四元数相乘后约去坐标的最大公因子。这正是有理四元数乘法群模去非零有理数后的乘法，所以复合满足结合律，有限次复合与加括号的方式无关，$[\bar q]$ 是 $[q]$ 的逆。设 $M\ge1$，每一步是高度不超过 $M$ 的射线，$G_M$ 是有限个步的复合的集合，$\mathcal S_M$ 是步的范数的素因子的集合。要证的是：射线 $[q]$ 属于 $G_M$，当且仅当 $N(q)$ 的素因子都在 $\mathcal S_M$ 中；并且 $\mathcal S_M$ 由不超过 $M^2$ 的素数，以及满足 $M^2<p\le4M^2$、且 $p$、$2p$ 或 $3p$ 是四个绝对值不超过 $M$ 的整数的平方和的素数 $p$ 组成。
 
