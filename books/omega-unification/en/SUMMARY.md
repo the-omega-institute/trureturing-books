@@ -169,6 +169,8 @@
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
     - [Clock calibration and angular readouts for native gates](appendix-g-native-clock-angles.md)
+    - [Sharp stability near the parallel Hopf normal](appendix-g-native-hopf-parallel-stability.md)
+    - [Odd and even projector traces at the parallel Hopf normal](appendix-g-native-hopf-trace-parity.md)
     - [Klein loops, spinor calibration and Pell reflux](appendix-g-klein-octant-loop-calibration.md)
     - [Octant gate addresses, spherical area and Landau boundaries](appendix-g-octant-gate-area.md)
       - [Section measurements and Berry phase at the prototile throat](appendix-g-prototile-throat-readouts.md)
