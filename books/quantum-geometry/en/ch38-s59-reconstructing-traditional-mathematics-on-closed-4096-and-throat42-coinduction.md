@@ -192,6 +192,8 @@ For the same pair of programs and input $(\Gamma,t)$, [two successful replays ag
 
 A finite replay with earlier snapshots of the two tables checked the different types of two terms with the same erasure. It also checked a well-formed but ill-typed annotation, a mismatched claimed type or normal term, and a budget that ran out.
 
+In the original K-discard example with two assumptions of atom 0, K is applied to variable 0 and then to variable 1. The checker and normalizer load the same 43-bit input separately. They first halt with true at 87,299 and 87,687 ticks and return complete tapes of 97 and 61 cells. The checker reads back atom 0. Normalization returns the complete 21-bit frame of the original context and variable 0. The original replay accepts these two budgets and that normal form. Reducing either budget by one tick produces a fuel-exhaustion verdict for that stage. [Measured runs and readouts of the two direct machines](https://github.com/the-omega-institute/trureturing-books/issues/11841#issuecomment-8283145361)
+
 <a id="ch38-typed-sk-six-state-acceptance"></a>
 
 **Check the entire request on one six-state machine.** Pack the original context $\Gamma$, annotated term $t$, declared type $A$, submitted normal term $u$, and two source fuel budgets $b_c,b_e$ into one natural number. The canonical decoder requires both terms to carry the same context and [recovers a request exactly when the input is its canonical encoding](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.request_exact).

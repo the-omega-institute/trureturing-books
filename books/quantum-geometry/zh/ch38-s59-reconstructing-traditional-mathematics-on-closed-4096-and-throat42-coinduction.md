@@ -192,6 +192,8 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 用两张表的早期版本做有限重放，核对了擦除后相同的两项分别得到不同类型，也核对了语法正确但类型错误的标注、声称的类型或正规项不符，以及燃料不足这几种情况。
 
+在含两个原子 0 假设的原 K 丢弃样例中，常量 K 先作用于变量 0，再作用于变量 1。检查机和正规化机各自装载同一份 43 位输入，在 87,299 和 87,687 拍首次真停，完整终带分别有 97 和 61 格。检查读回原子 0，正规化读回原上下文及变量 0 的完整 21 位帧。提交这两个预算和该正规形，原重放验收通过。分别将其中一项预算减一拍，会得到该阶段的燃料耗尽判词。[两台直接机的实测与读回](https://github.com/the-omega-institute/trureturing-books/issues/11841#issuecomment-8283145361)
+
 <a id="ch38-typed-sk-six-state-acceptance"></a>
 
 **让一台六态机核验整份请求。** 把原上下文 $\Gamma$、带标注的项 $t$、声明类型 $A$、提交的正规项 $u$ 和两个源燃料 $b_c,b_e$ 编进同一个自然数。规范解码要求项和正规项携带同一个上下文，并且[恰在输入等于原请求的规范编码时还原该请求](lean:D5/S3/Quantum/Algebra/AffineWalsh/TypedSKSixStateAcceptance.request_exact)。
