@@ -50,7 +50,7 @@ $$
 
 Raw observations exist everywhere; the logarithmic observation has precisely its positive domain.
 
-### Theorem 1: Full-body common-clock comparisons {#thm-ou-clairaut-full-body-comparison}
+::: {.theorem #thm-ou-clairaut-full-body-comparison title="Full-body common-clock comparisons" status="written-proof" proof="pf-ou-clairaut-full-body-comparison" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4691"}
 
 For every $0<p/r<1$ and $\varepsilon>0$, there are two forward comparisons indexed by $j=+,-$. In comparison $j$, routes $\gamma_{1j},\gamma_{2j}$ have exactly one and two interior right joins, respectively, with the following properties.
 
@@ -60,12 +60,15 @@ For every $0<p/r<1$ and $\varepsilon>0$, there are two forward comparisons index
 4. At all but countably many sufficiently small common construction scales, the continuous Spin lifts of $G_+,G_-$ generate a dense subgroup of $\mathrm{Spin}(3)$. Their two orders have equal half-trace and different images of a registered meridional vector at fourth order. Words of a fixed finite letter count in these comparisons, their inverses and neutral retraces have one exact out-and-back clock history. Density is over unbounded lengths; a fixed count gives a finite set. Finite menus of target approximations can have a common count by neutral padding.
 
 The momentum interval is sharp for this constant-magnitude, smooth-clock existence assertion. At $p=0$ a leg is meridional and cannot participate in a forward right join. At $p\geq r$, strict forwardness is impossible: $p<f(u)\leq r$ is necessary on each leg.
+:::
 
 The recovery and replay assertions accompanying the theorem are proved below. In particular a reference one-join route whose spherical legs both have length less than $\pi$ is determined, among routes with the same clock, endpoints and initial tangent, by its departure-anchor profile alone. For a one-versus-two comparison $W\leq\pi$ ensures these short-leg hypotheses. The sharp family in Section 3 has a common clock-rate jump; it does not contradict the smooth-clock fixed-section classification [S].
 
-## 2. Exact forward paths and their curvature generators {#pf-ou-clairaut-full-body-comparison}
+## 2. Exact forward paths and their curvature generators
 
-The proof of Theorem 1 starts with the exact routes and based curvature operators in this section. Section 4 completes its Spin, order and word-history conclusions. The strict endpoint cases are stated immediately after the theorem.
+::: {.proof #pf-ou-clairaut-full-body-comparison title="Proof of Theorem 1"}
+
+The proof of Theorem 1 starts with the exact routes and based curvature operators in this section. The [Spin, order and word-history argument](#ou-clairaut-full-body-spin-order) completes the proof. The strict endpoint cases are stated immediately after the theorem.
 
 ### 2.1 The clock and right-join equation
 
@@ -223,18 +226,20 @@ $$
 $$
 
 The first term is nonzero and common; the other two give a nonzero component of opposite sign. The diagonal positive curvature operator makes them independent. Thus $B_+,B_-$ are independent, and the actual small rotations have nonparallel axes by $D^{-2}\log G_\pm\to B_\pm$. At $A$ both generators are conjugated by the same $F_A$, not by separately chosen frames. This proves the route-specific part of Theorem 1.
+:::
 
 ## 3. Endpoint recovery and the sharp length bound
 
 ### 3.1 Recovery from the departure anchor
 
-#### Theorem 2: Departure-anchor recovery {#thm-ou-clairaut-sharp-anchor-recovery}
+::: {.theorem #thm-ou-clairaut-sharp-anchor-recovery title="Departure-anchor recovery" status="written-proof" proof="pf-ou-clairaut-sharp-anchor-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4692"}
 
 Let a reference forward route $\gamma$ have exactly one interior right join, and let $\widetilde\gamma$ have finitely many interior right joins. Suppose their entire causal arclength clocks, spatial endpoints $A,B$, and initial unit tangents agree. Let $a,b>0$ be the spherical lengths of the reference legs. If $a,b<\pi$, equality of departure-normal profiles forces $\widetilde\gamma=\gamma$. If $a<\pi,b=\pi$, the same observation excludes any competitor with two or more joins. Common clock-rate jumps are allowed.
 
 Consequently a one-versus-two comparison with total spherical length $W\leq\pi$ is separated by its departure anchor. The bound is sharp for universal separation by the two raw endpoint anchors: Section 3.2 constructs pairs with $W_\nu\downarrow\pi$, both raw profiles equal and nonzero transport difference. The proof below establishes recovery and the bound; Section 3.2 proves sharpness.
+:::
 
-#### Proof of Theorem 2 {#pf-ou-clairaut-sharp-anchor-recovery}
+::: {.proof #pf-ou-clairaut-sharp-anchor-recovery title="Proof of Theorem 2"}
 
 Each reference leg has positive angular momentum: a meridional leg would have positive tangent inner product with a forward neighbor, preventing a right join. The shared clock supplies the same positive angular speed on both routes. Thus they have a common strictly increasing spherical arclength parameter $w\in[0,a+b]$, with unit-speed great-circle legs. For any anchor $E=(u_E,n_E)$,
 
@@ -358,8 +363,9 @@ $$
 $$
 
 The orientation $P_2^{-1}P_1$ takes its negative. The transverse tangent line of a totally geodesic section is parallel, so this is also nonidentity in the full tangent space. Equations (26)–(28) disprove every proposed universal bound larger than $\pi$, with nonzero transport and the true log domains specified.
+:::
 
-## 4. Continuous Spin lifts, order, and word histories
+## 4. Continuous Spin lifts, order, and word histories {#ou-clairaut-full-body-spin-order}
 
 ### 4.1 The lift and generic-scale density
 
