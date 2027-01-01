@@ -22,7 +22,7 @@ $$
  \tag{1}
 $$
 
-All angles are orthogonal plane-rotation angles; a Spin lift has trigonometric half-angle. For $D>0$ small, the actual letters, hull, and control distances are
+A rotation angle denotes the orthogonal plane angle. Its Spin lift uses the trigonometric half-angle. For $D>0$ small, the actual letters, hull, and control distances are
 
 $$
  s_j(D)=\exp(hB_j(D)),\quad h=\theta(D)>0,\quad |B_j(D)|=1,
@@ -31,7 +31,7 @@ $$
 $$
 
 with $d_D$ defined by $\dot g=B(t)g$, $B(t)\in\mathcal C_D$, and $d_0$ by the limiting hull. The minimum whole-slot count $\ell_\epsilon(D,g)$ uses exactly
-$\{1,s_1(D)^{\pm1},\ldots,s_k(D)^{\pm1}\}$, chronological products $a_N\cdots a_1$, and endpoint error $d_G(a_N\cdots a_1,g)\leq\epsilon$. Neutral slots are counted; the empty word is permitted. Write
+$\{1,s_1(D)^{\pm1},\ldots,s_k(D)^{\pm1}\}$, chronological products $a_N\cdots a_1$, and endpoint error $d_G(a_N\cdots a_1,g)\leq\epsilon$. Neutral slots contribute to the word length. The empty word has length zero. Write
 
 $$
  H_\epsilon(D,g)=h\ell_\epsilon(D,g)
@@ -67,7 +67,7 @@ $$
 \tag{5}
 $$
 
-The constants are independent of $g,D,\epsilon$. They can be chosen uniformly on each one fixed strict compact family covered by [C], with one fixed spanning menu in fixed transverse coordinates and a fixed positive admissible prefix. The theorem does not quantify over menus approaching loss of affine rank or geometries approaching their strict boundaries.
+The constants are independent of $g,D,\epsilon$. They can be chosen uniformly on each one fixed strict compact family covered by [C], with one fixed spanning menu in fixed transverse coordinates and a fixed positive admissible prefix.
 
 For a single fixed geometry, a sufficient joint regime is
 
@@ -141,7 +141,7 @@ $$
  \tag{14}
 $$
 
-This is [C, (28)–(35)] at tolerance $C_{\rm round}h$, taking $a\geq C_{\rm round}$. It follows from bounded cumulative rounding of the **current** vertices $B_j(D)$, not from a library held fixed as $D$ varies. The estimate holds for all targets, including targets depending on $D$. The full source proves it by integrating cumulative coefficient errors in the faithful orthogonal representation given by left multiplication on the Clifford algebra [C, (27)–(34)]. That representation distinguishes both Spin sheets.
+This is [C, (28)–(35)] at tolerance $C_{\rm round}h$, taking $a\geq C_{\rm round}$. It follows from bounded cumulative rounding of the current vertices $B_j(D)$. The estimate holds for all targets, including targets depending on $D$. The full source proves it by integrating cumulative coefficient errors in the faithful orthogonal representation given by left multiplication on the Clifford algebra [C, (27)–(34)]. That representation distinguishes both Spin sheets.
 
 For any whole-slot word $W$ ending within $\epsilon<r_0$ of $g$, its exact continuous control duration is $h\operatorname{len}W$. Appending the local control correction in (13) gives
 
@@ -184,9 +184,9 @@ $$
  Y=z^{-1/2}QVQ^{-1}.
 $$
 
-They satisfy (16). The differential of the covering preserves brackets; conjugation by $Q$ is implemented by either Spin lift. This proves the lemma on the full Lie algebra, including $\mathfrak{so}(4)$. $\square$
+They satisfy (16). The differential of the covering preserves brackets, and either Spin lift implements conjugation by $Q$. This proves the lemma on the full Lie algebra, including $\mathfrak{so}(4)$. $\square$
 
-This is an elementary quantitative instance of the orthogonal-Cartan and commutator-image mechanism treated by Malkoun–Nahlus [MN, Theorem B, Corollary C, and Lemma 2.3]. The proof above supplies the bounded factorization needed here without importing an unproved quantitative or parameter-dependent version of those results.
+This is an elementary quantitative instance of the orthogonal-Cartan and commutator-image mechanism treated by Malkoun–Nahlus [MN, Theorem B, Corollary C, and Lemma 2.3]. The argument supplies an explicit dimension-dependent factor bound for the present real skew matrices.
 
 **Lemma 4 (group error and perturbation).** There are constants $\delta_*,K_0,A>0$, depending only on $G$ and its metric, such that if
 $d_G(e,1)\leq\delta\leq\delta_*$, then there are $a_e,b_e\in G$ with
@@ -215,11 +215,11 @@ $$
  \tag{19}
 $$
 
-For completeness, the logarithm of the matrix product is analytic near $(0,0)$ in a faithful representation. It vanishes on each coordinate axis, and multiplication of the exponential series gives degree-two term $XY-YX$. All remaining monomials contain both variables and have total degree at least three. Absolute convergence on a smaller ball bounds their sum by the remainder in (19); the injective differential transfers it to the Lie algebra. The exponential map is Lipschitz on this ball. With (16), this proves (17).
+For completeness, the logarithm of the matrix product is analytic near $(0,0)$ in a faithful representation. It vanishes on each coordinate axis, and multiplication of the exponential series gives degree-two term $XY-YX$. All remaining monomials contain both variables and have total degree at least three. Absolute convergence on a smaller ball bounds their sum by the remainder in (19), and the injective differential transfers it to the Lie algebra. The exponential map is Lipschitz on this ball. With (16), this proves (17).
 
 The improvement in (18) uses cancellation from exact inverses. In a bi-invariant metric, smoothness of the adjoint representation gives
 $\|I-\operatorname{Ad}_z\|\leq C d_G(z,1)$. Varying $a$ along $a(t)=\exp(tE)a$, the right logarithmic velocity of $[a(t),b]$ is
-$E-\operatorname{Ad}_{a(t)ba(t)^{-1}}E$; its norm is at most $C d_G(b,1)|E|$. Varying $b(t)=\exp(tF)b$ with $a$ fixed gives velocity
+$E-\operatorname{Ad}_{a(t)ba(t)^{-1}}E$, of norm at most $C d_G(b,1)|E|$. Varying $b(t)=\exp(tF)b$ with $a$ fixed gives velocity
 $\operatorname{Ad}_aF-\operatorname{Ad}_{[a,b(t)]}F$. Its norm is at most $C d_G(a,1)|F|$, since
 $d_G(a,[a,b(t)])=d_G(a,1)$. Integrate these two estimates along shortest small logarithmic paths. They prove
 
@@ -231,7 +231,7 @@ $$
 
 whenever both factor errors are at most $\delta$. Substitution of (17), and the triangle inequality, prove (18). $\square$
 
-Both lemmas concern the full group, not its orthogonal quotient. All logarithms in their proof are at the identity of Spin. They apply to a small residual obtained by comparing any two nearby endpoints, even when those endpoints are near the other lift of an orthogonal target.
+Both lemmas take logarithms in the identity chart of the full Spin group. They apply to a small residual obtained by comparing any two nearby endpoints, even when those endpoints are near the other lift of an orthogonal target.
 
 ### Local seeds, first correction, and the word-cost recurrence
 
@@ -255,10 +255,10 @@ $$
  \tag{22}
 $$
 
-This is the local seed cost. It is a consequence of a control duration, not a presumed bounded-length net in a fixed library. Its constant is uniform in the moving alphabet.
+The local seed cost follows from the control duration with a constant uniform in the moving alphabet.
 
 We construct approximations $Q_r(u)$ for all $u\in U_h$ with error at most $\delta_r$ and rescaled word length at most $L_0 5^r$. Set $Q_0=P_D$ on $U_h$. Given $Q_{r-1}$, form
-$e=uQ_{r-1}(u)^{-1}$; its distance from 1 is at most $\delta_{r-1}$. Lemma 4 gives factors $a_e,b_e$ in $U_h$, since
+$e=uQ_{r-1}(u)^{-1}$, whose distance from 1 is at most $\delta_{r-1}$. Lemma 4 gives factors $a_e,b_e$ in $U_h$, since
 $A\sqrt{\delta_{r-1}}\leq A\sqrt{ah}\leq R\sqrt h$. Define
 
 $$
@@ -292,7 +292,7 @@ $$
  \tag{26}
 $$
 
-In particular, the **first** correction has error $O(h^{3/2})$ and added rescaled cost $O(h^{1/4})$: its factors are at Riemannian distance $O(\sqrt h)$, so (13)–(14) supply their coarse whole-slot seeds at that cost. This discharges the first-correction issue without assuming any finer accuracy from the shrinking letters. Subsequent levels use those same letters and the uniform errors (21); they incur no rounding floor at scale $h$.
+In particular, the **first** correction has error $O(h^{3/2})$ and added rescaled cost $O(h^{1/4})$: its factors are at Riemannian distance $O(\sqrt h)$, so (13)–(14) supply their coarse whole-slot seeds at that cost. Subsequent levels use those same letters, and their error bounds in (21) decrease to zero.
 
 The construction is an existence and cost argument. Choosing the coarse seeds in (14) uses the source's near-minimum control approximation. We make no constructive complexity assertion for finding those seeds at near-control-time cost.
 
@@ -315,23 +315,23 @@ $$
  \tag{28}
 $$
 
-For small enough $h$, $L_h\geq\tfrac12\log(1/h)$; for $r=0$, $5^r=1$. Thus, in both cases,
+For small enough $h$, $L_h\geq\tfrac12\log(1/h)$. At $r=0$ the length factor $5^r$ equals one. Thus, in both cases,
 
 $$
  5^r\leq C\left(1+\frac{\log(1/\epsilon)}{\log(1/h)}\right)^c.
  \tag{29}
 $$
 
-Equations (26) and (29) prove the upper half of (4). Equation (15), applied to a minimizing whole-slot word, proves the lower half; the minimum exists because a finite admissible word now exists and word lengths are nonnegative integers. Equation (13) then proves (5). The identity itself has zero minimal cost, by the empty word. Taking suprema in (5) proves (6) and the family statement (9).
+Equations (26) and (29) prove the upper half of (4). Equation (15), applied to a minimizing whole-slot word, proves the lower half. The minimum is attained because a finite admissible word exists and word lengths are nonnegative integers. Equation (13) then proves (5). The identity itself has zero minimal cost, by the empty word. Taking suprema in (5) proves (6) and the family statement (9).
 
 To verify the joint and equality cases explicitly, take the $c$-th root of the last expression in (6). It tends to zero exactly when
 $h^\beta(1+\log(1/\epsilon)/\log(1/h))\to0$, which is (7). If
 $\log(1/\epsilon)\leq b h^{-\alpha}$, the inequality
-$(1+x)^c\leq C_c(1+x^c)$, $x\geq0$, gives (8). At $\alpha=\beta$, the power $h^{1/4-\alpha c}$ equals one and the remaining factor $(\log(1/h))^{-c}$ still tends to zero. This proves the stated endpoint, rather than merely a strict exponent range. All other errors vanish because $D\to0$, $h\asymp D^2$, and $\epsilon\to0$.
+$(1+x)^c\leq C_c(1+x^c)$, $x\geq0$, gives (8). At $\alpha=\beta$, the power $h^{1/4-\alpha c}$ equals one and the remaining factor $(\log(1/h))^{-c}$ still tends to zero. All other errors vanish because $D\to0$, $h\asymp D^2$, and $\epsilon\to0$.
 
 The uniformity follows from precisely the frozen bounds in (13)–(14). Lemmas 3–4 depend only on the fixed dimension and metric. The constants $a,R,C_1,K$ can therefore be chosen once for a covered strict compact family, and every subsequent inequality remains uniform there. Although every physical letter tends to 1, none of the refinement constants presumes a noncollapsing discrete library. The degenerating seed length in unscaled slots is accounted for by (22) and (26).
 
-Finally, (3) is an exact equality for each $D$, not an asymptotic change of units. Since the common prefix is positive, $S(D,L;p,u_1)\to S_{\rm pre}>0$ as in [C, (39)]. For a fixed nonidentity target in the regime (6), it follows that
+Since the common prefix is positive, $S(D,L;p,u_1)\to S_{\rm pre}>0$ as in [C, (39)]. For a fixed nonidentity target in the regime (6), it follows that
 $\mathsf T_\epsilon(D,g)\sim(2S_{\rm pre}/h)d_0(1,g)$. The extension concerns this physical clock, including both target lifts.
 
 :::
@@ -404,7 +404,7 @@ $$
 
 Taking logarithms and multiplying by $h/\log M$ yields (10). If uniform convergence held, $\Delta\to0$, and (10) would force (11), since $h\log(1/h)\to0$. Substitution of $\epsilon=\exp(-b/h)$ gives (12), and the divergent case follows in the same way. The constants in (31) are uniform on the covered families, proving the corresponding uniform assertion. $\square$
 
-The restriction to small-control-cost targets in (31) is essential for the assertion about **every** $b>0$. A count using only the full diameter, as in [C, (40)], supplies a bounded-cost obstruction for sufficiently fast tolerances but alone does not exclude a small positive $b$. Here the small neighborhood forces a positive uniform excess already at $b/h$. The coarse lower volume $h^{2q_G}$ suffices; no sharp sub-Riemannian volume asymptotic is needed.
+The restriction to small-control-cost targets in (31) is essential for the assertion about **every** $b>0$. A count using only the full diameter, as in [C, (40)], supplies a bounded-cost obstruction for sufficiently fast tolerances but alone does not exclude a small positive $b$. Here the small neighborhood forces a positive uniform excess already at $b/h$. The estimate uses the lower volume bound proportional to $h^{2q_G}$.
 
 :::
 
@@ -412,9 +412,9 @@ The restriction to small-control-cost targets in (31) is essential for the asser
 
 The exponent $c$ and the error/length mechanism $\delta\mapsto O(\delta^{3/2})$, $L\mapsto5L$, belong to classical Solovay–Kitaev commutator refinement [DN, §§4.2 and 5]. The contribution here is the target-uniform added **rescaled physical cost** for the actual $D$-dependent equal-slot alphabet: the local seed bound (22), its preservation under (23), and the sum (26). The frozen control-distance theorem [C, (7)–(9)] requires $\epsilon\geq C_{\rm round}h$ and in particular covers $D^a$, $0<a<2$. The present theorem covers every fixed power of $h$, the stated stretched exponentials, and the more general regime (7).
 
-The frozen native waist excerpt [N] concerns a different endpoint-approximation problem. After common waist registration, the rational extension $(3+4i)/5$ gives a **fixed** dense $\operatorname{SU}(2)$ library of normalized tangent gates, with normalized words fixing the waist normal $i$ of the form $(ib\bar i,b)$. It approximates a supplied signed tangent lift in $\operatorname{SU}(2)$ within $\epsilon$, with projected tangent-operator error at most $2\epsilon$, and states the fixed-library Solovay–Kitaev length $O(\log(1/\epsilon)^c)$. At its short shape scale $t$, choosing $\epsilon=t^{2+\eta}$, $\eta>0$, preserves the second-order endpoint separation. The excerpt also records a logarithmic existence bound using its algebraic-library spectral gap. Those fixed-library endpoint results are prior input at their stated scope; they are not a theorem about the shrinking $s_j(D)$, minimal Clairaut control time, or full $\operatorname{Spin}(m+1)$ for all $m$.
+The frozen native waist excerpt [N] concerns a different endpoint-approximation problem. After common waist registration, the rational extension $(3+4i)/5$ gives a **fixed** dense $\operatorname{SU}(2)$ library of normalized tangent gates, with normalized words fixing the waist normal $i$ of the form $(ib\bar i,b)$. It approximates a supplied signed tangent lift in $\operatorname{SU}(2)$ within $\epsilon$, with projected tangent-operator error at most $2\epsilon$, and states the fixed-library Solovay–Kitaev length $O(\log(1/\epsilon)^c)$. At its short shape scale $t$, choosing $\epsilon=t^{2+\eta}$, $\eta>0$, preserves the second-order endpoint separation. The excerpt also records a logarithmic existence bound using its algebraic-library spectral gap. The frozen result quantifies the gate count in that fixed tangent library. Equations (4) and (5) quantify the cost for the moving Clairaut menu in the full Spin group.
 
-The same excerpt's ordered integer construction exactly replays a **prescribed finite normalized word**, using prime tags and denominator clearing; it does not turn an approximating endpoint into an exact target. Its literal fixed-priority 64-rule list, without that compilation, repeatedly selects its initially enabled gate and has only the accumulated actions $I,G,G^2$. The tagged replay has the precise alphabet, integer semantics, and rule costs stated in [N]. Neither rule count nor fixed native gate length is the physical duration $2S(D,L;p,u_1)$ of an allowable Clairaut comparison. The common waist detours preserve the equalities of clocks for their own paired routes; they do not identify that clock or those operators with the reflected geodesic/right-join alphabet here. The relation between these two physical clocks remains open.
+The same excerpt's ordered integer construction exactly replays a **prescribed finite normalized word**, using prime tags and denominator clearing, so it realizes the endpoint of that word. Its literal fixed-priority 64-rule list, without that compilation, repeatedly selects its initially enabled gate and has only the accumulated actions $I,G,G^2$. The tagged replay has the precise alphabet, integer semantics, and rule costs stated in [N]. The common waist detours preserve the clock equalities of their paired routes. The reflected comparisons use the physical slot duration $2S(D,L;p,u_1)$. The relation between the two clocks and their registered operators remains open.
 
 The existing arithmetic application remains conditional on exactly the frozen inputs and additional selector of [C, §7]. In this paragraph, $K\geq1$ is that source's fixed catalogue depth and $r$ its waist radius. With
 
@@ -608,7 +608,7 @@ $$
 
 Indeed $e^{-jb}A_j(s)$ tends uniformly to $1/(2r\sqrt{e^{2s}-1})$, and the density multiplied by $e^{jb}$ tends uniformly to $2e^b e^{-s}/\pi$. The integrand $e^{-s}/\sqrt{e^{2s}-1}$ is the derivative of $\sqrt{1-e^{-2s}}$. Each band integral tends to the right-hand side of (C4), and the Cesàro mean has the same limit. The coefficient tends to $1/(\pi r)$ as the margin tends to zero after this calculation.
 
-The largest inversion factor on the first $J$ retained bands is of order $e^{Jb}$, while the phase mass with $y\ge Jb$ is $(2/\pi)\arcsin(e^{-Jb})$ and is of order $e^{-Jb}$. This comparison concerns the high-band tail; the discarded margins have their own mass. The right order of quantifiers is essential: construct the limiting probe at each fixed strict geometry, then evaluate its conditioning under the phase law. The proposition gives a law for that coefficient and a fixed-threshold occurrence limit. A common finite step on the infinite catalogue, or a measurement-noise law, would require additional hypotheses.
+The largest inversion factor on the first $J$ retained bands is of order $e^{Jb}$, while the phase mass with $y\ge Jb$ is $(2/\pi)\arcsin(e^{-Jb})$ and is of order $e^{-Jb}$. This comparison concerns the high-band tail. The discarded margins have their own mass. The calculation takes the geometric limit at each fixed strictly admissible momentum before evaluating conditioning under the phase law. The proposition gives a law for that coefficient and a fixed-threshold occurrence limit. A common finite step on the infinite catalogue, or a measurement-noise law, would require additional hypotheses.
 
 :::
 
@@ -616,5 +616,5 @@ The largest inversion factor on the first $J$ retained bands is of order $e^{Jb}
 
 - **[C]** *Control-distance limit for equal-slot Clairaut comparisons*, the [immutable control-distance chapter at revision f4b2636c55](https://github.com/the-omega-institute/trureturing-books/blob/f4b2636c550001d7b381665eaaab85d245b481e0/books/omega-unification/en/appendix-g-clairaut-control-distance.md) in G.10. Its definitions (1)–(6), physical geometry and expansions (14)–(20), local correction (21)–(24), full-Spin diameter (25)–(26), current-alphabet rounding (28)–(35), lower bound (36), and compact-family distance transport (37) are the mathematical premises used here. Its §7 and (52)–(57) specify the separate inherited arithmetic application. The chapter itself pins the geometry sources *Sharp comparison counts under a common Clairaut clock* and *Direction Rank and Scale Coverage under a Common Clairaut Clock*, including their equation-level dependencies.
 - **[DN]** Christopher M. Dawson and Michael A. Nielsen, *[The Solovay–Kitaev algorithm](https://arxiv.org/abs/quant-ph/0505030v2)*, arXiv:quant-ph/0505030v2, especially §§4.2 and 5. Attribution is to classical fixed-library balanced-commutator refinement and the exponent $\log5/\log(3/2)$. The local estimates and moving-alphabet cost needed in this note have been proved here.
-- **[MN]** Malkoun and Nahlus, Journal of Lie Theory **27** (2017), 1027–1032, DOI **10.5802/jolt.980**, Theorem B, Corollary C, and Lemma 2.3, on orthogonal Cartan subalgebras and the commutator image. This is the scholarly source for that mechanism; The balanced-commutator section above gives the self-contained real-skew-matrix argument and quantitative bound used in this proof.
+- **[MN]** Malkoun and Nahlus, Journal of Lie Theory **27** (2017), 1027–1032, DOI **10.5802/jolt.980**, Theorem B, Corollary C, and Lemma 2.3, on orthogonal Cartan subalgebras and the commutator image. The balanced-commutator section above supplies the quantitative argument for real skew matrices used here.
 - **[N]** *A common waist frame and exact integer execution of its gate words*, the [frozen native waist section at revision faafe43fb0](https://github.com/the-omega-institute/trureturing-books/blob/faafe43fb08baf5bba0a93d7040adc31f77e5a4c/books/omega-unification/en/appendix-a-arc-body-transport.md#ou-short-waist-native-replay), in particular its fixed rational tangent-library paragraph, logarithmic endpoint-existence paragraph, and “Ordered integer execution.” Its linked Books source for ordered divisibility semantics is chapter 16 of *Omega Math* at revision `31ca62e13aefed1802c1fb0e38df5f2dd981b10d`, lines 116–124, as recorded in that excerpt.
