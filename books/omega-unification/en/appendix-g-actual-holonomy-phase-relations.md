@@ -4,7 +4,7 @@ Two equal-time protocols on the same actual minimal arc body have identical orde
 
 ## The two equal-time routes
 
-Use the two actual closed paths from the [registered normal-triangle construction](https://github.com/the-omega-institute/trureturing-books/blob/5ce349b9e075690037ad824ba13e3bb2174f4b55/books/omega-unification/en/appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport). At the rational cleared normals
+Use the two actual closed paths from the [registered normal-triangle construction](https://github.com/the-omega-institute/trureturing-books/blob/5ce349b9e075690037ad824ba13e3bb2174f4b55/books/omega-unification/en/appendix-a-arc-body-transport.md#L19-L46). At the rational cleared normals
 $$
 n_0=(1,7,0,0)/5,\quad n_1=(-1,7,0,0)/5,\quad
 n_2=(1,0,7,0)/5,\quad n_3=(1,0,0,7)/5
@@ -91,7 +91,7 @@ For instance, use only the prime phases $x_1,x_2$ and compare $(f(x_1),f(x_2),\p
 
 ## Keeping the lower-order match at every finite height
 
-Draw three independent fair signs $\eta_1,\eta_2,\eta_3$, independent of $\gamma$ and the tangent. Multiply the four deterministic choice signs by $(\eta_1,\eta_2,\eta_3,\eta_1\eta_2\eta_3)$, using the same mask law in both protocols. Its own distribution is uniform on the eight sign words with product $+1$, so each proper subset has a uniform law. The product of the mask signs is $+1$. Conditional on each zero all proper marginals are now exactly uniform, and the two full moments are $\pm \kappa_H$, where
+Draw three independent fair signs $\eta_1,\eta_2,\eta_3$, independent of $\gamma$ and the tangent. Multiply the four deterministic choice signs by $(\eta_1,\eta_2,\eta_3,\eta_1\eta_2\eta_3)$, using the same mask law in both protocols. Its own distribution is uniform on the eight sign words with product $+1$, so each proper subset has a uniform law. The product of the mask signs is $+1$. For each fixed zero, every proper marginal is uniform. Averaging over the zero occurrences gives the full moments $\pm \kappa_H$, where
 $$
 \kappa_H=\frac1{N(H)}\sum_{0<\gamma\le H}
  f(\gamma\log 7) f(\gamma\log 11) f(\gamma\log 13) f(\gamma\log 1001).

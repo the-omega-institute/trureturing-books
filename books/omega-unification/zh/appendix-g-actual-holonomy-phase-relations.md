@@ -4,7 +4,7 @@
 
 ## 两条等时闭路
 
-沿用[已配准的法线三角形构造](https://github.com/the-omega-institute/trureturing-books/blob/5ce349b9e075690037ad824ba13e3bb2174f4b55/books/omega-unification/zh/appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)中的两条实际闭路。取消去共同根号因子的有理法线
+沿用[已配准的法线三角形构造](https://github.com/the-omega-institute/trureturing-books/blob/5ce349b9e075690037ad824ba13e3bb2174f4b55/books/omega-unification/zh/appendix-a-arc-body-transport.md#L19-L46)中的两条实际闭路。取消去共同根号因子的有理法线
 $$
 n_0=(1,7,0,0)/5,\quad n_1=(-1,7,0,0)/5,\quad
 n_2=(1,0,7,0)/5,\quad n_3=(1,0,0,7)/5
@@ -93,7 +93,7 @@ $$
 
 ## 在任意有限高度保持低阶匹配
 
-抽取三个独立的公平符号 $\eta_1,\eta_2,\eta_3$，与 $\gamma$ 及切向独立。将四个确定性选择的符号逐位乘以 $(\eta_1,\eta_2,\eta_3,\eta_1\eta_2\eta_3)$，两协议使用同一掩码分布。该分布在乘积为 $+1$ 的八个符号字上均匀，所以其每个真边缘律都均匀。掩码符号乘积为 $+1$。给定每个零点，全部真边缘律因而严格均匀，两协议的完整矩分别为 $\pm \kappa_H$，其中
+抽取三个独立的公平符号 $\eta_1,\eta_2,\eta_3$，与 $\gamma$ 及切向独立。将四个确定性选择的符号逐位乘以 $(\eta_1,\eta_2,\eta_3,\eta_1\eta_2\eta_3)$，两协议使用同一掩码分布。该分布在乘积为 $+1$ 的八个符号字上均匀，所以其每个真边缘律都均匀。掩码符号乘积为 $+1$。固定任一个零点时，各真边缘律都严格均匀。再按零点出现项取平均，两协议的完整矩分别为 $\pm \kappa_H$，其中
 $$
 \kappa_H=\frac1{N(H)}\sum_{0<\gamma\le H}
  f(\gamma\log 7) f(\gamma\log 11) f(\gamma\log 13) f(\gamma\log 1001).
