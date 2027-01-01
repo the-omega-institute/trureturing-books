@@ -198,6 +198,7 @@
     - [等时切向返回的观察不变量](appendix-a-common-clock-two-axis-observation.md)
       - [校准零点截止的方向信息](appendix-a-common-clock-cutoff-information.md)
       - [标架记录与同钟等价](appendix-a-common-clock-frame-records.md)
+    - [同一 Clairaut 时钟下的一次与两次直角转向](appendix-g-clairaut-clock-right-turns.md)
     - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [原生 Cayley 直角路径与霍普夫投影](appendix-a-native-cayley-projections.md)
         - [Cayley 最低守卫支的精确曲线](appendix-a-native-cayley-low-guard-profile.md)
