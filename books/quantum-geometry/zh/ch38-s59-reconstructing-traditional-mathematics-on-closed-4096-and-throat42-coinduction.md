@@ -354,6 +354,8 @@ $$
 
 对固定程序、装载器、长度和输入域，若每个获准的该长度位串装载后都能停机，[长度族的共同燃料](lean:D5/S0/Computability/WordNetwork/ResourceBounds.length_fuel_iff)给出使它们全都返回停机结果的最小预算。空域的预算为零。装载本身也占格。[原生产表初带下界](lean:D5/S0/Computability/WordNetwork/ResourceBounds.load_program_cells)中，$q$ 是字母数，$h$ 是标签数。左带上 $q(h-1)$ 条混合规则各至少占 $12q$ 格，故停机之前、第一拍尚未开始时，左带已至少有 $(12q)q(h-1)$ 格。这里计量的是原带的逻辑显式格。实际能否物化、接收及执行某个完整请求，以及替代表示占用的空间和时间，需要各自的运行证据。
 
+**何时增加显式格。** 设实际继续路径的初末显式总长为 $S_0,S_1$，初末左表长为 $L_0,L_1$。计左移 $a$ 次、右移 $b$ 次、空左表上的左移 $e$ 次、在隐含扫描格上的写入 $i$ 次。[原带边界计数](lean:D5/S0/Computability/WordNetwork/TapeBoundaryAccounting.tally_account)给出 $S_1=S_0+e+i$ 和 $L_1+a=L_0+b+e$。空左表上左移多表示一格空白。在隐含扫描格上写入则使该格成为显式格。从全空带开始向左移时，两项同时计入。在合法且对齐的同轴运行中，该路径的初末带分别与参考路径一致，故同一格数关系适用于[同轴继续路径](#ch38-axis-tape-run)。
+
 <a id="ch38-bitag-circuit-tick"></a>
 
 **把原码控制电路接回同一字带。** [逐拍等式](lean:D5/S3/Quantum/Algebra/AffineWalsh/CircuitTick.circuitTick_eq_tick) 对任意带配置成立。执行先查状态，再查扫描格。两者合法时，由一次共享交换的原码电路发出下一状态和操作两个完整字，再用原指令解码及带更新函数。若状态字为 6 且扫描字为 4，先报状态故障。状态字为 0 而扫描字为 4 时，报记号故障。状态字为 5 且扫描字为空白时，返回真停机并原样保留两侧带。
