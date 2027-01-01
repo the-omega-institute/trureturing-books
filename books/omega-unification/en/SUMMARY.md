@@ -195,6 +195,7 @@
     - [Reflection Quotients and Proper Time of the Arc Body](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
     - [Oriented Right-Angle Diagonals on the Arc Body](appendix-g-oriented-right-angle-diagonals.md)
+    - [Native inverse triangles and an exact four-circuit parity gap](appendix-g-native-inverse-triangle-parity.md)
     - [Observer Invariance for Common-Clock Tangent Returns](appendix-a-common-clock-two-axis-observation.md)
       - [Directional Information at the Calibrated Zero Cutoffs](appendix-a-common-clock-cutoff-information.md)
       - [Recorded Frames and Common-Clock Equivalence](appendix-a-common-clock-frame-records.md)
