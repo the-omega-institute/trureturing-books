@@ -13,6 +13,8 @@ This appendix collects the monograph's technical arguments on **four-dimensional
 
 > **Companion split:** Bond-current flux recovery and sitewise quartic cumulants for the nineteen-site Gaussian shell live in [Appendix A.14](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current), and static source calibration in the quartic action lives in [Appendix A.2](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange) (with redirect anchors preserved in [H.2](appendix-a-transfer-spectrum.md)).
 
+The [free Schwinger limit under H.4](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger) supplies the complete joint Schwartz convergence and full polynomial reflection-positivity proof for three tastes in all sixteen slots. It uses one simplex metric at the infinite-volume Fourier endpoint and leaves the finite-spacing obstructions and the interacting Question 2 open.
+
 ## H.0 Section Overview and Monograph Links {#sec-ou-apph-index}
 
 | Section | Entry | Core Certificates & Derivations | Monograph Home & Known-Physics Domain |

@@ -6,6 +6,8 @@
 
 以下为有限维的书面论证（ARGUED）。比较均在固定链上、高斯定律的群平均之前进行，泛函不归一化。只有 H.4.6 的具体磁场例子和该背景上的推论用到两项条件性惯性读数。
 
+对恒等链理论，[共同度量 Schwinger 极限](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger)保留这些实际投影源及全部十六个槽。其完整证明在无限体积 Fourier 端点给出三个独立无质量味及整个极限多项式代数上的反射正性，并另行保留有限奇异源律。
+
 ## H.4.1 同一组链上的壁与独立源 {#sec-ou-apph-h16-gates}
 
 沿用[第七章 §7.3.3](ch07-chiral-three-generations.md#sec-ou-ch07-smg-balanced-selection-and-leakage) 和 [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) 的槽次序。令 $D_5=V\oplus W=\mathbb C^3\oplus\mathbb C^2$，取

@@ -6,6 +6,8 @@ The answer changes if we also keep sources after each hopping layer and temporal
 
 These are finite written arguments (ARGUED). We compare unnormalized functionals at fixed links before the Gauss averages. Only the magnetic example in H.4.6 and the conclusions at that field depend on two conditional inertia counts.
 
+For the identity-link theory, the [common-metric Schwinger limit](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger) retains these actual projected sources and all sixteen slots. Its complete proof gives three independent massless tastes and reflection positivity on the full limiting polynomial algebra at the infinite-volume Fourier endpoint, with the finite singular-source law retained separately.
+
 ## H.4.1 The wall and independent sources on the same links {#sec-ou-apph-h16-gates}
 
 Use the slot order of [Chapter 7, §7.3.3](ch07-chiral-three-generations.md#sec-ou-ch07-smg-balanced-selection-and-leakage) and [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal). Put $D_5=V\oplus W=\mathbb C^3\oplus\mathbb C^2$ and take

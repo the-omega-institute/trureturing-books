@@ -322,6 +322,7 @@
     - [五步 Weyl 行列式线上希格斯截面的指数局域测度流](appendix-h-native-higgs-current-locality.md)
     - [反射正的规范–希格斯测度与五步 Wilson 算子的统一谱隙](appendix-h-native-higgs-positive-weight.md)
   - [H.4 十六槽镜像壁与外尔轻模能否共用一套源？](appendix-h-h16-common-sources.md)
+    - [原始自由投影本征场的共同度量 Schwinger 极限](appendix-h-native-free-schwinger.md)
     - [五步外尔场在闭半格上的反射障碍](appendix-h-native-weyl-reflection-obstruction.md)
   - [H.5 十六槽镜像壁在冻结链与动力学链上能否分出独立二次因子？](appendix-h-h16-quadratic-factor.md)
   - [H.6 十六槽镜像壁上谱希格斯场的配对输运与连通响应](appendix-h-h16-spectral-higgs.md)

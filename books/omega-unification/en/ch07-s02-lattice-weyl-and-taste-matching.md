@@ -52,7 +52,7 @@ Turning to four-dimensional Euclidean lattices, constant fluxes share the ration
    \frac{25 - 5\sqrt{5}}{4} \;<\; m \;<\; \frac{7}{2},
    $$
 
-   the free kernel yields exactly **three same-chirality Weyl species**, with a uniform overlap gap equal to the distance from $m$ to the nearer window endpoint (attained whenever the box side length is a multiple of $30$).
+   the free kernel yields exactly **three same-chirality Weyl species**, with a uniform overlap gap equal to the distance from $m$ to the nearer window endpoint (attained whenever the box side length is a multiple of $30$). At $m=139/40$, the [complete free Schwinger theorem in H.4](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger) proves joint Schwartz convergence and full limiting polynomial reflection positivity in all sixteen slots with one simplex metric.
 2. **Smooth-flux Pfaffian index law**: for the strictly closed 5-step kernel (forcing the negative diagonal step to equal the inverse product of the four coordinate links) at $m = 139/40$, whenever every unit-charge plaquette principal turn is at most $2^{-29}$, the chiral index equals precisely
 
    $$

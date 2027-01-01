@@ -13,6 +13,8 @@
 
 > **关联拆分**：与十九站高斯壳相关的键流反演与逐站四次连通矩独立编入 [附录 A.14](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)，十九站四次作用的静态源标定归入 [附录 A.2](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange)（[H.2](appendix-a-transfer-spectrum.md) 保留对应原锚点跳转）。
 
+[H.4 下的自由 Schwinger 极限](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger)给出全部十六个槽中三个味的完整联合 Schwartz 收敛与全多项式反射正性证明。它在无限体积 Fourier 端点使用同一个单纯形度量，保留有限格距障碍，并不解决相互作用的第二问。
+
 ## H.0 分节总览与正文衔接 {#sec-ou-apph-index}
 
 | 分节 | 专题入口 | 核心证书与推导 | 对应正文与已知物理 |
