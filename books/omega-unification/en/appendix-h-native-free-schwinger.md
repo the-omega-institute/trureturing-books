@@ -246,10 +246,11 @@ where $\sigma_j>0$ are the nonzero singular values. Every null column
 and null row must be inserted. At a positive pair either both variables
 are inserted, or neither is and the displayed density term supplies them.
 Extraction gives the original ordering signs. The vacuum is zero exactly
-when a null mode is present, the top source always survives, and insertion
-of just null variables has modulus $\prod_j\sigma_j$, including empty
-product one, times the unit-line coordinate. No inverse or normalized
-vacuum is assigned at such a zero. For general complex characters,
+when a null mode is present, and the top source always survives. The complex
+coefficient for inserting just the null variables is the original extraction
+sign times $\prod_j\sigma_j$ times the unit-line coordinate of modulus one.
+The coefficient's modulus is the product, with empty product one. No inverse
+or normalized vacuum is assigned at such a zero. For general complex characters,
 the criterion for a light center to be present is exactly (11), not a
 special real-spin criterion.
 
@@ -604,8 +605,9 @@ powers. Quotient its null space and complete to a Hilbert space; the
 inner product of two decomposable wedge vectors is the determinant of
 their $K$-pairings. For finite families this also follows by factoring
 their positive Gram matrix as $V^*V$; the determinants in (36) are
-Gram inner products of wedge columns of $V$. Consequently every
-matrix in (36) is positive semidefinite.
+Gram inner products of wedge columns of $V$. Consequently the Gram matrix
+obtained from (36) by indexing rows and columns with the same finite family
+of wedge monomials is positive semidefinite.
 
 Given any positive-time polynomial $F$, write $F=WG$ with
 $G=W^{-1}F$, and expand $G$ into its finitely many homogeneous
