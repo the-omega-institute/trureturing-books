@@ -192,7 +192,7 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 用两张表的早期版本做有限重放，核对了擦除后相同的两项分别得到不同类型，也核对了语法正确但类型错误的标注、声称的类型或正规项不符，以及燃料不足这几种情况。
 
-在含两个原子 0 假设的原 K 丢弃样例中，常量 K 先作用于变量 0，再作用于变量 1。检查机和正规化机各自装载同一份 43 位输入，在 87,299 和 87,687 拍首次真停，完整终带分别有 97 和 61 格。检查读回原子 0，正规化读回原上下文及变量 0 的完整 21 位帧。提交这两个预算和该正规形，原重放验收通过。分别将其中一项预算减一拍，会得到该阶段的燃料耗尽判词。[两台直接机的实测与读回](https://github.com/the-omega-institute/trureturing-books/issues/11841#issuecomment-8283145361)
+在含两个原子 0 假设的原 K 丢弃样例中，常量 K 先作用于变量 0，再作用于变量 1。检查机和正规化机各自装载同一份 43 位输入，在 87,299 和 87,687 拍首次真停，完整终带分别有 97 和 61 格。检查读回原子 0，正规化读回原上下文及变量 0 的完整 21 位帧。提交这两个预算和该正规形，原重放验收通过。分别将其中一项预算减一拍，会得到该阶段的燃料耗尽判词。
 
 <a id="ch38-typed-sk-six-state-acceptance"></a>
 
@@ -220,9 +220,9 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 取空上下文中的恒等项。令 $A$ 为编号 0 的原子，声明类型为 $A\to A$，提交原项为正规形，检查和正规化的源预算分别为 222,529 和 155,971。原请求编码为 953 位，源验收返回 0，表示接受。每次只改一项：将声明改为 $A$，读出类型不符（6）；将正规形改为变量 0，读出正规形不符（12）；将检查预算减一，读出检查燃料耗尽（1）；将正规化预算减一，读出正规化燃料耗尽（7）。原正例给出了 $A\to A$ 的可推导性见证。
 
-对五份请求分别从原装载出发，符号证明给出各自的首停预算及完整终带。此前的预算全部耗尽，足额预算使原表与电路交回同一完整终带，再按上述代码读出验收结果。独立窗口核验覆盖正例的 512 和 7,680 个继续拍，以及四个对照各 512 个继续拍。剩余轨迹和完整终带由证明给出。[五例的原判词与停机证据](https://github.com/the-omega-institute/trureturing/issues/47861#issuecomment-8274416703)
+对五份请求分别从原装载出发，符号证明给出各自的首停预算及完整终带。此前的预算全部耗尽，足额预算使原表与电路交回同一完整终带，再按上述代码读出验收结果。Omega Institute 的[独立窗口核验](https://github.com/the-omega-institute/trureturing-experiments/blob/2375ab91cb454f02cbb75e3ff5c407a011d07e90/experiments/quantum-geometry/archives/n3-identity-finite-windows/verification.md)覆盖正例的 512 和 7,680 个继续拍，以及四个对照各 512 个继续拍。两项短预算对照共用同一窗口的一次可执行核验，Lean 分别把该窗口接到各自的原带。剩余轨迹和完整终带由证明给出。
 
-把声明和所提交的正规形一并改错，源验收先报类型不符（6）。若检查预算也少一拍，则先报检查燃料耗尽（1）。若只少一拍正规化燃料，类型不符仍先返回（6），正规化器也不执行。若恢复正确声明，保留错误的正规形和短一拍的正规化预算，则先报正规化燃料耗尽（7）。四份组合请求均为 477 位。[实测判词与首停证明](https://github.com/the-omega-institute/trureturing/issues/47861#issuecomment-8283029814)
+把声明和所提交的正规形一并改错，源验收先报类型不符（6）。若检查预算也少一拍，则先报检查燃料耗尽（1）。若只少一拍正规化燃料，类型不符仍先返回（6），正规化器也不执行。若恢复正确声明，保留错误的正规形和短一拍的正规化预算，则先报正规化燃料耗尽（7）。四份组合请求均为 477 位。
 
 <a id="ch38-typed-sk-proof-search"></a>
 
@@ -236,7 +236,7 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 [反模型恰在搜索返回假时提取成功](lean:D5/S0/Rewriting/TypedSKCountermodel.extract_iff_search)。取包含投影后假设的上下文子集为世界，以包含关系为边，并从闭包标记读出原子真值。[所得反模型通过独立检查，世界数至多为 $2^m$](lean:D5/S0/Rewriting/TypedSKCountermodel.extract_valid)，其中 $m$ 是原输入的不同子公式数。检查器核对编号范围、根可达性、偏序和原子真值沿边的保持，又核对根强制全部原假设而不强制目标。判断蕴含时检查所有可达世界，包括当前世界。对任何给定模型，[只要检查通过，原请求在完整的带类型 SK 演算中就不可推导](lean:D5/S0/Rewriting/TypedSKCountermodel.check_sound)，即使推导的中间公式可超出输入子公式域。
 
-[目标编解码](lean:D5/S0/Rewriting/TypedSKGoalCodec.decode_exact)从完整数值输入恢复上下文和目标，保留假设的顺序及重数。[正证书解码](lean:D5/S0/Rewriting/TypedSKProofWire.decode_exact)核对同一上下文和目标及正支标签，再读出带标注项、所声称的正规形以及检查与正规化的两项预算。这些字段组成[原执行验收](#ch38-typed-sk-proof-acceptance)的提交。固定的空上下文恒等例由此读出 1,905 位正证书，交原验收重放。[原证书与验收记录](https://github.com/the-omega-institute/trureturing/issues/47868#issuecomment-8279462799)
+[目标编解码](lean:D5/S0/Rewriting/TypedSKGoalCodec.decode_exact)从完整数值输入恢复上下文和目标，保留假设的顺序及重数。[正证书解码](lean:D5/S0/Rewriting/TypedSKProofWire.decode_exact)核对同一上下文和目标及正支标签，再读出带标注项、所声称的正规形以及检查与正规化的两项预算。这些字段组成[原执行验收](#ch38-typed-sk-proof-acceptance)的提交。固定的空上下文恒等例由此读出 1,905 位正证书，交原验收重放。
 
 这给出了有限搜索的两种可核验输出。从只给上下文和目标的输入出发，在给定外预算内实际运行固定六态机、完成搜索并从完整终带读回相应证据，仍待实现。
 
