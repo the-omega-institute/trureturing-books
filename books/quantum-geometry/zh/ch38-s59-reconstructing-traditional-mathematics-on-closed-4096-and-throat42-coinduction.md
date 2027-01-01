@@ -236,6 +236,8 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 [反模型恰在搜索返回假时提取成功](lean:D5/S0/Rewriting/TypedSKCountermodel.extract_iff_search)。取包含投影后假设的上下文子集为世界，以包含关系为边，并从闭包标记读出原子真值。[所得反模型通过独立检查，世界数至多为 $2^m$](lean:D5/S0/Rewriting/TypedSKCountermodel.extract_valid)，其中 $m$ 是原输入的不同子公式数。检查器核对编号范围、根可达性、偏序和原子真值沿边的保持，又核对根强制全部原假设而不强制目标。判断蕴含时检查所有可达世界，包括当前世界。对任何给定模型，[只要检查通过，原请求在完整的带类型 SK 演算中就不可推导](lean:D5/S0/Rewriting/TypedSKCountermodel.check_sound)，即使推导的中间公式可超出输入子公式域。
 
+[目标编解码](lean:D5/S0/Rewriting/TypedSKGoalCodec.decode_exact)从完整数值输入恢复上下文和目标，保留假设的顺序及重数。[正证书解码](lean:D5/S0/Rewriting/TypedSKProofWire.decode_exact)核对同一上下文和目标及正支标签，再读出带标注项、所声称的正规形以及检查与正规化的两项预算。这些字段组成[原执行验收](#ch38-typed-sk-proof-acceptance)的提交。固定的空上下文恒等例由此读出 1,905 位正证书，交原验收重放。[原证书与验收记录](https://github.com/the-omega-institute/trureturing/issues/47868#issuecomment-8279462799)
+
 这给出了有限搜索的两种可核验输出。从只给上下文和目标的输入出发，在给定外预算内实际运行固定六态机、完成搜索并从完整终带读回相应证据，仍待实现。
 
 <a id="ch38-word-network-type-observation"></a>

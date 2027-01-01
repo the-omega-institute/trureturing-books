@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c7e8964b01b9f614cda45bc0386d8f3fd2f197f4",
-  "pinned_at": "2027-01-01T13:18:17Z",
+  "commit": "e63b1ebbbc1220fcf01fd696a1ffbb1c9a17aeaa",
+  "pinned_at": "2027-01-01T14:28:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1734,6 +1734,19 @@
         "propext"
       ]
     },
+    "D5/S0/Rewriting/TypedSKGoalCodec.decode_exact": {
+      "module": "D5/S0/Rewriting/TypedSKGoalCodec",
+      "name": "D5.S0.Rewriting.TypedSKGoalCodec.decode_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:b6e25b5bcc6f4d80a562bf620c12a3a5823c6bc2686d2b62a104252518fae34f",
+      "line": 168,
+      "signature": "theorem decode_exact (input : Nat) (Γ : List Ty) (a : Ty) : decode input = some (Γ, a) ↔ input = encode Γ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S0/Rewriting/TypedSKNormalization.step_none_iff": {
       "module": "D5/S0/Rewriting/TypedSKNormalization",
       "name": "D5.S0.Rewriting.TypedSK.Normalization.step_none_iff",
@@ -1849,6 +1862,19 @@
       "line": 438,
       "signature": "theorem search_iff_derives (Γ : List Ty) (a : Ty) : search Γ a = true ↔ Derives Γ a",
       "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Rewriting/TypedSKProofWire.decode_exact": {
+      "module": "D5/S0/Rewriting/TypedSKProofWire",
+      "name": "D5.S0.Rewriting.TypedSKProofWire.decode_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:52abab2afe44ddc88f2f6d365fc2d77f25917fcae05c0e0d17306ef13baa3c3a",
+      "line": 84,
+      "signature": "theorem decode_exact (Γ : List Ty) (a : Ty) (code : Nat) (t : Term) (e : Evidence) : decode Γ a code = some (t, e) ↔ code = encode Γ a t e",
+      "axioms": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
