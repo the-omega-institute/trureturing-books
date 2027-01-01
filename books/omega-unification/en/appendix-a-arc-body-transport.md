@@ -1,6 +1,6 @@
 # G.10 Boundary Transport and Clocks on the Minimal Arc Body
 
-The actual boundary of the minimal-arc body and the round $S^3$ reference model have different transport laws. We first compute the actual connection and normal clocks, then compare direct and folded routes. Shrinking rotors that retain every native address yield diffusive and frozen path limits at the raw clock, with explicit mark information, actual-body observations and geometric limits.
+The actual boundary of the minimal-arc body and the round $S^3$ reference model have different transport laws. We first compute the actual connection and normal clocks, then compare direct and folded routes. For exact reflected comparisons sharing a Clairaut clock, [sharp comparison counts](appendix-g-clairaut-comparison-count.md) quantify the cost of approximating full Spin transport on retained compact phase bands. Shrinking rotors that retain every native address yield diffusive and frozen path limits at the raw clock, with explicit mark information, actual-body observations and geometric limits.
 
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy-transport}
 

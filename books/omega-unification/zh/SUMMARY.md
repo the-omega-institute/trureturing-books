@@ -221,6 +221,7 @@
       - [同钟回路五均值读数的有限零点标定](appendix-g-finite-prime-readout-calibration.md)
       - [静态角探测器与素数方向的损失](appendix-g-static-angle-detector-ranks.md)
     - [反射短路线的配准传输](appendix-g-reflected-route-transport.md)
+    - [同一 Clairaut 时钟下比较次数的同阶上下界](appendix-g-clairaut-comparison-count.md)
     - [盲观测轴附近最优滚转的灵敏度](appendix-g-pole-roll-resolution.md)
     - [严格锐角原始门的时钟等价与内禀标架](appendix-a-native-strict-acute-clock-equivalence.md)
       - [物理重叠纤维折叠与条件性](appendix-a-native-overlap-fold-geometry.md)
