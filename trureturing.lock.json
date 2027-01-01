@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6aafbed3737daaa48341091a91220d7eb1333394",
-  "pinned_at": "2026-12-31T21:48:46Z",
+  "commit": "4aa844b2caa6a6c27c55cfc76e4667db8c59271e",
+  "pinned_at": "2027-01-01T09:45:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1149,6 +1149,18 @@
       "statement_id": "sha256:c8dff372366f68cb3f00b6f2e77fe8e864e3b3eb2c63d9ee4840c3a07fce94b8",
       "line": 183,
       "signature": "theorem Program.wordTable_read {states : Nat} (p : Program states) (q : Fin states) (s : Fin 4) : Instruction.ofWords (p.wordTable.get q |>.get s) = some (p.rom.get q |>.get s)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/WordNetwork/TapeBoundaryAccounting.tally_account": {
+      "module": "D5/S0/Computability/WordNetwork/TapeBoundaryAccounting",
+      "name": "D5.S0.Computability.WordNetwork.TapeBoundaryAccounting.tally_account",
+      "kind": "theorem",
+      "statement_id": "sha256:9d11c3df870e928083fe2be83a0c6f8c66d1a4a8260e3302ee271a4b9d5d50a7",
+      "line": 156,
+      "signature": "theorem tally_account {states : Nat} (p : Program states) (start : Config) (n : Nat) (last : Config) : Advances p n start last ↔ ∃ e, tally p n start = some (last,e) ∧ last.tape.size = start.tape.size + e.leftEdges + e.implicitWrites ∧ last.tape.left.length + e.leftMoves = start.tape.left.length + e.rightMoves + e.leftEdges ∧ e.leftMoves + e.rightMoves ≤ n ∧ e.leftEdges ≤ e.leftMoves",
       "axioms": [
         "Quot.sound",
         "propext"
