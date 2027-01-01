@@ -85,7 +85,8 @@ $$
 Section 4 establishes their Gaussian moment convergence, so the sums have an
 unambiguous meaning. Smooth compactly supported profiles are included.
 
-**Theorem.** At the original free infinite-volume Fourier endpoint, all
+::: {.theorem #thm-ou-apph-native-free-schwinger title="A common-metric Schwinger limit of the original free projected field" status="written-proof" proof="pf-ou-apph-native-free-schwinger" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4645"}
+At the original free infinite-volume Fourier endpoint, all
 fixed-degree joint Schwinger functions of (7) converge as $a\downarrow0$.
 The limiting normalized Gaussian functional $\omega_0$ has
 $$
@@ -123,6 +124,9 @@ Schwartz tensor test spaces at any finite degree. Equation (9) descends through
 all null fields. This is a statement about the limiting algebra, not about
 finite-spacing reflection positivity. No mass, kernel or taste-dependent clock
 is introduced.
+:::
+
+::: {.proof #pf-ou-apph-native-free-schwinger}
 
 ## 2. Exact finite source law, signs and light inverse
 
@@ -630,6 +634,8 @@ of Section 4 pass positivity to that limit. Finite sums of decomposable
 joint profiles are dense in completed Schwartz tensor spaces; the same
 continuity estimates pass (36) and positivity there at every finite degree.
 No sharp boundary Grassmann variable or singular time-plane test is added.
+
+:::
 
 ## 7. Source credit, applicability and scope
 

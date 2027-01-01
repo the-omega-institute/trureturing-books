@@ -78,7 +78,8 @@ $$
 $$
 第 4 节证明其 Gaussian 矩收敛，因而这些和有确定含义。光滑紧支撑剖面也包括在内。
 
-**定理。** 在原始自由无限体积 Fourier 端点，(7) 的所有固定次数联合 Schwinger 函数在 $a\downarrow0$ 时收敛。
+::: {.theorem #thm-ou-apph-native-free-schwinger title="原始自由投影场的共同度量 Schwinger 极限" status="written-proof" proof="pf-ou-apph-native-free-schwinger" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4645"}
+在原始自由无限体积 Fourier 端点，(7) 的所有固定次数联合 Schwinger 函数在 $a\downarrow0$ 时收敛。
 极限归一化 Gaussian 泛函 $\omega_0$ 满足
 $$
  \omega_0(\Psi_r(x)\overline\Psi_s(y))
@@ -108,6 +109,9 @@ $$
 $$
 在所有味和内部槽的两类场所生成的完整多项式代数上成立，其中 Schwartz 剖面支撑于 $t\ge0$；任意有限次数的完备 Schwartz 张量测试空间也包括在内。
 式 (9) 可通过全部零场下降到商。这是极限代数的断言，不是有限格距反射正性。没有引入新质量、新核或依味而变的时钟。
+:::
+
+::: {.proof #pf-ou-apph-native-free-schwinger}
 
 ## 2. 精确有限源律、符号与轻场逆
 
@@ -171,7 +175,7 @@ $$
  \frac{I(e^{uc+\bar c v})}{I(1)}=e^{uD_L^{-1}v}.
  \tag{15}
 $$
-对这里的 $n$，提取符号为 $+1$。单对变量提取出的多项式为 $D+uv$；逐对展开即得 (15)。
+提取符号为 $+1$，此处使用上述 $n$。单对变量提取出的多项式为 $D+uv$；逐对展开即得 (15)。
 若把行源移到左侧，$\bar c v=-v\bar c$，与 (14) 一致。对环境空间源，代入 $u\mapsto up,\ v\mapsto q^*v$。
 在 $p\mapsto pU,\ q\mapsto qV$ 下，坐标变为
 $c_{\rm old}=Uc_{\rm new},\ \bar c_{\rm old}=\bar c_{\rm new}V^*$。
@@ -271,7 +275,7 @@ $$
        \widehat f\bigl(B(k+2\pi\ell)/a\bigr).
  \tag{24}
 $$
-可在倒格上周期化 Schwartz 函数来证明：由 $k=aAp$，其第 $n$ 个 Fourier 系数为 $v_af(aAn)$。
+可在倒格上周期化 Schwartz 函数来证明：其第 $n$ 个 Fourier 系数为 $v_af(aAn)$，这由 $k=aAp$ 得到。
 由 Schwartz 衰减，所有 Fourier 和及其导数和均绝对收敛，因此不引入条件求和或混叠约定。
 
 选取光滑实截断 $\zeta_r$，支撑于固定的互不相交小中心邻域，并在各中心附近等于一。
@@ -300,7 +304,7 @@ $$
  \|(a/R_r)C(\theta_r+aAp)\|\le K/|p|.
  \tag{26}
 $$
-由于 $|p|\le K'/a$，乘以 $a$ 的有界项可被吸收。在支撑外将被积式延拓为零，它受控于
+乘以 $a$ 的有界项可被吸收，因为 $|p|\le K'/a$。在支撑外将被积式延拓为零，它受控于
 $$
  K(1+|p|)^{-N}|p|^{-1},\qquad N>4.
  \tag{27}
@@ -313,7 +317,7 @@ $$
  F_{r,a}(\theta)=\sum_\ell
        \widehat f(B(\theta-\theta_r+2\pi\ell)/a)
 $$
-在环面上一致有界，在与 $\theta_r$ 分离的集合上，对每个 $N$ 都为 $O(a^N)$。
+在环面上一致有界，且为 $O(a^N)$（对每个 $N$），只要所在集合与 $\theta_r$ 分离。
 同一求和估计证明这两点。Brillouin 积分前，两点配对的因子为 $\lambda_r\lambda_sa^{-3}$，其协方差由 (21) 可积。
 同味时，在 $\zeta_r=1$ 的区域外，两个变换都为 $O(a^N)$，故移去截断引起的变化至多为 $K_Na^{2N-3}$。
 异味时，每个位置至少有一个变换为 $O(a^N)$：分别考虑互不相交的中心邻域及其紧致补集即可。
@@ -364,7 +368,7 @@ $$
 对于密度 $e^{-\bar cD_Lc}$ 及协方差 $\omega(\psi\bar\psi)=C$，(9) 中两个负号都不可少。
 部分 overlap 正性文献使用正号作用量，其基本反射符号不同；下面通过单场型检验此处的符号，不直接借用。
 因 $\gamma_\nu$ 为 Hermitian 且平方为一，(9) 满足 $\Theta^2=1$。
-由 $\gamma_\nu S=Q\gamma_\nu$，它交换 $S$ 列和 $Q^*$ 行。核满足
+它交换 $S$ 列和 $Q^*$ 行，因为 $\gamma_\nu S=Q\gamma_\nu$。核满足
 $$
  \gamma_\nu\mathcal C(-\vartheta z)\gamma_\nu=\mathcal C(z)^*,
  \tag{30}
@@ -487,6 +491,8 @@ $$
 第 4 节的连续性估计将正性传到此极限。
 可分解联合剖面的有限和在完备 Schwartz 张量空间中稠密；同样的连续性估计将 (36) 及正性传到每个有限次数的这些空间。
 不加入尖锐边界 Grassmann 变量或奇异时间平面测试。
+
+:::
 
 ## 7. 来源贡献、适用条件与范围
 
