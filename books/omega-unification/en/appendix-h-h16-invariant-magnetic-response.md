@@ -472,7 +472,7 @@ For real parameters the original operator is self-adjoint, so this is its actual
 The scalar vacuum value in (38) obeys, from the incident count,
 
 $$
-|\alpha_\Lambda|\le n_f JF_4(R_*)<6nJ< n\Delta.
+|\alpha_\Lambda|\le n_f JF_4(R_*)\le6nJ< n\Delta.
 \tag{41}
 $$
 

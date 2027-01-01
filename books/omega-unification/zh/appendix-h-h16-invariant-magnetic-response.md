@@ -472,7 +472,7 @@ $$
 由关联计数，(38) 的标量真空值满足
 
 $$
-|\alpha_\Lambda|\le n_f JF_4(R_*)<6nJ< n\Delta.
+|\alpha_\Lambda|\le n_f JF_4(R_*)\le6nJ< n\Delta.
 \tag{41}
 $$
 
