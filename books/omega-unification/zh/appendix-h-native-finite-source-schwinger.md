@@ -99,7 +99,7 @@ $\Phi(aAn_1,\ldots,aAn_k)$，乘上相应的 $k$ 个载波及
 $(\prod_i\lambda_{r_i})a^{-3k/2}v_a^k$，对全部 $n_i\in\mathbb Z^4$ 求和，并保持场的固定次序。
 这定义了与特征标相容的联合周期化，即使 $\Phi$ 不是乘积也成立。一般的自旋／内部张量测试是这些分量插入的有限和。
 
-### 定理 {#thm-ou-apph-native-finite-source-schwinger}
+::: {.theorem #thm-ou-apph-native-finite-source-schwinger title="有限原生源与共同度量自由 Schwinger 极限" status="written-proof" proof="pf-ou-apph-native-finite-source-schwinger" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4678"}
 
 对每个序列
 
@@ -128,7 +128,9 @@ $$
 极限恰为下文来源 [F] 的自由端点，沿用同一个单纯形度量，并在完整极限多项式代数上具有反射正性。
 本定理不声称有限格距反射正性，也不完成 Q1–Q4。
 
-### 证明 {#pf-ou-apph-native-finite-source-schwinger}
+:::
+
+::: {.proof #pf-ou-apph-native-finite-source-schwinger}
 
 第 2–6 节从精确有限源律证明整个 Gaussian 泛函的收敛；第 7 节核对其与来源 [F] 的反射正性定理之间的全部依赖及边界条件。
 
@@ -798,6 +800,8 @@ Gram 行列式是正单生成元空间外幂上的内积。
 有限特征标不必在交换坐标 $1,2$ 下不变；取得此极限时，既未使用有限反射对称性，也未使用有限格距正性。
 
 定理证毕。
+
+:::
 
 ## 8. 来源、精确应用与范围
 

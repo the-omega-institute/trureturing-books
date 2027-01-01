@@ -101,7 +101,7 @@ A joint degree-$k$ insertion means the following. Fix, in order, $k$ field types
 $\Phi\in\mathcal S((\mathbb R^4)^k)$, replace the product of profiles in (8) by
 $\Phi(aAn_1,\ldots,aAn_k)$, multiply by the corresponding $k$ carriers and $(\prod_i\lambda_{r_i})a^{-3k/2}v_a^k$, and sum over all $n_i\in\mathbb Z^4$, with the fields in that fixed order. This defines the character-compatible joint periodization even when $\Phi$ is not a product. General spin/internal tensor tests are finite sums of these component insertions.
 
-### Theorem {#thm-ou-apph-native-finite-source-schwinger}
+::: {.theorem #thm-ou-apph-native-finite-source-schwinger title="Finite native sources and the common-metric free Schwinger limit" status="written-proof" proof="pf-ou-apph-native-finite-source-schwinger" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/4678"}
 
 For every sequence
 
@@ -125,7 +125,9 @@ Same-type contractions are zero; reversed contractions have the fermionic minus 
 
 The limit is precisely the credited free endpoint of [F] below, with its one simplex metric and reflection positivity on the full limiting polynomial algebra. This theorem asserts neither finite-spacing reflection positivity nor any Q1--Q4 completion.
 
-### Proof {#pf-ou-apph-native-finite-source-schwinger}
+:::
+
+::: {.proof #pf-ou-apph-native-finite-source-schwinger}
 
 Sections 2--6 prove convergence of the entire Gaussian functional from the exact finite source law; Section 7 matches every dependency and boundary condition needed for the reflection-positivity theorem of [F].
 
@@ -653,6 +655,8 @@ For a joint degree-$k$ test supported in $t_i\ge0$ for every variable, use the p
 Finally the moment-null ideal is respected. A $Q$-column is null by (43), and a row outside $Q^*$ is zero already at finite spacing. Since $\gamma_\nu Q=S\gamma_\nu$ and $\gamma_\nu S=Q\gamma_\nu$, (46) takes the former into a zero row component and the latter into a moment-null column. Therefore $\Theta$ descends through exactly those null fields, as in [F, §6]. Positivity applies to the actual limiting projected algebra. Finite characters need not be invariant under interchange of coordinates $1,2$; neither a finite reflection symmetry nor finite-spacing positivity was used to obtain this limit.
 
 This completes the proof of the theorem.
+
+:::
 
 ## 8. Sources, exact reuse, and scope
 
