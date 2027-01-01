@@ -222,6 +222,7 @@
       - [静态角探测器与素数方向的损失](appendix-g-static-angle-detector-ranks.md)
     - [反射短路线的配准传输](appendix-g-reflected-route-transport.md)
     - [盲观测轴附近最优滚转的灵敏度](appendix-g-pole-roll-resolution.md)
+    - [等步长 Clairaut 比较的控制距离极限](appendix-g-clairaut-control-distance.md)
     - [严格锐角原始门的时钟等价与内禀标架](appendix-a-native-strict-acute-clock-equivalence.md)
       - [物理重叠纤维折叠与条件性](appendix-a-native-overlap-fold-geometry.md)
       - [完整 RH 谱 Gram 数据与原生实现](appendix-a-native-rh-spectral-realization.md)
