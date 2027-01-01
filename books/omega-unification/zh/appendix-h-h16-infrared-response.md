@@ -107,7 +107,7 @@ $$
 
 ## 2. 完整二次响应及其精确谱公式 {#sec-ou-h16-ir-spectrum}
 
-::: {.theorem #thm-ou-apph-h16-infrared-response title="红外外源希格斯响应" status="written-proof" proof="pf-ou-apph-h16-infrared-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Infrared external-Higgs response on the sixteen-slot wall, sections 1-9, equations (1)-(47a)"}
+::: {.theorem #thm-ou-apph-h16-infrared-response title="红外外源希格斯响应" status="written-proof" proof="pf-ou-apph-h16-infrared-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Infrared external-Higgs response on the sixteen-slot wall, sections 1-9, equations (1)-(47a)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4752"}
 对任意非空有限开矩形盒，采用上述模型、探针、普通源迹及极限次序。设 $g>0$，Majorana 项为零，$t$ 为实数且 $|t|/\Delta\le1/7680$。任意固定物理链路下，零源基态简单且有谱隙，二次响应为 (8)–(9)、(11)，零跳跃精确符号为 (19)。对固定相容无限背景，局部核与局部基态具有体相极限。平坦链路下，标量分解 (13)、谱矩 (13a)、首项系数 (1) 及微分体相响应在三个方向均穷竭的矩形序列上成立。系数与导数余项由 (42)–(45) 及 (43) 给出。对 $m_1>0$ 和 $0<|t|\le2^{-46}\Delta$，平坦体相系数满足 $a_H<0$、$Z_\tau>0$、$J_H>0$；$t=0$ 时前两个符号仍严格成立，而 $J_H=0$。时间谱矩阵在整个允许窗口内非负。同一真空的四阶方格系数为 (46)，对应负的 Wilson 刚度。对 $m_1>0$ 及非零的允许 $t$，(47) 的第一个比值包络在整个窗口成立；第二个包络在严格分母条件 $D_->0$ 下成立，包含 $N_-<0$ 的情形，等号与去心极限见下文。若 $m_1=0$，整个希格斯核为零，两个归一化比值均无定义。
 :::
 

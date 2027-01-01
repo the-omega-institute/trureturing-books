@@ -84,7 +84,7 @@ $$
 
 The subscript $a$ distinguishes differentiation probes; after $\lambda=0$ the Hamiltonian and its vacuum are identical for the two channels. At fixed box, (7) is obtained from the **ordinary physical trace** $\operatorname{Tr}_{P_G\mathcal H}e^{-\beta H_a}$ by first taking $\beta\to\infty$. No parity insertion is used.
 
-::: {.theorem #thm-ou-apph-h16-invariant-magnetic-response title="Invariant-pair magnetic susceptibility" status="written-proof" proof="pf-ou-apph-h16-invariant-magnetic-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Invariant-pair magnetic response on the sixteen-slot wall, sections 1-7, equations (1)-(45)"}
+::: {.theorem #thm-ou-apph-h16-invariant-magnetic-response title="Invariant-pair magnetic susceptibility" status="written-proof" proof="pf-ou-apph-h16-invariant-magnetic-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Invariant-pair magnetic response on the sixteen-slot wall, sections 1-7, equations (1)-(45)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4753"}
 For the law (1)–(6) at the fixed inputs (4), with the probe (12) defined below, the ground branch, energy density, and the derivatives in (7) exist on every such box for $|t|,|b|,|\lambda|\le\rho$. They have bulk limits on rectangular exhaustions with all three side lengths tending to infinity. The limits are holomorphic on the interior of that polydisk. For real $|t|\le2^{-20}\Delta$, set $v=|t|/\rho$. Then
 
 $$

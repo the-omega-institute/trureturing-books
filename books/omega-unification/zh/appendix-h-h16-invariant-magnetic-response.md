@@ -84,7 +84,7 @@ $$
 
 下标 $a$ 区分微分探针；置 $\lambda=0$ 后，两个通道的 Hamilton 算子及真空相同。固定盒上，先取 $\beta\to\infty$，由**普通物理迹** $\operatorname{Tr}_{P_G\mathcal H}e^{-\beta H_a}$ 得到 (7)，不插入宇称。
 
-::: {.theorem #thm-ou-apph-h16-invariant-magnetic-response title="不变配对磁化率" status="written-proof" proof="pf-ou-apph-h16-invariant-magnetic-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Invariant-pair magnetic response on the sixteen-slot wall, sections 1-7, equations (1)-(45)"}
+::: {.theorem #thm-ou-apph-h16-invariant-magnetic-response title="不变配对磁化率" status="written-proof" proof="pf-ou-apph-h16-invariant-magnetic-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Invariant-pair magnetic response on the sixteen-slot wall, sections 1-7, equations (1)-(45)" request="https://github.com/the-omega-institute/trureturing-requests/issues/4753"}
 对固定输入 (4) 下的模型 (1)–(6)，使用下文定义的探针 (12)。在每个上述盒上，当 $|t|,|b|,|\lambda|\le\rho$ 时，基态分支、能量密度及 (7) 的导数均存在。在三个边长均趋于无穷的矩形穷竭中，它们具有体相极限，且极限在该多圆盘内部全纯。对实数 $|t|\le2^{-20}\Delta$，令 $v=|t|/\rho$，则
 
 $$
