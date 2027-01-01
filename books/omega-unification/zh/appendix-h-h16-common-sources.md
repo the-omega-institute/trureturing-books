@@ -6,7 +6,7 @@
 
 以下为有限维的书面论证（ARGUED）。比较均在固定链上、高斯定律的群平均之前进行，泛函不归一化。只有 H.4.6 的具体磁场例子和该背景上的推论用到两项条件性惯性读数。
 
-对恒等链理论，[共同度量 Schwinger 极限](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger)保留这些实际投影源及全部十六个槽。其完整证明在无限体积 Fourier 端点给出三个独立无质量味及整个极限多项式代数上的反射正性，并另行保留有限奇异源律。
+对恒等链理论，[共同度量 Schwinger 端点定理](appendix-h-native-free-schwinger.md#sec-ou-apph-native-free-schwinger)保留这些实际投影源及全部十六个槽。其完整证明在无限体积 Fourier 端点给出三个独立无质量味及整个极限多项式代数上的反射正性，并另行保留有限奇异源律。[有限源定理](appendix-h-native-finite-source-schwinger.md#sec-ou-apph-native-finite-source-schwinger)接上另一环：对每个正边长及全部十五种非平凡共同符号特征标，原始有限真空非零；沿任意 $a\to0,\ aN\to\infty$ 序列，完整归一化联合源泛函达到同一个端点。特征标可随 $N$ 变化，无需整除条件或额外速率关系。奇异定义域仍由未归一化源律描述。
 
 ## H.4.1 同一组链上的壁与独立源 {#sec-ou-apph-h16-gates}
 

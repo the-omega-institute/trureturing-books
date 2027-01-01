@@ -4,6 +4,8 @@
 
 原生中心及其导数来自既有的[第 7.2 节](ch07-s02-lattice-weyl-and-taste-matching.md)及原生族指标工作。源约定沿用 [H.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-null)。Gaussian 外幂正性是已有数学。第 7 节具体说明各来源的贡献，不主张这些组成部分具有新颖性。
 
+[有限源定理](appendix-h-native-finite-source-schwinger.md#sec-ou-apph-native-finite-source-schwinger)另行证明从原始有限源律到同一个完整 Gaussian 端点的蕴含，适用于十五种非平凡共同符号特征标中的任一种，即使特征标随边长变化也成立。它恰要求 $a\to0$ 及 $aN\to\infty$，没有整除或额外速率条件。本页保留该蕴含所用的完整端点收敛与正性证明。
+
 ## 1. 数据与精确的定理
 
 令 $J=\mathbf1\mathbf1^t$ 作用于 $\mathbb R^4$，并置
@@ -190,7 +192,7 @@ $$
    =\left(\frac12-\frac{if}{2(\rho+b)}\right)Q.
  \tag{16}
 $$
-在 $b>0$ 的重动能零点，分母为 $2b>0$，故没有额外极点。离开轻零点时也可写为
+在重动能零点 $F=0,b>0$，有 $\rho+b=2b>0$，故 (16) 分式的完整分母为 $2(\rho+b)=4b>0$，且 $C=Q/2$，没有额外极点。只有在 $F\ne0$ 时才可写为
 $$
  C=\frac12Q-\frac{i\gamma(F)(\rho-b)}{2|F|^2}Q.
  \tag{17}
@@ -283,15 +285,20 @@ $$
 它们是原场的固定光滑局部动量读出；源按同一乘子拉回，不改变作用量或场内容。
 先在同味配对的两个场上都加读出。换元 $\theta=\theta_r+aAp$ 后，精确被积式为
 $$
- \frac{d^4p}{(2\pi)^4}\,
- \zeta_r(\theta_r+aAp)^2\,\frac a{R_r}C(\theta_r+aAp)
- \times\text{the two sampled profile transforms}.
+ \begin{aligned}
+ &\frac{d^4p}{(2\pi)^4}\,\zeta_r(\theta_r+aAp)^2\\
+ &\quad\times\left(\sum_{\ell\in\mathbb Z^4}
+ \widehat f(-p+2\pi B\ell/a)\right)
+ \frac a{R_r}C(\theta_r+aAp)
+ \left(\sum_{\ell'\in\mathbb Z^4}
+ \widehat h(p+2\pi B\ell'/a)\right).
+ \end{aligned}
  \tag{25}
 $$
 因子 $a/R_r$ 来自 $\lambda_r^2a^{-3}da^4=a/R_r$，包含晶胞行列式。
-式中最后一项指两个采样剖面变换的乘积。
+相反的变换自变量来自有序核 $e^{i\theta\cdot(n-m)}$：在计入混叠前，列载波给出 $\widehat f(-p)$，行载波给出 $\widehat h(p)$。
 
-每个采样变换等于连续变换加上位于 $p+2\pi B\ell/a$ 的混叠项。
+列采样变换等于连续变换 $\widehat f(-p)$ 加上位于 $-p+2\pi B\ell/a$ 的非零混叠项；行采样变换则为 $\widehat h(p)$ 加上位于 $p+2\pi B\ell'/a$ 的非零混叠项。下面的范数界适用于两种符号，改号时只需重新编号倒格提升。
 在截断支撑的足够小中心提升上，存在 $c>0$ 使
 $$
  |p+2\pi B\ell/a|\ge c(|p|+|\ell|/a),\qquad \ell\ne0.
@@ -312,13 +319,14 @@ $$
 该函数在零点附近可积，因为径向积分为 $r^2dr$，在无穷远也可积。
 结合 (22)–(24) 使用控制收敛，便证明了加读出的同味配对满足 (8)。
 
-移去读出不会丢失原始光滑源。精确采样变换
+移去读出不会丢失原始光滑源。正位移采样变换
 $$
  F_{r,a}(\theta)=\sum_\ell
        \widehat f(B(\theta-\theta_r+2\pi\ell)/a)
 $$
 在环面上一致有界，且为 $O(a^N)$（对每个 $N$），只要所在集合与 $\theta_r$ 分离。
-同一求和估计证明这两点。Brillouin 积分前，两点配对的因子为 $\lambda_r\lambda_sa^{-3}$，其协方差由 (21) 可积。
+同一求和估计证明这两点。对于 (25) 中列变换所需的负位移，也有相同界；改号后可重新编号倒格提升。
+Brillouin 积分前，两点配对的因子为 $\lambda_r\lambda_sa^{-3}$，其协方差由 (21) 可积。
 同味时，在 $\zeta_r=1$ 的区域外，两个变换都为 $O(a^N)$，故移去截断引起的变化至多为 $K_Na^{2N-3}$。
 异味时，每个位置至少有一个变换为 $O(a^N)$：分别考虑互不相交的中心邻域及其紧致补集即可。
 混合配对受 $K_Na^{N-3}\to0$ 控制，其中 $N>3$。
@@ -344,9 +352,10 @@ $$
 惰性分量与所有其他槽具有完全相同的极限，不假设任何手征或内部截断。
 
 还需说明这确实给出联合 Schwartz 分布收敛。
-在一个固定配对中，连续 Fourier 变量成 $p_j,-p_j$ 出现，每对有一个独立的 $p_j$。
+在一个固定配对中，对列端点置 $\epsilon_i=+1$，对行端点置 $\epsilon_i=-1$，并令 $j(i)$ 指明其配对。
+连续联合变换的自变量为 $-\epsilon_i p_{j(i)}$，每对有一个独立的 $p_j$：列为 $-p_j$，行为 $+p_j$。
 将原始衰减指数取得足够大，联合 Schwartz 变换限制到这些变量后有界于
-$C_N\prod_j(1+|p_j|)^{-N}$。对全部 $2m$ 个变量做 Poisson 求和，得到与 (24) 一样绝对收敛的倒格和，此时维数为 $8m$。
+$C_N\prod_j(1+|p_j|)^{-N}$。对全部 $2m$ 个变量做 Poisson 求和，得到与 (24) 一样绝对收敛的倒格和，此时维数为 $8m$，自变量为 $(-\epsilon_i p_{j(i)}+2\pi B\ell_i/a)_i$。
 同一个中心提升论证控制其混叠项。各中心片的控制函数为
 $$
  C_N\prod_{j=1}^m (1+|p_j|)^{-N}|p_j|^{-1},

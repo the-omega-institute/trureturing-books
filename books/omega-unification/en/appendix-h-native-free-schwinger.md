@@ -4,6 +4,8 @@ The unchanged identity-link ordered five-step theory at mass $139/40$ has a scal
 
 The native centers and their derivatives are existing [Chapter 7.2](ch07-s02-lattice-weyl-and-taste-matching.md) and native-family-index work. The source conventions are those of [H.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-null). Gaussian exterior-power positivity is established mathematics. Their specific contributions are credited in Section 7; none of these ingredients is claimed novel.
 
+The [finite-source theorem](appendix-h-native-finite-source-schwinger.md#sec-ou-apph-native-finite-source-schwinger) proves the separate implication from the original finite source law to this same full Gaussian endpoint for cubes with any of the fifteen nontrivial common sign characters, even when the character varies with the side length. It requires exactly $a\to0$ and $aN\to\infty$, with no divisibility or additional rate condition. The present page retains the full endpoint convergence and positivity proof used by that implication.
+
 ## 1. Data and precise theorem
 
 Let $J=\mathbf1\mathbf1^t$ on $\mathbb R^4$, and put
@@ -222,8 +224,9 @@ $$
    =\left(\frac12-\frac{if}{2(\rho+b)}\right)Q.
  \tag{16}
 $$
-At heavy kinetic zeros $b>0$ its denominator is $2b>0$, so no extra
-pole occurs. Off a light zero it may also be written
+At a heavy kinetic zero $F=0,b>0$, one has $\rho+b=2b>0$;
+the full fractional denominator in (16) is $2(\rho+b)=4b>0$,
+and $C=Q/2$, so no extra pole occurs. Only for $F\ne0$ may it also be written
 $$
  C=\frac12Q-\frac{i\gamma(F)(\rho-b)}{2|F|^2}Q.
  \tag{17}
@@ -347,16 +350,27 @@ pulls back by the same multiplier. They change neither action nor field
 content. First put them on both fields in a same-taste pairing.
 Changing variables $\theta=\theta_r+aAp$ gives its exact integrand as
 $$
- \frac{d^4p}{(2\pi)^4}\,
- \zeta_r(\theta_r+aAp)^2\,\frac a{R_r}C(\theta_r+aAp)
- \times\text{the two sampled profile transforms}.
+ \begin{aligned}
+ &\frac{d^4p}{(2\pi)^4}\,\zeta_r(\theta_r+aAp)^2\\
+ &\quad\times\left(\sum_{\ell\in\mathbb Z^4}
+ \widehat f(-p+2\pi B\ell/a)\right)
+ \frac a{R_r}C(\theta_r+aAp)
+ \left(\sum_{\ell'\in\mathbb Z^4}
+ \widehat h(p+2\pi B\ell'/a)\right).
+ \end{aligned}
  \tag{25}
 $$
 The factor $a/R_r$ follows from
 $\lambda_r^2a^{-3}da^4=a/R_r$, including the cell determinant.
+The opposite transform arguments follow from the ordered kernel
+$e^{i\theta\cdot(n-m)}$: the column carrier gives $\widehat f(-p)$,
+and the row carrier gives $\widehat h(p)$, before aliases.
 
-Each sampled transform is its continuum transform plus aliases at
-$p+2\pi B\ell/a$. On a sufficiently small centered lift of the cutoff
+The column transform is $\widehat f(-p)$ plus nonzero aliases at
+$-p+2\pi B\ell/a$; the row transform is $\widehat h(p)$ plus nonzero
+aliases at $p+2\pi B\ell'/a$. The following norm bounds apply to both
+signs, relabeling reciprocal lifts when the sign changes.
+On a sufficiently small centered lift of the cutoff
 support there is $c>0$ such that
 $$
  |p+2\pi B\ell/a|\ge c(|p|+|\ell|/a),\qquad \ell\ne0.
@@ -382,14 +396,16 @@ and at infinity. Dominated convergence using (22)--(24) proves (8)
 for same-taste pairs with readouts.
 
 There is no loss of original smooth sources when the readouts are removed.
-The exact sampled transform
+The sampled transform with positive displacement
 $$
  F_{r,a}(\theta)=\sum_\ell
        \widehat f(B(\theta-\theta_r+2\pi\ell)/a)
 $$
 is uniformly bounded on the torus, and is $O(a^N)$ for every $N$
 on a set separated from $\theta_r$. The same summation estimate proves
-both assertions. Before the Brillouin integral a two-point pairing has
+both assertions. The same bounds hold for negative displacement, as required
+by the column transform in (25); reciprocal lifts can be relabeled after
+changing the sign. Before the Brillouin integral a two-point pairing has
 factor $\lambda_r\lambda_sa^{-3}$.
 By (21) its covariance is integrable. For a same-taste pairing, outside
 the region where $\zeta_r=1$, both transforms are $O(a^N)$;
@@ -429,12 +445,16 @@ component has exactly the same limit as every other slot. No chirality
 or internal truncation has been assumed.
 
 For completeness this also proves genuinely joint Schwartz distribution
-convergence. In a fixed pairing the continuum Fourier variables occur as
-$p_j,-p_j$, one independent $p_j$ per pair. A joint Schwartz transform
+convergence. In a fixed pairing let $\epsilon_i=+1$ at a column endpoint
+and $\epsilon_i=-1$ at a row endpoint, and let $j(i)$ identify its pair.
+The continuum joint-transform arguments are $-\epsilon_i p_{j(i)}$,
+one independent $p_j$ per pair: columns have $-p_j$ and rows $+p_j$.
+A joint Schwartz transform
 restricted to these variables has bound
 $C_N\prod_j(1+|p_j|)^{-N}$, taking its original decay exponent sufficiently
 large. Poisson summation in all $2m$ variables has the same absolutely
-convergent reciprocal sum as (24), now in dimension $8m$.
+convergent reciprocal sum as (24), now in dimension $8m$, with arguments
+$(-\epsilon_i p_{j(i)}+2\pi B\ell_i/a)_i$.
 The same centered-lift argument bounds its aliases. In the center pieces
 the majorant is
 $$
