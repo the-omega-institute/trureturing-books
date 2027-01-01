@@ -30,6 +30,8 @@ $$
 
 其中 $u=g_{\rm YM}>0$，$g=g_{\rm SMG}>0$，$t\in\mathbb R$，$H_{16,x}=-g(\mathcal O_{16,x}+\mathcal O_{16,x}^\dagger)$。$M$ 是磁能，$h_e$ 是保持自旋的协变跃迁。其余约定以及局域因子、插入次序和单点路径在证明中给出。
 
+下文磁能采用绑定系数 $u^{-2}$。[不变配对磁响应](appendix-h-h16-invariant-magnetic-response.md#sec-ou-h16-magnetic-probe) 保留同一 Hilbert 空间及全部边界顶点的 Gauss 作用，但把磁项替换为 $-b\sum_p\operatorname{ReTr}_D U_p$，其中 $b$ 独立、$u$ 固定，并省略绑定的加法常数。其磁导数并非沿 $b=u^{-2}$ 求导。[外源希格斯响应](appendix-h-h16-infrared-response.md#sec-ou-h16-ir-law) 则固定链路，采用 Gauss 投影前的普通物质迹。
+
 ::: {.theorem #thm-ou-apph-h16-thermal title="镜像壁的局域时间格与热迹" status="written-proof" proof="pf-ou-apph-h16-thermal" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.3.1, thermal wall" request="https://github.com/the-omega-institute/trureturing-requests/issues/2154"}
 
 对每个 $a>0$ 和整数 $N\ge1$，下述局域因子给出规范协变的时间格。转移算子 $T_a$ 在 $\mathcal H$ 上正且单射，物理空间约化它。反周期（$\sigma=0$）与周期（$\sigma=1$）闭合的配分积分分别为

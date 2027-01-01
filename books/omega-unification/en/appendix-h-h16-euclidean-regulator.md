@@ -30,6 +30,8 @@ $$
 
 with $u=g_{\rm YM}>0$, $g=g_{\rm SMG}>0$, $t\in\mathbb R$, $H_{16,x}=-g(\mathcal O_{16,x}+\mathcal O_{16,x}^\dagger)$, magnetic energy $M$ and spin-preserving covariant hopping $h_e$. The proof specifies the local factors, insertion order and single-site path.
 
+The magnetic energy below uses the tied coefficient $u^{-2}$. The [invariant-pair magnetic response](appendix-h-h16-invariant-magnetic-response.md#sec-ou-h16-magnetic-probe) uses the same Hilbert space and all-boundary Gauss action, but replaces that magnetic term by $-b\sum_p\operatorname{ReTr}_D U_p$, with $b$ independent and $u$ fixed, omitting the tied additive constant. Its magnetic derivatives are not derivatives along $b=u^{-2}$. The [external-Higgs response](appendix-h-h16-infrared-response.md#sec-ou-h16-ir-law) instead keeps links fixed and uses the ordinary matter trace before Gauss projection.
+
 ::: {.theorem #thm-ou-apph-h16-thermal title="Local time lattice and thermal traces for the mirror wall" status="written-proof" proof="pf-ou-apph-h16-thermal" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.3.1, thermal wall" request="https://github.com/the-omega-institute/trureturing-requests/issues/2154"}
 
 For every $a>0$ and integer $N\ge1$, the local factors below give a gauge-covariant time lattice with a positive injective transfer $T_a$ on $\mathcal H$, reducing the physical space. Its antiperiodic ($\sigma=0$) and periodic ($\sigma=1$) partition integrals are

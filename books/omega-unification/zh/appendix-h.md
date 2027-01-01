@@ -7,7 +7,7 @@
 - **镜像壁的欧氏时间格（[H.3](appendix-h-h16-euclidean-regulator.md)）**。从[第七章](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability)的相互作用出发，直接构造转移算子，区分热反射正性、固定链权重与外尔测度。加入[处处非零的弱二重态](appendix-h-native-higgs-weyl-line.md)后，哪些旋转还固定场对？在有隙对齐路径上，[这一体积元的测度流](appendix-h-native-higgs-current-locality.md)对远处的边和希格斯方向有多敏感？[局部规范–希格斯权重](appendix-h-native-higgs-positive-weight.md)在整个支集上保证所需的谱隙，同时容许曲率和相对相位涨落。
 - **镜像壁与轻模的共同源（[H.4](appendix-h-h16-common-sources.md)）。** 保留独立插入，检验轻模能否从壁上分出，并追问规范特征标平凡时零模由谁补齐。把五步外尔场连同全部源加入同一局部权重后，[共用时间零层的两个闭半格](appendix-h-native-weyl-reflection-obstruction.md)还能给出正半定的反射形式吗？
 - **镜像壁的独立二次因子（[H.5](appendix-h-h16-quadratic-factor.md)）。** 冻结链时用物质总隙与实时间迹检验任意酉变换。链参与运动时，电能迫使投影前的分解通过同一检验。只在 Gauss 态上要求相等则可固定轻模占据数。
-- **谱希格斯场的配对输运（[H.6](appendix-h-h16-spectral-higgs.md)）。** 在同一组壁模上加入局域配对，计算两个站点的振幅怎样通过链的弱块耦合。
+- **谱希格斯场的配对输运（[H.6](appendix-h-h16-spectral-higgs.md)）。** 在同一组壁模上加入局域配对，计算两个站点的振幅怎样通过链的弱块耦合。其两个专题证明页分别给出[普通外源迹的红外核](appendix-h-h16-infrared-response.md)与 [Gauss 投影后的不变配对磁化率](appendix-h-h16-invariant-magnetic-response.md)，保留各自模型、余项及体相极限。
 - **持续零点标记与联合制备（[H.7](appendix-h-native-gauge-higgs-preparation.md)）。** 一条原生历史同时给出弱链和站场。即使单边律与平均对齐度都相同，壁的物质响应仍能分辨两种制备。[有限动能的高斯约束纯态](appendix-h-native-gauss-finite-energy.md)能精确保留两种越阈频率。
 - **原生背景平均后的混合响应（[H.8](appendix-h-native-annealed-response.md)）。** 先平均物质迹再取对数，直接键的均值相同，绕行与背景协方差却能使两律给出不同响应。对[等权计数的零点](appendix-h-native-counting-annealed-law.md#thm-ou-apph-native-counting-annealed-law)，截断高度与增益的乘积趋于无穷时，持续标记使绕行的平均对齐度严格下降。除竖直在先的单片外，两种探针都在六阶分开。
 
