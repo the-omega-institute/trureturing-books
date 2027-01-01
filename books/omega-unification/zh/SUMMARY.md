@@ -325,6 +325,8 @@
     - [五步外尔场在闭半格上的反射障碍](appendix-h-native-weyl-reflection-obstruction.md)
   - [H.5 十六槽镜像壁在冻结链与动力学链上能否分出独立二次因子？](appendix-h-h16-quadratic-factor.md)
   - [H.6 十六槽镜像壁上谱希格斯场的配对输运与连通响应](appendix-h-h16-spectral-higgs.md)
+    - [十六槽壁的红外外源希格斯响应](appendix-h-h16-infrared-response.md)
+    - [十六槽壁的不变配对磁响应](appendix-h-h16-invariant-magnetic-response.md)
   - [H.7 从持续零点标记到规范链路与希格斯场的联合制备](appendix-h-native-gauge-higgs-preparation.md)
     - [规范与希格斯场格盒中的正规高斯约束态、动能代价与持续标记检验](appendix-h-native-gauss-finite-energy.md)
     - [原生半步链在带符号回返时的弱相互作用输运与 Haar 收敛](appendix-h-native-return-haar.md)

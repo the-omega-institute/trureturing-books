@@ -15,6 +15,8 @@ $$
 
 把时间分成 $M$ 片，这一项乘以 $1+2/M^2$。下文的 [@thm-ou-apph-h16-spectral-higgs-response] 同时给出两种读法及其误差界。顶点强度和热演化是模型选择（`MODEL`），连通系数是该模型内的手工推导（`ARGUED`）。
 
+[红外外源希格斯响应](appendix-h-h16-infrared-response.md) 保留此顶点与原十六次相互作用，在固定背景上取普通基态迹，推导完整二次核及受控体相极限。正的时间响应和空间首项响应与同一真空的负 Wilson 刚度并存。[不变配对磁响应](appendix-h-h16-invariant-magnetic-response.md) 则采用动力学链路、每个顶点的 Gauss 投影，以及固定电尺度下的独立磁耦合；其正混合磁化率属于另一响应模型。两项计算均不选择标量真空。
+
 [《量子计算的几何直觉》AF-GUT 主联络第 1 至 3 款](https://github.com/the-omega-institute/trureturing-books/blob/ffd1ee84fbad5d3e9e02b664bfd1907ff58268e3/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#def-ch39-af-gut-master-connection) 对桁架、链、希格斯场与物质场作形式求和，相位为
 
 $$

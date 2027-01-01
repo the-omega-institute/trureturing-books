@@ -15,6 +15,8 @@ $$
 
 Dividing time into $M$ slices multiplies this term by $1+2/M^2$. The two ways to read the response and their error bound are given in [@thm-ou-apph-h16-spectral-higgs-response] below. The vertex strength and thermal dynamics are choices of the model (`MODEL`). We derive the connected coefficient by hand within that model (`ARGUED`).
 
+The [infrared external-Higgs response](appendix-h-h16-infrared-response.md) keeps this vertex and the original degree-sixteen interaction, takes the ordinary ground trace at fixed background, and derives its full quadratic kernel and controlled bulk limit. Positive temporal and leading spatial response coexist there with negative same-vacuum Wilson stiffness. The [invariant-pair magnetic response](appendix-h-h16-invariant-magnetic-response.md) instead uses dynamical links, Gauss projection at every vertex, and independent magnetic coupling at fixed electric scale. Its positive mixed susceptibility is a separate response law; neither calculation selects a scalar vacuum.
+
 [Clauses 1 to 3 of the AF-GUT master connection in Quantum Geometry](https://github.com/the-omega-institute/trureturing-books/blob/ffd1ee84fbad5d3e9e02b664bfd1907ff58268e3/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#def-ch39-af-gut-master-connection) describe a formal sum over trusses, links, Higgs fields and matter with phase
 
 $$
