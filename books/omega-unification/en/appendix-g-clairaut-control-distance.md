@@ -160,8 +160,7 @@ established prior methods. The particular estimates used here are proved below.
 
 ## 2. The exact physical input and the limiting hull
 
-Here is the source normalization in sufficient detail to identify the route without a
-conversation-dependent convention. The profile is
+The physical route is determined by the following profile.
 
 $$
  \begin{gathered}
@@ -301,21 +300,24 @@ $$
 $$
 
 For a fixed menu over fixed strict compact parameters, (15) is uniform and
-$|c_0|/\kappa,d_\perp(0)/\kappa$ are uniformly positive; the same lower bound follows
+$|c_0|/\kappa$ and $\sqrt{a_0^2+b_0^2}/\kappa$ are uniformly positive; the same lower bound follows
 uniformly. It is not a lower bound over degenerating menus.
 
 ## 3. Finite diameter and the local endpoint correction
 
+The bracket calculation (20) is in the un-conjugated star frame.
 We give the particular ball-box upper estimate needed in the proof, so no unmatched
 uniformity theorem is hidden in its application. For any unit $w$, let
-$H(z)=(d\pi)^{-1}(w\wedge z)$, $z\perp w$, optionally conjugated by a fixed Spin
-element. If $e_1,\ldots,e_m$ is an orthonormal basis of $w^\perp$, then
+$H(z)=(d\pi)^{-1}(w\wedge z)$, $z\perp w$. If $e_1,\ldots,e_m$ is an orthonormal
+basis of $w^\perp$, then
 
 $$
  [H(e_i),H(e_j)]=(d\pi)^{-1}(e_i\wedge e_j),\qquad i<j.
  \tag{20}
 $$
 
+Applying a common Spin conjugation to both generators conjugates their bracket and
+preserves the induced norm (1), so the calculation also covers the registered frames.
 Together with the $H(e_i)$, these are a basis of the full Lie algebra. This is the
 actual step-two bracket condition, not a bracket assertion for an unrelated
 distribution. The analogous brackets of the right invariant fields have the opposite
@@ -441,7 +443,8 @@ Here is an explicit one-hot rounding. Start deficits $d_i(0)=0$. At slot $l$, ch
 index maximizing $d_i(l-1)+a_{il}$, and subtract one from that index after adding all
 the $a_{il}$. The deficits always sum to zero. By induction they are all at least $-1$:
 before subtraction they have sum one and each is at least $-1$; the maximal one is at
-least $1/M$, so subtracting one preserves this lower bound. Sum zero then implies
+least $1/M$, so after subtracting one the selected deficit is at least $1/M-1>-1$.
+Sum zero then implies
 $d_i(l)\leq M-1$.
 
 Let $\beta_i(t)$ be the selected indicator on each entire slot and set
