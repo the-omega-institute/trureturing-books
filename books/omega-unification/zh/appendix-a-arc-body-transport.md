@@ -711,7 +711,7 @@ $$
 
 从 $(-b,0)$ 出发，在 $-b,-a,a,b$ 划出的三段上取 $d\varphi/du=\sigma H$。路线 $\Gamma_1$ 的符号依次为 $(+,+,-)$，路线 $\Gamma_2$ 为 $(+,-,+)$。三段的方位增量绝对值都是 $I$，两路同到 $(b,I)$。每个定号段满足 Clairaut 方程 $f^2\dot\varphi=\sigma p$ 与 $\dot u=\sqrt{1-p^2/f^2}>0$。求导得 $\ddot u=ff'\dot\varphi^2$，故这些段是实际全测地截面上的内在测地线。取小 $a$ 可使各段任意短。在 $u=\pm a$，两种单位切向量在 $(e_1,e_2)$ 标架中的分量为 $(1,\pm1)/\sqrt2$，内积为零。$\Gamma_1$ 平滑穿过 $-a$，只在 $a$ 转直角。$\Gamma_2$ 在两处各转一个直角。
 
-两路从同一 $u$ 出发，且 $ds/du=(1-p^2/f^2)^{-1/2}$ 相同，因此总长及整个弧长区间上的 $u(s)$、$U(s)$、$\dot U(s)>0$ 均相同，包括接头两侧的钟速。只用这对端点计算的 AXIOM-Ω 读数也相同。在静态乘积时空 $-c^2dt^2+g_B$ 内，约定瞬时转向、全程以相同实际速率 $0<v<c$ 行进，则每走过弧长 $s$，两路的外加经过时间都是 $t(s)=s/v$，随行钟的固有时都是 $\tau(s)=(s/v)\sqrt{1-v^2/c^2}$。另一个短测地线构造同时配平总长与法向钟乘积。[内在测地线上的等时构造](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
+两路从同一 $u$ 出发，且 $ds/du=(1-p^2/f^2)^{-1/2}$ 相同，因此总长及整个弧长区间上的 $u(s)$、$U(s)$、$\dot U(s)>0$ 均相同，包括接头两侧的钟速。对于共享历史的反射比较，[等步长 Clairaut 比较的控制距离极限](appendix-g-clairaut-control-distance.md)进一步考察到达指定配准输运目标的代价。只用这对端点计算的 AXIOM-Ω 读数也相同。在静态乘积时空 $-c^2dt^2+g_B$ 内，约定瞬时转向、全程以相同实际速率 $0<v<c$ 行进，则每走过弧长 $s$，两路的外加经过时间都是 $t(s)=s/v$，随行钟的固有时都是 $\tau(s)=(s/v)\sqrt{1-v^2/c^2}$。另一个短测地线构造同时配平总长与法向钟乘积。[内在测地线上的等时构造](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 
 `ARGUED` 两路从 $A=(-b,0)$ 到 $B=(b,I)$ 的全程都用起点法线 $N_A$ 作参考。固定起点的钟读 $\Phi_A=-\log q$，其中 $\beta=\sqrt2 b$，法线内积为 $q(u,\varphi)=N_A\cdot N=-\sin\beta\sin(\sqrt2u)+\cos\beta\cos(\sqrt2u)\cos\varphi.$
 
