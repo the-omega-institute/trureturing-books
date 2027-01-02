@@ -27,6 +27,7 @@ Let $N_\mu(t,\varepsilon)$ be the smallest cardinality of a finite $F$ with $L(F
 
 ## Feasibility and finite reduction
 
+::: {.theorem #thm-ou-finite-clairaut-feasibility title="Common-band feasibility for a weighted finite Clairaut sample" status="written-proof" proof="pf-ou-finite-clairaut-feasibility" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4781"}
 **Theorem 1.** Put
 
 $$
@@ -37,8 +38,10 @@ $$
  L(F)=L(F\cap\{1,\dots,J\}).
 $$
 The minimum number of bands at each feasible tolerance is therefore determined by finitely many weighted inequalities.
+:::
 
-**Proof.** For $z\in Z$, the signed second reading is affine with nonzero slope. Its zero is $c_z=z^2/(1-z^2)$, which lies in $[-1,1]$ exactly for $z\in Z_0$. The map $z\mapsto c_z$ is injective on $Z$. In this strict model the geometric endpoint $z^2=1/2$ has $z=\lambda^{-1}$ and $s=0$, so it fails the first trim. Thus all actual cancellation parameters of accepted first readings lie in $(0,1)$.
+::: {.proof #pf-ou-finite-clairaut-feasibility}
+For $z\in Z$, the signed second reading is affine with nonzero slope. Its zero is $c_z=z^2/(1-z^2)$, which lies in $[-1,1]$ exactly for $z\in Z_0$. The map $z\mapsto c_z$ is injective on $Z$. In this strict model the geometric endpoint $z^2=1/2$ has $z=\lambda^{-1}$ and $s=0$, so it fails the first trim. Thus all actual cancellation parameters of accepted first readings lie in $(0,1)$.
 
 For $z\in Z_0$ and every sufficiently large $j$, take the band centre $m_j=\lambda^{1-j}e^{-b/2}$. It passes the strict trim and $A_j(b/2)>t$ for all large $j$. At
 $$
@@ -68,7 +71,8 @@ $$
  \lim_{n\to\infty}\sup_c L_{F_n}(c)=M,\qquad
  \sup_c\lim_{n\to\infty}L_{F_n}(c)=0 .
 $$
-These values differ whenever a cancellable first reading is present.
+These values differ whenever a cancellable first reading is present. $\square$
+:::
 
 ## The shortest interval above tolerance
 
@@ -80,6 +84,7 @@ $$
 $$
 The minimum can use a consecutive block in squared-reading order, since adding intervening atoms preserves the diameter and only increases mass.
 
+::: {.theorem #thm-ou-finite-clairaut-shortest-span title="Weighted shortest-span bounds for the Clairaut band count" status="written-proof" proof="pf-ou-finite-clairaut-shortest-span" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4782"}
 **Theorem 2.** For all sufficiently large $t$, uniformly over finite samples and $\varepsilon\ge0$, the count is $+\infty$ for $\varepsilon<M$ and zero for $\varepsilon\ge P$. In the middle range $M\le\varepsilon<P$, set
 
 $$
@@ -98,8 +103,10 @@ $$
  \Delta_{t/n}=\min_{z\ne y,\ z,y\in Z}|z^2-y^2|.
 $$
 The error is independent of the sample size and the minimum spacing. The defining mass inequality is strict even at $\varepsilon=M$.
+:::
 
-**Proof.** On the retained trim, for $\zeta=\lambda^{1-j}e^{-s}$, put
+::: {.proof #pf-ou-finite-clairaut-shortest-span}
+On the retained trim, for $\zeta=\lambda^{1-j}e^{-s}$, put
 $$
  g(s)=\frac{\lambda e^{-s}}{2r\sqrt{e^{2s}-1}},\qquad
  g_*=g(b-\sigma)>0,\qquad H=4(g(\sigma)+1).
@@ -150,6 +157,7 @@ At $\varepsilon=M=t/2$, an overweight set must contain $z_*$ and at least one ot
 
 For any finite $F$, take $c$ in that neighborhood with $w_c(z_*)=m_k$ for an arbitrarily large $k$ outside $F$. The lost mass of $z_*$ alone reaches $\varepsilon$. If even one of the small first indices is omitted, its atom is also lost at the same $c$ and the tolerance is exceeded. All $n$ indices are therefore forced. They can all be chosen below the scalar cutoff $\Delta_\varepsilon/8$ by requiring each first reading to be less than $3z_*^2/32$. This gives $R_\varepsilon=n$ even though $\log(1/(t\Delta_\varepsilon))$ stays bounded for fixed $t$. The obstruction uses the simultaneous first and second tests.
 
+:::
 ## The inclusive zero sample
 
 Use the [frozen classical RH premise](https://github.com/the-omega-institute/trureturing/blob/e63b1ebbbc1220fcf01fd696a1ffbb1c9a17aeaa/D5/S3/Zeros/GRH.lean#L18) and take $x_\gamma=\{\gamma\log2/(2\pi)\}$ for $0<\gamma\le T$. Write $n=N(T)$ for the total count, including multiplicities, and $L=\log T$. Here $\gamma$ runs over the positive ordinates of nontrivial zeros, braces denote fractional part, and $N_T$ denotes $N_\mu$ for their empirical phase measure. Group all occurrences giving the same $z$ into one atom of mass $m_z/n$, where $m_z$ is its integer count. Let $Z$ be the distinct accepted first readings and set
@@ -159,6 +167,7 @@ $$
 $$
 Take the empty maximum to be zero. The constants below depend only on $r,\sigma$ and the absolute constant in the fixed zero-phase interval estimate.
 
+::: {.theorem #thm-ou-finite-clairaut-zero-band-lower-bound title="Clairaut band lower bound below the zero phase discrepancy scale" status="written-proof" proof="pf-ou-finite-clairaut-zero-band-lower-bound" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4783"}
 **Theorem 3.** There exist $t_0>1$, $a>0$, $d>0$ and $C>0$ such that, for all sufficiently large $T$ and $t_0\le t\le a L$, a finite set is feasible exactly when $\varepsilon\ge M_T(t)$. Whenever
 
 $$
@@ -175,8 +184,10 @@ $$
  \frac{\log\!\big(nL/[t(1+\max_{z\in Z}m_z)]\big)}b-C
 $$
 whenever the boundary is in the asserted range. The count is for exact omission on the same sample and one set for all axes.
+:::
 
-**Proof.** By the [fixed phase discrepancy estimate](https://github.com/the-omega-institute/trureturing-books/blob/a15b5197ce6fc69451e4f6048fcde44e324272e5/books/omega-unification/en/appendix-g-clairaut-axis-tolerance.md#L538) there is a constant $D$ such that a circle interval has empirical mass within $D/L$ of its length, uniformly in the endpoints.
+::: {.proof #pf-ou-finite-clairaut-zero-band-lower-bound}
+By the [fixed phase discrepancy estimate](https://github.com/the-omega-institute/trureturing-books/blob/a15b5197ce6fc69451e4f6048fcde44e324272e5/books/omega-unification/en/appendix-g-clairaut-axis-tolerance.md#L538) there is a constant $D$ such that a circle interval has empirical mass within $D/L$ of its length, uniformly in the endpoints.
 
 For completeness, this interval estimate follows directly from the [varying-base Landau bound in Appendix C.1](https://github.com/the-omega-institute/trureturing-books/blob/c1bff2555eaf9836bac2f916200307d4e54531ca/books/omega-unification/en/appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). Put $H_0=\lfloor L/(2\log2)\rfloor$. For $1\le h\le H_0$ the base $2^h$ is a prime power at most $\sqrt T$. Divide the bound by $n2^{h/2}$, using RH and $n\asymp TL$. This gives
 $$
@@ -250,6 +261,7 @@ $$
  N_\mu(t,t/n)\ \ge\ \frac{n^2-\log t}{b}-C.
 $$
 The Haar expression at this tolerance grows only logarithmically in $n$. This example can use an arbitrarily smaller positive $\delta$ without increasing the discrepancy bound. It shows why a uniform interval estimate alone cannot give a logarithmic count at the feasibility boundary. For the actual inclusive zero sample with distinct first readings and no repeated ordinates, the same theorem reduces the critical count to the closest squared separation among accepted readings. No claim about such separation or multiplicities of zeta zeros is needed for the example.
+:::
 
 ## A spectral test at the feasibility boundary
 
@@ -265,6 +277,7 @@ $$
 $$
 Here $K$ is an integer, and the minimum is a first crossing. The definition does not require monotonicity.
 
+::: {.theorem #thm-ou-finite-clairaut-fejer-bandwidth title="Fejer first-crossing test for the critical Clairaut band count" status="written-proof" proof="pf-ou-finite-clairaut-fejer-bandwidth" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4784"}
 **Theorem 4.** For sufficiently large $t$ depending only on $r,\sigma$, the first crossing exists. At the critical tolerance $t/n$ the minimum number of bands is
 
 $$
@@ -275,8 +288,10 @@ $$
  \frac1{2\Delta}< K_*\le\left\lceil\frac2\Delta\right\rceil .
 $$
 Only moments of orders $|\ell|\le2(K_*-1)$ enter the matrices up to the crossing. This is an exact spectral criterion with a bounded additive error in the band count, not a claim of a bounded number of moments at all heights.
+:::
 
-**Proof.** By the pointwise norm estimate in Theorem 2, $0<z_j\le H/t$ for a fixed $H=H(r,\sigma)$. Take $t$ large enough that all $y_j\in(0,1/4)$. Their pair distances are then ordinary absolute differences, without any shorter wrap around the circle.
+::: {.proof #pf-ou-finite-clairaut-fejer-bandwidth}
+By the pointwise norm estimate in Theorem 2, $0<z_j\le H/t$ for a fixed $H=H(r,\sigma)$. Take $t$ large enough that all $y_j\in(0,1/4)$. Their pair distances are then ordinary absolute differences, without any shorter wrap around the circle.
 
 Let $V_{kj}=\sqrt{w_k}e^{2\pi i k y_j}$. Then $A_K=VV^*$ is positive semidefinite and has the same nonzero eigenvalues as $G_K=V^*V$. The entries of $G_K$ are
 $$
@@ -308,6 +323,7 @@ $$
 These are moments after the strict first-reading selection and the quadratic change of variable. They differ from the unfiltered Landau sums $\sum_{0<\gamma\le T}e^{i\ell\gamma\log2}$. If all accepted first readings are distinct among occurrences, the block argument for Theorem 3 gives $\Delta\ll1/(n\log T)$ at tolerance $t/n$ for sufficiently large $T$ and $t_0\le t\le a\log T$. The spectral crossing then satisfies $K_*\gg n\log T$. No separation estimate is inferred from the low-frequency Landau modes.
 
 If an accepted first reading repeats, the two identical columns of $V$ give a Rayleigh quotient of two for every $K$ when the repeated occurrences are kept. In that case the tolerance $t/n$ is infeasible by Theorem 1 at sufficiently large $t$, and no such crossing occurs. With no accepted reading, the empty set suffices. With one accepted occurrence the empty set also suffices at tolerance $t/n$. These cases explain the two-reading hypothesis.
+:::
 
 ## Stability and the cost of a frequency cap
 
@@ -319,6 +335,7 @@ $$
 $$
 for every order used. A sequence without the symmetry can first be averaged with its conjugate reflection, which preserves the bound. Define $\widehat A_K$ by substituting the reports into $A_K$, and let $\widehat K$ be the first integer $K\ge1$ with $\lambda_{\max}(\widehat A_K)\le5/4$.
 
+::: {.proposition #prop-ou-finite-clairaut-moment-stability title="Deterministic moment stability of the critical Clairaut spectral test" status="written-proof" proof="pf-ou-finite-clairaut-moment-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Proposition 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4785"}
 **Proposition 5.** If $\eta\le1/32$, then
 
 $$
@@ -326,8 +343,10 @@ $$
  N_\mu(t,t/n)=\frac{\log(\widehat K/t)}b+O_{r,\sigma}(1).
 $$
 It suffices to have the error bound through order $2(\lceil2/\Delta\rceil-1)$. At a finite observation cap a crossing already seen obeys the same inequalities provided all orders through the crossing were measured. If there is no crossing through an integer cap $K_{\max}$, then $K_{\max}<\lceil2/\Delta\rceil$, hence $\Delta<2/K_{\max}$. Here the cap is on matrix bandwidth, so a full scan through $K_{\max}$ requires orders through $2(K_{\max}-1)$.
+:::
 
-For the proof, let $E_K=\widehat A_K-A_K$. For a unit vector $v$,
+::: {.proof #pf-ou-finite-clairaut-moment-stability}
+Let $E_K=\widehat A_K-A_K$. For a unit vector $v$,
 $$
  |v^*E_K v|
  \le \eta\left(\sum_{|k|<K}\sqrt{w_k}|v_k|\right)^2
@@ -341,6 +360,7 @@ $$
 follow already from $\pi^2<10$. They give the two crossing bounds and hence the count. If two accepted occurrences coincide, the exact eigenvalue is at least two at every bandwidth and the reported eigenvalue exceeds $5/4$ throughout.
 
 For normalized moments $P_\ell/n$ the sufficient absolute error is $1/(32n)$. The bound is on the moments of the exact accepted sample. It presupposes the selection of the accepted readings and does not treat perturbations that change which readings pass the strict test.
+:::
 
 ### Indistinguishable finite reports
 
@@ -362,6 +382,7 @@ This obstruction concerns arbitrary finite phase samples and bounded moment erro
 
 The same matrices also handle a tolerance that permits several coincident occurrences. Use $n$ equally weighted occurrences as in Theorem 4, now allowing repetitions. Keep all $m$ accepted occurrences in the moment sum, and set $q=\lfloor\varepsilon n/t\rfloor+1$. Take $t$ as in Theorem 4. If $q>m$, the empty set suffices. If $q\le m$ and some reading occurs at least $q$ times, Theorem 1 gives infeasibility, and those identical columns give an eigenvalue lower bound $q$ at every bandwidth. In the remaining case $2\le q\le m$ and every multiplicity is less than $q$.
 
+::: {.corollary #cor-ou-finite-clairaut-repeated-readings title="Repeated-reading spectral test for Clairaut calibration" status="written-proof" proof="pf-ou-finite-clairaut-repeated-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Corollary 6" request="https://github.com/the-omega-institute/trureturing-requests/issues/4786"}
 **Corollary 6.** Sort the accepted squared readings with repetitions as $y_1\le\cdots\le y_m$. Put
 $$
  \Delta=\min_{1\le i\le m-q+1}(y_{i+q-1}-y_i),\qquad
@@ -374,8 +395,10 @@ $$
  \qquad R_\varepsilon\le q-1.
 $$
 In particular, for each fixed $q$ the count has a bounded additive error. For the inclusive zero sample at its feasibility threshold, $q=1+\max_{z\in Z}m_z$. Thus this version applies with repetitions whenever at least $q$ occurrences pass.
+:::
 
-**Proof.** Exceeding tolerance means covering at least $q$ occurrences. The shortest such span covers a consecutive block of $q$, and including all ties at its endpoints leaves the span unchanged. No block of $q$ is constant. If $q$ occurrences had $z<\Delta/8$, their squares would span less than $\Delta^2/64<\Delta$. This proves the bound on $R_\varepsilon$.
+::: {.proof #pf-ou-finite-clairaut-repeated-readings}
+Exceeding tolerance means covering at least $q$ occurrences. The shortest such span covers a consecutive block of $q$, and including all ties at its endpoints leaves the span unchanged. No block of $q$ is constant. If $q$ occurrences had $z<\Delta/8$, their squares would span less than $\Delta^2/64<\Delta$. This proves the bound on $R_\varepsilon$.
 
 For $|u|\le\Delta$ and $K\Delta\le1/(4\sqrt q)$, the sine bounds $\sin v\ge v-v^3/6$ and $\sin v\le v$ for $0\le v\le\pi/2$ give
 $$
@@ -388,3 +411,4 @@ $$
  \lambda_{\max}(A_K)\le(q-1)\left(1+\frac{\pi^2}{12K^2\Delta^2}\right).
 $$
 At $K\Delta\ge2\sqrt q$ the right side is at most $q-1+\pi^2/48$. Adding $1/32$ still leaves it below $q-3/4$. This proves the first crossing bounds without a monotonicity assumption. Since $\Delta<1/4$, they give $|\log(K_q\Delta)|=O(1+\log q)$. Theorem 2 now gives the count. $\square$
+:::

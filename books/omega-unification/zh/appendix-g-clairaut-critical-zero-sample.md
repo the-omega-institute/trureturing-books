@@ -27,6 +27,7 @@ $$
 
 ## 可行性与有限约化
 
+::: {.theorem #thm-ou-finite-clairaut-feasibility title="有限加权样本的共同带集可行性" status="written-proof" proof="pf-ou-finite-clairaut-feasibility" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4781"}
 **定理 1。** 令
 
 $$
@@ -37,8 +38,10 @@ $$
  L(F)=L(F\cap\{1,\dots,J\}).
 $$
 所以，每个可行容差下的最小带数都由有限个加权不等式决定。
+:::
 
-**证明。** 对 $z\in Z$，带符号的第二读数是斜率非零的仿射函数。它在 $c_z=z^2/(1-z^2)$ 处为零，而 $c_z\in[-1,1]$ 当且仅当 $z\in Z_0$。映射 $z\mapsto c_z$ 在 $Z$ 上是单射。几何端点 $z^2=1/2$ 对应 $z=\lambda^{-1}$ 和 $s=0$，在这里的严格截边下无法通过第一检验。因此，通过第一检验的读数若能相消，其参数必在 $(0,1)$ 内。
+::: {.proof #pf-ou-finite-clairaut-feasibility}
+对 $z\in Z$，带符号的第二读数是斜率非零的仿射函数。它在 $c_z=z^2/(1-z^2)$ 处为零，而 $c_z\in[-1,1]$ 当且仅当 $z\in Z_0$。映射 $z\mapsto c_z$ 在 $Z$ 上是单射。几何端点 $z^2=1/2$ 对应 $z=\lambda^{-1}$ 和 $s=0$，在这里的严格截边下无法通过第一检验。因此，通过第一检验的读数若能相消，其参数必在 $(0,1)$ 内。
 
 对任一 $z\in Z_0$ 和充分大的 $j$，取带中心 $m_j=\lambda^{1-j}e^{-b/2}$。该中心通过严格截边，而且 $j$ 充分大时有 $A_j(b/2)>t$。取
 $$
@@ -68,7 +71,8 @@ $$
  \lim_{n\to\infty}\sup_c L_{F_n}(c)=M,\qquad
  \sup_c\lim_{n\to\infty}L_{F_n}(c)=0 .
 $$
-只要存在可以相消的第一读数，这两个值就不同。
+只要存在可以相消的第一读数，这两个值就不同。 $\square$
+:::
 
 ## 质量超过容差的最短区间
 
@@ -80,6 +84,7 @@ $$
 $$
 这个最小跨度可以由按读数平方排序的一段连续原子达到，因为补入中间的原子只增加质量，跨度保持不变。
 
+::: {.theorem #thm-ou-finite-clairaut-shortest-span title="共同带数的最短加权跨度界" status="written-proof" proof="pf-ou-finite-clairaut-shortest-span" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4782"}
 **定理 2。** 对所有充分大的 $t$，以下结论对有限样本与 $\varepsilon\ge0$ 一致成立。若 $\varepsilon<M$，带数为 $+\infty$；若 $\varepsilon\ge P$，带数为零。对中间情形 $M\le\varepsilon<P$，令
 
 $$
@@ -98,8 +103,10 @@ $$
  \Delta_{t/n}=\min_{z\ne y,\ z,y\in Z}|z^2-y^2|.
 $$
 误差界与样本大小和最小间距无关。即使在 $\varepsilon=M$，定义跨度时的质量不等式也是严格的。
+:::
 
-**证明。** 在保留的截边区间内，令 $\zeta=\lambda^{1-j}e^{-s}$，并定义
+::: {.proof #pf-ou-finite-clairaut-shortest-span}
+在保留的截边区间内，令 $\zeta=\lambda^{1-j}e^{-s}$，并定义
 $$
  g(s)=\frac{\lambda e^{-s}}{2r\sqrt{e^{2s}-1}},\qquad
  g_*=g(b-\sigma)>0,\qquad H=4(g(\sigma)+1).
@@ -150,6 +157,7 @@ $$
 
 对任意有限集 $F$，取该邻域中的 $c$，使 $w_c(z_*)=m_k$，其中 $k$ 任意大且不在 $F$ 内。仅 $z_*$ 的质量损失就达到 $\varepsilon$。只要遗漏一个小第一带号，其原子便会在同一个 $c$ 处一起损失，使总损失超过容差。因此这 $n$ 个带号全部必选。再要求每个小第一读数小于 $3z_*^2/32$，就能让它们全都位于标量截止 $\Delta_\varepsilon/8$ 以下。于是 $R_\varepsilon=n$，而固定 $t$ 时 $\log(1/(t\Delta_\varepsilon))$ 保持有界。第一和第二读数须同时通过，正是这个例子产生额外代价的原因。
 
+:::
 ## 计入上端点的零点样本
 
 采用[冻结的经典 RH 前提](https://github.com/the-omega-institute/trureturing/blob/e63b1ebbbc1220fcf01fd696a1ffbb1c9a17aeaa/D5/S3/Zeros/GRH.lean#L18)。对 $0<\gamma\le T$，令 $x_\gamma=\{\gamma\log2/(2\pi)\}$。记 $n=N(T)$ 为计入重数的总数，并令 $L=\log T$。这里 $\gamma$ 遍历非平凡零点的正纵坐标，花括号表示小数部分，$N_T$ 表示在该经验相位测度下的 $N_\mu$。把产生同一 $z$ 的所有出现项合成一个质量为 $m_z/n$ 的原子，其中 $m_z$ 是出现次数。记 $Z$ 为通过检验的不同第一读数，并令
@@ -159,6 +167,7 @@ $$
 $$
 空集的最大值约定为零。以下常数只依赖 $r,\sigma$ 以及固定零点相位区间估计中的绝对常数。
 
+::: {.theorem #thm-ou-finite-clairaut-zero-band-lower-bound title="零点相位偏差尺度以下的带数下界" status="written-proof" proof="pf-ou-finite-clairaut-zero-band-lower-bound" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4783"}
 **定理 3。** 存在 $t_0>1$、$a>0$、$d>0$ 和 $C>0$，使得对所有充分大的 $T$ 以及 $t_0\le t\le a L$，有限带集可行当且仅当 $\varepsilon\ge M_T(t)$。当
 
 $$
@@ -175,8 +184,10 @@ $$
  \frac{\log\!\big(nL/[t(1+\max_{z\in Z}m_z)]\big)}b-C
 $$
 所计带数对应同一样本上的精确删带检验，所有轴向选择共用一个带集。
+:::
 
-**证明。** 由[固定的相位区间偏差估计](https://github.com/the-omega-institute/trureturing-books/blob/a15b5197ce6fc69451e4f6048fcde44e324272e5/books/omega-unification/en/appendix-g-clairaut-axis-tolerance.md#L538)，存在常数 $D$，使相位圆上每个区间的经验质量与其长度之差的绝对值至多为 $D/L$，且对端点一致成立。
+::: {.proof #pf-ou-finite-clairaut-zero-band-lower-bound}
+由[固定的相位区间偏差估计](https://github.com/the-omega-institute/trureturing-books/blob/a15b5197ce6fc69451e4f6048fcde44e324272e5/books/omega-unification/en/appendix-g-clairaut-axis-tolerance.md#L538)，存在常数 $D$，使相位圆上每个区间的经验质量与其长度之差的绝对值至多为 $D/L$，且对端点一致成立。
 
 这一区间估计也可以直接由[附录 C.1 的变底数陆道界](https://github.com/the-omega-institute/trureturing-books/blob/c1bff2555eaf9836bac2f916200307d4e54531ca/books/omega-unification/zh/appendix-c.md) 推出。令 $H_0=\lfloor L/(2\log2)\rfloor$。对 $1\le h\le H_0$，底数 $2^h$ 是不超过 $\sqrt T$ 的素数幂。用 RH 和 $n\asymp TL$，将该界除以 $n2^{h/2}$，得到
 $$
@@ -250,6 +261,7 @@ $$
  N_\mu(t,t/n)\ \ge\ \frac{n^2-\log t}{b}-C.
 $$
 该容差下，Haar 表达式仅随 $n$ 对数增长。这个例子还可以用任意更小的正数 $\delta$，而区间偏差界保持不变。因此仅凭一致的区间估计，无法在可行性阈值处给出对数带数上界。对包含上端点的实际零点样本，若通过的第一读数互异且无重复纵坐标，同一定理将临界带数化为通过读数的最小平方间距。这个抽象例子无需对实际零点的间距或重数作假设。
+:::
 
 ## 可行性阈值处的谱判据
 
@@ -265,6 +277,7 @@ $$
 $$
 这里 $K$ 取整数。最小值是首次达到谱阈值的带宽，该定义无需单调性。
 
+::: {.theorem #thm-ou-finite-clairaut-fejer-bandwidth title="临界带数的 Fejér 首次过阈判据" status="written-proof" proof="pf-ou-finite-clairaut-fejer-bandwidth" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4784"}
 **定理 4。** 当 $t$ 充分大时（下限只取决于 $r,\sigma$），首次达到谱阈值的带宽存在。在临界容差 $t/n$ 处，最小带数为
 
 $$
@@ -275,8 +288,10 @@ $$
  \frac1{2\Delta}< K_*\le\left\lceil\frac2\Delta\right\rceil .
 $$
 直到首次达到阈值，矩阵只用到 $|\ell|\le2(K_*-1)$ 阶的矩。这是一个给出带数有界加性误差的精确谱判据，所需矩的阶数随样本间距变化。
+:::
 
-**证明。** 由定理 2 的逐点估计，$0<z_j\le H/t$，其中 $H=H(r,\sigma)$ 固定。取 $t$ 充分大，使所有 $y_j\in(0,1/4)$。此时每对读数的圆周距离就是通常的绝对差。
+::: {.proof #pf-ou-finite-clairaut-fejer-bandwidth}
+由定理 2 的逐点估计，$0<z_j\le H/t$，其中 $H=H(r,\sigma)$ 固定。取 $t$ 充分大，使所有 $y_j\in(0,1/4)$。此时每对读数的圆周距离就是通常的绝对差。
 
 令 $V_{kj}=\sqrt{w_k}e^{2\pi i k y_j}$。于是 $A_K=VV^*$ 半正定，且与 $G_K=V^*V$ 有相同的非零特征值。矩阵 $G_K$ 的各项为
 $$
@@ -308,6 +323,7 @@ $$
 这些矩是在严格筛选第一读数并进行平方变换之后取得的，与全样本上的 Landau 和 $\sum_{0<\gamma\le T}e^{i\ell\gamma\log2}$ 不同。若通过检验的第一读数各仅出现一次，则当 $T$ 充分大且 $t_0\le t\le a\log T$ 时，定理 3 的分块论证在容差 $t/n$ 处给出 $\Delta\ll1/(n\log T)$，因此达到谱阈值的带宽满足 $K_*\gg n\log T$。低频 Landau 模态本身没有给出这里所需的间距估计。
 
 如果一个通过检验的第一读数重复出现，保留每个出现项时，$V$ 中的两个相同列对任意 $K$ 都给出等于二的 Rayleigh 商。此时对充分大的 $t$，由定理 1，$t/n$ 不可行，也不会达到谱阈值。没有读数通过时可取空带集；仅有一个读数出现项通过时，空带集也满足 $t/n$ 的容差。这些情形说明了定理对读数数目的要求。
+:::
 
 ## 矩误差的稳定性与频率上限
 
@@ -319,6 +335,7 @@ $$
 $$
 如果观测序列本身没有该对称性，可先与其共轭反射取平均，误差界保持不变。用观测矩替换 $A_K$ 中的精确矩，得到 $\widehat A_K$。记 $\widehat K$ 为使 $\lambda_{\max}(\widehat A_K)\le5/4$ 的第一个整数 $K\ge1$。
 
+::: {.proposition #prop-ou-finite-clairaut-moment-stability title="临界谱判据的确定性矩误差界" status="written-proof" proof="pf-ou-finite-clairaut-moment-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Proposition 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4785"}
 **命题 5。** 若 $\eta\le1/32$，则
 
 $$
@@ -326,8 +343,10 @@ $$
  N_\mu(t,t/n)=\frac{\log(\widehat K/t)}b+O_{r,\sigma}(1).
 $$
 误差界只须覆盖到 $2(\lceil2/\Delta\rceil-1)$ 阶。如果在有限观测上限内已达到谱阈值，且直到该带宽所用的阶数均经过测量，则仍满足上述不等式。若直到整数带宽上限 $K_{\max}$ 仍未达到阈值，则 $K_{\max}<\lceil2/\Delta\rceil$，从而 $\Delta<2/K_{\max}$。 这里的上限指矩阵带宽，完整扫描至 $K_{\max}$ 需要观测到 $2(K_{\max}-1)$ 阶。
+:::
 
-证明如下。令 $E_K=\widehat A_K-A_K$。对任一单位向量 $v$，
+::: {.proof #pf-ou-finite-clairaut-moment-stability}
+令 $E_K=\widehat A_K-A_K$。对任一单位向量 $v$，
 $$
  |v^*E_K v|
  \le \eta\left(\sum_{|k|<K}\sqrt{w_k}|v_k|\right)^2
@@ -341,6 +360,7 @@ $$
 由 $\pi^2<10$ 即可验证这两个不等式。因此首次达到阈值的带宽仍满足原来的两个界，得到带数公式。如果有两个通过检验的出现项重合，则每个带宽的精确最大特征值至少为二，观测最大特征值始终超过 $5/4$。
 
 若使用归一化矩 $P_\ell/n$，充分的绝对误差界为 $1/(32n)$。这里控制的是已精确选定的通过样本的矩误差，改变严格通过集合的扰动另需处理。
+:::
 
 ### 有限观测下无法区分的样本
 
@@ -362,6 +382,7 @@ $$
 
 同一组矩阵也能处理允许多个重合出现项的容差。沿用定理 4 的 $n$ 个等权出现项，现允许重复。矩求和保留所有 $m$ 个通过检验的出现项，令 $q=\lfloor\varepsilon n/t\rfloor+1$，并按定理 4 选取 $t$。若 $q>m$，空带集即可。若 $q\le m$ 且某个读数至少出现 $q$ 次，则由定理 1 得知不可行。这些相同的列还使每个带宽的最大特征值至少为 $q$。余下的情形是 $2\le q\le m$，且各读数的重数均小于 $q$。
 
+::: {.corollary #cor-ou-finite-clairaut-repeated-readings title="允许重复读数的共同带数谱判据" status="written-proof" proof="pf-ou-finite-clairaut-repeated-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Corollary 6" request="https://github.com/the-omega-institute/trureturing-requests/issues/4786"}
 **推论 6。** 将通过检验的平方读数保留重数后排序为 $y_1\le\cdots\le y_m$。令
 $$
  \Delta=\min_{1\le i\le m-q+1}(y_{i+q-1}-y_i),\qquad
@@ -374,8 +395,10 @@ $$
  \qquad R_\varepsilon\le q-1.
 $$
 特别地，每个固定的 $q$ 都给出带数的有界加性误差。对计入上端点的零点样本，在可行性阈值处有 $q=1+\max_{z\in Z}m_z$。因此只要至少有 $q$ 个出现项通过检验，即使有重复读数也能应用这一结论。
+:::
 
-**证明。** 超过容差意味着至少覆盖 $q$ 个出现项。最短跨度覆盖连续 $q$ 项，补入端点上所有相同读数也保持跨度不变。没有全为同一读数的 $q$ 元块。若有 $q$ 个出现项满足 $z<\Delta/8$，其平方跨度就小于 $\Delta^2/64<\Delta$。这证明了 $R_\varepsilon$ 的上界。
+::: {.proof #pf-ou-finite-clairaut-repeated-readings}
+超过容差意味着至少覆盖 $q$ 个出现项。最短跨度覆盖连续 $q$ 项，补入端点上所有相同读数也保持跨度不变。没有全为同一读数的 $q$ 元块。若有 $q$ 个出现项满足 $z<\Delta/8$，其平方跨度就小于 $\Delta^2/64<\Delta$。这证明了 $R_\varepsilon$ 的上界。
 
 当 $|u|\le\Delta$ 且 $K\Delta\le1/(4\sqrt q)$ 时，利用 $0\le v\le\pi/2$ 上的 $\sin v\ge v-v^3/6$ 和 $\sin v\le v$ 得
 $$
@@ -388,3 +411,4 @@ $$
  \lambda_{\max}(A_K)\le(q-1)\left(1+\frac{\pi^2}{12K^2\Delta^2}\right).
 $$
 当 $K\Delta\ge2\sqrt q$ 时，右侧至多为 $q-1+\pi^2/48$。加上 $1/32$ 后仍小于 $q-3/4$。这就证明了首次达到谱阈值的两个界，无需单调性。由于 $\Delta<1/4$，可得 $|\log(K_q\Delta)|=O(1+\log q)$。再用定理 2 即得带数公式。$\square$
+:::
