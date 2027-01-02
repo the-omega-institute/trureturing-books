@@ -1,6 +1,6 @@
 # I.22 How Many Copies an Exact Reading of the Resonance Curve Costs {#sec-appendix-i-22}
 
-This page proves the statements of [§38.9.2](ch39-s17-divine-lila-and-awakening-props.md#rem-ch38-resonance-lock-copy-cost) of Chapter 38 about tests that reproduce the curve of mechanism B for every state. I.22.1 states them, I.22.2 removes joint measurements, I.22.3 and I.22.4 construct a cheap test and bound its mean, and I.22.5 proves the lower bound.
+This page proves the statements of [§38.9.2](ch39-s17-divine-lila-and-awakening-props.md#rem-ch38-resonance-lock-copy-cost) of Chapter 38 about tests that reproduce the curve of mechanism B for every state. I.22.1 states them, I.22.2 removes joint measurements, I.22.3 and I.22.4 construct a cheap test and bound its mean, and I.22.5 proves the lower bound. I.22.6 to I.22.8 show that the limit exists, tighten the constant, and give a cheaper test that is exact on the real plane only.
 
 ## I.22.1 The Three Statements {#sec-appendix-i-22-1}
 
@@ -9,6 +9,12 @@ Fix a unit vector $v$ and $\mathcal{F} > 0$. For a unit vector $u$ put $s = 1 - 
 1. For every exact test there is an exact test of no larger cost that only asks each copy "are you $v$?" (`manual derivation`).
 2. $C(\mathcal{F}) \le 1.148\,\mathcal{F}$ for every $\mathcal{F} > 0$ (computer-assisted proof). Besides the argument printed here, the proof uses the finite computation described in I.22.4, which two independent programs have carried out in interval arithmetic and which is not formally verified.
 3. $C(\mathcal{F}) \ge \kappa\bigl(\mathcal{F} - \frac12\bigr)$ for every $\mathcal{F} > \frac12$, where $\kappa = 1.11133\ldots$ has the closed form given in I.22.5 (`manual derivation`).
+
+I.22.6 to I.22.8 prove three further facts:
+
+- **The limit.** $C(\mathcal{F})/\mathcal{F}$ is nondecreasing in $\mathcal{F}$ and converges to a number $c^*$. This $c^*$ is the least value of $\sup_{t\ge0}\mathbb{E}_tT$ over the stopping rules of the kind used in I.22.3, and some rule attains it (`manual derivation`).
+- **The constant.** $1.1142 \le c^* \le 1.1157$, and $1.1142\,\mathcal{F} - \frac12 \le C(\mathcal{F}) \le 1.1157\,\mathcal{F}$ for every $\mathcal{F} > 0$ (computer-assisted proof).
+- **The real plane.** For $\mathcal{F} = 1$ there is a test that is exact on the real plane and reads fewer than $1.05$ copies on average at every angle of the real plane, while $C(1) > 1.0514$ (computer-assisted proof).
 
 The means used are standard: averaging over a phase, replacing the copies by a Poisson process, and bounding a stopping problem by a supermartingale. The last one is the method of sequential testing for Poisson processes (G. Peskir and A. N. Shiryaev, "Sequential testing problems for Poisson processes", *Ann. Statist.* 28, 837-859, 2000, [doi:10.1214/aos/1015952000](https://doi.org/10.1214/aos/1015952000)).
 
@@ -22,7 +28,7 @@ For $j \le k$ one has $D_{k,n} = \sum_m \eta_{jk}(m\vert n)^{1/2}D_{j,m}\otimes 
 
 The new test asks each copy "are you $v$?" and keeps the number $N_k$ of answers "no" among the first $k$. If it is still reading after $k$ copies and $N_k = n$, it stops and admits with probability $a_k(n)/\ell_k(n)$, stops and rejects with probability $r_k(n)/\ell_k(n)$, and otherwise reads on. If $\ell_k(n) = 0$, then $a_k(n) = r_k(n) = 0$ and it reads on; by the induction below it is then never still reading with $N_k = n$. Imagine that all copies are asked, also after the test has stopped. Given $N_k = n$, each arrangement of the $n$ answers "no" among the first $k$ is equally likely, whatever $s$ is, so $N_j$ has the law $\eta_{jk}(\cdot\vert n)$. By induction on $k$, the conditional probability given $N_k = n$ that the test has not stopped before its decision at $k$ is $\ell_k(n)$: this is true for $k = 0$, and $\ell_{k+1}(n) = \sum_m \eta_{k,k+1}(m\vert n)\bigl(\ell_k(m) - \sigma_k(m)\bigr)$ because $\eta_{j,k+1}(l\vert n) = \sum_m \eta_{jk}(l\vert m)\eta_{k,k+1}(m\vert n)$. So the new test stops after $k$ copies and admits with probability $\sum_n\binom{k}{n} s^n(1-s)^{k-n}a_k(n)$, which is the average over $\varphi$ of what the old test does, and likewise for rejecting. Its admission probability is the average of the constant $G_{\mathcal{F}}(s)$, hence $G_{\mathcal{F}}(s)$. Its mean number of copies is the average of the old means, hence at most the old cost. It sees $u$ only through $s$, so both facts hold for all $u$ in all dimensions. This proves statement 1.
 
-Exactness was used for all phases. On the real plane only $\varphi \in \{0, \pi\}$ occurs, and averaging over these two values leaves the terms in which the two values of $n$ differ by an even number. The argument says nothing about tests that are exact on the real plane alone.
+Exactness was used for all phases. On the real plane only $\varphi \in \{0, \pi\}$ occurs, and averaging over these two values leaves the terms in which the two values of $n$ differ by an even number. The argument says nothing about tests that are exact on the real plane alone, and I.22.8 shows that such a test can indeed be cheaper.
 
 ## I.22.3 A Test That Resets a Deadline at Every "No" {#sec-appendix-i-22-3}
 
@@ -98,4 +104,99 @@ $$
 \mathbb{E}M \ge \left(\frac{1}{s_0} - 1\right)\,\left(\alpha D + \frac{\beta}{4} - V\right) = \kappa\,\left(\mathcal{F} - \frac{1}{2}\right), \qquad \kappa = 2\,\left(\frac{7\sqrt{3}\,\pi}{90} + \frac{1}{5} - V\right) = 1.11133\ldots,
 $$
 
-which proves statement 3. As $\mathcal{F} \to \infty$, every limit point of $C(\mathcal{F})/\mathcal{F}$ lies between $1.1113$ and $1.148$. Whether the quotient converges, and to which number, is `OPEN`. For tests that are exact only on the real plane the lower bound remains $\frac{27\pi^2}{256}\bigl(\mathcal{F} - \frac13\bigr)$, and whether they can cost less than $C(\mathcal{F})$ is `OPEN` as well.
+which proves statement 3. For tests that are exact only on the real plane the lower bound remains $\frac{27\pi^2}{256}\bigl(\mathcal{F} - \frac13\bigr)$.
+
+## I.22.6 The Limit Exists and Is Attained {#sec-appendix-i-22-6}
+
+Write $q = 1 - p$. Let $c^*$ be the infimum of $\sup_{t\ge0}\mathbb{E}_tT$ over the stopping rules for a Poisson process of unknown rate $t$ that, for every $t \ge 0$, reject with probability $q(t)$ and admit with probability $p(t)$. By I.22.3, $C(\mathcal{F}) \le c^*\mathcal{F}$.
+
+**Monotone.** Let $\mathcal{F}' < \mathcal{F}$ and $\lambda = \mathcal{F}'/\mathcal{F}$. Take an exact test for $\mathcal{F}$; by statement 1 it may be assumed to count answers "no" only. Before each question toss a private coin: with probability $\lambda$ read a copy and ask it, otherwise write "yes" and read nothing. The answers are independent and equal "no" with probability $\lambda s$. Since $\mathcal{F}\lambda s = \mathcal{F}'s$, the new test is exact for $\mathcal{F}'$. The coin is tossed after the decision to go on, so the mean number of copies read is $\lambda$ times the mean of the old test at $\lambda s$. Hence $C(\mathcal{F}')/\mathcal{F}' \le C(\mathcal{F})/\mathcal{F}$. The quotient is nondecreasing and at most $c^*$, so it has a limit $L \le c^*$, which is its supremum.
+
+**Compactness.** Take $\mathcal{F}_j \to \infty$ and exact counting tests of cost at most $\bigl(L + \frac1j\bigr)\mathcal{F}_j$, and write $\mathcal{F}$ for $\mathcal{F}_j$. Let $r_k(n), a_k(n)$ be the weights of I.22.2 and $\ell_k^+(n) = \ell_k(n) - \sigma_k(n)$. On the time axis $\tau = k/\mathcal{F}$ let the measure $\rho_n$ have mass $\binom{k}{n}\mathcal{F}^{-n}r_k(n)$ at $k/\mathcal{F}$, define $\alpha_n$ in the same way with $a_k(n)$, and put $o_n = \rho_n + \alpha_n$ and $c_n(\tau) = \binom{k}{n}\mathcal{F}^{-n}\ell_k^+(n)$ with $k = \lfloor\mathcal{F}\tau\rfloor$. Splitting the strings of $k$ answers by their last answer gives
+
+$$
+c_n(\tau) = \mathbf{1}_{n=0} + \int_0^{\lfloor\mathcal{F}\tau\rfloor/\mathcal{F}}c_{n-1} - o_n[0,\tau], \qquad c_{-1} = 0, \tag{5}
+$$
+
+so $0 \le c_n(\tau) \le \frac{\tau^n}{n!}$ and $o_n[0,\tau] \le \frac{\tau^n}{n!}$, whatever $j$ is. By Helly's selection theorem and a diagonal choice, along a subsequence every $\rho_n$ and every $\alpha_n$ converges, in the sense that the distribution functions converge at each continuity point of the limit. By induction on $n$ and dominated convergence $c_n$ converges almost everywhere. With right-continuous versions the limits satisfy $c_n \ge 0$ and $c_n(\tau) = \mathbf{1}_{n=0} + \int_0^\tau c_{n-1} - o_n[0,\tau]$ for every $\tau$, which are the relations of I.22.3.
+
+**No probability is lost.** Let $K$ be a continuity point of all the limit measures. At rate $t$ the test rejects before time $K$ with $n$ answers "no" with probability $t^n\int_{[0,K]}\bigl(1 - \frac{t}{\mathcal{F}}\bigr)^{\mathcal{F}\tau-n}\rho_n(\mathrm{d}\tau)$, and the integrand converges to $e^{-t\tau}$ uniformly on $[0,K]$. The sum of these probabilities over $n \le m$ differs from $q(t)$ by at most the probability of reading beyond time $K$ plus that of more than $m$ answers "no" before $K$, that is, by at most $\frac{L+1}{K} + \frac{(tK)^{m+1}}{(m+1)!}$. Let first $j$, then $m$, then $K$ tend to infinity. The result is $\sum_nt^n\int e^{-t\tau}\rho_n(\mathrm{d}\tau) = q(t)$. In the same way the $\alpha_n$ give $p(t)$.
+
+**The rule.** The deadlines of I.22.3 work for countably many states as well, because the induction there goes state by state. When the deadline of state $n$ passes at $\tau$, reject with probability $\frac{\mathrm{d}\rho_n}{\mathrm{d}o_n}(\tau)$ and otherwise admit. This rule stops with probability $q(t) + p(t) = 1$ and rejects with probability $q(t)$. By Fatou's lemma $\mathbb{E}_tT = \sum_nt^n\hat c_n(t)$ is at most the lower limit of the means $\mathbb{E}M/\mathcal{F}_j$ of the tests, hence at most $L$. So $c^* \le L$. Therefore $\lim C(\mathcal{F})/\mathcal{F} = \sup_{\mathcal{F}}C(\mathcal{F})/\mathcal{F} = c^*$, and this rule attains $c^*$.
+
+## I.22.7 The Constant Lies between $1.1142$ and $1.1157$ (computer-assisted proof) {#sec-appendix-i-22-7}
+
+**A payoff for the lower bound.** Let $N$ be a Poisson process of rate $\frac12$ and put
+
+$$
+\Gamma(n, \tau) = \tfrac{33}{4}\bigl(\tfrac35\bigr)^ne^{\tau/5} - \tfrac{81}{32} - \tfrac{21}{64}\,3^ne^{-\tau} - 875\cdot50^{-n}e^{49\tau/100} + 2(2n - \tau).
+$$
+
+For a rule of finite mean time, changing the rate from $\frac12$ to $t$ multiplies the probability of stopping at $(n, \tau)$ by $(2t)^ne^{(1/2-t)\tau}$, and differentiating in $t$ at $t = \frac12$ multiplies it by $2n - \tau$, for the reason given in I.22.5. The function $\Gamma$ is put together from these factors for the rates $\frac{3}{10}, \frac12, \frac32, \frac{1}{100}$ and from this derivative. So for every rule of the kind named in I.22.6
+
+$$
+\mathbb{E}\bigl[\Gamma(N_T, T)\mathbf{1}_{\mathsf{R}}\bigr] = \Lambda = \tfrac{33}{4}q\bigl(\tfrac{3}{10}\bigr) - \tfrac{81}{32}q\bigl(\tfrac12\bigr) - \tfrac{21}{64}q\bigl(\tfrac32\bigr) - 875\,q\bigl(\tfrac{1}{100}\bigr) + 2q'\bigl(\tfrac12\bigr) = 1.18739\ldots.
+$$
+
+Since $q(t) = O(t^2)$, a rejection has $N_T \ge 2$. Put $\phi = \max(\Gamma, 0)$ for $n \ge 2$ and $\phi = 0$ for $n \le 1$, and let $V$ be the supremum of $\mathbb{E}[\phi(N_T, T) - T]$ over all stopping rules. Then $\Lambda \le V + \mathbb{E}T$, hence $c^* \ge \Lambda - V$.
+
+**A bound for $V$.** For every $a \ge 1$ the process $\frac{33}{4}\bigl(\frac35\bigr)^{N_\tau}e^{\tau/5} + 2a + \frac{(2N_\tau-\tau)^2}{2a} - \tau$ is a supermartingale: its first term is a martingale, and the mean of $(2N_\tau - \tau)^2$ grows at rate $2$. The sum of its first three terms is at least $\phi$, so where $n$ or $\tau$ is large these terms bound the value of the stopping problem. The rest is a backward recursion in which every rounding goes up. The first program steps back from time $200$ in $558336$ steps and updates all $n$ in each. The second goes down state by state from $n = 130$ and uses, on each short time interval, the largest value of the next state. Both give $V < 0.07318$, so $c^* > 1.1142$.
+
+**Finite $\mathcal{F}$.** Take an exact counting test for $\mathcal{F}$ and let its $k$-th answer be "no" if $N$ has a point in $\bigl(\frac{k-1}{\mathcal{F}}, \frac{k}{\mathcal{F}}\bigr]$. If $N$ has rate $t$, the test rejects with probability $q(y_t)$, $y_t = \mathcal{F}(1 - e^{-t/\mathcal{F}})$, and a rejection still needs at least two points. So $C(\mathcal{F})/\mathcal{F}$ is bounded below by what becomes of $\Lambda$ when $q(t)$ is replaced by $q(y_t)$ and $q'(\frac12)$ by $e^{-1/(2\mathcal{F})}q'(y_{1/2})$, minus $V$. Both programs verify in interval arithmetic that for $\frac{1}{\mathcal{F}} \le 2.25$ this bound exceeds $1.1142 - \frac{1}{2\mathcal{F}}$. For smaller $\mathcal{F}$ one has $1.1142\,\mathcal{F} - \frac12 < 0$. So $C(\mathcal{F}) \ge 1.1142\,\mathcal{F} - \frac12$ for every $\mathcal{F} > 0$.
+
+**A rule for the upper bound.** Proceed as in I.22.3, but with the states $0$ to $16$ and a forced stop at the seventeenth "no". State $0$ admits at time $0.6875$ or $0.75$, and state $1$ at time $3.625$, $3.75$ or $14.5$. Each of the states $2$ to $16$ has a density $r_n$ for rejecting and a density $a_n$ for admitting, which are nonnegative constants on each of $104$ intervals up to time $24$ and $0$ afterwards. Put $e_2 = \mathcal{J} - \int_0^\tau r_2$ and $e_n = \int_0^\tau e_{n-1} - \int_0^\tau r_n$ for $3 \le n \le 16$. If the seventeenth "no" comes at $\tau$, reject with probability $e_{16}(\tau)/c_{16}(\tau)$. By $\hat e_n = (\hat e_{n-1} - \hat r_n)/t$ and (1) the rule rejects with probability $\sum_{n\le16}t^n\hat r_n + t^{17}\hat e_{16} = t^3\hat{\mathcal{J}} = q(t)$. This is again an identity, whatever the constants are.
+
+Only the signs $c_n \ge 0$ and $0 \le e_{16} \le c_{16}$ and the mean time
+
+$$
+\mathbb{E}_tT = \sum_{n\le16}t^n\hat c_n = \frac1t\sum_{n\le16}\left(1 - \sum_{m\le n}t^m\int_0^\infty e^{-t\tau}o_m(\mathrm{d}\tau)\right)
+$$
+
+have to be computed. For $t \ge \frac{170}{11}$ one has $\mathbb{E}_tT \le \frac{17}{t} \le 1.1$. For the other $t$, one program checks the signs with the power series of $\mathcal{J}$ and bounds the mean by the first sum. The other computes the $c_n$ exactly in rational numbers, takes the iterated integrals of $\mathcal{J}$ from closed forms in Laguerre polynomials, and bounds the mean by the second sum. Both give $\mathbb{E}_tT < 1.1157$, with the largest value near $t = 0.508$. So $c^* \le 1.1157$. The several hundred constants of the rule are not listed here. The rule printed in I.22.3 is much shorter, at the price of the constant $1.148$.
+
+## I.22.8 A Cheaper Test on the Real Plane (computer-assisted proof) {#sec-appendix-i-22-8}
+
+**What a test on the real plane is.** Let $u = \pm\sqrt{s}\,v' + \sqrt{1-s}\,v$. In the notation of I.22.2, multiply the matrix element $\langle D_{k,n}, A_kD_{k,n'}\rangle$ by $\bigl(\binom{k}{n}\binom{k}{n'}\bigr)^{1/2}$ and call the resulting matrix $A_k$ again. Treat the matrices $R_k$ of rejecting and $P_k$ of reading on in the same way. Averaging over the sign leaves only the entries for which $n$ and $n'$ have the same parity, and the probability of stopping after $k$ copies and admitting is $\sum A_k(n, n')s^{(n+n')/2}(1-s)^{k-(n+n')/2}$. Counting tests are the case in which all these matrices are diagonal.
+
+Conversely, let $A_k, R_k, P_k$ be positive semidefinite matrices indexed by $0 \le n, n' \le k$ whose entries of different parity vanish, and let
+
+$$
+A_{k+1} + R_{k+1} + P_{k+1} = \bigl(P_k(n, n') + P_k(n-1, n'-1)\bigr)_{n,n'}, \qquad A_0 + R_0 + P_0 = 1. \tag{6}
+$$
+
+Then some measurement that takes the copies one by one has these matrices. To see this, undo the scaling and let $\ell_k$ be the operator belonging to $A_k + R_k + P_k$ and $\ell_k^+$ the one belonging to $P_k$. Because $\binom{k+1}{n}^{1/2}D_{k+1,n} = \binom{k}{n}^{1/2}D_{k,n}\otimes v + \binom{k}{n-1}^{1/2}D_{k,n-1}\otimes v'$, (6) says that $\ell_{k+1}$ is the compression of $\ell_k^+\otimes I$ to the symmetric space of $k+1$ copies. Keep the unnormalized state $\ell_k^{1/2}u^{\otimes k}$ in memory. On the support of $\ell_k$ measure with the three operators $\ell_k^{-1/2}A_k\ell_k^{-1/2}$, $\ell_k^{-1/2}R_k\ell_k^{-1/2}$ and $\ell_k^{-1/2}\ell_k^+\ell_k^{-1/2}$, where $A_k$ and $R_k$ also stand for the unscaled operators; they add up to the identity. If the test reads on, a partial isometry turns the state into $(\ell_k^+)^{1/2}u^{\otimes k}$. Take the next copy and let $Y$ be the restriction of $(\ell_k^+)^{1/2}\otimes I$ to the symmetric space. Then $Y^*Y = \ell_{k+1}$, so another partial isometry carries $Yu^{\otimes(k+1)}$ to $\ell_{k+1}^{1/2}u^{\otimes(k+1)}$.
+
+**A test for $\mathcal{F} = 1$.** It is given by the following table. All numbers for values of $k$ not listed are zero, and $b_{-1} = 0$.
+
+| $k$ | $a_k$ | $\alpha_k$ | $b_k$ | $\rho_k$ |
+|---|---|---|---|---|
+| $0$ | $0.4957$ | $0$ | $0$ | $0$ |
+| $1$ | $0.4391$ | $0$ | $0$ | $0$ |
+| $2$ | $0.0652$ | $0$ | $0$ | $0.4993$ |
+| $3$ | $0$ | $0.0696$ | $0.0171$ | $0.5726$ |
+| $4$ | $0$ | $0.1173$ | $0.0261$ | $0.5015$ |
+| $5$ | $0$ | $0.1277$ | $0.0209$ | $0.3827$ |
+| $6$ | $0$ | $0.1073$ | $0.0113$ | $0.2548$ |
+| $7$ | $0$ | $0.0677$ | $0.0053$ | $0.1472$ |
+| $8$ | $0$ | $0.0411$ | $0$ | $0.0802$ |
+| $9$ | $0$ | $0.0388$ | $0$ | $0$ |
+
+Put $\delta_k = b_{k-1} - b_k$. Among the entries with $n, n' \le 4$, apart from those given by symmetry, the nonzero entries of $A_k$ and $R_k$ are $A_k(0,0) = a_k$, $A_k(1,1) = \alpha_k$, $A_k(1,3) = \delta_k$, $A_k(3,3) = \delta_k^2/\alpha_k$, and $R_k(2,2) = \rho_k$, $R_k(2,4) = b_{k-1}$, $R_k(4,4) = b_{k-1}^2/\rho_k$, where a quotient with numerator zero is $0$. The matrices $P_k$ follow from (6), and their only off-diagonal entry is $P_k(1,3) = b_k$. From the tenth copy on the test only counts the answers "no". If the fifth "no" comes with copy $k+1$, the test stops: it rejects with probability $e_k/P_k(4,4)$ and otherwise admits, that is, $R_{k+1}(5,5) = e_k$ and $A_{k+1}(5,5) = P_k(4,4) - e_k$. The $e_k$ are determined by
+
+$$
+\sum_{k\ge4}e_ky^{k-4} = \frac{1}{s^3}\left(\frac{1 - G_1(s)}{s^2} - \sum_k\rho_ky^{k-2} - 2s\sum_kb_{k-1}y^{k-3} - s^2\sum_k\frac{b_{k-1}^2}{\rho_k}\,y^{k-4}\right), \qquad y = 1 - s.
+$$
+
+Multiplying by $s^5$ shows that the probability of rejection is exactly $1 - G_1(s)$. At $s = 0$ the test admits after at most two copies, because $a_0 + a_1 + a_2 = 1$. For $s > 0$ a fifth "no" comes with probability $1$. What remains to be checked is that the $P_k$ are positive semidefinite, which is done exactly in rational numbers, that $0 \le e_k \le P_k(4,4)$ for every $k \ge 4$, and the mean. The mean is a polynomial in $s$ with rational coefficients, because from the tenth copy on it takes $(5-n)/s$ further copies on average to get from $n$ answers "no" to the fifth. Two independent programs give $\mathbb{E}M < 1.05$ for all $0 \le s \le 1$.
+
+The off-diagonal entries $b_k$ are what a counting test does not have. For $k = 3$ to $7$ the test keeps the coherence between one and three answers "no" in memory and uses it, with the next copy, for rejecting.
+
+**Tests that are exact for all unit vectors.** Let $s_0 = 0.62$, $(s_1, \dots, s_6) = (0.05, 0.4, 0.62, 0.75, 0.9, 0.98)$, $(\lambda_1, \dots, \lambda_6) = (-0.036, 0.477, -1.59, 5.886, -0.7, -1.009)$, and
+
+$$
+\Gamma_1(n, k) = \sum_i\lambda_i\left(\frac{s_i}{s_0}\right)^n\left(\frac{1-s_i}{1-s_0}\right)^{k-n}.
+$$
+
+As in I.22.7, an exact counting test satisfies $\mathbb{E}\bigl[\Gamma_1(n, M)\mathbf{1}_{\mathsf{R}}\bigr] = \sum_i\lambda_i\bigl(1 - G_1(s_i)\bigr) = 1.05146\ldots$ at $s = s_0$, where $n$ is the number of answers "no" among the $M$ answers. Two programs run a backward recursion from copy $300$ and from copy $220$, round up, and bound the final value by the sum of the terms with positive coefficients, a nonnegative martingale. Both find that a payoff of $\max(\Gamma_1, 0)$ for $n \ge 2$ and of nothing otherwise, minus the number of copies read, cannot have a positive mean. So $\mathbb{E}M \ge 1.05146\ldots$, and by statement 1 $C(1) > 1.0514$.
+
+For $\mathcal{F} = 1$, exactness on the real plane alone is therefore cheaper. What remains `OPEN` is the exact value of $c^*$, and whether the advantage on the real plane survives as $\mathcal{F} \to \infty$, that is, whether the least cost of tests that are exact on the real plane, divided by $\mathcal{F}$, has a lower limit below $c^*$. The monotonicity argument of I.22.6 is not available here, because replacing a copy by $v$ with some probability destroys the coherence.
