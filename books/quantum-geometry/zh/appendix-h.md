@@ -400,7 +400,7 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 - 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
 - 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
 - $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种；
-- 换成 $S=\{1,3\}$ 恰好细分的尺度 $\lambda^3=\lambda^2+1$（$\lambda=1.4655\ldots$，见 [@rem-ch38-exact-refinement-of-nested-grids]），上一条里的常数回到 $1$：对任何 $C<1$，都有 $l$ 与 $0\le a<b<1$，满足 $b\ge\lambda^{-l}$ 与 $\lambda^l(b-a)\ge C$，而第 $0$ 至 $l$ 级都不分开两数。换成 $\varphi$ 的 $g$ 次方根（$g\ge2$），它仍是 $\varphi^2/3$；换成 $\lambda$ 的 $g$ 次方根，它仍是 $1$。
+- 换成 $S=\{1,3\}$ 恰好细分的尺度 $\lambda^3=\lambda^2+1$（$\lambda=1.4655\ldots$，见 [@rem-ch38-exact-refinement-of-nested-grids]），上一条里的常数回到 $1$：对任何 $C<1$，都有 $l$ 与 $0\le a<b<1$，满足 $b\ge\lambda^{-l}$ 与 $\lambda^l(b-a)\ge C$，而第 $0$ 至 $l$ 级都不分开两数。换成 $\varphi$ 的 $g$ 次方根（$g\ge2$），它仍是 $\varphi^2/3$；换成 $\lambda$ 的 $g$ 次方根，它仍是 $1$。换成 $\rho^3=\rho+1$ 的实根 $\rho=1.3247\ldots$（$\{2,3\}$ 与 $\{1,5\}$ 都在这里恰好细分）或 $\rho$ 的 $g$ 次方根，它也是 $1$。
 
 把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
 
@@ -456,9 +456,49 @@ $$
 
 *取出整数。* $P_n=(\{nu\},\{nu^2\},Q_1,\dots,Q_{g-1})$ 的各个坐标是 $nv^e$（$e=1,\dots,3g-1$，每个指数恰好出现一次）的小数部分，所以由 Weyl（1916）的均匀分布定理，点 $P_n$ 在 $[0,1)^{3g-1}$ 里均匀分布。设 $\mu>0$ 是 $G(\varepsilon)$ 的面积与各个 $E_r$ 的体积之积。把各个 $G$ 都换成相应的 $G_T$，得到由有限个多面体拼成的集合，体积至少为 $\mu$，所以在整数 $n\le N$ 中，至少有 $(\mu-o(1))N$ 个的 $P_n$ 落在其中；对这些 $n$，$(n+\varepsilon,n+1)$ 里没有 $t<gT$ 各级的格界。另一方面，每个 $m\beta^t$ 至多落在一格里，所以在整数 $n\le N$ 中，格内有某个 $t\ge gT$ 级格界的至多 $(N+1)\sum_{t\ge gT}v^t$ 个。取 $T$ 使这个和小于 $\mu/2$，则合适的 $n$ 占正比例，结论得证。例如 $\beta=\sqrt\lambda$ 时，格 $(1493441,1493442)$ 里有一段长 $0.999711\ldots$ 的空当没有被切开（计算机辅助的证明：两个不共享代码的程序，一个用精确分数，一个用整数运算，逐级判定）。
 
-*其余尺度。* 其余能恰好细分的尺度，常数是多少未定。其中之一是 $\rho^3=\rho+1$ 的实根 $\rho=1.3247\ldots$；因为 $z^5+z-1=(z^2-z+1)(z^3+z^2-1)$，$\{2,3\}$ 与 $\{1,5\}$ 在这个尺度上都恰好细分。它的格 $(3567740,3567741)$ 里有一段长 $0.996612\ldots$ 的空当没有被切开，所以 $\rho$ 的常数在 $0.9966$ 与 $1$ 之间（计算机辅助的证明，用的是同样两个程序）。
+*塑性数尺度。* 设 $\rho>1$ 满足 $\rho^3=\rho+1$（$\rho=1.3247\ldots$），记 $u=1/\rho$，则 $u^2+u^3=1$；因为 $z^5+z-1=(z^2-z+1)(z^3+z^2-1)$，又有 $u+u^5=1$，所以 $\{2,3\}$ 与 $\{1,5\}$ 在这个尺度上都恰好细分。这里的常数也是 $1$。多项式 $f(z)=z^3+z^2-1$ 没有有理根，所以 $1,u,u^2$ 在 $\mathbb{Q}$ 上线性无关；$f$ 的另外两个根是共轭复数 $\alpha,\bar\alpha$，$\alpha=-\frac{1+u}{2}+is$，$s=0.7448\ldots$，且 $\lvert\alpha\rvert^2=1/u$。和 $\lambda$ 的情形一样放大，只需证明：对任何 $0<\varepsilon<\frac12$，有任意大的整数 $n$，使闭区间 $[n+\varepsilon,n+1-\varepsilon]$ 里没有 $X=\{m\rho^t: m\ge1,\ t\ge0\}$ 的点；这时取 $\rho^l>n+1$、$a=(n+\varepsilon)/\rho^l$ 与 $b=(n+1-\varepsilon)/\rho^l$，$\rho^l(b-a)=1-2\varepsilon$。这里不能像 $\lambda$ 那样只留一条格界：按 Rayleigh 的结论分别取 $x=u^2$ 与 $x=u$，每格 $(n,n+1)$ 都恰有一条第 $2$ 或第 $3$ 级的格界，也恰有一条第 $1$ 或第 $5$ 级的格界。要找的格里，格界都贴着两端，中间没有格界。
 
-文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956). Weyl, H. 1916. “Über die Gleichverteilung von Zahlen mod. Eins.” *Mathematische Annalen* 77 (3): 313–352. [doi:10.1007/BF01475864](https://doi.org/10.1007/BF01475864).
+*各级的判别。* 写 $u^t=a_t+b_tu+c_tu^2$，$a_t,b_t,c_t$ 为整数；这对一切整数 $t$ 成立，因为 $u^{-1}=u+u^2$。由 $u^3=1-u^2$ 得 $(a_{t+1},b_{t+1},c_{t+1})=(c_t,\ a_t,\ b_t-c_t)$，所以 $b_{t+2}=c_t$。和 $\lambda$ 的情形一样，记 $x=\{nu\}$、$y=\{nu^2\}$、$\theta_t=\{b_tx+c_ty\}$，则 $t\ge1$ 时格 $(n,n+1)$ 内有 $\rho^t$ 的倍数当且仅当 $\theta_t>1-u^t$；这样的倍数至多一个，到 $n$ 的距离是 $\rho^t(1-\theta_t)$。记 $E=\{1,2,3,5,7,14,16\}$；$t\in E$ 时 $(b_t,c_t)$ 依次为 $(1,0)$、$(0,1)$、$(0,-1)$、$(-1,0)$、$(0,2)$、$(4,0)$、$(0,-7)$。
+
+*引理：$t\ge0$ 时 $c_t=0$ 当且仅当 $t\in\{0,1,5,14\}$。* 于是 $b_t=0$ 当且仅当 $t\in\{0,2,3,7,16\}$（$b_0=0$，$b_1=1$，$b_t=c_{t-2}$），$E$ 正是 $t\ge1$ 中 $b_tc_t=0$ 的各级。证明与 $\lambda$ 的引理相同，只是把 $u^8$ 换成 $u^{13}=4-3u-3u^2=1+3w$，$w=1-u-u^2$。记 $d_{r,k}$ 为 $u^rw^k$ 中 $u^2$ 的系数，则 $c_{r+13s}=\sum_k\binom sk3^kd_{r,k}$，$c_{r+13s}\equiv c_r\pmod3$。$r=0,\dots,12$ 时 $c_r$ 依次为 $0,0,1,-1,1,0,-1,2,-2,1,1,-3,4$，被 $3$ 整除的只有 $r=0,1,5,11$。第 $11$ 类改用基点 $r=-2$：$u^{-2}=1+u$，$c_{-2}=0$。$r=0,5,-2$ 时 $d_{r,0}=0$，由 $w$、$u^5w=2-2u-u^2$ 与 $u^{-2}w=-u^2$ 得 $d_{r,1}=-1$，上面 $c_{r+8s}$ 的公式把 $8$ 换成 $13$ 后表明 $s\ge1$ 时 $c_{r+13s}\ne0$。$r=1$ 时 $uw=u-1$、$uw^2=-2+2u+u^2$、$uw^3=-4+3u+3u^2$，即 $d_{1,0}=d_{1,1}=0$、$d_{1,2}=1$、$d_{1,3}=3$，于是
+
+$$
+c_{1+13s}=\frac{9s(s-1)}{2}\Bigl[1+3(s-2)+\sum_{k\ge4}\frac{2\cdot3^{k-2}}{k(k-1)}\binom{s-2}{k-2}d_{1,k}\Bigr],
+$$
+
+按同样的理由，$s\ge2$ 时方括号不为零：这一类的零点只有 $t=1,14$。
+
+*$P$ 的一角里的端点各级。* 取环面 $[0,1)^2$ 上的点 $P=(1-u,0)$，设 $0<\eta\le\frac1{30}$，记 $R_\eta$ 为满足 $-\eta<\xi,\zeta<0$ 的点 $(x,y)=(1-u+\xi,\,1+\zeta)$ 组成的一角。第 $1$ 级 $\theta_1=1-u+\xi<1-u$；第 $3$ 级 $\theta_3=\lvert\zeta\rvert<u^2=1-u^3$；第 $14$ 级 $\theta_{14}=1-u^{14}+4\xi$（用 $c_{14}=0$）；第 $16$ 级 $\theta_{16}=7\lvert\zeta\rvert<1-u^{16}$：这四级在格内都没有格界。第 $2$、$7$ 级的 $\theta$ 是 $1-\lvert\zeta\rvert$ 与 $1-2\lvert\zeta\rvert$，各有一条格界，离 $n$ 为 $\rho^2\lvert\zeta\rvert$ 与 $2\rho^7\lvert\zeta\rvert$；第 $5$ 级 $\theta_5=u+\lvert\xi\rvert$，有一条格界，离 $n+1$ 为 $\rho^5\lvert\xi\rvert$（用 $1-u=u^5$）。所以只要别的各级都没有格界，格里最长的空当就是 $1-2\rho^7\lvert\zeta\rvert-\rho^5\lvert\xi\rvert$。
+
+*其余各级碰不到 $P$。* 设 $t\ge1$，$t\notin E$。在 $P$ 处 $\theta_t=\{-b_tu\}=1-\{b_tu\}$，它落在闭区间 $[1-u^t,1]$ 里，当且仅当 $\{b_tu\}\le u^t$。$b_tu$ 是无理数，$\{b_tu\}=u^t$ 又会使 $c_t=0$，所以只需排除 $\gamma_1=b_tu-m\in(0,u^t)$，$m$ 为整数。$t\le5$ 时只剩 $t=4$，这时 $b_4=1$、$u>u^4$。设 $t\ge6$，则 $\gamma_2=u^t-\gamma_1=a_t+m+c_tu^2$ 也在 $(0,u^t)$ 中。把 $u$ 换成 $\alpha$，记 $\gamma_1,\gamma_2$ 的像为 $X,Y$，则 $X+Y=\alpha^t$；$\gamma_1,\gamma_2$ 的范数是 $\gamma_1\lvert X\rvert^2$ 与 $\gamma_2\lvert Y\rvert^2$，都是正整数，所以
+
+$$
+u^t=\gamma_1+\gamma_2\ge\frac{1}{\min(\lvert X\rvert,\lvert Y\rvert)^2}.
+$$
+
+另一方面，$c_t=\sum_r r^t/f'(r)$，$r$ 取 $f$ 的三个根，所以 $b_t=Au^t+B\alpha^t+\bar B\bar\alpha^t$，$A=1/(u^3(3u+2))$，$B=1/(\alpha^3(3\alpha+2))$。记 $v=\alpha-u$，则 $X=b_tv+\gamma_1$，
+
+$$
+\frac{X}{\alpha^t}=vB+v\bar B\Bigl(\frac{\bar\alpha}{\alpha}\Bigr)^t+e,\qquad \lvert e\rvert\le\frac{\lvert v\rvert Au^t+\gamma_1}{\lvert\alpha\rvert^t}<(\lvert v\rvert A+1)\,u^{3t/2}\le(\lvert v\rvert A+1)\,u^9<0.1575 .
+$$
+
+由 $f'(\alpha)=v(\alpha-\bar\alpha)$ 得 $vB=1/(2is\alpha^2)$，它的实部恰为 $\frac12$。记 $vB=\frac12-i\kappa$，$\kappa=0.0822\ldots$，$R=\lvert vB\rvert=u/(2s)=0.5067\ldots$，则 $R^2=\frac14+\kappa^2$。所以 $vB+v\bar B(\bar\alpha/\alpha)^t$ 落在以 $vB$ 为心、过 $0$ 与 $1$ 的圆上，而这个圆上每一点 $z$ 都满足 $\min(\lvert z\rvert,\lvert1-z\rvert)\le\sqrt{2R(R+\kappa)}=0.7726\ldots$。又 $Y/\alpha^t=1-X/\alpha^t$，于是 $\min(\lvert X\rvert,\lvert Y\rvert)<0.931\,\lvert\alpha\rvert^t$，代入上式得 $u^t>u^t/0.931^2$，矛盾。因此 $\theta_t(P)$ 到 $[1-u^t,1]$ 有正距离 $d_t$。记 $\lVert\cdot\rVert$ 为到最近整数的距离，取 $m=\lfloor b_tu\rfloor$，则 $1-\{b_tu\}\ge\lVert b_tu\rVert$，而 $\{b_tu\}-u^t=-(a_t+m+c_tu^2)$ 是 $c_tu^2$ 到整数 $-(a_t+m)$ 的距离，所以 $d_t\ge\min(\lVert b_tu\rVert,\lVert c_tu^2\rVert)$。
+
+*$P$ 附近的好点。* 由 Roth（1955）的定理，三次无理数 $u$ 与 $u^2$ 各只有有限个有理逼近 $p/q$ 与它相差不到 $q^{-5/2}$，所以有常数 $c_*>0$，使一切整数 $q\ne0$ 有 $\lVert qu\rVert\ge c_*\lvert q\rvert^{-3/2}$ 与 $\lVert qu^2\rVert\ge c_*\lvert q\rvert^{-3/2}$，从而 $d_t\ge c_*M_t^{-3/2}$，$M_t=\max(\lvert b_t\rvert,\lvert c_t\rvert)$。由通项公式，$M_t\le C_b\lvert\alpha\rvert^t$，$C_b=(A+2\lvert B\rvert)/u=1.4703\ldots$。在 $R_\eta$ 里，$\theta_t$ 与 $\theta_t(P)$ 模 $1$ 相差不到 $(\lvert b_t\rvert+\lvert c_t\rvert)\eta\le2M_t\eta$；所以 $t\notin E$ 的这一级要在 $R_\eta$ 的某点有格界，须 $2M_t\eta>d_t\ge c_*M_t^{-3/2}$，这只在 $t>t_\eta$ 时可能，而 $\eta\to0$ 时 $t_\eta\to\infty$。记 $H_t$ 为 $R_\eta$ 中 $\theta_t>1-u^t$ 的点。固定 $\zeta$，长为 $\eta$ 的区间里使 $\theta_t>1-u^t$ 的 $\xi$ 组成的集合长度至多为 $u^t(\lvert b_t\rvert\eta+1)/\lvert b_t\rvert$，因为 $b_t\xi$ 走过长为 $\lvert b_t\rvert\eta$ 的区间，它与以 $1$ 为周期重复、每段长 $u^t$ 的窗口相交的长度至多为 $u^t(\lvert b_t\rvert\eta+1)$。对 $\zeta$ 积分，再交换两个坐标的角色，得 $\lvert H_t\rvert\le\eta^2u^t+\eta u^t/M_t$。由 $1/(M_t\eta)<2M_t^{3/2}/c_*$ 与 $u^t\lvert\alpha\rvert^{3t/2}=u^{t/4}$，
+
+$$
+\frac{1}{\eta^2}\sum_{t>t_\eta,\ t\notin E}\lvert H_t\rvert\le\Bigl(1+\frac{2C_b^{3/2}}{c_*}\Bigr)\sum_{t>t_\eta}u^{t/4},
+$$
+
+右边随 $\eta\to0$ 趋于 $0$。所以 $\eta$ 足够小时，$R_\eta$ 中不属于任何 $H_t$ 的点集 $G$ 的面积至少为 $\eta^2/2$。Roth 的定理不给出 $c_*$ 的值，所以这个证明也不给出 $\eta$ 该取多小。
+
+*取出整数。* 再取 $\eta\le\varepsilon/(2\rho^7)$。和 $\lambda$ 的情形一样，只用 $t<T$ 各级定义的 $G_T\supseteq G$ 由有限个多边形拼成，由 Weyl（1916）的定理，$n\le N$ 中点 $(x,y)$ 落进 $G_T$ 的至少有 $(\eta^2/2-o(1))N$ 个，而格内有某条 $t\ge T$ 级格界的至多 $(N+1)u^T/(1-u)$ 个。取 $T>16$ 使 $u^T/(1-u)<\eta^2/4$，则有正比例的整数 $n$，格内没有 $t\notin E$ 各级的格界，而 $E$ 中各级只在 $n+\rho^2\lvert\zeta\rvert$、$n+2\rho^7\lvert\zeta\rvert$（都小于 $n+\varepsilon$）与 $n+1-\rho^5\lvert\xi\rvert$（大于 $n+1-\varepsilon$）处切开这一格。对这些 $n$，$[n+\varepsilon,n+1-\varepsilon]$ 里没有 $X$ 的点，结论得证。例如格 $(3567740,3567741)$ 与 $(675298253,675298254)$ 都在这一角里，格内都只有第 $2$、$7$、$5$ 级的三条格界，最长的空当分别是 $0.996612\ldots$ 与 $0.999901\ldots$，都等于 $1-2\rho^7\lvert\zeta\rvert-\rho^5\lvert\xi\rvert$（计算机辅助的证明：两个不共用代码的程序逐级精确判别）。
+
+*$\rho$ 的 $g$ 次方根。* 设 $g\ge2$，$\beta=\rho^{1/g}$（这时 $S=\{2g,3g\}$ 或 $\{g,5g\}$），常数也是 $1$。证明照上面 $\lambda$ 的 $g$ 次方根的论证，把 $\lambda$ 换成 $\rho$，另改三处。第一，对 $0<\varepsilon<\frac12$ 改用闭区间 $[n+\varepsilon,n+1-\varepsilon]$，$G(\varepsilon)$ 换成上面对 $\rho$ 构造的集合 $G$（它随 $\varepsilon$ 而定），$G_T$ 也照上面取 $T>16$。第二，对 $1\le r<g$，条件换成 $(\{pu\},\{pu^2\})\in G(\varepsilon v^r)$ 且 $0<\tau<1-v^r$：这时 $[v^r(n+\varepsilon),v^r(n+1-\varepsilon)]=[p+\tau+\varepsilon v^r,\,p+\tau+v^r-\varepsilon v^r]$ 含于 $[p+\varepsilon v^r,\,p+1-\varepsilon v^r]$，那里没有 $X$ 的点。第三，算 $\beta$ 的次数时，$\rho$ 的另两个共轭是 $1/\alpha$ 与 $1/\bar\alpha$，由 $\lvert\alpha\rvert^2=1/u$，绝对值都是 $\rho^{-1/2}<1$，又 $1<\eta\le\sqrt\rho<1.16$，同样得到矛盾，所以 $\beta$ 在 $\mathbb{Q}$ 上的次数是 $3g$。
+
+*其余尺度。* 其余能恰好细分的尺度，常数是多少未定。
+
+文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956). Weyl, H. 1916. “Über die Gleichverteilung von Zahlen mod. Eins.” *Mathematische Annalen* 77 (3): 313–352. [doi:10.1007/BF01475864](https://doi.org/10.1007/BF01475864). Roth, K. F. 1955. “Rational Approximations to Algebraic Numbers.” *Mathematika* 2 (1): 1–20. [doi:10.1112/S0025579300000644](https://doi.org/10.1112/S0025579300000644).
 
 ## H.11 旋转不变扩散的自主投影与平衡律分类 {#sec-appendix-h-autonomous-projection}
 
