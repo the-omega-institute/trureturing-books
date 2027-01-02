@@ -149,6 +149,7 @@
         - [Optimizing the native independent-record coefficient](appendix-g-native-record-coefficient.md)
         - [Spectral marks for calibrated native readouts](appendix-g-native-spectral-marks.md)
       - [Native endpoint restrictions for matched induced paths](appendix-g-native-induced-route-exclusion.md)
+    - [Prime-power windows for the critical orthogonal-clock scale](appendix-g-orthogonal-clock-dyadic-prime-windows.md)
     - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
     - [Coherent Lifts, Signed Joint-Reference Separation, and Ambient Report Errors](appendix-a-native-quotient-sections.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
