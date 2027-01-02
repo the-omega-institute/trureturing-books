@@ -151,6 +151,7 @@
       - [Native endpoint restrictions for matched induced paths](appendix-g-native-induced-route-exclusion.md)
     - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
     - [Coherent Lifts, Signed Joint-Reference Separation, and Ambient Report Errors](appendix-a-native-quotient-sections.md)
+    - [Fixed-length short prime intervals and dyadic replay](appendix-g-orthogonal-clock-height-grid.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
       - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)

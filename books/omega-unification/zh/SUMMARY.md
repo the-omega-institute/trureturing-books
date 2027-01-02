@@ -151,6 +151,7 @@
       - [匹配诱导路线的原生端点限制](appendix-g-native-induced-route-exclusion.md)
     - [半转环面与霍普夫读数给出的固有时](appendix-g-timed-hopf-proper-time.md)
     - [原生门商的相容提升、带符号联合参考分离与环境报告误差](appendix-a-native-quotient-sections.md)
+    - [固定长度素数短区间与二幂中心的重放判据](appendix-g-orthogonal-clock-height-grid.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 S 弧与外半圆的同耗时原生读数](appendix-g-s-arc-common-native-readout.md)
       - [八分球路径的分段时钟与素数读数](appendix-g-octant-path-clock-readouts.md)
