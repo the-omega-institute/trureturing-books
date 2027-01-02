@@ -524,7 +524,7 @@ $x>\frac18$ 时，第 `4` 拍以后没有像三个能级那样整齐的结论（
 
 ## I.12 奇数维中两两不相关的可重复设置（`手工推导`） {#sec-appendix-i-12}
 
-本节证明[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)中关于 $H=I$ 的断言。I.12.1 中各 $A_i$ 的线性无关、设置个数的计数不等式、奇数维的一般上界，以及恰有 $d^2-1$ 个设置的情形，有冻结的 Lean 声明，其余没有。复维数为 $d$ 时，一个设置由厄米矩阵 $A$（$-I\le A\le I$，效应为 $(I\pm A)/2$）与得到结果 $\pm$ 之后的态 $\sigma^\pm$ 组成，立即重复确定就是 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。$H=I$ 指任意两个不同的设置 $i,j$ 都满足 $\operatorname{Tr}(\sigma_i^\pm A_j)=0$。$r(d)$ 是这样一组设置的最大个数。反过来，这样一组设置总能由测量后重新制备 $\sigma_i^\pm$ 的仪器实现，初态取 $(\sigma_1^++\sigma_1^-)/2$ 时各设置的首测都无偏。
+本节证明[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)中关于 $H=I$ 的断言，最后一小节在三维中去掉这一条件。I.12.1 中各 $A_i$ 的线性无关、设置个数的计数不等式、奇数维的一般上界，以及恰有 $d^2-1$ 个设置的情形，有冻结的 Lean 声明，其余没有。复维数为 $d$ 时，一个设置由厄米矩阵 $A$（$-I\le A\le I$，效应为 $(I\pm A)/2$）与得到结果 $\pm$ 之后的态 $\sigma^\pm$ 组成，立即重复确定就是 $\operatorname{Tr}(\sigma^\pm A)=\pm1$。$H=I$ 指任意两个不同的设置 $i,j$ 都满足 $\operatorname{Tr}(\sigma_i^\pm A_j)=0$。$r(d)$ 是这样一组设置的最大个数。反过来，这样一组设置总能由测量后重新制备 $\sigma_i^\pm$ 的仪器实现，初态取 $(\sigma_1^++\sigma_1^-)/2$ 时各设置的首测都无偏。
 
 记 $T_i=\sigma_i^++\sigma_i^-$，$D_i=(\sigma_i^+-\sigma_i^-)/2$，$S$ 为全体 $T_i$ 的实线性张成，$m=\dim S$，$n$ 为设置个数。下面的正交都按内积 $\operatorname{Tr}(XY)$ 理解。
 
@@ -620,6 +620,38 @@ $P_j^s$ 含 $h$ 个互不相交的对，盖住 $-sj$ 与 $l\ne j$ 的全部 $sl$
 - **$\ell\equiv\frac12$。** 谱为 $(\frac12,\frac12,\frac12,\lambda_4,\lambda_5)$，$\lambda_4+\lambda_5\equiv\frac12$，$c=3$，$\sum\epsilon\le1$，每个 $T_i$ 都属 A 类或 E 类。若指标为 $0,0,1$，正则部分为零阶，$\ker M(s)$ 总由两个常值向量与 $w_0+sw_1$ 张成；取 $V$ 为这两个常值向量张成的平面，$w_0,w_1\in V^\perp$，耦合空间 $12$ 维，只能达到 $V$ 与 $w_0,w_1$ 之间的至多 $8$ 维。若指标全为零，$V=\ker M$ 是常值的三维空间，$T(s)=\frac12I_V\oplus\tau(s)$，$\operatorname{Tr}\tau=\frac12$，耦合空间仍为 $12$ 维。耦合只出现在 A 类点，每点至多 $6$ 维，所以两个奇异点都是 A 类，$\tau=\frac12w_1w_1^\dagger$ 与 $\frac12w_2w_2^\dagger$，单位向量 $w_1,w_2$ 不共线。对第一点上的设置，$A$ 在 $V^\perp$ 上的块为 $h\,w_1w_1^\dagger+z\,v_1v_1^\dagger$，$v_1\perp w_1$，在 $V$ 上的块记为 $A_V$。与第一点的 $T$ 正交给出 $\operatorname{Tr}A_V+h=0$，与第二点的 $T$ 正交给出 $\operatorname{Tr}A_V+hc+z(1-c)=0$，$c=\lvert\langle w_1,w_2\rangle\rvert^2<1$，故 $z=h$。第二点同理。E 类点上 $A$ 在 $V^\perp$ 上本来就是数量矩阵 $hI$，没有耦合，与 $T$ 正交同样给出 $\operatorname{Tr}A_V=-h$。所以全部 $A_i$ 落在耦合空间与 $\{B\oplus(-\operatorname{Tr}B)I_{V^\perp}\}$ 之和中，维数至多 $12+9=21<23$。
 
 每种情形都有矛盾，所以 $r(5)\le22$。证毕。$22$ 个设置能否实现，以上论证没有判定。
+
+### I.12.4 秩为六的哪些矩阵放得进三个能级 {#sec-appendix-i-12-4}
+
+这里不再要求 $H=I$：设 $(A_i,\sigma_i^\pm)$ 是 $\mathbb C^3$ 上的有限多个设置，$\operatorname{Tr}(A_j\sigma_i^a)=aH_{ij}$ 对一切 $i,j$ 与 $a=\pm1$ 成立。$T_i,D_i,S$ 的定义照旧。**判据。** 对角元为一、秩为六的实半正定 $H$（阶数不限）能在 $\mathbb C^3$ 上实现，当且仅当存在 $\mathbb R^3$ 中线性无关的单位向量 $f_1,f_2,f_3$，其归一化对偶基为 $h_1,h_2,h_3$（单位向量，$l\ne k$ 时 $h_k\perp f_l$，$\langle h_k,f_k\rangle>0$），并且每个设置有一个指标 $k_i\in\{1,2,3\}$ 与一个角 $\theta_i$，使得
+
+$$
+H_{ij}=\cos\theta_i\cos\theta_j\,\langle f_{k_i},f_{k_j}\rangle+\sin\theta_i\sin\theta_j\,\langle h_{k_i},h_{k_j}\rangle .
+$$
+
+**三条射线。** 由 $\operatorname{Tr}(A_jT_i)=0$ 与 $H_{ij}=\operatorname{Tr}(A_jD_i)$，各 $A_j$ 落在 $S^\perp$ 中，$H$ 的秩不超过各 $A_j$ 张成的维数，更不超过 $9-\dim S$。记 $X_i=I-T_i$，则 $\operatorname{Tr}(A_jX_i)=\operatorname{Tr}A_j$。$A_i$ 以 $1$ 与 $-1$ 为特征值，其中一个的特征空间是一条直线，设它由单位向量 $v$ 张成。$\sigma_i^\pm$ 中相应的一个是 $vv^\dagger$，另一个是 $v^\perp$ 上的态 $\sigma$，所以 $X_i=P_{v^\perp}-\sigma$ 也是态，且 $X_iv=0$。$X_i$ 的秩为二时 $\sigma$ 的秩也是二，$A_i=\pm(2vv^\dagger-I)$。$X_i=nn^\dagger$ 时 $\sigma$ 是纯态，$A_in=tn$，$A_i$ 在 $n^\perp$ 上的特征值是 $\pm1$，于是 $t=\operatorname{Tr}A_i$。
+
+先设有单位向量 $e$ 使所有 $X_ie=0$，证明 $H$ 的秩至多为五。各 $X_i$ 全相等时，若 $X=nn^\dagger$，则 $D_i$ 都是 $n^\perp$ 上的无迹厄米矩阵，秩至多为三；若 $X$ 的秩为二，则各 $A_j$ 至多差一个符号，秩为一。各 $X_i$ 不全相等时，若 $X_j$ 的秩为二，它的核由 $e$ 张成，故 $A_j=\pm(2ee^\dagger-I)$。若 $X_j=nn^\dagger$，取标准正交基 $e,n,w$ 与某个 $X_i\ne X_j$，则 $a=\langle n,X_in\rangle<1$，而 $\operatorname{Tr}(A_jX_i)=t$ 化为 $at+(1-a)\langle w,A_jw\rangle=t$，故 $\langle w,A_jw\rangle=t$，$\langle e,A_je\rangle=-t$。两种情形下 $A_j$ 都在 $2ee^\dagger-I$ 与各 $eu^\dagger+ue^\dagger$（$u\perp e$）张成的五维实空间里。
+
+所以秩为六时各 $X_i$ 没有公共的核向量。若某个 $X_j$ 的秩为二，核由 $v$ 张成，则 $A_j=\pm(2vv^\dagger-I)$，$\operatorname{Tr}(A_jX_i)=\operatorname{Tr}A_j$ 给出 $\langle v,X_iv\rangle=0$，$v$ 便是公共的核向量。因此全部 $X_i=n_in_i^\dagger$ 都是纯态，且有三个 $n_i$ 线性无关，记为 $n_1,n_2,n_3$。三个矩阵 $I-n_kn_k^\dagger$ 线性无关（取迹可见），故 $\dim S\ge3$，秩至多为六（这又一次证明三维的最大秩是 $6$）；秩为六时 $\dim S=3$。此时其余每个 $T_i$ 都是 $\sum_kc_k(I-n_kn_k^\dagger)$，取迹得 $\sum_kc_k=1$，$X_i=\sum_kc_kn_kn_k^\dagger$，它的秩等于非零 $c_k$ 的个数，所以 $X_i$ 等于某个 $n_kn_k^\dagger$。出现的射线恰有三条。
+
+**三个平面。** 取 $\mathbb C^3$ 的基 $d_1,d_2,d_3$，使 $\lVert d_k\rVert=1$，且 $l\ne k$ 时 $d_k\perp n_l$，记 $\Gamma_{kl}=\langle d_k,d_l\rangle$。射线为 $n_1$ 的设置满足 $(A-tI)n_1=0$，$t=\operatorname{Tr}A$，并对一切 $l$ 满足 $\langle n_l,(A-tI)n_l\rangle=0$。把 $A-tI$ 按各 $d_kd_l^\dagger$ 展开，系数正比于 $\langle n_k,(A-tI)n_l\rangle$，所以 $A=tI+\beta d_2d_3^\dagger+\bar\beta d_3d_2^\dagger$，$\beta\in\mathbb C$，取迹得 $t=-\operatorname{Re}(\beta\Gamma_{32})$；另两条射线轮换下标即得。由 $2D_i=A_i-t_iX_i$ 得 $H_{ij}=\frac12(\operatorname{Tr}A_iA_j-t_it_j)$。反过来，任取对角元为一的正定厄米矩阵 $\Gamma$ 与相应的 $d_k,n_k$，设 $A=tI+\beta d_2d_3^\dagger+\bar\beta d_3d_2^\dagger$，$t=-\operatorname{Re}(\beta\Gamma_{32})$，且 $\frac12(\operatorname{Tr}A^2-t^2)=1$。此时 $An_1=tn_1$，$A$ 在 $n_1^\perp$ 上无迹而平方的迹为 $2$，所以特征值为 $\pm1$。把 $n_2$ 投影到 $n_1^\perp$ 再归一化，$A$ 在该方向上的期望仍是 $t$，故 $\lvert t\rvert\le1$，$\sigma^\pm$ 取 $n_1^\perp$ 内的本征态即可。对三条射线任意选取这样的设置，都有 $\operatorname{Tr}(A_jX_i)=t_j$，即 $\operatorname{Tr}(A_jT_i)=0$，所以它们实现以 $H_{ij}=\frac12(\operatorname{Tr}A_iA_j-t_it_j)$ 为元的矩阵。
+
+把 $\frac12(\operatorname{Tr}AA'-tt')$ 看作各 $\beta$ 的实双线性型。在同一平面上，$\beta$ 的二次型是 $\lvert\beta\rvert^2-(\operatorname{Im}\beta\Gamma_{32})^2$，正定；$\beta d_2d_3^\dagger$ 与 $\gamma d_3d_1^\dagger$ 之间是 $\operatorname{Re}\bigl(\beta\gamma(\Gamma_{12}-\frac12\Gamma_{32}\Gamma_{13})\bigr)+\frac12\operatorname{Re}(\beta\bar\gamma\,\Gamma_{32}\Gamma_{31})$。$\Gamma$ 为实矩阵时，$\beta,\gamma$ 的实部给出系数 $\Gamma_{12}$，虚部给出 $\Gamma_{23}\Gamma_{31}-\Gamma_{12}$，没有交叉项；虚部方向的长度平方是 $1-\Gamma_{23}^2$ 与 $1-\Gamma_{31}^2$，归一化后正是 $\Gamma^{-1}$ 归一化到对角元为一时的 $(1,2)$ 元。这就是取 $\langle f_k,f_l\rangle=\Gamma_{kl}$ 的判据，充分性得证。
+
+**复的 $\Gamma$ 不带来新的矩阵。** 记 $s_1=1-\lvert\Gamma_{23}\rvert^2$ 并轮换，$\tau=\Gamma_{12}\Gamma_{23}\Gamma_{31}$，$\mu=1-\operatorname{Re}\tau$，则 $\det\Gamma=s_1+s_2+s_3-2\mu$。令 $g(\lambda)=\prod_k(1-\lambda s_k)-(1-\lambda\mu)^2$。$g(1)=(\operatorname{Im}\tau)^2\ge0$，$g(1/\max_ks_k)\le0$，以 $\lambda_1$ 记 $g$ 在 $[1,1/\max_ks_k]$ 上的第一个零点。对 $1\le\lambda\le\lambda_1$，由 $g(\lambda)\ge0$，存在对角元为一的厄米矩阵 $\Gamma(\lambda)$，使 $\lvert\Gamma_{23}(\lambda)\rvert^2=1-\lambda s_1$（并轮换）且 $\operatorname{Re}\tau(\lambda)=1-\lambda\mu$，$\operatorname{Im}\tau(\lambda)$ 不变号。它的二阶主子式是 $\lambda s_k>0$，行列式是 $\lambda\det\Gamma>0$，所以正定。改变各 $d_k$ 的相位不改变 $H$；除此之外，$\Gamma(1)=\Gamma$，而 $\Gamma(\lambda_1)$ 的 $\tau$ 为实数，适当选取相位便是实矩阵。以下证明三个平面的相互位置沿途不变。
+
+$\operatorname{Im}\tau=0$ 时 $\lambda_1=1$，无须再证。否则 $\lambda<\lambda_1$ 时 $g>0$，$\Gamma(\lambda)$ 没有零元，$\operatorname{Im}\tau(\lambda)\ne0$。在 $\lambda$ 处记 $x_1=\lvert\Gamma_{23}\rvert^2$（并轮换），$m=\operatorname{Re}\tau$，$\varsigma=\operatorname{Im}\tau$，$c_k=\sqrt{1-x_k}$。在第一个平面上取 $\beta\Gamma_{32}=\sqrt{x_1}$ 与 $\beta\Gamma_{32}=i\sqrt{x_1}/c_1$ 给出的标准正交基，另两个平面轮换。前两个平面之间的内积矩阵是
+
+$$
+C_{12}=\frac1{\sqrt{x_1x_2}}\begin{pmatrix}m&-\varsigma/c_2\\-\varsigma/c_1&(x_1x_2-m)/(c_1c_2)\end{pmatrix},\qquad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad \omega_k=\frac{c_k(x_k-m)}{2\varsigma x_k}.
+$$
+
+由定义，$\lambda x_k'=x_k-1$，$\lambda m'=m-1$，$\lambda c_k'=c_k/2$，$\varsigma^2=x_1x_2x_3-m^2$。由此得 $\lambda C_{12}'=-\omega_1JC_{12}+\omega_2C_{12}J$：两边同乘 $\sqrt{x_1x_2}$，$(1,1)$ 元都是 $-1+\frac m{2x_1}+\frac m{2x_2}$，$(2,2)$ 元都是 $\frac1{c_1c_2}\bigl(1+m-\frac{x_1+x_2}2-\frac m{2x_1}-\frac m{2x_2}\bigr)$，$(1,2)$ 元都是 $\frac1{2\varsigma c_2}\bigl(x_1x_2-2m-m^2+\frac{m^2}{x_1}+\frac{m^2}{x_2}\bigr)$，交换下标 $1,2$ 得 $(2,1)$ 元。另两对平面轮换即得。每个 $\omega_k$ 只与自己的平面有关，所以让第 $k$ 个平面的基按角速度 $\omega_k/\lambda$ 适当转动，三个内积矩阵就都不随 $\lambda$ 改变：$\Gamma$ 给出的每个 $H$，$\Gamma(\lambda)$ 也给出，$\lambda<\lambda_1$。$\lambda\to\lambda_1$ 时，各设置的 $\beta$ 满足 $\lvert\beta\rvert^2\le1/(\lambda s_k)$，有界，$\Gamma(\lambda)$ 的各元也有界。取两者都收敛的子列，$\Gamma(\lambda)$ 的极限除相位外就是 $\Gamma(\lambda_1)$，它也给出同一个 $H$。它可取成实矩阵，必要性得证。
+
+**推论。** （1）秩为六且可在 $\mathbb C^3$ 上实现的 $H$，其指标分成三类。由判据，每类的秩至多为二，而三类的秩之和不小于六，所以每类的秩恰为二。因此，若七个单位向量张成 $\mathbb R^6$，而且其中任意三个都线性无关，它们的格拉姆矩阵就不能在三个能级上实现。（2）六阶时判据只有九个参数，各 $f_k$ 的相互位置占三个，角占六个，而矩阵有十五个自由元。$k_i$ 的取法只有有限种，每种取法下矩阵光滑地依赖于参数，所以可实现的正定矩阵测度为零。对每个阶数 $n\ge6$ 同样如此：参数有 $n+3$ 个，而对角元为一、秩为六的半正定矩阵构成 $5n-15$ 维流形。
+
+（3）设六阶矩阵 $H$ 满足 $H_{ij}=\rho$（$i\ne j$），$-\frac15<\rho<1$，则 $H$ 能在 $\mathbb C^3$ 上实现当且仅当 $\rho=0$。此时 $H$ 正定，秩为六，由（1）三类各有两个指标；不同类之间的 $2\times2$ 块元素全是 $\rho$，行列式为零。记 $p_{kl}=\langle f_k,f_l\rangle$，由判据，这些行列式是 $p_{12}(p_{23}p_{31}-p_{12})$ 及其轮换的非零倍数：因子是每类两个指标 $i,j$ 的 $\sin(\theta_i-\theta_j)$（该类的秩为二，故不为零）与 $\langle h_1,h_2\rangle$ 的正归一化因子。若某个 $p_{kl}$ 为零，例如 $p_{12}=0$，另两个条件给出 $p_{23}=p_{31}=0$。若都不为零，则 $p_{12}^2=p_{23}^2=p_{31}^2=q$，$q=p_{12}p_{23}p_{31}$，于是 $q^2=q^3$，$q=1$，而线性无关的单位向量做不到。所以各 $p_{kl}=0$，$f_k$ 与 $h_k$ 都标准正交，不同类之间的内积全为零，$\rho=0$。反过来，取 $f_k=h_k$ 标准正交，每类取两个互相垂直的角，就得到 $H=I_6$。证毕。
 
 ## I.13 $\mathbb{Q}(i)^n$ 射线上的可加指派（`手工推导`） {#sec-appendix-i-13}
 
