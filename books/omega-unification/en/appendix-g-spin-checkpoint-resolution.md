@@ -12,7 +12,7 @@ Say that the observed joint record is **certified by a low-return word** when bo
 
 ## Sharp thresholds
 
-::: {.theorem #thm-ou-coherent-clock-checkpoint-resolution title="Coherent spin checkpoints for joint clock replay" status="written-proof" proof="pf-ou-coherent-clock-checkpoint-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-coherent-clock-checkpoint-resolution title="Coherent spin checkpoints for joint clock replay" status="written-proof" proof="pf-ou-coherent-clock-checkpoint-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4835"}
 
 Assume $r\to0$ and $nr\to\lambda\in(0,\infty)$. The optimal uniform-phase probability of certified replay is
 

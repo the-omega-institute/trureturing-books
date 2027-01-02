@@ -12,7 +12,7 @@
 
 ## 尖锐阈值
 
-::: {.theorem #thm-ou-coherent-clock-checkpoint-resolution title="联合时钟回放的相干旋子切点" status="written-proof" proof="pf-ou-coherent-clock-checkpoint-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-coherent-clock-checkpoint-resolution title="联合时钟回放的相干旋子切点" status="written-proof" proof="pf-ou-coherent-clock-checkpoint-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4835"}
 
 设 $r\to0$、$nr\to\lambda\in(0,\infty)$。均匀相位下，有见证的联合回放的最优极限概率是
 
