@@ -657,6 +657,8 @@ $$
 
 These positions lie in $0,\ldots,N-1$, the edges cover every vertex, and each has circular distance $\ell$. The smaller side of any nontrivial contiguous arc cut has at most $\ell$ consecutive vertices and therefore cannot contain both endpoints of a chosen edge. Any vertex on that side has an incident edge, so at least one edge crosses the cut. Thus $\lceil N/2\rceil$ reads detect every nonzero legal difference, attaining the degree lower bound at $q=1$. For $q\ge2$, use the universal construction already proved, completing the fixed-budget formula for arbitrary holds.
 
+[Checkpoint budgets for joint orthogonal-clock replay](appendix-g-optimal-checkpoint-query-budget.md#sec-ou-checkpoint-query-budget) studies transfer of a replay probability under a circular phase discrepancy bound. With a bound on coherent prefix readings along every input path, fixed and adaptive policies have the same optimal transfer scale. The query model and result concern certification by a low-return word.
+
 ### The exact adaptive comparison budget without flips
 
 An alternating word has exactly $k+1$ legal threshold strings. Every deterministic noiseless adaptive binary decision tree has worst-case depth at least $\lceil\log_2(k+1)\rceil$. A singleton coarse-increment interval within run $j$, followed by the known bit complement, returns $y_j=\mathbf1_{\{t<j\}}$. Balanced binary search for the threshold $t$ therefore attains this depth, independently of the hold lengths.
