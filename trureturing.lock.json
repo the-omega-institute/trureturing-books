@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a53def47479042df41ce632b9889a7fc06e6a15d",
-  "pinned_at": "2027-01-01T20:50:42Z",
+  "commit": "6913e24d72f21b69c53434736bf561260ac5bd4f",
+  "pinned_at": "2027-01-02T02:49:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -49623,6 +49623,45 @@
       "statement_id": "sha256:2963f6babfabf3a8938ed27385aa5e7cca2559372faeb7364524aa8b0ef36fb9",
       "line": 147,
       "signature": "theorem terminal_readout (Γ : List Ty) (t : Term) (a : Ty) (typed : HasType Γ t a) : ∃ (u : Term) (time : Nat), SourceNormal Γ t a u time ∧ ∀ b, ∃ tape, result tape = normalValue Γ u time b ∧ commonHalt Γ t b tape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKProofWireBounds.decoded_terminal": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKProofWireBounds",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKProofWireBounds.decoded_terminal",
+      "kind": "theorem",
+      "statement_id": "sha256:cc9a94582606a60af564e7215feff07a1d75d09f39da0a605d0050df11adc261",
+      "line": 152,
+      "signature": "theorem decoded_terminal (Γ : List Ty) (a : Ty) (width code : Nat) (t : Term) (e : Evidence) (fit : code < 2^width) (decoded : TypedSKProofWire.decode Γ a code = some (t,e)) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKProofWireBounds.wire_bounds_iff": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKProofWireBounds",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKProofWireBounds.wire_bounds_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cc9a94582606a60af564e7215feff07a1d75d09f39da0a605d0050df11adc261",
+      "line": 76,
+      "signature": "theorem wire_bounds_iff (Γ : List Ty) (a : Ty) (width fuel cells : Nat) : (wireBounds Γ a width).1 ≤ fuel ∧ (wireBounds Γ a width).2 ≤ cells ↔ ∀ code < 2^width, ∀ t e, TypedSKProofWire.decode Γ a code = some (t,e) → (measures (request Γ a (t,e))).1 ≤ fuel ∧ (measures (request Γ a (t,e))).2 ≤ cells",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKProofWireBounds.wire_width_mono": {
+      "module": "D5/S3/Quantum/Algebra/AffineWalsh/TypedSKProofWireBounds",
+      "name": "D5.S3.Quantum.Algebra.AffineWalsh.TypedSKProofWireBounds.wire_width_mono",
+      "kind": "theorem",
+      "statement_id": "sha256:cc9a94582606a60af564e7215feff07a1d75d09f39da0a605d0050df11adc261",
+      "line": 93,
+      "signature": "theorem wire_width_mono (Γ : List Ty) (a : Ty) {lo hi : Nat} (ordered : lo ≤ hi) : (wireBounds Γ a lo).1 ≤ (wireBounds Γ a hi).1 ∧ (wireBounds Γ a lo).2 ≤ (wireBounds Γ a hi).2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
