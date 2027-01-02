@@ -238,7 +238,9 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 [目标编解码](lean:D5/S0/Rewriting/TypedSKGoalCodec.decode_exact)从完整数值输入恢复上下文和目标，保留假设的顺序及重数。[正证书解码](lean:D5/S0/Rewriting/TypedSKProofWire.decode_exact)核对同一上下文和目标及正支标签，再读出带标注项、所声称的正规形以及检查与正规化的两项预算。这些字段组成[原执行验收](#ch38-typed-sk-proof-acceptance)的提交。固定的空上下文恒等例由此读出 1,905 位正证书，交原验收重放。
 
-这给出了有限搜索的两种可核验输出。从只给上下文和目标的输入出发，在给定外预算内实际运行固定六态机、完成搜索并从完整终带读回相应证据，仍待实现。
+另取原子 $A$，按次序给出假设 $A\to A$ 和 $(A\to A)\to A$，目标为 $A$。The Omega Institute 的[固定应用回放](https://github.com/the-omega-institute/trureturing-experiments/blob/05c304751cc1adafe09c99eceb8cc6cad443c922/experiments/quantum-geometry/archives/p4-shared-application-47868/proofs/FixedCost.lean#L63)从仅含目标与有序上下文的 148 位原输入出发，证明搜索的完整终带读出 545 位正证书，再据此构造并解回同一 790 位验收请求。带标注项和正规形均为变量 1 作用于变量 0。[两台源机](https://github.com/the-omega-institute/trureturing-experiments/blob/05c304751cc1adafe09c99eceb8cc6cad443c922/experiments/quantum-geometry/archives/p4-shared-application-47868/proofs/SourceCost.lean#L49)分别在 133,425 和 103,493 拍首次真停。外层搜索和验收的首停预算及完整终带由符号证明给出，原验收读出接受。统一程序生成两类证书、完整外层实跑和独立接收仍待验证。
+
+取空假设和三个相异原子 $A$、$B$、$C$。对 $(A\to A\to B)\to A\to B$，证明搜索成功并提取一个闭项，连同空上下文编码为 163 位输入帧。[原源机运行](https://github.com/the-omega-institute/trureturing-experiments/blob/9003a81214f00dc7d4c58ec97e6223496d4d81f3/experiments/quantum-geometry/archives/sk-source-controls-45/combination/original/first.stdout) 给出检查机 1,533,260 拍、正规化机 1,034,507 拍的首次停机。完整源证据获验收。把任一预算减一拍，就得到相应阶段的燃料错误。[另一个五步归约证明](https://github.com/the-omega-institute/trureturing-experiments/blob/9003a81214f00dc7d4c58ec97e6223496d4d81f3/experiments/quantum-geometry/archives/sk-source-controls-45/combination/proofs/CopyReadbackExact.lean) 说明所提取闭项的作用：应用于 $f:A\to A\to B$ 和 $x:A$ 后，原 SK 规则将它归约为 $f\,x\,x$。只把末原子 $B$ 换成 $C$，证明搜索就返回假，也无法提取项或凭据。这些检查覆盖证明搜索与两台源机。
 
 <a id="ch38-word-network-type-observation"></a>
 
