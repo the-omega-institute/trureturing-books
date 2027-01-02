@@ -412,6 +412,7 @@
   - [I.18 Twirled-Petz Recovery Thresholds and Balanced Fock Attenuator Majorization](appendix-i-s18-twirled-petz-and-fock-attenuator.md)
   - [I.19 Random-Matching Spectral Gaps, Finite-Jet Observable Leakage, and Bogoliubov Block Spectra](appendix-i-s19-spectral-gaps-and-finite-jet-bounds.md)
   - [I.20 A Ray of Probability One Forces the Squared-Modulus Form on Rational Frames](appendix-i-s20-probability-one-on-rational-frames.md)
+  - [I.21 Integer Displacements That Cannot Be Laid from Null Legs: the Classification in Dimensions 7, 8 and 10 to 13](appendix-i-s21-sums-of-null-legs.md)
 - [Appendix J Finite-Environment Decoherence Histories and Saturation Obstructions](appendix-j.md)
   - [J.1 Finite-environment histories and saturation obstructions](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 Independent cell draws over an infinite history](appendix-j-s02-klein64-path-sampling.md)
