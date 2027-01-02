@@ -30,12 +30,15 @@ $$
 $$
 Write $p(S)=\sum_{i\in S}p_i$.
 
+::: {.theorem #thm-ou-interval-clairaut-feasibility title="Exact Clairaut feasibility threshold for Cartesian interval reports" status="written-proof" proof="pf-ou-interval-clairaut-feasibility" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4788"}
 **Theorem 1.** The exact minimum over finite catalogues is
 $$
  M_{\rm int}=t\max_{0\le z\le1/2}p(S(z)).
 $$
 This maximum exists since only finitely many index sets can occur. Some prefix $\{1,\ldots,J\}$ attains the minimum. Thus a finite catalogue is feasible at tolerance $\varepsilon$ exactly when $\varepsilon\ge M_{\rm int}$.
+:::
 
+::: {.proof #pf-ou-interval-clairaut-feasibility}
 **Proof of necessity.** Fix $F$ and a point $z$ in the maximum. If $z=0$, then $S(0)=E$. Take $c=-m_k$ with $k$ sufficiently large and outside $F$. For every $i\in E$ choose $z_i\in I_i\cap A$ sufficiently close to zero with first index outside $F$. Since $w_{-m_k}(z_i)=m_k+(1-m_k)z_i^2$ and $m_k$ belongs to the open set $A$, the second readings all pass. This gives $\mathcal L(F)\ge t p(E)$.
 
 For $z>0$, choose a sufficiently small accepted centre $m_k$ with $k\notin F$ and set
@@ -52,23 +55,27 @@ Every omitted scalar tends to zero since its index is greater than $J$. For a fi
 
 If there is no second omission, $B\subseteq E=S(0)$, since $0\in\overline A$. Otherwise $c=c_z$, and $B\subseteq D(z)$ when there is no first omission. If there is also a first omission then $c=c_z\in\overline A$, so $B\subseteq S(z)$. In every case $tp(B)\le M_{\rm int}$, contradicting the witnesses. Thus a finite prefix attains the minimum. $\square$
 
-## A finite decision from the reported endpoints
+**Finite endpoint test.**
 
 The maximum in the threshold formula can be computed by a finite interval sweep. If no report has positive left endpoint, then every nonempty $U_i$ contains zero and the maximum is $p(E)$. In fact a closed interval starting at zero either reduces to $\{0\}$ or contains arbitrarily small accepted centres. Otherwise let $a$ be the smallest strictly positive left endpoint. For $0<z<a$, every member of $D(z)$ already lies in $E$, so this range cannot improve on $S(0)$.
 
 On $[a,1/2]$ only finitely many first bands occur. In each, intersect the open accepted interval with $I_i$ before taking the closure. This order discards a singleton at a rejected endpoint. The resulting closed pieces give $D(z)$. Also $c_z$ increases strictly from $c_a$ to $1/3$ when $a\le1/2$, so the preimage of $\overline A$ on this range consists of finitely many closed intervals. Test their endpoints, the endpoints of the pieces of $U_i$, both ends of the range, and one point in each intervening open interval. Each membership is constant on each open interval. If $a>1/2$, only $S(0)$ is needed. These checks give the exact threshold using real endpoint comparisons.
+:::
 
 ## A common finite reduction for all tolerances
 
 The threshold theorem gives a prefix attaining the smallest loss. A stronger assertion holds for the count: even when a catalogue has holes, indices beyond a fixed cutoff cannot improve its worst loss.
 
+::: {.theorem #thm-ou-interval-clairaut-common-cutoff title="A common finite cutoff for Clairaut interval catalogues" status="written-proof" proof="pf-ou-interval-clairaut-common-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4789"}
 **Theorem 2.** There is an integer $J$ depending on the reports and the strict test, but independent of the tolerance, such that for every finite $F$,
 $$
  \mathcal L(F)=\mathcal L(F\cap\{1,\ldots,J\}).
 $$
 In particular the minimum cardinality at every feasible tolerance is attained among subsets of one finite prefix.
+:::
 
-**Proof.** Truncation can only increase the loss. Suppose no such $J$ works. For each integer $h\ge1$, choose a finite $F^{(h)}$ whose truncation to $\{1,\ldots,h\}$ strictly increases the loss. Choose a witness $c_h,z_{i,h}$ for the truncated set with loss strictly greater than $\mathcal L(F^{(h)})$. There are only finitely many lost subsets of the labelled occurrences. Pass to a subsequence with a fixed lost set $B$, and with
+::: {.proof #pf-ou-interval-clairaut-common-cutoff}
+Truncation can only increase the loss. Suppose no such $J$ works. For each integer $h\ge1$, choose a finite $F^{(h)}$ whose truncation to $\{1,\ldots,h\}$ strictly increases the loss. Choose a witness $c_h,z_{i,h}$ for the truncated set with loss strictly greater than $\mathcal L(F^{(h)})$. There are only finitely many lost subsets of the labelled occurrences. Pass to a subsequence with a fixed lost set $B$, and with
 $$
  c_h\longrightarrow c_0,\qquad z_{i,h}\longrightarrow u_i\quad(i\in B).
 $$
@@ -99,6 +106,7 @@ The limit $|c_0|$ is in $\overline A$ and is positive, so locally it is either i
 These conditions are compatible. The two-positive case and the zero-first case at nonzero $c_0$ impose only sufficiently small neighborhoods on the selected side or the point $c_0$ itself. If a special sequence of $c'$ is required, the positive-first cancellation sequence requires $c_0>0$ and the zero-first sequence requires $c_0=0$, so they never compete. Choose $k$ sufficiently large to meet all restrictions. The independent choices in the reports now yield loss at least $t p(B)$ for $F$, a contradiction. This proves the reduction. $\square$
 
 The result is an existence theorem for a common index bound. It does not give a bit-complexity bound for finding the smallest cutoff or for exact comparisons of real endpoints.
+:::
 
 ## Computing the smallest catalogue by finite upper and lower tests
 
@@ -115,9 +123,12 @@ $$
 $$
 The lower bound counts only genuine losses. For the upper bound every accepted scalar of index greater than $h$ is positive and less than $\lambda^{-h}$, so any genuine loss is counted.
 
+::: {.theorem #thm-ou-interval-clairaut-stopping-rule title="A terminating two-test certificate for the smallest Clairaut interval catalogue" status="written-proof" proof="pf-ou-interval-clairaut-stopping-rule" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4790"}
 **Theorem 3.** For all sufficiently large $h$, the upper inequality is an equality simultaneously for every finite $F$. At any feasible tolerance, the least cardinalities satisfying the two tests eventually coincide with the true optimum. A minimizing set for the upper test at the first coincidence is optimal for the original problem.
+:::
 
-**Proof.** If the upper inequality is strict for arbitrarily large $h$, select witnesses as in the common finite reduction. Positive-limit scalars eventually lie outside the added interval, hence in fixed genuine accepted bands on a subsequence. The two-positive case and the positive-first cancellation case proceed with those bands. In the latter case a second reading in the added interval is still strictly positive. This suffices for the constant-parameter argument that the first reading approaches its limiting value along a nonempty interval on one side.
+::: {.proof #pf-ou-interval-clairaut-stopping-rule}
+If the upper inequality is strict for arbitrarily large $h$, select witnesses as in the common finite reduction. Positive-limit scalars eventually lie outside the added interval, hence in fixed genuine accepted bands on a subsequence. The two-positive case and the positive-first cancellation case proceed with those bands. In the latter case a second reading in the added interval is still strictly positive. This suffices for the constant-parameter argument that the first reading approaches its limiting value along a nonempty interval on one side.
 
 A first reading tending to zero is also strictly positive. Its report therefore contains an interval $[0,a_i]$ with $a_i>0$, even if the original sequence used only added values. Hence $i\in E$ by the existence of arbitrarily small genuine centres. If the limiting parameter is nonzero, the second readings eventually belong to genuine intervals, so the same endpoint argument applies. At zero the earlier explicit choices provide genuine accepted readings for both scalars. Thus the simultaneous replacement produces a genuine loss at least that of the witness, a contradiction. This proves the asserted equality. It also recovers the preceding reduction by applying the equality to $F$ and to $F\cap D_h$.
 
@@ -128,6 +139,7 @@ For the lower test, if $N_h^-<N$ along an unbounded sequence, choose a feasible 
 For either test the finite computation is as follows. For each report intersect its interval with each allowed first component. Pair the resulting nonempty interval with every allowed second component for which at least one index is omitted. The added interval in the upper test counts as one omitted component. For either sign the possible parameters are the image under $(z,w)\mapsto(z^2\pm w)/(1-z^2)$ intersected with $[-1,1]$. The image is an interval with endpoints obtained from the corners, since the map is monotone in each variable for $0<w<1$. Strict endpoints and singleton reports are retained according to whether the corner values are attained. For each occurrence take the union of its intervals. Sweep their endpoints and the intervening open intervals, counting a weight only once at any parameter. Independent choices within the reports make this the exact worst loss for the test.
 
 First check feasibility by the threshold formula. For feasible input, compute $N_h^-$ and $N_h^+$ successively until they agree. The upper-test catalogue and the lower-test exclusions of smaller sets give finite certificates. No estimate for the running time or the bit complexity of real comparisons is used.
+:::
 
 ## Why independent pointwise calibration can fail
 
