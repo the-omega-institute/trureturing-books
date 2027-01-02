@@ -8,7 +8,7 @@
 
 设 $w_n$ 为 $\mathbb R/\mathbb Z$ 上的概率密度，满足 $\epsilon_n=\|w_n-1\|_\infty\to0$。记 $\widehat\nu(j)=\int e^{-2\pi i j x}\,d\nu(x)$，令整数 $H_n\ge1$ 为频带上限。称相位律匹配频带，是指对所有 $|j|\le H_n$ 有 $\widehat\nu(j)=\widehat{w_n}(j)$。
 
-::: {.theorem #thm-ou-orthogonal-clock-fourier-resolution title="正交时钟联合回放的傅里叶分辨率" status="written-proof" proof="pf-ou-orthogonal-clock-fourier-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-orthogonal-clock-fourier-resolution title="正交时钟联合回放的傅里叶分辨率" status="written-proof" proof="pf-ou-orthogonal-clock-fourier-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4846"}
 
 存在一张固定规则表和逐路径预算为 $\lceil m/8\rceil$ 的策略，对所有匹配频带的相位律序列及所有允许的回答，认证概率都趋于 $F_k$，当且仅当 $H_n/n^k\to\infty$。
 

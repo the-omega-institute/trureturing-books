@@ -8,7 +8,7 @@ Use the [joint orthogonal-clock model](https://github.com/the-omega-institute/tr
 
 Let $w_n$ be probability densities on $\mathbb R/\mathbb Z$ with $\epsilon_n=\|w_n-1\|_\infty\to0$. Write $\widehat\nu(j)=\int e^{-2\pi i j x}\,d\nu(x)$, and let $H_n\ge1$ be integer band limits. A law matches the band when $\widehat\nu(j)=\widehat{w_n}(j)$ for $|j|\le H_n$.
 
-::: {.theorem #thm-ou-orthogonal-clock-fourier-resolution title="Fourier resolution of joint orthogonal-clock replay" status="written-proof" proof="pf-ou-orthogonal-clock-fourier-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-orthogonal-clock-fourier-resolution title="Fourier resolution of joint orthogonal-clock replay" status="written-proof" proof="pf-ou-orthogonal-clock-fourier-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4846"}
 
 There exists one fixed list and a policy with pathwise budget $\lceil m/8\rceil$ whose certified probability tends to $F_k$ for all sequences of band-matching laws and all admissible replies if and only if $H_n/n^k\to\infty$.
 
