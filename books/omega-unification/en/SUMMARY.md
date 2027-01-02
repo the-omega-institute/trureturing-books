@@ -220,6 +220,7 @@
     - [Reading Matched-Clock Returns with Prime Phases](appendix-g-matched-clock-prime-readouts.md)
       - [Finite-Zero Calibration of Five Matched-Clock Reads](appendix-g-finite-prime-readout-calibration.md)
       - [Static Angle Detectors and Prime-Direction Loss](appendix-g-static-angle-detector-ranks.md)
+    - [A common Clairaut catalogue for interval reports](appendix-g-clairaut-interval-catalogue.md)
     - [Registered Transport of Reflected Short Routes](appendix-g-reflected-route-transport.md)
     - [Sensitivity of the Optimal Roll Near Blind Axes](appendix-g-pole-roll-resolution.md)
     - [Strict-Acute Native Clock Equivalence and Intrinsic Frames](appendix-a-native-strict-acute-clock-equivalence.md)
