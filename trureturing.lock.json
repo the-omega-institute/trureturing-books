@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a53def47479042df41ce632b9889a7fc06e6a15d",
-  "pinned_at": "2027-01-01T20:50:42Z",
+  "commit": "6da4e3c7f9f3c09070e4cc56390586ec0e9378b3",
+  "pinned_at": "2027-01-02T03:10:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -228,6 +228,45 @@
       "statement_id": "sha256:6094fd21bb806d0d4c36fcecdb70e44424ec7a92cfd72467b27c4563927fd67e",
       "line": 135,
       "signature": "theorem dictionary_lookup_run (query : List Bool) (names : List Conventional.Name) (frame : List Bool) : Nonempty (EvalsToInTime dictionaryMachine.step (lookupCfg .start query [] [] [] frame (dictionaryStream names) [] []) (some (dictionaryCfg none ⟨⟨none, none, true⟩, none, false⟩ (compareStacks query [] [] [] [] frame) (dictionaryStream names) [] (decide (query ∈ names) :: List.replicate (names.idxOf query) true))) ((2 * query.length + 12) * names.length + 4 * (dictionaryStream names).length + 3))"
+    },
+    "D5/S0/Computability/CNFEncodings/ParityClauseCount.exists_clause_of_flip": {
+      "module": "D5/S0/Computability/CNFEncodings/ParityClauseCount",
+      "name": "D5.S0.Computability.CNFEncodings.ParityClauseCount.exists_clause_of_flip",
+      "kind": "theorem",
+      "statement_id": "sha256:3cd1eacc45b53f67231dbe1ae150f2eecdb595c842d526d482c131a4706e838a",
+      "line": 34,
+      "signature": "theorem exists_clause_of_flip {n : ℕ} {f : (Fin n → Bool) → Bool} {F : CNF} (hF : Encodes F f) {x : Fin n → Bool} {i : Fin n} (h₀ : f x = false) (h₁ : f (Function.update x i (!x i)) = true) : ∃ C ∈ F, (∃ l ∈ C, l.var = i) ∧ ∀ l ∈ C, ∀ h : l.var < n, x ⟨l.var, h⟩ = !l.positive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/CNFEncodings/ParityClauseCount.exists_encodes_length_eq": {
+      "module": "D5/S0/Computability/CNFEncodings/ParityClauseCount",
+      "name": "D5.S0.Computability.CNFEncodings.ParityClauseCount.exists_encodes_length_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:3cd1eacc45b53f67231dbe1ae150f2eecdb595c842d526d482c131a4706e838a",
+      "line": 304,
+      "signature": "theorem exists_encodes_length_eq {n : ℕ} (hn : 3 ≤ n) {f : (Fin n → Bool) → Bool} (hf : f = parity n ∨ f = fun x => !parity n x) : ∃ F : CNF, Encodes F f ∧ F.length = 4 * (n - 2) ∧ ∀ C ∈ F, C.length = 3 ∧ ∀ l ∈ C, l.var < 2 * n - 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S0/Computability/CNFEncodings/ParityClauseCount.two_pow_le_length_iff": {
+      "module": "D5/S0/Computability/CNFEncodings/ParityClauseCount",
+      "name": "D5.S0.Computability.CNFEncodings.ParityClauseCount.two_pow_le_length_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3cd1eacc45b53f67231dbe1ae150f2eecdb595c842d526d482c131a4706e838a",
+      "line": 334,
+      "signature": "theorem two_pow_le_length_iff {n : ℕ} (hn : 1 ≤ n) {f : (Fin n → Bool) → Bool} (hf : f = parity n ∨ f = fun x => !parity n x) : (∀ F : CNF, Encodes F f → 2 ^ (n - 1) ≤ F.length) ↔ n ≤ 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Computability/CodeFixedPoint.code_fixed_point": {
       "module": "D5/S0/Computability/CodeFixedPoint",
@@ -3977,6 +4016,19 @@
         "propext"
       ]
     },
+    "D5/S3/Algebra/FiniteRings/FixedPointWindows.card_fixedPoint_in_window": {
+      "module": "D5/S3/Algebra/FiniteRings/FixedPointWindows",
+      "name": "D5.S3.Algebra.FiniteRings.FixedPointWindows.card_fixedPoint_in_window",
+      "kind": "theorem",
+      "statement_id": "sha256:8abf74bace3a15f635ec9a5edb91ebec4d2a8368da5067ae82b7b0329482f0fd",
+      "line": 99,
+      "signature": "theorem card_fixedPoint_in_window [Fintype I] [Fintype K] (W : Set (I → K)) : Nat.card {P : I → K × K // ∃ x ∈ W, act P x = x} = ∑ J : Finset I, (Fintype.card K - 1) ^ J.card * (J.restrict '' W).ncard",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Algebra/FourElementField.addition_is_bitwise": {
       "module": "D5/S3/Algebra/FourElementField",
       "name": "D5.S3.Algebra.FourElementField.addition_is_bitwise",
@@ -5972,6 +6024,19 @@
       "statement_id": "sha256:fe596c5a8a1b1a266c621e2e10588f29c1d7ddc562bb9f0d24770e45cbb134fa",
       "line": 151,
       "signature": "theorem branch_flux_mass (p : Branch) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/TwoOrthonormalSplittings.abs_sum_rotation_invariant_iff": {
+      "module": "D5/S3/Analysis/TwoOrthonormalSplittings",
+      "name": "D5.S3.Analysis.TwoOrthonormalSplittings.abs_sum_rotation_invariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:c5bb1a509a951a473008b3be0d0f00e04f009d40bc38808b806327fdbf31d5a2",
+      "line": 118,
+      "signature": "theorem abs_sum_rotation_invariant_iff {f : ℝ → ℝ} {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0) (hs : s ≠ 0) (hf : Measurable fun x => f |x|) : (∀ x y, f |c * x - s * y| + f |s * x + c * y| = f |x| + f |y|) ↔ ∃ k d : ℝ, ∀ t, 0 ≤ t → f t = k * t ^ 2 + d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -11742,6 +11807,19 @@
       "statement_id": "sha256:66cad3fb05e5988ed05a02bedaa1b8637003cb591520fef4918022a6c26c718b",
       "line": 142,
       "signature": "theorem fixed_probe_collision {k N : ℕ} (a : Fin k → ℕ) (ha : ∀ i, a i ≤ N) : (27 ^ 2 ^ (k + 1) ≤ N → ∃ d, 1 ≤ d ∧ 2 * d ≤ N ∧ ∀ i, a i % d = a i % (2 * d)) ∧ (Set.InjOn (fun d i => a i % d) (Set.Icc 1 N) → N < 27 ^ 2 ^ (k + 1) ∧ (2 ≤ N → Real.logb 2 (Real.logb 27 N) - 1 < k))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/DiophantineApproximation/GaussianArgumentIndependence.linearIndependent_arg_prime_div_pi_iff": {
+      "module": "D5/S3/Arith/DiophantineApproximation/GaussianArgumentIndependence",
+      "name": "D5.S3.Arith.DiophantineApproximation.GaussianArgumentIndependence.linearIndependent_arg_prime_div_pi_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b2cd407c4f34461b4ddcf621d50f460ceec24719116e8d47acbe6407773ff88c",
+      "line": 371,
+      "signature": "theorem linearIndependent_arg_prime_div_pi_iff {ι : Type*} (q : ι → GaussianInt) (hq : ∀ j, Prime (q j)) : LinearIndependent ℚ (fun o : Option ι => o.elim (1 : ℝ) fun j => Complex.arg (q j) / π) ↔ (∀ j, ∃ p : ℕ, p.Prime ∧ p % 4 = 1 ∧ (q j).norm = p) ∧ Function.Injective fun j => (q j).norm",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -40347,6 +40425,45 @@
         "propext"
       ]
     },
+    "D5/S3/QuadraticForms/RationalTriangleExcess.excessValues_of_four_le_of_le_five": {
+      "module": "D5/S3/QuadraticForms/RationalTriangleExcess",
+      "name": "D5.S3.QuadraticForms.RationalTriangleExcess.excessValues_of_four_le_of_le_five",
+      "kind": "theorem",
+      "statement_id": "sha256:cb41c5ee21e0a0696b0017ccddf96848c00ca1bf8e1e03b839ff20bd46fbfb8a",
+      "line": 136,
+      "signature": "theorem excessValues_of_four_le_of_le_five {n : ℕ} (h4 : 4 ≤ n) (h5 : n ≤ 5) : excessValues n = {t | ∃ r s u : ℚ, t = r ^ 2 + s ^ 2 + u ^ 2}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuadraticForms/RationalTriangleExcess.excessValues_of_six_le": {
+      "module": "D5/S3/QuadraticForms/RationalTriangleExcess",
+      "name": "D5.S3.QuadraticForms.RationalTriangleExcess.excessValues_of_six_le",
+      "kind": "theorem",
+      "statement_id": "sha256:cb41c5ee21e0a0696b0017ccddf96848c00ca1bf8e1e03b839ff20bd46fbfb8a",
+      "line": 152,
+      "signature": "theorem excessValues_of_six_le {n : ℕ} (hn : 6 ≤ n) : excessValues n = {t | 0 ≤ t}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuadraticForms/RationalTriangleExcess.excessValues_three": {
+      "module": "D5/S3/QuadraticForms/RationalTriangleExcess",
+      "name": "D5.S3.QuadraticForms.RationalTriangleExcess.excessValues_three",
+      "kind": "theorem",
+      "statement_id": "sha256:cb41c5ee21e0a0696b0017ccddf96848c00ca1bf8e1e03b839ff20bd46fbfb8a",
+      "line": 120,
+      "signature": "theorem excessValues_three : excessValues 3 = {t | ∃ r : ℚ, t = r ^ 2}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/BodyNormalRegistration.body_normal_heap": {
       "module": "D5/S3/Quantum/AURICOmega/BodyNormalRegistration",
       "name": "D5.S3.Quantum.AURICOmega.BodyNormalRegistration.body_normal_heap",
@@ -56829,6 +56946,19 @@
       "statement_id": "sha256:cbd6cb9c51bba1fdbe3b53de67a7e65bc4016b1a4df3db91911e00d91f68dfee",
       "line": 38,
       "signature": "theorem uniform_completion_obstruction (S : I -> Submodule K H) [forall i, (S i).HasOrthogonalProjection] (stageFilter : Filter I) [NeBot stageFilter] (hProper : forall i, S i ≠ ⊤) : (forall i, ‖ContinuousLinearMap.id K H - (S i).starProjection‖ = 1) /\\ (¬ Tendsto (fun i => ‖ContinuousLinearMap.id K H - (S i).starProjection‖) stageFilter (nhds 0))"
+    },
+    "D5/S3/Quantum/Contextuality/ChainedDirectionMinimum.minimal_chained_sum": {
+      "module": "D5/S3/Quantum/Contextuality/ChainedDirectionMinimum",
+      "name": "D5.S3.Quantum.Contextuality.ChainedDirectionMinimum.minimal_chained_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:84bed9e7316e88058fcf39001399df91b1588b72c60b1490cd093e434e4b1915",
+      "line": 530,
+      "signature": "theorem minimal_chained_sum (D : Finset (AddCircle π)) (hne : D.Nonempty) (hD : ∀ x ∈ D, x + ((π / 2 : ℝ) : AddCircle π) ∈ D) : (∀ k ≤ (quarterPoints D).card, IsLeast (gapSums D k) (leastGapSum D k)) ∧ (∀ n, 0 < n → IsLeast {c | ∃ x, IsChain D n x ∧ chainedSum n x = c} (leastGapSum D (min (2 * n) (quarterPoints D).card))) ∧ StrictAntiOn (leastGapSum D) (Set.Icc 2 (quarterPoints D).card) ∧ ∀ n, 0 < n → (∀ x, IsChain D n x → leastGapSum D (quarterPoints D).card ≤ chainedSum n x) ∧ ((∃ x, IsChain D n x ∧ chainedSum n x = leastGapSum D (quarterPoints D).card) ↔ (quarterPoints D).card ≤ 2 * n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Contextuality/DoilyOptimalAssignments.result": {
       "module": "D5/S3/Quantum/Contextuality/DoilyOptimalAssignments",
