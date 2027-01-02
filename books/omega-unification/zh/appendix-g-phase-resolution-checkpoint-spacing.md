@@ -13,7 +13,7 @@ $$
 \qquad S_n(\delta)=\sum_{i=1}^J\min\left(\delta,\frac{t_{i+1}-t_i}{n}\right).
 $$
 
-::: {.theorem #thm-ou-checkpoint-spacing-phase-resolution title="固定相干切点安排的尖锐相位分辨率" status="written-proof" proof="pf-ou-checkpoint-spacing-phase-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-checkpoint-spacing-phase-resolution title="固定相干切点安排的尖锐相位分辨率" status="written-proof" proof="pf-ou-checkpoint-spacing-phase-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4836"}
 
 有见证回放的均匀相位最优极限 $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$ 能普适转移的充要条件是 $\delta+S_n(\delta)\to0$。具体地，该条件下，固定的 $11p-8$ 条规则表对每个允许的相位律序列都有趋于 $F_k$ 的成功率，任一固定表的上极限至多为 $F_k$。若条件不成立，则存在差异度至多为 $D$ 的绝对连续相位律，使显式表的成功率不趋于 $F_k$。空和取零。对实际素数 2 相位，取已有上界 $C/\log T$ 代入 $D$，所得判据为充分条件。
 

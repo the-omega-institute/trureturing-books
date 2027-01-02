@@ -13,7 +13,7 @@ $$
 \qquad S_n(\delta)=\sum_{i=1}^J\min\left(\delta,\frac{t_{i+1}-t_i}{n}\right).
 $$
 
-::: {.theorem #thm-ou-checkpoint-spacing-phase-resolution title="Sharp phase resolution for fixed checkpoint schedules" status="written-proof" proof="pf-ou-checkpoint-spacing-phase-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-checkpoint-spacing-phase-resolution title="Sharp phase resolution for fixed checkpoint schedules" status="written-proof" proof="pf-ou-checkpoint-spacing-phase-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4836"}
 
 The uniform-phase optimum $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$ transfers universally for certified replay exactly when $\delta+S_n(\delta)\to0$. More precisely, under this condition the fixed $11p-8$-rule list has success probability tending to $F_k$ for every admissible phase-law sequence, and the upper limit for every fixed list is at most $F_k$. If it fails, there are absolutely continuous laws of discrepancy at most $D$ for which the explicit list fails to converge to $F_k$. The empty sum is zero. For the actual prime-2 phases, the criterion with $D$ replaced by an available upper bound $C/\log T$ is sufficient.
 
