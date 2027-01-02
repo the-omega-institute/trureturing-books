@@ -139,6 +139,7 @@
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
     - [Hopf Resolution with Axial Calibration Error](appendix-g-hopf-axial-calibration.md)
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
+    - [Sharp phase resolution for fixed checkpoint schedules](appendix-g-phase-resolution-checkpoint-spacing.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
     - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)
       - [Rotation costs for frames and bilateral spinors](appendix-g-frame-and-spinor-rotation-costs.md)
