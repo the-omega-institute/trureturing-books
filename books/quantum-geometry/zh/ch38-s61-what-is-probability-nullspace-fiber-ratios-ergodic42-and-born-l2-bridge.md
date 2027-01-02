@@ -88,7 +88,7 @@ $$
 
 ### 38.61.2.2 极小圆弧有理凯莱 $L_2$ 守恒对比 $L_1$ 漂移、`9-Bit` 零空间退相干 $L_1$ 加法桥与五元组概率模型 {#sec-ch38-61-2-2}
 
-既然经典概率只是有限纤维计数，量子力学为何还要先把带号振幅平方（玻恩 $L_2$ 律）再求和？若权重只随振幅大小连续变化、零振幅权重为零、逐支相加，且总和在一切平面旋转下不变（`MODEL` 前提），则把振幅对 $(a,b)$ 转到 $(\sqrt{a^2+b^2},0)$ 即知权重只能是 $c\lvert a\rvert^2$；这种旋转不变就藏在[§38.60](ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.md)极小圆弧骨架与[§38.59](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)无 $\pi$ 有理凯莱圆旋转的几何不变量里：当可逆演化沿圆弧而非折线菱形旋转振幅对 $(a, b)$ 时，取整斜率参数 $(u, v)$ 与尺度因子 $R := v^2 + u^2 > 0$，齐次有理凯莱旋转 $(x, y) := ((v^2 - u^2)a - 2uv\,b,\; 2uv\,a + (v^2 - u^2)b)$ 借助多项式恒等式 $(v^2 - u^2)^2 + 4u^2v^2 = (v^2 + u^2)^2 = R^2$ 处处严格保持二次圆弧范数 $x^2 + y^2 = R^2(a^2 + b^2)$，而线性 $L_1$ 绝对值和则在旋转下一般会失守漂移（`手工推导` / `NUM`）：
+既然经典概率只是有限纤维计数，量子力学为何还要先把带号振幅平方（玻恩 $L_2$ 律）再求和？若权重只随振幅大小连续变化、零振幅权重为零、逐支相加，且总和在一切平面旋转下不变（`MODEL` 前提），则把振幅对 $(a,b)$ 转到 $(\sqrt{a^2+b^2},0)$ 即知权重只能是 $c\lvert a\rvert^2$（只要一个正弦与余弦都不为零的旋转就够：函数 $x\mapsto f(\lvert x\rvert)$ 可测时，$f(\lvert a\rvert)+f(\lvert b\rvert)$ 对一切实数对 $(a,b)$ 在它之下不变，等价于存在常数 $k,d$ 使 $t\ge0$ 时 $f(t)=kt^2+d$，见 [`abs_sum_rotation_invariant_iff`](lean:D5/S3/Analysis/TwoOrthonormalSplittings.abs_sum_rotation_invariant_iff)，`LEAN ✓`；零振幅权重为零给出 $d=0$）；这种旋转不变就藏在[§38.60](ch38-s60-forward-vs-backward-probability-minimal-arc-stokes-and-chair7-pnp.md)极小圆弧骨架与[§38.59](ch38-s59-reconstructing-traditional-mathematics-on-closed-4096-and-throat42-coinduction.md)无 $\pi$ 有理凯莱圆旋转的几何不变量里：当可逆演化沿圆弧而非折线菱形旋转振幅对 $(a, b)$ 时，取整斜率参数 $(u, v)$ 与尺度因子 $R := v^2 + u^2 > 0$，齐次有理凯莱旋转 $(x, y) := ((v^2 - u^2)a - 2uv\,b,\; 2uv\,a + (v^2 - u^2)b)$ 借助多项式恒等式 $(v^2 - u^2)^2 + 4u^2v^2 = (v^2 + u^2)^2 = R^2$ 处处严格保持二次圆弧范数 $x^2 + y^2 = R^2(a^2 + b^2)$，而线性 $L_1$ 绝对值和则在旋转下一般会失守漂移（`手工推导` / `NUM`）：
 
 $$
 \begin{aligned}
