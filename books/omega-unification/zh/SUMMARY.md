@@ -140,6 +140,7 @@
     - [轴向校准误差下的霍普夫分辨率](appendix-g-hopf-axial-calibration.md)
     - [互补角校准设置的选择](appendix-a-complementary-calibration-design.md)
     - [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md)
+    - [G.7.2 用一张规则表回放两种正交时钟](appendix-g-joint-clock-replay.md)
     - [闭合门误差的旋转代价](appendix-g-closed-gate-errors.md)
       - [标架与双侧旋子的旋转代价](appendix-g-frame-and-spinor-rotation-costs.md)
       - [已校准路径的余弦噪声与辨别](appendix-g-calibrated-path-noise.md)

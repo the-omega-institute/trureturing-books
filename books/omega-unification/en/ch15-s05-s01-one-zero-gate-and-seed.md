@@ -298,6 +298,8 @@ $$
 
 This transfer compares the phase-interval counts of the initial histories directly and requires no stationarity assumption on the finite ordinate sample. The predictive-memory distinction at a fixed interior return rate therefore remains observable in finite histories growing with height.
 
+[Joint replay of the two clocks](appendix-g-joint-clock-replay.md#sec-ou-joint-clock-replay) asks whether one fixed program can reproduce both records from the same phase. The two all-switch records have identical marginal laws, but their opposite orientations prevent joint replay by a one-prime list at sufficiently long horizons.
+
 ## One orientation bit recovers the two-update record {#ou-one-zero-axis-order-bit}
 
 `MODEL / ARGUED` Keep the native gates, preparation from one zero phase and unsigned axis labels above. Adding one orientation bit to each paired projective product recovers all $2m$ consumed fine axes from $m$ readings, pointwise and conversely. This adds a readout channel. The existing ordered preparation controller can compute the bit without more phases; we give geometric realizations using an intermediate Hopf reading and a prescribed minimizing circular arc.
