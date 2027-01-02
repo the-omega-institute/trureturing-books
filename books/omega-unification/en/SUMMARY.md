@@ -222,6 +222,7 @@
       - [Static Angle Detectors and Prime-Direction Loss](appendix-g-static-angle-detector-ranks.md)
     - [Registered Transport of Reflected Short Routes](appendix-g-reflected-route-transport.md)
     - [Sensitivity of the Optimal Roll Near Blind Axes](appendix-g-pole-roll-resolution.md)
+    - [Recovering terminal scalars and the smallest common Clairaut band family](appendix-g-terminal-clairaut-calibration.md)
     - [Strict-Acute Native Clock Equivalence and Intrinsic Frames](appendix-a-native-strict-acute-clock-equivalence.md)
       - [Physical overlap folds and conditioning](appendix-a-native-overlap-fold-geometry.md)
       - [Full RH spectral Gram data and native realizations](appendix-a-native-rh-spectral-realization.md)
