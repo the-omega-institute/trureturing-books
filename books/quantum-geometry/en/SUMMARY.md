@@ -415,6 +415,7 @@
   - [I.21 Integer Displacements That Cannot Be Laid from Null Legs: the Classification in Dimensions 7, 8 and 10 to 13](appendix-i-s21-sums-of-null-legs.md)
   - [I.22 How Many Copies an Exact Reading of the Resonance Curve Costs](appendix-i-s22-copy-cost-of-an-exact-test.md)
   - [I.23 How Many Separations Identify a Source Whose Exponents Are Unknown](appendix-i-s23-separations-for-unknown-exponents.md)
+  - [I.24 How Many Comparisons a Spectrum Symmetric about Its Mean Needs](appendix-i-s24-comparisons-for-a-symmetric-spectrum.md)
 - [Appendix J Finite-Environment Decoherence Histories and Saturation Obstructions](appendix-j.md)
   - [J.1 Finite-environment histories and saturation obstructions](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 Independent cell draws over an infinite history](appendix-j-s02-klein64-path-sampling.md)
