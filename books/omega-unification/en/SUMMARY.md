@@ -140,6 +140,7 @@
     - [Hopf Resolution with Axial Calibration Error](appendix-g-hopf-axial-calibration.md)
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
+    - [G.7.2 One fixed program for both orthogonal clocks](appendix-g-joint-clock-replay.md)
     - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)
       - [Rotation costs for frames and bilateral spinors](appendix-g-frame-and-spinor-rotation-costs.md)
       - [Cosine Noise and Discrimination for Calibrated Paths](appendix-g-calibrated-path-noise.md)
