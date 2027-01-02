@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e63b1ebbbc1220fcf01fd696a1ffbb1c9a17aeaa",
-  "pinned_at": "2027-01-01T14:28:08Z",
+  "commit": "a53def47479042df41ce632b9889a7fc06e6a15d",
+  "pinned_at": "2027-01-01T20:50:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -62028,6 +62028,97 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.bogoliubovDet_eq_quadratic": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.bogoliubovDet_eq_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 114,
+      "signature": "theorem bogoliubovDet_eq_quadratic (n ℓ : ℕ) (κ : ℝ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.bogoliubovLower_pos": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.bogoliubovLower_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 201,
+      "signature": "theorem bogoliubovLower_pos {n ℓ : ℕ} (hn : 3 ≤ n) (hℓ_le : ℓ + 2 ≤ n) {κ : ℝ} (hκ : 0 ≤ κ) : 0 < bogoliubovLower n ℓ κ ∧ ∀ v : Fin 2 → ℝ, v ≠ 0 → 0 < dotProduct v (((8 : ℝ) • bogoliubovMatrix n ℓ κ) *ᵥ v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.bogoliubovMatrix_trace_det": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.bogoliubovMatrix_trace_det",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 164,
+      "signature": "theorem bogoliubovMatrix_trace_det {n ℓ : ℕ} (hℓ : ℓ ≠ n + 1) (κ : ℝ) : (bogoliubovMatrix n ℓ κ).IsSymm ∧ (bogoliubovMatrix n ℓ κ).trace = 2 * bogoliubovHalfTrace n ℓ κ ∧ (bogoliubovMatrix n ℓ κ).det = bogoliubovDet n ℓ κ ∧ bogoliubovLower n ℓ κ + bogoliubovUpper n ℓ κ = 8 * (bogoliubovMatrix n ℓ κ).trace ∧ bogoliubovLower n ℓ κ * bogoliubovUpper n ℓ κ = 64 * (bogoliubovMatrix n ℓ κ).det",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.hopf_quartic_completing_square_certificate": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.hopf_quartic_completing_square_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 441,
+      "signature": "theorem hopf_quartic_completing_square_certificate (α β qPerp : ℝ) : criticalQuarticEnergy α β qPerp = 13 / 288 + (1 / 16) * (α - 8 / 3) ^ 2 + (1 / 24) * (β - 3 / 2) ^ 2 + qPerp ∧ (0 ≤ qPerp → 13 / 288 ≤ criticalQuarticEnergy α β qPerp) ∧ (0 ≤ qPerp → (criticalQuarticEnergy α β qPerp = 13 / 288 ↔ α = 8 / 3 ∧ β = 3 / 2 ∧ qPerp = 0)) ∧ criticalQuarticEnergy 3 1 0 / criticalQuarticEnergy (8 / 3) (3 / 2) 0 = 18 / 13 ∧ criticalQuarticEnergy 3 (3 / 2) 0 / criticalQuarticEnergy (8 / 3) (3 / 2) 0 = 15 / 13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.nine_fold_level_crossing": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.nine_fold_level_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 355,
+      "signature": "theorem nine_fold_level_crossing (κ : ℝ) : selfPairedSdiffEig 2 = 32 ∧ (∀ j : ℕ, 2 ≤ j → 32 ≤ selfPairedSdiffEig j) ∧ (conformalDilationEig κ = selfPairedSdiffEig 2 ↔ κ = 17 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.paired_mode_gt_spectral_gap": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.paired_mode_gt_spectral_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 304,
+      "signature": "theorem paired_mode_gt_spectral_gap {n ℓ : ℕ} (hℓ_pos : 1 ≤ ℓ) (hℓ_le : ℓ + 2 ≤ n) {κ : ℝ} (hκ : 0 ≤ κ) : conformalDilationEig κ < bogoliubovLower n ℓ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap.threshold_first_positive_eigenvalue": {
+      "module": "D5/S3/Quantum/Gauge/FaddeevSkyrmeHopfSpectralGap",
+      "name": "D5.S3.Quantum.Gauge.FaddeevSkyrmeHopfSpectralGap.threshold_first_positive_eigenvalue",
+      "kind": "theorem",
+      "statement_id": "sha256:f23e89c1a3e25ba255e2ed86d8639f64a423176f5b93a8cfe591e88f0bd6b9d1",
+      "line": 372,
+      "signature": "theorem threshold_first_positive_eigenvalue : bogoliubovLower 3 1 (1 / 2) = 30 - 2 * Real.sqrt 57 ∧ 0 < 30 - 2 * Real.sqrt 57 ∧ bogoliubovLower 4 0 (1 / 2) = 32 ∧ ∀ {n ℓ : ℕ}, 4 ≤ n → 32 ≤ bogoliubovLower n ℓ (1 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Gauge/FiniteSpectralTripleSM.anomaly_cancel": {
       "module": "D5/S3/Quantum/Gauge/FiniteSpectralTripleSM",
       "name": "D5.S3.Quantum.Gauge.FiniteSpectralTripleSM.anomaly_cancel",
@@ -66672,6 +66763,71 @@
       "line": 231,
       "signature": "theorem finite_record_cosine_obstruction {ι : Type*} [Fintype ι] [DecidableEq ι] (N : ℕ) (c : ℤ → ℂ) (q : ι → ℤ) (hsupport : ∀ k : ℤ, k < 0 ∨ (N : ℤ) < k → c k = 0) (hnorm : (∑' k : ℤ, ‖c k‖ ^ 2) = (1 : ℝ)) : let gamma : ℤ → ℂ"
     },
+    "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction.balanced_even_obstruction_kyfan2_gt": {
+      "module": "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction",
+      "name": "D5.S3.Quantum.QuantumChannels.FockAttenuator.BalancedEvenMajorizationObstruction.balanced_even_obstruction_kyfan2_gt",
+      "kind": "theorem",
+      "statement_id": "sha256:4dfd9ba83a070dcf7efedecba606805874c6f80e9acb83cbaa55fff297db2a53",
+      "line": 542,
+      "signature": "theorem balanced_even_obstruction_kyfan2_gt {k : ℕ} (hk : 1 ≤ k) : let b : ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction.balanced_even_strict_kyfan2_separation": {
+      "module": "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction",
+      "name": "D5.S3.Quantum.QuantumChannels.FockAttenuator.BalancedEvenMajorizationObstruction.balanced_even_strict_kyfan2_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:4dfd9ba83a070dcf7efedecba606805874c6f80e9acb83cbaa55fff297db2a53",
+      "line": 695,
+      "signature": "theorem balanced_even_strict_kyfan2_separation {k : ℕ} (hk : 1 ≤ k) (u₁ u₂ : Fock) (h1 : ‖u₁‖ = 1) (h2 : ‖u₂‖ = 1) (horth : ⟪u₁, u₂⟫_ℂ = 0) : let Avac",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction.balanced_even_vacuum_kyfan2_le": {
+      "module": "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction",
+      "name": "D5.S3.Quantum.QuantumChannels.FockAttenuator.BalancedEvenMajorizationObstruction.balanced_even_vacuum_kyfan2_le",
+      "kind": "theorem",
+      "statement_id": "sha256:4dfd9ba83a070dcf7efedecba606805874c6f80e9acb83cbaa55fff297db2a53",
+      "line": 373,
+      "signature": "theorem balanced_even_vacuum_kyfan2_le {k : ℕ} (hk : 1 ≤ k) (u₁ u₂ : Fock) (h1 : ‖u₁‖ = 1) (h2 : ‖u₂‖ = 1) (horth : ⟪u₁, u₂⟫_ℂ = 0) : let b : ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction.obstructionInput_norm": {
+      "module": "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction",
+      "name": "D5.S3.Quantum.QuantumChannels.FockAttenuator.BalancedEvenMajorizationObstruction.obstructionInput_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:4dfd9ba83a070dcf7efedecba606805874c6f80e9acb83cbaa55fff297db2a53",
+      "line": 65,
+      "signature": "lemma obstructionInput_norm : ‖obstructionInput‖ = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction.probe_orthonormal": {
+      "module": "D5/S3/Quantum/QuantumChannels/FockAttenuator/BalancedEvenMajorizationObstruction",
+      "name": "D5.S3.Quantum.QuantumChannels.FockAttenuator.BalancedEvenMajorizationObstruction.probe_orthonormal",
+      "kind": "theorem",
+      "statement_id": "sha256:4dfd9ba83a070dcf7efedecba606805874c6f80e9acb83cbaa55fff297db2a53",
+      "line": 84,
+      "signature": "lemma probe_orthonormal {k : ℕ} (hk : 1 ≤ k) : ‖probeOne k‖ = 1 ∧ ‖probeTwo k‖ = 1 ∧ ⟪probeOne k, probeTwo k⟫_ℂ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/QuantumChannels/PositiveFilterTransposeRefutation.Matrix.PosSemidef.trace_mul_nonneg": {
       "module": "D5/S3/Quantum/QuantumChannels/PositiveFilterTransposeRefutation",
       "name": "Matrix.PosSemidef.trace_mul_nonneg",
@@ -66700,6 +66856,58 @@
       "statement_id": "sha256:6ffbe3f05bf1773318869947f3016fda7edbe5a99e6b91bfd6f9236efa6db474",
       "line": 95,
       "signature": "theorem phaseDampingIterate_apply (c : DampingCoefficient) (N : ℕ) (rho : QubitMatrix) (i j : Fin 2) : phaseDampingIterate c N rho i j = if i = j then rho i j else (((c : ℝ) : ℂ) ^ N * rho i j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap.alonPuder_matching_gap_identity": {
+      "module": "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap",
+      "name": "D5.S3.Quantum.RandomCircuits.KacRandomMatchingGap.alonPuder_matching_gap_identity",
+      "kind": "theorem",
+      "statement_id": "sha256:af63d5bf69ffcce042b033b7ce530413e587585060cdc10ea9189bee0e475039",
+      "line": 54,
+      "signature": "theorem alonPuder_matching_gap_identity {d : ℕ} (hd : 2 ≤ d) : (3 / 4 : ℝ) * alonPuderGap 2 d + (1 / 4 : ℝ) * alonPuderGap (d - 2) d = 1 / 4 + 1 / ((d : ℝ) * ((d : ℝ) - 1) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap.fiber_excess_le_marginal_excess": {
+      "module": "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap",
+      "name": "D5.S3.Quantum.RandomCircuits.KacRandomMatchingGap.fiber_excess_le_marginal_excess",
+      "kind": "theorem",
+      "statement_id": "sha256:af63d5bf69ffcce042b033b7ce530413e587585060cdc10ea9189bee0e475039",
+      "line": 377,
+      "signature": "theorem fiber_excess_le_marginal_excess {A W Γ : Type*} [Fintype A] [Fintype W] [Fintype Γ] [DecidableEq Γ] (r : A → W → ℝ) (hr : ∀ α w, 0 ≤ r α w) (f : A × W → Γ) (hfinj : ∀ α₁ α₂ w, f (α₁, w) = f (α₂, w) → α₁ = α₂) {c : ℝ} (hc : 0 ≤ c) : let q : A → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap.random_matching_uniform_spectral_gap": {
+      "module": "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap",
+      "name": "D5.S3.Quantum.RandomCircuits.KacRandomMatchingGap.random_matching_uniform_spectral_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:af63d5bf69ffcce042b033b7ce530413e587585060cdc10ea9189bee0e475039",
+      "line": 205,
+      "signature": "theorem random_matching_uniform_spectral_gap (P : Finset α → Matrix ι ι ℂ) (hProj : ∀ B : Finset α, (P B)ᴴ = P B ∧ P B * P B = P B) (hComm : ∀ A B : Finset α, Disjoint A B → P A * P B = P B * P A) (hAlonPuder : ∀ T : Finset α, ∀ k : ℕ, 4 ≤ T.card → Even T.card → (k = 2 ∨ k = T.card - 2) → ((((1 - alonPuderGap k T.card : ℝ) : ℂ) • (1 - P T) + P T) - subsetAvg P k T).PosSemidef) : ∀ S : Finset α, 2 ≤ S.card → Even S.card → ((((3 / 4 - 1 / ((S.card : ℝ) * ((S.card : ℝ) - 1) ^ 2) : ℝ) : ℂ) • (1 - P S) + P S) - matchingAvg P S).PosSemidef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap.subnormalized_block_clipping": {
+      "module": "D5/S3/Quantum/RandomCircuits/KacRandomMatchingGap",
+      "name": "D5.S3.Quantum.RandomCircuits.KacRandomMatchingGap.subnormalized_block_clipping",
+      "kind": "theorem",
+      "statement_id": "sha256:af63d5bf69ffcce042b033b7ce530413e587585060cdc10ea9189bee0e475039",
+      "line": 531,
+      "signature": "theorem subnormalized_block_clipping {Γ : Type*} [Fintype Γ] {ι : Γ → Type*} [∀ a, Fintype (ι a)] [∀ a, DecidableEq (ι a)] (σ : ∀ a : Γ, Matrix (ι a) (ι a) ℂ) (hσ : ∀ a, (σ a).PosSemidef) (htr : (∑ a : Γ, (σ a).trace.re) = 1) {cap : ℝ} (hcap : 0 ≤ cap) : (∀ a : Γ, (clippedBlock (σ a) cap).PosSemidef ∧ (σ a - clippedBlock (σ a) cap).PosSemidef) ∧ (∑ a : Γ, (σ a - clippedBlock (σ a) cap).trace.re) = ∑ a : Γ, max ((σ a).trace.re - cap) 0 ∧ (∑ a : Γ, (clippedBlock (σ a) cap * clippedBlock (σ a) cap).trace.re) ≤ cap",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -66959,6 +67167,71 @@
       "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
       "line": 311,
       "signature": "theorem reconstruct_length_two (θ : Fin 2 → ℝ) : CanReconstruct θ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold.canonical_twirledPetz_infidelity_bounds": {
+      "module": "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold",
+      "name": "D5.S3.Quantum.Recovery.TwirledThreshold.CanonicalTwirledPetzThreshold.canonical_twirledPetz_infidelity_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ba5c6eee73e73b0c60ef93d3f4f1581836056d40b130d41ebb725d800b40026b",
+      "line": 174,
+      "signature": "theorem canonical_twirledPetz_infidelity_bounds (K : s → Matrix n d ℂ) (hK : (∑ a : s, (K a)ᴴ * K a) = 1) (σ : DensityState d) : 1 - rotatedFidelity K σ 0 ≤ 1 - twirledFidelity K σ ∧ 1 - twirledFidelity K σ ≤ (4 / 3 : ℝ) * (1 - rotatedFidelity K σ 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold.exists_canonicalTwirledPetzChannel": {
+      "module": "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold",
+      "name": "D5.S3.Quantum.Recovery.TwirledThreshold.CanonicalTwirledPetzThreshold.exists_canonicalTwirledPetzChannel",
+      "kind": "theorem",
+      "statement_id": "sha256:ba5c6eee73e73b0c60ef93d3f4f1581836056d40b130d41ebb725d800b40026b",
+      "line": 224,
+      "signature": "theorem exists_canonicalTwirledPetzChannel (K : s → Matrix n d ℂ) (σ : DensityState d) (noise : QuantumChannel d n) (hnoise : ∀ X : Matrix d d ℂ, CStarMatrix.ofMatrix.symm (noise.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = ∑ b : s, K b * X * (K b)ᴴ) : ∃ twirled : QuantumChannel n d, (∀ (X : Matrix n n ℂ) (i j : d), CStarMatrix.ofMatrix.symm (twirled.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) i j = ∫ t : ℝ, (beta0 t : ℂ) * rotatedPetzAction K σ t X i j) ∧ CanonicalEntanglementFidelity.fidelity (CStarMatrix.ofMatrix.symm σ.1) (twirled.comp noise) = twirledFidelity K σ ∧ (∀ petz : ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold.kim_recoverable_region_and_threshold_eq": {
+      "module": "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold",
+      "name": "D5.S3.Quantum.Recovery.TwirledThreshold.CanonicalTwirledPetzThreshold.kim_recoverable_region_and_threshold_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:ba5c6eee73e73b0c60ef93d3f4f1581836056d40b130d41ebb725d800b40026b",
+      "line": 736,
+      "signature": "theorem kim_recoverable_region_and_threshold_eq (d n s : ℝ → ℕ → Type*) [∀ p k, Fintype (d p k)] [∀ p k, DecidableEq (d p k)] [∀ p k, Fintype (n p k)] [∀ p k, DecidableEq (n p k)] [∀ p k, Fintype (s p k)] (K : ∀ p k, s p k → Matrix (n p k) (d p k) ℂ) (hK : ∀ p k, (∑ a : s p k, (K p k a)ᴴ * K p k a) = 1) (σ : ∀ p k, DensityState (d p k)) : ({p : ℝ | Tendsto (fun k => twirledFidelity (K p k) (σ p k)) atTop (𝓝 1)} = {p : ℝ | Tendsto (fun k => rotatedFidelity (K p k) (σ p k) 0) atTop (𝓝 1)}) ∧ (sSup {p : ℝ | Tendsto (fun k => twirledFidelity (K p k) (σ p k)) atTop (𝓝 1)} = sSup {p : ℝ | Tendsto (f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold.kim_twirled_petz_threshold_equivalence": {
+      "module": "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold",
+      "name": "D5.S3.Quantum.Recovery.TwirledThreshold.CanonicalTwirledPetzThreshold.kim_twirled_petz_threshold_equivalence",
+      "kind": "theorem",
+      "statement_id": "sha256:ba5c6eee73e73b0c60ef93d3f4f1581836056d40b130d41ebb725d800b40026b",
+      "line": 685,
+      "signature": "theorem kim_twirled_petz_threshold_equivalence {ι : Type*} (l : Filter ι) (d n s : ι → Type*) [∀ k, Fintype (d k)] [∀ k, DecidableEq (d k)] [∀ k, Fintype (n k)] [∀ k, DecidableEq (n k)] [∀ k, Fintype (s k)] (K : ∀ k, s k → Matrix (n k) (d k) ℂ) (hK : ∀ k, (∑ a : s k, (K k a)ᴴ * K k a) = 1) (σ : ∀ k, DensityState (d k)) : (Tendsto (fun k => twirledFidelity (K k) (σ k)) l (𝓝 1) ↔ Tendsto (fun k => rotatedFidelity (K k) (σ k) 0) l (𝓝 1)) ∧ (∀ t : ℝ, Tendsto (fun k => rotatedFidelity (K k) (σ k) t) l (𝓝 1) ↔ Tendsto (fun k => rotatedFidelity (K k) (σ k) 0) l (𝓝 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold.ordinaryPetz_fidelity_eq_rotatedFidelity_zero": {
+      "module": "D5/S3/Quantum/Recovery/TwirledThreshold/CanonicalTwirledPetzThreshold",
+      "name": "D5.S3.Quantum.Recovery.TwirledThreshold.CanonicalTwirledPetzThreshold.ordinaryPetz_fidelity_eq_rotatedFidelity_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:ba5c6eee73e73b0c60ef93d3f4f1581836056d40b130d41ebb725d800b40026b",
+      "line": 146,
+      "signature": "theorem ordinaryPetz_fidelity_eq_rotatedFidelity_zero (K : s → Matrix n d ℂ) (σ : DensityState d) (noise : QuantumChannel d n) (hnoise : ∀ X : Matrix d d ℂ, CStarMatrix.ofMatrix.symm (noise.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = ∑ b : s, K b * X * (K b)ᴴ) (petz : QuantumChannel n d) (hpetz : ∀ Y : Matrix n n ℂ, let R",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -68038,6 +68311,84 @@
       "statement_id": "sha256:ca07ec76d12e630e5901b99518677aa38b04e8a96f0935565f73e6c4d0a49475",
       "line": 691,
       "signature": "theorem orthogonal_near_dark (m : ℕ) (R : MvPolynomial (ObsIndex ⊕ ObsIndex) ℝ) (hw : (actualPrincipalLocus m R).Nonempty) (ε : ℝ) (hε : 0 < ε) : let σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Cutoff.diagGapMoment_all_zero_of_first_six": {
+      "module": "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Cutoff",
+      "name": "D5.S3.Quantum.Thermal.ObservableLeakageOrder19Cutoff.diagGapMoment_all_zero_of_first_six",
+      "kind": "theorem",
+      "statement_id": "sha256:e279723d8a9c0cb46d974888a500bf2b083361777024d704c3c6332adb88ed36",
+      "line": 395,
+      "signature": "theorem diagGapMoment_all_zero_of_first_six (lam p q : Fin 4 → ℝ) (h1 : diagGapMoment lam p q 1 = 0) (h2 : diagGapMoment lam p q 2 = 0) (h3 : diagGapMoment lam p q 3 = 0) (h4 : diagGapMoment lam p q 4 = 0) (h5 : diagGapMoment lam p q 5 = 0) (h6 : diagGapMoment lam p q 6 = 0) : ∀ k : ℕ, 1 ≤ k → diagGapMoment lam p q k = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Cutoff.order19_finite_jet_cutoff": {
+      "module": "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Cutoff",
+      "name": "D5.S3.Quantum.Thermal.ObservableLeakageOrder19Cutoff.order19_finite_jet_cutoff",
+      "kind": "theorem",
+      "statement_id": "sha256:e279723d8a9c0cb46d974888a500bf2b083361777024d704c3c6332adb88ed36",
+      "line": 436,
+      "signature": "theorem order19_finite_jet_cutoff {e2 e3 e4 : ℝ} {a : ℕ → ℂ} (hch : SatisfiesCH4 e2 e3 e4 a) (lam p q : Fin 4 → ℝ) (hjet : ∀ N : ℕ, 1 ≤ N → N ≤ 9 → leakageOddCoeff a lam p q N = 0) : ∀ N : ℕ, leakageOddCoeff a lam p q N = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Cutoff.zetaCoeff_all_zero_of_three_five_seven": {
+      "module": "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Cutoff",
+      "name": "D5.S3.Quantum.Thermal.ObservableLeakageOrder19Cutoff.zetaCoeff_all_zero_of_three_five_seven",
+      "kind": "theorem",
+      "statement_id": "sha256:e279723d8a9c0cb46d974888a500bf2b083361777024d704c3c6332adb88ed36",
+      "line": 169,
+      "signature": "theorem zetaCoeff_all_zero_of_three_five_seven {e2 e3 e4 : ℝ} {a : ℕ → ℂ} (hch : SatisfiesCH4 e2 e3 e4 a) (hz3 : zetaCoeff a 1 = 0) (hz5 : zetaCoeff a 2 = 0) (hz7 : zetaCoeff a 3 = 0) : ∀ m : ℕ, zetaCoeff a m = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Witness.H_ord19": {
+      "module": "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Witness",
+      "name": "D5.S3.Quantum.Thermal.ObservableLeakageOrder19Witness.H_ord19",
+      "kind": "def",
+      "statement_id": "sha256:872f0b262c2d9a156888330a4ff93ca00126692b6b8deab5538910352ec9a25a",
+      "line": 77,
+      "signature": "def H_ord19 : Matrix (Fin 4) (Fin 4) ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Witness.exists_order7_ch4_sharpness": {
+      "module": "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Witness",
+      "name": "D5.S3.Quantum.Thermal.ObservableLeakageOrder19Witness.exists_order7_ch4_sharpness",
+      "kind": "theorem",
+      "statement_id": "sha256:872f0b262c2d9a156888330a4ff93ca00126692b6b8deab5538910352ec9a25a",
+      "line": 527,
+      "signature": "theorem exists_order7_ch4_sharpness : ∃ (e2 e3 e4 : ℝ) (a : ℕ → ℂ), SatisfiesCH4 e2 e3 e4 a ∧ zetaCoeff a 0 = 0 ∧ zetaCoeff a 1 = 0 ∧ zetaCoeff a 2 = 0 ∧ zetaCoeff a 3 < 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Witness.ord19_witness_certificate": {
+      "module": "D5/S3/Quantum/Thermal/ObservableLeakageOrder19Witness",
+      "name": "D5.S3.Quantum.Thermal.ObservableLeakageOrder19Witness.ord19_witness_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:872f0b262c2d9a156888330a4ff93ca00126692b6b8deab5538910352ec9a25a",
+      "line": 358,
+      "signature": "theorem ord19_witness_certificate : H_ord19ᴴ = H_ord19 ∧ H_ord19.trace = 0 ∧ (H_ord19 * H_ord19 * H_ord19 * H_ord19 - ((4400 : ℝ) : ℂ) • (H_ord19 * H_ord19) - ((5280 : ℝ) : ℂ) • H_ord19 + ((1522224 : ℝ) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) = 0) ∧ SatisfiesCH4 (-4400) 5280 1522224 (fun n => (H_ord19 ^ n) 0 1) ∧ (∀ n : ℕ, ((H_ord19 ^ n) 1 1).re = ord19Rec 1 11 396 4516 n) ∧ (∀ n : ℕ, ((H_ord19 ^ n) 0 0).re = ord19Rec 1 (-13) 444 (-7772) n) ∧ (∀ k ∈ ({1, 2, 3, 4, 5} : Finset ℕ), diagTaylorCoeff (ord19Rec 1 11 396 4516) (ord19Rec 1 (-13) 444 (-7772)) k = 0) ∧ diagTaylorCoeff (ord19Rec 1 11 396 45",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
