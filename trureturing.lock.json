@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6da4e3c7f9f3c09070e4cc56390586ec0e9378b3",
-  "pinned_at": "2027-01-02T03:10:39Z",
+  "commit": "04d7cf31800ec9403f7abd279ea268518c2d4166",
+  "pinned_at": "2027-01-02T06:06:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12355,6 +12355,58 @@
       "statement_id": "sha256:c7261a6f2f0e01704ab5d85fe2fd627c577a2c8777b387f4a6a7d110887171f2",
       "line": 66,
       "signature": "theorem signed_minor_factorization {k : ℕ} (y p : Fin k → ℝ) : let g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/NullLegSums.exists_not_laid_interval": {
+      "module": "D5/S3/Arith/Lattices/NullLegSums",
+      "name": "D5.S3.Arith.Lattices.NullLegSums.exists_not_laid_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:d63a026749d7b006c1244462b832f0d00e1b3b32fc86a7519c91581a14464198",
+      "line": 283,
+      "signature": "theorem exists_not_laid_interval (d : ℕ) (hd : 9 ≤ d) (hmod : d % 8 = 1) (q : ℤ) (hq : 0 < q) (hq4 : q % 4 = 2) : ∃ v : Displacement (Fin d), 0 < v.1 ∧ interval v = q ∧ ¬ Laid v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/NullLegSums.laid_iff_four_dvd_interval": {
+      "module": "D5/S3/Arith/Lattices/NullLegSums",
+      "name": "D5.S3.Arith.Lattices.NullLegSums.laid_iff_four_dvd_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:d63a026749d7b006c1244462b832f0d00e1b3b32fc86a7519c91581a14464198",
+      "line": 242,
+      "signature": "theorem laid_iff_four_dvd_interval (w v : Displacement ι) (hw : NullLeg w) (htime : Odd w.1) (hspace : ∀ i, Odd (w.2 i)) (hvw : pair v w = 2) : Laid v ↔ 0 ≤ interval v ∧ 4 ∣ interval v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/NullLegSums.laid_of_two_mul_pair_dvd_interval": {
+      "module": "D5/S3/Arith/Lattices/NullLegSums",
+      "name": "D5.S3.Arith.Lattices.NullLegSums.laid_of_two_mul_pair_dvd_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:d63a026749d7b006c1244462b832f0d00e1b3b32fc86a7519c91581a14464198",
+      "line": 213,
+      "signature": "theorem laid_of_two_mul_pair_dvd_interval (w v : Displacement ι) (hw : NullLeg w) (hvw : 0 < pair v w) (hq : 0 ≤ interval v) (hdvd : 2 * pair v w ∣ interval v) : Laid v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Lattices/NullLegSums.not_laid_of_odd_support": {
+      "module": "D5/S3/Arith/Lattices/NullLegSums",
+      "name": "D5.S3.Arith.Lattices.NullLegSums.not_laid_of_odd_support",
+      "kind": "theorem",
+      "statement_id": "sha256:d63a026749d7b006c1244462b832f0d00e1b3b32fc86a7519c91581a14464198",
+      "line": 126,
+      "signature": "theorem not_laid_of_odd_support (c : Displacement ι) (hpos : 0 < c.1) (hc : 2 ≤ interval c) (htime : Odd c.1) (hspace : ∀ i, Odd (c.2 i) ∨ c.2 i = 0) : (∀ n, NullLeg n → 2 ≤ pair c n) ∧ ∀ v, pair c v ≤ 3 → interval v ≠ 0 → ¬ Laid v",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
