@@ -16,7 +16,7 @@ Use the [native axes prepared from one zero](ch15-s05-s01-one-zero-gate-and-seed
 
 Fix a reading schedule independent of phase. It reads the initial ray and $n+2$ projective endpoints from at most $N$ firings. The reading positions can depend on the horizon and the instruction prefix. Missing readings and zero states count as failures. The target endpoints are obtained by successive left multiplication by the chosen unit axes. Let $R$ be the probability that some initial scale exactly reproduces all those endpoints. The scale can depend on phase, while the list and the schedule are chosen in advance.
 
-::: {.theorem #thm-ou-ray-capacity title="Transcript capacity on a common ray" status="written-proof" proof="pf-ou-ray-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-ray-capacity title="Transcript capacity on a common ray" status="written-proof" proof="pf-ou-ray-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4827"}
 
 For every $N\ge0$, the number of transcripts, including early halts, and the number of distinct replayable full records are each at most
 
@@ -80,7 +80,7 @@ Indeed $K_N=O(n^p)$ and $\sum_{j=0}^p\binom nj=O(n^p)$ for fixed $p$. The errors
 
 Suppose now that each rule is a positive rational multiple of left multiplication by one coordinate unit $i,j,k$, with a possible overall sign. In lowest terms write the scalar as $b_i'/d_i$ with $\gcd(b_i',d_i)=1$. From now on $P,p,b_\ell$ refer to these reduced denominators. Use one firing for each update and read every projective endpoint. Let $A_N$ count the distinct legal native histories of length $N$ that this list realizes on the common initial ray. Here legality means that consecutive axes differ, and the $N$ updates determine $n=N-2$ binary decisions.
 
-::: {.theorem #thm-ou-ray-direct-count title="Sharp count for direct axis updates" status="written-proof" proof="pf-ou-ray-direct-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2"}
+::: {.theorem #thm-ou-ray-direct-count title="Sharp count for direct axis updates" status="written-proof" proof="pf-ou-ray-direct-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4828"}
 
 For $N\ge2$ and $p\ge1$,
 
@@ -128,7 +128,7 @@ The count is attained using long alternating runs. Attaining the optimal probabi
 
 ## Exact replay probability with one denominator prime
 
-::: {.theorem #thm-ou-ray-one-prime title="One-prime replay and the cycle orientation" status="written-proof" proof="pf-ou-ray-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3"}
+::: {.theorem #thm-ou-ray-one-prime title="One-prime replay and the cycle orientation" status="written-proof" proof="pf-ou-ray-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4829"}
 
 In the direct setting with one denominator prime, the probability bound can be made sharp. For every fixed list there is an integer $h\in\{0,3\}$ and an explicit bound for every $n=N-2\ge2b_\ell$ and $0<r<1/2$,
 
@@ -168,7 +168,7 @@ has valuation cycle $0\to3\to1\to0$ with axes $k,i,j$. Starting at any of the th
 
 ## The exact rare-return optimum for every fixed number of primes
 
-::: {.theorem #thm-ou-ray-rare-returns title="Optimal replay of rare returns" status="written-proof" proof="pf-ou-ray-rare-returns" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4"}
+::: {.theorem #thm-ou-ray-rare-returns title="Optimal replay of rare returns" status="written-proof" proof="pf-ou-ray-rare-returns" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4830"}
 
 For any $p\ge2$, a fixed direct-coordinate list with $11p-8$ entries realizes every word with at most $p-1$ returns, with no hidden firings and a common starting ray. The two-prime construction above is its final block. The extra primes specify both the time of a return and the phase at which it occurs. Write $\mathcal F_p$ for the class of fixed direct lists with exactly $p$ denominator primes. The sharp limiting probability is
 
@@ -296,7 +296,7 @@ For a finite check take the first $p$ primes, $p=2,\ldots,6$, and $N=2,3,7,10$. 
 
 ## The exact guarantee at critical phase resolution
 
-::: {.theorem #thm-ou-ray-critical-resolution title="Sharp replay guarantee at critical discrepancy" status="written-proof" proof="pf-ou-ray-critical-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5"}
+::: {.theorem #thm-ou-ray-critical-resolution title="Sharp replay guarantee at critical discrepancy" status="written-proof" proof="pf-ou-ray-critical-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4831"}
 
 For fixed $p\ge2$ let $k=p-1$, and now suppose
 

@@ -16,7 +16,7 @@ Conway 的 FRACTRAN 执行首个保持整数性的分数。这里的 $Omega$-FRA
 
 给定一个与相位无关的读数安排，从至多 $N$ 次执行的前缀中读取起点和 $n+2$ 个射影端点。读数位置只依赖预定时长与已执行的指令，读数不足或出现零态都算失败。目标端点由初始射线依次左乘所选单位轴得到。令 $R$ 为存在一个初始倍数能精确回放全部端点的相位概率。倍数可依赖相位，规则表及读数安排预先固定。
 
-::: {.theorem #thm-ou-ray-capacity title="共同射线上的执行轨迹容量" status="written-proof" proof="pf-ou-ray-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-ray-capacity title="共同射线上的执行轨迹容量" status="written-proof" proof="pf-ou-ray-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4827"}
 
 对任意 $N\ge0$，包括提前停机在内的执行轨迹数及可回放的不同完整记录数各至多为
 
@@ -80,7 +80,7 @@ $$
 
 现设各规则都是左乘坐标单位 $i,j,k$ 之一再乘一个正有理数，允许整体符号。标量按最简分数写作 $b_i'/d_i$，$\gcd(b_i',d_i)=1$。从此 $P,p,b_\ell$ 均针对这些约分后的分母。每次执行完成一次更新，读取每个射影端点。以 $A_N$ 计数共同起始射线上可实现的长度 $N$ 的合法原生历史。合法指相邻轴不同，$N$ 次更新给出 $n=N-2$ 次二元决策。
 
-::: {.theorem #thm-ou-ray-direct-count title="直接轴更新的尖锐计数" status="written-proof" proof="pf-ou-ray-direct-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2"}
+::: {.theorem #thm-ou-ray-direct-count title="直接轴更新的尖锐计数" status="written-proof" proof="pf-ou-ray-direct-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4828"}
 
 当 $N\ge2$、$p\ge1$ 时，
 
@@ -128,7 +128,7 @@ $$
 
 ## 单分母素数的精确概率
 
-::: {.theorem #thm-ou-ray-one-prime title="单素数回放与循环旋向" status="written-proof" proof="pf-ou-ray-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3"}
+::: {.theorem #thm-ou-ray-one-prime title="单素数回放与循环旋向" status="written-proof" proof="pf-ou-ray-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4829"}
 
 在直接更新的单素数情形，对每个固定表，存在整数 $h\in\{0,3\}$，使所有 $n=N-2\ge2b_\ell$ 且 $0<r<1/2$ 时均有
 
@@ -168,7 +168,7 @@ $$
 
 ## 任意固定素数数目下的精确最优回放率
 
-::: {.theorem #thm-ou-ray-rare-returns title="罕见回返的最优回放" status="written-proof" proof="pf-ou-ray-rare-returns" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4"}
+::: {.theorem #thm-ou-ray-rare-returns title="罕见回返的最优回放" status="written-proof" proof="pf-ou-ray-rare-returns" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4830"}
 
 对任意 $p\ge2$，一张 $11p-8$ 条的固定直接坐标更新表能在同一起始射线上实现每条至多 $p-1$ 次回返的历史，且没有隐藏执行。前面的两素数构造是它的末块。每个额外素数同时指定回返的时间与相位。记 $\mathcal F_p$ 为所有恰有 $p$ 个分母素数的固定直接更新表。这给出如下最优极限概率。
 
@@ -296,7 +296,7 @@ $$
 
 ## 临界相位分辨率下的精确保证
 
-::: {.theorem #thm-ou-ray-critical-resolution title="临界差异度下的尖锐回放保证" status="written-proof" proof="pf-ou-ray-critical-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5"}
+::: {.theorem #thm-ou-ray-critical-resolution title="临界差异度下的尖锐回放保证" status="written-proof" proof="pf-ou-ray-critical-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4831"}
 
 固定 $p\ge2$，记 $k=p-1$，现在设
 
