@@ -138,6 +138,7 @@
   - [G.7 Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
     - [Hopf Resolution with Axial Calibration Error](appendix-g-hopf-axial-calibration.md)
+    - [Coherent spin checkpoints for joint clock replay](appendix-g-spin-checkpoint-resolution.md)
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
     - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)

@@ -138,6 +138,7 @@
   - [G.7 原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 原生门的标架回返检验](appendix-a-native-frame-return-tests.md)
     - [轴向校准误差下的霍普夫分辨率](appendix-g-hopf-axial-calibration.md)
+    - [联合时钟回放的相干旋子切点](appendix-g-spin-checkpoint-resolution.md)
     - [互补角校准设置的选择](appendix-a-complementary-calibration-design.md)
     - [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md)
     - [闭合门误差的旋转代价](appendix-g-closed-gate-errors.md)
