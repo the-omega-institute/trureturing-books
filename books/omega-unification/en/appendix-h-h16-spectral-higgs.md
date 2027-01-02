@@ -15,6 +15,8 @@ $$
 
 Dividing time into $M$ slices multiplies this term by $1+2/M^2$. The two ways to read the response and their error bound are given in [@thm-ou-apph-h16-spectral-higgs-response] below. The vertex strength and thermal dynamics are choices of the model (`MODEL`). We derive the connected coefficient by hand within that model (`ARGUED`).
 
+If the scalar is quantized as well, can pairing select a gauge-invariant radius? The [quantum radial-concentration companion](appendix-h-h16-quantum-radial-concentration.md#thm-ou-apph-h16-quantum-radial-concentration) retains the signed vertex of this section and gives concentration bounds for all physical ground states in a four-site **MODEL** with an explicitly added scalar measure and kinetic term, comparing it with the same model after deleting only the pair vertex.
+
 [Clauses 1 to 3 of the AF-GUT master connection in Quantum Geometry](https://github.com/the-omega-institute/trureturing-books/blob/ffd1ee84fbad5d3e9e02b664bfd1907ff58268e3/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#def-ch39-af-gut-master-connection) describe a formal sum over trusses, links, Higgs fields and matter with phase
 
 $$

@@ -15,6 +15,8 @@ $$
 
 把时间分成 $M$ 片，这一项乘以 $1+2/M^2$。下文的 [@thm-ou-apph-h16-spectral-higgs-response] 同时给出两种读法及其误差界。顶点强度和热演化是模型选择（`MODEL`），连通系数是该模型内的手工推导（`ARGUED`）。
 
+若把标量也量子化，配对能否选择规范不变的半径？[量子径向集中专题](appendix-h-h16-quantum-radial-concentration.md#thm-ou-apph-h16-quantum-radial-concentration) 保留本节的带符号顶点，在显式新增标量测度与动能的四站点 **MODEL** 中给出全部物理基态的集中界，并与只删除配对顶点的同一模型比较。
+
 [《量子计算的几何直觉》AF-GUT 主联络第 1 至 3 款](https://github.com/the-omega-institute/trureturing-books/blob/ffd1ee84fbad5d3e9e02b664bfd1907ff58268e3/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#def-ch39-af-gut-master-connection) 对桁架、链、希格斯场与物质场作形式求和，相位为
 
 $$
