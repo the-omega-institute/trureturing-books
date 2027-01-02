@@ -134,6 +134,7 @@
     - [Frame transport and smooth steering at reunion](ch03-lorentz-reunion-and-smooth-steering.md)
   - [G.6 Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
     - [G.6.1 Integer Guards, Orbits, and Scale for Native Gates](appendix-a-native-integer-guard-orbits.md)
+    - [G.6.2 Replaying native clocks on a common ray](appendix-g-common-ray-replay.md)
   - [Haar Moments of Bilateral Gates and Denominators for Equal-Weight Preparations](appendix-a-native-haar-moment-denominators.md)
   - [G.7 Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
