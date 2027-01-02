@@ -711,6 +711,8 @@ a sufficient condition. This transfers the sharp budget for $q\ge2$: these witne
 
 These budgets sharpen the condition for observation equivalence. In the fixed coherent gauge, interval-sign records attaining distance $q$ recover the fine-axis word within the specified noise budget. For a single target ordered product, the preceding target-parity criterion on the actual observation fiber still applies. Arithmetic enters only through the original frozen RH, Landau estimate and $D_T$ for support transfer; it changes neither the central sign identity nor the observation model.
 
+The [Fourier resolution theorem](appendix-g-orthogonal-clock-fourier-resolution.md#sec-ou-orthogonal-clock-fourier-resolution) gives a sharp criterion for preserving the rare-return replay limit from finitely many phase moments. At the actual prime-2 logarithmic height boundary it isolates the extra information needed beyond the explicit formula's controlled band.
+
 ## The extra cost of prescribed minimum-arc Hopf midpoints {#ou-one-zero-axis-midpoint-budgets}
 
 `MODEL / ARGUED` Restricting coherent interval-sign queries to [one Hopf midpoint on a prescribed minimizing arc](#ou-one-zero-axis-order-bit) has an exact extra cost. Keep $0<r<1$, support containing every legal native path, the known coarse word and the fixed coherent cut gauge, with a calibrated body-diagonal initial direction under one fixed unit Hopf pole. Let $R_{\rm mid}(C;e,f)$ be the minimum number of fixed physical midpoint reads recovering all orientations. Repetitions count separately; the classified signs admit at most $e$ flips and $f$ marked erasures, and $q=2e+f+1$. For $k\ge1$, $N=k+1$ and $q\ge2$,
