@@ -222,6 +222,8 @@ $\tau\le s\,\operatorname{instructionBudget}(\mathrm{machine},m+s)$。
 
 对五份请求分别从原装载出发，符号证明给出各自的首停预算及完整终带。此前的预算全部耗尽，足额预算使原表与电路交回同一完整终带，再按上述代码读出验收结果。Omega Institute 的[独立窗口核验](https://github.com/the-omega-institute/trureturing-experiments/blob/2375ab91cb454f02cbb75e3ff5c407a011d07e90/experiments/quantum-geometry/archives/n3-identity-finite-windows/verification.md)覆盖正例的 512 和 7,680 个继续拍，以及四个对照各 512 个继续拍。两项短预算对照共用同一窗口的一次可执行核验，Lean 分别把该窗口接到各自的原带。剩余轨迹和完整终带由证明给出。
 
+同一个 953 位请求还可用来区分两处漏格。重建原窗口核验程序后，两段未改的记录都通过了。若从声称的第 1 拍边界删去左侧最远端的一个显式符号 2，程序重算首拍后拒绝这份边界。若只从后段所声称的第 512 拍入口删去这一侧最远端的显式符号 2，程序在执行下一拍前拒绝接续。两次试验都保留了右侧记录和头偏移。[丢格对照及复算步骤](https://github.com/the-omega-institute/trureturing-experiments/blob/86f86527eb3af5466c5df27c99798036c4d25642/experiments/quantum-geometry/archives/q6-drop-window-128/verification.md)核验的是局部窗口的边界对照。
+
 把声明和所提交的正规形一并改错，源验收先报类型不符（6）。若检查预算也少一拍，则先报检查燃料耗尽（1）。若只少一拍正规化燃料，类型不符仍先返回（6），正规化器也不执行。若恢复正确声明，保留错误的正规形和短一拍的正规化预算，则先报正规化燃料耗尽（7）。四份组合请求均为 477 位。
 
 <a id="ch38-typed-sk-proof-search"></a>
