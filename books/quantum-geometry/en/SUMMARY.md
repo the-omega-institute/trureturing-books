@@ -406,6 +406,7 @@
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)
 - [Appendix G Beyond the Stabilizer Polytope: Majorana Codes, Clifford Magic, and Steering](appendix-g.md)
+  - [G.16 The Shortfall of Three Settings per Side under a Bound on Pairwise Relative Height](appendix-g-s16-three-setting-shortfall.md)
 - [Appendix H Finite-Horizon Observers, Prediction Depth, Solenoid Memory, and History Ledgers](appendix-h.md)
 - [Appendix I Quantum Information Divergences, Reverse-Test Attainment, Subentropy, and Approximate Recovery Duality](appendix-i.md)
   - [I.18 Twirled-Petz Recovery Thresholds and Balanced Fock Attenuator Majorization](appendix-i-s18-twirled-petz-and-fock-attenuator.md)

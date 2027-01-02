@@ -406,6 +406,7 @@
     - [E.8.3 轨道、观察者与复结构](appendix-e-s08-s03-orbits-and-structure.md)
 - [附录 F 排除球、面极性与自旋因子定向分类](appendix-f.md)
 - [附录 G 稳定子多面体之外：马约拉纳编码、克利福德魔性与转向](appendix-g.md)
+  - [G.16 限制成对相对高度时每侧三个设置的差额](appendix-g-s16-three-setting-shortfall.md)
 - [附录 H 有限视界观察者、预测深度、螺线管记忆与历史账本](appendix-h.md)
 - [附录 I 量子信息散度、逆测试可达性、子熵与近似恢复对偶](appendix-i.md)
   - [I.18 旋转 Petz 恢复阈值与平衡 Fock 衰减器优势化障碍](appendix-i-s18-twirled-petz-and-fock-attenuator.md)
