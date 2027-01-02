@@ -414,6 +414,7 @@
   - [I.20 一条概率为一的射线迫使有理标架上的权重取模方形式](appendix-i-s20-probability-one-on-rational-frames.md)
   - [I.21 零锥段拼不出来的整数位移：七、八、十至十三维的分类](appendix-i-s21-sums-of-null-legs.md)
   - [I.22 恰好读出共振曲线要多少份态](appendix-i-s22-copy-cost-of-an-exact-test.md)
+  - [I.23 指数未知时要几个距离才能认出源](appendix-i-s23-separations-for-unknown-exponents.md)
 - [附录 J 有限环境退相干历史实现与饱和障碍](appendix-j.md)
   - [J.1 有限环境的历史实现与饱和障碍](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 独立选胞的整条历史与副本预算](appendix-j-s02-klein64-path-sampling.md)
