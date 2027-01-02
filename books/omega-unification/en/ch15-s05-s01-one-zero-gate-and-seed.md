@@ -568,6 +568,8 @@ $$
 
 every legal fine word occurs in the catalogue, and the exact lower bounds and matching constructions apply to its actual support. This holds for each fixed $m$ at sufficiently large $T$, and also for $m=m_T$ satisfying the same inequality, including equality. Without the support condition, the upper constructions still work pointwise for every actual sample, while lower bounds must be recomputed on the paths that occur. The central sign identity itself has no arithmetic error; the arithmetic input that transfers these worst-case lower bounds to finite height is precisely this interval-support criterion.
 
+[The sharp phase resolution for fixed checkpoint schedules](appendix-g-phase-resolution-checkpoint-spacing.md#sec-ou-checkpoint-spacing-phase-resolution) uses the same coherent sign data to test the existence of a compatible low-return replay. The observable phase-law threshold depends on the distances between eligible pair reversals, so clustered and spread-out gaps with the same unknown-order excess can give different thresholds.
+
 ## Per-word budgets, arbitrary holds and adaptive calibration {#ou-one-zero-axis-per-word-budgets}
 
 `ARGUED` Every known coarse word has the same fixed budget once noise is allowed: if a nonempty record has $k$ constant runs and $q=2e+f+1\ge2$, then
