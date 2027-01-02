@@ -38,7 +38,7 @@ $$
  +K_N\left(\frac{r^{k+1}s^{n-k-1}}6+D\right).
 $$
 
-The largest-interval bound is
+For the same range $0<r<1/2$, the largest-interval bound is
 
 $$
  R\le K_N(s^n/6+D).
@@ -170,7 +170,7 @@ has valuation cycle $0\to3\to1\to0$ with axes $k,i,j$. Starting at any of the th
 
 ::: {.theorem #thm-ou-ray-rare-returns title="Optimal replay of rare returns" status="written-proof" proof="pf-ou-ray-rare-returns" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4830"}
 
-For any $p\ge2$, a fixed direct-coordinate list with $11p-8$ entries realizes every word with at most $p-1$ returns, with no hidden firings and a common starting ray. The two-prime construction above is its final block. The extra primes specify both the time of a return and the phase at which it occurs. Write $\mathcal F_p$ for the class of fixed direct lists with exactly $p$ denominator primes. The sharp limiting probability is
+For any $p\ge2$, a fixed direct-coordinate list with $11p-8$ entries realizes every word with at most $p-1$ returns, with no hidden firings and a common starting ray. The fourteen-rule two-prime construction in the proof below is its final block. The extra primes specify both the time of a return and the phase at which it occurs. Write $\mathcal F_p$ for the class of fixed direct lists with exactly $p$ denominator primes. The sharp limiting probability is
 
 $$
  \max_{\mathcal L\in\mathcal F_p}
@@ -288,7 +288,7 @@ The initial long valuation of the entire list is $L_{\rm final}$ plus the sum of
 
 The final block uses the same boundary table as before. If it starts with a return or has one ordinary update before a return, the preceding pair is supplied by the preceding block, whose exit preserved the phase invariant just proved. If all updates have already been emitted, no further action is read. Thus any word with at most $p-1$ returns is realized by taking the scalar to be the product of the selected prime powers. The list is independent of the word, the horizon and the phase law.
 
-**Optimality.** The covered set consists of $6\sum_{j=0}^{p-1}\binom nj$ word intervals, with binomial total mass $\Pr\{\operatorname{Bin}(n,r)\le p-1\}$ for uniform phase. Their total mass differs by at most $6D\sum_{j=0}^{p-1}\binom nj=O(n^{p-1}D)$ for any admissible law. For any fixed direct list, the extra probability above this set is bounded by $O(n^{p-1}(r^p+D))$ from the direct-update count, since the first excluded return count is $p$. Both errors tend to zero. The binomial limit proves the formula, with the same conclusion at $\lambda=0$ by the vanishing expected return count.
+**Optimality.** The guaranteed set of words with at most $p-1$ returns consists of $6\sum_{j=0}^{p-1}\binom nj$ word intervals, with binomial total mass $\Pr\{\operatorname{Bin}(n,r)\le p-1\}$ for uniform phase. Their total mass differs by at most $6D\sum_{j=0}^{p-1}\binom nj=O(n^{p-1}D)$ for any admissible law. For any fixed direct list, the extra probability above this set is bounded by $O(n^{p-1}(r^p+D))$ from the direct-update count, since the first excluded return count is $p$. Both errors tend to zero. The binomial limit proves the formula, with the same conclusion at $\lambda=0$ by the vanishing expected return count.
 
 For a finite check take the first $p$ primes, $p=2,\ldots,6$, and $N=2,3,7,10$. Enumerating all ordered initial pairs and every subset of at most $p-1$ return positions, integer divisibility tests reproduced all 3,882 prescribed words. At $p=6$, $N=10$, this includes 1,314 distinct histories. At $p=n+1$ for $n\ge1$ the construction covers all histories of that horizon, although the prime count then varies with the horizon. The two main valuations have size at most $40N+34$ and $20$ in one order or the other. Each other valuation is at most $7N+6$. Thus for fixed $p$ the required radial lift has $O(N)$ binary digits, and the list has $11p-8$ entries with valuation decrements bounded in magnitude by $40$ independently of $p$.
 
