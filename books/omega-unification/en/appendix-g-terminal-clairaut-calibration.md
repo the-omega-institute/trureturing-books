@@ -111,7 +111,7 @@ These three seeds are strictly legal for every word of $\mathcal D$, and none of
 
 ## 3. Equal-clock sixty-step ambiguity
 
-::: {.theorem #thm-ou-clairaut-equal-clock-ambiguity title="Equal clocks and identical terminals with different joint decisions" status="written-proof" proof="pf-ou-clairaut-equal-clock-ambiguity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-clairaut-equal-clock-ambiguity title="Equal clocks and identical terminals with different joint decisions" status="written-proof" proof="pf-ou-clairaut-equal-clock-ambiguity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4775"}
 Starting from the physical seed $u=10+4i+2j+k$, two strictly legal 60-firing words have the same first 12-letter word, identical raw integer terminals, 40 native and 20 extra addresses each, and identical sums of negative logarithms of overlaps.
 Their first scalar is $2/25$, their composite scalars are $617/625$ and $433/625$, and both suffixes have exactly the first turn's angle. At waist radius $1$, threshold $2$ and trim $b/20$, the strict joint decisions are respectively $0$ and $1$; their unknown registered axis products are $1$ and $-143/207$.
 :::
@@ -186,7 +186,7 @@ Thus the first scalar is retained, the first composite rejected and the second c
 
 ## 4. What an exact single seed can encode
 
-::: {.lemma #lem-ou-clairaut-single-seed-recovery title="Exact single-seed recovery and scale loss" status="written-proof" proof="pf-ou-clairaut-single-seed-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Lemma 3"}
+::: {.lemma #lem-ou-clairaut-single-seed-recovery title="Exact single-seed recovery and scale loss" status="written-proof" proof="pf-ou-clairaut-single-seed-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Lemma 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4776"}
 A raw terminal at $v_0=2+i-2j$ determines the rotation in $\mathcal D$ and its absolute lift scalar.
 A normalized terminal there does not. At $w_0=4+3i+2j$, a normalized terminal determines both exactly, but has no uniform robustness at any positive noise level.
 :::
@@ -284,7 +284,7 @@ As a check, $u/11,v_0/3$ have perpendicular imaginary parts but radii $\sqrt{21}
 
 ## 6. Globally optimal legal probes
 
-::: {.theorem #thm-ou-clairaut-optimal-terminal-pair title="Sharp recovery by a universally legal probe pair" status="written-proof" proof="pf-ou-clairaut-optimal-terminal-pair" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4"}
+::: {.theorem #thm-ou-clairaut-optimal-terminal-pair title="Sharp recovery by a universally legal probe pair" status="written-proof" proof="pf-ou-clairaut-optimal-terminal-pair" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4777"}
 For arbitrary unknown rotations and reports (19), the global one-observation minimax radius is $1/2$ even at zero noise. For $\rho_1,\rho_2>0$ and perpendicular imaginary directions, the two-observation radius is (1). For universally strictly legal pairs the positive-noise discrete result takes the supremum over unrestricted word length. Perpendicular probes recover the scalar exactly at zero noise.
 The integer pair
 $$
@@ -406,7 +406,7 @@ $$
 Denote the resulting Haar mean by $\widehat J_c(t)$.
 The empirical means $J_{T,c}(t),\widehat J_{T,c}(t)$ average the respective decisions at $x_\gamma=\{\gamma\log2/(2\pi)\}$ over $0<\gamma\le T$, counting analytic multiplicity and dividing by the total $N(T)$. Their estimates assume the frozen classical RH sampling premise.
 
-::: {.theorem #thm-ou-clairaut-two-scale-transfer title="Two-scale comparison for strict joint decisions" status="written-proof" proof="pf-ou-clairaut-two-scale-transfer" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5"}
+::: {.theorem #thm-ou-clairaut-two-scale-transfer title="Two-scale comparison for strict joint decisions" status="written-proof" proof="pf-ou-clairaut-two-scale-transfer" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4778"}
 For large $t$, $0\le e_1,e_2\le1/4$, uniformly in $c$ and all such reports,
 $$
  t|\widehat J_c(t)-J_c(t)|\le C_{r,\sigma}\{\ell(e_1)+\sqrt{e_2}\}.
@@ -574,7 +574,7 @@ $$
  \tag{65}
 $$
 
-::: {.theorem #thm-ou-clairaut-common-band-count title="Minimum common band count for Haar and finite-height samples" status="written-proof" proof="pf-ou-clairaut-common-band-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 6"}
+::: {.theorem #thm-ou-clairaut-common-band-count title="Minimum common band count for Haar and finite-height samples" status="written-proof" proof="pf-ou-clairaut-common-band-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 6" request="https://github.com/the-omega-institute/trureturing-requests/issues/4779"}
 Equation (2) holds uniformly for large $t$ and $0<\varepsilon\le\varepsilon_0(r,\sigma)$.
 A set of that size also supports measured decisions with normalized Haar error at most $\varepsilon$ if each scalar error is at most $\kappa\varepsilon^2/t^2$ and the common relative norm error is at most $\kappa\varepsilon^2/t$, for sufficiently small fixed $\kappa=\kappa(r,\sigma)>0$. Under the frozen classical RH premise and $t\le K/8$, the same-height measured empirical upper bound is $\varepsilon+O_{r,\sigma}(\mathcal S(t,T))$.
 There is also a constant $C>0$ depending only on $r,\sigma$. Uniformly for sufficiently large $t,T$ and $Ct/\log T\le\varepsilon\le\varepsilon_0$,

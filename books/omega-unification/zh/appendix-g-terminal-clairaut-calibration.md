@@ -111,7 +111,7 @@ $$
 
 ## 3. 等时钟的六十步歧义
 
-::: {.theorem #thm-ou-clairaut-equal-clock-ambiguity title="等钟同终端与不同联合判定" status="written-proof" proof="pf-ou-clairaut-equal-clock-ambiguity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-clairaut-equal-clock-ambiguity title="等钟同终端与不同联合判定" status="written-proof" proof="pf-ou-clairaut-equal-clock-ambiguity" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4775"}
 从物理种子 $u=10+4i+2j+k$ 出发，存在两个严格合法的 60 次触发字，它们具有相同的前 12 字母字、完全相同的原始整数终端、各 40 个原生地址与 20 个附加地址，以及相同的重叠负对数之和。
 首标量为 $2/25$，合成标量分别为 $617/625$、$433/625$，两条后缀的转角都与第一段完全相同。 在腰半径 $1$、阈值 $2$、截边 $b/20$ 下，严格联合判定依次为 $0$、$1$；两组未知配准轴的内积依次为 $1$、$-143/207$。
 :::
@@ -186,7 +186,7 @@ $$
 
 ## 4. 精确单种子可以编码什么
 
-::: {.lemma #lem-ou-clairaut-single-seed-recovery title="单种子的精确恢复与尺度丢失" status="written-proof" proof="pf-ou-clairaut-single-seed-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Lemma 3"}
+::: {.lemma #lem-ou-clairaut-single-seed-recovery title="单种子的精确恢复与尺度丢失" status="written-proof" proof="pf-ou-clairaut-single-seed-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Lemma 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4776"}
 $v_0=2+i-2j$ 处的原始终端确定 $\mathcal D$ 中的转动及其提升标量幅值。
 该处的归一化终端则不确定。 在 $w_0=4+3i+2j$ 处，归一化终端精确确定两者，但对任何正噪声都没有一致鲁棒性。
 :::
@@ -284,7 +284,7 @@ $$
 
 ## 6. 全局最优的合法探针
 
-::: {.theorem #thm-ou-clairaut-optimal-terminal-pair title="普遍合法探针对的锐恢复界" status="written-proof" proof="pf-ou-clairaut-optimal-terminal-pair" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4"}
+::: {.theorem #thm-ou-clairaut-optimal-terminal-pair title="普遍合法探针对的锐恢复界" status="written-proof" proof="pf-ou-clairaut-optimal-terminal-pair" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4777"}
 对任意未知转动及 (19) 的报告，单观测的全局极小极大半径为 $1/2$，包括零噪声情形。若 $\rho_1,\rho_2>0$ 且虚部方向垂直，双观测半径由 (1) 给出。对普遍严格合法的种子对，正噪声时在无字长上限的离散字上取上确界，零噪声时两垂直探针精确恢复。
 种子对
 $$
@@ -406,7 +406,7 @@ $$
 相应的 Haar 均值记为 $\widehat J_c(t)$。
 经验均值 $J_{T,c}(t),\widehat J_{T,c}(t)$ 在 $x_\gamma=\{\gamma\log2/(2\pi)\}$ 处平均各自的判定，范围为 $0<\gamma\le T$，按解析重数计数并除以总数 $N(T)$。其估计以冻结经典 RH 采样前提为假设。
 
-::: {.theorem #thm-ou-clairaut-two-scale-transfer title="严格联合判定的双尺度比较" status="written-proof" proof="pf-ou-clairaut-two-scale-transfer" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5"}
+::: {.theorem #thm-ou-clairaut-two-scale-transfer title="严格联合判定的双尺度比较" status="written-proof" proof="pf-ou-clairaut-two-scale-transfer" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4778"}
 当 $t$ 充分大、$0\le e_1,e_2\le1/4$ 时，对 $c$ 与所有上述报告一致地有
 $$
  t|\widehat J_c(t)-J_c(t)|\le C_{r,\sigma}\{\ell(e_1)+\sqrt{e_2}\}.
@@ -574,7 +574,7 @@ $$
  \tag{65}
 $$
 
-::: {.theorem #thm-ou-clairaut-common-band-count title="Haar 与有限高度样本的最小共同带数" status="written-proof" proof="pf-ou-clairaut-common-band-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 6"}
+::: {.theorem #thm-ou-clairaut-common-band-count title="Haar 与有限高度样本的最小共同带数" status="written-proof" proof="pf-ou-clairaut-common-band-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 6" request="https://github.com/the-omega-institute/trureturing-requests/issues/4779"}
 式 (2) 对充分大的 $t$ 和 $0<\varepsilon\le\varepsilon_0(r,\sigma)$ 一致成立。
 同样大小的带集也支持归一化 Haar 误差至多 $\varepsilon$ 的实测判定，只要每个标量误差至多为 $\kappa\varepsilon^2/t^2$，共同相对范数误差至多为 $\kappa\varepsilon^2/t$，其中 $\kappa=\kappa(r,\sigma)>0$ 为充分小的固定常数。 在冻结经典 RH 前提下且 $t\le K/8$ 时，同一高度的实测经验误差上界为 $\varepsilon+O_{r,\sigma}(\mathcal S(t,T))$。
 另有常数 $C>0$，只依赖 $r,\sigma$。对充分大的 $t,T$ 和 $Ct/\log T\le\varepsilon\le\varepsilon_0$，一致地有
