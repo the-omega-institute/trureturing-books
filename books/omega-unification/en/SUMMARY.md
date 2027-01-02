@@ -137,6 +137,7 @@
   - [Haar Moments of Bilateral Gates and Denominators for Equal-Weight Preparations](appendix-a-native-haar-moment-denominators.md)
   - [G.7 Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
+    - [Phase resolution and the first repeat of a native axis](appendix-g-native-axis-repeat-resolution.md)
     - [Hopf Resolution with Axial Calibration Error](appendix-g-hopf-axial-calibration.md)
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
