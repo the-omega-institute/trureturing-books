@@ -4,15 +4,17 @@ For every fixed $p\ge2$, the randomized first-order midpoint reading budget is $
 
 ## Observation model and result
 
-::: {.theorem #thm-ou-random-hopf-midpoint-budget title="Random Hopf midpoint budgets for a fixed denominator-prime count" status="written-proof" proof="pf-ou-random-hopf-midpoint-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-random-hopf-midpoint-budget title="Random Hopf midpoint budgets for a fixed denominator-prime count" status="written-proof" proof="pf-ou-random-hopf-midpoint-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4845"}
 
-Use the prescribed minimizing-arc midpoint model, calibrated body diagonal, independent private seed, and the strict error cutoff of the [midpoint-budget proof](https://github.com/the-omega-institute/trureturing-books/blob/e5561b08cc485afa068ba2f71987674b4183e70a/books/omega-unification/en/appendix-g-hopf-midpoint-replay-budget.md#thm-ou-hopf-midpoint-replay-budget). Write $k=p-1$, $n=m-2$, $a=\lceil m/2\rceil$, $N=m-1-a$, $\delta=n^kD$ and $J_{\mathrm{rel}}=(N-2-4K)_+$. Take $r\to0$ and $nr\to\lambda\in(0,\infty)$. The uniform-phase optimum is $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$. There exists a fixed rule list and a randomized midpoint policy with pathwise budget $K$ transferring the uniform-phase optimum to every phase law of circular discrepancy at most $D$ and every admissible reply process exactly when
+Fix an integer $p\ge2$. Use the prescribed minimizing-arc midpoint model, calibrated body diagonal, independent private seed, and the strict error cutoff of the [midpoint-budget proof](https://github.com/the-omega-institute/trureturing-books/blob/e5561b08cc485afa068ba2f71987674b4183e70a/books/omega-unification/en/appendix-g-hopf-midpoint-replay-budget.md#thm-ou-hopf-midpoint-replay-budget). Write $k=p-1$, $n=m-2$, $a=\lceil m/2\rceil$, $N=m-1-a$, $\delta=n^kD$ and $J_{\mathrm{rel}}=(N-2-4K)_+$. Take $r\to0$ and $nr\to\lambda\in(0,\infty)$. The uniform-phase optimum is $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$. There exists a fixed rule list and a randomized midpoint policy with pathwise budget $K$ transferring the uniform-phase optimum to every phase law of circular discrepancy at most $D$ and every admissible reply process exactly when
 
 $$
 \delta+J_{\mathrm{rel}}\min(\delta,1/n)\longrightarrow0.
 $$
 
-The ambient error radius is below $\sqrt{2/3}$, or below $\sqrt{2-2/\sqrt{3}}$ for reports on the unit sphere. The two records must replay from separate integer scales using the same fixed list. A certified transcript must also admit a legal fine word with at most $k$ returns.
+The ambient error radius is below $\sqrt{2/3}$, or below $\sqrt{2-2/\sqrt{3}}$ for reports on the unit sphere. The two records must replay from their own integer scales using the same fixed list. A certified transcript must also admit a legal fine word with at most $k$ returns.
+
+The first-order budget for guaranteeing the full $D=o(r^k)$ range is $m/8$.
 
 :::
 

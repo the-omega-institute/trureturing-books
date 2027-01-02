@@ -4,15 +4,17 @@
 
 ## 观测模型与结果
 
-::: {.theorem #thm-ou-random-hopf-midpoint-budget title="任意固定分母素数数目的随机 Hopf 中点预算" status="written-proof" proof="pf-ou-random-hopf-midpoint-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-random-hopf-midpoint-budget title="任意固定分母素数数目的随机 Hopf 中点预算" status="written-proof" proof="pf-ou-random-hopf-midpoint-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4845"}
 
-采用[中点预算定理](https://github.com/the-omega-institute/trureturing-books/blob/e5561b08cc485afa068ba2f71987674b4183e70a/books/omega-unification/zh/appendix-g-hopf-midpoint-replay-budget.md#thm-ou-hopf-midpoint-replay-budget)的规定最短弧中点模型、体对角线校准、独立私有种子和严格误差阈值。记 $k=p-1$、$n=m-2$、$a=\lceil m/2\rceil$、$N=m-1-a$、$\delta=n^kD$、$J_{\mathrm{rel}}=(N-2-4K)_+$。令 $r\to0$ 且 $nr\to\lambda\in(0,\infty)$。均匀相位的最优极限为 $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$。存在一张固定规则表和一套逐路径预算为 $K$ 的随机中点策略，对每个圆周差异度至多为 $D$ 的相位律及每个允许的回答过程都转移均匀相位的最优极限，当且仅当
+固定整数 $p\ge2$。采用[中点预算定理](https://github.com/the-omega-institute/trureturing-books/blob/e5561b08cc485afa068ba2f71987674b4183e70a/books/omega-unification/zh/appendix-g-hopf-midpoint-replay-budget.md#thm-ou-hopf-midpoint-replay-budget)的规定最短弧中点模型、体对角线校准、独立私有种子和严格误差阈值。记 $k=p-1$、$n=m-2$、$a=\lceil m/2\rceil$、$N=m-1-a$、$\delta=n^kD$、$J_{\mathrm{rel}}=(N-2-4K)_+$。令 $r\to0$ 且 $nr\to\lambda\in(0,\infty)$。均匀相位的最优极限为 $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$。存在一张固定规则表和一套逐路径预算为 $K$ 的随机中点策略，对每个圆周差异度至多为 $D$ 的相位律及每个允许的回答过程都转移均匀相位的最优极限，当且仅当
 
 $$
 \delta+J_{\mathrm{rel}}\min(\delta,1/n)\longrightarrow0.
 $$
 
 环境空间中的报告误差半径严格小于 $\sqrt{2/3}$，若报告限制在单位球面上则严格小于 $\sqrt{2-2/\sqrt{3}}$。两条记录使用同一张固定规则表，各自从整数尺度回放。得到认证的查询记录还须有一个回返次数至多为 $k$ 的合法细词与之相容。
+
+保证完整 $D=o(r^k)$ 范围的首阶预算为 $m/8$。
 
 :::
 
