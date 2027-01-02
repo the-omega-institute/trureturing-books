@@ -150,6 +150,7 @@
         - [Spectral marks for calibrated native readouts](appendix-g-native-spectral-marks.md)
       - [Native endpoint restrictions for matched induced paths](appendix-g-native-induced-route-exclusion.md)
     - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
+    - [Random Hopf midpoint budgets for a fixed denominator-prime count](appendix-g-random-hopf-midpoint-budget.md)
     - [Coherent Lifts, Signed Joint-Reference Separation, and Ambient Report Errors](appendix-a-native-quotient-sections.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
