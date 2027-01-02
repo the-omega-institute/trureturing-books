@@ -615,7 +615,7 @@ by $x\log(\mathrm e/x)\le2\sqrt x$ for $0<x\le1$ and a sufficiently small $\kapp
 For exact readings, this cutoff procedure is a subset of the decision using $F$ alone. Its loss bounds the loss of $F$, proving the exact upper bound in (52).
 
 For realization choose $D$ first on this entire finite compact family, then $\delta_{\rm cal}$ in (46) to give (55). Take lift accuracy $d/8$ and each terminal noise bound at most $d/\sqrt3$ in (33).
-Then both scalar errors are at most $d$, and the preparation cost is $O_{r,\sigma}(1+\log t+\log(1/\varepsilon))$ firings per phase, excluding calibration and word search. For $\varepsilon=t^{-\nu/2}$, this gives $(1+\nu)\log t/b+O_{r,\sigma}(1)$ bands and preparation order $O(t^{-\nu/2})$.
+Then both scalar errors are at most $d$, and the preparation cost is $O_{r,\sigma}(1+\log t+\log(1/\varepsilon))$ firings per phase, excluding calibration and word search. For $\varepsilon=t^{-\nu/2}$, this gives $(1+\nu)\log t/b+O_{r,\sigma}(1)$ bands and a normalized preparation error of order $O(t^{-\nu/2})$.
 Combining the measured same-height upper bound with (51) gives
 $$
  t\widehat J_{T,c}^{F}(t)=\mathcal K_{t,c}(\log t)
