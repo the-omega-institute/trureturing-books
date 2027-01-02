@@ -325,6 +325,7 @@
     - [Reflection obstructions for five-step Weyl fields on closed half-lattices](appendix-h-native-weyl-reflection-obstruction.md)
   - [H.5 Can a Quadratic Factor Split Off from the Sixteen-Slot Wall with Fixed or Dynamical Links?](appendix-h-h16-quadratic-factor.md)
   - [H.6 Pair Transport and the Connected Response of the Spectral Higgs Field on the Sixteen-Slot Wall](appendix-h-h16-spectral-higgs.md)
+    - [Radial Concentration and Pair Deletion on a Quantum Gauge–Scalar Square](appendix-h-h16-quantum-radial-concentration.md)
   - [H.7 From Persistent Zero Marks to the Joint Preparation of Gauge Links and Higgs Fields](appendix-h-native-gauge-higgs-preparation.md)
     - [Normal Gauss states, kinetic cost and the persistence test on a gauge–Higgs box](appendix-h-native-gauss-finite-energy.md)
     - [Haar convergence of weak transport at signed returns of the native half-step chain](appendix-h-native-return-haar.md)
