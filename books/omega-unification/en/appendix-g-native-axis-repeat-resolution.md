@@ -10,16 +10,19 @@ Write $A_i$ for the successive axes, $C_i=A_{2i-1}\oplus A_{2i}$ for the product
 
 ## Exact finite bounds
 
-**Theorem 1.** In each initial cell take every prefix of $n$ two-decision blocks drawn from $RS,SR,SS$. In each prefix take its terminal interval of relative length $1-r^2$. Denote the resulting intervals in circular order by $I_i$, their lengths by $l_i$ and the lengths of the gaps to the next interval by $g_i$, including the gap across zero. Write $x_+=\max(x,0)$. Then
+::: {.theorem #thm-ou-native-axis-repeat-extrema title="Finite repeat extrema for a common native-axis phase" status="written-proof" proof="pf-ou-native-axis-repeat-extrema" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4795"}
+In each initial cell take every prefix of $n$ two-decision blocks drawn from $RS,SR,SS$. In each prefix take its terminal interval of relative length $1-r^2$. Denote the resulting intervals in circular order by $I_i$, their lengths by $l_i$ and the lengths of the gaps to the next interval by $g_i$, including the gap across zero. Write $x_+=\max(x,0)$. Then
 $$
  L=\sum_i(g_i-D)_+,\qquad
  U=1-\sum_i(l_i-D)_+
  =1-6\sum_{j=0}^n {n\choose j}2^j
  \left(\frac{(1-r^2)r^j s^{2n-j}}6-D\right)_+ .
 $$
-Both endpoints are attained by absolutely continuous phase laws. For every admissible $\nu$, the repeat probability is between $L$ and $U$ and is at most $V_m^\nu$. In particular $W\ge U$.
+Both endpoints are attained by absolutely continuous phase laws. For every admissible $\nu$, the repeat probability is between $L$ and $U$ and is at most $V_m^\nu$. In particular $W\ge U$. The least discrepancy budget permitting zero repeat probability is $r^2\sum_{i=0}^n(rs)^i/6$.
+:::
 
-**Proof.** To prove the formulas, start a block at $(a,b)$ and put $z=a\oplus b$. In order $RR,RS,SR,SS$, the new fine pairs are $(a,b),(a,z),(z,b),(z,a)$ and their coarse products are $z,b,a,b$. Thus exactly $RR$ repeats the coarse axis. The $n+1$ blocks use disjoint decisions, giving $H$ under uniform phase. When the first $n$ blocks are free of repeats, the last three children form precisely $I_i$. Immediately after its right endpoint the next prefix begins with a repeat somewhere in its first $n$ blocks or has $RR$ as its last block. The same holds across initial cells and across zero. Hence the $I_i$ are maximal no-repeat intervals and the gaps are the maximal repeat intervals. There are $6{n\choose j}2^j$ no-repeat intervals with $j$ prefix returns.
+::: {.proof #pf-ou-native-axis-repeat-extrema}
+To prove the formulas, start a block at $(a,b)$ and put $z=a\oplus b$. In order $RR,RS,SR,SS$, the new fine pairs are $(a,b),(a,z),(z,b),(z,a)$ and their coarse products are $z,b,a,b$. Thus exactly $RR$ repeats the coarse axis. The $n+1$ blocks use disjoint decisions, giving $H$ under uniform phase. When the first $n$ blocks are free of repeats, the last three children form precisely $I_i$. Immediately after its right endpoint the next prefix begins with a repeat somewhere in its first $n$ blocks or has $RR$ as its last block. The same holds across initial cells and across zero. Hence the $I_i$ are maximal no-repeat intervals and the gaps are the maximal repeat intervals. There are $6{n\choose j}2^j$ no-repeat intervals with $j$ prefix returns.
 
 The [cyclic interval argument](https://github.com/the-omega-institute/trureturing-experiments/blob/2ba228875a8b5ecd17f3e1a711a8d6dca0d2ef1b/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md) gives the following fixed-set calculation. For a union of disjoint maximal half-open intervals separated by positive gaps, its least possible mass is the sum of $(p-D)_+$ over their lengths $p$. Each interval gives the lower bound separately. For equality remove $\min(D,p)$ uniformly from each interval and distribute the same mass uniformly on the following gap. Starting at the first interval, cumulative excess over length stays in $[-D,0]$ and returns to zero at the end of every gap. Differences of its endpoint values give the errors on circular intervals. This yields both formulas by applying the construction to the repeat set and to its complement. The event has zero fine probability, so its probability difference is exactly its coarse probability.
 
@@ -33,10 +36,12 @@ $$
  L=0\quad\Longleftrightarrow\quad D\ge \frac{r^2}{6}F_n .
 $$
 The largest gap occurs at an initial-cell boundary, since all other factors multiplying $F_{n-t-1}$ are at most one.
+:::
 
 ## The scale of a bounded number of returns
 
-**Theorem 2.** Let $r\downarrow0$, $mr\to\lambda\in(0,\infty)$ and $D/r^k\to c\in(0,\infty)$ for a fixed integer $k\ge1$. Put $f=e^{-\lambda}$, $b=e^{-2\lambda}$ and $d_j=6c\,\mathbf 1_{\{j=k\}}$. Then $L\to0$, $U\to E$ and
+::: {.theorem #thm-ou-native-axis-full-record-resolution title="Integer-scale extremum of the two native-axis records" status="written-proof" proof="pf-ou-native-axis-full-record-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4796"}
+Let $r\downarrow0$, $mr\to\lambda\in(0,\infty)$ and $D/r^k\to c\in(0,\infty)$ for a fixed integer $k\ge1$. Put $f=e^{-\lambda}$, $b=e^{-2\lambda}$ and $d_j=6c\,\mathbf 1_{\{j=k\}}$. Then $L\to0$, $U\to E$ and
 $$
  E=1-\sum_{j=0}^k \frac{(2\lambda)^j}{j!}(b-d_j)_+,
  \qquad \lim W=
@@ -57,8 +62,10 @@ $$
  \sum_{j=0}^{k-2}\frac{(2x)^j}{j!}
  \big(e^{-2x}-6c\,\mathbf 1_{\{j=k-2\}}\big)_+\,dx .
 $$
+:::
 
-**Proof.** Indeed $L\le H\to0$. In the sum for $1-U$ every term above $k$ vanishes eventually, since lengths decrease with $j$ for $r<1/2$ and the length at $k+1$ is $o(D)$. For fixed $j\le k$ the length divided by $r^j$ tends to $b/6$ and $\binom nj r^j\to\lambda^j/j!$. This gives $E$.
+::: {.proof #pf-ou-native-axis-full-record-resolution}
+Indeed $L\le H\to0$. In the sum for $1-U$ every term above $k$ vanishes eventually, since lengths decrease with $j$ for $r<1/2$ and the length at $k+1$ is $o(D)$. For fixed $j\le k$ the length divided by $r^j$ tends to $b/6$ and $\binom nj r^j\to\lambda^j/j!$. This gives $E$.
 
 Indeed, the six boundary gaps contribute $O(r^2)$. The gaps with $w=rs$ have total length at most $nr^2rs/(1-rs)=O(r^2)$, by summing the prefix lengths at each depth. For $w=s^2$, all $j>k-2$ have $g(t,j,w)=O(r^{k+1})=o(D)$ uniformly. For each remaining $j$, on $0\le t<n$ with $x=tr$, one has
 $$
@@ -95,10 +102,12 @@ $$
  6\binom nk\min\{P_k-h,\,2^k(\ell-d)_+\}+o(1).
 $$
 Indeed the unmarked fine records with $k$ returns ending in $R$ have total mass $6\binom{n-1}{k-1}P_k=O(r)$, and all the marked records have mass $P_k-h$. Exceptional coarse mass changes the overlap by at most its own mass. For $j<k$ also use the fine mass bound $6\binom nj P_j$, taking the smaller bound at each level. These estimates converge to the stated sum of minima and prove the opposite bound on $W$. All constructions use the same measure for both clocks.
+:::
 
 ## The scale of the first repeat
 
-**Theorem 3.** Let $r\downarrow0$, $mr^2\to\lambda\in(0,\infty)$ and
+::: {.theorem #thm-ou-native-axis-first-repeat-lower title="Lower envelope for the first repeated native axis" status="written-proof" proof="pf-ou-native-axis-first-repeat-lower" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4797"}
+Let $r\downarrow0$, $mr^2\to\lambda\in(0,\infty)$ and
 $$
  \frac{r\log(1/D)}{\log(1/r)}\to a\in[0,\infty]
  \qquad(0<D\le1).
@@ -108,8 +117,10 @@ $$
  L\longrightarrow 1-\exp(-\min\{\lambda,a/2\}).
 $$
 The uniform repeat probability survives as a lower bound for every admissible law in the limit if $a\ge2\lambda$. For $a<2\lambda$ the smallest possible probability is strictly lower. This concerns the first repeat even when the entire record is too long for a direct interval count.
+:::
 
-**Proof.** Let $J$ be the first $RR$ block in an infinite uniform-phase preparation, so $\Pr(J=j)=(1-r^2)^{j-1}r^2$. For $J=j\le n+1$, the first-hit cylinder ends at block $j$ and has length $p=r^{B+2}s^{2(j-1)-B}/6$, where $B$ counts the earlier returns. These cylinders are disjoint. Their individual lower mass bounds sum to
+::: {.proof #pf-ou-native-axis-first-repeat-lower}
+Let $J$ be the first $RR$ block in an infinite uniform-phase preparation, so $\Pr(J=j)=(1-r^2)^{j-1}r^2$. For $J=j\le n+1$, the first-hit cylinder ends at block $j$ and has length $p=r^{B+2}s^{2(j-1)-B}/6$, where $B$ counts the earlier returns. These cylinders are disjoint. Their individual lower mass bounds sum to
 $$
  M=\mathbb E\left[\mathbf 1_{\{J\le n+1\}}(1-D/p)_+\right].
 $$
@@ -122,8 +133,10 @@ $$
  \quad\text{in probability}.
 $$
 The geometric tail gives $r^2J\Rightarrow Z$ with $Z$ exponential of mean one. Away from $2r^2J=a$ the factor $(1-D/p)_+$ tends in probability on the truncated event to the indicator of $2r^2J<a$. A fixed positive separation in the scaled logarithms makes the ratio tend to zero or infinity. For finite $a$ the limiting probability of a shrinking neighborhood of the boundary vanishes by continuity, including at $a=0$. For $a=\infty$ the scaled cylinder logarithm is bounded in probability on the truncated event, so the factor tends to one there. Since the factors are bounded and $(n+1)r^2\to\lambda$, $M\to\Pr(Z\le\lambda,\,2Z<a)$, with the second condition automatic at infinity. This proves the limit.
+:::
 
-**Theorem 4.** Under the scaling in Theorem 3 the upper endpoint has a different transition. Let $\theta=2r/(1+r)$ and put
+::: {.theorem #thm-ou-native-axis-first-repeat-upper title="Normal transition of the upper repeat envelope" status="written-proof" proof="pf-ou-native-axis-first-repeat-upper" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4798"}
+Under the scaling in Theorem 3 the upper endpoint has a different transition. Let $\theta=2r/(1+r)$ and put
 $$
  \mu=\log\frac{6}{1-r^2}-2n\log s+n\theta\log(s/r),
  \qquad \sigma=\sqrt{n\theta(1-\theta)}\log(s/r).
@@ -133,22 +146,28 @@ $$
  U\longrightarrow 1-e^{-\lambda}\Phi(z),
 $$
 where $\Phi$ is the standard normal distribution function with its endpoint values. In particular $U\to1$ for $a<2\lambda$, and $U\to1-e^{-\lambda}$ for $a>2\lambda$. At $a=2\lambda$ the first-order scale alone does not specify the upper endpoint.
+:::
 
-**Proof.** To prove this, condition the uniform phase on no repeat through all $n+1$ blocks. The number $B_0$ of returns in the first $n$ blocks has law $\operatorname{Bin}(n,\theta)$, because each block is independently conditioned to avoid $RR$. The interval containing the phase has length $(1-r^2)r^{B_0}s^{2n-B_0}/6$. Let $I$ be the logarithm of its reciprocal. It has mean $\mu$ and standard deviation $\sigma$. Weighting each interval by its conditional probability in the finite formula gives
+::: {.proof #pf-ou-native-axis-first-repeat-upper}
+To prove this, condition the uniform phase on no repeat through all $n+1$ blocks. The number $B_0$ of returns in the first $n$ blocks has law $\operatorname{Bin}(n,\theta)$, because each block is independently conditioned to avoid $RR$. The interval containing the phase has length $(1-r^2)r^{B_0}s^{2n-B_0}/6$. Let $I$ be the logarithm of its reciprocal. It has mean $\mu$ and standard deviation $\sigma$. Weighting each interval by its conditional probability in the finite formula gives
 $$
  1-U=(1-r^2)^{n+1}\mathbb E\big[(1-\exp(I-\log(1/D)))_+\big].
 $$
 Here $n\theta(1-\theta)\sim2\lambda/r\to\infty$. The centered Bernoulli summands divided by the count's standard deviation are uniformly bounded in absolute value by $1/\sqrt{n\theta(1-\theta)}$, so the Lindeberg condition holds. Hence $(I-\mu)/\sigma$ converges in law to the standard normal. For any $\eta>0$, putting $y=\log(1/D)$ bounds the expectation between $(1-e^{-\eta\sigma})\Pr(I\le y-\eta\sigma)$ and $\Pr(I<y)$. Since $\sigma\to\infty$, take limits and then let $\eta\downarrow0$. This gives $\Phi(z)$, also for infinite $z$ by tightness. Finally $r\mu/\log(1/r)\to2\lambda$ and $r\sigma/\log(1/r)\to0$, which imply the two off-boundary cases. At equality, choosing $D=\exp(-\mu-z\sigma)$ for any fixed real $z$ gives the same $a$ and different upper limits.
+:::
 
 ## The law of the first repeat across all horizons
 
-**Theorem 5.** One phase law can be used for every horizon. In the same scaling of $D$ with $r$, put $A=a/2$ and take $J=\infty$ if no repeat occurs. The possible weak limits of $r^2J$ on $[0,\infty]$ are exactly
+::: {.theorem #thm-ou-native-axis-first-repeat-laws title="All weak limits of the native first-repeat time" status="written-proof" proof="pf-ou-native-axis-first-repeat-laws" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4799"}
+One phase law can be used for every horizon. In the same scaling of $D$ with $r$, put $A=a/2$ and take $J=\infty$ if no repeat occurs. The possible weak limits of $r^2J$ on $[0,\infty]$ are exactly
 $$
  \mathbf 1_{\{0\le x<A\}}e^{-x}\,dx+e^{-A}\pi ,
 $$
 where $\pi$ is any probability law on $[A,\infty]$. At $A=\infty$ the second term vanishes. Thus the early distribution is determined and the remaining mass can be delayed, concentrated at the threshold or dispersed.
+:::
 
-**Proof.** For $0<t<A$, choose $n+1=\lfloor t/r^2\rfloor$. Both bounds for $\Pr_\nu(r^2J\le t)$ converge to $1-e^{-t}$. At every continuity point of a weak limit below $A$ this fixes its distribution, and right continuity gives the formula throughout $[0,A)$. The remaining mass is $e^{-A}$. When $A=\infty$ uniform phase realizes the only limit.
+::: {.proof #pf-ou-native-axis-first-repeat-laws}
+For $0<t<A$, choose $n+1=\lfloor t/r^2\rfloor$. Both bounds for $\Pr_\nu(r^2J\le t)$ converge to $1-e^{-t}$. At every continuity point of a weak limit below $A$ this fixes its distribution, and right continuity gives the formula throughout $[0,A)$. The remaining mass is $e^{-A}$. When $A=\infty$ uniform phase realizes the only limit.
 
 For finite $A$ put $b_r=r\log(1/D)/\log(1/r)$, $\epsilon_r=(\log(1/r))^{-1/2}$ and $N=\lceil (b_r/2+\epsilon_r)/r^2\rceil$. Then $Nr^2\to A$. Keep the mass of every prefix of $N$ blocks unchanged. On the event of no repeat in these blocks the return count $B$ is $\operatorname{Bin}(N,2r/(1+r))$. The prefix length $p=r^B s^{2N-B}/6$ satisfies $r\log(1/p)/\log(1/r)\ge rB$. The mean of $rB$ is at least $b_r+2\epsilon_r-O(r)$ and its variance is $O(r)$. Hence the conditional probability of $p>D$ tends to zero by Chebyshev's inequality.
 
@@ -159,6 +178,7 @@ $$
 for finite $Y$. Use switches until that block and then $RR$, distributing the mass uniformly in the resulting interval. For $Y=\infty$ use the same rule with $Y$ replaced by $1/r$. Leave the remaining prefixes uniform. This is a single absolutely continuous phase law. At every prefix boundary cumulative excess is zero. Inside a modified prefix its absolute value is at most the prefix length, so the entire range is contained in $[-D/2,D/2]$. This gives the required discrepancy also for intervals across different prefixes.
 
 The unmodified mass with a repeat through $N$ gives the exponential law restricted to $[0,A)$ in the limit, by the geometric tail and $Nr^2\to A$. The survivor mass tends to $e^{-A}$ and its unmodified part tends to zero. For every finite $Y\ge A$ the prescribed scaled time converges to $Y$ and for $Y=\infty$ it diverges. Testing against bounded continuous functions and applying dominated convergence proves the sufficiency claim.
+:::
 
 For the inclusive prime-2 phase sample, use the [frozen classical RH input and interval estimate](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-native-axis-ticks) with analytic multiplicity. Taking $D=C/\log T$ in the first-repeat result, if $r_T\log\log T/\log(1/r_T)\to a$ and $m_T r_T^2\to\lambda>0$, the empirical repeat probability has lower limit at least $1-\exp(-\min\{\lambda,a/2\})$. The lower bound also applies to the empirical full-record distance. If $a>2\lambda$, the empirical repeat probability converges to $1-e^{-\lambda}$ by the two endpoint bounds. For $a=\infty$ the entire scaled first-repeat law converges to the exponential law of mean one. The attaining laws in the extremal calculations are abstract phase laws.
 
@@ -168,7 +188,8 @@ The endpoints alone determine the repeat event. Keep the [native addresses and s
 
 Let $Q$ be the known unit starting spinor, $Q_t$ the spinor at tick $t$, and $G=\{0,i,j,k\}$ the projective coordinate group with identity $0$. The endpoint label $X_t\in G$ satisfies $X_0=0$ and $X_t=X_{t-1}\oplus C_t$ for the coarse clock. For the fine clock replace $C_t$ by $A_t$. Since each nonidentity element has order two, a repeated increment at tick $t\ge2$ is exactly $X_t=X_{t-2}$. Every coarse endpoint path with successive distinct labels is possible. The first increment has two possible initial ordered pairs. From any current pair the block table allows each of the three next increments, and all chosen finite words have positive phase length for $0<r<1$.
 
-**Theorem 6.** Choose a unit imaginary pole $p$ and set $v=Qp\bar Q$. The endpoint Hopf vectors $v_g$ for $g\in G$ are $v$ and its three images under changing the signs of two coordinates. At tick $t$ the observer receives only
+::: {.theorem #thm-ou-native-axis-hopf-scalar-repeat title="Sharp scalar Hopf readout thresholds for the first repeat" status="written-proof" proof="pf-ou-native-axis-hopf-scalar-repeat" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 6" request="https://github.com/the-omega-institute/trureturing-requests/issues/4800"}
+Choose a unit imaginary pole $p$ and set $v=Qp\bar Q$. The endpoint Hopf vectors $v_g$ for $g\in G$ are $v$ and its three images under changing the signs of two coordinates. At tick $t$ the observer receives only
 $$
  y_t=w_t\cdot v_{X_t}+e_t,\qquad |e_t|\le\eta,\qquad \|w_t\|=1.
 $$
@@ -181,8 +202,10 @@ $$
  \end{array}
 $$
 For $m\ge3$ the sufficient designs recover the entire unsigned record at either speed. The same necessary conditions apply to detecting the first repeat alone.
+:::
 
-**Proof.** At $m=2$ the event is $X_2=0$. With $v=w_2=(i+j+k)/\sqrt3$, the scalar is $1$ there and $-1/3$ at the other three endpoints. The threshold $1/3$ separates the two cases when $\eta<2/3$. For necessity suppose $\eta\ge2/3$. Of the three possible first endpoints, two distinct ones $a,b$ have scalar distance at most $1$, since their readings lie in $[-1,1]$. Give the midpoint of those two readings as the first report. It is admissible for both and fixes $w_2$ even in an adaptive strategy. Write $\alpha_i,\alpha_j,\alpha_k$ for the products of corresponding components of $v,w_2$. The three differences from the reading at endpoint $0$ are twice the three pair sums of these products. Their absolute pair sums total at most $2\sum|\alpha_g|\le2$ by the triangle and Cauchy–Schwarz inequalities. Thus some nonzero endpoint $c$ has scalar distance at most $4/3$ from endpoint $0$. Choose $x\in\{a,b\}$ with $x\ne c$. The paths $(0,x,0)$ and $(0,x,c)$ are legal and share the chosen first report. Their second readings also admit a common midpoint report. Exactly the first path repeats.
+::: {.proof #pf-ou-native-axis-hopf-scalar-repeat}
+At $m=2$ the event is $X_2=0$. With $v=w_2=(i+j+k)/\sqrt3$, the scalar is $1$ there and $-1/3$ at the other three endpoints. The threshold $1/3$ separates the two cases when $\eta<2/3$. For necessity suppose $\eta\ge2/3$. Of the three possible first endpoints, two distinct ones $a,b$ have scalar distance at most $1$, since their readings lie in $[-1,1]$. Give the midpoint of those two readings as the first report. It is admissible for both and fixes $w_2$ even in an adaptive strategy. Write $\alpha_i,\alpha_j,\alpha_k$ for the products of corresponding components of $v,w_2$. The three differences from the reading at endpoint $0$ are twice the three pair sums of these products. Their absolute pair sums total at most $2\sum|\alpha_g|\le2$ by the triangle and Cauchy–Schwarz inequalities. Thus some nonzero endpoint $c$ has scalar distance at most $4/3$ from endpoint $0$. Choose $x\in\{a,b\}$ with $x\ne c$. The paths $(0,x,0)$ and $(0,x,c)$ are legal and share the chosen first report. Their second readings also admit a common midpoint report. Exactly the first path repeats.
 
 For a fixed schedule and $m\ge3$, take $v=w_t=(\sqrt2\,i+j)/\sqrt3$ at every tick. The four values are $1,1/3,-1/3,-1$. Nearest-value decoding works strictly below $1/3$. For necessity, the four scalars at tick three lie in $[-1,1]$, so two of them, for distinct endpoints $x,y$, are at distance at most $2/3$. Name a nonzero one $x$. Choose $u\notin\{0,x,y\}$, which is possible among the four labels. The two paths
 $$
@@ -195,5 +218,6 @@ $$
  (0,x,u,x),\qquad (0,y,u,x)
 $$
 have identical endpoints from tick two onward. Their subsequent reports, hence all adaptive choices, can be identical. The first path repeats at tick three and the second does not. They can use a common continuation without further repeats. This proves the strict upper threshold.
+:::
 
 The constructions are pointwise. Below the indicated thresholds the earlier repeat probabilities and limiting laws therefore hold for these noisy readings with no additional phase error. The impossibility examples also transfer to a finite phase sample for a decision by tick three if $0<r\le1/2$ and its discrepancy is strictly below $r^2s^2/6$. Indeed, all the three-tick witnesses have distinct first and second increments. Choose the initial pair whose all-switch continuation gives those first two increments. From the pair after the initial $SS$, choose among $SS,SR,RR$. This realizes every third increment, using zero, one or two returns. The corresponding interval lengths are at least $r^2s^2/6$, so each contains a sample. The two-tick examples use $SS$ and $RR$. Choose the initial orientation so that the alternative has block $SS$. Both words are present for discrepancy strictly below $r^2/6$. For the inclusive prime-2 sample these conditions hold eventually when $r_T\downarrow0$ and $r_T^2\log T\to\infty$. These finite-sample obstructions concern decisions by the specified tick. Later reports can give further information if a decoder knows the exact sampled support.

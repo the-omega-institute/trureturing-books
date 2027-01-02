@@ -10,16 +10,19 @@
 
 ## 精确有限界
 
-**定理 1。** 在每个初始格中取所有由 $RS,SR,SS$ 组成、长度为 $n$ 块的前缀。在每个前缀内取相对长度 $1-r^2$ 的末段。将这些末段按圆周顺序记为 $I_i$，长度为 $l_i$，到下一段的间隙长为 $g_i$，包括跨越零点的间隙。记 $x_+=\max(x,0)$。则
+::: {.theorem #thm-ou-native-axis-repeat-extrema title="共同原生轴相位的有限重复极值" status="written-proof" proof="pf-ou-native-axis-repeat-extrema" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4795"}
+在每个初始格中取所有由 $RS,SR,SS$ 组成、长度为 $n$ 块的前缀。在每个前缀内取相对长度 $1-r^2$ 的末段。将这些末段按圆周顺序记为 $I_i$，长度为 $l_i$，到下一段的间隙长为 $g_i$，包括跨越零点的间隙。记 $x_+=\max(x,0)$。则
 $$
  L=\sum_i(g_i-D)_+,\qquad
  U=1-\sum_i(l_i-D)_+
  =1-6\sum_{j=0}^n {n\choose j}2^j
  \left(\frac{(1-r^2)r^j s^{2n-j}}6-D\right)_+ .
 $$
-两个端点都由绝对连续相位律达到。任一允许的 $\nu$ 下，重复概率介于 $L,U$ 之间且不超过 $V_m^\nu$，所以 $W\ge U$。
+两个端点都由绝对连续相位律达到。任一允许的 $\nu$ 下，重复概率介于 $L,U$ 之间且不超过 $V_m^\nu$，所以 $W\ge U$。 使重复概率能够为零的最小差异度预算为 $r^2\sum_{i=0}^n(rs)^i/6$。
+:::
 
-**证明。** 从轴对 $(a,b)$ 开始一块，令 $z=a\oplus b$。依次取 $RR,RS,SR,SS$ 时，新轴对为 $(a,b),(a,z),(z,b),(z,a)$，乘积为 $z,b,a,b$。因此只有 $RR$ 使粗轴重复。均匀相位下 $n+1$ 块使用互不重叠的独立决策，给出 $H$。若前 $n$ 块均无重复，末块后三个子格正好合成 $I_i$。右端点之后的前缀要么已有重复，要么以末块 $RR$ 开始。跨初始格及跨零点时同理。因此 $I_i$ 是最大无重复区间，间隙正是最大重复区间。前缀中有 $j$ 次回返的无重复区间共 $6{n\choose j}2^j$ 个。
+::: {.proof #pf-ou-native-axis-repeat-extrema}
+从轴对 $(a,b)$ 开始一块，令 $z=a\oplus b$。依次取 $RR,RS,SR,SS$ 时，新轴对为 $(a,b),(a,z),(z,b),(z,a)$，乘积为 $z,b,a,b$。因此只有 $RR$ 使粗轴重复。均匀相位下 $n+1$ 块使用互不重叠的独立决策，给出 $H$。若前 $n$ 块均无重复，末块后三个子格正好合成 $I_i$。右端点之后的前缀要么已有重复，要么以末块 $RR$ 开始。跨初始格及跨零点时同理。因此 $I_i$ 是最大无重复区间，间隙正是最大重复区间。前缀中有 $j$ 次回返的无重复区间共 $6{n\choose j}2^j$ 个。
 
 沿用[圆周区间的质量估计](https://github.com/the-omega-institute/trureturing-experiments/blob/2ba228875a8b5ecd17f3e1a711a8d6dca0d2ef1b/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)。对于由正间隙隔开的最大半开区间之并，最小质量为各段长度 $p$ 对应的 $(p-D)_+$ 之和。下界来自逐段估计。为取等，从每段均匀移走 $\min(D,p)$，均匀补入紧接着的间隙。从第一段开始，累积质量与长度之差始终在 $[-D,0]$ 内，每个间隙结束时回到零。任一圆周区间的误差就是两端累积差之差。分别对重复集与其补集应用此构造，得到两个公式。细记录中这一事件概率为零，故两条记录的事件概率差就是粗记录的重复概率。
 
@@ -33,10 +36,12 @@ $$
  L=0\quad\Longleftrightarrow\quad D\ge \frac{r^2}{6}F_n .
 $$
 最大间隙出现在初始格边界，因为其他间隙中乘在 $F_{n-t-1}$ 前的各因子都至多为一。
+:::
 
 ## 回返次数有界的尺度
 
-**定理 2。** 设 $r\downarrow0$、$mr\to\lambda\in(0,\infty)$、$D/r^k\to c\in(0,\infty)$，其中 $k\ge1$ 为固定整数。令 $f=e^{-\lambda}$、$b=e^{-2\lambda}$、$d_j=6c\,\mathbf 1_{\{j=k\}}$。则 $L\to0$、$U\to E$，且
+::: {.theorem #thm-ou-native-axis-full-record-resolution title="一次与两次原生轴记录的整数尺度极值" status="written-proof" proof="pf-ou-native-axis-full-record-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4796"}
+设 $r\downarrow0$、$mr\to\lambda\in(0,\infty)$、$D/r^k\to c\in(0,\infty)$，其中 $k\ge1$ 为固定整数。令 $f=e^{-\lambda}$、$b=e^{-2\lambda}$、$d_j=6c\,\mathbf 1_{\{j=k\}}$。则 $L\to0$、$U\to E$，且
 $$
  E=1-\sum_{j=0}^k \frac{(2\lambda)^j}{j!}(b-d_j)_+,
  \qquad \lim W=
@@ -57,8 +62,10 @@ $$
  \sum_{j=0}^{k-2}\frac{(2x)^j}{j!}
  \big(e^{-2x}-6c\,\mathbf 1_{\{j=k-2\}}\big)_+\,dx .
 $$
+:::
 
-**证明。** 由 $L\le H\to0$ 得第一项。在 $1-U$ 的和中，$r<1/2$ 时长度随 $j$ 递减，且第 $k+1$ 层长度为 $o(D)$，故超过 $k$ 的各项最终都为零。固定 $j\le k$ 时，长度除以 $r^j$ 趋于 $b/6$，且 $\binom nj r^j\to\lambda^j/j!$。这给出 $E$。
+::: {.proof #pf-ou-native-axis-full-record-resolution}
+由 $L\le H\to0$ 得第一项。在 $1-U$ 的和中，$r<1/2$ 时长度随 $j$ 递减，且第 $k+1$ 层长度为 $o(D)$，故超过 $k$ 的各项最终都为零。固定 $j\le k$ 时，长度除以 $r^j$ 趋于 $b/6$，且 $\binom nj r^j\to\lambda^j/j!$。这给出 $E$。
 
 六个边界间隙的贡献为 $O(r^2)$。对每个深度求前缀长度之和，可知 $w=rs$ 的间隙总长至多 $nr^2rs/(1-rs)=O(r^2)$。对 $w=s^2$，若 $j>k-2$，则一致有 $g(t,j,w)=O(r^{k+1})=o(D)$。对其余每个 $j$，在 $0\le t<n$ 上令 $x=tr$，一致有
 $$
@@ -95,10 +102,12 @@ $$
  6\binom nk\min\{P_k-h,\,2^k(\ell-d)_+\}+o(1).
 $$
 这是因为第 $k$ 层以 $R$ 结束的未标记细记录总质量为 $6\binom{n-1}{k-1}P_k=O(r)$，其余标记记录各有质量 $P_k-h$。例外粗质量对重叠的改变量至多为其自身质量。对 $j<k$ 还可用细质量 $6\binom njP_j$ 作上界，逐层取较小值。这些估计收敛到前述逐层最小值之和，证明 $W$ 的反向界。两条时钟读数一直使用同一个相位律。
+:::
 
 ## 首次重复的尺度
 
-**定理 3。** 设 $r\downarrow0$、$mr^2\to\lambda\in(0,\infty)$，并且
+::: {.theorem #thm-ou-native-axis-first-repeat-lower title="首次原生轴重复的下端点" status="written-proof" proof="pf-ou-native-axis-first-repeat-lower" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4797"}
+设 $r\downarrow0$、$mr^2\to\lambda\in(0,\infty)$，并且
 $$
  \frac{r\log(1/D)}{\log(1/r)}\to a\in[0,\infty]
  \qquad(0<D\le1).
@@ -108,8 +117,10 @@ $$
  L\longrightarrow 1-\exp(-\min\{\lambda,a/2\}).
 $$
 若 $a\ge2\lambda$，均匀相位的重复概率成为所有允许相位律的极限下界。若 $a<2\lambda$，最小可能概率严格较低。即使整条记录太长而无法逐格转移，也可以比较这一首次重复事件。
+:::
 
-**证明。** 在均匀相位下无限细分，记首次 $RR$ 的块号为 $J$，故 $\Pr(J=j)=(1-r^2)^{j-1}r^2$。当 $J=j\le n+1$ 时，首次命中区间结束于第 $j$ 块，其长度为 $p=r^{B+2}s^{2(j-1)-B}/6$，其中 $B$ 是之前的回返数。这些区间互不相交，逐区间的质量下界之和为
+::: {.proof #pf-ou-native-axis-first-repeat-lower}
+在均匀相位下无限细分，记首次 $RR$ 的块号为 $J$，故 $\Pr(J=j)=(1-r^2)^{j-1}r^2$。当 $J=j\le n+1$ 时，首次命中区间结束于第 $j$ 块，其长度为 $p=r^{B+2}s^{2(j-1)-B}/6$，其中 $B$ 是之前的回返数。这些区间互不相交，逐区间的质量下界之和为
 $$
  M=\mathbb E\left[\mathbf 1_{\{J\le n+1\}}(1-D/p)_+\right].
 $$
@@ -122,8 +133,10 @@ $$
  \quad\text{依概率}.
 $$
 几何分布的尾部给出 $r^2J\Rightarrow Z$，其中 $Z$ 是均值一的指数变量。在截断事件上，远离 $2r^2J=a$ 时，$(1-D/p)_+$ 依概率趋近于 $2r^2J<a$ 的指示函数。因为缩放对数有固定正间隔，$D/p$ 就趋于零或无穷。对有限 $a$，极限律连续，边界缩小邻域的极限概率为零，包含 $a=0$。若 $a=\infty$，截断事件上的区间缩放对数依概率有界，该因子依概率趋于一。因子一致有界且 $(n+1)r^2\to\lambda$，故 $M\to\Pr(Z\le\lambda,\,2Z<a)$，$a=\infty$ 时第二项自动满足。由此得到极限。
+:::
 
-**定理 4。** 在定理 3 的尺度下，上端点有另一种过渡。令 $\theta=2r/(1+r)$，并记
+::: {.theorem #thm-ou-native-axis-first-repeat-upper title="重复概率上端点的正态过渡" status="written-proof" proof="pf-ou-native-axis-first-repeat-upper" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 4" request="https://github.com/the-omega-institute/trureturing-requests/issues/4798"}
+在定理 3 的尺度下，上端点有另一种过渡。令 $\theta=2r/(1+r)$，并记
 $$
  \mu=\log\frac{6}{1-r^2}-2n\log s+n\theta\log(s/r),
  \qquad \sigma=\sqrt{n\theta(1-\theta)}\log(s/r).
@@ -133,22 +146,28 @@ $$
  U\longrightarrow 1-e^{-\lambda}\Phi(z),
 $$
 其中 $\Phi$ 为标准正态分布函数，包含两端点值。特别地，$a<2\lambda$ 时 $U\to1$，$a>2\lambda$ 时 $U\to1-e^{-\lambda}$。在 $a=2\lambda$ 处，仅凭一阶尺度无法确定上端点。
+:::
 
-**证明。** 在均匀相位下以全部 $n+1$ 块均无重复为条件。前 $n$ 块的回返数 $B_0$ 服从 $\operatorname{Bin}(n,\theta)$，因为各块独立地以排除 $RR$ 为条件。相位所在区间的长度为 $(1-r^2)r^{B_0}s^{2n-B_0}/6$。记其倒数的对数为 $I$，均值为 $\mu$，标准差为 $\sigma$。在有限公式中按各区间条件概率加权，得到
+::: {.proof #pf-ou-native-axis-first-repeat-upper}
+在均匀相位下以全部 $n+1$ 块均无重复为条件。前 $n$ 块的回返数 $B_0$ 服从 $\operatorname{Bin}(n,\theta)$，因为各块独立地以排除 $RR$ 为条件。相位所在区间的长度为 $(1-r^2)r^{B_0}s^{2n-B_0}/6$。记其倒数的对数为 $I$，均值为 $\mu$，标准差为 $\sigma$。在有限公式中按各区间条件概率加权，得到
 $$
  1-U=(1-r^2)^{n+1}\mathbb E\big[(1-\exp(I-\log(1/D)))_+\big].
 $$
 此处 $n\theta(1-\theta)\sim2\lambda/r\to\infty$。各中心化伯努利项除以计数的标准差后，绝对值一致不超过 $1/\sqrt{n\theta(1-\theta)}$，故满足 Lindeberg 条件。于是 $(I-\mu)/\sigma$ 依分布收敛到标准正态。对任意 $\eta>0$，置 $y=\log(1/D)$，上述期望介于 $(1-e^{-\eta\sigma})\Pr(I\le y-\eta\sigma)$ 与 $\Pr(I<y)$ 之间。由于 $\sigma\to\infty$，先取极限再令 $\eta\downarrow0$，得到 $\Phi(z)$。$z$ 为无穷时由紧性得到同一结论。最后 $r\mu/\log(1/r)\to2\lambda$ 且 $r\sigma/\log(1/r)\to0$，从而得到边界两侧的结论。在等号情形，对任意固定实数 $z$ 取 $D=\exp(-\mu-z\sigma)$，所得 $a$ 相同，上端点极限随 $z$ 改变。
+:::
 
 ## 所有观测时长共用的首次重复分布
 
-**定理 5。** 可以让所有观测时长共用一个相位律。沿用 $D$ 随 $r$ 的尺度，记 $A=a/2$，若从未重复则取 $J=\infty$。在 $[0,\infty]$ 上，$r^2J$ 的所有可能弱极限恰为
+::: {.theorem #thm-ou-native-axis-first-repeat-laws title="原生轴首次重复时间的全部弱极限" status="written-proof" proof="pf-ou-native-axis-first-repeat-laws" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 5" request="https://github.com/the-omega-institute/trureturing-requests/issues/4799"}
+可以让所有观测时长共用一个相位律。沿用 $D$ 随 $r$ 的尺度，记 $A=a/2$，若从未重复则取 $J=\infty$。在 $[0,\infty]$ 上，$r^2J$ 的所有可能弱极限恰为
 $$
  \mathbf 1_{\{0\le x<A\}}e^{-x}\,dx+e^{-A}\pi ,
 $$
 其中 $\pi$ 是 $[A,\infty]$ 上任意概率律。当 $A=\infty$ 时第二项消失。早期分布由差异度确定，剩余质量可以延迟出现、集中在阈值或分散到不同时间。
+:::
 
-**证明。** 对 $0<t<A$，取 $n+1=\lfloor t/r^2\rfloor$。$\Pr_\nu(r^2J\le t)$ 的两个端点都趋于 $1-e^{-t}$。这确定了任意弱极限在 $A$ 以下各连续点的分布值，右连续性给出整个 $[0,A)$ 的公式。剩余质量为 $e^{-A}$。当 $A=\infty$ 时，均匀相位实现唯一极限。
+::: {.proof #pf-ou-native-axis-first-repeat-laws}
+对 $0<t<A$，取 $n+1=\lfloor t/r^2\rfloor$。$\Pr_\nu(r^2J\le t)$ 的两个端点都趋于 $1-e^{-t}$。这确定了任意弱极限在 $A$ 以下各连续点的分布值，右连续性给出整个 $[0,A)$ 的公式。剩余质量为 $e^{-A}$。当 $A=\infty$ 时，均匀相位实现唯一极限。
 
 对有限 $A$，令 $b_r=r\log(1/D)/\log(1/r)$、$\epsilon_r=(\log(1/r))^{-1/2}$，取 $N=\lceil (b_r/2+\epsilon_r)/r^2\rceil$。则 $Nr^2\to A$。保持每个 $N$ 块前缀的质量。在这些块都无重复的条件下，回返数 $B$ 服从 $\operatorname{Bin}(N,2r/(1+r))$。前缀长度 $p=r^B s^{2N-B}/6$ 满足 $r\log(1/p)/\log(1/r)\ge rB$。$rB$ 的均值至少为 $b_r+2\epsilon_r-O(r)$，方差为 $O(r)$。由切比雪夫不等式，$p>D$ 的条件概率趋于零。
 
@@ -159,6 +178,7 @@ $$
 块。此前一直切换，该块取 $RR$，在所得区间内均匀分配质量。若 $Y=\infty$，用 $1/r$ 代替 $Y$ 执行同一规则。其余前缀保持均匀。这给出一个绝对连续相位律。每个前缀边界的累积质量差都是零。在改变过的前缀内，其绝对值至多为前缀长度，故整体值域在 $[-D/2,D/2]$ 中，跨不同前缀的区间也满足所需差异度。
 
 截至第 $N$ 块已有重复的质量保持不变。由几何尾概率及 $Nr^2\to A$，这一部分在极限中给出限制在 $[0,A)$ 上的指数律。无重复质量趋于 $e^{-A}$，其中未改变的部分趋于零。对每个有限 $Y\ge A$，指定的缩放时间趋于 $Y$，对 $Y=\infty$ 则发散。用有界连续函数检验并应用支配收敛定理，即得充分性。
+:::
 
 对于按解析重数计入的素数 2 相位样本，使用[冻结经典 RH 与圆周区间估计](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-native-axis-ticks)。在首次重复结论中代入 $D=C/\log T$。若 $r_T\log\log T/\log(1/r_T)\to a$ 且 $m_T r_T^2\to\lambda>0$，经验重复概率的下极限至少为 $1-\exp(-\min\{\lambda,a/2\})$，经验完整记录距离同样满足该下界。若 $a>2\lambda$，由两个端点界可知经验重复概率收敛到 $1-e^{-\lambda}$。 若 $a=\infty$，整个缩放首次重复时间律收敛到均值一的指数律。极值构造中的取等对象是满足区间差异度约束的抽象相位律。
 
@@ -168,7 +188,8 @@ $$
 
 令 $Q$ 为已知的初始单位旋子，$Q_t$ 为第 $t$ 拍的旋子，$G=\{0,i,j,k\}$ 为单位元记作 $0$ 的射影坐标群。粗时钟的端点标签 $X_t\in G$ 满足 $X_0=0$、$X_t=X_{t-1}\oplus C_t$。细时钟把 $C_t$ 换成 $A_t$。每个非单位元的阶都是二，故第 $t\ge2$ 拍重复增量当且仅当 $X_t=X_{t-2}$。相邻标签互异的任意粗端点路径都可能出现。第一个增量有两个初始有序轴对可选。从任一当前轴对，块表允许三种下一增量。$0<r<1$ 时选定的每个有限词都有正相位长度。
 
-**定理 6。** 允许选择单位虚轴 $p$ 作极点，令 $v=Qp\bar Q$。$g\in G$ 对应的端点霍普夫向量 $v_g$ 为 $v$ 及其三个翻转两坐标符号的像。第 $t$ 拍观测者只收到
+::: {.theorem #thm-ou-native-axis-hopf-scalar-repeat title="首次重复的霍普夫标量读数锐阈值" status="written-proof" proof="pf-ou-native-axis-hopf-scalar-repeat" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 6" request="https://github.com/the-omega-institute/trureturing-requests/issues/4800"}
+允许选择单位虚轴 $p$ 作极点，令 $v=Qp\bar Q$。$g\in G$ 对应的端点霍普夫向量 $v_g$ 为 $v$ 及其三个翻转两坐标符号的像。第 $t$ 拍观测者只收到
 $$
  y_t=w_t\cdot v_{X_t}+e_t,\qquad |e_t|\le\eta,\qquad \|w_t\|=1.
 $$
@@ -181,8 +202,10 @@ $$
  \end{array}
 $$
 $m\ge3$ 时，充分性构造在两个时钟上都能恢复整个无符号记录。即使只求首次重复时间，也有相同的必要条件。
+:::
 
-**证明。** $m=2$ 时，事件为 $X_2=0$。取 $v=w_2=(i+j+k)/\sqrt3$，该端点的标量为 $1$，其余三个为 $-1/3$。当 $\eta<2/3$，阈值 $1/3$ 可分两类。为证必要性，设 $\eta\ge2/3$。第一拍的三个可能端点的标量在 $[-1,1]$ 内，故其中两个不同端点 $a,b$ 的标量距离至多为 $1$。取这两个读数的中点作为第一份报告。它对两者都合法，即使采用自适应策略也已确定 $w_2$。记 $\alpha_i,\alpha_j,\alpha_k$ 为 $v,w_2$ 对应坐标的乘积。其余三个端点的读数与端点 $0$ 的读数之差，是这些乘积的两两和的两倍。由三角不等式和柯西–施瓦茨不等式，两两和的绝对值之和至多为 $2\sum|\alpha_g|\le2$。因此某个非零端点 $c$ 与端点 $0$ 的标量距离至多为 $4/3$。取 $x\in\{a,b\}$ 且 $x\ne c$。路径 $(0,x,0)$ 和 $(0,x,c)$ 均合法，能给出已选的第一份报告。第二拍也可给出共同中点报告。只有第一条路径发生重复。
+::: {.proof #pf-ou-native-axis-hopf-scalar-repeat}
+$m=2$ 时，事件为 $X_2=0$。取 $v=w_2=(i+j+k)/\sqrt3$，该端点的标量为 $1$，其余三个为 $-1/3$。当 $\eta<2/3$，阈值 $1/3$ 可分两类。为证必要性，设 $\eta\ge2/3$。第一拍的三个可能端点的标量在 $[-1,1]$ 内，故其中两个不同端点 $a,b$ 的标量距离至多为 $1$。取这两个读数的中点作为第一份报告。它对两者都合法，即使采用自适应策略也已确定 $w_2$。记 $\alpha_i,\alpha_j,\alpha_k$ 为 $v,w_2$ 对应坐标的乘积。其余三个端点的读数与端点 $0$ 的读数之差，是这些乘积的两两和的两倍。由三角不等式和柯西–施瓦茨不等式，两两和的绝对值之和至多为 $2\sum|\alpha_g|\le2$。因此某个非零端点 $c$ 与端点 $0$ 的标量距离至多为 $4/3$。取 $x\in\{a,b\}$ 且 $x\ne c$。路径 $(0,x,0)$ 和 $(0,x,c)$ 均合法，能给出已选的第一份报告。第二拍也可给出共同中点报告。只有第一条路径发生重复。
 
 固定方向且 $m\ge3$ 时，每拍取 $v=w_t=(\sqrt2\,i+j)/\sqrt3$。四个值为 $1,1/3,-1/3,-1$。$\eta$ 严格小于 $1/3$ 时选最近值即可。为证必要性，第三拍的四个标量位于 $[-1,1]$，故有两个不同端点 $x,y$ 的距离至多 $2/3$。取其中非零者为 $x$，再取 $u\notin\{0,x,y\}$，四个标签中总能选到。两条路径
 $$
@@ -195,5 +218,6 @@ $$
  (0,x,u,x),\qquad (0,y,u,x)
 $$
 从第二拍起有相同端点。它们之后可给相同的报告，因而自适应选择也相同。第一条在第三拍重复，第二条不重复。它们可以共用后续路径而不再重复。这就证明严格的上限。
+:::
 
 这些构造逐条路径成立。低于相应门槛，上述重复概率和极限律直接适用于带噪标量读数，无须增加相位误差。若 $0<r\le1/2$ 且有限相位样本的区间差异度严格小于 $r^2s^2/6$，三拍决策的不可行例也可转移到该样本。事实上，各三拍反例的第一、第二增量不同。选择使全切换延续给出这两个增量的初始轴对。在初始 $SS$ 之后的轴对上续以 $SS,SR,RR$ 之一，即实现任意第三增量，分别使用零次、一次或两次回返。区间长至少为 $r^2s^2/6$，因此各反例区间都含样本。两拍反例使用 $SS$ 和 $RR$，选择使备选端点对应 $SS$ 的初始朝向。当差异度严格小于 $r^2/6$ 时两词都出现。对于计解析重数的素数 2 相位样本，若 $r_T\downarrow0$ 且 $r_T^2\log T\to\infty$，这些条件最终成立。这些有限样本反例适用于在指定拍数时作出的决定。若解码者知道实际样本的精确支撑，之后的报告可能给出更多信息。
