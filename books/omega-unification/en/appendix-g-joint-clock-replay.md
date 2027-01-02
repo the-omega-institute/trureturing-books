@@ -12,7 +12,7 @@ Count the denominator primes using the reduced positive rational scalar of each 
 
 ## Joint replay at critical discrepancy
 
-::: {.theorem #thm-ou-joint-clock-critical title="Joint replay under critical phase discrepancy" status="written-proof" proof="pf-ou-joint-clock-critical" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-joint-clock-critical title="Joint replay under critical phase discrepancy" status="written-proof" proof="pf-ou-joint-clock-critical" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4832"}
 
 Put $n=m-2$, $p\ge2$, $k=p-1$. Assume $r\to0$, $nr\to\lambda\in(0,\infty)$ and $D/r^k\to\rho\in[0,\infty)$. The sharp lower guarantee is
 
@@ -62,7 +62,7 @@ Fix one list, now eventually included. It receives zero deposited mass. Below $k
 
 ## The resolution needed to transfer the uniform limit
 
-::: {.theorem #thm-ou-joint-clock-resolution title="Sharp phase resolution for joint clock replay" status="written-proof" proof="pf-ou-joint-clock-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2"}
+::: {.theorem #thm-ou-joint-clock-resolution title="Sharp phase resolution for joint clock replay" status="written-proof" proof="pf-ou-joint-clock-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4833"}
 
 Let $n=m-2$, $L=2m-2$, $k=p-1$ and $p\ge2$. Assume $r\to0$ and $nr\to\lambda\in(0,\infty)$. Put
 
@@ -110,7 +110,7 @@ The extra power of $r$ comes from the extra fine return that can be hidden after
 
 ## One denominator prime
 
-::: {.theorem #thm-ou-joint-clock-one-prime title="One-prime obstruction for joint clock replay" status="written-proof" proof="pf-ou-joint-clock-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3"}
+::: {.theorem #thm-ou-joint-clock-one-prime title="One-prime obstruction for joint clock replay" status="written-proof" proof="pf-ou-joint-clock-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4834"}
 
 For a fixed one-prime list let $b$ be its largest reduced denominator valuation. If $m\ge2b+2$, the joint success probability satisfies
 

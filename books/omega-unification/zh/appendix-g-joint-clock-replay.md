@@ -12,7 +12,7 @@
 
 ## 临界差异度下的联合回放率
 
-::: {.theorem #thm-ou-joint-clock-critical title="临界相位差异度下的联合回放" status="written-proof" proof="pf-ou-joint-clock-critical" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-joint-clock-critical title="临界相位差异度下的联合回放" status="written-proof" proof="pf-ou-joint-clock-critical" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4832"}
 
 置 $n=m-2$，取 $p\ge2$ 和 $k=p-1$。设 $r\to0$、$nr\to\lambda\in(0,\infty)$、$D/r^k\to\rho\in[0,\infty)$。尖锐下界为
 
@@ -62,7 +62,7 @@ $$
 
 ## 从均匀相位转移极限所需的分辨率
 
-::: {.theorem #thm-ou-joint-clock-resolution title="联合时钟回放的尖锐相位分辨率" status="written-proof" proof="pf-ou-joint-clock-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2"}
+::: {.theorem #thm-ou-joint-clock-resolution title="联合时钟回放的尖锐相位分辨率" status="written-proof" proof="pf-ou-joint-clock-resolution" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 2" request="https://github.com/the-omega-institute/trureturing-requests/issues/4833"}
 
 置 $n=m-2$、$L=2m-2$、$k=p-1$，取 $p\ge2$。设 $r\to0$ 且 $nr\to\lambda\in(0,\infty)$。记
 
@@ -110,7 +110,7 @@ $$
 
 ## 只有一个分母素数
 
-::: {.theorem #thm-ou-joint-clock-one-prime title="联合时钟回放的单素数障碍" status="written-proof" proof="pf-ou-joint-clock-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3"}
+::: {.theorem #thm-ou-joint-clock-one-prime title="联合时钟回放的单素数障碍" status="written-proof" proof="pf-ou-joint-clock-one-prime" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 3" request="https://github.com/the-omega-institute/trureturing-requests/issues/4834"}
 
 给定单素数规则表，设约分后最大的分母赋值为 $b$。当 $m\ge2b+2$ 时，联合成功概率满足
 
