@@ -844,6 +844,8 @@ $$
 
 ensures that every legal fine history occurs, supporting the partition, alternating and threshold formulas together. Frozen RH supplies the arithmetic input to the existing Landau and discrepancy estimates; support coverage is the additional condition for their finite-height application. The empty word still costs zero. At $r=0,1$, the degenerate supports must be evaluated on their actual legal fibers rather than assigned these full-support lower bounds.
 
+[Hopf midpoint budgets for joint orthogonal-clock replay](appendix-g-hopf-midpoint-replay-budget.md#sec-ou-hopf-midpoint-replay-budget) uses this observation to certify replay by a low-return word. With two denominator primes, randomized interval queries attain a first-order budget of $m/8$ in the strict noise-separation regime. The proof also gives the deterministic budget and the cutoff at which common reports erase the interval signs.
+
 ## Midpoint budgets for one prescribed ordered product {#ou-one-zero-axis-midpoint-targets}
 
 `MODEL / ARGUED` TFT motivates reading the central sign of a chosen ordered word rather than every token sign. The [preceding central action](#ou-one-zero-axis-interval-signs) reduces this to one parity target: select the run-tree edges whose runs occur oddly in the target, and let $T$ be their odd-degree boundary, with $|T|=2s$. Let $a\ge b\ge c\ge d$ be its four color counts, including zeros. Retain the [prescribed minimum-arc midpoint model](#ou-one-zero-axis-midpoint-budgets): $0<r<1$, a known coarse word, coherent lifts in one gauge, support containing all legal fine paths, and fixed queries with distance requirement $q=2e+f+1$. The results below are written derivations in this model.
