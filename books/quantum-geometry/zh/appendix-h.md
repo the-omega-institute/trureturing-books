@@ -400,7 +400,7 @@ H.1 至 H.5 的五条定理分别来自轨迹首项、有限状态视界细化�
 - 设 $0\le a<b$。若 $\varphi^l(b-a)\ge1$，第 $l$ 级分开两数；对任何 $l$，常数 $1$ 都不能再小，即使把前面各级一并用上；
 - 若还有 $b<1$、$b\ge\varphi^{-l}$，则 $\varphi^l(b-a)\ge\varphi^2/3$ 就保证第 $l$ 级或更早的某一级分开两数；对一切 $l$ 都适用的常数里，$\varphi^2/3$ 是最小的；
 - $[0,1)$ 上第 $0$ 至 $N$ 级的读数串恰有 $1+\sum_{l=1}^{N}\lfloor\varphi^l\rfloor=L_{N+2}-2-\lfloor N/2\rfloor$ 种；
-- 换成 $S=\{1,3\}$ 恰好细分的尺度 $\lambda^3=\lambda^2+1$（$\lambda=1.4655\ldots$，见 [@rem-ch38-exact-refinement-of-nested-grids]），上一条里的常数回到 $1$：对任何 $C<1$，都有 $l$ 与 $0\le a<b<1$，满足 $b\ge\lambda^{-l}$ 与 $\lambda^l(b-a)\ge C$，而第 $0$ 至 $l$ 级都不分开两数。换成 $\varphi$ 的 $g$ 次方根（$g\ge2$），它仍是 $\varphi^2/3$。
+- 换成 $S=\{1,3\}$ 恰好细分的尺度 $\lambda^3=\lambda^2+1$（$\lambda=1.4655\ldots$，见 [@rem-ch38-exact-refinement-of-nested-grids]），上一条里的常数回到 $1$：对任何 $C<1$，都有 $l$ 与 $0\le a<b<1$，满足 $b\ge\lambda^{-l}$ 与 $\lambda^l(b-a)\ge C$，而第 $0$ 至 $l$ 级都不分开两数。换成 $\varphi$ 的 $g$ 次方根（$g\ge2$），它仍是 $\varphi^2/3$；换成 $\lambda$ 的 $g$ 次方根，它仍是 $1$。
 
 把第 $l$ 级的格长放大为 $1$，第 $0$ 至 $l$ 级的格界便成为 $m\varphi^j$（$0\le j\le l$，$m\ge 1$），$[0,1)$ 成为 $[0,\varphi^l)$。小于 $\varphi^l$ 的 $m\varphi^j$ 必有 $j<l$，所以在这一段里可以允许一切 $j\ge 0$。不同 $j$ 的格界互不重合，因为 $\varphi$ 的非零整数次幂是无理数。若两数在第 $l$ 级及以前都不分开，它们就同在相邻两条格界之间的一个半开区间里。由取整即知，差至少为一格时第 $l$ 级必分开；取 $a=0$ 并让 $b$ 从下方趋于 $\varphi^{-l}$，可见常数 $1$ 不能再小。
 
@@ -448,7 +448,15 @@ $$
 
 *$E(s)$ 的测度为正。* 取 $s<s'<\varphi^2/3$，$\theta\in Z(s')$，$0<\alpha<s'-s$，考虑点 $(A,\Psi)=(1-\alpha,\theta-\alpha/\varphi)$，$\Psi$ 按模 $1$ 计。$k=0$ 时小数部分为 $1-\alpha>s$。$k\ge1$ 时记 $f=\{(-1)^{k+1}F_k\theta\}$，小数部分等于 $\{f-\alpha\varphi^{-k}\}$：$f=0$ 时它是 $1-\alpha\varphi^{-k}>s\varphi^{-k}$，否则 $f\ge s'\varphi^{-k}$，它是 $f-\alpha\varphi^{-k}>s\varphi^{-k}$。所以该点属于 $E(s)$。映射 $(\alpha,\theta)\mapsto(A,\Psi)$ 是单射且保持面积，所以 $E(s)$ 的测度至少是 $(s'-s)$ 乘 $Z(s')$ 的测度，为正。结论得证。例如 $\beta=\sqrt\varphi$ 时，$w=6323053$ 左侧有一段长 $0.872677\ldots$ 的空当（计算机辅助的证明：两个不共用代码的程序，一个用区间算术，一个用整数算术，逐级判别）。
 
-*其余尺度。* 其余恰好细分的尺度，常数是多少未定。
+*$\lambda$ 的 $g$ 次方根。* 设 $g\ge2$，$\beta=\lambda^{1/g}$（这时 $S=\{g,3g\}$），常数仍是 $1$。差至少为一格时总能分开。反过来，只需证明：对每个 $0<\varepsilon<u^2$，都有整数 $n\ge1$，使 $(n+\varepsilon,n+1)$ 里没有点 $m\beta^t$（$m,t\ge1$）；然后取 $l$ 使 $\beta^l>n+1$，照 $\lambda$ 的情形取 $a$ 与 $b$。记 $v=1/\beta$，于是 $v^g=u$；写 $t=gk+r$，$0\le r<g$。因为 $\beta^t=\lambda^k\beta^r$，$(n,n+1)$ 里 $t\equiv r\pmod g$ 各级的格界，就是 $X$ 落在 $(nv^r,(n+1)v^r)$ 里的点乘以 $\beta^r$；$r\ge1$ 时，这个区间里的整数（$k=0$）也算在内。
+
+*逐个剩余类。* 把上面对给定的 $\varepsilon$ 构造的集合 $G$ 记作 $G(\varepsilon)$。若 $(\{nu\},\{nu^2\})\in G(\varepsilon)$，则 $(n+\varepsilon,n+1)$ 里没有 $t\equiv0$ 各级的格界，这就是 $\lambda$ 的情形。对 $1\le r<g$，记 $p=\lfloor nv^r\rfloor$，$\tau=\{nv^r\}$。若 $(\{pu\},\{pu^2\})\in G(\varepsilon v^r)$ 且 $0<\tau<1-v^r$，则 $p\ge1$，并且 $(v^r(n+\varepsilon),v^r(n+1))=(p+\tau+\varepsilon v^r,\,p+\tau+v^r)$ 含于 $(p+\varepsilon v^r,p+1)$，那里没有 $X$ 的点；所以 $(n+\varepsilon,n+1)$ 里没有 $t\equiv r$ 各级的格界。因为 $nv^ru^k=pu^k+\tau u^k$，这个条件就是说 $Q_r=(\{nv^r\},\{nv^ru\},\{nv^ru^2\})$ 落在 $G(\varepsilon v^r)\times(0,1-v^r)$ 在映射 $(x,y,\tau)\mapsto(\tau,\,x+\tau u,\,y+\tau u^2)$（按模 $1$ 计）下的像 $E_r$ 里。这个映射是单射，且保持体积，所以 $E_r$ 的体积是 $G(\varepsilon v^r)$ 的面积的 $1-v^r$ 倍，为正。
+
+*$\beta$ 的次数。* 设 $\beta$ 在 $\mathbb{Q}(\lambda)$ 上的次数为 $h\le g$。它的最小多项式的根都是 $z^g=\lambda$ 的根，绝对值都是 $\beta$，所以常数项的绝对值 $\beta^h$ 属于 $\mathbb{Q}(\lambda)$；记 $d=\gcd(h,g)$，则 $\eta=\beta^d$ 也属于 $\mathbb{Q}(\lambda)$。$\beta$ 是 $z^d-\eta$ 的根，故 $h\le d$，于是 $h=d$ 整除 $g$。假设 $h<g$，则 $\eta=\lambda^{h/g}$ 满足 $1<\eta\le\sqrt\lambda<1.25$。多项式 $z^3-z^2-1$ 在 $z=0$ 处取极大值，而这个值为负，所以它只有一个实根；$\lambda$ 的另两个共轭是复数，绝对值同为 $\lambda^{-1/2}<1$，$\eta$ 相应的两个像 $\eta',\eta''$ 的绝对值也小于 $1$。乘积 $(\eta-1)(\eta'-1)(\eta''-1)$ 是一个非零代数整数的范数，因而是非零整数，但它的绝对值小于 $4(\eta-1)<1$，矛盾。所以 $h=g$，$\beta$ 在 $\mathbb{Q}$ 上的次数是 $3g$。$v$ 的次数也就是 $3g$，$1,v,\dots,v^{3g-1}$ 在 $\mathbb{Q}$ 上线性无关。
+
+*取出整数。* $P_n=(\{nu\},\{nu^2\},Q_1,\dots,Q_{g-1})$ 的各个坐标是 $nv^e$（$e=1,\dots,3g-1$，每个指数恰好出现一次）的小数部分，所以由 Weyl（1916）的均匀分布定理，点 $P_n$ 在 $[0,1)^{3g-1}$ 里均匀分布。设 $\mu>0$ 是 $G(\varepsilon)$ 的面积与各个 $E_r$ 的体积之积。把各个 $G$ 都换成相应的 $G_T$，得到由有限个多面体拼成的集合，体积至少为 $\mu$，所以在整数 $n\le N$ 中，至少有 $(\mu-o(1))N$ 个的 $P_n$ 落在其中；对这些 $n$，$(n+\varepsilon,n+1)$ 里没有 $t<gT$ 各级的格界。另一方面，每个 $m\beta^t$ 至多落在一格里，所以在整数 $n\le N$ 中，格内有某个 $t\ge gT$ 级格界的至多 $(N+1)\sum_{t\ge gT}v^t$ 个。取 $T$ 使这个和小于 $\mu/2$，则合适的 $n$ 占正比例，结论得证。例如 $\beta=\sqrt\lambda$ 时，格 $(1493441,1493442)$ 里有一段长 $0.999711\ldots$ 的空当没有被切开（计算机辅助的证明：两个不共享代码的程序，一个用精确分数，一个用整数运算，逐级判定）。
+
+*其余尺度。* 其余能恰好细分的尺度，常数是多少未定。其中之一是 $\rho^3=\rho+1$ 的实根 $\rho=1.3247\ldots$；因为 $z^5+z-1=(z^2-z+1)(z^3+z^2-1)$，$\{2,3\}$ 与 $\{1,5\}$ 在这个尺度上都恰好细分。它的格 $(3567740,3567741)$ 里有一段长 $0.996612\ldots$ 的空当没有被切开，所以 $\rho$ 的常数在 $0.9966$ 与 $1$ 之间（计算机辅助的证明，用的是同样两个程序）。
 
 文献：Rayleigh, J. W. S. 1894. *The Theory of Sound*. 2nd ed. Vol. 1. London: Macmillan, §92a, p. 123. Beatty, S. 1926. “Problem 3173.” *American Mathematical Monthly* 33 (3): 159. [doi:10.2307/2300153](https://doi.org/10.2307/2300153). OEIS Foundation. “A020956.” *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A020956](https://oeis.org/A020956). Weyl, H. 1916. “Über die Gleichverteilung von Zahlen mod. Eins.” *Mathematische Annalen* 77 (3): 313–352. [doi:10.1007/BF01475864](https://doi.org/10.1007/BF01475864).
 
