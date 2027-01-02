@@ -14,7 +14,7 @@ $$
 
 Here $\sigma$ gives the relative interval sign. The [midpoint observation formula](https://github.com/the-omega-institute/trureturing-books/blob/0499f1ca61d7c9d46164d274e1f818983859bab7/books/omega-unification/en/ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets) gives separation $2\sqrt{2/3}$ under the body-diagonal calibration. An observation is admissible for a word if it is within the error bound of its exact midpoint. Certification requires projected replay and a legal word with at most $k$ returns consistent with the same free records and complete query transcript. A policy can use the free records and earlier answers to choose subsequent queries and when to stop. It uses at most $K\ge1$ readings on every input. The model supplies no extra error-free signed readout of the last lift.
 
-::: {.theorem #thm-ou-hopf-midpoint-replay-budget title="Hopf midpoint budgets for joint orthogonal-clock replay" status="written-proof" proof="pf-ou-hopf-midpoint-replay-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-hopf-midpoint-replay-budget title="Hopf midpoint budgets for joint orthogonal-clock replay" status="written-proof" proof="pf-ou-hopf-midpoint-replay-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4841"}
 
 For $0\le\eta<\sqrt{2/3}$, there is a deterministic policy and a fixed list attaining $F_k$ for every sequence of discrepancy-bounded phase laws and every sequence of admissible errors exactly when
 

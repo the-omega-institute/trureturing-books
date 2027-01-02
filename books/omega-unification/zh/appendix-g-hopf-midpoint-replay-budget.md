@@ -14,7 +14,7 @@ $$
 
 其中 $\sigma$ 是区间相对符号。[中点公式](https://github.com/the-omega-institute/trureturing-books/blob/0499f1ca61d7c9d46164d274e1f818983859bab7/books/omega-unification/zh/ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets)给出体对角线校准下的间距 $2\sqrt{2/3}$。报告合法是指到该词的精确中点的距离不超过误差界。获得认证需要两个射影记录都能回放，且有一个至多含 $k$ 次回返的合法词，与给定记录及完整查询过程相容。策略可根据给定记录与先前回答选择下一次查询或停止，对每个输入至多用 $K\ge1$ 次读数。模型没有额外给定无误差的末端提升符号。
 
-::: {.theorem #thm-ou-hopf-midpoint-replay-budget title="联合正交时钟回放的 Hopf 中点预算" status="written-proof" proof="pf-ou-hopf-midpoint-replay-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-hopf-midpoint-replay-budget title="联合正交时钟回放的 Hopf 中点预算" status="written-proof" proof="pf-ou-hopf-midpoint-replay-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4841"}
 
 若 $0\le\eta<\sqrt{2/3}$，则存在一套确定性策略和一张固定规则表，对所有满足差异度上界的相位律序列及所有合法误差序列都达到 $F_k$，当且仅当
 
