@@ -8,7 +8,7 @@
 
 策略在查询前得到两个给定记录。每次查询的位置及何时停止由给定记录、先前查询的回答以及可选的私有随机种子决定，种子与相位独立。策略只接收这些输入。每个输入和种子至多读取 $K=K_m\ge1$ 个不同的正位置，其中包括 $m$。重复查询可沿用上次读数。查询顺序任意。若两个射影记录均可回放，且存在一个至多有 $k$ 次回返的合法词，在同一种子下产生相同的给定记录和完整查询过程，则输入可获认证。随机策略的成功率对相位和种子取平均。
 
-::: {.theorem #thm-ou-checkpoint-query-budget title="联合正交时钟回放的相干切点预算" status="written-proof" proof="pf-ou-checkpoint-query-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1"}
+::: {.theorem #thm-ou-checkpoint-query-budget title="联合正交时钟回放的相干切点预算" status="written-proof" proof="pf-ou-checkpoint-query-budget" repository="https://github.com/the-omega-institute/trureturing-books" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/4837"}
 
 令 $N=m-1-a=\lfloor m/2\rfloor-1$ 为保留的未知配对 $a+1,\ldots,m-1$ 的数目。设 $J_*=(N-2K)_+$、$\delta=n^kD$，其中 $D$ 是圆周区间差异度的上界。假定 $r\to0$ 且 $nr\to\lambda\in(0,\infty)$。均匀相位下，最优认证概率的极限为 $F_k=\Pr\{\operatorname{Pois}(2\lambda)\le k\}$。存在预算为 $K$ 的策略和一张固定规则表，对每个差异度至多为 $D$ 的相位律序列都达到 $F_k$，当且仅当
 
